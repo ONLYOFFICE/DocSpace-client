@@ -121,6 +121,7 @@ import { AiChatPageBridge } from "./components/AiChatPageBridge";
 import { getAiThreadFilesCallbacks } from "./components/AiChatPageBridge/aiThreadFilesCallbacks";
 import { AiChatVisibilityBridge } from "./components/AiChatVisibilityBridge";
 import useCreateFileError from "./Hooks/useCreateFileError";
+import { getAgentRights } from "./helpers/agentRights";
 import { SectionNavigationProvider } from "./contexts/SectionNavigationContext";
 
 import ReactSmartBanner from "./components/SmartBanner";
@@ -185,12 +186,15 @@ const Shell = ({ page = "home", ...rest }) => {
     selectedIsRootFolder,
     selectedSecurity,
     isPrivacyFolder,
+    isRoomsSectionAvailable,
     isFormsFolderRoot,
     isFormRoomRoot,
     isAIReady,
     aiChatContextRooms,
     aiActivePresetId,
     aiActivePresetSuggestions,
+    aiActivePresetCanEdit,
+    setAiAgentModel,
     isAiProjectOpen,
     aiActiveProject,
     openEditAiProject,
@@ -263,6 +267,30 @@ const Shell = ({ page = "home", ...rest }) => {
   // The chat runs on an agent: on the agent's page, or picked in the title
   // menu of the chat panel (the agent's page sets it as well).
   const isChatOnAgent = isInsideAiProject || !!aiActivePresetId;
+
+  // The agent the chat runs on, and whether the user may change its
+  // settings (the room's `EditRoom` right): only then the composer's model
+  // picker is open, and a model picked there is saved as the agent's.
+  const chatAgentId = isInsideAiProject
+    ? (aiActiveProject?.id ?? null)
+    : aiActivePresetId
+      ? Number(aiActivePresetId)
+      : null;
+  const canEditChatAgent = isInsideAiProject
+    ? !!aiActiveProject && getAgentRights(aiActiveProject).edit
+    : !!aiActivePresetCanEdit;
+  const isAgentModelLocked = isChatOnAgent && !canEditChatAgent;
+  const onAgentModelPicked = React.useMemo(
+    () =>
+      isChatOnAgent && canEditChatAgent && chatAgentId !== null
+        ? (profile, actionId) => {
+            // A row of the host's own actions is not a model of the agent.
+            if (actionId || !profile?.id) return;
+            void setAiAgentModel(chatAgentId, profile.id);
+          }
+        : undefined,
+    [isChatOnAgent, canEditChatAgent, chatAgentId, setAiAgentModel],
+  );
 
   useCreateFileError({
     setPortalTariff,
@@ -1044,6 +1072,7 @@ const Shell = ({ page = "home", ...rest }) => {
           theme={isBase ? PORTAL_BASE_THEME_ID : PORTAL_DARK_THEME_ID}
           isStandalone={standalone}
           isAvailable={isAiChatAvailable}
+          roomsSectionAvailable={isRoomsSectionAvailable}
           // Anonymous sessions (login redirect, public room, public preview)
           // would 401 on every AI call; guests are barred from AI both
           // server-side (endpoint checks) and by role — a guest can never
@@ -1060,11 +1089,13 @@ const Shell = ({ page = "home", ...rest }) => {
           // The picker area is always present (an explicit `false` also
           // overrides the lib's entityId default-hide heuristic — the chat
           // is always entity-scoped here). A chat on an agent, on its page
-          // or in the panel, runs on the agent's model, so the picker is a
-          // read-only label.
+          // or in the panel, runs on the agent's model: the picker is a
+          // read-only label, unless the user may edit the agent - then a
+          // model picked there becomes the agent's.
           formatChatError={formatChatError}
           hideProfilePicker={false}
-          profilePickerReadOnly={isChatOnAgent}
+          profilePickerReadOnly={isAgentModelLocked}
+          onProfilePickerSelect={onAgentModelPicked}
           isChatOpen={isChatOpen}
           composerHeader={standalone ? undefined : composerHeader}
           composerDisabled={
@@ -1130,6 +1161,7 @@ const ShellWrapper = inject(
     paymentStore,
     peopleStore,
     filesStore,
+    appsStore,
   }) => {
     const { i18n } = useTranslation();
 
@@ -1277,6 +1309,9 @@ const ShellWrapper = inject(
       // rights of the opened folder / room do not allow are filtered out.
       selectedSecurity: selectedFolderStore.security,
       isPrivacyFolder: treeFoldersStore.isPrivacyFolder,
+      // The Rooms section is on in Settings -> Apps: the chat's selectors
+      // offer it only then, as the client's own selectors do (Bug 84833).
+      isRoomsSectionAvailable: appsStore?.isInstalled("ai-rooms") ?? true,
       // The chat's context rooms: the Instructions rooms of the agent the
       // chat runs on, else the skill sets "Use in chat" connected to the
       // default agent's chat; a new array per render, the ui-kit provider
@@ -1285,6 +1320,8 @@ const ShellWrapper = inject(
       // The agent the chat runs on, picked in the panel or open on its page.
       aiActivePresetId: aiPresetsStore.activePreset?.id ?? null,
       aiActivePresetSuggestions: aiPresetsStore.activePreset?.suggestions,
+      aiActivePresetCanEdit: !!aiPresetsStore.activePreset?.rights.edit,
+      setAiAgentModel: aiProjectsStore.setModel,
       isAiProjectOpen: aiProjectsStore.activeProject !== null,
       aiActiveProject: aiProjectsStore.activeProject,
       portalHasChatModel: aiProjectsStore.portalHasChatModel,

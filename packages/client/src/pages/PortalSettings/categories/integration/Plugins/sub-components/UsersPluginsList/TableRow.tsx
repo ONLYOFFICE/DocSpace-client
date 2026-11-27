@@ -106,7 +106,6 @@ const TableRow = ({
         onToggle,
         () => onDelete(plugin),
       )}
-      hideColumns={hideColumns}
       dataTestId={`user_plugin_${plugin.createBy?.id}_${plugin.name}`}
     >
       <TableCell className={styles.nameCell}>

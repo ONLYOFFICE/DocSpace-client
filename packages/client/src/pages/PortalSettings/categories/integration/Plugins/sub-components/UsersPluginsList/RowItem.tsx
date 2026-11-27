@@ -49,12 +49,11 @@ import styles from "./UsersPluginsList.module.scss";
 const RowItem = ({
   plugin,
   language,
-  sectionWidth,
   isMe,
   isSwitching,
   onSwitch,
   onDelete,
-}: UsersPluginsItemProps & { sectionWidth: number }) => {
+}: UsersPluginsItemProps) => {
   const { t } = useTranslation(["Common"]);
 
   const userName = getMemberName(plugin);
@@ -85,7 +84,7 @@ const RowItem = ({
       )}
       dataTestId={`user_plugin_${plugin.createBy?.id}_${plugin.name}`}
     >
-      <RowContent className={styles.rowContent} sectionWidth={sectionWidth}>
+      <RowContent className={styles.rowContent}>
         <div>
           <Text fontSize="14px" fontWeight={600} truncate>
             {title}

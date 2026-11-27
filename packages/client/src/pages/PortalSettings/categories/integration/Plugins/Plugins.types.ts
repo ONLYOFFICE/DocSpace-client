@@ -113,6 +113,7 @@ export interface PluginsProps {
 
   isLoading: boolean;
   isEmptyList: boolean;
+  isLoaded: boolean;
 
   pluginsSdkUrl: string | undefined;
 
@@ -143,7 +144,6 @@ export interface UsersPluginsListProps {
 }
 
 export interface UsersPluginsViewProps extends UsersPluginsListProps {
-  sectionWidth: number;
   currentUserId?: string;
 }
 

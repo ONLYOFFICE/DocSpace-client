@@ -120,6 +120,7 @@ const renderPage = (
         portalPluginList: [],
         pluginList: [],
         isEmptyList: false,
+        isLoaded: true,
         updatePlugin: vi.fn(),
         updatePlugins: vi.fn(),
         addPlugin: vi.fn(),
@@ -147,6 +148,23 @@ describe("Plugins page", () => {
 
     expect(screen.getByTestId("plugin_portal")).toBeInTheDocument();
     expect(screen.queryByTestId("plugin_own")).toBeNull();
+  });
+
+  it("keeps the loader while plugins are still loading, even with some already in the list", () => {
+    renderPage({ portalPluginList: [portalPlugin], isLoaded: false });
+
+    expect(screen.getByTestId("list-loader")).toBeInTheDocument();
+    expect(screen.queryByTestId("plugin_portal")).toBeNull();
+  });
+
+  it("shows the whole workspace list once every plugin has loaded", () => {
+    const otherPlugin = { ...portalPlugin, name: "other" };
+
+    renderPage({ portalPluginList: [portalPlugin, otherPlugin] });
+
+    expect(screen.queryByTestId("list-loader")).toBeNull();
+    expect(screen.getByTestId("plugin_portal")).toBeInTheDocument();
+    expect(screen.getByTestId("plugin_other")).toBeInTheDocument();
   });
 
   it("shows the empty workspace list, not a skeleton, while its list is empty", () => {

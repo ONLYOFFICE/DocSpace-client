@@ -68,6 +68,7 @@ const TableView = ({
   onSort,
   ...actions
 }: UsersPluginsViewProps & {
+  sectionWidth: number;
   sort: TUsersPluginsSort;
   onSort: (sortBy: string) => void;
 }) => {

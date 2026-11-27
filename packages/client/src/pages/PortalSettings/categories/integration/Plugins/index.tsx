@@ -68,6 +68,7 @@ const PluginPage = ({
 
   theme,
   isEmptyList,
+  isLoaded,
   currentColorScheme,
   pluginsSdkUrl,
 
@@ -103,9 +104,7 @@ const PluginPage = ({
 
   const portalPlugins = (
     <>
-      {showPortalSettingsLoader ||
-      (!isEmptyList && pluginList.length === 0) ||
-      !ready ? (
+      {showPortalSettingsLoader || !isLoaded || !ready ? (
         <div className={styles.container}>
           <ListLoader withUpload={withUpload} />
         </div>
@@ -217,6 +216,7 @@ export default inject(
       addPlugin,
 
       isEmptyList,
+      isLoaded,
 
       fetchUsersPlugins,
     } = pluginStore;
@@ -241,6 +241,7 @@ export default inject(
       currentColorScheme,
       theme,
       isEmptyList,
+      isLoaded,
       pluginsSdkUrl,
 
       showPortalSettingsLoader,

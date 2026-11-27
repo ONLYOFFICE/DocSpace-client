@@ -87,7 +87,6 @@ const UsersPluginsList = ({ items, ...props }: UsersPluginsListProps) => {
           />
         ) : (
           <RowView
-            sectionWidth={context.sectionWidth!}
             items={sortedItems}
             currentUserId={user?.id}
             {...props}

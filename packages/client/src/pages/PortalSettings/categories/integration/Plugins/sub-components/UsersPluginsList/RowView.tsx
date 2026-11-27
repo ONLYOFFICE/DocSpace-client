@@ -41,7 +41,6 @@ import { getMemberPluginKey } from "./utils";
 
 const RowView = ({
   items,
-  sectionWidth,
   currentUserId,
   ...actions
 }: UsersPluginsViewProps) => (
@@ -50,7 +49,6 @@ const RowView = ({
       <RowItem
         key={getMemberPluginKey(plugin)}
         plugin={plugin}
-        sectionWidth={sectionWidth}
         isMe={plugin.createBy?.id === currentUserId}
         {...actions}
       />

@@ -51,6 +51,7 @@ import type {
 } from "@docspace/shared/api/ai/projects";
 
 import { useStore } from "SRC_DIR/store/useStore";
+import { getSelectorRoomIcon } from "SRC_DIR/components/SkillIcon";
 
 import { roomLinkRefusal } from "../../utils";
 
@@ -68,6 +69,12 @@ type AgentRoomsSelectorProps = {
    */
   useAside?: boolean;
 };
+
+// The rows are drawn with the skill set or the knowledge base icon, not with
+// the rooms' logos. Kept out of the component: the selector reads its rooms
+// again when the function changes.
+const getSkillSetIcon = () => getSelectorRoomIcon("set");
+const getKnowledgeBaseIcon = () => getSelectorRoomIcon("knowledge");
 
 /**
  * The picked rooms as the agent links them, with the logo the selector read
@@ -95,8 +102,10 @@ const toSources = (items: TSelectorItem[], roomType: TAgentRoomType): TAiProject
  * The selector of an agent's Skill sets (Instructions rooms) or Knowledge
  * bases (Knowledge rooms): the one of the agent's form, and of every
  * "Manage ..." of the agent outside it - its Info panel's Context tab and
- * its chat's composer. Rooms that cannot be linked are listed greyed out
- * with the reason; ticking one past the limit is told.
+ * its chat's composer. Every row is drawn with the skill set or the
+ * knowledge base icon, whatever logo its room has. Rooms that cannot be
+ * linked are listed greyed out with the reason; ticking one past the limit
+ * is told.
  */
 const AgentRoomsSelector = ({ roomType, selected, onSubmit, onClose, useAside }: AgentRoomsSelectorProps) => {
   const { t } = useTranslation(["Common"]);
@@ -142,6 +151,7 @@ const AgentRoomsSelector = ({ roomType, selected, onSubmit, onClose, useAside }:
     isRoomDisabled: (room: { security?: { EditRoom?: boolean } | null }) => getRoomDisabledReason(room) !== null,
     getRoomDisabledText: (room: { security?: { EditRoom?: boolean } | null }) =>
       getRoomDisabledReason(room) ?? undefined,
+    getRoomIcon: isKnowledge ? getKnowledgeBaseIcon : getSkillSetIcon,
     withSearch: true,
     withCancelButton: true as const,
     cancelButtonLabel: t("Common:CancelButton"),

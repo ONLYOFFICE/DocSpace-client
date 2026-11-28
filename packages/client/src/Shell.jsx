@@ -99,6 +99,7 @@ import "@docspace/shared/styles/theme.scss";
 import { isTourDemoId } from "SRC_DIR/api/tourDemo/data";
 import AiPresetsBridge from "SRC_DIR/components/AiPresetsBridge";
 import ProjectModelUnavailable from "SRC_DIR/pages/AiProjects/sub-components/project/ProjectModelUnavailable";
+import { getSelectorRoomIcon } from "SRC_DIR/components/SkillIcon";
 import { isAgentModelUnavailable } from "SRC_DIR/pages/AiProjects/utils";
 import { useAiChatNotice } from "@docspace/shared/hooks/useAiChatNotice";
 import { PAYMENT_ROUTES } from "SRC_DIR/pages/PortalSettings/categories/payments/utils";
@@ -132,6 +133,11 @@ import ReactSmartBanner from "./components/SmartBanner";
 
 // Stable empty list, so the chat provider's memo is not re-run each render.
 const NO_SUGGESTIONS = [];
+
+// The icon of a row in the chat's pickers of Skill sets ("skills") and
+// Knowledge bases ("knowledge"), the same for every room of the kind.
+const getChatRoomIcon = (kind) =>
+  getSelectorRoomIcon(kind === "knowledge" ? "knowledge" : "set");
 
 // How long a denied request's caller has to show its own error toast before
 // the generic "Access denied" one is shown in its place.
@@ -1144,6 +1150,9 @@ const Shell = ({ page = "home", ...rest }) => {
           // An empty agent chat opens with the default illustration, as
           // any chat does. Only an agent whose model is unavailable says so
           // in its place, as its composer is disabled.
+          // The composer's pickers of Skill sets and Knowledge bases draw
+          // their rows with the icon of the kind, not with the rooms' logos.
+          getContextRoomIcon={getChatRoomIcon}
           chatIntro={
             isProjectModelUnavailable ? (
               <ProjectModelUnavailable project={aiActiveProject} />

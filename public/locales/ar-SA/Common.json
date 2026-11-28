@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "يمكن أن يتضمن الوكيل ما يصل إلى {{limit}} من مجموعات المهارات.",
   "AIProjectInviteSourcesAccess": "الوصول إلى مجموعات المهارات وقواعد المعرفة الخاصة بالوكيل",
   "AIProjectInviteSourcesAccessDescription": "يحصل كل من تتم دعوته إلى هذا الوكيل على دور العارض في جميع مجموعات المهارات وقواعد المعرفة الخاصة به.",
-  "AIProjectIntroModel": "الدردشة مع <1>{{model}}</1>. محادثتك خاصة بك وحدك.",
   "AIProjectKnowledgeHint": "تبحث الدردشة في ملفات قواعد المعرفة المحددة. يمكن تحديد عدة قواعد معرفة.",
   "AIProjectKnowledgeRooms": "قواعد المعرفة",
   "AIProjectKnowledgeRoomsLimit": "يمكن أن يتضمن الوكيل ما يصل إلى {{limit}} من قواعد المعرفة.",

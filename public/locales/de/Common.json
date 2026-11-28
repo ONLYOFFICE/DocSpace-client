@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Ein Agent kann bis zu {{limit}} Skill-Sets enthalten.",
   "AIProjectInviteSourcesAccess": "Zugriff auf die Skill-Sets und Wissensdatenbanken des Agenten",
   "AIProjectInviteSourcesAccessDescription": "Alle, die zu diesem Agenten eingeladen werden, erhalten in allen seinen Skill-Sets und Wissensdatenbanken die Rolle Betrachter.",
-  "AIProjectIntroModel": "Chatten Sie mit <1>{{model}}</1>. Ihre Unterhaltung gehört nur Ihnen.",
   "AIProjectKnowledgeHint": "Dateien in den ausgewählten Wissensdatenbanken werden vom Chat durchsucht. Es können mehrere Wissensdatenbanken ausgewählt werden.",
   "AIProjectKnowledgeRooms": "Wissensdatenbanken",
   "AIProjectKnowledgeRoomsLimit": "Ein Agent kann bis zu {{limit}} Wissensdatenbanken enthalten.",

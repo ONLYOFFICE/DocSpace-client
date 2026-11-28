@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "1つのエージェントに追加できるスキルセットは最大 {{limit}} 件です。",
   "AIProjectInviteSourcesAccess": "エージェントのスキルセットとナレッジベースへのアクセス",
   "AIProjectInviteSourcesAccessDescription": "このエージェントに招待されたユーザーは全員、エージェントのすべてのスキルセットとナレッジベースで閲覧者のロールを得ます。",
-  "AIProjectIntroModel": "<1>{{model}}</1>とチャットします。会話はあなただけのものです。",
   "AIProjectKnowledgeHint": "選択したナレッジベース内のファイルがチャットで検索されます。複数のナレッジベースを選択できます。",
   "AIProjectKnowledgeRooms": "ナレッジベース",
   "AIProjectKnowledgeRoomsLimit": "1つのエージェントに追加できるナレッジベースは最大 {{limit}} 件です。",

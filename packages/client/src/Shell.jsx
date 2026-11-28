@@ -98,7 +98,7 @@ import "@docspace/shared/styles/theme.scss";
 
 import { isTourDemoId } from "SRC_DIR/api/tourDemo/data";
 import AiPresetsBridge from "SRC_DIR/components/AiPresetsBridge";
-import ProjectIntro from "SRC_DIR/pages/AiProjects/sub-components/project/ProjectIntro";
+import ProjectModelUnavailable from "SRC_DIR/pages/AiProjects/sub-components/project/ProjectModelUnavailable";
 import { isAgentModelUnavailable } from "SRC_DIR/pages/AiProjects/utils";
 import { useAiChatNotice } from "@docspace/shared/hooks/useAiChatNotice";
 import { PAYMENT_ROUTES } from "SRC_DIR/pages/PortalSettings/categories/payments/utils";
@@ -1029,7 +1029,8 @@ const Shell = ({ page = "home", ...rest }) => {
 
   // Inside a project whose model is unavailable - its own one gone, or none
   // of its own on a portal without a chat model - nothing can be sent until
-  // the model is changed; the intro says so and offers the change.
+  // the model is changed; the notice in place of the chat's illustration says
+  // so and offers the change.
   const isProjectModelUnavailable =
     isInsideAiProject &&
     !!aiActiveProject &&
@@ -1140,11 +1141,12 @@ const Shell = ({ page = "home", ...rest }) => {
                   ? pluginSuggestions
                   : aiSuggestions
           }
-          // An empty project chat opens with the project's logo, name and
-          // sources instead of the default illustration.
+          // An empty agent chat opens with the default illustration, as
+          // any chat does. Only an agent whose model is unavailable says so
+          // in its place, as its composer is disabled.
           chatIntro={
-            isInsideAiProject && aiActiveProject ? (
-              <ProjectIntro project={aiActiveProject} />
+            isProjectModelUnavailable ? (
+              <ProjectModelUnavailable project={aiActiveProject} />
             ) : undefined
           }
           // Instructions rooms are connected on their own only from an AI

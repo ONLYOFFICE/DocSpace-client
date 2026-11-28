@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Një agjent mund të përfshijë deri në {{limit}} grupe aftësish.",
   "AIProjectInviteSourcesAccess": "Qasja në grupet e aftësive dhe bazat e njohurive të agjentit",
   "AIProjectInviteSourcesAccessDescription": "Kushdo që ftohet në këtë agjent merr rolin Shikuesi në të gjitha grupet e tij të aftësive dhe bazat e njohurive.",
-  "AIProjectIntroModel": "Bisedoni me <1>{{model}}</1>. Biseda juaj është vetëm e juaja.",
   "AIProjectKnowledgeHint": "Biseda kërkon në skedarët e bazave të njohurive të zgjedhura. Mund të zgjidhen disa baza njohurish.",
   "AIProjectKnowledgeRooms": "Bazat e njohurive",
   "AIProjectKnowledgeRoomsLimit": "Një agjent mund të përfshijë deri në {{limit}} baza njohurish.",

@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Agent môže obsahovať najviac {{limit}} sád zručností.",
   "AIProjectInviteSourcesAccess": "Prístup k sadám zručností a znalostným bázam agenta",
   "AIProjectInviteSourcesAccessDescription": "Každý, kto je pozvaný k tomuto agentovi, získa rolu Prehliadač vo všetkých jeho sadách zručností a znalostných bázach.",
-  "AIProjectIntroModel": "Chatujte s <1>{{model}}</1>. Vaša konverzácia patrí len vám.",
   "AIProjectKnowledgeHint": "Chat prehľadáva súbory vo vybraných znalostných bázach. Môžete vybrať viacero znalostných báz.",
   "AIProjectKnowledgeRooms": "Znalostné bázy",
   "AIProjectKnowledgeRoomsLimit": "Agent môže obsahovať najviac {{limit}} znalostných báz.",

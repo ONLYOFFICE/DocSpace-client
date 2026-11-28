@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Agent może zawierać maksymalnie {{limit}} zestawów umiejętności.",
   "AIProjectInviteSourcesAccess": "Dostęp do zestawów umiejętności i baz wiedzy agenta",
   "AIProjectInviteSourcesAccessDescription": "Każdy zaproszony do tego agenta otrzymuje rolę Przeglądający we wszystkich jego zestawach umiejętności i bazach wiedzy.",
-  "AIProjectIntroModel": "Czatuj z <1>{{model}}</1>. Twoja rozmowa jest widoczna tylko dla Ciebie.",
   "AIProjectKnowledgeHint": "Czat przeszukuje pliki w wybranych bazach wiedzy. Można wybrać kilka baz wiedzy.",
   "AIProjectKnowledgeRooms": "Bazy wiedzy",
   "AIProjectKnowledgeRoomsLimit": "Agent może zawierać maksymalnie {{limit}} baz wiedzy.",

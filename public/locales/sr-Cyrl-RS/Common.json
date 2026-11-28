@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Агент може да садржи највише {{limit}} скупова вештина.",
   "AIProjectInviteSourcesAccess": "Приступ скуповима вештина и базама знања агента",
   "AIProjectInviteSourcesAccessDescription": "Свако ко је позван да се придружи овом агенту добија улогу Прегледач у свим његовим скуповима вештина и базама знања.",
-  "AIProjectIntroModel": "Ћаскање са <1>{{model}}</1>. Ваш разговор видите само ви.",
   "AIProjectKnowledgeHint": "Ћаскање претражује датотеке у изабраним базама знања. Можете изабрати више база знања.",
   "AIProjectKnowledgeRooms": "Базе знања",
   "AIProjectKnowledgeRoomsLimit": "Агент може да садржи највише {{limit}} база знања.",

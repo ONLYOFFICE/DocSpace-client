@@ -251,7 +251,7 @@ test.describe("AI chat: a round and the history", () => {
     );
 
     await page.goto(`${baseUrl}${agentUrl(AGENT.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
 
     await historyButton(page).click();
     await expect(chatList(page)).toBeVisible();

@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "에이전트에는 스킬 세트를 최대 {{limit}}개까지 포함할 수 있습니다.",
   "AIProjectInviteSourcesAccess": "에이전트의 스킬 세트 및 지식 기반에 대한 액세스",
   "AIProjectInviteSourcesAccessDescription": "이 에이전트에 초대된 모든 사용자는 에이전트의 모든 스킬 세트와 지식 기반에서 뷰어 역할을 받습니다.",
-  "AIProjectIntroModel": "<1>{{model}}</1>와(과) 채팅하세요. 대화 내용은 나만 볼 수 있습니다.",
   "AIProjectKnowledgeHint": "선택한 지식 기반의 파일이 채팅에서 검색됩니다. 여러 지식 기반을 선택할 수 있습니다.",
   "AIProjectKnowledgeRooms": "지식 기반",
   "AIProjectKnowledgeRoomsLimit": "에이전트에는 지식 기반을 최대 {{limit}}개까지 포함할 수 있습니다.",

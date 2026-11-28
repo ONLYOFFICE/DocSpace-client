@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Агент може містити не більше {{limit}} наборів навичок.",
   "AIProjectInviteSourcesAccess": "Доступ до наборів навичок і баз знань агента",
   "AIProjectInviteSourcesAccessDescription": "Кожен, кого запрошено до цього агента, отримує роль «Переглядач» в усіх його наборах навичок і базах знань.",
-  "AIProjectIntroModel": "Чат із <1>{{model}}</1>. Ваша розмова доступна лише вам.",
   "AIProjectKnowledgeHint": "Чат шукає у файлах вибраних баз знань. Можна вибрати кілька баз знань.",
   "AIProjectKnowledgeRooms": "Бази знань",
   "AIProjectKnowledgeRoomsLimit": "Агент може містити не більше {{limit}} баз знань.",

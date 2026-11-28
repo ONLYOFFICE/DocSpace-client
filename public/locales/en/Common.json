@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "An agent can include up to {{limit}} skill sets.",
   "AIProjectInviteSourcesAccess": "Access to the agent's skill sets and knowledge bases",
   "AIProjectInviteSourcesAccessDescription": "Everyone invited to this agent gets the Viewer role in all of its skill sets and knowledge bases.",
-  "AIProjectIntroModel": "Chat with <1>{{model}}</1>. Your conversation is yours only.",
   "AIProjectKnowledgeHint": "Files in the selected knowledge bases are searched by the chat. Several knowledge bases can be selected.",
   "AIProjectKnowledgeRooms": "Knowledge bases",
   "AIProjectKnowledgeRoomsLimit": "An agent can include up to {{limit}} knowledge bases.",

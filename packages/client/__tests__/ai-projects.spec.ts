@@ -405,12 +405,9 @@ test.describe("AI Chat section", () => {
 
       await page.getByTestId("ai-project-submit").click();
 
-      // The new agent's page opens, with the picture as its logo.
+      // The new agent's page opens on its chat.
       await expect(page).toHaveURL(/\/ai-rooms\/777100\/filter/);
-      const intro = page.getByTestId("ai-project-intro");
-      await expect(intro).toBeVisible();
-      await expect(intro).toContainText("Sales");
-      await expect(intro.getByTestId("room-icon-image")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
   });
 
@@ -451,7 +448,7 @@ test.describe("AI Chat section", () => {
       await expect(page).toHaveURL(
         new RegExp(`/ai-rooms/${PINNED_AGENT.id}/filter`),
       );
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     test("lists no agent while the section has none", async ({
@@ -629,7 +626,7 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(`/ai-rooms/${AI_PROJECT_WITH_SOURCES.id}/filter`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agents-list, "Category row"; "Choosing a category"
@@ -681,29 +678,23 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(`/ai-rooms/${AI_PROJECT_WITH_SOURCES.id}/filter`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agent-page, "No sources column on the page"
-    test("shows the chat with the agent's skill sets and knowledge bases in its intro, with no sources column", async ({
+    test("shows the chat with the default intro, without the agent's skill sets and knowledge bases in it, and with no sources column", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
 
-      const intro = page.getByTestId("ai-project-intro");
+      // The empty chat of an agent opens as any chat does: the default
+      // illustration, not the agent's logo, model and linked rooms.
+      const intro = page.getByTestId("chat-intro");
       await expect(intro).toBeVisible();
-      await expect(intro).toContainText(AI_PROJECT_WITH_SOURCES.title);
-
-      const skillSets = page.getByTestId("ai-project-intro-instructions");
-      for (const room of AI_PROJECT_WITH_SOURCES.aiProject.instructionsRooms) {
-        await expect(skillSets).toContainText(room.title);
-      }
-
-      const knowledgeBases = page.getByTestId("ai-project-intro-knowledge");
-      for (const room of AI_PROJECT_WITH_SOURCES.aiProject.knowledgeRooms) {
-        await expect(knowledgeBases).toContainText(room.title);
-      }
+      await expect(page.getByTestId("ai-project-intro")).toHaveCount(0);
+      await expect(page.getByTestId("ai-project-intro-instructions")).toHaveCount(0);
+      await expect(page.getByTestId("ai-project-intro-knowledge")).toHaveCount(0);
 
       // Nothing beside the chat: the column's cards and their expanders are gone.
       await expect(page.getByTestId("ai-project-instructions")).toHaveCount(0);
@@ -726,15 +717,13 @@ test.describe("AI Chat section", () => {
       ]);
     });
 
-    test("leaves the sources out of the intro of an agent without skill sets or knowledge bases", async ({
+    test("shows the default intro in the chat of an agent without skill sets or knowledge bases", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITHOUT_SOURCES.id)}`);
 
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
-      await expect(page.getByTestId("ai-project-intro-instructions")).toHaveCount(0);
-      await expect(page.getByTestId("ai-project-intro-knowledge")).toHaveCount(0);
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await expectScreenshot(page, [
         "desktop",
@@ -749,7 +738,7 @@ test.describe("AI Chat section", () => {
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await expect
@@ -774,7 +763,7 @@ test.describe("AI Chat section", () => {
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_room-info").click();
@@ -783,7 +772,7 @@ test.describe("AI Chat section", () => {
       await expect(details).toBeVisible();
       await expect(details).toHaveAttribute("aria-selected", "true");
       // Beside the chat, not in place of it.
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agent-page, "Delete agent from its page"; ai-agent-naming, "Agent dialogs use the agent texts"
@@ -799,7 +788,7 @@ test.describe("AI Chat section", () => {
       );
 
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_delete").click();
@@ -968,7 +957,7 @@ test.describe("AI Chat section", () => {
       );
 
       await page.goto(`${baseUrl}${agentUrl(MEMBER_AGENT.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_leave-room").click();

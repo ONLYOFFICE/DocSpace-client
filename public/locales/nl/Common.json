@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Een agent kan maximaal {{limit}} vaardighedensets bevatten.",
   "AIProjectInviteSourcesAccess": "Toegang tot de vaardighedensets en kennisbanken van de agent",
   "AIProjectInviteSourcesAccessDescription": "Iedereen die voor deze agent wordt uitgenodigd, krijgt de rol Lezer in alle vaardighedensets en kennisbanken ervan.",
-  "AIProjectIntroModel": "Chat met <1>{{model}}</1>. Uw gesprek is alleen van u.",
   "AIProjectKnowledgeHint": "De chat doorzoekt de bestanden in de geselecteerde kennisbanken. U kunt meerdere kennisbanken selecteren.",
   "AIProjectKnowledgeRooms": "Kennisbanken",
   "AIProjectKnowledgeRoomsLimit": "Een agent kan maximaal {{limit}} kennisbanken bevatten.",

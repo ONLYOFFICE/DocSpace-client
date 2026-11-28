@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Un agent peut inclure jusqu'à {{limit}} ensembles de compétences.",
   "AIProjectInviteSourcesAccess": "Accès aux ensembles de compétences et aux bases de connaissances de l'agent",
   "AIProjectInviteSourcesAccessDescription": "Toute personne invitée à cet agent obtient le rôle Lecteur dans tous ses ensembles de compétences et toutes ses bases de connaissances.",
-  "AIProjectIntroModel": "Discutez avec <1>{{model}}</1>. Votre conversation n'appartient qu'à vous.",
   "AIProjectKnowledgeHint": "Le chat effectue ses recherches dans les fichiers des bases de connaissances sélectionnées. Plusieurs bases de connaissances peuvent être sélectionnées.",
   "AIProjectKnowledgeRooms": "Bases de connaissances",
   "AIProjectKnowledgeRoomsLimit": "Un agent peut inclure jusqu'à {{limit}} bases de connaissances.",

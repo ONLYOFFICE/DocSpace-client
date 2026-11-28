@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Um agente pode incluir até {{limit}} conjuntos de habilidades.",
   "AIProjectInviteSourcesAccess": "Acesso aos conjuntos de habilidades e às bases de conhecimento do agente",
   "AIProjectInviteSourcesAccessDescription": "Todos os convidados para este agente recebem a função de Visualizador em todos os seus conjuntos de habilidades e bases de conhecimento.",
-  "AIProjectIntroModel": "Converse com <1>{{model}}</1>. Sua conversa é só sua.",
   "AIProjectKnowledgeHint": "O chat pesquisa os arquivos das bases de conhecimento selecionadas. É possível selecionar várias bases de conhecimento.",
   "AIProjectKnowledgeRooms": "Bases de conhecimento",
   "AIProjectKnowledgeRoomsLimit": "Um agente pode incluir até {{limit}} bases de conhecimento.",

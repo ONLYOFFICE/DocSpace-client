@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Agent lahko vključuje največ {{limit}} naborov veščin.",
   "AIProjectInviteSourcesAccess": "Dostop do naborov veščin in zbirk znanja agenta",
   "AIProjectInviteSourcesAccessDescription": "Vsak, ki je povabljen k temu agentu, dobi vlogo Opazovalec v vseh njegovih naborih veščin in zbirkah znanja.",
-  "AIProjectIntroModel": "Klepetajte z <1>{{model}}</1>. Vaš pogovor je samo vaš.",
   "AIProjectKnowledgeHint": "Klepet preiskuje datoteke v izbranih zbirkah znanja. Izberete lahko več zbirk znanja.",
   "AIProjectKnowledgeRooms": "Zbirke znanja",
   "AIProjectKnowledgeRoomsLimit": "Agent lahko vključuje največ {{limit}} zbirk znanja.",

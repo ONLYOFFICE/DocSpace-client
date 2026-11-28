@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Un agente puede incluir hasta {{limit}} conjuntos de habilidades.",
   "AIProjectInviteSourcesAccess": "Acceso a los conjuntos de habilidades y bases de conocimientos del agente",
   "AIProjectInviteSourcesAccessDescription": "Todas las personas invitadas a este agente obtienen el rol de Espectador en todos sus conjuntos de habilidades y bases de conocimientos.",
-  "AIProjectIntroModel": "Chatee con <1>{{model}}</1>. Su conversación es solo suya.",
   "AIProjectKnowledgeHint": "El chat busca en los archivos de las bases de conocimientos seleccionadas. Se pueden seleccionar varias bases de conocimientos.",
   "AIProjectKnowledgeRooms": "Bases de conocimientos",
   "AIProjectKnowledgeRoomsLimit": "Un agente puede incluir hasta {{limit}} bases de conocimientos.",

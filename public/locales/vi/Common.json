@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Một tác nhân có thể bao gồm tối đa {{limit}} bộ kỹ năng.",
   "AIProjectInviteSourcesAccess": "Quyền truy cập vào các bộ kỹ năng và cơ sở kiến thức của tác nhân",
   "AIProjectInviteSourcesAccessDescription": "Mọi người được mời vào tác nhân này đều nhận vai trò Người xem trong tất cả các bộ kỹ năng và cơ sở kiến thức của tác nhân.",
-  "AIProjectIntroModel": "Trò chuyện với <1>{{model}}</1>. Cuộc trò chuyện chỉ dành riêng cho bạn.",
   "AIProjectKnowledgeHint": "Cuộc trò chuyện sẽ tìm kiếm trong các tệp của các cơ sở kiến thức đã chọn. Có thể chọn nhiều cơ sở kiến thức.",
   "AIProjectKnowledgeRooms": "Cơ sở kiến thức",
   "AIProjectKnowledgeRoomsLimit": "Một tác nhân có thể bao gồm tối đa {{limit}} cơ sở kiến thức.",

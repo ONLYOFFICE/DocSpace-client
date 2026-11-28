@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "一个智能体最多可包含 {{limit}} 个技能集。",
   "AIProjectInviteSourcesAccess": "智能体技能集和知识库的访问权限",
   "AIProjectInviteSourcesAccessDescription": "受邀加入此智能体的每个人都将在其所有技能集和知识库中获得查看者角色。",
-  "AIProjectIntroModel": "与 <1>{{model}}</1> 对话。您的对话仅您自己可见。",
   "AIProjectKnowledgeHint": "对话将搜索所选知识库中的文件。可以选择多个知识库。",
   "AIProjectKnowledgeRooms": "知识库",
   "AIProjectKnowledgeRoomsLimit": "一个智能体最多可包含 {{limit}} 个知识库。",

@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Един агент може да включва до {{limit}} набора от умения.",
   "AIProjectInviteSourcesAccess": "Достъп до наборите от умения и базите знания на агента",
   "AIProjectInviteSourcesAccessDescription": "Всеки поканен в този агент получава ролята Зрител във всички негови набори от умения и бази знания.",
-  "AIProjectIntroModel": "Чат с <1>{{model}}</1>. Разговорът ви е видим само за вас.",
   "AIProjectKnowledgeHint": "Чатът търси във файловете в избраните бази знания. Можете да изберете няколко бази знания.",
   "AIProjectKnowledgeRooms": "Бази знания",
   "AIProjectKnowledgeRoomsLimit": "Един агент може да включва до {{limit}} бази знания.",

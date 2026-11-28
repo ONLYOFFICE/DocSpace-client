@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Agentə ən çox {{limit}} bacarıq dəsti daxil edilə bilər.",
   "AIProjectInviteSourcesAccess": "Agentin bacarıq dəstlərinə və bilik bazalarına giriş",
   "AIProjectInviteSourcesAccessDescription": "Bu agentə dəvət olunan hər kəs onun bütün bacarıq dəstlərində və bilik bazalarında İzləyici rolunu alır.",
-  "AIProjectIntroModel": "<1>{{model}}</1> ilə söhbət edin. Söhbətiniz yalnız sizə məxsusdur.",
   "AIProjectKnowledgeHint": "Söhbət seçilmiş bilik bazalarındakı fayllarda axtarış aparır. Bir neçə bilik bazası seçmək olar.",
   "AIProjectKnowledgeRooms": "Bilik bazaları",
   "AIProjectKnowledgeRoomsLimit": "Agentə ən çox {{limit}} bilik bazası daxil edilə bilər.",

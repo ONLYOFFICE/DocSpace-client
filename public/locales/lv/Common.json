@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Aģentā var iekļaut ne vairāk kā {{limit}} prasmju kopas.",
   "AIProjectInviteSourcesAccess": "Piekļuve aģenta prasmju kopām un zināšanu bāzēm",
   "AIProjectInviteSourcesAccessDescription": "Ikviens, kas uzaicināts uz šo aģentu, saņem Skatītāja lomu visās tā prasmju kopās un zināšanu bāzēs.",
-  "AIProjectIntroModel": "Tērzējiet ar <1>{{model}}</1>. Jūsu saruna ir redzama tikai jums.",
   "AIProjectKnowledgeHint": "Tērzēšana meklē atlasīto zināšanu bāzu failos. Var atlasīt vairākas zināšanu bāzes.",
   "AIProjectKnowledgeRooms": "Zināšanu bāzes",
   "AIProjectKnowledgeRoomsLimit": "Aģentā var iekļaut ne vairāk kā {{limit}} zināšanu bāzes.",

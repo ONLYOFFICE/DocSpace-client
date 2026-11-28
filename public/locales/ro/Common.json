@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "Un agent poate include cel mult {{limit}} seturi de abilități.",
   "AIProjectInviteSourcesAccess": "Acces la seturile de abilități și bazele de cunoștințe ale agentului",
   "AIProjectInviteSourcesAccessDescription": "Oricine este invitat la acest agent primește rolul de Vizualizator în toate seturile sale de abilități și bazele sale de cunoștințe.",
-  "AIProjectIntroModel": "Discutați cu <1>{{model}}</1>. Conversația dvs. este doar a dvs.",
   "AIProjectKnowledgeHint": "Chatul caută în fișierele din bazele de cunoștințe selectate. Puteți selecta mai multe baze de cunoștințe.",
   "AIProjectKnowledgeRooms": "Baze de cunoștințe",
   "AIProjectKnowledgeRoomsLimit": "Un agent poate include cel mult {{limit}} baze de cunoștințe.",

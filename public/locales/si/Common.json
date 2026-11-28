@@ -195,7 +195,6 @@
   "AIProjectInstructionsRoomsLimit": "නියෝජිතයෙකුට කුසලතා කට්ටල {{limit}} ක් දක්වා ඇතුළත් කළ හැක.",
   "AIProjectInviteSourcesAccess": "නියෝජිතයාගේ කුසලතා කට්ටල සහ දැනුම් පදනම් වෙත ප්‍රවේශය",
   "AIProjectInviteSourcesAccessDescription": "මෙම නියෝජිතයාට ආරාධනා කරන සෑම කෙනෙකුටම එහි සියලුම කුසලතා කට්ටල සහ දැනුම් පදනම් තුළ දකින්නා භූමිකාව ලැබේ.",
-  "AIProjectIntroModel": "<1>{{model}}</1> සමඟ කතාබහ කරන්න. ඔබේ සංවාදය ඔබට පමණක් අයත් වේ.",
   "AIProjectKnowledgeHint": "කතාබහ තෝරාගත් දැනුම් පදනම්වල ගොනු තුළ සොයයි. දැනුම් පදනම් කිහිපයක් තෝරා ගත හැක.",
   "AIProjectKnowledgeRooms": "දැනුම් පදනම්",
   "AIProjectKnowledgeRoomsLimit": "නියෝජිතයෙකුට දැනුම් පදනම් {{limit}} ක් දක්වා ඇතුළත් කළ හැක.",

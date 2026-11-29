@@ -471,14 +471,17 @@ class InfoPanelStore {
       this.isScrollLocked = false;
       return;
     }
-    // "Agent info" and its like name no tab: the room's own first one.
+    // "Agent info" and its like name no tab: the room's own first one. A
+    // room has Members where a file has Share, as below.
+    const roomView =
+      view === InfoPanelView.infoShare ? InfoPanelView.infoMembers : view;
     if (this.ownTabRoomKind === "agent") {
-      this.agentView = view || InfoPanelView.infoContext;
+      this.agentView = roomView || InfoPanelView.infoContext;
       this.isScrollLocked = false;
       return;
     }
     if (this.ownTabRoomKind === "aiSource") {
-      this.aiSourceRoomView = view || InfoPanelView.infoDetails;
+      this.aiSourceRoomView = roomView || InfoPanelView.infoDetails;
       this.isScrollLocked = false;
       return;
     }

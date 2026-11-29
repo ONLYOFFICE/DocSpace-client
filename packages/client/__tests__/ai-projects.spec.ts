@@ -733,7 +733,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Actions menu of an agent"
-    test("offers the Agent owner Share, Agent info, copy link, change owner and Delete agent, and neither Edit agent nor Leave agent", async ({
+    test("offers the Agent owner Share, Agent info, Rename, copy link, change owner and Delete agent, and neither Edit agent nor Leave agent", async ({
       page,
       baseUrl,
     }) => {
@@ -746,6 +746,7 @@ test.describe("AI Chat section", () => {
         .toEqual([
           "option_invite-users-to-room",
           "option_room-info",
+          "option_rename",
           "option_link-for-room-members",
           "option_change-room-owner",
           "option_delete",
@@ -758,7 +759,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Agent info"
-    test("opens the Info panel on Details from Agent info", async ({
+    test("opens the Info panel on Context from Agent info", async ({
       page,
       baseUrl,
     }) => {
@@ -768,9 +769,9 @@ test.describe("AI Chat section", () => {
       await openPageMenu(page);
       await page.locator("#option_room-info").click();
 
-      const details = page.getByTestId("info_details_tab");
-      await expect(details).toBeVisible();
-      await expect(details).toHaveAttribute("aria-selected", "true");
+      const context = page.getByTestId("info_context_tab");
+      await expect(context).toBeVisible();
+      await expect(context).toHaveAttribute("aria-selected", "true");
       // Beside the chat, not in place of it.
       await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
@@ -902,7 +903,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Actions menu of an agent"
-    test("offers an Agent manager Share, Agent info, copy link and Leave agent, without Edit agent, change owner or Delete agent", async ({
+    test("offers an Agent manager Share, Agent info, Rename, copy link and Leave agent, without Edit agent, change owner or Delete agent", async ({
       page,
       mockRequest,
       baseUrl,
@@ -918,6 +919,7 @@ test.describe("AI Chat section", () => {
         .toEqual([
           "option_invite-users-to-room",
           "option_room-info",
+          "option_rename",
           "option_link-for-room-members",
           "option_leave-room",
         ]);
@@ -998,7 +1000,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-info-panel, "Tabs of an agent"; "Content tab on an agent's page"
-    test("gives a Member's selected card Details and Context only, with Details shown", async ({
+    test("gives a Member's selected card Details and Context only, with Context shown", async ({
       page,
       baseUrl,
     }) => {
@@ -1011,7 +1013,7 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => infoPanelTabs(page))
         .toEqual(["info_details_tab", "info_context_tab"]);
-      await expect(page.getByTestId("info_details_tab")).toHaveAttribute(
+      await expect(page.getByTestId("info_context_tab")).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -1020,7 +1022,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-info-panel, "Tabs of an agent" ("Contacts was remembered")
-    test("falls back to Details for an agent after Contacts of a room was last open", async ({
+    test("shows an agent on Context after Contacts of a room was last open", async ({
       page,
       mockRequest,
       baseUrl,
@@ -1046,7 +1048,7 @@ test.describe("AI Chat section", () => {
       await expect(table(page)).toContainText(MEMBER_AGENT.title);
       await selectRow(page, MEMBER_AGENT.title);
 
-      await expect(page.getByTestId("info_details_tab")).toHaveAttribute(
+      await expect(page.getByTestId("info_context_tab")).toHaveAttribute(
         "aria-selected",
         "true",
       );

@@ -109,6 +109,20 @@ class InfoPanelStore {
    */
   skillView: InfoPanelViewType = InfoPanelView.infoDetails;
 
+  /**
+   * The tab an agent opens on: its Context, until another tab is picked for
+   * an agent. Kept apart from `roomsView`, so a tab picked for an agent does
+   * not follow the rooms, nor theirs an agent. Opening the panel puts it
+   * back on Context.
+   */
+  agentView: InfoPanelViewType = InfoPanelView.infoContext;
+
+  /**
+   * The tab a skill set or a knowledge base opens on: its Details, kept
+   * apart and put back as `agentView` is.
+   */
+  aiSourceRoomView: InfoPanelViewType = InfoPanelView.infoDetails;
+
   isScrollLocked = false;
 
   filesSettingsStore = {} as FilesSettingsStore;
@@ -174,9 +188,8 @@ class InfoPanelStore {
         Array.isArray(this.infoPanelSelection) &&
         this.infoPanelSelection.length === 0);
 
-    // An agent's page opens its panel on Details, as "Agent info" does
-    // (spec ai-agent-page, "Agent info"); Members, when the caller has it,
-    // comes last there.
+    // An agent keeps a tab of its own (`agentView`), which is put back on
+    // Context below; its page is not opened on Members as a room is.
     const selectedFolderIsAgentPage =
       this.selectedFolderStore?.roomType === RoomsType.AiProjectRoom;
 
@@ -191,6 +204,11 @@ class InfoPanelStore {
     } else {
       this.setView(InfoPanelView.infoDetails);
     }
+
+    // Whatever was picked for an agent, a skill set or a knowledge base
+    // before, the panel opens them on their own first tab.
+    this.agentView = InfoPanelView.infoContext;
+    this.aiSourceRoomView = InfoPanelView.infoDetails;
 
     this.isVisible = visiable;
     this.isScrollLocked = false;
@@ -215,7 +233,7 @@ class InfoPanelStore {
   updateInfoPanelMembers = async () => {
     if (
       !this.infoPanelRoomSelection ||
-      this.roomsView !== InfoPanelView.infoMembers
+      this.currentRoomsView !== InfoPanelView.infoMembers
     ) {
       return;
     }
@@ -264,7 +282,7 @@ class InfoPanelStore {
 
     if (isRoomSelection) {
       if (
-        this.roomsView === InfoPanelView.infoMembers &&
+        this.currentRoomsView === InfoPanelView.infoMembers &&
         this.infoPanelRoomSelection?.id === selection.id
       ) {
         void this.updateInfoPanelMembers();
@@ -407,7 +425,33 @@ class InfoPanelStore {
     this.roomsView = InfoPanelView.infoMembers;
     this.fileView = InfoPanelView.infoHistory;
     this.skillView = InfoPanelView.infoDetails;
+    this.agentView = InfoPanelView.infoContext;
+    this.aiSourceRoomView = InfoPanelView.infoDetails;
   };
+
+  /**
+   * Which room the panel shows keeps a tab of its own: an agent, or a skill
+   * set or knowledge base; `null` for every other room and for files.
+   */
+  private get ownTabRoomKind(): "agent" | "aiSource" | null {
+    const selection = this.infoPanelSelection;
+    if (!selection || Array.isArray(selection)) return null;
+    const { roomType } = selection as { roomType?: RoomsType };
+    if (roomType === RoomsType.AiProjectRoom) return "agent";
+    if (
+      roomType === RoomsType.InstructionsRoom ||
+      roomType === RoomsType.KnowledgeRoom
+    )
+      return "aiSource";
+    return null;
+  }
+
+  /** The tab of a room as the panel shows it: an agent's or an AI source room's own, else `roomsView`. */
+  get currentRoomsView(): InfoPanelViewType {
+    if (this.ownTabRoomKind === "agent") return this.agentView;
+    if (this.ownTabRoomKind === "aiSource") return this.aiSourceRoomView;
+    return this.roomsView;
+  }
 
   /** The panel shows a skill: a skill file of the selection or of the open skill set. */
   get isSkillSelected() {
@@ -424,6 +468,17 @@ class InfoPanelStore {
   setView = (view: InfoPanelViewType) => {
     if (this.isSkillSelected) {
       this.skillView = view;
+      this.isScrollLocked = false;
+      return;
+    }
+    // "Agent info" and its like name no tab: the room's own first one.
+    if (this.ownTabRoomKind === "agent") {
+      this.agentView = view || InfoPanelView.infoContext;
+      this.isScrollLocked = false;
+      return;
+    }
+    if (this.ownTabRoomKind === "aiSource") {
+      this.aiSourceRoomView = view || InfoPanelView.infoDetails;
       this.isScrollLocked = false;
       return;
     }
@@ -517,14 +572,14 @@ class InfoPanelStore {
 
   get isShareTabActive(): boolean {
     return (
-      this.roomsView === InfoPanelView.infoShare ||
+      this.currentRoomsView === InfoPanelView.infoShare ||
       this.currentFileView === InfoPanelView.infoShare
     );
   }
 
   get isDetailsTabActive(): boolean {
     return (
-      this.roomsView === InfoPanelView.infoDetails ||
+      this.currentRoomsView === InfoPanelView.infoDetails ||
       this.currentFileView === InfoPanelView.infoDetails
     );
   }

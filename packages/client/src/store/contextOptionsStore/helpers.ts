@@ -303,13 +303,14 @@ export const layoutRoomOptions = (
 
 // An agent's menu (ai-agent-page, "Actions menu of an agent" and "Actions
 // menu on a card"): select and open on a card, then Share agent and Agent
-// info, pin and notifications, copy link, change owner and Leave agent, and
-// Delete agent last after a separator. It offers no Edit agent.
+// info, Rename, pin and notifications, copy link, change owner and Leave
+// agent, and Delete agent last after a separator. It offers no Edit agent.
 const AGENT_HEAD_KEYS = ["select", "open"];
 const AGENT_OMITTED_KEYS = new Set(["edit-room"]);
 const AGENT_MAIN_KEYS = [
   "invite-users-to-room",
   "room-info",
+  "rename",
   "pin-room",
   "unpin-room",
   "mute-room",

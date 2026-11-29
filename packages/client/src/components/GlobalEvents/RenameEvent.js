@@ -38,6 +38,8 @@ import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getTitleWithoutExtension } from "@docspace/shared/utils";
+import { RoomsType } from "@docspace/shared/enums";
+import { errorMessage } from "SRC_DIR/store/AiProjectsStore";
 import Dialog from "./sub-components/Dialog";
 
 const RenameEvent = ({
@@ -49,6 +51,7 @@ const RenameEvent = ({
 
 	updateFile,
 	renameFolder,
+	renameProject,
 
 	completeAction,
 	clearActiveOperations,
@@ -91,6 +94,21 @@ const RenameEvent = ({
 				onCancel();
 
 				return completeAction(item, type);
+			}
+
+			// An agent is a room: its name is saved through its own store, which
+			// also renames it in the sidebar and in the chat's agents menu.
+			if (item.roomType === RoomsType.AiProjectRoom) {
+				try {
+					const project = await renameProject(item.id, value.trim());
+					if (project)
+						toastr.success(t("Common:AIProjectSaved", { name: project.title }));
+				} catch (err) {
+					toastr.error(errorMessage(err));
+				} finally {
+					onCancel();
+				}
+				return;
 			}
 			timerId = setTimeout(() => {
 				isFile ? addActiveItems([item.id]) : addActiveItems(null, [item.id]);
@@ -150,6 +168,7 @@ const RenameEvent = ({
 			type,
 			updateFile,
 			renameFolder,
+			renameProject,
 		],
 	);
 
@@ -174,6 +193,7 @@ export default inject(
 		selectedFolderStore,
 		uploadDataStore,
 		dialogsStore,
+		aiProjectsStore,
 	}) => {
 		const { addActiveItems, updateFile, renameFolder } = filesStore;
 
@@ -188,6 +208,7 @@ export default inject(
 			addActiveItems,
 			updateFile,
 			renameFolder,
+			renameProject: aiProjectsStore.renameProject,
 
 			completeAction,
 

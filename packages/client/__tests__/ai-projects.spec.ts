@@ -999,7 +999,7 @@ test.describe("AI Chat section", () => {
       );
     });
 
-    // Spec: ai-agent-info-panel, "Tabs of an agent"; "Content tab on an agent's page"
+    // Spec: ai-agent-info-panel, "Tabs of an agent"; "An agent opens on Context"; "Content tab on an agent's page"
     test("gives a Member's selected card Details and Context only, with Context shown", async ({
       page,
       baseUrl,
@@ -1021,7 +1021,7 @@ test.describe("AI Chat section", () => {
       await expect(page.getByTestId("info_context_tab")).toHaveText("Context");
     });
 
-    // Spec: ai-agent-info-panel, "Tabs of an agent" ("Contacts was remembered")
+    // Spec: ai-agent-info-panel, "An agent opens on Context" ("Contacts was remembered")
     test("shows an agent on Context after Contacts of a room was last open", async ({
       page,
       mockRequest,

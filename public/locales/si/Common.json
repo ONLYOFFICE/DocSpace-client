@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "සබැඳිය සූදානම් කෙරේ: ගොනු {{total}} න් {{processed}}",
   "PrivateLinkRevokeDescription": "සබැඳිය ක්‍රියා කිරීම නවතිනු ඇත. එය හරහා දැනටමත් විවෘත කළ හෝ බාගත් සියල්ල එය විවෘත කළ අය සතුව පවතී.",
   "PrivateLinkSignInRequired": "මෙම සබැඳිය {{productName}} පරිශීලකයින් සඳහා පමණි. පුරනය වී, ඉන්පසු සබැඳිය නැවත විවෘත කරන්න.",
-  "PrivateLinksDownloadRestricted": "මෙම කාමරයේ බාගැනීම සීමා කර ඇති තාක් බාහිර සබැඳි ක්‍රියා නොකරයි. සීමාව අක්‍රිය කළ පසු ඒවා නැවත ක්‍රියා කරයි.",
   "PrivateOwnerEncryptionHint": "මෙම කාමරයේ දැනටමත් සාමාජිකයන් වන සහ සංකේතාංකනය සකසා ඇති පරිශීලකයන්ට පමණක් හිමිකරු විය හැකිය.",
   "PrivateRoomConvertNotSupported": "පරිවර්තනය අවශ්‍ය ගොනු පෞද්ගලික කාමරයේ තවමත් විවෘත කළ නොහැක.",
   "PrivateRoomCreateNotSupported": "පෞද්ගලික කාමරයක .{{extension}} දිගුව සහිත ගොනු සෑදිය නොහැක.",

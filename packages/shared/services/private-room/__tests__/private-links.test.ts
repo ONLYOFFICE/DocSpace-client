@@ -54,7 +54,6 @@ import {
   getPrivateLinkAddress,
   readPrivateLinkAddress,
   shareLinkSecretsWithManagers,
-  arePrivateLinksClosed,
   PrivateLinkAddressError,
   editPrivateItemLink,
   getPrivateLinkNeed,
@@ -173,7 +172,7 @@ describe("canManagePrivateRoomLinks", () => {
     expect(canManagePrivateRoomLinks(room(RoomsType.CustomRoom))).toBe(true);
   });
 
-  it("Room of a type without room links", () => {
+  it("Other room type", () => {
     expect(canManagePrivateRoomLinks(room(RoomsType.EditingRoom))).toBe(false);
     expect(canManagePrivateRoomLinks(room(RoomsType.VirtualDataRoom))).toBe(
       false,
@@ -197,30 +196,6 @@ describe("getPrivateLinkNeed", () => {
     expect(getPrivateLinkNeed(file, { expirationDate: "2030-01-01" })).toBe(
       null,
     );
-  });
-});
-
-describe("arePrivateLinksClosed", () => {
-  it("Restriction on", () => {
-    expect(
-      arePrivateLinksClosed({
-        roomType: RoomsType.VirtualDataRoom,
-        denyDownload: true,
-      }),
-    ).toBe(true);
-  });
-
-  it("Restriction turned off, and a room of another type", () => {
-    expect(
-      arePrivateLinksClosed({
-        roomType: RoomsType.VirtualDataRoom,
-        denyDownload: false,
-      }),
-    ).toBe(false);
-    expect(
-      arePrivateLinksClosed({ roomType: RoomsType.CustomRoom, denyDownload: true }),
-    ).toBe(false);
-    expect(arePrivateLinksClosed(null)).toBe(false);
   });
 });
 

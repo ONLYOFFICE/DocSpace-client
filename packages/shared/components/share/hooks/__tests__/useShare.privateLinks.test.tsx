@@ -277,29 +277,6 @@ describe("useShare: links of a private item", () => {
     expect(copyShareLink).not.toHaveBeenCalled();
   });
 
-  it("Restriction on: no link is created or copied, and the reason is named", async () => {
-    const wrapped = link("1", {
-      linkSecretWrap: { publicKeyId: "key-1", wrap: "wrap" },
-    });
-    render(
-      <Links
-        props={propsOf({ fileLinkProps: [wrapped], privateLinksClosed: true })}
-      />,
-    );
-
-    expect(
-      screen.queryByTestId("info_panel_share_add_link_button"),
-    ).toBeNull();
-    fireEvent.click(screen.getByText("Link 1"));
-
-    await vi.waitFor(() =>
-      expect(toastr.warning).toHaveBeenCalledWith(
-        "Common:PrivateLinksDownloadRestricted",
-      ),
-    );
-    expect(links.address).not.toHaveBeenCalled();
-  });
-
   it("External sharing restricted for the portal, with existing links blocked", async () => {
     const wrapped = link("1", {
       internal: false,

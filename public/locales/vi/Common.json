@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Đang chuẩn bị liên kết: {{processed}} trên {{total}} tệp",
   "PrivateLinkRevokeDescription": "Liên kết sẽ ngừng hoạt động. Mọi thứ đã được mở hoặc tải xuống qua liên kết vẫn thuộc về những người đã mở.",
   "PrivateLinkSignInRequired": "Liên kết này chỉ dành cho người dùng {{productName}}. Hãy đăng nhập, sau đó mở lại liên kết.",
-  "PrivateLinksDownloadRestricted": "Liên kết ngoài không hoạt động khi việc tải xuống bị hạn chế trong phòng này. Chúng sẽ hoạt động trở lại khi hạn chế được tắt.",
   "PrivateOwnerEncryptionHint": "Chỉ những người dùng đã là thành viên của phòng này và đã thiết lập mã hoá mới có thể trở thành chủ sở hữu.",
   "PrivateRoomConvertNotSupported": "Chưa thể mở các tệp cần chuyển đổi trong phòng riêng tư.",
   "PrivateRoomCreateNotSupported": "Không thể tạo tệp có phần mở rộng .{{extension}} trong phòng riêng tư.",

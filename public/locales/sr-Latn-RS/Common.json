@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Priprema linka: {{processed}} od {{total}} datoteka",
   "PrivateLinkRevokeDescription": "Link će prestati da radi. Sve što je već otvoreno ili preuzeto preko njega ostaje kod osoba koje su to otvorile.",
   "PrivateLinkSignInRequired": "Ovaj link je namenjen samo korisnicima {{productName}}. Prijavi se, a zatim ponovo otvori link.",
-  "PrivateLinksDownloadRestricted": "Spoljni linkovi ne rade dok je preuzimanje u ovoj sobi ograničeno. Ponovo će raditi kada ograničenje bude isključeno.",
   "PrivateOwnerEncryptionHint": "Vlasnik može postati samo korisnik koji je već član ove sobe i koji je podesio šifrovanje.",
   "PrivateRoomConvertNotSupported": "Fajlovi koji zahtevaju konverziju još uvek ne mogu da se otvore u privatnoj sobi.",
   "PrivateRoomCreateNotSupported": "Datoteke sa ekstenzijom .{{extension}} ne mogu se kreirati u privatnoj sobi.",

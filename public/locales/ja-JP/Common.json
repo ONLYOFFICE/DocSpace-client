@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "リンクを準備中: {{processed}}/{{total}} ファイル",
   "PrivateLinkRevokeDescription": "リンクは機能しなくなります。このリンクを通じてすでに開かれた、またはダウンロードされたものは、開いた人の手元に残ります。",
   "PrivateLinkSignInRequired": "このリンクは {{productName}} のユーザー専用です。サインインしてから、もう一度リンクを開いてください。",
-  "PrivateLinksDownloadRestricted": "このルームでダウンロードが制限されている間、外部リンクは機能しません。制限が解除されると、再び機能するようになります。",
   "PrivateOwnerEncryptionHint": "このルームのメンバーであり、かつ暗号化を設定済みのユーザーのみが所有者になれます。",
   "PrivateRoomConvertNotSupported": "変換が必要なファイルはプライベートルームではまだ開けません。",
   "PrivateRoomCreateNotSupported": "プライベートルームでは拡張子 .{{extension}} のファイルを作成できません。",

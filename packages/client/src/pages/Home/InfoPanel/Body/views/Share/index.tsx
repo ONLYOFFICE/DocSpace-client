@@ -41,7 +41,6 @@ import { ShareEventName } from "@docspace/shared/components/share/Share.constant
 
 import { FolderType } from "@docspace/shared/enums";
 import {
-  arePrivateLinksClosed,
   canManagePrivateLinks,
 } from "@docspace/shared/services/private-room/private-links";
 
@@ -161,9 +160,6 @@ export default inject<TStore>(
           infoPanelStore.infoPanelRoomSelection,
           filesSettingsStore.privateRoomLinks,
         ),
-      privateLinksClosed: arePrivateLinksClosed(
-        infoPanelStore.infoPanelRoomSelection,
-      ),
     };
   },
 )(observer(WrapperShare as FC<ExternalShareProps>));

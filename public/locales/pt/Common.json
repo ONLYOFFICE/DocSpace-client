@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "A preparar a ligação: {{processed}} de {{total}} ficheiros",
   "PrivateLinkRevokeDescription": "A ligação deixará de funcionar. Tudo o que já foi aberto ou transferido através dela fica com as pessoas que o abriram.",
   "PrivateLinkSignInRequired": "Esta ligação destina-se apenas a utilizadores do {{productName}}. Inicie sessão e abra novamente a ligação.",
-  "PrivateLinksDownloadRestricted": "As ligações externas não funcionam enquanto a transferência estiver restringida nesta sala. Voltarão a funcionar quando a restrição for desativada.",
   "PrivateOwnerEncryptionHint": "Apenas os utilizadores que já são membros desta sala e configuraram a encriptação podem tornar-se proprietários.",
   "PrivateRoomConvertNotSupported": "Os ficheiros que necessitam de conversão ainda não podem ser abertos numa sala privada.",
   "PrivateRoomCreateNotSupported": "Não é possível criar ficheiros com a extensão .{{extension}} numa sala privada.",

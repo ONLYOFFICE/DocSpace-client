@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Keçid hazırlanır: {{processed}} / {{total}} fayl",
   "PrivateLinkRevokeDescription": "Keçid işləməyəcək. Onun vasitəsilə artıq açılmış və ya endirilmiş hər şey onu açan şəxslərdə qalır.",
   "PrivateLinkSignInRequired": "Bu keçid yalnız {{productName}} istifadəçiləri üçündür. Daxil olun, sonra keçidi yenidən açın.",
-  "PrivateLinksDownloadRestricted": "Bu otaqda yükləmə məhdudlaşdırıldığı müddətdə xarici keçidlər işləmir. Məhdudiyyət söndürüldükdən sonra onlar yenidən işləyəcək.",
   "PrivateOwnerEncryptionHint": "Yalnız bu otağın üzvü olan və şifrələməni quraşdırmış istifadəçilər sahib ola bilər.",
   "PrivateRoomConvertNotSupported": "Çevrilməsi tələb olunan fayllar şəxsi otaqda hələ açıla bilmir.",
   "PrivateRoomCreateNotSupported": "Şəxsi otaqda .{{extension}} uzantılı fayllar yaradıla bilməz.",

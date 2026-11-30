@@ -282,7 +282,7 @@ describe("Members tab of a room selected in a list", () => {
     ).toBeNull();
   });
 
-  it("Room of a type without room links", () => {
+  it("Other room type", () => {
     renderMembersOf(
       listItemOf(privateRoomDto({ roomType: RoomsType.EditingRoom })),
     );

@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Saites sagatavošana: {{processed}} no {{total}} failiem",
   "PrivateLinkRevokeDescription": "Saite pārstās darboties. Viss, kas ar to jau ir atvērts vai lejupielādēts, paliek pie cilvēkiem, kuri to atvēra.",
   "PrivateLinkSignInRequired": "Šī saite ir paredzēta tikai {{productName}} lietotājiem. Pierakstieties un pēc tam atveriet saiti vēlreiz.",
-  "PrivateLinksDownloadRestricted": "Ārējās saites nedarbojas, kamēr šajā telpā ir ierobežota lejupielāde. Tās atkal darbosies, kad ierobežojums tiks izslēgts.",
   "PrivateOwnerEncryptionHint": "Par īpašnieku var kļūt tikai lietotāji, kuri jau ir šīs telpas dalībnieki un ir iestatījuši šifrēšanu.",
   "PrivateRoomConvertNotSupported": "Failus, kuriem nepieciešama konvertēšana, privātajā telpā vēl nevar atvērt.",
   "PrivateRoomCreateNotSupported": "Privātajā telpā nevar izveidot failus ar paplašinājumu .{{extension}}.",

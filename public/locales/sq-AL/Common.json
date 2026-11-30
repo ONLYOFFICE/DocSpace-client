@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Po përgatitet lidhja: {{processed}} nga {{total}} skedarë",
   "PrivateLinkRevokeDescription": "Lidhja do të pushojë së funksionuari. Gjithçka që është hapur ose shkarkuar tashmë përmes saj mbetet te personat që e kanë hapur.",
   "PrivateLinkSignInRequired": "Kjo lidhje është vetëm për përdoruesit e {{productName}}. Identifikohuni, pastaj hapeni përsëri lidhjen.",
-  "PrivateLinksDownloadRestricted": "Lidhjet e jashtme nuk funksionojnë ndërsa shkarkimi është i kufizuar në këtë dhomë. Ato do të funksionojnë sërish kur kufizimi të çaktivizohet.",
   "PrivateOwnerEncryptionHint": "Vetëm përdoruesit që janë tashmë anëtarë të kësaj dhome dhe kanë konfiguruar enkriptimin mund të bëhen pronarë.",
   "PrivateRoomConvertNotSupported": "Skedarët që kërkojnë konvertim nuk mund të hapen ende në një dhomë private.",
   "PrivateRoomCreateNotSupported": "Skedarët me prapashtesën .{{extension}} nuk mund të krijohen në një dhomë private.",

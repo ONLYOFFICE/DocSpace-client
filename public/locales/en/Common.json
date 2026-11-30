@@ -1956,7 +1956,6 @@
   "PrivateLinkPreparing": "Preparing the link: {{processed}} of {{total}} files",
   "PrivateLinkRevokeDescription": "The link will stop working. Anything already opened or downloaded through it stays with the people who opened it.",
   "PrivateLinkSignInRequired": "This link is for {{productName}} users only. Sign in, then open the link again.",
-  "PrivateLinksDownloadRestricted": "External links do not work while downloading is restricted in this room. They will work again once the restriction is turned off.",
   "PrivateOwnerEncryptionHint": "Only users who are already members of this room and have set up encryption can become the owner.",
   "PrivateRoomConvertNotSupported": "Files that need conversion cannot be opened in a private room yet.",
   "PrivateRoomCreateNotSupported": "Files with the .{{extension}} extension cannot be created in a private room.",

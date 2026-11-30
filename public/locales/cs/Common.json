@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Příprava odkazu: {{processed}} z {{total}} souborů",
   "PrivateLinkRevokeDescription": "Odkaz přestane fungovat. Vše, co již bylo jeho prostřednictvím otevřeno nebo staženo, zůstane lidem, kteří to otevřeli.",
   "PrivateLinkSignInRequired": "Tento odkaz je určen pouze pro uživatele {{productName}}. Přihlaste se a poté odkaz otevřete znovu.",
-  "PrivateLinksDownloadRestricted": "Externí odkazy nefungují, dokud je v této místnosti omezeno stahování. Po vypnutí omezení budou opět fungovat.",
   "PrivateOwnerEncryptionHint": "Vlastníkem se mohou stát pouze uživatelé, kteří již jsou členy této místnosti a mají nastavené šifrování.",
   "PrivateRoomConvertNotSupported": "Soubory, které vyžadují konverzi, zatím nelze v soukromé místnosti otevřít.",
   "PrivateRoomCreateNotSupported": "Soubory s příponou .{{extension}} nelze v soukromé místnosti vytvořit.",

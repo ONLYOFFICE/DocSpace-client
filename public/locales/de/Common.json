@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Link wird vorbereitet: {{processed}} von {{total}} Dateien",
   "PrivateLinkRevokeDescription": "Der Link funktioniert dann nicht mehr. Alles, was bereits über ihn geöffnet oder heruntergeladen wurde, bleibt bei den Personen, die es geöffnet haben.",
   "PrivateLinkSignInRequired": "Dieser Link ist nur für Benutzer von {{productName}} bestimmt. Melden Sie sich an und öffnen Sie den Link dann erneut.",
-  "PrivateLinksDownloadRestricted": "Externe Links funktionieren nicht, solange das Herunterladen in diesem Raum eingeschränkt ist. Sie funktionieren wieder, sobald die Einschränkung aufgehoben wird.",
   "PrivateOwnerEncryptionHint": "Nur Benutzer, die bereits Mitglied dieses Raums sind und die Verschlüsselung eingerichtet haben, können Eigentümer werden.",
   "PrivateRoomConvertNotSupported": "Dateien, die konvertiert werden müssen, können in einem privaten Raum noch nicht geöffnet werden.",
   "PrivateRoomCreateNotSupported": "Dateien mit der Erweiterung .{{extension}} können in einem privaten Raum nicht erstellt werden.",

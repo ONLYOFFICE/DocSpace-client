@@ -1962,7 +1962,6 @@
   "PrivateLinkPreparing": "Preparazione del link: {{processed}} di {{total}} file",
   "PrivateLinkRevokeDescription": "Il collegamento smetterà di funzionare. Tutto ciò che è già stato aperto o scaricato tramite esso resta a chi lo ha aperto.",
   "PrivateLinkSignInRequired": "Questo collegamento è riservato agli utenti di {{productName}}. Accedi, quindi apri di nuovo il collegamento.",
-  "PrivateLinksDownloadRestricted": "I collegamenti esterni non funzionano finché il download è limitato in questa stanza. Torneranno a funzionare quando la restrizione verrà disattivata.",
   "PrivateOwnerEncryptionHint": "Solo gli utenti che sono già membri di questa stanza e che hanno configurato la crittografia possono diventare proprietari.",
   "PrivateRoomConvertNotSupported": "I file che richiedono la conversione non possono ancora essere aperti in una stanza privata.",
   "PrivateRoomCreateNotSupported": "Non è possibile creare file con estensione .{{extension}} in una stanza privata.",

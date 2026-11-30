@@ -227,17 +227,6 @@ export class PrivateLinkAddressError extends Error {
   }
 }
 
-/**
- * Whether the links of the room's items are closed by the room itself: a
- * Virtual Data Room that restricts downloading serves none and takes none.
- *
- * Spec: private-rooms/room-membership, "No link in a private virtual data room that restricts downloading"
- */
-export const arePrivateLinksClosed = (
-  room: Pick<TRoom, "roomType" | "denyDownload"> | null | undefined,
-): boolean =>
-  room?.roomType === RoomsType.VirtualDataRoom && room.denyDownload === true;
-
 /** Opens the wrap of a link's secret the server holds for the caller. */
 async function openOwnSecretWrap(
   item: TPrivateLinkItem,

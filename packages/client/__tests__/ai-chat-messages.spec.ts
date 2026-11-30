@@ -205,7 +205,7 @@ const openDefaultChat = async (page: Page, baseUrl: string) => {
 /** The agent's page, its chat filling the section. */
 const openAgentChat = async (page: Page, baseUrl: string, id: number) => {
   await page.goto(`${baseUrl}${agentUrl(id)}`);
-  await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+  await expect(page.getByTestId("chat-intro")).toBeVisible();
 };
 
 const openConversation = async (page: Page, threadId: string) => {

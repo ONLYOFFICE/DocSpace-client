@@ -19,7 +19,7 @@ The Backend tasks are done in `../server` by the backend team, on its own branch
   - 2026-11-26, later, done: the same run in a browser that is not signed in showed the name and the text of the document in the view mode, recorded in design.md. The answer is yes by the run; the Document Server team was not asked
 - [x] 0.4 Get from design the two screens the existing link controls lack, the notice at the creation of a link and the page of a visitor with its password prompt and its "copied incompletely" state. Verify: the screens linked from design.md
   - 2026-11-16: the deltas no longer wait for this task. The main requirements that hide the Share tab and the link entries of the menus for private items are modified in the deltas of `room-membership` and `file-operations`, since the owner decided to use the link controls ordinary items have
-  - 2026-11-30: done without a designer, from the owner's canvas of private-room scenarios (design decision 33): the page of a visitor after boards `MixVisPassword`, `MixVisWrong`, `MixVisIncomplete`, `MixVisGone`, `MixVisExpired`, `MixVisSignIn` and `MixVisAttempts`, in the light and the dark theme and on a phone; the notice after board `NoticeB`, as text in the settings of a link and in the toast of a copy
+  - 2026-11-30: done without a designer, from the owner's canvas of private-room scenarios (design decision 33): the page of a visitor after boards `MixVisPassword`, `MixVisWrong`, `MixVisIncomplete`, `MixVisGone`, `MixVisExpired`, `MixVisSignIn` and `MixVisAttempts`, in the light and the dark theme and on a phone; the notice as text in the settings of a link of a private item; the early variants of the canvas (`NoticeB`, `NoticeC`, `Visitor*`) are not used
 
 ## 1. Server
 

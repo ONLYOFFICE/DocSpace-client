@@ -49,7 +49,7 @@ import {
   aiAgentLeaveHandler,
   aiAgentSkillsRefusedHandler,
   aiAgentPinHandlers,
-  aiPinnedProjectRooms,
+  aiHubRootProjectRooms,
   aiProjectMock,
   AiProjectMockAccess,
   AI_HUB_ROOMS,
@@ -93,7 +93,7 @@ const table = (page: Page) => page.getByTestId("table-body");
 
 const sidebar = (page: Page) => page.locator("#article-container");
 
-/** The entry of a pinned agent, listed under Agents in the sidebar. */
+/** The entry of an agent listed under Agents in the sidebar. */
 const sidebarAgent = (page: Page, id: number) =>
   sidebar(page).locator(`[data-item-id="ai-nested-project-${id}"]`);
 
@@ -405,19 +405,18 @@ test.describe("AI Chat section", () => {
 
       await page.getByTestId("ai-project-submit").click();
 
-      // The new agent's page opens, with the picture as its logo.
+      // The new agent's page opens on its chat.
       await expect(page).toHaveURL(/\/ai-rooms\/777100\/filter/);
-      const intro = page.getByTestId("ai-project-intro");
-      await expect(intro).toBeVisible();
-      await expect(intro).toContainText("Sales");
-      await expect(intro.getByTestId("room-icon-image")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
   });
 
-  test.describe("the pinned agents of the sidebar", () => {
+  test.describe("the agents of the sidebar", () => {
     const [PINNED_AGENT, UNPINNED_AGENT] = AI_PROJECTS;
+    const sidebarAgents = (page: Page) =>
+      sidebar(page).locator('[data-item-id^="ai-nested-project-"]');
 
-    test("lists the agents the user pinned under Agents, and opens one on its page", async ({
+    test("lists the agents under Agents, the pinned one first, and opens one on its page", async ({
       page,
       mockRequest,
       baseUrl,
@@ -426,7 +425,7 @@ test.describe("AI Chat section", () => {
       mockRequest.use(
         selfByTypeHandler(TEST_PORT, "owner"),
         rootHandler(TEST_PORT, {
-          pinnedAiProjects: () => aiPinnedProjectRooms(projects),
+          aiHubRootProjects: () => aiHubRootProjectRooms(projects),
         }),
         ...aiSectionsHandlers(TEST_PORT, projects),
       );
@@ -434,23 +433,25 @@ test.describe("AI Chat section", () => {
       await page.goto(`${baseUrl}${AGENTS_URL}`);
       await expect(table(page)).toBeVisible();
 
-      // The pinned agent alone: the others stay on the Agents list.
-      await expect(sidebarAgent(page, PINNED_AGENT.id)).toContainText(
+      // Every agent of the list, as it holds fewer than five: the pinned
+      // one first, then the others.
+      await expect(sidebarAgents(page)).toHaveCount(projects.length);
+      await expect(sidebarAgents(page).first()).toContainText(
         PINNED_AGENT.title,
       );
-      await expect(
-        sidebar(page).locator('[data-item-id^="ai-nested-project-"]'),
-      ).toHaveCount(1);
+      await expect(sidebarAgent(page, UNPINNED_AGENT.id)).toContainText(
+        UNPINNED_AGENT.title,
+      );
 
       await sidebarAgent(page, PINNED_AGENT.id).click();
 
       await expect(page).toHaveURL(
         new RegExp(`/ai-rooms/${PINNED_AGENT.id}/filter`),
       );
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
-    test("lists no agent while none is pinned", async ({
+    test("lists no agent while the section has none", async ({
       page,
       mockRequest,
       baseUrl,
@@ -466,12 +467,10 @@ test.describe("AI Chat section", () => {
         sidebar(page).getByText("Agents", { exact: true }),
       ).toBeVisible();
 
-      await expect(
-        sidebar(page).locator('[data-item-id^="ai-nested-project-"]'),
-      ).toHaveCount(0);
+      await expect(sidebarAgents(page)).toHaveCount(0);
     });
 
-    test("adds an agent pinned from its menu, and drops one that is unpinned", async ({
+    test("moves an agent pinned from its menu up, and one that is unpinned down", async ({
       page,
       mockRequest,
       baseUrl,
@@ -480,7 +479,7 @@ test.describe("AI Chat section", () => {
       mockRequest.use(
         selfByTypeHandler(TEST_PORT, "owner"),
         rootHandler(TEST_PORT, {
-          pinnedAiProjects: () => aiPinnedProjectRooms(projects),
+          aiHubRootProjects: () => aiHubRootProjectRooms(projects),
         }),
         ...aiSectionsHandlers(TEST_PORT, projects),
         ...aiAgentPinHandlers(TEST_PORT, projects),
@@ -488,8 +487,10 @@ test.describe("AI Chat section", () => {
 
       await page.goto(`${baseUrl}${AGENTS_URL}`);
       await expect(table(page)).toBeVisible();
-      await expect(sidebarAgent(page, PINNED_AGENT.id)).toBeVisible();
-      await expect(sidebarAgent(page, UNPINNED_AGENT.id)).toHaveCount(0);
+      await expect(sidebarAgents(page)).toHaveCount(projects.length);
+      await expect(sidebarAgents(page).first()).toContainText(
+        PINNED_AGENT.title,
+      );
 
       await rowOf(page, UNPINNED_AGENT.title)
         .getByTestId("context-menu-button")
@@ -497,10 +498,13 @@ test.describe("AI Chat section", () => {
         .click();
       await page.locator("#option_pin-room").click();
 
-      await expect(sidebarAgent(page, UNPINNED_AGENT.id)).toContainText(
+      // Both are pinned now, in the order of the list.
+      await expect(sidebarAgents(page).nth(1)).toContainText(
         UNPINNED_AGENT.title,
       );
-      await expect(sidebarAgent(page, PINNED_AGENT.id)).toBeVisible();
+      await expect(sidebarAgents(page).first()).toContainText(
+        PINNED_AGENT.title,
+      );
 
       await rowOf(page, PINNED_AGENT.title)
         .getByTestId("context-menu-button")
@@ -508,8 +512,12 @@ test.describe("AI Chat section", () => {
         .click();
       await page.locator("#option_unpin-room").click();
 
-      await expect(sidebarAgent(page, PINNED_AGENT.id)).toHaveCount(0);
-      await expect(sidebarAgent(page, UNPINNED_AGENT.id)).toBeVisible();
+      // The one still pinned leads; the unpinned one stays listed.
+      await expect(sidebarAgents(page).first()).toContainText(
+        UNPINNED_AGENT.title,
+      );
+      await expect(sidebarAgent(page, PINNED_AGENT.id)).toBeVisible();
+      await expect(sidebarAgents(page)).toHaveCount(projects.length);
     });
   });
 
@@ -618,11 +626,12 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(`/ai-rooms/${AI_PROJECT_WITH_SOURCES.id}/filter`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agents-list, "Category row"; "Choosing a category"
-    test("narrows the agents to a category from the row under the filter", async ({
+    // Skipped while the Templates tab is hidden (AI_TEMPLATES_ENABLED in helpers/aiWorkspace.ts).
+    test.skip("narrows the agents to a category from the row under the filter", async ({
       page,
       baseUrl,
     }) => {
@@ -669,29 +678,23 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(`/ai-rooms/${AI_PROJECT_WITH_SOURCES.id}/filter`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agent-page, "No sources column on the page"
-    test("shows the chat with the agent's skill sets and knowledge bases in its intro, with no sources column", async ({
+    test("shows the chat with the default intro, without the agent's skill sets and knowledge bases in it, and with no sources column", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
 
-      const intro = page.getByTestId("ai-project-intro");
+      // The empty chat of an agent opens as any chat does: the default
+      // illustration, not the agent's logo, model and linked rooms.
+      const intro = page.getByTestId("chat-intro");
       await expect(intro).toBeVisible();
-      await expect(intro).toContainText(AI_PROJECT_WITH_SOURCES.title);
-
-      const skillSets = page.getByTestId("ai-project-intro-instructions");
-      for (const room of AI_PROJECT_WITH_SOURCES.aiProject.instructionsRooms) {
-        await expect(skillSets).toContainText(room.title);
-      }
-
-      const knowledgeBases = page.getByTestId("ai-project-intro-knowledge");
-      for (const room of AI_PROJECT_WITH_SOURCES.aiProject.knowledgeRooms) {
-        await expect(knowledgeBases).toContainText(room.title);
-      }
+      await expect(page.getByTestId("ai-project-intro")).toHaveCount(0);
+      await expect(page.getByTestId("ai-project-intro-instructions")).toHaveCount(0);
+      await expect(page.getByTestId("ai-project-intro-knowledge")).toHaveCount(0);
 
       // Nothing beside the chat: the column's cards and their expanders are gone.
       await expect(page.getByTestId("ai-project-instructions")).toHaveCount(0);
@@ -714,15 +717,13 @@ test.describe("AI Chat section", () => {
       ]);
     });
 
-    test("leaves the sources out of the intro of an agent without skill sets or knowledge bases", async ({
+    test("shows the default intro in the chat of an agent without skill sets or knowledge bases", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITHOUT_SOURCES.id)}`);
 
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
-      await expect(page.getByTestId("ai-project-intro-instructions")).toHaveCount(0);
-      await expect(page.getByTestId("ai-project-intro-knowledge")).toHaveCount(0);
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await expectScreenshot(page, [
         "desktop",
@@ -732,12 +733,12 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Actions menu of an agent"
-    test("offers the Agent owner Share, Agent info, copy link, change owner and Delete agent, and neither Edit agent nor Leave agent", async ({
+    test("offers the Agent owner Share, Agent info, Rename, copy link, change owner and Delete agent, and neither Edit agent nor Leave agent", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await expect
@@ -745,6 +746,7 @@ test.describe("AI Chat section", () => {
         .toEqual([
           "option_invite-users-to-room",
           "option_room-info",
+          "option_rename",
           "option_link-for-room-members",
           "option_change-room-owner",
           "option_delete",
@@ -757,21 +759,21 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Agent info"
-    test("opens the Info panel on Details from Agent info", async ({
+    test("opens the Info panel on Context from Agent info", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_room-info").click();
 
-      const details = page.getByTestId("info_details_tab");
-      await expect(details).toBeVisible();
-      await expect(details).toHaveAttribute("aria-selected", "true");
+      const context = page.getByTestId("info_context_tab");
+      await expect(context).toBeVisible();
+      await expect(context).toHaveAttribute("aria-selected", "true");
       // Beside the chat, not in place of it.
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
     });
 
     // Spec: ai-agent-page, "Delete agent from its page"; ai-agent-naming, "Agent dialogs use the agent texts"
@@ -787,7 +789,7 @@ test.describe("AI Chat section", () => {
       );
 
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITH_SOURCES.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_delete").click();
@@ -901,7 +903,7 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agent-page, "Actions menu of an agent"
-    test("offers an Agent manager Share, Agent info, copy link and Leave agent, without Edit agent, change owner or Delete agent", async ({
+    test("offers an Agent manager Share, Agent info, Rename, copy link and Leave agent, without Edit agent, change owner or Delete agent", async ({
       page,
       mockRequest,
       baseUrl,
@@ -917,6 +919,7 @@ test.describe("AI Chat section", () => {
         .toEqual([
           "option_invite-users-to-room",
           "option_room-info",
+          "option_rename",
           "option_link-for-room-members",
           "option_leave-room",
         ]);
@@ -956,7 +959,7 @@ test.describe("AI Chat section", () => {
       );
 
       await page.goto(`${baseUrl}${agentUrl(MEMBER_AGENT.id)}`);
-      await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+      await expect(page.getByTestId("chat-intro")).toBeVisible();
 
       await openPageMenu(page);
       await page.locator("#option_leave-room").click();
@@ -996,8 +999,8 @@ test.describe("AI Chat section", () => {
       );
     });
 
-    // Spec: ai-agent-info-panel, "Tabs of an agent"; "Content tab on an agent's page"
-    test("gives a Member's selected card Details and Context only, with Details shown", async ({
+    // Spec: ai-agent-info-panel, "Tabs of an agent"; "An agent opens on Context"; "Content tab on an agent's page"
+    test("gives a Member's selected card Details and Context only, with Context shown", async ({
       page,
       baseUrl,
     }) => {
@@ -1010,7 +1013,7 @@ test.describe("AI Chat section", () => {
       await expect
         .poll(() => infoPanelTabs(page))
         .toEqual(["info_details_tab", "info_context_tab"]);
-      await expect(page.getByTestId("info_details_tab")).toHaveAttribute(
+      await expect(page.getByTestId("info_context_tab")).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -1018,8 +1021,8 @@ test.describe("AI Chat section", () => {
       await expect(page.getByTestId("info_context_tab")).toHaveText("Context");
     });
 
-    // Spec: ai-agent-info-panel, "Tabs of an agent" ("Contacts was remembered")
-    test("falls back to Details for an agent after Contacts of a room was last open", async ({
+    // Spec: ai-agent-info-panel, "An agent opens on Context" ("Contacts was remembered")
+    test("shows an agent on Context after Contacts of a room was last open", async ({
       page,
       mockRequest,
       baseUrl,
@@ -1045,7 +1048,7 @@ test.describe("AI Chat section", () => {
       await expect(table(page)).toContainText(MEMBER_AGENT.title);
       await selectRow(page, MEMBER_AGENT.title);
 
-      await expect(page.getByTestId("info_details_tab")).toHaveAttribute(
+      await expect(page.getByTestId("info_context_tab")).toHaveAttribute(
         "aria-selected",
         "true",
       );

@@ -45,7 +45,6 @@ import {
   quotaHandler,
   selfByTypeHandler,
   settingsHandler,
-  tariffHandler,
   TARIFF_DUE_DATE_EXPIRED,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
@@ -75,25 +74,6 @@ export const jsonResponse = (response: unknown) =>
   new Response(
     JSON.stringify({ response, count: 1, status: 0, statusCode: 200 }),
   );
-
-// The shared tariff handler only produces Paid or Delay.
-export const unpaidTariffHandler = () =>
-  http.get(apiUrl(PATH_TARIFF), () => {
-    const body = tariffSuccess(
-      false,
-      false,
-      false,
-      false,
-      TARIFF_DUE_DATE_EXPIRED,
-    );
-
-    return new Response(
-      JSON.stringify({
-        ...body,
-        response: { ...body.response, state: TariffState.NotPaid },
-      }),
-    );
-  });
 
 // An object balance marks the wallet as topped up before (wasFirstTopUp).
 export const balanceHandler = (amount = 50) =>
@@ -144,18 +124,27 @@ const customerInfoHandler = (
     }),
   );
 
-const tariffHandlerFor = (state: TariffKind) => {
-  if (state === "unpaid") return unpaidTariffHandler();
+const tariffStateHandler = (state: TariffKind, restricted?: boolean) =>
+  http.get(apiUrl(PATH_TARIFF), () => {
+    const body = tariffSuccess(
+      false,
+      state === "grace",
+      false,
+      false,
+      TARIFF_DUE_DATE_EXPIRED,
+    );
 
-  return tariffHandler(
-    TEST_PORT,
-    false,
-    state === "grace",
-    false,
-    false,
-    TARIFF_DUE_DATE_EXPIRED,
-  );
-};
+    return new Response(
+      JSON.stringify({
+        ...body,
+        response: {
+          ...body.response,
+          ...(state === "unpaid" ? { state: TariffState.NotPaid } : {}),
+          ...(restricted === undefined ? {} : { restricted }),
+        },
+      }),
+    );
+  });
 
 export const useSaasBilling = (
   mockRequest: WorkerFixture,
@@ -167,6 +156,7 @@ export const useSaasBilling = (
     card = "active",
     isDelayedPaymentMethod = false,
     year = false,
+    restricted,
   }: {
     user?: UserKind;
     payer?: PayerKind;
@@ -176,6 +166,7 @@ export const useSaasBilling = (
     /** the deposit is accepted at once, the funds reach the wallet later */
     isDelayedPaymentMethod?: boolean;
     year?: boolean;
+    restricted?: boolean;
   } = {},
 ) => {
   mockRequest.use(
@@ -189,7 +180,7 @@ export const useSaasBilling = (
     customerInfoHandler(payer, card, isDelayedPaymentMethod),
     paymentAccountHandler(TEST_PORT),
     paymentUrlHandler(TEST_PORT),
-    tariffHandlerFor(tariff),
+    tariffStateHandler(tariff, restricted),
     plan === "startup"
       ? freeQuotaHandler(TEST_PORT)
       : quotaHandler(TEST_PORT, false, false, false, true, year),

@@ -711,33 +711,6 @@ export function fetchFilesImpl(
     });
 }
 
-/**
- * The filter the rooms list is read again with after a quota change. A caller
- * that names one keeps it. Without one the list stays in the section it
- * shows: Templates start from their default, and every other section but
- * Rooms keeps its own filter - a default one would answer with the rooms of
- * the Rooms section in place of AI rooms, forms, private or archived rooms.
- */
-export function getQuotaRefreshFilter(
-  self: FilesStore,
-  filter: Nullable<TRoomsFilter>,
-): Nullable<TRoomsFilter> {
-  if (filter) return filter;
-
-  const { searchArea } = self.roomsFilter;
-
-  if (searchArea === RoomSearchArea.Templates) {
-    const newFilter = RoomsFilter.getDefault(self.userStore.user?.id);
-    newFilter.searchArea = RoomSearchArea.Templates;
-    return newFilter;
-  }
-
-  if (searchArea && searchArea !== RoomSearchArea.Active)
-    return self.roomsFilter;
-
-  return null;
-}
-
 export function fetchRoomsImpl(
   self: FilesStore,
   folderId: Nullable<number | string>,
@@ -979,6 +952,38 @@ export const scopeRoomsRequest = (
       filter.searchArea,
     ),
   );
+
+export async function refreshRoomsAfterQuotaChangeImpl(
+  self: FilesStore,
+  previousHref: string,
+) {
+  const location = window.location;
+  const previousLocation = new URL(previousHref);
+  if (
+    location.pathname !== previousLocation.pathname ||
+    new URLSearchParams(location.search).get("folder")
+  )
+    return;
+
+  // The stored filter can lag behind the URL, including after going back.
+  // A bare address (no query) means the section's default list; the
+  // pathname matched, so the stored filter still names the section.
+  const urlFilter = RoomsFilter.getFilter(location);
+  const activeFilter =
+    urlFilter ??
+    (location.search === previousLocation.search
+      ? self.roomsFilter.clone()
+      : RoomsFilter.getDefault(
+          self.userStore.user?.id,
+          self.roomsFilter.searchArea,
+        ));
+
+  try {
+    await self.fetchRooms(null, activeFilter, false, false, false);
+  } catch (error) {
+    if (!axios.isCancel(error)) throw error;
+  }
+}
 
 /** Reloads an open Rooms list when the Private section appears or goes away. */
 export function refetchRoomsListOnSectionChangeImpl(self: FilesStore) {

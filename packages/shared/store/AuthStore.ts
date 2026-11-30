@@ -147,6 +147,14 @@ class AuthStore {
         });
       },
     );
+    SocketHelper?.on(SocketEvents.ChangeTariff, () => {
+      console.log("[WS] change-tariff");
+
+      this.currentTariffStatusStore
+        ?.fetchPortalTariff()
+        .catch((error: unknown) => console.error(error));
+    });
+
     SocketHelper?.on(
       SocketEvents.ChangedQuotaUserUsedValue,
       (options: TOptSocket) => {

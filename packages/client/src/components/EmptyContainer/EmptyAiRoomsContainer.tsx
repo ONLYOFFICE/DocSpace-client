@@ -66,6 +66,9 @@ import {
   getAiRoomsAIOffTitle,
 } from "./sub-components/EmptyViewContainer/EmptyViewContainer.utils";
 
+/** The AI settings tab the embeddings provider is configured on. */
+const VECTORIZATION_SETTINGS_URL = `${AI_SETTINGS_URL}/knowledge`;
+
 type EmptyAiRoomsContainerProps = {
   aiNoAccessStores: ChatNoAccessStoreProps;
   /** AI is not set up on the portal (`settingsStore.aiReady === false`). */
@@ -86,9 +89,12 @@ type EmptyAiRoomsContainerProps = {
  * link on standalone, activation on SaaS, "contact an admin" for everyone
  * else, and nothing can be created. Otherwise it is the empty state of that
  * list: a room admin can create what the list holds, a user or guest only
- * waits for an invitation.
+ * waits for an invitation. The Knowledge bases list with vectorization off
+ * creates nothing either: in place of the create option an admin gets the
+ * button to the knowledge base settings, as with AI off, and a room admin
+ * is told to contact one.
  */
-const EmptyAiRoomsContainer = ({
+export const EmptyAiRoomsContainer = ({
   aiNoAccessStores,
   isAiOff,
   vectorizationEnabled,
@@ -172,21 +178,33 @@ const EmptyAiRoomsContainer = ({
   );
 
   // The Knowledge bases list creates nothing while vectorization is off: it
-  // says why, as the room type list does.
+  // says why, as the room type list does, and sends an admin to the settings
+  // where the embeddings provider is configured.
   const isCreateRefused =
     canManage && isAiWorkspaceCreateRefused(location.search, vectorizationEnabled);
 
-  const options: EmptyViewOptionsType = canManage && !isCreateRefused
-    ? [
+  let options: EmptyViewOptionsType = [];
+  if (isCreateRefused) {
+    if (isAdmin)
+      options = [
         {
-          key: "create-ai-room",
-          title: texts.createTitle,
-          description: texts.createDescription,
-          icon: <CreateRoomIcon />,
-          onClick: onCreate,
+          key: "go-to-vectorization-settings",
+          type: "button",
+          title: t("Common:GoToSettings"),
+          onClick: () => navigate(VECTORIZATION_SETTINGS_URL),
         },
-      ]
-    : [];
+      ];
+  } else if (canManage) {
+    options = [
+      {
+        key: "create-ai-room",
+        title: texts.createTitle,
+        description: texts.createDescription,
+        icon: <CreateRoomIcon />,
+        onClick: onCreate,
+      },
+    ];
+  }
 
   return (
     <EmptyView

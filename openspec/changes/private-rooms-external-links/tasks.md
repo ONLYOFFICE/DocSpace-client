@@ -96,6 +96,8 @@ The Backend tasks are done in `../server` by the backend team, on its own branch
 - [x] 3.8 Shared, after 3.2: let the creation of a link to a folder or a room, not a read of the missing keys taken while it ran, settle whether the link is ready, so that a link whose files were all wrapped is not left not ready until the page is reloaded (found on the stand on 2026-11-30). Verify: a unit case "Link checked while its files are being wrapped: the creation settles it" in `private-links.test.ts`, and on a stand a link to a folder created while the info panel shows the links of the room
   - Done on 2026-11-30: a creation marks its link as running and records the step it ended at; a read of the missing keys taken before that step leaves the link as the creation settled it. On the stand an additional link of the room was created with the info panel open: three reads of the missing keys went out before the files were wrapped for the link, and the link showed as ready with its copy action; then it was revoked.
 
+- [ ] 3.9 Shared, after 3.4's wraps of the secret: have the browser ask before the page is closed or reloaded between the creation of a link on the server and the wrap of its secret, so that a link is not left whose address nobody can copy. Making the creation and the wraps one request is a change of the server's API and is left for after the release. Verify: a unit case "Page closed before the secret is wrapped" in `private-links.test.ts`, and on a stand a reload attempted while a link is saved
+
 ## 4. Visitor, access to view
 
 - [x] 4.1 Client, after 1.3 has merged: the requests of a visitor with their mocks and contract cases. Verify: `cd packages/shared && pnpm exec vitest run __mocks__/handlers`

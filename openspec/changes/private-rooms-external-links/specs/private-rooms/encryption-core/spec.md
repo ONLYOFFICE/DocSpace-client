@@ -96,6 +96,13 @@ The system SHALL wrap the secret of an external link for the public key of the r
 - **WHEN** a member with a lower role looks at a link of the room
 - **THEN** no wrap of its secret exists for them and the address cannot be shown
 
+### Requirement: The page asks before a new link is left without its wrapped secret
+The system SHALL ask before the page is closed or reloaded while a new link exists on the server and its secret is not yet wrapped for those who manage links.
+
+#### Scenario: Page closed before the secret is wrapped
+- **WHEN** the creator closes or reloads the page after the server has created a link and before its secret is wrapped
+- **THEN** the browser asks to confirm leaving the page first, and does not ask once the secret is wrapped
+
 ### Requirement: The secret of a link is encoded for an address
 The system SHALL write the secret of a link after `#` as 43 characters of the URL-safe base64 alphabet without padding, and SHALL check the length and the alphabet of what it reads before any request to the server. A secret that fails the check SHALL be reported as an address copied incompletely, not as a wrong password or a missing link.
 

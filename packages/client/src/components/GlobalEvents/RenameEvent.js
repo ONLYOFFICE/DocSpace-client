@@ -99,14 +99,16 @@ const RenameEvent = ({
 			// An agent is a room: its name is saved through its own store, which
 			// also renames it in the sidebar and in the chat's agents menu.
 			if (item.roomType === RoomsType.AiProjectRoom) {
+				// The dialog stays open with the typed name when nothing was saved:
+				// the agent could not be read (the store has said why) or the save
+				// failed.
 				try {
 					const project = await renameProject(item.id, value.trim());
-					if (project)
-						toastr.success(t("Common:AIProjectSaved", { name: project.title }));
+					if (!project) return;
+					toastr.success(t("Common:AIProjectSaved", { name: project.title }));
+					onCancel();
 				} catch (err) {
 					toastr.error(errorMessage(err));
-				} finally {
-					onCancel();
 				}
 				return;
 			}

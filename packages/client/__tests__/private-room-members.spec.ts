@@ -253,7 +253,8 @@ test.describe("Private room — pending access", () => {
     await people.getByTestId("selector_submit_button").click();
     await page.getByTestId("invite_panel_send_button").click();
     await unlockIfPrompted(page, passphrase);
-    await expect(page.getByTestId("invite_panel_result_pending")).toBeVisible({
+    // The panel closes once the invitation is answered; the re-wrap goes on.
+    await expect(page.locator("#invite_panel_modal")).toBeHidden({
       timeout: 30000,
     });
     await test.step("Re-encryption ends with a file left out", async () => {
@@ -265,9 +266,8 @@ test.describe("Private room — pending access", () => {
         page
           .getByRole("alert")
           .filter({ hasText: "could not be made available" }),
-      ).toHaveCount(1);
+      ).toHaveCount(1, { timeout: 30000 });
     });
-    await page.getByTestId("invite_panel_close_button").click();
 
     await page.locator(".info-panel-toggle").click();
     await row.click();

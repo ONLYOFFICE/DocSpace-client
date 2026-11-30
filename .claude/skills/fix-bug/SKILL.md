@@ -10,11 +10,12 @@ Take a single bug from report to a committed fix on its own branch. This is a
 **gated** procedure: a human confirms before any commit, nothing is pushed, and
 Bugzilla is never written to via the API — the commit message alone is what the
 server-side git action uses to close the ticket. (The only Bugzilla writer is
-`/bugs-audit`, after its own dry-run and confirmation; it is not part of this
-procedure.)
+`/docspace:bugs-audit`, after its own dry-run and confirmation; it is not part
+of this procedure.)
 
-Script (run from the repo root): `.claude/scripts/bugzilla/bz.mjs`
-Config/setup: `.claude/scripts/bugzilla/README.md`.
+Bugzilla is read through the shared `docspace` plugin (`/docspace:bug`); its
+setup is the plugin's `scripts/bugzilla/README.md`, the personal config lives in
+`~/.config/docspace-bugzilla/config.local.json`.
 
 ## Commit convention (single source of truth)
 
@@ -31,11 +32,9 @@ Fix Bug <ID> - <EN TITLE>
 
 ## Step 1 — read the bug
 
-```bash
-node .claude/scripts/bugzilla/bz.mjs --show $ARGUMENTS --dump-attachments
-```
-
-Read screenshots/HAR (see `/bug`). Extract: product/component, summary, repro
+Run the `docspace:bug` skill with `$ARGUMENTS`: it fetches the fields, the
+description and the comments, downloads the attachments and reads the
+screenshots/HAR. Extract: product/component, summary, repro
 steps, expected vs actual, environment, and any **linked test URL** in the
 description (often a `...spec.ts` link — read it for the exact scenario even
 though we do not run that external suite).

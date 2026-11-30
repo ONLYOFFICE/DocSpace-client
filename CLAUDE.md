@@ -101,9 +101,21 @@ commit messages, and planning notes — must be written in English. User-facing
 strings are the only exception and must go through the i18n system, never
 hardcoded.
 
+### Shared skills (docspace plugin)
+
+Skills that work the same in every DocSpace repo come from the `docspace`
+plugin, defined in the DocSpace super-repo (`../plugins/docspace`) and enabled
+in `.claude/settings.json`: `/docspace:review`, `/docspace:review-deep`,
+`/docspace:onboard`, `/docspace:writing`, `/docspace:sync-docs`,
+`/docspace:bug`, `/docspace:bugs`, `/docspace:bugs-audit`. Their client-specific
+half lives in `.claude/profiles/<skill>.md` — edit the profile, not the plugin,
+for anything that only concerns this repo. The Bugzilla config is personal and
+lives in `~/.config/docspace-bugzilla/config.local.json`.
+
 ### Branch review
 
-Use the `review-branch` skill to review a branch against its parent. ui-kit is a
+Use `/docspace:review` (quick) or `/docspace:review-deep` (multi-agent,
+hand-over check) to review a branch against its parent. ui-kit is a
 separate repository that this repo consumes only as a published package, so a
 ui-kit change must be reviewed inside a `docspace-ui-kit-react` checkout (its
 own base branch, via `git config branch.<name>.reviewBase` or auto-detect) —

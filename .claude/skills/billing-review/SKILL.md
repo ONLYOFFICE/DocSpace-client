@@ -23,8 +23,8 @@ in the manifests and `pnpm-lock.yaml`, or a swapped
 ## Scope
 
 **Client half.** The branch diff against its base, resolved the same way
-as `review-branch` (reuse `.claude/scripts/review/review-scope.mjs`),
-plus uncommitted changes.
+as `/docspace:review` (its Step 1, the `docspace` plugin's
+`scripts/review/review-scope.mjs`), plus uncommitted changes.
 
 **ui-kit half.** Locate the clone and check its branch:
 
@@ -74,8 +74,8 @@ exercise; anything the spec catches, leave to the spec.
 
 ## Trigger paths
 
-Nothing runs this skill automatically — `review-branch` does not call
-it. Invoke it by hand when a diff touches any of the paths below.
+Nothing runs this skill automatically — `/docspace:review` does not call
+it, though the client's review profile points here for billing paths. Invoke it by hand when a diff touches any of the paths below.
 
 Client repository:
 

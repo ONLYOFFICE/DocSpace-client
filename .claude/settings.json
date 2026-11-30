@@ -17,9 +17,18 @@
       "../buildtools"
     ]
   },
+  "extraKnownMarketplaces": {
+    "docspace": {
+      "source": {
+        "source": "git",
+        "url": "git@git.onlyoffice.com:ONLYOFFICE/DocSpace.git"
+      }
+    }
+  },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true
+    "playwright@claude-plugins-official": true,
+    "docspace@docspace": true
   }
 }

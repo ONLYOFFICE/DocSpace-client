@@ -199,7 +199,7 @@ test.describe("Content of an agent's conversation", () => {
     baseUrl,
   }) => {
     await page.goto(`${baseUrl}${agentUrl(AGENT.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
 
     await openConversation(page, REPORT.threadId);
     await openContent(page);

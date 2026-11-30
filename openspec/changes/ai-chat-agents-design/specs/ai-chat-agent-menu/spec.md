@@ -78,11 +78,11 @@ Edit agent SHALL open the agent's edit form and Share agent the agent's invite p
 - **THEN** the agent is deleted, the title reads "AI Chat" and the agent leaves the menu
 
 ### Requirement: Agent info from the panel
-Agent info SHALL open the Info panel on the agent, on Details, in place of the chat panel and without leaving the page the user is on. Closing that Info panel SHALL bring the chat panel back on the same agent. On a page that has no Info panel, Agent info SHALL open the agent's page with the Info panel instead.
+Agent info SHALL open the Info panel on the agent, on Context, in place of the chat panel and without leaving the page the user is on. Closing that Info panel SHALL bring the chat panel back on the same agent. On a page that has no Info panel, Agent info SHALL open the agent's page with the Info panel instead.
 
 #### Scenario: Agent info from a room
 - **WHEN** a Member in the room "Design for Marketing" chooses Agent info for the picked agent
-- **THEN** the user stays in "Design for Marketing", the chat panel gives way to the Info panel, and it shows the agent on Details (`Common:SubmenuDetails`)
+- **THEN** the user stays in "Design for Marketing", the chat panel gives way to the Info panel, and it shows the agent on Context (`Common:Context`)
 
 #### Scenario: Closing the Info panel of Agent info
 - **WHEN** the user closes the Info panel that Agent info opened

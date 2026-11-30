@@ -185,7 +185,7 @@ self: ContextOptionsStore,item: TContextItem
   };
 
   const infoView = isRoom
-    ? self.infoPanelStore.roomsView
+    ? self.infoPanelStore.currentRoomsView
     : self.infoPanelStore.currentFileView;
 
   const { infoPanelSelection } = self.infoPanelStore;

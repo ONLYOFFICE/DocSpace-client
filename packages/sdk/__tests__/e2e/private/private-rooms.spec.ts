@@ -1604,8 +1604,10 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(
       page.getByRole("progressbar", { name: "Re-encrypting files" }),
     ).toBeVisible();
-    await expect(page.getByTestId("invite_panel_send_button")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
+    // The panel closes once the invitation is answered; the re-wrap goes on.
+    await expect(
+      page.getByRole("dialog", { name: "Invite", exact: true }),
+    ).toBeHidden();
     releaseKeyWrites();
     await expect
       .poll(() => keyHolders(room, MEMO.id))
@@ -1613,22 +1615,7 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(page.getByTestId("reencrypt-progress-bar")).toBeHidden();
     expect(members.current!.getMembers().map((m) => m.id)).toEqual([CAROL.id]);
     await expect(page.getByText("Users invited")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result_granted")).toContainText(
-      CAROL.displayName,
-    );
-    await expect(page.getByTestId("invite_panel_result_skipped")).toHaveCount(0);
-    await test.step("Result shown", async () => {
-      const result = page.getByRole("region", { name: "Invitation results" });
-      await expect(result).toBeFocused();
-      await expect(
-        result.getByRole("region", { name: "Invited", exact: true }),
-      ).toContainText(CAROL.displayName);
-    });
-
-    await page.getByTestId("invite_panel_close_button").click();
-
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
-    await expect(page.getByTestId("invite_panel_close_button")).toBeHidden();
+    await expect(page.getByTestId("invite_panel_result")).toHaveCount(0);
   });
 
   test("Invite from the header of an open room", async ({

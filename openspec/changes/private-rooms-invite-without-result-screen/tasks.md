@@ -8,7 +8,7 @@
 ## 2. SDK
 
 - [x] 2.1 SDK, after 1.1: the same in `packages/sdk/src/app/(rooms)/_components/invite-panel/index.tsx`, with `InviteResult.tsx` and its test deleted. Verify: unit cases named after the scenarios of the two `sdk-surface` requirements, `cd packages/sdk && pnpm exec vitest run` for the invite panel and `pnpm exec tsc`
-- [ ] 2.2 SDK E2E: the invite cases of `packages/sdk/__tests__/e2e/private/private-rooms.spec.ts`. Verify: `cd packages/sdk && pnpm exec playwright test __tests__/e2e/private` under Docker
+- [x] 2.2 SDK E2E: the invite cases of `packages/sdk/__tests__/e2e/private/private-rooms.spec.ts`. Verify: `cd packages/sdk && pnpm exec playwright test __tests__/e2e/private` under Docker
 
 ## 3. Locales and integration
 

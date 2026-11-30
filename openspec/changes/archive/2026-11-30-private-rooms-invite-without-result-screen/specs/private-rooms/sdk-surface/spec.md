@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Invite panel offers people only and reports the invitation result
-The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys. When somebody was invited it SHALL close as the client's does and name the skipped and refused invitees in a toast with the reason (Common:EncryptedInviteNoKey, Common:EncryptedSkippedKeyMismatch or Common:EncryptedInviteFailed); when nobody was invited it SHALL keep the invite form. It SHALL NOT show a reason twice.
+The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys. When somebody was invited it SHALL close and name the skipped and refused invitees in a toast with the reason (Common:EncryptedInviteNoKey, Common:EncryptedSkippedKeyMismatch or Common:EncryptedInviteFailed); when nobody was invited it SHALL keep the invite form. It SHALL NOT show a reason twice.
 
 #### Scenario: People selector
 - **WHEN** the user opens "choose from list" in the invite panel of a private room

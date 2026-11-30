@@ -495,7 +495,7 @@ The SDK SHALL run the private-room flows (invite with re-wrap, owner change with
 - **THEN** the private owner-change dialog opens with the current members as candidates
 
 ### Requirement: Invite panel offers people only and reports the invitation result
-The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys, and SHALL stay open after sending with the result of each invitee (granted, pending access, or skipped with Common:EncryptedInviteNoKey or Common:EncryptedSkippedKeyMismatch) until the user closes it. When nobody was invited it SHALL keep the invite form, and it SHALL NOT repeat a skip reason in a toast.
+The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys. When somebody was invited it SHALL close and name the skipped and refused invitees in a toast with the reason (Common:EncryptedInviteNoKey, Common:EncryptedSkippedKeyMismatch or Common:EncryptedInviteFailed); when nobody was invited it SHALL keep the invite form. It SHALL NOT show a reason twice.
 
 #### Scenario: People selector
 - **WHEN** the user opens "choose from list" in the invite panel of a private room
@@ -507,11 +507,11 @@ The SDK invite panel of a private room SHALL offer portal users only, with no Gu
 
 #### Scenario: Mixed invitation
 - **WHEN** some invitees have verified keys and others are skipped
-- **THEN** only the verified invitees are granted access, and the panel stays open listing the skipped ones with the reason
+- **THEN** only the verified invitees are granted access, the panel closes, and a toast names the skipped ones with the reason
 
 #### Scenario: Nobody invited
 - **WHEN** the only invitee of an SDK invitation into a private room has no registered encryption key
-- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the list, and neither an invite result nor a toast with the same sentence is shown
+- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the list, and no toast with the same sentence is shown
 
 ### Requirement: Leaving a private room drops the role without a revocation of its own
 The SDK SHALL, when the user leaves a private room, including through an owner change with the leave option, drop the role without a revocation of its own; the server removes the leaver's wrapped keys with the role, the room's current owner excepted.
@@ -644,11 +644,11 @@ The SDK SHALL treat a key list that is not loaded, or failed to load, as one tha
 - **THEN** the dialog offers key generation as before
 
 ### Requirement: SDK invitations into a private room are sent one invitee per request
-The SDK SHALL invite into a private room as the room-membership requirements "Private-room invitations are sent one invitee per request" and "Refused invitees are named in the invite result" describe.
+The SDK SHALL invite into a private room as the room-membership requirements "Private-room invitations are sent one invitee per request" and "Refused invitees are named after the invitation" describe.
 
 #### Scenario: One invitee has never registered a key
 - **WHEN** the SDK invite panel invites A, who holds a key, and B, who never registered one, into a private room
-- **THEN** A becomes a member and receives the file keys, and the result names B with Common:EncryptedInviteNoKey
+- **THEN** A becomes a member and receives the file keys, and a toast names B with Common:EncryptedInviteNoKey
 
 ### Requirement: Pending access in the SDK members list
 The SDK SHALL show a member of a private room for whom some files could not be re-wrapped as pending access (Common:EncryptedAccessPending), with a retry action for a user who may edit the room that re-wraps the missing files, as the client does.

@@ -75,7 +75,8 @@ exercise; anything the spec catches, leave to the spec.
 ## Trigger paths
 
 Nothing runs this skill automatically — `/docspace:review` does not call
-it, though the client's review profile points here for billing paths. Invoke it by hand when a diff touches any of the paths below.
+it, though the client's review profile points here for billing paths.
+Invoke it by hand when a diff touches any of the paths below.
 
 Client repository:
 

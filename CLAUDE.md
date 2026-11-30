@@ -107,7 +107,8 @@ Skills that work the same in every DocSpace repo come from the `docspace`
 plugin, defined in the DocSpace super-repo (`../plugins/docspace`) and enabled
 in `.claude/settings.json`: `/docspace:review`, `/docspace:review-deep`,
 `/docspace:onboard`, `/docspace:writing`, `/docspace:sync-docs`,
-`/docspace:bug`, `/docspace:bugs`, `/docspace:bugs-audit`. Their client-specific
+`/docspace:bug`, `/docspace:bugs`, `/docspace:bugs-audit`, and the OpenSpec
+workflow `/docspace:openspec-*`. Their client-specific
 half lives in `.claude/profiles/<skill>.md` — edit the profile, not the plugin,
 for anything that only concerns this repo. The Bugzilla config is personal and
 lives in `~/.config/docspace-bugzilla/config.local.json`.

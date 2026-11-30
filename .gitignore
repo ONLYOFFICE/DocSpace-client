@@ -60,3 +60,5 @@ translation-stats.md
 verification-checkpoint.json
 common/translation-app/backend/src/scripts/form/downloads
 .claude/review.local.json
+.claude/scripts/bugzilla/
+.claude/scripts/review/config.local.json

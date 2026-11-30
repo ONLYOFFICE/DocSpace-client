@@ -5,10 +5,8 @@ packages `client`, `login`, `doceditor`, `management`, `sdk`, `shared`.
 
 ## Scan
 
-```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/review/review-scope.mjs" [<base>] --diff
-git diff --check <merge-base>
-```
+The plugin's scope script (its full path is in the skill's "Repo profile" section) with
+`[<base>] --diff`, then `git diff --check <merge-base>`.
 
 The scope script gives the base, the merge-base, the commits and the diffstat. There is no hint
 scanner: the reviewers find the rule signals themselves, from the rules their bundle names. Worktree

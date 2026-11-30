@@ -171,6 +171,13 @@ export const canReadPrivateLinkAddress = (link: TFileLink) =>
 
 // The links that still lack the key of a file they cover, by link id.
 const notReady = new Set<string>();
+// Links created on this page: their creation, not a read of the server taken
+// while it ran, settles whether they are ready. Value: the creation is running
+// (null) or the step of `readinessStep` it ended at.
+const created = new Map<string, number | null>();
+let readinessStep = 0;
+const settledSince = (linkId: string, step: number) =>
+  created.has(linkId) && (created.get(linkId) ?? Infinity) >= step;
 
 /**
  * Whether every file a link covers has its key wrapped for the link, as far
@@ -202,8 +209,11 @@ export async function refreshPrivateLinksReadiness(
   try {
     const roomId = await findRoomId(item);
     if (roomId === null) return;
+    readinessStep += 1;
+    const asked = readinessStep;
     const missing = await getRoomMissingFileKeys(roomId, linkIds);
     for (const linkId of linkIds) {
+      if (settledSince(linkId, asked)) continue;
       const lacks = missing.some(
         (entry) => sameUser(entry.userId, linkId) && entry.fileIds.length > 0,
       );
@@ -547,7 +557,7 @@ export async function createPrivateItemLink(
   const secret = generateLinkSecret();
   const { material } = await createLinkKey(secret, password);
 
-  const created = await setPrivateItemLink(getTarget(item), {
+  const stored = await setPrivateItemLink(getTarget(item), {
     access: ShareAccessRights.ReadOnly,
     title: options.title,
     expirationDate,
@@ -557,21 +567,34 @@ export async function createPrivateItemLink(
     ...material,
   });
 
-  const address = `${created.sharedTo.shareLink}#${secret}`;
-  addresses.set(String(created.sharedTo.id), address);
+  const linkId = String(stored.sharedTo.id);
+  const address = `${stored.sharedTo.shareLink}#${secret}`;
+  addresses.set(linkId, address);
+  created.set(linkId, null);
 
-  const link = await storeSecretWraps(item, created, secret, userId, identity);
-
-  const { missingFileIds } = await wrapFilesForLink(
-    { id: Number(item.id), isFile: isFile(item) },
-    { id: String(link.sharedTo.id), publicKey: material.linkPublicKey },
-    { currentUserId: userId, identity, onProgress: options.onProgress },
-  );
-  if (missingFileIds === null || missingFileIds.length > 0) {
-    notReady.add(String(link.sharedTo.id));
+  try {
+    const link = await storeSecretWraps(
+      item,
+      stored,
+      secret,
+      userId,
+      identity,
+    );
+    const { missingFileIds } = await wrapFilesForLink(
+      { id: Number(item.id), isFile: isFile(item) },
+      { id: linkId, publicKey: material.linkPublicKey },
+      { currentUserId: userId, identity, onProgress: options.onProgress },
+    );
+    if (missingFileIds === null || missingFileIds.length > 0) {
+      notReady.add(linkId);
+    } else {
+      notReady.delete(linkId);
+    }
+    return { link, address, missingFileIds };
+  } finally {
+    readinessStep += 1;
+    created.set(linkId, readinessStep);
   }
-
-  return { link, address, missingFileIds };
 }
 
 /**
@@ -593,6 +616,7 @@ export const revokePrivateItemLink = async (
   const linkId = String(link.sharedTo.id);
   addresses.delete(linkId);
   notReady.delete(linkId);
+  created.delete(linkId);
   leftOut.forEach((key) => {
     if (key.indexOf(`${linkId}:`) === 0) leftOut.delete(key);
   });

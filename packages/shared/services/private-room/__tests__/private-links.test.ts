@@ -627,6 +627,33 @@ describe("A link to a folder or a room is ready when every file has its key", ()
     expect(getRoomMissingFileKeys).not.toHaveBeenCalled();
   });
 
+  it("Link checked while its files are being wrapped: the creation settles it", async () => {
+    let finish!: (value: { missingFileIds: number[] }) => void;
+    setPrivateItemLink.mockResolvedValue(stored("ready-8"));
+    wrapFilesForLink.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    let answer!: (value: unknown) => void;
+    getRoomMissingFileKeys.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+
+    const creating = createPrivateItemLink(folder, "u-1", { password: "p" });
+    await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled());
+    const checking = refreshPrivateLinksReadiness(folder, [stored("ready-8")]);
+    await vi.waitFor(() => expect(getRoomMissingFileKeys).toHaveBeenCalled());
+    finish({ missingFileIds: [] });
+    const { link } = (await creating)!;
+    answer([{ userId: "ready-8", fileIds: [3] }]);
+    await checking;
+
+    expect(isPrivateLinkReady(link)).toBe(true);
+  });
+
   it("forgets a revoked link", async () => {
     const { link } = await made("ready-7", [3]);
 

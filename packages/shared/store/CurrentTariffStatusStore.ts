@@ -56,6 +56,11 @@ import {
   AI_TOOLS,
   AI_TOOLS_BYOK,
 } from "@onlyoffice/apps-ui-kit/billing/constants";
+import {
+  getIsGracePeriod,
+  getIsGracePeriodRestricted,
+  getIsTariffRestricted,
+} from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import { Nullable } from "../types";
 import { UserStore } from "./UserStore";
 import { SettingsStore } from "./SettingsStore";
@@ -110,7 +115,7 @@ class CurrentTariffStatusStore {
   }
 
   get isGracePeriod() {
-    return this.portalTariffStatus?.state === TariffState.Delay;
+    return getIsGracePeriod(this.portalTariffStatus);
   }
 
   get isPaidPeriod() {
@@ -119,6 +124,14 @@ class CurrentTariffStatusStore {
 
   get isNotPaidPeriod() {
     return this.portalTariffStatus?.state === TariffState.NotPaid;
+  }
+
+  get isRestricted() {
+    return getIsTariffRestricted(this.portalTariffStatus);
+  }
+
+  get isGracePeriodRestricted() {
+    return getIsGracePeriodRestricted(this.portalTariffStatus);
   }
 
   get dueDate() {

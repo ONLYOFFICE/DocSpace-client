@@ -83,5 +83,5 @@ Group 0 holds the beta gate. PR !798 merged the code into `release/v4.1.0` on 20
 
 ## Workflow follow-up
 
-- Archive with `/opsx:archive private-rooms-beta-release` once 3.1 to 3.3 and the tasks that follow them are on `release/v4.1.0`. At the archive, rewrite the Purpose of `private-rooms/feature-gating` in the main spec so it describes the beta shown to every user instead of the tester opt-in.
+- Archive with `/docspace:openspec-archive-change private-rooms-beta-release` once 3.1 to 3.3 and the tasks that follow them are on `release/v4.1.0`. At the archive, rewrite the Purpose of `private-rooms/feature-gating` in the main spec so it describes the beta shown to every user instead of the tester opt-in.
 - General availability then follows the revised `private-rooms-release-gate`.

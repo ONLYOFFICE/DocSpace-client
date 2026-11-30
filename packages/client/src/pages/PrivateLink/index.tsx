@@ -43,8 +43,10 @@ import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
 
+import { getFileInfo } from "@docspace/shared/api/files";
 import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
 import type { TValidateShareRoom } from "@docspace/shared/api/rooms/types";
+import { CategoryType } from "@docspace/shared/constants";
 import { getBrandName } from "@docspace/shared/constants/brands";
 import {
   LinkSharingEntityType,
@@ -57,8 +59,29 @@ import {
 } from "@docspace/shared/services/private-room/private-link-visitor";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
 
+import { getCategoryUrl } from "SRC_DIR/helpers/utils";
+
 import { VisitorFolder, VisitorSingleFile } from "./PrivateLinkContent";
 import styles from "./PrivateLink.module.scss";
+
+/**
+ * Sends a member of the room to the item in the room itself, without the
+ * secret of the address: a member reads it with their own key.
+ *
+ * Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
+ */
+const goToRoom = async (status: TValidateShareRoom, folder: string | null) => {
+  const folderId =
+    status.type === LinkSharingEntityType.File
+      ? (await getFileInfo(status.id)).folderId
+      : (folder ?? status.id);
+  window.location.replace(
+    combineUrl(
+      window.ClientConfig?.proxy?.url,
+      `${getCategoryUrl(CategoryType.PrivateRoom, folderId)}?folder=${folderId}`,
+    ),
+  );
+};
 
 type TView =
   | { kind: "loading" }
@@ -162,6 +185,8 @@ export const PrivateLinkPage = () => {
             kind: "message",
             text: t("Common:LinkNoLongerAvailable"),
           });
+        } else if (status.isRoomMember) {
+          return goToRoom(status, folder);
         } else if (status.status === ValidationStatus.ExternalAccessDenied) {
           setView({
             kind: "message",

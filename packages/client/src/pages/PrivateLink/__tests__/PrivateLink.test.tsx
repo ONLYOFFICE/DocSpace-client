@@ -36,7 +36,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ValidationStatus } from "@docspace/shared/enums";
 
@@ -215,5 +215,32 @@ describe("A visitor opens an external link without an account", () => {
 
     expect(await screen.findByTestId("private_link_sign_in")).toBeInTheDocument();
     expect(visitor.openVisitorLink).not.toHaveBeenCalled();
+  });
+
+  describe("Member of the room opens a link", () => {
+    const replace = vi.fn();
+    beforeEach(() => {
+      vi.stubGlobal("location", { ...window.location, replace });
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      ["of the room", { type: 1, id: "18" }, "", "/private/18/filter?folder=18"],
+      ["of a folder opened at a subfolder", { type: 1, id: "18" }, "&folder=7", "/private/7/filter?folder=7"],
+      ["of a file", { type: 2, id: "21" }, "", "/private/9/filter?folder=9"],
+    ])("Link %s", async (_name, over, query, target) => {
+      validatePublicRoomKey.mockResolvedValue(
+        status({ ...over, isRoomMember: true, passwordRequired: true }),
+      );
+      getFileInfo.mockResolvedValue({ id: 21, folderId: 9 });
+      renderAt(`/share/private?key=k${query}#${SECRET}`);
+
+      await waitFor(() => expect(replace).toHaveBeenCalledWith(target));
+      expect(replace.mock.calls[0][0]).not.toContain(SECRET);
+      expect(visitor.openVisitorLink).not.toHaveBeenCalled();
+      expect(screen.queryByText("Common:Password")).toBeNull();
+    });
   });
 });

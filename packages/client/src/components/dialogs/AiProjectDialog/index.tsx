@@ -52,7 +52,8 @@ type AiProjectDialogProps = {
 /**
  * The create / edit form of an AI project, mounted with the other Files
  * panels: it opens from the AI Rooms section's chooser ("AI project"), from
- * "Edit" on a project room and from the project's own intro. A created
+ * "Edit" on a project room and from the notice of an agent whose model is
+ * unavailable. A created
  * project opens in the section, as a new room does.
  */
 const AiProjectDialog = ({ aiProjectsStore }: AiProjectDialogProps) => {

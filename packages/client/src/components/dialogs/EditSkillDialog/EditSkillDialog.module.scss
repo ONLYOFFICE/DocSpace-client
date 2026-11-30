@@ -195,4 +195,112 @@
   min-width: 0;
   white-space: normal;
   user-select: text;
+
+  // The view takes its sizes and gaps from the chat it was made for; here
+  // they are those of a document: one size of text, and a gap under every
+  // block.
+  --chat-message-font-size: 15px;
+  --chat-message-line-height: 22px;
+  --chat-message-block-margin: 0 0 16px;
+  --chat-message-buttons-margin-top: 8px;
+  --chat-tool-call-header-padding: 0;
+  --chat-blockquote-padding: 4px 12px;
+  --chat-table-cell-width: 120px;
+  --chat-table-cell-padding: 6px 12px;
+  --chat-radius-sm: 3px;
+  --chat-spacing-base: 12px;
+  --chat-icon-md: 32px;
+  --chat-code-max-height: 480px;
+
+  // A heading stands apart from the text over it; the title and the
+  // sections are ruled off, as a Markdown document is read elsewhere.
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 24px 0 16px;
+  }
+
+  h1,
+  h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--aside-header-border-color);
+  }
+
+  p,
+  hr {
+    margin: 0 0 16px;
+  }
+
+  // A block of code is a plain grey box of monospace text, as a Markdown
+  // document shows one: the chat's header over it, with the language and
+  // the copy button, is left out. The highlighter sets its own background
+  // on the element, and the page sets its font on every element.
+  [data-testid="code-block"] {
+    border: 0;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+
+    > div:first-child {
+      display: none;
+    }
+
+    pre {
+      margin: 0 !important;
+      padding: 16px !important;
+      background: none !important;
+    }
+
+    pre,
+    pre * {
+      font-family:
+        "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+        monospace !important;
+      font-size: 13px !important;
+      line-height: 20px !important;
+    }
+  }
+
+  // Code in a line of text is the same grey and the same font.
+  :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+    font-family:
+      "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  ol,
+  ul {
+    padding-inline-start: 28px;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  // A paragraph of a list item is the item's own line.
+  li p {
+    margin: 0;
+  }
+
+  li > ol,
+  li > ul {
+    margin-top: 6px;
+  }
+
+  // Nothing over the first block and nothing under the last: the dialog
+  // keeps those distances.
+  > div > :first-child {
+    margin-top: 0;
+  }
+
+  > div > :last-child {
+    margin-bottom: 0;
+  }
 }

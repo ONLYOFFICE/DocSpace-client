@@ -36,6 +36,7 @@
 import React from "react";
 import { decode } from "he";
 import type { TFunction } from "i18next";
+import { getProviderName } from "@onlyoffice/ai-chat/providers";
 
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
@@ -50,6 +51,7 @@ import type { TCreatedBy, TTranslation } from "@docspace/shared/types";
 import type { TRoom, TRoomLifetime } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import type { TAiProjectSettings } from "@docspace/shared/api/ai/projects";
+import { SYSTEM_AI_PROFILE_PROVIDER_TYPE } from "@docspace/shared/api/ai/enums";
 import { RoomsType, VectorizationStatus } from "@docspace/shared/enums";
 import {
   getSkillNameByTitle,
@@ -495,7 +497,11 @@ class DetailsHelper {
   getAgentProviderName = () => {
     const settings = this.getAiProjectSettings();
     if (!settings || settings.partial || settings.modelUnread) return undefined;
-    return settings.profile?.provider || undefined;
+    const provider = settings.profile?.provider;
+    if (!provider) return undefined;
+    return provider === SYSTEM_AI_PROFILE_PROVIDER_TYPE
+      ? this.t("Common:BuiltInAIService")
+      : getProviderName(provider);
   };
 
   getExternalDbTableName = () => {

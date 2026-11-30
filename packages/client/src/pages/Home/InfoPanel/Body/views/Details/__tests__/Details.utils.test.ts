@@ -132,6 +132,22 @@ describe("DetailsHelper of an agent", () => {
     ).toBeUndefined();
   });
 
+  it("names the provider by its display name, the portal's own as the built-in service", () => {
+    const withProvider = (provider: string | null) =>
+      helperFor({
+        ...agentRoom,
+        isAIProject: true,
+        aiProject: { profile: { name: "Model", provider } },
+      });
+
+    expect(withProvider("anthropic").getAgentProviderName()).toBe("Anthropic");
+    expect(withProvider("openrouter").getAgentProviderName()).toBe("OpenRouter");
+    expect(withProvider("onlyoffice").getAgentProviderName()).toBe(
+      "Common:BuiltInAIService",
+    );
+    expect(withProvider(null).getNeededProperties()).not.toContain("Provider");
+  });
+
   it("still shows a custom room's content and storage", () => {
     const properties = helperFor({
       ...agentRoom,

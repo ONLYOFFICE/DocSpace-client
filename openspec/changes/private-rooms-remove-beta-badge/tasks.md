@@ -13,7 +13,8 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run the pre-push gate and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: green runs
+- [x] 3.1 Run the pre-push gate and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: green runs
+  - Done on 2026-11-30: `common/tests` 63 passed and 3 skipped, `nx run-many -t tsc lint test` over the six packages green, `openspec validate --all --strict` 24 passed
 
 ## Workflow follow-up
 

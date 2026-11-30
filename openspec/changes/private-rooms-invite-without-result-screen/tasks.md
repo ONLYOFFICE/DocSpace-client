@@ -14,7 +14,8 @@
 
 - [x] 3.1 Delete Common:EncryptedInviteResultTitle and Common:InviteAgain with their `.meta` from every language once nothing uses them. Verify: `cd common/tests && npx vitest run test/locales.test.js`
   - Done on 2026-11-30, together with Common:NotInvited, the heading of the left-out invitees on the result screen, which the locale tests found unused once the screen was gone
-- [ ] 3.2 Run the pre-push gate and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: green runs
+- [x] 3.2 Run the pre-push gate and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: green runs
+  - Done on 2026-11-30: `common/tests` 63 passed and 3 skipped, `nx run-many -t tsc lint test` over the six packages green, `openspec validate --all --strict` 24 passed
 
 ## Workflow follow-up
 

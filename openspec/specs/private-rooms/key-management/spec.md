@@ -657,17 +657,6 @@ The system SHALL show the Keys management tab (Common:KeysManagement) in the pro
 - **WHEN** a guest opens their profile, with the Private section available or with a key stored for the account
 - **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
 
-### Requirement: Keys management tab carries the Beta badge
-The system SHALL show the Beta badge after the label of the Keys management tab. The badge tooltip SHALL show the title Common:PrivateRoomsBetaTitle and the text Common:PrivateRoomsBetaDescription, followed by the feedback links the other Beta badges of the client show.
-
-#### Scenario: Tab label
-- **WHEN** the profile renders with the Keys management tab
-- **THEN** the tab label is followed by the Beta badge
-
-#### Scenario: Badge tooltip
-- **WHEN** the user opens the tooltip of the Beta badge of the tab
-- **THEN** it shows Common:PrivateRoomsBetaTitle as its title and Common:PrivateRoomsBetaDescription with the feedback links
-
 ### Requirement: Key generation is withheld from guests
 The system SHALL NOT let a guest start key generation, from the profile or from private room creation, in the client or in the SDK, since the server refuses every key write of a guest.
 

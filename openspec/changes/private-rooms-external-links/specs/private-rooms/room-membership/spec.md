@@ -62,11 +62,15 @@ The system SHALL treat an external link of a private item as an ordinary link of
 - **THEN** no address is copied, and the text of a blocked link is shown
 
 ### Requirement: External link of a private item keeps the link model of the portal
-The system SHALL offer for a private item the primary and the additional external links of an ordinary item, within the same limits, with the access to view and the settings title, end date, password, limit of uses and DocSpace users only. It SHALL NOT offer another access or the download ban. The address SHALL be shown for copying with its secret part and SHALL NOT be sent to the server whole.
+The system SHALL offer for a private item the primary and the additional external links of an ordinary item, within the same limits, with the access to view and the settings title, end date, password, limit of uses and DocSpace users only. It SHALL NOT offer another access or the download ban. The address SHALL be shown for copying with its secret part and SHALL NOT be sent to the server whole. The settings of such a link SHALL say that its address carries the key to the files it covers.
 
 #### Scenario: Link with the access to view
 - **WHEN** a member creates a link with the access to view
 - **THEN** the address is shown for copying and the link is listed with its access, title and end date
+
+#### Scenario: Settings say the address carries the key
+- **WHEN** the settings of an external link of a private item are shown, at its creation or later
+- **THEN** they say that whoever has the whole address, with the password if the link has one, can open its files, and that the key is not sent to the server
 
 #### Scenario: Accesses offered
 - **WHEN** the access list of an external link of a private item is opened

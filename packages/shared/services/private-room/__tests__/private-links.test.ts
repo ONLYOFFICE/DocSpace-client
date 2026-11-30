@@ -557,6 +557,51 @@ describe("The secret of a link is wrapped for those who manage links", () => {
   });
 });
 
+describe("The page asks before a new link is left without its wrapped secret", () => {
+  const leave = () => {
+    const event = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+
+  it("Page closed before the secret is wrapped", async () => {
+    let created!: (link: TFileLink) => void;
+    setPrivateItemLink.mockReturnValue(
+      new Promise((resolve) => {
+        created = resolve;
+      }),
+    );
+    let wrapped!: (value: { missingFileIds: number[] }) => void;
+    wrapFilesForLink.mockReturnValue(
+      new Promise((resolve) => {
+        wrapped = resolve;
+      }),
+    );
+
+    expect(leave()).toBe(false);
+    const creating = createPrivateItemLink(folder, "u-1", { password: "p" });
+    await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
+    expect(leave()).toBe(true);
+
+    created(stored("leave-1"));
+    await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled());
+    expect(leave()).toBe(false);
+
+    wrapped({ missingFileIds: [] });
+    await creating;
+    expect(leave()).toBe(false);
+  });
+
+  it("asks no more once the creation fails", async () => {
+    setPrivateItemLink.mockRejectedValue(new Error("403"));
+
+    await expect(
+      createPrivateItemLink(folder, "u-1", { password: "p" }),
+    ).rejects.toThrow("403");
+    expect(leave()).toBe(false);
+  });
+});
+
 describe("A link to a folder or a room is ready when every file has its key", () => {
   const made = async (id: string, missingFileIds: number[] | null) => {
     setPrivateItemLink.mockResolvedValue(stored(id));

@@ -515,6 +515,8 @@ const getTarget = (item: TPrivateLinkItem): TPrivateLinkTarget => {
   return isFile(item) ? { fileId: item.id } : { folderId: item.id };
 };
 
+const askBeforeLeaving = (event: BeforeUnloadEvent) => event.preventDefault();
+
 /**
  * Creates an external link of a private item: asks for the unlock, makes the
  * key pair of the link and sends the server its public key, its sealed
@@ -557,43 +559,51 @@ export async function createPrivateItemLink(
   const secret = generateLinkSecret();
   const { material } = await createLinkKey(secret, password);
 
-  const stored = await setPrivateItemLink(getTarget(item), {
-    access: ShareAccessRights.ReadOnly,
-    title: options.title,
-    expirationDate,
-    internal: options.internal,
-    primary: options.primary,
-    passwordRequired: !!password,
-    ...material,
-  });
-
-  const linkId = String(stored.sharedTo.id);
-  const address = `${stored.sharedTo.shareLink}#${secret}`;
-  addresses.set(linkId, address);
-  created.set(linkId, null);
-
+  // Spec: private-rooms/encryption-core, "The page asks before a new link is left without its wrapped secret"
+  window.addEventListener("beforeunload", askBeforeLeaving);
   try {
-    const link = await storeSecretWraps(
-      item,
-      stored,
-      secret,
-      userId,
-      identity,
-    );
-    const { missingFileIds } = await wrapFilesForLink(
-      { id: Number(item.id), isFile: isFile(item) },
-      { id: linkId, publicKey: material.linkPublicKey },
-      { currentUserId: userId, identity, onProgress: options.onProgress },
-    );
-    if (missingFileIds === null || missingFileIds.length > 0) {
-      notReady.add(linkId);
-    } else {
-      notReady.delete(linkId);
+    const stored = await setPrivateItemLink(getTarget(item), {
+      access: ShareAccessRights.ReadOnly,
+      title: options.title,
+      expirationDate,
+      internal: options.internal,
+      primary: options.primary,
+      passwordRequired: !!password,
+      ...material,
+    });
+
+    const linkId = String(stored.sharedTo.id);
+    const address = `${stored.sharedTo.shareLink}#${secret}`;
+    addresses.set(linkId, address);
+    created.set(linkId, null);
+
+    try {
+      const link = await storeSecretWraps(
+        item,
+        stored,
+        secret,
+        userId,
+        identity,
+      );
+      // Those who manage links can now read the address again.
+      window.removeEventListener("beforeunload", askBeforeLeaving);
+      const { missingFileIds } = await wrapFilesForLink(
+        { id: Number(item.id), isFile: isFile(item) },
+        { id: linkId, publicKey: material.linkPublicKey },
+        { currentUserId: userId, identity, onProgress: options.onProgress },
+      );
+      if (missingFileIds === null || missingFileIds.length > 0) {
+        notReady.add(linkId);
+      } else {
+        notReady.delete(linkId);
+      }
+      return { link, address, missingFileIds };
+    } finally {
+      readinessStep += 1;
+      created.set(linkId, readinessStep);
     }
-    return { link, address, missingFileIds };
   } finally {
-    readinessStep += 1;
-    created.set(linkId, readinessStep);
+    window.removeEventListener("beforeunload", askBeforeLeaving);
   }
 }
 

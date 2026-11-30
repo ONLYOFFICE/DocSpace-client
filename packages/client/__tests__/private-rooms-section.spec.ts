@@ -176,26 +176,13 @@ test.describe("Private section — sidebar", () => {
     ).toBeNull();
   });
 
-  test("Beta badge shown", async ({ page, baseUrl }) => {
+  test("shows no Beta badge on the Private item", async ({ page, baseUrl }) => {
     await page.goto(`${baseUrl}/private/filter`);
 
-    const badge = navItem(page, "private-rooms")
-      .locator("xpath=ancestor::li[1]")
-      .getByTestId("private_rooms_beta_badge");
-    await expect(badge).toBeVisible({ timeout: 15000 });
-    await expect(page.getByTestId("private_rooms_beta_badge")).toHaveCount(1);
+    const item = navItem(page, "private-rooms").locator("xpath=ancestor::li[1]");
+    await expect(item).toBeVisible({ timeout: 15000 });
     await expect(navItem(page, "private-rooms-archive")).toBeVisible();
-    await expect(
-      navItem(page, "private-rooms-archive").getByTestId(
-        "private_rooms_beta_badge",
-      ),
-    ).toHaveCount(0);
-
-    await badge.getByText("BETA", { exact: true }).click();
-
-    await expect(page.getByTestId("tooltip-title")).toHaveText(
-      "Private rooms",
-    );
+    await expect(item.getByText("BETA", { exact: true })).toHaveCount(0);
   });
 
   test("Section available", async ({ page, baseUrl }) => {
@@ -430,7 +417,6 @@ test.describe("Private section — rooms open inside it", () => {
     const item = navItem(page, "private-rooms").locator("xpath=ancestor::li[1]");
     const counter = item.locator(".new-items");
     await expect(counter).toHaveText("2", { timeout: 15000 });
-    await expect(item.getByTestId("private_rooms_beta_badge")).toBeVisible();
     // The Rooms item counts its own root only.
     await expect(
       navItem(page, ROOMS_ID).locator("xpath=ancestor::li[1]").locator(".new-items"),

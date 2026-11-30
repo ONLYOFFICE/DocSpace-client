@@ -6,6 +6,15 @@ const mocks = vi.hoisted(() => ({
   refresh: vi.fn(),
   ready: vi.fn(),
   copyShareLink: vi.fn(),
+  getFileLinks: vi.fn(),
+  getFolderLinks: vi.fn(),
+  create: vi.fn(),
+}));
+
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as object),
+  getExternalLinks: mocks.getFileLinks,
+  getExternalFolderLinks: mocks.getFolderLinks,
 }));
 
 vi.mock("@docspace/shared/api/rooms", async (io) => ({
@@ -19,6 +28,7 @@ vi.mock(
     readPrivateLinkAddress: mocks.address,
     refreshPrivateLinksReadiness: mocks.refresh,
     isPrivateLinkReady: mocks.ready,
+    createPrivateItemLink: mocks.create,
   }),
 );
 vi.mock("@docspace/shared/components/share/Share.helpers", async (io) => ({
@@ -54,6 +64,8 @@ beforeEach(() => {
   mocks.refresh.mockResolvedValue(undefined);
   mocks.ready.mockReturnValue(true);
   mocks.address.mockResolvedValue("https://portal.example/s/abc#secret");
+  mocks.getFileLinks.mockResolvedValue({ items: [] });
+  mocks.getFolderLinks.mockResolvedValue({ items: [] });
 });
 
 describe("Room context menu: the external link of a private room", () => {
@@ -115,5 +127,58 @@ describe("Room context menu: the external link of a private room", () => {
     );
     expect(mocks.address).not.toHaveBeenCalled();
     expect(mocks.copyShareLink).not.toHaveBeenCalled();
+  });
+});
+
+describe("Link entries of private items are shown to those who manage links", () => {
+  const file = {
+    id: 21,
+    encrypted: true,
+    rootFolderType: 14,
+    externalLinksCount: 0,
+  } as never;
+  const folder = { ...(file as object), id: 7, isFolder: true } as never;
+  const managing = () =>
+    storeOf({
+      filesSettingsStore: {
+        isLinkBlockedByAdmin: () => false,
+        privateRoomLinks: true,
+      },
+    });
+
+  it("Copy shared link of a file without links makes one and copies its address", async () => {
+    const made = link("9", true);
+    mocks.create.mockResolvedValue({ link: made, address: "x", missingFileIds: [] });
+    const { store } = managing();
+
+    await store.handleCopyPrimaryLink(file, t);
+
+    expect(mocks.create).toHaveBeenCalledWith(file, "u-1", { primary: true });
+    expect(mocks.address).toHaveBeenCalledWith(file, made, "u-1");
+    expect(mocks.copyShareLink).toHaveBeenCalled();
+  });
+
+  it("Copy shared link of a file with a link copies its address", async () => {
+    const primary = link("3", true);
+    mocks.getFileLinks.mockResolvedValue({ items: [primary] });
+    const { store } = managing();
+
+    await store.handleCopyPrimaryLink(file, t);
+
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.address).toHaveBeenCalledWith(file, primary, "u-1");
+  });
+
+  it("Copy shared link of a folder without links opens the settings of a new link", async () => {
+    const { store, setLinkParams, setEditLinkPanelIsVisible } = managing();
+
+    await store.handleCopyPrimaryLink(folder, t);
+
+    expect(setLinkParams.mock.calls[0][0]).toMatchObject({
+      item: folder,
+      privateLinkUserId: "u-1",
+    });
+    expect(setEditLinkPanelIsVisible).toHaveBeenCalledWith(true);
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 });

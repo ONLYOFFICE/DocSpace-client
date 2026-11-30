@@ -435,6 +435,21 @@ export const canManagePrivateRoomLinks = (
   room?.roomType === RoomsType.CustomRoom;
 
 /**
+ * Whether the caller manages the links of a file or a folder of an active
+ * private room, as the entry tells: the server answers its count of links
+ * only to those who manage them.
+ *
+ * Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+ */
+export const managesPrivateItemLinks = (
+  item: { externalLinksCount?: number | null; rootFolderType?: FolderType },
+  portalAllowsLinks = true,
+): boolean =>
+  portalAllowsLinks &&
+  item.rootFolderType !== FolderType.Archive &&
+  typeof item.externalLinksCount === "number";
+
+/**
  * Whether the links an archived private room held are shown, as not working,
  * to who managed them. An archived room reports no right to change its
  * access, so the count of links tells: the server answers it to the owner

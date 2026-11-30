@@ -51,7 +51,9 @@ import { copyShareLink as copyToBuffer } from "@docspace/shared/utils/copy";
 import { copyShareLink } from "@docspace/shared/components/share/Share.helpers";
 import { getExternalLinks } from "@docspace/shared/api/rooms";
 import {
+  createPrivateItemLink,
   isPrivateLinkReady,
+  managesPrivateItemLinks,
   readPrivateLinkAddress,
   refreshPrivateLinksReadiness,
 } from "@docspace/shared/services/private-room/private-links";
@@ -70,6 +72,8 @@ import {
 } from "@docspace/shared/enums";
 import {
   formRoleMapping,
+  getExternalFolderLinks,
+  getExternalLinks as getExternalFileLinks,
   getFileLink,
   getFolderLink,
   manageFormFilling,
@@ -368,27 +372,98 @@ const copyPrivateRoomLink = async (
     return;
   }
 
-  if (self.filesSettingsStore.isLinkBlockedByAdmin(room, link)) {
+  await copyPrivateLinkAddress(self, room, link, t);
+};
+
+/**
+ * Copies the address of a link of a private item, read on this page or from
+ * the secret wrapped for the caller, once the portal allows it and every file
+ * the link covers has its key.
+ */
+const copyPrivateLinkAddress = async (
+  self: ContextOptionsStore,
+  item: TFile | TFolder | TRoom,
+  link: TFileLink,
+  t: TTranslation,
+) => {
+  const userId = self.userStore.user?.id ?? "";
+
+  if (
+    self.filesSettingsStore.isLinkBlockedByAdmin(
+      item as { rootFolderType: FolderType },
+      link,
+    )
+  ) {
     toastr.error(t("Common:LinkBlockedByAdminWarning"));
     return;
   }
-  await refreshPrivateLinksReadiness(room, [link]);
+  await refreshPrivateLinksReadiness(item, [link]);
   if (!isPrivateLinkReady(link)) {
     toastr.warning(t("Common:PrivateLinkNotReady"));
     return;
   }
 
-  const address = await readPrivateLinkAddress(room, link, userId).catch(() => {
+  const address = await readPrivateLinkAddress(item, link, userId).catch(() => {
     toastr.error(t("Common:PrivateLinkAddressUnavailable"));
     return null;
   });
   if (!address) return;
 
   copyShareLink(
-    room,
+    item,
     { ...link, sharedTo: { ...link.sharedTo, shareLink: address } },
     t as unknown as TFunction,
   );
+};
+
+/**
+ * The shared link of a file or a folder of a private room, from its menu:
+ * the address of its primary link, or a new link when it has none - made at
+ * once for a file, from the settings that ask for the password for a folder.
+ *
+ * Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+ */
+const copyPrivateItemLink = async (
+  self: ContextOptionsStore,
+  item: TContextItem,
+  t: TTranslation,
+) => {
+  const entry = item as unknown as TFile | TFolder;
+  const userId = self.userStore.user?.id ?? "";
+
+  let links: TFileLink[];
+  try {
+    const res = await (item.isFolder
+      ? getExternalFolderLinks(entry.id)
+      : getExternalFileLinks(entry.id));
+    links = (res?.items ?? []) as TFileLink[];
+  } catch (error) {
+    toastr.error(error as string);
+    return;
+  }
+
+  const link = links.find((one) => one.sharedTo.primary) ?? links[0];
+  if (link) {
+    await copyPrivateLinkAddress(self, entry, link, t);
+    return;
+  }
+
+  if (item.isFolder) {
+    self.dialogsStore.setLinkParams({
+      link: { sharedTo: { primary: true } } as TFileLink,
+      item: entry,
+      privateLinkUserId: userId,
+    } as unknown as Parameters<DialogsStore["setLinkParams"]>[0]);
+    self.dialogsStore.setEditLinkPanelIsVisible(true);
+    return;
+  }
+
+  try {
+    const made = await createPrivateItemLink(entry, userId, { primary: true });
+    if (made) await copyPrivateLinkAddress(self, entry, made.link, t);
+  } catch (error) {
+    toastr.error((error as { message?: string })?.message ?? (error as string));
+  }
 };
 
 export const onCreateAndCopySharedLinkImpl = async (
@@ -813,6 +888,14 @@ export const handleCopyPrimaryLinkImpl = async (
   item: TContextItem,
   t: TTranslation,
 ) => {
+  if (
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    )
+  ) {
+    return copyPrivateItemLink(self, item, t);
+  }
   if (!item.canShare) return;
 
   const primaryLink = await ShareLinkService.getPrimaryLink(

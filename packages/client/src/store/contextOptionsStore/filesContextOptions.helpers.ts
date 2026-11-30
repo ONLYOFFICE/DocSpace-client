@@ -33,7 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { canManagePrivateRoomLinks } from "@docspace/shared/services/private-room/private-links";
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import FileActionsOwnerReactSvgUrl from "PUBLIC_DIR/images/file.actions.owner.react.svg?url";
 import HistoryReactSvgUrl from "PUBLIC_DIR/images/history.react.svg?url";
@@ -323,6 +326,15 @@ export const getFilesContextOptionsImpl = (
       : item.shared
         ? item.security?.CopySharedLink
         : item.security?.EditAccess;
+
+  // An entry of a private room reports no right to share either: who manages
+  // its links is told by the count of links the server answers to them alone.
+  const canShareItem =
+    item.canShare ||
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    );
 
   const { isFiltered } = self.filesStore;
   const { isIndexedFolder, security } = self.selectedFolderStore;
@@ -680,7 +692,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:CopySharedLink"),
       icon: TabletLinkReactSvgUrl,
       onClick: () => self.handleCopyPrimaryLink(item, t),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_manage-links",
@@ -688,7 +700,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:SharingSettings"),
       icon: SettingsReactSvgUrl,
       onClick: () => self.onClickShare(item),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_copy-external-link",

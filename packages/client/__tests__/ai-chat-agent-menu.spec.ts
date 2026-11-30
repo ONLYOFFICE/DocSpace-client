@@ -501,7 +501,7 @@ test.describe("AI chat: the agent menu", () => {
     });
 
     // Spec: ai-chat-agent-menu, "Agent info from the panel"
-    test("Agent info opens the Info panel on the agent's Details in place of the chat, and closing it brings the chat back on the agent", async ({
+    test("Agent info opens the Info panel on the agent's Context in place of the chat, and closing it brings the chat back on the agent", async ({
       page,
       baseUrl,
       mockRequest,
@@ -516,7 +516,10 @@ test.describe("AI chat: the agent menu", () => {
       // The user stays in the room list; the chat gives way to the Info panel.
       await expect(infoPanel(page)).toBeVisible();
       await expect(infoPanel(page)).toContainText(LEGAL);
-      await expect(page.getByTestId("info_details_tab")).toBeVisible();
+      await expect(page.getByTestId("info_context_tab")).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
       await expect(slot(page)).toHaveAttribute("data-open", "false");
       expect(new URL(page.url()).pathname).toMatch(ROOMS_LIST_PATH);
 

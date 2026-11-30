@@ -119,7 +119,7 @@ const ROOM_ICONS: Record<TRoomType, "instructionsRoom.svg" | "knowledgeRoom.svg"
  * The create / edit aside of a project, as the mockups draw it: the logo
  * with its colour next to the name, the owner row (edit only), the model
  * with its note under the field, the rooms of each kind as tags with the
- * "Select rooms" button in the same line and the hint below. The
+ * "Add skill set" / "Add knowledge base" button and the hint below. The
  * project's instructions and suggestions are not edited here: the form
  * leaves them out of what it saves, so the server keeps what it has.
  */
@@ -351,6 +351,7 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
   // room's own logo and a cross, the hint sits under the row.
   const roomsBlock = (
     label: string,
+    addLabel: string,
     hint: string,
     rooms: TAiProjectSource[],
     type: TRoomType,
@@ -362,7 +363,7 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
       </Text>
       <div className={styles.addRow}>
         <AddButton
-          label={t("Common:SelectRoom")}
+          label={addLabel}
           onClick={() => setSelector(type)}
           isDisabled={isSaving}
           testId={`ai-project-add-rooms-${type}`}
@@ -487,8 +488,8 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
                 {t("Common:AIProjectModelHint")}
               </Text>
             </div>
-            {roomsBlock(t("Common:SkillSets"), t("Common:AIProjectInstructionsHint"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}
-            {roomsBlock(t("Common:AIProjectKnowledgeRooms"), t("Common:AIProjectKnowledgeHint"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}
+            {roomsBlock(t("Common:SkillSets"), t("Common:AddSkillSet"), t("Common:AIProjectInstructionsHint"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}
+            {roomsBlock(t("Common:AIProjectKnowledgeRooms"), t("Common:AddKnowledgeBase"), t("Common:AIProjectKnowledgeHint"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}
             {project?.createdBy ? (
               <div className={styles.owner}>
                 <ChangeRoomOwner

@@ -528,6 +528,26 @@ describe("getFilesContextOptions — an agent's owner", () => {
     );
   });
 
+  it("is offered Rename, while a member and an ordinary room are not", () => {
+    const store = createTestFilesStore();
+    store.dialogsStore = { roomGroups: [] } as never;
+    const room = {
+      ...agent("user-1"),
+      roomType: RoomsType.CustomRoom,
+      rootFolderType: FolderType.Rooms,
+    } as unknown as TItem;
+
+    // A member: in the agent, with no right to edit it.
+    const member = {
+      ...agent("user-2"),
+      security: { Read: true },
+    } as unknown as TItem;
+
+    expect(store.getFilesContextOptions(agent("user-1"))).toContain("rename");
+    expect(store.getFilesContextOptions(member)).not.toContain("rename");
+    expect(store.getFilesContextOptions(room)).not.toContain("rename");
+  });
+
   it("is offered no Edit agent, while the owner of an ordinary room keeps Edit room", () => {
     const store = createTestFilesStore();
     store.dialogsStore = { roomGroups: [] } as never;

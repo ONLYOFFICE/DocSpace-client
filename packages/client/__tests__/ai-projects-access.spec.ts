@@ -498,7 +498,7 @@ test.describe("Agent access", () => {
 
     // The page menu.
     await page.goto(`${baseUrl}${agentPageUrl(MEMBER_AGENT.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await openPageMenu(page);
     await expectMenu(page, { offered: ["room-info"], withheld: ["edit-room"] });
     await closeMenu(page);
@@ -545,7 +545,7 @@ test.describe("Agent access", () => {
         await closeMenu(page);
 
         await page.goto(`${baseUrl}${agentPageUrl(agent.id)}`);
-        await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+        await expect(page.getByTestId("chat-intro")).toBeVisible();
         await expect(shareAgentButton(page)).toHaveText("Share agent");
 
         await openPageMenu(page);
@@ -573,7 +573,7 @@ test.describe("Agent access", () => {
     await closeMenu(page);
 
     await page.goto(`${baseUrl}${agentPageUrl(MANAGED_AGENT.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await expect(shareAgentButton(page)).toHaveText("Share agent");
 
     await openPageMenu(page);
@@ -603,7 +603,7 @@ test.describe("Agent access", () => {
 
     await page.goto(`${baseUrl}${agentPageUrl(MEMBER_AGENT.id)}`);
     // The chat works: the agent's page opens on it.
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await expect(notMemberView(page)).toHaveCount(0);
     await expect(shareAgentButton(page)).toHaveCount(0);
 
@@ -647,7 +647,7 @@ test.describe("Agent access", () => {
         .poll(() => new URL(page.url()).pathname)
         .toBe(`/ai-rooms/${OUTSIDE_AGENT.id}/filter`);
       await expect(notMemberView(page)).toBeVisible();
-      await expect(page.getByTestId("ai-project-intro")).toHaveCount(0);
+      await expect(page.getByTestId("chat-intro")).toHaveCount(0);
       await expect(shareAgentButton(page)).toHaveCount(0);
 
       await openPageMenu(page);
@@ -688,7 +688,7 @@ test.describe("Agent access", () => {
       );
       await page.goto(`${baseUrl}${agentPageUrl(OUTSIDE_AGENT.id)}`);
       await refused;
-      await expect(page.getByTestId("ai-project-intro")).toHaveCount(0);
+      await expect(page.getByTestId("chat-intro")).toHaveCount(0);
       await expect(notMemberView(page)).toHaveCount(0);
       await expect(page.getByText(OUTSIDE_AGENT.title, { exact: true })).toHaveCount(0);
     });
@@ -881,7 +881,7 @@ test.describe("Inviting to an agent", () => {
   // Spec: ai-agent-access, "No portal-wide access"
   test("Share an agent", async ({ page, baseUrl }) => {
     await page.goto(`${baseUrl}${agentPageUrl(MANAGED_AGENT.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
 
     await shareAgentButton(page).click();
 

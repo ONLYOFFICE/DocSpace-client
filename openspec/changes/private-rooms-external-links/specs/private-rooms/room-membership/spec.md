@@ -80,14 +80,6 @@ The system SHALL offer for a private item the primary and the additional externa
 - **WHEN** a private item already holds as many links as an ordinary item of its kind may hold
 - **THEN** no further link can be created
 
-#### Scenario: Room of a type without room links
-- **WHEN** the private room is of a type whose ordinary rooms have no link of the room itself
-- **THEN** links are offered for its files and folders only
-
-#### Scenario: Private virtual data room
-- **WHEN** a link is created in a private room of the virtual data room type
-- **THEN** it is for DocSpace users only and the choice of who has access is not offered
-
 #### Scenario: Creator's key locked
 - **WHEN** a member creates a link while their key is locked
 - **THEN** the unlock is asked first and no link is created before it succeeds
@@ -161,17 +153,6 @@ The system SHALL keep for an external link of a private item the password it was
 #### Scenario: Link to a file made without a password
 - **WHEN** the settings of a link to a file that asks for no password are opened
 - **THEN** no password can be added to it
-
-### Requirement: No link in a private virtual data room that restricts downloading
-The system SHALL NOT offer an external link in a private room of the virtual data room type while its room-wide restriction on downloading is on, and SHALL show its existing links as not working for that reason.
-
-#### Scenario: Restriction on
-- **WHEN** a manager opens the link controls of such a room
-- **THEN** no link can be created, and the reason is named
-
-#### Scenario: Restriction turned off
-- **WHEN** the restriction is turned off
-- **THEN** the links the room held work again
 
 ### Requirement: A link to a folder or a room is ready when every file has its key
 The system SHALL, when a link to a folder or a room is created, wrap the keys of the files it covers for the link with a visible progress, and SHALL NOT offer the address for copying before every file has its wrap. An interrupted run SHALL leave the link listed as not ready and be continued by any member who manages links.

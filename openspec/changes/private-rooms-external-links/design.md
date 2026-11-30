@@ -911,7 +911,8 @@ none is open. The technical decisions below follow from them.
     new sealed key and proof hash for an existing link; the client does
     not send them.
 17. **No link in a private Virtual Data Room that restricts downloading
-    (decided by the owner on 2026-11-16).** While the room-wide
+    (decided by the owner on 2026-11-16; dropped on 2026-11-30 by
+    decision 31).** While the room-wide
     restriction is on, a link cannot be created there and the existing
     ones are not served; they work again when it is turned off.
 18. **The proof is a value derived from the secret.** It is not a
@@ -1050,6 +1051,28 @@ none is open. The technical decisions below follow from them.
     Alternatives: a meta inserted by the page itself, rejected since the
     bundle has run by then; an entry page of its own served by the proxy,
     rejected as a second build to keep in step.
+31. **A private room is a Custom room only (decided by the owner on
+    2026-11-30).** The main requirement "Private room is a flagged Custom
+    room" already holds it: the client creates no private room of
+    another type. The rules of this change for a private Virtual Data
+    Room and for a private room of a type without links of the room
+    itself are dropped from the deltas, and the client code written for
+    them goes (task 3.7). The server keeps its own rule for a private
+    Virtual Data Room; the client relies on none of it.
+32. **A member who opens a link goes to the room (decided by the owner
+    on 2026-11-30).** The server answers the keys of a file to a member
+    with the member's own entries even when a link token is sent
+    (`EncryptionKeyPairDto.ReadsThroughLinkOnlyAsync`), and the status
+    of a link carries `isRoomMember` for a signed-in caller who holds an
+    access record of the room, before any proof
+    (`ExternalLinkHelper`, read through CodeGraph at `00de2b074b`). The
+    page of a visitor takes that flag as its first answer and sends the
+    member to the room in the Private section, to the folder of a link
+    to a folder, or to the folder that holds the file of a link to a
+    file, without the part of the address after `#` (task 4.6). This is
+    what an ordinary room does for its member. Alternative: open the
+    item on the page with the member's own key, rejected as a second way
+    into the room with nothing the room itself does not give.
 
 ## Risks / Trade-offs
 

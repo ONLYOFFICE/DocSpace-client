@@ -112,17 +112,6 @@ The server SHALL accept, from a user who manages links, a new sealed private key
 - **WHEN** a change of a link arrives while the same link is being revoked
 - **THEN** the server answers 404 and the link stays revoked
 
-### Requirement: No link in a private virtual data room that restricts downloading
-The server SHALL refuse with 403 an external link on a private Virtual Data Room, or on an item of one, while the room-wide restriction on downloading is on, and SHALL serve none that the room holds until it is off. It SHALL NOT delete them.
-
-#### Scenario: Link requested with the restriction on
-- **WHEN** a room manager requests a link in such a room
-- **THEN** the server answers 403
-
-#### Scenario: Restriction turned on over existing links
-- **WHEN** the restriction is turned on in a room that holds links, and then off again
-- **THEN** the links are served as invalid while it is on and work again after
-
 ### Requirement: A link of a private item without a password is limited
 The server SHALL refuse with 403 to store an external link of a private item that asks for no password, unless the link is to one file and has an end date. It SHALL apply the same rule when a link is changed, and SHALL count a new link that does not say whether it asks for a password as one that does.
 

@@ -37,6 +37,10 @@ The system SHALL open the address of an external link of a private item for a vi
 - **WHEN** a visitor opens a link that was revoked or whose end date has passed
 - **THEN** the page says the link no longer works and nothing is decrypted
 
+#### Scenario: Member of the room opens a link
+- **WHEN** a signed-in member of the room opens a link of the room, of a folder or of a file in it
+- **THEN** no password is asked and the member is taken to the room, to the folder, or to the folder that holds the file, where the item opens with the member's own key
+
 ### Requirement: What a visitor of an external link can do
 The system SHALL let a visitor read and download the files a link covers, and open a document in the editor for viewing. It SHALL NOT let a visitor change, upload, delete, move, rename or share anything, or see the members of the room.
 

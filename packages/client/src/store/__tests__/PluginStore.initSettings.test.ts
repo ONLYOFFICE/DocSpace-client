@@ -47,7 +47,12 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 
 vi.mock("@docspace/shared/api", () => ({
   default: {
-    plugins: { updatePlugin: vi.fn(), getPlugin: vi.fn(), addPlugin: vi.fn() },
+    plugins: {
+      updatePlugin: vi.fn(),
+      getPlugin: vi.fn(),
+      getPlugins: vi.fn(),
+      addPlugin: vi.fn(),
+    },
   },
 }));
 
@@ -98,7 +103,10 @@ const apiPlugin = (settings: string | null, version = "1.0.0"): TAPIPlugin =>
 
 const withFrame = (plugin: TokenGatedPlugin) => {
   const store = new PluginStore(
-    { culture: "en" } as unknown as SettingsStore,
+    {
+      culture: "en",
+      addAbortControllers: () => {},
+    } as unknown as SettingsStore,
     {} as unknown as SelectedFolderStore,
     { user: null } as unknown as UserStore,
     {} as unknown as CurrentTariffStatusStore,
@@ -228,6 +236,7 @@ describe("PluginStore change-web-plugin socket event", () => {
 
   const getPlugin = vi.mocked(api.plugins.getPlugin);
   const addPlugin = vi.mocked(api.plugins.addPlugin);
+  const getPlugins = vi.mocked(api.plugins.getPlugins);
 
   beforeEach(() => {
     getPlugin.mockResolvedValue(apiPlugin("old-token"));
@@ -298,7 +307,7 @@ describe("PluginStore change-web-plugin socket event", () => {
     expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
   });
 
-  it("replaces a running plugin with a new version uploaded outside this tab", async () => {
+  it("does not request a plugin the tab already holds", async () => {
     const plugin = new TokenPlugin();
     const store = withFrame(plugin);
 
@@ -311,11 +320,9 @@ describe("PluginStore change-web-plugin socket event", () => {
       enabled: true,
     });
 
-    expect(plugin.inits).toBe(2);
-    expect(store.plugins).toHaveLength(1);
-    expect(store.plugins[0].version).toBe("2.0.0");
-    expect(store.plugins[0].enabled).toBe(true);
-    expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+    expect(getPlugin).not.toHaveBeenCalled();
+    expect(plugin.inits).toBe(1);
+    expect(store.plugins[0].version).toBe("1.0.0");
   });
 
   it("does not reload a plugin whose settings were saved", async () => {
@@ -329,6 +336,7 @@ describe("PluginStore change-web-plugin socket event", () => {
       enabled: true,
     });
 
+    expect(getPlugin).not.toHaveBeenCalled();
     expect(plugin.inits).toBe(1);
   });
 
@@ -360,6 +368,101 @@ describe("PluginStore change-web-plugin socket event", () => {
     await event;
 
     expect(plugin.inits).toBe(1);
+    expect(store.plugins).toHaveLength(1);
+  });
+
+  it("requests a plugin the event is already loading only once", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token"));
+
+    const first = store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+    const second = store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    await Promise.all([first, second]);
+
+    expect(getPlugin).toHaveBeenCalledTimes(1);
+    expect(plugin.inits).toBe(1);
+  });
+
+  const deferred = <T,>() => {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>((r) => {
+      resolve = r;
+    });
+    return { promise, resolve };
+  };
+
+  it("keeps a plugin the event loaded while the list was being read", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+    const list = deferred<TAPIPlugin[]>();
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token"));
+    getPlugins.mockReturnValue(list.promise);
+
+    const refresh = store.updatePlugins();
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    list.resolve([apiPlugin("api-token")]);
+    await refresh;
+
+    expect(plugin.inits).toBe(1);
+    expect(store.plugins).toHaveLength(1);
+  });
+
+  it("loads a plugin once when the list arrives while the event reads it", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+    const read = deferred<TAPIPlugin>();
+
+    getPlugin.mockReturnValue(read.promise);
+    getPlugins.mockResolvedValue([apiPlugin("api-token")]);
+
+    const refresh = store.updatePlugins();
+    const event = store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    await new Promise((r) => setTimeout(r, 0));
+
+    read.resolve(apiPlugin("api-token"));
+    await Promise.all([refresh, event]);
+
+    expect(plugin.inits).toBe(1);
+    expect(store.plugins).toHaveLength(1);
+  });
+
+  it("forgets a finished load", async () => {
+    const store = withFrame(new TokenPlugin());
+
+    getPlugin.mockRejectedValueOnce(new Error("network"));
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token"));
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    expect(getPlugin).toHaveBeenCalledTimes(2);
     expect(store.plugins).toHaveLength(1);
   });
 });

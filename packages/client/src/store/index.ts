@@ -245,6 +245,7 @@ const dialogsStore = new DialogsStore(
 );
 
 filesStore.dialogsStore = dialogsStore;
+pluginStore.mediaViewerDataStore = mediaViewerDataStore;
 filesStore.aiProjectsStore = aiProjectsStore;
 aiProjectsStore.treeFoldersStore = treeFoldersStore;
 filesStore.watchPrivateRoomsSection(appsStore);

@@ -133,6 +133,7 @@ import {
 } from "../helpers/plugins/enums";
 
 import type SelectedFolderStore from "./SelectedFolderStore";
+import type MediaViewerDataStore from "./MediaViewerDataStore";
 import type { TSelectorProps } from "SRC_DIR/components/PluginSelector/types";
 import { TUser } from "@docspace/shared/api/people/types";
 
@@ -182,6 +183,8 @@ class PluginStore {
   private userStore: UserStore = {} as UserStore;
 
   private currentTariffStatusStore: CurrentTariffStatusStore | null = null;
+
+  mediaViewerDataStore: Pick<MediaViewerDataStore, "id"> | null = null;
 
   plugins: TPlugin[] = [];
 
@@ -347,6 +350,7 @@ class PluginStore {
       updatePluginFloatingOperations: this.updatePluginFloatingOperations,
       setPluginMediaViewerVisible: this.setPluginMediaViewerVisible,
       setPluginMediaViewerProps: this.setPluginMediaViewerProps,
+      currentMediaFileId: this.mediaViewerDataStore?.id,
       setReactPluginModalState: this.setReactPluginModalState,
       reactPluginCurrentFile: currentFile,
       closeMobileArticle: this.closeMobileArticle,

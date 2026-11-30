@@ -89,8 +89,16 @@ const createParams = () => ({
 
 type TParams = ReturnType<typeof createParams>;
 
-const dispatch = (message: unknown, params: TParams) =>
-  messageActions({ ...params, message } as TMessageActionsParams);
+const dispatch = (
+  message: unknown,
+  params: TParams,
+  currentMediaFileId?: number | string,
+) =>
+  messageActions({
+    ...params,
+    currentMediaFileId,
+    message,
+  } as TMessageActionsParams);
 
 // Every scope is refreshed by its own action only. A plugin that returns one of
 // them must not see another scope re-read as a side effect.
@@ -251,6 +259,38 @@ describe("messageActions", () => {
 
     warn.mockRestore();
     window.history.replaceState(null, "", "/");
+  });
+
+  it("keeps the open file when a media viewer update omits fileId", () => {
+    dispatch(
+      {
+        actions: [PluginActions.updateMediaViewer],
+        mediaViewerProps: { title: "Plugin title" },
+      },
+      params,
+      7,
+    );
+
+    expect(params.setPluginMediaViewerProps).toHaveBeenLastCalledWith({
+      title: "Plugin title",
+      fileId: 7,
+      pluginName: PLUGIN_NAME,
+    });
+
+    dispatch(
+      {
+        actions: [PluginActions.updateMediaViewer],
+        mediaViewerProps: { title: "Next", fileId: 9 },
+      },
+      params,
+      7,
+    );
+
+    expect(params.setPluginMediaViewerProps).toHaveBeenLastCalledWith({
+      title: "Next",
+      fileId: 9,
+      pluginName: PLUGIN_NAME,
+    });
   });
 
   it("closes the mobile sidebar without a second history entry when the page is already open", () => {

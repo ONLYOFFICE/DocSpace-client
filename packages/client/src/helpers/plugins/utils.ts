@@ -89,6 +89,7 @@ export const messageActions = ({
   updatePlugin,
   setPluginMediaViewerVisible,
   setPluginMediaViewerProps,
+  currentMediaFileId,
   setReactPluginModalState,
   reactPluginCurrentFile,
   closeMobileArticle,
@@ -380,6 +381,10 @@ export const messageActions = ({
         if (message.mediaViewerProps) {
           setPluginMediaViewerProps?.({
             ...message.mediaViewerProps,
+            fileId:
+              message.mediaViewerProps.fileId ??
+              currentMediaFileId ??
+              undefined,
             pluginName,
           });
         }

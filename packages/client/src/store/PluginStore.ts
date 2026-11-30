@@ -303,16 +303,75 @@ class PluginStore {
     );
   };
 
-  handlePluginStateChange = (data: TChangeWebPluginData) => {
+  // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
+  // one made outside this tab (another session, an AI agent calling the API). The event carries only the name and
+  // the state, so a plugin this tab does not hold yet, or one already enabled, is read back from the portal: a new
+  // plugin is loaded, a new version replaces the old one, and a settings save (same version) changes nothing.
+  handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
+
+    // the plugin is being loaded right now - by addPlugin of this tab or by an earlier event
+    if (this.pluginLoads.has(webPluginName)) return;
 
     const plugin = this.plugins.find((p) => p.name === webPluginName);
 
-    if (!plugin || plugin.enabled === enabled) return;
+    if (plugin && plugin.enabled !== enabled) {
+      return enabled
+        ? this.activatePlugin(webPluginName)
+        : this.deactivatePlugin(webPluginName);
+    }
 
-    return enabled
-      ? this.activatePlugin(webPluginName)
-      : this.deactivatePlugin(webPluginName);
+    if (!enabled || this.isNotPaidPeriod) return;
+
+    await this.trackPluginLoad(
+      webPluginName,
+      this.loadPluginFromPortal(webPluginName),
+    );
+  };
+
+  // name -> the load in progress; keeps one plugin from being loaded twice when the socket event and the upload
+  // response of this tab arrive together
+  private pluginLoads = new Map<string, Promise<unknown>>();
+
+  private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
+    this.pluginLoads.set(name, load);
+
+    try {
+      return await load;
+    } finally {
+      this.pluginLoads.delete(name);
+    }
+  };
+
+  private loadPluginFromPortal = async (name: string) => {
+    try {
+      const apiPlugin = await api.plugins.getPlugin(name);
+
+      if (!apiPlugin?.enabled) return;
+
+      const current = this.plugins.find((p) => p.name === name);
+
+      if (
+        current?.enabled &&
+        current.version === apiPlugin.version &&
+        current.url === apiPlugin.url
+      ) {
+        return;
+      }
+
+      // a new version replaces the running one: its items, css and module rooms go first
+      if (current?.enabled) await this.deactivatePlugin(name);
+
+      this.setNeedPageReload(true);
+
+      if (apiPlugin.runtime === "module") {
+        await this.initModulePlugin(apiPlugin);
+      } else {
+        await this.initPlugin(apiPlugin);
+      }
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Failed to load the plugin:`, e);
+    }
   };
 
   dispatchMessage = ({
@@ -599,10 +658,20 @@ class PluginStore {
       let thrownInitError: TPluginError | undefined;
 
       try {
-        if (plugin.runtime === "module") {
-          await this.initModulePlugin(plugin);
+        // the portal's change-web-plugin event may have come first and already be loading this plugin
+        const pendingLoad = this.pluginLoads.get(plugin.name);
+
+        if (pendingLoad) {
+          await pendingLoad;
         } else {
-          await this.initPlugin(plugin);
+          await this.trackPluginLoad(
+            plugin.name,
+            Promise.resolve(
+              plugin.runtime === "module"
+                ? this.initModulePlugin(plugin)
+                : this.initPlugin(plugin),
+            ),
+          );
         }
       } catch (e) {
         console.error(

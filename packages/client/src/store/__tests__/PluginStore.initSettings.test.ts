@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { runInAction } from "mobx";
 
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (importOriginal) => ({
@@ -46,13 +46,16 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 }));
 
 vi.mock("@docspace/shared/api", () => ({
-  default: { plugins: { updatePlugin: vi.fn() } },
+  default: {
+    plugins: { updatePlugin: vi.fn(), getPlugin: vi.fn(), addPlugin: vi.fn() },
+  },
 }));
 
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTariffStatusStore";
 import type { TAPIPlugin } from "@docspace/shared/api/plugins/types";
+import api from "@docspace/shared/api";
 
 import PluginStore from "../PluginStore";
 import type SelectedFolderStore from "../SelectedFolderStore";
@@ -82,15 +85,15 @@ class TokenGatedPluginWithOnLoad extends TokenGatedPlugin {
   onLoadCallback = async () => {};
 }
 
-const apiPlugin = (settings: string | null): TAPIPlugin =>
+const apiPlugin = (settings: string | null, version = "1.0.0"): TAPIPlugin =>
   ({
     name: PLUGIN,
     pluginName: PLUGIN,
     enabled: true,
     settings,
     scopes: "Settings,ContextMenu",
-    url: "https://portal.test/plugins/sample/plugin.js",
-    version: "1.0.0",
+    url: `https://portal.test/plugins/sample/plugin.js?hash=${version}`,
+    version,
   }) as unknown as TAPIPlugin;
 
 const withFrame = (plugin: TokenGatedPlugin) => {
@@ -214,11 +217,21 @@ describe("PluginStore change-web-plugin socket event", () => {
   class TokenPlugin extends TokenGatedPlugin {
     token: string | null = null;
 
+    inits = 0;
+
     setAdminPluginSettingsValue = (token: string | null) => {
+      this.inits += 1;
       this.token = token;
       this.updateStatus(token ? PluginStatus.active : PluginStatus.hide);
     };
   }
+
+  const getPlugin = vi.mocked(api.plugins.getPlugin);
+  const addPlugin = vi.mocked(api.plugins.addPlugin);
+
+  beforeEach(() => {
+    getPlugin.mockResolvedValue(apiPlugin("old-token"));
+  });
 
   it("keeps the settings a plugin has just saved", async () => {
     const plugin = new TokenPlugin();
@@ -265,5 +278,88 @@ describe("PluginStore change-web-plugin socket event", () => {
     expect(store.plugins[0].enabled).toBe(true);
     expect(plugin.token).toBe("api-token");
     expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+  });
+
+  // an upload made outside this tab (another session, an AI agent calling the API) reaches it only as this event
+  it("loads a plugin installed outside this tab", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token"));
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    expect(getPlugin).toHaveBeenCalledWith(PLUGIN);
+    expect(store.plugins).toHaveLength(1);
+    expect(store.plugins[0].enabled).toBe(true);
+    expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+  });
+
+  it("replaces a running plugin with a new version uploaded outside this tab", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+
+    await store.initPlugin(apiPlugin("api-token"));
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token", "2.0.0"));
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    expect(plugin.inits).toBe(2);
+    expect(store.plugins).toHaveLength(1);
+    expect(store.plugins[0].version).toBe("2.0.0");
+    expect(store.plugins[0].enabled).toBe(true);
+    expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+  });
+
+  it("does not reload a plugin whose settings were saved", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+
+    await store.initPlugin(apiPlugin("old-token"));
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    expect(plugin.inits).toBe(1);
+  });
+
+  it("ignores a plugin installed disabled", async () => {
+    const store = withFrame(new TokenPlugin());
+
+    await store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: false,
+    });
+
+    expect(getPlugin).not.toHaveBeenCalled();
+    expect(store.plugins).toHaveLength(0);
+  });
+
+  it("loads a plugin once when its upload in this tab and the event meet", async () => {
+    const plugin = new TokenPlugin();
+    const store = withFrame(plugin);
+
+    getPlugin.mockResolvedValue(apiPlugin("api-token"));
+    addPlugin.mockResolvedValue(apiPlugin("api-token"));
+
+    const event = store.handlePluginStateChange({
+      webPluginName: PLUGIN,
+      enabled: true,
+    });
+
+    await store.addPlugin(new FormData());
+    await event;
+
+    expect(plugin.inits).toBe(1);
+    expect(store.plugins).toHaveLength(1);
   });
 });

@@ -234,6 +234,47 @@
     margin: 0 0 16px;
   }
 
+  // A block of code is a plain grey box of monospace text, as a Markdown
+  // document shows one: the chat's header over it, with the language and
+  // the copy button, is left out. The highlighter sets its own background
+  // on the element, and the page sets its font on every element.
+  [data-testid="code-block"] {
+    border: 0;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+
+    > div:first-child {
+      display: none;
+    }
+
+    pre {
+      margin: 0 !important;
+      padding: 16px !important;
+      background: none !important;
+    }
+
+    pre,
+    pre * {
+      font-family:
+        "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+        monospace !important;
+      font-size: 13px !important;
+      line-height: 20px !important;
+    }
+  }
+
+  // Code in a line of text is the same grey and the same font.
+  :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+    font-family:
+      "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
   ol,
   ul {
     padding-inline-start: 28px;

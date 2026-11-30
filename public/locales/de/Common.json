@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Dieser Code ist noch nicht aktiv.",
   "PromoCodePending": "<1>{{amount}}</1> Promo-Guthaben wird Ihrem Wallet in Kürze hinzugefügt.",
   "PromoCodePlaceholder": "Promo-Code eingeben",
+  "PromoCodeTooManyAttempts": "Zu viele Versuche. Versuchen Sie es später erneut.",
   "TooManyAttempts": "Zu viele Versuche",
   "TryAgainLater": "Versuchen Sie es später erneut.",
   "PromoCodeUnconfirmed": "Der Code konnte nicht bestätigt werden. Versuchen Sie es später erneut.",

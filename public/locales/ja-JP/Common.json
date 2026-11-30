@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "このコードはまだ有効になっていません。",
   "PromoCodePending": "<1>{{amount}}</1>のプロモーションクレジットがまもなくウォレットに追加されます。",
   "PromoCodePlaceholder": "プロモーションコードを入力",
+  "PromoCodeTooManyAttempts": "試行回数が多すぎます。しばらくしてから再度お試しください。",
   "TooManyAttempts": "試行回数が多すぎます",
   "TryAgainLater": "しばらくしてから再度お試しください。",
   "PromoCodeUnconfirmed": "コードを確認できませんでした。しばらくしてから再度お試しください。",

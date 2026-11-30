@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Mã này chưa có hiệu lực.",
   "PromoCodePending": "<1>{{amount}}</1> tín dụng khuyến mãi sẽ sớm được thêm vào ví của bạn.",
   "PromoCodePlaceholder": "Nhập mã khuyến mãi của bạn",
+  "PromoCodeTooManyAttempts": "Quá nhiều lần thử. Hãy thử lại sau.",
   "TooManyAttempts": "Quá nhiều lần thử",
   "TryAgainLater": "Hãy thử lại sau.",
   "PromoCodeUnconfirmed": "Không thể xác nhận mã. Hãy thử lại sau.",

@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Այս կոդը դեռ ակտիվ չէ։",
   "PromoCodePending": "<1>{{amount}}</1> պրոմո կրեդիտ շուտով կավելացվի ձեր դրամապանակին։",
   "PromoCodePlaceholder": "Մուտքագրեք ձեր պրոմոկոդը",
+  "PromoCodeTooManyAttempts": "Չափազանց շատ փորձեր։ Փորձեք ավելի ուշ։",
   "TooManyAttempts": "Չափազանց շատ փորձեր",
   "TryAgainLater": "Փորձեք ավելի ուշ։",
   "PromoCodeUnconfirmed": "Չհաջողվեց հաստատել կոդը։ Փորձեք ավելի ուշ։",

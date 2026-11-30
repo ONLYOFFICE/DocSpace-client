@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "此代码尚未生效。",
   "PromoCodePending": "<1>{{amount}}</1> 促销积分即将添加到您的钱包。",
   "PromoCodePlaceholder": "输入您的优惠码",
+  "PromoCodeTooManyAttempts": "尝试次数过多。请稍后重试。",
   "TooManyAttempts": "尝试次数过多",
   "TryAgainLater": "请稍后重试。",
   "PromoCodeUnconfirmed": "无法确认此代码。请稍后重试。",

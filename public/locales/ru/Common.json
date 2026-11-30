@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Этот код еще не активен.",
   "PromoCodePending": "<1>{{amount}}</1> в бонусных кредитах скоро будет зачислено на ваш кошелек.",
   "PromoCodePlaceholder": "Введите промокод",
+  "PromoCodeTooManyAttempts": "Слишком много попыток. Повторите попытку позже.",
   "TooManyAttempts": "Слишком много попыток",
   "TryAgainLater": "Повторите попытку позже.",
   "PromoCodeUnconfirmed": "Не удалось подтвердить код. Повторите попытку позже.",

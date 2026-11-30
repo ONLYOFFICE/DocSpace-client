@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "මෙම කේතය තවමත් සක්‍රිය නැත.",
   "PromoCodePending": "ප්‍රවර්ධන ක්‍රෙඩිට් ලෙස <1>{{amount}}</1> ඉක්මනින් ඔබේ පසුම්බියට එක් කෙරේ.",
   "PromoCodePlaceholder": "ඔබේ ප්‍රවර්ධන කේතය ඇතුළු කරන්න",
+  "PromoCodeTooManyAttempts": "උත්සාහයන් ඕනෑවට වඩා වැඩිය. පසුව නැවත උත්සාහ කරන්න.",
   "TooManyAttempts": "උත්සාහයන් ඕනෑවට වඩා වැඩිය",
   "TryAgainLater": "පසුව නැවත උත්සාහ කරන්න.",
   "PromoCodeUnconfirmed": "කේතය තහවුරු කළ නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.",

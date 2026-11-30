@@ -2023,6 +2023,7 @@
   "PromoCodeNotStarted": "This code is not active yet.",
   "PromoCodePending": "<1>{{amount}}</1> in promo credits will be added to your wallet shortly.",
   "PromoCodePlaceholder": "Enter your promo code",
+  "PromoCodeTooManyAttempts": "Too many attempts. Try again later.",
   "TooManyAttempts": "Too many attempts",
   "TryAgainLater": "Try again later.",
   "PromoCodeUnconfirmed": "Could not confirm the code. Try again later.",

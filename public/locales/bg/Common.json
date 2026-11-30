@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Този код все още не е активен.",
   "PromoCodePending": "<1>{{amount}}</1> в промо кредити ще бъдат добавени към портфейла ви скоро.",
   "PromoCodePlaceholder": "Въведете промокода си",
+  "PromoCodeTooManyAttempts": "Твърде много опити. Опитайте отново по-късно.",
   "TooManyAttempts": "Твърде много опити",
   "TryAgainLater": "Опитайте отново по-късно.",
   "PromoCodeUnconfirmed": "Кодът не можа да бъде потвърден. Опитайте отново по-късно.",

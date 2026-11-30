@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Tämä koodi ei ole vielä aktiivinen.",
   "PromoCodePending": "Lompakkoosi lisätään pian <1>{{amount}}</1> kampanjakrediittejä.",
   "PromoCodePlaceholder": "Anna kampanjakoodisi",
+  "PromoCodeTooManyAttempts": "Liian monta yritystä. Yritä myöhemmin uudelleen.",
   "TooManyAttempts": "Liian monta yritystä",
   "TryAgainLater": "Yritä myöhemmin uudelleen.",
   "PromoCodeUnconfirmed": "Koodia ei voitu vahvistaa. Yritä myöhemmin uudelleen.",

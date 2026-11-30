@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Цей код ще не активний.",
   "PromoCodePending": "Промокредити на суму <1>{{amount}}</1> незабаром буде додано до вашого гаманця.",
   "PromoCodePlaceholder": "Введіть промокод",
+  "PromoCodeTooManyAttempts": "Забагато спроб. Спробуйте пізніше.",
   "TooManyAttempts": "Забагато спроб",
   "TryAgainLater": "Спробуйте пізніше.",
   "PromoCodeUnconfirmed": "Не вдалося підтвердити код. Спробуйте пізніше.",

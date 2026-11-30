@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "이 코드는 아직 활성화되지 않았습니다.",
   "PromoCodePending": "<1>{{amount}}</1>의 프로모션 크레딧이 곧 지갑에 추가됩니다.",
   "PromoCodePlaceholder": "프로모션 코드를 입력하세요",
+  "PromoCodeTooManyAttempts": "시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.",
   "TooManyAttempts": "시도 횟수가 너무 많습니다",
   "TryAgainLater": "나중에 다시 시도하세요.",
   "PromoCodeUnconfirmed": "코드를 확인할 수 없습니다. 나중에 다시 시도하세요.",

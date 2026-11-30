@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Deze code is nog niet actief.",
   "PromoCodePending": "<1>{{amount}}</1> aan promocredits wordt binnenkort aan uw portemonnee toegevoegd.",
   "PromoCodePlaceholder": "Voer uw promocode in",
+  "PromoCodeTooManyAttempts": "Te veel pogingen. Probeer het later opnieuw.",
   "TooManyAttempts": "Te veel pogingen",
   "TryAgainLater": "Probeer het later opnieuw.",
   "PromoCodeUnconfirmed": "Kan de code niet bevestigen. Probeer het later opnieuw.",

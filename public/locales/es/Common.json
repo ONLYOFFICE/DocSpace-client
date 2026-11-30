@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Este código aún no está activo.",
   "PromoCodePending": "En breve se añadirán <1>{{amount}}</1> en créditos promocionales a su monedero.",
   "PromoCodePlaceholder": "Introduzca su código promocional",
+  "PromoCodeTooManyAttempts": "Demasiados intentos. Inténtelo de nuevo más tarde.",
   "TooManyAttempts": "Demasiados intentos",
   "TryAgainLater": "Inténtelo de nuevo más tarde.",
   "PromoCodeUnconfirmed": "No se pudo confirmar el código. Inténtelo de nuevo más tarde.",

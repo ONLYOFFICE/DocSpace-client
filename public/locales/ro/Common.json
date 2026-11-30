@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Acest cod nu este încă activ.",
   "PromoCodePending": "<1>{{amount}}</1> în credite promoționale vor fi adăugate în curând în portofelul dvs.",
   "PromoCodePlaceholder": "Introduceți codul promoțional",
+  "PromoCodeTooManyAttempts": "Prea multe încercări. Încercați din nou mai târziu.",
   "TooManyAttempts": "Prea multe încercări",
   "TryAgainLater": "Încercați din nou mai târziu.",
   "PromoCodeUnconfirmed": "Codul nu a putut fi confirmat. Încercați din nou mai târziu.",

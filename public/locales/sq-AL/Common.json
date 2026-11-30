@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Ky kod nuk është ende aktiv.",
   "PromoCodePending": "<1>{{amount}}</1> në kredite promocionale do të shtohen së shpejti në portofolin tuaj.",
   "PromoCodePlaceholder": "Vendosni kodin tuaj promocional",
+  "PromoCodeTooManyAttempts": "Shumë përpjekje. Provoni sërish më vonë.",
   "TooManyAttempts": "Shumë përpjekje",
   "TryAgainLater": "Provoni sërish më vonë.",
   "PromoCodeUnconfirmed": "Kodi nuk mund të konfirmohej. Provoni sërish më vonë.",

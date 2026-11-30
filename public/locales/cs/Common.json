@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Tento kód zatím není aktivní.",
   "PromoCodePending": "Promo kredity ve výši <1>{{amount}}</1> budou brzy přidány do vaší peněženky.",
   "PromoCodePlaceholder": "Zadejte svůj promo kód",
+  "PromoCodeTooManyAttempts": "Příliš mnoho pokusů. Zkuste to později.",
   "TooManyAttempts": "Příliš mnoho pokusů",
   "TryAgainLater": "Zkuste to později.",
   "PromoCodeUnconfirmed": "Kód se nepodařilo potvrdit. Zkuste to později.",

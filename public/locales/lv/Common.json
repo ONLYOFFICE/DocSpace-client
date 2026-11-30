@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Šis kods vēl nav aktīvs.",
   "PromoCodePending": "Promo kredīti <1>{{amount}}</1> apmērā drīzumā tiks pievienoti jūsu makam.",
   "PromoCodePlaceholder": "Ievadiet savu promokodu",
+  "PromoCodeTooManyAttempts": "Pārāk daudz mēģinājumu. Mēģiniet vēlreiz vēlāk.",
   "TooManyAttempts": "Pārāk daudz mēģinājumu",
   "TryAgainLater": "Mēģiniet vēlreiz vēlāk.",
   "PromoCodeUnconfirmed": "Neizdevās apstiprināt kodu. Mēģiniet vēlreiz vēlāk.",

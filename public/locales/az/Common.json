@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Bu kod hələ aktiv deyil.",
   "PromoCodePending": "Tezliklə pul kisənizə <1>{{amount}}</1> məbləğində promo kredit əlavə ediləcək.",
   "PromoCodePlaceholder": "Promo kodunuzu daxil edin",
+  "PromoCodeTooManyAttempts": "Həddindən artıq cəhd. Bir az sonra yenidən cəhd edin.",
   "TooManyAttempts": "Həddindən artıq cəhd",
   "TryAgainLater": "Bir az sonra yenidən cəhd edin.",
   "PromoCodeUnconfirmed": "Kodu təsdiqləmək mümkün olmadı. Bir az sonra yenidən cəhd edin.",

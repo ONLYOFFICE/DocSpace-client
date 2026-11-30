@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "هذا الرمز غير مفعّل بعد.",
   "PromoCodePending": "ستتم إضافة <1>{{amount}}</1> من الأرصدة الترويجية إلى محفظتك قريبًا.",
   "PromoCodePlaceholder": "أدخل رمزك الترويجي",
+  "PromoCodeTooManyAttempts": "محاولات كثيرة جدًا. حاول مرة أخرى لاحقًا.",
   "TooManyAttempts": "محاولات كثيرة جدًا",
   "TryAgainLater": "حاول مرة أخرى لاحقًا.",
   "PromoCodeUnconfirmed": "تعذّر تأكيد الرمز. حاول مرة أخرى لاحقًا.",

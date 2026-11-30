@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Este código ainda não está ativo.",
   "PromoCodePending": "<1>{{amount}}</1> em créditos promocionais serão adicionados à sua carteira em breve.",
   "PromoCodePlaceholder": "Insira seu código promocional",
+  "PromoCodeTooManyAttempts": "Muitas tentativas. Tente novamente mais tarde.",
   "TooManyAttempts": "Muitas tentativas",
   "TryAgainLater": "Tente novamente mais tarde.",
   "PromoCodeUnconfirmed": "Não foi possível confirmar o código. Tente novamente mais tarde.",

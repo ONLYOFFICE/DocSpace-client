@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Ovaj kod još nije aktivan.",
   "PromoCodePending": "<1>{{amount}}</1> u promo kreditima uskoro će biti dodato u vaš novčanik.",
   "PromoCodePlaceholder": "Unesite svoj promo kod",
+  "PromoCodeTooManyAttempts": "Previše pokušaja. Pokušajte ponovo kasnije.",
   "TooManyAttempts": "Previše pokušaja",
   "TryAgainLater": "Pokušajte ponovo kasnije.",
   "PromoCodeUnconfirmed": "Nije moguće potvrditi kod. Pokušajte ponovo kasnije.",

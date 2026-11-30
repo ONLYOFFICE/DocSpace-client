@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "Bu kod henüz etkin değil.",
   "PromoCodePending": "<1>{{amount}}</1> tutarında promosyon kredisi kısa süre içinde cüzdanınıza eklenecek.",
   "PromoCodePlaceholder": "Promosyon kodunuzu girin",
+  "PromoCodeTooManyAttempts": "Çok fazla deneme. Daha sonra tekrar deneyin.",
   "TooManyAttempts": "Çok fazla deneme",
   "TryAgainLater": "Daha sonra tekrar deneyin.",
   "PromoCodeUnconfirmed": "Kod onaylanamadı. Daha sonra tekrar deneyin.",

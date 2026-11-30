@@ -2024,6 +2024,7 @@
   "PromoCodeNotStarted": "ລະຫັດນີ້ຍັງບໍ່ທັນເປີດໃຊ້ງານ.",
   "PromoCodePending": "ເຄຣດິດໂປຣໂມຊັນ <1>{{amount}}</1> ຈະຖືກເພີ່ມເຂົ້າກະເປົ໋າເງິນຂອງທ່ານໃນໄວໆນີ້.",
   "PromoCodePlaceholder": "ໃສ່ລະຫັດໂປຣໂມຊັນຂອງທ່ານ",
+  "PromoCodeTooManyAttempts": "ພະຍາຍາມຫຼາຍເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.",
   "TooManyAttempts": "ພະຍາຍາມຫຼາຍເກີນໄປ",
   "TryAgainLater": "ລອງໃໝ່ພາຍຫຼັງ.",
   "PromoCodeUnconfirmed": "ບໍ່ສາມາດຢືນຢັນລະຫັດໄດ້. ລອງໃໝ່ພາຍຫຼັງ.",

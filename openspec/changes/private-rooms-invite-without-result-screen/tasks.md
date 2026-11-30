@@ -3,7 +3,7 @@
 ## 1. Client
 
 - [x] 1.1 Client: after a private invitation that granted somebody access, close the invite panel once the requests are answered, show Common:UsersInvited and the texts of `notInvitedReasons` as toasts, and toast every notice of `rewrapForInvitedMembers` when it ends (design decisions 1-3); keep the form with its reasons when nobody was invited. Delete `InviteResult.js`, the "Invite again" and "Close" buttons and the result state of `InvitePanel/index.js`. Verify: unit cases named after the scenarios of "Invitees without usable keys are skipped with a warning", "An invitation that invited nobody keeps the invite form" and "Refused invitees are named after the invitation" in `InvitePanel.privateInvite.test.tsx`, `InviteResult.test.tsx` deleted, `cd packages/client && pnpm exec vitest run src/components/panels/InvitePanel` and `pnpm exec tsc`
-- [ ] 1.2 Client E2E: rewrite the result cases of `packages/client/__tests__/private-room-invite.spec.ts` to the closed panel and the toasts, and keep the case of the kept form. Verify: that spec under Docker, then the private-room specs
+- [x] 1.2 Client E2E: rewrite the result cases of `packages/client/__tests__/private-room-invite.spec.ts` to the closed panel and the toasts, and keep the case of the kept form. Verify: that spec under Docker, then the private-room specs
 
 ## 2. SDK
 

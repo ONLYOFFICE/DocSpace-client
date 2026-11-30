@@ -1953,6 +1953,7 @@
   "PricePerGB": "1GBあたりの価格",
   "Private": "プライベートルーム",
   "PrivateLinkAddressUnavailable": "現在の暗号化キーではリンクのアドレスを開けません。別のルーム管理者にリンクのコピーを依頼するか、新しいリンクを作成してください。",
+  "PrivateLinkCarriesKey": "リンクのアドレスにはファイルのキーが含まれています。完全なアドレスと、設定されている場合はパスワードを持つ人なら誰でもファイルを開けます。キーはサーバーに送信されません。",
   "PrivateLinkDecryptFailed": "ファイルを復号できませんでした。",
   "PrivateLinkFileNotReady": "このファイルは、まだリンクからは利用できません。後でもう一度お試しください。",
   "PrivateLinkIncompleteHeader": "リンクが不完全な状態でコピーされています",

@@ -398,6 +398,14 @@ describe("<EditLinkPanel />", () => {
       return props;
     };
 
+    it("Settings say the address carries the key", async () => {
+      renderPrivate();
+
+      expect(
+        await screen.findByTestId("edit_link_panel_private_key_notice"),
+      ).toHaveTextContent("Common:PrivateLinkCarriesKey");
+    });
+
     it("Download ban", async () => {
       renderPrivate();
 

@@ -1953,6 +1953,7 @@
   "PricePerGB": "Çmimi për GB",
   "Private": "Dhomat private",
   "PrivateLinkAddressUnavailable": "Adresa e lidhjes nuk mund të hapet me çelësin tuaj aktual të enkriptimit. Kërkojini një menaxheri tjetër të dhomës ta kopjojë lidhjen ose krijoni një të re.",
+  "PrivateLinkCarriesKey": "Adresa e lidhjes përmban çelësin e skedarëve të saj: kushdo që ka adresën e plotë, dhe fjalëkalimin nëse lidhja ka një, mund t'i hapë ata. Çelësi nuk dërgohet në server.",
   "PrivateLinkDecryptFailed": "Skedari nuk mund të dekriptohej.",
   "PrivateLinkFileNotReady": "Ky skedar nuk është ende i disponueshëm përmes lidhjes. Provoni përsëri më vonë.",
   "PrivateLinkIncompleteHeader": "Lidhja është kopjuar e paplotë",

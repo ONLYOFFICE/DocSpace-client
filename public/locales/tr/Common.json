@@ -1953,6 +1953,7 @@
   "PricePerGB": "GB başına fiyat",
   "Private": "Özel odalar",
   "PrivateLinkAddressUnavailable": "Bağlantı adresi geçerli şifreleme anahtarınızla açılamıyor. Başka bir oda yöneticisinden bağlantıyı kopyalamasını isteyin veya yeni bir bağlantı oluşturun.",
+  "PrivateLinkCarriesKey": "Bağlantı adresi, dosyalarının anahtarını içerir: tam adrese ve varsa parolaya sahip olan herkes bunları açabilir. Anahtar sunucuya gönderilmez.",
   "PrivateLinkDecryptFailed": "Dosyanın şifresi çözülemedi.",
   "PrivateLinkFileNotReady": "Bu dosya henüz bağlantı üzerinden kullanılamıyor. Daha sonra yeniden deneyin.",
   "PrivateLinkIncompleteHeader": "Bağlantı eksik kopyalanmış",

@@ -1953,6 +1953,7 @@
   "PricePerGB": "Precio por GB",
   "Private": "Salas privadas",
   "PrivateLinkAddressUnavailable": "La dirección del enlace no se puede abrir con su clave de cifrado actual. Pida a otro gestor de sala que copie el enlace o cree uno nuevo.",
+  "PrivateLinkCarriesKey": "La dirección del enlace contiene la clave de sus archivos: cualquiera que tenga la dirección completa, y la contraseña si el enlace la tiene, puede abrirlos. La clave no se envía al servidor.",
   "PrivateLinkDecryptFailed": "No se pudo descifrar el archivo.",
   "PrivateLinkFileNotReady": "Este archivo aún no está disponible a través del enlace. Inténtelo de nuevo más tarde.",
   "PrivateLinkIncompleteHeader": "El enlace se copió de forma incompleta",

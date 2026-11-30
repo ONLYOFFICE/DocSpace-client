@@ -1953,6 +1953,7 @@
   "PricePerGB": "GB당 가격",
   "Private": "비공개 룸",
   "PrivateLinkAddressUnavailable": "현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 룸 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요.",
+  "PrivateLinkCarriesKey": "링크 주소에는 파일의 키가 들어 있습니다. 전체 주소와 비밀번호(설정된 경우)를 가진 사람은 누구나 파일을 열 수 있습니다. 키는 서버로 전송되지 않습니다.",
   "PrivateLinkDecryptFailed": "파일을 복호화할 수 없습니다.",
   "PrivateLinkFileNotReady": "이 파일은 아직 링크를 통해 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "PrivateLinkIncompleteHeader": "링크가 불완전하게 복사되었습니다",

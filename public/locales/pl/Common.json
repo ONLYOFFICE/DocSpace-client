@@ -1953,6 +1953,7 @@
   "PricePerGB": "Cena za GB",
   "Private": "Prywatne pokoje",
   "PrivateLinkAddressUnavailable": "Adresu linku nie można otworzyć przy użyciu bieżącego klucza szyfrowania. Poproś innego menedżera pokoju o skopiowanie linku lub utwórz nowy.",
+  "PrivateLinkCarriesKey": "Adres linku zawiera klucz do jego plików: może je otworzyć każdy, kto ma pełny adres oraz hasło, jeśli link je ma. Klucz nie jest wysyłany na serwer.",
   "PrivateLinkDecryptFailed": "Nie udało się odszyfrować pliku.",
   "PrivateLinkFileNotReady": "Ten plik nie jest jeszcze dostępny przez link. Spróbuj ponownie później.",
   "PrivateLinkIncompleteHeader": "Link został skopiowany niekompletnie",

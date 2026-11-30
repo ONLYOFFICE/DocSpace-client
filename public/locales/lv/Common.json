@@ -1953,6 +1953,7 @@
   "PricePerGB": "Cena par GB",
   "Private": "Privātās telpas",
   "PrivateLinkAddressUnavailable": "Saites adresi nevar atvērt ar jūsu pašreizējo šifrēšanas atslēgu. Lūdziet citam telpas pārvaldniekam nokopēt saiti vai izveidojiet jaunu.",
+  "PrivateLinkCarriesKey": "Saites adrese satur tās failu atslēgu: tos var atvērt ikviens, kam ir pilna adrese un parole, ja saitei tāda ir. Atslēga netiek nosūtīta uz serveri.",
   "PrivateLinkDecryptFailed": "Failu neizdevās atšifrēt.",
   "PrivateLinkFileNotReady": "Šis fails vēl nav pieejams, izmantojot saiti. Mēģiniet vēlreiz vēlāk.",
   "PrivateLinkIncompleteHeader": "Saite ir nokopēta nepilnīgi",

@@ -1953,6 +1953,7 @@
   "PricePerGB": "Preț pe GB",
   "Private": "Săli private",
   "PrivateLinkAddressUnavailable": "Adresa linkului nu poate fi deschisă cu cheia dumneavoastră de criptare actuală. Rugați un alt manager de sală să copieze linkul sau creați unul nou.",
+  "PrivateLinkCarriesKey": "Adresa linkului conține cheia fișierelor sale: oricine are adresa completă și parola, dacă linkul are una, le poate deschide. Cheia nu este trimisă către server.",
   "PrivateLinkDecryptFailed": "Fișierul nu a putut fi decriptat.",
   "PrivateLinkFileNotReady": "Acest fișier nu este încă disponibil prin link. Încercați din nou mai târziu.",
   "PrivateLinkIncompleteHeader": "Linkul a fost copiat incomplet",

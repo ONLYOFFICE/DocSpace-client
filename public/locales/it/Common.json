@@ -1953,6 +1953,7 @@
   "PricePerGB": "Prezzo per GB",
   "Private": "Stanze private",
   "PrivateLinkAddressUnavailable": "L'indirizzo del collegamento non può essere aperto con la tua chiave di cifratura attuale. Chiedi a un altro manager della stanza di copiare il collegamento oppure creane uno nuovo.",
+  "PrivateLinkCarriesKey": "L'indirizzo del collegamento contiene la chiave dei suoi file: chiunque abbia l'indirizzo completo, e la password se il collegamento ne ha una, può aprirli. La chiave non viene inviata al server.",
   "PrivateLinkDecryptFailed": "Impossibile decifrare il file.",
   "PrivateLinkFileNotReady": "Questo file non è ancora disponibile tramite il collegamento. Riprova più tardi.",
   "PrivateLinkIncompleteHeader": "Il collegamento è stato copiato in modo incompleto",

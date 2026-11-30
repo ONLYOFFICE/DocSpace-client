@@ -1953,6 +1953,7 @@
   "PricePerGB": "Prijs per GB",
   "Private": "Privékamers",
   "PrivateLinkAddressUnavailable": "Het linkadres kan niet worden geopend met uw huidige versleutelingssleutel. Vraag een andere kamerbeheerder om de link te kopiëren of maak een nieuwe.",
+  "PrivateLinkCarriesKey": "Het linkadres bevat de sleutel tot de bestanden: iedereen met het volledige adres, en het wachtwoord als de link er een heeft, kan ze openen. De sleutel wordt niet naar de server verzonden.",
   "PrivateLinkDecryptFailed": "Het bestand kon niet worden ontsleuteld.",
   "PrivateLinkFileNotReady": "Dit bestand is nog niet beschikbaar via de link. Probeer het later opnieuw.",
   "PrivateLinkIncompleteHeader": "De link is onvolledig gekopieerd",

@@ -1953,6 +1953,7 @@
   "PricePerGB": "Hinta GB kohden",
   "Private": "Yksityishuoneet",
   "PrivateLinkAddressUnavailable": "Linkin osoitetta ei voi avata nykyisellä salausavaimellasi. Pyydä toista huoneen hallinnoijaa kopioimaan linkki tai luo uusi.",
+  "PrivateLinkCarriesKey": "Linkin osoite sisältää sen tiedostojen avaimen: kuka tahansa, jolla on koko osoite ja salasana, jos linkillä on sellainen, voi avata ne. Avainta ei lähetetä palvelimelle.",
   "PrivateLinkDecryptFailed": "Tiedoston salausta ei voitu purkaa.",
   "PrivateLinkFileNotReady": "Tämä tiedosto ei ole vielä käytettävissä linkin kautta. Yritä myöhemmin uudelleen.",
   "PrivateLinkIncompleteHeader": "Linkki on kopioitu vajaana",

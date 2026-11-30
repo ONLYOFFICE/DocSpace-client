@@ -1953,6 +1953,7 @@
   "PricePerGB": "Preis pro GB",
   "Private": "Private Räume",
   "PrivateLinkAddressUnavailable": "Die Linkadresse kann mit Ihrem aktuellen Verschlüsselungsschlüssel nicht geöffnet werden. Bitten Sie einen anderen Raum-Manager, den Link zu kopieren, oder erstellen Sie einen neuen.",
+  "PrivateLinkCarriesKey": "Die Linkadresse enthält den Schlüssel zu den Dateien: Jeder mit der vollständigen Adresse und, falls festgelegt, dem Passwort kann sie öffnen. Der Schlüssel wird nicht an den Server gesendet.",
   "PrivateLinkDecryptFailed": "Die Datei konnte nicht entschlüsselt werden.",
   "PrivateLinkFileNotReady": "Diese Datei ist über den Link noch nicht verfügbar. Versuchen Sie es später erneut.",
   "PrivateLinkIncompleteHeader": "Der Link wurde unvollständig kopiert",

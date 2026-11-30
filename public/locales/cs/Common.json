@@ -1953,6 +1953,7 @@
   "PricePerGB": "Cena za GB",
   "Private": "Soukromé místnosti",
   "PrivateLinkAddressUnavailable": "Adresu odkazu nelze otevřít vaším aktuálním šifrovacím klíčem. Požádejte jiného správce místnosti, aby odkaz zkopíroval, nebo vytvořte nový.",
+  "PrivateLinkCarriesKey": "Adresa odkazu obsahuje klíč k jeho souborům: otevřít je může kdokoli s úplnou adresou a heslem, pokud ho odkaz má. Klíč se neodesílá na server.",
   "PrivateLinkDecryptFailed": "Soubor se nepodařilo dešifrovat.",
   "PrivateLinkFileNotReady": "Tento soubor zatím není přes odkaz dostupný. Zkuste to později.",
   "PrivateLinkIncompleteHeader": "Odkaz byl zkopírován neúplně",

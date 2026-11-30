@@ -1947,6 +1947,7 @@
   "PricePerGB": "Price per GB",
   "Private": "Private rooms",
   "PrivateLinkAddressUnavailable": "The link address cannot be opened with your current encryption key. Ask another room manager to copy the link, or create a new one.",
+  "PrivateLinkCarriesKey": "The link address carries the key to its files: anyone with the full address, and the password if the link has one, can open them. The key is not sent to the server.",
   "PrivateLinkDecryptFailed": "The file could not be decrypted.",
   "PrivateLinkFileNotReady": "This file is not available through the link yet. Try again later.",
   "PrivateLinkIncompleteHeader": "The link was copied incompletely",

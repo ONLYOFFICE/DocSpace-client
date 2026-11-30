@@ -1953,6 +1953,7 @@
   "PricePerGB": "GB başına qiymət",
   "Private": "Şəxsi otaqlar",
   "PrivateLinkAddressUnavailable": "Keçid ünvanını cari şifrələmə açarınızla açmaq mümkün deyil. Başqa bir otaq menecerindən keçidi kopyalamasını xahiş edin və ya yenisini yaradın.",
+  "PrivateLinkCarriesKey": "Keçidin ünvanı onun fayllarının açarını daşıyır: tam ünvana və varsa parola sahib olan hər kəs onları aça bilər. Açar serverə göndərilmir.",
   "PrivateLinkDecryptFailed": "Faylın şifrəsini açmaq mümkün olmadı.",
   "PrivateLinkFileNotReady": "Bu fayl hələ keçid vasitəsilə əlçatan deyil. Bir az sonra yenidən cəhd edin.",
   "PrivateLinkIncompleteHeader": "Keçid natamam kopyalanıb",

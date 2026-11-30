@@ -1953,6 +1953,7 @@
   "PricePerGB": "Cena na GB",
   "Private": "Zasebne sobe",
   "PrivateLinkAddressUnavailable": "Naslova povezave ni mogoče odpreti z vašim trenutnim šifrirnim ključem. Prosite drugega upravljalca sobe, naj kopira povezavo, ali ustvarite novo.",
+  "PrivateLinkCarriesKey": "Naslov povezave vsebuje ključ do njenih datotek: odpre jih lahko vsak, ki ima celoten naslov in geslo, če ga povezava ima. Ključ se ne pošlje na strežnik.",
   "PrivateLinkDecryptFailed": "Datoteke ni bilo mogoče dešifrirati.",
   "PrivateLinkFileNotReady": "Ta datoteka prek povezave še ni na voljo. Poskusite znova pozneje.",
   "PrivateLinkIncompleteHeader": "Povezava je bila kopirana nepopolno",

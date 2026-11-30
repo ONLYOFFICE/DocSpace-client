@@ -45,6 +45,7 @@ import React, {
 } from "react";
 
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import FillFormsReactSvgUrl from "PUBLIC_DIR/images/form.fill.rect.svg?url";
 
@@ -644,6 +645,18 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
         </ModalDialog.Header>
         <ModalDialog.Body>
           <div className={`${styles.editLinkBodyContent} edit-link_body`}>
+            {isPrivateLink ? (
+              <div className={styles.linkBlock}>
+                <Text
+                  className={styles.toggleDescription}
+                  fontSize="12px"
+                  fontWeight={400}
+                  dataTestId="edit_link_panel_private_key_notice"
+                >
+                  {t("Common:PrivateLinkCarriesKey")}
+                </Text>
+              </div>
+            ) : null}
             {/* A revoked access is worth showing even when it is the only
                 option left: the block carries the warning that explains why
                 the save button stays disabled. */}

@@ -1953,6 +1953,7 @@
   "PricePerGB": "Giá mỗi GB",
   "Private": "Phòng riêng tư",
   "PrivateLinkAddressUnavailable": "Không thể mở địa chỉ liên kết bằng khoá mã hoá hiện tại của bạn. Hãy nhờ một quản lý phòng khác sao chép liên kết hoặc tạo liên kết mới.",
+  "PrivateLinkCarriesKey": "Địa chỉ liên kết chứa khoá của các tệp: bất kỳ ai có địa chỉ đầy đủ, và mật khẩu nếu liên kết có, đều có thể mở chúng. Khoá không được gửi đến máy chủ.",
   "PrivateLinkDecryptFailed": "Không thể giải mã tệp.",
   "PrivateLinkFileNotReady": "Tệp này chưa khả dụng qua liên kết. Hãy thử lại sau.",
   "PrivateLinkIncompleteHeader": "Liên kết đã được sao chép không đầy đủ",

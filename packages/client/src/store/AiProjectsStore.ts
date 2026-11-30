@@ -762,6 +762,22 @@ class AiProjectsStore {
       const room = toAiProject((await removeLogoFromRoom(id)) as TAiProjectRoomDto);
       project = { ...room, aiProject: project.aiProject };
     }
+    return this.applyUpdatedProject(project);
+  };
+
+  /**
+   * Saves a new name alone, from Rename of the agent's menu: the model, the
+   * instructions and the linked rooms stay as the agent has them. `null`
+   * when the agent could not be read (a toast says why).
+   */
+  renameProject = async (id: number, title: string) => {
+    const current = await this.readProject(id);
+    if (!current) return null;
+    return this.applyUpdatedProject(await updateAiProject(id, { title }, current));
+  };
+
+  private applyUpdatedProject = (project: TAiProject) => {
+    const { id } = project;
     showWarnings(project);
     runInAction(() => {
       this.replaceProject(project);

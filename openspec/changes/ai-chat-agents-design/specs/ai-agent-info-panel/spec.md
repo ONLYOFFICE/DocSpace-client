@@ -9,15 +9,22 @@ Implementation: the Info panel tabs helper, header and views in the client (`hel
 ## ADDED Requirements
 
 ### Requirement: Tabs of an agent
-For an agent, selected in the Agents list or opened from "Agent info", the Info panel (`Common:Info`) SHALL have the tabs Details (`Common:SubmenuDetails`) and Context (`Common:Context`), in that order, followed by Content and Members where those requirements give them, and no Contacts, History or plugin tab. An agent is known by its room type. A remembered tab the agent does not have SHALL fall back to Details.
+For an agent, selected in the Agents list or opened from "Agent info", the Info panel (`Common:Info`) SHALL have the tabs Details (`Common:SubmenuDetails`) and Context (`Common:Context`), in that order, followed by Content and Members where those requirements give them, and no Contacts, History or plugin tab. An agent is known by its room type.
 
 #### Scenario: Card selected
 - **WHEN** a Member selects an agent's card with the Info panel open
-- **THEN** the tabs are Details and Context, with Details shown
+- **THEN** the tabs are Details and Context
+
+### Requirement: An agent opens on Context
+The Info panel SHALL show an agent on Context until another tab is picked for an agent, and opening the panel SHALL put it back on Context. A tab remembered for other rooms SHALL NOT apply to an agent, nor an agent's tab to them.
+
+#### Scenario: Card selected
+- **WHEN** a Member selects an agent's card with the Info panel open
+- **THEN** Context is shown
 
 #### Scenario: Contacts was remembered
 - **WHEN** a Member who last looked at Contacts of a room selects an agent
-- **THEN** the panel shows Details
+- **THEN** the panel shows Context
 
 ### Requirement: Members of an agent
 For the Agent owner and Agent managers who are members of the agent, the Info panel of the agent SHALL end with a Members tab (`Common:Members`): the room's members list, where Member is the only role a member can be given (`ai-agent-access`, "Roles of an agent"), so a member is not re-roled, and a member is removed with the confirmation of `ai-agent-access` "Removing a member warns about their conversations". A Member, and a DocSpace admin who is not a member, SHALL NOT be given the tab.

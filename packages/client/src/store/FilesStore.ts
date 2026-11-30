@@ -42,7 +42,6 @@ import {
   FolderType,
   FileStatus,
   RoomsType,
-  RoomSearchArea,
 } from "@docspace/shared/enums";
 import SocketHelper, {
   SocketCommands,
@@ -158,9 +157,9 @@ import { getItemUrl as buildItemUrl } from "./filesStore/itemUrl.helpers";
 import {
   fetchFilesImpl,
   fetchRoomsImpl,
-  getQuotaRefreshFilter,
   fetchMoreFilesImpl,
   refetchRoomsListOnSectionChangeImpl,
+  refreshRoomsAfterQuotaChangeImpl,
 } from "./filesStore/fetch.helpers";
 import {
   onResolveNewFileImpl,
@@ -1435,8 +1434,8 @@ class FilesStore {
     itemsIDs: (number | string)[],
     quotaSize: number | string,
     inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
   ) => {
+    const { href } = window.location;
     // rooms quota endpoints are typed with numeric ids;
     // string ids pass through unchanged at runtime.
     const rooms = await api.rooms.setCustomRoomQuota(
@@ -1444,35 +1443,16 @@ class FilesStore {
       +quotaSize,
     );
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };
 
-  resetRoomQuota = async (
-    itemsIDs: (number | string)[],
-    inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
-  ) => {
+  resetRoomQuota = async (itemsIDs: (number | string)[], inRoom = false) => {
+    const { href } = window.location;
     const rooms = await api.rooms.resetRoomQuota(itemsIDs as number[]);
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };

@@ -381,7 +381,7 @@ const AiPresetsBridge = ({
           toastr.error(errorMessage(e));
           return;
         }
-        setInfoPanelView(InfoPanelView.infoDetails);
+        setInfoPanelView(InfoPanelView.infoContext);
         // A page without an Info panel leaves the store's flag as the last
         // page that had one set it, so only the flag turning on here says
         // that a panel took the chat's place.

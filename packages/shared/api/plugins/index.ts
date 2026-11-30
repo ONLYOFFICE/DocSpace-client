@@ -79,10 +79,10 @@ export const addPlugin = async (data: FormData, personal?: boolean) => {
 };
 
 export const getPlugin = async (name: string) => {
-  return request({
+  return (await request({
     method: "GET",
     url: `/settings/webplugins/${name}`,
-  });
+  })) as TAPIPlugin;
 };
 
 export const updatePlugin = async (

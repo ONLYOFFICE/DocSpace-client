@@ -148,7 +148,14 @@ export const clearTextSelection = () => {
   }
 };
 
+/**
+ * The page's own "copy": the selected text as plain text. A copy that its
+ * target has already answered is left as it is: a code editor draws only the
+ * lines in view, so the selection of the page holds less than the editor
+ * copied, and a field that copies its value in one line has set it already.
+ */
 export const handleCopy = (e: ClipboardEvent) => {
+  if (e.defaultPrevented) return;
   if (!e.clipboardData) return;
 
   const selection = window.getSelection();

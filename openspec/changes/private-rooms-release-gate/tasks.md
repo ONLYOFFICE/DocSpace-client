@@ -36,8 +36,8 @@
 
 ## 3. Documentation and release notes
 
-- [ ] 3.1 Commit the reviewed compliance and positioning pack under `docs/private-rooms/` (BAA template, GDPR supplementary measures, data residency, recovery procedure, extension-leakage disclosure, shared responsibility model, marketing guidelines without "zero-knowledge"); verify with a review sign-off recorded in the change README.md
-- [ ] 3.2 Write the general-availability release notes, replacing the beta notes of `private-rooms-beta-release`. They list every accepted limitation from `private-rooms/encryption-core` and the editor action policy. Verify by linking them from the change README.md
+- [ ] 3.1 Commit the reviewed compliance and positioning pack under `docs/private-rooms/` (BAA template, GDPR supplementary measures, data residency, recovery procedure, extension-leakage disclosure, shared responsibility model, marketing guidelines without "zero-knowledge"); verify with a review sign-off recorded in the change README.md. The pack words the promise as the owner decided on 2026-11-16 for external links (`changes/archive/2026-11-30-private-rooms-external-links`, proposal.md, "Decided by the owner"): only the people the user gave access to can read, the members of the room and the holders of the links the user made, and the service holds no key; no text says "only members" or "nobody else" about an item that can carry a link (main spec `private-rooms/encryption-core`, "Texts name who was given access, not who is a member")
+- [ ] 3.2 Write the general-availability release notes, replacing the beta notes of `private-rooms-beta-release`. They list every accepted limitation from `private-rooms/encryption-core` and the editor action policy. They state the same promise as 3.1 for external links, and that the address of a link carries the key, so whoever has the whole address, with the password if the link has one, opens what it covers. Verify by linking them from the change README.md
 - [ ] 3.3 Update `.claude/rules/private-rooms.md` and the `context` block of `openspec/config.yaml` so neither describes the feature as a beta; verify with `openspec validate --all --strict`
 
 ## 4. Integration

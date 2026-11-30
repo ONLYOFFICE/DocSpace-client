@@ -244,6 +244,8 @@ export async function startConversionFromFilesImpl(
       const converted = historyFile?.fileInfo;
       if (
         !historyFile?.error &&
+        fileInfo &&
+        fileInfo !== "password" &&
         converted?.folderId &&
         String(converted.folderId) !== String(self.selectedFolderStore.id)
       ) {

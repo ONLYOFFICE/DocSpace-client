@@ -105,7 +105,7 @@ describe("A visitor opens an external link without an account", () => {
     renderAt("/share/private?key=k");
 
     expect(
-      await screen.findByText("Common:PrivateLinkIncomplete"),
+      await screen.findByText("Common:PrivateLinkIncompleteHeader"),
     ).toBeInTheDocument();
     expect(validatePublicRoomKey).not.toHaveBeenCalled();
   });
@@ -114,7 +114,7 @@ describe("A visitor opens an external link without an account", () => {
     renderAt(`/share/private?key=k#${SECRET.slice(0, 30)}`);
 
     expect(
-      await screen.findByText("Common:PrivateLinkIncomplete"),
+      await screen.findByText("Common:PrivateLinkIncompleteHeader"),
     ).toBeInTheDocument();
     expect(visitor.openVisitorLink).not.toHaveBeenCalled();
   });
@@ -213,7 +213,9 @@ describe("A visitor opens an external link without an account", () => {
     );
     renderAt(`/share/private?key=k#${SECRET}`);
 
-    expect(await screen.findByTestId("private_link_sign_in")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Common:LoginButton" }),
+    ).toBeInTheDocument();
     expect(visitor.openVisitorLink).not.toHaveBeenCalled();
   });
 

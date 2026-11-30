@@ -33,15 +33,28 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useLocation, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import ErrorContainer from "@onlyoffice/apps-ui-kit/components/error-container/ErrorContainer";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
+import { FormWrapper } from "@onlyoffice/apps-ui-kit/components/form-wrapper";
+import { Loader, LoaderTypes } from "@onlyoffice/apps-ui-kit/components/loader";
 import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
+import PortalLogo from "@onlyoffice/apps-ui-kit/components/portal-logo/PortalLogo";
+
+import BackgroundPatternReactSvgUrl from "PUBLIC_DIR/images/background.pattern.react.svg?url";
 
 import { getFileInfo } from "@docspace/shared/api/files";
 import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
@@ -85,7 +98,7 @@ const goToRoom = async (status: TValidateShareRoom, folder: string | null) => {
 
 type TView =
   | { kind: "loading" }
-  | { kind: "message"; text: string; signIn?: boolean }
+  | { kind: "message"; header: string; body?: string; signIn?: boolean }
   | { kind: "password"; error?: string }
   | { kind: "open"; link: TVisitorLink; status: TValidateShareRoom };
 
@@ -124,36 +137,42 @@ export const PrivateLinkPage = () => {
             // address was copied wrongly.
             setView(
               withPassword === undefined
-                ? { kind: "message", text: t("Common:PrivateLinkIncomplete") }
+                ? {
+                    kind: "message",
+                    header: t("Common:PrivateLinkIncompleteHeader"),
+                    body: t("Common:PrivateLinkIncompleteHint"),
+                  }
                 : { kind: "password", error: t("Common:IncorrectPassword") },
             );
             break;
           case "blocked":
             setView({
               kind: "message",
-              text: t("Common:PromoCodeTooManyAttempts"),
+              header: t("Common:TooManyAttempts"),
+              body: t("Common:TryAgainLater"),
             });
             break;
           case "expired":
-            setView({ kind: "message", text: t("Common:LinkExpired") });
+            setView({ kind: "message", header: t("Common:LinkExpired") });
             break;
           case "sign-in":
             setView({
               kind: "message",
               signIn: true,
-              text: t("Common:PrivateLinkSignInRequired", {
+              header: t("Common:PrivateLinkSignInHeader", {
                 productName: getBrandName("ProductName"),
               }),
+              body: t("Common:PrivateLinkSignInHint"),
             });
             break;
           default:
             setView({
               kind: "message",
-              text: t("Common:LinkNoLongerAvailable"),
+              header: t("Common:LinkNoLongerAvailable"),
             });
         }
       } catch {
-        setView({ kind: "message", text: t("Common:LinkNoLongerAvailable") });
+        setView({ kind: "message", header: t("Common:LinkNoLongerAvailable") });
       } finally {
         setIsOpening(false);
       }
@@ -166,7 +185,11 @@ export const PrivateLinkPage = () => {
 
   useEffect(() => {
     if (!key || !secret) {
-      setView({ kind: "message", text: t("Common:PrivateLinkIncomplete") });
+      setView({
+        kind: "message",
+        header: t("Common:PrivateLinkIncompleteHeader"),
+        body: t("Common:PrivateLinkIncompleteHint"),
+      });
       return undefined;
     }
 
@@ -175,7 +198,7 @@ export const PrivateLinkPage = () => {
       .then((status) => {
         if (cancelled) return;
         if (status?.status === ValidationStatus.Expired) {
-          setView({ kind: "message", text: t("Common:LinkExpired") });
+          setView({ kind: "message", header: t("Common:LinkExpired") });
         } else if (
           !status ||
           status.status === ValidationStatus.Invalid ||
@@ -183,7 +206,7 @@ export const PrivateLinkPage = () => {
         ) {
           setView({
             kind: "message",
-            text: t("Common:LinkNoLongerAvailable"),
+            header: t("Common:LinkNoLongerAvailable"),
           });
         } else if (status.isRoomMember) {
           return goToRoom(status, folder);
@@ -191,9 +214,10 @@ export const PrivateLinkPage = () => {
           setView({
             kind: "message",
             signIn: true,
-            text: t("Common:PrivateLinkSignInRequired", {
+            header: t("Common:PrivateLinkSignInHeader", {
               productName: getBrandName("ProductName"),
             }),
+            body: t("Common:PrivateLinkSignInHint"),
           });
         } else if (status.passwordRequired) {
           setView({ kind: "password" });
@@ -205,7 +229,7 @@ export const PrivateLinkPage = () => {
         if (!cancelled) {
           setView({
             kind: "message",
-            text: t("Common:LinkNoLongerAvailable"),
+            header: t("Common:LinkNoLongerAvailable"),
           });
         }
       });
@@ -233,69 +257,80 @@ export const PrivateLinkPage = () => {
     );
   };
 
-  return (
-    <main className={styles.page} data-testid="private_link_page">
-      {view.kind === "loading" ? (
-        <Text>{t("Common:LoadingProcessing")}</Text>
-      ) : null}
-
-      {view.kind === "message" ? (
-        <div className={styles.message} role="alert">
-          <Text fontSize="16px" fontWeight="600">
-            {view.text}
-          </Text>
-          {view.signIn ? (
-            <Button
-              primary
-              size={ButtonSize.normal}
-              label={t("Common:LoginButton")}
-              onClick={onSignIn}
-              testId="private_link_sign_in"
-            />
-          ) : null}
+  if (view.kind === "message") {
+    return (
+      <div className={styles.errorPage} data-testid="private_link_page">
+        <div className={styles.errorPage} role="alert">
+          <ErrorContainer
+            headerText={view.header}
+            bodyText={view.body}
+            buttonText={view.signIn ? t("Common:LoginButton") : undefined}
+            onClickButton={view.signIn ? onSignIn : undefined}
+          />
         </div>
-      ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={styles.page}
+      data-testid="private_link_page"
+      style={
+        {
+          "--bg-pattern": `url('${BackgroundPatternReactSvgUrl}')`,
+        } as CSSProperties
+      }
+    >
+      <PortalLogo className={styles.logo} />
+
+      {view.kind === "loading" ? <Loader type={LoaderTypes.track} /> : null}
 
       {view.kind === "password" ? (
-        <form
-          className={styles.message}
-          onSubmit={(event) => {
-            event.preventDefault();
-            onSubmitPassword();
-          }}
-        >
-          <Text fontSize="16px" fontWeight="600">
-            {t("Common:PasswordRequired")}
-          </Text>
-          <FieldContainer
-            isVertical
-            labelVisible={false}
-            hasError={!!view.error}
-            errorMessage={view.error}
+        <FormWrapper>
+          <form
+            className={styles.passwordForm}
+            onSubmit={(event) => {
+              event.preventDefault();
+              onSubmitPassword();
+            }}
           >
-            <PasswordInput
-              simpleView
-              id="private-link-password"
-              inputName="password"
-              placeholder={t("Common:Password")}
-              inputValue={password}
+            <Text fontSize="16px" fontWeight="600">
+              {t("Common:PasswordRequired")}
+            </Text>
+            <FieldContainer
+              isVertical
+              labelVisible={false}
               hasError={!!view.error}
-              size={InputSize.large}
+              errorMessage={view.error}
+            >
+              <PasswordInput
+                simpleView
+                id="private-link-password"
+                inputName="password"
+                placeholder={t("Common:Password")}
+                inputValue={password}
+                hasError={!!view.error}
+                size={InputSize.large}
+                scale
+                autoComplete="off"
+                isDisableTooltip
+                isAutoFocussed
+                onChange={(event) => setPassword(event.target.value)}
+                isDisabled={isOpening}
+              />
+            </FieldContainer>
+            <Button
+              primary
+              type="submit"
               scale
-              autoComplete="off"
-              onChange={(event) => setPassword(event.target.value)}
-              isDisabled={isOpening}
+              size={ButtonSize.medium}
+              label={t("Common:ContinueButton")}
+              isLoading={isOpening}
+              testId="private_link_open"
             />
-          </FieldContainer>
-          <Button
-            primary
-            type="submit"
-            size={ButtonSize.normal}
-            label={t("Common:ContinueButton")}
-            isLoading={isOpening}
-            testId="private_link_open"
-          />
-        </form>
+          </form>
+        </FormWrapper>
       ) : null}
 
       {view.kind === "open" ? (
@@ -315,7 +350,7 @@ export const PrivateLinkPage = () => {
           )}
         </div>
       ) : null}
-    </main>
+    </div>
   );
 };
 

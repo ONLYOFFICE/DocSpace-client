@@ -718,6 +718,16 @@ at that commit, the first index of `../server`.
 - Under Docker on fresh images: the thirteen client private-room specs
   202 of 202; the SDK private-room specs 53 passed and 7 skipped.
 
+Later the same day, after tasks 3.2, 3.8 and 3.9 and the merge of
+`release/v4.1.0` at `27d0fe30849` (63 commits; one conflict, the `.meta` of
+`Common:EncryptedAccessChangeRefused`, a key this branch had dropped, kept
+dropped; the ui-kit tarball of the release installed with `update-ui-kit`):
+the `common/tests` suites 63 passed and 3 skipped; `nx run-many -t tsc lint
+test` over the six packages green with no cache hit; `openspec validate
+--all --strict` 22 passed; under Docker on fresh images the thirteen client
+private-room specs 202 of 202 and the SDK private-room specs 53 passed and
+7 skipped.
+
 On the stand, a standalone portal with four new test accounts, each
 with an encryption key: the owner of a private Custom room, a room
 manager, a member with the access to view, and a manager named after

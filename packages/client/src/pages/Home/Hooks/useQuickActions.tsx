@@ -53,11 +53,11 @@ import {
   QuickCustomRoomIcon,
   QuickFormRoomIcon,
   CreateFromTemplateIcon,
+  CreateFromTextIcon,
   GeneratePdfAiIcon,
   AIChatIcon,
 } from "@onlyoffice/apps-ui-kit/components/quick-actions/icons";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import FormFromTextIcon from "PUBLIC_DIR/images/form.from.text.react.svg";
 import { RoomsType } from "@onlyoffice/apps-ui-kit/enums";
 import { Events } from "@docspace/shared/enums";
 import { getConstName } from "@docspace/shared/constants/consts";
@@ -359,7 +359,7 @@ export const useQuickActions = (
       {
         id: "quick-form-from-text",
         dataTestId: "quick-form-from-text",
-        icon: <FormFromTextIcon />,
+        icon: <CreateFromTextIcon />,
         label: t("Common:FromTextFile"),
         onClick: () => toastr.info(t("Common:UnderDevelopment")),
       },

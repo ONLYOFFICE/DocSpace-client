@@ -144,10 +144,6 @@ export const getQuickActionsSection = (
   return null;
 };
 
-// Whether the current section belongs to the Files/Rooms experience. The `+`
-// header button is hidden across ALL of these (including archive / trash /
-// templates / favorites / recent), per product decision — the quick-actions
-// tiles replace creation there.
 export const isEmptyRoomGroup = ({
   isEmptyPage,
   roomsFilterGroupId,
@@ -161,6 +157,10 @@ export const isEmptyRoomGroup = ({
 }): boolean =>
   !!isEmptyPage && !!roomsFilterGroupId && !!(isRoomsFolder || isFormsSection);
 
+// Whether the current section belongs to the Files/Rooms experience. The `+`
+// header button is hidden across ALL of these (including archive / trash /
+// templates / favorites / recent), per product decision — the quick-actions
+// tiles replace creation there.
 export const isFilesRoomsArea = (flags: SectionFlags): boolean => {
   const { isContactsPage, isProfile, isSettingsPage } = flags;
 

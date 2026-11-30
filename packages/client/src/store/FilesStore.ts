@@ -1914,7 +1914,11 @@ class FilesStore {
       item.checked = true;
       item.format = null;
 
-      if (item.fileExst && item.viewAccessibility?.CanConvert) {
+      if (
+        item.fileExst &&
+        item.viewAccessibility?.CanConvert &&
+        !isTooLargeToConvert(item)
+      ) {
         if (isSpreadsheet(item.fileExst)) {
           sortedFiles.spreadsheets.push(item);
         } else if (isPresentation(item.fileExst)) {

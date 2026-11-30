@@ -64,6 +64,12 @@ vi.mock(
 vi.mock("@docspace/shared/services/private-room/encrypted-download", () => ({
   triggerFileDownload,
 }));
+vi.mock("SRC_DIR/store/useStore", () => ({
+  useStore: () => ({
+    getIcon: () => "file.svg",
+    getFolderIcon: () => "folder.svg",
+  }),
+}));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn() },
 }));
@@ -140,7 +146,7 @@ describe("A visitor opens an external link without an account", () => {
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
     renderAt(`/share/private?key=k#${SECRET}`);
 
-    await userEvent.click(await screen.findByTestId("private_link_open_21"));
+    await userEvent.click(await screen.findByText("Report.docx"));
 
     // The editor gets the key of the link in its address; the secret stays
     // after #, as on this page (the test router keeps no real location).
@@ -185,8 +191,8 @@ describe("A visitor opens an external link without an account", () => {
     renderAt(`/share/private?key=k#${SECRET}`);
 
     expect(
-      await screen.findByText("Common:PrivateLinkFileNotReady"),
-    ).toBeInTheDocument();
+      (await screen.findAllByText("Common:PrivateLinkFileNotReady")).length,
+    ).toBeGreaterThan(0);
     expect(screen.queryByTestId("private_link_download_21")).toBeNull();
   });
 

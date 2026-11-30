@@ -35,12 +35,23 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 
-import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
+import { RowsSkeleton } from "@onlyoffice/apps-ui-kit/components/rows";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { getFileInfo, getFolder } from "@docspace/shared/api/files";
+import {
+  FilesRow,
+  FilesRowContainer,
+  FilesRowContent,
+  FilesRowWrapper,
+} from "@docspace/shared/components/files-row";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import { triggerFileDownload } from "@docspace/shared/services/private-room/encrypted-download";
@@ -50,6 +61,14 @@ import {
   readVisitorFileName,
   type TVisitorLink,
 } from "@docspace/shared/services/private-room/private-link-visitor";
+
+import ArrowPathReactSvgUrl from "PUBLIC_DIR/images/arrow.path.react.svg?url";
+import EyeReactSvgUrl from "PUBLIC_DIR/images/eye.react.svg?url";
+import DownloadReactSvgUrl from "PUBLIC_DIR/images/icons/16/download.react.svg?url";
+import EmptyFolderDark from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.dark.svg";
+import EmptyFolderLight from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.light.svg";
+
+import { useStore } from "SRC_DIR/store/useStore";
 
 import styles from "./PrivateLink.module.scss";
 
@@ -90,17 +109,27 @@ const useVisitorFileName = (link: TVisitorLink, file: TFile | null): TName => {
   return name;
 };
 
+/** The second line of a row, as the file list of the portal shows it. */
+const useRowDetails = (item: TFile | TFolder) => {
+  const { i18n } = useTranslation();
+  const date = item.updated ? getCorrectDate(i18n.language, item.updated) : "";
+  const size = "contentLength" in item ? item.contentLength : "";
+  return [date, size].filter(Boolean).join(" | ");
+};
+
 type FileProps = { t: TFunction; link: TVisitorLink; file: TFile };
 
 /**
- * One file reached through a link: its real name, a download of the
- * decrypted file and, for an image, a preview. The decrypted bytes stay in
- * the page.
+ * One file reached through a link, as a row of the portal's file list: its
+ * real name, a preview where the page can show it, and a download of the
+ * decrypted file. The decrypted bytes stay in the page.
  *
  * Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
  */
 export const VisitorFile = ({ t, link, file }: FileProps) => {
   const name = useVisitorFileName(link, file);
+  const { getIcon } = useStore("filesSettingsStore");
+  const details = useRowDetails(file);
   const [isBusy, setIsBusy] = useState(false);
   const [notReady, setNotReady] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -115,6 +144,7 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
 
   const isNotReady = notReady || name === "not-ready";
   const title = typeof name === "string" && !isNotReady ? name : file.title;
+  const canPreview = IMAGE_NAME.test(title) || DOCUMENT_NAME.test(title);
 
   const decrypt = async () => {
     setIsBusy(true);
@@ -135,11 +165,17 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
   };
 
   const onDownload = async () => {
+    if (isBusy) return;
     const decrypted = await decrypt();
     if (decrypted) triggerFileDownload(decrypted, title);
   };
 
   const onPreview = async () => {
+    if (isBusy) return;
+    if (DOCUMENT_NAME.test(title)) {
+      window.open(getEditorAddress(link, file.id), "_blank");
+      return;
+    }
     const decrypted = await decrypt();
     if (!decrypted) return;
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
@@ -147,54 +183,109 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
     setPreviewUrl(previewRef.current);
   };
 
+  const previewOption = {
+    key: "preview",
+    label: t("Common:Preview"),
+    icon: EyeReactSvgUrl,
+    onClick: onPreview,
+    dataTestId: `private_link_open_${file.id}`,
+  };
+  const downloadOption = {
+    key: "download",
+    label: t("Common:Download"),
+    icon: DownloadReactSvgUrl,
+    onClick: onDownload,
+  };
+  const contextOptions = isNotReady
+    ? []
+    : canPreview
+      ? [previewOption, downloadOption]
+      : [downloadOption];
+
+  const onRowClick = isNotReady
+    ? undefined
+    : canPreview
+      ? onPreview
+      : onDownload;
+
   return (
-    <div className={styles.file} data-testid={`private_link_file_${file.id}`}>
-      <div className={styles.row}>
-        <Text fontSize="14px" fontWeight="600" truncate title={title}>
-          {title}
-        </Text>
-        {isNotReady ? null : (
-          <div className={styles.actions}>
-            {IMAGE_NAME.test(title) ? (
-              <Button
-                size={ButtonSize.small}
-                label={t("Common:Preview")}
-                onClick={onPreview}
-                isDisabled={isBusy}
-                testId={`private_link_preview_${file.id}`}
-              />
-            ) : null}
-            {DOCUMENT_NAME.test(title) ? (
-              <Button
-                size={ButtonSize.small}
-                label={t("Common:Preview")}
-                onClick={() =>
-                  window.open(getEditorAddress(link, file.id), "_blank")
-                }
-                isDisabled={isBusy}
-                testId={`private_link_open_${file.id}`}
-              />
-            ) : null}
-            <Button
-              primary
-              size={ButtonSize.small}
-              label={t("Common:Download")}
-              onClick={onDownload}
-              isLoading={isBusy}
-              testId={`private_link_download_${file.id}`}
+    <>
+      <FilesRowWrapper>
+        <FilesRow
+          dataTestId={`private_link_file_${file.id}`}
+          element={
+            <img
+              className={styles.icon}
+              src={getIcon(32, file.fileExst)}
+              alt=""
             />
-          </div>
-        )}
-      </div>
-      {isNotReady ? (
-        <Text fontSize="12px" className={styles.note}>
-          {t("Common:PrivateLinkFileNotReady")}
-        </Text>
-      ) : null}
+          }
+          inProgress={isBusy}
+          contextOptions={contextOptions}
+          contextTitle={t("Common:Actions")}
+          onRowClick={onRowClick}
+          contentElement={
+            isNotReady ? null : (
+              <IconButton
+                iconName={DownloadReactSvgUrl}
+                size={16}
+                title={t("Common:Download")}
+                onClick={onDownload}
+                isDisabled={isBusy}
+                dataTestId={`private_link_download_${file.id}`}
+              />
+            )
+          }
+        >
+          <FilesRowContent>
+            <Text fontSize="15px" fontWeight={600} truncate title={title}>
+              {title}
+            </Text>
+            <span />
+            <Text fontSize="12px" fontWeight={400}>
+              {isNotReady ? t("Common:PrivateLinkFileNotReady") : details}
+            </Text>
+          </FilesRowContent>
+        </FilesRow>
+      </FilesRowWrapper>
       {previewUrl ? (
         <img className={styles.preview} src={previewUrl} alt={title} />
       ) : null}
-    </div>
+    </>
+  );
+};
+
+type FolderRowProps = { t: TFunction; folder: TFolder; onOpen: () => void };
+
+/** A folder reached through a link, as a row of the portal's file list. */
+const VisitorFolderRow = ({ t, folder, onOpen }: FolderRowProps) => {
+  const { getFolderIcon } = useStore("filesSettingsStore");
+  const details = useRowDetails(folder);
+
+  return (
+    <FilesRowWrapper>
+      <FilesRow
+        dataTestId={`private_link_folder_${folder.id}`}
+        element={
+          <img className={styles.icon} src={getFolderIcon(32)} alt="" />
+        }
+        contextOptions={[
+          { key: "open", label: t("Common:Open"), onClick: onOpen },
+        ]}
+        contextTitle={t("Common:Actions")}
+        onRowClick={onOpen}
+      >
+        <FilesRowContent>
+          <Text fontSize="15px" fontWeight={600} truncate title={folder.title}>
+            {folder.title}
+          </Text>
+          <span />
+          <Text fontSize="12px" fontWeight={400}>
+            {details}
+          </Text>
+        </FilesRowContent>
+      </FilesRow>
+    </FilesRowWrapper>
   );
 };
 
@@ -220,8 +311,12 @@ export const VisitorSingleFile = ({ t, link, fileId }: SingleFileProps) => {
   }, [fileId, link.key]);
 
   if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
-  if (!file) return <Text>{t("Common:LoadingProcessing")}</Text>;
-  return <VisitorFile t={t} link={link} file={file} />;
+  if (!file) return <RowsSkeleton count={1} />;
+  return (
+    <FilesRowContainer useReactWindow={false}>
+      {[<VisitorFile key={file.id} t={t} link={link} file={file} />]}
+    </FilesRowContainer>
+  );
 };
 
 type FolderProps = { t: TFunction; link: TVisitorLink; folderId: number };
@@ -231,13 +326,16 @@ const PAGE_SIZE = 100;
 
 /**
  * A link to a folder or a room: its folders, which open in place, and its
- * files under their real names. Nothing but reading is offered.
+ * files under their real names, listed as the portal lists files. Nothing
+ * but reading is offered, and the address of the page is not touched.
  *
  * Spec: private-rooms/file-operations, "What a visitor of an external link can do"
  */
 export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
+  const { isBase } = useTheme();
   const [path, setPath] = useState<number[]>([folderId]);
   const [entries, setEntries] = useState<{
+    title: string;
     folders: TFolder[];
     files: TFile[];
   } | null>(null);
@@ -250,7 +348,11 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
     try {
       const filter = FilesFilter.getDefault({ pageCount: PAGE_SIZE });
       const data = await getFolder(current, filter, undefined, link.key);
-      setEntries({ folders: data.folders ?? [], files: data.files ?? [] });
+      setEntries({
+        title: data.current?.title ?? "",
+        folders: data.folders ?? [],
+        files: data.files ?? [],
+      });
     } catch {
       setFailed(true);
     }
@@ -261,37 +363,60 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
   }, [load]);
 
   if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
-  if (!entries) return <Text>{t("Common:LoadingProcessing")}</Text>;
 
-  const isEmpty = entries.folders.length === 0 && entries.files.length === 0;
+  const isEmpty =
+    !!entries && entries.folders.length === 0 && entries.files.length === 0;
 
   return (
     <div className={styles.folder}>
-      {path.length > 1 ? (
-        <Button
-          size={ButtonSize.small}
-          label={t("Common:Back")}
-          onClick={() => setPath(path.slice(0, -1))}
-          testId="private_link_back"
+      <div className={styles.folderHeader}>
+        {path.length > 1 ? (
+          <IconButton
+            iconName={ArrowPathReactSvgUrl}
+            size={17}
+            title={t("Common:Back")}
+            onClick={() => setPath(path.slice(0, -1))}
+            dataTestId="private_link_back"
+          />
+        ) : null}
+        <Text fontSize="21px" fontWeight={700} lineHeight="28px" truncate>
+          {entries?.title ?? ""}
+        </Text>
+      </div>
+
+      {entries ? null : <RowsSkeleton count={3} />}
+
+      {isEmpty ? (
+        <EmptyView
+          icon={isBase ? <EmptyFolderLight /> : <EmptyFolderDark />}
+          title={t("Common:EmptyScreenFolder")}
+          description=""
+          options={null}
         />
       ) : null}
-      {isEmpty ? <Text>{t("Common:EmptyFolder")}</Text> : null}
-      {entries.folders.map((folder) => (
-        <button
-          type="button"
-          key={`folder-${folder.id}`}
-          className={styles.folderRow}
-          onClick={() => setPath([...path, Number(folder.id)])}
-          data-testid={`private_link_folder_${folder.id}`}
-        >
-          <Text fontSize="14px" fontWeight="600" truncate>
-            {folder.title}
-          </Text>
-        </button>
-      ))}
-      {entries.files.map((file) => (
-        <VisitorFile key={`file-${file.id}`} t={t} link={link} file={file} />
-      ))}
+
+      {entries && !isEmpty ? (
+        <FilesRowContainer useReactWindow={false}>
+          {[
+            ...entries.folders.map((folder) => (
+              <VisitorFolderRow
+                key={`folder-${folder.id}`}
+                t={t}
+                folder={folder}
+                onOpen={() => setPath([...path, Number(folder.id)])}
+              />
+            )),
+            ...entries.files.map((file) => (
+              <VisitorFile
+                key={`file-${file.id}`}
+                t={t}
+                link={link}
+                file={file}
+              />
+            )),
+          ]}
+        </FilesRowContainer>
+      ) : null}
     </div>
   );
 };

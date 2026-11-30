@@ -132,17 +132,6 @@ The system SHALL let the owner and the room managers of a private room copy the 
 - **WHEN** the manager's key is locked
 - **THEN** the unlock is asked first and no address is shown before it succeeds
 
-### Requirement: Links are named when a member who knew them leaves
-The system SHALL, when a member who could copy the addresses of the room's links is removed, leaves or loses the manager role, name those links, say that the member still knows their addresses, and offer to revoke them in the same step. It SHALL NOT revoke them without that choice.
-
-#### Scenario: Manager removed
-- **WHEN** the owner removes a room manager from a private room that holds links
-- **THEN** the confirmation lists the links and offers to revoke them, and the removal goes on whatever is chosen
-
-#### Scenario: Room without links
-- **WHEN** the same is done in a private room that holds no link
-- **THEN** no notice about links is shown
-
 ### Requirement: Password of a link is neither shown nor changed
 The system SHALL keep for an external link of a private item the password it was made with, and SHALL NOT show that password to anybody or offer to change, add or remove it. It SHALL say in the settings of such a link that another password takes a new link.
 

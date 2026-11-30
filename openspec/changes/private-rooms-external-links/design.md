@@ -1074,6 +1074,8 @@ none is open. The technical decisions below follow from them.
     item on the page with the member's own key, rejected as a second way
     into the room with nothing the room itself does not give.
 
+33. **The screens of 0.4 come from the owner's canvas of private-room scenarios, with no new screen or step (decided by the owner on 2026-11-30).** The canvas (claude.ai artifact `M6DUpQ3CwuNVA1qQ2A4n6w`, steps 8.6-8.12, boards `MixVis*` and `NoticeB`) is built on the components of the kit, and its rule is that a proposal adding a screen, a step or a new notion is rejected. The page of a visitor keeps its states and takes the look of the password page of a public room (`PortalLogo`, `FormWrapper`, `FieldContainer`) for the password, and `ErrorContainer` for an incomplete, revoked or expired link, a link for signed-in users and too many attempts, with the loader of the kit while it loads; no room or item name is shown before the password. The texts are the keys the page has today, and those of `PublicRoomError` for an expired link. The notice at the creation of a link is text only: one hint in the settings of a link of a private item, and the same words at the end of the toast that confirms a copy of its address, so a link to a file made at once also says it. The step after the creation that shows the address and the password (board `NoticeC`) is rejected as a new screen.
+
 ## Risks / Trade-offs
 
 - [The address leaks: a forwarded message, a browser history, a

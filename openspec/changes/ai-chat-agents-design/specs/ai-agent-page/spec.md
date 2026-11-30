@@ -34,15 +34,19 @@ The title of an agent's page SHALL be the agent's logo and name as plain text an
 - **THEN** the title reads "Legal Reviewer" with its logo and no arrow, and a click on it opens nothing
 
 ### Requirement: Actions menu of an agent
-The actions menu of an agent SHALL list Edit agent (`Common:EditAgent`), Share agent and Agent info (`Common:AgentInfo`) first, then copy link, change owner and Leave agent (`Common:LeaveTheAgent`), and Delete agent (`Common:DeleteAgent`) last after a separator. An item SHALL be present only when the agent's rights allow the action to the user.
+The actions menu of an agent SHALL list Share agent and Agent info (`Common:AgentInfo`) first, then Rename (`Common:Rename`), copy link, change owner and Leave agent (`Common:LeaveTheAgent`), and Delete agent (`Common:DeleteAgent`) last after a separator. An item SHALL be present only when the agent's rights allow the action to the user. The menu SHALL NOT offer Edit agent (`Common:EditAgent`).
+
+#### Scenario: No Edit agent in the menu
+- **WHEN** the agent owner opens the menu on the agent's page or on its card
+- **THEN** it offers no Edit agent: the agent's skill sets and knowledge bases are managed from the "Manage ..." rows of its Info panel's Context tab and of its chat
 
 #### Scenario: Agent owner on the page
 - **WHEN** the agent owner opens the menu on the agent's page
-- **THEN** it lists Edit agent, Share agent, Agent info, copy link, change owner and Delete agent, and no Leave agent
+- **THEN** it lists Share agent, Agent info, Rename, copy link, change owner and Delete agent, and neither Edit agent nor Leave agent
 
 #### Scenario: Agent manager on the page
 - **WHEN** an Agent manager opens the menu on the agent's page
-- **THEN** it lists Edit agent, Share agent, Agent info, copy link and Leave agent, and neither change owner nor Delete agent
+- **THEN** it lists Share agent, Agent info, Rename, copy link and Leave agent, and neither Edit agent, change owner nor Delete agent
 
 #### Scenario: Member on the page
 - **WHEN** a Member opens the menu on the agent's page
@@ -50,7 +54,7 @@ The actions menu of an agent SHALL list Edit agent (`Common:EditAgent`), Share a
 
 #### Scenario: DocSpace admin outside the agent
 - **WHEN** a DocSpace admin who is not a member opens the menu on the agent's page
-- **THEN** it lists Agent info, copy link, change owner and Delete agent, and no Edit agent, Share agent or Leave agent
+- **THEN** it lists Agent info, copy link, change owner and Delete agent, and no Edit agent, Rename, Share agent or Leave agent
 
 ### Requirement: Actions menu on a card
 On a card of the Agents list the menu of an agent SHALL also offer select and open before its other items, and pin and notifications after Agent info, as the card of a room does. Notifications SHALL be offered to members of the agent only.
@@ -75,11 +79,22 @@ On a card of the Agents list the menu of an agent SHALL also offer select and op
 - **THEN** neither offers "Share agent"
 
 ### Requirement: Agent info
-"Agent info" SHALL open the Info panel of the agent on the Details tab (`Common:SubmenuDetails`), for everyone who can open the agent's page.
+"Agent info" SHALL open the Info panel of the agent on the Context tab (`Common:Context`), for everyone who can open the agent's page. The Info panel SHALL open an agent on Context whichever way it is opened, and a tab picked for an agent SHALL NOT change the tab of other rooms.
 
 #### Scenario: Member
 - **WHEN** a Member chooses Agent info on the agent's page
-- **THEN** the Info panel opens on Details beside the chat
+- **THEN** the Info panel opens on Context beside the chat
+
+### Requirement: Rename agent
+Rename SHALL be offered in the actions menu of an agent, on its page and on its card, to those who may edit the agent: the Agent owner and an Agent manager. It SHALL open the rename dialog (`Common:Rename`) with the agent's name, and saving SHALL change the name alone, leaving the agent's model, instructions, skill sets and knowledge bases as they are. A name left as it was or emptied SHALL save nothing.
+
+#### Scenario: Owner renames
+- **WHEN** the agent owner chooses Rename, enters another name and saves
+- **THEN** the agent has the new name, and a notice (`Common:AIProjectSaved`) says it was saved
+
+#### Scenario: Member
+- **WHEN** a Member opens the actions menu of the agent
+- **THEN** it offers no Rename
 
 ### Requirement: Delete agent from its page
 Delete agent SHALL ask for confirmation, delete the agent outright and return the user to the Agents list.

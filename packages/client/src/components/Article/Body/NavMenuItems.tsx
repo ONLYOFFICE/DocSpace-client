@@ -229,6 +229,7 @@ const NavMenuItems = ({
       groups={groups}
       activeItemId={activeId}
       iconOnly={!showText}
+      keepExpanded
       withAnimation
     />
   );

@@ -35,25 +35,33 @@
 
 @use "@onlyoffice/apps-ui-kit/styles/mixins";
 
-// The instructions view: a modal of a fixed height, as wide as an editor needs, never taller or
-// wider than the window: on a phone it is the bottom sheet of every modal.
-// Its body takes the height the header and the footer leave.
+// The skill's modal, for its instructions alone and for its form: as wide as
+// board 13 draws it and as tall as the window but a margin, so the
+// instructions have room, and on
+// a phone it is the bottom sheet of every modal. Its body takes the height
+// the header and the footer leave.
 .dialog {
-  --modal-dialog-default-width: min(640px, calc(100vw - 32px));
+  // The width itself, not its default: ui-kit resolves the default on the
+  // overlay above this class, where a value set here is not seen.
+  --modal-dialog-width: min(720px, calc(100vw - 32px));
 
   :global(#modal-dialog) {
     display: flex;
     flex-direction: column;
-    height: min(680px, calc(100dvh - 32px));
-
-    @include mixins.mobile {
-      height: calc(100dvh - 64px);
-    }
+    height: calc(100dvh - 96px);
   }
 
   :global(.modal-body) {
     flex: 1 1 auto;
     min-height: 0;
+  }
+
+  // The buttons keep their own width in a dialog this wide and share the
+  // sheet's width on a phone.
+  @include mixins.mobile {
+    :global(.modal-footer) > * {
+      flex: 1 1 0;
+    }
   }
 
   // The header of a modal keeps its own distance to the form.
@@ -62,8 +70,8 @@
   }
 }
 
-// The form takes the dialog's whole body, in the panel of a new, an edited
-// or a generated skill, as the instructions do in their modal, so the instructions get the height the other
+// The form takes the dialog's whole body, in the modal of a new, an edited
+// or a generated skill, so the instructions get the height the other
 // fields leave and scroll inside their editor. The dialog body is the
 // positioned box; its side padding is kept by the inline inset. Only a
 // dialog too short for the fields scrolls as a whole.
@@ -178,4 +186,121 @@
 
 .message {
   color: var(--text-secondary);
+}
+
+// The instructions as they read, laid out by ui-kit's Markdown view. The
+// dialog's body keeps line breaks (pre-line); here they are only the gaps
+// between the rendered tags, and would show as empty lines.
+.preview {
+  min-width: 0;
+  white-space: normal;
+  user-select: text;
+
+  // The view takes its sizes and gaps from the chat it was made for; here
+  // they are those of a document: one size of text, and a gap under every
+  // block.
+  --chat-message-font-size: 15px;
+  --chat-message-line-height: 22px;
+  --chat-message-block-margin: 0 0 16px;
+  --chat-message-buttons-margin-top: 8px;
+  --chat-tool-call-header-padding: 0;
+  --chat-blockquote-padding: 4px 12px;
+  --chat-table-cell-width: 120px;
+  --chat-table-cell-padding: 6px 12px;
+  --chat-radius-sm: 3px;
+  --chat-spacing-base: 12px;
+  --chat-icon-md: 32px;
+  --chat-code-max-height: 480px;
+
+  // A heading stands apart from the text over it; the title and the
+  // sections are ruled off, as a Markdown document is read elsewhere.
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 24px 0 16px;
+  }
+
+  h1,
+  h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--aside-header-border-color);
+  }
+
+  p,
+  hr {
+    margin: 0 0 16px;
+  }
+
+  // A block of code is a plain grey box of monospace text, as a Markdown
+  // document shows one: the chat's header over it, with the language and
+  // the copy button, is left out. The highlighter sets its own background
+  // on the element, and the page sets its font on every element.
+  [data-testid="code-block"] {
+    border: 0;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+
+    > div:first-child {
+      display: none;
+    }
+
+    pre {
+      margin: 0 !important;
+      padding: 16px !important;
+      background: none !important;
+    }
+
+    pre,
+    pre * {
+      font-family:
+        "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+        monospace !important;
+      font-size: 13px !important;
+      line-height: 20px !important;
+    }
+  }
+
+  // Code in a line of text is the same grey and the same font.
+  :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--article-catalog-background);
+    font-family:
+      "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  ol,
+  ul {
+    padding-inline-start: 28px;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  // A paragraph of a list item is the item's own line.
+  li p {
+    margin: 0;
+  }
+
+  li > ol,
+  li > ul {
+    margin-top: 6px;
+  }
+
+  // Nothing over the first block and nothing under the last: the dialog
+  // keeps those distances.
+  > div > :first-child {
+    margin-top: 0;
+  }
+
+  > div > :last-child {
+    margin-bottom: 0;
+  }
 }

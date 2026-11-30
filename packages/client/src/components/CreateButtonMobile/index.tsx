@@ -42,7 +42,10 @@ import { DeviceType, RoomsType } from "@docspace/shared/enums";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 
 import { createGroup } from "SRC_DIR/helpers/contacts";
-import { getSectionCreateButton } from "SRC_DIR/helpers/getSectionCreateButton";
+import {
+  getSectionCreateButton,
+  isCreateButtonFloating,
+} from "SRC_DIR/helpers/getSectionCreateButton";
 
 import CreateButtonMobileView from "./CreateButtonMobileView";
 
@@ -110,8 +113,10 @@ const CreateButtonMobile = ({
     createGroup,
   });
 
-  const isDesktopView = currentDeviceType === DeviceType.desktop;
-  const isCreateFabVisible = showMainButton && !isDesktopView && !showBodyLoader;
+  const isCreateFabVisible =
+    showMainButton &&
+    isCreateButtonFloating(currentDeviceType) &&
+    !showBodyLoader;
 
   React.useEffect(() => {
     setMainButtonVisible?.(isCreateFabVisible);

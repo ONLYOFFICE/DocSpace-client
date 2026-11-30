@@ -94,8 +94,8 @@ export default inject(
     const { infoPanelItemsList } = pluginStore;
 
     const {
-      roomsView,
-      fileView,
+      // An agent, a skill set and a knowledge base open on a tab of their own.
+      currentRoomsView: roomsView,
       setView,
 
       setIsVisible,
@@ -111,7 +111,8 @@ export default inject(
     return {
       selection,
       roomsView,
-      fileView,
+      // A skill opens on its own tab (Details until another is picked).
+      fileView: infoPanelStore.currentFileView,
       setView,
 
       setIsVisible,

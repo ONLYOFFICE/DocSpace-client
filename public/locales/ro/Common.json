@@ -1995,8 +1995,6 @@
   "PrivateRoomRenameNotSupported": "Redenumirea fișierelor criptate nu este acceptată încă.",
   "PrivateRoomsBackupWarning": "Copiile de rezervă nu includ cheile de criptare ale sălilor private. Un spațiu de lucru restaurat dintr-o copie de rezervă nu poate deschide fișierele din sălile sale private.",
   "PrivateRoomsBackupWarningTitle": "Sălile private nu sunt incluse în copia de rezervă",
-  "PrivateRoomsBetaDescription": "Sălile private sunt în versiune beta. Unele acțiuni nu sunt încă disponibile pentru fișierele criptate, iar fișierele criptate nu pot fi deschise fără cheia dumneavoastră, așa că păstrați fraza de recuperare într-un loc sigur.",
-  "PrivateRoomsBetaTitle": "Săli private",
   "PrivateRoomsCannotPassToUser": "Utilizatorul selectat nu poate prelua sălile private ale acestui cont. Are nevoie de o cheie de criptare și de acces la fiecare fișier criptat din aceste săli.",
   "PrivateRoomsKeptWithAccount": "Datele au fost reatribuite, dar unele săli private au rămas la acest cont: nimeni dintre cei care le-ar putea prelua nu are o cheie de criptare. Un superadministrator care este membru al unei astfel de săli îi poate schimba proprietarul.",
   "PrivateRoomsListEmptyDescription": "Sălile private sunt criptate end-to-end. Fișierele sunt criptate în browserul dvs. înainte de încărcare și numai persoanele pe care le invitați le pot citi.",

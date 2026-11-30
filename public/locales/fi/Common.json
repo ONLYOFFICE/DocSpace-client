@@ -1995,8 +1995,6 @@
   "PrivateRoomRenameNotSupported": "Salattujen tiedostojen uudelleennimeämistä ei vielä tueta.",
   "PrivateRoomsBackupWarning": "Varmuuskopiot eivät sisällä yksityishuoneiden salausavaimia. Varmuuskopiosta palautettu työtila ei voi avata yksityishuoneidensa tiedostoja.",
   "PrivateRoomsBackupWarningTitle": "Yksityishuoneita ei varmuuskopioida",
-  "PrivateRoomsBetaDescription": "Yksityishuoneet ovat beta-vaiheessa. Jotkin toiminnot eivät ole vielä käytettävissä salatuille tiedostoille, eikä salattuja tiedostoja voi avata ilman avaintasi, joten säilytä palautuslauseesi turvassa.",
-  "PrivateRoomsBetaTitle": "Yksityishuoneet",
   "PrivateRoomsCannotPassToUser": "Valittu käyttäjä ei voi ottaa tämän tilin yksityishuoneita haltuunsa. Hän tarvitsee salausavaimen ja pääsyn jokaiseen näiden huoneiden salattuun tiedostoon.",
   "PrivateRoomsKeptWithAccount": "Tiedot siirrettiin, mutta osa yksityishuoneista jäi tälle tilille: kenelläkään, joka voisi ottaa ne haltuunsa, ei ole salausavainta. Pääjärjestelmänvalvoja, joka on tällaisen huoneen jäsen, voi vaihtaa sen omistajan.",
   "PrivateRoomsListEmptyDescription": "Yksityishuoneet on salattu päästä päähän. Tiedostot salataan selaimessasi ennen lähetystä, ja vain kutsumasi henkilöt voivat lukea niitä.",

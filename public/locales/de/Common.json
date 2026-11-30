@@ -1995,8 +1995,6 @@
   "PrivateRoomRenameNotSupported": "Das Umbenennen verschlüsselter Dateien wird noch nicht unterstützt.",
   "PrivateRoomsBackupWarning": "Sicherungen enthalten nicht die Verschlüsselungsschlüssel privater Räume. Ein aus einer Sicherung wiederhergestellter Arbeitsbereich kann die Dateien in seinen privaten Räumen nicht öffnen.",
   "PrivateRoomsBackupWarningTitle": "Private Räume werden nicht gesichert",
-  "PrivateRoomsBetaDescription": "Private Räume befinden sich in der Beta-Phase. Einige Aktionen sind für verschlüsselte Dateien noch nicht verfügbar, und verschlüsselte Dateien lassen sich ohne Ihren Schlüssel nicht öffnen. Bewahren Sie Ihre Wiederherstellungsphrase daher sicher auf.",
-  "PrivateRoomsBetaTitle": "Private Räume",
   "PrivateRoomsCannotPassToUser": "Der ausgewählte Benutzer kann die privaten Räume dieses Kontos nicht übernehmen. Er benötigt einen Verschlüsselungsschlüssel und Zugriff auf jede verschlüsselte Datei in diesen Räumen.",
   "PrivateRoomsKeptWithAccount": "Die Daten wurden neu zugewiesen, aber einige private Räume sind bei diesem Konto geblieben: Niemand, der sie übernehmen könnte, hat einen Verschlüsselungsschlüssel. Ein Super-Administrator, der Mitglied eines solchen Raums ist, kann dessen Besitzer ändern.",
   "PrivateRoomsListEmptyDescription": "Private Räume sind Ende-zu-Ende-verschlüsselt. Dateien werden vor dem Hochladen in Ihrem Browser verschlüsselt und können nur von den von Ihnen eingeladenen Personen gelesen werden.",

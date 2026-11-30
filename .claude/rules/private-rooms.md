@@ -86,8 +86,10 @@ Workflow:
    `feature/private-rooms-external-links`. No AI-attribution lines (CLAUDE.md), no `--no-verify`, no
    push unless asked. Full wording: the "Commits" paragraph of
    `openspec/config.yaml`.
-8. Private rooms are a beta offered to every user, with Beta badges on the
-   Private item and the Keys management tab. The section follows the E2E
+8. Private rooms are a beta offered to every user; the interface shows no
+   Beta badge since 2026-11-30 (`private-rooms-remove-beta-badge`), while
+   `private-rooms-release-gate` still holds the conditions of general
+   availability. The section follows the E2E
    rooms app (always on SaaS, the administrator's switch on standalone); an
    embedding frame also needs the host opt-in `privateRooms`
    (`packages/shared/utils/privateRooms.ts`). There is no browser-local

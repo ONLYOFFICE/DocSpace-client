@@ -1995,8 +1995,6 @@
   "PrivateRoomRenameNotSupported": "A renomeação de arquivos criptografados ainda não é compatível.",
   "PrivateRoomsBackupWarning": "Os backups não incluem as chaves de criptografia das salas privadas. Um espaço de trabalho restaurado a partir de um backup não consegue abrir os arquivos de suas salas privadas.",
   "PrivateRoomsBackupWarningTitle": "As salas privadas não são incluídas no backup",
-  "PrivateRoomsBetaDescription": "As salas privadas estão em versão beta. Algumas ações ainda não estão disponíveis para arquivos criptografados, e os arquivos criptografados não podem ser abertos sem a sua chave, portanto guarde sua frase de recuperação em um local seguro.",
-  "PrivateRoomsBetaTitle": "Salas privadas",
   "PrivateRoomsCannotPassToUser": "O usuário selecionado não pode assumir as salas privadas desta conta. Ele precisa de uma chave de criptografia e de acesso a todos os arquivos criptografados dessas salas.",
   "PrivateRoomsKeptWithAccount": "Os dados foram reatribuídos, mas algumas salas privadas permaneceram com esta conta: ninguém que poderia assumi-las tem uma chave de criptografia. Um superadministrador que seja membro de uma dessas salas pode alterar o proprietário dela.",
   "PrivateRoomsListEmptyDescription": "As salas privadas têm criptografia de ponta a ponta. Os arquivos são criptografados no seu navegador antes do envio e apenas as pessoas que você convidar podem lê-los.",

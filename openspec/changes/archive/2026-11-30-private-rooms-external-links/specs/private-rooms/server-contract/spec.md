@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: No external or invitation links on a private room
-The server SHALL accept on an active private room, and on a folder or file inside one, only an external link that carries a link public key, a sealed private key and a proof hash, with the access to view and no download ban, from a caller who may change the access of the room, while the portal allows such links. It SHALL refuse with 403 any other external link and every invitation link, and with 400 a link whose key material is malformed, that sends a password, or whose new id somebody else holds. Every refusal SHALL come before anything of the request is stored. Revoking a link SHALL stay possible.
+The server SHALL accept on an active private room, and on a folder or file inside one, only an external link that carries a link public key, a sealed private key and a proof hash, with the access to view and no download ban, from a caller who may change the access of the room, while the portal allows such links. It SHALL refuse with 403 any other external link and every invitation link. Revoking a link SHALL stay possible.
 
 #### Scenario: External link requested
 - **WHEN** a room manager requests an external link for a private room without the link's key material
@@ -50,6 +50,17 @@ The server SHALL accept on an active private room, and on a folder or file insid
 - **THEN** the server refuses to create one and serves none that exists
 
 ## ADDED Requirements
+
+### Requirement: A request for a link of a private item is checked before anything is stored
+The server SHALL answer 400 to a request for an external link of a private item whose key material is malformed, that sends a password, or whose new id somebody else holds, and SHALL make every refusal of such a request, with 400 or 403, before anything of the request is stored.
+
+#### Scenario: Malformed request refused
+- **WHEN** a link of a private item is requested with malformed key material, with a password, or under an id somebody else holds
+- **THEN** the server answers 400
+
+#### Scenario: Nothing stored on a refusal
+- **WHEN** the server refuses a request for a link of a private item, with 400 or 403
+- **THEN** no link, sealed key, proof hash or wrap of the request is stored
 
 ### Requirement: Links of an archived private room are not served
 The server SHALL refuse with 403 an external link on an archived private room or on an item of one, and SHALL serve the links the room held as invalid while it is archived, as it does for an ordinary archived room. It SHALL NOT delete them; they work again when the room is restored.

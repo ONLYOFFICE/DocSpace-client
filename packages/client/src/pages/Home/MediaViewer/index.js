@@ -386,7 +386,9 @@ const FilesMediaViewer = (props) => {
               deleteDialogVisible={deleteDialogVisible}
               pluginContextMenuItems={pluginContextMenuItems}
               pluginViewerContent={pluginContent}
-              pluginFileId={pluginMediaViewerProps?.fileId}
+              pluginFileId={
+                pluginMediaViewerProps?.fileId ?? currentMediaFileId
+              }
               pluginTitle={pluginMediaViewerProps?.title}
               userId={userId}
               currentRoomId={currentRoomId}

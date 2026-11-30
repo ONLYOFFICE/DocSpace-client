@@ -350,7 +350,6 @@ export interface TMessageActionsParams {
   updatePlugin?: PluginStore["updatePlugin"];
   setPluginMediaViewerVisible?: PluginStore["setPluginMediaViewerVisible"];
   setPluginMediaViewerProps?: PluginStore["setPluginMediaViewerProps"];
-  currentMediaFileId?: number | string | null;
   setReactPluginModalState?: PluginStore["setReactPluginModalState"];
   reactPluginCurrentFile?: TCurrentFile | null;
 }

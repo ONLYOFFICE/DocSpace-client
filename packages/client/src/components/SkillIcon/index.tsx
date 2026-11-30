@@ -161,4 +161,18 @@ const SkillIcon = ({ kind, size = 32, isPlain = false, className, dataTestId }: 
   );
 };
 
+const SELECTOR_ROOM_ICONS = {
+  set: <SkillIcon kind="set" size={32} />,
+  knowledge: <SkillIcon kind="knowledge" size={32} />,
+};
+
+/**
+ * The icon a selector draws every skill set or every knowledge base of its
+ * list with, in place of the room's own logo: a logo cannot be set for
+ * these rooms, and one stored anyway is not shown. The same element on
+ * every call, as a selector reads its rooms again when its icon changes.
+ */
+export const getSelectorRoomIcon = (kind: "set" | "knowledge") =>
+  SELECTOR_ROOM_ICONS[kind];
+
 export default SkillIcon;

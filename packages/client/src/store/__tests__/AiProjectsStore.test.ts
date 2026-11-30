@@ -398,6 +398,34 @@ describe("AiProjectsStore", () => {
       expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "1" }));
     });
 
+    it("renames the open project with its name alone, against the project as it is", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      const opened = store.activeProject;
+      const renamed = project(1, "Renamed");
+      api.updateAiProject.mockResolvedValue(renamed);
+
+      await expect(store.renameProject(1, "Renamed")).resolves.toEqual(renamed);
+
+      expect(api.updateAiProject).toHaveBeenCalledWith(1, { title: "Renamed" }, opened);
+      expect(store.activeProject).toEqual(renamed);
+      expect(presets.fetchPresets).toHaveBeenCalled();
+    });
+
+    it("reads a project that is not open before renaming it, and renames nothing when it cannot be read", async () => {
+      const store = createStore();
+      api.getAiProject.mockResolvedValueOnce(project(5));
+      api.updateAiProject.mockResolvedValue(project(5, "Renamed"));
+
+      await store.renameProject(5, "Renamed");
+      expect(api.updateAiProject).toHaveBeenCalledWith(5, { title: "Renamed" }, project(5));
+
+      api.updateAiProject.mockClear();
+      api.getAiProject.mockRejectedValueOnce(new Error("gone"));
+      await expect(store.renameProject(6, "Other")).resolves.toBeNull();
+      expect(api.updateAiProject).not.toHaveBeenCalled();
+    });
+
     it("re-syncs an agent picked in the chat panel when its form saves it, and no other", async () => {
       const picked = { ...presets, activePreset: { id: "7" } };
       const store = new AiProjectsStore(picked as unknown as AiPresetsStore, userStore);

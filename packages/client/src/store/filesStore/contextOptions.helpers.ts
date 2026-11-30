@@ -840,6 +840,7 @@ export const buildContextOptions = (
       "external-link",
       "embedding-settings",
       "room-info",
+      "rename",
       "create-group",
       "add-to-group",
       "remove-from-group",
@@ -949,6 +950,12 @@ export const buildContextOptions = (
         "download",
         "download-encrypted",
       ]);
+    }
+
+    // Rename is the agent's own item, for whoever may edit it: a room is
+    // renamed in its edit form, which an agent's menu does not offer.
+    if (!isAiProject || !canEditRoom) {
+      roomOptions = removeOptions(roomOptions, ["rename"]);
     }
 
     // The agent's owner hands the agent over through change owner before

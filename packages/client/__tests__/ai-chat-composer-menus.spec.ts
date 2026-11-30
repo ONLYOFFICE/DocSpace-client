@@ -905,7 +905,7 @@ test.describe("AI chat composer: a chat on an agent", () => {
     if (overrides.length > 0) mockRequest.use(...overrides);
     await dismissModelUpdatedNotice(page, owner ? OWNER_ID : ROOM_ADMIN_ID);
     await page.goto(`${baseUrl}${agentUrl(agent.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await expect(input(page)).toBeVisible();
     return agent;
   };

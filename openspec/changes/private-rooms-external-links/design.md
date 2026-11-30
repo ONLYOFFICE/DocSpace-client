@@ -705,6 +705,75 @@ the case named below, against the mocks of the branch.
 - Not run under Docker: the doceditor specs, whose cases for a visitor
   passed on a local build (5 of 5 in `private-room-editor.spec.ts`).
 
+### Gate, Docker and stand runs of 2026-11-30
+
+The client at `513bfbd604b`, `../server` at `00de2b074b`, `../buildtools`
+at `382e06de90`. The server code named below was read through CodeGraph
+at that commit, the first index of `../server`.
+
+- The pre-push gate: the `common/tests` suites 63 passed and 3 skipped;
+  `nx run-many -t tsc lint test` over the six packages green, replayed
+  from the Nx cache since the run of 2026-11-26.
+- `openspec validate --all --strict` at 1.17.0: 22 passed.
+- Under Docker on fresh images: the thirteen client private-room specs
+  202 of 202; the SDK private-room specs 53 passed and 7 skipped.
+
+On the stand, a standalone portal with four new test accounts, each
+with an encryption key: the owner of a private Custom room, a room
+manager, a member with the access to view, and a manager named after
+the links were made. The room held a text file and a document.
+
+What held:
+
+- A link of the room with a password made by the owner, and one made by
+  the manager: both get the wraps of the secret for every manager at
+  once, and each manager copies the same address from them. A manager
+  named later is listed among the managers without a wrap until a
+  manager who holds one lists the links, and then copies the address
+  too.
+- A file uploaded into the room after a link was made has its wrap for
+  the link at once: `access/missing` names nothing.
+- A visitor without an account: the short address goes to
+  `share/private` with the part after `#` kept, the password is asked,
+  again after a reload, the files are listed under their real names,
+  and a downloaded file is the plaintext. The document opens in the
+  editor for viewing under its real name, after the password asked again
+  on that page. A text file has no preview: the editor offers it for
+  download.
+- A revoked link answers that it is no longer available.
+- The audit trail holds the creation of each link, the change that
+  stores the wraps of its secret, every opening by a visitor and by a
+  member, the downloads under the stored names and the revocation. It
+  names the room by the neutral title (`ExternalLinkHelper`).
+- The administrator's switch turned off and on: the link controls of a
+  manager's open page go away and come back without a reload.
+- External sharing restricted with existing links blocked: a visitor
+  without an account is told after the password that the link is for
+  signed-in users; a signed-in user who is not a member opens the room
+  with the key of the link and sees both files. The policy was set back.
+- The restricted policy of the proxy (task 4.4), checked on a second
+  openresty in the stand's container with the address of its cache:
+  `share/private` and `share/private/` get the restricted policy from
+  the cache and, for a host the cache does not hold, from
+  `privateLinkHeader` of `security/csp`; `rooms/share`, `s/...` and
+  `share/privatex` get the full one. The stand's own proxy sends no
+  policy, since it looks for the cache on its own address. The fallback
+  to the default key of the cache, for an answer of the API that fails,
+  now reads `csp:private` for this page (`../buildtools` `382e06de90`,
+  the key `CspSettingsHelper` writes); not reproduced live.
+
+What did not hold:
+
+- A member of the room who opens a link is shown the stored name and
+  told the file is not available through the link yet. For a member,
+  even one who sends the token of a link, the server answers the keys
+  of the file with the member's own entries and no entry of the link
+  (`EncryptionKeyPairDto.ReadsThroughLinkOnlyAsync`), and the page of a
+  visitor looks only for the entry of the link.
+
+Not checked: a private Virtual Data Room, which the client does not
+create.
+
 ## Goals / Non-Goals
 
 **Goals:**

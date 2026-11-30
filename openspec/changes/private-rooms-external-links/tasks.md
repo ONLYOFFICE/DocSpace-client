@@ -118,6 +118,7 @@ The Backend tasks are done in `../server` by the backend team, on its own branch
   - 2026-11-26: done, recorded in design.md, "Gate and Docker runs of 2026-11-26". One client case that had gone stale was brought in line with the delta. The doceditor specs were run on a local build only
 - [ ] 6.2 Manual check on a stand with the merged server: create a link with a password, open it in a browser that is not signed in, read and download a file, revoke the link and open the address again; read the audit trail. Verify: the run recorded in design.md with the date and the builds
   - 2026-11-26, in part: the run is recorded in design.md, "Stand check of 2026-11-26": a link with a password and one without, opened without signing in, the file read and downloaded, a link revoked and opened again. Not done: the audit trail was not read, and what that record lists as not checked
+  - 2026-11-30, in part: recorded in design.md, "Gate, Docker and stand runs of 2026-11-30": the audit trail read, a document viewed in the editor, a manager named later, the administrator's switch seen by an open page, the portal's restriction, and the restricted policy of the proxy on a copy of it. Left open: a member of the room who opens a link is not let in
 
 ## Workflow follow-up
 

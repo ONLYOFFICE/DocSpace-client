@@ -38,7 +38,7 @@ The system SHALL keep the invite form of a private room, with its invitees still
 
 #### Scenario: Somebody was invited
 - **WHEN** at least one invitee of the invitation was granted access
-- **THEN** the invite panel closes, Common:UsersInvited is shown, and the invitees left out are named in a toast
+- **THEN** the invite panel closes, and the end of the re-wrap is announced in toasts: Common:UsersInvited when every invitee got every file key, otherwise the invitees left out by name and the files not shared
 
 ## ADDED Requirements
 

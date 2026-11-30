@@ -43,9 +43,11 @@ Common:EncryptedSkippedKeyMismatch.
    same work, and a closed page leaves the member pending either way, which
    the members list reads from the server.
 2. **The refused invitees are named in a toast of their own when somebody
-   was invited.** The texts of `notInvitedReasons` are toasted as warnings
-   right after Common:UsersInvited; when nobody was invited they stay above
-   the list as today. Alternative: one toast listing every group. Rejected:
+   was invited.** The texts of `notInvitedReasons` for the refusals of the
+   server are toasted as warnings when the panel closes; when nobody was
+   invited they stay above the list as today. Common:UsersInvited stays the
+   re-wrap's own notice, shown when nobody was left out and every file key
+   was wrapped, as today. Alternative: one toast listing every group. Rejected:
    each text is already a sentence of its own with its names.
 3. **No reason is shown twice.** With no result screen the panels stop
    filtering the notices that carry `namesLeftOut`; the toasts of decision 2

@@ -37,9 +37,10 @@ the names (`{{users}}`), so a toast can say the same.
 - The invitees left out or refused are named in a toast with their reason:
   Common:EncryptedInviteNoKey, Common:EncryptedSkippedKeyMismatch,
   Common:EncryptedInviteFailed, or the text of a key that could not be
-  checked. Common:UsersInvited is shown as for any room, and a re-wrap that
-  left files out says so as today (Common:EncryptedReencryptPartialFailure,
-  Common:EncryptedReencryptFailed) and marks the member as pending access.
+  checked. As today, the end of the re-wrap says Common:UsersInvited when
+  nobody was left out, or that files were left out
+  (Common:EncryptedReencryptPartialFailure, Common:EncryptedReencryptFailed)
+  and marks the member as pending access.
 - An invitation that invited nobody keeps the form with the reasons above
   the list, unchanged.
 - The result screen (`InviteResult` of the client and of the SDK), its

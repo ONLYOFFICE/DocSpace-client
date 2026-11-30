@@ -52,9 +52,6 @@ import {
   type ChatNoAccessStoreProps,
 } from "SRC_DIR/Hooks/useChatNoAccess";
 import { AI_SETTINGS_URL } from "SRC_DIR/helpers/constants";
-
-/** The AI settings tab the embeddings provider is configured on. */
-const VECTORIZATION_SETTINGS_URL = `${AI_SETTINGS_URL}/knowledge`;
 import {
   getAiListEmptyTexts,
   getAiWorkspaceCreatePayload,
@@ -68,6 +65,9 @@ import {
   getAiRoomsAIOffDescription,
   getAiRoomsAIOffTitle,
 } from "./sub-components/EmptyViewContainer/EmptyViewContainer.utils";
+
+/** The AI settings tab the embeddings provider is configured on. */
+const VECTORIZATION_SETTINGS_URL = `${AI_SETTINGS_URL}/knowledge`;
 
 type EmptyAiRoomsContainerProps = {
   aiNoAccessStores: ChatNoAccessStoreProps;

@@ -77,8 +77,9 @@ const getSkillSetIcon = () => getSelectorRoomIcon("set");
 const getKnowledgeBaseIcon = () => getSelectorRoomIcon("knowledge");
 
 /**
- * The picked rooms as the agent links them, with the logo the selector read
- * with each room, so the saved agent shows them without reading them back.
+ * The picked rooms as the agent links them. The selector draws its rows with
+ * the icon of the kind (`getRoomIcon`), so an item carries no logo of its
+ * room: the picture is left out, and the colour and the cover come empty.
  */
 const toSources = (items: TSelectorItem[], roomType: TAgentRoomType): TAiProjectSource[] =>
   items.map((item) => {

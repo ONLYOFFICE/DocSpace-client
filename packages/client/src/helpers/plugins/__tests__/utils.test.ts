@@ -261,6 +261,24 @@ describe("messageActions", () => {
     window.history.replaceState(null, "", "/");
   });
 
+  it("opens the media viewer on the open file when the plugin omits fileId", () => {
+    dispatch(
+      {
+        actions: [PluginActions.showMediaViewer],
+        mediaViewerProps: { title: "Plugin title" },
+      },
+      params,
+      7,
+    );
+
+    expect(params.setPluginMediaViewerVisible).toHaveBeenCalledWith(true);
+    expect(params.setPluginMediaViewerProps).toHaveBeenLastCalledWith({
+      title: "Plugin title",
+      fileId: 7,
+      pluginName: PLUGIN_NAME,
+    });
+  });
+
   it("keeps the open file when a media viewer update omits fileId", () => {
     dispatch(
       {

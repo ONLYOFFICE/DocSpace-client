@@ -43,7 +43,7 @@ import config from "PACKAGE_FILE";
 import { PluginActions, PluginToastType } from "./enums";
 import { CategoryType } from "@docspace/shared/constants";
 import { getCategoryType } from "@docspace/shared/utils/common";
-import { IBox } from "@onlyoffice/docspace-plugin-sdk";
+import { IBox, IMediaViewer } from "@onlyoffice/docspace-plugin-sdk";
 
 import {
   showInfoPanel,
@@ -95,6 +95,12 @@ export const messageActions = ({
   closeMobileArticle,
 }: TMessageActionsParams): void => {
   if (!message || !message.actions || message.actions.length === 0) return;
+
+  const toPluginMediaViewerProps = (props: IMediaViewer) => ({
+    ...props,
+    fileId: props.fileId ?? currentMediaFileId ?? undefined,
+    pluginName,
+  });
 
   message.actions.forEach((action) => {
     switch (action) {
@@ -365,10 +371,9 @@ export const messageActions = ({
 
         if (message.mediaViewerProps) {
           setPluginMediaViewerVisible?.(true);
-          setPluginMediaViewerProps?.({
-            ...message.mediaViewerProps,
-            pluginName,
-          });
+          setPluginMediaViewerProps?.(
+            toPluginMediaViewerProps(message.mediaViewerProps),
+          );
         }
         break;
 
@@ -379,14 +384,9 @@ export const messageActions = ({
 
       case PluginActions.updateMediaViewer:
         if (message.mediaViewerProps) {
-          setPluginMediaViewerProps?.({
-            ...message.mediaViewerProps,
-            fileId:
-              message.mediaViewerProps.fileId ??
-              currentMediaFileId ??
-              undefined,
-            pluginName,
-          });
+          setPluginMediaViewerProps?.(
+            toPluginMediaViewerProps(message.mediaViewerProps),
+          );
         }
         break;
       default:

@@ -3,7 +3,7 @@
   "content": "This AI project is no longer available",
   "content_en_sha1_hash": "5a7dc35eaf467a86ee47b0c08a7f8a555ea9ae40",
   "created_at": "2026-10-31T12:56:52.221Z",
-  "updated_at": "2026-11-27T15:01:39.611Z",
+  "updated_at": "2026-12-01T10:45:08.055Z",
   "comment": {
     "text": "Toast when an AI project picked in the chat's model menu was deleted or the user lost access to it.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/AiPresetsBridge/index.tsx",
-      "line_number": 292,
+      "line_number": 295,
       "context": "const preset = aiPresetsStore.presets.find((p) => p.id === id);\n if (!preset) return;\n void aiPresetsStore\n .requestApply(preset)\n .then((result) => {\n if (result === \"gone\") toastr.info(t(\"Common:AIProjectNotAvailable\"));\n })\n // The agent could not be read: the chat stays as it is.\n .catch((e) => toastr.error(errorMessage(e)));\n },\n [aiChatStore, aiPresetsStore, leaveConversation, t],",
       "module": "/packages/client"
     },

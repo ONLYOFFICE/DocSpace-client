@@ -3,7 +3,7 @@
   "content": "Agent info",
   "content_en_sha1_hash": "68edc91c6578cfa4e1873d6ef5ebb00bda62e5cc",
   "created_at": "2025-12-15T14:02:08.665Z",
-  "updated_at": "2026-11-27T15:01:39.611Z",
+  "updated_at": "2026-12-01T10:45:08.056Z",
   "comment": {
     "text": "This is a button label that appears in the context menu for an AI agent. Clicking it opens a panel with information about the agent.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/AiPresetsBridge/index.tsx",
-      "line_number": 375,
+      "line_number": 378,
       "context": "onClick: () => inviteToRoom(Number(id), RoomsType.AiProjectRoom),\n });\n }\n actions.push({\n id: \"info\",\n label: t(\"Common:AgentInfo\"),\n icon: InfoOutlineReactSvgUrl,\n onClick: async () => {\n try {\n selectForInfoPanelRef.current(aiProjectToRoom(await getAiProject(Number(id))));\n } catch (e) {",
       "module": "/packages/client"
     },

@@ -3,7 +3,7 @@
   "content": "Knowledge bases",
   "content_en_sha1_hash": "ddd73033cc739852dd9cb7a249b964debb484902",
   "created_at": "2026-10-31T12:56:51.846Z",
-  "updated_at": "2026-11-27T15:01:39.623Z",
+  "updated_at": "2026-12-01T10:45:08.073Z",
   "comment": {
     "text": "Field label and selector header in the AI project form for the linked Knowledge rooms, i.e. the knowledge bases the chat searches. Plural noun.",
     "is_auto": true,
@@ -25,20 +25,14 @@
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/AgentRoomsSelector.tsx",
-      "line_number": 131,
+      "line_number": 141,
       "context": "default:\n return null;\n }\n };\n \n const headerLabel = isKnowledge ? t(\"Common:AIProjectKnowledgeRooms\") : t(\"Common:SkillSets\");\n const common = {\n isMultiSelect: true,\n // Room rows come with `disableMultiSelect`; this overrules it, as the\n // \"add rooms to a group\" dialog does.\n forceIsMultiSelect: true,",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 491,
-      "context": "<Text className={styles.hint} fontSize=\"12px\" lineHeight=\"16px\" noSelect>\n {t(\"Common:AIProjectModelHint\")}\n </Text>\n </div>\n {roomsBlock(t(\"Common:SkillSets\"), t(\"Common:AIProjectInstructionsHint\"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}\n {roomsBlock(t(\"Common:AIProjectKnowledgeRooms\"), t(\"Common:AIProjectKnowledgeHint\"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}\n {project?.createdBy ? (\n <div className={styles.owner}>\n <ChangeRoomOwner\n roomOwner={project.createdBy as never}\n canChangeOwner={project.security.ChangeOwner}",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/pages/AiProjects/sub-components/project/ProjectIntro.tsx",
-      "line_number": 173,
-      "context": "<div className={styles.sources}>\n {instructionsRooms.length > 0 ? (\n <SourceGroup label={t(\"Common:SkillSets\")} rooms={instructionsRooms} kind=\"instructions\" />\n ) : null}\n {knowledgeRooms.length > 0 ? (\n <SourceGroup label={t(\"Common:AIProjectKnowledgeRooms\")} rooms={knowledgeRooms} kind=\"knowledge\" />\n ) : null}\n </div>\n ) : null}\n </div>\n );",
+      "line_number": 515,
+      "context": "<Text className={styles.hint} fontSize=\"12px\" lineHeight=\"16px\" noSelect>\n {t(\"Common:AIProjectModelHint\")}\n </Text>\n </div>\n {roomsBlock(t(\"Common:SkillSets\"), t(\"Common:AddSkillSet\"), t(\"Common:AIProjectInstructionsHint\"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}\n {roomsBlock(t(\"Common:AIProjectKnowledgeRooms\"), t(\"Common:AddKnowledgeBase\"), t(\"Common:AIProjectKnowledgeHint\"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}\n {showQuota ? (\n <QuotaForm\n label={t(\"Common:StorageQuota\")}\n description={t(\"CreateEditRoomDialog:StorageDescriptionAgent\")}\n checkboxLabel={t(\"CreateEditRoomDialog:DisableRoomQuotaAgent\")}",
       "module": "/packages/client"
     },
     {

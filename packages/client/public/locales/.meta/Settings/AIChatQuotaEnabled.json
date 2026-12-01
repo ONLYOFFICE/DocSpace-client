@@ -1,0 +1,29 @@
+{
+  "key_path": "AIChatQuotaEnabled",
+  "content": "AI Chat quota has been successfully enabled.",
+  "content_en_sha1_hash": "2b2c5c7d3195ee83ca8eae64e8b10718f57c456e",
+  "created_at": "2026-12-01T10:44:58.953Z",
+  "updated_at": "2026-12-01T10:45:35.021Z",
+  "comment": {
+    "text": "Toast shown after an admin turns on and saves the default storage quota for the AI Chat section (its agents, skill sets and knowledge bases) in Storage management > Quotas. AI Chat is the name of the AI section of the product.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/store/CurrentQuotaStore.ts",
+      "line_number": 617,
+      "context": "const isEnable = +quota !== NO_QUOTA;\n \n try {\n await setDefaultAIAgentQuota(isEnable, +quota);\n const toastrText = isEnable\n ? t(\"AIChatQuotaEnabled\")\n : t(\"AIChatQuotaDisabled\");\n \n toastr.success(toastrText);\n } catch (e: unknown) {\n toastr.error(e as TData);",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

@@ -79,7 +79,10 @@ const DeepLink = ({
   };
 
   // A signed-in user's choice goes to the profile (File management), where it
-  // can be changed back; an anonymous visitor's stays on this device.
+  // can be changed back; an anonymous visitor's stays on this device. Callers
+  // do not wait for it: a slow save must not hold up opening the document. The
+  // request is already sent when the app link fires, and opening the app does
+  // not unload the page.
   const rememberChoice = async (mode: DeepLinkType) => {
     if (!isRemember) return;
 
@@ -96,8 +99,8 @@ const DeepLink = ({
     }
   };
 
-  const onOpenAppClick = async () => {
-    await rememberChoice(DeepLinkType.App);
+  const onOpenAppClick = () => {
+    void rememberChoice(DeepLinkType.App);
     getDeepLink(
       window.location.origin,
       userEmail ?? "",
@@ -108,8 +111,8 @@ const DeepLink = ({
     );
   };
 
-  const onStayBrowserClick = async () => {
-    await rememberChoice(DeepLinkType.Web);
+  const onStayBrowserClick = () => {
+    void rememberChoice(DeepLinkType.Web);
     const url = new URL(window.location.href);
     url.searchParams.set("without_redirect", "true");
     window.history.replaceState(null, "", url.toString());

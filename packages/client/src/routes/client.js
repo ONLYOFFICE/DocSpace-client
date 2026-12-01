@@ -821,6 +821,7 @@ const ClientRoutes = [
   {
     // Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
     path: "/share/private",
+    caseSensitive: true,
     async lazy() {
       const { PrivateLinkPage } = await componentLoader(
         () => import("SRC_DIR/pages/PrivateLink"),

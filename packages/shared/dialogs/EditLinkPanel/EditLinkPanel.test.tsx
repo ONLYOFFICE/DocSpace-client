@@ -355,6 +355,22 @@ describe("<EditLinkPanel />", () => {
     await waitFor(() => expect(props.updateLink).toHaveBeenCalled());
   });
 
+  it("asks before closing with a change, confirmed with Close", async () => {
+    renderPanel(
+      { ExternalLink: [ShareRights.Editing] },
+      ShareAccessRights.Editing,
+    );
+
+    await userEvent.click(await screen.findByTestId("stub_rename_link"));
+    await userEvent.keyboard("{Escape}");
+
+    const question = (
+      await screen.findAllByRole("dialog", { hidden: true })
+    ).find((dialog) => dialog.textContent?.includes("Common:UnsavedChanges"));
+    expect(question).toHaveTextContent("Common:CloseButton");
+    expect(question).not.toHaveTextContent("Common:CloseMenu");
+  });
+
   it("keeps the panel open and reports the error when saving fails", async () => {
     vi.mocked(ShareLinkService.editLink).mockRejectedValue(
       new Error("Role is not available"),

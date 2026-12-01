@@ -624,6 +624,7 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
           onCloseUnsavedChangesDialog();
           onClose();
         }}
+        confirmLabel={t("Common:CloseButton")}
       />
 
       <ModalDialog

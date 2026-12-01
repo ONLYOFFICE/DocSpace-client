@@ -56,6 +56,7 @@ import {
   PRIVATE_ITEM_LINKS_LIMIT,
   PRIVATE_LINK_RIGHTS,
   createPrivateItemLink,
+  PrivateLinkNotSavedError,
   canReadPrivateLinkAddress,
   isPrivateLinkReady,
   readPrivateLinkAddress,
@@ -280,7 +281,11 @@ export const useShare = ({
       return true;
     } catch (error) {
       dropLoader();
-      showError(error);
+      if (error instanceof PrivateLinkNotSavedError) {
+        toastr.error(t("Common:PrivateLinkNotSaved"));
+      } else {
+        showError(error);
+      }
       return false;
     }
   };

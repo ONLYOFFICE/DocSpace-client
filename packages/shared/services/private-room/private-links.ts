@@ -237,6 +237,14 @@ export class PrivateLinkAddressError extends Error {
   }
 }
 
+/** The secret of a new link could not be stored for its creator; the link was revoked. */
+export class PrivateLinkNotSavedError extends Error {
+  constructor() {
+    super("The secret of the new link was not stored for its creator");
+    this.name = "PrivateLinkNotSavedError";
+  }
+}
+
 /** Opens the wrap of a link's secret the server holds for the caller. */
 async function openOwnSecretWrap(
   item: TPrivateLinkItem,
@@ -295,7 +303,9 @@ export async function readPrivateLinkAddress(
   const address = `${link.sharedTo.shareLink}#${secret}`;
   addresses.set(linkId, address);
   if (link.sharedTo.managersWithoutLinkSecretWrap?.length) {
-    void storeSecretWraps(item, link, secret, userId, identity);
+    void storeSecretWraps(item, link, secret, userId, identity).catch(
+      () => null,
+    );
   }
   return address;
 }
@@ -310,7 +320,7 @@ const leftOut = new Set<string>();
  * wrap of it: the owner and the room managers the link names, the caller
  * among them. The request repeats the settings of the link, which it would
  * otherwise replace. A manager without a key, or whose key does not pass the
- * check, is left for later; a failure leaves the link as it was.
+ * check, is left for later. A failed request rejects.
  *
  * Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"
  */
@@ -322,56 +332,52 @@ async function storeSecretWraps(
   identity: IdentityKeyPair,
 ): Promise<TFileLink> {
   const linkId = String(link.sharedTo.id);
-  try {
-    const lacking = (
-      link.sharedTo.managersWithoutLinkSecretWrap ?? [userId]
-    ).filter((managerId) => !leftOut.has(`${linkId}:${managerId}`));
-    if (lacking.length === 0) return link;
+  const lacking = (
+    link.sharedTo.managersWithoutLinkSecretWrap ?? [userId]
+  ).filter((managerId) => !leftOut.has(`${linkId}:${managerId}`));
+  if (lacking.length === 0) return link;
 
-    const recipients: Array<{
-      userId: string;
-      publicKey: string;
-      publicKeyId: string;
-    }> = [];
-    if (lacking.some((managerId) => sameUser(managerId, userId))) {
-      const own = await findOwnKey(identity);
-      if (own) {
-        recipients.push({ userId, publicKey: own.publicKey, publicKeyId: own.id });
-      }
+  const recipients: Array<{
+    userId: string;
+    publicKey: string;
+    publicKeyId: string;
+  }> = [];
+  if (lacking.some((managerId) => sameUser(managerId, userId))) {
+    const own = await findOwnKey(identity);
+    if (own) {
+      recipients.push({ userId, publicKey: own.publicKey, publicKeyId: own.id });
     }
-    const others = lacking.filter((managerId) => !sameUser(managerId, userId));
-    if (others.length > 0) {
-      recipients.push(...(await readVerifiedMemberKeys(item, userId, others)));
-    }
-    for (const managerId of lacking) {
-      if (!recipients.some((r) => sameUser(r.userId, managerId))) {
-        leftOut.add(`${linkId}:${managerId}`);
-      }
-    }
-    if (recipients.length === 0) return link;
-
-    const linkSecretWraps = [];
-    for (const recipient of recipients) {
-      linkSecretWraps.push({
-        userId: recipient.userId,
-        publicKeyId: recipient.publicKeyId,
-        wrap: await wrapLinkSecret({
-          secret,
-          linkId,
-          sender: identity,
-          senderUserId: userId,
-          recipientPublicKey: recipient.publicKey,
-          recipientUserId: recipient.userId,
-        }),
-      });
-    }
-    return await setPrivateItemLink(getTarget(item), {
-      ...linkSettings(link),
-      linkSecretWraps,
-    });
-  } catch {
-    return link;
   }
+  const others = lacking.filter((managerId) => !sameUser(managerId, userId));
+  if (others.length > 0) {
+    recipients.push(...(await readVerifiedMemberKeys(item, userId, others)));
+  }
+  for (const managerId of lacking) {
+    if (!recipients.some((r) => sameUser(r.userId, managerId))) {
+      leftOut.add(`${linkId}:${managerId}`);
+    }
+  }
+  if (recipients.length === 0) return link;
+
+  const linkSecretWraps = [];
+  for (const recipient of recipients) {
+    linkSecretWraps.push({
+      userId: recipient.userId,
+      publicKeyId: recipient.publicKeyId,
+      wrap: await wrapLinkSecret({
+        secret,
+        linkId,
+        sender: identity,
+        senderUserId: userId,
+        recipientPublicKey: recipient.publicKey,
+        recipientUserId: recipient.userId,
+      }),
+    });
+  }
+  return setPrivateItemLink(getTarget(item), {
+    ...linkSettings(link),
+    linkSecretWraps,
+  });
 }
 
 /**
@@ -584,7 +590,13 @@ export async function createPrivateItemLink(
         secret,
         userId,
         identity,
-      );
+      ).catch(() => null);
+      // Spec: private-rooms/encryption-core, "A new link without the creator's wrap is revoked"
+      if (!link?.sharedTo.linkSecretWrap) {
+        addresses.delete(linkId);
+        await revokePrivateItemLink(item, stored).catch(() => null);
+        throw new PrivateLinkNotSavedError();
+      }
       // Those who manage links can now read the address again.
       window.removeEventListener("beforeunload", askBeforeLeaving);
       const { missingFileIds } = await wrapFilesForLink(

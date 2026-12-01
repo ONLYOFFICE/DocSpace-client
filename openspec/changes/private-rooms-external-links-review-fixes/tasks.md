@@ -7,7 +7,7 @@
 ## 2. Creation of a link
 
 - [x] 2.1 Add `Common:PrivateLinkNotSaved` ("The link could not be created. Try again.") with its `.meta` comment (`translate-comments`), and translate it into every language (`translate-key`). Verify: `cd common/tests && npx vitest run test/locales.test.js`.
-- [ ] 2.2 A creation whose creator wrap is not stored revokes the link and throws `PrivateLinkNotSavedError`. `useShare`, `EditLinkPanel` and `contextOptionsStore/actions.helpers` show `Common:PrivateLinkNotSaved` for it. Verify: cases in `packages/shared/services/private-room/__tests__/private-links.test.ts` for a failed wrap request, an answer without the caller's wrap, and a failed revocation (`cd packages/shared && pnpm exec vitest run services/private-room/__tests__/private-links.test.ts`).
+- [x] 2.2 A creation whose creator wrap is not stored revokes the link and throws `PrivateLinkNotSavedError`. `useShare`, `EditLinkPanel` and `contextOptionsStore/actions.helpers` show `Common:PrivateLinkNotSaved` for it. Verify: cases in `packages/shared/services/private-room/__tests__/private-links.test.ts` for a failed wrap request, an answer without the caller's wrap, and a failed revocation (`cd packages/shared && pnpm exec vitest run services/private-room/__tests__/private-links.test.ts`).
 
 ## 3. Wraps passed on
 

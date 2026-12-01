@@ -55,6 +55,7 @@ import {
   readPrivateLinkAddress,
   shareLinkSecretsWithManagers,
   PrivateLinkAddressError,
+  PrivateLinkNotSavedError,
   editPrivateItemLink,
   getPrivateLinkNeed,
   revokePrivateItemLink,
@@ -91,7 +92,7 @@ const file = { id: 9, fileExst: ".docx", folderId: 14 } as unknown as TFile;
 const folder = { id: 18, isFolder: true, parentId: 14 } as unknown as TFolder;
 const SHORT = "https://portal.example/s/abc";
 
-const stored = (id = "link-1") =>
+const stored = (id = "aaaaaaaa-0000-4000-8000-000000000001") =>
   ({
     access: ShareAccessRights.ReadOnly,
     sharedTo: {
@@ -104,9 +105,28 @@ const stored = (id = "link-1") =>
     },
   }) as unknown as TFileLink;
 
-beforeEach(() => {
-  setPrivateItemLink.mockReset().mockResolvedValue(stored());
-  getEncryptionKeys.mockReset().mockResolvedValue([]);
+/** The server's answer to a request of a link: the wrap made for the caller comes back with it. */
+const answerOf =
+  (id = "aaaaaaaa-0000-4000-8000-000000000001") =>
+  async (_target: unknown, request: { linkSecretWraps?: unknown[] }) =>
+    ({
+      ...stored(id),
+      sharedTo: {
+        ...stored(id).sharedTo,
+        linkSecretWrap: request.linkSecretWraps?.[0] ?? null,
+      },
+    }) as unknown as TFileLink;
+
+beforeEach(async () => {
+  const identity = await generateIdentityKeyPair();
+  setPrivateItemLink.mockReset().mockImplementation(answerOf());
+  getEncryptionKeys.mockReset().mockResolvedValue([
+    {
+      id: "key-0",
+      userId: "44444444-4444-4444-8444-444444444444",
+      publicKey: arrayBufferToBase64(identity.publicKey),
+    },
+  ]);
   getRoomEncryptionKeys.mockReset().mockResolvedValue([]);
   getRoomMissingFileKeys.mockReset().mockResolvedValue([]);
   getFolderPath.mockReset().mockResolvedValue([{ id: 1 }, { id: 14, roomType: 5 }]);
@@ -114,7 +134,7 @@ beforeEach(() => {
   verifyMemberKey
     .mockReset()
     .mockImplementation(async ({ publicKey }) => ({ kind: "ok", publicKey }));
-  requireUnlock.mockReset().mockResolvedValue({});
+  requireUnlock.mockReset().mockResolvedValue(identity);
   wrapFilesForLink.mockReset().mockResolvedValue({ missingFileIds: [] });
 });
 
@@ -202,7 +222,7 @@ describe("getPrivateLinkNeed", () => {
 describe("createPrivateItemLink", () => {
   it("Link to a file to view without a password", async () => {
     const before = Date.now();
-    const made = await createPrivateItemLink(file, "u-1", { primary: true });
+    const made = await createPrivateItemLink(file, "44444444-4444-4444-8444-444444444444", { primary: true });
 
     const [target, request] = setPrivateItemLink.mock.calls[0];
     expect(target).toEqual({ fileId: 9 });
@@ -221,7 +241,7 @@ describe("createPrivateItemLink", () => {
     // The address carries the secret after `#`, and the secret opens what
     // the server was sent.
     // The address is kept for the page, and dropped with the link.
-    expect(getPrivateLinkAddress("link-1")).toBe(made!.address);
+    expect(getPrivateLinkAddress("aaaaaaaa-0000-4000-8000-000000000001")).toBe(made!.address);
     const [address, secret] = made!.address.split("#");
     expect(address).toBe(SHORT);
     expect(isLinkSecret(secret)).toBe(true);
@@ -236,19 +256,19 @@ describe("createPrivateItemLink", () => {
   it("Link to a file created: its key is wrapped for the link", async () => {
     wrapFilesForLink.mockResolvedValue({ missingFileIds: [9] });
 
-    const made = await createPrivateItemLink(file, "u-1");
+    const made = await createPrivateItemLink(file, "44444444-4444-4444-8444-444444444444");
 
     const request = setPrivateItemLink.mock.calls[0][1];
     expect(wrapFilesForLink).toHaveBeenCalledWith(
       { id: 9, isFile: true },
-      { id: "link-1", publicKey: request.linkPublicKey },
-      { currentUserId: "u-1", identity: {} },
+      { id: "aaaaaaaa-0000-4000-8000-000000000001", publicKey: request.linkPublicKey },
+      { currentUserId: "44444444-4444-4444-8444-444444444444", identity: expect.anything() },
     );
     expect(made!.missingFileIds).toEqual([9]);
   });
 
   it("Link to a folder created: the files under it are wrapped for the link", async () => {
-    await createPrivateItemLink(folder, "u-1", { password: "p" });
+    await createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" });
 
     expect(wrapFilesForLink.mock.calls[0][0]).toEqual({
       id: 18,
@@ -257,7 +277,7 @@ describe("createPrivateItemLink", () => {
   });
 
   it("Link to a folder or a room without a password", async () => {
-    await expect(createPrivateItemLink(folder, "u-1")).rejects.toThrow(
+    await expect(createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444")).rejects.toThrow(
       "password",
     );
     expect(setPrivateItemLink).not.toHaveBeenCalled();
@@ -265,13 +285,13 @@ describe("createPrivateItemLink", () => {
 
   it("End date cleared", async () => {
     await expect(
-      createPrivateItemLink(file, "u-1", { expirationDate: null }),
+      createPrivateItemLink(file, "44444444-4444-4444-8444-444444444444", { expirationDate: null }),
     ).rejects.toThrow("end-date");
     expect(setPrivateItemLink).not.toHaveBeenCalled();
   });
 
   it("sends a folder link with a password as one that asks for it, and never the password", async () => {
-    await createPrivateItemLink(folder, "u-1", { password: "Secret-pass" });
+    await createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "Secret-pass" });
 
     const [target, request] = setPrivateItemLink.mock.calls[0];
     expect(target).toEqual({ folderId: 18 });
@@ -282,8 +302,8 @@ describe("createPrivateItemLink", () => {
   it("Creator's key locked", async () => {
     requireUnlock.mockResolvedValue(null);
 
-    await expect(createPrivateItemLink(file, "u-1")).resolves.toBeNull();
-    expect(requireUnlock).toHaveBeenCalledWith("u-1");
+    await expect(createPrivateItemLink(file, "44444444-4444-4444-8444-444444444444")).resolves.toBeNull();
+    expect(requireUnlock).toHaveBeenCalledWith("44444444-4444-4444-8444-444444444444");
     expect(setPrivateItemLink).not.toHaveBeenCalled();
   });
 });
@@ -295,7 +315,7 @@ describe("links that exist", () => {
     expect(setPrivateItemLink).toHaveBeenCalledWith(
       { fileId: 9 },
       {
-        linkId: "link-1",
+        linkId: "aaaaaaaa-0000-4000-8000-000000000001",
         access: ShareAccessRights.ReadOnly,
         title: "Shared link",
         expirationDate: "2030-01-01T00:00:00.000Z",
@@ -306,17 +326,17 @@ describe("links that exist", () => {
   });
 
   it("Link revoked", async () => {
-    await createPrivateItemLink(file, "u-1");
+    await createPrivateItemLink(file, "44444444-4444-4444-8444-444444444444");
     setPrivateItemLink.mockClear();
-    expect(getPrivateLinkAddress("link-1")).toBeDefined();
-    await revokePrivateItemLink(file, stored("link-1"));
-    expect(getPrivateLinkAddress("link-1")).toBeUndefined();
+    expect(getPrivateLinkAddress("aaaaaaaa-0000-4000-8000-000000000001")).toBeDefined();
+    await revokePrivateItemLink(file, stored("aaaaaaaa-0000-4000-8000-000000000001"));
+    expect(getPrivateLinkAddress("aaaaaaaa-0000-4000-8000-000000000001")).toBeUndefined();
 
-    await revokePrivateItemLink(folder, stored("link-2"));
+    await revokePrivateItemLink(folder, stored("aaaaaaaa-0000-4000-8000-000000000002"));
 
     expect(setPrivateItemLink).toHaveBeenLastCalledWith(
       { folderId: 18 },
-      { linkId: "link-2", access: ShareAccessRights.None },
+      { linkId: "aaaaaaaa-0000-4000-8000-000000000002", access: ShareAccessRights.None },
     );
   });
 });
@@ -341,7 +361,7 @@ describe("The secret of a link is wrapped for those who manage links", () => {
     };
     requireUnlock.mockResolvedValue(identity);
     getEncryptionKeys.mockResolvedValue([ownKey]);
-    setPrivateItemLink.mockResolvedValue(stored(LINK_ID));
+    setPrivateItemLink.mockImplementation(answerOf(LINK_ID));
 
     const made = await createPrivateItemLink(folder, USER_ID, {
       password: "p",
@@ -413,28 +433,6 @@ describe("The secret of a link is wrapped for those who manage links", () => {
     ).rejects.toBeInstanceOf(PrivateLinkAddressError);
   });
 
-  it("keeps the link when the wrap cannot be stored", async () => {
-    const identity = await generateIdentityKeyPair();
-    requireUnlock.mockResolvedValue(identity);
-    getEncryptionKeys.mockResolvedValue([
-      {
-        id: "key-1",
-        userId: USER_ID,
-        publicKey: arrayBufferToBase64(identity.publicKey),
-      },
-    ]);
-    setPrivateItemLink
-      .mockResolvedValueOnce(stored(LINK_ID))
-      .mockRejectedValueOnce(new Error("403"));
-
-    const made = await createPrivateItemLink(folder, USER_ID, {
-      password: "p",
-    });
-
-    expect(made!.link.sharedTo.id).toBe(LINK_ID);
-    expect(getPrivateLinkAddress(LINK_ID)).toBe(made!.address);
-  });
-
   describe("with another manager in the room", () => {
     const MANAGER_ID = "22222222-2222-4222-8222-222222222222";
 
@@ -452,13 +450,12 @@ describe("The secret of a link is wrapped for those who manage links", () => {
       requireUnlock.mockResolvedValue(creator);
       getEncryptionKeys.mockResolvedValue([creatorKey]);
       getRoomEncryptionKeys.mockResolvedValue([creatorKey, managerKey]);
-      const created = stored(LINK_ID);
-      setPrivateItemLink.mockResolvedValue({
-        ...created,
-        sharedTo: {
-          ...created.sharedTo,
-          managersWithoutLinkSecretWrap: lacking,
-        },
+      setPrivateItemLink.mockImplementation(async (target, request) => {
+        const answer = await answerOf(LINK_ID)(target, request);
+        return {
+          ...answer,
+          sharedTo: { ...answer.sharedTo, managersWithoutLinkSecretWrap: lacking },
+        };
       });
 
       const made = await createPrivateItemLink(folder, USER_ID, {
@@ -557,6 +554,58 @@ describe("The secret of a link is wrapped for those who manage links", () => {
   });
 });
 
+describe("A new link without the creator's wrap is revoked", () => {
+  const ID = "cccccccc-0000-4000-8000-000000000001";
+  const revoked = () =>
+    setPrivateItemLink.mock.calls.filter(
+      ([, request]) => request.access === ShareAccessRights.None,
+    );
+
+  it("Wrap of the creator not stored: the request fails", async () => {
+    setPrivateItemLink
+      .mockImplementationOnce(answerOf(ID))
+      .mockRejectedValueOnce(new Error("500"));
+
+    await expect(
+      createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", {
+        password: "p",
+      }),
+    ).rejects.toBeInstanceOf(PrivateLinkNotSavedError);
+
+    expect(revoked()).toHaveLength(1);
+    expect(revoked()[0][1]).toMatchObject({ linkId: ID });
+    expect(getPrivateLinkAddress(ID)).toBeUndefined();
+    expect(wrapFilesForLink).not.toHaveBeenCalled();
+  });
+
+  it("Wrap of the creator not stored: the answer holds none", async () => {
+    setPrivateItemLink.mockImplementation(async () => stored(ID));
+
+    await expect(
+      createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", {
+        password: "p",
+      }),
+    ).rejects.toBeInstanceOf(PrivateLinkNotSavedError);
+
+    expect(revoked()).toHaveLength(1);
+  });
+
+  it("Revocation fails as well", async () => {
+    setPrivateItemLink
+      .mockImplementationOnce(answerOf(ID))
+      .mockRejectedValue(new Error("Network Error"));
+
+    await expect(
+      createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", {
+        password: "p",
+      }),
+    ).rejects.toBeInstanceOf(PrivateLinkNotSavedError);
+
+    expect(revoked()).toHaveLength(1);
+    expect(getPrivateLinkAddress(ID)).toBeUndefined();
+  });
+});
+
 describe("The page asks before a new link is left without its wrapped secret", () => {
   const leave = () => {
     const event = new Event("beforeunload", { cancelable: true });
@@ -566,7 +615,7 @@ describe("The page asks before a new link is left without its wrapped secret", (
 
   it("Page closed before the secret is wrapped", async () => {
     let created!: (link: TFileLink) => void;
-    setPrivateItemLink.mockReturnValue(
+    setPrivateItemLink.mockReturnValueOnce(
       new Promise((resolve) => {
         created = resolve;
       }),
@@ -579,11 +628,11 @@ describe("The page asks before a new link is left without its wrapped secret", (
     );
 
     expect(leave()).toBe(false);
-    const creating = createPrivateItemLink(folder, "u-1", { password: "p" });
+    const creating = createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" });
     await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
     expect(leave()).toBe(true);
 
-    created(stored("leave-1"));
+    created(stored("aaaaaaaa-0000-4000-8000-0000000000a1"));
     await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled());
     expect(leave()).toBe(false);
 
@@ -596,7 +645,7 @@ describe("The page asks before a new link is left without its wrapped secret", (
     setPrivateItemLink.mockRejectedValue(new Error("403"));
 
     await expect(
-      createPrivateItemLink(folder, "u-1", { password: "p" }),
+      createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" }),
     ).rejects.toThrow("403");
     expect(leave()).toBe(false);
   });
@@ -604,51 +653,51 @@ describe("The page asks before a new link is left without its wrapped secret", (
 
 describe("A link to a folder or a room is ready when every file has its key", () => {
   const made = async (id: string, missingFileIds: number[] | null) => {
-    setPrivateItemLink.mockResolvedValue(stored(id));
+    setPrivateItemLink.mockImplementation(answerOf(id));
     wrapFilesForLink.mockResolvedValue({ missingFileIds });
-    return (await createPrivateItemLink(folder, "u-1", { password: "p" }))!;
+    return (await createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" }))!;
   };
 
   it("Link created with every file wrapped", async () => {
-    const { link } = await made("ready-1", []);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000001", []);
 
     expect(isPrivateLinkReady(link)).toBe(true);
     expect(canReadPrivateLinkAddress(link)).toBe(true);
   });
 
   it("Link created while files lack a key: the address is not given out", async () => {
-    const { link } = await made("ready-2", [3]);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000002", [3]);
 
     expect(isPrivateLinkReady(link)).toBe(false);
     expect(canReadPrivateLinkAddress(link)).toBe(false);
   });
 
   it("takes a link whose files could not be counted as not ready", async () => {
-    const { link } = await made("ready-3", null);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000003", null);
 
     expect(isPrivateLinkReady(link)).toBe(false);
   });
 
   it("reports the files wrapped so far to the caller", async () => {
     const onProgress = vi.fn();
-    await createPrivateItemLink(folder, "u-1", { password: "p", onProgress });
+    await createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p", onProgress });
 
     expect(wrapFilesForLink.mock.calls[0][2].onProgress).toBe(onProgress);
   });
 
   it("Missing keys wrapped later: the link becomes ready", async () => {
-    const { link } = await made("ready-4", [3]);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000004", [3]);
 
     await refreshPrivateLinksReadiness(folder, [link]);
 
-    expect(getRoomMissingFileKeys).toHaveBeenCalledWith(14, ["ready-4"]);
+    expect(getRoomMissingFileKeys).toHaveBeenCalledWith(14, ["bbbbbbbb-0000-4000-8000-000000000004"]);
     expect(isPrivateLinkReady(link)).toBe(true);
   });
 
   it("File added after the link: the server names the link as lacking its key", async () => {
-    const link = stored("ready-5");
+    const link = stored("bbbbbbbb-0000-4000-8000-000000000005");
     getRoomMissingFileKeys.mockResolvedValue([
-      { userId: "READY-5", fileIds: [7] },
+      { userId: "BBBBBBBB-0000-4000-8000-000000000005", fileIds: [7] },
     ]);
 
     await refreshPrivateLinksReadiness(folder, [link]);
@@ -657,7 +706,7 @@ describe("A link to a folder or a room is ready when every file has its key", ()
   });
 
   it("keeps what is known when the server cannot be asked, and asks nothing for a file or in the archive", async () => {
-    const { link } = await made("ready-6", [3]);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000006", [3]);
     getRoomMissingFileKeys.mockRejectedValue(new Error("offline"));
 
     await refreshPrivateLinksReadiness(folder, [link]);
@@ -674,7 +723,7 @@ describe("A link to a folder or a room is ready when every file has its key", ()
 
   it("Link checked while its files are being wrapped: the creation settles it", async () => {
     let finish!: (value: { missingFileIds: number[] }) => void;
-    setPrivateItemLink.mockResolvedValue(stored("ready-8"));
+    setPrivateItemLink.mockImplementation(answerOf("bbbbbbbb-0000-4000-8000-000000000008"));
     wrapFilesForLink.mockReturnValue(
       new Promise((resolve) => {
         finish = resolve;
@@ -687,20 +736,20 @@ describe("A link to a folder or a room is ready when every file has its key", ()
       }),
     );
 
-    const creating = createPrivateItemLink(folder, "u-1", { password: "p" });
+    const creating = createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" });
     await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled());
-    const checking = refreshPrivateLinksReadiness(folder, [stored("ready-8")]);
+    const checking = refreshPrivateLinksReadiness(folder, [stored("bbbbbbbb-0000-4000-8000-000000000008")]);
     await vi.waitFor(() => expect(getRoomMissingFileKeys).toHaveBeenCalled());
     finish({ missingFileIds: [] });
     const { link } = (await creating)!;
-    answer([{ userId: "ready-8", fileIds: [3] }]);
+    answer([{ userId: "bbbbbbbb-0000-4000-8000-000000000008", fileIds: [3] }]);
     await checking;
 
     expect(isPrivateLinkReady(link)).toBe(true);
   });
 
   it("forgets a revoked link", async () => {
-    const { link } = await made("ready-7", [3]);
+    const { link } = await made("bbbbbbbb-0000-4000-8000-000000000007", [3]);
 
     await revokePrivateItemLink(folder, link);
 

@@ -74,6 +74,7 @@ import { parseToDateTime } from "@onlyoffice/apps-ui-kit/utils/date";
 import { ShareLinkService } from "../../services/share-link.service";
 import {
   createPrivateItemLink,
+  PrivateLinkNotSavedError,
   isPrivateLinkReady,
   editPrivateItemLink,
   getPrivateLinkNeed,
@@ -450,7 +451,10 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
   );
 
   const handleApiError = (err: TError) => {
-    const error = err?.response?.data?.error?.message ?? err?.message;
+    const error =
+      err instanceof PrivateLinkNotSavedError
+        ? t("Common:PrivateLinkNotSaved")
+        : (err?.response?.data?.error?.message ?? err?.message);
     toastr.error(error);
   };
 

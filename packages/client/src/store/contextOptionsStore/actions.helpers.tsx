@@ -52,6 +52,7 @@ import { copyShareLink } from "@docspace/shared/components/share/Share.helpers";
 import { getExternalLinks } from "@docspace/shared/api/rooms";
 import {
   createPrivateItemLink,
+  PrivateLinkNotSavedError,
   isPrivateLinkReady,
   managesPrivateItemLinks,
   readPrivateLinkAddress,
@@ -462,6 +463,10 @@ const copyPrivateItemLink = async (
     const made = await createPrivateItemLink(entry, userId, { primary: true });
     if (made) await copyPrivateLinkAddress(self, entry, made.link, t);
   } catch (error) {
+    if (error instanceof PrivateLinkNotSavedError) {
+      toastr.error(t("Common:PrivateLinkNotSaved"));
+      return;
+    }
     toastr.error((error as { message?: string })?.message ?? (error as string));
   }
 };

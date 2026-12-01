@@ -413,7 +413,9 @@ class CurrentQuotasStore {
     return this.addedManagersCount >= this.maxCountManagersByQuota;
   }
 
+  /** With AI turned off no AI section room can be created, so no limit is near. */
   get isAIAgentsTariffAlmostLimit() {
+    if (this.settingsStore?.aiServicesEnabled === false) return false;
     if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
       return false;
 
@@ -425,6 +427,7 @@ class CurrentQuotasStore {
   }
 
   get isAIAgentsTariffLimit() {
+    if (this.settingsStore?.aiServicesEnabled === false) return false;
     if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
       return false;
 

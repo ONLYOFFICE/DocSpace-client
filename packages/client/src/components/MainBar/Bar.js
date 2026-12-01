@@ -441,6 +441,24 @@ const Bar = (props) => {
     setBarVisible((value) => ({ ...value, walletLowBalance: true }));
   }, [walletLowBalance]);
 
+  const getAIAgentsBar = () => {
+    if (isAIAgentsTariffAlmostLimit && barVisible.aiAgentsTariff) {
+      return {
+        type: QuotaBarTypes.AIAgentsTariff,
+        maxValue: maxCountAIAgentsByQuota,
+        currentValue: usedAIAgentsCount,
+      };
+    }
+    if (isAIAgentsTariffLimit && barVisible.aiAgentsTariffLimit) {
+      return {
+        type: QuotaBarTypes.AIAgentsTariffLimit,
+        maxValue: maxCountAIAgentsByQuota,
+        currentValue: usedAIAgentsCount,
+      };
+    }
+    return null;
+  };
+
   const getCurrentBar = () => {
     if (isAdmin && walletLowBalance && barVisible.walletLowBalance) {
       return {
@@ -539,20 +557,11 @@ const Bar = (props) => {
         currentValue: usedRoomsCount,
       };
     }
-    // The AI agents limit: in AI Chat in the rooms' place, elsewhere after them.
-    if (isAIAgentsTariffAlmostLimit && barVisible.aiAgentsTariff) {
-      return {
-        type: QuotaBarTypes.AIAgentsTariff,
-        maxValue: maxCountAIAgentsByQuota,
-        currentValue: usedAIAgentsCount,
-      };
-    }
-    if (isAIAgentsTariffLimit && barVisible.aiAgentsTariffLimit) {
-      return {
-        type: QuotaBarTypes.AIAgentsTariffLimit,
-        maxValue: maxCountAIAgentsByQuota,
-        currentValue: usedAIAgentsCount,
-      };
+    // The AI agents limit: in AI Chat in the rooms' place, elsewhere after
+    // the storage tariff bars, so it never hides a full storage there.
+    if (isAiChat) {
+      const aiAgentsBar = getAIAgentsBar();
+      if (aiAgentsBar) return aiAgentsBar;
     }
     if (isStorageQuotaAlmostLimit && barVisible.storageQuota) {
       return {
@@ -584,6 +593,11 @@ const Bar = (props) => {
         maxValue: getConvertedSize(t, maxTotalSizeByQuota),
         currentValue: getConvertedSize(t, usedTotalStorageSizeCount),
       };
+    }
+
+    if (!isAiChat) {
+      const aiAgentsBar = getAIAgentsBar();
+      if (aiAgentsBar) return aiAgentsBar;
     }
 
     if (isUserTariffLimit && barVisible.usersTariffLimit) {

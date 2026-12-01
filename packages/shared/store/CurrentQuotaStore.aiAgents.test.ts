@@ -131,6 +131,24 @@ describe("CurrentQuotasStore: the AI section rooms", () => {
     expect(store.isAIAgentsTariffLimit).toBe(false);
   });
 
+  it("is never at or near the aiagent limit while AI is turned off", () => {
+    const store = new CurrentQuotasStore(
+      {} as UserStore,
+      { isGracePeriodRestricted: false } as CurrentTariffStatusStore,
+      { aiServicesEnabled: false } as SettingsStore,
+    );
+    store.setPortalQuotaValue(
+      quota({
+        features: [
+          { id: "aiagent", value: 5, used: { value: 5 } },
+        ] as unknown as TPaymentQuota["features"],
+      }),
+    );
+
+    expect(store.isAIAgentsTariffLimit).toBe(false);
+    expect(store.isAIAgentsTariffAlmostLimit).toBe(false);
+  });
+
   it("has no count limit without the aiagent feature, unless the portal is unpaid", () => {
     expect(createStore(quota()).isWarningAIAgentsDialog).toBe(false);
     expect(createStore(quota(), true).isWarningAIAgentsDialog).toBe(true);

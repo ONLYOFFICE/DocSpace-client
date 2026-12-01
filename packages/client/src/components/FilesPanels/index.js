@@ -181,6 +181,7 @@ const Panels = (props) => {
     setQuotaWarningDialogVisible,
     resetQuotaItem,
     isShowWarningDialog,
+    isShowAIAgentsWarningDialog,
     roomLogoCoverDialogVisible,
     passwordEntryDialogDate,
     closeEditIndexDialogVisible,
@@ -278,6 +279,16 @@ const Panels = (props) => {
       resetQuotaItem();
     };
   }, [isShowWarningDialog]);
+
+  // The same for a new agent, skill set or knowledge base: the AI agents
+  // limit, told apart from the rooms one.
+  useEffect(() => {
+    if (isShowAIAgentsWarningDialog) {
+      setQuotaWarningDialogVisible(true, "aiAgentsAlmost");
+
+      resetQuotaItem();
+    }
+  }, [isShowAIAgentsWarningDialog]);
 
   return [
     settingsPluginDialogVisible && (
@@ -565,6 +576,8 @@ export default inject(
       setIsNewUserByCurrentUser,
       isNewUserByCurrentUser,
       isNewRoomByCurrentUser,
+      isNewAIAgentByCurrentUser,
+      setIsNewAIAgentByCurrentUser,
       passwordEntryDialogDate,
       closeEditIndexDialogVisible,
 
@@ -600,8 +613,11 @@ export default inject(
     const { hotkeyPanelVisible, currentColorScheme } = settingsStore;
 
     const { confirmDialogIsLoading } = createEditRoomStore;
-    const { isRoomsTariffAlmostLimit, isUserTariffAlmostLimit } =
-      currentQuotaStore;
+    const {
+      isRoomsTariffAlmostLimit,
+      isUserTariffAlmostLimit,
+      isAIAgentsTariffAlmostLimit,
+    } = currentQuotaStore;
 
     const {
       settingsPluginDialogVisible,
@@ -618,6 +634,7 @@ export default inject(
     const resetQuotaItem = () => {
       if (isNewUserByCurrentUser) setIsNewUserByCurrentUser(false);
       if (isNewRoomByCurrentUser) setIsNewRoomByCurrentUser(false);
+      if (isNewAIAgentByCurrentUser) setIsNewAIAgentByCurrentUser(false);
     };
 
     const closeItems = JSON.parse(localStorage.getItem("warning-dialog")) || [];
@@ -629,6 +646,12 @@ export default inject(
       : isRoomsTariffAlmostLimit &&
         !closeItems.includes("room-quota") &&
         isNewRoomByCurrentUser;
+
+    const isShowAIAgentsWarningDialog =
+      !isAccounts &&
+      isAIAgentsTariffAlmostLimit &&
+      !closeItems.includes("ai-agent-quota") &&
+      isNewAIAgentByCurrentUser;
 
     return {
       aiProjectDialogVisible: aiProjectsStore.projectDialog !== null,
@@ -700,6 +723,7 @@ export default inject(
       setQuotaWarningDialogVisible,
       resetQuotaItem,
       isShowWarningDialog,
+      isShowAIAgentsWarningDialog,
       passwordEntryDialogDate,
       closeEditIndexDialogVisible,
       conversionVisible,

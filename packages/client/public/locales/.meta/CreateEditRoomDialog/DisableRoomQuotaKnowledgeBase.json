@@ -1,0 +1,29 @@
+{
+  "key_path": "DisableRoomQuotaKnowledgeBase",
+  "content": "Disable quota for this knowledge base",
+  "content_en_sha1_hash": "e4f514a583ae27b64ac8a61f045561847ba5ebf2",
+  "created_at": "2026-12-01T10:45:04.503Z",
+  "updated_at": "2026-12-01T10:45:35.021Z",
+  "comment": {
+    "text": "Checkbox label under the storage quota field of the create and edit dialog of a knowledge base (a room of the AI Chat section whose files the AI searches); checking it removes the storage limit of this knowledge base.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/RoomQuota/index.tsx",
+      "line_number": 81,
+      "context": "checkboxLabel: t(\"DisableRoomQuotaSkillSet\"),\n };\n case RoomsType.KnowledgeRoom:\n return {\n description: t(\"StorageDescriptionKnowledgeBase\"),\n checkboxLabel: t(\"DisableRoomQuotaKnowledgeBase\"),\n };\n default:\n return {\n description: t(\"StorageDescription\"),\n checkboxLabel: t(\"DisableRoomQuota\"),",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

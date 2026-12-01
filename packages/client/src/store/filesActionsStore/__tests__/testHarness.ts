@@ -250,6 +250,7 @@ const defaultFakes = (): FakeStores => ({
   currentQuotaStore: {
     isDefaultRoomsQuotaSet: false,
     maxCountRoomsByQuota: 0,
+    refreshAIAgentsCount: vi.fn(),
   },
   indexingStore: {
     isIndexEditingMode: false,

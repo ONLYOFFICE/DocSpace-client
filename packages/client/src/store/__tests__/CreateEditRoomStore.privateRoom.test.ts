@@ -96,7 +96,7 @@ const createStore = (
       {},
       { deleteThirdParty: vi.fn() },
       {},
-      { isDefaultRoomsQuotaSet: false },
+      { isDefaultQuotaSetForRoomType: () => false },
       {},
       {
         cover: null,

@@ -216,6 +216,7 @@ const SectionHeaderContent = (props) => {
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
+    aiHubRoomKind,
     currentClientView,
     profile,
     profileClicked,
@@ -1004,6 +1005,7 @@ const SectionHeaderContent = (props) => {
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
+    aiHubRoomKind,
   });
 
   const isContextButtonVisible = React.useMemo(() => {
@@ -1330,6 +1332,7 @@ export default inject(
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
+      aiHubRoomKind,
     } = selectedFolderStore;
 
     const selectedFolder = selectedFolderStore.getSelectedFolder();
@@ -1567,6 +1570,7 @@ export default inject(
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
+      aiHubRoomKind,
       contactsTab,
 
       profile: userStore.user,

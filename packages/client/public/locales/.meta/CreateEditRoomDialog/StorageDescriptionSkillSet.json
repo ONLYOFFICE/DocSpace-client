@@ -1,0 +1,29 @@
+{
+  "key_path": "StorageDescriptionSkillSet",
+  "content": "Storage quota set per skill set. You can change this value or turn off storage limit.",
+  "content_en_sha1_hash": "e7715d4312860ca2f02a277c61d4cb16b2c0fd4a",
+  "created_at": "2026-12-01T10:45:04.548Z",
+  "updated_at": "2026-12-01T10:45:35.021Z",
+  "comment": {
+    "text": "Description under the Storage quota field of the create and edit dialog of a skill set (a room of the AI Chat section holding Markdown skills for the AI); the field sets how much storage this skill set may use.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/RoomQuota/index.tsx",
+      "line_number": 75,
+      "context": "description: t(\"StorageDescriptionAgent\"),\n checkboxLabel: t(\"DisableRoomQuotaAgent\"),\n };\n case RoomsType.InstructionsRoom:\n return {\n description: t(\"StorageDescriptionSkillSet\"),\n checkboxLabel: t(\"DisableRoomQuotaSkillSet\"),\n };\n case RoomsType.KnowledgeRoom:\n return {\n description: t(\"StorageDescriptionKnowledgeBase\"),",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

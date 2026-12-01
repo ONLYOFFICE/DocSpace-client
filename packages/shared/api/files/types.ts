@@ -548,6 +548,11 @@ export type TFilesUsedSpace = {
     title: string;
     usedSpace: number;
   };
+  /** The AI Chat section (agents, skill sets, knowledge bases); the diagram lists it as it lists the others. */
+  aiAgentsUsedSpace?: {
+    title: string;
+    usedSpace: number;
+  };
 };
 
 export type TConnectingStorage = {

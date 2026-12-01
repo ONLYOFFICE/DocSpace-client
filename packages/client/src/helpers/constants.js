@@ -86,10 +86,12 @@ export const TableVersions = Object.freeze({
   // The AI section's lists (AI Workspace, Skills, Knowledge): their own
   // version, so a change of their columns resets only what they stored.
   AiRooms: "1",
-  // The Skill sets list: Name, Skills, Used by, Owner, Last modified.
-  SkillSets: "2",
-  // The Knowledge bases list: Name, Used by, Owner, Last modified.
-  KnowledgeBases: "2",
+  // The Skill sets list: Name, Skills, Used by, Owner, Last modified,
+  // Storage (/ Quota).
+  SkillSets: "3",
+  // The Knowledge bases list: Name, Used by, Owner, Last modified,
+  // Storage (/ Quota).
+  KnowledgeBases: "3",
   // The files of an open knowledge base: Name, Size, Added by, Added.
   KnowledgeFiles: "1",
   // The skills of an open skill set: Name, Description, Last modified.
@@ -112,6 +114,12 @@ export const QuotaBarTypes = Object.freeze({
   UserAndStorageTariffLimit: "user-storage-quota-limit",
   RoomsAndStorageTariff: "room-storage-quota",
   RoomsAndStorageTariffLimit: "room-storage-quota-limit",
+  // The AI section rooms (agents, skill sets, knowledge bases): the
+  // `aiagent` plan limit, shown instead of the rooms one inside AI Chat.
+  AIAgentsTariff: "ai-agent-quota",
+  AIAgentsTariffLimit: "ai-agent-quota-limit",
+  AIAgentsAndStorageTariff: "ai-agent-storage-quota",
+  AIAgentsAndStorageTariffLimit: "ai-agent-storage-quota-limit",
   PersonalUserQuota: "personal-user-quota",
   StorageQuota: "tenant-custom-quota",
   StorageQuotaLimit: "tenant-custom-quota-limit",

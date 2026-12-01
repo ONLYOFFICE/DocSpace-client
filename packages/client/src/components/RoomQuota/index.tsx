@@ -39,6 +39,8 @@ import { inject, observer } from "mobx-react";
 
 import { QuotaForm } from "@docspace/shared/components/quota-form";
 import { TRoomParams } from "@docspace/shared/utils/rooms";
+import { RoomsType } from "@docspace/shared/enums";
+import type { TTranslation } from "@docspace/shared/types";
 
 type RoomQuotaProps = {
   setRoomParams: (roomParams: TRoomParams) => void;
@@ -48,6 +50,42 @@ type RoomQuotaProps = {
   isTemplate?: boolean;
   isLoading: boolean;
   isFormSpace?: boolean;
+};
+
+/** The quota copy names what is being created: a space, an agent, a skill set, a knowledge base or a room. */
+const getQuotaTexts = (
+  t: TTranslation,
+  roomType: TRoomParams["type"],
+  isFormSpace?: boolean,
+) => {
+  if (isFormSpace)
+    return {
+      description: t("StorageDescriptionFormSpace"),
+      checkboxLabel: t("DisableRoomQuotaFormSpace"),
+    };
+
+  switch (roomType) {
+    case RoomsType.AiProjectRoom:
+      return {
+        description: t("StorageDescriptionAgent"),
+        checkboxLabel: t("DisableRoomQuotaAgent"),
+      };
+    case RoomsType.InstructionsRoom:
+      return {
+        description: t("StorageDescriptionSkillSet"),
+        checkboxLabel: t("DisableRoomQuotaSkillSet"),
+      };
+    case RoomsType.KnowledgeRoom:
+      return {
+        description: t("StorageDescriptionKnowledgeBase"),
+        checkboxLabel: t("DisableRoomQuotaKnowledgeBase"),
+      };
+    default:
+      return {
+        description: t("StorageDescription"),
+        checkboxLabel: t("DisableRoomQuota"),
+      };
+  }
 };
 
 const RoomQuota = ({
@@ -67,17 +105,17 @@ const RoomQuota = ({
 
   const defaultValue = useRef(roomParams.quota!);
 
+  const { description, checkboxLabel } = getQuotaTexts(
+    t,
+    roomParams.type,
+    isFormSpace,
+  );
+
   return (
     <QuotaForm
       label={t("Common:StorageQuota")}
-      description={
-        isFormSpace
-          ? t("StorageDescriptionFormSpace")
-          : t("StorageDescription")
-      }
-      checkboxLabel={
-        isFormSpace ? t("DisableRoomQuotaFormSpace") : t("DisableRoomQuota")
-      }
+      description={description}
+      checkboxLabel={checkboxLabel}
       onSetQuotaBytesSize={onSetQuotaBytesSize}
       initialSize={isEdit || isTemplate ? defaultValue.current : defaultQuota!}
       isDisabled={
@@ -91,8 +129,14 @@ const RoomQuota = ({
   );
 };
 
-export default inject(({ currentQuotaStore }: TStore) => {
-  const { defaultRoomsQuota } = currentQuotaStore;
-
-  return { defaultQuota: defaultRoomsQuota };
-})(observer(RoomQuota));
+export default inject(
+  (
+    { currentQuotaStore }: TStore,
+    { roomParams }: { roomParams: TRoomParams },
+  ) => {
+    // A room of the AI section starts from the AI Chat default quota.
+    return {
+      defaultQuota: currentQuotaStore.defaultQuotaForRoomType(roomParams.type),
+    };
+  },
+)(observer(RoomQuota));

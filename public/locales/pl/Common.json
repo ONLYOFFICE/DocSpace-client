@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Agenci i narzędzia AI nie są aktywni.</1> Aktywuj je, aby tworzyć agentów z własną bazą wiedzy, udostępniać ich zespołowi i pozwolić im wykonywać zadania w Twoich aplikacjach.",
   "AIFeaturesAreCurrentlyDisabled": "Agenci i narzędzia AI są obecnie wyłączeni",
   "AIFeaturesEnabled": "Agenci i narzędzia AI włączeni",
-  "AIFeaturesEnabledDescription": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Płatności > Usługi >Agenci i narzędzia AI.",
+  "AIFeaturesEnabledDescription": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Płatności > Dodatki >Agenci i narzędzia AI.",
   "AIFeaturesNotActive": "Agenci i narzędzia AI nie są aktywni",
   "AIFeatureSummarizeDocuments": "Podsumowywanie długich dokumentów",
   "AIFeatureWebSearch": "Wyszukiwanie w sieci",

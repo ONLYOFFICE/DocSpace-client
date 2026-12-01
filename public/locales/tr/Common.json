@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI ajanları ve araçları aktif değil.</1> Kendi bilgi tabanına sahip ajanlar oluşturmak, bunları ekibinizle paylaşmak ve uygulamalarınız arasında görevler çalıştırmalarına izin vermek için bunları etkinleştirin.",
   "AIFeaturesAreCurrentlyDisabled": "AI ajanları ve araçları şu anda devre dışı",
   "AIFeaturesEnabled": "AI ajanları ve araçları etkinleştirildi",
-  "AIFeaturesEnabledDescription": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Hizmetler > AI ajanları ve araçları.",
+  "AIFeaturesEnabledDescription": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Eklentiler > AI ajanları ve araçları.",
   "AIFeaturesNotActive": "AI ajanları ve araçları aktif değil",
   "AIFeatureSummarizeDocuments": "Uzun belgeleri özetleyin",
   "AIFeatureWebSearch": "Web'de arama yapın",

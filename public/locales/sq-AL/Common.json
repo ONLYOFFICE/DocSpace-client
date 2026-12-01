@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Agjentët dhe mjetet e IA nuk janë aktive.</1> Aktivizoni ato për të krijuar agjentë me bazën e tyre të njohurive, për t'i ndarë me ekipin tuaj dhe për t'i lejuar të kryejnë detyra nëpër aplikacionet tuaja.",
   "AIFeaturesAreCurrentlyDisabled": "Agjentët dhe mjetet e IA janë aktualisht të çaktivizuar",
   "AIFeaturesEnabled": "Agjentët dhe mjetet e IA të aktivizuar",
-  "AIFeaturesEnabledDescription": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shërbimet >Agjentët dhe mjetet e IA.",
+  "AIFeaturesEnabledDescription": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shtesat >Agjentët dhe mjetet e IA.",
   "AIFeaturesNotActive": "Agjentët dhe mjetet e IA nuk janë aktive",
   "AIFeatureSummarizeDocuments": "Përmblidhni dokumente të gjata",
   "AIFeatureWebSearch": "Kërkoni në ueb",

@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI agents & tools aren't active.</1> Activate them to create agents with their own knowledge base, share them with your team, and let them run tasks across your apps.",
   "AIFeaturesAreCurrentlyDisabled": "AI agents & tools are currently disabled",
   "AIFeaturesEnabled": "AI agents & tools enabled",
-  "AIFeaturesEnabledDescription": "Detailed transaction history, usage statistics, and service management are available in Billing > Services > AI agents & tools.",
+  "AIFeaturesEnabledDescription": "Detailed transaction history, usage statistics, and service management are available in Billing > Add-ons > AI agents & tools.",
   "AIFeaturesNotActive": "AI agents & tools aren't active",
   "AIFeatureSummarizeDocuments": "Summarize long documents",
   "AIFeatureWebSearch": "Search the web",

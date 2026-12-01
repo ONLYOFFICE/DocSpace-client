@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI 智能体和工具未激活。</1> 激活它们即可创建拥有自己知识库的智能体，与您的团队共享，并让它们在您的各个应用中执行任务。",
   "AIFeaturesAreCurrentlyDisabled": "AI 智能体和工具当前已禁用",
   "AIFeaturesEnabled": "AI 智能体和工具已启用",
-  "AIFeaturesEnabledDescription": "详细的交易记录、使用统计和服务管理可在“账单 > 服务 > AI 智能体和工具” 中找到。",
+  "AIFeaturesEnabledDescription": "详细的交易记录、使用统计和服务管理可在“账单 > 附加组件 > AI 智能体和工具” 中找到。",
   "AIFeaturesNotActive": "AI 智能体和工具未激活",
   "AIFeatureSummarizeDocuments": "总结长文档",
   "AIFeatureWebSearch": "搜索网络",

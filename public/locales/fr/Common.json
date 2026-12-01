@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Les agents et outils IA ne sont pas actifs.</1> Activez-les pour créer des agents dotés de leur propre base de connaissances, les partager avec votre équipe et leur permettre d'exécuter des tâches dans toutes vos applications.",
   "AIFeaturesAreCurrentlyDisabled": "Les agents et outils IA sont actuellement désactivés",
   "AIFeaturesEnabled": "Agents et outils IA activés",
-  "AIFeaturesEnabledDescription": "L'historique détaillé des transactions, les statistiques d'utilisation et la gestion des services sont disponibles dans Facturation > Services > Agents et outils IA.",
+  "AIFeaturesEnabledDescription": "L'historique détaillé des transactions, les statistiques d'utilisation et la gestion des services sont disponibles dans Facturation > Extensions > Agents et outils IA.",
   "AIFeaturesNotActive": "Les agents et outils IA ne sont pas actifs",
   "AIFeatureSummarizeDocuments": "Résumer de longs documents",
   "AIFeatureWebSearch": "Rechercher sur le Web",

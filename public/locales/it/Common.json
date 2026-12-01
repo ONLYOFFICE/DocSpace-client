@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Gli agenti e strumenti IA non sono attivi.</1> Attivale per creare agenti con la propria base di conoscenza, condividerli con il tuo team e lasciare che eseguano attività nelle tue app.",
   "AIFeaturesAreCurrentlyDisabled": "Gli agenti e strumenti IA sono attualmente disabilitati",
   "AIFeaturesEnabled": "Agenti e strumenti IA abilitati",
-  "AIFeaturesEnabledDescription": "La cronologia dettagliata delle transazioni, le statistiche di utilizzo e la gestione dei servizi sono disponibili in Fatturazione > Servizi > Agenti e strumenti IA.",
+  "AIFeaturesEnabledDescription": "La cronologia dettagliata delle transazioni, le statistiche di utilizzo e la gestione dei servizi sono disponibili in Fatturazione > Componenti aggiuntivi > Agenti e strumenti IA.",
   "AIFeaturesNotActive": "Gli agenti e strumenti IA non sono attivi",
   "AIFeatureSummarizeDocuments": "Riassumi documenti lunghi",
   "AIFeatureWebSearch": "Cerca sul web",

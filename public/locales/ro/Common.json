@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Agenții și instrumentele IA nu sunt activi.</1> Activați-le pentru a crea agenți cu propria bază de cunoștințe, a-i partaja cu echipa dvs. și a-i lăsa să execute sarcini în toate aplicațiile dvs.",
   "AIFeaturesAreCurrentlyDisabled": "Agenții și instrumentele IA sunt dezactivați în prezent",
   "AIFeaturesEnabled": "Agenți și instrumente IA activate",
-  "AIFeaturesEnabledDescription": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Servicii >Agenți și instrumente IA.",
+  "AIFeaturesEnabledDescription": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Suplimente >Agenți și instrumente IA.",
   "AIFeaturesNotActive": "Agenții și instrumentele IA nu sunt activi",
   "AIFeatureSummarizeDocuments": "Rezumare documente lungi",
   "AIFeatureWebSearch": "Căutare pe web",

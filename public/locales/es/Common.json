@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>Los agentes y herramientas de IA no están activos.</1> Actívelas para crear agentes con su propia base de conocimiento, compartirlos con su equipo y permitirles ejecutar tareas en todas sus aplicaciones.",
   "AIFeaturesAreCurrentlyDisabled": "Los agentes y herramientas de IA están actualmente desactivados",
   "AIFeaturesEnabled": "Agentes y herramientas de IA activados",
-  "AIFeaturesEnabledDescription": "El historial detallado de transacciones, las estadísticas de uso y la gestión del servicio están disponibles en Facturación > Servicios > Agentes y herramientas de IA.",
+  "AIFeaturesEnabledDescription": "El historial detallado de transacciones, las estadísticas de uso y la gestión del servicio están disponibles en Facturación > Complementos > Agentes y herramientas de IA.",
   "AIFeaturesNotActive": "Los agentes y herramientas de IA no están activos",
   "AIFeatureSummarizeDocuments": "Resumir documentos largos",
   "AIFeatureWebSearch": "Buscar en la web",

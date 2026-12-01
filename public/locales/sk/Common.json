@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI agenti a nástroje nie sú aktívne.</1> Aktivujte ich, aby ste mohli vytvárať agentov s vlastnou znalostnou bázou, zdieľať ich s tímom a nechať ich vykonávať úlohy naprieč vašimi aplikáciami.",
   "AIFeaturesAreCurrentlyDisabled": "AI agenti a nástroje sú momentálne deaktivované",
   "AIFeaturesEnabled": "AI agenti a nástroje sú povolené",
-  "AIFeaturesEnabledDescription": "Podrobná história transakcií, štatistiky používania a správa služieb sú dostupné v časti Fakturácia > Služby > AI agenti a nástroje.",
+  "AIFeaturesEnabledDescription": "Podrobná história transakcií, štatistiky používania a správa služieb sú dostupné v časti Fakturácia > Doplnky > AI agenti a nástroje.",
   "AIFeaturesNotActive": "AI agenti a nástroje nie sú aktívne",
   "AIFeatureSummarizeDocuments": "Zhrnutie dlhých dokumentov",
   "AIFeatureWebSearch": "Vyhľadávanie na webe",

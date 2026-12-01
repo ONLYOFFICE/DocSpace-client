@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI-agenten en -tools zijn niet actief.</1> Activeer ze om agenten met hun eigen kennisbank te maken, ze met uw team te delen en ze taken in uw apps te laten uitvoeren.",
   "AIFeaturesAreCurrentlyDisabled": "AI-agenten en -tools zijn momenteel uitgeschakeld",
   "AIFeaturesEnabled": "AI-agenten en -tools ingeschakeld",
-  "AIFeaturesEnabledDescription": "Gedetailleerde transactiegeschiedenis, gebruiksstatistieken en servicebeheer zijn beschikbaar in Facturering > Services > AI-agenten en -tools.",
+  "AIFeaturesEnabledDescription": "Gedetailleerde transactiegeschiedenis, gebruiksstatistieken en servicebeheer zijn beschikbaar in Facturering > Add-ons > AI-agenten en -tools.",
   "AIFeaturesNotActive": "AI-agenten en -tools zijn niet actief",
   "AIFeatureSummarizeDocuments": "Lange documenten samenvatten",
   "AIFeatureWebSearch": "Op het web zoeken",

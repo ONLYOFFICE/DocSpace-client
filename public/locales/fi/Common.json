@@ -144,7 +144,7 @@
   "AIFeaturesActivateDescription": "<1>AI-agentit ja -työkalut eivät ole aktiiviset.</1> Aktivoi ne luodaksesi agentteja, joilla on oma tietokanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi.",
   "AIFeaturesAreCurrentlyDisabled": "AI-agentit ja -työkalut on tällä hetkellä poistettu käytöstä",
   "AIFeaturesEnabled": "AI-agentit ja -työkalut otettu käyttöön",
-  "AIFeaturesEnabledDescription": "Yksityiskohtainen tapahtumahistoria, käyttötilastot ja palvelunhallinta ovat saatavilla kohdassa Laskutus > Palvelut > AI-agentit ja -työkalut.",
+  "AIFeaturesEnabledDescription": "Yksityiskohtainen tapahtumahistoria, käyttötilastot ja palvelunhallinta ovat saatavilla kohdassa Laskutus > Lisäosat > AI-agentit ja -työkalut.",
   "AIFeaturesNotActive": "AI-agentit ja -työkalut eivät ole aktiiviset",
   "AIFeatureSummarizeDocuments": "Tee yhteenvetoja pitkistä asiakirjoista",
   "AIFeatureWebSearch": "Hae verkosta",

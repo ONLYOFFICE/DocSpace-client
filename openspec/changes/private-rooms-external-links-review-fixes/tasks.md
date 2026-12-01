@@ -17,7 +17,7 @@
 ## 4. Visitor page, editor, route
 
 - [x] 4.1 A failed decryption on the visitor page shows `Common:PrivateLinkDecryptFailed` without an unhandled rejection, and a folder listing that is no longer current is not applied. Verify: cases in `packages/client/src/pages/PrivateLink/__tests__/PrivateLink.test.tsx` (`cd packages/client && pnpm exec vitest run src/pages/PrivateLink`).
-- [ ] 4.2 The editor's log of a failed key request of a link names the status or message only. Verify: `cd packages/doceditor && pnpm exec tsc --noEmit` and a read of the log line.
+- [x] 4.2 The editor's log of a failed key request of a link names the status or message only. Verify: `cd packages/doceditor && pnpm exec tsc --noEmit` and a read of the log line.
 - [ ] 4.3 `/share/private` is matched case-sensitively. Verify: `cd packages/client && pnpm exec tsc --noEmit` and the route entry next to `/Products/Files/`.
 
 ## 5. Integration

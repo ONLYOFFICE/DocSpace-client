@@ -267,7 +267,15 @@ const useFileEncryptionKeys = (
           },
         });
       } catch (error) {
-        console.error("[ENCRYPTION] editor key of a link failed:", error);
+        // The request of the error carries the proof of the link: only its status or message is logged.
+        const { response, message } = error as {
+          response?: { status?: number };
+          message?: string;
+        };
+        console.error(
+          "[ENCRYPTION] editor key of a link failed:",
+          response?.status ?? message,
+        );
         if (!cancelled) setState({ status: "error" });
       } finally {
         if (dek) {

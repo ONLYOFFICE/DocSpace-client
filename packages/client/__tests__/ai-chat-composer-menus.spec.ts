@@ -222,7 +222,10 @@ const slashMenu = (page: Page) => page.getByTestId("composer-skills-menu");
 const openSlashMenu = async (page: Page, query = "") => {
   await input(page).click();
   // A click lands in the middle of a draft; a call starts after its text.
-  await page.keyboard.press("ControlOrMeta+End");
+  // The caret is put at the end directly: Meta+End does not move it on macOS.
+  await input(page).evaluate((el: HTMLTextAreaElement) => {
+    el.setSelectionRange(el.value.length, el.value.length);
+  });
   const draft = await input(page).inputValue();
   const separator = draft === "" || /\s$/.test(draft) ? "" : " ";
   await page.keyboard.type(`${separator}/${query}`);

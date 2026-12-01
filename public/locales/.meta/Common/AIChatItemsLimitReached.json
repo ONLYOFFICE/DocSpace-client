@@ -3,7 +3,7 @@
   "content": "Your plan's limit on agents, skill sets and knowledge bases has been reached.",
   "content_en_sha1_hash": "a48ddb67150cf1d6085e379ae69dd1c4b4037513",
   "created_at": "2026-12-01T10:43:05.206Z",
-  "updated_at": "2026-12-01T10:45:35.021Z",
+  "updated_at": "2026-12-01T12:34:03.171Z",
   "comment": {
     "text": "Second line of the warning dialog shown when the pricing plan's limit on agents, skill sets and knowledge bases (counted together) is used up; followed by a line telling the user to choose another plan or contact an admin.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/InviteQuotaWarningDialog/sub-components/AiAgentsContent.tsx",
-      "line_number": 81,
-      "context": "if (isAIAgentsTariffLimit)\n return (\n <>\n <Text fontWeight={600}>{t(\"Common:CannotCreateAIChatItem\")}</Text>\n <br />\n <Text>{t(\"Common:AIChatItemsLimitReached\")}</Text>\n {chooseNewPlan}\n </>\n );\n \n return (",
+      "line_number": 88,
+      "context": "if (!almost || isAIAgentsTariffLimit)\n return (\n <>\n <Text fontWeight={600}>{t(\"Common:CannotCreateAIChatItem\")}</Text>\n <br />\n <Text>{t(\"Common:AIChatItemsLimitReached\")}</Text>\n {chooseNewPlan}\n </>\n );\n \n return (",
       "module": "/packages/client"
     }
   ],

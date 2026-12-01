@@ -3,7 +3,7 @@
   "content": "The model of this project is no longer available. Ask a Project manager to choose another model.",
   "content_en_sha1_hash": "85f36bab9ea56f9d1dde99ee13c07217d1d8b5d3",
   "created_at": "2026-10-31T12:56:52.135Z",
-  "updated_at": "2026-12-01T10:45:08.047Z",
+  "updated_at": "2026-12-01T08:27:47.220Z",
   "comment": {
     "text": "Error text in an AI project chat for regular members when the project's AI model was removed or disabled; tells them to ask a Project manager.",
     "is_auto": true,

@@ -36,6 +36,7 @@
 import React from "react";
 import { decode } from "he";
 import type { TFunction } from "i18next";
+import { getProviderName } from "@onlyoffice/ai-chat/providers";
 
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
@@ -50,6 +51,7 @@ import type { TCreatedBy, TTranslation } from "@docspace/shared/types";
 import type { TRoom, TRoomLifetime } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import type { TAiProjectSettings } from "@docspace/shared/api/ai/projects";
+import { SYSTEM_AI_PROFILE_PROVIDER_TYPE } from "@docspace/shared/api/ai/enums";
 import { RoomsType, VectorizationStatus } from "@docspace/shared/enums";
 import {
   getSkillNameByTitle,
@@ -272,6 +274,7 @@ class DetailsHelper {
             // Always: an agent without a model of its own runs on the
             // portal's, as its card says.
             isAIProject && "Model",
+            isAIProject && !!this.getAgentProviderName() && "Provider",
           ]
         : "isFolder" in this.item && this.item.isFolder
           ? [
@@ -372,6 +375,8 @@ class DetailsHelper {
 
       case "Model":
         return this.t("Common:AIAgentModel");
+      case "Provider":
+        return this.t("Common:Provider");
 
       case "Status":
         return this.t("Common:Status");
@@ -450,6 +455,8 @@ class DetailsHelper {
         return this.getExternalDbTableName();
       case "Model":
         return text(this.getAgentModelName() ?? "\u2014");
+      case "Provider":
+        return text(this.getAgentProviderName());
       case "Status":
         return this.getItemIndexingStatus();
       case "Skill set":
@@ -487,6 +494,16 @@ class DetailsHelper {
         : this.agentModelName;
     if (ownModel === undefined) return undefined;
     return ownModel ?? this.agentDefaultModelName ?? undefined;
+  };
+
+  getAgentProviderName = () => {
+    const settings = this.getAiProjectSettings();
+    if (!settings || settings.partial || settings.modelUnread) return undefined;
+    const provider = settings.profile?.provider;
+    if (!provider) return undefined;
+    return provider === SYSTEM_AI_PROFILE_PROVIDER_TYPE
+      ? this.t("Common:BuiltInAIService")
+      : getProviderName(provider);
   };
 
   getExternalDbTableName = () => {

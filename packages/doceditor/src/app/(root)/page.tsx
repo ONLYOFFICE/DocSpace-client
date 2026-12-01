@@ -180,19 +180,27 @@ async function Page(props: RootPageProps) {
   }
 
   const isEmbedded = editorType === "embedded";
-  const deepLinkSettings =
-    isSDK || isEmbedded ? null : await getDeepLinkSettings();
+  const isDeepLinkPossible = !isSDK && !isEmbedded;
 
-  // The personal choice from the profile applies only while the portal leaves
-  // the choice to the user, and only on a phone or a tablet; other desktop
-  // opens skip the call. An iPad sends a Mac user agent, so a Mac counts too:
-  // without the value the client would ask on the iPad every time.
+  // The personal choice from the profile applies only to a signed-in user on a
+  // phone or a tablet; other desktop opens skip the call. An iPad sends a Mac
+  // user agent, so a Mac counts too: without the value the client would ask on
+  // the iPad every time.
+  const readsUserDeepLinkMode =
+    isDeepLinkPossible && !!data.user && mayBeMobileUserAgent(ua);
+
+  // Both are read at once so a phone open does not wait for two requests in a
+  // row; the personal mode is then used only while the portal mode leaves the
+  // choice to the user.
+  const [deepLinkSettings, filesSettings] = await Promise.all([
+    isDeepLinkPossible ? getDeepLinkSettings() : null,
+    readsUserDeepLinkMode ? getFilesSettings(share) : undefined,
+  ]);
+
   const userDeepLinkMode =
-    mayBeMobileUserAgent(ua) &&
-    data.user &&
+    readsUserDeepLinkMode &&
     deepLinkSettings?.handlingMode === DeepLinkType.Choice
-      ? ((await getFilesSettings(share))?.deepLinkHandlingMode ??
-        DeepLinkType.Choice)
+      ? (filesSettings?.deepLinkHandlingMode ?? DeepLinkType.Choice)
       : undefined;
 
   if (data.error?.status === "not-found" && error) {

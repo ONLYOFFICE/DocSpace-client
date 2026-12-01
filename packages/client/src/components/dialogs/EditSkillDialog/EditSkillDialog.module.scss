@@ -88,11 +88,11 @@
 }
 
 // The editor's box and the editor in it fill the field, never lower than
-// 500px; the text scrolls in the editor, and a dialog too short for that
+// 300px; the text scrolls in the editor, and a dialog too short for that
 // scrolls as a whole.
 .editorFill {
   flex: 1 1 0;
-  min-height: 500px;
+  min-height: 300px;
 
   > div {
     height: 100%;

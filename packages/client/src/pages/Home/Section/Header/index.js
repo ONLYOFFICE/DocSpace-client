@@ -77,6 +77,7 @@ import {
   hideInfoPanel as hideInfoPanelEvent,
 } from "SRC_DIR/helpers/info-panel";
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
+import { isEmptyRoomGroup } from "SRC_DIR/helpers/quickActions";
 import {
   isPrivateRoomsListRoot,
   isPrivateRoomsSectionRoot,
@@ -171,6 +172,7 @@ const SectionHeaderContent = (props) => {
     isEmptyPage,
     isGroupsEmpty,
     groupsIsFiltered,
+    roomsFilterGroupId,
 
     isLoading,
 
@@ -503,7 +505,14 @@ const SectionHeaderContent = (props) => {
   }, [isContactsGroupsPage, onCreateRoom]);
 
   const isPlusButtonVisible =
-    (isEmptyPage && !isContactsPage) ||
+    (isEmptyPage &&
+      !isContactsPage &&
+      !isEmptyRoomGroup({
+        isEmptyPage,
+        roomsFilterGroupId,
+        isRoomsFolder,
+        isFormsSection,
+      })) ||
     (isContactsGroupsPage && isGroupsEmpty && !groupsIsFiltered);
 
   const onNavigationButtonClick = React.useCallback(() => {
@@ -1530,6 +1539,7 @@ export default inject(
       isCollaborator,
       isVisitor,
       isEmptyPage,
+      roomsFilterGroupId: filesStore.roomsFilter?.groupId,
       isGroupsEmpty: groups?.length === 0,
       groupsIsFiltered,
       categoryType,

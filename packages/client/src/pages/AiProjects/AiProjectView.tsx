@@ -133,6 +133,9 @@ const AiProjectView = ({
     void store.openProjectById(roomId).then((project) => {
       if (!cancelled) setReadRoomId(roomId);
       if (cancelled || !project) return;
+      // A member who may not change the agent sees its settings without the
+      // means to change them; the toast says why, once per opening.
+      if (!getAgentRights(project).edit) toastr.info(t("Common:AIProjectReadOnly"));
       const { profile, instructionsRooms, knowledgeRooms } = project.aiProject;
       aiChatStore.openProject({
         profileId: profile?.id ?? null,
@@ -146,7 +149,7 @@ const AiProjectView = ({
     return () => {
       cancelled = true;
     };
-  }, [store, aiChatStore, roomId, inRoom, userId]);
+  }, [store, aiChatStore, roomId, inRoom, userId, t]);
 
   // Set while the view unmounts, so closing the project on the way out is
   // not taken for a project that dropped under it.

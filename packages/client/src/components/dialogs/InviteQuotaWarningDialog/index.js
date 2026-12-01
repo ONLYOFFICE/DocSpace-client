@@ -74,6 +74,7 @@ const InviteQuotaWarningDialog = (props) => {
   const location = useLocation();
 
   const isAccounts = location.pathname.includes("accounts/people");
+  const isAIAgents = kind === "aiAgents" || kind === "aiAgentsAlmost";
 
   const [datesData, setDatesData] = useState({});
 
@@ -106,7 +107,7 @@ const InviteQuotaWarningDialog = (props) => {
       // The AI agents warning is closed apart from the rooms one.
       const warningItem = isAccounts
         ? "user-quota"
-        : kind === "aiAgents"
+        : isAIAgents
           ? "ai-agent-quota"
           : "room-quota";
 
@@ -192,8 +193,8 @@ const InviteQuotaWarningDialog = (props) => {
           contentForGracePeriod
         ) : isAccounts ? (
           <UsersContent />
-        ) : kind === "aiAgents" ? (
-          <AiAgentsContent />
+        ) : isAIAgents ? (
+          <AiAgentsContent almost={kind === "aiAgentsAlmost"} />
         ) : (
           <RoomsContent />
         )}

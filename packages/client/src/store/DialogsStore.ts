@@ -164,8 +164,12 @@ type TInvitePanelOptions = {
   roomId?: number | string;
 };
 
-/** Which plan limit the quota warning tells about. */
-export type TQuotaWarningKind = "rooms" | "aiAgents";
+/**
+ * Which plan limit the quota warning tells about. `aiAgents` refuses a new AI
+ * section room (the limit is used up, or the server answered 402);
+ * `aiAgentsAlmost` follows a created one while the limit is almost used up.
+ */
+export type TQuotaWarningKind = "rooms" | "aiAgents" | "aiAgentsAlmost";
 
 type TEditRoomDialogProps = {
   visible: boolean;

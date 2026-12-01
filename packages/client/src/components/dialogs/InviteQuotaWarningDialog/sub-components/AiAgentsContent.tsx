@@ -39,6 +39,12 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 export interface AiAgentsContentProps {
+  /**
+   * Opened after a new room while the limit is almost used up. Otherwise the
+   * dialog refuses a new one: whatever count the client holds (a 402 may
+   * come with an older or no count), it says the limit is reached.
+   */
+  almost?: boolean;
   isAIAgentsTariffLimit: boolean;
   maxCountAIAgentsByQuota: number;
   usedAIAgentsCount: number;
@@ -51,7 +57,8 @@ export interface AiAgentsContentProps {
  * bases, the `aiagent` feature), as RoomsContent tells the rooms one: used
  * up, so a new one cannot be created, or almost used up after a new one.
  */
-const AiAgentsContent = ({
+export const AiAgentsContent = ({
+  almost,
   isAIAgentsTariffLimit,
   maxCountAIAgentsByQuota,
   usedAIAgentsCount,
@@ -73,7 +80,7 @@ const AiAgentsContent = ({
     </>
   );
 
-  if (isAIAgentsTariffLimit)
+  if (!almost || isAIAgentsTariffLimit)
     return (
       <>
         <Text fontWeight={600}>{t("Common:CannotCreateAIChatItem")}</Text>

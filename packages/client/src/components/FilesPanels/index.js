@@ -284,7 +284,7 @@ const Panels = (props) => {
   // limit, told apart from the rooms one.
   useEffect(() => {
     if (isShowAIAgentsWarningDialog) {
-      setQuotaWarningDialogVisible(true, "aiAgents");
+      setQuotaWarningDialogVisible(true, "aiAgentsAlmost");
 
       resetQuotaItem();
     }

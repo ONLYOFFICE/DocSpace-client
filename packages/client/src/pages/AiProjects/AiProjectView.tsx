@@ -46,8 +46,6 @@ import { AiChatPanelBody } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel"
 import { useAiChatStore } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
 import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers/availability";
 import { useStores } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
-import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import type { TAiProject } from "@docspace/shared/api/ai/projects";
 import { getFolderInfo } from "@docspace/shared/api/files";
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
@@ -55,9 +53,6 @@ import { CategoryType } from "@docspace/shared/constants";
 
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
 import { toAgentRoomsKind } from "SRC_DIR/store/AiProjectsStore";
-
-import EmptyAccessLightIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.light.svg";
-import EmptyAccessDarkIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.dark.svg";
 
 import { getAgentRights } from "SRC_DIR/helpers/agentRights";
 import {
@@ -111,7 +106,6 @@ const AiProjectView = ({
   aiNoAccessStores,
 }: AiProjectViewProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isBase } = useTheme();
   const navigate = useNavigate();
   const aiChatStore = useAiChatStore();
   const isAiChatAvailable = useIsAiChatAvailable();
@@ -248,9 +242,9 @@ const AiProjectView = ({
   // comes as an update or a create of its room, a removal only as
   // `s:change-access-rights-folder` naming the caller. The Files list does not
   // carry the membership over to the open room, so the room is read again:
-  // a member gets the chat, an admin who is no longer one gets the "not a
-  // member" view, and anyone else, who cannot read the project any more,
-  // goes back to the AI rooms list.
+  // a member gets the chat, and anyone else, who cannot read the project any
+  // more, goes back to the AI rooms list. The server hides an agent from
+  // everyone outside it, a DocSpace admin included (server 049c42837b).
   React.useEffect(() => {
     let disposed = false;
     const recheck = () => {
@@ -364,16 +358,9 @@ const AiProjectView = ({
     };
   }, [useCloudsStore, inRoom, roomId, userId]);
 
-  if (!inRoom) {
-    return (
-      <EmptyView
-        icon={isBase ? <EmptyAccessLightIcon /> : <EmptyAccessDarkIcon />}
-        title={t("Common:AIProjectNotMember")}
-        description={t("Common:AIProjectNotMemberDescription")}
-        options={null}
-      />
-    );
-  }
+  // Only a member reads an agent; until the membership is read, or once it
+  // ends and the read above sends the user back to the list, nothing shows.
+  if (!inRoom) return null;
 
   const project = store.activeProject;
   if (!isAiChatAvailable || !project || (project.id !== roomId && !isOpening)) return null;

@@ -100,7 +100,7 @@ A chat that runs on an agent SHALL use the agent's skill sets and knowledge base
 - **THEN** the agent's chat lists and searches "Company policies" only
 
 ### Requirement: Only members chat with an agent
-The chat SHALL run on an agent only for its members. A portal owner or DocSpace admin who is not a member of an agent SHALL NOT be offered it in any agent menu, and on its page SHALL get the "not a member" view (`Common:AIProjectNotMember`) with no conversation started.
+The chat SHALL run on an agent only for its members. A portal owner or DocSpace admin who is not a member of an agent SHALL NOT be offered it in any agent menu, as the agent is hidden from them (`ai-agent-access`, "No agent outside the user's own").
 
 #### Scenario: Admin outside the agent
 - **WHEN** a DocSpace admin who is not a member of "Legal Reviewer" opens the agent menu of the chat panel

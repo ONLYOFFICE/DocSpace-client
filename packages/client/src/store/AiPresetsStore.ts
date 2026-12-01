@@ -339,8 +339,10 @@ class AiPresetsStore {
       const projects = await readPickerProjects();
       runInAction(() => {
         if (id !== this.requestId) return;
-        // Only members chat with an agent: a DocSpace admin reads every
-        // project, and those they are not a member of are not offered.
+        // Only members chat with an agent. The server lists only the
+        // caller's own agents, a DocSpace admin's included (server
+        // 049c42837b); the filter keeps a project read without a membership
+        // out of the menu all the same.
         this.presets = projects.filter((project) => project.inRoom).map(toAiPreset);
         this.lastReadAt = Date.now();
       });

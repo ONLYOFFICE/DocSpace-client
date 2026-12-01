@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "لم يعد نموذج هذا المشروع متاحًا. اطلب من مدير المشروع اختيار نموذج آخر.",
   "AIProjectModelUnavailableTitle": "النموذج غير متاح",
   "AIProjectNotAvailable": "لم يعد مشروع الذكاء الاصطناعي هذا متاحًا",
-  "AIProjectNotMember": "أنت لست عضوًا في هذا الوكيل",
-  "AIProjectNotMemberDescription": "يمكن لأعضاء الوكيل فقط الدردشة معه. اطلب من مدير الوكلاء دعوتك.",
   "AIProjectSaved": "تم حفظ الوكيل \"{{name}}\"",
   "AIProviderOutOfCredits": "نفد رصيد مزوّد الذكاء الاصطناعي",
   "AIProviderOutOfCreditsTopUp": "اشحن حسابك لدى المزوّد وأعد إرسال الطلب",

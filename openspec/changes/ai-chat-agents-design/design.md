@@ -21,7 +21,7 @@ The left column is the client as it was before commit `fac66aa42ba`, read from t
 | Who may be Agent manager | Portal owner, DocSpace admins, room admins; disabled for a User with a note. | Nobody is made one in the interface: the invite panel and the Members tab offer Member alone, for an admin and a User alike, with no disabled option and no note. |
 | Guests and groups | A guest as Viewer only, a group up to Content creator. | Not offered in the invite panel. |
 | Who creates | Portal owner, DocSpace admins, room admins. | The same. |
-| Admin who is not a member | View-only: the results of others, a notice, no chat. | The "not a member" view, no chat. |
+| Admin who is not a member | View-only: the results of others, a notice, no chat. | The agent is hidden from them, as from anyone outside it (server 049c42837b). |
 | Model in the composer | Changed there by those who may edit the agent; a label for others. | A label for everyone; changed in the agent's form. |
 | Scope of the chat | The agent inside its room. An agent picked elsewhere kept the location's scope and was only remembered by the conversation. | The agent, wherever the chat runs on it. |
 | Menu | Edit agent, Invite contacts, Copy link, Agent info, pin, notifications, change owner, Leave agent, Delete agent. | The same actions in the boards' order, with Share agent for the invite. |

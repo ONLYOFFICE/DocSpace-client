@@ -269,6 +269,24 @@
   }
 }
 
+// The row's width does not depend on its content, so it can be a size container.
+.headerContainer:has(.keyStateIndicator) {
+  container: section-header / inline-size;
+}
+
+// Spec: private-rooms/key-management, "Key state is shown in the header of a private room"
+// shortcut: a fixed width that fits the longest label we ship (ru), raise it
+// if a longer translation of Common:KeyLocked or the share button appears.
+@container section-header (width < 700px) {
+  .keyStateIndicator :global(.button-content) > span {
+    display: none;
+  }
+
+  .headerContainer:has(.keyStateIndicator) :global(#control-buttons-container) {
+    min-width: 0;
+  }
+}
+
 @container buttons (width < 300px) {
   .analyzeResponsesButton {
     span {

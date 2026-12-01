@@ -34,6 +34,10 @@ page and the editor must handle their failures quietly.
   setup, is closed with unsaved input is confirmed with Common:CloseButton
   ("Close") instead of Common:CloseMenu ("Close menu"): neither is a menu.
   The shared default and Common:CloseMenu stay, since other panels use them.
+- In a header too narrow for its label, as with the Info panel open, the key
+  state indicator of a private room shows its padlock alone instead of being
+  cut by the edge of the header. The padlock opens and closes with the state,
+  so the state is not told by colour alone, and the label stays its tooltip.
 
 Out of scope, server side (`../server`, paired branch
 `feature/private-rooms-external-links`), raised to the server owner in the

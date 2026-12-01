@@ -29,6 +29,10 @@
 - [x] 6.1 The passphrase, recovery phrase (display and input) and key rotation dialogs confirm their close question with `Common:CloseButton`. Verify: their unit tests expect the button by that name (`cd packages/shared && pnpm exec vitest run dialogs`, `cd packages/client && pnpm exec vitest run src/pages/Profile/Section/Body/sub-components/keys-management`).
 - [x] 6.2 The link panel confirms its close question with `Common:CloseButton`. Verify: a case in `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx` that closes the panel with a change and finds the button by that name.
 
+## 7. Key state indicator in a narrow header
+
+- [x] 7.1 Below 700px of header width the indicator shows its padlock only, open while the key is unlocked and closed while it is locked, with the label as its tooltip, and the navigation button truncates instead of pushing the indicator out of the row. Verify: `KeyStateIndicator.test.tsx` cases "Same icon" and "Narrow header" (`cd packages/client && pnpm exec vitest run src/pages/Home/Section/Header`), and the header of a private room at 1100px with the Info panel open on the dev stand.
+
 ## Workflow follow-up
 
 - Archive the change once the branch review accepts it.

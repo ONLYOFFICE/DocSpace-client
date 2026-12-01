@@ -14,3 +14,41 @@ The system SHALL title the confirmation asked when key setup is closed with Comm
 #### Scenario: Passphrase change dialog
 - **WHEN** the user closes the passphrase change dialog after typing
 - **THEN** the confirmation is titled Common:UnsavedChanges and is confirmed with Common:CloseButton
+
+### Requirement: Key state is shown in the header of a private room
+The system SHALL show in the header of a private room, and of a folder inside one, an indicator of the state of the user's key with a text, Common:KeyUnlocked or Common:KeyLocked. The state SHALL NOT be told by colour alone. When the header is too narrow for the text, the indicator SHALL show its icon only and SHALL keep the text as its accessible name and its tooltip; the indicator SHALL NOT be cut by the edge of the header. The indicator SHALL NOT be shown to a user without a key or while the key list is not known.
+
+#### Scenario: Unlocked key
+- **WHEN** a user with an unlocked key opens a private room
+- **THEN** the header shows the indicator with Common:KeyUnlocked
+
+#### Scenario: Key locks while the room is open
+- **WHEN** the key is locked by the idle timeout or by Common:LockNow while the room is open
+- **THEN** the indicator shows Common:KeyLocked without a page reload
+
+#### Scenario: Narrow header
+- **WHEN** a private room is open in a header too narrow for the text of the indicator, as with the Info panel open on a small screen
+- **THEN** the indicator shows its icon only, whole, with Common:KeyLocked or Common:KeyUnlocked as its accessible name and tooltip, and the navigation button truncates its label
+
+#### Scenario: User without a key
+- **WHEN** a user whose key list holds no key, or is not known, opens a private room
+- **THEN** no indicator is shown
+
+#### Scenario: Room that is not private
+- **WHEN** the user opens a room that is not private
+- **THEN** no indicator is shown
+
+### Requirement: Key state indicator is coloured by the state
+The system SHALL draw the key state indicator as a rounded pill whose colour follows the state of the key: one colour while the key is unlocked, another while it is locked. The text of the indicator SHALL have a contrast of at least 4.5:1 against the pill, and its icon at least 3:1, in the light and in the dark theme. The icon SHALL follow the state: an open padlock while the key is unlocked, a closed one while it is locked.
+
+#### Scenario: Unlocked and locked differ
+- **WHEN** the key is locked while a private room is open
+- **THEN** the indicator changes its colour together with its text
+
+#### Scenario: Readable in both themes
+- **WHEN** the indicator is shown in either state, in the light or in the dark theme
+- **THEN** its text has a contrast of at least 4.5:1 and its icon of at least 3:1 against the pill
+
+#### Scenario: Same icon
+- **WHEN** the state of the key changes
+- **THEN** the indicator keeps its padlock, which opens or closes together with the text

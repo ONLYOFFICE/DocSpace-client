@@ -292,9 +292,13 @@ self: FilesActionStore,
 
       const size = getConvertedSize(t, roomFolder.quotaLimit);
 
-      const error = t("Common:RoomSpaceQuotaExceeded", {
-        size,
-      });
+      // A skill set and a knowledge base are named as such, not as a room.
+      const error =
+        roomType === RoomsType.InstructionsRoom
+          ? t("Common:SkillSetSpaceQuotaExceeded", { size })
+          : roomType === RoomsType.KnowledgeRoom
+            ? t("Common:KnowledgeBaseSpaceQuotaExceeded", { size })
+            : t("Common:RoomSpaceQuotaExceeded", { size });
       throw new Error(error);
     }
   }

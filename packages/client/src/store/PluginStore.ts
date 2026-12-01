@@ -280,7 +280,8 @@ class PluginStore {
       this.dispatchMessage({ message, pluginName }),
     );
 
-    makeAutoObservable(this, {
+    makeAutoObservable<this, "pluginLoads">(this, {
+      pluginLoads: false,
       reactPluginModalState: observable.ref,
       reactSettingsSaveButtonState: observable.ref,
       articleWidgetItems: observable.shallow,
@@ -303,16 +304,65 @@ class PluginStore {
     );
   };
 
-  handlePluginStateChange = (data: TChangeWebPluginData) => {
+  // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
+  // one made outside this tab (another session, an AI agent calling the API). A plugin this tab holds is only switched
+  // on or off; one it does not hold yet, and is not loading already, is read from the portal and loaded.
+  handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
 
     const plugin = this.plugins.find((p) => p.name === webPluginName);
 
-    if (!plugin || plugin.enabled === enabled) return;
+    if (plugin) {
+      if (plugin.enabled === enabled) return;
 
-    return enabled
-      ? this.activatePlugin(webPluginName)
-      : this.deactivatePlugin(webPluginName);
+      return enabled
+        ? this.activatePlugin(webPluginName)
+        : this.deactivatePlugin(webPluginName);
+    }
+
+    // already being loaded - by addPlugin or updatePlugins of this tab, or by an earlier event
+    if (!enabled || this.isNotPaidPeriod || this.pluginLoads.has(webPluginName))
+      return;
+
+    await this.trackPluginLoad(
+      webPluginName,
+      this.loadPluginFromPortal(webPluginName),
+    );
+  };
+
+  // name -> the load in progress, so the socket event, an upload in this tab and a list refresh never load one plugin
+  // twice (a second load appends a second script to the frame and registers its items again). An entry lives only
+  // while its load runs.
+  private pluginLoads = new Map<string, Promise<unknown>>();
+
+  private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
+    this.pluginLoads.set(name, load);
+
+    try {
+      return await load;
+    } finally {
+      this.pluginLoads.delete(name);
+    }
+  };
+
+  private loadPluginFromPortal = async (name: string) => {
+    try {
+      const apiPlugin = await api.plugins.getPlugin(name);
+
+      // disabled meanwhile, or loaded by a list refresh while the request was out
+      if (!apiPlugin?.enabled || this.plugins.some((p) => p.name === name))
+        return;
+
+      this.setNeedPageReload(true);
+
+      if (apiPlugin.runtime === "module") {
+        await this.initModulePlugin(apiPlugin);
+      } else {
+        await this.initPlugin(apiPlugin);
+      }
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Failed to load the plugin:`, e);
+    }
   };
 
   dispatchMessage = ({
@@ -541,11 +591,24 @@ class PluginStore {
 
       this.setIsEmptyList(plugins.length === 0);
       await Promise.allSettled(
-        plugins.map((plugin) =>
-          plugin.runtime === "module"
-            ? this.initModulePlugin(plugin)
-            : this.initPlugin(plugin, undefined, fromList),
-        ),
+        plugins.map((plugin) => {
+          // the list was cleared above: a plugin in it now was loaded meanwhile by the socket event, and one the
+          // event is loading right now is waited for - neither is loaded a second time
+          if (this.plugins.some((p) => p.name === plugin.name))
+            return Promise.resolve();
+
+          return (
+            this.pluginLoads.get(plugin.name) ??
+            this.trackPluginLoad(
+              plugin.name,
+              Promise.resolve(
+                plugin.runtime === "module"
+                  ? this.initModulePlugin(plugin)
+                  : this.initPlugin(plugin, undefined, fromList),
+              ),
+            )
+          );
+        }),
       );
     } catch (e) {
       if (axios.isCancel(e)) {
@@ -599,10 +662,20 @@ class PluginStore {
       let thrownInitError: TPluginError | undefined;
 
       try {
-        if (plugin.runtime === "module") {
-          await this.initModulePlugin(plugin);
+        // the portal's change-web-plugin event may have come first and already be loading this plugin
+        const pendingLoad = this.pluginLoads.get(plugin.name);
+
+        if (pendingLoad) {
+          await pendingLoad;
         } else {
-          await this.initPlugin(plugin);
+          await this.trackPluginLoad(
+            plugin.name,
+            Promise.resolve(
+              plugin.runtime === "module"
+                ? this.initModulePlugin(plugin)
+                : this.initPlugin(plugin),
+            ),
+          );
         }
       } catch (e) {
         console.error(

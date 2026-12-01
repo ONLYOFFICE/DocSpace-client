@@ -114,6 +114,7 @@ export const getAiRowInfo = (
     updatedDate,
     createdDate,
     skillDescription,
+    storage,
   }: {
     t: TTranslation;
     item: TAiRowItem;
@@ -121,6 +122,11 @@ export const getAiRowInfo = (
     updatedDate?: string;
     createdDate?: string;
     skillDescription?: string;
+    /**
+     * The used space (and quota) of an agent, a skill set or a knowledge
+     * base, given while the list is sorted by it, as a room's row shows it.
+     */
+    storage?: string;
   },
 ): string[] => {
   const usedBy = item.linkedProjectsCount
@@ -134,19 +140,21 @@ export const getAiRowInfo = (
           usedBy,
           fileOwner,
           updatedDate,
+          storage,
         ];
       case "knowledgeBase":
         return [
           usedBy,
           fileOwner,
           updatedDate,
+          storage,
         ];
       case "skill":
         return [skillDescription, updatedDate];
       case "knowledgeFile":
         return [item.contentLength, fileOwner, createdDate];
       default:
-        return [fileOwner, updatedDate];
+        return [fileOwner, updatedDate, storage];
     }
   })();
   return values.filter((value): value is string => !!value);

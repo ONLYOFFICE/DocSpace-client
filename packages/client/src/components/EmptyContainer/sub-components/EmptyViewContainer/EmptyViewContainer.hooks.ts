@@ -58,7 +58,10 @@ import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
-import { getAiWorkspaceCreatePayload } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { useAIActivation } from "SRC_DIR/Hooks/useAIActivation";
 import { AI_SETTINGS_URL } from "SRC_DIR/helpers/constants";
 
@@ -190,6 +193,7 @@ export const useOptions = (
     roomsFolder,
     userId,
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     setViewInfoPanel,
     onClickInviteUsers,
     setVisibleInfoPanel,
@@ -338,8 +342,10 @@ export const useOptions = (
       return;
     }
 
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    const isAiWorkspace = isAiWorkspacePath();
+    if (isAiWorkspace ? isWarningAIAgentsDialog : isWarningRoomsDialog) {
+      setQuotaWarningDialogVisible(true, isAiWorkspace ? "aiAgents" : "rooms");
       return;
     }
 
@@ -362,6 +368,7 @@ export const useOptions = (
     window.dispatchEvent(event);
   }, [
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     setQuotaWarningDialogVisible,
     selectedFolder?.id,
     createRoom,

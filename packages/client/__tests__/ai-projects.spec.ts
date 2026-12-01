@@ -43,6 +43,8 @@ import {
   selfByTypeHandler,
   aiConfigHandler,
   aiChatStoreHandlers,
+  aiChatAssignmentsHandler,
+  AI_CHAT_ASSIGNED,
   aiSectionsHandlers,
   aiHubRoomsHandler,
   aiAgentDeleteHandler,
@@ -664,6 +666,12 @@ test.describe("AI Chat section", () => {
       mockRequest.use(
         selfByTypeHandler(TEST_PORT, "owner"),
         ...aiSectionsHandlers(TEST_PORT, stockProjects()),
+        // The portal has a chat model, as a SaaS portal always does: an
+        // agent without a model of its own runs on it. With none, its chat
+        // is blocked by the Model unavailable notice instead of the intro.
+        aiChatAssignmentsHandler(TEST_PORT, {
+          assignments: { Default: AI_CHAT_ASSIGNED.id },
+        }),
       );
     });
 

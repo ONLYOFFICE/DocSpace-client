@@ -147,6 +147,20 @@ describe("A new passphrase needs no particular characters", () => {
   });
 });
 
+describe("Passphrase strength gate", () => {
+  it("Common pattern at key creation", async () => {
+    renderDialog();
+
+    await enterTwice("Isadmin123!!");
+
+    expect(getContinue()).toBeDisabled();
+    expect(getPassphraseInput()).toHaveAttribute("aria-invalid", "true");
+    expect(
+      screen.getByText("Common:PassphraseCommonPattern"),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("The strength grade does not contradict the passphrase rules", () => {
   it("Accepted passphrase is not weak", async () => {
     renderDialog();

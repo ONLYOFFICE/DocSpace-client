@@ -42,6 +42,10 @@
 
 - [x] 9.1 An image, a video or a sound file of a link opens in the portal's media viewer, decrypted with the key of the link, instead of inside the list; the page reads the files settings with the key of the link, so the icons of images and the viewer know the formats. Verify: `PrivateLink.test.tsx` case "Image opened through a link" (`cd packages/client && pnpm exec vitest run src/pages/PrivateLink`), and on the dev stand a visitor of a room link opens an image, downloads it from the viewer byte for byte and closes the viewer.
 
+## 10. Refused passphrase at key creation
+
+- [x] 10.1 The passphrase field of key setup, and of a new passphrase after a recovery, is marked invalid with Common:PassphraseCommonPattern as its error when the passphrase holds a common pattern, as in the passphrase change dialog, instead of a line in the colour of plain text. Verify: `KeySetupDialog.passphrase.test.tsx` case "Common pattern at key creation" (`cd packages/shared && pnpm exec vitest run dialogs`).
+
 ## Workflow follow-up
 
 - Archive the change once the branch review accepts it.

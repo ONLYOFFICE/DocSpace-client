@@ -52,3 +52,26 @@ The system SHALL draw the key state indicator as a rounded pill whose colour fol
 #### Scenario: Same icon
 - **WHEN** the state of the key changes
 - **THEN** the indicator keeps its padlock, which opens or closes together with the text
+
+### Requirement: Passphrase strength gate
+The system SHALL require a new passphrase of at least 12 characters, show its strength as a grade, and SHALL refuse passphrases that match a common pattern (keyboard rows, sequences, brand names), at key creation, after a recovery with the recovery phrase and at a passphrase change alike, and SHALL name the refusal of a common pattern as the error of the passphrase field in each of them. The strength line SHALL show the grade alone and SHALL NOT advise adding a capital letter, a digit or a punctuation character.
+
+#### Scenario: Too short
+- **WHEN** the user enters an 11-character passphrase
+- **THEN** the confirm button stays disabled
+
+#### Scenario: Common pattern
+- **WHEN** the user enters a passphrase built from a keyboard row or the product name
+- **THEN** it is rejected as weak even if it is long enough
+
+#### Scenario: Common pattern at key creation
+- **WHEN** the user enters a passphrase of 12 or more characters built from a common pattern, such as one holding "admin", in the key setup dialog
+- **THEN** the passphrase field is marked invalid with Common:PassphraseCommonPattern as its error, and Common:ContinueButton stays disabled
+
+#### Scenario: Passphrase change
+- **WHEN** the user enters a new passphrase built from a common pattern in the passphrase change dialog
+- **THEN** the new passphrase field is marked invalid with Common:PassphraseCommonPattern as its error, and the change MUST NOT be submitted
+
+#### Scenario: Strength line shows a grade only
+- **WHEN** the user types a new passphrase without a capital letter, a digit or a punctuation character
+- **THEN** the strength line shows Common:PassphraseStrengthLabel with one grade and no advice to add a character of any kind

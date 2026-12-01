@@ -41,6 +41,7 @@ import isNil from "lodash/isNil";
 import ConflictResolve from "@docspace/shared/dialogs/conflict-resolve";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
 import { toastr, type TData } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { ConflictResolveType, RoomsType } from "@docspace/shared/enums";
 import type { TFile } from "@docspace/shared/api/files/types";
 
@@ -81,7 +82,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     startFillingInFormRoom,
   } = props;
 
-  const { t, ready } = useTranslation(["Common"]);
+  const { t, ready, i18n } = useTranslation(["Common"]);
 
   const conflictTitle = useResolvedFileTitle(items?.[0]);
 
@@ -99,6 +100,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     destFolderInfo,
     toFillOut,
     privateRenames,
+    versionTargets,
   } = conflictResolveDialogData;
 
   const onClose = () => {
@@ -302,7 +304,22 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
         : t("Common:MergeAndOverwrite");
   };
 
+  const getVersionTargetText = () => {
+    if (!isUploadConflict || !versionTargets?.length) return "";
+    return versionTargets
+      .map(({ title, created }) =>
+        t("Common:OverwriteSameNameTarget", {
+          fileName: title,
+          date: getCorrectDate(i18n.language, created),
+        }),
+      )
+      .join(" ");
+  };
+
   const getOverwriteDescription = () => {
+    const versionTargetText = getVersionTargetText();
+    if (versionTargetText)
+      return `${t("Common:OverwriteDescription")} ${versionTargetText}`;
     return isFileDialog
       ? t("Common:OverwriteDescription")
       : isFolderDialog

@@ -36,6 +36,8 @@
 import { runInAction } from "mobx";
 import uniqueid from "lodash/uniqueId";
 import { checkIsFileExist, getFolderInfo } from "@docspace/shared/api/files";
+
+import { getVersionTargets } from "SRC_DIR/helpers/versionTarget";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
 import { RoomsType } from "@docspace/shared/enums";
@@ -420,6 +422,12 @@ export async function handleUploadConflictsImpl(
           )) as string[]);
     const folderInfo = await getFolderInfo(toFolderId!);
 
+    const versionTargets = getVersionTargets(
+      self.filesStore.files ?? [],
+      toFolderId,
+      conflicts as string[],
+    );
+
     conflicts = conflicts.map((fileTitle) => ({
       title: fileTitle as string,
       isFile: true,
@@ -439,6 +447,7 @@ export async function handleUploadConflictsImpl(
         newUploadData: uploadData,
         folderTitle: folderInfo.title,
         ...(privateRenames.length > 0 && { privateRenames }),
+        ...(versionTargets.length > 0 && { versionTargets }),
       });
     } else {
       self.handleUploadAndOptionalConversion(uploadData, t, true);

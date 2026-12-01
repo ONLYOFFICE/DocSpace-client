@@ -1818,6 +1818,7 @@
   "OverduePaymentBlockedAfter": "Overdue payment: {{price}} | Blocked after {{date}}",
   "Overview": "Overview",
   "OverwriteDescription": "The new file will replace the existing one as a new version.",
+  "OverwriteSameNameTarget": "There are several files named “{{fileName}}” here: the version will be added to the one created first, on {{date}}.",
   "OverwriteTitle": "Overwrite with version update",
   "Owner": "Owner",
   "OwnerCandidatesLoadFailed": "The room members could not be loaded, so no new owner can be chosen now. Close the panel and try again.",

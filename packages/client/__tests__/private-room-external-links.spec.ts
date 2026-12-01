@@ -72,6 +72,15 @@ const KEY = "signed-link-key";
 const FILE_NAME = "Quarterly report.txt";
 const FILE_TEXT = "Read through the link, decrypted in the page.";
 const PASSWORD = "correct horse battery";
+const IMAGE_ID = 8902;
+const IMAGE_NAME = "Photo.png";
+// A 1x1 PNG, enough for the media viewer to draw an image.
+const IMAGE_BYTES = Uint8Array.from(
+  atob(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+  ),
+  (c) => c.charCodeAt(0),
+);
 
 type Linked = {
   secret: string;
@@ -106,6 +115,19 @@ async function installLink(
   });
   const forLink = fileKeys.find((k) => k.userId === LINK_ID)!.privateKeyEnc;
 
+  const image = await encryptFile(IMAGE_BYTES, { fileName: IMAGE_NAME });
+  const imageKeys = await wrapDekForRecipients({
+    dek: image.dek,
+    senderIdentity: member,
+    senderUserId: MEMBER_ID,
+    recipients: [
+      { userId: MEMBER_ID, publicKey: memberPublicKey },
+      { userId: LINK_ID, publicKey: material.linkPublicKey, publicKeyId: LINK_ID },
+    ],
+    fileId: IMAGE_ID,
+  });
+  const imageForLink = imageKeys.find((k) => k.userId === LINK_ID)!.privateKeyEnc;
+
   const handle: Linked["handle"] = { current: null };
   mockRequest.use(
     ...encryptedFilesHandlers(TEST_PORT, {
@@ -132,6 +154,16 @@ async function installLink(
           fileKeys: [],
           folderId: FOLDER_ID,
         },
+        {
+          id: IMAGE_ID,
+          title: IMAGE_NAME,
+          serverTitle: "stored-8902.png",
+          size: IMAGE_BYTES.byteLength,
+          encrypted: true,
+          fileKeys: imageKeys,
+          bytes: new Uint8Array(await image.encryptedBlob.arrayBuffer()),
+          folderId: FOLDER_ID,
+        },
       ],
     }),
   );
@@ -145,7 +177,11 @@ async function installLink(
       passwordRequired: !!password,
       ...material,
       memberKeys: [{ id: "key-1", userId: MEMBER_ID, publicKey: memberPublicKey }],
-      files: { [FILE_ID]: forLink, [NOT_READY_ID]: null },
+      files: {
+        [FILE_ID]: forLink,
+        [NOT_READY_ID]: null,
+        [IMAGE_ID]: imageForLink,
+      },
       wrongProofsLimit: 3,
       handle,
     }),
@@ -213,6 +249,29 @@ test.describe("External links of private rooms: the page of a visitor", () => {
     await expect(
       page.getByTestId(`private_link_download_${NOT_READY_ID}`),
     ).toHaveCount(0);
+  });
+
+  test("Image opened through a link", async ({ page, mockRequest, baseUrl }) => {
+    const { secret } = await installLink(mockRequest, { toFolder: true });
+    await page.goto(address(baseUrl, secret, FOLDER_ID));
+
+    const row = page.getByTestId(`private_link_file_${IMAGE_ID}`);
+    await expect(row).toContainText(IMAGE_NAME);
+    // The icon of its format, read from the files settings of the link.
+    await expect(row.locator('img[src*="image.svg"]')).toBeVisible();
+
+    await row.getByText(IMAGE_NAME).click();
+
+    // The viewer's own box has no height: its parts are fixed on the page.
+    await expect(page.getByTestId("media-viewer")).toHaveAttribute(
+      "aria-label",
+      `image viewer - ${IMAGE_NAME}`,
+    );
+    await expect(page.locator('img[src^="blob:"]')).toBeVisible({
+      timeout: 10000,
+    });
+    // Nothing of it is drawn inside the list.
+    await expect(linkPage(page).locator('img[src^="blob:"]')).toHaveCount(0);
   });
 
   test("Wrong password", async ({ page, mockRequest, baseUrl }) => {
@@ -500,6 +559,50 @@ test.describe("External links of private rooms: the member who manages links", (
     await confirm.click();
 
     await expect.poll(() => linksHandle.getLinks().length).toBe(0);
+  });
+
+  test("Link panel closed with a change", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { passphrase, linksHandle, row } = await openOwnRoom(
+      page,
+      mockRequest,
+      baseUrl,
+    );
+    await openShareTab(page, row);
+    await page.getByTestId("info_panel_share_create_and_copy_link").click();
+    await enterPassphrase(page, passphrase);
+    await expect.poll(() => linksHandle.getLinks().length).toBe(1);
+
+    await page
+      .locator('[class*="linkRow"], [class*="link-row"]')
+      .first()
+      .getByTestId("context-menu-button")
+      .click();
+    await page.getByTestId("edit-link-key_item").click();
+    const panel = page.getByTestId("edit_link_panel_modal");
+    const linkName = panel.getByPlaceholder("Link name");
+    await expect(linkName).toBeVisible();
+    await linkName.fill("Renamed link");
+
+    // The panel counts the change before Escape asks about it.
+    await expect(
+      panel.getByRole("button", { name: "Save", exact: true }),
+    ).toBeEnabled();
+    await page.keyboard.press("Escape");
+
+    // The question is confirmed with Close, not with Close menu.
+    const question = page
+      .getByRole("dialog")
+      .filter({ hasText: "Unsaved changes" });
+    await expect(question).toBeVisible({ timeout: 5000 });
+    await expect(
+      question.getByRole("button", { name: "Close menu" }),
+    ).toHaveCount(0);
+    await question.getByRole("button", { name: "Close", exact: true }).last().click();
+    await expect(linkName).toBeHidden();
   });
 
   test("Portal forbids the links", async ({ page, mockRequest, baseUrl }) => {

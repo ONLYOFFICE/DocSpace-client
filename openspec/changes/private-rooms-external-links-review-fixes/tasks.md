@@ -47,6 +47,10 @@
 
 - [x] 10.1 The passphrase field of key setup, and of a new passphrase after a recovery, is marked invalid with Common:PassphraseCommonPattern as its error when the passphrase holds a common pattern, as in the passphrase change dialog, instead of a line in the colour of plain text. Verify: `KeySetupDialog.passphrase.test.tsx` case "Common pattern at key creation" (`cd packages/shared && pnpm exec vitest run dialogs`).
 
+## 11. End-to-end coverage of the fixes
+
+- [x] 11.1 Every fix of this change has an E2E case run in Docker: "Narrow header", "Key locked", "Unlock declined" and "Default name of a new file" in `private-rooms-section.spec.ts`; "Image opened through a link" and "Link panel closed with a change" in `private-room-external-links.spec.ts`; "Common pattern at key creation" and "Passphrase change dialog" in `keys-management-advanced.spec.ts`. Verify: `docker-compose run --rm -T -e WORKERS=3 tests-dev pnpm exec playwright test` on the three specs, all green.
+
 ## Workflow follow-up
 
 - Archive the change once the branch review accepts it.

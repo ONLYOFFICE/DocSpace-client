@@ -2113,6 +2113,26 @@ test.describe("Private section — key state indicator", () => {
 
     await expect(indicator(page)).toHaveCount(0);
   });
+  test("Narrow header", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await openRoomWithKey(page, mockRequest, baseUrl);
+
+    await page.getByRole("button", { name: "Info panel" }).click();
+    await expect(page.locator("#InfoPanelWrapper")).toBeVisible();
+
+    // The padlock alone, open while the key is unlocked; the label stays the
+    // accessible name and the whole indicator stays inside the header.
+    await expect(indicator(page)).toHaveAccessibleName("Key unlocked");
+    await expect(indicator(page).getByText("Key unlocked")).toBeHidden();
+    await expect(indicator(page).getByTestId("key_state_icon")).toBeVisible();
+    const box = await indicator(page).boundingBox();
+    const header = await page.locator(".header-container").boundingBox();
+    expect(box).not.toBeNull();
+    expect(header).not.toBeNull();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(header!.x + header!.width + 1);
+  });
+
   test("Shown whole on a phone", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     await openRoomWithKey(page, mockRequest, baseUrl);
@@ -2257,5 +2277,125 @@ test.describe("Private section — locked-key block", () => {
     await expect(
       page.getByText("Files in this room are end-to-end encrypted"),
     ).toHaveCount(0);
+  });
+});
+
+test.describe("Private section — a new file with a locked key", () => {
+  const EXISTING_DOCUMENT = "New document.docx";
+
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      capabilitiesHandler(TEST_PORT, true),
+      filesSettingsHandler(TEST_PORT),
+      privateRoomListHandler(TEST_PORT, { roomId: ROOM_ID, title: ROOM_TITLE }),
+      ...encryptedFilesHandlers(TEST_PORT, {
+        roomId: ROOM_ID,
+        title: ROOM_TITLE,
+        initialFiles: [
+          { id: 9501, title: EXISTING_DOCUMENT, size: 4, encrypted: false },
+        ],
+        roomSecurity: { Read: true, Create: true },
+      }),
+    );
+  });
+
+  const indicator = (page: Page) => page.getByTestId("key_state_indicator");
+  const unlockPrompt = (page: Page) =>
+    page.getByRole("dialog").filter({ hasText: "Enter passphrase" });
+  const nameDialog = (page: Page) =>
+    page.getByRole("dialog").filter({ hasText: "New document" }).filter({
+      has: page.getByRole("button", { name: "Create", exact: true }),
+    });
+
+  /** Chooses "Document" in the "+ New" menu of the room. */
+  const newDocument = async (page: Page) => {
+    await page.getByTestId("main-button").first().click();
+    await page.locator("#personal_new-document").click();
+  };
+
+  /** Makes a key, opens the room and locks the key from its indicator. */
+  const openRoomLocked = async (
+    page: Page,
+    mockRequest: Parameters<typeof bootstrapEncryption>[1],
+    baseUrl: string,
+  ) => {
+    const { passphrase } = await bootstrapEncryption(page, mockRequest, baseUrl);
+    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await expect(fileRow(page, "New document")).toBeVisible({
+      timeout: 15000,
+    });
+    await indicator(page).click();
+    await page
+      .getByRole("dialog", { name: "Key unlocked" })
+      .getByRole("button", { name: "Lock now" })
+      .click();
+    await expect(indicator(page)).toHaveText("Key locked");
+    return passphrase;
+  };
+
+  test("Key locked", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    const passphrase = await openRoomLocked(page, mockRequest, baseUrl);
+    const popups: Page[] = [];
+    page.context().on("page", (popup) => popups.push(popup));
+
+    await newDocument(page);
+
+    // The passphrase is asked in this page before the name dialog, and no
+    // tab is opened yet.
+    const prompt = unlockPrompt(page);
+    await expect(prompt).toBeVisible({ timeout: 5000 });
+    await expect(nameDialog(page)).toHaveCount(0);
+    expect(popups).toHaveLength(0);
+
+    await prompt
+      .locator('input[name="passphrase"], #passphrase input')
+      .first()
+      .fill(passphrase);
+    await prompt.getByRole("button", { name: "Unlock", exact: true }).click();
+
+    const dialog = nameDialog(page);
+    await expect(dialog).toBeVisible({ timeout: 10000 });
+    expect(popups).toHaveLength(0);
+
+    // Create opens the editor tab within its own click.
+    const popup = page.context().waitForEvent("page", { timeout: 10000 });
+    await dialog.getByRole("button", { name: "Create", exact: true }).click();
+    await popup;
+  });
+
+  test("Unlock declined", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    await openRoomLocked(page, mockRequest, baseUrl);
+    const popups: Page[] = [];
+    page.context().on("page", (popup) => popups.push(popup));
+
+    await newDocument(page);
+    const prompt = unlockPrompt(page);
+    await expect(prompt).toBeVisible({ timeout: 5000 });
+    await prompt.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(prompt).toHaveCount(0);
+    await expect(nameDialog(page)).toHaveCount(0);
+    expect(popups).toHaveLength(0);
+  });
+
+  test("Default name of a new file", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await expect(fileRow(page, "New document")).toBeVisible({
+      timeout: 15000,
+    });
+
+    await newDocument(page);
+
+    // The default name, as for any other file, although the room holds it.
+    const dialog = nameDialog(page);
+    await expect(dialog).toBeVisible({ timeout: 5000 });
+    await expect(dialog.getByRole("searchbox")).toHaveValue("New document");
   });
 });

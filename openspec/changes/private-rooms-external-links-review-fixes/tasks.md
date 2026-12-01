@@ -32,6 +32,7 @@
 ## 7. Key state indicator in a narrow header
 
 - [x] 7.1 Below 700px of header width the indicator shows its padlock only, open while the key is unlocked and closed while it is locked, with the label as its tooltip, and the navigation button truncates instead of pushing the indicator out of the row. Verify: `KeyStateIndicator.test.tsx` cases "Same icon" and "Narrow header" (`cd packages/client && pnpm exec vitest run src/pages/Home/Section/Header`), and the header of a private room at 1100px with the Info panel open on the dev stand.
+- [x] 7.2 In a narrow header the button row keeps its whole content, as on a phone, and the navigation button gives way to a width that leaves room for the rest of the row and a room name. Verify: the E2E cases "Shown whole on a phone" and "Narrow header" of `private-rooms-section.spec.ts` in Docker, and on the dev stand the header of a private room at 1100px with the Info panel open and the Russian label of the share button.
 
 ## 8. Creating a file with a locked key
 

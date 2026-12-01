@@ -282,8 +282,10 @@
     display: none;
   }
 
-  .headerContainer:has(.keyStateIndicator) :global(#control-buttons-container) {
-    min-width: 0;
+  // The button row keeps its whole content; the navigation button gives way
+  // by a width that leaves room for the rest of the row and a room name.
+  .headerContainer:has(.keyStateIndicator) :global(.navigation_button) {
+    max-width: max(50px, calc(100cqw - 320px));
   }
 }
 

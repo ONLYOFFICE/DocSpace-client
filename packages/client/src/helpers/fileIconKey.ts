@@ -35,7 +35,6 @@
 
 export const PDF_FORM_ICON_KEY = "pdfForm";
 
-/** The key a file icon is looked up by: a PDF form has its own icon. */
 export const getFileIconKey = (file: object): string | null => {
   const fileExst =
     "fileExst" in file && typeof file.fileExst === "string"

@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Utwórz z AI",
   "CreateWithAIPrompt": "Chcę utworzyć wtyczkę dla tej przestrzeni roboczej. Zapytaj mnie, co ma robić, a następnie ją zbuduj.",
-  "DeletePlugin": "Usuń wtyczkę",
   "DeletePluginDescription": "Dana wtyczka nie będzie już dostępna dla użytkowników przestrzeni roboczej. Czy na pewno chcesz kontynuować?",
   "DeletePluginTitle": "Usunąć wtyczkę?",
   "ExpandFunctionality": "Rozszerz funkcjonalność za pomocą zestawu SDK do tworzenia wtyczek",
   "GoToRepo": "Przejdź do repozytorium",
-  "Metadata": "Metadane",
   "NeedSettings": "Należy wprowadzić ustawienia",
-  "NoPlugins": "Nie dodano żadnych wtyczek",
   "NotNeedSettings": "Nie trzeba wchodzić w ustawienia",
   "PluginBundleRequestFailed": "Żądanie do {{url}} nie powiodło się, kod HTTP {{status}}",
-  "PluginCacheWarningDescription": "Wtyczki są buforowane na podstawie ich numeru wersji. Aby upewnić się, że Twoje zmiany zostaną zastosowane, zwiększ numer wersji w pliku <1>package.json</1> przed przesłaniem. System nie zaktualizuje wtyczki, jeśli numer wersji pozostanie taki sam.",
   "PluginDeletedSuccessfully": "Wtyczka została pomyślnie usunięta",
   "PluginInitFailed": "Nie udało się zainicjować",
   "PluginIsNotCompatible": "Wersja SDK wtyczki nie pasuje do wersji {{organizationName}} {{productName}}. Proszę zaktualizować do kompatybilnej wersji.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Nie udało się załadować skryptu {{url}}",
   "PluginSDK": "Zestaw SDK do tworzenia wtyczek",
   "PluginSDKDescription": "Użyj zestawu SDK do tworzenia wtyczek, aby dodać nowe funkcje, połączyć usługi zewnętrzne lub ulepszyć istniejące działanie. Przejrzyj przykładowe wtyczki poniżej, ich kod źródłowy jest dostępny na GitHubie. Przejdź na stronę <1>Wtyczki</1>, aby włączyć je w swoim obszarze roboczym.",
-  "PluginSDKInstruction": "<1>Przeczytaj instrukcje</1>, aby tworzyć własne wtyczki.",
-  "UploadDescription": "Dodawaj wtyczki, aby rozszerzyć swoją przestrzeń roboczą o dodatkowe funkcje. Włącz jedną z listy poniżej lub kliknij „Prześlij wtyczkę” (albo upuść plik ZIP), aby dodać własną."
+  "PluginSDKInstruction": "<1>Przeczytaj instrukcje</1>, aby tworzyć własne wtyczki."
 }

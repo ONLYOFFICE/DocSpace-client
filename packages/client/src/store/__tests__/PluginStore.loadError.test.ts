@@ -604,7 +604,6 @@ describe("PluginStore legacy plugin load failure", () => {
 
     expect(result).toMatchObject({
       isPluginCompatible: false,
-      isPluginInCache: false,
       loadError: undefined,
       initError: thrown("locale bundle missing"),
     });

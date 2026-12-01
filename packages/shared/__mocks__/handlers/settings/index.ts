@@ -84,7 +84,6 @@ export {
   membersPluginsHandler,
   memberPluginUpdateHandler,
   memberPluginDeleteHandler,
-  personalPluginsSwitchHandler,
 } from "./personalWebPlugins";
 import { activeConnectionsHandler } from "./activeconnections";
 import { backupStorageHandler } from "./backupStorage";

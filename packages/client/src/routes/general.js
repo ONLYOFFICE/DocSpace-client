@@ -114,16 +114,6 @@ export const profileClientRoutes = [
     ),
   },
   {
-    path: "profile/plugins",
-    element: (
-      <PrivateRouteWrapper>
-        <KeysManagementRoute guarded={false}>
-          <ViewComponent />
-        </KeysManagementRoute>
-      </PrivateRouteWrapper>
-    ),
-  },
-  {
     path: "profile/p/:key",
     element: (
       <PrivateRouteWrapper>
@@ -521,10 +511,6 @@ const generalRoutes = [
       },
       {
         path: "authorized-apps",
-        lazy: loadProfileTab,
-      },
-      {
-        path: "plugins",
         lazy: loadProfileTab,
       },
       {

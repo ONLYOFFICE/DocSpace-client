@@ -115,7 +115,6 @@ vi.mock("../sub-components/file-management", () => ({ default: () => null }));
 vi.mock("../sub-components/interface-theme", () => ({ default: () => null }));
 vi.mock("../sub-components/authorized-apps", () => ({ default: () => null }));
 vi.mock("../sub-components/keys-management", () => ({ default: () => null }));
-vi.mock("../sub-components/plugins", () => ({ default: () => null }));
 
 // Every prop comes from the stores of the Provider below.
 const SectionBodyContent = (await import("../index"))
@@ -125,12 +124,6 @@ type TKeysState = {
   isSectionAvailable?: boolean;
   encryptionKeys?: { id: string }[] | null;
   isGuest?: boolean;
-  arePersonalPluginsAllowed?: boolean;
-  isUploadAllowed?: boolean;
-  hasPersonalPlugin?: boolean;
-  ownPlugins?: { name: string }[];
-  fetchPersonalPlugins?: () => Promise<void>;
-  isPersonalLoaded?: boolean;
   pluginTabKeys?: string[];
   arePluginsLoaded?: boolean;
 };
@@ -139,35 +132,18 @@ const renderProfileTabs = ({
   isSectionAvailable = true,
   encryptionKeys = [],
   isGuest = false,
-  arePersonalPluginsAllowed = false,
-  isUploadAllowed = true,
-  hasPersonalPlugin = false,
-  ownPlugins = [],
-  fetchPersonalPlugins = vi.fn(async () => {}),
-  isPersonalLoaded = true,
   pluginTabKeys = [],
   arePluginsLoaded = true,
 }: TKeysState = {}) =>
   render(
     <Provider
-      settingsStore={{
-        currentDeviceType: "desktop",
-        enablePlugins: true,
-        pluginOptions: {
-          personal: arePersonalPluginsAllowed,
-          upload: isUploadAllowed,
-        },
-      }}
+      settingsStore={{ currentDeviceType: "desktop", enablePlugins: true }}
       pluginStore={{
         isLoaded: arePluginsLoaded,
         profileTabItemsList: pluginTabKeys.map((key) => ({
           key,
           value: { key, label: key, component: () => null, pluginName: "p" },
         })),
-        pluginList: hasPersonalPlugin ? [{ name: "own", personal: true }] : [],
-        personalPlugins: ownPlugins,
-        fetchPersonalPlugins,
-        isPersonalLoaded,
       }}
       peopleStore={{
         targetUserStore: {
@@ -275,78 +251,6 @@ describe("Keys management tab follows the Private section", () => {
   });
 });
 
-describe("Personal plugins tab", () => {
-  it("is offered when personal plugins are allowed", () => {
-    renderProfileTabs({ arePersonalPluginsAllowed: true });
-
-    expect(screen.getByTestId("tab-plugins")).toHaveTextContent(
-      "Common:Plugins",
-    );
-  });
-
-  it("is not offered to a guest", () => {
-    renderProfileTabs({ arePersonalPluginsAllowed: true, isGuest: true });
-
-    expect(screen.queryByTestId("tab-plugins")).not.toBeInTheDocument();
-  });
-
-  it("is not offered while uploads are off and the member has no personal plugin", () => {
-    renderProfileTabs({
-      arePersonalPluginsAllowed: true,
-      isUploadAllowed: false,
-    });
-
-    expect(screen.queryByTestId("tab-plugins")).not.toBeInTheDocument();
-  });
-
-  it("is offered while uploads are off when the member has a personal plugin", () => {
-    renderProfileTabs({
-      arePersonalPluginsAllowed: true,
-      isUploadAllowed: false,
-      hasPersonalPlugin: true,
-    });
-
-    expect(screen.getByTestId("tab-plugins")).toBeInTheDocument();
-  });
-
-  it("is offered while uploads are off when the member's own plugin is shadowed and not loaded", () => {
-    renderProfileTabs({
-      arePersonalPluginsAllowed: true,
-      isUploadAllowed: false,
-      ownPlugins: [{ name: "own" }],
-    });
-
-    expect(screen.getByTestId("tab-plugins")).toBeInTheDocument();
-  });
-
-  it("reads the member's own plugins while uploads are off", () => {
-    const fetchPersonalPlugins = vi.fn(async () => {});
-
-    renderProfileTabs({
-      arePersonalPluginsAllowed: true,
-      isUploadAllowed: false,
-      fetchPersonalPlugins,
-    });
-
-    expect(fetchPersonalPlugins).toHaveBeenCalledTimes(1);
-    expect(fetchPersonalPlugins).toHaveBeenCalledWith(false);
-  });
-
-  it("does not read the member's own plugins while uploads are on", () => {
-    const fetchPersonalPlugins = vi.fn(async () => {});
-
-    renderProfileTabs({ arePersonalPluginsAllowed: true, fetchPersonalPlugins });
-
-    expect(fetchPersonalPlugins).not.toHaveBeenCalled();
-  });
-
-  it("is not offered while personal plugins are not allowed", () => {
-    renderProfileTabs();
-
-    expect(screen.queryByTestId("tab-plugins")).not.toBeInTheDocument();
-  });
-});
-
 describe("Plugin tabs", () => {
   afterEach(() => {
     router.pathname = "/profile/keys-management";
@@ -393,18 +297,6 @@ describe("Plugin tabs", () => {
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  it("waits for the member's own plugins on the Plugins tab address while uploads are off", () => {
-    router.pathname = "/profile/plugins";
-    renderProfileTabs({
-      arePersonalPluginsAllowed: true,
-      isUploadAllowed: false,
-      isPersonalLoaded: false,
-    });
-
-    expect(screen.getByTestId("profile-loader")).toBeInTheDocument();
-    expect(screen.queryByTestId("tab-login")).not.toBeInTheDocument();
   });
 
   it("sends a plugin tab address no plugin owns to the login tab once the plugins are loaded", () => {

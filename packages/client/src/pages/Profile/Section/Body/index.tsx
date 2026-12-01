@@ -69,7 +69,6 @@ import FileManagement from "./sub-components/file-management";
 import InterfaceTheme from "./sub-components/interface-theme";
 import AuthorizedApps from "./sub-components/authorized-apps";
 import KeysManagement from "./sub-components/keys-management";
-import PersonalPlugins from "./sub-components/plugins";
 import useProfileBody from "./useProfileBody";
 import {
   PLUGIN_TAB_WAIT_MS,
@@ -106,11 +105,8 @@ type SectionBodyContentProps = {
   checkTg?: TelegramStore["checkTg"];
   getEncryptionKeys?: UserStore["getEncryptionKeys"];
   showKeysManagement?: boolean;
-  showPersonalPlugins?: boolean;
-  fetchPersonalPlugins?: PluginStore["fetchPersonalPlugins"];
   pluginTabs?: PluginStore["profileTabItemsList"];
   arePluginsPending?: boolean;
-  isPersonalPluginsPending?: boolean;
 };
 
 const SectionBodyContent = (props: SectionBodyContentProps) => {
@@ -139,11 +135,8 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     checkTg,
     getEncryptionKeys,
     showKeysManagement,
-    showPersonalPlugins,
-    fetchPersonalPlugins,
     pluginTabs = [],
     arePluginsPending = false,
-    isPersonalPluginsPending = false,
   } = props;
   const navigate = useNavigate();
   const location = useLocation();
@@ -180,10 +173,6 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     checkEmailChangeParam();
     resetSelections?.();
   }, []);
-
-  useEffect(() => {
-    fetchPersonalPlugins?.(false);
-  }, [fetchPersonalPlugins]);
 
   const {
     tfaOn,
@@ -278,15 +267,6 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     });
   }
 
-  if (showPersonalPlugins) {
-    data.push({
-      id: "plugins",
-      name: t?.("Common:Plugins"),
-      content: <PersonalPlugins />,
-      onClick: () => {},
-    });
-  }
-
   pluginTabs.forEach(({ key, value }) => {
     data.push({
       id: getPluginTabId(key),
@@ -308,7 +288,6 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     getProfileTabId(location.pathname),
     data.map((item) => item.id),
     arePluginsPending && !isPluginWaitOver,
-    isPersonalPluginsPending ? ["plugins"] : [],
   );
 
   const onSelect = (e: TTabItem) => {
@@ -401,11 +380,6 @@ export default inject(
 
     const { getEncryptionKeys } = userStore;
 
-    const canHavePersonalPlugins =
-      settingsStore.enablePlugins &&
-      settingsStore.pluginOptions.personal &&
-      !userStore.user?.isVisitor;
-
     return {
       currentDeviceType: settingsStore.currentDeviceType,
       showProfileLoader,
@@ -435,21 +409,8 @@ export default inject(
         userStore.encryptionKeys,
         userStore.user?.isVisitor,
       ),
-      showPersonalPlugins:
-        canHavePersonalPlugins &&
-        (settingsStore.pluginOptions.upload ||
-          !!pluginStore?.personalPlugins?.length ||
-          !!pluginStore?.pluginList?.some((plugin) => plugin.personal)),
-      fetchPersonalPlugins:
-        canHavePersonalPlugins && !settingsStore.pluginOptions.upload
-          ? pluginStore?.fetchPersonalPlugins
-          : undefined,
       pluginTabs: pluginStore?.profileTabItemsList,
       arePluginsPending: settingsStore.enablePlugins && !pluginStore?.isLoaded,
-      isPersonalPluginsPending:
-        canHavePersonalPlugins &&
-        !settingsStore.pluginOptions.upload &&
-        !pluginStore?.isPersonalLoaded,
     };
   },
 )(

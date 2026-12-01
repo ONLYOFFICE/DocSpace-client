@@ -37,7 +37,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
-import { messageActions, settleWithin } from "SRC_DIR/helpers/plugins/utils";
+import {
+  getPluginHash,
+  messageActions,
+  settleWithin,
+} from "SRC_DIR/helpers/plugins/utils";
 import { PluginActions, PluginToastType } from "SRC_DIR/helpers/plugins/enums";
 import type { TMessageActionsParams } from "SRC_DIR/helpers/plugins/types";
 
@@ -310,5 +314,22 @@ describe("settleWithin", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("getPluginHash", () => {
+  it("takes the hash the portal put into the script address", () => {
+    expect(
+      getPluginHash({
+        url: "https://portal.test/storage/webplugins/root/p/plugin.js?hash=639000000000000000",
+        version: "1.0.0",
+      }),
+    ).toBe("639000000000000000");
+  });
+
+  it("falls back to the version for an address without a hash", () => {
+    expect(
+      getPluginHash({ url: "/plugins/p/plugin.js", version: "1.0.0" }),
+    ).toBe("1.0.0");
   });
 });

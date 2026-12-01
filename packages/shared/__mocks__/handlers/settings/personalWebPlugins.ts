@@ -125,7 +125,6 @@ export const personalPluginsSettings = (personal: boolean) => ({
     upload: true,
     delete: true,
     personal,
-    personalAvailable: true,
   },
 });
 
@@ -244,16 +243,3 @@ export const ownPersonalPluginsHandlers = (
     ),
   ];
 };
-
-export const personalPluginsSwitchHandler = (port: string) =>
-  http.post(
-    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PERSONAL_WEB_PLUGINS}`,
-    async ({ request }) => {
-      const { enabled } = (await request.json()) as { enabled: boolean };
-
-      return Response.json({
-        response: personalPluginsSettings(enabled).plugins,
-        status: 0,
-      });
-    },
-  );

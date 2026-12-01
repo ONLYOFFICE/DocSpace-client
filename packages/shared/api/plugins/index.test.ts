@@ -16,7 +16,6 @@ import {
   getMembersPlugins,
   getPersonalPlugins,
   getPlugins,
-  setPersonalPluginsEnabled,
   updateMemberPlugin,
   updatePlugin,
 } from ".";
@@ -59,16 +58,6 @@ describe("plugins API", () => {
 
     await deletePlugin("hello", true);
     expect(urlOf()).toBe("/settings/webplugins/hello?personal=true");
-  });
-
-  it("switches personal plugins for the workspace", async () => {
-    await setPersonalPluginsEnabled(false);
-
-    expect(request).toHaveBeenLastCalledWith({
-      method: "POST",
-      url: "/settings/personalwebplugins",
-      data: { enabled: false },
-    });
   });
 
   it("reads, switches and deletes the plugins of members", async () => {

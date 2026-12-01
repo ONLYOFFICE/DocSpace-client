@@ -33,221 +33,155 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useState } from "react";
-import { inject, observer } from "mobx-react";
-import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { useEffect } from "react";
+import { observer } from "mobx-react";
+import { Trans, useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
-import { Tabs } from "@onlyoffice/apps-ui-kit/components/tabs";
-import { SettingsStore } from "@docspace/shared/store/SettingsStore";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
+import { RectangleSkeleton } from "@docspace/shared/skeletons";
 
+import GithubLight from "PUBLIC_DIR/images/thirdparties/github.light.react.svg";
+import GithubDark from "PUBLIC_DIR/images/thirdparties/github.dark.react.svg";
+
+import {
+  getPluginHash,
+  getPluginUrl,
+  PLUGIN_SDK_PATH,
+} from "SRC_DIR/helpers/plugins/utils";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
-import PluginStore from "SRC_DIR/store/PluginStore";
-import ClientLoadingStore from "SRC_DIR/store/ClientLoadingStore";
-
-import Dropzone from "./sub-components/Dropzone";
-import PluginItem from "./sub-components/PluginItem";
-import EmptyScreen from "./sub-components/EmptyScreen";
-import ListLoader from "./sub-components/ListLoader";
-import UploadDescription from "./sub-components/UploadDescription";
-import PluginCacheWarningDialog from "./sub-components/PluginCacheWarningDialog";
-import UsersPlugins from "./sub-components/UsersPlugins";
-import usePluginUpload from "./hooks/usePluginUpload";
+import { useStore } from "SRC_DIR/store/useStore";
 
 import styles from "./Plugins.module.scss";
-import { PluginsProps } from "./Plugins.types";
 
-const PluginPage = ({
-  withUpload,
+const SKELETONS = ["plugin-1", "plugin-2", "plugin-3"];
 
-  pluginList,
-
-  openSettingsDialog,
-  updatePlugin,
-  addPlugin,
-
-  theme,
-  isEmptyList,
-  isLoaded,
-  currentColorScheme,
-  pluginsSdkUrl,
-
-  showPortalSettingsLoader,
-  withUsersPlugins,
-  fetchUsersPlugins,
-}: PluginsProps) => {
+const PluginSamples = () => {
   const { t, ready } = useTranslation(["WebPlugins", "Common"]);
+  const navigate = useNavigate();
+  const { isBase } = useTheme();
 
-  const [searchParams] = useSearchParams();
-  const [selectedTab, setSelectedTab] = useState(() =>
-    searchParams.get("tab") === "users" ? "users" : "portal",
-  );
-
-  const onSelectTab = (id: string) => {
-    setSelectedTab(id);
-
-    const url = new URL(window.location.href);
-
-    if (id === "users") url.searchParams.set("tab", id);
-    else url.searchParams.delete("tab");
-
-    window.history.replaceState(window.history.state, "", url);
-  };
-
-  const { onDrop, showCacheWarning, handleCloseCacheWarning } = usePluginUpload(
-    { addPlugin },
-  );
+  const { apiPluginSDKLink } = useStore("settingsStore");
+  const { systemPluginList, isLoaded } = useStore("pluginStore");
 
   useEffect(() => {
-    setDocumentTitle(t("Common:Plugins"));
-  }, [t]);
+    if (ready) setDocumentTitle(t("Common:Plugins"));
+  }, [ready, t]);
 
-  const portalPlugins = (
-    <>
-      {showPortalSettingsLoader || !isLoaded || !ready ? (
-        <div className={styles.container}>
-          <ListLoader withUpload={withUpload} />
-        </div>
-      ) : isEmptyList ? (
-        <div className={styles.emptyContainer}>
-          <EmptyScreen
-            t={t}
-            theme={theme}
-            onDrop={onDrop}
-            withUpload={withUpload}
-            pluginsSdkUrl={pluginsSdkUrl}
-            currentColorScheme={currentColorScheme}
+  const renderSamples = () => {
+    if (!isLoaded)
+      return SKELETONS.map((key) => (
+        <RectangleSkeleton
+          key={key}
+          width="100%"
+          height="164px"
+          borderRadius="6px"
+        />
+      ));
+
+    return systemPluginList.map((plugin) => (
+      <div
+        key={plugin.name}
+        className={styles.pluginListItem}
+        data-testid={`plugin_sample_${plugin.name}`}
+      >
+        <div className={styles.pluginListItemInfo}>
+          <img
+            className={styles.pluginLogo}
+            src={getPluginUrl(
+              plugin.url,
+              `/assets/${plugin.image}?hash=${getPluginHash(plugin)}`,
+            )}
+            alt=""
           />
-        </div>
-      ) : (
-        <div className={styles.container}>
-          {/* <Header
-            t={t}
-            currentColorScheme={currentColorScheme}
-           
-            withUpload={withUpload}
-          /> */}
-          {withUpload ? (
-            <>
-              <UploadDescription
-                t={t}
-                pluginsSdkUrl={pluginsSdkUrl}
-                currentColorScheme={currentColorScheme}
-              />
-              <Dropzone
-                onDrop={onDrop}
-                isDisabled={!withUpload}
-                isLoading={false}
-                dataTestId="upload_plugin_dropzone"
-              />
-              <PluginCacheWarningDialog
-                visible={showCacheWarning}
-                onClose={handleCloseCacheWarning}
-              />
-            </>
-          ) : null}
-          <div className={styles.pluginListContainer}>
-            {pluginList.map((plugin) => (
-              <PluginItem
-                key={`plugin-${plugin.name}-${plugin.version}`}
-                openSettingsDialog={openSettingsDialog}
-                updatePlugin={updatePlugin}
-                theme={theme}
-                dataTestId={`plugin_${plugin.name}`}
-                {...plugin}
-              />
-            ))}
+          <div className={styles.pluginInfoContainer}>
+            <Text>{plugin.nameLocale}</Text>
+            <Text className={styles.description}>
+              {t("Common:VersionShort")} {plugin.version}
+            </Text>
           </div>
         </div>
-      )}
-    </>
-  );
-
-  if (!withUsersPlugins) return portalPlugins;
+        <Text className={styles.descriptionText} title={plugin.descriptionLocale}>
+          {plugin.descriptionLocale}
+        </Text>
+        <Button
+          icon={isBase ? <GithubLight /> : <GithubDark />}
+          onClick={() => window.open(plugin.homePage, "_blank", "noopener")}
+          scale
+          label={t("GoToRepo")}
+          size={ButtonSize.small}
+          testId={`${plugin.name}_go_to_repo_button`}
+        />
+      </div>
+    ));
+  };
 
   return (
-    <Tabs
-      selectedItemId={selectedTab}
-      onSelect={(item) => onSelectTab(`${item.id}`)}
-      className={styles.pluginsTabs}
-      withAnimation
-      items={[
-        {
-          id: "portal",
-          name: t("PortalPlugins"),
-          content: portalPlugins,
-          onClick: () => {},
-        },
-        {
-          id: "users",
-          name: t("UsersPlugins"),
-          content: <UsersPlugins />,
-          onClick: fetchUsersPlugins,
-        },
-      ]}
-    />
+    <div className={styles.container}>
+      <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+        {t("ExpandFunctionality")}
+      </Text>
+      <Text
+        className={styles.description}
+        fontSize="13px"
+        fontWeight={400}
+        lineHeight="20px"
+      >
+        <Trans
+          ns="WebPlugins"
+          t={t}
+          i18nKey="PluginSDKDescription"
+          components={{
+            1: (
+              <Link
+                type={LinkType.page}
+                color="accent"
+                isHovered
+                onClick={() => navigate(PLUGIN_SDK_PATH)}
+                dataTestId="plugin_sdk_page_link"
+              />
+            ),
+          }}
+        />
+      </Text>
+      <Text
+        className={styles.description}
+        fontSize="13px"
+        fontWeight={400}
+        lineHeight="20px"
+      >
+        <Trans
+          ns="WebPlugins"
+          t={t}
+          i18nKey="PluginSDKInstruction"
+          components={{
+            1: (
+              <Link
+                type={LinkType.page}
+                target={LinkTarget.blank}
+                href={apiPluginSDKLink}
+                tag="a"
+                color="accent"
+                isHovered
+                dataTestId="read_instructions_link"
+              />
+            ),
+          }}
+        />
+      </Text>
+      {!isLoaded || systemPluginList.length ? (
+        <>
+          <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+            {t("PluginSamples")}
+          </Text>
+          <div className={styles.pluginList}>{renderSamples()}</div>
+        </>
+      ) : null}
+    </div>
   );
 };
 
-export default inject(
-  ({
-    settingsStore,
-    pluginStore,
-    clientLoadingStore,
-  }: {
-    settingsStore: SettingsStore;
-    pluginStore: PluginStore;
-    clientLoadingStore: ClientLoadingStore;
-  }) => {
-    const { pluginOptions, currentColorScheme, theme, pluginsSdkUrl } =
-      settingsStore;
-
-    const { showPortalSettingsLoader } = clientLoadingStore;
-
-    const withUpload = pluginOptions.upload;
-
-    const {
-      portalPluginList: pluginList,
-      updatePlugin,
-      updatePlugins,
-      setCurrentSettingsDialogPlugin,
-      setSettingsPluginDialogVisible,
-
-      addPlugin,
-
-      isEmptyList,
-      isLoaded,
-
-      fetchUsersPlugins,
-    } = pluginStore;
-
-    const openSettingsDialog = (pluginName: string) => {
-      setSettingsPluginDialogVisible(true);
-      setCurrentSettingsDialogPlugin({ pluginName });
-    };
-
-    return {
-      withUpload,
-
-      pluginList,
-
-      updatePlugin,
-      updatePlugins,
-
-      openSettingsDialog,
-
-      addPlugin,
-
-      currentColorScheme,
-      theme,
-      isEmptyList,
-      isLoaded,
-      pluginsSdkUrl,
-
-      showPortalSettingsLoader,
-
-      withUsersPlugins: pluginOptions.personalAvailable,
-      fetchUsersPlugins: () => fetchUsersPlugins(),
-    };
-  },
-)(observer(PluginPage));
+export default observer(PluginSamples);

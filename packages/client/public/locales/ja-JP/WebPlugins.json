@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "AIで作成",
   "CreateWithAIPrompt": "このワークスペース用のプラグインを作成したいです。何をするプラグインなのかを私に尋ねてから、ビルドしてください。",
-  "DeletePlugin": "プラグインの削除",
   "DeletePluginDescription": "このプラグインはワークスペースのユーザーには提供されなくなります。このまま続けますか？",
   "DeletePluginTitle": "プラグインを削除しますか？",
   "ExpandFunctionality": "プラグインSDKを使用した機能拡張",
   "GoToRepo": "リポジトリへ",
-  "Metadata": "メタデータ",
   "NeedSettings": "設定が必要です",
-  "NoPlugins": "プラグインの追加なし",
   "NotNeedSettings": "設定入力が不要",
   "PluginBundleRequestFailed": "{{url}} へのリクエストが HTTP {{status}} で失敗しました",
-  "PluginCacheWarningDescription": "プラグインはバージョン番号に基づいてキャッシュされます。変更を適用するには、アップロードする前に<1>package.json</1>ファイルのバージョン番号をインクリメントしてください。バージョン番号が同じままである場合、システムはプラグインを更新しません。",
   "PluginDeletedSuccessfully": "プラグインを正常に削除しました。",
   "PluginInitFailed": "初期化に失敗しました",
   "PluginIsNotCompatible": "プラグインSDKのバージョンが{{organizationName}} {{productName}}のバージョンと一致しません。互換性のあるバージョンに更新してください。",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "スクリプト {{url}} の読み込みに失敗しました",
   "PluginSDK": "プラグインSDK",
   "PluginSDKDescription": "プラグインSDKを使用して、新しい機能を追加したり、サードパーティのサービスを連携したり、既存の操作性を向上させることができます。以下のサンプルプラグインをご覧ください。ソースコードはGitHubで公開されています。ワークスペースで有効にするには、<1>プラグイン</1>ページに移動してください。",
-  "PluginSDKInstruction": "独自のプラグインを作成するには、<1>手順をお読みください</1>。",
-  "UploadDescription": "プラグインを追加して、ワークスペースの機能を拡張できます。以下のリストからプラグインを有効にするか、「プラグインをアップロード」をクリックする（またはZIPファイルをドロップする）ことで、独自のプラグインを追加できます。"
+  "PluginSDKInstruction": "独自のプラグインを作成するには、<1>手順をお読みください</1>。"
 }

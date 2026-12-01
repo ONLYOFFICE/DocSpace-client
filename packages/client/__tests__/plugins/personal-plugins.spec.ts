@@ -34,12 +34,12 @@
  */
 
 import type { Page } from "@playwright/test";
+import { strToU8, zipSync } from "fflate";
 
 import {
   capabilitiesHandler,
   filesSettingsHandler,
   MEMBER_PLUGIN_ADMIN_ID,
-  MEMBER_PLUGIN_OWNER_ID,
   MEMBER_PLUGIN_USER_ID,
   memberPluginDeleteHandler,
   memberPluginUpdateHandler,
@@ -47,164 +47,175 @@ import {
   mockOwnPersonalPlugin,
   ownPersonalPluginsHandlers,
   personalPluginsSettings,
-  personalPluginsSwitchHandler,
   selfActivationStatusHandler,
   settingsHandler,
   TypeSettings,
-  webPluginsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import { expect, test, TEST_PORT } from "../fixtures/base";
 
-const ROWS =
-  '[data-testid^="user_plugin_"]:not([data-testid$="_toggle_button"])';
+const PLUGIN_SDK_URL = "/developer-tools/plugin-sdk";
+
+const MEMBER_ROWS = '[data-testid^="user_plugin_"]';
 
 const rowId = (userId: string, name: string) =>
   `user_plugin_${userId}_${name}`;
 
+const ownRowId = (name: string) => `personal_plugin_${name}`;
+
 const rowOrder = (page: Page) =>
   page
-    .locator(ROWS)
+    .locator(MEMBER_ROWS)
     .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")));
 
-const openUsersPlugins = async (page: Page, baseUrl: string) => {
-  await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
-  await page.getByTestId("users_tab").click();
+const openPluginSdk = async (page: Page, baseUrl: string) => {
+  await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
+  await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
 };
 
-test.describe("Users' plugins", () => {
+const pluginArchive = (name: string, version: string) => ({
+  name: `${name}.zip`,
+  mimeType: "application/zip",
+  buffer: Buffer.from(
+    zipSync({ "config.json": strToU8(JSON.stringify({ name, version })) }),
+  ),
+});
+
+test.describe("Plugin SDK with personal plugins, as an administrator", () => {
   test.beforeEach(async ({ mockRequest }) => {
     mockRequest.use(
       settingsHandler(
         TEST_PORT,
         TypeSettings.AuthenticatedWithPlugins,
-        personalPluginsSettings(false),
+        personalPluginsSettings(true),
       ),
-      filesSettingsHandler(TEST_PORT),
       selfActivationStatusHandler(TEST_PORT, null, false, true),
-      webPluginsHandler(TEST_PORT),
+      capabilitiesHandler(TEST_PORT, true),
+      filesSettingsHandler(TEST_PORT),
       membersPluginsHandler(TEST_PORT),
     );
   });
 
-  test("lists the plugins by user, marks the administrator's own and badges the admins", async ({
+  test("lists one's own plugins and the members' ones with their authors in one table", async ({
     page,
+    mockRequest,
     baseUrl,
   }) => {
-    await openUsersPlugins(page, baseUrl);
+    mockRequest.use(
+      ...ownPersonalPluginsHandlers(TEST_PORT, [mockOwnPersonalPlugin]),
+    );
 
-    await expect(page.locator(ROWS)).toHaveCount(4);
+    await openPluginSdk(page, baseUrl);
+
+    const own = page.getByTestId(ownRowId(mockOwnPersonalPlugin.name));
+    await expect(own).toBeVisible();
+    await expect(own.getByText("(Me)")).toBeVisible();
+    await expect(own.getByText("Personal", { exact: true })).toBeVisible();
+
+    await expect(page.locator(MEMBER_ROWS)).toHaveCount(3);
     expect(await rowOrder(page)).toEqual([
       rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"),
-      rowId(MEMBER_PLUGIN_OWNER_ID, "copy-item-id"),
       rowId(MEMBER_PLUGIN_USER_ID, "task-tracker-links"),
       rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
     ]);
 
-    const own = page.getByTestId(rowId(MEMBER_PLUGIN_OWNER_ID, "copy-item-id"));
-    const admins = page.getByTestId(rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"));
+    const admins = page.getByTestId(
+      rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"),
+    );
     const user = page.getByTestId(rowId(MEMBER_PLUGIN_USER_ID, "weather-now"));
 
-    await expect(own.getByText("(Me)")).toBeVisible();
     await expect(admins.getByText("(Me)")).toHaveCount(0);
-
-    await expect(own.getByTestId("member_avatar_owner")).toBeVisible();
     await expect(admins.getByTestId("member_avatar_admin")).toBeVisible();
     await expect(user.getByTestId("member_avatar_user")).toBeVisible();
+    await expect(
+      user.getByText("Smirnova Anna", { exact: true }),
+    ).toBeVisible();
 
     await expectScreenshot(page, [
       "desktop",
       "plugins",
-      "personal-plugins-users.png",
+      "plugin-sdk-personal.png",
     ]);
   });
 
   test("sorts by the plugin name, and back on a second click", async ({
     page,
+    mockRequest,
     baseUrl,
   }) => {
-    await openUsersPlugins(page, baseUrl);
-    await expect(page.locator(ROWS)).toHaveCount(4);
+    mockRequest.use(...ownPersonalPluginsHandlers(TEST_PORT));
 
-    const pluginHeader = page
+    await openPluginSdk(page, baseUrl);
+    await expect(page.locator(MEMBER_ROWS)).toHaveCount(3);
+
+    const nameHeader = page
       .getByTestId("table-header")
-      .getByText("Plugin", { exact: true });
+      .getByText("Name", { exact: true });
 
-    await pluginHeader.click();
+    await nameHeader.click();
 
     await expect
       .poll(() => rowOrder(page))
       .toEqual([
-        rowId(MEMBER_PLUGIN_OWNER_ID, "copy-item-id"),
-        rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"),
-        rowId(MEMBER_PLUGIN_USER_ID, "task-tracker-links"),
         rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
+        rowId(MEMBER_PLUGIN_USER_ID, "task-tracker-links"),
+        rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"),
       ]);
 
-    await pluginHeader.click();
+    await nameHeader.click();
 
     await expect
       .poll(() => rowOrder(page))
       .toEqual([
-        rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
-        rowId(MEMBER_PLUGIN_USER_ID, "task-tracker-links"),
         rowId(MEMBER_PLUGIN_ADMIN_ID, "editor-link"),
-        rowId(MEMBER_PLUGIN_OWNER_ID, "copy-item-id"),
+        rowId(MEMBER_PLUGIN_USER_ID, "task-tracker-links"),
+        rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
       ]);
   });
 
-  test("hides a column from the table settings and keeps it hidden after a reload", async ({
+  test("shows the description column from the table settings and keeps the choice after a reload", async ({
     page,
+    mockRequest,
     baseUrl,
   }) => {
-    await openUsersPlugins(page, baseUrl);
+    mockRequest.use(...ownPersonalPluginsHandlers(TEST_PORT));
+
+    await openPluginSdk(page, baseUrl);
 
     const weather = page.getByTestId(
       rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
     );
-    await expect(weather.getByText("2.1.0")).toBeVisible();
-
-    await page.getByTestId("table-settings-button").click();
-    await page.getByTestId("table_settings_Version").click();
-
-    await expect(weather.getByText("2.1.0")).toHaveCount(0);
-    await expect(weather.getByText("https://api.open-meteo.com")).toBeVisible();
-
-    await page.reload();
-
-    await expect(weather.getByText("https://api.open-meteo.com")).toBeVisible();
-    await expect(weather.getByText("2.1.0")).toHaveCount(0);
-  });
-
-  test("shows the description of a plugin when its name is hovered", async ({
-    page,
-    baseUrl,
-  }) => {
-    await openUsersPlugins(page, baseUrl);
-
-    const title = page
-      .getByTestId(rowId(MEMBER_PLUGIN_USER_ID, "weather-now"))
-      .getByText("Weather now", { exact: true });
-    const description = page.getByText(
+    const description = weather.getByText(
       "Shows the current weather in Riga from the profile menu.",
     );
 
-    await expect(title).toBeVisible();
+    await expect(weather.getByText("2.1.0")).toBeVisible();
     await expect(description).toHaveCount(0);
 
-    await title.hover();
+    await page.getByTestId("table-settings-button").click();
+    await page.getByTestId("table_settings_Description").click();
+    await page.getByTestId("table_settings_Version").click();
 
     await expect(description).toBeVisible();
+    await expect(weather.getByText("2.1.0")).toHaveCount(0);
+
+    await page.reload();
+
+    await expect(description).toBeVisible();
+    await expect(weather.getByText("2.1.0")).toHaveCount(0);
   });
 
   test("shows the description of a plugin when its name gets keyboard focus", async ({
     page,
+    mockRequest,
     baseUrl,
   }) => {
-    await openUsersPlugins(page, baseUrl);
+    mockRequest.use(...ownPersonalPluginsHandlers(TEST_PORT));
+
+    await openPluginSdk(page, baseUrl);
 
     const title = page.getByTestId(
-      `plugin_title_${MEMBER_PLUGIN_USER_ID}_weather-now`,
+      `title_${rowId(MEMBER_PLUGIN_USER_ID, "weather-now")}`,
     );
     const description = page.getByText(
       "Shows the current weather in Riga from the profile menu.",
@@ -225,15 +236,16 @@ test.describe("Users' plugins", () => {
     mockRequest,
     baseUrl,
   }) => {
-    mockRequest.use(memberPluginUpdateHandler(TEST_PORT));
+    mockRequest.use(
+      ...ownPersonalPluginsHandlers(TEST_PORT),
+      memberPluginUpdateHandler(TEST_PORT),
+    );
 
-    await openUsersPlugins(page, baseUrl);
+    await openPluginSdk(page, baseUrl);
 
     const toggle = page
       .getByTestId(rowId(MEMBER_PLUGIN_USER_ID, "weather-now"))
-      .getByTestId(
-        `${rowId(MEMBER_PLUGIN_USER_ID, "weather-now")}_toggle_button`,
-      );
+      .getByTestId("enable_plugin_toggle_button");
     const input = toggle.getByTestId("toggle-button-input");
     await expect(input).toBeChecked();
 
@@ -252,18 +264,25 @@ test.describe("Users' plugins", () => {
     await expect(input).not.toBeChecked();
   });
 
-  test("deletes a member's plugin after a confirmation that names the plugin and the member", async ({
+  test("offers no settings for a member's plugin and deletes it after a confirmation that names the plugin and the member", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
-    mockRequest.use(memberPluginDeleteHandler(TEST_PORT));
+    mockRequest.use(
+      ...ownPersonalPluginsHandlers(TEST_PORT),
+      memberPluginDeleteHandler(TEST_PORT),
+    );
 
-    await openUsersPlugins(page, baseUrl);
+    await openPluginSdk(page, baseUrl);
 
     const row = page.getByTestId(rowId(MEMBER_PLUGIN_USER_ID, "weather-now"));
-    await row.click({ button: "right" });
-    await page.getByTestId("user-plugin_delete").click();
+    await row.getByTestId("context-menu-button").first().click();
+
+    await expect(page.getByTestId("plugin-info")).toBeVisible();
+    await expect(page.getByTestId("plugin-settings")).toHaveCount(0);
+
+    await page.getByTestId("plugin-delete").click();
 
     await expect(
       page.getByText(
@@ -274,7 +293,7 @@ test.describe("Users' plugins", () => {
     await expectScreenshot(page, [
       "desktop",
       "plugins",
-      "personal-plugins-users-delete-dialog.png",
+      "plugin-sdk-member-delete-dialog.png",
     ]);
 
     const request = page.waitForRequest(
@@ -290,106 +309,39 @@ test.describe("Users' plugins", () => {
     await request;
 
     await expect(row).toHaveCount(0);
-    await expect(page.locator(ROWS)).toHaveCount(3);
+    await expect(page.locator(MEMBER_ROWS)).toHaveCount(2);
     await expect(page.getByText("Plugin deleted successfully")).toBeVisible();
   });
 
-  test("turns personal plugins on for the workspace", async ({
-    page,
-    mockRequest,
-    baseUrl,
-  }) => {
-    mockRequest.use(personalPluginsSwitchHandler(TEST_PORT));
-
-    await openUsersPlugins(page, baseUrl);
-
-    const toggle = page.getByTestId("personal_plugins_toggle_button");
-    const input = toggle.getByTestId("toggle-button-input");
-    await expect(input).not.toBeChecked();
-
-    const request = page.waitForRequest(
-      (r) =>
-        r.method() === "POST" &&
-        r.url().endsWith("/settings/personalwebplugins"),
-    );
-    await toggle.getByTestId("toggle-button-container").click();
-
-    expect((await request).postDataJSON()).toEqual({ enabled: true });
-    await expect(input).toBeChecked();
-  });
-
-  test("says so when no user has added a plugin", async ({
-    page,
-    mockRequest,
-    baseUrl,
-  }) => {
-    mockRequest.use(membersPluginsHandler(TEST_PORT, []));
-
-    await openUsersPlugins(page, baseUrl);
-
-    await expect(
-      page.getByText("No one has added their own plugins yet"),
-    ).toBeVisible();
-    await expect(page.locator(ROWS)).toHaveCount(0);
-
-    await expectScreenshot(page, [
-      "desktop",
-      "plugins",
-      "personal-plugins-users-empty.png",
-    ]);
-  });
-
-  test("has no Users' plugins tab when the installation turns personal plugins off", async ({
-    page,
-    mockRequest,
-    baseUrl,
-  }) => {
-    mockRequest.use(
-      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins, {
-        plugins: {
-          ...personalPluginsSettings(false).plugins,
-          personalAvailable: false,
-        },
-      }),
-    );
-
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
-
-    await expect(page.getByTestId("empty-screen-container")).toBeVisible();
-    await expect(page.getByTestId("users_tab")).toHaveCount(0);
-  });
-});
-
-test.describe("Personal plugins in the profile", () => {
-  test.beforeEach(async ({ mockRequest }) => {
-    mockRequest.use(
-      settingsHandler(
-        TEST_PORT,
-        TypeSettings.AuthenticatedWithPlugins,
-        personalPluginsSettings(true),
-      ),
-      selfActivationStatusHandler(TEST_PORT, null, false, true),
-      capabilitiesHandler(TEST_PORT, true),
-      filesSettingsHandler(TEST_PORT),
-    );
-  });
-
-  test("uploads a plugin for oneself and lists it on the Plugins tab", async ({
+  test("uploads a plugin for oneself when Personal is chosen", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(...ownPersonalPluginsHandlers(TEST_PORT));
 
-    await page.goto(`${baseUrl}/profile/plugins`);
+    await openPluginSdk(page, baseUrl);
 
-    const dropzone = page.getByTestId("upload_personal_plugin_dropzone");
-    await expect(dropzone).toBeVisible();
+    await page
+      .getByTestId("upload_plugin_input")
+      .setInputFiles(
+        pluginArchive(mockOwnPersonalPlugin.name, mockOwnPersonalPlugin.version),
+      );
+
+    const dialog = page.getByTestId("plugin-upload-dialog");
+    await expect(dialog.getByTestId("modal-dialog")).toBeVisible();
+    await expect(dialog).toContainText(
+      `Choose who can use the plugin ${mockOwnPersonalPlugin.name} (${mockOwnPersonalPlugin.version}).`,
+    );
+    await expect(dialog.getByRole("radio", { name: "Workspace" })).toBeChecked();
+
+    await dialog.getByText("Personal", { exact: true }).click();
+    await expect(dialog.getByRole("radio", { name: "Personal" })).toBeChecked();
 
     await expectScreenshot(page, [
       "desktop",
       "plugins",
-      "personal-plugins-profile-empty.png",
+      "plugin-sdk-upload-personal.png",
     ]);
 
     const upload = page.waitForRequest(
@@ -399,29 +351,19 @@ test.describe("Personal plugins in the profile", () => {
     );
     const bundle = page.waitForResponse(`**${mockOwnPersonalPlugin.url}`);
 
-    await dropzone.getByTestId("dropzone-input").setInputFiles({
-      name: "my-notes.zip",
-      mimeType: "application/zip",
-      buffer: Buffer.from("personal plugin archive"),
-    });
+    await dialog.getByTestId("plugin_upload_confirm_button").click();
 
     await upload;
     await bundle;
 
-    const card = page.getByTestId(`personal_plugin_${mockOwnPersonalPlugin.name}`);
-    await expect(card).toBeVisible();
-    await expect(card.getByText(mockOwnPersonalPlugin.version)).toBeVisible();
+    const own = page.getByTestId(ownRowId(mockOwnPersonalPlugin.name));
+    await expect(own).toBeVisible();
+    await expect(own.getByText(mockOwnPersonalPlugin.version)).toBeVisible();
     await expect(
-      card.getByTestId("enable_plugin_toggle_button").getByTestId(
-        "toggle-button-input",
-      ),
+      own
+        .getByTestId("enable_plugin_toggle_button")
+        .getByTestId("toggle-button-input"),
     ).toBeChecked();
-
-    await expectScreenshot(page, [
-      "desktop",
-      "plugins",
-      "personal-plugins-profile.png",
-    ]);
   });
 
   test("deletes one's own plugin that a workspace plugin shadows for oneself alone", async ({
@@ -444,13 +386,18 @@ test.describe("Personal plugins in the profile", () => {
       ),
     );
 
-    await page.goto(`${baseUrl}/profile/plugins`);
+    await openPluginSdk(page, baseUrl);
 
-    const card = page.getByTestId(`personal_plugin_${name}`);
-    await expect(card.getByTestId(`plugin_shadowed_${name}_text`)).toBeVisible();
+    const own = page.getByTestId(ownRowId(name));
+    await expect(own.getByTestId(`plugin_shadowed_${name}_icon`)).toBeVisible();
+    await expect(
+      own
+        .getByTestId("enable_plugin_toggle_button")
+        .getByTestId("toggle-button-input"),
+    ).toBeDisabled();
 
-    await card.getByTestId("open_settings_icon_button").click();
-    await page.getByTestId("settings_delete_plugin_button").click();
+    await own.getByTestId("context-menu-button").first().click();
+    await page.getByTestId("plugin-delete").click();
 
     const deletion = page.waitForRequest(
       (r) =>
@@ -461,6 +408,51 @@ test.describe("Personal plugins in the profile", () => {
     const request = await deletion;
 
     expect(new URL(request.url()).searchParams.get("personal")).toBe("true");
-    await expect(card).toHaveCount(0);
+    await expect(own).toHaveCount(0);
+    await expect(page.getByTestId(`plugin_${name}`)).toBeVisible();
+  });
+});
+
+test.describe("Plugin SDK without personal plugins", () => {
+  test("uploads for the workspace with no choice of access and reads no members' plugins", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    let membersRead = false;
+
+    page.on("request", (r) => {
+      if (r.url().includes("/settings/personalwebplugins/plugins"))
+        membersRead = true;
+    });
+
+    mockRequest.use(
+      settingsHandler(
+        TEST_PORT,
+        TypeSettings.AuthenticatedWithPlugins,
+        personalPluginsSettings(false),
+      ),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      filesSettingsHandler(TEST_PORT),
+      ...ownPersonalPluginsHandlers(TEST_PORT),
+      membersPluginsHandler(TEST_PORT),
+    );
+
+    await openPluginSdk(page, baseUrl);
+
+    await expect(page.locator(MEMBER_ROWS)).toHaveCount(0);
+    expect(membersRead).toBe(false);
+
+    const upload = page.waitForRequest(
+      (r) =>
+        r.method() === "POST" && r.url().endsWith("/settings/webplugins"),
+    );
+
+    await page
+      .getByTestId("upload_plugin_input")
+      .setInputFiles(pluginArchive("workspace-notes", "1.0.0"));
+
+    await upload;
+    await expect(page.getByTestId("plugin-upload-dialog")).toHaveCount(0);
   });
 });

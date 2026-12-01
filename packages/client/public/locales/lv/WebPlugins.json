@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Izveidot ar MI",
   "CreateWithAIPrompt": "Es vēlos izveidot spraudni šai darbvietai. Pajautājiet man, kas tam jādara, un pēc tam izveidojiet to.",
-  "DeletePlugin": "Izdzēst pielikni",
   "DeletePluginDescription": "Šis spraudnis vairs nebūs pieejams darbvietas lietotājiem. Vai tiešām vēlaties turpināt?",
   "DeletePluginTitle": "Vai izdzēst pielikni?",
   "ExpandFunctionality": "Izvērst funkcionalitāti, izmantojot pieliknes SDK",
   "GoToRepo": "Doties uz repozitoriju",
-  "Metadata": "Metadati",
   "NeedSettings": "Nepieciešams ievadīt iestatījumus",
-  "NoPlugins": "Nav pievienoti spraudņi",
   "NotNeedSettings": "Nav jāievada iestatījumus",
   "PluginBundleRequestFailed": "Pieprasījums uz {{url}} neizdevās ar HTTP {{status}}",
-  "PluginCacheWarningDescription": "Spraudņi tiek saglabāti kešatmiņā, pamatojoties uz to versijas numuru. Lai nodrošinātu, ka jūsu izmaiņas tiek piemērotas, lūdzu, palieliniet versijas numuru savā <1>package.json</1> failā pirms augšupielādes. Sistēma neatjauninās spraudni, ja versija paliek tāda pati.",
   "PluginDeletedSuccessfully": "Spraudnis veiksmīgi dzēsts",
   "PluginInitFailed": "Neizdevās inicializēt",
   "PluginIsNotCompatible": "Spraudņa SDK versija nesakrīt ar {{organizationName}} {{productName}} versiju. Lūdzu, atjauniniet uz saderīgu versiju.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Neizdevās ielādēt skriptu {{url}}",
   "PluginSDK": "Pievienotājprogrammas SDK",
   "PluginSDKDescription": "Izmantojiet spraudņu SDK, lai pievienotu jaunas funkcijas, savienotu trešo pušu pakalpojumus vai uzlabotu esošo pieredzi. Zemāk apskatiet spraudņu paraugus, kuru pirmkods ir pieejams GitHub. Dodieties uz lapu <1>Spraudņi</1>, lai iespējotu tos savā darbvietā.",
-  "PluginSDKInstruction": "<1>Izlasiet norādījumus</1>, lai izveidotu savus spraudņus.",
-  "UploadDescription": "Pievienojiet spraudņus, lai paplašinātu savu darbvietu ar papildu funkcijām. Iespējojiet kādu no saraksta zemāk vai noklikšķiniet uz \"Augšupielādēt spraudni\" (vai nometiet ZIP failu), lai pievienotu savu."
+  "PluginSDKInstruction": "<1>Izlasiet norādījumus</1>, lai izveidotu savus spraudņus."
 }

@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Mit KI erstellen",
   "CreateWithAIPrompt": "Ich möchte ein Plugin für diesen Arbeitsbereich erstellen. Fragen Sie mich, was es tun soll, und erstellen Sie es dann.",
-  "DeletePlugin": "Plugin löschen",
   "DeletePluginDescription": "Dieses Plugin wird für Benutzer des Arbeitsbereichs nicht mehr verfügbar sein. Sind Sie sicher, dass Sie fortfahren möchten?",
   "DeletePluginTitle": "Plugin löschen?",
   "ExpandFunctionality": "Funktionalität mit Plugin SDK erweitern",
   "GoToRepo": "Zum Repository gehen",
-  "Metadata": "Metadaten",
   "NeedSettings": "Einstellungen müssen eingegeben werden",
-  "NoPlugins": "Keine Plugins hinzugefügt",
   "NotNeedSettings": "Keine Einstellungen erforderlich",
   "PluginBundleRequestFailed": "Die Anfrage an {{url}} ist mit HTTP {{status}} fehlgeschlagen",
-  "PluginCacheWarningDescription": "Plugins werden basierend auf ihrer Versionsnummer zwischengespeichert. Um sicherzustellen, dass Ihre Änderungen angewendet werden, erhöhen Sie bitte die Versionsnummer in Ihrer <1>package.json</1>-Datei, bevor Sie sie hochladen. Das System wird ein Plugin nicht aktualisieren, wenn die Version gleich bleibt.",
   "PluginDeletedSuccessfully": "Plugin erfolgreich gelöscht",
   "PluginInitFailed": "Initialisierung fehlgeschlagen",
   "PluginIsNotCompatible": "Die Plugin-SDK-Version stimmt nicht mit der {{organizationName}} {{productName}}-Version überein. Bitte aktualisieren Sie auf eine kompatible Version.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Das Skript {{url}} konnte nicht geladen werden",
   "PluginSDK": "Plugin SDK",
   "PluginSDKDescription": "Verwenden Sie das Plugin SDK, um neue Funktionen hinzuzufügen, Dienste von Drittanbietern anzubinden oder das bestehende Erlebnis zu verbessern. Sehen Sie sich unten die Beispiel-Plugins an, deren Quellcode auf GitHub verfügbar ist. Gehen Sie zur Seite <1>Plugins</1>, um sie für Ihren Arbeitsbereich zu aktivieren.",
-  "PluginSDKInstruction": "<1>Lesen Sie die Anleitung</1>, um eigene Plugins zu erstellen.",
-  "UploadDescription": "Fügen Sie Plugins hinzu, um Ihren Arbeitsbereich um zusätzliche Funktionen zu erweitern. Aktivieren Sie eines aus der Liste unten oder klicken Sie auf \"Plugin hochladen\" (oder legen Sie eine ZIP-Datei ab), um ein eigenes hinzuzufügen."
+  "PluginSDKInstruction": "<1>Lesen Sie die Anleitung</1>, um eigene Plugins zu erstellen."
 }

@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Vytvoriť pomocou AI",
   "CreateWithAIPrompt": "Chcem vytvoriť plugin pre tento pracovný priestor. Spýtajte sa ma, čo má robiť, a potom ho zostavte.",
-  "DeletePlugin": "Odstrániť plugin",
   "DeletePluginDescription": "Tento plugin už nebude používateľom pracovného priestoru k dispozícii. Ste si istí, že chcete pokračovať?",
   "DeletePluginTitle": "Odstrániť plugin?",
   "ExpandFunctionality": "Rozšírte funkčnosť pomocou pluginu SDK",
   "GoToRepo": "Prejsť na úložisko",
-  "Metadata": "Metadáta",
   "NeedSettings": "Potrebujete zadať nastavenia",
-  "NoPlugins": "Nie sú pridané žiadne pluginy",
   "NotNeedSettings": "Nemusíte zadávať nastavenia",
   "PluginBundleRequestFailed": "Požiadavka na {{url}} zlyhala s kódom HTTP {{status}}",
-  "PluginCacheWarningDescription": "Pluginy sú ukladané do cache na základe ich verzie. Aby ste zabezpečili aplikáciu vašich zmien, pred nahrávaním prosím zvýšte číslo verzie v súbore <1>package.json</1>. Systém neaktualizuje plugin, ak zostane číslo verzie rovnaké.",
   "PluginDeletedSuccessfully": "Doplnok bol úspešne odstránený",
   "PluginInitFailed": "Inicializácia zlyhala",
   "PluginIsNotCompatible": "Verzia plugin SDK nezodpovedá verzii {{organizationName}} {{productName}}. Prosím, aktualizujte na kompatibilnú verziu.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Načítanie skriptu {{url}} zlyhalo",
   "PluginSDK": "Plugin SDK",
   "PluginSDKDescription": "Použite Plugin SDK na pridanie novej funkčnosti, pripojenie služieb tretích strán alebo zlepšenie existujúceho prostredia. Prezrite si ukážkové pluginy nižšie, ktorých zdrojový kód je dostupný na GitHube. Prejdite na stránku <1>Pluginy</1> a povoľte ich pre svoj pracovný priestor.",
-  "PluginSDKInstruction": "<1>Prečítajte si pokyny</1> a vytvorte si vlastné pluginy.",
-  "UploadDescription": "Pridajte pluginy, ktoré rozšíria váš pracovný priestor o ďalšie funkcie. Zapnite niektorý zo zoznamu nižšie, alebo kliknutím na „Nahrať plugin“ (alebo pretiahnutím súboru ZIP) pridajte svoj vlastný."
+  "PluginSDKInstruction": "<1>Prečítajte si pokyny</1> a vytvorte si vlastné pluginy."
 }

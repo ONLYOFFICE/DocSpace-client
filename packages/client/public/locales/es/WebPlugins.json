@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Crear con IA",
   "CreateWithAIPrompt": "Quiero crear un plugin para este espacio de trabajo. Pregúnteme qué debe hacer y, a continuación, créelo.",
-  "DeletePlugin": "Eliminar plugin",
   "DeletePluginDescription": "Este plugin ya no estará disponible para los usuarios del espacio de trabajo. ¿Está seguro de que desea continuar?",
   "DeletePluginTitle": "¿Eliminar el plugin?",
   "ExpandFunctionality": "Amplíe la funcionalidad mediante el SDK de plugins",
   "GoToRepo": "Ir al repositorio",
-  "Metadata": "Metadatos",
   "NeedSettings": "Es necesario introducir ajustes",
-  "NoPlugins": "Sin plugins añadidos",
   "NotNeedSettings": "No es necesario introducir ajustes",
   "PluginBundleRequestFailed": "La solicitud a {{url}} falló con HTTP {{status}}",
-  "PluginCacheWarningDescription": "Los plugins se almacenan en caché según su número de versión. Para asegurar que sus cambios se apliquen, por favor, incremente el número de versión en su archivo <1>package.json</1> antes de subirlo. El sistema no actualizará un plugin si la versión permanece igual.",
   "PluginDeletedSuccessfully": "Plugin eliminado exitosamente",
   "PluginInitFailed": "Error al inicializar",
   "PluginIsNotCompatible": "La versión del SDK del plugin no coincide con la versión de {{organizationName}} {{productName}}. Por favor, actualícelo a una versión compatible.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Error al cargar el script {{url}}",
   "PluginSDK": "SDK de plugins",
   "PluginSDKDescription": "Utilice el SDK de plugins para añadir nuevas funciones, conectar servicios de terceros o mejorar la experiencia existente. Consulte los plugins de ejemplo a continuación, con el código fuente disponible en GitHub. Vaya a la página <1>Plugins</1> para activarlos en su espacio de trabajo.",
-  "PluginSDKInstruction": "<1>Lea las instrucciones</1> para crear sus propios plugins.",
-  "UploadDescription": "Añada plugins para ampliar su espacio de trabajo con funciones adicionales. Active uno de la lista siguiente, o haga clic en «Cargar plugin» (o arrastre un archivo ZIP) para añadir el suyo."
+  "PluginSDKInstruction": "<1>Lea las instrucciones</1> para crear sus propios plugins."
 }

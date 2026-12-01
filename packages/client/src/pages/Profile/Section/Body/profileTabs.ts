@@ -70,11 +70,8 @@ export const resolveProfileTab = (
   tabId: string,
   tabIds: string[],
   arePluginsPending: boolean,
-  pendingTabIds: string[] = [],
 ): TProfileTabState => {
   if (tabIds.includes(tabId)) return { kind: "tab", id: tabId };
-
-  if (pendingTabIds.includes(tabId)) return { kind: "pending" };
 
   if (!tabId.startsWith(PLUGIN_TAB_PREFIX)) {
     return { kind: "tab", id: tabIds[0] };

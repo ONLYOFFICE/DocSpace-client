@@ -42,7 +42,7 @@ import { expect, test, TEST_PORT } from "../fixtures/base";
 const PLUGIN_NAME = "init-error-sample";
 
 const PLUGIN_REQUEST_URL = `**/plugins/${PLUGIN_NAME}/plugin.js`;
-const PLUGINS_PAGE_URL = "/portal-settings/integration/plugins";
+const PLUGINS_PAGE_URL = "/developer-tools/plugin-sdk";
 
 const CARD_TEST_ID = `plugin_${PLUGIN_NAME}`;
 const CARD_ICON_TEST_ID = `plugin_init_error_${PLUGIN_NAME}_icon`;
@@ -106,24 +106,22 @@ test.describe("Plugin whose bundle loads but fails to initialize", () => {
     ).toBeVisible();
   });
 
-  test("The settings dialog names the failure and marks it", async ({
+  test("The information about the plugin names the failure and what threw", async ({
     page,
     baseUrl,
   }) => {
     const card = await openPluginsPage(page, baseUrl);
 
-    await card.getByTestId("open_settings_icon_button").click();
+    await card.getByTestId("context-menu-button").first().click();
+    await page.getByTestId("plugin-info").click();
 
-    const status = page.getByTestId("plugin_init_error_status");
-    await expect(status).toHaveText("Failed to initialize");
-
-    // The status names the kind of failure; only the mark carries the reason.
-    await expect(status).not.toHaveAttribute("data-tooltip-content");
-
-    await page.getByTestId("plugin_init_error_icon").hover();
-    await expect(
-      page.getByRole("tooltip").filter({ hasText: INIT_ERROR_PLUGIN_MESSAGE }),
-    ).toBeVisible();
+    const info = page.getByTestId("plugin-info-dialog");
+    await expect(info.getByTestId("plugin_info_status_text")).toHaveText(
+      "Failed to initialize",
+    );
+    await expect(info.getByTestId("plugin_info_status_reason")).toContainText(
+      INIT_ERROR_PLUGIN_MESSAGE,
+    );
   });
 
   test("Switching the plugin off and on keeps the mark", async ({

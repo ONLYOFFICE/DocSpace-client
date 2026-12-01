@@ -37,44 +37,31 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
-import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import {
   ModalDialog,
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 
-import { LANGUAGE } from "@docspace/shared/constants";
-import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
-
 import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
-import {
-  findSettingsDialogPlugin,
-  getOwnPluginInfo,
-  getShadowedNote,
-} from "SRC_DIR/helpers/plugins/personal";
+import { findSettingsDialogPlugin } from "SRC_DIR/helpers/plugins/personal";
 import WrappedComponent from "SRC_DIR/helpers/plugins/WrappedComponent";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 
 import Header from "./sub-components/Header";
-import Info from "./sub-components/Info";
 import Footer from "./sub-components/Footer";
 import { SettingsPluginDialogProps } from "./SettingsPluginDialog.types";
 import { BoxGroup } from "@onlyoffice/docspace-plugin-sdk";
 
 const SettingsPluginDialog = ({
   plugin,
-  shadowedBy,
-  isNotLoaded,
-  withDelete,
 
   reactSettingsSaveButtonState,
 
   settingsPluginDialogVisible,
 
   onClose,
-  onDelete,
 }: SettingsPluginDialogProps) => {
-  const { t } = useTranslation(["WebPlugins", "Common", "Files", "People"]);
+  const { t } = useTranslation(["WebPlugins", "Common"]);
 
   const pluginSettings = useMemo(
     () => plugin?.getAdminPluginSettings?.(),
@@ -123,19 +110,6 @@ const SettingsPluginDialog = ({
     onClose();
   };
 
-  const onDeleteAction = () => {
-    if (modalRequestRunning) return;
-    onClose();
-
-    onDelete();
-  };
-
-  const getStatusText = () => {
-    if (shadowedBy) return getShadowedNote(t, shadowedBy);
-    if (isNotLoaded) return t("WebPlugins:PersonalPluginNotLoaded");
-    return undefined;
-  };
-
   if (!plugin) return null;
 
   return (
@@ -171,22 +145,6 @@ const SettingsPluginDialog = ({
               modalRequestRunning={modalRequestRunning}
             />
           ) : null}
-          <Info
-            t={t}
-            plugin={plugin}
-            withDelete={withDelete}
-            withSeparator={!!component || !!customSettingsProps?.children}
-            statusText={getStatusText()}
-          />
-          {withDelete ? (
-            <Button
-              label={t("DeletePlugin")}
-              onClick={onDeleteAction}
-              scale
-              size={ButtonSize.normal}
-              testId="settings_delete_plugin_button"
-            />
-          ) : null}
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
@@ -203,72 +161,35 @@ const SettingsPluginDialog = ({
   );
 };
 
-export default inject(({ settingsStore, pluginStore }: TStore) => {
+export default inject(({ pluginStore }: TStore) => {
   const {
     pluginList,
     personalPlugins,
-    checkPluginCompatibility,
     settingsPluginDialogVisible,
     setSettingsPluginDialogVisible,
     currentSettingsDialogPlugin,
     setCurrentSettingsDialogPlugin,
-    setDeletePluginDialogVisible,
-    setDeletePluginDialogProps,
     reactSettingsSaveButtonState,
   } = pluginStore;
 
-  const { pluginOptions, standalone, culture } = settingsStore;
-
-  const currentSettingsDialog = currentSettingsDialogPlugin
-    ? { ...currentSettingsDialogPlugin }
-    : null;
-
-  const row = currentSettingsDialog
-    ? findSettingsDialogPlugin(currentSettingsDialog, personalPlugins, pluginList)
+  const { loaded: plugin } = currentSettingsDialogPlugin
+    ? findSettingsDialogPlugin(
+        currentSettingsDialogPlugin,
+        personalPlugins,
+        pluginList,
+      )
     : {};
-
-  const language = (getCookie(LANGUAGE) || culture) as string;
-
-  const plugin =
-    row.loaded ??
-    (row.own
-      ? getOwnPluginInfo(
-          row.own,
-          language,
-          checkPluginCompatibility(row.own.minDocSpaceVersion),
-        )
-      : undefined);
-
-  const withDelete =
-    !!plugin?.personal ||
-    (standalone
-      ? pluginOptions.delete
-      : pluginOptions.delete && !plugin?.system);
 
   const onClose = () => {
     setSettingsPluginDialogVisible(false);
     setCurrentSettingsDialogPlugin(null);
   };
 
-  const onDelete = () => {
-    if (!currentSettingsDialog) return;
-
-    setDeletePluginDialogVisible(true);
-    setDeletePluginDialogProps({
-      ...currentSettingsDialog,
-      personal: plugin?.personal,
-    });
-  };
-
   return {
     plugin,
-    shadowedBy: row.shadowedBy,
-    isNotLoaded: !!row.own && !row.loaded,
-    withDelete,
     reactSettingsSaveButtonState,
     settingsPluginDialogVisible,
 
     onClose,
-    onDelete,
   };
 })(observer(SettingsPluginDialog));

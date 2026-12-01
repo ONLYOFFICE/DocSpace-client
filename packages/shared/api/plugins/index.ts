@@ -105,14 +105,6 @@ export const deletePlugin = async (name: string, personal?: boolean) => {
   });
 };
 
-export const setPersonalPluginsEnabled = async (enabled: boolean) => {
-  return request({
-    method: "POST",
-    url: `/settings/personalwebplugins`,
-    data: { enabled },
-  });
-};
-
 export const getMembersPlugins = async (signal?: AbortSignal) => {
   const res = (await request({
     method: "GET",

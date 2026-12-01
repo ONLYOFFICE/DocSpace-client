@@ -5,15 +5,15 @@
   "created_at": "2025-05-19T21:30:49.918Z",
   "updated_at": "2026-08-26T16:06:02.329Z",
   "comment": {
-    "text": "This is a section title on the Developer Tools page. It labels a list of example plugins available for users to explore.",
+    "text": "This is a section title on the Plugins tab of Portal Settings > Integration. It labels a list of example plugins available for users to explore.",
     "is_auto": true,
     "updated_at": "2026-04-11T21:27:50.407Z",
     "model": "google/gemini-2.5-flash"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.js",
-      "line_number": 184,
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx",
+      "line_number": 175,
       "context": "/>\n </Text>\n {!isEmptyList && list.length > 0 ? (\n <>\n <Text fontSize=\"16px\" fontWeight={700} lineHeight=\"22px\">\n {t(\"PluginSamples\")}\n </Text>\n <div className={styles.pluginList}>{list}</div>\n </>\n ) : null}\n </div>",
       "module": "/packages/client"
     }

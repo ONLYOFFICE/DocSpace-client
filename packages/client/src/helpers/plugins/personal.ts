@@ -36,7 +36,6 @@
 import type { TAPIPlugin } from "@docspace/shared/api/plugins/types";
 import type { TTranslation } from "@docspace/shared/types";
 
-import { getLocalizedText } from "./locale";
 import type { TPlugin } from "./types";
 
 type TPluginIdentity = Pick<TAPIPlugin, "name" | "pluginName"> & {
@@ -93,28 +92,6 @@ export const findSettingsDialogPlugin = <TLoaded extends TPluginIdentity>(
 
   return row ?? {};
 };
-
-export const getOwnPluginInfo = (
-  own: TAPIPlugin,
-  language: string,
-  compatible: boolean,
-) => ({
-  name: own.name,
-  nameLocale: getLocalizedText(own.nameLocale, language, own.name),
-  descriptionLocale: getLocalizedText(
-    own.descriptionLocale,
-    language,
-    own.description,
-  ),
-  version: own.version,
-  compatible,
-  author: own.author,
-  homePage: own.homePage,
-  system: false,
-  createBy: own.createBy,
-  createOn: own.createOn,
-  personal: true,
-});
 
 export const getShadowedNote = (
   t: TTranslation,

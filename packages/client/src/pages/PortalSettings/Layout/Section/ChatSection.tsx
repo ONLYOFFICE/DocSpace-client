@@ -55,7 +55,7 @@ import styles from "./ChatSection.module.scss";
 type ChatSectionProps = SectionProps & {
   /** The page has the AI chat beside it. */
   withChat: boolean;
-  aiNoAccessStores: ChatNoAccessStoreProps;
+  aiNoAccessStores?: ChatNoAccessStoreProps;
 };
 
 /**
@@ -72,7 +72,7 @@ type ChatSectionProps = SectionProps & {
  */
 const ChatSection = ({
   withChat,
-  aiNoAccessStores,
+  aiNoAccessStores = {},
   children,
   ...rest
 }: ChatSectionProps) => {

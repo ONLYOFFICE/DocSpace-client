@@ -997,7 +997,7 @@ export const getSuggestionSet = (
 };
 
 /**
- * The chips of the chat opened on the plugins page of the settings: each
+ * The chips of the chat opened on the Plugin SDK page of Developer Tools: each
  * asks for a kind of plugin - the entry points the server's `plugin_agent`
  * names to the model - and has the model ask for the rest. The page is
  * the owner's and the DocSpace admins', the ones the server offers its

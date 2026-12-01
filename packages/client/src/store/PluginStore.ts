@@ -76,7 +76,6 @@ import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import SocketHelper, {
   SocketEvents,
   TChangeWebPluginData,
-  TChangePersonalWebPluginsData,
   SocketCommands,
 } from "@onlyoffice/apps-ui-kit/utils/socket";
 
@@ -116,6 +115,7 @@ import type {
 } from "SRC_DIR/helpers/plugins/types";
 
 import {
+  getPluginHash,
   getPluginUrl,
   messageActions,
   PLUGIN_WAIT_MS,
@@ -363,25 +363,6 @@ class PluginStore {
       SocketEvents.ChangePersonalWebPlugin,
       this.handlePersonalPluginStateChange,
     );
-
-    SocketHelper?.on(
-      SocketEvents.ChangePersonalWebPlugins,
-      this.handlePersonalPluginsSwitch,
-    );
-  };
-
-  handlePersonalPluginsSwitch = ({
-    enabled,
-  }: TChangePersonalWebPluginsData) => {
-    this.settingsStore.setPersonalPluginsEnabled(enabled);
-
-    if (!this.isInit) return this.personalChanges;
-
-    return this.enqueue(
-      () =>
-        enabled ? this.loadPersonalPlugins() : this.unloadPersonalPlugins(),
-      "[Plugins] Personal plugins switch failed:",
-    );
   };
 
   private enqueue = (
@@ -400,29 +381,6 @@ class PluginStore {
       });
 
     return this.personalChanges;
-  };
-
-  private loadPersonalPlugins = async () => {
-    if (!(await this.fetchPersonalPlugins(false))) return;
-
-    await this.syncSessionCsp(this.personalPlugins);
-
-    await Promise.allSettled(
-      this.personalPlugins.map((own) =>
-        settleWithin(this.syncPersonalPlugin(own.name)),
-      ),
-    );
-  };
-
-  private unloadPersonalPlugins = () => {
-    for (const plugin of this.plugins.filter((p) => p.personal)) {
-      if (plugin.enabled) this.deactivatePlugin(plugin.name);
-    }
-
-    runInAction(() => {
-      this.plugins = this.plugins.filter((p) => !p.personal);
-      this.personalPlugins = [];
-    });
   };
 
   handlePersonalPluginStateChange = ({
@@ -945,25 +903,6 @@ class PluginStore {
     return true;
   };
 
-  checkPluginCacheWarning = (plugin: TAPIPlugin) => {
-    return this.plugins.some(
-      (p) =>
-        p.name === plugin.name &&
-        p.version === plugin.version &&
-        !!p.personal === !!plugin.personal,
-    );
-  };
-
-  switchPersonalPlugins = async (enabled: boolean) => {
-    try {
-      await api.plugins.setPersonalPluginsEnabled(enabled);
-
-      this.settingsStore.setPersonalPluginsEnabled(enabled);
-    } catch (e) {
-      toastr.error(e as TData);
-    }
-  };
-
   setIsUsersPluginsLoaded = (isUsersPluginsLoaded: boolean) => {
     this.isUsersPluginsLoaded = isUsersPluginsLoaded;
   };
@@ -1073,8 +1012,6 @@ class PluginStore {
         plugin.minDocSpaceVersion,
       );
 
-      const isPluginInCache = this.checkPluginCacheWarning(plugin);
-
       if (!personal) this.setNeedPageReload(true);
 
       let thrownInitError: TPluginError | undefined;
@@ -1102,7 +1039,6 @@ class PluginStore {
 
       return {
         isPluginCompatible,
-        isPluginInCache,
         loadError: storedPlugin?.loadError,
         initError: storedPlugin?.initError ?? thrownInitError,
         needsReload: this.reloadRequiredPlugins.includes(plugin.name),
@@ -1908,7 +1844,7 @@ class PluginStore {
 
     if (!plugin) return;
 
-    return `${plugin.iconUrl}/assets/${icon}?hash=${plugin.version}`;
+    return `${plugin.iconUrl}/assets/${icon}?hash=${getPluginHash(plugin)}`;
   };
 
   /** Drops this plugin's items that the finished `update*Items` pass did not produce. */
@@ -1976,7 +1912,7 @@ class PluginStore {
         onClick,
         onGroupClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
       };
 
       // Recursively process nested items if they exist
@@ -2139,7 +2075,7 @@ class PluginStore {
           newItems.push({
             ...rest,
             onClick,
-            icon: `${plugin.iconUrl}/assets/${i.icon}?hash=${plugin.version}`,
+            icon: `${plugin.iconUrl}/assets/${i.icon}?hash=${getPluginHash(plugin)}`,
             pluginName: plugin.name,
           });
         });
@@ -2151,7 +2087,7 @@ class PluginStore {
         ...value,
         onClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
         items: newItems.length > 0 ? newItems : undefined,
       });
       actualKeys.add(key);
@@ -2209,7 +2145,7 @@ class PluginStore {
         ...value,
         onClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
       });
       actualKeys.add(key);
     });
@@ -2304,10 +2240,10 @@ class PluginStore {
       if (!correctUserType) return;
 
       const fileIcon = value.fileRowIcon
-        ? `${plugin.iconUrl}/assets/${value.fileRowIcon}?hash=${plugin.version}`
+        ? `${plugin.iconUrl}/assets/${value.fileRowIcon}?hash=${getPluginHash(plugin)}`
         : undefined;
       const fileIconTile = value.fileTileIcon
-        ? `${plugin.iconUrl}/assets/${value.fileTileIcon}?hash=${plugin.version}`
+        ? `${plugin.iconUrl}/assets/${value.fileTileIcon}?hash=${getPluginHash(plugin)}`
         : fileIcon;
 
       const onClick = async (item: TFile) => {
@@ -2437,7 +2373,7 @@ class PluginStore {
 
       if (!correctUserType || !correctDevice || !correctAccess) continue;
 
-      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`;
+      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`;
 
       actualItems.set(key, {
         ...value,

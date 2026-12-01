@@ -1,17 +1,13 @@
 {
   "CreateWithAI": "Ustvari z AI",
   "CreateWithAIPrompt": "Želim ustvariti vtičnik za ta delovni prostor. Vprašaj me, kaj naj počne, in ga nato zgradi.",
-  "DeletePlugin": "Izbriši vtičnik",
   "DeletePluginDescription": "Ta vtičnik ne bo več na voljo uporabnikom delovnega prostora. Ste prepričani, da želite nadaljevati?",
   "DeletePluginTitle": "Izbrišati vtičnik?",
   "ExpandFunctionality": "Razširite funkcionalnost z uporabo vtičnika SDK",
   "GoToRepo": "Pojdi v repozitorij",
-  "Metadata": "Metadata",
   "NeedSettings": "Potreben je vnos nastavitev",
-  "NoPlugins": "Ni dodanih vtičnikov",
   "NotNeedSettings": "Ni treba vnesti nastavitev",
   "PluginBundleRequestFailed": "Zahteva za {{url}} ni uspela s kodo HTTP {{status}}",
-  "PluginCacheWarningDescription": "Vtičniki se predpomnijo glede na njihovo številko različice. Da bi zagotovili, da se vaše spremembe uporabijo, prosimo, povečajte številko različice v datoteki <1>package.json</1> pred nalaganjem. Sistem ne bo posodobil vtičnika, če številka različice ostane enaka.",
   "PluginDeletedSuccessfully": "Vtičnik je bil uspešno izbrisan",
   "PluginInitFailed": "Inicializacija ni uspela",
   "PluginIsNotCompatible": "Različica SDK-ja za vtičnike ne ustreza različici {{organizationName}} {{productName}}. Posodobite na združljivo različico.",
@@ -23,6 +19,5 @@
   "PluginScriptLoadFailed": "Nalaganje skripta {{url}} ni uspelo",
   "PluginSDK": "Vtičnik SDK",
   "PluginSDKDescription": "Uporabite vtičnik SDK za dodajanje novih funkcionalnosti, povezovanje storitev tretjih oseb ali izboljšanje obstoječe izkušnje. Spodaj si oglejte vzorčne vtičnike, katerih izvorna koda je na voljo na GitHubu. Pojdite na stran <1>Vtičniki</1> in jih omogočite za svoj delovni prostor.",
-  "PluginSDKInstruction": "<1>Preberite navodila</1> in ustvarite svoje vtičnike.",
-  "UploadDescription": "Dodajte vtičnike, da svoj delovni prostor razširite z dodatnimi funkcijami. Omogočite enega s spodnjega seznama ali kliknite »Naloži vtičnik« (ali povlecite datoteko ZIP), da dodate svojega."
+  "PluginSDKInstruction": "<1>Preberite navodila</1> in ustvarite svoje vtičnike."
 }

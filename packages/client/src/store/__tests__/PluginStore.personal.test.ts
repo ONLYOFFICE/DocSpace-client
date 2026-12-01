@@ -1052,100 +1052,6 @@ describe("personal events and the session", () => {
     for (let i = 0; i < 10; i += 1) await vi.advanceTimersByTimeAsync(20);
   };
 
-  it("takes back a plugin whose load outlived the switch that turned personal plugins off", async () => {
-    vi.useFakeTimers();
-    vi.spyOn(console, "error").mockImplementation(() => {});
-
-    let finishScript: () => void = () => {};
-
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(
-        () =>
-          new Promise((resolve) => {
-            finishScript = () =>
-              resolve({ ok: false, status: 404, text: async () => "" });
-          }),
-      ),
-    );
-
-    const settingsStore = {
-      culture: "en",
-      pluginOptions: { personal: true },
-      setPersonalPluginsEnabled(personal: boolean) {
-        this.pluginOptions = { personal };
-      },
-    };
-    const store = new PluginStore(
-      settingsStore as unknown as SettingsStore,
-      {} as unknown as SelectedFolderStore,
-      { user: null } as unknown as UserStore,
-      {} as unknown as CurrentTariffStatusStore,
-    );
-
-    store.setIsInit(true);
-    vi.mocked(api.plugins.getPersonalPlugins).mockResolvedValueOnce([
-      ownModulePlugin(),
-    ]);
-
-    store.handlePersonalPluginsSwitch({ enabled: true });
-    await vi.advanceTimersByTimeAsync(PLUGIN_WAIT_MS);
-    await store.handlePersonalPluginsSwitch({ enabled: false });
-
-    vi.mocked(api.plugins.getPersonalPlugins).mockRejectedValue(
-      new Error("Forbidden"),
-    );
-
-    try {
-      finishScript();
-      await flush();
-      await store.personalChanges;
-
-      expect(store.plugins.filter((p) => p.personal)).toEqual([]);
-    } finally {
-      vi.mocked(api.plugins.getPersonalPlugins).mockReset();
-    }
-  });
-
-  it("loads the member's other plugins while one of them still loads", async () => {
-    vi.useFakeTimers();
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal(
-      "fetch",
-      vi.fn((url: string) =>
-        url.includes("/stuck/")
-          ? new Promise(() => {})
-          : Promise.resolve({ ok: false, status: 404, text: async () => "" }),
-      ),
-    );
-
-    const store = withLoadedPlugin(false);
-    const plugin = (name: string) =>
-      ({
-        ...ownModulePlugin(),
-        name,
-        pluginName: name,
-        url: `https://portal.test/plugins/${name}/plugin.js`,
-      }) as TAPIPlugin;
-
-    store.setIsInit(true);
-    vi.mocked(api.plugins.getPersonalPlugins).mockResolvedValueOnce([
-      plugin("stuck"),
-      plugin("quick"),
-    ]);
-
-    (
-      store as unknown as {
-        settingsStore: { setPersonalPluginsEnabled: () => void };
-      }
-    ).settingsStore.setPersonalPluginsEnabled = vi.fn();
-
-    store.handlePersonalPluginsSwitch({ enabled: true });
-    await flush();
-
-    expect(store.plugins.map((p) => p.name)).toContain("quick");
-  });
-
   it("starts a plugin switched back on while its first start was still running", async () => {
     vi.useFakeTimers();
 
@@ -1252,16 +1158,12 @@ describe("personal events and the session", () => {
 });
 
 describe("socket subscriptions", () => {
-  it("listens to the personal plugin events of the member and of the workspace", () => {
+  it("listens to the personal plugin events of the member", () => {
     const store = withLoadedPlugin(false);
 
     expect(SocketHelper?.on).toHaveBeenCalledWith(
       SocketEvents.ChangePersonalWebPlugin,
       store.handlePersonalPluginStateChange,
-    );
-    expect(SocketHelper?.on).toHaveBeenCalledWith(
-      SocketEvents.ChangePersonalWebPlugins,
-      store.handlePersonalPluginsSwitch,
     );
   });
 });
@@ -1336,138 +1238,6 @@ describe("portalPluginList", () => {
     const store = withLoadedPlugin(true);
 
     expect(store.portalPluginList).toHaveLength(0);
-  });
-});
-
-describe("checkPluginCacheWarning", () => {
-  it("warns about a plugin of the same level, name and version", () => {
-    const store = withLoadedPlugin(true);
-
-    expect(
-      store.checkPluginCacheWarning({
-        name: NAME,
-        version: "1.0.0",
-        personal: true,
-      } as never),
-    ).toBe(false);
-
-    runInAction(() => {
-      store.plugins[0].version = "1.0.0";
-    });
-
-    expect(
-      store.checkPluginCacheWarning({
-        name: NAME,
-        version: "1.0.0",
-        personal: true,
-      } as never),
-    ).toBe(true);
-  });
-
-  it("does not warn about a plugin of the other level", () => {
-    const store = withLoadedPlugin(true);
-
-    runInAction(() => {
-      store.plugins[0].version = "1.0.0";
-    });
-
-    expect(
-      store.checkPluginCacheWarning({ name: NAME, version: "1.0.0" } as never),
-    ).toBe(false);
-  });
-});
-
-describe("handlePersonalPluginsSwitch", () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
-
-  const withPortalAndPersonalPlugin = () => {
-    const settingsStore = {
-      culture: "en",
-      setPersonalPluginsEnabled: vi.fn(),
-    };
-
-    const store = new PluginStore(
-      settingsStore as unknown as SettingsStore,
-      {} as unknown as SelectedFolderStore,
-      { user: null } as unknown as UserStore,
-      {} as unknown as CurrentTariffStatusStore,
-    );
-
-    runInAction(() => {
-      store.plugins = [
-        {
-          name: "portal",
-          pluginName: "Portal",
-          enabled: true,
-          personal: false,
-          scopes: [],
-        } as unknown as TPlugin,
-        {
-          name: NAME,
-          pluginName: "Hello",
-          enabled: true,
-          personal: true,
-          scopes: [],
-        } as unknown as TPlugin,
-      ];
-      store.personalPlugins = [
-        { name: NAME, enabled: true } as unknown as TAPIPlugin,
-      ];
-    });
-
-    store.setIsInit(true);
-
-    return { store, settingsStore };
-  };
-
-  it("unloads the personal plugins and keeps the portal ones when switched off", async () => {
-    const { store, settingsStore } = withPortalAndPersonalPlugin();
-    const personal = store.plugins.find((p) => p.personal);
-
-    await store.handlePersonalPluginsSwitch({ enabled: false });
-
-    expect(personal?.enabled).toBe(false);
-
-    expect(settingsStore.setPersonalPluginsEnabled).toHaveBeenCalledWith(
-      false,
-    );
-    expect(store.plugins.map((p) => p.name)).toEqual(["portal"]);
-    expect(store.personalPlugins).toEqual([]);
-  });
-
-  it("loads the member's own plugins when switched on", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => "" }),
-    );
-    vi.spyOn(console, "error").mockImplementation(() => {});
-
-    const { store, settingsStore } = withPortalAndPersonalPlugin();
-
-    runInAction(() => {
-      store.plugins = store.plugins.filter((p) => !p.personal);
-      store.personalPlugins = [];
-    });
-    vi.mocked(api.plugins.getPersonalPlugins).mockResolvedValueOnce([
-      {
-        name: "own",
-        pluginName: "Own",
-        enabled: true,
-        personal: true,
-        scopes: "",
-        url: "https://portal.test/plugins/own/plugin.js",
-        version: "1.0.0",
-        runtime: "module",
-      } as unknown as TAPIPlugin,
-    ]);
-
-    await store.handlePersonalPluginsSwitch({ enabled: true });
-
-    expect(settingsStore.setPersonalPluginsEnabled).toHaveBeenCalledWith(true);
-    expect(store.plugins.map((p) => p.name).sort()).toEqual(["own", "portal"]);
   });
 });
 
@@ -1641,29 +1411,6 @@ describe("users' plugins for an administrator", () => {
     expect(api.plugins.getPersonalPlugins).not.toHaveBeenCalled();
   });
 
-  it("switches personal plugins for the workspace and shows the new state at once", async () => {
-    const { store, settingsStore } = withUsersPlugins();
-
-    await store.switchPersonalPlugins(false);
-
-    expect(api.plugins.setPersonalPluginsEnabled).toHaveBeenCalledWith(false);
-    expect(settingsStore.setPersonalPluginsEnabled).toHaveBeenCalledWith(
-      false,
-    );
-  });
-
-  it("keeps the state shown when the switch is refused", async () => {
-    const { store, settingsStore } = withUsersPlugins();
-
-    vi.mocked(api.plugins.setPersonalPluginsEnabled).mockRejectedValueOnce(
-      new Error("Access denied"),
-    );
-
-    await store.switchPersonalPlugins(false);
-
-    expect(settingsStore.setPersonalPluginsEnabled).not.toHaveBeenCalled();
-    expect(toastr.error).toHaveBeenCalled();
-  });
 });
 
 describe("personal changes and the plugin list", () => {
@@ -1709,15 +1456,13 @@ describe("personal changes and the plugin list", () => {
   };
 
   it("ignores personal events until the plugins are initialized", async () => {
-    const { store, settingsStore } = newStore();
+    const { store } = newStore();
 
     await store.handlePersonalPluginStateChange({
       webPluginName: "own",
       enabled: true,
     });
-    await store.handlePersonalPluginsSwitch({ enabled: true });
 
-    expect(settingsStore.setPersonalPluginsEnabled).toHaveBeenCalledWith(true);
     expect(api.plugins.getPersonalPlugins).not.toHaveBeenCalled();
     expect(store.plugins).toEqual([]);
   });

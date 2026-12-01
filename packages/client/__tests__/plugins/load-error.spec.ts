@@ -45,11 +45,10 @@ const PLUGIN_NAME = "broken-sample";
 const PLUGIN_VERSION = "1.0.0";
 
 const PLUGIN_REQUEST_URL = `**/plugins/${PLUGIN_NAME}/plugin.js`;
-const PLUGINS_PAGE_URL = "/portal-settings/integration/plugins";
+const PLUGINS_PAGE_URL = "/developer-tools/plugin-sdk";
 
 const CARD_TEST_ID = `plugin_${PLUGIN_NAME}`;
 const CARD_ICON_TEST_ID = `plugin_load_error_${PLUGIN_NAME}_icon`;
-const VERSION_BADGE_TEST_ID = `plugin_version_${PLUGIN_NAME}_badge`;
 
 /** Opens the plugins page and waits for the broken bundle to be fetched. */
 const openPluginsPage = async (
@@ -83,12 +82,10 @@ test.describe("Plugin whose bundle fails to load", () => {
   }) => {
     const card = await openPluginsPage(page, baseUrl);
 
-    await expect(
-      card.getByRole("heading", { name: PLUGIN_NAME }),
-    ).toBeVisible();
-    await expect(card.getByTestId(VERSION_BADGE_TEST_ID)).toContainText(
-      PLUGIN_VERSION,
+    await expect(card.getByTestId(`title_${CARD_TEST_ID}`)).toHaveText(
+      PLUGIN_NAME,
     );
+    await expect(card.getByText(PLUGIN_VERSION, { exact: true })).toBeVisible();
     await expect(card.getByTestId(CARD_ICON_TEST_ID)).toBeVisible();
 
     await page.mouse.move(0, 0);
@@ -133,26 +130,33 @@ test.describe("Plugin whose bundle fails to load", () => {
     await expect(toggleInput).toBeDisabled();
   });
 
-  test("The settings dialog reports the failure and offers deletion", async ({
+  test("The information reports the failure and the menu offers deletion but no settings", async ({
     page,
     baseUrl,
   }) => {
     const card = await openPluginsPage(page, baseUrl);
 
-    await card.getByTestId("open_settings_icon_button").click();
+    await card.getByTestId("context-menu-button").first().click();
 
-    await expect(page.getByTestId("plugin_load_error_status")).toHaveText(
+    await expect(page.getByTestId("plugin-delete")).toBeVisible();
+    await expect(page.getByTestId("plugin-settings")).toHaveCount(
+      0,
+    );
+
+    await page.getByTestId("plugin-info").click();
+
+    const info = page.getByTestId("plugin-info-dialog");
+    await expect(info.getByTestId("plugin_info_status_text")).toHaveText(
       "Failed to load",
     );
-    await expect(page.getByTestId("plugin_load_error_icon")).toBeVisible();
-    await expect(
-      page.getByTestId("settings_delete_plugin_button"),
-    ).toBeVisible();
+    await expect(info.getByTestId("plugin_info_status_reason")).toContainText(
+      BROKEN_PLUGIN_MISSING_PACKAGE,
+    );
 
     await expectScreenshot(page, [
       "desktop",
       "plugins-load-error",
-      "load-error_settings-dialog.png",
+      "load-error_info-dialog.png",
     ]);
   });
 
@@ -165,8 +169,8 @@ test.describe("Plugin whose bundle fails to load", () => {
 
     const card = await openPluginsPage(page, baseUrl);
 
-    await card.getByTestId("open_settings_icon_button").click();
-    await page.getByTestId("settings_delete_plugin_button").click();
+    await card.getByTestId("context-menu-button").first().click();
+    await page.getByTestId("plugin-delete").click();
 
     const confirmButton = page.getByTestId("confirm_delete_plugin_button");
     await expect(confirmButton).toBeVisible();

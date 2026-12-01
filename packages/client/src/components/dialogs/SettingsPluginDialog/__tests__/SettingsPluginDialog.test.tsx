@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -57,11 +57,6 @@ vi.mock("../sub-components/Header", () => ({
     <div data-testid="dialog-header">{name}</div>
   ),
 }));
-vi.mock("../sub-components/Info", () => ({
-  default: ({ statusText }: { statusText?: string }) => (
-    <div data-testid="dialog-status">{statusText}</div>
-  ),
-}));
 vi.mock("../sub-components/Footer", () => ({ default: () => null }));
 
 const SettingsPluginDialog = (await import("../index"))
@@ -73,18 +68,12 @@ type TDialogState = {
   request: { pluginName: string; personal?: boolean };
 };
 
-const loadedOwn = (personal: boolean): TDialogState => ({
-  pluginList: [{ name: "own", nameLocale: "Own", personal }],
-  request: { pluginName: "own" },
-});
-
-const ownRecord = {
+const ownCopy = {
   name: "own",
   pluginName: "OWN",
-  nameLocale: { en: "My own" },
+  nameLocale: "My own",
   version: "1.0.0",
-  description: "",
-  createBy: { displayName: "Member" },
+  personal: true,
 };
 
 const workspaceCopy = {
@@ -100,90 +89,52 @@ const renderDialog = ({
   pluginList,
   personalPlugins = [],
   request,
-}: TDialogState) => {
-  const pluginStore = {
-    pluginList,
-    personalPlugins,
-    checkPluginCompatibility: () => true,
-    settingsPluginDialogVisible: true,
-    setSettingsPluginDialogVisible: vi.fn(),
-    currentSettingsDialogPlugin: request,
-    setCurrentSettingsDialogPlugin: vi.fn(),
-    setDeletePluginDialogVisible: vi.fn(),
-    setDeletePluginDialogProps: vi.fn(),
-    reactSettingsSaveButtonState: null,
-  };
-
+}: TDialogState) =>
   render(
     <Provider
-      pluginStore={pluginStore}
-      settingsStore={{
-        pluginOptions: { delete: false },
-        standalone: false,
-        culture: "en",
+      pluginStore={{
+        pluginList,
+        personalPlugins,
+        settingsPluginDialogVisible: true,
+        setSettingsPluginDialogVisible: vi.fn(),
+        currentSettingsDialogPlugin: request,
+        setCurrentSettingsDialogPlugin: vi.fn(),
+        reactSettingsSaveButtonState: null,
       }}
     >
       <SettingsPluginDialog />
     </Provider>,
   );
 
-  return pluginStore;
-};
-
 describe("SettingsPluginDialog", () => {
-  it("lets the member delete their own plugin while workspace deletion is off", () => {
-    const pluginStore = renderDialog(loadedOwn(true));
-
-    fireEvent.click(screen.getByTestId("settings_delete_plugin_button"));
-
-    expect(pluginStore.setDeletePluginDialogProps).toHaveBeenCalledWith({
-      pluginName: "own",
-      personal: true,
+  it("opens the workspace plugin a workspace request names", () => {
+    renderDialog({
+      pluginList: [workspaceCopy],
+      request: { pluginName: "own" },
     });
-    expect(pluginStore.setDeletePluginDialogVisible).toHaveBeenCalledWith(true);
-    expect(pluginStore.setSettingsPluginDialogVisible).toHaveBeenCalledWith(
-      false,
+
+    expect(screen.getByTestId("dialog-header")).toHaveTextContent(
+      "Workspace own",
     );
   });
 
-  it("offers no deletion of a workspace plugin while deletion is off", () => {
-    renderDialog(loadedOwn(false));
-
-    expect(screen.queryByTestId("settings_delete_plugin_button")).toBeNull();
-  });
-
-  it("opens one's own copy that a workspace plugin shadows and deletes that copy", () => {
-    const pluginStore = renderDialog({
-      pluginList: [workspaceCopy],
-      personalPlugins: [ownRecord],
+  it("opens one's own copy rather than a workspace plugin of the same name", () => {
+    renderDialog({
+      pluginList: [workspaceCopy, ownCopy],
+      personalPlugins: [{ ...ownCopy, nameLocale: { en: "My own" } }],
       request: { pluginName: "own", personal: true },
     });
 
     expect(screen.getByTestId("dialog-header")).toHaveTextContent("My own");
-    expect(screen.getByTestId("dialog-status")).toHaveTextContent(
-      "WebPlugins:PersonalPluginShadowed",
-    );
-
-    fireEvent.click(screen.getByTestId("settings_delete_plugin_button"));
-
-    expect(pluginStore.setDeletePluginDialogProps).toHaveBeenCalledWith({
-      pluginName: "own",
-      personal: true,
-    });
   });
 
-  it("opens one's own plugin this page has not loaded and offers to delete it", () => {
+  it("shows nothing for a plugin this page has not loaded", () => {
     renderDialog({
-      pluginList: [],
-      personalPlugins: [ownRecord],
+      pluginList: [workspaceCopy],
+      personalPlugins: [{ ...ownCopy, nameLocale: { en: "My own" } }],
       request: { pluginName: "own", personal: true },
     });
 
-    expect(screen.getByTestId("dialog-status")).toHaveTextContent(
-      "WebPlugins:PersonalPluginNotLoaded",
-    );
-    expect(
-      screen.getByTestId("settings_delete_plugin_button"),
-    ).toBeInTheDocument();
+    expect(screen.queryByTestId("dialog-header")).toBeNull();
   });
 });

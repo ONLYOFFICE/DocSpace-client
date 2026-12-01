@@ -44,7 +44,6 @@ import {
   isUserPlugin,
   getPersonalPluginRows,
   findSettingsDialogPlugin,
-  getOwnPluginInfo,
   getShadowedNote,
 } from "SRC_DIR/helpers/plugins/personal";
 
@@ -189,31 +188,6 @@ describe("findSettingsDialogPlugin", () => {
     expect(
       findSettingsDialogPlugin({ pluginName: "other", personal: true }, [own], []),
     ).toEqual({});
-  });
-});
-
-describe("getOwnPluginInfo", () => {
-  it("takes the texts in the member's language and marks the plugin personal", () => {
-    const info = getOwnPluginInfo(
-      {
-        ...apiPlugin("hello", "Hello"),
-        nameLocale: { en: "Hello", ru: "Privet" },
-        description: "Greets",
-        descriptionLocale: { ru: "Privetstvuet" },
-        system: true,
-      },
-      "ru",
-      false,
-    );
-
-    expect(info).toMatchObject({
-      name: "hello",
-      nameLocale: "Privet",
-      descriptionLocale: "Privetstvuet",
-      compatible: false,
-      system: false,
-      personal: true,
-    });
   });
 });
 

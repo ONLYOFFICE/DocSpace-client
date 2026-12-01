@@ -5,15 +5,15 @@
   "created_at": "2026-08-26T16:05:55.303Z",
   "updated_at": "2026-08-26T16:12:42.847Z",
   "comment": {
-    "text": "Description text in the Developer Tools section of Portal Settings explaining the Plugin SDK's purpose and how to use it. The `<1>` tag is a link to the Plugins page.",
+    "text": "Description text on the Plugins tab of Portal Settings > Integration explaining the Plugin SDK's purpose and how to use it. The `<1>` tag is a link to the Plugin SDK page of Developer Tools, where plugins are enabled.",
     "is_auto": true,
     "updated_at": "2026-08-26T16:12:42.847Z",
     "model": "gemma4:26b"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.js",
-      "line_number": 142,
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx",
+      "line_number": 133,
       "context": "lineHeight=\"20px\"\n >\n <Trans\n ns=\"WebPlugins\"\n t={t}\n i18nKey=\"PluginSDKDescription\"\n components={{\n 1: (\n <Link\n type={LinkType.page}\n color=\"accent\"",
       "module": "/packages/client"
     }

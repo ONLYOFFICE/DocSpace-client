@@ -33,7 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { resolveDisplayTitle } from "../encryption/filename-cache";
 import {
   EMPTY_TEMPLATE_EXTENSIONS,
   type TEmptyTemplateExtension,
@@ -45,38 +44,4 @@ export function isEncryptedCreateExtension(
   return EMPTY_TEMPLATE_EXTENSIONS.includes(
     extension as TEmptyTemplateExtension,
   );
-}
-
-export function getUniqueFileTitle(
-  baseTitle: string,
-  extension: string,
-  existingFileNames: Iterable<string>,
-): string {
-  const taken = new Set<string>();
-  for (const name of existingFileNames) {
-    taken.add(name.toLowerCase());
-  }
-
-  let candidate = baseTitle;
-  let index = 1;
-  while (taken.has(`${candidate}.${extension}`.toLowerCase())) {
-    candidate = `${baseTitle} (${index})`;
-    index += 1;
-  }
-  return candidate;
-}
-
-export function getDisplayFileNames(
-  files: Iterable<{
-    id?: number | string | null;
-    title?: string | null;
-    encrypted?: boolean | null;
-  }>,
-): string[] {
-  const names: string[] = [];
-  for (const file of files) {
-    const name = resolveDisplayTitle(file);
-    if (name) names.push(name);
-  }
-  return names;
 }

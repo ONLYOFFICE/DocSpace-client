@@ -36,6 +36,7 @@
 ## 8. Creating a file with a locked key
 
 - [x] 8.1 A create action in a private room asks for the unlock before the name dialog when the key is locked, so Create opens the editor tab within its own click; a declined unlock creates nothing. Verify: `CreateEvent.test.tsx` cases "Key locked" and "Unlock declined" (`cd packages/client && pnpm exec vitest run src/components/GlobalEvents`), and on the dev stand: the quick-action tile, "+ New", Shift+D, a wrong passphrase, a cancelled unlock, "Don't ask for the file name again" on, the editor in the same tab, and a folder, which asks for no unlock.
+- [x] 8.2 The name dialog of a new file in a private room offers the default name, as for any other file, and the SDK creates a file without a name dialog under the default name: neither picks a free name from the names in the folder any more. Verify: `useDocsActions.private.test.tsx` case "names a new file with the default name, as outside a private room" (`cd packages/sdk && pnpm exec vitest run "src/app/(personal-files)"`), and on the dev stand the name dialog offers "New spreadsheet" in a room that already holds one.
 
 ## Workflow follow-up
 

@@ -50,10 +50,6 @@ import {
   getDefaultFileTestIdPrefix,
 } from "SRC_DIR/helpers/filesUtils";
 import { runEncryptedFileCreation } from "SRC_DIR/helpers/encryptedFileCreation";
-import {
-  getDisplayFileNames,
-  getUniqueFileTitle,
-} from "@docspace/shared/services/private-room/encrypted-create-rules";
 
 import { getTitleWithoutExtension } from "@docspace/shared/utils";
 import { frameCallEvent } from "@docspace/shared/utils/common";
@@ -108,7 +104,6 @@ const CreateEvent = ({
   getUserEncryptionKeys,
   isKeyListUnreadable,
   encryptionRoomId,
-  filesList,
   fetchFiles,
   openDocEditor,
   isInstructionsRoom,
@@ -392,21 +387,13 @@ const CreateEvent = ({
   // Spec: private-rooms/file-operations, "One create action makes one file"
   React.useEffect(() => {
     const defaultName = getDefaultFileName(extension);
-    const suggestedName =
-      isPrivacy && extension
-        ? getUniqueFileTitle(
-            defaultName,
-            extension,
-            getDisplayFileNames(filesList ?? []),
-          )
-        : defaultName;
 
     if (title) {
       const item = { fileExst: extension, title };
 
       setStartValue(getTitleWithoutExtension(item, fromTemplate));
     } else {
-      setStartValue(suggestedName);
+      setStartValue(defaultName);
     }
 
     // A skill is not named in this dialog and filled in elsewhere: "New
@@ -426,7 +413,7 @@ const CreateEvent = ({
       if (!keepNewFileName && !withoutDialog) {
         setEventDialogVisible(true);
       } else {
-        onSaveRef.current(null, title || suggestedName);
+        onSaveRef.current(null, title || defaultName);
       }
     };
 
@@ -494,7 +481,6 @@ export default inject(
 
       setIsUpdatingRowItem,
       setCreatedItem,
-      files,
       fetchFiles,
       openDocEditor,
     } = filesStore;
@@ -569,7 +555,6 @@ export default inject(
       getUserEncryptionKeys,
       isKeyListUnreadable,
       encryptionRoomId,
-      filesList: files,
       fetchFiles,
       openDocEditor,
       isInstructionsRoom: roomType === RoomsType.InstructionsRoom,

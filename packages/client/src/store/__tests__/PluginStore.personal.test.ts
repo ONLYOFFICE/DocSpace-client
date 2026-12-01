@@ -506,6 +506,35 @@ describe("addPlugin", () => {
       expect(store.needPageReload).toBe(false);
     },
   );
+
+  it("does not report the init error of a workspace plugin of the same name for a personal upload", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => "" }),
+    );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const store = withLoadedPlugin(false);
+
+    runInAction(() => {
+      store.plugins[0].initError = { kind: "unregistered" } as TPlugin["initError"];
+    });
+
+    vi.mocked(api.plugins.addPlugin).mockResolvedValueOnce({
+      name: NAME,
+      pluginName: "Hello",
+      enabled: true,
+      personal: true,
+      scopes: "",
+      url: "https://portal.test/plugins/hello/plugin.js",
+      version: "1.0.0",
+      runtime: "module",
+    } as unknown as TAPIPlugin);
+
+    const result = await store.addPlugin(new FormData(), true);
+
+    expect(result?.initError).toBeUndefined();
+  });
 });
 
 describe("personal plugins after a change in this tab", () => {

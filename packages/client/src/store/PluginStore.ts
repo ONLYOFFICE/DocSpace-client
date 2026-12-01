@@ -1088,7 +1088,9 @@ class PluginStore {
 
       this.markReloadRequired(plugin);
 
-      const storedPlugin = this.plugins.find((p) => p.name === plugin.name);
+      const storedPlugin = this.plugins.find(
+        (p) => p.name === plugin.name && !!p.personal === personal,
+      );
 
       return {
         isPluginCompatible,

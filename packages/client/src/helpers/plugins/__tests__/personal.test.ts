@@ -170,6 +170,14 @@ describe("findSettingsDialogPlugin", () => {
     ).toEqual({ loaded: portal });
   });
 
+  it("opens the workspace plugin, not a personal copy loaded under its name", () => {
+    const copy = { name: "hello", pluginName: "Hello", personal: true };
+
+    expect(
+      findSettingsDialogPlugin({ pluginName: "hello" }, [own], [copy, portal]),
+    ).toEqual({ loaded: portal });
+  });
+
   it("opens one's own copy, not the workspace plugin that shadows it", () => {
     const row = findSettingsDialogPlugin(
       { pluginName: "hello", personal: true },

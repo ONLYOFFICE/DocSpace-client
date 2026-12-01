@@ -86,7 +86,9 @@ export const findSettingsDialogPlugin = <TLoaded extends TPluginIdentity>(
   loaded: TLoaded[],
 ): Partial<TPersonalPluginRow<TLoaded>> => {
   if (!request.personal)
-    return { loaded: loaded.find((p) => p.name === request.pluginName) };
+    return {
+      loaded: loaded.find((p) => !p.personal && p.name === request.pluginName),
+    };
 
   const [row] = getPersonalPluginRows(
     own.filter((p) => isSameName(p.name, request.pluginName)),

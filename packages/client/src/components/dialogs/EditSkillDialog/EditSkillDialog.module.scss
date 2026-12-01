@@ -87,11 +87,12 @@
   overflow-y: auto;
 }
 
-// The editor's box and the editor in it fill the field; the text scrolls
-// in the editor.
+// The editor's box and the editor in it fill the field, never lower than
+// 300px; the text scrolls in the editor, and a dialog too short for that
+// scrolls as a whole.
 .editorFill {
   flex: 1 1 0;
-  min-height: 0;
+  min-height: 300px;
 
   > div {
     height: 100%;
@@ -106,10 +107,10 @@
   min-width: 0;
 }
 
-// The instructions: all the height that is left, never less than a few lines.
+// The instructions: all the height that is left, never less than the
+// editor's own minimum under its label and toolbar.
 .fieldFill {
   flex: 1 1 0;
-  min-height: 180px;
 }
 
 // The name field keeps the height of a label and an input; with its error
@@ -133,7 +134,6 @@
   flex: 1 1 0;
   flex-direction: column;
   min-width: 0;
-  min-height: 0;
 
   > div:last-child {
     border-start-start-radius: 0;

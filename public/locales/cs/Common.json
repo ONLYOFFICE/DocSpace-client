@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "Model tohoto projektu již není dostupný. Požádejte správce projektu, aby vybral jiný model.",
   "AIProjectModelUnavailableTitle": "Model není dostupný",
   "AIProjectNotAvailable": "Tento AI projekt již není dostupný",
+  "AIProjectReadOnly": "Tento agent je pro vás jen pro čtení: můžete s ním chatovat, ale jeho nastavení mohou měnit pouze manažeři agenta.",
   "AIProjectSaved": "Agent „{{name}}“ byl uložen",
   "AIProviderOutOfCredits": "Poskytovateli AI došly kredity",
   "AIProviderOutOfCreditsTopUp": "Doplňte svůj účet u poskytovatele a zopakujte požadavek",

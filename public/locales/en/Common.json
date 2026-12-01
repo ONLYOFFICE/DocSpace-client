@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "The model of this project is no longer available. Ask a Project manager to choose another model.",
   "AIProjectModelUnavailableTitle": "Model unavailable",
   "AIProjectNotAvailable": "This AI project is no longer available",
+  "AIProjectReadOnly": "This agent is read-only for you: you can chat with it, but only agent managers can change its settings.",
   "AIProjectSaved": "Agent \"{{name}}\" saved",
   "AIProviderOutOfCredits": "The AI provider has run out of credits",
   "AIProviderOutOfCreditsTopUp": "Top up your account with the provider and retry the request",

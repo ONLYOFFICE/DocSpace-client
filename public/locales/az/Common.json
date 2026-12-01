@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "Bu layihənin modeli artıq əlçatan deyil. Layihə menecerindən başqa model seçməsini xahiş edin.",
   "AIProjectModelUnavailableTitle": "Model əlçatan deyil",
   "AIProjectNotAvailable": "Bu AI layihəsi artıq əlçatan deyil",
+  "AIProjectReadOnly": "Bu agent sizin üçün yalnız oxumaq üçündür: onunla söhbət edə bilərsiniz, lakin onun parametrlərini yalnız agent menecerləri dəyişə bilər.",
   "AIProjectSaved": "\"{{name}}\" agenti yadda saxlanıldı",
   "AIProviderOutOfCredits": "AI provayderinin kreditləri bitib",
   "AIProviderOutOfCreditsTopUp": "Provayderdəki hesabınızı doldurun və sorğunu təkrarlayın",

@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "此项目的模型已不可用。请联系项目经理选择其他模型。",
   "AIProjectModelUnavailableTitle": "模型不可用",
   "AIProjectNotAvailable": "此 AI 项目已不可用",
+  "AIProjectReadOnly": "此智能体对您为只读：您可以与其对话，但只有智能体管理员可以更改其设置。",
   "AIProjectSaved": "已保存智能体“{{name}}”",
   "AIProviderOutOfCredits": "AI 提供商的额度已用完",
   "AIProviderOutOfCreditsTopUp": "请在提供商处为您的账户充值，然后重试请求",

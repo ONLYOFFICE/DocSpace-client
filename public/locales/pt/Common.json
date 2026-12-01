@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "O modelo deste projeto já não está disponível. Peça a um gestor de projeto para escolher outro modelo.",
   "AIProjectModelUnavailableTitle": "Modelo indisponível",
   "AIProjectNotAvailable": "Este projeto de IA já não está disponível",
+  "AIProjectReadOnly": "Este agente é só de leitura para si: pode conversar com ele, mas só os gerentes de agentes podem alterar as suas definições.",
   "AIProjectSaved": "Agente \"{{name}}\" guardado",
   "AIProviderOutOfCredits": "O fornecedor de IA ficou sem créditos",
   "AIProviderOutOfCreditsTopUp": "Recarregue a sua conta no fornecedor e repita o pedido",

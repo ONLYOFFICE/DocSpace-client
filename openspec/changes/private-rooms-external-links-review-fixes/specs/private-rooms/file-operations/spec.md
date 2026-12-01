@@ -30,3 +30,26 @@ The system SHALL open the address of an external link of a private item for a vi
 #### Scenario: Folder left while it loads
 - **WHEN** the visitor opens another folder before the listing of the previous one arrives
 - **THEN** only the listing of the folder now open is shown
+
+### Requirement: Create new file in a private room
+The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. When the user's key is locked, a create action SHALL ask for the unlock in the page it started from before the name dialog, so that the editor tab opens on the user's Create and no empty tab waits for the unlock. Creation errors SHALL be reported through localized messages.
+
+#### Scenario: Create document with keys
+- **WHEN** a user with keys chooses "New document" in a private room
+- **THEN** an encrypted empty document is created and listed
+
+#### Scenario: Key locked
+- **WHEN** a user whose key is locked chooses "New document" in a private room
+- **THEN** the unlock dialog is shown in the same page before the name dialog, no tab is opened yet, and after the unlock the name dialog is shown and Create opens one editor tab
+
+#### Scenario: Unlock declined
+- **WHEN** a user whose key is locked chooses "New document" in a private room and cancels the unlock dialog
+- **THEN** no name dialog is shown, no tab is opened and no file is created
+
+#### Scenario: Unsupported extension requested
+- **WHEN** a create request for any other extension reaches the private-room creation path
+- **THEN** the request is rejected and Common:PrivateRoomCreateNotSupported is shown with the extension
+
+#### Scenario: No keys
+- **WHEN** the user has no encryption key
+- **THEN** the "+ New" menu, the empty-view tiles, the quick-action tiles and the create hotkeys offer no file creation, only folder creation and upload

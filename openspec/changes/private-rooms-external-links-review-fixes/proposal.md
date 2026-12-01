@@ -38,6 +38,10 @@ page and the editor must handle their failures quietly.
   state indicator of a private room shows its padlock alone instead of being
   cut by the edge of the header. The padlock opens and closes with the state,
   so the state is not told by colour alone, and the label stays its tooltip.
+- Creating a file in a private room with a locked key asks for the
+  passphrase in the same page before the name dialog. No empty editor tab
+  waits for an unlock asked in another tab, and the tab still opens on the
+  user's Create, so no popup blocker stops it.
 
 Out of scope, server side (`../server`, paired branch
 `feature/private-rooms-external-links`), raised to the server owner in the

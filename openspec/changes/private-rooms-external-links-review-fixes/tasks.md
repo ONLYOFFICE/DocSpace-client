@@ -33,6 +33,10 @@
 
 - [x] 7.1 Below 700px of header width the indicator shows its padlock only, open while the key is unlocked and closed while it is locked, with the label as its tooltip, and the navigation button truncates instead of pushing the indicator out of the row. Verify: `KeyStateIndicator.test.tsx` cases "Same icon" and "Narrow header" (`cd packages/client && pnpm exec vitest run src/pages/Home/Section/Header`), and the header of a private room at 1100px with the Info panel open on the dev stand.
 
+## 8. Creating a file with a locked key
+
+- [x] 8.1 A create action in a private room asks for the unlock before the name dialog when the key is locked, so Create opens the editor tab within its own click; a declined unlock creates nothing. Verify: `CreateEvent.test.tsx` cases "Key locked" and "Unlock declined" (`cd packages/client && pnpm exec vitest run src/components/GlobalEvents`), and on the dev stand: the quick-action tile, "+ New", Shift+D, a wrong passphrase, a cancelled unlock, "Don't ask for the file name again" on, the editor in the same tab, and a folder, which asks for no unlock.
+
 ## Workflow follow-up
 
 - Archive the change once the branch review accepts it.

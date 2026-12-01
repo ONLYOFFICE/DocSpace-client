@@ -58,6 +58,7 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { FORMS_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import usePendingTour from "SRC_DIR/components/Tour/usePendingTour";
 import useDemoSwap from "SRC_DIR/components/Tour/useDemoSwap";
 import { getTourAudience } from "SRC_DIR/components/Tour/audience";
@@ -79,7 +80,6 @@ import {
   FIRST_ITEM_SELECTOR,
   type TourStepFlags,
 } from "./tourSteps";
-import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 type FormsTourProps = {
   formsTourStore: FormsTourStore;

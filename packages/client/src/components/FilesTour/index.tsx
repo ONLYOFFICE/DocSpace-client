@@ -47,6 +47,7 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { FILES_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import usePendingTour from "SRC_DIR/components/Tour/usePendingTour";
 import useDemoSwap from "SRC_DIR/components/Tour/useDemoSwap";
 import {
@@ -61,7 +62,6 @@ import { tourDemo } from "SRC_DIR/api/tourDemo";
 import { buildDemoFileList } from "SRC_DIR/api/tourDemo/data";
 
 import { getTourSteps, type TourStepFlags } from "./tourSteps";
-import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 /** The sidebar anchors the tour's last step points at. */
 type SidebarIds = Pick<

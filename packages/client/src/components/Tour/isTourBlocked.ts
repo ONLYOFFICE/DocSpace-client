@@ -37,5 +37,16 @@ import { isMobileOnly } from "react-device-detect";
 
 import { DeviceType } from "@docspace/shared/enums";
 
-export const isTourBlocked = (currentDeviceType?: DeviceType) =>
-  currentDeviceType === DeviceType.mobile || isMobileOnly;
+/**
+ * Whether the tours and every entry point to them are off on this device.
+ *
+ * The tours walk through desktop chrome (article sidebar, table headers, info
+ * panel) that a phone collapses or does not render. The window width alone
+ * does not tell a phone apart: turned to landscape, it is wide enough to count
+ * as a tablet, and the "?" button would appear in that orientation only. So a
+ * phone is also recognised by its user agent (`isMobileOnly`, which, unlike
+ * `isMobile`, leaves tablets out) — tablets and desktops keep the tours, and
+ * a narrow desktop window is still treated as mobile, as before.
+ */
+export const isTourBlocked = (currentDeviceType?: DeviceType): boolean =>
+  isMobileOnly || currentDeviceType === DeviceType.mobile;

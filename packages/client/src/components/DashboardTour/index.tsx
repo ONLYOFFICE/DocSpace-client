@@ -45,9 +45,9 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { DASHBOARD_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 import { getTourSteps, type TourStepFlags } from "./tourSteps";
-import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 /**
  * How long to let the dashboard settle before starting.

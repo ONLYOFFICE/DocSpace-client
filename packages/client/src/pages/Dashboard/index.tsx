@@ -82,6 +82,7 @@ import ChatPanelView from "@onlyoffice/apps-ui-kit/components/section/sub-compon
 import { useSdkFrame } from "SRC_DIR/components/SdkFrameHost/useSdkFrame";
 import type { AppId } from "SRC_DIR/helpers/apps-catalog";
 import { IntegrationsCard } from "SRC_DIR/components/IntegrationsCard";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import {
   useChatNoAccess,
   mapChatNoAccessStores,
@@ -107,7 +108,6 @@ import { usePluginModuleItems } from "./hooks/usePluginModuleItems";
 import { useMyFolderId } from "./hooks/useMyFolderId";
 import { modulesGridStyle } from "./utils";
 import styles from "./Dashboard.module.scss";
-import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 type DashboardProps = ChatNoAccessStoreProps & {
   isGuest: boolean;
@@ -174,9 +174,10 @@ const Dashboard = (props: DashboardProps) => {
   // Gates every tour entry point on this page. The tours walk through desktop
   // chrome (`useTour` refuses to run on mobile outright), so on a phone the
   // welcome is not offered and neither help icon is rendered — the CSS in
-  // `Dashboard.module.scss` hides them too, but a button that cannot do
-  // anything should not be in the tree to begin with.
-  const isTourOff = isTourBlocked(currentDeviceType);
+  // `Dashboard.module.scss` hides them too (by width only, so not on a phone
+  // turned to landscape), but a button that cannot do anything should not be
+  // in the tree to begin with.
+  const isMobile = isTourBlocked(currentDeviceType);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -299,7 +300,7 @@ const Dashboard = (props: DashboardProps) => {
         <Scrollbar className={styles.dashboardScrollbar}>
           <div className={styles.dashboardInner}>
             <Header
-              onOpenTour={isTourOff ? undefined : () => setIsWelcomeOpen(true)}
+              onOpenTour={isMobile ? undefined : () => setIsWelcomeOpen(true)}
             />
             <ProfileCard />
 
@@ -401,7 +402,7 @@ const Dashboard = (props: DashboardProps) => {
                       onTakeTour={
                         // An app that is switched off has no section for its
                         // tour to run in; ModuleCard disables the icon then.
-                        isTourOff || mod.noTour
+                        isMobile || mod.noTour
                           ? undefined
                           : () => {
                               requestAppTour(mod.id as AppId);

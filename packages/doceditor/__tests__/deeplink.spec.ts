@@ -74,14 +74,12 @@ test.describe("DeepLink", () => {
       "DeepLink unsupported on desktop",
     );
 
+    // The signed-in user chose the app in the profile; the portal forces the browser.
     serverRequestInterceptor.use(
-      filesSettingsHandler(port),
+      filesSettingsHandler(port, { deepLinkHandlingMode: DeepLinkType.App }),
       deepLinkHandler(port, DeepLinkType.Web),
     );
 
-    await page.addInitScript(() =>
-      localStorage.setItem("defaultOpenDocument", "app"),
-    );
     await installFakeEditor(page);
 
     const appLaunches: string[] = [];

@@ -15,7 +15,7 @@ Group 0 holds the beta gate. PR !798 merged the code into `release/v4.1.0` on 20
 
 ## 1. Planning
 
-- [x] 1.1 Revise `private-rooms-release-gate` with `/opsx:update` (design decision 9):
+- [x] 1.1 Revise `private-rooms-release-gate` with `/docspace:openspec-update-change` (design decision 9):
   - drop its groups 2 and 3 and its feature-gating delta, which this change owns;
   - keep its general-availability criteria;
   - add the removal of the Beta badges as its client work.

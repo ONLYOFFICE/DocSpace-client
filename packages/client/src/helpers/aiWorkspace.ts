@@ -214,6 +214,15 @@ export type TAiWorkspaceCreatePayload =
   | { isAiProjectCreate: true };
 
 /**
+ * The page is a list of the AI section (agents, skill sets, knowledge
+ * bases), whose create button makes rooms counted against the `aiagent`
+ * plan limit, not the rooms one. The bare `/ai-rooms` is the Rooms app.
+ */
+export const isAiWorkspacePath = (
+  pathname: string = window.location.pathname,
+): boolean => pathname.startsWith("/ai-rooms/");
+
+/**
  * What the create button creates in the list: the entry's room type, with
  * the type chooser locked, or an agent through the project form on the root.
  */

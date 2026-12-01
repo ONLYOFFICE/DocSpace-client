@@ -1,0 +1,29 @@
+{
+  "key_path": "DefineQuotaPerAIChat",
+  "content": "Define quota per AI Chat",
+  "content_en_sha1_hash": "82802d2de068c7678615c2016d6f02fcc6bd78c2",
+  "created_at": "2026-12-01T10:44:59.481Z",
+  "updated_at": "2026-12-01T10:45:35.021Z",
+  "comment": {
+    "text": "Label of a toggle in Storage management > Quotas, next to the room and user ones, that turns on a default storage quota for each agent, skill set and knowledge base of the AI Chat section; imperative verb phrase, keep it short like Define quota per room.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/storage-management/sub-components/QuotaPerAIChat.tsx",
+      "line_number": 69,
+      "context": "return (\n <QuotaPerItemComponent\n type=\"agent\"\n formLabel={t(\"QuotaPerAIChat\")}\n toggleLabel={t(\"DefineQuotaPerAIChat\")}\n disableQuota={() => setAIAgentQuota(NO_QUOTA, t)}\n saveQuota={(size: number) => setAIAgentQuota(size, t)}\n {...initialSizeProp}\n isQuotaSet={isDefaultAIAgentsQuotaSet}\n dataTestId=\"quota_ai_chat\"",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

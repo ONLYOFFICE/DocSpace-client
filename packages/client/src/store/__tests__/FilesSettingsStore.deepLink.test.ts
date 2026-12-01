@@ -128,6 +128,38 @@ describe("FilesSettingsStore deep link handling mode", () => {
     expect(getSettingsFiles).toHaveBeenCalled();
   });
 
+  it("applies only the latest read when two announcements resolve out of order", async () => {
+    const store = createStore();
+    const listener = listenerOf(SocketEvents.ChangeDeepLinkHandlingMode);
+
+    let resolveEarlier: (settings: TFilesSettings) => void = () => {};
+    let resolveLater: (settings: TFilesSettings) => void = () => {};
+    getSettingsFiles
+      .mockReturnValueOnce(
+        new Promise<TFilesSettings>((resolve) => {
+          resolveEarlier = resolve;
+        }),
+      )
+      .mockReturnValueOnce(
+        new Promise<TFilesSettings>((resolve) => {
+          resolveLater = resolve;
+        }),
+      );
+
+    listener!();
+    listener!();
+
+    resolveLater({ deepLinkHandlingMode: DeepLinkType.App } as TFilesSettings);
+    await vi.waitFor(() =>
+      expect(store.deepLinkHandlingMode).toBe(DeepLinkType.App),
+    );
+
+    resolveEarlier({ deepLinkHandlingMode: DeepLinkType.Web } as TFilesSettings);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(store.deepLinkHandlingMode).toBe(DeepLinkType.App);
+  });
+
   it("keeps the mode the portal answers with after a save", async () => {
     const store = createStore();
     changeDeepLinkHandlingMode.mockResolvedValue(DeepLinkType.App);

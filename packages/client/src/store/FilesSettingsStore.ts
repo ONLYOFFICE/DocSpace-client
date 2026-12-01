@@ -270,12 +270,16 @@ class FilesSettingsStore {
 
     // The user changed how documents open in a mobile browser, in this tab or
     // another one; the server sends it to that user's private room only,
-    // without the mode. The stored mode is read again, so two changes
-    // whose events arrive out of order still end on the mode the portal keeps.
+    // without the mode. The stored mode is read again, and only the answer to
+    // the latest read is applied: an earlier read that resolves late may
+    // predate the newest change.
+    let latestModeRead = 0;
     SocketHelper?.on(SocketEvents.ChangeDeepLinkHandlingMode, () => {
+      const read = ++latestModeRead;
       api.files
         .getSettingsFiles()
         .then((settings) => {
+          if (read !== latestModeRead) return;
           this.setFilesSetting(
             "deepLinkHandlingMode",
             settings.deepLinkHandlingMode ?? DeepLinkType.Choice,

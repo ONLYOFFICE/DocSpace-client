@@ -3,7 +3,7 @@
   "content": "Agent \"{{name}}\" saved",
   "content_en_sha1_hash": "efdd74b56dd157b60db70b7b90fa27845e86965a",
   "created_at": "2026-11-18T08:05:12.354Z",
-  "updated_at": "2026-12-01T08:27:47.226Z",
+  "updated_at": "2026-12-01T12:34:03.058Z",
   "comment": {
     "text": "Success toast after the current AI chat setup (model, skill sets, knowledge bases) is saved as a new agent. {{name}} is the agent name; keep the quotes around it.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/AiPresetsBridge/index.tsx",
-      "line_number": 632,
+      "line_number": 639,
       "context": "const onSave = async (_e: unknown, value: string) => {\n try {\n const saved = await aiPresetsStore.savePreset(value);\n if (!saved) return;\n toastr.success(t(\"Common:AIProjectSaved\", { name: saved.preset.name }));\n // A room the user may not link: the agent was made without it.\n saved.notLinked.forEach((room) =>\n toastr.warning(t(\"Common:AgentRoomNotLinked\", { roomName: room.name })),\n );\n // A linked room that could not be shared with a member, and the like.",
       "module": "/packages/client"
     },

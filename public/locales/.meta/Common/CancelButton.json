@@ -3,7 +3,7 @@
   "content": "Cancel",
   "content_en_sha1_hash": "77dfd2135f4db726c47299bb55be26f7f4525a46",
   "created_at": "2025-05-19T21:30:43.360Z",
-  "updated_at": "2026-12-01T08:27:47.225Z",
+  "updated_at": "2026-12-01T12:34:03.056Z",
   "comment": {
     "text": "This is the label for a button that dismisses a dialog or cancels an action, such as deleting a chat, renaming a chat, or adding an attachment.",
     "is_auto": true,
@@ -433,7 +433,7 @@
     },
     {
       "file_path": "/packages/client/src/components/dialogs/InviteQuotaWarningDialog/index.js",
-      "line_number": 205,
+      "line_number": 215,
       "context": "testId=\"invite-quota-warning-primary\"\n />\n \n <Button\n key=\"CancelButton\"\n label={t(\"Common:CancelButton\")}\n size=\"normal\"\n onClick={onClose}\n scale\n testId=\"invite-quota-warning-cancel\"\n />",
       "module": "/packages/client"
     },
@@ -637,7 +637,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 529,
+      "line_number": 567,
       "context": "scale\n type=\"submit\"\n isLoading={isSaving}\n testId=\"ai-project-submit\"\n />\n <Button label={t(\"Common:CancelButton\")} size={ButtonSize.normal} scale onClick={store.closeProjectDialog} isDisabled={isSaving} />\n </ModalDialog.Footer>\n </ModalDialog>\n );\n };",
       "module": "/packages/client"
     },

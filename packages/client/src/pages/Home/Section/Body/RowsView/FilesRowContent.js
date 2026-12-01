@@ -130,6 +130,16 @@ const FilesRowContent = ({
         updatedDate,
         createdDate,
         skillDescription: skill?.description,
+        // Sorted by the used space, the row tells it, as a room's row does.
+        storage:
+          filterSortBy === SortByFieldName.UsedSpace && usedSpace != null
+            ? getSpaceQuotaAsText(
+                t,
+                usedSpace,
+                quotaLimit,
+                isDefaultQuotaSetForRoomType(item.roomType),
+              )
+            : undefined,
       })
     : null;
 

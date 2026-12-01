@@ -27,6 +27,10 @@ vi.mock("../sub-components/SizeCell", async () => ({
   default: (await import("./rowDataMocks")).marker("size"),
 }));
 vi.mock("../StyledTable", async () => (await import("./rowDataMocks")).StyledTableMock);
+// The storage cell's quota control reaches the whole Files store graph.
+vi.mock("SRC_DIR/components/SpaceQuota", async () => ({
+  default: (await import("./rowDataMocks")).marker("storage"),
+}));
 
 import { KNOWLEDGE_BASE_REREAD_MS } from "SRC_DIR/store/KnowledgeBasesStore";
 
@@ -92,6 +96,26 @@ describe("KnowledgeBasesRowData", () => {
     expect(screen.queryByTestId("knowledge-bases-cell-used-by-0")).toBeNull();
     expect(screen.queryByTestId("knowledge-bases-cell-owner-0")).toBeNull();
     expect(screen.queryByTestId("knowledge-bases-cell-activity-0")).toBeNull();
+  });
+
+  it("shows a base's storage and quota, as a room's, to who sees the statistics", () => {
+    renderBase({
+      showStorageInfo: true,
+      storageKnowledgeBasesColumnIsEnabled: true,
+    });
+    expect(
+      within(screen.getByTestId("knowledge-bases-cell-storage-0")).getByTestId(
+        "storage",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("has no storage cell without the statistics", () => {
+    renderBase({
+      showStorageInfo: false,
+      storageKnowledgeBasesColumnIsEnabled: true,
+    });
+    expect(screen.queryByTestId("knowledge-bases-cell-storage-0")).toBeNull();
   });
 
   it("marks a base being indexed and reads it again every little while", () => {

@@ -560,6 +560,18 @@ class CurrentQuotasStore {
     if (feature) feature.value = value;
   };
 
+  /**
+   * The server does not push the `aiagent` count over the socket: once an AI
+   * section room (agent, skill set, knowledge base) is removed, the portal
+   * quota is read again, so the limit bars and the create block let go. Only
+   * while the plan limits that count; a failed read keeps the old one.
+   */
+  refreshAIAgentsCount = () => {
+    if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
+      return;
+    void this.fetchPortalQuota(true).catch(() => {});
+  };
+
   fetchPortalQuota = async (refresh?: boolean) => {
     const abortController = new AbortController();
     this.settingsStore?.addAbortControllers(abortController);

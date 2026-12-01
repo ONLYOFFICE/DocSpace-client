@@ -139,6 +139,8 @@ type AiPresetsBridgeProps = {
   showPaymentWarning: () => void;
   /** Arms the "almost exhausted" warning of the AI agents limit after a new agent. */
   onAgentCreated: () => void;
+  /** A deleted agent frees a place under the aiagent limit. */
+  onAgentDeleted: () => void;
 };
 
 // A project read without its logo is drawn with its initials.
@@ -182,6 +184,7 @@ const AiPresetsBridge = ({
   infoPanelStore,
   showPaymentWarning,
   onAgentCreated,
+  onAgentDeleted,
 }: AiPresetsBridgeProps) => {
   const { t } = useTranslation(["Common"]);
   const location = useLocation();
@@ -481,6 +484,7 @@ const AiPresetsBridge = ({
     const wasActive = aiPresetsStore.activePreset?.id === agentToDelete.id;
     try {
       await aiPresetsStore.deletePreset(agentToDelete.id);
+      onAgentDeleted();
       if (wasActive) {
         leaveConversation();
         aiChatStore.applyPreset(NO_PRESET);
@@ -696,6 +700,7 @@ export default inject(
     // The server does not push the `aiagent` count over the socket.
     void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
   },
+  onAgentDeleted: currentQuotaStore.refreshAIAgentsCount,
   // A new agent counts against the plan limit of the AI section rooms.
   // The count is read first: the socket does not send it, and the dialog
   // tells a used-up limit from an almost used-up one by it.

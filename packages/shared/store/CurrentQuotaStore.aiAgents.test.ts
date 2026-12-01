@@ -47,6 +47,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn() },
 }));
 
+import api from "../api";
 import { setDefaultAIAgentQuota } from "../api/settings";
 import { CurrentQuotasStore } from "./CurrentQuotaStore";
 import type { UserStore } from "./UserStore";
@@ -152,6 +153,37 @@ describe("CurrentQuotasStore: the AI section rooms", () => {
   it("has no count limit without the aiagent feature, unless the portal is unpaid", () => {
     expect(createStore(quota()).isWarningAIAgentsDialog).toBe(false);
     expect(createStore(quota(), true).isWarningAIAgentsDialog).toBe(true);
+  });
+
+  // The server does not push the aiagent count, so a removal re-reads it.
+  it("re-reads the portal quota after a removal only while the aiagent count is limited", () => {
+    const getPortalQuota = vi
+      .spyOn(api.portal, "getPortalQuota")
+      .mockResolvedValue(quota() as never);
+
+    const storeWith = (paymentQuota: TPaymentQuota) => {
+      const store = new CurrentQuotasStore(
+        {} as UserStore,
+        { isGracePeriodRestricted: false } as CurrentTariffStatusStore,
+        { addAbortControllers: vi.fn() } as unknown as SettingsStore,
+      );
+      store.setPortalQuotaValue(paymentQuota);
+      return store;
+    };
+
+    storeWith(quota()).refreshAIAgentsCount();
+    expect(getPortalQuota).not.toHaveBeenCalled();
+
+    storeWith(
+      quota({
+        features: [
+          { id: "aiagent", value: 5, used: { value: 5 } },
+        ] as unknown as TPaymentQuota["features"],
+      }),
+    ).refreshAIAgentsCount();
+    expect(getPortalQuota).toHaveBeenCalledWith(true, expect.anything());
+
+    getPortalQuota.mockRestore();
   });
 
   it("saves the AI Chat default quota through aiagentquotasettings", async () => {

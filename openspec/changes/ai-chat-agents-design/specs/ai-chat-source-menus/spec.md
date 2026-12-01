@@ -34,15 +34,15 @@ The Skill sets entry SHALL open the same skill list as the slash menu: a "Skill 
 - **THEN** it is listed as a group with no rows
 
 ### Requirement: Calling a skill from a list
-A click on a skill in the Skill sets list or in the slash menu SHALL add its call to the draft; a click on a skill the draft already calls SHALL take that call out. A called skill SHALL be marked with a tick in the Skill sets list of the "+" menu and SHALL NOT be ticked in the slash menu; of several skills with one name only the picked one SHALL be ticked. No "Added" label SHALL be used.
+A click on a skill in the Skill sets list or in the slash menu SHALL add its call to the draft; a click on a skill the draft already calls SHALL take that call out. A called skill SHALL be marked as called (`aria-checked`) in both lists, with no tick drawn in either; of several skills with one name only the picked one SHALL be marked. No "Added" label SHALL be used.
 
 #### Scenario: Pick from the "+" menu
 - **WHEN** the user picks "Contract review" in "+" > Skill sets with the draft "Check this"
-- **THEN** the draft reads "Check this /contract-review ", the skill is ticked in "+" > Skill sets and no skill is ticked in the slash menu
+- **THEN** the draft reads "Check this /contract-review ", the skill is marked called in "+" > Skill sets and in the slash menu, and no tick is drawn in either
 
 #### Scenario: Pick a called skill
-- **WHEN** the user picks a ticked skill again
-- **THEN** its call leaves the draft and the tick goes
+- **WHEN** the user picks a called skill again
+- **THEN** its call leaves the draft and the mark goes
 
 ### Requirement: Slash menu
 Typing "/" at the start of the draft or after a space SHALL open a menu above the composer. Its "Skill sets" caption and hint SHALL stay on top, and under them one scrolling body SHALL list the skill list with "Manage skill sets...". The knowledge bases and the data sources SHALL NOT be listed there: they are in the "+" menu.
@@ -84,7 +84,7 @@ Each skill set in the Skill sets list and in the slash menu SHALL end with a bin
 - **THEN** the draft reads "hi /"
 
 #### Scenario: A call shared with another set
-- **WHEN** two sets each hold a ticked skill named "summary" and the user removes one of the sets
+- **WHEN** two sets each hold a called skill named "summary" and the user removes one of the sets
 - **THEN** one "/summary" call leaves the draft and the other stays
 
 ### Requirement: Knowledge bases list

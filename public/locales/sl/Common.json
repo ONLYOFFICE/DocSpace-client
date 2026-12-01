@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Kopirajte celoten naslov, vključno z delom za znakom #, in ga znova odprite.",
   "PrivateLinkNeedsEndDate": "Povezava brez gesla potrebuje končni datum.",
   "PrivateLinkNotReady": "Povezava še ni pripravljena: njene datoteke se še pripravljajo. Poskusite znova pozneje.",
+  "PrivateLinkNotSaved": "Povezave ni bilo mogoče ustvariti. Poskusite znova.",
   "PrivateLinkPasswordFixed": "Geslo povezave se nastavi ob njeni ustvaritvi in ga ni mogoče prikazati ali spremeniti. Če želite uporabiti drugo geslo, ustvarite novo povezavo.",
   "PrivateLinkPreparing": "Priprava povezave: {{processed}} od {{total}} datotek",
   "PrivateLinkRevokeDescription": "Povezava bo prenehala delovati. Vse, kar je bilo prek nje že odprto ali preneseno, ostane pri ljudeh, ki so to odprli.",

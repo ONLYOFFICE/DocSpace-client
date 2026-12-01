@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Kopiraj celu adresu, uključujući deo posle znaka #, i otvori je ponovo.",
   "PrivateLinkNeedsEndDate": "Linku bez lozinke potreban je datum isteka.",
   "PrivateLinkNotReady": "Link još nije spreman: njegove datoteke se još pripremaju. Pokušaj ponovo kasnije.",
+  "PrivateLinkNotSaved": "Link nije mogao da bude napravljen. Pokušaj ponovo.",
   "PrivateLinkPasswordFixed": "Lozinka linka se postavlja pri njegovom pravljenju i ne može da se prikaže niti promeni. Da bi koristio drugu lozinku, napravi novi link.",
   "PrivateLinkPreparing": "Priprema linka: {{processed}} od {{total}} datoteka",
   "PrivateLinkRevokeDescription": "Link će prestati da radi. Sve što je već otvoreno ili preuzeto preko njega ostaje kod osoba koje su to otvorile.",

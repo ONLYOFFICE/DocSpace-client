@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Skopiuj cały adres wraz z częścią po znaku # i otwórz go ponownie.",
   "PrivateLinkNeedsEndDate": "Link bez hasła musi mieć datę końcową.",
   "PrivateLinkNotReady": "Link nie jest jeszcze gotowy: jego pliki są nadal przygotowywane. Spróbuj ponownie później.",
+  "PrivateLinkNotSaved": "Nie udało się utworzyć linku. Spróbuj ponownie.",
   "PrivateLinkPasswordFixed": "Hasło linku jest ustawiane podczas jego tworzenia i nie można go wyświetlić ani zmienić. Aby użyć innego hasła, utwórz nowy link.",
   "PrivateLinkPreparing": "Przygotowywanie linku: {{processed}} z {{total}} plików",
   "PrivateLinkRevokeDescription": "Link przestanie działać. Wszystko, co zostało już przez niego otwarte lub pobrane, pozostaje u osób, które to otworzyły.",

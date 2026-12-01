@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Copie o endereço inteiro, incluindo a parte depois de #, e abra-o novamente.",
   "PrivateLinkNeedsEndDate": "Um link sem senha precisa de uma data de término.",
   "PrivateLinkNotReady": "O link ainda não está pronto: seus arquivos ainda estão sendo preparados. Tente novamente mais tarde.",
+  "PrivateLinkNotSaved": "Não foi possível criar o link. Tente novamente.",
   "PrivateLinkPasswordFixed": "A senha de um link é definida quando o link é criado e não pode ser exibida nem alterada. Para usar outra senha, crie um novo link.",
   "PrivateLinkPreparing": "Preparando o link: {{processed}} de {{total}} arquivos",
   "PrivateLinkRevokeDescription": "O link deixará de funcionar. Tudo o que já foi aberto ou baixado por meio dele permanece com as pessoas que o abriram.",

@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Hãy sao chép toàn bộ địa chỉ, kể cả phần sau dấu #, rồi mở lại.",
   "PrivateLinkNeedsEndDate": "Liên kết không có mật khẩu cần có ngày kết thúc.",
   "PrivateLinkNotReady": "Liên kết chưa sẵn sàng: các tệp của liên kết vẫn đang được chuẩn bị. Hãy thử lại sau.",
+  "PrivateLinkNotSaved": "Không thể tạo liên kết. Hãy thử lại.",
   "PrivateLinkPasswordFixed": "Mật khẩu của liên kết được đặt khi tạo liên kết và không thể hiển thị hay thay đổi. Để dùng mật khẩu khác, hãy tạo liên kết mới.",
   "PrivateLinkPreparing": "Đang chuẩn bị liên kết: {{processed}} trên {{total}} tệp",
   "PrivateLinkRevokeDescription": "Liên kết sẽ ngừng hoạt động. Mọi thứ đã được mở hoặc tải xuống qua liên kết vẫn thuộc về những người đã mở.",

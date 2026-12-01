@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "# işaretinden sonraki kısım dahil adresin tamamını kopyalayıp yeniden açın.",
   "PrivateLinkNeedsEndDate": "Parolası olmayan bir bağlantının bitiş tarihi olmalıdır.",
   "PrivateLinkNotReady": "Bağlantı henüz hazır değil: dosyaları hâlâ hazırlanıyor. Daha sonra yeniden deneyin.",
+  "PrivateLinkNotSaved": "Bağlantı oluşturulamadı. Yeniden deneyin.",
   "PrivateLinkPasswordFixed": "Bağlantının parolası bağlantı oluşturulurken belirlenir ve gösterilemez veya değiştirilemez. Başka bir parola kullanmak için yeni bir bağlantı oluşturun.",
   "PrivateLinkPreparing": "Bağlantı hazırlanıyor: {{processed}} / {{total}} dosya",
   "PrivateLinkRevokeDescription": "Bağlantı çalışmayı durduracak. Bağlantı üzerinden daha önce açılan veya indirilen her şey, onu açan kişilerde kalır.",

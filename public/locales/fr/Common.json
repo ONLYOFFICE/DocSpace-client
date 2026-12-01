@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Copiez l'adresse entière, y compris la partie après #, et ouvrez-la de nouveau.",
   "PrivateLinkNeedsEndDate": "Un lien sans mot de passe doit avoir une date de fin.",
   "PrivateLinkNotReady": "Le lien n'est pas encore prêt : ses fichiers sont en cours de préparation. Réessayez plus tard.",
+  "PrivateLinkNotSaved": "Le lien n'a pas pu être créé. Réessayez.",
   "PrivateLinkPasswordFixed": "Le mot de passe d'un lien est défini à la création du lien et ne peut être ni affiché ni modifié. Pour utiliser un autre mot de passe, créez un nouveau lien.",
   "PrivateLinkPreparing": "Préparation du lien : {{processed}} fichiers sur {{total}}",
   "PrivateLinkRevokeDescription": "Le lien cessera de fonctionner. Tout ce qui a déjà été ouvert ou téléchargé par son intermédiaire reste entre les mains des personnes qui l'ont ouvert.",

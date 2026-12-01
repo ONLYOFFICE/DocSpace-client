@@ -1967,6 +1967,7 @@
   "PrivateLinkIncompleteHint": "Copy the whole address, including the part after #, and open it again.",
   "PrivateLinkNeedsEndDate": "A link without a password needs an end date.",
   "PrivateLinkNotReady": "The link is not ready yet: its files are still being prepared. Try again later.",
+  "PrivateLinkNotSaved": "The link could not be created. Try again.",
   "PrivateLinkPasswordFixed": "The password of a link is set when the link is created and cannot be shown or changed. To use another password, create a new link.",
   "PrivateLinkPreparing": "Preparing the link: {{processed}} of {{total}} files",
   "PrivateLinkRevokeDescription": "The link will stop working. Anything already opened or downloaded through it stays with the people who opened it.",

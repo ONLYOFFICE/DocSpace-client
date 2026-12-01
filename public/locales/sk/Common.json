@@ -1973,6 +1973,7 @@
   "PrivateLinkIncompleteHint": "Skopírujte celú adresu vrátane časti za znakom # a otvorte ju znova.",
   "PrivateLinkNeedsEndDate": "Odkaz bez hesla musí mať dátum ukončenia platnosti.",
   "PrivateLinkNotReady": "Odkaz ešte nie je pripravený: jeho súbory sa stále pripravujú. Skúste to neskôr.",
+  "PrivateLinkNotSaved": "Odkaz sa nepodarilo vytvoriť. Skúste to znova.",
   "PrivateLinkPasswordFixed": "Heslo odkazu sa nastavuje pri jeho vytvorení a nie je možné ho zobraziť ani zmeniť. Ak chcete použiť iné heslo, vytvorte nový odkaz.",
   "PrivateLinkPreparing": "Príprava odkazu: {{processed}} z {{total}} súborov",
   "PrivateLinkRevokeDescription": "Odkaz prestane fungovať. Všetko, čo už bolo jeho prostredníctvom otvorené alebo stiahnuté, zostane ľuďom, ktorí to otvorili.",

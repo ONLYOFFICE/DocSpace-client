@@ -44,14 +44,20 @@ import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import styles from "./StyledComponent.module.scss";
 import { QuotaPerRoomComponentSection } from "./sub-components/QuotaPerRoom";
 import { QuotaPerUserComponentSection } from "./sub-components/QuotaPerUser";
+import { QuotaPerAIChatComponentSection } from "./sub-components/QuotaPerAIChat";
 import MobileQuotasComponent from "./sub-components/MobileQuotas";
 
-const QuotaPerItemsComponent = ({ isStatisticsAvailable, showRoomQuota }) => {
+const QuotaPerItemsComponent = ({
+  isStatisticsAvailable,
+  showRoomQuota,
+  showAIChatQuota,
+}) => {
   if (isMobile())
     return (
       <MobileQuotasComponent
         isDisabled={!isStatisticsAvailable}
         showRoomQuota={showRoomQuota}
+        showAIChatQuota={showAIChatQuota}
       />
     );
 
@@ -59,6 +65,7 @@ const QuotaPerItemsComponent = ({ isStatisticsAvailable, showRoomQuota }) => {
     <>
       {showRoomQuota ? <QuotaPerRoomComponentSection /> : null}
       <QuotaPerUserComponentSection />
+      {showAIChatQuota ? <QuotaPerAIChatComponentSection /> : null}
     </>
   );
 };
@@ -66,7 +73,12 @@ const QuotaPerItemsComponent = ({ isStatisticsAvailable, showRoomQuota }) => {
 const QuotasComponent = (props) => {
   const { t } = useTranslation("Settings");
 
-  const { isStatisticsAvailable, storageManagementUrl, isAppInstalled } = props;
+  const {
+    isStatisticsAvailable,
+    storageManagementUrl,
+    isAppInstalled,
+    aiServicesEnabled,
+  } = props;
 
   // A quota for a section switched off in Settings -> Apps has nothing to
   // apply to. Read during render so the observer re-renders once the apps
@@ -85,7 +97,10 @@ const QuotasComponent = (props) => {
         ) : null}
       </div>
       <Text className="quotas_description">
-        {t("Settings:QuotasDescription")}{" "}
+        {/* With AI on, the page also sets the AI Chat quota. */}
+        {aiServicesEnabled
+          ? t("Settings:QuotasDescriptionWithAIChat")
+          : t("Settings:QuotasDescription")}{" "}
         {storageManagementUrl ? (
           <Link
             tag="a"
@@ -103,6 +118,8 @@ const QuotasComponent = (props) => {
       <QuotaPerItemsComponent
         isStatisticsAvailable={isStatisticsAvailable}
         showRoomQuota={showRoomQuota}
+        // The AI Chat section exists only while AI is switched on.
+        showAIChatQuota={aiServicesEnabled}
       />
     </div>
   );
@@ -110,11 +127,12 @@ const QuotasComponent = (props) => {
 
 export default inject(({ currentQuotaStore, settingsStore, appsStore }) => {
   const { isStatisticsAvailable } = currentQuotaStore;
-  const { storageManagementUrl } = settingsStore;
+  const { storageManagementUrl, aiServicesEnabled } = settingsStore;
 
   return {
     isStatisticsAvailable,
     storageManagementUrl,
+    aiServicesEnabled,
     isAppInstalled: appsStore.isInstalled,
   };
 })(observer(QuotasComponent));

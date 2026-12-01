@@ -21,7 +21,7 @@ export const detailsProps = (selection: Record<string, unknown>) => ({
   isVisitor: false,
   isCollaborator: false,
   isAdmin: true,
-  isDefaultRoomsQuotaSet: true,
+  isDefaultQuotaSetForRoomType: () => true,
   openUser: () => undefined,
   getInfoPanelItemIcon: () => "",
   getLogoCoverModel: () => [],

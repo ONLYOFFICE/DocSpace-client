@@ -510,6 +510,13 @@ export const settingsTree = [
             link: "quota-per-user",
             tKey: "QuotaPerUser",
           },
+          {
+            id: "portal-settings_catalog-storageManagement_quota-per-ai-chat",
+            key: "6-0-3",
+            icon: "",
+            link: "quota-per-ai-chat",
+            tKey: "QuotaPerAIChat",
+          },
         ],
       },
     ],

@@ -613,6 +613,8 @@ self: FilesActionStore,
           operation,
           operationId,
         });
+        // A removed AI section room frees a place under the aiagent limit.
+        self.currentQuotaStore.refreshAIAgentsCount();
       })
       .then(() => {
         toastr.success(

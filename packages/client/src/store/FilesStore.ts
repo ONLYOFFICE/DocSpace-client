@@ -2007,9 +2007,10 @@ class FilesStore {
 
   get hasRoomsToResetQuota() {
     const canResetCustomQuota = (item: TItem) => {
-      const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+      const { isDefaultQuotaSetForRoomType } =
+        this.authStore.currentQuotaStore;
 
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       if (item.providerKey) return false;
 
@@ -2024,10 +2025,11 @@ class FilesStore {
   }
 
   get hasRoomsToDisableQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
+    // A room of the AI section follows the AI Chat quota setting.
     const canDisableQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };
@@ -2040,10 +2042,10 @@ class FilesStore {
   }
 
   get hasRoomsToChangeQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
     const canChangeQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };

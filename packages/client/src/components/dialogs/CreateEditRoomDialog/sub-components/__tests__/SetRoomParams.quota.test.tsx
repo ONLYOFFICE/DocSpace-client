@@ -71,8 +71,8 @@ function renderTemplateSettings(type: RoomsType) {
         setRoomCoverDialogProps: vi.fn(),
       }}
       currentQuotaStore={{
-        isDefaultRoomsQuotaSet: true,
-        defaultRoomsQuota: 1048576,
+        isDefaultQuotaSetForRoomType: () => true,
+        defaultQuotaForRoomType: () => 1048576,
       }}
       filesStore={{}}
       infoPanelStore={{ infoPanelSelection: {}, getInfoPanelItemIcon: vi.fn() }}

@@ -100,6 +100,8 @@
   "AgentRenamed": "Agent <1>«{{oldRoomTitle}}»</1> heeft de naam veranderd naar <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "De agent is opgeslagen zonder \"{{roomName}}\": alleen iemand die deze kamer kan beheren, kan deze aan een agent toevoegen.",
   "AgentsNumber": "{{agentsCount}} agenten",
+  "AgentSpaceQuotaExceeded": "Ruimtequota van de agent overschreden ({{size}}).",
+  "AgentStorageLimitExceeded": "Opslaglimiet van de agent overschreden (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent losgemaakt",
   "Agents": "Agenten",
   "AgentsPinned": "Agenten vastgepind: {{count}}",

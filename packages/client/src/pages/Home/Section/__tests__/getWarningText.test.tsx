@@ -41,7 +41,7 @@ import { getWarningText } from "../getWarningText";
 const t = ((key: string) => key) as never;
 
 // The i18n key of the <Trans> the warning is.
-const exceeded = (aiHubRoomKind?: "skillSet" | "knowledgeBase" | null) =>
+const exceeded = (aiHubRoomKind?: "skillSet" | "knowledgeBase" | "agent" | null) =>
   (
     getWarningText({
       t,
@@ -64,5 +64,9 @@ describe("getWarningText: storage limit exceeded", () => {
       "Common:KnowledgeBaseStorageLimitExceeded",
     );
     expect(exceeded("skillSet")).toBe("Common:SkillSetStorageLimitExceeded");
+  });
+
+  it("names an agent, not a room, inside AI Chat", () => {
+    expect(exceeded("agent")).toBe("Common:AgentStorageLimitExceeded");
   });
 });

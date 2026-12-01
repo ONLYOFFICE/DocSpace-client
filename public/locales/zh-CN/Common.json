@@ -100,6 +100,8 @@
   "AgentRenamed": "智能体<1>«{{oldRoomTitle}}»</1>已重命名为<2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "智能体已保存，但未包含“{{roomName}}”：只有能够管理此房间的人才能将其添加到智能体。",
   "AgentsNumber": "{{agentsCount}} 个智能体",
+  "AgentSpaceQuotaExceeded": "已超出智能体空间配额({{size}})。",
+  "AgentStorageLimitExceeded": "智能体存储限制已超出 (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "智能体已取消置顶",
   "Agents": "智能体",
   "AgentsPinned": "已置顶的智能体：{{count}}",

@@ -100,6 +100,8 @@
   "AgentRenamed": "에이전트 <1>«{{oldRoomTitle}}»</1>을(를) <2>«{{roomTitle}}»</2>로 이름이 변경되었습니다.",
   "AgentRoomNotLinked": "에이전트가 \"{{roomName}}\" 없이 저장되었습니다. 이 방을 관리할 수 있는 사용자만 에이전트에 추가할 수 있습니다.",
   "AgentsNumber": "에이전트 {{agentsCount}}개",
+  "AgentSpaceQuotaExceeded": "에이전트 공간 할당량을 초과했습니다({{size}}).",
+  "AgentStorageLimitExceeded": "에이전트 저장 공간 제한을 초과했습니다 (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "에이전트의 고정이 해제되었습니다",
   "Agents": "에이전트",
   "AgentsPinned": "고정된 에이전트: {{count}}",

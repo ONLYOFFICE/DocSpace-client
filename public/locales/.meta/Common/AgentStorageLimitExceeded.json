@@ -1,0 +1,22 @@
+{
+  "key_path": "AgentStorageLimitExceeded",
+  "content": "Agent storage limit exceeded (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+  "content_en_sha1_hash": "e19f467e39af47be5ff481e3e68872559ec23826",
+  "created_at": "2026-12-01T16:00:00.000Z",
+  "updated_at": "2026-12-01T16:00:00.000Z",
+  "comment": {
+    "text": "Warning in the header of an open AI agent whose files have reached its storage quota; {{usedSpace}} is the used space and {{quotaLimit}} the quota, both with units, and <1> makes the fraction bold.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T16:00:00.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

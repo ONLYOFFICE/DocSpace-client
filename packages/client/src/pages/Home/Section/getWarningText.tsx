@@ -47,7 +47,7 @@ interface GetWarningTextParams {
   roomUsedSpace?: number;
   roomQuotaLimit?: number;
   /** The AI section room the folder is in: the warning names it, not a room. */
-  aiHubRoomKind?: "skillSet" | "knowledgeBase" | null;
+  aiHubRoomKind?: "skillSet" | "knowledgeBase" | "agent" | null;
 }
 
 export const getWarningText = ({
@@ -93,6 +93,15 @@ export const getWarningText = ({
       return (
         <Trans
           i18nKey="Common:KnowledgeBaseStorageLimitExceeded"
+          values={values}
+          components={components}
+        />
+      );
+
+    if (aiHubRoomKind === "agent")
+      return (
+        <Trans
+          i18nKey="Common:AgentStorageLimitExceeded"
           values={values}
           components={components}
         />

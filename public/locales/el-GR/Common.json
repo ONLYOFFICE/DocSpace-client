@@ -100,6 +100,8 @@
   "AgentRenamed": "Agent <1>«{{oldRoomTitle}}»</1> μετονομάστηκε σε <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Ο πράκτορας αποθηκεύτηκε χωρίς το «{{roomName}}»: μόνο όποιος μπορεί να διαχειρίζεται αυτό το δωμάτιο μπορεί να το προσθέσει σε πράκτορα.",
   "AgentsNumber": "{{agentsCount}} πράκτορες",
+  "AgentSpaceQuotaExceeded": "Υπέρβαση της ποσόστωσης χώρου του πράκτορα ({{size}}).",
+  "AgentStorageLimitExceeded": "Το όριο αποθήκευσης του πράκτορα ξεπεράστηκε (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Ο πράκτορας ξεκαρφιτσώθηκε",
   "Agents": "Πράκτορες",
   "AgentsPinned": "Καρφιτσωμένοι πράκτορες: {{count}}",

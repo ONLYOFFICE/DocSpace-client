@@ -100,6 +100,8 @@
   "AgentRenamed": "تمت إعادة تسمية الوكيل <1>«{{oldRoomTitle}}»</1> إلى <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "تم حفظ الوكيل بدون \"{{roomName}}\": يمكن فقط لمن يستطيع إدارة هذه الغرفة إضافتها إلى وكيل.",
   "AgentsNumber": "الوكلاء: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "تم تجاوز حصة مساحة الوكيل ({{size}}).",
+  "AgentStorageLimitExceeded": "تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "تم إلغاء تثبيت الوكيل",
   "Agents": "الوكلاء",
   "AgentsPinned": "الوكلاء المثبتون: {{count}}",

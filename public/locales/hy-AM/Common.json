@@ -100,6 +100,8 @@
   "AgentRenamed": "Գործակալ <1>«{{oldRoomTitle}}»-ը</1> վերանվանվել է <2>«{{roomTitle}}»-ի</2>",
   "AgentRoomNotLinked": "Գործակալը պահպանվեց առանց «{{roomName}}» սենյակի։ Այս սենյակը գործակալին կարող է ավելացնել միայն նա, ով կարող է կառավարել այն։",
   "AgentsNumber": "{{agentsCount}} գործակալ",
+  "AgentSpaceQuotaExceeded": "Գործակալի տարածքի քվոտան գերազանցվել է ({{size}}):",
+  "AgentStorageLimitExceeded": "Գործակալի պահեստի սահմանաչափը գերազանցվել է (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Գործակալն ապաամրացվեց",
   "Agents": "Գործակալներ",
   "AgentsPinned": "Ամրացված գործակալներ՝ {{count}}",

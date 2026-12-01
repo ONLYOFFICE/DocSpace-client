@@ -100,6 +100,8 @@
   "AgentRenamed": "Агент <1>«{{oldRoomTitle}}»</1> преименуван на <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Агентът беше запазен без „{{roomName}}“: само някой, който може да управлява тази стая, може да я добави към агент.",
   "AgentsNumber": "Агенти: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "Квотата за пространство на агента е надвишена ({{size}}).",
+  "AgentStorageLimitExceeded": "Превишен е лимитът за съхранение на агента (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Агентът е откачен",
   "Agents": "Агенти",
   "AgentsPinned": "Фиксирани агенти: {{count}}",

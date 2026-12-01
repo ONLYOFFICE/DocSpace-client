@@ -100,6 +100,8 @@
   "AgentRenamed": "Агент <1>«{{oldRoomTitle}}»</1> перейменовано на <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Агента збережено без кімнати «{{roomName}}»: додати її до агента може лише той, хто може керувати цією кімнатою.",
   "AgentsNumber": "Агентів: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "Перевищено квоту простору агента ({{size}}).",
+  "AgentStorageLimitExceeded": "Перевищено ліміт сховища агента (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Агента відкріплено",
   "Agents": "Агенти",
   "AgentsPinned": "Закріплено агентів: {{count}}",

@@ -100,6 +100,8 @@
   "AgentRenamed": "Aģents <1>«{{oldRoomTitle}}»</1> pārdēvēts par <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Aģents tika saglabāts bez “{{roomName}}”: šo telpu aģentam var pievienot tikai tas, kurš var to pārvaldīt.",
   "AgentsNumber": "Aģenti: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "Pārsniegta aģenta vietas kvota ({{size}}).",
+  "AgentStorageLimitExceeded": "Aģenta krātuves ierobežojums pārsniegts (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Aģents ir atsprausts",
   "Agents": "Aģenti",
   "AgentsPinned": "Piespraustie aģenti: {{count}}",

@@ -602,7 +602,7 @@ class SelectedFolderStore {
    * The AI section room the folder is in, by its room type or, for a folder
    * inside it, by the parent's folder type: its storage warning names it.
    */
-  get aiHubRoomKind(): "skillSet" | "knowledgeBase" | null {
+  get aiHubRoomKind(): "skillSet" | "knowledgeBase" | "agent" | null {
     if (this.rootFolderType !== FolderType.AiHub) return null;
 
     if (
@@ -617,12 +617,19 @@ class SelectedFolderStore {
     )
       return "knowledgeBase";
 
+    // An agent takes its storage quota from the same AI Chat setting.
+    if (
+      this.roomType === RoomsType.AiProjectRoom ||
+      this.parentRoomType === FolderType.AiProjectRoom
+    )
+      return "agent";
+
     return null;
   }
 
   get isRoomStorageQuotaExceeded() {
-    // A skill set and a knowledge base have a storage quota as a room does
-    // (the AI Chat quota setting).
+    // A skill set, a knowledge base and an agent have a storage quota as a
+    // room does (the AI Chat quota setting).
     if (this.rootFolderType !== FolderType.Rooms && !this.aiHubRoomKind)
       return false;
 

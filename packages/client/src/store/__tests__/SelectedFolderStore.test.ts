@@ -244,6 +244,20 @@ describe("SelectedFolderStore.isRoomStorageQuotaExceeded", () => {
     expect(store.isRoomStorageQuotaExceeded).toBe(true);
   });
 
+  it("is true for an agent that reached its quota, and names it", () => {
+    const store = createStore();
+
+    openRoom(store, {
+      rootFolderType: FolderType.AiHub,
+      roomType: RoomsType.AiProjectRoom,
+      quotaLimit: 1024,
+      usedSpace: 2048,
+    });
+
+    expect(store.aiHubRoomKind).toBe("agent");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
   it("names no AI room outside the AI section", () => {
     const store = createStore();
 

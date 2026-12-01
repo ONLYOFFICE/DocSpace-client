@@ -100,6 +100,8 @@
   "AgentRenamed": "Agent <1>«{{oldRoomTitle}}»</1> preimenovan u <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Agent je sačuvan bez „{{roomName}}“: samo neko ko može da upravlja ovom sobom može da je doda agentu.",
   "AgentsNumber": "Agenti: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "Kvota prostora agenta prekoračena ({{size}}).",
+  "AgentStorageLimitExceeded": "Granica skladištenja agenta je prekoračena (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent otkačen",
   "Agents": "Agenti",
   "AgentsPinned": "Zakačeni agenti: {{count}}",

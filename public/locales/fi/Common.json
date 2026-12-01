@@ -100,6 +100,8 @@
   "AgentRenamed": "Agentti <1>«{{oldRoomTitle}}»</1> nimennettiin uudelleen <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Agentti tallennettiin ilman huonetta \"{{roomName}}\": vain huonetta hallitseva käyttäjä voi lisätä sen agenttiin.",
   "AgentsNumber": "{{agentsCount}} agenttia",
+  "AgentSpaceQuotaExceeded": "Agentin tilakiintiö ylitetty ({{size}}).",
+  "AgentStorageLimitExceeded": "Agentin tallennustilan raja ylitetty (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agentti irrotettu",
   "Agents": "Agentit",
   "AgentsPinned": "Agentteja kiinnitetty: {{count}}",

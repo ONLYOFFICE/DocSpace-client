@@ -100,6 +100,8 @@
   "AgentRenamed": "Agente <1>«{{oldRoomTitle}}»</1> renomeado para <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "O agente foi salvo sem \"{{roomName}}\": somente quem pode gerenciar esta sala pode adicioná-la a um agente.",
   "AgentsNumber": "{{agentsCount}} agentes",
+  "AgentSpaceQuotaExceeded": "Cota de espaço do agente excedida ({{size}}).",
+  "AgentStorageLimitExceeded": "Limite de armazenamento do agente excedido (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agente desafixado",
   "Agents": "Agentes",
   "AgentsPinned": "Agentes fixados: {{count}}",

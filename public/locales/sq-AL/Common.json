@@ -100,6 +100,8 @@
   "AgentRenamed": "Agjenti <1>«{{oldRoomTitle}}»</1> u riemërua në <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Agjenti u ruajt pa \"{{roomName}}\": vetëm dikush që mund ta menaxhojë këtë dhomë mund ta shtojë atë te një agjent.",
   "AgentsNumber": "{{agentsCount}} agjentë",
+  "AgentSpaceQuotaExceeded": "Kuota e hapësirës së agjentit u tejkalua ({{size}}).",
+  "AgentStorageLimitExceeded": "Kufizimi i hapësirës së ruajtjes së agjentit u kalua (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agjenti u zhgozhdua",
   "Agents": "Agjentët",
   "AgentsPinned": "Agjentët e gozhduar: {{count}}",

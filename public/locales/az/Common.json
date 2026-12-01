@@ -100,6 +100,8 @@
   "AgentRenamed": "Agent <1>«{{oldRoomTitle}}»</1> adını <2>«{{roomTitle}}»</2> adınadək dəyişdi",
   "AgentRoomNotLinked": "Agent \"{{roomName}}\" olmadan saxlanıldı: bu otağı agentə yalnız onu idarə edə bilən şəxs əlavə edə bilər.",
   "AgentsNumber": "{{agentsCount}} agent",
+  "AgentSpaceQuotaExceeded": "Agentin sahə kvotası aşılıb ({{size}}).",
+  "AgentStorageLimitExceeded": "Agentin saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent sabitləmədən çıxarıldı",
   "Agents": "Agentlər",
   "AgentsPinned": "Agentlər sabitləndi: {{count}}",

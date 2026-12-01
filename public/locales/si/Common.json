@@ -100,6 +100,8 @@
   "AgentRenamed": "නියෝජිතයා <1>«{{oldRoomTitle}}»</1><2>«{{roomTitle}}»</2> ලෙස නැවත නම් කරන ලදී",
   "AgentRoomNotLinked": "නියෝජිතයා \"{{roomName}}\" නොමැතිව සුරකින ලදී: මෙම කාමරය නියෝජිතයෙකුට එක් කළ හැක්කේ එය කළමනාකරණය කළ හැකි අයෙකුට පමණි.",
   "AgentsNumber": "නියෝජිතයන් {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "නියෝජිතයාගේ අවකාශ කෝටාව ඉක්මවා ගියේය ({{size}}).",
+  "AgentStorageLimitExceeded": "නියෝජිතයාගේ ගබඩා සීමාව ඉක්මවා ඇත (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "නියෝජිතයා ගැළවිණි",
   "Agents": "නියෝජිතයන්",
   "AgentsPinned": "ඇමිණු නියෝජිතයන්: {{count}}",

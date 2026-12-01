@@ -100,6 +100,8 @@
   "AgentRenamed": "Sala <1>«{{oldRoomTitle}}»</1> a agentului a fost redenumită <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "Agentul a fost salvat fără „{{roomName}}”: doar cineva care poate gestiona această sală o poate adăuga la un agent.",
   "AgentsNumber": "Agenți: {{agentsCount}}",
+  "AgentSpaceQuotaExceeded": "Cota de spațiu a agentului a fost depășită ({{size}}).",
+  "AgentStorageLimitExceeded": "Limita de stocare a agentului depășită (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Fixarea agentului a fost anulată",
   "Agents": "Agenți",
   "AgentsPinned": "Agenți fixați: {{count}}",

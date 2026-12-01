@@ -100,6 +100,8 @@
   "AgentRenamed": "Temsilci <1>«{{oldRoomTitle}}»</1> adını <2>«{{roomTitle}}»</2> olarak değiştirdi",
   "AgentRoomNotLinked": "Ajan \"{{roomName}}\" olmadan kaydedildi: bu odayı bir ajana yalnızca odayı yönetebilen biri ekleyebilir.",
   "AgentsNumber": "{{agentsCount}} ajan",
+  "AgentSpaceQuotaExceeded": "Ajan alanı kotası aşıldı ({{size}}).",
+  "AgentStorageLimitExceeded": "Ajan depolama limiti aşıldı (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Ajanın sabitlemesi kaldırıldı",
   "Agents": "Ajanlar",
   "AgentsPinned": "Sabitlenen ajanlar: {{count}}",

@@ -100,6 +100,8 @@
   "AgentRenamed": "<1>«{{oldRoomTitle}}»</1>エージェントが<2>«{{roomTitle}}»</2>に名前変更されました",
   "AgentRoomNotLinked": "エージェントは「{{roomName}}」なしで保存されました。このルームをエージェントに追加できるのは、ルームを管理できるユーザーのみです。",
   "AgentsNumber": "{{agentsCount}} 件のエージェント",
+  "AgentSpaceQuotaExceeded": "エージェントの容量制限を超えています({{size}})。",
+  "AgentStorageLimitExceeded": "エージェントのストレージ容量が上限を超過しました (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "エージェントの固定を解除しました",
   "Agents": "エージェント",
   "AgentsPinned": "固定したエージェント：{{count}}",

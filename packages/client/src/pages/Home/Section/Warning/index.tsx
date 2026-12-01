@@ -49,7 +49,7 @@ type InjectedProps = {
   isRoomStorageQuotaExceeded: boolean;
   selectedFolderUsedSpace?: number;
   selectedFolderQuotaLimit?: number;
-  aiHubRoomKind?: "skillSet" | "knowledgeBase" | null;
+  aiHubRoomKind?: "skillSet" | "knowledgeBase" | "agent" | null;
   showHeaderLoader?: boolean;
 };
 

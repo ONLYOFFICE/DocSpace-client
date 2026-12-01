@@ -100,6 +100,8 @@
   "AgentRenamed": "ຕົວແທນ <1>«{{oldRoomTitle}}»</1> ໄດ້ປ່ຽນຊື່ເປັນ <2>«{{roomTitle}}»</2>",
   "AgentRoomNotLinked": "ຕົວແທນຖືກບັນທຶກໂດຍບໍ່ມີ \"{{roomName}}\": ມີແຕ່ຜູ້ທີ່ສາມາດຈັດການຫ້ອງນີ້ເທົ່ານັ້ນທີ່ສາມາດເພີ່ມມັນໃສ່ຕົວແທນໄດ້.",
   "AgentsNumber": "{{agentsCount}} ຕົວແທນ",
+  "AgentSpaceQuotaExceeded": "ໂຄຕ້າພື້ນທີ່ຂອງຕົວແທນເກີນແລ້ວ ({{size}}).",
+  "AgentStorageLimitExceeded": "ຂີດຈຳກັດການເກັບຂໍ້ມູນຂອງຕົວແທນເກີນແລ້ວ (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "ຖອດປັກໝຸດຕົວແທນແລ້ວ",
   "Agents": "ຕົວແທນ",
   "AgentsPinned": "ປັກໝຸດຕົວແທນ: {{count}}",

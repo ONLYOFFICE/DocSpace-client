@@ -336,13 +336,15 @@ test.describe("AI chat composer: the default agent", () => {
     await openPlusMenu(page);
 
     // Skill sets and Knowledge bases in one group, Data sources in the
-    // next, then the web search switch.
+    // next, then web search. It is not set up on this portal, so its row
+    // offers to set it up and there is no switch.
     const order = [
       "attachment-menu-skills",
       "attachment-menu-knowledge",
       "attachment-menu-data-sources",
-      "attachment-menu-web-search",
+      "attachment-menu-set-up-web-search",
     ];
+    await expect(page.getByTestId("attachment-menu-web-search")).toHaveCount(0);
     const tops: number[] = [];
     for (const id of order) {
       const box = await page.getByTestId(id).boundingBox();
@@ -903,7 +905,7 @@ test.describe("AI chat composer: a chat on an agent", () => {
     if (overrides.length > 0) mockRequest.use(...overrides);
     await dismissModelUpdatedNotice(page, owner ? OWNER_ID : ROOM_ADMIN_ID);
     await page.goto(`${baseUrl}${agentUrl(agent.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await expect(input(page)).toBeVisible();
     return agent;
   };

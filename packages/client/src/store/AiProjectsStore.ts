@@ -745,8 +745,10 @@ class AiProjectsStore {
   createProject = async (data: TAiProjectRequest) => {
     const project = await createAiProject(data);
     showWarnings(project);
-    // The chat's agents menu offers the new project.
+    // The chat's agents menu offers the new project, and the sidebar lists
+    // it under Agents while it has room for it.
     void this.aiPresetsStore.fetchPresets();
+    this.treeFoldersStore?.syncAiHubRootProject(project);
     return project;
   };
 
@@ -760,6 +762,22 @@ class AiProjectsStore {
       const room = toAiProject((await removeLogoFromRoom(id)) as TAiProjectRoomDto);
       project = { ...room, aiProject: project.aiProject };
     }
+    return this.applyUpdatedProject(project);
+  };
+
+  /**
+   * Saves a new name alone, from Rename of the agent's menu: the model, the
+   * instructions and the linked rooms stay as the agent has them. `null`
+   * when the agent could not be read (a toast says why).
+   */
+  renameProject = async (id: number, title: string) => {
+    const current = await this.readProject(id);
+    if (!current) return null;
+    return this.applyUpdatedProject(await updateAiProject(id, { title }, current));
+  };
+
+  private applyUpdatedProject = (project: TAiProject) => {
+    const { id } = project;
     showWarnings(project);
     runInAction(() => {
       this.replaceProject(project);
@@ -767,10 +785,10 @@ class AiProjectsStore {
       if (this.formProject(id)) this.projectDialog = { mode: "edit", project };
     });
     if (this.isChatOn(id)) this.syncPreset(project);
-    // A rename shows in the chat's agents menu and, for a pinned project,
-    // under Agents in the sidebar.
+    // A rename shows in the chat's agents menu and, for a project the
+    // sidebar lists, under Agents.
     void this.aiPresetsStore.fetchPresets();
-    this.treeFoldersStore?.syncPinnedAiProject(project);
+    this.treeFoldersStore?.syncAiHubRootProject(project);
     return project;
   };
 
@@ -781,7 +799,7 @@ class AiProjectsStore {
     if (this.activeProject?.id === project.id) this.closeProject();
     // A left project leaves the sidebar and the chat's agents menu.
     void this.aiPresetsStore.fetchPresets();
-    this.treeFoldersStore?.removePinnedAiProject(project.id);
+    this.treeFoldersStore?.removeAiHubRootProject(project.id);
   };
 
   /** The owner hands the project over from the project form or its intro. */

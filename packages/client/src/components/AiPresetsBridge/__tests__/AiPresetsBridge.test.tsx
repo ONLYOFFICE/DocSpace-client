@@ -67,6 +67,7 @@ const openEditAiProject = vi.fn();
 const openAgentRooms = vi.fn();
 const changeSkillRooms = vi.fn();
 const inviteToRoom = vi.fn();
+const refreshAIAgentsCount = vi.fn();
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
 
 /** The slice of the panel store the bridge drives, observable so its reactions fire. */
@@ -265,6 +266,7 @@ const renderBridge = (
         userStore={{ user }}
         settingsStore={{ aiConfig, standalone: true, setAiReady }}
         paymentStore={{ isAIReady: false }}
+        currentQuotaStore={{ refreshAIAgentsCount }}
       >
         <AiPresetsBridge enabled={enabled} />
       </Provider>
@@ -795,6 +797,8 @@ describe("AiPresetsBridge", () => {
       act(() => action("delete")?.onClick());
       await act(async () => fireEvent.click(screen.getByTestId("delete-agent-confirm")));
       expect(api.deleteAiProject).toHaveBeenCalledWith(1);
+      // The server does not push the aiagent count: the delete re-reads it.
+      expect(refreshAIAgentsCount).toHaveBeenCalledTimes(1);
       expect(store.activePreset).toBeNull();
       expect(store.presets.some((p) => p.id === "1")).toBe(false);
       expect(aiChatStore.applyPreset).toHaveBeenLastCalledWith(

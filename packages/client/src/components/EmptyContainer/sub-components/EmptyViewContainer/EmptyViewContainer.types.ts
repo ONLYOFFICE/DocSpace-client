@@ -109,6 +109,8 @@ export interface InjectedEmptyViewContainerProps
   userId: string | undefined;
   isVisibleInfoPanel: boolean;
   isWarningRoomsDialog: boolean;
+  /** The plan's count of AI section rooms is used up, or the portal is unpaid. */
+  isWarningAIAgentsDialog: boolean;
   setVisibleInfoPanel: (arg: boolean) => void;
   setViewInfoPanel: TStore["infoPanelStore"]["setView"];
   isPublicRoom: boolean;

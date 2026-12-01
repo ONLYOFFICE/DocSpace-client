@@ -43,6 +43,10 @@ import {
   RoomsType,
 } from "@docspace/shared/enums";
 
+import type { TFileViewAccessibility } from "@docspace/shared/api/files/types";
+
+import { CONVERT_SIZE_LIMIT_BYTES } from "SRC_DIR/helpers/convertSizeLimit";
+
 import { createTestFilesStore } from "./testHarness";
 import type { TItem } from "../types";
 
@@ -167,5 +171,49 @@ describe("FilesStore.getFilesCount — regression", () => {
     store.folders = [];
     // filesCount(3) + folders.length(0) > 0 → folders.length (0)
     expect(store.getFilesCount()).toBe(0);
+  });
+});
+
+describe("FilesStore.sortedFiles - convert size limit", () => {
+  const convertible: TFileViewAccessibility = {
+    CanConvert: true,
+    CoAuhtoring: false,
+    ImageView: false,
+    MediaView: false,
+    MustConvert: false,
+    WebComment: false,
+    WebCustomFilterEditing: false,
+    WebEdit: false,
+    WebRestrictedEditing: false,
+    WebReview: false,
+    WebView: true,
+  };
+
+  const docx = (id: number, pureContentLength: number): TItem => ({
+    id,
+    fileExst: ".docx",
+    pureContentLength,
+    viewAccessibility: convertible,
+  });
+
+  it("offers no conversion formats for a file over the limit", () => {
+    const store = createTestFilesStore({
+      filesSettingsStore: {
+        isDiagram: () => false,
+        isDocument: (ext: string) => ext === ".docx",
+        isMasterFormExtension: () => false,
+        isPresentation: () => false,
+        isSpreadsheet: () => false,
+      },
+    });
+    store.setSelection([
+      docx(1, 1024 * 1024),
+      docx(2, CONVERT_SIZE_LIMIT_BYTES + 1),
+    ]);
+
+    const { documents, other } = store.sortedFiles;
+
+    expect(documents.map((item) => item.id)).toEqual([1]);
+    expect(other.map((item) => item.id)).toEqual([2]);
   });
 });

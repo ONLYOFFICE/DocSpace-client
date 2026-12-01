@@ -590,6 +590,24 @@ const PortalSettingsRoutes = {
       },
     },
     {
+      path: "management/disk-space/quota-per-ai-chat",
+      async lazy() {
+        const { QuotaPerAIChatComponentSection } = await componentLoader(
+          () =>
+            import("SRC_DIR/pages/PortalSettings/categories/storage-management/sub-components/QuotaPerAIChat"),
+        );
+
+        // A bookmark cannot open the quota of a section AI switched off.
+        return {
+          Component: () => (
+            <ProtectedAISettingsRoute>
+              <QuotaPerAIChatComponentSection />
+            </ProtectedAISettingsRoute>
+          ),
+        };
+      },
+    },
+    {
       path: "data-import",
       element: <ViewComponent />,
     },

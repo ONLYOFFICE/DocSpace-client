@@ -446,17 +446,20 @@ test.describe("AI chat composer: the default agent", () => {
     ).toBeVisible();
     await expect(list).not.toContainText("Added");
 
-    // The slash menu ticks it too.
+    // The slash menu takes it as called too, but draws no tick of its own:
+    // only the "+" menu's list does (ai-chat 1.0.2-progress.79).
     await closePlusMenu(page);
     await openSlashMenu(page);
+    await expect(skillRow(slashMenu(page), "Contract review")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
     await expect(
-      skillRow(slashMenu(page), "Contract review").getByTestId(
-        "composer-skills-menu-item-check",
-      ),
-    ).toBeVisible();
+      slashMenu(page).locator('[aria-checked="true"]'),
+    ).toHaveCount(1);
     await expect(
       slashMenu(page).getByTestId("composer-skills-menu-item-check"),
-    ).toHaveCount(1);
+    ).toHaveCount(0);
     await page.keyboard.press("Backspace");
 
     // Pick a called skill: its call leaves the draft and the tick goes.
@@ -742,7 +745,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Data sources list"
-  test("A room and a folder: two flat rows, the room first and the folder second, each with its remove control", async ({
+  test("A room and a folder: flat rows, the room first and the folder second, then the place the chat is open in, each with its remove control", async ({
     page,
     baseUrl,
     mockRequest,
@@ -762,9 +765,12 @@ test.describe("AI chat composer: the default agent", () => {
     const rows = list
       .getByTestId("attachment-menu-data-sources-item")
       .filter({ hasNotText: "Manage sources..." });
-    await expect(rows).toHaveCount(2);
+    // The chat is open in Rooms, and the place it is open in is kept among
+    // its data sources (`contextFolder`): the rounds are sent with it.
+    await expect(rows).toHaveCount(3);
     await expect(rows.nth(0)).toContainText(DESIGN_FOR_MARKETING.name);
     await expect(rows.nth(1)).toContainText(CONTRACTS_2026.name);
+    await expect(rows.nth(2)).toContainText("Rooms");
     for (const source of [DESIGN_FOR_MARKETING, CONTRACTS_2026]) {
       await expect(
         list.getByRole("button", { name: `Remove ${source.name}` }),

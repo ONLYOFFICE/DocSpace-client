@@ -130,7 +130,8 @@ const InjectedEmptyViewContainer = inject<
     authStore,
     filesStore,
   }): InjectedEmptyViewContainerProps => {
-    const { isWarningRoomsDialog } = currentQuotaStore;
+    const { isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
     const { isPublicRoom } = publicRoomStore;
     const { isFrame, logoText } = settingsStore;
@@ -191,6 +192,7 @@ const InjectedEmptyViewContainer = inject<
       userId,
       isPublicRoom,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
       inviteUser,
       setViewInfoPanel,
       onClickInviteUsers,

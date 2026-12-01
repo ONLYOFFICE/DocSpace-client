@@ -52,7 +52,9 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 }));
 
 vi.mock("@docspace/shared/api", () => ({
-  default: { files: { changeDeepLinkHandlingMode: vi.fn() } },
+  default: {
+    files: { changeDeepLinkHandlingMode: vi.fn(), getSettingsFiles: vi.fn() },
+  },
 }));
 
 import api from "@docspace/shared/api";
@@ -74,6 +76,7 @@ import type TreeFoldersStore from "../TreeFoldersStore";
 const changeDeepLinkHandlingMode = vi.mocked(
   api.files.changeDeepLinkHandlingMode,
 );
+const getSettingsFiles = vi.mocked(api.files.getSettingsFiles);
 
 const createStore = () =>
   new FilesSettingsStore(
@@ -91,7 +94,7 @@ const listenerOf = (event: SocketEvents) => {
     .mocked(SocketHelper!.on)
     .mock.calls.find(([name]) => name === event);
 
-  return call?.[1] as ((data: { handlingMode: number }) => void) | undefined;
+  return call?.[1] as (() => void) | undefined;
 };
 
 describe("FilesSettingsStore deep link handling mode", () => {
@@ -109,14 +112,20 @@ describe("FilesSettingsStore deep link handling mode", () => {
     expect(store.deepLinkHandlingMode).toBe(DeepLinkType.App);
   });
 
-  it("applies the mode saved in another tab or on another device", () => {
+  it("reads the stored mode again when the server announces a change", async () => {
     const store = createStore();
     const listener = listenerOf(SocketEvents.ChangeDeepLinkHandlingMode);
+    getSettingsFiles.mockResolvedValue({
+      deepLinkHandlingMode: DeepLinkType.Web,
+    } as TFilesSettings);
 
     expect(listener).toBeDefined();
-    listener!({ handlingMode: DeepLinkType.Web });
+    listener!();
 
-    expect(store.deepLinkHandlingMode).toBe(DeepLinkType.Web);
+    await vi.waitFor(() =>
+      expect(store.deepLinkHandlingMode).toBe(DeepLinkType.Web),
+    );
+    expect(getSettingsFiles).toHaveBeenCalled();
   });
 
   it("keeps the mode the portal answers with after a save", async () => {

@@ -402,7 +402,7 @@ export type TFilesSettings = {
   showQuickActions: boolean;
   /**
    * How this user opens documents in a mobile browser (see PUT
-   * files/deeplinkhandlingmode). Applies only while the portal mode
+   * files/deepLinkHandlingMode). Applies only while the portal mode
    * (GET settings/deeplink) is `DeepLinkType.Choice`. Absent on portals whose
    * server predates the setting.
    */

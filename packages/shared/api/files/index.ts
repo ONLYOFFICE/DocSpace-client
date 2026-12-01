@@ -1270,7 +1270,7 @@ export async function changeShowQuickActions(val: boolean) {
 export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
   const res = (await request({
     method: "put",
-    url: "files/deeplinkhandlingmode",
+    url: "files/deepLinkHandlingMode",
     data: { handlingMode },
   })) as DeepLinkType;
 

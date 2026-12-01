@@ -268,18 +268,21 @@ class FilesSettingsStore {
       }) as () => void,
     );
 
-    // The user changed how documents open in a mobile browser in another tab
-    // or on another device; the server sends it to that user's private room
-    // only, with the new mode.
-    SocketHelper?.on(
-      SocketEvents.ChangeDeepLinkHandlingMode,
-      ({ handlingMode }) => {
-        this.setFilesSetting(
-          "deepLinkHandlingMode",
-          handlingMode as DeepLinkType,
-        );
-      },
-    );
+    // The user changed how documents open in a mobile browser, in this tab or
+    // another one; the server sends it to that user's private room only,
+    // without the mode. The stored mode is read again, so two changes
+    // whose events arrive out of order still end on the mode the portal keeps.
+    SocketHelper?.on(SocketEvents.ChangeDeepLinkHandlingMode, () => {
+      api.files
+        .getSettingsFiles()
+        .then((settings) => {
+          this.setFilesSetting(
+            "deepLinkHandlingMode",
+            settings.deepLinkHandlingMode ?? DeepLinkType.Choice,
+          );
+        })
+        .catch((error) => console.error(error));
+    });
   }
 
   setIsLoaded = (isLoaded: boolean) => {

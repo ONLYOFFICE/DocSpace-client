@@ -337,7 +337,13 @@ test.describe("AI chat: the agent menu", () => {
     // The new agent opens on its own page.
     await expect(page).toHaveURL(new RegExp(`/ai-rooms/${CREATED_ID}/filter`));
 
-    // The new agent joins the menu.
+    // The new agent joins the menu. Its own page titles the chat with its
+    // name and has no menu, so the menu is read back in the Rooms list.
+    await page.goto(`${baseUrl}${ROOMS_URL}`);
+    if ((await slot(page).getAttribute("data-open")) !== "true") {
+      await page.getByTestId("ai-chat-button").click();
+    }
+    await expect(slot(page)).toHaveAttribute("data-open", "true");
     await openMenu(page);
     await expect(agentRow(page, CREATED_ID)).toContainText("Research");
   });
@@ -563,11 +569,11 @@ test.describe("AI chat: the agent menu", () => {
       );
       await expect(toast(page).filter({ hasText: "was saved without" })).toHaveCount(0);
 
-      // "Legal Reviewer" is as it was, and the chat still runs on it.
+      // "Legal Reviewer" is as it was, and the copy opens on its own page.
       expect(legal.title).toBe(LEGAL);
       expect(roomIds(legal.aiProject.instructionsRooms)).toEqual(instructions);
       expect(roomIds(legal.aiProject.knowledgeRooms)).toEqual(knowledge);
-      await expect(picker(page)).toContainText(LEGAL);
+      await expect(page).toHaveURL(new RegExp(`/ai-rooms/${CREATED_ID}/filter`));
     });
 
     // Spec: ai-chat-agent-menu, "Rooms the user may not link"

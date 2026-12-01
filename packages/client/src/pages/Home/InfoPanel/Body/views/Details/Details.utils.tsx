@@ -215,12 +215,13 @@ class DetailsHelper {
   };
 
   getNeededProperties = () => {
-    // An agent (an AI project) shows as a room does, with no Content and no
-    // Storage rows: it lists no contents of its own, as its members'
-    // conversation files lie in folders internal to each conversation. Those
-    // files do take space, counted against the agent and the portal rather
-    // than the member's quota; Details does not show it (design.md, Open
-    // Questions). Its model comes from its settings block.
+    // An agent (an AI project) shows as a room does, with no Content row: it
+    // lists no contents of its own, as its members' conversation files lie in
+    // folders internal to each conversation. Those files do take space,
+    // counted against the agent and the portal rather than the member's
+    // quota, so the agent shows Storage, as a skill set and a knowledge base
+    // do: all three have a storage quota of their own, the AI Chat quota
+    // setting. Its model comes from its settings block.
     const isAIProject = isAgent(this.item);
 
     // A skill is shown as a skill, not as the Markdown file that holds it:

@@ -147,15 +147,11 @@ The Skill sets and Knowledge bases rows of a card SHALL each name the linked roo
 - **THEN** the agent cards are drawn at their own height, with no row overlapping the next
 
 ### Requirement: Open chat from a card
-The "Open chat" button of a card SHALL open the agent's page on its chat. It SHALL be shown only on agents the user is a member of.
+The "Open chat" button of a card SHALL open the agent's page on its chat.
 
 #### Scenario: Member
 - **WHEN** a Member clicks "Open chat" on the card of "Legal Reviewer"
 - **THEN** the page of "Legal Reviewer" opens with its chat
-
-#### Scenario: DocSpace admin outside the agent
-- **WHEN** a DocSpace admin looks at the card of an agent they are not a member of
-- **THEN** the card has no "Open chat" button
 
 ### Requirement: Agent description
 An agent SHALL have an optional plain-text description. It SHALL be entered in the agent's create and edit form, shown on the agent's card and on the Details tab of its Info panel. An agent without one SHALL show no description on its card and no Description section on Details.

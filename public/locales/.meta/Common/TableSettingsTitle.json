@@ -3,7 +3,7 @@
   "content": "Manage displayed columns",
   "content_en_sha1_hash": "edef33d6c30b6b2dbcd0652de4bbdd3b72cfe10e",
   "created_at": "2026-06-03T09:30:00.117Z",
-  "updated_at": "2026-11-27T15:01:39.827Z",
+  "updated_at": "2026-12-01T13:54:33.548Z",
   "comment": {
     "text": "Title of the settings panel or dialog used to configure column visibility in a table view.",
     "is_auto": true,
@@ -15,6 +15,12 @@
       "file_path": "/packages/client/src/pages/Home/Section/Body/TableView/TableHeader.js",
       "line_number": 1182,
       "context": "isIndexEditingMode={isIndexEditingMode}\n infoPanelVisible={infoPanelVisible}\n useReactWindow\n tagRef={tagRef}\n setHideColumns={setHideColumns}\n settingsTitle={t(\"Common:TableSettingsTitle\")}\n showSettings={isFrame ? showSettings : true}\n />\n );\n }\n }",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/TableHeader.tsx",
+      "line_number": 112,
+      "context": "containerRef={tableRef}\n columns={columns}\n sortBy={sort.sortBy}\n sorted={sort.descending}\n showSettings\n settingsTitle={t(\"Common:TableSettingsTitle\")}\n infoPanelVisible={false}\n useReactWindow\n {...rest}\n />\n );",
       "module": "/packages/client"
     },
     {

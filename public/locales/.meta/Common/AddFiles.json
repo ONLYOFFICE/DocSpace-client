@@ -3,7 +3,7 @@
   "content": "Add files",
   "content_en_sha1_hash": "c06342c881e162f6d8ecf3bebd2105dd1b33a479",
   "created_at": "2026-11-18T08:05:06.539Z",
-  "updated_at": "2026-11-18T08:13:34.331Z",
+  "updated_at": "2026-12-01T13:54:33.305Z",
   "comment": {
     "text": "Label of the main create button inside a knowledge base (an AI Knowledge room), which takes files only: its drop-down offers uploading from the device or adding from the storage. Imperative verb phrase on a narrow button that shows New in other folders.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/helpers/getSectionCreateButton.ts",
-      "line_number": 167,
+      "line_number": 172,
       "context": "return {\n showMainButton: true,\n mainButtonProps: {\n // A knowledge base only takes files: from the storage or the device.\n text: isKnowledgeBase ? t(\"Common:AddFiles\") : t(\"Common:New\"),\n isDropdown: true,\n model,\n },\n };\n };",
       "module": "/packages/client"
     }

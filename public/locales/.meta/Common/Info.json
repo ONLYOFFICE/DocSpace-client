@@ -3,7 +3,7 @@
   "content": "Info",
   "content_en_sha1_hash": "4b631f69842530d659306c8f06dbad594a6b1807",
   "created_at": "2025-05-19T21:30:45.900Z",
-  "updated_at": "2026-11-27T15:01:39.822Z",
+  "updated_at": "2026-12-01T13:54:33.528Z",
   "comment": {
     "text": "This is the title for various information panels and dialogs, indicating that the content within provides details or context.",
     "is_auto": true,
@@ -33,6 +33,18 @@
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/OAuth/sub-components/InfoDialog.tsx",
       "line_number": 133,
       "context": "visible={visible}\n displayType={ModalDialogType.aside}\n onClose={onClose}\n withBodyScroll\n >\n <ModalDialog.Header>{t(\"Common:Info\")}</ModalDialog.Header>\n <ModalDialog.Body>\n <div\n className={styles.styledInfoContainer}\n style={\n {",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
+      "line_number": 119,
+      "context": "displayType={ModalDialogType.aside}\n onClose={onClose}\n withBodyScroll\n dataTestId=\"plugin-info-dialog\"\n >\n <ModalDialog.Header>{`${t(\"Common:Info\")} (${row.title})`}</ModalDialog.Header>\n <ModalDialog.Body>\n <div className={styles.info}>\n <img\n className={styles.infoLogo}\n src={getPluginImageUrl(row) || PluginDefaultLogoUrl}",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/getContextOptions.ts",
+      "line_number": 78,
+      "context": "});\n }\n \n options.push({\n key: \"plugin-info\",\n label: t(\"Common:Info\"),\n icon: InfoOutlineReactSvgUrl,\n onClick: () => actions.onInfo(row),\n });\n \n if (hasPluginRowSettings(row, rights)) {",
       "module": "/packages/client"
     },
     {

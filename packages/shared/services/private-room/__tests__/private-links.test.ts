@@ -579,6 +579,22 @@ describe("The secret of a link is wrapped for those who manage links", () => {
       expect(setPrivateItemLink).toHaveBeenCalledTimes(1);
     });
 
+    it("Manager named later: a failed passing is tried again at the next listing", async () => {
+      const link = await listedLater();
+      getPrivateItemLinks
+        .mockRejectedValueOnce(new Error("Network Error"))
+        .mockResolvedValue([link]);
+
+      await shareLinkSecretsWithManagers(folder, [link], USER_ID);
+      await vi.waitFor(() => expect(getPrivateItemLinks).toHaveBeenCalledTimes(1));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(setPrivateItemLink).not.toHaveBeenCalled();
+
+      getCached.mockReturnValue(await requireUnlock());
+      await shareLinkSecretsWithManagers(folder, [link], USER_ID);
+      await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalledTimes(1));
+    });
+
     it("Settings changed by another manager", async () => {
       const link = await listedLater();
       getPrivateItemLinks.mockResolvedValue([

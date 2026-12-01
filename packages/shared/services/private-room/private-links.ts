@@ -313,8 +313,9 @@ export async function readPrivateLinkAddress(
   return address;
 }
 
-// The managers the secret was passed on to on this page, as
-// `linkId:userIds`: a listing that still names them sends nothing again.
+// The managers the secret is being or was passed on to on this page, as
+// `linkId:userIds`: a listing that still names them sends nothing again,
+// unless the passing failed.
 const passedOn = new Set<string>();
 
 const passSecretOnce = (
@@ -328,12 +329,18 @@ const passSecretOnce = (
   const key = `${link.sharedTo.id}:${lacking.join(",")}`;
   if (lacking.length === 0 || passedOn.has(key)) return;
   passedOn.add(key);
-  void passSecretOn(item, String(link.sharedTo.id), secret, userId, identity);
+  void passSecretOn(item, String(link.sharedTo.id), secret, userId, identity).then(
+    (passed) => {
+      // Tried again at the next listing.
+      if (!passed) passedOn.delete(key);
+    },
+  );
 };
 
 /**
  * Wraps the secret for the managers who have none, beside what the user
- * does, with the link as the server holds it now; a failure is dropped.
+ * does, with the link as the server holds it now. Resolves to false when a
+ * request failed; a link gone from the server needs nothing more.
  *
  * Spec: private-rooms/encryption-core, "Wraps passed on keep the settings of a link"
  */
@@ -343,14 +350,15 @@ async function passSecretOn(
   secret: string,
   userId: string,
   identity: IdentityKeyPair,
-): Promise<void> {
+): Promise<boolean> {
   try {
     const current = (await getPrivateItemLinks(getTarget(item))).find(
       (link) => String(link.sharedTo?.id) === linkId,
     );
     if (current) await storeSecretWraps(item, current, secret, userId, identity);
+    return true;
   } catch {
-    // Tried again at the next listing.
+    return false;
   }
 }
 
@@ -656,7 +664,8 @@ export async function createPrivateItemLink(
       return { link, address, missingFileIds };
     } finally {
       readinessStep += 1;
-      created.set(linkId, readinessStep);
+      // A link revoked because its wrap was not stored is not settled again.
+      if (created.has(linkId)) created.set(linkId, readinessStep);
     }
   } finally {
     window.removeEventListener("beforeunload", askBeforeLeaving);

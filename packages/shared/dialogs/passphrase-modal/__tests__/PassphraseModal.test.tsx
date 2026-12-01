@@ -601,7 +601,7 @@ describe("PassphraseModal", () => {
     await user.keyboard("{Escape}");
     await user.click(
       within(queryConfirmation()!).getByRole("button", {
-        name: "Common:CloseMenu",
+        name: "Common:CloseButton",
       }),
     );
 

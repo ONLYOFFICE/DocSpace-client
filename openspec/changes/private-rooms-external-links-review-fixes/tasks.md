@@ -26,7 +26,7 @@
 
 ## 6. Close question of the link panel and the key dialogs
 
-- [ ] 6.1 The passphrase, recovery phrase (display and input) and key rotation dialogs confirm their close question with `Common:CloseButton`. Verify: their unit tests expect the button by that name (`cd packages/shared && pnpm exec vitest run dialogs`, `cd packages/client && pnpm exec vitest run src/pages/Profile/Section/Body/sub-components/keys-management`).
+- [x] 6.1 The passphrase, recovery phrase (display and input) and key rotation dialogs confirm their close question with `Common:CloseButton`. Verify: their unit tests expect the button by that name (`cd packages/shared && pnpm exec vitest run dialogs`, `cd packages/client && pnpm exec vitest run src/pages/Profile/Section/Body/sub-components/keys-management`).
 - [ ] 6.2 The link panel confirms its close question with `Common:CloseButton`. Verify: a case in `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx` that closes the panel with a change and finds the button by that name.
 
 ## Workflow follow-up

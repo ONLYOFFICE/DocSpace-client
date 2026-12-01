@@ -41,7 +41,7 @@
     "react-device-detect": "2.2.3",
     "react-dom": "19.2.8",
     "react-i18next": "15.7.4",
-    "react-router": "8.3.0",
+    "react-router": "8.5.1",
     "react-toastify": "10.0.6",
     "resize-image": "0.1.0",
     "sharp": "0.35.5",

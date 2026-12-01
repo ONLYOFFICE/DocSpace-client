@@ -70,9 +70,16 @@ const usePortalLeavesChoice = (
   React.useEffect(() => {
     if (!getDeepLinkSettings) return;
 
+    let isActive = true;
     getDeepLinkSettings()
-      .then(() => setIsLoaded(true))
+      .then(() => {
+        if (isActive) setIsLoaded(true);
+      })
       .catch(() => {});
+
+    return () => {
+      isActive = false;
+    };
   }, [getDeepLinkSettings]);
 
   return (

@@ -123,22 +123,18 @@ describe("PluginStore profile tabs and fields", () => {
   it("lists the profile menu items by plugin name, whatever order the plugins loaded in", () => {
     const store = createStore([]);
 
+    const menuItem = (key: string, pluginName: string) => ({
+      key,
+      label: key,
+      icon: "",
+      onClick: () => {},
+      pluginName,
+    });
+
     runInAction(() => {
-      store.profileMenuItems.set("quick", {
-        key: "quick",
-        label: "Quick Help",
-        pluginName: "sample-quick-help",
-      });
-      store.profileMenuItems.set("about", {
-        key: "about",
-        label: "About Plugin",
-        pluginName: "sample-about",
-      });
-      store.profileMenuItems.set("account", {
-        key: "account",
-        label: "Account Info",
-        pluginName: "sample-account",
-      });
+      store.profileMenuItems.set("quick", menuItem("quick", "sample-quick-help"));
+      store.profileMenuItems.set("about", menuItem("about", "sample-about"));
+      store.profileMenuItems.set("account", menuItem("account", "sample-account"));
     });
 
     expect(store.profileMenuItemsList?.map(({ key }) => key)).toEqual([

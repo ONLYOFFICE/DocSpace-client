@@ -2,7 +2,7 @@
 
 ## 1. Error report
 
-- [ ] 1.1 `getCrashReport` names the page address without the part after `#`. Verify: a case in `packages/shared/utils/crashReport.test.ts` that sets a hash and expects `errorUrl` without it, and no field of the report carrying it (`cd packages/shared && pnpm exec vitest run utils/crashReport.test.ts`).
+- [x] 1.1 `getCrashReport` names the page address without the part after `#`. Verify: a case in `packages/shared/utils/crashReport.test.ts` that sets a hash and expects `errorUrl` without it, and no field of the report carrying it (`cd packages/shared && pnpm exec vitest run utils/crashReport.test.ts`).
 
 ## 2. Creation of a link
 

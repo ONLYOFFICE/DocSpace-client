@@ -19,10 +19,6 @@ Every text the interface shows for a room of type 12 SHALL call it an agent: "AI
 - **WHEN** a room admin saves a chat as the agent "Research"
 - **THEN** the notice says that the agent "Research" was saved, with no "project" in it
 
-#### Scenario: Not a member
-- **WHEN** a DocSpace admin opens an agent they are not a member of
-- **THEN** the view says they are not a member of this agent and tells them to ask an Agent manager for an invitation
-
 ### Requirement: Agent dialogs use the agent texts
 The dialogs of an agent SHALL use agent wording: the form asks for the "Agent name" (`Common:AgentName`), leaving is "Leave agent" (`Common:LeaveTheAgent`) with a confirmation that speaks of the agent and of the conversations leaving deletes (`Common:LeaveAgentConversationsWarning`, see `ai-agent-access`), and deleting asks "Delete this agent?" (`Common:DeleteAIAgentTitle`).
 

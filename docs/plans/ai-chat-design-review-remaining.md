@@ -64,9 +64,10 @@ linters and unit tests only.
 
 ## 3. Needs C# (another developer)
 
-- [ ] **Delete for a DocSpace admin outside the agent.** `FileSecurity.cs`
-  grants no `Delete` on a room of type 12. The client shows Delete as soon as
-  `security.Delete` is set. Review: lines 580-584
+- [x] ~~**Delete for a DocSpace admin outside the agent.**~~ Superseded
+  2026-12-01: server 049c42837b hides an agent from a DocSpace admin outside
+  it, so there is no such admin to offer Delete to (client d96f2a10b95).
+  Review: lines 580-584
 - [ ] **A file that yields no text is marked Indexed.** `VectorizationTask.cs`
   sets `Completed` with zero chunks. Until it sets `Failed`, the client's Error
   mark, "Try again" and failure note cannot be checked. Review: lines 477-480

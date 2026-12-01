@@ -92,7 +92,7 @@ export const settingsTree = [
             key: "0-0-4",
             icon: "",
             link: "configure-deep-link",
-            tKey: "ConfigureDeepLink",
+            tKey: "Common:ConfigureFileOpening",
           },
           {
             id: "portal-settings_catalog-ad-management",

@@ -3,7 +3,7 @@
   "content": "Don't ask for the file name again when creating a file.",
   "content_en_sha1_hash": "cd947c9fb1357ee03ea6de40d2e9268262a173c5",
   "created_at": "2026-08-31T18:23:01.409Z",
-  "updated_at": "2026-11-27T15:01:39.653Z",
+  "updated_at": "2026-12-01T10:23:26.993Z",
   "comment": {
     "text": "Label for a checkbox or toggle button in file management settings and dialogs, used to disable the file name prompt during file creation.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/index.tsx",
-      "line_number": 154,
+      "line_number": 155,
       "context": "isChecked={keepNewFileName}\n inputId={`${captionId}-ask-again`}\n dataTestId=\"ask_again_toggle_button\"\n />\n <ControlCaption htmlFor={`${captionId}-ask-again`}>\n <Text>{t(\"Common:DontAskAgain\")}</Text>\n </ControlCaption>\n </div>\n \n <div className={styles.toggleBtnWrapper}>\n <ToggleButton",
       "module": "/packages/client"
     },

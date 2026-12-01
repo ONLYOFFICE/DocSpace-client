@@ -3,7 +3,7 @@
   "content": "Cancel",
   "content_en_sha1_hash": "77dfd2135f4db726c47299bb55be26f7f4525a46",
   "created_at": "2025-05-19T21:30:43.360Z",
-  "updated_at": "2026-11-27T15:01:39.610Z",
+  "updated_at": "2026-12-01T10:23:26.970Z",
   "comment": {
     "text": "This is the label for a button that dismisses a dialog or cancels an action, such as deleting a chat, renaming a chat, or adding an attachment.",
     "is_auto": true,
@@ -631,13 +631,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/AgentRoomsSelector.tsx",
-      "line_number": 147,
-      "context": "isRoomDisabled: (room: { security?: { EditRoom?: boolean } | null }) => getRoomDisabledReason(room) !== null,\n getRoomDisabledText: (room: { security?: { EditRoom?: boolean } | null }) =>\n getRoomDisabledReason(room) ?? undefined,\n withSearch: true,\n withCancelButton: true as const,\n cancelButtonLabel: t(\"Common:CancelButton\"),\n onCancel: onClose,\n submitButtonLabel: t(\"Common:SelectAction\"),\n selectedItems: selected.map((room) => ({ id: room.id, label: room.title })) as unknown as TSelectorItem[],\n sortSelectedFirst: true,\n onSubmit: (items: TSelectorItem[]) => onSubmit(toSources(items, roomType)),",
+      "line_number": 158,
+      "context": "getRoomDisabledText: (room: { security?: { EditRoom?: boolean } | null }) =>\n getRoomDisabledReason(room) ?? undefined,\n getRoomIcon: isKnowledge ? getKnowledgeBaseIcon : getSkillSetIcon,\n withSearch: true,\n withCancelButton: true as const,\n cancelButtonLabel: t(\"Common:CancelButton\"),\n onCancel: onClose,\n submitButtonLabel: t(\"Common:SelectAction\"),\n selectedItems: selected.map((room) => ({ id: room.id, label: room.title })) as unknown as TSelectorItem[],\n sortSelectedFirst: true,\n onSubmit: (items: TSelectorItem[]) => onSubmit(toSources(items, roomType)),",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 528,
+      "line_number": 529,
       "context": "scale\n type=\"submit\"\n isLoading={isSaving}\n testId=\"ai-project-submit\"\n />\n <Button label={t(\"Common:CancelButton\")} size={ButtonSize.normal} scale onClick={store.closeProjectDialog} isDisabled={isSaving} />\n </ModalDialog.Footer>\n </ModalDialog>\n );\n };",
       "module": "/packages/client"
     },
@@ -769,7 +769,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/configure-deep-link.tsx",
-      "line_number": 245,
+      "line_number": 248,
       "context": "onSaveClick={onSave}\n onCancelClick={onCancel}\n showReminder={showReminder}\n reminderText={t(\"Common:YouHaveUnsavedChanges\")}\n saveButtonLabel={t(\"Common:SaveButton\")}\n cancelButtonLabel={t(\"Common:CancelButton\")}\n displaySettings\n hasScroll={false}\n isSaving={isSaving}\n saveButtonDataTestId=\"configure_deep_link_save_button\"\n cancelButtonDataTestId=\"configure_deep_link_cancel_button\"",
       "module": "/packages/client"
     },

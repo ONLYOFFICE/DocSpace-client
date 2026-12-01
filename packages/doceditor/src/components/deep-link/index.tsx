@@ -50,6 +50,10 @@ import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
 import { iconSize32 } from "@docspace/shared/utils/image-helpers";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
+import { changeDeepLinkHandlingMode } from "@docspace/shared/api/files";
+
+import { rememberDeepLinkChoiceOnDevice } from "@/hooks/useDeepLink";
+
 import { getDeepLink, redirectToStore } from "./DeepLink.helper";
 
 import { DeepLinkProps } from "./DeepLink.types";
@@ -58,6 +62,7 @@ import styles from "./deeplink.module.scss";
 const DeepLink = ({
   fileInfo,
   userEmail,
+  isAuthenticated,
   setIsShowDeepLink,
   deepLinkConfig,
   deepLinkSettings,
@@ -73,8 +78,26 @@ const DeepLink = ({
     setIsRemember(!isRemember);
   };
 
-  const onOpenAppClick = () => {
-    if (isRemember) localStorage.setItem("defaultOpenDocument", "app");
+  // A signed-in user's choice goes to the profile (File management), where it
+  // can be changed back; an anonymous visitor's stays on this device.
+  const rememberChoice = async (mode: DeepLinkType) => {
+    if (!isRemember) return;
+
+    if (!isAuthenticated) {
+      rememberDeepLinkChoiceOnDevice(mode);
+      return;
+    }
+
+    try {
+      await changeDeepLinkHandlingMode(mode);
+    } catch (e) {
+      // Not remembering must not keep the user from the document.
+      console.error(e);
+    }
+  };
+
+  const onOpenAppClick = async () => {
+    await rememberChoice(DeepLinkType.App);
     getDeepLink(
       window.location.origin,
       userEmail ?? "",
@@ -85,8 +108,8 @@ const DeepLink = ({
     );
   };
 
-  const onStayBrowserClick = () => {
-    if (isRemember) localStorage.setItem("defaultOpenDocument", "web");
+  const onStayBrowserClick = async () => {
+    await rememberChoice(DeepLinkType.Web);
     const url = new URL(window.location.href);
     url.searchParams.set("without_redirect", "true");
     window.history.replaceState(null, "", url.toString());

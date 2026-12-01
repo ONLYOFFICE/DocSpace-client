@@ -47,7 +47,7 @@ import type {
   TThirdParties,
   TThirdPartyCapabilities,
 } from "@docspace/shared/api/files/types";
-import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { DeepLinkType, FolderType, RoomsType } from "@docspace/shared/enums";
 import axios from "axios";
 import { makeAutoObservable } from "mobx";
 import { presentInArray } from "@docspace/shared/utils";
@@ -196,6 +196,10 @@ class FilesSettingsStore {
   private quickActionsRequest = 0;
 
   private quickActionsApplied = 0;
+
+  // How this user opens documents in a mobile browser. Overwritten by
+  // `getFilesSettings`; meaningful only while the portal mode is Choice.
+  deepLinkHandlingMode: DeepLinkType = DeepLinkType.Choice;
 
   extsFilesVectorized: string[] = [];
 
@@ -457,6 +461,17 @@ class FilesSettingsStore {
       return true;
     } catch (e) {
       if (request === this.quickActionsRequest) toastr.error(e as string);
+      return false;
+    }
+  };
+
+  setDeepLinkHandlingMode = async (mode: DeepLinkType) => {
+    try {
+      const res = await api.files.changeDeepLinkHandlingMode(mode);
+      this.setFilesSetting("deepLinkHandlingMode", res);
+      return true;
+    } catch (e) {
+      toastr.error(e as string);
       return false;
     }
   };

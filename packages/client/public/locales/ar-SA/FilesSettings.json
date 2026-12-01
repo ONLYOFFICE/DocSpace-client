@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "عدم عرض إشعار الإلغاء مرة أخرى",
+  "ConfigureFileOpeningDescription": "اختر الطريقة التي تريد بها فتح الملفات المكتبية عند التعامل معها في متصفح الجوال.",
   "DefaultHomepage": "الصفحة الرئيسية الافتراضية",
   "GroupByRooms": "تجميع حسب الغرف",
   "OpenSameTab": "فتح المحررات في نفس علامة التبويب",

@@ -100,8 +100,8 @@ const CustomizationNavbar = ({
         />
       ) : null}
       <CategoryItem
-        title={t("ConfigureDeepLink")}
-        subtitle={t("ConfigureDeepLinkDescription")}
+        title={t("Common:ConfigureFileOpening")}
+        subtitle={t("ConfigureFileOpeningPortalDescription")}
         url="/portal-settings/customization/general/configure-deep-link"
         onClickLink={onClickLink}
       />

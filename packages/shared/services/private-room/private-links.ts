@@ -37,6 +37,7 @@
 import { getFolderPath } from "../../api/files";
 import {
   getEncryptionKeys,
+  getPrivateItemLinks,
   getRoomMissingFileKeys,
   setPrivateItemLink,
 } from "../../api/privacy";
@@ -303,11 +304,32 @@ export async function readPrivateLinkAddress(
   const address = `${link.sharedTo.shareLink}#${secret}`;
   addresses.set(linkId, address);
   if (link.sharedTo.managersWithoutLinkSecretWrap?.length) {
-    void storeSecretWraps(item, link, secret, userId, identity).catch(
-      () => null,
-    );
+    void passSecretOn(item, linkId, secret, userId, identity);
   }
   return address;
+}
+
+/**
+ * Wraps the secret for the managers who have none, beside what the user
+ * does, with the link as the server holds it now; a failure is dropped.
+ *
+ * Spec: private-rooms/encryption-core, "Wraps passed on keep the settings of a link"
+ */
+async function passSecretOn(
+  item: TPrivateLinkItem,
+  linkId: string,
+  secret: string,
+  userId: string,
+  identity: IdentityKeyPair,
+): Promise<void> {
+  try {
+    const current = (await getPrivateItemLinks(getTarget(item))).find(
+      (link) => String(link.sharedTo?.id) === linkId,
+    );
+    if (current) await storeSecretWraps(item, current, secret, userId, identity);
+  } catch {
+    // Tried again at the next listing.
+  }
 }
 
 // The managers no wrap could be made for on this page, as `linkId:userId`:

@@ -65,6 +65,7 @@ import {
 } from "../private-links";
 
 const setPrivateItemLink = vi.hoisted(() => vi.fn());
+const getPrivateItemLinks = vi.hoisted(() => vi.fn());
 const getEncryptionKeys = vi.hoisted(() => vi.fn());
 const getRoomEncryptionKeys = vi.hoisted(() => vi.fn());
 const getRoomMissingFileKeys = vi.hoisted(() => vi.fn());
@@ -76,6 +77,7 @@ const wrapFilesForLink = vi.hoisted(() => vi.fn());
 
 vi.mock("../../../api/privacy", () => ({
   setPrivateItemLink,
+  getPrivateItemLinks,
   getEncryptionKeys,
   getRoomEncryptionKeys,
   getRoomMissingFileKeys,
@@ -120,6 +122,7 @@ const answerOf =
 beforeEach(async () => {
   const identity = await generateIdentityKeyPair();
   setPrivateItemLink.mockReset().mockImplementation(answerOf());
+  getPrivateItemLinks.mockReset().mockResolvedValue([]);
   getEncryptionKeys.mockReset().mockResolvedValue([
     {
       id: "key-0",
@@ -518,16 +521,64 @@ describe("The secret of a link is wrapped for those who manage links", () => {
       } as TFileLink;
       await revokePrivateItemLink(folder, link);
       getEncryptionKeys.mockResolvedValue([creatorKey]);
+      getPrivateItemLinks.mockResolvedValue([link]);
       setPrivateItemLink.mockClear();
 
       await shareLinkSecretsWithManagers(folder, [link], USER_ID);
 
       await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
+      expect(getPrivateItemLinks).toHaveBeenCalledWith({ folderId: 18 });
       const request = setPrivateItemLink.mock.calls[0][1];
       expect(request.linkSecretWraps.map((w: { userId: string }) => w.userId)).toEqual([
         MANAGER_ID,
       ]);
       expect(request).toMatchObject({ linkId: LINK_ID, title: "Shared link" });
+    });
+
+    /** A link the creator made, listed later with a manager who has no wrap. */
+    const listedLater = async () => {
+      const { creatorKey, wraps } = await makeWithManager([USER_ID]);
+      const link = {
+        ...stored(LINK_ID),
+        sharedTo: {
+          ...stored(LINK_ID).sharedTo,
+          linkSecretWrap: wraps![0],
+          managersWithoutLinkSecretWrap: [MANAGER_ID],
+        },
+      } as TFileLink;
+      await revokePrivateItemLink(folder, link);
+      getEncryptionKeys.mockResolvedValue([creatorKey]);
+      setPrivateItemLink.mockClear();
+      return link;
+    };
+
+    it("Settings changed by another manager", async () => {
+      const link = await listedLater();
+      getPrivateItemLinks.mockResolvedValue([
+        {
+          ...link,
+          sharedTo: { ...link.sharedTo, expirationDate: "2031-06-01T00:00:00.000Z" },
+        },
+      ]);
+
+      await shareLinkSecretsWithManagers(folder, [link], USER_ID);
+
+      await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
+      expect(setPrivateItemLink.mock.calls[0][1]).toMatchObject({
+        linkId: LINK_ID,
+        expirationDate: "2031-06-01T00:00:00.000Z",
+      });
+    });
+
+    it("Link revoked meanwhile", async () => {
+      const link = await listedLater();
+      getPrivateItemLinks.mockResolvedValue([]);
+
+      await shareLinkSecretsWithManagers(folder, [link], USER_ID);
+
+      await vi.waitFor(() => expect(getPrivateItemLinks).toHaveBeenCalled());
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(setPrivateItemLink).not.toHaveBeenCalled();
     });
 
     it("asks for no unlock when links are listed", async () => {

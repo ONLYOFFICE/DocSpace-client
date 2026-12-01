@@ -165,16 +165,33 @@ export async function deleteEncryptionKey(keyId: string): Promise<void> {
  * `setFileExternalLink`). Such a link reads only, and its password stays in
  * the browser: the server gets `passwordRequired` and the key material.
  */
+const privateItemLinksUrl = (target: TPrivateLinkTarget) =>
+  "roomId" in target
+    ? `/files/rooms/${target.roomId}/links`
+    : "folderId" in target
+      ? `/files/folder/${target.folderId}/links`
+      : `/files/file/${target.fileId}/links`;
+
+/**
+ * The external links of a private room, or of a folder or a file of one, as
+ * the server holds them (`VirtualRoomsController.GetRoomLinks` with the
+ * external type, `getFolderLinks`, `getFileLinks`).
+ */
+export async function getPrivateItemLinks(target: TPrivateLinkTarget) {
+  const res = (await request({
+    method: "get",
+    url: `${privateItemLinksUrl(target)}${
+      "roomId" in target ? `?type=${ShareLinkType.External}` : ""
+    }`,
+  })) as TFileLink[] | { items: TFileLink[] };
+  return Array.isArray(res) ? res : (res?.items ?? []);
+}
+
 export async function setPrivateItemLink(
   target: TPrivateLinkTarget,
   link: TPrivateLinkRequest,
 ) {
-  const url =
-    "roomId" in target
-      ? `/files/rooms/${target.roomId}/links`
-      : "folderId" in target
-        ? `/files/folder/${target.folderId}/links`
-        : `/files/file/${target.fileId}/links`;
+  const url = privateItemLinksUrl(target);
 
   return (await request(
     {

@@ -22,7 +22,7 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Type-check shared, client and doceditor (`pnpm exec tsc --noEmit` in each), and run `pnpm exec playwright` for `private-room-external-links.spec.ts` in Docker. Verify: both are green.
+- [x] 5.1 Type-check shared, client and doceditor (`pnpm exec tsc --noEmit` in each), and run `pnpm exec playwright` for `private-room-external-links.spec.ts` in Docker. Verify: both are green.
 
 ## Workflow follow-up
 

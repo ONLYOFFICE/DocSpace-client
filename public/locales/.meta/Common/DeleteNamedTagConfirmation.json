@@ -1,27 +1,21 @@
 {
-  "key_path": "Icon",
-  "content": "Icon",
-  "content_en_sha1_hash": "716f63b96e0c263222949a3b8a00cdb4f46d3183",
-  "created_at": "2025-05-19T21:30:56.808Z",
-  "updated_at": "2026-05-24T17:27:49.095Z",
+  "key_path": "DeleteNamedTagConfirmation",
+  "content": "Deleting the tag <1>{{tagName}}</1> will remove it from all rooms where it is used.",
+  "content_en_sha1_hash": "a63ba01b2c1b04ad418116238fc4d6c254b443cd",
+  "created_at": "2026-11-24T09:18:47.311Z",
+  "updated_at": "2026-11-24T09:21:03.404Z",
   "comment": {
-    "text": "This is a label for a section where users can select an icon for a room or group.",
+    "text": "Body text of the Delete tag confirmation dialog in tag management; {{tagName}} is the name of the tag being deleted and <1></1> makes it bold. Warns that the tag disappears from every room it is assigned to.",
     "is_auto": true,
-    "updated_at": "2026-04-11T21:04:41.778Z",
-    "model": "google/gemini-2.5-flash"
+    "updated_at": "2026-11-24T09:21:03.404Z",
+    "model": "claude-opus-5-5"
   },
   "usage": [
     {
-      "file_path": "@onlyoffice/apps-ui-kit/components/room-logo-cover-dialog/sub-components/SelectIcon.tsx",
-      "line_number": 47,
-      "context": "const toggleWithoutIcon = () => setWithoutIcon(!withoutIcon);\n \n return (\n <div>\n <div className=\"icon-container\">\n <div className=\"color-name\">{t(\"CreateEditRoomDialog:Icon\")}</div>\n <div\n className={`${styles.withoutIcon}${withoutIcon ? ` ${styles.isSelected}` : \"\"}`}\n onClick={toggleWithoutIcon}\n data-testid=\"room_logo_cover_without_icon\"\n >",
-      "module": "@onlyoffice/apps-ui-kit"
-    },
-    {
-      "file_path": "/packages/client/src/components/dialogs/EditRoomGroupsDialog/sub-components/SelectIcon.tsx",
-      "line_number": 56,
-      "context": "setIcon(icon);\n };\n \n return (\n <div>\n <div className=\"color-name\">{t(\"CreateEditRoomDialog:Icon\")}</div>\n \n <div className=\"cover-icon-container\">\n {covers?.map((icon) => {\n return (\n <div",
-      "module": "/packages/client"
+      "file_path": "/packages/shared/components/tag-management/modals/DeleteTag.modal.tsx",
+      "line_number": 91,
+      "context": "<ModalDialog.Body>\n <Text className={styles.deleteTagModalText}>\n {tagName ? (\n <Trans\n t={t}\n i18nKey=\"Common:DeleteNamedTagConfirmation\"\n values={{ tagName }}\n components={{ 1: <strong /> }}\n />\n ) : (\n t(\"Common:DeleteTagConfirmation\")",
+      "module": "/packages/shared"
     }
   ],
   "languages": {
@@ -155,7 +149,7 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": null
     },
     "si": {
       "ai_translated": false,
@@ -170,6 +164,12 @@
       "approved_at": null
     },
     "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],

@@ -42,7 +42,6 @@ import {
   FolderType,
   FileStatus,
   RoomsType,
-  RoomSearchArea,
 } from "@docspace/shared/enums";
 import SocketHelper, {
   SocketCommands,
@@ -82,6 +81,7 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
   setUserFilter,
@@ -158,9 +158,9 @@ import { getItemUrl as buildItemUrl } from "./filesStore/itemUrl.helpers";
 import {
   fetchFilesImpl,
   fetchRoomsImpl,
-  getQuotaRefreshFilter,
   fetchMoreFilesImpl,
   refetchRoomsListOnSectionChangeImpl,
+  refreshRoomsAfterQuotaChangeImpl,
 } from "./filesStore/fetch.helpers";
 import {
   onResolveNewFileImpl,
@@ -1435,8 +1435,8 @@ class FilesStore {
     itemsIDs: (number | string)[],
     quotaSize: number | string,
     inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
   ) => {
+    const { href } = window.location;
     // rooms quota endpoints are typed with numeric ids;
     // string ids pass through unchanged at runtime.
     const rooms = await api.rooms.setCustomRoomQuota(
@@ -1444,35 +1444,16 @@ class FilesStore {
       +quotaSize,
     );
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };
 
-  resetRoomQuota = async (
-    itemsIDs: (number | string)[],
-    inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
-  ) => {
+  resetRoomQuota = async (itemsIDs: (number | string)[], inRoom = false) => {
+    const { href } = window.location;
     const rooms = await api.rooms.resetRoomQuota(itemsIDs as number[]);
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };
@@ -1913,7 +1894,11 @@ class FilesStore {
       item.checked = true;
       item.format = null;
 
-      if (item.fileExst && item.viewAccessibility?.CanConvert) {
+      if (
+        item.fileExst &&
+        item.viewAccessibility?.CanConvert &&
+        !isTooLargeToConvert(item)
+      ) {
         if (isSpreadsheet(item.fileExst)) {
           sortedFiles.spreadsheets.push(item);
         } else if (isPresentation(item.fileExst)) {
@@ -1989,6 +1974,8 @@ class FilesStore {
       )
         return false;
 
+      if (isTooLargeToConvert(selected)) return false;
+
       return selected.viewAccessibility?.CanConvert;
     });
   }
@@ -2020,9 +2007,10 @@ class FilesStore {
 
   get hasRoomsToResetQuota() {
     const canResetCustomQuota = (item: TItem) => {
-      const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+      const { isDefaultQuotaSetForRoomType } =
+        this.authStore.currentQuotaStore;
 
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       if (item.providerKey) return false;
 
@@ -2037,10 +2025,11 @@ class FilesStore {
   }
 
   get hasRoomsToDisableQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
+    // A room of the AI section follows the AI Chat quota setting.
     const canDisableQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };
@@ -2053,10 +2042,10 @@ class FilesStore {
   }
 
   get hasRoomsToChangeQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
     const canChangeQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };

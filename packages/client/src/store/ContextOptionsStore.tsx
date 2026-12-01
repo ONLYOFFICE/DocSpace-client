@@ -81,7 +81,11 @@ import {
   setInfoPanelMobileHidden,
   showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
-import { getAiWorkspaceCreatePayload } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import {
   onClickEditRoom as onClickEditRoomHelper,
@@ -542,8 +546,17 @@ class ContextOptionsStore {
   // original .js silently ignored — the optional parameter keeps those calls
   // type-correct without changing runtime behavior.
   onDuplicate = (item: TContextItem, _t?: TTranslation) => {
-    if (item.isRoom && this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A skill set or a knowledge base counts against the AI agents limit.
+    const isAiHubRoom = item.isRoom && isAiHubRoomType(item.roomType);
+    const isWarning = isAiHubRoom
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : item.isRoom && this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiHubRoom ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -766,9 +779,9 @@ class ContextOptionsStore {
   // original .js forwarded as-is to getDefaultAccessUser — the cast keeps
   // that behavior.
   onClickInviteUsers = (roomId: number | string, roomType?: RoomsType) => {
-    const { isGracePeriod } = this.currentTariffStatusStore;
+    const { isGracePeriodRestricted } = this.currentTariffStatusStore;
 
-    if (isGracePeriod) {
+    if (isGracePeriodRestricted) {
       this.dialogsStore.setQuotaWarningDialogVisible(true);
     } else {
       this.dialogsStore.setInvitePanelOptions({
@@ -991,8 +1004,18 @@ class ContextOptionsStore {
     fromItem?: boolean,
     context: string = "context_menu",
   ) => {
-    if (this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A new room of the AI section counts against its own plan limit
+    // (`aiagent`), a room from an item against the rooms one.
+    const isAiWorkspace = !fromItem && isAiWorkspacePath();
+    const isWarning = isAiWorkspace
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiWorkspace ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -1083,13 +1106,13 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileDialogVisible(true);
   };
 
-  // `createRoomFromTemplate` is set from the Forms root, where there is no
-  // folder to create a file in: the picked template must produce a form space
-  // built around it instead of a bare PDF (see onCreateTemplateImpl). Without
-  // it the create falls through to the file branch and the editor opens on a
-  // file the user may not create there -- "Access denied".
   onShowTemplateGallery = (createRoomFromTemplate = false) => {
-    this.oformsStore.setCreateRoomFromTemplate(createRoomFromTemplate);
+    // At the Forms root, a picked template must create a form space regardless
+    // of which menu opened the gallery.
+    const fromFormsRoot =
+      createRoomFromTemplate || this.treeFoldersStore.isFormsFolder;
+
+    this.oformsStore.setCreateRoomFromTemplate(fromFormsRoot);
     this.oformsStore.setTemplateGalleryVisible(true);
     // the original .js passed a possibly-null selected folder
     // id through unchecked — the non-null assertion keeps that behavior.

@@ -63,8 +63,8 @@ export const AI_HUB_SECTION_TYPES: RoomsType[] = [
 
 /**
  * The settings the server refuses (400) when an "AI rooms" type is created
- * or edited: none of them applies to those types. A project takes no quota
- * either.
+ * or edited: none of them applies to those types. Each of them keeps its
+ * storage quota (the AI Chat quota setting), an AI project included.
  */
 const AI_HUB_REFUSED_SETTINGS = [
   "indexing",
@@ -84,7 +84,6 @@ export const withoutSettingsRefusedForAiRooms = <T extends object>(
   if (roomType === undefined || !AI_HUB_SECTION_TYPES.includes(roomType)) return params;
   const allowed = { ...params } as Record<string, unknown>;
   AI_HUB_REFUSED_SETTINGS.forEach((key) => delete allowed[key]);
-  if (roomType === RoomsType.AiProjectRoom) delete allowed.quota;
   return allowed as T;
 };
 

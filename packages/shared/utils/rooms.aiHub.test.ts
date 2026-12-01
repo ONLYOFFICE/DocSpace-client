@@ -19,8 +19,12 @@ const body = {
 };
 
 describe("withoutSettingsRefusedForAiRooms", () => {
-  it("drops the settings an Instructions or Knowledge room refuses and keeps its quota", () => {
-    for (const roomType of [RoomsType.InstructionsRoom, RoomsType.KnowledgeRoom]) {
+  it("drops the settings an AI section room refuses and keeps its quota", () => {
+    for (const roomType of [
+      RoomsType.InstructionsRoom,
+      RoomsType.KnowledgeRoom,
+      RoomsType.AiProjectRoom,
+    ]) {
       expect(withoutSettingsRefusedForAiRooms(body, roomType)).toEqual({
         title: "Room",
         roomType: RoomsType.InstructionsRoom,
@@ -28,10 +32,6 @@ describe("withoutSettingsRefusedForAiRooms", () => {
         quota: 100,
       });
     }
-  });
-
-  it("drops the quota of an AI project as well", () => {
-    expect(withoutSettingsRefusedForAiRooms(body, RoomsType.AiProjectRoom)).not.toHaveProperty("quota");
   });
 
   it("leaves any other room type as it is", () => {

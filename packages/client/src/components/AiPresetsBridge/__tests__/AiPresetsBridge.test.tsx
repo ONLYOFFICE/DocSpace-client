@@ -39,7 +39,7 @@ const infoPanel = await vi.hoisted(async () => {
     showInfoPanel: vi.fn(() => {
       if (state.mounted) runInAction(() => (state.isVisible = true));
     }),
-    InfoPanelView: { infoDetails: "info_details" },
+    InfoPanelView: { infoContext: "info_context" },
   };
 });
 vi.mock("SRC_DIR/helpers/info-panel", () => infoPanel);
@@ -67,6 +67,7 @@ const openEditAiProject = vi.fn();
 const openAgentRooms = vi.fn();
 const changeSkillRooms = vi.fn();
 const inviteToRoom = vi.fn();
+const refreshAIAgentsCount = vi.fn();
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
 
 /** The slice of the panel store the bridge drives, observable so its reactions fire. */
@@ -265,6 +266,7 @@ const renderBridge = (
         userStore={{ user }}
         settingsStore={{ aiConfig, standalone: true, setAiReady }}
         paymentStore={{ isAIReady: false }}
+        currentQuotaStore={{ refreshAIAgentsCount }}
       >
         <AiPresetsBridge enabled={enabled} />
       </Provider>
@@ -717,7 +719,7 @@ describe("AiPresetsBridge", () => {
       await act(async () => action("info")?.onClick());
       expect(setSelection).toHaveBeenCalledWith([]);
       expect(setBufferSelection).toHaveBeenCalledWith(expect.objectContaining({ id: 1, isRoom: true }));
-      expect(setInfoPanelView).toHaveBeenCalledWith("info_details");
+      expect(setInfoPanelView).toHaveBeenCalledWith("info_context");
       expect(infoPanel.showInfoPanel).toHaveBeenCalledTimes(1);
       expect(mockNavigate).not.toHaveBeenCalled();
     });
@@ -795,6 +797,8 @@ describe("AiPresetsBridge", () => {
       act(() => action("delete")?.onClick());
       await act(async () => fireEvent.click(screen.getByTestId("delete-agent-confirm")));
       expect(api.deleteAiProject).toHaveBeenCalledWith(1);
+      // The server does not push the aiagent count: the delete re-reads it.
+      expect(refreshAIAgentsCount).toHaveBeenCalledTimes(1);
       expect(store.activePreset).toBeNull();
       expect(store.presets.some((p) => p.id === "1")).toBe(false);
       expect(aiChatStore.applyPreset).toHaveBeenLastCalledWith(

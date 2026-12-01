@@ -122,7 +122,8 @@ export default inject(
     const { infoPanelItemsList } = pluginStore;
 
     const {
-      roomsView,
+      // An agent, a skill set and a knowledge base open on a tab of their own.
+      currentRoomsView: roomsView,
 
       getIsFiles,
       getIsRooms,

@@ -69,6 +69,7 @@ import SectionWrapper from "SRC_DIR/components/Section";
 import DragTooltip from "SRC_DIR/components/DragTooltip";
 import SectionTours from "SRC_DIR/components/Tour/SectionTours";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
+import { isEmptyRoomGroup } from "SRC_DIR/helpers/quickActions";
 import { isPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
 
 import {
@@ -244,9 +245,7 @@ const PureHome = observer((props) => {
     isFavoritesFolder,
     isRecentFolder,
     templateGalleryAvailable,
-    setTemplateGalleryVisible,
-    setOformFromFolderId,
-    setCreateRoomFromTemplate,
+    onShowTemplateGallery,
 
     infoPanelStore,
     getIsAiProjectRoomRoot,
@@ -388,9 +387,7 @@ const PureHome = observer((props) => {
     canCreateEncrypted,
     canCreateRooms,
     templateGalleryAvailable,
-    setTemplateGalleryVisible,
-    setOformFromFolderId,
-    setCreateRoomFromTemplate,
+    onShowTemplateGallery,
     isDocumentsFolder,
     isRoom,
     isFormRoom,
@@ -412,7 +409,15 @@ const PureHome = observer((props) => {
     isSettingsPage,
   });
   const showQuickActions =
-    quickActionsEnabled && quickActions.show && !isEmptyPage;
+    quickActionsEnabled &&
+    quickActions.show &&
+    (!isEmptyPage ||
+      isEmptyRoomGroup({
+        isEmptyPage,
+        roomsFilterGroupId,
+        isRoomsFolder,
+        isFormsSection,
+      }));
 
   const onHideQuickActions = useHideQuickActions({ t, setShowQuickActions });
 
@@ -866,7 +871,6 @@ export const Component = inject(
     profileActionsStore,
     pluginStore,
     infoPanelStore,
-    oformsStore,
     paymentStore,
     currentTariffStatusStore,
     appsStore,
@@ -1206,9 +1210,7 @@ export const Component = inject(
       isFavoritesFolder,
       isRecentFolder,
       templateGalleryAvailable: settingsStore.templateGalleryAvailable,
-      setTemplateGalleryVisible: oformsStore.setTemplateGalleryVisible,
-      setOformFromFolderId: oformsStore.setOformFromFolderId,
-      setCreateRoomFromTemplate: oformsStore.setCreateRoomFromTemplate,
+      onShowTemplateGallery: contextOptionsStore.onShowTemplateGallery,
 
 
       setIsAboutDialogVisible: profileActionsStore.setIsAboutDialogVisible,

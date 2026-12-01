@@ -700,6 +700,7 @@ describe("ContextOptionsStore.getFilesContextOptions — an agent's menu", () =>
           "edit-room",
           "invite-users-to-room",
           "room-info",
+          "rename",
           "change-room-owner",
           "delete",
         ],
@@ -714,6 +715,7 @@ describe("ContextOptionsStore.getFilesContextOptions — an agent's menu", () =>
     expect(shape(menu)).toEqual([
       "invite-users-to-room=Common:ShareAgent",
       "room-info=Common:AgentInfo",
+      "rename=Common:Rename",
       "link-for-room-members=Common:CopyLink",
       "change-room-owner=Common:AIProjectChangeOwner",
       "|",

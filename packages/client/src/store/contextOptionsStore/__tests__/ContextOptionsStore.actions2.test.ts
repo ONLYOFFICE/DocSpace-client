@@ -165,13 +165,45 @@ describe("ContextOptionsStore — action handler delegation (batch 4)", () => {
       dialogsStore: { setQuotaWarningDialogVisible },
     });
     store.onCreateRoom();
-    expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(true);
+    expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(true, "rooms");
+  });
+
+  it("onCreateRoom in the AI section checks the AI agents limit, not the rooms one", () => {
+    const setQuotaWarningDialogVisible = vi.fn();
+    window.history.pushState({}, "", "/ai-rooms/filter");
+    try {
+      const limited = createTestContextOptionsStore({
+        currentQuotaStore: {
+          isWarningRoomsDialog: false,
+          isWarningAIAgentsDialog: true,
+        },
+        dialogsStore: { setQuotaWarningDialogVisible },
+      });
+      limited.onCreateRoom();
+      expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(
+        true,
+        "aiAgents",
+      );
+
+      setQuotaWarningDialogVisible.mockClear();
+      const roomsFull = createTestContextOptionsStore({
+        currentQuotaStore: {
+          isWarningRoomsDialog: true,
+          isWarningAIAgentsDialog: false,
+        },
+        dialogsStore: { setQuotaWarningDialogVisible },
+      });
+      roomsFull.onCreateRoom();
+      expect(setQuotaWarningDialogVisible).not.toHaveBeenCalled();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
   });
 
   it("onClickInviteUsers opens the invite panel outside a grace period", () => {
     const setInvitePanelOptions = vi.fn();
     const store = createTestContextOptionsStore({
-      currentTariffStatusStore: { isGracePeriod: false },
+      currentTariffStatusStore: { isGracePeriodRestricted: false },
       dialogsStore: { setInvitePanelOptions },
     });
     store.onClickInviteUsers(9, undefined);

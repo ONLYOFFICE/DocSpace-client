@@ -39,6 +39,7 @@ import { inject, observer } from "mobx-react";
 
 import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
 import type { EmptyViewOptionsType } from "@onlyoffice/apps-ui-kit/components/empty-view";
+import type DialogsStore from "SRC_DIR/store/DialogsStore";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Events } from "@docspace/shared/enums";
 
@@ -66,6 +67,9 @@ import {
   getAiRoomsAIOffTitle,
 } from "./sub-components/EmptyViewContainer/EmptyViewContainer.utils";
 
+/** The AI settings tab the embeddings provider is configured on. */
+const VECTORIZATION_SETTINGS_URL = `${AI_SETTINGS_URL}/knowledge`;
+
 type EmptyAiRoomsContainerProps = {
   aiNoAccessStores: ChatNoAccessStoreProps;
   /** AI is not set up on the portal (`settingsStore.aiReady === false`). */
@@ -74,8 +78,8 @@ type EmptyAiRoomsContainerProps = {
   vectorizationEnabled: boolean;
   canManage: boolean;
   isAdmin: boolean;
-  isWarningRoomsDialog: boolean;
-  setQuotaWarningDialogVisible: (visible: boolean) => void;
+  isWarningAIAgentsDialog: boolean;
+  setQuotaWarningDialogVisible: DialogsStore["setQuotaWarningDialogVisible"];
   selectedFolderId?: number | string | null;
 };
 
@@ -86,15 +90,18 @@ type EmptyAiRoomsContainerProps = {
  * link on standalone, activation on SaaS, "contact an admin" for everyone
  * else, and nothing can be created. Otherwise it is the empty state of that
  * list: a room admin can create what the list holds, a user or guest only
- * waits for an invitation.
+ * waits for an invitation. The Knowledge bases list with vectorization off
+ * creates nothing either: in place of the create option an admin gets the
+ * button to the knowledge base settings, as with AI off, and a room admin
+ * is told to contact one.
  */
-const EmptyAiRoomsContainer = ({
+export const EmptyAiRoomsContainer = ({
   aiNoAccessStores,
   isAiOff,
   vectorizationEnabled,
   canManage,
   isAdmin,
-  isWarningRoomsDialog,
+  isWarningAIAgentsDialog,
   setQuotaWarningDialogVisible,
   selectedFolderId,
 }: EmptyAiRoomsContainerProps) => {
@@ -107,8 +114,9 @@ const EmptyAiRoomsContainer = ({
   const standalone = !!aiNoAccessStores.standalone;
 
   const onCreate = () => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    if (isWarningAIAgentsDialog) {
+      setQuotaWarningDialogVisible(true, "aiAgents");
       return;
     }
     const event = new CustomEvent(Events.ROOM_CREATE, {
@@ -172,21 +180,33 @@ const EmptyAiRoomsContainer = ({
   );
 
   // The Knowledge bases list creates nothing while vectorization is off: it
-  // says why, as the room type list does.
+  // says why, as the room type list does, and sends an admin to the settings
+  // where the embeddings provider is configured.
   const isCreateRefused =
     canManage && isAiWorkspaceCreateRefused(location.search, vectorizationEnabled);
 
-  const options: EmptyViewOptionsType = canManage && !isCreateRefused
-    ? [
+  let options: EmptyViewOptionsType = [];
+  if (isCreateRefused) {
+    if (isAdmin)
+      options = [
         {
-          key: "create-ai-room",
-          title: texts.createTitle,
-          description: texts.createDescription,
-          icon: <CreateRoomIcon />,
-          onClick: onCreate,
+          key: "go-to-vectorization-settings",
+          type: "button",
+          title: t("Common:GoToSettings"),
+          onClick: () => navigate(VECTORIZATION_SETTINGS_URL),
         },
-      ]
-    : [];
+      ];
+  } else if (canManage) {
+    options = [
+      {
+        key: "create-ai-room",
+        title: texts.createTitle,
+        description: texts.createDescription,
+        icon: <CreateRoomIcon />,
+        onClick: onCreate,
+      },
+    ];
+  }
 
   return (
     <EmptyView
@@ -226,7 +246,7 @@ export default inject(
     vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
     canManage: canManageProjects(userStore.user),
     isAdmin: !!(userStore.user?.isOwner || userStore.user?.isAdmin),
-    isWarningRoomsDialog: currentQuotaStore.isWarningRoomsDialog,
+    isWarningAIAgentsDialog: currentQuotaStore.isWarningAIAgentsDialog,
     setQuotaWarningDialogVisible: dialogsStore.setQuotaWarningDialogVisible,
     selectedFolderId: selectedFolderStore.id,
   }),

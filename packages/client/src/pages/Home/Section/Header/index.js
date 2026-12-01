@@ -77,6 +77,7 @@ import {
   hideInfoPanel as hideInfoPanelEvent,
 } from "SRC_DIR/helpers/info-panel";
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
+import { isEmptyRoomGroup } from "SRC_DIR/helpers/quickActions";
 import {
   isPrivateRoomsListRoot,
   isPrivateRoomsSectionRoot,
@@ -141,9 +142,6 @@ const SectionHeaderContent = (props) => {
     isIndexEditingMode,
     isHeaderChecked,
     isHeaderIndeterminate,
-    showText,
-
-    isEmptyArchive,
 
     isRoom,
     roomType,
@@ -174,6 +172,7 @@ const SectionHeaderContent = (props) => {
     isEmptyPage,
     isGroupsEmpty,
     groupsIsFiltered,
+    roomsFilterGroupId,
 
     isLoading,
 
@@ -196,7 +195,6 @@ const SectionHeaderContent = (props) => {
     getFolderModel,
     contactsCanCreate,
     onCreateRoom,
-    onEmptyTrashAction,
     getHeaderOptions,
     setBufferSelection,
     setReorderDialogVisible,
@@ -220,6 +218,7 @@ const SectionHeaderContent = (props) => {
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
+    aiHubRoomKind,
     currentClientView,
     profile,
     profileClicked,
@@ -506,7 +505,14 @@ const SectionHeaderContent = (props) => {
   }, [isContactsGroupsPage, onCreateRoom]);
 
   const isPlusButtonVisible =
-    (isEmptyPage && !isContactsPage) ||
+    (isEmptyPage &&
+      !isContactsPage &&
+      !isEmptyRoomGroup({
+        isEmptyPage,
+        roomsFilterGroupId,
+        isRoomsFolder,
+        isFormsSection,
+      })) ||
     (isContactsGroupsPage && isGroupsEmpty && !groupsIsFiltered);
 
   const onNavigationButtonClick = React.useCallback(() => {
@@ -1008,6 +1014,7 @@ const SectionHeaderContent = (props) => {
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
+    aiHubRoomKind,
   });
 
   const isContextButtonVisible = React.useMemo(() => {
@@ -1060,7 +1067,6 @@ const SectionHeaderContent = (props) => {
           <div className="header-container">
             <Navigation
               sectionWidth={sectionWidth}
-              showText={showText}
               isRootFolder={isRoot ? !isContactsInsideGroupPage : null}
               canCreate={
                 (currentCanCreate ||
@@ -1089,10 +1095,6 @@ const SectionHeaderContent = (props) => {
               onClose={onClose}
               onClickFolder={onClickFolder}
               isTrashFolder={isRecycleBinFolder}
-              isEmptyFilesList={
-                isArchiveFolder ? isEmptyArchive : isEmptyFilesList
-              }
-              clearTrash={onEmptyTrashAction}
               onBackToParentFolder={
                 isProfile ? onClickBackProfile : onClickBack
               }
@@ -1126,8 +1128,6 @@ const SectionHeaderContent = (props) => {
               }}
               withMenu={withMenu}
               onPlusClick={onPlusClick}
-              isEmptyPage={isEmptyPage}
-              isRoom={isCurrentRoom || isContactsPage || isProfile}
               hideInfoPanel={
                 hideInfoPanel || isSettingsPage || isPublicRoom || isProfile
               }
@@ -1341,6 +1341,7 @@ export default inject(
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
+      aiHubRoomKind,
     } = selectedFolderStore;
 
     const selectedFolder = selectedFolderStore.getSelectedFolder();
@@ -1538,6 +1539,7 @@ export default inject(
       isCollaborator,
       isVisitor,
       isEmptyPage,
+      roomsFilterGroupId: filesStore.roomsFilter?.groupId,
       isGroupsEmpty: groups?.length === 0,
       groupsIsFiltered,
       categoryType,
@@ -1578,6 +1580,7 @@ export default inject(
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
+      aiHubRoomKind,
       contactsTab,
 
       profile: userStore.user,

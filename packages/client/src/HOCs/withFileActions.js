@@ -47,6 +47,33 @@ import {
   resolveDropTarget,
 } from "@docspace/shared/services/private-room/upload-target";
 
+/**
+ * Whether a row of the open list may be picked up and dragged. Lists of
+ * rooms take no drag: a room is never moved into another one. That holds for
+ * the AI section's list too, where a Knowledge base, a Skill set or an AI
+ * project would otherwise be dropped onto another of them.
+ */
+export const isItemDragDisabled = ({
+  isRecycleBinFolder,
+  isRoomsFolder,
+  isArchiveFolder,
+  isTemplatesFolder,
+  isRecentFolder,
+  isAiHubFolder,
+  inProgress,
+  isMobileDevice,
+}) =>
+  !!(
+    isRecycleBinFolder ||
+    isRoomsFolder ||
+    isArchiveFolder ||
+    isTemplatesFolder ||
+    isRecentFolder ||
+    isAiHubFolder ||
+    inProgress ||
+    isMobileDevice
+  );
+
 export default function withFileActions(WrappedFileItem) {
   class WithFileActions extends React.Component {
     onContentFileSelect = (checked, file) => {
@@ -477,6 +504,7 @@ export default function withFileActions(WrappedFileItem) {
         isArchiveFolder,
         isTemplatesFolder,
         isRecentFolder,
+        isAiHubFolder,
       } = treeFoldersStore;
       const {
         dragging,
@@ -564,14 +592,16 @@ export default function withFileActions(WrappedFileItem) {
           operation !== OPERATIONS_NAME.copy;
       }
 
-      const dragIsDisabled =
-        isRecycleBinFolder ||
-        isRoomsFolder ||
-        isArchiveFolder ||
-        isTemplatesFolder ||
-        isRecentFolder ||
-        inProgress ||
-        isMobile;
+      const dragIsDisabled = isItemDragDisabled({
+        isRecycleBinFolder,
+        isRoomsFolder,
+        isArchiveFolder,
+        isTemplatesFolder,
+        isRecentFolder,
+        isAiHubFolder,
+        inProgress,
+        isMobileDevice: isMobile,
+      });
 
       let isActive = false;
 

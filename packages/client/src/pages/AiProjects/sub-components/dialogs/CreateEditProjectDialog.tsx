@@ -61,6 +61,7 @@ import type {
   TAiProjectSource,
 } from "@docspace/shared/api/ai/projects";
 import { aiProjectToRoom } from "@docspace/shared/api/ai/projects";
+import { QuotaForm } from "@docspace/shared/components/quota-form";
 
 import CrossReactSvgUrl from "PUBLIC_DIR/images/icons/12/cross.react.svg?url";
 
@@ -119,13 +120,14 @@ const ROOM_ICONS: Record<TRoomType, "instructionsRoom.svg" | "knowledgeRoom.svg"
  * The create / edit aside of a project, as the mockups draw it: the logo
  * with its colour next to the name, the owner row (edit only), the model
  * with its note under the field, the rooms of each kind as tags with the
- * "Select rooms" button in the same line and the hint below. The
+ * "Add skill set" / "Add knowledge base" button and the hint below. The
  * project's instructions and suggestions are not edited here: the form
  * leaves them out of what it saves, so the server keeps what it has.
  */
 const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogProps) => {
-  const { t } = useTranslation(["Common"]);
+  const { t } = useTranslation(["Common", "CreateEditRoomDialog"]);
   const dialogsStore = useStore("dialogsStore");
+  const currentQuotaStore = useStore("currentQuotaStore");
   const filesStore = useStore("filesStore");
   const tagsStore = useStore("tagsStore");
   const avatarEditorDialogStore = useStore("avatarEditorDialogStore");
@@ -170,6 +172,18 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
   const [instructions, setInstructions] = React.useState<TAiProjectSource[]>(project?.aiProject.instructionsRooms ?? []);
   const [knowledge, setKnowledge] = React.useState<TAiProjectSource[]>(project?.aiProject.knowledgeRooms ?? []);
   const [selector, setSelector] = React.useState<TRoomType | null>(null);
+  // The storage quota, as the room dialog offers it: only while the AI Chat
+  // quota setting is on, starting from its default for a new agent and from
+  // the agent's own quota for an edit (when the server sent it).
+  const isQuotaSet = !!currentQuotaStore.isDefaultAIAgentsQuotaSet;
+  const initialQuota = project
+    ? project.quotaLimit
+    : currentQuotaStore.defaultAIAgentsQuota;
+  const showQuota = isQuotaSet && initialQuota !== undefined;
+  // Only what the user typed: a field left alone keeps a new agent on the
+  // AI Chat default (the server stores a sent quota as a custom one), and an
+  // empty or zero field is no quota, as in the room dialog.
+  const [quota, setQuota] = React.useState<number | undefined>(undefined);
   const [isSaving, setIsSaving] = React.useState(false);
   // The tags, as the room dialog keeps them: the project's own, with the
   // portal's tags fetched for the input's suggestions.
@@ -300,6 +314,10 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
         // The cover goes as a room's does (CreateEditRoomStore): the id of
         // the built-in icon or "" for the initials, and the colour.
         logo: { color: `#${color}`, cover: coverIcon?.id ?? "", image },
+        // Sent only when the user set one that differs from the current quota.
+        ...(showQuota && quota && (!project || quota !== project.quotaLimit)
+          ? { quota }
+          : {}),
         aiProject: {
           profileId: savedProfileId,
           instructionsRoomIds: instructions.map((r) => r.id),
@@ -315,16 +333,24 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
       } else {
         const created = await store.createProject(data);
         toastr.success(t("Common:AIProjectCreated", { name: created.title }));
+        // As a new room arms the rooms warning: the AI agents limit may be
+        // almost used up (its count is read again, the socket does not send it).
+        dialogsStore.setIsNewAIAgentByCurrentUser(true);
+        void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
         store.closeProjectDialog();
         // A new project opens, as a new room does.
         onCreated?.(created);
       }
     } catch (e) {
       if (isPaymentRequired(e)) {
-        // The warning that an unpaid portal shows for a new room says why and
-        // leads to the payments page; the form gives way to it.
+        // An unpaid portal or the plan's count of AI section rooms used up
+        // (`aiagent`): the warning says why and leads to the payments page;
+        // the form gives way to it.
         store.closeProjectDialog();
-        dialogsStore.setQuotaWarningDialogVisible(true);
+        // The count is read again first: the socket does not send it, and
+        // the dialog tells a used-up limit from an almost used-up one by it.
+        await currentQuotaStore.fetchPortalQuota(true).catch(() => {});
+        dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents");
       } else {
         toastr.error(errorMessage(e));
       }
@@ -351,6 +377,7 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
   // room's own logo and a cross, the hint sits under the row.
   const roomsBlock = (
     label: string,
+    addLabel: string,
     hint: string,
     rooms: TAiProjectSource[],
     type: TRoomType,
@@ -362,7 +389,7 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
       </Text>
       <div className={styles.addRow}>
         <AddButton
-          label={t("Common:SelectRoom")}
+          label={addLabel}
           onClick={() => setSelector(type)}
           isDisabled={isSaving}
           testId={`ai-project-add-rooms-${type}`}
@@ -487,8 +514,20 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
                 {t("Common:AIProjectModelHint")}
               </Text>
             </div>
-            {roomsBlock(t("Common:SkillSets"), t("Common:AIProjectInstructionsHint"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}
-            {roomsBlock(t("Common:AIProjectKnowledgeRooms"), t("Common:AIProjectKnowledgeHint"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}
+            {roomsBlock(t("Common:SkillSets"), t("Common:AddSkillSet"), t("Common:AIProjectInstructionsHint"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}
+            {roomsBlock(t("Common:AIProjectKnowledgeRooms"), t("Common:AddKnowledgeBase"), t("Common:AIProjectKnowledgeHint"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}
+            {showQuota ? (
+              <QuotaForm
+                label={t("Common:StorageQuota")}
+                description={t("CreateEditRoomDialog:StorageDescriptionAgent")}
+                checkboxLabel={t("CreateEditRoomDialog:DisableRoomQuotaAgent")}
+                onSetQuotaBytesSize={(size: string) => setQuota(Number(size))}
+                initialSize={initialQuota}
+                isDisabled={isSaving}
+                isLoading={false}
+                isError={false}
+              />
+            ) : null}
             {project?.createdBy ? (
               <div className={styles.owner}>
                 <ChangeRoomOwner

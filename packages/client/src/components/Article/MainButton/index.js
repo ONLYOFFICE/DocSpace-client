@@ -77,7 +77,10 @@ import {
 } from "@docspace/shared/enums";
 
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
-import { isAiWorkspaceCreateRefused } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  isAiWorkspaceCreateRefused,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 
 import MobileView from "./MobileView";
 
@@ -123,8 +126,6 @@ const ArticleMainButtonContent = (props) => {
     isRoomsFolder,
     isArchiveFolder,
 
-    setOformFromFolderId,
-
     enablePlugins,
     mainButtonItemsList,
 
@@ -151,10 +152,11 @@ const ArticleMainButtonContent = (props) => {
     isFolder,
     createFoldersTree,
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     getContactsModel,
     contactsCanCreate,
     contactsTab,
-    setTemplateGalleryVisible,
+    showTemplateGallery,
     templateGalleryAvailable,
 
     allowInvitingMembers,
@@ -245,8 +247,10 @@ const ArticleMainButtonContent = (props) => {
   );
 
   const onCreateRoom = React.useCallback(() => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    const isAiWorkspace = isAiWorkspacePath();
+    if (isAiWorkspace ? isWarningAIAgentsDialog : isWarningRoomsDialog) {
+      setQuotaWarningDialogVisible(true, isAiWorkspace ? "aiAgents" : "rooms");
       return;
     }
 
@@ -257,7 +261,7 @@ const ArticleMainButtonContent = (props) => {
       event.payload = { isFormsCreate: true };
     }
     window.dispatchEvent(event);
-  }, [isWarningRoomsDialog, currentFolderId]);
+  }, [isWarningRoomsDialog, isWarningAIAgentsDialog, currentFolderId]);
 
   const onShowSelectFileDialog = React.useCallback(() => {
     if (isMobile) {
@@ -312,10 +316,10 @@ const ArticleMainButtonContent = (props) => {
 
   const onInputClick = React.useCallback((e) => (e.target.value = null), []);
 
-  const onShowTemplateGallery = () => {
-    setTemplateGalleryVisible(true);
-    setOformFromFolderId(currentFolderId);
-  };
+  // Goes through the store action so that at the Forms root the picked
+  // template creates a form space, as the header menu does (bug 83750).
+  // Called without the click event, which would read as `createRoomFromTemplate`.
+  const onShowTemplateGallery = () => showTemplateGallery();
 
   React.useEffect(() => {
     const isFolderHiddenDropdown =
@@ -968,10 +972,10 @@ export default inject(
 
     const { isAdmin, isOwner, isRoomAdmin, isCollaborator } = userStore.user;
 
-    const { showWarningDialog, isWarningRoomsDialog } = currentQuotaStore;
+    const { showWarningDialog, isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
-    const { setOformFromFolderId, oformsFilter, setTemplateGalleryVisible } =
-      oformsStore;
+    const { oformsFilter } = oformsStore;
     const { mainButtonItemsList } = pluginStore;
 
     const { frameConfig, isFrame } = settingsStore;
@@ -1009,7 +1013,6 @@ export default inject(
       currentRoomType,
     vectorizationEnabled,
 
-      setOformFromFolderId,
       oformsFilter,
 
       enablePlugins,
@@ -1050,11 +1053,12 @@ export default inject(
 
       showWarningDialog,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
 
       getContactsModel: peopleStore.contextOptionsStore.getContactsModel,
       contactsCanCreate: peopleStore.contextOptionsStore.contactsCanCreate,
       contactsTab: peopleStore.usersStore.contactsTab,
-      setTemplateGalleryVisible,
+      showTemplateGallery: contextOptionsStore.onShowTemplateGallery,
       templateGalleryAvailable,
 
       allowInvitingMembers,

@@ -43,6 +43,7 @@ import {
   selfByTypeHandler,
   aiConfigHandler,
   aiChatStoreHandlers,
+  AI_CHAT_ASSIGNED,
   aiSectionsHandlers,
   aiHubRoomsHandler,
   aiAgentDeleteHandler,
@@ -720,7 +721,16 @@ test.describe("AI Chat section", () => {
     test("shows the default intro in the chat of an agent without skill sets or knowledge bases", async ({
       page,
       baseUrl,
+      mockRequest,
     }) => {
+      // This agent has no model of its own and runs on the portal's chat
+      // model; without one the chat says the model is unavailable instead
+      // of showing the intro.
+      mockRequest.use(
+        ...aiChatStoreHandlers(TEST_PORT, {
+          assignments: { Chat: AI_CHAT_ASSIGNED.id },
+        }),
+      );
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITHOUT_SOURCES.id)}`);
 
       await expect(page.getByTestId("chat-intro")).toBeVisible();

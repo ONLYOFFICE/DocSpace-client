@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Tämän projektin malli ei ole enää käytettävissä. Pyydä projektin hallinnoijaa valitsemaan toinen malli.",
   "AIProjectModelUnavailableTitle": "Malli ei käytettävissä",
   "AIProjectNotAvailable": "Tämä AI-projekti ei ole enää käytettävissä",
-  "AIProjectNotMember": "Et ole tämän agentin jäsen",
-  "AIProjectNotMemberDescription": "Vain agentin jäsenet voivat chatata sen kanssa. Pyydä agentin hallinnoijaa kutsumaan sinut.",
   "AIProjectSaved": "Agentti \"{{name}}\" tallennettu",
   "AIProviderOutOfCredits": "AI-palveluntarjoajan krediitit ovat loppuneet",
   "AIProviderOutOfCreditsTopUp": "Lataa tilisi palveluntarjoajalla ja yritä pyyntöä uudelleen",

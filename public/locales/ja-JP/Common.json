@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "このプロジェクトのモデルは利用できなくなりました。別のモデルを選択するようプロジェクトマネージャーに依頼してください。",
   "AIProjectModelUnavailableTitle": "モデルを利用できません",
   "AIProjectNotAvailable": "このAIプロジェクトは利用できなくなりました",
-  "AIProjectNotMember": "このエージェントのメンバーではありません",
-  "AIProjectNotMemberDescription": "このエージェントとチャットできるのはメンバーのみです。エージェント管理者に招待を依頼してください。",
   "AIProjectSaved": "エージェント「{{name}}」を保存しました",
   "AIProviderOutOfCredits": "AIプロバイダーのクレジットが不足しています",
   "AIProviderOutOfCreditsTopUp": "プロバイダーのアカウントにチャージしてから、リクエストを再試行してください",

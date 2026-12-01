@@ -180,12 +180,12 @@ const MEMBER_AGENT = aiProjectMock({
   ],
 });
 
-/** An agent of the portal the caller is not a member of. */
-const OUTSIDE_AGENT = aiProjectMock({
+/** A fourth agent of the list, the caller's as a Member: the cards take two rows. */
+const FINANCE_AGENT = aiProjectMock({
   id: 777312,
   title: "Finance Desk",
   color: "FF6680",
-  access: AiProjectMockAccess.None,
+  access: AiProjectMockAccess.Member,
 });
 
 const [SKILL_SET] = MEMBER_AGENT.aiProject.instructionsRooms;
@@ -527,7 +527,7 @@ test.describe("AI Chat section", () => {
     test.beforeEach(async ({ page, mockRequest }) => {
       mockRequest.use(
         selfByTypeHandler(TEST_PORT, "owner"),
-        ...aiSectionsHandlers(TEST_PORT, [...AI_PROJECTS, OUTSIDE_AGENT]),
+        ...aiSectionsHandlers(TEST_PORT, [...AI_PROJECTS, FINANCE_AGENT]),
       );
       await page.addInitScript(() =>
         window.localStorage.setItem("viewAs_aiAgents", "tile"),
@@ -584,7 +584,7 @@ test.describe("AI Chat section", () => {
       // ui-kit's tile Grid sizes the rows and the client the cards: a row
       // lower than a card makes the next row cover the Owner line above it.
       await page.goto(`${baseUrl}${AGENTS_URL}`);
-      await expect(tileOf(page, OUTSIDE_AGENT.title)).toBeVisible();
+      await expect(tileOf(page, FINANCE_AGENT.title)).toBeVisible();
 
       const boxes = await page
         .locator("[data-testid^=tile_]")
@@ -609,17 +609,11 @@ test.describe("AI Chat section", () => {
     });
 
     // Spec: ai-agents-list, "Open chat from a card"
-    test("opens an agent's page from Open chat, which only a member's card has", async ({
+    test("opens an agent's page from Open chat", async ({
       page,
       baseUrl,
     }) => {
       await page.goto(`${baseUrl}${AGENTS_URL}`);
-
-      // A DocSpace admin outside the agent sees its card without Open chat.
-      await expect(tileOf(page, OUTSIDE_AGENT.title)).toBeVisible();
-      await expect(
-        tileOf(page, OUTSIDE_AGENT.title).getByTestId("ai-project-tile-open-chat"),
-      ).toHaveCount(0);
 
       await tileOf(page, AI_PROJECT_WITH_SOURCES.title)
         .getByTestId("ai-project-tile-open-chat")
@@ -729,6 +723,8 @@ test.describe("AI Chat section", () => {
       page,
       baseUrl,
     }) => {
+      // This agent has no model of its own and runs on the portal's chat
+      // model, which the describe's handlers assign.
       await page.goto(`${baseUrl}${agentUrl(AI_PROJECT_WITHOUT_SOURCES.id)}`);
 
       await expect(page.getByTestId("chat-intro")).toBeVisible();
@@ -821,8 +817,8 @@ test.describe("AI Chat section", () => {
   /**
    * The header of an agent's page for each role: a member reads the agent's
    * name, Chat history, New chat, the actions menu, "Share agent" when they
-   * may share it, and the Info panel toggle; someone outside the agent reads
-   * its name, the menu and the toggle. The name opens no agents menu.
+   * may share it, and the Info panel toggle. No one outside the agent sees
+   * its page. The name opens no agents menu.
    */
   test.describe("the header of an agent's page", () => {
     test.beforeEach(({ mockRequest }) => {
@@ -831,7 +827,6 @@ test.describe("AI Chat section", () => {
           ...AI_PROJECTS,
           MANAGED_AGENT,
           MEMBER_AGENT,
-          OUTSIDE_AGENT,
         ]),
       );
     });
@@ -931,26 +926,6 @@ test.describe("AI Chat section", () => {
           "option_link-for-room-members",
           "option_leave-room",
         ]);
-    });
-
-    // Spec: ai-agent-page, "Header for a non-member"
-    test("shows a DocSpace admin outside the agent its name, the menu and the Info panel toggle only", async ({
-      page,
-      mockRequest,
-      baseUrl,
-    }) => {
-      mockRequest.use(selfByTypeHandler(TEST_PORT, "admin"));
-
-      await page.goto(`${baseUrl}${agentUrl(OUTSIDE_AGENT.id)}`);
-
-      await expect(page.getByTestId("agent-page-title")).toHaveText(
-        OUTSIDE_AGENT.title,
-      );
-      await expect(page.locator("#header_optional-button")).toBeVisible();
-      await expect(page.locator("#info-panel-toggle--open")).toBeVisible();
-      await expect(page.getByTestId("ai-chat-agent-picker")).toHaveCount(0);
-      await expect(page.locator("#chat-toolbar")).toHaveCount(0);
-      await expect(page.getByTestId("navigation_button")).toHaveCount(0);
     });
 
     // Spec: ai-agent-page, "Leave agent from its page"; ai-agent-naming, "Agent dialogs use the agent texts"

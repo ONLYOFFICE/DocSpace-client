@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Het model van dit project is niet meer beschikbaar. Vraag een projectbeheerder om een ander model te kiezen.",
   "AIProjectModelUnavailableTitle": "Model niet beschikbaar",
   "AIProjectNotAvailable": "Dit AI-project is niet meer beschikbaar",
-  "AIProjectNotMember": "U bent geen lid van deze agent",
-  "AIProjectNotMemberDescription": "Alleen leden van de agent kunnen ermee chatten. Vraag een agentmanager om u uit te nodigen.",
   "AIProjectSaved": "Agent \"{{name}}\" opgeslagen",
   "AIProviderOutOfCredits": "De AI-provider heeft geen credits meer",
   "AIProviderOutOfCreditsTopUp": "Vul uw account bij de provider aan en probeer het verzoek opnieuw",

@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Bu projenin modeli artık kullanılamıyor. Bir proje yöneticisinden başka bir model seçmesini isteyin.",
   "AIProjectModelUnavailableTitle": "Model kullanılamıyor",
   "AIProjectNotAvailable": "Bu AI projesi artık kullanılamıyor",
-  "AIProjectNotMember": "Bu ajanın üyesi değilsiniz",
-  "AIProjectNotMemberDescription": "Bu ajanla yalnızca ajanın üyeleri sohbet edebilir. Sizi davet etmesi için bir ajan yöneticisine başvurun.",
   "AIProjectSaved": "\"{{name}}\" ajanı kaydedildi",
   "AIProviderOutOfCredits": "AI sağlayıcısının kredisi tükendi",
   "AIProviderOutOfCreditsTopUp": "Sağlayıcıdaki hesabınıza bakiye yükleyin ve isteği yeniden deneyin",

@@ -42,13 +42,6 @@ const memberAgent = {
   aiProject: { canEditSettings: false },
 };
 
-// A DocSpace admin reads every agent of the portal with the room's full rights.
-const adminOutsideAgent = {
-  ...ownerAgent,
-  inRoom: false,
-  access: AiProjectAccess.None,
-};
-
 describe("getAgentRights", () => {
   it("offers the Agent owner everything but leave", () => {
     expect(getAgentRights(ownerAgent, OWNER_ID)).toEqual({
@@ -95,22 +88,6 @@ describe("getAgentRights", () => {
       leave: true,
       pin: true,
       mute: true,
-    });
-  });
-
-  it("offers a DocSpace admin outside the agent info, pin, change owner and delete only", () => {
-    expect(getAgentRights(adminOutsideAgent, "admin")).toEqual({
-      isMember: false,
-      isOwner: false,
-      chat: false,
-      info: true,
-      edit: false,
-      share: false,
-      delete: true,
-      changeOwner: true,
-      leave: false,
-      pin: true,
-      mute: false,
     });
   });
 

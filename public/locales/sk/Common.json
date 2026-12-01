@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Model tohto projektu už nie je dostupný. Požiadajte manažéra projektu, aby vybral iný model.",
   "AIProjectModelUnavailableTitle": "Model nie je dostupný",
   "AIProjectNotAvailable": "Tento AI projekt už nie je dostupný",
-  "AIProjectNotMember": "Nie ste členom tohto agenta",
-  "AIProjectNotMemberDescription": "Chatovať s agentom môžu iba jeho členovia. Požiadajte manažéra agenta, aby vás pozval.",
   "AIProjectSaved": "Agent „{{name}}“ bol uložený",
   "AIProviderOutOfCredits": "Poskytovateľovi AI došli kredity",
   "AIProviderOutOfCreditsTopUp": "Doplňte svoj účet u poskytovateľa a zopakujte požiadavku",

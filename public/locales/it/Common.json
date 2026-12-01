@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Il modello di questo progetto non è più disponibile. Chiedi a un manager del progetto di scegliere un altro modello.",
   "AIProjectModelUnavailableTitle": "Modello non disponibile",
   "AIProjectNotAvailable": "Questo progetto IA non è più disponibile",
-  "AIProjectNotMember": "Non sei membro di questo agente",
-  "AIProjectNotMemberDescription": "Solo i membri dell'agente possono chattare con esso. Chiedi a un gestore agenti di invitarti.",
   "AIProjectSaved": "Agente \"{{name}}\" salvato",
   "AIProviderOutOfCredits": "Il fornitore IA ha esaurito i crediti",
   "AIProviderOutOfCreditsTopUp": "Ricarica il tuo account presso il fornitore e ripeti la richiesta",

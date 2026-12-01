@@ -174,15 +174,20 @@ const toRoomIds = (rooms: AiChatPresetRoom[]) =>
     .filter((id) => Number.isInteger(id) && id > 0);
 
 /**
- * Whether the user may link a room to an agent: the server links only rooms
- * the caller may edit (`AiHubService.LinkSourcesAsync`, `CanEditRoomAsync`),
- * and refuses the whole list for one it may not. A room that cannot be read
+ * Whether the user may link a room to an agent. The server links a room the
+ * caller has any role in, a Viewer included, but not one they read only
+ * through another agent (`AiHubService.LinkSourcesAsync`, server
+ * 0260cd9452), and refuses the whole list for one it may not link. Nothing
+ * in the room tells that read apart from a Viewer's, so a room counts only
+ * with a role of the user's own in it (`inRoom`) or the right to manage it
+ * (an admin, a Room admin); a room left out is named to the user, a room let
+ * through by mistake would fail the whole save. A room that cannot be read
  * is not linkable either.
  */
 const canLinkRoom = async (roomId: number) => {
   try {
     const info = await getRoomInfo(roomId);
-    return !!info?.security?.EditRoom;
+    return !!info && (!!info.inRoom || !!info.security?.EditRoom);
   } catch {
     return false;
   }
@@ -339,8 +344,10 @@ class AiPresetsStore {
       const projects = await readPickerProjects();
       runInAction(() => {
         if (id !== this.requestId) return;
-        // Only members chat with an agent: a DocSpace admin reads every
-        // project, and those they are not a member of are not offered.
+        // Only members chat with an agent. The server lists only the
+        // caller's own agents, a DocSpace admin's included (server
+        // 049c42837b); the filter keeps a project read without a membership
+        // out of the menu all the same.
         this.presets = projects.filter((project) => project.inRoom).map(toAiPreset);
         this.lastReadAt = Date.now();
       });

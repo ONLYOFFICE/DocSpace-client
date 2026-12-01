@@ -211,8 +211,6 @@
   "AIProjectModelUnavailableMember": "Модель цього проєкту більше недоступна. Попросіть менеджера проєкту вибрати іншу модель.",
   "AIProjectModelUnavailableTitle": "Модель недоступна",
   "AIProjectNotAvailable": "Цей проєкт AI більше недоступний",
-  "AIProjectNotMember": "Ви не учасник цього агента",
-  "AIProjectNotMemberDescription": "Спілкуватися з агентом можуть лише його учасники. Попросіть менеджера агента запросити вас.",
   "AIProjectSaved": "Агента «{{name}}» збережено",
   "AIProviderOutOfCredits": "У провайдера AI закінчилися кредити",
   "AIProviderOutOfCreditsTopUp": "Поповніть рахунок у провайдера та повторіть запит",

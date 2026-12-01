@@ -144,6 +144,19 @@ export const getQuickActionsSection = (
   return null;
 };
 
+export const isEmptyRoomGroup = ({
+  isEmptyPage,
+  roomsFilterGroupId,
+  isRoomsFolder,
+  isFormsSection,
+}: {
+  isEmptyPage?: boolean;
+  roomsFilterGroupId?: number | string | null;
+  isRoomsFolder?: boolean;
+  isFormsSection?: boolean;
+}): boolean =>
+  !!isEmptyPage && !!roomsFilterGroupId && !!(isRoomsFolder || isFormsSection);
+
 // Whether the current section belongs to the Files/Rooms experience. The `+`
 // header button is hidden across ALL of these (including archive / trash /
 // templates / favorites / recent), per product decision — the quick-actions

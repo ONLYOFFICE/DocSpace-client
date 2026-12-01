@@ -42,6 +42,17 @@ describe("FilesActionsStore — archive/delete operations (batch 15)", () => {
     expect(p.secondaryProgressDataStore.setSecondaryProgressBarData).toHaveBeenCalled();
   });
 
+  // The server does not push the aiagent count: a delete re-reads it.
+  it("deleteRoomsAction re-reads the aiagent count once the rooms are gone", async () => {
+    const refreshAIAgentsCount = vi.fn();
+    const store = createTestFilesActionsStore({
+      uploadDataStore: progressStore(),
+      currentQuotaStore: { refreshAIAgentsCount },
+    });
+    await store.deleteRoomsAction([1]);
+    expect(refreshAIAgentsCount).toHaveBeenCalledTimes(1);
+  });
+
   it("deleteRoomsAction re-reads the agents only when one of them was deleted", async () => {
     const fetchPresets = vi.fn(async () => {});
     const store = createTestFilesActionsStore({

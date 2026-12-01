@@ -3,7 +3,7 @@
   "content": "Knowledge rooms cannot be selected while vectorization is off.",
   "content_en_sha1_hash": "0c7d65cb9d64d94dc5189409047fa5984378dc49",
   "created_at": "2026-10-31T12:57:30.513Z",
-  "updated_at": "2026-12-01T13:54:33.330Z",
+  "updated_at": "2026-12-01T08:27:47.339Z",
   "comment": {
     "text": "Tooltip on a disabled Knowledge room in the AI project form's room selector while vectorization is off.",
     "is_auto": true,

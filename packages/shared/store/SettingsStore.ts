@@ -200,6 +200,10 @@ class SettingsStore {
     uploadDomain: "",
   };
 
+  // The mobile app a document can be handed to; the editor offers it only when
+  // all three fields are set.
+  deepLink: Nullable<TSettings["deepLink"]> = null;
+
   logoUrl: Nullable<ILogo> = null;
 
   isDesktopClient = isDesktopEditors;

@@ -3,7 +3,7 @@
   "content": "Metadata",
   "content_en_sha1_hash": "251edc0eb5a820646bda4e103f0f007fd55321f3",
   "created_at": "2026-10-21T10:17:32.507Z",
-  "updated_at": "2026-12-01T13:54:33.521Z",
+  "updated_at": "2026-12-01T08:27:47.369Z",
   "comment": {
     "text": "Noun: name of the Metadata tab in the info panel, heading of the metadata section in the files filter and of the metadata conditions panel. Metadata means structured fields (from templates) describing files, folders and rooms.",
     "is_auto": true,

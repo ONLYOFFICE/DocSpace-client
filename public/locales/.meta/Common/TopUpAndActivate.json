@@ -3,7 +3,7 @@
   "content": "Top up & activate",
   "content_en_sha1_hash": "ad8813e3f5fc908a32a1f58a4373b845115c0a91",
   "created_at": "2026-06-25T11:54:59.138Z",
-  "updated_at": "2026-12-01T13:54:32.836Z",
+  "updated_at": "2026-12-01T12:34:03.070Z",
   "comment": {
     "text": "Button label or link text prompting the user to add funds and enable AI features.",
     "is_auto": true,
@@ -31,7 +31,7 @@
     },
     {
       "file_path": "/packages/client/src/components/EmptyContainer/EmptyAiRoomsContainer.tsx",
-      "line_number": 156,
+      "line_number": 158,
       "context": "]\n : [\n {\n key: \"top-up-and-activate-ai\",\n type: \"button\",\n title: t(\"Common:TopUpAndActivate\"),\n onClick: activation.onTopUpAndActivateAI,\n isLoading: activation.isActivating,\n },\n ];\n }",
       "module": "/packages/client"
     }

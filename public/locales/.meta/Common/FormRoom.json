@@ -3,7 +3,7 @@
   "content": "Form space",
   "content_en_sha1_hash": "2af4816ae230a7824763f4d460131bf0855a5be4",
   "created_at": "2025-05-19T21:30:45.520Z",
-  "updated_at": "2026-12-01T13:54:33.291Z",
+  "updated_at": "2026-12-01T08:27:47.334Z",
   "comment": {
     "text": "This is a short label identifying a specific type of space within the application, used in filters and type displays.",
     "is_auto": true,

@@ -3,7 +3,7 @@
   "content": "OK",
   "content_en_sha1_hash": "9ce3bd4224c8c1780db56b4125ecf3f24bf748b7",
   "created_at": "2025-06-05T23:02:58.880Z",
-  "updated_at": "2026-12-01T13:54:32.839Z",
+  "updated_at": "2026-12-01T12:34:03.118Z",
   "comment": {
     "text": "This is the label for an \"OK\" button, typically used to confirm an action or close a dialog box.",
     "is_auto": true,
@@ -61,13 +61,13 @@
     },
     {
       "file_path": "/packages/client/src/components/dialogs/DeletePluginDialog/index.tsx",
-      "line_number": 99,
+      "line_number": 80,
       "context": "</ModalDialog.Body>\n <ModalDialog.Footer>\n <Button\n className=\"delete-button\"\n key=\"DeletePortalBtn\"\n label={t(\"Common:OKButton\")}\n size={ButtonSize.normal}\n scale\n primary\n isLoading={isRequestRunning}\n testId=\"confirm_delete_plugin_button\"",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/components/dialogs/InviteQuotaWarningDialog/index.js",
-      "line_number": 195,
+      "line_number": 205,
       "context": ")}\n </ModalDialog.Body>\n <ModalDialog.Footer>\n <Button\n key=\"OKButton\"\n label={canUpgrade ? t(\"Common:UpgradePlan\") : t(\"Common:OKButton\")}\n size=\"normal\"\n primary\n onClick={canUpgrade ? onUpgradePlan : onClose}\n scale\n testId=\"invite-quota-warning-primary\"",
       "module": "/packages/client"
     },
@@ -135,6 +135,12 @@
       "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/LDAP/sub-components/CertificateDialog.js",
       "line_number": 168,
       "context": "</ModalDialog.Body>\n <ModalDialog.Footer>\n <Button\n className=\"submit\"\n key=\"LdapCertificateConfirmBtn\"\n label={t(\"Common:OKButton\")}\n size=\"normal\"\n type=\"submit\"\n primary\n onClick={onSaveAction}\n />",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/sub-components/PluginCacheWarningDialog.tsx",
+      "line_number": 78,
+      "context": "/>\n </Text>\n </ModalDialog.Body>\n <ModalDialog.Footer>\n <Button\n label={t(\"Common:OKButton\")}\n size={ButtonSize.normal}\n onClick={onClose}\n scale\n testId=\"plugin_cache_warning_ok_button\"\n />",
       "module": "/packages/client"
     },
     {

@@ -3,7 +3,7 @@
   "content": "An agent can include up to {{limit}} skill sets.",
   "content_en_sha1_hash": "ef8eb9a5ae3f5030884c2f6c0182ba50332db594",
   "created_at": "2026-11-18T08:05:11.726Z",
-  "updated_at": "2026-12-01T13:54:33.328Z",
+  "updated_at": "2026-12-01T08:27:47.339Z",
   "comment": {
     "text": "Warning toast in the agent form, shown when the user ticks one more skill set in the room selector than an agent can link; that room stays unticked. {{limit}} is the maximum number of skill sets (20). Use the same term as the Skill sets label in the form.",
     "is_auto": true,

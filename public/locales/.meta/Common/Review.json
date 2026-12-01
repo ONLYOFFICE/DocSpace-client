@@ -3,7 +3,7 @@
   "content": "Review",
   "content_en_sha1_hash": "e29a79fe0c349724caeaa1762fa917f5543248ca",
   "created_at": "2025-05-19T21:30:47.938Z",
-  "updated_at": "2026-12-01T13:54:33.288Z",
+  "updated_at": "2026-12-01T08:27:47.334Z",
   "comment": {
     "text": "This is a label for a room type or a sharing permission. It indicates that users in this room or with this permission can review documents.",
     "is_auto": true,

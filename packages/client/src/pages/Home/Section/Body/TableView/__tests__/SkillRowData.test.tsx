@@ -19,6 +19,10 @@ vi.mock("../sub-components/DateCell", async () => ({
   default: (await import("./rowDataMocks")).marker("date"),
 }));
 vi.mock("../StyledTable", async () => (await import("./rowDataMocks")).StyledTableMock);
+// The storage cell's quota control reaches the whole Files store graph.
+vi.mock("SRC_DIR/components/SpaceQuota", async () => ({
+  default: (await import("./rowDataMocks")).marker("storage"),
+}));
 
 import SkillSetsRowData from "../sub-components/SkillSetsRowData";
 import SkillsRowData from "../sub-components/SkillsRowData";
@@ -70,6 +74,21 @@ describe("SkillSetsRowData", () => {
     expect(screen.getByTestId("skill-sets-cell-skills-0")).toHaveTextContent("0");
     // No agent uses it: a dash.
     expect(screen.getByTestId("skill-sets-cell-used-by-0")).toHaveTextContent("—");
+  });
+
+  it("shows a set's storage and quota, as a room's, to who sees the statistics", () => {
+    renderSet({ showStorageInfo: true, storageSkillSetsColumnIsEnabled: true });
+    expect(
+      within(screen.getByTestId("skill-sets-cell-storage-0")).getByTestId("storage"),
+    ).toBeInTheDocument();
+  });
+
+  it("has no storage cell without the statistics or with the column off", () => {
+    renderSet({ showStorageInfo: false, storageSkillSetsColumnIsEnabled: true });
+    expect(screen.queryByTestId("skill-sets-cell-storage-0")).toBeNull();
+
+    renderSet({ showStorageInfo: true, storageSkillSetsColumnIsEnabled: false });
+    expect(screen.queryByTestId("skill-sets-cell-storage-0")).toBeNull();
   });
 
   it("leaves out the columns that are switched off", () => {

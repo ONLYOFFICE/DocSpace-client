@@ -83,7 +83,7 @@ const show = (props: Partial<React.ComponentProps<typeof EmptyAiRoomsContainer>>
       vectorizationEnabled
       canManage
       isAdmin
-      isWarningRoomsDialog={false}
+      isWarningAIAgentsDialog={false}
       setQuotaWarningDialogVisible={vi.fn()}
       {...props}
     />,

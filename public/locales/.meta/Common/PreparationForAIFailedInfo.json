@@ -3,7 +3,7 @@
   "content": "Couldn’t prepare the file for AI — run preparation again.",
   "content_en_sha1_hash": "6c920133128b3b46618545a65f82fa0474ad171c",
   "created_at": "2025-10-27T16:14:24.446Z",
-  "updated_at": "2026-11-27T15:01:39.805Z",
+  "updated_at": "2026-12-01T10:45:08.241Z",
   "comment": {
     "text": "This is an error message displayed in a badge when the AI preparation of a file fails. It informs the user that the preparation could not be completed and suggests retrying.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/index.tsx",
-      "line_number": 488,
+      "line_number": 492,
       "context": "fontSize=\"13px\"\n lineHeight=\"20px\"\n className={styles.indexingError}\n dataTestId=\"info_panel_details_indexing_error\"\n >\n {t(\"Common:PreparationForAIFailedInfo\")}\n </Text>\n ) : null}\n {skill?.description ? (\n <>\n <div className={commonStyles.subtitle}>",
       "module": "/packages/client"
     },

@@ -164,6 +164,13 @@ type TInvitePanelOptions = {
   roomId?: number | string;
 };
 
+/**
+ * Which plan limit the quota warning tells about. `aiAgents` refuses a new AI
+ * section room (the limit is used up, or the server answered 402);
+ * `aiAgentsAlmost` follows a created one while the limit is almost used up.
+ */
+export type TQuotaWarningKind = "rooms" | "aiAgents" | "aiAgentsAlmost";
+
 type TEditRoomDialogProps = {
   visible: boolean;
   item: unknown;
@@ -271,6 +278,8 @@ class DialogsStore {
   convertPasswordDialogVisible = false;
 
   inviteQuotaWarningDialogVisible = false;
+
+  quotaWarningDialogKind: TQuotaWarningKind = "rooms";
 
   changeQuotaDialogVisible = false;
 
@@ -409,6 +418,10 @@ class DialogsStore {
   declare isNewRoomByCurrentUser?: boolean;
 
   declare isNewUserByCurrentUser?: boolean;
+
+  // The same for an AI section room (agent, skill set, knowledge base),
+  // which counts against the `aiagent` plan limit, not the rooms one.
+  declare isNewAIAgentByCurrentUser?: boolean;
 
   covers: Nullable<ICover[]> = null;
 
@@ -1141,8 +1154,20 @@ class DialogsStore {
       };
     });
 
-  setQuotaWarningDialogVisible = (inviteQuotaWarningDialogVisible: boolean) => {
+  /**
+   * Opens the plan-limit warning. `aiAgents` is the limit of the AI section
+   * rooms (agents, skill sets, knowledge bases), counted apart from the rooms.
+   */
+  setQuotaWarningDialogVisible = (
+    inviteQuotaWarningDialogVisible: boolean,
+    kind: TQuotaWarningKind = "rooms",
+  ) => {
     this.inviteQuotaWarningDialogVisible = inviteQuotaWarningDialogVisible;
+    if (inviteQuotaWarningDialogVisible) this.quotaWarningDialogKind = kind;
+  };
+
+  setIsNewAIAgentByCurrentUser = (value: boolean) => {
+    this.isNewAIAgentByCurrentUser = value;
   };
 
   setIsNewRoomByCurrentUser = (value: boolean) => {

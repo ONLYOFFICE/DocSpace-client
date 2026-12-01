@@ -250,9 +250,10 @@ class FilesTableHeader extends React.Component {
       usedByKnowledgeBasesColumnIsEnabled,
       ownerKnowledgeBasesColumnIsEnabled,
       activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
     } = this.props;
 
-    return [
+    const columns = [
       {
         key: "Name",
         title: t("Common:Label"),
@@ -289,6 +290,36 @@ class FilesTableHeader extends React.Component {
         onClick: this.onRoomsFilter,
       },
     ];
+
+    // The storage and quota of each base, as the rooms list has them.
+    const storageColumn = this.getAiRoomsStorageColumn(
+      "StorageKnowledgeBases",
+      storageKnowledgeBasesColumnIsEnabled,
+    );
+    if (storageColumn) columns.push(storageColumn);
+
+    return columns;
+  };
+
+  // The Storage column of a list of the AI section: shown to who sees the
+  // storage statistics, titled with the quota while the AI Chat quota
+  // setting is on (isDefaultRoomsQuotaSet holds it in the AI section).
+  getAiRoomsStorageColumn = (key, enable) => {
+    const { t, showStorageInfo, isDefaultRoomsQuotaSet } = this.props;
+
+    if (!showStorageInfo) return null;
+
+    return {
+      key,
+      title: isDefaultRoomsQuotaSet
+        ? t("Common:StorageAndQuota")
+        : t("Common:Storage"),
+      enable,
+      sortBy: SortByFieldName.UsedSpace,
+      resizable: true,
+      onChange: this.onColumnChange,
+      onClick: this.onRoomsFilter,
+    };
   };
 
   // An open knowledge base lists what was added to it: how large each file
@@ -353,9 +384,10 @@ class FilesTableHeader extends React.Component {
       usedBySkillSetsColumnIsEnabled,
       ownerSkillSetsColumnIsEnabled,
       activitySkillSetsColumnIsEnabled,
+      storageSkillSetsColumnIsEnabled,
     } = this.props;
 
-    return [
+    const columns = [
       {
         key: "Name",
         title: t("Common:Label"),
@@ -399,6 +431,15 @@ class FilesTableHeader extends React.Component {
         onClick: this.onRoomsFilter,
       },
     ];
+
+    // The storage and quota of each set, as the rooms list has them.
+    const storageColumn = this.getAiRoomsStorageColumn(
+      "StorageSkillSets",
+      storageSkillSetsColumnIsEnabled,
+    );
+    if (storageColumn) columns.push(storageColumn);
+
+    return columns;
   };
 
   // An open skill set lists skills: what each is for, not what file it is.
@@ -1201,7 +1242,11 @@ export default inject(
   }) => {
     const { isVisible: infoPanelVisible } = infoPanelStore;
 
-    const { isDefaultRoomsQuotaSet, showStorageInfo } = currentQuotaStore;
+    const {
+      isDefaultRoomsQuotaSet,
+      isDefaultAIAgentsQuotaSet,
+      showStorageInfo,
+    } = currentQuotaStore;
 
     const { isIndexEditingMode } = indexingStore;
 
@@ -1297,11 +1342,13 @@ export default inject(
       usedBySkillSetsColumnIsEnabled,
       ownerSkillSetsColumnIsEnabled,
       activitySkillSetsColumnIsEnabled,
+      storageSkillSetsColumnIsEnabled,
       isKnowledgeBasesList,
       isKnowledgeBase,
       usedByKnowledgeBasesColumnIsEnabled,
       ownerKnowledgeBasesColumnIsEnabled,
       activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
       sizeKnowledgeFileColumnIsEnabled,
       authorKnowledgeFileColumnIsEnabled,
       createdKnowledgeFileColumnIsEnabled,
@@ -1327,11 +1374,13 @@ export default inject(
       usedBySkillSetsColumnIsEnabled,
       ownerSkillSetsColumnIsEnabled,
       activitySkillSetsColumnIsEnabled,
+      storageSkillSetsColumnIsEnabled,
       isKnowledgeBasesList,
       isKnowledgeBase,
       usedByKnowledgeBasesColumnIsEnabled,
       ownerKnowledgeBasesColumnIsEnabled,
       activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
       sizeKnowledgeFileColumnIsEnabled,
       authorKnowledgeFileColumnIsEnabled,
       createdKnowledgeFileColumnIsEnabled,
@@ -1418,7 +1467,10 @@ export default inject(
       isSharedWithMeFolder,
       isFavoritesFolder,
       showSettings: frameConfig?.showSettings,
-      isDefaultRoomsQuotaSet,
+      // The AI section lists follow the AI Chat quota setting.
+      isDefaultRoomsQuotaSet: isAiSectionFolder
+        ? isDefaultAIAgentsQuotaSet
+        : isDefaultRoomsQuotaSet,
       showStorageInfo,
       isArchiveFolder,
       isAiSectionFolder,

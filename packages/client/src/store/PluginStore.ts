@@ -34,6 +34,8 @@
  */
 
 import { makeAutoObservable, observable, runInAction } from "mobx";
+
+import { getAiPluginAgentAvailable } from "@docspace/shared/api/ai/pluginAgent";
 import axios from "axios";
 import cloneDeep from "lodash/cloneDeep";
 
@@ -98,6 +100,8 @@ import type {
   IArticleNavigationItemClient,
   IDashboardWidgetItemClient,
   IArticleWidgetItemClient,
+  IProfileTabItemClient,
+  IProfileFieldItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -203,6 +207,10 @@ class PluginStore {
 
   articleWidgetItems: Map<string, IArticleWidgetItemClient> = new Map();
 
+  profileTabItems: Map<string, IProfileTabItemClient> = new Map();
+
+  profileFieldItems: Map<string, IProfileFieldItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -231,6 +239,12 @@ class PluginStore {
   deletePluginDialogProps: null | { pluginName: string } = null;
 
   isEmptyList = false;
+
+  /**
+   * The AI chat can build a plugin for the user (the server's plugin agent
+   * is set up and offered to them); false until the plugins page has asked.
+   */
+  aiPluginAgentAvailable = false;
 
   needPageReload = false;
 
@@ -266,10 +280,13 @@ class PluginStore {
       this.dispatchMessage({ message, pluginName }),
     );
 
-    makeAutoObservable(this, {
+    makeAutoObservable<this, "pluginLoads">(this, {
+      pluginLoads: false,
       reactPluginModalState: observable.ref,
       reactSettingsSaveButtonState: observable.ref,
       articleWidgetItems: observable.shallow,
+      profileTabItems: observable.shallow,
+      profileFieldItems: observable.shallow,
     });
 
     // Subscribe to plugin state changes via WebSocket
@@ -287,16 +304,65 @@ class PluginStore {
     );
   };
 
-  handlePluginStateChange = (data: TChangeWebPluginData) => {
+  // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
+  // one made outside this tab (another session, an AI agent calling the API). A plugin this tab holds is only switched
+  // on or off; one it does not hold yet, and is not loading already, is read from the portal and loaded.
+  handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
 
     const plugin = this.plugins.find((p) => p.name === webPluginName);
 
-    if (!plugin || plugin.enabled === enabled) return;
+    if (plugin) {
+      if (plugin.enabled === enabled) return;
 
-    return enabled
-      ? this.activatePlugin(webPluginName)
-      : this.deactivatePlugin(webPluginName);
+      return enabled
+        ? this.activatePlugin(webPluginName)
+        : this.deactivatePlugin(webPluginName);
+    }
+
+    // already being loaded - by addPlugin or updatePlugins of this tab, or by an earlier event
+    if (!enabled || this.isNotPaidPeriod || this.pluginLoads.has(webPluginName))
+      return;
+
+    await this.trackPluginLoad(
+      webPluginName,
+      this.loadPluginFromPortal(webPluginName),
+    );
+  };
+
+  // name -> the load in progress, so the socket event, an upload in this tab and a list refresh never load one plugin
+  // twice (a second load appends a second script to the frame and registers its items again). An entry lives only
+  // while its load runs.
+  private pluginLoads = new Map<string, Promise<unknown>>();
+
+  private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
+    this.pluginLoads.set(name, load);
+
+    try {
+      return await load;
+    } finally {
+      this.pluginLoads.delete(name);
+    }
+  };
+
+  private loadPluginFromPortal = async (name: string) => {
+    try {
+      const apiPlugin = await api.plugins.getPlugin(name);
+
+      // disabled meanwhile, or loaded by a list refresh while the request was out
+      if (!apiPlugin?.enabled || this.plugins.some((p) => p.name === name))
+        return;
+
+      this.setNeedPageReload(true);
+
+      if (apiPlugin.runtime === "module") {
+        await this.initModulePlugin(apiPlugin);
+      } else {
+        await this.initPlugin(apiPlugin);
+      }
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Failed to load the plugin:`, e);
+    }
   };
 
   dispatchMessage = ({
@@ -327,6 +393,8 @@ class PluginStore {
       updateArticleNavigationItems: this.updateArticleNavigationItems,
       updateDashboardWidgetItems: this.updateDashboardWidgetItems,
       updateArticleWidgetItem: this.updateArticleWidgetItem,
+      updateProfileTabItems: this.updateProfileTabItems,
+      updateProfileFieldItems: this.updateProfileFieldItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -364,6 +432,14 @@ class PluginStore {
 
   setNeedPageReload = (value: boolean) => {
     this.needPageReload = value;
+  };
+
+  /** Asks the AI service whether it offers the user its plugin agent. */
+  checkAiPluginAgent = async () => {
+    const available = await getAiPluginAgentAvailable();
+    runInAction(() => {
+      this.aiPluginAgentAvailable = available;
+    });
   };
 
   setIsEmptyList = (value: boolean) => {
@@ -515,11 +591,24 @@ class PluginStore {
 
       this.setIsEmptyList(plugins.length === 0);
       await Promise.allSettled(
-        plugins.map((plugin) =>
-          plugin.runtime === "module"
-            ? this.initModulePlugin(plugin)
-            : this.initPlugin(plugin, undefined, fromList),
-        ),
+        plugins.map((plugin) => {
+          // the list was cleared above: a plugin in it now was loaded meanwhile by the socket event, and one the
+          // event is loading right now is waited for - neither is loaded a second time
+          if (this.plugins.some((p) => p.name === plugin.name))
+            return Promise.resolve();
+
+          return (
+            this.pluginLoads.get(plugin.name) ??
+            this.trackPluginLoad(
+              plugin.name,
+              Promise.resolve(
+                plugin.runtime === "module"
+                  ? this.initModulePlugin(plugin)
+                  : this.initPlugin(plugin, undefined, fromList),
+              ),
+            )
+          );
+        }),
       );
     } catch (e) {
       if (axios.isCancel(e)) {
@@ -573,10 +662,20 @@ class PluginStore {
       let thrownInitError: TPluginError | undefined;
 
       try {
-        if (plugin.runtime === "module") {
-          await this.initModulePlugin(plugin);
+        // the portal's change-web-plugin event may have come first and already be loading this plugin
+        const pendingLoad = this.pluginLoads.get(plugin.name);
+
+        if (pendingLoad) {
+          await pendingLoad;
         } else {
-          await this.initPlugin(plugin);
+          await this.trackPluginLoad(
+            plugin.name,
+            Promise.resolve(
+              plugin.runtime === "module"
+                ? this.initModulePlugin(plugin)
+                : this.initPlugin(plugin),
+            ),
+          );
         }
       } catch (e) {
         console.error(
@@ -827,6 +926,14 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ArticleWidget)) {
       this.updateArticleWidgetItem(name);
     }
+
+    if (scopes.includes(PluginScopes.ProfileTab)) {
+      this.updateProfileTabItems(name);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileField)) {
+      this.updateProfileFieldItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -871,6 +978,14 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.ArticleWidget)) {
       this.articleWidgetItems.delete(plugin.name);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileTab)) {
+      this.deactivateProfileTabItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileField)) {
+      this.deactivateProfileFieldItems(plugin);
     }
   };
 
@@ -1907,10 +2022,70 @@ class PluginStore {
     }
   };
 
+  updateProfileTabItems = (name: string) => {
+    this.syncProfileItems(this.profileTabItems, name, (plugin) =>
+      plugin.getProfileTabItems?.(),
+    );
+  };
+
+  updateProfileFieldItems = (name: string) => {
+    this.syncProfileItems(this.profileFieldItems, name, (plugin) =>
+      plugin.getProfileFieldItems?.(),
+    );
+  };
+
+  private syncProfileItems = <
+    T extends IProfileTabItemClient | IProfileFieldItemClient,
+  >(
+    target: Map<string, T>,
+    name: string,
+    getItems: (plugin: TPlugin) => Map<string, Omit<T, "pluginName">> | undefined,
+  ) => {
+    const plugin = this.plugins.find((p) => p.name === name);
+
+    if (!plugin || !plugin.enabled) return;
+
+    const items = getItems(plugin);
+
+    if (!items) return;
+
+    const userRole = this.getUserRole();
+    const device = this.getCurrentDevice();
+    const { user } = this.userStore;
+
+    const actualItems = new Map<string, T>();
+
+    items.forEach((item, key) => {
+      if (
+        matchesUserRole(item.usersTypes, userRole) &&
+        (!item.devices || item.devices.includes(device)) &&
+        matchesUserAccess(item, user)
+      ) {
+        actualItems.set(key, { ...item, pluginName: name } as T);
+      }
+    });
+
+    this.removeMissingItems(target, name, new Set(actualItems.keys()));
+
+    actualItems.forEach((value, key) => target.set(key, value));
+  };
+
   deactivateDashboardWidgetItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
     this.removeMissingItems(this.dashboardWidgetItems, plugin.name, new Set());
+  };
+
+  deactivateProfileTabItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.profileTabItems, plugin.name, new Set());
+  };
+
+  deactivateProfileFieldItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.profileFieldItems, plugin.name, new Set());
   };
 
   deactivateArticleNavigationItems = (plugin: TPlugin) => {
@@ -2217,6 +2392,8 @@ class PluginStore {
         ),
         updateDashboardWidgetItems: redraw(Actions.updateDashboardWidgetItems),
         updateArticleWidgetItem: redraw(Actions.updateArticleWidgetItem),
+        updateProfileTabItems: redraw(Actions.updateProfileTabItems),
+        updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
       },
       api: pluginApi,
       settings: {
@@ -2365,6 +2542,14 @@ class PluginStore {
 
   get articleWidgetItemsList() {
     return listByPluginName(this.articleWidgetItems);
+  }
+
+  get profileTabItemsList() {
+    return listByPluginName(this.profileTabItems);
+  }
+
+  get profileFieldItemsList() {
+    return listByPluginName(this.profileFieldItems);
   }
 }
 

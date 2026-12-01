@@ -953,6 +953,38 @@ export const scopeRoomsRequest = (
     ),
   );
 
+export async function refreshRoomsAfterQuotaChangeImpl(
+  self: FilesStore,
+  previousHref: string,
+) {
+  const location = window.location;
+  const previousLocation = new URL(previousHref);
+  if (
+    location.pathname !== previousLocation.pathname ||
+    new URLSearchParams(location.search).get("folder")
+  )
+    return;
+
+  // The stored filter can lag behind the URL, including after going back.
+  // A bare address (no query) means the section's default list; the
+  // pathname matched, so the stored filter still names the section.
+  const urlFilter = RoomsFilter.getFilter(location);
+  const activeFilter =
+    urlFilter ??
+    (location.search === previousLocation.search
+      ? self.roomsFilter.clone()
+      : RoomsFilter.getDefault(
+          self.userStore.user?.id,
+          self.roomsFilter.searchArea,
+        ));
+
+  try {
+    await self.fetchRooms(null, activeFilter, false, false, false);
+  } catch (error) {
+    if (!axios.isCancel(error)) throw error;
+  }
+}
+
 /** Reloads an open Rooms list when the Private section appears or goes away. */
 export function refetchRoomsListOnSectionChangeImpl(self: FilesStore) {
   const { isRoomsFolder, isArchiveFolder } = self.treeFoldersStore;

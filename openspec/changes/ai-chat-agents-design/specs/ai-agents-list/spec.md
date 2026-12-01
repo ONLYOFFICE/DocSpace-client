@@ -56,11 +56,11 @@ Above the cards the catalog SHALL have a search field and, under it, a row of ca
 - **THEN** only the Document templates that match "review" are shown
 
 ### Requirement: Installing a template
-Install SHALL create the template in the portal as new rooms through the AI service: the agent together with the skill sets and knowledge bases it brings, and the agent SHALL carry the template's category as its tag. On success the user SHALL be told (`Common:AiTemplateInstalled`) and returned to the My agents tab, or warned of what was skipped; on a refusal the catalog SHALL stay and the error SHALL be shown.
+Install SHALL create the template in the portal as new rooms through the AI service: the agent together with the skill sets and knowledge bases it brings, and the agent SHALL carry the template's category as its tag. On success the user SHALL be told (`Common:AiTemplateInstalled`), or warned of what was skipped, and the new agent SHALL open on its own page; on a refusal the catalog SHALL stay and the error SHALL be shown.
 
 #### Scenario: Agent
 - **WHEN** the user installs an agent template and confirms it
-- **THEN** the agent, its skill sets and its knowledge bases are created, the agent is tagged with the template's category, a confirmation is shown and the My agents tab is opened
+- **THEN** the agent, its skill sets and its knowledge bases are created, the agent is tagged with the template's category, a confirmation is shown and the new agent opens on its own page
 
 #### Scenario: Installed with warnings
 - **WHEN** the installation answers with `instructionsNotSaved` or `modelNotSaved` in its warnings
@@ -132,11 +132,11 @@ The Model row of a card SHALL name the model the agent runs on: its own model, o
 - **THEN** the Model row reads "GLM 5.3 Flash"
 
 ### Requirement: Skill sets and knowledge bases on a card
-The Skill sets and Knowledge bases rows of a card SHALL list the linked rooms one per line, each with its icon: the first two of a kind, then "+N" for the rest. A kind with no linked room SHALL show a dash. Every card of the list SHALL keep the same height, also after the user comes from the Skill sets or Knowledge bases list, whose tiles are lower.
+The Skill sets and Knowledge bases rows of a card SHALL each name the linked rooms on one line after the kind's icon: the first two of a kind, cut when they do not fit, then "+N" for the rest, which is never cut. A kind with no linked room SHALL show a dash. The cards SHALL be laid out in the columns of the room tiles, and every card of the list SHALL keep the same height, also after the user comes from the Skill sets or Knowledge bases list, whose tiles are lower.
 
 #### Scenario: Four skill sets
 - **WHEN** an agent links four skill sets
-- **THEN** its card lists the first two with icons, then "+2"
+- **THEN** the Skill sets row of its card names the first two on one line, then "+2"
 
 #### Scenario: No knowledge base
 - **WHEN** an agent links no knowledge base

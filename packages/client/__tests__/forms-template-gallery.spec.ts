@@ -91,4 +91,49 @@ test.describe("Forms template gallery", () => {
     await expect(page.getByTestId("create_room_dialog_save")).toBeVisible();
     await expect(page.locator("#shared_room-name")).toHaveValue("Invoice");
   });
+
+  test("shows the gallery as unavailable when the server refuses it (bug 78009)", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      filesSettingsHandler(TEST_PORT),
+      settingsHandler(
+        TEST_PORT,
+        TypeSettings.Authenticated,
+        oformsFormGallerySettings(TEST_PORT),
+      ),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      emptyFormsRootHandler(TEST_PORT),
+      roomTagsHandler(TEST_PORT),
+      ...oformsHandlers(TEST_PORT, { available: false }),
+    );
+
+    const cmsRequests: string[] = [];
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname.includes("/oforms-cms/api/")) {
+        cmsRequests.push(request.url());
+      }
+    });
+
+    await page.goto(`${baseUrl}/forms/filter`);
+    await expect(page.getByTestId("empty-view")).toBeVisible();
+    await page.locator("#header_add-button").click();
+
+    await Promise.all([
+      page.waitForResponse((response) =>
+        new URL(response.url()).pathname.endsWith(
+          "/files/templateGallery/available",
+        ),
+      ),
+      page.getByRole("menuitem", { name: "Template gallery" }).click(),
+    ]);
+
+    await expect(
+      page.getByText("Gallery is temporarily unavailable"),
+    ).toBeVisible();
+    expect(cmsRequests).toEqual([]);
+  });
 });

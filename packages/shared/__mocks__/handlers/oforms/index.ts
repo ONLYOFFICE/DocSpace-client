@@ -200,11 +200,14 @@ const templatesResponse = (params: URLSearchParams) => {
 
 const json = (body: unknown) => new Response(JSON.stringify(body));
 
-export const oformsHandlers = (port: string) => [
+export const oformsHandlers = (
+  port: string,
+  { available = true }: { available?: boolean } = {},
+) => [
   // The portal server checks the gallery before the client asks the CMS
   http.get(
     `${BASE_URL}:${port}/${API_PREFIX}/files/templateGallery/available`,
-    () => json({ response: true }),
+    () => json({ response: available }),
   ),
   http.get(cmsUrl(port, "i18n/locales"), () =>
     json([{ code: "en" }, { code: "de" }]),

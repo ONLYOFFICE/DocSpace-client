@@ -3,7 +3,7 @@
   "content": "Skill set space quota exceeded ({{size}}).",
   "content_en_sha1_hash": "e38a7db45c70342280865ad33d7139f25ec186bf",
   "created_at": "2026-12-01T10:44:10.087Z",
-  "updated_at": "2026-12-01T10:45:35.021Z",
+  "updated_at": "2026-12-01T11:28:31.370Z",
   "comment": {
     "text": "Error toast shown when files dropped or picked for upload into a skill set do not fit in its remaining storage quota; {{size}} is the skill set's quota with units (for example 100 MB).",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/filesActionsStore/selection.helpers.ts",
-      "line_number": 298,
-      "context": "const size = getConvertedSize(t, roomFolder.quotaLimit);\n \n // A skill set and a knowledge base are named as such, not as a room.\n const error =\n roomType === RoomsType.InstructionsRoom\n ? t(\"Common:SkillSetSpaceQuotaExceeded\", { size })\n : roomType === RoomsType.KnowledgeRoom\n ? t(\"Common:KnowledgeBaseSpaceQuotaExceeded\", { size })\n : t(\"Common:RoomSpaceQuotaExceeded\", { size });\n throw new Error(error);\n }",
+      "line_number": 299,
+      "context": "// A skill set, a knowledge base and an agent are named as such, not\n // as a room.\n const error =\n roomType === RoomsType.InstructionsRoom\n ? t(\"Common:SkillSetSpaceQuotaExceeded\", { size })\n : roomType === RoomsType.KnowledgeRoom\n ? t(\"Common:KnowledgeBaseSpaceQuotaExceeded\", { size })\n : roomType === RoomsType.AiProjectRoom\n ? t(\"Common:AgentSpaceQuotaExceeded\", { size })\n : t(\"Common:RoomSpaceQuotaExceeded\", { size });",
       "module": "/packages/client"
     }
   ],

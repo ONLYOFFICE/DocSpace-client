@@ -76,11 +76,22 @@ const agentRoom = {
 };
 
 describe("DetailsHelper of an agent", () => {
-  it("shows an agent of the Files list as an agent: no content, no storage, a model", () => {
+  it("shows an agent of the Files list as an agent: no content, its storage, a model", () => {
     const properties = helperFor(agentRoom).getNeededProperties();
     expect(properties).not.toContain("Content");
-    expect(properties).not.toContain("Storage");
+    // The agent has a storage quota of its own (the AI Chat quota setting).
+    expect(properties).toContain("Storage");
     expect(properties).toContain("Model");
+  });
+
+  it("hides the storage of an agent whose used space the server held back (null)", () => {
+    const helper = helperFor({
+      ...agentRoom,
+      usedSpace: null,
+      security: { EditRoom: false },
+    });
+    expect(helper.getPropertyTitle("Storage")).toBeNull();
+    expect(helper.getQuotaItem()).toBeNull();
   });
 
   it("names the model its tile read when the room carries no settings", () => {
@@ -130,6 +141,22 @@ describe("DetailsHelper of an agent", () => {
         "Portal GPT",
       ).getAgentModelName(),
     ).toBeUndefined();
+  });
+
+  it("names the provider by its display name, the portal's own as the built-in service", () => {
+    const withProvider = (provider: string | null) =>
+      helperFor({
+        ...agentRoom,
+        isAIProject: true,
+        aiProject: { profile: { name: "Model", provider } },
+      });
+
+    expect(withProvider("anthropic").getAgentProviderName()).toBe("Anthropic");
+    expect(withProvider("openrouter").getAgentProviderName()).toBe("OpenRouter");
+    expect(withProvider("onlyoffice").getAgentProviderName()).toBe(
+      "Common:BuiltInAIService",
+    );
+    expect(withProvider(null).getNeededProperties()).not.toContain("Provider");
   });
 
   it("still shows a custom room's content and storage", () => {

@@ -376,7 +376,6 @@ export const AppsSidebarView = ({
               groups={mobileGroups}
               activeItemId={activePluginItemId ?? activeId}
               iconOnly={!showText}
-              withExpandControl={isMobile}
               keepExpanded
               withAnimation
               // Items that carry `linkData` render as real router links, so

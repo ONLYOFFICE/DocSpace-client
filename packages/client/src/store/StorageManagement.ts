@@ -251,8 +251,20 @@ class StorageManagement {
     }
   };
 
-  updateQuotaInfo = async (type: "user" | "room") => {
+  updateQuotaInfo = async (type: "user" | "room" | "agent") => {
     const { fetchPortalQuota } = this.currentQuotaStore;
+
+    // The statistics list no AI section rooms, so only the setting itself
+    // is read back.
+    if (type === "agent") {
+      try {
+        await fetchPortalQuota(true);
+      } catch (e) {
+        toastr.error(e as string);
+      }
+      return;
+    }
+
     const { getFilesListItems } = this.filesStore;
     const { usersStore } = this.peopleStore;
     const { getPeopleListItem } = usersStore;

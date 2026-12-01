@@ -76,6 +76,22 @@ describe("ContextOptionsStore — action handler delegation", () => {
     expect(duplicateAction).toHaveBeenCalledTimes(1);
   });
 
+  it("onDuplicate of a knowledge base checks the AI agents limit, not the rooms one", () => {
+    const duplicateAction = vi.fn();
+    const setQuotaWarningDialogVisible = vi.fn();
+    const store = createTestContextOptionsStore({
+      filesActionsStore: { duplicateAction },
+      currentQuotaStore: {
+        isWarningRoomsDialog: true,
+        isWarningAIAgentsDialog: true,
+      },
+      dialogsStore: { setQuotaWarningDialogVisible },
+    });
+    store.onDuplicate(item({ isRoom: true, roomType: 11 }), t);
+    expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(true, "aiAgents");
+    expect(duplicateAction).not.toHaveBeenCalled();
+  });
+
   it("onClickPin -> filesActionsStore.setPinAction", () => {
     const setPinAction = vi.fn();
     const store = createTestContextOptionsStore({

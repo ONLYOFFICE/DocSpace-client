@@ -49,6 +49,8 @@ import {
 
 import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 
+import SpaceQuota from "SRC_DIR/components/SpaceQuota";
+
 import FileNameCell from "./FileNameCell";
 import AuthorCell from "./AuthorCell";
 import DateCell from "./DateCell";
@@ -70,6 +72,8 @@ const KnowledgeBasesRowDataComponent = (props) => {
     usedByKnowledgeBasesColumnIsEnabled,
     ownerKnowledgeBasesColumnIsEnabled,
     activityKnowledgeBasesColumnIsEnabled,
+    storageKnowledgeBasesColumnIsEnabled,
+    showStorageInfo,
 
     dragStyles,
     selectionProp,
@@ -228,24 +232,49 @@ const KnowledgeBasesRowDataComponent = (props) => {
       ) : (
         <div />
       )}
+
+      {/* The storage and quota of the base, as a room's. */}
+      {showStorageInfo ? (
+        storageKnowledgeBasesColumnIsEnabled ? (
+          <TableCell
+            dataTestId={`knowledge-bases-cell-storage-${index}`}
+            className="table-cell_Storage/Quota"
+            style={dragStyles.style}
+          >
+            <SpaceQuota
+              item={item}
+              type="room"
+              isReadOnly={!item?.security?.EditRoom}
+            />
+            {lastColumn === "StorageKnowledgeBases" ? quickButtonsComponentNode : null}
+          </TableCell>
+        ) : (
+          <div />
+        )
+      ) : null}
     </>
   );
 };
 
-export default inject(({ tableStore, knowledgeBasesStore }, { item }) => {
-  const {
-    usedByKnowledgeBasesColumnIsEnabled,
-    ownerKnowledgeBasesColumnIsEnabled,
-    activityKnowledgeBasesColumnIsEnabled,
-    tableStorageName,
-  } = tableStore;
+export default inject(
+  ({ tableStore, knowledgeBasesStore, currentQuotaStore }, { item }) => {
+    const {
+      usedByKnowledgeBasesColumnIsEnabled,
+      ownerKnowledgeBasesColumnIsEnabled,
+      activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
+      tableStorageName,
+    } = tableStore;
 
-  return {
-    usedByKnowledgeBasesColumnIsEnabled,
-    ownerKnowledgeBasesColumnIsEnabled,
-    activityKnowledgeBasesColumnIsEnabled,
-    tableStorageName,
-    state: knowledgeBasesStore.get(item),
-    fetchState: knowledgeBasesStore.fetch,
-  };
-})(observer(KnowledgeBasesRowDataComponent));
+    return {
+      usedByKnowledgeBasesColumnIsEnabled,
+      ownerKnowledgeBasesColumnIsEnabled,
+      activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
+      showStorageInfo: currentQuotaStore.showStorageInfo,
+      tableStorageName,
+      state: knowledgeBasesStore.get(item),
+      fetchState: knowledgeBasesStore.fetch,
+    };
+  },
+)(observer(KnowledgeBasesRowDataComponent));

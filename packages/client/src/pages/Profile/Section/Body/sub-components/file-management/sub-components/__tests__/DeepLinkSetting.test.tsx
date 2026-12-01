@@ -41,6 +41,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -75,10 +76,6 @@ vi.mock("@onlyoffice/apps-ui-kit/components/radio-button-group", () => ({
 
 const getDeepLinkSettings = vi.fn();
 
-vi.mock("@docspace/shared/api/settings", () => ({
-  getDeepLinkSettings: (...args: unknown[]) => getDeepLinkSettings(...args),
-}));
-
 import { DeepLinkSetting } from "../DeepLinkSetting";
 
 const Setting = DeepLinkSetting as unknown as React.ComponentType;
@@ -93,10 +90,19 @@ const renderSetting = (
   portalMode: DeepLinkType | Promise<never>,
   deepLink: Partial<typeof APP_CONFIG> | null = APP_CONFIG,
 ) => {
-  getDeepLinkSettings.mockReturnValue(
+  // Mirrors CommonStore: the portal mode is unknown until the read stores it.
+  const common = observable({
+    deepLinkSettings: null as number | null,
+    getDeepLinkSettings,
+  });
+  getDeepLinkSettings.mockImplementation(() =>
     portalMode instanceof Promise
       ? portalMode
-      : Promise.resolve({ handlingMode: portalMode }),
+      : Promise.resolve().then(() =>
+          runInAction(() => {
+            common.deepLinkSettings = portalMode;
+          }),
+        ),
   );
   const setDeepLinkHandlingMode = vi.fn(async () => true);
 
@@ -107,6 +113,7 @@ const renderSetting = (
         setDeepLinkHandlingMode,
       }}
       settingsStore={{ deepLink }}
+      common={common}
     >
       <Setting />
     </Provider>,

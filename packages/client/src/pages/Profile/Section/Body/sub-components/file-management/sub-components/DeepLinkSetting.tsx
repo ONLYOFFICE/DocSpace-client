@@ -39,12 +39,12 @@ import { inject, observer } from "mobx-react";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
-import { getDeepLinkSettings } from "@docspace/shared/api/settings";
 import { getBrandName } from "@docspace/shared/constants/brands";
 import { DeepLinkType } from "@docspace/shared/enums";
 
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 
+import type CommonStore from "SRC_DIR/store/CommonStore";
 import type FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 
 import styles from "../FileManagement.module.scss";
@@ -53,41 +53,45 @@ type Props = {
   deepLinkHandlingMode?: FilesSettingsStore["deepLinkHandlingMode"];
   setDeepLinkHandlingMode?: FilesSettingsStore["setDeepLinkHandlingMode"];
   deepLink?: SettingsStore["deepLink"];
+  deepLinkSettings?: CommonStore["deepLinkSettings"];
+  getDeepLinkSettings?: CommonStore["getDeepLinkSettings"];
 };
 
 // The personal choice only matters while the portal leaves it to the user:
 // once an admin forces web or app (Settings -> Customization), the block is
 // hidden. Until the portal mode is known it stays hidden too, so a forced
 // portal never flashes the setting.
-const usePortalLeavesChoice = () => {
-  const [portalMode, setPortalMode] = React.useState<DeepLinkType | null>(
-    null,
-  );
+const usePortalLeavesChoice = (
+  deepLinkSettings: Props["deepLinkSettings"],
+  getDeepLinkSettings: Props["getDeepLinkSettings"],
+) => {
+  const [isLoaded, setIsLoaded] = React.useState(false);
 
   React.useEffect(() => {
-    const abortController = new AbortController();
+    if (!getDeepLinkSettings) return;
 
-    (
-      getDeepLinkSettings(abortController.signal) as Promise<
-        { handlingMode?: DeepLinkType } | undefined
-      >
-    )
-      .then((res) => setPortalMode(res?.handlingMode ?? DeepLinkType.Choice))
+    getDeepLinkSettings()
+      .then(() => setIsLoaded(true))
       .catch(() => {});
+  }, [getDeepLinkSettings]);
 
-    return () => abortController.abort();
-  }, []);
-
-  return portalMode === DeepLinkType.Choice;
+  return (
+    isLoaded && (deepLinkSettings ?? DeepLinkType.Choice) === DeepLinkType.Choice
+  );
 };
 
 const DeepLinkSettingComponent = ({
   deepLinkHandlingMode,
   setDeepLinkHandlingMode,
   deepLink,
+  deepLinkSettings,
+  getDeepLinkSettings,
 }: Props) => {
   const { t } = useTranslation(["FilesSettings", "Common"]);
-  const isAvailable = usePortalLeavesChoice();
+  const isAvailable = usePortalLeavesChoice(
+    deepLinkSettings,
+    getDeepLinkSettings,
+  );
 
   const [optimisticMode, setOptimisticMode] = useOptimistic<DeepLinkType>(
     deepLinkHandlingMode ?? DeepLinkType.Choice,
@@ -158,7 +162,7 @@ const DeepLinkSettingComponent = ({
 };
 
 export const DeepLinkSetting = inject(
-  ({ filesSettingsStore, settingsStore }: TStore) => {
+  ({ filesSettingsStore, settingsStore, common }: TStore) => {
     const { deepLinkHandlingMode, setDeepLinkHandlingMode } =
       filesSettingsStore;
 
@@ -166,6 +170,8 @@ export const DeepLinkSetting = inject(
       deepLinkHandlingMode,
       setDeepLinkHandlingMode,
       deepLink: settingsStore.deepLink,
+      deepLinkSettings: common.deepLinkSettings,
+      getDeepLinkSettings: common.getDeepLinkSettings,
     };
   },
 )(observer(DeepLinkSettingComponent));

@@ -120,6 +120,34 @@ describe("PluginStore profile tabs and fields", () => {
     expect(store.profileFieldItemsList[0]?.value.pluginName).toBe("calendar");
   });
 
+  it("lists the profile menu items by plugin name, whatever order the plugins loaded in", () => {
+    const store = createStore([]);
+
+    runInAction(() => {
+      store.profileMenuItems.set("quick", {
+        key: "quick",
+        label: "Quick Help",
+        pluginName: "sample-quick-help",
+      });
+      store.profileMenuItems.set("about", {
+        key: "about",
+        label: "About Plugin",
+        pluginName: "sample-about",
+      });
+      store.profileMenuItems.set("account", {
+        key: "account",
+        label: "Account Info",
+        pluginName: "sample-account",
+      });
+    });
+
+    expect(store.profileMenuItemsList?.map(({ key }) => key)).toEqual([
+      "about",
+      "account",
+      "quick",
+    ]);
+  });
+
   it("orders the items by plugin name, whatever order the plugins loaded in", () => {
     const later = new ProfilePlugin("b-plugin");
     later.profileFieldItems.set("b", { key: "b", component: Tab });

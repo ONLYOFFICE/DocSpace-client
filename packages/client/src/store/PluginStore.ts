@@ -2634,22 +2634,9 @@ class PluginStore {
   }
 
   get profileMenuItemsList() {
-    const items = Array.from(this.profileMenuItems, ([key, value]) => {
-      return {
-        key,
-        value: {
-          ...value,
-        },
-      };
-    });
+    const items = listByPluginName(this.profileMenuItems);
 
-    if (items.length > 0) {
-      // items.sort((a, b) => a.value.position < b.value.position);
-
-      return items;
-    }
-
-    return null;
+    return items.length > 0 ? items : null;
   }
 
   get mainButtonItemsList() {

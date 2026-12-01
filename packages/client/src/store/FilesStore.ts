@@ -81,6 +81,7 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
   setUserFilter,
@@ -1893,7 +1894,11 @@ class FilesStore {
       item.checked = true;
       item.format = null;
 
-      if (item.fileExst && item.viewAccessibility?.CanConvert) {
+      if (
+        item.fileExst &&
+        item.viewAccessibility?.CanConvert &&
+        !isTooLargeToConvert(item)
+      ) {
         if (isSpreadsheet(item.fileExst)) {
           sortedFiles.spreadsheets.push(item);
         } else if (isPresentation(item.fileExst)) {
@@ -1968,6 +1973,8 @@ class FilesStore {
         !selected.viewAccessibility
       )
         return false;
+
+      if (isTooLargeToConvert(selected)) return false;
 
       return selected.viewAccessibility?.CanConvert;
     });

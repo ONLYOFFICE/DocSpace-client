@@ -34,7 +34,13 @@
  */
 
 import type React from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -77,7 +83,16 @@ import { DeepLinkSetting } from "../DeepLinkSetting";
 
 const Setting = DeepLinkSetting as unknown as React.ComponentType;
 
-const renderSetting = (portalMode: DeepLinkType | Promise<never>) => {
+const APP_CONFIG = {
+  androidPackageName: "com.onlyoffice.documents",
+  iosPackageId: "944896972",
+  url: "oodocuments://openfile",
+};
+
+const renderSetting = (
+  portalMode: DeepLinkType | Promise<never>,
+  deepLink: Partial<typeof APP_CONFIG> | null = APP_CONFIG,
+) => {
   getDeepLinkSettings.mockReturnValue(
     portalMode instanceof Promise
       ? portalMode
@@ -91,12 +106,23 @@ const renderSetting = (portalMode: DeepLinkType | Promise<never>) => {
         deepLinkHandlingMode: DeepLinkType.Choice,
         setDeepLinkHandlingMode,
       }}
+      settingsStore={{ deepLink }}
     >
       <Setting />
     </Provider>,
   );
 
   return setDeepLinkHandlingMode;
+};
+
+// The block shows up only once the portal mode has been read, so a check that
+// it is hidden must wait for that read to finish - or it passes while the
+// page is still loading, whatever the code does.
+const settle = async () => {
+  await waitFor(() => expect(getDeepLinkSettings).toHaveBeenCalled());
+  await act(async () => {
+    await getDeepLinkSettings.mock.results[0].value;
+  });
 };
 
 describe("DeepLinkSetting — personal file opening in a mobile browser", () => {
@@ -140,8 +166,20 @@ describe("DeepLinkSetting — personal file opening in a mobile browser", () => 
   ])("is hidden while an admin forces %s", async (_, portalMode) => {
     renderSetting(portalMode);
 
-    await waitFor(() => expect(getDeepLinkSettings).toHaveBeenCalled());
-    await Promise.resolve();
+    await settle();
+
+    expect(screen.queryByText("Common:ConfigureFileOpening")).toBeNull();
+  });
+
+  it.each([
+    ["no config", null],
+    ["no app link", { ...APP_CONFIG, url: "" }],
+    ["no Android package", { ...APP_CONFIG, androidPackageName: "" }],
+    ["no iOS package", { ...APP_CONFIG, iosPackageId: "" }],
+  ])("is hidden when the portal has %s for the mobile app", async (_, deepLink) => {
+    renderSetting(DeepLinkType.Choice, deepLink);
+
+    await settle();
 
     expect(screen.queryByText("Common:ConfigureFileOpening")).toBeNull();
   });

@@ -43,6 +43,8 @@ import { getDeepLinkSettings } from "@docspace/shared/api/settings";
 import { getBrandName } from "@docspace/shared/constants/brands";
 import { DeepLinkType } from "@docspace/shared/enums";
 
+import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
+
 import type FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 
 import styles from "../FileManagement.module.scss";
@@ -50,6 +52,7 @@ import styles from "../FileManagement.module.scss";
 type Props = {
   deepLinkHandlingMode?: FilesSettingsStore["deepLinkHandlingMode"];
   setDeepLinkHandlingMode?: FilesSettingsStore["setDeepLinkHandlingMode"];
+  deepLink?: SettingsStore["deepLink"];
 };
 
 // The personal choice only matters while the portal leaves it to the user:
@@ -81,6 +84,7 @@ const usePortalLeavesChoice = () => {
 const DeepLinkSettingComponent = ({
   deepLinkHandlingMode,
   setDeepLinkHandlingMode,
+  deepLink,
 }: Props) => {
   const { t } = useTranslation(["FilesSettings", "Common"]);
   const isAvailable = usePortalLeavesChoice();
@@ -89,7 +93,13 @@ const DeepLinkSettingComponent = ({
     deepLinkHandlingMode ?? DeepLinkType.Choice,
   );
 
-  if (!isAvailable) return null;
+  // The editor hands a document to the app only when the portal names the app
+  // in full (see useDeepLink in doceditor); without that it never asks, so the
+  // choice would change nothing.
+  const isAppConfigured =
+    !!deepLink?.androidPackageName && !!deepLink.iosPackageId && !!deepLink.url;
+
+  if (!isAvailable || !isAppConfigured) return null;
 
   const onSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const mode = Number(e.target.value) as DeepLinkType;
@@ -147,8 +157,15 @@ const DeepLinkSettingComponent = ({
   );
 };
 
-export const DeepLinkSetting = inject(({ filesSettingsStore }: TStore) => {
-  const { deepLinkHandlingMode, setDeepLinkHandlingMode } = filesSettingsStore;
+export const DeepLinkSetting = inject(
+  ({ filesSettingsStore, settingsStore }: TStore) => {
+    const { deepLinkHandlingMode, setDeepLinkHandlingMode } =
+      filesSettingsStore;
 
-  return { deepLinkHandlingMode, setDeepLinkHandlingMode };
-})(observer(DeepLinkSettingComponent));
+    return {
+      deepLinkHandlingMode,
+      setDeepLinkHandlingMode,
+      deepLink: settingsStore.deepLink,
+    };
+  },
+)(observer(DeepLinkSettingComponent));

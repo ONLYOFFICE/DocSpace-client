@@ -50,6 +50,20 @@ import type {
   TConversionFile,
 } from "../UploadDataStore";
 
+const toastFileCreatedIn = (
+  t: TTranslation,
+  folderId: number | string,
+  fileTitle: string,
+) =>
+  getFolderInfo(folderId).then((folderInfo) =>
+    toastr.success(
+      t("ConvertDialog:InfoCreateFileIn", {
+        fileTitle,
+        folderTitle: folderInfo.title,
+      }),
+    ),
+  );
+
 export function convertFileFromFilesImpl(
   self: UploadDataStore,
   file: TConversionFile,
@@ -225,6 +239,23 @@ export async function startConversionFromFilesImpl(
           highlightFileId: historyFile!.fileInfo!.id,
           isFileHasExst: !historyFile!.fileInfo!.fileExst,
         });
+      }
+
+      const converted = historyFile?.fileInfo;
+      if (
+        !historyFile?.error &&
+        fileInfo &&
+        fileInfo !== "password" &&
+        converted?.folderId &&
+        String(converted.folderId) !== String(self.selectedFolderStore.id)
+      ) {
+        const fileTitle = resolveDisplayTitle({
+          id: converted.id,
+          title: converted.title,
+          encrypted: converted.encrypted,
+        });
+
+        toastFileCreatedIn(t, converted.folderId, fileTitle).catch(() => {});
       }
     }
 
@@ -577,16 +608,9 @@ export async function startConversionImpl(
           });
 
           folderId &&
-            getFolderInfo(folderId)
-              .then((folderInfo) =>
-                toastr.success(
-                  t("InfoCreateFileIn", {
-                    fileTitle,
-                    folderTitle: folderInfo.title,
-                  }),
-                ),
-              )
-              .catch((err) => toastr.error(err as string));
+            toastFileCreatedIn(t, folderId, fileTitle).catch((err) =>
+              toastr.error(err as string),
+            );
         }
         const percent = self.getConversationPercent(index + 1);
         self.setConversionPercent(percent, !!error);

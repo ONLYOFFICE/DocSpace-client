@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "Модел овог пројекта више није доступан. Замолите менаџера пројекта да изабере други модел.",
   "AIProjectModelUnavailableTitle": "Модел није доступан",
   "AIProjectNotAvailable": "Овај АИ пројекат више није доступан",
+  "AIProjectReadOnly": "Овај агент је за вас само за читање: можете да ћаскате са њим, али само менаџери агента могу да мењају његова подешавања.",
   "AIProjectSaved": "Агент „{{name}}“ је сачуван",
   "AIProviderOutOfCredits": "Добављачу АИ су понестали кредити",
   "AIProviderOutOfCreditsTopUp": "Допуните свој налог код добављача и поновите захтев",

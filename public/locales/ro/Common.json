@@ -211,6 +211,7 @@
   "AIProjectModelUnavailableMember": "Modelul acestui proiect nu mai este disponibil. Cereți unui manager de proiect să aleagă alt model.",
   "AIProjectModelUnavailableTitle": "Model indisponibil",
   "AIProjectNotAvailable": "Acest proiect IA nu mai este disponibil",
+  "AIProjectReadOnly": "Acest agent este doar în citire pentru dvs.: puteți discuta cu el, dar doar administratorii de agent îi pot modifica setările.",
   "AIProjectSaved": "Agentul „{{name}}” a fost salvat",
   "AIProviderOutOfCredits": "Furnizorul IA a rămas fără credite",
   "AIProviderOutOfCreditsTopUp": "Alimentați contul la furnizor și repetați solicitarea",

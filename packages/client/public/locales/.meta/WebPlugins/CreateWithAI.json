@@ -3,7 +3,7 @@
   "content": "Create with AI",
   "content_en_sha1_hash": "5a98372d1f7b397565f7cb33560b8abe99f7acdc",
   "created_at": "2026-11-27T07:54:41.550Z",
-  "updated_at": "2026-12-01T10:45:08.357Z",
+  "updated_at": "2026-12-01T08:27:47.428Z",
   "comment": {
     "text": "Button label under the description on the Plugins page of the portal settings; opens the AI chat beside the plugins list to build a plugin. Short label, verb in the imperative; AI stays as an abbreviation.",
     "is_auto": true,

@@ -3,7 +3,7 @@
   "content": "Folders",
   "content_en_sha1_hash": "19adc47be34bed86af37b8e8dc882af424402561",
   "created_at": "2025-05-19T21:30:45.434Z",
-  "updated_at": "2026-12-01T10:45:08.241Z",
+  "updated_at": "2026-12-01T12:34:03.237Z",
   "comment": {
     "text": "This is a label for a count of folders or a filter option. It appears in the file list view to indicate the number of folders or as a filter to show only folders.",
     "is_auto": true,

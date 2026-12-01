@@ -3,7 +3,7 @@
   "content": "Everyone who chats with this agent uses this model. Members cannot change it from the chat.",
   "content_en_sha1_hash": "e91f9760e7265244277a4b3c50cf063a740a02f3",
   "created_at": "2026-11-18T08:05:12.065Z",
-  "updated_at": "2026-12-01T11:28:31.095Z",
+  "updated_at": "2026-12-01T12:34:03.222Z",
   "comment": {
     "text": "Hint under the model selector in the agent form: everyone who chats with the agent uses the chosen model, and members cannot switch it from the chat.",
     "is_auto": true,

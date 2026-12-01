@@ -3,7 +3,7 @@
   "content": "Add plugins to extend your workspace with extra features. Enable one from the list below, or click \"Upload plugin\" (or drop a ZIP file) to add your own.",
   "content_en_sha1_hash": "f37d779138d8a2042ceb4bc753e9b97e81721e81",
   "created_at": "2026-08-31T18:23:39.843Z",
-  "updated_at": "2026-12-01T10:45:08.358Z",
+  "updated_at": "2026-12-01T08:27:47.428Z",
   "comment": {
     "text": "Instructional text on the Plugins settings page explaining how to enable existing plugins or upload a new ZIP file.",
     "is_auto": true,

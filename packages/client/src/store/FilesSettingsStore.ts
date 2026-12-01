@@ -267,6 +267,19 @@ class FilesSettingsStore {
           settings.blockExistingLinksOnRestrict;
       }) as () => void,
     );
+
+    // The user changed how documents open in a mobile browser in another tab
+    // or on another device; the server sends it to that user's private room
+    // only, with the new mode.
+    SocketHelper?.on(
+      SocketEvents.ChangeDeepLinkHandlingMode,
+      ({ handlingMode }) => {
+        this.setFilesSetting(
+          "deepLinkHandlingMode",
+          handlingMode as DeepLinkType,
+        );
+      },
+    );
   }
 
   setIsLoaded = (isLoaded: boolean) => {

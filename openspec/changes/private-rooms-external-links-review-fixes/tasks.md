@@ -12,7 +12,7 @@
 ## 3. Wraps passed on
 
 - [x] 3.1 A background wrap request reads the links of the item first and sends the settings the server holds. It sends nothing for a link that is gone. Verify: cases in `private-links.test.ts` where the listed end date differs from the served one, and where the link is missing from the GET.
-- [ ] 3.2 An address already read on the page passes the secret on to managers without a wrap while the key is unlocked, and asks for no unlock. Verify: a case in `private-links.test.ts` with a cached address and a manager without a wrap.
+- [x] 3.2 An address already read on the page passes the secret on to managers without a wrap while the key is unlocked, and asks for no unlock. Verify: a case in `private-links.test.ts` with a cached address and a manager without a wrap.
 
 ## 4. Visitor page, editor, route
 

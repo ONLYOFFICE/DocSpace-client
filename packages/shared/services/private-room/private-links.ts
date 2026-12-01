@@ -290,7 +290,13 @@ export async function readPrivateLinkAddress(
 ): Promise<string | null> {
   const linkId = String(link.sharedTo.id);
   const known = addresses.get(linkId);
-  if (known) return known;
+  if (known) {
+    const identity = SecretStorage.getCached(userId);
+    if (identity) {
+      passSecretOnce(item, link, known.slice(known.indexOf("#") + 1), userId, identity);
+    }
+    return known;
+  }
   if (!link.sharedTo.linkSecretWrap) return null;
 
   const identity = await requireUnlock(userId);
@@ -303,11 +309,27 @@ export async function readPrivateLinkAddress(
 
   const address = `${link.sharedTo.shareLink}#${secret}`;
   addresses.set(linkId, address);
-  if (link.sharedTo.managersWithoutLinkSecretWrap?.length) {
-    void passSecretOn(item, linkId, secret, userId, identity);
-  }
+  passSecretOnce(item, link, secret, userId, identity);
   return address;
 }
+
+// The managers the secret was passed on to on this page, as
+// `linkId:userIds`: a listing that still names them sends nothing again.
+const passedOn = new Set<string>();
+
+const passSecretOnce = (
+  item: TPrivateLinkItem,
+  link: TFileLink,
+  secret: string,
+  userId: string,
+  identity: IdentityKeyPair,
+) => {
+  const lacking = link.sharedTo.managersWithoutLinkSecretWrap ?? [];
+  const key = `${link.sharedTo.id}:${lacking.join(",")}`;
+  if (lacking.length === 0 || passedOn.has(key)) return;
+  passedOn.add(key);
+  void passSecretOn(item, String(link.sharedTo.id), secret, userId, identity);
+};
 
 /**
  * Wraps the secret for the managers who have none, beside what the user
@@ -661,9 +683,11 @@ export const revokePrivateItemLink = async (
   addresses.delete(linkId);
   notReady.delete(linkId);
   created.delete(linkId);
-  leftOut.forEach((key) => {
-    if (key.indexOf(`${linkId}:`) === 0) leftOut.delete(key);
-  });
+  for (const keys of [leftOut, passedOn]) {
+    keys.forEach((key) => {
+      if (key.indexOf(`${linkId}:`) === 0) keys.delete(key);
+    });
+  }
 
   return revoked;
 };

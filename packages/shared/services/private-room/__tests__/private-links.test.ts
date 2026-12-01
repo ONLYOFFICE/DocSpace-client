@@ -71,6 +71,7 @@ const getRoomEncryptionKeys = vi.hoisted(() => vi.fn());
 const getRoomMissingFileKeys = vi.hoisted(() => vi.fn());
 const getFolderPath = vi.hoisted(() => vi.fn());
 const hasUnlocked = vi.hoisted(() => vi.fn());
+const getCached = vi.hoisted(() => vi.fn());
 const verifyMemberKey = vi.hoisted(() => vi.fn());
 const requireUnlock = vi.hoisted(() => vi.fn());
 const wrapFilesForLink = vi.hoisted(() => vi.fn());
@@ -85,7 +86,7 @@ vi.mock("../../../api/privacy", () => ({
 vi.mock("../../../api/files", () => ({ getFolderPath }));
 vi.mock("../../encryption/secret-storage", () => ({
   requireUnlock,
-  SecretStorage: { hasUnlocked },
+  SecretStorage: { hasUnlocked, getCached },
 }));
 vi.mock("../member-key-verification", () => ({ verifyMemberKey }));
 vi.mock("../room-encryption", () => ({ wrapFilesForLink }));
@@ -134,6 +135,7 @@ beforeEach(async () => {
   getRoomMissingFileKeys.mockReset().mockResolvedValue([]);
   getFolderPath.mockReset().mockResolvedValue([{ id: 1 }, { id: 14, roomType: 5 }]);
   hasUnlocked.mockReset().mockReturnValue(true);
+  getCached.mockReset().mockReturnValue(null);
   verifyMemberKey
     .mockReset()
     .mockImplementation(async ({ publicKey }) => ({ kind: "ok", publicKey }));
@@ -551,6 +553,31 @@ describe("The secret of a link is wrapped for those who manage links", () => {
       setPrivateItemLink.mockClear();
       return link;
     };
+
+    it("Manager named later, the address already read on the page", async () => {
+      const link = await listedLater();
+      const address = await readPrivateLinkAddress(
+        folder,
+        { ...link, sharedTo: { ...link.sharedTo, managersWithoutLinkSecretWrap: [] } },
+        USER_ID,
+      );
+      getCached.mockReturnValue(await requireUnlock());
+      getPrivateItemLinks.mockResolvedValue([link]);
+      requireUnlock.mockClear();
+
+      expect(await readPrivateLinkAddress(folder, link, USER_ID)).toBe(address);
+      await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
+      expect(
+        setPrivateItemLink.mock.calls[0][1].linkSecretWraps.map(
+          (w: { userId: string }) => w.userId,
+        ),
+      ).toEqual([MANAGER_ID]);
+      expect(requireUnlock).not.toHaveBeenCalled();
+
+      await shareLinkSecretsWithManagers(folder, [link], USER_ID);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(setPrivateItemLink).toHaveBeenCalledTimes(1);
+    });
 
     it("Settings changed by another manager", async () => {
       const link = await listedLater();

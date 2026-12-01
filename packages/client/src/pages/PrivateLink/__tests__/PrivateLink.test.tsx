@@ -39,6 +39,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ValidationStatus } from "@docspace/shared/enums";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { PrivateLinkPage } from "..";
 
@@ -211,6 +212,50 @@ describe("A visitor opens an external link without an account", () => {
     expect(await screen.findByText("Drafts")).toBeInTheDocument();
     expect(await screen.findByText("Report.docx")).toBeInTheDocument();
     expect(getFolder.mock.calls[0][0]).toBe(7);
+  });
+
+  it("Decryption fails", async () => {
+    visitor.decryptVisitorFile.mockRejectedValue(new Error("Network Error"));
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(
+      await screen.findByTestId("private_link_download_21"),
+    );
+
+    await waitFor(() =>
+      expect(toastr.error).toHaveBeenCalledWith(
+        "Common:PrivateLinkDecryptFailed",
+      ),
+    );
+    expect(triggerFileDownload).not.toHaveBeenCalled();
+  });
+
+  it("Folder left while it loads", async () => {
+    visitor.openVisitorLink.mockResolvedValue({
+      state: "open",
+      link,
+      status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
+    });
+    const root = { current: { title: "Root" }, folders: [{ id: 8, title: "Drafts" }], files: [] };
+    let openInner!: (value: unknown) => void;
+    getFolder.mockImplementation((id: number) =>
+      id === 8
+        ? new Promise((resolve) => {
+            openInner = resolve;
+          })
+        : Promise.resolve(root),
+    );
+    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Drafts"));
+    await userEvent.click(await screen.findByTestId("private_link_back"));
+    expect(await screen.findByText("Drafts")).toBeInTheDocument();
+
+    openInner({ current: { title: "Inner" }, folders: [{ id: 9, title: "Old" }], files: [] });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(screen.queryByText("Old")).toBeNull();
+    expect(screen.getByText("Drafts")).toBeInTheDocument();
   });
 
   it("Link for DocSpace users only opened without signing in", async () => {

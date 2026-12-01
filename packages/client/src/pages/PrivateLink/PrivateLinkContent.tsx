@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
@@ -159,6 +159,9 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
         return null;
       }
       return result.file;
+    } catch {
+      toastr.error(t("Common:PrivateLinkDecryptFailed"));
+      return null;
     } finally {
       setIsBusy(false);
     }
@@ -342,25 +345,27 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
   const [failed, setFailed] = useState(false);
   const current = path[path.length - 1];
 
-  const load = useCallback(async () => {
+  useEffect(() => {
+    let cancelled = false;
     setEntries(null);
     setFailed(false);
-    try {
-      const filter = FilesFilter.getDefault({ pageCount: PAGE_SIZE });
-      const data = await getFolder(current, filter, undefined, link.key);
-      setEntries({
-        title: data.current?.title ?? "",
-        folders: data.folders ?? [],
-        files: data.files ?? [],
+    const filter = FilesFilter.getDefault({ pageCount: PAGE_SIZE });
+    getFolder(current, filter, undefined, link.key)
+      .then((data) => {
+        if (cancelled) return;
+        setEntries({
+          title: data.current?.title ?? "",
+          folders: data.folders ?? [],
+          files: data.files ?? [],
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
       });
-    } catch {
-      setFailed(true);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [current, link.key]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
 

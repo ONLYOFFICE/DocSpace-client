@@ -30,6 +30,10 @@ page and the editor must handle their failures quietly.
   leaves the request out.
 - The route of the visitor page matches its path only in its own letter
   case, as the routes next to it do.
+- The question asked when the link panel, or a key dialog other than key
+  setup, is closed with unsaved input is confirmed with Common:CloseButton
+  ("Close") instead of Common:CloseMenu ("Close menu"): neither is a menu.
+  The shared default and Common:CloseMenu stay, since other panels use them.
 
 Out of scope, server side (`../server`, paired branch
 `feature/private-rooms-external-links`), raised to the server owner in the
@@ -63,6 +67,8 @@ None.
   wraps passed on carry.
 - `private-rooms/file-operations`: the visitor requirement gains a failed
   decryption.
+- `private-rooms/key-management`: the key dialogs other than key setup
+  confirm their close question with Common:CloseButton.
 
 ## Impact
 
@@ -75,5 +81,8 @@ None.
 - `packages/client/src/routes/client.js`
 - `packages/doceditor/src/hooks/useFileEncryptionKeys.ts`
 - locales: one new `Common` key with its `.meta` comment, in every language
+- the close question of `EditLinkPanel` and of `PassphraseModal`,
+  `RecoveryPhraseDisplayModal`, `RecoveryPhraseInputModal` and
+  `KeyRotationDialog`, and their unit tests
 - MSW handlers: the GET of the links of an item is already mocked
 - No change in `../buildtools`.

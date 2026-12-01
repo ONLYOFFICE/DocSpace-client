@@ -1,0 +1,29 @@
+# Tasks
+
+## 1. Error report
+
+- [ ] 1.1 `getCrashReport` names the page address without the part after `#`. Verify: a case in `packages/shared/utils/crashReport.test.ts` that sets a hash and expects `errorUrl` without it, and no field of the report carrying it (`cd packages/shared && pnpm exec vitest run utils/crashReport.test.ts`).
+
+## 2. Creation of a link
+
+- [ ] 2.1 Add `Common:PrivateLinkNotSaved` ("The link could not be created. Try again.") with its `.meta` comment (`translate-comments`), and translate it into every language (`translate-key`). Verify: `cd common/tests && npx vitest run test/locales.test.js`.
+- [ ] 2.2 A creation whose creator wrap is not stored revokes the link and throws `PrivateLinkNotSavedError`. `useShare`, `EditLinkPanel` and `contextOptionsStore/actions.helpers` show `Common:PrivateLinkNotSaved` for it. Verify: cases in `packages/shared/services/private-room/__tests__/private-links.test.ts` for a failed wrap request, an answer without the caller's wrap, and a failed revocation (`cd packages/shared && pnpm exec vitest run services/private-room/__tests__/private-links.test.ts`).
+
+## 3. Wraps passed on
+
+- [ ] 3.1 A background wrap request reads the links of the item first and sends the settings the server holds. It sends nothing for a link that is gone. Verify: cases in `private-links.test.ts` where the listed end date differs from the served one, and where the link is missing from the GET.
+- [ ] 3.2 An address already read on the page passes the secret on to managers without a wrap while the key is unlocked, and asks for no unlock. Verify: a case in `private-links.test.ts` with a cached address and a manager without a wrap.
+
+## 4. Visitor page, editor, route
+
+- [ ] 4.1 A failed decryption on the visitor page shows `Common:PrivateLinkDecryptFailed` without an unhandled rejection, and a folder listing that is no longer current is not applied. Verify: cases in `packages/client/src/pages/PrivateLink/__tests__/PrivateLink.test.tsx` (`cd packages/client && pnpm exec vitest run src/pages/PrivateLink`).
+- [ ] 4.2 The editor's log of a failed key request of a link names the status or message only. Verify: `cd packages/doceditor && pnpm exec tsc --noEmit` and a read of the log line.
+- [ ] 4.3 `/share/private` is matched case-sensitively. Verify: `cd packages/client && pnpm exec tsc --noEmit` and the route entry next to `/Products/Files/`.
+
+## 5. Integration
+
+- [ ] 5.1 Type-check shared, client and doceditor (`pnpm exec tsc --noEmit` in each), and run `pnpm exec playwright` for `private-room-external-links.spec.ts` in Docker. Verify: both are green.
+
+## Workflow follow-up
+
+- Archive the change once the branch review accepts it.

@@ -425,7 +425,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Calling a skill from a list"
-  test("Pick from the + menu: the call is added to the draft and marked called in both lists with no tick drawn, and a second pick takes it out", async ({
+  test("Pick from the + menu: the call is added to the draft, the menu closes, the skill is marked called in both lists with no tick drawn, and a second pick takes it out", async ({
     page,
     baseUrl,
     mockRequest,
@@ -437,16 +437,22 @@ test.describe("AI chat composer: the default agent", () => {
     await input(page).fill("Check this");
     const list = await openPlusList(page, "skills");
 
-    const review = skillRow(list, "Contract review");
-    await review.click();
+    await skillRow(list, "Contract review").click();
     await expect(input(page)).toHaveValue("Check this /contract-review ");
-    // The list stays open with the skill marked called, no tick drawn and no
-    // "Added" label (ai-chat 1d8bcd0d, 1.0.2-progress.81).
-    await expect(review).toHaveAttribute("aria-checked", "true");
+    // The pick closes the "+" menu (ai-chat 4a944ec3, 1.0.2-progress.82).
+    await expect(plusMenu(page)).toBeHidden();
+
+    // Opened again, the list marks the skill called, with no tick drawn and
+    // no "Added" label (ai-chat 1d8bcd0d, 1.0.2-progress.81).
+    const reopened = await openPlusList(page, "skills");
+    await expect(skillRow(reopened, "Contract review")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
     await expect(
-      list.getByTestId("composer-skills-menu-item-check"),
+      reopened.getByTestId("composer-skills-menu-item-check"),
     ).toHaveCount(0);
-    await expect(list).not.toContainText("Added");
+    await expect(reopened).not.toContainText("Added");
 
     // The slash menu takes it as called too (aria-checked), with no tick
     // either (ai-chat 0d26a675).
@@ -464,10 +470,12 @@ test.describe("AI chat composer: the default agent", () => {
     ).toHaveCount(0);
     await page.keyboard.press("Backspace");
 
-    // Pick a called skill: its call leaves the draft and the mark goes.
-    const again = await openPlusList(page, "skills");
-    await skillRow(again, "Contract review").click();
+    // Pick a called skill: its call leaves the draft, the menu closes and
+    // the mark goes.
+    await skillRow(await openPlusList(page, "skills"), "Contract review").click();
     await expect(input(page)).not.toHaveValue(/\/contract-review/);
+    await expect(plusMenu(page)).toBeHidden();
+    const again = await openPlusList(page, "skills");
     await expect(skillRow(again, "Contract review")).toHaveAttribute(
       "aria-checked",
       "false",
@@ -668,14 +676,15 @@ test.describe("AI chat composer: the default agent", () => {
     });
 
     await openDefaultChat(page, baseUrl);
-    const list = await openPlusList(page, "skills");
-    await setGroup(list, DOCUMENT_ASSISTANT.name)
+    // Each pick closes the "+" menu, so it is opened again for the next one.
+    await setGroup(await openPlusList(page, "skills"), DOCUMENT_ASSISTANT.name)
       .getByTestId("composer-skills-menu-item")
       .click();
-    await setGroup(list, SALES_ASSISTANT.name)
+    await setGroup(await openPlusList(page, "skills"), SALES_ASSISTANT.name)
       .getByTestId("composer-skills-menu-item")
       .click();
     await expect(input(page)).toHaveValue("/summary /summary ");
+    const list = await openPlusList(page, "skills");
     await expect(list.locator('[aria-checked="true"]')).toHaveCount(2);
 
     await setRow(list, DOCUMENT_ASSISTANT.name)

@@ -84,6 +84,16 @@ describe("DetailsHelper of an agent", () => {
     expect(properties).toContain("Model");
   });
 
+  it("hides the storage of an agent whose used space the server held back (null)", () => {
+    const helper = helperFor({
+      ...agentRoom,
+      usedSpace: null,
+      security: { EditRoom: false },
+    });
+    expect(helper.getPropertyTitle("Storage")).toBeNull();
+    expect(helper.getQuotaItem()).toBeNull();
+  });
+
   it("names the model its tile read when the room carries no settings", () => {
     const helper = helperFor(agentRoom, "GPT");
     expect(helper.getNeededProperties()).toContain("Model");

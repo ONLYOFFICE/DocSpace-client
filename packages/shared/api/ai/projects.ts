@@ -358,8 +358,14 @@ type TRoomSource = Omit<TAiProjectSource, "title" | "available" | "archived" | "
 };
 
 /** A project as a room route answers it: the room with its `aiProject` block. */
-export type TAiProjectRoomDto = Omit<Partial<TAiProject>, "logo" | "security" | "aiProject"> & {
+export type TAiProjectRoomDto = Omit<
+  Partial<TAiProject>,
+  "logo" | "security" | "aiProject" | "usedSpace" | "quotaLimit" | "isCustomQuota"
+> & {
   id: number;
+  usedSpace?: number | null;
+  quotaLimit?: number | null;
+  isCustomQuota?: boolean | null;
   logo?: Partial<TAiProjectLogo> | null;
   security?: Record<string, boolean>;
   aiProject?:
@@ -434,10 +440,11 @@ export const toAiProject = (folder: TAiProjectRoomDto): TAiProject => {
       ...(settings?.warnings?.length ? { warnings: settings.warnings } : {}),
       ...(settings ? {} : { partial: true as const }),
     },
-    // Only when sent: the Info panel tells a hidden used space by its absence.
-    ...(folder.usedSpace !== undefined ? { usedSpace: folder.usedSpace } : {}),
-    ...(folder.quotaLimit !== undefined ? { quotaLimit: folder.quotaLimit } : {}),
-    ...(folder.isCustomQuota !== undefined ? { isCustomQuota: folder.isCustomQuota } : {}),
+    // Only when sent: the server answers `usedSpace: null` to who may not edit
+    // the project, and the Info panel tells a hidden used space by its absence.
+    ...(folder.usedSpace != null ? { usedSpace: folder.usedSpace } : {}),
+    ...(folder.quotaLimit != null ? { quotaLimit: folder.quotaLimit } : {}),
+    ...(folder.isCustomQuota != null ? { isCustomQuota: folder.isCustomQuota } : {}),
   };
 };
 

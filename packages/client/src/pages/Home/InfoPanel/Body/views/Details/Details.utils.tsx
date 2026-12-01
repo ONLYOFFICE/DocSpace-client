@@ -380,7 +380,8 @@ class DetailsHelper {
         return this.t("Common:SkillCommand");
 
       case "Storage":
-        if ("usedSpace" in this.item && this.item.usedSpace !== undefined) {
+        // An AI project's used space comes as null to who may not edit it.
+        if ("usedSpace" in this.item && this.item.usedSpace != null) {
           return this.isDefaultRoomsQuotaSet &&
             this.item.quotaLimit !== undefined
             ? this.t("Common:StorageAndQuota")
@@ -649,7 +650,8 @@ class DetailsHelper {
   };
 
   getQuotaItem = () => {
-    if ("usedSpace" in this.item && this.item.usedSpace !== undefined) {
+    // An AI project's used space comes as null to who may not edit it.
+    if ("usedSpace" in this.item && this.item.usedSpace != null) {
       return (
         <SpaceQuota
           item={this.item}

@@ -330,6 +330,10 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
       } else {
         const created = await store.createProject(data);
         toastr.success(t("Common:AIProjectCreated", { name: created.title }));
+        // As a new room arms the rooms warning: the AI agents limit may be
+        // almost used up (its count is read again, the socket does not send it).
+        dialogsStore.setIsNewAIAgentByCurrentUser(true);
+        void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
         store.closeProjectDialog();
         // A new project opens, as a new room does.
         onCreated?.(created);
@@ -340,6 +344,9 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
         // (`aiagent`): the warning says why and leads to the payments page;
         // the form gives way to it.
         store.closeProjectDialog();
+        // The count is read again first: the socket does not send it, and
+        // the dialog tells a used-up limit from an almost used-up one by it.
+        await currentQuotaStore.fetchPortalQuota(true).catch(() => {});
         dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents");
       } else {
         toastr.error(errorMessage(e));

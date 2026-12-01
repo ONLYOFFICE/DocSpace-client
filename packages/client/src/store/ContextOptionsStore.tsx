@@ -85,6 +85,7 @@ import {
   getAiWorkspaceCreatePayload,
   isAiWorkspacePath,
 } from "SRC_DIR/helpers/aiWorkspace";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import {
   onClickEditRoom as onClickEditRoomHelper,
@@ -545,8 +546,17 @@ class ContextOptionsStore {
   // original .js silently ignored — the optional parameter keeps those calls
   // type-correct without changing runtime behavior.
   onDuplicate = (item: TContextItem, _t?: TTranslation) => {
-    if (item.isRoom && this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A skill set or a knowledge base counts against the AI agents limit.
+    const isAiHubRoom = item.isRoom && isAiHubRoomType(item.roomType);
+    const isWarning = isAiHubRoom
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : item.isRoom && this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiHubRoom ? "aiAgents" : "rooms",
+      );
       return;
     }
 

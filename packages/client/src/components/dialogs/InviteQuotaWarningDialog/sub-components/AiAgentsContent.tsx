@@ -39,41 +39,71 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 export interface AiAgentsContentProps {
+  isAIAgentsTariffLimit: boolean;
+  maxCountAIAgentsByQuota: number;
+  usedAIAgentsCount: number;
   isPaymentPageAvailable: boolean;
   isCommunity?: boolean;
 }
 
 /**
  * The plan's count of AI section rooms (agents, skill sets and knowledge
- * bases, the `aiagent` feature) is used up: a new one cannot be created.
+ * bases, the `aiagent` feature), as RoomsContent tells the rooms one: used
+ * up, so a new one cannot be created, or almost used up after a new one.
  */
 const AiAgentsContent = ({
+  isAIAgentsTariffLimit,
+  maxCountAIAgentsByQuota,
+  usedAIAgentsCount,
   isPaymentPageAvailable,
   isCommunity,
 }: AiAgentsContentProps) => {
   const { t } = useTranslation(["Common"]);
 
+  // Community has no plan to switch to and nobody to ask for one, so the
+  // dialog stops at the limit itself.
+  const chooseNewPlan = isCommunity ? null : (
+    <>
+      <br />
+      <Text>
+        {isPaymentPageAvailable
+          ? t("Common:ChooseNewPlan")
+          : t("Common:ContactToUpgradeTariff")}
+      </Text>
+    </>
+  );
+
+  if (isAIAgentsTariffLimit)
+    return (
+      <>
+        <Text fontWeight={600}>{t("Common:CannotCreateAIChatItem")}</Text>
+        <br />
+        <Text>{t("Common:AIChatItemsLimitReached")}</Text>
+        {chooseNewPlan}
+      </>
+    );
+
   return (
     <>
-      <Text fontWeight={600}>{t("Common:CannotCreateAIChatItem")}</Text>
+      <Text fontWeight={600}>{t("Common:AIChatItemsQuotaAlmostExhausted")}</Text>
       <br />
-      <Text>{t("Common:AIChatItemsLimitReached")}</Text>
-      {/* Community has no plan to switch to and nobody to ask for one. */}
-      {isCommunity ? null : (
-        <>
-          <br />
-          <Text>
-            {isPaymentPageAvailable
-              ? t("Common:ChooseNewPlan")
-              : t("Common:ContactToUpgradeTariff")}
-          </Text>
-        </>
-      )}
+      <Text>
+        {t("Common:NumberOfAIChatItemsAccordingToTariff", {
+          currentValue: usedAIAgentsCount,
+          maxValue: maxCountAIAgentsByQuota,
+        })}
+      </Text>
+      {chooseNewPlan}
     </>
   );
 };
 
-export default inject(({ authStore, currentTariffStatusStore }: TStore) => ({
-  isPaymentPageAvailable: authStore.isPaymentPageAvailable,
-  isCommunity: currentTariffStatusStore.isCommunity,
-}))(observer(AiAgentsContent));
+export default inject(
+  ({ authStore, currentTariffStatusStore, currentQuotaStore }: TStore) => ({
+    isAIAgentsTariffLimit: currentQuotaStore.isAIAgentsTariffLimit,
+    maxCountAIAgentsByQuota: currentQuotaStore.maxCountAIAgentsByQuota,
+    usedAIAgentsCount: currentQuotaStore.usedAIAgentsCount,
+    isPaymentPageAvailable: authStore.isPaymentPageAvailable,
+    isCommunity: currentTariffStatusStore.isCommunity,
+  }),
+)(observer(AiAgentsContent));

@@ -49,6 +49,7 @@ type InjectedProps = {
   isRoomStorageQuotaExceeded: boolean;
   selectedFolderUsedSpace?: number;
   selectedFolderQuotaLimit?: number;
+  aiHubRoomKind?: "skillSet" | "knowledgeBase" | null;
   showHeaderLoader?: boolean;
 };
 
@@ -59,6 +60,7 @@ const Warning = ({
   isRoomStorageQuotaExceeded,
   selectedFolderUsedSpace,
   selectedFolderQuotaLimit,
+  aiHubRoomKind,
   showHeaderLoader,
 }: InjectedProps) => {
   const { t } = useTranslation(["Files", "Common"]);
@@ -72,6 +74,7 @@ const Warning = ({
     isRoomStorageQuotaExceeded,
     roomUsedSpace: selectedFolderUsedSpace,
     roomQuotaLimit: selectedFolderQuotaLimit,
+    aiHubRoomKind,
   });
 
   if (showHeaderLoader || !warningText) return null;
@@ -93,8 +96,12 @@ export default inject(
   }: TStore) => {
     const { isRecycleBinFolder, isPersonalReadOnly } = treeFoldersStore;
     const { currentDeviceType } = settingsStore;
-    const { isRoomStorageQuotaExceeded, roomUsedSpace, roomQuotaLimit } =
-      selectedFolderStore;
+    const {
+      isRoomStorageQuotaExceeded,
+      roomUsedSpace,
+      roomQuotaLimit,
+      aiHubRoomKind,
+    } = selectedFolderStore;
 
     const { showHeaderLoader } = clientLoadingStore;
 
@@ -105,6 +112,7 @@ export default inject(
       isRoomStorageQuotaExceeded,
       selectedFolderUsedSpace: roomUsedSpace,
       selectedFolderQuotaLimit: roomQuotaLimit,
+      aiHubRoomKind,
       showHeaderLoader,
     };
   },

@@ -103,7 +103,12 @@ const InviteQuotaWarningDialog = (props) => {
       const closeItems =
         JSON.parse(localStorage.getItem("warning-dialog")) || [];
 
-      const warningItem = isAccounts ? "user-quota" : "room-quota";
+      // The AI agents warning is closed apart from the rooms one.
+      const warningItem = isAccounts
+        ? "user-quota"
+        : kind === "aiAgents"
+          ? "ai-agent-quota"
+          : "room-quota";
 
       const closed =
         closeItems.length > 0 ? [...closeItems, warningItem] : [warningItem];

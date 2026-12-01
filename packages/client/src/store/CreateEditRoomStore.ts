@@ -87,6 +87,7 @@ import type OformsStore from "./OformsStore";
 import SelectedFolderStore from "./SelectedFolderStore";
 import TagsStore from "./TagsStore";
 import { ThirdPartyStore } from "./ThirdPartyStore";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
 
 class CreateEditRoomStore {
   roomParams: Nullable<TRoomParams> = null;
@@ -706,7 +707,15 @@ class CreateEditRoomStore {
         return toastr.error((room as unknown as { errorMsg: string }).errorMsg);
       }
 
-      this.dialogsStore!.setIsNewRoomByCurrentUser(true);
+      // A skill set or a knowledge base counts against the AI agents limit,
+      // whose count the server does not push over the socket: it is read
+      // again for the "almost exhausted" warning.
+      if (isAiHubRoomType(type)) {
+        this.dialogsStore!.setIsNewAIAgentByCurrentUser(true);
+        void this.currentQuotaStore!.fetchPortalQuota(true).catch(() => {});
+      } else {
+        this.dialogsStore!.setIsNewRoomByCurrentUser(true);
+      }
 
       // delete thirdparty account if not needed
       if (!isThirdparty && storageFolderId)

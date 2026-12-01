@@ -415,6 +415,10 @@ class DialogsStore {
 
   declare isNewUserByCurrentUser?: boolean;
 
+  // The same for an AI section room (agent, skill set, knowledge base),
+  // which counts against the `aiagent` plan limit, not the rooms one.
+  declare isNewAIAgentByCurrentUser?: boolean;
+
   covers: Nullable<ICover[]> = null;
 
   cover: Nullable<ILogoCover> = null;
@@ -1156,6 +1160,10 @@ class DialogsStore {
   ) => {
     this.inviteQuotaWarningDialogVisible = inviteQuotaWarningDialogVisible;
     if (inviteQuotaWarningDialogVisible) this.quotaWarningDialogKind = kind;
+  };
+
+  setIsNewAIAgentByCurrentUser = (value: boolean) => {
+    this.isNewAIAgentByCurrentUser = value;
   };
 
   setIsNewRoomByCurrentUser = (value: boolean) => {

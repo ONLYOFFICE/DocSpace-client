@@ -37,7 +37,7 @@ import React, { useEffect, useState } from "react";
 import { inject, observer } from "mobx-react";
 import difference from "lodash/difference";
 import { withTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { ADS_TIMEOUT } from "SRC_DIR/helpers/filesConstants";
 import { AnalyticsEvents } from "@onlyoffice/apps-ui-kit/enums";
@@ -51,6 +51,7 @@ import {
 } from "@docspace/shared/utils/banner";
 import { SnackBar } from "@onlyoffice/apps-ui-kit/components/snackbar";
 import { QuotaBarTypes } from "SRC_DIR/helpers/constants";
+import { isAiWorkspacePath } from "SRC_DIR/helpers/aiWorkspace";
 
 import { showEmailActivationToast } from "SRC_DIR/helpers/people-helpers";
 import ClientSimpleTopUpDialog from "SRC_DIR/components/EmptyContainer/sub-components/EmptyViewContainer/ClientSimpleTopUpDialog";
@@ -102,6 +103,10 @@ const Bar = (props) => {
     isStorageQuotaLimit,
     isRoomsTariffAlmostLimit,
     isRoomsTariffLimit,
+    maxCountAIAgentsByQuota,
+    usedAIAgentsCount,
+    isAIAgentsTariffAlmostLimit,
+    isAIAgentsTariffLimit,
     walletLowBalance,
     formatWalletCurrency,
     isPayer,
@@ -114,10 +119,17 @@ const Bar = (props) => {
   } = props;
 
   const navigate = useNavigate();
+  // Inside AI Chat the bars tell its own limit, never the rooms one.
+  const { pathname } = useLocation();
+  const isAiChat = isAiWorkspacePath(pathname);
 
   const [barVisible, setBarVisible] = useState({
     roomsTariff: false,
     roomsTariffLimit: false,
+    aiAgentsTariff: false,
+    aiAgentsTariffLimit: false,
+    aiAgentsAndStorageTariff: false,
+    aiAgentsAndStorageTariffLimit: false,
     storageTariff: false,
     storageTariffLimit: false,
     storageQuota: false,
@@ -165,6 +177,24 @@ const Bar = (props) => {
         break;
       case QuotaBarTypes.RoomsTariffLimit:
         setBarVisible((value) => ({ ...value, roomsTariffLimit: false }));
+        break;
+      case QuotaBarTypes.AIAgentsTariff:
+        setBarVisible((value) => ({ ...value, aiAgentsTariff: false }));
+        break;
+      case QuotaBarTypes.AIAgentsTariffLimit:
+        setBarVisible((value) => ({ ...value, aiAgentsTariffLimit: false }));
+        break;
+      case QuotaBarTypes.AIAgentsAndStorageTariff:
+        setBarVisible((value) => ({
+          ...value,
+          aiAgentsAndStorageTariff: false,
+        }));
+        break;
+      case QuotaBarTypes.AIAgentsAndStorageTariffLimit:
+        setBarVisible((value) => ({
+          ...value,
+          aiAgentsAndStorageTariffLimit: false,
+        }));
         break;
       case QuotaBarTypes.StorageTariff:
         setBarVisible((value) => ({ ...value, storageTariff: false }));
@@ -284,6 +314,16 @@ const Bar = (props) => {
           ...value,
           roomsTariff: !closed.includes(QuotaBarTypes.RoomsTariff),
           roomsTariffLimit: !closed.includes(QuotaBarTypes.RoomsTariffLimit),
+          aiAgentsTariff: !closed.includes(QuotaBarTypes.AIAgentsTariff),
+          aiAgentsTariffLimit: !closed.includes(
+            QuotaBarTypes.AIAgentsTariffLimit,
+          ),
+          aiAgentsAndStorageTariff: !closed.includes(
+            QuotaBarTypes.AIAgentsAndStorageTariff,
+          ),
+          aiAgentsAndStorageTariffLimit: !closed.includes(
+            QuotaBarTypes.AIAgentsAndStorageTariffLimit,
+          ),
           usersTariffLimit: !closed.includes(QuotaBarTypes.UsersTariffLimit),
           usersTariff: !closed.includes(QuotaBarTypes.UsersTariff),
           storageAndUserTariff: !closed.includes(
@@ -327,6 +367,10 @@ const Bar = (props) => {
       setBarVisible({
         roomsTariff: isAdmin || isRoomAdmin,
         roomsTariffLimit: isAdmin || isRoomAdmin,
+        aiAgentsTariff: isAdmin || isRoomAdmin,
+        aiAgentsTariffLimit: isAdmin || isRoomAdmin,
+        aiAgentsAndStorageTariff: isAdmin || isRoomAdmin,
+        aiAgentsAndStorageTariffLimit: isAdmin || isRoomAdmin,
         storageTariff: isAdmin || isUser || isRoomAdmin,
         storageTariffLimit: isAdmin || isUser || isRoomAdmin,
         storageQuota: isAdmin || isUser || isRoomAdmin,
@@ -407,6 +451,33 @@ const Bar = (props) => {
     }
 
     if (
+      isAiChat &&
+      isAIAgentsTariffAlmostLimit &&
+      isStorageTariffAlmostLimit &&
+      barVisible.aiAgentsAndStorageTariff
+    ) {
+      return {
+        type: QuotaBarTypes.AIAgentsAndStorageTariff,
+        maxValue: null,
+        currentValue: null,
+      };
+    }
+
+    if (
+      isAiChat &&
+      isAIAgentsTariffLimit &&
+      isStorageTariffLimit &&
+      barVisible.aiAgentsAndStorageTariffLimit
+    ) {
+      return {
+        type: QuotaBarTypes.AIAgentsAndStorageTariffLimit,
+        maxValue: null,
+        currentValue: null,
+      };
+    }
+
+    if (
+      !isAiChat &&
       isRoomsTariffAlmostLimit &&
       isStorageTariffAlmostLimit &&
       barVisible.roomsAndStorageTariff
@@ -419,6 +490,7 @@ const Bar = (props) => {
     }
 
     if (
+      !isAiChat &&
       isRoomsTariffLimit &&
       isStorageTariffLimit &&
       barVisible.roomsAndStorageTariffLimit
@@ -453,18 +525,33 @@ const Bar = (props) => {
         currentValue: null,
       };
     }
-    if (isRoomsTariffAlmostLimit && barVisible.roomsTariff) {
+    if (!isAiChat && isRoomsTariffAlmostLimit && barVisible.roomsTariff) {
       return {
         type: QuotaBarTypes.RoomsTariff,
         maxValue: maxCountRoomsByQuota,
         currentValue: usedRoomsCount,
       };
     }
-    if (isRoomsTariffLimit && barVisible.roomsTariffLimit) {
+    if (!isAiChat && isRoomsTariffLimit && barVisible.roomsTariffLimit) {
       return {
         type: QuotaBarTypes.RoomsTariffLimit,
         maxValue: maxCountRoomsByQuota,
         currentValue: usedRoomsCount,
+      };
+    }
+    // The AI agents limit: in AI Chat in the rooms' place, elsewhere after them.
+    if (isAIAgentsTariffAlmostLimit && barVisible.aiAgentsTariff) {
+      return {
+        type: QuotaBarTypes.AIAgentsTariff,
+        maxValue: maxCountAIAgentsByQuota,
+        currentValue: usedAIAgentsCount,
+      };
+    }
+    if (isAIAgentsTariffLimit && barVisible.aiAgentsTariffLimit) {
+      return {
+        type: QuotaBarTypes.AIAgentsTariffLimit,
+        maxValue: maxCountAIAgentsByQuota,
+        currentValue: usedAIAgentsCount,
       };
     }
     if (isStorageQuotaAlmostLimit && barVisible.storageQuota) {
@@ -675,6 +762,10 @@ export default inject(
       isStorageQuotaLimit,
       isRoomsTariffAlmostLimit,
       isRoomsTariffLimit,
+      maxCountAIAgentsByQuota,
+      usedAIAgentsCount,
+      isAIAgentsTariffAlmostLimit,
+      isAIAgentsTariffLimit,
     } = currentQuotaStore;
 
     const { currentColorScheme, setMainBarVisible, theme } = settingsStore;
@@ -721,6 +812,10 @@ export default inject(
       isStorageQuotaLimit,
       isRoomsTariffAlmostLimit,
       isRoomsTariffLimit,
+      maxCountAIAgentsByQuota,
+      usedAIAgentsCount,
+      isAIAgentsTariffAlmostLimit,
+      isAIAgentsTariffLimit,
 
       walletLowBalance,
       language,

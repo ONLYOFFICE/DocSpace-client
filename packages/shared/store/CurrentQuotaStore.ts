@@ -413,6 +413,17 @@ class CurrentQuotasStore {
     return this.addedManagersCount >= this.maxCountManagersByQuota;
   }
 
+  get isAIAgentsTariffAlmostLimit() {
+    if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
+      return false;
+
+    return (
+      this.maxCountAIAgentsByQuota - this.usedAIAgentsCount <=
+        COUNT_FOR_SHOWING_BAR &&
+      this.usedAIAgentsCount < this.maxCountAIAgentsByQuota
+    );
+  }
+
   get isAIAgentsTariffLimit() {
     if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
       return false;

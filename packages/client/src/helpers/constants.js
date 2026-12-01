@@ -112,6 +112,12 @@ export const QuotaBarTypes = Object.freeze({
   UserAndStorageTariffLimit: "user-storage-quota-limit",
   RoomsAndStorageTariff: "room-storage-quota",
   RoomsAndStorageTariffLimit: "room-storage-quota-limit",
+  // The AI section rooms (agents, skill sets, knowledge bases): the
+  // `aiagent` plan limit, shown instead of the rooms one inside AI Chat.
+  AIAgentsTariff: "ai-agent-quota",
+  AIAgentsTariffLimit: "ai-agent-quota-limit",
+  AIAgentsAndStorageTariff: "ai-agent-storage-quota",
+  AIAgentsAndStorageTariffLimit: "ai-agent-storage-quota-limit",
   PersonalUserQuota: "personal-user-quota",
   StorageQuota: "tenant-custom-quota",
   StorageQuotaLimit: "tenant-custom-quota-limit",

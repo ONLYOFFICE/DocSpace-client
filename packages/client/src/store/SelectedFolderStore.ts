@@ -311,6 +311,7 @@ class SelectedFolderStore {
       ownedBy: this.ownedBy,
       sharedBy: this.sharedBy,
       isThirdPartyStorage: this.isThirdPartyStorage,
+      aiHubRoomKind: this.aiHubRoomKind,
       isRoomStorageQuotaExceeded: this.isRoomStorageQuotaExceeded,
       roomUsedSpace: this.roomUsedSpace,
       roomQuotaLimit: this.roomQuotaLimit,
@@ -597,8 +598,33 @@ class SelectedFolderStore {
     return !!(this.providerItem || this.providerKey);
   }
 
+  /**
+   * The AI section room the folder is in, by its room type or, for a folder
+   * inside it, by the parent's folder type: its storage warning names it.
+   */
+  get aiHubRoomKind(): "skillSet" | "knowledgeBase" | null {
+    if (this.rootFolderType !== FolderType.AiHub) return null;
+
+    if (
+      this.roomType === RoomsType.InstructionsRoom ||
+      this.parentRoomType === FolderType.InstructionsRoom
+    )
+      return "skillSet";
+
+    if (
+      this.roomType === RoomsType.KnowledgeRoom ||
+      this.parentRoomType === FolderType.KnowledgeRoom
+    )
+      return "knowledgeBase";
+
+    return null;
+  }
+
   get isRoomStorageQuotaExceeded() {
-    if (this.rootFolderType !== FolderType.Rooms) return false;
+    // A skill set and a knowledge base have a storage quota as a room does
+    // (the AI Chat quota setting).
+    if (this.rootFolderType !== FolderType.Rooms && !this.aiHubRoomKind)
+      return false;
 
     if (this.isThirdPartyStorage) return false;
 

@@ -137,6 +137,8 @@ type AiPresetsBridgeProps = {
   infoPanelStore: { isVisible: boolean };
   /** Opens the warning of a portal whose plan is not paid. */
   showPaymentWarning: () => void;
+  /** Arms the "almost exhausted" warning of the AI agents limit after a new agent. */
+  onAgentCreated: () => void;
 };
 
 // A project read without its logo is drawn with its initials.
@@ -179,6 +181,7 @@ const AiPresetsBridge = ({
   setInfoPanelView,
   infoPanelStore,
   showPaymentWarning,
+  onAgentCreated,
 }: AiPresetsBridgeProps) => {
   const { t } = useTranslation(["Common"]);
   const location = useLocation();
@@ -636,6 +639,8 @@ const AiPresetsBridge = ({
       );
       // A linked room that could not be shared with a member, and the like.
       saved.project.aiProject.warnings?.forEach((warning) => toastr.warning(warning.message));
+      // The AI agents limit may now be almost used up, as after the create form.
+      onAgentCreated();
       // The new agent opens, as one made in the create form does.
       navigate(getAgentPageUrl(saved.project.id));
     } catch (e) {
@@ -683,11 +688,23 @@ export default inject(
     settingsStore,
     paymentStore,
     dialogsStore,
+    currentQuotaStore,
   }: TStore) => ({
   aiPresetsStore,
+  onAgentCreated: () => {
+    dialogsStore.setIsNewAIAgentByCurrentUser(true);
+    // The server does not push the `aiagent` count over the socket.
+    void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
+  },
   // A new agent counts against the plan limit of the AI section rooms.
-  showPaymentWarning: () =>
-    dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents"),
+  // The count is read first: the socket does not send it, and the dialog
+  // tells a used-up limit from an almost used-up one by it.
+  showPaymentWarning: () => {
+    void currentQuotaStore
+      .fetchPortalQuota(true)
+      .catch(() => {})
+      .finally(() => dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents"));
+  },
   isAiProjectOpen: aiProjectsStore.activeProject !== null,
   openEditAiProject: aiProjectsStore.openEditDialogById,
   openAgentRooms: aiProjectsStore.openRoomsSelector,

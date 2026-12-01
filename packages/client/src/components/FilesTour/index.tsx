@@ -47,6 +47,7 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { FILES_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import usePendingTour from "SRC_DIR/components/Tour/usePendingTour";
 import useDemoSwap from "SRC_DIR/components/Tour/useDemoSwap";
 import {
@@ -321,7 +322,7 @@ export default inject(
       user: userStore?.user,
       userId: userStore?.user?.id,
       audience,
-      isMobileView: settingsStore.currentDeviceType === DeviceType.mobile,
+      isMobileView: isTourBlocked(settingsStore.currentDeviceType),
       isDesktop: settingsStore.currentDeviceType === DeviceType.desktop,
       isFrame: settingsStore.isFrame,
       firstLoad: clientLoadingStore.firstLoad,

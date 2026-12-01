@@ -45,6 +45,7 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { DASHBOARD_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 
 import { getTourSteps, type TourStepFlags } from "./tourSteps";
 
@@ -86,7 +87,7 @@ const DashboardTour = ({
   isDashboardReady,
 }: DashboardTourProps) => {
   const { t } = useTranslation(["DashboardTour", "Common"]);
-  const isMobileView = currentDeviceType === DeviceType.mobile;
+  const isMobileView = isTourBlocked(currentDeviceType);
 
   /**
    * Which of the page's optional regions are actually on it.

@@ -58,6 +58,7 @@ import useTour, {
   type TourStepCallbacks,
 } from "SRC_DIR/components/Tour/useTour";
 import { FORMS_TOUR_LABEL } from "SRC_DIR/components/Tour/logLabels";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import usePendingTour from "SRC_DIR/components/Tour/usePendingTour";
 import useDemoSwap from "SRC_DIR/components/Tour/useDemoSwap";
 import { getTourAudience } from "SRC_DIR/components/Tour/audience";
@@ -114,7 +115,7 @@ const FormsTour = ({
   hasForms,
 }: FormsTourProps) => {
   const { t, ready } = useTranslation(["FormsTour", "FilesTour", "Common"]);
-  const isMobileView = currentDeviceType === DeviceType.mobile;
+  const isMobileView = isTourBlocked(currentDeviceType);
   const isDesktop = currentDeviceType === DeviceType.desktop;
 
   // Where the tour was standing when it walked into a space, so it can put the

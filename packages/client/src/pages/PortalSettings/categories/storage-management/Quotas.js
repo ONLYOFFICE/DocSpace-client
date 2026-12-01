@@ -97,7 +97,10 @@ const QuotasComponent = (props) => {
         ) : null}
       </div>
       <Text className="quotas_description">
-        {t("Settings:QuotasDescription")}{" "}
+        {/* With AI on, the page also sets the AI Chat quota. */}
+        {aiServicesEnabled
+          ? t("Settings:QuotasDescriptionWithAIChat")
+          : t("Settings:QuotasDescription")}{" "}
         {storageManagementUrl ? (
           <Link
             tag="a"

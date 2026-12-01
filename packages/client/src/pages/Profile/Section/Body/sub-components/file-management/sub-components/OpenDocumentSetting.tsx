@@ -42,6 +42,8 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
 import { DeepLinkType } from "@docspace/shared/enums";
 
+import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
+
 import type CommonStore from "SRC_DIR/store/CommonStore";
 
 const STORAGE_KEY = "defaultOpenDocument";
@@ -57,12 +59,14 @@ type Props = {
   className?: string;
   deepLinkSettings?: CommonStore["deepLinkSettings"];
   getDeepLinkSettings?: CommonStore["getDeepLinkSettings"];
+  deepLink?: SettingsStore["deepLink"];
 };
 
 const OpenDocumentSettingComponent = ({
   className,
   deepLinkSettings,
   getDeepLinkSettings,
+  deepLink,
 }: Props) => {
   const { t } = useTranslation(["FilesSettings"]);
 
@@ -80,7 +84,13 @@ const OpenDocumentSettingComponent = ({
   const isChoiceAllowed =
     (deepLinkSettings ?? DeepLinkType.Choice) === DeepLinkType.Choice;
 
-  if (!isMobile || !isLoaded || !isChoiceAllowed) return null;
+  // The editor hands a document to the app only through this config (see
+  // useDeepLink in doceditor); without it "app" would open a broken link.
+  const isAppConfigured =
+    !!deepLink?.androidPackageName && !!deepLink.iosPackageId && !!deepLink.url;
+
+  if (!isMobile || !isLoaded || !isChoiceAllowed || !isAppConfigured)
+    return null;
 
   const onSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
@@ -132,7 +142,10 @@ const OpenDocumentSettingComponent = ({
   );
 };
 
-export const OpenDocumentSetting = inject(({ common }: TStore) => ({
-  deepLinkSettings: common.deepLinkSettings,
-  getDeepLinkSettings: common.getDeepLinkSettings,
-}))(observer(OpenDocumentSettingComponent));
+export const OpenDocumentSetting = inject(
+  ({ common, settingsStore }: TStore) => ({
+    deepLinkSettings: common.deepLinkSettings,
+    getDeepLinkSettings: common.getDeepLinkSettings,
+    deepLink: settingsStore.deepLink,
+  }),
+)(observer(OpenDocumentSettingComponent));

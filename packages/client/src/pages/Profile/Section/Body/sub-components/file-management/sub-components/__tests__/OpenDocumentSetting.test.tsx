@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -49,14 +49,36 @@ vi.mock("react-device-detect", () => ({
 
 import { OpenDocumentSetting } from "../OpenDocumentSetting";
 
-const renderSetting = (deepLinkSettings: number | null) => {
+const APP_CONFIG = {
+  androidPackageName: "com.onlyoffice.documents",
+  iosPackageId: "944896972",
+  url: "oodocuments://openfile",
+};
+
+const renderSetting = (
+  deepLinkSettings: number | null,
+  deepLink: Partial<typeof APP_CONFIG> | null = APP_CONFIG,
+) => {
   const getDeepLinkSettings = vi.fn(async () => {});
   render(
-    <Provider common={{ deepLinkSettings, getDeepLinkSettings }}>
+    <Provider
+      common={{ deepLinkSettings, getDeepLinkSettings }}
+      settingsStore={{ deepLink }}
+    >
       <OpenDocumentSetting />
     </Provider>,
   );
   return getDeepLinkSettings;
+};
+
+// The setting shows up only once the portal setting has been read, so a check
+// that it is hidden must wait for that read to finish - or it passes while the
+// page is still loading, whatever the code does.
+const settle = async (getDeepLinkSettings: ReturnType<typeof renderSetting>) => {
+  await vi.waitFor(() => expect(getDeepLinkSettings).toHaveBeenCalled());
+  await act(async () => {
+    await getDeepLinkSettings.mock.results[0].value;
+  });
 };
 
 const radio = (name: string) => screen.getByRole("radio", { name });
@@ -93,7 +115,21 @@ describe("OpenDocumentSetting - Bug 73753", () => {
   it("is hidden when the portal opens documents only on the web", async () => {
     const getDeepLinkSettings = renderSetting(DeepLinkType.Web);
 
-    await vi.waitFor(() => expect(getDeepLinkSettings).toHaveBeenCalled());
+    await settle(getDeepLinkSettings);
+    expect(
+      screen.queryByText("FilesSettings:OpenDocumentsOnMobile"),
+    ).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["no config", null],
+    ["no app link", { ...APP_CONFIG, url: "" }],
+    ["no Android package", { ...APP_CONFIG, androidPackageName: "" }],
+    ["no iOS package", { ...APP_CONFIG, iosPackageId: "" }],
+  ])("is hidden when the portal has %s for the mobile app", async (_, deepLink) => {
+    const getDeepLinkSettings = renderSetting(DeepLinkType.Choice, deepLink);
+
+    await settle(getDeepLinkSettings);
     expect(
       screen.queryByText("FilesSettings:OpenDocumentsOnMobile"),
     ).not.toBeInTheDocument();

@@ -78,6 +78,25 @@ vi.mock("@onlyoffice/apps-ui-kit/components/rows", () => ({
   ),
 }));
 
+const socket = vi.hoisted(() => ({
+  emit: vi.fn(),
+  on: vi.fn(),
+  off: vi.fn(),
+  onReconnect: vi.fn(),
+  offReconnect: vi.fn(),
+}));
+
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (importOriginal) => ({
+  ...((await importOriginal()) as Record<string, unknown>),
+  default: socket,
+}));
+
+const toastError = vi.hoisted(() => vi.fn());
+
+vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
+  toastr: { error: toastError, success: vi.fn() },
+}));
+
 const pluginAiChat = vi.hoisted(() => ({ available: false }));
 
 vi.mock("../hooks/usePluginAiChat", () => ({
@@ -144,12 +163,14 @@ const memberPlugin = (name: string, userId: string, enabled = true) => ({
 type TRenderOptions = {
   isAdmin?: boolean;
   personal?: boolean;
+  upload?: boolean;
   pluginStore?: Record<string, unknown>;
 };
 
 const renderPage = ({
   isAdmin = true,
   personal = true,
+  upload = true,
   pluginStore: overrides = {},
 }: TRenderOptions = {}) => {
   const pluginStore = {
@@ -180,7 +201,7 @@ const renderPage = ({
     <Provider
       pluginStore={pluginStore}
       settingsStore={{
-        pluginOptions: { upload: true, delete: true, personal },
+        pluginOptions: { upload, delete: true, personal },
         enablePlugins: true,
         standalone: false,
         culture: "en",
@@ -277,6 +298,72 @@ describe("Plugin SDK page", () => {
     expect(rowIds()).toEqual(["plugin_drawio"]);
   });
 
+  it("reads the members' plugins again when the portal says one changed, and stops listening when left", () => {
+    const pluginStore = renderPage();
+
+    expect(socket.emit).toHaveBeenCalledWith("subscribe", {
+      roomParts: "members-webplugins",
+    });
+
+    const [, onChange] = socket.on.mock.calls.find(
+      ([event]) => event === "s:change-members-web-plugin",
+    )!;
+
+    act(() => {
+      onChange({ userId: "u2", webPluginName: "theirs", enabled: false });
+    });
+
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenCalledTimes(2);
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenLastCalledWith(false);
+
+    pluginStore.unmount();
+
+    expect(socket.off).toHaveBeenCalledWith("s:change-members-web-plugin", onChange);
+    expect(socket.emit).toHaveBeenCalledWith("unsubscribe", {
+      roomParts: "members-webplugins",
+    });
+  });
+
+  it("reads nothing again for its own change, re-reads a member's change the list already shows and after a reconnect", () => {
+    const pluginStore = renderPage({
+      pluginStore: { usersPlugins: [memberPlugin("theirs", "u2", false)] },
+    });
+
+    const [, onChange] = socket.on.mock.calls.find(
+      ([event]) => event === "s:change-members-web-plugin",
+    )!;
+
+    act(() => {
+      onChange({ userId: ME, webPluginName: "mine", enabled: false });
+    });
+
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      onChange({ userId: "u2", webPluginName: "theirs", enabled: false });
+    });
+
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenCalledTimes(2);
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenLastCalledWith(false);
+
+    const [onReconnect] = socket.onReconnect.mock.calls[0];
+
+    act(() => {
+      onReconnect();
+    });
+
+    expect(pluginStore.fetchUsersPlugins).toHaveBeenCalledTimes(3);
+  });
+
+  it("listens to no members' changes for a user", () => {
+    renderPage({ isAdmin: false });
+
+    expect(socket.on).not.toHaveBeenCalledWith(
+      "s:change-members-web-plugin",
+      expect.anything(),
+    );
+  });
+
   it("keeps the loader until the members' plugins are read", () => {
     renderPage({ pluginStore: { isUsersPluginsLoaded: false } });
 
@@ -337,10 +424,68 @@ describe("Plugin SDK page", () => {
     expect(pluginStore.addPlugin).not.toHaveBeenCalled();
   });
 
+  it("takes the archive among other dropped files", async () => {
+    const pluginStore = renderPage();
+    const drop = pluginStore.sectionDrop();
+
+    await act(async () =>
+      drop?.onDrop([new File(["movie"], "movie.mp4"), pluginArchive()]),
+    );
+
+    expect(await screen.findByTestId("plugin-upload-dialog")).toBeInTheDocument();
+    expect(toastError).not.toHaveBeenCalled();
+  });
+
+  it("refuses dropped files with no archive among them", async () => {
+    const pluginStore = renderPage();
+    const drop = pluginStore.sectionDrop();
+
+    await act(async () => drop?.onDrop([new File(["movie"], "movie.mp4")]));
+
+    expect(toastError).toHaveBeenCalledWith("Common:NotSupportedFormat");
+    expect(pluginStore.addPlugin).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("plugin-upload-dialog")).toBeNull();
+  });
+
   it("offers the section no drop to a user who cannot upload", () => {
     const pluginStore = renderPage({ isAdmin: false, personal: false });
 
     expect(pluginStore.sectionDrop()).toBeNull();
+  });
+
+  it("tells an administrator who cannot upload to enable a plugin from the list", () => {
+    renderPage({ upload: false });
+
+    expect(screen.getByText("PluginSDKListDescription")).toBeInTheDocument();
+    expect(screen.queryByTestId("upload_plugin_button")).toBeNull();
+  });
+
+  it("tells a user who can upload that the plugin works only for them", () => {
+    renderPage({ isAdmin: false });
+
+    expect(screen.getByText("PluginSDKUserDescription")).toBeInTheDocument();
+  });
+
+  it("reloads the page when it is left after a workspace plugin change", () => {
+    const reload = vi.fn();
+    vi.stubGlobal("location", { ...window.location, reload });
+
+    try {
+      const pluginStore = renderPage({ pluginStore: { needPageReload: true } });
+
+      pluginStore.unmount();
+
+      expect(reload).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("tells a user who cannot upload nothing about uploading", () => {
+    renderPage({ isAdmin: false, personal: false });
+
+    expect(screen.getByText("PluginSDKNoUploadDescription")).toBeInTheDocument();
+    expect(screen.queryByTestId("upload_plugin_button")).toBeNull();
   });
 
   it("asks nothing about an archive without a readable config.json and leaves it to the server", async () => {

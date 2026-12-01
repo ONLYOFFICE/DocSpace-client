@@ -57,6 +57,24 @@ describe("parsePluginManifest", () => {
     ).toEqual({ name: "invoice-parser", version: "0.3.2" });
   });
 
+  it("reads the localized names and drops the ones that are not text", () => {
+    expect(
+      parsePluginManifest(
+        zip({
+          "config.json": JSON.stringify({
+            name: "speech-to-text",
+            version: "1.0.0",
+            nameLocale: { en: "Speech to text", de: 5 },
+          }),
+        }),
+      ),
+    ).toEqual({
+      name: "speech-to-text",
+      version: "1.0.0",
+      nameLocale: { en: "Speech to text" },
+    });
+  });
+
   it("keeps a manifest without a version", () => {
     expect(
       parsePluginManifest(zip({ "config.json": JSON.stringify({ name: "a" }) })),

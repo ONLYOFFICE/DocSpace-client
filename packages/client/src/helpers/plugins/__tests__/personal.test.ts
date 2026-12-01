@@ -40,6 +40,7 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import {
   clashesWith,
+  getPluginLoadKey,
   hasCspDomains,
   isUserPlugin,
   getPersonalPluginRows,
@@ -120,6 +121,15 @@ describe("getPersonalPluginRows", () => {
 
     expect(row.loaded).toBeUndefined();
     expect(row.shadowedBy).toBeUndefined();
+  });
+});
+
+describe("getPluginLoadKey", () => {
+  it("keeps a personal load apart from the portal load of the same name", () => {
+    expect(getPluginLoadKey("hello", true)).not.toBe(
+      getPluginLoadKey("hello", false),
+    );
+    expect(getPluginLoadKey("hello")).toBe("hello");
   });
 });
 

@@ -58,6 +58,9 @@ const isSameName = (a: string, b: string) =>
 export const clashesWith = (plugin: TPluginIdentity, other: TPluginIdentity) =>
   isSameName(plugin.name, other.name) || plugin.pluginName === other.pluginName;
 
+export const getPluginLoadKey = (name: string, personal?: boolean) =>
+  personal ? `personal:${name}` : name;
+
 export const hasCspDomains = (plugin: Pick<TAPIPlugin, "cspDomains">) =>
   !!plugin.cspDomains?.split(",").some((domain) => domain.trim());
 

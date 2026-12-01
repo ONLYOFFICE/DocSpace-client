@@ -125,6 +125,7 @@ import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
 import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
 import {
   clashesWith,
+  getPluginLoadKey,
   hasCspDomains,
   isUserPlugin,
   type TSettingsDialogRequest,
@@ -281,6 +282,8 @@ class PluginStore {
 
   appliedPersonalRead = 0;
 
+  usersPluginsVersion = 0;
+
   deferredPersonalChanges = new Set<string>();
 
   personalChanges: Promise<void> = Promise.resolve();
@@ -288,6 +291,8 @@ class PluginStore {
   personalEpoch = 0;
 
   activatingPlugins = new Set<string>();
+
+  restartingPlugins = new Set<string>();
 
   /**
    * The AI chat can build a plugin for the user (the server's plugin agent
@@ -339,10 +344,12 @@ class PluginStore {
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
+      usersPluginsVersion: false,
       deferredPersonalChanges: false,
       personalChanges: false,
       personalEpoch: false,
       activatingPlugins: false,
+      restartingPlugins: false,
     });
 
     // Subscribe to plugin state changes via WebSocket
@@ -397,9 +404,9 @@ class PluginStore {
     return this.queuePersonalChange(webPluginName);
   };
 
-  private queuePersonalChange = (name: string) =>
+  private queuePersonalChange = (name: string, retried = false) =>
     this.enqueue(
-      () => this.applyPersonalChange(name),
+      () => this.applyPersonalChange(name, retried),
       `[Plugin: ${name}] Personal plugin change failed:`,
     );
 
@@ -415,7 +422,7 @@ class PluginStore {
     for (const name of names) this.queuePersonalChange(name);
   };
 
-  private applyPersonalChange = async (name: string) => {
+  private applyPersonalChange = async (name: string, retried = false) => {
     if (this.settingsStore.pluginOptions?.personal === false) {
       runInAction(() => {
         this.personalPlugins = [];
@@ -425,7 +432,19 @@ class PluginStore {
       return;
     }
 
-    if (!(await this.fetchPersonalPlugins(false))) return;
+    const read = await this.fetchPersonalPlugins(false);
+
+    if (read === "superseded") {
+      this.queuePersonalChange(name, retried);
+      return;
+    }
+
+    if (read === "failed") {
+      if (!retried)
+        setTimeout(() => this.queuePersonalChange(name, true), PLUGIN_WAIT_MS);
+
+      return;
+    }
 
     if (this.pendingPersonalUploads) {
       this.deferredPersonalChanges.add(name);
@@ -468,7 +487,16 @@ class PluginStore {
     if (epoch !== this.personalEpoch) this.queuePersonalChange(name);
   };
 
-  private applyPersonalState = async (name: string) => {
+  private applyPersonalState = async (name: string): Promise<void> => {
+    const loadKey = getPluginLoadKey(name, true);
+    const running = this.pluginLoads.get(loadKey);
+
+    if (running) {
+      await running.catch(() => undefined);
+
+      return this.applyPersonalState(name);
+    }
+
     const loaded = this.plugins.find((p) => p.personal && p.name === name);
     const own = this.personalPlugins.find((p) => p.name === name);
 
@@ -493,9 +521,11 @@ class PluginStore {
     if (this.plugins.some((p) => !p.personal && clashesWith(own, p))) return;
 
     if (!own.enabled) {
-      await this.loadPlugin(own, true).catch((e) => {
-        console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
-      });
+      await this.trackPluginLoad(loadKey, this.loadPlugin(own, true)).catch(
+        (e) => {
+          console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
+        },
+      );
 
       return;
     }
@@ -517,14 +547,25 @@ class PluginStore {
     }
 
     try {
-      await this.loadPlugin(own);
+      await this.trackPluginLoad(loadKey, this.loadPlugin(own));
     } catch (e) {
       console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
 
-      this.setInitError(name, toPluginError(e));
+      this.setInitError(name, toPluginError(e), true);
     }
 
     this.markReloadRequired(own);
+  };
+
+  private applyLocalPersonalChange = (
+    update: (plugins: TAPIPlugin[]) => TAPIPlugin[],
+  ) => {
+    runInAction(() => {
+      this.personalPlugins = update(this.personalPlugins);
+    });
+
+    this.personalReads += 1;
+    this.appliedPersonalRead = this.personalReads;
   };
 
   private markReloadRequired = (
@@ -553,29 +594,33 @@ class PluginStore {
   handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
 
-    const plugin = this.plugins.find((p) => p.name === webPluginName);
+    const plugin = this.plugins.find(
+      (p) => p.name === webPluginName && !p.personal,
+    );
 
     if (plugin) {
-      if (plugin.personal || plugin.enabled === enabled) return;
+      if (plugin.enabled === enabled) return;
 
       return enabled
         ? this.activatePlugin(webPluginName)
         : this.deactivatePlugin(webPluginName);
     }
 
+    const loadKey = getPluginLoadKey(webPluginName, false);
+
     // already being loaded - by addPlugin or updatePlugins of this tab, or by an earlier event
-    if (!enabled || this.isNotPaidPeriod || this.pluginLoads.has(webPluginName))
+    if (!enabled || this.isNotPaidPeriod || this.pluginLoads.has(loadKey))
       return;
 
     await this.trackPluginLoad(
-      webPluginName,
+      loadKey,
       this.loadPluginFromPortal(webPluginName),
     );
   };
 
-  // name -> the load in progress, so the socket event, an upload in this tab and a list refresh never load one plugin
-  // twice (a second load appends a second script to the frame and registers its items again). An entry lives only
-  // while its load runs.
+  // load key (the name, or the name of a personal plugin under its own prefix) -> the load in progress, so the socket
+  // event, an upload in this tab and a list refresh never load one plugin twice (a second load appends a second script
+  // to the frame and registers its items again). An entry lives only while its load runs.
   private pluginLoads = new Map<string, Promise<unknown>>();
 
   private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
@@ -593,7 +638,10 @@ class PluginStore {
       const apiPlugin = await api.plugins.getPlugin(name);
 
       // disabled meanwhile, or loaded by a list refresh while the request was out
-      if (!apiPlugin?.enabled || this.plugins.some((p) => p.name === name))
+      if (
+        !apiPlugin?.enabled ||
+        this.plugins.some((p) => p.name === name && !p.personal)
+      )
         return;
 
       this.setNeedPageReload(true);
@@ -860,9 +908,11 @@ class PluginStore {
           if (this.plugins.some((p) => p.name === plugin.name))
             return Promise.resolve();
 
+          const loadKey = getPluginLoadKey(plugin.name, plugin.personal);
+
           return settleWithin(
-            this.pluginLoads.get(plugin.name) ??
-              this.trackPluginLoad(plugin.name, this.loadPlugin(plugin, fromList)),
+            this.pluginLoads.get(loadKey) ??
+              this.trackPluginLoad(loadKey, this.loadPlugin(plugin, fromList)),
           );
         }),
       );
@@ -904,38 +954,39 @@ class PluginStore {
   };
 
   setIsUsersPluginsLoaded = (isUsersPluginsLoaded: boolean) => {
+    if (!isUsersPluginsLoaded) this.usersPluginsVersion += 1;
+
     this.isUsersPluginsLoaded = isUsersPluginsLoaded;
   };
 
+  private setUsersPlugins = (plugins: TMemberPlugin[]) => {
+    this.usersPluginsVersion += 1;
+    this.usersPlugins = plugins;
+  };
+
   fetchUsersPlugins = async (notifyError = true) => {
+    this.usersPluginsVersion += 1;
+
+    const version = this.usersPluginsVersion;
+
     try {
       const plugins = await api.plugins.getMembersPlugins();
 
-      runInAction(() => {
-        this.usersPlugins = plugins;
-        this.isUsersPluginsFailed = false;
-      });
+      if (version === this.usersPluginsVersion)
+        runInAction(() => {
+          this.usersPlugins = plugins;
+          this.isUsersPluginsFailed = false;
+          this.isUsersPluginsLoaded = true;
+        });
     } catch (e) {
       if (notifyError) toastr.error(e as TData);
 
-      runInAction(() => {
-        this.isUsersPluginsFailed = true;
-      });
-    } finally {
-      runInAction(() => {
-        this.isUsersPluginsLoaded = true;
-      });
+      if (version === this.usersPluginsVersion)
+        runInAction(() => {
+          this.isUsersPluginsFailed = true;
+          this.isUsersPluginsLoaded = true;
+        });
     }
-  };
-
-  private syncOwnMemberPlugin = (
-    userId: string,
-    name: string,
-    enabled: boolean,
-  ) => {
-    if (userId !== this.userStore.user?.id) return;
-
-    this.handlePersonalPluginStateChange({ webPluginName: name, enabled });
   };
 
   updateUserPlugin = async (userId: string, name: string, enabled: boolean) => {
@@ -943,12 +994,12 @@ class PluginStore {
       await api.plugins.updateMemberPlugin(userId, name, enabled);
 
       runInAction(() => {
-        this.usersPlugins = this.usersPlugins.map((p) =>
-          isUserPlugin(p, userId, name) ? { ...p, enabled } : p,
+        this.setUsersPlugins(
+          this.usersPlugins.map((p) =>
+            isUserPlugin(p, userId, name) ? { ...p, enabled } : p,
+          ),
         );
       });
-
-      this.syncOwnMemberPlugin(userId, name, enabled);
     } catch (e) {
       toastr.error(e as TData);
 
@@ -961,12 +1012,10 @@ class PluginStore {
       await api.plugins.deleteMemberPlugin(userId, name);
 
       runInAction(() => {
-        this.usersPlugins = this.usersPlugins.filter(
-          (p) => !isUserPlugin(p, userId, name),
+        this.setUsersPlugins(
+          this.usersPlugins.filter((p) => !isUserPlugin(p, userId, name)),
         );
       });
-
-      this.syncOwnMemberPlugin(userId, name, false);
 
       toastr.success(t("PluginDeletedSuccessfully"));
     } catch (e) {
@@ -984,19 +1033,21 @@ class PluginStore {
     try {
       const plugins = await api.plugins.getPersonalPlugins();
 
-      if (read > this.appliedPersonalRead) {
-        this.appliedPersonalRead = read;
+      if (read <= this.appliedPersonalRead) return "superseded";
 
-        runInAction(() => {
-          this.personalPlugins = plugins;
-        });
-      }
+      this.appliedPersonalRead = read;
 
-      return true;
+      runInAction(() => {
+        this.personalPlugins = plugins;
+      });
+
+      return "applied";
     } catch (e) {
+      console.error("[Plugins] Reading the personal plugins failed:", e);
+
       if (notifyError) toastr.error(e as TData);
 
-      return false;
+      return "failed";
     } finally {
       this.setIsPersonalLoaded(true);
     }
@@ -1017,10 +1068,12 @@ class PluginStore {
       let thrownInitError: TPluginError | undefined;
 
       try {
+        const loadKey = getPluginLoadKey(plugin.name, personal);
+
         // the portal's change-web-plugin event may have come first and already be loading this plugin
         await settleWithin(
-          this.pluginLoads.get(plugin.name) ??
-            this.trackPluginLoad(plugin.name, this.loadPlugin(plugin)),
+          this.pluginLoads.get(loadKey) ??
+            this.trackPluginLoad(loadKey, this.loadPlugin(plugin)),
         );
       } catch (e) {
         console.error(
@@ -1059,6 +1112,7 @@ class PluginStore {
       const pluginIdx = this.plugins.findIndex(
         (p) => p.name === name && !!p.personal === personal,
       );
+      const removed = pluginIdx === -1 ? undefined : this.plugins[pluginIdx];
 
       if (pluginIdx !== -1) {
         this.deactivatePlugin(name);
@@ -1071,14 +1125,22 @@ class PluginStore {
       }
 
       if (personal) {
-        runInAction(() => {
-          this.personalPlugins = this.personalPlugins.filter(
-            (p) => p.name !== name,
-          );
-        });
-      }
+        this.applyLocalPersonalChange((plugins) =>
+          plugins.filter((p) => p.name !== name),
+        );
 
-      if (personal) this.fetchPersonalPlugins(false);
+        this.fetchPersonalPlugins(false);
+      } else {
+        this.personalPlugins
+          .filter((own) =>
+            removed
+              ? clashesWith(own, removed)
+              : own.name.toLowerCase() === name.toLowerCase(),
+          )
+          .forEach((own) => {
+            this.queuePersonalChange(own.name);
+          });
+      }
 
       toastr.success(t("PluginDeletedSuccessfully"));
     } catch (e) {
@@ -1190,7 +1252,7 @@ class PluginStore {
             error,
           );
 
-          this.setInitError(plugin.name, toPluginError(error));
+          this.setInitError(plugin.name, toPluginError(error), plugin.personal);
 
           reject(error);
         }
@@ -1371,6 +1433,7 @@ class PluginStore {
     if (!shadowed.length) return;
 
     shadowed.forEach((p) => {
+      p.enabled = false;
       this.uninstallPluginCss(p);
       this.unregisterPluginItems(p);
       releaseModuleEvents(p.name);
@@ -1388,9 +1451,13 @@ class PluginStore {
     if (!plugin.personal) {
       this.unloadShadowedPersonalPlugins(plugin);
       this.setIsEmptyList(false);
+    } else if (this.plugins.some((p) => !p.personal && clashesWith(plugin, p))) {
+      return plugin;
     }
 
-    const idx = this.plugins.findIndex((p) => p.name === plugin.name);
+    const idx = this.plugins.findIndex(
+      (p) => p.name === plugin.name && !!p.personal === !!plugin.personal,
+    );
 
     if (idx === -1) {
       runInAction(() => {
@@ -1423,8 +1490,11 @@ class PluginStore {
   private setInitError = (
     name: string,
     initError: TPluginError | undefined,
+    personal: boolean | undefined,
   ) => {
-    const idx = this.plugins.findIndex((p) => p.name === name);
+    const idx = this.plugins.findIndex(
+      (p) => p.name === name && !!p.personal === !!personal,
+    );
 
     if (idx === -1) return;
 
@@ -1450,7 +1520,9 @@ class PluginStore {
       loadError: error,
     } as unknown as TPlugin;
 
-    const previous = this.plugins.find((p) => p.name === plugin.name);
+    const previous = this.plugins.find(
+      (p) => p.name === plugin.name && !!p.personal === !!plugin.personal,
+    );
 
     if (previous) {
       try {
@@ -1473,6 +1545,8 @@ class PluginStore {
     addToList = true,
   ) => {
     const storedPlugin = addToList ? this.addToPluginList(plugin) : plugin;
+
+    if (addToList && !this.plugins.includes(storedPlugin)) return storedPlugin;
 
     this.initLocalePlugin(storedPlugin);
 
@@ -1544,6 +1618,15 @@ class PluginStore {
           oldPlugin.settings = currentSettings;
         });
 
+      if (oldPlugin?.personal)
+        this.applyLocalPersonalChange((plugins) =>
+          plugins.map((p) =>
+            p.name === name
+              ? { ...p, enabled: currentStatus, settings: currentSettings }
+              : p,
+          ),
+        );
+
       if (typeof status !== "boolean") return plugin;
 
       if (status) {
@@ -1562,7 +1645,7 @@ class PluginStore {
       if (
         status === true &&
         this.pluginList.find((p) => p.name === name)?.personal &&
-        (await this.fetchPersonalPlugins(false)) &&
+        (await this.fetchPersonalPlugins(false)) !== "failed" &&
         this.personalPlugins.some((p) => p.name === name && p.enabled)
       ) {
         this.activatePlugin(name);
@@ -1573,12 +1656,15 @@ class PluginStore {
   activatePlugin = async (name: string) => {
     const idx = this.plugins.findIndex((p) => p.name === name);
 
-    if (
-      idx === -1 ||
-      this.activatingPlugins.has(name) ||
-      (this.plugins[idx].enabled && !this.plugins[idx].initError)
-    )
+    if (idx === -1) return;
+
+    if (this.activatingPlugins.has(name)) {
+      if (!this.plugins[idx].enabled) this.restartingPlugins.add(name);
+
       return;
+    }
+
+    if (this.plugins[idx].enabled && !this.plugins[idx].initError) return;
 
     this.markReloadRequired(this.plugins[idx]);
 
@@ -1596,18 +1682,22 @@ class PluginStore {
     try {
       await this.runPluginInit(plugin, plugin.settings || null, false);
 
-      this.setInitError(name, undefined);
+      this.setInitError(name, undefined, plugin.personal);
     } catch (e) {
       console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
 
-      this.setInitError(name, toPluginError(e));
+      this.setInitError(name, toPluginError(e), plugin.personal);
     } finally {
       this.activatingPlugins.delete(name);
     }
+
+    if (this.restartingPlugins.delete(name)) await this.activatePlugin(name);
   };
 
   deactivatePlugin = async (name: string) => {
     const idx = this.plugins.findIndex((p) => p.name === name);
+
+    this.restartingPlugins.delete(name);
 
     if (idx === -1) return;
 
@@ -1944,14 +2034,7 @@ class PluginStore {
   deactivateContextMenuItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IContextMenuItem> | undefined =
-      plugin.getContextMenuItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]: [string, IContextMenuItem]) => {
-      this.contextMenuItems.delete(key);
-    });
+    this.removeMissingItems(this.contextMenuItems, plugin.name, new Set());
   };
 
   updateInfoPanelItems = (name: string) => {
@@ -2003,14 +2086,7 @@ class PluginStore {
   deactivateInfoPanelItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IInfoPanelItem> | undefined =
-      plugin.getInfoPanelItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.infoPanelItems.delete(key);
-    });
+    this.removeMissingItems(this.infoPanelItems, plugin.name, new Set());
   };
 
   updateMainButtonItems = (name: string) => {
@@ -2099,14 +2175,7 @@ class PluginStore {
   deactivateMainButtonItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IMainButtonItem> | undefined =
-      plugin.getMainButtonItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.mainButtonItems.delete(key);
-    });
+    this.removeMissingItems(this.mainButtonItems, plugin.name, new Set());
   };
 
   updateProfileMenuItems = (name: string) => {
@@ -2156,14 +2225,7 @@ class PluginStore {
   deactivateProfileMenuItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IProfileMenuItem> | undefined =
-      plugin.getProfileMenuItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.profileMenuItems.delete(key);
-    });
+    this.removeMissingItems(this.profileMenuItems, plugin.name, new Set());
   };
 
   updateEventListenerItems = (name: string) => {
@@ -2211,14 +2273,7 @@ class PluginStore {
   deactivateEventListenerItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IEventListenerItem> | undefined =
-      plugin.getEventListenerItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.eventListenerItems.delete(key);
-    });
+    this.removeMissingItems(this.eventListenerItems, plugin.name, new Set());
   };
 
   updateFileItems = (name: string) => {
@@ -2295,13 +2350,7 @@ class PluginStore {
   deactivateFileItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IFileItem> | undefined = plugin.getFileItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.fileItems.delete(key);
-    });
+    this.removeMissingItems(this.fileItems, plugin.name, new Set());
   };
 
   initPostMessagePlugin = (plugin: TPlugin) => {
@@ -2540,14 +2589,7 @@ class PluginStore {
   deactivateArticleButtonItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IArticleButtonItem> | undefined =
-      plugin.getArticleButtonItems && plugin.getArticleButtonItems();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.articleButtonItems.delete(key);
-    });
+    this.removeMissingItems(this.articleButtonItems, plugin.name, new Set());
   };
 
   get pluginList() {
@@ -2943,7 +2985,7 @@ class PluginStore {
         e,
       );
 
-      this.setInitError(plugin.name, toPluginError(e));
+      this.setInitError(plugin.name, toPluginError(e), plugin.personal);
 
       throw e;
     }

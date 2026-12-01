@@ -50,10 +50,10 @@ vi.mock("@docspace/shared/api", () => ({
     plugins: {
       deletePlugin: vi.fn(async () => undefined),
       getPersonalPlugins: vi.fn(async () => []),
+      getPlugin: vi.fn(async () => ({ enabled: false })),
       getPlugins: vi.fn(async () => []),
       updatePlugin: vi.fn(async () => ({})),
       addPlugin: vi.fn(),
-      setPersonalPluginsEnabled: vi.fn(async () => undefined),
       getMembersPlugins: vi.fn(async () => []),
       updateMemberPlugin: vi.fn(async () => ({})),
       deleteMemberPlugin: vi.fn(async () => undefined),
@@ -392,6 +392,31 @@ describe("a portal plugin loaded over a personal one", () => {
     expect(store.reloadRequiredPlugins).toEqual([]);
   });
 
+  it("switches off the personal copy it unloads", async () => {
+    const store = withLoadedPlugin(true);
+    const personalCopy = store.plugins[0];
+
+    await store.initLoadedModulePlugin(portalPlugin(NAME, "Hello"), {
+      onLoadCallback: async () => {},
+    });
+
+    expect(personalCopy.enabled).toBe(false);
+  });
+
+  it("does not start a personal plugin whose name a loaded portal plugin took meanwhile", async () => {
+    const store = withLoadedPlugin(false);
+    const onLoadCallback = vi.fn(async () => {});
+
+    await store.initLoadedModulePlugin(
+      { ...portalPlugin(NAME, "Hello"), personal: true },
+      { onLoadCallback },
+    );
+
+    expect(store.plugins).toHaveLength(1);
+    expect(store.plugins[0].personal).toBeFalsy();
+    expect(onLoadCallback).not.toHaveBeenCalled();
+  });
+
   it("adds no styles of a plugin switched off while it starts", async () => {
     const store = withLoadedPlugin(false);
 
@@ -483,6 +508,147 @@ describe("addPlugin", () => {
   );
 });
 
+describe("personal plugins after a change in this tab", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("reads a personal copy again once the portal plugin that shadowed it is deleted", async () => {
+    const store = withLoadedPlugin(false);
+
+    runInAction(() => {
+      store.personalPlugins = [
+        { name: NAME, pluginName: "Hello", enabled: true, personal: true } as TAPIPlugin,
+      ];
+    });
+
+    await store.uninstallPlugin(NAME, t, false);
+    await store.personalChanges;
+
+    expect(api.plugins.getPersonalPlugins).toHaveBeenCalled();
+  });
+
+  it("keeps a switch made here over a list read that started before it", async () => {
+    const store = withLoadedPlugin(true);
+    let answerRead = (_: TAPIPlugin[]) => {};
+
+    runInAction(() => {
+      store.personalPlugins = [
+        { name: NAME, pluginName: "Hello", enabled: true } as TAPIPlugin,
+      ];
+    });
+
+    vi.mocked(api.plugins.getPersonalPlugins).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answerRead = resolve;
+        }),
+    );
+
+    const read = store.fetchPersonalPlugins(false);
+
+    await store.updatePlugin(NAME, false);
+    answerRead([{ name: NAME, pluginName: "Hello", enabled: true } as TAPIPlugin]);
+    await read;
+
+    expect(store.personalPlugins[0].enabled).toBe(false);
+  });
+
+  it("reads the list again for a change from another tab when a switch made here drops its read", async () => {
+    const store = withLoadedPlugin(true);
+    let answerFirst = (_: TAPIPlugin[]) => {};
+
+    runInAction(() => {
+      store.plugins.push({
+        name: "other",
+        pluginName: "Other",
+        enabled: true,
+        personal: true,
+        scopes: [],
+      } as unknown as TPlugin);
+      store.personalPlugins = [
+        { name: NAME, pluginName: "Hello", enabled: true } as TAPIPlugin,
+        { name: "other", pluginName: "Other", enabled: true } as TAPIPlugin,
+      ];
+    });
+
+    vi.mocked(api.plugins.getPersonalPlugins)
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            answerFirst = resolve;
+          }),
+      )
+      .mockResolvedValueOnce([
+        { name: NAME, pluginName: "Hello", enabled: false } as TAPIPlugin,
+        { name: "other", pluginName: "Other", enabled: false } as TAPIPlugin,
+      ]);
+
+    const change = store.handlePersonalPluginStateChange({
+      webPluginName: NAME,
+      enabled: false,
+    });
+
+    await vi.waitFor(() =>
+      expect(api.plugins.getPersonalPlugins).toHaveBeenCalledTimes(1),
+    );
+    await store.updatePlugin("other", false);
+    answerFirst([
+      { name: NAME, pluginName: "Hello", enabled: false } as TAPIPlugin,
+      { name: "other", pluginName: "Other", enabled: true } as TAPIPlugin,
+    ]);
+    await change;
+    await store.personalChanges;
+
+    expect(api.plugins.getPersonalPlugins).toHaveBeenCalledTimes(2);
+    expect(store.plugins.find((p) => p.name === NAME)?.enabled).toBe(false);
+  });
+
+  it("reads the list once more after a failed read of a change, and only once", async () => {
+    vi.useFakeTimers();
+
+    const store = withLoadedPlugin(true);
+
+    vi.mocked(api.plugins.getPersonalPlugins)
+      .mockRejectedValueOnce(new Error("timeout"))
+      .mockResolvedValueOnce([
+        { name: NAME, pluginName: "Hello", enabled: false } as TAPIPlugin,
+      ]);
+
+    await store.handlePersonalPluginStateChange({
+      webPluginName: NAME,
+      enabled: false,
+    });
+
+    expect(store.plugins[0].enabled).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(PLUGIN_WAIT_MS);
+    await store.personalChanges;
+
+    expect(api.plugins.getPersonalPlugins).toHaveBeenCalledTimes(2);
+    expect(store.plugins[0].enabled).toBe(false);
+  });
+
+  it("gives up after the second failed read of a change", async () => {
+    vi.useFakeTimers();
+
+    const store = withLoadedPlugin(true);
+
+    vi.mocked(api.plugins.getPersonalPlugins)
+      .mockRejectedValueOnce(new Error("timeout"))
+      .mockRejectedValueOnce(new Error("timeout"));
+
+    await store.handlePersonalPluginStateChange({
+      webPluginName: NAME,
+      enabled: false,
+    });
+    await vi.advanceTimersByTimeAsync(PLUGIN_WAIT_MS * 3);
+    await store.personalChanges;
+
+    expect(api.plugins.getPersonalPlugins).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("handlePluginStateChange", () => {
   it("does not switch a personal plugin on a portal event of the same name", () => {
     const store = withLoadedPlugin(true);
@@ -498,6 +664,14 @@ describe("handlePluginStateChange", () => {
     store.handlePluginStateChange({ webPluginName: NAME, enabled: false });
 
     expect(store.plugins[0].enabled).toBe(false);
+  });
+
+  it("reads the portal plugin a portal event switches on while a personal one of that name is loaded", async () => {
+    const store = withLoadedPlugin(true);
+
+    await store.handlePluginStateChange({ webPluginName: NAME, enabled: true });
+
+    expect(api.plugins.getPlugin).toHaveBeenCalledWith(NAME);
   });
 });
 
@@ -1169,6 +1343,40 @@ describe("socket subscriptions", () => {
 });
 
 describe("activatePlugin", () => {
+  it("leaves the portal plugin unmarked when the personal copy it replaced fails to start late", async () => {
+    const store = withLoadedPlugin(true);
+    let failStart = () => {};
+
+    runInAction(() => {
+      store.plugins[0].enabled = false;
+      store.plugins[0].onLoadCallback = () =>
+        new Promise<void>((_, reject) => {
+          failStart = () => reject(new Error("timeout"));
+        });
+    });
+
+    const start = store.activatePlugin(NAME);
+
+    await vi.waitFor(() => expect(store.activatingPlugins.has(NAME)).toBe(true));
+
+    runInAction(() => {
+      store.plugins = [
+        {
+          name: NAME,
+          pluginName: "Hello",
+          enabled: true,
+          personal: false,
+          scopes: [],
+        } as unknown as TPlugin,
+      ];
+    });
+
+    failStart();
+    await start;
+
+    expect(store.plugins[0].initError).toBeUndefined();
+  });
+
   it("does not start a plugin again that an event has already switched on", async () => {
     const store = withLoadedPlugin(true);
     let starts = 0;
@@ -1214,6 +1422,36 @@ describe("activatePlugin", () => {
     expect(store.plugins[0].initError).toBeUndefined();
   });
 
+  it("keeps a plugin on that is switched off and on again while it starts", async () => {
+    const store = withLoadedPlugin(false);
+    let starts = 0;
+    let finishStart = () => {};
+
+    runInAction(() => {
+      store.plugins[0].enabled = false;
+      store.plugins[0].onLoadCallback = () => {
+        starts += 1;
+
+        return starts === 1
+          ? new Promise<void>((resolve) => {
+              finishStart = resolve;
+            })
+          : Promise.resolve();
+      };
+    });
+
+    const start = store.activatePlugin(NAME);
+
+    await vi.waitFor(() => expect(starts).toBe(1));
+    await store.deactivatePlugin(NAME);
+    await store.activatePlugin(NAME);
+    finishStart();
+    await start;
+
+    expect(starts).toBe(2);
+    expect(store.plugins[0].enabled).toBe(true);
+  });
+
   it.each([
     [true, false],
     [false, true],
@@ -1233,6 +1471,44 @@ describe("activatePlugin", () => {
   );
 });
 
+describe("deactivatePlugin", () => {
+  it("leaves an item of another plugin registered under the same key", async () => {
+    const store = withLoadedPlugin(true);
+
+    runInAction(() => {
+      store.plugins[0].scopes = [PluginScopes.ContextMenu];
+      store.plugins[0].getContextMenuItems = () =>
+        new Map([["shared-key", { key: "shared-key" }]]) as never;
+      store.contextMenuItems.set("shared-key", {
+        key: "shared-key",
+        pluginName: "portal-plugin",
+      } as never);
+    });
+
+    await store.deactivatePlugin(NAME);
+
+    expect(store.contextMenuItems.get("shared-key")?.pluginName).toBe(
+      "portal-plugin",
+    );
+  });
+
+  it("removes the items the plugin registered", async () => {
+    const store = withLoadedPlugin(true);
+
+    runInAction(() => {
+      store.plugins[0].scopes = [PluginScopes.ContextMenu];
+      store.contextMenuItems.set("own-key", {
+        key: "own-key",
+        pluginName: NAME,
+      } as never);
+    });
+
+    await store.deactivatePlugin(NAME);
+
+    expect(store.contextMenuItems.has("own-key")).toBe(false);
+  });
+});
+
 describe("portalPluginList", () => {
   it("leaves personal plugins out", () => {
     const store = withLoadedPlugin(true);
@@ -1248,7 +1524,6 @@ describe("users' plugins for an administrator", () => {
   const withUsersPlugins = () => {
     const settingsStore = {
       culture: "en",
-      setPersonalPluginsEnabled: vi.fn(),
     };
 
     const store = new PluginStore(
@@ -1279,6 +1554,74 @@ describe("users' plugins for an administrator", () => {
 
     expect(store.usersPlugins.map((p) => p.name)).toEqual(["other"]);
     expect(store.isUsersPluginsLoaded).toBe(true);
+  });
+
+  it("keeps a switch made while an earlier read of the list was still out", async () => {
+    const { store } = withUsersPlugins();
+    let answerRead = (_: TMemberPlugin[]) => {};
+
+    vi.mocked(api.plugins.getMembersPlugins).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answerRead = resolve;
+        }),
+    );
+
+    const read = store.fetchUsersPlugins(false);
+
+    await store.updateUserPlugin("u1", NAME, false);
+    answerRead([usersPlugin(NAME, "u1"), usersPlugin(NAME, "u2")]);
+    await read;
+
+    expect(store.usersPlugins.map((p) => p.enabled)).toEqual([false, true]);
+  });
+
+  it("keeps the loader until the newest of two reads answers", async () => {
+    const { store } = withUsersPlugins();
+    let answerNewer = (_: TMemberPlugin[]) => {};
+
+    vi.mocked(api.plugins.getMembersPlugins)
+      .mockResolvedValueOnce([usersPlugin("older", "u1")])
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            answerNewer = resolve;
+          }),
+      );
+
+    const older = store.fetchUsersPlugins(false);
+    const newer = store.fetchUsersPlugins(false);
+
+    await older;
+
+    expect(store.isUsersPluginsLoaded).toBe(false);
+
+    answerNewer([usersPlugin("newer", "u1")]);
+    await newer;
+
+    expect(store.isUsersPluginsLoaded).toBe(true);
+    expect(store.usersPlugins.map((p) => p.name)).toEqual(["newer"]);
+  });
+
+  it("drops a read that answers after the page was left", async () => {
+    const { store } = withUsersPlugins();
+    let answerRead = (_: TMemberPlugin[]) => {};
+
+    vi.mocked(api.plugins.getMembersPlugins).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answerRead = resolve;
+        }),
+    );
+
+    const read = store.fetchUsersPlugins(false);
+
+    store.setIsUsersPluginsLoaded(false);
+    answerRead([usersPlugin("late", "u1")]);
+    await read;
+
+    expect(store.isUsersPluginsLoaded).toBe(false);
+    expect(store.usersPlugins.map((p) => p.name)).toEqual([NAME, NAME]);
   });
 
   it("switches off the plugin of one user and leaves the same name of another", async () => {
@@ -1367,39 +1710,6 @@ describe("users' plugins for an administrator", () => {
     expect(store.usersPlugins).toHaveLength(2);
   });
 
-  it("applies a change to the administrator's own plugin in the session at once", async () => {
-    const settingsStore = { culture: "en", setPersonalPluginsEnabled: vi.fn() };
-    const store = new PluginStore(
-      settingsStore as unknown as SettingsStore,
-      {} as unknown as SelectedFolderStore,
-      { user: { id: "me" } } as unknown as UserStore,
-      {} as unknown as CurrentTariffStatusStore,
-    );
-
-    runInAction(() => {
-      store.plugins = [
-        {
-          name: NAME,
-          pluginName: "Hello",
-          enabled: true,
-          personal: true,
-          scopes: [],
-        } as unknown as TPlugin,
-      ];
-      store.usersPlugins = [usersPlugin(NAME, "me")];
-    });
-    store.setIsInit(true);
-
-    vi.mocked(api.plugins.getPersonalPlugins).mockResolvedValueOnce([
-      { name: NAME, pluginName: "Hello", enabled: false } as TAPIPlugin,
-    ]);
-
-    await store.updateUserPlugin("me", NAME, false);
-    await store.personalChanges;
-
-    expect(store.plugins[0].enabled).toBe(false);
-  });
-
   it("leaves the session alone when the plugin of another user changes", async () => {
     const { store } = withUsersPlugins();
 
@@ -1434,7 +1744,6 @@ describe("personal changes and the plugin list", () => {
     const settingsStore = {
       culture: "en",
       addAbortControllers: vi.fn(),
-      setPersonalPluginsEnabled: vi.fn(),
     };
 
     const store = new PluginStore(

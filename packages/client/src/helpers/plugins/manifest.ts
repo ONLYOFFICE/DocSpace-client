@@ -38,6 +38,18 @@ import { unzipSync } from "fflate";
 export type TPluginManifest = {
   name: string;
   version: string;
+  nameLocale?: Record<string, string>;
+};
+
+const readNameLocale = (value: unknown) => {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    return undefined;
+
+  const entries = Object.entries(value).filter(
+    (entry): entry is [string, string] => typeof entry[1] === "string",
+  );
+
+  return entries.length ? Object.fromEntries(entries) : undefined;
 };
 
 export const parsePluginManifest = (
@@ -50,10 +62,16 @@ export const parsePluginManifest = (
 
     if (!config) return null;
 
-    const { name, version } = JSON.parse(new TextDecoder().decode(config));
+    const { name, version, nameLocale } = JSON.parse(
+      new TextDecoder().decode(config),
+    );
 
     return typeof name === "string" && name
-      ? { name, version: typeof version === "string" ? version : "" }
+      ? {
+          name,
+          version: typeof version === "string" ? version : "",
+          nameLocale: readNameLocale(nameLocale),
+        }
       : null;
   } catch {
     return null;

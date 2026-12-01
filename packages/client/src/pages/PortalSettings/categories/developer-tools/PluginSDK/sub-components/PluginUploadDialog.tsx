@@ -48,12 +48,14 @@ import styles from "../PluginSDK.module.scss";
 
 type PluginUploadDialogProps = {
   manifest: TPluginManifest;
+  pluginTitle: string;
   onUpload: (personal: boolean) => void;
   onClose: () => void;
 };
 
 const PluginUploadDialog = ({
   manifest,
+  pluginTitle,
   onUpload,
   onClose,
 }: PluginUploadDialogProps) => {
@@ -92,7 +94,7 @@ const PluginUploadDialog = ({
                 t={t}
                 i18nKey="UploadPluginAccessDescription"
                 values={{
-                  pluginName: manifest.name,
+                  pluginName: pluginTitle,
                   version: manifest.version,
                 }}
                 components={{ 1: <strong /> }}
@@ -102,7 +104,7 @@ const PluginUploadDialog = ({
                 ns="WebPlugins"
                 t={t}
                 i18nKey="UploadPluginAccessDescriptionNoVersion"
-                values={{ pluginName: manifest.name }}
+                values={{ pluginName: pluginTitle }}
                 components={{ 1: <strong /> }}
               />
             )}

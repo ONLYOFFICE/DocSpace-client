@@ -41,11 +41,19 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { RowsSkeleton } from "@onlyoffice/apps-ui-kit/components/rows";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
+import SocketHelper, {
+  SocketCommands,
+  SocketEvents,
+  type TChangeMembersWebPluginData,
+} from "@onlyoffice/apps-ui-kit/utils/socket";
 import { TableSkeleton } from "@docspace/shared/skeletons/table";
 import { LANGUAGE } from "@docspace/shared/constants";
+import { getBrandName } from "@docspace/shared/constants/brands";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 
+import { getLocalizedText } from "SRC_DIR/helpers/plugins/locale";
 import {
   readPluginManifest,
   type TPluginManifest,
@@ -64,6 +72,8 @@ import PluginUploadDialog from "./sub-components/PluginUploadDialog";
 import PluginsList from "./sub-components/PluginsList";
 import { getAuthorName } from "./sub-components/PluginsList/utils";
 import styles from "./PluginSDK.module.scss";
+
+const MEMBERS_PLUGINS_ROOM = "members-webplugins";
 
 type TPendingUpload = {
   file: File;
@@ -106,6 +116,7 @@ const PluginSDK = () => {
   } = pluginStore;
 
   const language = (getCookie(LANGUAGE) || culture) as string;
+  const github = getBrandName("GitHub");
 
   const isAdmin = !!(user?.isAdmin || user?.isOwner);
   const withPersonal = !!pluginOptions.personal && !user?.isVisitor;
@@ -142,7 +153,10 @@ const PluginSDK = () => {
   const { uploadFile } = usePluginUpload({ addPlugin: upload });
 
   const onPickFile = async (file: File) => {
-    const manifest = isAdmin && withPersonal ? await readPluginManifest(file) : null;
+    const manifest =
+      isAdmin && withPersonal
+        ? await readPluginManifest(file).catch(() => null)
+        : null;
 
     if (manifest) setPendingUpload({ file, manifest });
     else uploadFile(file, !isAdmin);
@@ -159,7 +173,10 @@ const PluginSDK = () => {
   const canUpload = enablePlugins && withUpload;
 
   const onDropFiles = useEventCallback((files: File[]) => {
-    if (files[0]) onPickFile(files[0]);
+    const archive = files.find((file) => /\.zip$/i.test(file.name));
+
+    if (archive) onPickFile(archive);
+    else if (files.length) toastr.error(t("Common:NotSupportedFormat"));
   });
 
   const sectionDrop = useMemo(
@@ -192,8 +209,39 @@ const PluginSDK = () => {
 
     fetchUsersPlugins();
 
-    return () => setIsUsersPluginsLoaded(false);
-  }, [enablePlugins, withMembers, fetchUsersPlugins, setIsUsersPluginsLoaded]);
+    const readMembersPlugins = () => fetchUsersPlugins(false);
+
+    const onMembersPluginChange = ({ userId }: TChangeMembersWebPluginData) => {
+      if (userId !== user?.id) readMembersPlugins();
+    };
+
+    SocketHelper?.emit(SocketCommands.Subscribe, {
+      roomParts: MEMBERS_PLUGINS_ROOM,
+    });
+    SocketHelper?.on(
+      SocketEvents.ChangeMembersWebPlugin,
+      onMembersPluginChange,
+    );
+    SocketHelper?.onReconnect(readMembersPlugins);
+
+    return () => {
+      SocketHelper?.off(
+        SocketEvents.ChangeMembersWebPlugin,
+        onMembersPluginChange,
+      );
+      SocketHelper?.offReconnect(readMembersPlugins);
+      SocketHelper?.emit(SocketCommands.Unsubscribe, {
+        roomParts: MEMBERS_PLUGINS_ROOM,
+      });
+      setIsUsersPluginsLoaded(false);
+    };
+  }, [
+    enablePlugins,
+    withMembers,
+    fetchUsersPlugins,
+    setIsUsersPluginsLoaded,
+    user?.id,
+  ]);
 
   useEffect(() => {
     isMounted.current = true;
@@ -201,7 +249,10 @@ const PluginSDK = () => {
     return () => {
       isMounted.current = false;
 
-      if (reloadOnLeave.current && pluginStore.reloadRequiredPlugins.length)
+      if (
+        pluginStore.needPageReload ||
+        (reloadOnLeave.current && pluginStore.reloadRequiredPlugins.length)
+      )
         window.location.reload();
     };
   }, [pluginStore]);
@@ -314,10 +365,14 @@ const PluginSDK = () => {
           lineHeight="20px"
         >
           {withAi
-            ? t("PluginSDKAiDescription")
-            : isAdmin
-              ? t("PluginSDKAdminDescription")
-              : t("PluginSDKUserDescription")}
+            ? t("PluginSDKAiDescription", { github })
+            : canUpload
+              ? isAdmin
+                ? t("PluginSDKAdminDescription", { github })
+                : t("PluginSDKUserDescription", { github })
+              : isAdmin && enablePlugins
+                ? t("PluginSDKListDescription", { github })
+                : t("PluginSDKNoUploadDescription", { github })}
         </Text>
         <Text
           className={styles.secondaryText}
@@ -406,6 +461,11 @@ const PluginSDK = () => {
       {pendingUpload ? (
         <PluginUploadDialog
           manifest={pendingUpload.manifest}
+          pluginTitle={getLocalizedText(
+            pendingUpload.manifest.nameLocale,
+            language,
+            pendingUpload.manifest.name,
+          )}
           onUpload={onConfirmUpload}
           onClose={() => setPendingUpload(null)}
         />

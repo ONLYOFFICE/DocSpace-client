@@ -43,6 +43,7 @@ import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/l
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { RectangleSkeleton } from "@docspace/shared/skeletons";
+import { getBrandName } from "@docspace/shared/constants/brands";
 
 import GithubLight from "PUBLIC_DIR/images/thirdparties/github.light.react.svg";
 import GithubDark from "PUBLIC_DIR/images/thirdparties/github.dark.react.svg";
@@ -134,6 +135,7 @@ const PluginSamples = () => {
           ns="WebPlugins"
           t={t}
           i18nKey="PluginSDKDescription"
+          values={{ github: getBrandName("GitHub") }}
           components={{
             1: (
               <Link

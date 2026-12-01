@@ -630,6 +630,100 @@ test.describe("Not-paid portal", () => {
     expect(purchases).toHaveLength(0);
   });
 
+  test("a yearly wallet tariff without a card sends its product to Stripe checkout", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+      http.get(apiUrl("portal/payment/checkoutsetupurl"), () =>
+        jsonResponse("https://example.com/checkout"),
+      ),
+    );
+    const successUrls: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.pathname.endsWith("/portal/payment/checkoutsetupurl"))
+        successUrls.push(url.searchParams.get("SuccessUrl") ?? "");
+    });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    await expect(dialog.getByTestId("top_up_amount_input").first()).not.toHaveValue("");
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly.png",
+    ]);
+
+    const checkout = page.waitForEvent("popup");
+    await dialog.getByTestId("first_topup_continue_to_stripe").click();
+    await checkout;
+
+    const checkoutUrls = successUrls.filter((url) => url.includes("admins="));
+    expect(checkoutUrls).toHaveLength(1);
+    const successUrl = new URL(checkoutUrls[0]);
+    expect(successUrl.pathname).toBe("/billing/payment-complete");
+    expect(successUrl.searchParams.get("admins")).toBe("1");
+    expect(successUrl.searchParams.get("product")).toBe("adminwalletyear");
+  });
+
+  test("a top-up below the tariff shortfall names the minimum and blocks Stripe", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    const amountInput = dialog.getByTestId("top_up_amount_input").first();
+    await expect(amountInput).toHaveValue("94");
+
+    await amountInput.fill("50");
+
+    await expect(dialog.getByText("min $94")).toBeVisible();
+    await expect(
+      dialog.getByTestId("first_topup_continue_to_stripe"),
+    ).toBeDisabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly-below-minimum.png",
+    ]);
+  });
+
   // The card only matters for a top-up: credits that cover the tariff pay for
   // it from the wallet, as they do with a linked card.
   test("an inactive card with enough credits charges the wallet instead of Stripe", async ({

@@ -2521,6 +2521,7 @@
   "TariffPlan": "Tariff plan",
   "TariffPlanAutoRenewedWithUpdate": "Tariff plan will be automatically renewed on {{date}} with updated pricing and specifications",
   "TariffSuccessDetails": "Storage: {{storage}} | {{price}} per month",
+  "TariffSuccessDetailsYear": "Storage: {{storage}} | {{price}} per year",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Change scheduled: Users {{fromCount}} → {{toCount}}  |  Dev Pack will be disabled  |  {{price}}/month",
   "TariffUserAdjustmentScheduled": "Change scheduled: User adjustment, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Change scheduled: Users {{fromCount}} → {{toCount}}  |  {{price}}/month",

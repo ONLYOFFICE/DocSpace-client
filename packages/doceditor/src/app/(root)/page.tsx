@@ -45,6 +45,7 @@ import {
   getDeepLinkSettings,
   getFilesSettings,
 } from "@/utils/actions";
+import { mayBeMobileUserAgent } from "@/utils/userAgent";
 import { logger } from "@/../logger.mjs";
 
 import { RootPageProps } from "@/types";
@@ -183,9 +184,11 @@ async function Page(props: RootPageProps) {
     isSDK || isEmbedded ? null : await getDeepLinkSettings();
 
   // The personal choice from the profile applies only while the portal leaves
-  // the choice to the user, and only on a phone; desktop opens skip the call.
+  // the choice to the user, and only on a phone or a tablet; other desktop
+  // opens skip the call. An iPad sends a Mac user agent, so a Mac counts too:
+  // without the value the client would ask on the iPad every time.
   const userDeepLinkMode =
-    isMobileUserAgent &&
+    mayBeMobileUserAgent(ua) &&
     data.user &&
     deepLinkSettings?.handlingMode === DeepLinkType.Choice
       ? ((await getFilesSettings(share))?.deepLinkHandlingMode ??

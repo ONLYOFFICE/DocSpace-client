@@ -1,15 +1,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: A visitor opens an external link without an account
-The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. It SHALL NOT upload, store or send anywhere the decrypted content or the secret of the address.
+The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. An image, a video or a sound file SHALL open in the media viewer of the portal, decrypted in the page with the key of the link, and the viewer SHALL move between the images and videos of the open folder. It SHALL NOT upload, store or send anywhere the decrypted content or the secret of the address.
 
 #### Scenario: Link to a file
 - **WHEN** a visitor opens a valid link to an encrypted file
-- **THEN** the file is shown under its decrypted name, with a preview where the browser can show it and a download of the decrypted file
+- **THEN** the file is shown under its decrypted name, with the icon of its format, a download of the decrypted file, the media viewer for an image, a video or a sound file and the editor for a document
 
 #### Scenario: Link to a folder or a room
 - **WHEN** a visitor opens a valid link to a folder or a private room
 - **THEN** its files and folders are listed under their decrypted names
+
+#### Scenario: Image opened through a link
+- **WHEN** a visitor opens an image of a linked folder
+- **THEN** the media viewer of the portal shows it decrypted under its real name, with the next and the previous image or video of the folder, a download of the decrypted file and a close button, and nothing of it is shown inside the list
 
 #### Scenario: File the link has no key for
 - **WHEN** a listed file has no wrap for the link yet

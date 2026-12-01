@@ -42,6 +42,10 @@ page and the editor must handle their failures quietly.
   passphrase in the same page before the name dialog. No empty editor tab
   waits for an unlock asked in another tab, and the tab still opens on the
   user's Create, so no popup blocker stops it.
+- An image, a video or a sound file reached through a link opens in the
+  media viewer of the portal, decrypted in the page with the key of the
+  link, instead of being drawn inside the list, and the list shows the
+  icon of its format.
 
 Out of scope, server side (`../server`, paired branch
 `feature/private-rooms-external-links`), raised to the server owner in the

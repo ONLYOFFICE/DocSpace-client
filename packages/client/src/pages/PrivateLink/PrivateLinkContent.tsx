@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
@@ -45,7 +45,11 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
-import { getFileInfo, getFolder } from "@docspace/shared/api/files";
+import {
+  getFileInfo,
+  getFolder,
+  getSettingsFiles,
+} from "@docspace/shared/api/files";
 import {
   FilesRow,
   FilesRowContainer,
@@ -68,13 +72,29 @@ import DownloadReactSvgUrl from "PUBLIC_DIR/images/icons/16/download.react.svg?u
 import EmptyFolderDark from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.dark.svg";
 import EmptyFolderLight from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.light.svg";
 
+import type { RootStore } from "SRC_DIR/store";
 import { useStore } from "SRC_DIR/store/useStore";
 
 import styles from "./PrivateLink.module.scss";
+import VisitorMediaViewer, { isVisitorMedia } from "./VisitorMediaViewer";
 
-// shortcut: only raster images are shown in the page; a document opens in the editor, anything else is downloaded.
-const IMAGE_NAME = /\.(png|jpe?g|gif|webp|bmp)$/i;
 const DOCUMENT_NAME = /\.(docx?|xlsx?|pptx?|pdf|odt|ods|odp|rtf|txt|csv)$/i;
+
+type TFilesSettingsStore = RootStore["filesSettingsStore"];
+
+// The lists of formats behind the icons of images, sounds and archives and
+// behind the media viewer. The store's own loading of them also reads
+// third-party storage, which a visitor has no access to, so the page reads
+// them once with the key of the link. Without them a file keeps the plain icon.
+let settingsRequest: Promise<void> | null = null;
+const loadVisitorFilesSettings = (store: TFilesSettingsStore) => {
+  settingsRequest ??= getSettingsFiles()
+    .then((settings) => store.setFilesSettings(settings))
+    .catch(() => {
+      settingsRequest = null;
+    });
+  return settingsRequest;
+};
 
 /**
  * The address of the editor for a document reached through a link. The part
@@ -117,34 +137,45 @@ const useRowDetails = (item: TFile | TFolder) => {
   return [date, size].filter(Boolean).join(" | ");
 };
 
-type FileProps = { t: TFunction; link: TVisitorLink; file: TFile };
+type FileProps = {
+  t: TFunction;
+  link: TVisitorLink;
+  file: TFile;
+  /** Opens the file in the media viewer. */
+  onOpenMedia: (fileId: number) => void;
+  /** Reports the real name once it is read. */
+  onName: (fileId: number, name: string) => void;
+};
 
 /**
  * One file reached through a link, as a row of the portal's file list: its
- * real name, a preview where the page can show it, and a download of the
- * decrypted file. The decrypted bytes stay in the page.
+ * real name, the media viewer for an image or a video, the editor for a
+ * document, and a download of the decrypted file. The decrypted bytes stay
+ * in the page.
  *
  * Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
  */
-export const VisitorFile = ({ t, link, file }: FileProps) => {
+export const VisitorFile = ({
+  t,
+  link,
+  file,
+  onOpenMedia,
+  onName,
+}: FileProps) => {
   const name = useVisitorFileName(link, file);
   const { getIcon } = useStore("filesSettingsStore");
   const details = useRowDetails(file);
   const [isBusy, setIsBusy] = useState(false);
   const [notReady, setNotReady] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const previewRef = useRef<string | null>(null);
-
-  useEffect(
-    () => () => {
-      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    },
-    [],
-  );
 
   const isNotReady = notReady || name === "not-ready";
   const title = typeof name === "string" && !isNotReady ? name : file.title;
-  const canPreview = IMAGE_NAME.test(title) || DOCUMENT_NAME.test(title);
+  const isMedia = isVisitorMedia(file);
+  const canPreview = isMedia || DOCUMENT_NAME.test(title);
+
+  useEffect(() => {
+    if (typeof name === "string" && name !== "not-ready") onName(file.id, name);
+  }, [name, file.id, onName]);
 
   const decrypt = async () => {
     setIsBusy(true);
@@ -173,17 +204,13 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
     if (decrypted) triggerFileDownload(decrypted, title);
   };
 
-  const onPreview = async () => {
+  const onPreview = () => {
     if (isBusy) return;
-    if (DOCUMENT_NAME.test(title)) {
-      window.open(getEditorAddress(link, file.id), "_blank");
+    if (isMedia) {
+      onOpenMedia(file.id);
       return;
     }
-    const decrypted = await decrypt();
-    if (!decrypted) return;
-    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    previewRef.current = URL.createObjectURL(decrypted);
-    setPreviewUrl(previewRef.current);
+    window.open(getEditorAddress(link, file.id), "_blank");
   };
 
   const previewOption = {
@@ -212,50 +239,58 @@ export const VisitorFile = ({ t, link, file }: FileProps) => {
       : onDownload;
 
   return (
-    <>
-      <FilesRowWrapper>
-        <FilesRow
-          dataTestId={`private_link_file_${file.id}`}
-          element={
-            <img
-              className={styles.icon}
-              src={getIcon(32, file.fileExst)}
-              alt=""
+    <FilesRowWrapper>
+      <FilesRow
+        dataTestId={`private_link_file_${file.id}`}
+        element={
+          <img
+            className={styles.icon}
+            src={getIcon(32, file.fileExst)}
+            alt=""
+          />
+        }
+        inProgress={isBusy}
+        contextOptions={contextOptions}
+        contextTitle={t("Common:Actions")}
+        onRowClick={onRowClick}
+        contentElement={
+          isNotReady ? null : (
+            <IconButton
+              iconName={DownloadReactSvgUrl}
+              size={16}
+              title={t("Common:Download")}
+              onClick={onDownload}
+              isDisabled={isBusy}
+              dataTestId={`private_link_download_${file.id}`}
             />
-          }
-          inProgress={isBusy}
-          contextOptions={contextOptions}
-          contextTitle={t("Common:Actions")}
-          onRowClick={onRowClick}
-          contentElement={
-            isNotReady ? null : (
-              <IconButton
-                iconName={DownloadReactSvgUrl}
-                size={16}
-                title={t("Common:Download")}
-                onClick={onDownload}
-                isDisabled={isBusy}
-                dataTestId={`private_link_download_${file.id}`}
-              />
-            )
-          }
-        >
-          <FilesRowContent>
-            <Text fontSize="15px" fontWeight={600} truncate title={title}>
-              {title}
-            </Text>
-            <span />
-            <Text fontSize="12px" fontWeight={400}>
-              {isNotReady ? t("Common:PrivateLinkFileNotReady") : details}
-            </Text>
-          </FilesRowContent>
-        </FilesRow>
-      </FilesRowWrapper>
-      {previewUrl ? (
-        <img className={styles.preview} src={previewUrl} alt={title} />
-      ) : null}
-    </>
+          )
+        }
+      >
+        <FilesRowContent>
+          <Text fontSize="15px" fontWeight={600} truncate title={title}>
+            {title}
+          </Text>
+          <span />
+          <Text fontSize="12px" fontWeight={400}>
+            {isNotReady ? t("Common:PrivateLinkFileNotReady") : details}
+          </Text>
+        </FilesRowContent>
+      </FilesRow>
+    </FilesRowWrapper>
   );
+};
+
+/**
+ * The real names read by the rows and the file open in the media viewer,
+ * shared by the rows of one list and the viewer over it.
+ */
+const useVisitorMedia = () => {
+  const [names, setNames] = useState<Record<number, string>>({});
+  const [mediaFileId, setMediaFileId] = useState<number | null>(null);
+  const onName = useCallback((fileId: number, name: string) => {
+    setNames((prev) => (prev[fileId] === name ? prev : { ...prev, [fileId]: name }));
+  }, []);
+  return { names, onName, mediaFileId, setMediaFileId };
 };
 
 type FolderRowProps = { t: TFunction; folder: TFolder; onOpen: () => void };
@@ -298,11 +333,16 @@ type SingleFileProps = { t: TFunction; link: TVisitorLink; fileId: number };
 export const VisitorSingleFile = ({ t, link, fileId }: SingleFileProps) => {
   const [file, setFile] = useState<TFile | null>(null);
   const [failed, setFailed] = useState(false);
+  const { names, onName, mediaFileId, setMediaFileId } = useVisitorMedia();
+  const filesSettingsStore = useStore("filesSettingsStore");
 
   useEffect(() => {
     let cancelled = false;
-    getFileInfo(fileId, link.key)
-      .then((info) => {
+    Promise.all([
+      getFileInfo(fileId, link.key),
+      loadVisitorFilesSettings(filesSettingsStore),
+    ])
+      .then(([info]) => {
         if (!cancelled) setFile(info as TFile);
       })
       .catch(() => {
@@ -311,14 +351,35 @@ export const VisitorSingleFile = ({ t, link, fileId }: SingleFileProps) => {
     return () => {
       cancelled = true;
     };
-  }, [fileId, link.key]);
+  }, [fileId, link.key, filesSettingsStore]);
 
   if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
   if (!file) return <RowsSkeleton count={1} />;
   return (
-    <FilesRowContainer useReactWindow={false}>
-      {[<VisitorFile key={file.id} t={t} link={link} file={file} />]}
-    </FilesRowContainer>
+    <>
+      <FilesRowContainer useReactWindow={false}>
+        {[
+          <VisitorFile
+            key={file.id}
+            t={t}
+            link={link}
+            file={file}
+            onOpenMedia={setMediaFileId}
+            onName={onName}
+          />,
+        ]}
+      </FilesRowContainer>
+      {mediaFileId !== null ? (
+        <VisitorMediaViewer
+          t={t}
+          link={link}
+          files={[file]}
+          fileId={mediaFileId}
+          names={names}
+          onClose={() => setMediaFileId(null)}
+        />
+      ) : null}
+    </>
   );
 };
 
@@ -343,6 +404,8 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
     files: TFile[];
   } | null>(null);
   const [failed, setFailed] = useState(false);
+  const { names, onName, mediaFileId, setMediaFileId } = useVisitorMedia();
+  const filesSettingsStore = useStore("filesSettingsStore");
   const current = path[path.length - 1];
 
   useEffect(() => {
@@ -350,8 +413,11 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
     setEntries(null);
     setFailed(false);
     const filter = FilesFilter.getDefault({ pageCount: PAGE_SIZE });
-    getFolder(current, filter, undefined, link.key)
-      .then((data) => {
+    Promise.all([
+      getFolder(current, filter, undefined, link.key),
+      loadVisitorFilesSettings(filesSettingsStore),
+    ])
+      .then(([data]) => {
         if (cancelled) return;
         setEntries({
           title: data.current?.title ?? "",
@@ -365,7 +431,7 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
     return () => {
       cancelled = true;
     };
-  }, [current, link.key]);
+  }, [current, link.key, filesSettingsStore]);
 
   if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
 
@@ -417,10 +483,23 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
                 t={t}
                 link={link}
                 file={file}
+                onOpenMedia={setMediaFileId}
+                onName={onName}
               />
             )),
           ]}
         </FilesRowContainer>
+      ) : null}
+
+      {entries && mediaFileId !== null ? (
+        <VisitorMediaViewer
+          t={t}
+          link={link}
+          files={entries.files}
+          fileId={mediaFileId}
+          names={names}
+          onClose={() => setMediaFileId(null)}
+        />
       ) : null}
     </div>
   );

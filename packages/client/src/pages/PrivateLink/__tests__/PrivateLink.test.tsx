@@ -54,7 +54,11 @@ const visitor = vi.hoisted(() => ({
 const triggerFileDownload = vi.hoisted(() => vi.fn());
 
 vi.mock("@docspace/shared/api/rooms", () => ({ validatePublicRoomKey }));
-vi.mock("@docspace/shared/api/files", () => ({ getFileInfo, getFolder }));
+vi.mock("@docspace/shared/api/files", () => ({
+  getFileInfo,
+  getFolder,
+  getSettingsFiles: async () => ({ extsImagePreviewed: [".png"] }),
+}));
 vi.mock("@docspace/shared/api/files/filter", () => ({
   default: { getDefault: () => ({}) },
 }));
@@ -65,14 +69,39 @@ vi.mock(
 vi.mock("@docspace/shared/services/private-room/encrypted-download", () => ({
   triggerFileDownload,
 }));
-vi.mock("SRC_DIR/store/useStore", () => ({
-  useStore: () => ({
-    getIcon: () => "file.svg",
-    getFolderIcon: () => "folder.svg",
-  }),
+const store = vi.hoisted(() => ({
+  getIcon: () => "file.svg",
+  getFolderIcon: () => "folder.svg",
+  setFilesSettings: vi.fn(),
 }));
+vi.mock("SRC_DIR/store/useStore", () => ({ useStore: () => store }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn() },
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
+  Portal: ({ element }: { element: React.ReactNode }) => element,
+}));
+
+type TViewerProps = {
+  playlist: { fileId: number; title: string; src: string }[];
+  currentFileId: number;
+  resolveTitle: (item: { id: number; title: string }) => string;
+  decryptFile: (params: object) => Promise<{ fileName?: string } | null>;
+  onClose: () => void;
+};
+const viewer = vi.hoisted(() => ({ props: null as TViewerProps | null }));
+vi.mock("@onlyoffice/apps-ui-kit/media-viewer/MediaViewer", () => ({
+  default: (props: TViewerProps) => {
+    viewer.props = props;
+    const current = props.playlist.find(
+      (item) => item.fileId === props.currentFileId,
+    );
+    return (
+      <div data-testid="media_viewer">
+        {current ? props.resolveTitle({ id: current.fileId, title: current.title }) : ""}
+      </div>
+    );
+  },
 }));
 
 // 43 characters of the alphabet, ending in one of the sixteen a secret ends in.
@@ -212,6 +241,55 @@ describe("A visitor opens an external link without an account", () => {
     expect(await screen.findByText("Drafts")).toBeInTheDocument();
     expect(await screen.findByText("Report.docx")).toBeInTheDocument();
     expect(getFolder.mock.calls[0][0]).toBe(7);
+  });
+
+  it("Image opened through a link", async () => {
+    visitor.openVisitorLink.mockResolvedValue({
+      state: "open",
+      link,
+      status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
+    });
+    const image = {
+      id: 31,
+      title: "stored-image",
+      fileExst: ".png",
+      viewUrl: "/img",
+      viewAccessibility: { ImageView: true },
+    };
+    getFolder.mockResolvedValue({
+      folders: [],
+      files: [image, { id: 21, title: "stored", viewUrl: "/v" }],
+    });
+    visitor.readVisitorFileName.mockImplementation(async (_l, file) =>
+      file.id === 31 ? "Photo.png" : "Report.docx",
+    );
+    visitor.decryptVisitorFile.mockResolvedValue({
+      success: true,
+      file: new File(["x"], "Photo.png"),
+    });
+    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Photo.png"));
+
+    expect(await screen.findByTestId("media_viewer")).toHaveTextContent(
+      "Photo.png",
+    );
+    // Only the image goes to the viewer; the document opens in the editor.
+    expect(viewer.props?.playlist.map((item) => item.fileId)).toEqual([31]);
+    expect(document.querySelector("img[src^='blob:']")).toBeNull();
+
+    const decrypted = await viewer.props?.decryptFile({
+      fileId: 31,
+      title: "stored-image",
+      src: "/img",
+      signal: new AbortController().signal,
+    });
+    expect(visitor.decryptVisitorFile).toHaveBeenCalledWith(link, {
+      id: 31,
+      title: "stored-image",
+      viewUrl: "/img",
+    });
+    expect(decrypted?.fileName).toBe("Photo.png");
   });
 
   it("Decryption fails", async () => {

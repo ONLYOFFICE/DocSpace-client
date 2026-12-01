@@ -23,8 +23,11 @@ in the manifests and `pnpm-lock.yaml`, or a swapped
 ## Scope
 
 **Client half.** The branch diff against its base, resolved the same way
-as `/docspace:review` (its Step 1, the `docspace` plugin's
-`scripts/review/review-scope.mjs`), plus uncommitted changes.
+as `/docspace:review` (its Step 1), plus uncommitted changes. The scope
+script is the `docspace` plugin's `scripts/review/review-scope.mjs`: in
+the super-repo `node ../plugins/docspace/scripts/review/review-scope.mjs`,
+or the installed copy under
+`~/.claude/plugins/cache/docspace/docspace/<version>/`.
 
 **ui-kit half.** Locate the clone and check its branch:
 

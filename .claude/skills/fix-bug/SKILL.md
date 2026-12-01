@@ -14,7 +14,8 @@ server-side git action uses to close the ticket. (The only Bugzilla writer is
 of this procedure.)
 
 Bugzilla is read through the shared `docspace` plugin (`/docspace:bug`); its
-setup is the plugin's `scripts/bugzilla/README.md`, the personal config lives in
+setup is the plugin's `scripts/bugzilla/README.md` (in the super-repo
+`../plugins/docspace/scripts/bugzilla/README.md`), the personal config lives in
 `~/.config/docspace-bugzilla/config.local.json`.
 
 ## Commit convention (single source of truth)

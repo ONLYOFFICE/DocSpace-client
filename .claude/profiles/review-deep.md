@@ -96,7 +96,8 @@ Environmental traps: E2E screenshots are valid only from the Docker image; a sta
 ## Proving red
 
 Run the fix's test on the parent commit (or with the fix's hunk reverted) and see it fail; then on
-the fix, and see it pass. Write both results in the commit message.
+the fix, and see it pass. Write both results in the PR description: a commit message here is a
+single subject line (`writing.md`).
 
 ## Gate
 
@@ -117,3 +118,8 @@ when `openspec/**` changed. A hand-over states that the gate passed on the final
 - formatting of `pnpm-lock.yaml`, generated locale `.meta` files or E2E screenshots;
 - an `en`-only new key as a blocker: it is a follow-up for `/translate-key`;
 - key order in locale files as more than a nit.
+
+## Hand-over extras
+
+No extra lines. The block goes into the PR description only, never into a commit body: a commit
+message here is a single subject line (`writing.md`). A reviewer looks for it there.

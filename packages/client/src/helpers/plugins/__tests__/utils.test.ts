@@ -315,6 +315,36 @@ describe("settleWithin", () => {
       vi.useRealTimers();
     }
   });
+
+  it("logs a failure that comes after the time is up, and only that one", async () => {
+    vi.useFakeTimers();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    try {
+      let failLate = (_: Error) => {};
+      const late = settleWithin(
+        new Promise((_, reject) => {
+          failLate = reject;
+        }),
+        1000,
+      );
+
+      await vi.advanceTimersByTimeAsync(1000);
+      await late;
+      failLate(new Error("late"));
+      await vi.advanceTimersByTimeAsync(0);
+
+      await expect(
+        settleWithin(Promise.reject(new Error("early")), 1000),
+      ).rejects.toThrow("early");
+
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(error.mock.calls[0][1]).toEqual(new Error("late"));
+    } finally {
+      error.mockRestore();
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("getPluginHash", () => {

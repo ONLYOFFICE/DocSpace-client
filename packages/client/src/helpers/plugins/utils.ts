@@ -458,11 +458,19 @@ export const settleWithin = (
   ms = PLUGIN_WAIT_MS,
 ): Promise<void> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let timedOut = false;
+
+  work.catch((e) => {
+    if (timedOut) console.error("[Plugins] Failed after the wait:", e);
+  });
 
   return Promise.race([
     work.then(() => undefined),
     new Promise<void>((resolve) => {
-      timer = setTimeout(resolve, ms);
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve();
+      }, ms);
     }),
   ]).finally(() => clearTimeout(timer));
 };

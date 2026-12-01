@@ -1068,6 +1068,22 @@ export function setDefaultRoomQuota(enableQuota, defaultQuota) {
   return request(options);
 }
 
+// The default quota of the AI section rooms (AI projects, knowledge bases,
+// skill sets); read back as `aiAgentsQuota` of portal/payment/quota.
+export function setDefaultAIAgentQuota(enableQuota, defaultQuota) {
+  const data = {
+    enableQuota,
+    defaultQuota,
+  };
+  const options = {
+    method: "post",
+    url: "/settings/aiagentquotasettings",
+    data,
+  };
+
+  return request(options);
+}
+
 export function getQuotaSettings(signal?: AbortSignal) {
   return request({
     method: "get",

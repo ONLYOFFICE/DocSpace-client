@@ -267,7 +267,7 @@ class DetailsHelper {
                 this.isArchiveFolder,
               ).canCreate) &&
               "Tags",
-            !isAIProject && !isSkillSet && "Storage",
+            "Storage",
             // Always: an agent without a model of its own runs on the
             // portal's, as its card says.
             isAIProject && "Model",

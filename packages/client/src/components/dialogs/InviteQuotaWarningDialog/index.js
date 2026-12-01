@@ -48,6 +48,7 @@ import { getDaysRemaining } from "@docspace/shared/utils/common";
 
 import RoomsContent from "./sub-components/RoomsContent";
 import UsersContent from "./sub-components/UsersContent";
+import AiAgentsContent from "./sub-components/AiAgentsContent";
 
 import styles from "./InviteQuotaWarningDialog.module.scss";
 
@@ -66,6 +67,7 @@ const InviteQuotaWarningDialog = (props) => {
     isPaymentPageAvailable,
     isCommunity,
     standalone,
+    kind,
   } = props;
 
   const navigate = useNavigate();
@@ -185,6 +187,8 @@ const InviteQuotaWarningDialog = (props) => {
           contentForGracePeriod
         ) : isAccounts ? (
           <UsersContent />
+        ) : kind === "aiAgents" ? (
+          <AiAgentsContent />
         ) : (
           <RoomsContent />
         )}
@@ -236,6 +240,7 @@ export default inject(
       currentTariffPlanTitle,
       language: authStore.language,
       visible: inviteQuotaWarningDialogVisible,
+      kind: dialogsStore.quotaWarningDialogKind,
       setIsVisible: setQuotaWarningDialogVisible,
       dueDate,
       delayDueDate,

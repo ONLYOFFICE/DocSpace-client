@@ -82,7 +82,7 @@ const SetRoomParams = ({
   setIsWrongTitle,
   onKeyDown,
   enableThirdParty,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
   folderFormValidation,
   isTemplateSelected,
   disabledChangeRoomType,
@@ -567,7 +567,9 @@ const SetRoomParams = ({
         />
       ) : null}
 
-      {isDefaultRoomsQuotaSet && !roomParams.storageLocation.providerKey ? (
+      {/* A room of the AI section follows the AI Chat quota setting. */}
+      {isDefaultQuotaSetForRoomType(roomParams.type) &&
+      !roomParams.storageLocation.providerKey ? (
         <RoomQuota
           setRoomParams={setRoomParams}
           roomParams={roomParams}
@@ -629,7 +631,7 @@ export default inject(
     },
     { templateItem },
   ) => {
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
     const {
       folderFormValidation,
       maxImageUploadSize,
@@ -676,7 +678,7 @@ export default inject(
     setCoverSelection(selection);
 
     return {
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       folderFormValidation,
       setChangeRoomOwnerIsVisible,
       maxImageUploadSize,

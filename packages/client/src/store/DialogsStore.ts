@@ -164,6 +164,9 @@ type TInvitePanelOptions = {
   roomId?: number | string;
 };
 
+/** Which plan limit the quota warning tells about. */
+export type TQuotaWarningKind = "rooms" | "aiAgents";
+
 type TEditRoomDialogProps = {
   visible: boolean;
   item: unknown;
@@ -271,6 +274,8 @@ class DialogsStore {
   convertPasswordDialogVisible = false;
 
   inviteQuotaWarningDialogVisible = false;
+
+  quotaWarningDialogKind: TQuotaWarningKind = "rooms";
 
   changeQuotaDialogVisible = false;
 
@@ -1141,8 +1146,16 @@ class DialogsStore {
       };
     });
 
-  setQuotaWarningDialogVisible = (inviteQuotaWarningDialogVisible: boolean) => {
+  /**
+   * Opens the plan-limit warning. `aiAgents` is the limit of the AI section
+   * rooms (agents, skill sets, knowledge bases), counted apart from the rooms.
+   */
+  setQuotaWarningDialogVisible = (
+    inviteQuotaWarningDialogVisible: boolean,
+    kind: TQuotaWarningKind = "rooms",
+  ) => {
     this.inviteQuotaWarningDialogVisible = inviteQuotaWarningDialogVisible;
+    if (inviteQuotaWarningDialogVisible) this.quotaWarningDialogKind = kind;
   };
 
   setIsNewRoomByCurrentUser = (value: boolean) => {

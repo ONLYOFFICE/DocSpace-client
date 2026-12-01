@@ -254,7 +254,7 @@ export default inject(
 			currentQuotaStore,
 			infoPanelStore,
 		},
-		{ type },
+		{ type, item },
 	) => {
 		const { usersStore } = peopleStore;
 		const { needResetUserSelection, setSelected: setUsersSelected } =
@@ -269,9 +269,9 @@ export default inject(
 
 		const {
 			isDefaultUsersQuotaSet,
-			isDefaultRoomsQuotaSet,
 			defaultUsersQuota,
-			defaultRoomsQuota,
+			isDefaultQuotaSetForRoomType,
+			defaultQuotaForRoomType,
 		} = currentQuotaStore;
 
 		const { inRoom, isVisible: infoPanelVisible } = infoPanelStore;
@@ -285,11 +285,16 @@ export default inject(
 		const resetQuota =
 			type === "user" ? api.people.resetUserQuota : resetRoomQuota;
 
+		// A room of the AI section follows the AI Chat quota setting.
 		const withoutLimitQuota =
-			type === "user" ? !isDefaultUsersQuotaSet : !isDefaultRoomsQuotaSet;
+			type === "user"
+				? !isDefaultUsersQuotaSet
+				: !isDefaultQuotaSetForRoomType(item?.roomType);
 
 		const defaultSize =
-			type === "user" ? defaultUsersQuota : defaultRoomsQuota;
+			type === "user"
+				? defaultUsersQuota
+				: defaultQuotaForRoomType(item?.roomType);
 
 		const needResetSelection =
 			type === "user" ? needResetUserSelection : needResetFilesSelection;

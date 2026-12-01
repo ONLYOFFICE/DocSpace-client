@@ -685,7 +685,9 @@ export default inject(
     dialogsStore,
   }: TStore) => ({
   aiPresetsStore,
-  showPaymentWarning: () => dialogsStore.setQuotaWarningDialogVisible(true),
+  // A new agent counts against the plan limit of the AI section rooms.
+  showPaymentWarning: () =>
+    dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents"),
   isAiProjectOpen: aiProjectsStore.activeProject !== null,
   openEditAiProject: aiProjectsStore.openEditDialogById,
   openAgentRooms: aiProjectsStore.openRoomsSelector,

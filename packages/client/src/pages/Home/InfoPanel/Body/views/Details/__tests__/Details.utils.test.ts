@@ -76,10 +76,11 @@ const agentRoom = {
 };
 
 describe("DetailsHelper of an agent", () => {
-  it("shows an agent of the Files list as an agent: no content, no storage, a model", () => {
+  it("shows an agent of the Files list as an agent: no content, its storage, a model", () => {
     const properties = helperFor(agentRoom).getNeededProperties();
     expect(properties).not.toContain("Content");
-    expect(properties).not.toContain("Storage");
+    // The agent has a storage quota of its own (the AI Chat quota setting).
+    expect(properties).toContain("Storage");
     expect(properties).toContain("Model");
   });
 

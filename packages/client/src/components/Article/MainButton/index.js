@@ -77,7 +77,10 @@ import {
 } from "@docspace/shared/enums";
 
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
-import { isAiWorkspaceCreateRefused } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  isAiWorkspaceCreateRefused,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 
 import MobileView from "./MobileView";
 
@@ -149,6 +152,7 @@ const ArticleMainButtonContent = (props) => {
     isFolder,
     createFoldersTree,
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     getContactsModel,
     contactsCanCreate,
     contactsTab,
@@ -243,8 +247,10 @@ const ArticleMainButtonContent = (props) => {
   );
 
   const onCreateRoom = React.useCallback(() => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    const isAiWorkspace = isAiWorkspacePath();
+    if (isAiWorkspace ? isWarningAIAgentsDialog : isWarningRoomsDialog) {
+      setQuotaWarningDialogVisible(true, isAiWorkspace ? "aiAgents" : "rooms");
       return;
     }
 
@@ -255,7 +261,7 @@ const ArticleMainButtonContent = (props) => {
       event.payload = { isFormsCreate: true };
     }
     window.dispatchEvent(event);
-  }, [isWarningRoomsDialog, currentFolderId]);
+  }, [isWarningRoomsDialog, isWarningAIAgentsDialog, currentFolderId]);
 
   const onShowSelectFileDialog = React.useCallback(() => {
     if (isMobile) {
@@ -966,7 +972,8 @@ export default inject(
 
     const { isAdmin, isOwner, isRoomAdmin, isCollaborator } = userStore.user;
 
-    const { showWarningDialog, isWarningRoomsDialog } = currentQuotaStore;
+    const { showWarningDialog, isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
     const { oformsFilter } = oformsStore;
     const { mainButtonItemsList } = pluginStore;
@@ -1046,6 +1053,7 @@ export default inject(
 
       showWarningDialog,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
 
       getContactsModel: peopleStore.contextOptionsStore.getContactsModel,
       contactsCanCreate: peopleStore.contextOptionsStore.contactsCanCreate,

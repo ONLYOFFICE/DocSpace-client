@@ -74,7 +74,7 @@ const FilesRowContent = ({
   filterSortBy,
   createdDate,
   fileOwner,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
   isIndexing,
   displayFileExtension,
   isPersonalReadOnly,
@@ -166,7 +166,8 @@ const FilesRowContent = ({
           t,
           usedSpace,
           quotaLimit,
-          isDefaultRoomsQuotaSet,
+          // A room of the AI section follows the AI Chat quota setting.
+          isDefaultQuotaSetForRoomType(item.roomType),
         );
 
       default:
@@ -290,13 +291,13 @@ export default inject(
       isRoomsFolder || isArchiveFolder || isTemplatesFolder || isFormsFolder || isAiSectionFolder;
     const filterSortBy = isRooms ? roomsFilter.sortBy : filter.sortBy;
 
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
 
     return {
       filterSortBy,
       theme: settingsStore.theme,
       isTrashFolder: isRecycleBinFolder,
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       isIndexing: isIndexedFolder,
       isPersonalReadOnly,
       isAiSectionFolder,

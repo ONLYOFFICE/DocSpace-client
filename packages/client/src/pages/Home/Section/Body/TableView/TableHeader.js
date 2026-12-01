@@ -1201,7 +1201,11 @@ export default inject(
   }) => {
     const { isVisible: infoPanelVisible } = infoPanelStore;
 
-    const { isDefaultRoomsQuotaSet, showStorageInfo } = currentQuotaStore;
+    const {
+      isDefaultRoomsQuotaSet,
+      isDefaultAIAgentsQuotaSet,
+      showStorageInfo,
+    } = currentQuotaStore;
 
     const { isIndexEditingMode } = indexingStore;
 
@@ -1418,7 +1422,10 @@ export default inject(
       isSharedWithMeFolder,
       isFavoritesFolder,
       showSettings: frameConfig?.showSettings,
-      isDefaultRoomsQuotaSet,
+      // The AI section lists follow the AI Chat quota setting.
+      isDefaultRoomsQuotaSet: isAiSectionFolder
+        ? isDefaultAIAgentsQuotaSet
+        : isDefaultRoomsQuotaSet,
       showStorageInfo,
       isArchiveFolder,
       isAiSectionFolder,

@@ -81,7 +81,10 @@ import {
   setInfoPanelMobileHidden,
   showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
-import { getAiWorkspaceCreatePayload } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import {
   onClickEditRoom as onClickEditRoomHelper,
@@ -991,8 +994,18 @@ class ContextOptionsStore {
     fromItem?: boolean,
     context: string = "context_menu",
   ) => {
-    if (this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A new room of the AI section counts against its own plan limit
+    // (`aiagent`), a room from an item against the rooms one.
+    const isAiWorkspace = !fromItem && isAiWorkspacePath();
+    const isWarning = isAiWorkspace
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiWorkspace ? "aiAgents" : "rooms",
+      );
       return;
     }
 

@@ -111,7 +111,9 @@ in `.claude/settings.json`: `/docspace:review`, `/docspace:review-deep`,
 workflow `/docspace:openspec-*`. Their client-specific
 half lives in `.claude/profiles/<skill>.md` — edit the profile, not the plugin,
 for anything that only concerns this repo. The Bugzilla config is personal and
-lives in `~/.config/docspace-bugzilla/config.local.json`.
+lives in `~/.config/docspace-bugzilla/config.local.json`. Enabling does not
+download the plugin: run `claude plugin install docspace@docspace --scope project`
+once per clone (`../plugins/docspace/README.md`, "Installing").
 
 ### Branch review
 

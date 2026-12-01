@@ -2522,6 +2522,7 @@
   "TariffPlan": "Tarifní plán",
   "TariffPlanAutoRenewedWithUpdate": "Tarifní plán bude automaticky obnoven dne {{date}} s aktualizovanými cenami a specifikacemi",
   "TariffSuccessDetails": "Úložiště: {{storage}} | {{price}} za měsíc",
+  "TariffSuccessDetailsYear": "Úložiště: {{storage}} | {{price}} za rok",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Naplánovaná změna: Uživatelé {{fromCount}} → {{toCount}}  |  Dev Pack bude deaktivován  |  {{price}}/měsíc",
   "TariffUserAdjustmentScheduled": "Naplánovaná změna: Úprava uživatelů, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Naplánovaná změna: Uživatelé {{fromCount}} → {{toCount}}  |  {{price}}/měsíc",

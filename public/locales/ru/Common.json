@@ -2522,6 +2522,7 @@
   "TariffPlan": "Тарифный план",
   "TariffPlanAutoRenewedWithUpdate": "Тарифный план будет автоматически продлен {{date}} с обновленными ценами и условиями",
   "TariffSuccessDetails": "Хранилище: {{storage}} | {{price}} в месяц",
+  "TariffSuccessDetailsYear": "Хранилище: {{storage}} | {{price}} в год",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Запланировано изменение: пользователи {{fromCount}} → {{toCount}}  |  Dev Pack будет отключен  |  {{price}}/месяц",
   "TariffUserAdjustmentScheduled": "Запланировано изменение: корректировка пользователей, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Запланировано изменение: пользователи {{fromCount}} → {{toCount}}  |  {{price}}/месяц",

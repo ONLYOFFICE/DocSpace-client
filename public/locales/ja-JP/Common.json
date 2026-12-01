@@ -2522,6 +2522,7 @@
   "TariffPlan": "料金プラン",
   "TariffPlanAutoRenewedWithUpdate": "料金プランは、更新された価格と仕様で{{date}}に自動更新されます",
   "TariffSuccessDetails": "ストレージ：{{storage}} | {{price}}/月",
+  "TariffSuccessDetailsYear": "ストレージ：{{storage}} | {{price}}/年",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "変更予定：ユーザー {{fromCount}} → {{toCount}}  |  Dev Pack が無効になります  |  {{price}}/月",
   "TariffUserAdjustmentScheduled": "変更予定：ユーザー数の調整、{{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "変更予定：ユーザー {{fromCount}} → {{toCount}}  |  {{price}}/月",

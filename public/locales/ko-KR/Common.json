@@ -2522,6 +2522,7 @@
   "TariffPlan": "요금제",
   "TariffPlanAutoRenewedWithUpdate": "요금제는 {{date}}에 업데이트된 가격 및 사양으로 자동 갱신됩니다",
   "TariffSuccessDetails": "스토리지: {{storage}} | 월 {{price}}",
+  "TariffSuccessDetailsYear": "스토리지: {{storage}} | 연 {{price}}",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "예약된 변경: 사용자 {{fromCount}} → {{toCount}}  |  Dev Pack이 비활성화됩니다  |  {{price}}/월",
   "TariffUserAdjustmentScheduled": "예약된 변경: 사용자 조정, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "예약된 변경: 사용자 {{fromCount}} → {{toCount}}  |  {{price}}/월",

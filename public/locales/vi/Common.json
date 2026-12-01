@@ -2522,6 +2522,7 @@
   "TariffPlan": "Gói cước",
   "TariffPlanAutoRenewedWithUpdate": "Gói cước sẽ tự động gia hạn vào {{date}} với mức giá và thông số kỹ thuật đã cập nhật",
   "TariffSuccessDetails": "Lưu trữ: {{storage}} | {{price}} mỗi tháng",
+  "TariffSuccessDetailsYear": "Lưu trữ: {{storage}} | {{price}} mỗi năm",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Thay đổi đã lên lịch: Người dùng {{fromCount}} → {{toCount}}  |  Dev Pack sẽ bị vô hiệu hoá  |  {{price}}/tháng",
   "TariffUserAdjustmentScheduled": "Thay đổi đã lên lịch: Điều chỉnh người dùng, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Thay đổi đã lên lịch: Người dùng {{fromCount}} → {{toCount}}  |  {{price}}/tháng",

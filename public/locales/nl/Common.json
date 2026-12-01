@@ -2522,6 +2522,7 @@
   "TariffPlan": "Tariefplan",
   "TariffPlanAutoRenewedWithUpdate": "Het tariefplan wordt automatisch verlengd op {{date}} met bijgewerkte prijzen en specificaties",
   "TariffSuccessDetails": "Opslag: {{storage}} | {{price}} per maand",
+  "TariffSuccessDetailsYear": "Opslag: {{storage}} | {{price}} per jaar",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Wijziging gepland: Gebruikers {{fromCount}} → {{toCount}}  |  Dev Pack wordt uitgeschakeld  |  {{price}}/maand",
   "TariffUserAdjustmentScheduled": "Wijziging gepland: Gebruikersaanpassing, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Wijziging gepland: Gebruikers {{fromCount}} → {{toCount}}  |  {{price}}/maand",

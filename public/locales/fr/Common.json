@@ -2522,6 +2522,7 @@
   "TariffPlan": "Plan tarifaire",
   "TariffPlanAutoRenewedWithUpdate": "Le plan tarifaire sera automatiquement renouvelé le {{date}} avec une mise à jour des prix et des spécifications",
   "TariffSuccessDetails": "Stockage : {{storage}} | {{price}} par mois",
+  "TariffSuccessDetailsYear": "Stockage : {{storage}} | {{price}} par an",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Changement planifié : Utilisateurs {{fromCount}} → {{toCount}}  |  Dev Pack sera désactivé  |  {{price}}/mois",
   "TariffUserAdjustmentScheduled": "Changement planifié : Ajustement des utilisateurs, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Changement planifié : Utilisateurs {{fromCount}} → {{toCount}}  |  {{price}}/mois",

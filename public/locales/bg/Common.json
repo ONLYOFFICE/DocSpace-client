@@ -2522,6 +2522,7 @@
   "TariffPlan": "Тарифен план",
   "TariffPlanAutoRenewedWithUpdate": "Тарифният план ще бъде автоматично подновен на {{date}} с обновени цени и спецификации",
   "TariffSuccessDetails": "Съхранение: {{storage}} | {{price}} на месец",
+  "TariffSuccessDetailsYear": "Съхранение: {{storage}} | {{price}} на година",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Планирана промяна: Потребители {{fromCount}} → {{toCount}}  |  Dev Pack ще бъде деактивиран  |  {{price}}/месец",
   "TariffUserAdjustmentScheduled": "Планирана промяна: Корекция на потребители, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Планирана промяна: Потребители {{fromCount}} → {{toCount}}  |  {{price}}/месец",

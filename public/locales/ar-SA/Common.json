@@ -2522,6 +2522,7 @@
   "TariffPlan": "خطة التعرفة",
   "TariffPlanAutoRenewedWithUpdate": "سيتم تجديد خطة التعرفة تلقائيًا في {{date}} بأسعار ومواصفات محدثة",
   "TariffSuccessDetails": "التخزين: {{storage}} | {{price}} شهريًا",
+  "TariffSuccessDetailsYear": "التخزين: {{storage}} | {{price}} سنويًا",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "تغيير مجدول: المستخدمون {{fromCount}} → {{toCount}}  |  سيتم تعطيل Dev Pack  |  {{price}}/الشهر",
   "TariffUserAdjustmentScheduled": "تغيير مجدول: تعديل المستخدمين، {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "تغيير مجدول: المستخدمون {{fromCount}} → {{toCount}}  |  {{price}}/الشهر",

@@ -2522,6 +2522,7 @@
   "TariffPlan": "Tarifni načrt",
   "TariffPlanAutoRenewedWithUpdate": "Tarifni načrt se bo samodejno obnovil dne {{date}} s posodobljenimi cenami in specifikacijami",
   "TariffSuccessDetails": "Shramba: {{storage}} | {{price}} na mesec",
+  "TariffSuccessDetailsYear": "Shramba: {{storage}} | {{price}} na leto",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Načrtovana sprememba: Uporabniki {{fromCount}} → {{toCount}}  |  Dev Pack bo onemogočen  |  {{price}}/mesec",
   "TariffUserAdjustmentScheduled": "Načrtovana sprememba: Prilagoditev uporabnikov, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Načrtovana sprememba: Uporabniki {{fromCount}} → {{toCount}}  |  {{price}}/mesec",

@@ -2522,6 +2522,7 @@
   "TariffPlan": "资费套餐",
   "TariffPlanAutoRenewedWithUpdate": "资费套餐将于 {{date}} 自动续订，并采用更新后的价格和规格",
   "TariffSuccessDetails": "存储：{{storage}} | {{price}}/月",
+  "TariffSuccessDetailsYear": "存储：{{storage}} | {{price}}/年",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "已安排更改：用户数 {{fromCount}} → {{toCount}}  |  Dev Pack 将被禁用  |  {{price}}/月",
   "TariffUserAdjustmentScheduled": "已安排更改：用户数调整，{{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "已安排更改：用户数 {{fromCount}} → {{toCount}}  |  {{price}}/月",

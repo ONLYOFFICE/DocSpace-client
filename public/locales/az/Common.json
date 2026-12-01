@@ -2522,6 +2522,7 @@
   "TariffPlan": "Tarif planı",
   "TariffPlanAutoRenewedWithUpdate": "Tarif planı {{date}} tarixində yenilənmiş qiymət və spesifikasiyalarla avtomatik olaraq yenilənəcək",
   "TariffSuccessDetails": "Yaddaş: {{storage}} | aylıq {{price}}",
+  "TariffSuccessDetailsYear": "Yaddaş: {{storage}} | illik {{price}}",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Dəyişiklik planlaşdırılıb: İstifadəçilər {{fromCount}} → {{toCount}}  |  Dev Pack deaktiv ediləcək  |  {{price}}/ay",
   "TariffUserAdjustmentScheduled": "Dəyişiklik planlaşdırılıb: İstifadəçi tənzimlənməsi, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Dəyişiklik planlaşdırılıb: İstifadəçilər {{fromCount}} → {{toCount}}  |  {{price}}/ay",

@@ -2522,6 +2522,7 @@
   "TariffPlan": "Tarifa plāns",
   "TariffPlanAutoRenewedWithUpdate": "Tarifa plāns tiks automātiski atjaunots {{date}} ar atjauninātām cenām un specifikācijām",
   "TariffSuccessDetails": "Krātuve: {{storage}} | {{price}} mēnesī",
+  "TariffSuccessDetailsYear": "Krātuve: {{storage}} | {{price}} gadā",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Ieplānotas izmaiņas: lietotāji {{fromCount}} → {{toCount}}  |  Dev Pack tiks atspējots  |  {{price}}/mēnesī",
   "TariffUserAdjustmentScheduled": "Ieplānotas izmaiņas: lietotāju pielāgošana, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Ieplānotas izmaiņas: lietotāji {{fromCount}} → {{toCount}}  |  {{price}}/mēnesī",

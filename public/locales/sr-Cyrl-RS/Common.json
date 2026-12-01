@@ -2522,6 +2522,7 @@
   "TariffPlan": "Тарифни план",
   "TariffPlanAutoRenewedWithUpdate": "Тарифни план ће бити аутоматски обновљен {{date}} са ажурираним ценама и спецификацијама",
   "TariffSuccessDetails": "Складиште: {{storage}} | {{price}} месечно",
+  "TariffSuccessDetailsYear": "Складиште: {{storage}} | {{price}} годишње",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Промена заказана: Корисници {{fromCount}} → {{toCount}}  |  Дев Пак ће бити онемогућен  |  {{price}}/мес.",
   "TariffUserAdjustmentScheduled": "Промена заказана: Прилагођавање корисника, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Промена заказана: Корисници {{fromCount}} → {{toCount}}  |  {{price}}/мес.",

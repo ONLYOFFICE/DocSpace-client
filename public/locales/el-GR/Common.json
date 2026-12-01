@@ -2522,6 +2522,7 @@
   "TariffPlan": "Πρόγραμμα τιμολόγησης",
   "TariffPlanAutoRenewedWithUpdate": "Το πρόγραμμα τιμολόγησης θα ανανεωθεί αυτόματα στις {{date}} με ενημερωμένες τιμές και προδιαγραφές",
   "TariffSuccessDetails": "Αποθηκευτικός χώρος: {{storage}} | {{price}} ανά μήνα",
+  "TariffSuccessDetailsYear": "Αποθηκευτικός χώρος: {{storage}} | {{price}} ανά έτος",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "Προγραμματισμένη αλλαγή: Χρήστες {{fromCount}} → {{toCount}}  |  Το Dev Pack θα απενεργοποιηθεί  |  {{price}}/μήνα",
   "TariffUserAdjustmentScheduled": "Προγραμματισμένη αλλαγή: Προσαρμογή χρηστών, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "Προγραμματισμένη αλλαγή: Χρήστες {{fromCount}} → {{toCount}}  |  {{price}}/μήνα",

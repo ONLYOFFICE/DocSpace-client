@@ -2522,6 +2522,7 @@
   "TariffPlan": "ගාස්තු සැලසුම",
   "TariffPlanAutoRenewedWithUpdate": "ටැරිෆ් සැලසුම යාවත්කාලීන මිල ගණන් සහ පිරිවිතරයන් සමඟ {{date}} දිනදී ස්වයංක්‍රීයව අලුත් කරනු ලැබේ",
   "TariffSuccessDetails": "ආචයනය: {{storage}} | මසකට {{price}}",
+  "TariffSuccessDetailsYear": "ආචයනය: {{storage}} | වසරකට {{price}}",
   "TariffUserAdjustmentDevPackDisableScheduledWithPrice": "වෙනස්කම සැලසුම් කර ඇත: පරිශීලකයින් {{fromCount}} → {{toCount}}  |  Dev Pack අක්‍රිය කරනු ලැබේ  |  {{price}}/මාසය",
   "TariffUserAdjustmentScheduled": "වෙනස්කම සැලසුම් කර ඇත: පරිශීලක සංශෝධනය, {{fromCount}} → {{toCount}}",
   "TariffUserAdjustmentScheduledWithPrice": "වෙනස්කම සැලසුම් කර ඇත: පරිශීලකයින් {{fromCount}} → {{toCount}}  |  {{price}}/මාසය",

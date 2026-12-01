@@ -700,7 +700,7 @@ export default inject(
     // The server does not push the `aiagent` count over the socket.
     void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
   },
-  onAgentDeleted: currentQuotaStore.refreshAIAgentsCount,
+  onAgentDeleted: () => currentQuotaStore.refreshAIAgentsCount(),
   // A new agent counts against the plan limit of the AI section rooms.
   // The count is read first: the socket does not send it, and the dialog
   // tells a used-up limit from an almost used-up one by it.

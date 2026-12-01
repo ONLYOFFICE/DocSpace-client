@@ -180,7 +180,10 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
     ? project.quotaLimit
     : currentQuotaStore.defaultAIAgentsQuota;
   const showQuota = isQuotaSet && initialQuota !== undefined;
-  const [quota, setQuota] = React.useState<number | undefined>(initialQuota);
+  // Only what the user typed: a field left alone keeps a new agent on the
+  // AI Chat default (the server stores a sent quota as a custom one), and an
+  // empty or zero field is no quota, as in the room dialog.
+  const [quota, setQuota] = React.useState<number | undefined>(undefined);
   const [isSaving, setIsSaving] = React.useState(false);
   // The tags, as the room dialog keeps them: the project's own, with the
   // portal's tags fetched for the input's suggestions.
@@ -311,8 +314,8 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
         // The cover goes as a room's does (CreateEditRoomStore): the id of
         // the built-in icon or "" for the initials, and the colour.
         logo: { color: `#${color}`, cover: coverIcon?.id ?? "", image },
-        // A new agent takes the quota shown; an edit sends it only when changed.
-        ...(showQuota && quota !== undefined && (!project || quota !== project.quotaLimit)
+        // Sent only when the user set one that differs from the current quota.
+        ...(showQuota && quota && (!project || quota !== project.quotaLimit)
           ? { quota }
           : {}),
         aiProject: {

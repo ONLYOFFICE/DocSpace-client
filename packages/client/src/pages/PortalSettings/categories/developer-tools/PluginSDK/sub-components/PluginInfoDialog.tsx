@@ -255,13 +255,13 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
             </div>
           </section>
 
-          {row.system && row.homePage ? (
+          {row.system && homePage ? (
             <Button
               icon={isBase ? <GithubLight /> : <GithubDark />}
               label={t("GoToRepo")}
               size={ButtonSize.small}
               scale
-              onClick={() => window.open(row.homePage, "_blank", "noopener")}
+              onClick={() => window.open(homePage, "_blank", "noopener")}
               testId="plugin_info_go_to_repo_button"
             />
           ) : null}

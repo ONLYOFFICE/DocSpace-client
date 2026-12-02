@@ -54,6 +54,7 @@ import {
   PLUGIN_SDK_PATH,
 } from "SRC_DIR/helpers/plugins/utils";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
+import { getHomePageUrl } from "SRC_DIR/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/utils";
 import { useStore } from "SRC_DIR/store/useStore";
 
 import styles from "./Plugins.module.scss";
@@ -83,41 +84,50 @@ const PluginSamples = () => {
         />
       ));
 
-    return systemPluginList.map((plugin) => (
-      <div
-        key={plugin.name}
-        className={styles.pluginListItem}
-        data-testid={`plugin_sample_${plugin.name}`}
-      >
-        <div className={styles.pluginListItemInfo}>
-          <img
-            className={styles.pluginLogo}
-            src={getPluginUrl(
-              plugin.url,
-              `/assets/${plugin.image}?hash=${getPluginHash(plugin)}`,
-            )}
-            alt=""
-          />
-          <div className={styles.pluginInfoContainer}>
-            <Text>{plugin.nameLocale}</Text>
-            <Text className={styles.description}>
-              {t("Common:VersionShort")} {plugin.version}
-            </Text>
+    return systemPluginList.map((plugin) => {
+      const homePage = getHomePageUrl(plugin.homePage);
+
+      return (
+        <div
+          key={plugin.name}
+          className={styles.pluginListItem}
+          data-testid={`plugin_sample_${plugin.name}`}
+        >
+          <div className={styles.pluginListItemInfo}>
+            <img
+              className={styles.pluginLogo}
+              src={getPluginUrl(
+                plugin.url,
+                `/assets/${plugin.image}?hash=${getPluginHash(plugin)}`,
+              )}
+              alt=""
+            />
+            <div className={styles.pluginInfoContainer}>
+              <Text>{plugin.nameLocale}</Text>
+              <Text className={styles.description}>
+                {t("Common:VersionShort")} {plugin.version}
+              </Text>
+            </div>
           </div>
+          <Text
+            className={styles.descriptionText}
+            title={plugin.descriptionLocale}
+          >
+            {plugin.descriptionLocale}
+          </Text>
+          {homePage ? (
+            <Button
+              icon={isBase ? <GithubLight /> : <GithubDark />}
+              onClick={() => window.open(homePage, "_blank", "noopener")}
+              scale
+              label={t("GoToRepo")}
+              size={ButtonSize.small}
+              testId={`${plugin.name}_go_to_repo_button`}
+            />
+          ) : null}
         </div>
-        <Text className={styles.descriptionText} title={plugin.descriptionLocale}>
-          {plugin.descriptionLocale}
-        </Text>
-        <Button
-          icon={isBase ? <GithubLight /> : <GithubDark />}
-          onClick={() => window.open(plugin.homePage, "_blank", "noopener")}
-          scale
-          label={t("GoToRepo")}
-          size={ButtonSize.small}
-          testId={`${plugin.name}_go_to_repo_button`}
-        />
-      </div>
-    ));
+      );
+    });
   };
 
   return (

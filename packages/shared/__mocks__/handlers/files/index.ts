@@ -44,6 +44,7 @@ import { filesUsedSpaceHandler } from "./filesUsedSpace";
 import {
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
 } from "./folder";
@@ -183,6 +184,7 @@ export {
   makeRoomLink,
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
   validatePublicRoomPasswordHandler,

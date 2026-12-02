@@ -186,7 +186,9 @@ export const KeySetupDialog = ({
         isLarge
       >
         <ModalDialog.Header>
-          <span id={titleId}>{title}</span>
+          <span id={titleId} className={styles.title}>
+            {title}
+          </span>
         </ModalDialog.Header>
 
         <ModalDialog.Body>

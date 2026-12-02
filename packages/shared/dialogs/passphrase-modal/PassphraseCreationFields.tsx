@@ -193,28 +193,30 @@ export const PassphraseCreationFields = ({
           />
         </FieldContainer>
 
-        <div
-          className={classNames(styles.lengthRule, styles[lengthRule])}
-          data-testid="passphrase_length_rule"
-          data-state={lengthRule}
-        >
-          {lengthRule === "met" ? (
-            <CheckIcon role="img" aria-label={t("Common:PassphraseRuleMet")} />
-          ) : null}
-          {lengthRule === "unmet" ? (
-            <CrossIcon
-              role="img"
-              aria-label={t("Common:PassphraseRuleNotMet")}
-            />
-          ) : null}
-          <Text as="span" fontSize="12px">
-            {t("Common:PassphraseMinLengthRule", {
-              min: PASSPHRASE_MIN_LENGTH,
-            })}
-          </Text>
-        </div>
+        <div className={styles.ruleRow}>
+          <div
+            className={classNames(styles.lengthRule, styles[lengthRule])}
+            data-testid="passphrase_length_rule"
+            data-state={lengthRule}
+          >
+            {lengthRule === "met" ? (
+              <CheckIcon role="img" aria-label={t("Common:PassphraseRuleMet")} />
+            ) : null}
+            {lengthRule === "unmet" ? (
+              <CrossIcon
+                role="img"
+                aria-label={t("Common:PassphraseRuleNotMet")}
+              />
+            ) : null}
+            <Text as="span" fontSize="12px">
+              {t("Common:PassphraseMinLengthRule", {
+                min: PASSPHRASE_MIN_LENGTH,
+              })}
+            </Text>
+          </div>
 
-        <PassphraseStrengthLine passphrase={passphrase} />
+          <PassphraseStrengthLine passphrase={passphrase} />
+        </div>
       </div>
 
       <FieldContainer

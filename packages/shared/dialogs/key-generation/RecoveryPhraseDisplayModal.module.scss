@@ -55,10 +55,8 @@
   padding: 8px;
   list-style: none;
   counter-reset: recovery-word;
-  background: var(--row-background-color);
   border-radius: 6px;
   border: 1px solid var(--divider-color);
-  font-family: "Roboto Mono", monospace;
   font-size: 13px;
   font-weight: 600;
   line-height: 20px;
@@ -73,8 +71,8 @@
 .phraseWord {
   counter-increment: recovery-word;
   padding: 4px 8px;
-  background: var(--background-color);
-  border-radius: 4px;
+  background: var(--drop-down-item-hover-color);
+  border-radius: 3px;
   white-space: nowrap;
 
   // The number is generated content, so it is neither selected nor copied.

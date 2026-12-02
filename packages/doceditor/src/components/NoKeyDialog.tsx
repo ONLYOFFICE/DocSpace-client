@@ -64,6 +64,7 @@ const NoKeyDialog = ({ accountLabel }: NoKeyDialogProps) => {
   const { t } = useTranslation(["Common"]);
   const { userId, refreshKeysFromServer } = useEncryptionKeysData();
   const [visible, setVisible] = React.useState(true);
+  const titleId = React.useId();
 
   const generate = useGenerateKeyFlow({
     userId,
@@ -84,10 +85,11 @@ const NoKeyDialog = ({ accountLabel }: NoKeyDialogProps) => {
         visible={visible}
         onClose={onClose}
         displayType={ModalDialogType.modal}
+        aria-labelledby={titleId}
         autoMaxHeight
       >
         <ModalDialog.Header>
-          {t("Common:EncryptedFileNoKeyTitle")}
+          <span id={titleId}>{t("Common:EncryptedFileNoKeyTitle")}</span>
         </ModalDialog.Header>
         <ModalDialog.Body>
           <Text>{t("Common:EncryptedFileNoKeyText")}</Text>

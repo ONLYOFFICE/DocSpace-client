@@ -40,6 +40,7 @@ import {
   filesSettingsHandler,
   openEditHandler,
   privacyroomKeysHandlers,
+  type PrivacyroomHandlerHandle,
   privateLinkVisitorHandlers,
 } from "@docspace/shared/__mocks__/handlers";
 import type { SetupServer } from "@docspace/shared/__mocks__/e2e";
@@ -104,6 +105,9 @@ const editorConfigs = (page: Page) =>
 const serveEncryptedFile = async (
   mockBoth: (...handlers: THandler[]) => void,
   port: string,
+  // Given: the user opening the file has registered no key; the handle
+  // reads the key they create.
+  userKeys?: { current: PrivacyroomHandlerHandle | null },
 ) => {
   const identity = await generateIdentityKeyPair();
   const serialized = await serializeIdentity(identity, PASSPHRASE, {
@@ -137,12 +141,16 @@ const serveEncryptedFile = async (
   });
 
   mockBoth(
-    ...privacyroomKeysHandlers(port, { initial: [myKey], userId: SELF_ID }),
+    ...privacyroomKeysHandlers(port, {
+      initial: userKeys ? [] : [myKey],
+      userId: SELF_ID,
+      handle: userKeys,
+    }),
     ...encryptedFilesHandlers(port, {
       roomId: ROOM_ID,
       ownerId: SELF_ID,
       currentUserId: SELF_ID,
-      callerKeys: [myKey],
+      callerKeys: userKeys ? [] : [myKey],
       roomUserKeys: [myKey],
       initialFiles: [
         {
@@ -313,6 +321,65 @@ test.describe("Private room editor", () => {
     await expect(passphrasePrompt(page)).toHaveCount(0);
     expect(await editorConfigs(page)).toEqual([]);
     expect(accessReads).toEqual([]);
+  });
+
+  test("User without a key creates one in the editor", async ({
+    page,
+    port,
+    baseUrl,
+    serverRequestInterceptor,
+    clientRequestInterceptor,
+  }) => {
+    test.slow();
+    const mockBoth = (...handlers: THandler[]) => {
+      serverRequestInterceptor.use(...handlers);
+      clientRequestInterceptor.use(...handlers);
+    };
+    mockBoth(filesSettingsHandler(port));
+    const keys: { current: PrivacyroomHandlerHandle | null } = {
+      current: null,
+    };
+    await serveEncryptedFile(mockBoth, port, keys);
+    await stubDocsApi(page);
+
+    await page.goto(`${baseUrl}/doceditor?fileId=${FILE_ID}`);
+
+    const noKey = page.getByRole("dialog", {
+      name: "You need an encryption key to open this file",
+    });
+    await expect(noKey).toBeVisible({ timeout: 15000 });
+    await expect(passphrasePrompt(page)).toHaveCount(0);
+    await noKey.getByTestId("no_key_dialog_create").click();
+
+    const setup = page.getByRole("dialog", { name: "Create encryption key" });
+    await setup.getByRole("button", { name: "Get started" }).click();
+    // A new passphrase has to pass the strength rules.
+    const newPassphrase = "Test-Horse-Battery-Staple-99!";
+    await page.getByLabel("Passphrase", { exact: true }).fill(newPassphrase);
+    await page
+      .getByLabel("Confirm passphrase", { exact: true })
+      .fill(newPassphrase);
+    await page
+      .getByRole("dialog", { name: "Create passphrase" })
+      .getByRole("button", { name: "Continue" })
+      .click();
+    const recovery = page.getByRole("dialog", {
+      name: "Save your recovery phrase",
+    });
+    const download = page.waitForEvent("download");
+    await recovery
+      .getByRole("button", { name: "Download", exact: true })
+      .click();
+    await download;
+    await recovery.locator("#recoveryPhraseAcknowledged").check();
+    await recovery
+      .getByRole("button", { name: "Create key", exact: true })
+      .click();
+
+    await expect
+      .poll(() => keys.current?.getKeys().length ?? 0, { timeout: 15000 })
+      .toBe(1);
+    await expect(noKey).toBeHidden({ timeout: 15000 });
   });
 });
 

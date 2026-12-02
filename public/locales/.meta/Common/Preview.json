@@ -3,7 +3,7 @@
   "content": "Preview",
   "content_en_sha1_hash": "f1fbb2b43dca281d0138f4fcc92543ad143ef0b1",
   "created_at": "2025-05-19T21:30:47.467Z",
-  "updated_at": "2026-11-27T15:01:39.851Z",
+  "updated_at": "2026-12-02T16:00:45.520Z",
   "comment": {
     "text": "This is a button label or tab title that allows users to view a preview of a document, template, or other content.",
     "is_auto": true,
@@ -30,8 +30,14 @@
       "module": "/packages/client"
     },
     {
+      "file_path": "/packages/client/src/pages/PrivateLink/PrivateLinkContent.tsx",
+      "line_number": 218,
+      "context": "window.open(getEditorAddress(link, file.id), \"_blank\");\n };\n \n const previewOption = {\n key: \"preview\",\n label: t(\"Common:Preview\"),\n icon: EyeReactSvgUrl,\n onClick: onPreview,\n dataTestId: `private_link_open_${file.id}`,\n };\n const downloadOption = {",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 428,
+      "line_number": 448,
       "context": "key: \"preview\",\n label:\n self.treeFoldersStore.isRecentFolder ||\n self.treeFoldersStore.isFavoritesFolder\n ? t(\"Common:Open\")\n : t(\"Common:Preview\"),\n icon: EyeReactSvgUrl,\n onClick: () => {\n // A skill is read as a skill, in the dialog of its instructions,\n // not as the Markdown file that holds it in the document editor.\n if (isSkillFile(item, self.selectedFolderStore)) {",
       "module": "/packages/client"
     },

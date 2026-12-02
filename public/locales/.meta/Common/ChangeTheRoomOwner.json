@@ -3,7 +3,7 @@
   "content": "Change the room owner",
   "content_en_sha1_hash": "5f42ce139e83e5ff11db6c8a0f00f2dda51b76df",
   "created_at": "2026-08-13T14:36:42.148Z",
-  "updated_at": "2026-11-27T15:01:39.745Z",
+  "updated_at": "2026-12-02T16:00:44.961Z",
   "comment": {
     "text": "Dialog title or panel header used when initiating the process of transferring room ownership.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(private)/_components/owner-change/PrivateChangeOwnerDialog.tsx",
-      "line_number": 112,
+      "line_number": 111,
       "context": "isPrivateRoom: true,\n roomId,\n userId: currentUserId,\n });\n \n const headerLabel = t(\"Common:ChangeTheRoomOwner\");\n const infoText = t(\"Common:PrivateOwnerEncryptionHint\");\n \n const onSubmit: TOnSubmit = async (\n users,\n _access,",
       "module": "/packages/sdk"
     },

@@ -3,7 +3,7 @@
   "content": "Neither your passphrase nor your recovery phrase is stored on the server. Nobody, administrators included, can restore them for you.",
   "content_en_sha1_hash": "88d94098965146a03c944d83cc6cf8b3ed35eec1",
   "created_at": "2026-12-02T10:00:30.381Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:46.285Z",
   "comment": {
     "text": "Note at the end of the first screen of the key setup dialog: neither the passphrase nor the recovery phrase is kept on the server, so nobody, not even an administrator, can restore them for the user. Two sentences.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
-      "line_number": 255,
+      "line_number": 257,
       "context": "</div>\n </div>\n ))}\n </dl>\n <Text fontSize=\"13px\" className={styles.notStored}>\n {t(\"Common:KeySetupNotStored\")}\n </Text>\n </div>\n ) : null}\n \n {step === \"passphrase\" ? (",
       "module": "/packages/shared"
     }

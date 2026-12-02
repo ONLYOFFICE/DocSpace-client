@@ -3,7 +3,7 @@
   "content": "Met",
   "content_en_sha1_hash": "e4028358c819349cde34da3eb48626ab9d11bf48",
   "created_at": "2026-12-02T10:00:42.618Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:46.312Z",
   "comment": {
     "text": "Name of the check icon beside the length rule under the field of a new passphrase, read by screen readers only: the rule is satisfied. One word or a short phrase.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/passphrase-modal/PassphraseCreationFields.tsx",
-      "line_number": 202,
+      "line_number": 203,
       "context": "className={classNames(styles.lengthRule, styles[lengthRule])}\n data-testid=\"passphrase_length_rule\"\n data-state={lengthRule}\n >\n {lengthRule === \"met\" ? (\n <CheckIcon role=\"img\" aria-label={t(\"Common:PassphraseRuleMet\")} />\n ) : null}\n {lengthRule === \"unmet\" ? (\n <CrossIcon\n role=\"img\"\n aria-label={t(\"Common:PassphraseRuleNotMet\")}",
       "module": "/packages/shared"
     }

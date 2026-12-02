@@ -109,7 +109,10 @@ What the code does today, read on the branch:
    `useMissingKeyMarks` already knows who has no key; `Item.js` asks it for
    the person of its row; a selected person the selector was not asked about
    is asked here. The rows of the list have a fixed height, so the line stands
-   where the type and the e-mail of the person do.
+   where the type and the e-mail of the person do and is one short line:
+   Common:NoKey and the e-mail. The sentence Common:NoEncryptionKeyMarkHint
+   is about 100 characters and would be cut in every language, so it is the
+   description of the line.
 
 10. **The editor mounts the shared key setup.** `Editor.tsx` shows a
     `ModalDialog` for `no-key`; Common:GenerateNewKey runs

@@ -337,7 +337,7 @@ const Item = ({
         </div>
 
         {hasNoKey ? (
-          <MissingKeyLine />
+          <MissingKeyLine email={email} />
         ) : !isGroup ? (
           <Text
             className={styles.aboutLabel}

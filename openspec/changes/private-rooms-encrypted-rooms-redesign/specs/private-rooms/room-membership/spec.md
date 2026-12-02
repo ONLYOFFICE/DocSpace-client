@@ -3,11 +3,11 @@
 ## ADDED Requirements
 
 ### Requirement: A selected invitee without a key carries the reason under the name
-The system SHALL show, in the list of selected invitees of the invite panel of a private room, under the name of each person who has no registered encryption key, a line with a warning icon and the sentence Common:NoEncryptionKeyMarkHint, before the invitation is sent and without a hover. The line SHALL NOT be told by colour alone and SHALL NOT promise an e-mail or later access. What follows the sending is unchanged.
+The system SHALL show, in the list of selected invitees of the invite panel of a private room, under the name of each person who has no registered encryption key, a line with a warning icon, Common:NoKey and the e-mail of the person, before the invitation is sent and without a hover. Common:NoEncryptionKeyMarkHint SHALL be the description of the line. The line SHALL NOT be told by colour alone and SHALL NOT promise an e-mail or later access. What follows the sending is unchanged.
 
 #### Scenario: Person without a key selected
 - **WHEN** the inviter adds a person who has no registered key to the list of the invite panel of a private room
-- **THEN** the row shows the line with Common:NoEncryptionKeyMarkHint under the name
+- **THEN** the row shows the line with Common:NoKey and the e-mail under the name, described by Common:NoEncryptionKeyMarkHint
 
 #### Scenario: Person with a key selected
 - **WHEN** the inviter adds a person who holds a key

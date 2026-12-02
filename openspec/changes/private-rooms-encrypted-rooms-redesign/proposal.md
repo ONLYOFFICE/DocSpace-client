@@ -51,7 +51,8 @@ Out of scope:
 - The sentence of the mockup that a person without a key gets an e-mail and
   sees the files later. Today such a person is left out of the invitation;
   inviting them ahead of their key is server work. The line under the name
-  keeps the present sentence, Common:NoEncryptionKeyMarkHint.
+  reads Common:NoKey with the e-mail, and carries the present sentence,
+  Common:NoEncryptionKeyMarkHint, as its description.
 - The name of the file in the unlock dialog of the editor. The name is read
   from the encrypted file with the key the dialog asks for.
 - A switch that turns the auto-lock off. The presets stay as they are.

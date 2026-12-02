@@ -42,15 +42,19 @@ import WarningIcon from "PUBLIC_DIR/images/danger.toast.react.svg";
 import styles from "../InvitePanel.module.scss";
 
 // Spec: private-rooms/room-membership, "A selected invitee without a key carries the reason under the name"
-const MissingKeyLine = () => {
+const MissingKeyLine = ({ email }: { email?: string }) => {
   const { t } = useTranslation(["Common"]);
-  const text = t("Common:NoEncryptionKeyMarkHint");
+  const reason = t("Common:NoKey");
 
   return (
-    <div className={styles.missingKeyLine} data-testid="invite_item_no_key">
+    <div
+      className={styles.missingKeyLine}
+      data-testid="invite_item_no_key"
+      title={t("Common:NoEncryptionKeyMarkHint")}
+    >
       <WarningIcon role="img" aria-label={t("Common:Warning")} />
-      <Text fontWeight={400} fontSize="12px" truncate title={text}>
-        {text}
+      <Text fontWeight={400} fontSize="12px" truncate>
+        {email ? `${reason} | ${email}` : reason}
       </Text>
     </div>
   );

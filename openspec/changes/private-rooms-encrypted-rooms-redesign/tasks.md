@@ -15,7 +15,7 @@
 
 ## 3. Empty section
 
-- [ ] 3.1 The empty section shown to a user who is no guest, whose key list is known and empty, in the unfiltered list, shows the illustration, Common:EncryptedRoomsNoKeyTitle, Common:EncryptedRoomsNoKeyDescription, Common:EncryptedRoomsNoKeyStart and the action Common:CreateEncryptionKey that opens key setup; in every other case the present empty state. Verify: a test next to `packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/EmptyViewContainer.utils.tsx` with cases "User without a key", "User with a key", "Guest", "Key list not known" and "Filtered list" (`cd packages/client && pnpm exec vitest run src/components/EmptyContainer`), and a case "Empty section without a key" in `packages/client/__tests__/private-rooms-section.spec.ts` in Docker that creates the key from the action.
+- [ ] 3.1 The empty section shown to a user who is no guest, whose key list is known and empty, in the unfiltered list, shows the illustration, Common:EncryptedRoomsNoKeyTitle, Common:EncryptedRoomsNoKeyDescription, Common:EncryptedRoomsNoKeyStart and the action Common:KeySetupTitle that opens key setup; in every other case the present empty state. Verify: a test next to `packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/EmptyViewContainer.utils.tsx` with cases "User without a key", "User with a key", "Guest", "Key list not known" and "Filtered list" (`cd packages/client && pnpm exec vitest run src/components/EmptyContainer`), and a case "Empty section without a key" in `packages/client/__tests__/private-rooms-section.spec.ts` in Docker that creates the key from the action.
 
 ## 4. Room, invite panel, editor
 

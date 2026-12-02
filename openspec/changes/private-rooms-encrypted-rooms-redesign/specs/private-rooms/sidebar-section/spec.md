@@ -22,18 +22,18 @@ The system SHALL name the section "Encrypted rooms" and a room of it an "encrypt
 - **THEN** the list opens at `/private/filter`
 
 ### Requirement: An empty section invites a user without a key to create one
-The system SHALL show, when the unfiltered section list is empty and the user's key list is known to hold no key, an empty state with an illustration, the title Common:EncryptedRoomsNoKeyTitle, the sentences Common:EncryptedRoomsNoKeyDescription and Common:EncryptedRoomsNoKeyStart, and one action, Common:CreateEncryptionKey, which opens key setup. It SHALL NOT be shown to a guest, while the key list is not known, or while the list holds a room. It SHALL NOT carry a link to a help page.
+The system SHALL show, when the unfiltered section list is empty and the user's key list is known to hold no key, an empty state with an illustration, the title Common:EncryptedRoomsNoKeyTitle, the sentences Common:EncryptedRoomsNoKeyDescription and Common:EncryptedRoomsNoKeyStart, and one action, Common:KeySetupTitle, which opens key setup. It SHALL NOT be shown to a guest, while the key list is not known, or while the list holds a room. It SHALL NOT carry a link to a help page.
 
 #### Scenario: User without a key and without rooms
 - **WHEN** a user who holds no key opens an empty list of the section
-- **THEN** the empty state shows the title, both sentences and Common:CreateEncryptionKey, and no create-room action
+- **THEN** the empty state shows the title, both sentences and Common:KeySetupTitle, and no create-room action
 
 #### Scenario: Key created from the empty state
-- **WHEN** the user presses Common:CreateEncryptionKey and completes key setup
+- **WHEN** the user presses Common:KeySetupTitle and completes key setup
 - **THEN** the empty state of "Section empty state" replaces this one without a page reload
 
 #### Scenario: Key setup closed
-- **WHEN** the user presses Common:CreateEncryptionKey and closes key setup before its last step
+- **WHEN** the user presses Common:KeySetupTitle and closes key setup before its last step
 - **THEN** the empty state stays as it was and no key is registered
 
 #### Scenario: User without a key in a room

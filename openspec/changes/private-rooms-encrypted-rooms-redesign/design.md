@@ -148,7 +148,6 @@ New keys of `Common.json` (English values):
 | EncryptedRoomsNoKeyTitle | Encrypt your most sensitive files |
 | EncryptedRoomsNoKeyDescription | Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them. |
 | EncryptedRoomsNoKeyStart | To start, create your encryption key. It takes two steps. |
-| CreateEncryptionKey | Create encryption key |
 | EncryptedFileNoKeyTitle | You need an encryption key to open this file |
 | EncryptedFileNoKeyText | This document is in an encrypted room. Create your encryption key to work with the files of encrypted rooms. |
 

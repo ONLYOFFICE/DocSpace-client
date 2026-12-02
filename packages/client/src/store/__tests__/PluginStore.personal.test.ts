@@ -717,6 +717,65 @@ describe("handlePluginStateChange", () => {
 
     expect(api.plugins.getPlugin).toHaveBeenCalledWith(NAME);
   });
+
+  it("keeps a portal plugin switched off elsewhere while the portal still has it", async () => {
+    const store = withLoadedPlugin(false);
+
+    await store.handlePluginStateChange({ webPluginName: NAME, enabled: false });
+
+    expect(store.plugins).toHaveLength(1);
+    expect(api.plugins.getPersonalPlugins).not.toHaveBeenCalled();
+  });
+
+  it.each([true, false])(
+    "drops a portal plugin deleted elsewhere and loads the personal copy it shadowed (portal plugin on: %s)",
+    async (portalOn) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => "" }),
+      );
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      const own = {
+        name: NAME,
+        pluginName: "Hello",
+        enabled: true,
+        personal: true,
+        scopes: "",
+        url: "https://portal.test/plugins/hello/plugin.js",
+        version: "1.0.0",
+        runtime: "module",
+      } as unknown as TAPIPlugin;
+      const store = withLoadedPlugin(false);
+
+      runInAction(() => {
+        store.plugins[0].enabled = portalOn;
+      });
+      vi.mocked(api.plugins.getPlugin).mockRejectedValueOnce({
+        response: { status: 404 },
+      });
+      vi.mocked(api.plugins.getPersonalPlugins)
+        .mockResolvedValueOnce([own])
+        .mockResolvedValueOnce([own]);
+
+      try {
+        await store.handlePluginStateChange({
+          webPluginName: NAME,
+          enabled: false,
+        });
+
+        await vi.waitFor(() =>
+          expect(store.plugins.map((p) => [p.name, !!p.personal])).toEqual([
+            [NAME, true],
+          ]),
+        );
+      } finally {
+        vi.unstubAllGlobals();
+        consoleError.mockRestore();
+      }
+    },
+  );
 });
 
 describe("handlePersonalPluginStateChange", () => {
@@ -862,6 +921,28 @@ describe("handlePersonalPluginStateChange", () => {
 
     expect(store.plugins.map((p) => p.name)).toContain("own");
     expect(store.reloadRequiredPlugins).toEqual(["own"]);
+  });
+
+  it("loads no plugin added in another tab once the paid period is over", async () => {
+    withoutPluginScripts();
+
+    const store = withLoadedPlugin(false);
+
+    Object.assign(
+      (store as unknown as { currentTariffStatusStore: object })
+        .currentTariffStatusStore,
+      { isNotPaidPeriod: true },
+    );
+    vi.mocked(api.plugins.getPersonalPlugins).mockResolvedValueOnce([
+      ownModulePlugin(),
+    ]);
+
+    await store.handlePersonalPluginStateChange({
+      webPluginName: "own",
+      enabled: true,
+    });
+
+    expect(store.plugins.map((p) => p.name)).not.toContain("own");
   });
 
   it("takes the settings saved in another tab, so a later switch keeps them", async () => {

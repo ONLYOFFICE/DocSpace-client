@@ -516,7 +516,11 @@ class PluginStore {
       return;
     }
 
-    if (this.plugins.some((p) => !p.personal && clashesWith(own, p))) return;
+    if (
+      this.isNotPaidPeriod ||
+      this.plugins.some((p) => !p.personal && clashesWith(own, p))
+    )
+      return;
 
     if (!own.enabled) {
       await this.trackPluginLoad(loadKey, this.loadPlugin(own, true)).catch(
@@ -588,7 +592,8 @@ class PluginStore {
 
   // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
   // one made outside this tab (another session, an AI agent calling the API). A plugin this tab holds is only switched
-  // on or off; one it does not hold yet, and is not loading already, is read from the portal and loaded.
+  // on or off, and dropped when a switch-off turns out to be its deletion; one it does not hold yet, and is not loading
+  // already, is read from the portal and loaded.
   handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
 
@@ -597,11 +602,14 @@ class PluginStore {
     );
 
     if (plugin) {
-      if (plugin.enabled === enabled) return;
+      if (plugin.enabled !== enabled)
+        await (enabled
+          ? this.activatePlugin(webPluginName)
+          : this.deactivatePlugin(webPluginName));
 
-      return enabled
-        ? this.activatePlugin(webPluginName)
-        : this.deactivatePlugin(webPluginName);
+      if (!enabled) await this.dropDeletedPortalPlugin(plugin);
+
+      return;
     }
 
     const loadKey = getPluginLoadKey(webPluginName, false);
@@ -629,6 +637,36 @@ class PluginStore {
     } finally {
       this.pluginLoads.delete(name);
     }
+  };
+
+  private dropDeletedPortalPlugin = async (plugin: TPlugin) => {
+    try {
+      await api.plugins.getPlugin(plugin.name);
+
+      return;
+    } catch (e) {
+      if ((e as { response?: { status?: number } })?.response?.status !== 404)
+        return;
+    }
+
+    if (plugin.enabled || !this.plugins.includes(plugin)) return;
+
+    runInAction(() => {
+      this.plugins = this.plugins.filter((p) => p !== plugin);
+    });
+
+    if (
+      this.settingsStore.pluginOptions?.personal === false ||
+      this.userStore.user?.isVisitor
+    )
+      return;
+
+    await this.enqueue(async () => {
+      if ((await this.fetchPersonalPlugins(false)) === "failed") return;
+
+      for (const own of this.personalPlugins)
+        if (clashesWith(own, plugin)) this.queuePersonalChange(own.name);
+    }, `[Plugin: ${plugin.name}] Personal plugin change failed:`);
   };
 
   private loadPluginFromPortal = async (name: string) => {

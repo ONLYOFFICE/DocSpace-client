@@ -43,6 +43,7 @@ import type {
 } from "@onlyoffice/apps-ui-kit/media-viewer/MediaViewer.types";
 import { getPlaylist } from "@onlyoffice/apps-ui-kit/media-viewer/utils/getPlaylist";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import type { TFile } from "@docspace/shared/api/files/types";
 import { triggerFileDownload } from "@docspace/shared/services/private-room/encrypted-download";
@@ -114,9 +115,9 @@ const VisitorMediaViewer = ({ t, link, files, fileId, names, onClose }: Props) =
         .then((decrypted) =>
           triggerFileDownload(decrypted, names[file.id as number] ?? decrypted.name),
         )
-        .catch(() => undefined);
+        .catch(() => toastr.error(t("Common:PrivateLinkDecryptFailed")));
     },
-    [decrypt, names],
+    [decrypt, names, t],
   );
 
   const onDownload = useCallback(

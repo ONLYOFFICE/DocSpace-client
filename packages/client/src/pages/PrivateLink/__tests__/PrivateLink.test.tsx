@@ -87,6 +87,7 @@ type TViewerProps = {
   currentFileId: number;
   resolveTitle: (item: { id: number; title: string }) => string;
   decryptFile: (params: object) => Promise<{ fileName?: string } | null>;
+  onClickDownload: (file: object) => void;
   onClose: () => void;
 };
 const viewer = vi.hoisted(() => ({ props: null as TViewerProps | null }));
@@ -306,6 +307,37 @@ describe("A visitor opens an external link without an account", () => {
       ),
     );
     expect(triggerFileDownload).not.toHaveBeenCalled();
+  });
+
+  it("Download from the viewer cannot be decrypted", async () => {
+    visitor.openVisitorLink.mockResolvedValue({
+      state: "open",
+      link,
+      status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
+    });
+    const image = {
+      id: 31,
+      title: "stored-image",
+      fileExst: ".png",
+      viewUrl: "/img",
+      viewAccessibility: { ImageView: true },
+    };
+    getFolder.mockResolvedValue({ folders: [], files: [image] });
+    visitor.readVisitorFileName.mockResolvedValue("Photo.png");
+    visitor.decryptVisitorFile.mockRejectedValue(new Error("Network Error"));
+    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    await userEvent.click(await screen.findByText("Photo.png"));
+    await screen.findByTestId("media_viewer");
+
+    viewer.props?.onClickDownload(image);
+
+    await waitFor(() =>
+      expect(toastr.error).toHaveBeenCalledWith(
+        "Common:PrivateLinkDecryptFailed",
+      ),
+    );
+    expect(triggerFileDownload).not.toHaveBeenCalled();
+    expect(screen.getByTestId("media_viewer")).toBeInTheDocument();
   });
 
   it("Folder left while it loads", async () => {

@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Kysy joka kerta",
   "CancellaionNotification": "Älä näytä peruutusilmoitusta enää",
+  "ConfigureFileOpeningDescription": "Valitse, miten haluat avata toimistotiedostot, kun käsittelet niitä mobiiliselaimessa.",
   "DefaultHomepage": "Oletusetusivu",
   "GroupByRooms": "Ryhmittele huoneittain",
-  "OpenDocumentsOnMobile": "Asiakirjojen avaaminen mobiililaitteilla",
-  "OpenInMobileApp": "Mobiilisovelluksessa",
-  "OpenInMobileBrowser": "Selaimessa",
   "OpenSameTab": "Avaa editorit samassa välilehdessä",
   "ShowQuickActions": "Näytä pikatoiminnot"
 }

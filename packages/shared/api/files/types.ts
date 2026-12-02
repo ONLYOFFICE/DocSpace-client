@@ -41,6 +41,7 @@ import type {
   TPathParts,
 } from "../../types";
 import type {
+  DeepLinkType,
   DistributedTaskStatus,
   EmployeeActivationStatus,
   EmployeeStatus,
@@ -401,6 +402,13 @@ export type TFilesSettings = {
   organizeRoomsGrouping: boolean;
   /** Whether the quick actions banner is shown (see PUT files/showquickactions). */
   showQuickActions: boolean;
+  /**
+   * How this user opens documents in a mobile browser (see PUT
+   * files/deepLinkHandlingMode). Applies only while the portal mode
+   * (GET settings/deeplink) is `DeepLinkType.Choice`. Absent on portals whose
+   * server predates the setting.
+   */
+  deepLinkHandlingMode?: DeepLinkType;
   /** Whether the room lifetime confirmation dialog is hidden (see PUT files/hideconfirmroomlifetime). */
   hideConfirmRoomLifetime?: boolean;
   /** Whether the cancel-operation confirmation dialog is hidden (see PUT files/hideconfirmcanceloperation). */

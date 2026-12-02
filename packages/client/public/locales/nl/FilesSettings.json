@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Elke keer vragen",
   "CancellaionNotification": "Annuleringsmelding niet meer weergeven",
+  "ConfigureFileOpeningDescription": "Kies hoe u Office-bestanden wilt openen wanneer u ermee werkt in een mobiele browser.",
   "DefaultHomepage": "Standaard homepage",
   "GroupByRooms": "Groepeer op kamers",
-  "OpenDocumentsOnMobile": "Documenten openen op mobiele apparaten",
-  "OpenInMobileApp": "In de mobiele app",
-  "OpenInMobileBrowser": "In de browser",
   "OpenSameTab": "Editors in hetzelfde tabblad openen",
   "ShowQuickActions": "Snelle acties tonen"
 }

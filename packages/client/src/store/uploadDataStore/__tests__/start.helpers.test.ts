@@ -264,7 +264,12 @@ describe("handleUploadConflictsImpl", () => {
 
       expect(filesApi.getFolder).toHaveBeenCalledWith(
         1,
-        expect.objectContaining({ search: "agenda", withSubfolders: false }),
+        expect.objectContaining({
+          search: "agenda",
+          withSubfolders: false,
+          sortBy: "DateAndTimeCreation",
+          sortOrder: "ascending",
+        }),
       );
       expect(data.versionTarget).toEqual({
         title: "Agenda.docx",

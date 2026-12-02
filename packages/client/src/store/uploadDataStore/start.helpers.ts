@@ -46,7 +46,12 @@ import type { TFolder } from "@docspace/shared/api/files/types";
 import { getVersionTarget } from "SRC_DIR/helpers/versionTarget";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
-import { FileStatus, FilterType, RoomsType } from "@docspace/shared/enums";
+import {
+  FileStatus,
+  FilterType,
+  RoomsType,
+  SortByFieldName,
+} from "@docspace/shared/enums";
 import { requireUnlock } from "@docspace/shared/services/encryption/secret-storage";
 import i18n from "../../i18n";
 import {
@@ -411,16 +416,14 @@ async function findVersionTarget(
   title: string,
   folderInfo: TFolder,
 ) {
-  const { providerItem, providerKey } = folderInfo as TFolder & {
-    providerItem?: boolean;
-    providerKey?: string;
-  };
-  if (providerItem || providerKey) return null;
+  if (folderInfo.providerItem || folderInfo.providerKey) return null;
 
   const filter = FilesFilter.getDefault({ pageCount: 100 });
   filter.search = title.replace(/\.[^.]+$/, "") || title;
   filter.filterType = FilterType.FilesOnly;
   filter.withSubfolders = false;
+  filter.sortBy = SortByFieldName.CreationDate;
+  filter.sortOrder = "ascending";
 
   try {
     const { files } = await getFolder(folderId, filter);

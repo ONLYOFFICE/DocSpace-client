@@ -1836,6 +1836,7 @@
   "OverduePaymentBlockedAfter": "Gecikmiş ödəniş: {{price}} | {{date}} tarixindən sonra bloklanacaq",
   "Overview": "Ümumi Baxış",
   "OverwriteDescription": "Yeni fayl mövcud faylı yeni versiya kimi əvəz edəcək.",
+  "OverwriteSameNameDescription": "Yeni fayl mövcud faylı yeni versiya kimi əvəz edəcək. Burada bu adda bir neçə fayl var: versiya ən əvvəl yaradılmış fayla, «{{fileName}}», {{date}} əlavə olunacaq.",
   "OverwriteTitle": "Versiya yenilənməsi ilə üzərinə yazma",
   "Owner": "Sahibi",
   "OwnerCandidatesLoadFailed": "Otaq üzvlərini yükləmək mümkün olmadı, buna görə indi yeni sahib seçmək olmur. Paneli bağlayın və yenidən cəhd edin.",

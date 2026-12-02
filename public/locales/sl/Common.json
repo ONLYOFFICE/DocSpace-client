@@ -1836,6 +1836,7 @@
   "OverduePaymentBlockedAfter": "Zapadlo plačilo: {{price}} | Blokada po {{date}}",
   "Overview": "Pregled",
   "OverwriteDescription": "Nova datoteka bo zamenjala obstoječo kot nova različica.",
+  "OverwriteSameNameDescription": "Nova datoteka bo zamenjala obstoječo kot nova različica. Tukaj je več datotek s tem imenom: različica bo dodana tisti, ki je bila ustvarjena prva, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Prepišite s posodobitvijo različice",
   "Owner": "Lastnik",
   "OwnerCandidatesLoadFailed": "Članov sobe ni bilo mogoče naložiti, zato zdaj ni mogoče izbrati novega lastnika. Zaprite ploščo in poskusite znova.",

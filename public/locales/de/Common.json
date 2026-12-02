@@ -1836,6 +1836,7 @@
   "OverduePaymentBlockedAfter": "Überfällige Zahlung: {{price}} | Sperrung nach dem {{date}}",
   "Overview": "Übersicht",
   "OverwriteDescription": "Die neue Datei wird die vorhandene Datei als neue Version ersetzen.",
+  "OverwriteSameNameDescription": "Die neue Datei wird die vorhandene Datei als neue Version ersetzen. Hier gibt es mehrere Dateien mit diesem Namen: Die Version wird der zuerst erstellten hinzugefügt, «{{fileName}}», vom {{date}}.",
   "OverwriteTitle": "Überschreiben mit Versions-Update",
   "Owner": "Besitzer",
   "OwnerCandidatesLoadFailed": "Die Mitglieder des Raums konnten nicht geladen werden, daher kann gerade kein neuer Besitzer ausgewählt werden. Schließen Sie das Panel und versuchen Sie es erneut.",

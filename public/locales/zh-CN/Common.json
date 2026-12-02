@@ -1836,6 +1836,7 @@
   "OverduePaymentBlockedAfter": "逾期付款：{{price}} | {{date}} 之后封锁",
   "Overview": "概览",
   "OverwriteDescription": "文件与同名文件将作为不同版本存在。",
+  "OverwriteSameNameDescription": "新文件将作为新版本替换现有文件。此处有多个同名文件：该版本将添加到最先创建的文件«{{fileName}}»（{{date}}）。",
   "OverwriteTitle": "使用版本更新覆盖",
   "Owner": "所有者",
   "OwnerCandidatesLoadFailed": "无法加载房间成员，因此现在无法选择新的所有者。请关闭面板后重试。",

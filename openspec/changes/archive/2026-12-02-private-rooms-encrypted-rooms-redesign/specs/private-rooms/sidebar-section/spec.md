@@ -51,7 +51,7 @@ The system SHALL show, when the unfiltered section list is empty and the user's 
 ## MODIFIED Requirements
 
 ### Requirement: Section empty state
-The system SHALL show the Private section empty state when the unfiltered section list is empty and the user holds an encryption key, is a guest, or the user's key list is not known, with the title EmptyView:EmptyRootPrivateRoomsTitle and the illustration of an empty private room. Users who may create rooms SHALL see Common:PrivateRoomsListEmptyDescription and one action, Common:CreatePrivateRoom; other users SHALL see EmptyView:EmptyRootPrivateRoomsUserDescription and no action. An empty filtered list SHALL show the standard nothing-found view.
+The system SHALL show the section empty state when the unfiltered list is empty and the user holds a key, is a guest, or the key list is not known, titled EmptyView:EmptyRootPrivateRoomsTitle, with the empty room illustration. Users who may create rooms SHALL see Common:PrivateRoomsListEmptyDescription and one action, Common:CreatePrivateRoom; others SHALL see EmptyView:EmptyRootPrivateRoomsUserDescription and no action. An empty filtered list SHALL show the nothing-found view.
 
 #### Scenario: Room admin without private rooms
 - **WHEN** a room admin opens an empty Private list

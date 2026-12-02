@@ -143,7 +143,7 @@ The system SHALL display the 24-word recovery phrase after key generation as a n
 - **THEN** the kit lists the same 24 words with the same position numbers
 
 ### Requirement: Recovery phrase save actions carry icons
-The system SHALL show the download action of the recovery phrase as a button with an icon before its label (Common:Download), and the print and copy actions (Common:RecoveryKitPrint, Common:CopyToClipboard) as links without an icon. The label of the download action SHALL NOT name a file format. The three actions SHALL stand in one row where their labels fit and wrap to further rows where they do not. The icon SHALL have the colour of its label, in the light and the dark theme and while the action is disabled, and SHALL NOT be the name of the action for assistive technology.
+The system SHALL show the download action of the recovery phrase as a button with an icon before its label (Common:Download), and the print and copy actions (Common:RecoveryKitPrint, Common:CopyToClipboard) as links without an icon. Its label SHALL NOT name a file format. The actions SHALL stand in one row and wrap where their labels do not fit. The icon SHALL have the colour of its label in both themes and while the action is disabled, and SHALL NOT name the action for assistive technology.
 
 #### Scenario: Icons shown
 - **WHEN** the recovery phrase is shown
@@ -214,7 +214,7 @@ While the user's key is locked, the system SHALL show under the key a primary ac
 - **THEN** no unlock action is shown
 
 ### Requirement: Reset all keys with a typed token
-The system SHALL offer the action Common:ResetKey, in a block of its own at the end of Keys management headed Common:ResetEncryptionKeysTitle with the warning Common:ResetEncryptionKeysHint, to a user who lost both passphrase and recovery phrase; it SHALL require typing the localized token (Common:ResetEncryptionKeysConfirmationToken, compared trimmed and case-insensitively), then read the user's key list from the server, delete every envelope it lists, unused ones included, lock the identity and refresh the list.
+The system SHALL offer Common:ResetKey, in a block at the end of Keys management headed Common:ResetEncryptionKeysTitle with the warning Common:ResetEncryptionKeysHint, to a user who lost both passphrase and recovery phrase; it SHALL require typing the localized token (Common:ResetEncryptionKeysConfirmationToken, compared trimmed and case-insensitively), then read the key list from the server, delete every envelope it lists, unused ones included, lock the identity and refresh the list.
 
 #### Scenario: Token mismatch
 - **WHEN** the typed text does not match the token

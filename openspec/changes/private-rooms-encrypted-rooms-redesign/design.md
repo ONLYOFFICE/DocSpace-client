@@ -107,7 +107,9 @@ What the code does today, read on the branch:
 
 9. **The line of a selected invitee reads the keys the selector read.**
    `useMissingKeyMarks` already knows who has no key; `Item.js` asks it for
-   the person of its row. No further request is made.
+   the person of its row; a selected person the selector was not asked about
+   is asked here. The rows of the list have a fixed height, so the line stands
+   where the type and the e-mail of the person do.
 
 10. **The editor mounts the shared key setup.** `Editor.tsx` shows a
     `ModalDialog` for `no-key`; Common:GenerateNewKey runs
@@ -156,6 +158,7 @@ Reworded values of existing keys:
 | Key | New value |
 |-----|-----------|
 | Private | Encrypted rooms |
+| PrivateRoomType | Encrypted |
 | KeySetupKeyDescription | Encrypts the files you keep in encrypted rooms. It belongs to your account, so it works wherever you sign in. |
 | KeySetupNotStored | Neither your passphrase nor your recovery phrase is stored on the server. Nobody, administrators included, can restore them for you. |
 | KeySetupRecoveryDescription | 24 words that restore access to your key if you forget the passphrase. You see them only once. |

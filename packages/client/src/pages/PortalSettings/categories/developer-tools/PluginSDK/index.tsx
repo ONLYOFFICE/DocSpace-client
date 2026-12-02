@@ -38,7 +38,11 @@ import { observer } from "mobx-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
+import {
+  Link,
+  LinkTarget,
+  LinkType,
+} from "@onlyoffice/apps-ui-kit/components/link";
 import { RowsSkeleton } from "@onlyoffice/apps-ui-kit/components/rows";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -58,7 +62,10 @@ import {
   readPluginManifest,
   type TPluginManifest,
 } from "SRC_DIR/helpers/plugins/manifest";
-import { getPluginRows, isPluginRowChecked } from "SRC_DIR/helpers/plugins/rows";
+import {
+  getPluginRows,
+  isPluginRowChecked,
+} from "SRC_DIR/helpers/plugins/rows";
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
 import { useStore } from "SRC_DIR/store/useStore";
@@ -375,9 +382,6 @@ const PluginSDK = () => {
   return (
     <div className={styles.container}>
       <div className={styles.description}>
-        <Text fontSize="16px" fontWeight={700} lineHeight="22px">
-          {t("ExpandFunctionality")}
-        </Text>
         <Text
           className={styles.secondaryText}
           fontSize="13px"
@@ -505,3 +509,4 @@ const PluginSDK = () => {
 };
 
 export default observer(PluginSDK);
+

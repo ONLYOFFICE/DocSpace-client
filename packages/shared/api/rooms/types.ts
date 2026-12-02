@@ -405,6 +405,8 @@ export enum FeedActionKeys {
   SkillSetRenamed = "SkillSetRenamed",
   KnowledgeBaseCreated = "KnowledgeBaseCreated",
   KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
+  SkillSetCopied = "SkillSetCopied",
+  KnowledgeBaseCopied = "KnowledgeBaseCopied",
 }
 
 export type CapitalizedFeedAction = Capitalize<FeedAction>;

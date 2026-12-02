@@ -235,6 +235,16 @@ export const feedInfo = [
     actionType: FeedAction.Copy,
   },
   {
+    key: FeedActionKeys.SkillSetCopied,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Copy,
+  },
+  {
+    key: FeedActionKeys.KnowledgeBaseCopied,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Copy,
+  },
+  {
     key: FeedActionKeys.RoomWatermarkSet,
     targetType: FeedTarget.Room,
     actionType: FeedAction.Create,

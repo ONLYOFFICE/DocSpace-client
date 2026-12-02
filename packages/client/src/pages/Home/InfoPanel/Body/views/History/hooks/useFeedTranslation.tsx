@@ -252,6 +252,40 @@ export const useFeedTranslation = (
             }}
           />
         );
+      case FeedActionKeys.SkillSetCopied:
+        return (
+          <Trans
+            t={t}
+            ns="Common"
+            i18nKey="HistorySkillSetCopied"
+            values={{ roomTitle: (feed.data as TFeedData).title }}
+            components={{
+              1: (
+                <strong
+                  key={(feed.data as TFeedData).title}
+                  title={(feed.data as TFeedData).title}
+                />
+              ),
+            }}
+          />
+        );
+      case FeedActionKeys.KnowledgeBaseCopied:
+        return (
+          <Trans
+            t={t}
+            ns="Common"
+            i18nKey="HistoryKnowledgeBaseCopied"
+            values={{ roomTitle: (feed.data as TFeedData).title }}
+            components={{
+              1: (
+                <strong
+                  key={(feed.data as TFeedData).title}
+                  title={(feed.data as TFeedData).title}
+                />
+              ),
+            }}
+          />
+        );
       case FeedActionKeys.RoomRenamed:
         return (
           <Trans

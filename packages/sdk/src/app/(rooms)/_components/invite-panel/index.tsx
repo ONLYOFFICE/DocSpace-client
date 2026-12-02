@@ -1155,6 +1155,11 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       </ModalDialog.Header>
       <ModalDialog.Body>
         <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
+          {bodyInvitePanel}
+        </PrivateRoomInviteContext.Provider>
+      </ModalDialog.Body>
+      <ModalDialog.Footer>
+        <div className={styles.footerColumn}>
           <div
             role="status"
             data-testid="invite_panel_not_invited"
@@ -1166,11 +1171,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
               </Text>
             ))}
           </div>
-          {bodyInvitePanel}
-        </PrivateRoomInviteContext.Provider>
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <>
+          <div className={styles.footerButtons}>
           <Button
             className="send-invitation"
             scale
@@ -1191,7 +1192,8 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
             isDisabled={isLoading}
             testId="invite_panel_cancel_button"
           />
-        </>
+          </div>
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

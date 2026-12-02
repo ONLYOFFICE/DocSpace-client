@@ -337,7 +337,9 @@ describe("InvitePanel of a private room", () => {
     const block = find("invite_panel_not_invited");
     expect(block?.getAttribute("role")).toBe("status");
     expect(block?.textContent).toContain("Common:EncryptedInviteNoKey");
-    expect(find("invite_panel_send_button")).not.toBeNull();
+    expect(
+      block?.nextElementSibling?.contains(find("invite_panel_send_button")),
+    ).toBe(true);
     expect(mocks.setRoomSecurity).not.toHaveBeenCalled();
     expect(onInviteSubmitted).not.toHaveBeenCalled();
     expect(mocks.toastr.warning).not.toHaveBeenCalled();

@@ -590,6 +590,7 @@ describe("Plugin SDK page", () => {
       "u2",
       "theirs",
       false,
+      expect.any(Function),
     );
 
     await act(async () => finish());

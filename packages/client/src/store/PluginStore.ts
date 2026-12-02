@@ -979,7 +979,12 @@ class PluginStore {
     }
   };
 
-  updateUserPlugin = async (userId: string, name: string, enabled: boolean) => {
+  updateUserPlugin = async (
+    userId: string,
+    name: string,
+    enabled: boolean,
+    t?: TTranslation,
+  ) => {
     try {
       await api.plugins.updateMemberPlugin(userId, name, enabled);
 
@@ -990,6 +995,11 @@ class PluginStore {
           ),
         );
       });
+
+      if (t)
+        toastr.success(
+          enabled ? t("Common:PluginEnabled") : t("Common:PluginDisabled"),
+        );
     } catch (e) {
       toastr.error(e as TData);
 

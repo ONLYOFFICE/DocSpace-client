@@ -291,7 +291,7 @@ const PluginSDK = () => {
     try {
       if (row.owner === "member") {
         if (row.createBy)
-          await updateUserPlugin(row.createBy.id, row.name, enabled);
+          await updateUserPlugin(row.createBy.id, row.name, enabled, t);
         return;
       }
 

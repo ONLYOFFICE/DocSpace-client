@@ -1579,6 +1579,18 @@ describe("users' plugins for an administrator", () => {
     return { store, settingsStore };
   };
 
+  it("tells the administrator a member's plugin was switched off or on", async () => {
+    const { store } = withUsersPlugins();
+
+    await store.updateUserPlugin("u1", NAME, false, t);
+    await store.updateUserPlugin("u1", NAME, true, t);
+
+    expect(vi.mocked(toastr.success).mock.calls).toEqual([
+      ["Common:PluginDisabled"],
+      ["Common:PluginEnabled"],
+    ]);
+  });
+
   it("reads the plugins of all users and marks them read", async () => {
     const { store } = withUsersPlugins();
 

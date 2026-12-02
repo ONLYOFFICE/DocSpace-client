@@ -44,6 +44,7 @@ import {
   privacyroomKeysHandlers,
   roomListHandler,
   selfActivationStatusHandler,
+  selfHandlerWithCulture,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
@@ -819,6 +820,35 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
       "keys-management",
       "delete-key-warning.png",
     ]);
+  });
+
+  test("Delete warning keeps its buttons inside the dialog in Greek", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(selfHandlerWithCulture(TEST_PORT, "el-GR"), ...oneKey());
+    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page
+      .locator("[class*='keyItemActions']")
+      .first()
+      .getByTestId("icon-button")
+      .nth(2)
+      .click({ timeout: 15_000 });
+
+    const dialog = page.getByRole("dialog");
+    const confirm = dialog.getByRole("button").nth(-2);
+    const cancel = dialog.getByRole("button").last();
+    await expect(confirm).toBeEnabled({ timeout: 10_000 });
+
+    const bottomOf = async (locator: Locator) => {
+      const box = await locator.boundingBox();
+      expect(box).not.toBeNull();
+      return box ? box.y + box.height : 0;
+    };
+    const dialogBottom = await bottomOf(dialog);
+    expect(await bottomOf(confirm)).toBeLessThanOrEqual(dialogBottom);
+    expect(await bottomOf(cancel)).toBeLessThanOrEqual(dialogBottom);
   });
 });
 

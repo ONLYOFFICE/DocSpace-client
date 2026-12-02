@@ -888,6 +888,14 @@ test.describe("Profile > Keys Management: keyboard only", () => {
       // Continue, which leads to the passphrase.
       const explanation = page.getByRole("dialog", { name: "Create encryption key" });
       await expect(explanation).toBeVisible({ timeout: 5_000 });
+      // Tab is pressed once the focus has moved into the dialog.
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => !!document.activeElement?.closest('[role="dialog"]'),
+          ),
+        )
+        .toBe(true);
       await page.keyboard.press("Tab");
       await expect(
         explanation.getByRole("button", { name: "Close" }),
@@ -1032,6 +1040,14 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     // Continue, which leads to the passphrase.
     const explanation = page.getByRole("dialog", { name: "Create encryption key" });
     await expect(explanation).toBeVisible({ timeout: 5_000 });
+    // Tab is pressed once the focus has moved into the dialog.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => !!document.activeElement?.closest('[role="dialog"]'),
+        ),
+      )
+      .toBe(true);
     await page.keyboard.press("Tab");
     await expect(explanation.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Tab");

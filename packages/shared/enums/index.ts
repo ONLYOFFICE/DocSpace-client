@@ -654,6 +654,8 @@ export enum WebhookTriggers {
   KnowledgeBaseCreated = 549755813888,
   KnowledgeBaseUpdated = 1099511627776,
   KnowledgeBaseDeleted = 2199023255552,
+  SkillSetCopied = 4398046511104,
+  KnowledgeBaseCopied = 8796093022208,
   FileDownloaded = 17179869184,
   FolderDownloaded = 34359738368,
 }

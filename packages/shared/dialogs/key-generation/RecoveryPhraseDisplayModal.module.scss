@@ -46,13 +46,6 @@
   line-height: 1.5;
 }
 
-.warningBox {
-  padding: 12px;
-  background-color: var(--toast-warning-bg);
-  border-radius: 4px;
-  border-left: 3px solid var(--status-warning);
-}
-
 // Spec: private-rooms/key-management, "Recovery phrase words are shown as numbered tiles"
 .phraseBox {
   display: grid;
@@ -99,12 +92,8 @@
 .saveActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-
-  &.saveActions.saveActions > * {
-    flex: 1 1 auto;
-    padding-inline: 12px;
-  }
+  align-items: center;
+  gap: 8px 16px;
 
   svg {
     flex-shrink: 0;

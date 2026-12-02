@@ -123,20 +123,13 @@ const AgentRoomsSelector = ({ roomType, selected, onSubmit, onClose, useAside }:
         : t("Common:AIProjectInstructionsRoomsLimit", { limit: AI_PROJECT_MAX_ROOMS_PER_TYPE }),
     );
 
-  // Why a room cannot be linked, or `null` when it can. The server links
-  // only rooms the user may manage, and refuses the whole save over one that
-  // is not: those are listed greyed out. A room linked already stays
-  // selected and is kept.
-  const getRoomDisabledReason = (room: { security?: { EditRoom?: boolean } | null }) => {
-    switch (roomLinkRefusal(room, isKnowledge, vectorizationEnabled)) {
-      case "vectorizationOff":
-        return t("Common:KnowledgeRoomsNeedVectorization");
-      case "noManageRights":
-        return t("Common:YouDontHaveEnoughPermission");
-      default:
-        return null;
-    }
-  };
+  // Why a room cannot be linked, or `null` when it can: any room the user
+  // can read is offered, whatever their role in it. A room linked already
+  // stays selected and is kept.
+  const getRoomDisabledReason = () =>
+    roomLinkRefusal(isKnowledge, vectorizationEnabled) === "vectorizationOff"
+      ? t("Common:KnowledgeRoomsNeedVectorization")
+      : null;
 
   const headerLabel = isKnowledge ? t("Common:AIProjectKnowledgeRooms") : t("Common:SkillSets");
   const common = {
@@ -149,9 +142,8 @@ const AgentRoomsSelector = ({ roomType, selected, onSubmit, onClose, useAside }:
     roomType,
     // Instructions and Knowledge rooms live under the "AI rooms" root, not in Rooms.
     searchArea: RoomSearchArea.AiHub,
-    isRoomDisabled: (room: { security?: { EditRoom?: boolean } | null }) => getRoomDisabledReason(room) !== null,
-    getRoomDisabledText: (room: { security?: { EditRoom?: boolean } | null }) =>
-      getRoomDisabledReason(room) ?? undefined,
+    isRoomDisabled: () => getRoomDisabledReason() !== null,
+    getRoomDisabledText: () => getRoomDisabledReason() ?? undefined,
     getRoomIcon: isKnowledge ? getKnowledgeBaseIcon : getSkillSetIcon,
     withSearch: true,
     withCancelButton: true as const,

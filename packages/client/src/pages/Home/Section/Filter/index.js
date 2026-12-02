@@ -1973,8 +1973,12 @@ export default inject(
       isAiSectionFolder;
 
     const { isVisible: infoPanelVisible } = infoPanelStore;
-    const { showStorageInfo, isDefaultRoomsQuotaSet, isDefaultUsersQuotaSet } =
-      currentQuotaStore;
+    const {
+      showStorageInfo,
+      isDefaultRoomsQuotaSet,
+      isDefaultAIAgentsQuotaSet,
+      isDefaultUsersQuotaSet,
+    } = currentQuotaStore;
 
     const { isIndexEditingMode } = indexingStore;
     const {
@@ -2013,7 +2017,10 @@ export default inject(
     return {
       isRoomAdmin,
       showStorageInfo,
-      isDefaultRoomsQuotaSet,
+      // The AI section lists follow the AI Chat quota setting.
+      isDefaultRoomsQuotaSet: isAiSectionFolder
+        ? isDefaultAIAgentsQuotaSet
+        : isDefaultRoomsQuotaSet,
       isDefaultUsersQuotaSet,
 
       userId: user?.id,

@@ -277,11 +277,17 @@ class TableStore {
 
   activitySkillSetsColumnIsEnabled = true;
 
+  // The storage (and quota) of a skill set or a knowledge base, off by
+  // default as the rooms' Storage column is.
+  storageSkillSetsColumnIsEnabled = false;
+
   usedByKnowledgeBasesColumnIsEnabled = true;
 
   ownerKnowledgeBasesColumnIsEnabled = true;
 
   activityKnowledgeBasesColumnIsEnabled = true;
+
+  storageKnowledgeBasesColumnIsEnabled = false;
 
   sizeKnowledgeFileColumnIsEnabled = true;
 
@@ -555,6 +561,14 @@ class TableStore {
     );
   }
 
+  setStorageKnowledgeBasesColumn = (enable: boolean) => {
+    this.storageKnowledgeBasesColumnIsEnabled = enable;
+  };
+
+  setStorageSkillSetsColumn = (enable: boolean) => {
+    this.storageSkillSetsColumnIsEnabled = enable;
+  };
+
   setUsedByKnowledgeBasesColumn = (enable: boolean) => {
     this.usedByKnowledgeBasesColumnIsEnabled = enable;
   };
@@ -689,6 +703,9 @@ class TableStore {
         this.setActivitySkillSetsColumn(
           splitColumns.includes("ActivitySkillSets"),
         );
+        this.setStorageSkillSetsColumn(
+          splitColumns.includes("StorageSkillSets"),
+        );
         return;
       }
 
@@ -701,6 +718,9 @@ class TableStore {
         );
         this.setActivityKnowledgeBasesColumn(
           splitColumns.includes("ActivityKnowledgeBases"),
+        );
+        this.setStorageKnowledgeBasesColumn(
+          splitColumns.includes("StorageKnowledgeBases"),
         );
         return;
       }
@@ -855,6 +875,14 @@ class TableStore {
         return;
       case "ActivitySkillSets":
         this.setActivitySkillSetsColumn(!this.activitySkillSetsColumnIsEnabled);
+        return;
+      case "StorageSkillSets":
+        this.setStorageSkillSetsColumn(!this.storageSkillSetsColumnIsEnabled);
+        return;
+      case "StorageKnowledgeBases":
+        this.setStorageKnowledgeBasesColumn(
+          !this.storageKnowledgeBasesColumnIsEnabled,
+        );
         return;
       case "OwnerKnowledgeBases":
         this.setOwnerKnowledgeBasesColumn(

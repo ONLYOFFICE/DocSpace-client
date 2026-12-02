@@ -34,15 +34,15 @@ The Skill sets entry SHALL open the same skill list as the slash menu: a "Skill 
 - **THEN** it is listed as a group with no rows
 
 ### Requirement: Calling a skill from a list
-A click on a skill in the Skill sets list or in the slash menu SHALL add its call to the draft; a click on a skill the draft already calls SHALL take that call out. A called skill SHALL be marked with a tick in both lists, and of several skills with one name only the picked one SHALL be ticked. No "Added" label SHALL be used.
+A click on a skill in the Skill sets list or in the slash menu SHALL add its call to the draft; a click on a skill the draft already calls SHALL take that call out. A click on a skill in "+" > Skill sets SHALL close the "+" menu. A called skill SHALL be marked as called (`aria-checked`) in both lists, with no tick drawn in either; of several skills with one name only the picked one SHALL be marked. No "Added" label SHALL be used.
 
 #### Scenario: Pick from the "+" menu
 - **WHEN** the user picks "Contract review" in "+" > Skill sets with the draft "Check this"
-- **THEN** the draft reads "Check this /contract-review " and the skill is ticked in both lists
+- **THEN** the draft reads "Check this /contract-review ", the "+" menu closes, the skill is marked called in "+" > Skill sets and in the slash menu, and no tick is drawn in either
 
 #### Scenario: Pick a called skill
-- **WHEN** the user picks a ticked skill again
-- **THEN** its call leaves the draft and the tick goes
+- **WHEN** the user picks a called skill again in "+" > Skill sets
+- **THEN** its call leaves the draft, the "+" menu closes and the mark goes
 
 ### Requirement: Slash menu
 Typing "/" at the start of the draft or after a space SHALL open a menu above the composer. Its "Skill sets" caption and hint SHALL stay on top, and under them one scrolling body SHALL list the skill list with "Manage skill sets...". The knowledge bases and the data sources SHALL NOT be listed there: they are in the "+" menu.
@@ -84,7 +84,7 @@ Each skill set in the Skill sets list and in the slash menu SHALL end with a bin
 - **THEN** the draft reads "hi /"
 
 #### Scenario: A call shared with another set
-- **WHEN** two sets each hold a ticked skill named "summary" and the user removes one of the sets
+- **WHEN** two sets each hold a called skill named "summary" and the user removes one of the sets
 - **THEN** one "/summary" call leaves the draft and the other stays
 
 ### Requirement: Knowledge bases list
@@ -107,6 +107,13 @@ The Data sources entry SHALL open a list headed by a "Data sources" caption and 
 #### Scenario: A room and a folder
 - **WHEN** the user connected the room "Design for Marketing" and the folder "Contracts 2026"
 - **THEN** the list shows two rows, the first with the room icon and the second with the folder icon, each with its remove control
+
+### Requirement: Location of the chat among the data sources
+The room or folder the chat is opened in, a section's own root such as Rooms included, SHALL be listed in Data sources after the connected ones, as one more row with its icon and its remove control: the chat's rounds are sent with it whatever the list holds. An agent's page SHALL add no such row.
+
+#### Scenario: Chat opened from the Rooms list
+- **WHEN** the user who connected "Design for Marketing" and "Contracts 2026" opens the chat from the Rooms list
+- **THEN** Data sources lists the two of them and then "Rooms"
 
 ### Requirement: Data sources limit
 A chat SHALL take at most 20 data sources. At the limit the "+" menu SHALL NOT offer a way to add another until one is removed.

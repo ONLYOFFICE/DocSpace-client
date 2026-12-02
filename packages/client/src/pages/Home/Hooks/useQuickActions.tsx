@@ -53,6 +53,8 @@ import {
   QuickCustomRoomIcon,
   QuickFormRoomIcon,
   CreateFromTemplateIcon,
+  CreateFromTextIcon,
+  GeneratePdfAiIcon,
   AIChatIcon,
 } from "@onlyoffice/apps-ui-kit/components/quick-actions/icons";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -336,6 +338,20 @@ export const useQuickActions = (
         icon: <BlankPdfIcon />,
         label: t("Common:BlankPDFForm"),
         onClick: () => dispatchCreate(currentFolderId, "pdf", t),
+      },
+      {
+        id: "quick-form-generate-ai",
+        dataTestId: "quick-form-generate-ai",
+        icon: <GeneratePdfAiIcon />,
+        label: t("Common:GenerateWithAI"),
+        onClick: () => toastr.info(t("Common:UnderDevelopment")),
+      },
+      {
+        id: "quick-form-from-text",
+        dataTestId: "quick-form-from-text",
+        icon: <CreateFromTextIcon />,
+        label: t("Common:FromTextFile"),
+        onClick: () => toastr.info(t("Common:UnderDevelopment")),
       },
     ];
 

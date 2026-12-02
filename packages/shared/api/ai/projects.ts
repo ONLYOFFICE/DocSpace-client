@@ -219,6 +219,14 @@ export type TAiProject = {
   logo: TAiProjectLogo;
   security: TAiProjectSecurity;
   aiProject: TAiProjectSettings;
+  /**
+   * The storage the project takes and its quota, as a room carries them;
+   * the server sends them only to who may edit the project. The quota
+   * follows the AI Chat quota setting (`aiAgentsQuota`).
+   */
+  usedSpace?: number;
+  quotaLimit?: number;
+  isCustomQuota?: boolean;
 };
 
 export type TAiProjectsPage = {
@@ -263,6 +271,8 @@ export type TAiProjectRequest = {
    * initials), and `image` for an uploaded picture, sent as the room's `logo`.
    */
   logo?: { color?: string; cover?: string; image?: TAiProjectLogoUpload };
+  /** The storage quota in bytes, `-1` for none, as a room takes it; sent when present. */
+  quota?: number;
   aiProject?: TAiProjectSettingsRequest;
 };
 
@@ -348,8 +358,14 @@ type TRoomSource = Omit<TAiProjectSource, "title" | "available" | "archived" | "
 };
 
 /** A project as a room route answers it: the room with its `aiProject` block. */
-export type TAiProjectRoomDto = Omit<Partial<TAiProject>, "logo" | "security" | "aiProject"> & {
+export type TAiProjectRoomDto = Omit<
+  Partial<TAiProject>,
+  "logo" | "security" | "aiProject" | "usedSpace" | "quotaLimit" | "isCustomQuota"
+> & {
   id: number;
+  usedSpace?: number | null;
+  quotaLimit?: number | null;
+  isCustomQuota?: boolean | null;
   logo?: Partial<TAiProjectLogo> | null;
   security?: Record<string, boolean>;
   aiProject?:
@@ -424,6 +440,11 @@ export const toAiProject = (folder: TAiProjectRoomDto): TAiProject => {
       ...(settings?.warnings?.length ? { warnings: settings.warnings } : {}),
       ...(settings ? {} : { partial: true as const }),
     },
+    // Only when sent: the server answers `usedSpace: null` to who may not edit
+    // the project, and the Info panel tells a hidden used space by its absence.
+    ...(folder.usedSpace != null ? { usedSpace: folder.usedSpace } : {}),
+    ...(folder.quotaLimit != null ? { quotaLimit: folder.quotaLimit } : {}),
+    ...(folder.isCustomQuota != null ? { isCustomQuota: folder.isCustomQuota } : {}),
   };
 };
 
@@ -447,9 +468,10 @@ export const aiProjectToRoom = (project: TAiProject) => ({
 
 // The room fields `files/rooms` takes; the `aiProject` block goes to the
 // sources and model routes.
-const toRoomFields = ({ title, tags, logo }: TAiProjectRequest) => {
+const toRoomFields = ({ title, tags, logo, quota }: TAiProjectRequest) => {
   const body: Record<string, unknown> = {};
   if (title !== undefined) body.title = title;
+  if (quota !== undefined) body.quota = quota;
   if (tags !== undefined) body.tags = tags;
   if (logo?.color !== undefined) body.color = logo.color.replace("#", "");
   if (logo?.cover !== undefined) body.cover = logo.cover;

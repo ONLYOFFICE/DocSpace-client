@@ -50,6 +50,8 @@ export { LOADER_STYLE } from "@onlyoffice/apps-ui-kit/constants";
 export const TOAST_FOLDER_PUBLIC_KEY = "toast_folder_public_key";
 export const FILE_SIZE = "file_size";
 export const USERS = "users";
+/** The plan feature counting the AI section rooms (projects, knowledge bases, skill sets). */
+export const AI_AGENT = "aiagent";
 export const USERS_IN_ROOM = "usersInRoom";
 export const PDF_FORM_DIALOG_KEY = "pdf_form_dialog";
 export const CREATED_FORM_KEY = "created_form_key";

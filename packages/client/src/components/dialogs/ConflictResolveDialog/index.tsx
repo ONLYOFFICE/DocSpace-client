@@ -100,6 +100,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     destFolderInfo,
     toFillOut,
     privateRenames,
+    editingTitles,
     versionTargets,
   } = conflictResolveDialogData;
 
@@ -244,6 +245,17 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     }
 
     data = { ...data, files: newFiles, filesSize };
+
+    if (
+      conflictResolveType === ConflictResolveType.Overwrite &&
+      editingTitles?.length
+    ) {
+      toastr.warning(
+        t("Common:UploadOverEditedFile", {
+          fileName: editingTitles.join(", "),
+        }),
+      );
+    }
 
     setSelected("none");
     onClosePanels();

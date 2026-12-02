@@ -19,13 +19,6 @@ For a member of the agent, the header of its page SHALL show, in this order: the
 - **WHEN** a Member opens the same page
 - **THEN** the header shows the same without the "Share agent" button
 
-### Requirement: Header for a non-member
-For a portal owner or DocSpace admin who is not a member of the agent, the header SHALL show the agent's name as plain text, the actions menu and the Info panel toggle, with no agent switcher, no Chat history, no New chat and no "Share agent" button.
-
-#### Scenario: DocSpace admin outside the agent
-- **WHEN** a DocSpace admin who is not a member opens the page of "Legal Reviewer"
-- **THEN** the header has the name, the actions menu and the Info panel toggle only, above the "not a member" view (`Common:AIProjectNotMember`)
-
 ### Requirement: No agent switcher on the page
 The title of an agent's page SHALL be the agent's logo and name as plain text and SHALL open no menu of agents. The chat on the page SHALL offer no other agent: agents are picked in the title of the chat panel only (`ai-chat-agent-menu`).
 
@@ -52,20 +45,12 @@ The actions menu of an agent SHALL list Share agent and Agent info (`Common:Agen
 - **WHEN** a Member opens the menu on the agent's page
 - **THEN** it lists Agent info, copy link and Leave agent only
 
-#### Scenario: DocSpace admin outside the agent
-- **WHEN** a DocSpace admin who is not a member opens the menu on the agent's page
-- **THEN** it lists Agent info, copy link, change owner and Delete agent, and no Edit agent, Rename, Share agent or Leave agent
-
 ### Requirement: Actions menu on a card
 On a card of the Agents list the menu of an agent SHALL also offer select and open before its other items, and pin and notifications after Agent info, as the card of a room does. Notifications SHALL be offered to members of the agent only.
 
 #### Scenario: Member on a card
 - **WHEN** a Member opens the menu of an agent's card
 - **THEN** it lists select, open, Agent info, pin, notifications, copy link and Leave agent
-
-#### Scenario: DocSpace admin outside the agent on a card
-- **WHEN** a DocSpace admin who is not a member opens the menu of the agent's card
-- **THEN** it lists select, open, Agent info, pin, copy link, change owner and Delete agent, and no notifications
 
 ### Requirement: Share agent
 "Share agent", as the header button and as the menu item, SHALL open the agent's invite panel. It SHALL be offered to the agent owner and Agent managers only.

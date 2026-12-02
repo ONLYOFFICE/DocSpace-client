@@ -151,7 +151,7 @@ describe("getAvailableInfoPanelTabs", () => {
       expect(agentTabs(agent({}, true))).not.toContain(InfoPanelView.infoMembers);
     });
 
-    it("are not offered to a DocSpace admin who is not a member", () => {
+    it("are not offered to someone who is not a member, whatever rights the room answers", () => {
       expect(agentTabs(agent({ EditAccess: true }, false))).not.toContain(InfoPanelView.infoMembers);
       expect(canManageAgentMembers(agent({ EditAccess: true }, false))).toBe(false);
     });

@@ -50,7 +50,7 @@ const EditRoomEvent = ({
   fetchTags,
   getThirdPartyIcon,
   setCreateRoomDialogVisible,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
   cover,
   onSaveEditRoom,
   cb,
@@ -67,7 +67,8 @@ const EditRoomEvent = ({
   const fetchedRoomParams = getFetchedRoomParams(
     item,
     getThirdPartyIcon,
-    isDefaultRoomsQuotaSet,
+    // A room of the AI section follows the AI Chat quota setting.
+    isDefaultQuotaSetForRoomType(item.roomType),
   );
 
   const onSave = async (roomParams) => {
@@ -177,11 +178,11 @@ export default inject(
     const { getThirdPartyIcon } = filesSettingsStore.thirdPartyStore;
     const { setCreateRoomDialogVisible, cover } = dialogsStore;
 
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
     const { onSaveEditRoom } = createEditRoomStore;
 
     return {
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       fetchTags,
       getThirdPartyIcon,
       setCreateRoomDialogVisible,

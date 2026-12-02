@@ -79,8 +79,12 @@ const EmptyEncryptedRoomsNoKey = ({
   const { isBase } = useTheme();
 
   const refreshKeysFromServer = useCallback(async () => {
-    const fresh = await getEncryptionKeys();
-    setUserEncryptionKeys?.(fresh ?? []);
+    try {
+      const fresh = await getEncryptionKeys();
+      setUserEncryptionKeys?.(fresh ?? []);
+    } catch (error) {
+      console.error("Failed to refresh keys:", error);
+    }
   }, [setUserEncryptionKeys]);
 
   const generate = useGenerateKeyFlow({

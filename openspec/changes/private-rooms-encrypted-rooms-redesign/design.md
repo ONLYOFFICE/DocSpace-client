@@ -78,7 +78,8 @@ What the code does today, read on the branch:
 
 4. **The length rule is a line of `PassphraseCreationFields`.** The line
    stands under the field in all three dialogs that create a passphrase and
-   carries an icon and a state for assistive technology. The tooltip of the
+   carries an icon named Common:PassphraseRuleMet or
+   Common:PassphraseRuleNotMet for assistive technology. The tooltip of the
    field stays: "The passphrase rules tooltip leaves the dialog readable"
    covers three dialogs and is not changed here.
    - Trade-off: the rule is said twice, in the line and in the tooltip.
@@ -130,7 +131,9 @@ New keys of `Common.json` (English values):
 | KeySetupRecoveryStepTitle | Save your recovery phrase |
 | KeySetupPassphraseWarningTitle | Save it somewhere safe |
 | KeySetupPassphraseWarningText | We can't restore your passphrase. Without it, you'll need your recovery phrase. |
-| PassphraseMinLengthRule | At least {{count}} characters |
+| PassphraseMinLengthRule | At least {{min}} characters |
+| PassphraseRuleMet | Met |
+| PassphraseRuleNotMet | Not met |
 | RecoveryPhraseWarningTitle | Anyone with this phrase can decrypt your files |
 | RecoveryPhraseWarningText | Never share it. We can't recover it for you. |
 | KeysNoKeyTitle | Create your encryption key |

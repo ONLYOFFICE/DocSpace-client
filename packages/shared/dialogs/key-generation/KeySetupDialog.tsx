@@ -64,7 +64,8 @@ import styles from "./KeySetupDialog.module.scss";
 
 export type KeySetupStep = "explanation" | "passphrase" | "recovery";
 
-const STEPS: KeySetupStep[] = ["explanation", "passphrase", "recovery"];
+// The introduction carries no number.
+const NUMBERED_STEPS: KeySetupStep[] = ["passphrase", "recovery"];
 
 type KeySetupDialogProps = {
   step: KeySetupStep;
@@ -79,7 +80,7 @@ type KeySetupDialogProps = {
   onCancel: () => void;
 };
 
-// Spec: private-rooms/key-management, "Key setup is one dialog of three steps"
+// Spec: private-rooms/key-management, "Key setup is one dialog with an introduction and two steps"
 export const KeySetupDialog = ({
   step,
   mnemonic,
@@ -139,9 +140,9 @@ export const KeySetupDialog = ({
   );
 
   const title = {
-    explanation: t("Common:GenerateNewKey"),
+    explanation: t("Common:KeySetupTitle"),
     passphrase: t("Common:CreatePassphrase"),
-    recovery: t("Common:RecoveryPhraseTitle"),
+    recovery: t("Common:KeySetupRecoveryStepTitle"),
   }[step];
 
   const confirmMismatch =
@@ -153,14 +154,17 @@ export const KeySetupDialog = ({
 
   const primary = {
     explanation: {
+      label: t("Common:KeySetupStart"),
       onClick: onContinue,
       isDisabled: isLoading,
     },
     passphrase: {
+      label: t("Common:ContinueButton"),
       onClick: submitPassphrase,
       isDisabled: !isPassphraseValid || isLoading,
     },
     recovery: {
+      label: t("Common:GenerateNewKey"),
       onClick: onRecoveryConfirm,
       isDisabled: !acknowledged || isLoading,
     },
@@ -186,16 +190,18 @@ export const KeySetupDialog = ({
 
         <ModalDialog.Body>
           <div className={styles.container} data-testid="key_setup_dialog">
-            <Text
-              fontSize="12px"
-              className={styles.stepLabel}
-              dataTestId="key_setup_step"
-            >
-              {t("Common:KeySetupStep", {
-                step: STEPS.indexOf(step) + 1,
-                total: STEPS.length,
-              })}
-            </Text>
+            {step === "explanation" ? null : (
+              <Text
+                fontSize="12px"
+                className={styles.stepLabel}
+                dataTestId="key_setup_step"
+              >
+                {t("Common:KeySetupStep", {
+                  step: NUMBERED_STEPS.indexOf(step) + 1,
+                  total: NUMBERED_STEPS.length,
+                })}
+              </Text>
+            )}
 
             {step === "explanation" ? (
               // Spec: private-rooms/key-management, "Key setup opens with an explanation"
@@ -203,6 +209,7 @@ export const KeySetupDialog = ({
                 className={styles.explanation}
                 data-testid="key_setup_explanation"
               >
+                <Text fontSize="13px">{t("Common:KeySetupIntro")}</Text>
                 <dl className={styles.terms}>
                   {(
                     [
@@ -250,9 +257,11 @@ export const KeySetupDialog = ({
             ) : null}
 
             {step === "passphrase" ? (
-              <Text className={styles.description}>
-                {t("Common:CreatePassphraseHint")}
-              </Text>
+              <>
+                <Text className={styles.description}>
+                  {t("Common:CreatePassphraseHint")}
+                </Text>
+              </>
             ) : null}
 
             {step === "passphrase" ? (
@@ -292,7 +301,7 @@ export const KeySetupDialog = ({
             key="ContinueButton"
             onClick={primary.onClick}
             size={ButtonSize.normal}
-            label={t("Common:ContinueButton")}
+            label={primary.label}
             isDisabled={primary.isDisabled}
             isLoading={isLoading}
           />

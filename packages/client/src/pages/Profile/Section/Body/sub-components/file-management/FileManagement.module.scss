@@ -60,16 +60,24 @@
     margin-top: 0;
   }
 
-  .openDocumentSetting {
-    display: grid;
-    grid-gap: 8px;
-    justify-items: start;
-  }
-
   .settingsSection {
     box-sizing: border-box;
     display: grid;
     grid-gap: 12px;
+  }
+
+  .deepLinkSetting {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .description {
+    color: var(--text-secondary);
+  }
+
+  .radioGroup {
+    margin-top: 12px;
   }
 
   :global {

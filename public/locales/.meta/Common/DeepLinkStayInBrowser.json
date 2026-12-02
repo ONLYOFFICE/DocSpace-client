@@ -1,0 +1,35 @@
+{
+  "key_path": "DeepLinkStayInBrowser",
+  "content": "In {{productName}} (stay in browser)",
+  "content_en_sha1_hash": "6efd5f60fdace88a5923db4db0b3f0fff579777f",
+  "created_at": "2026-12-01T10:21:58.707Z",
+  "updated_at": "2026-12-01T10:23:40.161Z",
+  "comment": {
+    "text": "Radio button option of the file opening setting (profile and admin Customization page): office files opened in a mobile browser always stay in the web editor. {{productName}} is the product brand name and must stay untranslated; the parenthesis explains that the browser is kept.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:23:40.161Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/configure-deep-link.tsx",
+      "line_number": 225,
+      "context": "value: DeepLinkType.Choice,\n dataTestId: \"deep_link_provide-a-choice\",\n },\n {\n id: \"by-web\",\n label: t(\"Common:DeepLinkStayInBrowser\", {\n productName: getBrandName(\"ProductName\"),\n }),\n value: DeepLinkType.Web,\n dataTestId: \"deep_link_by-web\",\n },",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/DeepLinkSetting.tsx",
+      "line_number": 130,
+      "context": "value: DeepLinkType.Choice,\n dataTestId: \"profile_deep_link_choice\",\n },\n {\n id: \"profile-deep-link-web\",\n label: t(\"Common:DeepLinkStayInBrowser\", {\n productName: getBrandName(\"ProductName\"),\n }),\n value: DeepLinkType.Web,\n dataTestId: \"profile_deep_link_web\",\n },",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

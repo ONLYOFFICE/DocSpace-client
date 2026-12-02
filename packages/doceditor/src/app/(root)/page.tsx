@@ -37,13 +37,15 @@ import { cookies, headers } from "next/headers";
 
 import { getSelectorsByUserAgent } from "react-device-detect";
 
-import { ValidationStatus } from "@docspace/shared/enums";
+import { DeepLinkType, ValidationStatus } from "@docspace/shared/enums";
 
 import {
   getData,
   validatePublicRoomKey,
   getDeepLinkSettings,
+  getFilesSettings,
 } from "@/utils/actions";
+import { mayBeMobileUserAgent } from "@/utils/userAgent";
 import { logger } from "@/../logger.mjs";
 
 import { RootPageProps } from "@/types";
@@ -116,10 +118,10 @@ async function Page(props: RootPageProps) {
   let type = editorType;
 
   const ua = hdrs.get("user-agent");
-  if (ua && !type) {
-    const { isMobile } = getSelectorsByUserAgent(ua);
+  const isMobileUserAgent = ua ? getSelectorsByUserAgent(ua).isMobile : false;
 
-    if (isMobile) {
+  if (ua && !type) {
+    if (isMobileUserAgent) {
       type = "mobile";
 
       logger.debug(
@@ -178,8 +180,28 @@ async function Page(props: RootPageProps) {
   }
 
   const isEmbedded = editorType === "embedded";
-  const deepLinkSettings =
-    isSDK || isEmbedded ? null : await getDeepLinkSettings();
+  const isDeepLinkPossible = !isSDK && !isEmbedded;
+
+  // The personal choice from the profile applies only to a signed-in user on a
+  // phone or a tablet; other desktop opens skip the call. An iPad sends a Mac
+  // user agent, so a Mac counts too: without the value the client would ask on
+  // the iPad every time.
+  const readsUserDeepLinkMode =
+    isDeepLinkPossible && !!data.user && mayBeMobileUserAgent(ua);
+
+  // Both are read at once so a phone open does not wait for two requests in a
+  // row; the personal mode is then used only while the portal mode leaves the
+  // choice to the user.
+  const [deepLinkSettings, filesSettings] = await Promise.all([
+    isDeepLinkPossible ? getDeepLinkSettings() : null,
+    readsUserDeepLinkMode ? getFilesSettings(share) : undefined,
+  ]);
+
+  const userDeepLinkMode =
+    readsUserDeepLinkMode &&
+    deepLinkSettings?.handlingMode === DeepLinkType.Choice
+      ? (filesSettings?.deepLinkHandlingMode ?? DeepLinkType.Choice)
+      : undefined;
 
   if (data.error?.status === "not-found" && error) {
     data.error.message = error;
@@ -222,6 +244,7 @@ async function Page(props: RootPageProps) {
         shareKey={share}
         baseSdkConfig={baseSdkConfig}
         deepLinkSettings={deepLinkSettings?.handlingMode}
+        userDeepLinkMode={userDeepLinkMode}
       />
     </>
   );

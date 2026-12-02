@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Pytaj za każdym razem",
   "CancellaionNotification": "Nie wyświetlaj ponownie powiadomienia o anulowaniu",
+  "ConfigureFileOpeningDescription": "Wybierz, jak chcesz otwierać pliki biurowe podczas pracy z nimi w przeglądarce mobilnej.",
   "DefaultHomepage": "Domyślna strona główna",
   "GroupByRooms": "Grupuj według pokoi",
-  "OpenDocumentsOnMobile": "Otwieranie dokumentów na urządzeniach mobilnych",
-  "OpenInMobileApp": "W aplikacji mobilnej",
-  "OpenInMobileBrowser": "W przeglądarce",
   "OpenSameTab": "Otwieraj edytory w tej samej karcie",
   "ShowQuickActions": "Pokaż szybkie działania"
 }

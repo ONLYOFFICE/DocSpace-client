@@ -70,9 +70,11 @@ What the code does today, read on the branch:
    `toastr.error(t("Common:PrivateLinkDecryptFailed"))` in the `catch`.
 
 4. **`readPrivateLinkAddress` asks for the unlock before the known
-   address.** The known branch awaits `requireUnlock(userId)` first, returns
-   null when it is dismissed, then passes the secret on and returns the
-   address. Right after a creation the key is unlocked and nothing is asked.
+   address.** The known branch takes the key the page holds
+   (`SecretStorage.getCached`) and otherwise awaits `requireUnlock(userId)`,
+   returns null when that is dismissed, then passes the secret on and
+   returns the address. Right after a creation the key is unlocked and
+   nothing is asked.
    `shareLinkSecretsWithManagers` already calls it only while
    `SecretStorage.hasUnlocked(userId)`, so a listing still asks for nothing
    (review-fixes decision 4 holds). `canReadPrivateLinkAddress` stays as it

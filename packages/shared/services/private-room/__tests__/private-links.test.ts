@@ -420,6 +420,23 @@ describe("The secret of a link is wrapped for those who manage links", () => {
     expect(await readPrivateLinkAddress(folder, link, USER_ID)).toBeNull();
   });
 
+  it("Key locked, the address already read on the page", async () => {
+    const { made, link } = await make();
+    requireUnlock.mockClear();
+
+    expect(await readPrivateLinkAddress(folder, link, USER_ID)).toBe(
+      made.address,
+    );
+    expect(requireUnlock).toHaveBeenCalledWith(USER_ID);
+  });
+
+  it("Unlock dismissed, the address already read on the page", async () => {
+    const { link } = await make();
+    requireUnlock.mockResolvedValue(null);
+
+    expect(await readPrivateLinkAddress(folder, link, USER_ID)).toBeNull();
+  });
+
   it("Member who does not manage links", async () => {
     const bare = stored(LINK_ID);
 

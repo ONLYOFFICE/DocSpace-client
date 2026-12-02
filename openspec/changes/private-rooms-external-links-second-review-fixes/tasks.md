@@ -7,7 +7,7 @@
 
 ## 2. Address of a link
 
-- [ ] 2.1 `readPrivateLinkAddress` asks for the unlock before it gives an address the page read before, and gives null when the unlock is dismissed. Verify: cases in `packages/shared/services/private-room/__tests__/private-links.test.ts` for a known address with a locked key (unlock asked, then the address), a dismissed unlock (null), and a listing with a locked key (no unlock asked) (`cd packages/shared && pnpm exec vitest run services/private-room/__tests__/private-links.test.ts`).
+- [x] 2.1 `readPrivateLinkAddress` asks for the unlock before it gives an address the page read before, and gives null when the unlock is dismissed. Verify: cases in `packages/shared/services/private-room/__tests__/private-links.test.ts` for a known address with a locked key (unlock asked, then the address), a dismissed unlock (null), and a listing with a locked key (no unlock asked) (`cd packages/shared && pnpm exec vitest run services/private-room/__tests__/private-links.test.ts`).
 
 ## 3. Visitor page
 

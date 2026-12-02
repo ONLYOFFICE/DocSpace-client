@@ -291,10 +291,10 @@ export async function readPrivateLinkAddress(
   const linkId = String(link.sharedTo.id);
   const known = addresses.get(linkId);
   if (known) {
-    const identity = SecretStorage.getCached(userId);
-    if (identity) {
-      passSecretOnce(item, link, known.slice(known.indexOf("#") + 1), userId, identity);
-    }
+    const identity =
+      SecretStorage.getCached(userId) ?? (await requireUnlock(userId));
+    if (!identity) return null;
+    passSecretOnce(item, link, known.slice(known.indexOf("#") + 1), userId, identity);
     return known;
   }
   if (!link.sharedTo.linkSecretWrap) return null;

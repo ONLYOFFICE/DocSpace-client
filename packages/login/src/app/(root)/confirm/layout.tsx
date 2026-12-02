@@ -77,6 +77,9 @@ export default async function Layout({
     confirmLinkResult?.result == ValidationResult.UserExisted;
   const isUserExcluded =
     confirmLinkResult?.result == ValidationResult.UserExcluded;
+  const isLinkInvalid =
+    confirmLinkResult?.result == ValidationResult.Invalid &&
+    type !== "GuestShareLink";
   const objectSettings = typeof settings === "string" ? undefined : settings;
 
   if (isUserExisted) {
@@ -97,6 +100,12 @@ export default async function Layout({
     logger.info("Confirm layout UserExcluded");
 
     redirect("/");
+  }
+
+  if (isLinkInvalid) {
+    logger.info("Confirm layout Invalid");
+
+    redirect("/error/link-invalid");
   }
 
   return (

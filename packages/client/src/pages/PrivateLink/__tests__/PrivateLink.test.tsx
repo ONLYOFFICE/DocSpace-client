@@ -340,6 +340,44 @@ describe("A visitor opens an external link without an account", () => {
     expect(screen.getByTestId("media_viewer")).toBeInTheDocument();
   });
 
+  it("Subfolder cannot be read", async () => {
+    visitor.openVisitorLink.mockResolvedValue({
+      state: "open",
+      link,
+      status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
+    });
+    const root = { current: { title: "Root" }, folders: [{ id: 8, title: "Drafts" }], files: [] };
+    getFolder.mockImplementation((id: number) =>
+      id === 8 ? Promise.reject(new Error("Network Error")) : Promise.resolve(root),
+    );
+    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Drafts"));
+
+    expect(
+      await screen.findByText("Common:LinkNoLongerAvailable"),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("private_link_back"));
+
+    expect(await screen.findByText("Drafts")).toBeInTheDocument();
+    expect(screen.queryByText("Common:LinkNoLongerAvailable")).toBeNull();
+  });
+
+  it("Item of the link cannot be read", async () => {
+    visitor.openVisitorLink.mockResolvedValue({
+      state: "open",
+      link,
+      status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
+    });
+    getFolder.mockRejectedValue(new Error("Network Error"));
+    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+
+    expect(
+      await screen.findByText("Common:LinkNoLongerAvailable"),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("private_link_back")).toBeNull();
+  });
+
   it("Folder left while it loads", async () => {
     visitor.openVisitorLink.mockResolvedValue({
       state: "open",

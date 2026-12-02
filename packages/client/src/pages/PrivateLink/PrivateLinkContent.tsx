@@ -433,8 +433,6 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
     };
   }, [current, link.key, filesSettingsStore]);
 
-  if (failed) return <Text>{t("Common:LinkNoLongerAvailable")}</Text>;
-
   const isEmpty =
     !!entries && entries.folders.length === 0 && entries.files.length === 0;
 
@@ -455,7 +453,9 @@ export const VisitorFolder = ({ t, link, folderId }: FolderProps) => {
         </Text>
       </div>
 
-      {entries ? null : <RowsSkeleton count={3} />}
+      {failed ? <Text>{t("Common:LinkNoLongerAvailable")}</Text> : null}
+
+      {entries || failed ? null : <RowsSkeleton count={3} />}
 
       {isEmpty ? (
         <EmptyView

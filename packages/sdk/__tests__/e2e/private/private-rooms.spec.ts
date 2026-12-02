@@ -373,7 +373,7 @@ const chooseTransfer = async (
  */
 const pickRoom = async (
   page: Page,
-  section: "Rooms" | "Private",
+  section: "Rooms" | "Encrypted rooms",
   roomTitle: string,
   submit: string,
   folderTitle?: string,
@@ -1322,7 +1322,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await openRoom(page, baseUrl);
 
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
-    await pickRoom(page, "Private", SECOND_ROOM_TITLE, "Copy here");
+    await pickRoom(page, "Encrypted rooms", SECOND_ROOM_TITLE, "Copy here");
     await unlock(page);
 
     await expect.poll(() => secondRoom!.getFiles().length).toBe(1);
@@ -1348,7 +1348,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
     await pickRoom(
       page,
-      "Private",
+      "Encrypted rooms",
       SECOND_ROOM_TITLE,
       "Copy here",
       SECOND_ROOM_FOLDER.title,
@@ -1412,7 +1412,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
       if (option === "copy") {
         await picker.getByText("Apps", { exact: true }).first().click();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);
-        await item("Private").first().click();
+        await item("Encrypted rooms").first().click();
         await item(SECOND_ROOM_TITLE).click();
         await expect(item(SECOND_ROOM_FOLDER.title)).toBeVisible();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);

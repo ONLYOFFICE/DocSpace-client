@@ -44,6 +44,11 @@ import {
 import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import classNames from "classnames";
+
+import CheckIcon from "PUBLIC_DIR/images/icons/16/check.round.react.svg";
+import CrossIcon from "PUBLIC_DIR/images/icons/12/cross.react.svg";
 
 import {
   PASSPHRASE_MIN_LENGTH,
@@ -112,9 +117,16 @@ export const PassphraseCreationFields = ({
     (containsCommonPattern(passphrase)
       ? t("Common:PassphraseCommonPattern")
       : "");
+  // Spec: private-rooms/key-management, "The length rule of a new passphrase stands under its field"
+  const lengthRule = !passphrase
+    ? "pending"
+    : passphrase.length >= PASSPHRASE_MIN_LENGTH
+      ? "met"
+      : "unmet";
   const passphraseHasError =
     !!passphraseError ||
-    (passphrase.length >= PASSPHRASE_MIN_LENGTH && !rulesPassed);
+    lengthRule === "unmet" ||
+    (lengthRule === "met" && !rulesPassed);
   const confirmMismatch =
     !!confirmPassphrase && passphrase !== confirmPassphrase;
 
@@ -180,6 +192,27 @@ export const PassphraseCreationFields = ({
             tabIndex={0}
           />
         </FieldContainer>
+
+        <div
+          className={classNames(styles.lengthRule, styles[lengthRule])}
+          data-testid="passphrase_length_rule"
+          data-state={lengthRule}
+        >
+          {lengthRule === "met" ? (
+            <CheckIcon role="img" aria-label={t("Common:PassphraseRuleMet")} />
+          ) : null}
+          {lengthRule === "unmet" ? (
+            <CrossIcon
+              role="img"
+              aria-label={t("Common:PassphraseRuleNotMet")}
+            />
+          ) : null}
+          <Text as="span" fontSize="12px">
+            {t("Common:PassphraseMinLengthRule", {
+              min: PASSPHRASE_MIN_LENGTH,
+            })}
+          </Text>
+        </div>
 
         <PassphraseStrengthLine passphrase={passphrase} />
       </div>

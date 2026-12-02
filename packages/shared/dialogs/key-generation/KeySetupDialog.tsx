@@ -52,6 +52,7 @@ import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
 import { useKeyDialogCloseGuard } from "../key-dialog-close-guard";
 import { submitOnEnter } from "../key-dialog-keys";
 import { KeyDialogAnnouncement } from "../key-dialog-announcement";
+import { KeyWarningBar } from "../key-warning-bar";
 import KeyIcon from "PUBLIC_DIR/images/icons/16/catalog.devtools-api-keys.react.svg";
 import PadlockIcon from "PUBLIC_DIR/images/icons/16/padlock.react.svg";
 import RestoreIcon from "PUBLIC_DIR/images/restore.auth.react.svg";
@@ -261,6 +262,11 @@ export const KeySetupDialog = ({
                 <Text className={styles.description}>
                   {t("Common:CreatePassphraseHint")}
                 </Text>
+                <KeyWarningBar
+                  title={t("Common:KeySetupPassphraseWarningTitle")}
+                  text={t("Common:KeySetupPassphraseWarningText")}
+                  dataTestId="key_setup_passphrase_warning"
+                />
               </>
             ) : null}
 

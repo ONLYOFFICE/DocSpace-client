@@ -85,6 +85,31 @@
   margin-top: 8px;
 }
 
+.lengthRule {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+
+  svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  &.unmet {
+    color: var(--status-error);
+  }
+
+  &.met {
+    color: var(--status-icon-color-positive);
+  }
+}
+
 .strengthRow {
   display: flex;
   align-items: baseline;

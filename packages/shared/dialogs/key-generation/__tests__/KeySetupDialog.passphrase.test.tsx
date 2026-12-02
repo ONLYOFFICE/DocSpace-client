@@ -147,6 +147,53 @@ describe("A new passphrase needs no particular characters", () => {
   });
 });
 
+describe("The passphrase step warns that the passphrase cannot be restored", () => {
+  it("Passphrase step opened", () => {
+    renderDialog();
+    const warning = screen.getByTestId("key_setup_passphrase_warning");
+
+    expect(warning).toHaveTextContent("Common:KeySetupPassphraseWarningTitle");
+    expect(warning).toHaveTextContent("Common:KeySetupPassphraseWarningText");
+    expect(
+      warning.compareDocumentPosition(getPassphraseInput()) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+});
+
+describe("The length rule of a new passphrase stands under its field", () => {
+  const rule = () => screen.getByTestId("passphrase_length_rule");
+
+  it("Before typing", () => {
+    renderDialog();
+
+    expect(rule()).toHaveTextContent("Common:PassphraseMinLengthRule");
+    expect(rule()).toHaveAttribute("data-state", "pending");
+    expect(getPassphraseInput()).not.toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("Too short", async () => {
+    renderDialog();
+
+    await userEvent.setup().type(getPassphraseInput(), "abcde");
+
+    expect(
+      screen.getByRole("img", { name: "Common:PassphraseRuleNotMet" }),
+    ).toBeInTheDocument();
+    expect(getPassphraseInput()).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("Long enough", async () => {
+    renderDialog();
+
+    await userEvent.setup().type(getPassphraseInput(), "lorem ipsum dolo");
+
+    expect(
+      screen.getByRole("img", { name: "Common:PassphraseRuleMet" }),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("Passphrase strength gate", () => {
   it("Common pattern at key creation", async () => {
     renderDialog();

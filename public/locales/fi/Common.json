@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Agentin tallennustilan raja ylitetty (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agentti irrotettu",
   "Agents": "Agentit",
+  "AgentsPinLimitMessage": "Et voi kiinnittää yläosaan enemmän kuin 10 agenttia. Irrota kiinnitys joistakin tällä hetkellä kiinnitetyistä.",
   "AgentsPinned": "Agentteja kiinnitetty: {{count}}",
   "AgentsRemoved": "Agentit poistettu",
   "AgentsUnpinned": "Agentteja irrotettu: {{count}}",

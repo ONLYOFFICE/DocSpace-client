@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Đã vượt quá giới hạn lưu trữ của tác nhân (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Đã bỏ ghim tác nhân",
   "Agents": "Tác nhân",
+  "AgentsPinLimitMessage": "Bạn không thể ghim nhiều hơn 10 tác nhân lên trên cùng. Hãy bỏ ghim một số tác nhân hiện đang được ghim.",
   "AgentsPinned": "Tác nhân đã ghim: {{count}}",
   "AgentsRemoved": "Đã xóa các tác nhân",
   "AgentsUnpinned": "Tác nhân đã bỏ ghim: {{count}}",

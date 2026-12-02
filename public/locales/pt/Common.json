@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Limite de armazenamento do agente excedido (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agente desafixado",
   "Agents": "Agentes",
+  "AgentsPinLimitMessage": "Não pode afixar mais de 10 agentes no topo. Desafixe alguns dos agentes atualmente afixados.",
   "AgentsPinned": "Agentes afixados: {{count}}",
   "AgentsRemoved": "Agentes removidos",
   "AgentsUnpinned": "Agentes desafixados: {{count}}",

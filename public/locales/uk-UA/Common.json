@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Перевищено ліміт сховища агента (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Агента відкріплено",
   "Agents": "Агенти",
+  "AgentsPinLimitMessage": "Не можна закріпити вгорі більше ніж 10 агентів. Відкріпіть декілька закріплених агентів.",
   "AgentsPinned": "Закріплено агентів: {{count}}",
   "AgentsRemoved": "Агентів видалено",
   "AgentsUnpinned": "Відкріплено агентів: {{count}}",

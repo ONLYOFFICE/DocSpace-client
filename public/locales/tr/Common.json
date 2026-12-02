@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Ajan depolama limiti aşıldı (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Ajanın sabitlemesi kaldırıldı",
   "Agents": "Ajanlar",
+  "AgentsPinLimitMessage": "En üste 10'dan fazla ajan sabitleyemezsiniz. Şu anda sabitlenmiş ajanlardan bazılarının sabitlemesini kaldırın.",
   "AgentsPinned": "Sabitlenen ajanlar: {{count}}",
   "AgentsRemoved": "Ajanlar kaldırıldı",
   "AgentsUnpinned": "Sabitlemesi kaldırılan ajanlar: {{count}}",

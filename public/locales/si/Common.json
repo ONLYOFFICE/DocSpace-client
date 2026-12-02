@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "නියෝජිතයාගේ ගබඩා සීමාව ඉක්මවා ඇත (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "නියෝජිතයා ගැළවිණි",
   "Agents": "නියෝජිතයන්",
+  "AgentsPinLimitMessage": "ඔබට ඉහළට නියෝජිතයන් 10කට වඩා පින් කළ නොහැක. දැනට පින් කර ඇති ඒවායින් කිහිපයක් ඉවත් කරන්න.",
   "AgentsPinned": "ඇමිණු නියෝජිතයන්: {{count}}",
   "AgentsRemoved": "නියෝජිතයන් ඉවත් කෙරිණි",
   "AgentsUnpinned": "ගැළවූ නියෝජිතයන්: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "エージェントのストレージ容量が上限を超過しました (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "エージェントの固定を解除しました",
   "Agents": "エージェント",
+  "AgentsPinLimitMessage": "ピン留めできるエージェントは10個までです。現在ピン留めされているエージェントをいくつか解除してください。",
   "AgentsPinned": "固定したエージェント：{{count}}",
   "AgentsRemoved": "エージェントが削除されました",
   "AgentsUnpinned": "固定を解除したエージェント：{{count}}",

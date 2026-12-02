@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Limite de stockage de l'agent dépassée (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent désépinglé",
   "Agents": "Agents",
+  "AgentsPinLimitMessage": "Vous ne pouvez pas épingler plus de 10 agents en haut de la page. Désépinglez certains des agents déjà épinglés.",
   "AgentsPinned": "Agents épinglés : {{count}}",
   "AgentsRemoved": "Agents supprimés",
   "AgentsUnpinned": "Agents désépinglés : {{count}}",

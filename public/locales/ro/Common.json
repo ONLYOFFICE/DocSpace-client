@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Limita de stocare a agentului depășită (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Fixarea agentului a fost anulată",
   "Agents": "Agenți",
+  "AgentsPinLimitMessage": "Nu puteți fixa în partea de sus mai mult de 10 agenți. Anulați fixarea unora dintre agenții fixați în prezent.",
   "AgentsPinned": "Agenți fixați: {{count}}",
   "AgentsRemoved": "Agenții au fost eliminați",
   "AgentsUnpinned": "Fixarea agenților anulată: {{count}}",

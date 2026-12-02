@@ -31,7 +31,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 The E2E suites of the client, the doceditor and the SDK run in Docker after a rebuild of the images; the screenshot baselines are updated once with `--update-snapshots=changed`, and the diff of the pictures is read before the commit: only pictures that show a changed screen or the label of the section move. Verify: the three suites green on a second run without the flag.
+- [ ] 6.1 The E2E suites of the client, the doceditor and the SDK run in Docker after a rebuild of the images, once in full with `--update-snapshots=changed`; the diff of the pictures is read before the commit: only pictures that show a changed screen or the label of the section move. Texts changed after that run (section 7) are covered by the specs that show them, updated once and run again without the flag: the key, private room, encrypted file, dashboard and tour specs of the client, `private-room-editor.spec.ts` of the doceditor, the private and room specs of the SDK. Verify: those specs green on the run without the flag, and every case that failed in the full run either passes there or is shown to fail on the base as well.
 - [ ] 6.2 The whole gate: `npm --prefix ./common/tests run test:lefthook`, `pnpm nx run-many -t tsc lint test --parallel=3` and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: all three end with exit code 0.
 
 ## 7. Mockup fidelity
@@ -40,6 +40,8 @@
 - [ ] 7.2 Key setup follows the mockup: Generate in the row of the field label, the strength on the line of the length rule, the recovery words in the font of the interface, the title on two lines on a phone. Verify: `cd packages/shared && pnpm exec vitest run dialogs` green, and the screens read at 390 px in German, where the title is the longest.
 - [ ] 7.3 The dialog of the editor for a user without a key has no header bar and keeps its title as its accessible name; the empty section shows Common:EncryptedRoomsNoKeyStart as a paragraph of its own. Verify: `NoKeyDialog.test.tsx` (`cd packages/doceditor && pnpm exec vitest run src/components`), the case "User without a key creates one in the editor" of `private-room-editor.spec.ts` in Docker, which finds the dialog by its name, and `cd packages/client && pnpm exec vitest run src/components/EmptyContainer`, green.
 - [ ] 7.4 The new and the reworded texts of design.md ("Texts": Common:EncryptionKeyTitle, Common:KeyUnlockNote, Common:DeleteKeyAction, Common:RememberDeviceHint) carry `.meta` comments and are translated into the 31 other languages. Verify: `cd common/tests && npx vitest run test/locales.test.js` green.
+
+- [ ] 7.5 The texts of design.md, decision 12, say that the encryption is end-to-end and that files are encrypted on the device: Common:PrivateRoomDescription, Common:KeySetupIntro, Common:KeysManagementIntro, Common:EncryptedRoomsNoKeyDescription, Common:PrivateRoomEmptyBenefitE2EE, Common:DashboardE2eRoomsDescription, Common:PrivateRoomsListEmptyDescription and Common:PrivateRoomPanelDescription carry the values of "Texts", their `.meta` comments fit the new wording, and the 31 other languages follow. Verify: `cd common/tests && npx vitest run test/locales.test.js` green, no English value of `public/locales/en/Common.json` says that files are encrypted "in your browser", and `keys-management.spec.ts` in Docker green.
 
 ## Workflow follow-up
 

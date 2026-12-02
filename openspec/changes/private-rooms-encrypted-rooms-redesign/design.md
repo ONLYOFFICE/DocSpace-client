@@ -151,6 +151,20 @@ What the code does today, read on the branch:
     - The empty section shows Common:EncryptedRoomsNoKeyStart as a
       paragraph of its own in the colour of the text.
 
+12. **The texts say that the encryption is end-to-end where the user
+    decides.** With the section called "Encrypted rooms" the words
+    "end-to-end" carry the difference from a room whose files the storage
+    encrypts, and they stood only in the section itself. The description of
+    the room type, the introduction of key setup and the introduction of
+    Keys management now say it, and say what follows: the files are
+    encrypted on the device and the server stores them only encrypted. The
+    texts say "on your device" in place of "in your browser". They promise
+    no more than the main specs do: the contents and the names of the
+    files, read by the members of the room (encryption-core, "Metadata is
+    visible to the server" and the limits beside it stay as they are). The
+    disclosure of the SDK, Common:PrivateRoomDisclosureBody, keeps its
+    wording: it names the browser on purpose.
+
 ### Texts
 
 New keys of `Common.json` (English values):
@@ -158,7 +172,7 @@ New keys of `Common.json` (English values):
 | Key | Value |
 |-----|-------|
 | KeySetupTitle | Create encryption key |
-| KeySetupIntro | Your key encrypts files in encrypted rooms on your device, before they reach the server. Setting it up takes two steps. |
+| KeySetupIntro | Encrypted rooms are end-to-end encrypted: your key encrypts files on your device, and the server stores them only encrypted. Setting it up takes two steps. |
 | KeySetupStart | Get started |
 | KeySetupRecoveryStepTitle | Save your recovery phrase |
 | KeySetupPassphraseWarningTitle | Save it somewhere safe |
@@ -178,7 +192,7 @@ New keys of `Common.json` (English values):
 | PasskeyUnlockHint | Use your fingerprint, face or device PIN instead of the passphrase. |
 | LockNowHint | Locks your key until you enter your passphrase again. |
 | EncryptedRoomsNoKeyTitle | Encrypt your most sensitive files |
-| EncryptedRoomsNoKeyDescription | Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them. |
+| EncryptedRoomsNoKeyDescription | Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them. Administrators outside the room cannot. |
 | EncryptedRoomsNoKeyStart | To start, create your encryption key. It takes two steps. |
 | EncryptedFileNoKeyTitle | You need an encryption key to open this file |
 | EncryptedFileNoKeyText | This document is in an encrypted room. Create your encryption key to work with the files of encrypted rooms. |
@@ -198,7 +212,7 @@ Reworded values of existing keys:
 | CreatePassphraseHint | You'll enter this passphrase to unlock your key when you open encrypted files. |
 | RecoveryPhraseHint | If you forget your passphrase, these 24 words are the only way to get back into your encrypted files. Write them down in order, or download them, and keep them somewhere safe and offline. |
 | RecoveryPhraseAcknowledge | I've saved my recovery phrase in a safe place |
-| KeysManagementIntro | Your encryption key protects files in encrypted rooms. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
+| KeysManagementIntro | Your encryption key protects files in end-to-end encrypted rooms: the server stores them only encrypted. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
 | NoEncryptionKey | The key protects files in encrypted rooms. You choose a passphrase and receive 24 recovery words. |
 | RecoveryPhraseSectionText | Forgot your passphrase? Use your 24 words to set a new one and keep your key. |
 | KeyFingerprintHint | Colleagues may ask for it to confirm that your key has changed. |
@@ -209,6 +223,11 @@ Reworded values of existing keys:
 | PrivateRoomLockedBarTitle | Your key is locked |
 | RememberDeviceHint | Your key stays unlocked on this device for 30 days. Don't use this on a shared computer. |
 | PassphraseHint | Enter your passphrase to open files in encrypted rooms. |
+| PrivateRoomDescription | End-to-end encrypted: only room members can read the files |
+| PrivateRoomEmptyBenefitE2EE | Files are encrypted on your device. |
+| DashboardE2eRoomsDescription | End-to-end encrypted rooms. Files are encrypted on your device before upload and only the people you invite can read them. |
+| PrivateRoomsListEmptyDescription | Encrypted rooms are end-to-end encrypted. Files are encrypted on your device before upload and only the people you invite can read them. |
+| PrivateRoomPanelDescription | A room for confidential files with end-to-end encryption: files are encrypted on your device, and only room members can read them. An encrypted room cannot be turned into a regular room. |
 | every other value with "private room" | the same sentence with "encrypted room" |
 
 Common:ResetEncryptionKeysCta and Common:ThisDevice lose their last call

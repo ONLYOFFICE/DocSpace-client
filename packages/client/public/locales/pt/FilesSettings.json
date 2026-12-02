@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Perguntar sempre",
   "CancellaionNotification": "Não volte a apresentar a notificação de cancelamento",
+  "ConfigureFileOpeningDescription": "Escolha como pretende abrir ficheiros de escritório quando os utiliza num navegador móvel.",
   "DefaultHomepage": "Página inicial padrão",
   "GroupByRooms": "Agrupar por salas",
-  "OpenDocumentsOnMobile": "Abrir documentos em dispositivos móveis",
-  "OpenInMobileApp": "Na aplicação móvel",
-  "OpenInMobileBrowser": "No navegador",
   "OpenSameTab": "Abrir editores no mesmo separador",
   "ShowQuickActions": "Mostrar ações rápidas"
 }

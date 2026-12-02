@@ -205,7 +205,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/index.tsx",
-      "line_number": 182,
+      "line_number": 183,
       "context": "dataTestId=\"display_notification_toggle_button\"\n />\n <ControlCaption htmlFor={`${captionId}-trash-confirmation`}>\n <Text>\n {t(\"Common:TrashMoveConfirmation\", {\n sectionName: t(\"Common:TrashSection\"),\n })}\n </Text>\n </ControlCaption>\n </div>",
       "module": "/packages/client"
     },

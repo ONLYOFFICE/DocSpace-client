@@ -44,7 +44,8 @@ import { expectElementScreenshot } from "@docspace/shared/__mocks__/e2e";
 import { DeepLinkType } from "@docspace/shared/enums";
 import { expect, test, TEST_PORT } from "./fixtures/base";
 
-// The profile lets a phone user pick how documents open (Bug 73753). The
+// The profile lets a user pick how documents open on a phone (Bug 73753);
+// the choice is stored on the server, in the user's files settings. The
 // editor hands a document to the app only when the portal names the app in
 // full, so without that the choice is not offered at all.
 
@@ -78,11 +79,11 @@ test.describe("Profile: open documents on a phone", () => {
 
     await openFileManagement(page, baseUrl);
 
-    const setting = page.getByTestId("open_document_setting");
+    const setting = page.getByTestId("profile-deep-link-setting");
     await expect(setting).toBeVisible();
-    await expect(setting.getByTestId("open_document_ask")).toBeVisible();
-    await expect(setting.getByTestId("open_document_app")).toBeVisible();
-    await expect(setting.getByTestId("open_document_web")).toBeVisible();
+    await expect(setting.getByTestId("profile_deep_link_choice")).toBeVisible();
+    await expect(setting.getByTestId("profile_deep_link_app")).toBeVisible();
+    await expect(setting.getByTestId("profile_deep_link_web")).toBeVisible();
 
     await expectElementScreenshot(page.getByTestId("profile-file-management"), [
       "mobile",
@@ -112,7 +113,7 @@ test.describe("Profile: open documents on a phone", () => {
       await openFileManagement(page, baseUrl);
       await deepLinkRead;
 
-      await expect(page.getByTestId("open_document_setting")).toHaveCount(0);
+      await expect(page.getByTestId("profile-deep-link-setting")).toHaveCount(0);
 
       if (name === "no mobile app")
         await expectElementScreenshot(

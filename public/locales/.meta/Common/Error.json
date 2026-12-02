@@ -79,7 +79,7 @@
     },
     {
       "file_path": "/packages/doceditor/src/components/Root.tsx",
-      "line_number": 353,
+      "line_number": 357,
       "context": "setIsShowDeepLink={setIsShowDeepLink}\n deepLinkSettings={deepLinkSettings ?? 0}\n />\n ) : error && error.message === \"restore-backup\" && !isSkipError ? (\n <ErrorContainer\n headerText={t(\"Common:Error\")}\n customizedBodyText={getErrorMessage()}\n isEditor\n />\n ) : (\n <div style={{ width: \"100%\", height: \"100%\" }}>",
       "module": "/packages/doceditor"
     },

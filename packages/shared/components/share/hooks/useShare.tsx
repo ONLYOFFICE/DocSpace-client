@@ -111,7 +111,8 @@ export const useShare = ({
 
   const mountedRef = useRef(true);
 
-  const requestRunning = useRef(false);
+  // Counts the reads of the links: only the answer of the latest is applied.
+  const linksRequest = useRef(0);
   const isInit = useRef(!!fileLinkProps);
 
   const [isLoadedAddLinks, setIsLoadedAddLinks] = useState(true);
@@ -170,24 +171,36 @@ export const useShare = ({
     };
   }, []);
 
+  // Spec: private-rooms/room-membership, "The links shown belong to the selected item"
   const fetchLinks = useCallback(async () => {
-    if (requestRunning.current || hideSharePanel) return;
+    if (hideSharePanel) return;
 
-    requestRunning.current = true;
+    linksRequest.current += 1;
+    const request = linksRequest.current;
+    const isLatest = () => request === linksRequest.current;
 
     const getExternalLinksMethod = isFolder
       ? getExternalFolderLinks
       : getExternalLinks;
 
-    const res = await getExternalLinksMethod(infoPanelSelection.id);
-    if (privateLinks) {
-      await refreshPrivateLinksReadiness(infoPanelSelection, res.items);
+    let res: Awaited<ReturnType<typeof getExternalLinksMethod>>;
+    try {
+      res = await getExternalLinksMethod(infoPanelSelection.id);
+      if (privateLinks && isLatest()) {
+        await refreshPrivateLinksReadiness(infoPanelSelection, res.items);
+      }
+    } catch (error) {
+      if (isLatest()) {
+        setIsLoading(false);
+        toastr.error(error as TData);
+      }
+      return;
     }
+    if (!isLatest()) return;
 
     setFileLinks(res.items);
     setIsLoading(false);
     isInit.current = false;
-    requestRunning.current = false;
 
     // Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"
     if (privateLinks) {

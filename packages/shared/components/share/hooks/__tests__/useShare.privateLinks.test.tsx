@@ -56,6 +56,9 @@ Object.defineProperty(window, "matchMedia", {
 });
 
 const links = vi.hoisted(() => ({
+  list: vi.fn(),
+  readiness: vi.fn(async () => {}),
+  passOn: vi.fn(async () => {}),
   create: vi.fn(),
   edit: vi.fn(),
   revoke: vi.fn(),
@@ -79,6 +82,13 @@ vi.mock("../../../../services/private-room/private-links", async (io) => ({
   revokePrivateItemLink: links.revoke,
   readPrivateLinkAddress: links.address,
   isPrivateLinkReady: links.ready,
+  refreshPrivateLinksReadiness: links.readiness,
+  shareLinkSecretsWithManagers: links.passOn,
+}));
+
+vi.mock("../../../../api/files", async (io) => ({
+  ...((await io()) as object),
+  getExternalLinks: links.list,
 }));
 
 const SHORT = "https://portal.example/s/abc";
@@ -301,5 +311,49 @@ describe("useShare: links of a private item", () => {
     );
     expect(links.address).not.toHaveBeenCalled();
   });
-});
 
+  it("Selection changed while the links are read", async () => {
+    let answerFirst: (value: object) => void = () => {};
+    links.list.mockImplementation((id: number) =>
+      id === 9
+        ? new Promise((resolve) => {
+            answerFirst = resolve;
+          })
+        : Promise.resolve({ items: [link("b", { title: "Of the second" })] }),
+    );
+    const first = propsOf({ fileLinkProps: undefined });
+    const { rerender } = render(<Links props={first} />);
+    await vi.waitFor(() => expect(links.list).toHaveBeenCalledWith(9));
+
+    rerender(
+      <Links props={propsOf({ fileLinkProps: undefined }, { id: 10 })} />,
+    );
+
+    expect(await screen.findByText("Of the second")).toBeInTheDocument();
+
+    answerFirst({ items: [link("a", { title: "Of the first" })] });
+    await vi.waitFor(() => expect(links.readiness).toHaveBeenCalledTimes(1));
+    await Promise.resolve();
+
+    expect(screen.queryByText("Of the first")).toBeNull();
+    expect(screen.getByText("Of the second")).toBeInTheDocument();
+  });
+
+  it("Read of the links failed", async () => {
+    links.list.mockImplementation((id: number) =>
+      id === 9
+        ? Promise.reject(new Error("failed"))
+        : Promise.resolve({ items: [link("b", { title: "Of the second" })] }),
+    );
+    const { rerender } = render(
+      <Links props={propsOf({ fileLinkProps: undefined })} />,
+    );
+    await vi.waitFor(() => expect(links.list).toHaveBeenCalledWith(9));
+
+    rerender(
+      <Links props={propsOf({ fileLinkProps: undefined }, { id: 10 })} />,
+    );
+
+    expect(await screen.findByText("Of the second")).toBeInTheDocument();
+  });
+});

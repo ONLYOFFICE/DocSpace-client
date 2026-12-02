@@ -41,7 +41,9 @@ import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { Loader, LoaderTypes } from "@onlyoffice/apps-ui-kit/components/loader";
-import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
+import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
+import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
+import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
 import { KEY_STATUS_BADGE_COLORS } from "./keyStatusBadgeColors";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
@@ -50,6 +52,8 @@ import { LANGUAGE } from "@onlyoffice/apps-ui-kit/constants";
 import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
 import DownloadReactSvgUrl from "PUBLIC_DIR/images/icons/16/download.react.svg?url";
 import PencilReactSvgUrl from "PUBLIC_DIR/images/pencil.react.svg?url";
+import NoKeyLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
+import NoKeyDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import { splitFingerprint } from "@docspace/shared/services/encryption/fingerprint";
@@ -86,11 +90,12 @@ const KeyItem: React.FC<KeyItemProps> = ({
   isDeleting,
   deletingKeyId,
 }) => {
-  const { t } = useTranslation(["Common", "People"]);
+  const { t } = useTranslation(["Common"]);
   const [fingerprint, setFingerprint] = useState<string>("");
   const [detailsOpen, setDetailsOpen] = useState(false);
   const detailsId = useId();
   const fingerprintHintId = useId();
+  const exportHintId = useId();
 
   useEffect(() => {
     const loadFingerprint = async () => {
@@ -127,18 +132,12 @@ const KeyItem: React.FC<KeyItemProps> = ({
     <div className={styles.keyItem}>
       <div className={styles.keyItemContent}>
         <div className={styles.detailsGrid} data-testid="key_details">
+          {/* Spec: private-rooms/key-management, "Key actions stand in the row of the creation date" */}
           <Text fontSize="13px" className={styles.detailsLabel}>
-            {t("People:UserStatus")}
+            {createdDate ? t("Common:KeyCreatedOn") : null}
           </Text>
           <div className={styles.statusRow}>
-            <div className={styles.keyItemBadges}>
-              <Badge
-                label={t("Common:Active")}
-                backgroundColor={KEY_STATUS_BADGE_COLORS.active.background}
-                color={KEY_STATUS_BADGE_COLORS.active.text}
-                maxWidth="none"
-              />
-            </div>
+            <Text fontSize="13px">{createdDate}</Text>
             <div className={styles.keyItemActions} data-testid="key_actions">
               <IconButton
                 className={styles.actionButton}
@@ -160,7 +159,8 @@ const KeyItem: React.FC<KeyItemProps> = ({
                 size={16}
                 onClick={handleExport}
                 isDisabled={isDeleting}
-                title={t("Common:ExportKey")}
+                data-tooltip-id={exportHintId}
+                data-tooltip-content={t("Common:ExportKeyHint")}
                 role="button"
                 ariaLabel={t("Common:ExportKey")}
                 tabIndex={isDeleting ? -1 : 0}
@@ -173,22 +173,15 @@ const KeyItem: React.FC<KeyItemProps> = ({
                 size={16}
                 onClick={handleDelete}
                 isDisabled={isDeleting}
-                title={t("Common:Delete")}
+                title={t("Common:DeleteKeyAction")}
                 role="button"
-                ariaLabel={t("Common:Delete")}
+                ariaLabel={t("Common:DeleteKeyAction")}
                 tabIndex={isDeleting ? -1 : 0}
                 onKeyDown={activateAsButton}
               />
+              <Tooltip id={exportHintId} maxWidth="280px" />
             </div>
           </div>
-          {createdDate ? (
-            <>
-              <Text fontSize="13px" className={styles.detailsLabel}>
-                {t("Common:KeyCreatedOn")}
-              </Text>
-              <Text fontSize="13px">{createdDate}</Text>
-            </>
-          ) : null}
           <Text fontSize="13px" className={styles.detailsLabel}>
             {t("Common:KeyFingerprint")}
           </Text>
@@ -262,7 +255,7 @@ const KeyItem: React.FC<KeyItemProps> = ({
               aria-controls={detailsId}
               dataTestId="key_details_toggle"
             >
-              {t("Common:Details")}
+              {detailsOpen ? t("Common:HideDetails") : t("Common:Details")}
             </Link>
           </div>
           <div
@@ -307,7 +300,16 @@ type KeysListProps = {
   deletingKeyId: string | null;
   /** Whether the key is locked; left out while that is not to be shown. */
   keyState?: "locked" | "unlocked";
+  /** The create and import actions of a user without a key. */
+  noKeyActions?: React.ReactNode;
+  /** The unlock action of a locked key, shown under the key. */
+  unlockAction?: React.ReactNode;
 };
+
+const NOTE_STYLE = {
+  "--public-room-bar-top-margin": "0",
+  "--public-room-bar-bottom-margin": "0",
+} as React.CSSProperties;
 
 export const KeysList: React.FC<KeysListProps> = ({
   keys,
@@ -317,8 +319,11 @@ export const KeysList: React.FC<KeysListProps> = ({
   isDeleting,
   deletingKeyId,
   keyState,
+  noKeyActions,
+  unlockAction,
 }) => {
   const { t } = useTranslation(["Common"]);
+  const { isBase } = useTheme();
   // Spec: private-rooms/encryption-core, "One selected key per user".
   const key = selectUserKey(keys);
 
@@ -337,16 +342,41 @@ export const KeysList: React.FC<KeysListProps> = ({
 
   if (!key) {
     return (
-      <div className={styles.noKeys}>
-        <Badge
-          label={t("Common:NoKey")}
-          backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}
-          color={KEY_STATUS_BADGE_COLORS.noKey.text}
-          maxWidth="none"
+      // Spec: private-rooms/key-management, "Keys management invites a user without a key to create one"
+      <div className={styles.keysList}>
+        <div className={styles.keysListHeading}>
+          <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+            {t("Common:EncryptionKeys")}
+          </Text>
+          <Badge
+            label={t("Common:NoKey")}
+            backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}
+            color={KEY_STATUS_BADGE_COLORS.noKey.text}
+            maxWidth="none"
+          />
+        </div>
+        <div className={styles.noKeyBlock} data-testid="keys_no_key_block">
+          <span className={styles.noKeyArt} aria-hidden="true">
+            {isBase ? <NoKeyLightIcon /> : <NoKeyDarkIcon />}
+          </span>
+          <div className={styles.noKeyBody}>
+            <Text fontSize="16px" fontWeight={700}>
+              {t("Common:KeysNoKeyTitle")}
+            </Text>
+            <Text fontSize="13px" className={styles.settingHint} as="p">
+              {t("Common:NoEncryptionKey")}
+            </Text>
+            <div className={styles.noKeyActions}>{noKeyActions}</div>
+          </div>
+        </div>
+        <PublicRoomBar
+          barIsVisible
+          hideHeader
+          headerText=""
+          bodyText={t("Common:KeysNoKeyInviteNote")}
+          dataTestId="keys_no_key_note"
+          style={NOTE_STYLE}
         />
-        <Text fontSize="13px" color={globalColors.gray}>
-          {t("Common:NoEncryptionKey")}
-        </Text>
       </div>
     );
   }
@@ -354,8 +384,8 @@ export const KeysList: React.FC<KeysListProps> = ({
   return (
     <div className={styles.keysList}>
       <div className={styles.keysListHeading}>
-        <Text fontSize="14px" fontWeight={600}>
-          {t("Common:EncryptionKeys")}
+        <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+          {t("Common:EncryptionKeyTitle")}
         </Text>
         {/* Spec: private-rooms/key-management, "Keys management shows whether the key is locked" */}
         {keyState ? (
@@ -373,15 +403,6 @@ export const KeysList: React.FC<KeysListProps> = ({
           </span>
         ) : null}
       </div>
-      {keyState === "locked" ? (
-        <Text
-          as="p"
-          className={styles.keyStateNote}
-          dataTestId="key_locked_note"
-        >
-          {t("Common:PrivateRoomLockedBarText")}
-        </Text>
-      ) : null}
       <div className={styles.keysListItems}>
         <KeyItem
           keyData={key}
@@ -392,6 +413,19 @@ export const KeysList: React.FC<KeysListProps> = ({
           deletingKeyId={deletingKeyId}
         />
       </div>
+      {/* Spec: private-rooms/key-management, "Keys management offers to unlock a locked key" */}
+      {keyState === "locked" && unlockAction ? (
+        <div className={styles.unlockAction}>
+          {unlockAction}
+          <Text
+            as="p"
+            className={styles.keyStateNote}
+            dataTestId="key_locked_note"
+          >
+            {t("Common:KeyUnlockNote")}
+          </Text>
+        </div>
+      ) : null}
     </div>
   );
 };

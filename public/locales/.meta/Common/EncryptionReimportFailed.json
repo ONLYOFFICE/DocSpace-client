@@ -1,14 +1,14 @@
 {
   "key_path": "EncryptionReimportFailed",
-  "content": "This file is an encrypted copy downloaded from a private room. To upload it, the original file must still be in this room so that access keys can be restored. The file was not sent.",
-  "content_en_sha1_hash": "0bf559cb855dac2ccafba95bddf6ea2aafb0ae13",
-  "created_at": "2026-09-01T09:49:37.494Z",
-  "updated_at": "2026-11-27T15:01:39.990Z",
+  "content": "This file is an encrypted copy downloaded from an encrypted room. To upload it, the original file must still be in this room so that access keys can be restored. The file was not sent.",
+  "content_en_sha1_hash": "581ec553e259ccbe7f2f86a6d24cae3cde3e4bae",
+  "created_at": "2026-12-02T10:00:19.092Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Error text displayed in the file upload list when an encrypted file cannot be reimported because the original file is missing from the private room.",
+    "text": "Error text displayed in the file upload list when an encrypted file cannot be reimported because the original file is missing from the encrypted room.",
     "is_auto": true,
-    "updated_at": "2026-09-04T08:03:42.706Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

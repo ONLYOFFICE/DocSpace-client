@@ -194,7 +194,17 @@ vi.mock("../sub-components/InviteInput", () => ({
     return null;
   },
 }));
-vi.mock("../sub-components/ItemsList", () => ({ default: () => null }));
+vi.mock("../sub-components/ItemsList", async () => {
+  const { useContext } = await import("react");
+  const { MissingKeyContext } = await import("../useMissingKeyMarks");
+  return {
+    default: () => (
+      <span data-testid="missing_key_ids">
+        {Array.from(useContext(MissingKeyContext)).join(",")}
+      </span>
+    ),
+  };
+});
 
 // Every prop comes from the stores below; the inferred inject typing of the
 // .js panel still lists them as required.
@@ -273,6 +283,11 @@ const renderInviteFromList = (
 };
 
 const closedPanel = expect.objectContaining({ visible: false });
+// The warnings toasted with a text, as the t mock renders it: the key, then the values.
+const warningsWith = (text: string) =>
+  mocks.toastr.warning.mock.calls.filter(([message]) =>
+    String(message).includes(text),
+  );
 
 describe("The invite panel waits for the room it invites to", () => {
   beforeEach(() => {
@@ -443,9 +458,13 @@ describe("Invite opened from the list", () => {
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    expect(
-      await screen.findByTestId("invite_panel_result_refused"),
-    ).toHaveTextContent("Common:EncryptedInviteNoKey");
+    // Reason shown once
+    await waitFor(() =>
+      expect(warningsWith("Common:EncryptedInviteNoKey")).toHaveLength(1),
+    );
+    expect(warningsWith("Common:EncryptedInviteNoKey")[0][0]).toContain(
+      "bob tester",
+    );
     expect(mocks.setRoomSecurity).toHaveBeenCalledTimes(1);
     expect(mocks.setRoomSecurity.mock.calls[0][1].invitations).toEqual([
       { id: "ann", access: ShareAccessRights.Editing },
@@ -455,8 +474,6 @@ describe("Invite opened from the list", () => {
       [{ id: "ann", displayName: "ann keeper" }],
       expect.anything(),
     );
-    // Reason shown once
-    expect(mocks.toastr.warning).not.toHaveBeenCalled();
   });
 
   it("Every invitee skipped: nothing is sent and the panel lists them", async () => {
@@ -484,8 +501,9 @@ describe("Invite opened from the list", () => {
     expect(mocks.setRoomSecurity).not.toHaveBeenCalled();
     expect(mocks.addMembersToEncryptedRoom).not.toHaveBeenCalled();
 
-    expect(screen.queryByTestId("invite_panel_result")).not.toBeInTheDocument();
-    expect(screen.getByTestId("invite_panel_send_button")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("invite_panel_not_invited").nextElementSibling,
+    ).toContainElement(screen.getByTestId("invite_panel_send_button"));
     expect(setInviteItems).not.toHaveBeenCalled();
     // Reason shown once
     expect(mocks.toastr.warning).not.toHaveBeenCalled();
@@ -497,7 +515,9 @@ describe("Invite opened from the list", () => {
       valid: [],
       skipped: [{ id: "bob", displayName: "bob tester", reason: "no-key" }],
     }));
-    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+    const { setInvitePanelOptions } = renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+    );
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
     await waitFor(() =>
@@ -508,37 +528,33 @@ describe("Invite opened from the list", () => {
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    expect(
-      await screen.findByTestId("invite_panel_result_granted"),
-    ).toHaveTextContent("bob tester");
+    await waitFor(() =>
+      expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel),
+    );
     expect(screen.queryByText("Common:EncryptedInviteNoKey")).toBeNull();
   });
 
-  it("Somebody was invited: the invite result is shown, not the form block", async () => {
+  it("Somebody was invited: the panel closes and a toast names the invitee left out", async () => {
     mocks.requireUnlock.mockImplementation(async () => identity);
     mocks.validateMembersForEncryption.mockImplementation(async () => ({
       valid: [{ id: "ann", publicKey: "pk-ann" }],
       skipped: [{ id: "bob", displayName: "bob tester", reason: "no-key" }],
     }));
-    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }), [
-      ANN_ITEM,
-      BOB_ITEM,
-    ]);
+    const { setInvitePanelOptions } = renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [ANN_ITEM, BOB_ITEM],
+    );
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    expect(await screen.findByTestId("invite_panel_result")).toBeInTheDocument();
-    expect(screen.getByTestId("invite_panel_result_refused")).toHaveTextContent(
-      "Common:EncryptedInviteNoKey",
+    await waitFor(() =>
+      expect(warningsWith("Common:EncryptedInviteNoKey")).toHaveLength(1),
     );
-    expect(
-      screen.queryByTestId("invite_panel_not_invited"),
-    ).not.toBeInTheDocument();
-    expect(mocks.toastr.warning).not.toHaveBeenCalled();
+    expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel);
     expect(mocks.toastr.success).not.toHaveBeenCalled();
   });
 
-  it("All invitees have verified keys: the panel lists them as invited and closes on Close", async () => {
+  it("No result screen: the panel closes and the end of the re-wrap says the users were invited", async () => {
     mocks.requireUnlock.mockImplementation(async () => identity);
     mocks.addMembersToEncryptedRoom.mockImplementation(async () => ({
       fileResults: [{ fileId: 1, success: true }],
@@ -551,47 +567,37 @@ describe("Invite opened from the list", () => {
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    expect(
-      await screen.findByTestId("invite_panel_result_granted"),
-    ).toHaveTextContent("bob tester");
-    // The end of the re-wrap is still announced through its toast.
-    expect(mocks.toastr.success).toHaveBeenCalledWith("Common:UsersInvited");
-    expect(setInvitePanelOptions).not.toHaveBeenCalledWith(closedPanel);
-    expect(
-      screen.queryByTestId("invite_panel_invite_again_button"),
-    ).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByTestId("invite_panel_close_button"));
-
+    await waitFor(() =>
+      expect(mocks.toastr.success).toHaveBeenCalledWith("Common:UsersInvited"),
+    );
     expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel);
+    expect(screen.queryByTestId("invite_panel_result")).toBeNull();
+    expect(mocks.toastr.warning).not.toHaveBeenCalled();
   });
 
-  it("Mixed invitation: the panel stays open listing the skipped invitee with the reason", async () => {
+  it("Mixed invitation: the panel closes and a toast names the skipped invitee with the reason", async () => {
     mocks.requireUnlock.mockImplementation(async () => identity);
     mocks.addMembersToEncryptedRoom.mockImplementation(async () => ({
       fileResults: [],
       skippedMembers: [{ id: "bob", reason: "no-key" }],
       missingFileIdsByMember: {},
     }));
-    const { setInviteItems, setInvitePanelOptions } = renderInviteFromList(
+    const { setInvitePanelOptions } = renderInviteFromList(
       privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
     );
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    expect(
-      await screen.findByTestId("invite_panel_result_skipped"),
-    ).toHaveTextContent("Common:EncryptedSkippedNoKeys");
-    expect(setInvitePanelOptions).not.toHaveBeenCalledWith(closedPanel);
-
-    fireEvent.click(screen.getByTestId("invite_panel_invite_again_button"));
-
-    expect(setInviteItems).toHaveBeenCalledWith([BOB_ITEM]);
-    expect(screen.queryByTestId("invite_panel_result")).not.toBeInTheDocument();
-    expect(screen.getByTestId("invite_panel_send_button")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(warningsWith("Common:EncryptedSkippedNoKeys")).toHaveLength(1),
+    );
+    expect(warningsWith("Common:EncryptedSkippedNoKeys")[0][0]).toContain(
+      "bob tester",
+    );
+    expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel);
   });
 
-  it("Some files fail: the panel lists the invitee as pending with the failed file count", async () => {
+  it("Some files fail: the panel closes and the number of files not shared is announced", async () => {
     mocks.requireUnlock.mockImplementation(async () => identity);
     mocks.addMembersToEncryptedRoom.mockImplementation(async () => ({
       fileResults: [
@@ -601,20 +607,21 @@ describe("Invite opened from the list", () => {
       skippedMembers: [],
       missingFileIdsByMember: { bob: [2] },
     }));
-    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+    const { setInvitePanelOptions } = renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+    );
 
     fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-    const pending = await screen.findByTestId("invite_panel_result_pending");
-    expect(pending).toHaveTextContent("Common:EncryptedAccessPending");
-    expect(pending).toHaveTextContent("bob tester");
-    expect(pending).toHaveTextContent("Common:EncryptedReencryptPartialFailure");
-    expect(
-      screen.queryByTestId("invite_panel_result_granted"),
-    ).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        warningsWith("Common:EncryptedReencryptPartialFailure"),
+      ).toHaveLength(1),
+    );
+    expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel);
   });
 
-  describe("Refused invitees are named in the invite result", () => {
+  describe("Refused invitees are named after the invitation", () => {
     const refusal = (status: number) =>
       Object.assign(new Error(String(status)), { response: { status } });
     const refuseBob = (status: number) =>
@@ -638,9 +645,12 @@ describe("Invite opened from the list", () => {
 
       fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-      expect(
-        await screen.findByTestId("invite_panel_result_refused"),
-      ).toHaveTextContent("Common:EncryptedInviteNoKey");
+      await waitFor(() =>
+        expect(warningsWith("Common:EncryptedInviteNoKey")).toHaveLength(1),
+      );
+      expect(warningsWith("Common:EncryptedInviteNoKey")[0][0]).toContain(
+        "bob tester",
+      );
       expect(mocks.setRoomSecurity).toHaveBeenCalledTimes(2);
       expect(mocks.setRoomSecurity.mock.calls[0][1].invitations).toEqual([
         { id: "ann", access: ShareAccessRights.Editing },
@@ -654,9 +664,6 @@ describe("Invite opened from the list", () => {
         expect.anything(),
       );
       expect(mocks.toastr.error).not.toHaveBeenCalled();
-      expect(
-        screen.getByTestId("invite_panel_invite_again_button"),
-      ).toBeInTheDocument();
     });
 
     it("Other refusal named", async () => {
@@ -668,9 +675,9 @@ describe("Invite opened from the list", () => {
 
       fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-      expect(
-        await screen.findByTestId("invite_panel_result_refused"),
-      ).toHaveTextContent("Common:EncryptedInviteFailed");
+      await waitFor(() =>
+        expect(warningsWith("Common:EncryptedInviteFailed")).toHaveLength(1),
+      );
     });
 
     it("Group in the list", async () => {
@@ -688,9 +695,12 @@ describe("Invite opened from the list", () => {
 
       fireEvent.click(screen.getByTestId("invite_panel_send_button"));
 
-      expect(
-        await screen.findByTestId("invite_panel_result_refused"),
-      ).toHaveTextContent(/Common:EncryptedInviteFailed.*Designers/);
+      await waitFor(() =>
+        expect(warningsWith("Common:EncryptedInviteFailed")).toHaveLength(1),
+      );
+      expect(warningsWith("Common:EncryptedInviteFailed")[0][0]).toContain(
+        "Designers",
+      );
       expect(
         mocks.setRoomSecurity.mock.calls.map(([, data]) => data.invitations),
       ).toEqual([[{ id: "bob", access: ShareAccessRights.Editing }]]);
@@ -738,9 +748,6 @@ describe("Invite opened from the list", () => {
       );
       expect(mocks.addMembersToEncryptedRoom).not.toHaveBeenCalled();
       expect(
-        screen.queryByTestId("invite_panel_result"),
-      ).not.toBeInTheDocument();
-      expect(
         screen.getByTestId("invite_panel_send_button"),
       ).toBeInTheDocument();
     });
@@ -760,7 +767,6 @@ describe("Invite opened from the list", () => {
     expect(mocks.requireUnlock).not.toHaveBeenCalled();
     expect(mocks.addMembersToEncryptedRoom).not.toHaveBeenCalled();
     expect(setInvitePanelOptions).toHaveBeenCalledWith(closedPanel);
-    expect(screen.queryByTestId("invite_panel_result")).not.toBeInTheDocument();
   });
 });
 
@@ -859,10 +865,65 @@ describe("People without a key are marked before the invitation is sent", () => 
   });
 });
 
+describe("A selected invitee without a key carries the reason under the name", () => {
+  beforeEach(() => {
+    mocks.getRoomCandidateKeys.mockReset();
+    mocks.getRoomCandidateKeys.mockImplementation(async () => [
+      { id: "k-ann", userId: "ann", publicKey: "pk-ann" },
+    ]);
+    mocks.getRoomSecurityInfo.mockImplementation(async () => ({ items: [] }));
+  });
+
+  it("Person without a key selected", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [ANN_ITEM, BOB_ITEM],
+    );
+
+    await waitFor(() =>
+      expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^bob$/),
+    );
+  });
+
+  it("Person with a key selected", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [ANN_ITEM],
+    );
+
+    await waitFor(() => expect(mocks.getRoomCandidateKeys).toHaveBeenCalled());
+    expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^$/);
+  });
+
+  it("Group in the list is not asked about", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [BOB_ITEM, { ...BOB_ITEM, id: "team", isGroup: true } as typeof BOB_ITEM],
+    );
+
+    await waitFor(() =>
+      expect(mocks.getRoomCandidateKeys).toHaveBeenCalledWith(ROOM_ID, ["bob"]),
+    );
+  });
+
+  it("Room that is not private", async () => {
+    renderInviteFromList(roomDto({ id: ROOM_ID, title: "Plain room" }), [
+      BOB_ITEM,
+    ]);
+
+    expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^$/);
+    expect(mocks.getRoomCandidateKeys).not.toHaveBeenCalled();
+  });
+});
+
 describe("The mark of a missing key follows the server's answer", () => {
   const openPeopleList = (): typeof mocks.peopleSelector => {
     mocks.peopleSelector = null;
-    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+    // Nobody is selected yet, so only the people list asks about keys.
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [],
+    );
     act(() => mocks.inviteInput?.setAddUsersPanelVisible(true));
     return mocks.peopleSelector;
   };

@@ -39,10 +39,6 @@ import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 // Spec: private-rooms/key-management, "Key status badges are readable"
 // A badge keeps the colours it is given in the light and in the dark theme.
 export const KEY_STATUS_BADGE_COLORS = {
-  active: {
-    background: globalColors.secondGreen,
-    text: globalColors.black,
-  },
   noKey: {
     background: globalColors.mainOrange,
     text: globalColors.black,

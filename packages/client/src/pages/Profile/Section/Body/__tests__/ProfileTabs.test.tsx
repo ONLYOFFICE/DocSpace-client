@@ -182,31 +182,13 @@ const renderProfileTabs = ({
     </Provider>,
   );
 
-describe("Keys management tab carries the Beta badge", () => {
-  it("Tab label", () => {
+describe("Keys management tab", () => {
+  it("shows no Beta badge", () => {
     renderProfileTabs();
 
     const keysTab = screen.getByTestId("tab-keys-management");
     expect(keysTab).toHaveTextContent("Common:KeysManagement");
-    expect(within(keysTab).getByTestId("beta-badge")).toHaveTextContent(
-      "Common:PrivateRoomsBetaDescription",
-    );
-  });
-
-  it("Badge tooltip", () => {
-    renderProfileTabs();
-
-    const badge = within(screen.getByTestId("tab-keys-management")).getByTestId(
-      "beta-badge",
-    );
-    expect(badge).toHaveAttribute("data-title", "Common:PrivateRoomsBetaTitle");
-    expect(badge).toHaveTextContent("Common:PrivateRoomsBetaDescription");
-  });
-
-  it("puts the badge on no other profile tab", () => {
-    renderProfileTabs();
-
-    expect(screen.getAllByTestId("beta-badge")).toHaveLength(1);
+    expect(screen.queryByTestId("beta-badge")).toBeNull();
   });
 });
 

@@ -1,0 +1,29 @@
+{
+  "key_path": "EncryptedFileNoKeyTitle",
+  "content": "You need an encryption key to open this file",
+  "content_en_sha1_hash": "6fe9473a5f43824bf19c8d4678bf457af49f7ac8",
+  "created_at": "2026-12-02T10:00:17.648Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
+  "comment": {
+    "text": "Title of the dialog shown over the document editor page when a user who has no encryption key opens a file of an encrypted room. A full statement addressed to the user, no period.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/doceditor/src/components/NoKeyDialog.tsx",
+      "line_number": 90,
+      "context": "onClose={onClose}\n displayType={ModalDialogType.modal}\n autoMaxHeight\n >\n <ModalDialog.Header>\n {t(\"Common:EncryptedFileNoKeyTitle\")}\n </ModalDialog.Header>\n <ModalDialog.Body>\n <Text>{t(\"Common:EncryptedFileNoKeyText\")}</Text>\n </ModalDialog.Body>\n <ModalDialog.Footer>",
+      "module": "/packages/doceditor"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

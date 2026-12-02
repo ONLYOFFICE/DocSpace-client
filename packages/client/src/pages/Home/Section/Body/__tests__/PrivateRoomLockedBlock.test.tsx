@@ -47,19 +47,8 @@ const encryption = vi.hoisted(() => ({
   requireIdentity: (() => Promise.resolve(null)) as () => Promise<unknown>,
 }));
 
-const recovery = vi.hoisted(() => ({ request: (() => {}) as () => void }));
-
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => encryption,
-}));
-
-vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
-  useRecoverKeyFlow: () => ({
-    request: recovery.request,
-    available: true,
-    isPending: false,
-    modals: null,
-  }),
 }));
 
 import { roomUnlockRequest } from "SRC_DIR/helpers/roomUnlockRequest";
@@ -129,7 +118,6 @@ describe("A locked key is reported by a block in a private room", () => {
     encryption.hasConfiguredKey = true;
     encryption.keysLoaded = true;
     encryption.requireIdentity = vi.fn(async () => null);
-    recovery.request = vi.fn();
     roomUnlockRequest.reset();
   });
 
@@ -142,9 +130,16 @@ describe("A locked key is reported by a block in a private room", () => {
     ).toBe(block());
     expect(block()).toHaveTextContent("Common:PrivateRoomLockedBarText");
     expect(unlockAction()).toBeInTheDocument();
+  });
+
+  it("Forgot passphrase from the block: the bar has no link of its own", () => {
+    roomUnlockRequest.settle(ROOM);
+    renderBlock();
+
+    expect(within(block()).getAllByRole("button")).toHaveLength(1);
     expect(
-      within(block()).getByRole("button", { name: "Common:ForgotPassphrase" }),
-    ).toBeInTheDocument();
+      within(block()).queryByRole("button", { name: "Common:ForgotPassphrase" }),
+    ).toBeNull();
   });
 
   it("Entry prompt open", () => {
@@ -219,17 +214,6 @@ describe("A locked key is reported by a block in a private room", () => {
     renderBlock();
 
     expect(screen.queryByTestId(BLOCK)).toBeNull();
-  });
-
-  it("Forgot passphrase from the block", async () => {
-    roomUnlockRequest.settle(ROOM);
-    renderBlock();
-
-    await userEvent.click(
-      within(block()).getByRole("button", { name: "Common:ForgotPassphrase" }),
-    );
-
-    expect(recovery.request).toHaveBeenCalledTimes(1);
   });
 
   it("Room without files", () => {

@@ -38,6 +38,7 @@ import { cookies, headers } from "next/headers";
 import { getSelectorsByUserAgent } from "react-device-detect";
 
 import { DeepLinkType, ValidationStatus } from "@docspace/shared/enums";
+import { getPrivateLinkPagePath } from "@docspace/shared/utils/privateLinkPage";
 
 import {
   getData,
@@ -52,6 +53,7 @@ import { RootPageProps } from "@/types";
 import Root from "@/components/Root";
 import OAuthEditor from "@/components/OAuthEditor";
 import FilePassword from "@/components/file-password";
+import PrivateLinkRedirect from "@/components/PrivateLinkRedirect";
 import type { TFrameConfig, TFrameTheme } from "@docspace/shared/types/Frame";
 
 const initialSearchParams: Awaited<RootPageProps["searchParams"]> = {
@@ -168,6 +170,11 @@ async function Page(props: RootPageProps) {
       return;
     }
     const { status } = roomData.response;
+
+    // Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
+    if (roomData.response.isPrivate) {
+      return <PrivateLinkRedirect path={getPrivateLinkPagePath(share)} />;
+    }
 
     if (status === ValidationStatus.Password) {
       logger.debug(

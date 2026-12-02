@@ -70,6 +70,7 @@ import useInit from "@/hooks/useInit";
 import useEditorEvents from "@/hooks/useEditorEvents";
 import useAIAttachFile from "@/hooks/useAIAttachFile";
 import useGoBackAndClose from "@/hooks/useGoBackAndClose";
+import NoKeyDialog from "@/components/NoKeyDialog";
 import useFileEncryptionKeys, {
   type TFileEncryptionStatus,
 } from "@/hooks/useFileEncryptionKeys";
@@ -586,6 +587,10 @@ const EditorBody = ({
     return renderMessage(
       <>
         <div data-testid="encryption-key-message">{keyFlowMessage(end)}</div>
+        {/* Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready" */}
+        {encryption.status === "no-key" && user && !user.isVisitor ? (
+          <NoKeyDialog accountLabel={user.email} />
+        ) : null}
         {end.action ? (
           <div style={{ marginTop: "16px" }}>
             <Button

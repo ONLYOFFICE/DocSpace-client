@@ -1004,6 +1004,8 @@
   "EncryptedFile": "Encrypted file",
   "EncryptedFileKeyReplaced": "This file was encrypted for an encryption key you no longer have. Your current key cannot open it.",
   "EncryptedFileNoAccessYet": "You do not have access to this encrypted file yet.",
+  "EncryptedFileNoKeyText": "This document is in an encrypted room. Create your encryption key to work with the files of encrypted rooms.",
+  "EncryptedFileNoKeyTitle": "You need an encryption key to open this file",
   "EncryptedFileUnlockToOpen": "Unlock your encryption key to open this file.",
   "EncryptedInviteFailed": "Could not invite {{users}}. Try again.",
   "EncryptedInviteNoKey": "Not invited: {{users}}. They have not set up encryption keys yet. Ask them to create a key in their profile, then invite them again.",

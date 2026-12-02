@@ -135,9 +135,11 @@ test.describe("Plugin whose bundle loads but fails to initialize", () => {
     const toggle = toggleButton(card);
 
     await toggle.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
     await expect(page.getByText("Plugin disabled")).toBeVisible();
 
     await toggle.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
     await expect(page.getByText("Plugin enabled")).toBeVisible();
     await expect(toggleInput(card)).toBeChecked();
 

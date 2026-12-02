@@ -122,7 +122,7 @@
         "env": {
           "APP_EDITION": "developer",
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
           "STORYBOOK": "false",
           "APPHOST_HTTPS": "false"
@@ -147,7 +147,7 @@
         "env": {
           "APP_EDITION": "developer",
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
           "STORYBOOK": "false",
           "APPHOST_HTTPS": "false"
@@ -193,7 +193,7 @@
       "options": {
         "env": {
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
           "STORYBOOK": "false",
           "APPHOST_HTTPS": "false",

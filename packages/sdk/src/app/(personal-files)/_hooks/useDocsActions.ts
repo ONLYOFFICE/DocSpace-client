@@ -53,13 +53,7 @@ import { createChunks, runWithConcurrency } from "@onlyoffice/apps-ui-kit/upload
 
 import { useTranslation } from "react-i18next";
 
-import {
-  getDisplayFileNames,
-  getUniqueFileTitle,
-} from "@docspace/shared/services/private-room/encrypted-create-rules";
-
 import { useNavigationStore } from "@/app/(docspace)/_store/NavigationStore";
-import { useFilesListStore } from "@/app/(docspace)/_store/FilesListStore";
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
 import { useUploadStore } from "@/app/(docspace)/_store/UploadStore";
 import { useSDKConfig } from "@/providers/SDKConfigProvider";
@@ -126,7 +120,6 @@ type UseDocsActionsOptions = {
 export default function useDocsActions(options?: UseDocsActionsOptions) {
   const router = useRouter();
   const navigationStore = useNavigationStore();
-  const filesListStore = useFilesListStore();
   const { filesSettings } = useFilesSettingsStore();
   const uploadStore = useUploadStore();
   const { sdkConfig } = useSDKConfig();
@@ -240,17 +233,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       if (filesSettings?.keepNewFileName) {
         const name = getDefaultFileName(type, t);
         if (createFileOverride && isDocumentType(type)) {
-          void createDocument(
-            folderId,
-            privateCreate
-              ? getUniqueFileTitle(
-                  name,
-                  type,
-                  getDisplayFileNames(filesListStore.items),
-                )
-              : name,
-            type,
-          );
+          void createDocument(folderId, name, type);
         } else if (type === "folder") {
           setIsCreating(true);
           createFolder(folderId, name)
@@ -279,8 +262,6 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       createFileOverride,
       createDocument,
       isFileCreationWithheld,
-      privateCreate,
-      filesListStore,
     ],
   );
 

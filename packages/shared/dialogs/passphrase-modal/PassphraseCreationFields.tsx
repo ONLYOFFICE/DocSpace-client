@@ -45,6 +45,10 @@ import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import classNames from "classnames";
+
+import CheckIcon from "PUBLIC_DIR/images/icons/16/check.round.react.svg";
+import CrossIcon from "PUBLIC_DIR/images/icons/12/cross.react.svg";
 
 import {
   PASSPHRASE_MIN_LENGTH,
@@ -106,8 +110,23 @@ export const PassphraseCreationFields = ({
     }
   }, []);
 
+  // The error of the field names a common pattern, as the passphrase change
+  // dialog does, so a disabled Continue has a reason under the field.
+  const passphraseError =
+    error ||
+    (containsCommonPattern(passphrase)
+      ? t("Common:PassphraseCommonPattern")
+      : "");
+  // Spec: private-rooms/key-management, "The length rule of a new passphrase stands under its field"
+  const lengthRule = !passphrase
+    ? "pending"
+    : passphrase.length >= PASSPHRASE_MIN_LENGTH
+      ? "met"
+      : "unmet";
   const passphraseHasError =
-    !!error || (passphrase.length >= PASSPHRASE_MIN_LENGTH && !rulesPassed);
+    !!passphraseError ||
+    lengthRule === "unmet" ||
+    (lengthRule === "met" && !rulesPassed);
   const confirmMismatch =
     !!confirmPassphrase && passphrase !== confirmPassphrase;
 
@@ -137,7 +156,7 @@ export const PassphraseCreationFields = ({
           labelFor="passphrase"
           removeMargin
           hasError={passphraseHasError}
-          errorMessage={error}
+          errorMessage={passphraseError}
           errorMessageWidth="100%"
           className={styles.inputWrapper}
         >
@@ -174,12 +193,30 @@ export const PassphraseCreationFields = ({
           />
         </FieldContainer>
 
-        <PassphraseStrengthLine passphrase={passphrase} />
-        {containsCommonPattern(passphrase) ? (
-          <Text fontSize="12px" color="var(--status-error)">
-            {t("Common:PassphraseCommonPattern")}
-          </Text>
-        ) : null}
+        <div className={styles.ruleRow}>
+          <div
+            className={classNames(styles.lengthRule, styles[lengthRule])}
+            data-testid="passphrase_length_rule"
+            data-state={lengthRule}
+          >
+            {lengthRule === "met" ? (
+              <CheckIcon role="img" aria-label={t("Common:PassphraseRuleMet")} />
+            ) : null}
+            {lengthRule === "unmet" ? (
+              <CrossIcon
+                role="img"
+                aria-label={t("Common:PassphraseRuleNotMet")}
+              />
+            ) : null}
+            <Text as="span" fontSize="12px">
+              {t("Common:PassphraseMinLengthRule", {
+                min: PASSPHRASE_MIN_LENGTH,
+              })}
+            </Text>
+          </div>
+
+          <PassphraseStrengthLine passphrase={passphrase} />
+        </div>
       </div>
 
       <FieldContainer

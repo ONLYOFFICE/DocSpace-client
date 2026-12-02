@@ -100,15 +100,18 @@ describe("Key status badges are readable", () => {
     },
   );
 
-  it("Active key: the badge is drawn with its pair of colours", () => {
-    renderList([keyNew]);
+  it("Active key in the light theme: the state badge is drawn with its pair of colours", () => {
+    renderList([keyNew], { keyState: "unlocked" });
     const badge = screen.getByTestId("badge");
     expect(badge).toHaveAttribute(
       "data-background",
-      KEY_STATUS_BADGE_COLORS.active.background,
+      KEY_STATUS_BADGE_COLORS.unlocked.background,
     );
     // The kit forces white on a badge text without a colour of its own.
-    expect(badge).toHaveAttribute("data-color", KEY_STATUS_BADGE_COLORS.active.text);
+    expect(badge).toHaveAttribute(
+      "data-color",
+      KEY_STATUS_BADGE_COLORS.unlocked.text,
+    );
   });
 
   it("No key: the badge is drawn with its pair of colours", () => {
@@ -157,7 +160,7 @@ describe("KeysList", () => {
     const cards = screen.getAllByTestId("key_details");
     expect(cards).toHaveLength(1);
     expect(within(cards[0]).getByText("new")).toBeInTheDocument();
-    expect(screen.queryByText("Common:ThisDevice")).not.toBeInTheDocument();
+    expect(screen.queryByText("Common:KeyLock")).not.toBeInTheDocument();
   });
 
   it("Tab across the key card", async () => {
@@ -169,7 +172,7 @@ describe("KeysList", () => {
     await user.tab();
     expect(action("Common:ExportKey")).toHaveFocus();
     await user.tab();
-    expect(action("Common:Delete")).toHaveFocus();
+    expect(action("Common:DeleteKeyAction")).toHaveFocus();
   });
 
   it("Key card actions announced", () => {
@@ -181,7 +184,7 @@ describe("KeysList", () => {
       within(screen.getByTestId("key_actions"))
         .getAllByRole("button")
         .map((button) => button.getAttribute("aria-label")),
-    ).toEqual(["Common:ChangePassphrase", "Common:ExportKey", "Common:Delete"]);
+    ).toEqual(["Common:ChangePassphrase", "Common:ExportKey", "Common:DeleteKeyAction"]);
     // The Details disclosure is a button of the card, not one of its actions.
     expect(
       within(screen.getByTestId("key_details")).getAllByRole("button"),
@@ -206,7 +209,7 @@ describe("KeysList", () => {
     const user = userEvent.setup();
     const { onDelete, onExport, onRotate } = renderList([keyNew]);
 
-    action("Common:Delete").focus();
+    action("Common:DeleteKeyAction").focus();
     await user.keyboard(" ");
     action("Common:ExportKey").focus();
     await user.keyboard("{Enter}");
@@ -231,7 +234,7 @@ describe("The fingerprint says what it is for", () => {
 
 describe("Technical key details are folded", () => {
   const toggle = () =>
-    screen.getByRole("button", { name: "Common:Details" });
+    screen.getByRole("button", { name: /^Common:(Hide)?Details$/ });
 
   it("Page opens", async () => {
     renderList([keyNew]);
@@ -241,7 +244,8 @@ describe("Technical key details are folded", () => {
     );
     expect(screen.getByTestId("key_fingerprint")).toBeVisible();
     expect(screen.getByText("Common:KeyCreatedOn")).toBeVisible();
-    expect(screen.getByTestId("badge")).toBeVisible();
+    expect(screen.queryByText("Common:Active")).toBeNull();
+    expect(screen.queryByTestId("badge")).toBeNull();
     expect(screen.getByText("new")).not.toBeVisible();
     expect(screen.getByText("X25519")).not.toBeVisible();
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
@@ -255,8 +259,10 @@ describe("Technical key details are folded", () => {
     const user = userEvent.setup();
     renderList([keyNew]);
 
+    expect(toggle()).toHaveTextContent("Common:Details");
     await user.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(toggle()).toHaveTextContent("Common:HideDetails");
     expect(screen.getByText("new")).toBeVisible();
     expect(screen.getByText("X25519")).toBeVisible();
 
@@ -268,6 +274,51 @@ describe("Technical key details are folded", () => {
     await user.keyboard(" ");
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("X25519")).toBeVisible();
+  });
+});
+
+describe("Key actions stand in the row of the creation date", () => {
+  it("Row of the creation date", () => {
+    renderList([keyNew]);
+    const actions = screen.getByTestId("key_actions");
+
+    expect(actions.previousElementSibling).toHaveTextContent(/\d/);
+    expect(
+      screen
+        .getByText("Common:KeyCreatedOn")
+        .compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("Export explained", () => {
+    renderList([keyNew]);
+    const exportAction = action("Common:ExportKey");
+
+    expect(exportAction).toHaveAttribute(
+      "data-tooltip-content",
+      "Common:ExportKeyHint",
+    );
+    expect(exportAction).toHaveAttribute("aria-label", "Common:ExportKey");
+  });
+});
+
+describe("Keys management invites a user without a key to create one", () => {
+  it("User without a key", () => {
+    renderList([], { noKeyActions: <button type="button">create</button> });
+    const block = within(screen.getByTestId("keys_no_key_block"));
+
+    expect(screen.getByText("Common:EncryptionKeys")).toBeInTheDocument();
+    expect(screen.getByText("Common:NoKey")).toBeInTheDocument();
+    expect(block.getByText("Common:KeysNoKeyTitle")).toBeInTheDocument();
+    expect(block.getByText("Common:NoEncryptionKey")).toBeInTheDocument();
+    expect(block.getByRole("button", { name: "create" })).toBeInTheDocument();
+    expect(screen.getByTestId("keys_no_key_note")).toHaveTextContent(
+      "Common:KeysNoKeyInviteNote",
+    );
+    expect(
+      screen.getByTestId("keys_no_key_block").querySelector("svg")
+        ?.parentElement,
+    ).toHaveAttribute("aria-hidden", "true");
   });
 });
 
@@ -287,14 +338,24 @@ describe("Key fingerprint is shown in groups", () => {
 });
 
 describe("Keys management shows whether the key is locked", () => {
-  it("Locked key: the heading names the state and says what unlocking gives", () => {
-    renderList([keyNew], { keyState: "locked" });
+  it("Locked key: the heading names the state and the unlock action carries its sentence", () => {
+    renderList([keyNew], {
+      keyState: "locked",
+      unlockAction: <button type="button">unlock</button>,
+    });
+    const note = screen.getByTestId("key_locked_note");
+
+    expect(note.previousElementSibling).toHaveTextContent("unlock");
+    expect(
+      screen.getByTestId("key_details").compareDocumentPosition(note) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
 
     expect(screen.getByTestId("key_lock_state")).toHaveTextContent(
       "Common:KeyLocked",
     );
     expect(screen.getByTestId("key_locked_note")).toHaveTextContent(
-      "Common:PrivateRoomLockedBarText",
+      "Common:KeyUnlockNote",
     );
   });
 

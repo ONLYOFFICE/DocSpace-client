@@ -79,6 +79,17 @@ The system SHALL show the settings that lock and unlock the key in Keys manageme
 - **WHEN** the user opens the auto-lock selector
 - **THEN** it lists the presets of "Auto-lock timeout presets" and no entry that keeps the key unlocked without a limit
 
+### Requirement: Key lock settings wait for the unlock
+While the user's key is locked, the system SHALL show the auto-lock selector and the passkey toggle of Keys management disabled.
+
+#### Scenario: Locked key
+- **WHEN** a user whose key is locked opens Keys management
+- **THEN** the auto-lock selector and the passkey toggle are disabled, and they answer again once the key is unlocked
+
+#### Scenario: Unlocked key
+- **WHEN** a user whose key is unlocked opens Keys management
+- **THEN** the auto-lock selector and the passkey toggle answer
+
 ## MODIFIED Requirements
 
 ### Requirement: Key setup is one dialog with an introduction and two steps
@@ -188,7 +199,7 @@ The system SHALL show the key id and the algorithm of a key in Keys management u
 - **THEN** the key id and the algorithm are shown, the control reads Common:HideDetails and is exposed as expanded
 
 ### Requirement: Keys management offers to unlock a locked key
-While the user's key is locked, the system SHALL show under the key a primary action labelled Common:UnlockKey, which raises the unlock dialog, with the sentence Common:PrivateRoomLockedBarText beside it. Neither SHALL be shown while the key is unlocked.
+While the user's key is locked, the system SHALL show under the key a primary action labelled Common:UnlockKey, which raises the unlock dialog, with the sentence Common:KeyUnlockNote beside it. Neither SHALL be shown while the key is unlocked.
 
 #### Scenario: Unlock from the page
 - **WHEN** the user presses Common:UnlockKey in Keys management and enters the passphrase
@@ -259,6 +270,55 @@ The system SHALL show a block (Common:PrivateRoomLockedBarTitle, Common:PrivateR
 #### Scenario: Room without files
 - **WHEN** a user with a locked key opens a private room that holds no file and cancels the unlock dialog
 - **THEN** the block is shown and the empty view of the room is not
+
+### Requirement: Keys management controls are reachable with Tab
+The system SHALL make every enabled control of the keys management page a tab stop, in the order the page displays them: the key card's change-passphrase, export and delete actions, the unlock, delete-unused, generate, import and recovery-phrase actions, the device section's auto-lock selector, passkey toggle, forget-device and lock-now actions, and the reset action. A disabled control SHALL NOT be a tab stop.
+
+#### Scenario: Tab across the key card
+- **WHEN** a user with a key moves the focus with Tab across the key card
+- **THEN** it visits the Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction actions in that order
+
+#### Scenario: No key yet
+- **WHEN** a user without a key moves the focus with Tab from Common:GenerateNewKey
+- **THEN** the next stop is Common:ImportKey
+
+#### Scenario: Device section
+- **WHEN** the device is remembered, the identity is unlocked and the user tabs through the device section
+- **THEN** the focus visits the auto-lock selector, the passkey toggle when it is offered and Common:LockNow in their displayed order
+
+#### Scenario: Device section while locked
+- **WHEN** the device is remembered, the identity is locked and the user tabs through the device section
+- **THEN** the focus visits the auto-lock selector, the passkey toggle when it is offered and Common:ForgetDeviceButton in their displayed order
+
+#### Scenario: Action disabled during a deletion
+- **WHEN** a key is being deleted
+- **THEN** Tab skips that key card's actions
+
+### Requirement: Keys management actions answer Enter and Space
+The system SHALL run a keys management action when Enter or Space is pressed while it has the focus, exactly as a click on it does.
+
+#### Scenario: Export from the keyboard
+- **WHEN** the Common:ExportKey action has the focus and the user presses Enter
+- **THEN** the passphrase prompt of the export opens with the focus in its passphrase field
+
+#### Scenario: Lock with Space
+- **WHEN** Common:LockNow has the focus and the user presses Space
+- **THEN** the identity is locked, Common:EncryptionLocked is shown and the page does not scroll
+
+#### Scenario: Delete from the keyboard
+- **WHEN** the Common:DeleteKeyAction action has the focus and the user presses Space
+- **THEN** the delete warning opens, and nothing is deleted before it is confirmed
+
+### Requirement: Keys management actions are announced as named buttons
+The system SHALL expose each keys management action to assistive technology as a button with a name: the key card actions as Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction, and the import, recovery-phrase, forget-device and lock-now actions by their visible text.
+
+#### Scenario: Key card actions announced
+- **WHEN** a screen reader reaches the key card's actions
+- **THEN** it announces three buttons named Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction
+
+#### Scenario: Text actions announced
+- **WHEN** a screen reader reaches Common:LockNow
+- **THEN** it announces a button named by that text
 
 ## RENAMED Requirements
 

@@ -124,6 +124,33 @@ What the code does today, read on the branch:
       file was wrapped for the key the user no longer holds. The text of the
       dialog therefore promises the key, not the file.
 
+11. **The screens follow the mockups in layout, too.** A comparison of
+    the built screens with the mockups gave these points, none of which
+    changes a flow:
+    - Keys management: headings of 16 px, sections 32 px apart without a
+      divider, the key as a filled card without a border, the label column
+      of the details 120 px wide and above the value on a phone, the block
+      of a user without a key centred on a phone. The key with a heading of
+      its own, Common:EncryptionKeyTitle; the delete action is named
+      Common:DeleteKeyAction; the sentence beside the unlock action is
+      Common:KeyUnlockNote, since the one of the bar speaks of the room.
+    - The auto-lock selector and the passkey toggle are disabled while the
+      key is locked: the mockup shows them so, and neither has an effect
+      before the unlock.
+    - The reset action stands inside its warning, at its end, and under the
+      text on a phone: `KeyWarningBar` takes an `action`.
+    - Key setup: Common:GenerateLogoButton stands in the row of the label of
+      the passphrase field, the strength at the end of the line of the
+      length rule; the recovery words are set in the font of the interface,
+      in filled cells inside a bordered box. The title takes a second line
+      on a phone instead of being cut, by a style of the dialog; the kit
+      header is not changed.
+    - The dialog of the editor for a user without a key has no header bar:
+      a key icon in a circle, the title and the sentence centred, and the
+      two actions. The title stays the accessible name of the dialog.
+    - The empty section shows Common:EncryptedRoomsNoKeyStart as a
+      paragraph of its own in the colour of the text.
+
 ### Texts
 
 New keys of `Common.json` (English values):
@@ -155,6 +182,9 @@ New keys of `Common.json` (English values):
 | EncryptedRoomsNoKeyStart | To start, create your encryption key. It takes two steps. |
 | EncryptedFileNoKeyTitle | You need an encryption key to open this file |
 | EncryptedFileNoKeyText | This document is in an encrypted room. Create your encryption key to work with the files of encrypted rooms. |
+| EncryptionKeyTitle | Encryption key |
+| KeyUnlockNote | Unlock to see file names and to open, upload and download files. |
+| DeleteKeyAction | Delete key |
 
 Reworded values of existing keys:
 
@@ -177,6 +207,7 @@ Reworded values of existing keys:
 | ResetEncryptionKeysTitle | Reset encryption key |
 | ResetEncryptionKeysHint | Use this only if you've lost both your passphrase and your recovery phrase. You'll permanently lose access to all files encrypted with this key, on all devices. |
 | PrivateRoomLockedBarTitle | Your key is locked |
+| RememberDeviceHint | Your key stays unlocked on this device for 30 days. Don't use this on a shared computer. |
 | PassphraseHint | Enter your passphrase to open files in encrypted rooms. |
 | every other value with "private room" | the same sentence with "encrypted room" |
 

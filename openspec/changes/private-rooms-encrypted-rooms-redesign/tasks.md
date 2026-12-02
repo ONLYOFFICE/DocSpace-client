@@ -34,6 +34,13 @@
 - [ ] 6.1 The E2E suites of the client, the doceditor and the SDK run in Docker after a rebuild of the images; the screenshot baselines are updated once with `--update-snapshots=changed`, and the diff of the pictures is read before the commit: only pictures that show a changed screen or the label of the section move. Verify: the three suites green on a second run without the flag.
 - [ ] 6.2 The whole gate: `npm --prefix ./common/tests run test:lefthook`, `pnpm nx run-many -t tsc lint test --parallel=3` and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: all three end with exit code 0.
 
+## 7. Mockup fidelity
+
+- [ ] 7.1 Keys management follows the layout of the mockup (design.md, decision 11): the heading Common:EncryptionKeyTitle over the key, the delete action named Common:DeleteKeyAction, Common:KeyUnlockNote beside the unlock action, the auto-lock selector and the passkey toggle disabled while the key is locked, the reset action inside its warning. Verify: cases "Locked key: the lock settings are disabled", "Unlocked key: the lock settings answer" and "Reset block" in `KeysManagement.test.tsx`, the cases of `KeysList.test.tsx` with the new names (`cd packages/client && pnpm exec vitest run src/pages/Profile src/components/AutoLockSetting`), `keys-management.spec.ts` and `keys-management-advanced.spec.ts` in Docker, green.
+- [ ] 7.2 Key setup follows the mockup: Generate in the row of the field label, the strength on the line of the length rule, the recovery words in the font of the interface, the title on two lines on a phone. Verify: `cd packages/shared && pnpm exec vitest run dialogs` green, and the screens read at 390 px in German, where the title is the longest.
+- [ ] 7.3 The dialog of the editor for a user without a key has no header bar and keeps its title as its accessible name; the empty section shows Common:EncryptedRoomsNoKeyStart as a paragraph of its own. Verify: `NoKeyDialog.test.tsx` (`cd packages/doceditor && pnpm exec vitest run src/components`), the case "User without a key creates one in the editor" of `private-room-editor.spec.ts` in Docker, which finds the dialog by its name, and `cd packages/client && pnpm exec vitest run src/components/EmptyContainer`, green.
+- [ ] 7.4 The new and the reworded texts of design.md ("Texts": Common:EncryptionKeyTitle, Common:KeyUnlockNote, Common:DeleteKeyAction, Common:RememberDeviceHint) carry `.meta` comments and are translated into the 31 other languages. Verify: `cd common/tests && npx vitest run test/locales.test.js` green.
+
 ## Workflow follow-up
 
 - Show the designer the screens at 1440, 768 and 375 px in both themes before the change is archived.

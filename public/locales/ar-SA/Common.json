@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "تم إلغاء تثبيت الوكيل",
   "Agents": "الوكلاء",
+  "AgentsPinLimitMessage": "لا يمكنك تثبيت أكثر من 10 وكلاء في الأعلى. قم بإلغاء تثبيت بعض الوكلاء المثبتين حاليًا.",
   "AgentsPinned": "الوكلاء المثبتون: {{count}}",
   "AgentsRemoved": "تمت إزالة الوكلاء",
   "AgentsUnpinned": "الوكلاء الذين أُلغي تثبيتهم: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Granica skladištenja agenta je prekoračena (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent otkačen",
   "Agents": "Agenti",
+  "AgentsPinLimitMessage": "Ne možete zakačiti više od 10 agenata na vrh. Otkačite neke od trenutno zakačenih.",
   "AgentsPinned": "Zakačeni agenti: {{count}}",
   "AgentsRemoved": "Agenti uklonjeni",
   "AgentsUnpinned": "Otkačeni agenti: {{count}}",

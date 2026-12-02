@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Překročen limit úložiště agenta (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent odepnut",
   "Agents": "Agenti",
+  "AgentsPinLimitMessage": "Nahoru nelze připnout více než 10 agentů. Zrušte připnutí některých z aktuálně připnutých.",
   "AgentsPinned": "Připnutí agenti: {{count}}",
   "AgentsRemoved": "Agenti odstraněni",
   "AgentsUnpinned": "Odepnutí agenti: {{count}}",

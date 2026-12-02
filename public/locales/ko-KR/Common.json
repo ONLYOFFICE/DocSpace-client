@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "에이전트 저장 공간 제한을 초과했습니다 (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "에이전트의 고정이 해제되었습니다",
   "Agents": "에이전트",
+  "AgentsPinLimitMessage": "상단에 10개를 초과하는 에이전트를 고정할 수 없습니다. 현재 고정된 에이전트 중 일부를 고정 해제하세요.",
   "AgentsPinned": "고정된 에이전트: {{count}}",
   "AgentsRemoved": "에이전트가 삭제되었습니다",
   "AgentsUnpinned": "고정 해제된 에이전트: {{count}}",

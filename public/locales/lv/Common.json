@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Aģenta krātuves ierobežojums pārsniegts (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Aģents ir atsprausts",
   "Agents": "Aģenti",
+  "AgentsPinLimitMessage": "Augšpusē nevar piespraust vairāk par 10 aģentiem. Atspraudiet dažus no pašlaik piespraustajiem.",
   "AgentsPinned": "Piespraustie aģenti: {{count}}",
   "AgentsRemoved": "Aģenti ir noņemti",
   "AgentsUnpinned": "Atspraustie aģenti: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Kufizimi i hapësirës së ruajtjes së agjentit u kalua (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agjenti u zhgozhdua",
   "Agents": "Agjentët",
+  "AgentsPinLimitMessage": "Nuk mund të gozhdosh më shumë se 10 agjentë në krye. Zhgozhdoni disa nga ata që janë të gozhduar aktualisht.",
   "AgentsPinned": "Agjentët e gozhduar: {{count}}",
   "AgentsRemoved": "Agjentët u hoqën",
   "AgentsUnpinned": "Agjentët u zhgozhduan: {{count}}",

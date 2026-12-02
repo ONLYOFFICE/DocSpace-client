@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "ຂີດຈຳກັດການເກັບຂໍ້ມູນຂອງຕົວແທນເກີນແລ້ວ (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "ຖອດປັກໝຸດຕົວແທນແລ້ວ",
   "Agents": "ຕົວແທນ",
+  "AgentsPinLimitMessage": "ທ່ານບໍ່ສາມາດປັກໝຸດຫຼາຍກວ່າ 10 ຕົວແທນຢູ່ເທິງສຸດໄດ້. ຖອນປັກໝຸດບາງຕົວແທນທີ່ປັກໝຸດຢູ່.",
   "AgentsPinned": "ປັກໝຸດຕົວແທນ: {{count}}",
   "AgentsRemoved": "ລຶບຕົວແທນອອກແລ້ວ",
   "AgentsUnpinned": "ຖອດປັກໝຸດຕົວແທນແລ້ວ: {{count}}",

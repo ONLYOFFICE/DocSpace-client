@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Presežena je meja shranjevanja agenta (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent odpet",
   "Agents": "Agenti",
+  "AgentsPinLimitMessage": "Na vrhu ni mogoče pripeti več kot 10 agentov. Odpnite nekatere izmed trenutno pripetih.",
   "AgentsPinned": "Pripetih agentov: {{count}}",
   "AgentsRemoved": "Agenti odstranjeni",
   "AgentsUnpinned": "Odpetih agentov: {{count}}",

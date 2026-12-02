@@ -135,18 +135,27 @@ export const membersPluginsHandler = (
   port: string,
   plugins: TMemberPlugin[] = mockMemberPlugins,
 ) =>
-  http.get(pluginsUrl(port), () =>
-    Response.json({
-      response: plugins,
-      count: plugins.length,
+  http.get(pluginsUrl(port), ({ request }) => {
+    const query = new URL(request.url).searchParams;
+    const startIndex = Number(query.get("startIndex") ?? 0);
+    const page = plugins.slice(
+      startIndex,
+      startIndex + Number(query.get("count") ?? 100),
+    );
+
+    return Response.json({
+      response: page,
+      count: page.length,
       total: plugins.length,
       status: 0,
-    }),
-  );
+    });
+  });
 
 const findMemberPlugin = (params: Record<string, unknown>) =>
   mockMemberPlugins.find(
-    (p) => p.createBy.id === params.userId && p.name === params.name,
+    (p) =>
+      p.createBy.id === params.userId &&
+      p.name.toLowerCase() === String(params.name).toLowerCase(),
   );
 
 export const memberPluginUpdateHandler = (port: string) =>

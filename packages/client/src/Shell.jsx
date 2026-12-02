@@ -860,9 +860,7 @@ const Shell = ({ page = "home", ...rest }) => {
   // (Home page, section header) via context / `useIsAiChatAvailable()`. The
   // chat is offered only on file/room/document views — never on contacts,
   // profile, settings or the embedded chat view.
-  const isSettingsPage =
-    location.pathname.includes("settings") &&
-    !location.pathname.includes("settings/plugins");
+  const isSettingsPage = location.pathname.includes("settings");
 
   // The Plugin SDK page of Developer Tools has the chat: its "Create with
   // AI" opens it beside the plugin list to build a plugin - where the server

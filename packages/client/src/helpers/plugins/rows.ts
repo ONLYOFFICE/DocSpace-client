@@ -40,7 +40,11 @@ import type {
 
 import { PluginScopes } from "./enums";
 import { getLocalizedText } from "./locale";
-import { getPersonalPluginRows, type TShadowingPlugin } from "./personal";
+import {
+  clashesWith,
+  getPersonalPluginRows,
+  type TShadowingPlugin,
+} from "./personal";
 import type { TPlugin } from "./types";
 
 export type TPluginOwner = "workspace" | "me" | "member";
@@ -173,6 +177,7 @@ export const getPluginRows = (source: TPluginRowsSource): TPluginRow[] => {
       ...fromApi(p, "member", source),
       createByType: p.createByType,
       createByIsOwner: p.createByIsOwner,
+      shadowedBy: loaded.find((w) => !w.personal && clashesWith(p, w)),
     }));
 
   return [
@@ -192,7 +197,7 @@ export const canTogglePluginRow = (
   row: TPluginRow,
   { isAdmin }: Pick<TPluginRowRights, "isAdmin">,
 ) => {
-  if (row.owner === "member") return isAdmin;
+  if (row.owner === "member") return isAdmin && !row.shadowedBy;
   if (row.plugin?.loadError && !row.enabled) return false;
   if (row.owner === "workspace") return isAdmin;
 

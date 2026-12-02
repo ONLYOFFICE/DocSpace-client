@@ -43,7 +43,6 @@ const personalQuery = (personal?: boolean) =>
 
 export const getPlugins = async (
   enabled: null | boolean,
-  signal?: AbortSignal,
 ) => {
   const url = enabled
     ? `/settings/webplugins?enabled=${enabled}`
@@ -52,17 +51,15 @@ export const getPlugins = async (
   const res = (await request({
     method: "GET",
     url,
-    signal,
   })) as TAPIPlugin[];
 
   return res;
 };
 
-export const getPersonalPlugins = async (signal?: AbortSignal) => {
+export const getPersonalPlugins = async () => {
   const res = (await request({
     method: "GET",
     url: `/settings/webplugins${personalQuery(true)}`,
-    signal,
   })) as TAPIPlugin[];
 
   return res;
@@ -107,25 +104,28 @@ export const deletePlugin = async (name: string, personal?: boolean) => {
 
 const MEMBERS_PLUGINS_PAGE_SIZE = 100;
 
-export const getMembersPlugins = async (signal?: AbortSignal) => {
-  const plugins: TMemberPlugin[] = [];
+export const getMembersPlugins = async () => {
+  const plugins = new Map<string, TMemberPlugin>();
+  let read = 0;
   let total = Number.POSITIVE_INFINITY;
 
-  while (plugins.length < total) {
+  while (read < total) {
     const page = (await request({
       method: "GET",
       url: `/settings/personalwebplugins/plugins`,
-      params: { startIndex: plugins.length, count: MEMBERS_PLUGINS_PAGE_SIZE },
-      signal,
+      params: { startIndex: read, count: MEMBERS_PLUGINS_PAGE_SIZE },
     })) as { items: TMemberPlugin[]; total: number };
 
     if (!page.items.length) break;
 
-    plugins.push(...page.items);
+    for (const plugin of page.items)
+      plugins.set(`${plugin.createBy?.id}:${plugin.name}`, plugin);
+
+    read += page.items.length;
     total = page.total;
   }
 
-  return plugins;
+  return [...plugins.values()];
 };
 
 export const updateMemberPlugin = async (

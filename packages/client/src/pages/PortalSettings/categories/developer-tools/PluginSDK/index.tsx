@@ -162,14 +162,6 @@ const PluginSDK = () => {
     else uploadFile(file, !isAdmin);
   };
 
-  const onFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-
-    e.target.value = "";
-
-    if (file) onPickFile(file);
-  };
-
   const canUpload = enablePlugins && withUpload;
 
   const onDropFiles = useEventCallback((files: File[]) => {
@@ -178,6 +170,14 @@ const PluginSDK = () => {
     if (archive) onPickFile(archive);
     else if (files.length) toastr.error(t("Common:NotSupportedFormat"));
   });
+
+  const onFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    e.target.value = "";
+
+    if (file) onDropFiles([file]);
+  };
 
   const sectionDrop = useMemo(
     () =>
@@ -275,6 +275,10 @@ const PluginSDK = () => {
     (!withPersonal || isPersonalLoaded) &&
     (!withMembers || isUsersPluginsLoaded);
 
+  useEffect(() => {
+    if (infoKey && isListLoaded && !infoRow) setInfoKey(null);
+  }, [infoKey, isListLoaded, infoRow]);
+
   const isSwitching = (row: TPluginRow) => switching.includes(row.key);
 
   const onToggle = async (row: TPluginRow) => {
@@ -285,8 +289,9 @@ const PluginSDK = () => {
     setSwitching((keys) => [...keys, row.key]);
 
     try {
-      if (row.owner === "member" && row.createBy) {
-        await updateUserPlugin(row.createBy.id, row.name, enabled);
+      if (row.owner === "member") {
+        if (row.createBy)
+          await updateUserPlugin(row.createBy.id, row.name, enabled);
         return;
       }
 

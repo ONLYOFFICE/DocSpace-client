@@ -42,6 +42,7 @@ import {
   within,
 } from "@testing-library/react";
 import { strToU8, zipSync } from "fflate";
+import { observable } from "mobx";
 import { Provider } from "mobx-react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -447,6 +448,15 @@ describe("Plugin SDK page", () => {
     expect(screen.queryByTestId("plugin-upload-dialog")).toBeNull();
   });
 
+  it("refuses a picked file that is no archive, as a dropped one", async () => {
+    const store = renderPage();
+
+    await pickFile(new File(["x"], "plugin.txt"));
+
+    expect(toastError).toHaveBeenCalledWith("Common:NotSupportedFormat");
+    expect(store.addPlugin).not.toHaveBeenCalled();
+  });
+
   it("offers the section no drop to a user who cannot upload", () => {
     const pluginStore = renderPage({ isAdmin: false, personal: false });
 
@@ -658,5 +668,33 @@ describe("Plugin SDK page", () => {
     expect(screen.getByTestId("plugin-info-dialog")).toHaveTextContent(
       "My plugin",
     );
+  });
+
+  it("marks an incompatible plugin in the rows of a phone too", () => {
+    renderPage({ pluginStore: { checkPluginCompatibility: () => false } });
+
+    expect(
+      within(screen.getByTestId("personal_plugin_mine")).getByTestId(
+        "plugin_incompatible_mine_icon",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("does not reopen the information of a plugin deleted and uploaded again", () => {
+    const own = observable.array([ownPlugin]);
+    renderPage({ pluginStore: { personalPlugins: own } });
+
+    fireEvent.click(
+      within(screen.getByTestId("personal_plugin_mine")).getByTestId("plugin-info"),
+    );
+    act(() => {
+      own.clear();
+    });
+    act(() => {
+      own.push(ownPlugin);
+    });
+
+    expect(screen.getByTestId("personal_plugin_mine")).toBeInTheDocument();
+    expect(screen.queryByTestId("plugin-info-dialog")).toBeNull();
   });
 });

@@ -257,6 +257,22 @@ describe("a shadowed own plugin", () => {
   });
 });
 
+describe("a member's plugin shadowed by a workspace plugin", () => {
+  const [, row] = getPluginRows(
+    source({
+      loaded: [loaded("hello")],
+      members: [member("hello", "other-id")],
+    }),
+  );
+
+  it("is shown off and cannot be switched, but the administrator can delete it", () => {
+    expect(row.owner).toBe("member");
+    expect(isPluginRowChecked(row)).toBe(false);
+    expect(canTogglePluginRow(row, admin)).toBe(false);
+    expect(canDeletePluginRow(row, admin)).toBe(true);
+  });
+});
+
 describe("a plugin that failed to load", () => {
   const [row] = getPluginRows(
     source({

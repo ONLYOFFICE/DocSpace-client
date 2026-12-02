@@ -47,7 +47,7 @@ import {
 } from "SRC_DIR/helpers/plugins/rows";
 
 import type { PluginRowProps } from "../../PluginSDK.types";
-import { RowNote } from "./cells";
+import { IncompatibleNote, RowNote } from "./cells";
 import { getContextOptions } from "./getContextOptions";
 import {
   getAuthorName,
@@ -88,6 +88,7 @@ const RowItem = ({ row, rights, isMe, ...actions }: PluginRowProps) => {
               {row.title}
             </Text>
             <RowNote row={row} />
+            <IncompatibleNote row={row} />
           </div>
           <Text
             className="row-content_text"

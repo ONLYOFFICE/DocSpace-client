@@ -104,6 +104,7 @@ const TableRow = ({
           className={styles.nameTitle}
           tabIndex={0}
           data-tooltip-id={tooltipId}
+          aria-describedby={isTooltipOpen ? tooltipId : undefined}
           data-testid={`title_${testId}`}
           onFocus={() => setIsTooltipOpen(true)}
           onBlur={() => setIsTooltipOpen(false)}

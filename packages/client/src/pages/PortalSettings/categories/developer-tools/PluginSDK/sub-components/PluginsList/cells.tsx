@@ -122,40 +122,44 @@ export const RowNote = ({ row }: { row: TPluginRow }) => {
   );
 };
 
+export const IncompatibleNote = ({ row }: { row: TPluginRow }) => {
+  const { t } = useTranslation(["WebPlugins"]);
+
+  if (row.compatible) return null;
+
+  return (
+    <div
+      className={styles.note}
+      data-tooltip-id="system-tooltip"
+      data-tooltip-content={t("PluginIsNotCompatible", {
+        organizationName: getBrandName("OrganizationName"),
+        productName: getBrandName("ProductName"),
+      })}
+      data-tooltip-place="bottom"
+      data-testid={`plugin_incompatible_${row.name}_icon`}
+    >
+      <PluginIncompatibleSvg />
+    </div>
+  );
+};
+
 export const VersionText = ({
   row,
   isSecondary = true,
 }: {
   row: TPluginRow;
   isSecondary?: boolean;
-}) => {
-  const { t } = useTranslation(["WebPlugins"]);
-
-  return (
-    <div className={styles.version}>
-      <Text
-        className={isSecondary ? styles.secondaryText : undefined}
-        fontSize={isSecondary ? undefined : "13px"}
-        lineHeight={isSecondary ? undefined : "20px"}
-        fontWeight={600}
-        truncate
-      >
-        {row.version}
-      </Text>
-      {row.compatible ? null : (
-        <div
-          className={styles.note}
-          data-tooltip-id="system-tooltip"
-          data-tooltip-content={t("PluginIsNotCompatible", {
-            organizationName: getBrandName("OrganizationName"),
-            productName: getBrandName("ProductName"),
-          })}
-          data-tooltip-place="bottom"
-          data-testid={`plugin_incompatible_${row.name}_icon`}
-        >
-          <PluginIncompatibleSvg />
-        </div>
-      )}
-    </div>
-  );
-};
+}) => (
+  <div className={styles.version}>
+    <Text
+      className={isSecondary ? styles.secondaryText : undefined}
+      fontSize={isSecondary ? undefined : "13px"}
+      lineHeight={isSecondary ? undefined : "20px"}
+      fontWeight={600}
+      truncate
+    >
+      {row.version}
+    </Text>
+    <IncompatibleNote row={row} />
+  </div>
+);

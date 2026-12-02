@@ -36,7 +36,6 @@
 import { makeAutoObservable, observable, runInAction } from "mobx";
 
 import { getAiPluginAgentAvailable } from "@docspace/shared/api/ai/pluginAgent";
-import axios from "axios";
 import cloneDeep from "lodash/cloneDeep";
 
 import type React from "react";
@@ -264,15 +263,11 @@ class PluginStore {
     pluginTitle?: string;
   } = null;
 
-  isEmptyList = false;
-
   personalPlugins: TAPIPlugin[] = [];
 
   usersPlugins: TMemberPlugin[] = [];
 
   isUsersPluginsLoaded = false;
-
-  isUsersPluginsFailed = false;
 
   reloadRequiredPlugins: string[] = [];
 
@@ -283,6 +278,8 @@ class PluginStore {
   appliedPersonalRead = 0;
 
   usersPluginsVersion = 0;
+
+  usersPluginsReads = 0;
 
   deferredPersonalChanges = new Set<string>();
 
@@ -345,6 +342,7 @@ class PluginStore {
       personalReads: false,
       appliedPersonalRead: false,
       usersPluginsVersion: false,
+      usersPluginsReads: false,
       deferredPersonalChanges: false,
       personalChanges: false,
       personalEpoch: false,
@@ -733,10 +731,6 @@ class PluginStore {
     });
   };
 
-  setIsEmptyList = (value: boolean) => {
-    this.isEmptyList = value;
-  };
-
   setCurrentSettingsDialogPlugin = (value: null | TSettingsDialogRequest) => {
     this.currentSettingsDialogPlugin = value;
     this.reactSettingsSaveButtonState = null;
@@ -883,24 +877,17 @@ class PluginStore {
   };
 
   private loadPluginList = async (fromList?: boolean) => {
-    const abortController = new AbortController();
     const epoch = this.personalEpoch;
 
     this.setIsLoaded(false);
 
     try {
-      this.settingsStore.addAbortControllers(abortController);
-
       runInAction(() => {
         this.plugins = [];
       });
 
-      const plugins = await api.plugins.getPlugins(
-        null,
-        abortController.signal,
-      );
+      const plugins = await api.plugins.getPlugins(null);
 
-      this.setIsEmptyList(plugins.every((p) => p.personal));
       await Promise.allSettled(
         plugins.map((plugin) => {
           // the list was cleared above: a plugin in it now was loaded meanwhile by the socket event, and one the
@@ -923,9 +910,6 @@ class PluginStore {
         }
       }
     } catch (e) {
-      if (axios.isCancel(e)) {
-        return;
-      }
       console.log(e);
     } finally {
       this.setIsLoaded(true);
@@ -960,8 +944,12 @@ class PluginStore {
   };
 
   private setUsersPlugins = (plugins: TMemberPlugin[]) => {
+    const reading = this.usersPluginsReads > 0;
+
     this.usersPluginsVersion += 1;
     this.usersPlugins = plugins;
+
+    if (reading) this.fetchUsersPlugins(false);
   };
 
   fetchUsersPlugins = async (notifyError = true) => {
@@ -969,13 +957,14 @@ class PluginStore {
 
     const version = this.usersPluginsVersion;
 
+    this.usersPluginsReads += 1;
+
     try {
       const plugins = await api.plugins.getMembersPlugins();
 
       if (version === this.usersPluginsVersion)
         runInAction(() => {
           this.usersPlugins = plugins;
-          this.isUsersPluginsFailed = false;
           this.isUsersPluginsLoaded = true;
         });
     } catch (e) {
@@ -983,9 +972,10 @@ class PluginStore {
 
       if (version === this.usersPluginsVersion)
         runInAction(() => {
-          this.isUsersPluginsFailed = true;
           this.isUsersPluginsLoaded = true;
         });
+    } finally {
+      this.usersPluginsReads -= 1;
     }
   };
 
@@ -1121,8 +1111,6 @@ class PluginStore {
 
         runInAction(() => {
           this.plugins.splice(pluginIdx, 1);
-
-          if (this.portalPluginList.length === 0) this.setIsEmptyList(true);
         });
       }
 
@@ -1452,7 +1440,6 @@ class PluginStore {
   private addToPluginList = (plugin: TPlugin) => {
     if (!plugin.personal) {
       this.unloadShadowedPersonalPlugins(plugin);
-      this.setIsEmptyList(false);
     } else if (this.plugins.some((p) => !p.personal && clashesWith(plugin, p))) {
       return plugin;
     }
@@ -2604,10 +2591,6 @@ class PluginStore {
 
   get systemPluginList() {
     return this.plugins.filter((p) => p.system);
-  }
-
-  get portalPluginList() {
-    return this.plugins.filter((p) => !p.personal);
   }
 
   get contextMenuItemsList() {

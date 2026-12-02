@@ -41,7 +41,6 @@ vi.mock("../client", () => ({
   request: (options: unknown) => request(options),
 }));
 
-// eslint-disable-next-line import/first
 import {
   addPlugin,
   deleteMemberPlugin,
@@ -108,6 +107,28 @@ describe("plugins API", () => {
       }),
       expect.objectContaining({ params: { startIndex: 2, count: 100 } }),
     ]);
+  });
+
+  it("lists a plugin once when an insert between pages repeats it", async () => {
+    request
+      .mockResolvedValueOnce({
+        items: [
+          { name: "a", createBy: { id: "u1" } },
+          { name: "b", createBy: { id: "u1" } },
+        ],
+        total: 4,
+      })
+      .mockResolvedValueOnce({
+        items: [
+          { name: "b", createBy: { id: "u1" } },
+          { name: "c", createBy: { id: "u1" } },
+        ],
+        total: 4,
+      });
+
+    const plugins = await getMembersPlugins();
+
+    expect(plugins.map((p) => p.name)).toEqual(["a", "b", "c"]);
   });
 
   it("stops at an empty page when plugins of members were deleted meanwhile", async () => {

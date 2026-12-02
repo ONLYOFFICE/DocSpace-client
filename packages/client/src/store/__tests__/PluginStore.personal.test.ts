@@ -322,6 +322,23 @@ describe("updatePlugins", () => {
 
     expect(store.isLoaded).toBe(true);
   });
+
+  it("reads the list outside the requests a settings page cancels when it is left", async () => {
+    const addAbortControllers = vi.fn();
+    const store = new PluginStore(
+      { culture: "en", addAbortControllers } as unknown as SettingsStore,
+      {} as unknown as SelectedFolderStore,
+      { user: null } as unknown as UserStore,
+      { isNotPaidPeriod: false } as unknown as CurrentTariffStatusStore,
+    );
+
+    vi.mocked(api.plugins.getPlugins).mockResolvedValueOnce([]);
+
+    await store.updatePlugins(true);
+
+    expect(addAbortControllers).not.toHaveBeenCalled();
+    expect(api.plugins.getPlugins).toHaveBeenCalledWith(null);
+  });
 });
 
 describe("updatePlugin", () => {
@@ -357,7 +374,6 @@ describe("a portal plugin loaded over a personal one", () => {
 
   it("unloads the personal plugin of the same name", async () => {
     const store = withLoadedPlugin(true);
-    store.setIsEmptyList(true);
 
     await store.initLoadedModulePlugin(portalPlugin(NAME, "Hello"), {
       onLoadCallback: async () => {},
@@ -365,7 +381,6 @@ describe("a portal plugin loaded over a personal one", () => {
 
     expect(store.plugins).toHaveLength(1);
     expect(store.plugins[0].personal).toBeFalsy();
-    expect(store.isEmptyList).toBe(false);
   });
 
   it("unloads the personal plugin that has its pluginName", async () => {
@@ -1538,14 +1553,6 @@ describe("deactivatePlugin", () => {
   });
 });
 
-describe("portalPluginList", () => {
-  it("leaves personal plugins out", () => {
-    const store = withLoadedPlugin(true);
-
-    expect(store.portalPluginList).toHaveLength(0);
-  });
-});
-
 describe("users' plugins for an administrator", () => {
   const usersPlugin = (name: string, userId: string, enabled = true) =>
     ({ name, enabled, createBy: { id: userId } }) as unknown as TMemberPlugin;
@@ -1585,16 +1592,22 @@ describe("users' plugins for an administrator", () => {
     expect(store.isUsersPluginsLoaded).toBe(true);
   });
 
-  it("keeps a switch made while an earlier read of the list was still out", async () => {
+  it("keeps a switch made while an earlier read was out, and reads again for the change that read carried", async () => {
     const { store } = withUsersPlugins();
     let answerRead = (_: TMemberPlugin[]) => {};
 
-    vi.mocked(api.plugins.getMembersPlugins).mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          answerRead = resolve;
-        }),
-    );
+    vi.mocked(api.plugins.getMembersPlugins)
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            answerRead = resolve;
+          }),
+      )
+      .mockResolvedValueOnce([
+        usersPlugin(NAME, "u1", false),
+        usersPlugin(NAME, "u2"),
+        usersPlugin("fresh", "u3"),
+      ]);
 
     const read = store.fetchUsersPlugins(false);
 
@@ -1602,7 +1615,14 @@ describe("users' plugins for an administrator", () => {
     answerRead([usersPlugin(NAME, "u1"), usersPlugin(NAME, "u2")]);
     await read;
 
-    expect(store.usersPlugins.map((p) => p.enabled)).toEqual([false, true]);
+    await vi.waitFor(() =>
+      expect(store.usersPlugins.map((p) => [p.name, p.enabled])).toEqual([
+        [NAME, false],
+        [NAME, true],
+        ["fresh", true],
+      ]),
+    );
+    expect(api.plugins.getMembersPlugins).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the loader until the newest of two reads answers", async () => {
@@ -1735,7 +1755,6 @@ describe("users' plugins for an administrator", () => {
 
     expect(toastr.error).toHaveBeenCalledTimes(1);
     expect(store.isUsersPluginsLoaded).toBe(true);
-    expect(store.isUsersPluginsFailed).toBe(true);
     expect(store.usersPlugins).toHaveLength(2);
   });
 
@@ -1838,19 +1857,7 @@ describe("personal changes and the plugin list", () => {
     expect(store.plugins.map((p) => p.name)).toEqual(["own"]);
   });
 
-  it("marks the workspace list empty when only personal plugins come back", async () => {
-    withoutPluginScripts();
-
-    const { store } = newStore();
-
-    vi.mocked(api.plugins.getPlugins).mockResolvedValueOnce([ownPlugin]);
-
-    await store.updatePlugins(true);
-
-    expect(store.isEmptyList).toBe(true);
-  });
-
-  it("marks the workspace list empty when its last plugin is deleted while a personal one stays", async () => {
+  it("keeps a personal plugin when the last workspace plugin is deleted", async () => {
     const store = withLoadedPlugin(false);
 
     runInAction(() => {
@@ -1869,19 +1876,5 @@ describe("personal changes and the plugin list", () => {
     await store.uninstallPlugin(NAME, t, false);
 
     expect(store.plugins.map((p) => p.name)).toEqual(["own"]);
-    expect(store.isEmptyList).toBe(true);
-  });
-
-  it("keeps the workspace list empty after a personal upload", async () => {
-    withoutPluginScripts();
-
-    const { store } = newStore();
-
-    store.setIsEmptyList(true);
-    vi.mocked(api.plugins.addPlugin).mockResolvedValueOnce(ownPlugin);
-
-    await store.addPlugin(new FormData(), true);
-
-    expect(store.isEmptyList).toBe(true);
   });
 });

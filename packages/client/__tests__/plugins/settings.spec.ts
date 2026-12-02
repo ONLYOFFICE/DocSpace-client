@@ -86,9 +86,9 @@ test.describe("Settings Plugin — ISettingsPlugin via portal-settings", () => {
     ]);
   });
 
-  // ── 2. Clicking the gear icon opens the settings dialog ───────────────────
+  // ── 2. Settings in the plugin menu opens the settings dialog ──────────────
 
-  test("Clicking the gear icon opens the settings dialog", async ({
+  test("Settings in the plugin menu opens the settings dialog", async ({
     page,
     baseUrl,
   }) => {

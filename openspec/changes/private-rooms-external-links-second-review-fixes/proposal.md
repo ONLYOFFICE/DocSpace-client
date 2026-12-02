@@ -34,6 +34,11 @@ of, and one opening of a link that costs one stretch of its password.
 - Opening a link with a password stretches the password once. The proof and
   the key that opens the sealed key come from one derivation. No requirement
   changes: the outcome of an opening is the same.
+- Added on the reviewer's note after the first eight: a visitor of an
+  external link opens a document in the browser on a phone and on a tablet
+  as on a desktop, and is not offered the mobile app, which does not open a
+  file with the key of a link. The address handed to the app carries no part
+  after `#`, for every document.
 
 Out of scope:
 - The server (`../server`, paired branch
@@ -75,6 +80,9 @@ None.
   back.
 - `private-rooms/encryption-core`: the page of a visitor is one page with and
   without a closing slash.
+- `private-rooms/editor-integration`: a visitor of an external link is not
+  offered the mobile app; the address handed to the app carries no part after
+  `#`.
 
 ## Impact
 
@@ -90,5 +98,8 @@ None.
 - `packages/shared/utils/privateLinkPage.ts`, `utils/common.tsx`,
   `packages/client/config/plugins/private-link-policy.test.ts`.
 - `packages/client/src/HOCs/withQuickButtons.js` and a test next to it.
+- `packages/doceditor/src/hooks/useDeepLink.ts`,
+  `src/components/deep-link/DeepLink.helper.ts` and tests next to them.
 - E2E: `packages/client/__tests__/private-room-external-links.spec.ts`.
+  `packages/doceditor/__tests__/private-room-editor.spec.ts`.
 - No new locale key, no API change, no dependency.

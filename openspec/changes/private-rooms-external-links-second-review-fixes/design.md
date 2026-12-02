@@ -121,6 +121,18 @@ What the code does today, read on the branch:
      `openLinkKey`. Rejected: it puts the passphrase in the hands of every
      caller.
 
+9. **The editor decides the mobile app as it decides the key.**
+   `useDeepLink` treats the page as a visitor's when the address has `share`
+   and either the file is encrypted or `readLinkSecret` reads a secret after
+   `#`, the test `useFileEncryptionKeys` applies before it opens a link. For
+   such a page it neither shows the page of the app nor calls `getDeepLink`,
+   also under `DeepLinkType.App`. `getDeepLink` cuts its `originalUrl` at
+   `#` for every caller, in the one place both callers pass through, as
+   `getCrashReport` does for the address of a report.
+   - Alternative: decide by the encryption of the file alone. Rejected: a
+     member of the room is offered the app today, and the helper sends the
+     display name of an encrypted file for that case.
+
 ## Risks / Trade-offs
 
 - [Decision 2 lets two reads of the links run at once] -> Only the latest is

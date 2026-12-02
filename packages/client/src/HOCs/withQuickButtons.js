@@ -249,6 +249,8 @@ export default function withQuickButtons(WrappedComponent) {
     getPrivateLinksCount = () => {
       const { item, isPrivacyFolder, openRoom, privateRoomLinks } = this.props;
       if (!privateRoomLinks) return 0;
+      // Spec: private-rooms/room-membership, "No link mark on a file or a folder of an archived private room"
+      if (!item.isRoom && item.rootFolderType === FolderType.Archive) return 0;
       if (typeof item.externalLinksCount === "number") {
         return item.externalLinksCount;
       }

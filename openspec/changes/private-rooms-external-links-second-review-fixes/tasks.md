@@ -17,7 +17,7 @@
 
 ## 4. Mark of links in the archive
 
-- [ ] 4.1 A file or a folder under the Archive root carries no mark of links; an archived room keeps its mark. Verify: a test next to `packages/client/src/HOCs/__tests__/withQuickButtons.useInChat.test.tsx` with cases "File with a link in an archived room" and "Archived room with a link" (`cd packages/client && pnpm exec vitest run src/HOCs`).
+- [x] 4.1 A file or a folder under the Archive root carries no mark of links; an archived room keeps its mark. Verify: a test next to `packages/client/src/HOCs/__tests__/withQuickButtons.useInChat.test.tsx` with cases "File with a link in an archived room" and "Archived room with a link" (`cd packages/client && pnpm exec vitest run src/HOCs`).
 
 ## 5. One derivation per opening
 

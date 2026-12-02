@@ -44,14 +44,6 @@
   }
 }
 
-.contentBody {
-  margin-bottom: 24px;
-
-  p {
-    line-height: 20px;
-  }
-}
-
 .inputGroup {
   display: flex;
   flex-wrap: wrap;
@@ -68,13 +60,6 @@
     line-height: 16px;
     padding-bottom: 8px;
   }
-}
-
-.secondaryActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 12px;
 }
 
 .deviceSection {
@@ -200,7 +185,7 @@
 }
 
 .keyStateNote.keyStateNote {
-  margin: -6px 0 12px;
+  margin: 0;
   color: var(--text-secondary);
   font-size: 12px;
   line-height: 16px;
@@ -214,6 +199,10 @@
 }
 
 .unlockAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   margin: 16px 0 4px;
 }
 
@@ -254,14 +243,6 @@
   // on a narrow screen the badges plus the "Use on this device" button leave no
   // room for the action icons, so let them move to a line of their own
   flex-wrap: wrap;
-}
-
-.keyItemBadges {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  min-width: 0;
 }
 
 .keyItemActions {
@@ -309,6 +290,68 @@
   background: var(--row-background-color);
   border-radius: 8px;
   margin-bottom: 20px;
+}
+
+.noKeyBlock {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 12px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+
+  @include mixins.mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+}
+
+.noKeyArt {
+  display: flex;
+  flex-shrink: 0;
+
+  svg {
+    width: 180px;
+    height: auto;
+  }
+}
+
+.noKeyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.noKeyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+
+.settingHint.settingHint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.resetBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .resetSection {

@@ -175,7 +175,8 @@ Reworded values of existing keys:
 | PassphraseHint | Enter your passphrase to open files in encrypted rooms. |
 | every other value with "private room" | the same sentence with "encrypted room" |
 
-Common:ResetEncryptionKeysCta loses its last call site and is removed.
+Common:ResetEncryptionKeysCta and Common:ThisDevice lose their last call
+sites and are removed.
 
 ## Risks / Trade-offs
 

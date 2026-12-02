@@ -60,15 +60,22 @@ vi.mock("../KeysList", () => ({
   KeysList: ({
     keyState,
     keys,
+    noKeyActions,
+    unlockAction,
   }: {
     keyState?: string;
     keys: unknown[] | null;
+    noKeyActions?: React.ReactNode;
+    unlockAction?: React.ReactNode;
   }) => (
     <div
       data-testid="keys_list"
       data-key-state={keyState ?? "none"}
       data-keys={keys === null ? "unknown" : String(keys.length)}
-    />
+    >
+      {keys?.length === 0 ? noKeyActions : null}
+      {keyState === "locked" ? unlockAction : null}
+    </div>
   ),
 }));
 vi.mock("@docspace/shared/dialogs/key-generation", () => ({
@@ -489,6 +496,50 @@ describe("Keys management offers to unlock a locked key", () => {
     renderPage([]);
 
     expect(unlock()).toBeNull();
+  });
+});
+
+describe("Key lock settings are grouped and explained", () => {
+  it("Settings of a user with a key", async () => {
+    mocks.passkeyAvailable = true;
+    renderPage([KEY]);
+    const group = within(screen.getByTestId("key_lock_section"));
+    await screen.findByRole("checkbox", { name: "Common:PasskeyUnlockLabel" });
+
+    for (const text of [
+      "Common:KeyLock",
+      "Common:KeyLockBrowserNote",
+      "Common:AutoLockHint",
+      "Common:PasskeyUnlockHint",
+      "Common:LockNowHint",
+    ])
+      expect(group.getByText(text)).toBeInTheDocument();
+    expect(
+      group.getByRole("group", { name: "Common:AutoLockLabel" }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows no lock settings to a user without a key", () => {
+    renderPage([]);
+
+    expect(screen.queryByTestId("key_lock_section")).toBeNull();
+  });
+});
+
+describe("Reset all keys with a typed token", () => {
+  it("Reset block", async () => {
+    const user = userEvent.setup();
+    mocks.reset.available = true;
+    renderPage([KEY]);
+    const block = within(screen.getByTestId("reset_keys_block"));
+
+    expect(
+      block.getByText("Common:ResetEncryptionKeysTitle"),
+    ).toBeInTheDocument();
+    expect(block.getByText("Common:ResetEncryptionKeysHint")).toBeInTheDocument();
+    await user.click(block.getByRole("button", { name: "Common:ResetKey" }));
+    expect(mocks.reset.request).toHaveBeenCalledTimes(1);
+    mocks.reset.available = false;
   });
 });
 

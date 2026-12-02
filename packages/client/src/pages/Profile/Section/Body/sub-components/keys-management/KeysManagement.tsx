@@ -45,6 +45,7 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { useEncryption } from "@docspace/shared/context/encryption";
 import { activateAsButton } from "@docspace/shared/dialogs/key-dialog-keys";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import {
   DEVICE_UNLOCK_MAX_AGE_MS,
   forgetDeviceUnlock,
@@ -321,23 +322,48 @@ const KeysManagement = ({
           onRotate={rotate.request}
           isDeleting={remove.isPending}
           deletingKeyId={remove.pendingId}
+          unlockAction={
+            <Button
+              primary
+              size={ButtonSize.small}
+              onClick={() => {
+                void requireIdentity();
+              }}
+              label={t("Common:UnlockKey")}
+              isDisabled={busy}
+              testId="keys_unlock_button"
+            />
+          }
+          noKeyActions={
+            <>
+              <Button
+                primary
+                size={ButtonSize.small}
+                onClick={generate.request}
+                label={t("Common:GenerateNewKey")}
+                isLoading={generate.isPending}
+                isDisabled={busy}
+              />
+              {importFlow.fileInput}
+              <Link
+                type={LinkType.action}
+                fontWeight="600"
+                fontSize="13px"
+                isHovered
+                onClick={() => {
+                  if (!busy) importFlow.request();
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={activateAsButton}
+                dataTestId="import_key_link"
+              >
+                {t("Common:ImportKey")}
+              </Link>
+            </>
+          }
         />
       )}
-      {/* Spec: private-rooms/key-management, "Keys management offers to unlock a locked key" */}
-      {hasKeys && !isUnlocked ? (
-        <div className={styles.unlockAction}>
-          <Button
-            primary
-            size={ButtonSize.small}
-            onClick={() => {
-              void requireIdentity();
-            }}
-            label={t("Common:UnlockKey")}
-            isDisabled={busy}
-            testId="keys_unlock_button"
-          />
-        </div>
-      ) : null}
       {deleteUnused.unusedCount > 0 ? (
         <div className={styles.resetSection} data-testid="unused_keys_notice">
           <span className={styles.resetHint}>
@@ -368,40 +394,6 @@ const KeysManagement = ({
           />
         </div>
       ) : null}
-      <div className={styles.contentBody}>
-        {offerNewKey ? (
-          <div className={styles.inputGroup}>
-            <Button
-              primary
-              size={ButtonSize.small}
-              onClick={generate.request}
-              label={t("Common:GenerateNewKey")}
-              isLoading={generate.isPending}
-              isDisabled={busy}
-            />
-            {importFlow.fileInput}
-          </div>
-        ) : null}
-        <div className={styles.secondaryActions}>
-          {offerNewKey ? (
-            <Link
-              type={LinkType.action}
-              fontWeight="600"
-              fontSize="13px"
-              isHovered
-              onClick={() => {
-                if (!busy) importFlow.request();
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={activateAsButton}
-              dataTestId="import_key_link"
-            >
-              {t("Common:ImportKey")}
-            </Link>
-          ) : null}
-        </div>
-      </div>
       {/* Spec: private-rooms/key-management, "Recovery phrase has a block of its own in Keys management" */}
       {recover.available ? (
         <div className={styles.recoverySection} data-testid="recovery_section">
@@ -429,25 +421,39 @@ const KeysManagement = ({
         </div>
       ) : null}
       {hasKeys ? (
-        <div className={styles.deviceSection}>
+        // Spec: private-rooms/key-management, "Key lock settings are grouped and explained"
+        <div className={styles.deviceSection} data-testid="key_lock_section">
           <Text fontSize="14px" fontWeight={600}>
-            {t("Common:ThisDevice")}
+            {t("Common:KeyLock")}
           </Text>
-          <AutoLockSetting />
+          <Text as="p" className={styles.settingHint}>
+            {t("Common:KeyLockBrowserNote")}
+          </Text>
+          <div className={styles.setting}>
+            <AutoLockSetting />
+            <Text as="p" className={styles.settingHint}>
+              {t("Common:AutoLockHint")}
+            </Text>
+          </div>
           {passkeyPlatformOk || passkeyEnrolled ? (
-            <div className={styles.toggleRow}>
-              <ToggleButton
-                className={styles.deviceToggle}
-                isChecked={passkeyEnrolled}
-                isLoading={passkeyBusy}
-                isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}
-                onChange={() => {
-                  if (passkeyEnrolled) handleRemovePasskey();
-                  else void handleEnrollPasskey();
-                }}
-                label={t("Common:PasskeyUnlockLabel")}
-                dataTestId="passkey_unlock_toggle"
-              />
+            <div className={styles.setting}>
+              <div className={styles.toggleRow}>
+                <ToggleButton
+                  className={styles.deviceToggle}
+                  isChecked={passkeyEnrolled}
+                  isLoading={passkeyBusy}
+                  isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}
+                  onChange={() => {
+                    if (passkeyEnrolled) handleRemovePasskey();
+                    else void handleEnrollPasskey();
+                  }}
+                  label={t("Common:PasskeyUnlockLabel")}
+                  dataTestId="passkey_unlock_toggle"
+                />
+              </div>
+              <Text as="p" className={styles.settingHint}>
+                {t("Common:PasskeyUnlockHint")}
+              </Text>
             </div>
           ) : null}
           {rememberedUntil ? (
@@ -478,7 +484,7 @@ const KeysManagement = ({
             </div>
           ) : null}
           {isUnlocked ? (
-            <div className={styles.deviceRow}>
+            <div className={styles.setting}>
               <Link
                 type={LinkType.action}
                 fontWeight="600"
@@ -497,20 +503,26 @@ const KeysManagement = ({
               >
                 {t("Common:LockNow")}
               </Link>
+              <Text as="p" className={styles.settingHint}>
+                {t("Common:LockNowHint")}
+              </Text>
             </div>
           ) : null}
         </div>
       ) : null}
       {reset.available ? (
-        <div className={styles.resetSection}>
-          <span className={styles.resetHint}>
-            {t("Common:ResetEncryptionKeysHint")}
-          </span>
+        // Spec: private-rooms/key-management, "Reset all keys with a typed token"
+        <div className={styles.resetBlock} data-testid="reset_keys_block">
+          <KeyWarningBar
+            danger
+            title={t("Common:ResetEncryptionKeysTitle")}
+            text={t("Common:ResetEncryptionKeysHint")}
+          />
           <Button
             className={styles.resetButton}
             size={ButtonSize.small}
             onClick={reset.request}
-            label={t("Common:ResetEncryptionKeysCta")}
+            label={t("Common:ResetKey")}
             isLoading={reset.isPending}
             isDisabled={busy}
           />

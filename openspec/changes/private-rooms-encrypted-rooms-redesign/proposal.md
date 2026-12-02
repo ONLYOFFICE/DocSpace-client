@@ -121,4 +121,4 @@ None.
   client, `private-room-editor.spec.ts` in doceditor, the private specs of
   the SDK; every spec that finds an element by the text "Private rooms"; the
   screenshot baselines that show the sidebar.
-- No API change, no dependency. One illustration is added.
+- No API change, no dependency, no new image.

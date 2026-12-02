@@ -6,7 +6,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV CI=true
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-# Playwright image ships with Node 22; upgrade to 24 as required by the project.
+# Playwright image ships with Node 22; upgrade to 26 as required by the project.
 # Fonts are installed in the same layer to minimize image layers.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -17,7 +17,7 @@ RUN apt-get update && \
         fonts-liberation \
         fontconfig && \
     fc-cache -f && \
-    curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/*

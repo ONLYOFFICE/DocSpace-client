@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 
 # Install necessary build dependencies
 RUN apk add --no-cache python3 make g++ sqlite sqlite-dev

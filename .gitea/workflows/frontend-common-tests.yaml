@@ -9,7 +9,7 @@ name: Frontend common tests
         default: 'manual'
 
 env:
-  NODE_VERSION: 24.x
+  NODE_VERSION: 26.x
 
 jobs:
   # Detect changes to optimize job execution

@@ -259,6 +259,7 @@ const PluginSDK = () => {
 
   const rows = getPluginRows({
     loaded: pluginList,
+    withWorkspace: isAdmin,
     own: withPersonal ? personalPlugins : [],
     members: withMembers ? usersPlugins : [],
     reloadRequired: reloadRequiredPlugins,

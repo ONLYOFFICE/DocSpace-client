@@ -266,18 +266,11 @@ describe("Plugin SDK page", () => {
     ]);
   });
 
-  it("shows a user the workspace plugins and their own, and lets them switch only their own", () => {
+  it("shows a user only their own plugins, not the workspace ones", () => {
     const pluginStore = renderPage({ isAdmin: false });
 
-    expect(rowIds()).toEqual(["plugin_drawio", "personal_plugin_mine"]);
+    expect(rowIds()).toEqual(["personal_plugin_mine"]);
     expect(pluginStore.fetchUsersPlugins).not.toHaveBeenCalled();
-    expect(
-      within(
-        within(screen.getByTestId("plugin_drawio")).getByTestId(
-          "enable_plugin_toggle_button",
-        ),
-      ).getByTestId("toggle-button-input"),
-    ).toBeDisabled();
   });
 
   it("reads the personal plugins and, for an administrator, the members' ones and forgets them when left", () => {
@@ -647,16 +640,6 @@ describe("Plugin SDK page", () => {
       pluginName: "mine",
       personal: true,
     });
-  });
-
-  it("offers a user neither settings nor deletion of a workspace plugin", () => {
-    renderPage({ isAdmin: false });
-
-    const row = screen.getByTestId("plugin_drawio");
-
-    expect(within(row).getByTestId("plugin-info")).toBeInTheDocument();
-    expect(within(row).queryByTestId("plugin-settings")).toBeNull();
-    expect(within(row).queryByTestId("plugin-delete")).toBeNull();
   });
 
   it("opens the information about a plugin", () => {

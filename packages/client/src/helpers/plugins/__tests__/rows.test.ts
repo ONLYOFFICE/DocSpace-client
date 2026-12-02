@@ -87,6 +87,7 @@ const member = (name: string, userId: string) =>
 
 const source = (extra: Partial<TPluginRowsSource>): TPluginRowsSource => ({
   loaded: [],
+  withWorkspace: true,
   own: [],
   members: [],
   reloadRequired: [],
@@ -241,6 +242,24 @@ describe("row rights", () => {
     expect(hasPluginRowSettings(theirs, admin)).toBe(false);
     expect(canTogglePluginRow(theirs, admin)).toBe(true);
     expect(canDeletePluginRow(theirs, admin)).toBe(true);
+  });
+});
+
+describe("the rows of a member who is not an administrator", () => {
+  it("leave out the workspace plugins and keep the member's own, shadowing included", () => {
+    const rows = getPluginRows(
+      source({
+        withWorkspace: false,
+        loaded: [loaded("drawio"), loaded("hello")],
+        own: [api("hello"), api("notes")],
+      }),
+    );
+
+    expect(rows.map((row) => [row.owner, row.name])).toEqual([
+      ["me", "hello"],
+      ["me", "notes"],
+    ]);
+    expect(rows[0].shadowedBy?.nameLocale).toBe("hello title");
   });
 });
 

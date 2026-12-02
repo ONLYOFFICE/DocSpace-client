@@ -76,6 +76,7 @@ export type TPluginRow = {
 
 export type TPluginRowsSource = {
   loaded: TPlugin[];
+  withWorkspace: boolean;
   own: TAPIPlugin[];
   members: TMemberPlugin[];
   reloadRequired: string[];
@@ -154,7 +155,8 @@ const fromApi = (
 });
 
 export const getPluginRows = (source: TPluginRowsSource): TPluginRow[] => {
-  const { loaded, own, members, reloadRequired, userId } = source;
+  const { loaded, withWorkspace, own, members, reloadRequired, userId } =
+    source;
 
   const ownRows = getPersonalPluginRows(own, loaded).map(
     ({ own: plugin, loaded: copy, shadowedBy }) =>
@@ -181,9 +183,9 @@ export const getPluginRows = (source: TPluginRowsSource): TPluginRow[] => {
     }));
 
   return [
-    ...loaded
-      .filter((p) => !p.personal)
-      .map((p) => fromLoaded(p, "workspace")),
+    ...(withWorkspace ? loaded.filter((p) => !p.personal) : []).map((p) =>
+      fromLoaded(p, "workspace"),
+    ),
     ...ownRows,
     ...unlistedOwn,
     ...memberRows,

@@ -33,24 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 
 import WarningIconUrl from "PUBLIC_DIR/images/danger.toast.react.svg?url";
 
-const WARNING_STYLE = {
-  "--public-room-bar-top-margin": "0",
-  "--public-room-bar-bottom-margin": "0",
-  "--public-room-bar-bg": "var(--toast-warning-bg)",
-  "--public-room-bar-header-icon": "var(--status-warning)",
-} as CSSProperties;
-
-const DANGER_STYLE = {
-  ...WARNING_STYLE,
-  "--public-room-bar-bg": "var(--toast-error-bg)",
-  "--public-room-bar-header-icon": "var(--status-error)",
-} as CSSProperties;
+import styles from "./key-warning-bar.module.scss";
 
 type KeyWarningBarProps = {
   title: string;
@@ -66,14 +55,15 @@ export const KeyWarningBar = ({
   danger = false,
   dataTestId,
 }: KeyWarningBarProps) => (
-  <PublicRoomBar
-    barIsVisible
-    iconName={WarningIconUrl}
-    headerText={title}
-    bodyText={text}
-    dataTestId={dataTestId}
-    style={danger ? DANGER_STYLE : WARNING_STYLE}
-  />
+  <div className={danger ? styles.danger : styles.warning}>
+    <PublicRoomBar
+      barIsVisible
+      iconName={WarningIconUrl}
+      headerText={title}
+      bodyText={text}
+      dataTestId={dataTestId}
+    />
+  </div>
 );
 
 export default KeyWarningBar;

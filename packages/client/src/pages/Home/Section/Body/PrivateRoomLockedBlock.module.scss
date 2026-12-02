@@ -33,9 +33,12 @@
   gap: 12px;
   margin-block: 4px 16px;
   padding: 12px 16px;
-  border: 1px solid var(--border-service-color);
   border-radius: 6px;
-  background-color: var(--background-color);
+  background-color: color-mix(in srgb, var(--status-warning) 8%, transparent);
+
+  :global(.dark) & {
+    background-color: color-mix(in srgb, var(--status-warning) 12%, transparent);
+  }
 
   @include mixins.mobile {
     flex-direction: column;

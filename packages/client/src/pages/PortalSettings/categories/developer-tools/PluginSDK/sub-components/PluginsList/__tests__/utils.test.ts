@@ -107,6 +107,24 @@ describe("sortPluginRows", () => {
     ).toEqual(["drawio", "zed"]);
   });
 
+  it("puts workspace plugins before personal ones, each group by name", () => {
+    const withOwner = (owner: TPluginRow["owner"], base: TPluginRow) =>
+      ({ ...base, owner }) as TPluginRow;
+    const list = [
+      withOwner("member", rows[0]),
+      withOwner("workspace", rows[1]),
+      withOwner("me", rows[2]),
+      withOwner("workspace", rows[3]),
+    ];
+
+    expect(
+      names(sortPluginRows(list, { sortBy: "access", descending: false }, "ru")),
+    ).toEqual(["exchange-rates", "editor-link", "copy-item-id", "weather-now"]);
+    expect(
+      names(sortPluginRows(list, { sortBy: "access", descending: true }, "ru")),
+    ).toEqual(["weather-now", "copy-item-id", "editor-link", "exchange-rates"]);
+  });
+
   it("leaves the list it was given untouched", () => {
     const copy = [...rows];
     sortPluginRows(rows, { sortBy: "name", descending: true }, "ru");

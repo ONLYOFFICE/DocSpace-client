@@ -136,7 +136,12 @@ export const membersPluginsHandler = (
   plugins: TMemberPlugin[] = mockMemberPlugins,
 ) =>
   http.get(pluginsUrl(port), () =>
-    Response.json({ response: plugins, count: plugins.length, status: 0 }),
+    Response.json({
+      response: plugins,
+      count: plugins.length,
+      total: plugins.length,
+      status: 0,
+    }),
   );
 
 const findMemberPlugin = (params: Record<string, unknown>) =>

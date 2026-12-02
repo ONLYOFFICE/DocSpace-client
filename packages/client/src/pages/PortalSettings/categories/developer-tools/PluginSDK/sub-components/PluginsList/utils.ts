@@ -45,7 +45,7 @@ import { getShadowedNote } from "SRC_DIR/helpers/plugins/personal";
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 import { getPluginHash, getPluginUrl } from "SRC_DIR/helpers/plugins/utils";
 
-export type TPluginsSortBy = "name" | "author" | "modified";
+export type TPluginsSortBy = "name" | "author" | "access" | "modified";
 
 export type TPluginsSort = {
   sortBy: TPluginsSortBy;
@@ -153,10 +153,14 @@ export const sortPluginRows = (
     collator.compare(a.title, b.title);
   const byAuthor = (a: TPluginRow, b: TPluginRow) =>
     collator.compare(getAuthorName(a), getAuthorName(b));
+  const byAccess = (a: TPluginRow, b: TPluginRow) =>
+    Number(a.owner !== "workspace") - Number(b.owner !== "workspace");
 
   const compare = {
     name: (a: TPluginRow, b: TPluginRow) => byName(a, b) || byAuthor(a, b),
     author: (a: TPluginRow, b: TPluginRow) => byAuthor(a, b) || byName(a, b),
+    access: (a: TPluginRow, b: TPluginRow) =>
+      byAccess(a, b) || byName(a, b) || byAuthor(a, b),
     modified: (a: TPluginRow, b: TPluginRow) =>
       modified(a) - modified(b) || byName(a, b),
   }[sortBy];

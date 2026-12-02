@@ -105,14 +105,27 @@ export const deletePlugin = async (name: string, personal?: boolean) => {
   });
 };
 
-export const getMembersPlugins = async (signal?: AbortSignal) => {
-  const res = (await request({
-    method: "GET",
-    url: `/settings/personalwebplugins/plugins`,
-    signal,
-  })) as TMemberPlugin[];
+const MEMBERS_PLUGINS_PAGE_SIZE = 100;
 
-  return res;
+export const getMembersPlugins = async (signal?: AbortSignal) => {
+  const plugins: TMemberPlugin[] = [];
+  let total = Number.POSITIVE_INFINITY;
+
+  while (plugins.length < total) {
+    const page = (await request({
+      method: "GET",
+      url: `/settings/personalwebplugins/plugins`,
+      params: { startIndex: plugins.length, count: MEMBERS_PLUGINS_PAGE_SIZE },
+      signal,
+    })) as { items: TMemberPlugin[]; total: number };
+
+    if (!page.items.length) break;
+
+    plugins.push(...page.items);
+    total = page.total;
+  }
+
+  return plugins;
 };
 
 export const updateMemberPlugin = async (

@@ -93,10 +93,35 @@ describe("plugins API", () => {
     expect(urlOf()).toBe("/settings/webplugins/hello?personal=true");
   });
 
-  it("reads, switches and deletes the plugins of members", async () => {
-    await getMembersPlugins();
-    expect(urlOf()).toBe("/settings/personalwebplugins/plugins");
+  it("reads the plugins of members page by page until the total", async () => {
+    request
+      .mockResolvedValueOnce({ items: [{ name: "a" }, { name: "b" }], total: 3 })
+      .mockResolvedValueOnce({ items: [{ name: "c" }], total: 3 });
 
+    const plugins = await getMembersPlugins();
+
+    expect(plugins.map((p) => p.name)).toEqual(["a", "b", "c"]);
+    expect(request.mock.calls.map(([options]) => options)).toEqual([
+      expect.objectContaining({
+        url: "/settings/personalwebplugins/plugins",
+        params: { startIndex: 0, count: 100 },
+      }),
+      expect.objectContaining({ params: { startIndex: 2, count: 100 } }),
+    ]);
+  });
+
+  it("stops at an empty page when plugins of members were deleted meanwhile", async () => {
+    request
+      .mockResolvedValueOnce({ items: [{ name: "a" }], total: 5 })
+      .mockResolvedValueOnce({ items: [], total: 1 });
+
+    const plugins = await getMembersPlugins();
+
+    expect(plugins.map((p) => p.name)).toEqual(["a"]);
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("switches and deletes the plugins of members", async () => {
     await updateMemberPlugin("u1", "hello", false);
     expect(request).toHaveBeenLastCalledWith({
       method: "PUT",

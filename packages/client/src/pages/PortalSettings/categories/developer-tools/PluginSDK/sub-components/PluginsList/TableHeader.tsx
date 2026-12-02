@@ -90,7 +90,12 @@ const TableHeader = ({
       sortBy: "author",
       onClick: onSort,
     },
-    { ...hideable("Access"), title: t("PluginAccess") },
+    {
+      ...hideable("Access"),
+      title: t("PluginAccess"),
+      sortBy: "access",
+      onClick: onSort,
+    },
     { ...hideable("Scopes"), title: t("PluginScopes") },
     {
       ...hideable("Modified"),

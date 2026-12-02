@@ -1,0 +1,29 @@
+{
+  "key_path": "EncryptionKeyTitle",
+  "content": "Encryption key",
+  "content_en_sha1_hash": "315b110a9dbe966d937fff391a790ef4bc658b0a",
+  "created_at": "2026-12-02T11:36:17.392Z",
+  "updated_at": "2026-12-02T11:37:44.288Z",
+  "comment": {
+    "text": "Heading of the card of the user's encryption key on the Keys management page of the profile, shown when the user has a key. Noun phrase in the singular, a short heading; a state label (Locked or Unlocked) stands beside it.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T11:37:44.288Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
+      "line_number": 388,
+      "context": "return (\n <div className={styles.keysList}>\n <div className={styles.keysListHeading}>\n <Text fontSize=\"16px\" fontWeight={700} lineHeight=\"22px\">\n {t(\"Common:EncryptionKeyTitle\")}\n </Text>\n {/* Spec: private-rooms/key-management, \"Keys management shows whether the key is locked\" */}\n {keyState ? (\n <span data-testid=\"key_lock_state\">\n <Badge",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

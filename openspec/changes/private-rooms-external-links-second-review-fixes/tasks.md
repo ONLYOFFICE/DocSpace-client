@@ -30,7 +30,7 @@
 ## 7. Mobile app on the page of a visitor
 
 - [x] 7.1 `useDeepLink` shows no page of the mobile app and hands nothing to the app for a visitor of an external link of a private item, also when the portal opens documents in the app only; a member is offered the app as before. `getDeepLink` hands over the address without the part after `#`. Verify: `packages/doceditor/src/hooks/__tests__/useDeepLink.test.tsx` with cases "Visitor on a phone", "Portal opens documents in the app only" and "Member of the room on a phone", and `packages/doceditor/src/components/deep-link/DeepLink.helper.test.ts` with a case "Document handed to the app" (`cd packages/doceditor && pnpm exec vitest run src/hooks/__tests__/useDeepLink.test.tsx src/components/deep-link`), plus `pnpm exec tsc --noEmit` in doceditor.
-- [ ] 7.2 The E2E group "Private room editor: a visitor of an external link" runs on the tablet and the phone projects as well. Verify: `private-room-editor.spec.ts` in Docker, green on the three projects.
+- [x] 7.2 The E2E group "Private room editor: a visitor of an external link" runs on the tablet and the phone projects as well. Verify: `private-room-editor.spec.ts` in Docker, green on the three projects.
 
 ## Workflow follow-up
 

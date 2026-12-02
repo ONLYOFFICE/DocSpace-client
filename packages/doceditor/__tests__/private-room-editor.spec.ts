@@ -317,11 +317,6 @@ test.describe("Private room editor", () => {
 });
 
 test.describe("Private room editor: a visitor of an external link", () => {
-  test.skip(
-    ({ isMobile }) => isMobile,
-    "Tablets and phones get the deep link page instead of the editor",
-  );
-
   test("Document opened through a link", async ({
     page,
     port,

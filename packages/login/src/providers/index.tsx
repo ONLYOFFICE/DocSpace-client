@@ -94,12 +94,13 @@ export const Providers = ({
 
   let shouldRedirect = true;
   // The links that bring a deactivated or a blocked portal back must open
-  // their confirmation page instead of the unavailable one.
+  // their confirmation page, or the invalid link page they end on, instead of
+  // the unavailable one.
   if (
     redirectURL === "/unavailable" &&
     (confirmType === "PortalContinue" ||
       confirmType === "PortalUnblock" ||
-      pathName?.startsWith("/error"))
+      pathName === "/error/link-invalid")
   ) {
     shouldRedirect = false;
   }

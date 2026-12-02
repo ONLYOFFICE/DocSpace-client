@@ -2015,7 +2015,7 @@
   "PrivateRoomFolderDownloadNotSupported": "Folder download is not supported inside private rooms.",
   "PrivateRoomFolderEmptyDescription": "Start working in the folder by creating files or folders",
   "PrivateRoomLockedBarText": "Unlock it to see file names and to open, upload and download files.",
-  "PrivateRoomLockedBarTitle": "Your encryption key is locked",
+  "PrivateRoomLockedBarTitle": "Your key is locked",
   "PrivateRoomMixedDownloadNotSupported": "You cannot download encrypted and unencrypted files at the same time.",
   "PrivateRoomNotFoundDescription": "The private room you are looking for does not exist or you do not have access.",
   "PrivateRoomNotFoundTitle": "Not found",

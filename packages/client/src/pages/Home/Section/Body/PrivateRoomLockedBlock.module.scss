@@ -30,9 +30,9 @@
 .block {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   margin-block: 4px 16px;
-  padding: 16px 24px;
+  padding: 12px 16px;
   border: 1px solid var(--border-service-color);
   border-radius: 6px;
   background-color: var(--background-color);
@@ -45,37 +45,25 @@
   }
 }
 
-.illustration {
+.icon {
   flex-shrink: 0;
   display: flex;
 
-  svg {
-    width: 150px;
-    height: 105px;
-  }
-
-  @include mixins.mobile {
-    justify-content: center;
+  svg path {
+    fill: var(--status-warning);
   }
 }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   min-width: 0;
 }
 
 .text {
   color: var(--text-secondary);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 8px;
 }
 
 // Without the quick-actions banner the table header is fixed and the table

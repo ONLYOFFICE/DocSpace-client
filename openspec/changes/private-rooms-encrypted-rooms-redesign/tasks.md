@@ -32,7 +32,7 @@
 ## 6. Integration
 
 - [x] 6.1 The E2E suites of the client, the doceditor and the SDK run in Docker after a rebuild of the images, once in full with `--update-snapshots=changed`; the diff of the pictures is read before the commit: only pictures that show a changed screen or the label of the section move. Texts changed after that run (section 7) are covered by the specs that show them, updated once and run again without the flag: the key, private room, encrypted file, dashboard and tour specs of the client, `private-room-editor.spec.ts` of the doceditor, the private and room specs of the SDK. Verify: those specs green on the run without the flag, and every case that failed in the full run either passes there or belongs to the AI specs (`ai-projects.spec.ts` and `ai-projects-access.spec.ts` of the client, `aiAgents.spec.tsx` and `chat.spec.tsx` of the SDK), which this change does not touch and which were not compared with the base.
-- [ ] 6.2 The whole gate: `npm --prefix ./common/tests run test:lefthook`, `pnpm nx run-many -t tsc lint test --parallel=3` and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: all three end with exit code 0.
+- [x] 6.2 The whole gate: `npm --prefix ./common/tests run test:lefthook`, `pnpm nx run-many -t tsc lint test --parallel=3` and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`. Verify: all three end with exit code 0.
 
 ## 7. Mockup fidelity
 

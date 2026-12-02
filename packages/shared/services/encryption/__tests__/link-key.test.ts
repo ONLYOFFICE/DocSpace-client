@@ -44,6 +44,7 @@ import { unwrapDEK, wrapDEK } from "../hpke";
 import { generateIdentityKeyPair, unlockWithPassphrase } from "../identity";
 import {
   createLinkKey,
+  deriveLinkOpening,
   deriveLinkProof,
   generateLinkSecret,
   isLinkSecret,
@@ -88,6 +89,22 @@ describe("The secret of a link stays in the address", () => {
     const opened = await openLinkKey(material, secret, PASSWORD);
 
     expect(opened.privateKey).toEqual(keyPair.privateKey);
+  });
+
+  it("gives the proof and opens the sealed key from one derivation", async () => {
+    const secret = generateLinkSecret();
+    const { keyPair, material } = await createLinkKey(secret, "pass");
+
+    const opening = await deriveLinkOpening(secret, "pass");
+
+    expect(opening.proof).toBe(await deriveLinkProof(secret, "pass"));
+    const opened = await opening.open(material);
+    expect(Array.from(opened.privateKey)).toEqual(
+      Array.from((await openLinkKey(material, secret, "pass")).privateKey),
+    );
+    expect(Array.from(opened.privateKey)).toEqual(
+      Array.from(keyPair.privateKey),
+    );
   });
 
   it("Address without the secret", async () => {

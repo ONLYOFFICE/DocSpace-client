@@ -38,9 +38,8 @@ import type { TValidateShareRoom } from "../../api/rooms/types";
 import { ValidationStatus } from "../../enums";
 import { wipeDek } from "../encryption/file-keys";
 import {
-  deriveLinkProof,
+  deriveLinkOpening,
   isLinkSecret,
-  openLinkKey,
 } from "../encryption/link-key";
 import {
   type RoomMemberPublicKey,
@@ -100,12 +99,10 @@ export async function openVisitorLink(
   secret: string,
   password?: string,
 ): Promise<TOpenVisitorLink> {
+  const opening = await deriveLinkOpening(secret, password);
   let status: TValidateShareRoom;
   try {
-    status = await openPrivateLink(
-      key,
-      await deriveLinkProof(secret, password),
-    );
+    status = await openPrivateLink(key, opening.proof);
   } catch (error) {
     const code = (error as { response?: { status?: number } })?.response
       ?.status;
@@ -129,11 +126,9 @@ export async function openVisitorLink(
 
   if (!status.linkPrivateKeyEnc) return { state: "invalid" };
   try {
-    const identity = await openLinkKey(
-      { linkPrivateKeyEnc: status.linkPrivateKeyEnc },
-      secret,
-      password,
-    );
+    const identity = await opening.open({
+      linkPrivateKeyEnc: status.linkPrivateKeyEnc,
+    });
     return {
       state: "open",
       link: { key, linkId: status.linkId ?? status.id, identity },

@@ -35,7 +35,10 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { argon2id } from "hash-wasm";
+
 import { ValidationStatus } from "../../../enums";
+import { DEFAULT_ARGON2_PARAMS } from "../../encryption/identity";
 import {
   createLinkKey,
   deriveLinkProof,
@@ -55,6 +58,10 @@ const downloadAndDecryptFile = vi.hoisted(() => vi.fn());
 
 vi.mock("../../../api/privacy", () => ({ openPrivateLink, getFilePublicKeys }));
 vi.mock("../encrypted-download", () => ({ downloadAndDecryptFile }));
+vi.mock("hash-wasm", async (io) => {
+  const actual = (await io()) as typeof import("hash-wasm");
+  return { ...actual, argon2id: vi.fn(actual.argon2id) };
+});
 
 const KEY = "signed-link-key";
 const LINK_ID = "33333333-3333-4333-8333-333333333333";
@@ -114,6 +121,28 @@ describe("A visitor opens an external link without an account", () => {
     expect(Array.from(result.link.identity.privateKey)).toEqual(
       Array.from(keyPair.privateKey),
     );
+  });
+
+  it("stretches the password once for one opening", async () => {
+    const { secret, material } = await make(PASSWORD);
+    openPrivateLink.mockResolvedValue({
+      status: ValidationStatus.Ok,
+      id: "9",
+      linkId: LINK_ID,
+      linkPrivateKeyEnc: material.linkPrivateKeyEnc,
+    });
+    vi.mocked(argon2id).mockClear();
+
+    const result = await openVisitorLink(KEY, secret, PASSWORD);
+
+    expect(result.state).toBe("open");
+    // The envelope of the sealed key has a small derivation of its own.
+    const stretches = vi
+      .mocked(argon2id)
+      .mock.calls.filter(
+        ([options]) => options.memorySize === DEFAULT_ARGON2_PARAMS.m_KiB,
+      );
+    expect(stretches).toHaveLength(1);
   });
 
   it("Wrong password", async () => {

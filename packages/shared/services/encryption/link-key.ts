@@ -180,13 +180,45 @@ async function deriveSealAndProof(
   }
 }
 
+/**
+ * What opening a link takes, from one derivation, so that a password is
+ * stretched once: the value a visitor shows to the server, base64 of 32
+ * bytes, and `open`, which opens the sealed key the server then answers.
+ */
+export async function deriveLinkOpening(
+  secret: string,
+  password?: string,
+): Promise<{
+  proof: string;
+  open: (
+    material: Pick<LinkKeyMaterial, "linkPrivateKeyEnc"> &
+      Partial<Pick<LinkKeyMaterial, "linkPublicKey">>,
+  ) => Promise<IdentityKeyPair>;
+}> {
+  const { sealPassphrase, proof } = await deriveSealAndProof(secret, password);
+  const shown = arrayBufferToBase64(proof);
+  zeroBuffer(proof);
+  return {
+    proof: shown,
+    open: (material) =>
+      unlockWithPassphrase(
+        {
+          publicKey:
+            material.linkPublicKey ??
+            readEnvelopePublicKey(material.linkPrivateKeyEnc),
+          privateKeyEnc: material.linkPrivateKeyEnc,
+        },
+        sealPassphrase,
+      ),
+  };
+}
+
 /** The value a visitor shows to the server, base64 of 32 bytes. */
 export async function deriveLinkProof(
   secret: string,
   password?: string,
 ): Promise<string> {
-  const { proof } = await deriveSealAndProof(secret, password);
-  return arrayBufferToBase64(proof);
+  return (await deriveLinkOpening(secret, password)).proof;
 }
 
 /**
@@ -234,17 +266,7 @@ export async function openLinkKey(
   secret: string,
   password?: string,
 ): Promise<IdentityKeyPair> {
-  const { sealPassphrase, proof } = await deriveSealAndProof(secret, password);
-  zeroBuffer(proof);
-  return unlockWithPassphrase(
-    {
-      publicKey:
-        material.linkPublicKey ??
-        readEnvelopePublicKey(material.linkPrivateKeyEnc),
-      privateKeyEnc: material.linkPrivateKeyEnc,
-    },
-    sealPassphrase,
-  );
+  return (await deriveLinkOpening(secret, password)).open(material);
 }
 
 const INFO_SECRET_WRAP = "docspace-link-secret-wrap-v1";

@@ -21,7 +21,7 @@
 
 ## 5. One derivation per opening
 
-- [ ] 5.1 `deriveLinkOpening` in `packages/shared/services/encryption/link-key.ts` gives the proof and opens the sealed key from one derivation, and `openVisitorLink` uses it. Verify: a case in `packages/shared/services/encryption/__tests__/link-key.test.ts` that the proof and the opened key equal those of `deriveLinkProof` and `openLinkKey`, and a case in `packages/shared/services/private-room/__tests__/private-link-visitor.test.ts` that an opening of a link with a password calls argon2id once (`cd packages/shared && pnpm exec vitest run services/encryption/__tests__/link-key.test.ts services/private-room/__tests__/private-link-visitor.test.ts`).
+- [x] 5.1 `deriveLinkOpening` in `packages/shared/services/encryption/link-key.ts` gives the proof and opens the sealed key from one derivation, and `openVisitorLink` uses it. Verify: a case in `packages/shared/services/encryption/__tests__/link-key.test.ts` that the proof and the opened key equal those of `deriveLinkProof` and `openLinkKey`, and a case in `packages/shared/services/private-room/__tests__/private-link-visitor.test.ts` that an opening of a link with a password calls argon2id once (`cd packages/shared && pnpm exec vitest run services/encryption/__tests__/link-key.test.ts services/private-room/__tests__/private-link-visitor.test.ts`).
 
 ## 6. Integration
 

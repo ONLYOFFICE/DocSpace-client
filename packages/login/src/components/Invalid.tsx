@@ -57,10 +57,9 @@ interface InvalidErrorProps {
   match?: {
     [key: string]: string;
   };
-  isInvalidLink?: boolean;
 }
 
-const InvalidError = ({ match, isInvalidLink }: InvalidErrorProps) => {
+const InvalidError = ({ match }: InvalidErrorProps) => {
   const router = useRouter();
 
   const [proxyHomepageUrl, setProxyHomepageUrl] = React.useState("");
@@ -81,12 +80,11 @@ const InvalidError = ({ match, isInvalidLink }: InvalidErrorProps) => {
     match?.oauthMessageKey as OAuth2ErrorKey | undefined,
   );
 
-  const errorTitle = isInvalidLink
-    ? t("Common:InvalidLink")
-    : oauthError ||
-      (match?.messageKey
-        ? getMessageKeyTranslate(t, message)
-        : t("Common:ExpiredLink"));
+  const errorTitle =
+    oauthError ||
+    (match?.messageKey
+      ? getMessageKeyTranslate(t, message)
+      : t("Common:ExpiredLink"));
 
   return (
     <ErrorContainer headerText={errorTitle}>

@@ -34,9 +34,12 @@
  */
 
 import InvalidError from "@/components/Invalid";
+import { MessageKey } from "@/utils/enums";
 
 async function Page() {
-  return <InvalidError isInvalidLink />;
+  return (
+    <InvalidError match={{ messageKey: String(MessageKey.InvalidLink) }} />
+  );
 }
 
 export default Page;

@@ -103,7 +103,7 @@ export default async function Layout({
   }
 
   if (isLinkInvalid) {
-    logger.info("Confirm layout Invalid");
+    logger.info(`Confirm layout Invalid, type: ${type}`);
 
     redirect("/error/link-invalid");
   }

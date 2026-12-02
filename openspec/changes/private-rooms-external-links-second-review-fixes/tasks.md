@@ -32,6 +32,11 @@
 - [x] 7.1 `useDeepLink` shows no page of the mobile app and hands nothing to the app for a visitor of an external link of a private item, also when the portal opens documents in the app only; a member is offered the app as before. `getDeepLink` hands over the address without the part after `#`. Verify: `packages/doceditor/src/hooks/__tests__/useDeepLink.test.tsx` with cases "Visitor on a phone", "Portal opens documents in the app only" and "Member of the room on a phone", and `packages/doceditor/src/components/deep-link/DeepLink.helper.test.ts` with a case "Document handed to the app" (`cd packages/doceditor && pnpm exec vitest run src/hooks/__tests__/useDeepLink.test.tsx src/components/deep-link`), plus `pnpm exec tsc --noEmit` in doceditor.
 - [x] 7.2 The E2E group "Private room editor: a visitor of an external link" runs on the tablet and the phone projects as well. Verify: `private-room-editor.spec.ts` in Docker, green on the three projects.
 
+## 8. Reasons in the invite form
+
+- [ ] 8.1 The reasons of an invitation that invited nobody stand in the footer of the client invite panel, above the two buttons, and are still announced. Verify: a case "Only invitee has no key" in `packages/client/src/components/panels/InvitePanel/__tests__/InvitePanel.privateInvite.test.tsx` that finds the region next to the send button and not in the body (`cd packages/client && pnpm exec vitest run src/components/panels/InvitePanel`), and `private-room-invite.spec.ts` in Docker, green.
+- [ ] 8.2 The same in the SDK invite panel. Verify: the same case in `packages/sdk/src/app/(rooms)/_components/invite-panel/index.private.test.tsx` (`cd packages/sdk && pnpm exec vitest run "src/app/(rooms)/_components/invite-panel"`), plus `pnpm exec tsc --noEmit` in sdk.
+
 ## Workflow follow-up
 
 - Archive the change once the branch review accepts it.

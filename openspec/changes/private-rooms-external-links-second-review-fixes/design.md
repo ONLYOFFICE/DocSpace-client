@@ -133,6 +133,19 @@ What the code does today, read on the branch:
      member of the room is offered the app today, and the helper sends the
      display name of an encrypted file for that case.
 
+10. **The reasons of an invitation that invited nobody live in the footer.**
+    The live region `invite_panel_not_invited` moves from the top of
+    `ModalDialog.Body` into `ModalDialog.Footer`, in a column with the row
+    of the two buttons under it, in the client panel and in the SDK panel.
+    The body gives the height up by itself and the list of invitees, which
+    measures the body, follows it. The region stays mounted while empty, so
+    assistive technology hears the reasons arrive.
+    - Alternative: the end of the body, under the list. Rejected: the list
+      is positioned absolutely over the rest of the body and sizes itself
+      from it, in two modes; a block under it needs that arithmetic changed.
+    - Cost: the divider of the footer runs above the reasons, not between
+      them and the buttons.
+
 ## Risks / Trade-offs
 
 - [Decision 2 lets two reads of the links run at once] -> Only the latest is

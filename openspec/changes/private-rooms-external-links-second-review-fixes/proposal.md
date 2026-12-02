@@ -39,6 +39,10 @@ of, and one opening of a link that costs one stretch of its password.
   as on a desktop, and is not offered the mobile app, which does not open a
   file with the key of a link. The address handed to the app carries no part
   after `#`, for every document.
+- Added on the reviewer's note as well: the reasons an invitation into a
+  private room invited nobody are shown above the buttons of the invite
+  form, where the inviter looks next, and no longer above the list. The
+  client panel and the SDK panel both move them.
 
 Out of scope:
 - The server (`../server`, paired branch
@@ -74,7 +78,8 @@ None.
 
 - `private-rooms/room-membership`: a link is created once per confirmation;
   the links shown belong to the selected item; a file or a folder of an
-  archived private room carries no mark of links.
+  archived private room carries no mark of links; the reasons kept in the
+  invite form stand above its buttons.
 - `private-rooms/file-operations`: a failed download from the media viewer of
   a visitor is reported; a folder of a link that cannot be read keeps the way
   back.
@@ -100,6 +105,9 @@ None.
 - `packages/client/src/HOCs/withQuickButtons.js` and a test next to it.
 - `packages/doceditor/src/hooks/useDeepLink.ts`,
   `src/components/deep-link/DeepLink.helper.ts` and tests next to them.
+- `packages/client/src/components/panels/InvitePanel/index.js`,
+  `packages/sdk/src/app/(rooms)/_components/invite-panel/index.tsx`, their
+  `InvitePanel.module.scss` and their tests.
 - E2E: `packages/client/__tests__/private-room-external-links.spec.ts`.
   `packages/doceditor/__tests__/private-room-editor.spec.ts`.
 - No new locale key, no API change, no dependency.

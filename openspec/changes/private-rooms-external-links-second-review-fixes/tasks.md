@@ -2,7 +2,7 @@
 
 ## 1. Link panel and the list of links
 
-- [ ] 1.1 The save of the link panel does not start while one runs, for the button and for Enter alike. Verify: a case "Enter pressed again while the link is created" in `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx` that presses Enter twice on a new private link and expects one `createPrivateItemLink` call, and a case that a failed creation can be confirmed again (`cd packages/shared && pnpm exec vitest run dialogs/EditLinkPanel`).
+- [x] 1.1 The save of the link panel does not start while one runs, for the button and for Enter alike. Verify: a case "Enter pressed again while the link is created" in `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx` that presses Enter twice on a new private link and expects one `createPrivateItemLink` call, and a case that a failed creation can be confirmed again (`cd packages/shared && pnpm exec vitest run dialogs/EditLinkPanel`).
 - [ ] 1.2 `useShare` applies only the latest read of the links, reads the links of a new selection while an earlier read runs, and reads again after a failed read. Verify: cases "Selection changed while the links are read" and "Read of the links failed" in `packages/shared/components/share/hooks/__tests__/useShare.privateLinks.test.tsx` (`cd packages/shared && pnpm exec vitest run components/share`).
 
 ## 2. Address of a link

@@ -513,5 +513,57 @@ describe("<EditLinkPanel />", () => {
       expect(screen.queryByTestId("edit_link_panel_wrap_progress")).toBeNull();
       privateLinks.ready.mockReturnValue(true);
     });
+
+    it("Enter pressed again while the link is created", async () => {
+      const folder = { id: 18, isFolder: true, parentId: 14 };
+      const made = createLink(ShareAccessRights.ReadOnly);
+      let finish: () => void = () => {};
+      privateLinks.create.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            finish = () => resolve({ link: made, address: "address#secret" });
+          }),
+      );
+      const props = renderPrivate({
+        link: { sharedTo: { primary: true } } as unknown as TFileLink,
+        item: folder as unknown as EditLinkPanelProps["item"],
+      });
+      const user = userEvent.setup();
+
+      await user.click(screen.getByTestId("stub_password_block"));
+      await waitFor(() => expect(getSaveButton()).not.toBeDisabled());
+      (document.activeElement as HTMLElement | null)?.blur();
+      await user.keyboard("{Enter}");
+      await user.keyboard("{Enter}");
+
+      finish();
+
+      await waitFor(() => expect(props.updateLink).toHaveBeenCalledWith(made));
+      expect(privateLinks.create).toHaveBeenCalledTimes(1);
+    });
+
+    it("Creation failed and confirmed again", async () => {
+      const folder = { id: 18, isFolder: true, parentId: 14 };
+      const made = createLink(ShareAccessRights.ReadOnly);
+      privateLinks.create
+        .mockRejectedValueOnce(new Error("failed"))
+        .mockResolvedValueOnce({ link: made, address: "address#secret" });
+      const props = renderPrivate({
+        link: { sharedTo: { primary: true } } as unknown as TFileLink,
+        item: folder as unknown as EditLinkPanelProps["item"],
+      });
+      const user = userEvent.setup();
+
+      await user.click(screen.getByTestId("stub_password_block"));
+      await waitFor(() => expect(getSaveButton()).not.toBeDisabled());
+      await user.click(getSaveButton());
+      await waitFor(() => expect(toastr.error).toHaveBeenCalled());
+
+      await waitFor(() => expect(getSaveButton()).not.toBeDisabled());
+      await user.click(getSaveButton());
+
+      await waitFor(() => expect(props.updateLink).toHaveBeenCalledWith(made));
+      expect(privateLinks.create).toHaveBeenCalledTimes(2);
+    });
   });
 });

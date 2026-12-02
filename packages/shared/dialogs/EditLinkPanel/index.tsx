@@ -38,6 +38,7 @@ import React, {
   useState,
   useEffect,
   useMemo,
+  useRef,
   FC,
   useCallback,
   useImperativeHandle,
@@ -223,6 +224,8 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  // A ref, not the state: two Enter presses of one render both read the state as it was.
+  const isSaving = useRef(false);
   // The files of a folder or a room wrapped for a new link so far.
   const [wrapProgress, setWrapProgress] = useState<{
     processed: number;
@@ -459,12 +462,15 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
   };
 
   const onSave = useCallback(async () => {
+    if (isSaving.current) return;
+
     const validationErrors = validateInputs();
     if (validationErrors.length > 0) {
       handleValidationErrors(validationErrors);
       return;
     }
 
+    isSaving.current = true;
     setIsLoading(true);
 
     try {
@@ -479,6 +485,7 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
       // available when the current one has been revoked.
       handleApiError(err as TError);
     } finally {
+      isSaving.current = false;
       setIsLoading(false);
     }
   }, [validateInputs, buildUpdatedLink, executeApiCall, onClose]);

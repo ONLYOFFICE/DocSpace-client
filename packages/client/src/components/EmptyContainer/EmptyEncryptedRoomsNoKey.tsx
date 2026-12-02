@@ -42,6 +42,8 @@ import { useGenerateKeyFlow } from "@docspace/shared/dialogs/key-generation";
 import { getEncryptionKeys } from "@docspace/shared/api/privacy";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 
+import styles from "./EmptyPrivateRoomView.module.scss";
+
 import EmptyPrivateRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
 import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 
@@ -108,8 +110,9 @@ const EmptyEncryptedRoomsNoKey = ({
         description={
           <>
             {t("Common:EncryptedRoomsNoKeyDescription")}
-            <br />
-            {t("Common:EncryptedRoomsNoKeyStart")}
+            <span className={styles.noKeyStart}>
+              {t("Common:EncryptedRoomsNoKeyStart")}
+            </span>
           </>
         }
         options={[

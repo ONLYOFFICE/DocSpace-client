@@ -46,7 +46,11 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { useGenerateKeyFlow } from "@docspace/shared/dialogs/key-generation";
 
+import KeyIcon from "PUBLIC_DIR/images/icons/16/catalog.devtools-api-keys.react.svg";
+
 import { useEncryptionKeysData } from "./EncryptionProviderWrapper";
+
+import styles from "./NoKeyDialog.module.scss";
 
 type NoKeyDialogProps = {
   /** The label of the account in the recovery kit. */
@@ -88,11 +92,26 @@ const NoKeyDialog = ({ accountLabel }: NoKeyDialogProps) => {
         aria-labelledby={titleId}
         autoMaxHeight
       >
-        <ModalDialog.Header>
-          <span id={titleId}>{t("Common:EncryptedFileNoKeyTitle")}</span>
-        </ModalDialog.Header>
         <ModalDialog.Body>
-          <Text>{t("Common:EncryptedFileNoKeyText")}</Text>
+          <div className={styles.body}>
+            <span className={styles.icon} aria-hidden="true">
+              <KeyIcon />
+            </span>
+            <Text
+              id={titleId}
+              as="h2"
+              fontSize="18px"
+              fontWeight={700}
+              lineHeight="24px"
+              textAlign="center"
+              noSelect
+            >
+              {t("Common:EncryptedFileNoKeyTitle")}
+            </Text>
+            <Text textAlign="center">
+              {t("Common:EncryptedFileNoKeyText")}
+            </Text>
+          </div>
         </ModalDialog.Body>
         <ModalDialog.Footer>
           <Button

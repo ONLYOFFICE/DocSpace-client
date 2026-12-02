@@ -76,3 +76,11 @@
     }
   }
 }
+
+// The call to act of the view without a key: a paragraph of its own in the
+// colour of the text, under the grey description.
+.noKeyStart {
+  display: block;
+  margin-top: 16px;
+  color: var(--text-color);
+}

@@ -27,6 +27,10 @@ vi.mock("@onlyoffice/apps-ui-kit/components/modal-dialog", () => {
   ModalDialog.Footer = Part;
   return { ModalDialog, ModalDialogType: { modal: "modal" } };
 });
+vi.mock(
+  "PUBLIC_DIR/images/icons/16/catalog.devtools-api-keys.react.svg",
+  () => ({ default: () => <svg /> }),
+);
 vi.mock("@onlyoffice/apps-ui-kit/components/button", () => ({
   ButtonSize: { normal: "normal" },
   Button: ({

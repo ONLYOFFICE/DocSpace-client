@@ -41,10 +41,11 @@ import {
 } from "@docspace/shared/services/encryption/identity";
 import {
   capabilitiesHandler,
+  encryptedFilesHandlers,
   privacyroomKeysHandlers,
+  privateRoomListHandler,
   roomListHandler,
   selfActivationStatusHandler,
-  selfHandlerWithCulture,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
@@ -394,6 +395,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
   const openDeleteWarning = async (
     page: Page,
     baseUrl: string,
+    details = "None of your private rooms has files encrypted for you, so no room is affected.",
   ) => {
     await page.goto(`${baseUrl}/profile/keys-management`);
     await page
@@ -405,12 +407,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     const dialog = page
       .getByRole("dialog")
       .filter({ hasText: "Delete encryption keyWarning" });
-    await expect(
-      dialog.getByText(
-        "None of your private rooms has files encrypted for you, so no room is affected.",
-        { exact: true },
-      ),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(dialog.getByText(details, { exact: true })).toBeVisible({
+      timeout: 10_000,
+    });
     return dialog;
   };
 
@@ -822,33 +821,47 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     ]);
   });
 
-  test("Delete warning keeps its buttons inside the dialog in Greek", async ({
+  test("Delete warning naming a room keeps its buttons inside the dialog", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
-    mockRequest.use(selfHandlerWithCulture(TEST_PORT, "el-GR"), ...oneKey());
-    await page.goto(`${baseUrl}/profile/keys-management`);
-    await page
-      .locator("[class*='keyItemActions']")
-      .first()
-      .getByTestId("icon-button")
-      .nth(2)
-      .click({ timeout: 15_000 });
+    const roomId = 9460;
+    const title = "Quarterly board minutes and budget review ".repeat(4).trim();
+    mockRequest.use(
+      ...oneKey(),
+      privateRoomListHandler(TEST_PORT, { roomId, title }),
+      ...encryptedFilesHandlers(TEST_PORT, {
+        roomId,
+        title,
+        initialFiles: [
+          {
+            id: 8900,
+            title: "minutes.docx",
+            encrypted: true,
+            fileKeys: [
+              {
+                userId: USER_ID,
+                publicKeyId: "22222222-2222-2222-2222-222222222222",
+                privateKeyEnc: "WRAPPED_DEK_FIXTURE",
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      `You will no longer be able to open the files of these private rooms: ${title}`,
+    );
 
-    const dialog = page.getByRole("dialog");
-    const confirm = dialog.getByRole("button").nth(-2);
-    const cancel = dialog.getByRole("button").last();
-    await expect(confirm).toBeEnabled({ timeout: 10_000 });
-
-    const bottomOf = async (locator: Locator) => {
-      const box = await locator.boundingBox();
-      expect(box).not.toBeNull();
-      return box ? box.y + box.height : 0;
-    };
-    const dialogBottom = await bottomOf(dialog);
-    expect(await bottomOf(confirm)).toBeLessThanOrEqual(dialogBottom);
-    expect(await bottomOf(cancel)).toBeLessThanOrEqual(dialogBottom);
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
   });
 });
 

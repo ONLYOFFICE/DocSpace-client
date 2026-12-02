@@ -69,7 +69,10 @@ import { http } from "msw";
 import type { Page } from "@playwright/test";
 import { expect, test, TEST_PORT } from "./fixtures/base";
 import { armTour, tourTooltip } from "./helpers/tour";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import {
+  bootstrapEncryption,
+  completeKeySetup,
+} from "./fixtures/encryption-helpers";
 
 const ROOM_ID = 9500;
 /** The pending flag of the Rooms tour, packages/client/src/store/RoomsTourStore.ts */
@@ -170,7 +173,7 @@ test.describe("Private section — sidebar", () => {
   test("Base fixture", async ({ page, baseUrl }) => {
     await page.goto(`${baseUrl}/rooms/shared/filter`);
 
-    await expect(navItem(page, "private-rooms")).toHaveText("Private rooms");
+    await expect(navItem(page, "private-rooms")).toHaveText("Encrypted rooms");
     expect(
       await page.evaluate(() => window.localStorage.getItem("privateRooms")),
     ).toBeNull();
@@ -188,7 +191,7 @@ test.describe("Private section — sidebar", () => {
   test("Section available", async ({ page, baseUrl }) => {
     await page.goto(`${baseUrl}/rooms/shared/filter`);
 
-    await expect(navItem(page, "private-rooms")).toHaveText("Private rooms");
+    await expect(navItem(page, "private-rooms")).toHaveText("Encrypted rooms");
 
     const ids = await navItemIds(page);
     const topLevel = ids.filter(
@@ -244,7 +247,7 @@ test.describe("Private section — sidebar", () => {
 
     const options = page.getByTestId("default_homepage_combobox_dropdown");
     await expect(options.getByText("Rooms", { exact: true })).toBeVisible();
-    await expect(options.getByText("Private rooms", { exact: true })).toBeVisible();
+    await expect(options.getByText("Encrypted rooms", { exact: true })).toBeVisible();
   });
 });
 
@@ -484,7 +487,7 @@ test.describe("Private section — rooms open inside it", () => {
       page.getByRole("heading", { name: ROOM_TITLE, exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Private rooms", exact: true }),
+      page.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toHaveCount(0);
     await expect(page.getByTestId("quick-private-room")).toHaveCount(0);
   });
@@ -554,7 +557,7 @@ test.describe("Private section — rooms open inside it", () => {
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(
-      page.getByRole("heading", { name: "Private rooms", exact: true }),
+      page.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Rooms", exact: true }),
@@ -588,7 +591,7 @@ test.describe("Private section — rooms open inside it", () => {
     await page.goto(`${baseUrl}/private/filter`);
 
     await expect(
-      page.getByRole("heading", { name: "Private rooms", exact: true }),
+      page.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toBeVisible({ timeout: 15000 });
     await expect(page.getByTestId("private_section_note")).toBeHidden();
   });
@@ -597,7 +600,7 @@ test.describe("Private section — rooms open inside it", () => {
     await page.goto(`${baseUrl}/private/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
-    await expect(page).toHaveTitle(/^Private rooms - /);
+    await expect(page).toHaveTitle(/^Encrypted rooms - /);
   });
 
   test("Folder inside a private room", async ({ page, baseUrl }) => {
@@ -625,7 +628,7 @@ test.describe("Private section — rooms open inside it", () => {
     await page.getByRole("heading", { name: "Reports", exact: true }).click();
 
     const crumbs = page.locator('[class*="Navigation-module__box"]');
-    await expect(crumbs.getByText("Private rooms", { exact: true })).toBeVisible();
+    await expect(crumbs.getByText("Encrypted rooms", { exact: true })).toBeVisible();
     await expect(crumbs.getByText("Rooms", { exact: true })).toHaveCount(0);
   });
 
@@ -931,10 +934,10 @@ test.describe("Private section — ways out stay in it", () => {
 
     const view = page.getByTestId("empty-view");
     await expect(view).toContainText(
-      "redirected to the Private rooms section automatically",
+      "redirected to the Encrypted rooms section automatically",
       { timeout: 15000 },
     );
-    await view.getByText("Go to Private rooms").click();
+    await view.getByText("Go to Encrypted rooms").click();
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
@@ -955,7 +958,7 @@ test.describe("Private section — ways out stay in it", () => {
       `/private/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
     );
     await expect(page.getByTestId("empty-view")).toContainText(
-      "You will be redirected to the Private rooms section automatically in 5 seconds.",
+      "You will be redirected to the Encrypted rooms section automatically in 5 seconds.",
       { timeout: 15000 },
     );
 
@@ -1393,6 +1396,19 @@ test.describe("Private section — empty states", () => {
       // The default list holds no private room, so privacyFilter=Private
       // answers an empty Private list.
       roomListHandler(TEST_PORT, TypeRoomList.IsDefault),
+      // Given: the user has an encryption key.
+      ...privacyroomKeysHandlers(TEST_PORT, {
+        initial: [
+          {
+            id: "key-1",
+            userId: "66faa6e4-f133-11ea-b126-00ffeec8b4ef",
+            publicKey: "BASE64_PUBLIC_KEY_FIXTURE_FOR_TEST",
+            privateKeyEnc: "",
+            date: "2026-01-01T00:00:00.000Z",
+            cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
+          },
+        ],
+      }),
     );
   });
 
@@ -1402,12 +1418,12 @@ test.describe("Private section — empty states", () => {
     await page.goto(`${baseUrl}/private/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
-    await expect(emptyView(page)).toContainText("No private rooms here yet");
+    await expect(emptyView(page)).toContainText("No encrypted rooms here yet");
     await expect(emptyView(page)).toContainText(
-      "Private rooms are end-to-end encrypted.",
+      "Encrypted rooms are end-to-end encrypted.",
     );
     await expect(emptyView(page).locator("#create-room")).toContainText(
-      "Create private room",
+      "Create encrypted room",
     );
     await expect(emptyView(page).locator("#invite-root-room")).toHaveCount(0);
     await expect(emptyView(page).locator("#migration-data")).toHaveCount(0);
@@ -1426,11 +1442,43 @@ test.describe("Private section — empty states", () => {
     await page.goto(`${baseUrl}/private/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
-    await expect(emptyView(page)).toContainText("No private rooms here yet");
+    await expect(emptyView(page)).toContainText("No encrypted rooms here yet");
     await expect(emptyView(page)).toContainText(
-      "Private rooms you are invited to will appear here.",
+      "Encrypted rooms you are invited to will appear here.",
     );
     await expect(emptyView(page).locator("#create-room")).toHaveCount(0);
+  });
+
+  test("Empty section without a key", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const keys: { current: PrivacyroomHandlerHandle | null } = {
+      current: null,
+    };
+    mockRequest.use(
+      ...privacyroomKeysHandlers(TEST_PORT, { initial: [], handle: keys }),
+    );
+
+    await page.goto(`${baseUrl}/private/filter`);
+
+    await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
+    await expect(emptyView(page)).toContainText(
+      "Encrypt your most sensitive files",
+    );
+    await expect(emptyView(page)).not.toContainText(
+      "No encrypted rooms here yet",
+    );
+    await emptyView(page)
+      .getByText("Create encryption key", { exact: true })
+      .click();
+    await completeKeySetup(page);
+
+    await expect
+      .poll(() => keys.current?.getKeys().length ?? 0, { timeout: 15000 })
+      .toBe(1);
+    await expect(emptyView(page)).toContainText("No encrypted rooms here yet");
   });
 
   test("Empty Private archive", async ({ page, mockRequest, baseUrl }) => {
@@ -1441,7 +1489,7 @@ test.describe("Private section — empty states", () => {
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
     await expect(emptyView(page).locator('a[href*="/rooms/"]')).toHaveCount(0);
     const goBack = emptyView(page).locator("#empty-view-goto-shared");
-    await expect(goBack).toContainText("Go to Private rooms");
+    await expect(goBack).toContainText("Go to Encrypted rooms");
     await expect(goBack).not.toContainText("Go to rooms");
 
     await goBack.click();
@@ -1684,7 +1732,7 @@ test.describe("Private section — creation", () => {
   const expectPrivateTypeLocked = async (page: Page) => {
     const dialog = createRoomDialog(page);
     await expect(dialog).toBeVisible({ timeout: 15000 });
-    await expect(dialog.getByText("Private Room", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("Encrypted Room", { exact: true })).toBeVisible();
     await expect(dialog.getByTestId("room-type-list-item")).toHaveCount(0);
     await expect(dialog.getByTestId("room-type-dropdown-button")).toHaveCount(
       0,
@@ -1717,7 +1765,7 @@ test.describe("Private section — creation", () => {
     const types = await openCreateRoomInRooms(page, mockRequest, baseUrl);
 
     expect(await types.count()).toBeGreaterThan(1);
-    await expect(types.filter({ hasText: "Private Room" })).toHaveCount(0);
+    await expect(types.filter({ hasText: "Encrypted Room" })).toHaveCount(0);
   });
 
   test("Type dropdown after choosing a type", async ({
@@ -1733,7 +1781,7 @@ test.describe("Private section — creation", () => {
     const options = page.getByTestId("room-type-dropdown-item");
     await expect(options.first()).toBeVisible();
     expect(await options.count()).toBeGreaterThan(1);
-    await expect(options.filter({ hasText: "Private Room" })).toHaveCount(0);
+    await expect(options.filter({ hasText: "Encrypted Room" })).toHaveCount(0);
   });
 
   test("Room admin creates from the section", async ({ page, baseUrl }) => {
@@ -1773,7 +1821,7 @@ test.describe("Private section — creation", () => {
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(page.getByTestId("main-button").first()).toContainText(
-      "New private room",
+      "New encrypted room",
     );
   });
 
@@ -1901,7 +1949,7 @@ test.describe("Private section — key prompt", () => {
 
   // Key setup opens on its explanation step, with no question before it.
   const keyPrompt = (page: Page) =>
-    page.getByRole("dialog", { name: "Create key" });
+    page.getByRole("dialog", { name: "Create encryption key" });
 
   const openCreateFromSection = async (page: Page, baseUrl: string) => {
     await page.goto(`${baseUrl}/private/filter`);
@@ -1917,7 +1965,7 @@ test.describe("Private section — key prompt", () => {
   test("User completes key setup", async ({ page, baseUrl }) => {
     await openCreateFromSection(page, baseUrl);
 
-    await keyPrompt(page).getByRole("button", { name: "Continue" }).click();
+    await keyPrompt(page).getByRole("button", { name: "Get started" }).click();
 
     const passphrase = "Test-Horse-Battery-Staple-99!";
     await page
@@ -1943,7 +1991,7 @@ test.describe("Private section — key prompt", () => {
     await recovery.getByRole("button", { name: "Download", exact: true }).click();
     await download;
     await acknowledge.check();
-    await recovery.getByRole("button", { name: "Continue" }).click();
+    await recovery.getByRole("button", { name: "Create key", exact: true }).click();
 
     await expect
       .poll(() => keys.current?.getKeys().length ?? 0, { timeout: 15000 })
@@ -1953,7 +2001,7 @@ test.describe("Private section — key prompt", () => {
       .getByTestId("modal-dialog")
       .filter({ has: page.getByTestId("create_room_dialog_save") });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("Private Room", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("Encrypted Room", { exact: true })).toBeVisible();
   });
 
   test("User cancels on the explanation", async ({ page, baseUrl }) => {
@@ -2061,7 +2109,7 @@ test.describe("Private section — key state indicator", () => {
     const popover = keyPopover(page);
     await expect(popover).toBeVisible();
     await expect(
-      popover.getByRole("group", { name: "Auto-lock after inactivity" }),
+      popover.getByRole("group", { name: "Lock automatically" }),
     ).toBeVisible();
     await expect(
       popover.getByRole("link", { name: "Keys management" }),

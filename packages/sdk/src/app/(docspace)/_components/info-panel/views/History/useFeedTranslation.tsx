@@ -309,6 +309,30 @@ export const useFeedTranslation = (
           />
         );
       }
+      case FeedActionKeys.SkillSetCopied: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistorySkillSetCopied"
+            values={{ roomTitle: title }}
+            components={{ 1: <strong key="1" title={title} /> }}
+          />
+        );
+      }
+      case FeedActionKeys.KnowledgeBaseCopied: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistoryKnowledgeBaseCopied"
+            values={{ roomTitle: title }}
+            components={{ 1: <strong key="1" title={title} /> }}
+          />
+        );
+      }
       case FeedActionKeys.RoomArchived:
         return t("Common:RoomToArchiveMove", {
           sectionName: t("Common:Archive"),

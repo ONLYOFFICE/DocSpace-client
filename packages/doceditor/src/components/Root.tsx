@@ -127,6 +127,7 @@ const Root = ({
   shareKey,
 
   deepLinkSettings,
+  userDeepLinkMode,
   baseSdkConfig,
   docServiceEncryptionSupported,
 }: TResponse) => {
@@ -166,6 +167,8 @@ const Root = ({
     fileInfo,
     email: user?.email,
     deepLinkSettings,
+    isAuthenticated: !!user,
+    userDeepLinkMode,
   });
 
   const { filesSettings } = useFilesSettings();
@@ -344,6 +347,7 @@ const Root = ({
     <DeepLink
       fileInfo={fileInfo}
       userEmail={user?.email}
+      isAuthenticated={!!user}
       deepLinkConfig={settings?.deepLink}
       setIsShowDeepLink={setIsShowDeepLink}
       deepLinkSettings={deepLinkSettings ?? 0}

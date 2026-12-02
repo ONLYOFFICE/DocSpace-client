@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { act } from "react";
+import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -41,28 +41,167 @@ import type { TFile } from "@docspace/shared/api/files/types";
 import type { TSettings } from "@docspace/shared/api/settings/types";
 import { DeepLinkType } from "@docspace/shared/enums";
 
-import useDeepLink from "../useDeepLink";
-
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT =
   true;
 
-const getDeepLink = vi.hoisted(() => vi.fn());
-
 vi.mock("react-device-detect", () => ({ isMobile: true }));
-vi.mock("../../components/deep-link/DeepLink.helper", () => ({ getDeepLink }));
 
-// 43 characters of the alphabet, ending in one of the sixteen a secret ends in.
-const SECRET = `${"a".repeat(42)}A`;
+const getDeepLink = vi.fn();
+vi.mock("../../components/deep-link/DeepLink.helper", () => ({
+  getDeepLink: (...args: unknown[]) => getDeepLink(...args),
+}));
+
+import useDeepLink, { type UseDeepLinkProps } from "../useDeepLink";
 
 const settings = {
-  deepLink: { androidPackageName: "app.android", iosPackageId: "1", url: "app://open" },
-} as unknown as TSettings;
+  deepLink: {
+    androidPackageName: "com.example.app",
+    iosPackageId: "123",
+    url: "oo://open",
+  },
+} as TSettings;
 
-describe("useDeepLink", () => {
+const REMEMBERED = "defaultOpenDocument";
+
+describe("useDeepLink — portal mode, then the personal one", () => {
+  let root: Root | null = null;
+  let host: HTMLDivElement | null = null;
+  let isShowDeepLink = false;
+  const userAgent = window.navigator.userAgent;
+
+  const run = (props: Omit<UseDeepLinkProps, "settings">) => {
+    const Probe = () => {
+      isShowDeepLink = useDeepLink({ settings, ...props }).isShowDeepLink;
+      return null;
+    };
+
+    host = document.createElement("div");
+    root = createRoot(host);
+    act(() => root!.render(<Probe />));
+  };
+
+  beforeEach(() => {
+    isShowDeepLink = false;
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+    host = null;
+    getDeepLink.mockReset();
+    Object.defineProperty(window.navigator, "userAgent", {
+      value: userAgent,
+      configurable: true,
+    });
+  });
+
+  it("asks a signed-in user whose profile says Always ask", () => {
+    run({
+      deepLinkSettings: DeepLinkType.Choice,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.Choice,
+    });
+
+    expect(isShowDeepLink).toBe(true);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("ignores a device-remembered choice for a signed-in user", () => {
+    localStorage.setItem(REMEMBERED, "app");
+
+    run({
+      deepLinkSettings: DeepLinkType.Choice,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.Choice,
+    });
+
+    expect(isShowDeepLink).toBe(true);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("opens the app straight away for a profile set to the mobile app", () => {
+    run({
+      deepLinkSettings: DeepLinkType.Choice,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.App,
+    });
+
+    expect(isShowDeepLink).toBe(false);
+    expect(getDeepLink).toHaveBeenCalledTimes(1);
+  });
+
+  it("stays in the browser for a profile set to the browser", () => {
+    run({
+      deepLinkSettings: DeepLinkType.Choice,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.Web,
+    });
+
+    expect(isShowDeepLink).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("lets a portal forced to the browser override a personal app choice", () => {
+    run({
+      deepLinkSettings: DeepLinkType.Web,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.App,
+    });
+
+    expect(isShowDeepLink).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("lets a portal forced to the app override a personal browser choice", () => {
+    run({
+      deepLinkSettings: DeepLinkType.App,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.Web,
+    });
+
+    expect(isShowDeepLink).toBe(true);
+    expect(getDeepLink).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the device-remembered choice for an anonymous visitor", () => {
+    localStorage.setItem(REMEMBERED, "web");
+
+    run({ deepLinkSettings: DeepLinkType.Choice, isAuthenticated: false });
+
+    expect(isShowDeepLink).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("never sends the app's own web view back to the app", () => {
+    Object.defineProperty(window.navigator, "userAgent", {
+      value: `${userAgent} AscAndroidWebView`,
+      configurable: true,
+    });
+
+    run({
+      deepLinkSettings: DeepLinkType.Choice,
+      isAuthenticated: true,
+      userDeepLinkMode: DeepLinkType.App,
+    });
+
+    expect(isShowDeepLink).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+});
+
+describe("useDeepLink — visitors of a private room's external link", () => {
+  // 43 characters of the alphabet, ending in one of the sixteen a secret ends in.
+  const SECRET = `${"a".repeat(42)}A`;
+
   let root: Root | null = null;
   let shown = false;
 
-  const render = (address: string, file: Partial<TFile>, deepLinkSettings: DeepLinkType) => {
+  const render = (
+    address: string,
+    file: Partial<TFile>,
+    deepLinkSettings: DeepLinkType,
+  ) => {
     window.history.replaceState(null, "", address);
     const Probe = () => {
       shown = useDeepLink({
@@ -86,6 +225,7 @@ describe("useDeepLink", () => {
   afterEach(() => {
     act(() => root?.unmount());
     root = null;
+    window.history.replaceState(null, "", "/");
   });
 
   it("Visitor on a phone", () => {

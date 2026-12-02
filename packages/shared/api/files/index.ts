@@ -42,6 +42,7 @@ import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import {
   ConflictResolveType,
+  type DeepLinkType,
   FolderType,
   type FormFillingManageAction,
   RoomsType,
@@ -1262,6 +1263,16 @@ export async function changeShowQuickActions(val: boolean) {
     url: "files/showquickactions",
     data,
   })) as boolean;
+
+  return res;
+}
+
+export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
+  const res = (await request({
+    method: "put",
+    url: "files/deepLinkHandlingMode",
+    data: { handlingMode },
+  })) as DeepLinkType;
 
   return res;
 }

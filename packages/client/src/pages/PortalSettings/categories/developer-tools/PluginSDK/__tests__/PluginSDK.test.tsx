@@ -576,8 +576,13 @@ describe("Plugin SDK page", () => {
     ).getByTestId("toggle-button-input");
 
     fireEvent.click(toggle);
+    expect(
+      screen.getByText("DisableUserPluginDescription"),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("confirm_toggle_plugin_button"));
     fireEvent.click(toggle);
 
+    expect(screen.queryByTestId("confirm_toggle_plugin_button")).toBeNull();
     expect(pluginStore.updateUserPlugin).toHaveBeenCalledTimes(1);
     expect(pluginStore.updateUserPlugin).toHaveBeenCalledWith(
       "u2",
@@ -589,7 +594,7 @@ describe("Plugin SDK page", () => {
     await act(async () => finish());
   });
 
-  it("switches a workspace plugin through the store", () => {
+  it("switches a workspace plugin through the store once the switch is confirmed", () => {
     const pluginStore = renderPage();
 
     fireEvent.click(
@@ -598,9 +603,50 @@ describe("Plugin SDK page", () => {
       ),
     );
 
+    expect(pluginStore.updatePlugin).not.toHaveBeenCalled();
+    expect(
+      screen.getByText("DisableWorkspacePluginDescription"),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("confirm_toggle_plugin_button"));
+
     expect(pluginStore.updatePlugin).toHaveBeenCalledWith(
       "drawio",
       false,
+      undefined,
+      expect.any(Function),
+    );
+  });
+
+  it("leaves a workspace plugin as it is when the switch is cancelled", () => {
+    const pluginStore = renderPage();
+
+    fireEvent.click(
+      within(screen.getByTestId("plugin_drawio")).getByTestId(
+        "plugin-disable",
+      ),
+    );
+    fireEvent.click(screen.getByTestId("cancel_toggle_plugin_button"));
+
+    expect(pluginStore.updatePlugin).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("confirm_toggle_plugin_button")).toBeNull();
+  });
+
+  it("switches one's own plugin with no confirmation", () => {
+    const pluginStore = renderPage({ isAdmin: false });
+
+    fireEvent.click(
+      within(
+        within(screen.getByTestId("personal_plugin_mine")).getByTestId(
+          "enable_plugin_toggle_button",
+        ),
+      ).getByTestId("toggle-button-input"),
+    );
+
+    expect(screen.queryByTestId("confirm_toggle_plugin_button")).toBeNull();
+    expect(pluginStore.updatePlugin).toHaveBeenCalledWith(
+      "mine",
+      expect.any(Boolean),
       undefined,
       expect.any(Function),
     );

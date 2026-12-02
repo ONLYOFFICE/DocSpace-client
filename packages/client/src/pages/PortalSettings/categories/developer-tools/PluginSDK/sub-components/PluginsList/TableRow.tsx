@@ -78,6 +78,7 @@ const TableRow = ({
 }) => {
   const { t } = useTranslation(["WebPlugins", "Common"]);
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const tooltipId = `plugin-tooltip-${row.key}`;
   const toggleId = `plugin-toggle-${row.key}`;
@@ -90,8 +91,11 @@ const TableRow = ({
     <TableRowComponent
       className={classNames(styles.tableRow, {
         [styles.hideColumns]: hideColumns,
+        [styles.activeRow]: isMenuOpen,
       })}
       contextOptions={getContextOptions(t, row, rights, actions)}
+      fileContextClick={() => setIsMenuOpen(true)}
+      onHideContextMenu={() => setIsMenuOpen(false)}
       dataTestId={testId}
     >
       <TableCell className={styles.nameCell}>

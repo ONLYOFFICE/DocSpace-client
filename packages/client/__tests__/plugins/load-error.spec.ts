@@ -125,6 +125,7 @@ test.describe("Plugin whose bundle fails to load", () => {
     await expect(toggleInput).toBeEnabled();
 
     await toggle.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     await expect(toggleInput).not.toBeChecked();
     await expect(toggleInput).toBeDisabled();

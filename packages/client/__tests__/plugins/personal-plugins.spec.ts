@@ -259,6 +259,7 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
           ),
     );
     await toggle.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     expect((await request).postDataJSON()).toEqual({ enabled: false });
     await expect(input).not.toBeChecked();

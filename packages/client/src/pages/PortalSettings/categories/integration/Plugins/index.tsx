@@ -136,17 +136,7 @@ const PluginSamples = () => {
           t={t}
           i18nKey="PluginSDKDescription"
           values={{ github: getBrandName("GitHub") }}
-          components={{
-            1: (
-              <Link
-                type={LinkType.page}
-                color="accent"
-                isHovered
-                onClick={() => navigate(PLUGIN_SDK_PATH)}
-                dataTestId="plugin_sdk_page_link"
-              />
-            ),
-          }}
+          components={{ 1: <span /> }}
         />
       </Text>
       <Text
@@ -174,6 +164,14 @@ const PluginSamples = () => {
           }}
         />
       </Text>
+      <Button
+        className={styles.pluginSdkButton}
+        label={t("Common:GoToSection", { sectionName: t("PluginSDK") })}
+        size={ButtonSize.small}
+        primary
+        onClick={() => navigate(PLUGIN_SDK_PATH)}
+        testId="plugin_sdk_page_button"
+      />
       {!isLoaded || systemPluginList.length ? (
         <>
           <Text fontSize="16px" fontWeight={700} lineHeight="22px">

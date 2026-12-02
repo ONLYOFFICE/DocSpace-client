@@ -68,6 +68,25 @@
       padding-inline-end: 0;
     }
   }
+
+  &:hover,
+  &.activeRow {
+    :global(.table-container_cell) {
+      background: var(--files-section-row-view-checked-background);
+      margin-top: -1px;
+      border-top: 1px solid var(--files-section-table-view-row-border-color);
+    }
+
+    :global(.table-container_cell:first-child) {
+      margin-inline-start: -24px;
+      padding-inline-start: 24px;
+    }
+
+    :global(.table-container_row-context-menu-wrapper) {
+      margin-inline-end: -20px;
+      padding-inline-end: 20px;
+    }
+  }
 }
 
 .nameCell,

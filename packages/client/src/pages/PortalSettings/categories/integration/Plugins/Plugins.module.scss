@@ -44,6 +44,10 @@
     color: var(--plugins-description-color);
   }
 
+  .pluginSdkButton {
+    align-self: flex-start;
+  }
+
   .pluginList {
     width: 100%;
     display: grid;

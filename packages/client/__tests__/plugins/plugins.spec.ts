@@ -161,10 +161,12 @@ test.describe("Plugins", () => {
     mockRequest.use(webPluginsUpdateHandler(TEST_PORT));
 
     await toggleSwitch.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     await expect(toggleSwitchInput).not.toBeChecked();
 
     await toggleSwitch.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     await expect(toggleSwitchInput).toBeChecked();
   });
@@ -258,7 +260,7 @@ test.describe("Plugins", () => {
       "integration-plugin-samples.png",
     ]);
 
-    await page.getByTestId("plugin_sdk_page_link").click();
+    await page.getByTestId("plugin_sdk_page_button").click();
 
     await expect(page).toHaveURL(new RegExp(`${PLUGIN_SDK_URL}$`));
     await expect(page.getByTestId("plugin_locale-sample")).toBeVisible();

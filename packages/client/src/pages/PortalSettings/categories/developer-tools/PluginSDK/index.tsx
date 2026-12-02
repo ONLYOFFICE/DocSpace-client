@@ -68,6 +68,7 @@ import usePluginUpload from "./hooks/usePluginUpload";
 import useSectionDrop from "../useSectionDrop";
 import CreateWithAiButton from "./sub-components/CreateWithAiButton";
 import PluginInfoDialog from "./sub-components/PluginInfoDialog";
+import PluginToggleDialog from "./sub-components/PluginToggleDialog";
 import PluginUploadDialog from "./sub-components/PluginUploadDialog";
 import PluginsList from "./sub-components/PluginsList";
 import { getAuthorName } from "./sub-components/PluginsList/utils";
@@ -129,6 +130,7 @@ const PluginSDK = () => {
   );
   const [switching, setSwitching] = useState<string[]>([]);
   const [infoKey, setInfoKey] = useState<string | null>(null);
+  const [pendingToggle, setPendingToggle] = useState<TPluginRow | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const reloadOnLeave = useRef(false);
@@ -282,9 +284,20 @@ const PluginSDK = () => {
 
   const isSwitching = (row: TPluginRow) => switching.includes(row.key);
 
-  const onToggle = async (row: TPluginRow) => {
+  const onToggle = (row: TPluginRow) => {
     if (switching.includes(row.key)) return;
 
+    if (row.owner === "me") toggle(row);
+    else setPendingToggle(row);
+  };
+
+  const onConfirmToggle = () => {
+    if (pendingToggle) toggle(pendingToggle);
+
+    setPendingToggle(null);
+  };
+
+  const toggle = async (row: TPluginRow) => {
     const enabled = !isPluginRowChecked(row);
 
     setSwitching((keys) => [...keys, row.key]);
@@ -456,12 +469,7 @@ const PluginSDK = () => {
       ) : null}
 
       {enablePlugins && (!isListLoaded || rows.length) ? (
-        <div className={styles.plugins}>
-          <Text fontSize="16px" fontWeight={700} lineHeight="22px">
-            {t("Common:Plugins")}
-          </Text>
-          {renderList()}
-        </div>
+        <div className={styles.plugins}>{renderList()}</div>
       ) : null}
 
       {pendingUpload ? (
@@ -474,6 +482,14 @@ const PluginSDK = () => {
           )}
           onUpload={onConfirmUpload}
           onClose={() => setPendingUpload(null)}
+        />
+      ) : null}
+
+      {pendingToggle ? (
+        <PluginToggleDialog
+          row={pendingToggle}
+          onConfirm={onConfirmToggle}
+          onClose={() => setPendingToggle(null)}
         />
       ) : null}
 

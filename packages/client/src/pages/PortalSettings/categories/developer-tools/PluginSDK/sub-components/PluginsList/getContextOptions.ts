@@ -60,8 +60,24 @@ export const getContextOptions = (
   rights: TPluginRowRights,
   actions: TPluginRowActions,
 ): ContextMenuModel[] => {
-  const options: ContextMenuModel[] = [];
+  const options: ContextMenuModel[] = [
+    {
+      key: "plugin-info",
+      label: t("Common:Info"),
+      icon: InfoOutlineReactSvgUrl,
+      onClick: () => actions.onInfo(row),
+    },
+  ];
   const checked = isPluginRowChecked(row);
+
+  if (hasPluginRowSettings(row, rights)) {
+    options.push({
+      key: "plugin-settings",
+      label: t("Common:Settings"),
+      icon: PluginSettingsReactSvgUrl,
+      onClick: () => actions.onSettings(row),
+    });
+  }
 
   if (canTogglePluginRow(row, rights)) {
     options.push({
@@ -70,22 +86,6 @@ export const getContextOptions = (
       icon: checked ? DisableReactSvgUrl : EnableReactSvgUrl,
       disabled: actions.isSwitching(row),
       onClick: () => actions.onToggle(row),
-    });
-  }
-
-  options.push({
-    key: "plugin-info",
-    label: t("Common:Info"),
-    icon: InfoOutlineReactSvgUrl,
-    onClick: () => actions.onInfo(row),
-  });
-
-  if (hasPluginRowSettings(row, rights)) {
-    options.push({
-      key: "plugin-settings",
-      label: t("Common:Settings"),
-      icon: PluginSettingsReactSvgUrl,
-      onClick: () => actions.onSettings(row),
     });
   }
 

@@ -35,34 +35,39 @@
 
 import { describe, it, expect } from "vitest";
 
-import { getVersionTargets } from "../versionTarget";
+import { getVersionTarget } from "../versionTarget";
 
-const files = [
-  { title: "Agenda.docx", folderId: 1, created: "2026-03-02T10:00:00Z" },
-  { title: "Agenda.docx", folderId: 1, created: "2026-01-15T09:30:00Z" },
-  { title: "Agenda.docx", folderId: 2, created: "2025-01-01T00:00:00Z" },
-  { title: "Notes.docx", folderId: 1, created: "2025-06-01T00:00:00Z" },
-];
-
-describe("getVersionTargets", () => {
-  it("names the earliest created of several same-name files in the folder", () => {
-    expect(getVersionTargets(files, 1, ["Agenda.docx"])).toEqual([
+describe("getVersionTarget", () => {
+  it("names the earliest created of several same-name files", () => {
+    const files = [
+      { title: "Agenda.docx", created: "2026-03-02T10:00:00Z" },
       { title: "Agenda.docx", created: "2026-01-15T09:30:00Z" },
-    ]);
+      { title: "Notes.docx", created: "2025-06-01T00:00:00Z" },
+    ];
+    expect(getVersionTarget(files, "Agenda.docx")).toEqual({
+      title: "Agenda.docx",
+      created: "2026-01-15T09:30:00Z",
+    });
   });
 
-  it("names nothing when the folder holds one file with that name", () => {
-    expect(getVersionTargets(files, 1, ["Notes.docx"])).toEqual([]);
-    expect(getVersionTargets(files, 2, ["Agenda.docx"])).toEqual([]);
+  it("matches names regardless of case and gives the found file's own name", () => {
+    const files = [
+      { title: "Agenda.docx", created: "2026-12-02T10:44:58Z" },
+      { title: "agenda.docx", created: "2026-12-02T10:45:01Z" },
+      { title: "agenda.docx", created: "2026-12-02T10:45:03Z" },
+    ];
+    expect(getVersionTarget(files, "agenda.docx")).toEqual({
+      title: "Agenda.docx",
+      created: "2026-12-02T10:44:58Z",
+    });
+    expect(getVersionTarget(files, "AGENDA.docx")?.title).toBe("Agenda.docx");
   });
 
-  it("matches the folder id as a string or a number", () => {
-    expect(getVersionTargets(files, "1", ["Agenda.docx"])).toHaveLength(1);
-  });
-
-  it("lists a repeated name once", () => {
-    expect(
-      getVersionTargets(files, 1, ["Agenda.docx", "Agenda.docx"]),
-    ).toHaveLength(1);
+  it("names nothing when only one file has that name", () => {
+    const files = [
+      { title: "Agenda.docx", created: "2026-03-02T10:00:00Z" },
+      { title: "Agenda (1).docx", created: "2026-01-15T09:30:00Z" },
+    ];
+    expect(getVersionTarget(files, "Agenda.docx")).toBeNull();
   });
 });

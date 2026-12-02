@@ -101,7 +101,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     toFillOut,
     privateRenames,
     editingTitles,
-    versionTargets,
+    versionTarget,
   } = conflictResolveDialogData;
 
   const onClose = () => {
@@ -316,22 +316,12 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
         : t("Common:MergeAndOverwrite");
   };
 
-  const getVersionTargetText = () => {
-    if (!isUploadConflict || !versionTargets?.length) return "";
-    return versionTargets
-      .map(({ title, created }) =>
-        t("Common:OverwriteSameNameTarget", {
-          fileName: title,
-          date: getCorrectDate(i18n.language, created),
-        }),
-      )
-      .join(" ");
-  };
-
   const getOverwriteDescription = () => {
-    const versionTargetText = getVersionTargetText();
-    if (versionTargetText)
-      return `${t("Common:OverwriteDescription")} ${versionTargetText}`;
+    if (isUploadConflict && versionTarget && items.length === 1)
+      return t("Common:OverwriteSameNameDescription", {
+        fileName: versionTarget.title,
+        date: getCorrectDate(i18n.language, versionTarget.created),
+      });
     return isFileDialog
       ? t("Common:OverwriteDescription")
       : isFolderDialog

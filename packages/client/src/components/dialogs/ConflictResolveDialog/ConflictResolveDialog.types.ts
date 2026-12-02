@@ -64,8 +64,7 @@ export type TConflictResolveDialogData = {
   /** Set for files bound for a private room; only keeping both is offered. */
   privateRenames?: TPrivateRename[];
   editingTitles?: string[];
-  /** Same-name files in the folder that will get the version, one per name. */
-  versionTargets?: { title: string; created: string }[];
+  versionTarget?: { title: string; created: string };
 
   selectedFolder?: TFolder;
   fromShareCollectSelector?: boolean;

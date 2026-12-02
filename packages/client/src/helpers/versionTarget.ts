@@ -33,27 +33,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-type TNamesake = { title: string; folderId?: number | string; created: string };
+type TNamesake = { title: string; created: string };
 
-/**
- * When a folder holds several files with an uploaded name, the server adds
- * the new version to the one created first. Lists that file for each
- * conflicting name that has more than one file in the folder.
- */
-export const getVersionTargets = (
-  files: TNamesake[],
-  folderId: number | string | null,
-  titles: string[],
-) => {
-  const inFolder = files.filter((f) => String(f.folderId) === String(folderId));
+export const getVersionTarget = (files: TNamesake[], title: string) => {
+  const key = title.toLowerCase();
+  const namesakes = files.filter((f) => f.title.toLowerCase() === key);
+  if (namesakes.length < 2) return null;
 
-  return [...new Set(titles)].flatMap((title) => {
-    const namesakes = inFolder.filter((f) => f.title === title);
-    if (namesakes.length < 2) return [];
-
-    const first = namesakes.reduce((a, b) =>
-      new Date(b.created).getTime() < new Date(a.created).getTime() ? b : a,
-    );
-    return [{ title, created: first.created }];
-  });
+  const first = namesakes.reduce((a, b) =>
+    new Date(b.created).getTime() < new Date(a.created).getTime() ? b : a,
+  );
+  return { title: first.title, created: first.created };
 };

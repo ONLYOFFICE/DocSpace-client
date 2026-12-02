@@ -35,7 +35,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { getPrivateLinkPagePath } from "./privateLinkPage";
+import { getPrivateLinkPagePath, isPrivateLinkPage } from "./privateLinkPage";
 
 describe("Link of a private item", () => {
   it("is sent to the page of a visitor with its key", () => {
@@ -45,5 +45,18 @@ describe("Link of a private item", () => {
   it("keeps the folder the link names", () => {
     expect(getPrivateLinkPagePath("k", 7)).toBe("/share/private?key=k&folder=7");
     expect(getPrivateLinkPagePath("k", null)).toBe("/share/private?key=k");
+  });
+});
+
+describe("The page of a visitor is one page with and without a closing slash", () => {
+  it("Address with a closing slash", () => {
+    expect(isPrivateLinkPage("/share/private")).toBe(true);
+    expect(isPrivateLinkPage("/share/private/")).toBe(true);
+  });
+
+  it("Another path that begins the same", () => {
+    expect(isPrivateLinkPage("/share/private-rooms")).toBe(false);
+    expect(isPrivateLinkPage("/share/private/7")).toBe(false);
+    expect(isPrivateLinkPage("/share/preview/9")).toBe(false);
   });
 });

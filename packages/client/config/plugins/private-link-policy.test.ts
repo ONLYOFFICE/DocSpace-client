@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 
+import { isPrivateLinkPage } from "@docspace/shared/utils/privateLinkPage";
+
 const html = fs.readFileSync(
   path.join(import.meta.dirname, "../../index.html"),
   "utf8",
@@ -55,5 +57,17 @@ describe("the policy of the page of a link of a private item", () => {
     expect(run("/rooms/share")).toEqual([]);
     expect(run("/share/preview/9")).toEqual([]);
     expect(run("/share/private/")).toHaveLength(1);
+  });
+
+  it.each([
+    "/share/private",
+    "/share/private/",
+    "/share/private-rooms",
+    "/share/private/7",
+    "/share/preview/9",
+    "/rooms/share",
+    "/",
+  ])("names the page as the predicate of the portal does: %s", (pathname) => {
+    expect(run(pathname).length === 1).toBe(isPrivateLinkPage(pathname));
   });
 });

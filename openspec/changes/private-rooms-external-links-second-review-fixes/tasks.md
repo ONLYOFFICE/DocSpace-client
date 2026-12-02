@@ -13,7 +13,7 @@
 
 - [x] 3.1 A download from the media viewer that cannot be decrypted shows Common:PrivateLinkDecryptFailed and saves nothing. Verify: a case "Download from the viewer cannot be decrypted" in `packages/client/src/pages/PrivateLink/__tests__/PrivateLink.test.tsx` (`cd packages/client && pnpm exec vitest run src/pages/PrivateLink`).
 - [x] 3.2 A folder that cannot be read shows Common:LinkNoLongerAvailable under the header, with Common:Back when a folder is above. Verify: cases "Subfolder cannot be read" and "Item of the link cannot be read" in the same test file, the first one going back to the folder above.
-- [ ] 3.3 `isPrivateLinkPage` in `packages/shared/utils/privateLinkPage.ts` names the visitor page with and without a closing slash, and `isPublicPreview` uses it. Verify: `packages/shared/utils/privateLinkPage.test.ts` for the predicate, and one table of paths in `packages/client/config/plugins/private-link-policy.test.ts` on which the script of `index.html` and the predicate agree (`cd packages/shared && pnpm exec vitest run utils/privateLinkPage.test.ts`, `cd packages/client && pnpm exec vitest run config/plugins`).
+- [x] 3.3 `isPrivateLinkPage` in `packages/shared/utils/privateLinkPage.ts` names the visitor page with and without a closing slash, and `isPublicPreview` uses it. Verify: `packages/shared/utils/privateLinkPage.test.ts` for the predicate, and one table of paths in `packages/client/config/plugins/private-link-policy.test.ts` on which the script of `index.html` and the predicate agree (`cd packages/shared && pnpm exec vitest run utils/privateLinkPage.test.ts`, `cd packages/client && pnpm exec vitest run config/plugins`).
 
 ## 4. Mark of links in the archive
 

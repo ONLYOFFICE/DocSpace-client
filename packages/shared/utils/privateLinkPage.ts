@@ -44,6 +44,17 @@
  */
 export const PRIVATE_LINK_PAGE_PATH = "/share/private";
 
+/**
+ * Whether the path is the page of a visitor, with or without a closing
+ * slash. The first script of the client's index.html holds the same pattern,
+ * since it runs before any module; private-link-policy.test.ts keeps the two
+ * in step.
+ *
+ * Spec: private-rooms/encryption-core, "The page of a visitor is one page with and without a closing slash"
+ */
+export const isPrivateLinkPage = (pathname: string): boolean =>
+  /\/share\/private\/?$/.test(pathname);
+
 export const getPrivateLinkPagePath = (
   key: string,
   folderId?: string | number | null,

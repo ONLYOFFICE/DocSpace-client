@@ -555,6 +555,7 @@
 
 .light {
   --status-warning: #{$light-status-warning};
+  --status-error: #{$light-error-status};
   --main-button-mobile-button-color: var(--accent-main, #{$light-blue-main});
   --main-button-mobile-icon-fill: #{$white};
   --main-button-mobile-circle-background: #{$white};
@@ -587,6 +588,7 @@
 
 .dark {
   --status-warning: #{$dark-status-warning};
+  --status-error: #{$dark-error-status};
   --main-button-mobile-button-color: var(--accent-main, #{$light-blue-main});
   --main-button-mobile-icon-fill: #{$black};
   --main-button-mobile-circle-background: #{$black};

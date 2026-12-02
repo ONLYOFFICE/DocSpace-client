@@ -78,11 +78,12 @@ export type TAgentRights = {
  * header, the chat panel's "Agent actions" and the Info panel all ask it,
  * so they give the same answer.
  *
- * A DocSpace admin outside the agent reads it with the room's full rights,
- * yet is offered only what does not need membership: Agent info, pin, copy
- * link, change owner and Delete agent. The chat, Edit agent, Share agent,
- * notifications and leave are for members. The Agent owner is told by the
- * room's owner when the user is known, else by the access the room answers.
+ * Only the agent's creator and members see an agent at all - the server
+ * hides it from everyone else, a DocSpace admin included (server
+ * 049c42837b) - so the chat, Edit agent, Share agent, notifications and
+ * leave are asked of membership as a guard, not as a mode. The Agent owner
+ * is told by the room's owner when the user is known, else by the access
+ * the room answers.
  */
 export const getAgentRights = (
   agent: TAgentRightsSource | null | undefined,

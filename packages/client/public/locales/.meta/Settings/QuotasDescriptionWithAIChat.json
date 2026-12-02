@@ -1,0 +1,29 @@
+{
+  "key_path": "QuotasDescriptionWithAIChat",
+  "content": "Set storage limits for users, rooms and AI Chat.",
+  "content_en_sha1_hash": "ce3aea65ea382f26014c63d772df356b03005e03",
+  "created_at": "2026-12-01T10:45:00.529Z",
+  "updated_at": "2026-12-01T10:45:35.021Z",
+  "comment": {
+    "text": "Description under the Quotas heading in Storage management, shown instead of the users-and-rooms one while AI is on, followed by a Help Center link; AI Chat is the name of the AI section of the product.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/storage-management/Quotas.js",
+      "line_number": 102,
+      "context": ") : null}\n </div>\n <Text className=\"quotas_description\">\n {/* With AI on, the page also sets the AI Chat quota. */}\n {aiServicesEnabled\n ? t(\"Settings:QuotasDescriptionWithAIChat\")\n : t(\"Settings:QuotasDescription\")}{\" \"}\n {storageManagementUrl ? (\n <Link\n tag=\"a\"\n isHovered={false}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

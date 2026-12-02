@@ -1021,12 +1021,15 @@ const AI_HUB_ROOM_READER_SECURITY = {
 };
 
 /**
- * An Instructions or Knowledge room as a member who only reads it sees it:
- * no `EditRoom`, so the server refuses to link it to an agent
- * (`AiHubService.LinkSourcesAsync`, `CanEditRoomAsync`).
+ * An Instructions or Knowledge room as a member of an agent who reads it only
+ * through the agent sees it: no role of their own in it and no `EditRoom`,
+ * so the server refuses to link it to another agent
+ * (`AiHubService.LinkSourcesAsync`, server 0260cd9452).
  */
 export const aiHubRoomAsReader = (room: AiHubRoomMock): AiHubRoomMock => ({
   ...room,
+  // Read only through an agent: no role of the caller's own in the room.
+  inRoom: false,
   security: { ...AI_HUB_ROOM_READER_SECURITY },
 });
 

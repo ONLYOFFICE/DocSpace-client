@@ -43,6 +43,8 @@ import { classNames, getLastColumn } from "@docspace/shared/utils";
 
 import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 
+import SpaceQuota from "SRC_DIR/components/SpaceQuota";
+
 import FileNameCell from "./FileNameCell";
 import AuthorCell from "./AuthorCell";
 import DateCell from "./DateCell";
@@ -64,6 +66,8 @@ const SkillSetsRowDataComponent = (props) => {
     usedBySkillSetsColumnIsEnabled,
     ownerSkillSetsColumnIsEnabled,
     activitySkillSetsColumnIsEnabled,
+    storageSkillSetsColumnIsEnabled,
+    showStorageInfo,
 
     dragStyles,
     selectionProp,
@@ -88,7 +92,9 @@ const SkillSetsRowDataComponent = (props) => {
   const lastColumn = useMemo(
     () =>
       getLastColumn(tableStorageName) ??
-      (activitySkillSetsColumnIsEnabled
+      (showStorageInfo && storageSkillSetsColumnIsEnabled
+        ? "StorageSkillSets"
+        : activitySkillSetsColumnIsEnabled
         ? "ActivitySkillSets"
         : ownerSkillSetsColumnIsEnabled
           ? "OwnerSkillSets"
@@ -104,6 +110,8 @@ const SkillSetsRowDataComponent = (props) => {
       usedBySkillSetsColumnIsEnabled,
       ownerSkillSetsColumnIsEnabled,
       activitySkillSetsColumnIsEnabled,
+      storageSkillSetsColumnIsEnabled,
+      showStorageInfo,
     ],
   );
 
@@ -237,16 +245,37 @@ const SkillSetsRowDataComponent = (props) => {
       ) : (
         <div />
       )}
+
+      {/* The storage and quota of the set, as a room's. */}
+      {showStorageInfo ? (
+        storageSkillSetsColumnIsEnabled ? (
+          <TableCell
+            dataTestId={`skill-sets-cell-storage-${index}`}
+            className="table-cell_Storage/Quota"
+            style={dragStyles.style}
+          >
+            <SpaceQuota
+              item={item}
+              type="room"
+              isReadOnly={!item?.security?.EditRoom}
+            />
+            {lastColumn === "StorageSkillSets" ? quickButtonsComponentNode : null}
+          </TableCell>
+        ) : (
+          <div />
+        )
+      ) : null}
     </>
   );
 };
 
-export default inject(({ tableStore }) => {
+export default inject(({ tableStore, currentQuotaStore }) => {
   const {
     skillsSkillSetsColumnIsEnabled,
     usedBySkillSetsColumnIsEnabled,
     ownerSkillSetsColumnIsEnabled,
     activitySkillSetsColumnIsEnabled,
+    storageSkillSetsColumnIsEnabled,
     tableStorageName,
   } = tableStore;
 
@@ -255,6 +284,8 @@ export default inject(({ tableStore }) => {
     usedBySkillSetsColumnIsEnabled,
     ownerSkillSetsColumnIsEnabled,
     activitySkillSetsColumnIsEnabled,
+    storageSkillSetsColumnIsEnabled,
+    showStorageInfo: currentQuotaStore.showStorageInfo,
     tableStorageName,
   };
 })(observer(SkillSetsRowDataComponent));

@@ -321,7 +321,7 @@ const ownersAgent = (
 
 /** A DocSpace admin's Agent manager role. */
 const MANAGED_AGENT = ownersAgent(777310, "Support desk", AiProjectMockAccess.ProjectManager);
-/** An agent a DocSpace admin is not in: they see it in the list all the same. */
+/** An agent someone else made: the server hides it from those outside it, a DocSpace admin included. */
 const OUTSIDE_AGENT = ownersAgent(777311, "Board briefings", AiProjectMockAccess.None);
 /** A User's Member role. */
 const MEMBER_AGENT = aiProjectMock({
@@ -343,7 +343,7 @@ const ROOM_ADMINS_AGENT = aiProjectMock({
 /** The agents each user is offered in the Agents list and the agents menu. */
 const AGENTS_OF: Record<"owner" | "admin" | "roomAdmin" | "regular", () => ReturnType<typeof aiProjectMock>[]> = {
   owner: () => [...AI_PROJECTS],
-  admin: () => [MANAGED_AGENT, OUTSIDE_AGENT],
+  admin: () => [MANAGED_AGENT],
   roomAdmin: () => [ROOM_ADMINS_AGENT],
   regular: () => [MEMBER_AGENT],
 };
@@ -385,9 +385,6 @@ const expectMenu = async (
 
 /** "Share agent" of the agent's page header. */
 const shareAgentButton = (page: Page) => page.getByTestId("navigation_button");
-
-const notMemberView = (page: Page) =>
-  page.getByText("You are not a member of this agent", { exact: true });
 
 /** Docks the AI Chat panel from the rooms list header. */
 const openChatPanel = async (page: Page, baseUrl: string) => {
@@ -604,58 +601,33 @@ test.describe("Agent access", () => {
     await page.goto(`${baseUrl}${agentPageUrl(MEMBER_AGENT.id)}`);
     // The chat works: the agent's page opens on it.
     await expect(page.getByTestId("chat-intro")).toBeVisible();
-    await expect(notMemberView(page)).toHaveCount(0);
     await expect(shareAgentButton(page)).toHaveCount(0);
 
     await openPageMenu(page);
     await expectMenu(page, memberMenu);
   });
 
-  // Spec: ai-agent-access, "What an admin outside the agent is offered"
-  test.describe("What an admin outside the agent is offered", () => {
-    test("DocSpace admin opens someone else's agent", async ({
+  // Spec: ai-agent-access, "No agent outside the user's own"
+  test.describe("No agent outside the user's own", () => {
+    test("DocSpace admin outside the agent", async ({
       page,
       baseUrl,
       mockRequest,
     }) => {
+      // The server hides an agent from a DocSpace admin outside it, as from
+      // anyone else: it is not listed, and reading it is refused.
       mockRequest.use(
         selfByTypeHandler(TEST_PORT, "admin"),
         ...aiSectionsHandlers(TEST_PORT, AGENTS_OF.admin()),
+        ...aiAgentReadDeniedHandlers(TEST_PORT, [OUTSIDE_AGENT.id]),
       );
 
-      const outsiderMenu = {
-        offered: ["room-info", "link-for-room-members", "change-room-owner", "delete"],
-        withheld: [
-          "edit-room",
-          "invite-users-to-room",
-          "leave-room",
-          "mute-room",
-          "unmute-room",
-        ],
-      };
-
-      // The agent is in the Agents list, with its card menu.
       await page.goto(`${baseUrl}${AGENTS_URL}`);
-      await expect(table(page)).toContainText(OUTSIDE_AGENT.title);
-      await openCardMenu(page, OUTSIDE_AGENT.title);
-      await expectMenu(page, outsiderMenu);
-      await closeMenu(page);
+      await expect(table(page)).toContainText(MANAGED_AGENT.title);
+      await expect(table(page)).not.toContainText(OUTSIDE_AGENT.title);
 
-      // Opened from the list: the "not a member" view in place of the chat.
-      await table(page).getByText(OUTSIDE_AGENT.title, { exact: true }).click();
-      await expect
-        .poll(() => new URL(page.url()).pathname)
-        .toBe(`/ai-rooms/${OUTSIDE_AGENT.id}/filter`);
-      await expect(notMemberView(page)).toBeVisible();
-      await expect(page.getByTestId("chat-intro")).toHaveCount(0);
-      await expect(shareAgentButton(page)).toHaveCount(0);
-
-      await openPageMenu(page);
-      await expectMenu(page, outsiderMenu);
-      await closeMenu(page);
-
-      // Nor is the agent in the chat's agents menu, which lists the
-      // agent the admin is in.
+      // Nor is the agent in the chat's agents menu, which lists the agent
+      // the admin is in.
       await openChatPanel(page, baseUrl);
       await openAgentsMenu(page);
       await expect(
@@ -664,6 +636,17 @@ test.describe("Agent access", () => {
       await expect(
         page.getByTestId(`ai-chat-agent-picker-agent-${OUTSIDE_AGENT.id}`),
       ).toHaveCount(0);
+
+      // Its address answers with the server's error, as for a room admin.
+      const refused = page.waitForResponse(
+        (response) =>
+          response.status() === 403 &&
+          response.url().includes(`/files/${OUTSIDE_AGENT.id}`),
+      );
+      await page.goto(`${baseUrl}${agentPageUrl(OUTSIDE_AGENT.id)}`);
+      await refused;
+      await expect(page.getByTestId("chat-intro")).toHaveCount(0);
+      await expect(page.getByText(OUTSIDE_AGENT.title, { exact: true })).toHaveCount(0);
     });
 
     test("Room admin outside the agent", async ({ page, baseUrl, mockRequest }) => {
@@ -679,8 +662,7 @@ test.describe("Agent access", () => {
       await expect(table(page)).toContainText(ROOM_ADMINS_AGENT.title);
       await expect(table(page)).not.toContainText(OUTSIDE_AGENT.title);
 
-      // Its address answers with the server's error: neither its chat nor
-      // the "not a member" view, which is an admin's.
+      // Its address answers with the server's error, and no chat opens.
       const refused = page.waitForResponse(
         (response) =>
           response.status() === 403 &&
@@ -689,7 +671,6 @@ test.describe("Agent access", () => {
       await page.goto(`${baseUrl}${agentPageUrl(OUTSIDE_AGENT.id)}`);
       await refused;
       await expect(page.getByTestId("chat-intro")).toHaveCount(0);
-      await expect(notMemberView(page)).toHaveCount(0);
       await expect(page.getByText(OUTSIDE_AGENT.title, { exact: true })).toHaveCount(0);
     });
   });

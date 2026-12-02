@@ -304,6 +304,35 @@ describe("KeysManagement", () => {
     expect(forget).toHaveFocus();
   });
 
+  it("Locked key: the lock settings are disabled", async () => {
+    mocks.encryption.isUnlocked = false;
+    mocks.passkeyAvailable = true;
+    renderPage([KEY]);
+
+    expect(
+      await screen.findByRole("checkbox", { name: "Common:PasskeyUnlockLabel" }),
+    ).toBeDisabled();
+    expect(
+      screen
+        .getByRole("group", { name: "Common:AutoLockLabel" })
+        .querySelector("[aria-disabled='true'], [disabled], .disabled"),
+    ).not.toBeNull();
+  });
+
+  it("Unlocked key: the lock settings answer", async () => {
+    mocks.passkeyAvailable = true;
+    renderPage([KEY]);
+
+    expect(
+      await screen.findByRole("checkbox", { name: "Common:PasskeyUnlockLabel" }),
+    ).toBeEnabled();
+    expect(
+      screen
+        .getByRole("group", { name: "Common:AutoLockLabel" })
+        .querySelector("[aria-disabled='true'], [disabled], .disabled"),
+    ).toBeNull();
+  });
+
   it("Remembered device, identity unlocked", async () => {
     mocks.writtenAt = Date.now();
     renderPage([KEY]);

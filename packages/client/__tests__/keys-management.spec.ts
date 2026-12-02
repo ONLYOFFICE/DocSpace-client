@@ -360,7 +360,7 @@ test.describe("Profile > Keys Management", () => {
 
     await expect(state).toHaveText("Key locked", { timeout: 15_000 });
     await expect(page.getByTestId("key_locked_note")).toHaveText(
-      "Unlock it to see file names and to open, upload and download files.",
+      "Unlock to see file names and to open, upload and download files.",
     );
 
     await unlock.click();
@@ -794,7 +794,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         colorScheme,
       );
 
-      for (const name of ["Change passphrase", "Export key", "Delete"]) {
+      for (const name of ["Change passphrase", "Export key", "Delete key"]) {
         const icon = card.getByRole("button", { name }).locator("svg path").first();
         await expect(icon).toBeAttached();
         const colour = await icon.evaluate((element) => {
@@ -995,7 +995,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
       await expect(prompt).toBeHidden({ timeout: 5_000 });
       await expect(exportKey).toBeFocused();
 
-      await page.getByRole("button", { name: "Delete", exact: true }).focus();
+      await page.getByRole("button", { name: "Delete key", exact: true }).focus();
       await page.keyboard.press("Space");
       const warning = page
         .getByRole("dialog")

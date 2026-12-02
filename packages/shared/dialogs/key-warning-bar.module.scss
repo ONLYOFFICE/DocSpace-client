@@ -33,6 +33,23 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+@use "@onlyoffice/apps-ui-kit/styles/mixins" as mixins;
+
+.withAction {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+
+  @include mixins.mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.action {
+  flex-shrink: 0;
+}
+
 // The bar reads its colours from custom properties; the backgrounds are the
 // status colours at the opacity of the design, per theme.
 .warning,

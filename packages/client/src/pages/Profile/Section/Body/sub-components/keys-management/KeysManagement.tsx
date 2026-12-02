@@ -397,12 +397,14 @@ const KeysManagement = ({
       {/* Spec: private-rooms/key-management, "Recovery phrase has a block of its own in Keys management" */}
       {recover.available ? (
         <div className={styles.recoverySection} data-testid="recovery_section">
-          <Text fontSize="14px" fontWeight={600}>
-            {t("Common:RecoveryPhraseTitle")}
-          </Text>
-          <Text as="p" className={styles.recoveryText}>
-            {t("Common:RecoveryPhraseSectionText")}
-          </Text>
+          <div className={styles.sectionHead}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+              {t("Common:RecoveryPhraseTitle")}
+            </Text>
+            <Text as="p" className={styles.recoveryText}>
+              {t("Common:RecoveryPhraseSectionText")}
+            </Text>
+          </div>
           <Link
             type={LinkType.action}
             fontWeight="600"
@@ -423,17 +425,24 @@ const KeysManagement = ({
       {hasKeys ? (
         // Spec: private-rooms/key-management, "Key lock settings are grouped and explained"
         <div className={styles.deviceSection} data-testid="key_lock_section">
-          <Text fontSize="14px" fontWeight={600}>
-            {t("Common:KeyLock")}
-          </Text>
-          <Text as="p" className={styles.settingHint}>
-            {t("Common:KeyLockBrowserNote")}
-          </Text>
-          <div className={styles.setting}>
-            <AutoLockSetting />
-            <Text as="p" className={styles.settingHint}>
-              {t("Common:AutoLockHint")}
+          <div className={styles.sectionHead}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+              {t("Common:KeyLock")}
             </Text>
+            <Text as="p" className={styles.settingHint}>
+              {t("Common:KeyLockBrowserNote")}
+            </Text>
+          </div>
+          {/* Spec: private-rooms/key-management, "Key lock settings wait for the unlock" */}
+          <div className={styles.setting}>
+            <AutoLockSetting
+              isDisabled={!isUnlocked}
+              hint={
+                <Text as="p" className={styles.settingHint}>
+                  {t("Common:AutoLockHint")}
+                </Text>
+              }
+            />
           </div>
           {passkeyPlatformOk || passkeyEnrolled ? (
             <div className={styles.setting}>
@@ -442,7 +451,7 @@ const KeysManagement = ({
                   className={styles.deviceToggle}
                   isChecked={passkeyEnrolled}
                   isLoading={passkeyBusy}
-                  isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}
+                  isDisabled={busy || !isUnlocked}
                   onChange={() => {
                     if (passkeyEnrolled) handleRemovePasskey();
                     else void handleEnrollPasskey();
@@ -517,14 +526,15 @@ const KeysManagement = ({
             danger
             title={t("Common:ResetEncryptionKeysTitle")}
             text={t("Common:ResetEncryptionKeysHint")}
-          />
-          <Button
-            className={styles.resetButton}
-            size={ButtonSize.small}
-            onClick={reset.request}
-            label={t("Common:ResetKey")}
-            isLoading={reset.isPending}
-            isDisabled={busy}
+            action={
+              <Button
+                size={ButtonSize.small}
+                onClick={reset.request}
+                label={t("Common:ResetKey")}
+                isLoading={reset.isPending}
+                isDisabled={busy}
+              />
+            }
           />
         </div>
       ) : null}

@@ -172,7 +172,7 @@ describe("KeysList", () => {
     await user.tab();
     expect(action("Common:ExportKey")).toHaveFocus();
     await user.tab();
-    expect(action("Common:Delete")).toHaveFocus();
+    expect(action("Common:DeleteKeyAction")).toHaveFocus();
   });
 
   it("Key card actions announced", () => {
@@ -184,7 +184,7 @@ describe("KeysList", () => {
       within(screen.getByTestId("key_actions"))
         .getAllByRole("button")
         .map((button) => button.getAttribute("aria-label")),
-    ).toEqual(["Common:ChangePassphrase", "Common:ExportKey", "Common:Delete"]);
+    ).toEqual(["Common:ChangePassphrase", "Common:ExportKey", "Common:DeleteKeyAction"]);
     // The Details disclosure is a button of the card, not one of its actions.
     expect(
       within(screen.getByTestId("key_details")).getAllByRole("button"),
@@ -209,7 +209,7 @@ describe("KeysList", () => {
     const user = userEvent.setup();
     const { onDelete, onExport, onRotate } = renderList([keyNew]);
 
-    action("Common:Delete").focus();
+    action("Common:DeleteKeyAction").focus();
     await user.keyboard(" ");
     action("Common:ExportKey").focus();
     await user.keyboard("{Enter}");
@@ -355,7 +355,7 @@ describe("Keys management shows whether the key is locked", () => {
       "Common:KeyLocked",
     );
     expect(screen.getByTestId("key_locked_note")).toHaveTextContent(
-      "Common:PrivateRoomLockedBarText",
+      "Common:KeyUnlockNote",
     );
   });
 

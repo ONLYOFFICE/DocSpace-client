@@ -45,6 +45,8 @@ type KeyWarningBarProps = {
   title: string;
   text: ReactNode;
   danger?: boolean;
+  /** Stands beside the text, and under it on a narrow screen. */
+  action?: ReactNode;
   dataTestId?: string;
 };
 
@@ -53,6 +55,7 @@ export const KeyWarningBar = ({
   title,
   text,
   danger = false,
+  action,
   dataTestId,
 }: KeyWarningBarProps) => (
   <div className={danger ? styles.danger : styles.warning}>
@@ -60,7 +63,16 @@ export const KeyWarningBar = ({
       barIsVisible
       iconName={WarningIconUrl}
       headerText={title}
-      bodyText={text}
+      bodyText={
+        action ? (
+          <span className={styles.withAction}>
+            <span>{text}</span>
+            <span className={styles.action}>{action}</span>
+          </span>
+        ) : (
+          text
+        )
+      }
       dataTestId={dataTestId}
     />
   </div>

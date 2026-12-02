@@ -173,9 +173,9 @@ const KeyItem: React.FC<KeyItemProps> = ({
                 size={16}
                 onClick={handleDelete}
                 isDisabled={isDeleting}
-                title={t("Common:Delete")}
+                title={t("Common:DeleteKeyAction")}
                 role="button"
-                ariaLabel={t("Common:Delete")}
+                ariaLabel={t("Common:DeleteKeyAction")}
                 tabIndex={isDeleting ? -1 : 0}
                 onKeyDown={activateAsButton}
               />
@@ -345,7 +345,7 @@ export const KeysList: React.FC<KeysListProps> = ({
       // Spec: private-rooms/key-management, "Keys management invites a user without a key to create one"
       <div className={styles.keysList}>
         <div className={styles.keysListHeading}>
-          <Text fontSize="14px" fontWeight={600}>
+          <Text fontSize="16px" fontWeight={700} lineHeight="22px">
             {t("Common:EncryptionKeys")}
           </Text>
           <Badge
@@ -384,8 +384,8 @@ export const KeysList: React.FC<KeysListProps> = ({
   return (
     <div className={styles.keysList}>
       <div className={styles.keysListHeading}>
-        <Text fontSize="14px" fontWeight={600}>
-          {t("Common:EncryptionKeys")}
+        <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+          {t("Common:EncryptionKeyTitle")}
         </Text>
         {/* Spec: private-rooms/key-management, "Keys management shows whether the key is locked" */}
         {keyState ? (
@@ -422,7 +422,7 @@ export const KeysList: React.FC<KeysListProps> = ({
             className={styles.keyStateNote}
             dataTestId="key_locked_note"
           >
-            {t("Common:PrivateRoomLockedBarText")}
+            {t("Common:KeyUnlockNote")}
           </Text>
         </div>
       ) : null}

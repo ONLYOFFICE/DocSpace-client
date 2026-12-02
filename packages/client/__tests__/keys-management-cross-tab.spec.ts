@@ -248,7 +248,7 @@ test.describe("Keys management across tabs", () => {
 
     const autoLock = (tab: Page) =>
       tab
-        .getByRole("group", { name: "Auto-lock after inactivity" })
+        .getByRole("group", { name: "Lock automatically" })
         .getByRole("button");
     await expect(autoLock(second)).toHaveText("30 minutes");
 

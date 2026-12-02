@@ -233,7 +233,7 @@ test.describe("Keys management — advanced flows", () => {
     await expect(deleteDialog.getByText(/inaccessible/i)).toBeVisible();
     await expect(
       deleteDialog.getByText(
-        "None of your private rooms has files encrypted for you, so no room is affected.",
+        "None of your encrypted rooms has files encrypted for you, so no room is affected.",
         { exact: true },
       ),
     ).toBeVisible({ timeout: 10000 });
@@ -326,7 +326,7 @@ test.describe("Keys management — advanced flows", () => {
       .filter({ hasText: "Delete encryption keyWarning" });
     await expect(
       deleteDialog.getByText(
-        "You will no longer be able to open the files of these private rooms: Board minutes",
+        "You will no longer be able to open the files of these encrypted rooms: Board minutes",
         { exact: true },
       ),
     ).toBeVisible({ timeout: 10000 });

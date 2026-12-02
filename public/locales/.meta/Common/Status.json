@@ -3,7 +3,7 @@
   "content": "Status",
   "content_en_sha1_hash": "bae7d5be70820ed56467bd9a63744e23b47bd711",
   "created_at": "2026-11-18T08:36:19.739Z",
-  "updated_at": "2026-12-01T13:54:33.427Z",
+  "updated_at": "2026-12-02T16:00:45.258Z",
   "comment": {
     "text": "Label of a row in the Details tab of a knowledge base or one of its files: its indexing status (Indexing, Error or Indexed). Single noun.",
     "is_auto": true,
@@ -13,13 +13,13 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/Details.utils.tsx",
-      "line_number": 376,
-      "context": "case \"Model\":\n return this.t(\"Common:AIAgentModel\");\n \n case \"Status\":\n return this.t(\"Common:Status\");\n case \"Skill set\":\n return this.t(\"Common:SkillSet\");\n case \"Command\":\n return this.t(\"Common:SkillCommand\");",
+      "line_number": 382,
+      "context": "return this.t(\"Common:AIAgentModel\");\n case \"Provider\":\n return this.t(\"Common:Provider\");\n \n case \"Status\":\n return this.t(\"Common:Status\");\n case \"Skill set\":\n return this.t(\"Common:SkillSet\");\n case \"Command\":\n return this.t(\"Common:SkillCommand\");",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 192,
+      "line_number": 194,
       "context": "\"plugin_info_modified\",\n )\n : null}\n {status\n ? property(\n t(\"Common:Status\"),\n <>\n <Text\n fontSize=\"13px\"\n lineHeight=\"20px\"\n fontWeight={600}",
       "module": "/packages/client"
     }

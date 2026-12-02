@@ -3,7 +3,7 @@
   "content": "Use your fingerprint, face or device PIN instead of the passphrase.",
   "content_en_sha1_hash": "b4b06ae6a69370b45dd54c5ceb7301425d606763",
   "created_at": "2026-12-02T10:00:42.548Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:45.792Z",
   "comment": {
     "text": "Sentence under the Unlock with passkey toggle in the Key lock group of the Keys management tab of the profile. Explains what a passkey is in practice: the fingerprint, the face or the PIN of the device, used in place of the passphrase.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
-      "line_number": 455,
+      "line_number": 464,
       "context": "label={t(\"Common:PasskeyUnlockLabel\")}\n dataTestId=\"passkey_unlock_toggle\"\n />\n </div>\n <Text as=\"p\" className={styles.settingHint}>\n {t(\"Common:PasskeyUnlockHint\")}\n </Text>\n </div>\n ) : null}\n {rememberedUntil ? (\n <div className={styles.deviceRow}>",
       "module": "/packages/client"
     }

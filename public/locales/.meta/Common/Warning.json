@@ -3,7 +3,7 @@
   "content": "Warning",
   "content_en_sha1_hash": "e9c45563358e813f157ba81b33143542165ba84e",
   "created_at": "2025-05-19T21:30:49.575Z",
-  "updated_at": "2026-12-01T12:34:03.051Z",
+  "updated_at": "2026-12-02T16:00:44.581Z",
   "comment": {
     "text": "This is a dialog title or a warning text displayed within a dialog. It alerts the user to an important issue, such as a deactivated storage tariff or unavailable service management.",
     "is_auto": true,
@@ -84,9 +84,9 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/Hooks/useCreateFileError.ts",
-      "line_number": 83,
-      "context": "const error = JSON.parse(createError);\n \n if (error?.fileInfo?.password) {\n toastr.error(\n t(\"ConvertPasswordDialog:CreationError\"),\n t(\"Common:Warning\"),\n );\n } else {\n toastr.error(t(\"Translations:FileProtected\"), t(\"Common:Warning\"));\n }",
+      "file_path": "/packages/client/src/components/panels/InvitePanel/sub-components/MissingKeyLine.tsx",
+      "line_number": 55,
+      "context": "<div\n className={styles.missingKeyLine}\n data-testid=\"invite_item_no_key\"\n title={t(\"Common:NoEncryptionKeyMarkHint\")}\n >\n <WarningIcon role=\"img\" aria-label={t(\"Common:Warning\")} />\n <Text fontWeight={400} fontSize=\"12px\" truncate>\n {email ? `${reason} | ${email}` : reason}\n </Text>\n </div>\n );",
       "module": "/packages/client"
     },
     {
@@ -96,9 +96,9 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/sub-components/PluginCacheWarningDialog.tsx",
-      "line_number": 63,
-      "context": "autoMaxHeight\n visible={visible}\n onClose={onClose}\n displayType={ModalDialogType.modal}\n >\n <ModalDialog.Header>{t(\"Common:Warning\")}</ModalDialog.Header>\n <ModalDialog.Body>\n <Text>\n <Trans\n t={t}\n i18nKey=\"PluginCacheWarningDescription\"",
+      "file_path": "/packages/client/src/Hooks/useCreateFileError.ts",
+      "line_number": 83,
+      "context": "const error = JSON.parse(createError);\n \n if (error?.fileInfo?.password) {\n toastr.error(\n t(\"ConvertPasswordDialog:CreationError\"),\n t(\"Common:Warning\"),\n );\n } else {\n toastr.error(t(\"Translations:FileProtected\"), t(\"Common:Warning\"));\n }",
       "module": "/packages/client"
     },
     {
@@ -109,13 +109,13 @@
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/actions.helpers.tsx",
-      "line_number": 191,
+      "line_number": 207,
       "context": "} else {\n errorMessage = err;\n }\n \n if (errorMessage.indexOf(\"password\") == -1) {\n toastr.error(errorMessage, t(\"Common:Warning\"));\n return;\n }\n \n toastr.error(t(\"Translations:FileProtected\"), t(\"Common:Warning\"));\n setFormCreationInfo({",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/actions.helpers.tsx",
-      "line_number": 191,
+      "line_number": 207,
       "context": "} else {\n errorMessage = err;\n }\n \n if (errorMessage.indexOf(\"password\") == -1) {\n toastr.error(errorMessage, t(\"Common:Warning\"));\n return;\n }\n \n toastr.error(t(\"Translations:FileProtected\"), t(\"Common:Warning\"));\n setFormCreationInfo({",
       "module": "/packages/client"
     },

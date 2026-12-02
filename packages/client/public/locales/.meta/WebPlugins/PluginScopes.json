@@ -3,7 +3,7 @@
   "content": "Scopes",
   "content_en_sha1_hash": "c23540e5fb551edff0ac95649a1d551f9736d55e",
   "created_at": "2026-12-01T13:53:57.374Z",
-  "updated_at": "2026-12-01T13:55:38.229Z",
+  "updated_at": "2026-12-02T16:00:45.642Z",
   "comment": {
     "text": "Short column header of the plugin table on the Plugin SDK page and a field label of the plugin information dialog: the parts of the interface a plugin adds to, such as the context menu or the info panel. Technical noun, plural.",
     "is_auto": true,
@@ -13,14 +13,14 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 162,
+      "line_number": 164,
       "context": ": t(\"AccessPersonal\"),\n \"plugin_info_access\",\n )}\n {row.scopes.length\n ? property(\n t(\"PluginScopes\"),\n <div className={styles.infoList}>\n {row.scopes.map((scope) => (\n <Text\n key={scope}\n fontSize=\"13px\"",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/TableHeader.tsx",
-      "line_number": 94,
-      "context": "title: t(\"Common:ByAuthor\"),\n sortBy: \"author\",\n onClick: onSort,\n },\n { ...hideable(\"Access\"), title: t(\"PluginAccess\") },\n { ...hideable(\"Scopes\"), title: t(\"PluginScopes\") },\n {\n ...hideable(\"Modified\"),\n title: t(\"Common:LastModified\"),\n sortBy: \"modified\",\n onClick: onSort,",
+      "line_number": 99,
+      "context": "...hideable(\"Access\"),\n title: t(\"PluginAccess\"),\n sortBy: \"access\",\n onClick: onSort,\n },\n { ...hideable(\"Scopes\"), title: t(\"PluginScopes\") },\n {\n ...hideable(\"Modified\"),\n title: t(\"Common:LastModified\"),\n sortBy: \"modified\",\n onClick: onSort,",
       "module": "/packages/client"
     }
   ],

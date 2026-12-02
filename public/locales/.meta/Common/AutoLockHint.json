@@ -3,7 +3,7 @@
   "content": "Your key locks when you're inactive. You'll need your passphrase to unlock it.",
   "content_en_sha1_hash": "b5021828c831467cb990e903531273cb2c10c2a7",
   "created_at": "2026-12-02T09:59:58.238Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:45.790Z",
   "comment": {
     "text": "Sentence under the Lock automatically setting in the Key lock group of the Keys management tab of the profile. Says that the encryption key locks after a time without activity and that the passphrase unlocks it again. Addressed to the user.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
-      "line_number": 435,
-      "context": "{t(\"Common:KeyLockBrowserNote\")}\n </Text>\n <div className={styles.setting}>\n <AutoLockSetting />\n <Text as=\"p\" className={styles.settingHint}>\n {t(\"Common:AutoLockHint\")}\n </Text>\n </div>\n {passkeyPlatformOk || passkeyEnrolled ? (\n <div className={styles.setting}>\n <div className={styles.toggleRow}>",
+      "line_number": 442,
+      "context": "<div className={styles.setting}>\n <AutoLockSetting\n isDisabled={!isUnlocked}\n hint={\n <Text as=\"p\" className={styles.settingHint}>\n {t(\"Common:AutoLockHint\")}\n </Text>\n }\n />\n </div>\n {passkeyPlatformOk || passkeyEnrolled ? (",
       "module": "/packages/client"
     }
   ],

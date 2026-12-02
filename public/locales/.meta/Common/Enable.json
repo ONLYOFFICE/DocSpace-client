@@ -3,7 +3,7 @@
   "content": "Enable",
   "content_en_sha1_hash": "20063ad9053289cecaa20ae630ed2dd758282a07",
   "created_at": "2025-05-19T21:30:44.923Z",
-  "updated_at": "2026-12-01T13:54:32.889Z",
+  "updated_at": "2026-12-02T16:00:44.580Z",
   "comment": {
     "text": "This is a button label. It appears in various contexts, such as enabling a backup service, changing a user's status, or activating an ad management setting.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/components/dialogs/ChangeUserStatusDialog/index.tsx",
-      "line_number": 211,
+      "line_number": 218,
       "context": ": t(\"EnableUserDescription\")\n : isGuests\n ? t(\"EnableGuestsDescription\")\n : t(\"EnableUsersDescription\");\n \n buttonLabelSave = t(\"Common:Enable\");\n }\n \n return (\n <ModalDialog\n visible={visible}",
       "module": "/packages/client"
     },
@@ -37,8 +37,8 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/getContextOptions.ts",
-      "line_number": 69,
-      "context": "const checked = isPluginRowChecked(row);\n \n if (canTogglePluginRow(row, rights)) {\n options.push({\n key: checked ? \"plugin-disable\" : \"plugin-enable\",\n label: checked ? t(\"Common:Disable\") : t(\"Common:Enable\"),\n icon: checked ? DisableReactSvgUrl : EnableReactSvgUrl,\n disabled: actions.isSwitching(row),\n onClick: () => actions.onToggle(row),\n });\n }",
+      "line_number": 85,
+      "context": "}\n \n if (canTogglePluginRow(row, rights)) {\n options.push({\n key: checked ? \"plugin-disable\" : \"plugin-enable\",\n label: checked ? t(\"Common:Disable\") : t(\"Common:Enable\"),\n icon: checked ? DisableReactSvgUrl : EnableReactSvgUrl,\n disabled: actions.isSwitching(row),\n onClick: () => actions.onToggle(row),\n });\n }",
       "module": "/packages/client"
     },
     {

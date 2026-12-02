@@ -3,7 +3,7 @@
   "content": "Required field",
   "content_en_sha1_hash": "04148d61b0b7212b69dd8b267c98c74a3ae36942",
   "created_at": "2025-05-19T21:30:47.872Z",
-  "updated_at": "2026-12-01T12:34:03.124Z",
+  "updated_at": "2026-12-02T16:00:44.550Z",
   "comment": {
     "text": "Error text. This message appears when a required input field is left empty or invalid, indicating that the user must provide information to proceed.",
     "is_auto": true,
@@ -31,7 +31,7 @@
     },
     {
       "file_path": "/packages/client/src/components/dialogs/CreateEditRoomDialog/sub-components/SetRoomParams.js",
-      "line_number": 508,
+      "line_number": 506,
       "context": "onFocus={() => setForceHideRoomTypeDropdown(true)}\n onBlur={() => setForceHideRoomTypeDropdown(false)}\n errorMessage={\n isWrongTitle\n ? t(\"Common:ContainsSpecCharacter\")\n : t(\"Common:RequiredField\")\n }\n onKeyDown={onKeyDown}\n isAutoFocussed\n dataTestId=\"create_edit_room_input\"\n />",
       "module": "/packages/client"
     },
@@ -57,6 +57,12 @@
       "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/ThirdPartyServicesSettings/sub-components/ExternalDbModal/ExternalDbField.utils.ts",
       "line_number": 69,
       "context": "export const getFieldValidationRules = (\n field: ConsumerProp,\n t: (key: string) => string,\n ) => {\n const rules: Record<string, unknown> = {\n required: isFieldRequired(field) ? t(\"Common:RequiredField\") : false,\n };\n \n return rules;\n };",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PrivateLink/index.tsx",
+      "line_number": 245,
+      "context": "// whatever the translation function and the callback become later.\n }, [key, secret]);\n \n const onSubmitPassword = () => {\n if (!password) {\n setView({ kind: \"password\", error: t(\"Common:RequiredField\") });\n return;\n }\n open(password);\n };",
       "module": "/packages/client"
     },
     {

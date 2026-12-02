@@ -3,7 +3,7 @@
   "content": "Reset encryption key",
   "content_en_sha1_hash": "b94ef45eeae0ad1b4b53e97bd90bcdbbf90d7861",
   "created_at": "2026-12-02T10:00:55.015Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:45.795Z",
   "comment": {
     "text": "Title of the red warning block at the end of the Keys management tab of the profile, above the Reset key button, and title of the confirmation dialog that button opens. Noun phrase or imperative naming the action: the user's encryption key is removed for good. No period.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
-      "line_number": 518,
-      "context": "{reset.available ? (\n // Spec: private-rooms/key-management, \"Reset all keys with a typed token\"\n <div className={styles.resetBlock} data-testid=\"reset_keys_block\">\n <KeyWarningBar\n danger\n title={t(\"Common:ResetEncryptionKeysTitle\")}\n text={t(\"Common:ResetEncryptionKeysHint\")}\n />\n <Button\n className={styles.resetButton}\n size={ButtonSize.small}",
+      "line_number": 527,
+      "context": "{reset.available ? (\n // Spec: private-rooms/key-management, \"Reset all keys with a typed token\"\n <div className={styles.resetBlock} data-testid=\"reset_keys_block\">\n <KeyWarningBar\n danger\n title={t(\"Common:ResetEncryptionKeysTitle\")}\n text={t(\"Common:ResetEncryptionKeysHint\")}\n action={\n <Button\n size={ButtonSize.small}\n onClick={reset.request}",
       "module": "/packages/client"
     },
     {

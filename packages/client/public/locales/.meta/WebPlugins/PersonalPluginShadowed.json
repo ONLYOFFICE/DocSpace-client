@@ -3,7 +3,7 @@
   "content": "Not in use: {{pluginName}} {{version}} is installed for all workspace users by the administrator.",
   "content_en_sha1_hash": "502e850517574d1c264ad6e01ae06372bf962312",
   "created_at": "2026-12-01T13:53:57.180Z",
-  "updated_at": "2026-12-01T13:55:38.229Z",
+  "updated_at": "2026-12-02T16:00:45.153Z",
   "comment": {
     "text": "Note in the Plugin SDK list for a personal plugin that is not used because an administrator installed a plugin with the same name for the whole workspace. {{pluginName}} is the title of the workspace plugin and {{version}} its version number.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/helpers/plugins/personal.ts",
-      "line_number": 104,
+      "line_number": 106,
       "context": "export const getShadowedNote = (\n t: TTranslation,\n shadowedBy: TShadowingPlugin,\n ) =>\n shadowedBy.enabled\n ? t(\"WebPlugins:PersonalPluginShadowed\", {\n pluginName: shadowedBy.nameLocale,\n version: shadowedBy.version,\n })\n : t(\"WebPlugins:PersonalPluginShadowedDisabled\", {\n pluginName: shadowedBy.nameLocale,",
       "module": "/packages/client"
     }

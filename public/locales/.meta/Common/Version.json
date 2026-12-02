@@ -3,7 +3,7 @@
   "content": "Version",
   "content_en_sha1_hash": "2da600bf9404843107a9531694f654e5662959e0",
   "created_at": "2025-05-19T21:30:49.494Z",
-  "updated_at": "2026-12-01T13:54:33.743Z",
+  "updated_at": "2026-12-02T16:00:45.596Z",
   "comment": {
     "text": "This is a label indicating the version number of a plugin or a JavaScript SDK. It appears as a short label next to the version number.",
     "is_auto": true,
@@ -25,13 +25,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 179,
+      "line_number": 181,
       "context": "</div>,\n \"plugin_info_scopes\",\n )\n : null}\n {property(\n t(\"Common:Version\"),\n <VersionText row={row} isSecondary={false} />,\n \"plugin_info_version\",\n )}\n {row.createOn\n ? property(",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/TableHeader.tsx",
-      "line_number": 101,
+      "line_number": 106,
       "context": "...hideable(\"Modified\"),\n title: t(\"Common:LastModified\"),\n sortBy: \"modified\",\n onClick: onSort,\n },\n { ...hideable(\"Version\"), title: t(\"Common:Version\") },\n { key: \"State\", title: t(\"PluginState\"), enable: true, resizable: true },\n ];\n \n return (\n <TableHeaderComponent",
       "module": "/packages/client"
     },

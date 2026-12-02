@@ -3,7 +3,7 @@
   "content": "Use the Plugin SDK to add new functionality, connect third-party services, or improve the existing experience. Upload your own plugin as a ZIP file: it will work only for you. Sample plugins come with source code on {{github}}.",
   "content_en_sha1_hash": "0d5fa53ea1a174133ae6b2ce728aabf13d45ca76",
   "created_at": "2026-12-01T13:53:57.559Z",
-  "updated_at": "2026-12-01T13:55:38.229Z",
+  "updated_at": "2026-12-02T16:00:45.637Z",
   "comment": {
     "text": "Description at the top of the Plugin SDK page in Developer Tools for a regular user who can upload a ZIP package as a personal plugin that works only for them. {{github}} is the brand name GitHub, where the sample plugins' source code is published.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx",
-      "line_number": 384,
+      "line_number": 391,
       "context": "{withAi\n ? t(\"PluginSDKAiDescription\", { github })\n : canUpload\n ? isAdmin\n ? t(\"PluginSDKAdminDescription\", { github })\n : t(\"PluginSDKUserDescription\", { github })\n : isAdmin && enablePlugins\n ? t(\"PluginSDKListDescription\", { github })\n : t(\"PluginSDKNoUploadDescription\", { github })}\n </Text>\n <Text",
       "module": "/packages/client"
     }

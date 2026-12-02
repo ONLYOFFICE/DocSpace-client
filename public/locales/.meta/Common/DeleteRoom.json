@@ -3,7 +3,7 @@
   "content": "Delete room",
   "content_en_sha1_hash": "b594b35fc93c52b72306de0bd837a641b78ba52e",
   "created_at": "2025-09-22T13:39:26.761Z",
-  "updated_at": "2026-11-27T15:01:39.975Z",
+  "updated_at": "2026-12-02T16:00:45.864Z",
   "comment": {
     "text": "This is a button label that allows users to delete a room.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 1040,
+      "line_number": 1060,
       "context": "? t(\"Common:DeleteKnowledgeBase\")\n : isSkillSet\n ? t(\"Common:DeleteSkillSet\")\n : isFormSpace\n ? t(\"Common:DeleteFormSpace\")\n : t(\"Common:DeleteRoom\")\n : t(\"Common:Delete\"),\n icon: item.isRoom ? RemoveOutlineSvgUrl : TrashReactSvgUrl,\n onClick: () => self.onDelete(item, t),\n disabled: item.isTemplate ? !isTemplateOwner : false,\n },",
       "module": "/packages/client"
     },

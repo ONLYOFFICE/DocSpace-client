@@ -3,7 +3,7 @@
   "content": "Use the Plugin SDK to add new functionality, connect third-party services, or improve the existing experience. Browse sample plugins below, with source code available on {{github}}. Go to <1>Plugin SDK</1> in Developer Tools to enable them for your workspace.",
   "content_en_sha1_hash": "313ac52e77baab5a06296ade06ee77efa5294d6b",
   "created_at": "2026-12-01T13:53:57.482Z",
-  "updated_at": "2026-12-01T14:07:38.271Z",
+  "updated_at": "2026-12-02T16:00:45.670Z",
   "comment": {
     "text": "Description on the Plugins tab of Integration settings, above the sample plugins. {{github}} is the brand name GitHub, where their source code is published; <1>Plugin SDK</1> is a link to the Plugin SDK page of Developer Tools, where plugins are uploaded and enabled; inside the link use the same name as that page's title (WebPlugins:PluginSDK).",
     "is_auto": true,
@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx",
       "line_number": 137,
-      "context": "lineHeight=\"20px\"\n >\n <Trans\n ns=\"WebPlugins\"\n t={t}\n i18nKey=\"PluginSDKDescription\"\n values={{ github: getBrandName(\"GitHub\") }}\n components={{\n 1: (\n <Link\n type={LinkType.page}",
+      "context": "lineHeight=\"20px\"\n >\n <Trans\n ns=\"WebPlugins\"\n t={t}\n i18nKey=\"PluginSDKDescription\"\n values={{ github: getBrandName(\"GitHub\") }}\n components={{ 1: <span /> }}\n />\n </Text>\n <Text",
       "module": "/packages/client"
     }
   ],

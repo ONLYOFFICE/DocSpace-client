@@ -3,7 +3,7 @@
   "content": "At least {{min}} characters",
   "content_en_sha1_hash": "3011d52a71288ec005ab3dd98f066b4535eb0232",
   "created_at": "2026-12-02T10:00:42.582Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-02T16:00:46.314Z",
   "comment": {
     "text": "Rule shown under the field of a new passphrase in key setup and in the dialogs that change it, with a check or a cross icon once the user has typed. {{min}} is a number, 12; the phrase is a short requirement, not a sentence, no period.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/passphrase-modal/PassphraseCreationFields.tsx",
-      "line_number": 211,
+      "line_number": 212,
       "context": "role=\"img\"\n aria-label={t(\"Common:PassphraseRuleNotMet\")}\n />\n ) : null}\n <Text as=\"span\" fontSize=\"12px\">\n {t(\"Common:PassphraseMinLengthRule\", {\n min: PASSPHRASE_MIN_LENGTH,\n })}\n </Text>\n </div>",
       "module": "/packages/shared"
     }

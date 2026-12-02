@@ -3,7 +3,7 @@
   "content": "or <1>upload plugin</1>",
   "content_en_sha1_hash": "42915d9315c18ea1499d00a077471af0c3e8572d",
   "created_at": "2026-12-01T13:53:57.146Z",
-  "updated_at": "2026-12-01T13:55:38.229Z",
+  "updated_at": "2026-12-02T16:00:45.640Z",
   "comment": {
     "text": "Text next to the Create with AI button on the Plugin SDK page, continuing the choice: create a plugin with AI or upload one. <1>upload plugin</1> is a link that opens the file picker for a ZIP package; starts in lower case after the button.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx",
-      "line_number": 427,
+      "line_number": 434,
       "context": "lineHeight=\"20px\"\n >\n <Trans\n ns=\"WebPlugins\"\n t={t}\n i18nKey=\"OrUploadPlugin\"\n components={{\n 1: (\n <Link\n type={LinkType.action}\n fontSize=\"13px\"",
       "module": "/packages/client"
     }

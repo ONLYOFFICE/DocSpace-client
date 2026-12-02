@@ -84,7 +84,7 @@ describe("withQuickButtons: the mark of links of a private item", () => {
       id: 9,
       encrypted: true,
       externalLinksCount: 2,
-      rootFolderType: FolderType.VirtualRooms,
+      rootFolderType: FolderType.Rooms,
     });
     expect(screen.getByRole("button")).toHaveTextContent("Links: 2");
   });

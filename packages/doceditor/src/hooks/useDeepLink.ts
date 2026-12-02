@@ -39,6 +39,7 @@ import { isMobile } from "react-device-detect";
 import { TFile } from "@docspace/shared/api/files/types";
 import { TSettings } from "@docspace/shared/api/settings/types";
 import { DeepLinkType } from "@docspace/shared/enums";
+import { readLinkSecret } from "@docspace/shared/services/private-room/private-link-visitor";
 
 import { getDeepLink } from "../components/deep-link/DeepLink.helper";
 
@@ -69,6 +70,13 @@ const useDeepLink = ({
     const withoutRedirect = params.get("without_redirect");
     const isSDK = params.get("isSDK");
     const isEmbedded = params.get("editorType") === "embedded";
+    // Spec: private-rooms/editor-integration, "A visitor of an external link is not offered the mobile app"
+    if (
+      params.get("share") &&
+      (fileInfo?.encrypted || readLinkSecret(window.location.hash))
+    ) {
+      return;
+    }
     const isOpenOnlyApp =
       deepLinkSettings === DeepLinkType.App ||
       (deepLinkSettings !== DeepLinkType.Web && defaultOpenDocument === "app");

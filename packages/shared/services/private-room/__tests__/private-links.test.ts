@@ -95,6 +95,11 @@ const file = { id: 9, fileExst: ".docx", folderId: 14 } as unknown as TFile;
 const folder = { id: 18, isFolder: true, parentId: 14 } as unknown as TFolder;
 const SHORT = "https://portal.example/s/abc";
 
+// A creation with a password stretches it with argon2id over 64 MiB before
+// its first request: far over the second vi.waitFor gives while the gate
+// runs three suites at once.
+const STRETCH = { timeout: 30000 };
+
 const stored = (id = "aaaaaaaa-0000-4000-8000-000000000001") =>
   ({
     access: ShareAccessRights.ReadOnly,
@@ -740,7 +745,7 @@ describe("The page asks before a new link is left without its wrapped secret", (
 
     expect(leave()).toBe(false);
     const creating = createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" });
-    await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled());
+    await vi.waitFor(() => expect(setPrivateItemLink).toHaveBeenCalled(), STRETCH);
     expect(leave()).toBe(true);
 
     created(stored("aaaaaaaa-0000-4000-8000-0000000000a1"));
@@ -848,7 +853,7 @@ describe("A link to a folder or a room is ready when every file has its key", ()
     );
 
     const creating = createPrivateItemLink(folder, "44444444-4444-4444-8444-444444444444", { password: "p" });
-    await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled());
+    await vi.waitFor(() => expect(wrapFilesForLink).toHaveBeenCalled(), STRETCH);
     const checking = refreshPrivateLinksReadiness(folder, [stored("bbbbbbbb-0000-4000-8000-000000000008")]);
     await vi.waitFor(() => expect(getRoomMissingFileKeys).toHaveBeenCalled());
     finish({ missingFileIds: [] });

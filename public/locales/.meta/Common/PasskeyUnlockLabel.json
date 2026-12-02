@@ -1,20 +1,20 @@
 {
   "key_path": "PasskeyUnlockLabel",
-  "content": "Passkey unlock",
-  "content_en_sha1_hash": "029007b25e7a5219d48a7296d5e81ff4962ad816",
-  "created_at": "2026-07-27T13:07:25.625Z",
-  "updated_at": "2026-11-27T15:01:39.919Z",
+  "content": "Unlock with passkey",
+  "content_en_sha1_hash": "27fa8005fab758c701b715381bfc65623dc6731d",
+  "created_at": "2026-12-02T10:00:43.960Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Label for a toggle switch in the keys management settings used to enable or disable unlocking via passkey.",
+    "text": "Label of a toggle in the Key lock group of the Keys management tab of the profile: when on, the user unlocks the encryption key with a passkey (fingerprint, face or device PIN) instead of typing the passphrase. Short label, no period; passkey is the WebAuthn term, use the platform's usual word.",
     "is_auto": true,
-    "updated_at": "2026-07-27T13:26:02.714Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
-      "line_number": 448,
-      "context": "isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}\n onChange={() => {\n if (passkeyEnrolled) handleRemovePasskey();\n else void handleEnrollPasskey();\n }}\n label={t(\"Common:PasskeyUnlockLabel\")}\n dataTestId=\"passkey_unlock_toggle\"\n />\n </div>\n ) : null}\n {rememberedUntil ? (",
+      "line_number": 450,
+      "context": "isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}\n onChange={() => {\n if (passkeyEnrolled) handleRemovePasskey();\n else void handleEnrollPasskey();\n }}\n label={t(\"Common:PasskeyUnlockLabel\")}\n dataTestId=\"passkey_unlock_toggle\"\n />\n </div>\n <Text as=\"p\" className={styles.settingHint}>\n {t(\"Common:PasskeyUnlockHint\")}",
       "module": "/packages/client"
     }
   ],

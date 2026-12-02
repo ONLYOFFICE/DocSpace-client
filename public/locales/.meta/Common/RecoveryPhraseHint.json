@@ -1,20 +1,20 @@
 {
   "key_path": "RecoveryPhraseHint",
-  "content": "Your passphrase unlocks your key from day to day. These 24 words are the only way to restore access to your encrypted files if you forget it. Write them down in order and store them somewhere safe.",
-  "content_en_sha1_hash": "7719c54f54b7729731f6329a61964af2b5225a19",
-  "created_at": "2026-11-13T06:51:10.927Z",
-  "updated_at": "2026-11-19T16:14:54.182Z",
+  "content": "If you forget your passphrase, these 24 words are the only way to get back into your encrypted files. Write them down in order, or download them, and keep them somewhere safe and offline.",
+  "content_en_sha1_hash": "cacb850a5acfe66c2383a99c0df4005fe0559c27",
+  "created_at": "2026-12-02T10:00:53.093Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Description at the top of the Save your recovery phrase dialog, shown once right after the passphrase is created, above the list of 24 words. Explains the two secrets: the passphrase is for everyday unlocking, the 24-word recovery phrase restores access when the passphrase is forgotten; it in the second sentence refers to the passphrase.",
+    "text": "Description at the top of step 2 of the key setup dialog and of the recovery phrase dialog, above the warning and the list of 24 words. Two sentences: the words are the only way back to the encrypted files if the passphrase is forgotten; the user should write them down in order or download them, and keep them safe and offline.",
     "is_auto": true,
-    "updated_at": "2026-11-13T06:52:24.797Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/key-generation/RecoveryPhraseContent.tsx",
-      "line_number": 146,
-      "context": "[words],\n );\n \n return (\n <div className={styles.container}>\n <Text className={styles.description}>{t(\"Common:RecoveryPhraseHint\")}</Text>\n \n <div className={styles.warningBox}>\n <Text fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:RecoveryPhraseWarning\")}\n </Text>",
+      "line_number": 147,
+      "context": "[words],\n );\n \n return (\n <div className={styles.container}>\n <Text className={styles.description}>{t(\"Common:RecoveryPhraseHint\")}</Text>\n \n <KeyWarningBar\n title={t(\"Common:RecoveryPhraseWarningTitle\")}\n text={t(\"Common:RecoveryPhraseWarningText\")}\n dataTestId=\"recovery_phrase_warning\"",
       "module": "/packages/shared"
     }
   ],

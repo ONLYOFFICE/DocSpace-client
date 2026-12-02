@@ -1,0 +1,29 @@
+{
+  "key_path": "EncryptedRoomsNoKeyDescription",
+  "content": "Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them.",
+  "content_en_sha1_hash": "fb2cc7352e48d9798fb99f32852025421825196b",
+  "created_at": "2026-12-02T10:00:17.974Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
+  "comment": {
+    "text": "First line of the text under the title of the empty Encrypted rooms section, shown to a user without an encryption key. Two sentences: files in encrypted rooms are end-to-end encrypted; only the user and the members of the room can open them. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/EmptyContainer/EmptyEncryptedRoomsNoKey.tsx",
+      "line_number": 106,
+      "context": ")\n }\n title={t(\"Common:EncryptedRoomsNoKeyTitle\")}\n description={\n <>\n {t(\"Common:EncryptedRoomsNoKeyDescription\")}\n <br />\n {t(\"Common:EncryptedRoomsNoKeyStart\")}\n </>\n }\n options={[",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

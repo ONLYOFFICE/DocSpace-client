@@ -1,0 +1,29 @@
+{
+  "key_path": "KeySetupIntro",
+  "content": "Your key encrypts files in encrypted rooms on your device, before they reach the server. Setting it up takes two steps.",
+  "content_en_sha1_hash": "86ad4585b36b0ca3b1067d3fad882d2d1cc9b784",
+  "created_at": "2026-12-02T10:00:30.272Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
+  "comment": {
+    "text": "Opening sentences of the first screen of the key setup dialog, above the explanation of the key, the passphrase and the recovery phrase. Say what the key does (files of encrypted rooms are encrypted on the user's device before they reach the server) and that the setup has two steps. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
+      "line_number": 213,
+      "context": "// Spec: private-rooms/key-management, \"Key setup opens with an explanation\"\n <div\n className={styles.explanation}\n data-testid=\"key_setup_explanation\"\n >\n <Text fontSize=\"13px\">{t(\"Common:KeySetupIntro\")}</Text>\n <dl className={styles.terms}>\n {(\n [\n [\n KeyIcon,",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

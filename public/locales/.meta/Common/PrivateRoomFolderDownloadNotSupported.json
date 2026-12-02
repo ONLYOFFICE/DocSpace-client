@@ -1,14 +1,14 @@
 {
   "key_path": "PrivateRoomFolderDownloadNotSupported",
-  "content": "Folder download is not supported inside private rooms.",
-  "content_en_sha1_hash": "d0db28ff584b7452e5fa502b40181591a78dcd28",
-  "created_at": "2026-06-09T09:42:54.512Z",
-  "updated_at": "2026-11-05T16:49:40.045Z",
+  "content": "Folder download is not supported inside encrypted rooms.",
+  "content_en_sha1_hash": "ce54fecc3384d403615136bb754e21d0184d2e87",
+  "created_at": "2026-12-02T10:00:49.441Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Error toast message that appears when a user attempts to download a folder within a private room.",
+    "text": "Error toast message that appears when a user attempts to download a folder within an encrypted room.",
     "is_auto": true,
-    "updated_at": "2026-06-09T09:56:45.083Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

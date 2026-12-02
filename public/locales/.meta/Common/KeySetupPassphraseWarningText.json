@@ -1,0 +1,29 @@
+{
+  "key_path": "KeySetupPassphraseWarningText",
+  "content": "We can't restore your passphrase. Without it, you'll need your recovery phrase.",
+  "content_en_sha1_hash": "4732d83f6c75c11f2baf528df8a7db7b8495321a",
+  "created_at": "2026-12-02T10:00:30.481Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
+  "comment": {
+    "text": "Text of the yellow warning block on step 1 of the key setup dialog, under the title Save it somewhere safe. Two sentences: the service cannot restore a forgotten passphrase; without it only the recovery phrase gives access. We is the service; it is the passphrase.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
+      "line_number": 267,
+      "context": "<Text className={styles.description}>\n {t(\"Common:CreatePassphraseHint\")}\n </Text>\n <KeyWarningBar\n title={t(\"Common:KeySetupPassphraseWarningTitle\")}\n text={t(\"Common:KeySetupPassphraseWarningText\")}\n dataTestId=\"key_setup_passphrase_warning\"\n />\n </>\n ) : null}",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

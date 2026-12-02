@@ -1,13 +1,13 @@
 {
   "key_path": "PrivateRoomType",
-  "content": "Private",
-  "content_en_sha1_hash": "237dfa0a21c8e17a7276cf161eef7e0fba067c47",
-  "created_at": "2026-11-13T06:51:08.536Z",
-  "updated_at": "2026-11-13T06:52:24.797Z",
+  "content": "Encrypted",
+  "content_en_sha1_hash": "bde2fbb6f581d23ee4f9298b214a9d7380ea040f",
+  "created_at": "2026-12-02T10:00:50.139Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Value of the Type column in room lists, of the room tile and of the Type line in the info panel for a private (end-to-end encrypted) room, where other rooms read Custom, Collaboration or Public room. Adjective standing alone as a short label; it names the kind of room, not the Private section of the sidebar.",
+    "text": "Value of the Type column in room lists, of the room tile and of the Type line in the info panel for an end-to-end encrypted room, where other rooms read Custom, Collaboration or Public room. Adjective standing alone as a short label (encrypted); it names the kind of room.",
     "is_auto": true,
-    "updated_at": "2026-11-13T06:52:24.797Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

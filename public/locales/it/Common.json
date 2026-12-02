@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Limite di archiviazione dell'agente superato (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "L'agente non è più fissato",
   "Agents": "Agenti",
+  "AgentsPinLimitMessage": "Non puoi fissare più di 10 agenti in alto. Sblocca alcuni degli agenti attualmente fissati.",
   "AgentsPinned": "Agenti fissati: {{count}}",
   "AgentsRemoved": "Gli agenti sono stati rimossi",
   "AgentsUnpinned": "Agenti non più fissati: {{count}}",

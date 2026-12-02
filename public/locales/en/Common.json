@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Agent storage limit exceeded (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent unpinned",
   "Agents": "Agents",
+  "AgentsPinLimitMessage": "You can't pin more than 10 agents to the top. Unpin some that are currently pinned.",
   "AgentsPinned": "Agents pinned: {{count}}",
   "AgentsRemoved": "Agents removed",
   "AgentsUnpinned": "Agents unpinned: {{count}}",

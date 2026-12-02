@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Limit pamięci agenta przekroczony (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent został odpięty",
   "Agents": "Agenci",
+  "AgentsPinLimitMessage": "U góry można przypiąć maksymalnie 10 agentów. Odepnij niektórych z obecnie przypiętych.",
   "AgentsPinned": "Przypięci agenci: {{count}}",
   "AgentsRemoved": "Agenci zostali usunięci",
   "AgentsUnpinned": "Odpięci agenci: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Speicherlimit des Agenten überschritten (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent nicht mehr angeheftet",
   "Agents": "Agenten",
+  "AgentsPinLimitMessage": "Sie können nicht mehr als 10 Agenten ganz oben anheften. Heben Sie die Anheftung einiger Agenten auf, die derzeit angeheftet sind.",
   "AgentsPinned": "Angeheftete Agenten: {{count}}",
   "AgentsRemoved": "Agenten entfernt",
   "AgentsUnpinned": "Nicht mehr angeheftete Agenten: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Agentin saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent sabitləmədən çıxarıldı",
   "Agents": "Agentlər",
+  "AgentsPinLimitMessage": "Yuxarıda 10-dan çox agent sabitləyə bilməzsiniz. Hazırda sabitlənmiş agentlərin bəzilərini çıxarın.",
   "AgentsPinned": "Agentlər sabitləndi: {{count}}",
   "AgentsRemoved": "Agentlər silindi",
   "AgentsUnpinned": "Agentlər sabitləmədən çıxarıldı: {{count}}",

@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Opslaglimiet van de agent overschreden (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Agent losgemaakt",
   "Agents": "Agenten",
+  "AgentsPinLimitMessage": "U kunt niet meer dan 10 agenten bovenaan vastpinnen. Maak enkele van de momenteel vastgepinde agenten los.",
   "AgentsPinned": "Agenten vastgepind: {{count}}",
   "AgentsRemoved": "Agenten verwijderd",
   "AgentsUnpinned": "Agenten losgemaakt: {{count}}",

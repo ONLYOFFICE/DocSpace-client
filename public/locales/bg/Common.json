@@ -104,6 +104,7 @@
   "AgentStorageLimitExceeded": "Превишен е лимитът за съхранение на агента (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
   "AgentUnpinned": "Агентът е откачен",
   "Agents": "Агенти",
+  "AgentsPinLimitMessage": "Не можете да фиксирате повече от 10 агента най-отгоре. Откачете някои от фиксираните в момента.",
   "AgentsPinned": "Фиксирани агенти: {{count}}",
   "AgentsRemoved": "Премахнати агенти",
   "AgentsUnpinned": "Откачени агенти: {{count}}",

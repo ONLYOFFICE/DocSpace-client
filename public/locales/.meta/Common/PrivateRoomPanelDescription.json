@@ -1,13 +1,13 @@
 {
   "key_path": "PrivateRoomPanelDescription",
-  "content": "A room for confidential files with end-to-end encryption: files are encrypted in your browser, and only room members can read them. An encrypted room cannot be turned into a regular room.",
-  "content_en_sha1_hash": "26d643e3da589262975641f363608c4711eef281",
-  "created_at": "2026-12-02T10:00:49.689Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "content": "A room for confidential files with end-to-end encryption: files are encrypted on your device, and only room members can read them. An encrypted room cannot be turned into a regular room.",
+  "content_en_sha1_hash": "229eb86833cd287bcf244117769e35bfb67c46eb",
+  "created_at": "2026-12-02T12:34:24.669Z",
+  "updated_at": "2026-12-02T12:36:20.431Z",
   "comment": {
-    "text": "Description under the Encrypted Room title in the room type block of the create-room and edit-room panels (client and SDK). Two sentences: what an end-to-end encrypted room is for and who can read its files, then that an encrypted room cannot later be made an ordinary room. Use the same word for encrypted room as the section name.",
+    "text": "Description under the Encrypted Room title in the room type block of the create-room and edit-room panels (client and SDK). Two sentences: what an end-to-end encrypted room is for, that files are encrypted on the user's device and only room members can read them; then that an encrypted room cannot later be made an ordinary room. Use the same word for encrypted room as the section name.",
     "is_auto": true,
-    "updated_at": "2026-12-02T10:04:14.108Z",
+    "updated_at": "2026-12-02T12:36:20.431Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

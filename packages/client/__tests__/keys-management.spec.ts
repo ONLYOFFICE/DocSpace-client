@@ -299,7 +299,7 @@ test.describe("Profile > Keys Management", () => {
     await page.goto(`${baseUrl}/profile/keys-management`);
 
     await expect(page.getByTestId("keys_management_intro")).toContainText(
-      "Your encryption key protects files in encrypted rooms.",
+      "Your encryption key protects files in end-to-end encrypted rooms",
       { timeout: 15_000 },
     );
     await expect(page.getByTestId("key_lock_state")).toHaveCount(0);

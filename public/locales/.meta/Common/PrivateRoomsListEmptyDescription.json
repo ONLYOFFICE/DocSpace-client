@@ -1,13 +1,13 @@
 {
   "key_path": "PrivateRoomsListEmptyDescription",
-  "content": "Encrypted rooms are end-to-end encrypted. Files are encrypted in your browser before upload and only the people you invite can read them.",
-  "content_en_sha1_hash": "5eb34d86afbf37720ab497b6717562662fba7a2a",
-  "created_at": "2026-12-02T10:00:50.010Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "content": "Encrypted rooms are end-to-end encrypted. Files are encrypted on your device before upload and only the people you invite can read them.",
+  "content_en_sha1_hash": "7f93607cafda93c287be521cc3f054067b234ba6",
+  "created_at": "2026-12-02T12:34:25.348Z",
+  "updated_at": "2026-12-02T12:36:20.431Z",
   "comment": {
-    "text": "Description of the empty state of the Encrypted rooms section for a user who may create rooms. Two sentences: the rooms are end-to-end encrypted; files are encrypted in the browser before upload and only invited people can read them. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
+    "text": "Description of the empty state of the Encrypted rooms section for a user who may create rooms. Two sentences: the rooms are end-to-end encrypted; files are encrypted on the user's device before upload and only invited people can read them. Use the same term for encrypted rooms as the section name.",
     "is_auto": true,
-    "updated_at": "2026-12-02T10:04:14.108Z",
+    "updated_at": "2026-12-02T12:36:20.431Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

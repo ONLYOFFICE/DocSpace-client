@@ -1,13 +1,13 @@
 {
   "key_path": "KeysManagementIntro",
-  "content": "Your encryption key protects files in encrypted rooms. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it.",
-  "content_en_sha1_hash": "6192d878b4ad6457cca44d620506cad6db4ef62e",
-  "created_at": "2026-12-02T10:00:30.843Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "content": "Your encryption key protects files in end-to-end encrypted rooms: the server stores them only encrypted. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it.",
+  "content_en_sha1_hash": "2127b41ba625f24a7da251a4c8041c3e146d7f7d",
+  "created_at": "2026-12-02T12:33:50.481Z",
+  "updated_at": "2026-12-02T12:36:20.431Z",
   "comment": {
-    "text": "Introductory paragraph at the top of the Keys management tab of the profile. Explains the three things of the page: the encryption key protects files in encrypted rooms, the passphrase unlocks the key, the recovery phrase restores access if the passphrase is forgotten. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
+    "text": "Introductory paragraph at the top of the Keys management tab of the profile. Says that the encryption key protects files in end-to-end encrypted rooms and that the server keeps those files only in encrypted form; then that the passphrase unlocks the key and the recovery phrase restores access if the passphrase is forgotten. Use the same term for encrypted rooms as the section name.",
     "is_auto": true,
-    "updated_at": "2026-12-02T10:04:14.108Z",
+    "updated_at": "2026-12-02T12:36:20.431Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

@@ -47,7 +47,7 @@ import type {
   TThirdParties,
   TThirdPartyCapabilities,
 } from "@docspace/shared/api/files/types";
-import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { DeepLinkType, FolderType, RoomsType } from "@docspace/shared/enums";
 import axios from "axios";
 import { makeAutoObservable } from "mobx";
 import { presentInArray } from "@docspace/shared/utils";
@@ -74,6 +74,7 @@ import type PublicRoomStore from "./PublicRoomStore";
 import type { ThirdPartyStore } from "./ThirdPartyStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
 import type { TTreeFolder } from "./TreeFoldersStore";
+import { PDF_FORM_ICON_KEY } from "SRC_DIR/helpers/fileIconKey";
 
 type TFilesApiWithForceSave = typeof api.files & {
   storeForceSave: (data: boolean) => Promise<boolean>;
@@ -197,6 +198,10 @@ class FilesSettingsStore {
 
   private quickActionsApplied = 0;
 
+  // How this user opens documents in a mobile browser. Overwritten by
+  // `getFilesSettings`; meaningful only while the portal mode is Choice.
+  deepLinkHandlingMode: DeepLinkType = DeepLinkType.Choice;
+
   extsFilesVectorized: string[] = [];
 
   /** The `accept` list of a device upload into a Knowledge room. */
@@ -263,6 +268,26 @@ class FilesSettingsStore {
           settings.blockExistingLinksOnRestrict;
       }) as () => void,
     );
+
+    // The user changed how documents open in a mobile browser, in this tab or
+    // another one; the server sends it to that user's private room only,
+    // without the mode. The stored mode is read again, and only the answer to
+    // the latest read is applied: an earlier read that resolves late may
+    // predate the newest change.
+    let latestModeRead = 0;
+    SocketHelper?.on(SocketEvents.ChangeDeepLinkHandlingMode, () => {
+      const read = ++latestModeRead;
+      api.files
+        .getSettingsFiles()
+        .then((settings) => {
+          if (read !== latestModeRead) return;
+          this.setFilesSetting(
+            "deepLinkHandlingMode",
+            settings.deepLinkHandlingMode ?? DeepLinkType.Choice,
+          );
+        })
+        .catch((error) => console.error(error));
+    });
   }
 
   setIsLoaded = (isLoaded: boolean) => {
@@ -457,6 +482,17 @@ class FilesSettingsStore {
       return true;
     } catch (e) {
       if (request === this.quickActionsRequest) toastr.error(e as string);
+      return false;
+    }
+  };
+
+  setDeepLinkHandlingMode = async (mode: DeepLinkType) => {
+    try {
+      const res = await api.files.changeDeepLinkHandlingMode(mode);
+      this.setFilesSetting("deepLinkHandlingMode", res);
+      return true;
+    } catch (e) {
+      toastr.error(e as string);
       return false;
     }
   };
@@ -785,7 +821,9 @@ class FilesSettingsStore {
   ) => {
     let path = "";
 
-    const pluginIconUrl = this.getPluginFileIconUrl(extension);
+    const pluginIconUrl = this.getPluginFileIconUrl(
+      extension === PDF_FORM_ICON_KEY ? ".pdf" : extension,
+    );
 
     if (pluginIconUrl) return pluginIconUrl;
 

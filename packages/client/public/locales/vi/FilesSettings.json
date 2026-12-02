@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Luôn hỏi",
   "CancellaionNotification": "Không hiển thị lại thông báo hủy",
+  "ConfigureFileOpeningDescription": "Chọn cách bạn muốn mở tệp văn phòng khi xử lý chúng trong trình duyệt di động.",
   "DefaultHomepage": "Trang chủ mặc định",
   "GroupByRooms": "Nhóm theo phòng",
-  "OpenDocumentsOnMobile": "Mở tài liệu trên thiết bị di động",
-  "OpenInMobileApp": "Trong ứng dụng di động",
-  "OpenInMobileBrowser": "Trong trình duyệt",
   "OpenSameTab": "Mở trình chỉnh sửa trong cùng một tab",
   "ShowQuickActions": "Hiển thị hành động nhanh"
 }

@@ -175,6 +175,25 @@
   }
 }
 
+// The row keeps its height: the line stands where the type and the e-mail do.
+.missingKeyLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--status-warning);
+
+  svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+
+    path {
+      fill: currentColor;
+    }
+  }
+}
+
 .editButton {
   width: 32px !important;
   height: 32px !important;

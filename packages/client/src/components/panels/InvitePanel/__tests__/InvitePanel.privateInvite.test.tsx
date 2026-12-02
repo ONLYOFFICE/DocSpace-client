@@ -194,7 +194,17 @@ vi.mock("../sub-components/InviteInput", () => ({
     return null;
   },
 }));
-vi.mock("../sub-components/ItemsList", () => ({ default: () => null }));
+vi.mock("../sub-components/ItemsList", async () => {
+  const { useContext } = await import("react");
+  const { MissingKeyContext } = await import("../useMissingKeyMarks");
+  return {
+    default: () => (
+      <span data-testid="missing_key_ids">
+        {Array.from(useContext(MissingKeyContext)).join(",")}
+      </span>
+    ),
+  };
+});
 
 // Every prop comes from the stores below; the inferred inject typing of the
 // .js panel still lists them as required.
@@ -855,10 +865,65 @@ describe("People without a key are marked before the invitation is sent", () => 
   });
 });
 
+describe("A selected invitee without a key carries the reason under the name", () => {
+  beforeEach(() => {
+    mocks.getRoomCandidateKeys.mockReset();
+    mocks.getRoomCandidateKeys.mockImplementation(async () => [
+      { id: "k-ann", userId: "ann", publicKey: "pk-ann" },
+    ]);
+    mocks.getRoomSecurityInfo.mockImplementation(async () => ({ items: [] }));
+  });
+
+  it("Person without a key selected", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [ANN_ITEM, BOB_ITEM],
+    );
+
+    await waitFor(() =>
+      expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^bob$/),
+    );
+  });
+
+  it("Person with a key selected", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [ANN_ITEM],
+    );
+
+    await waitFor(() => expect(mocks.getRoomCandidateKeys).toHaveBeenCalled());
+    expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^$/);
+  });
+
+  it("Group in the list is not asked about", async () => {
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [BOB_ITEM, { ...BOB_ITEM, id: "team", isGroup: true } as typeof BOB_ITEM],
+    );
+
+    await waitFor(() =>
+      expect(mocks.getRoomCandidateKeys).toHaveBeenCalledWith(ROOM_ID, ["bob"]),
+    );
+  });
+
+  it("Room that is not private", async () => {
+    renderInviteFromList(roomDto({ id: ROOM_ID, title: "Plain room" }), [
+      BOB_ITEM,
+    ]);
+
+    expect(screen.getByTestId("missing_key_ids")).toHaveTextContent(/^$/);
+    expect(mocks.getRoomCandidateKeys).not.toHaveBeenCalled();
+  });
+});
+
 describe("The mark of a missing key follows the server's answer", () => {
   const openPeopleList = (): typeof mocks.peopleSelector => {
     mocks.peopleSelector = null;
-    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+    // Nobody is selected yet, so only the people list asks about keys.
+    renderInviteFromList(
+      privateRoomDto({ id: ROOM_ID, title: "Pirate room" }),
+      [],
+    );
     act(() => mocks.inviteInput?.setAddUsersPanelVisible(true));
     return mocks.peopleSelector;
   };

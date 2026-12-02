@@ -373,6 +373,7 @@ test.describe("External links of private rooms: the page of a visitor", () => {
 const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const OWN_ROOM_ID = 9950;
 const OWN_FILE_ID = 8950;
+const OWN_FOLDER_ID = 9951;
 const OWN_FILE_NAME = "Board minutes.txt";
 
 /** Answers the passphrase prompt an action behind the unlock raises. */
@@ -403,6 +404,7 @@ async function openOwnRoom(
   page: Page,
   mockRequest: WorkerFixture,
   baseUrl: string,
+  { withFolder = false }: { withFolder?: boolean } = {},
 ) {
   const { keysHandle, passphrase } = await bootstrapEncryption(
     page,
@@ -460,6 +462,7 @@ async function openOwnRoom(
         Duplicate: false,
         IndexExport: false,
       },
+      folders: withFolder ? [{ id: OWN_FOLDER_ID, title: "Minutes" }] : [],
       initialFiles: [
         {
           id: OWN_FILE_ID,
@@ -488,6 +491,7 @@ async function openOwnRoom(
     ...privateLinksHandlers(TEST_PORT, {
       roomId: OWN_ROOM_ID,
       fileIds: [OWN_FILE_ID],
+      folderIds: withFolder ? [OWN_FOLDER_ID] : [],
       callerId: USER_ID,
       managerIds: [USER_ID],
       handle: linksHandle,
@@ -603,6 +607,32 @@ test.describe("External links of private rooms: the member who manages links", (
     ).toHaveCount(0);
     await question.getByRole("button", { name: "Close", exact: true }).last().click();
     await expect(linkName).toBeHidden();
+  });
+
+  test("Enter pressed again while the link is created", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { passphrase, linksHandle } = await openOwnRoom(
+      page,
+      mockRequest,
+      baseUrl,
+      { withFolder: true },
+    );
+    await openShareTab(page, page.getByText("Minutes", { exact: true }));
+    await page.getByTestId("info_panel_share_create_and_copy_link").click();
+    const panel = page.getByTestId("edit_link_panel_modal");
+    await panel.getByPlaceholder("Password").fill("Minutes-2026-pass");
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    await enterPassphrase(page, passphrase);
+
+    await expect.poll(() => linksHandle.getLinks().length).toBe(1);
+    await expect(panel).toBeHidden();
+    await page.waitForLoadState("networkidle");
+    expect(linksHandle.getLinks()).toHaveLength(1);
   });
 
   test("Portal forbids the links", async ({ page, mockRequest, baseUrl }) => {

@@ -25,7 +25,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Type-check shared, client and doceditor (`pnpm exec tsc --noEmit` in each), run `pnpm exec biome check` on the changed files, and run `private-room-external-links.spec.ts` in Docker with a new case "Enter pressed again while the link is created". Verify: all green, and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` passes.
+- [x] 6.1 Type-check shared, client and doceditor (`pnpm exec tsc --noEmit` in each), run `pnpm exec biome check` on the changed files, and run `private-room-external-links.spec.ts` in Docker with a new case "Enter pressed again while the link is created". Verify: all green, and `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` passes.
 
 ## Workflow follow-up
 

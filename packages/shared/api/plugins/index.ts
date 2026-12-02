@@ -104,12 +104,18 @@ export const deletePlugin = async (name: string, personal?: boolean) => {
 
 const MEMBERS_PLUGINS_PAGE_SIZE = 100;
 
+export const MEMBERS_PLUGINS_MAX_PAGES = 1000;
+
 export const getMembersPlugins = async () => {
   const plugins = new Map<string, TMemberPlugin>();
   let read = 0;
   let total = Number.POSITIVE_INFINITY;
 
-  while (read < total) {
+  for (
+    let pages = 0;
+    read < total && pages < MEMBERS_PLUGINS_MAX_PAGES;
+    pages += 1
+  ) {
     const page = (await request({
       method: "GET",
       url: `/settings/personalwebplugins/plugins`,

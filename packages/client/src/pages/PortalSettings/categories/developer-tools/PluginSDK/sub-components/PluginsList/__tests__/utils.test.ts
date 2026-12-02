@@ -49,6 +49,7 @@ const {
   getPluginImageUrl,
   readHiddenColumns,
   saveHiddenColumns,
+  getHomePageUrl,
   sortPluginRows,
 } = await import("../utils");
 
@@ -76,6 +77,21 @@ const rows = [
 ];
 
 const names = (list: TPluginRow[]) => list.map((p) => p.name);
+
+describe("getHomePageUrl", () => {
+  it("keeps an http or https address and drops any other", () => {
+    expect(getHomePageUrl("https://plugin.example.com/docs")).toBe(
+      "https://plugin.example.com/docs",
+    );
+    expect(getHomePageUrl("http://plugin.example.com")).toBe(
+      "http://plugin.example.com",
+    );
+    expect(getHomePageUrl("javascript:alert(1)")).toBeNull();
+    expect(getHomePageUrl("data:text/html,x")).toBeNull();
+    expect(getHomePageUrl("plugin.example.com")).toBeNull();
+    expect(getHomePageUrl(undefined)).toBeNull();
+  });
+});
 
 describe("sortPluginRows", () => {
   it("sorts by the plugin name in the interface language", () => {

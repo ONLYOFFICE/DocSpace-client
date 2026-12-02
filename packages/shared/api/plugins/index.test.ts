@@ -47,6 +47,7 @@ import {
   deletePlugin,
   getMembersPlugins,
   getPersonalPlugins,
+  MEMBERS_PLUGINS_MAX_PAGES,
   getPlugins,
   updateMemberPlugin,
   updatePlugin,
@@ -140,6 +141,21 @@ describe("plugins API", () => {
 
     expect(plugins.map((p) => p.name)).toEqual(["a"]);
     expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("stops after the last page it allows when the total keeps growing", async () => {
+    let next = 0;
+    request.mockImplementation(async () => {
+      next += 1;
+      return { items: [{ name: `p${next}`, createBy: { id: "u1" } }], total: next + 1 };
+    });
+
+    const plugins = await getMembersPlugins();
+
+    expect(request).toHaveBeenCalledTimes(MEMBERS_PLUGINS_MAX_PAGES);
+    expect(plugins).toHaveLength(MEMBERS_PLUGINS_MAX_PAGES);
+    request.mockReset();
+    request.mockImplementation(async () => ({}));
   });
 
   it("switches and deletes the plugins of members", async () => {

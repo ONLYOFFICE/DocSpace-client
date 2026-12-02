@@ -96,6 +96,18 @@ export const getAuthorName = (row: Pick<TPluginRow, "system" | "createBy">) =>
     ? getBrandName("OrganizationName")
     : Encoder.htmlDecode(row.createBy?.displayName ?? "");
 
+export const getHomePageUrl = (homePage?: string) => {
+  try {
+    const url = new URL(homePage ?? "");
+
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? homePage
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 export const getPluginRowTestId = (
   row: Pick<TPluginRow, "owner" | "name" | "createBy">,
 ) => {

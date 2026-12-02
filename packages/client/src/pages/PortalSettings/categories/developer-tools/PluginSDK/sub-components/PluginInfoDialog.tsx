@@ -56,6 +56,7 @@ import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 import { VersionText } from "./PluginsList/cells";
 import {
   getAuthorName,
+  getHomePageUrl,
   getPluginImageUrl,
   getPluginRowNote,
 } from "./PluginsList/utils";
@@ -86,6 +87,7 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
 
   const status = getStatus();
   const failure = note?.kind === "load" || note?.kind === "init" ? note.text : null;
+  const homePage = getHomePageUrl(row.homePage);
   const domains = row.cspDomains
     ?.split(",")
     .map((domain) => domain.trim())
@@ -213,7 +215,7 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
                     "plugin_info_status",
                   )
                 : null}
-              {row.homePage
+              {homePage
                 ? property(
                     t("Common:Homepage"),
                     <Link
@@ -222,12 +224,12 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
                       fontWeight={600}
                       lineHeight="20px"
                       type={LinkType.page}
-                      href={row.homePage}
+                      href={homePage}
                       target={LinkTarget.blank}
                       isHovered
                       dataTestId="plugin_info_homepage"
                     >
-                      {row.homePage}
+                      {homePage}
                     </Link>,
                     "plugin_info_homepage_value",
                   )

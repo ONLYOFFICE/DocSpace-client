@@ -1223,17 +1223,6 @@ const InvitePanel = ({
           </Text>
         ) : (
           <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
-            <div
-              role="status"
-              data-testid="invite_panel_not_invited"
-              className={notInvited.length ? styles.notInvited : undefined}
-            >
-              {notInvited.map((reason) => (
-                <Text key={reason} fontSize="13px" fontWeight={600}>
-                  {reason}
-                </Text>
-              ))}
-            </div>
             {bodyInvitePanel}
           </PrivateRoomInviteContext.Provider>
         )}
@@ -1250,7 +1239,19 @@ const InvitePanel = ({
             testId="invite_panel_close_button"
           />
         ) : (
-          <>
+          <div className={styles.footerColumn}>
+            <div
+              role="status"
+              data-testid="invite_panel_not_invited"
+              className={notInvited.length ? styles.notInvited : undefined}
+            >
+              {notInvited.map((reason) => (
+                <Text key={reason} fontSize="13px" fontWeight={600}>
+                  {reason}
+                </Text>
+              ))}
+            </div>
+            <div className={styles.footerButtons}>
             <Button
               className="send-invitation"
               scale
@@ -1271,7 +1272,8 @@ const InvitePanel = ({
               isDisabled={isLoading}
               testId="invite_panel_cancel_button"
             />
-          </>
+            </div>
+          </div>
         )}
       </ModalDialog.Footer>
     </ModalDialog>

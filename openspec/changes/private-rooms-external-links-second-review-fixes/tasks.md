@@ -34,7 +34,7 @@
 
 ## 8. Reasons in the invite form
 
-- [ ] 8.1 The reasons of an invitation that invited nobody stand in the footer of the client invite panel, above the two buttons, and are still announced. Verify: a case "Only invitee has no key" in `packages/client/src/components/panels/InvitePanel/__tests__/InvitePanel.privateInvite.test.tsx` that finds the region next to the send button and not in the body (`cd packages/client && pnpm exec vitest run src/components/panels/InvitePanel`), and `private-room-invite.spec.ts` in Docker, green.
+- [x] 8.1 The reasons of an invitation that invited nobody stand in the footer of the client invite panel, above the two buttons, and are still announced. Verify: a case "Only invitee has no key" in `packages/client/src/components/panels/InvitePanel/__tests__/InvitePanel.privateInvite.test.tsx` that finds the region next to the send button and not in the body (`cd packages/client && pnpm exec vitest run src/components/panels/InvitePanel`), and `private-room-invite.spec.ts` in Docker, green.
 - [ ] 8.2 The same in the SDK invite panel. Verify: the same case in `packages/sdk/src/app/(rooms)/_components/invite-panel/index.private.test.tsx` (`cd packages/sdk && pnpm exec vitest run "src/app/(rooms)/_components/invite-panel"`), plus `pnpm exec tsc --noEmit` in sdk.
 
 ## Workflow follow-up

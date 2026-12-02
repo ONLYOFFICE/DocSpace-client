@@ -491,7 +491,9 @@ describe("Invite opened from the list", () => {
     expect(mocks.setRoomSecurity).not.toHaveBeenCalled();
     expect(mocks.addMembersToEncryptedRoom).not.toHaveBeenCalled();
 
-    expect(screen.getByTestId("invite_panel_send_button")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("invite_panel_not_invited").nextElementSibling,
+    ).toContainElement(screen.getByTestId("invite_panel_send_button"));
     expect(setInviteItems).not.toHaveBeenCalled();
     // Reason shown once
     expect(mocks.toastr.warning).not.toHaveBeenCalled();

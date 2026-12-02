@@ -108,7 +108,7 @@ const encryptedSeed = async (
 };
 
 const MOVE_REFUSAL =
-  /can't be moved to another private room|CannotMoveToAnotherPrivateRoom/;
+  /can't be moved to another encrypted room|CannotMoveToAnotherPrivateRoom/;
 
 type TRooms = {
   sourceHandle: EncryptedFilesHandlerHandle;
@@ -319,7 +319,7 @@ const copyToDestinationRoom = async (
 ) => {
   const picker = selector(page);
   await picker.getByText("Apps", { exact: true }).first().click();
-  await selectorItem(page, /^Private rooms$/).click();
+  await selectorItem(page, /^Encrypted rooms$/).click();
   await selectorItem(page, room).click();
   if (folder) await selectorItem(page, folder).click();
   await picker.getByRole("button", { name: "Copy here" }).click();
@@ -357,7 +357,7 @@ const expectReencryptedCopy = async (rooms: TRooms) => {
   expect(rooms.sourceHandle.getFile(PLAN.id).encrypted).toBe(true);
 };
 
-test.describe("Private room — copy into another private room", () => {
+test.describe("Private room — copy into another encrypted room", () => {
   test.beforeEach(async ({ page, mockRequest }) => {
     await page.setViewportSize({ width: 1440, height: 1024 });
     mockRequest.use(
@@ -370,7 +370,7 @@ test.describe("Private room — copy into another private room", () => {
     );
   });
 
-  test("Copy to another private room", async ({ page, mockRequest, baseUrl }) => {
+  test("Copy to another encrypted room", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     const rooms = await serveTwoPrivateRooms(page, mockRequest, baseUrl);
     await openRoomInApp(page, SOURCE_ROOM_ID, activeRoomUrl(SOURCE_ROOM_ID));
@@ -425,7 +425,7 @@ test.describe("Private room — copy into another private room", () => {
     const picker = selector(page);
     await expect(selectorItem(page, /^plan$/)).toBeVisible({ timeout: 10000 });
     await picker.getByText("Apps", { exact: true }).first().click();
-    await selectorItem(page, /^Private rooms$/).click();
+    await selectorItem(page, /^Encrypted rooms$/).click();
     await selectorItem(page, DEST_ROOM_TITLE).click();
 
     await expect(selectorItem(page, /^plan$/)).toBeVisible({ timeout: 15000 });
@@ -577,7 +577,7 @@ test.describe("Private room — copy into another private room", () => {
     await expectReencryptedCopy(rooms);
   });
 
-  test("Paste into another private room", async ({
+  test("Paste into another encrypted room", async ({
     page,
     mockRequest,
     baseUrl,

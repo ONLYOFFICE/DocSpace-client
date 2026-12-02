@@ -616,7 +616,7 @@ test.describe("(private) — rooms list & unlock", () => {
 
     const header = page.locator(".header-container");
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toBeVisible();
     await expect(page.getByText("Rooms E2E")).toHaveCount(0);
   });
@@ -640,7 +640,7 @@ test.describe("(private) — rooms list & unlock", () => {
       header.getByRole("heading", { name: "Archive", exact: true }),
     ).toBeVisible();
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toHaveCount(0);
   });
 
@@ -1310,7 +1310,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
   // The Rooms list holds no private room on the server, so the destination
   // room is reached through the Private entry at the picker's root.
   // Spec: private-rooms/sdk-surface, "SDK copy picker lists private rooms under a Private entry"
-  test("Copy into another private room", async ({
+  test("Copy into another encrypted room", async ({
     page,
     baseUrl,
     port,

@@ -194,7 +194,7 @@ const address = (baseUrl: string, secret: string, folder?: number) =>
 
 const linkPage = (page: Page) => page.getByTestId("private_link_page");
 
-test.describe("External links of private rooms: the page of a visitor", () => {
+test.describe("External links of encrypted rooms: the page of a visitor", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
       settingsHandler(TEST_PORT, TypeSettings.NoAuth),
@@ -512,7 +512,7 @@ async function openShareTab(page: Page, row: Locator) {
   await page.getByTestId("info_share_tab").click();
 }
 
-test.describe("External links of private rooms: the member who manages links", () => {
+test.describe("External links of encrypted rooms: the member who manages links", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
       rootHandler(TEST_PORT),
@@ -663,7 +663,7 @@ test.describe("External links of private rooms: the member who manages links", (
     );
     const toggle = page.getByTestId("private_room_links_toggle");
     await expect(toggle.locator("input")).toBeChecked();
-    await page.getByText("External links of private rooms", { exact: true }).click();
+    await page.getByText("External links of encrypted rooms", { exact: true }).click();
 
     expect((await sent).postDataJSON()).toEqual({ set: false });
     await expect(toggle.locator("input")).not.toBeChecked();

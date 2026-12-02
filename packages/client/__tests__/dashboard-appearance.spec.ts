@@ -659,13 +659,13 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
           `[data-tour-id="dashboard-app-card-ai-forms"] + ${PRIVATE_ROOMS_CARD}`,
         ),
       ).toHaveCount(1);
-      await expect(privateCard.getByText("Private rooms")).toBeVisible();
+      await expect(privateCard.getByText("Encrypted rooms", { exact: true })).toBeVisible();
       await expect(privateCard.getByText("BETA", { exact: true })).toHaveCount(0);
       await expect(page.locator(PRIVATE_ROOMS_BUTTON)).toHaveText(
         privateRoomsCard === "off"
           ? "Go to Settings"
           : role.canCreateRooms
-            ? "Create private room"
+            ? "Create encrypted room"
             : "Open",
       );
     }
@@ -738,7 +738,7 @@ test.describe("Dashboard card of private rooms", () => {
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
       .toBe("/private/filter");
     // The list starts its own creation, which asks for a key first.
-    await expect(page.getByRole("dialog", { name: "Create key" })).toBeVisible({
+    await expect(page.getByRole("dialog", { name: "Create encryption key" })).toBeVisible({
       timeout: 15_000,
     });
   });

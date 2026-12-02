@@ -27,7 +27,7 @@
 
 - [x] 5.1 Every English value that says "private room" says "encrypted room": `public/locales/en/Common.json`, `packages/client/public/locales/en/EmptyView.json` and `Settings.json`, with Common:Private "Encrypted rooms" and the reworded values of design.md ("Texts"). A check in `common/tests` (`test/encrypted-rooms-naming.test.js`) fails when an English value of these files says "private room". Verify: the new check and `cd common/tests && npx vitest run test/locales.test.js` green; `npm --prefix ./common/tests run test:lefthook` green.
 - [x] 5.2 The `.meta` comments of the new and the reworded keys are written with the `translate-comments` skill, the 31 other languages are translated with `translate-locales`, and `translate-stale` reports no key of this change left at the old wording. Verify: `cd common/tests && npx vitest run test/locales.test.js` green and the report of `translate-progress` shows no missing key of this change.
-- [ ] 5.3 Unit tests and E2E specs that find an element by the old text find it by the new one or by a test id. Verify: `grep -rn "Private room" packages/*/__tests__ packages/*/src --include="*.test.*" --include="*.spec.ts"` names only keys and identifiers, and `pnpm nx run-many -t tsc lint test --parallel=3` ends with "Successfully ran".
+- [x] 5.3 Unit tests and E2E specs that find an element by the old text find it by the new one or by a test id. Verify: `grep -rn "Private room" packages/*/__tests__ packages/*/src --include="*.test.*" --include="*.spec.ts"` names only keys and identifiers, and `pnpm nx run-many -t tsc lint test --parallel=3` ends with "Successfully ran".
 
 ## 6. Integration
 

@@ -38,7 +38,9 @@ import type { Page } from "@playwright/test";
 
 import {
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkUnauthorizedHandler,
+  selfUnauthorizedHandler,
   TypeRoomList,
 } from "@docspace/shared/__mocks__/handlers";
 
@@ -82,7 +84,55 @@ describe("Selectors without a session", () => {
           ]),
         );
     });
+
+    test(`${path} shows Access denied when the session cookie has expired`, async ({
+      page,
+      baseUrl,
+      port,
+      serverRequestInterceptor,
+    }) => {
+      serverRequestInterceptor.use(selfUnauthorizedHandler(port));
+      await seedAuthCookie(page, baseUrl);
+
+      await page.goto(`${baseUrl}${path}?theme=Base`);
+
+      await expect(page.getByTestId("frame-access-denied")).toBeVisible();
+    });
   }
+
+  test("the room selector stays in place when the session ends before a search", async ({
+    page,
+    baseUrl,
+    port,
+    clientRequestInterceptor,
+    serverRequestInterceptor,
+  }) => {
+    serverRequestInterceptor.use(roomListHandler(port, TypeRoomList.IsDefault));
+    clientRequestInterceptor.use(roomListSearchUnauthorizedHandler(port));
+    await seedAuthCookie(page, baseUrl);
+
+    const logoutRequests: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/authentication/logout"))
+        logoutRequests.push(request.url());
+    });
+
+    await page.goto(`${baseUrl}/sdk/room-selector?theme=Base&search=true`);
+
+    const search = page.getByPlaceholder("Search");
+    await expect(search).toBeVisible();
+
+    const searchResponse = page.waitForResponse((response) =>
+      /\/files\/rooms\?.*filterValue=report/.test(response.url()),
+    );
+    await search.fill("report");
+    expect((await searchResponse).status()).toBe(401);
+    await page.waitForTimeout(1000);
+
+    expect(logoutRequests).toEqual([]);
+    await expect(page).toHaveURL(/\/sdk\/room-selector/);
+    await expect(search).toBeVisible();
+  });
 
   test("the room selector stays in place when the session ends before a public room is picked", async ({
     page,

@@ -57,6 +57,7 @@ import {
   emptyFormsRootHandler,
   roomListHandler,
   roomListResolver,
+  roomListSearchUnauthorizedHandler,
   createRoomHandler,
 } from "./roomList";
 import {
@@ -174,6 +175,7 @@ export {
   validatePublicRoomKeyHandler,
   emptyFormsRootHandler,
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkHandler,
   roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,

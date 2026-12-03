@@ -33,10 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { cookies } from "next/headers";
-
 import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
 
+import { isSignedOut } from "@/api/people";
 import {
   getFilesSettings,
   getFolder,
@@ -88,9 +87,7 @@ export default async function Page({
     return <FilesSelectorOAuth baseConfig={baseConfig} />;
   }
 
-  const cookieStore = await cookies();
-
-  if (!cookieStore.get("asc_auth_key")?.value) return <FrameAccessDenied />;
+  if (await isSignedOut()) return <FrameAccessDenied />;
 
   const clientProps = await loadFilesSelectorProps(ssrDeps, baseConfig);
   if ("privateTarget" in clientProps) return <PrivateTargetNotAvailable />;

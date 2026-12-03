@@ -91,8 +91,8 @@ Filling.
 ### Requirement: Default audience of a new link
 
 A file or folder link SHALL be requested for DocSpace users only when the portal's default internal-link setting
-is on. A room link added from the Members tab SHALL be requested so also when external sharing is restricted for
-rooms, except in a Public room, whose links are always requested for anyone.
+is on. An additional room link added from the Members tab SHALL be requested so also when external sharing is
+restricted for rooms; the room's first link SHALL be requested with the default setting. A Public room's links SHALL always be requested for anyone.
 
 #### Scenario: Default internal links
 

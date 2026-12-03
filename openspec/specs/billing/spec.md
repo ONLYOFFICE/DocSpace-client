@@ -289,5 +289,6 @@ on Community Edition SHALL show the upgrade offer with the enterprise features a
 
 #### Scenario: Expired license
 
-- **WHEN** an administrator opens Payments with an expired lifetime license
-- **THEN** the expired state of the license is shown
+- **WHEN** an administrator opens Payments with a lifetime license whose date has passed
+- **THEN** only the expired support subscription is shown (`SubscriptionExpired`); the grace and expired license states
+  are for time-limited licenses

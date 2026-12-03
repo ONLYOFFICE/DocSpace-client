@@ -37,7 +37,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Default audience of a new link** | | |
 | File/folder link internal only from the default internal-link setting | `service:146-261` (`internal` argument), `packages/client/src/pages/Home/InfoPanel/Body/views/Share/index.tsx:142` | CODE-ONLY |
 | Default on: the created file link is requested with `internal: true` | `external-sharing-share-panel.spec.ts:160-214` (the run also has documents restricted) | E2E-CONFIRMED |
-| Room link from Members: internal when restricted or default, never in a Public room | `Members:125-141` | CODE-ONLY |
+| Room link from Members: an additional one internal when restricted or by default, the first one by default only, never internal in a Public room | `packages/client/src/pages/Home/InfoPanel/Body/views/Members/index.tsx:175-187` | CODE-ONLY |
 | Public room links always for anyone on the server side | `../server/openspec/specs/shared-links/spec.md`, "A fixed \"who has access\" value silently skips the update" | SERVER-SPEC |
 | **Adding more links and the link limit** | | |
 | Add button absent when `shareSettings.ExternalLink` is 0, disabled with `Common:MaximumNumberOfExternalLinksCreated` at the limit (files: all links > additional + primary − 1; rooms: additional ≥ that count) | `useShare:536-584`; `Members:163-223` | CODE-ONLY |

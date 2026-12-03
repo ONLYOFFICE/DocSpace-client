@@ -159,8 +159,8 @@ Pin SHALL pin only the selected rooms not yet pinned, and Unpin SHALL unpin only
 ### Requirement: Archiving and restoring rooms
 
 Moving rooms to the Archive SHALL ask for confirmation (`Common:ArchiveRoom` or `Common:ArchiveRooms`); restoring them,
-or all of them, SHALL ask in the restore dialog. When restoring would exceed the storage quota, the client SHALL show the
-quota warning instead.
+or all of them, SHALL ask in the restore dialog. When the plan's room limit is reached or the grace period restricts
+the portal, the client SHALL show the quota warning instead.
 
 #### Scenario: Archive one room
 

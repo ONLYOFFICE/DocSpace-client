@@ -28,7 +28,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Logo text on the server | `server`, "Saving and clearing the logo text" | SERVER-SPEC |
 | **Logos** | | |
 | Logo text, save, restore, restore disabled, logos from text, uploaded file | `brand/WhiteLabel/WhiteLabel.test.tsx:105, 117, 136, 148, 155, 162, 190` | UNIT-CONFIRMED |
-| Slots and their light and dark variants | `brand/WhiteLabel/index.tsx` | CODE-ONLY |
+| Slots: four with light and dark variants, the favicon, an embedded and a full slot per editor | `brand/WhiteLabel/index.tsx:239-602` | CODE-ONLY |
 | Logo slots on the server | `server`, "Logo slots and their public listing"; "Saving logos from image data"; "Restoring the built-in logos" | SERVER-SPEC |
 | **Company details** | | |
 | Inputs, save, validation errors, save only for a valid change | `brand/CompanyInfo/CompanyInfo.test.tsx:111, 124, 148, 158` | UNIT-CONFIRMED |

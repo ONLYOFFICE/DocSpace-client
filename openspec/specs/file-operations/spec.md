@@ -11,7 +11,7 @@ Operations called: `createFolder`, `createFile`, `renameFolder`, `updateFile`, `
 `createUploadSessionInFolder`, `uploadAsyncSession`, `finalizeSession`, `checkMoveOrCopyBatchItems`,
 `moveBatchItems`, `copyBatchItems`, `duplicateBatchItems`, `deleteBatchItems`, `deleteFile`, `deleteFolder`,
 `emptyTrash`, `getTrashFolder`, `bulkDownload`, `getOperationStatuses`, `terminateTasks`, `startFileConversion`,
-`lockFile`, `getFileVersionInfo`, `changeVersionHistory`, `updateFileComment`, `restoreFileVersion`,
+`lockFile`, `getFileVersionInfo`, `changeVersionHistory`, `updateFileComment`, `restoreFileVersion` (from the editor only; the version history restores a version through `updateFile` with `lastVersion`),
 `deleteFileVersions`, `markAsRead`.
 
 Out of scope: which actions an entry's menu offers to which user (`room-role-permissions`, `user-type-permissions`);

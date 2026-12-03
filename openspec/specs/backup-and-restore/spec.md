@@ -77,7 +77,7 @@ go back to the saved schedule.
 
 ### Requirement: Restoring the portal
 
-Where the tariff includes it, Restore SHALL take a backup from a local `.gz` file, Documents, a connected account, a
+Where the tariff includes it, Restore SHALL take a backup from a local `.tar` or `.gz` file, Documents, a connected account, a
 third-party storage or the list of backups, offer to notify the users, and warn that the portal will be replaced. On
 SaaS Restore SHALL stay disabled until the user agreement is checked; on a server installation it SHALL ask in a
 confirmation dialog that needs an acknowledgement. A started restore SHALL open the restore progress page.

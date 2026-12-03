@@ -10,7 +10,7 @@ Server counterpart: `../server/openspec/specs/notifications` ("Delivery channels
 kinds a member can switch", "Muting single rooms", "Telegram link of a profile", "New items of a room", "New items
 across all rooms", "SMTP settings of the portal", "SMTP test message"). Operations called:
 `getNotificationChannels`, `getNotificationSettings`, `setNotificationSettings`, `setRoomsNotificationStatus`,
-`linkTelegram`, `checkTelegram`, `unlinkTelegram`, `getNewFolderItems`, `getNewRoomItems`, `getSmtpSettings`,
+`linkTelegram`, `checkTelegram`, `unlinkTelegram`, `getRoomsNewItems`, `getNewRoomItems`, `getSmtpSettings`,
 `saveSmtpSettings`, `resetSmtpSettings`, `testSmtpSettings`, `getSmtpOperationStatus`.
 
 Out of scope: the letters themselves, their digests and the retention letters, which the server writes; the Telegram

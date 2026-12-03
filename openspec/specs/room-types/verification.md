@@ -35,7 +35,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Third-party storage at creation, not from a template; no quota on third-party storage | `SetRoomParams:570-593` | CODE-ONLY |
 | **Storage quota of a room** | | |
 | Quota in the dialogs when a default is set | `SetRoomParams:570-579` | CODE-ONLY |
-| Set, turn off (-1) and reset | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:105, 131, 140` | UNIT-CONFIRMED |
+| Set, turn off (-1) and reset; that -1 means no limit is not in the server specs (`../server/openspec/specs/room-types/spec.md`, "Per-room storage quota") | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:105, 131, 140` | UNIT-CONFIRMED |
 | **Room templates** | | |
 | Save as template, open it | `packages/client/src/components/dialogs/CreateRoomTemplate/CreateRoomTemplate.tsx:249-297` | CODE-ONLY |
 | Template access list; room from a template | `SetRoomParams:531-538`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.simple.test.ts:137` | CODE-ONLY |

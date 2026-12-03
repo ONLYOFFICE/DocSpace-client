@@ -54,9 +54,10 @@ an unsaved change, and Cancel SHALL go back to the saved name.
 
 ### Requirement: Logos
 
-White label SHALL show each logo slot — the light small logo, the compact one, the sign-in page, About, the favicon
-and the editors' logos — in its light and dark variant, and let an administrator upload an image for a slot, generate
-every logo from a text, save, and restore the built-in logos (`Common:Restore`), disabled while they are in force.
+White label SHALL show each logo slot — the light small logo, the compact one, the sign-in page and About, each in a
+light and a dark variant; the favicon; and two slots for each editor (documents, spreadsheets, presentations, PDF,
+diagrams), the embedded one and the full one — and let an administrator upload an image for a slot, generate every
+logo from a text, save, and restore the built-in logos (`Common:Restore`), disabled while they are in force.
 
 #### Scenario: Text as logo
 

@@ -64,6 +64,7 @@ const AdminMessage = (props) => {
   } = props;
   const [type, setType] = useState("");
   const [showReminder, setShowReminder] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -140,7 +141,10 @@ const AdminMessage = (props) => {
   };
 
   const onSaveClick = async () => {
+    if (isSaving) return;
+
     const turnOn = type === "enable";
+    setIsSaving(true);
 
     try {
       await setMessageSettings(turnOn);
@@ -151,6 +155,8 @@ const AdminMessage = (props) => {
     } catch (error) {
       toastr.error(error);
     }
+
+    setIsSaving(false);
   };
 
   const onCancelClick = () => {
@@ -218,6 +224,7 @@ const AdminMessage = (props) => {
         onSaveClick={onSaveClick}
         onCancelClick={onCancelClick}
         showReminder={showReminder}
+        isSaving={isSaving}
         reminderText={t("Common:YouHaveUnsavedChanges")}
         saveButtonLabel={t("Common:SaveButton")}
         cancelButtonLabel={t("Common:CancelButton")}

@@ -194,6 +194,7 @@ class SettingsStore {
     domain: "",
     uploadPath: "",
     uploadDomain: "",
+    uploadDashboard: "",
   };
 
   // The mobile app a document can be handed to; the editor offers it only when

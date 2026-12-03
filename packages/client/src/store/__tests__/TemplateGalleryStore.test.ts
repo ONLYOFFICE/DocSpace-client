@@ -47,6 +47,7 @@ const settingsStore = {
     path: "/dashboard/api/oforms/",
     uploadDomain: "",
     uploadPath: "",
+    uploadDashboard: "",
   },
 } as unknown as SettingsStore;
 

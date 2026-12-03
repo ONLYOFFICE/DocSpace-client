@@ -911,7 +911,6 @@ export default inject(
     treeFoldersStore,
     selectedFolderStore,
     clientLoadingStore,
-    templateGalleryStore,
     pluginStore,
     versionHistoryStore,
     userStore,
@@ -975,7 +974,6 @@ export default inject(
     const { showWarningDialog, isWarningRoomsDialog, isWarningAIAgentsDialog } =
       currentQuotaStore;
 
-    const { galleryFilter } = templateGalleryStore;
     const { mainButtonItemsList } = pluginStore;
 
     const { frameConfig, isFrame } = settingsStore;
@@ -1012,8 +1010,6 @@ export default inject(
       currentFolderId,
       currentRoomType,
     vectorizationEnabled,
-
-      galleryFilter,
 
       enablePlugins,
       mainButtonItemsList,

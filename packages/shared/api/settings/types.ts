@@ -141,6 +141,7 @@ export type TTemplateGallery = {
   domain: string;
   uploadPath: string;
   uploadDomain: string;
+  uploadDashboard: string;
 };
 
 export type TDomainValidator = {

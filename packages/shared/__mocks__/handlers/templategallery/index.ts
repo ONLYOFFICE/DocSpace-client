@@ -115,6 +115,7 @@ export const templateGallerySettings = (port: string) => ({
     path: `/${CMS_PATH}/oforms`,
     uploadDomain: "",
     uploadPath: "",
+    uploadDashboard: "",
   },
 });
 

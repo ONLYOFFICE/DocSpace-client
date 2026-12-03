@@ -33,7 +33,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 255` | UNIT-CONFIRMED |
 | Session size and parallel limits come from the server | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
-| `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 305` | UNIT-CONFIRMED |
+| `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
 | **Cancelling an upload** | | |
 | Queue stopped, parts aborted, rows pruned, bar then toast, panel hidden when empty | `upload/UploadDataStore.cancel.test.ts:57, 147, 458`; `upload/UploadDataStore.chunks.test.ts:316, 359` | UNIT-CONFIRMED |
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545` | UNIT-CONFIRMED |

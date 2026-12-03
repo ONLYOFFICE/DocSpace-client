@@ -28,7 +28,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **The Trash of a section** | | |
 | Rooms, Forms and My documents Trash | `helpers/sectionTrashNavigation.test.ts:60-79`; `packages/client/src/store/__tests__/SecondaryProgressDataStore.trashToast.test.tsx:100` | UNIT-CONFIRMED |
 | **The create button of a section** | | |
-| New with the create menu in a folder | `helpers/getSectionCreateButton.test.ts:23` | UNIT-CONFIRMED |
+| New with the create menu in a folder | `helpers/getSectionCreateButton.test.ts:28` | UNIT-CONFIRMED |
 | **Views of a list** | | |
 | Table, rows or tiles; kept in the browser; tiles request thumbnails; fitted view for the layout | `packages/client/src/store/FilesStore.ts:951-980` | CODE-ONLY |
 | Full tile rows at every width and regrouped after a resize (personal files of the SDK frame) | `packages/sdk/__tests__/e2e/personal-files/tiles.spec.ts:75, 94` | E2E-CONFIRMED |

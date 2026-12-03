@@ -101,7 +101,7 @@ export const AutoLockSetting = ({
   return (
     <div className={styles.container} role="group" aria-labelledby={labelId}>
       <div className={styles.label}>
-        <Text id={labelId} fontSize="13px" fontWeight={600}>
+        <Text id={labelId} fontSize="13px" fontWeight={600} lineHeight="20px">
           {t("Common:AutoLockLabel")}
         </Text>
       </div>

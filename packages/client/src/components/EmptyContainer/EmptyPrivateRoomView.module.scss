@@ -77,6 +77,24 @@
   }
 }
 
+// The view without a key stands in the middle of the section, as its mockup.
+// shortcut: the height is the viewport less the section header and paddings,
+// since the section body has no height of its own; make the body a flex
+// column and drop the calc if the section layout ever gets one.
+.noKeyView {
+  --empty-view-padding-top: 0px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100dvh - 136px);
+}
+
+.noKeyDescription {
+  font-size: 13px;
+  line-height: 20px;
+}
+
 // The call to act of the view without a key: a paragraph of its own in the
 // colour of the text, under the grey description.
 .noKeyStart {

@@ -178,9 +178,11 @@ that does not validate SHALL be refused on the page.
 
 ### Requirement: Profile removal confirmation
 
-The profile removal link SHALL ask the person to confirm deleting their profile, delete it on confirmation and say so.
+The profile removal link SHALL ask the person to confirm disabling their account (`Confirm:DeleteProfileBtn`),
+disable it on confirmation and say so (`Confirm:DeleteProfileSuccessMessage`), adding that the owner or a DocSpace
+admin can delete the disabled account permanently. The account is disabled, not deleted.
 
-#### Scenario: Profile deleted
+#### Scenario: Account disabled
 
 - **WHEN** a person confirms the removal from the emailed link
-- **THEN** the profile is deleted and the page says it was deleted
+- **THEN** the account is disabled and the page says so

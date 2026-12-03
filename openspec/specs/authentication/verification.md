@@ -62,7 +62,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Code render, success, not validated, room after the code | `tfaAuth.spec.ts:74, 84, 106, 128` | E2E-CONFIRMED |
 | Second factor on the server | `../server/openspec/specs/access-settings/spec.md`, "Sign-in with a second-factor code" | SERVER-SPEC |
 | **Profile removal confirmation** | | |
-| Render and success | `profileRemove.spec.ts:64, 74` | E2E-CONFIRMED |
+| Render and success (by screenshot) | `profileRemove.spec.ts:64, 74` | E2E-CONFIRMED |
+| Wording: disabling, not deleting | `packages/login/public/locales/en/Confirm.json:8-12` | CODE-ONLY |
 | Self-deletion on the server | `../server/openspec/specs/people-and-groups/spec.md`, "Closing one's own profile through the confirmation link" | SERVER-SPEC |
 
 ## Left out of the spec

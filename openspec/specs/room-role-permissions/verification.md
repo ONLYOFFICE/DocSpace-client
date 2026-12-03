@@ -29,13 +29,13 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | **The members list of a room** | | |
 | Groups of administrators, groups, users, guests, expected; paging | `packages/shared/components/share/Share.helpers.tsx:633-732`; `Members/index.tsx:306-430` | CODE-ONLY |
 | Plain role without `canEditAccess`; template without roles | `packages/shared/components/share/sub-components/User.tsx:311-348`; `Members/sub-components/User.tsx:109-110` | CODE-ONLY |
-| Members view of a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:204` | UNIT-CONFIRMED |
+| Members view of a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:225` | UNIT-CONFIRMED |
 | **Changing a member's role** | | |
 | Saved with `Common:AccessRightsChanged`; same role ignored; server error shown | `Members/sub-components/User.tsx:137-165, 205-206` | CODE-ONLY |
 | Forms-blocking change confirmed and forced | `Members/sub-components/User.tsx:148-152` | CODE-ONLY |
 | Role change refused | `Members/__tests__/Members.accessRefusal.test.tsx:219, 233, 251` | UNIT-CONFIRMED |
 | **Removing a member** | | |
-| Ordinary room: removed without a confirmation, also from a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:213, 228, 272` | UNIT-CONFIRMED |
+| Ordinary room: removed without a confirmation, also from a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:293, 308, 352` | UNIT-CONFIRMED |
 | Removal refused | `Members/__tests__/Members.accessRefusal.test.tsx:201` | UNIT-CONFIRMED |
 | **Repeating invitations** | | |
 | Resend icon for `EditAccess`; `resendEmailInvitations`; success toast | `Members/sub-components/User.tsx:105-135` | CODE-ONLY |

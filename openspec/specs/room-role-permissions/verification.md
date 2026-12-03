@@ -33,10 +33,10 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | **Changing a member's role** | | |
 | Saved with `Common:AccessRightsChanged`; same role ignored; server error shown | `Members/sub-components/User.tsx:137-165, 205-206` | CODE-ONLY |
 | Forms-blocking change confirmed and forced | `Members/sub-components/User.tsx:148-152` | CODE-ONLY |
-| Role change refused | `Members/__tests__/Members.accessRefusal.test.tsx:219, 233, 251` | UNIT-CONFIRMED |
+| Role change refused: the server's error shown, as in any room; its test went with the private-room refusal text (`173fc77d3ee`) | `Members/sub-components/User.tsx:155-156` | CODE-ONLY |
 | **Removing a member** | | |
 | Ordinary room: removed without a confirmation, also from a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:293, 308, 352` | UNIT-CONFIRMED |
-| Removal refused | `Members/__tests__/Members.accessRefusal.test.tsx:201` | UNIT-CONFIRMED |
+| Removal refused: the server's error shown, as in any room; removal is a role change to no access | `Members/sub-components/User.tsx:155-156, 201` | CODE-ONLY |
 | **Repeating invitations** | | |
 | Resend icon for `EditAccess`; `resendEmailInvitations`; success toast | `Members/sub-components/User.tsx:105-135` | CODE-ONLY |
 | **Room menus follow the role in the room** | | |

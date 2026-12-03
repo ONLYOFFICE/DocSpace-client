@@ -27,7 +27,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Role lowered to the highest allowed, with the warning | `panel/utils/index.js:82-87`; `panel/utils/__tests__/makeFreeRole.test.ts` | UNIT-CONFIRMED |
 | **Inviting guests** | | |
 | Invite as guest; link description for guests or members | `panel/sub-components/InviteInput.js:585, 653-654`; `panel/sub-components/ExternalLinks.js:168-175` | CODE-ONLY |
-| From the portal's `allowInvitingGuests`; no guests and no invitation link in a private room or an AI project | `panel/sub-components/InviteInput.js:120-125, 796-797`; `panel/index.js:929-930` | CODE-ONLY |
+| From the portal's `allowInvitingGuests`; no guests and no invitation link in a private room or an AI project | `panel/sub-components/InviteInput.js:120-125, 796-797`; `panel/index.js:930-931` | CODE-ONLY |
 | Who may invite guests | `../server/openspec/specs/invitations/spec.md`, "Room invitation by email" | SERVER-SPEC |
 | **Invitation link of a room** | | |
 | Create | `rooms-invite.spec.ts:63-106` | E2E-CONFIRMED |

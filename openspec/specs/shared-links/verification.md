@@ -109,7 +109,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Opening a room link in the browser** | | |
 | Key validated; Ok shows contents, signed-in user taken to the room; Invalid/Expired error page; ExternalAccessDenied to sign-in with return | `packages/client/src/pages/PublicRoom/index.js:70-139`; `packages/client/src/store/PublicRoomStore.ts:371-409` | CODE-ONLY |
 | Password form: empty refused, wrong password `Common:IncorrectPassword`, success continues | `packages/shared/pages/PublicRoom/PublicRoomPasswordForm/PublicRoomPasswordForm.test.tsx:110, 123, 147, 173`; `packages/client/src/pages/PublicRoom/sub-components/RoomPassword.js:40` | UNIT-CONFIRMED |
-| The password check and its status; a room reached through its link (the statuses of an invalid or expired key and the redirect of an anonymous visitor are not in the server specs) | `../server/openspec/specs/files-settings/spec.md`, "Unlocking a password-protected link"; `../server/openspec/specs/room-types/spec.md`, "A room reached through its link joins the caller's lists" | SERVER-SPEC |
+| The password check and its status; a room reached through its link; `ExternalAccessDenied` answered to an anonymous visitor once existing links are blocked, shown there for a file link (the statuses of an invalid or expired key are not in the server specs) | `../server/openspec/specs/files-settings/spec.md`, "Unlocking a password-protected link"; `../server/openspec/specs/room-types/spec.md`, "A room reached through its link joins the caller's lists"; `../server/openspec/specs/file-sharing/spec.md`, "Portal-wide external sharing switches" (scenario "Existing link blocked") | SERVER-SPEC |
 
 ## Left out of the spec
 

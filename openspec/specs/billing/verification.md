@@ -35,25 +35,25 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Overview** | | |
 | Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:177, 220, 248, 263, 285, 334, 349, 371` | E2E-CONFIRMED |
 | **Tariff plan** | | |
-| Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:115, 208, 232, 259, 352` | E2E-CONFIRMED |
-| Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:472, 513, 967, 986` | E2E-CONFIRMED |
+| Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:115, 258, 282, 309, 402` | E2E-CONFIRMED |
+| Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:522, 563, 1279, 1298` | E2E-CONFIRMED |
 | **Paying for a plan** | | |
-| Short balance becomes a top-up; inactive card to checkout or wallet | `plan:148, 554, 585` | E2E-CONFIRMED |
-| First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:613, 646, 762` | E2E-CONFIRMED |
+| Short balance becomes a top-up; inactive card to checkout or wallet | `plan:198, 604, 729` | E2E-CONFIRMED |
+| First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:813, 846, 962` | E2E-CONFIRMED |
 | Checkout on the server | `server`, "Buying a plan through the hosted checkout"; "Changing the subscription quantity" | SERVER-SPEC |
 | **Moving a subscription to wallet billing** | | |
-| Refund covers the plan; short refund named; confirm sends the count | `plan:847, 890, 926` | E2E-CONFIRMED |
+| Refund covers the plan; short refund named; confirm sends the count | `plan:1047, 1090, 1160` | E2E-CONFIRMED |
 | **Payment methods that settle later** | | |
 | Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:220, 619, 648` | E2E-CONFIRMED |
-| Purchases become top-ups; dialog closes when the checkout opens | `plan:167, 313, 680, 715, 831`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
-| Transfer flow on return; activation left for later | `complete:680, 733` | E2E-CONFIRMED |
+| Purchases become top-ups; dialog closes when the checkout opens | `plan:217, 363, 880, 915, 1031`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
+| Transfer flow on return; activation left for later | `complete:713, 766` | E2E-CONFIRMED |
 | **Wallet** | | |
 | No auto top-up before a first top-up; thresholds; running top-up | `wallet:199, 249, 271` | E2E-CONFIRMED |
 | History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:292, 311, 331, 345, 368, 396, 426, 475, 522` | E2E-CONFIRMED |
-| Report follows the filter; socket refresh; spend links to Usage | `wallet:807, 841, 877` | E2E-CONFIRMED |
+| Report follows the filter; socket refresh; spend links to Usage | `wallet:801, 835, 871` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
-| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:606, 676, 713, 755, 778` | E2E-CONFIRMED |
+| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:606, 676, 713, 749, 772` | E2E-CONFIRMED |
 | Upcoming payments, nothing scheduled, direct address | `wallet:544, 581, 597` | E2E-CONFIRMED |
 | Top-up and automatic top-up on the server | `server`, "Wallet top-up"; "Automatic top-up settings" | SERVER-SPEC |
 | **Promo credits and codes** | | |
@@ -87,7 +87,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:152, 187, 217, 247, 264, 282, 304` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
-| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:157, 198, 233, 250, 270, 304, 341, 388, 417, 461, 485, 510, 534, 562, 588, 614, 637, 653, 668` | E2E-CONFIRMED |
+| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:157, 198, 233, 250, 270, 304, 341, 421, 450, 494, 518, 543, 567, 595, 621, 647, 670, 686, 701` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
 | Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:194, 207, 220, 233, 246` | E2E-CONFIRMED |
 | Sidebar of two pages; read-only wallet; hidden pages back to the tariff page | `access:317, 350, 374` | E2E-CONFIRMED |

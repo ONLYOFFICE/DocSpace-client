@@ -112,7 +112,7 @@ The editor SHALL pass the base64-encoded DEK, a crypto engine identifier and the
 - **THEN** the DEK is not part of the signed payload, and the Document Server accepts the configuration with the DEK beside it
 
 ### Requirement: Editor not mounted until keys are ready
-For an encrypted file, the editor SHALL NOT mount the document editor component until the key flow reports the ready state. It SHALL show a message of its own for each state the flow ends in, with an action where the step can be repeated: Common:UnlockKey after a dismissed unlock and Common:TryAgain after a failed request.
+For an encrypted file, the editor SHALL NOT mount the document editor component until the key flow reports the ready state. It SHALL show a message of its own for each state the flow ends in, with an action where the step can be repeated: Common:UnlockKey after a dismissed unlock, Common:TryAgain after a failed request and Common:GenerateNewKey for a user without a key.
 
 #### Scenario: Keys loading
 - **WHEN** the key flow is loading or unlocking
@@ -136,7 +136,7 @@ For an encrypted file, the editor SHALL NOT mount the document editor component 
 
 #### Scenario: No key
 - **WHEN** the key flow ends in the no-key state
-- **THEN** the page shows Common:EncryptionKeysNotConfigured, no button and no editor component
+- **THEN** a dialog titled Common:EncryptedFileNoKeyTitle shows Common:EncryptedFileNoKeyText with the actions Common:GenerateNewKey and Common:CloseButton, and no editor component is mounted
 
 #### Scenario: Request failed
 - **WHEN** the key flow ends in the load-failed state
@@ -342,3 +342,22 @@ The editor SHALL send the mention notification of an encrypted file to the porta
 #### Scenario: Mention in a file that is not encrypted
 - **WHEN** a user mentions someone in a comment of a file that is not encrypted
 - **THEN** the notification request carries the comment text as before
+
+### Requirement: Key setup from the editor leads back to the key flow
+The system SHALL open key setup over the page of the editor when a user without a key presses Common:GenerateNewKey in the dialog of an encrypted file, and SHALL run the key flow of the file again once the key is registered, showing the state that flow ends in. When the dialog or key setup is closed without a key, the page SHALL show Common:EncryptionKeysNotConfigured and no editor component. The dialog SHALL NOT offer Common:GenerateNewKey to a guest.
+
+#### Scenario: Key created
+- **WHEN** the user completes key setup opened from the dialog
+- **THEN** the key flow runs again without a page reload, and the page shows the editor when the flow is ready or the message of the state it ends in, such as Common:EncryptedFileNoAccessYet
+
+#### Scenario: Dialog closed
+- **WHEN** the user presses Common:CloseButton in the dialog
+- **THEN** the dialog closes, the page shows Common:EncryptionKeysNotConfigured and no editor component is mounted
+
+#### Scenario: Key setup closed before its last step
+- **WHEN** the user opens key setup from the dialog and closes it before the last step
+- **THEN** no key is registered and the page shows Common:EncryptionKeysNotConfigured
+
+#### Scenario: Guest
+- **WHEN** a guest without a key opens an encrypted file
+- **THEN** the page shows Common:EncryptionKeysNotConfigured and no action that creates a key

@@ -3,7 +3,7 @@
   "content": "Share agent",
   "content_en_sha1_hash": "7bdf7d08e7f85d395c9ffb3a8a55c6697e89f775",
   "created_at": "2026-11-27T15:01:21.525Z",
-  "updated_at": "2026-12-01T11:28:30.854Z",
+  "updated_at": "2026-12-02T16:00:44.453Z",
   "comment": {
     "text": "",
     "is_auto": false,
@@ -18,13 +18,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 946,
+      "line_number": 955,
       "context": "? getAgentRights(selectedFolder)\n : null;\n const showShareAgent = !!agentRights?.share;\n \n const navigationButtonLabel = showShareAgent\n ? t(\"Common:ShareAgent\")\n : showNavigationButton\n ? isFormRoomRoot\n ? t(\"Files:ShareSpace\")\n : t(\"Files:ShareRoom\")\n : null;",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 500,
+      "line_number": 520,
       "context": "disabled: false,\n },\n {\n id: \"option_invite-users-to-room\",\n key: \"invite-users-to-room\",\n label: isAgent ? t(\"Common:ShareAgent\") : t(\"Common:InviteContacts\"),\n icon: PersonReactSvgUrl,\n onClick: () => self.onClickInviteUsers(item.id, item.roomType),\n disabled: false,\n },\n {",
       "module": "/packages/client"
     }

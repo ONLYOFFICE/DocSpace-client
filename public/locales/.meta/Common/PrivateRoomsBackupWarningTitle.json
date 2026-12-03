@@ -1,14 +1,14 @@
 {
   "key_path": "PrivateRoomsBackupWarningTitle",
-  "content": "Private rooms are not backed up",
-  "content_en_sha1_hash": "49aa7d41bbef12f32069e53ade3a0629e43e8c74",
-  "created_at": "2026-11-06T11:19:15.755Z",
-  "updated_at": "2026-11-09T17:07:35.054Z",
+  "content": "Encrypted rooms are not backed up",
+  "content_en_sha1_hash": "9ad7ae34cb238e957adaab86715fa0dc1532c04d",
+  "created_at": "2026-12-02T10:00:49.889Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Bold first line of the grey information bar on the Data backup, Automatic backup and Restore pages of the portal settings, shown only while private (end-to-end encrypted) rooms are available; the line under it is Common:PrivateRoomsBackupWarning. A short statement, not a sentence with a period, telling administrators that private rooms are left out of backups.",
+    "text": "Bold first line of the grey information bar on the Data backup, Automatic backup and Restore pages of the portal settings, shown only while encrypted rooms are available; the line under it is Common:PrivateRoomsBackupWarning. A short statement, not a sentence with a period, telling administrators that encrypted rooms are left out of backups.",
     "is_auto": true,
-    "updated_at": "2026-11-06T11:20:44.054Z",
-    "model": "claude-fable-5-1"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

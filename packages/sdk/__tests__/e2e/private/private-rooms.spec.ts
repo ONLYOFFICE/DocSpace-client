@@ -373,7 +373,7 @@ const chooseTransfer = async (
  */
 const pickRoom = async (
   page: Page,
-  section: "Rooms" | "Private",
+  section: "Rooms" | "Encrypted rooms",
   roomTitle: string,
   submit: string,
   folderTitle?: string,
@@ -616,7 +616,7 @@ test.describe("(private) — rooms list & unlock", () => {
 
     const header = page.locator(".header-container");
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toBeVisible();
     await expect(page.getByText("Rooms E2E")).toHaveCount(0);
   });
@@ -640,7 +640,7 @@ test.describe("(private) — rooms list & unlock", () => {
       header.getByRole("heading", { name: "Archive", exact: true }),
     ).toBeVisible();
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toHaveCount(0);
   });
 
@@ -1310,7 +1310,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
   // The Rooms list holds no private room on the server, so the destination
   // room is reached through the Private entry at the picker's root.
   // Spec: private-rooms/sdk-surface, "SDK copy picker lists private rooms under a Private entry"
-  test("Copy into another private room", async ({
+  test("Copy into another encrypted room", async ({
     page,
     baseUrl,
     port,
@@ -1322,7 +1322,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await openRoom(page, baseUrl);
 
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
-    await pickRoom(page, "Private", SECOND_ROOM_TITLE, "Copy here");
+    await pickRoom(page, "Encrypted rooms", SECOND_ROOM_TITLE, "Copy here");
     await unlock(page);
 
     await expect.poll(() => secondRoom!.getFiles().length).toBe(1);
@@ -1348,7 +1348,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
     await pickRoom(
       page,
-      "Private",
+      "Encrypted rooms",
       SECOND_ROOM_TITLE,
       "Copy here",
       SECOND_ROOM_FOLDER.title,
@@ -1412,7 +1412,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
       if (option === "copy") {
         await picker.getByText("Apps", { exact: true }).first().click();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);
-        await item("Private").first().click();
+        await item("Encrypted rooms").first().click();
         await item(SECOND_ROOM_TITLE).click();
         await expect(item(SECOND_ROOM_FOLDER.title)).toBeVisible();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);
@@ -1604,8 +1604,10 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(
       page.getByRole("progressbar", { name: "Re-encrypting files" }),
     ).toBeVisible();
-    await expect(page.getByTestId("invite_panel_send_button")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
+    // The panel closes once the invitation is answered; the re-wrap goes on.
+    await expect(
+      page.getByRole("dialog", { name: "Invite", exact: true }),
+    ).toBeHidden();
     releaseKeyWrites();
     await expect
       .poll(() => keyHolders(room, MEMO.id))
@@ -1613,22 +1615,7 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(page.getByTestId("reencrypt-progress-bar")).toBeHidden();
     expect(members.current!.getMembers().map((m) => m.id)).toEqual([CAROL.id]);
     await expect(page.getByText("Users invited")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result_granted")).toContainText(
-      CAROL.displayName,
-    );
-    await expect(page.getByTestId("invite_panel_result_skipped")).toHaveCount(0);
-    await test.step("Result shown", async () => {
-      const result = page.getByRole("region", { name: "Invitation results" });
-      await expect(result).toBeFocused();
-      await expect(
-        result.getByRole("region", { name: "Invited", exact: true }),
-      ).toContainText(CAROL.displayName);
-    });
-
-    await page.getByTestId("invite_panel_close_button").click();
-
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
-    await expect(page.getByTestId("invite_panel_close_button")).toBeHidden();
+    await expect(page.getByTestId("invite_panel_result")).toHaveCount(0);
   });
 
   test("Invite from the header of an open room", async ({

@@ -34,10 +34,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import {
-  getUniqueFileTitle,
-  isEncryptedCreateExtension,
-} from "../encrypted-create-rules";
+import { isEncryptedCreateExtension } from "../encrypted-create-rules";
 
 describe("isEncryptedCreateExtension", () => {
   it("accepts only the supported template extensions", () => {
@@ -52,32 +49,3 @@ describe("isEncryptedCreateExtension", () => {
   });
 });
 
-describe("getUniqueFileTitle", () => {
-  it("returns the base title when the folder has no clash", () => {
-    expect(getUniqueFileTitle("New document", "docx", [])).toBe("New document");
-    expect(
-      getUniqueFileTitle("New document", "docx", ["Other.docx", "New.xlsx"]),
-    ).toBe("New document");
-  });
-
-  it("appends an index until the name is free", () => {
-    const existing = [
-      "New document.docx",
-      "New document (1).docx",
-      "budget.xlsx",
-    ];
-    expect(getUniqueFileTitle("New document", "docx", existing)).toBe(
-      "New document (2)",
-    );
-  });
-
-  it("compares case-insensitively", () => {
-    expect(getUniqueFileTitle("New document", "docx", ["new document.DOCX"]))
-      .toBe("New document (1)");
-  });
-
-  it("does not clash across different extensions", () => {
-    expect(getUniqueFileTitle("New document", "docx", ["New document.xlsx"]))
-      .toBe("New document");
-  });
-});

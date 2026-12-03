@@ -186,7 +186,7 @@ test.describe("Article Button Sample Plugin", () => {
     baseUrl,
   }) => {
     const pluginLoaded = page.waitForResponse(PLUGIN_REQUEST_URL);
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}/portal-settings/customization/general`);
     await pluginLoaded;
 
     await expect(

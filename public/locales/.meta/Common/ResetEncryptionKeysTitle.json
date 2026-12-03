@@ -1,16 +1,22 @@
 {
   "key_path": "ResetEncryptionKeysTitle",
-  "content": "Reset encryption keys",
-  "content_en_sha1_hash": "87a37d28c6ed66bbe2eb1237635db03f60c69ca8",
-  "created_at": "2026-05-24T17:27:37.214Z",
-  "updated_at": "2026-11-05T16:49:39.987Z",
+  "content": "Reset encryption key",
+  "content_en_sha1_hash": "b94ef45eeae0ad1b4b53e97bd90bcdbbf90d7861",
+  "created_at": "2026-12-02T10:00:55.015Z",
+  "updated_at": "2026-12-02T16:00:45.795Z",
   "comment": {
-    "text": "Dialog title for a confirmation modal that appears when a user initiates the process to reset encryption keys.",
+    "text": "Title of the red warning block at the end of the Keys management tab of the profile, above the Reset key button, and title of the confirmation dialog that button opens. Noun phrase or imperative naming the action: the user's encryption key is removed for good. No period.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:31:22.118Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
+      "line_number": 527,
+      "context": "{reset.available ? (\n // Spec: private-rooms/key-management, \"Reset all keys with a typed token\"\n <div className={styles.resetBlock} data-testid=\"reset_keys_block\">\n <KeyWarningBar\n danger\n title={t(\"Common:ResetEncryptionKeysTitle\")}\n text={t(\"Common:ResetEncryptionKeysHint\")}\n action={\n <Button\n size={ButtonSize.small}\n onClick={reset.request}",
+      "module": "/packages/client"
+    },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/modals/ResetKeysConfirmDialog.tsx",
       "line_number": 93,

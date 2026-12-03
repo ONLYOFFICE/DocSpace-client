@@ -35,6 +35,7 @@
 
 import {
   filesSettingsHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
 } from "./filesSettings";
@@ -43,6 +44,7 @@ import { filesUsedSpaceHandler } from "./filesUsedSpace";
 import {
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
 } from "./folder";
@@ -165,6 +167,7 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
   validatePublicRoomKeyHandler,
@@ -181,6 +184,7 @@ export {
   makeRoomLink,
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
   validatePublicRoomPasswordHandler,

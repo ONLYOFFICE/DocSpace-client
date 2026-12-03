@@ -3,7 +3,7 @@
   "content": "Delete space",
   "content_en_sha1_hash": "6dac23cd3264ab494d2cbeb9417bcdcae84829b3",
   "created_at": "2026-08-17T17:22:45.058Z",
-  "updated_at": "2026-11-27T15:01:39.974Z",
+  "updated_at": "2026-12-02T16:00:45.863Z",
   "comment": {
     "text": "Action label in a context menu for deleting a Form Space.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 1039,
+      "line_number": 1059,
       "context": ": isKnowledgeBase\n ? t(\"Common:DeleteKnowledgeBase\")\n : isSkillSet\n ? t(\"Common:DeleteSkillSet\")\n : isFormSpace\n ? t(\"Common:DeleteFormSpace\")\n : t(\"Common:DeleteRoom\")\n : t(\"Common:Delete\"),\n icon: item.isRoom ? RemoveOutlineSvgUrl : TrashReactSvgUrl,\n onClick: () => self.onDelete(item, t),\n disabled: item.isTemplate ? !isTemplateOwner : false,",
       "module": "/packages/client"
     }

@@ -50,14 +50,14 @@ import {
   getDefaultFileTestIdPrefix,
 } from "SRC_DIR/helpers/filesUtils";
 import { runEncryptedFileCreation } from "SRC_DIR/helpers/encryptedFileCreation";
-import {
-  getDisplayFileNames,
-  getUniqueFileTitle,
-} from "@docspace/shared/services/private-room/encrypted-create-rules";
 
 import { getTitleWithoutExtension } from "@docspace/shared/utils";
 import { frameCallEvent } from "@docspace/shared/utils/common";
 import { CryptoError } from "@docspace/shared/services/encryption/errors";
+import {
+  requireUnlock,
+  SecretStorage,
+} from "@docspace/shared/services/encryption/secret-storage";
 import { getEncryptionErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
 import Dialog from "./sub-components/Dialog";
 
@@ -104,7 +104,6 @@ const CreateEvent = ({
   getUserEncryptionKeys,
   isKeyListUnreadable,
   encryptionRoomId,
-  filesList,
   fetchFiles,
   openDocEditor,
   isInstructionsRoom,
@@ -388,21 +387,13 @@ const CreateEvent = ({
   // Spec: private-rooms/file-operations, "One create action makes one file"
   React.useEffect(() => {
     const defaultName = getDefaultFileName(extension);
-    const suggestedName =
-      isPrivacy && extension
-        ? getUniqueFileTitle(
-            defaultName,
-            extension,
-            getDisplayFileNames(filesList ?? []),
-          )
-        : defaultName;
 
     if (title) {
       const item = { fileExst: extension, title };
 
       setStartValue(getTitleWithoutExtension(item, fromTemplate));
     } else {
-      setStartValue(suggestedName);
+      setStartValue(defaultName);
     }
 
     // A skill is not named in this dialog and filled in elsewhere: "New
@@ -418,13 +409,34 @@ const CreateEvent = ({
 
     if (!extension) return setEventDialogVisible(true);
 
-    if (!keepNewFileName && !withoutDialog) {
-      setEventDialogVisible(true);
+    const start = () => {
+      if (!keepNewFileName && !withoutDialog) {
+        setEventDialogVisible(true);
+      } else {
+        onSaveRef.current(null, title || defaultName);
+      }
+    };
+
+    // Spec: private-rooms/file-operations, "Create new file in a private room"
+    // The key is unlocked before the name dialog, so Create opens the editor
+    // tab within its own click and no popup blocker stops it.
+    const userId = isPrivacy ? getUserEncryptionKeys().userId : null;
+    let active = true;
+
+    if (userId && !SecretStorage.getCached(userId)) {
+      requireUnlock(userId)
+        .catch(() => null)
+        .then((identity) => {
+          if (!active) return;
+          if (identity) start();
+          else onCloseAction();
+        });
     } else {
-      onSaveRef.current(null, title || suggestedName);
+      start();
     }
 
     return () => {
+      active = false;
       setEventDialogVisible(false);
     };
   }, [extension, title, fromTemplate, withoutDialog]);
@@ -469,7 +481,6 @@ export default inject(
 
       setIsUpdatingRowItem,
       setCreatedItem,
-      files,
       fetchFiles,
       openDocEditor,
     } = filesStore;
@@ -544,7 +555,6 @@ export default inject(
       getUserEncryptionKeys,
       isKeyListUnreadable,
       encryptionRoomId,
-      filesList: files,
       fetchFiles,
       openDocEditor,
       isInstructionsRoom: roomType === RoomsType.InstructionsRoom,

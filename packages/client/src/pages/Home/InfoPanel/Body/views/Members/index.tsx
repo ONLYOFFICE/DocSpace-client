@@ -54,6 +54,14 @@ import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import InfoPanelViewLoader from "@docspace/shared/skeletons/info-panel/body";
 import { GENERAL_LINK_HEADER_KEY } from "@docspace/shared/constants";
 import { createExternalLink } from "@docspace/shared/api/rooms";
+import {
+  PRIVATE_ROOM_ADDITIONAL_LINKS_LIMIT,
+  canManagePrivateRoomLinks,
+  refreshPrivateLinksReadiness,
+  shareLinkSecretsWithManagers,
+  showsArchivedPrivateRoomLinks,
+} from "@docspace/shared/services/private-room/private-links";
+import type { TFileLink } from "@docspace/shared/api/files/types";
 import MembersList from "@docspace/shared/components/share/sub-components/List";
 
 import PlusIcon from "PUBLIC_DIR/images/plus.react.svg?url";
@@ -102,6 +110,8 @@ const Members = ({
   isExternalShareRestricted,
   defaultShareLinkInternal,
   hasExternalLinks,
+  setLinkParams,
+  setEditLinkPanelIsVisible,
 }: MembersProps) => {
   const { t } = useTranslation([
     "InfoPanel",
@@ -122,8 +132,45 @@ const Members = ({
     scrollToTop();
   }, [isMembersPanelUpdating, scrollToTop]);
 
+  const isPrivateRoom = infoPanelSelection?.private === true;
+  const [, setLinksReadiness] = React.useState(0);
+
+  // Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"
+  useEffect(() => {
+    if (!isPrivateRoom || !isPublicRoomType || !infoPanelSelection) return;
+    const links = [primaryLink, ...(additionalLinks ?? [])].filter(
+      (link): link is TFileLink => !!link,
+    );
+    void shareLinkSecretsWithManagers(infoPanelSelection, links, selfId ?? "");
+    // The rows read whether a link is ready when they render.
+    void refreshPrivateLinksReadiness(infoPanelSelection, links).then(() =>
+      setLinksReadiness((version) => version + 1),
+    );
+  }, [
+    isPrivateRoom,
+    isPublicRoomType,
+    infoPanelSelection,
+    primaryLink,
+    additionalLinks,
+    selfId,
+  ]);
+
   const onAddNewLink = async () => {
     const roomId = infoPanelSelection!.id;
+
+    // A link to a private room needs a password, which the settings of the
+    // link ask for before it is made.
+    // Spec: private-rooms/room-membership, "A link without a password is limited to one file to view"
+    if (isPrivateRoom) {
+      setEditLinkPanelIsVisible!(true);
+      setLinkParams!({
+        link: { sharedTo: { primary: !primaryLink } } as TFileLink,
+        item: infoPanelSelection!,
+        privateLinkUserId: selfId,
+        updateLink: setExternalLink,
+      });
+      return;
+    }
 
     try {
       if (isPublicRoom || primaryLink) {
@@ -160,23 +207,36 @@ const Members = ({
   const getPublicRoomItems = () => {
     const publicRoomItems = [];
 
-    const countCanCreateLink = Math.max(
-      0,
-      (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) +
-        (infoPanelSelection?.shareSettings?.PrimaryExternalLink ?? 0) -
-        1,
-    );
+    // A private room reports no link settings of its own.
+    const countCanCreateLink = isPrivateRoom
+      ? PRIVATE_ROOM_ADDITIONAL_LINKS_LIMIT
+      : Math.max(
+          0,
+          (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) +
+            (infoPanelSelection?.shareSettings?.PrimaryExternalLink ?? 0) -
+            1,
+        );
 
     const canAddLink =
+      isPrivateRoom ||
       (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) > 0;
+
+    // An archived private room reports no right to change its access, and
+    // its links are not primary ones.
+    const isArchivedPrivateRoom =
+      isPrivateRoom && showsArchivedPrivateRoomLinks(infoPanelSelection);
 
     if (
       isPublicRoomType &&
-      infoPanelSelection?.security.EditAccess &&
+      (infoPanelSelection?.security.EditAccess || isArchivedPrivateRoom) &&
       !searchValue &&
       !isTemplate
     ) {
-      if (!isArchiveFolder || primaryLink) {
+      if (
+        !isArchiveFolder ||
+        primaryLink ||
+        (isArchivedPrivateRoom && additionalLinks?.length)
+      ) {
         publicRoomItems.push(
           <div
             className={styles.linksBlock}
@@ -469,6 +529,7 @@ export default inject(
     treeFoldersStore,
     dialogsStore,
     infoPanelStore,
+    filesSettingsStore,
   }: TStore) => {
     const {
       infoPanelRoomSelection,
@@ -486,8 +547,11 @@ export default inject(
       publicRoomStore;
 
     const { isArchiveFolderRoot } = treeFoldersStore;
-    const { setTemplateAccessSettingsVisible: setAccessSettingsIsVisible } =
-      dialogsStore;
+    const {
+      setTemplateAccessSettingsVisible: setAccessSettingsIsVisible,
+      setLinkParams,
+      setEditLinkPanelIsVisible,
+    } = dialogsStore;
 
     const { id } = selectedFolderStore;
 
@@ -498,8 +562,19 @@ export default inject(
     const isCustomRoom = roomType === RoomsType.CustomRoom;
     const isPrivateRoom = !!infoPanelRoomSelection?.private;
 
-    const isPublicRoomType =
-      !isPrivateRoom && (isPublicRoom || isCustomRoom || isFormRoom);
+    // Spec: private-rooms/room-membership, "No public sharing for private rooms":
+    // a private room shows its links to who manages them, and only a Custom
+    // room has links to itself.
+    const isPublicRoomType = isPrivateRoom
+      ? canManagePrivateRoomLinks(
+          infoPanelRoomSelection,
+          filesSettingsStore.privateRoomLinks,
+        ) ||
+        showsArchivedPrivateRoomLinks(
+          infoPanelRoomSelection,
+          filesSettingsStore.privateRoomLinks,
+        )
+      : isPublicRoom || isCustomRoom || isFormRoom;
 
     const { isRootFolder } = selectedFolderStore;
     const {
@@ -535,6 +610,8 @@ export default inject(
       isRootFolder,
       isExternalShareRestricted,
       defaultShareLinkInternal,
+      setLinkParams,
+      setEditLinkPanelIsVisible,
     };
   },
 )(observer(Members));

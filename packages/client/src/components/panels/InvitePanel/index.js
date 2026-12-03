@@ -80,11 +80,14 @@ import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
 import PaidQuotaLimitError from "SRC_DIR/components/PaidQuotaLimitError";
 import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
 import { fixAccess } from "./utils";
-import { useMissingKeyMarks } from "./useMissingKeyMarks";
+import {
+  MissingKeyContext,
+  useMissingKeyIds,
+  useMissingKeyMarks,
+} from "./useMissingKeyMarks";
 import ExternalLinks from "./sub-components/ExternalLinks";
 import InviteInput from "./sub-components/InviteInput";
 import ItemsList from "./sub-components/ItemsList";
-import InviteResult from "./sub-components/InviteResult";
 import LinkSettingsPanel from "../LinkSettingsPanel";
 import { copyShareLink } from "@docspace/shared/utils/copy";
 import { getDefaultAccessUser } from "@docspace/shared/utils/getDefaultAccessUser";
@@ -150,11 +153,8 @@ const InvitePanel = ({
   const [hasErrors, setHasErrors] = useState(false);
   const [shareLinks, setShareLinks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [inviteOutcome, setInviteOutcome] = useState(null);
   // Spec: private-rooms/room-membership, "An invitation that invited nobody keeps the invite form"
   const [notInvited, setNotInvited] = useState([]);
-  // Counts sends and closes, so a re-wrap that ends after a close shows nothing.
-  const sendRunRef = useRef(0);
   const [externalLinksVisible, setExternalLinksVisible] = useState(false);
   const [scrollAllPanelContent, setScrollAllPanelContent] = useState(false);
   const [activeLink, setActiveLink] = useState({});
@@ -180,8 +180,6 @@ const InvitePanel = ({
   const { isRTL } = useInterfaceDirection();
 
   const onClose = () => {
-    sendRunRef.current += 1;
-    setInviteOutcome(null);
     setNotInvited([]);
     setInviteLanguage({ key: "", label: "" });
     setInfoPanelIsMobileHidden(false);
@@ -596,12 +594,12 @@ const InvitePanel = ({
           parentId: selectedRoom?.parentId,
         });
       }
-      const showsResult =
+      const endsPrivateInvite =
         isPrivateInvite &&
         ((identity && invitedMembers.length > 0) ||
           refusedNonUsers.length > 0);
 
-      if (!showsResult) {
+      if (!endsPrivateInvite) {
         setIsLoading(false);
         onClose();
       }
@@ -617,14 +615,20 @@ const InvitePanel = ({
         );
       });
 
-      if (showsResult && newMembers.length === 0) {
+      if (endsPrivateInvite && newMembers.length === 0) {
         setIsLoading(false);
         setNotInvited(notInvitedReasons(t, verification.skipped, refused));
         return;
       }
 
-      if (showsResult) {
-        const run = ++sendRunRef.current;
+      if (endsPrivateInvite) {
+        // Spec: private-rooms/room-membership, "Refused invitees are named after the invitation"
+        setIsLoading(false);
+        onClose();
+        notInvitedReasons(t, [], refused).forEach((text) =>
+          toastr.warning(text),
+        );
+
         const operationId = uniqueid("operation_");
 
         updateInfoPanelMembers();
@@ -634,7 +638,8 @@ const InvitePanel = ({
           operationId,
         });
 
-        let outcome = null;
+        // The re-wrap goes on after the panel closed; its notices say
+        // Common:UsersInvited or name the invitees the key check left out.
         const notices = await rewrapForInvitedMembers({
           t,
           roomId,
@@ -648,25 +653,8 @@ const InvitePanel = ({
               ...progress,
               operationId,
             }),
-          onOutcome: (value) => {
-            outcome = value;
-          },
         });
-        // The open panel names the invitees left out itself; the end of the
-        // re-wrap is still announced. A closed panel shows nothing.
-        const showsOutcome = run === sendRunRef.current;
-        notices
-          .filter((notice) => !showsOutcome || !notice.namesLeftOut)
-          .forEach(({ level, text }) => toastr[level](text));
-
-        setIsLoading(false);
-        if (showsOutcome) {
-          setInviteOutcome(
-            outcome
-              ? { ...outcome, refused }
-              : { granted: [], pending: [], skipped: [], refused },
-          );
-        }
+        notices.forEach(({ level, text }) => toastr[level](text));
         return;
       }
 
@@ -705,8 +693,6 @@ const InvitePanel = ({
   };
 
   const hasInvitedUsers = !!inviteItems.length;
-  const canInviteAgain =
-    !!inviteOutcome?.skipped.length || !!inviteOutcome?.refused?.length;
 
   const removeExist = (items) => {
     const filtered = items.reduce((unique, current) => {
@@ -722,19 +708,6 @@ const InvitePanel = ({
     if (items.length > filtered.length) toastr.warning(t("Common:UsersAlreadyAdded"));
 
     return filtered;
-  };
-
-  const onInviteAgain = () => {
-    const skippedIds = new Set([
-      ...inviteOutcome.skipped.map((member) => member.id),
-      ...(inviteOutcome.refused ?? []).map(({ member }) => member.id),
-    ]);
-    setInviteItems(
-      inviteItems.filter(
-        (item) => skippedIds.has(item.id) || skippedIds.has(item.email),
-      ),
-    );
-    setInviteOutcome(null);
   };
 
   const onCloseLinkSettingsPanel = () => {
@@ -958,6 +931,7 @@ const InvitePanel = ({
     !isPrivateRoom && roomType !== RoomsType.AiProjectRoom;
   // Spec: private-rooms/room-membership, "People without a key are marked before the invitation is sent"
   const getItemMarks = useMissingKeyMarks({ roomId, isPrivateRoom, t });
+  const missingKeyIds = useMissingKeyIds(getItemMarks, inviteItems);
 
   const bodyInvitePanel = useMemo(() => {
     return (
@@ -1133,11 +1107,7 @@ const InvitePanel = ({
       withBodyScroll
       isInvitePanelLoader
       id="invite_panel_modal"
-      aria-label={
-        inviteOutcome
-          ? t("Common:EncryptedInviteResultTitle")
-          : t("Common:Invite")
-      }
+      aria-label={t("Common:Invite")}
     >
       {!hideSelector && addUsersPanelVisible ? (
         <ModalDialog.Container>
@@ -1206,13 +1176,7 @@ const InvitePanel = ({
 
       <ModalDialog.Header>
         <div className={styles.invitePanelHeader}>
-          {inviteOutcome ? (
-            t("Common:EncryptedInviteResultTitle")
-          ) : (
-            <>
-              {t("Common:Invite")} {roomId === -1 ? currentAccess?.label : ""}
-            </>
-          )}
+          {t("Common:Invite")} {roomId === -1 ? currentAccess?.label : ""}
           {roomId === -1 ? (
             <HelpButton
               tooltipMaxWidth="448px"
@@ -1262,22 +1226,11 @@ const InvitePanel = ({
           >
             {t("Common:InviteRoomLoadFailed")}
           </Text>
-        ) : inviteOutcome ? (
-          <InviteResult t={t} outcome={inviteOutcome} />
         ) : (
           <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
-            <div
-              role="status"
-              data-testid="invite_panel_not_invited"
-              className={notInvited.length ? styles.notInvited : undefined}
-            >
-              {notInvited.map((reason) => (
-                <Text key={reason} fontSize="13px" fontWeight={600}>
-                  {reason}
-                </Text>
-              ))}
-            </div>
-            {bodyInvitePanel}
+            <MissingKeyContext.Provider value={missingKeyIds}>
+              {bodyInvitePanel}
+            </MissingKeyContext.Provider>
           </PrivateRoomInviteContext.Provider>
         )}
       </ModalDialog.Body>
@@ -1292,31 +1245,20 @@ const InvitePanel = ({
             label={t("Common:CloseButton")}
             testId="invite_panel_close_button"
           />
-        ) : inviteOutcome ? (
-          <>
-            {canInviteAgain ? (
-              <Button
-                className="invite-again"
-                scale
-                size="normal"
-                primary
-                onClick={onInviteAgain}
-                label={t("Common:InviteAgain")}
-                testId="invite_panel_invite_again_button"
-              />
-            ) : null}
-            <Button
-              className="close-button"
-              scale
-              size="normal"
-              primary={!canInviteAgain}
-              onClick={onClose}
-              label={t("Common:CloseButton")}
-              testId="invite_panel_close_button"
-            />
-          </>
         ) : (
-          <>
+          <div className={styles.footerColumn}>
+            <div
+              role="status"
+              data-testid="invite_panel_not_invited"
+              className={notInvited.length ? styles.notInvited : undefined}
+            >
+              {notInvited.map((reason) => (
+                <Text key={reason} fontSize="13px" fontWeight={600}>
+                  {reason}
+                </Text>
+              ))}
+            </div>
+            <div className={styles.footerButtons}>
             <Button
               className="send-invitation"
               scale
@@ -1337,7 +1279,8 @@ const InvitePanel = ({
               isDisabled={isLoading}
               testId="invite_panel_cancel_button"
             />
-          </>
+            </div>
+          </div>
         )}
       </ModalDialog.Footer>
     </ModalDialog>

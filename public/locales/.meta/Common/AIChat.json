@@ -3,7 +3,7 @@
   "content": "AI Chat",
   "content_en_sha1_hash": "81cefbaa610fdd5ac7a58a071fcea75d7e9af3d6",
   "created_at": "2025-11-25T11:53:02.411Z",
-  "updated_at": "2026-12-01T08:27:47.223Z",
+  "updated_at": "2026-12-02T16:00:44.438Z",
   "comment": {
     "text": "Name of the AI Chat feature and of the AI Chat section (formerly \"AI rooms\") holding Instructions and Knowledge rooms: sidebar item, section header, folder title, dashboard card, default-page option, quick-action label. Noun phrase, no trailing punctuation.",
     "is_auto": true,
@@ -25,7 +25,7 @@
     },
     {
       "file_path": "/packages/client/src/components/ClientArticleSidebar/index.tsx",
-      "line_number": 846,
+      "line_number": 827,
       "context": "// one - the server never archives these rooms. The bare `/ai-rooms` is\n // the Rooms app's SDK frame page: the section lives on the nested paths.\n if (aiHubFolder && aiServicesEnabled) {\n mainItems.push({\n id: \"ai-chat\",\n label: t(\"Common:AIChat\"),\n icon: CatalogAiChatReactSvgUrl,\n onClick: openAiChatPage(\"chat\"),\n ...sectionBadge(aiHubFolder.id, newCount(aiHubFolder)),\n children: [\n // The conversations have no icon: their titles start under the",
       "module": "/packages/client"
     },
@@ -43,14 +43,20 @@
     },
     {
       "file_path": "/packages/client/src/pages/Dashboard/hooks/useModuleItems.tsx",
-      "line_number": 285,
+      "line_number": 275,
       "context": "// the section; it has no onboarding tour.\n if (isAiHubAvailable) {\n items.push({\n id: \"ai-hub\",\n icon: <CatalogRoomsIcon />,\n title: t(\"Common:AIChat\"),\n description: t(\"Common:AiRoomsCreateDescription\"),\n installed: true,\n href: AI_HUB_PATH,\n buttonLabel: t(\"Common:Open\"),\n onAction: () => navigate(AI_HUB_PATH),",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Home/Hooks/useQuickActions.tsx",
-      "line_number": 181,
+      "line_number": 183,
       "context": "const aiChatItems = React.useMemo<QuickActionItem>(\n () => ({\n id: \"quick-ai-chat\",\n dataTestId: \"quick-ai-chat\",\n icon: <AIChatIcon />,\n label: t(\"Common:AIChat\"),\n onClick: openChat,\n }),\n [t, openChat],\n );",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/storage-management/sub-components/Diagram.js",
+      "line_number": 77,
+      "context": "if (standalone && tenantCustomQuota < usedPortalSpace)\n commonSize = usedPortalSpace;\n \n // The server titles the AI section \"AI agents\"; the client calls it AI Chat.\n const items = Object.entries(catalogs).map(([key, { usedSpace, title }], i) => ({\n name: key === \"aiAgentsUsedSpace\" ? t(\"Common:AIChat\") : title,\n color: colors[i],\n share: calculateSize(usedSpace, commonSize),\n size: getConvertedSize(t, usedSpace),\n }));",
       "module": "/packages/client"
     },
     {

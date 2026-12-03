@@ -215,7 +215,7 @@ test.describe("Keys management — edge cases", () => {
 
     await acknowledge.check();
     await recoveryDialog
-      .getByRole("button", { name: "Continue", exact: true })
+      .getByRole("button", { name: "Create key", exact: true })
       .click();
 
     const errorToast = page

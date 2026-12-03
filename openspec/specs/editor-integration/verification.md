@@ -32,17 +32,17 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Location button rules, Forms section, default templates | `src/hooks/useGoBackAndClose.ts:44-131` | CODE-ONLY |
 | Close sends pending reports first | `events:564-594`; `src/hooks/__tests__/useEditorEvents.test.tsx:210` | UNIT-CONFIRMED |
 | **Renaming and favorites** | | |
-| Rename attached on `security.Rename` and writes the title | `editorTest:495`; `src/utils/__tests__/events.test.ts:48` | UNIT-CONFIRMED |
+| Rename attached on `security.Rename` and writes the title | `editorTest:498`; `src/utils/__tests__/events.test.ts:48` | UNIT-CONFIRMED |
 | Favorite toggled | `src/hooks/__tests__/useEditorEvents.test.tsx:169` | UNIT-CONFIRMED |
 | **Version history** | | |
-| History events attached by the file's rights | `editorTest:398` | UNIT-CONFIRMED |
+| History events attached by the file's rights | `editorTest:401` | UNIT-CONFIRMED |
 | History, diff, restore, errors inside the history, reload on close | `events:702-778, 850-908`; `src/utils/events.ts:79-81` | CODE-ONLY |
 | **Save a copy** | | |
-| Save as attached for a plain file | `editorTest:367` | UNIT-CONFIRMED |
+| Save as attached for a plain file | `editorTest:370` | UNIT-CONFIRMED |
 | Not for a Guest | `editor:419-423` | CODE-ONLY |
 | Folder, name, new tab or message; no result folders | `src/hooks/useSelectFolderDialog.ts:59-130`; `src/components/SelectFolderDialog.tsx:72-100` | CODE-ONLY |
 | **New document from the editor** | | |
-| Offered for a plain file | `editorTest:472` | UNIT-CONFIRMED |
+| Offered for a plain file | `editorTest:475` | UNIT-CONFIRMED |
 | Not for a Guest or a PDF; created in the same folder and opened | `editor:424-431`; `events:634-658` | CODE-ONLY |
 | **Inserting files from DocSpace** | | |
 | Picked file handed over by a presigned address | `src/hooks/__tests__/useSelectFileDialog.test.tsx:161` | UNIT-CONFIRMED |
@@ -53,7 +53,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Mention notifies | `src/hooks/__tests__/useEditorEvents.test.tsx:294` | UNIT-CONFIRMED |
 | People who can open the file; `UsersWithoutAccess` | `editor:415-417`; `events:780-848` | CODE-ONLY |
 | **Sharing from the editor** | | |
-| Sharing event attached for a plain file | `editorTest:524` | UNIT-CONFIRMED |
+| Sharing event attached for a plain file | `editorTest:527` | UNIT-CONFIRMED |
 | Not for a form being filled | `editor:440-443` | CODE-ONLY |
 | **Storage quota in the editor** | | |
 | Room, user, portal; on opening or during editing | `src/components/Bar/index.tsx:55-127` | CODE-ONLY |

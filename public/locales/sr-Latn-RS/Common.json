@@ -1871,6 +1871,7 @@
   "OverduePaymentBlockedAfter": "Dospelo plaćanje: {{price}} | Blokiranje nakon {{date}}",
   "Overview": "Pregled",
   "OverwriteDescription": "Nova datoteka će zameniti postojeću kao nova verzija.",
+  "OverwriteSameNameDescription": "Nova datoteka će zameniti postojeću kao nova verzija. Ovde postoji više datoteka sa ovim nazivom: verzija će biti dodata onoj koja je prva napravljena, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Prepisivanje novom verzijom",
   "Owner": "Vlasnik",
   "OwnerCandidatesLoadFailed": "Članovi sobe nisu mogli da se učitaju, pa trenutno nije moguće izabrati novog vlasnika. Zatvorite panel i pokušajte ponovo.",

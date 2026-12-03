@@ -1871,6 +1871,7 @@
   "OverduePaymentBlockedAfter": "Zaległa płatność: {{price}} | Blokada po {{date}}",
   "Overview": "Przegląd",
   "OverwriteDescription": "Nowy plik zastąpi istniejący jako jego nowa wersja.",
+  "OverwriteSameNameDescription": "Nowy plik zastąpi istniejący jako jego nowa wersja. Jest tu kilka plików o tej nazwie: wersja zostanie dodana do utworzonego jako pierwszy, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Zastąp i zaktualizuj wersję",
   "Owner": "Właściciel",
   "OwnerCandidatesLoadFailed": "Nie udało się wczytać członków pokoju, więc nie można teraz wybrać nowego właściciela. Zamknij panel i spróbuj ponownie.",

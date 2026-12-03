@@ -1871,6 +1871,7 @@
   "OverduePaymentBlockedAfter": "Platba po splatnosti: {{price}} | Zablokovanie po {{date}}",
   "Overview": "Prehľad",
   "OverwriteDescription": "Nový súbor nahradí existujúci súbor ako novú verziu.",
+  "OverwriteSameNameDescription": "Nový súbor nahradí existujúci súbor ako novú verziu. Je tu niekoľko súborov s týmto názvom: verzia sa pridá k tomu, ktorý bol vytvorený ako prvý, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Prepísať a aktualizovať verziu",
   "Owner": "Majiteľ",
   "OwnerCandidatesLoadFailed": "Členov miestnosti sa nepodarilo načítať, takže teraz nemožno vybrať nového majiteľa. Zatvorte panel a skúste to znova.",

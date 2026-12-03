@@ -1871,6 +1871,7 @@
   "OverduePaymentBlockedAfter": "Erääntynyt maksu: {{price}} | Esto {{date}} jälkeen",
   "Overview": "Yleiskatsaus",
   "OverwriteDescription": "Uusi tiedosto korvaa olemassa olevan tiedoston uutena versiona.",
+  "OverwriteSameNameDescription": "Uusi tiedosto korvaa olemassa olevan tiedoston uutena versiona. Täällä on useita tämännimisiä tiedostoja: versio lisätään ensimmäisenä luotuun, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Korvaa versiopäivityksellä",
   "Owner": "Omistaja",
   "OwnerCandidatesLoadFailed": "Huoneen jäseniä ei voitu ladata, joten uutta omistajaa ei voi valita nyt. Sulje paneeli ja yritä uudelleen.",

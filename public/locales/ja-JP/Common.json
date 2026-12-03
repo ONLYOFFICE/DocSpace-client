@@ -1871,6 +1871,7 @@
   "OverduePaymentBlockedAfter": "支払い遅延: {{price}} | {{date}}以降にブロック",
   "Overview": "概要",
   "OverwriteDescription": "新しいファイルは、既存のファイルの新しいバージョンとして上書きされます。",
+  "OverwriteSameNameDescription": "新しいファイルは、既存のファイルの新しいバージョンとして上書きされます。ここにはこの名前のファイルが複数あります。バージョンは最初に作成されたファイル「{{fileName}}」（{{date}}）に追加されます。",
   "OverwriteTitle": "バージョンアップによる上書き",
   "Owner": "所有者",
   "OwnerCandidatesLoadFailed": "ルームのメンバーを読み込めなかったため、現在は新しい所有者を選択できません。パネルを閉じて、もう一度お試しください。",

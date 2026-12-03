@@ -38,7 +38,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Personal frame: data methods answered with the list entities, a Manager method refused with the wrong-mode reply | `packages/sdk/__tests__/e2e/personal.spec.tsx:78, 102` | E2E-CONFIRMED |
 | Forms frame: list methods answered, folder information refused with the wrong-mode reply | `packages/sdk/__tests__/e2e/forms.spec.tsx:141` | E2E-CONFIRMED |
 | **Selector frames** | | |
-| File selector: every option alone and in threes, light, dark and right-to-left, with items and empty | `packages/sdk/__tests__/e2e/fileSelector.spec.tsx:51-3757` | E2E-CONFIRMED |
+| File selector: every option alone and in threes, light, dark and right-to-left, with items and empty | `packages/sdk/__tests__/e2e/fileSelector.spec.tsx:56-3763` | E2E-CONFIRMED |
 | Room selector: header, search, cancel, labels, Russian and Arabic, light and dark, with items and empty | `packages/sdk/__tests__/e2e/roomSelector.spec.tsx:48-1692` | E2E-CONFIRMED |
 | Accept disabled until a room is picked, the picked room reported once; cancel reported; search typed in | `packages/sdk/__tests__/e2e/roomSelector.spec.tsx:1714, 1758, 1786-1907` | E2E-CONFIRMED |
 | **Custom actions of a frame** | | |

@@ -47,14 +47,13 @@ vi.mock("@onlyoffice/apps-ui-kit/components/table", () => ({
   ),
 }));
 
+// Rendered whenever mounted, whatever isOpen says: the row must unmount the
+// tooltip to close it, since the real one can stay in the page after a fast
+// focus and blur.
 vi.mock("@onlyoffice/apps-ui-kit/components/tooltip", () => ({
-  Tooltip: ({
-    isOpen,
-    getContent,
-  }: {
-    isOpen?: boolean;
-    getContent: () => React.ReactNode;
-  }) => (isOpen ? <div data-testid="description-tooltip">{getContent()}</div> : null),
+  Tooltip: ({ getContent }: { getContent: () => React.ReactNode }) => (
+    <div data-testid="description-tooltip">{getContent()}</div>
+  ),
 }));
 
 const TableRow = (await import("../TableRow")).default;
@@ -111,6 +110,20 @@ describe("TableRow", () => {
     );
 
     fireEvent.blur(title);
+    expect(screen.queryByTestId("description-tooltip")).toBeNull();
+  });
+
+  it("shows the description while the pointer is over the plugin name", () => {
+    renderRow();
+
+    const title = screen.getByTestId("title_user_plugin_u1_weather-now");
+
+    fireEvent.mouseEnter(title);
+    expect(screen.getByTestId("description-tooltip")).toHaveTextContent(
+      "Shows the weather",
+    );
+
+    fireEvent.mouseLeave(title);
     expect(screen.queryByTestId("description-tooltip")).toBeNull();
   });
 

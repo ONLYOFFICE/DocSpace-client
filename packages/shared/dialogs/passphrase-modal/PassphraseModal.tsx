@@ -349,7 +349,10 @@ export const PassphraseModal: React.FC<PassphraseModalProps> = ({
           />
         </ModalDialog.Footer>
       </ModalDialog>
-      <UnsavedChangesDialog {...confirmation} />
+      <UnsavedChangesDialog
+        {...confirmation}
+        confirmLabel={t("Common:CloseButton")}
+      />
     </>
   );
 };

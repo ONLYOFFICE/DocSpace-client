@@ -613,6 +613,8 @@ self: FilesActionStore,
           operation,
           operationId,
         });
+        // A removed AI section room frees a place under the aiagent limit.
+        self.currentQuotaStore.refreshAIAgentsCount();
       })
       .then(() => {
         toastr.success(
@@ -734,7 +736,7 @@ self: FilesActionStore,
     if (presets?.presets.some((preset) => deleted.has(preset.id)))
       void presets.fetchPresets();
     for (const deletedId of deleted)
-      self.treeFoldersStore.removePinnedAiProject(deletedId);
+      self.treeFoldersStore.removeAiHubRootProject(deletedId);
   } catch (err) {
     setSecondaryProgressBarData({
       completed: true,

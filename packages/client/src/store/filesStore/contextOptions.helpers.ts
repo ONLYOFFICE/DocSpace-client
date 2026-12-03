@@ -49,6 +49,21 @@ import {
   type TAgentRightsSource,
 } from "SRC_DIR/helpers/agentRights";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
+
+/** What the context menu of a skill (a skill file of a skill set) may offer. */
+const SKILL_FILE_OPTIONS = new Set([
+  "select",
+  "edit",
+  "edit-skill",
+  "preview",
+  "view",
+  "link-for-room-members",
+  "move",
+  "move-to",
+  "copy-to",
+  "download",
+  "delete",
+]);
 import { PluginFileType } from "SRC_DIR/helpers/plugins/enums";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import type { TMetadataAIItem } from "SRC_DIR/components/panels/MetadataAIPanel/types";
@@ -62,6 +77,7 @@ import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { default as FilesStore } from "../FilesStore";
 
 import type { TClientConfigWithPdfViewer, TItem } from "./types";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import { mayHoldEncryptionKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   getEncryptedFileWithheld,
@@ -70,8 +86,29 @@ import {
   withheldMenuKeys,
   type TPrivateMenuIntent,
 } from "@docspace/shared/services/private-room/private-menu-rules";
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 
 type TPrivateMenuKeys = Partial<Record<TPrivateMenuIntent, readonly string[]>>;
+
+// Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+const PRIVATE_ITEM_LINK_KEYS = new Set([
+  "sharing-settings",
+  "copy-shared-link",
+  "manage-links",
+]);
+
+/** The keys withheld for an entry of a private room, but its links for who manages them. */
+const withheldForEntry = (
+  keys: string[],
+  item: { externalLinksCount?: number; rootFolderType?: FolderType },
+  portalAllowsLinks: boolean | undefined,
+) =>
+  managesPrivateItemLinks(item, portalAllowsLinks)
+    ? keys.filter((key) => !PRIVATE_ITEM_LINK_KEYS.has(key))
+    : keys;
 
 /** The file menu keys of the intents a private room withholds. */
 const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
@@ -587,7 +624,7 @@ export const buildContextOptions = (
       ]);
     }
 
-    if (!canConvert) {
+    if (!canConvert || isTooLargeToConvert(item)) {
       fileOptions = removeOptions(fileOptions, ["download-as"]);
     }
 
@@ -638,12 +675,16 @@ export const buildContextOptions = (
       const userKeys = deps.userStore?.encryptionKeys;
       fileOptions = removeOptions(
         fileOptions,
-        withheldMenuKeys(
-          getEncryptedFileWithheld({
-            mustConvert,
-            hasKeys: mayHoldEncryptionKey(userKeys),
-          }),
-          PRIVATE_FILE_MENU_KEYS,
+        withheldForEntry(
+          withheldMenuKeys(
+            getEncryptedFileWithheld({
+              mustConvert,
+              hasKeys: mayHoldEncryptionKey(userKeys),
+            }),
+            PRIVATE_FILE_MENU_KEYS,
+          ),
+          item,
+          deps.filesSettingsStore?.privateRoomLinks,
         ),
       );
 
@@ -735,6 +776,15 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["embedding-settings"]);
     }
 
+    // A skill's menu offers only these, each still as its file's rights
+    // allow it (the checks above); everything else, plugins' items
+    // included, is left out.
+    if (isSkillFile(item, deps.selectedFolderStore)) {
+      fileOptions = fileOptions.filter(
+        (key) => SKILL_FILE_OPTIONS.has(key) || key.startsWith("separator"),
+      );
+    }
+
     fileOptions = removeSeparator(fileOptions);
 
     return fileOptions;
@@ -815,6 +865,7 @@ export const buildContextOptions = (
       "external-link",
       "embedding-settings",
       "room-info",
+      "rename",
       "create-group",
       "add-to-group",
       "remove-from-group",
@@ -868,9 +919,22 @@ export const buildContextOptions = (
     }
 
     if (item.private) {
+      // Spec: private-rooms/room-membership, "No public sharing for private rooms":
+      // the external link of the room stays for who manages its links.
+      const managesLinks = canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        deps.filesSettingsStore?.privateRoomLinks,
+      );
       roomOptions = removeOptions(
         roomOptions,
-        withheldMenuKeys(PRIVATE_ROOM_WITHHELD, PRIVATE_ROOM_MENU_KEYS),
+        withheldMenuKeys(
+          new Set(
+            Array.from(PRIVATE_ROOM_WITHHELD).filter(
+              (intent) => intent !== "external-link" || !managesLinks,
+            ),
+          ),
+          PRIVATE_ROOM_MENU_KEYS,
+        ),
       );
     }
 
@@ -914,14 +978,22 @@ export const buildContextOptions = (
       roomOptions = removeOptions(roomOptions, ["save-as-template"]);
     }
 
-    // The agent's menu has no Download (ai-agent-page, "Actions menu of an
-    // agent").
+    // The agent's menu has no Download and no Edit agent (ai-agent-page,
+    // "Actions menu of an agent"): its rooms are managed from its Info
+    // panel's Context tab and its chat.
     if (isAiProject) {
       roomOptions = removeOptions(roomOptions, [
+        "edit-room",
         "duplicate-room",
         "download",
         "download-encrypted",
       ]);
+    }
+
+    // Rename is the agent's own item, for whoever may edit it: a room is
+    // renamed in its edit form, which an agent's menu does not offer.
+    if (!isAiProject || !canEditRoom) {
+      roomOptions = removeOptions(roomOptions, ["rename"]);
     }
 
     // The agent's owner hands the agent over through change owner before
@@ -1156,7 +1228,11 @@ export const buildContextOptions = (
   if (isPrivacyFolder || item.private) {
     folderOptions = removeOptions(
       folderOptions,
-      withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+      withheldForEntry(
+        withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+        item,
+        deps.filesSettingsStore?.privateRoomLinks,
+      ),
     );
 
     if (!canMove) {

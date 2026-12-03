@@ -44,9 +44,12 @@ import type {
   TNumericPaymentFeature,
   TPortalTariff,
 } from "@docspace/shared/api/portal/types";
-import { TariffState } from "@docspace/shared/enums";
 import { PortalFeaturesLimitations } from "@onlyoffice/apps-ui-kit/enums";
 import { ROOM } from "@onlyoffice/apps-ui-kit/billing/constants";
+import {
+  getIsGracePeriod,
+  getIsGracePeriodRestricted,
+} from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import { COUNT_FOR_SHOWING_BAR } from "@docspace/shared/constants";
 import type { Nullable } from "@docspace/shared/types";
 
@@ -73,7 +76,11 @@ class RoomsQuotaStore {
   }
 
   get isGracePeriod() {
-    return this.portalTariff?.state === TariffState.Delay;
+    return getIsGracePeriod(this.portalTariff);
+  }
+
+  get isGracePeriodRestricted() {
+    return getIsGracePeriodRestricted(this.portalTariff);
   }
 
   get dueDate() {
@@ -105,7 +112,7 @@ class RoomsQuotaStore {
   }
 
   get isWarningRoomsDialog(): boolean {
-    return this.isGracePeriod || this.isRoomsTariffLimit;
+    return this.isGracePeriodRestricted || this.isRoomsTariffLimit;
   }
 
   fetch = async (): Promise<void> => {

@@ -46,17 +46,13 @@ import { AiChatPanelBody } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel"
 import { useAiChatStore } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
 import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers/availability";
 import { useStores } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
-import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import type { TAiProject } from "@docspace/shared/api/ai/projects";
 import { getFolderInfo } from "@docspace/shared/api/files";
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { CategoryType } from "@docspace/shared/constants";
 
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
-
-import EmptyAccessLightIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.light.svg";
-import EmptyAccessDarkIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.dark.svg";
+import { toAgentRoomsKind } from "SRC_DIR/store/AiProjectsStore";
 
 import { getAgentRights } from "SRC_DIR/helpers/agentRights";
 import {
@@ -110,7 +106,6 @@ const AiProjectView = ({
   aiNoAccessStores,
 }: AiProjectViewProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isBase } = useTheme();
   const navigate = useNavigate();
   const aiChatStore = useAiChatStore();
   const isAiChatAvailable = useIsAiChatAvailable();
@@ -124,11 +119,23 @@ const AiProjectView = ({
   // The room on screen is the project: read it and start its chat. Another
   // project room replaces it; the same room is left as it is. A project the
   // caller is not a member of is not opened.
+  //
+  // While another agent is being read, the one before it stays on screen
+  // with its chat: the chat goes from one agent's greeting to the next one's
+  // with nothing in between. A read that fails leaves no chat. The room
+  // whose read has ended is kept, not a flag raised by the effect: the flag
+  // would come one render late and take the chat away for a frame.
+  const [readRoomId, setReadRoomId] = React.useState<number | null>(null);
+  const isOpening = readRoomId !== roomId;
   React.useEffect(() => {
     if (!inRoom) return undefined;
     let cancelled = false;
     void store.openProjectById(roomId).then((project) => {
+      if (!cancelled) setReadRoomId(roomId);
       if (cancelled || !project) return;
+      // A member who may not change the agent sees its settings without the
+      // means to change them; the toast says why, once per opening.
+      if (!getAgentRights(project).edit) toastr.info(t("Common:AIProjectReadOnly"));
       const { profile, instructionsRooms, knowledgeRooms } = project.aiProject;
       aiChatStore.openProject({
         profileId: profile?.id ?? null,
@@ -142,7 +149,7 @@ const AiProjectView = ({
     return () => {
       cancelled = true;
     };
-  }, [store, aiChatStore, roomId, inRoom, userId]);
+  }, [store, aiChatStore, roomId, inRoom, userId, t]);
 
   // Set while the view unmounts, so closing the project on the way out is
   // not taken for a project that dropped under it.
@@ -238,9 +245,9 @@ const AiProjectView = ({
   // comes as an update or a create of its room, a removal only as
   // `s:change-access-rights-folder` naming the caller. The Files list does not
   // carry the membership over to the open room, so the room is read again:
-  // a member gets the chat, an admin who is no longer one gets the "not a
-  // member" view, and anyone else, who cannot read the project any more,
-  // goes back to the AI rooms list.
+  // a member gets the chat, and anyone else, who cannot read the project any
+  // more, goes back to the AI rooms list. The server hides an agent from
+  // everyone outside it, a DocSpace admin included (server 049c42837b).
   React.useEffect(() => {
     let disposed = false;
     const recheck = () => {
@@ -291,18 +298,25 @@ const AiProjectView = ({
   }, [aiChatStore, isProjectOnScreen, isChatFullscreen]);
 
   // The project's Skill sets and Knowledge bases are its settings: the
-  // chat's "+" menu lists them and its "Manage sources" opens the project's
-  // form - for those who may change the project; a member only sees the
-  // lists. The folders of Data sources stay the member's own pick. The
-  // composer's slash menu changes the Skill sets in place - a set
-  // disconnected from its row, the pick of "Manage skill sets" - and that
-  // change is saved to the project; when the save fails, the chat goes back
-  // to the rooms the project has.
+  // chat's "+" menu lists them and its "Manage ..." opens the selector of
+  // the project's rooms of that list, as the project's form does - for
+  // those who may change the project; a member only sees the lists. The
+  // folders of Data sources stay the member's own pick. A Skill set
+  // disconnected from its row in the composer's slash menu is saved to the
+  // project; when the save fails, the chat goes back
+  // to the rooms the project has. A Knowledge base is unlinked from the
+  // project by the bin of its row in the "+" menu, as by the bin of the Info
+  // panel's Context tab; the chat follows the project once it is saved.
   const activeProject = store.activeProject;
   const canEditSources = !!activeProject && activeProject.id === roomId && getAgentRights(activeProject).edit;
   React.useEffect(() => {
     aiChatStore.setSourcesManager({
-      onManage: canEditSources ? () => store.activeProject && store.openEditDialog(store.activeProject) : null,
+      onManage: canEditSources
+        ? (kind) => {
+            const project = store.activeProject;
+            if (project) void store.openRoomsSelector(project.id, toAgentRoomsKind(kind));
+          }
+        : null,
       onSkillRoomsChange: canEditSources
         ? (change) => {
             void store.changeActiveSkillRooms(change).then((saved) => {
@@ -316,6 +330,12 @@ const AiProjectView = ({
                 knowledgeRooms: toChatRooms(knowledgeRooms),
               });
             });
+          }
+        : undefined,
+      onKnowledgeRoomRemove: canEditSources
+        ? (knowledgeRoomId) => {
+            const project = store.activeProject;
+            if (project) void store.unlinkRoom(project.id, "knowledge", Number(knowledgeRoomId));
           }
         : undefined,
     });
@@ -341,19 +361,12 @@ const AiProjectView = ({
     };
   }, [useCloudsStore, inRoom, roomId, userId]);
 
-  if (!inRoom) {
-    return (
-      <EmptyView
-        icon={isBase ? <EmptyAccessLightIcon /> : <EmptyAccessDarkIcon />}
-        title={t("Common:AIProjectNotMember")}
-        description={t("Common:AIProjectNotMemberDescription")}
-        options={null}
-      />
-    );
-  }
+  // Only a member reads an agent; until the membership is read, or once it
+  // ends and the read above sends the user back to the list, nothing shows.
+  if (!inRoom) return null;
 
   const project = store.activeProject;
-  if (!isAiChatAvailable || !project || project.id !== roomId) return null;
+  if (!isAiChatAvailable || !project || (project.id !== roomId && !isOpening)) return null;
 
   return (
     // `chat-container` drops the body's vertical padding while the chat

@@ -30,6 +30,7 @@ const project = (id: number, title: string, overrides: Partial<TAiProject["aiPro
     title,
     created: "2026-10-01T00:00:00.000Z",
     inRoom: true,
+    security: { EditRoom: true },
     aiProject: {
       profile: { id: "p1", name: "Claude", available: true },
       instructionsRooms: [room(12, "Skills"), room(13, "Legal tone")],
@@ -249,6 +250,27 @@ describe("AiPresetsStore", () => {
     expect(saved?.notLinked.map((room) => room.name)).toEqual(["Legal tone", "Docs", "Gone"]);
     // Each room is read once.
     expect(roomsApi.getRoomInfo).toHaveBeenCalledTimes(4);
+  });
+
+  it("links a room the user is a Viewer of, which they do not manage", async () => {
+    api.createAiProject.mockResolvedValue(project(7, "Viewer copy"));
+    // A role of their own in "Skills" (a Viewer), none in "Docs", which they
+    // read only through an agent.
+    roomsApi.getRoomInfo.mockImplementation(async (id: number) => ({
+      id,
+      inRoom: id === 12,
+      security: { EditRoom: false },
+    }));
+    const store = new AiPresetsStore();
+    store.init("u1");
+    store.openSaveDialog(settings);
+    const saved = await store.savePreset("Viewer copy");
+
+    expect(api.createAiProject).toHaveBeenCalledWith({
+      title: "Viewer copy",
+      aiProject: { profileId: "p1", instructionsRoomIds: [12], knowledgeRoomIds: [] },
+    });
+    expect(saved?.notLinked.map((room) => room.name)).toEqual(["Docs"]);
   });
 
   it("still creates the agent with the model when no room may be linked", async () => {

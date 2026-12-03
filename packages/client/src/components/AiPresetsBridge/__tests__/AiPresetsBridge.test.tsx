@@ -39,7 +39,7 @@ const infoPanel = await vi.hoisted(async () => {
     showInfoPanel: vi.fn(() => {
       if (state.mounted) runInAction(() => (state.isVisible = true));
     }),
-    InfoPanelView: { infoDetails: "info_details" },
+    InfoPanelView: { infoContext: "info_context" },
   };
 });
 vi.mock("SRC_DIR/helpers/info-panel", () => infoPanel);
@@ -64,8 +64,10 @@ vi.mock("../DeleteAgentDialog", () => ({
 }));
 
 const openEditAiProject = vi.fn();
+const openAgentRooms = vi.fn();
 const changeSkillRooms = vi.fn();
 const inviteToRoom = vi.fn();
+const refreshAIAgentsCount = vi.fn();
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
 
 /** The slice of the panel store the bridge drives, observable so its reactions fire. */
@@ -88,7 +90,7 @@ class FakeAiChatStore {
   agentActions: { id: string; label: string; isDanger?: boolean; onClick: () => void }[] | null = null;
 
   sourcesManager: {
-    onManage: (() => void) | null;
+    onManage: ((kind: "skills" | "knowledge") => void) | null;
     onSkillRoomsChange?: (change: { added: { id: string; name: string }[]; removed: string[] }) => void;
   } | null = null;
 
@@ -254,6 +256,7 @@ const renderBridge = (
         aiProjectsStore={{
           activeProject,
           openEditDialogById: openEditAiProject,
+          openRoomsSelector: openAgentRooms,
           changeSkillRooms,
           setPortalHasChatModel,
         }}
@@ -263,6 +266,7 @@ const renderBridge = (
         userStore={{ user }}
         settingsStore={{ aiConfig, standalone: true, setAiReady }}
         paymentStore={{ isAIReady: false }}
+        currentQuotaStore={{ refreshAIAgentsCount }}
       >
         <AiPresetsBridge enabled={enabled} />
       </Provider>
@@ -674,10 +678,10 @@ describe("AiPresetsBridge", () => {
   });
 
   describe("the actions of the picked agent", () => {
-    const withRights = (security: object, canEditSettings: boolean) => ({
+    // `canEdit` is the room's EditRoom right, which the agent's settings ask.
+    const withRights = (security: object, canEdit: boolean) => ({
       ...project(1, "Sales"),
-      security,
-      aiProject: { ...project(1, "Sales").aiProject, canEditSettings },
+      security: { ...security, EditRoom: canEdit },
     });
     const pick = async (store: AiPresetsStore, picked: object) => {
       api.getAiProject.mockResolvedValue(picked);
@@ -715,7 +719,7 @@ describe("AiPresetsBridge", () => {
       await act(async () => action("info")?.onClick());
       expect(setSelection).toHaveBeenCalledWith([]);
       expect(setBufferSelection).toHaveBeenCalledWith(expect.objectContaining({ id: 1, isRoom: true }));
-      expect(setInfoPanelView).toHaveBeenCalledWith("info_details");
+      expect(setInfoPanelView).toHaveBeenCalledWith("info_context");
       expect(infoPanel.showInfoPanel).toHaveBeenCalledTimes(1);
       expect(mockNavigate).not.toHaveBeenCalled();
     });
@@ -793,6 +797,8 @@ describe("AiPresetsBridge", () => {
       act(() => action("delete")?.onClick());
       await act(async () => fireEvent.click(screen.getByTestId("delete-agent-confirm")));
       expect(api.deleteAiProject).toHaveBeenCalledWith(1);
+      // The server does not push the aiagent count: the delete re-reads it.
+      expect(refreshAIAgentsCount).toHaveBeenCalledTimes(1);
       expect(store.activePreset).toBeNull();
       expect(store.presets.some((p) => p.id === "1")).toBe(false);
       expect(aiChatStore.applyPreset).toHaveBeenLastCalledWith(
@@ -802,14 +808,17 @@ describe("AiPresetsBridge", () => {
       expect(screen.queryByTestId("delete-agent-dialog")).toBeNull();
     });
 
-    it("make the agent the owner of the chat's sources, managed by its form for an Agent manager", async () => {
+    it("make the agent the owner of the chat's sources, managed by its rooms selector for an Agent manager", async () => {
       const store = new AiPresetsStore();
       await pick(store, withRights({ EditAccess: true }, true));
       const manager = aiChatStore.sourcesManager;
       expect(manager).not.toBeNull();
 
-      act(() => manager?.onManage?.());
-      expect(openEditAiProject).toHaveBeenCalledWith(1);
+      act(() => manager?.onManage?.("skills"));
+      expect(openAgentRooms).toHaveBeenCalledWith(1, "instructions");
+      act(() => manager?.onManage?.("knowledge"));
+      expect(openAgentRooms).toHaveBeenCalledWith(1, "knowledge");
+      expect(openEditAiProject).not.toHaveBeenCalled();
 
       // A Skill set changed in the slash menu is saved to the agent.
       changeSkillRooms.mockResolvedValue(true);

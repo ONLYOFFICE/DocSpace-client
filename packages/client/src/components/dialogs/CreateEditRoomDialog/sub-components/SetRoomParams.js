@@ -82,7 +82,7 @@ const SetRoomParams = ({
   setIsWrongTitle,
   onKeyDown,
   enableThirdParty,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
   folderFormValidation,
   isTemplateSelected,
   disabledChangeRoomType,
@@ -446,8 +446,6 @@ const SetRoomParams = ({
       />
     );
 
-  const tagsTitle = isTemplateSelected || isTemplate ? t("Files:RoomTagsLabel") : "";
-
   const inputTitle =
     isTemplateSelected || isTemplate
       ? `${t("Files:TemplateName")}:`
@@ -515,7 +513,6 @@ const SetRoomParams = ({
 
       <TagInput
         t={t}
-        title={tagsTitle}
         tagHandler={tagHandler}
         setIsScrollLocked={setIsScrollLocked}
         isDisabled={isDisabled}
@@ -567,14 +564,16 @@ const SetRoomParams = ({
         />
       ) : null}
 
-      {isDefaultRoomsQuotaSet && !roomParams.storageLocation.providerKey ? (
+      {/* A room of the AI section follows the AI Chat quota setting. */}
+      {isDefaultQuotaSetForRoomType(roomParams.type) &&
+      !roomParams.storageLocation.providerKey ? (
         <RoomQuota
           setRoomParams={setRoomParams}
           roomParams={roomParams}
           isEdit={isEdit}
           isLoading={isDisabled}
           isTemplate={isTemplate || fromTemplate}
-          isFormSpace={isFormRoom}
+          isFormSpace={roomParams.type === RoomsType.FormRoom}
         />
       ) : null}
 
@@ -629,7 +628,7 @@ export default inject(
     },
     { templateItem },
   ) => {
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
     const {
       folderFormValidation,
       maxImageUploadSize,
@@ -676,7 +675,7 @@ export default inject(
     setCoverSelection(selection);
 
     return {
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       folderFormValidation,
       setChangeRoomOwnerIsVisible,
       maxImageUploadSize,

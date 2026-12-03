@@ -304,6 +304,8 @@ test.describe("Profile", () => {
 
     const fileManagement = page.getByTestId("profile-file-management");
     await expect(fileManagement).toBeVisible();
+    // Rendered only after GET settings/deeplink answers with the Choice mode.
+    await expect(page.getByTestId("profile-deep-link-setting")).toBeVisible();
 
     await expectScreenshot(page,[
       "desktop",

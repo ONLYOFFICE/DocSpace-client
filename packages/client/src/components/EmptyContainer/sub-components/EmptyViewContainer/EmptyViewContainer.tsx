@@ -44,6 +44,9 @@ import { FolderType } from "@docspace/shared/enums";
 import ClientSimpleTopUpDialog from "./ClientSimpleTopUpDialog";
 
 import EmptyPrivateRoomView from "../../EmptyPrivateRoomView";
+import EmptyEncryptedRoomsNoKey, {
+  showsNoKeyEmptyState,
+} from "../../EmptyEncryptedRoomsNoKey";
 
 import { useEmptyView, useOptions } from "./EmptyViewContainer.hooks";
 import type {
@@ -80,6 +83,23 @@ const EmptyViewContainer = observer((props: EmptyViewContainerProps) => {
     return (
       <EmptyPrivateRoomView
         folderView={props.isFolder ? { title, icon } : undefined}
+      />
+    );
+  }
+
+  if (
+    showsNoKeyEmptyState({
+      isPrivateRoomsRoot: props.isPrivateRoomsRoot,
+      isRootEmptyPage: props.isRootEmptyPage,
+      encryptionKeys: props.encryptionKeys,
+      isGuest: props.isVisitor,
+    })
+  ) {
+    return (
+      <EmptyEncryptedRoomsNoKey
+        userId={props.userId ? String(props.userId) : undefined}
+        userEmail={props.userEmail}
+        setUserEncryptionKeys={props.setUserEncryptionKeys}
       />
     );
   }
@@ -130,7 +150,8 @@ const InjectedEmptyViewContainer = inject<
     authStore,
     filesStore,
   }): InjectedEmptyViewContainerProps => {
-    const { isWarningRoomsDialog } = currentQuotaStore;
+    const { isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
     const { isPublicRoom } = publicRoomStore;
     const { isFrame, logoText } = settingsStore;
@@ -191,6 +212,7 @@ const InjectedEmptyViewContainer = inject<
       userId,
       isPublicRoom,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
       inviteUser,
       setViewInfoPanel,
       onClickInviteUsers,
@@ -203,6 +225,11 @@ const InjectedEmptyViewContainer = inject<
       setQuotaWarningDialogVisible,
       setTemplateAccessSettingsVisible,
       isVisitor: userStore?.user?.isVisitor,
+      isPrivateRoomsRoot:
+        selectedFolderStore.rootFolderType === FolderType.PrivateRooms,
+      encryptionKeys: userStore?.encryptionKeys,
+      setUserEncryptionKeys: userStore?.setUserEncryptionKeys,
+      userEmail: userStore?.user?.email,
       isFrame,
       logoText,
       filterFolderType: filesStore.filter.folderType,

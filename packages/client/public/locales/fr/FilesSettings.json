@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Ne plus afficher la notification d'annulation",
+  "ConfigureFileOpeningDescription": "Choisissez comment vous souhaitez ouvrir les fichiers bureautiques lorsque vous les utilisez dans un navigateur mobile.",
   "DefaultHomepage": "Page d'accueil par défaut",
   "GroupByRooms": "Grouper par salles",
   "OpenSameTab": "Ouvrir les éditeurs dans le même onglet",

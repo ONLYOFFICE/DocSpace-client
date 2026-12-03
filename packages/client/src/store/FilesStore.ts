@@ -42,7 +42,6 @@ import {
   FolderType,
   FileStatus,
   RoomsType,
-  RoomSearchArea,
 } from "@docspace/shared/enums";
 import SocketHelper, {
   SocketCommands,
@@ -82,6 +81,8 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
+import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
   setUserFilter,
@@ -158,9 +159,9 @@ import { getItemUrl as buildItemUrl } from "./filesStore/itemUrl.helpers";
 import {
   fetchFilesImpl,
   fetchRoomsImpl,
-  getQuotaRefreshFilter,
   fetchMoreFilesImpl,
   refetchRoomsListOnSectionChangeImpl,
+  refreshRoomsAfterQuotaChangeImpl,
 } from "./filesStore/fetch.helpers";
 import {
   onResolveNewFileImpl,
@@ -209,6 +210,28 @@ export type { TItem, TItemSecurity } from "./filesStore/types";
 
 const { FilesFilter, RoomsFilter } = api;
 const storageViewAs = getPersistedString(PersistenceKeys.viewAs);
+
+/**
+ * The lists of the AI section that keep a view of their own, apart from the
+ * rest of Files: the agents, shown as tiles until another view is picked
+ * there, and the skill sets and knowledge bases - their lists and what is
+ * inside them - shown as rows.
+ */
+type TAiViewContext = "agents" | "sources";
+
+const AI_VIEW_KEYS: Record<TAiViewContext, string> = {
+  agents: "viewAs_aiAgents",
+  sources: "viewAs_aiSources",
+};
+
+/** A stored view as this device can show it: no table off the desktop. */
+const toDeviceView = (view: string | null, fallback: TViewAs): TViewAs => {
+  const stored = (view || fallback) as TViewAs;
+  return !isDesktop() && stored !== "tile" ? "row" : stored;
+};
+
+const readAiView = (context: TAiViewContext): TViewAs =>
+  toDeviceView(getPersistedString(AI_VIEW_KEYS[context]), context === "agents" ? "tile" : "table");
 
 let timerId: ReturnType<typeof setTimeout> | null;
 
@@ -898,14 +921,49 @@ class FilesStore {
     this.activeFolders = arrayFormation;
   };
 
+  /** The views of the AI section's own lists (`TAiViewContext`). */
+  aiViews: Record<TAiViewContext, TViewAs> = {
+    agents: readAiView("agents"),
+    sources: readAiView("sources"),
+  };
+
+  /** Which of the AI section's own lists is open, or `null` for any other folder. */
+  get aiViewContext(): TAiViewContext | null {
+    const { rootFolderType, isRootFolder, roomType, parentRoomType } = this.selectedFolderStore;
+    if (rootFolderType !== FolderType.AiHub) return null;
+    if (isRootFolder) {
+      const { type } = this.roomsFilter;
+      const types = (Array.isArray(type) ? type : type != null ? [type] : []).map(Number);
+      if (types.length === 1 && (types[0] === RoomsType.InstructionsRoom || types[0] === RoomsType.KnowledgeRoom))
+        return "sources";
+      // The section's root lists the agents unless a type says otherwise.
+      return types.length === 0 || types.includes(RoomsType.AiProjectRoom) ? "agents" : null;
+    }
+    if (
+      roomType === RoomsType.InstructionsRoom ||
+      roomType === RoomsType.KnowledgeRoom ||
+      parentRoomType === FolderType.InstructionsRoom ||
+      parentRoomType === FolderType.KnowledgeRoom
+    )
+      return "sources";
+    return null;
+  }
+
   setViewAs = (viewAs: TViewAs) => {
-    this.privateViewAs = viewAs;
-    setPersistedString(PersistenceKeys.viewAs, viewAs);
+    const context = this.aiViewContext;
+    if (context) {
+      this.aiViews[context] = viewAs;
+      setPersistedString(AI_VIEW_KEYS[context], viewAs);
+    } else {
+      this.privateViewAs = viewAs;
+      setPersistedString(PersistenceKeys.viewAs, viewAs);
+    }
     viewAs === "tile" && this.createThumbnails();
   };
 
   get viewAs() {
-    const view = this.privateViewAs;
+    const context = this.aiViewContext;
+    const view = context ? this.aiViews[context] : this.privateViewAs;
 
     const { parentRoomType, roomType, isIndexedFolder } =
       this.selectedFolderStore;
@@ -1378,8 +1436,8 @@ class FilesStore {
     itemsIDs: (number | string)[],
     quotaSize: number | string,
     inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
   ) => {
+    const { href } = window.location;
     // rooms quota endpoints are typed with numeric ids;
     // string ids pass through unchanged at runtime.
     const rooms = await api.rooms.setCustomRoomQuota(
@@ -1387,35 +1445,16 @@ class FilesStore {
       +quotaSize,
     );
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };
 
-  resetRoomQuota = async (
-    itemsIDs: (number | string)[],
-    inRoom = false,
-    filter: Nullable<TRoomsFilter> = null,
-  ) => {
+  resetRoomQuota = async (itemsIDs: (number | string)[], inRoom = false) => {
+    const { href } = window.location;
     const rooms = await api.rooms.resetRoomQuota(itemsIDs as number[]);
 
-    if (!inRoom) {
-      await this.fetchRooms(
-        null,
-        getQuotaRefreshFilter(this, filter),
-        false,
-        false,
-        false,
-      );
-    }
+    if (!inRoom) await refreshRoomsAfterQuotaChangeImpl(this, href);
 
     return rooms;
   };
@@ -1600,7 +1639,7 @@ class FilesStore {
     if (this.selection.length === 1) {
       return getIcon(
         32,
-        this.selection[0].fileExst,
+        getFileIconKey(this.selection[0]),
         this.selection[0].providerKey,
       );
     }
@@ -1856,7 +1895,11 @@ class FilesStore {
       item.checked = true;
       item.format = null;
 
-      if (item.fileExst && item.viewAccessibility?.CanConvert) {
+      if (
+        item.fileExst &&
+        item.viewAccessibility?.CanConvert &&
+        !isTooLargeToConvert(item)
+      ) {
         if (isSpreadsheet(item.fileExst)) {
           sortedFiles.spreadsheets.push(item);
         } else if (isPresentation(item.fileExst)) {
@@ -1932,6 +1975,8 @@ class FilesStore {
       )
         return false;
 
+      if (isTooLargeToConvert(selected)) return false;
+
       return selected.viewAccessibility?.CanConvert;
     });
   }
@@ -1963,9 +2008,10 @@ class FilesStore {
 
   get hasRoomsToResetQuota() {
     const canResetCustomQuota = (item: TItem) => {
-      const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+      const { isDefaultQuotaSetForRoomType } =
+        this.authStore.currentQuotaStore;
 
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       if (item.providerKey) return false;
 
@@ -1980,10 +2026,11 @@ class FilesStore {
   }
 
   get hasRoomsToDisableQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
+    // A room of the AI section follows the AI Chat quota setting.
     const canDisableQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };
@@ -1996,10 +2043,10 @@ class FilesStore {
   }
 
   get hasRoomsToChangeQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
     const canChangeQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };

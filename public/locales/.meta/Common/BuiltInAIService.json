@@ -3,7 +3,7 @@
   "content": "Built-in AI service",
   "content_en_sha1_hash": "5ab0a30376c715bb6c71384c3ecc8793d92431a4",
   "created_at": "2026-03-20T09:07:38.708Z",
-  "updated_at": "2026-05-15T14:00:06.964Z",
+  "updated_at": "2026-12-02T16:00:45.264Z",
   "comment": {
     "text": "This is a label for a built-in AI service. It appears as a short label in the user interface, indicating an AI service provided directly by the platform.",
     "is_auto": true,
@@ -11,6 +11,12 @@
     "model": "google/gemini-2.5-flash"
   },
   "usage": [
+    {
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/Details.utils.tsx",
+      "line_number": 505,
+      "context": "const settings = this.getAiProjectSettings();\n if (!settings || settings.partial || settings.modelUnread) return undefined;\n const provider = settings.profile?.provider;\n if (!provider) return undefined;\n return provider === SYSTEM_AI_PROFILE_PROVIDER_TYPE\n ? this.t(\"Common:BuiltInAIService\")\n : getProviderName(provider);\n };\n \n getExternalDbTableName = () => {\n if (!(\"externalDbTableName\" in this.item)) return null;",
+      "module": "/packages/client"
+    },
     {
       "file_path": "/packages/shared/utils/ai/getAiProviderLabel.tsx",
       "line_number": 82,

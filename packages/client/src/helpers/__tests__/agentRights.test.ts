@@ -42,13 +42,6 @@ const memberAgent = {
   aiProject: { canEditSettings: false },
 };
 
-// A DocSpace admin reads every agent of the portal with the room's full rights.
-const adminOutsideAgent = {
-  ...ownerAgent,
-  inRoom: false,
-  access: AiProjectAccess.None,
-};
-
 describe("getAgentRights", () => {
   it("offers the Agent owner everything but leave", () => {
     expect(getAgentRights(ownerAgent, OWNER_ID)).toEqual({
@@ -98,22 +91,6 @@ describe("getAgentRights", () => {
     });
   });
 
-  it("offers a DocSpace admin outside the agent info, pin, change owner and delete only", () => {
-    expect(getAgentRights(adminOutsideAgent, "admin")).toEqual({
-      isMember: false,
-      isOwner: false,
-      chat: false,
-      info: true,
-      edit: false,
-      share: false,
-      delete: true,
-      changeOwner: true,
-      leave: false,
-      pin: true,
-      mute: false,
-    });
-  });
-
   it("tells the owner by the room's access when the user is not known", () => {
     expect(getAgentRights(ownerAgent).leave).toBe(false);
     expect(getAgentRights(managerAgent).leave).toBe(true);
@@ -125,9 +102,14 @@ describe("getAgentRights", () => {
     expect(getAgentRights(memberAgent, "room-admin").share).toBe(false);
   });
 
-  it("falls back to EditRoom when the agent comes without its settings block", () => {
+  it("lets edit the agent's settings by the room's EditRoom right only", () => {
     const { aiProject: _settings, ...room } = managerAgent;
     expect(getAgentRights(room, "manager").edit).toBe(true);
+    // The settings block's own flag does not grant or withhold it.
+    const refused = { ...managerAgent, aiProject: { canEditSettings: false } };
+    const granted = { ...memberAgent, aiProject: { canEditSettings: true } };
+    expect(getAgentRights(refused, "manager").edit).toBe(true);
+    expect(getAgentRights(granted, "member").edit).toBe(false);
     expect(getAgentRights(null).chat).toBe(false);
   });
 });

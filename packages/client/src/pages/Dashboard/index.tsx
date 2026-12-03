@@ -73,7 +73,6 @@ import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
 import { useDocumentTitle } from "@docspace/shared/hooks/useDocumentTitle";
 import { getBrandName } from "@docspace/shared/constants/brands";
 import { canOpenDocsConnect } from "@docspace/shared/utils/devToolsAccess";
-import { DeviceType } from "@docspace/shared/enums";
 import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 import { useIsDesktop } from "@onlyoffice/apps-ui-kit/hooks/use-is-desktop";
 import { useAiChatPanel } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel";
@@ -83,6 +82,7 @@ import ChatPanelView from "@onlyoffice/apps-ui-kit/components/section/sub-compon
 import { useSdkFrame } from "SRC_DIR/components/SdkFrameHost/useSdkFrame";
 import type { AppId } from "SRC_DIR/helpers/apps-catalog";
 import { IntegrationsCard } from "SRC_DIR/components/IntegrationsCard";
+import { isTourBlocked } from "SRC_DIR/components/Tour/isTourBlocked";
 import {
   useChatNoAccess,
   mapChatNoAccessStores,
@@ -174,9 +174,10 @@ const Dashboard = (props: DashboardProps) => {
   // Gates every tour entry point on this page. The tours walk through desktop
   // chrome (`useTour` refuses to run on mobile outright), so on a phone the
   // welcome is not offered and neither help icon is rendered — the CSS in
-  // `Dashboard.module.scss` hides them too, but a button that cannot do
-  // anything should not be in the tree to begin with.
-  const isMobile = currentDeviceType === DeviceType.mobile;
+  // `Dashboard.module.scss` hides them too (by width only, so not on a phone
+  // turned to landscape), but a button that cannot do anything should not be
+  // in the tree to begin with.
+  const isMobile = isTourBlocked(currentDeviceType);
 
   const navigate = useNavigate();
   const location = useLocation();

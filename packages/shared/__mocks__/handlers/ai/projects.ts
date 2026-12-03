@@ -279,11 +279,17 @@ export const AI_PROJECT_WITHOUT_SOURCES = AI_PROJECTS[2];
 const projectRoom = ({ aiProject: _aiProject, ...room }: AiProjectMock) => room;
 
 /**
- * The projects of the list the caller pinned, as the "AI rooms" root of
- * `files/@root` lists them (`rootHandler`'s `pinnedAiProjects`).
+ * The projects of the list as the "AI rooms" root of `files/@root` lists
+ * them (`rootHandler`'s `aiHubRootProjects`): five at most, the pinned ones
+ * first, then the others, each group in the order of the list.
  */
-export const aiPinnedProjectRooms = (projects: AiProjectMock[] = AI_PROJECTS) =>
-  projects.filter((project) => project.pinned).map(projectRoom);
+export const aiHubRootProjectRooms = (projects: AiProjectMock[] = AI_PROJECTS) =>
+  [
+    ...projects.filter((project) => project.pinned),
+    ...projects.filter((project) => !project.pinned),
+  ]
+    .slice(0, 5)
+    .map(projectRoom);
 
 /**
  * `PUT files/rooms/:id/pin` and `/unpin` for an agent
@@ -1015,12 +1021,15 @@ const AI_HUB_ROOM_READER_SECURITY = {
 };
 
 /**
- * An Instructions or Knowledge room as a member who only reads it sees it:
- * no `EditRoom`, so the server refuses to link it to an agent
- * (`AiHubService.LinkSourcesAsync`, `CanEditRoomAsync`).
+ * An Instructions or Knowledge room as a member of an agent who reads it only
+ * through the agent sees it: no role of their own in it and no `EditRoom`,
+ * so the server refuses to link it to another agent
+ * (`AiHubService.LinkSourcesAsync`, server 0260cd9452).
  */
 export const aiHubRoomAsReader = (room: AiHubRoomMock): AiHubRoomMock => ({
   ...room,
+  // Read only through an agent: no role of the caller's own in the room.
+  inRoom: false,
   security: { ...AI_HUB_ROOM_READER_SECURITY },
 });
 

@@ -37,6 +37,7 @@ import type { Location } from "react-router";
 import find from "lodash/find";
 import { findWindows } from "windows-iana";
 import { getCultureLabel } from "../constants/cultures";
+import { isPrivateLinkPage } from "./privateLinkPage";
 import {
   parseToDateTime,
   startOf,
@@ -172,8 +173,15 @@ export const isPublicRoom = () => {
   );
 };
 
+/**
+ * A page a visitor of a link opens outside the portal's own interface: the
+ * preview of a shared file, or the page of a link of a private item.
+ */
 export const isPublicPreview = () => {
-  return window.location.pathname.includes("/share/preview/");
+  return (
+    window.location.pathname.includes("/share/preview/") ||
+    isPrivateLinkPage(window.location.pathname)
+  );
 };
 
 export const parseDomain = (

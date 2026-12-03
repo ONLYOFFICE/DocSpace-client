@@ -57,6 +57,13 @@ const mocks = vi.hoisted(() => ({
   runEncryptedFileCreation: vi.fn(),
   isKeyListUnreadable: vi.fn(async () => false),
   toastr: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
+  getCached: vi.fn((): object | null => ({})),
+  requireUnlock: vi.fn(async (): Promise<object | null> => ({})),
+}));
+
+vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
+  SecretStorage: { getCached: mocks.getCached },
+  requireUnlock: mocks.requireUnlock,
 }));
 
 
@@ -264,6 +271,7 @@ describe("CreateEvent - one create action makes one file", () => {
 
   beforeEach(() => {
     creations = [];
+    mocks.getCached.mockReturnValue({});
     mocks.runEncryptedFileCreation.mockImplementation(() => {
       const creation = deferred<TCreated>();
       creations.push(creation);
@@ -387,6 +395,48 @@ describe("CreateEvent - one create action makes one file", () => {
       "Common:NewPresentation",
       "Common:NewSpreadsheet",
     ]);
+  });
+
+  it("Key locked", async () => {
+    const user = userEvent.setup();
+    const unlock = deferred<object | null>();
+    mocks.getCached.mockReturnValue(null);
+    mocks.requireUnlock.mockReturnValueOnce(unlock.promise);
+    const stores = createStores();
+    renderCreateEvent(stores, createRequest("docx"));
+    await flush();
+
+    expect(mocks.requireUnlock).toHaveBeenCalledWith("user-1");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    mocks.getCached.mockReturnValue({});
+    await act(async () => {
+      unlock.resolve({});
+    });
+    expect(window.open).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Common:Create" }));
+    expect(window.open).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      creations[0].resolve({ fileId: 16 });
+    });
+    expect(mocks.runEncryptedFileCreation).toHaveBeenCalledTimes(1);
+    expect(stores.filesStore.openDocEditor).toHaveBeenCalledTimes(1);
+  });
+
+  it("Unlock declined", async () => {
+    mocks.getCached.mockReturnValue(null);
+    mocks.requireUnlock.mockResolvedValueOnce(null);
+    const stores = createStores();
+    const request = createRequest("docx");
+    renderCreateEvent(stores, request);
+    await flush();
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(window.open).not.toHaveBeenCalled();
+    expect(mocks.runEncryptedFileCreation).not.toHaveBeenCalled();
+    expect(request.onClose).toHaveBeenCalledTimes(1);
   });
 
   it("Form room: Don't ask again ticked", async () => {

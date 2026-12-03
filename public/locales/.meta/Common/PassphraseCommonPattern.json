@@ -3,7 +3,7 @@
   "content": "Avoid common words and predictable character sequences.",
   "content_en_sha1_hash": "e99f43fc4a1f1f1e47254f5b6b6d419629be5dcf",
   "created_at": "2026-07-27T13:07:25.666Z",
-  "updated_at": "2026-11-19T16:14:54.126Z",
+  "updated_at": "2026-12-02T16:00:45.799Z",
   "comment": {
     "text": "Validation error text shown in the passphrase modal when the input contains predictable sequences or common words.",
     "is_auto": true,
@@ -19,8 +19,8 @@
     },
     {
       "file_path": "/packages/shared/dialogs/passphrase-modal/PassphraseCreationFields.tsx",
-      "line_number": 180,
-      "context": "</FieldContainer>\n \n <PassphraseStrengthLine passphrase={passphrase} />\n {containsCommonPattern(passphrase) ? (\n <Text fontSize=\"12px\" color=\"var(--status-error)\">\n {t(\"Common:PassphraseCommonPattern\")}\n </Text>\n ) : null}\n </div>\n \n <FieldContainer",
+      "line_number": 118,
+      "context": "// The error of the field names a common pattern, as the passphrase change\n // dialog does, so a disabled Continue has a reason under the field.\n const passphraseError =\n error ||\n (containsCommonPattern(passphrase)\n ? t(\"Common:PassphraseCommonPattern\")\n : \"\");\n // Spec: private-rooms/key-management, \"The length rule of a new passphrase stands under its field\"\n const lengthRule = !passphrase\n ? \"pending\"\n : passphrase.length >= PASSPHRASE_MIN_LENGTH",
       "module": "/packages/shared"
     }
   ],

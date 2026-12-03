@@ -306,7 +306,11 @@ test.describe("Settings in the Community edition", () => {
   }) => {
     await page.goto(`${baseUrl}/management/spaces`);
 
-    await page.locator("#management_catalog-settings").click();
+    // The id sits on the backdrop of the item, which takes no click itself.
+    await page
+      .getByTestId("article-item")
+      .filter({ has: page.locator("#management_catalog-settings") })
+      .click();
 
     await expect(page).toHaveURL(/\/management\/settings\/data-backup$/);
     await expect(page.getByTestId("manual-backup-wrapper")).toBeVisible();

@@ -222,7 +222,10 @@ const slashMenu = (page: Page) => page.getByTestId("composer-skills-menu");
 const openSlashMenu = async (page: Page, query = "") => {
   await input(page).click();
   // A click lands in the middle of a draft; a call starts after its text.
-  await page.keyboard.press("ControlOrMeta+End");
+  // The caret is put at the end directly: Meta+End does not move it on macOS.
+  await input(page).evaluate((el: HTMLTextAreaElement) => {
+    el.setSelectionRange(el.value.length, el.value.length);
+  });
   const draft = await input(page).inputValue();
   const separator = draft === "" || /\s$/.test(draft) ? "" : " ";
   await page.keyboard.type(`${separator}/${query}`);
@@ -244,10 +247,6 @@ const skillLabels = (list: Locator) =>
   list.getByTestId("composer-skills-menu-item-name").allInnerTexts();
 
 const trimmed = (texts: string[]) => texts.map((text) => text.trim());
-
-/** The slash menu's section of the knowledge bases or of the data sources. */
-const slashSection = (page: Page, kind: "knowledge" | "data-sources") =>
-  slashMenu(page).getByTestId(`composer-skills-menu-${kind}`);
 
 const send = async (page: Page, text: string) => {
   await input(page).fill(text);
@@ -340,13 +339,15 @@ test.describe("AI chat composer: the default agent", () => {
     await openPlusMenu(page);
 
     // Skill sets and Knowledge bases in one group, Data sources in the
-    // next, then the web search switch.
+    // next, then web search. It is not set up on this portal, so its row
+    // offers to set it up and there is no switch.
     const order = [
       "attachment-menu-skills",
       "attachment-menu-knowledge",
       "attachment-menu-data-sources",
-      "attachment-menu-web-search",
+      "attachment-menu-set-up-web-search",
     ];
+    await expect(page.getByTestId("attachment-menu-web-search")).toHaveCount(0);
     const tops: number[] = [];
     for (const id of order) {
       const box = await page.getByTestId(id).boundingBox();
@@ -427,7 +428,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Calling a skill from a list"
-  test("Pick from the + menu: the call is added to the draft and ticked in both lists, and a second pick takes it out", async ({
+  test("Pick from the + menu: the call is added to the draft, the menu closes, the skill is marked called in both lists with no tick drawn, and a second pick takes it out", async ({
     page,
     baseUrl,
     mockRequest,
@@ -439,39 +440,53 @@ test.describe("AI chat composer: the default agent", () => {
     await input(page).fill("Check this");
     const list = await openPlusList(page, "skills");
 
-    const review = skillRow(list, "Contract review");
-    await review.click();
+    await skillRow(list, "Contract review").click();
     await expect(input(page)).toHaveValue("Check this /contract-review ");
-    // The list stays open on the tick; no "Added" label.
-    await expect(
-      review.getByTestId("composer-skills-menu-item-check"),
-    ).toBeVisible();
-    await expect(list).not.toContainText("Added");
+    // The pick closes the "+" menu (ai-chat 4a944ec3, 1.0.2-progress.82).
+    await expect(plusMenu(page)).toBeHidden();
 
-    // The slash menu ticks it too.
+    // Opened again, the list marks the skill called, with no tick drawn and
+    // no "Added" label (ai-chat 1d8bcd0d, 1.0.2-progress.81).
+    const reopened = await openPlusList(page, "skills");
+    await expect(skillRow(reopened, "Contract review")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await expect(
+      reopened.getByTestId("composer-skills-menu-item-check"),
+    ).toHaveCount(0);
+    await expect(reopened).not.toContainText("Added");
+
+    // The slash menu takes it as called too (aria-checked), with no tick
+    // either (ai-chat 0d26a675).
     await closePlusMenu(page);
     await openSlashMenu(page);
+    await expect(skillRow(slashMenu(page), "Contract review")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
     await expect(
-      skillRow(slashMenu(page), "Contract review").getByTestId(
-        "composer-skills-menu-item-check",
-      ),
-    ).toBeVisible();
+      slashMenu(page).locator('[aria-checked="true"]'),
+    ).toHaveCount(1);
     await expect(
       slashMenu(page).getByTestId("composer-skills-menu-item-check"),
-    ).toHaveCount(1);
+    ).toHaveCount(0);
     await page.keyboard.press("Backspace");
 
-    // Pick a called skill: its call leaves the draft and the tick goes.
-    const again = await openPlusList(page, "skills");
-    await skillRow(again, "Contract review").click();
+    // Pick a called skill: its call leaves the draft, the menu closes and
+    // the mark goes.
+    await skillRow(await openPlusList(page, "skills"), "Contract review").click();
     await expect(input(page)).not.toHaveValue(/\/contract-review/);
-    await expect(
-      again.getByTestId("composer-skills-menu-item-check"),
-    ).toHaveCount(0);
+    await expect(plusMenu(page)).toBeHidden();
+    const again = await openPlusList(page, "skills");
+    await expect(skillRow(again, "Contract review")).toHaveAttribute(
+      "aria-checked",
+      "false",
+    );
   });
 
   // Spec: ai-chat-source-menus, "Slash menu"
-  test("Open the menu: the sets with their skills, then the knowledge base, then the folder, each section ending with its Manage row", async ({
+  test("Open the menu: the sets with their skills and Manage skill sets, and neither the knowledge base nor the folder", async ({
     page,
     baseUrl,
     mockRequest,
@@ -501,46 +516,15 @@ test.describe("AI chat composer: the default agent", () => {
       "Manage skill sets...",
     );
 
-    const knowledge = slashSection(page, "knowledge");
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-title"),
-    ).toHaveText(/knowledge bases/i);
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-hint"),
-    ).toBeVisible();
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-item"),
-    ).toHaveText([COMPANY_POLICIES.name]);
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-manage"),
-    ).toHaveText("Manage knowledge bases...");
-
-    const dataSources = slashSection(page, "data-sources");
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-title"),
-    ).toHaveText(/data sources/i);
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-hint"),
-    ).toBeVisible();
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-item"),
-    ).toHaveText([CONTRACTS_2026.name]);
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-manage"),
-    ).toHaveText("Manage sources...");
-
-    // The skills, then the knowledge bases, then the data sources.
-    const manageSkills = await menu
-      .getByTestId("composer-skills-menu-manage")
-      .boundingBox();
-    const knowledgeBox = await knowledge.boundingBox();
-    const dataSourcesBox = await dataSources.boundingBox();
-    expect(knowledgeBox!.y).toBeGreaterThan(manageSkills!.y);
-    expect(dataSourcesBox!.y).toBeGreaterThan(knowledgeBox!.y);
+    // The knowledge bases and the data sources are in the "+" menu only.
+    await expect(menu).not.toContainText(COMPANY_POLICIES.name);
+    await expect(menu).not.toContainText(CONTRACTS_2026.name);
+    await expect(menu).not.toContainText("Manage knowledge bases...");
+    await expect(menu).not.toContainText("Manage sources...");
   });
 
   // Spec: ai-chat-source-menus, "Filtering the slash menu"
-  test("Filter: /sum lists only the matching skills under their sets, and neither the Knowledge bases nor the Data sources section", async ({
+  test("Filter: /sum lists only the matching skills under their sets", async ({
     page,
     baseUrl,
     mockRequest,
@@ -559,12 +543,10 @@ test.describe("AI chat composer: the default agent", () => {
       DOCUMENT_ASSISTANT.name,
       SALES_ASSISTANT.name,
     ]);
-    await expect(slashSection(page, "knowledge")).toHaveCount(0);
-    await expect(slashSection(page, "data-sources")).toHaveCount(0);
   });
 
   // Spec: ai-chat-source-menus, "Keyboard in the slash menu"
-  test("Arrow past the skills: down from the last skill goes back to the first, not to a knowledge base", async ({
+  test("Arrow past the skills: down from the last skill goes back to the first", async ({
     page,
     baseUrl,
     mockRequest,
@@ -585,53 +567,6 @@ test.describe("AI chat composer: the default agent", () => {
     await page.keyboard.press("ArrowDown");
     await expect(rows.first()).toHaveAttribute("aria-selected", "true");
     await expect(menu.locator('[aria-selected="true"]')).toHaveCount(1);
-
-    // The rows of the knowledge bases and data sources are no options.
-    await expect(slashSection(page, "knowledge").getByRole("option")).toHaveCount(
-      0,
-    );
-    await expect(
-      slashSection(page, "data-sources").getByRole("option"),
-    ).toHaveCount(0);
-  });
-
-  // Spec: ai-chat-source-menus, "Knowledge bases and data sources in the slash menu"
-  test("Disconnect a folder from the slash menu: the folder leaves, the menu stays open, and the next round does not read it", async ({
-    page,
-    baseUrl,
-    mockRequest,
-  }) => {
-    const log = aiChatRequestLog();
-    useDefaultChat(mockRequest, SKILLS, log);
-    await connectSources(page, OWNER_ID, ALL_SOURCES);
-
-    await openDefaultChat(page, baseUrl);
-    await openSlashMenu(page);
-    const knowledgeBin = slashSection(page, "knowledge").getByRole("button", {
-      name: `Disconnect knowledge base: ${COMPANY_POLICIES.name}`,
-    });
-    await expect(knowledgeBin).toBeVisible();
-
-    await slashSection(page, "data-sources")
-      .getByRole("button", { name: `Disconnect folder: ${CONTRACTS_2026.name}` })
-      .click();
-
-    await expect(
-      slashSection(page, "data-sources").getByTestId(
-        "composer-skills-menu-data-sources-item",
-      ),
-    ).toHaveText([DESIGN_FOR_MARKETING.name]);
-    await expect(slashMenu(page)).toBeVisible();
-    await expect(input(page)).toBeFocused();
-
-    await send(page, "Which contracts expire this year?");
-    await expect.poll(() => log.send.length).toBe(1);
-    const folders = (log.send[0].actionArgs?.folderContexts ?? []) as {
-      id: string;
-    }[];
-    expect(folders.map((folder) => folder.id)).toEqual([
-      String(DESIGN_FOR_MARKETING.id),
-    ]);
   });
 
   // Spec: ai-chat-source-menus, "Skill calls in the draft"
@@ -744,25 +679,22 @@ test.describe("AI chat composer: the default agent", () => {
     });
 
     await openDefaultChat(page, baseUrl);
-    const list = await openPlusList(page, "skills");
-    await setGroup(list, DOCUMENT_ASSISTANT.name)
+    // Each pick closes the "+" menu, so it is opened again for the next one.
+    await setGroup(await openPlusList(page, "skills"), DOCUMENT_ASSISTANT.name)
       .getByTestId("composer-skills-menu-item")
       .click();
-    await setGroup(list, SALES_ASSISTANT.name)
+    await setGroup(await openPlusList(page, "skills"), SALES_ASSISTANT.name)
       .getByTestId("composer-skills-menu-item")
       .click();
     await expect(input(page)).toHaveValue("/summary /summary ");
-    await expect(list.getByTestId("composer-skills-menu-item-check")).toHaveCount(
-      2,
-    );
+    const list = await openPlusList(page, "skills");
+    await expect(list.locator('[aria-checked="true"]')).toHaveCount(2);
 
     await setRow(list, DOCUMENT_ASSISTANT.name)
       .getByTestId("composer-skills-menu-set-remove")
       .click();
     await expect(input(page)).toHaveValue(/^\s*\/summary\s*$/);
-    await expect(list.getByTestId("composer-skills-menu-item-check")).toHaveCount(
-      1,
-    );
+    await expect(list.locator('[aria-checked="true"]')).toHaveCount(1);
   });
 
   // Spec: ai-chat-source-menus, "Knowledge bases list"
@@ -800,7 +732,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Knowledge bases with vectorization off"
-  test("One base connected earlier: with vectorization off both menus show it with its remove control and no Manage knowledge bases row", async ({
+  test("One base connected earlier: with vectorization off + > Knowledge bases shows it with its remove control and no Manage knowledge bases row", async ({
     page,
     baseUrl,
     mockRequest,
@@ -821,23 +753,10 @@ test.describe("AI chat composer: the default agent", () => {
       list.getByRole("button", { name: `Remove ${COMPANY_POLICIES.name}` }),
     ).toBeVisible();
     await expect(list).not.toContainText("Manage knowledge bases...");
-
-    await closePlusMenu(page);
-    await openSlashMenu(page);
-    const knowledge = slashSection(page, "knowledge");
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-item"),
-    ).toHaveText([COMPANY_POLICIES.name]);
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-remove"),
-    ).toBeVisible();
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-manage"),
-    ).toHaveCount(0);
   });
 
   // Spec: ai-chat-source-menus, "Data sources list"
-  test("A room and a folder: two flat rows, the room first and the folder second, each with its remove control", async ({
+  test("A room and a folder: flat rows, the room first and the folder second, then the place the chat is open in, each with its remove control", async ({
     page,
     baseUrl,
     mockRequest,
@@ -857,12 +776,16 @@ test.describe("AI chat composer: the default agent", () => {
     const rows = list
       .getByTestId("attachment-menu-data-sources-item")
       .filter({ hasNotText: "Manage sources..." });
-    await expect(rows).toHaveCount(2);
+    // Spec: ai-chat-source-menus, "Chat opened from the Rooms list" - the
+    // place the chat is open in is kept among its data sources
+    // (`contextFolder`) after the connected ones: the rounds are sent with it.
+    await expect(rows).toHaveCount(3);
     await expect(rows.nth(0)).toContainText(DESIGN_FOR_MARKETING.name);
     await expect(rows.nth(1)).toContainText(CONTRACTS_2026.name);
-    for (const source of [DESIGN_FOR_MARKETING, CONTRACTS_2026]) {
+    await expect(rows.nth(2)).toContainText("Rooms");
+    for (const name of [DESIGN_FOR_MARKETING.name, CONTRACTS_2026.name, "Rooms"]) {
       await expect(
-        list.getByRole("button", { name: `Remove ${source.name}` }),
+        list.getByRole("button", { name: `Remove ${name}` }),
       ).toBeVisible();
     }
     // No further level under a row.
@@ -879,7 +802,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Data sources limit"
-  test("Twenty connected: both menus show them with their remove controls and no Manage sources row", async ({
+  test("Twenty connected: + > Data sources shows them with their remove controls and no Manage sources row", async ({
     page,
     baseUrl,
     mockRequest,
@@ -904,19 +827,6 @@ test.describe("AI chat composer: the default agent", () => {
       list.getByTestId("attachment-menu-data-sources-item-action"),
     ).toHaveCount(20);
     await expect(list).not.toContainText("Manage sources...");
-
-    await closePlusMenu(page);
-    await openSlashMenu(page);
-    const dataSources = slashSection(page, "data-sources");
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-item"),
-    ).toHaveCount(20);
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-remove"),
-    ).toHaveCount(20);
-    await expect(
-      dataSources.getByTestId("composer-skills-menu-data-sources-manage"),
-    ).toHaveCount(0);
   });
 
   // Spec: ai-chat-source-menus, "Manage rows"
@@ -1013,7 +923,7 @@ test.describe("AI chat composer: a chat on an agent", () => {
     if (overrides.length > 0) mockRequest.use(...overrides);
     await dismissModelUpdatedNotice(page, owner ? OWNER_ID : ROOM_ADMIN_ID);
     await page.goto(`${baseUrl}${agentUrl(agent.id)}`);
-    await expect(page.getByTestId("ai-project-intro")).toBeVisible();
+    await expect(page.getByTestId("chat-intro")).toBeVisible();
     await expect(input(page)).toBeVisible();
     return agent;
   };
@@ -1026,7 +936,7 @@ test.describe("AI chat composer: a chat on an agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Lists of a chat on an agent"
-  test("Agent manager in the + menu: Manage skill sets opens the agent's edit form, not the room picker", async ({
+  test("Agent manager in the + menu: Manage skill sets opens the Instructions room picker with the agent's sets ticked, not the agent's edit form", async ({
     page,
     baseUrl,
     mockRequest,
@@ -1044,14 +954,19 @@ test.describe("AI chat composer: a chat on an agent", () => {
     );
     await list.getByTestId("composer-skills-menu-manage").click();
 
-    // The modal wrapper has no box of its own; its dialog does.
-    await expect(page.getByTestId("ai-project-dialog")).toBeAttached();
-    await expect(
-      page.getByRole("dialog").filter({ hasText: "Edit agent" }),
-    ).toBeVisible();
-    await expect(
-      page.getByTestId("aside").filter({ hasText: "Skill sets" }),
-    ).toHaveCount(0);
+    const picker = page
+      .getByTestId("aside")
+      .filter({ hasText: "Skill sets" })
+      .first();
+    await expect(picker).toBeVisible();
+    for (const room of [SALES_PLAYBOOK, LEGAL_TONE]) {
+      const item = picker
+        .locator('[data-testid^="selector-item-"]')
+        .filter({ hasText: room.title })
+        .first();
+      await expect(item.locator('input[type="checkbox"]')).toBeChecked();
+    }
+    await expect(page.getByTestId("ai-project-dialog")).toHaveCount(0);
   });
 
   // Spec: ai-chat-source-menus, "Lists of a chat on an agent"
@@ -1083,49 +998,61 @@ test.describe("AI chat composer: a chat on an agent", () => {
       0,
     );
     await expect(menu.getByTestId("composer-skills-menu-manage")).toHaveCount(0);
-    // No one may drop a knowledge base from an agent's chat, and a Member
-    // may not open the agent's form.
+
+    // A Member reads the agent's knowledge bases and changes none.
+    await input(page).fill("");
+    const knowledge = await openPlusList(page, "knowledge");
     await expect(
-      slashSection(page, "knowledge").getByTestId(
-        "composer-skills-menu-knowledge-item",
-      ),
+      knowledge.getByTestId("attachment-menu-knowledge-item"),
     ).toHaveText([CONTRACTS_ARCHIVE.title]);
     await expect(
-      menu.getByTestId("composer-skills-menu-knowledge-remove"),
+      knowledge.getByTestId("attachment-menu-knowledge-item-action"),
     ).toHaveCount(0);
-    await expect(
-      menu.getByTestId("composer-skills-menu-knowledge-manage"),
-    ).toHaveCount(0);
+    await expect(knowledge).not.toContainText("Manage knowledge bases...");
   });
 
-  // Spec: ai-chat-source-menus, "Lists of a chat on an agent"
-  test("Agent manager and the knowledge bases of the slash menu: listed with no bin, and Manage knowledge bases opens the agent's edit form", async ({
+  // Spec: ai-chat-source-menus, "Knowledge bases of a chat on an agent"
+  test("Agent manager unlinks a knowledge base in the + menu: the base is unlinked from the agent and leaves the list", async ({
     page,
     baseUrl,
     mockRequest,
   }) => {
-    await openAgentChat(
+    const agent = await openAgentChat(
       page,
       baseUrl,
       mockRequest,
       AiProjectMockAccess.ProjectManager,
     );
 
-    await openSlashMenu(page);
-    const knowledge = slashSection(page, "knowledge");
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-item"),
-    ).toHaveText([CONTRACTS_ARCHIVE.title]);
-    await expect(
-      knowledge.getByTestId("composer-skills-menu-knowledge-remove"),
-    ).toHaveCount(0);
+    const list = await openPlusList(page, "knowledge");
+    const rows = list
+      .getByTestId("attachment-menu-knowledge-item")
+      .filter({ hasNotText: "Manage knowledge bases..." });
+    await expect(rows).toHaveText([CONTRACTS_ARCHIVE.title]);
 
-    await knowledge.getByTestId("composer-skills-menu-knowledge-manage").click();
-    // The modal wrapper has no box of its own; its dialog does.
-    await expect(page.getByTestId("ai-project-dialog")).toBeAttached();
-    await expect(
-      page.getByRole("dialog").filter({ hasText: "Edit agent" }),
-    ).toBeVisible();
+    // Spec: ai-chat-source-menus, "Remove controls show on demand"
+    const bin = list.getByRole("button", {
+      name: `Remove ${CONTRACTS_ARCHIVE.title}`,
+    });
+    // The pointer on another row of the list, then on the base's own.
+    await list.getByText("Manage knowledge bases...").hover();
+    await expect(bin).toHaveCSS("opacity", "0");
+    await rows.first().hover();
+    await expect(bin).toHaveCSS("opacity", "1");
+
+    const unlinked = page.waitForRequest(
+      (request) =>
+        request.method() === "DELETE" &&
+        request.url().includes(`/files/rooms/${agent.id}/sources`),
+    );
+    await bin.click();
+
+    const request = await unlinked;
+    expect(request.postDataJSON()).toEqual({ roomIds: [CONTRACTS_ARCHIVE.id] });
+    await expect(rows).toHaveCount(0);
+    await expect
+      .poll(() => agent.aiProject.knowledgeRooms.map((room) => room.id))
+      .toEqual([]);
   });
 
   // Spec: ai-chat-source-menus, "Slash menu of a chat on an agent"

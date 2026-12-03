@@ -54,6 +54,7 @@ import SkillTilePreview from "./SkillTilePreview";
 import SpaceQuota from "SRC_DIR/components/SpaceQuota";
 import { getRoomTypeLabel } from "SRC_DIR/helpers/filesUtils";
 import { getFilesItemClassName } from "SRC_DIR/helpers/filesItemClassName";
+import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
 import { TagManagement } from "SRC_DIR/components/TagManagement";
 
 import FilesTileContent from "./FilesTileContent";
@@ -122,10 +123,10 @@ const FileTile = (props) => {
   const tileRef = useRef(null);
   const [isDragActive, setIsDragActive] = useState(false);
 
-  const { columnCount, thumbSize } = use(FileTileContext);
+  const { columnCount } = use(FileTileContext);
 
   const temporaryExtension =
-    item.id === -1 ? `.${item.fileExst}` : item.fileExst;
+    item.id === -1 ? `.${item.fileExst}` : getFileIconKey(item);
 
   const temporaryIcon = useMemo(() => {
     return getIcon(
@@ -242,7 +243,6 @@ const FileTile = (props) => {
           {...commonProps}
           key={item.id}
           badgeUrl={badgeUrl}
-          thumbnailClick={onFilesClick}
           openUser={onOpenUser}
           showStorageInfo={showStorageInfo}
           SpaceQuotaComponent={SpaceQuota}
@@ -333,7 +333,6 @@ const FileTile = (props) => {
           key={item.id}
           temporaryIcon={<SkillTilePreview file={item} />}
           thumbnail=""
-          thumbSize={thumbSize}
           badges={
             <div className={styles.skillCorner}>
               {badgesComponent}
@@ -350,7 +349,6 @@ const FileTile = (props) => {
         key={item.id}
         temporaryIcon={temporaryIcon}
         thumbnail={!providerItem && thumbnailUrl ? thumbnailUrl : ""}
-        thumbSize={thumbSize}
         contentElement={quickButtonsComponent}
         thumbnailClick={onFilesClick}
       />

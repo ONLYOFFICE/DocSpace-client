@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Don't show the cancellation notification again",
+  "ConfigureFileOpeningDescription": "Choose how you want to open office files when handling them in a mobile browser.",
   "DefaultHomepage": "Default homepage",
   "GroupByRooms": "Group by rooms",
   "OpenSameTab": "Open editors in same tab",

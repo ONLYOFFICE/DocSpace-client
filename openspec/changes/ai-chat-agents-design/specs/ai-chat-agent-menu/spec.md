@@ -30,11 +30,11 @@ The title SHALL read "AI Chat" (`Common:AIChatButton`) while the chat runs on th
 - **THEN** the title shows the logo of "Legal Reviewer" and its name
 
 ### Requirement: Save as new agent
-For a user who may create agents, the agent menu SHALL end, after a separator, with "Save as new agent" (`Common:SaveAsNewAgent`), a row in the link colour with a plus. Choosing it SHALL close the menu and ask for a name, pre-filled with "New agent" (`Common:NewAgent`), and create an agent from the chat's model and its DocSpace skill sets and knowledge bases. The panel header SHALL have no save button.
+For a user who may create agents, the agent menu SHALL end, after a separator, with "Save as new agent" (`Common:SaveAsNewAgent`), a row in the link colour with a plus. Choosing it SHALL close the menu and ask for a name, pre-filled with "New agent" (`Common:NewAgent`), and create an agent from the chat's model and its DocSpace skill sets and knowledge bases, which SHALL then open on its own page. The panel header SHALL have no save button.
 
 #### Scenario: Room admin saves the chat
 - **WHEN** a room admin with a model and two connected DocSpace rooms chooses "Save as new agent" and names it "Research"
-- **THEN** an agent "Research" is created with that model and those rooms, and a notice names it
+- **THEN** an agent "Research" is created with that model and those rooms, a notice names it, and the agent opens on its own page
 
 #### Scenario: User
 - **WHEN** a User opens the title menu
@@ -78,11 +78,11 @@ Edit agent SHALL open the agent's edit form and Share agent the agent's invite p
 - **THEN** the agent is deleted, the title reads "AI Chat" and the agent leaves the menu
 
 ### Requirement: Agent info from the panel
-Agent info SHALL open the Info panel on the agent, on Details, in place of the chat panel and without leaving the page the user is on. Closing that Info panel SHALL bring the chat panel back on the same agent. On a page that has no Info panel, Agent info SHALL open the agent's page with the Info panel instead.
+Agent info SHALL open the Info panel on the agent, on Context, in place of the chat panel and without leaving the page the user is on. Closing that Info panel SHALL bring the chat panel back on the same agent. On a page that has no Info panel, Agent info SHALL open the agent's page with the Info panel instead.
 
 #### Scenario: Agent info from a room
 - **WHEN** a Member in the room "Design for Marketing" chooses Agent info for the picked agent
-- **THEN** the user stays in "Design for Marketing", the chat panel gives way to the Info panel, and it shows the agent on Details (`Common:SubmenuDetails`)
+- **THEN** the user stays in "Design for Marketing", the chat panel gives way to the Info panel, and it shows the agent on Context (`Common:Context`)
 
 #### Scenario: Closing the Info panel of Agent info
 - **WHEN** the user closes the Info panel that Agent info opened
@@ -100,11 +100,15 @@ From a picked agent, "Save as new agent" in the title menu SHALL create a new ag
 - **THEN** a new agent "Legal Reviewer (EU)" owned by the room admin exists with the same model and rooms, and "Legal Reviewer" is as it was
 
 ### Requirement: Rooms the user may not link
-When the user who saves a chat as a new agent may not link one of its skill sets or knowledge bases to an agent, the agent SHALL still be created without that room, and a notice SHALL say what was left out.
+A skill set or knowledge base the user has a role of their own in, a Viewer included, or may manage SHALL be linked to the new agent. One they read only through an agent, or cannot read, the server does not link: the agent SHALL still be created without that room, and a notice SHALL say what was left out.
 
 #### Scenario: Member saves an agent whose rooms they only read
 - **WHEN** a room admin who is a Member of "Legal Reviewer" and reads its rooms only through the agent saves it as a new agent
 - **THEN** the new agent is created with the model and without those rooms, and a notice says the rooms were not linked
+
+#### Scenario: Viewer of a skill set saves a chat
+- **WHEN** a user who is a Viewer of the skill set the chat uses saves the chat as a new agent
+- **THEN** the new agent is created with that skill set linked, and no notice says it was left out
 
 ### Requirement: Panel header by agent
 On the default agent the header SHALL show the title, Chat history, New chat, then Expand and Close. With an agent picked it SHALL show the title, New chat, "Agent actions", then Expand and Close; Chat history SHALL then be reached through "Agent actions" and SHALL NOT have a button of its own. Expand SHALL keep its button, on desktop, with or without an agent picked.

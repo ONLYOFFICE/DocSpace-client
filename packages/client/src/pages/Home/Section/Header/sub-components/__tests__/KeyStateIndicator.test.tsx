@@ -172,7 +172,16 @@ describe("Key state is shown in the header of a private room", () => {
 
     update(encryptionState({ isUnlocked: false }));
 
-    expect(icon().outerHTML).toBe(unlockedIcon);
+    expect(icon().outerHTML).not.toBe(unlockedIcon);
+  });
+
+  it.each([
+    ["unlocked", true, "Common:KeyUnlocked"],
+    ["locked", false, "Common:KeyLocked"],
+  ])("Narrow header: the label of the %s key stays the tooltip", (_s, isUnlocked, label) => {
+    renderIndicator(encryptionState({ isUnlocked }));
+
+    expect(screen.getByTestId(INDICATOR)).toHaveAttribute("title", label);
   });
 
   it.each([

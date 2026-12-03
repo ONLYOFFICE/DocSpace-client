@@ -1,20 +1,20 @@
 {
   "key_path": "ResetEncryptionKeysHint",
-  "content": "Use this only if you have lost both your passphrase and recovery phrase. You will permanently lose access to every existing encrypted file across all your devices.",
-  "content_en_sha1_hash": "09f12bd5df738e5ffb873574fe394e5d0bcc5400",
-  "created_at": "2026-05-24T17:27:37.173Z",
-  "updated_at": "2026-11-19T16:14:54.123Z",
+  "content": "Use this only if you've lost both your passphrase and your recovery phrase. You'll permanently lose access to all files encrypted with this key, on all devices.",
+  "content_en_sha1_hash": "15bd247308668c837301f71bde5469c4866a39bc",
+  "created_at": "2026-12-02T10:00:54.915Z",
+  "updated_at": "2026-12-02T16:00:45.796Z",
   "comment": {
-    "text": "Instructional hint text in the keys management section that warns users about the permanent loss of encrypted files when resetting encryption keys.",
+    "text": "Warning text of the red block at the end of the Keys management tab of the profile, under the title Reset encryption key and above the Reset key button. Two sentences: when to use the reset (both the passphrase and the recovery phrase are lost), and its cost (access to every file encrypted with this key is lost for good, on all devices).",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:32:23.582Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.tsx",
-      "line_number": 496,
-      "context": "</div>\n ) : null}\n {reset.available ? (\n <div className={styles.resetSection}>\n <span className={styles.resetHint}>\n {t(\"Common:ResetEncryptionKeysHint\")}\n </span>\n <Button\n className={styles.resetButton}\n size={ButtonSize.small}\n onClick={reset.request}",
+      "line_number": 528,
+      "context": "// Spec: private-rooms/key-management, \"Reset all keys with a typed token\"\n <div className={styles.resetBlock} data-testid=\"reset_keys_block\">\n <KeyWarningBar\n danger\n title={t(\"Common:ResetEncryptionKeysTitle\")}\n text={t(\"Common:ResetEncryptionKeysHint\")}\n action={\n <Button\n size={ButtonSize.small}\n onClick={reset.request}\n label={t(\"Common:ResetKey\")}",
       "module": "/packages/client"
     }
   ],

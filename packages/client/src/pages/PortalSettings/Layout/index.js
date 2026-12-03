@@ -41,10 +41,11 @@ import Section from "@onlyoffice/apps-ui-kit/components/section";
 import { DeviceType } from "@docspace/shared/enums";
 
 import withLoading from "SRC_DIR/HOCs/withLoading";
+
 import { isPluginPage } from "SRC_DIR/helpers/plugins/utils";
 
-import SectionWrapper from "SRC_DIR/components/Section";
 import PortalSettingsSidebar from "SRC_DIR/components/PortalSettingsSidebar";
+import SectionWrapper from "SRC_DIR/components/Section";
 
 import SectionHeaderContent from "./Section/Header";
 import Warning from "./WarningComponent";

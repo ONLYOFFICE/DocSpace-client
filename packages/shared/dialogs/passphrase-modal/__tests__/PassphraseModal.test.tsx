@@ -601,7 +601,7 @@ describe("PassphraseModal", () => {
     await user.keyboard("{Escape}");
     await user.click(
       within(queryConfirmation()!).getByRole("button", {
-        name: "Common:CloseMenu",
+        name: "Common:CloseButton",
       }),
     );
 
@@ -959,8 +959,7 @@ describe("PassphraseModal", () => {
       renderModal();
 
       expect(screen.getByText("Common:PassphraseHint")).toBeInTheDocument();
-      expect(enCommon.PassphraseHint).toMatch(/encrypted files/i);
-      expect(enCommon.PassphraseHint).toMatch(/private rooms/i);
+      expect(enCommon.PassphraseHint).toMatch(/files in encrypted rooms/i);
       expect(enCommon.PassphraseHint).not.toMatch(/private key|device/i);
     });
   });

@@ -390,6 +390,12 @@ export const messageActions = ({
   });
 };
 
+/** The Plugin SDK page of Developer Tools, which lists the plugins: the one Developer Tools page with an AI chat. */
+export const PLUGIN_SDK_PATH = "/developer-tools/plugin-sdk";
+
+export const isPluginSdkPath = (pathname: string): boolean =>
+  pathname.includes(PLUGIN_SDK_PATH);
+
 export const isPluginPage = (): boolean =>
   isPluginSectionPath(window.location.pathname);
 
@@ -407,6 +413,14 @@ export const getPluginUrl = (url: string, file: string): string => {
     file,
   );
 };
+
+export const getPluginHash = ({
+  url,
+  version,
+}: {
+  url?: string;
+  version: string;
+}): string => new URLSearchParams(url?.split("?")[1]).get("hash") ?? version;
 
 export const isSameId = (
   first: number | string | null | undefined,
@@ -436,3 +450,26 @@ export function borderToStyle(border: IBox["borderProp"]): {
   };
 }
 
+export const PLUGIN_WAIT_MS = 10000;
+
+export const settleWithin = (
+  work: Promise<unknown>,
+  ms = PLUGIN_WAIT_MS,
+): Promise<void> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timedOut = false;
+
+  work.catch((e) => {
+    if (timedOut) console.error("[Plugins] Failed after the wait:", e);
+  });
+
+  return Promise.race([
+    work.then(() => undefined),
+    new Promise<void>((resolve) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve();
+      }, ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+};

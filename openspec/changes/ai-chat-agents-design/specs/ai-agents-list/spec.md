@@ -56,11 +56,11 @@ Above the cards the catalog SHALL have a search field and, under it, a row of ca
 - **THEN** only the Document templates that match "review" are shown
 
 ### Requirement: Installing a template
-Install SHALL create the template in the portal as new rooms through the AI service: the agent together with the skill sets and knowledge bases it brings, and the agent SHALL carry the template's category as its tag. On success the user SHALL be told (`Common:AiTemplateInstalled`) and returned to the My agents tab, or warned of what was skipped; on a refusal the catalog SHALL stay and the error SHALL be shown.
+Install SHALL create the template in the portal as new rooms through the AI service: the agent together with the skill sets and knowledge bases it brings, and the agent SHALL carry the template's category as its tag. On success the user SHALL be told (`Common:AiTemplateInstalled`), or warned of what was skipped, and the new agent SHALL open on its own page; on a refusal the catalog SHALL stay and the error SHALL be shown.
 
 #### Scenario: Agent
 - **WHEN** the user installs an agent template and confirms it
-- **THEN** the agent, its skill sets and its knowledge bases are created, the agent is tagged with the template's category, a confirmation is shown and the My agents tab is opened
+- **THEN** the agent, its skill sets and its knowledge bases are created, the agent is tagged with the template's category, a confirmation is shown and the new agent opens on its own page
 
 #### Scenario: Installed with warnings
 - **WHEN** the installation answers with `instructionsNotSaved` or `modelNotSaved` in its warnings
@@ -147,15 +147,11 @@ The Skill sets and Knowledge bases rows of a card SHALL each name the linked roo
 - **THEN** the agent cards are drawn at their own height, with no row overlapping the next
 
 ### Requirement: Open chat from a card
-The "Open chat" button of a card SHALL open the agent's page on its chat. It SHALL be shown only on agents the user is a member of.
+The "Open chat" button of a card SHALL open the agent's page on its chat.
 
 #### Scenario: Member
 - **WHEN** a Member clicks "Open chat" on the card of "Legal Reviewer"
 - **THEN** the page of "Legal Reviewer" opens with its chat
-
-#### Scenario: DocSpace admin outside the agent
-- **WHEN** a DocSpace admin looks at the card of an agent they are not a member of
-- **THEN** the card has no "Open chat" button
 
 ### Requirement: Agent description
 An agent SHALL have an optional plain-text description. It SHALL be entered in the agent's create and edit form, shown on the agent's card and on the Details tab of its Info panel. An agent without one SHALL show no description on its card and no Description section on Details.

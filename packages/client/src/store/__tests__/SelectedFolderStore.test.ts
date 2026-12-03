@@ -51,7 +51,7 @@ vi.mock("../../helpers/utils", () => ({
 }));
 
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
-import { FolderType } from "@docspace/shared/enums";
+import { FolderType, RoomsType } from "@docspace/shared/enums";
 
 import { TagChangeType } from "@docspace/shared/components/tag-management/TagManagement.types";
 
@@ -201,6 +201,69 @@ describe("SelectedFolderStore.isRoomStorageQuotaExceeded", () => {
     });
 
     expect(store.isRoomStorageQuotaExceeded).toBe(false);
+  });
+
+  // A skill set and a knowledge base have a quota as a room does (the AI
+  // Chat quota setting), and the warning names them.
+  it("is true for a knowledge base that reached its quota, and names it", () => {
+    const store = createStore();
+
+    openRoom(store, {
+      rootFolderType: FolderType.AiHub,
+      roomType: RoomsType.KnowledgeRoom,
+      quotaLimit: 1024,
+      usedSpace: 2048,
+    });
+
+    expect(store.aiHubRoomKind).toBe("knowledgeBase");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("names a skill set from a folder inside it", () => {
+    const store = createStore();
+
+    store.setSelectedFolder({
+      id: 43,
+      title: "Subfolder",
+      rootFolderType: FolderType.AiHub,
+      parentRoomType: FolderType.InstructionsRoom,
+      navigationPath: [
+        {
+          id: 42,
+          title: "Skills",
+          isRoom: true,
+          isRootRoom: false,
+          quotaLimit: 10,
+          usedSpace: 10,
+        },
+        { id: 1, title: "AI", isRoom: false, isRootRoom: true },
+      ],
+    });
+
+    expect(store.aiHubRoomKind).toBe("skillSet");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("is true for an agent that reached its quota, and names it", () => {
+    const store = createStore();
+
+    openRoom(store, {
+      rootFolderType: FolderType.AiHub,
+      roomType: RoomsType.AiProjectRoom,
+      quotaLimit: 1024,
+      usedSpace: 2048,
+    });
+
+    expect(store.aiHubRoomKind).toBe("agent");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("names no AI room outside the AI section", () => {
+    const store = createStore();
+
+    openRoom(store, { roomType: RoomsType.CustomRoom });
+
+    expect(store.aiHubRoomKind).toBeNull();
   });
 });
 

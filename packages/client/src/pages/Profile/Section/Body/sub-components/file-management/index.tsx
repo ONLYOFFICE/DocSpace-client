@@ -44,6 +44,7 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 
 import { DefaultPageSetting } from "./sub-components/DefaultPageSetting";
+import { DeepLinkSetting } from "./sub-components/DeepLinkSetting";
 import styles from "./FileManagement.module.scss";
 import { ControlCaption } from "@docspace/shared/components/control-caption";
 
@@ -254,6 +255,7 @@ const FileManagement = ({
           </ControlCaption>
         </div>
       </div>
+      <DeepLinkSetting />
     </div>
   );
 };

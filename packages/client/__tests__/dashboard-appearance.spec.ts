@@ -633,8 +633,12 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
     // The chat is hidden rather than disabled where it cannot be held: a portal
     // with AI services off has no chat to open, and a guest may never issue an
     // AI call at all.
+    // Looked up in the create section: the sidebar has an "AI Chat" section
+    // of its own.
     await expect(
-      page.getByRole("button", { name: "AI Chat", exact: true }),
+      page
+        .locator(CREATE_SECTION)
+        .getByRole("button", { name: "AI Chat", exact: true }),
     ).toHaveCount(ai.enabled && !role.isGuest ? 1 : 0);
 
     // The "AI rooms" card joins the three apps where the sidebar has the
@@ -644,7 +648,7 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
         (privateRoomsCard === "none" ? 0 : 1),
     );
 
-    // The card of private rooms stands after Forms, carries the Beta badge and
+    // The card of private rooms stands after Forms, carries no badge and
     // offers what its reader can do: create for whoever may create rooms, open
     // for everyone else, and the way to the apps settings while the app is off.
     const privateCard = page.locator(PRIVATE_ROOMS_CARD);
@@ -655,13 +659,13 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
           `[data-tour-id="dashboard-app-card-ai-forms"] + ${PRIVATE_ROOMS_CARD}`,
         ),
       ).toHaveCount(1);
-      await expect(privateCard.getByText("Private rooms")).toBeVisible();
-      await expect(privateCard.getByText("BETA", { exact: true })).toBeVisible();
+      await expect(privateCard.getByText("Encrypted rooms", { exact: true })).toBeVisible();
+      await expect(privateCard.getByText("BETA", { exact: true })).toHaveCount(0);
       await expect(page.locator(PRIVATE_ROOMS_BUTTON)).toHaveText(
         privateRoomsCard === "off"
           ? "Go to Settings"
           : role.canCreateRooms
-            ? "Create private room"
+            ? "Create encrypted room"
             : "Open",
       );
     }
@@ -734,7 +738,7 @@ test.describe("Dashboard card of private rooms", () => {
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
       .toBe("/private/filter");
     // The list starts its own creation, which asks for a key first.
-    await expect(page.getByRole("dialog", { name: "Create key" })).toBeVisible({
+    await expect(page.getByRole("dialog", { name: "Create encryption key" })).toBeVisible({
       timeout: 15_000,
     });
   });

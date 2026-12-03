@@ -92,7 +92,7 @@ export const settingsTree = [
             key: "0-0-4",
             icon: "",
             link: "configure-deep-link",
-            tKey: "ConfigureDeepLink",
+            tKey: "Common:ConfigureFileOpening",
           },
           {
             id: "portal-settings_catalog-ad-management",
@@ -509,6 +509,13 @@ export const settingsTree = [
             icon: "",
             link: "quota-per-user",
             tKey: "QuotaPerUser",
+          },
+          {
+            id: "portal-settings_catalog-storageManagement_quota-per-ai-chat",
+            key: "6-0-3",
+            icon: "",
+            link: "quota-per-ai-chat",
+            tKey: "QuotaPerAIChat",
           },
         ],
       },

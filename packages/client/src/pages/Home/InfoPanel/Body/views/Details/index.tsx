@@ -70,6 +70,7 @@ import {
 import type SkillsStore from "SRC_DIR/store/SkillsStore";
 import type KnowledgeBasesStore from "SRC_DIR/store/KnowledgeBasesStore";
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
+import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 import {
   getKnowledgeBaseStatus,
@@ -81,6 +82,7 @@ import SkillIcon, { getAiRoomIconKind } from "SRC_DIR/components/SkillIcon";
 
 import { SkillSetInfo } from "./sub-components/SkillSetInfo";
 import { UsedByAgents } from "./sub-components/UsedByAgents";
+import { getAgentPageUrl } from "SRC_DIR/helpers/aiWorkspace";
 
 import DetailsHelper from "./Details.utils";
 
@@ -106,7 +108,7 @@ type DetailsProps = {
 
   onCreateRoomFromTemplate?: FilesActionStore["onCreateRoomFromTemplate"];
 
-  isDefaultRoomsQuotaSet?: boolean;
+  isDefaultQuotaSetForRoomType?: CurrentQuotasStore["isDefaultQuotaSetForRoomType"];
 
   getLogoCoverModel?: DialogsStore["getLogoCoverModel"];
 
@@ -139,7 +141,7 @@ const Details = ({
   isCollaborator,
   isAdmin,
   isArchive,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
 
   getLogoCoverModel,
   onChangeFile,
@@ -279,7 +281,10 @@ const Details = ({
     item: selection,
     openUser: openUser!,
     culture: culture!,
-    isDefaultRoomsQuotaSet: isDefaultRoomsQuotaSet!,
+    // A room of the AI section follows the AI Chat quota setting.
+    isDefaultRoomsQuotaSet: !!isDefaultQuotaSetForRoomType?.(
+      "roomType" in selection ? selection.roomType : undefined,
+    ),
     isAdmin: isAdmin!,
     isArchiveFolder: isArchive,
     roomLifetime: roomLifetime!,
@@ -536,8 +541,14 @@ const Details = ({
           testId="info_panel_details_view_instructions_button"
         />
       ) : null}
-      <SkillSetInfo selection={selection} />
-      <UsedByAgents selection={selection} />
+      <SkillSetInfo
+        selection={selection}
+        onOpenSkill={(file) => setEditSkillFile?.(file, true)}
+      />
+      <UsedByAgents
+        selection={selection}
+        onOpenAgent={(id) => window.DocSpace.navigate(getAgentPageUrl(id))}
+      />
     </>
   );
 };
@@ -570,7 +581,7 @@ export default inject(
     const isCollaborator = user?.isCollaborator;
     const isAdmin = user?.isAdmin;
 
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
 
     return {
       openFolder: {
@@ -595,7 +606,7 @@ export default inject(
       isVisitor,
       isCollaborator,
       isAdmin,
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       getLogoCoverModel: dialogsStore.getLogoCoverModel,
       onChangeFile: avatarEditorDialogStore.onChangeFile,
       roomLifetime:

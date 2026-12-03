@@ -3,7 +3,7 @@
   "content": "You can't pin more than 10 rooms to the top. Unpin some that are currently pinned.",
   "content_en_sha1_hash": "f7482a38a156fedb2aa60db7554e918934affe1d",
   "created_at": "2025-05-19T21:30:56.124Z",
-  "updated_at": "2026-11-05T16:49:40.000Z",
+  "updated_at": "2026-12-02T08:49:29.643Z",
   "comment": {
     "text": "This is an error toast message. It appears when a user tries to pin more than 10 rooms to the top of their list, informing them of the limit and suggesting they unpin existing rooms.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/filesActionsStore/helpers.ts",
-      "line_number": 177,
-      "context": "});\n \n updatingFolderList(withFinishedOperation, isPin);\n \n if (isError) {\n toastr.error(t(\"Common:RoomsPinLimitMessage\"));\n }\n \n return;\n }",
+      "line_number": 192,
+      "context": "// Pinned agents have a limit of their own, so the notice names agents\n // when agents were being pinned (Bug 85600).\n toastr.error(\n ofAgents\n ? t(\"Common:AgentsPinLimitMessage\")\n : t(\"Common:RoomsPinLimitMessage\"),\n );\n }\n \n return;\n }",
       "module": "/packages/client"
     },
     {

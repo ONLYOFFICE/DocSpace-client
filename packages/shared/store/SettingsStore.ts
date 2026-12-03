@@ -196,6 +196,10 @@ class SettingsStore {
     uploadDomain: "",
   };
 
+  // The mobile app a document can be handed to; the editor offers it only when
+  // all three fields are set.
+  deepLink: Nullable<TSettings["deepLink"]> = null;
+
   logoUrl: Nullable<ILogo> = null;
 
   isDesktopClient = isDesktopEditors;
@@ -283,7 +287,11 @@ class SettingsStore {
 
   enablePlugins = false;
 
-  pluginOptions = { upload: false, delete: false };
+  pluginOptions = {
+    upload: false,
+    delete: false,
+    personal: false,
+  };
 
   domainValidator: TDomainValidator | null = null;
 
@@ -1142,6 +1150,7 @@ class SettingsStore {
       this.pluginOptions = {
         upload: origSettings.plugins.upload,
         delete: origSettings.plugins.delete,
+        personal: !!origSettings.plugins.personal,
       };
     }
 

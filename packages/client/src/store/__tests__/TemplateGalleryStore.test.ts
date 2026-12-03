@@ -15,6 +15,15 @@ vi.mock("@docspace/shared/api/template-gallery", async (io) => ({
   ...api,
 }));
 
+const filesApi = vi.hoisted(() => ({
+  getTemplateGalleryAvailable: vi.fn(),
+}));
+
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  ...filesApi,
+}));
+
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), warning: vi.fn() },
 }));
@@ -120,6 +129,230 @@ beforeEach(() => {
   api.getGalleryTemplates.mockResolvedValue(list([]));
   api.getGalleryPurposes.mockResolvedValue(purposes);
   api.getGalleryLocales.mockResolvedValue(["en", "de", "fr"]);
+  filesApi.getTemplateGalleryAvailable.mockResolvedValue(true);
+});
+
+describe("TemplateGalleryStore gallery availability", () => {
+  it("shows the gallery as unavailable without asking the CMS when the server cannot reach it", async () => {
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.galleryLoadError).toBe(true);
+    expect(api.getGalleryLocales).not.toHaveBeenCalled();
+    expect(api.getGalleryTemplates).not.toHaveBeenCalled();
+    expect(api.getGalleryPurposes).not.toHaveBeenCalled();
+  });
+
+  it("loads the gallery when the server reaches it", async () => {
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.galleryLoadError).toBe(false);
+    expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a tab switched during the check from asking the CMS after a refusal", async () => {
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = createStore();
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(false);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(store.galleryLoadError).toBe(true);
+    expect(api.getGalleryTemplates).not.toHaveBeenCalled();
+    expect(api.getGalleryPurposes).not.toHaveBeenCalled();
+    expect(api.getGalleryLocales).not.toHaveBeenCalled();
+  });
+
+  it("shows the refusal, not a network error of an earlier opening", async () => {
+    const store = createStore();
+    api.getGalleryTemplates.mockRejectedValueOnce(
+      Object.assign(new Error("Network Error"), { code: "ERR_NETWORK" }),
+    );
+    await store.initTemplateGallery();
+    expect(store.galleryNetworkError).toBe(true);
+
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    await store.initTemplateGallery();
+
+    expect(store.galleryNetworkError).toBe(false);
+    expect(store.galleryLoadError).toBe(true);
+  });
+
+  it("clears the error of an earlier opening while the new one is checked", async () => {
+    filesApi.getTemplateGalleryAvailable.mockResolvedValueOnce(false);
+    const store = createStore();
+    await store.initTemplateGallery();
+    expect(store.galleryLoadError).toBe(true);
+
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(check.promise);
+    const opening = store.initTemplateGallery();
+
+    expect(store.galleryLoadError).toBe(false);
+    expect(store.galleryNetworkError).toBe(false);
+
+    check.resolve(true);
+    await opening;
+    expect(store.galleryLoadError).toBe(false);
+  });
+
+  it("drops a CMS answer of an earlier opening after the gallery was opened again and refused", async () => {
+    const oldList = deferred<TGalleryTemplatesList>();
+    api.getGalleryTemplates.mockReturnValueOnce(oldList.promise);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await vi.waitFor(() => expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1));
+
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    await store.initTemplateGallery();
+
+    oldList.resolve(list([1]));
+    await firstOpening;
+
+    expect(store.galleryLoadError).toBe(true);
+  });
+
+  it("drops a refusal of an earlier opening after the gallery loaded again", async () => {
+    const firstCheck = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(
+      firstCheck.promise,
+    );
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await store.initTemplateGallery();
+
+    firstCheck.resolve(false);
+    await firstOpening;
+
+    expect(store.galleryLoadError).toBe(false);
+  });
+
+  it("keeps the list of a tab picked while the check is pending", async () => {
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = createStore();
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(true);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1);
+    expect(api.getGalleryTemplates.mock.calls[0][1].extension).toBe("xlsx");
+  });
+
+  it("keeps a tab picked in an earlier opening from asking the CMS", async () => {
+    const firstCheck = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable
+      .mockReturnValueOnce(firstCheck.promise)
+      .mockResolvedValueOnce(false);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    store.setTemplateGalleryVisible(false);
+    await store.initTemplateGallery();
+
+    firstCheck.resolve(true);
+    await Promise.all([firstOpening, tabSwitch]);
+
+    expect(store.galleryLoadError).toBe(true);
+    expect(api.getGalleryTemplates).not.toHaveBeenCalled();
+    expect(api.getGalleryPurposes).not.toHaveBeenCalled();
+  });
+
+  it("loads a tab picked during the check in the language the check settles on", async () => {
+    api.getGalleryLocales.mockResolvedValue(["en", "ru"]);
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = new TemplateGalleryStore(
+      settingsStore,
+      { user: { cultureName: "ru" } } as unknown as UserStore,
+      { isFormRoomRoot: false },
+    );
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(true);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1);
+    expect(api.getGalleryTemplates.mock.calls[0][1].locale).toBe("ru");
+  });
+
+  it("does not write a list of an earlier opening while the next one is checked", async () => {
+    const oldList = deferred<TGalleryTemplatesList>();
+    api.getGalleryTemplates.mockReturnValueOnce(oldList.promise);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await vi.waitFor(() => expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1));
+    store.setTemplateGalleryVisible(false);
+
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(check.promise);
+    const secondOpening = store.initTemplateGallery();
+
+    oldList.resolve(list([1]));
+    await firstOpening;
+
+    expect(store.galleryTemplates).toBeNull();
+
+    api.getGalleryTemplates.mockResolvedValueOnce(list([2]));
+    check.resolve(true);
+    await secondOpening;
+
+    expect(store.galleryTemplates?.map(({ id }) => id)).toEqual([2]);
+  });
+
+  it("drops a next page of an earlier opening", async () => {
+    api.getGalleryTemplates.mockResolvedValueOnce(list([1], 2));
+    const store = createStore();
+    await store.initTemplateGallery();
+
+    const nextPage = deferred<TGalleryTemplatesList>();
+    api.getGalleryTemplates.mockReturnValueOnce(nextPage.promise);
+    const more = store.fetchMoreGalleryTemplates();
+    await vi.waitFor(() => expect(api.getGalleryTemplates).toHaveBeenCalledTimes(2));
+    store.setTemplateGalleryVisible(false);
+
+    nextPage.resolve(list([2], 2));
+    await more;
+
+    expect(store.galleryTemplates?.map(({ id }) => id)).toEqual([1]);
+    expect(store.galleryFilter.total).toBe(2);
+  });
+
+  it("loads the gallery when the check settles with no answer", async () => {
+    // The API client settles a 401 on its way to the login page with nothing
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(undefined);
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.galleryLoadError).toBe(false);
+    expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1);
+  });
+
+  it("loads the gallery as before when the check itself fails", async () => {
+    // A server without the check answers 404
+    filesApi.getTemplateGalleryAvailable.mockRejectedValue(new Error("404"));
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.galleryLoadError).toBe(false);
+    expect(api.getGalleryTemplates).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("TemplateGalleryStore.galleryApiRoot", () => {

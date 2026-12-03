@@ -74,6 +74,25 @@ describe("getAvailableInfoPanelTabs", () => {
     expect(useRoomsView).toBe(true);
   });
 
+  it("No Metadata tab for anything of the AI section, while a file of My documents has it", () => {
+    const tabsOf = (selection: object) =>
+      getAvailableInfoPanelTabs({
+        selection: selection as never,
+        isTrash: false,
+        isRecentFolder: false,
+        isPrivacyFolder: false,
+        enablePlugins: false,
+        infoPanelItemsList: [],
+      }).tabs;
+    const file = { id: 5, parentId: 3, fileExst: ".docx", title: "Plan.docx" };
+
+    expect(tabsOf({ ...file, rootFolderType: FolderType.USER })).toContain(InfoPanelView.infoMetadata);
+    expect(tabsOf({ ...file, rootFolderType: FolderType.AiHub })).not.toContain(InfoPanelView.infoMetadata);
+    expect(
+      tabsOf({ id: 12, parentId: 3, isRoom: true, roomType: RoomsType.KnowledgeRoom, rootFolderType: FolderType.AiHub }),
+    ).not.toContain(InfoPanelView.infoMetadata);
+  });
+
   const agentTabs = (selection: object, aiChatProjectId: number | null = null) =>
     getAvailableInfoPanelTabs({
       selection: selection as never,
@@ -132,7 +151,7 @@ describe("getAvailableInfoPanelTabs", () => {
       expect(agentTabs(agent({}, true))).not.toContain(InfoPanelView.infoMembers);
     });
 
-    it("are not offered to a DocSpace admin who is not a member", () => {
+    it("are not offered to someone who is not a member, whatever rights the room answers", () => {
       expect(agentTabs(agent({ EditAccess: true }, false))).not.toContain(InfoPanelView.infoMembers);
       expect(canManageAgentMembers(agent({ EditAccess: true }, false))).toBe(false);
     });
@@ -193,6 +212,42 @@ describe("getAvailableInfoPanelTabs", () => {
         infoPanelItemsList: [],
       }).tabs,
     ).toContain(InfoPanelView.infoShare);
+  });
+
+  it("Member who manages links", () => {
+    const tabsOf = (selection: TFile | TFolder, isPrivacyFolder: boolean) =>
+      getAvailableInfoPanelTabs({
+        selection,
+        isTrash: false,
+        isRecentFolder: false,
+        isPrivacyFolder,
+        canManagePrivateLinks: true,
+        enablePlugins: false,
+        infoPanelItemsList: [],
+      }).tabs;
+
+    // As the server answers them: no right to share with the entry itself.
+    const file = {
+      id: 1,
+      isFile: true,
+      fileExst: ".docx",
+      encrypted: true,
+      canShare: false,
+      rootFolderType: FolderType.Rooms,
+      security: {},
+    } as unknown as TFile;
+    const folder = {
+      id: 2,
+      isFolder: true,
+      canShare: false,
+      rootFolderType: FolderType.Rooms,
+      security: {},
+    } as unknown as TFolder;
+
+    expect(tabsOf(file, true)).toContain(InfoPanelView.infoShare);
+    expect(tabsOf(folder, true)).toContain(InfoPanelView.infoShare);
+    // Outside a private room the right of that room opens nothing.
+    expect(tabsOf(folder, false)).not.toContain(InfoPanelView.infoShare);
   });
 
   it("Folder inside a private room selected", () => {

@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
+import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import FileActionsOwnerReactSvgUrl from "PUBLIC_DIR/images/file.actions.owner.react.svg?url";
 import HistoryReactSvgUrl from "PUBLIC_DIR/images/history.react.svg?url";
 import HistoryFinalizedReactSvgUrl from "PUBLIC_DIR/images/history-finalized.react.svg?url";
@@ -309,11 +314,27 @@ export const getFilesContextOptionsImpl = (
   const isKnowledgeBase = item.roomType === RoomsType.KnowledgeRoom;
   const isSkillSet = item.roomType === RoomsType.InstructionsRoom;
 
-  const hasShareLinkRights = isPublicRoom
-    ? item.security?.Read
-    : item.shared
-      ? item.security?.CopySharedLink
-      : item.security?.EditAccess;
+  // A private room reports no right to copy a link: who manages its links
+  // is told by the room itself.
+  const hasShareLinkRights = item.private
+    ? canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        self.filesSettingsStore.privateRoomLinks,
+      )
+    : isPublicRoom
+      ? item.security?.Read
+      : item.shared
+        ? item.security?.CopySharedLink
+        : item.security?.EditAccess;
+
+  // An entry of a private room reports no right to share either: who manages
+  // its links is told by the count of links the server answers to them alone.
+  const canShareItem =
+    item.canShare ||
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    );
 
   const { isFiltered } = self.filesStore;
   const { isIndexedFolder, security } = self.selectedFolderStore;
@@ -426,11 +447,20 @@ export const getFilesContextOptionsImpl = (
           ? t("Common:Open")
           : t("Common:Preview"),
       icon: EyeReactSvgUrl,
-      onClick: () =>
-        self.treeFoldersStore.isRecentFolder ||
-        self.treeFoldersStore.isFavoritesFolder
-          ? self.gotoDocEditor(item)
-          : self.onPreviewClick(item),
+      onClick: () => {
+        // A skill is read as a skill, in the dialog of its instructions,
+        // not as the Markdown file that holds it in the document editor.
+        if (isSkillFile(item, self.selectedFolderStore)) {
+          self.dialogsStore.setEditSkillFile(item as unknown as TFile, true);
+          return;
+        }
+        if (
+          self.treeFoldersStore.isRecentFolder ||
+          self.treeFoldersStore.isFavoritesFolder
+        )
+          self.gotoDocEditor(item);
+        else self.onPreviewClick(item);
+      },
       disabled: false,
     },
     separator0,
@@ -662,7 +692,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:CopySharedLink"),
       icon: TabletLinkReactSvgUrl,
       onClick: () => self.handleCopyPrimaryLink(item, t),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_manage-links",
@@ -670,7 +700,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:SharingSettings"),
       icon: SettingsReactSvgUrl,
       onClick: () => self.onClickShare(item),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_copy-external-link",
@@ -879,7 +909,7 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_mark-read",
       key: "mark-read",
-      label: t("MarkRead"),
+      label: t("Common:MarkRead"),
       icon: TickRoundedSvgUrl,
       onClick: () => self.onClickMarkRead(item),
       disabled: false,

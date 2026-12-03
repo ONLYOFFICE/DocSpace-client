@@ -31,7 +31,8 @@
       "options": {
         "env": {
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -52,7 +53,8 @@
       "options": {
         "env": {
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -74,7 +76,8 @@
         "env": {
           "APP_EDITION": "enterprise",
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -96,7 +99,8 @@
         "env": {
           "APP_EDITION": "enterprise",
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -118,9 +122,10 @@
         "env": {
           "APP_EDITION": "developer",
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -142,9 +147,10 @@
         "env": {
           "APP_EDITION": "developer",
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -165,7 +171,8 @@
       "options": {
         "env": {
           "SKIP_CLIENT": "true",
-          "STORYBOOK": "false"
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false"
         }
       },
       "type": "shell",
@@ -186,9 +193,10 @@
       "options": {
         "env": {
           "APP_EDITOR_TEST": "true",
-          "APP_EDITOR_VERSION": "10.0.3.58",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
           "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false",
           "APP_EDITION": "developer"
         }
       },

@@ -269,6 +269,48 @@ describe("getFilesContextOptions — file in an AI room", () => {
   });
 });
 
+describe("getFilesContextOptions — a skill", () => {
+  const skill = (security: Record<string, boolean>) =>
+    ({
+      ...fullPermFile(),
+      title: "review.md",
+      fileExst: ".md",
+      parentRoomType: FolderType.InstructionsRoom,
+      rootFolderType: FolderType.AiHub,
+      security,
+    }) as unknown as TItem;
+
+  it("offers only select, edit, view, copy link, move, copy, download and delete", () => {
+    const store = createTestFilesStore();
+    const options = store
+      .getFilesContextOptions(skill(fullPermFile().security as Record<string, boolean>))
+      .filter((key) => !key.startsWith("separator"));
+    const allowed = [
+      "select",
+      "edit",
+      "edit-skill",
+      "preview",
+      "view",
+      "link-for-room-members",
+      "move",
+      "move-to",
+      "copy-to",
+      "download",
+      "delete",
+    ];
+    expect(options.filter((key) => !allowed.includes(key))).toEqual([]);
+    for (const key of ["select", "edit-skill", "link-for-room-members", "move-to", "copy-to", "download", "delete"])
+      expect(options).toContain(key);
+  });
+
+  it("still leaves out what the skill's rights do not allow", () => {
+    const store = createTestFilesStore();
+    const options = store.getFilesContextOptions(skill({}));
+    // Moving is asked of the access rights store, faked as allowing it here.
+    for (const key of ["edit-skill", "delete", "download"]) expect(options).not.toContain(key);
+  });
+});
+
 // Bug 82880: a format that needs server-side conversion cannot be opened from
 // a private room at all, so the menu must not offer it — the file click already
 // explains why. Keys are present here on purpose: without them the no-keys
@@ -486,6 +528,41 @@ describe("getFilesContextOptions — an agent's owner", () => {
     );
   });
 
+  it("is offered Rename, while a member and an ordinary room are not", () => {
+    const store = createTestFilesStore();
+    store.dialogsStore = { roomGroups: [] } as never;
+    const room = {
+      ...agent("user-1"),
+      roomType: RoomsType.CustomRoom,
+      rootFolderType: FolderType.Rooms,
+    } as unknown as TItem;
+
+    // A member: in the agent, with no right to edit it.
+    const member = {
+      ...agent("user-2"),
+      security: { Read: true },
+    } as unknown as TItem;
+
+    expect(store.getFilesContextOptions(agent("user-1"))).toContain("rename");
+    expect(store.getFilesContextOptions(member)).not.toContain("rename");
+    expect(store.getFilesContextOptions(room)).not.toContain("rename");
+  });
+
+  it("is offered no Edit agent, while the owner of an ordinary room keeps Edit room", () => {
+    const store = createTestFilesStore();
+    store.dialogsStore = { roomGroups: [] } as never;
+    const room = {
+      ...agent("user-1"),
+      roomType: RoomsType.CustomRoom,
+      rootFolderType: FolderType.Rooms,
+    } as unknown as TItem;
+
+    const opts = store.getFilesContextOptions(agent("user-1"));
+    expect(opts).not.toContain("edit-room");
+    expect(opts).toContain("invite-users-to-room");
+    expect(store.getFilesContextOptions(room)).toContain("edit-room");
+  });
+
   it("keeps Leave the room for the owner of an ordinary room", () => {
     const store = createTestFilesStore();
     store.dialogsStore = { roomGroups: [] } as never;
@@ -515,38 +592,6 @@ describe("getFilesContextOptions — an agent's owner", () => {
       "invite-users-to-room",
       "change-room-owner",
       "delete",
-    ]) {
-      expect(opts).not.toContain(key);
-    }
-  });
-
-  it("offers a DocSpace admin outside the agent change owner and Delete agent, without edit, share, notifications or leave", () => {
-    const store = createTestFilesStore();
-    store.dialogsStore = { roomGroups: [] } as never;
-    const outside = {
-      ...agent("user-2"),
-      inRoom: false,
-      security: {
-        Read: true,
-        EditRoom: true,
-        EditAccess: true,
-        ChangeOwner: true,
-        Delete: true,
-        Pin: true,
-        Mute: true,
-      },
-    } as unknown as TItem;
-    const opts = store.getFilesContextOptions(outside);
-
-    expect(opts).toEqual(
-      expect.arrayContaining(["room-info", "change-room-owner", "delete"]),
-    );
-    for (const key of [
-      "edit-room",
-      "invite-users-to-room",
-      "mute-room",
-      "unmute-room",
-      "leave-room",
     ]) {
       expect(opts).not.toContain(key);
     }

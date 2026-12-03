@@ -124,6 +124,86 @@ describe("getFilesContextOptions — plugin items vs encrypted files", () => {
     expect(store.getFilesContextOptions(privateRoom)).not.toContain(PLUGIN_KEY);
   });
 
+  it("External link of a private room offered to who manages its links only", () => {
+    const privateRoom = (over: object) =>
+      ({
+        ...baseFolder(),
+        id: 6,
+        title: "Room",
+        roomType: RoomsType.CustomRoom,
+        private: true,
+        security: { EditAccess: true, CopySharedLink: true },
+        ...over,
+      }) as unknown as TItem;
+    const options = (item: TItem, privateRoomLinks = true) => {
+      const store = createTestFilesStore({
+        userStore: { encryptionKeys: [{ id: "key-1" }] },
+        filesSettingsStore: { privateRoomLinks },
+      });
+      store.dialogsStore = { roomGroups: [] } as never;
+      return store.getFilesContextOptions(item);
+    };
+
+    expect(options(privateRoom({}))).toContain("external-link");
+    expect(options(privateRoom({}), false)).not.toContain("external-link");
+    expect(
+      options(privateRoom({ security: { CopySharedLink: true } })),
+    ).not.toContain("external-link");
+    expect(
+      options(privateRoom({ roomType: RoomsType.EditingRoom })),
+    ).not.toContain("external-link");
+  });
+
+  describe("Link entries of private items are shown to those who manage links", () => {
+    const LINK_KEYS = ["copy-shared-link", "manage-links"];
+    const options = (item: TItem, privateRoomLinks = true) => {
+      const store = createTestFilesStore({
+        userStore: { encryptionKeys: [{ id: "key-1" }] },
+        filesSettingsStore: { privateRoomLinks },
+      });
+      store.dialogsStore = { roomGroups: [] } as never;
+      return store.getFilesContextOptions(item);
+    };
+    const managed = (item: TItem, over: object = {}) =>
+      ({
+        ...item,
+        rootFolderType: FolderType.Rooms,
+        externalLinksCount: 0,
+        ...over,
+      }) as unknown as TItem;
+    const privateFolder = () =>
+      ({ ...baseFolder(), private: true }) as unknown as TItem;
+
+    it("Manager opens the menu of an encrypted file", () => {
+      const opts = options(managed(encryptedFile()));
+      for (const key of LINK_KEYS) expect(opts).toContain(key);
+      expect(opts).not.toContain("link-for-room-members");
+    });
+
+    it("Manager opens the menu of a folder in a private room", () => {
+      const opts = options(managed(privateFolder()));
+      for (const key of LINK_KEYS) expect(opts).toContain(key);
+    });
+
+    it("Other member opens the menu", () => {
+      const opts = options(
+        managed(encryptedFile(), { externalLinksCount: undefined }),
+      );
+      for (const key of LINK_KEYS) expect(opts).not.toContain(key);
+    });
+
+    it("Archived room or links forbidden by the portal", () => {
+      const archived = options(
+        managed(encryptedFile(), { rootFolderType: FolderType.Archive }),
+      );
+      const forbidden = options(managed(encryptedFile()), false);
+      for (const key of LINK_KEYS) {
+        expect(archived).not.toContain(key);
+        expect(forbidden).not.toContain(key);
+      }
+    });
+  });
+
   it("asks the plugin store for a room's keys with its id and room type", () => {
     const getContextMenuKeysByType = vi.fn(() => [PLUGIN_KEY]);
     const store = createTestFilesStore({

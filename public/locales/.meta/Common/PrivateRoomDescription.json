@@ -1,25 +1,25 @@
 {
   "key_path": "PrivateRoomDescription",
-  "content": "All files in this room will be encrypted",
-  "content_en_sha1_hash": "51563aa98d63f7e6b70e10ede514f7f837acd0f3",
-  "created_at": "2026-05-24T17:27:35.766Z",
-  "updated_at": "2026-11-19T16:14:53.940Z",
+  "content": "End-to-end encrypted: only room members can read the files",
+  "content_en_sha1_hash": "5a20c3625b970cb5d55a9e9c08da08a146318b9b",
+  "created_at": "2026-12-02T12:34:23.095Z",
+  "updated_at": "2026-12-02T12:36:20.431Z",
   "comment": {
-    "text": "Tooltip for a title icon that appears when viewing an encrypted room to inform the user about the encryption status of the files.",
+    "text": "Tooltip of the icon beside the title of an encrypted room, and the description of the encrypted room entry where a room type is picked. One short phrase without a full stop: the room is end-to-end encrypted, so only its members can read its files. Keep the term end-to-end encryption as the language usually writes it.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:40:03.452Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T12:36:20.431Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/EmptyViewContainer.helpers.tsx",
-      "line_number": 562,
+      "line_number": 576,
       "context": "access === ShareAccessRights.None\n ? [\n {\n ...createRoom,\n title: t(\"Common:CreatePrivateRoom\"),\n description: t(\"Common:PrivateRoomDescription\"),\n },\n ]\n : [],\n )\n .with([FolderType.Rooms, ShareAccessRights.None, P._], () => [",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 629,
+      "line_number": 648,
       "context": "]);\n \n const titleIconTooltip = React.useMemo(() => {\n if (sharedType) return t(\"Files:RecentlyOpenedTooltip\");\n \n if (isEncryptedRoom) return t(\"Common:PrivateRoomDescription\");\n \n if (lifetime)\n return `${t(\"Common:RoomFilesLifetime\", {\n days: lifetime.value,\n period: getLifetimePeriodTranslation(lifetime.period, t),",
       "module": "/packages/client"
     },

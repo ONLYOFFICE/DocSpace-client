@@ -35,56 +35,114 @@
 
 .container {
   width: 100%;
-  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.description {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.secondaryText {
+  color: var(--settings-common-description-color);
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aiIcon {
+  svg {
+    display: block;
+  }
+
+  svg path {
+    fill: currentColor;
+  }
+}
+
+.uploadDialog {
   display: flex;
   flex-direction: column;
   gap: 16px;
 
-  .description {
-    color: var(--plugins-description-color);
+  > [role="status"] {
+    margin-bottom: 0;
   }
+}
 
-  .pluginList {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
-    gap: 16px;
-  }
+.uploadAccess {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-  .pluginListItem {
-    width: 100%;
-    max-height: 164px;
-    padding: 12px 16px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    border: 1px solid var(--plugins-border-color);
-    border-radius: 6px;
-  }
+.uploadAccessOption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 
-  .pluginListItemInfo {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
+.uploadAccessDescription {
+  padding-inline-start: 24px;
+  color: var(--settings-common-description-color);
+}
 
-  .pluginLogo {
-    width: 44px;
-    height: 44px;
-  }
+.plugins {
+  display: flex;
+  flex-direction: column;
+}
 
-  .pluginInfoContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 16px;
+}
 
-  .descriptionText {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
+.infoLogo {
+  width: 96px;
+  height: 96px;
+  align-self: center;
+  border-radius: 12px;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoProperties {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 6px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.infoLabel {
+  color: var(--text-secondary);
+}
+
+.infoValue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.infoLink {
+  overflow-wrap: anywhere;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }

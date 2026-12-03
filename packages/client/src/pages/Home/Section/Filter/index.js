@@ -88,7 +88,10 @@ import { getManyPDFTitle } from "@docspace/shared/utils/getPDFTite";
 
 import { getRoomTypeName } from "SRC_DIR/helpers/filesUtils";
 import { createGroup } from "SRC_DIR/helpers/contacts";
-import { getSectionCreateButton } from "SRC_DIR/helpers/getSectionCreateButton";
+import {
+  getSectionCreateButton,
+  isCreateButtonFloating,
+} from "SRC_DIR/helpers/getSectionCreateButton";
 import { getAiWorkspaceListType } from "SRC_DIR/helpers/aiWorkspace";
 
 import ViewRowsReactSvgUrl from "PUBLIC_DIR/images/view-rows.react.svg?url";
@@ -271,8 +274,6 @@ const SectionFilterContent = ({
     onCreateRoom,
     createGroup,
   });
-
-  const isDesktopView = currentDeviceType === DeviceType.desktop;
 
   const isMetadataFilterAvailable =
     !isPublicRoom &&
@@ -1770,7 +1771,7 @@ const SectionFilterContent = ({
 
   const onSortButtonClick = (isOpen) => {
     if (currentDeviceType === DeviceType.mobile) {
-      setMainButtonMobileVisible(isOpen);
+      setMainButtonMobileVisible(!isOpen);
     }
   };
 
@@ -1885,7 +1886,9 @@ const SectionFilterContent = ({
       isFormsSection={isFormsFolder}
       organizeRoomsGrouping={organizeRoomsGrouping}
       isFilterOrSearchActive={isFilterOrSearchActive}
-      showMainButton={showMainButton && isDesktopView}
+      showMainButton={
+        showMainButton && !isCreateButtonFloating(currentDeviceType)
+      }
       mainButtonProps={mainButtonProps}
     />
   );
@@ -1970,8 +1973,12 @@ export default inject(
       isAiSectionFolder;
 
     const { isVisible: infoPanelVisible } = infoPanelStore;
-    const { showStorageInfo, isDefaultRoomsQuotaSet, isDefaultUsersQuotaSet } =
-      currentQuotaStore;
+    const {
+      showStorageInfo,
+      isDefaultRoomsQuotaSet,
+      isDefaultAIAgentsQuotaSet,
+      isDefaultUsersQuotaSet,
+    } = currentQuotaStore;
 
     const { isIndexEditingMode } = indexingStore;
     const {
@@ -2010,7 +2017,10 @@ export default inject(
     return {
       isRoomAdmin,
       showStorageInfo,
-      isDefaultRoomsQuotaSet,
+      // The AI section lists follow the AI Chat quota setting.
+      isDefaultRoomsQuotaSet: isAiSectionFolder
+        ? isDefaultAIAgentsQuotaSet
+        : isDefaultRoomsQuotaSet,
       isDefaultUsersQuotaSet,
 
       userId: user?.id,

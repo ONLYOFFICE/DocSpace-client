@@ -35,6 +35,8 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import {
   Button,
@@ -54,17 +56,35 @@ export const FrameStub = ({
   onButtonClick,
   dataTestId = "frame-stub",
 }: FrameStubProps) => {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => setIsMounted(true), []);
+
   return (
     <div className={styles.container} role="main" data-testid={dataTestId}>
       <div className={styles.content}>
-        <PortalLogo isResizable />
+        <div className={styles.logo}>
+          {isMounted ? <PortalLogo isResizable /> : null}
+        </div>
         <div className={styles.illustration} aria-hidden="true">
           {illustration}
         </div>
-        <Text as="h1" className={styles.title}>
+        <Text
+          as="h1"
+          className={styles.title}
+          fontSize="23px"
+          fontWeight={700}
+          lineHeight="28px"
+        >
           {title}
         </Text>
-        <Text className={styles.description}>{description}</Text>
+        <Text
+          className={styles.description}
+          fontSize="13px"
+          lineHeight="20px"
+        >
+          {description}
+        </Text>
         {buttonLabel && onButtonClick ? (
           <Button
             className={styles.button}

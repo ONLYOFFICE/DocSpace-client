@@ -38,6 +38,7 @@ import type { Page } from "@playwright/test";
 import {
   checkIsAuthenticatedHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
   openEditFailedHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expect, test } from "./fixtures/base";
@@ -58,6 +59,7 @@ test.describe("Editor in an SDK frame without access", () => {
   test("shows Access denied instead of the login page to a signed-out visitor", async ({
     page,
     serverRequestInterceptor,
+    clientRequestInterceptor,
     port,
     baseUrl,
   }) => {
@@ -66,12 +68,25 @@ test.describe("Editor in an SDK frame without access", () => {
       checkIsAuthenticatedHandler(port, false),
       openEditFailedHandler(port, "access-denied"),
     );
+    clientRequestInterceptor.use(filesSettingsUnauthorizedHandler(port));
     await page.addInitScript(collectFrameMessages);
 
+    const logoutRequests: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/authentication/logout"))
+        logoutRequests.push(request.url());
+    });
+
+    const settingsResponse = page.waitForResponse((response) =>
+      response.url().includes("/files/settings"),
+    );
     await page.goto(`${baseUrl}/doceditor?fileId=1&isSDK=true`);
+    expect((await settingsResponse).status()).toBe(401);
 
     await expect(page.getByTestId("frame-access-denied")).toBeVisible();
     await expect(page.getByText("Access denied")).toBeVisible();
+    await page.waitForTimeout(1000);
+    expect(logoutRequests).toEqual([]);
     await expect(page).toHaveURL(/\/doceditor\?/);
     await expect
       .poll(() => readFrameMessages(page))

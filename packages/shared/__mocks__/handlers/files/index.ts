@@ -35,6 +35,7 @@
 
 import {
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
   privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
@@ -169,6 +170,7 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
   privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,

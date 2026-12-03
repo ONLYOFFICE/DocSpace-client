@@ -159,7 +159,7 @@ export const sortPluginRows = (
     numeric: true,
   });
 
-  const modified = (row: TPluginRow) => new Date(row.createOn).getTime() || 0;
+  const modified = (row: TPluginRow) => new Date(row.createOn ?? 0).getTime() || 0;
 
   const byName = (a: TPluginRow, b: TPluginRow) =>
     collator.compare(a.title, b.title);

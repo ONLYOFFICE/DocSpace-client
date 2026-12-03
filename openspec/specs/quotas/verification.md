@@ -53,7 +53,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Admin links to the tariff page or Storage management; others asked to contact an administrator | `bar/Bar.js:221-244`; `bar/QuotasBar.js:65-230` | CODE-ONLY |
 | What each type is told of the portal quota | `server`, "Payment quota information trimmed by user type" | SERVER-SPEC |
 | **Paid users limit** | | |
-| Message with Billing or Payments, no link for a Room admin or on Community Edition | `packages/client/src/components/PaidQuotaLimitError/__tests__/PaidQuotaLimitError.test.tsx:75, 87, 93` | UNIT-CONFIRMED |
+| Message with Billing or Payments, no link for a Room admin or on Community Edition | `packages/client/src/components/PaidQuotaLimitError/__tests__/PaidQuotaLimitError.test.tsx:79, 91, 97` | UNIT-CONFIRMED |
 | Shown when a type or status change is refused over the limit | `packages/client/src/components/GlobalEvents/ChangeUserTypeEvent.tsx:112-120`; `packages/client/src/components/dialogs/ChangeUserStatusDialog/index.tsx:108-120` | CODE-ONLY |
 | Limits on the server | `server`, "Count limits of the tariff" | SERVER-SPEC |
 

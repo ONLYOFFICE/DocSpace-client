@@ -16,9 +16,12 @@
  *            only counted; an AI file a spec stops citing is not hidden
  *   stale    `file:line` citations of E2E-CONFIRMED and UNIT-CONFIRMED rows
  *            whose line no longer opens a test (`test(`, `it(`, `describe(`
- *            on that line or the next) or lies past the end of the file;
- *            a citation through a shorthand of the file's header that does
- *            not resolve to one test file is only counted as unchecked
+ *            on that line or the next) or lies past the end of the file; a
+ *            range `a-b` may instead be a block of assertions inside one
+ *            test. Shorthands the verification.md header defines (`name` =
+ *            `file`, `name/` or `name` = `folder/`) are expanded first; a
+ *            citation that still resolves to no single test file is only
+ *            counted as unchecked
  *   lint     requirement bodies of 500 characters or more, and control
  *            characters in any openspec Markdown file (a PowerShell
  *            "`f" inside double quotes writes a form feed), and a literal
@@ -195,17 +198,79 @@ const getUncited = () => {
   };
 };
 
-const opensTest = (path, line) => {
+const indentOf = (line) => line.match(/^\s*/)[0].length;
+
+// A cited line opens a test, or a cited range `a-b` is a block of assertions
+// inside one test: the nearest declaration above `a` is not followed by
+// another declaration at its own or a shallower indent before `b` ends.
+const opensTest = (path, line, end = line) => {
   const lines = readFileSync(join(ROOT, path), "utf8").split("\n");
-  return (
-    line <= lines.length &&
-    TEST_DECLARATION.test(lines.slice(line - 1, line + 1).join("\n"))
-  );
+  if (line > lines.length || end > lines.length) return false;
+  if (TEST_DECLARATION.test(lines.slice(line - 1, line + 1).join("\n")))
+    return true;
+  if (end === line) return false;
+
+  let start = line - 1;
+  while (start >= 0 && !TEST_DECLARATION.test(lines[start])) start -= 1;
+  if (start < 0) return false;
+
+  const indent = indentOf(lines[start]);
+  for (let index = start + 1; index < end; index += 1)
+    if (
+      TEST_DECLARATION.test(lines[index]) &&
+      indentOf(lines[index]) <= indent
+    )
+      return false;
+
+  return true;
+};
+
+// The shorthands a verification.md header defines: `name` = `target` for one
+// file, `name/` = `folder/` for a folder prefix. Read from the text above the
+// first `## ` heading.
+const getShorthands = (text) => {
+  const end = text.indexOf("\n## ");
+  const header = (end === -1 ? text : text.slice(0, end)).replace(/\s+/g, " ");
+  const map = new Map();
+  for (const [, name, target] of header.matchAll(/`([^`\s]+)` = `([^`\s]+)`/g))
+    if (!map.has(name)) map.set(name, target);
+  return map;
+};
+
+// Expands a citation through the header's shorthands, nested ones included
+// (`manual` = `bk/manual-backup/…`, `bk/` = `packages/shared/pages/backup/`).
+const expandShorthand = (cited, shorthands) => {
+  let path = cited;
+  for (let depth = 0; depth < 4; depth++) {
+    if (shorthands.has(path)) {
+      path = shorthands.get(path);
+      continue;
+    }
+    const slash = path.indexOf("/");
+    const prefix = slash === -1 ? null : path.slice(0, slash + 1);
+    // A folder may be defined with or without its slash (`direct` =
+    // `…/direct-third-party-connection/`).
+    const folder =
+      prefix &&
+      [prefix, prefix.slice(0, -1)].find(
+        (name) => shorthands.has(name) && shorthands.get(name).endsWith("/"),
+      );
+    if (folder) {
+      path = shorthands.get(folder) + path.slice(slash + 1);
+      continue;
+    }
+    break;
+  }
+  return path;
 };
 
 const resolveCitation = (cited, files) => {
   if (cited.startsWith("packages/"))
     return { paths: files.includes(cited) ? [cited] : [], direct: true };
+  // A path relative to a package (`src/…`) or to an E2E folder.
+  const below = files.filter((path) => path.endsWith(`/${cited}`));
+  if (cited.includes("/") && below.length === 1)
+    return { paths: below, direct: true };
   const direct = files.filter(
     (path) => path.includes("/__tests__/") && path.endsWith(`/${cited}`),
   );
@@ -226,27 +291,33 @@ const getStale = () => {
   let unchecked = 0;
 
   for (const dir of capabilityDirs()) {
-    const rows = readIf(join(dir, "verification.md"))
-      .split("\n")
-      .filter((line) => CONFIRMED_ROW.test(line));
+    const text = readIf(join(dir, "verification.md"));
+    const shorthands = getShorthands(text);
+    const rows = text.split("\n").filter((line) => CONFIRMED_ROW.test(line));
 
     for (const row of rows) {
-      for (const [, cited, numbers] of row.matchAll(/`([^`\s]+?):([\d, -]+)`/g)) {
+      for (const [, written, numbers] of row.matchAll(
+        /`([^`\s]+?):([\d, -]+)`/g,
+      )) {
+        const cited = expandShorthand(written, shorthands);
         if (!TEST_FILE.test(cited)) continue;
-        const lines = numbers
+        const ranges = numbers
           .split(/[, ]+/)
           .filter(Boolean)
-          .map((part) => Number(part.split("-")[0]));
+          .map((part) => part.split("-").map(Number));
+        const lines = ranges.map(([line]) => line);
         const { paths, direct } = resolveCitation(cited, files);
         const fitting = paths.find((path) =>
-          lines.every((line) => opensTest(path, line)),
+          ranges.every(([line, end]) => opensTest(path, line, end ?? line)),
         );
 
         if (fitting) {
           checked += lines.length;
         } else if (direct && paths.length) {
           checked += lines.length;
-          const missed = lines.filter((line) => !opensTest(paths[0], line));
+          const missed = ranges
+            .filter(([line, end]) => !opensTest(paths[0], line, end ?? line))
+            .map(([line]) => line);
           findings.push({
             capability: capabilityName(dir),
             citation: `${cited}:${missed.join(", ")}`,

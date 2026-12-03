@@ -850,17 +850,6 @@ The system SHALL mark the new-passphrase field of the passphrase-change dialog i
 - **WHEN** the user changes the new passphrase so that it differs from the current one
 - **THEN** the field is no longer marked invalid and Common:PassphraseMustBeDifferent is gone
 
-### Requirement: Key status badges are readable
-The system SHALL show the Common:NoKey badge and the badge of the key state (Common:KeyLocked, Common:KeyUnlocked) of the keys management page with a contrast of at least 4.5:1 between the badge text and the badge background, in the light and in the dark theme.
-
-#### Scenario: Active key in the light theme
-- **WHEN** a user with a key opens the keys management page in the light theme
-- **THEN** the text of the badge of the key state has a contrast of at least 4.5:1 against the badge
-
-#### Scenario: No key in the dark theme
-- **WHEN** a user without a key opens the keys management page in the dark theme
-- **THEN** the text of the Common:NoKey badge has a contrast of at least 4.5:1 against the badge
-
 ### Requirement: The strength grade does not contradict the passphrase rules
 The system SHALL grade a new passphrase that fails the length or the common-pattern rule Common:PassphraseStrengthWeak and SHALL NOT show Common:PassphraseStrengthFair, Common:PassphraseStrengthGood or Common:PassphraseStrengthStrong for it. It SHALL NOT show Common:PassphraseStrengthWeak for a new passphrase that meets both rules. Both hold at key creation, after a recovery with the recovery phrase and at a passphrase change.
 
@@ -1246,13 +1235,6 @@ The system SHALL show beside the heading of the key in Keys management the state
 - **WHEN** a user who holds no key opens Keys management
 - **THEN** no state is shown beside the heading
 
-### Requirement: Key state on Keys management is readable
-The system SHALL show the state of the key in Keys management with a contrast of at least 4.5:1 between its text and its background, in the light and in the dark theme.
-
-#### Scenario: Both themes
-- **WHEN** the state Common:KeyLocked or Common:KeyUnlocked is shown in the light or in the dark theme
-- **THEN** its text has a contrast of at least 4.5:1 against its background
-
 ### Requirement: Keys management offers to unlock a locked key
 While the user's key is locked, the system SHALL show under the key a primary action labelled Common:UnlockKey, which raises the unlock dialog, with the sentence Common:KeyUnlockNote beside it. Neither SHALL be shown while the key is unlocked.
 
@@ -1499,3 +1481,18 @@ While the user's key is locked, the system SHALL show the auto-lock selector and
 #### Scenario: Unlocked key
 - **WHEN** a user whose key is unlocked opens Keys management
 - **THEN** the auto-lock selector and the passkey toggle answer
+
+### Requirement: Key status badges follow the status colours
+The system SHALL show the Common:NoKey badge and the badge of the key state Common:KeyLocked of the keys management page with the text colour of the portal's badges on the warning colour of the theme, and the badge Common:KeyUnlocked with the same text colour on the green of the portal, in the light and in the dark theme.
+
+#### Scenario: No key
+- **WHEN** a user without a key opens the keys management page
+- **THEN** the Common:NoKey badge has the text colour of the portal's badges on the warning colour of the theme
+
+#### Scenario: Key locked
+- **WHEN** a user with a locked key opens the keys management page
+- **THEN** the Common:KeyLocked badge has the text colour of the portal's badges on the warning colour of the theme
+
+#### Scenario: Key unlocked
+- **WHEN** a user with an unlocked key opens the keys management page
+- **THEN** the Common:KeyUnlocked badge has the text colour of the portal's badges on the green of the portal

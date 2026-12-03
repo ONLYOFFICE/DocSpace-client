@@ -17,7 +17,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Claim | Source | Status |
 |---|---|---|
 | **Opening the gallery** | | |
-| Opening from the store actions; the Forms section flag | `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions3.test.ts:190, 205` | UNIT-CONFIRMED |
+| Opening from the store actions; the Forms section flag | `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions3.test.ts:190, 209` | UNIT-CONFIRMED |
 | Tabs by file type, PDF only without tabs from the Forms section, tab switch resets the filter | `tg/index.tsx:57-135, 222-272` | CODE-ONLY |
 | Taxonomy reloaded for the new type on reset; filter panel closed on a tab switch | `os:260, 318` | UNIT-CONFIRMED |
 | **Filtering templates** | | |

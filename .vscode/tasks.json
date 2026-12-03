@@ -756,6 +756,36 @@
       }
     },
     {
+      "label": "Test | Pre-push gate",
+      "type": "shell",
+      "command": "cd ${workspaceFolder} ; pnpm run test:pre-push",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "close": false
+      }
+    },
+    {
+      "label": "Test | Pre-push gate (no cache)",
+      "type": "shell",
+      "command": "cd ${workspaceFolder} ; pnpm run test:pre-push:no-cache",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "close": false
+      }
+    },
+    {
       "label": "Test | E2E All - Build",
       "type": "shell",
       "command": "cd ${workspaceFolder} ; docker compose -f docker/e2e/compose.yaml build e2e-tests",

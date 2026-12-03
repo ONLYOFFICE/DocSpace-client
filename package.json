@@ -29,6 +29,8 @@
     "test:doceditor": "pnpm nx test @docspace/doceditor",
     "test:store": "pnpm --filter @docspace/client exec vitest run src/store",
     "test:openspec": "node .claude/scripts/openspec/check.mjs",
+    "test:pre-push": "lefthook run pre-push --force",
+    "test:pre-push:no-cache": "node -e \"process.exit(require('child_process').spawnSync('lefthook run pre-push --force', { stdio: 'inherit', shell: true, env: { ...process.env, NX_SKIP_NX_CACHE: 'true' } }).status ?? 1)\"",
     "wipe": "pnpm nx reset && shx rm -rf node_modules pnpm-lock.yaml packages/**/node_modules",
     "translation-stats": "node common/scripts/translation-stats.js",
     "verify-translations": "node common/translation-app/backend/src/scripts/verify-translations-spell-check.js",

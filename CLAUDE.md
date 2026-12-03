@@ -185,7 +185,11 @@ not a real failure.
 
 The manual `pnpm run tsc`, `lint`, `test`, `test:client`, `test:sdk` and
 `test:doceditor` go through the same cache and replay a stored result when
-nothing changed. Nx prints only the output of failed tasks. To debug a blocked
+nothing changed. Nx prints only the output of failed tasks. `pnpm test:pre-push`
+(the "Pre-push gate" button of the Tests group) runs the whole gate without
+pushing; unlike a push it always runs the OpenSpec step.
+`pnpm test:pre-push:no-cache` (the "Pre-push gate (no cache)" button) does the
+same with the Nx cache skipped, without dropping it. To debug a blocked
 push, run the failing task on its own; `pnpm nx reset` drops the cache if a
 result looks stale. Never bypass the gate with `git push --no-verify`.
 

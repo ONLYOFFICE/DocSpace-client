@@ -21,7 +21,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Tabs of the profile** | | |
 | Tab list; Authorized apps with an identity server | `body/index.tsx:205-260` | CODE-ONLY |
 | Tab opened from the address; first tab for a missing portal tab | `body/__tests__/profileTabs.test.ts:47, 89, 100, 107` | UNIT-CONFIRMED |
-| Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:190, 299, 315, 367, 391` | E2E-CONFIRMED |
+| Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:190, 299, 317, 369, 393` | E2E-CONFIRMED |
 | **Tabs added by plugins** | | |
 | After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:259, 268`; `body/__tests__/profileTabs.test.ts:55` | UNIT-CONFIRMED |
 | Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:275, 282, 302`; `body/__tests__/profileTabs.test.ts:114` | UNIT-CONFIRMED |
@@ -60,7 +60,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
 | Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |
-| Dark theme applied | `profile.spec.ts:331` | E2E-CONFIRMED |
+| Dark theme applied | `profile.spec.ts:333` | E2E-CONFIRMED |
 | Theme on the server | `server`, "Theme of an account" | SERVER-SPEC |
 
 ## Left out of the spec
@@ -69,7 +69,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | Notifications tab and the Telegram channel | Owned by `notifications` | `profile.spec.ts:190-273` |
 | File management tab and the default page setting | Owned by `files-settings` | `profile.spec.ts:299`; `sub/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
-| Authorized apps tab | Owned by `oauth2-applications` | `profile.spec.ts:367, 391` |
+| Authorized apps tab | Owned by `oauth2-applications` | `profile.spec.ts:369, 393` |
 | Keys management tab | Owned by `private-rooms/key-management` | `body/__tests__/ProfileTabs.test.tsx:186-255`; `sub/keys-management/` |
 | Profile menu entries opening one tab on a middle click | Owned by `app-shell` | `profile-menu-links.spec.ts:56` |
 | The language change scenario | Its E2E is commented out | `profile.spec.ts:76-95` |

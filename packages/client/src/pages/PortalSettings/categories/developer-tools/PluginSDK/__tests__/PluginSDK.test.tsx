@@ -165,6 +165,7 @@ type TRenderOptions = {
   isAdmin?: boolean;
   personal?: boolean;
   upload?: boolean;
+  aiServicesEnabled?: boolean;
   pluginStore?: Record<string, unknown>;
 };
 
@@ -172,6 +173,7 @@ const renderPage = ({
   isAdmin = true,
   personal = true,
   upload = true,
+  aiServicesEnabled = false,
   pluginStore: overrides = {},
 }: TRenderOptions = {}) => {
   const pluginStore = {
@@ -204,6 +206,7 @@ const renderPage = ({
       settingsStore={{
         pluginOptions: { upload, delete: true, personal },
         enablePlugins: true,
+        aiServicesEnabled,
         standalone: false,
         culture: "en",
         currentDeviceType: "mobile",
@@ -362,6 +365,31 @@ describe("Plugin SDK page", () => {
     renderPage({ pluginStore: { isUsersPluginsLoaded: false } });
 
     expect(screen.getByTestId("rows-skeleton")).toBeInTheDocument();
+  });
+
+  it("keeps the description and the button behind the loader while the list is read", () => {
+    renderPage({ pluginStore: { isLoaded: false } });
+
+    expect(screen.getByTestId("rows-skeleton")).toBeInTheDocument();
+    expect(screen.getAllByTestId("rectangle-skeleton")).toHaveLength(3);
+    expect(screen.queryByText("PluginSDKAdminDescription")).toBeNull();
+    expect(screen.queryByTestId("upload_plugin_button")).toBeNull();
+  });
+
+  it("keeps the list behind the loader while the AI service is asked", () => {
+    renderPage({
+      aiServicesEnabled: true,
+      pluginStore: { aiPluginAgentChecked: false, checkAiPluginAgent: vi.fn() },
+    });
+
+    expect(screen.getByTestId("rows-skeleton")).toBeInTheDocument();
+    expect(screen.queryByTestId("plugin_drawio")).toBeNull();
+  });
+
+  it("leaves the button out of the loader for a user who cannot upload", () => {
+    renderPage({ upload: false, pluginStore: { isLoaded: false } });
+
+    expect(screen.getAllByTestId("rectangle-skeleton")).toHaveLength(2);
   });
 
   it("asks an administrator who can use the plugin, the workspace unless Personal is chosen", async () => {
@@ -531,6 +559,34 @@ describe("Plugin SDK page", () => {
     } finally {
       pluginAiChat.available = false;
     }
+  });
+
+  it("shows a skeleton for the description, the instructions and the button until the AI service says whether the chat can build a plugin", () => {
+    const checkAiPluginAgent = vi.fn();
+
+    renderPage({
+      aiServicesEnabled: true,
+      pluginStore: { aiPluginAgentChecked: false, checkAiPluginAgent },
+    });
+
+    expect(checkAiPluginAgent).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByTestId("rectangle-skeleton")).toHaveLength(3);
+    expect(screen.queryByTestId("upload_plugin_button")).toBeNull();
+    expect(screen.queryByText("PluginSDKAdminDescription")).toBeNull();
+    expect(screen.queryByText("PluginSDKInstruction")).toBeNull();
+  });
+
+  it("offers the upload button once the AI service has said the chat cannot build a plugin", () => {
+    renderPage({
+      aiServicesEnabled: true,
+      pluginStore: { aiPluginAgentChecked: true, checkAiPluginAgent: vi.fn() },
+    });
+
+    expect(screen.queryByTestId("rectangle-skeleton")).toBeNull();
+    expect(screen.getByText("PluginSDKAdminDescription")).toBeInTheDocument();
+    expect(screen.getByTestId("upload_plugin_button")).toHaveTextContent(
+      "UploadPlugin",
+    );
   });
 
   it("offers the upload button alone where the chat cannot build a plugin", () => {

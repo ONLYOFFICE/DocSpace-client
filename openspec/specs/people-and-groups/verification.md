@@ -45,15 +45,15 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Progress, abort, start again, delete when finished; rooms only for a User or a Guest | `dialogs/DataReassignmentDialog/sub-components/Body/index.js:50-69`; `Body/Progress.js:54-154`; `Body/Description.js:47-51`; `Footer/index.js:49-87` | CODE-ONLY |
 | Reassignment on the server | `server`, "Starting a data reassignment"; "Watching a data reassignment"; "Cancelling a data reassignment" | SERVER-SPEC |
 | **Editing another account** | | |
-| Email and password actions on another account, not its name, not for SSO or LDAP or another admin; the name on one's own row | `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:103, 112, 118, 128, 134` | UNIT-CONFIRMED |
+| Email and password actions on another account, not its name, not for SSO or LDAP or another admin; the name on one's own row | `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:111, 120, 126, 136, 142` | UNIT-CONFIRMED |
 | Email validated and instructions sent; password instructions sent | `dialogs/ChangeEmailDialog/index.js:100, 197`; `dialogs/ChangePasswordDialog/index.js:75` | CODE-ONLY |
 | Email change rules | `server`, "Validation of an email change"; "Immediate change versus instructions" | SERVER-SPEC |
 | **Repeating invitations** | | |
-| Offered for a pending account; single resent with the email toast, error shown; several resent with one toast | `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:143`; `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:83, 94, 104` | UNIT-CONFIRMED |
+| Offered for a pending account; single resent with the email toast, error shown; several resent with one toast | `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:151`; `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:83, 94, 104` | UNIT-CONFIRMED |
 | Confirmation before inviting several again | `dialogs/SendInviteDialog/index.js:67`; `ctx:283-292, 494-500` | CODE-ONLY |
 | **Sharing a guest and an account's rooms** | | |
-| Guest link copied with a toast; offered for an administrator's guest and a Room admin's own | `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:116`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:149, 155` | UNIT-CONFIRMED |
-| Rooms filtered by member in a new tab, the same window in the desktop app; offered to administrators | `packages/client/src/store/contacts/__tests__/ContactsContextOptionsStore.roomList.test.ts:92, 101`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:168` | UNIT-CONFIRMED |
+| Guest link copied with a toast; offered for an administrator's guest and a Room admin's own | `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:116`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:157, 163` | UNIT-CONFIRMED |
+| Rooms filtered by member in a new tab, the same window in the desktop app; offered to administrators | `packages/client/src/store/contacts/__tests__/ContactsContextOptionsStore.roomList.test.ts:92, 101`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:176` | UNIT-CONFIRMED |
 | **Creating and editing groups** | | |
 | Create needs a name and a head; edit needs a change and a name with head or members | `dialogs/CreateEditGroupDialog/CreateGroupDialog.tsx:198`; `dialogs/CreateEditGroupDialog/EditGroupDialog.tsx:191, 251` | CODE-ONLY |
 | Member selector without guests | `dialogs/CreateEditGroupDialog/sub-components/MembersSelector/MembersSelector.tsx:72`; `.claude/rules/access-matrix.md`, "Adding guests to groups" | CODE-ONLY |

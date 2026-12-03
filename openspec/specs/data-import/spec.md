@@ -32,8 +32,9 @@ by Enter or Space on its Import link.
 
 The first step SHALL take a backup file of the extensions the source accepts and upload it to the server in parts
 with its progress, which Cancel SHALL stop after a confirmation. When the backup is read, the step SHALL say so, offer
-the unsupported files for download, and report a backup without users (`Settings:NoUsersInBackup`); a backup larger
-than the free storage SHALL raise the storage quota warning.
+the unsupported files for download, and report a backup without users (`Settings:NoUsersInBackup`). The step SHALL
+show the storage quota warning whenever a default quota for users or rooms or a portal storage quota is set, whatever
+the backup's size.
 
 #### Scenario: Cancelling the upload
 

@@ -22,8 +22,9 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Three sources, click on an item | `di/components/Providers.tsx:84-146` | CODE-ONLY |
 | Who may import | `server`, "Who may use data import" | SERVER-SPEC |
 | **Uploading the backup** | | |
-| Accepted extensions, chunked upload, cancel with confirmation, unsupported files, no users, quota warning | `di/components/SelectFileStep.tsx:100-460`; `packages/client/src/store/ImportAccountsStore.ts:434-446` | CODE-ONLY |
-| Archive rules and the quota check on the server | `server`, "Archive requirements per source"; "Backup size against the storage quota"; "Cancelling a parse" | SERVER-SPEC |
+| Accepted extensions, chunked upload, cancel with confirmation, unsupported files, no users | `di/components/SelectFileStep.tsx:100-460`; `packages/client/src/store/ImportAccountsStore.ts:434-446` | CODE-ONLY |
+| Quota warning whenever a users, rooms or portal quota is set | `di/components/SelectFileStep.tsx:107-115` | CODE-ONLY |
+| Archive rules on the server; a backup larger than the free storage refused by the parse | `server`, "Archive requirements per source"; "Backup size against the storage quota"; "Cancelling a parse" | SERVER-SPEC |
 | **Steps of the wizard** | | |
 | Steps per source; email step for Nextcloud | `di/NextcloudWorkspace/Stepper/index.tsx:51-166`; `di/OnlyofficeWorkspace/Stepper/index.tsx:52-160`; `di/GoogleWorkspace/Stepper/index.tsx` | CODE-ONLY |
 | Users classified on the server | `server`, "Classifying the users found" | SERVER-SPEC |

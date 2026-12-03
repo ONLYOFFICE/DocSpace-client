@@ -23,6 +23,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | List, empty screen, row and group actions; token actions off for a disabled application | `oauth/index.tsx`; `oauth/sub-components/EmptyScreen.tsx`; `store:670-935` | CODE-ONLY |
 | Which applications a user sees | `server`, "Which clients a caller sees"; "Guests hold no clients" | SERVER-SPEC |
 | **Registering and editing an application** | | |
+| Every field but the description and the logout URL required on creation | `packages/client/src/pages/PortalSettings/categories/developer-tools/OAuth/sub-components/ClientForm/index.tsx:137-160` | CODE-ONLY |
 | Fields, scopes, PKCE, support and legal addresses; client ID and secret on edit | `oauth/sub-components/ClientForm/components/BasicBlock.tsx`; `.../ScopesBlock.tsx`; `.../SupportBlock.tsx`; `.../ClientBlock.tsx` | CODE-ONLY |
 | Addresses without spaces, query or fragment; short name | `oauth/sub-components/ClientForm/ClientForm.utils.ts:38-66`; `oauth/sub-components/ClientForm/components/MultiInputGroup.tsx:92-139` | CODE-ONLY |
 | Focus back to the field after adding from the keyboard | `oauth/sub-components/ClientForm/components/__tests__/MultiInputGroup.test.tsx:62` | UNIT-CONFIRMED |

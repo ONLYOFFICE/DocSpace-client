@@ -34,9 +34,9 @@ Revoke token and Delete; several selected rows SHALL be enabled, disabled or del
 
 ### Requirement: Registering and editing an application
 
-The application form SHALL ask for the name, the website, the redirect URLs and the allowed origins, the scopes with
-read or write access, and optionally a description, an icon, PKCE, and the privacy policy and terms of service
-addresses. An address with spaces or of a wrong form, and a redirect URL or an origin with a query or a fragment,
+The application form SHALL require, on creation, the name, an icon, the website, the redirect URLs, the allowed
+origins, the privacy policy and terms addresses and the scopes with read or write access; a description, a logout
+URL and PKCE SHALL be optional. An address with spaces or of a wrong form, and a redirect URL or an origin with a query or a fragment,
 SHALL be refused, and a short name SHALL be marked
 (`ErrorName`). On edit the client ID and secret SHALL be shown for copying.
 

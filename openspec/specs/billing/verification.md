@@ -1,4 +1,7 @@
 # billing — verification
+>
+> Revision 2026-12-03: the payer, unlinked card, grace period and short-balance rules of `.claude/rules/billing-access.md`
+> moved into the spec; the SEPA tests the release merges brought are cited; all shorthand citations re-checked.
 
 > Written 2026-11-25 on `feature/openspec-client-specs` (base `release/v4.1.0` at `f588b7668dd`). No test was run
 > for this file: an E2E or unit citation means the cited test asserts the claim, not that it passed on this commit.
@@ -10,7 +13,8 @@ client E2E paths omit `packages/client/__tests__/`. The Billing pages themselves
 repository, so a claim without a client test is left out of the spec rather than cited from there. Shorthands:
 `access` = `billing-access.spec.ts`, `addons` = `billing-addons.spec.ts`, `pages` = `billing-addon-pages.spec.ts`,
 `plan` = `tariff-plan-states.spec.ts`, `wallet` = `billing-wallet.spec.ts`, `bonus` = `billing-wallet-bonus.spec.ts`,
-`complete` = `billing-payment-complete.spec.ts`, `server` = `../server/openspec/specs/billing/spec.md`.
+`complete` = `billing-payment-complete.spec.ts`, `server` = `../server/openspec/specs/billing/spec.md`, `server change` =
+`../server/openspec/changes/delayed-payment-grace-period/specs/billing/spec.md` (open, not archived).
 
 Status: **E2E-CONFIRMED** (a Playwright test asserts it, partly by screenshot), **UNIT-CONFIRMED** (a Vitest test
 asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the server decides it; cited from
@@ -31,7 +35,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:117, 138, 154, 168, 183` | E2E-CONFIRMED |
 | Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:202, 223, 244, 266, 290` | E2E-CONFIRMED |
 | Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:441-740` | E2E-CONFIRMED |
+| The payer named while a portal user, by a mailto link otherwise | `access:244, 466`; `wallet-low-balance.spec.ts:173, 200` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
+| **Unlinked or expired card** | | |
+| The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:434, 466, 498, 515, 541` | E2E-CONFIRMED |
 | **Overview** | | |
 | Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:177, 220, 248, 263, 285, 334, 349, 371` | E2E-CONFIRMED |
 | **Tariff plan** | | |
@@ -47,6 +54,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:220, 619, 648` | E2E-CONFIRMED |
 | Purchases become top-ups; dialog closes when the checkout opens | `plan:217, 363, 880, 915, 1031`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
 | Transfer flow on return; activation left for later | `complete:713, 766` | E2E-CONFIRMED |
+| **Grace period** | | |
+| Billing open with the payer rules; Overview asks to top up and renew | `access:388, 412`; `billing-overview.spec.ts:285` | E2E-CONFIRMED |
+| Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
+| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:773, 791`; `billing-overview.spec.ts:304` | E2E-CONFIRMED |
+| Grace period of a delayed payment method and the restricted flag on the server | `server change`, "Grace period of a delayed payment method"; "Restricted flag of the tariff" | SERVER-SPEC |
 | **Wallet** | | |
 | No auto top-up before a first top-up; thresholds; running top-up | `wallet:199, 249, 271` | E2E-CONFIRMED |
 | History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:292, 311, 331, 345, 368, 396, 426, 475, 522` | E2E-CONFIRMED |
@@ -68,6 +80,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:84, 103, 137, 154, 174, 199, 211, 260, 344, 362, 374, 390` | E2E-CONFIRMED |
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
+| Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:443, 476, 629, 1144` | E2E-CONFIRMED |
+| Renewal from the wallet only, a service switched off when it cannot renew | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
 | Unlinked card leads to the provider | `addons:287, 307, 319`; `pages:614, 629` | E2E-CONFIRMED |
 | AI warning and no backups on a short wallet; failed switch turns back | `addons:118, 413, 436, 456` | E2E-CONFIRMED |
 | **Storage add-on** | | |
@@ -88,11 +102,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
 | Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:157, 198, 233, 250, 270, 304, 341, 421, 450, 494, 518, 543, 567, 595, 621, 647, 670, 686, 701` | E2E-CONFIRMED |
+| Without payment details to the wallet | `access:103` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
 | Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:194, 207, 220, 233, 246` | E2E-CONFIRMED |
 | Sidebar of two pages; read-only wallet; hidden pages back to the tariff page | `access:317, 350, 374` | E2E-CONFIRMED |
 | Not-paid admin finishes the checkout return; other pages lead to the tariff plan | `packages/shared/routes/Route.private.payments.test.tsx:157, 168` | UNIT-CONFIRMED |
-| Grace period: payer pays, non-payer warned; unlinked or expired card banner; payment method page | `access:388, 412, 434, 466, 498, 515, 541` | E2E-CONFIRMED |
 | Payment gate on the server | `server`, "Payment gate while the portal is not paid"; "Tariff state of a portal" | SERVER-SPEC |
 | **Payments on a server installation** | | |
 | Enterprise and Developer license states; Community Edition | `payments.spec.ts:113-406` | E2E-CONFIRMED |
@@ -110,3 +124,4 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Billing entry of the profile menu | Owned by `app-shell` | `access:577, 591` |
 | Upgrade path dialog of the dashboard | Owned by `dashboard` | `packages/shared/dialogs/upgrade-path-dialog/UpgradePathDialog.test.tsx` |
 | Admin limit warning when inviting | Owned by `invitations` | `invite-quota-warning-dialog.spec.ts:141` |
+| The administrators count read-only and the storage switch behind a dialog in the grace period | Shown by the ui-kit billing pages; no client test | the `@onlyoffice/apps-ui-kit` billing module |

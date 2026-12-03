@@ -8,7 +8,8 @@ from the hosted checkout, the unpaid and grace periods, the low balance bar, and
 installation.
 
 Server counterpart: `../server/openspec/specs/billing` (tariff state, payment gate, payer, checkout, wallet, top-ups,
-wallet services, reports). Operations called include `getPortalTariff`, `getQuotaPaymentInformation`,
+wallet services, reports) and, for the grace period of a payment that settles later, the open server change
+`delayed-payment-grace-period`. Operations called include `getPortalTariff`, `getQuotaPaymentInformation`,
 `getPaymentQuotas`, `getPaymentAccount`, `getPaymentCurrencies`, `updatePayment`, `calculateWalletPayment`,
 `updateWalletPayment`, `getCustomerBalance`, `getCustomerInfo`, `topUpDeposit`, `getWalletServices`,
 `getWalletService`, `changeTenantWalletServiceState`, `getAccountingServicePrices`, `createCustomerOperationsReport`,
@@ -54,15 +55,26 @@ desktop, tablet and phone layouts and following the dark theme.
 
 ### Requirement: Only the payer manages the card and the plan
 
-Once a card is linked, only the payer SHALL top up the wallet or change the plan; other administrators SHALL see the
-same pages with those actions disabled and a warning (`Common:OnlyPayerCanManageSection`) leading to the payment
-method page, which SHALL name the payer with a mailto link. When the payer has left, the owner SHALL be offered the
-provider's portal and other administrators SHALL NOT.
+Once a card is linked, only the payer SHALL top up the wallet or change the plan; other administrators, the owner
+included, SHALL see those pages with the actions disabled and a warning (`Common:OnlyPayerCanManageSection`) leading
+to the payment method page. The client SHALL name the payer while they are a portal user and give a mailto link to
+their email otherwise. When the payer has left, the owner SHALL be offered the provider's portal, others SHALL NOT.
 
 #### Scenario: Non-payer on the tariff page
 
 - **WHEN** an administrator who is not the payer opens the tariff plan
 - **THEN** the warning is shown and the plan button is disabled
+
+### Requirement: Unlinked or expired card
+
+When the linked card is unlinked or expired, the payer SHALL be offered to link a new one, from the tariff plan and
+the payment method page, and SHALL NOT pay the plan until then; other administrators SHALL be pointed at the payer
+and offered no way to link a card.
+
+#### Scenario: Non-payer with an expired card
+
+- **WHEN** an administrator who is not the payer opens the tariff plan while the card is expired
+- **THEN** the client points at the payer and offers no way to link a card
 
 ### Requirement: Overview
 
@@ -112,14 +124,26 @@ the new administrators count and close the dialog.
 
 ### Requirement: Payment methods that settle later
 
-When the payer pays with a method whose funds arrive later, the client SHALL say the funds settle later, SHALL hide
-automatic top-up, SHALL turn a purchase into a wallet top-up, SHALL close the purchase dialog as soon as the checkout
-opens, and SHALL leave an add-on's activation for later.
+When the payer pays with a method whose funds arrive later, such as a SEPA bank transfer, the client SHALL say the
+funds settle later, SHALL hide automatic top-up, SHALL turn a purchase into a wallet top-up, SHALL close the purchase
+dialog as soon as the checkout opens, and SHALL leave an add-on's activation for later.
 
 #### Scenario: Settling top-up
 
 - **WHEN** the payer tops up with a method that settles later
 - **THEN** the top-up ends with the settlement notice
+
+### Requirement: Grace period
+
+In the grace period Billing SHALL stay open with the usual payer rules and ask to top up and renew. While the server
+reports it as restricted, the client SHALL show the grace period warning instead of creating rooms or AI agents and
+of inviting members. A portal paying by a method whose funds arrive later SHALL get it unrestricted: the tariff plan
+SHALL say the payment is awaited, not list restrictions, offer a wallet top-up and pay the plan once funds arrive.
+
+#### Scenario: Grace period with a SEPA transfer on its way
+
+- **WHEN** the plan of a portal paying by SEPA transfer is overdue and the transfer has not arrived
+- **THEN** the tariff plan says the payment is awaited, lists no restrictions and offers to top up the wallet
 
 ### Requirement: Wallet
 
@@ -178,9 +202,10 @@ first, AI tools off SHALL take AI search down, and storage SHALL start from choo
 
 ### Requirement: Add-ons need a card and credits
 
-Without a linked card, switching an add-on on or opening its page SHALL lead to the provider to link one. A nearly
-empty wallet SHALL warn on the AI tools card while AI tools run, and an empty one SHALL make backups unavailable. A
-switch that fails SHALL report the error and turn back off.
+Without a linked card, switching an add-on on or opening its page SHALL lead to the provider to link one. Any
+administrator SHALL buy what the balance covers; a short balance SHALL leave the top-up to the payer, others being
+sent to the payer. A nearly empty wallet SHALL warn on the AI tools card while AI tools run, an empty one SHALL make
+backups unavailable, and a switch that fails SHALL report the error and turn back off.
 
 #### Scenario: Unlinked card
 
@@ -237,7 +262,7 @@ with their type and a View invoice link opening the provider's page in a new tab
 After the provider's checkout the client SHALL top up the wallet and then perform the purchase it was opened for —
 plan, storage, backups, AI tools, AI search or Docs Connect — step by step, and land on its page. A failed top-up
 SHALL say the card is kept and skip the purchase; a failed purchase SHALL keep the top-up and lead back to the
-add-on.
+add-on. Without payment details the page SHALL lead to the wallet.
 
 #### Scenario: Failed activation
 

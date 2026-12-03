@@ -37,6 +37,6 @@ CONFIRMED row cites the line that declares the test (`test(`, `it(`), which `cov
 ## Finish
 
 `node .claude/scripts/openspec/coverage.mjs stale` and `lint`, then
-`$env:OPENSPEC_TELEMETRY='0'; npx -y @fission-ai/openspec@1.17.0 validate <NAME> --type spec --strict`. Commit
+`npx -y @fission-ai/openspec@1.17.0 validate <NAME> --type spec --strict` (with `OPENSPEC_TELEMETRY=0` set). Commit
 `OpenSpec: <NAME>: add client spec`. Report: requirement count, status counts, what was left out and why, suspected
 defects. A suspected security defect is written into no file; report it in the conversation only.

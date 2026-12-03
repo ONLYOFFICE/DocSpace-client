@@ -63,6 +63,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Changing the room owner** | | |
 | Owner change, leaving afterwards, refusal keeps the server's error | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.changeOwner.test.ts:124, 141, 164, 194` | UNIT-CONFIRMED |
 | Owner change from the edit dialog | `SetRoomParams:540-546` | CODE-ONLY |
+| Candidates: active DocSpace admins and Room admins | `packages/client/src/components/panels/ChangeRoomOwnerPanel/index.js:130-135` | CODE-ONLY |
 | **Index of a Virtual Data Room** | | |
 | Order saved, reorder leaves index mode | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.index.test.ts:31, 49, 58` | UNIT-CONFIRMED |
 | One export at a time; success toast | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.exportIndex.test.ts:18, 26, 37` | UNIT-CONFIRMED |

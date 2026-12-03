@@ -199,8 +199,9 @@ filler SHALL be warned about the forms they have not finished.
 
 ### Requirement: Changing the room owner
 
-The owner and users allowed to change it SHALL be able to pick a new owner among the members, from the edit dialog or
-the owner change panel, optionally leaving the room afterwards. A refused transfer SHALL keep the server's error.
+The owner and users allowed to change it SHALL be able to pick a new owner among the active DocSpace admins and Room
+admins, members of the room or not, from the edit dialog or the owner change panel, optionally leaving the room
+afterwards. A refused transfer SHALL keep the server's error.
 
 #### Scenario: Owner change and leave
 

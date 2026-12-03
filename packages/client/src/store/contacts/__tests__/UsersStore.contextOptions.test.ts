@@ -50,6 +50,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 
 import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
 
+import AccessRightsStore from "../../AccessRightsStore";
 import UsersStore from "../UsersStore";
 
 type TStoreArgs = ConstructorParameters<typeof UsersStore>;
@@ -65,13 +66,20 @@ const optionsFor = (
     statusType?: "active" | "pending" | "disabled";
   },
 ) => {
+  const userStore = { user: { id: "me", ...viewer } };
   const store = new UsersStore(
     ...([
       {},
-      { user: { id: "me", ...viewer } },
+      userStore,
       {},
       {},
-      {},
+      new AccessRightsStore(
+        {} as unknown as ConstructorParameters<typeof AccessRightsStore>[0],
+        {} as unknown as ConstructorParameters<typeof AccessRightsStore>[1],
+        userStore as unknown as ConstructorParameters<
+          typeof AccessRightsStore
+        >[2],
+      ),
       {},
       {},
       {},

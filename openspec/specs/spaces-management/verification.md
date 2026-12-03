@@ -36,7 +36,7 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Last space refused; set-up warning; confirmation sent to the owner | `mg/app/spaces/multiple/spaces-row.tsx:82-88`; `mg/dialogs/delete-portal/index.tsx:76-148` | CODE-ONLY |
 | **Installation branding** | | |
 | Branding renders; unavailable without the feature; not available under the license | `st:51, 167, 242` | E2E-CONFIRMED |
-| No Branding tab on Community; branding addresses lead to Data backup | `st:285, 316` | E2E-CONFIRMED |
+| No Branding tab on Community; branding addresses lead to Data backup | `st:285, 320` | E2E-CONFIRMED |
 | **Storage encryption** | | |
 | Page in the decrypted and encrypted states; unavailable without the feature | `st:126, 144, 227` | E2E-CONFIRMED |
 | Notify users, confirmation, start and progress page | `mg/app/settings/encrypt-data/EncryptWarningDialog.tsx:53-105` | CODE-ONLY |

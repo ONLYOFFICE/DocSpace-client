@@ -1771,6 +1771,7 @@
   "NoModelsFound": "لم يتم العثور على نماذج",
   "NoPaymentMethod": "لا توجد طريقة دفع مرتبطة",
   "NoPaymentMethodDesc": "للوصول إلى الخدمات المدفوعة، يرجى ربط طريقة دفع. سيتم تعيين الشخص الذي يضيفها تلقائيًا كدافع لهذا الحساب.",
+  "NoPermissionToViewContent": "ليس لديك الصلاحيات اللازمة لعرض هذا المحتوى.",
   "NoRecentFilesHereYet": "لا توجد ملفات حديثة بعد",
   "NoRecentFormsHereYet": "لا توجد نماذج حديثة بعد",
   "NoRoomsFound": "لم يتم العثور على غرف",

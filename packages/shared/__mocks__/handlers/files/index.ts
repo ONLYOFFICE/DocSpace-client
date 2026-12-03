@@ -61,6 +61,7 @@ import {
 } from "./roomList";
 import {
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -174,6 +175,7 @@ export {
   emptyFormsRootHandler,
   roomListHandler,
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,

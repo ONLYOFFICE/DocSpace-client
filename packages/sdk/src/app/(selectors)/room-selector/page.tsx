@@ -33,6 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { cookies } from "next/headers";
+
+import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
+
 import { getRooms } from "@/api/rooms";
 
 import RoomSelector from "./page.client";
@@ -66,10 +70,13 @@ export default async function Page({
     return <RoomSelectorOAuth baseConfig={baseConfig} />;
   }
 
+  const cookieStore = await cookies();
+
+  if (!cookieStore.get("asc_auth_key")?.value) return <FrameAccessDenied />;
+
   const data = await loadRoomSelectorData(ssrDeps, baseConfig);
 
-  // TODO: handle error with throw new Error()
-  if (!data) return null;
+  if (!data) return <FrameAccessDenied />;
 
   return <RoomSelector {...data} />;
 }

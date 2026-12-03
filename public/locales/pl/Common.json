@@ -1771,6 +1771,7 @@
   "NoModelsFound": "Brak modeli",
   "NoPaymentMethod": "Brak powiążonej metody płatności",
   "NoPaymentMethodDesc": "Aby uzyskać dostęp do płatnych usług, powiąż metodę płatności. Osoba, która ją doda, zostanie automatycznie przypisana jako płatnik tego konta.",
+  "NoPermissionToViewContent": "Nie masz wymaganych uprawnień do wyświetlenia tej zawartości.",
   "NoRecentFilesHereYet": "Brak ostatnich plików",
   "NoRecentFormsHereYet": "Brak ostatnich formularzy",
   "NoRoomsFound": "Nie znaleziono pokoi",

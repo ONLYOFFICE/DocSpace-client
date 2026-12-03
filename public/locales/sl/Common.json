@@ -1771,6 +1771,7 @@
   "NoModelsFound": "Ni najdenih modelov",
   "NoPaymentMethod": "Ni povezane metode plačila",
   "NoPaymentMethodDesc": "Za dostop do plačljivih storitev povežite način plačila. Oseba, ki ga doda, bo samodejno dodeljena kot plačnik tega računa.",
+  "NoPermissionToViewContent": "Nimate potrebnih dovoljenj za ogled te vsebine.",
   "NoRecentFilesHereYet": "Nedavnih datotek še ni",
   "NoRecentFormsHereYet": "Nedavnih obrazcev še ni",
   "NoRoomsFound": "Ni najdenih sob",

@@ -1771,6 +1771,7 @@
   "NoModelsFound": "No se encontraron modelos",
   "NoPaymentMethod": "No hay método de pago vinculado",
   "NoPaymentMethodDesc": "Para acceder a los servicios de pago, vincule un método de pago. La persona que lo añada será designada automáticamente como Pagador de esta cuenta.",
+  "NoPermissionToViewContent": "No tienes los permisos necesarios para ver este contenido.",
   "NoRecentFilesHereYet": "Aún no hay archivos recientes",
   "NoRecentFormsHereYet": "Aún no hay formularios recientes",
   "NoRoomsFound": "No se han encontrado salas",

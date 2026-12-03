@@ -1771,6 +1771,7 @@
   "NoModelsFound": "No models found",
   "NoPaymentMethod": "No payment method linked",
   "NoPaymentMethodDesc": "To access paid services, please link a payment method. The person who adds it will automatically be assigned as the Payer for this account.",
+  "NoPermissionToViewContent": "You don't have the necessary permissions to view this content.",
   "NoRecentFilesHereYet": "No recent files yet",
   "NoRecentFormsHereYet": "No recent forms yet",
   "NoRoomsFound": "No rooms found",

@@ -23,8 +23,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Tab opened from the address; first tab for a missing portal tab | `body/__tests__/profileTabs.test.ts:47, 89, 100, 107` | UNIT-CONFIRMED |
 | Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:190, 299, 317, 369, 393` | E2E-CONFIRMED |
 | **Tabs added by plugins** | | |
-| After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:259, 268`; `body/__tests__/profileTabs.test.ts:55` | UNIT-CONFIRMED |
-| Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:275, 282, 302`; `body/__tests__/profileTabs.test.ts:114` | UNIT-CONFIRMED |
+| After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:241, 250`; `body/__tests__/profileTabs.test.ts:55` | UNIT-CONFIRMED |
+| Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:257, 264, 284`; `body/__tests__/profileTabs.test.ts:114` | UNIT-CONFIRMED |
 | **The profile block** | | |
 | Photo, name, email, password, type, language | `profile.spec.ts:66` | E2E-CONFIRMED |
 | Edit buttons only without SSO or LDAP; marks with tooltips; no photo editing for LDAP | `sub/main-profile/index.tsx:395-579` | CODE-ONLY |

@@ -20,24 +20,24 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **The plugins page** | | |
-| Empty state, list, upload of a `.zip`, information shown | `plugins.spec.ts:59, 79, 108, 217` | E2E-CONFIRMED |
+| Empty state, list, upload of a `.zip`, information shown | `plugins.spec.ts:62, 79, 108, 210` | E2E-CONFIRMED |
 | Load, initialization and compatibility results of an upload; version warning | `page/hooks/usePluginUpload.ts:60-85`; `page/sub-components/PluginCacheWarningDialog.tsx`; `store/PluginStore.loadError.test.ts:215, 585` | UNIT-CONFIRMED |
 | Upload switch and package rules on the server | `server`, "Installation-wide plugin switches"; "Uploading a plugin package"; "Re-uploading a plugin under the same name" | SERVER-SPEC |
 | **Switching, configuring and deleting a plugin** | | |
-| Toggle and delete | `plugins.spec.ts:145, 176` | E2E-CONFIRMED |
-| Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:72, 94, 115, 135, 198, 218` | E2E-CONFIRMED |
+| Toggle and delete | `plugins.spec.ts:141, 174` | E2E-CONFIRMED |
+| Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:71, 91, 112, 132, 195, 215` | E2E-CONFIRMED |
 | Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:139-253` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
 | **Broken plugins** | | |
-| Load error: listed, tooltip, off not back on, dialog offers deletion, deletable | `load-error.spec.ts:80, 102, 116, 136, 159` | E2E-CONFIRMED |
-| Initialization error: marked, tooltip, dialog, mark kept after toggling | `init-error.spec.ts:83, 99, 109, 129` | E2E-CONFIRMED |
+| Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:79, 99, 113, 134, 164` | E2E-CONFIRMED |
+| Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:83, 99, 109, 127` | E2E-CONFIRMED |
 | Nothing published by a broken plugin; mark cleared on a successful retry; error texts | `store/PluginStore.loadError.test.ts:128-559`; `helpers/errors.test.ts:55-165` | UNIT-CONFIRMED |
 | **Language of a plugin** | | |
-| English by default, translated, fallback for an unsupported language | `locale-sample.spec.ts:91, 109, 134, 183, 246, 295` | E2E-CONFIRMED |
+| Name and description: English by default, translated, fallback for an unsupported language | `locale-sample.spec.ts:126, 137, 150, 170, 194, 215` | E2E-CONFIRMED |
 | **Who sees a plugin's entries** | | |
 | User types, users and groups, empty list, no user loaded | `helpers/roles.test.ts:45-116`; `store/PluginStore.userRole.test.ts:72, 82` | UNIT-CONFIRMED |
 | Order by plugin name, numbers as numbers | `store/PluginStore.navigationOrder.test.ts:100-128` | UNIT-CONFIRMED |
-| Group lists and roles on the Home page | `workspace-app.spec.ts:157, 177, 416, 456` | E2E-CONFIRMED |
+| Group lists and roles on the Home page | `workspace-app.spec.ts:157, 177, 421, 461` | E2E-CONFIRMED |
 | **Context menu and main button entries** | | |
 | Context menu by file type, nested under More options, group actions | `context-menu.spec.ts:78, 96, 114, 147, 178, 216, 231` | E2E-CONFIRMED |
 | Main button More submenu and nested items | `main-button.spec.ts:83, 104, 124, 144, 173, 192` | E2E-CONFIRMED |
@@ -61,7 +61,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
-| Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:100, 125, 139, 486, 519, 536, 569, 600, 662` | E2E-CONFIRMED |
+| Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:100, 125, 139, 491, 524, 541, 574, 605, 667` | E2E-CONFIRMED |
 | **The Plugin SDK page** | | |
 | Links and samples with version and repository | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.js:94-184` | CODE-ONLY |
 

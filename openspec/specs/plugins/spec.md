@@ -45,9 +45,9 @@ them and show them again on reopening; a plugin SHALL be deleted after the confi
 ### Requirement: Broken plugins
 
 A plugin that fails to load SHALL stay in the list marked with an icon whose tooltip names the cause; it SHALL be
-switched off but not back on, and its settings dialog SHALL report the failure and offer deletion. A plugin whose
-initialization fails SHALL be marked but stay switchable, and the mark SHALL survive switching it off and on until a
-start succeeds. A broken plugin SHALL add nothing to the client.
+switched off but not back on; its information SHALL report the failure, and its menu SHALL offer deletion but not
+its settings. A plugin whose initialization fails SHALL be marked but stay switchable, and the mark SHALL survive
+switching it off and on until a start succeeds. A broken plugin SHALL add nothing to the client.
 
 #### Scenario: Missing package
 

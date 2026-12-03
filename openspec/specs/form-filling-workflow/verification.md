@@ -45,6 +45,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Reset and start sends empty roles | `ctxTests/ContextOptionsStore.actions8.test.ts:107` | UNIT-CONFIRMED |
 | Stop confirmation; form blocked while restarting | `packages/shared/dialogs/stop-filling/StopFillingDialog.tsx`; `helpers:453-485` | CODE-ONLY |
 | Filling actions on the server | `server`, "Form filling actions" | SERVER-SPEC |
+| An empty role list returns a stopped form to the not-configured state | `server`, "Role-based filling in a Virtual Data Room" (scenario "Reset with an empty role list") | SERVER-SPEC |
 | **Form actions in the file list** | | |
 | Options by `StartFilling`, `ResetFilling`, `StopFilling`, `FillingStatus`; edit before the start; make form | `packages/client/src/store/filesStore/contextOptions.helpers.ts:475-517, 588-589` | CODE-ONLY |
 | Filling status and draft badges | `packages/shared/components/badges/Badges.test.tsx:157, 172` | UNIT-CONFIRMED |

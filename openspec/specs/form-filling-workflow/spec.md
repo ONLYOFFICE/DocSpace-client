@@ -85,7 +85,8 @@ stopped, Reset and start filling with `ResetFilling` and Delete with `Delete`; w
 ### Requirement: Stopping and restarting filling
 
 Stop filling SHALL ask for confirmation (`Common:StopFillingTitle`) before it stops the filling. Reset and start filling
-SHALL restart the form's filling with the recipients cleared, keeping the form out of other actions while it runs.
+SHALL clear the form's roles, returning a stopped form to the not-configured state so that its filling can be set up
+and started again, and SHALL keep the form out of other actions while the request runs.
 
 #### Scenario: Stop
 

@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Հարցնել ամեն անգամ",
   "CancellaionNotification": "Նորից չցուցադրել չեղարկման ծանուցումը",
+  "ConfigureFileOpeningDescription": "Ընտրեք, թե ինչպես եք ցանկանում բացել գրասենյակային ֆայլերը բջջային զննարկիչում դրանց հետ աշխատելիս:",
   "DefaultHomepage": "Ստանդարտ գլխավոր էջ",
   "GroupByRooms": "Խմբավորել ըստ սենյակների",
-  "OpenDocumentsOnMobile": "Փաստաթղթերի բացումը բջջային սարքերում",
-  "OpenInMobileApp": "Բջջային հավելվածում",
-  "OpenInMobileBrowser": "Դիտարկիչում",
   "OpenSameTab": "Բացել խմբագրիչները նույն ներդիրում",
   "ShowQuickActions": "Ցուցադրել արագ գործողությունները"
 }

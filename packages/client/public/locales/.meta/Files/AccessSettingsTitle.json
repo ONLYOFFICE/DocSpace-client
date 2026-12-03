@@ -3,7 +3,7 @@
   "content": "Access settings",
   "content_en_sha1_hash": "7b34b38f3e6a5710c25a3765304dc0c570600dd3",
   "created_at": "2025-05-19T21:30:55.184Z",
-  "updated_at": "2026-11-27T15:01:39.693Z",
+  "updated_at": "2026-12-02T16:00:44.671Z",
   "comment": {
     "text": "This is the title for the \"Access settings\" panel and a link to open it. It refers to configuring permissions and access rights.",
     "is_auto": true,
@@ -43,13 +43,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Members/index.tsx",
-      "line_number": 382,
+      "line_number": 442,
       "context": "fontWeight={600}\n fontSize=\"13px\"\n onClick={onOpenAccessSettings}\n dataTestId=\"info_panel_members_template_access_settings_link\"\n >\n {t(\"Files:AccessSettingsTitle\")}\n </Link>\n ) : null}\n </>\n }\n />",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 656,
+      "line_number": 676,
       "context": "disabled: !item.security?.Reconnect || !item.security?.EditRoom,\n },\n {\n id: \"option_access-settings\",\n key: \"access-settings\",\n label: t(\"AccessSettingsTitle\"),\n icon: PersonReactSvgUrl,\n onClick: () => self.onOpenTemplateAccessOptions(),\n disabled: !isTemplateOwner,\n },\n // {",
       "module": "/packages/client"
     }

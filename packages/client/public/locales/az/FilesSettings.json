@@ -1,11 +1,8 @@
 {
-  "AskEveryTime": "Hər dəfə soruşmaq",
   "CancellaionNotification": "Ləğvetmə bildirişini yenidən göstərməyin",
+  "ConfigureFileOpeningDescription": "Mobil brauzerdə ofis faylları ilə işləyərkən onları necə açmaq istədiyinizi seçin.",
   "DefaultHomepage": "Standart Ana Səhifə",
   "GroupByRooms": "Otaqlar üzrə qruplaşdır",
-  "OpenDocumentsOnMobile": "Sənədləri mobil cihazlarda açmaq",
-  "OpenInMobileApp": "Mobil tətbiqdə",
-  "OpenInMobileBrowser": "Brauzerdə",
   "OpenSameTab": "Redaktorları eyni vərəqdə açın",
   "ShowQuickActions": "Sürətli hərəkətləri göstər"
 }

@@ -319,9 +319,12 @@ test.describe("AI Chat: Skill sets", () => {
       await expect(property(page, "Date modified")).toBeVisible();
       await expect(property(page, "Last modified by")).toBeVisible();
       await expect(property(page, "Creation date")).toBeVisible();
-      // No room type and no storage size for a skill set.
+      // No room type for a skill set; its storage is shown, as it has a
+      // storage quota of its own (the AI Chat quota setting).
       await expect(property(page, "Type")).toHaveCount(0);
-      await expect(property(page, "Storage")).toHaveCount(0);
+      // Spec: ai-skill-sets, "Storage without the AI Chat quota"
+      await expect(property(page, "Storage")).toContainText("Storage");
+      await expect(property(page, "Storage")).not.toContainText("quota");
 
       // Its skills, each by name and command.
       const skills = page.getByTestId("skill-set-info-skills");

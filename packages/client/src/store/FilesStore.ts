@@ -81,6 +81,7 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
+import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
 import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
@@ -1638,7 +1639,7 @@ class FilesStore {
     if (this.selection.length === 1) {
       return getIcon(
         32,
-        this.selection[0].fileExst,
+        getFileIconKey(this.selection[0]),
         this.selection[0].providerKey,
       );
     }

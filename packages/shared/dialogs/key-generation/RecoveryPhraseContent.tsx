@@ -40,12 +40,13 @@ import { useTranslation } from "react-i18next";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getBrandName } from "@docspace/shared/constants/brands";
-import PrintIcon from "PUBLIC_DIR/images/icons/16/print.react.svg";
 import DownloadIcon from "PUBLIC_DIR/images/icons/16/download.react.svg";
-import CopyIcon from "PUBLIC_DIR/images/icons/16/copy.react.svg";
 import { LATIN_NUMBERING_SYSTEM } from "../../utils/latin-digits";
+import { activateAsButton } from "../key-dialog-keys";
+import { KeyWarningBar } from "../key-warning-bar";
 
 import {
   buildRecoveryKitHtml,
@@ -145,11 +146,11 @@ export const RecoveryPhraseContent = ({
     <div className={styles.container}>
       <Text className={styles.description}>{t("Common:RecoveryPhraseHint")}</Text>
 
-      <div className={styles.warningBox}>
-        <Text fontSize="13px" fontWeight={600}>
-          {t("Common:RecoveryPhraseWarning")}
-        </Text>
-      </div>
+      <KeyWarningBar
+        title={t("Common:RecoveryPhraseWarningTitle")}
+        text={t("Common:RecoveryPhraseWarningText")}
+        dataTestId="recovery_phrase_warning"
+      />
 
       {/* Spec: private-rooms/key-management, "Recovery phrase is shown once and must be acknowledged" */}
       <ol
@@ -170,25 +171,32 @@ export const RecoveryPhraseContent = ({
       <div className={styles.saveActions}>
         <Button
           size={ButtonSize.small}
-          onClick={handlePrintKit}
-          label={t("Common:RecoveryKitPrint")}
-          icon={<PrintIcon aria-hidden="true" data-testid="recovery_save_icon" />}
-          isDisabled={isLoading}
-        />
-        <Button
-          size={ButtonSize.small}
           onClick={handleDownloadKit}
           label={t("Common:Download")}
           icon={<DownloadIcon aria-hidden="true" data-testid="recovery_save_icon" />}
           isDisabled={isLoading}
         />
-        <Button
-          size={ButtonSize.small}
-          onClick={handleCopy}
-          label={t("Common:CopyToClipboard")}
-          icon={<CopyIcon aria-hidden="true" data-testid="recovery_save_icon" />}
-          isDisabled={isLoading}
-        />
+        {(
+          [
+            ["Common:RecoveryKitPrint", t("Common:RecoveryKitPrint"), handlePrintKit],
+            ["Common:CopyToClipboard", t("Common:CopyToClipboard"), handleCopy],
+          ] as const
+        ).map(([key, label, onClick]) => (
+          <Link
+            key={key}
+            type={LinkType.action}
+            role="button"
+            tabIndex={0}
+            fontWeight="600"
+            fontSize="13px"
+            isHovered
+            onClick={isLoading ? undefined : onClick}
+            onKeyDown={activateAsButton}
+            aria-disabled={isLoading || undefined}
+          >
+            {label}
+          </Link>
+        ))}
       </div>
 
       <div className={styles.checkboxRow}>

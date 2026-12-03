@@ -3,7 +3,7 @@
   "content": "Shared links",
   "content_en_sha1_hash": "612404b77d15856ff22740b7a6e590df68bbef26",
   "created_at": "2025-05-19T21:30:48.633Z",
-  "updated_at": "2026-11-05T16:49:39.918Z",
+  "updated_at": "2026-12-02T16:00:45.335Z",
   "comment": {
     "text": "This is a section title or header that refers to links that have been shared with others. It appears in the information panel, share dialog, and skeleton loading states.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Members/index.tsx",
-      "line_number": 187,
+      "line_number": 247,
       "context": "className={styles.linksBlock}\n key={GENERAL_LINK_HEADER_KEY}\n data-testid=\"info_panel_members_links_block\"\n >\n <Text fontSize=\"14px\" fontWeight={600} lineHeight=\"16px\">\n {isFormRoom ? t(\"Common:PublicLink\") : t(\"Common:SharedLinks\")}\n </Text>\n \n {!isArchiveFolder &&\n canAddLink &&\n !(isPublicRoom && isExternalShareRestricted) ? (",
       "module": "/packages/client"
     },
@@ -24,8 +24,14 @@
       "module": "/packages/sdk"
     },
     {
+      "file_path": "/packages/shared/components/quick-buttons/index.tsx",
+      "line_number": 296,
+      "context": "size={sizeQuickButton}\n onClick={onOpenPrivateLinks}\n color=\"accent\"\n isDisabled={isDisabled}\n hoverColor=\"accent\"\n title={t(\"Common:SharedLinks\")}\n dataTestId=\"quick-buttons-private-links\"\n />\n ) : null}\n {onOpenPrivateLinks && privateLinksCount ? (\n <span",
+      "module": "/packages/shared"
+    },
+    {
       "file_path": "/packages/shared/components/share/hooks/useShare.tsx",
-      "line_number": 589,
+      "line_number": 843,
       "context": ") : null;\n \n const header = (\n <ShareHeader\n key=\"share-header\"\n title={t(\"Common:SharedLinks\")}\n options={options}\n isShareTitle\n />\n );",
       "module": "/packages/shared"
     },

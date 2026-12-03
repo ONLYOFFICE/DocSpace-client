@@ -31,6 +31,7 @@ vi.mock("@docspace/shared/api/files", async (importOriginal) => {
   return {
     ...actual,
     getFileInfo: vi.fn(),
+    getFolder: vi.fn(),
     getFolderInfo: vi.fn(),
     convertFile: vi.fn(),
     startUploadSession: vi.fn(),

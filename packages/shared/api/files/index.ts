@@ -42,6 +42,7 @@ import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import {
   ConflictResolveType,
+  type DeepLinkType,
   FolderType,
   type FormFillingManageAction,
   RoomsType,
@@ -1266,6 +1267,16 @@ export async function changeShowQuickActions(val: boolean) {
   return res;
 }
 
+export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
+  const res = (await request({
+    method: "put",
+    url: "files/deepLinkHandlingMode",
+    data: { handlingMode },
+  })) as DeepLinkType;
+
+  return res;
+}
+
 export async function changeOpenEditorInSameTab(val: boolean) {
   const data = { set: val };
   const res = (await request({
@@ -1416,6 +1427,19 @@ export async function setAccessControlSettings(
   })) as TAccessControlSettings;
 
   return res;
+}
+
+/**
+ * Allows or forbids external links of private rooms and of their items
+ * (`SettingsController.PrivateRoomLinks`), for a DocSpace admin; answers the
+ * stored value.
+ */
+export async function setPrivateRoomLinks(set: boolean) {
+  return (await request({
+    method: "put",
+    url: "/files/settings/external/private",
+    data: { set },
+  })) as boolean;
 }
 
 export async function markAsFavorite(fileIds: number[], folderIds: number[]) {

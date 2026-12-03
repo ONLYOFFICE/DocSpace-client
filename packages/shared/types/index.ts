@@ -214,6 +214,11 @@ export interface LinkParamsType {
   item: TFile | TFolder | TRoom;
 
   updateLink?: (newLink: TFileLink) => void;
+  /**
+   * The item belongs to a private room: the panel then sets the link as one
+   * of a private item, and with no `link` it creates one.
+   */
+  privateLinkUserId?: string;
 }
 
 export type TShareLinkAccessRightOption = {

@@ -20,11 +20,18 @@ In the table view the Skill sets list SHALL show, in this order, Name, Skills (`
 - **THEN** the skill sets are ordered by their owners' names
 
 ### Requirement: Skill set in the Info panel
-The Details tab of a skill set SHALL show its owner, its content as the number of its skills ("Skills: N"), its modification date, who modified it last, its creation date and its tags, and SHALL show no room type and no storage size. Under the properties it SHALL list the set's skills, each by its name and the command it is called by, and then the agents that use the set ("Agents that use a skill set"). A list that cannot be read SHALL be left out.
+The Details tab of a skill set SHALL show its owner, its content as the number of its skills ("Skills: N"), its modification date, who modified it last, its creation date, its tags and its storage, and SHALL show no room type. Under the properties it SHALL list the set's skills, each by its name and the command it is called by, and then the agents that use the set ("Agents that use a skill set"). A list that cannot be read SHALL be left out.
 
 #### Scenario: Skill set selected
 - **WHEN** a user selects "Document assistant", which holds three skills, with the Info panel open on Details
-- **THEN** the properties read "Skills: 3" and the panel lists the three skills with their commands, "/document-summary" among them
+- **THEN** the properties read "Skills: 3", Storage is shown and Type is not, and the panel lists the three skills with their commands, "/document-summary" among them
+
+### Requirement: Storage of a skill set
+Storage on the Details tab of a skill set SHALL show the space the set takes, as for a room. A skill set counts against the AI Chat quota setting, not the rooms one: while that setting is on, the row SHALL read "Storage and quota" and show the set's quota as well.
+
+#### Scenario: Storage without the AI Chat quota
+- **WHEN** the AI Chat quota setting is off and a user selects "Document assistant" with the Info panel open on Details
+- **THEN** the row reads "Storage" and shows the space the set takes, with no quota
 
 ### Requirement: Skills opened from a skill set's Details
 A click on a skill listed on the Details tab of its skill set SHALL open the dialog of "View instructions".

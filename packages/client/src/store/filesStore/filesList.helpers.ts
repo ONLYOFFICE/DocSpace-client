@@ -51,6 +51,8 @@ import type { ThirdPartyStore } from "../ThirdPartyStore";
 import type PluginStore from "../PluginStore";
 import type { default as FilesStore } from "../FilesStore";
 
+import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
+
 import type { TItem } from "./types";
 
 // Everything getFilesListItems reads off `this`, passed explicitly so the
@@ -219,7 +221,7 @@ export const buildFilesListItems = (
         ? logo?.medium
         : getIcon(
             32,
-            fileExst,
+            getFileIconKey(item),
             providerKey,
             contentLength,
             roomType,

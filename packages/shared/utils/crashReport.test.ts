@@ -57,4 +57,14 @@ describe("getCrashReport", () => {
 
     expect(report).not.toHaveProperty("errorCause");
   });
+
+  it("Error report", () => {
+    window.history.replaceState(null, "", "/share/private?key=k#the-secret");
+
+    const report = getCrashReport("user", "4.1.0", "en", new Error("x"));
+
+    expect(report.errorUrl).toBe(`${window.location.origin}/share/private?key=k`);
+    expect(JSON.stringify(report)).not.toContain("the-secret");
+    window.history.replaceState(null, "", "/");
+  });
 });

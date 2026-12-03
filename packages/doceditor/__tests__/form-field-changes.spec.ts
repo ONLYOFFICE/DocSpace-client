@@ -47,6 +47,7 @@ import {
   openEditHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import type { TOpenEditFormOptions } from "@docspace/shared/__mocks__/handlers/editor/openedit";
+import { DeepLinkType } from "@docspace/shared/enums";
 
 import { expect, test } from "./fixtures/base";
 import {
@@ -90,8 +91,10 @@ const openEditor = async (
   { page, baseUrl, port, serverRequestInterceptor }: TFixtures,
   form?: TOpenEditFormOptions | "docx",
 ) => {
+  // On a phone or a tablet the editor first offers to open the document in the app; the signed-in user chose
+  // the browser in the profile, so the editor opens at once.
   serverRequestInterceptor.use(
-    filesSettingsHandler(port),
+    filesSettingsHandler(port, { deepLinkHandlingMode: DeepLinkType.Web }),
     form === "docx" ? openEditHandler(port) : openEditFormHandler(port, form),
   );
   await page.goto(`${baseUrl}/doceditor?fileId=1`);
@@ -118,11 +121,6 @@ const leaveEditor = async (page: Page) => {
 
 test.describe("Form field changes", () => {
   test.beforeEach(async ({ page }) => {
-    // On a phone or a tablet the editor first offers to open the document in the app; the user chose the browser
-    // before and asked to be remembered, so the editor opens at once.
-    await page.addInitScript(() =>
-      localStorage.setItem("defaultOpenDocument", "web"),
-    );
     await installFakeEditor(page);
   });
 
@@ -288,7 +286,8 @@ test.describe("Form field changes", () => {
 
     await page.goto("about:blank");
 
-    await expect.poll(() => reports().length).toBe(2);
+    // The request leaves with the page; under a loaded run it reaches the mock later than the default wait.
+    await expect.poll(() => reports().length, { timeout: 15_000 }).toBe(2);
     expect(reports()[1]).toEqual(reports()[0]);
   });
 

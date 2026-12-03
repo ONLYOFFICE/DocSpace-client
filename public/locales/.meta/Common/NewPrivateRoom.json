@@ -1,13 +1,13 @@
 {
   "key_path": "NewPrivateRoom",
-  "content": "New private room",
-  "content_en_sha1_hash": "667984098955dcf3e606a2dbf89a0de0951a435a",
-  "created_at": "2026-11-13T08:32:30.419Z",
-  "updated_at": "2026-11-13T08:33:40.333Z",
+  "content": "New encrypted room",
+  "content_en_sha1_hash": "b51c9617ed45a5cc834a275be43b6c9decb60af0",
+  "created_at": "2026-12-02T10:00:39.422Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Label of the create button of the Private section (the list of end-to-end encrypted rooms), also the name of its header action and of the only entry of its plus menu; pressing it opens the panel that creates a private room. Short noun phrase like the New room label of the Rooms section, not a sentence.",
+    "text": "Label of the create button of the Encrypted rooms section (the list of end-to-end encrypted rooms), also the name of its header action and of the only entry of its plus menu; pressing it opens the panel that creates an encrypted room. Short noun phrase like the New room label of the Rooms section, not a sentence.",
     "is_auto": true,
-    "updated_at": "2026-11-13T08:33:40.333Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

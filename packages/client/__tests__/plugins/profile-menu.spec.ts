@@ -311,9 +311,9 @@ test.describe("Profile menu plugin entries on a phone", () => {
       ]),
     ).toEqual([
       "user-menu-hotkeys",
+      "modal-dialog-sample-about",
       "profile-menu-sample-account-info",
       "profile-menu-sample-quick-help",
-      "modal-dialog-sample-about",
       "user-menu-support",
     ]);
 

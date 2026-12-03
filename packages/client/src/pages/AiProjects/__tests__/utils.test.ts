@@ -60,15 +60,12 @@ describe("AiProjects utils", () => {
     expect(savedProjectProfileId("p9", ["default"], "default", true, true)).toBe("default");
   });
 
-  it("offers only rooms the user may manage, and no Knowledge room while vectorization is off", () => {
-    const managed = { security: { EditRoom: true } };
-    expect(roomLinkRefusal(managed, false, true)).toBeNull();
-    expect(roomLinkRefusal(managed, true, true)).toBeNull();
-    expect(roomLinkRefusal({ security: { EditRoom: false } }, false, true)).toBe("noManageRights");
-    expect(roomLinkRefusal({}, true, true)).toBe("noManageRights");
-    expect(roomLinkRefusal(managed, true, false)).toBe("vectorizationOff");
+  it("offers every room the user can read, and no Knowledge room while vectorization is off", () => {
+    expect(roomLinkRefusal(false, true)).toBeNull();
+    expect(roomLinkRefusal(true, true)).toBeNull();
+    expect(roomLinkRefusal(true, false)).toBe("vectorizationOff");
     // Vectorization does not concern skill sets.
-    expect(roomLinkRefusal(managed, false, false)).toBeNull();
+    expect(roomLinkRefusal(false, false)).toBeNull();
   });
 
   it("tells an agent that cannot chat: its own model unusable, or none on a portal without a chat model", () => {

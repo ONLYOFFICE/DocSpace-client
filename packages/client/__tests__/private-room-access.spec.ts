@@ -288,7 +288,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
 
     await expect(passphrase).toBeHidden();
     await expect(block).toBeVisible();
-    await expect(block).toContainText("Your encryption key is locked");
+    await expect(block).toContainText("Your key is locked");
 
     await page.getByTestId("private_room_locked_block_unlock").click();
 
@@ -512,7 +512,7 @@ test.describe("Private room — upload without a key", () => {
 
     const refusal = page.getByTestId("toast-content").filter({
       hasText:
-        /Set up your encryption keys in Profile before uploading files to a private room|EncryptionKeysRequiredForUpload/,
+        /Set up your encryption keys in Profile before uploading files to an encrypted room|EncryptionKeysRequiredForUpload/,
     });
     await expect(refusal).toBeVisible({ timeout: 10000 });
     expect(sessionRequests).toEqual([]);

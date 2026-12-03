@@ -142,17 +142,13 @@ describe("useDocsActions in a private room", () => {
     expect(openDocEditor).not.toHaveBeenCalled();
   });
 
-  it("names a new file after the decrypted names already in the folder", async () => {
+  it("names a new file with the default name, as outside a private room", async () => {
     env.items = [{ id: 1, title: "NewDocument.docx" }];
     render({ canCreateFiles: true });
 
     await act(async () => actions.openCreateDialog("docx"));
 
-    expect(createFileOverride).toHaveBeenCalledWith(
-      15,
-      "NewDocument (1)",
-      "docx",
-    );
+    expect(createFileOverride).toHaveBeenCalledWith(15, "NewDocument", "docx");
   });
 
   it("Files dropped on a folder row: the private upload gets that folder", async () => {

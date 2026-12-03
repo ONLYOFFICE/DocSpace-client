@@ -100,11 +100,15 @@ From a picked agent, "Save as new agent" in the title menu SHALL create a new ag
 - **THEN** a new agent "Legal Reviewer (EU)" owned by the room admin exists with the same model and rooms, and "Legal Reviewer" is as it was
 
 ### Requirement: Rooms the user may not link
-When the user who saves a chat as a new agent may not link one of its skill sets or knowledge bases to an agent, the agent SHALL still be created without that room, and a notice SHALL say what was left out.
+A skill set or knowledge base the user has a role of their own in, a Viewer included, or may manage SHALL be linked to the new agent. One they read only through an agent, or cannot read, the server does not link: the agent SHALL still be created without that room, and a notice SHALL say what was left out.
 
 #### Scenario: Member saves an agent whose rooms they only read
 - **WHEN** a room admin who is a Member of "Legal Reviewer" and reads its rooms only through the agent saves it as a new agent
 - **THEN** the new agent is created with the model and without those rooms, and a notice says the rooms were not linked
+
+#### Scenario: Viewer of a skill set saves a chat
+- **WHEN** a user who is a Viewer of the skill set the chat uses saves the chat as a new agent
+- **THEN** the new agent is created with that skill set linked, and no notice says it was left out
 
 ### Requirement: Panel header by agent
 On the default agent the header SHALL show the title, Chat history, New chat, then Expand and Close. With an agent picked it SHALL show the title, New chat, "Agent actions", then Expand and Close; Chat history SHALL then be reached through "Agent actions" and SHALL NOT have a button of its own. Expand SHALL keep its button, on desktop, with or without an agent picked.

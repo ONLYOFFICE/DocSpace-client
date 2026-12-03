@@ -34,7 +34,13 @@
  */
 
 
-import { useCallback, useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { TFunction } from "i18next";
 import chunk from "lodash/chunk";
 
@@ -44,7 +50,43 @@ import {
 } from "@docspace/shared/api/privacy";
 
 type TMark = { label: string; description: string };
-type TPerson = { id?: string | null };
+type TPerson = { id?: string | null; isGroup?: boolean };
+type TGetItemMarks = (people: TPerson[]) => Promise<Record<string, TMark>>;
+
+const NOBODY: ReadonlySet<string> = new Set();
+
+/** The ids of the selected invitees who are known to have no key. */
+export const MissingKeyContext = createContext(NOBODY);
+
+/**
+ * The selected invitees without a key, from the answers the people list
+ * read; a person not asked about yet is asked here.
+ * Spec: private-rooms/room-membership, "A selected invitee without a key carries the reason under the name"
+ */
+export const useMissingKeyIds = (
+  getItemMarks: TGetItemMarks | undefined,
+  selected: TPerson[],
+) => {
+  const [ids, setIds] = useState(NOBODY);
+
+  useEffect(() => {
+    if (!getItemMarks) {
+      setIds(NOBODY);
+      return undefined;
+    }
+    let cancelled = false;
+    void getItemMarks(selected.filter((item) => !item.isGroup)).then(
+      (marks) => {
+        if (!cancelled) setIds(new Set(Object.keys(marks)));
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [getItemMarks, selected]);
+
+  return ids;
+};
 
 /**
  * The marks of the people of a private room's invite list who have no

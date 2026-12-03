@@ -41,6 +41,7 @@ import type {
   TPathParts,
 } from "../../types";
 import type {
+  DeepLinkType,
   DistributedTaskStatus,
   EmployeeActivationStatus,
   EmployeeStatus,
@@ -56,6 +57,12 @@ import type { TRoom } from "../rooms/types";
 
 export type TFile = TFileBase & {
   encrypted?: boolean;
+  /**
+   * The working external links set on the entry itself. Answered only for a
+   * private room and its items, and only to the owner and the room managers;
+   * null for anybody else.
+   */
+  externalLinksCount?: number | null;
   startFilling?: boolean;
   hasMetadataFields?: boolean;
 };
@@ -226,6 +233,12 @@ export type TFolder = {
   title: string;
   access: ShareAccessRights;
   shared: boolean;
+  /**
+   * The working external links set on the entry itself. Answered only for a
+   * private room and its items, and only to the owner and the room managers;
+   * null for anybody else.
+   */
+  externalLinksCount?: number | null;
   created: string;
   createdBy: TCreatedBy;
   updated: string;
@@ -258,6 +271,8 @@ export type TFolder = {
   isLinkExpired?: boolean;
   external?: boolean;
   originalFormId?: number;
+  providerItem?: boolean;
+  providerKey?: string;
 };
 
 export type TGetFolderPath = TFolder[];
@@ -339,6 +354,8 @@ export type TFilesSettings = {
   downloadTarGz: boolean;
   enableThirdParty: boolean;
   externalShare: boolean;
+  /** Whether external links of private rooms and of their items are allowed. */
+  privateRoomLinks?: boolean;
   externalShareSocialMedia: boolean;
   defaultShareLinkInternal: boolean;
   externalShareApplyToDocuments: boolean;
@@ -399,6 +416,13 @@ export type TFilesSettings = {
   organizeRoomsGrouping: boolean;
   /** Whether the quick actions banner is shown (see PUT files/showquickactions). */
   showQuickActions: boolean;
+  /**
+   * How this user opens documents in a mobile browser (see PUT
+   * files/deepLinkHandlingMode). Applies only while the portal mode
+   * (GET settings/deeplink) is `DeepLinkType.Choice`. Absent on portals whose
+   * server predates the setting.
+   */
+  deepLinkHandlingMode?: DeepLinkType;
   /** Whether the room lifetime confirmation dialog is hidden (see PUT files/hideconfirmroomlifetime). */
   hideConfirmRoomLifetime?: boolean;
   /** Whether the cancel-operation confirmation dialog is hidden (see PUT files/hideconfirmcanceloperation). */
@@ -519,6 +543,14 @@ export type TFileLink = {
     disabled?: boolean;
     /** Whether the link belongs to a room template (returned for room external links). */
     isTemplate?: boolean;
+    /** A link of a private item: whether its visitor types a password; null on any other link. */
+    passwordRequired?: boolean | null;
+    /** A link of a private item: the public key file keys are wrapped for. */
+    linkPublicKey?: string | null;
+    /** A link of a private item: its secret wrapped for the caller, or null when nobody has wrapped it for them. */
+    linkSecretWrap?: { publicKeyId: string; wrap: string } | null;
+    /** A link of a private item: the owner and the room managers its secret is not wrapped for. */
+    managersWithoutLinkSecretWrap?: string[];
   };
   subjectType: number;
 };

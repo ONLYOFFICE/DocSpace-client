@@ -1865,6 +1865,7 @@
   "OverduePaymentBlockedAfter": "Gecikmiş ödeme: {{price}} | {{date}} tarihinden sonra engellenecek",
   "Overview": "Genel Bakış",
   "OverwriteDescription": "Yeni dosya, mevcut olanın yerine yeni bir versiyon olarak geçecektir.",
+  "OverwriteSameNameDescription": "Yeni dosya, mevcut olanın yerine yeni bir versiyon olarak geçecektir. Burada bu ada sahip birkaç dosya var: versiyon ilk oluşturulana, «{{fileName}}», {{date}} eklenecek.",
   "OverwriteTitle": "Sürüm güncellemesiyle üstüne yaz",
   "Owner": "Sahibi",
   "OwnerCandidatesLoadFailed": "Oda üyeleri yüklenemediği için şu anda yeni bir sahip seçilemiyor. Paneli kapatıp tekrar deneyin.",

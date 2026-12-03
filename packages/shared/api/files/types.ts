@@ -271,6 +271,8 @@ export type TFolder = {
   isLinkExpired?: boolean;
   external?: boolean;
   originalFormId?: number;
+  providerItem?: boolean;
+  providerKey?: string;
 };
 
 export type TGetFolderPath = TFolder[];

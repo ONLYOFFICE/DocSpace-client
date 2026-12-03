@@ -72,6 +72,7 @@ server decides it; cited from `../server/openspec/specs`).
 
 | What | Why | Where |
 |---|---|---|
+| Remove from list chosen by the owner or a DocSpace admin revokes everyone's access to the entry | Client and server disagree, `deviations.md` V1 | `packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts:1083-1087` |
 | A debugging `console.log` in the editing description of spreadsheets, presentations and PDFs | Not observable to a user; a code cleanup | `helpers:789-793` |
 | Access-pending rows and their retry | Private rooms (`private-rooms/room-membership`) | `User:87-130, 264-306` |
 | Sharing from the SDK personal files | Owned by `sdk-embedding` | `packages/sdk/src/app/(personal-files)/_components/share-selector` |

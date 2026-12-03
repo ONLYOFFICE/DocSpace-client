@@ -31,7 +31,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Starting filling in a Form filling room** | | |
 | Start from the list calls the start action | `ctxTests/ContextOptionsStore.actions8.test.ts:96` | UNIT-CONFIRMED |
 | Public link dialog after the start | `helpers:438-451`; `packages/client/src/components/dialogs/CreatedPDFFormDialog/CreatedPDFFormDialog.tsx` | CODE-ONLY |
-| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:237`; `doc/__tests__/form-field-changes.spec.ts:472, 499` | UNIT-CONFIRMED |
+| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:237`; `doc/__tests__/form-field-changes.spec.ts:470, 497` | UNIT-CONFIRMED |
 | Editor: co-editors disconnected, back to Forms | `events:1142-1152` | CODE-ONLY |
 | **Starting filling by recipients** | | |
 | Opens the editor; message on a phone | `helpers:419-436` | CODE-ONLY |
@@ -59,10 +59,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Start filling page and completed VDR page | `doc/__tests__/start-filling.spec.ts:45`; `doc/__tests__/completed-form.spec.ts:112` | E2E-CONFIRMED |
 | Texts and actions by turn and state; empty state without access | `doc/src/components/completed-form/CompletedVDRForm.tsx:84-317`; `doc/src/app/(root)/start-filling/page.tsx` | CODE-ONLY |
 | **Report of renamed form fields** | | |
-| Not tracked outside the original form or in Community Edition editors | `doc/__tests__/form-field-changes.spec.ts:142`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:144` | E2E-CONFIRMED |
-| Each rename once; undone rename; fields without id or sharing a key | `doc/__tests__/form-field-changes.spec.ts:196, 383, 412, 448`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:179, 259, 271, 384-447` | E2E-CONFIRMED |
-| Retry with a growing wait; refused ends the session | `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:463-560`; `doc/__tests__/form-field-changes.spec.ts:526` | UNIT-CONFIRMED |
-| Sent as the editor is left | `doc/__tests__/form-field-changes.spec.ts:237, 268, 295`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:591` | E2E-CONFIRMED |
+| Not tracked outside the original form or in Community Edition editors | `doc/__tests__/form-field-changes.spec.ts:140`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:144` | E2E-CONFIRMED |
+| Each rename once; undone rename; fields without id or sharing a key | `doc/__tests__/form-field-changes.spec.ts:194, 381, 410, 446`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:179, 259, 271, 384-447` | E2E-CONFIRMED |
+| Retry with a growing wait; refused ends the session | `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:463-560`; `doc/__tests__/form-field-changes.spec.ts:524` | UNIT-CONFIRMED |
+| Sent as the editor is left | `doc/__tests__/form-field-changes.spec.ts:235, 266, 293`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:591` | E2E-CONFIRMED |
 | Report on the server | `server`, "Renamed form fields report" | SERVER-SPEC |
 
 ## Left out of the spec

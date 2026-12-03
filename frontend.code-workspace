@@ -282,6 +282,11 @@
             "label": "Test vitest (store)",
             "task": "Test | Vitest:store",
             "tooltip": "🛠️ Run @docspace/client store unit tests (src/store, incl. FilesStore)"
+          },
+          {
+            "label": "Test OpenSpec specs",
+            "task": "Test | OpenSpec",
+            "tooltip": "🛠️ Check the OpenSpec specs: cited test lines still open a test, requirement lint, strict validation of every spec and change"
           }
         ],
         "tooltip": "🛠️ Client tests tasks"

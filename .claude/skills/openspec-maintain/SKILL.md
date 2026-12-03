@@ -66,6 +66,8 @@ where the details are kept. Full wording: the "Security defects" paragraph of `o
   followed by a list of targets cannot be paired and leaves its citations unchecked. Exit 1 on a lint or stale finding.
 - `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`, with `OPENSPEC_TELEMETRY=0` set in the environment (the pre-push gate runs
   the same command when the pushed commits touch `openspec/**`), or `validate <name> --type spec --strict`.
+- `pnpm test:openspec` (`.claude/scripts/openspec/check.mjs`, the "Test OpenSpec specs" button): `stale`, `lint`
+  and the strict validation in one run, with the validator's version read from `lefthook.yml`.
 - operationIds: find the route of the client call in `packages/shared/api/**`, then the path in
   `../server/sdk/docspace-api-spec/docspace-backend.yaml` (a submodule of `../server`; `git submodule update --init`
   there when it is empty). A call that builds its URL in a variable is read by hand. Backup routes are rewritten by

@@ -59,9 +59,9 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Confirmation of a plain room | `packages/client/src/components/dialogs/LeaveRoomDialog/__tests__/LeaveRoomDialog.test.tsx:154` | UNIT-CONFIRMED |
 | Owner offered Assign owner; form filler warning | `packages/client/src/components/dialogs/LeaveRoomDialog/index.js:66-141` | CODE-ONLY |
 | Leave succeeds, refused, fails | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.leaveRoom.test.ts:64-145` | UNIT-CONFIRMED |
-| Administrator leaving from the list or from inside the room | `FilesActionsStore.leaveRoom.test.ts:228-277` | UNIT-CONFIRMED |
+| Administrator leaving from the list or from inside the room | `FilesActionsStore.leaveRoom.test.ts:204-252` | UNIT-CONFIRMED |
 | **Changing the room owner** | | |
-| Owner change, leaving afterwards, refusal keeps the server's error | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.changeOwner.test.ts:124, 141, 164, 194, 221` | UNIT-CONFIRMED |
+| Owner change, leaving afterwards, refusal keeps the server's error | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.changeOwner.test.ts:124, 141, 164, 194` | UNIT-CONFIRMED |
 | Owner change from the edit dialog | `SetRoomParams:540-546` | CODE-ONLY |
 | **Index of a Virtual Data Room** | | |
 | Order saved, reorder leaves index mode | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.index.test.ts:31, 49, 58` | UNIT-CONFIRMED |

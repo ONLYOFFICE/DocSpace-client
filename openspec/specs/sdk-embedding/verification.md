@@ -47,7 +47,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Manager frame: file action by extension with the click and folder reported, room action by section, none outside a frame, the whole selection for a group action, create items with the open folder | `packages/client/src/store/contextOptionsStore/__tests__/frameActions.helpers.test.ts:74, 88, 94, 99, 115` | UNIT-CONFIRMED |
 | **Frame targets** | | |
 | Not found, no access, refused link first, unknown error header ignored, public room links | `sdk/app/media-viewer/page.test.tsx:66-249` | UNIT-CONFIRMED |
-| Password page for a link with a password; refused link named; client header dropped | `sdk/proxy.test.ts:55, 73, 86, 99` | UNIT-CONFIRMED |
+| Password page for a link with a password; refused link named; client header dropped | `sdk/proxy.test.ts:55, 88, 101, 114` | UNIT-CONFIRMED |
 | **Signing in a frame with an OAuth token** | | |
 | Data loaded in the browser in an OAuth frame | `sdk/app/media-viewer/page.oauth.client.test.tsx:56-114`; `sdk/proxy.test.ts:36, 46` | UNIT-CONFIRMED |
 | Unauthorized report and sign-out without the cookie logout | `packages/shared/store/AuthStore.oauth.test.ts:124-187` | UNIT-CONFIRMED |

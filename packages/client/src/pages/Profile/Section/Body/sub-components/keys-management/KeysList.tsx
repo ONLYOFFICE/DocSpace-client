@@ -45,7 +45,7 @@ import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
-import { KEY_STATUS_BADGE_COLORS } from "./keyStatusBadgeColors";
+import { getKeyStatusBadgeBackground } from "./keyStatusBadgeColors";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { LANGUAGE } from "@onlyoffice/apps-ui-kit/constants";
@@ -350,8 +350,7 @@ export const KeysList: React.FC<KeysListProps> = ({
           </Text>
           <Badge
             label={t("Common:NoKey")}
-            backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}
-            color={KEY_STATUS_BADGE_COLORS.noKey.text}
+            backgroundColor={getKeyStatusBadgeBackground("noKey", isBase)}
             maxWidth="none"
           />
         </div>
@@ -396,8 +395,7 @@ export const KeysList: React.FC<KeysListProps> = ({
                   ? t("Common:KeyLocked")
                   : t("Common:KeyUnlocked")
               }
-              backgroundColor={KEY_STATUS_BADGE_COLORS[keyState].background}
-              color={KEY_STATUS_BADGE_COLORS[keyState].text}
+              backgroundColor={getKeyStatusBadgeBackground(keyState, isBase)}
               maxWidth="none"
             />
           </span>

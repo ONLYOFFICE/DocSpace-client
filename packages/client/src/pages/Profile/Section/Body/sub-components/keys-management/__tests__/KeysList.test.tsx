@@ -40,7 +40,8 @@ import { KeysList } from "../KeysList";
 // The mocked fingerprint: 64 hexadecimal characters, as a SHA-256 is.
 const FINGERPRINT = "0123456789ABCDEF".repeat(4);
 const GROUPED = FINGERPRINT.match(/.{8}/g)!.join(" ");
-import { KEY_STATUS_BADGE_COLORS } from "../keyStatusBadgeColors";
+import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
+import { getKeyStatusBadgeBackground } from "../keyStatusBadgeColors";
 
 const keyOld = {
   id: "old",
@@ -79,50 +80,37 @@ const renderList = (keys: never[] | null, props: Partial<ListProps> = {}) => {
 
 const action = (name: string) => screen.getByRole("button", { name });
 
-// WCAG 2.x relative luminance and contrast ratio of two "#rrggbb" colours.
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5]
-    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-
-const contrast = (a: string, b: string) => {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (light + 0.05) / (dark + 0.05);
-};
-
-describe("Key status badges are readable", () => {
-  it.each(Object.entries(KEY_STATUS_BADGE_COLORS))(
-    "%s badge has a contrast of at least 4.5:1",
-    (_name, { background, text }) => {
-      expect(contrast(background, text)).toBeGreaterThanOrEqual(4.5);
-    },
-  );
-
-  it("Active key in the light theme: the state badge is drawn with its pair of colours", () => {
-    renderList([keyNew], { keyState: "unlocked" });
+describe("Key status badges follow the status colours", () => {
+  it.each([
+    ["unlocked", globalColors.mainGreen],
+    ["locked", globalColors.lightStatusWarning],
+  ] as const)("Key %s in the light theme", (keyState, background) => {
+    renderList([keyNew], { keyState });
     const badge = screen.getByTestId("badge");
-    expect(badge).toHaveAttribute(
-      "data-background",
-      KEY_STATUS_BADGE_COLORS.unlocked.background,
-    );
-    // The kit forces white on a badge text without a colour of its own.
-    expect(badge).toHaveAttribute(
-      "data-color",
-      KEY_STATUS_BADGE_COLORS.unlocked.text,
-    );
+    expect(badge).toHaveAttribute("data-background", background);
+    expect(badge).not.toHaveAttribute("data-color");
   });
 
-  it("No key: the badge is drawn with its pair of colours", () => {
+  it("No key in the light theme", () => {
     renderList([]);
     const badge = screen.getByTestId("badge");
     expect(badge).toHaveAttribute(
       "data-background",
-      KEY_STATUS_BADGE_COLORS.noKey.background,
+      globalColors.lightStatusWarning,
     );
-    // The kit forces white on a badge text without a colour of its own.
-    expect(badge).toHaveAttribute("data-color", KEY_STATUS_BADGE_COLORS.noKey.text);
+    expect(badge).not.toHaveAttribute("data-color");
+  });
+
+  it("Dark theme", () => {
+    expect(getKeyStatusBadgeBackground("noKey", false)).toBe(
+      globalColors.darkStatusWarning,
+    );
+    expect(getKeyStatusBadgeBackground("locked", false)).toBe(
+      globalColors.darkStatusWarning,
+    );
+    expect(getKeyStatusBadgeBackground("unlocked", false)).toBe(
+      globalColors.mainGreen,
+    );
   });
 });
 

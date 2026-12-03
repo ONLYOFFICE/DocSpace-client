@@ -10,7 +10,7 @@ installation.
 Server counterpart: `../server/openspec/specs/billing` (tariff state, payment gate, payer, checkout, wallet, top-ups,
 wallet services, reports) and, for the grace period of a payment that settles later, the open server change
 `delayed-payment-grace-period`. Operations called include `getPortalTariff`, `getQuotaPaymentInformation`,
-`getPaymentQuotas`, `getPaymentAccount`, `getPaymentCurrencies`, `updatePayment`, `calculateWalletPayment`,
+`getPaymentQuotas`, `getPaymentAccount`, `getPaymentCurrencies`, `calculateWalletPayment`,
 `updateWalletPayment`, `getCustomerBalance`, `getCustomerInfo`, `topUpDeposit`, `getWalletServices`,
 `getWalletService`, `changeTenantWalletServiceState`, `getAccountingServicePrices`, `createCustomerOperationsReport`,
 `getCustomerOperationsReport` and, on a server installation, `uploadLicense`.

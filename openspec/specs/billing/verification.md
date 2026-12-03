@@ -47,7 +47,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Paying for a plan** | | |
 | Short balance becomes a top-up; inactive card to checkout or wallet | `plan:198, 604, 729` | E2E-CONFIRMED |
 | First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:813, 846, 962` | E2E-CONFIRMED |
-| Checkout on the server | `server`, "Buying a plan through the hosted checkout"; "Changing the subscription quantity" | SERVER-SPEC |
+| Checkout on the server; a plan paid from the wallet | `server`, "Buying a plan through the hosted checkout"; "Buying wallet services" | SERVER-SPEC |
 | **Moving a subscription to wallet billing** | | |
 | Refund covers the plan; short refund named; confirm sends the count | `plan:1047, 1090, 1160` | E2E-CONFIRMED |
 | **Payment methods that settle later** | | |

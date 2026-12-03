@@ -51,6 +51,7 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 
 | What | Why | Where |
 |---|---|---|
+| `Common:AccessRightsChanged` shown before a change held back for the member's forms | Suspected defect, `deviations.md` C11 | `packages/client/src/pages/Home/InfoPanel/Body/views/Members/sub-components/User.tsx:144-151` |
 | "Nobody changes their own role" | The matrix says so, the server lets a Room manager lower their own role; the client shows whatever `canEditAccess` the server sends | `matrix`, "The room"; `../server/openspec/deviations.md`, "Matrix says one thing" |
 | Removing a member of a private room, pending access and its retry | Owned by `private-rooms/room-membership` | `Members/__tests__/Members.removalGuard.test.tsx`; `Members.pendingAccess.test.tsx` |
 | Agent roles and the removal warning for agents | Owned by the change `ai-chat-agents-design` | `Members/__tests__/Members.utils.test.ts:14-40`; `Members.listSelection.test.tsx:247` |

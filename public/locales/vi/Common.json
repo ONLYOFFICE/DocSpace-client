@@ -1865,6 +1865,7 @@
   "OverduePaymentBlockedAfter": "Khoản thanh toán quá hạn: {{price}} | Bị chặn sau {{date}}",
   "Overview": "Tổng quan",
   "OverwriteDescription": "Tệp mới sẽ thay thế tệp hiện có dưới dạng một phiên bản mới.",
+  "OverwriteSameNameDescription": "Tệp mới sẽ thay thế tệp hiện có dưới dạng một phiên bản mới. Ở đây có nhiều tệp cùng tên này: phiên bản sẽ được thêm vào tệp được tạo đầu tiên, «{{fileName}}», vào {{date}}.",
   "OverwriteTitle": "Ghi đè bằng cập nhật phiên bản",
   "Owner": "Chủ sở hữu",
   "OwnerCandidatesLoadFailed": "Không thể tải thành viên của phòng nên hiện không thể chọn chủ sở hữu mới. Hãy đóng bảng và thử lại.",

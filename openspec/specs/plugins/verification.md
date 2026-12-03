@@ -29,23 +29,27 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **The plugins page** | | |
 | Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:62, 79, 108, 210` | E2E-CONFIRMED |
 | An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:99`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:255, 269`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 139, 249` | E2E-CONFIRMED |
-| Sorting by name and back, the description column kept after a reload, the description on keyboard focus | `personal-plugins.spec.ts:141, 176, 208`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/TableRow.test.tsx:101` | E2E-CONFIRMED |
-| Sort order: an author's plugins together, system plugins under the organization, workspace before personal | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:103, 115, 126` | UNIT-CONFIRMED |
+| Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus | `personal-plugins.spec.ts:141, 176, 208`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/TableRow.test.tsx:101` | E2E-CONFIRMED |
+| Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:97, 103, 109, 115, 126, 190, 201` | UNIT-CONFIRMED |
 | Loader kept until the members' plugins are read | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:361` | UNIT-CONFIRMED |
 | **Uploading a plugin** | | |
-| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off | `personal-plugins.spec.ts:317, 418`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:367, 397, 508` | E2E-CONFIRMED |
+| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:317, 418`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:367, 397, 494, 508` | E2E-CONFIRMED |
 | A member uploads for themselves alone and is told so; no drop and no upload text for one who cannot upload | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:546, 466, 453, 487` | UNIT-CONFIRMED |
 | No personal upload for a guest | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx:130-132` | CODE-ONLY |
 | A drop on the page, the archive among other files, other files refused | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:407, 421, 433, 444` | UNIT-CONFIRMED |
 | Create with AI instead of the upload button where the chat can build a plugin | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:520, 536` | UNIT-CONFIRMED |
+| Upload left as a link next to Create with AI | `page/index.tsx:425-454` | CODE-ONLY |
 | Upload switch, personal uploads and package rules on the server | `server`, "Installation-wide plugin switches"; "Uploading a plugin package"; "Re-uploading a plugin under the same name"; `server change`, "Switch for personal plugins"; "Personal plugins" | SERVER-SPEC |
 | **Upload results** | | |
-| Load, initialization and compatibility results of an upload; version warning | `page/hooks/usePluginUpload.ts:60-85`; `store/PluginStore.loadError.test.ts:215, 585` | UNIT-CONFIRMED |
+| Load and initialization results of an upload | `packages/client/src/store/__tests__/PluginStore.loadError.test.ts:214, 582` | UNIT-CONFIRMED |
+| The toast for each result (success, load, initialization, compatibility); no test asserts them | `page/hooks/usePluginUpload.ts:58-77` | CODE-ONLY |
+| The access warning of the upload dialog | `page/sub-components/PluginUploadDialog.tsx:139` | CODE-ONLY |
 | **Switching, configuring and deleting a plugin** | | |
 | Toggle and delete | `plugins.spec.ts:141, 174` | E2E-CONFIRMED |
 | A workspace plugin switched once confirmed and left as it is on cancel; one's own with no confirmation | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:597, 621, 635` | UNIT-CONFIRMED |
-| Workspace plugins for administrators only, a system plugin kept unless deletion is allowed, one's own managed, settings only when declared and on | `packages/client/src/helpers/plugins/__tests__/rows.test.ts:207, 216, 223, 229, 234`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:676` | UNIT-CONFIRMED |
+| Workspace plugins for administrators only, a system plugin kept off a server installation, one's own managed, settings only when declared and on | `packages/client/src/helpers/plugins/__tests__/rows.test.ts:207, 216, 223, 229, 234`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:676` | UNIT-CONFIRMED |
 | Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:71, 91, 112, 132, 195, 215` | E2E-CONFIRMED |
+| Deleting a workspace plugin only where the installation allows it; no test turns the switch off | `packages/client/src/helpers/plugins/rows.ts:222-230`; `page/index.tsx:370-371` | CODE-ONLY |
 | Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:139-253` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
 | **Personal plugins** | | |
@@ -107,3 +111,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | The system Markdown plugin keeps only its preview for `.md` files | A rule for one system plugin, not for plugins in general | `helpers/markdown.test.ts:44-65` |
 | Placement of plugin entries in the profile menu | Owned by `app-shell` | `packages/client/src/store/utils/__tests__/profileMenu.test.ts` |
 | Plugin entries in the media viewer data | Covered by the media viewer row above; store detail | `store/MediaViewerDataStore.plugin*.test.ts` |
+| The page text follows the reader's role and rights (administrator, member, list only, no upload, Create with AI) | Wording of one page, not a rule | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:459, 466, 487`; `page/index.tsx` |
+| The switch confirmation of a member's plugin names the member (`DisableUserPluginDescription`); a not yet loaded own plugin says to reload the page (`PersonalPluginNotLoaded`) | Texts of rules the spec states | `page/sub-components/PluginToggleDialog.tsx`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:159` |
+| The samples are the loaded system plugins; the samples block is hidden when there are none | Detail of the Integration tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx` |

@@ -11,8 +11,8 @@ dialogs and selectors it opens, and who sees each of its entries.
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
 switching, stored settings, deletion, change events) and, for personal plugins, the open server change
 `personal-web-plugins` (`../server/openspec/changes/personal-web-plugins/specs/plugins`). Operations called:
-`getWebPlugins`, `getWebPlugin`, `addWebPluginFromFile`, `updateWebPlugin`, `deleteWebPlugin` (with `personal=true`
-for one's own plugins), `getMembersWebPlugins`, `setMemberWebPlugin`, `deleteMemberWebPlugin`.
+`getWebPlugins`, `getWebPlugin`, `addWebPluginFromFile`, `updateWebPlugin`, `deleteWebPlugin` (all but `getWebPlugin`
+with `personal=true` for one's own plugins), `getMembersWebPlugins`, `setMemberWebPlugin`, `deleteMemberWebPlugin`.
 
 Out of scope: the plugin SDK package itself; the profile menu's placement of plugin entries (`app-shell`); who reaches
 the settings and Developer Tools (`user-type-permissions`, `access-settings`).
@@ -25,9 +25,10 @@ plugin store and `packages/client/src/helpers/plugins` of the client.
 ### Requirement: The plugins page
 
 The Plugin SDK page SHALL list in one table an administrator's workspace plugins, their own and the members' ones with
-their authors, workspace plugins first, and a member who is not an administrator only their own. The table SHALL sort
-by the plugin name and back on a second click, keep the description column chosen in its settings after a reload, and
-show a plugin's description while its name has keyboard focus.
+their authors, and a member who is not an administrator only their own. The table SHALL be sorted by name by default
+and re-sorted by its Name, Author, Access and Modified columns, Access putting workspace plugins before personal ones;
+it SHALL keep the columns chosen in its settings after a reload and show a plugin's description while its name has
+keyboard focus.
 
 #### Scenario: A member's own list
 
@@ -37,10 +38,10 @@ show a plugin's description while its name has keyboard focus.
 ### Requirement: Uploading a plugin
 
 Where uploads are allowed, an administrator and, while personal plugins are on, any member but a guest SHALL upload a
-`.zip` by button or by a drop on the page; a file that is no archive SHALL be refused (`Common:NotSupportedFormat`).
-An administrator SHALL choose who uses it, the workspace unless Personal is chosen, with no choice while personal
-plugins are off; a member's upload SHALL be for them alone. Where the AI chat can build a plugin, Create with AI SHALL
-replace the upload button.
+`.zip` by button or drop; other files SHALL be refused (`Common:NotSupportedFormat`). An administrator SHALL choose
+the workspace or Personal, with no choice while personal plugins are off or the archive has no readable manifest; a
+member's upload SHALL be for them alone. Where the AI chat makes plugins, Create with AI SHALL take the upload
+button's place, upload left as a link.
 
 #### Scenario: Personal upload by an administrator
 
@@ -49,21 +50,23 @@ replace the upload button.
 
 ### Requirement: Upload results
 
-An upload SHALL report success, a failed load (`PluginLoadFailed`), a failed initialization (`PluginInitFailed`) or an
-incompatible SDK version, and warn that a plugin is only replaced when its version grows.
+An upload SHALL report success (`PluginLoadedSuccessfully`), a failed load (`PluginLoadFailed`), a failed
+initialization (`PluginInitFailed`) or an incompatible SDK version (`PluginIsNotCompatible`). Before an
+administrator's choice of who uses a plugin, the dialog SHALL warn that the choice cannot be changed later
+(`UploadPluginAccessWarning`).
 
 #### Scenario: Upload
 
 - **WHEN** an administrator uploads a plugin package where uploads are allowed
-- **THEN** the plugin appears in the list and success is reported
+- **THEN** the plugin appears in the list
 
 ### Requirement: Switching, configuring and deleting a plugin
 
-Only an administrator SHALL switch, set up and delete workspace plugins, a system plugin only where the installation
-allows deleting it; a member SHALL manage their own. Switching a workspace or a member's plugin SHALL be confirmed
-first, one's own not. Settings SHALL be offered only for a plugin that declares them and is on, saved and shown again
-on reopening; deletion SHALL follow a confirmation (`DeletePluginDescription`). A switch made in another session
-SHALL apply here too.
+Only an administrator SHALL switch, set up and delete workspace plugins, deleting where the installation allows it
+and a system plugin only on a server installation; a member SHALL manage their own. Switching a workspace or a member's
+plugin SHALL be confirmed, one's own not. Settings SHALL be offered for a plugin that declares them and is on, saved
+and shown again on reopening; deletion SHALL be confirmed (`DeletePluginDescription`). A switch in another session
+SHALL apply here.
 
 #### Scenario: Saved settings
 
@@ -72,11 +75,10 @@ SHALL apply here too.
 
 ### Requirement: Personal plugins
 
-A member's own plugins SHALL load for them alone, only while personal plugins are on and not once the paid period is
-over. A workspace plugin with the same name or global SHALL shadow one: it is shown off with a note naming the
-workspace plugin's version or that it is off, cannot be switched or set up, and can be deleted; deleting that
-workspace plugin SHALL bring it back. A change made in another tab SHALL apply here, a plugin with new domains asking
-for a page reload.
+A member's own plugins SHALL load for them alone while personal plugins are on; like every plugin, none SHALL load once
+the paid period is over. A workspace plugin with the same name or global SHALL shadow one: shown off with a note
+naming the workspace plugin's version or that it is off, not switchable or set up, but deletable; deleting that
+workspace plugin SHALL bring it back. A change made in another tab SHALL apply here, new domains asking for a reload.
 
 #### Scenario: Shadowed by a workspace plugin
 
@@ -85,9 +87,9 @@ for a page reload.
 
 ### Requirement: Members' plugins for an administrator
 
-While personal plugins are on, an administrator SHALL see the members' plugins with their authors, switch one off or
-on for that member alone and delete it after a confirmation naming the plugin and the member, with no settings
-offered. The list SHALL be read again when a member's plugin changes elsewhere or the connection returns, and a
+While personal plugins are on, an administrator SHALL see the members' plugins with their authors, switch one that no
+workspace plugin shadows off or on for that member alone and delete it after a confirmation naming the plugin and the
+member, with no settings offered. The list SHALL be read again when a member's plugin changes elsewhere or the connection returns, and a
 refused change SHALL leave what the server has.
 
 #### Scenario: Switching a member's plugin

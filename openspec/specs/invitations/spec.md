@@ -149,9 +149,11 @@ standalone and SaaS variants, and SHALL show the error when joining fails.
 
 ### Requirement: Sharing a guest with another manager
 
-When another manager wants to use someone's guest, the guest's owner SHALL get a page to approve or deny it.
+A guest's sharing link SHALL open a page that shows the guest and lets the Room admin or DocSpace admin who opened it
+approve or deny taking the guest over; approving SHALL add the guest to that manager's Guests list
+(`Common:GuestApprovalNote`).
 
 #### Scenario: Approve
 
-- **WHEN** the guest's owner opens the request and approves it
-- **THEN** the guest is shared with the requesting manager
+- **WHEN** a manager opens a guest's sharing link and approves it
+- **THEN** the guest is added to that manager's Guests list

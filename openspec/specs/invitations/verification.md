@@ -50,6 +50,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Render, success, error in both variants | `empInvite.spec.ts:68-191` | E2E-CONFIRMED |
 | **Sharing a guest with another manager** | | |
 | Render, approve, deny | `guestShareLink.spec.ts:69, 89, 114` | E2E-CONFIRMED |
+| The approving manager takes the guest over | `../server/openspec/specs/invitations/spec.md`, "Sharing a guest with another manager"; `packages/login/src/app/(root)/confirm/GuestShareLink/page.client.tsx:93-109` | SERVER-SPEC |
 
 ## Left out of the spec
 

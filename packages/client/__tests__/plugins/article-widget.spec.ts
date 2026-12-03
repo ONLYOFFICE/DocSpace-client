@@ -41,7 +41,7 @@ import { expect, test, TEST_PORT } from "../fixtures/base";
 import { fakePlugins, openWithPlugins } from "../helpers/plugins";
 
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
-const PORTAL_SETTINGS_URL = "/portal-settings/integration/plugins";
+const PORTAL_SETTINGS_URL = "/portal-settings/customization/general";
 const PHONE = { width: 428, height: 830 };
 
 type TFakeWidgetPlugin = {

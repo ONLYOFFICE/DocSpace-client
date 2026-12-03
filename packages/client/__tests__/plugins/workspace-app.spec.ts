@@ -49,7 +49,7 @@ const PLUGIN_REQUEST_URL = "**/plugins/workspace-app/plugin.js";
 
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
 const DASHBOARD_URL = "/dashboard";
-const PORTAL_SETTINGS_URL = "/portal-settings/integration/plugins";
+const PLUGIN_SDK_URL = "/developer-tools/plugin-sdk";
 
 const DEALS_KEY = "workspace-app-sample-deals";
 const PIPELINE_KEY = "workspace-app-sample-pipeline";
@@ -204,9 +204,14 @@ test.describe("Workspace App Sample Plugin", () => {
     page,
     baseUrl,
   }) => {
-    await openWithPlugin(page, `${baseUrl}${PORTAL_SETTINGS_URL}`);
+    await openWithPlugin(page, `${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await page.getByTestId("open_settings_icon_button").first().click();
+    await page
+      .getByTestId("plugin_workspace-app")
+      .getByTestId("context-menu-button")
+      .first()
+      .click();
+    await page.getByTestId("plugin-settings").click();
 
     const dialog = page
       .getByTestId("settings-plugin-dialog")

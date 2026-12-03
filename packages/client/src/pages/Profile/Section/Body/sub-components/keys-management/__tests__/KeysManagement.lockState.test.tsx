@@ -31,8 +31,16 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 vi.mock("../KeysList", () => ({
-  KeysList: ({ keyState }: { keyState?: string }) => (
-    <div data-testid="keys_list" data-key-state={keyState ?? "none"} />
+  KeysList: ({
+    keyState,
+    unlockAction,
+  }: {
+    keyState?: string;
+    unlockAction?: React.ReactNode;
+  }) => (
+    <div data-testid="keys_list" data-key-state={keyState ?? "none"}>
+      {keyState === "locked" ? unlockAction : null}
+    </div>
   ),
 }));
 vi.mock("@docspace/shared/dialogs/key-generation", () => ({

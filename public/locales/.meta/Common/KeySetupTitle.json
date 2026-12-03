@@ -1,0 +1,35 @@
+{
+  "key_path": "KeySetupTitle",
+  "content": "Create encryption key",
+  "content_en_sha1_hash": "83a048ddb451bb8144a1d36eb0503d4117c6f38e",
+  "created_at": "2026-12-02T10:00:30.689Z",
+  "updated_at": "2026-12-02T16:00:44.835Z",
+  "comment": {
+    "text": "Title of the first screen of the key setup dialog, which introduces the encryption key before the user creates it, and label of the button of the empty Encrypted rooms section that opens this dialog. Short imperative, no period.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/EmptyContainer/EmptyEncryptedRoomsNoKey.tsx",
+      "line_number": 122,
+      "context": "}\n options={[\n {\n type: \"button\",\n key: \"create-encryption-key\",\n title: t(\"Common:KeySetupTitle\"),\n onClick: generate.request,\n isLoading: generate.isPending,\n },\n ]}\n />",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
+      "line_number": 144,
+      "context": "),\n [submitPassphrase, isPassphraseValid, isLoading, confirming],\n );\n \n const title = {\n explanation: t(\"Common:KeySetupTitle\"),\n passphrase: t(\"Common:CreatePassphrase\"),\n recovery: t(\"Common:KeySetupRecoveryStepTitle\"),\n }[step];\n \n const confirmMismatch =",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

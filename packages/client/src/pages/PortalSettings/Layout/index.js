@@ -41,17 +41,13 @@ import Section from "@onlyoffice/apps-ui-kit/components/section";
 import { DeviceType } from "@docspace/shared/enums";
 
 import withLoading from "SRC_DIR/HOCs/withLoading";
-import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
 
-import {
-  isPluginPage,
-  isPluginsSettingsPath,
-} from "SRC_DIR/helpers/plugins/utils";
+import { isPluginPage } from "SRC_DIR/helpers/plugins/utils";
 
 import PortalSettingsSidebar from "SRC_DIR/components/PortalSettingsSidebar";
+import SectionWrapper from "SRC_DIR/components/Section";
 
 import SectionHeaderContent from "./Section/Header";
-import ChatSection from "./Section/ChatSection";
 import Warning from "./WarningComponent";
 
 const Layout = ({
@@ -93,21 +89,11 @@ const Layout = ({
     if (enablePlugins && !isInitPlugins) initPlugins();
   }, [enablePlugins, isInitPlugins, initPlugins]);
 
-  // The plugins page has the AI chat beside it, where the chat is on at all.
-  const isAiChatAvailable = useIsAiChatAvailable();
-  const withChat =
-    isAiChatAvailable && isPluginsSettingsPath(location.pathname);
-
   return (
     <>
       <PortalSettingsSidebar />
       {!isGeneralPage ? (
-        <ChatSection
-          viewAs="settings"
-          withBodyScroll
-          settingsStudio
-          withChat={withChat}
-        >
+        <SectionWrapper viewAs="settings" withBodyScroll settingsStudio>
           {!isPluginPage() ? (
             <Section.SectionHeader>
               <SectionHeaderContent />
@@ -121,7 +107,7 @@ const Layout = ({
           ) : null}
 
           <Section.SectionBody>{children}</Section.SectionBody>
-        </ChatSection>
+        </SectionWrapper>
       ) : null}
     </>
   );

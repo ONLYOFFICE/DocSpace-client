@@ -100,7 +100,7 @@ describe("RecoveryPhraseDisplayModal", () => {
 
     await user.click(
       within(queryConfirmation()!).getByRole("button", {
-        name: "Common:CloseMenu",
+        name: "Common:CloseButton",
       }),
     );
 
@@ -143,20 +143,19 @@ describe("RecoveryPhraseDisplayModal", () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it("Save actions of equal weight", () => {
-    renderModal();
-    const classes = SAVE_ACTIONS.map(
-      (name) => screen.getByRole("button", { name }).className,
-    );
-    expect(new Set(classes).size).toBe(1);
-  });
-
-  it("Icons shown", () => {
+  it("Icons shown: download is the button, print and copy are links", () => {
     renderModal();
 
-    for (const name of SAVE_ACTIONS) {
+    const download = screen.getByRole("button", { name: "Common:Download" });
+    expect(download.tagName).toBe("BUTTON");
+    expect(
+      within(download).getByTestId("recovery_save_icon"),
+    ).toBeInTheDocument();
+
+    for (const name of ["Common:RecoveryKitPrint", "Common:CopyToClipboard"]) {
       const action = screen.getByRole("button", { name });
-      expect(within(action).getByTestId("recovery_save_icon")).toBeInTheDocument();
+      expect(action.tagName).not.toBe("BUTTON");
+      expect(within(action).queryByTestId("recovery_save_icon")).toBeNull();
     }
   });
 
@@ -164,13 +163,25 @@ describe("RecoveryPhraseDisplayModal", () => {
     renderModal();
 
     for (const name of SAVE_ACTIONS) {
-      const action = screen.getByRole("button", { name });
-      expect(action).toHaveAccessibleName(name);
-      expect(within(action).getByTestId("recovery_save_icon")).toHaveAttribute(
-        "aria-hidden",
-        "true",
-      );
+      expect(screen.getByRole("button", { name })).toHaveAccessibleName(name);
     }
+    expect(screen.getByTestId("recovery_save_icon")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
+
+  it("Recovery phrase step opened: warning block", () => {
+    renderModal();
+    const warning = screen.getByTestId("recovery_phrase_warning");
+
+    expect(warning).toHaveTextContent("Common:RecoveryPhraseWarningTitle");
+    expect(warning).toHaveTextContent("Common:RecoveryPhraseWarningText");
+    expect(
+      warning.compareDocumentPosition(
+        screen.getByTestId("recovery_phrase_words"),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("Numbered words", () => {

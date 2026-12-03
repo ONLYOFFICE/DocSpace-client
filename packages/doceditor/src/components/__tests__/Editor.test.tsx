@@ -179,6 +179,9 @@ vi.mock("@/utils", () => ({
 }));
 
 vi.mock("@/components/Bar", () => ({ default: () => null }));
+vi.mock("@/components/NoKeyDialog", () => ({
+  default: () => <div data-testid="no_key_dialog" />,
+}));
 
 import Editor from "../Editor";
 
@@ -602,6 +605,46 @@ describe("Editor", () => {
       await act(async () => button?.click());
 
       expect(env.encryption.retry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("Editor not mounted until keys are ready: the dialog of a user without a key", () => {
+    const dialog = () =>
+      container?.querySelector('[data-testid="no_key_dialog"]') ?? null;
+    const renderNoKey = async (props: Partial<EditorProps> = {}) => {
+      env.encryption.status = "no-key";
+      env.encryption.encryptionKeys = undefined;
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+        ...props,
+      });
+    };
+
+    it("No key", async () => {
+      await renderNoKey();
+
+      expect(dialog()).not.toBeNull();
+      expect(editorMounted()).toBe(false);
+    });
+
+    it("Guest", async () => {
+      await renderNoKey({ user: { ...user, isVisitor: true } });
+
+      expect(dialog()).toBeNull();
+      expect(container?.textContent).toContain(
+        "Common:EncryptionKeysNotConfigured",
+      );
+    });
+
+    it("shows no dialog for another end of the key flow", async () => {
+      env.encryption.status = "no-access";
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+
+      expect(dialog()).toBeNull();
     });
   });
 

@@ -1,14 +1,14 @@
 {
   "key_path": "PrivateRoomDocServiceNotSupported",
-  "content": "Private rooms cannot be created: the editors connected to this workspace cannot work with encrypted files.",
-  "content_en_sha1_hash": "d6b07ac5c272291f66fcf096ea0d2ae6dbf00e10",
-  "created_at": "2026-11-05T17:18:28.079Z",
-  "updated_at": "2026-12-01T10:45:08.394Z",
+  "content": "Encrypted rooms cannot be created: the editors connected to this workspace cannot work with encrypted files.",
+  "content_en_sha1_hash": "cda4d0794e866b27fb3ecb5a5b49f0c6de718b58",
+  "created_at": "2026-12-02T10:00:49.063Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Error toast in the client and the SDK when a user starts or confirms creating a private room while the document editors connected to the workspace cannot work with encrypted files, and when the server refuses the creation for that reason. A full sentence; the part after the colon gives the reason, and \"the editors\" means the document editors of the workspace, not people.",
+    "text": "Error toast in the client and the SDK when a user starts or confirms creating an encrypted room while the document editors connected to the workspace cannot work with encrypted files, and when the server refuses the creation for that reason. A full sentence; the part after the colon gives the reason, and \"the editors\" means the document editors of the workspace, not people.",
     "is_auto": true,
-    "updated_at": "2026-11-05T17:20:08.843Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

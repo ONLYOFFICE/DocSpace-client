@@ -1,14 +1,14 @@
 {
   "key_path": "OpenPrivateRoomToUpload",
-  "content": "Files were not uploaded. Open the private room to upload files to it.",
-  "content_en_sha1_hash": "9810d5510577f2f131a8b19805d23854c869f7d2",
-  "created_at": "2026-10-21T08:36:59.600Z",
-  "updated_at": "2026-12-01T10:45:08.041Z",
+  "content": "Files were not uploaded. Open the encrypted room to upload files to it.",
+  "content_en_sha1_hash": "a9930220b43c4f89521baf34ad4bba5e6459921d",
+  "created_at": "2026-12-02T10:00:42.400Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Warning toast shown when files from the computer are dropped onto the row or tile of a private (end-to-end encrypted) room, or one of its folders, in a list such as Rooms or Archive: nothing was uploaded, and the second sentence tells the user (imperative) to open that room and upload from inside it.",
+    "text": "Warning toast shown when files from the computer are dropped onto the row or tile of an encrypted room, or one of its folders, in a list such as Rooms or Archive: nothing was uploaded, and the second sentence tells the user (imperative) to open that room and upload from inside it.",
     "is_auto": true,
-    "updated_at": "2026-10-21T08:38:49.786Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

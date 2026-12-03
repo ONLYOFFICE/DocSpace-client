@@ -37,6 +37,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { TFile } from "@docspace/shared/api/files/types";
 import type { TSettings } from "@docspace/shared/api/settings/types";
 import { DeepLinkType } from "@docspace/shared/enums";
 
@@ -186,5 +187,77 @@ describe("useDeepLink — portal mode, then the personal one", () => {
 
     expect(isShowDeepLink).toBe(false);
     expect(getDeepLink).not.toHaveBeenCalled();
+  });
+});
+
+describe("useDeepLink — visitors of a private room's external link", () => {
+  // 43 characters of the alphabet, ending in one of the sixteen a secret ends in.
+  const SECRET = `${"a".repeat(42)}A`;
+
+  let root: Root | null = null;
+  let shown = false;
+
+  const render = (
+    address: string,
+    file: Partial<TFile>,
+    deepLinkSettings: DeepLinkType,
+  ) => {
+    window.history.replaceState(null, "", address);
+    const Probe = () => {
+      shown = useDeepLink({
+        settings,
+        fileInfo: file as TFile,
+        email: "",
+        deepLinkSettings,
+      }).isShowDeepLink;
+      return null;
+    };
+    root = createRoot(document.createElement("div"));
+    act(() => root?.render(<Probe />));
+  };
+
+  beforeEach(() => {
+    getDeepLink.mockReset();
+    localStorage.clear();
+    shown = false;
+  });
+
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("Visitor on a phone", () => {
+    render(`/doceditor?fileId=7&share=key#${SECRET}`, { id: 7 }, DeepLinkType.Choice);
+
+    expect(shown).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("Portal opens documents in the app only", () => {
+    render(`/doceditor?fileId=7&share=key#${SECRET}`, { id: 7 }, DeepLinkType.App);
+
+    expect(shown).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("Visitor on a phone, the address without its secret", () => {
+    render("/doceditor?fileId=7&share=key", { id: 7, encrypted: true }, DeepLinkType.App);
+
+    expect(shown).toBe(false);
+    expect(getDeepLink).not.toHaveBeenCalled();
+  });
+
+  it("Member of the room on a phone", () => {
+    render("/doceditor?fileId=7", { id: 7, encrypted: true }, DeepLinkType.Choice);
+
+    expect(shown).toBe(true);
+  });
+
+  it("offers the app for a public link of an ordinary file", () => {
+    render("/doceditor?fileId=7&share=key", { id: 7 }, DeepLinkType.App);
+
+    expect(getDeepLink).toHaveBeenCalled();
   });
 });

@@ -23,11 +23,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | List, empty screen, row and group actions; token actions off for a disabled application | `oauth/index.tsx`; `oauth/sub-components/EmptyScreen.tsx`; `store:670-935` | CODE-ONLY |
 | Which applications a user sees | `server`, "Which clients a caller sees"; "Guests hold no clients" | SERVER-SPEC |
 | **Registering and editing an application** | | |
-| Every field but the description and the logout URL required on creation | `packages/client/src/pages/PortalSettings/categories/developer-tools/OAuth/sub-components/ClientForm/index.tsx:137-160` | CODE-ONLY |
+| Every field but the description required on creation; no logout URL field, the website address sent as the logout URL | `packages/client/src/pages/PortalSettings/categories/developer-tools/OAuth/sub-components/ClientForm/index.tsx:137-160`; `packages/shared/api/oauth/index.ts:115-120` | CODE-ONLY |
 | Fields, scopes, PKCE, support and legal addresses; client ID and secret on edit | `oauth/sub-components/ClientForm/components/BasicBlock.tsx`; `.../ScopesBlock.tsx`; `.../SupportBlock.tsx`; `.../ClientBlock.tsx` | CODE-ONLY |
 | Addresses without spaces, query or fragment; short name | `oauth/sub-components/ClientForm/ClientForm.utils.ts:38-66`; `oauth/sub-components/ClientForm/components/MultiInputGroup.tsx:92-139` | CODE-ONLY |
 | Focus back to the field after adding from the keyboard | `oauth/sub-components/ClientForm/components/__tests__/MultiInputGroup.test.tsx:62` | UNIT-CONFIRMED |
-| Field rules on the server | `server`, "Client field validation on create"; "Updating a client" | SERVER-SPEC |
+| Field rules on the server; a logout URL is required on creation, which the cited requirement does not say | `server`, "Client field validation on create"; "Updating a client"; `../server/common/ASC.Identity/registration/registration-application/src/main/java/com/asc/registration/application/transfer/CreateClientRequest.java` | SERVER-SPEC |
 | **Resetting the secret, disabling and deleting** | | |
 | Reset warning and new secret in the form; disable and delete confirmations | `oauth/sub-components/ResetDialog.tsx:58-75`; `store:486-499`; `oauth/sub-components/DisableDialog.tsx`; `oauth/sub-components/DeleteDialog.tsx` | CODE-ONLY |
 | Secret, activation and deletion on the server | `server`, "Regenerating a client secret"; "Activating and deactivating a client"; "Deleting a client" | SERVER-SPEC |

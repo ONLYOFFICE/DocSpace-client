@@ -24,7 +24,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Uploading the backup** | | |
 | Accepted extensions, chunked upload, cancel with confirmation, unsupported files, no users | `di/components/SelectFileStep.tsx:100-460`; `packages/client/src/store/ImportAccountsStore.ts:434-446` | CODE-ONLY |
 | Quota warning whenever a users, rooms or portal quota is set | `di/components/SelectFileStep.tsx:107-115` | CODE-ONLY |
-| Archive rules on the server; a backup larger than the free storage refused by the parse | `server`, "Archive requirements per source"; "Backup size against the storage quota"; "Cancelling a parse" | SERVER-SPEC |
+| Archive rules on the server; a backup larger than the portal's total storage quota refused by the parse (the space already used is not subtracted) | `server`, "Archive requirements per source"; "Backup size against the storage quota"; "Cancelling a parse"; `../server/common/ASC.Migration/Core/MigrationOperation.cs` (`DoJob`) | SERVER-SPEC |
 | **Steps of the wizard** | | |
 | Steps per source; email step for Nextcloud | `di/NextcloudWorkspace/Stepper/index.tsx:51-166`; `di/OnlyofficeWorkspace/Stepper/index.tsx:52-160`; `di/GoogleWorkspace/Stepper/index.tsx` | CODE-ONLY |
 | Users classified on the server | `server`, "Classifying the users found" | SERVER-SPEC |

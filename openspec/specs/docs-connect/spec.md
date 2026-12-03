@@ -94,7 +94,7 @@ language.
 ### Requirement: Settings of the instance
 
 The Settings tab SHALL let an administrator change the general settings — the secret key, to copy, the JWT header,
-WOPI, anonymous access, rebranding and file size limits — and the access rules allowing or denying addresses, refusing
+WOPI, anonymous access and file size limits — and the access rules allowing or denying addresses, refusing
 a repeated rule and offering a reset; it SHALL disable Save while the secret is empty, restore the saved values on
 Cancel, keep a rule that failed to delete, and show demo code to copy.
 

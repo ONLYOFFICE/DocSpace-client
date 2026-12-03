@@ -45,8 +45,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-up once on retries, only the missing part, none while a deposit is pending; no plan change after a failed top-up; delayed payment; canceled checkout; translated declines | `packages/client/src/store/__tests__/DocsConnectStore.buyPlan.test.ts:204-525` | UNIT-CONFIRMED |
 | **Settings of the instance** | | |
 | Deep link, save, empty secret, cancel, IP rule with failed deletion rolled back, secret copied, demo code | `dcs:120, 134, 169, 181, 193, 243, 256` | E2E-CONFIRMED |
-| JWT header, WOPI, anonymous access, rebranding, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |
-| Configuration on the server | `server`, "Updating the Docs Connect configuration" | SERVER-SPEC |
+| JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |
+| Configuration on the server: tenant name, secret and header, anonymous access, file size limit, WOPI and the address rules | `server`, "Updating the Docs Connect configuration"; `../server/web/ASC.Web.Api/ApiModels/RequestsDto/DocsCloudConfigRequestDto.cs` | SERVER-SPEC |
 | **Preview of the editors** | | |
 | Fallback when unreachable; hint when the token cannot be signed | `dcs:284, 303` | E2E-CONFIRMED |
 | Desktop only | `page/TenantPanel/Preview.tsx` | CODE-ONLY |

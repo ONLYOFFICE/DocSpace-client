@@ -80,8 +80,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | `lockFile` sets and clears the lock | `packages/shared/api/files/index.ts:1161` | CODE-ONLY |
 | Who may lock | `../server/openspec/specs/file-operations/spec.md`, "Locking and unlocking a file" | SERVER-SPEC |
 | **Versions of a file** | | |
-| History, restore, comment, mark as version, delete | `packages/client/src/pages/VersionHistory`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:86` (finalize) | CODE-ONLY |
-| Version rules | `../server/openspec/specs/file-operations/spec.md`, "File versions and their history" … "Deleting versions" | SERVER-SPEC |
+| History, restore, comment, delete; the current revision closed as a version from the file's menu (the switch of a single version in the history is commented out) | `packages/client/src/pages/VersionHistory`; `packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts:231-238`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:86` (finalize) | CODE-ONLY |
+| Version rules; closing a revision as a version acts on the latest version only, an older one is answered 200 and left as it is | `../server/openspec/specs/file-operations/spec.md`, "File versions and their history" … "Deleting versions"; `../server/products/ASC.Files/Core/Utils/EntryManager.cs` (`CompleteVersionFileAsync`) | SERVER-SPEC |
 | **Marking as read** | | |
 | Operation with progress | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:71` | UNIT-CONFIRMED |
 | **Retry of a document creation from a protected file** | | |

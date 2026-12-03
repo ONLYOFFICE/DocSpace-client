@@ -43,7 +43,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Confirmation links** | | |
 | Invalid, expired, paid users limit, quota; invite pages | `packages/login/src/components/ConfirmRoute.tsx:110-172` | CODE-ONLY |
 | Expired password link | `passwordChange.spec.ts:132` | E2E-CONFIRMED |
-| Link rules on the server | `../server/openspec/specs/invitations/spec.md`, "Following an invitation link"; `../server/openspec/specs/people-and-groups/spec.md`, "Activation status through a confirmation link"; `../server/openspec/specs/access-settings/spec.md`, "Changing a password through a confirmation link"; `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" (the portal flows) | SERVER-SPEC |
+| Link rules on the server | `../server/openspec/specs/invitations/spec.md`, "Following an invitation link"; `../server/openspec/specs/people-and-groups/spec.md`, "Activation status through a confirmation link"; `../server/openspec/specs/access-settings/spec.md`, "Changing a password through a confirmation link"; `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" (the portal flows); none of them names the paid users limit result the page handles | SERVER-SPEC |
 | **Sign-in by a confirmation link** | | |
 | Success; with reference URL; with file handler; with two-factor | `auth.spec.ts:90, 106, 128, 154` | E2E-CONFIRMED |
 | Download page for a file download | `confirm/Auth/page.client.tsx:68-180` | CODE-ONLY |

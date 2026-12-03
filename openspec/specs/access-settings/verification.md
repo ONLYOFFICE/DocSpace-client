@@ -66,7 +66,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Request for a missing integration mails the support address | `int/ThirdPartyServicesSettings/index.js:156, 198` | CODE-ONLY |
 | External database: fields shown by the chosen options | `int/ThirdPartyServicesSettings/sub-components/ExternalDbModal/__tests__/ExternalDbField.utils.test.ts` | UNIT-CONFIRMED |
 | External database: the fields of its type; a failed Test connection reported and blocking Enable; saved after a successful test, with only the fields of its type | `packages/client/__tests__/third-party-services.spec.ts:354, 427` | E2E-CONFIRMED |
-| Keys on the server; external database test | `server`, "Third-party service keys"; "Testing an external database connection" | SERVER-SPEC |
+| Keys on the server: empty values clear a service, a paid service is refused off the plan except on a server installation; external database test | `server`, "Third-party service keys"; "Saving third-party service keys"; "Testing an external database connection"; `../server/web/ASC.Web.Api/Api/Settings/SettingsController.cs` (`SaveAuthKeys`) | SERVER-SPEC |
 
 ## Left out of the spec
 

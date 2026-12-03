@@ -35,7 +35,7 @@ server decides it; cited from `../server/openspec/specs`).
 | Which accounts may receive a share | `../server/openspec/specs/file-sharing/spec.md`, "Who may share and with whom" | SERVER-SPEC |
 | **Access levels offered for a person or a group** | | |
 | Levels from `availableShareRights.User` / `.Group`, then Remove; file descriptions by kind; folder labels; owner fixed | `helpers:734-1093` | CODE-ONLY |
-| Levels the server accepts outside a room | `../server/openspec/specs/file-sharing/spec.md`, scenario "Accepted access levels" | SERVER-SPEC |
+| Levels the server accepts outside a room; on a file the editors cannot open, a level other than Full access, Read only and Deny access is skipped, not refused; a folder of My documents also lists Form filling, which the selector does not offer | `../server/openspec/specs/file-sharing/spec.md`, scenario "Accepted access levels"; `../server/products/ASC.Files/Core/Utils/FileSharing.cs`; `../server/products/ASC.Files/Core/Core/Security/FileSecurity.cs` (`GetAccesses`); `helpers:920-984` | SERVER-SPEC |
 | **Changing or removing a person's access** | | |
 | Saved at once with `Common:AccessRightsChanged`; Remove drops the record and the total | `useMembers:216-251` | CODE-ONLY |
 | Read-only record without `canEditAccess` | `User:311-348` | CODE-ONLY |

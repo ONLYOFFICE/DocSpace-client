@@ -255,7 +255,8 @@ Lock and Unlock SHALL set and clear the lock of a file for the users who may loc
 ### Requirement: Versions of a file
 
 The version history SHALL list the versions of a file with their authors, dates and comments, and SHALL let users with
-the right restore a version, edit a version's comment, mark a revision as a new version or not, and delete versions.
+the right restore a version, edit a version's comment and delete versions. The file's menu SHALL let them close the
+current revision as a version (`Files:FinalizeVersion`).
 
 #### Scenario: Restore a version
 

@@ -35,15 +35,20 @@ Revoke token and Delete; several selected rows SHALL be enabled, disabled or del
 ### Requirement: Registering and editing an application
 
 The application form SHALL require, on creation, the name, an icon, the website, the redirect URLs, the allowed
-origins, the privacy policy and terms addresses and the scopes with read or write access; a description, a logout
-URL and PKCE SHALL be optional. An address with spaces or of a wrong form, and a redirect URL or an origin with a
-query or a fragment, SHALL be refused, and a short name SHALL be marked (`ErrorName`). On edit the client ID and
-secret SHALL be shown for copying.
+origins, the privacy policy and terms addresses and the scopes with read or write access; a description and PKCE
+SHALL be optional. An address with spaces or of a wrong form, and a redirect URL or an origin with a query or a
+fragment, SHALL be refused, and a short name SHALL be marked (`ErrorName`). On edit the client ID and secret SHALL be
+shown for copying.
 
 #### Scenario: Redirect URL with a query
 
 - **WHEN** a user enters a redirect URL with a query string
 - **THEN** the URL is marked as wrong and not added to the list
+
+#### Scenario: Logout address
+
+- **WHEN** a user registers an application
+- **THEN** the form asks for no logout URL and the website address is sent in its place
 
 ### Requirement: Resetting the secret, disabling and deleting
 

@@ -51,7 +51,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Render, success, error in both variants | `empInvite.spec.ts:68-191` | E2E-CONFIRMED |
 | **Sharing a guest with another manager** | | |
 | Render, approve, deny | `guestShareLink.spec.ts:69, 89, 114` | E2E-CONFIRMED |
-| The approving manager takes the guest over | `../server/openspec/specs/invitations/spec.md`, "Sharing a guest with another manager"; `packages/login/src/app/(root)/confirm/GuestShareLink/page.client.tsx:93-109` | SERVER-SPEC |
+| The approving manager takes the guest over: a Room admin is related to the guest, a DocSpace admin already sees every guest and no relation is stored, a User or a Guest is refused | `../server/openspec/specs/invitations/spec.md`, "Sharing a guest with another manager"; `../server/products/ASC.People/Server/Api/UserController.cs` (`ApproveGuestShareLink`); `packages/login/src/app/(root)/confirm/GuestShareLink/page.client.tsx:93-109` | SERVER-SPEC |
 
 ## Left out of the spec
 

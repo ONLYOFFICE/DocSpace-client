@@ -27,8 +27,8 @@ plugin store and `packages/client/src/helpers/plugins` of the client.
 The Plugin SDK page SHALL list in one table an administrator's workspace plugins, their own and the members' ones with
 their authors, and a member who is not an administrator only their own. The table SHALL be sorted by name by default
 and re-sorted by its Name, Author, Access and Modified columns, Access putting workspace plugins before personal ones;
-it SHALL keep the columns chosen in its settings after a reload and show a plugin's description while its name has
-keyboard focus.
+it SHALL keep the columns chosen in its settings after a reload and show a plugin's description while its name is
+focused or hovered.
 
 #### Scenario: A member's own list
 

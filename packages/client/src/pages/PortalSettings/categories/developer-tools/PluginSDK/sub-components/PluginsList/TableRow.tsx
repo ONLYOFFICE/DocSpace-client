@@ -112,31 +112,38 @@ const TableRow = ({
           data-testid={`title_${testId}`}
           onFocus={() => setIsTooltipOpen(true)}
           onBlur={() => setIsTooltipOpen(false)}
+          onMouseEnter={() => setIsTooltipOpen(true)}
+          onMouseLeave={() => setIsTooltipOpen(false)}
         >
           <Text fontWeight={600} truncate>
             {row.title}
           </Text>
         </div>
         <RowNote row={row} />
-        <Tooltip
-          id={tooltipId}
-          isOpen={isTooltipOpen}
-          setIsOpen={setIsTooltipOpen}
-          place="bottom"
-          maxWidth="300px"
-          getContent={() => (
-            <div className={styles.nameTooltip}>
-              <Text fontSize="12px" fontWeight={600}>
-                {row.title}
-              </Text>
-              {row.description ? (
-                <Text fontSize="12px" fontWeight={400}>
-                  {row.description}
+        {/* Mounted only while open: a controlled react-tooltip closed within
+            10 ms of opening never leaves its closing state and stays in the
+            page, invisible, until the row unmounts. */}
+        {isTooltipOpen ? (
+          <Tooltip
+            id={tooltipId}
+            isOpen
+            setIsOpen={setIsTooltipOpen}
+            place="bottom"
+            maxWidth="300px"
+            getContent={() => (
+              <div className={styles.nameTooltip}>
+                <Text fontSize="12px" fontWeight={600}>
+                  {row.title}
                 </Text>
-              ) : null}
-            </div>
-          )}
-        />
+                {row.description ? (
+                  <Text fontSize="12px" fontWeight={400}>
+                    {row.description}
+                  </Text>
+                ) : null}
+              </div>
+            )}
+          />
+        ) : null}
       </TableCell>
       {cell(
         "Description",

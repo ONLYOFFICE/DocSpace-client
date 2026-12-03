@@ -7,7 +7,11 @@ the web client in the area named in the prompt, as its tests and its code show i
 ## Gather, in this order
 
 1. Server side: the requirement headings of `../server/openspec/specs/<NAME>/spec.md` when the server has the same
-   capability; read the bodies only of the requirements the client depends on.
+   capability; read the bodies only of the requirements the client depends on. Then confirm every server fact you
+   are going to state in the server source: `cd ../server && codegraph explore "<controller action, service method,
+   DTO, enum>"` and read the lines it returns (never grep for a C# identifier there). The server spec points at the
+   code, it is not the evidence. No `.codegraph/` in `../server` or no `codegraph` CLI: stop and report it, write no
+   SERVER-SPEC row from the spec text alone.
 2. Tests: the Playwright files of the area (`packages/<app>/__tests__/*.spec.ts`) and its Vitest files; list their
    test titles with line numbers first, then read only around the assertions you cite.
 3. Code: the pages, dialogs and stores of the area. Collect the i18n keys (`t("Namespace:Key")`), the conditions
@@ -30,7 +34,9 @@ the web client in the area named in the prompt, as its tests and its code show i
 Header: `> Written <date> on <branch> (base <branch> at <commit>)`, that no test was run, which API document the
 operationIds were checked against; then the shorthands of the paths used in the rows. Then `## Requirement rows`:
 a bold row per requirement, a row per claim, status E2E-CONFIRMED, UNIT-CONFIRMED, CODE-ONLY or SERVER-SPEC (see
-the skill). Then `## Left out of the spec` with `What | Why | Where`. Spell shorthands out in full paths: the
+the skill). A SERVER-SPEC row cites the server requirement and the server file the claim was read in, with the
+method or type in brackets and no line number: `server`, "<requirement>"; `../server/<path>.cs` (`<Method>`). Then
+`## Left out of the spec` with `What | Why | Where`. Spell shorthands out in full paths: the
 coverage script recognises a test file by its path or by its file name next to its folder name. A
 CONFIRMED row cites the line that declares the test (`test(`, `it(`), which `coverage.mjs stale` checks.
 

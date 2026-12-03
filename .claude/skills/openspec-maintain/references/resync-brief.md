@@ -13,6 +13,11 @@ changes status. Change no product code or tests. Do not push.
   Grep the verification.md files for each name: a cited line may have moved or the assertion changed.
 - Server specs: `git -C ../server diff <C>..<D> -- openspec/specs/<capability>/spec.md` for the capabilities your
   SERVER-SPEC rows cite; a renamed requirement means the row's citation changes.
+- Server code: `git -C ../server log --format='%h %s' <C>..<D> -- <the server files your SERVER-SPEC rows name>`.
+  For a row you add or change, and for a row whose server file or requirement changed in the range, read the code
+  again: `cd ../server && codegraph explore "<controller action, service method, DTO, enum>"`, then the lines it
+  returns (never grep for a C# identifier there). The row names that file with the method or type in brackets. No
+  `.codegraph/` in `../server` or no `codegraph` CLI: stop and report it.
 
 ## What to change
 

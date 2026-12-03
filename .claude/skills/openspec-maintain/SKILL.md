@@ -34,8 +34,12 @@ description: "Keeping the OpenSpec main specs of the web client (openspec/specs/
 | E2E-CONFIRMED | a Playwright test asserts it (screenshots count), cited `file:line` |
 | UNIT-CONFIRMED | a Vitest test asserts it, cited `file:line` |
 | CODE-ONLY | read from the code; no test. The row says why when a test cannot reach it |
-| SERVER-SPEC | the server decides it; cites the requirement of `../server/openspec/specs/<capability>/spec.md` |
+| SERVER-SPEC | the server decides it and the claim was read in the server source; cites the requirement of `../server/openspec/specs/<capability>/spec.md` and the server file that holds it, with the method or type in brackets and no line number |
 | MATRIX-ONLY | only the product matrix says it |
+
+SERVER-SPEC rows written before 2026-12-03 cite the requirement alone. All of them were read against the server
+source on that day (`../server` on `release/v4.1.0` at `cdcbd8dad9`); add the server file to such a row when you
+touch it.
 
 No test is run when a spec is written: a citation means the cited assertion states the claim, not that it passed.
 Read the assertion, not only the test name, before citing it. Writing the specs never changes product code; a test
@@ -67,8 +71,13 @@ where the details are kept. Full wording: the "Security defects" paragraph of `o
   there when it is empty). A call that builds its URL in a variable is read by hand. Backup routes are rewritten by
   nginx (`../buildtools/config/nginx/onlyoffice.conf`) from `portal/*backup*` to `backup/*`; the management app's
   `/apisystem` routes are not in that document and are named in words.
-- Server behaviour comes from `../server/openspec/specs` or from the server source found through CodeGraph
-  (`openspec/config.yaml`, "Server behaviour"); never from client code or mocks.
+- Server behaviour comes from the server source, found through CodeGraph and read in the file
+  (`openspec/config.yaml`, "Server behaviour"): `cd ../server && codegraph explore "<controller action, service
+  method, DTO, enum>"`, then read the lines it returns. `../server/openspec/specs` gives the requirement a
+  SERVER-SPEC row names and points at the code; it is not the evidence, and neither are client code, client types
+  or mocks. A server spec can lag behind its code or say less than the row claims: when they differ the code wins,
+  the row says so and the difference is reported. No `.codegraph/` in `../server` or no `codegraph` CLI: stop and
+  ask the user to install and index it; do not fall back to the server spec text alone.
 
 ## Mode A: re-sync after a merge or a release
 

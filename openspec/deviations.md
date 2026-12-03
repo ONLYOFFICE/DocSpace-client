@@ -29,6 +29,8 @@ listed here: they are tracked privately until a released version fixes them.
 | # | Where | Client | Server | Status |
 |---|-------|--------|--------|--------|
 | V1 | file-sharing | Shared with me offers `Common:RemoveFromList` to the owner and DocSpace admins as to anyone (`packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts:1083-1087`; the same item for a room is closed to them at `:939-942`). | For a DocSpace admin outside a private room `removeSecurityInfo` revokes the access of every account and group on the entry, keeping only its owner's record (`../server/products/ASC.Files/Core/Core/FileStorageService.cs`, `RemoveSharesAsync`; `../server/openspec/specs/file-sharing/spec.md`, "Removing a share and removing an entry from Shared with me"). | OPEN |
+| V2 | profile | A DocSpace admin whose account comes from LDAP is offered deleting their profile (`packages/client/src/pages/Profile/Section/Header/index.js:103-104`). | `sendInstructionsToDelete` answers 403 to an LDAP account (`../server/openspec/specs/people-and-groups/spec.md`, "Asking to delete one's own profile"). | OPEN |
+| V3 | shared-links | The link settings panel of a Form filling room always selects Form filling, so saving a Read link with only a new password rewrites its access (`packages/shared/dialogs/EditLinkPanel/index.tsx:210-217`). | Keeps the access it is sent; server register CL3. | OPEN |
 
 ## Client vs product matrix (specs follow the client)
 

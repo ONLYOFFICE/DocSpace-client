@@ -59,6 +59,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Kept selected and disabled in the row | `share-link-revoked-access.spec.ts:231-275`; `helpers:245-283`; `packages/shared/components/share/Share.helpers.test.ts:92, 104, 116, 132, 160` | E2E-CONFIRMED |
 | Settings panel: selected and disabled, `Common:RoleForLinkNotAvailable`, Save disabled | `share-link-revoked-access.spec.ts:146-200`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:244, 263, 279` | E2E-CONFIRMED |
 | Picking an available role enables Save | `share-link-revoked-access.spec.ts:202-229`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:262` | E2E-CONFIRMED |
+| Form filling room: the panel always selects Form filling | `packages/shared/dialogs/EditLinkPanel/index.tsx:210-217` | CODE-ONLY |
 | **Link expiration in the row** | | |
 | Menu 12 hours / 1 day / 7 days / Unlimited / Custom; `Common:NoTimeLimit` without `canEditExpirationDate` | `packages/shared/components/share/sub-components/LinkExpiration.tsx:68-79`; `ExpiredComboBox.tsx:75-171`; `helpers:331-381`; `packages/shared/components/share/Share.helpers.test.ts:50` (digits of the period labels) | CODE-ONLY |
 | Primary Public room link has no expiration | `../server/openspec/specs/shared-links/spec.md`, scenario "Primary room link does not expire" | SERVER-SPEC |

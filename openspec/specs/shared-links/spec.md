@@ -178,7 +178,8 @@ change only when that panel is confirmed. Inside the rooms Filling SHALL be appl
 When a link carries an access that the item's available rights no longer list, the client SHALL keep that access
 selected and shown as disabled, in the link row and in the link settings panel, instead of showing an empty
 selector or replacing it. The settings panel SHALL disable saving and show `Common:RoleForLinkNotAvailable` until
-an available role is picked.
+an available role is picked. In a Form filling room the settings panel instead always selects Form filling
+(`deviations.md` V3).
 
 #### Scenario: Share tab row
 

@@ -43,6 +43,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Delete the photo | `packages/client/src/store/contacts/TargetUserStore.ts:147` | CODE-ONLY |
 | Photo rules | `server`, "Uploading a photo"; "Deleting a photo" | SERVER-SPEC |
 | **Deleting one's own profile** | | |
+| Who sees the actions menu: not LDAP nor SSO, or a DocSpace admin other than the Owner | `packages/client/src/pages/Profile/Section/Header/index.js:103-104` | CODE-ONLY |
 | Menu entry; Owner gets the restriction, others the email confirmation | `packages/client/src/pages/Profile/Section/Header/useProfileHeader.tsx:118-164, 212-229` | CODE-ONLY |
 | Self-deletion on the server | `server`, "Asking to delete one's own profile" | SERVER-SPEC |
 | **Two-factor authentication on the Login tab** | | |

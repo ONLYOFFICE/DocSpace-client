@@ -106,9 +106,10 @@ photo, confirming a saved change with `Common:ChangesSavedSuccessfully`; a faile
 
 ### Requirement: Deleting one's own profile
 
-The profile's actions menu SHALL offer deleting the profile. For any user but the Owner it SHALL send a confirmation
-email after the user agrees; for the Owner it SHALL explain that the portal owner must first be changed and offer the
-owner change instead.
+The profile's actions menu SHALL be shown to an account that comes from neither LDAP nor SSO, and to a DocSpace admin
+other than the Owner whatever the account's source; it SHALL offer deleting the profile. For any user but the Owner
+it SHALL send a confirmation email after the user agrees; for the Owner it SHALL explain that the portal owner must
+first be changed and offer the owner change instead.
 
 #### Scenario: Owner deletes the profile
 

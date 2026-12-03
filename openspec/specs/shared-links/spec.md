@@ -178,8 +178,7 @@ change only when that panel is confirmed. Inside the rooms Filling SHALL be appl
 When a link carries an access that the item's available rights no longer list, the client SHALL keep that access
 selected and shown as disabled, in the link row and in the link settings panel, instead of showing an empty
 selector or replacing it. The settings panel SHALL disable saving and show `Common:RoleForLinkNotAvailable` until
-an available role is picked. In a Form filling room the settings panel instead always selects Form filling
-(`deviations.md` V3).
+an available role is picked. The settings panel of a Form filling room is left out here (`deviations.md` V3).
 
 #### Scenario: Share tab row
 
@@ -263,9 +262,9 @@ for confirmation in the delete-link dialog.
 ### Requirement: Link settings panel
 
 The link settings panel SHALL offer the role (when more than one is available or the current one is unavailable),
-the link name, the audience (when `canEditInternal`), password protection, the download restriction (not in a
-Form filling room; switched on and locked when `canEditDenyDownload` is false) and the time limit (only when
-`canEditExpirationDate`; otherwise a note for Public and Form filling rooms).
+the link name, the audience (when `canEditInternal`), password protection, the download restriction (switched on
+and locked when `canEditDenyDownload` is false; a Form filling room: `deviations.md` V5) and the time limit (only
+when `canEditExpirationDate`; otherwise a note for Public and Form filling rooms).
 
 #### Scenario: Single role available
 

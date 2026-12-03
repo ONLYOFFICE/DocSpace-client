@@ -92,8 +92,8 @@ disabled account, or, to a DocSpace admin, another DocSpace admin's. A Room admi
 
 The client SHALL offer disabling, enabling, deleting and reassigning data to the DocSpace Owner for every account but
 their own, and to a DocSpace admin for every account but the Owner's, a DocSpace admin's and their own. Deleting and
-reassigning SHALL be offered only for a disabled account, reassigning not for a guest, and disabling not for an LDAP
-account. None of these SHALL be offered to a Room admin.
+reassigning SHALL be offered only for a disabled account, and disabling not for an LDAP account; a disabled guest is
+left out here (`deviations.md` V6). None of these SHALL be offered to a Room admin.
 
 #### Scenario: Room admin
 

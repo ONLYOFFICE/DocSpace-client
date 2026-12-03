@@ -39,7 +39,7 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Room admin turns a guest into a User without a list | `ctx:310-326, 471-486` | CODE-ONLY |
 | Type change matrix | `server`, "Changing a user's type" | SERVER-SPEC |
 | **Disabling, deleting and reassigning accounts** | | |
-| Actions per caller and status; reassign not for a guest; no disable for LDAP | `users:756-818`; `rights:191-273` | CODE-ONLY |
+| Actions per caller and status; no disable for LDAP (no reassign for a disabled guest: `deviations.md` V6) | `users:756-818`; `rights:191-273` | CODE-ONLY |
 | Disable and delete matrix | `server`, "Disabling, deleting and reassigning users" | SERVER-SPEC |
 | **Guests of a Room admin** | | |
 | Room list, share link, change type, remove | `users:783-790, 811-816, 877-883` | CODE-ONLY |

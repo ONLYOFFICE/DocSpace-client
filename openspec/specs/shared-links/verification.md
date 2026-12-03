@@ -82,7 +82,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | A revoked primary link is not recreated on read | `../server/openspec/specs/files-settings/spec.md`, "Revoked primary link stays revoked on read" | SERVER-SPEC |
 | **Link settings panel** | | |
 | Role block only with several options (or an unavailable current one) | `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:224, 234`; `EditLinkPanel:553-566` | UNIT-CONFIRMED |
-| Name, audience (`canEditInternal`), password, download restriction (not in FFR; locked when `canEditDenyDownload` false), time limit (`canEditExpirationDate`, otherwise a room note) | `EditLinkPanel:426-449, 503-618` | CODE-ONLY |
+| Name, audience (`canEditInternal`), password, download restriction (locked when `canEditDenyDownload` false; none in FFR: `deviations.md` V5), time limit (`canEditExpirationDate`, otherwise a room note) | `EditLinkPanel:426-449, 503-618` | CODE-ONLY |
 | **Saving the link settings** | | |
 | Save needs changes, a name, an available role, a future date; password checked | `EditLinkPanel:282-310, 488-501` | CODE-ONLY |
 | Save closes the panel | `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:310` | UNIT-CONFIRMED |

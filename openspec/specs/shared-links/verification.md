@@ -44,7 +44,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | The limits themselves | `../server/openspec/specs/shared-links/spec.md`, "Link count limits" | SERVER-SPEC |
 | **Contents of a link row** | | |
 | Title, copy button, expiration line, audience and access selectors, actions menu; locked mark for a password | `LinkRow:159-240` | CODE-ONLY |
-| File with a link is listed | `share-panel-list.spec.ts:228-250` | E2E-CONFIRMED |
+| File with a link is listed | `share-panel-list.spec.ts:228-246` | E2E-CONFIRMED |
 | Copy button is a Tab stop and copies once per activation | `share-panel-list.spec.ts:173-226`; `packages/shared/components/share/sub-components/LinkTitle.tsx:58-63` | E2E-CONFIRMED |
 | Audience selector static without `canEditInternal`; access selector static with one option | `packages/shared/components/share/sub-components/LinkTypeSelector.tsx:80-82`; `AccessRightSelector.tsx:80-94` | CODE-ONLY |
 | **Access offered for a link** | | |

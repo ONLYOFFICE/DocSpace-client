@@ -31,7 +31,7 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | Plain role without `canEditAccess`; template without roles | `packages/shared/components/share/sub-components/User.tsx:311-348`; `Members/sub-components/User.tsx:109-110` | CODE-ONLY |
 | Members view of a room selected in a list | `Members/__tests__/Members.listSelection.test.tsx:225` | UNIT-CONFIRMED |
 | **Changing a member's role** | | |
-| Saved with `Common:AccessRightsChanged`; same role ignored; server error shown | `Members/sub-components/User.tsx:137-165, 205-206` | CODE-ONLY |
+| Saved with `Common:AccessRightsChanged`; same role ignored; server error shown | `Members/sub-components/User.tsx:137-165, 199` | CODE-ONLY |
 | Forms-blocking change confirmed and forced | `Members/sub-components/User.tsx:148-152` | CODE-ONLY |
 | Role change refused: the server's error shown, as in any room; its test went with the private-room refusal text (`173fc77d3ee`) | `Members/sub-components/User.tsx:155-156` | CODE-ONLY |
 | **Removing a member** | | |

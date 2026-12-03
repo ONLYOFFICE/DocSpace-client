@@ -55,8 +55,9 @@ allowed role and say so (`Common:UserMaxAvailableRoleWarning`, `Common:GroupMaxA
 
 ### Requirement: Inviting guests
 
-Where the portal's invitation settings allow guests (`allowInvitingGuests`), except in a private room or an AI project, the client SHALL offer inviting an outside address as a guest (`Common:InviteAsGuest`) and
-describe the invitation link accordingly; otherwise it SHALL describe it as a link for portal members only.
+Where the portal's invitation settings allow guests (`allowInvitingGuests`), except in a private room or an AI
+project, the client SHALL offer inviting an outside address as a guest (`Common:InviteAsGuest`) and describe the
+invitation link accordingly; otherwise it SHALL describe it as a link for portal members only.
 
 #### Scenario: Portal that allows guests
 

@@ -36,9 +36,9 @@ Revoke token and Delete; several selected rows SHALL be enabled, disabled or del
 
 The application form SHALL require, on creation, the name, an icon, the website, the redirect URLs, the allowed
 origins, the privacy policy and terms addresses and the scopes with read or write access; a description, a logout
-URL and PKCE SHALL be optional. An address with spaces or of a wrong form, and a redirect URL or an origin with a query or a fragment,
-SHALL be refused, and a short name SHALL be marked
-(`ErrorName`). On edit the client ID and secret SHALL be shown for copying.
+URL and PKCE SHALL be optional. An address with spaces or of a wrong form, and a redirect URL or an origin with a
+query or a fragment, SHALL be refused, and a short name SHALL be marked (`ErrorName`). On edit the client ID and
+secret SHALL be shown for copying.
 
 #### Scenario: Redirect URL with a query
 

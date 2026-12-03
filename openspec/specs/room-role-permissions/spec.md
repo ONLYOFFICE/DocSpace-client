@@ -63,7 +63,8 @@ its role as plain text. A room template SHALL list who may use it without roles.
 
 Choosing another role for a member SHALL save it at once and confirm with `Common:AccessRightsChanged`; choosing the
 current role SHALL do nothing. When the server answers that the member still holds an unfinished form role (it does
-so for a removal), the client SHALL ask for confirmation and repeat the change with the user's consent. A refused change SHALL show the server's error.
+so for a removal), the client SHALL ask for confirmation and repeat the change with the user's consent. A refused
+change SHALL show the server's error.
 
 #### Scenario: Role changed
 

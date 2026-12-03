@@ -31,7 +31,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Session in parts, finalize once, slot freed and next file chained | `upload/UploadDataStore.chunks.test.ts:94, 141, 212, 780` | UNIT-CONFIRMED |
 | At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1072` | UNIT-CONFIRMED |
 | Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 255` | UNIT-CONFIRMED |
-| Session size and parallel limits come from the server | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
+| Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
 | `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
 | **Cancelling an upload** | | |

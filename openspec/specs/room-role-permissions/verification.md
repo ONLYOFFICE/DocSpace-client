@@ -22,7 +22,7 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | Custom, Collaboration, Public, Form filling, Virtual Data Room role lists | `access:243-311` | CODE-ONLY |
 | Viewer and Room manager and Content creator kept in ordinary rooms | `Members/__tests__/Members.utils.test.ts:45, 52` | UNIT-CONFIRMED |
 | Role sets per room type in the product | `matrix`, "Room-type deltas" | MATRIX-ONLY |
-| Roles each room type accepts on the server | `../server/openspec/specs/vdr-room-roles/spec.md`; `../server/openspec/specs/form-filling-room-roles/spec.md` | SERVER-SPEC |
+| Roles each room type accepts on the server | `../server/openspec/specs/room-role-permissions/spec.md`, "Roles available in each room type"; `../server/openspec/specs/vdr-room-roles/spec.md`; `../server/openspec/specs/form-filling-room-roles/spec.md` | SERVER-SPEC |
 | **Paid roles for those who cannot hold them** | | |
 | Room manager dropped for groups and for users other than owner, admins, room admins | `Members/sub-components/User.tsx:122-126` | CODE-ONLY |
 | Who may hold room owner and room manager | `matrix`, "Which roles a type may hold" | MATRIX-ONLY |
@@ -45,7 +45,7 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | Room actions per role in the product | `matrix`, "The room" | MATRIX-ONLY |
 | **Actions follow the server's rights, not the role name** | | |
 | Invite and management actions gated by `security.EditAccess` | `matrix`, "Who may invite into a room"; `Members/sub-components/User.tsx:107-108`; `Members/index.tsx:173-178` | CODE-ONLY |
-| Inviting narrows to owner and manager in VDR and Form filling rooms | `../server/openspec/specs/vdr-room-roles/spec.md`; `../server/openspec/specs/form-filling-room-roles/spec.md` | SERVER-SPEC |
+| Only the room owner and a Room manager may invite, in a room of any type | `../server/openspec/specs/room-role-permissions/spec.md`, "Room management by role" | SERVER-SPEC |
 
 ## Left out of the spec
 

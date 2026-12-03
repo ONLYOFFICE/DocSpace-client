@@ -26,7 +26,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | LDAP option; SSO button; redirect unless skipped | `packages/login/src/components/LoginForm/sub-components/LDAPContainer.tsx`; `packages/login/src/app/(root)/page.tsx:63-96` | CODE-ONLY |
 | **Third-party sign-in** | | |
 | Buttons by capability and providers; failure as an error | `packages/login/src/app/(root)/page.tsx:72-84`; `form:271-330, 340-341` | CODE-ONLY |
-| Linking a provider account | `../server/openspec/specs/people-and-groups/spec.md`, "Linking a third-party account" | SERVER-SPEC |
+| Joining through a provider account on an invitation (signing in through a provider is not in the server specs) | `../server/openspec/specs/people-and-groups/spec.md`, "Joining through a third-party account" | SERVER-SPEC |
 | **Captcha after repeated failures** | | |
 | hCaptcha shown after 403 | `login.spec.ts:215` | E2E-CONFIRMED |
 | Next attempt waits for the captcha | `form:400-406` | CODE-ONLY |
@@ -43,7 +43,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Confirmation links** | | |
 | Invalid, expired, paid users limit, quota; invite pages | `packages/login/src/components/ConfirmRoute.tsx:110-172` | CODE-ONLY |
 | Expired password link | `passwordChange.spec.ts:132` | E2E-CONFIRMED |
-| Link rules on the server | `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" | SERVER-SPEC |
+| Link rules on the server | `../server/openspec/specs/invitations/spec.md`, "Following an invitation link"; `../server/openspec/specs/people-and-groups/spec.md`, "Activation status through a confirmation link"; `../server/openspec/specs/access-settings/spec.md`, "Changing a password through a confirmation link"; `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" (the portal flows) | SERVER-SPEC |
 | **Sign-in by a confirmation link** | | |
 | Success; with reference URL; with file handler; with two-factor | `auth.spec.ts:90, 106, 128, 154` | E2E-CONFIRMED |
 | Download page for a file download | `confirm/Auth/page.client.tsx:68-180` | CODE-ONLY |
@@ -60,7 +60,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Two-factor authentication** | | |
 | Setup render, success, with link data, not validated | `tfaActivation.spec.ts:74, 84, 108, 130` | E2E-CONFIRMED |
 | Code render, success, not validated, room after the code | `tfaAuth.spec.ts:74, 84, 106, 128` | E2E-CONFIRMED |
-| Second factor on the server | `../server/openspec/specs/access-settings/spec.md`, "Sign-in with a second-factor code" | SERVER-SPEC |
+| Second factor on the server | `../server/openspec/specs/access-settings/spec.md`, "Authenticator setup and code validation take a confirmation link" | SERVER-SPEC |
 | **Profile removal confirmation** | | |
 | Render and success (by screenshot) | `profileRemove.spec.ts:64, 74` | E2E-CONFIRMED |
 | Wording: disabling, not deleting | `packages/login/public/locales/en/Confirm.json:8-12` | CODE-ONLY |

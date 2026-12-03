@@ -36,7 +36,6 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Editing icon; hover list with an anonymous editor; scroll past the maximum height; no photo for an anonymous editor; phone modal closed by the backdrop | `editors-tooltip.spec.ts:62, 72, 102, 123, 165, 172, 195, 213` | E2E-CONFIRMED |
 | **Sorting and filtering** | | |
 | Filter resets paging; sort saved per user; Rooms loaded 100 per page | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:63, 76, 95` | UNIT-CONFIRMED |
-| The server stores `sortBy` as the account's default rooms sort | yaml `getRoomsFolder` description | SERVER-SPEC |
 | **Loading a list in pages** | | |
 | Next page on scroll until no more | `packages/client/src/store/filesStore/__tests__/FilesStore.filesList.test.ts`; `packages/client/src/store/filesStore/__tests__/FilesStore.fetchFiles.test.ts` | CODE-ONLY |
 | **Search in a list** | | |
@@ -66,6 +65,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 
 | What | Why | Where |
 |---|---|---|
+| The server keeping `sortBy` as the account's default rooms sort | Said only in the API description, no server spec requirement | `../server/sdk/docspace-api-spec/docspace-backend.yaml`, `getRoomsFolder` |
 | Client-side search of encrypted names | Owned by `private-rooms` | `packages/client/src/store/filesStore/__tests__/FilesStore.clientSearch.test.ts` |
 | Keyboard focus and hotkeys of the list | Owned by `keyboard-and-hotkeys` | `files-list-keyboard.spec.ts` |
 | Room groups in the Rooms list | Owned by `room-types` | `room-grouping.spec.ts` |

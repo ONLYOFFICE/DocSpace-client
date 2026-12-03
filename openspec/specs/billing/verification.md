@@ -75,13 +75,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Low balance bar** | | |
 | Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:125, 150, 173, 200, 232` | E2E-CONFIRMED |
 | DocSpace admins only; closed for the session, back with the next low balance | `packages/client/src/components/MainBar/Bar.js:145-153, 384-407` | CODE-ONLY |
-| Low balance watch on the server | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
+| Low balance watch on the server (its letter; the socket event the bar listens to is not in the server specs) | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
 | **Add-ons** | | |
 | List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:84, 103, 137, 154, 174, 199, 211, 260, 344, 362, 374, 390` | E2E-CONFIRMED |
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
 | Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:443, 476, 629, 1144` | E2E-CONFIRMED |
-| Renewal from the wallet only, a service switched off when it cannot renew | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
+| Renewal from the wallet before the due date; a failed renewal sends the failure letter (what becomes of the service is not in the server specs) | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
 | Unlinked card leads to the provider | `addons:287, 307, 319`; `pages:614, 629` | E2E-CONFIRMED |
 | AI warning and no backups on a short wallet; failed switch turns back | `addons:118, 413, 436, 456` | E2E-CONFIRMED |
 | **Storage add-on** | | |

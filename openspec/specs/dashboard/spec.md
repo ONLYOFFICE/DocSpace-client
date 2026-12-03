@@ -66,10 +66,11 @@ there, and offer the AI chat while AI is on. A guest SHALL see the create tiles 
 
 ### Requirement: Application cards
 
-The apps section SHALL offer Files, Rooms, Forms, Private rooms with a Beta badge after Forms, and AI Chat last where
-the AI rooms section is served. Rooms, Forms and Private rooms SHALL offer creating to those who may create rooms and
-Open to others. A switched-off application on a server installation SHALL keep a disabled card leading to the settings
-only for those who may switch it on. The subtitle SHALL name the plan for a SaaS administrator only.
+The apps section SHALL offer Files, Rooms, Forms, the private rooms card (Encrypted rooms, no badge) after Forms, and
+AI Chat last where the AI rooms section is served. Rooms, Forms and Private rooms SHALL offer creating to those who may
+create rooms and Open to others. A switched-off application on a server installation SHALL keep a disabled card
+leading to the settings only for those who may switch it on. The subtitle SHALL name the plan for a SaaS administrator
+only.
 
 #### Scenario: AI off
 

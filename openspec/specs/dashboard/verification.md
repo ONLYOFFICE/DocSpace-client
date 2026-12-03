@@ -26,13 +26,13 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Card for everyone; rename pencil for admin and owner only; type with its help icon except for the owner | `da:564-578` | E2E-CONFIRMED |
 | Set password reached with Tab and opened with Enter | `dashboard-profile-keyboard.spec.ts:58` | E2E-CONFIRMED |
 | **Creating and uploading** | | |
-| Guest tiles and upload link disabled with the explanation; an ordinary user without it | `gr:91, 109, 120, 141` | E2E-CONFIRMED |
-| AI Chat action only with AI on and not for a guest | `da:634-638` | E2E-CONFIRMED |
+| Guest tiles and upload link disabled with the explanation; an ordinary user without it | `gr:90, 108, 119, 140` | E2E-CONFIRMED |
+| AI Chat action only with AI on and not for a guest | `da:633-642` | E2E-CONFIRMED |
 | New files go to My documents | `dash/hooks/useCreateActions.tsx:85-159` | CODE-ONLY |
 | **Application cards** | | |
-| Three or four cards by AI; the AI Chat card; private rooms card after Forms with Beta and its button by right | `da:640-671` | E2E-CONFIRMED |
+| Three or four cards by AI; the AI Chat card; private rooms card after Forms, Encrypted rooms without a badge, its button by right | `da:644-674` | E2E-CONFIRMED |
 | Subtitle names the plan for a SaaS admin only | `da:602-614` | E2E-CONFIRMED |
-| Create or Open by right; position and badge; disabled card for whoever may switch the app on, none otherwise | `dash/hooks/__tests__/useModuleItems.test.tsx:73, 83, 93, 111, 119, 123, 133`; `dash/sub-components/__tests__/ModuleCard.test.tsx:54, 66` | UNIT-CONFIRMED |
+| Create or Open by right; position and badge; disabled card for whoever may switch the app on, none otherwise | `dash/hooks/__tests__/useModuleItems.test.tsx:70, 80, 90, 111, 112, 116, 126`; `dash/sub-components/__tests__/ModuleCard.test.tsx:54, 66` | UNIT-CONFIRMED |
 | Plugin cards placed by the sections the reader may open | `dash/__tests__/utils.test.ts:48-76` | UNIT-CONFIRMED |
 | **Developer Tools card** | | |
 | Shown where offered, gone when limited for the reader; integrations card along with it on SaaS | `da:616-632` | E2E-CONFIRMED |
@@ -43,7 +43,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Welcome dialog** | | |
 | Opens only from the help button; no help button where no tour runs | `dash/sub-components/Header.tsx:79-83, 157-164`; `.claude/rules/dashboard-matrix.md` ("Nothing has to be dismissed on arrival") | CODE-ONLY |
 | **Layout of the dashboard** | | |
-| Filled rows in 3, 2 and 1 columns | `da:671` | E2E-CONFIRMED |
+| Filled rows in 3, 2 and 1 columns | `da:672-675` | E2E-CONFIRMED |
 | Same width with and without a scrollbar, no flicker | `dashboard-scrollbar-loop.spec.ts:106, 131` | E2E-CONFIRMED |
 
 ## Left out of the spec

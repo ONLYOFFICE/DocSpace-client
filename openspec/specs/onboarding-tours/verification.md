@@ -7,10 +7,10 @@
 Every requirement and scenario of `spec.md`, with where it is shown. Paths are relative to the repository root;
 client E2E paths omit `packages/client/__tests__/`. Shorthands: `dt` = `dashboard-tour.spec.ts`, `ft` =
 `files-tour.spec.ts`, `rt` = `rooms-tour.spec.ts`, `fmt` = `forms-tour.spec.ts`, `tour/` =
-`packages/client/src/components/Tour/`, `steps(Dashboard)`, `steps(Files)`, `steps(Rooms)`, `steps(Forms)` =
-`packages/client/src/components/DashboardTour/__tests__/tourSteps.test.ts`,
-`packages/client/src/components/FilesTour/__tests__/tourSteps.test.ts`,
-`packages/client/src/components/RoomsTour/__tests__/tourSteps.test.ts`,
+`packages/client/src/components/Tour/`, `steps(Dashboard)` =
+`packages/client/src/components/DashboardTour/__tests__/tourSteps.test.ts`, `steps(Files)` =
+`packages/client/src/components/FilesTour/__tests__/tourSteps.test.ts`, `steps(Rooms)` =
+`packages/client/src/components/RoomsTour/__tests__/tourSteps.test.ts`, `steps(Forms)` =
 `packages/client/src/components/FormsTour/__tests__/tourSteps.test.ts`.
 
 Status: **E2E-CONFIRMED** (a Playwright test asserts it, partly by screenshot), **UNIT-CONFIRMED** (a Vitest test
@@ -28,10 +28,10 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Audiences of a tour** | | |
 | Mapping of user types to audiences | `tour/__tests__/audience.test.ts:41-70` | UNIT-CONFIRMED |
 | Admin, user and guest walkthroughs of each tour | `dt:172, 186, 204`; `ft:140, 152, 294, 325`; `rt:127, 139, 160`; `fmt:219, 257, 274` | E2E-CONFIRMED |
-| Nothing that creates for users and guests; no create button at the close; guest without Trash | `steps(Files):315, 327, 336, 356, 382`; `steps(Rooms):192, 199, 228, 333`; `steps(Forms):187, 194, 206, 473` | UNIT-CONFIRMED |
+| Nothing that creates for users and guests; no create button at the close; guest without Trash | `steps(Files):313, 325, 334, 354, 380`; `steps(Rooms):190, 197, 226, 331`; `steps(Forms):187, 194, 206, 470` | UNIT-CONFIRMED |
 | **Steps follow the page** | | |
 | Profile step dropped after dismissal; ends on the sidebar | `dt:222, 261` | E2E-CONFIRMED |
-| Missing cards and narrow screens drop their steps; top-to-bottom order | `steps(Dashboard):35-133, 210-227`; `steps(Files):421-454`; `steps(Rooms):320-346`; `steps(Forms):392-430` | UNIT-CONFIRMED |
+| Missing cards and narrow screens drop their steps; top-to-bottom order | `steps(Dashboard):35-133, 210-227`; `steps(Files):421-454`; `steps(Rooms):318-344`; `steps(Forms):389-427` | UNIT-CONFIRMED |
 | New menu opened and put away; hidden share button revealed; info panel opened for the member step | `ft:169, 199`; `rt:202` | E2E-CONFIRMED |
 | Targets checked before the run; menus and controls opened on the way in and closed on the way out | `tour/__tests__/stepBuilders.test.ts:103-195, 333-509` | UNIT-CONFIRMED |
 | **Sample content on an empty section** | | |

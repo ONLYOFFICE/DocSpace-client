@@ -65,8 +65,8 @@ the paid seats of the tariff (`DataImportAdminLimitExceeded`).
 ### Requirement: What to import
 
 The import step SHALL always import the users and SHALL let the administrator include the groups, the personal files,
-the shared files and folders and, for ONLYOFFICE Workspace, the common files, which go to a separate Common room that
-only DocSpace admins can reach.
+the shared files and folders and, for ONLYOFFICE Workspace, the common files, which go to a separate Common room
+(`Settings:CommonFilesDescription`).
 
 #### Scenario: Without groups
 

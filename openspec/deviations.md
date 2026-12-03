@@ -47,6 +47,7 @@ listed here: they are tracked privately until a released version fixes them.
 | V16 | metadata | Metadata and the metadata filter are hidden in Trash (`packages/shared/utils/metadata.ts:52-56`). | An entry in Trash keeps its metadata and the filter finds it there (`../server/openspec/specs/metadata/spec.md`, "Metadata through deletion, Trash and restore"). | OPEN (product decision) |
 | V17 | data-import | Only the Nextcloud wizard has the step that adds e-mail addresses (`packages/client/src/pages/PortalSettings/categories/data-import/NextcloudWorkspace/Stepper/index.tsx:80`). | A Google Takeout also yields users without an e-mail (`../server/openspec/specs/data-import/spec.md`, scenario "User without e-mail"). | OPEN |
 | V18 | access-settings | Two-factor authentication does not offer By SMS (`packages/client/src/pages/PortalSettings/categories/security/access-portal/tfa.js:278`). | Takes `type` Sms where an SMS provider is configured (`../server/openspec/specs/access-settings/spec.md`, "Changing the two-factor policy"). | NOT A DEFECT (product decision) |
+| V19 | data-import | The import step says the Common room of imported common files will be open to Full admins only (`packages/client/public/locales/en/Settings.json:71`, `Settings:CommonFilesDescription`). | `importCommonFiles` copies them into a new Public room owned by the caller (`../server/openspec/specs/data-import/spec.md`, "Importing common and project files of a Workspace portal"). | OPEN |
 
 ## Client vs product matrix (specs follow the client)
 

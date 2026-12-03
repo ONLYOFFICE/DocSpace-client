@@ -42,4 +42,5 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 
 | What | Why | Where |
 |---|---|---|
+| Who can reach the Common room of imported common files | The step's text and the server disagree, `deviations.md` V19 | `packages/client/public/locales/en/Settings.json:71` |
 | Processing step progress and its error toast | Covered by the server's progress requirement; nothing client-specific beyond the progress | `di/components/ImportProcessingStep.tsx` |

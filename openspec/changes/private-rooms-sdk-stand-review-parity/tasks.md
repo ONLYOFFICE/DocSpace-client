@@ -15,8 +15,10 @@ Server state: `../server` `release/v4.1.0` at `db8acd3731`. Read on 2026-12-04 b
 
 ## 3. Close
 
-- [ ] 3.1 Run `pnpm test:pre-push`, and the SDK E2E specs of private rooms after `pnpm run test:build` in `packages/sdk` (`cd packages/sdk && pnpm exec playwright test __tests__/e2e/private`). Verify: both green, with the counts recorded here and the date
-- [ ] 3.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`
+- [x] 3.1 Run `pnpm test:pre-push`, and the E2E specs of private rooms of the SDK in Docker (`cd packages/sdk && docker-compose run --rm -T -e WORKERS=3 tests-local npx playwright test __tests__/e2e/private`, on an image built from this tree). Verify: both green, with the counts recorded here and the date
+  - 2026-12-04: `pnpm test:pre-push` green (common, openspec, tsc-lint-unit-tests). SDK in Docker: 54 passed. A local run before it found two cases of `private-rooms.spec.ts` red, "Open from the SDK" and "Open from the SDK with capability": they opened a text file, which the SDK no longer opens in the editor since `private-rooms-stand-review-fixes` 1.4, whose E2E suite was not run then. They open the text document of the suite now, and a new case "Format outside the list opened" keeps the text file (commit `36905c78894`). For the same reason the whole E2E suite of the doceditor ran in Docker: 117 passed and one failed, "Report failed, then the editor closed" of `form-field-changes.spec.ts`, which reports form fields and passed 9 of 9 in a repeated run of that spec (171 of 171), a race under three workers
+- [x] 3.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`
+  - 2026-12-04: 63 passed, 0 failed
 
 ## Workflow follow-up
 

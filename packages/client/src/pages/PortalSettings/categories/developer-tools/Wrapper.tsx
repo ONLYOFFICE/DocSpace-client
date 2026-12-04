@@ -55,7 +55,7 @@ import DeveloperToolsHeader from "./DeveloperToolsHeader";
 import HistoryHeader from "./Webhooks/WebhookHistory/sub-components/HistoryHeader";
 import DetailsNavigationHeader from "./Webhooks/WebhookEventDetails/sub-components/DetailsNavigationHeader";
 import OAuthSectionHeader from "./OAuth/OAuthSectionHeader";
-import useDeveloperTools from "./useDeveloperTools";
+import useDeveloperTools, { getDeveloperToolsSection } from "./useDeveloperTools";
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
 
 interface WrapperProps {
@@ -63,11 +63,6 @@ interface WrapperProps {
   webhooksStore?: TStore["webhooksStore"];
   oauthStore?: TStore["oauthStore"];
 }
-
-const getSection = (pathname: string) => {
-  const match = pathname.match(/\/developer-tools\/([^/]+)/);
-  return match ? match[1] : "";
-};
 
 const DeveloperToolsWrapperComponent = observer(
   ({ settingsStore, webhooksStore, oauthStore }: WrapperProps) => {
@@ -89,7 +84,7 @@ const DeveloperToolsWrapperComponent = observer(
     );
 
     useEffect(() => {
-      const currentSection = getSection(location.pathname);
+      const currentSection = getDeveloperToolsSection(location.pathname);
       const previousSection = prevSectionRef.current;
 
       prevSectionRef.current = currentSection;

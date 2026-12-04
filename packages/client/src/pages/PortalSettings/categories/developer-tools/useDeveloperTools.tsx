@@ -46,6 +46,11 @@ import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import WebhooksStore from "SRC_DIR/store/WebhooksStore";
 import OAuthStore from "SRC_DIR/store/OAuthStore";
 
+export const getDeveloperToolsSection = (pathname: string) => {
+  const match = pathname.match(/\/developer-tools\/([^/]+)/);
+  return match ? match[1] : "";
+};
+
 export type UseDeveloperToolsProps = {
   getCSPSettings?: SettingsStore["getCSPSettings"];
   loadWebhooks?: WebhooksStore["loadWebhooks"];
@@ -135,18 +140,15 @@ const useDeveloperTools = ({
 
   const getDeveloperToolsInitialValue = React.useCallback(async () => {
     const actions = [];
+    const section = getDeveloperToolsSection(window.location.pathname);
 
-    if (window.location.pathname.includes("javascript-sdk"))
-      actions.push(getJavascriptSDKData());
+    if (section === "javascript-sdk") actions.push(getJavascriptSDKData());
 
-    if (window.location.pathname.includes("webhooks"))
-      actions.push(getWebhooksData());
+    if (section === "webhooks") actions.push(getWebhooksData());
 
-    if (window.location.pathname.includes("oauth"))
-      actions.push(getOAuthData());
+    if (section === "oauth") actions.push(getOAuthData());
 
-    if (window.location.pathname.includes("api-keys"))
-      actions.push(getKeysData());
+    if (section === "api-keys") actions.push(getKeysData());
 
     await Promise.all(actions);
   }, [

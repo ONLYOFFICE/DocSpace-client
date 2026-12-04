@@ -104,6 +104,13 @@ import { getMetadataTemplates } from "@docspace/shared/api/metadata";
 import { isMetadataRootSupported } from "@docspace/shared/utils/metadata";
 
 import { useContactsFilter } from "./useContacts";
+import {
+  applyLinkedRoomsFilter,
+  dropLinkedRoomChip,
+  fetchLinkedRooms,
+  getLinkedRoomsFilterOptions,
+  getLinkedRoomsSelectedItems,
+} from "./linkedRooms";
 import MetadataFilterSection from "./MetadataFilter";
 import AgentCategories from "./AgentCategories";
 import {
@@ -212,6 +219,11 @@ const SectionFilterContent = ({
   // page, not this section.
   const isAiHubSection = location.pathname.startsWith("/ai-rooms/");
 
+  // The Agents list draws its category row under the filter.
+  const isAgentsList =
+    isAiHubFolder &&
+    getAiWorkspaceListType(location.search) === RoomsType.AiProjectRoom;
+
   // Trash is a single, centralized folder reached from several sections
   // (/files/trash, /rooms/trash, /forms/trash, ...). The "Room" filter only
   // makes sense for Trash opened from a rooms section.
@@ -319,7 +331,8 @@ const SectionFilterContent = ({
       roomsFilter.quotaFilter ||
       (roomsFilter.tags && roomsFilter.tags.length > 0) ||
       roomsFilter.withoutTags ||
-      roomsFilter.hasMetadataFilter()
+      roomsFilter.hasMetadataFilter() ||
+      roomsFilter.hasLinkedRoomsFilter()
     );
   }, [
     isRooms,
@@ -333,6 +346,8 @@ const SectionFilterContent = ({
     roomsFilter.withoutTags,
     roomsFilter.metadataTemplateId,
     roomsFilter.metadataFilters,
+    roomsFilter.skillSetId,
+    roomsFilter.knowledgeBaseId,
   ]);
 
   const {
@@ -402,6 +417,7 @@ const SectionFilterContent = ({
         newFilter.quotaFilter = quota;
 
         applyMetadataFilter(newFilter, getMetadataFilterValue(data));
+        applyLinkedRoomsFilter(newFilter, data);
 
         if (subjectId) {
           newFilter.subjectId = subjectId;
@@ -837,6 +853,10 @@ const SectionFilterContent = ({
 
       const metadataItem = await getMetadataItem(roomsFilter);
       if (metadataItem) filterValues.push(metadataItem);
+
+      if (roomsFilter.hasLinkedRoomsFilter()) {
+        filterValues.push(...(await getLinkedRoomsSelectedItems(roomsFilter)));
+      }
     } else if (!isContactsPage) {
       if (filter.filterType) {
         let label = "";
@@ -960,6 +980,8 @@ const SectionFilterContent = ({
     roomsFilter.excludeSubject,
     roomsFilter.withoutTags,
     roomsFilter.quotaFilter,
+    roomsFilter.skillSetId,
+    roomsFilter.knowledgeBaseId,
     // roomsFilter.withSubfolders,
     // roomsFilter.searchInContent,
     userId,
@@ -1086,11 +1108,17 @@ const SectionFilterContent = ({
 
     let tags = null;
     let providers = [];
+    let linkedRooms = null;
 
     if (!isPublicRoom && isRooms) {
-      const res = await Promise.all([fetchTags(), fetchThirdPartyProviders()]);
+      const res = await Promise.all([
+        fetchTags(),
+        fetchThirdPartyProviders(),
+        isAgentsList ? fetchLinkedRooms() : null,
+      ]);
       tags = res[0];
       providers = res[1];
+      linkedRooms = res[2];
     }
 
     metadataTemplates.current = (await templatesRequest) ?? [];
@@ -1405,6 +1433,16 @@ const SectionFilterContent = ({
       if (!isFormsSection && !isPrivateSection && !isAiHubSection)
         filterOptions.push(...typeOptions);
 
+      if (linkedRooms) {
+        filterOptions.push(
+          ...getLinkedRoomsFilterOptions(
+            t,
+            linkedRooms,
+            !tags?.length && !showThirdPartyFilter,
+          ),
+        );
+      }
+
       if (tags?.length > 0) {
         const tagsOptions = tags.map((tag) => ({
           key: tag,
@@ -1526,6 +1564,7 @@ const SectionFilterContent = ({
     isVisitor,
     isMetadataFilterAvailable,
     hasMetadataFilter,
+    isAgentsList,
     getContactsFilterData,
     getAuthorFilter,
     getSharedByFilter,
@@ -1678,6 +1717,8 @@ const SectionFilterContent = ({
         if (group === METADATA_FILTER_GROUP) {
           dropMetadataChip(newFilter, key);
         }
+
+        dropLinkedRoomChip(newFilter, group);
 
         if (group === FilterGroups.roomFilterType) {
           newFilter.type = null;
@@ -1892,11 +1933,6 @@ const SectionFilterContent = ({
       mainButtonProps={mainButtonProps}
     />
   );
-
-  // The Agents list draws its category row under the filter.
-  const isAgentsList =
-    isAiHubFolder &&
-    getAiWorkspaceListType(location.search) === RoomsType.AiProjectRoom;
 
   if (!isAgentsList) return filterInput;
 

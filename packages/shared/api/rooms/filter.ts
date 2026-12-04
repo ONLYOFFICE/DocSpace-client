@@ -106,6 +106,9 @@ const SUBJECT_OWNER_ID = "subjectOwnerId";
 const PRIVACY_FILTER = "privacyFilter";
 const METADATA_TEMPLATE_ID = "metadataTemplateId";
 const METADATA_FILTERS = "metadataFilters";
+const SKILL_SET_ID = "skillSetId";
+const KNOWLEDGE_BASE_ID = "knowledgeBaseId";
+const LINKED_ROOM_IDS = "linkedRoomIds";
 
 class RoomsFilter {
   page: number;
@@ -153,6 +156,10 @@ class RoomsFilter {
   metadataTemplateId: Nullable<number> = null;
 
   metadataFilters: Nullable<TMetadataFilterCondition[]> = null;
+
+  skillSetId: Nullable<string> = null;
+
+  knowledgeBaseId: Nullable<string> = null;
 
   static getDefault(userId?: string, searchArea: string = DEFAULT_SEARCH_AREA) {
     const defaultFilter = new RoomsFilter(
@@ -308,6 +315,8 @@ class RoomsFilter {
     newFilter.metadataFilters = parseMetadataFilters(
       urlFilter[METADATA_FILTERS],
     );
+    newFilter.skillSetId = (urlFilter[SKILL_SET_ID] as string) || null;
+    newFilter.knowledgeBaseId = (urlFilter[KNOWLEDGE_BASE_ID] as string) || null;
 
     return newFilter;
   }
@@ -423,6 +432,9 @@ class RoomsFilter {
       [METADATA_FILTERS]: this.metadataFilters?.length
         ? this.metadataFilters
         : null,
+      [LINKED_ROOM_IDS]: this.hasLinkedRoomsFilter()
+        ? [this.skillSetId, this.knowledgeBaseId].filter(Boolean)
+        : null,
     };
 
     return toUrlParams(dtoFilter, true);
@@ -479,6 +491,8 @@ class RoomsFilter {
       ...(this.metadataFilters?.length && {
         [METADATA_FILTERS]: this.metadataFilters,
       }),
+      ...(this.skillSetId && { [SKILL_SET_ID]: this.skillSetId }),
+      ...(this.knowledgeBaseId && { [KNOWLEDGE_BASE_ID]: this.knowledgeBaseId }),
       [PAGE]: page + 1,
       [SORT_BY]: sortBy,
       [SORT_ORDER]: sortOrder,
@@ -571,6 +585,10 @@ class RoomsFilter {
     return Boolean(this.metadataTemplateId || this.metadataFilters?.length);
   }
 
+  hasLinkedRoomsFilter() {
+    return Boolean(this.skillSetId || this.knowledgeBaseId);
+  }
+
   /**
    * Whether the room type narrows the list as a filter. In AI Workspace the
    * type picks the list itself (the agents, Skills, Knowledge) and is always
@@ -610,6 +628,8 @@ class RoomsFilter {
     filter.metadataFilters = this.metadataFilters
       ? [...this.metadataFilters]
       : null;
+    filter.skillSetId = this.skillSetId;
+    filter.knowledgeBaseId = this.knowledgeBaseId;
 
     return filter;
   }
@@ -643,6 +663,8 @@ class RoomsFilter {
       this.metadataTemplateId === filter.metadataTemplateId &&
       JSON.stringify(this.metadataFilters ?? null) ===
         JSON.stringify(filter.metadataFilters ?? null) &&
+      this.skillSetId === filter.skillSetId &&
+      this.knowledgeBaseId === filter.knowledgeBaseId &&
       typeEqual &&
       tagsEqual;
 

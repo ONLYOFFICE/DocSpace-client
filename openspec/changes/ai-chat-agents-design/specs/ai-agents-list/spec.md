@@ -117,6 +117,32 @@ Choosing a category SHALL narrow the list to the agents that carry that tag, and
 - **WHEN** the user chooses "Legal" and types "review" in the search
 - **THEN** only the agents tagged "Legal" whose name matches "review" are listed
 
+### Requirement: Skill set and knowledge base groups of the filter
+The filter of the Agents list SHALL offer a group of the skill sets (`Common:SkillSets`) and a group of the knowledge bases (`Common:AIProjectKnowledgeRooms`) the user can see, at most 100 of each kind, each sorted by title, with one item to choose in each group. A group with no room SHALL not be shown. The Skill sets and Knowledge bases lists SHALL not offer these groups.
+
+#### Scenario: Groups of the Agents list
+- **WHEN** the user can see the skill sets "Writing" and "Review" and no knowledge base, and opens the filter of the Agents list
+- **THEN** the filter shows a skill sets group listing "Review" and "Writing", and no knowledge bases group
+
+### Requirement: Filter by skill set and knowledge base
+A chosen room SHALL narrow the Agents list to the agents linked to it, a chosen skill set and knowledge base to the agents linked to both, through `linkedRoomIds` of `GET api/2.0/files/rooms`. The choice SHALL be kept in the page address (`skillSetId`, `knowledgeBaseId`), SHALL combine with the other filters, and SHALL show as a chip named after the room, which removes it.
+
+#### Scenario: One skill set
+- **WHEN** the user chooses the skill set "Review" in the filter
+- **THEN** only the agents linked to "Review" are listed, and a chip "Review" is shown
+
+#### Scenario: A skill set and a knowledge base
+- **WHEN** the user chooses the skill set "Review" and the knowledge base "Contracts"
+- **THEN** only the agents linked to both are listed
+
+#### Scenario: Chip removed
+- **WHEN** the user removes the chip of the knowledge base
+- **THEN** the list is narrowed by the skill set alone
+
+#### Scenario: Agent linked to none
+- **WHEN** no agent the user can see is linked to the chosen skill set
+- **THEN** the empty filter screen of the Agents list is shown
+
 ### Requirement: Agent card
 In the tile view an agent SHALL be a card with its logo and name, its description cut to two lines, an "Open chat" button, the actions menu, and rows for Category (the agent's first tag, when it has one), Model (`Common:AIAgentModel`), Skill sets (`Common:SkillSets`), Knowledge bases and Owner (`Common:Owner`). The owner's name SHALL open the owner's profile.
 

@@ -237,6 +237,10 @@ describe("Agents list categories", () => {
     filter.tags = null;
     filter.filterValue = "review";
     expect(isAgentListNarrowed(filter)).toBe(true);
+
+    filter.filterValue = null;
+    filter.skillSetId = "41";
+    expect(isAgentListNarrowed(filter)).toBe(true);
   });
 
   it("reads every agent the user can see without a tag or a search", () => {

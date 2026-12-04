@@ -2402,7 +2402,8 @@ class FilesStore {
           tags ||
           withoutTags ||
           quotaFilter ||
-          this.roomsFilter.hasMetadataFilter()
+          this.roomsFilter.hasMetadataFilter() ||
+          this.roomsFilter.hasLinkedRoomsFilter()
         : authorType ||
           roomId ||
           search ||

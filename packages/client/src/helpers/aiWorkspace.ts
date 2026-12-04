@@ -357,7 +357,8 @@ export const isAgentListNarrowed = (filter: RoomsFilter): boolean =>
       toTagList(filter.tags).length ||
       filter.withoutTags === true ||
       filter.withoutTags === "true" ||
-      filter.hasMetadataFilter(),
+      filter.hasMetadataFilter() ||
+      filter.hasLinkedRoomsFilter(),
   );
 
 /**

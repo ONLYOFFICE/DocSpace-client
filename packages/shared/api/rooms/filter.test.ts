@@ -71,6 +71,59 @@ describe("RoomsFilter AI Workspace default", () => {
   });
 });
 
+const linkedRoomsFilter = () => {
+  const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+  filter.skillSetId = "41";
+  filter.knowledgeBaseId = "42";
+  return filter;
+};
+
+describe("RoomsFilter linked rooms", () => {
+  it("survive the URL round trip", () => {
+    const restored = RoomsFilter.getFilter(
+      toLocation(linkedRoomsFilter().toUrlParams()),
+    );
+
+    expect(restored?.skillSetId).toBe("41");
+    expect(restored?.knowledgeBaseId).toBe("42");
+  });
+
+  it("go to the API as a repeated linkedRoomIds", () => {
+    const params = new URLSearchParams(linkedRoomsFilter().toApiUrlParams());
+
+    expect(params.getAll("linkedRoomIds")).toEqual(["41", "42"]);
+  });
+
+  it("send only the one that is set", () => {
+    const filter = linkedRoomsFilter();
+    filter.skillSetId = null;
+
+    const params = new URLSearchParams(filter.toApiUrlParams());
+
+    expect(params.getAll("linkedRoomIds")).toEqual(["42"]);
+  });
+
+  it("send nothing without a linked room", () => {
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+    const params = new URLSearchParams(filter.toApiUrlParams());
+
+    expect(filter.hasLinkedRoomsFilter()).toBe(false);
+    expect(params.has("linkedRoomIds")).toBe(false);
+  });
+
+  it("are copied by clone and compared by equals", () => {
+    const filter = linkedRoomsFilter();
+    const copy = filter.clone();
+
+    expect(copy.hasLinkedRoomsFilter()).toBe(true);
+    expect(copy.equals(filter)).toBe(true);
+
+    copy.knowledgeBaseId = null;
+
+    expect(copy.equals(filter)).toBe(false);
+  });
+});
+
 describe("RoomsFilter.hasTypeFilter", () => {
   it("never counts the AI Workspace list type as a filter", () => {
     const agents = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);

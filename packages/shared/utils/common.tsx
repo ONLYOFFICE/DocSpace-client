@@ -1084,7 +1084,10 @@ export const toUrlParams = (
     // added for double employeetype, room type or folder type
     if (
       Array.isArray(item) &&
-      (key === "employeetypes" || key === "type" || key === "folderType")
+      (key === "employeetypes" ||
+        key === "type" ||
+        key === "folderType" ||
+        key === "linkedRoomIds")
     ) {
       for (let i = 0; i < item.length; i += 1) {
         str += `${key}=${encodeURIComponent(item[i])}`;

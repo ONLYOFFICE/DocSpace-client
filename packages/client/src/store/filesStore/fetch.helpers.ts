@@ -857,7 +857,8 @@ export function fetchRoomsImpl(
               tags ||
               withoutTags ||
               filter.quotaFilter ||
-              filter.hasMetadataFilter();
+              filter.hasMetadataFilter() ||
+              filter.hasLinkedRoomsFilter();
 
             if (isFiltered) {
               self.setIsEmptyPage(false);

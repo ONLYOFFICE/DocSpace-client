@@ -44,6 +44,7 @@ export const usePluginFloatingButton = (): Partial<SectionProps> => {
     dispatchMessage,
     getPluginIconUrl,
     removePluginFloatingOperations,
+    markFloatingOperationsLoaded,
   } = useStore("pluginStore");
 
   const {
@@ -58,6 +59,7 @@ export const usePluginFloatingButton = (): Partial<SectionProps> => {
     dispatchMessage,
     getPluginIconUrl,
     removePluginFloatingOperations,
+    markFloatingOperationsLoaded,
   });
 
   return {

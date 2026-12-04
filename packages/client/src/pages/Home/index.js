@@ -225,6 +225,7 @@ const PureHome = observer((props) => {
 
     pluginFloatingOperationsArray,
     removePluginFloatingOperations,
+    markFloatingOperationsLoaded,
     dispatchMessage,
     getPluginIconUrl,
 
@@ -456,6 +457,7 @@ const PureHome = observer((props) => {
     dispatchMessage,
     getPluginIconUrl,
     removePluginFloatingOperations,
+    markFloatingOperationsLoaded,
   });
 
   useSDK({
@@ -1038,6 +1040,7 @@ export const Component = inject(
       dispatchMessage,
       getPluginIconUrl,
       removePluginFloatingOperations,
+      markFloatingOperationsLoaded,
     } = pluginStore;
 
     const withRoomsTabs =
@@ -1215,6 +1218,7 @@ export const Component = inject(
 
       pluginFloatingOperationsArray,
       removePluginFloatingOperations,
+      markFloatingOperationsLoaded,
       dispatchMessage,
       getPluginIconUrl,
 

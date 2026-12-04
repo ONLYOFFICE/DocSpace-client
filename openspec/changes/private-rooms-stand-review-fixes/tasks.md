@@ -24,7 +24,8 @@ Every task is one commit. Before it: `pnpm exec tsc` in each package the task re
 
 - [x] 3.1 Client: the visitor's page passes the browser's time zone to `getCorrectDate` (`PrivateLinkContent.tsx`). Requirement "The visitor's page shows dates in the time zone of the browser". Verify: case "Portal in another time zone" in `PrivateLink.test.tsx`
 - [x] 3.2 Client: a refused proof of a link with a password shows `Common:PrivateLinkWrongPasswordOrAddress` (`pages/PrivateLink/index.tsx`); new key with its `.meta` comment, translated. Requirement "A refused proof of a link with a password names both causes". Verify: cases "Wrong password" and "Address with a changed part after the hash sign" in `PrivateLink.test.tsx`; the visitor E2E that asserts `Common:IncorrectPassword` updated; `cd common/tests && npx vitest run test/locales.test.js`
-- [ ] 3.3 Client: the search field of a private room shows `Files:SearchInOpenFolder` (`pages/Home/Section/Filter/index.js`); new key with its `.meta` comment, translated. Requirement "The search field of a private room names its reach". Verify: an E2E case "Folder of a private room: the search field names the open folder" in the private-room search spec of `packages/client/__tests__`; `cd common/tests && npx vitest run test/locales.test.js`
+- [x] 3.3 Client: the search field of a private room shows `Files:SearchInOpenFolder` (`pages/Home/Section/Filter/index.js`); new key with its `.meta` comment, translated. Requirement "The search field of a private room names its reach". Verify: an E2E case "Folder of a private room: the search field names the open folder" in the private-room search spec of `packages/client/__tests__`; `cd common/tests && npx vitest run test/locales.test.js`
+  - 2026-12-04: the case is an assertion in "Search by decrypted name" of `packages/client/__tests__/private-room-archived.spec.ts`, the spec that covers the client search; it is run with the other E2E specs in 8.1
 
 ## 4. SDK menus
 

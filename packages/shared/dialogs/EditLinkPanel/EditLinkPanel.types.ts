@@ -120,6 +120,8 @@ export interface PasswordAccessBlockProps {
   isPasswordErrorShow: boolean;
   setIsPasswordErrorShow: (value: boolean) => void;
   onChange?: ChangeEventHandler<HTMLInputElement>;
+  /** The link cannot be made without a password: the switch is fixed. */
+  isToggleDisabled?: boolean;
 }
 
 export interface LimitTimeBlockProps {

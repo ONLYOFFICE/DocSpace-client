@@ -1,14 +1,14 @@
 {
   "key_path": "ResetEncryptionKeysFailed",
-  "content": "Failed to reset your encryption identity. Try again later.",
-  "content_en_sha1_hash": "f60ac0f03eb1726a012b2fe07162331c727aaa64",
-  "created_at": "2026-05-24T17:27:37.159Z",
-  "updated_at": "2026-11-19T16:14:54.125Z",
+  "content": "Failed to reset your encryption keys. Try again later.",
+  "content_en_sha1_hash": "3bf6bdf9567d71cf15575ad33792e3198ae25d7b",
+  "created_at": "2026-12-04T10:36:11.836Z",
+  "updated_at": "2026-12-04T10:37:14.652Z",
   "comment": {
-    "text": "Error toast message appearing when the encryption identity reset process fails.",
+    "text": "Error toast when the reset of the user's encryption keys in the Keys management tab of the profile failed. Use the word for an encryption key, not identity or account.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:32:40.788Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-04T10:37:14.652Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

@@ -720,6 +720,8 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
                 setPasswordValue={setPasswordValue}
                 setIsPasswordValid={setIsPasswordValid}
                 onChange={onPasswordAccessChange}
+                // Spec: private-rooms/room-membership, "The password switch of a link that must have a password is disabled"
+                isToggleDisabled={isPasswordRequired}
                 passwordSettings={passwordSettings}
                 isPasswordErrorShow={isPasswordErrorShow}
                 setIsPasswordErrorShow={setIsPasswordErrorShow}

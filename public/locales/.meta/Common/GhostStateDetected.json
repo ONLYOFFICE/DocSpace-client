@@ -1,14 +1,14 @@
 {
   "key_path": "GhostStateDetected",
-  "content": "Your encryption identity on this device cannot unwrap some files. Other members may have changed their keys, or your identity may be out of sync. <0>Open key management</0> to re-verify or reset.",
-  "content_en_sha1_hash": "2426eb509be2c7be2e4f1b24be18cbe8ccb2bc2f",
-  "created_at": "2026-05-24T17:27:28.915Z",
-  "updated_at": "2026-11-27T15:01:39.640Z",
+  "content": "Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open key management</0> to re-verify or reset.",
+  "content_en_sha1_hash": "410a4f51b3686db0d47ebfa01fcb058ab121ea8b",
+  "created_at": "2026-12-04T10:35:22.963Z",
+  "updated_at": "2026-12-04T10:37:14.652Z",
   "comment": {
-    "text": "Warning toast message appearing when encryption identity issues prevent file decryption. The `<0>` tag contains a link to the key management interface.",
+    "text": "Warning toast shown in an end-to-end encrypted room when the user's encryption key on this device cannot open some files. The <0> tag wraps a link to the Keys management tab of the profile and is the start of the last sentence, read as an imperative: open it to verify the key again or reset it. Use the word for an encryption key, not identity.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:55:35.690Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-04T10:37:14.652Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

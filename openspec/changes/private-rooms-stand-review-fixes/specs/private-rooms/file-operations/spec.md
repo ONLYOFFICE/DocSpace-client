@@ -81,15 +81,19 @@ The system SHALL show Files:SearchInOpenFolder as the placeholder of the search 
 - **THEN** the search field shows Common:Search
 
 ### Requirement: A copy or a duplicate of an encrypted file is not reported as an upload
-The system SHALL report the end of a copy of encrypted files, into the same private room or another one, with the texts of a copy (Common:CopyItem, Common:CopyItems), and the end of a duplicate with Common:DuplicateItem. It SHALL NOT show Common:ItemsSuccessfullyUploaded for them.
+The system SHALL report the end of a copy or a duplicate of encrypted files, into the same private room or another one, with Common:FileCopiedCount, and the end of a move of encrypted files out of a private room with Common:FileMovedCount. It SHALL NOT show Common:ItemsSuccessfullyUploaded for them.
 
 #### Scenario: Duplicate
 - **WHEN** the user duplicates an encrypted file and the copy is stored
-- **THEN** Common:DuplicateItem names the file, and no text about uploaded elements is shown
+- **THEN** Common:FileCopiedCount is shown with the count 1, and no text about uploaded elements is shown
 
 #### Scenario: Copy of several files
 - **WHEN** the user copies two encrypted files into a folder of the room and both are stored
-- **THEN** Common:CopyItems is shown with the folder
+- **THEN** Common:FileCopiedCount is shown with the count 2
+
+#### Scenario: Files moved out of a private room
+- **WHEN** the user moves two encrypted files out of a private room and both are stored
+- **THEN** Common:FileMovedCount is shown with the count 2
 
 #### Scenario: Upload from the device
 - **WHEN** the user uploads a file from the device into a private room

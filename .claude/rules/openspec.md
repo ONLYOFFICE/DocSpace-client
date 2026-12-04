@@ -37,6 +37,6 @@ are in `openspec/config.yaml`.
   version fixes them; tell the user in the conversation (`openspec/config.yaml`,
   "Security defects").
 - Validate before a push that touches `openspec/**`:
-  `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` (the pre-push gate
+  `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (the pre-push gate
   runs it too). `pnpm test:openspec` (the "Test OpenSpec specs" button) runs it
   together with `coverage.mjs stale` and `lint`, which no gate runs.

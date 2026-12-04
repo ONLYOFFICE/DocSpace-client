@@ -58,7 +58,7 @@ Workflow:
    describe behaviour that is not on the branch yet.
 3. A bug fix that changes observable behaviour still goes through a change,
    even a small one; a pure refactor sets `skip_specs: true`.
-4. `npx -y @fission-ai/openspec@latest validate --all --strict` must pass
+4. `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` must pass
    before a push that touches `openspec/`. The pre-push gate runs it for such
    a push with the version pinned in `lefthook.yml` (see CLAUDE.md, "Git
    hooks"); run it yourself before committing a task so the push does not

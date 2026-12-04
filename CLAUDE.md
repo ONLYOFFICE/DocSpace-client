@@ -157,7 +157,7 @@ commands, any failure aborts the push:
    type checking and Biome for all of them, unit tests for shared, client
    (incl. store tests), sdk and doceditor
 3. only when the pushed commits touch `openspec/**`:
-   `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` — every
+   `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` — every
    OpenSpec change and main spec, not only the ones you touched, so another
    team's broken artifact blocks your push too. The CLI is not a repo
    dependency: the first such push downloads the pinned version and needs

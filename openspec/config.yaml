@@ -176,7 +176,7 @@ rules:
     - "Keep the pre-push gate in mind: tsc, biome, locale tests, shared/client/sdk unit tests must stay green."
     - For every requirement the change modifies, add a task to update the tests its verification.md rows cite and the rows themselves.
     - For every new requirement, add a task for a test (E2E or unit) and its verification.md row; a requirement no test can reach gets a CODE-ONLY row saying why.
-    - "End with a task to run `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`."
+    - "End with a task to run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`."
 
 operations:
   apply:

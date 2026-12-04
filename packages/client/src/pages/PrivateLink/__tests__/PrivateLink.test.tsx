@@ -73,6 +73,8 @@ const store = vi.hoisted(() => ({
   getIcon: () => "file.svg",
   getFolderIcon: () => "folder.svg",
   setFilesSettings: vi.fn(),
+  extsWebEncrypt: [".docx", ".odt"] as string[],
+  extsMustConvert: [".odt"] as string[],
 }));
 vi.mock("SRC_DIR/store/useStore", () => ({ useStore: () => store }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -184,6 +186,48 @@ describe("A visitor opens an external link without an account", () => {
     expect(open.mock.calls[0][0]).toContain(
       "/doceditor?fileid=21&share=k&action=view",
     );
+    open.mockRestore();
+  });
+
+  it("Supported document", async () => {
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.docx"));
+
+    expect(triggerFileDownload).not.toHaveBeenCalled();
+  });
+
+  it("Document of another format", async () => {
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    visitor.readVisitorFileName.mockResolvedValue("Report.odt");
+    visitor.decryptVisitorFile.mockResolvedValue({
+      success: true,
+      file: new File(["x"], "Report.odt"),
+    });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.odt"));
+
+    await waitFor(() => expect(triggerFileDownload).toHaveBeenCalled());
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
+
+  it("Settings not read", async () => {
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    const list = store.extsWebEncrypt;
+    store.extsWebEncrypt = [];
+    visitor.decryptVisitorFile.mockResolvedValue({
+      success: true,
+      file: new File(["x"], "Report.docx"),
+    });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.docx"));
+
+    await waitFor(() => expect(triggerFileDownload).toHaveBeenCalled());
+    expect(open).not.toHaveBeenCalled();
+    store.extsWebEncrypt = list;
     open.mockRestore();
   });
 

@@ -43,9 +43,9 @@ import {
 } from "./private-context-options";
 
 describe("getPrivateFileContextOptions", () => {
-  it("Encrypted file that must be converted: no open or preview entry", () => {
+  it("Encrypted file that must be converted, Menu of a file of a format outside the list: no open or preview entry", () => {
     const options = getPrivateFileContextOptions({
-      mustConvert: true,
+      notOpenable: true,
       hasKeys: true,
     });
 

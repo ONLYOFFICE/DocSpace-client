@@ -107,16 +107,17 @@ const PRIVATE_FILE_CONTEXT_OPTIONS = new Map<string, ReadonlySet<string>>();
 
 // Spec: private-rooms/sdk-surface, "Archive page follows private-room rules"
 export const getPrivateFileContextOptions = ({
-  mustConvert,
+  notOpenable,
   hasKeys,
 }: {
-  mustConvert?: boolean;
+  /** getEncryptedOpenRefusal of the file is not null. */
+  notOpenable?: boolean;
   hasKeys: boolean;
 }): ReadonlySet<string> => {
-  const key = `${!!mustConvert}:${hasKeys}`;
+  const key = `${!!notOpenable}:${hasKeys}`;
   let options = PRIVATE_FILE_CONTEXT_OPTIONS.get(key);
   if (!options) {
-    options = offeredWithout(getEncryptedFileWithheld({ notOpenable: mustConvert, hasKeys }));
+    options = offeredWithout(getEncryptedFileWithheld({ notOpenable, hasKeys }));
     PRIVATE_FILE_CONTEXT_OPTIONS.set(key, options);
   }
   return options;

@@ -64,7 +64,7 @@ export const usePluginCards = (): (CardProps & { id: string })[] => {
     const { description, buttonLabel, onClick } = developerToolsCard;
 
     return {
-      id: `plugin-${key}`,
+      id: `plugin_${key}`,
       icon: <ReactSVG src={icon} />,
       title: label,
       description: description ?? "",

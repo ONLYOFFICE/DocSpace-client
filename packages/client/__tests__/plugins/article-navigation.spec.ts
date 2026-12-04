@@ -376,7 +376,7 @@ export default {
 `;
 
 const devToolsCard = (page: Page, key: string) =>
-  page.getByTestId(`developer-tools-card-plugin-${key}`);
+  page.getByTestId(`developer_tools_card_plugin_${key}`);
 
 test.describe("Article Navigation in Developer Tools", () => {
   test.beforeEach(({ mockRequest }) => {

@@ -58,7 +58,7 @@ import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
 import { makeRoomLink, roomContentResponse } from "../files/roomLinks";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
 import { rootResolve } from "../files/root";
-import { PATH_GROUPS } from "../people/groups";
+import { PATH_GROUP, PATH_GROUPS } from "../people/groups";
 import { PATH_PEOPLE_LIST } from "../people/list";
 import { PATH_DELETE_USER, successSelf } from "../people/self";
 import type { RoomMember } from "../rooms/roomMembers";
@@ -143,6 +143,11 @@ const person = (
     activationStatus: pending ? 2 : 1,
     usedSpace,
     groups,
+    // Joined over last year, the owner first; an invitation has no date yet.
+    registrationDate: pending
+      ? undefined
+      : `2025-${String(1 + index).padStart(2, "0")}-14T09:00:00.000Z`,
+    workFrom: `2025-${String(1 + index).padStart(2, "0")}-14T09:00:00.000Z`,
     profileUrl: `${BASE_URL}/accounts/people/filter?search=${encodeURIComponent(email)}`,
   };
 };
@@ -190,7 +195,8 @@ export const designPeopleListHandler = (port: string) =>
   http.get(url(port, PATH_PEOPLE_LIST), ({ request }) => {
     const query = new URL(request.url).searchParams;
     const area = query.get("area");
-    const group = query.get("group");
+    // The client's filter is `group`; the request it sends names it `groupId`.
+    const group = query.get("groupId") ?? query.get("group");
 
     const items = designPeople.filter((user) => {
       if (area === "guests" && !user.isVisitor) return false;
@@ -210,6 +216,18 @@ export const designGroupsHandler = (port: string) =>
       total: designGroups.length,
     }),
   );
+
+/** One group, its members included, as its own page asks for it. */
+export const designGroupHandler = (port: string) =>
+  http.get(url(port, PATH_GROUP), ({ params }) => {
+    const group = designGroups.find(({ id }) => id === params.groupId);
+    if (!group) return undefined;
+
+    const members = designPeople.filter(({ groups }) =>
+      groups.some(({ id }) => id === group.id),
+    );
+    return Response.json({ response: { ...group, members } });
+  });
 
 // ---------- rooms ----------
 
@@ -845,5 +863,6 @@ export const designReferenceHandlers = (port: string) => [
   designSelfHandler(port),
   designPeopleListHandler(port),
   designGroupsHandler(port),
+  designGroupHandler(port),
   designRoomListHandler(port),
 ];

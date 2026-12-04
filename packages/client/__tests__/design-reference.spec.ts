@@ -605,3 +605,104 @@ test("18 Form filling room", async ({ page, baseUrl, mockRequest }) => {
 
   await capture(page, "18-form-filling-room.png");
 });
+
+// ---------- People ----------
+
+/** A person's row in the contacts table, found by name. */
+const personRow = (page: Page, name: string) =>
+  page
+    .getByTestId("table-body")
+    .locator('[data-testid*="_row_"]')
+    .filter({ hasText: name })
+    .first();
+
+test("31 People: groups", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/accounts/groups/filter`);
+  await expect(page.getByTestId("contacts_table_groups_row_0")).toBeVisible();
+
+  await capture(page, "31-people-groups.png");
+});
+
+test("32 People: guests", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/accounts/guests/filter`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "32-people-guests.png");
+});
+
+test("33 Profile", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/profile/login`);
+  await expect(page.getByTestId("main-profile")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+
+  await capture(page, "33-profile.png");
+});
+
+test("34 Profile: notifications", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/profile/notifications`);
+  await expect(page.getByTestId("main-profile")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+
+  await capture(page, "34-profile-notifications.png");
+});
+
+test("35 Profile menu", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${PEOPLE_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+  await page.getByTestId("profile_user_icon_button").click();
+  await expect(page.getByTestId("user-menu-profile")).toBeVisible();
+
+  await capture(page, "35-profile-menu.png");
+});
+
+test("103 People: invite menu", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${PEOPLE_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+  await page.getByTestId("main-button").click();
+  await expect(page.getByTestId("collaborator")).toBeVisible();
+
+  await capture(page, "103-people-invite-menu.png");
+});
+
+test("105 People: change type", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${PEOPLE_URL}`);
+  const row = personRow(page, "Sophia Reed");
+  await expect(row).toBeVisible();
+  // On a desktop the type is a drop-down in the row's Type column; the row
+  // menu offers it only on a phone.
+  await row.getByText("User", { exact: true }).click();
+  await page.waitForTimeout(500);
+
+  await capture(page, "105-people-change-type.png");
+});
+
+test("106 People: a room admin's profile", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${PEOPLE_URL}`);
+  const row = personRow(page, "Noah Foster");
+  await expect(row).toBeVisible();
+  await row.click();
+  const panel = page.locator(".info-panel-scroll");
+  if (!(await panel.isVisible().catch(() => false)))
+    await page.locator(".info-panel-toggle").click();
+  await expect(panel).toContainText("Noah Foster");
+
+  await capture(page, "106-people-profile-info.png");
+});
+
+test("107 People: a group's members", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/accounts/groups/dr-group-marketing/filter`);
+  // The group's own page lists its members only: Sophia Reed, not Ethan Brooks.
+  await expect(personRow(page, "Sophia Reed")).toBeVisible();
+  await expect(personRow(page, "Ethan Brooks")).toBeHidden();
+
+  await capture(page, "107-group-members.png");
+});
+
+test("108 People: add group", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/accounts/groups/filter`);
+  await expect(page.getByTestId("contacts_table_groups_row_0")).toBeVisible();
+  await page.getByTestId("main-button").click();
+  await expect(page.getByTestId("create_edit_group_name")).toBeVisible();
+
+  await capture(page, "108-create-group-dialog.png");
+});

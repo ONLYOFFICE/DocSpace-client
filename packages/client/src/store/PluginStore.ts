@@ -2483,6 +2483,11 @@ class PluginStore {
           description:
             value.dashboardCard.description ?? plugin.descriptionLocale,
         },
+        developerToolsCard: value.developerToolsCard && {
+          ...value.developerToolsCard,
+          description:
+            value.developerToolsCard.description ?? plugin.descriptionLocale,
+        },
       });
     }
 

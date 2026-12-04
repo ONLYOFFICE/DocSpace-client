@@ -49,7 +49,7 @@ import type { CardProps } from "./card";
 
 export const usePluginCards = (): (CardProps & { id: string })[] => {
   const { t } = useTranslation(["Common"]);
-  const { articleNavigationItemsList, pluginList, dispatchMessage } =
+  const { articleNavigationItemsList, dispatchMessage } =
     useStore("pluginStore");
 
   return (articleNavigationItemsList ?? []).flatMap(({ key, value }) => {
@@ -67,11 +67,7 @@ export const usePluginCards = (): (CardProps & { id: string })[] => {
       id: `plugin-${key}`,
       icon: <ReactSVG src={icon} />,
       title: label,
-      description:
-        description ??
-        pluginList.find((plugin) => plugin.name === pluginName)
-          ?.descriptionLocale ??
-        "",
+      description: description ?? "",
       url: getPluginSectionPath(Section.DeveloperTools, key),
       color: globalColors.lightBlueMain,
       linkTitle: buttonLabel ?? t("Common:Open"),

@@ -502,7 +502,7 @@ The system SHALL, before it asks the server to transfer a private room to a veri
 - **THEN** no unlock is asked, no file is read and the transfer is asked at once
 
 ### Requirement: Groups and guests are not members of a private room
-The system SHALL NOT make a group or a guest a member of a private room in this version. The server refuses a group's share with 403, because its key check finds no encryption key for a group, and it refuses a guest the same way, because a guest cannot store an encryption key. The invite panels offer neither.
+The system SHALL NOT make a group or a guest a member of a private room in this version. The server refuses a group's share with 403 by a rule of its own, and it refuses a guest because a guest cannot store an encryption key. The invite panels offer neither.
 
 #### Scenario: Group shared with a private room
 - **WHEN** a group is sent in the share request of a private room
@@ -515,29 +515,6 @@ The system SHALL NOT make a group or a guest a member of a private room in this 
 #### Scenario: Guest tries to store a key
 - **WHEN** a guest submits an encryption key pair
 - **THEN** the server refuses it with 403 and stores nothing
-
-### Requirement: Refused access change in a private room is explained
-The system SHALL show Common:EncryptedAccessChangeRefused when the server refuses with 403 a member's leave, a member's removal or a member's role change in a private room, and MUST NOT show the server's own message text for it. A refusal in a room that is not private, and a failure that is not a 403, SHALL be shown as before.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown once, the member stays in the room, and no text of the server appears
-
-#### Scenario: Removal refused
-- **WHEN** a manager removes a member of a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member stays listed, and no text of the server appears
-
-#### Scenario: Role change refused
-- **WHEN** a manager changes the role of a member of a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member keeps the former role, and no text of the server appears
-
-#### Scenario: Leave after an owner change refused
-- **WHEN** the owner hands a private room over with the leave option and the server answers 403 to the leave
-- **THEN** Common:EncryptedAccessChangeRefused is shown once and no second error follows it
-
-#### Scenario: Refusal in an ordinary room
-- **WHEN** the server answers 403 to a role change in a room that is not private
-- **THEN** the failure is shown as it is for any room, and Common:EncryptedAccessChangeRefused is not shown
 
 ### Requirement: Leave dialog closes after a refused leave of a private room
 The system SHALL close the leave dialog when the server refuses with 403 the leave of a private room, since confirming again cannot succeed. After any other failure of a leave the dialog SHALL stay open, with its buttons enabled, so the user can try again.
@@ -961,3 +938,33 @@ The system SHALL NOT mark a file or a folder of an archived private room with th
 #### Scenario: Archived room with a link
 - **WHEN** the same member looks at the archived room that held a link
 - **THEN** the room carries the mark, and the mark opens the list of its links
+
+### Requirement: Refused change of an account that owns private rooms is explained
+The system SHALL show a text of its own, and not the server's message, when the server refuses to disable an account or to turn it into a guest because of the private rooms the account owns. A failure of another kind SHALL be shown as before.
+
+#### Scenario: Deactivated owner
+- **WHEN** an administrator disables one or several accounts in the accounts list and the server refuses because one of them owns a private room
+- **THEN** Common:PrivateRoomOwnerCannotBeDisabled is shown once and no account is shown as disabled
+
+#### Scenario: Owner removes the own profile
+- **WHEN** the owner of a private room confirms the removal of the own profile and the server refuses for that room
+- **THEN** Common:PrivateRoomOwnerCannotBeDisabled is shown on the confirmation page and the profile stays
+
+#### Scenario: Refused for a private room
+- **WHEN** an administrator turns the owner of a private room into a guest and the server refuses because the user who would take the rooms cannot open them
+- **THEN** Common:PrivateRoomsCannotPassToUser is shown and the type is not changed
+
+#### Scenario: Another failure
+- **WHEN** the same request fails for another reason
+- **THEN** the failure is shown as it was before, and neither text is shown
+
+### Requirement: Private rooms left with an account are named
+The system SHALL tell the administrator, when a reassignment of a user's data ends, that private rooms stayed with the account, and who can hand such a room over, when the server names rooms it left there.
+
+#### Scenario: Private rooms kept
+- **WHEN** the reassignment of a user's data ends and its progress names private rooms left with the account
+- **THEN** Common:PrivateRoomsKeptWithAccount is shown in place of the message of success
+
+#### Scenario: Every private room moved
+- **WHEN** the reassignment ends and its progress names no room, with an empty list or with none
+- **THEN** the message of success is shown as before

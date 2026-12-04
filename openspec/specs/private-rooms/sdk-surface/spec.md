@@ -672,25 +672,6 @@ The SDK SHALL refuse to start private room creation when its files settings repo
 - **WHEN** the server refuses the creation of a private room because the Document Server cannot encrypt
 - **THEN** Common:PrivateRoomDocServiceNotSupported is shown instead of the server's message
 
-### Requirement: SDK explains a refused access change in a private room
-The SDK SHALL show Common:EncryptedAccessChangeRefused when the server refuses with 403 a leave, a member's removal or a member's role change in a private room, MUST NOT show the server's own message text for it, and SHALL close its leave dialog after a refused leave, as the client does. A leave refused after an owner change SHALL close the owner-change dialog, since the transfer took place. Any other failure SHALL be shown as before, the leave dialog staying open.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the dialog closes, and no text of the server appears
-
-#### Scenario: Removal or role change refused
-- **WHEN** a manager removes a member of a private room or changes the member's role in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member stays as listed, and no text of the server appears
-
-#### Scenario: Leave fails for another reason
-- **WHEN** a member confirms leaving a private room in the SDK and the request fails without a 403
-- **THEN** the failure is shown and the dialog stays open
-
-#### Scenario: Leave after an owner change refused
-- **WHEN** the owner hands a private room over in the SDK with the leave option and the server answers 403 to the leave
-- **THEN** Common:EncryptedAccessChangeRefused is shown once, the owner-change dialog closes, the room shows its new owner, and no text of the server appears
-
 ### Requirement: SDK reads pending access from the server
 The SDK SHALL read the room's missing file keys from the server whenever its private members list loads for a user who may invite into the room or edit its members, and SHALL show the listed members as pending access, as the client does.
 

@@ -120,10 +120,25 @@ The server SHALL refuse to store a version comment for an encrypted file, since 
 - **WHEN** a version comment is sent for a file of a private room
 - **THEN** the server refuses and stores nothing
 
+### Requirement: Private rooms of a removed or reassigned account
+When the data of a user is removed or reassigned, the server SHALL give a private room of that user to the user who takes the data when that user holds an encryption key, else to the portal owner when the portal owner holds one, and SHALL otherwise leave it with the user; the progress of the operation SHALL name the rooms that stayed in `keptPrivateRoomIds`.
+
+#### Scenario: Rooms of a deleted user
+- **WHEN** the rooms of a user being deleted are reassigned to a user with keys who lacks entries
+- **THEN** the reassignment completes
+
+#### Scenario: Rooms of a deleted user reassigned to a user without keys
+- **WHEN** the rooms of a user being deleted are reassigned to a user without encryption keys, and the portal owner holds one
+- **THEN** the private rooms belong to the portal owner, and `keptPrivateRoomIds` of the progress is empty
+
+#### Scenario: Nobody can take the rooms
+- **WHEN** the data of a user is removed or reassigned and neither the user who takes it nor the portal owner holds an encryption key
+- **THEN** the private rooms stay with the user and `keptPrivateRoomIds` of the progress holds their ids
+
 ## MODIFIED Requirements
 
 ### Requirement: File public keys
-The server SHALL return, for one file in a private room, active or archived, the keys of every user holding a share record of their own (not a group or a link) on the file or on any folder above it up to the room, plus the room's owner; it SHALL NOT return a user who no longer has access to the room, the file's creator included. It SHALL skip users without stored keys or a public key, keep the private half only on the caller's entries, and answer 415 outside a private room. Existing access entries are not consulted.
+The server SHALL return, for one file in a private room, active or archived, the keys of every user holding a share record of their own (not a group or a link) on the file or on a folder above it up to the room, plus the room's owner; it SHALL NOT return a user without access to the room, the file's creator included. It SHALL skip users without stored keys, keep the private half only on the caller's entries, and answer 415 outside a private room. Access entries are not consulted.
 
 #### Scenario: Keys of a file
 - **WHEN** a reader of the file requests its public keys
@@ -142,7 +157,7 @@ The server SHALL return, for one file in a private room, active or archived, the
 - **THEN** the creator's keys MUST NOT be in the answer
 
 ### Requirement: Owner change requires the new owner's keys
-The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and SHALL refuse with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included; the missing files are read through the missing-file-keys request. It SHALL let a DocSpace admin who is a member of a private room, in any role, change its owner, and SHALL refuse an administrator who is not a member. When the data of a user is removed or reassigned, a private room of that user SHALL go to the user who takes the data when that user holds an encryption key, else to the portal owner when the portal owner holds one, and SHALL otherwise stay with the user; the progress of the operation SHALL name the rooms that stayed in `keptPrivateRoomIds`.
+The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included. It SHALL let a DocSpace admin who is a member of the room change its owner and SHALL refuse one who is not.
 
 #### Scenario: New owner without keys
 - **WHEN** ownership of a private room is given to a user without keys
@@ -164,18 +179,6 @@ The server SHALL refuse with 403 an ownership change of a private room when the 
 - **WHEN** an owner whose own key set is empty gives the room to a user with keys
 - **THEN** the change succeeds, since keys are demanded only of a user who first gets access
 
-#### Scenario: Rooms of a deleted user
-- **WHEN** the rooms of a user being deleted are reassigned to a user with keys who lacks entries
-- **THEN** the reassignment completes
-
-#### Scenario: Rooms of a deleted user reassigned to a user without keys
-- **WHEN** the rooms of a user being deleted are reassigned to a user without encryption keys, and the portal owner holds one
-- **THEN** the private rooms belong to the portal owner, and `keptPrivateRoomIds` of the progress is empty
-
-#### Scenario: Nobody can take the rooms
-- **WHEN** the data of a user is removed or reassigned and neither the user who takes it nor the portal owner holds an encryption key
-- **THEN** the private rooms stay with the user and `keptPrivateRoomIds` of the progress holds their ids
-
 #### Scenario: Administrator who is a member hands a room over
 - **WHEN** a DocSpace admin who is a member of a private room gives it to a user with keys who holds an access entry on every encrypted file
 - **THEN** the room owner changes, and the room reports the right to change the owner to that administrator
@@ -185,7 +188,7 @@ The server SHALL refuse with 403 an ownership change of a private room when the 
 - **THEN** the server answers 403
 
 ### Requirement: File rights reported to the owner of a private room
-The server SHALL report on a file of an active private room, to the room's owner, the comment and review rights as granted, and SHALL deny the rights of operations that do not work on encrypted content: rename, the history rights, lock, copy-link, custom-filter, form-gallery, form filling, AI, conversion, embedding and vectorization. It SHALL deny the AI right on a private room. It SHALL deny rename, the history rights, lock, copy-link, custom-filter and form-gallery on an encrypted file in an archived private room as well.
+The server SHALL report on a file of an active private room, to the room's owner, the comment and review rights as granted, and SHALL deny the rights of operations that do not work on encrypted content: rename, the history rights, lock, copy-link, custom-filter, form-gallery, form filling, AI, conversion, embedding and vectorization. It SHALL deny the AI right on a private room, and the first six of these on an encrypted file in an archived private room as well.
 
 #### Scenario: Spreadsheet in an active private room
 - **WHEN** the owner of an active private room lists an encrypted spreadsheet in it
@@ -208,7 +211,7 @@ The server SHALL report on a file of an active private room, to the room's owner
 - **THEN** the room reports CanUseAi as false
 
 ### Requirement: The E2E rooms app gates private rooms
-The server SHALL serve private rooms only while the E2E rooms app of the portal is on. While the app is off, `GET files/@private` answers 404, the root folders request leaves the Private root out, no rooms listing holds a private room whatever area or filter it names, the creation of a private room is refused with 403, and a request that names an existing private room, a folder or a file of it by id is refused: its content, its download, its opening in the editors, its members and share changes, and the keys of the room and of its files. The routes of the caller's own encryption key pair SHALL NOT depend on the app. Switching the app off SHALL NOT delete anything: with the app on again the rooms, their files, their members and their keys are as they were.
+The server SHALL serve private rooms only while the E2E rooms app of the portal is on. While it is off, `GET files/@private` answers 404, the root folders request leaves the Private root out, no rooms listing holds a private room, the creation of one is refused with 403, and a request that names a private room, a folder or a file of it by id is refused. The routes of the caller's own encryption key pair SHALL NOT depend on the app. Switching the app off SHALL NOT delete anything.
 
 #### Scenario: App off, section requested
 - **WHEN** the E2E rooms app is off and a client requests `GET files/@private`

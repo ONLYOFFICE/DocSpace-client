@@ -265,11 +265,11 @@ The server SHALL NOT expose endpoints for administrative key recovery or for SCI
 - **THEN** the server answers 404 because no such route exists
 
 ### Requirement: Client calls without a server route
-The client SHALL NOT depend on the privacy availability request, the per-file privacy access request used by the desktop path, or the privacy settings read and write; none of these route templates exists on the server and the calls remain in the client API module without a caller or with the desktop-only caller.
+The client SHALL NOT depend on the per-file privacy access request used by the desktop path: that route template does not exist on the server, and the call remains in the client API module with the desktop-only caller. The client API modules SHALL hold no request for the privacy availability or for the privacy settings, which the server never had.
 
-#### Scenario: Privacy availability call
-- **WHEN** the privacy availability request is sent
-- **THEN** the server answers 404
+#### Scenario: Requests the server never had
+- **WHEN** the client API modules are inspected
+- **THEN** no request targets the privacy availability route or the privacy settings route
 
 #### Scenario: Desktop per-file access call
 - **WHEN** the desktop path requests per-file privacy access

@@ -439,49 +439,54 @@ jobs:
             echo "✅ All tests passed."
           fi
 
-  # Playwright Client tests
+  # Playwright Client tests, split into shards that run in parallel
   playwright-client:
-    name: "Client e2e tests"
+    name: "Client e2e tests (shard ${{ matrix.shard }}/4)"
     runs-on: ubuntu-latest
     needs: [changes, static-analysis-and-tests]
     if: always() && (needs.changes.outputs.playwright_client == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           path: "."
       - name: Cleanup existing containers
-        run: docker rm -f playwright-client-${{ github.run_id }} 2>/dev/null || true
+        run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} 2>/dev/null || true
       - name: Build test image
         run: docker compose -f packages/client/compose.yaml build tests-ci
       - name: Run Client e2e tests
         id: run-tests
         run: |
           docker run \
-            --name playwright-client-${{ github.run_id }} \
+            --name playwright-client-${{ github.run_id }}-${{ matrix.shard }} \
             -e CI=true \
+            -e PLAYWRIGHT_BLOB_OUTPUT_DIR=/app/blob-report \
             -e GITHUB_WORKFLOW="${{ github.workflow }}" \
             -e GITHUB_RUN_ID="${{ github.run_id }}" \
             -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
             client-tests \
-            pnpm exec playwright test --workers=4 --retries=0
+            pnpm exec playwright test --workers=4 --retries=0 --shard=${{ matrix.shard }}/4 --reporter=blob
         continue-on-error: true
-      - name: Extract Playwright report
+      - name: Extract blob report
         if: always()
         run: |
-          mkdir -p playwright-report/client
-          docker cp playwright-client-${{ github.run_id }}:/app/playwright-report/client/. playwright-report/client/ || echo "Warning: No playwright report found"
+          mkdir -p blob-report
+          docker cp playwright-client-${{ github.run_id }}-${{ matrix.shard }}:/app/blob-report/. blob-report/ || echo "Warning: No blob report found"
       - name: Cleanup containers
         if: always()
-        run: docker rm -f playwright-client-${{ github.run_id }} || true
-      - name: Upload Playwright report
+        run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} || true
+      - name: Upload blob report
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report-client
-          path: playwright-report/client/
-          retention-days: 7
+          name: blob-report-client-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 1
           if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
@@ -491,11 +496,43 @@ jobs:
             exit 1
           fi
 
+  # Merge the client shard reports into one HTML report
+  playwright-client-report:
+    name: "Client e2e report"
+    runs-on: ubuntu-latest
+    needs: [playwright-client]
+    if: always() && needs.playwright-client.result != 'skipped'
+    timeout-minutes: 10
+    steps:
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Download blob reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blob-report-client-*
+          path: all-blob-reports
+          merge-multiple: true
+      - name: Merge reports
+        run: npx -y @playwright/test@1.58.1 merge-reports --reporter html ./all-blob-reports
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/client
+          PLAYWRIGHT_HTML_OPEN: never
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-client
+          path: playwright-report/client/
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Playwright Login tests
   playwright-login:
     name: "Login e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-client]
+    needs: [changes, static-analysis-and-tests]
     if: always() && (needs.changes.outputs.playwright_login == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
     timeout-minutes: 15
     steps:
@@ -547,7 +584,7 @@ jobs:
   playwright-doceditor:
     name: "Doceditor e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-login]
+    needs: [changes, static-analysis-and-tests]
     if: always() && (needs.changes.outputs.playwright_doceditor == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
     timeout-minutes: 15
     steps:
@@ -599,7 +636,7 @@ jobs:
   playwright-sdk:
     name: "SDK e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-doceditor]
+    needs: [changes, static-analysis-and-tests]
     if: always() && (needs.changes.outputs.playwright_sdk == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
     timeout-minutes: 15
     steps:
@@ -651,7 +688,7 @@ jobs:
   playwright-management:
     name: "Management e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-sdk]
+    needs: [changes, static-analysis-and-tests]
     if: always() && (needs.changes.outputs.playwright_management == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
     timeout-minutes: 15
     steps:

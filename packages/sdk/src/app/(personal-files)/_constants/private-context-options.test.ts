@@ -55,6 +55,15 @@ describe("getPrivateFileContextOptions", () => {
     expect(options.has(C.downloadEncrypted)).toBe(true);
   });
 
+  // Spec: private-rooms/sdk-surface, "SDK offers no editing entry for an encrypted file"
+  it("Document the user may edit: preview is offered and edit is not", () => {
+    const options = getPrivateFileContextOptions({ hasKeys: true });
+
+    expect(options.has(C.preview)).toBe(true);
+    expect(options.has(C.edit)).toBe(false);
+    expect(options.has(C.editPDF)).toBe(false);
+  });
+
   it("Archived private room opened: copy, download without decryption and preview as in an active room", () => {
     const options = getPrivateFileContextOptions({ hasKeys: true });
 

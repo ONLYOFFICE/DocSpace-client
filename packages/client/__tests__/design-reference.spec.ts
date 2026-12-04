@@ -78,6 +78,8 @@ import { ShareAccessRights } from "@docspace/shared/enums";
 
 import {
   DESIGN_ROOM,
+  DESIGN_VIEWER,
+  designViewerHandlers,
   designAccessPortalHandlers,
   designApiKeysHandlers,
   designAuditLifetimeHandler,
@@ -340,9 +342,10 @@ const openRoom = async (
   mockRequest: WorkerFixture,
   roomId: number,
   section?: string,
+  viewer?: number,
 ) => {
   mockRequest.use(
-    designRoomContentHandler(TEST_PORT, roomId),
+    designRoomContentHandler(TEST_PORT, roomId, viewer),
     designRoomMembersHandler(TEST_PORT, roomId),
     designRoomHistoryHandler(TEST_PORT, roomId),
   );
@@ -1088,4 +1091,104 @@ test("74 Developer Tools: API keys", async ({ page, baseUrl, mockRequest }) => {
   );
   await expect(page.getByText("Reporting integration")).toBeVisible();
   await capture(page, "74-devtools-api-keys.png");
+});
+
+// ---------- a member's view ----------
+
+/** Signs Ethan Brooks in instead of the owner: a User, e-mail not activated. */
+const asViewer = (mockRequest: WorkerFixture) =>
+  mockRequest.use(...designViewerHandlers(TEST_PORT));
+
+test("120 Member: home", async ({ page, baseUrl, mockRequest }) => {
+  asViewer(mockRequest);
+  await page.goto(`${baseUrl}/dashboard`);
+  await expect(page.locator('[data-tour-id="dashboard-create"]')).toBeVisible({
+    timeout: 15_000,
+  });
+  await page.waitForLoadState("networkidle");
+
+  await capture(page, "120-viewer-home.png");
+});
+
+test("121 Member: rooms list", async ({ page, baseUrl, mockRequest }) => {
+  asViewer(mockRequest);
+  await page.goto(`${baseUrl}${ROOMS_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "121-viewer-rooms-list.png");
+});
+
+test("122 Member: a room as its Viewer", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  asViewer(mockRequest);
+  await openRoom(
+    page,
+    baseUrl,
+    mockRequest,
+    DESIGN_ROOM.q4Campaign,
+    undefined,
+    DESIGN_VIEWER,
+  );
+  await closeInfoPanel(page);
+
+  await capture(page, "122-viewer-room-q4-read-only.png");
+});
+
+test("123 Member: a form filling room as its filler", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  asViewer(mockRequest);
+  await openRoom(
+    page,
+    baseUrl,
+    mockRequest,
+    DESIGN_ROOM.onboardingForms,
+    "forms",
+    DESIGN_VIEWER,
+  );
+  await closeInfoPanel(page);
+
+  await capture(page, "123-viewer-forms-room-filler.png");
+});
+
+test("124 Member: Files before the e-mail is activated", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  asViewer(mockRequest);
+  mockRequest.use(
+    myHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT, true),
+  );
+  await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+  await expect(page.getByTestId("empty-view")).toBeVisible();
+
+  await capture(page, "124-viewer-files-before-email-activation.png");
+});
+
+test("125 Member: a file's menu as Viewer", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  asViewer(mockRequest);
+  await openRoom(
+    page,
+    baseUrl,
+    mockRequest,
+    DESIGN_ROOM.q4Campaign,
+    undefined,
+    DESIGN_VIEWER,
+  );
+  await closeInfoPanel(page);
+  // Campaign Brief.docx, the first file after the two folders.
+  await openRowMenu(page, 2);
+
+  await capture(page, "125-viewer-file-context-menu.png");
 });

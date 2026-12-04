@@ -301,7 +301,7 @@ const listOf = (
   },
 });
 
-export const designRoomListHandler = (port: string) =>
+export const designRoomListHandler = (port: string, viewer?: number) =>
   http.get(url(port, "files/rooms"), async ({ request }) => {
     // Seen by their owner: the mock knows no owner, so a room manager's
     // rights plus Delete, which only the owner and admins hold.
@@ -327,6 +327,26 @@ export const designRoomListHandler = (port: string) =>
         };
       },
     );
+
+    // A member sees only the rooms he was invited to, with his own rights.
+    if (viewer !== undefined) {
+      const { id } = designPeople[viewer];
+      base.response.folders = (
+        base.response.folders as Record<string, unknown>[]
+      ).flatMap((room) => {
+        const access = ROOM_SEEDS[room.id as number]?.members.find(
+          (m) => m.id === id,
+        )?.access;
+        if (access === undefined) return [];
+        return [{ ...room, access, security: VIEWER_ROOM_SECURITY }];
+      });
+      base.response.count = base.response.folders.length;
+      base.response.total = base.response.folders.length;
+      base.response.current = {
+        ...base.response.current,
+        security: { ...base.response.current.security, Create: false },
+      };
+    }
 
     const query = new URL(request.url).searchParams;
     const area = query.get("searchArea");
@@ -453,8 +473,11 @@ const humanize = <T>(value: T): T => {
 // FileStatus.IsNew: the bit behind the "New" badge on a file.
 const FILE_STATUS_IS_NEW = 2;
 
-/** My documents with ordinary names and nothing marked new. */
-export const designMyDocumentsHandler = (port: string) =>
+/**
+ * My documents with ordinary names and nothing marked new; `empty` serves
+ * a member who has not stored anything yet.
+ */
+export const designMyDocumentsHandler = (port: string, empty = false) =>
   http.get(url(port, "files/:id"), async ({ params }) => {
     // `files/:id` matches the section roots too; leave them to their handlers.
     if (String(params.id).startsWith("@")) return undefined;
@@ -472,6 +495,13 @@ export const designMyDocumentsHandler = (port: string) =>
       title: FILE_TITLES[folder.title as string] ?? folder.title,
       new: 0,
     }));
+    if (empty) {
+      list.files = [];
+      list.folders = [];
+      list.count = 0;
+      list.total = 0;
+      list.current = { ...list.current, filesCount: 0, foldersCount: 0 };
+    }
 
     return Response.json(humanize(base));
   });
@@ -552,6 +582,62 @@ const MANAGER = 9;
 const CREATOR = 11;
 const EDITOR = 10;
 const VIEWER = 2;
+const FORM_FILLER = 7;
+
+/** A Viewer's rights on a room: read, download, pin, mute and copy its link. */
+const VIEWER_ROOM_SECURITY = {
+  Read: true,
+  Create: false,
+  Delete: false,
+  EditRoom: false,
+  Rename: false,
+  CopyTo: false,
+  Copy: false,
+  MoveTo: false,
+  Move: false,
+  Pin: true,
+  Mute: true,
+  EditAccess: false,
+  Duplicate: false,
+  Download: true,
+  CopySharedLink: false,
+  Reconnect: false,
+  CreateRoomFrom: false,
+  CopyLink: true,
+  Embed: false,
+  ChangeOwner: false,
+  IndexExport: false,
+  HistoryExport: false,
+  UseChat: false,
+};
+
+/** A Viewer's rights on a file: open, download and copy its link. */
+const VIEWER_FILE_SECURITY = {
+  Read: true,
+  Comment: false,
+  FillForms: false,
+  Review: false,
+  Edit: false,
+  Delete: false,
+  CustomFilter: false,
+  Rename: false,
+  ReadHistory: false,
+  Lock: false,
+  EditHistory: false,
+  Copy: false,
+  Move: false,
+  Duplicate: false,
+  SubmitToFormGallery: false,
+  Download: true,
+  Convert: false,
+  CreateRoomFrom: false,
+  CopyLink: true,
+  Embed: false,
+  StartFilling: false,
+  FillingStatus: false,
+  ResetFilling: false,
+  StopFilling: false,
+};
 
 const ROOM_SEEDS: Record<number, TRoomSeed> = {
   [DESIGN_ROOM.q4Campaign]: {
@@ -610,7 +696,7 @@ const ROOM_SEEDS: Record<number, TRoomSeed> = {
     files: [
       { title: "New Hire Form.pdf", by: 0, day: 26, kb: 214, isForm: true },
     ],
-    members: [member(0, OWNER), member(5, MANAGER)],
+    members: [member(0, OWNER), member(5, MANAGER), member(2, FORM_FILLER)],
   },
   [DESIGN_ROOM.investor]: {
     title: "Investor Data Room",
@@ -655,9 +741,19 @@ const january = (day: number) =>
  * team. Built on roomContentResponse and My documents' folder, so each entry
  * keeps a shape the other specs prove the client accepts.
  */
-export const designRoomContentHandler = (port: string, roomId: number) =>
+export const designRoomContentHandler = (
+  port: string,
+  roomId: number,
+  viewer?: number,
+) =>
   http.get(url(port, `files/${roomId}`), async () => {
     const seed = ROOM_SEEDS[roomId];
+    // The member's role in the room, when the picture is his.
+    const access =
+      viewer === undefined
+        ? undefined
+        : seed.members.find((m) => m.id === designPeople[viewer].id)?.access;
+    const isFiller = access === FORM_FILLER;
     const base = roomContentResponse(roomId, 0, {
       title: seed.title,
       roomType: seed.roomType,
@@ -672,6 +768,9 @@ export const designRoomContentHandler = (port: string, roomId: number) =>
       updatedBy: author(5),
       filesCount: seed.files.length,
       foldersCount: seed.folders.length,
+      ...(access === undefined
+        ? {}
+        : { access, security: VIEWER_ROOM_SECURITY }),
       pathParts: [
         { id: 2002, title: "Rooms", folderType: 14 },
         { id: roomId, title: seed.title, folderType: 14 },
@@ -720,16 +819,32 @@ export const designRoomContentHandler = (port: string, roomId: number) =>
         pureContentLength: kb * 1024,
         viewAccessibility: {
           ...fileTemplate.viewAccessibility,
-          WebEdit: kind.editable,
-          CanConvert: kind.editable,
+          WebEdit: kind.editable && access === undefined,
+          CanConvert: kind.editable && access === undefined,
         },
+        ...(access === undefined
+          ? {}
+          : {
+              access,
+              security: isFiller
+                ? { ...VIEWER_FILE_SECURITY, FillForms: true }
+                : VIEWER_FILE_SECURITY,
+            }),
       };
     });
 
-    const count = files.length + folders.length;
+    // A form filler sees the forms to fill in, not the others' results.
+    const shownFolders = isFiller ? [] : folders;
+    const count = files.length + shownFolders.length;
     return Response.json({
       ...base,
-      response: { ...base.response, files, folders, count, total: count },
+      response: {
+        ...base.response,
+        files,
+        folders: shownFolders,
+        count,
+        total: count,
+      },
     });
   });
 
@@ -1546,6 +1661,29 @@ export const designApiKeysHandlers = (port: string) => [
     ]),
   ),
   http.get(url(port, "keys/permissions"), () => ok(API_PERMISSIONS)),
+];
+
+// ---------- a member's view ----------
+
+/**
+ * The member whose pictures 120-125 are: Ethan Brooks, a User, Viewer in
+ * the Q4 campaign, Editor in the data room, form filler in the onboarding
+ * forms. His e-mail is not confirmed yet.
+ */
+export const DESIGN_VIEWER = 2;
+
+/** The member signed in instead of the owner, e-mail not activated. */
+export const designViewerSelfHandler = (port: string) =>
+  http.get(url(port, PATH_DELETE_USER), () =>
+    Response.json({
+      response: { ...designPeople[DESIGN_VIEWER], activationStatus: 0 },
+    }),
+  );
+
+/** The rooms list and the signed-in user as the member sees them. */
+export const designViewerHandlers = (port: string) => [
+  designViewerSelfHandler(port),
+  designRoomListHandler(port, DESIGN_VIEWER),
 ];
 
 /** The handlers every design-reference picture starts from. */

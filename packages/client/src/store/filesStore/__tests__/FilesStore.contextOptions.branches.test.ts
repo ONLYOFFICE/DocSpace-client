@@ -345,7 +345,21 @@ describe("getFilesContextOptions — encrypted file that needs conversion", () =
     expect(opts).toContain("download-encrypted");
   });
 
-  it("still offers to open an encrypted file that needs no conversion", () => {
+  it("Menu of a file of a format outside the list", () => {
+    const opts = withKeys().getFilesContextOptions({
+      ...encryptedFile(),
+      title: "Form.docxf",
+      fileExst: ".docxf",
+    } as unknown as TItem);
+
+    for (const option of openable) {
+      expect(opts).not.toContain(option);
+    }
+    expect(opts).toContain("download");
+    expect(opts).toContain("download-encrypted");
+  });
+
+  it("Format of the list", () => {
     const opts = withKeys().getFilesContextOptions(encryptedFile());
 
     expect(opts).toContain("edit");

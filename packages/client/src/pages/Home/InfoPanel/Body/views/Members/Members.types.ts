@@ -143,6 +143,9 @@ export type UserProps = {
 
   index?: number;
 
+  /** The room's key list holds no key of this member. */
+  hasNoKey?: boolean;
+
   changeUserRole: (
     option: TOption,
     userId: string,

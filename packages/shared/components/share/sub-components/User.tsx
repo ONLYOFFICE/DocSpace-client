@@ -86,6 +86,7 @@ export const User = ({
 
 	isAccessPending,
 	onRetryAccess,
+	hasNoKey,
 }: UserProps) => {
 	const id = useId();
 	const { t } = useTranslation(["Common"]);
@@ -279,6 +280,32 @@ export const User = ({
 								? t("Common:EncryptedAccessPending")
 								: `${typeLabel} | ${(user as TUser).email}`}
 						</Text>
+						{/* Spec: private-rooms/room-membership, "A member without a key is marked in the members list" */}
+						{hasNoKey && !isAccessPending ? (
+							<>
+								<Text
+									as="span"
+									className="label"
+									fontWeight={400}
+									fontSize="12px"
+									color="var(--info-panel-members-subtitle-color)"
+									aria-hidden="true"
+								>
+									|
+								</Text>
+								<Text
+									as="span"
+									className="label"
+									fontWeight={600}
+									fontSize="12px"
+									color="var(--info-panel-members-subtitle-color)"
+									title={t("Common:NoEncryptionKeyMarkHint")}
+									dataTestId="info_panel_members_user_no_key"
+								>
+									{t("Common:NoKey")}
+								</Text>
+							</>
+						) : null}
 						{isAccessPending && onRetryAccess ? (
 							<>
 								<Text

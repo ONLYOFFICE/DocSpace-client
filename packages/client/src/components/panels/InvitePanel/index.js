@@ -932,6 +932,8 @@ const InvitePanel = ({
   // Spec: private-rooms/room-membership, "People without a key are marked before the invitation is sent"
   const getItemMarks = useMissingKeyMarks({ roomId, isPrivateRoom, t });
   const missingKeyIds = useMissingKeyIds(getItemMarks, inviteItems);
+  // Spec: private-rooms/room-membership, "The search list of the invite panel marks a person without a key"
+  const searchMissingKeyIds = useMissingKeyIds(getItemMarks, usersList);
 
   const bodyInvitePanel = useMemo(() => {
     return (
@@ -979,6 +981,7 @@ const InvitePanel = ({
           inputValue={inputValue}
           setInputValue={setInputValue}
           usersList={usersList}
+          missingKeyIds={searchMissingKeyIds}
           setUsersList={setUsersList}
           isPrivateRoom={isPrivateRoom}
         />

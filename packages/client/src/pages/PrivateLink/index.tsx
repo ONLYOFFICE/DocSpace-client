@@ -142,7 +142,11 @@ export const PrivateLinkPage = () => {
                     header: t("Common:PrivateLinkIncompleteHeader"),
                     body: t("Common:PrivateLinkIncompleteHint"),
                   }
-                : { kind: "password", error: t("Common:IncorrectPassword") },
+                : {
+                    kind: "password",
+                    // Spec: private-rooms/file-operations, "A refused proof of a link with a password names both causes"
+                    error: t("Common:PrivateLinkWrongPasswordOrAddress"),
+                  },
             );
             break;
           case "blocked":

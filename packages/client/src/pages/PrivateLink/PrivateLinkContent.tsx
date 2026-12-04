@@ -130,7 +130,16 @@ const useVisitorFileName = (link: TVisitorLink, file: TFile | null): TName => {
 /** The second line of a row, as the file list of the portal shows it. */
 const useRowDetails = (item: TFile | TFolder) => {
   const { i18n } = useTranslation();
-  const date = item.updated ? getCorrectDate(i18n.language, item.updated) : "";
+  // Spec: private-rooms/file-operations, "The visitor's page shows dates in the time zone of the browser"
+  const date = item.updated
+    ? getCorrectDate(
+        i18n.language,
+        item.updated,
+        "L",
+        "LT",
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+      )
+    : "";
   const size = "contentLength" in item ? item.contentLength : "";
   return [date, size].filter(Boolean).join(" | ");
 };

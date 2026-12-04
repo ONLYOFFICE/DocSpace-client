@@ -40,6 +40,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ValidationStatus } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { PrivateLinkPage } from "..";
 
@@ -187,6 +188,26 @@ describe("A visitor opens an external link without an account", () => {
       "/doceditor?fileid=21&share=k&action=view",
     );
     open.mockRestore();
+  });
+
+  it("Portal in another time zone", async () => {
+    const updated = "2026-12-01T23:30:00.0000000Z";
+    const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const portalZone =
+      browserZone === "Pacific/Kiritimati" ? "UTC" : "Pacific/Kiritimati";
+    const w = window as unknown as { timezone?: string };
+    const before = w.timezone;
+    w.timezone = portalZone;
+    getFileInfo.mockResolvedValue({ id: 21, title: "stored", viewUrl: "/v", updated });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await screen.findByText("Report.docx");
+    // The page formats in the language of the test's i18n, which is not set.
+    const language = undefined as unknown as string;
+    const inBrowserZone = getCorrectDate(language, updated, "L", "LT", browserZone);
+    expect(getCorrectDate(language, updated)).not.toBe(inBrowserZone);
+    expect(document.body.textContent).toContain(inBrowserZone);
+    w.timezone = before;
   });
 
   it("Supported document", async () => {

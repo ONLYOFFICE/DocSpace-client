@@ -2,9 +2,11 @@
 
 Every task is one commit. Before it: `pnpm exec tsc --noEmit -p tsconfig.json` in `packages/sdk` (and in `packages/shared` if it is touched) and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. The pre-push gate stays green: tsc, Biome, locale tests, unit tests of shared, client, sdk and doceditor. The private-rooms specs have no verification.md, so each task names the tests of its requirement instead.
 
+Server state: `../server` `release/v4.1.0` at `db8acd3731`. Read on 2026-12-04 before the apply: three commits after `a720cac6b7` (`4be3b882e0`, `4b177a4874`, `db8acd3731`), about a subscription list of the site, the paid session of a backup and the room of an AI project; none touches a file of private rooms, of sharing or of external links, so nothing changes for this change.
+
 ## 1. Members list
 
-- [ ] 1.1 SDK: mark a member without a key. `PrivateMembersView` reads the room's key list (`getRoomEncryptionKeys`) once per load of the list, leaves the entries of links out, and passes the mark to `PrivateMemberUser`, which shows `Common:NoKey` described by `Common:NoEncryptionKeyMarkHint` next to the type and the address, and not on a row that shows pending access. Requirement "SDK marks a member without a key in the members list". Verify: cases named after its four scenarios in a new `PrivateMembersView.noKey.test.tsx` and a row case next to the tests of `PrivateMemberUser`; `cd packages/sdk && pnpm exec vitest run "src/app/(private)/_components/members"`
+- [x] 1.1 SDK: mark a member without a key. `PrivateMembersView` reads the room's key list (`getRoomEncryptionKeys`) once per load of the list, leaves the entries of links out, and passes the mark to `PrivateMemberUser`, which shows `Common:NoKey` described by `Common:NoEncryptionKeyMarkHint` next to the type and the address, and not on a row that shows pending access. Requirement "SDK marks a member without a key in the members list". Verify: cases named after its four scenarios in a new `PrivateMembersView.noKey.test.tsx` and a row case next to the tests of `PrivateMemberUser`; `cd packages/sdk && pnpm exec vitest run "src/app/(private)/_components/members"`
 
 ## 2. Report of a copy
 

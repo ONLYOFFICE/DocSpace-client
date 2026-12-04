@@ -10,7 +10,8 @@ Server state: `../server` `release/v4.1.0` at `db8acd3731`. Read on 2026-12-04 b
 
 ## 2. Report of a copy
 
-- [ ] 2.1 SDK: report a copy as a copy. `useEncryptedCopyMove` shows `Common:FileCopiedCount` with the number of files stored after a duplicate and after a copy that stays in a private room; the plain upload of `useDocsActions` takes a flag from the copy that leaves a private room and shows the same text instead of `Common:ItemsSuccessfullyUploaded`, also when the upload continues after the name-clash dialog. Requirement "SDK reports a copy of encrypted files as a copy". Verify: cases named after its five scenarios in `useEncryptedCopyMove.test.tsx` and in the unit test of `useDocsActions`; `cd packages/sdk && pnpm exec vitest run "src/app/(private)/_hooks" "src/app/(personal-files)/_hooks"`
+- [x] 2.1 SDK: report a copy as a copy. `useEncryptedCopyMove` shows `Common:FileCopiedCount` with the number of files stored after a duplicate and after a copy that stays in a private room; the plain upload of `useDocsActions` takes a flag from the copy that leaves a private room and shows the same text instead of `Common:ItemsSuccessfullyUploaded`, also when the upload continues after the name-clash dialog. Requirement "SDK reports a copy of encrypted files as a copy". Verify: cases named after its five scenarios in `useEncryptedCopyMove.test.tsx` and in the unit test of `useDocsActions`; `cd packages/sdk && pnpm exec vitest run "src/app/(private)/_hooks" "src/app/(personal-files)/_hooks"`
+  - 2026-12-04: the cases of the plain upload are in a new `useDocsActions.copyReport.test.tsx`: "Copy out of a private room", the same after the name-clash dialog, "Nothing stored" and "Upload from the device"; the cases of the hook are in `useEncryptedCopyMove.test.tsx`
 
 ## 3. Close
 

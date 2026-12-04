@@ -40,7 +40,7 @@ import { inject, observer } from "mobx-react";
 import type { IBox } from "@onlyoffice/docspace-plugin-sdk";
 
 import WrappedComponent from "SRC_DIR/helpers/plugins/WrappedComponent";
-import { PluginComponents, Section } from "SRC_DIR/helpers/plugins/enums";
+import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
 import {
   appearsInSection,
   getPluginSectionByPath,
@@ -53,10 +53,6 @@ import PluginStore from "SRC_DIR/store/PluginStore";
 import type SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
 import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
-
-import styles from "./PluginSection.module.scss";
-
-const SETTINGS_VIEW_SECTIONS = [Section.Settings, Section.DeveloperTools];
 
 type SetSelectedFolder = SelectedFolderStore["setSelectedFolder"];
 
@@ -156,19 +152,13 @@ const PluginSection = ({
 
   if (!isAllowed) return <Navigate to="/" replace />;
 
-  const content = (
+  return (
     <PluginSectionContent
       key={itemKey}
       pluginName={item.pluginName}
       item={item}
       setSelectedFolder={setSelectedFolder}
     />
-  );
-
-  return SETTINGS_VIEW_SECTIONS.includes(section) ? (
-    <div className={styles.settingsGutter}>{content}</div>
-  ) : (
-    content
   );
 };
 

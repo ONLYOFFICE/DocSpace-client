@@ -54,13 +54,13 @@ const api = vi.hoisted(() => ({
   getRoomInfo: vi.fn(),
 }));
 
-vi.mock("@docspace/shared/api/rooms", async (io) => ({
-  ...((await io()) as Record<string, unknown>),
+vi.mock("@docspace/shared/api/rooms", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@docspace/shared/api/rooms")>()),
   getRooms: api.getRooms,
   getRoomInfo: api.getRoomInfo,
 }));
 
-const t = ((key: string) => key) as TTranslation;
+const t: TTranslation = (key) => key;
 
 const roomsOf = (filter: RoomsFilter) => {
   const type = Array.isArray(filter.type) ? filter.type[0] : filter.type;

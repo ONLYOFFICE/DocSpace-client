@@ -125,7 +125,7 @@ The filter of the Agents list SHALL offer a group of the skill sets (`Common:Ski
 - **THEN** the filter shows a skill sets group listing "Review" and "Writing", and no knowledge bases group
 
 ### Requirement: Filter by skill set and knowledge base
-A chosen room SHALL narrow the Agents list to the agents linked to it, a chosen skill set and knowledge base to the agents linked to both, through `linkedRoomIds` of `GET api/2.0/files/rooms`. The choice SHALL be kept in the page address (`skillSetId`, `knowledgeBaseId`), SHALL combine with the other filters, and SHALL show as a chip named after the room, which removes it.
+A chosen room SHALL narrow the Agents list to the agents linked to it, a chosen skill set and knowledge base to the agents linked to both, through `linkedRoomIds` of `GET api/2.0/files/rooms`. The choice SHALL be kept in the page address (`skillSetId`, `knowledgeBaseId`), ignored there outside the AI section, SHALL combine with the other filters, and SHALL show as a chip named after the room, which removes it.
 
 #### Scenario: One skill set
 - **WHEN** the user chooses the skill set "Review" in the filter
@@ -142,6 +142,10 @@ A chosen room SHALL narrow the Agents list to the agents linked to it, a chosen 
 #### Scenario: Agent linked to none
 - **WHEN** no agent the user can see is linked to the chosen skill set
 - **THEN** the empty filter screen of the Agents list is shown
+
+#### Scenario: Address of another section
+- **WHEN** the user opens the Rooms list at an address that carries `skillSetId`
+- **THEN** the rooms are listed without that filter, no chip is shown and the request carries no `linkedRoomIds`
 
 ### Requirement: Agent card
 In the tile view an agent SHALL be a card with its logo and name, its description cut to two lines, an "Open chat" button, the actions menu, and rows for Category (the agent's first tag, when it has one), Model (`Common:AIAgentModel`), Skill sets (`Common:SkillSets`), Knowledge bases and Owner (`Common:Owner`). The owner's name SHALL open the owner's profile.

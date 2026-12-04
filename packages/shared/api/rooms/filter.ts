@@ -110,6 +110,9 @@ const SKILL_SET_ID = "skillSetId";
 const KNOWLEDGE_BASE_ID = "knowledgeBaseId";
 const LINKED_ROOM_IDS = "linkedRoomIds";
 
+const readRoomId = (value: string | string[] | undefined) =>
+  typeof value === "string" && value ? value : null;
+
 class RoomsFilter {
   page: number;
 
@@ -315,8 +318,10 @@ class RoomsFilter {
     newFilter.metadataFilters = parseMetadataFilters(
       urlFilter[METADATA_FILTERS],
     );
-    newFilter.skillSetId = (urlFilter[SKILL_SET_ID] as string) || null;
-    newFilter.knowledgeBaseId = (urlFilter[KNOWLEDGE_BASE_ID] as string) || null;
+    if (searchArea === RoomSearchArea.AiHub) {
+      newFilter.skillSetId = readRoomId(urlFilter[SKILL_SET_ID]);
+      newFilter.knowledgeBaseId = readRoomId(urlFilter[KNOWLEDGE_BASE_ID]);
+    }
 
     return newFilter;
   }
@@ -491,8 +496,10 @@ class RoomsFilter {
       ...(this.metadataFilters?.length && {
         [METADATA_FILTERS]: this.metadataFilters,
       }),
-      ...(this.skillSetId && { [SKILL_SET_ID]: this.skillSetId }),
-      ...(this.knowledgeBaseId && { [KNOWLEDGE_BASE_ID]: this.knowledgeBaseId }),
+      ...(this.hasLinkedRoomsFilter() &&
+        this.skillSetId && { [SKILL_SET_ID]: this.skillSetId }),
+      ...(this.hasLinkedRoomsFilter() &&
+        this.knowledgeBaseId && { [KNOWLEDGE_BASE_ID]: this.knowledgeBaseId }),
       [PAGE]: page + 1,
       [SORT_BY]: sortBy,
       [SORT_ORDER]: sortOrder,
@@ -586,7 +593,10 @@ class RoomsFilter {
   }
 
   hasLinkedRoomsFilter() {
-    return Boolean(this.skillSetId || this.knowledgeBaseId);
+    return (
+      this.searchArea === RoomSearchArea.AiHub &&
+      Boolean(this.skillSetId || this.knowledgeBaseId)
+    );
   }
 
   /**

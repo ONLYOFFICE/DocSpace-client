@@ -111,6 +111,23 @@ describe("RoomsFilter linked rooms", () => {
     expect(params.has("linkedRoomIds")).toBe(false);
   });
 
+  it("are read and sent only in the AI section", () => {
+    const fromUrl = RoomsFilter.getFilter(
+      toLocation("searchArea=Active&skillSetId=41&knowledgeBaseId=42"),
+    );
+
+    expect(fromUrl?.skillSetId).toBeNull();
+    expect(fromUrl?.knowledgeBaseId).toBeNull();
+
+    const rooms = RoomsFilter.getDefault(undefined, RoomSearchArea.Active);
+    rooms.skillSetId = "41";
+    const params = new URLSearchParams(rooms.toApiUrlParams());
+
+    expect(rooms.hasLinkedRoomsFilter()).toBe(false);
+    expect(params.has("linkedRoomIds")).toBe(false);
+    expect(rooms.toUrlParams()).not.toContain("skillSetId");
+  });
+
   it("are copied by clone and compared by equals", () => {
     const filter = linkedRoomsFilter();
     const copy = filter.clone();

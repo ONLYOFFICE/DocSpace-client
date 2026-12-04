@@ -70,19 +70,7 @@ const Card = ({
 }: CardProps) => {
   const navigate = useNavigate();
 
-  const handleCardClick = () => {
-    if (onClick) {
-      onClick();
-    } else if (isBlank) {
-      window.open(url, "_blank");
-    } else {
-      navigate(url);
-    }
-  };
-
-  const handleLinkClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const target = ctaUrl ?? url;
+  const open = (target: string) => {
     if (onClick) {
       onClick();
     } else if (isBlank) {
@@ -90,6 +78,13 @@ const Card = ({
     } else {
       navigate(target);
     }
+  };
+
+  const handleCardClick = () => open(url);
+
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    open(ctaUrl ?? url);
   };
 
   return (

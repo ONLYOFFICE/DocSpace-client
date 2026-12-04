@@ -44,6 +44,7 @@ import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 import PrivateRoute from "SRC_DIR/components/PrivateRouteWrapper";
 import ErrorBoundary from "SRC_DIR/components/ErrorBoundaryWrapper";
 import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
+import { isPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
 import ChatSection from "SRC_DIR/pages/PortalSettings/Layout/Section/ChatSection";
 
 import usePluginAiChat from "./PluginSDK/hooks/usePluginAiChat";
@@ -146,17 +147,19 @@ const DeveloperToolsWrapperComponent = observer(
               onDrop={sectionDrop?.onDrop}
               dropPreviewLabel={sectionDrop?.label}
             >
-              <Section.SectionHeader>
-                {isWebhookHistory ? (
-                  <HistoryHeader />
-                ) : isWebhookDetails ? (
-                  <DetailsNavigationHeader />
-                ) : isOAuthForm ? (
-                  <OAuthSectionHeader isEdit={isOAuthEdit} />
-                ) : (
-                  <DeveloperToolsHeader />
-                )}
-              </Section.SectionHeader>
+              {!isPluginSectionPath(currentPath) ? (
+                <Section.SectionHeader>
+                  {isWebhookHistory ? (
+                    <HistoryHeader />
+                  ) : isWebhookDetails ? (
+                    <DetailsNavigationHeader />
+                  ) : isOAuthForm ? (
+                    <OAuthSectionHeader isEdit={isOAuthEdit} />
+                  ) : (
+                    <DeveloperToolsHeader />
+                  )}
+                </Section.SectionHeader>
+              ) : null}
 
               <Section.SectionBody>
                 <LoaderWrapper isLoading={isLoading}>

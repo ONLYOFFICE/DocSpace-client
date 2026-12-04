@@ -53,6 +53,7 @@ import ConfirmWrapper from "SRC_DIR/components/ConfirmWrapper";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
 
 import Card from "./card";
+import { usePluginCards } from "./usePluginCards";
 
 import styles from "./main.module.scss";
 import { getBrandName } from "@docspace/shared/constants/brands";
@@ -71,6 +72,7 @@ const Main = (props: {
     "DocsConnect",
   ]);
   const { apiBasicLink, canOpenDocsConnect } = props;
+  const pluginCards = usePluginCards();
 
   const docsName = `${getBrandName("OrganizationName")} ${getBrandName("ProductEditorsName")}`;
 
@@ -189,6 +191,9 @@ const Main = (props: {
             linkTitle={t("Settings:CreateKey")}
             ctaUrl="/developer-tools/api-keys?create=true"
           />
+          {pluginCards.map(({ id, ...card }) => (
+            <Card key={id} {...card} />
+          ))}
         </div>
       </div>
     </ConfirmWrapper>

@@ -41,7 +41,7 @@ import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 
 import styles from "./main.module.scss";
 
-type CardProps = {
+export type CardProps = {
   title: string;
   description: string;
   url: string;
@@ -51,6 +51,7 @@ type CardProps = {
   isBlank?: boolean;
   ctaUrl?: string;
   className?: string;
+  onClick?: () => void;
 };
 
 const Card = ({
@@ -63,11 +64,14 @@ const Card = ({
   isBlank = false,
   ctaUrl,
   className,
+  onClick,
 }: CardProps) => {
   const navigate = useNavigate();
 
   const handleCardClick = () => {
-    if (isBlank) {
+    if (onClick) {
+      onClick();
+    } else if (isBlank) {
       window.open(url, "_blank");
     } else {
       navigate(url);
@@ -77,7 +81,9 @@ const Card = ({
   const handleLinkClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     const target = ctaUrl ?? url;
-    if (isBlank) {
+    if (onClick) {
+      onClick();
+    } else if (isBlank) {
       window.open(target, "_blank");
     } else {
       navigate(target);

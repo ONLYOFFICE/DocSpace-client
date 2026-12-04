@@ -40,6 +40,8 @@ import { ViewComponent } from "SRC_DIR/pages/Home/View";
 import PrivateRouteWrapper from "SRC_DIR/components/PrivateRouteWrapper";
 import KeysManagementRoute from "SRC_DIR/components/KeysManagementRoute";
 import { getProfileTabId } from "SRC_DIR/pages/Profile/Section/Body/profileTabs";
+import { Section } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginSectionRoute } from "SRC_DIR/helpers/plugins/navigation";
 
 // Every profile tab renders the same element tree, the keys-management guard
 // included (unguarded for the other tabs): with one tab wrapped differently,
@@ -324,6 +326,10 @@ export const generalClientRoutes = [
                 "SRC_DIR/pages/PortalSettings/categories/developer-tools/OAuth/OAuthEditPage"
               ),
           ),
+      },
+      {
+        path: getPluginSectionRoute(Section.DeveloperTools),
+        lazy: () => componentLoader(() => import("SRC_DIR/components/PluginSection")),
       },
     ],
   },

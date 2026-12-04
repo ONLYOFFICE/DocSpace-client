@@ -88,6 +88,7 @@ import ArticleDevToolsBar from "@onlyoffice/apps-ui-kit/components/article/sub-c
 import { ArticleProfileLoader } from "@onlyoffice/apps-ui-kit/components/article/skeletons";
 import { useSectionNavigation } from "SRC_DIR/contexts/SectionNavigationContext";
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
+import { appearsInSection } from "SRC_DIR/helpers/plugins/navigation";
 import type PluginStore from "SRC_DIR/store/PluginStore";
 import { closeAfter } from "./closeAfter";
 import { endAnimationOnSamePage } from "./endAnimationOnSamePage";
@@ -230,8 +231,8 @@ export const AppsSidebarView = ({
   const showFooter = !isNavLoading && (hasPluginItems || showDevToolsBar);
   const pluginWidget =
     pluginSection && !isNavLoading
-      ? articleWidgetItems?.find(
-          ({ value }) => !value.appears || value.appears.includes(pluginSection),
+      ? articleWidgetItems?.find(({ value }) =>
+          appearsInSection(value.appears, pluginSection),
         )?.value
       : undefined;
 

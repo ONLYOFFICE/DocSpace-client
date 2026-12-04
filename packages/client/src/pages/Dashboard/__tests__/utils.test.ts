@@ -66,6 +66,15 @@ describe("getPluginCardSection", () => {
     expect(getPluginCardSection([Section.Settings], roomAdmin)).toBeUndefined();
   });
 
+  it("gives a Developer Tools item a card only to those Developer Tools are offered to", () => {
+    const appears = [Section.DeveloperTools];
+
+    expect(getPluginCardSection(appears, user)).toBe(Section.DeveloperTools);
+    expect(getPluginCardSection(appears, guest)).toBeUndefined();
+    expect(getPluginCardSection(appears, user, true)).toBeUndefined();
+    expect(getPluginCardSection(appears, owner, true)).toBe(Section.DeveloperTools);
+  });
+
   it("takes the first section of the item the reader can open", () => {
     const appears = [Section.Settings, Section.Files];
 

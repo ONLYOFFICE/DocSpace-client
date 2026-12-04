@@ -38,12 +38,30 @@ import { matchRoutes } from "react-router";
 
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 import {
+  appearsInSection,
   getPluginSectionByPath,
   getPluginSectionPath,
   getPluginSectionRoute,
   isPluginSectionPath,
   isPluginSectionPathActive,
 } from "SRC_DIR/helpers/plugins/navigation";
+
+describe("appearsInSection", () => {
+  it("shows an item without appears everywhere except Developer Tools", () => {
+    expect(appearsInSection(undefined, Section.Files)).toBe(true);
+    expect(appearsInSection(undefined, Section.Accounts)).toBe(true);
+    expect(appearsInSection(undefined, Section.Settings)).toBe(true);
+    expect(appearsInSection(undefined, Section.DeveloperTools)).toBe(false);
+  });
+
+  it("shows an item only in the sections it lists", () => {
+    const appears = [Section.DeveloperTools];
+
+    expect(appearsInSection(appears, Section.DeveloperTools)).toBe(true);
+    expect(appearsInSection(appears, Section.Files)).toBe(false);
+    expect(appearsInSection([], Section.Files)).toBe(false);
+  });
+});
 
 describe("getPluginSectionPath", () => {
   it("builds the path from the section base and the item key", () => {
@@ -53,6 +71,9 @@ describe("getPluginSectionPath", () => {
     );
     expect(getPluginSectionPath(Section.Settings, "overview")).toBe(
       "/portal-settings/p/overview",
+    );
+    expect(getPluginSectionPath(Section.DeveloperTools, "overview")).toBe(
+      "/developer-tools/p/overview",
     );
   });
 
@@ -109,6 +130,9 @@ describe("getPluginSectionByPath", () => {
     expect(getPluginSectionByPath("/portal-settings/p/overview")).toBe(
       Section.Settings,
     );
+    expect(getPluginSectionByPath("/developer-tools/p/overview")).toBe(
+      Section.DeveloperTools,
+    );
   });
 
   it("does not mistake a nested plugin path for the files one", () => {
@@ -125,6 +149,7 @@ describe("getPluginSectionByPath", () => {
     expect(getPluginSectionByPath("/rooms/personal/filter")).toBeNull();
     expect(getPluginSectionByPath("/profile")).toBeNull();
     expect(getPluginSectionByPath("/portal-settings/integration/plugins")).toBeNull();
+    expect(getPluginSectionByPath("/developer-tools/plugin-sdk")).toBeNull();
   });
 
   it("does not match the section base without an item key", () => {

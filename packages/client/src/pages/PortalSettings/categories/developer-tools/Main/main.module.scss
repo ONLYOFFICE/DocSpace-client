@@ -68,6 +68,12 @@
     align-items: center;
     justify-content: center;
 
+    svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+    }
+
     svg path {
         fill: currentColor;
     }

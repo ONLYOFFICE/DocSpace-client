@@ -151,7 +151,8 @@ a More submenu of the main button.
 A plugin SHALL add buttons and navigation items to the sidebars of the sections it names, open its page from an item
 or by its address, mark the open item, and SHALL NOT be reachable from a section it does not appear in or by an
 unknown item. Its widget SHALL sit above the navigation, one per sidebar by plugin name, and in a collapsed sidebar
-open from its icon.
+open from its icon. An item or widget that names no section SHALL appear in Files, Accounts and Settings, not in
+Developer Tools.
 
 #### Scenario: Unknown item
 
@@ -209,6 +210,17 @@ SHALL add nothing.
 
 - **WHEN** an administrator switches a plugin off
 - **THEN** its card and widget leave the Home page
+
+### Requirement: Entries in Developer Tools
+
+A plugin's navigation item that names Developer Tools SHALL appear in its sidebar after the portal's own tools, and
+with a Developer Tools card SHALL join the overview after the portal's own cards and open its page or run its own
+action; an item that does not name Developer Tools SHALL get no card there.
+
+#### Scenario: Card of an item outside Developer Tools
+
+- **WHEN** a plugin's navigation item has a Developer Tools card but names only Files
+- **THEN** the Developer Tools overview shows no card for it
 
 ### Requirement: Plugin samples on the Integration tab
 

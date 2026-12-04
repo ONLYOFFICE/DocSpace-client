@@ -121,8 +121,8 @@ const renderAt = (address: string) =>
 
 const status = (over: object = {}) => ({
   status: ValidationStatus.Password,
-  id: "21",
-  type: 2,
+  id: null,
+  type: null,
   isPrivate: true,
   passwordRequired: false,
   ...over,
@@ -134,7 +134,7 @@ beforeEach(() => {
   visitor.openVisitorLink.mockResolvedValue({
     state: "open",
     link,
-    status: status({ status: ValidationStatus.Ok }),
+    status: status({ status: ValidationStatus.Ok, id: "21", type: 2 }),
   });
   visitor.readVisitorFileName.mockResolvedValue("Report.docx");
   getFileInfo.mockResolvedValue({ id: 21, title: "stored", viewUrl: "/v" });

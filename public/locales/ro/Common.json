@@ -1864,6 +1864,7 @@
   "OverduePaymentBlockedAfter": "Plată restantă: {{price}} | Blocare după {{date}}",
   "Overview": "Prezentare generală",
   "OverwriteDescription": "Noul fișier va înlocui fișierul existent ca o nouă versiune.",
+  "OverwriteSameNameDescription": "Noul fișier va înlocui fișierul existent ca o nouă versiune. Aici există mai multe fișiere cu acest nume: versiunea va fi adăugată celui creat primul, «{{fileName}}», pe {{date}}.",
   "OverwriteTitle": "Suprascriere la o versiune actualizată",
   "Owner": "Proprietar",
   "OwnerCandidatesLoadFailed": "Membrii sălii nu au putut fi încărcați, așa că acum nu se poate alege un proprietar nou. Închideți panoul și încercați din nou.",

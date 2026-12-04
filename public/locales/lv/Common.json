@@ -1864,6 +1864,7 @@
   "OverduePaymentBlockedAfter": "Nokavēts maksājums: {{price}} | Bloķēšana pēc {{date}}",
   "Overview": "Apraksts",
   "OverwriteDescription": "Jaunais fails aizstāses ar esošo kā jauna versija.",
+  "OverwriteSameNameDescription": "Jaunais fails aizstās esošo kā jauna versija. Šeit ir vairāki faili ar šo nosaukumu: versija tiks pievienota tam, kas izveidots pirmais, «{{fileName}}», {{date}}.",
   "OverwriteTitle": "Pārrakstīt ar versijas atjaunināšanu",
   "Owner": "Īpašnieks",
   "OwnerCandidatesLoadFailed": "Telpas dalībniekus neizdevās ielādēt, tāpēc pašlaik nevar izvēlēties jaunu īpašnieku. Aizveriet paneli un mēģiniet vēlreiz.",

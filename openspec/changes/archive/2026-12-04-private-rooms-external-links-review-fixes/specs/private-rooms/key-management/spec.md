@@ -39,7 +39,7 @@ The system SHALL show in the header of a private room, and of a folder inside on
 - **THEN** no indicator is shown
 
 ### Requirement: Key state indicator is coloured by the state
-The system SHALL draw the key state indicator as a rounded pill whose colour follows the state of the key: one colour while the key is unlocked, another while it is locked. The text of the indicator SHALL have a contrast of at least 4.5:1 against the pill, and its icon at least 3:1, in the light and in the dark theme. The icon SHALL follow the state: an open padlock while the key is unlocked, a closed one while it is locked.
+The system SHALL draw the key state indicator as a rounded pill filled with a colour that follows the state of the key: the green of the portal while the key is unlocked, the warning colour of the theme while it is locked. The text and the icon of the indicator SHALL have the text colour of the portal's badges, in the light and in the dark theme. The icon SHALL follow the state: an open padlock while the key is unlocked, a closed one while it is locked.
 
 #### Scenario: Unlocked and locked differ
 - **WHEN** the key is locked while a private room is open
@@ -47,7 +47,7 @@ The system SHALL draw the key state indicator as a rounded pill whose colour fol
 
 #### Scenario: Readable in both themes
 - **WHEN** the indicator is shown in either state, in the light or in the dark theme
-- **THEN** its text has a contrast of at least 4.5:1 and its icon of at least 3:1 against the pill
+- **THEN** its text and its icon have the text colour of the portal's badges
 
 #### Scenario: Same icon
 - **WHEN** the state of the key changes

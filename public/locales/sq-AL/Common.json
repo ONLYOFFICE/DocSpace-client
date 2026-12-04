@@ -1864,6 +1864,7 @@
   "OverduePaymentBlockedAfter": "Pagesë e vonuar: {{price}} | Bllokim pas {{date}}",
   "Overview": "Përmbledhje",
   "OverwriteDescription": "Skedari i ri do të zëvendësojë atë ekzistues si një version i ri.",
+  "OverwriteSameNameDescription": "Skedari i ri do të zëvendësojë atë ekzistues si një version i ri. Këtu ka disa skedarë me këtë emër: versioni do t'i shtohet atij që u krijua i pari, «{{fileName}}», më {{date}}.",
   "OverwriteTitle": "Mbishkruani me përditësimin e versionit",
   "Owner": "Pronari",
   "OwnerCandidatesLoadFailed": "Anëtarët e dhomës nuk mund të ngarkoheshin, ndaj tani nuk mund të zgjidhet pronar i ri. Mbyllni panelin dhe provoni përsëri.",

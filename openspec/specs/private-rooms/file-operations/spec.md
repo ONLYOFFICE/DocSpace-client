@@ -204,11 +204,19 @@ The system SHALL retry a failed upload, from the upload panel or after a quota f
 - **THEN** no upload session is started for the retried file until the prompt is answered; if it is declined the file fails with Common:EncryptionLockedUpload, and it is never uploaded twice
 
 ### Requirement: Create new file in a private room
-The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. Creation errors SHALL be reported through localized messages.
+The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. When the user's key is locked, a create action SHALL ask for the unlock in the page it started from before the name dialog, so that the editor tab opens on the user's Create and no empty tab waits for the unlock. Creation errors SHALL be reported through localized messages.
 
 #### Scenario: Create document with keys
 - **WHEN** a user with keys chooses "New document" in a private room
 - **THEN** an encrypted empty document is created and listed
+
+#### Scenario: Key locked
+- **WHEN** a user whose key is locked chooses "New document" in a private room
+- **THEN** the unlock dialog is shown in the same page before the name dialog, no tab is opened yet, and after the unlock the name dialog is shown and Create opens one editor tab
+
+#### Scenario: Unlock declined
+- **WHEN** a user whose key is locked chooses "New document" in a private room and cancels the unlock dialog
+- **THEN** no name dialog is shown, no tab is opened and no file is created
 
 #### Scenario: Unsupported extension requested
 - **WHEN** a create request for any other extension reaches the private-room creation path
@@ -1310,15 +1318,19 @@ The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:Pr
 - **THEN** the file stays counted until the key is locked, the user changes or the page is loaded again
 
 ### Requirement: A visitor opens an external link without an account
-The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. It SHALL NOT upload, store or send anywhere the decrypted content or the secret of the address.
+The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. An image, a video or a sound file SHALL open in the portal's media viewer, decrypted in the page with the key of the link; the viewer SHALL move between the images and videos of the open folder. It SHALL NOT upload, store or send the decrypted content or the secret of the address.
 
 #### Scenario: Link to a file
 - **WHEN** a visitor opens a valid link to an encrypted file
-- **THEN** the file is shown under its decrypted name, with a preview where the browser can show it and a download of the decrypted file
+- **THEN** the file is shown under its decrypted name, with the icon of its format, a download of the decrypted file, the media viewer for an image, a video or a sound file and the editor for a document
 
 #### Scenario: Link to a folder or a room
 - **WHEN** a visitor opens a valid link to a folder or a private room
 - **THEN** its files and folders are listed under their decrypted names
+
+#### Scenario: Image opened through a link
+- **WHEN** a visitor opens an image of a linked folder
+- **THEN** the media viewer of the portal shows it decrypted under its real name, with the next and the previous image or video of the folder, a download of the decrypted file and a close button, and nothing of it is shown inside the list
 
 #### Scenario: File the link has no key for
 - **WHEN** a listed file has no wrap for the link yet
@@ -1331,6 +1343,14 @@ The system SHALL open the address of an external link of a private item for a vi
 #### Scenario: Member of the room opens a link
 - **WHEN** a signed-in member of the room opens a link of the room, of a folder or of a file in it
 - **THEN** no password is asked and the member is taken to the room, to the folder, or to the folder that holds the file, where the item opens with the member's own key
+
+#### Scenario: Decryption fails
+- **WHEN** the download or the preview of a file cannot be decrypted, or its request fails
+- **THEN** the page shows Common:PrivateLinkDecryptFailed and the file can be tried again
+
+#### Scenario: Folder left while it loads
+- **WHEN** the visitor opens another folder before the listing of the previous one arrives
+- **THEN** only the listing of the folder now open is shown
 
 ### Requirement: What a visitor of an external link can do
 The system SHALL let a visitor read and download the files a link covers, and open a document in the editor for viewing. It SHALL NOT let a visitor change, upload, delete, move, rename or share anything, or see the members of the room.
@@ -1365,3 +1385,21 @@ The system SHALL show sharing-settings, copy-shared-link and manage-links for an
 #### Scenario: Archived room or links forbidden by the portal
 - **WHEN** the room is archived, or the portal setting for external links of private rooms is off
 - **THEN** none of the three entries is present for anybody
+
+### Requirement: A failed download from the media viewer of a visitor is reported
+The system SHALL show Common:PrivateLinkDecryptFailed when a file a visitor downloads from the media viewer of a link cannot be decrypted, and SHALL NOT save a file in that case.
+
+#### Scenario: Download from the viewer cannot be decrypted
+- **WHEN** a visitor downloads an image from the media viewer and its decryption fails
+- **THEN** Common:PrivateLinkDecryptFailed is shown, no file is saved, and the viewer stays open
+
+### Requirement: A folder of a link that cannot be read keeps the way back
+The system SHALL keep Common:Back on the page of a visitor when a folder below the item of the link cannot be read, next to Common:LinkNoLongerAvailable, so that the folder above opens again.
+
+#### Scenario: Subfolder cannot be read
+- **WHEN** a visitor opens a subfolder and its listing fails
+- **THEN** Common:LinkNoLongerAvailable is shown with Common:Back, and Common:Back opens the folder above
+
+#### Scenario: Item of the link cannot be read
+- **WHEN** the listing of the folder the link points at fails
+- **THEN** Common:LinkNoLongerAvailable is shown, and no Common:Back is offered since nothing is above

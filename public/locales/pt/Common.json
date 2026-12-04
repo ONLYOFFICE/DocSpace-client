@@ -1864,6 +1864,7 @@
   "OverduePaymentBlockedAfter": "Pagamento em atraso: {{price}} | Bloqueio após {{date}}",
   "Overview": "Visão geral",
   "OverwriteDescription": "O novo ficheiro irá substituir o existente como uma nova versão.",
+  "OverwriteSameNameDescription": "O novo ficheiro irá substituir o existente como uma nova versão. Existem aqui vários ficheiros com este nome: a versão será adicionada ao que foi criado primeiro, «{{fileName}}», em {{date}}.",
   "OverwriteTitle": "Substituir por versão atualizada",
   "Owner": "Proprietário",
   "OwnerCandidatesLoadFailed": "Não foi possível carregar os membros da sala, por isso não é possível escolher um novo proprietário agora. Feche o painel e tente novamente.",

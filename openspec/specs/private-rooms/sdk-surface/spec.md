@@ -317,6 +317,10 @@ The SDK SHALL list and open private rooms and their contents only on its private
 - **WHEN** the uploader is opened with a private room or a folder inside one as its target
 - **THEN** the not-available view is shown, no file can be picked or dropped, and no upload session or folder is requested
 
+#### Scenario: Media viewer aimed at a private folder
+- **WHEN** the media viewer is opened with the id of a private room or of a folder inside one, on its server page or in an OAuth frame
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
+
 #### Scenario: Room selector
 - **WHEN** the room selector opens or searches its list
 - **THEN** no private room is listed or offered
@@ -668,25 +672,6 @@ The SDK SHALL refuse to start private room creation when its files settings repo
 - **WHEN** the server refuses the creation of a private room because the Document Server cannot encrypt
 - **THEN** Common:PrivateRoomDocServiceNotSupported is shown instead of the server's message
 
-### Requirement: SDK explains a refused access change in a private room
-The SDK SHALL show Common:EncryptedAccessChangeRefused when the server refuses with 403 a leave, a member's removal or a member's role change in a private room, MUST NOT show the server's own message text for it, and SHALL close its leave dialog after a refused leave, as the client does. A leave refused after an owner change SHALL close the owner-change dialog, since the transfer took place. Any other failure SHALL be shown as before, the leave dialog staying open.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the dialog closes, and no text of the server appears
-
-#### Scenario: Removal or role change refused
-- **WHEN** a manager removes a member of a private room or changes the member's role in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member stays as listed, and no text of the server appears
-
-#### Scenario: Leave fails for another reason
-- **WHEN** a member confirms leaving a private room in the SDK and the request fails without a 403
-- **THEN** the failure is shown and the dialog stays open
-
-#### Scenario: Leave after an owner change refused
-- **WHEN** the owner hands a private room over in the SDK with the leave option and the server answers 403 to the leave
-- **THEN** Common:EncryptedAccessChangeRefused is shown once, the owner-change dialog closes, the room shows its new owner, and no text of the server appears
-
 ### Requirement: SDK reads pending access from the server
 The SDK SHALL read the room's missing file keys from the server whenever its private members list loads for a user who may invite into the room or edit its members, and SHALL show the listed members as pending access, as the client does.
 
@@ -755,7 +740,7 @@ The SDK SHALL name a decrypted file it saves, and each entry of a decrypted arch
 - **THEN** the browser is asked to save it under the name without that character
 
 ### Requirement: Private addresses are decided before anything is listed
-The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed.
+The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed, save for a media viewer visitor judged by a link.
 
 #### Scenario: Folder named with a search text
 - **WHEN** a generic SDK address names a folder inside a private room and carries a search text
@@ -861,3 +846,26 @@ The SDK SHALL NOT offer the creation, the list, the address or the revocation of
 #### Scenario: Address of a link opened in an embedding frame
 - **WHEN** the address of a link of a private item is opened where the SDK serves the page
 - **THEN** the visitor is sent to the portal's own page for the link
+
+### Requirement: Media viewer judges a link visitor by the room the link opens
+When the server refuses the folder path to a visitor without an account, the media viewer SHALL decide from the external link the address carries: it SHALL show the not-available view for a link that opens a private room, SHALL open the gallery for a link to a room without the private setting or to a folder or file inside a room, and SHALL report `onNoAccess` when there is no link or the room it opens cannot be read. Nothing of the folder SHALL be read before.
+
+#### Scenario: Visitor of a public room link
+- **WHEN** a visitor without an account opens the media viewer with a folder and the key of an external link to a room without the private setting
+- **THEN** the media files of the folder are listed and shown
+
+#### Scenario: Visitor of a link that opens a private room
+- **WHEN** a visitor without an account opens the media viewer with the key of an external link whose room is private
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
+
+#### Scenario: Visitor without a link
+- **WHEN** a visitor without an account opens the media viewer with a folder and no link key
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Room of a valid link cannot be read
+- **WHEN** the link in the address of a visitor without an account is valid but the room it opens cannot be read
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Invalid or expired link
+- **WHEN** the link in the address is invalid or expired
+- **THEN** the media viewer page stays in place and the host receives `onNotFound` for an invalid link and `onNoAccess` for an expired one, without being sent to the public room error pages

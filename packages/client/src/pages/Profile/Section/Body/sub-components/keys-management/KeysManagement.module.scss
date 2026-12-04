@@ -308,7 +308,7 @@
 .noKeyBlock {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 24px 32px;
   padding: 24px;
   margin-bottom: 24px;
   border: 1px solid var(--divider-color);

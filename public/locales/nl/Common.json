@@ -1864,6 +1864,7 @@
   "OverduePaymentBlockedAfter": "Achterstallige betaling: {{price}} | Blokkering na {{date}}",
   "Overview": "Overzicht",
   "OverwriteDescription": "Het nieuwe bestand zal het bestaande bestand vervangen als een nieuwe versie.",
+  "OverwriteSameNameDescription": "Het nieuwe bestand zal het bestaande bestand vervangen als een nieuwe versie. Hier staan meerdere bestanden met deze naam: de versie wordt toegevoegd aan het bestand dat als eerste is gemaakt, «{{fileName}}», op {{date}}.",
   "OverwriteTitle": "Overschrijven met versie update",
   "Owner": "Eigenaar",
   "OwnerCandidatesLoadFailed": "De leden van de kamer konden niet worden geladen, dus er kan nu geen nieuwe eigenaar worden gekozen. Sluit het paneel en probeer het opnieuw.",

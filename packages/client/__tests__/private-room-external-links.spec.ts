@@ -631,7 +631,9 @@ test.describe("External links of encrypted rooms: the member who manages links",
 
     await expect.poll(() => linksHandle.getLinks().length).toBe(1);
     await expect(panel).toBeHidden();
-    await page.waitForLoadState("networkidle");
+    // A second link would follow at once; "networkidle" waits for requests
+    // that have nothing to do with it and does not always come.
+    await page.waitForTimeout(1500);
     expect(linksHandle.getLinks()).toHaveLength(1);
   });
 

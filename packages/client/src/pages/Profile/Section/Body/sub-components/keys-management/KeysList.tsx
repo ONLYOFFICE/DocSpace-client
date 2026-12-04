@@ -45,7 +45,7 @@ import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
-import { KEY_STATUS_BADGE_COLORS } from "./keyStatusBadgeColors";
+import { getKeyStatusBadgeBackground } from "./keyStatusBadgeColors";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { LANGUAGE } from "@onlyoffice/apps-ui-kit/constants";
@@ -133,11 +133,17 @@ const KeyItem: React.FC<KeyItemProps> = ({
       <div className={styles.keyItemContent}>
         <div className={styles.detailsGrid} data-testid="key_details">
           {/* Spec: private-rooms/key-management, "Key actions stand in the row of the creation date" */}
-          <Text fontSize="13px" className={styles.detailsLabel}>
+          <Text
+            fontSize="13px"
+            lineHeight="20px"
+            className={styles.detailsLabel}
+          >
             {createdDate ? t("Common:KeyCreatedOn") : null}
           </Text>
           <div className={styles.statusRow}>
-            <Text fontSize="13px">{createdDate}</Text>
+            <Text fontSize="13px" lineHeight="20px">
+              {createdDate}
+            </Text>
             <div className={styles.keyItemActions} data-testid="key_actions">
               <IconButton
                 className={styles.actionButton}
@@ -182,7 +188,11 @@ const KeyItem: React.FC<KeyItemProps> = ({
               <Tooltip id={exportHintId} maxWidth="280px" />
             </div>
           </div>
-          <Text fontSize="13px" className={styles.detailsLabel}>
+          <Text
+            fontSize="13px"
+            lineHeight="20px"
+            className={styles.detailsLabel}
+          >
             {t("Common:KeyFingerprint")}
           </Text>
           <div className={styles.fingerprintCell}>
@@ -350,8 +360,7 @@ export const KeysList: React.FC<KeysListProps> = ({
           </Text>
           <Badge
             label={t("Common:NoKey")}
-            backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}
-            color={KEY_STATUS_BADGE_COLORS.noKey.text}
+            backgroundColor={getKeyStatusBadgeBackground("noKey", isBase)}
             maxWidth="none"
           />
         </div>
@@ -360,7 +369,7 @@ export const KeysList: React.FC<KeysListProps> = ({
             {isBase ? <NoKeyLightIcon /> : <NoKeyDarkIcon />}
           </span>
           <div className={styles.noKeyBody}>
-            <Text fontSize="16px" fontWeight={700}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
               {t("Common:KeysNoKeyTitle")}
             </Text>
             <Text fontSize="13px" className={styles.settingHint} as="p">
@@ -396,8 +405,7 @@ export const KeysList: React.FC<KeysListProps> = ({
                   ? t("Common:KeyLocked")
                   : t("Common:KeyUnlocked")
               }
-              backgroundColor={KEY_STATUS_BADGE_COLORS[keyState].background}
-              color={KEY_STATUS_BADGE_COLORS[keyState].text}
+              backgroundColor={getKeyStatusBadgeBackground(keyState, isBase)}
               maxWidth="none"
             />
           </span>

@@ -74,6 +74,7 @@ import usePluginAiChat from "./hooks/usePluginAiChat";
 import usePluginUpload from "./hooks/usePluginUpload";
 import useSectionDrop from "../useSectionDrop";
 import CreateWithAiButton from "./sub-components/CreateWithAiButton";
+import DescriptionLoader from "./sub-components/DescriptionLoader";
 import PluginInfoDialog from "./sub-components/PluginInfoDialog";
 import PluginToggleDialog from "./sub-components/PluginToggleDialog";
 import PluginUploadDialog from "./sub-components/PluginUploadDialog";
@@ -95,6 +96,7 @@ const PluginSDK = () => {
     apiPluginSDKLink,
     pluginOptions,
     enablePlugins,
+    aiServicesEnabled,
     standalone,
     culture,
   } = useStore("settingsStore");
@@ -110,6 +112,8 @@ const PluginSDK = () => {
     isLoaded,
     isPersonalLoaded,
     isUsersPluginsLoaded,
+    aiPluginAgentChecked,
+    checkAiPluginAgent,
     fetchPersonalPlugins,
     fetchUsersPlugins,
     setIsUsersPluginsLoaded,
@@ -172,6 +176,7 @@ const PluginSDK = () => {
   };
 
   const canUpload = enablePlugins && withUpload;
+  const isAiPending = canUpload && aiServicesEnabled && !aiPluginAgentChecked;
 
   const onDropFiles = useEventCallback((files: File[]) => {
     const archive = files.find((file) => /\.zip$/i.test(file.name));
@@ -208,6 +213,10 @@ const PluginSDK = () => {
   useEffect(() => {
     if (ready) setDocumentTitle(t("PluginSDK"));
   }, [ready, t]);
+
+  useEffect(() => {
+    if (aiServicesEnabled) void checkAiPluginAgent();
+  }, [aiServicesEnabled, checkAiPluginAgent]);
 
   useEffect(() => {
     if (enablePlugins && withPersonal) fetchPersonalPlugins();
@@ -285,6 +294,9 @@ const PluginSDK = () => {
     (!withPersonal || isPersonalLoaded) &&
     (!withMembers || isUsersPluginsLoaded);
 
+  const isPageLoaded =
+    ready && !isAiPending && (!enablePlugins || isListLoaded);
+
   useEffect(() => {
     if (infoKey && isListLoaded && !infoRow) setInfoKey(null);
   }, [infoKey, isListLoaded, infoRow]);
@@ -353,7 +365,7 @@ const PluginSDK = () => {
   };
 
   const renderList = () => {
-    if (!isListLoaded) {
+    if (!isPageLoaded) {
       return viewAs === "table" ? (
         <TableSkeleton count={5} />
       ) : (
@@ -381,52 +393,26 @@ const PluginSDK = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.description}>
-        <Text
-          className={styles.secondaryText}
-          fontSize="13px"
-          lineHeight="20px"
-        >
-          {withAi
-            ? t("PluginSDKAiDescription", { github })
-            : canUpload
-              ? isAdmin
-                ? t("PluginSDKAdminDescription", { github })
-                : t("PluginSDKUserDescription", { github })
-              : isAdmin && enablePlugins
-                ? t("PluginSDKListDescription", { github })
-                : t("PluginSDKNoUploadDescription", { github })}
-        </Text>
-        <Text
-          className={styles.secondaryText}
-          fontSize="13px"
-          lineHeight="20px"
-        >
-          <Trans
-            ns="WebPlugins"
-            t={t}
-            i18nKey="PluginSDKInstruction"
-            components={{
-              1: (
-                <Link
-                  type={LinkType.page}
-                  target={LinkTarget.blank}
-                  href={apiPluginSDKLink}
-                  tag="a"
-                  color="accent"
-                  isHovered
-                  dataTestId="read_instructions_link"
-                />
-              ),
-            }}
-          />
-        </Text>
-      </div>
-
-      {canUpload ? (
-        <div className={styles.upload}>
-          <CreateWithAiButton t={t} />
-          {withAi ? (
+      {!isPageLoaded ? (
+        <DescriptionLoader withUpload={canUpload} />
+      ) : (
+        <>
+          <div className={styles.description}>
+            <Text
+              className={styles.secondaryText}
+              fontSize="13px"
+              lineHeight="20px"
+            >
+              {withAi
+                ? t("PluginSDKAiDescription", { github })
+                : canUpload
+                  ? isAdmin
+                    ? t("PluginSDKAdminDescription", { github })
+                    : t("PluginSDKUserDescription", { github })
+                  : isAdmin && enablePlugins
+                    ? t("PluginSDKListDescription", { github })
+                    : t("PluginSDKNoUploadDescription", { github })}
+            </Text>
             <Text
               className={styles.secondaryText}
               fontSize="13px"
@@ -435,44 +421,76 @@ const PluginSDK = () => {
               <Trans
                 ns="WebPlugins"
                 t={t}
-                i18nKey="OrUploadPlugin"
+                i18nKey="PluginSDKInstruction"
                 components={{
                   1: (
                     <Link
-                      type={LinkType.action}
-                      fontSize="13px"
-                      fontWeight={600}
+                      type={LinkType.page}
+                      target={LinkTarget.blank}
+                      href={apiPluginSDKLink}
+                      tag="a"
                       color="accent"
-                      textDecoration="underline"
                       isHovered
-                      onClick={pickFile}
-                      dataTestId="upload_plugin_button"
+                      dataTestId="read_instructions_link"
                     />
                   ),
                 }}
               />
             </Text>
-          ) : (
-            <Button
-              label={t("UploadPlugin")}
-              size={ButtonSize.small}
-              primary
-              onClick={pickFile}
-              testId="upload_plugin_button"
-            />
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".zip"
-            hidden
-            onChange={onFileSelect}
-            data-testid="upload_plugin_input"
-          />
-        </div>
-      ) : null}
+          </div>
 
-      {enablePlugins && (!isListLoaded || rows.length) ? (
+          {canUpload ? (
+            <div className={styles.upload}>
+              <CreateWithAiButton t={t} />
+              {withAi ? (
+                <Text
+                  className={styles.secondaryText}
+                  fontSize="13px"
+                  lineHeight="20px"
+                >
+                  <Trans
+                    ns="WebPlugins"
+                    t={t}
+                    i18nKey="OrUploadPlugin"
+                    components={{
+                      1: (
+                        <Link
+                          type={LinkType.action}
+                          fontSize="13px"
+                          fontWeight={600}
+                          color="accent"
+                          textDecoration="underline"
+                          isHovered
+                          onClick={pickFile}
+                          dataTestId="upload_plugin_button"
+                        />
+                      ),
+                    }}
+                  />
+                </Text>
+              ) : (
+                <Button
+                  label={t("UploadPlugin")}
+                  size={ButtonSize.small}
+                  primary
+                  onClick={pickFile}
+                  testId="upload_plugin_button"
+                />
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".zip"
+                hidden
+                onChange={onFileSelect}
+                data-testid="upload_plugin_input"
+              />
+            </div>
+          ) : null}
+        </>
+      )}
+
+      {enablePlugins && (!isPageLoaded || rows.length) ? (
         <div className={styles.plugins}>{renderList()}</div>
       ) : null}
 

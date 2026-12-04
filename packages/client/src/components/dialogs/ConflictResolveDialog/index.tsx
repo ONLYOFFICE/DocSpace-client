@@ -41,6 +41,7 @@ import isNil from "lodash/isNil";
 import ConflictResolve from "@docspace/shared/dialogs/conflict-resolve";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
 import { toastr, type TData } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { ConflictResolveType, RoomsType } from "@docspace/shared/enums";
 import type { TFile } from "@docspace/shared/api/files/types";
 
@@ -81,7 +82,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     startFillingInFormRoom,
   } = props;
 
-  const { t, ready } = useTranslation(["Common"]);
+  const { t, ready, i18n } = useTranslation(["Common"]);
 
   const conflictTitle = useResolvedFileTitle(items?.[0]);
 
@@ -100,6 +101,7 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
     toFillOut,
     privateRenames,
     editingTitles,
+    versionTarget,
   } = conflictResolveDialogData;
 
   const onClose = () => {
@@ -315,6 +317,11 @@ const ConflictResolveDialog = (props: ConflictResolveDialogProps) => {
   };
 
   const getOverwriteDescription = () => {
+    if (isUploadConflict && versionTarget && items.length === 1)
+      return t("Common:OverwriteSameNameDescription", {
+        fileName: versionTarget.title,
+        date: getCorrectDate(i18n.language, versionTarget.created),
+      });
     return isFileDialog
       ? t("Common:OverwriteDescription")
       : isFolderDialog

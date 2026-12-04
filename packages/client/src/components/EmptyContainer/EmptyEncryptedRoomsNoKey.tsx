@@ -98,33 +98,35 @@ const EmptyEncryptedRoomsNoKey = ({
 
   return (
     <>
-      <EmptyView
-        icon={
-          isBase ? (
-            <EmptyPrivateRoomLightIcon aria-hidden="true" />
-          ) : (
-            <EmptyPrivateRoomDarkIcon aria-hidden="true" />
-          )
-        }
-        title={t("Common:EncryptedRoomsNoKeyTitle")}
-        description={
-          <>
-            {t("Common:EncryptedRoomsNoKeyDescription")}
-            <span className={styles.noKeyStart}>
-              {t("Common:EncryptedRoomsNoKeyStart")}
+      <div className={styles.noKeyView}>
+        <EmptyView
+          icon={
+            isBase ? (
+              <EmptyPrivateRoomLightIcon aria-hidden="true" />
+            ) : (
+              <EmptyPrivateRoomDarkIcon aria-hidden="true" />
+            )
+          }
+          title={t("Common:EncryptedRoomsNoKeyTitle")}
+          description={
+            <span className={styles.noKeyDescription}>
+              {t("Common:EncryptedRoomsNoKeyDescription")}
+              <span className={styles.noKeyStart}>
+                {t("Common:EncryptedRoomsNoKeyStart")}
+              </span>
             </span>
-          </>
-        }
-        options={[
-          {
-            type: "button",
-            key: "create-encryption-key",
-            title: t("Common:KeySetupTitle"),
-            onClick: generate.request,
-            isLoading: generate.isPending,
-          },
-        ]}
-      />
+          }
+          options={[
+            {
+              type: "button",
+              key: "create-encryption-key",
+              title: t("Common:KeySetupTitle"),
+              onClick: generate.request,
+              isLoading: generate.isPending,
+            },
+          ]}
+        />
+      </div>
       {generate.modals}
     </>
   );

@@ -8,7 +8,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Only formats the editor opens encrypted are opened
-The system SHALL open an encrypted file in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no server conversion. For any other encrypted file that would open in the editor, view, preview and edit entries SHALL be absent, and an open action SHALL show Common:PrivateRoomConvertNotSupported for a format that requires conversion and Common:PrivateRoomFormatNotSupported otherwise; nothing SHALL open. Download and the media viewer are not affected.
+The system SHALL open an encrypted file in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no server conversion. For any other encrypted file that would open in the editor, view, preview and edit entries SHALL be absent and an open action SHALL show a message that names the cause; nothing SHALL open. Download and the media viewer are not affected.
 
 #### Scenario: Legacy format in a private room
 - **WHEN** the user double-clicks an encrypted file that must be converted before viewing

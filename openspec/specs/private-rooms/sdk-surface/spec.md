@@ -317,6 +317,10 @@ The SDK SHALL list and open private rooms and their contents only on its private
 - **WHEN** the uploader is opened with a private room or a folder inside one as its target
 - **THEN** the not-available view is shown, no file can be picked or dropped, and no upload session or folder is requested
 
+#### Scenario: Media viewer aimed at a private folder
+- **WHEN** the media viewer is opened with the id of a private room or of a folder inside one, on its server page or in an OAuth frame
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
+
 #### Scenario: Room selector
 - **WHEN** the room selector opens or searches its list
 - **THEN** no private room is listed or offered
@@ -755,7 +759,7 @@ The SDK SHALL name a decrypted file it saves, and each entry of a decrypted arch
 - **THEN** the browser is asked to save it under the name without that character
 
 ### Requirement: Private addresses are decided before anything is listed
-The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed.
+The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed, save for a media viewer visitor judged by a link.
 
 #### Scenario: Folder named with a search text
 - **WHEN** a generic SDK address names a folder inside a private room and carries a search text
@@ -861,3 +865,26 @@ The SDK SHALL NOT offer the creation, the list, the address or the revocation of
 #### Scenario: Address of a link opened in an embedding frame
 - **WHEN** the address of a link of a private item is opened where the SDK serves the page
 - **THEN** the visitor is sent to the portal's own page for the link
+
+### Requirement: Media viewer judges a link visitor by the room the link opens
+When the server refuses the folder path to a visitor without an account, the media viewer SHALL decide from the external link the address carries: it SHALL show the not-available view for a link that opens a private room, SHALL open the gallery for a link to a room without the private setting or to a folder or file inside a room, and SHALL report `onNoAccess` when there is no link or the room it opens cannot be read. Nothing of the folder SHALL be read before.
+
+#### Scenario: Visitor of a public room link
+- **WHEN** a visitor without an account opens the media viewer with a folder and the key of an external link to a room without the private setting
+- **THEN** the media files of the folder are listed and shown
+
+#### Scenario: Visitor of a link that opens a private room
+- **WHEN** a visitor without an account opens the media viewer with the key of an external link whose room is private
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
+
+#### Scenario: Visitor without a link
+- **WHEN** a visitor without an account opens the media viewer with a folder and no link key
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Room of a valid link cannot be read
+- **WHEN** the link in the address of a visitor without an account is valid but the room it opens cannot be read
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Invalid or expired link
+- **WHEN** the link in the address is invalid or expired
+- **THEN** the media viewer page stays in place and the host receives `onNotFound` for an invalid link and `onNoAccess` for an expired one, without being sent to the public room error pages

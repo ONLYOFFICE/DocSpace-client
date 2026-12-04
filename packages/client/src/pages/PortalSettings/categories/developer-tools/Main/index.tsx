@@ -192,7 +192,7 @@ const Main = (props: {
             ctaUrl="/developer-tools/api-keys?create=true"
           />
           {pluginCards.map(({ id, ...card }) => (
-            <Card key={id} {...card} />
+            <Card key={id} dataTestId={`developer-tools-card-${id}`} {...card} />
           ))}
         </div>
       </div>

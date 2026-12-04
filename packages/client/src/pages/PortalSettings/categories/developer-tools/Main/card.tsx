@@ -51,6 +51,7 @@ export type CardProps = {
   isBlank?: boolean;
   ctaUrl?: string;
   className?: string;
+  dataTestId?: string;
   onClick?: () => void;
 };
 
@@ -64,6 +65,7 @@ const Card = ({
   isBlank = false,
   ctaUrl,
   className,
+  dataTestId,
   onClick,
 }: CardProps) => {
   const navigate = useNavigate();
@@ -93,6 +95,7 @@ const Card = ({
   return (
     <div
       className={className ? `${styles.card} ${className}` : styles.card}
+      data-testid={dataTestId}
       onClick={handleCardClick}
       style={{ cursor: "pointer" }}
     >

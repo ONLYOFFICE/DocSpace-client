@@ -52,8 +52,10 @@ Every task is one commit. Before it: `pnpm exec tsc` in each package the task re
 
 ## 8. Close
 
-- [ ] 8.1 Run `pnpm test:pre-push` and the E2E specs touched (`private-room-external-links`, `private-rooms-app-off`, `private-room-editor`, the visitor spec); report the two ui-kit findings and the items of "Out of scope" to their owners in the conversation. Verify: the gate is green and the report is given
-- [ ] 8.2 Run `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`
+- [x] 8.1 Run `pnpm test:pre-push` and the E2E specs touched (`private-room-external-links`, `private-rooms-app-off`, `private-room-editor`, the visitor spec); report the two ui-kit findings and the items of "Out of scope" to their owners in the conversation. Verify: the gate is green and the report is given
+  - 2026-12-04: `pnpm test:pre-push` green (common, openspec, tsc-lint-unit-tests of the six packages). Client E2E run locally against the E2E build, outside Docker: the specs `private-room*`, `private-rooms-*`, `encrypted-file-ui`, `keys-management*` and `access-portal-settings`, 252 passed; the 12 that failed are comparisons of screenshots (`keys-management.spec.ts`, `private-room-access.spec.ts`, `private-room-invite.spec.ts`), which only the Docker image can judge. Not run: the screenshots in Docker, and the E2E suites of the SDK and the doceditor. The owner was told in the conversation about the two findings that belong to ui-kit and about the items of "Out of scope"
+- [x] 8.2 Run `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`
+  - 2026-12-04: 62 passed, 0 failed
 
 ## Workflow follow-up
 

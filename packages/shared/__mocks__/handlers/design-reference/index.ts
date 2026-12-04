@@ -55,10 +55,12 @@ import { ShareAccessRights } from "../../../enums";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 import { myDocumentsResolver } from "../files/documents";
 import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
+import { METADATA_TEMPLATES } from "../files/metadata";
 import { makeRoomLink, roomContentResponse } from "../files/roomLinks";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
 import { rootResolve } from "../files/root";
 import { PATH_GROUP, PATH_GROUPS } from "../people/groups";
+import { freeQuotaSuccess, PATH_QUOTA } from "../portal/quota";
 import { PATH_PEOPLE_LIST } from "../people/list";
 import { PATH_DELETE_USER, successSelf } from "../people/self";
 import type { RoomMember } from "../rooms/roomMembers";
@@ -237,18 +239,20 @@ export const designGroupHandler = (port: string) =>
  * on a third-party storage, collaboration, VDR).
  */
 const ROOMS = [
-  { title: "Vendor Contracts", color: "6191F2", tags: ["Legal"] },
-  { title: "Press Kit 2026", color: "6FD99B", tags: ["Marketing"] },
-  { title: "Employee Onboarding Forms", color: "FF9933", tags: ["HR"] },
-  { title: "Design Reviews", color: "A780F2", tags: [] },
-  { title: "Partner Assets", color: "5CC3F7", tags: ["Partners"] },
+  { title: "Vendor Contracts", mb: 48, color: "6191F2", tags: ["Legal"] },
+  { title: "Press Kit 2026", mb: 312, color: "6FD99B", tags: ["Marketing"] },
+  { title: "Employee Onboarding Forms", mb: 26, color: "FF9933", tags: ["HR"] },
+  { title: "Design Reviews", mb: 184, color: "A780F2", tags: [] },
+  { title: "Partner Assets", mb: 97, color: "5CC3F7", tags: ["Partners"] },
   {
     title: "Q4 Marketing Campaign",
+    mb: 640,
     color: "F2675A",
     tags: ["Q4", "Marketing"],
   },
   {
     title: "Investor Data Room",
+    mb: 455,
     color: "4D6BA6",
     tags: ["Confidential", "Finance"],
   },
@@ -316,13 +320,26 @@ export const designRoomListHandler = (port: string) =>
           ...room,
           title: look.title,
           tags: look.tags,
+          // What Storage management ranks the rooms by.
+          usedSpace: look.mb * 1024 * 1024,
           security: { ...(room.security as object), Delete: true },
           logo: { ...(room.logo as object), color: look.color },
         };
       },
     );
 
-    const area = new URL(request.url).searchParams.get("searchArea");
+    const query = new URL(request.url).searchParams;
+    const area = query.get("searchArea");
+
+    // Storage management's "Top 5 rooms by storage usage" (sortBy=usedspace).
+    const sortBy = query.get("sortBy") ?? query.get("sortby");
+    if (sortBy?.toLowerCase() === "usedspace") {
+      const ascending =
+        (query.get("sortOrder") ?? query.get("sortorder")) === "ascending";
+      (base.response.folders as { usedSpace: number }[]).sort((a, b) =>
+        ascending ? a.usedSpace - b.usedSpace : b.usedSpace - a.usedSpace,
+      );
+    }
     const rooms = base.response.folders as Record<string, unknown>[];
 
     // The archive: one room from last year, under the Archive root.
@@ -858,6 +875,30 @@ export const designTrashHandler = (port: string) =>
     });
   });
 
+// ---------- the portal's quota ----------
+
+/**
+ * The free quota, with backups unlimited (-1) as a standalone portal has
+ * them. The mock's "2 free backups per month" is SaaS's, and with it the
+ * backup pages ask for the paid backup service the mocks do not serve.
+ */
+export const designQuotaHandler = (port: string) =>
+  http.get(url(port, PATH_QUOTA), () => {
+    const quota = freeQuotaSuccess();
+    const features = (
+      quota.response.features as { id: string; value: unknown }[]
+    ).map((feature) =>
+      feature.id === "free_backup" ? { ...feature, value: -1 } : feature,
+    );
+    return Response.json({
+      ...quota,
+      response: { ...quota.response, features },
+    });
+  });
+
+/** The metadata templates, by the owner rather than "Administrator". */
+export const designMetadataTemplates = humanize(METADATA_TEMPLATES);
+
 /** The handlers every design-reference picture starts from. */
 export const designReferenceHandlers = (port: string) => [
   designSelfHandler(port),
@@ -865,4 +906,5 @@ export const designReferenceHandlers = (port: string) => [
   designGroupsHandler(port),
   designGroupHandler(port),
   designRoomListHandler(port),
+  designQuotaHandler(port),
 ];

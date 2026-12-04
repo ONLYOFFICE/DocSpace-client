@@ -61,6 +61,16 @@ import {
   tariffHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
+import { aiChatProfilesListHandler } from "@docspace/shared/__mocks__/handlers/ai/chatStores";
+import { appsHandler } from "@docspace/shared/__mocks__/handlers/apps";
+import { defaultTemplatesHandler } from "@docspace/shared/__mocks__/handlers/files/defaultTemplates";
+import { metadataTemplatesHandlers } from "@docspace/shared/__mocks__/handlers/files/metadata";
+import { portalUsersCountHandler } from "@docspace/shared/__mocks__/handlers/portal/portalInfo";
+import { quotaHandler } from "@docspace/shared/__mocks__/handlers/portal/quota";
+import { buildHandler } from "@docspace/shared/__mocks__/handlers/settings/build";
+import { colorThemeHandler } from "@docspace/shared/__mocks__/handlers/settings/colorTheme";
+import { paymentSettingsHandler } from "@docspace/shared/__mocks__/handlers/settings/paymentSettings";
+import { webPluginsHandler } from "@docspace/shared/__mocks__/handlers/settings/webplugins";
 import { getEmptyInvitationLink } from "@docspace/shared/__mocks__/handlers/files/roomInvite";
 import { roomTagsHandler } from "@docspace/shared/__mocks__/handlers/rooms/tags";
 import { ShareAccessRights } from "@docspace/shared/enums";
@@ -68,6 +78,7 @@ import { ShareAccessRights } from "@docspace/shared/enums";
 import {
   DESIGN_ROOM,
   designFavoritesHandler,
+  designMetadataTemplates,
   designMyDocumentsHandler,
   designReferenceHandlers,
   designRoomContentHandler,
@@ -134,9 +145,11 @@ test.beforeEach(async ({ page, mockRequest }) => {
     freeQuotaHandler(TEST_PORT),
     rootHandler(TEST_PORT),
     filesSettingsHandler(TEST_PORT),
-    // Last, so they win: one plausible team instead of the assertion data.
-    ...designReferenceHandlers(TEST_PORT),
   );
+  // A call of its own: within one `use` the first matching handler answers,
+  // and a later call goes in front. One plausible team instead of the
+  // assertion data.
+  mockRequest.use(...designReferenceHandlers(TEST_PORT));
 
   await page.clock.setSystemTime(FIXED_NOW);
 });
@@ -705,4 +718,227 @@ test("108 People: add group", async ({ page, baseUrl }) => {
   await expect(page.getByTestId("create_edit_group_name")).toBeVisible();
 
   await capture(page, "108-create-group-dialog.png");
+});
+
+// ---------- Settings ----------
+
+/** Opens a settings page and waits for the element that means it has loaded. */
+const openSettings = async (
+  page: Page,
+  baseUrl: string,
+  url: string,
+  ready: string,
+) => {
+  await page.goto(`${baseUrl}${url}`);
+  await expect(page.locator(ready).first()).toBeVisible({ timeout: 15_000 });
+  await page.waitForLoadState("networkidle");
+};
+
+const SETTINGS = "/portal-settings";
+const testId = (id: string) => `[data-testid="${id}"]`;
+
+test("41 Settings: document templates", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(defaultTemplatesHandler(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/customization/default-templates`,
+    testId("default-template-row-0"),
+  );
+  await capture(page, "41-settings-customization-document-templates.png");
+});
+
+test("42 Settings: appearance", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(colorThemeHandler(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/customization/appearance`,
+    testId("appearance_save_button"),
+  );
+  await capture(page, "42-settings-customization-appearance.png");
+});
+
+test("44 Settings: metadata templates", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(
+    ...metadataTemplatesHandlers(TEST_PORT, designMetadataTemplates),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/customization/metadata-templates`,
+    testId("metadata_template_row_1"),
+  );
+  await capture(page, "44-settings-customization-metadata-templates.png");
+});
+
+test("50 Settings: manual backup", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/backup/data-backup`,
+    testId("manual-backup-wrapper"),
+  );
+  await capture(page, "50-settings-backup.png");
+});
+
+test("51 Settings: automatic backup", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/backup/auto-backup`,
+    testId("auto-backup"),
+  );
+  await capture(page, "51-settings-auto-backup.png");
+});
+
+test("52 Settings: restore", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/restore/restore-backup`,
+    testId("restore-backup"),
+  );
+  await capture(page, "52-settings-restore.png");
+});
+
+test("53 Settings: LDAP", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/ldap`,
+    testId("ldap_toggle_button"),
+  );
+  await capture(page, "53-settings-integration-ldap.png");
+});
+
+test("54 Settings: SSO", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/sso`,
+    testId("enable_sso_toggle_button"),
+  );
+  await capture(page, "54-settings-integration-sso.png");
+});
+
+test("57 Settings: plugins", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins),
+    webPluginsHandler(TEST_PORT, "withData"),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/plugins`,
+    testId("plugin_sdk_page_button"),
+  );
+  await capture(page, "57-settings-integration-plugins.png");
+});
+
+test("58 Settings: Document Service", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/document-service`,
+    testId("editor_url_input_block"),
+  );
+  await capture(page, "58-settings-integration-document-service.png");
+});
+
+test("60 Settings: storage management", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  // The team's active members: everyone but the pending invitations.
+  mockRequest.use(portalUsersCountHandler(TEST_PORT, 8));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/management/disk-space`,
+    testId("portal_created_date"),
+  );
+  await capture(page, "60-settings-storage-management.png");
+});
+
+test("61 Settings: AI models", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(aiChatProfilesListHandler(TEST_PORT));
+  await page.goto(`${baseUrl}${SETTINGS}/ai-settings/ai-models`);
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1000);
+  await capture(page, "61-settings-ai-models.png");
+});
+
+test("62 Settings: apps", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(appsHandler(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/apps`,
+    testId("settings-app-toggle-ai-rooms"),
+  );
+  await capture(page, "62-settings-apps.png");
+});
+
+test("63 Settings: upgrade", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    colorThemeHandler(TEST_PORT),
+    paymentSettingsHandler(TEST_PORT),
+    quotaHandler(TEST_PORT, true, false),
+  );
+  await openSettings(page, baseUrl, `${SETTINGS}/bonus`, testId("bonus"));
+  await capture(page, "63-settings-upgrade-bonus.png");
+});
+
+test("65 About this program", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    settingsHandler(TEST_PORT, TypeSettings.Authenticated, {
+      displayAbout: true,
+    }),
+    buildHandler(TEST_PORT),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${ROOMS_URL}filter?action=about`,
+    testId("about-products"),
+  );
+  await capture(page, "65-about-this-program.png");
+});
+
+test("70 Developer Tools: JavaScript SDK", async ({ page, baseUrl }) => {
+  await openSettings(
+    page,
+    baseUrl,
+    "/developer-tools/javascript-sdk",
+    testId("sdk_preset_Apps_container"),
+  );
+  await capture(page, "70-devtools-js-sdk.png");
+});
+
+test("71 Developer Tools: Plugin SDK", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(
+    settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins),
+    webPluginsHandler(TEST_PORT, "withData"),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    "/developer-tools/plugin-sdk",
+    testId("upload_plugin_button"),
+  );
+  await capture(page, "71-devtools-plugin-sdk.png");
 });

@@ -37,7 +37,7 @@ macOS, so `toHaveScreenshot` **always fails locally — this is expected, not a
 regression**). On a local run trust only the functional assertions.
 
 - Use the `expectScreenshot` helper from `@docspace/shared/__mocks__/e2e`
-  (adds a font-rendering delay), not bare `expect(page).toHaveScreenshot`.
+  (waits for `document.fonts.ready`), not bare `expect(page).toHaveScreenshot`.
 - Update snapshots only via `pnpm test:e2e:docker:update-screenshots`
   (or `...:dev:update-screenshots`), never from a local run.
 

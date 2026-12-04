@@ -166,6 +166,7 @@ test.describe("Recent", () => {
 
     const cell = page.locator('[data-testid="recent-cell-name-4"]');
     await cell.locator('[data-testid="link"]').click({ button: "right" });
+    await page.mouse.move(900, 850);
     await expectScreenshot(page,[
       "desktop",
       "recent",

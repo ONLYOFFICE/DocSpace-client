@@ -51,6 +51,12 @@ import { usePluginFloatingButton } from "SRC_DIR/components/Section/usePluginFlo
 import SectionHeaderContent from "./Section/Header";
 import Warning from "./WarningComponent";
 
+const SettingsSection = observer((props) => {
+  const pluginFloatingButtonProps = usePluginFloatingButton();
+
+  return <SectionWrapper {...props} {...pluginFloatingButtonProps} />;
+});
+
 const Layout = ({
   currentProductId,
   setCurrentProductId,
@@ -66,7 +72,6 @@ const Layout = ({
   currentDeviceType,
 }) => {
   const location = useLocation();
-  const pluginFloatingButtonProps = usePluginFloatingButton();
 
   useEffect(() => {
     if (!needPageReload) return;
@@ -95,12 +100,7 @@ const Layout = ({
     <>
       <PortalSettingsSidebar />
       {!isGeneralPage ? (
-        <SectionWrapper
-          viewAs="settings"
-          withBodyScroll
-          settingsStudio
-          {...pluginFloatingButtonProps}
-        >
+        <SettingsSection viewAs="settings" withBodyScroll settingsStudio>
           {!isPluginPage() ? (
             <Section.SectionHeader>
               <SectionHeaderContent />
@@ -114,7 +114,7 @@ const Layout = ({
           ) : null}
 
           <Section.SectionBody>{children}</Section.SectionBody>
-        </SectionWrapper>
+        </SettingsSection>
       ) : null}
     </>
   );

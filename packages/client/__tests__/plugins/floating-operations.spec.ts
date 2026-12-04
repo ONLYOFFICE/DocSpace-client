@@ -36,6 +36,7 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 
 import { expect, test, TEST_PORT } from "../fixtures/base";
+import { fakePlugins, openWithPlugins } from "../helpers/plugins";
 
 const PLUGIN_REQUEST_URL = "**/plugins/floating-operations/plugin.js";
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
@@ -183,5 +184,102 @@ test.describe("Floating Operations Plugin — IFloatingOperationsButton via cont
     await cancelIcon.click();
 
     await expect(floatingButton).not.toBeVisible();
+  });
+});
+
+const CONSOLE_PLUGIN = { name: "ops-console" };
+const CONSOLE_KEY = "ops-console-console";
+
+const consolePluginSource = (plugin: { name: string }) => `
+import { jsx, jsxs } from "react/jsx-runtime";
+import { usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
+
+const name = ${JSON.stringify(plugin.name)};
+const key = name + "-console";
+let onLoadCalls = 0;
+
+const button = (suffix, children, onClick) =>
+  jsx("button", { id: key + "-" + suffix, type: "button", onClick, children });
+
+const Console = () => {
+  const { addFloatingOperationsButton, showToast, navigate } = usePluginActions();
+
+  return jsxs("div", {
+    id: key + "-page",
+    children: [
+      button("start", "Start", () =>
+        addFloatingOperationsButton({
+          id: name + "-job",
+          operations: [
+            { id: "export", label: "Exporting", operation: "download", alert: false, completed: false, percent: 40 },
+          ],
+          onLoad: () => {
+            onLoadCalls += 1;
+          },
+        }),
+      ),
+      button("calls", "Calls", () =>
+        showToast({ type: "info", title: "onLoad calls: " + onLoadCalls }),
+      ),
+      button("to-devtools", "Developer Tools", () => navigate("/developer-tools/p/" + key)),
+      button("to-settings", "Settings", () => navigate("/portal-settings/p/" + key)),
+    ],
+  });
+};
+
+const entries = new Map([
+  [key, { key, label: "Console", icon: "icon.svg", component: Console, appears: ["Files", "Settings", "DeveloperTools"] }],
+]);
+
+export default {
+  status: "active",
+  onLoadCallback: async () => {},
+  updateStatus: () => {},
+  getStatus: () => "active",
+  setOnLoadCallback: () => {},
+  articleNavigationItems: entries,
+  addArticleNavigationItem: (item) => entries.set(item.key, item),
+  getArticleNavigationItems: () => entries,
+  updateArticleNavigationItem: (item) => entries.set(item.key, item),
+};
+`;
+
+test.describe("Floating operations button in Settings and Developer Tools", () => {
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      filesSettingsHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      myHandler(TEST_PORT, true),
+      myDocumentsHandler(TEST_PORT, true),
+      ...fakePlugins([CONSOLE_PLUGIN], "ArticleNavigation", consolePluginSource),
+    );
+  });
+
+  test("The button follows the user into Developer Tools and Settings, and its onLoad runs once", async ({
+    page,
+    baseUrl,
+  }) => {
+    const floatingButton = page.getByTestId("floating-button");
+    const pluginPage = page.locator(`#${CONSOLE_KEY}-page`);
+
+    await openWithPlugins(page, `${baseUrl}/p/${CONSOLE_KEY}`, [CONSOLE_PLUGIN]);
+    await page.locator(`#${CONSOLE_KEY}-start`).click();
+    await expect(floatingButton).toBeVisible();
+
+    await page.locator(`#${CONSOLE_KEY}-to-devtools`).click();
+    await page.waitForURL(`**/developer-tools/p/${CONSOLE_KEY}`);
+    await expect(pluginPage).toBeVisible();
+    await expect(floatingButton).toBeVisible();
+
+    await page.locator(`#${CONSOLE_KEY}-to-settings`).click();
+    await page.waitForURL(`**/portal-settings/p/${CONSOLE_KEY}`);
+    await expect(pluginPage).toBeVisible();
+    await expect(floatingButton).toBeVisible();
+
+    await page.locator(`#${CONSOLE_KEY}-calls`).click();
+    await expect(page.getByText("onLoad calls: 1")).toBeVisible();
+    await expect(page.getByText(/onLoad calls: [02-9]/)).toHaveCount(0);
   });
 });

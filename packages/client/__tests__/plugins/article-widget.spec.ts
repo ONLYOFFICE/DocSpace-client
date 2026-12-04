@@ -42,6 +42,7 @@ import { fakePlugins, openWithPlugins } from "../helpers/plugins";
 
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
 const PORTAL_SETTINGS_URL = "/portal-settings/customization/general";
+const DEVTOOLS_OVERVIEW_URL = "/developer-tools/overview";
 const PHONE = { width: 428, height: 830 };
 
 type TFakeWidgetPlugin = {
@@ -289,6 +290,35 @@ test.describe("Article Widget plugin scope", () => {
       ["desktop", "plugins-article-widget", "article-widget_settings.png"],
       { clip: await sidebarTop(page, 260) },
     );
+  });
+
+  test("Developer Tools take only a widget that lists them, under the back arrow there", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    const plugins = [
+      { name: "any-search" },
+      { name: "tools-search", appears: ["DeveloperTools"] },
+    ];
+    mockRequest.use(...fakePluginHandlers(plugins));
+
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, plugins);
+    await expect(searchInput(page, "tools-search")).toBeVisible();
+    await expect(searchInput(page, "any-search")).toHaveCount(0);
+
+    const backBox = await page
+      .locator('#article-container [class*="backButtonWrapper"]')
+      .boundingBox();
+    const slotBox = await slot(page).boundingBox();
+
+    if (!backBox || !slotBox) throw new Error("The sidebar is not laid out");
+
+    expect(slotBox.y).toBeGreaterThanOrEqual(backBox.y + backBox.height);
+
+    await openWithPlugins(page, `${baseUrl}${PERSONAL_FOLDER_URL}`, plugins);
+    await expect(searchInput(page, "any-search")).toBeVisible();
+    await expect(searchInput(page, "tools-search")).toHaveCount(0);
   });
 
   test("The widget stays at the top while a long menu scrolls under it", async ({

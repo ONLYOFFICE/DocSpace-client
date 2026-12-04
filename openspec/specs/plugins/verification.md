@@ -80,9 +80,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Main button More submenu and nested items | `main-button.spec.ts:83, 104, 124, 144, 173, 192` | E2E-CONFIRMED |
 | **Sidebar entries and plugin pages** | | |
 | Buttons, also collapsed and in settings | `article-button.spec.ts:62, 86, 105, 118, 144, 184` | E2E-CONFIRMED |
-| Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:94-309` | E2E-CONFIRMED |
-| Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:176-387` | E2E-CONFIRMED |
-| An item or widget that names no section: Files, Accounts and Settings, not Developer Tools | `helpers/navigation.test.ts:50, 57` | UNIT-CONFIRMED |
+| Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:95-310` | E2E-CONFIRMED |
+| Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:177-417` | E2E-CONFIRMED |
+| An item or widget that names no section: Files, Accounts and Settings, not Developer Tools | `article-navigation.spec.ts:399`; `article-widget.spec.ts:295`; `helpers/navigation.test.ts:50, 57` | E2E-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:97, 143, 161, 190, 278` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:102, 139, 153, 167` | E2E-CONFIRMED |
@@ -97,14 +97,14 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:87-208`; `modal-dialog-sample.spec.ts:81-193` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:127-439` | E2E-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
-| Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
-| Floating progress in Settings and Developer Tools too | `packages/client/src/pages/PortalSettings/Layout/index.js:69, 102`; `packages/client/src/pages/PortalSettings/categories/developer-tools/Wrapper.tsx:73, 146` | CODE-ONLY |
+| Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:90-166`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
+| Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:260`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:100, 125, 139, 491, 524, 541, 574, 605, 667` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |
 | **Entries in Developer Tools** | | |
-| Sidebar entries after the portal's own tools, for an item that names the section | `packages/client/src/components/DeveloperToolsSidebar/index.tsx:179`; `packages/client/src/components/AppsSidebar/usePluginNavGroup.ts:84`; `packages/client/src/components/AppsSidebar/index.tsx:249`; `packages/client/src/routes/general.js:331` | CODE-ONLY |
-| Overview card after the portal's own, page or own action, none for an item outside the section (scenario) | `packages/client/src/pages/PortalSettings/categories/developer-tools/Main/usePluginCards.tsx:56-80`; `packages/client/src/pages/PortalSettings/categories/developer-tools/Main/index.tsx:194` | CODE-ONLY |
+| Sidebar entries after the portal's own tools, for an item that names the section | `article-navigation.spec.ts:399, 427` | E2E-CONFIRMED |
+| Overview card after the portal's own, page or own action, none for an item outside the section (scenario) | `article-navigation.spec.ts:443, 468` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:243` | E2E-CONFIRMED |
 | Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:82` | UNIT-CONFIRMED |

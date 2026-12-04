@@ -40,6 +40,7 @@ import {
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import { expect, test, TEST_PORT } from "../fixtures/base";
+import { fakePlugins, openWithPlugins } from "../helpers/plugins";
 
 const PLUGIN_REQUEST_URL = "**/plugins/article-navigation/plugin.js";
 
@@ -318,3 +319,180 @@ test.describe("Article Navigation Sample Plugin", () => {
   });
 });
 
+// ─── Developer Tools ──────────────────────────────────────────────────────────
+
+const DEVTOOLS_PLUGIN = { name: "devtools-kit" };
+const DEVTOOLS_OVERVIEW_URL = "/developer-tools/overview";
+
+const LOG_KEY = "devtools-kit-log";
+const CHECKS_KEY = "devtools-kit-checks";
+const FILES_ONLY_KEY = "devtools-kit-files";
+const NO_SECTIONS_KEY = "devtools-kit-default";
+
+const DEVTOOLS_ICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v12H2z"/></svg>';
+
+const devToolsPluginSource = (plugin: { name: string }) => `
+import { jsx } from "react/jsx-runtime";
+
+const name = ${JSON.stringify(plugin.name)};
+const page = (key) => () => jsx("p", { id: key + "-page", children: "Page of " + key });
+const item = (suffix, label, extra) => {
+  const key = name + "-" + suffix;
+  return [key, { key, label, icon: "icon.svg", component: page(key), ...extra }];
+};
+
+const entries = new Map([
+  item("log", "Request log", {
+    appears: ["Settings", "DeveloperTools"],
+    developerToolsCard: {},
+  }),
+  item("checks", "Run checks", {
+    appears: ["DeveloperTools"],
+    developerToolsCard: {
+      description: "Checks the portal setup",
+      buttonLabel: "Run",
+      onClick: () => ({
+        actions: ["show-toast"],
+        toastProps: [{ type: "success", title: "Checks started" }],
+      }),
+    },
+  }),
+  item("files", "Files only", { appears: ["Files"], developerToolsCard: {} }),
+  item("default", "No sections", { developerToolsCard: {} }),
+]);
+
+export default {
+  status: "active",
+  onLoadCallback: async () => {},
+  updateStatus: () => {},
+  getStatus: () => "active",
+  setOnLoadCallback: () => {},
+  articleNavigationItems: entries,
+  addArticleNavigationItem: (item) => entries.set(item.key, item),
+  getArticleNavigationItems: () => entries,
+  updateArticleNavigationItem: (item) => entries.set(item.key, item),
+};
+`;
+
+const devToolsCard = (page: Page, key: string) =>
+  page.getByTestId(`developer-tools-card-plugin-${key}`);
+
+test.describe("Article Navigation in Developer Tools", () => {
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      filesSettingsHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      myHandler(TEST_PORT, true),
+      myDocumentsHandler(TEST_PORT, true),
+      ...fakePlugins(
+        [DEVTOOLS_PLUGIN],
+        "ArticleNavigation",
+        devToolsPluginSource,
+        DEVTOOLS_ICON_SVG,
+      ),
+    );
+  });
+
+  test("Only the items that name Developer Tools are listed there, after the portal's own tools", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      DEVTOOLS_PLUGIN,
+    ]);
+
+    await expect(page.locator(navItem(CHECKS_KEY))).toBeVisible();
+
+    const itemIds = await page
+      .locator("#article-container [data-item-id]")
+      .evaluateAll((items) =>
+        items.map((item) => item.getAttribute("data-item-id")),
+      );
+
+    expect(itemIds.slice(-2)).toEqual([
+      `plugin-navigation-${LOG_KEY}`,
+      `plugin-navigation-${CHECKS_KEY}`,
+    ]);
+    expect(itemIds.slice(0, -2).every((id) => id?.startsWith("devtools-"))).toBe(
+      true,
+    );
+
+    await expect(page.locator(navItem(FILES_ONLY_KEY))).toHaveCount(0);
+    await expect(page.locator(navItem(NO_SECTIONS_KEY))).toHaveCount(0);
+  });
+
+  test("The item opens its page under Developer Tools, without the section header", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      DEVTOOLS_PLUGIN,
+    ]);
+
+    await page.locator(navItem(LOG_KEY)).click();
+    await page.waitForURL(`**/developer-tools/p/${LOG_KEY}`);
+
+    await expect(page.locator(`#${LOG_KEY}-page`)).toBeVisible();
+    await expect(page.locator(".section-header")).toHaveCount(0);
+    await expect(page.locator(navItem(LOG_KEY))).toHaveClass(/active/);
+  });
+
+  test("The overview shows a card for each item that names Developer Tools, after the portal's own", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      DEVTOOLS_PLUGIN,
+    ]);
+
+    const logCard = devToolsCard(page, LOG_KEY);
+    const checksCard = devToolsCard(page, CHECKS_KEY);
+
+    await expect(logCard).toContainText("Request log");
+    await expect(logCard).toContainText("devtools-kit description");
+    await expect(logCard).toContainText("Open");
+
+    await expect(checksCard).toContainText("Checks the portal setup");
+    await expect(checksCard).toContainText("Run");
+
+    await expect(checksCard.locator("xpath=following-sibling::*")).toHaveCount(0);
+    await expect(logCard.locator("xpath=following-sibling::*")).toHaveCount(1);
+
+    await expect(devToolsCard(page, FILES_ONLY_KEY)).toHaveCount(0);
+    await expect(devToolsCard(page, NO_SECTIONS_KEY)).toHaveCount(0);
+  });
+
+  test("A card opens the item's page, or runs its own action instead", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      DEVTOOLS_PLUGIN,
+    ]);
+
+    await devToolsCard(page, CHECKS_KEY).getByRole("link", { name: "Run", exact: true }).click();
+
+    await expect(page.getByText("Checks started")).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe(DEVTOOLS_OVERVIEW_URL);
+
+    await devToolsCard(page, LOG_KEY).getByRole("link", { name: "Open", exact: true }).click();
+    await page.waitForURL(`**/developer-tools/p/${LOG_KEY}`);
+
+    await expect(page.locator(`#${LOG_KEY}-page`)).toBeVisible();
+  });
+
+  test("A guest is kept out of a plugin page in Developer Tools", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(selfByTypeHandler(TEST_PORT, "visitor"));
+
+    await page.goto(`${baseUrl}/developer-tools/p/${LOG_KEY}`);
+
+    await expect.poll(() => new URL(page.url()).pathname).toBe("/error/403");
+  });
+});

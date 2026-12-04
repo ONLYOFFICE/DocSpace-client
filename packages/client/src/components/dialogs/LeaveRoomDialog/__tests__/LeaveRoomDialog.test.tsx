@@ -87,8 +87,10 @@ const renderDialog = (onLeaveRoomAction: () => Promise<unknown>) => {
 };
 
 describe("LeaveRoomDialog — leaving a private room", () => {
-  it("Cleanup fails", async () => {
-    const error = new Error("refused");
+  it("Leave fails", async () => {
+    const error = Object.assign(new Error("refused"), {
+      response: { status: 403 },
+    });
     const { setIsVisible } = renderDialog(async () => {
       throw error;
     });

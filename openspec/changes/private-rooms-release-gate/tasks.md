@@ -58,8 +58,9 @@
 - [x] 5.4 Make the SDK private layout (`packages/sdk/src/app/(private)/layout.tsx`) require the setting as well as the host opt-in. Verify: an SDK unit case "SDK route with the setting off", and `cd packages/sdk && pnpm exec playwright test __tests__/e2e/private`
   - 2026-11-23: done as "follow the E2E rooms app". The private layout asks `GET apps/e2e-rooms` for a signed-in user (`getAppEnabled`, `packages/sdk/src/api/apps`) and renders the not-available view while the app is off or not listed; a failed request leaves the pages as with the app on. Unit cases "SDK route with the app off" and one for the state not known, in `layout.test.tsx`; the requirement is "SDK private surface follows the E2E rooms app" in the `sdk-surface` delta. The pages still send their own requests before the layout's answer is rendered; the server answers them with an empty list or 404. Not run: the SDK E2E suite
   - 2026-11-23, after the review of the branch: the state of the app is asked together with the user, not after, and an answer for a visitor who is not signed in is not logged as a failure
-- [ ] 5.5 E2E: a setting-off spec covering "Setting off", "Browser-local flag ignored" and "Administrator turns the setting off", with the MSW default following proposal decision 3. Verify: `cd packages/client && pnpm test:e2e:docker:dev` for that spec, then the full client E2E run
+- [x] 5.5 E2E: a setting-off spec covering "Setting off", "Browser-local flag ignored" and "Administrator turns the setting off", with the MSW default following proposal decision 3. Verify: `cd packages/client && pnpm test:e2e:docker:dev` for that spec, then the full client E2E run
   - 2026-11-23: reworded by the decision on 1.13: the app-off spec of the client (`private-rooms-app-off.spec.ts`) covers a standalone portal; what is left is one case there, "App off on a portal that is not standalone", with the settings mock answering `standalone: false`
+  - 2026-12-04: done by `private-rooms-stand-review-fixes` 5.5: the case "App off on a portal that is not standalone" of `private-rooms-app-off.spec.ts`, run locally against the E2E build
 
 ## Workflow follow-up
 

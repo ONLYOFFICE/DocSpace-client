@@ -67,7 +67,7 @@ const wrapFor = (userId: string) => ({
   publicKeyId: `key-of-${userId}`,
   wrap: `wrap-for-${userId}`,
 });
-const NEXT_WEEK = "2026-12-01T00:00:00.000Z";
+const NEXT_WEEK = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
 
 const handle: { current: PrivateLinksHandlerHandle | null } = {
   current: null,
@@ -282,6 +282,63 @@ describe("privateLinks mock - A link of a private item without a password is lim
 
     expect(status).toBe(403);
     expect(handle.current!.getLinks()[0].expirationDate).toBe(NEXT_WEEK);
+  });
+});
+
+describe("privateLinks mock (mirrors FileStorageService.SetExternalLinkAsync) - A past end date in a link change keeps the stored end date", () => {
+  const LAST_WEEK = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+  const IN_A_MONTH = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
+
+  const createWithDate = async () => {
+    const created = await put(FOLDER, {
+      ...(await material()),
+      expirationDate: NEXT_WEEK,
+    });
+    return created.body.response.sharedTo.id as string;
+  };
+
+  it("Settings of an expired link sent back unchanged", async () => {
+    const linkId = await createWithDate();
+    handle.current!.setStoredExpirationDate(linkId, LAST_WEEK);
+
+    const { status, body } = await put(FOLDER, {
+      linkId,
+      expirationDate: LAST_WEEK,
+    });
+
+    expect(status).toBe(200);
+    expect(body.response.sharedTo).toMatchObject({
+      expirationDate: LAST_WEEK,
+      isExpired: true,
+    });
+  });
+
+  it("Past date sent for a link that is still valid", async () => {
+    const linkId = await createWithDate();
+
+    await put(FOLDER, { linkId, expirationDate: LAST_WEEK });
+
+    expect(handle.current!.getLinks()[0].expirationDate).toBe(NEXT_WEEK);
+  });
+
+  it("New end date in the future", async () => {
+    const linkId = await createWithDate();
+
+    const { body } = await put(FOLDER, { linkId, expirationDate: IN_A_MONTH });
+
+    expect(body.response.sharedTo).toMatchObject({
+      expirationDate: IN_A_MONTH,
+      isExpired: false,
+    });
+  });
+
+  it("New link with a past date", async () => {
+    const { body } = await put(FOLDER, {
+      ...(await material()),
+      expirationDate: LAST_WEEK,
+    });
+
+    expect(body.response.sharedTo.expirationDate).toBeNull();
   });
 });
 

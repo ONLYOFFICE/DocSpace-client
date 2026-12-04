@@ -1,14 +1,14 @@
 {
   "key_path": "ResetEncryptionKeysSuccess",
-  "content": "Your encryption identity was reset. Generate a new key to set encryption up again.",
-  "content_en_sha1_hash": "e78416c498e150cfe040908fd690ee1979da8ba4",
-  "created_at": "2026-05-24T17:27:37.200Z",
-  "updated_at": "2026-11-19T16:14:54.125Z",
+  "content": "Your encryption keys were reset. Generate a new key to set encryption up again.",
+  "content_en_sha1_hash": "d1df2c4cbe75fe3145f78dceb93506724782a903",
+  "created_at": "2026-12-04T10:36:12.002Z",
+  "updated_at": "2026-12-04T10:37:14.652Z",
   "comment": {
-    "text": "Success toast message appearing after a successful encryption identity reset.",
+    "text": "Success toast after the user reset all their encryption keys in the Keys management tab of the profile. Two sentences: what happened, then what to do next. Use the word for an encryption key, not identity or account.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:31:41.914Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-04T10:37:14.652Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

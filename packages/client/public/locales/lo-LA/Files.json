@@ -111,6 +111,7 @@
   "SaveAsTemplate": "ບັນລູກໄວ້​ເປັນແມ່ແບບ",
   "SaveAsTemplateToast": "ບັນທຶກແມ່ແບບຫ້ອງ <1>«{{title}}»</1> ແລ້ວ",
   "ScheduledTrashMove": "{{date}} ຈະຖືກຍ້າຍໄປ {{sectionName}}",
+  "SearchInOpenFolder": "ຄົ້ນຫາໃນໂຟນເດີນີ້",
   "SendByEmail": "ສົ່ງຜ່ານອີເມວ",
   "ShareFolderAction": "ແບ່ງປັນໂຟນເດີ",
   "ShareFolderRoomDescription": "ຫ້ອງໃຫມ່ຈະຖືກສ້າງຂື້ນແລະເນື້ອຫາທັງຫມົດຂອງໂຟນເດີທີ່ເລືອກຈະຖືກຄັດລອກຢູ່ທີ່ນັ້ນ. ຫຼັງຈາກນັ້ນ, ທ່ານສາມາດເຊື້ອເຊີນຜູ້ໃຊ້ອື່ນໆໃຫ້ຮ່ວມມືກັບໄຟລ໌ພາຍໃນຫ້ອງ.",

@@ -192,6 +192,52 @@ describe("opening a file that must be converted", () => {
     expect(openFileInEditor).not.toHaveBeenCalled();
   });
 
+  // Spec: private-rooms/sdk-surface, "SDK opens only formats the editor opens encrypted"
+  const openWithList = () => {
+    const info = vi.fn();
+    const requestConvert = vi.fn();
+    const openFileInEditor = vi.fn();
+    const openFile = makeOpenFile({
+      isPrivate: true,
+      filesSettings: {
+        docServiceEncryptionSupported: true,
+        extsWebEncrypt: [".docx"],
+      },
+      t: (key) => key,
+      info,
+      requestConvert,
+      openFileInEditor,
+    });
+    return { openFile, info, requestConvert, openFileInEditor };
+  };
+  const encrypted = (fileExst: string) =>
+    ({
+      id: 8,
+      encrypted: true,
+      fileExst,
+      viewAccessibility: { WebEdit: true },
+    }) as never;
+
+  it("Format outside the list opened", () => {
+    const { openFile, info, requestConvert, openFileInEditor } = openWithList();
+
+    openFile(encrypted(".docxf"));
+
+    expect(info).toHaveBeenCalledWith("Common:PrivateRoomFormatNotSupported");
+    expect(requestConvert).not.toHaveBeenCalled();
+    expect(openFileInEditor).not.toHaveBeenCalled();
+  });
+
+  it("Format of the list", () => {
+    const { openFile, info, openFileInEditor } = openWithList();
+    const file = encrypted(".docx");
+
+    openFile(file);
+
+    expect(info).not.toHaveBeenCalled();
+    expect(openFileInEditor).toHaveBeenCalledWith(file, undefined);
+  });
+
   it("File outside private rooms that must be converted", () => {
     const { openFile, info, requestConvert } = open(false, false);
     const file = mustConvert(false);

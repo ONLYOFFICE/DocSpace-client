@@ -369,7 +369,10 @@ export const KeyRotationDialog: React.FC<KeyRotationDialogProps> = ({
           />
         </ModalDialog.Footer>
       </ModalDialog>
-      <UnsavedChangesDialog {...confirmation} />
+      <UnsavedChangesDialog
+        {...confirmation}
+        confirmLabel={t("Common:CloseButton")}
+      />
     </>
   );
 };

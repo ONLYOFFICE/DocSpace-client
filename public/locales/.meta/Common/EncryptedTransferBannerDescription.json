@@ -1,14 +1,14 @@
 {
   "key_path": "EncryptedTransferBannerDescription",
-  "content": "If you move or copy encrypted files outside this private room, they will be saved in decrypted form.",
-  "content_en_sha1_hash": "f81b9d39b060fb053c635c73bc98b8e6c662ff1a",
-  "created_at": "2026-05-24T17:27:26.409Z",
-  "updated_at": "2026-11-27T15:01:39.642Z",
+  "content": "If you move or copy encrypted files outside this encrypted room, they will be saved in decrypted form.",
+  "content_en_sha1_hash": "4090d084966eb8d2d8578634acb2888b4f288236",
+  "created_at": "2026-12-02T10:00:18.144Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Warning description in a banner that informs users that moving or copying encrypted files out of a private room will cause them to be decrypted.",
+    "text": "Warning description in a banner that informs users that moving or copying encrypted files out of an encrypted room will cause them to be decrypted.",
     "is_auto": true,
-    "updated_at": "2026-05-24T18:03:59.804Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
@@ -161,7 +161,7 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": null
     },
     "si": {
       "ai_translated": false,

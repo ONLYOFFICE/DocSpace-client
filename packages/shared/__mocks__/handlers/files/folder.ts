@@ -4027,6 +4027,36 @@ export const folderHandler = (port: string, type?: TypeFolder) => {
   });
 };
 
+/**
+ * The path of an ordinary folder of the user's own section, in the shape of
+ * FoldersController.GetFolderPath as `encryptedFiles.ts` mirrors it: the
+ * entries from the section root down to the folder itself. No entry is a
+ * room, so the folder lies outside private rooms.
+ */
+export const folderPathHandler = (port: string) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/folder/:folderId(\\d+)/path`,
+    ({ params }) => {
+      const folderId = Number(params.folderId);
+      const entry = (id: number, title: string, parentId: number) => ({
+        id,
+        title,
+        parentId,
+        rootFolderId: 1,
+        rootFolderType: 5,
+        fileEntryType: 1,
+      });
+      return new Response(
+        JSON.stringify({
+          response: [
+            entry(1, "Documents", 0),
+            ...(folderId === 1 ? [] : [entry(folderId, "Folder", 1)]),
+          ],
+        }),
+      );
+    },
+  );
+
 export const folderInfoHandler = (port?: string) => {
   let baseUrl;
   if (port) {

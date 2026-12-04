@@ -3,7 +3,7 @@
   "content": "Description",
   "content_en_sha1_hash": "55f8ebc805e65b5b71ddafdae390e3be2bcd69af",
   "created_at": "2025-05-19T21:30:44.499Z",
-  "updated_at": "2026-12-01T10:45:08.167Z",
+  "updated_at": "2026-12-02T16:00:44.773Z",
   "comment": {
     "text": "This is a label for a text field or section that provides additional information about an item, such as a plugin or a gallery item.",
     "is_auto": true,
@@ -21,12 +21,6 @@
       "file_path": "/packages/client/src/components/dialogs/GenerateSkillDialog/index.tsx",
       "line_number": 348,
       "context": "dataTestId=\"generate-skill-title\"\n />\n <div className={styles.field}>\n <Label\n htmlFor=\"generate-skill-description\"\n text={t(\"Common:DescriptionLabel\")}\n />\n <Textarea\n id=\"generate-skill-description\"\n value={description}\n onChange={(e) => setDescription(e.target.value)}",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/components/dialogs/SettingsPluginDialog/sub-components/Info.tsx",
-      "line_number": 215,
-      "context": "</>\n ) : null}\n {plugin.descriptionLocale ? (\n <>\n <Text fontSize=\"13px\" fontWeight={400} lineHeight=\"20px\" truncate>\n {t(\"Common:DescriptionLabel\")}\n </Text>\n <Text\n dataTestId=\"settings_plugin_description\"\n fontSize=\"13px\"\n fontWeight={600}",
       "module": "/packages/client"
     },
     {
@@ -49,7 +43,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Body/TableView/TableHeader.js",
-      "line_number": 467,
+      "line_number": 468,
       "context": "minWidth: 210,\n onClick: this.onFilter,\n },\n {\n key: \"DescriptionSkill\",\n title: t(\"Common:DescriptionLabel\"),\n enable: descriptionSkillColumnIsEnabled,\n resizable: true,\n onChange: this.onColumnChange,\n },\n {",
       "module": "/packages/client"
     },
@@ -63,6 +57,18 @@
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/OAuth/sub-components/InfoDialog.tsx",
       "line_number": 202,
       "context": "fontSize=\"14px\"\n lineHeight=\"16px\"\n fontWeight=\"600\"\n truncate\n >\n {t(\"Common:DescriptionLabel\")}\n </Text>\n \n <Text\n id=\"client-info-description-text\"\n className=\"description\"",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
+      "line_number": 133,
+      "context": "/>\n \n {row.description ? (\n <section className={styles.infoSection}>\n <Heading level={HeadingLevel.h3} fontSize=\"16px\" isBold>\n {t(\"Common:DescriptionLabel\")}\n </Heading>\n <Text\n fontSize=\"13px\"\n lineHeight=\"20px\"\n dataTestId=\"plugin_info_description\"",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/TableHeader.tsx",
+      "line_number": 86,
+      "context": "resizable: true,\n minWidth: 210,\n sortBy: \"name\",\n onClick: onSort,\n },\n { ...hideable(\"Description\"), title: t(\"Common:DescriptionLabel\") },\n {\n ...hideable(\"Author\"),\n title: t(\"Common:ByAuthor\"),\n sortBy: \"author\",\n onClick: onSort,",
       "module": "/packages/client"
     }
   ],

@@ -3,7 +3,7 @@
   "content": "Passphrase must contain",
   "content_en_sha1_hash": "5a99d01542a98f4be0d90c0bc2ebd8e686377926",
   "created_at": "2026-05-24T17:27:34.677Z",
-  "updated_at": "2026-11-19T16:14:54.127Z",
+  "updated_at": "2026-12-02T16:00:45.805Z",
   "comment": {
     "text": "Tooltip title introducing a list of passphrase requirements, followed by a colon.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/shared/dialogs/passphrase-modal/PassphraseCreationFields.tsx",
-      "line_number": 163,
+      "line_number": 182,
       "context": "passwordSettings={PASSPHRASE_SETTINGS}\n generatorSettings={PASSPHRASE_GENERATOR_SETTINGS}\n onValidateInput={(progressScore) =>\n onRulesPassedChange(progressScore)\n }\n tooltipPasswordTitle={`${t(\"Common:PassphraseLimitMessage\")}:`}\n tooltipPasswordLength={`${t(\n \"Common:PasswordMinimumLength\",\n )}: ${PASSPHRASE_MIN_LENGTH}`}\n tooltipPasswordPlace={RULES_TOOLTIP_PLACE}\n isDisabled={isLoading}",
       "module": "/packages/shared"
     }

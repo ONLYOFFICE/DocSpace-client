@@ -37,34 +37,31 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
-import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import {
   ModalDialog,
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 
 import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
+import { findSettingsDialogPlugin } from "SRC_DIR/helpers/plugins/personal";
 import WrappedComponent from "SRC_DIR/helpers/plugins/WrappedComponent";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 
 import Header from "./sub-components/Header";
-import Info from "./sub-components/Info";
 import Footer from "./sub-components/Footer";
 import { SettingsPluginDialogProps } from "./SettingsPluginDialog.types";
 import { BoxGroup } from "@onlyoffice/docspace-plugin-sdk";
 
 const SettingsPluginDialog = ({
   plugin,
-  withDelete,
 
   reactSettingsSaveButtonState,
 
   settingsPluginDialogVisible,
 
   onClose,
-  onDelete,
 }: SettingsPluginDialogProps) => {
-  const { t } = useTranslation(["WebPlugins", "Common", "Files", "People"]);
+  const { t } = useTranslation(["WebPlugins", "Common"]);
 
   const pluginSettings = useMemo(
     () => plugin?.getAdminPluginSettings?.(),
@@ -113,13 +110,6 @@ const SettingsPluginDialog = ({
     onClose();
   };
 
-  const onDeleteAction = () => {
-    if (modalRequestRunning) return;
-    onClose();
-
-    onDelete();
-  };
-
   if (!plugin) return null;
 
   return (
@@ -155,21 +145,6 @@ const SettingsPluginDialog = ({
               modalRequestRunning={modalRequestRunning}
             />
           ) : null}
-          <Info
-            t={t}
-            plugin={plugin}
-            withDelete={withDelete}
-            withSeparator={!!component || !!customSettingsProps?.children}
-          />
-          {withDelete ? (
-            <Button
-              label={t("DeletePlugin")}
-              onClick={onDeleteAction}
-              scale
-              size={ButtonSize.normal}
-              testId="settings_delete_plugin_button"
-            />
-          ) : null}
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
@@ -186,49 +161,35 @@ const SettingsPluginDialog = ({
   );
 };
 
-export default inject(({ settingsStore, pluginStore }: TStore) => {
+export default inject(({ pluginStore }: TStore) => {
   const {
     pluginList,
+    personalPlugins,
     settingsPluginDialogVisible,
     setSettingsPluginDialogVisible,
     currentSettingsDialogPlugin,
     setCurrentSettingsDialogPlugin,
-    setDeletePluginDialogVisible,
-    setDeletePluginDialogProps,
     reactSettingsSaveButtonState,
   } = pluginStore;
 
-  const { pluginOptions, standalone } = settingsStore;
-
-  const currentSettingsDialog = currentSettingsDialogPlugin
-    ? { ...currentSettingsDialogPlugin }
-    : null;
-
-  const pluginName = currentSettingsDialog?.pluginName;
-
-  const plugin = pluginList.find((p) => p.name === pluginName);
-
-  const withDelete = standalone
-    ? pluginOptions.delete
-    : pluginOptions.delete && !plugin?.system;
+  const { loaded: plugin } = currentSettingsDialogPlugin
+    ? findSettingsDialogPlugin(
+        currentSettingsDialogPlugin,
+        personalPlugins,
+        pluginList,
+      )
+    : {};
 
   const onClose = () => {
     setSettingsPluginDialogVisible(false);
     setCurrentSettingsDialogPlugin(null);
   };
 
-  const onDelete = () => {
-    setDeletePluginDialogVisible(true);
-    setDeletePluginDialogProps(currentSettingsDialog);
-  };
-
   return {
     plugin,
-    withDelete,
     reactSettingsSaveButtonState,
     settingsPluginDialogVisible,
 
     onClose,
-    onDelete,
   };
 })(observer(SettingsPluginDialog));

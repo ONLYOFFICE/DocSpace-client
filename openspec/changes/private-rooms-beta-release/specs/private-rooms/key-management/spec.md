@@ -17,17 +17,6 @@ The system SHALL show the Keys management tab (Common:KeysManagement) in the pro
 - **WHEN** a user who holds an encryption key opens their profile on a standalone portal where the E2E rooms app is off
 - **THEN** the Keys management tab is shown and its actions work as with the app on
 
-### Requirement: Keys management tab carries the Beta badge
-The system SHALL show the Beta badge after the label of the Keys management tab. The badge tooltip SHALL show the title Common:PrivateRoomsBetaTitle and the text Common:PrivateRoomsBetaDescription, followed by the feedback links the other Beta badges of the client show.
-
-#### Scenario: Tab label
-- **WHEN** the profile renders with the Keys management tab
-- **THEN** the tab label is followed by the Beta badge
-
-#### Scenario: Badge tooltip
-- **WHEN** the user opens the tooltip of the Beta badge of the tab
-- **THEN** it shows Common:PrivateRoomsBetaTitle as its title and Common:PrivateRoomsBetaDescription with the feedback links
-
 ## REMOVED Requirements
 
 ### Requirement: Keys management tab exists only behind the feature flag

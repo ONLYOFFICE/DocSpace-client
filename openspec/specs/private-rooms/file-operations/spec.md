@@ -602,14 +602,14 @@ The system SHALL NOT offer fill-form, start-filling, filling-status, stop-fillin
 - **THEN** no form filling or gallery entry is present
 
 ### Requirement: Context-menu entries withheld for encrypted files
-The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, sharing-settings, copy-shared-link, manage-links, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
+The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
 
 #### Scenario: Full menu of an encrypted file
 - **WHEN** the context menu of an encrypted file is built
 - **THEN** none of the listed entries is present and download-encrypted is present
 
 ### Requirement: Context-menu entries withheld for folders in private rooms
-The system SHALL NOT show sharing-settings, copy-shared-link, manage-links, link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
+The system SHALL NOT show link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
 
 #### Scenario: Folder menu in a private room
 - **WHEN** the context menu of a folder inside a private room is built
@@ -1308,3 +1308,60 @@ The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:Pr
 #### Scenario: Counted until the names are cleared
 - **WHEN** a file was counted and its access entry changes while the page stays open
 - **THEN** the file stays counted until the key is locked, the user changes or the page is loaded again
+
+### Requirement: A visitor opens an external link without an account
+The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. It SHALL NOT upload, store or send anywhere the decrypted content or the secret of the address.
+
+#### Scenario: Link to a file
+- **WHEN** a visitor opens a valid link to an encrypted file
+- **THEN** the file is shown under its decrypted name, with a preview where the browser can show it and a download of the decrypted file
+
+#### Scenario: Link to a folder or a room
+- **WHEN** a visitor opens a valid link to a folder or a private room
+- **THEN** its files and folders are listed under their decrypted names
+
+#### Scenario: File the link has no key for
+- **WHEN** a listed file has no wrap for the link yet
+- **THEN** the file is shown as not available yet and cannot be opened
+
+#### Scenario: Revoked or expired link
+- **WHEN** a visitor opens a link that was revoked or whose end date has passed
+- **THEN** the page says the link no longer works and nothing is decrypted
+
+#### Scenario: Member of the room opens a link
+- **WHEN** a signed-in member of the room opens a link of the room, of a folder or of a file in it
+- **THEN** no password is asked and the member is taken to the room, to the folder, or to the folder that holds the file, where the item opens with the member's own key
+
+### Requirement: What a visitor of an external link can do
+The system SHALL let a visitor read and download the files a link covers, and open a document in the editor for viewing. It SHALL NOT let a visitor change, upload, delete, move, rename or share anything, or see the members of the room.
+
+#### Scenario: Document opened through a link
+- **WHEN** a visitor of a link opens a text document, a spreadsheet or a presentation
+- **THEN** it opens in the editor for viewing only
+
+#### Scenario: Link for DocSpace users only
+- **WHEN** a signed-in user of the portal who is not a member opens a link made for DocSpace users only
+- **THEN** the item opens with the key of the link, and the user does not become a member of the room
+
+#### Scenario: Link for DocSpace users only opened without signing in
+- **WHEN** a visitor who is not signed in opens such a link
+- **THEN** the sign-in is asked first and nothing is decrypted before it
+
+#### Scenario: Visitor looks for other actions
+- **WHEN** a visitor opens the menu of an item reached through a link
+- **THEN** it offers no upload, delete, move, rename, share or members entry
+
+### Requirement: Link entries of private items are shown to those who manage links
+The system SHALL show sharing-settings, copy-shared-link and manage-links for an encrypted file and for a folder inside an active private room only to a member who may manage the room's links, while the portal allows external links of private rooms.
+
+#### Scenario: Manager opens the menu of an encrypted file
+- **WHEN** the owner or a room manager opens the context menu of an encrypted file
+- **THEN** the three link entries are present
+
+#### Scenario: Other member opens the menu
+- **WHEN** a member who may not manage links opens the same menu
+- **THEN** none of the three entries is present
+
+#### Scenario: Archived room or links forbidden by the portal
+- **WHEN** the room is archived, or the portal setting for external links of private rooms is off
+- **THEN** none of the three entries is present for anybody

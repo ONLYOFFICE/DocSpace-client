@@ -6,8 +6,9 @@ argument-hint: "[<baseBranch>] [--uikit-src <path>]"
 
 # Billing review
 
-Read-only review. The spec the diff is checked against is
-`.claude/rules/billing-access.md` — read it before reviewing. Never
+Read-only review. The diff is checked against the billing behaviour in
+`openspec/specs/billing/spec.md` and against `.claude/rules/billing-access.md`,
+which says which getter carries each rule. Read both before reviewing. Never
 edit, never commit; the output is findings, each with a file:line and a
 concrete suggested fix.
 
@@ -116,8 +117,9 @@ location to the list above as part of the review.
 The canonical getters live in `billing/store/PaymentStore.ts` of the
 ui-kit clone (`isPayer`, `canUpdateTariff`, `isStripePortalAvailable`,
 `isCardLinkedToPortal`, `isAlreadyPaid`, `isCardMissingOrInactive`) and
-in the client `packages/client/src/store/PaymentStore.ts`. What each one
-means is written in `billing-access.md`. Read the ui-kit getters from
+in the client `packages/client/src/store/PaymentStore.ts`. Which getter
+guards what is tabled in `billing-access.md`; the behaviour each one
+enforces is a requirement of the billing spec. Read the ui-kit getters from
 the clone; without it, the installed package's `dist/` is compiled
 output and no substitute for review.
 
@@ -146,7 +148,8 @@ Flag in the diff:
 ## Report
 
 Rank findings: duplicated getters first, then inline conditions. For
-each: file:line, which rule it breaks (quote `billing-access.md`), and
+each: file:line, which rule it breaks (quote the billing spec requirement
+or `billing-access.md`), and
 the suggested fix. A finding inside the ui-kit clone must name the clone
 path and say the fix belongs to the `docspace-ui-kit-react` repository,
 on its own branch. When nothing is found, say so explicitly — and say

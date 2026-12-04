@@ -33,6 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { ShareAccessRights } from "../../enums";
+
 export type TPrivacyRoomRequest = {
   id?: string;
   publicKey: string;
@@ -52,16 +54,62 @@ export type TEncryptionKeyPair = {
  * A key in the key set of a room or a file (`EncryptionKeyDto`): the private
  * half comes back only on the caller's own entries and is absent on another
  * member's, since the server does not write a null property.
+ *
+ * An entry with `isLink` is an external link of the room or of an item in it,
+ * a recipient of file keys and not a member: `id` and `userId` are the id of
+ * the link. To a visitor of a link the entry of that link carries
+ * `fileKeyEnc`, the wrap of the file key made for it, or null when no member
+ * has made one.
  */
 export type TMemberEncryptionKey = Omit<TEncryptionKeyPair, "privateKeyEnc"> & {
   privateKeyEnc?: string;
+  isLink?: boolean;
+  fileKeyEnc?: string | null;
 };
 
 /** A key of a prospective member: the answer never carries the private half. */
 export type TRoomCandidateKey = Omit<TEncryptionKeyPair, "privateKeyEnc">;
 
-/** `RoomMissingFileKeysDto`: a user and the encrypted files of a room that hold no key for them. */
+/** The room, the folder or the file of a private room a link belongs to. */
+export type TPrivateLinkTarget =
+  | { roomId: number | string }
+  | { folderId: number | string }
+  | { fileId: number | string };
+
+/**
+ * An external link of a private item. The key material comes with a new link
+ * and with a new password; `access: ShareAccessRights.None` with the `linkId`
+ * revokes the link. The password itself is never sent.
+ */
+export type TPrivateLinkRequest = {
+  linkId?: string;
+  access?: ShareAccessRights;
+  title?: string;
+  expirationDate?: string | null;
+  internal?: boolean;
+  primary?: boolean;
+  passwordRequired?: boolean;
+  linkPublicKey?: string;
+  linkPrivateKeyEnc?: string;
+  linkProofHash?: string;
+  /** The secret of the link wrapped for the owner and the room managers, one wrap per user. */
+  linkSecretWraps?: TLinkSecretWrapRequest[];
+};
+
+export type TLinkSecretWrapRequest = {
+  userId: string;
+  /** The id of the user's key the wrap was made for. */
+  publicKeyId: string;
+  wrap: string;
+};
+
+/**
+ * `RoomMissingFileKeysDto`: a user and the encrypted files of a room that
+ * hold no key for them. With `isLink`, `userId` is the id of an external link
+ * and the files are those the link covers.
+ */
 export type TRoomMissingFileKeys = {
   userId: string;
   fileIds: number[];
+  isLink?: boolean;
 };

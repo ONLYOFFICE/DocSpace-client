@@ -77,6 +77,7 @@ import { roomTagsHandler } from "@docspace/shared/__mocks__/handlers/rooms/tags"
 import { ShareAccessRights } from "@docspace/shared/enums";
 
 import {
+  designOwnerNotActivatedHandler,
   DESIGN_ROOM,
   DESIGN_VIEWER,
   designViewerHandlers,
@@ -1191,4 +1192,31 @@ test("125 Member: a file's menu as Viewer", async ({
   await openRowMenu(page, 2);
 
   await capture(page, "125-viewer-file-context-menu.png");
+});
+
+// ---------- after the setup wizard ----------
+
+const openHome = async (page: Page, baseUrl: string) => {
+  await page.goto(`${baseUrl}/dashboard`);
+  await expect(page.locator('[data-tour-id="dashboard-create"]')).toBeVisible({
+    timeout: 15_000,
+  });
+  await page.waitForLoadState("networkidle");
+};
+
+test("03 Home right after the wizard", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(designOwnerNotActivatedHandler(TEST_PORT));
+  await openHome(page, baseUrl);
+
+  await capture(page, "03-after-wizard.png");
+});
+
+test("05 Home once the e-mail is activated", async ({ page, baseUrl }) => {
+  await openHome(page, baseUrl);
+
+  await capture(page, "05-email-activated.png");
 });

@@ -187,6 +187,12 @@ export const designGroups = Object.values(GROUPS).map((group) => {
   };
 });
 
+/** The owner right after the setup wizard: e-mail not confirmed yet. */
+export const designOwnerNotActivatedHandler = (port: string) =>
+  http.get(url(port, PATH_DELETE_USER), () =>
+    Response.json({ response: { ...designOwner, activationStatus: 0 } }),
+  );
+
 export const designSelfHandler = (port: string) =>
   http.get(url(port, PATH_DELETE_USER), () =>
     Response.json({ response: designOwner }),

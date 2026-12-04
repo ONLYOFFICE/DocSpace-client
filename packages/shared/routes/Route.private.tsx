@@ -149,6 +149,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       location.pathname === "/billing/payment-complete";
     const isPaymentMethodUrl =
       location.pathname === "/billing/payment-method";
+    const isInvoicesUrl = location.pathname === "/billing/invoices";
     const isBackupUrl =
       location.pathname === "/portal-settings/backup/data-backup";
 
@@ -307,6 +308,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       !isPaymentsUrl &&
       !isPaymentCompleteUrl &&
       !isPaymentMethodUrl &&
+      !isInvoicesUrl &&
       !isBackupUrl &&
       !isPortalDeletionUrl &&
       !location.pathname.includes("wallet")

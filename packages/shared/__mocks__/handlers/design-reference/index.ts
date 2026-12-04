@@ -237,6 +237,14 @@ export const designGroupHandler = (port: string) =>
     return Response.json({ response: { ...group, members } });
   });
 
+/** A day of January 2026, at 10:00 UTC. */
+const january = (day: number) =>
+  `2026-01-${String(day).padStart(2, "0")}T10:00:00.000Z`;
+
+/** A moment of February 2026, before the pinned clock (the 10th, 12:00 UTC). */
+const february = (day: number, time = "10:00") =>
+  `2026-02-${String(day).padStart(2, "0")}T${time}:00.000Z`;
+
 // ---------- rooms ----------
 
 /**
@@ -323,7 +331,7 @@ export const designRoomListHandler = (port: string, viewer?: number) =>
         if (!look) return room;
 
         return {
-          ...room,
+          ...dated(room, january(5 + i), RECENT[i]),
           title: look.title,
           tags: look.tags,
           // What Storage management ranks the rooms by.
@@ -372,7 +380,7 @@ export const designRoomListHandler = (port: string, viewer?: number) =>
     if (area === "Archive") {
       const archive = await sectionRoot(FOLDER_ARCHIVE);
       const room = {
-        ...rooms[3],
+        ...dated(rooms[3], "2025-06-02T10:00:00.000Z", february(4, "12:10")),
         title: "Summer Campaign 2025",
         tags: ["Marketing"],
         logo: { ...(rooms[3].logo as object), color: "F2B950" },
@@ -476,6 +484,33 @@ const humanize = <T>(value: T): T => {
   return out as T;
 };
 
+/**
+ * Stamps a list item with dates of this winter. The shared fixtures carry
+ * their own, from 2025, which read as stale beside the pinned clock.
+ */
+const dated = <T extends Record<string, unknown>>(
+  item: T,
+  created: string,
+  updated: string,
+): T => ({
+  ...item,
+  created,
+  updated,
+  ...("lastOpened" in item ? { lastOpened: updated } : {}),
+});
+
+/** Last activity, newest first: the order the lists show their items in. */
+const RECENT = [
+  february(9, "16:20"),
+  february(9, "11:05"),
+  february(8, "14:40"),
+  february(6, "09:15"),
+  february(5, "17:30"),
+  february(3, "10:45"),
+  january(29),
+  january(22),
+];
+
 // FileStatus.IsNew: the bit behind the "New" badge on a file.
 const FILE_STATUS_IS_NEW = 2;
 
@@ -491,13 +526,13 @@ export const designMyDocumentsHandler = (port: string, empty = false) =>
     const base = await myDocumentsResolver(true).json();
     const list = base.response;
 
-    list.files = list.files.map((file: Record<string, unknown>) => ({
-      ...file,
+    list.files = list.files.map((file: Record<string, unknown>, i: number) => ({
+      ...dated(file, january(12 + i), RECENT[i + 1] ?? january(20)),
       title: FILE_TITLES[file.title as string] ?? file.title,
       fileStatus: (file.fileStatus as number) & ~FILE_STATUS_IS_NEW,
     }));
     list.folders = list.folders.map((folder: Record<string, unknown>) => ({
-      ...folder,
+      ...dated(folder, january(8), RECENT[0]),
       title: FILE_TITLES[folder.title as string] ?? folder.title,
       new: 0,
     }));
@@ -514,9 +549,17 @@ export const designMyDocumentsHandler = (port: string, empty = false) =>
 
 /** Favorites: one document, by its owner. */
 export const designFavoritesHandler = (port: string) =>
-  http.get(url(port, PATH_FAVORITES), async () =>
-    Response.json(humanize(await favoritesResolver().json())),
-  );
+  http.get(url(port, PATH_FAVORITES), async () => {
+    const base = await favoritesResolver().json();
+    const list = base.response;
+    list.files = list.files.map((file: Record<string, unknown>, i: number) =>
+      dated(file, january(12 + i), RECENT[i + 2] ?? january(20)),
+    );
+    list.folders = list.folders.map((folder: Record<string, unknown>) =>
+      dated(folder, january(8), RECENT[1]),
+    );
+    return Response.json(humanize(base));
+  });
 
 // ---------- a room's contents ----------
 
@@ -738,9 +781,6 @@ const author = (index: number) => {
     isAnonim: false,
   };
 };
-
-const january = (day: number) =>
-  `2026-01-${String(day).padStart(2, "0")}T10:00:00.000Z`;
 
 /**
  * A room of the list, filled with folders and ordinary office files by the
@@ -1021,10 +1061,6 @@ export const designQuotaHandler = (port: string) =>
 export const designMetadataTemplates = humanize(METADATA_TEMPLATES);
 
 // ---------- settings ----------
-
-/** A moment of February 2026, before the pinned clock (the 10th, 12:00 UTC). */
-const february = (day: number, time = "10:00") =>
-  `2026-02-${String(day).padStart(2, "0")}T${time}:00.000Z`;
 
 /** The answer envelope every portal endpoint uses. */
 const ok = (response: unknown) => Response.json({ response });

@@ -33,9 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import fs from "node:fs";
-import path from "node:path";
-
 import type { Page } from "@playwright/test";
 
 import {
@@ -45,6 +42,8 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { thirdPartyProvidersHandler } from "@docspace/shared/__mocks__/handlers/people/thirdPartyProviders";
 
+import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
+
 import { expect, test } from "./fixtures/base";
 
 /**
@@ -53,40 +52,24 @@ import { expect, test } from "./fixtures/base";
  * packages/client/__tests__/design-reference.spec.ts, which says why they
  * exist and how the UI kit copies them over.
  *
- * Each case saves one PNG under `__tests__/design-reference/` (gitignored),
- * named as the design system's Screenshots asset group names it. Opt-in:
- * it runs only with DESIGN_REFERENCE=1.
+ * Each case compares the page with its baseline under
+ * `__tests__/screenshots/chromium/design-reference/`, named as the design
+ * system's Screenshots asset group names it.
  *
- * Run it in Docker, where the fonts match production:
- *   docker-compose run --rm -T -e DESIGN_REFERENCE=1 tests-local \
- *     pnpm exec playwright test __tests__/design-reference.spec.ts
+ * Update the baselines in Docker, where the fonts match production:
+ *   docker-compose run --rm -T tests-local pnpm exec playwright test \
+ *     __tests__/design-reference.spec.ts --update-snapshots=changed
  */
-
-const OUT_DIR = path.join(__dirname, "design-reference");
 
 /** The size the design system's screenshots have always had. */
 const VIEWPORT = { width: 1440, height: 900 };
 
-test.skip(
-  !process.env.DESIGN_REFERENCE,
-  "Design reference screenshots run only with DESIGN_REFERENCE=1",
-);
-
 test.use({ viewport: VIEWPORT, timezoneId: "UTC", locale: "en-US" });
 
-test.beforeAll(() => {
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-});
-
-/** Saves the page as the design system names it, once fonts have settled. */
+/** Compares the page with its baseline, named as the design system names it. */
 const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(500);
-  await page.screenshot({
-    path: path.join(OUT_DIR, name),
-    animations: "disabled",
-    caret: "hide",
-  });
+  await expectScreenshot(page, ["design-reference", name]);
 };
 
 const WIZARD_URL = "/login/wizard";

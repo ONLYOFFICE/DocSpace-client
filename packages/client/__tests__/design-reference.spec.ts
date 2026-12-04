@@ -33,9 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import fs from "node:fs";
-import path from "node:path";
-
 import type { Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
@@ -101,6 +98,8 @@ import {
   designWebhooksHandlers,
 } from "@docspace/shared/__mocks__/handlers/design-reference";
 
+import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
+
 import { expect, test, TEST_PORT } from "./fixtures/base";
 
 /**
@@ -111,22 +110,21 @@ import { expect, test, TEST_PORT } from "./fixtures/base";
  * stale. This spec takes them from the mocked client instead, so they follow
  * the product: re-run it and the pictures are current.
  *
- * It compares nothing and writes no baseline. Each case saves one PNG under
- * `__tests__/design-reference/` (gitignored), named as the design system's
- * Screenshots asset group names it, so the UI kit's sync script can copy the
- * folder over as it is. Opt-in: it runs only with DESIGN_REFERENCE=1, so the
- * regular suite and CI never take it.
+ * Each case compares the page with its baseline under
+ * `__tests__/screenshots/chromium/design-reference/`, named as the design
+ * system's Screenshots asset group names it. A failure here means the product
+ * no longer looks like the picture agents copy: update the baseline
+ * (`--update-snapshots`), and the UI kit's `pnpm sync-screenshots` takes the
+ * committed baselines over.
  *
  * Every case shows the same portal: a standalone Community portal seen by its
  * owner, with a valid tariff and the clock pinned, so no "Subscription
  * expired" or SaaS-only entry leaks into a picture an agent will copy.
  *
- * Run it in Docker, where the fonts match production:
- *   docker-compose run --rm -T -e DESIGN_REFERENCE=1 tests-local \
- *     pnpm exec playwright test __tests__/design-reference.spec.ts
+ * Update the baselines in Docker, where the fonts match production:
+ *   docker-compose run --rm -T tests-local pnpm exec playwright test \
+ *     __tests__/design-reference.spec.ts --update-snapshots=changed
  */
-
-const OUT_DIR = path.join(__dirname, "design-reference");
 
 /** Between the mocks' expired and active tariff due dates, as the dashboard spec pins it. */
 const FIXED_NOW = new Date("2026-02-10T12:00:00.000Z");
@@ -139,16 +137,7 @@ const ROOMS_URL = "/rooms/shared/";
 const PEOPLE_URL = "/accounts/people";
 const CUSTOMIZATION_URL = "/portal-settings/customization/general";
 
-test.skip(
-  !process.env.DESIGN_REFERENCE,
-  "Design reference screenshots run only with DESIGN_REFERENCE=1",
-);
-
 test.use({ viewport: VIEWPORT, timezoneId: "UTC", locale: "en-US" });
-
-test.beforeAll(() => {
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-});
 
 test.beforeEach(async ({ page, mockRequest }) => {
   mockRequest.use(
@@ -168,16 +157,10 @@ test.beforeEach(async ({ page, mockRequest }) => {
   await page.clock.setSystemTime(FIXED_NOW);
 });
 
-/** Saves the page as the design system names it, once fonts have settled. */
+/** Compares the page with its baseline, named as the design system names it. */
 const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready);
-  // As expectScreenshot does: fonts can still be painting on a slow machine.
-  await page.waitForTimeout(500);
-  await page.screenshot({
-    path: path.join(OUT_DIR, name),
-    animations: "disabled",
-    caret: "hide",
-  });
+  await expectScreenshot(page, ["design-reference", name]);
 };
 
 test("11 Files: My documents", async ({ page, baseUrl, mockRequest }) => {

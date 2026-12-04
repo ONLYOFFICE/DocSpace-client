@@ -73,6 +73,7 @@ import {
   designRoomContentHandler,
   designRoomHistoryHandler,
   designRoomMembersHandler,
+  designTrashHandler,
 } from "@docspace/shared/__mocks__/handlers/design-reference";
 
 import { expect, test, TEST_PORT } from "./fixtures/base";
@@ -304,8 +305,9 @@ test("109 Files: a PDF form's menu", async ({ page, baseUrl, mockRequest }) => {
 
 // ---------- a room ----------
 
-const roomUrl = (roomId: number) =>
-  `/rooms/shared/${roomId}/filter?folder=${roomId}`;
+/** A room's page; a form filling room lives in the Forms section. */
+const roomUrl = (roomId: number, section = "rooms/shared") =>
+  `/${section}/${roomId}/filter?folder=${roomId}`;
 
 /** Opens one of the list's rooms, filled with the team's files. */
 const openRoom = async (
@@ -313,6 +315,7 @@ const openRoom = async (
   baseUrl: string,
   mockRequest: WorkerFixture,
   roomId: number,
+  section?: string,
 ) => {
   mockRequest.use(
     designRoomContentHandler(TEST_PORT, roomId),
@@ -320,7 +323,7 @@ const openRoom = async (
     designRoomHistoryHandler(TEST_PORT, roomId),
   );
 
-  await page.goto(`${baseUrl}${roomUrl(roomId)}`);
+  await page.goto(`${baseUrl}${roomUrl(roomId, section)}`);
   await expect(page.getByTestId("table-body")).toBeVisible();
 };
 
@@ -546,4 +549,59 @@ test("25 Encrypted rooms: empty", async ({ page, baseUrl, mockRequest }) => {
   await expect(page.getByTestId("empty-view")).toBeVisible({ timeout: 15_000 });
 
   await capture(page, "25-private-rooms.png");
+});
+
+// ---------- sections ----------
+
+test("19 Rooms: archive", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/rooms/archived/filter`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "19-rooms-archive.png");
+});
+
+test("20 Files: trash", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(designTrashHandler(TEST_PORT));
+
+  await page.goto(`${baseUrl}/files/trash/filter`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "20-files-trash.png");
+});
+
+test("24 Rooms: templates, empty", async ({ page, baseUrl }) => {
+  // The Templates entry of the article: the rooms list narrowed to templates.
+  await page.goto(`${baseUrl}${ROOMS_URL}filter?searchArea=Templates`);
+  await expect(page.getByTestId("empty-view")).toBeVisible();
+
+  await capture(page, "24-rooms-templates.png");
+});
+
+test("27 Rooms: trash", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(designTrashHandler(TEST_PORT));
+
+  await page.goto(`${baseUrl}/rooms/trash/filter`);
+  await page.waitForLoadState("networkidle");
+
+  await capture(page, "27-rooms-trash.png");
+});
+
+test("17 Forms section", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/forms/filter`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "17-forms-section.png");
+});
+
+test("18 Form filling room", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(
+    page,
+    baseUrl,
+    mockRequest,
+    DESIGN_ROOM.onboardingForms,
+    "forms",
+  );
+  await closeInfoPanel(page);
+
+  await capture(page, "18-form-filling-room.png");
 });

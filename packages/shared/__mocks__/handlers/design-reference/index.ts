@@ -57,6 +57,7 @@ import { myDocumentsResolver } from "../files/documents";
 import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
 import { makeRoomLink, roomContentResponse } from "../files/roomLinks";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
+import { rootResolve } from "../files/root";
 import { PATH_GROUPS } from "../people/groups";
 import { PATH_PEOPLE_LIST } from "../people/list";
 import { PATH_DELETE_USER, successSelf } from "../people/self";
@@ -235,6 +236,49 @@ const ROOMS = [
   },
 ];
 
+// FolderType: Trash 3, Archive 20, RoomTemplates 30, Forms 36, and a form
+// room's Done 25 and InProgress 26.
+const FOLDER_TRASH = 3;
+const FOLDER_ARCHIVE = 20;
+const FOLDER_ROOM_TEMPLATES = 30;
+const FOLDER_FORMS = 36;
+const FOLDER_DONE = 25;
+const FOLDER_IN_PROGRESS = 26;
+
+/** The Forms root's id, as the forms specs give it. */
+const FORMS_ROOT_ID = 36;
+
+/** A section root's `current`, as the root mock serves it. */
+const sectionRoot = async (folderType: number) => {
+  const roots = (await rootResolve().json()).response as {
+    current: Record<string, unknown> & { id: number; title: string };
+  }[];
+  const root = roots.find((r) => r.current.rootFolderType === folderType);
+  if (!root) throw new Error(`The root mock has no folder type ${folderType}`);
+  return root.current;
+};
+
+type TListBody = { response: Record<string, unknown> };
+
+/** The list `base` with other rooms, and optionally another section around them. */
+const listOf = (
+  base: TListBody,
+  folders: unknown[],
+  current?: unknown,
+  pathParts?: unknown[],
+) => ({
+  ...base,
+  response: {
+    ...base.response,
+    folders,
+    files: [],
+    count: folders.length,
+    total: folders.length,
+    ...(current ? { current } : {}),
+    ...(pathParts ? { pathParts } : {}),
+  },
+});
+
 export const designRoomListHandler = (port: string) =>
   http.get(url(port, "files/rooms"), async ({ request }) => {
     // Seen by their owner: the mock knows no owner, so a room manager's
@@ -259,6 +303,72 @@ export const designRoomListHandler = (port: string) =>
         };
       },
     );
+
+    const area = new URL(request.url).searchParams.get("searchArea");
+    const rooms = base.response.folders as Record<string, unknown>[];
+
+    // The archive: one room from last year, under the Archive root.
+    if (area === "Archive") {
+      const archive = await sectionRoot(FOLDER_ARCHIVE);
+      const room = {
+        ...rooms[3],
+        title: "Summer Campaign 2025",
+        tags: ["Marketing"],
+        logo: { ...(rooms[3].logo as object), color: "F2B950" },
+        rootFolderId: archive.id,
+        rootFolderType: FOLDER_ARCHIVE,
+        parentId: archive.id,
+      };
+      return Response.json(
+        listOf(base, [room], archive, [
+          { id: archive.id, title: archive.title, folderType: FOLDER_ARCHIVE },
+        ]),
+      );
+    }
+
+    // No room template saved yet, under the Templates root.
+    if (area === "Templates") {
+      const rooms = base.response.current as { id: number };
+      const templates = {
+        ...rooms,
+        title: "Templates",
+        rootFolderType: FOLDER_ROOM_TEMPLATES,
+      };
+      return Response.json(
+        listOf(base, [], templates, [
+          {
+            id: rooms.id,
+            title: "Templates",
+            folderType: FOLDER_ROOM_TEMPLATES,
+          },
+        ]),
+      );
+    }
+
+    // The Forms section: the one form filling room, under the Forms root.
+    if (area === "Forms") {
+      const forms = {
+        ...(base.response.current as object),
+        id: FORMS_ROOT_ID,
+        rootFolderId: FORMS_ROOT_ID,
+        parentId: 0,
+        title: "Forms",
+        rootFolderType: FOLDER_FORMS,
+        parentRoomType: FOLDER_FORMS,
+        security: { Read: true, Create: true },
+      };
+      const room = {
+        ...rooms[2],
+        parentId: FORMS_ROOT_ID,
+        rootFolderId: FORMS_ROOT_ID,
+        rootFolderType: FOLDER_FORMS,
+      };
+      return Response.json(
+        listOf(base, [room], forms, [
+          { id: FORMS_ROOT_ID, title: "Forms", folderType: FOLDER_FORMS },
+        ]),
+      );
+    }
 
     return Response.json(base);
   });
@@ -343,6 +453,7 @@ export const designFavoritesHandler = (port: string) =>
 export const DESIGN_ROOM = {
   vendorContracts: 10,
   pressKit: 11,
+  onboardingForms: 12,
   q4Campaign: 14,
   investor: 15,
 } as const;
@@ -368,6 +479,10 @@ type TEntrySeed = {
   day: number;
   /** Size in KB; files only. */
   kb?: number;
+  /** A form room's system folder: FolderType Done or InProgress. */
+  folderType?: number;
+  /** A PDF that is a form to fill in. */
+  isForm?: boolean;
 };
 
 type TRoomSeed = {
@@ -447,6 +562,18 @@ const ROOM_SEEDS: Record<number, TRoomSeed> = {
       { title: "Press Release.docx", by: 6, day: 27, kb: 44 },
       { title: "Company Fact Sheet.pdf", by: 5, day: 24, kb: 640 },
       { title: "Product Overview.pptx", by: 5, day: 18, kb: 5120 },
+    ],
+    members: [member(0, OWNER), member(5, MANAGER)],
+  },
+  [DESIGN_ROOM.onboardingForms]: {
+    title: "Employee Onboarding Forms",
+    roomType: 1,
+    folders: [
+      { title: "Complete", by: 0, day: 26, folderType: FOLDER_DONE },
+      { title: "In process", by: 0, day: 26, folderType: FOLDER_IN_PROGRESS },
+    ],
+    files: [
+      { title: "New Hire Form.pdf", by: 0, day: 26, kb: 214, isForm: true },
     ],
     members: [member(0, OWNER), member(5, MANAGER)],
   },
@@ -538,6 +665,7 @@ export const designRoomContentHandler = (port: string, roomId: number) =>
       filesCount: 3 + i,
       foldersCount: 0,
       new: 0,
+      ...(e.folderType ? { type: e.folderType } : {}),
     }));
 
     const files = seed.files.map((e, i) => {
@@ -552,6 +680,7 @@ export const designRoomContentHandler = (port: string, roomId: number) =>
         fileType: kind.fileType,
         fileStatus: 0,
         parentRoomType: seed.roomType,
+        ...(e.isForm ? { isForm: true } : {}),
         contentLength: kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`,
         pureContentLength: kb * 1024,
         viewAccessibility: {
@@ -663,6 +792,51 @@ export const designRoomHistoryHandler = (port: string, roomId: number) =>
       count: items.length,
       status: 0,
       statusCode: 200,
+    });
+  });
+
+// ---------- Trash ----------
+
+/** The trash: two documents the owner deleted this week. */
+export const designTrashHandler = (port: string) =>
+  http.get(url(port, "files/:id"), async ({ params }) => {
+    const trash = await sectionRoot(FOLDER_TRASH);
+    if (params.id !== "@trash" && String(params.id) !== String(trash.id))
+      return undefined;
+
+    const base = humanize(await myDocumentsResolver(true).json());
+    const deleted: Record<string, string> = {
+      "Quarterly Review.pptx": "Old Pitch Deck.pptx",
+      "Budget Plan 2026.xlsx": "Budget Draft v1.xlsx",
+    };
+    const files = (base.response.files as Record<string, unknown>[])
+      .filter((file) => deleted[file.title as string])
+      .map((file) => ({
+        ...file,
+        title: deleted[file.title as string],
+        fileStatus: 0,
+        rootFolderId: trash.id,
+        rootFolderType: FOLDER_TRASH,
+        folderId: trash.id,
+        // Where it was deleted from, and when the trash empties itself.
+        originId: 12764,
+        originTitle: "My documents",
+        autoDelete: "2026-03-08T10:00:00.000Z",
+      }));
+
+    return Response.json({
+      ...base,
+      response: {
+        ...base.response,
+        files,
+        folders: [],
+        count: files.length,
+        total: files.length,
+        current: trash,
+        pathParts: [
+          { id: trash.id, title: trash.title, folderType: FOLDER_TRASH },
+        ],
+      },
     });
   });
 

@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Şablon olarak kaydet",
   "SaveAsTemplateToast": "Oda şablonu <1>«{{title}}»</1> kaydedildi",
   "ScheduledTrashMove": "{{date}} {{sectionName}}’a taşınacaktır.",
+  "SearchInOpenFolder": "Bu klasörde ara",
   "SendByEmail": "E-posta ile gönder",
   "ShareFolderAction": "Klasörü paylaş",
   "ShareFolderRoomDescription": "Yeni bir oda oluşturulacak ve seçilen klasörün tüm içeriği buraya kopyalanacaktır. Daha sonra, diğer kullanıcıları bir oda içindeki dosyalar üzerinde iş birliği yapmaya davet edebilirsiniz.",

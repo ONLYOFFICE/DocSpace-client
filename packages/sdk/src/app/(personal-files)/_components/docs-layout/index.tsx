@@ -146,6 +146,7 @@ import {
   getPrivateFileContextOptions,
   PRIVATE_FOLDER_CONTEXT_OPTIONS,
 } from "../../_constants/private-context-options";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 
 import {
   useOpenAiChat,
@@ -322,6 +323,9 @@ const DocsLayoutCore = observer(
     const showQuickActions =
       isActionButtonEnabled && quickActionItems.length > 0;
 
+    const docsSettingsStore = useDocsSettingsStore();
+    const { filesSettings: portalFilesSettings } = docsSettingsStore;
+
     // Private rooms, active and archived alike, filter each item's options;
     // non-private rooms have no filter.
     const allowedContextOptions = React.useMemo(
@@ -329,11 +333,15 @@ const DocsLayoutCore = observer(
         isPrivate
           ? (file: TFile) =>
               getPrivateFileContextOptions({
-                mustConvert: file.viewAccessibility?.MustConvert,
+                notOpenable:
+                  getEncryptedOpenRefusal(
+                    file,
+                    portalFilesSettings?.extsWebEncrypt,
+                  ) !== null,
                 hasKeys: !!hasEncryptionKeys,
               })
           : undefined,
-      [isPrivate, hasEncryptionKeys],
+      [isPrivate, hasEncryptionKeys, portalFilesSettings],
     );
     const allowedFolderContextOptions = isPrivate
       ? PRIVATE_FOLDER_CONTEXT_OPTIONS
@@ -518,8 +526,6 @@ const DocsLayoutCore = observer(
       onFolderDragLeave: () => dragStore.setOsHoveredFolderTitle(null),
     };
 
-    const docsSettingsStore = useDocsSettingsStore();
-    const { filesSettings: portalFilesSettings } = docsSettingsStore;
     const storeOriginalFiles =
       portalFilesSettings?.storeOriginalFiles ?? false;
 

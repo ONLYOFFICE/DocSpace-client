@@ -81,6 +81,7 @@ import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import { mayHoldEncryptionKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   getEncryptedFileWithheld,
+  getEncryptedOpenRefusal,
   PRIVATE_FOLDER_WITHHELD,
   PRIVATE_ROOM_WITHHELD,
   withheldMenuKeys,
@@ -678,7 +679,11 @@ export const buildContextOptions = (
         withheldForEntry(
           withheldMenuKeys(
             getEncryptedFileWithheld({
-              mustConvert,
+              notOpenable:
+                getEncryptedOpenRefusal(
+                  item,
+                  deps.filesSettingsStore?.extsWebEncrypt,
+                ) !== null,
               hasKeys: mayHoldEncryptionKey(userKeys),
             }),
             PRIVATE_FILE_MENU_KEYS,

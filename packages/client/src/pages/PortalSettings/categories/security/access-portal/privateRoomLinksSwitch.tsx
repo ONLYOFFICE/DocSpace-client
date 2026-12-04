@@ -80,19 +80,23 @@ export const PrivateRoomLinksSwitch = ({
 
   return (
     <div className={styles.subSection}>
-      <ToggleButton
-        className={styles.privateRoomLinksToggle}
-        isChecked={privateRoomLinks}
-        isDisabled={isSaving}
-        onChange={onChange}
-        label={t("Settings:PrivateRoomLinks")}
-        dataTestId="private_room_links_toggle"
-      />
-      <div className="category-item-description">
+      <Text fontSize="14px" fontWeight="700" className={styles.subSectionTitle}>
+        {t("Settings:PrivateRoomLinks")}
+      </Text>
+      <div
+        className={`category-item-description ${styles.privateRoomLinksDescription}`}
+      >
         <Text fontSize="13px" fontWeight="400">
           {t("Settings:PrivateRoomLinksDescription")}
         </Text>
       </div>
+      <ToggleButton
+        isChecked={privateRoomLinks}
+        isDisabled={isSaving}
+        onChange={onChange}
+        label={t("Common:Enable")}
+        dataTestId="private_room_links_toggle"
+      />
     </div>
   );
 };

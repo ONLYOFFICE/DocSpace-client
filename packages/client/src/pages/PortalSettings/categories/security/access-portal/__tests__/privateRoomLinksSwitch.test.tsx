@@ -45,7 +45,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn() },
 }));
 
-const toggle = () => screen.getByLabelText("Settings:PrivateRoomLinks");
+const toggle = () => screen.getByLabelText("Common:Enable");
 
 describe("An administrator switches external links of private rooms", () => {
   it("Administrator turns the links off", async () => {

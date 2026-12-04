@@ -191,3 +191,60 @@ operations:
       - Before archiving, confirm the main spec still describes the behaviour on the branch, not the behaviour planned.
       - When the merged main spec has a verification.md, add or update its rows for every requirement the change added or modified in the same archive commit.
       - "Commit the archive (moved change folder and merged main specs) as one commit, `OpenSpec: <change>: archive`."
+
+# Checks the workflow skills offer at their checkpoints. OpenSpec only says
+# which actions apply; the agent runs them. `suggest` offers an action and
+# waits for the answer; `auto` would run it without asking.
+lifecycle:
+  actions:
+    read-server-commits:
+      title: Read the new server commits
+      description: >-
+        For a change that touches private rooms or a server contract: see what
+        landed in ../server since it was last read, before any code changes.
+      instructions: |
+        Applies when the change touches private rooms or states anything about
+        the server. Otherwise say that it does not apply and go on.
+        Find the server commit the change last recorded (design.md or
+        tasks.md) and run `git -C ../server log <that commit>..HEAD`.
+        Explore the symbols the new commits touch with CodeGraph, run inside
+        ../server, and read the returned source; never grep for a C#
+        identifier there. Record what landed, with the commit ids, in the
+        change's design.md and tasks.md before specs or mocks change.
+        If ../server has no .codegraph or the CLI is missing, stop and ask.
+    check-touched-packages:
+      title: Check the packages and the cited tests
+      description: >-
+        Type-check every package the change reached and list the
+        verification rows whose cited test lines moved.
+      instructions: |
+        Run `pnpm exec tsc --noEmit -p tsconfig.json` in every package the
+        change reached; an edit under packages/shared/__mocks__ reaches login
+        and management too.
+        Run `node .claude/scripts/openspec/coverage.mjs stale` and update the
+        verification.md rows that cite tests this change moved; leave rows
+        moved by somebody else's commits and name them.
+        Report what failed; do not tick a task on a red check.
+    confirm-main-specs:
+      title: Compare the main specs with the branch
+      description: >-
+        Before the deltas are merged: confirm that the change is on the
+        branch and that the main specs will describe what the code does.
+      instructions: |
+        For every requirement the change adds, modifies, renames or removes,
+        confirm that the behaviour is on the branch and not only planned,
+        and name the test that shows it.
+        Where the main spec already holds a requirement of the same name,
+        compare the two texts and report every difference; do not pick one.
+        Where the merged capability has a verification.md, add or update its
+        rows in the archive commit.
+  triggers:
+    - on: change.apply.before
+      action: read-server-commits
+      mode: suggest
+    - on: change.apply.completed
+      action: check-touched-packages
+      mode: suggest
+    - on: change.archive.before
+      action: confirm-main-specs
+      mode: suggest

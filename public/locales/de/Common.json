@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Von Ihrem Gerät hochladen",
   "PrivateRoomFolderDownloadNotSupported": "Der Ordner-Download wird in verschlüsselten Räumen nicht unterstützt.",
   "PrivateRoomFolderEmptyDescription": "Beginnen Sie Ihre Arbeit im Ordner, indem Sie Dateien oder Ordner anlegen",
+  "PrivateRoomFormatNotSupported": "Dieses Dateiformat kann in einem verschlüsselten Raum nicht geöffnet werden. Laden Sie die Datei herunter, um sie zu öffnen.",
   "PrivateRoomMixedDownloadNotSupported": "Sie können verschlüsselte und unverschlüsselte Dateien nicht gleichzeitig herunterladen.",
   "PrivateRoomNotFoundDescription": "Der verschlüsselte Raum, den Sie suchen, existiert nicht, oder Sie haben keinen Zugriff darauf.",
   "PrivateRoomNotFoundTitle": "Nicht gefunden",

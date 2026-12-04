@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "デバイスからアップロード",
   "PrivateRoomFolderDownloadNotSupported": "暗号化ルーム内ではフォルダーのダウンロードはサポートされていません。",
   "PrivateRoomFolderEmptyDescription": "ファイルやフォルダを作成して、フォルダで作業を開始する",
+  "PrivateRoomFormatNotSupported": "このファイル形式は暗号化ルームで開くことができません。ファイルをダウンロードして開いてください。",
   "PrivateRoomMixedDownloadNotSupported": "暗号化されたファイルと暗号化されていないファイルを同時にダウンロードすることはできません。",
   "PrivateRoomNotFoundDescription": "お探しの暗号化ルームは存在しないか、アクセス権がありません。",
   "PrivateRoomNotFoundTitle": "見つかりません",

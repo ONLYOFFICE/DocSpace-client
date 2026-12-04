@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Naloži iz naprave",
   "PrivateRoomFolderDownloadNotSupported": "Prenos map v šifriranih sobah ni podprt.",
   "PrivateRoomFolderEmptyDescription": "Začnite delati v mapi z ustvarjanjem datotek ali map",
+  "PrivateRoomFormatNotSupported": "Te oblike datoteke v šifrirani sobi ni mogoče odpreti. Prenesite datoteko, da jo odprete.",
   "PrivateRoomMixedDownloadNotSupported": "Šifriranih in nešifriranih datotek ne morete prenašati hkrati.",
   "PrivateRoomNotFoundDescription": "Šifrirana soba, ki jo iščete, ne obstaja ali nimate dostopa do nje.",
   "PrivateRoomNotFoundTitle": "Ni najdeno",

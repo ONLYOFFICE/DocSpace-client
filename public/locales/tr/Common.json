@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Cihazınızdan yükle",
   "PrivateRoomFolderDownloadNotSupported": "Şifreli odaların içinde klasör indirme desteklenmez.",
   "PrivateRoomFolderEmptyDescription": "Dosya veya klasör oluşturarak klasörde çalışmaya başlayın",
+  "PrivateRoomFormatNotSupported": "Bu dosya biçimi şifreli bir odada açılamaz. Açmak için dosyayı indirin.",
   "PrivateRoomMixedDownloadNotSupported": "Şifreli ve şifresiz dosyaları aynı anda indiremezsiniz.",
   "PrivateRoomNotFoundDescription": "Aradığınız şifreli oda mevcut değil veya erişiminiz yok.",
   "PrivateRoomNotFoundTitle": "Bulunamadı",

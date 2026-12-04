@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Otpremi sa svog uređaja",
   "PrivateRoomFolderDownloadNotSupported": "Preuzimanje fascikli nije podržano unutar šifrovanih soba.",
   "PrivateRoomFolderEmptyDescription": "Započnite rad u folderu kreiranjem fajlova ili foldera",
+  "PrivateRoomFormatNotSupported": "Ovaj format datoteke ne može se otvoriti u šifrovanoj sobi. Preuzmite datoteku da biste je otvorili.",
   "PrivateRoomMixedDownloadNotSupported": "Ne možete istovremeno da preuzimate šifrovane i nešifrovane fajlove.",
   "PrivateRoomNotFoundDescription": "Šifrovana soba koju tražite ne postoji ili nemate pristup.",
   "PrivateRoomNotFoundTitle": "Nije pronađeno",

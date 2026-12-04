@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Wgraj z urządzenia",
   "PrivateRoomFolderDownloadNotSupported": "Pobieranie folderów nie jest obsługiwane w zaszyfrowanych pokojach.",
   "PrivateRoomFolderEmptyDescription": "Rozpocznij pracę w katalogu, tworząc pliki lub katalogi",
+  "PrivateRoomFormatNotSupported": "Tego formatu pliku nie można otworzyć w zaszyfrowanym pokoju. Pobierz plik, aby go otworzyć.",
   "PrivateRoomMixedDownloadNotSupported": "Nie można jednocześnie pobierać zaszyfrowanych i niezaszyfrowanych plików.",
   "PrivateRoomNotFoundDescription": "Zaszyfrowany pokój, którego szukasz, nie istnieje lub nie masz do niego dostępu.",
   "PrivateRoomNotFoundTitle": "Nie znaleziono",

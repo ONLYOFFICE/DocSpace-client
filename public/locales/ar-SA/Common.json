@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "التحميل من جهازك",
   "PrivateRoomFolderDownloadNotSupported": "تنزيل المجلدات غير مدعوم داخل الغرف المشفرة.",
   "PrivateRoomFolderEmptyDescription": "ابدأ العمل في المجلد عن طريق إنشاء الملفات أو المجلدات",
+  "PrivateRoomFormatNotSupported": "لا يمكن فتح هذا التنسيق من الملفات في غرفة مشفرة. نزّل الملف لفتحه.",
   "PrivateRoomMixedDownloadNotSupported": "لا يمكنك تنزيل الملفات المشفرة وغير المشفرة في الوقت نفسه.",
   "PrivateRoomNotFoundDescription": "الغرفة المشفرة التي تبحث عنها غير موجودة أو ليس لديك صلاحية الوصول إليها.",
   "PrivateRoomNotFoundTitle": "لم يتم العثور عليها",

@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Lataa laitteeltasi",
   "PrivateRoomFolderDownloadNotSupported": "Kansioiden lataaminen ei ole tuettua salatuissa huoneissa.",
   "PrivateRoomFolderEmptyDescription": "Aloita kansiossa työskentely luomalla tiedostoja tai kansioita",
+  "PrivateRoomFormatNotSupported": "Tätä tiedostomuotoa ei voi avata salatussa huoneessa. Lataa tiedosto avataksesi sen.",
   "PrivateRoomMixedDownloadNotSupported": "Et voi ladata salattuja ja salaamattomia tiedostoja samanaikaisesti.",
   "PrivateRoomNotFoundDescription": "Etsimääsi salattua huonetta ei ole olemassa tai sinulla ei ole siihen pääsyä.",
   "PrivateRoomNotFoundTitle": "Ei löytynyt",

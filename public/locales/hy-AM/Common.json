@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Վերբեռնել ձեր սարքից",
   "PrivateRoomFolderDownloadNotSupported": "Թղթապանակների ներբեռնումը չի աջակցվում կոդավորված սենյակներում:",
   "PrivateRoomFolderEmptyDescription": "Սկսեք աշխատել թղթապանակում՝ ստեղծելով ֆայլեր կամ թղթապանակներ",
+  "PrivateRoomFormatNotSupported": "Այս ֆայլի ձևաչափը հնարավոր չէ բացել կոդավորված սենյակում: Ներբեռնեք ֆայլը՝ այն բացելու համար:",
   "PrivateRoomMixedDownloadNotSupported": "Չեք կարող միաժամանակ ներբեռնել գաղտնագրված և չգաղտնագրված ֆայլեր։",
   "PrivateRoomNotFoundDescription": "Ձեր փնտրած կոդավորված սենյակը գոյություն չունի, կամ դրա հասանելիությունը չունեք:",
   "PrivateRoomNotFoundTitle": "Չի գտնվել",

@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "ອັບໂຫຼດຈາກອຸປະກອນຂອງທ່ານ",
   "PrivateRoomFolderDownloadNotSupported": "ບໍ່ຮອງຮັບການດາວໂຫຼດແຟ້ມພາຍໃນຫ້ອງເຂົ້າລະຫັດ.",
   "PrivateRoomFolderEmptyDescription": "ເລີ່ມຕົ້ນເຮັດວຽກຢູ່ໃນໂຟນເດີໂດຍການສ້າງໄຟລ໌ ຫຼືໂຟນເດີ",
+  "PrivateRoomFormatNotSupported": "ຮູບແບບໄຟລ໌ນີ້ບໍ່ສາມາດເປີດໃນຫ້ອງເຂົ້າລະຫັດໄດ້. ດາວໂຫຼດໄຟລ໌ເພື່ອເປີດ.",
   "PrivateRoomMixedDownloadNotSupported": "ທ່ານບໍ່ສາມາດດາວໂຫຼດໄຟລ໌ທີ່ເຂົ້າລະຫັດ ແລະ ບໍ່ໄດ້ເຂົ້າລະຫັດໃນເວລາດຽວກັນ.",
   "PrivateRoomNotFoundDescription": "ຫ້ອງເຂົ້າລະຫັດທີ່ທ່ານກຳລັງຊອກຫາບໍ່ມີຢູ່ ຫຼືທ່ານບໍ່ມີສິດເຂົ້າເຖິງ.",
   "PrivateRoomNotFoundTitle": "ບໍ່ພົບ",

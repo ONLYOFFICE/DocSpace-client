@@ -116,7 +116,7 @@ export const getPrivateFileContextOptions = ({
   const key = `${!!mustConvert}:${hasKeys}`;
   let options = PRIVATE_FILE_CONTEXT_OPTIONS.get(key);
   if (!options) {
-    options = offeredWithout(getEncryptedFileWithheld({ mustConvert, hasKeys }));
+    options = offeredWithout(getEncryptedFileWithheld({ notOpenable: mustConvert, hasKeys }));
     PRIVATE_FILE_CONTEXT_OPTIONS.set(key, options);
   }
   return options;

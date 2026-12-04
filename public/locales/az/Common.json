@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Cihazınızdan yükləyin",
   "PrivateRoomFolderDownloadNotSupported": "Şifrələnmiş otaqlarda qovluqların endirilməsi dəstəklənmir.",
   "PrivateRoomFolderEmptyDescription": "Fayl və ya qovluq yaratmaqla qovluqda işə başlayın",
+  "PrivateRoomFormatNotSupported": "Bu fayl formatını şifrələnmiş otaqda açmaq olmaz. Faylı açmaq üçün onu endirin.",
   "PrivateRoomMixedDownloadNotSupported": "Şifrələnmiş və şifrələnməmiş faylları eyni vaxtda yükləyə bilməzsiniz.",
   "PrivateRoomNotFoundDescription": "Axtardığınız şifrələnmiş otaq mövcud deyil və ya ona girişiniz yoxdur.",
   "PrivateRoomNotFoundTitle": "Tapılmadı",

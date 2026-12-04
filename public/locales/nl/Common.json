@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Uploaden vanaf uw apparaat",
   "PrivateRoomFolderDownloadNotSupported": "Mapdownload wordt niet ondersteund in versleutelde kamers.",
   "PrivateRoomFolderEmptyDescription": "Begin te werken in de map door bestanden of mappen aan te maken",
+  "PrivateRoomFormatNotSupported": "Dit bestandsformaat kan niet worden geopend in een versleutelde kamer. Download het bestand om het te openen.",
   "PrivateRoomMixedDownloadNotSupported": "U kunt niet tegelijkertijd versleutelde en niet-versleutelde bestanden downloaden.",
   "PrivateRoomNotFoundDescription": "De versleutelde kamer die u zoekt bestaat niet of u hebt er geen toegang toe.",
   "PrivateRoomNotFoundTitle": "Niet gevonden",

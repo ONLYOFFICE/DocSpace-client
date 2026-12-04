@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Завантажити з вашого пристрою",
   "PrivateRoomFolderDownloadNotSupported": "Завантаження папок у зашифрованих кімнатах не підтримується.",
   "PrivateRoomFolderEmptyDescription": "Почніть працювати в папці, створюючи файли або папки",
+  "PrivateRoomFormatNotSupported": "Файли цього формату не можна відкрити в зашифрованій кімнаті. Завантажте файл, щоб відкрити його.",
   "PrivateRoomMixedDownloadNotSupported": "Не можна одночасно завантажувати зашифровані та незашифровані файли.",
   "PrivateRoomNotFoundDescription": "Зашифрованої кімнати, яку ви шукаєте, не існує, або у вас немає до неї доступу.",
   "PrivateRoomNotFoundTitle": "Не знайдено",

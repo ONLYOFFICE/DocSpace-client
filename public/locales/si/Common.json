@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "ඔබගේ උපාංගයෙන් උඩුගත කරන්න",
   "PrivateRoomFolderDownloadNotSupported": "සංකේතිත කාමර තුළ ෆෝල්ඩර බාගැනීමට සහාය නොදක්වයි.",
   "PrivateRoomFolderEmptyDescription": "ගොනු හෝ ෆෝල්ඩර් සාදා ෆෝල්ඩරයේ වැඩ ආරම්භ කරන්න",
+  "PrivateRoomFormatNotSupported": "මෙම ගොනු ආකෘතිය සංකේතිත කාමරයක විවෘත කළ නොහැක. ගොනුව විවෘත කිරීමට එය බාගන්න.",
   "PrivateRoomMixedDownloadNotSupported": "ඔබට සංකේතාත්මක සහ සංකේතනය නොකළ ගොනු එකවර බාගත කළ නොහැක.",
   "PrivateRoomNotFoundDescription": "ඔබ සොයන සංකේතිත කාමරය නොපවතී, නැතහොත් ඔබට ප්‍රවේශය නොමැත.",
   "PrivateRoomNotFoundTitle": "හමු නොවිණි",

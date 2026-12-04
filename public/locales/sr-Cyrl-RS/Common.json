@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Отпреми са свог уређаја",
   "PrivateRoomFolderDownloadNotSupported": "Преузимање фасцикли није подржано унутар шифрованих соба.",
   "PrivateRoomFolderEmptyDescription": "Започните рад у фолдеру креирањем датотека или фолдера",
+  "PrivateRoomFormatNotSupported": "Овај формат датотеке не може се отворити у шифрованој соби. Преузмите датотеку да бисте је отворили.",
   "PrivateRoomMixedDownloadNotSupported": "Не можете истовремено да преузимате шифроване и нешифроване фајлове.",
   "PrivateRoomNotFoundDescription": "Шифрована соба коју тражите не постоји или немате приступ.",
   "PrivateRoomNotFoundTitle": "Није пронађено",

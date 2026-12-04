@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Téléverser depuis votre appareil",
   "PrivateRoomFolderDownloadNotSupported": "Le téléchargement de dossiers n'est pas pris en charge dans les salles chiffrées.",
   "PrivateRoomFolderEmptyDescription": "Commencez à travailler dans le dossier en créant des fichiers ou des dossiers",
+  "PrivateRoomFormatNotSupported": "Ce format de fichier ne peut pas être ouvert dans une salle chiffrée. Téléchargez le fichier pour l'ouvrir.",
   "PrivateRoomMixedDownloadNotSupported": "Vous ne pouvez pas télécharger des fichiers chiffrés et non chiffrés en même temps.",
   "PrivateRoomNotFoundDescription": "La salle chiffrée que vous recherchez n'existe pas ou vous n'y avez pas accès.",
   "PrivateRoomNotFoundTitle": "Introuvable",

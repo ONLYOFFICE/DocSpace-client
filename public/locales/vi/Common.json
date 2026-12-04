@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Tải lên từ thiết bị của bạn",
   "PrivateRoomFolderDownloadNotSupported": "Không hỗ trợ tải thư mục xuống trong các phòng mã hoá.",
   "PrivateRoomFolderEmptyDescription": "Bắt đầu làm việc trong thư mục bằng cách tạo tập tin hoặc thư mục",
+  "PrivateRoomFormatNotSupported": "Không thể mở định dạng tập tin này trong phòng mã hoá. Hãy tải tập tin xuống để mở.",
   "PrivateRoomMixedDownloadNotSupported": "Bạn không thể tải xuống đồng thời các tệp được mã hóa và không được mã hóa.",
   "PrivateRoomNotFoundDescription": "Phòng mã hoá bạn đang tìm không tồn tại hoặc bạn không có quyền truy cập.",
   "PrivateRoomNotFoundTitle": "Không tìm thấy",

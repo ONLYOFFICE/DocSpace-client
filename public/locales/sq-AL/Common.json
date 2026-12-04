@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Ngarko nga pajisja juaj",
   "PrivateRoomFolderDownloadNotSupported": "Shkarkimi i dosjeve nuk mbështetet brenda dhomave të enkriptuara.",
   "PrivateRoomFolderEmptyDescription": "Filloni të punoni në dosje duke krijuar skedarë ose dosje",
+  "PrivateRoomFormatNotSupported": "Ky format skedari nuk mund të hapet në një dhomë të enkriptuar. Shkarkoni skedarin për ta hapur.",
   "PrivateRoomMixedDownloadNotSupported": "Nuk mund të shkarkoni njëkohësisht skedarë të enkriptuar dhe të paenkriptuar.",
   "PrivateRoomNotFoundDescription": "Dhoma e enkriptuar që po kërkoni nuk ekziston ose nuk keni akses.",
   "PrivateRoomNotFoundTitle": "Nuk u gjet",

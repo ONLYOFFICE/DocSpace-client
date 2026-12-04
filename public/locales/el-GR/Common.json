@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Μεταφόρτωση από τη συσκευή σας",
   "PrivateRoomFolderDownloadNotSupported": "Η λήψη φακέλων δεν υποστηρίζεται μέσα σε κρυπτογραφημένα δωμάτια.",
   "PrivateRoomFolderEmptyDescription": "Ξεκινήστε να εργάζεστε στον φάκελο δημιουργώντας αρχεία ή φακέλους",
+  "PrivateRoomFormatNotSupported": "Αυτή η μορφή αρχείου δεν μπορεί να ανοιχτεί σε κρυπτογραφημένο δωμάτιο. Κατεβάστε το αρχείο για να το ανοίξετε.",
   "PrivateRoomMixedDownloadNotSupported": "Δεν μπορείτε να κάνετε λήψη κρυπτογραφημένων και μη κρυπτογραφημένων αρχείων ταυτόχρονα.",
   "PrivateRoomNotFoundDescription": "Το κρυπτογραφημένο δωμάτιο που αναζητάτε δεν υπάρχει ή δεν έχετε πρόσβαση.",
   "PrivateRoomNotFoundTitle": "Δεν βρέθηκε",

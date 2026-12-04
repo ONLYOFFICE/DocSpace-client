@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Încărcați de pe dispozitivul dvs.",
   "PrivateRoomFolderDownloadNotSupported": "Descărcarea folderelor nu este acceptată în sălile criptate.",
   "PrivateRoomFolderEmptyDescription": "Creați fișiere sau foldere pentru a începe lucrul în folder",
+  "PrivateRoomFormatNotSupported": "Acest format de fișier nu poate fi deschis într-o sală criptată. Descărcați fișierul pentru a-l deschide.",
   "PrivateRoomMixedDownloadNotSupported": "Nu puteți descărca simultan fișiere criptate și necriptate.",
   "PrivateRoomNotFoundDescription": "Sala criptată pe care o căutați nu există sau nu aveți acces la ea.",
   "PrivateRoomNotFoundTitle": "Nu a fost găsit",

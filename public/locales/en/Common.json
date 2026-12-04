@@ -2025,6 +2025,7 @@
   "PrivateRoomEmptyUploadTitle": "Upload from your Device",
   "PrivateRoomFolderDownloadNotSupported": "Folder download is not supported inside encrypted rooms.",
   "PrivateRoomFolderEmptyDescription": "Start working in the folder by creating files or folders",
+  "PrivateRoomFormatNotSupported": "This file format cannot be opened in an encrypted room. Download the file to open it.",
   "PrivateRoomLockedBarText": "Unlock it to see file names and to open, upload and download files.",
   "PrivateRoomLockedBarTitle": "Your key is locked",
   "PrivateRoomMixedDownloadNotSupported": "You cannot download encrypted and unencrypted files at the same time.",

@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Качване от вашето устройство",
   "PrivateRoomFolderDownloadNotSupported": "Изтеглянето на папки не се поддържа в криптирани стаи.",
   "PrivateRoomFolderEmptyDescription": "Започнете да работите в папката, като създадете файлове или папки",
+  "PrivateRoomFormatNotSupported": "Този файлов формат не може да се отваря в криптирана стая. Изтеглете файла, за да го отворите.",
   "PrivateRoomMixedDownloadNotSupported": "Не можете да изтегляте шифровани и нешифровани файлове едновременно.",
   "PrivateRoomNotFoundDescription": "Криптираната стая, която търсите, не съществува или нямате достъп до нея.",
   "PrivateRoomNotFoundTitle": "Не е намерена",

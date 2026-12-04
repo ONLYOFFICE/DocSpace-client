@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Carregar do seu dispositivo",
   "PrivateRoomFolderDownloadNotSupported": "A transferência de pastas não é suportada nas salas encriptadas.",
   "PrivateRoomFolderEmptyDescription": "Comece a trabalhar na pasta criando ficheiros ou pastas",
+  "PrivateRoomFormatNotSupported": "Este formato de ficheiro não pode ser aberto numa sala encriptada. Transfira o ficheiro para o abrir.",
   "PrivateRoomMixedDownloadNotSupported": "Não pode transferir ficheiros encriptados e não encriptados ao mesmo tempo.",
   "PrivateRoomNotFoundDescription": "A sala encriptada que procura não existe ou não tem acesso a ela.",
   "PrivateRoomNotFoundTitle": "Não encontrada",

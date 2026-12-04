@@ -2031,6 +2031,7 @@
   "PrivateRoomEmptyUploadTitle": "Nahrať zo zariadenia",
   "PrivateRoomFolderDownloadNotSupported": "Sťahovanie priečinkov nie je v šifrovaných miestnostiach podporované.",
   "PrivateRoomFolderEmptyDescription": "Začnite pracovať v priečinku vytváraním súborov alebo priečinkov",
+  "PrivateRoomFormatNotSupported": "Tento formát súboru nie je možné otvoriť v šifrovanej miestnosti. Ak chcete súbor otvoriť, stiahnite si ho.",
   "PrivateRoomMixedDownloadNotSupported": "Nemôžete súčasne sťahovať šifrované a nešifrované súbory.",
   "PrivateRoomNotFoundDescription": "Šifrovaná miestnosť, ktorú hľadáte, neexistuje alebo k nej nemáte prístup.",
   "PrivateRoomNotFoundTitle": "Nenašlo sa",

@@ -74,7 +74,8 @@
         height: 16px;
     }
 
-    svg path {
+    svg path,
+    svg circle {
         fill: currentColor;
     }
 }

@@ -118,8 +118,8 @@ describe("FilesActionsStore — onLeaveRoom fails", () => {
     return { store, removeFiles };
   };
 
-  it("Leave fails for another reason", async () => {
-    const failure = refusal(500);
+  it.each([403, 500])("Leave fails: a %i is passed on to the dialog", async (status) => {
+    const failure = refusal(status);
     vi.mocked(updateRoomMemberRole).mockRejectedValue(failure);
     const { store } = storeOf({ id: 42, private: true });
 

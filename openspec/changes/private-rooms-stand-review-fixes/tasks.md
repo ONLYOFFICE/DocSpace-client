@@ -43,7 +43,7 @@ Every task is one commit. Before it: `pnpm exec tsc` in each package the task re
 
 ## 6. Leave dialog
 
-- [ ] 6.1 Tests: name the leave cases after "A failed leave keeps the leave dialog open" ("Leave fails", "Leave succeeds") in `LeaveRoomDialog.test.tsx`, `FilesActionsStore.leaveRoom.test.ts` and the SDK `leave-room-dialog/index.test.tsx`, with a 403 among the failures that keep the dialog; no product code changes. Verify: `cd packages/client && pnpm exec vitest run src/components/dialogs/LeaveRoomDialog src/store/filesActionsStore`; `cd packages/sdk && pnpm exec vitest run "src/app/(rooms)"`
+- [x] 6.1 Tests: name the leave cases after "A failed leave keeps the leave dialog open" ("Leave fails", "Leave succeeds") in `LeaveRoomDialog.test.tsx`, `FilesActionsStore.leaveRoom.test.ts` and the SDK `leave-room-dialog/index.test.tsx`, with a 403 among the failures that keep the dialog; no product code changes. Verify: `cd packages/client && pnpm exec vitest run src/components/dialogs/LeaveRoomDialog src/store/filesActionsStore`; `cd packages/sdk && pnpm exec vitest run "src/app/(rooms)"`
 
 ## 7. Visual fixes, one commit
 

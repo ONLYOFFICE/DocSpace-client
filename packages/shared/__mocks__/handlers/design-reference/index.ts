@@ -899,6 +899,655 @@ export const designQuotaHandler = (port: string) =>
 /** The metadata templates, by the owner rather than "Administrator". */
 export const designMetadataTemplates = humanize(METADATA_TEMPLATES);
 
+// ---------- settings ----------
+
+/** A moment of February 2026, before the pinned clock (the 10th, 12:00 UTC). */
+const february = (day: number, time = "10:00") =>
+  `2026-02-${String(day).padStart(2, "0")}T${time}:00.000Z`;
+
+/** The answer envelope every portal endpoint uses. */
+const ok = (response: unknown) => Response.json({ response });
+
+/**
+ * Access to the portal: passwords of eight characters with a capital and a
+ * digit, sessions that last a day, the default brute-force protection, and
+ * members and guests both allowed to invite. No IP restriction.
+ */
+export const designAccessPortalHandlers = (port: string) => [
+  http.get(url(port, "settings/security/password"), () =>
+    ok({
+      minLength: 8,
+      upperCase: true,
+      digits: true,
+      specSymbols: false,
+      allowedCharactersRegexStr: "[\\x21-\\x7E]",
+      digitsRegexStr: "(?=.*\\d)",
+      upperCaseRegexStr: "(?=.*[A-Z])",
+      specSymbolsRegexStr:
+        "(?=.*[\\x21-\\x2F\\x3A-\\x40\\x5B-\\x60\\x7B-\\x7E])",
+    }),
+  ),
+  http.get(url(port, "settings/iprestrictions"), () => ok([])),
+  http.get(url(port, "settings/iprestrictions/settings"), () =>
+    ok({ enable: false }),
+  ),
+  http.get(url(port, "settings/cookiesettings"), () =>
+    ok({ enabled: true, lifeTime: 1440 }),
+  ),
+  http.get(url(port, "settings/security/loginSettings"), () =>
+    ok({ attemptCount: 5, blockTime: 60, checkPeriod: 60, isDefault: true }),
+  ),
+  http.get(url(port, "settings/invitationsettings"), () =>
+    ok({ allowInvitingMembers: true, allowInvitingGuests: true }),
+  ),
+];
+
+/** How long the portal keeps its login history and audit trail, in days. */
+export const designAuditLifetimeHandler = (port: string) =>
+  http.get(url(port, "security/audit/settings/lifetime"), () =>
+    ok({ loginHistoryLifeTime: 180, auditTrailLifeTime: 180 }),
+  );
+
+type TClient = { ip: string; browser: string; platform: string };
+
+/** Where each of the team signs in from: an office network and a phone. */
+const CLIENTS: TClient[] = [
+  { ip: "203.0.113.24", browser: "Chrome 132.0", platform: "Windows 11" },
+  { ip: "203.0.113.31", browser: "Safari 18.2", platform: "macOS 15.2" },
+  { ip: "198.51.100.17", browser: "Firefox 134.0", platform: "Ubuntu" },
+  { ip: "203.0.113.45", browser: "Edge 132.0", platform: "Windows 11" },
+  { ip: "198.51.100.62", browser: "Safari 18.2", platform: "iOS 18.2" },
+];
+
+type TLoginSeed = {
+  /** Index into designPeople. */
+  by: number;
+  day: number;
+  time: string;
+  /** MessageAction and its text, as the audit service words it. */
+  actionId: number;
+  action: string;
+  client: number;
+};
+
+// MessageAction: LoginSuccess 1000, LoginFailInvalidCombination 1002,
+// Logout 1006.
+const LOGIN_SUCCESS = { actionId: 1000, action: "Login Success" };
+const LOGIN_FAIL = {
+  actionId: 1002,
+  action: "Login Fail. Invalid username-password combination",
+};
+const LOGOUT = { actionId: 1006, action: "Logout" };
+
+const LOGINS: TLoginSeed[] = [
+  { by: 0, day: 10, time: "08:52", ...LOGIN_SUCCESS, client: 1 },
+  { by: 5, day: 10, time: "08:31", ...LOGIN_SUCCESS, client: 0 },
+  { by: 6, day: 10, time: "08:29", ...LOGIN_FAIL, client: 4 },
+  { by: 6, day: 10, time: "08:27", ...LOGIN_FAIL, client: 4 },
+  { by: 1, day: 9, time: "17:46", ...LOGOUT, client: 3 },
+  { by: 4, day: 9, time: "14:05", ...LOGIN_SUCCESS, client: 2 },
+  { by: 3, day: 9, time: "09:12", ...LOGIN_SUCCESS, client: 0 },
+  { by: 1, day: 9, time: "08:58", ...LOGIN_SUCCESS, client: 3 },
+  { by: 2, day: 6, time: "16:20", ...LOGIN_SUCCESS, client: 1 },
+];
+
+const AUDIT_COMMON = (by: number, day: number, time: string) => {
+  const { id, displayName, email } = designPeople[by];
+  return {
+    date: february(day, time),
+    user: displayName,
+    userId: id,
+    login: email,
+    country: "United States",
+    city: "Boston",
+    page: "",
+  };
+};
+
+/** The latest sign-ins: the team at work, one mistyped password twice. */
+export const designLoginHistoryHandler = (port: string) =>
+  http.get(url(port, "security/audit/login/last"), () =>
+    ok(
+      LOGINS.map((login, i) => ({
+        id: 5200 - i,
+        ...AUDIT_COMMON(login.by, login.day, login.time),
+        ...CLIENTS[login.client],
+        action: login.action,
+        actionId: login.actionId,
+      })),
+    ),
+  );
+
+type TAuditSeed = Omit<TLoginSeed, "client"> & { context: string };
+
+// MessageAction, as the audit service words each one.
+const AUDIT_EVENTS: TAuditSeed[] = [
+  {
+    by: 0,
+    day: 10,
+    time: "09:40",
+    actionId: 6004,
+    action: "Password Strength Settings Updated",
+    context: "Settings",
+  },
+  {
+    by: 5,
+    day: 10,
+    time: "09:15",
+    actionId: 5000,
+    action: "File Created: Campaign Brief.docx",
+    context: "Rooms: Q4 Marketing Campaign",
+  },
+  {
+    by: 0,
+    day: 9,
+    time: "16:02",
+    actionId: 4037,
+    action:
+      "User emma.carter@example.com sent an invitation to mia.collins@example.com",
+    context: "Users",
+  },
+  {
+    by: 4,
+    day: 9,
+    time: "14:30",
+    actionId: 5011,
+    action: "File Uploaded: Master Services Agreement.pdf",
+    context: "Rooms: Vendor Contracts",
+  },
+  {
+    by: 0,
+    day: 9,
+    time: "11:48",
+    actionId: 4026,
+    action: "Group Created: Product Team",
+    context: "Users",
+  },
+  {
+    by: 5,
+    day: 6,
+    time: "10:22",
+    actionId: 5070,
+    action: "Room created",
+    context: "Rooms: Press Kit 2026",
+  },
+  {
+    by: 3,
+    day: 5,
+    time: "15:07",
+    actionId: 5019,
+    action: "Folder Created: Legal",
+    context: "Rooms: Investor Data Room",
+  },
+  {
+    by: 0,
+    day: 4,
+    time: "12:10",
+    actionId: 5072,
+    action: "Room archived",
+    context: "Rooms: Summer Campaign 2025",
+  },
+];
+
+/** The latest changes on the portal: rooms, files, people and settings. */
+export const designAuditTrailHandler = (port: string) =>
+  http.get(url(port, "security/audit/events/last"), () =>
+    ok(
+      AUDIT_EVENTS.map((event, i) => ({
+        id: 9400 - i,
+        ...AUDIT_COMMON(event.by, event.day, event.time),
+        ...CLIENTS[event.by % CLIENTS.length],
+        action: event.action,
+        actionId: event.actionId,
+        context: event.context,
+        target: [],
+        entries: [],
+      })),
+    ),
+  );
+
+type TConsumerSeed = {
+  name: string;
+  title: string;
+  /** As the server's resources word it. */
+  description: string;
+  /** Prop names and, when the service is set up, their values. */
+  props: [string, string, string?][];
+  paid?: boolean;
+};
+
+/** Third-party services: Google, Dropbox and Zoom set up, the rest not. */
+const CONSUMERS: TConsumerSeed[] = [
+  {
+    name: "google",
+    title: "Google",
+    description:
+      "Sign in to your workspace with a Google account and manage Google Drive files and folders",
+    props: [
+      [
+        "googleClientId",
+        "Client ID",
+        "731822046-design.apps.googleusercontent.com",
+      ],
+      ["googleClientSecret", "Client Secret", "GOCSPX-design-secret"],
+    ],
+  },
+  {
+    name: "facebook",
+    title: "Facebook",
+    description: "Sign in to your workspace with a Facebook account",
+    props: [
+      ["facebookClientId", "App ID"],
+      ["facebookClientSecret", "App Secret"],
+    ],
+  },
+  {
+    name: "linkedin",
+    title: "LinkedIn",
+    description: "Sign in to your workspace with a LinkedIn account",
+    props: [
+      ["linkedInKey", "Client ID"],
+      ["linkedInSecret", "Client Secret"],
+    ],
+  },
+  {
+    name: "microsoft",
+    title: "Microsoft",
+    description:
+      "Enable the application to sign in to the portal using a Microsoft account.",
+    props: [
+      ["microsoftClientId", "Application ID"],
+      ["microsoftClientSecret", "Client Secret"],
+    ],
+  },
+  {
+    name: "appleid",
+    title: "Apple ID",
+    description: "Sign in to your workspace with an Apple ID account",
+    props: [
+      ["appleIdClientId", "Services ID"],
+      ["appleIdTeamId", "Team ID"],
+      ["appleIdKeyId", "Key ID"],
+      ["appleIdPrivateKey", "Private Key"],
+    ],
+  },
+  {
+    name: "zoom",
+    title: "Zoom",
+    description: "Sign in to your workspace with a Zoom account",
+    props: [
+      ["zoomClientId", "Client ID", "kQ7xZoomDesign"],
+      ["zoomClientSecret", "Client Secret", "zoom-design-secret"],
+    ],
+  },
+  {
+    name: "telegram",
+    title: "Telegram",
+    description: "Receive notifications via Telegram",
+    props: [
+      ["telegramBotToken", "Bot token"],
+      ["telegramBotName", "Bot name"],
+    ],
+  },
+  {
+    name: "weixin",
+    title: "WeChat",
+    description: "Sign in to your workspace with a WeChat account",
+    props: [
+      ["weixinClientId", "App ID"],
+      ["weixinClientSecret", "App Secret"],
+    ],
+  },
+  {
+    name: "dropbox",
+    title: "Dropbox",
+    description: "Manage Dropbox files and folders",
+    paid: true,
+    props: [
+      ["dropboxClientId", "App key", "dbx-design-key"],
+      ["dropboxClientSecret", "App secret", "dbx-design-secret"],
+      ["dropboxRedirectUrl", "Redirect URL", "https://example.com/oauth"],
+    ],
+  },
+  {
+    name: "box",
+    title: "Box",
+    description: "Manage Box files and folders",
+    paid: true,
+    props: [
+      ["boxClientId", "Client ID"],
+      ["boxClientSecret", "Client Secret"],
+      ["boxRedirectUrl", "Redirect URL"],
+    ],
+  },
+  {
+    name: "skydrive",
+    title: "OneDrive",
+    description: "Manage OneDrive files and folders",
+    paid: true,
+    props: [
+      ["skydriveClientId", "Client ID"],
+      ["skydriveClientSecret", "Client Secret"],
+      ["skydriveRedirectUrl", "Redirect URL"],
+    ],
+  },
+  {
+    name: "s3",
+    title: "Amazon S3",
+    description:
+      "Connect Amazon AWS S3 to backup and store data from your portal.",
+    paid: true,
+    props: [
+      ["s3accesskey", "Access key"],
+      ["s3secretaccesskey", "Secret access key"],
+      ["s3bucket", "Bucket"],
+      ["s3region", "Region"],
+    ],
+  },
+];
+
+export const designAuthServiceHandler = (port: string) =>
+  http.get(url(port, "settings/authservice"), () =>
+    ok(
+      CONSUMERS.map((consumer) => ({
+        name: consumer.name,
+        title: consumer.title,
+        description: consumer.description,
+        instruction: "",
+        canSet: true,
+        paid: !!consumer.paid,
+        props: consumer.props.map(([name, title, value = ""]) => ({
+          name,
+          title,
+          type: "text",
+          value,
+        })),
+      })),
+    ),
+  );
+
+/** The company's own mail server, with authentication over STARTTLS. */
+export const designSmtpSettingsHandler = (port: string) =>
+  http.get(url(port, "smtpsettings/smtp"), () =>
+    ok({
+      host: "smtp.example.com",
+      port: 587,
+      senderAddress: "noreply@example.com",
+      senderDisplayName: "ONLYOFFICE Apps",
+      credentialsUserName: "noreply@example.com",
+      credentialsUserPassword: "",
+      enableSSL: true,
+      enableAuth: true,
+      useNtlm: false,
+      isDefaultSettings: false,
+    }),
+  );
+
+/** Every importer the server offers; no import has run yet. */
+export const designMigrationHandlers = (port: string) => [
+  http.get(url(port, "migration/list"), () =>
+    ok(["GoogleWorkspace", "Nextcloud", "Workspace"]),
+  ),
+  http.get(url(port, "migration/status"), () => ok(null)),
+];
+
+// WebhookTriggers, with the names the server gives them.
+const WEBHOOK_TRIGGERS: [string, number][] = [
+  ["*", 0],
+  ["user.created", 1],
+  ["user.invited", 2],
+  ["user.updated", 4],
+  ["user.deleted", 8],
+  ["group.created", 16],
+  ["group.updated", 32],
+  ["group.deleted", 64],
+  ["file.created", 128],
+  ["file.uploaded", 256],
+  ["file.updated", 512],
+  ["file.trashed", 1024],
+  ["file.deleted", 2048],
+  ["file.restored", 4096],
+  ["file.copied", 8192],
+  ["file.moved", 16384],
+  ["folder.created", 32768],
+  ["folder.updated", 65536],
+  ["folder.trashed", 131072],
+  ["folder.deleted", 262144],
+  ["folder.restored", 524288],
+  ["folder.copied", 1048576],
+  ["folder.moved", 2097152],
+  ["room.created", 4194304],
+  ["room.updated", 8388608],
+  ["room.archived", 16777216],
+  ["room.deleted", 33554432],
+  ["room.restored", 67108864],
+  ["room.copied", 134217728],
+  ["form.submit", 268435456],
+  ["form.filledout", 536870912],
+  ["form.stopped", 1073741824],
+];
+
+/** The same author shape the people endpoints answer. */
+const employee = (index: number) => ({
+  ...author(index),
+  email: designPeople[index].email,
+  avatar: "",
+  avatarMedium: "",
+  avatarMax: "",
+  avatarOriginal: "",
+});
+
+type TWebhookSeed = {
+  name: string;
+  uri: string;
+  enabled: boolean;
+  /** The last delivery's HTTP status; 0 for none yet. */
+  status: number;
+  triggers: number;
+  by: number;
+  day: number;
+};
+
+/** Two webhooks at work and one switched off after it started failing. */
+const WEBHOOKS: TWebhookSeed[] = [
+  {
+    name: "CRM sync",
+    uri: "https://crm.example.com/hooks/apps",
+    enabled: true,
+    status: 200,
+    triggers: 1 | 2 | 4 | 8,
+    by: 0,
+    day: 12,
+  },
+  {
+    name: "Slack notifications",
+    uri: "https://hooks.example.com/services/T024BE7LD/B08MARKETING",
+    enabled: true,
+    status: 200,
+    triggers: 0,
+    by: 3,
+    day: 20,
+  },
+  {
+    name: "Backup archive",
+    uri: "https://archive.example.com/ingest",
+    enabled: false,
+    status: 503,
+    triggers: 256 | 512,
+    by: 0,
+    day: 27,
+  },
+];
+
+export const designWebhooksHandlers = (port: string) => [
+  http.get(url(port, "settings/webhook"), () =>
+    ok(
+      WEBHOOKS.map((hook, i) => ({
+        configs: {
+          id: i + 1,
+          name: hook.name,
+          uri: hook.uri,
+          enabled: hook.enabled,
+          ssl: true,
+          triggers: hook.triggers,
+          targetId: "",
+          createdBy: employee(hook.by),
+          createdOn: january(hook.day),
+          modifiedBy: employee(hook.by),
+          modifiedOn: january(hook.day),
+          lastSuccessOn: hook.status === 200 ? february(10, "11:30") : null,
+          lastFailureOn: hook.status === 200 ? null : february(3, "02:00"),
+          lastFailureContent: hook.status === 200 ? "" : "Service Unavailable",
+        },
+        status: hook.status,
+      })),
+    ),
+  ),
+  http.get(url(port, "settings/webhook/triggers"), () =>
+    ok(WEBHOOK_TRIGGERS.map(([name, id]) => ({ name, id, available: true }))),
+  ),
+];
+
+/** A square logo with the app's initials, as a data URL. */
+const appLogo = (initials: string, color: string) =>
+  `data:image/svg+xml;base64,${btoa(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="12" fill="#${color}"/><text x="32" y="41" font-family="Arial" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">${initials}</text></svg>`,
+  )}`;
+
+type TOAuthSeed = {
+  name: string;
+  description: string;
+  site: string;
+  logo: string;
+  scopes: string[];
+  isPublic: boolean;
+  day: number;
+};
+
+const OAUTH_APPS: TOAuthSeed[] = [
+  {
+    name: "Reporting dashboard",
+    description: "Weekly storage and activity reports for the management team",
+    site: "https://reports.example.com",
+    logo: appLogo("RD", "4D6BA6"),
+    scopes: ["files:read", "rooms:read", "accounts:read"],
+    isPublic: false,
+    day: 14,
+  },
+  {
+    name: "Mobile companion",
+    description: "The team's mobile app for opening and sharing documents",
+    site: "https://mobile.example.com",
+    logo: appLogo("MC", "F2675A"),
+    scopes: [
+      "accounts.self:read",
+      "files:read",
+      "files:write",
+      "rooms:read",
+      "openid",
+    ],
+    isPublic: true,
+    day: 22,
+  },
+];
+
+/**
+ * The OAuth apps the owner registered. The OAuth service answers bare JSON,
+ * not the portal's `{ response }` envelope.
+ */
+export const designOAuthClientsHandler = (port: string) =>
+  http.get(url(port, "oauth2/clients"), () =>
+    Response.json({
+      data: OAUTH_APPS.map((app, i) => ({
+        client_id: `dr-oauth-client-${i + 1}`,
+        client_secret: "",
+        name: app.name,
+        description: app.description,
+        website_url: app.site,
+        terms_url: `${app.site}/terms`,
+        policy_url: `${app.site}/privacy`,
+        logo: app.logo,
+        redirect_uris: [`${app.site}/callback`],
+        allowed_origins: [app.site],
+        logout_redirect_uri: app.site,
+        authentication_methods: app.isPublic
+          ? ["client_secret_post", "none"]
+          : ["client_secret_post"],
+        scopes: app.scopes,
+        tenant: 1,
+        enabled: true,
+        invalidated: false,
+        is_public: app.isPublic,
+        created_on: january(app.day),
+        created_by: designOwner.id,
+        creator_display_name: designOwner.displayName,
+        creator_avatar: "",
+        modified_on: january(app.day),
+        modified_by: designOwner.id,
+      })),
+      page: 0,
+      limit: 50,
+      next: null,
+      previous: null,
+    }),
+  );
+
+const API_PERMISSIONS = [
+  "files:read",
+  "files:write",
+  "rooms:read",
+  "rooms:write",
+  "accounts.self:read",
+  "accounts.self:write",
+  "accounts:read",
+  "accounts:write",
+];
+
+/** Three keys: a read-only integration, a full one, one that expires. */
+export const designApiKeysHandlers = (port: string) => [
+  http.get(url(port, "keys"), () =>
+    ok([
+      {
+        id: 1,
+        name: "Reporting integration",
+        key: "sk-***7f3a",
+        keyPostfix: "7f3a",
+        permissions: ["*:read"],
+        createOn: january(14),
+        createBy: employee(0),
+        lastUsed: february(10, "06:00"),
+        expiresAt: null,
+        isActive: true,
+      },
+      {
+        id: 2,
+        name: "CRM connector",
+        key: "sk-***c21e",
+        keyPostfix: "c21e",
+        permissions: ["*"],
+        createOn: january(21),
+        createBy: employee(3),
+        lastUsed: february(9, "18:40"),
+        expiresAt: null,
+        isActive: true,
+      },
+      {
+        id: 3,
+        name: "Data migration script",
+        key: "sk-***90bd",
+        keyPostfix: "90bd",
+        permissions: ["files:read", "files:write", "rooms:read"],
+        createOn: february(2),
+        createBy: employee(0),
+        lastUsed: february(5, "13:15"),
+        expiresAt: "2026-03-04T10:00:00.000Z",
+        isActive: true,
+      },
+    ]),
+  ),
+  http.get(url(port, "keys/permissions"), () => ok(API_PERMISSIONS)),
+];
+
 /** The handlers every design-reference picture starts from. */
 export const designReferenceHandlers = (port: string) => [
   designSelfHandler(port),

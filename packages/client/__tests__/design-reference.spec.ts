@@ -70,6 +70,7 @@ import { quotaHandler } from "@docspace/shared/__mocks__/handlers/portal/quota";
 import { buildHandler } from "@docspace/shared/__mocks__/handlers/settings/build";
 import { colorThemeHandler } from "@docspace/shared/__mocks__/handlers/settings/colorTheme";
 import { paymentSettingsHandler } from "@docspace/shared/__mocks__/handlers/settings/paymentSettings";
+import { tfaAppSettingsHandler } from "@docspace/shared/__mocks__/handlers/settings/tfaAppSettings";
 import { webPluginsHandler } from "@docspace/shared/__mocks__/handlers/settings/webplugins";
 import { getEmptyInvitationLink } from "@docspace/shared/__mocks__/handlers/files/roomInvite";
 import { roomTagsHandler } from "@docspace/shared/__mocks__/handlers/rooms/tags";
@@ -77,14 +78,24 @@ import { ShareAccessRights } from "@docspace/shared/enums";
 
 import {
   DESIGN_ROOM,
+  designAccessPortalHandlers,
+  designApiKeysHandlers,
+  designAuditLifetimeHandler,
+  designAuditTrailHandler,
+  designAuthServiceHandler,
   designFavoritesHandler,
+  designLoginHistoryHandler,
   designMetadataTemplates,
+  designMigrationHandlers,
   designMyDocumentsHandler,
+  designOAuthClientsHandler,
   designReferenceHandlers,
   designRoomContentHandler,
   designRoomHistoryHandler,
   designRoomMembersHandler,
+  designSmtpSettingsHandler,
   designTrashHandler,
+  designWebhooksHandlers,
 } from "@docspace/shared/__mocks__/handlers/design-reference";
 
 import { expect, test, TEST_PORT } from "./fixtures/base";
@@ -941,4 +952,140 @@ test("71 Developer Tools: Plugin SDK", async ({
     testId("upload_plugin_button"),
   );
   await capture(page, "71-devtools-plugin-sdk.png");
+});
+
+/** The security pages' own requests: access settings and the second factor. */
+const useSecurityMocks = (mockRequest: WorkerFixture) =>
+  mockRequest.use(
+    tfaAppSettingsHandler(TEST_PORT, false),
+    ...designAccessPortalHandlers(TEST_PORT),
+  );
+
+test("43 Settings: access to the portal", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  useSecurityMocks(mockRequest);
+  // Sign-up by email open to the company's own domain.
+  mockRequest.use(
+    settingsHandler(TEST_PORT, TypeSettings.Authenticated, {
+      trustedDomainsType: 1,
+      trustedDomains: ["example.com"],
+    }),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/security/access-portal`,
+    testId("invitation_settings_guests_checkbox"),
+  );
+  await capture(page, "43-settings-security-access.png");
+});
+
+test("48 Settings: login history", async ({ page, baseUrl, mockRequest }) => {
+  useSecurityMocks(mockRequest);
+  mockRequest.use(
+    designLoginHistoryHandler(TEST_PORT),
+    designAuditLifetimeHandler(TEST_PORT),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/security/login-history`,
+    testId("login_history_download_report_button"),
+  );
+  await expect(page.getByText("Login Success").first()).toBeVisible();
+  await capture(page, "48-settings-security-login-history.png");
+});
+
+test("49 Settings: audit trail", async ({ page, baseUrl, mockRequest }) => {
+  useSecurityMocks(mockRequest);
+  mockRequest.use(
+    designAuditTrailHandler(TEST_PORT),
+    designAuditLifetimeHandler(TEST_PORT),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/security/audit-trail`,
+    testId("audit_trail_download_report_button"),
+  );
+  await expect(page.getByText("Room created").first()).toBeVisible();
+  await capture(page, "49-settings-security-audit-trail.png");
+});
+
+test("55 Settings: third-party services", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(designAuthServiceHandler(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/third-party-services`,
+    testId("google_item"),
+  );
+  await capture(page, "55-settings-integration-third-party.png");
+});
+
+test("56 Settings: SMTP", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(designSmtpSettingsHandler(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/integration/smtp-settings`,
+    testId("smtp_sender_email_input"),
+  );
+  await capture(page, "56-settings-integration-smtp.png");
+});
+
+test("59 Settings: data import", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(...designMigrationHandlers(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    `${SETTINGS}/data-import`,
+    '[data-testid^="workspace_item_"]',
+  );
+  await capture(page, "59-settings-data-import.png");
+});
+
+test("72 Developer Tools: webhooks", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(...designWebhooksHandlers(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    "/developer-tools/webhooks",
+    "text=CRM sync",
+  );
+  await capture(page, "72-devtools-webhooks.png");
+});
+
+test("73 Developer Tools: OAuth", async ({ page, baseUrl, mockRequest }) => {
+  // The OAuth section is there only with the identity server on.
+  mockRequest.use(
+    capabilitiesHandler(TEST_PORT, true),
+    designOAuthClientsHandler(TEST_PORT),
+  );
+  await openSettings(
+    page,
+    baseUrl,
+    "/developer-tools/oauth",
+    testId("app_scopes_tags_cell"),
+  );
+  await capture(page, "73-devtools-oauth.png");
+});
+
+test("74 Developer Tools: API keys", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(...designApiKeysHandlers(TEST_PORT));
+  await openSettings(
+    page,
+    baseUrl,
+    "/developer-tools/api-keys",
+    testId("create_new_secret_key_button"),
+  );
+  await expect(page.getByText("Reporting integration")).toBeVisible();
+  await capture(page, "74-devtools-api-keys.png");
 });

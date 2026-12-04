@@ -41,18 +41,18 @@ import type { Page } from "@playwright/test";
 import {
   filesSettingsHandler,
   freeQuotaHandler,
-  myDocumentsHandler,
   myHandler,
-  peopleListHandler,
-  roomListHandler,
   rootHandler,
   selfActivationStatusHandler,
-  selfByTypeHandler,
   settingsHandler,
   tariffHandler,
-  TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
+
+import {
+  designMyDocumentsHandler,
+  designReferenceHandlers,
+} from "@docspace/shared/__mocks__/handlers/design-reference";
 
 import { expect, test, TEST_PORT } from "./fixtures/base";
 
@@ -106,13 +106,14 @@ test.beforeAll(() => {
 test.beforeEach(async ({ page, mockRequest }) => {
   mockRequest.use(
     settingsHandler(TEST_PORT, TypeSettings.Authenticated),
-    selfByTypeHandler(TEST_PORT, "owner", "en-US"),
     selfActivationStatusHandler(TEST_PORT, null, false, true),
     // Community edition: open source, paid up, nothing to renew.
     tariffHandler(TEST_PORT, true),
     freeQuotaHandler(TEST_PORT),
     rootHandler(TEST_PORT),
     filesSettingsHandler(TEST_PORT),
+    // Last, so they win: one plausible team instead of the assertion data.
+    ...designReferenceHandlers(TEST_PORT),
   );
 
   await page.clock.setSystemTime(FIXED_NOW);
@@ -133,11 +134,8 @@ const capture = async (page: Page, name: string) => {
 test("11 Files: My documents", async ({ page, baseUrl, mockRequest }) => {
   mockRequest.use(
     myHandler(TEST_PORT, true),
-    myDocumentsHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT),
   );
-  // myDocumentsHandler answers `files/:id`, which matches `files/@root` too;
-  // registered last, the root handler takes that request back.
-  mockRequest.use(rootHandler(TEST_PORT));
 
   await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
   await expect(page.getByTestId("table-body")).toBeVisible();
@@ -145,27 +143,21 @@ test("11 Files: My documents", async ({ page, baseUrl, mockRequest }) => {
   await capture(page, "11-files-my-documents.png");
 });
 
-test("12 Rooms list", async ({ page, baseUrl, mockRequest }) => {
-  mockRequest.use(roomListHandler(TEST_PORT, TypeRoomList.ContextMenu));
-
+test("12 Rooms list", async ({ page, baseUrl }) => {
   await page.goto(`${baseUrl}${ROOMS_URL}`);
   await expect(page.getByTestId("table-body")).toBeVisible();
 
   await capture(page, "12-rooms-list.png");
 });
 
-test("30 People: members", async ({ page, baseUrl, mockRequest }) => {
-  mockRequest.use(peopleListHandler(TEST_PORT));
-
+test("30 People: members", async ({ page, baseUrl }) => {
   await page.goto(`${baseUrl}${PEOPLE_URL}`);
   await expect(page.getByTestId("table-body")).toBeVisible();
 
   await capture(page, "30-people-members.png");
 });
 
-test("104 People: invite dialog", async ({ page, baseUrl, mockRequest }) => {
-  mockRequest.use(peopleListHandler(TEST_PORT));
-
+test("104 People: invite dialog", async ({ page, baseUrl }) => {
   await page.goto(`${baseUrl}${PEOPLE_URL}`);
   await page.getByTestId("main-button").click();
   await page.getByTestId("collaborator").click();

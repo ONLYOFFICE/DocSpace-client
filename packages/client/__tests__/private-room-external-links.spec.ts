@@ -668,7 +668,7 @@ test.describe("External links of encrypted rooms: the member who manages links",
     await expect(
       page.getByText("External links of encrypted rooms", { exact: true }),
     ).toBeVisible();
-    await toggle.click();
+    await toggle.getByText("Enable", { exact: true }).click();
 
     expect((await sent).postDataJSON()).toEqual({ set: false });
     await expect(toggle.locator("input")).not.toBeChecked();

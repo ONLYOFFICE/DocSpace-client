@@ -29,7 +29,7 @@ Every task is one commit. Before it: `pnpm exec tsc` in each package the task re
 
 ## 4. SDK menus
 
-- [ ] 4.1 SDK: no download entry for a folder of a private room in its row menu and in the header menu (`(docspace)/_hooks/useItemContextMenu.ts`, `useHeaderContextMenu.ts`, through the private option set); the refusal of a selection stays. Requirement "Mixed and folder downloads refused". Verify: `useDownloadActions.test.tsx` case "Folder in a private room: refused from its menu and the header menu" rewritten to "Selection holding a folder", and a case "Folder in a private room: no download entry" in `private-context-options.test.ts`; `cd packages/sdk && pnpm exec vitest run "src/app/(docspace)" "src/app/(personal-files)"`
+- [x] 4.1 SDK: no download entry for a folder of a private room in its row menu and in the header menu (`(docspace)/_hooks/useItemContextMenu.ts`, `useHeaderContextMenu.ts`, through the private option set); the refusal of a selection stays. Requirement "Mixed and folder downloads refused". Verify: `useDownloadActions.test.tsx` case "Folder in a private room: refused from its menu and the header menu" rewritten to "Selection holding a folder", and a case "Folder in a private room: no download entry" in `private-context-options.test.ts`; `cd packages/sdk && pnpm exec vitest run "src/app/(docspace)" "src/app/(personal-files)"`
 - [ ] 4.2 SDK: pin the limit "SDK offers no editing entry for an encrypted file" with a unit case "Document the user may edit" in `private-context-options.test.ts`; no code change. Blocked on proposal decision 1: if the owner asks for the edit entry instead, this task is rewritten before it is started
 
 ## 5. Mocks and tests after the server's `915851ebc8`

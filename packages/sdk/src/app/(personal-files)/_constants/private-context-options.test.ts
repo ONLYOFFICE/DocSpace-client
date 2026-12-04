@@ -76,6 +76,11 @@ describe("getPrivateFileContextOptions", () => {
 });
 
 describe("PRIVATE_FOLDER_CONTEXT_OPTIONS", () => {
+  it("Folder in a private room: no download entry, download without decryption is offered", () => {
+    expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.download)).toBe(false);
+    expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.downloadEncrypted)).toBe(true);
+  });
+
   it("Folder copied within a private room: no copy entry is offered, the server move is", () => {
     expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.copy)).toBe(false);
     expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.duplicate)).toBe(false);

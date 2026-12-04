@@ -124,6 +124,11 @@ export const getPrivateFileContextOptions = ({
 };
 
 // Spec: private-rooms/sdk-surface, "Folder operations use the server path"
-export const PRIVATE_FOLDER_CONTEXT_OPTIONS = offeredWithout(
-  PRIVATE_FOLDER_WITHHELD,
+// The SDK does not download a folder of a private room decrypted, so it
+// does not offer the entry; the client does and keeps it.
+// Spec: private-rooms/sdk-surface, "Mixed and folder downloads refused"
+export const PRIVATE_FOLDER_CONTEXT_OPTIONS: ReadonlySet<string> = new Set(
+  Array.from(offeredWithout(PRIVATE_FOLDER_WITHHELD)).filter(
+    (key) => key !== AVAILABLE_CONTEXT_ITEMS.download,
+  ),
 );

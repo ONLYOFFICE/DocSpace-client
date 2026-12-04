@@ -50,10 +50,12 @@
 
 import { http } from "msw";
 
+import { ShareAccessRights } from "../../../enums";
+
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 import { myDocumentsResolver } from "../files/documents";
 import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
-import { roomContentResponse } from "../files/roomLinks";
+import { makeRoomLink, roomContentResponse } from "../files/roomLinks";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
 import { PATH_GROUPS } from "../people/groups";
 import { PATH_PEOPLE_LIST } from "../people/list";
@@ -235,9 +237,11 @@ const ROOMS = [
 
 export const designRoomListHandler = (port: string) =>
   http.get(url(port, "files/rooms"), async ({ request }) => {
+    // Seen by their owner: the mock knows no owner, so a room manager's
+    // rights plus Delete, which only the owner and admins hold.
     const base = await roomListResolver(
       TypeRoomList.ContextMenu,
-      {},
+      { access: ShareAccessRights.RoomManager },
       request,
     ).json();
 
@@ -250,6 +254,7 @@ export const designRoomListHandler = (port: string) =>
           ...room,
           title: look.title,
           tags: look.tags,
+          security: { ...(room.security as object), Delete: true },
           logo: { ...(room.logo as object), color: look.color },
         };
       },
@@ -277,6 +282,8 @@ const AUTHOR_NAMES: Record<string, string> = {
   Administrator: "Emma Carter",
   "Administrator ": "Emma Carter",
   "room admin": "Noah Foster",
+  // The author of My documents' samples, which are the signed-in owner's.
+  "roomadmin roomadmin": "Emma Carter",
 };
 
 /**
@@ -339,6 +346,9 @@ export const DESIGN_ROOM = {
   q4Campaign: 14,
   investor: 15,
 } as const;
+
+/** RoomsType.PublicRoom. */
+const PUBLIC_ROOM = 6;
 
 type TFileKind = "docx" | "xlsx" | "pptx" | "pdf";
 
@@ -490,6 +500,10 @@ export const designRoomContentHandler = (port: string, roomId: number) =>
       title: seed.title,
       roomType: seed.roomType,
       indexing: !!seed.indexing,
+      // Only the public room is shared by a link; the template shares every room.
+      ...(seed.roomType === PUBLIC_ROOM
+        ? {}
+        : { shared: false, shareSettings: {} }),
       created: january(5),
       createdBy: author(0),
       updated: january(28),
@@ -568,8 +582,19 @@ const FILTER_EXTERNAL_LINK = "2";
 export const designRoomMembersHandler = (port: string, roomId: number) =>
   http.get(url(port, `files/rooms/${roomId}/share`), ({ request }) => {
     const filterType = new URL(request.url).searchParams.get("filterType");
-    const seeds =
-      filterType === FILTER_EXTERNAL_LINK ? [] : ROOM_SEEDS[roomId].members;
+    // A public room carries its shared link; the others have none.
+    if (filterType === FILTER_EXTERNAL_LINK) {
+      const links =
+        ROOM_SEEDS[roomId].roomType === PUBLIC_ROOM
+          ? [makeRoomLink(false)]
+          : [];
+      return Response.json({
+        response: { items: links, total: links.length },
+        status: 0,
+        statusCode: 200,
+      });
+    }
+    const seeds = ROOM_SEEDS[roomId].members;
 
     const items = seeds.map((m) => {
       const base = {

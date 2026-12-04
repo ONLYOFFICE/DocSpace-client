@@ -43,10 +43,17 @@ import {
   aiChatStoreHandlers,
   aiConfigHandler,
   aiSectionsHandlers,
+  capabilitiesHandler,
+  createLinksRouteHandler,
+  fileSharedUsersHandler,
   filesSettingsHandler,
   freeQuotaHandler,
   myHandler,
+  primaryLinkHandler,
+  privacyroomKeysHandlers,
   recentHandler,
+  roomLinksHandler,
+  roomPrimaryLinkHandler,
   rootHandler,
   selfActivationStatusHandler,
   settingsHandler,
@@ -54,6 +61,9 @@ import {
   tariffHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
+import { getEmptyInvitationLink } from "@docspace/shared/__mocks__/handlers/files/roomInvite";
+import { roomTagsHandler } from "@docspace/shared/__mocks__/handlers/rooms/tags";
+import { ShareAccessRights } from "@docspace/shared/enums";
 
 import {
   DESIGN_ROOM,
@@ -391,4 +401,149 @@ test("99 VDR info: members", async ({ page, baseUrl, mockRequest }) => {
   await openInfoTab(page, "info_members_tab", "info_panel_files_view_members");
 
   await capture(page, "99-vdr-room-info-members.png");
+});
+
+test("97 Room: invite dialog", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(getEmptyInvitationLink(TEST_PORT));
+
+  await page.goto(`${baseUrl}${ROOMS_URL}`);
+  // Q4 Marketing Campaign, the sixth room of the list.
+  await openRowMenu(page, 5);
+  await page.getByTestId("option_invite-users-to-room").click();
+  await expect(
+    page.locator("#invite_panel_modal").getByTestId("modal-dialog"),
+  ).toBeVisible();
+  // The panel's link block loads after the dialog itself.
+  await page.waitForTimeout(300);
+
+  await capture(page, "97-room-invite-dialog.png");
+});
+
+test("98 Public room info: shared links", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(
+    getEmptyInvitationLink(TEST_PORT),
+    roomPrimaryLinkHandler(TEST_PORT, DESIGN_ROOM.pressKit, false),
+    roomLinksHandler(TEST_PORT, DESIGN_ROOM.pressKit, false),
+  );
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.pressKit);
+  await openInfoTab(page, "info_members_tab", "info_panel_files_view_members");
+  await expect(
+    page.getByTestId("info_panel_members_links_block"),
+  ).toBeVisible();
+
+  await capture(page, "98-public-room-links.png");
+});
+
+/** My documents with a document selected and the info panel on one tab. */
+const openFileInfo = async (
+  page: Page,
+  baseUrl: string,
+  mockRequest: WorkerFixture,
+  tab: string,
+  panel: string,
+) => {
+  // Without it a lasting error toast covers the panel's tabs.
+  await page.route(/\/files\/fileops\/markasread$/, (route) =>
+    route.fulfill({ json: { response: [] } }),
+  );
+  mockRequest.use(
+    myHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT),
+    fileSharedUsersHandler(TEST_PORT),
+    primaryLinkHandler(TEST_PORT),
+    createLinksRouteHandler(
+      TEST_PORT,
+      { access: ShareAccessRights.ReadOnly, title: "Shared link" },
+      "GET" as never,
+      true,
+    ),
+  );
+
+  await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+  const table = page.getByTestId("table-body");
+  await expect(table).toBeVisible();
+  await table.getByTestId("table-row-3").click();
+  await openInfoTab(page, tab, panel);
+};
+
+test("101 File: sharing", async ({ page, baseUrl, mockRequest }) => {
+  await openFileInfo(
+    page,
+    baseUrl,
+    mockRequest,
+    "info_share_tab",
+    "info_panel_files_view_share",
+  );
+  await expect(
+    page.getByTestId("info_panel_members_list_item_1"),
+  ).toBeVisible();
+
+  await capture(page, "101-file-share-panel.png");
+});
+
+test("102 File: info panel", async ({ page, baseUrl, mockRequest }) => {
+  await openFileInfo(
+    page,
+    baseUrl,
+    mockRequest,
+    "info_details_tab",
+    "info_panel_files_view_details",
+  );
+
+  await capture(page, "102-file-info-panel.png");
+});
+
+test("91 Create room: choose type", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${ROOMS_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+  await page.getByTestId("main-button").click();
+  await expect(page.getByTestId("room-type-list-item").first()).toBeVisible();
+
+  await capture(page, "91-create-room-choose-type.png");
+});
+
+test("92 Create room: collaboration form", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(roomTagsHandler(TEST_PORT));
+
+  await page.goto(`${baseUrl}${ROOMS_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+  await page.getByTestId("main-button").click();
+  await page
+    .getByTestId("room-type-list-item")
+    .filter({ hasText: "Collaboration room" })
+    .click();
+  await expect(page.getByTestId("create_room_dialog_save")).toBeVisible();
+
+  await capture(page, "92-create-room-collaboration-form.png");
+});
+
+test("25 Encrypted rooms: empty", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    capabilitiesHandler(TEST_PORT, true),
+    ...privacyroomKeysHandlers(TEST_PORT, {
+      initial: [
+        {
+          id: "key-1",
+          userId: "66faa6e4-f133-11ea-b126-00ffeec8b4ef",
+          publicKey: "BASE64_PUBLIC_KEY_FIXTURE_FOR_TEST",
+          privateKeyEnc: "",
+          date: "2026-01-01T00:00:00.000Z",
+          cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
+        },
+      ],
+    }),
+  );
+
+  await page.goto(`${baseUrl}/private/filter`);
+  await expect(page.getByTestId("empty-view")).toBeVisible({ timeout: 15_000 });
+
+  await capture(page, "25-private-rooms.png");
 });

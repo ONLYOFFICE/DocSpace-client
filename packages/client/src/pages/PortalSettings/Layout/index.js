@@ -46,6 +46,7 @@ import { isPluginPage } from "SRC_DIR/helpers/plugins/utils";
 
 import PortalSettingsSidebar from "SRC_DIR/components/PortalSettingsSidebar";
 import SectionWrapper from "SRC_DIR/components/Section";
+import { usePluginFloatingButton } from "SRC_DIR/components/Section/usePluginFloatingButton";
 
 import SectionHeaderContent from "./Section/Header";
 import Warning from "./WarningComponent";
@@ -65,6 +66,7 @@ const Layout = ({
   currentDeviceType,
 }) => {
   const location = useLocation();
+  const pluginFloatingButtonProps = usePluginFloatingButton();
 
   useEffect(() => {
     if (!needPageReload) return;
@@ -93,7 +95,12 @@ const Layout = ({
     <>
       <PortalSettingsSidebar />
       {!isGeneralPage ? (
-        <SectionWrapper viewAs="settings" withBodyScroll settingsStudio>
+        <SectionWrapper
+          viewAs="settings"
+          withBodyScroll
+          settingsStudio
+          {...pluginFloatingButtonProps}
+        >
           {!isPluginPage() ? (
             <Section.SectionHeader>
               <SectionHeaderContent />

@@ -50,7 +50,7 @@ interface UsePluginOperationsReturn {
   pluginOperationsAlert?: boolean;
   pluginShowCancelButton?: boolean;
   handlePluginCancelOperation: () => void;
-  handlePluginClearOperation: (operationId: string) => void;
+  handlePluginClearOperation: (operationId?: string) => void;
 }
 
 export const usePluginOperations = ({

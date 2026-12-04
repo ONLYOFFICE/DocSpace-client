@@ -45,6 +45,7 @@ import PrivateRoute from "SRC_DIR/components/PrivateRouteWrapper";
 import ErrorBoundary from "SRC_DIR/components/ErrorBoundaryWrapper";
 import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
 import { isPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
+import { usePluginFloatingButton } from "SRC_DIR/components/Section/usePluginFloatingButton";
 import ChatSection from "SRC_DIR/pages/PortalSettings/Layout/Section/ChatSection";
 
 import usePluginAiChat from "./PluginSDK/hooks/usePluginAiChat";
@@ -74,6 +75,7 @@ const DeveloperToolsWrapperComponent = observer(
     const [isLoading, setIsLoading] = useState(true);
     const [sectionDrop, setSectionDrop] = useState<TSectionDrop | null>(null);
     const isPluginAiChat = usePluginAiChat();
+    const pluginFloatingButtonProps = usePluginFloatingButton();
     const prevSectionRef = useRef<string>("");
 
     const defaultProps = createDefaultHookSettingsProps({
@@ -146,6 +148,7 @@ const DeveloperToolsWrapperComponent = observer(
               withChat={isPluginAiChat && isPluginSdkPath(location.pathname)}
               onDrop={sectionDrop?.onDrop}
               dropPreviewLabel={sectionDrop?.label}
+              {...pluginFloatingButtonProps}
             >
               {!isPluginSectionPath(currentPath) ? (
                 <Section.SectionHeader>

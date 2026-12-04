@@ -53,10 +53,12 @@ import { http } from "msw";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 import { myDocumentsResolver } from "../files/documents";
 import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
+import { roomContentResponse } from "../files/roomLinks";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
 import { PATH_GROUPS } from "../people/groups";
 import { PATH_PEOPLE_LIST } from "../people/list";
 import { PATH_DELETE_USER, successSelf } from "../people/self";
+import type { RoomMember } from "../rooms/roomMembers";
 
 const url = (port: string, path: string) =>
   `${BASE_URL}:${port}/${API_PREFIX}/${path}`;
@@ -232,7 +234,7 @@ const ROOMS = [
 ];
 
 export const designRoomListHandler = (port: string) =>
-  http.get(url(port, "files/rooms*"), async ({ request }) => {
+  http.get(url(port, "files/rooms"), async ({ request }) => {
     const base = await roomListResolver(
       TypeRoomList.ContextMenu,
       {},
@@ -327,6 +329,317 @@ export const designFavoritesHandler = (port: string) =>
   http.get(url(port, PATH_FAVORITES), async () =>
     Response.json(humanize(await favoritesResolver().json())),
   );
+
+// ---------- a room's contents ----------
+
+/** The rooms of the list whose contents the pictures open, by id. */
+export const DESIGN_ROOM = {
+  vendorContracts: 10,
+  pressKit: 11,
+  q4Campaign: 14,
+  investor: 15,
+} as const;
+
+type TFileKind = "docx" | "xlsx" | "pptx" | "pdf";
+
+/** FileType and the editor the client offers, per extension. */
+const FILE_KINDS: Record<TFileKind, { fileType: number; editable: boolean }> = {
+  docx: { fileType: 7, editable: true },
+  xlsx: { fileType: 5, editable: true },
+  pptx: { fileType: 6, editable: true },
+  pdf: { fileType: 10, editable: false },
+};
+
+type TEntrySeed = {
+  title: string;
+  /** Index into designPeople. */
+  by: number;
+  /** Day of January 2026 it last changed. */
+  day: number;
+  /** Size in KB; files only. */
+  kb?: number;
+};
+
+type TRoomSeed = {
+  title: string;
+  roomType: number;
+  indexing?: boolean;
+  folders: TEntrySeed[];
+  files: TEntrySeed[];
+  members: RoomMember[];
+};
+
+const member = (
+  index: number,
+  access: number,
+  extra: Partial<RoomMember> = {},
+): RoomMember => {
+  const { id, displayName, email, isVisitor } = designPeople[index];
+  return { id, displayName, email, access, isVisitor, ...extra };
+};
+
+const group = (key: keyof typeof GROUPS, access: number): RoomMember => ({
+  id: GROUPS[key].id,
+  displayName: GROUPS[key].name,
+  access,
+  isGroup: true,
+});
+
+// ShareAccessRights: the owner holds FullAccess 1, then RoomManager 9,
+// Collaborator 11 (Content creator), Editing 10, ReadOnly 2 (Viewer).
+const OWNER = 1;
+const MANAGER = 9;
+const CREATOR = 11;
+const EDITOR = 10;
+const VIEWER = 2;
+
+const ROOM_SEEDS: Record<number, TRoomSeed> = {
+  [DESIGN_ROOM.q4Campaign]: {
+    title: "Q4 Marketing Campaign",
+    roomType: 2,
+    folders: [
+      { title: "Social Media", by: 5, day: 20 },
+      { title: "Visuals", by: 1, day: 16 },
+    ],
+    files: [
+      { title: "Campaign Brief.docx", by: 5, day: 28, kb: 86 },
+      { title: "Launch Presentation.pptx", by: 5, day: 27, kb: 2410 },
+      { title: "Campaign Budget.xlsx", by: 2, day: 23, kb: 41 },
+      { title: "Press Release Draft.docx", by: 6, day: 21, kb: 37 },
+      { title: "Media Plan.xlsx", by: 1, day: 14, kb: 58 },
+      { title: "Brand Guidelines.pdf", by: 0, day: 9, kb: 3820 },
+    ],
+    members: [
+      member(0, OWNER),
+      member(5, MANAGER),
+      group("marketing", CREATOR),
+      member(1, EDITOR),
+      member(2, VIEWER),
+      member(9, VIEWER),
+    ],
+  },
+  [DESIGN_ROOM.vendorContracts]: {
+    title: "Vendor Contracts",
+    roomType: 5,
+    folders: [{ title: "Signed", by: 4, day: 22 }],
+    files: [
+      { title: "Master Services Agreement.pdf", by: 4, day: 26, kb: 512 },
+      { title: "NDA Template.docx", by: 3, day: 19, kb: 29 },
+      { title: "Vendor List.xlsx", by: 2, day: 12, kb: 33 },
+    ],
+    members: [member(0, OWNER), member(4, MANAGER), member(3, EDITOR)],
+  },
+  [DESIGN_ROOM.pressKit]: {
+    title: "Press Kit 2026",
+    roomType: 6,
+    folders: [{ title: "Logos", by: 5, day: 15 }],
+    files: [
+      { title: "Press Release.docx", by: 6, day: 27, kb: 44 },
+      { title: "Company Fact Sheet.pdf", by: 5, day: 24, kb: 640 },
+      { title: "Product Overview.pptx", by: 5, day: 18, kb: 5120 },
+    ],
+    members: [member(0, OWNER), member(5, MANAGER)],
+  },
+  [DESIGN_ROOM.investor]: {
+    title: "Investor Data Room",
+    roomType: 8,
+    indexing: true,
+    folders: [
+      { title: "Financials", by: 4, day: 25 },
+      { title: "Legal", by: 3, day: 20 },
+    ],
+    files: [
+      { title: "Pitch Deck.pptx", by: 0, day: 28, kb: 7340 },
+      { title: "Financial Model.xlsx", by: 2, day: 26, kb: 212 },
+      { title: "Cap Table.xlsx", by: 4, day: 22, kb: 27 },
+    ],
+    members: [
+      member(0, OWNER),
+      member(4, MANAGER),
+      member(3, CREATOR),
+      member(2, EDITOR),
+      member(9, VIEWER),
+    ],
+  },
+};
+
+const author = (index: number) => {
+  const { id, displayName } = designPeople[index];
+  return {
+    id,
+    displayName,
+    avatarSmall: "",
+    profileUrl: "",
+    hasAvatar: false,
+    isAnonim: false,
+  };
+};
+
+const january = (day: number) =>
+  `2026-01-${String(day).padStart(2, "0")}T10:00:00.000Z`;
+
+/**
+ * A room of the list, filled with folders and ordinary office files by the
+ * team. Built on roomContentResponse and My documents' folder, so each entry
+ * keeps a shape the other specs prove the client accepts.
+ */
+export const designRoomContentHandler = (port: string, roomId: number) =>
+  http.get(url(port, `files/${roomId}`), async () => {
+    const seed = ROOM_SEEDS[roomId];
+    const base = roomContentResponse(roomId, 0, {
+      title: seed.title,
+      roomType: seed.roomType,
+      indexing: !!seed.indexing,
+      created: january(5),
+      createdBy: author(0),
+      updated: january(28),
+      updatedBy: author(5),
+      filesCount: seed.files.length,
+      foldersCount: seed.folders.length,
+      pathParts: [
+        { id: 2002, title: "Rooms", folderType: 14 },
+        { id: roomId, title: seed.title, folderType: 14 },
+      ],
+    });
+    const [fileTemplate] = base.response.files;
+    const [folderTemplate] = (await myDocumentsResolver(true).json()).response
+      .folders;
+
+    const entry = (e: TEntrySeed, id: number, order: number) => ({
+      id,
+      title: e.title,
+      created: january(e.day),
+      createdBy: author(e.by),
+      updated: january(e.day),
+      updatedBy: author(e.by),
+      ...(seed.indexing ? { order: String(order) } : {}),
+    });
+
+    const folders = seed.folders.map((e, i) => ({
+      ...folderTemplate,
+      ...entry(e, roomId * 100 + i, i + 1),
+      parentId: roomId,
+      rootFolderId: 2002,
+      rootFolderType: 14,
+      filesCount: 3 + i,
+      foldersCount: 0,
+      new: 0,
+    }));
+
+    const files = seed.files.map((e, i) => {
+      const ext = e.title.split(".").pop() as TFileKind;
+      const kind = FILE_KINDS[ext];
+      const kb = e.kb ?? 10;
+      return {
+        ...fileTemplate,
+        ...entry(e, roomId * 100 + 50 + i, seed.folders.length + i + 1),
+        folderId: roomId,
+        fileExst: `.${ext}`,
+        fileType: kind.fileType,
+        fileStatus: 0,
+        parentRoomType: seed.roomType,
+        contentLength: kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`,
+        pureContentLength: kb * 1024,
+        viewAccessibility: {
+          ...fileTemplate.viewAccessibility,
+          WebEdit: kind.editable,
+          CanConvert: kind.editable,
+        },
+      };
+    });
+
+    const count = files.length + folders.length;
+    return Response.json({
+      ...base,
+      response: { ...base.response, files, folders, count, total: count },
+    });
+  });
+
+// SubjectType.User and SubjectType.Group; ShareFilterType.ExternalLink.
+const SUBJECT_USER = 0;
+const SUBJECT_GROUP = 2;
+const FILTER_EXTERNAL_LINK = "2";
+
+/**
+ * Who the room is shared with: owner, a manager, a group, editors, a guest.
+ * The members mock answers a bare account; the panel reads the user's type
+ * from the profile flags, so this one answers the team's full profiles.
+ */
+export const designRoomMembersHandler = (port: string, roomId: number) =>
+  http.get(url(port, `files/rooms/${roomId}/share`), ({ request }) => {
+    const filterType = new URL(request.url).searchParams.get("filterType");
+    const seeds =
+      filterType === FILTER_EXTERNAL_LINK ? [] : ROOM_SEEDS[roomId].members;
+
+    const items = seeds.map((m) => {
+      const base = {
+        access: m.access,
+        isLocked: false,
+        canEditAccess: m.access !== OWNER,
+      };
+      if (m.isGroup)
+        return {
+          ...base,
+          isOwner: false,
+          sharedTo: { id: m.id, name: m.displayName, manager: null },
+          subjectType: SUBJECT_GROUP,
+        };
+
+      const profile = designPeople.find(({ id }) => id === m.id);
+      return {
+        ...base,
+        isOwner: !!profile?.isOwner,
+        sharedTo: profile,
+        subjectType: SUBJECT_USER,
+      };
+    });
+
+    return Response.json({
+      response: { items, total: items.length },
+      status: 0,
+      statusCode: 200,
+    });
+  });
+
+/** The room's history: who added what, newest first. */
+export const designRoomHistoryHandler = (port: string, roomId: number) =>
+  http.get(url(port, `files/folder/${roomId}/log`), () => {
+    const seed = ROOM_SEEDS[roomId];
+    const items = seed.files
+      .map((file, i) => ({
+        id: roomId * 1000 + i,
+        // FileCreated (MessageAction 5000), as the folder history mock records.
+        action: { id: 5000, key: "FileCreated" },
+        data: {
+          id: roomId * 100 + 50 + i,
+          title: file.title,
+          parentId: roomId,
+          parentTitle: seed.title,
+          parentType: 0,
+          toFolderId: roomId,
+          fromParentType: 0,
+          fromParentTitle: "",
+        },
+        date: january(file.day),
+        initiator: {
+          ...author(file.by),
+          avatar: "",
+          avatarMedium: "",
+          avatarMax: "",
+          avatarOriginal: "",
+        },
+        related: [],
+      }))
+      .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+    return Response.json({
+      response: items,
+      total: items.length,
+      count: items.length,
+      status: 0,
+      statusCode: 200,
+    });
+  });
 
 /** The handlers every design-reference picture starts from. */
 export const designReferenceHandlers = (port: string) => [

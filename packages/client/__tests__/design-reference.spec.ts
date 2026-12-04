@@ -37,6 +37,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import type { Page } from "@playwright/test";
+import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
 import {
   aiChatStoreHandlers,
@@ -55,9 +56,13 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 
 import {
+  DESIGN_ROOM,
   designFavoritesHandler,
   designMyDocumentsHandler,
   designReferenceHandlers,
+  designRoomContentHandler,
+  designRoomHistoryHandler,
+  designRoomMembersHandler,
 } from "@docspace/shared/__mocks__/handlers/design-reference";
 
 import { expect, test, TEST_PORT } from "./fixtures/base";
@@ -285,4 +290,105 @@ test("109 Files: a PDF form's menu", async ({ page, baseUrl, mockRequest }) => {
   await openRowMenu(page, 5);
 
   await capture(page, "109-form-context-menu.png");
+});
+
+// ---------- a room ----------
+
+const roomUrl = (roomId: number) =>
+  `/rooms/shared/${roomId}/filter?folder=${roomId}`;
+
+/** Opens one of the list's rooms, filled with the team's files. */
+const openRoom = async (
+  page: Page,
+  baseUrl: string,
+  mockRequest: WorkerFixture,
+  roomId: number,
+) => {
+  mockRequest.use(
+    designRoomContentHandler(TEST_PORT, roomId),
+    designRoomMembersHandler(TEST_PORT, roomId),
+    designRoomHistoryHandler(TEST_PORT, roomId),
+  );
+
+  await page.goto(`${baseUrl}${roomUrl(roomId)}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+};
+
+/** Opens the info panel, unless it is already open, on one of its tabs. */
+const openInfoTab = async (page: Page, tab: string, panel: string) => {
+  const tabButton = page.getByTestId(tab);
+  if (!(await tabButton.isVisible().catch(() => false))) {
+    await page.locator(".info-panel-toggle").click();
+    await expect(tabButton).toBeVisible({ timeout: 10_000 });
+  }
+  await tabButton.click();
+  await expect(page.getByTestId(panel)).toBeVisible();
+};
+
+/** The list alone, as a room opens: the info panel can be left open from before. */
+const closeInfoPanel = async (page: Page) => {
+  const panel = page.getByTestId("info_panel_files_view_container");
+  if (!(await panel.isVisible().catch(() => false))) return;
+  await page.locator(".info-panel-toggle").click();
+  await expect(panel).toBeHidden();
+};
+
+test("13 Room: collaboration contents", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+  await closeInfoPanel(page);
+
+  await capture(page, "13-room-collaboration-contents.png");
+});
+
+test("14 Room: custom", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.vendorContracts);
+  await closeInfoPanel(page);
+
+  await capture(page, "14-room-custom-vendor-contracts.png");
+});
+
+test("15 Room: virtual data room", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.investor);
+  await closeInfoPanel(page);
+
+  await capture(page, "15-room-vdr-investor.png");
+});
+
+test("16 Room: public", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.pressKit);
+  await closeInfoPanel(page);
+
+  await capture(page, "16-room-public-press-kit.png");
+});
+
+test("93 Room info: members", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+  await openInfoTab(page, "info_members_tab", "info_panel_files_view_members");
+
+  await capture(page, "93-room-info-members.png");
+});
+
+test("94 Room info: history", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+  await openInfoTab(page, "info_history_tab", "info_panel_files_view_history");
+
+  await capture(page, "94-room-info-history.png");
+});
+
+test("95 Room info: details", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+  await openInfoTab(page, "info_details_tab", "info_panel_files_view_details");
+
+  await capture(page, "95-room-info-details.png");
+});
+
+test("99 VDR info: members", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.investor);
+  await openInfoTab(page, "info_members_tab", "info_panel_files_view_members");
+
+  await capture(page, "99-vdr-room-info-members.png");
 });

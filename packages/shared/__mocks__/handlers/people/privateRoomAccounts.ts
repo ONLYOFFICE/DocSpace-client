@@ -171,5 +171,40 @@ export const privateRoomAccountsHandlers = (
         status: 1,
       });
     }),
+
+    /**
+     * UserController.UpdateMember for another account. `isUser: true` makes
+     * a guest: DemandNoPrivateRoomOwnedAsync refuses the owner of a private
+     * room, since this route takes no recipient for the rooms, and anybody
+     * else leaves the private rooms with their file keys
+     * (LeavePrivateRoomsAsync), also when the call is repeated for somebody
+     * who is a guest already. `disable: true` is refused for the owner of a
+     * private room in the same way.
+     */
+    http.put(`${api}/:userId`, async ({ params, request }) => {
+      const userId = String(params.userId);
+      const { isUser, disable } = (await request.json()) as {
+        isUser?: boolean;
+        disable?: boolean;
+      };
+
+      if (disable === true && ownsPrivateRoom(userId)) {
+        return ownershipResponse(
+          "The account owns private rooms (1). Before the account is disabled, each room needs another owner: its owner or a DocSpace admin who is a member of it can change the owner",
+        );
+      }
+      if (isUser === true && ownsPrivateRoom(userId)) {
+        return ownershipResponse(
+          "The account owns private rooms (1). To make the account a guest, change its type with a recipient who takes the rooms",
+        );
+      }
+      if (isUser === true) {
+        opts.files?.current?.revokeFileKeys([userId]);
+        const members = opts.members?.current;
+        members?.setMembers(members.getMembers().filter((m) => m.id !== userId));
+      }
+
+      return okResponse({ id: userId });
+    }),
   ];
 };

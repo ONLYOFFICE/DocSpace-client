@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Odkaz přestane fungovat. Vše, co již bylo jeho prostřednictvím otevřeno nebo staženo, zůstane lidem, kteří to otevřeli.",
   "PrivateLinkSignInHeader": "Tento odkaz je určen pouze pro uživatele {{productName}}",
   "PrivateLinkSignInHint": "Přihlaste se a poté odkaz otevřete znovu.",
+  "PrivateLinkWrongPasswordOrAddress": "Heslo je nesprávné nebo byl odkaz zkopírován neúplně. Zkontrolujte heslo a celou adresu včetně části za znakem #.",
   "PrivateOwnerEncryptionHint": "Vlastníkem se mohou stát pouze uživatelé, kteří již jsou členy této místnosti a mají nastavené šifrování.",
   "PrivateRoomConvertNotSupported": "Soubory, které je třeba převést, zatím nelze v šifrované místnosti otevřít.",
   "PrivateRoomCreateNotSupported": "Soubory s příponou .{{extension}} nelze v šifrované místnosti vytvářet.",

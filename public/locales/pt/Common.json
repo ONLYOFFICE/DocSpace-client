@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "A ligação deixará de funcionar. Tudo o que já foi aberto ou transferido através dela fica com as pessoas que o abriram.",
   "PrivateLinkSignInHeader": "Esta ligação destina-se apenas a utilizadores do {{productName}}",
   "PrivateLinkSignInHint": "Inicie sessão e abra novamente a ligação.",
+  "PrivateLinkWrongPasswordOrAddress": "A palavra-passe está incorreta ou a ligação foi copiada de forma incompleta. Verifique a palavra-passe e o endereço completo, incluindo a parte depois de #.",
   "PrivateOwnerEncryptionHint": "Apenas os utilizadores que já são membros desta sala e configuraram a encriptação podem tornar-se proprietários.",
   "PrivateRoomConvertNotSupported": "Os ficheiros que precisam de conversão ainda não podem ser abertos numa sala encriptada.",
   "PrivateRoomCreateNotSupported": "Não é possível criar ficheiros com a extensão .{{extension}} numa sala encriptada.",

@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "De link werkt dan niet meer. Alles wat er al via is geopend of gedownload, blijft bij de mensen die het hebben geopend.",
   "PrivateLinkSignInHeader": "Deze link is alleen voor gebruikers van {{productName}}",
   "PrivateLinkSignInHint": "Meld u aan en open de link daarna opnieuw.",
+  "PrivateLinkWrongPasswordOrAddress": "Het wachtwoord is onjuist of de link is onvolledig gekopieerd. Controleer het wachtwoord en het volledige adres, inclusief het deel na #.",
   "PrivateOwnerEncryptionHint": "Alleen gebruikers die al lid zijn van deze kamer en versleuteling hebben ingesteld, kunnen eigenaar worden.",
   "PrivateRoomConvertNotSupported": "Bestanden die geconverteerd moeten worden, kunnen nog niet worden geopend in een versleutelde kamer.",
   "PrivateRoomCreateNotSupported": "Bestanden met de extensie .{{extension}} kunnen niet worden gemaakt in een versleutelde kamer.",

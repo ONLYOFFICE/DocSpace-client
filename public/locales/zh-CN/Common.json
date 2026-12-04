@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "链接将停止工作。已通过该链接打开或下载的内容仍保留在打开者手中。",
   "PrivateLinkSignInHeader": "此链接仅供 {{productName}} 用户使用",
   "PrivateLinkSignInHint": "请先登录，然后重新打开链接。",
+  "PrivateLinkWrongPasswordOrAddress": "密码错误或链接复制不完整。请检查密码和完整地址（包括 # 之后的部分）。",
   "PrivateOwnerEncryptionHint": "只有已经是此房间成员并已设置加密的用户才能成为所有者。",
   "PrivateRoomConvertNotSupported": "需要转换的文件目前还无法在加密房间中打开。",
   "PrivateRoomCreateNotSupported": "无法在加密房间中创建扩展名为 .{{extension}} 的文件。",

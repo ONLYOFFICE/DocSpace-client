@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "リンクは機能しなくなります。このリンクを通じてすでに開かれた、またはダウンロードされたものは、開いた人の手元に残ります。",
   "PrivateLinkSignInHeader": "このリンクは {{productName}} のユーザー専用です",
   "PrivateLinkSignInHint": "サインインしてから、もう一度リンクを開いてください。",
+  "PrivateLinkWrongPasswordOrAddress": "パスワードが正しくないか、リンクが不完全な状態でコピーされています。パスワードと、# 以降の部分を含むアドレス全体を確認してください。",
   "PrivateOwnerEncryptionHint": "このルームのメンバーであり、かつ暗号化を設定済みのユーザーのみが所有者になれます。",
   "PrivateRoomConvertNotSupported": "変換が必要なファイルは、まだ暗号化ルームで開くことができません。",
   "PrivateRoomCreateNotSupported": "拡張子が.{{extension}}のファイルは暗号化ルームで作成できません。",

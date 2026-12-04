@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "سيتوقف الرابط عن العمل. كل ما تم فتحه أو تنزيله عبره سابقًا يبقى لدى من فتحه.",
   "PrivateLinkSignInHeader": "هذا الرابط مخصص لمستخدمي {{productName}} فقط",
   "PrivateLinkSignInHint": "سجلوا الدخول ثم افتحوا الرابط من جديد.",
+  "PrivateLinkWrongPasswordOrAddress": "كلمة المرور غير صحيحة أو تم نسخ الرابط بشكل غير كامل. تحققوا من كلمة المرور ومن العنوان كاملًا، بما في ذلك الجزء الذي يلي علامة #.",
   "PrivateOwnerEncryptionHint": "لا يمكن أن يصبح مالكاً إلا المستخدمون الأعضاء بالفعل في هذه الغرفة والذين أعدّوا التشفير.",
   "PrivateRoomConvertNotSupported": "لا يمكن فتح الملفات التي تحتاج إلى تحويل في غرفة مشفرة حتى الآن.",
   "PrivateRoomCreateNotSupported": "لا يمكن إنشاء الملفات ذات الامتداد .{{extension}} في غرفة مشفرة.",

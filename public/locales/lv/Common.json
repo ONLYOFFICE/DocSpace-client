@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Saite pārstās darboties. Viss, kas ar to jau ir atvērts vai lejupielādēts, paliek pie cilvēkiem, kuri to atvēra.",
   "PrivateLinkSignInHeader": "Šī saite ir paredzēta tikai {{productName}} lietotājiem",
   "PrivateLinkSignInHint": "Pierakstieties un pēc tam atveriet saiti vēlreiz.",
+  "PrivateLinkWrongPasswordOrAddress": "Parole ir nepareiza vai saite ir nokopēta nepilnīgi. Pārbaudiet paroli un visu adresi, ieskaitot daļu aiz zīmes #.",
   "PrivateOwnerEncryptionHint": "Par īpašnieku var kļūt tikai lietotāji, kuri jau ir šīs telpas dalībnieki un ir iestatījuši šifrēšanu.",
   "PrivateRoomConvertNotSupported": "Failus, kas jāpārvērš, šifrētā telpā pagaidām nevar atvērt.",
   "PrivateRoomCreateNotSupported": "Failus ar paplašinājumu .{{extension}} šifrētā telpā nevar izveidot.",

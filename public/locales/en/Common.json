@@ -2006,6 +2006,7 @@
   "PrivateLinkRevokeDescription": "The link will stop working. Anything already opened or downloaded through it stays with the people who opened it.",
   "PrivateLinkSignInHeader": "This link is for {{productName}} users only",
   "PrivateLinkSignInHint": "Sign in, then open the link again.",
+  "PrivateLinkWrongPasswordOrAddress": "The password is wrong or the link was copied incompletely. Check the password and the whole address, including the part after #.",
   "PrivateOwnerEncryptionHint": "Only users who are already members of this room and have set up encryption can become the owner.",
   "PrivateRoomConvertNotSupported": "Files that need conversion cannot be opened in an encrypted room yet.",
   "PrivateRoomCreateNotSupported": "Files with the .{{extension}} extension cannot be created in an encrypted room.",

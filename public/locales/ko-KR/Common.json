@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "링크가 더 이상 작동하지 않습니다. 이 링크를 통해 이미 열었거나 다운로드한 내용은 연 사람에게 그대로 남습니다.",
   "PrivateLinkSignInHeader": "이 링크는 {{productName}} 사용자 전용입니다",
   "PrivateLinkSignInHint": "로그인한 다음 링크를 다시 여세요.",
+  "PrivateLinkWrongPasswordOrAddress": "비밀번호가 올바르지 않거나 링크가 불완전하게 복사되었습니다. 비밀번호와 # 뒤의 부분을 포함한 전체 주소를 확인하세요.",
   "PrivateOwnerEncryptionHint": "이미 이 룸의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다.",
   "PrivateRoomConvertNotSupported": "변환이 필요한 파일은 아직 암호화된 방에서 열 수 없습니다.",
   "PrivateRoomCreateNotSupported": "확장자가 .{{extension}}인 파일은 암호화된 방에서 만들 수 없습니다.",

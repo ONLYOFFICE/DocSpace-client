@@ -264,8 +264,11 @@ describe("A visitor opens an external link without an account", () => {
     await userEvent.click(screen.getByTestId("private_link_open"));
 
     expect(
-      await screen.findByText("Common:IncorrectPassword"),
+      await screen.findByText("Common:PrivateLinkWrongPasswordOrAddress"),
     ).toBeInTheDocument();
+    // Address with a changed part after the hash sign: the page cannot tell
+    // it from a wrong password, so it does not blame the password alone.
+    expect(screen.queryByText("Common:IncorrectPassword")).toBeNull();
     expect(visitor.openVisitorLink).toHaveBeenCalledWith("k", SECRET, "guess");
     expect(getFileInfo).not.toHaveBeenCalled();
   });

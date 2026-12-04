@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Link przestanie działać. Wszystko, co zostało już przez niego otwarte lub pobrane, pozostaje u osób, które to otworzyły.",
   "PrivateLinkSignInHeader": "Ten link jest przeznaczony tylko dla użytkowników {{productName}}",
   "PrivateLinkSignInHint": "Zaloguj się, a następnie otwórz link ponownie.",
+  "PrivateLinkWrongPasswordOrAddress": "Hasło jest nieprawidłowe lub link został skopiowany niekompletnie. Sprawdź hasło i cały adres wraz z częścią po znaku #.",
   "PrivateOwnerEncryptionHint": "Właścicielem mogą zostać wyłącznie użytkownicy, którzy są już członkami tego pokoju i skonfigurowali szyfrowanie.",
   "PrivateRoomConvertNotSupported": "Pliki wymagające konwersji nie mogą jeszcze być otwierane w zaszyfrowanym pokoju.",
   "PrivateRoomCreateNotSupported": "Plików z rozszerzeniem .{{extension}} nie można tworzyć w zaszyfrowanym pokoju.",

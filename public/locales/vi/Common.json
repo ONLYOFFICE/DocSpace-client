@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Liên kết sẽ ngừng hoạt động. Mọi thứ đã được mở hoặc tải xuống qua liên kết vẫn thuộc về những người đã mở.",
   "PrivateLinkSignInHeader": "Liên kết này chỉ dành cho người dùng {{productName}}",
   "PrivateLinkSignInHint": "Hãy đăng nhập, sau đó mở lại liên kết.",
+  "PrivateLinkWrongPasswordOrAddress": "Mật khẩu không đúng hoặc liên kết đã được sao chép không đầy đủ. Hãy kiểm tra mật khẩu và toàn bộ địa chỉ, kể cả phần sau dấu #.",
   "PrivateOwnerEncryptionHint": "Chỉ những người dùng đã là thành viên của phòng này và đã thiết lập mã hoá mới có thể trở thành chủ sở hữu.",
   "PrivateRoomConvertNotSupported": "Chưa thể mở trong phòng mã hoá những tập tin cần chuyển đổi.",
   "PrivateRoomCreateNotSupported": "Không thể tạo tập tin có phần mở rộng .{{extension}} trong phòng mã hoá.",

@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "සබැඳිය ක්‍රියා කිරීම නවතිනු ඇත. එය හරහා දැනටමත් විවෘත කළ හෝ බාගත් සියල්ල එය විවෘත කළ අය සතුව පවතී.",
   "PrivateLinkSignInHeader": "මෙම සබැඳිය {{productName}} පරිශීලකයින් සඳහා පමණි",
   "PrivateLinkSignInHint": "පුරනය වී, ඉන්පසු සබැඳිය නැවත විවෘත කරන්න.",
+  "PrivateLinkWrongPasswordOrAddress": "මුරපදය වැරදියි, නැතහොත් සබැඳිය අසම්පූර්ණව පිටපත් කර ඇත. මුරපදය සහ # සලකුණට පසු කොටසද ඇතුළුව සම්පූර්ණ ලිපිනය පරීක්ෂා කරන්න.",
   "PrivateOwnerEncryptionHint": "මෙම කාමරයේ දැනටමත් සාමාජිකයන් වන සහ සංකේතාංකනය සකසා ඇති පරිශීලකයන්ට පමණක් හිමිකරු විය හැකිය.",
   "PrivateRoomConvertNotSupported": "පරිවර්තනය අවශ්‍ය ගොනු සංකේතිත කාමරයක තවම විවෘත කළ නොහැක.",
   "PrivateRoomCreateNotSupported": "සංකේතිත කාමරයක .{{extension}} දිගුව ඇති ගොනු සෑදිය නොහැක.",

@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Le lien cessera de fonctionner. Tout ce qui a déjà été ouvert ou téléchargé par son intermédiaire reste entre les mains des personnes qui l'ont ouvert.",
   "PrivateLinkSignInHeader": "Ce lien est réservé aux utilisateurs de {{productName}}",
   "PrivateLinkSignInHint": "Connectez-vous, puis ouvrez de nouveau le lien.",
+  "PrivateLinkWrongPasswordOrAddress": "Le mot de passe est incorrect ou le lien a été copié de façon incomplète. Vérifiez le mot de passe et l'adresse entière, y compris la partie après #.",
   "PrivateOwnerEncryptionHint": "Seuls les utilisateurs qui sont déjà membres de cette salle et qui ont configuré le chiffrement peuvent devenir propriétaire.",
   "PrivateRoomConvertNotSupported": "Les fichiers qui nécessitent une conversion ne peuvent pas encore être ouverts dans une salle chiffrée.",
   "PrivateRoomCreateNotSupported": "Les fichiers avec l'extension .{{extension}} ne peuvent pas être créés dans une salle chiffrée.",

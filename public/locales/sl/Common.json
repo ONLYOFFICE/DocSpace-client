@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Povezava bo prenehala delovati. Vse, kar je bilo prek nje že odprto ali preneseno, ostane pri ljudeh, ki so to odprli.",
   "PrivateLinkSignInHeader": "Ta povezava je namenjena samo uporabnikom {{productName}}",
   "PrivateLinkSignInHint": "Prijavite se in nato znova odprite povezavo.",
+  "PrivateLinkWrongPasswordOrAddress": "Geslo je napačno ali pa je bila povezava kopirana nepopolno. Preverite geslo in celoten naslov, vključno z delom za znakom #.",
   "PrivateOwnerEncryptionHint": "Lastnik lahko postane samo uporabnik, ki je že član te sobe in ima nastavljeno šifriranje.",
   "PrivateRoomConvertNotSupported": "Datotek, ki jih je treba pretvoriti, v šifrirani sobi še ni mogoče odpreti.",
   "PrivateRoomCreateNotSupported": "Datotek s končnico .{{extension}} ni mogoče ustvariti v šifrirani sobi.",

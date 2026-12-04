@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Link će prestati da radi. Sve što je već otvoreno ili preuzeto preko njega ostaje kod osoba koje su to otvorile.",
   "PrivateLinkSignInHeader": "Ovaj link je namenjen samo korisnicima {{productName}}",
   "PrivateLinkSignInHint": "Prijavi se, a zatim ponovo otvori link.",
+  "PrivateLinkWrongPasswordOrAddress": "Lozinka je pogrešna ili je link kopiran nepotpuno. Proveri lozinku i celu adresu, uključujući deo posle znaka #.",
   "PrivateOwnerEncryptionHint": "Vlasnik može postati samo korisnik koji je već član ove sobe i koji je podesio šifrovanje.",
   "PrivateRoomConvertNotSupported": "Datoteke koje treba konvertovati još uvek se ne mogu otvoriti u šifrovanoj sobi.",
   "PrivateRoomCreateNotSupported": "Datoteke sa nastavkom .{{extension}} ne mogu se kreirati u šifrovanoj sobi.",

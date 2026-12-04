@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Lidhja do të pushojë së funksionuari. Gjithçka që është hapur ose shkarkuar tashmë përmes saj mbetet te personat që e kanë hapur.",
   "PrivateLinkSignInHeader": "Kjo lidhje është vetëm për përdoruesit e {{productName}}",
   "PrivateLinkSignInHint": "Identifikohuni, pastaj hapeni përsëri lidhjen.",
+  "PrivateLinkWrongPasswordOrAddress": "Fjalëkalimi është i gabuar ose lidhja është kopjuar e paplotë. Kontrolloni fjalëkalimin dhe të gjithë adresën, përfshirë pjesën pas shenjës #.",
   "PrivateOwnerEncryptionHint": "Vetëm përdoruesit që janë tashmë anëtarë të kësaj dhome dhe kanë konfiguruar enkriptimin mund të bëhen pronarë.",
   "PrivateRoomConvertNotSupported": "Skedarët që kërkojnë konvertim nuk mund të hapen ende në një dhomë të enkriptuar.",
   "PrivateRoomCreateNotSupported": "Skedarët me shtesën .{{extension}} nuk mund të krijohen në një dhomë të enkriptuar.",

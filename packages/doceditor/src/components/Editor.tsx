@@ -150,7 +150,7 @@ const LinkPasswordForm = ({
       />
       {isWrong ? (
         <div data-testid="link-password-wrong" role="alert">
-          {t("Common:IncorrectPassword")}
+          {t("Common:PrivateLinkWrongPasswordOrAddress")}
         </div>
       ) : null}
       <Button

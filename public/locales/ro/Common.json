@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Linkul nu va mai funcționa. Tot ce a fost deja deschis sau descărcat prin el rămâne la persoanele care l-au deschis.",
   "PrivateLinkSignInHeader": "Acest link este destinat numai utilizatorilor {{productName}}",
   "PrivateLinkSignInHint": "Conectați-vă, apoi deschideți din nou linkul.",
+  "PrivateLinkWrongPasswordOrAddress": "Parola este greșită sau linkul a fost copiat incomplet. Verificați parola și adresa întreagă, inclusiv partea de după #.",
   "PrivateOwnerEncryptionHint": "Numai utilizatorii care sunt deja membri ai acestei săli și care au configurat criptarea pot deveni proprietari.",
   "PrivateRoomConvertNotSupported": "Fișierele care necesită conversie nu pot fi încă deschise într-o sală criptată.",
   "PrivateRoomCreateNotSupported": "Fișierele cu extensia .{{extension}} nu pot fi create într-o sală criptată.",

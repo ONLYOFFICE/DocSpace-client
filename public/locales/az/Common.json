@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Keçid işləməyəcək. Onun vasitəsilə artıq açılmış və ya endirilmiş hər şey onu açan şəxslərdə qalır.",
   "PrivateLinkSignInHeader": "Bu keçid yalnız {{productName}} istifadəçiləri üçündür",
   "PrivateLinkSignInHint": "Daxil olun, sonra keçidi yenidən açın.",
+  "PrivateLinkWrongPasswordOrAddress": "Parol səhvdir və ya keçid natamam kopyalanıb. Parolu və # işarəsindən sonrakı hissə daxil olmaqla ünvanı bütövlükdə yoxlayın.",
   "PrivateOwnerEncryptionHint": "Yalnız bu otağın üzvü olan və şifrələməni quraşdırmış istifadəçilər sahib ola bilər.",
   "PrivateRoomConvertNotSupported": "Konvertasiya tələb edən faylları şifrələnmiş otaqda hələlik açmaq olmaz.",
   "PrivateRoomCreateNotSupported": ".{{extension}} uzantılı faylları şifrələnmiş otaqda yaratmaq olmaz.",

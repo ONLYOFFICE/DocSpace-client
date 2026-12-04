@@ -2012,6 +2012,7 @@
   "PrivateLinkRevokeDescription": "Il collegamento smetterà di funzionare. Tutto ciò che è già stato aperto o scaricato tramite esso resta a chi lo ha aperto.",
   "PrivateLinkSignInHeader": "Questo collegamento è riservato agli utenti di {{productName}}",
   "PrivateLinkSignInHint": "Accedi, quindi apri di nuovo il collegamento.",
+  "PrivateLinkWrongPasswordOrAddress": "La password è errata oppure il collegamento è stato copiato in modo incompleto. Controlla la password e l'intero indirizzo, compresa la parte dopo #.",
   "PrivateOwnerEncryptionHint": "Solo gli utenti che sono già membri di questa stanza e che hanno configurato la crittografia possono diventare proprietari.",
   "PrivateRoomConvertNotSupported": "I file che richiedono la conversione non possono ancora essere aperti in una stanza crittografata.",
   "PrivateRoomCreateNotSupported": "Non è possibile creare file con estensione .{{extension}} in una stanza crittografata.",

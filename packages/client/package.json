@@ -16,6 +16,7 @@
     "test:start": "cross-env PORT=5110 NODE_ENV=production E2E_TEST=true serve dist -s --no-compression -p 5110",
     "test:e2e:docker:build": "docker-compose build",
     "test:e2e:docker:start": "docker-compose run --rm tests-local pnpm exec playwright test",
+    "test:e2e:docker:changed": "node scripts/e2e-changed.mjs",
     "test:e2e:docker:update-screenshots": "docker-compose run --rm tests-local pnpm exec playwright test --update-snapshots=changed",
     "test:e2e:docker:clear": "docker rmi client-tests",
     "test:e2e:docker:dev": "docker-compose run --rm tests-dev pnpm exec playwright test",

@@ -87,8 +87,18 @@ pnpm test:e2e:docker:build              # first time only
 pnpm test:e2e:docker:start              # all client E2E tests
 pnpm test:e2e:docker:start __tests__/favorites.spec.ts   # single spec
 pnpm test:e2e:docker:plugins            # plugins subset
+pnpm test:e2e:docker:changed [base]     # only specs affected since base
 pnpm test:e2e:ui                        # local headed UI mode (functional only)
 ```
+
+`test:e2e:docker:changed` (`scripts/e2e-changed.mjs`) picks the specs on the
+host with `playwright test --list --only-changed=<merge-base>` and passes them
+to `tests-local`; the container has no `.git`. The base is the argument, else
+`git config branch.<name>.reviewBase`, else `origin/develop`. Playwright follows
+the import graph of the spec files, and specs import `__tests__/` helpers and
+`packages/shared/__mocks__`, never `src/`: a product-only change selects no spec
+at all, and a change to a shared mock or helper selects nearly all of them. Use
+it for branches that edit tests; a product change still needs the full suite.
 
 A local run of the SDK suite (`cd packages/sdk && pnpm exec playwright test`)
 serves the build in `packages/sdk/.next` through `next({ dev: false })`

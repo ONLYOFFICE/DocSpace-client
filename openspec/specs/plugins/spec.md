@@ -192,8 +192,8 @@ the media it registers, and receive the portal events it listens to, such as fil
 ### Requirement: What a plugin can show
 
 A plugin SHALL be able to open dialogs and a create dialog, the base, file, room, group and user selectors, an
-embedded page that exchanges messages with the client, a floating progress of its operations, and toasts; to call the
-portal API; and to navigate the client and open the info panel.
+embedded page that exchanges messages with the client, a floating progress of its operations in Files, Settings and
+Developer Tools, and toasts; to call the portal API; and to navigate the client and open the info panel.
 
 #### Scenario: Room selector
 

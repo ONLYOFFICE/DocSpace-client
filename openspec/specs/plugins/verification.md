@@ -98,11 +98,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Selectors | `selector.spec.ts:127-439` | E2E-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
+| Floating progress in Settings and Developer Tools too | `packages/client/src/pages/PortalSettings/Layout/index.js:69, 102`; `packages/client/src/pages/PortalSettings/categories/developer-tools/Wrapper.tsx:73, 146` | CODE-ONLY |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:100, 125, 139, 491, 524, 541, 574, 605, 667` | E2E-CONFIRMED |
-| A card opens the first named section the reader can enter, Developer Tools as its visibility allows | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |
+| A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |
 | **Entries in Developer Tools** | | |
-| Sidebar entries after the portal's own tools, for an item that names the section | `packages/client/src/components/DeveloperToolsSidebar/index.tsx:179`; `packages/client/src/components/AppsSidebar/usePluginNavGroup.ts:84`; `packages/client/src/routes/general.js:331` | CODE-ONLY |
+| Sidebar entries after the portal's own tools, for an item that names the section | `packages/client/src/components/DeveloperToolsSidebar/index.tsx:179`; `packages/client/src/components/AppsSidebar/usePluginNavGroup.ts:84`; `packages/client/src/components/AppsSidebar/index.tsx:249`; `packages/client/src/routes/general.js:331` | CODE-ONLY |
 | Overview card after the portal's own, page or own action, none for an item outside the section (scenario) | `packages/client/src/pages/PortalSettings/categories/developer-tools/Main/usePluginCards.tsx:56-80`; `packages/client/src/pages/PortalSettings/categories/developer-tools/Main/index.tsx:194` | CODE-ONLY |
 | **Plugin samples on the Integration tab** | | |
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:243` | E2E-CONFIRMED |

@@ -66,7 +66,7 @@ describe("getPluginCardSection", () => {
     expect(getPluginCardSection([Section.Settings], roomAdmin)).toBeUndefined();
   });
 
-  it("gives a Developer Tools item a card only to those Developer Tools are offered to", () => {
+  it("gives a Developer Tools item a card only to those who can open Developer Tools", () => {
     const appears = [Section.DeveloperTools];
 
     expect(getPluginCardSection(appears, user)).toBe(Section.DeveloperTools);

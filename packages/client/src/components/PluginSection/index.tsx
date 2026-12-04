@@ -37,10 +37,10 @@ import { useEffect, useState, useCallback } from "react";
 import { Navigate, useLocation, useParams } from "react-router";
 import { inject, observer } from "mobx-react";
 
-import { type IBox, Section } from "@onlyoffice/docspace-plugin-sdk";
+import type { IBox } from "@onlyoffice/docspace-plugin-sdk";
 
 import WrappedComponent from "SRC_DIR/helpers/plugins/WrappedComponent";
-import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
+import { PluginComponents, Section } from "SRC_DIR/helpers/plugins/enums";
 import {
   appearsInSection,
   getPluginSectionByPath,

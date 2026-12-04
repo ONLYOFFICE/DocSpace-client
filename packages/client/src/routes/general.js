@@ -329,7 +329,8 @@ export const generalClientRoutes = [
       },
       {
         path: getPluginSectionRoute(Section.DeveloperTools),
-        lazy: () => componentLoader(() => import("SRC_DIR/components/PluginSection")),
+        lazy: () =>
+          componentLoader(() => import("SRC_DIR/components/PluginSection")),
       },
     ],
   },

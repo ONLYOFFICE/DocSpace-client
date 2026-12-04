@@ -100,7 +100,7 @@ import {
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { expect as baseExpect, test, TEST_PORT } from "./fixtures/base";
 
 /**
  * Reference screenshots for the UI kit's design system, not a test.
@@ -139,7 +139,12 @@ const CUSTOMIZATION_URL = "/portal-settings/customization/general";
 
 test.use({ viewport: VIEWPORT, timezoneId: "UTC", locale: "en-US" });
 
+// Eighty-odd full pages, each loaded cold: under a whole suite's load a page
+// can take longer than the defaults allow, and CI runs without retries.
+const expect = baseExpect.configure({ timeout: 15_000 });
+
 test.beforeEach(async ({ page, mockRequest }) => {
+  test.slow();
   mockRequest.use(
     settingsHandler(TEST_PORT, TypeSettings.Authenticated),
     selfActivationStatusHandler(TEST_PORT, null, false, true),
@@ -160,7 +165,9 @@ test.beforeEach(async ({ page, mockRequest }) => {
 /** Compares the page with its baseline, named as the design system names it. */
 const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready);
-  await expectScreenshot(page, ["design-reference", name]);
+  await expectScreenshot(page, ["design-reference", name], {
+    timeout: 15_000,
+  });
 };
 
 test("11 Files: My documents", async ({ page, baseUrl, mockRequest }) => {
@@ -210,6 +217,10 @@ test("40 Settings: customization, general", async ({ page, baseUrl }) => {
 // ---------- Files and Rooms ----------
 
 /** Opens a row's three-dot menu; `option` then hovers one entry to open its submenu. */
+/** The list of a section: a table on desktop, rows on a tablet or a phone. */
+const listOf = (page: Page) =>
+  page.getByTestId("table-body").or(page.getByTestId("row-container"));
+
 const openRowMenu = async (page: Page, row: number, option?: string) => {
   const table = page.getByTestId("table-body");
   await expect(table).toBeVisible();
@@ -335,7 +346,7 @@ const openRoom = async (
   );
 
   await page.goto(`${baseUrl}${roomUrl(roomId, section)}`);
-  await expect(page.getByTestId("table-body")).toBeVisible();
+  await expect(listOf(page)).toBeVisible();
 };
 
 /** Opens the info panel, unless it is already open, on one of its tabs. */
@@ -1202,4 +1213,156 @@ test("05 Home once the e-mail is activated", async ({ page, baseUrl }) => {
   await openHome(page, baseUrl);
 
   await capture(page, "05-email-activated.png");
+});
+
+// ---------- the + New menu ----------
+
+test("145 Files: the + New menu", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    myHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT),
+  );
+
+  await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+  await page.getByTestId("main-button").click();
+  // The last item, so the whole menu has rendered.
+  await expect(page.getByText("Upload folder", { exact: true })).toBeVisible();
+
+  // Off the menu, so no item shows the pointer's hover.
+  await page.mouse.move(1300, 850);
+  await capture(page, "145-files-new-menu.png");
+});
+
+test("146 Room: the + New menu", async ({ page, baseUrl, mockRequest }) => {
+  await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+  await closeInfoPanel(page);
+  await page.getByTestId("main-button").click();
+  // The last item, so the whole menu has rendered.
+  await expect(page.getByText("Upload folder", { exact: true })).toBeVisible();
+
+  // Off the menu, so no item shows the pointer's hover.
+  await page.mouse.move(1300, 850);
+  await capture(page, "146-room-new-menu.png");
+});
+
+// ---------- tablet and phone ----------
+
+/** The narrowest tablet the layout has: rows instead of a table, a 60px nav. */
+const TABLET = { width: 768, height: 1024 };
+
+/** A phone: no nav panel, a top bar with a burger, a floating + button. */
+const PHONE = { width: 375, height: 812 };
+
+test.describe("Tablet", () => {
+  test.use({ viewport: TABLET, hasTouch: true });
+
+  test("130 Tablet: rooms list", async ({ page, baseUrl }) => {
+    await page.goto(`${baseUrl}${ROOMS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+
+    await capture(page, "130-tablet-rooms-list.png");
+  });
+
+  test("131 Tablet: My documents", async ({ page, baseUrl, mockRequest }) => {
+    mockRequest.use(
+      myHandler(TEST_PORT, true),
+      designMyDocumentsHandler(TEST_PORT),
+    );
+    await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+
+    await capture(page, "131-tablet-files-my-documents.png");
+  });
+
+  test("132 Tablet: a room", async ({ page, baseUrl, mockRequest }) => {
+    await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+    await closeInfoPanel(page);
+
+    await capture(page, "132-tablet-room-contents.png");
+  });
+});
+
+test.describe("Phone", () => {
+  test.use({ viewport: PHONE, isMobile: true, hasTouch: true });
+
+  // The "get the app" banner a phone's browser shows above the portal: it is
+  // not the product's screen, so it is dismissed as a user would.
+  test.beforeEach(async ({ page, baseUrl }) => {
+    await page
+      .context()
+      .addCookies([
+        { name: "smartbanner-closed", value: "true", url: baseUrl },
+      ]);
+  });
+
+  test("135 Phone: rooms list", async ({ page, baseUrl }) => {
+    await page.goto(`${baseUrl}${ROOMS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+
+    await capture(page, "135-mobile-rooms-list.png");
+  });
+
+  test("136 Phone: My documents", async ({ page, baseUrl, mockRequest }) => {
+    mockRequest.use(
+      myHandler(TEST_PORT, true),
+      designMyDocumentsHandler(TEST_PORT),
+    );
+    await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+
+    await capture(page, "136-mobile-files-my-documents.png");
+  });
+
+  test("137 Phone: a room", async ({ page, baseUrl, mockRequest }) => {
+    await openRoom(page, baseUrl, mockRequest, DESIGN_ROOM.q4Campaign);
+
+    await capture(page, "137-mobile-room-contents.png");
+  });
+
+  test("138 Phone: the navigation open", async ({ page, baseUrl }) => {
+    await page.goto(`${baseUrl}${ROOMS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+    await page.locator('[name="catalog-burger"]').click();
+    await expect(page.locator("#article-container")).toBeVisible();
+    await page.waitForTimeout(500);
+
+    await capture(page, "138-mobile-navigation-open.png");
+  });
+
+  test("139 Phone: the + menu", async ({ page, baseUrl, mockRequest }) => {
+    mockRequest.use(
+      myHandler(TEST_PORT, true),
+      designMyDocumentsHandler(TEST_PORT),
+    );
+    await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+    await page.getByTestId("floating-button").click();
+    await page.waitForTimeout(500);
+
+    // Off the menu, so no item shows the pointer's hover.
+    await page.mouse.move(2, 700);
+    await capture(page, "139-mobile-new-menu.png");
+  });
+
+  test("140 Phone: a file's menu", async ({ page, baseUrl, mockRequest }) => {
+    mockRequest.use(
+      myHandler(TEST_PORT, true),
+      designMyDocumentsHandler(TEST_PORT),
+    );
+    await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+    await expect(listOf(page)).toBeVisible();
+    // Meeting Notes.docx, the fourth row.
+    await page
+      .getByTestId("files_row_3")
+      .getByTestId("context-menu-button")
+      .first()
+      .click();
+    await expect(
+      page.locator('[id^="option_"]').filter({ visible: true }).first(),
+    ).toBeVisible();
+    await page.waitForTimeout(500);
+
+    await capture(page, "140-mobile-file-context-menu.png");
+  });
 });

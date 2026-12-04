@@ -373,6 +373,38 @@ test.describe("Unpaid portal billing", () => {
     ]);
   });
 
+  test("the settings keep only Backup, Billing and Workspace deletion", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { user: "owner", tariff: "unpaid" });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/portal-settings/backup/data-backup`);
+    await page.waitForURL("**/portal-settings/backup/data-backup**");
+
+    await expect(
+      page.getByText(
+        "Download all the data in your workspace as a single file.",
+      ),
+    ).toBeVisible();
+
+    const settingsItem = (key: string) =>
+      page.locator(`[data-item-id="${key}"]`).first();
+
+    await expect(settingsItem("2")).toHaveText("Backup");
+    await expect(settingsItem("10")).toHaveText("Billing");
+    await expect(settingsItem("9")).toHaveText("Workspace deletion");
+    await expect(page.locator('[data-item-id="0"]')).toHaveCount(0);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "billing-access",
+      "unpaid-settings-backup.png",
+    ]);
+  });
+
   test("hidden billing pages are forced back to the tariff page", async ({
     page,
     baseUrl,

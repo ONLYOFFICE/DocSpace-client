@@ -52,6 +52,7 @@ import { http } from "msw";
 
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 import { myDocumentsResolver } from "../files/documents";
+import { favoritesResolver, PATH_FAVORITES } from "../files/favorites";
 import { roomListResolver, TypeRoomList } from "../files/roomList";
 import { PATH_GROUPS } from "../people/groups";
 import { PATH_PEOPLE_LIST } from "../people/list";
@@ -265,6 +266,34 @@ const FILE_TITLES: Record<string, string> = {
   "ONLYOFFICE Resume Sample.pdf": "Expense Report.pdf",
   "ONLYOFFICE Spreadsheet Sample.xlsx": "Budget Plan 2026.xlsx",
   "New folder": "Projects",
+  "New document.docx": "Meeting Notes.docx",
+};
+
+/** The stand-in names the shared fixtures give their authors. */
+const AUTHOR_NAMES: Record<string, string> = {
+  "Admin Admin": "Emma Carter",
+  Administrator: "Emma Carter",
+  "Administrator ": "Emma Carter",
+  "room admin": "Noah Foster",
+};
+
+/**
+ * Walks a fixture's answer and swaps its authors' stand-in names and its
+ * sample file names for the team's. Shapes are left alone.
+ */
+const humanize = <T>(value: T): T => {
+  if (Array.isArray(value)) return value.map(humanize) as T;
+  if (!value || typeof value !== "object") return value;
+
+  const out: Record<string, unknown> = {};
+  for (const [key, field] of Object.entries(value)) {
+    if (key === "displayName" && typeof field === "string")
+      out[key] = AUTHOR_NAMES[field] ?? field;
+    else if (key === "title" && typeof field === "string")
+      out[key] = FILE_TITLES[field] ?? field;
+    else out[key] = humanize(field);
+  }
+  return out as T;
 };
 
 // FileStatus.IsNew: the bit behind the "New" badge on a file.
@@ -290,8 +319,14 @@ export const designMyDocumentsHandler = (port: string) =>
       new: 0,
     }));
 
-    return Response.json(base);
+    return Response.json(humanize(base));
   });
+
+/** Favorites: one document, by its owner. */
+export const designFavoritesHandler = (port: string) =>
+  http.get(url(port, PATH_FAVORITES), async () =>
+    Response.json(humanize(await favoritesResolver().json())),
+  );
 
 /** The handlers every design-reference picture starts from. */
 export const designReferenceHandlers = (port: string) => [

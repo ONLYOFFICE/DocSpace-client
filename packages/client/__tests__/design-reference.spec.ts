@@ -39,17 +39,23 @@ import path from "node:path";
 import type { Page } from "@playwright/test";
 
 import {
+  aiChatStoreHandlers,
+  aiConfigHandler,
+  aiSectionsHandlers,
   filesSettingsHandler,
   freeQuotaHandler,
   myHandler,
+  recentHandler,
   rootHandler,
   selfActivationStatusHandler,
   settingsHandler,
+  sharedWithMeHandler,
   tariffHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 
 import {
+  designFavoritesHandler,
   designMyDocumentsHandler,
   designReferenceHandlers,
 } from "@docspace/shared/__mocks__/handlers/design-reference";
@@ -173,4 +179,110 @@ test("40 Settings: customization, general", async ({ page, baseUrl }) => {
   await expect(page.getByTestId("general_tab")).toBeVisible();
 
   await capture(page, "40-settings-customization-general.png");
+});
+
+// ---------- Files and Rooms ----------
+
+/** Opens a row's three-dot menu; `option` then hovers one entry to open its submenu. */
+const openRowMenu = async (page: Page, row: number, option?: string) => {
+  const table = page.getByTestId("table-body");
+  await expect(table).toBeVisible();
+  await table
+    .getByTestId(`table-row-${row}`)
+    .getByTestId("context-menu-button")
+    .first()
+    .click();
+
+  if (!option) return;
+  const item = page.getByTestId(option).first();
+  await item.hover();
+  await expect(item).toBeVisible();
+};
+
+test("10 Home", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}/dashboard`);
+  await expect(page.locator('[data-tour-id="dashboard-create"]')).toBeVisible({
+    timeout: 15_000,
+  });
+
+  await capture(page, "10-home-dashboard.png");
+});
+
+test("21 Files: favorites", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(designFavoritesHandler(TEST_PORT));
+
+  await page.goto(`${baseUrl}/files/favorite/filter?folder=1`);
+  await expect(page.getByTestId("table-body")).toBeVisible();
+
+  await capture(page, "21-files-favorites.png");
+});
+
+test("22 Files: recent, empty", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(recentHandler(TEST_PORT, true));
+
+  await page.goto(`${baseUrl}/recent/filter?folder=28934`);
+  await expect(page.getByTestId("empty-view")).toBeVisible();
+
+  await capture(page, "22-files-recent.png");
+});
+
+test("23 Files: shared with me, empty", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(sharedWithMeHandler(TEST_PORT, "empty"));
+
+  await page.goto(`${baseUrl}/shared-with-me/filter?folder=4`);
+  await expect(page.getByTestId("empty-view")).toBeVisible();
+
+  await capture(page, "23-shared-with-me.png");
+});
+
+test("26 AI: agents, empty", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    aiConfigHandler(TEST_PORT),
+    ...aiChatStoreHandlers(TEST_PORT),
+    ...aiSectionsHandlers(TEST_PORT, [], []),
+  );
+
+  await page.goto(`${baseUrl}/ai-rooms/filter`);
+  await expect(page.getByTestId("empty-view")).toBeVisible();
+
+  await capture(page, "26-ai-rooms.png");
+});
+
+test("96 Rooms: a room's menu", async ({ page, baseUrl }) => {
+  await page.goto(`${baseUrl}${ROOMS_URL}`);
+  await openRowMenu(page, 0);
+
+  await capture(page, "96-room-context-menu.png");
+});
+
+test("100 Files: a document's menu, Share", async ({
+  page,
+  baseUrl,
+  mockRequest,
+}) => {
+  mockRequest.use(
+    myHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT),
+  );
+
+  await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+  await openRowMenu(page, 3, "option_share");
+
+  await capture(page, "100-file-context-menu-share.png");
+});
+
+test("109 Files: a PDF form's menu", async ({ page, baseUrl, mockRequest }) => {
+  mockRequest.use(
+    myHandler(TEST_PORT, true),
+    designMyDocumentsHandler(TEST_PORT),
+  );
+
+  await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
+  await openRowMenu(page, 5);
+
+  await capture(page, "109-form-context-menu.png");
 });

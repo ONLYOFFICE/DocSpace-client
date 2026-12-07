@@ -60,12 +60,17 @@ each run. Slower per run, no image rebuild — use it while iterating on a branc
 
 ## Workers — cap them locally
 
-`playwright.config.ts` resolves workers to `Number(process.env.WORKERS) ||
-(CI ? 1 : undefined)`, so a local Docker run falls back to Playwright's default
-of 50% of the host cores (12 on a 24-core box). With a full DocSpace stack
-already running, Docker does not have the memory for that and the container dies
-with `error waiting for container: unexpected EOF` — that is an OOM, not a test
-failure:
+Every `playwright.config.ts` takes its workers from `getWorkers()`
+(`packages/shared/__mocks__/e2e/workers.ts`): `WORKERS` if set, 1 on CI,
+otherwise the smaller of `cores / 2.5` and `free GiB - 1`. Inside Docker
+Node sees the Docker VM, so a 24-core box with 9.7 GiB given to Docker gets 7.
+The divisors are measured on the full client suite: a worker keeps about 2.2
+cores busy and needs about 1 GiB. Past that the run gets barely faster and the
+tours start timing out (24 cores: 5 workers 26 min, 8 workers 19 min, 10
+workers 18 min with 35 failures). Free memory is read when the run starts, so
+start the DocSpace stack first, not during the run. If Docker still runs out of
+memory, the container dies with `error waiting for container: unexpected EOF` —
+that is an OOM, not a test failure; lower the count by hand:
 
 ```bash
 docker-compose run --rm -e WORKERS=3 tests-local pnpm exec playwright test

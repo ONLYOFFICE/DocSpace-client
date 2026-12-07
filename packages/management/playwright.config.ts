@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
+import { BASE_URL, getWorkers } from "@docspace/shared/__mocks__/e2e";
 
 const PORT = 5115;
 
@@ -9,7 +9,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: Number(process.env.WORKERS) || (process.env.CI ? 1 : undefined),
+  workers: getWorkers(),
   reporter: [
     ["dot"],
     [

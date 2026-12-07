@@ -2501,6 +2501,7 @@
   "SpendRatePerAdmin": "{{price}}/admin",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/user",
+  "SpentThisMonth": "{{amount}} <1>this month</1>",
   "Spreadsheet": "Spreadsheet",
   "SpreadsheetGenerated": "The spreadsheet for {{formName}} is generated based on all completed copies",
   "Spreadsheets": "Spreadsheets",

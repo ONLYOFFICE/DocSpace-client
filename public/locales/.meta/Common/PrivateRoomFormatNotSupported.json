@@ -3,7 +3,7 @@
   "content": "This file format cannot be opened in an encrypted room. Download the file to open it.",
   "content_en_sha1_hash": "460a848f8b5e75bf7c99f6b0435a194c268565e2",
   "created_at": "2026-12-04T09:53:48.658Z",
-  "updated_at": "2026-12-04T09:54:59.942Z",
+  "updated_at": "2026-12-07T07:47:33.811Z",
   "comment": {
     "text": "Info toast shown when a user tries to open, in the document editor, an encrypted file of an end-to-end encrypted room whose format the editor cannot open encrypted; also the error description on the editor page for the same case. Two full sentences: the reason, then the advice to download the file instead.",
     "is_auto": true,
@@ -16,6 +16,18 @@
       "line_number": 163,
       "context": ": null;\n if (openRefusal) {\n toastr.info(\n openRefusal === \"convert\"\n ? i18n.t(\"Common:PrivateRoomConvertNotSupported\")\n : i18n.t(\"Common:PrivateRoomFormatNotSupported\"),\n );\n return;\n }\n \n const share = shareKey || self.publicRoomStore.publicRoomKey;",
       "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/doceditor/src/components/Editor.tsx",
+      "line_number": 438,
+      "context": "const { errorCode, errorDescription } =\n (event as TErrorEvent).data ?? {};\n // Spec: editor-integration, \"Editor page names a format the editor does not open encrypted\"\n setFrameError(\n Number(errorCode) === -606\n ? t(\"Common:PrivateRoomFormatNotSupported\")\n : (errorDescription ?? \"\"),\n );\n }\n },\n onDocumentStateChange,",
+      "module": "/packages/doceditor"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(personal-files)/_components/docs-layout/open-encrypted.ts",
+      "line_number": 93,
+      "context": "// Spec: private-rooms/sdk-surface, \"SDK opens only formats the editor opens encrypted\"\n if (\n file.encrypted &&\n getEncryptedOpenRefusal(file, filesSettings?.extsWebEncrypt)\n ) {\n info(t(\"Common:PrivateRoomFormatNotSupported\"));\n return;\n }\n if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {\n info(t(\"Common:PrivateRoomEditorNotSupported\"));\n return;",
+      "module": "/packages/sdk"
     }
   ],
   "languages": {

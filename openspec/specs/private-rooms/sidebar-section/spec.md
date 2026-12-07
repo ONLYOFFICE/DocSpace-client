@@ -351,7 +351,7 @@ The system SHALL NOT offer the room-type group or the third-party storage group 
 - **THEN** no room-group controls are shown
 
 ### Requirement: Section empty state
-The system SHALL show the Private section empty state when the unfiltered section list is empty, with the title EmptyView:EmptyRootPrivateRoomsTitle and the illustration of an empty private room. Users who may create rooms SHALL see Common:PrivateRoomsListEmptyDescription and one action, Common:CreatePrivateRoom; other users SHALL see EmptyView:EmptyRootPrivateRoomsUserDescription and no action. An empty filtered list SHALL show the standard nothing-found view.
+The system SHALL show the section empty state when the unfiltered list is empty and the user holds a key, is a guest, or the key list is not known, titled EmptyView:EmptyRootPrivateRoomsTitle, with the empty room illustration. Users who may create rooms SHALL see Common:PrivateRoomsListEmptyDescription and one action, Common:CreatePrivateRoom; others SHALL see EmptyView:EmptyRootPrivateRoomsUserDescription and no action. An empty filtered list SHALL show the nothing-found view.
 
 #### Scenario: Room admin without private rooms
 - **WHEN** a room admin opens an empty Private list
@@ -431,23 +431,16 @@ The system SHALL read a room or folder that arrives through a live update withou
 - **WHEN** a live update reports the rename of a room whose read is refused while the user has the Rooms list open
 - **THEN** no Access denied message is shown and the list is unchanged
 
-### Requirement: Private item carries the Beta badge
-The system SHALL show the Beta badge next to the label of the Private sidebar item while the sidebar is expanded. The badge tooltip SHALL show the title Common:PrivateRoomsBetaTitle and the text Common:PrivateRoomsBetaDescription, followed by the feedback links the other Beta badges of the client show. The Archive sub-item SHALL NOT carry the badge.
-
-#### Scenario: Beta badge shown
-- **WHEN** the expanded sidebar renders while the section is available
-- **THEN** the Private item shows the Beta badge, and the Archive sub-item shows none
-
-#### Scenario: Badge tooltip
-- **WHEN** the user opens the tooltip of the Beta badge of the Private item
-- **THEN** it shows Common:PrivateRoomsBetaTitle as its title and Common:PrivateRoomsBetaDescription with the feedback links, and no text of another beta feature
-
 ### Requirement: Section availability follows the E2E rooms app
-The system SHALL make the Private section available while the E2E rooms app is on for the portal. Every app is on in SaaS, so the section is always available there. For the client in an embedded frame, the frame configuration SHALL also carry the `privateRooms` property, read once that configuration has arrived. Switching the app on or off in the apps settings SHALL take effect without a reload.
+The system SHALL make the Private section available while the E2E rooms app is on for the portal, on a standalone portal and on any other. Until the state of the app is read, the section counts as available. For the client in an embedded frame, the frame configuration SHALL also carry the `privateRooms` property, read once that configuration has arrived. Switching the app on or off SHALL take effect without a reload.
 
 #### Scenario: SaaS portal
-- **WHEN** the page loads on a SaaS portal outside a frame
+- **WHEN** the page loads on a SaaS portal outside a frame, where the E2E rooms app is on
 - **THEN** the Private section is available
+
+#### Scenario: App off on a portal that is not standalone
+- **WHEN** the page loads on a portal that is not standalone, where the E2E rooms app is off
+- **THEN** the Private section is not available, and an address of the section is not opened before the state of the app is read
 
 #### Scenario: Standalone portal with the app on
 - **WHEN** the page loads on a standalone portal where the E2E rooms app is on
@@ -464,6 +457,10 @@ The system SHALL make the Private section available while the E2E rooms app is o
 #### Scenario: App switched off on a standalone portal
 - **WHEN** an administrator switches the E2E rooms app off while the section is shown
 - **THEN** the section disappears without a reload, and private rooms are listed nowhere: the Rooms section leaves them out too
+
+#### Scenario: App off, private room requested by id
+- **WHEN** the address of a private room is opened while the E2E rooms app is off
+- **THEN** the address opens under Rooms, the server answers that the room is not found, and nothing of the room is shown
 
 ### Requirement: Private addresses open in Rooms while the section is not available
 The system SHALL open a `/private` address under the matching Rooms address, keeping its query, when the section is not available. The list and room addresses map to `/rooms/shared`, and the archive addresses to `/rooms/archived`.
@@ -561,13 +558,6 @@ The button of the card SHALL read Common:CreatePrivateRoom for a user who may cr
 - **WHEN** a user of type User opens the dashboard
 - **THEN** the button of the card reads Common:Open and opens the Private list
 
-### Requirement: Dashboard card of private rooms carries the Beta badge
-The system SHALL show the Beta badge beside the title of the card, the same badge as on the sidebar item of the section.
-
-#### Scenario: Card with the badge
-- **WHEN** the card of private rooms is shown
-- **THEN** the Beta badge stands beside its title
-
 ### Requirement: Private list says that its files are encrypted
 The system SHALL show in the header of the Private list the line Common:PrivateRoomsSectionNote with an encryption mark. The line SHALL speak about the files, not about everything in the section: the names of rooms and their members are not encrypted. The line SHALL NOT be shown in the header of a room or of a folder inside one.
 
@@ -593,3 +583,49 @@ The system SHALL read the folder tree again when the E2E rooms app is switched o
 #### Scenario: App switched off
 - **WHEN** an administrator switches the E2E rooms app off while a user has the page open
 - **THEN** the folder tree is read again and holds no Private root
+
+### Requirement: The section and its rooms are called encrypted
+The system SHALL name the section "Encrypted rooms" and a room of it an "encrypted room" in every text the interface shows, in each language by its translation: the value of Common:Private, the titles, the create entries, the warnings and the errors. No text of the interface SHALL call the section or its rooms private. The addresses of the section SHALL stay as "Section addresses" gives them.
+
+#### Scenario: Sidebar and header
+- **WHEN** the section is available and the user opens it
+- **THEN** the sidebar item, the header of the list, the browser tab and the breadcrumb root read "Encrypted rooms" in English
+
+#### Scenario: Create entry
+- **WHEN** a room admin opens the list of the section
+- **THEN** the create button, the value of Common:NewPrivateRoom, reads "New encrypted room" in English
+
+#### Scenario: No text says private
+- **WHEN** the English texts of the interface are searched for "private room"
+- **THEN** none is found
+
+#### Scenario: Address unchanged
+- **WHEN** the user opens the section from the sidebar
+- **THEN** the list opens at `/private/filter`
+
+### Requirement: An empty section invites a user without a key to create one
+The system SHALL show, when the unfiltered section list is empty and the user's key list is known to hold no key, an empty state with an illustration, the title Common:EncryptedRoomsNoKeyTitle, the sentences Common:EncryptedRoomsNoKeyDescription and Common:EncryptedRoomsNoKeyStart, and one action, Common:KeySetupTitle, which opens key setup. It SHALL NOT be shown to a guest, while the key list is not known, or while the list holds a room. It SHALL NOT carry a link to a help page.
+
+#### Scenario: User without a key and without rooms
+- **WHEN** a user who holds no key opens an empty list of the section
+- **THEN** the empty state shows the title, both sentences and Common:KeySetupTitle, and no create-room action
+
+#### Scenario: Key created from the empty state
+- **WHEN** the user presses Common:KeySetupTitle and completes key setup
+- **THEN** the empty state of "Section empty state" replaces this one without a page reload
+
+#### Scenario: Key setup closed
+- **WHEN** the user presses Common:KeySetupTitle and closes key setup before its last step
+- **THEN** the empty state stays as it was and no key is registered
+
+#### Scenario: User without a key in a room
+- **WHEN** a user who holds no key opens the list of the section and it holds a room
+- **THEN** the list is shown and this empty state is not
+
+#### Scenario: Key list not known
+- **WHEN** the list of the section is empty and the user's key list has not loaded or failed to load
+- **THEN** this empty state is not shown
+
+#### Scenario: Guest
+- **WHEN** a guest opens an empty list of the section
+- **THEN** this empty state is not shown and no action creates a key

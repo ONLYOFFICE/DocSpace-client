@@ -3,7 +3,7 @@
   "content": "New folder",
   "content_en_sha1_hash": "a711999b72aaf4c3d8e7523718231bf1c8d7cb4d",
   "created_at": "2025-05-19T21:30:46.744Z",
-  "updated_at": "2026-11-17T13:13:26.986Z",
+  "updated_at": "2026-12-02T16:00:44.841Z",
   "comment": {
     "text": "This is a button label or menu item text. It allows users to create a new folder within the file browser.",
     "is_auto": true,
@@ -43,7 +43,7 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(personal-files)/_hooks/useDocsActions.ts",
-      "line_number": 84,
+      "line_number": 78,
       "context": "case \"pptx\":\n return t(\"Common:NewPresentation\");\n case \"pdf\":\n return t(\"Common:NewPDFForm\");\n case \"folder\":\n return t(\"Common:NewFolder\");\n }\n };\n \n const DEFAULT_CHUNK_SIZE = 10 * 1024 * 1024;\n const DEFAULT_UPLOAD_THREADS = 3;",
       "module": "/packages/sdk"
     },

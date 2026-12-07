@@ -2,17 +2,6 @@
 
 ## ADDED Requirements
 
-### Requirement: Private item carries the Beta badge
-The system SHALL show the Beta badge next to the label of the Private sidebar item while the sidebar is expanded. The badge tooltip SHALL show the title Common:PrivateRoomsBetaTitle and the text Common:PrivateRoomsBetaDescription, followed by the feedback links the other Beta badges of the client show. The Archive sub-item SHALL NOT carry the badge.
-
-#### Scenario: Beta badge shown
-- **WHEN** the expanded sidebar renders while the section is available
-- **THEN** the Private item shows the Beta badge, and the Archive sub-item shows none
-
-#### Scenario: Badge tooltip
-- **WHEN** the user opens the tooltip of the Beta badge of the Private item
-- **THEN** it shows Common:PrivateRoomsBetaTitle as its title and Common:PrivateRoomsBetaDescription with the feedback links, and no text of another beta feature
-
 ### Requirement: Section availability follows the E2E rooms app
 The system SHALL make the Private section available while the E2E rooms app is on for the portal. Every app is on in SaaS, so the section is always available there. For the client in an embedded frame, the frame configuration SHALL also carry the `privateRooms` property, read once that configuration has arrived. Switching the app on or off in the apps settings SHALL take effect without a reload.
 

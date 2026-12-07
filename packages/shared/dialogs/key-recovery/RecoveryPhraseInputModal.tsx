@@ -255,7 +255,10 @@ export const RecoveryPhraseInputModal: React.FC<
           />
         </ModalDialog.Footer>
       </ModalDialog>
-      <UnsavedChangesDialog {...confirmation} />
+      <UnsavedChangesDialog
+        {...confirmation}
+        confirmLabel={t("Common:CloseButton")}
+      />
     </>
   );
 };

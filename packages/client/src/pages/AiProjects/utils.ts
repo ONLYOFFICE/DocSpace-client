@@ -43,6 +43,9 @@ export const isManager = (project: TAiProject) =>
 export const isOwner = (project: TAiProject) =>
   project.access === AiProjectAccess.Owner;
 
+export const hasByokProvider = (profile: object) =>
+  !!(profile as { byokProvider?: string | null }).byokProvider;
+
 /** Who may create projects and hold the owner / manager roles. */
 export const canManageProjects = (user?: {
   isOwner?: boolean;

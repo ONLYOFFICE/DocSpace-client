@@ -89,3 +89,15 @@
   }
 }
 
+
+.modelOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.modelName {
+  min-width: 0;
+}

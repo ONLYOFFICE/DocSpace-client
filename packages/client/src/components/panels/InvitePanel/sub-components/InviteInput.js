@@ -116,6 +116,7 @@ const InviteInput = ({
   inputValue,
   setInputValue,
   usersList,
+  missingKeyIds,
   setUsersList,
   allowInvitingGuests: portalAllowsGuests,
   isPrivateRoom,
@@ -441,6 +442,17 @@ const InviteInput = ({
             })}
           >
             {t("Common:Disabled")}
+          </Text>
+        ) : null}
+        {!isGroup && missingKeyIds?.has(String(id)) ? (
+          <Text
+            className={classNames(styles.searchItemText, {
+              [styles.isInfo]: true,
+            })}
+            title={t("Common:NoEncryptionKeyMarkHint")}
+            dataTestId="invite_search_item_no_key"
+          >
+            {t("Common:NoKey")}
           </Text>
         ) : null}
       </DropDownItem>

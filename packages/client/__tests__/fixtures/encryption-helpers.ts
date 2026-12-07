@@ -59,9 +59,11 @@ const DEFAULT_PASSPHRASE = "Test-Horse-Battery-Staple-99!";
 
 /** Leaves the explanation step of key setup for its passphrase step. */
 export async function passKeySetupExplanation(page: Page) {
-  const explanation = page.getByRole("dialog", { name: "Create key" });
+  const explanation = page.getByRole("dialog", {
+    name: "Create encryption key",
+  });
   await expect(explanation).toBeVisible({ timeout: 5000 });
-  await explanation.getByRole("button", { name: "Continue" }).click();
+  await explanation.getByRole("button", { name: "Get started" }).click();
 }
 
 export async function bootstrapEncryption(
@@ -90,6 +92,23 @@ export async function bootstrapEncryption(
   });
   await expect(generateBtn).toBeVisible({ timeout: 15000 });
   await generateBtn.click();
+  await completeKeySetup(page, passphrase, options.onPassphraseStep);
+
+  await expect
+    .poll(() => handleRef.current?.getKeys().length ?? 0, {
+      timeout: 10000,
+    })
+    .toBe(1);
+
+  return { keysHandle: handleRef.current!, passphrase };
+}
+
+/** Walks an open key setup from its explanation to the created key. */
+export async function completeKeySetup(
+  page: Page,
+  passphrase: string = DEFAULT_PASSPHRASE,
+  onPassphraseStep?: BootstrapOptions["onPassphraseStep"],
+) {
   await passKeySetupExplanation(page);
 
   const passphraseInput = page.getByLabel("Passphrase", { exact: true });
@@ -99,7 +118,7 @@ export async function bootstrapEncryption(
   const confirmInput = page.getByLabel("Confirm passphrase", { exact: true });
   await confirmInput.fill(passphrase);
 
-  await options.onPassphraseStep?.(
+  await onPassphraseStep?.(
     page.getByRole("dialog", { name: "Create passphrase" }),
   );
 
@@ -128,17 +147,11 @@ export async function bootstrapEncryption(
   await downloadPromise;
 
   await acknowledge.check();
-  await recoveryDialog.getByRole("button", { name: "Continue" }).click();
-
-  await expect
-    .poll(() => handleRef.current?.getKeys().length ?? 0, {
-      timeout: 10000,
-    })
-    .toBe(1);
+  await recoveryDialog
+    .getByRole("button", { name: "Create key", exact: true })
+    .click();
 
   await expect(acknowledge).toBeHidden({ timeout: 5000 });
-
-  return { keysHandle: handleRef.current!, passphrase };
 }
 
 /**

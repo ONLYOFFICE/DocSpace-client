@@ -228,6 +228,63 @@ describe("handleUploadConflictsImpl", () => {
     expect(filesApi.checkIsFileExist).toHaveBeenCalledWith(1, ["Agenda.docx"]);
   });
 
+  describe("version target among same-name files", () => {
+    const runConflict = async (folderInfo: object) => {
+      const { store } = createTestUploadDataStore();
+      const setConflictDialogData = vi.fn();
+      store.setConflictDialogData = setConflictDialogData as never;
+      vi.mocked(filesApi.checkIsFileExist).mockResolvedValue([
+        "agenda.docx",
+      ] as never);
+      vi.mocked(filesApi.getFolderInfo).mockResolvedValue(folderInfo as never);
+      vi.mocked(filesApi.getFolder).mockResolvedValue({
+        files: [
+          { title: "agenda.docx", folderId: 1, created: "2026-12-02T10:45:01Z" },
+          { title: "Agenda.docx", folderId: 1, created: "2026-12-02T10:44:58Z" },
+          { title: "agenda.docx", folderId: 1, created: "2026-12-02T10:45:03Z" },
+        ],
+      } as never);
+      const files = [ordinaryItem()];
+
+      await handleUploadConflictsImpl(store, t, 1, {
+        files,
+        filesSize: 0,
+        uploadedFilesHistory: files,
+        newFilesWithoutConversion: files,
+        allNewFiles: files,
+        conversionFiles: [],
+        percent: 0,
+      } as never);
+
+      return setConflictDialogData.mock.calls[0][1];
+    };
+
+    it("reads the folder from the server and names the earliest created file", async () => {
+      const data = await runConflict({ title: "Room" });
+
+      expect(filesApi.getFolder).toHaveBeenCalledWith(
+        1,
+        expect.objectContaining({
+          search: "agenda",
+          withSubfolders: false,
+          sortBy: "DateAndTimeCreation",
+          sortOrder: "ascending",
+        }),
+      );
+      expect(data.versionTarget).toEqual({
+        title: "Agenda.docx",
+        created: "2026-12-02T10:44:58Z",
+      });
+    });
+
+    it("names no file in a third-party storage folder", async () => {
+      const data = await runConflict({ title: "Drive", providerKey: "GoogleDrive" });
+
+      expect(filesApi.getFolder).not.toHaveBeenCalled();
+      expect(data.versionTarget).toBeUndefined();
+    });
+  });
+
   describe("name clashes in a private room", () => {
     const keyed = {
       userStore: {

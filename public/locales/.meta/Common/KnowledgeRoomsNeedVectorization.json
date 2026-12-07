@@ -3,7 +3,7 @@
   "content": "Knowledge rooms cannot be selected while vectorization is off.",
   "content_en_sha1_hash": "0c7d65cb9d64d94dc5189409047fa5984378dc49",
   "created_at": "2026-10-31T12:57:30.513Z",
-  "updated_at": "2026-12-01T08:27:47.339Z",
+  "updated_at": "2026-12-02T16:00:45.167Z",
   "comment": {
     "text": "Tooltip on a disabled Knowledge room in the AI project form's room selector while vectorization is off.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/AgentRoomsSelector.tsx",
-      "line_number": 133,
-      "context": "// is not: those are listed greyed out. A room linked already stays\n // selected and is kept.\n const getRoomDisabledReason = (room: { security?: { EditRoom?: boolean } | null }) => {\n switch (roomLinkRefusal(room, isKnowledge, vectorizationEnabled)) {\n case \"vectorizationOff\":\n return t(\"Common:KnowledgeRoomsNeedVectorization\");\n case \"noManageRights\":\n return t(\"Common:YouDontHaveEnoughPermission\");\n default:\n return null;\n }",
+      "line_number": 131,
+      "context": "// Why a room cannot be linked, or `null` when it can: any room the user\n // can read is offered, whatever their role in it. A room linked already\n // stays selected and is kept.\n const getRoomDisabledReason = () =>\n roomLinkRefusal(isKnowledge, vectorizationEnabled) === \"vectorizationOff\"\n ? t(\"Common:KnowledgeRoomsNeedVectorization\")\n : null;\n \n const headerLabel = isKnowledge ? t(\"Common:AIProjectKnowledgeRooms\") : t(\"Common:SkillSets\");\n const common = {\n isMultiSelect: true,",
       "module": "/packages/client"
     }
   ],

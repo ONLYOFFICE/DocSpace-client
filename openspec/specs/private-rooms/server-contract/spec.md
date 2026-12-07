@@ -46,7 +46,7 @@ The server SHALL return, on the room access request, one entry per key of each r
 - **THEN** the response lists the public keys of members with stored keys, with their ids; members reached only through a group and members without keys are absent
 
 ### Requirement: File public keys
-The server SHALL return, for one file in a private room, active or archived, the keys of the users who can read the file and hold a share record of their own (not a group or a link) on the file or on any folder above it up to the room; it SHALL skip users without stored keys or a public key, keep the private half only on the caller's entries, and answer 415 outside a private room. Existing access entries are not consulted.
+The server SHALL return, for one file in a private room, active or archived, the keys of every user holding a share record of their own (not a group or a link) on the file or on a folder above it up to the room, plus the room's owner; it SHALL NOT return a user without access to the room, the file's creator included. It SHALL skip users without stored keys, keep the private half only on the caller's entries, and answer 415 outside a private room. Access entries are not consulted.
 
 #### Scenario: Keys of a file
 - **WHEN** a reader of the file requests its public keys
@@ -57,8 +57,12 @@ The server SHALL return, for one file in a private room, active or archived, the
 - **THEN** the keys are returned as for a file in an active private room, and the server MUST NOT answer 415
 
 #### Scenario: Room owner who did not create the file
-- **WHEN** the public keys of a file that another member created are requested, and the room owner holds no share record of their own
-- **THEN** the room owner's keys are not in the answer
+- **WHEN** the public keys of a file that another member created are requested, and the room owner has stored keys
+- **THEN** the room owner's keys are in the answer
+
+#### Scenario: Creator who left the room
+- **WHEN** the public keys of a file are requested after its creator left the room
+- **THEN** the creator's keys MUST NOT be in the answer
 
 ### Requirement: File access entries read
 The server SHALL return, for one file the caller can read, the calling user's own key pairs and the wrapped file keys stored for the caller, and SHALL NOT return wraps that belong to other users; it answers 403, not 404, for a missing or unreadable file.
@@ -116,7 +120,7 @@ The server SHALL accept an encrypted flag when an upload session is created, SHA
 - **THEN** the resulting file is marked encrypted; its title is the submitted name after invalid-character replacement and truncation, renamed only on a title clash
 
 ### Requirement: Private room creation requires keys
-The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and with 400 on third-party storage and on the AI hub room types. It SHALL answer 403 for a public or a form-filling room, whose link is refused in a private room.
+The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and SHALL refuse the flag with 400 on third-party storage, on the AI hub room types, on an AI agent, on the public and the form-filling room types, and on a room made from a template. It SHALL otherwise store the room with the requested room type and the private setting.
 
 #### Scenario: Caller without keys
 - **WHEN** a user without encryption keys creates a private room
@@ -138,9 +142,17 @@ The server SHALL refuse with 403 a room creation request that sets the private f
 - **WHEN** a Knowledge, Instructions or AI project room creation request sets the private flag
 - **THEN** the server answers 400 and creates no room
 
+#### Scenario: AI agent created as private
+- **WHEN** a user with encryption keys creates an AI agent with the private flag while the Document Server encrypts
+- **THEN** the server refuses the request with 400 and creates no agent
+
+#### Scenario: Room made from a template as private
+- **WHEN** a room is created from a template with the private flag
+- **THEN** the server answers 400 and creates no room
+
 #### Scenario: Public or form-filling room created as private
-- **WHEN** a user with encryption keys creates a public or a form-filling room with the private flag while the Document Server encrypts
-- **THEN** the server answers 403 "Access denied"
+- **WHEN** a room creation request sets the private flag with the public or the form-filling room type, whose rooms exist through an external link
+- **THEN** the server answers 400 and creates no room
 
 ### Requirement: No edition or licence gate on private rooms
 The server SHALL NOT apply an edition, licence or tariff check specific to private rooms; creating one is subject to the general room-creation rules (room-creation right, tariff room limit, quota) plus the caller's keys.
@@ -235,7 +247,7 @@ The server SHALL NOT include the plaintext title of a private room or of its fol
 - **THEN** they carry its title
 
 ### Requirement: Owner change requires the new owner's keys
-The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and SHALL refuse with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included; the missing files are read through the missing-file-keys request.
+The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included. It SHALL let a DocSpace admin who is a member of the room change its owner and SHALL refuse one who is not.
 
 #### Scenario: New owner without keys
 - **WHEN** ownership of a private room is given to a user without keys
@@ -255,21 +267,29 @@ The server SHALL refuse with 403 an ownership change of a private room when the 
 
 #### Scenario: Previous owner without keys
 - **WHEN** an owner whose own key set is empty gives the room to a user with keys
-- **THEN** the change is refused with 403, since the share the previous owner gets in exchange passes the same key check as any new share
+- **THEN** the change succeeds, since keys are demanded only of a user who first gets access
 
-### Requirement: No recovery or offboarding endpoints
-The server SHALL NOT expose endpoints for administrative key recovery or for SCIM-driven offboarding from private rooms. The history of key writes for one file is available through the file history.
+#### Scenario: Administrator who is a member hands a room over
+- **WHEN** a DocSpace admin who is a member of a private room gives it to a user with keys who holds an access entry on every encrypted file
+- **THEN** the room owner changes, and the room reports the right to change the owner to that administrator
+
+#### Scenario: Administrator outside the room
+- **WHEN** a DocSpace admin who is not a member of a private room asks to change its owner
+- **THEN** the server answers 403
+
+### Requirement: No administrative recovery endpoints
+The server SHALL NOT expose endpoints for administrative key recovery.
 
 #### Scenario: Recovery requested
 - **WHEN** a client calls an administrative recovery endpoint
 - **THEN** the server answers 404 because no such route exists
 
 ### Requirement: Client calls without a server route
-The client SHALL NOT depend on the privacy availability request, the per-file privacy access request used by the desktop path, or the privacy settings read and write; none of these route templates exists on the server and the calls remain in the client API module without a caller or with the desktop-only caller.
+The client SHALL NOT depend on the per-file privacy access request used by the desktop path: that route template does not exist on the server, and the call remains in the client API module with the desktop-only caller. The client API modules SHALL hold no request for the privacy availability or for the privacy settings, which the server never had.
 
-#### Scenario: Privacy availability call
-- **WHEN** the privacy availability request is sent
-- **THEN** the server answers 404
+#### Scenario: Requests the server never had
+- **WHEN** the client API modules are inspected
+- **THEN** no request targets the privacy availability route or the privacy settings route
 
 #### Scenario: Desktop per-file access call
 - **WHEN** the desktop path requests per-file privacy access
@@ -373,11 +393,15 @@ The server SHALL NOT list a private room to a user who neither created it nor is
 - **THEN** private rooms created by other users are not returned, and other users' non-private rooms are
 
 ### Requirement: New-items counts include private rooms
-The server SHALL count new items of private rooms under the Private root: that root's new-items count, its news listing and mark-as-read on it. The Rooms root's count, news listing and mark-as-read SHALL NOT cover private rooms.
+The server SHALL count new items of private rooms under the Private root: that root's new-items count, its news listing and mark-as-read on it. The Rooms root's count, news listing and mark-as-read SHALL NOT cover private rooms. When the marks of an entry of a private room are cleared for a user, the server SHALL send that user the new-items event of the Private root with the root's count after the clearing.
 
 #### Scenario: New file in a private room
 - **WHEN** a member uploads a file into a private room
 - **THEN** the Private root's new-items count of the other members grows, the Rooms root's does not, and the Private root's news listing includes the file
+
+#### Scenario: Marks of a private room cleared
+- **WHEN** the new-items marks of a file or a folder of a private room are cleared for a user
+- **THEN** the user receives the new-items event of the Private root carrying the count left over the user's private rooms, rooms with notifications switched off left out
 
 ### Requirement: Room socket events carry no private flag
 The server SHALL send room socket events (create, update and delete of a folder) with the room's id, parent, title, room type and creator only. The private setting is not part of the payload. Archiving or restoring a room SHALL be sent as a delete from the source followed by a create in the destination.
@@ -548,10 +572,10 @@ The server SHALL replace only the user's encryption key record when the user's k
 - **THEN** the key is removed and the provider link stays
 
 ### Requirement: No external or invitation links on a private room
-The server SHALL refuse with 403 to create or update an external link or an invitation link with any access on a private room, active or archived, or on a folder or file inside one, so that a private room is reached through membership only. Revoking a link that exists SHALL stay possible.
+The server SHALL accept on an active private room, and on a folder or file inside one, only an external link that carries a link public key, a sealed private key and a proof hash, with the access to view and no download ban, from a caller who may change the access of the room, while the portal allows such links. It SHALL refuse with 403 any other external link and every invitation link. Revoking a link SHALL stay possible.
 
 #### Scenario: External link requested
-- **WHEN** a room manager requests an external link for a private room
+- **WHEN** a room manager requests an external link for a private room without the link's key material
 - **THEN** the server refuses the request with 403 and the room has no external link
 
 #### Scenario: Invitation link requested
@@ -560,7 +584,39 @@ The server SHALL refuse with 403 to create or update an external link or an invi
 
 #### Scenario: Link revoked
 - **WHEN** a room manager sets the access of a link that a private room still holds to none
-- **THEN** the request is accepted and the link is removed
+- **THEN** the request is accepted, the link is removed, and its sealed key and its wrapped file keys are deleted
+
+#### Scenario: External link with key material requested
+- **WHEN** a room manager requests an external link for a private item with the link's public key, sealed private key and proof hash
+- **THEN** the link is stored as an ordinary link is, primary or additional within the limits of a room of the same type, with the access to view, its title, end date, limit of uses and internal flag, and whether it asks for a password
+
+#### Scenario: Another access or a download ban requested
+- **WHEN** an external link of a private item is requested with the access to comment, review, edit or fill forms, or with the download ban
+- **THEN** the server refuses it with 403
+
+#### Scenario: Malformed key material
+- **WHEN** the public key or the proof hash of the request is not the canonical base64 of 32 bytes, or the sealed private key is empty or longer than 4096 characters
+- **THEN** the server answers 400 and stores nothing
+
+#### Scenario: Password sent
+- **WHEN** the request of a link of a private item carries a password
+- **THEN** the server answers 400 and stores nothing
+
+#### Scenario: Id of a new link held by somebody else
+- **WHEN** a new link is requested under an id that a user, a group, a share or another link holds
+- **THEN** the server answers 400 and stores nothing
+
+#### Scenario: Link of a file or a folder set by a room manager
+- **WHEN** the owner or a room manager sets, reads or revokes an external link of a file or a folder of a private room
+- **THEN** the request is served by the right to change the access of the room, and a member with a lower role reads no link
+
+#### Scenario: Link read
+- **WHEN** a member who may read the links of a private item reads one
+- **THEN** the answer carries the public key of the link and whether it asks for a password, and neither the sealed private key nor the proof hash
+
+#### Scenario: Portal forbids the links
+- **WHEN** the portal setting for external links of private rooms is off
+- **THEN** the server refuses to create one and serves none that exists
 
 ### Requirement: Room-level copies of a private room are refused
 The server SHALL refuse to duplicate a private room, to save it as a room template (403) and to export its index, and SHALL report the copy, duplicate, index-export, AI chat and vectorization rights as unavailable on a private room and on every file and folder inside it, whether the room is active or archived, because each of them carries the room's structure, titles or content outside the room.
@@ -674,8 +730,8 @@ The server SHALL refuse with 403 a write of file access entries for a file of an
 - **WHEN** the room is restored from the archive and the same entries are written
 - **THEN** the server stores them
 
-### Requirement: The E2E rooms app gates the private section
-The server SHALL list the private rooms section only while the E2E rooms app of the portal is on: while the app is off, `GET files/@private` answers 404 and the root folders request leaves the Private root out.
+### Requirement: The E2E rooms app gates private rooms
+The server SHALL serve private rooms only while the E2E rooms app of the portal is on. While it is off, `GET files/@private` answers 404, the root folders request leaves the Private root out, no rooms listing holds a private room, the creation of one is refused with 403, and a request that names a private room, a folder or a file of it by id is refused. The routes of the caller's own encryption key pair SHALL NOT depend on the app. Switching the app off SHALL NOT delete anything.
 
 #### Scenario: App off, section requested
 - **WHEN** the E2E rooms app is off and a client requests `GET files/@private`
@@ -684,6 +740,30 @@ The server SHALL list the private rooms section only while the E2E rooms app of 
 #### Scenario: App off, root folders
 - **WHEN** the E2E rooms app is off and a client requests the root folders
 - **THEN** the response has no Private root
+
+#### Scenario: App off, rooms listing
+- **WHEN** the E2E rooms app is off and a member with keys lists rooms with the private rooms area or the private filter
+- **THEN** the answer holds no private room
+
+#### Scenario: App off, private room created
+- **WHEN** the E2E rooms app is off and a user with keys creates a private room
+- **THEN** the server answers 403 and creates nothing
+
+#### Scenario: App off, private room requested by id
+- **WHEN** the E2E rooms app is off and a member requests a private room, a folder or a file of it by id, downloads an encrypted file, opens it in the editors or reads the keys of the room or of the file
+- **THEN** the server answers 404 for the room, the folder, the file and its opening in the editors, refuses the other requests, and answers with nothing of the room
+
+#### Scenario: App off, other private-room routes
+- **WHEN** the E2E rooms app is off and a user who holds a key reads, replaces or deletes the user's own key pair
+- **THEN** the server handles the request as while the app is on
+
+#### Scenario: App off on a portal that is not standalone
+- **WHEN** the E2E rooms app is off, or is not listed in the configuration of the installation, whatever kind of installation it is
+- **THEN** the server answers as in the scenarios above
+
+#### Scenario: App switched on again
+- **WHEN** the E2E rooms app is switched on after it was off
+- **THEN** every private room, its files, its members and its keys are served as before the app was switched off
 
 ### Requirement: Guests cannot hold encryption keys
 The server SHALL refuse with 403 a guest who creates, replaces or deletes an encryption key envelope, and SHALL store nothing.
@@ -704,15 +784,15 @@ The server SHALL refuse with 400, and store nothing, a create or replace request
 - **THEN** the server answers 400 and the keys they already had stay as they were
 
 ### Requirement: File rights reported to the owner of a private room
-The server SHALL report on a file of an active private room, to the room's owner, the comment and review rights as granted, and SHALL deny on such a file the fill-forms, form-filling, AI, conversion, embedding and vectorization rights. In an archived private room it SHALL also deny the comment, review, custom-filter, edit-history, form-gallery and open-form rights.
+The server SHALL report on a file of an active private room, to the room's owner, the comment and review rights as granted, and SHALL deny the rights of operations that do not work on encrypted content: rename, the history rights, lock, copy-link, custom-filter, form-gallery, form filling, AI, conversion, embedding and vectorization. It SHALL deny the AI right on a private room, and the first six of these on an encrypted file in an archived private room as well.
 
 #### Scenario: Spreadsheet in an active private room
 - **WHEN** the owner of an active private room lists an encrypted spreadsheet in it
-- **THEN** the file reports Comment and Review as true, and FillForms, StartFilling, FillingStatus, ResetFilling, StopFilling, OpenForm, AskAi, Convert, Embed and Vectorization as false
+- **THEN** the file reports Comment and Review as true, and Rename, ReadHistory, EditHistory, Lock, CopyLink, CustomFilter, SubmitToFormGallery, FillForms, StartFilling, FillingStatus, ResetFilling, StopFilling, OpenForm, AskAi, Convert, Embed and Vectorization as false
 
 #### Scenario: PDF in an active private room
 - **WHEN** the owner of an active private room of the custom type lists an encrypted PDF in it
-- **THEN** the file reports OpenForm as true and FillForms as false, and SubmitToFormGallery as false unless the encrypted header marks the file as a PDF form
+- **THEN** the file reports OpenForm as true, and FillForms and SubmitToFormGallery as false
 
 #### Scenario: Image in an active private room
 - **WHEN** the owner of an active private room lists an encrypted image in it
@@ -720,7 +800,11 @@ The server SHALL report on a file of an active private room, to the room's owner
 
 #### Scenario: File in an archived private room
 - **WHEN** the owner of an archived private room lists an encrypted file in it
-- **THEN** the file reports Comment, Review, CustomFilter, EditHistory, SubmitToFormGallery and OpenForm as false
+- **THEN** the file reports Comment, Review, Rename, ReadHistory, EditHistory, Lock, CopyLink, CustomFilter, SubmitToFormGallery and OpenForm as false
+
+#### Scenario: AI right on a private room
+- **WHEN** the owner lists a private room
+- **THEN** the room reports CanUseAi as false
 
 ### Requirement: Private root
 The server SHALL provide a root folder for the private rooms section, of folder type `PrivateRooms` (42), listed by the root folders request and read through `GET files/@private` while the E2E rooms app is on. The root SHALL hold no rooms: a private room stays under the Rooms root with its root folder type, and the section lists rooms by their private setting.
@@ -759,3 +843,381 @@ The server SHALL accept `PrivateRooms` as the area of a room group, and SHALL ta
 #### Scenario: Older link to a Rooms group
 - **WHEN** a Rooms-area group still holds a link to a private room
 - **THEN** the group's room count and listing leave that room out
+
+### Requirement: A request for a link of a private item is checked before anything is stored
+The server SHALL answer 400 to a request for an external link of a private item whose key material is malformed, that sends a password, or whose new id somebody else holds, and SHALL make every refusal of such a request, with 400 or 403, before anything of the request is stored.
+
+#### Scenario: Malformed request refused
+- **WHEN** a link of a private item is requested with malformed key material, with a password, or under an id somebody else holds
+- **THEN** the server answers 400
+
+#### Scenario: Nothing stored on a refusal
+- **WHEN** the server refuses a request for a link of a private item, with 400 or 403
+- **THEN** no link, sealed key, proof hash or wrap of the request is stored
+
+### Requirement: Links of an archived private room are not served
+The server SHALL refuse with 403 an external link on an archived private room or on an item of one, and SHALL serve the links the room held as invalid while it is archived, as it does for an ordinary archived room. It SHALL NOT delete them; they work again when the room is restored.
+
+#### Scenario: Link requested in the archive
+- **WHEN** a room manager requests a link on an archived private room
+- **THEN** the server answers 403
+
+#### Scenario: Visitor of a link of an archived room
+- **WHEN** a visitor opens a link the room held before it was archived
+- **THEN** the server answers as for an invalid link, with any proof
+
+#### Scenario: Room restored
+- **WHEN** the room is restored
+- **THEN** the link is served again
+
+### Requirement: The secret of a link is stored wrapped for those who manage links
+The server SHALL store, for a link of a private item, a wrap of its secret for the room's owner and for each room manager, SHALL give a wrap only to the user it was made for while that user manages links, and SHALL delete the wraps of a user who stops managing them. It SHALL report which managers have no wrap of a link's secret.
+
+#### Scenario: Wrap read by its manager
+- **WHEN** a room manager requests the wrap of a link's secret made for them
+- **THEN** the server answers with it
+
+#### Scenario: Member who does not manage links
+- **WHEN** a member with a lower role, or an administrator outside the room, requests a wrap of a link's secret
+- **THEN** the server refuses
+
+#### Scenario: Manager loses the role
+- **WHEN** a room manager is removed from the room or given a lower role
+- **THEN** the wraps of the secrets made for that user are deleted, and the links stay
+
+#### Scenario: Wrap for a user who does not manage links
+- **WHEN** a request carries a wrap of a link's secret for a user who is neither the owner nor a room manager, or two wraps for one user
+- **THEN** the server answers 400 and stores nothing
+
+#### Scenario: Manager without a wrap
+- **WHEN** a link is read while the owner or a room manager has no wrap of its secret
+- **THEN** the answer names that user among the managers without a wrap
+
+#### Scenario: Wrap added to an existing link
+- **WHEN** a manager sends a wrap of the secret for another manager with a change of an existing link and no key material
+- **THEN** the server stores the wrap and keeps the key material of the link
+
+### Requirement: Password of a link of a private item is replaced with new key material
+The server SHALL accept, from a user who manages links, a new sealed private key and a new proof hash for an existing link of a private item, keeping its id, its public key and its wraps, and SHALL refuse from then on the proof of the earlier ones.
+
+#### Scenario: Password replaced
+- **WHEN** a manager sends a new sealed key and proof hash for a link
+- **THEN** the link keeps its address, the earlier proof is refused and the new one is served
+
+#### Scenario: Public key changed in the same request
+- **WHEN** the request also carries another public key for the link
+- **THEN** the server answers 400 and changes nothing
+
+#### Scenario: Password flag changed without new key material
+- **WHEN** a change of an existing link says otherwise than the link whether a password is asked, and carries no key material
+- **THEN** the server answers 400 and changes nothing
+
+#### Scenario: Change meets a revocation
+- **WHEN** a change of a link arrives while the same link is being revoked
+- **THEN** the server answers 404 and the link stays revoked
+
+### Requirement: A link of a private item without a password is limited
+The server SHALL refuse with 403 to store an external link of a private item that asks for no password, unless the link is to one file and has an end date. It SHALL apply the same rule when a link is changed, and SHALL count a new link that does not say whether it asks for a password as one that does.
+
+#### Scenario: Link to a file to view with an end date
+- **WHEN** a link to one file with an end date is requested as one that asks for no password
+- **THEN** the server stores it
+
+#### Scenario: Link without a password outside the rule
+- **WHEN** a link that asks for no password is requested for a folder or a room, or without an end date
+- **THEN** the server refuses it and stores nothing
+
+#### Scenario: Password removed from a link
+- **WHEN** a change removes the password of a link that the rule does not allow without one
+- **THEN** the server refuses the change
+
+#### Scenario: End date removed from a link without a password
+- **WHEN** a change removes the end date of a link to a file that asks for no password
+- **THEN** the server answers 403 and the link keeps its end date
+
+### Requirement: External links of a private item are recipients of file keys
+The server SHALL list the public keys of the external links that cover a file with the public keys of its members, SHALL store a wrap of a file key for a link as for a member, and SHALL report which files a link has no wrap for.
+
+#### Scenario: Keys of a room with a link
+- **WHEN** a member reads the public keys a file of a linked room is wrapped for
+- **THEN** the answer holds the keys of the members and the public key of each link that covers the file
+
+#### Scenario: Wrap stored for a link
+- **WHEN** a member writes the wrap of a file key for a link that covers the file
+- **THEN** the server stores it
+
+#### Scenario: Wrap for a link that does not cover the file
+- **WHEN** a wrap names a link that does not cover the file, or a revoked one
+- **THEN** the server refuses it and stores nothing
+
+### Requirement: A link is served only against a proof of its secret
+The server SHALL open a session of a link of a private item only for a request that carries the proof value whose hash the link was stored with. It SHALL give the sealed private key of the link in the answer to that request and in no other, SHALL serve the wraps made for the link and the content it covers only within the session that request opened, and SHALL answer every other request with nothing of the link. It SHALL NOT store the proof value itself or accept the secret of the address.
+
+#### Scenario: Valid proof
+- **WHEN** a visitor without an account sends the proof of a link that is neither revoked nor past its end date
+- **THEN** the server answers with the sealed key and opens a session that serves the items the link covers
+
+#### Scenario: Request of an open session
+- **WHEN** a request without a proof comes in the session a valid proof opened
+- **THEN** the server serves the items the link covers and MUST NOT answer with the sealed key again
+
+#### Scenario: Wrong or missing proof
+- **WHEN** a request names a link with a wrong proof, or with no proof outside a session of the link
+- **THEN** the server refuses it and MUST NOT answer with the sealed key, a wrap or any content
+
+#### Scenario: Link that asks for no password requested without a proof
+- **WHEN** a request names a link of a private item that asks for no password and carries no proof
+- **THEN** the server answers as for a link that waits for its password, and serves nothing
+
+#### Scenario: Repeated wrong proofs
+- **WHEN** wrong proofs keep coming for one link
+- **THEN** the server slows or blocks the requests as it does for a wrong link password
+
+### Requirement: A visitor of a link gets the content as stored
+The server SHALL serve a file to a visitor of an external link of a private item as the stored ciphertext with its wrap for the link, and SHALL NOT convert it, build a preview or a thumbnail of it, or index it. It SHALL give a visitor the right to read and to download what the link covers and none of the rights of a member.
+
+#### Scenario: File requested through a link with the access to view
+- **WHEN** a visitor of a link requests a file the link covers
+- **THEN** the server answers with the ciphertext and the wrap, and reports no right to edit, delete, move, rename or share
+
+#### Scenario: Document opened through a link
+- **WHEN** a visitor of a link opens a document the link covers in the editors
+- **THEN** the editor configuration carries the view mode, and a save of that session is refused
+
+#### Scenario: Internal link opened without signing in
+- **WHEN** a request for a link made for DocSpace users only comes without a signed-in user
+- **THEN** the server refuses it whatever proof it carries
+
+#### Scenario: Item outside the link
+- **WHEN** a visitor requests an item of the same room that the link does not cover
+- **THEN** the server refuses
+
+### Requirement: Use of an external link of a private item is audited
+The server SHALL write an audit event when an external link of a private item is created, changed, revoked and opened, with the link, the item and the time, and with the member for the first three.
+
+#### Scenario: Link opened
+- **WHEN** a visitor opens a link with a valid proof
+- **THEN** the audit trail holds the opening with the link and the time
+
+### Requirement: The address of a link of a private item is one route without a secret
+The server SHALL build the address of an external link of a private room, folder or file as `share/private?key=<key>`, with `&folder=<id>` for a folder, and its short address, without a fragment. It SHALL NOT shorten an address a caller sends.
+
+#### Scenario: Address of a link to a file
+- **WHEN** a link of an encrypted file is set or read
+- **THEN** its address is `share/private?key=<key>` on the portal, whatever the type of the file, and has no `#`
+
+#### Scenario: Address of a link to a folder
+- **WHEN** a link of a folder of a private room is set or read
+- **THEN** its address is `share/private?key=<key>&folder=<id>` and has no `#`
+
+#### Scenario: Short address followed
+- **WHEN** the short address of such a link is requested
+- **THEN** the server redirects to the stored address, and the redirect carries no fragment
+
+### Requirement: The key material of a link goes with its item
+The server SHALL delete the sealed key, the proof hash and the wraps of the secret of the links of a file, a folder with everything under it, or a private room when the item is deleted for good, and SHALL keep them while the item is in the Trash.
+
+#### Scenario: Item deleted for good
+- **WHEN** a file, a folder or a private room that holds links is deleted for good
+- **THEN** nothing of the key material of those links is stored
+
+#### Scenario: Item moved to the Trash and restored
+- **WHEN** an item that holds a link is moved to the Trash and restored
+- **THEN** the link and its key material are as they were
+
+### Requirement: Key check only when access is first granted
+The server SHALL demand encryption keys of a user only when the user first gets access to a private room. It SHALL NOT refuse, for want of keys, a leave, a removal or a role change of a member who already has access, nor an owner change because the previous owner has no keys. It SHALL refuse a group as a member of a private room with 403 and a message of its own, and SHALL let a group that a private room still holds be removed.
+
+#### Scenario: Member without keys leaves
+- **WHEN** a member of a private room whose key set is empty leaves the room
+- **THEN** the leave succeeds and the server MUST NOT answer 403
+
+#### Scenario: Member without keys removed or given another role
+- **WHEN** the owner removes a member whose key set is empty, or changes that member's role
+- **THEN** the change succeeds
+
+#### Scenario: User without keys invited
+- **WHEN** a user without keys is given access to a private room for the first time
+- **THEN** the server refuses with 403
+
+#### Scenario: Group added
+- **WHEN** a group is added to a private room
+- **THEN** the server refuses with 403, and the answer does not carry the type of a refusal for want of keys
+
+#### Scenario: Group removed
+- **WHEN** a group that a private room still holds is removed from it
+- **THEN** the removal succeeds
+
+#### Scenario: Address without an account invited
+- **WHEN** a private room is shared with an e-mail address that names no account
+- **THEN** the server refuses as for a user without keys
+
+### Requirement: Key refusals carry a stable reason
+The server SHALL mark a refusal caused by missing encryption keys with a reason a client can read without comparing message text, distinct from a refusal by access rights: the answer carries `ASC.Web.Studio.Core.EncryptionKeyNotSetException` in `error.type`.
+
+#### Scenario: Refusal for want of keys
+- **WHEN** a request is refused because a user has no encryption keys
+- **THEN** the answer is a 403 whose `error.type` is `ASC.Web.Studio.Core.EncryptionKeyNotSetException`, whatever the language of its message
+
+#### Scenario: Refusal by access rights
+- **WHEN** the same request is refused because the caller may not change the access
+- **THEN** `error.type` of the answer is another one
+
+### Requirement: A user turned into a guest loses private rooms and keys
+The server SHALL, when a user is turned into a guest, remove the user from every private room, the rooms the user owned included once they have passed to the new owner, remove the wrapped file keys the user held for the files of those rooms, and delete the user's stored encryption key pair. It SHALL NOT restore any of them when the guest is made a user again.
+
+#### Scenario: Member turned into a guest
+- **WHEN** a member of a private room is turned into a guest
+- **THEN** the guest is not among the members of the room, holds no file key of it, and the request for the guest's own keys answers with no key
+
+#### Scenario: Owner turned into a guest
+- **WHEN** the owner of a private room is turned into a guest and the room passes to another user
+- **THEN** the room belongs to the new owner and the previous owner is not among its members
+
+#### Scenario: Guest invited afterwards
+- **WHEN** a share request of a private room names a guest who was a user with keys
+- **THEN** the server refuses it, since the guest holds no key
+
+#### Scenario: Guest made a user again
+- **WHEN** such a guest is made a user again
+- **THEN** the user holds no key and is in no private room until a key is created and an invitation is sent
+
+### Requirement: A change to guest is refused while the rooms cannot pass on
+The server SHALL refuse to turn a user into a guest, before anything is changed, while the user named to take the user's private rooms holds no encryption key or lacks the key of an encrypted file of one of them.
+
+#### Scenario: New owner cannot take the rooms
+- **WHEN** the owner of a private room is turned into a guest and the user named to take the rooms holds no encryption key, or no key of an encrypted file of the room
+- **THEN** the server answers 403 with `ASC.Files.Core.Helpers.PrivateRoomOwnershipException` in `error.type`, and the user's type, rooms and keys are as they were
+
+### Requirement: The member update makes no owner of a private room a guest
+The server SHALL refuse, before anything is saved, a member update that turns the owner of a private room into a guest, since that request names nobody to take the rooms. It SHALL make any other user turned into a guest by a member update leave the private rooms and lose the keys as the type change does, and SHALL finish an interrupted exit when the request is repeated for that guest.
+
+#### Scenario: Owner of a private room
+- **WHEN** a member update asks to make the owner of a private room a guest
+- **THEN** the server answers 403 with `ASC.Files.Core.Helpers.PrivateRoomOwnershipException` in `error.type`, and the user's type, rooms and keys are as they were
+
+#### Scenario: Member of a private room
+- **WHEN** a member update makes a member of a private room a guest
+- **THEN** the guest is not among the members of the room, holds no file key of it and no key pair
+
+### Requirement: A share change of a private room is applied whole or not at all
+The server SHALL check, before it stores any share of a request that changes the access to a private room, that every user who would get access for the first time holds an encryption key, and SHALL refuse the whole request when one does not. It SHALL NOT give access to some users of a refused request.
+
+#### Scenario: Invitation with a user without a key
+- **WHEN** a request gives access to a private room to a user with a key and to a user without one, in either order
+- **THEN** the server refuses the request and neither user is among the members of the room
+
+#### Scenario: Same invitation without that user
+- **WHEN** the request names only the user with a key
+- **THEN** the user is added to the members
+
+### Requirement: Private rooms and their folders are not favourites
+The server SHALL NOT mark a private room or a folder of a private room as a favourite, as it does not mark an encrypted file, and SHALL NOT list one in the Favourites section.
+
+#### Scenario: Private room sent to the favourites
+- **WHEN** a member sends a private room or a folder of one to the favourites, alone or with other entries
+- **THEN** it is not marked, the other entries are, and the Favourites listing does not hold it
+
+#### Scenario: Private room marked earlier
+- **WHEN** the Favourites are listed by a user who marked a private room or a folder of one before the server stopped marking them
+- **THEN** the listing does not hold it
+
+### Requirement: Private rooms are not listed in the Forms area
+The server SHALL NOT list a private room in the Forms area or the form-template area of the rooms listing.
+
+#### Scenario: Forms area
+- **WHEN** the rooms of the Forms area or of the form-template area are requested on a portal whose data holds a room of the form-filling type with the private setting
+- **THEN** that room is not in the answer, and a form-filling room without the setting is
+
+### Requirement: Private section root is titled in the user's language
+The server SHALL answer the title of the private section root in the culture of the calling user.
+
+#### Scenario: User with another culture
+- **WHEN** a user whose culture is not the default one requests the root folders
+- **THEN** the private section root carries the title in that user's language
+
+### Requirement: Version comment refused for an encrypted file
+The server SHALL refuse to store a version comment for an encrypted file, since it would hold user text in the clear.
+
+#### Scenario: Comment sent for an encrypted file
+- **WHEN** a version comment is sent for a file of a private room
+- **THEN** the server refuses and stores nothing
+
+### Requirement: Private rooms of a removed or reassigned account
+When the data of a user is removed or reassigned, the server SHALL give a private room of that user to the user who takes the data when that user holds an encryption key, else to the portal owner when the portal owner holds one, and SHALL otherwise leave it with the user; the progress of the operation SHALL name the rooms that stayed in `keptPrivateRoomIds`.
+
+#### Scenario: Rooms of a deleted user
+- **WHEN** the rooms of a user being deleted are reassigned to a user with keys who lacks entries
+- **THEN** the reassignment completes
+
+#### Scenario: Rooms of a deleted user reassigned to a user without keys
+- **WHEN** the rooms of a user being deleted are reassigned to a user without encryption keys, and the portal owner holds one
+- **THEN** the private rooms belong to the portal owner, and `keptPrivateRoomIds` of the progress is empty
+
+#### Scenario: Nobody can take the rooms
+- **WHEN** the data of a user is removed or reassigned and neither the user who takes it nor the portal owner holds an encryption key
+- **THEN** the private rooms stay with the user and `keptPrivateRoomIds` of the progress holds their ids
+
+### Requirement: Offboarding revokes private-room access
+The server SHALL, when a user is deactivated, remove that user's wrapped file keys from every encrypted file and keep the user's membership and key pair. The People requests SHALL refuse to deactivate a user who owns a private room until the room has another owner; an account that a directory synchronization disables is not refused and loses its file keys the same way. A user activated again SHALL hold no file key until a member wraps the files for them.
+
+#### Scenario: Deprovisioned member
+- **WHEN** a member of private rooms is deactivated, by an administrator, in a status change of several users or by themselves
+- **THEN** the user's wrapped file keys are removed from every encrypted file in those rooms, the removal of the keys the user held is in the audit trail, and the user stays among the members
+
+#### Scenario: Deprovisioned owner
+- **WHEN** the owner of a private room is deactivated while still its owner
+- **THEN** the deactivation is refused with 403 and `ASC.Files.Core.Helpers.PrivateRoomOwnershipException` in `error.type`, nothing changes, and in a status change of several users nobody is deactivated
+
+#### Scenario: Owner after the room has passed on
+- **WHEN** the former owner is deactivated after the room has passed to a user with keys
+- **THEN** the deactivation succeeds as for a member
+
+#### Scenario: Member activated again
+- **WHEN** a deactivated member is activated again
+- **THEN** the user holds the key pair and no file key, and opens a file only after a member has wrapped its key for them
+
+### Requirement: Editor configuration hides AI tools for an encrypted file
+The server SHALL answer the editor configuration of an encrypted file with the AI tools disabled, whatever the portal's AI access setting, so the editor shows no AI tools for it; a plain file keeps the portal-wide answer.
+
+#### Scenario: Encrypted file
+- **WHEN** a member opens the editor configuration of an encrypted file on a portal with AI switched on
+- **THEN** the configuration says the AI tools are disabled
+
+#### Scenario: Plain file
+- **WHEN** the same member opens the editor configuration of a plain file on that portal
+- **THEN** the configuration says the AI tools are enabled
+
+### Requirement: A past end date in a link change keeps the stored end date
+The server SHALL leave the stored end date of an existing external link as it is when a request that changes the link carries an end date in the past: a link with a later end date keeps it, a link past its end date stays past it, and a link without an end date stays without one. A new link requested with a past end date SHALL get no end date. An end date in the future SHALL be stored as sent.
+
+#### Scenario: Settings of an expired link sent back unchanged
+- **WHEN** a user who manages links sends the settings of a link that is past its end date back with the same end date
+- **THEN** the link keeps that end date and is still refused as expired
+
+#### Scenario: Past date sent for a link that is still valid
+- **WHEN** a request changes a link whose end date is in the future and carries an end date in the past
+- **THEN** the link keeps its stored end date
+
+#### Scenario: New end date in the future
+- **WHEN** a request changes a link and carries an end date in the future
+- **THEN** that end date is stored
+
+#### Scenario: New link with a past date
+- **WHEN** a request creates a link and carries an end date in the past
+- **THEN** the link is created without an end date
+
+### Requirement: What a private item holds waits for the proof
+The server SHALL answer the read of a link of a private item with no value in id, title, type, isRoom, entityId, entityTitle and entityType while the link still asks for its proof and the caller is no member of the room. It SHALL give these fields to a member of the room, and to any caller once a proof opened the session of the link.
+
+#### Scenario: Visitor before the proof
+- **WHEN** a caller who is no member of the room reads a link of a private item without a proof, with or without the id of a folder or a file inside
+- **THEN** the status asks for the password and id, title, type, isRoom, entityId, entityTitle and entityType are null
+
+#### Scenario: Member of the room before the proof
+- **WHEN** a member of the room reads a link of a file or a folder inside it without a proof
+- **THEN** the answer names the item by id, title and type
+
+#### Scenario: After the proof
+- **WHEN** a caller reads the link in the session a valid proof opened
+- **THEN** the answer names the item by id, title and type

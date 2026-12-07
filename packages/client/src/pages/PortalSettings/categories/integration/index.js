@@ -62,7 +62,6 @@ const IntegrationWrapper = (props) => {
     setup,
     currentQuotaStore,
     ssoFormStore,
-    pluginStore,
     filesSettingsStore,
     ldapStore,
     clearAbortControllerArr,
@@ -73,7 +72,6 @@ const IntegrationWrapper = (props) => {
     setup,
     currentQuotaStore,
     ssoFormStore,
-    pluginStore,
     filesSettingsStore,
     ldapStore,
   });
@@ -81,7 +79,6 @@ const IntegrationWrapper = (props) => {
   const {
     getLDAPData,
     getSSOData,
-    getPluginsData,
     getThirdPartyData,
     getSMTPSettingsData,
     getDocumentServiceData,
@@ -138,20 +135,11 @@ const IntegrationWrapper = (props) => {
   ];
 
   if (enablePlugins) {
-    const pluginLabel = (
-      <div style={{ boxSizing: "border-box", display: "flex", gap: "8px" }}>
-        {t("Common:Plugins")}
-      </div>
-    );
-
     data.splice(2, 0, {
       id: "plugins",
-      name: pluginLabel,
+      name: t("Common:Plugins"),
       content: <PluginPage />,
-      onClick: async () => {
-        clearAbortControllerArr();
-        await getPluginsData();
-      },
+      onClick: clearAbortControllerArr,
     });
   }
 
@@ -193,7 +181,6 @@ export const Component = inject(
     settingsStore,
     ssoStore,
     currentQuotaStore,
-    pluginStore,
     setup,
     filesSettingsStore,
     ldapStore,
@@ -213,7 +200,6 @@ export const Component = inject(
       setup,
       currentQuotaStore,
       ssoFormStore: ssoStore,
-      pluginStore,
       filesSettingsStore,
       ldapStore,
       clearAbortControllerArr,

@@ -584,11 +584,35 @@ describe("Key setup dialog", () => {
     const { show } = await renderDialog();
     const counter = () => screen.getByTestId("key_setup_step");
 
-    expect(counter()).toHaveTextContent('"step":1,"total":3');
     show("passphrase");
-    expect(counter()).toHaveTextContent('"step":2,"total":3');
+    expect(counter()).toHaveTextContent('"step":1,"total":2');
     show("recovery");
-    expect(counter()).toHaveTextContent('"step":3,"total":3');
+    expect(counter()).toHaveTextContent('"step":2,"total":2');
+  });
+
+  it("Introduction carries no number", async () => {
+    await renderDialog();
+
+    expect(screen.queryByTestId("key_setup_step")).toBeNull();
+    expect(
+      screen.getByRole("dialog", { name: "Common:KeySetupTitle" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Common:KeySetupIntro")).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Common:KeySetupStart" }),
+    ).toBeEnabled();
+  });
+
+  it("Last step", async () => {
+    const { show } = await renderDialog();
+    show("recovery");
+
+    expect(
+      screen.getByRole("dialog", { name: "Common:KeySetupRecoveryStepTitle" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Common:GenerateNewKey" }),
+    ).toBeDisabled();
   });
 
   it("keeps the hint of the passphrase form on the passphrase step", async () => {
@@ -624,7 +648,7 @@ describe("Key setup dialog", () => {
     const { show } = await renderDialog();
     show("recovery");
     const continueButton = () =>
-      screen.getByRole("button", { name: "Common:ContinueButton" });
+      screen.getByRole("button", { name: "Common:GenerateNewKey" });
     const words = () => screen.getByTestId("recovery_phrase_words").textContent;
     const shown = words();
 

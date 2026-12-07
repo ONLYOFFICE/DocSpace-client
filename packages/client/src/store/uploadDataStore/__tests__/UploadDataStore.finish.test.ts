@@ -252,6 +252,55 @@ describe("UploadDataStore.finishUploadFiles — characterization", () => {
 });
 
 describe("UploadDataStore.showFinishUploadToastr — characterization", () => {
+  // Spec: private-rooms/file-operations, "A copy or a duplicate of an encrypted file is not reported as an upload"
+  describe("A copy or a duplicate of an encrypted file is not reported as an upload", () => {
+    const report = (contexts: (object | undefined)[]) => {
+      const { store } = createTestUploadDataStore();
+      const files = contexts.map((uploadContext) => {
+        const item = makeUploadFile({ action: "uploaded" });
+        return { ...item, file: Object.assign(item.file ?? {}, { uploadContext }) };
+      });
+      const tSpy = vi.fn((key: string) => key);
+      store.showFinishUploadToastr(
+        tSpy as unknown as TTranslation,
+        0,
+        files as never,
+        [],
+        0,
+      );
+      return tSpy;
+    };
+    const copy = { isPrivate: true };
+    const move = { isPrivate: false, moveSource: { fileId: 1, title: "a" } };
+
+    it("Duplicate", () => {
+      expect(report([copy])).toHaveBeenCalledWith("Common:FileCopiedCount", {
+        count: 1,
+      });
+    });
+
+    it("Copy of several files", () => {
+      expect(report([copy, copy])).toHaveBeenCalledWith(
+        "Common:FileCopiedCount",
+        { count: 2 },
+      );
+    });
+
+    it("Files moved out of a private room", () => {
+      expect(report([move, move])).toHaveBeenCalledWith(
+        "Common:FileMovedCount",
+        { count: 2 },
+      );
+    });
+
+    it("Upload from the device", () => {
+      expect(report([undefined, copy])).toHaveBeenCalledWith(
+        "Common:ItemsSuccessfullyUploaded",
+        { count: 2 },
+      );
+    });
+  });
+
   it("shows a single success toast when there are no errors", () => {
     const { store, fakes } = createTestUploadDataStore();
     const ok1 = makeUploadFile({ action: "uploaded" });

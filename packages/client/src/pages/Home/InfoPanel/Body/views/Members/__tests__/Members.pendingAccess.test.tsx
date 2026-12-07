@@ -56,6 +56,7 @@ const mocks = vi.hoisted(() => ({
   rewrapMissingFilesForMember: vi.fn(),
   addMembersToEncryptedRoom: vi.fn(),
   requireUnlock: vi.fn(),
+  getRoomEncryptionKeys: vi.fn(),
   toastr: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 
@@ -68,6 +69,11 @@ vi.mock("@docspace/shared/api", () => ({
   },
 }));
 
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRoomEncryptionKeys: mocks.getRoomEncryptionKeys,
+}));
+
 vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
   rewrapMissingFilesForMember: mocks.rewrapMissingFilesForMember,
   addMembersToEncryptedRoom: mocks.addMembersToEncryptedRoom,
@@ -75,6 +81,7 @@ vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
 
 vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
   requireUnlock: mocks.requireUnlock,
+  SecretStorage: { hasUnlocked: () => false },
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -90,8 +97,10 @@ vi.mock("@docspace/shared/components/share/sub-components/User", () => ({
     user,
     isAccessPending,
     onRetryAccess,
+    hasNoKey,
   }: {
     user: { id: string };
+    hasNoKey?: boolean;
     isAccessPending?: boolean;
     onRetryAccess?: () => Promise<void>;
   }) => (
@@ -99,6 +108,7 @@ vi.mock("@docspace/shared/components/share/sub-components/User", () => ({
       {isAccessPending ? (
         <span data-testid={`member_${user.id}_pending`} />
       ) : null}
+      {hasNoKey ? <span data-testid={`member_${user.id}_no_key`} /> : null}
       {onRetryAccess ? (
         <button
           type="button"
@@ -163,6 +173,7 @@ const renderMembersOf = (room: TRoom, list = members()) => {
         isArchiveFolderRoot: false,
         isAIAgentsFolderRoot: false,
       }}
+      filesSettingsStore={{ privateRoomLinks: true }}
       dialogsStore={{
         setTemplateAccessSettingsVisible: vi.fn(),
         setEditMembersGroup: vi.fn(),
@@ -199,8 +210,42 @@ const renderMembersOf = (room: TRoom, list = members()) => {
 const recordBob = (missingFileIds: number[] | "all") =>
   pendingAccessStore.record({ roomId: 14, userId: "bob", missingFileIds });
 
+// Spec: private-rooms/room-membership, "A member without a key is marked in the members list"
+describe("A member without a key is marked in the members list", () => {
+  const privateRoom = () => listItemOf(privateRoomDto({ id: 14 })) as TRoom;
+
+  it("Member who reset the key, Member with a key", async () => {
+    mocks.getRoomEncryptionKeys.mockResolvedValue([
+      { userId: "admin", publicKey: "a" },
+      { userId: "bob", publicKey: "link", isLink: true },
+    ]);
+    renderMembersOf(privateRoom());
+
+    expect(await screen.findByTestId("member_bob_no_key")).toBeInTheDocument();
+    expect(screen.queryByTestId("member_admin_no_key")).toBeNull();
+    expect(mocks.getRoomEncryptionKeys).toHaveBeenCalledWith(14);
+  });
+
+  it("Key list not read", async () => {
+    mocks.getRoomEncryptionKeys.mockRejectedValue(new Error("403"));
+    renderMembersOf(privateRoom());
+
+    await waitFor(() => expect(mocks.getRoomEncryptionKeys).toHaveBeenCalled());
+    expect(screen.queryByTestId("member_bob_no_key")).toBeNull();
+    expect(mocks.toastr.error).not.toHaveBeenCalled();
+  });
+
+  it("Room that is not private", () => {
+    renderMembersOf(listItemOf(roomDto({ id: 15 })) as TRoom);
+
+    expect(mocks.getRoomEncryptionKeys).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("member_bob_no_key")).toBeNull();
+  });
+});
+
 describe("Pending access in the Members view", () => {
   beforeEach(() => {
+    mocks.getRoomEncryptionKeys.mockResolvedValue([]);
     mocks.requireUnlock.mockImplementation(async () => identity);
   });
 

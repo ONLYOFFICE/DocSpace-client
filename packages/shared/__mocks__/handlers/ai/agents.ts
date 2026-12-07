@@ -1024,6 +1024,22 @@ export const aiAgentsHandler = (
 	});
 };
 
+// GET files/folder/:id of an agent's room: the folder with its room type,
+// which the SDK agent page reads before it opens the room.
+export const aiAgentRoomInfoHandler = (port: string) =>
+	http.get(
+		`${BASE_URL}:${port}/${API_PREFIX}/files/folder/:id`,
+		({ params }) =>
+			new Response(
+				JSON.stringify({
+					response: {
+						...successListWithCreate.response.folders[0],
+						id: Number(params.id),
+					},
+				}),
+			),
+	);
+
 export const aiAgentGetByIdHandler = (
 	port: string,
 	agent: Record<string, unknown> | null = successListWithCreate.response

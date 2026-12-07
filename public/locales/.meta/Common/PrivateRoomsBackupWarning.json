@@ -1,14 +1,14 @@
 {
   "key_path": "PrivateRoomsBackupWarning",
-  "content": "Backups do not include the encryption keys of private rooms. A workspace restored from a backup cannot open the files in its private rooms.",
-  "content_en_sha1_hash": "53bbcd206bf4d2d6991b53e72f8dad35e984a03d",
-  "created_at": "2026-11-06T10:44:58.242Z",
-  "updated_at": "2026-11-09T17:07:35.051Z",
+  "content": "Backups do not include the encryption keys of encrypted rooms. A workspace restored from a backup cannot open the files in its encrypted rooms.",
+  "content_en_sha1_hash": "3f2d1d902d582afdf9c8115889043bdf14caf1b2",
+  "created_at": "2026-12-02T10:00:49.845Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Notice on the Data backup, Automatic backup and Restore pages of the portal settings, shown only while private (end-to-end encrypted) rooms are available; on the Restore page it also sits in the warning above the restore confirmation checkbox and in the backups list dialog. Two full sentences telling administrators that a backup carries no encryption keys of private rooms, so the files in those rooms stay unreadable after a restore.",
+    "text": "Notice on the Data backup, Automatic backup and Restore pages of the portal settings, shown only while encrypted rooms are available; on the Restore page it also sits in the warning above the restore confirmation checkbox and in the backups list dialog. Two full sentences telling administrators that a backup carries no encryption keys of encrypted rooms, so the files in those rooms stay unreadable after a restore.",
     "is_auto": true,
-    "updated_at": "2026-11-06T10:46:08.937Z",
-    "model": "claude-fable-5-1"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

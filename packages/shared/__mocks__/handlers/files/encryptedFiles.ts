@@ -57,6 +57,12 @@ export type EncryptedFileSeed = {
   encryptedNameHeader?: string;
   /** One of `folders`; the room itself when left out. */
   folderId?: number;
+  /**
+   * The working links set on the file, as FileEntryDtoHelper answers them to
+   * the owner and the room managers; left out, the entry carries no count,
+   * as for any other caller.
+   */
+  externalLinksCount?: number;
   /** The file's `version` and `versionGroup`; 1 when left out. */
   versionGroup?: number;
   /** The user who created the file; the room's owner when left out. */
@@ -69,10 +75,12 @@ export type EncryptedFileRecord = Required<
     | "bytes"
     | "encryptedNameHeader"
     | "folderId"
+    | "externalLinksCount"
     | "versionGroup"
     | "createdBy"
   >
 > & {
+  externalLinksCount?: number;
   bytes?: Uint8Array;
   encryptedNameHeader?: string;
   folderId?: number;
@@ -103,10 +111,6 @@ export type EncryptedFilesHandlerHandle = {
   setFiles: (files: EncryptedFileSeed[]) => void;
   setFileKeys: (fileId: number, keys: EncryptedFileKey[]) => void;
   setRoomUserKeys: (keys: RoomMemberKeyEntry[]) => void;
-  /**
-   * The stored keys of portal users who are not members of the room.
-   */
-  setNonMemberKeys: (keys: RoomMemberKeyEntry[]) => void;
   /** Marks a file as lying outside a private room (publickeys answers 415). */
   setFileOutsidePrivateRoom: (fileId: number) => void;
   /**
@@ -116,11 +120,23 @@ export type EncryptedFilesHandlerHandle = {
    */
   setUnreadableUsers: (userIds: string[]) => void;
   /**
+   * The working external links of the room and of its items, each with the
+   * files it covers (the mock keeps no tree of folders, so the spec names
+   * them): a link is a recipient of the keys of those files.
+   */
+  setLinks: (links: Array<{ id: string; fileIds: number[] }>) => void;
+  /**
    * The users who may change the room's access (its owner and managers), for
    * the missing-keys route. Until set, the owner and every user with a key in
    * `roomUserKeys` may.
    */
   setRoomAccessManagers: (userIds: string[]) => void;
+  /**
+   * The users who may change the owner of the room: its owner, and a
+   * DocSpace admin who is a member of it (FileSecurity, ChangeOwner on a
+   * private room). Until set, the caller may.
+   */
+  setOwnerChangers: (userIds: string[]) => void;
   /**
    * Mirrors the private-room branch of FileSharingAceHelper
    * .SetAceObjectAsync: the users whose share on the room was removed lose
@@ -309,6 +325,7 @@ const seedToRecord = (seed: EncryptedFileSeed): EncryptedFileRecord => ({
   bytes: seed.bytes,
   encryptedNameHeader: seed.encryptedNameHeader,
   folderId: seed.folderId,
+  externalLinksCount: seed.externalLinksCount,
   versionGroup: seed.versionGroup,
   createdBy: seed.createdBy,
 });
@@ -360,6 +377,9 @@ const buildFileDto = (
     access: 0,
     canShare: true,
     shared: false,
+    ...(record.externalLinksCount === undefined
+      ? {}
+      : { externalLinksCount: record.externalLinksCount }),
     mute: false,
     ...(record.encrypted ? { encrypted: true } : {}),
     thumbnailStatus: 1,
@@ -384,6 +404,9 @@ const buildFileDto = (
     // header). The Archive branch admits Read, Download and ReadHistory of
     // these and, for a room that is not private, Copy. AskAi in an ordinary
     // room follows the portal's AI settings, which the mock does not model.
+    // Refused for an encrypted file before all of that, the owner included
+    // and whether the room is archived or not: Rename, ReadHistory,
+    // EditHistory, Lock, CopyLink, CustomFilter and SubmitToFormGallery.
     security: {
       Read: true,
       Edit: true,
@@ -429,6 +452,15 @@ const buildFileDto = (
         SubmitToFormGallery: false,
         CopyLink: false,
         OpenForm: false,
+      }),
+      ...(record.encrypted && {
+        Rename: false,
+        ReadHistory: false,
+        EditHistory: false,
+        Lock: false,
+        CopyLink: false,
+        CustomFilter: false,
+        SubmitToFormGallery: false,
       }),
     },
   };
@@ -569,13 +601,14 @@ export const encryptedFilesHandlers = (
   const sessions = new Map<string, UploadSessionRecord>();
   const requests: RequestLog[] = [];
   let roomUserKeys: RoomMemberKeyEntry[] = [...(opts.roomUserKeys ?? [])];
-  let nonMemberKeys: RoomMemberKeyEntry[] = [];
   let currentUserId = opts.currentUserId ?? DEFAULT_CURRENT_USER_ID;
   let freeSpace: number | null = null;
   const createdOn = new Map<string, string>();
   const outsidePrivateRoom = new Set<number>();
   const unreadableUsers = new Set<string>();
+  const links = new Map<string, number[]>();
   let accessManagers: Set<string> | null = null;
+  let ownerChangers: Set<string> | null = null;
   /** files_file_keys.create_on: set when the row is written. */
   const keyCreatedOn = (fileId: number, userId: string) => {
     const key = `${fileId}:${userId}`;
@@ -665,9 +698,6 @@ export const encryptedFilesHandlers = (
     setRoomUserKeys: (keys) => {
       roomUserKeys = [...keys];
     },
-    setNonMemberKeys: (keys) => {
-      nonMemberKeys = [...keys];
-    },
     setFileOutsidePrivateRoom: (fileId) => {
       outsidePrivateRoom.add(fileId);
     },
@@ -675,8 +705,15 @@ export const encryptedFilesHandlers = (
       unreadableUsers.clear();
       for (const id of userIds) unreadableUsers.add(String(id));
     },
+    setLinks: (list) => {
+      links.clear();
+      for (const link of list) links.set(link.id, link.fileIds.slice());
+    },
     setRoomAccessManagers: (userIds) => {
       accessManagers = new Set(userIds.map(String));
+    },
+    setOwnerChangers: (userIds) => {
+      ownerChangers = new Set(userIds.map(String));
     },
     revokeFileKeys: (userIds) => {
       if (!isPrivate) return;
@@ -701,10 +738,11 @@ export const encryptedFilesHandlers = (
       createdOn.clear();
       outsidePrivateRoom.clear();
       unreadableUsers.clear();
+      links.clear();
       accessManagers = null;
+      ownerChangers = null;
       requests.length = 0;
       roomUserKeys = [];
-      nonMemberKeys = [];
       nextFileId = 1000;
       nextSessionId = 1;
       operations.length = 0;
@@ -942,7 +980,10 @@ export const encryptedFilesHandlers = (
      * those who can read in one SetFileKey, which deletes their rows and
      * inserts the new ones so every other user's row stays, and answers the
      * others as `FileKeysWrittenDto.skippedUserIds`; the mock takes the users
-     * who cannot read from `setUnreadableUsers`. A missing file is an
+     * who cannot read from `setUnreadableUsers`. A working link that covers
+     * the file is a recipient too, under its id
+     * (FileStorageService.GetCoveringLinksAsync); a link that does not cover
+     * it is skipped as a user who cannot read is. A missing file is an
      * InvalidOperationException, so 403. The caller's own read, private-room
      * and create-right checks are not modelled here.
      */
@@ -963,12 +1004,15 @@ export const encryptedFilesHandlers = (
         const keys = body as EncryptedFileKey[];
         const f = files.get(fileId);
         if (!f) return errorResponse(403, `file ${fileId} not found`);
-        const accepted = keys.filter(
-          (k) => !unreadableUsers.has(String(k.userId)),
-        );
-        const skippedUserIds = keys
-          .filter((k) => unreadableUsers.has(String(k.userId)))
-          .map((k) => String(k.userId));
+        const refused = (k: EncryptedFileKey) => {
+          const id = String(k.userId);
+          const covered = links.get(id);
+          return covered
+            ? covered.indexOf(fileId) === -1
+            : unreadableUsers.has(id);
+        };
+        const accepted = keys.filter((k) => !refused(k));
+        const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
         // Two entries for one user collide on the (tenant, file, user) key;
         // the mock refuses the whole write like the failed transaction.
         const listed = new Set<string>();
@@ -998,10 +1042,11 @@ export const encryptedFilesHandlers = (
      * EncryptionKeyPairDtoHelper.GetKeyPairAsync(fileId)
      * (HttpGet "file/{fileId}/publickeys"): the keys of the users holding a
      * share record of their own on the file or a folder above it up to the
-     * room (FileSharing.GetSharedInfoAsync over SecurityDao.GetSharesAsync),
-     * plus the file's owner entry GetSharedInfoAsync adds. The room's owner
-     * holds no share record of their own, so here the members are
-     * `roomUserKeys` without the owner.
+     * room (FileSharing.GetSharedInfoAsync over SecurityDao.GetSharesAsync).
+     * GetPrivateRoomRecipientsAsync then adds the room's owner, who holds no
+     * share record of their own, and drops the file's creator when the
+     * creator holds no share of the room: here the members and the owner are
+     * `roomUserKeys`, and a creator outside them is not listed.
      * 404 for a missing file, 415 for a file outside a private room
      * (NotSupportedException); SanitizeAccessKeys drops entries without a
      * public key and keeps the private half only on the caller's entries.
@@ -1022,18 +1067,8 @@ export const encryptedFilesHandlers = (
         if (outsidePrivateRoom.has(fileId)) {
           return errorResponse(415, "Unsupported Media Type");
         }
-        const creatorId = String(f.createdBy ?? ownerId);
-        const holders = roomUserKeys.filter(
-          (k) => String(k.userId) !== ownerId || String(k.userId) === creatorId,
-        );
-        const creatorKeys = holders.some((k) => String(k.userId) === creatorId)
-          ? []
-          : roomUserKeys
-              .concat(nonMemberKeys)
-              .filter((k) => String(k.userId) === creatorId);
         return okResponse(
-          holders
-            .concat(creatorKeys)
+          roomUserKeys
             .filter((k) => !!k.publicKey?.trim())
             .map((k) => {
               if (String(k.userId) === currentUserId) return { ...k };
@@ -1051,7 +1086,9 @@ export const encryptedFilesHandlers = (
      * RoomMissingFileKeysDto per named user, or per direct member and the
      * creator when none is named, who lacks a key on an encrypted file of the
      * room, with those file ids; a user with every key is absent and a file
-     * stored in the clear is never reported. 403 when the caller cannot read
+     * stored in the clear is never reported. A working link is checked with
+     * the members when nobody is named, and can be named: its entry carries
+     * `isLink` and only the files the link covers. 403 when the caller cannot read
      * the room, 400 for a room that is not private, 403 when the caller may
      * not change its access or the room is archived, 400 for a malformed id;
      * another room's id is left to that room's instance, so an unknown room
@@ -1088,19 +1125,29 @@ export const encryptedFilesHandlers = (
         if (named.some((userId) => !guidRe.test(userId))) {
           return errorResponse(400, "The value is not valid");
         }
-        const subjects = named.length > 0 ? named : Array.from(members);
+        const subjects =
+          named.length > 0
+            ? named
+            : [...Array.from(members), ...Array.from(links.keys())];
         const encrypted = Array.from(files.values()).filter((f) => f.encrypted);
-        const answer: { userId: string; fileIds: number[] }[] = [];
+        const answer: { userId: string; fileIds: number[]; isLink?: true }[] =
+          [];
         for (const userId of Array.from(new Set(subjects.map(String)))) {
+          const covered = links.get(userId);
           const fileIds = encrypted
             .filter(
               (f) =>
+                (!covered || covered.indexOf(f.id) !== -1) &&
                 !f.fileKeys.some(
                   (k) => String(k.userId).toLowerCase() === userId.toLowerCase(),
                 ),
             )
             .map((f) => f.id);
-          if (fileIds.length > 0) answer.push({ userId, fileIds });
+          if (fileIds.length > 0) {
+            answer.push(
+              covered ? { userId, fileIds, isLink: true } : { userId, fileIds },
+            );
+          }
         }
         return okResponse(answer);
       },
@@ -1118,8 +1165,9 @@ export const encryptedFilesHandlers = (
      * otherwise the room with its new creator, and a repeat for the owner
      * is answered untouched. Another room's id is left to that room's
      * instance, and a room that is not private skips the key checks. The
-     * mock has no portal directory: the account checks of the new owner and
-     * the caller's right to change the owner are not mirrored.
+     * mock has no portal directory: the account checks of the new owner are
+     * not mirrored, and the callers who may change the owner are the ones
+     * `setOwnerChangers` names, anybody else getting 403.
      */
     http.post(`${apiBase}/files/owner`, async ({ request }) => {
       const body = (await request.clone().json()) as {
@@ -1137,6 +1185,9 @@ export const encryptedFilesHandlers = (
       }
       const sameUser = (other: string) =>
         other.toLowerCase() === userId.toLowerCase();
+      if (ownerChangers && !ownerChangers.has(currentUserId)) {
+        return errorResponse(403, "Access denied");
+      }
       if (isPrivate) {
         const hasKeys =
           sameUser(ownerId) ||
@@ -1192,7 +1243,7 @@ export const encryptedFilesHandlers = (
      * caller asks `view` or the room is archived; the callback address while
      * the session may write; encryptionKeys when the file lies in a private
      * room; mentionShare
-     * false and no favorite for an encrypted file), the signature token and
+     * false, the AI tools disabled and no favorite for an encrypted file), the signature token and
      * the file as FileDtoHelper reports it. A missing file is 404.
      */
     http.get(
@@ -1279,7 +1330,8 @@ export const encryptedFilesHandlers = (
                 submitForm: { visible: false, resultMessage: "" },
               }),
               anonymous: { request: true },
-              ai: { disabled: false },
+              // CustomizationConfig.GetAIConfigAsync: off for an encrypted file.
+              ai: { disabled: !!f.encrypted },
             },
             ...(isPrivate &&
               opts.callerKeys && {

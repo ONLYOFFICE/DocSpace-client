@@ -3,7 +3,7 @@
   "content": "Forgot passphrase?",
   "content_en_sha1_hash": "038e3d6cb7b28bbbbb151504638702f03061d2e2",
   "created_at": "2026-06-09T09:42:45.649Z",
-  "updated_at": "2026-11-19T16:14:54.057Z",
+  "updated_at": "2026-12-02T16:00:45.803Z",
   "comment": {
     "text": "Clickable link in key management and passphrase modals that initiates the passphrase recovery process.",
     "is_auto": true,
@@ -11,12 +11,6 @@
     "model": "gemma4:26b"
   },
   "usage": [
-    {
-      "file_path": "/packages/client/src/pages/Home/Section/Body/PrivateRoomLockedBlock.tsx",
-      "line_number": 192,
-      "context": "role=\"button\"\n tabIndex={0}\n onKeyDown={activateAsButton}\n dataTestId=\"private_room_locked_block_forgot\"\n >\n {t(\"Common:ForgotPassphrase\")}\n </Link>\n </div>\n </div>\n </section>\n {recover.modals}",
-      "module": "/packages/client"
-    },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/modals/KeyRotationDialog.tsx",
       "line_number": 258,

@@ -43,6 +43,8 @@ import CrossIcon from "PUBLIC_DIR/images/cross.edit.react.svg";
 
 import { useState, useEffect, useCallback, useContext } from "react";
 import { PrivateRoomInviteContext } from "@docspace/shared/services/private-room/invite-panel-rules";
+import { MissingKeyContext } from "../useMissingKeyMarks";
+import MissingKeyLine from "./MissingKeyLine";
 import { inject, observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -171,6 +173,7 @@ const Item = ({
   const type = isEmailInvite ? userType : (getUserType(item) ?? userType);
 
   const isPrivateRoom = useContext(PrivateRoomInviteContext);
+  const hasNoKey = useContext(MissingKeyContext).has(String(item.id));
 
   const accesses = getAccessOptions(
     t,
@@ -333,7 +336,9 @@ const Item = ({
           {status === EmployeeStatus.Pending ? <StyledSendClockIcon /> : null}
         </div>
 
-        {!isGroup ? (
+        {hasNoKey ? (
+          <MissingKeyLine email={email} />
+        ) : !isGroup ? (
           <Text
             className={styles.aboutLabel}
             fontWeight={400}

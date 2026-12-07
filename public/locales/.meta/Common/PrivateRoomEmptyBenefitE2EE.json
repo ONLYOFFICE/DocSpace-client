@@ -1,13 +1,13 @@
 {
   "key_path": "PrivateRoomEmptyBenefitE2EE",
-  "content": "Files are encrypted in your browser.",
-  "content_en_sha1_hash": "a046c86c4dba53292190aa7521215d61052637fe",
-  "created_at": "2026-11-13T06:51:07.610Z",
-  "updated_at": "2026-11-13T06:52:24.797Z",
+  "content": "Files are encrypted on your device.",
+  "content_en_sha1_hash": "33a724c3f3f7e9b03db43760b5c8f173af52526a",
+  "created_at": "2026-12-02T12:34:23.543Z",
+  "updated_at": "2026-12-02T12:36:20.431Z",
   "comment": {
-    "text": "First of four short points under the title of the empty private room view, next to a lock icon. Says that encryption happens on the user's device before upload; keep it as short as the other three points.",
+    "text": "First of the short points under the title of the empty encrypted room view, next to a lock icon. Says that files are encrypted on the user's own device (computer or phone), not on the server; keep it as short as the other points.",
     "is_auto": true,
-    "updated_at": "2026-11-13T06:52:24.797Z",
+    "updated_at": "2026-12-02T12:36:20.431Z",
     "model": "claude-fable-5-2"
   },
   "usage": [

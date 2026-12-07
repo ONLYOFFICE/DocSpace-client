@@ -1,20 +1,20 @@
 {
   "key_path": "NoEncryptionKey",
-  "content": "No encryption key configured. Create or import a key to enable file encryption.",
-  "content_en_sha1_hash": "02cf5711fe934d2f9a9403bb9845b14c6b41f7bd",
-  "created_at": "2026-11-13T06:50:58.240Z",
-  "updated_at": "2026-11-27T15:01:39.916Z",
+  "content": "The key protects files in encrypted rooms. You choose a passphrase and receive 24 recovery words.",
+  "content_en_sha1_hash": "b9ff8290fb3ec4e9136dd676b3ee0538f1802f5a",
+  "created_at": "2026-12-02T10:00:40.204Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Description next to the No key badge on the Keys management tab of the profile, also used as an error message when an encrypted file action needs a key the user does not have. Two sentences; create and import are the two actions offered below it.",
+    "text": "Text under the title Create your encryption key in the block shown on the Keys management tab of the profile to a user without a key, also used as an error message when an action on an encrypted file needs a key the user does not have. Two sentences: what the key is for, then what creating it involves (the user chooses a passphrase and gets 24 recovery words). Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
     "is_auto": true,
-    "updated_at": "2026-11-13T06:52:24.797Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 348,
-      "context": "backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}\n color={KEY_STATUS_BADGE_COLORS.noKey.text}\n maxWidth=\"none\"\n />\n <Text fontSize=\"13px\" color={globalColors.gray}>\n {t(\"Common:NoEncryptionKey\")}\n </Text>\n </div>\n );\n }",
+      "line_number": 367,
+      "context": "<div className={styles.noKeyBody}>\n <Text fontSize=\"16px\" fontWeight={700}>\n {t(\"Common:KeysNoKeyTitle\")}\n </Text>\n <Text fontSize=\"13px\" className={styles.settingHint} as=\"p\">\n {t(\"Common:NoEncryptionKey\")}\n </Text>\n <div className={styles.noKeyActions}>{noKeyActions}</div>\n </div>\n </div>\n <PublicRoomBar",
       "module": "/packages/client"
     },
     {

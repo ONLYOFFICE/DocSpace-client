@@ -33,7 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { aiAgentGetByIdHandler, aiAgentsHandler } from "./agents";
+import {
+  aiAgentGetByIdHandler,
+  aiAgentRoomInfoHandler,
+  aiAgentsHandler,
+} from "./agents";
 import {
   AI_ARBITER_PANEL_FOLDERS,
   AI_ARBITER_SESSION_ID,
@@ -95,6 +99,7 @@ import {
 
 export {
   aiAgentGetByIdHandler,
+  aiAgentRoomInfoHandler,
   aiAgentsHandler,
   aiDocumentAgentSettingsGetHandler,
   aiDocumentAgentSettingsPutHandler,

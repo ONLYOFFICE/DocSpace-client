@@ -67,6 +67,9 @@ import Scripts from "@/components/Scripts";
 import { TConfirmLinkParams } from "@/types";
 import { logger } from "@/../logger.mjs";
 
+// "fr", "pt-BR", "sr-Latn-RS", "ar-SA": the shape of every supported culture.
+const CULTURE_PATTERN = /^[a-z]{2,3}(-[A-Za-z0-9]{2,4}){0,2}$/;
+
 const LOGIN_NAMESPACES = [
   "Login",
   "Confirm",
@@ -165,8 +168,16 @@ export default async function RootLayout({
     settings.culture = cookieLng.value;
   }
 
+  // The culture an error page inherits from its confirmation link (see
+  // proxy.ts). A request can carry the header itself, and the value becomes a
+  // locale directory name, so only a culture-shaped value is taken.
+  const errorCulture = hdrs.get("x-error-culture");
+  const linkCulture =
+    errorCulture && CULTURE_PATTERN.test(errorCulture) ? errorCulture : "";
+
   const locale =
     queryParams?.culture ||
+    linkCulture ||
     (settings && typeof settings !== "string" ? settings.culture : "en");
 
   const translations = await loadTranslationsForLocale(locale || "en", {

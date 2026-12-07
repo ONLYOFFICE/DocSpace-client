@@ -105,6 +105,7 @@ import useProfileHeader from "SRC_DIR/pages/Profile/Section/Header/useProfileHea
 import { useContactsHeader } from "./useContacts";
 import { getWarningText } from "../getWarningText";
 import { AnalyzeResponsesButton } from "./sub-components/AnalyzeResponses";
+import { showsNavigationButton } from "./navigationButton";
 import KeyStateIndicator from "./sub-components/KeyStateIndicator";
 import PrivateSectionNote from "./sub-components/PrivateSectionNote";
 import { ChatToolbar } from "@onlyoffice/apps-ui-kit/ai-agent/chat-toolbar";
@@ -1451,19 +1452,24 @@ export default inject(
       externalShareApplyToRooms,
       externalShareApplyToDocuments,
       blockExistingLinksOnRestrict,
+      privateRoomLinks,
     } = filesStore.filesSettingsStore;
 
     const isExternalShareRestricted =
       isShareRestricted &&
       (isRoom ? externalShareApplyToRooms : externalShareApplyToDocuments);
 
-    const showNavigationButton = !!((!security?.CopySharedLink && !isArchive) ||
-    isPublicRoom ||
-    isSharedWithMeFolderRoot ||
-    isArchive ||
-    !isRootRooms
-      ? false
-      : security?.Read && isShared);
+    const showNavigationButton = showsNavigationButton({
+      canCopySharedLink: security?.CopySharedLink,
+      canRead: security?.Read,
+      isShared: !!isShared,
+      isArchive,
+      isPublicRoom,
+      isSharedWithMeFolderRoot,
+      isRootRooms,
+      isPrivate: selectedFolder?.private || isPrivacyFolder,
+      privateRoomLinks,
+    });
 
     return {
       currentClientView,

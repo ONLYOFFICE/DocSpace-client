@@ -111,6 +111,7 @@
   "SaveAsTemplate": "حفظ كقالب",
   "SaveAsTemplateToast": "تم حفظ قالب الغرفة <1>«{{title}}»</1>",
   "ScheduledTrashMove": "سيتم نقل {{date}} إلى {{sectionName}}",
+  "SearchInOpenFolder": "البحث في هذا المجلد",
   "SendByEmail": "ارسل بالبريد الإلكترونى",
   "ShareFolderAction": "مشاركة المجلد",
   "ShareFolderRoomDescription": "سيتم إنشاء غرفة جديدة وسيتم نسخ جميع محتويات المجلد المحدد هناك. وبعد ذلك، يمكنك دعوة مستخدمين آخرين للتعاون في الملفات الموجودة داخل الغرفة.",

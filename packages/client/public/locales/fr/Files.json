@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Enregistrer comme modèle",
   "SaveAsTemplateToast": "Modèle de salle <1>«{{title}}»</1> enregistré",
   "ScheduledTrashMove": "{{date}} sera déplacé vers {{sectionName}}",
+  "SearchInOpenFolder": "Rechercher dans ce dossier",
   "SendByEmail": "Envoyer par émail",
   "ShareFolderAction": "Partager le dossier",
   "ShareFolderRoomDescription": "Une nouvelle salle sera créée et tout le contenu du dossier sélectionné y sera copié. Vous pouvez ensuite inviter d'autres utilisateurs à collaborer sur les fichiers d'une salle.",

@@ -136,6 +136,24 @@ describe("getPluginRows", () => {
     ]);
   });
 
+  it("leaves out the empty date the server sends for a plugin never uploaded, as a system one", () => {
+    const uploadedOn = new Date("2026-11-24T10:12:00Z");
+
+    const rows = getPluginRows(
+      source({
+        loaded: [
+          loaded("drawio", { system: true, createOn: new Date("0001-01-01T00:00:00") }),
+          loaded("uploaded", { createOn: uploadedOn }),
+        ],
+        members: [
+          { ...member("theirs", "other-id"), createOn: new Date("0001-01-01T00:00:00") },
+        ],
+      }),
+    );
+
+    expect(rows.map((row) => row.createOn)).toEqual([undefined, uploadedOn, undefined]);
+  });
+
   it("leaves the caller's own plugins out of the members' list", () => {
     const rows = getPluginRows(
       source({ own: [api("mine")], members: [member("mine", ME)] }),

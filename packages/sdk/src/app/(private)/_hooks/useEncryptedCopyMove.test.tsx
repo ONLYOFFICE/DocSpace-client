@@ -51,8 +51,12 @@ const env = vi.hoisted(() => ({
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: { names?: string }) =>
-      options?.names ? `${key}:${options.names}` : key,
+    t: (key: string, options?: { names?: string; count?: number }) =>
+      options?.names
+        ? `${key}:${options.names}`
+        : options?.count !== undefined
+          ? `${key}:${options.count}`
+          : key,
   }),
 }));
 
@@ -61,7 +65,7 @@ vi.mock("@docspace/shared/context/encryption", () => ({
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
-  toastr: { error: vi.fn() },
+  toastr: { error: vi.fn(), success: vi.fn() },
 }));
 
 vi.mock("@docspace/shared/api/files", () => ({
@@ -203,6 +207,54 @@ describe("useEncryptedCopyMove", () => {
     ]);
     expect(env.uploadDecrypted).not.toHaveBeenCalled();
     expect(toastr.error).not.toHaveBeenCalled();
+  });
+
+  // Spec: private-rooms/sdk-surface, "SDK reports a copy of encrypted files as a copy"
+  describe("SDK reports a copy of encrypted files as a copy", () => {
+    const duplicate = () =>
+      act(() => actions.duplicateFile({ item: MEMO, roomId: 10, folderId: 10 }));
+
+    it("Duplicate in a private room", async () => {
+      await duplicate();
+
+      expect(toastr.success).toHaveBeenCalledTimes(1);
+      expect(toastr.success).toHaveBeenCalledWith("Common:FileCopiedCount:1");
+    });
+
+    it("Copy out of a private room: the plain upload reports it, the hook adds nothing", async () => {
+      await copyTo(30);
+
+      expect(env.uploadDecrypted).toHaveBeenCalledTimes(1);
+      expect(toastr.success).not.toHaveBeenCalled();
+    });
+
+    it("One file of several fails", async () => {
+      env.uploadFiles
+        .mockResolvedValueOnce({ ok: true })
+        .mockResolvedValueOnce({ ok: false });
+
+      await act(() =>
+        actions.copyFiles({
+          files: [MEMO, { ...MEMO, id: 8, title: "new.txt" }],
+          destFolderId: 21,
+          sourceRoomId: 10,
+          uploadDecrypted: env.uploadDecrypted,
+        }),
+      );
+
+      expect(toastr.success).toHaveBeenCalledWith("Common:FileCopiedCount:1");
+      expect(toastr.error).toHaveBeenCalledWith(
+        "Common:EncryptedCopyFailed:new.txt",
+      );
+    });
+
+    it("Nothing stored", async () => {
+      env.uploadFiles.mockResolvedValueOnce({ ok: false });
+
+      await duplicate();
+
+      expect(toastr.success).not.toHaveBeenCalled();
+    });
   });
 
   it("Unlock declined on a copy in the SDK", async () => {

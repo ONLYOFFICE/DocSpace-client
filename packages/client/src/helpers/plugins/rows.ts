@@ -66,7 +66,7 @@ export type TPluginRow = {
   createBy?: TAPIPlugin["createBy"];
   createByType?: TMemberPlugin["createByType"];
   createByIsOwner?: boolean;
-  createOn: Date;
+  createOn?: Date;
   enabled: boolean;
   cspDomains?: string;
   plugin?: TPlugin;
@@ -96,6 +96,9 @@ const toScopes = (scopes: string | string[] = []) =>
     .map((scope) => scope.trim())
     .filter(Boolean);
 
+const toCreateOn = (createOn?: Date) =>
+  createOn && new Date(createOn).getTime() > 0 ? createOn : undefined;
+
 const fromLoaded = (
   plugin: TPlugin,
   owner: TPluginOwner,
@@ -115,7 +118,7 @@ const fromLoaded = (
   homePage: plugin.homePage,
   scopes: toScopes(plugin.scopes),
   createBy: plugin.createBy,
-  createOn: plugin.createOn,
+  createOn: toCreateOn(plugin.createOn),
   enabled: plugin.enabled,
   cspDomains: plugin.cspDomains,
   plugin,
@@ -148,7 +151,7 @@ const fromApi = (
   homePage: plugin.homePage,
   scopes: toScopes(plugin.scopes),
   createBy: plugin.createBy,
-  createOn: plugin.createOn,
+  createOn: toCreateOn(plugin.createOn),
   enabled: plugin.enabled,
   cspDomains: plugin.cspDomains,
   isNotLoaded: false,

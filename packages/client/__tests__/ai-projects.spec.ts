@@ -955,9 +955,12 @@ test.describe("AI Chat section", () => {
       );
       await page.getByTestId("leave_room_modal_submit").click();
 
-      await expect(page.getByTestId("toast-content")).toContainText(
-        "You have left the agent",
-      );
+      // The read-only notice of a Member's agent may still be on the screen.
+      await expect(
+        page
+          .getByTestId("toast-content")
+          .filter({ hasText: "You have left the agent" }),
+      ).toBeVisible();
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(AI_ROOMS_URL);

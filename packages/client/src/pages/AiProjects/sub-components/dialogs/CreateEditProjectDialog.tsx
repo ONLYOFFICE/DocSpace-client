@@ -72,6 +72,7 @@ import type { TRoomTagsParams } from "@docspace/shared/utils/rooms";
 import { createRandomTagId } from "@docspace/shared/utils/random";
 import { StyledParam } from "SRC_DIR/components/CreateEditDialogParams/StyledParam";
 import ChangeRoomOwner from "SRC_DIR/components/ChangeRoomOwner";
+import { ByokBadge } from "SRC_DIR/components/ByokBadge";
 import AvatarEditorDialog from "SRC_DIR/components/dialogs/AvatarEditorDialog";
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
 import { errorMessage, isPaymentRequired } from "SRC_DIR/store/AiProjectsStore";
@@ -79,7 +80,7 @@ import { useStore } from "SRC_DIR/store/useStore";
 
 import { coverLogo, uploadedLogo } from "../list/ProjectLogo";
 import { SourceRoomLogo } from "../project/RoomItem";
-import { isTagBeingTyped, savedProjectProfileId } from "../../utils";
+import { hasByokProvider, isTagBeingTyped, savedProjectProfileId } from "../../utils";
 import AgentRoomsSelector, { type TAgentRoomType } from "./AgentRoomsSelector";
 import styles from "./CreateEditProjectDialog.module.scss";
 
@@ -110,6 +111,18 @@ const logoCrop = (file: File, { x, y, zoom }: TIcon) =>
 type TRoomType = TAgentRoomType;
 
 const MAX_TITLE = 170;
+
+const profileLabel = (profile: { name: string }) =>
+  hasByokProvider(profile) ? (
+    <Text as="span" fontSize="inherit" fontWeight="inherit" className={styles.modelOption}>
+      <Text as="span" fontSize="inherit" fontWeight="inherit" truncate className={styles.modelName}>
+        {profile.name}
+      </Text>
+      <ByokBadge />
+    </Text>
+  ) : (
+    profile.name
+  );
 
 const ROOM_ICONS: Record<TRoomType, "instructionsRoom.svg" | "knowledgeRoom.svg"> = {
   [INSTRUCTIONS_ROOM_TYPE]: "instructionsRoom.svg",
@@ -266,10 +279,10 @@ const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogPr
   // edited without a model of its own keeps none until one is picked.
   const profileOptions = React.useMemo<TOption[]>(
     () => [
-      ...(portalProfile ? [{ key: portalProfile.id, value: portalProfile.id, label: portalProfile.name }] : []),
+      ...(portalProfile ? [{ key: portalProfile.id, value: portalProfile.id, label: profileLabel(portalProfile) }] : []),
       ...chatProfiles
         .filter((profile) => profile.id !== portalProfile?.id)
-        .map((profile) => ({ key: profile.id, value: profile.id, label: profile.name })),
+        .map((profile) => ({ key: profile.id, value: profile.id, label: profileLabel(profile) })),
     ],
     [chatProfiles, portalProfile],
   );

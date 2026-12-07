@@ -157,7 +157,7 @@ describe("useDownloadActions in a private room", () => {
     root = null;
   });
 
-  it("Folder in a private room: refused from its menu and the header menu", async () => {
+  it("Selection holding a folder: a folder alone is refused before any request", async () => {
     render();
 
     await act(async () => {

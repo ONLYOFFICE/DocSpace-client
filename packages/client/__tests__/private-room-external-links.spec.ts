@@ -631,7 +631,9 @@ test.describe("External links of encrypted rooms: the member who manages links",
 
     await expect.poll(() => linksHandle.getLinks().length).toBe(1);
     await expect(panel).toBeHidden();
-    await page.waitForLoadState("networkidle");
+    // A second link would follow at once; "networkidle" waits for requests
+    // that have nothing to do with it and does not always come.
+    await page.waitForTimeout(1500);
     expect(linksHandle.getLinks()).toHaveLength(1);
   });
 
@@ -663,7 +665,10 @@ test.describe("External links of encrypted rooms: the member who manages links",
     );
     const toggle = page.getByTestId("private_room_links_toggle");
     await expect(toggle.locator("input")).toBeChecked();
-    await page.getByText("External links of encrypted rooms", { exact: true }).click();
+    await expect(
+      page.getByText("External links of encrypted rooms", { exact: true }),
+    ).toBeVisible();
+    await toggle.getByText("Enable", { exact: true }).click();
 
     expect((await sent).postDataJSON()).toEqual({ set: false });
     await expect(toggle.locator("input")).not.toBeChecked();

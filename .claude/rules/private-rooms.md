@@ -17,17 +17,26 @@ paths:
   - "packages/client/__tests__/private-room*.spec.ts"
   - "packages/client/__tests__/keys-management*.spec.ts"
   - "packages/client/__tests__/encrypted-file-ui.spec.ts"
+  - "packages/client/src/pages/PrivateLink/**"
+  - "packages/client/config/plugins/private-link-policy*"
+  - "packages/shared/utils/privateLinkPage.ts"
+  - "packages/shared/__mocks__/handlers/privacyroom/**"
+  - "packages/sdk/__tests__/e2e/private/**"
+  - "packages/doceditor/__tests__/private-room-editor.spec.ts"
   - "packages/doceditor/src/hooks/useFileEncryptionKeys.ts"
   - "packages/doceditor/src/components/EncryptionProviderWrapper.tsx"
   - "packages/sdk/src/app/(private)/**"
-  - "openspec/**"
+  - "openspec/specs/private-rooms/**"
+  - "openspec/changes/*private-rooms*/**"
+  - "openspec/changes/archive/*private-rooms*/**"
 ---
 
 # Private rooms are developed spec-first (OpenSpec)
 
-Private (end-to-end encrypted) rooms are the one feature of this repo managed
-with OpenSpec. The behaviour that exists on the branch is written down as
-main specs, and every planned change is a change folder:
+Private (end-to-end encrypted) rooms are developed through OpenSpec changes
+(the main specs of the rest of the product: `.claude/rules/openspec.md`). The
+behaviour that exists on the branch is written down as main specs, and every
+planned change is a change folder:
 
 - `openspec/specs/private-rooms/<capability>/spec.md` — current truth, one
   file per capability (feature-gating, encryption-core, key-management,
@@ -36,20 +45,20 @@ main specs, and every planned change is a change folder:
   SHALL NOT, so do not "fix" one without a change that modifies the spec.
 - `openspec/changes/<change>/` — proposal, delta specs, design, tasks for
   work that is not on the branch yet. `openspec list` shows them.
-- `openspec/config.yaml` — project context and artifact rules the `/opsx:*`
+- `openspec/config.yaml` — project context and artifact rules the `/openspec-*`
   commands apply.
 
 Workflow:
 
 1. Before touching code under the paths above, read the owning spec and run
    `openspec list` to see whether a change already covers the work.
-2. New work starts with `/opsx:propose <name>` (planning only), is
-   implemented with `/opsx:apply`, and ends with `/opsx:archive`, which
+2. New work starts with `/openspec-propose <name>` (planning only), is
+   implemented with `/openspec-apply-change`, and ends with `/openspec-archive-change`, which
    merges the delta into the main spec. Do not edit main specs by hand to
    describe behaviour that is not on the branch yet.
 3. A bug fix that changes observable behaviour still goes through a change,
    even a small one; a pure refactor sets `skip_specs: true`.
-4. `npx -y @fission-ai/openspec@latest validate --all --strict` must pass
+4. `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` must pass
    before a push that touches `openspec/`. The pre-push gate runs it for such
    a push with the version pinned in `lefthook.yml` (see CLAUDE.md, "Git
    hooks"); run it yourself before committing a task so the push does not

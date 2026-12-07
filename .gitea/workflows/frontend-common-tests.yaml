@@ -515,7 +515,9 @@ jobs:
           path: all-blob-reports
           merge-multiple: true
       - name: Merge reports
-        run: npx -y @playwright/test@1.58.1 merge-reports --reporter html ./all-blob-reports
+        run: |
+          npx -y @playwright/test@1.65.2 merge-reports --reporter html ./all-blob-reports
+          test -f playwright-report/client/index.html
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/client
           PLAYWRIGHT_HTML_OPEN: never

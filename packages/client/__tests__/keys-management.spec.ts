@@ -838,15 +838,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     ]);
   });
 
-  test("Delete warning naming a room keeps its buttons inside the dialog", async ({
-    page,
-    mockRequest,
-    baseUrl,
-  }) => {
+  const roomWithOwnFile = (title: string) => {
     const roomId = 9460;
-    const title = "Quarterly board minutes and budget review ".repeat(4).trim();
-    mockRequest.use(
-      ...oneKey(),
+    return [
       privateRoomListHandler(TEST_PORT, { roomId, title }),
       ...encryptedFilesHandlers(TEST_PORT, {
         roomId,
@@ -866,11 +860,23 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
           },
         ],
       }),
-    );
+    ];
+  };
+
+  const affectedRoomsText = (title: string) =>
+    `You will no longer be able to open the files of these encrypted rooms: ${title}`;
+
+  test("Delete warning naming a room keeps its buttons inside the dialog", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const title = "Quarterly board minutes and budget review ".repeat(4).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
     const dialog = await openDeleteWarning(
       page,
       baseUrl,
-      `You will no longer be able to open the files of these encrypted rooms: ${title}`,
+      affectedRoomsText(title),
     );
 
     const footer = dialog.locator(".modal-footer");
@@ -879,6 +885,33 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
       dialogBox.y + dialogBox.height,
     );
+  });
+
+  test("Delete warning naming many rooms keeps the dialog on the screen", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const viewport = { width: 1280, height: 700 };
+    await page.setViewportSize(viewport);
+    const title = "Quarterly board minutes and budget review ".repeat(60).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      affectedRoomsText(title),
+    );
+
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
+    expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(viewport.height);
+    await expect(
+      dialog.getByRole("button", { name: "Confirm", exact: true }),
+    ).toBeInViewport();
   });
 });
 

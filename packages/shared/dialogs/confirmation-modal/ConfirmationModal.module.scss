@@ -38,3 +38,8 @@
   flex-direction: column;
   gap: 12px;
 }
+
+.details {
+  max-height: 30vh;
+  overflow-y: auto;
+}

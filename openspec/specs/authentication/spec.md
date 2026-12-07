@@ -112,9 +112,25 @@ Signing out in one tab SHALL end the session in the other tabs of the portal.
 
 ### Requirement: Confirmation links
 
-Every confirmation page SHALL first check its link. An invalid link SHALL show `Common:InvalidLink`, an expired one
-`Common:LinkExpired`, a link over the paid users limit `Common:QuotaPaidUserLimitError`; an invitation link that expired
-or is over quota SHALL open its own error page.
+Every confirmation page SHALL first check its link. An invalid link SHALL open the invalid link page
+(`Common:InvalidLink`), as SHALL an unblock link the server refuses on Unblock, even on a blocked or deactivated
+portal. An expired link SHALL show `Common:LinkExpired`, a link over the paid users limit
+`Common:QuotaPaidUserLimitError`; an invitation link that expired or is over quota SHALL open its own error page.
+
+#### Scenario: Invalid link
+
+- **WHEN** a person opens a confirmation link the server reports as invalid
+- **THEN** the invalid link page opens
+
+#### Scenario: Unblock link refused on Unblock
+
+- **WHEN** the server refuses an unblock link after the person presses Unblock
+- **THEN** the invalid link page opens
+
+#### Scenario: Invalid link on a blocked portal
+
+- **WHEN** a person opens an invalid unblock link on a blocked portal
+- **THEN** the invalid link page stays open instead of the unavailable page
 
 #### Scenario: Expired password link
 

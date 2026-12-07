@@ -54,7 +54,11 @@ const mocks = vi.hoisted(() => ({
   setRoomSecurity: vi.fn(),
   getRoomSecurityInfo: vi.fn(),
   toastr: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
-  inviteInput: null as null | { setAddUsersPanelVisible: (v: boolean) => void },
+  inviteInput: null as null | {
+    setAddUsersPanelVisible: (v: boolean) => void;
+    setUsersList: (users: { id: string }[]) => void;
+    missingKeyIds: Set<string>;
+  },
   peopleSelector: null as null | {
     onSubmit: (users: object[], access: { access: number }) => void;
     getItemMarks?: (
@@ -804,6 +808,38 @@ describe("People without a key are marked before the invitation is sent", () => 
       "bob",
     ]);
     expect(marks?.bob).toEqual(NO_KEY_MARK);
+  });
+
+  // Spec: private-rooms/room-membership, "The search list of the invite panel marks a person without a key"
+  it("Person without a key found", async () => {
+    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+
+    act(() => mocks.inviteInput?.setUsersList(people));
+
+    await waitFor(() =>
+      expect(Array.from(mocks.inviteInput!.missingKeyIds)).toEqual(["bob"]),
+    );
+  });
+
+  it("Request fails: the search list marks nobody", async () => {
+    mocks.getRoomCandidateKeys.mockImplementation(async () => {
+      throw new Error("500");
+    });
+    renderInviteFromList(privateRoomDto({ id: ROOM_ID, title: "Pirate room" }));
+
+    act(() => mocks.inviteInput?.setUsersList(people));
+
+    await waitFor(() => expect(mocks.getRoomCandidateKeys).toHaveBeenCalled());
+    expect(Array.from(mocks.inviteInput!.missingKeyIds)).toEqual([]);
+  });
+
+  it("Room that is not private: the search list reads no key", async () => {
+    renderInviteFromList(roomDto({ id: ROOM_ID }));
+
+    act(() => mocks.inviteInput?.setUsersList(people));
+
+    expect(mocks.getRoomCandidateKeys).not.toHaveBeenCalled();
+    expect(Array.from(mocks.inviteInput!.missingKeyIds)).toEqual([]);
   });
 
   it("Person with a key", async () => {

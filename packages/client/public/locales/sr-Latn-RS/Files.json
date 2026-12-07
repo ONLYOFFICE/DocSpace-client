@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Sačuvaj kao šablon",
   "SaveAsTemplateToast": "Šablon sobe <1>«{{title}}»</1> sačuvan",
   "ScheduledTrashMove": "{{date}} će biti premešten u {{sectionName}}",
+  "SearchInOpenFolder": "Pretraga u ovoj fascikli",
   "SendByEmail": "Pošalji putem email-a",
   "ShareFolderAction": "Deli folder",
   "ShareFolderRoomDescription": "Nova soba će biti kreirana i sav sadržaj izabranog foldera će biti kopiran tamo. Nakon toga, možete pozvati druge korisnike da sarađuju na datotekama u sobi.",

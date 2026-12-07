@@ -43,6 +43,7 @@ import {
 } from "@docspace/shared/utils/common";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 import config from "PACKAGE_FILE";
 import i18n from "../../i18n";
 
@@ -141,13 +142,26 @@ export function openDocEditorImpl(
   fillForm = false,
   targetWindow: Nullable<Window> = null,
 ) {
-  const { openOnNewPage, isEncryptedEditingAvailable } =
+  const { openOnNewPage, isEncryptedEditingAvailable, extsWebEncrypt } =
     self.filesSettingsStore;
   const item = self.files.find((f) => f.id === id);
 
   // Spec: private-rooms/editor-integration, "Document Server capability check before opening"
   if (item?.encrypted && !isEncryptedEditingAvailable) {
     toastr.info(i18n.t("Common:PrivateRoomEditorNotSupported"));
+    return;
+  }
+
+  // Spec: private-rooms/file-operations, "Only formats the editor opens encrypted are opened"
+  const openRefusal = item?.encrypted
+    ? getEncryptedOpenRefusal(item, extsWebEncrypt)
+    : null;
+  if (openRefusal) {
+    toastr.info(
+      openRefusal === "convert"
+        ? i18n.t("Common:PrivateRoomConvertNotSupported")
+        : i18n.t("Common:PrivateRoomFormatNotSupported"),
+    );
     return;
   }
 

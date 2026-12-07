@@ -25,7 +25,7 @@ The system SHALL let a user with no key generate one from the Keys management ta
 - **THEN** Common:EncryptionKeysLoadFailed is shown with Common:TryAgain, no generate or import action is offered, and no key is registered until a reload of the list answers with an empty list
 
 ### Requirement: Passphrase strength gate
-The system SHALL require a new passphrase of at least 12 characters, show its strength as a grade, and SHALL refuse passphrases that match a common pattern (keyboard rows, sequences, brand names), at key creation, after a recovery with the recovery phrase and at a passphrase change alike. The strength line SHALL show the grade alone and SHALL NOT advise adding a capital letter, a digit or a punctuation character.
+The system SHALL require a new passphrase of at least 12 characters, show its strength as a grade, and SHALL refuse passphrases that match a common pattern (keyboard rows, sequences, brand names), at key creation, after a recovery with the recovery phrase and at a passphrase change, naming that refusal as the error of the passphrase field in each. The strength line SHALL show the grade alone and SHALL NOT advise adding a capital letter, a digit or a punctuation character.
 
 #### Scenario: Too short
 - **WHEN** the user enters an 11-character passphrase
@@ -34,6 +34,10 @@ The system SHALL require a new passphrase of at least 12 characters, show its st
 #### Scenario: Common pattern
 - **WHEN** the user enters a passphrase built from a keyboard row or the product name
 - **THEN** it is rejected as weak even if it is long enough
+
+#### Scenario: Common pattern at key creation
+- **WHEN** the user enters a passphrase of 12 or more characters built from a common pattern, such as one holding "admin", in the key setup dialog
+- **THEN** the passphrase field is marked invalid with Common:PassphraseCommonPattern as its error, and Common:ContinueButton stays disabled
 
 #### Scenario: Passphrase change
 - **WHEN** the user enters a new passphrase built from a common pattern in the passphrase change dialog
@@ -250,11 +254,19 @@ The system SHALL let the user re-seal their key under a new passphrase after pro
 - **THEN** the page that made the change unlocks with the new passphrase and refuses the old one, without a reload
 
 ### Requirement: Recover with the recovery phrase
-The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase.
+The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase. Once the key is sealed under the new passphrase the system SHALL remove the remembered record of this device, as a passphrase change does.
 
 #### Scenario: Recovery
 - **WHEN** the user enters the correct phrase and a new passphrase
 - **THEN** the identity is unlocked and sealed under the new passphrase
+
+#### Scenario: Recovery on a remembered device
+- **WHEN** the user recovers with the phrase on a device that is remembered
+- **THEN** the remembered record is removed from this device, and after the key is locked the next encrypted operation asks for the new passphrase or a passkey
+
+#### Scenario: Recovery that fails to store the key
+- **WHEN** the server refuses the key sealed under the new passphrase
+- **THEN** the remembered record is kept
 
 ### Requirement: Delete a key
 The system SHALL delete a registered key only after a warning (Common:DeleteKeyWarning) that lists the private rooms in which the user holds file access entries, all of which become unreadable without the user's only key, followed by passphrase confirmation, confirming with Common:EncryptionKeyDeleted. The confirm action SHALL wait for the list; when the rooms cannot be listed, the warning is shown without it.
@@ -639,23 +651,27 @@ The system SHALL show on the backup and restore settings pages, while private ro
 - **THEN** no private-rooms notice is shown
 
 ### Requirement: Keys management tab follows the Private section
-The system SHALL show the Keys management tab (Common:KeysManagement) in the profile, and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab when an administrator switches the E2E rooms app off, so they can still unlock, export, change and reset their key.
+The system SHALL show the Keys management tab (Common:KeysManagement) in the profile, and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
 
 #### Scenario: Section available
 - **WHEN** a user opens their profile while the Private section is available
 - **THEN** the Keys management tab is shown and `/profile/keys-management` opens it
 
 #### Scenario: App off, no key
-- **WHEN** a user without an encryption key opens their profile on a standalone portal where the E2E rooms app is off
+- **WHEN** a user without an encryption key opens their profile on a portal where the E2E rooms app is off
 - **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
 
 #### Scenario: App off, key held
-- **WHEN** a user who holds an encryption key opens their profile on a standalone portal where the E2E rooms app is off
+- **WHEN** a user who holds an encryption key opens their profile on a portal where the E2E rooms app is off
 - **THEN** the Keys management tab is shown and its actions work as with the app on
 
 #### Scenario: Guest
-- **WHEN** a guest opens their profile, with the Private section available or with a key stored for the account
+- **WHEN** a guest opens their profile, with the Private section available, or with a key that an account made a guest by an earlier server still holds
 - **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+
+#### Scenario: User turned into a guest
+- **WHEN** a user who held an encryption key is turned into a guest and opens their profile
+- **THEN** the account holds no key, belongs to no private room, and no Keys management tab is shown
 
 ### Requirement: Key generation is withheld from guests
 The system SHALL NOT let a guest start key generation, from the profile or from private room creation, in the client or in the SDK, since the server refuses every key write of a guest.
@@ -1041,7 +1057,7 @@ The system SHALL say, when it asks to confirm closing key setup on the recovery 
 - **THEN** the dialog closes at once and no confirmation is asked
 
 ### Requirement: Key state is shown in the header of a private room
-The system SHALL show in the header of a private room, and of a folder inside one, an indicator of the state of the user's key with a text, Common:KeyUnlocked or Common:KeyLocked. The state SHALL NOT be told by colour or icon alone. The indicator SHALL NOT be shown to a user without a key or while the key list is not known.
+The system SHALL show in the header of a private room, and of a folder inside one, an indicator of the state of the user's key with a text, Common:KeyUnlocked or Common:KeyLocked. The state SHALL NOT be told by colour alone. When the header is too narrow for the text, the indicator SHALL show its icon only, keep the text as its accessible name and tooltip, and SHALL NOT be cut by the edge of the header. The indicator SHALL NOT be shown to a user without a key or while the key list is not known.
 
 #### Scenario: Unlocked key
 - **WHEN** a user with an unlocked key opens a private room
@@ -1050,6 +1066,10 @@ The system SHALL show in the header of a private room, and of a folder inside on
 #### Scenario: Key locks while the room is open
 - **WHEN** the key is locked by the idle timeout or by Common:LockNow while the room is open
 - **THEN** the indicator shows Common:KeyLocked without a page reload
+
+#### Scenario: Narrow header
+- **WHEN** a private room is open in a header too narrow for the text of the indicator, as with the Info panel open on a small screen
+- **THEN** the indicator shows its icon only, whole, with Common:KeyLocked or Common:KeyUnlocked as its accessible name and tooltip, and the navigation button truncates its label
 
 #### Scenario: User without a key
 - **WHEN** a user whose key list holds no key, or is not known, opens a private room
@@ -1131,7 +1151,7 @@ The system SHALL keep the file list of a private room under the locked-key block
 - **THEN** the names are replaced by the names as stored, and no decrypted name is left on the page under a blur or another style
 
 ### Requirement: Key state indicator is coloured by the state
-The system SHALL draw the key state indicator as a rounded pill filled with a colour that follows the state of the key: the green of the portal while the key is unlocked, the warning colour of the theme while it is locked. The text and the icon of the indicator SHALL have the text colour of the portal's badges, in the light and in the dark theme. The icon SHALL be the same in both states.
+The system SHALL draw the key state indicator as a rounded pill filled with a colour that follows the state of the key: the green of the portal while the key is unlocked, the warning colour of the theme while it is locked. The text and the icon of the indicator SHALL have the text colour of the portal's badges, in the light and in the dark theme. The icon SHALL follow the state: an open padlock while the key is unlocked, a closed one while it is locked.
 
 #### Scenario: Unlocked and locked differ
 - **WHEN** the key is locked while a private room is open
@@ -1143,7 +1163,7 @@ The system SHALL draw the key state indicator as a rounded pill filled with a co
 
 #### Scenario: Same icon
 - **WHEN** the state of the key changes
-- **THEN** the icon of the indicator stays the same
+- **THEN** the indicator keeps its padlock, which opens or closes together with the text
 
 ### Requirement: Recovery phrase words are shown as numbered tiles
 The system SHALL show each word of the recovery phrase in a tile of its own with its number, the tiles read row by row in the order of the phrase: four in a row on a wide screen and two on a phone. No word SHALL be cut or wrapped. A selection copied by hand SHALL hold the words alone, in order, without the numbers.
@@ -1195,7 +1215,7 @@ The system SHALL show an icon before each of the three terms of the explanation 
 - **THEN** it reads the three titles and their descriptions and nothing for the icons
 
 ### Requirement: The question that closes key setup names key setup
-The system SHALL title the confirmation asked when key setup is closed with Common:KeySetupDiscardTitle and SHALL label its confirming action Common:KeySetupDiscardConfirm. The other key dialogs SHALL keep Common:UnsavedChanges and Common:CloseMenu.
+The system SHALL title the confirmation asked when key setup is closed with Common:KeySetupDiscardTitle and SHALL label its confirming action Common:KeySetupDiscardConfirm. The other key dialogs SHALL keep Common:UnsavedChanges and SHALL label the confirming action Common:CloseButton.
 
 #### Scenario: Closed on the recovery phrase step
 - **WHEN** the user closes key setup while the recovery phrase is shown
@@ -1207,7 +1227,7 @@ The system SHALL title the confirmation asked when key setup is closed with Comm
 
 #### Scenario: Passphrase change dialog
 - **WHEN** the user closes the passphrase change dialog after typing
-- **THEN** the confirmation is titled Common:UnsavedChanges and is confirmed with Common:CloseMenu
+- **THEN** the confirmation is titled Common:UnsavedChanges and is confirmed with Common:CloseButton
 
 ### Requirement: Keys management opens with an introduction
 The system SHALL show at the top of Keys management the sentence Common:KeysManagementIntro, which says what the encryption key, the passphrase and the recovery phrase are for. The sentence SHALL be shown whether the user holds a key or not.

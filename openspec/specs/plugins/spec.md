@@ -1,0 +1,222 @@
+# plugins Specification
+
+## Purpose
+
+Defines how the web client manages web plugins on the Plugin SDK page of Developer Tools: the workspace plugins, the
+plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
+Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
+the main button, the sidebar, the profile, the info panel and the Home page, the files and events it handles, the
+dialogs and selectors it opens, and who sees each of its entries.
+
+Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
+switching, stored settings, deletion, change events) and, for personal plugins, the open server change
+`personal-web-plugins` (`../server/openspec/changes/personal-web-plugins/specs/plugins`). Operations called:
+`getWebPlugins`, `getWebPlugin`, `addWebPluginFromFile`, `updateWebPlugin`, `deleteWebPlugin` (all but `getWebPlugin`
+with `personal=true` for one's own plugins), `getMembersWebPlugins`, `setMemberWebPlugin`, `deleteMemberWebPlugin`.
+
+Out of scope: the plugin SDK package itself; the profile menu's placement of plugin entries (`app-shell`); who reaches
+the settings and Developer Tools (`user-type-permissions`, `access-settings`).
+
+Implementation: the Plugin SDK page of `categories/developer-tools`, the Plugins tab of `categories/integration`, the
+plugin store and `packages/client/src/helpers/plugins` of the client.
+
+## Requirements
+
+### Requirement: The plugins page
+
+The Plugin SDK page SHALL list in one table an administrator's workspace plugins, their own and the members' ones with
+their authors, and a member who is not an administrator only their own. The table SHALL be sorted by name by default
+and re-sorted by its Name, Author, Access and Modified columns, Access putting workspace plugins before personal ones;
+it SHALL keep the columns chosen in its settings after a reload and show a plugin's description while its name is
+focused or hovered.
+
+#### Scenario: A member's own list
+
+- **WHEN** a member who is not an administrator opens the Plugin SDK page
+- **THEN** only the plugins they added for themselves are listed, with no workspace plugin
+
+### Requirement: Uploading a plugin
+
+Where uploads are allowed, an administrator and, while personal plugins are on, any member but a guest SHALL upload a
+`.zip` by button or drop; other files SHALL be refused (`Common:NotSupportedFormat`). An administrator SHALL choose
+the workspace or Personal, with no choice while personal plugins are off or the archive has no readable manifest; a
+member's upload SHALL be for them alone. Where the AI chat makes plugins, Create with AI SHALL take the upload
+button's place, upload left as a link.
+
+#### Scenario: Personal upload by an administrator
+
+- **WHEN** an administrator uploads a plugin package and chooses Personal
+- **THEN** the plugin is installed for the administrator alone and listed among their own plugins
+
+### Requirement: Upload results
+
+An upload SHALL report success (`PluginLoadedSuccessfully`), a failed load (`PluginLoadFailed`), a failed
+initialization (`PluginInitFailed`) or an incompatible SDK version (`PluginIsNotCompatible`). Before an
+administrator's choice of who uses a plugin, the dialog SHALL warn that the choice cannot be changed later
+(`UploadPluginAccessWarning`).
+
+#### Scenario: Upload
+
+- **WHEN** an administrator uploads a plugin package where uploads are allowed
+- **THEN** the plugin appears in the list
+
+### Requirement: Switching, configuring and deleting a plugin
+
+Only an administrator SHALL switch, set up and delete workspace plugins, deleting where the installation allows it
+and a system plugin only on a server installation; a member SHALL manage their own. Switching a workspace or a member's
+plugin SHALL be confirmed, one's own not. Settings SHALL be offered for a plugin that declares them and is on, saved
+and shown again on reopening; deletion SHALL be confirmed (`DeletePluginDescription`). A switch in another session
+SHALL apply here.
+
+#### Scenario: Saved settings
+
+- **WHEN** an administrator changes a plugin's settings, saves and reopens the dialog
+- **THEN** the dialog shows the saved values
+
+### Requirement: Personal plugins
+
+A member's own plugins SHALL load for them alone while personal plugins are on; like every plugin, none SHALL load once
+the paid period is over. A workspace plugin with the same name or global SHALL shadow one: shown off with a note
+naming the workspace plugin's version or that it is off, not switchable or set up, but deletable; deleting that
+workspace plugin SHALL bring it back. A change made in another tab SHALL apply here, new domains asking for a reload.
+
+#### Scenario: Shadowed by a workspace plugin
+
+- **WHEN** a workspace plugin takes the name of a plugin a member added for themselves
+- **THEN** the member's plugin is shown off, cannot be switched on, and can still be deleted
+
+### Requirement: Members' plugins for an administrator
+
+While personal plugins are on, an administrator SHALL see the members' plugins with their authors, switch one that no
+workspace plugin shadows off or on for that member alone and delete it after a confirmation naming the plugin and the
+member, with no settings offered. The list SHALL be read again when a member's plugin changes elsewhere or the connection returns, and a
+refused change SHALL leave what the server has.
+
+#### Scenario: Switching a member's plugin
+
+- **WHEN** an administrator switches off a member's plugin and confirms
+- **THEN** the plugin is off for that member, and the same plugin name of another member is left as it is
+
+### Requirement: Broken plugins
+
+A plugin that fails to load SHALL stay in the list marked with an icon whose tooltip names the cause; it SHALL be
+switched off but not back on; its information SHALL report the failure, and its menu SHALL offer deletion but not
+its settings. A plugin whose initialization fails SHALL be marked but stay switchable, and the mark SHALL survive
+switching it off and on until a start succeeds. A broken plugin SHALL add nothing to the client.
+
+#### Scenario: Missing package
+
+- **WHEN** a plugin's bundle imports a package the portal does not provide
+- **THEN** the plugin is listed with a load-error icon naming that package
+
+### Requirement: Language of a plugin
+
+A plugin's name and description SHALL follow the user's language where the plugin translates them, taking another
+region of that language before falling back to the texts of its manifest.
+
+#### Scenario: Unsupported language
+
+- **WHEN** a user whose language the plugin does not translate opens the plugins page
+- **THEN** the plugin's name and description are shown in English
+
+#### Scenario: Another region of the language
+
+- **WHEN** the interface language is a region the plugin does not translate and it translates another region of it
+- **THEN** the plugin's name and description are shown in that other region's texts
+
+### Requirement: Who sees a plugin's entries
+
+An entry of a plugin SHALL be shown only to the user types it lists and, when it lists users or groups, only to those
+users and members of those groups; an empty list SHALL show it to nobody, and an entry SHALL be withheld while no user
+is loaded. Entries of several plugins SHALL be ordered by plugin name, numbers compared as numbers.
+
+#### Scenario: Outside the lists
+
+- **WHEN** a user who is neither listed nor in a listed group opens the client
+- **THEN** none of that plugin's restricted entries are shown
+
+### Requirement: Context menu and main button entries
+
+A plugin SHALL add entries to the context menu of the file types it names, nested under More options when it gives
+children, and group actions SHALL appear only when several items are selected. It SHALL add entries, also nested, to
+a More submenu of the main button.
+
+#### Scenario: Group action
+
+- **WHEN** a user selects several files and opens the context menu
+- **THEN** the plugin's group action is offered, and it is not offered for a single file
+
+### Requirement: Sidebar entries and plugin pages
+
+A plugin SHALL add buttons and navigation items to the sidebars of the sections it names, open its page from an item
+or by its address, mark the open item, and SHALL NOT be reachable from a section it does not appear in or by an
+unknown item. Its widget SHALL sit above the navigation, one per sidebar by plugin name, and in a collapsed sidebar
+open from its icon.
+
+#### Scenario: Unknown item
+
+- **WHEN** a user opens a plugin page address with an item key no plugin owns
+- **THEN** the client navigates away from the plugin route
+
+### Requirement: Profile entries
+
+A plugin SHALL add entries to the profile menu, a tab to the profile after the portal's own that opens by its address
+once plugins load, and rows to the profile card after the portal's own; an address of a tab no plugin owns SHALL open
+the Login tab.
+
+#### Scenario: Plugin tab by address
+
+- **WHEN** a user opens the address of a plugin's profile tab
+- **THEN** the tab opens once the plugins have loaded
+
+### Requirement: Info panel tabs
+
+A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen.
+
+#### Scenario: Image tab
+
+- **WHEN** a user opens the info panel of a document
+- **THEN** a plugin tab meant for images is not shown
+
+### Requirement: Files and events a plugin handles
+
+A plugin SHALL handle a click on the file types it registers instead of the client, take part in the media viewer for
+the media it registers, and receive the portal events it listens to, such as file and room creation.
+
+#### Scenario: Click on a registered file type
+
+- **WHEN** a user clicks a PDF file that a plugin registered
+- **THEN** the plugin's action runs instead of the client's
+
+### Requirement: What a plugin can show
+
+A plugin SHALL be able to open dialogs and a create dialog, the base, file, room, group and user selectors, an
+embedded page that exchanges messages with the client, a floating progress of its operations, and toasts; to call the
+portal API; and to navigate the client and open the info panel.
+
+#### Scenario: Room selector
+
+- **WHEN** a plugin opens the room selector and the user picks a room and submits
+- **THEN** the plugin receives the room and the selector closes
+
+### Requirement: Entries on the Home page
+
+A plugin's navigation item with a card SHALL join the apps block of the Home page and open its page or run its own
+action, and its widget SHALL be a Home page block; both SHALL follow the plugin's access lists, and a disabled plugin
+SHALL add nothing.
+
+#### Scenario: Disabled plugin
+
+- **WHEN** an administrator switches a plugin off
+- **THEN** its card and widget leave the Home page
+
+### Requirement: Plugin samples on the Integration tab
+
+The Plugins tab of Integration SHALL link to the Plugin SDK page and to the SDK documentation, offer no upload, and
+list the sample plugins the installation ships, each with its icon, version and description; Go to repo SHALL be
+offered only for a sample whose homepage is an http or https address and open it in a new tab.
+
+#### Scenario: Sample repository
+
+- **WHEN** a user presses Go to repo on a sample plugin
+- **THEN** the sample's repository opens in a new tab

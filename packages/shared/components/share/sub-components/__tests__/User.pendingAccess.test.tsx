@@ -33,6 +33,24 @@ const renderRow = (props: Partial<UserProps> = {}) =>
     />,
   );
 
+// Spec: private-rooms/room-membership, "A member without a key is marked in the members list"
+describe("Members row: member without a key", () => {
+  it("Member who reset the key: the mark is a text described by the hint", () => {
+    renderRow({ hasNoKey: true });
+
+    expect(screen.getByText("Common:NoKey")).toHaveAttribute(
+      "title",
+      "Common:NoEncryptionKeyMarkHint",
+    );
+  });
+
+  it("Member with a key", () => {
+    renderRow();
+
+    expect(screen.queryByText("Common:NoKey")).toBeNull();
+  });
+});
+
 describe("Members row: pending access", () => {
   it("exposes the state without the drawn separator and names the retry after the member", () => {
     renderRow({ isAccessPending: true, onRetryAccess: () => Promise.resolve() });

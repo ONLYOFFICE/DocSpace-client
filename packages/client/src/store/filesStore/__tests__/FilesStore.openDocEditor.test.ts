@@ -51,6 +51,31 @@ describe("FilesStore.openDocEditor on an encrypted file", () => {
     expect(String(open.mock.calls[0][0])).toContain("fileId=7");
   });
 
+  it("Open action that does not come from the list of files", () => {
+    const store = createTestFilesStore({
+      filesSettingsStore: {
+        isEncryptedEditingAvailable: true,
+        openOnNewPage: false,
+        extsWebEncrypt: [".docx"],
+      },
+    });
+    store.files = [
+      {
+        id: 9,
+        fileExst: ".docxf",
+        encrypted: true,
+        viewAccessibility: { WebEdit: true },
+      },
+    ] as never;
+
+    store.openDocEditor(9);
+
+    expect(toastr.info).toHaveBeenCalledWith(
+      "Common:PrivateRoomFormatNotSupported",
+    );
+    expect(open).not.toHaveBeenCalled();
+  });
+
   it("Plain file without the capability", () => {
     storeWith(false).openDocEditor(8);
 

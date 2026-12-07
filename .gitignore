@@ -59,3 +59,7 @@ spell-check-issues.tsv
 translation-stats.md
 verification-checkpoint.json
 common/translation-app/backend/src/scripts/form/downloads
+
+# OpenSpec writes a second copy of its skills for other agents here; the
+# copy Claude Code reads is committed under .claude/skills
+.agents/

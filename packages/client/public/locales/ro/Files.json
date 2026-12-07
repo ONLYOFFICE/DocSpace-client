@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Salvare ca șablon",
   "SaveAsTemplateToast": "Șablon de sală <1>«{{title}}»</1> a fost salvat",
   "ScheduledTrashMove": "La data de {{date}} va fi mutat în {{sectionName}}",
+  "SearchInOpenFolder": "Căutare în acest folder",
   "SendByEmail": "Trimite prin email",
   "ShareFolderAction": "Partajare folder",
   "ShareFolderRoomDescription": "O sală nouă va fi creată și tot conținutul folderului selectat va fi copiat acolo. Ulterior, puteți invita alți utilizatori să colaboreze la fișiere în cadrul unei săli.",

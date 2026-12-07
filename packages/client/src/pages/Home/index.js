@@ -277,9 +277,7 @@ const PureHome = observer((props) => {
 
   // console.log(t("Common:ComingSoon"))
 
-  const isSettingsPage =
-    location.pathname.includes("settings") &&
-    !location.pathname.includes("settings/plugins");
+  const isSettingsPage = location.pathname.includes("settings");
 
   const isPluginSection = isPluginSectionPath(location.pathname);
 

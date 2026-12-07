@@ -3,7 +3,7 @@
   "content": "Edit skill",
   "content_en_sha1_hash": "5a08d3c52cc75039dd2dd334ea6ceaefede32203",
   "created_at": "2026-11-18T08:35:30.608Z",
-  "updated_at": "2026-11-27T15:01:39.716Z",
+  "updated_at": "2026-12-02T16:00:44.765Z",
   "comment": {
     "text": "Title of the dialog that edits a skill (a Markdown file of AI instructions in a skill set) and the context menu item that opens it. Imperative verb phrase.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 945,
+      "line_number": 965,
       "context": "},\n indexOptions,\n {\n id: \"option_edit-skill\",\n key: \"edit-skill\",\n label: t(\"Common:EditSkill\"),\n icon: PencilReactSvgUrl,\n // A skill is a file: the option is offered for nothing else.\n onClick: () => self.dialogsStore.setEditSkillFile(item as unknown as TFile),\n disabled: false,\n },",
       "module": "/packages/client"
     }

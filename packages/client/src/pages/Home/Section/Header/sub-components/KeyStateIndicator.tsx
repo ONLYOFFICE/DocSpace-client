@@ -43,6 +43,7 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useEncryption } from "@docspace/shared/context/encryption";
 import PadlockIcon from "PUBLIC_DIR/images/icons/16/padlock.react.svg";
+import PadlockOpenIcon from "PUBLIC_DIR/images/icons/16/padlock.open.react.svg";
 
 import KeyStatePopover from "./KeyStatePopover";
 import styles from "./KeyStateIndicator.module.scss";
@@ -76,6 +77,8 @@ const KeyStateIndicator = ({
   if (!isPrivate || !keysLoaded || !hasConfiguredKey) return null;
 
   const label = isUnlocked ? t("Common:KeyUnlocked") : t("Common:KeyLocked");
+  // Spec: private-rooms/key-management, "Key state indicator is coloured by the state"
+  const Icon = isUnlocked ? PadlockOpenIcon : PadlockIcon;
   const showPopover = isPopoverOpen && isUnlocked;
 
   const closePopover = (returnFocus: boolean) => {
@@ -106,8 +109,9 @@ const KeyStateIndicator = ({
         ref={buttonRef}
         className={classNames(styles.pill, { [styles.locked]: !isUnlocked })}
         size={ButtonSize.extraSmall}
-        icon={<PadlockIcon aria-hidden="true" data-testid="key_state_icon" />}
+        icon={<Icon aria-hidden="true" data-testid="key_state_icon" />}
         label={label}
+        title={label}
         onClick={onClick}
         aria-haspopup={isUnlocked ? "dialog" : undefined}
         aria-expanded={isUnlocked ? showPopover : undefined}

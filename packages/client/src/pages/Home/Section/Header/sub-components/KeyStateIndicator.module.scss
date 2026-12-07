@@ -30,34 +30,32 @@
 
 // Spec: private-rooms/key-management, "Key state indicator is coloured by the state"
 .pill.pill.pill {
-  --key-state-tint: #{color.mix($light-status-positive, $white, 14%)};
-  --key-state-tint-hover: #{color.mix($light-status-positive, $white, 22%)};
-  --key-state-line: #{$light-status-positive};
+  --key-state-fill: #{$main-green};
+  --key-state-fill-hover: #{color.mix($main-green, $black, 90%)};
 
-  --button-background-base: var(--key-state-tint);
-  --button-background-base-hover: var(--key-state-tint-hover);
-  --button-background-base-active: var(--key-state-tint-hover);
-  --button-border-base: 1px solid var(--key-state-line);
-  --button-border-base-hover: 1px solid var(--key-state-line);
-  --button-border-base-active: 1px solid var(--key-state-line);
+  --button-background-base: var(--key-state-fill);
+  --button-background-base-hover: var(--key-state-fill-hover);
+  --button-background-base-active: var(--key-state-fill-hover);
+  --button-border-base: 1px solid var(--key-state-fill);
+  --button-border-base-hover: 1px solid var(--key-state-fill-hover);
+  --button-border-base-active: 1px solid var(--key-state-fill-hover);
+  --button-color-base: #{$white};
+  --button-color-base-hover: #{$white};
+  --button-color-base-active: #{$white};
 
   border-radius: 12px;
 
-  :global(.dark) & {
-    --key-state-tint: #{color.mix($dark-status-positive, $black, 22%)};
-    --key-state-tint-hover: #{color.mix($dark-status-positive, $black, 32%)};
-    --key-state-line: #{$dark-status-positive};
+  svg path {
+    fill: $white;
   }
 
   &.locked {
-    --key-state-tint: #{color.mix($light-status-warning, $white, 14%)};
-    --key-state-tint-hover: #{color.mix($light-status-warning, $white, 22%)};
-    --key-state-line: #{$light-status-warning};
+    --key-state-fill: #{$light-status-warning};
+    --key-state-fill-hover: #{color.mix($light-status-warning, $black, 90%)};
 
     :global(.dark) & {
-      --key-state-tint: #{color.mix($dark-status-warning, $black, 22%)};
-      --key-state-tint-hover: #{color.mix($dark-status-warning, $black, 32%)};
-      --key-state-line: #{$dark-status-warning};
+      --key-state-fill: #{$dark-status-warning};
+      --key-state-fill-hover: #{color.mix($dark-status-warning, $black, 90%)};
     }
   }
 }

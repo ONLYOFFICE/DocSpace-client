@@ -55,9 +55,16 @@ import styles from "./AutoLockSetting.module.scss";
 type AutoLockSettingProps = {
   /** Opens the list in place, for a host that is a popover of its own. */
   inPlace?: boolean;
+  isDisabled?: boolean;
+  /** Explains the setting between its label and its list. */
+  hint?: React.ReactNode;
 };
 
-export const AutoLockSetting = ({ inPlace = false }: AutoLockSettingProps) => {
+export const AutoLockSetting = ({
+  inPlace = false,
+  isDisabled = false,
+  hint,
+}: AutoLockSettingProps) => {
   const { t } = useTranslation(["Common"]);
   const labelId = useId();
   const [presetId, setPresetId] = useState<AutoLockPresetId>(() =>
@@ -94,10 +101,11 @@ export const AutoLockSetting = ({ inPlace = false }: AutoLockSettingProps) => {
   return (
     <div className={styles.container} role="group" aria-labelledby={labelId}>
       <div className={styles.label}>
-        <Text id={labelId} fontSize="13px" fontWeight={600}>
+        <Text id={labelId} fontSize="13px" fontWeight={600} lineHeight="20px">
           {t("Common:AutoLockLabel")}
         </Text>
       </div>
+      {hint}
       <ComboBox
         className={styles.select}
         options={options}
@@ -107,6 +115,7 @@ export const AutoLockSetting = ({ inPlace = false }: AutoLockSettingProps) => {
         scaled={false}
         manualWidth="auto"
         displaySelectedOption
+        isDisabled={isDisabled}
         isDefaultMode={!inPlace && !isMobile()}
         dataTestId="auto_lock_timeout_combobox"
         dropDownTestId="auto_lock_timeout_combobox_dropdown"

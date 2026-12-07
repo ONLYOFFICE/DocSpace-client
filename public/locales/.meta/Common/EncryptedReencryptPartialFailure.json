@@ -3,7 +3,7 @@
   "content": "{{count}} encrypted file(s) could not be made available to the new members. Try again later.",
   "content_en_sha1_hash": "0582de86e19de12b1da24a95f5052467b6d9db8e",
   "created_at": "2026-11-11T18:49:04.047Z",
-  "updated_at": "2026-11-27T15:01:39.988Z",
+  "updated_at": "2026-12-02T16:00:45.901Z",
   "comment": {
     "text": "Warning shown after members were invited to a private room, or after a retry, when some encrypted files could not be made readable for them. The count variable is the number of files. Ends with advice to try again later.",
     "is_auto": true,
@@ -13,13 +13,13 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/filesActionsStore/rooms.helpers.ts",
-      "line_number": 718,
+      "line_number": 711,
       "context": "currentUserId,\n identity,\n });\n if (missingFileIds.length > 0) {\n toastr.error(\n t(\"Common:EncryptedReencryptPartialFailure\", {\n count: missingFileIds.length,\n }),\n );\n return;\n }",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/filesActionsStore/rooms.helpers.ts",
-      "line_number": 718,
+      "line_number": 711,
       "context": "currentUserId,\n identity,\n });\n if (missingFileIds.length > 0) {\n toastr.error(\n t(\"Common:EncryptedReencryptPartialFailure\", {\n count: missingFileIds.length,\n }),\n );\n return;\n }",
       "module": "/packages/client"
     },
@@ -37,7 +37,7 @@
     },
     {
       "file_path": "/packages/shared/services/private-room/room-member-flows.ts",
-      "line_number": 263,
+      "line_number": 265,
       "context": "if (count > 0 && failed.every((id) => replaced.has(id))) {\n return count === 1\n ? t(\"Common:PrivateRoomReplacedKeyBarText_one\", { count })\n : t(\"Common:PrivateRoomReplacedKeyBarText_other\", { count });\n }\n return t(\"Common:EncryptedReencryptPartialFailure\", { count });\n };\n \n const getInviteOutcome = (\n newMembers: NewRoomMember[],\n skippedMembers: SkippedRoomMember[],",
       "module": "/packages/shared"
     }

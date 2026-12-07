@@ -40,6 +40,7 @@ import {
   encryptedFilesHandlers,
   filesSettingsHandler,
   privateRoomListHandler,
+  privateRoomsAppOffHandlers,
   privacyroomKeysHandlers,
   roomListHandler,
   rootHandler,
@@ -159,6 +160,33 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
   });
 
+  test("App off on a portal that is not standalone", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedNoStandalone),
+      privateRoomListHandler(TEST_PORT, {
+        roomId: 9700,
+        title: "Existing Private Room",
+        ordinaryRooms: [{ roomId: 9701, title: "Ordinary Room" }],
+      }),
+    );
+
+    await page.goto(`${baseUrl}${ROOMS_URL}filter`);
+
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
+      timeout: 15000,
+    });
+    await expect(roomLink(page, "Existing Private Room")).toHaveCount(0);
+    await expect(navItem(page, "private-rooms")).toHaveCount(0);
+
+    await page.goto(`${baseUrl}/e2e-rooms`);
+
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
+  });
+
   test("App switched on", async ({ page, mockRequest, wsMock, baseUrl }) => {
     mockRequest.use(
       settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
@@ -216,12 +244,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(navItem(page, "private-rooms")).toHaveCount(0);
   });
 
-  test("Link opened while the section is not available", async ({
+  test("App off, private room requested by id", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(
+      ...privateRoomsAppOffHandlers(TEST_PORT, { roomId: ROOM_ID }),
       ...encryptedFilesHandlers(TEST_PORT, {
         roomId: ROOM_ID,
         title: "Shared Private Room",
@@ -231,17 +260,24 @@ test.describe("Private rooms with the E2E rooms app off", () => {
       }),
     );
 
+    const refused = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname.endsWith(`/files/${ROOM_ID}`) &&
+        response.status() === 404,
+      { timeout: 15000 },
+    );
+
     await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await expect(page).toHaveURL(
       `${baseUrl}/rooms/shared/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
-    await expect(
-      page
-        .locator('[data-testid^="table-row-"]')
-        .filter({ hasText: FILE_TITLE.replace(/\.txt$/, "") }),
-    ).toBeVisible({ timeout: 15000 });
+    await refused;
+    await expect(page.locator('[data-testid^="table-row-"]')).toHaveCount(0);
+    await expect(page.getByText(FILE_TITLE.replace(/\.txt$/, ""))).toHaveCount(
+      0,
+    );
   });
 
   test("Chooser with the app off", async ({ page, mockRequest, baseUrl }) => {

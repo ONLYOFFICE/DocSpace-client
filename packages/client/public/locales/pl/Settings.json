@@ -242,6 +242,8 @@
   "PortalRenamingNote": "<strong>Uwaga:</strong> Twój stary adres obszaru stanie się niedostępny dla nowych użytkowników po kliknięciu przycisku Zapisz.",
   "PortalSecurityTitle": "Niniejsza podsekcja umożliwia zapewnienie użytkownikom bezpiecznych i wygodnych sposobów dostępu do przestrzeni roboczej.",
   "PreviewTooltipDescription": "Podgląd interfejsu z zastosowanym wybranym kolorem",
+  "PrivateRoomLinks": "Linki zewnętrzne zaszyfrowanych pokoi",
+  "PrivateRoomLinksDescription": "Zezwól właścicielom i menedżerom pokoi na tworzenie linków zewnętrznych do zaszyfrowanych pokoi oraz ich plików i folderów. Gdy to ustawienie jest wyłączone, istniejące linki przestają działać, dopóki nie zostanie ono ponownie włączone.",
   "ProjectsDescription": "Każdy projekt jest importowany jako pokój, który będzie zawierał wszystkie dokumenty oraz użytkowników tego projektu. Menedżer projektu zostanie właścicielem pokoju",
   "QuotaPerAIChat": "Limit na Czat AI",
   "QuotaPerRoom": "Limit na pokój",

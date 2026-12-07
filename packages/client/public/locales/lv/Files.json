@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Saglabāt kā veidni",
   "SaveAsTemplateToast": "Telpas veidne <1>«{{title}}»</1> saglabāta",
   "ScheduledTrashMove": "{{date}} tiks pārvietota uz {{sectionName}}",
+  "SearchInOpenFolder": "Meklēt šajā mapē",
   "SendByEmail": "Sūtīt pa e-pastu",
   "ShareFolderAction": "Kopīgot mapi",
   "ShareFolderRoomDescription": "Tiks izveidota jauna telpa, un tur tiks kopēts viss atlasītās mapes saturs. Pēc tam varat uzaicināt citus lietotājus sadarboties ar telpas failiem.",

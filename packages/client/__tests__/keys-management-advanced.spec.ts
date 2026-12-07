@@ -55,7 +55,10 @@ import {
   type PrivacyroomHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import {
+  bootstrapEncryption,
+  passKeySetupExplanation,
+} from "./fixtures/encryption-helpers";
 
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ROOM_ID = 9451;
@@ -161,6 +164,36 @@ test.describe("Keys management — advanced flows", () => {
     await expect(successToast).toBeVisible({ timeout: 10000 });
   });
 
+  test("Common pattern at key creation", async ({ page, mockRequest, baseUrl }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.getByRole("button", { name: "Create key", exact: true }).click();
+    await passKeySetupExplanation(page);
+
+    const passphrase = page.getByLabel("Passphrase", { exact: true });
+    await expect(passphrase).toBeVisible({ timeout: 5000 });
+    await passphrase.fill("Isadmin123!!");
+    await page.getByLabel("Confirm passphrase", { exact: true }).fill("Isadmin123!!");
+
+    // The refusal is the error of the field, not a line of plain text.
+    await expect(passphrase).toHaveAttribute("aria-invalid", "true");
+    const error = page.getByText(
+      "Avoid common words and predictable character sequences.",
+    );
+    await expect(error).toBeVisible();
+    const [errorColor, labelColor] = await Promise.all([
+      error.evaluate((el) => getComputedStyle(el).color),
+      page
+        .getByText("Confirm passphrase", { exact: true })
+        .first()
+        .evaluate((el) => getComputedStyle(el).color),
+    ]);
+    expect(errorColor).not.toBe(labelColor);
+    await expect(
+      page.getByRole("button", { name: "Continue", exact: true }),
+    ).toBeDisabled();
+  });
+
   test("delete key shows warning; cancel does NOT delete, confirm does", async ({
     page,
     mockRequest,
@@ -200,7 +233,7 @@ test.describe("Keys management — advanced flows", () => {
     await expect(deleteDialog.getByText(/inaccessible/i)).toBeVisible();
     await expect(
       deleteDialog.getByText(
-        "None of your private rooms has files encrypted for you, so no room is affected.",
+        "None of your encrypted rooms has files encrypted for you, so no room is affected.",
         { exact: true },
       ),
     ).toBeVisible({ timeout: 10000 });
@@ -293,7 +326,7 @@ test.describe("Keys management — advanced flows", () => {
       .filter({ hasText: "Delete encryption keyWarning" });
     await expect(
       deleteDialog.getByText(
-        "You will no longer be able to open the files of these private rooms: Board minutes",
+        "You will no longer be able to open the files of these encrypted rooms: Board minutes",
         { exact: true },
       ),
     ).toBeVisible({ timeout: 10000 });
@@ -357,6 +390,38 @@ test.describe("Keys management — advanced flows", () => {
     expect(body.id).toBeTruthy();
     expect(body.publicKey).toBe(envelope.publicKey);
     expect(body.privateKeyEnc).not.toBe(envelope.privateKeyEnc);
+  });
+
+  test("Passphrase change dialog", async ({ page, mockRequest, baseUrl }) => {
+    const envelope = await realEnvelope();
+    mockRequest.use(
+      ...privacyroomKeysHandlers(TEST_PORT, {
+        initial: [envelope],
+        userId: TEST_USER_ID,
+      }),
+    );
+    await page.goto(`${baseUrl}/profile/keys-management`);
+    const rotateBtn = page
+      .locator("[class*='keyItemActions']")
+      .first()
+      .getByTestId("icon-button")
+      .nth(0);
+    await expect(rotateBtn).toBeVisible({ timeout: 10000 });
+    await rotateBtn.click();
+    await page.getByLabel("New passphrase", { exact: true }).fill(NEW_PASSPHRASE);
+
+    await page.keyboard.press("Escape");
+
+    // The question is confirmed with Close, not with Close menu.
+    const question = page
+      .getByRole("dialog")
+      .filter({ hasText: "Unsaved changes" });
+    await expect(question).toBeVisible({ timeout: 5000 });
+    await expect(
+      question.getByRole("button", { name: "Close menu" }),
+    ).toHaveCount(0);
+    await question.getByRole("button", { name: "Close", exact: true }).last().click();
+    await expect(page.getByLabel("New passphrase", { exact: true })).toHaveCount(0);
   });
 
   // Spec: private-rooms/key-management, "Removing the key removes what this device keeps of it"

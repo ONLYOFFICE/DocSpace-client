@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Tallenna mallina",
   "SaveAsTemplateToast": "Huonemalli <1>«{{title}}»</1> tallennettu",
   "ScheduledTrashMove": "{{date}} siirretään {{sectionName}}-kohtaan",
+  "SearchInOpenFolder": "Hae tästä kansiosta",
   "SendByEmail": "Lähetä sähköpostitse",
   "ShareFolderAction": "Jaa kansio",
   "ShareFolderRoomDescription": "Uusi huone luodaan ja koko valitun kansion sisältö kopioidaan tähän. Sen jälkeen voit kutsua käyttäjiä huoneeseen tekemään yhteistyötä tiedostoilla.",

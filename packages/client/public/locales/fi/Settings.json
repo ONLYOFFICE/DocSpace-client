@@ -242,6 +242,8 @@
   "PortalRenamingNote": "<strong>Huom:</strong> Kun klikkaat Tallenna-painiketta, vanha osoitteesi lakkaa toimimasta uusille käyttäjille.",
   "PortalSecurityTitle": "Tässä aliosiossa voit tarjota käyttäjille turvallisia ja käteviä tapoja päästä työtilaan.",
   "PreviewTooltipDescription": "Esikatsele käyttöliittymä valitun värin kanssa",
+  "PrivateRoomLinks": "Salattujen huoneiden ulkoiset linkit",
+  "PrivateRoomLinksDescription": "Salli huoneen omistajien ja huoneenhallinnoijien luoda ulkoisia linkkejä salattuihin huoneisiin sekä niiden tiedostoihin ja kansioihin. Kun asetus on pois päältä, olemassa olevat linkit lakkaavat toimimasta, kunnes se otetaan uudelleen käyttöön.",
   "ProjectsDescription": "Jokainen projekti tuodaan huoneena, joka sisältää kaikki asiakirjat ja tämän projektin käyttäjät. Projektipäälliköstä tulee huoneen omistaja.",
   "QuotaPerAIChat": "Kiintiö AI-Chatille",
   "QuotaPerRoom": "Kiintiö per huone",

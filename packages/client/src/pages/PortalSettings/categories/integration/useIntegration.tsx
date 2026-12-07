@@ -40,7 +40,6 @@ import { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 
 import SetupStore from "SRC_DIR/store/SettingsSetupStore";
 import SsoFormStore from "SRC_DIR/store/SsoFormStore";
-import PluginStore from "SRC_DIR/store/PluginStore";
 import FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import LdapFormStore from "SRC_DIR/store/LdapFormStore";
 
@@ -48,8 +47,6 @@ export type UseIntegrationProps = {
   isSSOAvailable?: CurrentQuotasStore["isSSOAvailable"];
   init?: SsoFormStore["init"];
   isInit?: SsoFormStore["isInit"];
-  isPluginsInit?: PluginStore["isInit"];
-  updatePlugins?: PluginStore["updatePlugins"];
   getConsumers?: SetupStore["getConsumers"];
   fetchAndSetConsumers?: SetupStore["fetchAndSetConsumers"];
   setInitSMTPSettings?: SetupStore["setInitSMTPSettings"];
@@ -65,8 +62,6 @@ const useIntegration = ({
   isSSOAvailable,
   init,
   isInit,
-  isPluginsInit,
-  updatePlugins,
   getConsumers,
   fetchAndSetConsumers,
   setInitSMTPSettings,
@@ -86,10 +81,6 @@ const useIntegration = ({
   const getSSOData = useCallback(async () => {
     isSSOAvailable && !isInit && (await init?.());
   }, [isSSOAvailable, isInit, init]);
-
-  const getPluginsData = useCallback(async () => {
-    isPluginsInit && (await updatePlugins?.(true));
-  }, [isPluginsInit, updatePlugins]);
 
   const getThirdPartyData = useCallback(async () => {
     const urlParts = window.location.href.split("?");
@@ -122,9 +113,6 @@ const useIntegration = ({
 
     if (window.location.pathname.includes("sso")) actions.push(getSSOData());
 
-    if (window.location.pathname.includes("plugins"))
-      actions.push(getPluginsData());
-
     if (window.location.pathname.includes("third-party-services"))
       actions.push(getThirdPartyData());
 
@@ -138,7 +126,6 @@ const useIntegration = ({
   }, [
     getLDAPData,
     getSSOData,
-    getPluginsData,
     getThirdPartyData,
     getSMTPSettingsData,
     getDocumentServiceData,
@@ -147,7 +134,6 @@ const useIntegration = ({
   return {
     getLDAPData,
     getSSOData,
-    getPluginsData,
     getThirdPartyData,
     getSMTPSettingsData,
     getDocumentServiceData,

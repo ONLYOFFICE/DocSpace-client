@@ -3,7 +3,7 @@
   "content": "You do not have access to this encrypted file yet.",
   "content_en_sha1_hash": "67f871cf34c0dea5dc0653bbac39c13be6ad65bd",
   "created_at": "2026-11-11T17:43:06.751Z",
-  "updated_at": "2026-11-27T15:01:39.980Z",
+  "updated_at": "2026-12-02T16:00:45.879Z",
   "comment": {
     "text": "Message shown in place of the document editor when an encrypted file of a private room has not been made available to the current user yet. A full sentence; the word yet matters: access may appear later.",
     "is_auto": true,
@@ -25,7 +25,7 @@
     },
     {
       "file_path": "/packages/doceditor/src/components/Editor.tsx",
-      "line_number": 86,
+      "line_number": 89,
       "context": "/** A message under the bar, in place of the editor. */\n type TKeyFlowEnd = {\n /** i18n key of the message. */\n message:\n | \"Common:EncryptedFileUnlockToOpen\"\n | \"Common:EncryptedFileNoAccessYet\"\n | \"Common:EncryptedFileKeyReplaced\"\n | \"Common:EncryptionKeysNotConfigured\"\n | \"Common:EncryptionKeysLoadFailed\"\n | \"Common:SomethingWentWrong\";\n /** i18n key of the button that repeats the step, where it can be repeated. */",
       "module": "/packages/doceditor"
     },

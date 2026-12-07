@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Lưu dưới dạng mẫu",
   "SaveAsTemplateToast": "Mẫu phòng <1>«{{title}}»</1> đã được lưu",
   "ScheduledTrashMove": "{{date}} sẽ được chuyển đến {{sectionName}}",
+  "SearchInOpenFolder": "Tìm kiếm trong thư mục này",
   "SendByEmail": "Gửi qua email",
   "ShareFolderAction": "Chia sẻ thư mục",
   "ShareFolderRoomDescription": "Một phòng mới sẽ được tạo và tất cả nội dung của thư mục đã chọn sẽ được sao chép vào đó. Sau đó, bạn có thể mời những người dùng khác cộng tác trên các tập tin trong phòng.",

@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Salvar como modelo",
   "SaveAsTemplateToast": "Modelo de sala <1>«{{title}}»</1> salvo",
   "ScheduledTrashMove": "{{date}} será movido para {{sectionName}}",
+  "SearchInOpenFolder": "Pesquisar nesta pasta",
   "SendByEmail": "Enviar por e-mail",
   "ShareFolderAction": "Compartilhar pasta",
   "ShareFolderRoomDescription": "Uma nova sala será criada e todo o conteúdo da pasta selecionada será copiado para lá. Depois, você pode convidar outros usuários para colaborar nos arquivos de uma sala.",

@@ -282,6 +282,21 @@
             "label": "Test vitest (store)",
             "task": "Test | Vitest:store",
             "tooltip": "🛠️ Run @docspace/client store unit tests (src/store, incl. FilesStore)"
+          },
+          {
+            "label": "Test OpenSpec specs",
+            "task": "Test | OpenSpec",
+            "tooltip": "🛠️ Check the OpenSpec specs: cited test lines still open a test, requirement lint, strict validation of every spec and change"
+          },
+          {
+            "label": "Pre-push gate",
+            "task": "Test | Pre-push gate",
+            "tooltip": "🛠️ Run the whole pre-push gate without pushing: common checks, tsc + lint + unit tests of the six packages, OpenSpec validation"
+          },
+          {
+            "label": "Pre-push gate (no cache)",
+            "task": "Test | Pre-push gate (no cache)",
+            "tooltip": "🛠️ Run the whole pre-push gate with the Nx cache skipped: every tsc, lint and unit test task runs for real (a couple of minutes)"
           }
         ],
         "tooltip": "🛠️ Client tests tasks"

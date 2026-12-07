@@ -1,20 +1,20 @@
 {
   "key_path": "PrivateRoomLockedBarTitle",
-  "content": "Your encryption key is locked",
-  "content_en_sha1_hash": "4e683110d4e104bfc907198ea19331e3689eed24",
-  "created_at": "2026-11-11T16:54:30.030Z",
-  "updated_at": "2026-11-19T16:14:54.056Z",
+  "content": "Your key is locked",
+  "content_en_sha1_hash": "fce46ea4dc6bc97df0fdf06bd8fba3fd46f6721a",
+  "created_at": "2026-12-02T10:00:49.532Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Title of the bar shown at the top of a private (end-to-end encrypted) room while the user's encryption key is locked. A short statement, no trailing period. The key belongs to the user's account, not to the room.",
+    "text": "Title of the bar shown above the file list of an encrypted room while the user's encryption key is locked, beside a lock icon and an Unlock button. A short statement, no trailing period. The key belongs to the user's account, not to the room.",
     "is_auto": true,
-    "updated_at": "2026-11-11T16:56:26.897Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Home/Section/Body/PrivateRoomLockedBlock.tsx",
-      "line_number": 168,
-      "context": "as=\"h2\"\n id={titleId}\n fontSize=\"16px\"\n fontWeight={700}\n >\n {t(\"Common:PrivateRoomLockedBarTitle\")}\n </Text>\n <Text fontSize=\"13px\" className={styles.text}>\n {t(\"Common:PrivateRoomLockedBarText\")}\n </Text>\n <div className={styles.actions}>",
+      "line_number": 108,
+      "context": "<span className={styles.icon} aria-hidden=\"true\">\n <PadlockIcon />\n </span>\n <div className={styles.body}>\n <Text as=\"h2\" id={titleId} fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:PrivateRoomLockedBarTitle\")}\n </Text>\n <Text fontSize=\"12px\" className={styles.text}>\n {t(\"Common:PrivateRoomLockedBarText\")}\n </Text>\n </div>",
       "module": "/packages/client"
     }
   ],

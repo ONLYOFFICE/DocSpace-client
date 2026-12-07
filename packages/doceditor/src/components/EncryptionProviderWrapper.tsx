@@ -125,6 +125,17 @@ const PassphraseUnlockAdapter = ({
   );
 };
 
+/**
+ * The caller's key set as `GET privacyroom/keys` answered it; null until it
+ * is read and after a failed read.
+ */
+/** The user and the way to read the key list again, for a flow that registers a key. */
+export const useEncryptionKeysData = () =>
+  React.useContext(EncryptionKeysDataContext);
+
+export const useLoadedEncryptionKeys = () =>
+  React.useContext(EncryptionKeysDataContext).encryptionKeys;
+
 export const EncryptionKeysReadyContext = React.createContext(false);
 
 export const useEncryptionKeysReady = () =>

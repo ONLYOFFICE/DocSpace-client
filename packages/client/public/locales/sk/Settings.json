@@ -242,6 +242,8 @@
   "PortalRenamingNote": "<strong>Pozor:</strong> Vaša stará adresa priestoru sa po kliknutí na tlačidlo Uložiť stane nedostupnou pre nových používateľov.",
   "PortalSecurityTitle": "Tento pododdiel vám umožňuje poskytnúť používateľom bezpečné a pohodlné spôsoby prístupu k pracovnému priestoru.",
   "PreviewTooltipDescription": "Náhľad rozhrania s aplikovaním vybranej farby",
+  "PrivateRoomLinks": "Externé odkazy šifrovaných miestností",
+  "PrivateRoomLinksDescription": "Povoliť vlastníkom a správcom miestností vytvárať externé odkazy na šifrované miestnosti a ich súbory a priečinky. Keď je toto nastavenie vypnuté, existujúce odkazy nefungujú, kým sa znova nezapne.",
   "ProjectsDescription": "Každý projekt sa importuje ako miestnosť, ktorá bude obsahovať všetky dokumenty a používateľov tohto projektu. Projektový manažér sa stane vlastníkom miestnosti",
   "QuotaPerAIChat": "Kvóta na AI Chat",
   "QuotaPerRoom": "Kvóta na miestnosť",

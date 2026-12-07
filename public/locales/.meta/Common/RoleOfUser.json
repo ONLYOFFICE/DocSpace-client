@@ -3,7 +3,7 @@
   "content": "Role of {{name}}: {{role}}",
   "content_en_sha1_hash": "1c7d4b2788f9da8cacd4eaa55990518b9567f72e",
   "created_at": "2026-11-12T15:54:27.431Z",
-  "updated_at": "2026-11-27T15:01:39.607Z",
+  "updated_at": "2026-12-02T16:00:44.431Z",
   "comment": {
     "text": "Accessible name, read by screen readers and never shown on screen, of the drop-down that sets the access role of one person in the invite panel or in a room's members list; {{name}} is the person's display name, {{role}} is the role chosen now, for example Viewer.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(private)/_components/members/PrivateMemberUser.tsx",
-      "line_number": 333,
+      "line_number": 327,
       "context": "isAside={isMobile}\n isLoading={isRoleChanging}\n isMobileView={isMobileOnly}\n shouldShowBackdrop={isMobile}\n dataTestId=\"private_member_role_combobox\"\n ariaLabel={t(\"Common:RoleOfUser\", {\n name: displayName,\n role: String(selectedRole.label ?? \"\"),\n })}\n />\n ) : (",
       "module": "/packages/sdk"
     },

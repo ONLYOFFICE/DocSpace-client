@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/beheerder",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/gebruiker",
+  "SpentThisMonth": "{{amount}} <1>deze maand</1>",
   "Spreadsheet": "Spreadsheet",
   "SpreadsheetGenerated": "Het spreadsheet voor {{formName}} is gegenereerd op basis van alle voltooide kopieën",
   "Spreadsheets": "Spreadsheets",

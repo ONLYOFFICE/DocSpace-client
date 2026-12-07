@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/адміністратор",
   "SpendRatePerGB": "{{price}}/ГБ",
   "SpendRatePerUser": "{{price}}/користувач",
+  "SpentThisMonth": "{{amount}} <1>цього місяця</1>",
   "Spreadsheet": "Таблиця",
   "SpreadsheetGenerated": "Електронна таблиця для {{formName}} згенерована на основі всіх заповнених копій",
   "Spreadsheets": "Електронні таблиці",

@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/관리자",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/사용자",
+  "SpentThisMonth": "<1>이번 달</1> {{amount}}",
   "Spreadsheet": "스프레드시트",
   "SpreadsheetGenerated": "{{formName}}에 대한 스프레드시트가 모든 완료된 복사본을 기반으로 생성되었습니다.",
   "Spreadsheets": "스프레드시트",

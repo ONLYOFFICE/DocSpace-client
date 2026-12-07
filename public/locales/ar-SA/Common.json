@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/مسؤول",
   "SpendRatePerGB": "{{price}}/جيجابايت",
   "SpendRatePerUser": "{{price}}/مستخدم",
+  "SpentThisMonth": "{{amount}} <1>هذا الشهر</1>",
   "Spreadsheet": "جدول بيانات",
   "SpreadsheetGenerated": "تم إنشاء جدول البيانات الخاص بـ {{formName}} بناءً على جميع النسخ المكتملة",
   "Spreadsheets": "جداول البيانات",

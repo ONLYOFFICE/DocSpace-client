@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/ադմին",
   "SpendRatePerGB": "{{price}}/ԳԲ",
   "SpendRatePerUser": "{{price}}/օգտվող",
+  "SpentThisMonth": "{{amount}} <1>այս ամիս</1>",
   "Spreadsheet": "Աղյուսակաթերթ",
   "SpreadsheetGenerated": "{{formName}}-ի աղյուսակը գեներացվել է բոլոր լրացված պատճենների հիման վրա",
   "Spreadsheets": "Աշխատաթերթեր",

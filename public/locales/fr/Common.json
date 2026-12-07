@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrateur",
   "SpendRatePerGB": "{{price}}/Go",
   "SpendRatePerUser": "{{price}}/utilisateur",
+  "SpentThisMonth": "{{amount}} <1>ce mois-ci</1>",
   "Spreadsheet": "Feuille de calcul",
   "SpreadsheetGenerated": "La feuille de calcul pour {{formName}} est générée à partir de toutes les copies remplies",
   "Spreadsheets": "Feuilles de calcul",

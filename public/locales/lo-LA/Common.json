@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/ຜູ້ເບິ່ງແຍງ",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/ຜູ້ໃຊ້",
+  "SpentThisMonth": "{{amount}} <1>ເດືອນນີ້</1>",
   "Spreadsheet": "ແຜ່ນຕາຕະລາງ",
   "SpreadsheetGenerated": "ແຜ່ນຕາຕະລາງສຳລັບ {{formName}} ຖືກສ້າງຂຶ້ນໂດຍອີງຕາມທຸກໆສຳເນົາທີ່ສຳເລັດແລ້ວ",
   "Spreadsheets": "ສະເປຣດຊີດ",

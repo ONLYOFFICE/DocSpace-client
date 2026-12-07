@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/yönetici",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/kullanıcı",
+  "SpentThisMonth": "{{amount}} <1>bu ay</1>",
   "Spreadsheet": "Elektronik tablo",
   "SpreadsheetGenerated": "{{formName}} için e-tablo, tüm tamamlanmış kopyalar temel alınarak oluşturuldu",
   "Spreadsheets": "Elektronik tablolar",

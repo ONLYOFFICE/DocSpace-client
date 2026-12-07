@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/管理员",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/用户",
+  "SpentThisMonth": "<1>本月</1> {{amount}}",
   "Spreadsheet": "电子表格",
   "SpreadsheetGenerated": "{{formName}} 的电子表格已根据所有已完成的副本生成",
   "Spreadsheets": "电子表格",

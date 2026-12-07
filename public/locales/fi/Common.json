@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/ylläpitäjä",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/käyttäjä",
+  "SpentThisMonth": "{{amount}} <1>tässä kuussa</1>",
   "Spreadsheet": "Laskentataulukko",
   "SpreadsheetGenerated": "{{formName}}-lomakkeen taulukko on luotu kaikkien täytettyjen kopioiden perusteella",
   "Spreadsheets": "Laskentataulukot",

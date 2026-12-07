@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/පරිපාලක",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/පරිශීලක",
+  "SpentThisMonth": "{{amount}} <1>මෙම මාසයේ</1>",
   "Spreadsheet": "පැතුරුම්පත",
   "SpreadsheetGenerated": "{{formName}} සඳහා වන පැතුරුම්පත සියලුම සම්පූර්ණ කරන ලද පිටපත් මත පදනම්ව ජනනය කර ඇත",
   "Spreadsheets": "පැතුරුම්පත්",

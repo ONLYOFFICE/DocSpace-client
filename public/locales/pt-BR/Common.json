@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrador",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/usuário",
+  "SpentThisMonth": "{{amount}} <1>este mês</1>",
   "Spreadsheet": "Planilha",
   "SpreadsheetGenerated": "A planilha para {{formName}} é gerada com base em todas as cópias preenchidas",
   "Spreadsheets": "Planilhas",

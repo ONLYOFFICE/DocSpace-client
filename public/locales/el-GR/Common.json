@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/διαχειριστή",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/χρήστη",
+  "SpentThisMonth": "{{amount}} <1>αυτόν τον μήνα</1>",
   "Spreadsheet": "Υπολογιστικό φύλλο",
   "SpreadsheetGenerated": "Το φυλλοστοίχεια για το {{formName}} δημιουργήθηκε με βάση όλα τα ολοκληρωμένα αντίτυπα",
   "Spreadsheets": "Υπολογιστικά φύλλα",

@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrator",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/użytkownik",
+  "SpentThisMonth": "{{amount}} <1>w tym miesiącu</1>",
   "Spreadsheet": "Arkusz kalkulacyjny",
   "SpreadsheetGenerated": "Arkusz kalkulacyjny dla {{formName}} został wygenerowany na podstawie wszystkich wypełnionych kopii",
   "Spreadsheets": "Arkusze kalkulacyjne",

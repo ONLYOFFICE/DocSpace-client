@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/skrbnik",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/uporabnik",
+  "SpentThisMonth": "{{amount}} <1>ta mesec</1>",
   "Spreadsheet": "Tabela",
   "SpreadsheetGenerated": "Preglednica za {{formName}} je ustvarjena na podlagi vseh izpolnjenih kopij.",
   "Spreadsheets": "Preglednice",

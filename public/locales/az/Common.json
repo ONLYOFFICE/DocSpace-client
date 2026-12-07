@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/admin",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/istifadəçi",
+  "SpentThisMonth": "{{amount}} <1>bu ay</1>",
   "Spreadsheet": "Cədvəl",
   "SpreadsheetGenerated": "{{formName}} üçün elektron cədvəl bütün tamamlanmış surətlər əsasında yaradılır",
   "Spreadsheets": "Cədvəllər",

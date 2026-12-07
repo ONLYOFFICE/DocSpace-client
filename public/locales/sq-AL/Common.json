@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrator",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/përdorues",
+  "SpentThisMonth": "{{amount}} <1>këtë muaj</1>",
   "Spreadsheet": "Fletë pune",
   "SpreadsheetGenerated": "Fletorja e punës për {{formName}} është gjeneruar bazuar në të gjitha kopjet e plotësuara",
   "Spreadsheets": "Tabele",

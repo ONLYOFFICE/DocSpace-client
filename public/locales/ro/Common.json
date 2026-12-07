@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrator",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/utilizator",
+  "SpentThisMonth": "{{amount}} <1>luna aceasta</1>",
   "Spreadsheet": "Foaie de calcul",
   "SpreadsheetGenerated": "Tabloul de calcul pentru {{formName}} este generat pe baza tuturor copiilor completați",
   "Spreadsheets": "Foi de calcul",

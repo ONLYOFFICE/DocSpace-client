@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrators",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/lietotājs",
+  "SpentThisMonth": "{{amount}} <1>šomēnes</1>",
   "Spreadsheet": "Izklājlapa",
   "SpreadsheetGenerated": "Izklātes tabula {{formName}} ir ģenerēta, balstoties uz visām aizpildītajām kopijām",
   "Spreadsheets": "Izklājlapas",

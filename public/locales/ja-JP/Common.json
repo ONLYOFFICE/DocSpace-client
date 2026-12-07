@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/管理者",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/ユーザー",
+  "SpentThisMonth": "<1>今月</1> {{amount}}",
   "Spreadsheet": "スプレッドシート",
   "SpreadsheetGenerated": "{{formName}} 用のスプレッドシートが、すべての回答済みコピーに基づいて生成されました。",
   "Spreadsheets": "スプレッドシート",

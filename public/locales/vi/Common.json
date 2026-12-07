@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/quản trị viên",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/người dùng",
+  "SpentThisMonth": "{{amount}} <1>tháng này</1>",
   "Spreadsheet": "Bảng tính",
   "SpreadsheetGenerated": "Bảng tính cho {{formName}} được tạo dựa trên tất cả các bản sao đã hoàn thành",
   "Spreadsheets": "Bảng tính",

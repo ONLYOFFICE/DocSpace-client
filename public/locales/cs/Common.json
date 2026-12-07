@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/administrátor",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/uživatel",
+  "SpentThisMonth": "{{amount}} <1>tento měsíc</1>",
   "Spreadsheet": "Tabulka",
   "SpreadsheetGenerated": "Tabulka pro {{formName}} byla vygenerována na základě všech vyplněných kopií",
   "Spreadsheets": "Tabulky",

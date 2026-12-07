@@ -2502,6 +2502,7 @@
   "SpendRatePerAdmin": "{{price}}/админ",
   "SpendRatePerGB": "{{price}}/GB",
   "SpendRatePerUser": "{{price}}/корисник",
+  "SpentThisMonth": "{{amount}} <1>овог месеца</1>",
   "Spreadsheet": "Прорачунска табела",
   "SpreadsheetGenerated": "Табела за {{formName}} је генерисана на основу свих попуњених копија",
   "Spreadsheets": "Прорачунске табеле",

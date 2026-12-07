@@ -58,12 +58,15 @@ Do not debug the mock — rebuild.
 sources, `__mocks__` and `public/`, and rebuilds `dist` inside the container on
 each run. Slower per run, no image rebuild — use it while iterating on a branch.
 
-## Workers — cap them locally
+## Workers — sized from the machine
 
 Every `playwright.config.ts` takes its workers from `getWorkers()`
-(`packages/shared/__mocks__/e2e/workers.ts`): `WORKERS` if set, 1 on CI,
-otherwise the smaller of `cores / 2.5` and `free GiB - 1`. Inside Docker
-Node sees the Docker VM, so a 24-core box with 9.7 GiB given to Docker gets 7.
+(`packages/shared/__mocks__/e2e/workers.ts`): `WORKERS` if set, otherwise the
+smaller of `idle cores / 2.5` and `free GiB - 1`, where idle cores are the
+cores minus the 1-minute load average. CI passes no `--workers` either, so a
+shard that lands on a runner already busy with other jobs takes fewer workers.
+Inside Docker Node sees the Docker VM (on CI, the runner host), so an idle
+24-core box with 9.7 GiB given to Docker gets 7.
 The divisors are measured on the full client suite: a worker keeps about 2.2
 cores busy and needs about 1 GiB. Past that the run gets barely faster and the
 tours start timing out (24 cores: 5 workers 26 min, 8 workers 19 min, 10

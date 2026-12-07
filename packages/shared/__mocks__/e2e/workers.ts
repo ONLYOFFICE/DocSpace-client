@@ -44,9 +44,9 @@ export const getWorkers = () => {
   const fromEnv = Number(process.env.WORKERS);
 
   if (fromEnv) return fromEnv;
-  if (process.env.CI) return 1;
 
-  const byCores = Math.floor(os.cpus().length / CORES_PER_WORKER);
+  const idleCores = os.cpus().length - os.loadavg()[0];
+  const byCores = Math.floor(idleCores / CORES_PER_WORKER);
   const byMemory = Math.floor(
     (os.freemem() / GIB - RESERVED_GIB) / GIB_PER_WORKER,
   );

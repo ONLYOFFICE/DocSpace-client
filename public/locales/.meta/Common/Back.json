@@ -3,7 +3,7 @@
   "content": "Back",
   "content_en_sha1_hash": "b52b36b7269fbfc58ec24bb724691951a3decbe8",
   "created_at": "2025-05-19T21:30:43.167Z",
-  "updated_at": "2026-12-02T16:00:45.101Z",
+  "updated_at": "2026-12-07T07:47:33.649Z",
   "comment": {
     "text": "Button label. Navigates the user to the previous screen or step in a process.",
     "is_auto": true,
@@ -67,7 +67,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PrivateLink/PrivateLinkContent.tsx",
-      "line_number": 446,
+      "line_number": 459,
       "context": "<div className={styles.folderHeader}>\n {path.length > 1 ? (\n <IconButton\n iconName={ArrowPathReactSvgUrl}\n size={17}\n title={t(\"Common:Back\")}\n onClick={() => setPath(path.slice(0, -1))}\n dataTestId=\"private_link_back\"\n />\n ) : null}\n <Text fontSize=\"21px\" fontWeight={700} lineHeight=\"28px\" truncate>",
       "module": "/packages/client"
     },

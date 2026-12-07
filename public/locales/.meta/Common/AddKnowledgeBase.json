@@ -3,7 +3,7 @@
   "content": "Add knowledge base",
   "content_en_sha1_hash": "c30c8e1d83078361287ea0b4674bcdba53775c68",
   "created_at": "2026-11-29T14:51:46.366Z",
-  "updated_at": "2026-12-01T11:28:31.095Z",
+  "updated_at": "2026-12-07T07:47:33.706Z",
   "comment": {
     "text": "Label of the button with a plus icon in the Knowledge bases block of the Create agent / Edit agent form. A click opens a picker where one or several knowledge bases (collections of files the agent's chat searches) are chosen and linked to the agent. Imperative verb phrase, singular noun, no trailing punctuation.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 518,
+      "line_number": 531,
       "context": "<Text className={styles.hint} fontSize=\"12px\" lineHeight=\"16px\" noSelect>\n {t(\"Common:AIProjectModelHint\")}\n </Text>\n </div>\n {roomsBlock(t(\"Common:SkillSets\"), t(\"Common:AddSkillSet\"), t(\"Common:AIProjectInstructionsHint\"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}\n {roomsBlock(t(\"Common:AIProjectKnowledgeRooms\"), t(\"Common:AddKnowledgeBase\"), t(\"Common:AIProjectKnowledgeHint\"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}\n {showQuota ? (\n <QuotaForm\n label={t(\"Common:StorageQuota\")}\n description={t(\"CreateEditRoomDialog:StorageDescriptionAgent\")}\n checkboxLabel={t(\"CreateEditRoomDialog:DisableRoomQuotaAgent\")}",
       "module": "/packages/client"
     }

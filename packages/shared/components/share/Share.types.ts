@@ -271,6 +271,8 @@ export interface UserProps {
 
   isAccessPending?: boolean;
   onRetryAccess?: () => Promise<void>;
+  /** The member of a private room has no encryption key. */
+  hasNoKey?: boolean;
 
   index?: number;
 }

@@ -36,6 +36,7 @@
 import type { TFileItem } from "@/app/(docspace)/_hooks/useItemList";
 import type { TFilesSettings } from "@docspace/shared/api/files/types";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 
 /**
  * Whether the private page keeps an encrypted file out of the editor, the
@@ -68,7 +69,11 @@ export const makeOpenFile =
     openFileInEditor,
   }: {
     isPrivate: boolean | undefined;
-    filesSettings: Parameters<typeof refusesEncryptedOpen>[2];
+    filesSettings:
+      | (Pick<TFilesSettings, "docServiceEncryptionSupported"> &
+          Partial<Pick<TFilesSettings, "extsWebEncrypt">>)
+      | null
+      | undefined;
     t: (key: string) => string;
     info: (message: string) => void;
     requestConvert: (file: TFileItem) => void;
@@ -78,6 +83,14 @@ export const makeOpenFile =
     // Spec: private-rooms/sdk-surface, "SDK does not send an encrypted file to conversion"
     if (file.encrypted && file.viewAccessibility?.MustConvert) {
       info(t("Common:PrivateRoomConvertNotSupported"));
+      return;
+    }
+    // Spec: private-rooms/sdk-surface, "SDK opens only formats the editor opens encrypted"
+    if (
+      file.encrypted &&
+      getEncryptedOpenRefusal(file, filesSettings?.extsWebEncrypt)
+    ) {
+      info(t("Common:PrivateRoomFormatNotSupported"));
       return;
     }
     if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {

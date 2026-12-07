@@ -54,6 +54,7 @@ import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import InfoPanelViewLoader from "@docspace/shared/skeletons/info-panel/body";
 import { GENERAL_LINK_HEADER_KEY } from "@docspace/shared/constants";
 import { createExternalLink } from "@docspace/shared/api/rooms";
+import { getRoomEncryptionKeys } from "@docspace/shared/api/privacy";
 import {
   PRIVATE_ROOM_ADDITIONAL_LINKS_LIMIT,
   canManagePrivateRoomLinks,
@@ -133,6 +134,25 @@ const Members = ({
   }, [isMembersPanelUpdating, scrollToTop]);
 
   const isPrivateRoom = infoPanelSelection?.private === true;
+  const privateRoomId = isPrivateRoom ? infoPanelSelection?.id : undefined;
+  // The users the room's key list holds a key of; null while it is not read.
+  const [keyHolders, setKeyHolders] = React.useState<Set<string> | null>(null);
+  useEffect(() => {
+    setKeyHolders(null);
+    if (privateRoomId === undefined) return;
+    let cancelled = false;
+    getRoomEncryptionKeys(privateRoomId)
+      .then((keys) => {
+        if (cancelled) return;
+        setKeyHolders(
+          new Set(keys.filter((k) => !k.isLink).map((k) => k.userId)),
+        );
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [privateRoomId]);
   const [, setLinksReadiness] = React.useState(0);
 
   // Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"
@@ -505,6 +525,11 @@ const Members = ({
                 }
                 searchValue={searchValue}
                 room={infoPanelSelection}
+                hasNoKey={
+                  keyHolders !== null &&
+                  !!user.id &&
+                  !keyHolders.has(String(user.id))
+                }
                 changeUserRole={changeUserRole}
                 index={index + publicRoomItemsLength}
               />

@@ -107,22 +107,28 @@ const PRIVATE_FILE_CONTEXT_OPTIONS = new Map<string, ReadonlySet<string>>();
 
 // Spec: private-rooms/sdk-surface, "Archive page follows private-room rules"
 export const getPrivateFileContextOptions = ({
-  mustConvert,
+  notOpenable,
   hasKeys,
 }: {
-  mustConvert?: boolean;
+  /** getEncryptedOpenRefusal of the file is not null. */
+  notOpenable?: boolean;
   hasKeys: boolean;
 }): ReadonlySet<string> => {
-  const key = `${!!mustConvert}:${hasKeys}`;
+  const key = `${!!notOpenable}:${hasKeys}`;
   let options = PRIVATE_FILE_CONTEXT_OPTIONS.get(key);
   if (!options) {
-    options = offeredWithout(getEncryptedFileWithheld({ mustConvert, hasKeys }));
+    options = offeredWithout(getEncryptedFileWithheld({ notOpenable, hasKeys }));
     PRIVATE_FILE_CONTEXT_OPTIONS.set(key, options);
   }
   return options;
 };
 
 // Spec: private-rooms/sdk-surface, "Folder operations use the server path"
-export const PRIVATE_FOLDER_CONTEXT_OPTIONS = offeredWithout(
-  PRIVATE_FOLDER_WITHHELD,
+// The SDK does not download a folder of a private room decrypted, so it
+// does not offer the entry; the client does and keeps it.
+// Spec: private-rooms/sdk-surface, "Mixed and folder downloads refused"
+export const PRIVATE_FOLDER_CONTEXT_OPTIONS: ReadonlySet<string> = new Set(
+  Array.from(offeredWithout(PRIVATE_FOLDER_WITHHELD)).filter(
+    (key) => key !== AVAILABLE_CONTEXT_ITEMS.download,
+  ),
 );

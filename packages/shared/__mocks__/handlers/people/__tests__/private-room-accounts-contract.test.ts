@@ -170,6 +170,38 @@ describe("privateRoomAccounts mock - POST /people/type (mirrors UserController.S
   });
 });
 
+describe("privateRoomAccounts mock - PUT /people/{userId} (mirrors UserController.UpdateMember)", () => {
+  it("Owner of a private room", async () => {
+    const res = await put(OWNER_ID, { isUser: true });
+
+    expect(res.status).toBe(403);
+    expect((await res.json()).error.type).toBe(OWNERSHIP);
+    expect(keyHolders()).toContain(OWNER_ID);
+  });
+
+  it("Member of a private room", async () => {
+    const res = await put(BOB_ID, { isUser: true });
+
+    expect(res.status).toBe(200);
+    expect(members.current!.getMembers().map((m) => m.id)).toEqual([OWNER_ID]);
+    expect(keyHolders()).toEqual([OWNER_ID]);
+  });
+
+  it("Member made a guest twice: the second call leaves nothing behind", async () => {
+    await put(BOB_ID, { isUser: true });
+
+    expect((await put(BOB_ID, { isUser: true })).status).toBe(200);
+    expect(keyHolders()).toEqual([OWNER_ID]);
+  });
+
+  it("Update without isUser: the member stays", async () => {
+    const res = await put(BOB_ID, { firstName: "Bob" });
+
+    expect(res.status).toBe(200);
+    expect(keyHolders()).toContain(BOB_ID);
+  });
+});
+
 describe("privateRoomAccounts mock - GET /people/reassign/progress/{userId} (mirrors ReassignController.GetReassignProgress)", () => {
   const KEPT_PORT = "3234";
   const progress = async (port: string) =>

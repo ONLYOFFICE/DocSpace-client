@@ -54,6 +54,7 @@ const PasswordAccessBlock: FC<PasswordAccessBlockProps> = ({
   t,
   bodyText,
   onChange,
+  isToggleDisabled,
   isLoading,
   isChecked,
   headerText,
@@ -127,6 +128,7 @@ const PasswordAccessBlock: FC<PasswordAccessBlockProps> = ({
       isChecked={isChecked}
       headerText={headerText}
       onChange={onChange}
+      isDisabled={isToggleDisabled}
       dataTestId="edit_link_panel_password_toggle"
     >
       {isChecked ? (

@@ -70,6 +70,25 @@ proposal.md.
 4. **The keys routes keep the guard of the beta.** It already renders the page
    while the section is available or the user holds a key; reading the
    setting changes only what "available" means.
+5. **A stored upload whose entry and whose deletion both fail is an accepted
+   limitation (decided by the owner on 2026-12-04).** Criterion 1.19 asked
+   that no failure leave an encrypted file on the server without the access
+   entry of its uploader. `private-rooms-upload-orphan-file` (archived
+   2026-11-11) closes every path but one: when the write of the entry fails
+   after its retries and the deletion of the stored file fails as well, the
+   file stays listed with Common:EncryptionUploadWrapFailed, which asks the
+   user to remove it and upload again. That is the behaviour the main spec
+   requires (`private-rooms/file-operations`, "A stored upload without the
+   uploader's entry is not kept", scenario "Deletion fails"), so the
+   criterion is met as that requirement states it, not as a guarantee that
+   holds through two failures in a row. Nobody can decrypt the file that
+   stays, and its uploader is told. Alternatives: a retry of the deletion
+   from the device at the next visit of the room, not taken, since it
+   covers only a user who returns on the same device and adds state kept
+   on the device; a removal by the server of a stored encrypted file that
+   has no entry of its uploader, which would also cover files orphaned
+   earlier and is a wish for the backend, not a condition of the release.
+   The release notes of task 3.2 list the limitation.
 
 ## Risks / Trade-offs
 

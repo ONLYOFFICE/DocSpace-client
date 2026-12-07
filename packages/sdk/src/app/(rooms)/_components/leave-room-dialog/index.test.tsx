@@ -185,9 +185,9 @@ describe("LeaveRoomDialog", () => {
     expect(mocks.openFolder).not.toHaveBeenCalled();
   });
 
-  it("Leave fails for another reason", async () => {
-    const failure = Object.assign(new Error("500"), {
-      response: { status: 500 },
+  it.each([403, 500])("Leave fails: a %i keeps the dialog open", async (status) => {
+    const failure = Object.assign(new Error(String(status)), {
+      response: { status },
     });
     mocks.updateRoomMemberRole.mockImplementation(async () => {
       throw failure;

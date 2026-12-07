@@ -30,7 +30,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Uploading files and folders** | | |
 | Session in parts, finalize once, slot freed and next file chained | `upload/UploadDataStore.chunks.test.ts:94, 141, 212, 780` | UNIT-CONFIRMED |
 | At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1072` | UNIT-CONFIRMED |
-| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 255` | UNIT-CONFIRMED |
+| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 304` | UNIT-CONFIRMED |
 | Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
 | `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
@@ -39,7 +39,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545` | UNIT-CONFIRMED |
 | **Upload errors and retry** | | |
 | A failed file does not stop the rest; aggregate toast | `upload/UploadDataStore.chunks.test.ts:913, 990` | UNIT-CONFIRMED |
-| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:287, 316, 343, 355` | UNIT-CONFIRMED |
+| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:336, 365, 392, 404` | UNIT-CONFIRMED |
 | Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 161, 210, 248` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:456, 557` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |

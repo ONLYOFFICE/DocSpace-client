@@ -152,7 +152,7 @@ The system SHALL wrap the key of every encrypted file in the room for each newly
 - **THEN** no invitee is left as a room member without either an access entry for every encrypted file or the pending-access marker, and the access entries already written stay in place
 
 ### Requirement: Invitees without usable keys are skipped with a warning
-The system SHALL skip an invitee who has no encryption key or whose key changed and was refused, SHALL NOT grant them room access, and SHALL name them once the invitation ends with the reason (Common:EncryptedInviteNoKey or Common:EncryptedSkippedKeyMismatch): in a toast when somebody else was invited, above the list of the kept invite form when nobody was. The same reason SHALL NOT be shown twice.
+The system SHALL skip an invitee who has no encryption key or whose key changed and was refused, SHALL NOT grant them room access, and SHALL name them once the invitation ends with the reason (Common:EncryptedInviteNoKey or Common:EncryptedSkippedKeyMismatch): in a toast when somebody else was invited, above the buttons of the kept invite form when nobody was. The same reason SHALL NOT be shown twice.
 
 #### Scenario: Invitee has no key
 - **WHEN** an invitee has no registered encryption key
@@ -502,7 +502,7 @@ The system SHALL, before it asks the server to transfer a private room to a veri
 - **THEN** no unlock is asked, no file is read and the transfer is asked at once
 
 ### Requirement: Groups and guests are not members of a private room
-The system SHALL NOT make a group or a guest a member of a private room in this version. The server refuses a group's share with 403, because its key check finds no encryption key for a group, and it refuses a guest the same way, because a guest cannot store an encryption key. The invite panels offer neither.
+The system SHALL NOT make a group or a guest a member of a private room in this version. The server refuses a group's share with 403 by a rule of its own, and it refuses a guest because a guest cannot store an encryption key. The invite panels offer neither.
 
 #### Scenario: Group shared with a private room
 - **WHEN** a group is sent in the share request of a private room
@@ -515,40 +515,6 @@ The system SHALL NOT make a group or a guest a member of a private room in this 
 #### Scenario: Guest tries to store a key
 - **WHEN** a guest submits an encryption key pair
 - **THEN** the server refuses it with 403 and stores nothing
-
-### Requirement: Refused access change in a private room is explained
-The system SHALL show Common:EncryptedAccessChangeRefused when the server refuses with 403 a member's leave, a member's removal or a member's role change in a private room, and MUST NOT show the server's own message text for it. A refusal in a room that is not private, and a failure that is not a 403, SHALL be shown as before.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown once, the member stays in the room, and no text of the server appears
-
-#### Scenario: Removal refused
-- **WHEN** a manager removes a member of a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member stays listed, and no text of the server appears
-
-#### Scenario: Role change refused
-- **WHEN** a manager changes the role of a member of a private room and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member keeps the former role, and no text of the server appears
-
-#### Scenario: Leave after an owner change refused
-- **WHEN** the owner hands a private room over with the leave option and the server answers 403 to the leave
-- **THEN** Common:EncryptedAccessChangeRefused is shown once and no second error follows it
-
-#### Scenario: Refusal in an ordinary room
-- **WHEN** the server answers 403 to a role change in a room that is not private
-- **THEN** the failure is shown as it is for any room, and Common:EncryptedAccessChangeRefused is not shown
-
-### Requirement: Leave dialog closes after a refused leave of a private room
-The system SHALL close the leave dialog when the server refuses with 403 the leave of a private room, since confirming again cannot succeed. After any other failure of a leave the dialog SHALL stay open, with its buttons enabled, so the user can try again.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room and the server answers 403
-- **THEN** the dialog closes
-
-#### Scenario: Leave fails for another reason
-- **WHEN** a member confirms leaving a room and the request fails without a 403
-- **THEN** the failure is shown and the dialog stays open with its buttons enabled
 
 ### Requirement: Pending access is read from the server
 The system SHALL read the room's missing file keys from the server whenever the members list of a private room loads for a user who may change its access, and SHALL show the listed members as pending access (Common:EncryptedAccessPending) for the listed files and no other member of the room, so the state survives a reload and reaches other devices. What this device records between two loads SHALL hold until the next one.
@@ -585,11 +551,11 @@ The system SHALL describe the Editor role in the role list of a private room wit
 - **THEN** the Editor role keeps Common:RoleEditorDescription
 
 ### Requirement: An invitation that invited nobody keeps the invite form
-The system SHALL keep the invite form of a private room, with its invitees still in the list, when an invitation ends with every invitee skipped or refused, SHALL show the reasons above the list and announce them to assistive technology. When at least one invitee was granted access, the system SHALL close the invite panel and name the others as "Refused invitees are named after the invitation" describes.
+The system SHALL keep the invite form of a private room, with its invitees still in the list, when an invitation ends with every invitee skipped or refused, SHALL show the reasons above the buttons of the form and announce them to assistive technology. When at least one invitee was granted access, the system SHALL close the invite panel and name the others as "Refused invitees are named after the invitation" describes.
 
 #### Scenario: Only invitee has no key
 - **WHEN** the inviter sends an invitation to one user who has no registered encryption key
-- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the list, and no toast repeats it
+- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the buttons of the form, and no toast repeats it
 
 #### Scenario: List corrected and sent again
 - **WHEN** the inviter then removes that user, adds a user who holds a verified key and sends again
@@ -702,7 +668,7 @@ The system SHALL ask for the keys of the invitees of a private room for at most 
 - **THEN** no invitation is sent and an error is shown
 
 ### Requirement: A private-room invitation sends people only
-The system SHALL send the invitation of a private room for portal users only. An item of the invite list that is not a portal user, such as a group or an e-mail address, SHALL NOT be sent, SHALL be named with Common:EncryptedInviteFailed in the invite result or, when nobody was invited, above the list of the invite form, and SHALL NOT be counted as invited. The panel SHALL NOT show Common:UsersInvited for an invitation that invited nobody.
+The system SHALL send the invitation of a private room for portal users only. An item of the invite list that is not a portal user, such as a group or an e-mail address, SHALL NOT be sent, SHALL be named with Common:EncryptedInviteFailed in the invite result or, when nobody was invited, above the buttons of the invite form, and SHALL NOT be counted as invited. The panel SHALL NOT show Common:UsersInvited for an invitation that invited nobody.
 
 #### Scenario: Group in the list
 - **WHEN** a private-room invitation holds a user with a verified key and a group
@@ -904,10 +870,10 @@ The system SHALL name each refused invitee of a private-room invitation once the
 - **THEN** the invite form stays and names them with Common:EncryptedInviteNoKey or Common:EncryptedInviteFailed
 
 ### Requirement: The reasons kept in the invite form are readable
-The system SHALL show the reasons kept above the list of the invite form of a private room with a contrast of at least 4.5:1 against the panel, in the light and in the dark theme, and SHALL NOT show a reason in a smaller size than the names of the list.
+The system SHALL show the reasons kept in the invite form of a private room with a contrast of at least 4.5:1 against the panel, in the light and in the dark theme, and SHALL NOT show a reason in a smaller size than the names of the list.
 
 #### Scenario: Reasons kept in the invite form
-- **WHEN** nobody was invited and the reasons are shown above the list of the invite form
+- **WHEN** nobody was invited and the reasons are shown in the invite form
 - **THEN** they have a contrast of at least 4.5:1 in the light and in the dark theme
 
 ### Requirement: A selected invitee without a key carries the reason under the name
@@ -928,3 +894,137 @@ The system SHALL show, in the list of selected invitees of the invite panel of a
 #### Scenario: Room that is not private
 - **WHEN** the invite panel opens for a room that is not private
 - **THEN** no such line is shown and no key is read
+
+### Requirement: A link is created once per confirmation
+The system SHALL create one external link of a private item for one confirmation of the link panel, and SHALL NOT start another creation while one is running, whichever way the panel is confirmed.
+
+#### Scenario: Enter pressed again while the link is created
+- **WHEN** a member confirms a new link with Enter and presses Enter again before the creation ends
+- **THEN** one link is created and the item lists one new link
+
+#### Scenario: Creation failed and confirmed again
+- **WHEN** the creation of a link fails and the member confirms the panel again
+- **THEN** a new creation starts
+
+### Requirement: The links shown belong to the selected item
+The system SHALL show for a selected private item its own external links only. It SHALL NOT show the links read for an item selected before, and a read that failed SHALL NOT keep the links of a later selection from being read.
+
+#### Scenario: Selection changed while the links are read
+- **WHEN** a member selects another item before the links of the first one are answered
+- **THEN** the links of the second item are read and shown, and the answer for the first one is not shown
+
+#### Scenario: Read of the links failed
+- **WHEN** the read of the links of an item fails and the member selects another item
+- **THEN** the links of that item are read and shown
+
+### Requirement: No link mark on a file or a folder of an archived private room
+The system SHALL NOT mark a file or a folder of an archived private room with the number of its external links. The archived room itself SHALL keep its mark, which opens the links the room held, shown as not working.
+
+#### Scenario: File with a link in an archived room
+- **WHEN** a member who managed the links looks at a file that held a link, in a private room that is archived
+- **THEN** the file carries no mark of links
+
+#### Scenario: Archived room with a link
+- **WHEN** the same member looks at the archived room that held a link
+- **THEN** the room carries the mark, and the mark opens the list of its links
+
+### Requirement: Refused change of an account that owns private rooms is explained
+The system SHALL show a text of its own, and not the server's message, when the server refuses to disable an account or to turn it into a guest because of the private rooms the account owns. A failure of another kind SHALL be shown as before.
+
+#### Scenario: Deactivated owner
+- **WHEN** an administrator disables one or several accounts in the accounts list and the server refuses because one of them owns a private room
+- **THEN** Common:PrivateRoomOwnerCannotBeDisabled is shown once and no account is shown as disabled
+
+#### Scenario: Owner removes the own profile
+- **WHEN** the owner of a private room confirms the removal of the own profile and the server refuses for that room
+- **THEN** Common:PrivateRoomOwnerCannotBeDisabled is shown on the confirmation page and the profile stays
+
+#### Scenario: Refused for a private room
+- **WHEN** an administrator turns the owner of a private room into a guest and the server refuses because the user who would take the rooms cannot open them
+- **THEN** Common:PrivateRoomsCannotPassToUser is shown and the type is not changed
+
+#### Scenario: Another failure
+- **WHEN** the same request fails for another reason
+- **THEN** the failure is shown as it was before, and neither text is shown
+
+### Requirement: Private rooms left with an account are named
+The system SHALL tell the administrator, when a reassignment of a user's data ends, that private rooms stayed with the account, and who can hand such a room over, when the server names rooms it left there.
+
+#### Scenario: Private rooms kept
+- **WHEN** the reassignment of a user's data ends and its progress names private rooms left with the account
+- **THEN** Common:PrivateRoomsKeptWithAccount is shown in place of the message of success
+
+#### Scenario: Every private room moved
+- **WHEN** the reassignment ends and its progress names no room, with an empty list or with none
+- **THEN** the message of success is shown as before
+
+### Requirement: A failed leave keeps the leave dialog open
+The system SHALL show the failure and keep the leave dialog open, with its buttons enabled, when the leave of a room fails, whatever the status of the answer, so the user can try again or cancel.
+
+#### Scenario: Leave fails
+- **WHEN** a member confirms leaving a private room and the request fails
+- **THEN** the failure is shown and the dialog stays open with its buttons enabled
+
+#### Scenario: Leave succeeds
+- **WHEN** a member confirms leaving a private room and the request succeeds
+- **THEN** the dialog closes
+
+### Requirement: A member without a key is marked in the members list
+The system SHALL mark with Common:NoKey, in the members list of a private room, each member who is a user and for whom the room's key list holds no key, with Common:NoEncryptionKeyMarkHint as the description of the mark. The mark SHALL be a text, not colour alone. The system SHALL NOT mark anybody before the key list has arrived, or when its read fails, and SHALL NOT mark a group or a link.
+
+#### Scenario: Member who reset the key
+- **WHEN** a member of a private room has reset the key and created no new one, and another member opens the members list
+- **THEN** the row of that member carries Common:NoKey
+
+#### Scenario: Member with a key
+- **WHEN** the key list holds a key of a member
+- **THEN** the row carries no mark
+
+#### Scenario: Key list not read
+- **WHEN** the read of the room's key list fails or has not arrived
+- **THEN** no row is marked and no error is shown
+
+#### Scenario: Room that is not private
+- **WHEN** the members list of a room that is not private is shown
+- **THEN** no mark is shown and no key list is read
+
+### Requirement: The header button of a private room follows the portal's setting of links
+The system SHALL NOT show the header button that copies the link of a room (Files:ShareRoom) for a private room while the portal setting for external links of private rooms is off, and SHALL follow a change of the setting without a reload.
+
+#### Scenario: Portal forbids the links
+- **WHEN** the owner opens a private room that has a link while the portal setting is off
+- **THEN** the header shows no Files:ShareRoom button
+
+#### Scenario: Portal allows the links
+- **WHEN** the setting is on and the owner opens a private room that has a link
+- **THEN** the button is shown and copies the link as before
+
+#### Scenario: Setting turned off while the room is open
+- **WHEN** an administrator turns the setting off while the room is open
+- **THEN** the button disappears without a reload
+
+### Requirement: The password switch of a link that must have a password is disabled
+The system SHALL show the password switch of the link panel turned on and disabled for a new link of a private room or of a folder inside one, which cannot be made without a password, and SHALL NOT draw it as a control that answers a click.
+
+#### Scenario: New link of a private room
+- **WHEN** a room manager opens the panel of a new link of a private room
+- **THEN** the password switch is on and disabled, and a click on it changes nothing
+
+#### Scenario: New link of an encrypted file
+- **WHEN** a room manager opens the panel of a new link of an encrypted file
+- **THEN** the password switch can be turned on and off
+
+### Requirement: The search list of the invite panel marks a person without a key
+The system SHALL show Common:NoKey next to a person who has no registered encryption key in the list the search field of the invite panel of a private room opens, decided by the same route as the mark of the people list. It SHALL show no mark before the answer arrives or when the request fails, and the person SHALL stay selectable.
+
+#### Scenario: Person without a key found
+- **WHEN** the inviter types a name in the search field of the invite panel of a private room and a person without a key is listed
+- **THEN** the row of that person carries Common:NoKey
+
+#### Scenario: Request fails
+- **WHEN** the request for the keys of the listed people fails
+- **THEN** no row is marked and a person can still be selected
+
+#### Scenario: Room that is not private
+- **WHEN** the search list opens for a room that is not private
+- **THEN** no mark is shown and no key is read

@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Section availability follows the E2E rooms app
-The system SHALL make the Private section available while the E2E rooms app is on for the portal, on a standalone portal and on any other, since the server serves private rooms by the state of that app on every installation. Until the state of the app is read, the section counts as available. For the client in an embedded frame, the frame configuration SHALL also carry the `privateRooms` property, read once that configuration has arrived. Switching the app on or off SHALL take effect without a reload.
+The system SHALL make the Private section available while the E2E rooms app is on for the portal, on a standalone portal and on any other. Until the state of the app is read, the section counts as available. For the client in an embedded frame, the frame configuration SHALL also carry the `privateRooms` property, read once that configuration has arrived. Switching the app on or off SHALL take effect without a reload.
 
 #### Scenario: SaaS portal
 - **WHEN** the page loads on a SaaS portal outside a frame, where the E2E rooms app is on

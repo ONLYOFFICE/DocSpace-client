@@ -68,6 +68,7 @@ const User = ({
   currentUser,
 
   hasNextPage,
+  hasNoKey,
 
   changeUserRole,
 
@@ -248,6 +249,7 @@ const User = ({
       onRepeatInvitation={onRepeatInvitation}
       showInviteIcon={showInviteIcon}
       isAccessPending={isAccessPending}
+      hasNoKey={!!room.private && !isGroup && !!hasNoKey}
       onRetryAccess={security?.EditAccess ? onRetryAccess : undefined}
     />
   );

@@ -94,7 +94,9 @@ export default async function RootLayout({
     (hdrs.get("x-sdk-config-theme") as ThemeKeys | null) ||
     user?.theme ||
     systemTheme ||
-    ThemeKeys.BaseStr;
+    // A visitor without an account: the page follows the system, as the
+    // page of the link that led here does.
+    ThemeKeys.SystemStr;
 
   const themeClass =
     (theme !== ThemeKeys.SystemStr ? theme : systemTheme) === ThemeKeys.DarkStr

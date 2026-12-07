@@ -66,6 +66,10 @@
   }
 }
 
+:global(body.private-link-viewer-open) .logo {
+  visibility: hidden;
+}
+
 .passwordForm {
   display: flex;
   flex-direction: column;

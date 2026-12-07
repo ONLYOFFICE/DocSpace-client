@@ -78,6 +78,7 @@ import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import { CategoryType } from "@docspace/shared/constants";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { SECTION_ROOT_FOLDER_TYPES } from "./helpers";
@@ -660,11 +661,19 @@ self: FilesActionStore,
       }
     }
 
-    // Conversion runs on the server, which only ever sees ciphertext for a
-    // private room, so neither the converter nor the editor can open such a
-    // file. Say that instead of failing later with a generic error.
-    if (item.encrypted && item.viewAccessibility?.MustConvert) {
-      toastr.info(t!("Common:PrivateRoomConvertNotSupported"));
+    // Spec: private-rooms/file-operations, "Only formats the editor opens encrypted are opened"
+    const openRefusal = item.encrypted
+      ? getEncryptedOpenRefusal(
+          item,
+          self.filesSettingsStore?.extsWebEncrypt,
+        )
+      : null;
+    if (openRefusal) {
+      toastr.info(
+        openRefusal === "convert"
+          ? t!("Common:PrivateRoomConvertNotSupported")
+          : t!("Common:PrivateRoomFormatNotSupported"),
+      );
       return;
     }
 

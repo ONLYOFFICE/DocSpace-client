@@ -111,6 +111,7 @@
   "SaveAsTemplate": "템플릿으로 저장",
   "SaveAsTemplateToast": "<1>«{{title}}»</1> 룸 템플릿이 저장되었습니다",
   "ScheduledTrashMove": "{{date}}은(는) {{sectionName}}으로 이동될 예정입니다.",
+  "SearchInOpenFolder": "이 폴더에서 검색",
   "SendByEmail": "이메일로 전송",
   "ShareFolderAction": "폴더 공유",
   "ShareFolderRoomDescription": "새 방이 생성되고 선택한 폴더의 모든 내용이 해당 방에 복사됩니다. 그 다음 다른 사용자를 초대하여 방에 있는 파일을 공동작업할 수 있습니다.",

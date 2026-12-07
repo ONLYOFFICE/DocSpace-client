@@ -150,7 +150,7 @@ const LinkPasswordForm = ({
       />
       {isWrong ? (
         <div data-testid="link-password-wrong" role="alert">
-          {t("Common:IncorrectPassword")}
+          {t("Common:PrivateLinkWrongPasswordOrAddress")}
         </div>
       ) : null}
       <Button
@@ -430,7 +430,14 @@ const EditorBody = ({
     onError: (event: object) => {
       onSDKError(event);
       if (isEncryptedFile) {
-        setFrameError((event as TErrorEvent).data?.errorDescription ?? "");
+        const { errorCode, errorDescription } =
+          (event as TErrorEvent).data ?? {};
+        // Spec: editor-integration, "Editor page names a format the editor does not open encrypted"
+        setFrameError(
+          Number(errorCode) === -606
+            ? t("Common:PrivateRoomFormatNotSupported")
+            : (errorDescription ?? ""),
+        );
       }
     },
     onDocumentStateChange,

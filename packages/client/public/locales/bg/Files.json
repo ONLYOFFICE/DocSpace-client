@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Запази като шаблон",
   "SaveAsTemplateToast": "Шаблонът на стая <1>«{{title}}»</1> е запазен",
   "ScheduledTrashMove": "{{date}} ще бъде преместена в {{sectionName}}",
+  "SearchInOpenFolder": "Търсене в тази папка",
   "SendByEmail": "Изпратен по имейл",
   "ShareFolderAction": "Папка за споделяне",
   "ShareFolderRoomDescription": "Ще бъде създадена нова стая и цялото съдържание на избраната папка ще бъде копирано там. След това можете да поканите други потребители да си сътрудничат по файловете в стаята.",

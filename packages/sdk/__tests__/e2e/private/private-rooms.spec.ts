@@ -1186,7 +1186,7 @@ test.describe("(private) — create / upload / download / preview", () => {
 
   // Spec: editor-integration, "SDK opens encrypted files only with the Document Server capability"
   test("Open from the SDK", async ({ page, baseUrl, port, mockBoth }) => {
-    await serveRooms(mockBoth, port);
+    await serveRooms(mockBoth, port, { files: [REPORT] });
     mockBoth(
       filesSettingsHandler(port, { docServiceEncryptionSupported: false }),
     );
@@ -1196,7 +1196,7 @@ test.describe("(private) — create / upload / download / preview", () => {
     page.on("request", (request) => {
       if (request.url().includes("/doceditor")) editorPages.push(request.url());
     });
-    await row(page, MEMO.serverTitle).dblclick();
+    await row(page, REPORT.serverTitle).dblclick();
 
     // The name click and the row double-click each refuse, so several toasts.
     await expect(
@@ -1214,7 +1214,7 @@ test.describe("(private) — create / upload / download / preview", () => {
     port,
     mockBoth,
   }) => {
-    await serveRooms(mockBoth, port);
+    await serveRooms(mockBoth, port, { files: [REPORT] });
     mockBoth(filesSettingsHandler(port, { openEditorInSameTab: true }));
     // The suite serves the SDK build only: the editor page is stood in for.
     await page.route("**/doceditor**", (route) =>
@@ -1229,11 +1229,39 @@ test.describe("(private) — create / upload / download / preview", () => {
     const editorPage = page.waitForRequest((request) =>
       request.url().includes("/doceditor"),
     );
-    await row(page, MEMO.serverTitle).dblclick();
+    await row(page, REPORT.serverTitle).dblclick();
 
     const url = new URL((await editorPage).url());
     expect(url.pathname.endsWith("/doceditor")).toBe(true);
-    expect(url.searchParams.get("fileId")).toBe(String(MEMO.id));
+    expect(url.searchParams.get("fileId")).toBe(String(REPORT.id));
+  });
+
+  // Spec: sdk-surface, "SDK opens only formats the editor opens encrypted"
+  test("Format outside the list opened", async ({
+    page,
+    baseUrl,
+    port,
+    mockBoth,
+  }) => {
+    await serveRooms(mockBoth, port);
+    mockBoth(filesSettingsHandler(port, { openEditorInSameTab: true }));
+    await openRoom(page, baseUrl);
+
+    const editorPages: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/doceditor")) editorPages.push(request.url());
+    });
+    await row(page, MEMO.serverTitle).dblclick();
+
+    await expect(
+      page
+        .getByTestId("toast-content")
+        .filter({
+          hasText: "This file format cannot be opened in an encrypted room",
+        })
+        .first(),
+    ).toBeVisible();
+    expect(editorPages).toEqual([]);
   });
 });
 

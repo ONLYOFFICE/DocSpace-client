@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Zapisz jako szablon",
   "SaveAsTemplateToast": "Szablon pokoju <1>«{{title}}»</1> został zapisany",
   "ScheduledTrashMove": "{{date}} zostanie przeniesione do {{sectionName}}",
+  "SearchInOpenFolder": "Szukaj w tym folderze",
   "SendByEmail": "Wyślij e-mailem",
   "ShareFolderAction": "Udostępnij katalog",
   "ShareFolderRoomDescription": "Zostanie utworzony nowy pokój, a cała zawartość wybranego katalogu zostanie do niego skopiowana. Następnie możesz zaprosić innych użytkowników do współpracy nad plikami w pokoju.",

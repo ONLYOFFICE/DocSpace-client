@@ -160,6 +160,33 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
   });
 
+  test("App off on a portal that is not standalone", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedNoStandalone),
+      privateRoomListHandler(TEST_PORT, {
+        roomId: 9700,
+        title: "Existing Private Room",
+        ordinaryRooms: [{ roomId: 9701, title: "Ordinary Room" }],
+      }),
+    );
+
+    await page.goto(`${baseUrl}${ROOMS_URL}filter`);
+
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
+      timeout: 15000,
+    });
+    await expect(roomLink(page, "Existing Private Room")).toHaveCount(0);
+    await expect(navItem(page, "private-rooms")).toHaveCount(0);
+
+    await page.goto(`${baseUrl}/e2e-rooms`);
+
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
+  });
+
   test("App switched on", async ({ page, mockRequest, wsMock, baseUrl }) => {
     mockRequest.use(
       settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),

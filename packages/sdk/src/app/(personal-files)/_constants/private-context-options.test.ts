@@ -43,9 +43,9 @@ import {
 } from "./private-context-options";
 
 describe("getPrivateFileContextOptions", () => {
-  it("Encrypted file that must be converted: no open or preview entry", () => {
+  it("Encrypted file that must be converted, Menu of a file of a format outside the list: no open or preview entry", () => {
     const options = getPrivateFileContextOptions({
-      mustConvert: true,
+      notOpenable: true,
       hasKeys: true,
     });
 
@@ -53,6 +53,15 @@ describe("getPrivateFileContextOptions", () => {
       expect(options.has(key)).toBe(false);
     }
     expect(options.has(C.downloadEncrypted)).toBe(true);
+  });
+
+  // Spec: private-rooms/sdk-surface, "SDK offers no editing entry for an encrypted file"
+  it("Document the user may edit: preview is offered and edit is not", () => {
+    const options = getPrivateFileContextOptions({ hasKeys: true });
+
+    expect(options.has(C.preview)).toBe(true);
+    expect(options.has(C.edit)).toBe(false);
+    expect(options.has(C.editPDF)).toBe(false);
   });
 
   it("Archived private room opened: copy, download without decryption and preview as in an active room", () => {
@@ -76,6 +85,11 @@ describe("getPrivateFileContextOptions", () => {
 });
 
 describe("PRIVATE_FOLDER_CONTEXT_OPTIONS", () => {
+  it("Folder in a private room: no download entry, download without decryption is offered", () => {
+    expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.download)).toBe(false);
+    expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.downloadEncrypted)).toBe(true);
+  });
+
   it("Folder copied within a private room: no copy entry is offered, the server move is", () => {
     expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.copy)).toBe(false);
     expect(PRIVATE_FOLDER_CONTEXT_OPTIONS.has(C.duplicate)).toBe(false);

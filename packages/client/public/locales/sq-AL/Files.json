@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Ruani si modelo",
   "SaveAsTemplateToast": "Model dhomne <1>«{{title}}»</1> ruajtë",
   "ScheduledTrashMove": "{{date}} do të zhvendoset te {{sectionName}}",
+  "SearchInOpenFolder": "Kërko në këtë dosje",
   "SendByEmail": "Dërgoni me email",
   "ShareFolderAction": "Ndani dosjen",
   "ShareFolderRoomDescription": "Do të krijohet një dhomë e re dhe e gjithë përmbajtja e dosjes së zgjedhur do të kopjohet atje. Më pas, mund të ftoni përdorues të tjerë të bashkëpunojnë për skedarët brenda një dhome.\"",

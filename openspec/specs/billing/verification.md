@@ -2,7 +2,7 @@
 >
 > Revision 2026-12-07 (`feature/active-addons`): the add-ons card regrouped into subscriptions and pay as you go with
 > the AI spending limits; `billing-active-addons.spec.ts` cited; the moved lines of `billing-overview.spec.ts` and
-> `billing-layouts.spec.ts` re-cited.
+> `billing-layouts.spec.ts` re-cited; the services `activeservices` can hold recorded against the server source.
 >
 > Revision 2026-12-03: the payer, unlinked card, grace period and short-balance rules of `.claude/rules/billing-access.md`
 > moved into the spec; the SEPA tests the release merges brought are cited; all shorthand citations re-checked.
@@ -49,6 +49,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
 | Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:234, 264, 300` | E2E-CONFIRMED |
 | Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:318, 353, 388` | E2E-CONFIRMED |
+| **Active services** | | |
+| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
+| The services in force carry one of six names: `disk-storage`, `backup`, `ai-tools`, `ai-search`, `docscloud`, `docscloud-devpack`; the Docs Connect trial, whose quota has no service name, is reported as `docscloud`. They are the active additional quotas of the tariff that are wallet products or the trial, plus the services switched on by hand; the administrators plans are primary quotas, not add-ons; no BYOK entry, BYOK spend is merged into AI tools by `mergeByok` | server `Active services`; `web/ASC.Web.Api/Core/PaymentHelper.cs` [GetActiveServicesAsync, ToActiveServiceDtoAsync, GetServiceUsageWithByokMergedAsync], `common/ASC.Core.Common/Tenants/TenantWalletService.cs` [TenantWalletService], `common/ASC.Core.Common/EF/Model/Tenant/DbQuota.cs` [the wallet quotas] | SERVER-SPEC |
 | **Tariff plan** | | |
 | Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:115, 258, 282, 309, 402` | E2E-CONFIRMED |
 | Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:522, 563, 1279, 1298` | E2E-CONFIRMED |

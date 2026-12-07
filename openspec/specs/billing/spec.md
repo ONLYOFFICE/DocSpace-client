@@ -106,6 +106,17 @@ Contacts; the portal limit SHALL win over it.
 - **WHEN** only a per-user spending limit is set
 - **THEN** the AI row explains the limit and its period (`Common:AddonPerUserLimitMonth`) and its link opens Contacts
 
+### Requirement: Active services
+
+The add-ons card SHALL take the portal's active services as one entry per wallet service in force, under one of
+six names today: disk storage, backups, AI tools, AI search, Docs Connect and its dev pack; the Docs Connect trial
+is reported as Docs Connect. There SHALL be no separate BYOK entry: BYOK spend is merged into AI tools.
+
+#### Scenario: Four services in force
+
+- **WHEN** a portal has disk storage in its tariff and backups, AI tools and AI search switched on
+- **THEN** the card counts four add-ons, one per service
+
 ### Requirement: Tariff plan
 
 The tariff plan SHALL price a change of the administrators count: an increase prorated and due today, a decrease

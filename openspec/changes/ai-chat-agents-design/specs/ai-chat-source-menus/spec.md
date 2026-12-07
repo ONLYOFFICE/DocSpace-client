@@ -109,11 +109,15 @@ The Data sources entry SHALL open a list headed by a "Data sources" caption and 
 - **THEN** the list shows two rows, the first with the room icon and the second with the folder icon, each with its remove control
 
 ### Requirement: Location of the chat among the data sources
-The room or folder the chat is opened in, a section's own root such as Rooms included, SHALL be listed in Data sources after the connected ones, as one more row with its icon and its remove control: the chat's rounds are sent with it whatever the list holds. An agent's page SHALL add no such row.
+The room or folder the chat is opened in, a section's own root such as Rooms included, SHALL be listed in Data sources after the connected ones, as one more row with its icon and its remove control: the chat's rounds are sent with it whatever the list holds. An agent's page SHALL add no such row, and neither SHALL the list of the AI Chat section: it holds agents, not files, so a chat opened there has no location.
 
 #### Scenario: Chat opened from the Rooms list
 - **WHEN** the user who connected "Design for Marketing" and "Contracts 2026" opens the chat from the Rooms list
 - **THEN** Data sources lists the two of them and then "Rooms"
+
+#### Scenario: Chat opened from the AI Chat section
+- **WHEN** the user who connected "Design for Marketing" opens the chat from the list of the AI Chat section
+- **THEN** Data sources lists "Design for Marketing" and no row of the section
 
 ### Requirement: Data sources limit
 A chat SHALL take at most 20 data sources. At the limit the "+" menu SHALL NOT offer a way to add another until one is removed.

@@ -334,6 +334,7 @@ test.describe("Billing overview: active add-ons", () => {
       addonTitle(page, "AI agents & tools, AI search", "$"),
     ).toBeVisible();
     await expect(card.getByText("$7.50")).toBeVisible();
+    await expect(card.getByText("this month")).toBeVisible();
     await expect(
       card.getByText(
         "Limit per user: $3.00 per month. Spending per user is in Contacts.",

@@ -3,7 +3,7 @@
   "content": "Failed to initialize",
   "content_en_sha1_hash": "5f3068dbaf51dc252107e74f4aeb0664d290338d",
   "created_at": "2026-09-22T15:31:22.820Z",
-  "updated_at": "2026-12-02T16:00:45.634Z",
+  "updated_at": "2026-12-07T11:41:02.164Z",
   "comment": {
     "text": "Error toast title that appears when a plugin fails to initialize during the integration process.",
     "is_auto": true,
@@ -18,9 +18,9 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 79,
-      "context": "const note = getPluginRowNote(t, row);\n \n const getStatus = () => {\n if (note?.kind === \"load\") return t(\"PluginLoadFailed\");\n if (note?.kind === \"init\") return t(\"PluginInitFailed\");\n if (note) return note.text;\n if (!row.plugin) return null;\n \n return row.plugin.status === PluginStatus.active\n ? t(\"NotNeedSettings\")",
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/utils.ts",
+      "line_number": 148,
+      "context": "};\n \n if (initError)\n return {\n kind: \"init\",\n title: t(\"WebPlugins:PluginInitFailed\"),\n text: getPluginErrorText(t, initError),\n };\n \n if (row.shadowedBy)\n return {",
       "module": "/packages/client"
     }
   ],

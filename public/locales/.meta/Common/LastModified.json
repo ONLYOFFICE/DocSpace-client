@@ -3,7 +3,7 @@
   "content": "Last modified",
   "content_en_sha1_hash": "42a3d4a5732085382899082c192c64d06657c2d4",
   "created_at": "2025-05-19T21:30:53.913Z",
-  "updated_at": "2026-12-02T16:00:45.390Z",
+  "updated_at": "2026-12-07T11:41:01.897Z",
   "comment": {
     "text": "This is a short label indicating the last time an item was modified, displayed in an information dialog.",
     "is_auto": true,
@@ -43,7 +43,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 187,
+      "line_number": 185,
       "context": "<VersionText row={row} isSecondary={false} />,\n \"plugin_info_version\",\n )}\n {row.createOn\n ? property(\n t(\"Common:LastModified\"),\n getCorrectDate(language, row.createOn),\n \"plugin_info_modified\",\n )\n : null}\n {status",
       "module": "/packages/client"
     },

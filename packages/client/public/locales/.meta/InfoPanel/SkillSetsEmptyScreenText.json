@@ -3,7 +3,7 @@
   "content": "See skill set details here",
   "content_en_sha1_hash": "a469b5b3dcc875136e3972786ca84f403ad885a7",
   "created_at": "2026-11-18T08:36:37.972Z",
-  "updated_at": "2026-11-18T08:38:08.350Z",
+  "updated_at": "2026-12-07T11:41:01.717Z",
   "comment": {
     "text": "Placeholder in the empty Info panel while nothing is selected in the skill sets list: the details of a selected skill set appear there. Same style as the AI agents version of this hint.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
-      "line_number": 106,
+      "line_number": 124,
       "context": "t: (key: string) => string,\n search: string,\n ): string => {\n switch (getAiWorkspaceListType(search)) {\n case RoomsType.InstructionsRoom:\n return t(\"InfoPanel:SkillSetsEmptyScreenText\");\n case RoomsType.KnowledgeRoom:\n return t(\"InfoPanel:KnowledgeBasesEmptyScreenText\");\n default:\n return t(\"Common:AIAgentsEmptyScreenTent\");\n }",
       "module": "/packages/client"
     }

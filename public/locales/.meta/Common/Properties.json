@@ -3,7 +3,7 @@
   "content": "Properties",
   "content_en_sha1_hash": "bc6c88db2f0703a9e2461a4a8060ccf1cb881998",
   "created_at": "2025-05-19T21:30:54.899Z",
-  "updated_at": "2026-12-02T16:00:45.242Z",
+  "updated_at": "2026-12-07T11:41:01.806Z",
   "comment": {
     "text": "This is a section header in the information panel, indicating the display of an item's characteristics or attributes.",
     "is_auto": true,
@@ -31,7 +31,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 147,
+      "line_number": 145,
       "context": "</section>\n ) : null}\n \n <section className={styles.infoSection}>\n <Heading level={HeadingLevel.h3} fontSize=\"16px\" isBold>\n {t(\"Common:Properties\")}\n </Heading>\n <div className={styles.infoProperties}>\n {property(\n t(\"Common:ByAuthor\"),\n getAuthorName(row),",
       "module": "/packages/client"
     },

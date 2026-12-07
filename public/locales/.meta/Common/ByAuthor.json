@@ -3,7 +3,7 @@
   "content": "Author",
   "content_en_sha1_hash": "5fda23d62015b99fb2a9f86b38bcdf2bdf7609c8",
   "created_at": "2025-05-19T21:30:55.305Z",
-  "updated_at": "2026-12-02T16:00:45.256Z",
+  "updated_at": "2026-12-07T11:41:01.812Z",
   "comment": {
     "text": "This is a short label indicating the author of a file or plugin. It appears in file details, plugin information, and as a column header in tables.",
     "is_auto": true,
@@ -85,7 +85,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 151,
+      "line_number": 149,
       "context": "<Heading level={HeadingLevel.h3} fontSize=\"16px\" isBold>\n {t(\"Common:Properties\")}\n </Heading>\n <div className={styles.infoProperties}>\n {property(\n t(\"Common:ByAuthor\"),\n getAuthorName(row),\n \"plugin_info_author\",\n )}\n {property(\n t(\"PluginAccess\"),",
       "module": "/packages/client"
     },

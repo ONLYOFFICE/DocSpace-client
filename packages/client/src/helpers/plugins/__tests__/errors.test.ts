@@ -84,6 +84,25 @@ describe("PluginLoadError", () => {
   });
 });
 
+describe("unresolved imports", () => {
+  it("keeps the descriptor the shim threw so the page can translate it", async () => {
+    const { rewritePluginImports } = await import("../react/shim");
+
+    let thrown: unknown;
+    try {
+      rewritePluginImports(`import { debounce } from "lodash-es";`);
+    } catch (cause) {
+      thrown = cause;
+    }
+
+    expect(toPluginError(thrown)).toMatchObject({
+      kind: "unresolved-imports",
+      missing: ["lodash-es"],
+      provided: expect.arrayContaining(["react", "@onlyoffice/apps-ui-kit"]),
+    });
+  });
+});
+
 describe("toPluginError", () => {
   it("unwraps the descriptor the portal attached to its own failure", () => {
     const descriptor = { kind: "http", status: 404, url: URL } as const;
@@ -148,6 +167,74 @@ describe("getPluginErrorText", () => {
     getPluginErrorText(t, { kind: "no-default-export" });
 
     expect(calls).toHaveBeenCalledWith("WebPlugins:PluginNoDefaultExport");
+  });
+
+  const PROVIDED = ["react", "@onlyoffice/apps-ui-kit"];
+
+  it("translates one package the portal does not provide in the singular", () => {
+    const { t, calls } = translate();
+
+    const text = getPluginErrorText(t, {
+      kind: "unresolved-imports",
+      missing: ["lodash-es"],
+      provided: PROVIDED,
+    });
+
+    expect(text).toBe("WebPlugins:PluginImportsNotProvided_one");
+    expect(calls).toHaveBeenCalledWith(
+      "WebPlugins:PluginImportsNotProvided_one",
+      {
+        count: 1,
+        packages: '"lodash-es"',
+        provided: '"react", "@onlyoffice/apps-ui-kit"',
+      },
+    );
+  });
+
+  it("translates several missing packages in the plural", () => {
+    const { t, calls } = translate();
+
+    getPluginErrorText(t, {
+      kind: "unresolved-imports",
+      missing: ["lodash-es", "zod"],
+      provided: PROVIDED,
+    });
+
+    expect(calls).toHaveBeenCalledWith(
+      "WebPlugins:PluginImportsNotProvided_other",
+      expect.objectContaining({ count: 2, packages: '"lodash-es", "zod"' }),
+    );
+  });
+
+  it("names the SDK root apart from the packages the portal does not provide", () => {
+    const { t, calls } = translate();
+
+    const text = getPluginErrorText(t, {
+      kind: "unresolved-imports",
+      sdkRoot: "@onlyoffice/docspace-plugin-sdk",
+      missing: ["lodash-es"],
+      provided: PROVIDED,
+    });
+
+    expect(calls).toHaveBeenCalledWith("WebPlugins:PluginImportsSdkRoot", {
+      packageName: "@onlyoffice/docspace-plugin-sdk",
+    });
+    expect(text).toBe(
+      "WebPlugins:PluginImportsSdkRoot WebPlugins:PluginImportsNotProvided_one",
+    );
+  });
+
+  it("names only the SDK root when it is the one unresolved import", () => {
+    const { t } = translate();
+
+    expect(
+      getPluginErrorText(t, {
+        kind: "unresolved-imports",
+        sdkRoot: "@onlyoffice/docspace-plugin-sdk",
+        missing: [],
+        provided: PROVIDED,
+      }),
+    ).toBe("WebPlugins:PluginImportsSdkRoot");
   });
 
   it("shows what the plugin threw as it is", () => {

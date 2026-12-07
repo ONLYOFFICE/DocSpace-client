@@ -42,6 +42,7 @@ import * as ReactDOMAll from "react-dom";
 import * as ReactJSXRuntimeAll from "react/jsx-runtime";
 import * as PluginSDKReactAll from "@onlyoffice/docspace-plugin-sdk/react";
 import * as PluginUiKitAll from "./uiKit";
+import { PluginLoadError } from "../errors";
 
 declare global {
   interface Window {
@@ -199,32 +200,15 @@ export function rewritePluginImports(code: string): string {
   );
 
   if (unresolved.size > 0) {
-    const quote = (specifiers: string[]) =>
-      specifiers.map((s) => `"${s}"`).join(", ");
-
-    const missing = Array.from(unresolved).filter(
-      (s) => s !== PLUGIN_SDK_ROOT,
-    );
-
     // The root is the one bare specifier that is a mistake without being
     // unknown: its own subpath is on offer, so the generic wording reads as a
     // contradiction.
-    const sdkRootNote = unresolved.has(PLUGIN_SDK_ROOT)
-      ? `The bundle imports "${PLUGIN_SDK_ROOT}". The portal shims only its ` +
-        `"${PLUGIN_SDK_ROOT}/react" entry point — the root carries no module ` +
-        `state, so a plugin runs against its own copy. Drop it from "external" ` +
-        `in the plugin build config so it is bundled into plugin.js.`
-      : "";
-
-    const missingNote =
-      missing.length > 0
-        ? `The bundle imports ${quote(missing)}, which the portal does not ` +
-          `provide. Drop them from "external" in the plugin build config so ` +
-          `they are bundled into plugin.js. The portal provides: ` +
-          `${quote(Object.keys(SPECIFIER_MAP))}.`
-        : "";
-
-    throw new Error([sdkRootNote, missingNote].filter(Boolean).join(" "));
+    throw new PluginLoadError({
+      kind: "unresolved-imports",
+      sdkRoot: unresolved.has(PLUGIN_SDK_ROOT) ? PLUGIN_SDK_ROOT : undefined,
+      missing: Array.from(unresolved).filter((s) => s !== PLUGIN_SDK_ROOT),
+      provided: Object.keys(SPECIFIER_MAP),
+    });
   }
 
   return rewritten;

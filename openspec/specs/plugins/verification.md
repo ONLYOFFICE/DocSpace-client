@@ -67,7 +67,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Broken plugins** | | |
 | Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:79, 99, 113, 134, 164` | E2E-CONFIRMED |
 | Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:83, 99, 109, 127` | E2E-CONFIRMED |
-| Nothing published by a broken plugin; mark cleared on a successful retry; error texts | `store/PluginStore.loadError.test.ts:128-559`; `helpers/errors.test.ts:55-165` | UNIT-CONFIRMED |
+| Nothing published by a broken plugin; mark cleared on a successful retry; error texts | `store/PluginStore.loadError.test.ts:128-559`; `helpers/errors.test.ts:55-252` | UNIT-CONFIRMED |
 | **Language of a plugin** | | |
 | Name and description: English by default, translated, fallback for an unsupported language | `locale-sample.spec.ts:126, 137, 150, 170, 194, 215` | E2E-CONFIRMED |
 | Another region of the language before the manifest texts, in any letter case | `packages/client/src/helpers/plugins/__tests__/locale.test.ts:51, 66, 76`; `packages/client/src/store/__tests__/PluginStore.locale.test.ts:75, 92` | UNIT-CONFIRMED |

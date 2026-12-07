@@ -37,8 +37,36 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import type { TPluginError } from "./types";
 
+const quote = (specifiers: string[]) =>
+  specifiers.map((s) => `"${s}"`).join(", ");
+
+const describeUnresolvedImports = ({
+  sdkRoot,
+  missing,
+  provided,
+}: Extract<TPluginError, { kind: "unresolved-imports" }>) => {
+  const sdkRootNote = sdkRoot
+    ? `The bundle imports "${sdkRoot}". The portal shims only its ` +
+      `"${sdkRoot}/react" entry point — the root carries no module ` +
+      `state, so a plugin runs against its own copy. Drop it from "external" ` +
+      `in the plugin build config so it is bundled into plugin.js.`
+    : "";
+
+  const missingNote =
+    missing.length > 0
+      ? `The bundle imports ${quote(missing)}, which the portal does not ` +
+        `provide. Drop them from "external" in the plugin build config so ` +
+        `they are bundled into plugin.js. The portal provides: ` +
+        `${quote(provided)}.`
+      : "";
+
+  return [sdkRootNote, missingNote].filter(Boolean).join(" ");
+};
+
 const describePluginError = (error: TPluginError) => {
   switch (error.kind) {
+    case "unresolved-imports":
+      return describeUnresolvedImports(error);
     case "script":
       return `Failed to load the script ${error.url}`;
     case "unregistered":
@@ -71,6 +99,33 @@ export const toPluginError = (error: unknown): TPluginError => {
   };
 };
 
+const getUnresolvedImportsText = (
+  t: TTranslation,
+  {
+    sdkRoot,
+    missing,
+    provided,
+  }: Extract<TPluginError, { kind: "unresolved-imports" }>,
+) => {
+  const sdkRootNote = sdkRoot
+    ? t("WebPlugins:PluginImportsSdkRoot", { packageName: sdkRoot })
+    : "";
+
+  const options = {
+    count: missing.length,
+    packages: quote(missing),
+    provided: quote(provided),
+  };
+  const missingNote =
+    missing.length === 0
+      ? ""
+      : missing.length === 1
+        ? t("WebPlugins:PluginImportsNotProvided_one", options)
+        : t("WebPlugins:PluginImportsNotProvided_other", options);
+
+  return [sdkRootNote, missingNote].filter(Boolean).join(" ");
+};
+
 export const getPluginErrorText = (t: TTranslation, error: TPluginError) => {
   switch (error.kind) {
     case "script":
@@ -86,6 +141,8 @@ export const getPluginErrorText = (t: TTranslation, error: TPluginError) => {
       });
     case "no-default-export":
       return t("WebPlugins:PluginNoDefaultExport");
+    case "unresolved-imports":
+      return getUnresolvedImportsText(t, error);
     default:
       return error.message || t("Common:UnknownError");
   }

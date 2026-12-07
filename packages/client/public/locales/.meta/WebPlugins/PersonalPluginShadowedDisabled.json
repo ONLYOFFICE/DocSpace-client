@@ -1,13 +1,13 @@
 {
   "key_path": "PersonalPluginShadowedDisabled",
-  "content": "Not in use: {{pluginName}} is installed for all workspace users and turned off by the administrator.",
-  "content_en_sha1_hash": "d75e8a053a27fb96b4f547dbbeb2d4440bda9bb7",
-  "created_at": "2026-12-01T13:53:57.212Z",
-  "updated_at": "2026-12-02T16:00:45.154Z",
+  "content": "The administrator installed \"{{pluginName}}\" for all workspace users and turned it off.",
+  "content_en_sha1_hash": "e36db646443d7534430b332f9a09f203da06ed96",
+  "created_at": "2026-12-07T10:57:13.245Z",
+  "updated_at": "2026-12-07T10:58:14.306Z",
   "comment": {
-    "text": "Note in the Plugin SDK list for a personal plugin that is not used because an administrator installed a plugin with the same name for the whole workspace and turned it off. {{pluginName}} is the title of the workspace plugin.",
+    "text": "Explanation under the Not in use status (warning icon tooltip in the Plugin SDK list, Status row of the plugin's Information panel) for a personal plugin hidden by a workspace plugin with the same name that the administrator has turned off. {{pluginName}} is the display title of that workspace plugin, kept in quotes.",
     "is_auto": true,
-    "updated_at": "2026-12-01T13:55:38.229Z",
+    "updated_at": "2026-12-07T10:58:14.306Z",
     "model": "claude-opus-5-5"
   },
   "usage": [

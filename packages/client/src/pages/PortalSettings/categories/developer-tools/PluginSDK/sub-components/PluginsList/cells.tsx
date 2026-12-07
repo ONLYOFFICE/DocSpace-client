@@ -34,6 +34,8 @@
  */
 
 import classNames from "classnames";
+import { useId } from "react";
+import { isMobile } from "react-device-detect";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -42,6 +44,7 @@ import {
   AvatarSize,
 } from "@onlyoffice/apps-ui-kit/components/avatar";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { WhiteLabelLogoType } from "@onlyoffice/apps-ui-kit/enums";
 import { getLogoUrl } from "@onlyoffice/apps-ui-kit/utils/getLogoUrl";
@@ -100,6 +103,46 @@ export const Author = ({ row, isMe }: { row: TPluginRow; isMe: boolean }) => {
   );
 };
 
+const NoteIcon = ({
+  className,
+  title,
+  text,
+  testId,
+}: {
+  className: string;
+  title?: string;
+  text: string;
+  testId: string;
+}) => {
+  const tooltipId = useId();
+
+  return (
+    <>
+      <div className={className} data-tooltip-id={tooltipId} data-testid={testId}>
+        <PluginIncompatibleSvg />
+      </div>
+      <Tooltip
+        id={tooltipId}
+        place="bottom"
+        maxWidth="302px"
+        openOnClick={isMobile}
+        getContent={() => (
+          <div>
+            {title ? (
+              <Text fontSize="12px" lineHeight="16px" fontWeight={600}>
+                {title}
+              </Text>
+            ) : null}
+            <Text fontSize="12px" lineHeight="16px">
+              {text}
+            </Text>
+          </div>
+        )}
+      />
+    </>
+  );
+};
+
 export const RowNote = ({ row }: { row: TPluginRow }) => {
   const { t } = useTranslation(["WebPlugins", "Common"]);
 
@@ -108,17 +151,14 @@ export const RowNote = ({ row }: { row: TPluginRow }) => {
   if (!note) return null;
 
   return (
-    <div
+    <NoteIcon
       className={classNames(styles.note, {
         [styles.warning]: note.kind !== "load",
       })}
-      data-tooltip-id="system-tooltip"
-      data-tooltip-content={note.text}
-      data-tooltip-place="bottom"
-      data-testid={`plugin_${NOTE_TEST_IDS[note.kind]}_${row.name}_icon`}
-    >
-      <PluginIncompatibleSvg />
-    </div>
+      title={note.title}
+      text={note.text}
+      testId={`plugin_${NOTE_TEST_IDS[note.kind]}_${row.name}_icon`}
+    />
   );
 };
 
@@ -128,18 +168,14 @@ export const IncompatibleNote = ({ row }: { row: TPluginRow }) => {
   if (row.compatible) return null;
 
   return (
-    <div
+    <NoteIcon
       className={styles.note}
-      data-tooltip-id="system-tooltip"
-      data-tooltip-content={t("PluginIsNotCompatible", {
+      text={t("PluginIsNotCompatible", {
         organizationName: getBrandName("OrganizationName"),
         productName: getBrandName("ProductName"),
       })}
-      data-tooltip-place="bottom"
-      data-testid={`plugin_incompatible_${row.name}_icon`}
-    >
-      <PluginIncompatibleSvg />
-    </div>
+      testId={`plugin_incompatible_${row.name}_icon`}
+    />
   );
 };
 

@@ -75,9 +75,7 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
   const note = getPluginRowNote(t, row);
 
   const getStatus = () => {
-    if (note?.kind === "load") return t("PluginLoadFailed");
-    if (note?.kind === "init") return t("PluginInitFailed");
-    if (note) return note.text;
+    if (note) return note.title;
     if (!row.plugin) return null;
 
     return row.plugin.status === PluginStatus.active
@@ -86,7 +84,7 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
   };
 
   const status = getStatus();
-  const failure = note?.kind === "load" || note?.kind === "init" ? note.text : null;
+  const reason = note?.text ?? null;
   const homePage = getHomePageUrl(row.homePage);
   const domains = row.cspDomains
     ?.split(",")
@@ -201,14 +199,14 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
                       >
                         {status}
                       </Text>
-                      {failure ? (
+                      {reason ? (
                         <Text
                           className={styles.infoLabel}
                           fontSize="12px"
                           lineHeight="16px"
                           dataTestId="plugin_info_status_reason"
                         >
-                          {failure}
+                          {reason}
                         </Text>
                       ) : null}
                     </>,

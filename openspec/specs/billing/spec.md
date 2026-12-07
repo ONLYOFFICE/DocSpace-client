@@ -87,6 +87,25 @@ method; in the grace period it SHALL ask to top up and renew; an unlinked card S
 - **WHEN** an administrator who is not the payer opens Overview
 - **THEN** the same cards are shown without the wallet actions
 
+### Requirement: Active add-ons
+
+The add-ons card SHALL count the active add-ons and group them into subscriptions and pay as you go, each against
+its limit or `Common:NoLimit`. Without a spending limit each AI service SHALL show its own spend. A portal limit
+SHALL merge the AI services into one row: spent against the limit, a per-service legend and the reset date or
+`Common:AddonLimitLifetime`; a disabled limit SHALL NOT count. A per-user limit SHALL be explained with a link to
+Contacts; the portal limit SHALL win over it.
+
+#### Scenario: Portal limit
+
+- **WHEN** a portal spending limit is enabled
+- **THEN** AI agents & tools and AI search are one row with the spent amount against the limit and each service's share
+- **AND** a per-user limit is not mentioned
+
+#### Scenario: Per-user limit
+
+- **WHEN** only a per-user spending limit is set
+- **THEN** the AI row explains the limit and its period (`Common:AddonPerUserLimitMonth`) and its link opens Contacts
+
 ### Requirement: Tariff plan
 
 The tariff plan SHALL price a change of the administrators count: an increase prorated and due today, a decrease

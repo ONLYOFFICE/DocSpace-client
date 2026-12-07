@@ -105,7 +105,14 @@ export default async function Layout({
   if (isLinkInvalid) {
     logger.info(`Confirm layout Invalid, type: ${type}`);
 
-    redirect("/error/link-invalid");
+    // An invitation carries the culture it was sent in; the page keeps it.
+    const culture = queryParams.culture;
+
+    redirect(
+      culture
+        ? `/error/link-invalid?culture=${encodeURIComponent(culture)}`
+        : "/error/link-invalid",
+    );
   }
 
   return (

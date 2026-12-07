@@ -41,9 +41,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Login tab opens the portal, stays while dead; public-room popup stays | `login-elsewhere.spec.ts:53, 71, 92` | E2E-CONFIRMED |
 | Logout in another tab | `packages/shared/store/AuthStore.logout.test.ts:91, 104` | UNIT-CONFIRMED |
 | **Confirmation links** | | |
-| Invalid link opens the invalid link page | `confirm/layout.tsx:80-109` | CODE-ONLY |
+| Invalid link opens the invalid link page, with the culture of the link | `confirm/layout.tsx:80-116`; `src/proxy.ts`; `src/app/layout.tsx` | CODE-ONLY |
 | Expired, paid users limit, quota; invite pages | `packages/login/src/components/ConfirmRoute.tsx:111-166` | CODE-ONLY |
-| Invalid link; unblock link refused on Unblock; invalid link on a blocked portal | `passwordChange.spec.ts:115`; `portalUnblock.spec.ts:69, 83, 99` | E2E-CONFIRMED |
+| Invalid link; unblock link refused on Unblock; invalid link on a blocked portal; other invalid link on a blocked portal | `passwordChange.spec.ts:115`; `portalUnblock.spec.ts:69, 83, 99, 118` | E2E-CONFIRMED |
+| Invalid invitation link in the culture of the link | `linkInvite.spec.ts:413` | E2E-CONFIRMED |
 | Expired password link | `passwordChange.spec.ts:134` | E2E-CONFIRMED |
 | Link rules on the server | `../server/openspec/specs/invitations/spec.md`, "Following an invitation link"; `../server/openspec/specs/people-and-groups/spec.md`, "Activation status through a confirmation link"; `../server/openspec/specs/access-settings/spec.md`, "Changing a password through a confirmation link"; `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" (the portal flows); none of them names the paid users limit result the page handles | SERVER-SPEC |
 | **Sign-in by a confirmation link** | | |

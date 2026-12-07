@@ -114,3 +114,33 @@ test("portal unblock invalid link on a blocked portal", async ({
   await expect(page.getByText("Invalid link")).toBeVisible();
   await expect(page).toHaveURL(INVALID_LINK_URL);
 });
+
+test("other invalid link on a blocked portal opens the unavailable page", async ({
+  page,
+  baseUrl,
+  serverRequestInterceptor,
+  port,
+}) => {
+  // Only the links that bring the portal back may keep the invalid link page
+  // open on a blocked portal; any other invalid link ends on the unavailable
+  // page, as it did before the invalid link page existed.
+  serverRequestInterceptor.use(
+    confirmHandler(port, ErrorConfirm.Invalid),
+    settingsHandler(port, TypeSettings.NoAuth, {
+      tenantStatus: TenantStatus.PortalBlocked,
+    }),
+  );
+
+  const passwordChangeUrl = getUrlWithQueryParams(
+    "/login/confirm/PasswordChange",
+    [
+      { name: "type", value: "PasswordChange" },
+      { name: "key", value: "123" },
+      { name: "uid", value: "123" },
+    ],
+  );
+
+  await page.goto(`${baseUrl}${passwordChangeUrl}`);
+
+  await expect(page).toHaveURL(`${baseUrl}/unavailable`);
+});

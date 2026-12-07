@@ -64,7 +64,7 @@
     "prettier": "^3.9.6",
     "react": "19.2.8",
     "shx": "0.4.0",
-    "terser": "5.46.0",
+    "terser": "5.51.3",
     "ts-node": "10.9.2",
     "typescript": "5.9.3"
   },

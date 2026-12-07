@@ -81,7 +81,7 @@ const ACTIVE_SERVICES = [
     service: "ai-tools",
     serviceUnit: "tokens",
     subscription: false,
-    title: "AI services",
+    title: "AI agents & tools",
     limit: 0,
     used: null,
   },
@@ -116,7 +116,7 @@ const MONTH_USAGE = [
   usageRow({
     service: "ai-tools",
     serviceUnit: "tokens",
-    title: "AI services",
+    title: "AI agents & tools",
     totalQuantity: 12345,
     totalAmount: 1.5,
   }),
@@ -151,6 +151,12 @@ const overviewHandlers = ({
   ),
   http.get(apiUrl("portal/payment/topupsettings"), () =>
     jsonResponse({ enabled: false, minBalance: 10, upToBalance: 100 }),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/total"), () =>
+    jsonResponse(null),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/global"), () =>
+    jsonResponse(null),
   ),
 ];
 
@@ -201,12 +207,13 @@ test.describe("Billing overview", () => {
     await expect(planButton(page)).toHaveText("Upgrade plan");
 
     await expect(page.getByText("Spending in December")).toBeVisible();
-    await expect(page.getByText("Subscriptions", { exact: true })).toBeVisible();
-    await expect(page.getByText("Pay as you go", { exact: true })).toBeVisible();
+    await expect(page.getByText("Subscriptions", { exact: true })).toHaveCount(2);
+    await expect(page.getByText("Pay as you go", { exact: true })).toHaveCount(2);
 
-    await expect(page.getByText("Active add-ons")).toBeVisible();
-    for (const title of ["Disk storage", "Backups", "AI services"])
-      await expect(page.getByText(title, { exact: true })).toBeVisible();
+    const addons = page.getByTestId("overview_active_addons");
+    await expect(addons.getByText("Active add-ons")).toBeVisible();
+    for (const title of ["Disk storage, GB", "Backups, Copies", "AI agents & tools, $"])
+      await expect(addons.getByText(title, { exact: true })).toBeVisible();
 
     await expect(page.getByText("Upcoming payments")).toBeVisible();
     await expect(page.getByText("Business plan", { exact: true })).toBeVisible();

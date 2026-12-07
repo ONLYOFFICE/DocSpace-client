@@ -40,6 +40,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ValidationStatus } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { PrivateLinkPage } from "..";
 
@@ -73,6 +74,8 @@ const store = vi.hoisted(() => ({
   getIcon: () => "file.svg",
   getFolderIcon: () => "folder.svg",
   setFilesSettings: vi.fn(),
+  extsWebEncrypt: [".docx", ".odt"] as string[],
+  extsMustConvert: [".odt"] as string[],
 }));
 vi.mock("SRC_DIR/store/useStore", () => ({ useStore: () => store }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -118,8 +121,8 @@ const renderAt = (address: string) =>
 
 const status = (over: object = {}) => ({
   status: ValidationStatus.Password,
-  id: "21",
-  type: 2,
+  id: null,
+  type: null,
   isPrivate: true,
   passwordRequired: false,
   ...over,
@@ -131,7 +134,7 @@ beforeEach(() => {
   visitor.openVisitorLink.mockResolvedValue({
     state: "open",
     link,
-    status: status({ status: ValidationStatus.Ok }),
+    status: status({ status: ValidationStatus.Ok, id: "21", type: 2 }),
   });
   visitor.readVisitorFileName.mockResolvedValue("Report.docx");
   getFileInfo.mockResolvedValue({ id: 21, title: "stored", viewUrl: "/v" });
@@ -187,6 +190,68 @@ describe("A visitor opens an external link without an account", () => {
     open.mockRestore();
   });
 
+  it("Portal in another time zone", async () => {
+    const updated = "2026-12-01T23:30:00.0000000Z";
+    const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const portalZone =
+      browserZone === "Pacific/Kiritimati" ? "UTC" : "Pacific/Kiritimati";
+    const w = window as unknown as { timezone?: string };
+    const before = w.timezone;
+    w.timezone = portalZone;
+    getFileInfo.mockResolvedValue({ id: 21, title: "stored", viewUrl: "/v", updated });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await screen.findByText("Report.docx");
+    // The page formats in the language of the test's i18n, which is not set.
+    const language = undefined as unknown as string;
+    const inBrowserZone = getCorrectDate(language, updated, "L", "LT", browserZone);
+    expect(getCorrectDate(language, updated)).not.toBe(inBrowserZone);
+    expect(document.body.textContent).toContain(inBrowserZone);
+    w.timezone = before;
+  });
+
+  it("Supported document", async () => {
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.docx"));
+
+    expect(triggerFileDownload).not.toHaveBeenCalled();
+  });
+
+  it("Document of another format", async () => {
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    visitor.readVisitorFileName.mockResolvedValue("Report.odt");
+    visitor.decryptVisitorFile.mockResolvedValue({
+      success: true,
+      file: new File(["x"], "Report.odt"),
+    });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.odt"));
+
+    await waitFor(() => expect(triggerFileDownload).toHaveBeenCalled());
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
+
+  it("Settings not read", async () => {
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    const list = store.extsWebEncrypt;
+    store.extsWebEncrypt = [];
+    visitor.decryptVisitorFile.mockResolvedValue({
+      success: true,
+      file: new File(["x"], "Report.docx"),
+    });
+    renderAt(`/share/private?key=k#${SECRET}`);
+
+    await userEvent.click(await screen.findByText("Report.docx"));
+
+    await waitFor(() => expect(triggerFileDownload).toHaveBeenCalled());
+    expect(open).not.toHaveBeenCalled();
+    store.extsWebEncrypt = list;
+    open.mockRestore();
+  });
+
   it("Wrong password", async () => {
     validatePublicRoomKey.mockResolvedValue(status({ passwordRequired: true }));
     visitor.openVisitorLink.mockResolvedValue({ state: "wrong-proof" });
@@ -199,8 +264,11 @@ describe("A visitor opens an external link without an account", () => {
     await userEvent.click(screen.getByTestId("private_link_open"));
 
     expect(
-      await screen.findByText("Common:IncorrectPassword"),
+      await screen.findByText("Common:PrivateLinkWrongPasswordOrAddress"),
     ).toBeInTheDocument();
+    // Address with a changed part after the hash sign: the page cannot tell
+    // it from a wrong password, so it does not blame the password alone.
+    expect(screen.queryByText("Common:IncorrectPassword")).toBeNull();
     expect(visitor.openVisitorLink).toHaveBeenCalledWith("k", SECRET, "guess");
     expect(getFileInfo).not.toHaveBeenCalled();
   });

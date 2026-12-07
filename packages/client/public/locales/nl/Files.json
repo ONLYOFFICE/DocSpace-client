@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Opslaan als sjabloon",
   "SaveAsTemplateToast": "Kamer sjabloon <1>«{{title}}»</1> opgeslagen",
   "ScheduledTrashMove": "{{date}} wordt verplaatst naar {{sectionName}}",
+  "SearchInOpenFolder": "Zoeken in deze map",
   "SendByEmail": "Verstuur per e-mail",
   "ShareFolderAction": "Deel map",
   "ShareFolderRoomDescription": "Er wordt een nieuwe kamer aangemaakt en al het materiaal van de geselecteerde map wordt daarheen gekopieerd. Daarna kunt u andere gebruikers uitnodigen om samen te werken aan de bestanden binnen een kamer.",

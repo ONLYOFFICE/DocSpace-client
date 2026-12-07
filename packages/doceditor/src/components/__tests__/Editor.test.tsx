@@ -697,6 +697,41 @@ describe("Editor", () => {
       await act(async () => onError(openingRefused));
     };
 
+    it("Format refused by the editor", async () => {
+      asEncrypted();
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+      const onError = events().onError as (event: object) => void;
+      await act(async () =>
+        onError({ data: { errorCode: -606, errorDescription: "raw text" } }),
+      );
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.textContent).toContain("Common:SomethingWentWrong");
+      expect(container?.textContent).toContain(
+        "Common:PrivateRoomFormatNotSupported",
+      );
+      expect(container?.textContent).not.toContain("raw text");
+    });
+
+    it("Plain file: error -606 leaves the editor mounted", async () => {
+      await renderEditor({
+        config: makeConfig(false),
+        fileInfo: makeFileInfo(false),
+      });
+      const onError = events().onError as (event: object) => void;
+      await act(async () =>
+        onError({ data: { errorCode: -606, errorDescription: "raw text" } }),
+      );
+
+      expect(editorMounted()).toBe(true);
+      expect(container?.textContent).not.toContain(
+        "Common:PrivateRoomFormatNotSupported",
+      );
+    });
+
     it("Editor error with the button", async () => {
       await renderWithEditorError();
 

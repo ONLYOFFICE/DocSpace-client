@@ -20,17 +20,6 @@ The system SHALL give every control of the invite panel of a private room an acc
 - **WHEN** assistive technology reads the row of an invitee
 - **THEN** the remove control and the role list are named after the invitee, and a warning on the row is read with its text
 
-### Requirement: Invitation result takes the focus and is announced
-The system SHALL move the keyboard focus to the invitation result of a private room when it replaces the invitee list, SHALL expose it as one region named Common:EncryptedInviteResultTitle, and SHALL name each of its groups: invited, pending access, refused and skipped. The system SHALL NOT leave the focus on a control that the result replaced.
-
-#### Scenario: Result shown
-- **WHEN** the re-encryption for the invited members ends and the result is shown
-- **THEN** the result has the focus and assistive technology announces its title and its groups
-
-#### Scenario: Result with a skipped invitee
-- **WHEN** the result holds an invitee who was left out
-- **THEN** the reason (Common:EncryptedSkippedNoKeys or Common:EncryptedSkippedKeyMismatch) is read as part of the result
-
 ### Requirement: Re-encryption progress is announced
 The system SHALL expose the re-encryption progress of a private room as a named progress indicator with its value, and SHALL announce its end once: completed, completed with files left out, or failed. The system SHALL NOT announce every step of the value.
 

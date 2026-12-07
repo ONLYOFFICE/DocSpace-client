@@ -64,6 +64,7 @@ export const fakeTreeFoldersStore = (): FakeStore => ({
 export const fakeFilesSettingsStore = (): FakeStore => ({
   getIcon: () => "icon.svg",
   extsWebEdited: [],
+  extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
   extsWebCustomFilterEditing: [],
   extsImagePreviewed: [],
   extsMediaPreviewed: [],

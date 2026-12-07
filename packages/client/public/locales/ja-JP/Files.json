@@ -111,6 +111,7 @@
   "SaveAsTemplate": "テンプレートとして保存",
   "SaveAsTemplateToast": "ルームテンプレート <1>«{{title}}»</1> が保存されました",
   "ScheduledTrashMove": "{{date}} は {{sectionName}} に移動されます",
+  "SearchInOpenFolder": "このフォルダー内を検索",
   "SendByEmail": "メールで送信",
   "ShareFolderAction": "共有フォルダ",
   "ShareFolderRoomDescription": "新しいルームが作成され、選択したフォルダのすべての内容がそこにコピーされます。その後、あなたはルーム内のファイル上で共同作業を行うために他のユーザーを招待することができます。",

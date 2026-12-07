@@ -82,6 +82,30 @@ import {
 import PrivateMemberUser from "./PrivateMemberUser";
 
 describe("PrivateMemberUser pending access", () => {
+  // Spec: private-rooms/sdk-surface, "SDK marks a member without a key in the members list"
+  it("Member who reset the key: the mark is a text described by the hint", () => {
+    pendingAccessStore.clear(10, "bob");
+    render({ hasNoKey: true, typeLabel: "User" });
+
+    const mark = find("private_member_no_key");
+    expect(mark?.textContent).toBe("Common:NoKey");
+    expect(mark?.getAttribute("title")).toBe("Common:NoEncryptionKeyMarkHint");
+  });
+
+  it("Member with a key: no mark", () => {
+    pendingAccessStore.clear(10, "bob");
+    render({ typeLabel: "User" });
+
+    expect(find("private_member_no_key")).toBeNull();
+  });
+
+  it("Row that shows pending access carries no key mark", () => {
+    render({ hasNoKey: true, typeLabel: "User" });
+
+    expect(find("private_member_access_pending")).not.toBeNull();
+    expect(find("private_member_no_key")).toBeNull();
+  });
+
   let root: Root | null = null;
   let container: HTMLDivElement;
   let dialogs: ReturnType<typeof usePrivateDialogsStore>;
@@ -91,7 +115,14 @@ describe("PrivateMemberUser pending access", () => {
     return null;
   };
 
-  const render = (props: { canInvite?: boolean; isGroup?: boolean } = {}) => {
+  const render = (
+    props: {
+      canInvite?: boolean;
+      isGroup?: boolean;
+      hasNoKey?: boolean;
+      typeLabel?: string;
+    } = {},
+  ) => {
     container = document.createElement("div");
     root = createRoot(container);
     act(() =>

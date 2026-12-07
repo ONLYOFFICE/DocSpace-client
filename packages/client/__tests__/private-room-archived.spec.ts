@@ -570,6 +570,11 @@ test.describe("Private room — archived", () => {
     await openInApp(page, ROOM_ID);
     await expect(row(page, MINUTES.name)).toBeVisible({ timeout: 15000 });
 
+    // Folder of a private room: the search field names the open folder.
+    await expect(searchInput(page)).toHaveAttribute(
+      "placeholder",
+      "Search in this folder",
+    );
     await searchInput(page).fill("budg");
 
     await expect(row(page, BUDGET.name)).toBeVisible();

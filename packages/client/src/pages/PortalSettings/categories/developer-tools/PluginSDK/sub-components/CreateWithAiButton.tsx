@@ -33,7 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect } from "react";
 import { observer } from "mobx-react";
 import { ReactSVG } from "react-svg";
 
@@ -69,12 +68,6 @@ const CreateWithAiButton = ({ t }: { t: TTranslation }) => {
   const aiChatStore = useAiChatStore();
   const setCurrentPage = useAiChatStores().useRouter((s) => s.setCurrentPage);
   const aiPresetsStore = useStore("aiPresetsStore");
-  const { aiServicesEnabled } = useStore("settingsStore");
-  const { checkAiPluginAgent } = useStore("pluginStore");
-
-  useEffect(() => {
-    if (aiServicesEnabled) void checkAiPluginAgent();
-  }, [aiServicesEnabled, checkAiPluginAgent]);
 
   if (!isPluginAiChat) return null;
 

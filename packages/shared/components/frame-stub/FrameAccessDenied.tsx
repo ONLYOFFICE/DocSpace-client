@@ -38,8 +38,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
-
 import AccessDeniedLightIcon from "PUBLIC_DIR/images/emptyview/empty.access.denied.light.svg";
 import AccessDeniedDarkIcon from "PUBLIC_DIR/images/emptyview/empty.access.denied.dark.svg";
 
@@ -47,9 +45,10 @@ import { frameCallEvent, getFrameId } from "../../utils/common";
 
 import { FrameStub } from "./FrameStub";
 
+import styles from "./FrameStub.module.scss";
+
 export const FrameAccessDenied = () => {
   const { t } = useTranslation(["Common"]);
-  const { isBase } = useTheme();
 
   useEffect(() => {
     frameCallEvent({ event: "onAppReady", data: { frameId: getFrameId() } });
@@ -58,7 +57,12 @@ export const FrameAccessDenied = () => {
 
   return (
     <FrameStub
-      illustration={isBase ? <AccessDeniedLightIcon /> : <AccessDeniedDarkIcon />}
+      illustration={
+        <>
+          <AccessDeniedLightIcon className={styles.lightOnly} />
+          <AccessDeniedDarkIcon className={styles.darkOnly} />
+        </>
+      }
       title={t("Common:AccessDenied")}
       description={t("Common:NoPermissionToViewContent")}
       dataTestId="frame-access-denied"

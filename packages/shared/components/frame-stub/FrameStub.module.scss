@@ -78,3 +78,17 @@
   margin-top: 32px;
   margin-bottom: 36px;
 }
+
+.lightOnly {
+  :global(.dark) & {
+    display: none;
+  }
+}
+
+.darkOnly {
+  display: none;
+
+  :global(.dark) & {
+    display: block;
+  }
+}

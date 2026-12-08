@@ -40,9 +40,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { FilesSelectorInputProps } from "@docspace/shared/components/files-selector-input/FilesSelectorInput.types";
 
-const captured = vi.hoisted(() => ({
-  props: null as FilesSelectorInputProps | null,
-}));
+const captured = vi.hoisted(() => {
+  const state: { props: FilesSelectorInputProps | null } = { props: null };
+  return state;
+});
 
 vi.mock("@docspace/shared/components/files-selector-input", () => ({
   FilesSelectorInput: (props: FilesSelectorInputProps) => {
@@ -95,7 +96,7 @@ describe("Folder picker of the settings pages follows the apps", () => {
     });
   });
 
-  it("drops a section switched off while the picker is open", () => {
+  it("follows an app switched off while the page is open", () => {
     const apps = renderInput({ "ai-rooms": true, "ai-forms": true });
 
     act(() => {

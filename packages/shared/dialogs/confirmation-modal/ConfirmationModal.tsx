@@ -84,7 +84,11 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       <ModalDialog.Body>
         <div className={styles.body}>
           <Text fontSize="13px">{message}</Text>
-          {details ? <div className={styles.details}>{details}</div> : null}
+          {details ? (
+            <div className={styles.details} tabIndex={0}>
+              {details}
+            </div>
+          ) : null}
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>

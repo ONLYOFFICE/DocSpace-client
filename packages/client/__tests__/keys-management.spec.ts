@@ -866,7 +866,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
   const affectedRoomsText = (title: string) =>
     `You will no longer be able to open the files of these encrypted rooms: ${title}`;
 
-  test("Delete warning naming a room keeps its buttons inside the dialog", async ({
+  test("Affected rooms listed: a long room name keeps the buttons inside the dialog", async ({
     page,
     mockRequest,
     baseUrl,
@@ -887,7 +887,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     );
   });
 
-  test("Delete warning naming many rooms keeps the dialog on the screen", async ({
+  test("Affected rooms listed: many rooms scroll inside the dialog on the screen", async ({
     page,
     mockRequest,
     baseUrl,

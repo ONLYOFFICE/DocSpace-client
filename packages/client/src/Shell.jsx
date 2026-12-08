@@ -1405,8 +1405,12 @@ const ShellWrapper = inject(
       // And a location whose id is not a room id (a third-party storage
       // folder carries a string id): the AI service accepts only integer
       // ids (Bug 84417), so send no location outright.
+      // And the list of the AI Chat section (the "AI rooms" root): it holds
+      // agents, not files, so it is no place for the rounds to work in and
+      // no data source - the AI service falls back to My documents.
       chatScopeEntityId:
         !chatScopeId ||
+        treeFoldersStore.isAiHubFolder ||
         isTourDemoId(chatScopeId) ||
         !/^\d+$/.test(String(chatScopeId))
           ? undefined

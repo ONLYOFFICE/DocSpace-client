@@ -36,12 +36,14 @@
 "use client";
 
 import isNil from "lodash/isNil";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import { frameCallEvent, getFrameId } from "@docspace/shared/utils/common";
 import { RoomsType } from "@docspace/shared/enums";
 import { getPrimaryLink } from "@docspace/shared/api/rooms";
+import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
 import RoomSelector from "@onlyoffice/apps-ui-kit/selectors/Room";
+import { toastr, type TData } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { FolderDtoInteger } from "@onlyoffice/apps-ui-kit/selectors/Files/FilesSelector.types";
 import { useDocumentTitle } from "@docspace/shared/hooks/useDocumentTitle";
 
@@ -50,6 +52,7 @@ import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector"
 
 import { getRoomsIcon } from "@/utils";
 import { useSDKConfig } from "@/providers/SDKConfigProvider";
+import { isUnauthorizedError } from "@/app/media-viewer/_utils";
 
 const IS_TEST = process.env.NEXT_PUBLIC_E2E_TEST;
 
@@ -75,8 +78,15 @@ export default function RoomSelectorClient({
 
 	useDocumentTitle("RoomSelector");
 
+	const [isSignedOut, setIsSignedOut] = useState(false);
+
 	useEffect(() => {
 		frameCallEvent({ event: "onAppReady", data: { frameId: getFrameId() } });
+	}, []);
+
+	const onLoadError = useCallback((error: unknown) => {
+		if (isUnauthorizedError(error)) setIsSignedOut(true);
+		else toastr.error(error as TData);
 	}, []);
 
 	const onSubmit = useCallback(async ([selectedItem]: TSelectorItem[]) => {
@@ -164,6 +174,8 @@ export default function RoomSelectorClient({
 
 	const { folders, total } = roomList;
 
+	if (isSignedOut) return <FrameAccessDenied isAppReadySent />;
+
 	return (
 		<RoomSelector
 			{...cancelButtonProps}
@@ -175,6 +187,7 @@ export default function RoomSelectorClient({
 			initTotal={total}
 			isMultiSelect={false}
 			onSubmit={onSubmit}
+			onLoadError={onLoadError}
 			submitButtonLabel={baseConfig?.acceptLabel}
 			withInit
 		/>

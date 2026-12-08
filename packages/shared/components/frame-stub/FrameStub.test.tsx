@@ -123,4 +123,10 @@ describe("FrameAccessDenied", () => {
 
     expect(sentEvents()).toEqual(["onAppReady", "onNoAccess"]);
   });
+
+  it("tells only about the lost access when the frame was ready before", () => {
+    render(<FrameAccessDenied isAppReadySent />);
+
+    expect(sentEvents()).toEqual(["onNoAccess"]);
+  });
 });

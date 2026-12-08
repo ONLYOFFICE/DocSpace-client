@@ -100,7 +100,7 @@ describe("Selectors without a session", () => {
     });
   }
 
-  test("the room selector stays in place when the session ends before a search", async ({
+  test("the room selector shows Access denied when the session ends before a search", async ({
     page,
     baseUrl,
     port,
@@ -110,6 +110,7 @@ describe("Selectors without a session", () => {
     serverRequestInterceptor.use(roomListHandler(port, TypeRoomList.IsDefault));
     clientRequestInterceptor.use(roomListSearchUnauthorizedHandler(port));
     await seedAuthCookie(page, baseUrl);
+    await page.addInitScript(collectFrameMessages);
 
     const logoutRequests: string[] = [];
     page.on("request", (request) => {
@@ -127,11 +128,21 @@ describe("Selectors without a session", () => {
     );
     await search.fill("report");
     expect((await searchResponse).status()).toBe(401);
-    await page.waitForTimeout(1000);
 
-    expect(logoutRequests).toEqual([]);
+    await expect(page.getByTestId("frame-access-denied")).toBeVisible();
     await expect(page).toHaveURL(/\/sdk\/room-selector/);
-    await expect(search).toBeVisible();
+    await expect(page.getByText("Request failed")).toHaveCount(0);
+    expect(logoutRequests).toEqual([]);
+
+    const readEvents = async () =>
+      (await readFrameMessages(page))
+        .map((message) => JSON.parse(message).eventReturnData?.event)
+        .filter(Boolean);
+
+    await expect.poll(readEvents).toContain("onNoAccess");
+    expect(
+      (await readEvents()).filter((event) => event === "onAppReady"),
+    ).toHaveLength(1);
   });
 
   test("the room selector stays in place when the session ends before a public room is picked", async ({

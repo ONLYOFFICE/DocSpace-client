@@ -67,12 +67,16 @@ import {
 } from "@docspace/shared/__mocks__/e2e";
 import { http } from "msw";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip } from "./helpers/tour";
 import {
   bootstrapEncryption,
   completeKeySetup,
 } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9500;
 /** The pending flag of the Rooms tour, packages/client/src/store/RoomsTourStore.ts */

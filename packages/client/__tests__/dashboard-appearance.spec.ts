@@ -53,7 +53,8 @@ import {
   type UserType,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 /**
  * What the Overview (/dashboard) looks like to everyone who can reach it.
@@ -101,7 +102,8 @@ const FIXED_NOW = new Date("2026-02-10T12:00:00.000Z");
 
 // The portal's own timezone would otherwise render the renewal date differently
 // depending on where the run happens.
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /** The page's own anchors — see Dashboard/DashboardTour/tourSteps.ts. */
 const PROFILE_CARD = '[data-tour-id="dashboard-profile"]';

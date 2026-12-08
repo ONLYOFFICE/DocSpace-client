@@ -57,6 +57,38 @@ type TSharedPage = {
   mockRequest: WorkerFixture;
 };
 
+const DEFAULT_VIEWPORT = { width: 1440, height: 1024 };
+
+const resetPage = async (
+  page: Page,
+  baseUrl: string,
+  options: BrowserContextOptions,
+) => {
+  const context = page.context();
+  for (const other of context.pages()) if (other !== page) await other.close();
+
+  if (page.url().startsWith("http"))
+    await page.evaluate(() => window.sessionStorage.clear());
+  await page.goto("about:blank");
+
+  const session = await context.newCDPSession(page);
+  await session.send("Storage.clearDataForOrigin", {
+    origin: baseUrl,
+    storageTypes: "all",
+  });
+  await session.detach();
+  await context.clearCookies();
+
+  const viewport =
+    options.viewport === undefined ? DEFAULT_VIEWPORT : options.viewport;
+  if (viewport) await page.setViewportSize(viewport);
+  await page.emulateMedia({
+    media: null,
+    colorScheme: options.colorScheme ?? "light",
+  });
+  await page.mouse.move(0, 0);
+};
+
 export const test = base.extend<
   {
     page: Page;
@@ -66,6 +98,7 @@ export const test = base.extend<
   {
     baseUrl: string;
     sharedContextOptions: BrowserContextOptions;
+    freshPage: boolean;
     shared: TSharedPage;
   }
 >({
@@ -76,11 +109,12 @@ export const test = base.extend<
     { scope: "worker", auto: true },
   ],
   sharedContextOptions: [{}, { scope: "worker", option: true }],
+  freshPage: [false, { scope: "worker", option: true }],
   shared: [
     async ({ browser, sharedContextOptions }, use) => {
       const context = await browser.newContext({
         ...devices["Desktop Chrome"],
-        viewport: { width: 1440, height: 1024 },
+        viewport: DEFAULT_VIEWPORT,
         ...sharedContextOptions,
       });
       await context.addInitScript((keys: string[]) => {
@@ -107,13 +141,14 @@ export const test = base.extend<
   context: async ({ shared }, use) => {
     await use(shared.context);
   },
-  page: async ({ shared }, use) => {
+  page: async ({ shared, freshPage, baseUrl, sharedContextOptions }, use) => {
+    if (freshPage) await resetPage(shared.page, baseUrl, sharedContextOptions);
     await use(shared.page);
   },
-  wsMock: async ({ shared }, use) => {
-    await use(new PlaywrightWebSocketMock(shared.page));
+  wsMock: async ({ page }, use) => {
+    await use(new PlaywrightWebSocketMock(page));
   },
-  mockRequest: async ({ shared }, use) => {
+  mockRequest: async ({ shared, page }, use) => {
     shared.mockRequest.resetHandlers();
     await use(shared.mockRequest);
   },

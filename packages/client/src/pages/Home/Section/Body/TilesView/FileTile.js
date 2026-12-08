@@ -54,7 +54,6 @@ import SkillTilePreview from "./SkillTilePreview";
 import SpaceQuota from "SRC_DIR/components/SpaceQuota";
 import { getRoomTypeLabel } from "SRC_DIR/helpers/filesUtils";
 import { getFilesItemClassName } from "SRC_DIR/helpers/filesItemClassName";
-import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
 import { TagManagement } from "SRC_DIR/components/TagManagement";
 
 import FilesTileContent from "./FilesTileContent";
@@ -126,7 +125,7 @@ const FileTile = (props) => {
   const { columnCount } = use(FileTileContext);
 
   const temporaryExtension =
-    item.id === -1 ? `.${item.fileExst}` : getFileIconKey(item);
+    item.id === -1 ? `.${item.fileExst}` : item.fileExst;
 
   const temporaryIcon = useMemo(() => {
     return getIcon(

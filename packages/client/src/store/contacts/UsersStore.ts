@@ -269,12 +269,10 @@ class UsersStore {
       const { isAdmin, isRoomAdmin, isVisitor, isCollaborator } = data;
       const { pathname } = window.location;
 
-      const userData = {
-        theme: this.userStore.user?.theme,
-        pluginTheme: this.userStore.user?.pluginTheme,
-        ...data,
-        hasPersonalFolder,
-      };
+      const userData = { ...data, hasPersonalFolder } as TUser;
+
+      userData.theme ??= this.userStore.user?.theme;
+      userData.pluginTheme ??= this.userStore.user?.pluginTheme;
 
       // What is already on screen was loaded with the old rights, and parts of
       // it start answering 403. Offer a reload instead of navigating away.
@@ -285,7 +283,7 @@ class UsersStore {
         this.setIsUserTypeLoweredBarVisible(true);
       }
 
-      setUser(userData as TUser);
+      setUser(userData);
 
       fetchTreeFolders();
 

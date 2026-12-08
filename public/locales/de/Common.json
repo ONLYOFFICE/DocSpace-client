@@ -155,7 +155,7 @@
   "AIFeaturesActivateDescription": "<1>KI-Agenten und Tools sind nicht aktiv.</1> Aktivieren Sie sie, um Agenten mit eigener Wissensdatenbank zu erstellen, sie mit Ihrem Team zu teilen und sie Aufgaben über Ihre Apps hinweg ausführen zu lassen.",
   "AIFeaturesAreCurrentlyDisabled": "KI-Agenten und Tools sind derzeit deaktiviert",
   "AIFeaturesEnabled": "KI-Agenten und Tools aktiviert",
-  "AIFeaturesEnabledDescription": "Detaillierte Transaktionshistorie, Nutzungsstatistiken und Serviceverwaltung sind verfügbar unter Abrechnung > Add-ons > KI-Agenten und Tools verfügbar.",
+  "AIFeaturesEnabledDescription": "Detaillierte Transaktionshistorie, Nutzungsstatistiken und Serviceverwaltung sind verfügbar unter Abrechnung > Add-ons > KI-Agenten und Tools.",
   "AIFeaturesNotActive": "KI-Agenten und Tools sind nicht aktiv",
   "AIFeatureSummarizeDocuments": "Lange Dokumente zusammenfassen",
   "AIFeatureWebSearch": "Im Web suchen",

@@ -27,20 +27,20 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Section tours armed by their request start once the section loads | `packages/client/__tests__/helpers/tour.ts:60-91` (used by `ft`, `rt`, `fmt`) | E2E-CONFIRMED |
 | **Audiences of a tour** | | |
 | Mapping of user types to audiences | `tour/__tests__/audience.test.ts:41-70` | UNIT-CONFIRMED |
-| Admin, user and guest walkthroughs of each tour | `dt:172, 186, 204`; `ft:144, 156, 298, 329`; `rt:127, 139, 160`; `fmt:219, 257, 274` | E2E-CONFIRMED |
+| Admin, user and guest walkthroughs of each tour | `dt:172, 186, 204`; `ft:144, 156, 298, 329`; `rt:131, 143, 164`; `fmt:219, 257, 274` | E2E-CONFIRMED |
 | Nothing that creates for users and guests; no create button at the close; guest without Trash | `steps(Files):313, 325, 334, 354, 380`; `steps(Rooms):190, 197, 226, 331`; `steps(Forms):187, 194, 206, 470` | UNIT-CONFIRMED |
 | **Steps follow the page** | | |
 | Profile step dropped after dismissal; ends on the sidebar | `dt:222, 261` | E2E-CONFIRMED |
 | Missing cards and narrow screens drop their steps; top-to-bottom order | `steps(Dashboard):35-133, 210-227`; `steps(Files):421-454`; `steps(Rooms):318-344`; `steps(Forms):389-427` | UNIT-CONFIRMED |
-| New menu opened and put away; hidden share button revealed; info panel opened for the member step | `ft:173, 203`; `rt:202` | E2E-CONFIRMED |
+| New menu opened and put away; hidden share button revealed; info panel opened for the member step | `ft:173, 203`; `rt:206` | E2E-CONFIRMED |
 | Targets checked before the run; menus and controls opened on the way in and closed on the way out | `tour/__tests__/stepBuilders.test.ts:103-195, 333-509` | UNIT-CONFIRMED |
 | **Sample content on an empty section** | | |
-| Stood-in list walked and handed back; closing on the empty list for those who cannot create | `ft:366, 381, 405, 417`; `rt:245, 263, 337, 360, 380`; `fmt:306, 324, 352, 375, 397, 416` | E2E-CONFIRMED |
-| Ends on the New button with own content | `ft:144`; `rt:180`; `fmt:240` | E2E-CONFIRMED |
+| Stood-in list walked and handed back; closing on the empty list for those who cannot create | `ft:366, 381, 405, 417`; `rt:249, 267, 341, 364, 384`; `fmt:306, 324, 352, 375, 397, 416` | E2E-CONFIRMED |
+| Ends on the New button with own content | `ft:144`; `rt:184`; `fmt:240` | E2E-CONFIRMED |
 | The section fades through the swap and comes back even when abandoned | `tour/__tests__/stepBuilders.test.ts:674, 713` | UNIT-CONFIRMED |
 | **Moving through a tour** | | |
 | Arrow keys and a backdrop click; the list left alone; the quick-actions strip left where it was | `ft:225, 256, 272` | E2E-CONFIRMED |
-| Walking back out of the closing step | `rt:286` | E2E-CONFIRMED |
+| Walking back out of the closing step | `rt:290` | E2E-CONFIRMED |
 | Anchor kept inside its scroll container | `tour-scroll.spec.ts:111`; `tour/__tests__/stepBuilders.test.ts:930-1010` | E2E-CONFIRMED |
 
 ## Left out of the spec

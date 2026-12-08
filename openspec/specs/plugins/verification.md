@@ -80,7 +80,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Main button More submenu and nested items | `main-button.spec.ts:83, 104, 124, 144, 173, 192` | E2E-CONFIRMED |
 | **Sidebar entries and plugin pages** | | |
 | Buttons, also collapsed and in settings | `article-button.spec.ts:62, 86, 105, 118, 144, 184` | E2E-CONFIRMED |
-| Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:94-309` | E2E-CONFIRMED |
+| Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:98-313` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:176-387` | E2E-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:97, 143, 161, 190, 278` | E2E-CONFIRMED |
@@ -94,7 +94,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Portal events | `event-listener.spec.ts:68, 88` | E2E-CONFIRMED |
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:87-208`; `modal-dialog-sample.spec.ts:81-193` | E2E-CONFIRMED |
-| Selectors | `selector.spec.ts:127-439` | E2E-CONFIRMED |
+| Selectors | `selector.spec.ts:131-443` | E2E-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |

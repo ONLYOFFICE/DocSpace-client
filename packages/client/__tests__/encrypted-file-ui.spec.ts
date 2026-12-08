@@ -55,8 +55,12 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { encryptFile } from "@docspace/shared/services/encryption/file-keys";
 import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9400;
 const FILE_ID = 8800;

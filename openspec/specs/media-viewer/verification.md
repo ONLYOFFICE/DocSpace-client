@@ -17,7 +17,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Claim | Source | Status |
 |---|---|---|
 | **Files the viewer opens** | | |
-| Image opens in the viewer over the list | `modal-focus-trap.spec.ts:401` | E2E-CONFIRMED |
+| Image opens in the viewer over the list | `modal-focus-trap.spec.ts:405` | E2E-CONFIRMED |
 | Image or media view, PDF with the PDF viewer, not an expired link | `store:548-556` | CODE-ONLY |
 | **Paging through the folder** | | |
 | Next and Previous stop at the ends; the file is selected in the list | `store:294-389` | CODE-ONLY |
@@ -25,7 +25,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | One entry on opening, replaced while paging; stepped back over on closing; folder address for a viewer opened by link | `tests/MediaViewerDataStore.history.test.ts:118, 129, 138` | UNIT-CONFIRMED |
 | Public room address with the key | `store:225-238` | CODE-ONLY |
 | **Closing the viewer** | | |
-| Focus kept inside; focus back to the row on Escape; address leaves `/media/view/` | `modal-focus-trap.spec.ts:401, 431` | E2E-CONFIRMED |
+| Focus kept inside; focus back to the row on Escape; address leaves `/media/view/` | `modal-focus-trap.spec.ts:405, 435` | E2E-CONFIRMED |
 | Last file selected and scrolled to | `page:277-329` | CODE-ONLY |
 | **Opening from a link** | | |
 | `preview` parameter and viewer address; file loaded alone; error and folder on failure | `page:220-227`; `packages/client/src/pages/Home/Hooks/useFiles.ts:250-272`; `store:162-190` | CODE-ONLY |

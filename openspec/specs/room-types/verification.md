@@ -74,6 +74,6 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 
 | What | Why | Where |
 |---|---|---|
-| Public room type disabled under an external sharing restriction | Owned by `shared-links` | `external-sharing-rooms.spec.ts:165, 209` |
+| Public room type disabled under an external sharing restriction | Owned by `shared-links` | `external-sharing-rooms.spec.ts:169, 213` |
 | Private room creation and its key generation | Owned by `private-rooms` | `dialog/__tests__/CreateRoomDialog.privateRoom.test.tsx` |
 | Leaving agents, knowledge bases and skill sets | Owned by the change `ai-chat-agents-design` | `FilesActionsStore.leaveRoom.test.ts:188` |

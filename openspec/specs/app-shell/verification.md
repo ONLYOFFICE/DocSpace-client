@@ -29,8 +29,8 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Plugin entries in the profile menu** | | |
 | Placement, separators, folding into one submenu | `packages/client/src/store/utils/__tests__/profileMenu.test.ts:61-138` | UNIT-CONFIRMED |
 | **Live chat** | | |
-| Switch on, stays on, off, menu stays open; widget loads; no key, no chat | `live-chat.spec.ts:127, 154, 177, 195, 210` | E2E-CONFIRMED |
-| Steps aside from the create button; takes the corner back; hides and returns | `live-chat.spec.ts:355, 384, 409, 428, 481, 503` | E2E-CONFIRMED |
+| Switch on, stays on, off, menu stays open; widget loads; no key, no chat | `live-chat.spec.ts:131, 158, 181, 199, 214` | E2E-CONFIRMED |
+| Steps aside from the create button; takes the corner back; hides and returns | `live-chat.spec.ts:359, 388, 413, 432, 485, 507` | E2E-CONFIRMED |
 | Widget follows floating buttons and the switch | `packages/client/src/components/AppsSidebar/__tests__/LiveChatBlock.test.tsx:126-220` | UNIT-CONFIRMED |
 | **About** | | |
 | Dialog and mobile page per edition, products, AI tools beta, company | `about.spec.ts:201, 220` | E2E-CONFIRMED |
@@ -49,7 +49,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Login app: redirect, no bounce, live portal, rejected session, API error, unreachable API | `packages/login/__tests__/portalNotFound.spec.ts:84-226` | E2E-CONFIRMED |
 | Private route leaves the redirect alone | `shared/routes/Route.portalNotFound.test.tsx:101, 107` | UNIT-CONFIRMED |
 | **Focus in dialogs and panels** | | |
-| Dialogs, filter panel, viewer, Move to, nested panels | `modal-focus-trap.spec.ts:282-705` | E2E-CONFIRMED |
+| Dialogs, filter panel, viewer, Move to, nested panels | `modal-focus-trap.spec.ts:286-709` | E2E-CONFIRMED |
 | **Fitting the top row** | | |
 | Collapse button at the trailing edge; squeezed slot collapses | `top-row-fit.spec.ts:183, 260, 311, 466` | E2E-CONFIRMED |
 | Settings on a phone open the section list | `settings-mobile-section-list.spec.ts:74` | E2E-CONFIRMED |

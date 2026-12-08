@@ -80,8 +80,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Upcoming payments, nothing scheduled, direct address | `wallet:565, 602, 618` | E2E-CONFIRMED |
 | Top-up and automatic top-up on the server | `server`, "Wallet top-up"; "Automatic top-up settings" | SERVER-SPEC |
 | **Promo credits and codes** | | |
-| Credits added, expiry flag, no expiry line, spend split, unchanged without promo | `bonus:183, 213, 236, 257, 290` | E2E-CONFIRMED |
-| Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:306, 367, 396, 418, 451, 475, 493` | E2E-CONFIRMED |
+| Credits added, expiry flag, no expiry line, spend split, unchanged without promo | `bonus:187, 217, 240, 261, 294` | E2E-CONFIRMED |
+| Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:310, 371, 400, 422, 455, 479, 497` | E2E-CONFIRMED |
 | Promo codes on the server | `server`, "Redeeming a promo code"; "Bonus balance" | SERVER-SPEC |
 | **Low balance bar** | | |
 | Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:125, 150, 173, 200, 232` | E2E-CONFIRMED |

@@ -64,12 +64,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Not offered in public rooms, third-party, private folders and unsupported roots | `packages/client/src/pages/Home/Section/Filter/index.js:276-280` | CODE-ONLY |
 | Sections the server takes or refuses | `server`, "Sections that take or refuse the metadata filter" | SERVER-SPEC |
 | **Filling metadata with AI** | | |
-| Hidden while no model is ready; filling; undo by field and keyboard; suggesting custom fields; opening from the tab | `mai:128, 143, 192, 227, 254, 271` | E2E-CONFIRMED |
+| Hidden while no model is ready; filling; undo by field and keyboard; suggesting custom fields; opening from the tab | `mai:134, 149, 198, 233, 260, 277` | E2E-CONFIRMED |
 | Files only; filling only with fields; hidden where AI cannot read or write | `ai/__tests__/utils.test.ts:147, 155, 164` | UNIT-CONFIRMED |
 | Undo, redo and Ctrl+Z handling | `ai/__tests__/utils.test.ts:317, 348`; `ai/__tests__/useUndoHistory.test.ts:44-100` | UNIT-CONFIRMED |
 | The AI routes on the server | `../server/openspec/specs/ai-agents/spec.md`, "Metadata values filled from a file"; "Metadata fields proposed for a file"; "The model and the failures of the metadata routes"; `../server/common/ASC.AI.Chat/app/controllers/metaController.ts` (`fill`, `generate`) | SERVER-SPEC |
 | **AI refusals** | | |
-| Admin led to the model assignment; regular user asked to contact the Full admin; unexpected error; limit reached | `mai:295, 325, 344, 404, 414` | E2E-CONFIRMED |
+| Admin led to the model assignment; regular user asked to contact the Full admin; unexpected error; limit reached | `mai:301, 331, 350, 406, 416` | E2E-CONFIRMED |
 | Missing model told apart; each refusal explained; spending limit, empty wallet and provider credits told apart | `ai/__tests__/utils.test.ts:474, 480, 493, 513, 539` | UNIT-CONFIRMED |
 
 ## Left out of the spec

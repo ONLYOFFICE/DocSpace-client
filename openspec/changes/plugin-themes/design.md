@@ -29,8 +29,9 @@ of them.
    rules scoped to `.dark`, for the light base every rule outside `.dark`, unscoped component defaults included. It
    writes them again with the plugin colours into `<style id="plugin-theme-palette">`, kept last in `<head>`: the
    same selectors outrank the originals by order alone. A later rule of the same specificity that sets the property
-   to a colour outside the palette would lose to the copy too, and `@layer` blocks are written unlayered; the
-   portal's stylesheets have neither case. Stylesheets added later rebuild it. The previews repaint their variables with the same map, and so does the theme object components
+   to a colour outside the palette would lose to the copy too; the portal's stylesheets have no such rule. `@layer`
+   blocks are written unlayered, which lifts a copy above every unlayered rule: the only one copied today is the
+   ai-chat default of `--tw-ring-offset-color`, which no class sets again. Stylesheets added later rebuild it. The previews repaint their variables with the same map, and so does the theme object components
    pass as props (`settingsStore.setThemePaint`: every theme `setTheme` sets goes through it while the plugin
    theme is chosen). A plugin therefore needs no knowledge of
    portal internals, and a new ui-kit component painted from the palette follows without a plugin update. A value
@@ -47,7 +48,7 @@ of them.
 ## Limits
 
 - The sign-in page and the document editor do not load plugins and show the base theme. So does the content of the
-  dashboard and of the AI sections, which the portal draws in an SDK frame that loads no plugins.
+  AI sections, which the portal draws in an SDK frame that loads no plugins.
 - A frame of the Embed SDK shows the theme its host asks for (`frameConfig.theme`) and no plugin theme, since the
   host, not the account, decides how the frame looks.
 - Pages that open without the plugin list (About, the error pages, the payment result) draw the cached CSS of the

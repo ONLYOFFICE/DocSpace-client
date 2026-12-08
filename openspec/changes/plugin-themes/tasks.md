@@ -4,7 +4,7 @@
 
 - [x] 1.1 Keep `pluginTheme` in `DarkThemeSettings`, accept it in `PUT people/theme` (255 characters at most, empty clears it), return it from `GET people/theme` and `people/@self`; cover it with `PluginThemeTests` in `products/ASC.People/Tests`
 - [ ] 1.2 Regenerate the API SDKs (`generate-sdk`) and move `PluginThemeTests` from raw HTTP to the SDK
-- [ ] 1.3 Run `PluginThemeTests` on the integration stand, prove them red without the change, and replace `NOT-IN-RUN` in the server's `people-and-groups/verification.md`
+- [x] 1.3 Run `PluginThemeTests` on the integration stand (6 of 6 green), prove them red without the change (`prove-red.sh --patch`: 6 of 6 red), and drop the hand-written `NOT-IN-RUN` marks of the server's `people-and-groups/verification.md`
 
 ## 2. SDK
 

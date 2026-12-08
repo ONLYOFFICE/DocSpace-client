@@ -83,6 +83,7 @@ Only the ticked tasks are done. Tasks name the repository they change: the clien
 
 - [x] 6.0k ASC.AI.Chat: an installed agent is given the portal's chat model as its own (`PUT files/rooms/{id}/model`), with `modelNotSaved` in `warnings` when there is none or it is refused (server 2843ec45ad); verified by `templates.test.ts`
 - [x] 6.0l Client: show the warnings of an installation (`modelNotSaved`, `instructionsNotSaved`) instead of the plain confirmation (client, 2026-11-18; one warning toast joins the known warnings, instructions first)
+- [ ] 6.6 Shared and client: the agent card and the model in the agent's Details read the room's `aiSummary` (`ai-agents-list` "A card reads nothing of its own"; contract in design.md, "A card comes with its model and linked rooms", server `db8acd3731`), and the reads of an agent's sources, model and profile per card go; the portal's chat model stays one read per list read; verify with `AiProjectTile.test.tsx`, `AiProjectsStore.test.ts`, `packages/shared/api/ai/projects.test.ts` and a case of `ai-projects.spec.ts` that sees no request to `files/rooms/{id}/sources`, `files/rooms/{id}/model` or `ai/profiles/get-by-id` while the list shows the cards' models and rooms
 
 ## 7. Info panel (`ai-agent-info-panel`)
 
@@ -131,6 +132,8 @@ Only the ticked tasks are done. Tasks name the repository they change: the clien
 - [ ] 7b.6 Against a real portal: add files to a knowledge base, watch the state of the base and of the files during and after indexing, make one fail, retry it, and check what the list shows without a reload
 - [x] 7b.7a Client and shared: "Used by" on the Skill sets and Knowledge bases lists (table column, tile, compact row) from the room's `linkedProjectsCount`, and "Used by agents" in the Details of both from `GET files/rooms/{id}/projects`; the contract is in design.md, "Used by comes from the room" (server `6b55a3daa8`). Verified by `packages/shared/api/ai/projects.test.ts`, `UsedByAgents.test.tsx`, the row, header, tile and row-info unit tests and `ai-skill-sets.spec.ts` / `ai-knowledge-bases.spec.ts` in Docker; compared with boards 11 and 14 (2026-11-20: the columns' order, "N agents" and the dash, the small logos of the list); not seen in a browser against a real portal
 - [ ] 7b.7 **Gated (server item 5)** Client: a description, "Last indexed" and the reason a file failed (boards 11, 14 and 15), once the server gives them; record the contract in design.md first
+- [ ] 7b.8 Client: the state of a knowledge base in the table, row and tile views and in its Details is the room's `vectorizationStatus` (`ai-knowledge-bases` "The list follows indexing", server `1066862c81`); the reads of a base's files and the re-read every 10 seconds go; verify with the unit cases of the badge, the row data and the Details and with `ai-knowledge-bases.spec.ts`: no request reads the files of a base in the list, and an `update-folder` with a new state changes the mark without a reload
+- [ ] 7b.9 Client and shared: remove the store actions and API helpers that no production code calls (`AiProjectsStore.fetchSkills`, `fetchKnowledgeFiles`, `fetchKnowledgeCounts`, `getAiProjectKnowledgeFilesCount`) with their tests; verify with `pnpm test:client` and `pnpm test`
 
 ## 8. Messages (`ai-chat-messages`)
 

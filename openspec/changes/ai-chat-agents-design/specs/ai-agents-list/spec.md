@@ -4,7 +4,7 @@
 
 Defines the Agents list of the AI section: what it lists for each user, its My agents and Templates tabs, the templates catalog, its category tabs, the agent card and the agent's description.
 
-Implementation: the Home section in the client (the filter, the section's submenu slot, the agent tile), `AiProjectsStore` for what a card shows, and the agent form.
+Implementation: the Home section in the client (the filter, the section's submenu slot, the agent tile), the agent's `aiSummary` in the rooms list for what a card shows, `AiProjectsStore` for the portal's chat model, and the agent form.
 
 ## ADDED Requirements
 
@@ -125,11 +125,22 @@ In the tile view an agent SHALL be a card with its logo and name, its descriptio
 - **THEN** its card shows the logo, the name, two lines of the description, the "Open chat" button, the actions menu and the four rows
 
 ### Requirement: Model on a card
-The Model row of a card SHALL name the model the agent runs on: its own model, or, for an agent without one, the portal's chat model. It SHALL NOT read "Default"; while no model is known it SHALL show a dash.
+The Model row of a card SHALL name the model the agent runs on: its own model, or, for an agent without one, the portal's chat model. It SHALL NOT read "Default"; while no model is known, or its name could not be read, it SHALL show a dash.
 
 #### Scenario: Agent without a model of its own
 - **WHEN** an agent stores no model and the portal's chat model is "GLM 5.3 Flash"
 - **THEN** the Model row reads "GLM 5.3 Flash"
+
+#### Scenario: Name of the model not read
+- **WHEN** the server could not read the name of an agent's own model
+- **THEN** the Model row shows a dash
+
+### Requirement: A card reads nothing of its own
+The Model, Skill sets and Knowledge bases rows of a card and the agent's model in its Details SHALL come from the agent's entry in the rooms list (`aiSummary`), and SHALL show what the latest entry of the agent carries. The list SHALL NOT send a request per agent; the portal's chat model SHALL be read at most once per read of the list.
+
+#### Scenario: A page of agents
+- **WHEN** the Agents list shows 20 agent cards
+- **THEN** no request reads the sources, the model or the profile of a single agent, and every card names its model, skill sets and knowledge bases
 
 ### Requirement: Skill sets and knowledge bases on a card
 The Skill sets and Knowledge bases rows of a card SHALL each name the linked rooms on one line after the kind's icon: the first two of a kind, cut when they do not fit, then "+N" for the rest, which is never cut. A kind with no linked room SHALL show a dash. The cards SHALL be laid out in the columns of the room tiles, and every card of the list SHALL keep the same height, also after the user comes from the Skill sets or Knowledge bases list, whose tiles are lower.

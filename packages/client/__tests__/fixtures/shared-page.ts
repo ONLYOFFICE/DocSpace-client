@@ -1,0 +1,132 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { http, passthrough } from "msw";
+import {
+  test as base,
+  devices,
+  BrowserContext,
+  BrowserContextOptions,
+  Page,
+} from "@playwright/test";
+import {
+  PlaywrightWebSocketMock,
+  WorkerFixture,
+  BASE_URL,
+} from "@docspace/shared/__mocks__/e2e";
+import { allHandlers } from "@docspace/shared/__mocks__/handlers";
+import { ARBITER_FLAG_KEY } from "@docspace/shared/utils/arbiter";
+
+import { TEST_PORT } from "./base";
+
+type TSharedPage = {
+  context: BrowserContext;
+  page: Page;
+  mockRequest: WorkerFixture;
+};
+
+export const test = base.extend<
+  {
+    page: Page;
+    mockRequest: WorkerFixture;
+    wsMock: PlaywrightWebSocketMock;
+  },
+  {
+    baseUrl: string;
+    sharedContextOptions: BrowserContextOptions;
+    shared: TSharedPage;
+  }
+>({
+  baseUrl: [
+    async ({}, use) => {
+      await use(`${BASE_URL}:${TEST_PORT}`);
+    },
+    { scope: "worker", auto: true },
+  ],
+  sharedContextOptions: [{}, { scope: "worker", option: true }],
+  shared: [
+    async ({ browser, sharedContextOptions }, use) => {
+      const context = await browser.newContext({
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 1024 },
+        ...sharedContextOptions,
+      });
+      await context.addInitScript((keys: string[]) => {
+        for (const key of keys) window.localStorage.setItem(key, "true");
+      }, [ARBITER_FLAG_KEY]);
+
+      const page = await context.newPage();
+      const mockRequest = new WorkerFixture({
+        page,
+        initialHandlers: [
+          ...allHandlers(TEST_PORT),
+          http.get(/(\/client)?\/locales\/.*\.json(\?.*)?$/, () =>
+            passthrough(),
+          ),
+        ],
+      });
+      await mockRequest.start();
+
+      await use({ context, page, mockRequest });
+      await context.close();
+    },
+    { scope: "worker" },
+  ],
+  context: async ({ shared }, use) => {
+    await use(shared.context);
+  },
+  page: async ({ shared }, use) => {
+    await use(shared.page);
+  },
+  wsMock: async ({ shared }, use) => {
+    await use(new PlaywrightWebSocketMock(shared.page));
+  },
+  mockRequest: async ({ shared }, use) => {
+    shared.mockRequest.resetHandlers();
+    await use(shared.mockRequest);
+  },
+});
+
+export const isAppLoaded = (page: Page, baseUrl: string) =>
+  page.url().startsWith(baseUrl);
+
+export const navigateInApp = async (page: Page, path: string) => {
+  await page.evaluate((to) => {
+    window.history.pushState({}, "", to);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, path);
+};
+
+export { expect } from "@playwright/test";

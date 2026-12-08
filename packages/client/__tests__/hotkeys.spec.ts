@@ -44,7 +44,15 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { myDocumentsResolver } from "@docspace/shared/__mocks__/handlers/files/documents";
 import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import {
+  expect,
+  isAppLoaded,
+  navigateInApp,
+  test,
+} from "./fixtures/shared-page";
+
+test.describe.configure({ mode: "default" });
 
 const FOLDER_ID = 12764;
 const FILES_COUNT = 12;
@@ -173,8 +181,23 @@ const press = async (page: Page, keys: string[]) => {
   for (const key of keys) await page.keyboard.press(key);
 };
 
+const MY_DOCUMENTS = `/rooms/personal/filter?folder=${FOLDER_ID}`;
+
 const openMyDocuments = async (page: Page, baseUrl: string) => {
-  await page.goto(`${baseUrl}/rooms/personal/filter?folder=${FOLDER_ID}`);
+  if (isAppLoaded(page, baseUrl)) {
+    await page.setViewportSize({ width: 1440, height: 1024 });
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    if (await page.getByTestId("tile_0").isVisible())
+      await page.keyboard.press("KeyV");
+    if (await page.getByTestId("info_panel_aside_header").isVisible())
+      await page.locator("#info-panel-toggle--open").first().click();
+    await navigateInApp(page, "/rooms/shared/filter");
+    await expect(page.locator(`#file_${fileId(FILES_COUNT)}`)).toBeHidden();
+    await navigateInApp(page, MY_DOCUMENTS);
+  } else {
+    await page.goto(`${baseUrl}${MY_DOCUMENTS}`);
+  }
   await expect(page.getByTestId("table-body")).toBeVisible();
   await expect(page.locator(`#file_${fileId(FILES_COUNT)}`)).toBeAttached();
 };

@@ -51,7 +51,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Moving a subscription to wallet billing** | | |
 | Refund covers the plan; short refund named; confirm sends the count | `plan:1047, 1090, 1160` | E2E-CONFIRMED |
 | **Payment methods that settle later** | | |
-| Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:220, 619, 648` | E2E-CONFIRMED |
+| Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:241, 640, 669` | E2E-CONFIRMED |
 | Purchases become top-ups; dialog closes when the checkout opens | `plan:217, 363, 880, 915, 1031`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
 | Transfer flow on return; activation left for later | `complete:713, 766` | E2E-CONFIRMED |
 | **Grace period** | | |
@@ -60,13 +60,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:773, 791`; `billing-overview.spec.ts:304` | E2E-CONFIRMED |
 | Grace period of a delayed payment method and the restricted flag on the server | `server change`, "Grace period of a delayed payment method"; "Restricted flag of the tariff" | SERVER-SPEC |
 | **Wallet** | | |
-| No auto top-up before a first top-up; thresholds; running top-up | `wallet:199, 249, 271` | E2E-CONFIRMED |
-| History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:292, 311, 331, 345, 368, 396, 426, 475, 522` | E2E-CONFIRMED |
-| Report follows the filter; socket refresh; spend links to Usage | `wallet:801, 835, 871` | E2E-CONFIRMED |
+| No auto top-up before a first top-up; thresholds; running top-up | `wallet:220, 270, 292` | E2E-CONFIRMED |
+| History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:313, 332, 352, 366, 389, 417, 447, 496, 543` | E2E-CONFIRMED |
+| Report follows the filter; socket refresh; spend links to Usage | `wallet:822, 856, 892` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
-| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:606, 676, 713, 749, 772` | E2E-CONFIRMED |
-| Upcoming payments, nothing scheduled, direct address | `wallet:544, 581, 597` | E2E-CONFIRMED |
+| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:627, 697, 734, 770, 793` | E2E-CONFIRMED |
+| Upcoming payments, nothing scheduled, direct address | `wallet:565, 602, 618` | E2E-CONFIRMED |
 | Top-up and automatic top-up on the server | `server`, "Wallet top-up"; "Automatic top-up settings" | SERVER-SPEC |
 | **Promo credits and codes** | | |
 | Credits added, expiry flag, no expiry line, spend split, unchanged without promo | `bonus:183, 213, 236, 257, 290` | E2E-CONFIRMED |

@@ -62,7 +62,7 @@ const DEFAULT_VIEWPORT = { width: 1440, height: 1024 };
 const resetPage = async (
   page: Page,
   baseUrl: string,
-  options: BrowserContextOptions,
+  options: Pick<BrowserContextOptions, "viewport" | "colorScheme">,
 ) => {
   const context = page.context();
   for (const other of context.pages()) if (other !== page) await other.close();
@@ -141,8 +141,9 @@ export const test = base.extend<
   context: async ({ shared }, use) => {
     await use(shared.context);
   },
-  page: async ({ shared, freshPage, baseUrl, sharedContextOptions }, use) => {
-    if (freshPage) await resetPage(shared.page, baseUrl, sharedContextOptions);
+  page: async ({ shared, freshPage, baseUrl, viewport, colorScheme }, use) => {
+    if (freshPage)
+      await resetPage(shared.page, baseUrl, { viewport, colorScheme });
     await use(shared.page);
   },
   wsMock: async ({ page }, use) => {

@@ -64,7 +64,7 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 
 | What | Why | Where |
 |---|---|---|
-| Room menus of a DocSpace admin who is not a member | Owned by `room-role-permissions` | `rooms-context-menu.spec.ts:458-662` |
+| Room menus of a DocSpace admin who is not a member | Owned by `room-role-permissions` | `rooms-context-menu.spec.ts:462-666` |
 | Billing pages and the Billing entry by type | Owned by `billing` | `billing-access.spec.ts` |
 | Developer tools and Docs Connect by type | Owned by `webhooks-and-api-keys` | `dev-tools-access.spec.ts` |
 | The dashboard's create section disabled for a guest | Owned by `dashboard` | `guest-restrictions.spec.ts` |

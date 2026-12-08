@@ -54,6 +54,6 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | What | Why | Where |
 |---|---|---|
 | Warning that private rooms are not in the backup | Owned by `private-rooms` | `manual:212, 220`; `bk/sub-components/PrivateRoomsBackupWarning.tsx` |
-| Backup add-on pages and counters of Billing | Owned by `billing` | `packages/client/__tests__/billing-addon-pages.spec.ts:660-841` |
+| Backup add-on pages and counters of Billing | Owned by `billing` | `packages/client/__tests__/billing-addon-pages.spec.ts:665-846` |
 | Which pages lead to the restore progress page | Owned by `portal-lifecycle` | `packages/shared/routes/Route.private.tsx:269-299` |
 | Rooms and Forms in the folder picker while their apps are off | Owned by `apps` | `packages/client/src/pages/PortalSettings/categories/data-management/backup/manual-backup/index.tsx:268-269` |

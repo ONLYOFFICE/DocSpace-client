@@ -209,7 +209,7 @@ test.describe("AI settings on SaaS", () => {
       page.getByText("Models & Knowledge base"),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(
       page.getByText("Pay-as-you-go, billed from your Wallet"),
@@ -334,7 +334,7 @@ test.describe("AI settings on SaaS", () => {
       ),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(activateButton(page)).toHaveCount(0);
 
@@ -402,7 +402,7 @@ test.describe("AI settings on SaaS", () => {
       page.getByText("Web search and web crawling powered by Exa"),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expect(
@@ -439,7 +439,7 @@ test.describe("AI settings on SaaS", () => {
       ),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(activateButton(page)).toHaveCount(0);
 
@@ -639,7 +639,7 @@ test.describe("AI settings on a phone", () => {
       page.getByText("Models & Knowledge base"),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expectScreenshot(page, [
@@ -702,7 +702,7 @@ test.describe("AI settings on a phone", () => {
       page.getByText("Web search and web crawling powered by Exa"),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expectScreenshot(page, [

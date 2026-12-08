@@ -69,14 +69,9 @@ import {
   type TSkillFolder,
 } from "@docspace/shared/utils/skillFile";
 import type SkillsStore from "SRC_DIR/store/SkillsStore";
-import type KnowledgeBasesStore from "SRC_DIR/store/KnowledgeBasesStore";
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
 import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
-import {
-  getKnowledgeBaseStatus,
-  KNOWLEDGE_BASE_REREAD_MS,
-} from "SRC_DIR/store/KnowledgeBasesStore";
 
 import { FormInfo } from "./sub-components/FormInfo";
 import SkillIcon, { getAiRoomIconKind } from "SRC_DIR/components/SkillIcon";
@@ -123,9 +118,6 @@ type DetailsProps = {
   fetchSkill?: SkillsStore["fetch"];
   setEditSkillFile?: DialogsStore["setEditSkillFile"];
 
-  getKnowledgeBase?: KnowledgeBasesStore["get"];
-  fetchKnowledgeBase?: KnowledgeBasesStore["fetch"];
-
   agentDefaultModelName?: AiProjectsStore["defaultModelName"];
   fetchAgentDefaultModel?: AiProjectsStore["fetchDefaultModel"];
 };
@@ -150,8 +142,6 @@ const Details = ({
   getSkill,
   fetchSkill,
   setEditSkillFile,
-  getKnowledgeBase,
-  fetchKnowledgeBase,
   agentDefaultModelName,
   fetchAgentDefaultModel,
 }: DetailsProps) => {
@@ -188,55 +178,14 @@ const Details = ({
     if (skillFile && !hasSkill) fetchSkill?.(skillFile);
   }, [skillFile, fetchSkill, hasSkill]);
 
-  // How far a knowledge base is indexed is in its files: they are read
-  // again each time the base is selected, since indexing ends on its own.
-  const knowledgeBaseId =
+  const knowledgeStatus =
     "isRoom" in selection &&
     selection.isRoom &&
     selection.roomType === RoomsType.KnowledgeRoom
-      ? selection.id
+      ? ("vectorizationStatus" in selection
+          ? (selection.vectorizationStatus ?? null)
+          : null)
       : null;
-  const knowledgeBaseFilesCount =
-    knowledgeBaseId !== null && "filesCount" in selection
-      ? selection.filesCount
-      : undefined;
-  const knowledgeStatus =
-    knowledgeBaseId !== null
-      ? getKnowledgeBaseStatus(
-          getKnowledgeBase?.({
-            id: knowledgeBaseId,
-            filesCount: knowledgeBaseFilesCount,
-          }) ?? null,
-        )
-      : null;
-
-  useEffect(() => {
-    if (knowledgeBaseId !== null)
-      fetchKnowledgeBase?.(
-        { id: knowledgeBaseId, filesCount: knowledgeBaseFilesCount },
-        true,
-      );
-  }, [knowledgeBaseId, knowledgeBaseFilesCount, fetchKnowledgeBase]);
-
-  // ... and while they are being indexed, again every little while.
-  const isIndexingBase = knowledgeStatus === VectorizationStatus.InProgress;
-  useEffect(() => {
-    if (knowledgeBaseId === null || !isIndexingBase) return undefined;
-    const timer = setInterval(
-      () =>
-        fetchKnowledgeBase?.(
-          { id: knowledgeBaseId, filesCount: knowledgeBaseFilesCount },
-          true,
-        ),
-      KNOWLEDGE_BASE_REREAD_MS,
-    );
-    return () => clearInterval(timer);
-  }, [
-    knowledgeBaseId,
-    knowledgeBaseFilesCount,
-    isIndexingBase,
-    fetchKnowledgeBase,
-  ]);
 
   // An agent of the Files list, or the one whose page is open, comes
   // without its settings in full: its model is what its room's summary
@@ -547,7 +496,6 @@ export default inject(
     avatarEditorDialogStore,
     selectedFolderStore,
     skillsStore,
-    knowledgeBasesStore,
     aiProjectsStore,
   }: TStore) => {
     const { getInfoPanelItemIcon, openUser, infoPanelRoomSelection } =
@@ -573,8 +521,6 @@ export default inject(
         title: selectedFolderStore.title,
       },
       getSkill: skillsStore.get,
-      getKnowledgeBase: knowledgeBasesStore.get,
-      fetchKnowledgeBase: knowledgeBasesStore.fetch,
       agentDefaultModelName: aiProjectsStore.defaultModelName,
       fetchAgentDefaultModel: aiProjectsStore.fetchDefaultModel,
       fetchSkill: skillsStore.fetch,

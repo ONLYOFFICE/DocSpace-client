@@ -45,6 +45,7 @@ import type {
   RoomsType,
   ShareAccessRights,
   ValidationStatus,
+  VectorizationStatus,
 } from "../../enums";
 import type {
   TAvailableShareRights,
@@ -126,6 +127,12 @@ export type TRoom = {
   linkedProjectsCount?: number;
   /** Only an agent carries it. */
   aiSummary?: TAiSummary;
+  /**
+   * How far the files of a knowledge base are indexed: `Failed` when one
+   * could not be, else `InProgress` while one is, else `Completed`; `null`
+   * when no file is queued. Only a knowledge base carries it.
+   */
+  vectorizationStatus?: VectorizationStatus | null;
   new: number;
   mute: boolean;
   tags: string[];

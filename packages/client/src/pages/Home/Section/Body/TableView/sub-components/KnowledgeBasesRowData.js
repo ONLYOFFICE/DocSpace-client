@@ -39,13 +39,8 @@ import { inject, observer } from "mobx-react";
 import { TableCell } from "@onlyoffice/apps-ui-kit/components/table";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { classNames, getLastColumn } from "@docspace/shared/utils";
-import { VectorizationStatus } from "@docspace/shared/enums";
 
 import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
-import {
-  getKnowledgeBaseStatus,
-  KNOWLEDGE_BASE_REREAD_MS,
-} from "SRC_DIR/store/KnowledgeBasesStore";
 
 import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 
@@ -64,8 +59,8 @@ import styles from "./CellStyles.module.scss";
 /**
  * A row of the Knowledge bases list: the base's name, marked while its
  * files are being indexed or when some could not be, how many agents use
- * it, its owner and when it was last modified. How far a base is indexed is read from its files by
- * the knowledge bases store.
+ * it, its owner and when it was last modified. How far a base is indexed is
+ * its room's `vectorizationStatus`.
  */
 const KnowledgeBasesRowDataComponent = (props) => {
   const {
@@ -89,33 +84,30 @@ const KnowledgeBasesRowDataComponent = (props) => {
     tableStorageName,
     index,
     t,
-    state,
-    fetchState,
   } = props;
-
-  const { id, filesCount } = item;
-
-  React.useEffect(() => {
-    fetchState({ id, filesCount });
-  }, [fetchState, id, filesCount]);
-
-  // Indexing ends without the room changing: a base being indexed is read
-  // again while its row is shown.
-  const isIndexing =
-    getKnowledgeBaseStatus(state) === VectorizationStatus.InProgress;
-  React.useEffect(() => {
-    if (!isIndexing) return undefined;
-    const timer = setInterval(
-      () => fetchState({ id, filesCount }, true),
-      KNOWLEDGE_BASE_REREAD_MS,
-    );
-    return () => clearInterval(timer);
-  }, [isIndexing, fetchState, id, filesCount]);
 
   const storageColumns = localStorage.getItem(tableStorageName);
   const lastColumn = useMemo(
-    () => getLastColumn(tableStorageName),
-    [tableStorageName, storageColumns],
+    () =>
+      getLastColumn(tableStorageName) ??
+      (showStorageInfo && storageKnowledgeBasesColumnIsEnabled
+        ? "StorageKnowledgeBases"
+        : activityKnowledgeBasesColumnIsEnabled
+          ? "ActivityKnowledgeBases"
+          : ownerKnowledgeBasesColumnIsEnabled
+            ? "OwnerKnowledgeBases"
+            : usedByKnowledgeBasesColumnIsEnabled
+              ? "UsedByKnowledgeBases"
+              : "Name"),
+    [
+      tableStorageName,
+      storageColumns,
+      usedByKnowledgeBasesColumnIsEnabled,
+      ownerKnowledgeBasesColumnIsEnabled,
+      activityKnowledgeBasesColumnIsEnabled,
+      storageKnowledgeBasesColumnIsEnabled,
+      showStorageInfo,
+    ],
   );
 
   const quickButtonsComponentNode = (
@@ -151,7 +143,7 @@ const KnowledgeBasesRowDataComponent = (props) => {
         />
         <StyledBadgesContainer>
           <KnowledgeBaseStatusBadge
-            status={getKnowledgeBaseStatus(state)}
+            status={item.vectorizationStatus ?? null}
             themeIsBase={theme.isBase}
             className={styles.knowledgeStatus}
           />
@@ -257,7 +249,7 @@ const KnowledgeBasesRowDataComponent = (props) => {
 };
 
 export default inject(
-  ({ tableStore, knowledgeBasesStore, currentQuotaStore }, { item }) => {
+  ({ tableStore, currentQuotaStore }) => {
     const {
       usedByKnowledgeBasesColumnIsEnabled,
       ownerKnowledgeBasesColumnIsEnabled,
@@ -273,8 +265,6 @@ export default inject(
       storageKnowledgeBasesColumnIsEnabled,
       showStorageInfo: currentQuotaStore.showStorageInfo,
       tableStorageName,
-      state: knowledgeBasesStore.get(item),
-      fetchState: knowledgeBasesStore.fetch,
     };
   },
 )(observer(KnowledgeBasesRowDataComponent));

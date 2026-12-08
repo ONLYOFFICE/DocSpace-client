@@ -50,7 +50,6 @@ import withContent from "../../../../../HOCs/withContent";
 
 import { useStore } from "SRC_DIR/store/useStore";
 import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
-import { useKnowledgeBaseStatus } from "SRC_DIR/components/KnowledgeBaseStatusBadge/useKnowledgeBaseStatus";
 
 import { getAiRowInfo, getAiRowKind } from "./aiRowInfo";
 
@@ -118,9 +117,8 @@ const FilesRowContent = ({
       });
   }, [skillsStore, isSkill, hasSkill, item.id, item.version, item.viewUrl]);
 
-  const knowledgeStatus = useKnowledgeBaseStatus(
-    aiRowKind === "knowledgeBase" ? item : null,
-  );
+  const knowledgeStatus =
+    aiRowKind === "knowledgeBase" ? (item.vectorizationStatus ?? null) : null;
 
   const aiRowInfo = aiRowKind
     ? getAiRowInfo(aiRowKind, {

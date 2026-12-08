@@ -36,19 +36,13 @@
 import { makeAutoObservable, runInAction } from "mobx";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { retryVectorization } from "@docspace/shared/api/ai";
-import { ShareAccessRights, VectorizationStatus } from "@docspace/shared/enums";
+import { ShareAccessRights } from "@docspace/shared/enums";
 import {
   createAiProject,
   getAiProject,
-  getAiProjectKnowledgeFiles,
-  getAiProjectKnowledgeFilesCount,
-  getAiProjectSkills,
-  getAiProjectSummary,
   getDefaultChatModelName,
   refreshAiProjectSettings,
   toAiProject,
-  toAiProjectSummary,
   updateAiProject,
 } from "@docspace/shared/api/ai/projects";
 // A project is a room: what it shares with a room goes through the room routes.
@@ -60,14 +54,10 @@ import {
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type {
   TAiProject,
-  TAiProjectKnowledgeFile,
   TAiProjectRequest,
   TAiProjectRoomDto,
-  TAiProjectSkillsRoom,
   TAiProjectSource,
-  TAiProjectSummary,
 } from "@docspace/shared/api/ai/projects";
-import { createLoader } from "@docspace/shared/utils/createLoader";
 
 import type AiPresetsStore from "./AiPresetsStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
@@ -136,11 +126,10 @@ const showWarnings = (project: TAiProject) => {
  * Rooms root (`FolderType.AiHub`), listed, filtered, pinned and deleted by
  * the Files stores like any room. This store only holds what the Files
  * stores do not know about a room of type 12: its `aiProject` block (model
- * and linked rooms, from `files/rooms/{id}/sources`), the skills and
- * knowledge files of its sources, and the create / edit form that saves
- * through `files/rooms` (see `api/ai/projects`). The chat is handed the open project through
- * `AiPresetsStore.activePreset`, the same hook a saved preset used, so the
- * Shell wiring stays as it is.
+ * and linked rooms, from `files/rooms/{id}/sources`), and the create / edit
+ * form that saves through `files/rooms` (see `api/ai/projects`). The chat is
+ * handed the open project through `AiPresetsStore.activePreset`, the same
+ * hook a saved preset used, so the Shell wiring stays as it is.
  */
 class AiProjectsStore {
   aiPresetsStore: AiPresetsStore;
@@ -153,24 +142,13 @@ class AiProjectsStore {
   /** The project open in the chat; `null` outside a project. */
   activeProject: TAiProject | null = null;
 
-  skills: TAiProjectSkillsRoom[] = [];
-
   /**
-   * What the tiles of the list say about their projects, by project id: the
-   * list answers the rooms without their settings, so each tile asks for
-   * its own (`fetchTileSummary`).
+   * Bumped each time the agents' list is read again: the portal's chat model
+   * is read again with it.
    */
-  tileSummaries: Record<number, TAiProjectSummary> = {};
+  agentsListRead = 0;
 
-  /**
-   * Bumped each time the agents' list is read again: every tile reads its
-   * summary again, showing the one it has until the answer lands.
-   */
-  tileSummariesRead = 0;
-
-  /** The `tileSummariesRead` each summary, and the portal's model, was read in. */
-  private summaryReads: Record<number, number> = {};
-
+  /** The `agentsListRead` the portal's model was read in. */
   private defaultModelRead = -1;
 
   /**
@@ -188,37 +166,6 @@ class AiProjectsStore {
   portalHasChatModel: boolean | null = null;
 
   private defaultModelRequest: Promise<void> | null = null;
-
-  /** The summary reads in flight, by project id. */
-  private summaryRequests: Record<number, Promise<void>> = {};
-
-  /** The files of each expanded Knowledge room, by room id. */
-  knowledge: Record<number, TAiProjectKnowledgeFile[]> = {};
-
-  /**
-   * How many files each linked Knowledge room holds, by room id: what the
-   * Knowledge card's title counts for a room whose files were not read.
-   */
-  knowledgeCounts: Record<number, number> = {};
-
-  /**
-   * A sources read in flight (`*Pending`) and one in flight long enough to
-   * show (`*Loading`): the skeleton appears after `SHOW_LOADER_TIMER` and
-   * stays at least `MIN_LOADER_TIMER` (`createLoader`), so a fast answer
-   * flashes nothing and a slow one does not flicker. While a read is
-   * pending the card shows neither the list nor its empty text.
-   */
-  skillsPending = false;
-
-  skillsLoading = false;
-
-  /** The latest skills read: only it ends `skills*`, an older one left over from another project or click does not. */
-  private skillsRequest = 0;
-
-  /** As `skills*`, per Knowledge room. */
-  knowledgePending: Record<number, boolean> = {};
-
-  knowledgeLoading: Record<number, boolean> = {};
 
   projectDialog: TProjectDialogState | null = null;
 
@@ -255,8 +202,6 @@ class AiProjectsStore {
       aiPresetsStore: false,
       treeFoldersStore: false,
       openRequest: false,
-      summaryRequests: false,
-      summaryReads: false,
       defaultModelRead: false,
     } as never);
   }
@@ -446,9 +391,7 @@ class AiProjectsStore {
     return save;
   };
 
-  // The sources (skills, knowledge files) are not read here: the cards read
-  // a room's list when its row is expanded (fetchSkills / fetchKnowledgeFiles),
-  // and the chat takes the current skills from the server on every round.
+  // The chat takes the current skills from the server on every round.
   // A project from the Files list comes without its linked rooms
   // (`partial`): it is read on its own first, so the chat opens on the
   // project's rooms. Resolves to the project as opened; a failed read opens
@@ -456,9 +399,6 @@ class AiProjectsStore {
   openProject = async (project: TAiProject): Promise<TAiProject> => {
     this.openRequest += 1;
     this.activeProject = project;
-    this.skills = [];
-    this.knowledge = {};
-    this.knowledgeCounts = {};
     let opened = project;
     if (project.aiProject.partial) {
       try {
@@ -491,9 +431,6 @@ class AiProjectsStore {
   closeProject = () => {
     this.openRequest += 1;
     this.activeProject = null;
-    this.skills = [];
-    this.knowledge = {};
-    this.knowledgeCounts = {};
     this.aiPresetsStore.setActivePreset(null);
   };
 
@@ -510,52 +447,9 @@ class AiProjectsStore {
   private isChatOn = (id: number) =>
     this.activeProject?.id === id || this.aiPresetsStore.activePreset?.id === String(id);
 
-  /**
-   * Reads the summary a project's tile shows, once per read of the list:
-   * later calls reuse the answer until the list is read again
-   * (`refreshTileSummaries`), and a failed read is tried again by the next
-   * tile that asks.
-   */
-  fetchTileSummary = (id: number): Promise<void> => {
-    void this.fetchDefaultModel();
-    if (this.tileSummaries[id] && this.summaryReads[id] === this.tileSummariesRead) return Promise.resolve();
-    const pending = this.summaryRequests[id];
-    if (pending) return pending;
-    const read = this.tileSummariesRead;
-    const request = getAiProjectSummary(id)
-      .then((summary) => {
-        runInAction(() => {
-          this.tileSummaries[id] = summary;
-          this.summaryReads[id] = read;
-        });
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        delete this.summaryRequests[id];
-      });
-    this.summaryRequests[id] = request;
-    return request;
-  };
-
-  /**
-   * The agents' list was read again: each tile reads its summary again, and
-   * the portal's chat model is read again with them.
-   */
-  refreshTileSummaries = () => {
-    this.tileSummariesRead += 1;
-  };
-
-  /** A project changed (its room was updated): its summary is read again if a tile showed it. */
-  refreshTileSummary = (id: number): Promise<void> => {
-    if (!this.tileSummaries[id]) return Promise.resolve();
-    delete this.summaryReads[id];
-    return this.fetchTileSummary(id);
-  };
-
-  /** A project is gone: its summary goes with it. */
-  forgetTileSummary = (id: number) => {
-    delete this.tileSummaries[id];
-    delete this.summaryReads[id];
+  /** The agents' list was read again: the portal's chat model is read again with it. */
+  markAgentsListRead = () => {
+    this.agentsListRead += 1;
   };
 
   setPortalHasChatModel = (value: boolean | null) => {
@@ -564,11 +458,11 @@ class AiProjectsStore {
 
   /**
    * Reads the portal's chat model once per read of the list; a read that
-   * found none is tried again by the next tile.
+   * found none is tried again by the next card.
    */
   fetchDefaultModel = (): Promise<void> => {
-    if (this.defaultModelName && this.defaultModelRead === this.tileSummariesRead) return Promise.resolve();
-    const read = this.tileSummariesRead;
+    if (this.defaultModelName && this.defaultModelRead === this.agentsListRead) return Promise.resolve();
+    const read = this.agentsListRead;
     this.defaultModelRequest ??= getDefaultChatModelName()
       .then((name) => {
         runInAction(() => {
@@ -589,11 +483,6 @@ class AiProjectsStore {
    */
   private replaceProject = (project: TAiProject) => {
     this.projectRevisions[project.id] = (this.projectRevisions[project.id] ?? 0) + 1;
-    // A project read in full is also what its tile shows.
-    if (!project.aiProject.partial) {
-      this.tileSummaries[project.id] = toAiProjectSummary(project);
-      this.summaryReads[project.id] = this.tileSummariesRead;
-    }
     if (this.activeProject?.id === project.id) this.activeProject = project;
   };
 
@@ -617,8 +506,7 @@ class AiProjectsStore {
   /**
    * Follows an edit of the open project made elsewhere (the server announces
    * it as an update of the project room): the model and the linked rooms are
-   * read again and, when they changed, reach the project and its chat. A
-   * Knowledge room no longer linked drops its files and their count.
+   * read again and, when they changed, reach the project and its chat.
    */
   refreshActiveSettings = async () => {
     const project = this.activeProject;
@@ -626,116 +514,10 @@ class AiProjectsStore {
     try {
       const updated = await refreshAiProjectSettings(project);
       if (updated === project || this.activeProject !== project) return;
-      runInAction(() => {
-        this.replaceProject(updated);
-        const linked = new Set(updated.aiProject.knowledgeRooms.map((room) => room.id));
-        Object.keys(this.knowledge)
-          .map(Number)
-          .filter((id) => !linked.has(id))
-          .forEach((id) => delete this.knowledge[id]);
-        Object.keys(this.knowledgeCounts)
-          .map(Number)
-          .filter((id) => !linked.has(id))
-          .forEach((id) => delete this.knowledgeCounts[id]);
-      });
+      runInAction(() => this.replaceProject(updated));
       this.syncPreset(updated);
     } catch {
       // The next open reads the project anyway.
-    }
-  };
-
-  /**
-   * Reads the skills of the project's Instructions rooms. A read nobody
-   * asked for (`silent`: the card title's count) fails without a toast; an
-   * expanded room reads again and says why.
-   */
-  fetchSkills = async (id: number, options?: { silent?: boolean }) => {
-    const { startLoader, endLoader } = createLoader();
-    this.skillsRequest += 1;
-    const request = this.skillsRequest;
-    this.skillsPending = true;
-    startLoader(() =>
-      runInAction(() => {
-        if (request === this.skillsRequest) this.skillsLoading = true;
-      }),
-    );
-    try {
-      const rooms = await getAiProjectSkills(id);
-      runInAction(() => {
-        if (this.activeProject?.id === id) this.skills = rooms;
-      });
-    } catch (e) {
-      if (!options?.silent) toastr.error(errorMessage(e));
-    } finally {
-      runInAction(() => {
-        if (request === this.skillsRequest) this.skillsPending = false;
-      });
-      endLoader(() =>
-        runInAction(() => {
-          if (request === this.skillsRequest) this.skillsLoading = false;
-        }),
-      );
-    }
-  };
-
-  /** Reads a linked Knowledge room's files when its row is expanded. */
-  fetchKnowledgeFiles = async (roomId: number) => {
-    if (this.knowledgePending[roomId]) return;
-    const projectId = this.activeProject?.id;
-    const { startLoader, endLoader } = createLoader();
-    this.knowledgePending[roomId] = true;
-    startLoader(() => runInAction(() => (this.knowledgeLoading[roomId] = true)));
-    try {
-      const files = await getAiProjectKnowledgeFiles(roomId);
-      runInAction(() => {
-        if (this.activeProject?.id === projectId) this.knowledge[roomId] = files;
-      });
-    } catch (e) {
-      toastr.error(errorMessage(e));
-    } finally {
-      runInAction(() => (this.knowledgePending[roomId] = false));
-      endLoader(() => runInAction(() => (this.knowledgeLoading[roomId] = false)));
-    }
-  };
-
-  /**
-   * Counts the files of the project's linked Knowledge rooms for the
-   * Knowledge card's title, without reading the files themselves. Silent: a
-   * room whose count cannot be read stays uncounted, and the title shows no
-   * number rather than a wrong one.
-   */
-  fetchKnowledgeCounts = async (projectId: number, roomIds: number[]) => {
-    await Promise.all(
-      roomIds.map(async (roomId) => {
-        try {
-          const count = await getAiProjectKnowledgeFilesCount(roomId);
-          runInAction(() => {
-            if (this.activeProject?.id === projectId) this.knowledgeCounts[roomId] = count;
-          });
-        } catch {
-          // Left uncounted.
-        }
-      }),
-    );
-  };
-
-  /**
-   * Queues a failed knowledge file for vectorization again from the Knowledge
-   * card. The file turns to in progress at once and back to failed when the
-   * request is refused.
-   */
-  retryKnowledgeFile = async (roomId: number, fileId: number) => {
-    const setStatus = (status: VectorizationStatus) =>
-      runInAction(() => {
-        const file = this.knowledge[roomId]?.find((f) => f.id === fileId);
-        if (file) file.vectorizationStatus = status;
-      });
-    setStatus(VectorizationStatus.InProgress);
-    try {
-      await retryVectorization([fileId]);
-    } catch (e) {
-      setStatus(VectorizationStatus.Failed);
-      toastr.error(errorMessage(e));
     }
   };
 

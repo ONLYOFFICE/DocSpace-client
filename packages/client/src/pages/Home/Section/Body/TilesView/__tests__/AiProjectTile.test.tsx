@@ -2,13 +2,12 @@ import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
-type TSummary = { model: string | null; modelAvailable: boolean; skills: string[]; knowledge: string[] };
+import type { TAiSummary } from "@docspace/shared/api/rooms/types";
 
 const store = vi.hoisted(() => ({
-  tileSummaries: {} as Record<number, unknown>,
   defaultModelName: null as string | null,
-  tileSummariesRead: 0,
-  fetchTileSummary: vi.fn(async () => {}),
+  agentsListRead: 0,
+  fetchDefaultModel: vi.fn(async () => {}),
 }));
 
 vi.mock("SRC_DIR/store/useStore", () => ({ useStore: () => store }));
@@ -55,6 +54,11 @@ const renderTile = (thumbnailClick = vi.fn(), item: Record<string, unknown> = {}
   return thumbnailClick;
 };
 
+const rooms = (...titles: string[]) => titles.map((title, index) => ({ id: index + 1, title }));
+const summary = (overrides: Partial<TAiSummary> = {}): { aiSummary: TAiSummary } => ({
+  aiSummary: { model: null, skillSets: [], knowledgeBases: [], ...overrides },
+});
+
 const value = (key: string) => screen.getByTestId(`ai-project-tile-${key}`).textContent;
 const items = (key: string) =>
   screen.queryAllByTestId(`ai-project-tile-${key}-item`).map((item) => item.textContent);
@@ -62,26 +66,27 @@ const items = (key: string) =>
 describe("AiProjectTile", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    store.tileSummaries = {};
+    store.defaultModelName = null;
   });
 
-  it("asks for the project's summary and shows dashes until it lands", () => {
+  it("shows dashes for a room that comes without its summary, and reads nothing", () => {
     renderTile();
-    expect(store.fetchTileSummary).toHaveBeenCalledWith(7);
+    expect(store.fetchDefaultModel).not.toHaveBeenCalled();
     expect(value("model")).toBe("—");
     expect(value("skills")).toBe("—");
     expect(value("knowledge")).toBe("—");
   });
 
-  it("names the model, the skill sets and the knowledge bases", () => {
-    const summary: TSummary = {
-      model: "GLM 5.3 Flash",
-      modelAvailable: true,
-      skills: ["Legal", "Sales"],
-      knowledge: ["Wiki"],
-    };
-    store.tileSummaries = { 7: summary };
-    renderTile();
+  it("names the model, the skill sets and the knowledge bases from the room's summary", () => {
+    renderTile(
+      vi.fn(),
+      summary({
+        model: { profileId: "p1", name: "GLM 5.3 Flash" },
+        skillSets: rooms("Legal", "Sales"),
+        knowledgeBases: rooms("Wiki"),
+      }),
+    );
+    expect(store.fetchDefaultModel).not.toHaveBeenCalled();
     expect(screen.getByText("Common:AIAgentModel")).toBeInTheDocument();
     expect(screen.getByText("Common:SkillSets")).toBeInTheDocument();
     expect(screen.getByText("Common:AIProjectKnowledgeRooms")).toBeInTheDocument();
@@ -92,10 +97,7 @@ describe("AiProjectTile", () => {
   });
 
   it("names the first two skill sets on one line, then counts the rest", () => {
-    store.tileSummaries = {
-      7: { model: null, modelAvailable: true, skills: ["Legal", "Sales", "HR", "Finance"], knowledge: [] },
-    };
-    renderTile();
+    renderTile(vi.fn(), summary({ skillSets: rooms("Legal", "Sales", "HR", "Finance") }));
     expect(items("skills")).toEqual(["Legal", "Sales"]);
     expect(screen.getByTestId("ai-project-tile-skills-more")).toHaveTextContent("+2");
     // No knowledge base: a dash.
@@ -104,17 +106,22 @@ describe("AiProjectTile", () => {
   });
 
   it("names the portal's chat model for a project without a model of its own, and a dash for no rooms", () => {
-    store.tileSummaries = { 7: { model: null, modelAvailable: true, skills: [], knowledge: [] } };
     store.defaultModelName = "GLM 5.3 Flash";
-    renderTile();
+    renderTile(vi.fn(), summary());
+    expect(store.fetchDefaultModel).toHaveBeenCalledTimes(1);
     expect(value("model")).toBe("GLM 5.3 Flash");
     expect(value("skills")).toBe("—");
   });
 
   it("shows a dash while the portal's chat model is unknown, never Default", () => {
-    store.tileSummaries = { 7: { model: null, modelAvailable: true, skills: [], knowledge: [] } };
-    store.defaultModelName = null;
-    renderTile();
+    renderTile(vi.fn(), summary());
+    expect(value("model")).toBe("—");
+  });
+
+  it("shows a dash for a model of its own whose name the server could not read", () => {
+    store.defaultModelName = "GLM 5.3 Flash";
+    renderTile(vi.fn(), summary({ model: { profileId: "p1", name: null } }));
+    expect(store.fetchDefaultModel).not.toHaveBeenCalled();
     expect(value("model")).toBe("—");
   });
 

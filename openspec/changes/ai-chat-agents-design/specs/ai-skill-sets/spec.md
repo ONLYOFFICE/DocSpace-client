@@ -167,6 +167,10 @@ The skill SHALL be written in that conversation and saved into the skill set by 
 - **WHEN** the chat is open in a room that is not a skill set
 - **THEN** the chat has no `create_skill` tool and creates no skill there
 
+#### Scenario: No skill from a chat of an agent
+- **WHEN** the chat runs on an agent (an AI project) whose first picked context folder is a skill set
+- **THEN** the chat has no `create_skill` tool, as that skill set is not the room the user has open
+
 #### Scenario: Approved after moving to another skill set
 - **WHEN** the model asks to create a skill in one skill set and the user approves the call after opening another skill set
 - **THEN** the skill is saved into the skill set the user is in when approving, under the user's rights there

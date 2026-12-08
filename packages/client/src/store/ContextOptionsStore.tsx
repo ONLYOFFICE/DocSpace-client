@@ -1138,11 +1138,6 @@ class ContextOptionsStore {
   };
 
   /**
-   * "Create skill with AI" is offered while the AI can write one: AI services
-   * are on and AI is set up on the portal (unknown counts as set up until the
-   * chat profiles are read, as for the AI rooms).
-   */
-  /**
    * A Markdown file can be created: the Markdown plugin, which opens it for
    * editing, is enabled.
    */
@@ -1160,9 +1155,11 @@ class ContextOptionsStore {
 
   /**
    * A skill can be written with AI where the chat that writes it works: the
-   * AI services are on and set up, and the user may use the chat, as Shell's
-   * `canUseAi` says - a signed-in user who is no guest, on a portal whose
-   * paid period has not run out. Elsewhere the item would open nothing.
+   * AI services are on and set up (unknown counts as set up until the chat
+   * profiles are read, as for the AI rooms), and the user may use the chat,
+   * as Shell's `canUseAi` says - a signed-in user who is no guest, on a
+   * portal whose paid period has not run out. Elsewhere the item would open
+   * nothing.
    */
   get isCreateSkillWithAIAvailable() {
     const { user } = this.userStore;

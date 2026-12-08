@@ -145,7 +145,7 @@ describe("Selectors without a session", () => {
     ).toHaveLength(1);
   });
 
-  test("the room selector stays in place when the session ends before a public room is picked", async ({
+  test("the room selector shows Access denied when the session ends before a public room is picked", async ({
     page,
     baseUrl,
     port,
@@ -158,6 +158,7 @@ describe("Selectors without a session", () => {
       roomListHandler(port, TypeRoomList.IsDefault),
     );
     await seedAuthCookie(page, baseUrl);
+    await page.addInitScript(collectFrameMessages);
 
     const logoutRequests: string[] = [];
     page.on("request", (request) => {
@@ -174,10 +175,19 @@ describe("Selectors without a session", () => {
     );
     await page.getByRole("button", { name: "Pick" }).click();
     await linkRequest;
-    await page.waitForTimeout(1000);
 
-    expect(logoutRequests).toEqual([]);
+    await expect(page.getByTestId("frame-access-denied")).toBeVisible();
     await expect(page).toHaveURL(/\/sdk\/room-selector/);
-    await expect(page.getByRole("button", { name: "Pick" })).toBeVisible();
+    expect(logoutRequests).toEqual([]);
+
+    const readEvents = async () =>
+      (await readFrameMessages(page))
+        .map((message) => JSON.parse(message).eventReturnData?.event)
+        .filter(Boolean);
+
+    await expect.poll(readEvents).toContain("onNoAccess");
+    const events = await readEvents();
+    expect(events.filter((event) => event === "onAppReady")).toHaveLength(1);
+    expect(events).not.toContain("onSelectCallback");
   });
 });

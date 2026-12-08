@@ -112,7 +112,7 @@ export default function RoomSelectorClient({
 				selectedItem.shared);
 
 		if (isSharedRoom && !isNil(selectedItem.id)) {
-			const response = (await getPrimaryLink(selectedItem.id)) as {
+			let response: {
 				sharedTo: {
 					id: string;
 					title: string;
@@ -120,6 +120,15 @@ export default function RoomSelectorClient({
 					primary: boolean;
 				};
 			};
+
+			try {
+				response = (await getPrimaryLink(selectedItem.id)) as typeof response;
+			} catch (error) {
+				if (!isUnauthorizedError(error)) throw error;
+				setIsSignedOut(true);
+				return;
+			}
+
 			const {
 				sharedTo: { id, title, requestToken, primary },
 			} = response;

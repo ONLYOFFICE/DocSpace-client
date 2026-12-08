@@ -40,6 +40,16 @@ regression**). On a local run trust only the functional assertions.
   (waits for `document.fonts.ready`), not bare `expect(page).toHaveScreenshot`.
 - Update snapshots only via `pnpm test:e2e:docker:update-screenshots`
   (or `...:dev:update-screenshots`), never from a local run.
+- Those run the whole suite. `...:update-screenshots:failed` (and
+  `...:dev:update-screenshots:failed`) re-run only what failed in the previous
+  run, via `--last-failed`; every E2E package (client, login, sdk, management,
+  doceditor) has both. They work because `compose.yaml` mounts
+  `./test-results` into `tests-local` and `tests-dev`: Playwright keeps the
+  failed-test list in `test-results/.last-run.json`, which otherwise vanished
+  with the `--rm` container. Do not move `outputDir` into the mounted
+  `playwright-report/<pkg>` instead - the HTML reporter wipes that folder on
+  every run. A host-side local run writes the same file, so the next
+  `:failed` run follows whichever run came last; with no file it runs all.
 
 ## Which Docker service to run — tests-local vs tests-dev
 

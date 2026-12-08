@@ -760,7 +760,7 @@ test.describe("Not-paid portal", () => {
 test.describe("Grace period with a delayed payment method", () => {
   const AWAITING_PAYMENT =
     "Awaiting payment. Once the funds reach your wallet, pay for the plan to renew it.";
-  const RESTRICTIONS = "admins can't create rooms";
+  const RESTRICTIONS = "admins can't add users";
 
   test.beforeEach(async ({ mockRequest, page }) => {
     useSaasBilling(mockRequest, {

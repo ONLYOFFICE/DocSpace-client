@@ -33,30 +33,44 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, expect, it } from "vitest";
+"use client";
 
-import { getFileIconKey, PDF_FORM_ICON_KEY } from "../fileIconKey";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-describe("getFileIconKey", () => {
-  it("gives a PDF form its own icon", () => {
-    expect(getFileIconKey({ fileExst: ".pdf", isForm: true })).toBe(
-      PDF_FORM_ICON_KEY,
-    );
-    expect(getFileIconKey({ fileExst: ".PDF", isPDFForm: true })).toBe(
-      PDF_FORM_ICON_KEY,
-    );
-  });
+import AccessDeniedLightIcon from "PUBLIC_DIR/images/emptyview/empty.access.denied.light.svg";
+import AccessDeniedDarkIcon from "PUBLIC_DIR/images/emptyview/empty.access.denied.dark.svg";
 
-  it("keeps the PDF icon for a PDF without form fields", () => {
-    expect(getFileIconKey({ fileExst: ".pdf", isForm: false })).toBe(".pdf");
-    expect(getFileIconKey({ fileExst: ".pdf" })).toBe(".pdf");
-  });
+import { frameCallEvent, getFrameId } from "../../utils/common";
 
-  it("keeps the extension icon for any other file", () => {
-    expect(getFileIconKey({ fileExst: ".docx", isForm: true })).toBe(".docx");
-  });
+import { FrameStub } from "./FrameStub";
 
-  it("has no key for an item without an extension", () => {
-    expect(getFileIconKey({ isForm: true })).toBeNull();
-  });
-});
+import styles from "./FrameStub.module.scss";
+
+export const FrameAccessDenied = ({
+  isAppReadySent = false,
+}: {
+  isAppReadySent?: boolean;
+}) => {
+  const { t } = useTranslation(["Common"]);
+
+  useEffect(() => {
+    if (!isAppReadySent)
+      frameCallEvent({ event: "onAppReady", data: { frameId: getFrameId() } });
+    frameCallEvent({ event: "onNoAccess" });
+  }, [isAppReadySent]);
+
+  return (
+    <FrameStub
+      illustration={
+        <>
+          <AccessDeniedLightIcon className={styles.lightOnly} />
+          <AccessDeniedDarkIcon className={styles.darkOnly} />
+        </>
+      }
+      title={t("Common:AccessDenied")}
+      description={t("Common:NoPermissionToViewContent")}
+      dataTestId="frame-access-denied"
+    />
+  );
+};

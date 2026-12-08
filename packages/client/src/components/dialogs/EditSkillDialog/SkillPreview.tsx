@@ -35,6 +35,8 @@
 
 import MarkdownField from "@onlyoffice/apps-ui-kit/ai-agent/markdown";
 
+import { withoutLeadingTitle } from "./markdown";
+
 import styles from "./EditSkillDialog.module.scss";
 
 type SkillPreviewProps = {
@@ -45,11 +47,12 @@ type SkillPreviewProps = {
 /**
  * A skill's instructions as they read, not as they are written: the Markdown
  * laid out by ui-kit's own Markdown view, the one the chat draws its replies
- * with.
+ * with. The heading the instructions open with is left out: the dialog's
+ * header already names the skill.
  */
 const SkillPreview = ({ value }: SkillPreviewProps) => (
   <div className={styles.preview} data-testid="view-skill-preview">
-    <MarkdownField chatMessage={value} />
+    <MarkdownField chatMessage={withoutLeadingTitle(value)} />
   </div>
 );
 

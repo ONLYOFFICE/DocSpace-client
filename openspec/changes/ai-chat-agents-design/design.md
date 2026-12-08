@@ -180,6 +180,9 @@ By the decision of 2026-11-12 a generated file is a portal file from the start; 
 ### Categories are tags
 "My agents" is the owner filter and a category is a tag; both already exist in the rooms filter the list uses, so the address, paging and live updates keep working. The tabs are the tags of the agents the user can see, read from the list without a tag filter. With more than one page of agents (100), a tag that occurs only further down gets no tab until that page is loaded. *Alternative:* a fixed list of categories from the server.
 
+### The Agents list is not filtered by linked rooms
+The filter of the Agents list has no group for the skill sets or knowledge bases linked to an agent. Narrowing the list by them costs too many database queries (decided 2026-12-08, bug 85614). The agents that use a skill set or a knowledge base are read from that room instead: see "Used by comes from the room". *Alternative:* a filter group per linked room, as an earlier description of the release promised (rejected for the cost above).
+
 ### Templates are a catalog shipped with ASC.AI.Chat
 The server refuses to save an AI room as a room template (`FileStorageService.CheckCanCreateRoomTemplateAsync` rejects a room whose type `IsAiHubRoom()`), so the Templates tab cannot be the rooms list with `searchArea=Templates`. The templates are files instead, in `server/common/ASC.AI.Chat/templates`: `agents/<category>/<name>.json`, `skill-sets/<name>/` (a `template.json` and Markdown skills) and `knowledge-bases/<name>/` (a `template.json` and its `.docx` / `.md` files). An agent names its skill sets and knowledge bases by their path, and each of those is a template of its own, so it can be installed without the agent.
 

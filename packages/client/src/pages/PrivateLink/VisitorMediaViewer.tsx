@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { TFunction } from "i18next";
 
 import MediaViewer from "@onlyoffice/apps-ui-kit/media-viewer/MediaViewer";
@@ -55,6 +55,8 @@ import {
 import { useStore } from "SRC_DIR/store/useStore";
 
 /** A file the portal's media viewer opens: an image, a video or audio. */
+const VIEWER_OPEN_CLASS = "private-link-viewer-open";
+
 export const isVisitorMedia = (file: TFile) =>
   !!(file.viewAccessibility?.ImageView || file.viewAccessibility?.MediaView);
 
@@ -127,6 +129,15 @@ const VisitorMediaViewer = ({ t, link, files, fileId, names, onClose }: Props) =
     },
     [viewerFiles, onClickDownload],
   );
+
+  // The viewer's backdrop is translucent: the logo of the page would show
+  // through under its title.
+  const isOpen = !!current;
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    document.body.classList.add(VIEWER_OPEN_CLASS);
+    return () => document.body.classList.remove(VIEWER_OPEN_CLASS);
+  }, [isOpen]);
 
   if (!current) return null;
 

@@ -73,6 +73,8 @@ export type PrivateLinkVisitorHandle = {
   /** A gate closes the link, or it is revoked: it answers as invalid. */
   setClosed: (closed: boolean) => void;
   setExpired: (expired: boolean) => void;
+  /** The caller is a member of the room of the item the link is set on. */
+  setRoomMember: (member: boolean) => void;
   /** Whether a matching proof has opened the session of the link. */
   isOpen: () => boolean;
   /** A new password or a revocation ends the session. */
@@ -122,12 +124,14 @@ const proofMatches = async (proof: unknown, proofHash: string) => {
  * SecurityController.ApplyExternalSharePassword and
  * EncryptionKeyPairDtoHelper.GetLinkSessionKeysAsync do it.
  *
- * `GET files/share/{key}`: the status with the id and the kind of the entry
- * the link is set on (ExternalShareDto.Id, .Type), `isPrivate` and
+ * `GET files/share/{key}`: the status with `isPrivate` and
  * `passwordRequired`; RequiredPassword until a proof has opened the
  * session, also for a link that asks for no password, then Ok; Invalid for
  * a link a gate closes or that is revoked, Expired past its end date. It
- * never carries the sealed key.
+ * never carries the sealed key. The entry the link is set on
+ * (ExternalShareDto.Id, .Title, .Type, .IsRoom, .EntityId, .EntityTitle,
+ * .EntityType) is named once the status is Ok, and to a member of the room
+ * while it is RequiredPassword; in every other answer these fields are null.
  *
  * `POST files/share/{key}/password`: `proof` is the base64 of 32 bytes; its
  * SHA-256 is compared with the stored hash, and `password` is not looked
@@ -150,6 +154,7 @@ export const privateLinkVisitorHandlers = (
   let expired = false;
   let open = false;
   let wrongProofs = 0;
+  let roomMember = false;
 
   const handle: PrivateLinkVisitorHandle = {
     setClosed: (value) => {
@@ -157,6 +162,9 @@ export const privateLinkVisitorHandlers = (
     },
     setExpired: (value) => {
       expired = value;
+    },
+    setRoomMember: (value) => {
+      roomMember = value;
     },
     isOpen: () => open,
     endSession: () => {
@@ -167,6 +175,7 @@ export const privateLinkVisitorHandlers = (
       expired = false;
       open = false;
       wrongProofs = 0;
+      roomMember = false;
     },
   };
   if (opts.handle) opts.handle.current = handle;
@@ -174,17 +183,26 @@ export const privateLinkVisitorHandlers = (
   const api = `${BASE_URL}:${port}/${API_PREFIX}/files`;
   const limit = opts.wrongProofsLimit ?? 5;
 
-  const answer = (status: number, extra: object = {}) =>
-    json({
+  const answer = (status: number, extra: object = {}) => {
+    const named =
+      status === STATUS_OK ||
+      (status === STATUS_REQUIRED_PASSWORD && roomMember);
+    return json({
       status,
-      id: String(opts.entryId),
-      type: opts.entryType,
+      id: named ? String(opts.entryId) : null,
+      type: named ? opts.entryType : null,
+      title: named ? (opts.title ?? "") : null,
+      isRoom: null,
+      entityId: null,
+      entityTitle: null,
+      entityType: null,
+      isRoomMember: roomMember,
       linkId: opts.linkId,
-      title: opts.title ?? "",
       isPrivate: true,
       passwordRequired: opts.passwordRequired,
       ...extra,
     });
+  };
 
   const settled = () => {
     if (expired) return STATUS_EXPIRED;

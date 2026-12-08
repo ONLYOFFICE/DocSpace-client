@@ -64,7 +64,7 @@ where the details are kept. Full wording: the "Security defects" paragraph of `o
   declaration of the test, not a line inside it, except a range `a-b` of assertions inside one test (the generated
   dashboard matrix). Shorthands are read from the header, one `name` = `target` pair each; a list of names
   followed by a list of targets cannot be paired and leaves its citations unchecked. Exit 1 on a lint or stale finding.
-- `npx -y @fission-ai/openspec@1.17.0 validate --all --strict`, with `OPENSPEC_TELEMETRY=0` set in the environment (the pre-push gate runs
+- `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`, with `OPENSPEC_TELEMETRY=0` set in the environment (the pre-push gate runs
   the same command when the pushed commits touch `openspec/**`), or `validate <name> --type spec --strict`.
 - `pnpm test:openspec` (`.claude/scripts/openspec/check.mjs`, the "Test OpenSpec specs" button): `stale`, `lint`
   and the strict validation in one run, with the validator's version read from `lefthook.yml`.

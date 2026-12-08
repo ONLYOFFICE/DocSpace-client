@@ -78,8 +78,6 @@ import { useStore } from "SRC_DIR/store/useStore";
 import styles from "./PrivateLink.module.scss";
 import VisitorMediaViewer, { isVisitorMedia } from "./VisitorMediaViewer";
 
-const DOCUMENT_NAME = /\.(docx?|xlsx?|pptx?|pdf|odt|ods|odp|rtf|txt|csv)$/i;
-
 type TFilesSettingsStore = RootStore["filesSettingsStore"];
 
 // The lists of formats behind the icons of images, sounds and archives and
@@ -132,7 +130,16 @@ const useVisitorFileName = (link: TVisitorLink, file: TFile | null): TName => {
 /** The second line of a row, as the file list of the portal shows it. */
 const useRowDetails = (item: TFile | TFolder) => {
   const { i18n } = useTranslation();
-  const date = item.updated ? getCorrectDate(i18n.language, item.updated) : "";
+  // Spec: private-rooms/file-operations, "The visitor's page shows dates in the time zone of the browser"
+  const date = item.updated
+    ? getCorrectDate(
+        i18n.language,
+        item.updated,
+        "L",
+        "LT",
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+      )
+    : "";
   const size = "contentLength" in item ? item.contentLength : "";
   return [date, size].filter(Boolean).join(" | ");
 };
@@ -163,7 +170,8 @@ export const VisitorFile = ({
   onName,
 }: FileProps) => {
   const name = useVisitorFileName(link, file);
-  const { getIcon } = useStore("filesSettingsStore");
+  const { getIcon, extsWebEncrypt, extsMustConvert } =
+    useStore("filesSettingsStore");
   const details = useRowDetails(file);
   const [isBusy, setIsBusy] = useState(false);
   const [notReady, setNotReady] = useState(false);
@@ -171,7 +179,12 @@ export const VisitorFile = ({
   const isNotReady = notReady || name === "not-ready";
   const title = typeof name === "string" && !isNotReady ? name : file.title;
   const isMedia = isVisitorMedia(file);
-  const canPreview = isMedia || DOCUMENT_NAME.test(title);
+  // Spec: private-rooms/file-operations, "A visitor is offered the editor only for a format it opens encrypted"
+  const extension = title.slice(title.lastIndexOf(".")).toLowerCase();
+  const canPreview =
+    isMedia ||
+    (extsWebEncrypt.includes(extension) &&
+      !extsMustConvert.includes(extension));
 
   useEffect(() => {
     if (typeof name === "string" && name !== "not-ready") onName(file.id, name);

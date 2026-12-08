@@ -3,7 +3,7 @@
   "content": "Files that need conversion cannot be opened in an encrypted room yet.",
   "content_en_sha1_hash": "9f4bd04e09df0496bbf946eb5abdd5740dc168af",
   "created_at": "2026-12-02T10:00:48.874Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-07T07:47:33.811Z",
   "comment": {
     "text": "Error toast shown when a file that has to be converted before the editor can open it, such as an old office format, is opened inside an encrypted room: such files cannot be opened there yet. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
     "is_auto": true,
@@ -12,9 +12,15 @@
   },
   "usage": [
     {
+      "file_path": "/packages/client/src/store/filesStore/actions.helpers.ts",
+      "line_number": 162,
+      "context": "? getEncryptedOpenRefusal(item, extsWebEncrypt)\n : null;\n if (openRefusal) {\n toastr.info(\n openRefusal === \"convert\"\n ? i18n.t(\"Common:PrivateRoomConvertNotSupported\")\n : i18n.t(\"Common:PrivateRoomFormatNotSupported\"),\n );\n return;\n }",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/sdk/src/app/(personal-files)/_components/docs-layout/open-encrypted.ts",
-      "line_number": 80,
-      "context": "openFileInEditor: (file: TFileItem, preview?: boolean) => void;\n }) =>\n (file: TFileItem, preview?: boolean) => {\n // Spec: private-rooms/sdk-surface, \"SDK does not send an encrypted file to conversion\"\n if (file.encrypted && file.viewAccessibility?.MustConvert) {\n info(t(\"Common:PrivateRoomConvertNotSupported\"));\n return;\n }\n if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {\n info(t(\"Common:PrivateRoomEditorNotSupported\"));\n return;",
+      "line_number": 85,
+      "context": "openFileInEditor: (file: TFileItem, preview?: boolean) => void;\n }) =>\n (file: TFileItem, preview?: boolean) => {\n // Spec: private-rooms/sdk-surface, \"SDK does not send an encrypted file to conversion\"\n if (file.encrypted && file.viewAccessibility?.MustConvert) {\n info(t(\"Common:PrivateRoomConvertNotSupported\"));\n return;\n }\n // Spec: private-rooms/sdk-surface, \"SDK opens only formats the editor opens encrypted\"\n if (\n file.encrypted &&",
       "module": "/packages/sdk"
     }
   ],

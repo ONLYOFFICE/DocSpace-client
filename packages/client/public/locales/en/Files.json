@@ -111,6 +111,7 @@
   "SaveAsTemplate": "Save as template",
   "SaveAsTemplateToast": "Room template <1>«{{title}}»</1> saved",
   "ScheduledTrashMove": "{{date}} will be moved to {{sectionName}}",
+  "SearchInOpenFolder": "Search in this folder",
   "SendByEmail": "Send by email",
   "ShareFolderAction": "Share folder",
   "ShareFolderRoomDescription": "A new room will be created and all the contents of the selected folder will be copied there. Afterward, you can invite other users to collaborate on the files within a room.",

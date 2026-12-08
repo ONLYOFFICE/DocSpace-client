@@ -203,6 +203,7 @@ const defaultFakes = (): FakeStores => ({
   filesSettingsStore: {
     getIcon: () => "icon.svg",
     extsWebEdited: [],
+    extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
     confirmDelete: true,
   },
   dialogsStore: {

@@ -18,7 +18,7 @@ are in `openspec/config.yaml`.
   `openspec/specs/*/spec.md` for the route, the i18n key, the operationId or the
   UI area. The `Out of scope` line of each Purpose names the owner of what the
   spec leaves out.
-- **Planned work is a change** (`/opsx:propose`, `/opsx:apply`, `/opsx:archive`);
+- **Planned work is a change** (`/openspec-propose`, `/openspec-apply-change`, `/openspec-archive-change`);
   do not write behaviour that is not on the branch into a main spec.
 - **A fix that changes observable behaviour** updates the owning requirement and
   the verification.md rows that cite the touched tests, in the same commit or
@@ -37,6 +37,11 @@ are in `openspec/config.yaml`.
   version fixes them; tell the user in the conversation (`openspec/config.yaml`,
   "Security defects").
 - Validate before a push that touches `openspec/**`:
-  `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` (the pre-push gate
+  `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (the pre-push gate
   runs it too). `pnpm test:openspec` (the "Test OpenSpec specs" button) runs it
   together with `coverage.mjs stale` and `lint`, which no gate runs.
+- The workflow skills (`openspec-propose`, `openspec-apply-change`, ...) call
+  `openspec` from PATH, not the pinned `npx` one. Keep the installed CLI at the
+  pinned version (`npm i -g @fission-ai/openspec@2.3.0`): an older one lacks
+  commands the skills use. After raising the pin run `openspec update` and
+  commit the regenerated skills; they are generated files, not edited by hand.

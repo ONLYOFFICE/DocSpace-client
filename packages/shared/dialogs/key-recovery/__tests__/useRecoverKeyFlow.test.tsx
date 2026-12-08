@@ -75,6 +75,9 @@ vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
 vi.mock("@docspace/shared/api/privacy", () => ({
   updateEncryptionKeys: vi.fn(),
 }));
+vi.mock("@docspace/shared/services/encryption/device-unlock-store", () => ({
+  forgetDeviceUnlock: vi.fn(),
+}));
 
 import {
   serializeIdentity,
@@ -83,6 +86,7 @@ import {
 import { InvalidRecoveryPhraseError } from "@docspace/shared/services/encryption/errors";
 import { SecretStorage } from "@docspace/shared/services/encryption/secret-storage";
 import { updateEncryptionKeys } from "@docspace/shared/api/privacy";
+import { forgetDeviceUnlock } from "@docspace/shared/services/encryption/device-unlock-store";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 
 import {
@@ -283,6 +287,54 @@ describe("useRecoverKeyFlow", () => {
         publicKey: "pub-rotated",
         privateKeyEnc: "enc-rotated",
       });
+    });
+
+    const recoverWith = async (stored: boolean) => {
+      vi.mocked(unlockWithRecoveryPhrase).mockResolvedValueOnce(
+        // biome-ignore lint/suspicious/noExplicitAny: test mock
+        dummyKeyPair as any,
+      );
+      vi.mocked(serializeIdentity).mockResolvedValue({
+        publicKey: "pub-rotated",
+        privateKeyEnc: "enc-rotated",
+      });
+      if (stored) {
+        vi.mocked(updateEncryptionKeys).mockResolvedValue(undefined as never);
+      } else {
+        vi.mocked(updateEncryptionKeys).mockRejectedValue(new Error("500"));
+      }
+      render(
+        <Harness
+          userId="42"
+          encryptionKeys={makeKeys(1)}
+          refreshKeysFromServer={vi.fn()}
+        />,
+      );
+      act(() => latest.request());
+      await act(async () => {
+        await (captured.phrase!.onSubmit as (p: string) => Promise<void>)(
+          "twelve words",
+        );
+      });
+      await act(async () => {
+        await (captured.passphrase!.onSubmit as (p: string) => Promise<void>)(
+          "new-secret",
+        );
+      });
+    };
+
+    it("Recovery on a remembered device", async () => {
+      await recoverWith(true);
+
+      expect(forgetDeviceUnlock).toHaveBeenCalledWith("42");
+    });
+
+    it("Recovery that fails to store the key", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      await recoverWith(false);
+
+      expect(forgetDeviceUnlock).not.toHaveBeenCalled();
+      error.mockRestore();
     });
 
     it("advances to new-passphrase step after a successful unlock", async () => {

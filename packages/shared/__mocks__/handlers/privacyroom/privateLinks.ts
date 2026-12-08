@@ -96,6 +96,8 @@ export type PrivateLinkRecord = {
 
 export type PrivateLinksHandlerHandle = {
   getLinks: () => PrivateLinkRecord[];
+  /** Time passes: the stored end date of a link becomes this one. */
+  setStoredExpirationDate: (linkId: string, date: string | null) => void;
   /** Whether the caller manages the links of the room: its owner or a room manager. */
   setCanManage: (canManage: boolean) => void;
   /**
@@ -204,6 +206,10 @@ export const privateLinksHandlers = (
 
   const handle: PrivateLinksHandlerHandle = {
     getLinks: () => links.map((link) => ({ ...link })),
+    setStoredExpirationDate: (linkId, date) => {
+      const link = links.find((item) => item.id === linkId);
+      if (link) link.expirationDate = date;
+    },
     setCanManage: (value) => {
       canManage = value;
     },
@@ -250,7 +256,9 @@ export const privateLinksHandlers = (
         .filter((userId) => !link.secretWraps[userId])
         .sort(),
       denyDownload: false,
-      isExpired: false,
+      isExpired:
+        !!link.expirationDate &&
+        new Date(link.expirationDate).getTime() <= Date.now(),
       primary: link.primary,
       internal: link.internal,
       requestToken: `token-${link.id}`,
@@ -350,7 +358,14 @@ export const privateLinksHandlers = (
 
     const passwordRequired =
       body.passwordRequired ?? existing?.passwordRequired ?? true;
-    const expirationDate = body.expirationDate ?? null;
+    // FileStorageService.SetExternalLinkAsync: a date in the future is
+    // stored, a date in the past keeps what an existing link has and gives a
+    // new link none, and no date clears it.
+    const sentDate = body.expirationDate ?? null;
+    const expirationDate =
+      sentDate && new Date(sentDate).getTime() <= Date.now()
+        ? (existing?.expirationDate ?? null)
+        : sentDate;
     if (!passwordRequired && !(isFile && expirationDate)) return denied();
 
     if (!existing) {

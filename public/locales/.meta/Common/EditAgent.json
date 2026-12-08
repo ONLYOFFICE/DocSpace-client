@@ -3,7 +3,7 @@
   "content": "Edit agent",
   "content_en_sha1_hash": "8e424aecf7369d4b8b043b8b333a738fbc42d9f2",
   "created_at": "2026-08-31T18:23:02.045Z",
-  "updated_at": "2026-12-02T16:00:44.452Z",
+  "updated_at": "2026-12-07T07:47:33.613Z",
   "comment": {
     "text": "Dialog title and menu item label used to open the interface for modifying an existing agent.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 454,
+      "line_number": 467,
       "context": "onClose={() => setSelector(null)}\n />\n </ModalDialog.Container>\n ) : null}\n <ModalDialog.Header>\n {project ? t(\"Common:EditAgent\") : t(\"Common:CreateAgent\")}\n </ModalDialog.Header>\n <ModalDialog.Body>\n <div className={styles.body}>\n <div className=\"logo-name-container\">\n <RoomIcon",
       "module": "/packages/client"
     },

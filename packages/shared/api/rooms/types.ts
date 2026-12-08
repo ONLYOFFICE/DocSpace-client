@@ -420,6 +420,12 @@ export enum FeedActionKeys {
   RoomGroupRemove = "RoomGroupRemove",
   AgentCreated = "AgentCreated",
   AgentRenamed = "AgentRenamed",
+  SkillSetCreated = "SkillSetCreated",
+  SkillSetRenamed = "SkillSetRenamed",
+  KnowledgeBaseCreated = "KnowledgeBaseCreated",
+  KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
+  SkillSetCopied = "SkillSetCopied",
+  KnowledgeBaseCopied = "KnowledgeBaseCopied",
 }
 
 export type CapitalizedFeedAction = Capitalize<FeedAction>;

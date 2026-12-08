@@ -21,20 +21,20 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | **Who gets Docs Connect** | | |
 | User kept out by address and told why; admin gets the page | `dev-tools-access.spec.ts:208, 223, 240` | E2E-CONFIRMED |
-| Server installation: no surface, no request, address refused | `dc:587` | E2E-CONFIRMED |
+| Server installation: no surface, no request, address refused | `dc:589` | E2E-CONFIRMED |
 | SaaS only, administrators only | `packages/shared/utils/devToolsAccess.ts:88-109` | CODE-ONLY |
 | Tenant operations on the server | `server`, "Access to Docs Connect tenant operations" | SERVER-SPEC |
 | **Promo and trial** | | |
-| Promo without an instance; trial started and panel shown; canceled subscription promo | `dc:129, 152, 184` | E2E-CONFIRMED |
+| Promo without an instance; trial started and panel shown; canceled subscription promo | `dc:131, 154, 186` | E2E-CONFIRMED |
 | Reload after the trial starts | `page/PromoPage.tsx` | CODE-ONLY |
 | Trial on the server | `server`, "Docs Connect trial" | SERVER-SPEC |
 | **Tabs of the instance** | | |
 | Settings by deep link | `dcs:120` | E2E-CONFIRMED |
-| Locked tabs lead to Statistics | `dc:291, 530` | E2E-CONFIRMED |
+| Locked tabs lead to Statistics | `dc:293, 532` | E2E-CONFIRMED |
 | Expired trial and deactivated subscription lock; active one does not | `page/__tests__/utils.locked.test.ts:62-87` | UNIT-CONFIRMED |
 | **Statistics** | | |
-| Trial active, ending soon, expired; paid, with Dev Pack; scheduled changes and their cancellation; scheduled cancellation; deactivated and removal | `dc:207, 247, 268, 311, 335, 358, 397, 439, 465, 490` | E2E-CONFIRMED |
-| Error screen when the instance or the wallet cannot be read | `dc:551, 568` | E2E-CONFIRMED |
+| Trial active, ending soon, expired; paid, with Dev Pack; scheduled changes and their cancellation; scheduled cancellation; deactivated and removal | `dc:209, 249, 270, 313, 337, 360, 399, 441, 467, 492` | E2E-CONFIRMED |
+| Error screen when the instance or the wallet cannot be read | `dc:553, 570` | E2E-CONFIRMED |
 | Usage for a period and the usage report | `page/TenantPanel/Statistics.tsx` | CODE-ONLY |
 | Quota report on the server | `server`, "Docs Connect quota report" | SERVER-SPEC |
 | **Buying and changing a plan** | | |

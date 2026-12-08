@@ -38,7 +38,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Only the payer manages the card and the plan** | | |
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:121, 142, 158, 172, 187` | E2E-CONFIRMED |
 | Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:206, 227, 248, 270, 294` | E2E-CONFIRMED |
-| Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:441-740` | E2E-CONFIRMED |
+| Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:443-742` | E2E-CONFIRMED |
 | The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:173, 200` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
 | **Unlinked or expired card** | | |
@@ -88,13 +88,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | DocSpace admins only; closed for the session, back with the next low balance | `packages/client/src/components/MainBar/Bar.js:145-153, 384-407` | CODE-ONLY |
 | Low balance watch on the server (its letter; the socket event the bar listens to is not in the server specs) | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
 | **Add-ons** | | |
-| List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:84, 103, 137, 154, 174, 199, 211, 260, 344, 362, 374, 390` | E2E-CONFIRMED |
+| List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:88, 107, 141, 158, 178, 203, 215, 264, 348, 366, 378, 394` | E2E-CONFIRMED |
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
 | Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:448, 481, 634, 1149` | E2E-CONFIRMED |
 | Renewal from the wallet before the due date; a failed renewal sends the failure letter (what becomes of the service is not in the server specs) | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
-| Unlinked card leads to the provider | `addons:287, 307, 319`; `pages:619, 634` | E2E-CONFIRMED |
-| AI warning and no backups on a short wallet; failed switch turns back | `addons:118, 413, 436, 456` | E2E-CONFIRMED |
+| Unlinked card leads to the provider | `addons:291, 311, 323`; `pages:619, 634` | E2E-CONFIRMED |
+| AI warning and no backups on a short wallet; failed switch turns back | `addons:122, 417, 440, 460` | E2E-CONFIRMED |
 | **Storage add-on** | | |
 | Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:337, 357, 388, 448, 481, 495, 537, 553, 579` | E2E-CONFIRMED |
 | Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:152, 240, 285, 327, 340, 384, 422, 450, 477` | E2E-CONFIRMED |
@@ -120,7 +120,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Not-paid admin finishes the checkout return; other pages lead to the tariff plan | `packages/shared/routes/Route.private.payments.test.tsx:157, 168` | UNIT-CONFIRMED |
 | Payment gate on the server | `server`, "Payment gate while the portal is not paid"; "Tariff state of a portal" | SERVER-SPEC |
 | **Payments on a server installation** | | |
-| Enterprise and Developer license states; Community Edition | `payments.spec.ts:113-406` | E2E-CONFIRMED |
+| Enterprise and Developer license states; Community Edition | `payments.spec.ts:115-408` | E2E-CONFIRMED |
 | Trial and enterprise views, license upload and activation, sales contact | `packages/shared/pages/Payments/Standalone/Standalone.test.tsx:67-141` | UNIT-CONFIRMED |
 | Upgrade page of Community Edition | `packages/shared/pages/Payments/Bonus/Bonus.test.tsx:17, 29, 44, 66` | UNIT-CONFIRMED |
 | Single tariff of a self-hosted installation | `server`, "Single tariff of a self-hosted installation" | SERVER-SPEC |

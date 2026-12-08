@@ -39,6 +39,7 @@ import {
   devices,
   BrowserContext,
   BrowserContextOptions,
+  CDPSession,
   Page,
 } from "@playwright/test";
 import {
@@ -54,29 +55,28 @@ import { TEST_PORT } from "./base";
 type TSharedPage = {
   context: BrowserContext;
   page: Page;
+  session: CDPSession;
   mockRequest: WorkerFixture;
 };
 
 const DEFAULT_VIEWPORT = { width: 1440, height: 1024 };
 
 const resetPage = async (
-  page: Page,
+  { context, page, session, mockRequest }: TSharedPage,
   baseUrl: string,
   options: Pick<BrowserContextOptions, "viewport" | "colorScheme">,
 ) => {
-  const context = page.context();
   for (const other of context.pages()) if (other !== page) await other.close();
 
   if (page.url().startsWith("http"))
     await page.evaluate(() => window.sessionStorage.clear());
   await page.goto("about:blank");
+  await mockRequest.start();
 
-  const session = await context.newCDPSession(page);
   await session.send("Storage.clearDataForOrigin", {
     origin: baseUrl,
     storageTypes: "all",
   });
-  await session.detach();
   await context.clearCookies();
 
   const viewport =
@@ -122,6 +122,7 @@ export const test = base.extend<
       }, [ARBITER_FLAG_KEY]);
 
       const page = await context.newPage();
+      const session = await context.newCDPSession(page);
       const mockRequest = new WorkerFixture({
         page,
         initialHandlers: [
@@ -133,7 +134,7 @@ export const test = base.extend<
       });
       await mockRequest.start();
 
-      await use({ context, page, mockRequest });
+      await use({ context, page, session, mockRequest });
       await context.close();
     },
     { scope: "worker" },
@@ -142,8 +143,7 @@ export const test = base.extend<
     await use(shared.context);
   },
   page: async ({ shared, freshPage, baseUrl, viewport, colorScheme }, use) => {
-    if (freshPage)
-      await resetPage(shared.page, baseUrl, { viewport, colorScheme });
+    if (freshPage) await resetPage(shared, baseUrl, { viewport, colorScheme });
     await use(shared.page);
   },
   wsMock: async ({ page }, use) => {

@@ -241,7 +241,7 @@ lifecycle:
   triggers:
     - on: change.apply.before
       action: read-server-commits
-      mode: suggest
+      mode: auto
     - on: change.apply.completed
       action: check-touched-packages
       mode: suggest

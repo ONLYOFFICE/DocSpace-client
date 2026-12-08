@@ -1,5 +1,9 @@
 # billing — verification
 >
+> Revision 2026-12-07 (`feature/active-addons`): the add-ons card regrouped into subscriptions and pay as you go with
+> the AI spending limits; `billing-active-addons.spec.ts` cited; the moved lines of `billing-overview.spec.ts` and
+> `billing-layouts.spec.ts` re-cited; the services `activeservices` can hold recorded against the server source.
+>
 > Revision 2026-12-03: the payer, unlinked card, grace period and short-balance rules of `.claude/rules/billing-access.md`
 > moved into the spec; the SEPA tests the release merges brought are cited; all shorthand citations re-checked.
 
@@ -30,7 +34,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | SaaS billing left alone; admin kept in, member bounced to 401 | `packages/shared/routes/Route.private.payments.test.tsx:135, 145, 178` | UNIT-CONFIRMED |
 | Server installation: admin and owner to the license page, member home, wallet closed, no loop; Community closed | `packages/shared/routes/Route.private.payments.test.tsx:85, 91, 100, 109, 115, 125` | UNIT-CONFIRMED |
 | **Billing pages** | | |
-| Every page on phone and tablet, and in the dark theme | `billing-layouts.spec.ts:291, 327` | E2E-CONFIRMED |
+| Every page on phone and tablet, and in the dark theme | `billing-layouts.spec.ts:297, 333` | E2E-CONFIRMED |
 | **Only the payer manages the card and the plan** | | |
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:117, 138, 154, 168, 183` | E2E-CONFIRMED |
 | Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:202, 223, 244, 266, 290` | E2E-CONFIRMED |
@@ -40,7 +44,14 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Unlinked or expired card** | | |
 | The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:434, 466, 498, 515, 541` | E2E-CONFIRMED |
 | **Overview** | | |
-| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:177, 220, 248, 263, 285, 334, 349, 371` | E2E-CONFIRMED |
+| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:183, 227, 255, 270, 292, 341, 356, 378` | E2E-CONFIRMED |
+| **Active add-ons** | | |
+| Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
+| Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:234, 264, 300` | E2E-CONFIRMED |
+| Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:318, 353, 388` | E2E-CONFIRMED |
+| **Active services** | | |
+| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
+| The services in force carry one of six names: `disk-storage`, `backup`, `ai-tools`, `ai-search`, `docscloud`, `docscloud-devpack`; the Docs Connect trial, whose quota has no service name, is reported as `docscloud`. They are the active additional quotas of the tariff that are wallet products or the trial, plus the services switched on by hand; the administrators plans are primary quotas, not add-ons; no BYOK entry, BYOK spend is merged into AI tools by `mergeByok` | server `Active services`; `web/ASC.Web.Api/Core/PaymentHelper.cs` [GetActiveServicesAsync, ToActiveServiceDtoAsync, GetServiceUsageWithByokMergedAsync], `common/ASC.Core.Common/Tenants/TenantWalletService.cs` [TenantWalletService], `common/ASC.Core.Common/EF/Model/Tenant/DbQuota.cs` [the wallet quotas] | SERVER-SPEC |
 | **Tariff plan** | | |
 | Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:115, 258, 282, 309, 402` | E2E-CONFIRMED |
 | Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:522, 563, 1279, 1298` | E2E-CONFIRMED |
@@ -55,9 +66,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Purchases become top-ups; dialog closes when the checkout opens | `plan:217, 363, 880, 915, 1031`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
 | Transfer flow on return; activation left for later | `complete:713, 766` | E2E-CONFIRMED |
 | **Grace period** | | |
-| Billing open with the payer rules; Overview asks to top up and renew | `access:388, 412`; `billing-overview.spec.ts:285` | E2E-CONFIRMED |
+| Billing open with the payer rules; Overview asks to top up and renew | `access:388, 412`; `billing-overview.spec.ts:292` | E2E-CONFIRMED |
 | Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
-| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:773, 791`; `billing-overview.spec.ts:304` | E2E-CONFIRMED |
+| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:773, 791`; `billing-overview.spec.ts:311` | E2E-CONFIRMED |
 | Grace period of a delayed payment method and the restricted flag on the server | `server change`, "Grace period of a delayed payment method"; "Restricted flag of the tariff" | SERVER-SPEC |
 | **Wallet** | | |
 | No auto top-up before a first top-up; thresholds; running top-up | `wallet:220, 270, 292` | E2E-CONFIRMED |

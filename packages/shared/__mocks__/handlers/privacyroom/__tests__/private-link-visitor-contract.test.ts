@@ -134,8 +134,13 @@ describe("privateLinkVisitor mock - A link is served only against a proof of its
 
     expect(missing).toMatchObject({
       status: 3,
-      id: String(COVERED),
-      type: 2,
+      id: null,
+      title: null,
+      type: null,
+      isRoom: null,
+      entityId: null,
+      entityTitle: null,
+      entityType: null,
       isPrivate: true,
       passwordRequired: true,
     });
@@ -143,6 +148,28 @@ describe("privateLinkVisitor mock - A link is served only against a proof of its
     expect(wrong.body).not.toHaveProperty("linkPrivateKeyEnc");
     expect(passwordOnly.body.status).toBe(3);
     expect((await keys(COVERED)).status).toBe(403);
+  });
+
+  // Requirement "What a private item holds waits for the proof".
+  it("Member of the room before the proof", async () => {
+    handle.current!.setRoomMember(true);
+
+    expect(await read()).toMatchObject({
+      status: 3,
+      id: String(COVERED),
+      type: 2,
+      isRoomMember: true,
+    });
+  });
+
+  it("After the proof", async () => {
+    await open(await deriveLinkProof(secret, PASSWORD));
+
+    expect(await read()).toMatchObject({
+      status: 0,
+      id: String(COVERED),
+      type: 2,
+    });
   });
 
   it("Repeated wrong proofs", async () => {

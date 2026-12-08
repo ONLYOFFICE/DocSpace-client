@@ -1,14 +1,14 @@
 {
   "key_path": "ResetEncryptionKeysWarning",
-  "content": "This removes every encryption identity registered to your account. You will lose access to all existing encrypted files. Room owners can re-share files with your new identity, but anything that is not re-shared will become unrecoverable. This action affects every device you are signed in on, not just this one.",
-  "content_en_sha1_hash": "2beb227f63a742aa6304cdd44c3a4416d095b6de",
-  "created_at": "2026-05-24T17:27:37.229Z",
-  "updated_at": "2026-11-05T16:49:39.988Z",
+  "content": "This removes every encryption key registered to your account. You will lose access to all existing encrypted files. Room owners can share files with your new key again, but anything that is not shared again cannot be recovered. This action affects every device you are signed in on, not just this one.",
+  "content_en_sha1_hash": "99c97358cf2e0979b89ce4a2e4168005c10d982f",
+  "created_at": "2026-12-04T10:36:12.110Z",
+  "updated_at": "2026-12-04T10:37:14.652Z",
   "comment": {
-    "text": "Warning text within a confirmation dialog that explains the consequences of resetting encryption keys.",
+    "text": "Warning text of the confirmation dialog that resets all encryption keys of the user, in the Keys management tab of the profile. It says what is lost: every key of the account, access to the encrypted files, and that it applies to all devices. Use the word the language uses for an encryption key in this file; do not write identity or account.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:31:06.592Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-04T10:37:14.652Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

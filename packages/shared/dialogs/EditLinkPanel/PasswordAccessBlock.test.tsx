@@ -40,9 +40,10 @@ import PasswordAccessBlock from "./PasswordAccessBlock";
 
 vi.mock("copy-to-clipboard", () => ({ default: vi.fn() }));
 
-const renderBlock = (setPasswordValue = vi.fn()) => {
+const renderBlock = (setPasswordValue = vi.fn(), isToggleDisabled = false) => {
   render(
     <PasswordAccessBlock
+      isToggleDisabled={isToggleDisabled}
       t={(key: string) => key}
       isLoading={false}
       isChecked
@@ -61,6 +62,27 @@ const renderBlock = (setPasswordValue = vi.fn()) => {
 };
 
 describe("PasswordAccessBlock", () => {
+  // Spec: private-rooms/room-membership, "The password switch of a link that must have a password is disabled"
+  it("New link of a private room: the switch is on and disabled", () => {
+    renderBlock(vi.fn(), true);
+
+    const toggle = screen
+      .getByTestId("edit_link_panel_password_toggle")
+      .querySelector("input")!;
+    expect(toggle).toBeChecked();
+    expect(toggle).toBeDisabled();
+  });
+
+  it("New link of an encrypted file: the switch answers", () => {
+    renderBlock();
+
+    expect(
+      screen
+        .getByTestId("edit_link_panel_password_toggle")
+        .querySelector("input"),
+    ).not.toBeDisabled();
+  });
+
   // "Clean" and "Copy password" are action links with no href: without a
   // role and a tab stop the keyboard skips them.
   it("makes Clean and Copy password buttons the keyboard presses", async () => {

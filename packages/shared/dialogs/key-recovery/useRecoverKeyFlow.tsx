@@ -45,6 +45,7 @@ import {
   unlockWithRecoveryPhrase,
 } from "@docspace/shared/services/encryption/identity";
 import { SecretStorage } from "@docspace/shared/services/encryption/secret-storage";
+import { forgetDeviceUnlock } from "@docspace/shared/services/encryption/device-unlock-store";
 import { InvalidRecoveryPhraseError } from "@docspace/shared/services/encryption/errors";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import { updateEncryptionKeys } from "@docspace/shared/api/privacy";
@@ -169,6 +170,8 @@ export function useRecoverKeyFlow({
           publicKey: serialized.publicKey,
           privateKeyEnc: serialized.privateKeyEnc,
         });
+        // Spec: private-rooms/key-management, "Recover with the recovery phrase"
+        await forgetDeviceUnlock(userId);
         SecretStorage.cacheUnlocked(userId, keyPair);
         await refreshKeysFromServer();
         recovered = keyPair;

@@ -64,7 +64,10 @@ import {
   refreshInfoPanel,
   setInfoPanelSelectedRoom,
 } from "SRC_DIR/helpers/info-panel";
-import { getAiWorkspaceListUrlOf } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getAiWorkspaceListUrlOf,
+  isRoomOfAiList,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { showCreatedPDFFormDialog } from "SRC_DIR/components/dialogs/CreatedPDFFormDialog";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import i18n from "../../i18n";
@@ -217,11 +220,28 @@ export async function wsModifyFolderCreateImpl(
       !!folder?.roomType &&
       !!self.treeFoldersStore.isPrivateRoomsFolder &&
       self.treeFoldersStore.roomsFolderId == parentId;
-    const isInSelectedFolder = (parentId: number | string) =>
-      isFormRoom
-        ? self.treeFoldersStore.isFormsFolder
-        : self.selectedFolderStore.id == parentId ||
-          isRoomOfOpenPrivateList(parentId);
+    // The Agents, the Skill sets and the Knowledge bases are one folder, the
+    // root of the AI Chat section, narrowed to a room type: a room created
+    // there is listed only in the list of its own kind.
+    const isRoomOfAnotherAiList =
+      !!folder?.roomType &&
+      self.selectedFolderStore.rootFolderType === FolderType.AiHub &&
+      !isRoomOfAiList(folder.roomType, self.roomsFilter.type);
+    const isInSelectedFolder = (parentId: number | string) => {
+      if (isFormRoom) return self.treeFoldersStore.isFormsFolder;
+      if (isRoomOfAnotherAiList) return false;
+      return (
+        self.selectedFolderStore.id == parentId ||
+        isRoomOfOpenPrivateList(parentId)
+      );
+    };
+
+    // A new agent, created in another tab or shared with the user, joins the
+    // sidebar's Agents while there is room for it, whatever list is on screen.
+    if (folder?.roomType === RoomsType.AiProjectRoom)
+      self.treeFoldersStore.syncAiHubRootProject(
+        toAiProject(folder as TAiProjectRoomDto),
+      );
 
     // the parent folders are subscribed too, so a folder created in one of
     // them must not be counted here; a folder is counted where it is listed,

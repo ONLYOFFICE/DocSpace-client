@@ -149,7 +149,7 @@ describe("useHeaderContextMenu in a private room", () => {
 
     expect(env.roomMenuArgs[3]).toBe(true);
     expect(options).toContain(C.downloadEncrypted);
-    expect(options).toContain(C.download);
+    expect(options).not.toContain(C.download);
     expect(options).not.toContain(C.copy);
   });
 

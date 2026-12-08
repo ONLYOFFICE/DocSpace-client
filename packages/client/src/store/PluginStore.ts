@@ -297,6 +297,8 @@ class PluginStore {
    */
   aiPluginAgentAvailable = false;
 
+  aiPluginAgentChecked = false;
+
   needPageReload = false;
 
   pluginMediaViewerVisible = false;
@@ -766,6 +768,7 @@ class PluginStore {
     const available = await getAiPluginAgentAvailable();
     runInAction(() => {
       this.aiPluginAgentAvailable = available;
+      this.aiPluginAgentChecked = true;
     });
   };
 

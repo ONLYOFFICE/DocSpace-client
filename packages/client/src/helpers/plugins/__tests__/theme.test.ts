@@ -43,6 +43,7 @@ import { PluginThemeBase } from "../enums";
 import {
   buildPaletteCss,
   collectThemeRules,
+  getAccountPluginTheme,
   getThemeBaseKey,
   paintPreviewVars,
   paintStockTheme,
@@ -392,5 +393,21 @@ describe("resolvePluginTheme", () => {
     expect(
       resolvePluginTheme({ variant: null, css, isPending: false, cache: null }),
     ).toEqual({ css: null, cache: null });
+  });
+});
+
+describe("getAccountPluginTheme", () => {
+  it("is unknown while the account loads", () => {
+    expect(getAccountPluginTheme(false, false, "sepia:paper")).toBeUndefined();
+  });
+
+  it("is the account's plugin theme once it has loaded", () => {
+    expect(getAccountPluginTheme(false, true, "sepia:paper")).toBe("sepia:paper");
+    expect(getAccountPluginTheme(false, true, undefined)).toBeNull();
+  });
+
+  it("is none in an Embed SDK frame, whose host picks the theme", () => {
+    expect(getAccountPluginTheme(true, true, "sepia:paper")).toBeNull();
+    expect(getAccountPluginTheme(true, false, undefined)).toBeNull();
   });
 });

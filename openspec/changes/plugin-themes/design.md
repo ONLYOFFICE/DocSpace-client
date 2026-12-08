@@ -48,6 +48,8 @@ of them.
 
 - The sign-in page and the document editor do not load plugins and show the base theme. So does the content of the
   dashboard and of the AI sections, which the portal draws in an SDK frame that loads no plugins.
+- A frame of the Embed SDK shows the theme its host asks for (`frameConfig.theme`) and no plugin theme, since the
+  host, not the account, decides how the frame looks.
 - Pages that open without the plugin list (About, the error pages, the payment result) draw the cached CSS of the
   chosen theme, while the theme object stays the base.
 - Colours outside the palette stay with the base: accents, status colours, shadows, translucent shades.

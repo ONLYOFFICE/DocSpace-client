@@ -119,6 +119,16 @@ export const isCssColor = (value: string) =>
 export const getThemeVariant = (pluginName: string, key: string) =>
   `${pluginName}:${key}`;
 
+export const getAccountPluginTheme = (
+  isFrame: boolean,
+  isUserLoaded: boolean,
+  pluginTheme?: string | null,
+) => {
+  if (isFrame) return null;
+
+  return isUserLoaded ? (pluginTheme ?? null) : undefined;
+};
+
 export const isDarkThemeBase = (base: PluginThemeBase) =>
   base === PluginThemeBase.dark;
 

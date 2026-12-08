@@ -6,7 +6,7 @@
 
 A plugin with the `Theme` scope SHALL add interface themes, each drawn over the light or the dark theme with a
 palette of colours by role: while the plugin is offered to the user, the portal SHALL paint everything its base
-paints with the colour of a role with the palette's colour for it. Roles with no colour value SHALL keep the base;
+paints with the colour of a role with the palette's colour for it, except in a frame of the Embed SDK. Roles with no colour value SHALL keep the base;
 the accent SHALL stay with the colour scheme of Appearance.
 
 #### Scenario: Chosen plugin theme
@@ -36,6 +36,11 @@ the accent SHALL stay with the colour scheme of Appearance.
 
 - **WHEN** a component takes a colour from the portal's theme object, such as the date column of the room list
 - **THEN** it shows the palette's colour for the role of that colour in the base
+
+#### Scenario: Embed SDK frame
+
+- **WHEN** a user whose account has a plugin theme opens the portal in a frame of the Embed SDK
+- **THEN** the frame shows the theme its host asks for, without the plugin theme
 
 #### Scenario: Accent
 

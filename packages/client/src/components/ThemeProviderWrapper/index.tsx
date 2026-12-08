@@ -39,6 +39,9 @@ import { useTranslation } from "react-i18next";
 import { ThemeProviderComponent } from "@onlyoffice/apps-ui-kit/components/theme-provider";
 import type { ThemeProviderProps } from "@onlyoffice/apps-ui-kit/components/theme-provider";
 import { getFontFamilyDependingOnLanguage } from "@onlyoffice/apps-ui-kit/providers/theme/rtl-utils";
+import { getFrameInitialTheme } from "@docspace/shared/utils/common";
+
+import { getAccountPluginTheme } from "SRC_DIR/helpers/plugins/theme";
 
 import usePluginTheme, {
   type TPluginTheme,
@@ -102,12 +105,15 @@ const ThemeProviderInjectWrapper = inject<TStore>(
       currentColorScheme,
       enablePlugins,
       isLoaded,
+      isFrame,
       setThemePaint,
     } = settingsStore;
 
-    const pluginTheme = userStore.isLoaded
-      ? (userStore.user?.pluginTheme ?? null)
-      : undefined;
+    const pluginTheme = getAccountPluginTheme(
+      isFrame || !!getFrameInitialTheme(),
+      userStore.isLoaded,
+      userStore.user?.pluginTheme,
+    );
 
     window.theme = theme;
     window.timezone = timezone;

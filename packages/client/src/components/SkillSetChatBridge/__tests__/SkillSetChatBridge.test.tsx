@@ -11,7 +11,7 @@ vi.mock("@docspace/shared/api/ai/projects", () => ({
 }));
 
 const chat = vi.hoisted(() => ({
-  store: { openPreset: vi.fn(), setFullscreen: vi.fn() },
+  store: { openPreset: vi.fn(), setFullscreen: vi.fn(), setPanelWidth: vi.fn(), panelWidth: 640 },
   setCurrentPage: vi.fn(),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/ai-agent/providers", () => ({
@@ -140,5 +140,7 @@ describe("SkillSetChatBridge", () => {
     expect(store.activePreset).toBeNull();
     expect(store.chatContextRooms).toBeNull();
     expect(store.pendingCreateSkill).toBe(false);
+    // The panel keeps the width the user gave it.
+    expect(chat.store.setPanelWidth).toHaveBeenCalledWith(640);
   });
 });

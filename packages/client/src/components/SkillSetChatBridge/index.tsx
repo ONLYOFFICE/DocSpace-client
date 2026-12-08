@@ -107,6 +107,10 @@ const SkillSetChatBridgeComponent = () => {
     aiPresetsStore.cancelApply();
     aiPresetsStore.setActivePreset(null);
     aiPresetsStore.setChatSkillRooms(null);
+    // `openPreset` lays the panel out anew at its default width. Here it
+    // opens beside a list the user is working in, so the width they gave
+    // the panel is theirs to keep.
+    const { panelWidth } = aiChatStore;
     aiChatStore.openPreset({
       profileId: null,
       profileName: null,
@@ -114,6 +118,7 @@ const SkillSetChatBridgeComponent = () => {
       knowledgeRooms: [],
       draft: t("Common:CreateSkillWithAIPrompt"),
     });
+    aiChatStore.setPanelWidth(panelWidth);
     // Beside the list, whatever size the chat was left at: the new skill
     // appears there.
     aiChatStore.setFullscreen(false);

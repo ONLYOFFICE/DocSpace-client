@@ -38,4 +38,4 @@ None.
 - Client: `helpers/plugins/theme.ts`, `PluginStore`, `ThemeProviderWrapper`, the Interface theme tab, Appearance.
 - Shared: `api/people` and `UserStore.changeTheme` carry `pluginTheme`.
 - Server: `DarkThemeSettings.PluginTheme`, the theme DTOs, `EmployeeFullDto.PluginTheme`.
-- SDK: new interfaces and a pre-release pack, `3.1.0-20261208.2`, installed with `update-plugin-sdk`.
+- SDK: new interfaces and a pre-release pack, `3.1.0-20261208.3`, installed with `update-plugin-sdk`.

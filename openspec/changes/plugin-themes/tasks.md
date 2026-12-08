@@ -9,7 +9,7 @@
 ## 2. SDK
 
 - [x] 2.1 Add `ThemeBase`, `IThemeItem`, `IThemePalette`, `IThemePlugin` and the "Theme" scope of `create-docspace-plugin`; verify with `npm run build`
-- [x] 2.2 Pack `3.1.0-20261208.2` and install it in the client with `node scripts/update-plugin-sdk.mjs`
+- [x] 2.2 Pack `3.1.0-20261208.3` and install it in the client with `node scripts/update-plugin-sdk.mjs`
 
 ## 3. Client
 

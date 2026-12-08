@@ -1,0 +1,22 @@
+{
+  "key_path": "AIChatBenefitKnowledgeBases",
+  "content": "Get answers from your own files with knowledge bases",
+  "content_en_sha1_hash": "167885f7671e8eec58c8ea1d75ee517843dcc34d",
+  "created_at": "2026-12-07T10:38:32.745Z",
+  "updated_at": "2026-12-07T10:40:40.812Z",
+  "comment": {
+    "text": "Item of the benefits list on the screen shown in the AI chat panel while AI Chat is not activated on a cloud portal. Says the AI answers questions from the user's own files once they are put into knowledge bases, an entry of the AI Chat section; translate it as the sidebar entry Knowledge bases is translated. Short line next to an icon, no full stop.",
+    "is_auto": true,
+    "updated_at": "2026-12-07T10:40:40.812Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

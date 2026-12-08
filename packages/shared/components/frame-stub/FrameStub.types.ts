@@ -33,30 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, expect, it } from "vitest";
+import type React from "react";
 
-import { getFileIconKey, PDF_FORM_ICON_KEY } from "../fileIconKey";
-
-describe("getFileIconKey", () => {
-  it("gives a PDF form its own icon", () => {
-    expect(getFileIconKey({ fileExst: ".pdf", isForm: true })).toBe(
-      PDF_FORM_ICON_KEY,
-    );
-    expect(getFileIconKey({ fileExst: ".PDF", isPDFForm: true })).toBe(
-      PDF_FORM_ICON_KEY,
-    );
-  });
-
-  it("keeps the PDF icon for a PDF without form fields", () => {
-    expect(getFileIconKey({ fileExst: ".pdf", isForm: false })).toBe(".pdf");
-    expect(getFileIconKey({ fileExst: ".pdf" })).toBe(".pdf");
-  });
-
-  it("keeps the extension icon for any other file", () => {
-    expect(getFileIconKey({ fileExst: ".docx", isForm: true })).toBe(".docx");
-  });
-
-  it("has no key for an item without an extension", () => {
-    expect(getFileIconKey({ isForm: true })).toBeNull();
-  });
-});
+export type FrameStubProps = {
+  illustration: React.ReactNode;
+  title: string;
+  description: string;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+  dataTestId?: string;
+};

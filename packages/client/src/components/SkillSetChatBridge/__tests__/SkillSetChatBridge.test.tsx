@@ -11,7 +11,7 @@ vi.mock("@docspace/shared/api/ai/projects", () => ({
 }));
 
 const chat = vi.hoisted(() => ({
-  store: { openPreset: vi.fn() },
+  store: { openPreset: vi.fn(), setFullscreen: vi.fn(), setPanelWidth: vi.fn(), panelWidth: 640 },
   setCurrentPage: vi.fn(),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/ai-agent/providers", () => ({
@@ -111,5 +111,36 @@ describe("SkillSetChatBridge", () => {
       </Provider>,
     );
     expect(chat.store.openPreset).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens a new chat beside the list that asks for a skill, for Create skill with AI", () => {
+    const store = new AiPresetsStore();
+    store.setActivePreset(toAiPreset(agent));
+    store.setChatSkillRooms([{ cloud: "docspace", id: "12", name: "Sales assistant" }]);
+    const { rerender } = renderBridge(store);
+
+    act(() => store.requestCreateSkill());
+    rerender(
+      <Provider aiPresetsStore={store}>
+        <SkillSetChatBridge />
+      </Provider>,
+    );
+
+    // Once, on the default agent with nothing connected.
+    expect(chat.store.openPreset).toHaveBeenCalledTimes(1);
+    expect(chat.store.openPreset).toHaveBeenCalledWith({
+      profileId: null,
+      profileName: null,
+      contextRooms: [],
+      knowledgeRooms: [],
+      draft: "Common:CreateSkillWithAIPrompt",
+    });
+    expect(chat.store.setFullscreen).toHaveBeenCalledWith(false);
+    expect(chat.setCurrentPage).toHaveBeenCalledWith("chat");
+    expect(store.activePreset).toBeNull();
+    expect(store.chatContextRooms).toBeNull();
+    expect(store.pendingCreateSkill).toBe(false);
+    // The panel keeps the width the user gave it.
+    expect(chat.store.setPanelWidth).toHaveBeenCalledWith(640);
   });
 });

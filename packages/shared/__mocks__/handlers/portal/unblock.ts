@@ -33,66 +33,32 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-@use "@onlyoffice/apps-ui-kit/styles/mixins";
+import { http } from "msw";
+import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
-// The request for a skill: the modal of New skill and Edit skill in its
-// width, as tall as its few fields. The width itself is set, not its
-// default, which ui-kit resolves above this class.
-.dialog {
-  --modal-dialog-width: min(720px, calc(100vw - 32px));
+export const PATH = "portal/unblock";
 
-  // The buttons keep their own width and share the sheet's on a phone.
-  @include mixins.mobile {
-    :global(.modal-footer) > * {
-      flex: 1 1 0;
-    }
-  }
-}
+export const unblockSuccess = {
+  count: 0,
+  links: [
+    {
+      href: `/${API_PREFIX}/${PATH}`,
+      action: "PUT",
+    },
+  ],
+  status: 0,
+  statusCode: 200,
+  ok: true,
+};
 
-// The header of a modal keeps its own distance to the fields.
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-bottom: 8px;
-}
+export const unblockPortalResolver = (status = 200): Response => {
+  if (status !== 200) return new Response(null, { status });
 
-.description {
-  color: var(--ai-callout-description-color);
-}
+  return new Response(JSON.stringify(unblockSuccess));
+};
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-// The run button of the metadata AI panel: the AI icon takes the label colour.
-.runIcon {
-  svg {
-    display: block;
-  }
-
-  svg path {
-    fill: currentColor;
-  }
-}
-
-.error {
-  color: var(--input-error-color);
-}
-
-.editor {
-  overflow: hidden;
-  border: 1px solid var(--aside-header-border-color);
-  border-radius: 3px;
-
-  // A skill's text is set in a monospace font, as code is. The page sets its
-  // font on every element, so the editor's text and all that is in it get
-  // this one by name.
-  :global(.cm-scroller),
-  :global(.cm-scroller) * {
-    font-family:
-      "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-  }
-}
+export const unblockPortalHandler = (port: string, status = 200) => {
+  return http.put(`${BASE_URL}:${port}/${API_PREFIX}/${PATH}`, () => {
+    return unblockPortalResolver(status);
+  });
+};

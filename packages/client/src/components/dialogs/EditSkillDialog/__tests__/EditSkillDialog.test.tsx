@@ -45,7 +45,7 @@ vi.mock("@onlyoffice/apps-ui-kit/ai-agent/markdown", () => ({
     <div data-testid="markdown">{chatMessage}</div>
   ),
 }));
-vi.mock("../../GenerateSkillDialog/SkillEditor", () => ({
+vi.mock("../SkillEditor", () => ({
   default: ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
     <textarea data-testid="editor" value={value} onChange={(e) => onChange(e.target.value)} />
   ),

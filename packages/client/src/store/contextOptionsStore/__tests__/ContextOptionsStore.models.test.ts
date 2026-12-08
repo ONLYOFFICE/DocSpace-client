@@ -162,6 +162,26 @@ describe("ContextOptionsStore.getFolderModel — Instructions room", () => {
     ).toEqual(keys);
   });
 
+  // Writing with AI opens the chat, so it is offered where the chat works.
+  it.each([
+    ["a guest", { userStore: { user: { id: "user-1", isVisitor: true } } }],
+    ["a visitor who is not signed in", { userStore: { user: undefined } }],
+    [
+      "a portal whose paid period has run out",
+      { currentTariffStatusStore: { isNotPaidPeriod: true } },
+    ],
+  ])("keeps the template and the uploads for %s", (_, stores) => {
+    const store = createTestContextOptionsStore({
+      selectedFolderStore: instructionsRoom,
+      ...stores,
+    });
+    expect(
+      menuShape(store.getFolderModel(t) as unknown[]).map(
+        (item) => (item as { key: string }).key,
+      ),
+    ).toEqual(["new-markdown", "separator", "upload-from-storage", "upload-from-device"]);
+  });
+
   it("offers the skill while it is not known yet whether AI is set up", () => {
     const store = createTestContextOptionsStore({
       selectedFolderStore: instructionsRoom,

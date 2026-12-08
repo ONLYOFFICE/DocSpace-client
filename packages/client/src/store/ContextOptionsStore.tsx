@@ -1158,10 +1158,21 @@ class ContextOptionsStore {
     return !!this.settingsStore.aiServicesEnabled;
   }
 
+  /**
+   * A skill can be written with AI where the chat that writes it works: the
+   * AI services are on and set up, and the user may use the chat, as Shell's
+   * `canUseAi` says - a signed-in user who is no guest, on a portal whose
+   * paid period has not run out. Elsewhere the item would open nothing.
+   */
   get isCreateSkillWithAIAvailable() {
+    const { user } = this.userStore;
+
     return (
-      this.settingsStore.aiServicesEnabled &&
-      this.settingsStore.aiReady !== false
+      !!this.settingsStore.aiServicesEnabled &&
+      this.settingsStore.aiReady !== false &&
+      !!user &&
+      !user.isVisitor &&
+      !this.currentTariffStatusStore.isNotPaidPeriod
     );
   }
 

@@ -39,7 +39,7 @@ import { githubDarkInit, githubLightInit } from "@uiw/codemirror-theme-github";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 
-import styles from "./GenerateSkillDialog.module.scss";
+import styles from "./SkillEditor.module.scss";
 
 type SkillEditorProps = {
   value: string;

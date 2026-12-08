@@ -4,7 +4,7 @@
 
 Defines the Skill sets list (Instructions rooms) and what an opened skill set shows about its skills, how a skill is read and how it is edited: boards 11 "Skill sets", 12 "Skill set open" and 13 "Edit skill". A skill is a Markdown file with a frontmatter (`name`, `description`) followed by its instructions.
 
-Implementation: `packages/shared/utils/skillFile.ts`; in the client the table columns of the two lists (`TableStore`, `TableHeader`, `SkillSetsRowData`, `SkillsRowData`), `SkillsStore` for the skill files read, the Details view with its `SkillSetInfo` and `UsedByAgents`, `getAiRoomProjects` in `packages/shared/api/ai/projects.ts`, the files context options, `components/dialogs/EditSkillDialog` with its Markdown toolbar, its editor in `components/dialogs/GenerateSkillDialog/SkillEditor.tsx`, and `components/SkillSetChatBridge` for "Use in chat" and "Create skill with AI".
+Implementation: `packages/shared/utils/skillFile.ts`; in the client the table columns of the two lists (`TableStore`, `TableHeader`, `SkillSetsRowData`, `SkillsRowData`), `SkillsStore` for the skill files read, the Details view with its `SkillSetInfo` and `UsedByAgents`, `getAiRoomProjects` in `packages/shared/api/ai/projects.ts`, the files context options, `components/dialogs/EditSkillDialog` with its Markdown toolbar, its editor in `SkillEditor.tsx` beside it, and `components/SkillSetChatBridge` for "Use in chat" and "Create skill with AI".
 
 ## ADDED Requirements
 
@@ -151,6 +151,10 @@ Where AI is available, the create menu of a skill set SHALL offer "Create skill 
 #### Scenario: Create skill with AI
 - **WHEN** a user chooses "Create skill with AI" in the create menu of a skill set
 - **THEN** no dialog opens, the chat opens beside the list and its composer reads "I want to create a skill for this skill set. Ask me what it should do, then create it."
+
+#### Scenario: Not offered where the chat does not work
+- **WHEN** the user is a guest, or the paid period of the portal has run out, or AI is not set up
+- **THEN** the create menu of a skill set does not offer "Create skill with AI"
 
 ### Requirement: Skill written in the chat
 The skill SHALL be written in that conversation and saved into the skill set by the chat's `create_skill` tool, which the AI service offers only in a skill set the user may create files in and which asks the user for approval. Nothing SHALL be stored before that call, and the tool SHALL write into no room of another kind.

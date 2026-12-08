@@ -73,11 +73,11 @@ const Scripts = () => {
             };
           })();
 
-          // Mark as frame when loaded with a share/key token so the
-          // axiosClient 401 handler does not redirect to login.
+          // Mark as frame when loaded with a share/key token or inside an SDK
+          // frame so the axiosClient 401 handler does not redirect to login.
           (function() {
             var sp = new URLSearchParams(window.location.search);
-            if (sp.has("share") || sp.has("key")) {
+            if (sp.has("share") || sp.has("key") || sp.get("isSDK") === "true") {
               window.ClientConfig = window.ClientConfig || {};
               window.ClientConfig.isFrame = true;
             }

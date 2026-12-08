@@ -63,8 +63,14 @@ const EditorFor = ({ user }: { user: TUser }) => {
 };
 
 // The editor rendered on the server with no session: the cookie is gone.
-const SignedOutEditor = ({ error }: { error: TError }) => {
-  useError({ error });
+const SignedOutEditor = ({
+  error,
+  isSDK,
+}: {
+  error: TError;
+  isSDK?: boolean;
+}) => {
+  useError({ error, isSDK });
   return null;
 };
 
@@ -127,5 +133,12 @@ describe("the editor tab sent to the login page", () => {
 
     expect(sessionStorage.getItem("referenceUrl")).toBe(window.location.href);
     expect(sessionStorage.getItem("loggedOutUserId")).toBeNull();
+  });
+
+  it("leaves an editor in an SDK frame where it is", () => {
+    mount(<SignedOutEditor error={unauthorized} isSDK />);
+
+    expect(open).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("referenceUrl")).toBeNull();
   });
 });

@@ -46,6 +46,7 @@ import {
   selfByTypeHandler,
   selfHandlerWithCulture,
   selfInGroupsHandler,
+  selfUnauthorizedHandler,
   userExistsHandler,
   usersByType,
 } from "./self";
@@ -81,6 +82,7 @@ export {
   selfByTypeHandler,
   selfHandlerWithCulture,
   selfInGroupsHandler,
+  selfUnauthorizedHandler,
   themeProviderHandler,
   userPhotoHandler,
   userExistsHandler,

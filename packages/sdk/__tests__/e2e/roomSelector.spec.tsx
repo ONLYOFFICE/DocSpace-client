@@ -44,6 +44,12 @@ import {
 
 const path = "/sdk/room-selector";
 
+test.beforeEach(async ({ page, baseUrl }) => {
+  await page
+    .context()
+    .addCookies([{ name: "asc_auth_key", value: "e2e-test-token", url: baseUrl }]);
+});
+
 describe("Render room selector light", () => {
   test("should open light /sdk/room-selector route", async ({
     page,

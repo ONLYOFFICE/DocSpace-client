@@ -70,7 +70,11 @@ import type {
 } from "@docspace/shared/__mocks__/handlers";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The messages of a conversation (`ai-chat-messages`): no logo beside

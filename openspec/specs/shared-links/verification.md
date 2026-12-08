@@ -68,8 +68,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Copies the address; `Common:LinkCopiedToClipboard` naming audience, access, password, restriction, expiration | `helpers:536-627` | CODE-ONLY |
 | Expired link: nothing copied, `Common:LinkExpired` | `useShare:436-440`; `LinkRow:189-193` | CODE-ONLY |
 | **Copying the shared link from the file list** | | |
-| Quick button and `Common:CopySharedLink` copy the primary link with the toast and the manage link | `packages/client/src/HOCs/withQuickButtons.js:105-134`; `actions:324-377, 739-785`; `shared-with-me.spec.ts:313` | E2E-CONFIRMED |
-| Toast link opens the info panel on the item | `shared-with-me.spec.ts:366`; `packages/client/src/store/contextOptionsStore/headerOptions.helpers.ts:196-206`; `helpers:514-534` | E2E-CONFIRMED |
+| Quick button and `Common:CopySharedLink` copy the primary link with the toast and the manage link | `packages/client/src/HOCs/withQuickButtons.js:105-134`; `actions:324-377, 739-785`; `shared-with-me.spec.ts:317` | E2E-CONFIRMED |
+| Toast link opens the info panel on the item | `shared-with-me.spec.ts:370`; `packages/client/src/store/contextOptionsStore/headerOptions.helpers.ts:196-206`; `helpers:514-534` | E2E-CONFIRMED |
 | Expired primary link refused from the context menu | `actions:331-335, 751-754` | CODE-ONLY |
 | **Link actions menu** | | |
 | Link settings, Copy shared link, Embed, then Revoke (`canRevoke`) or Delete | `useShare:473-529`; `MembersLinkRow:146-210` | CODE-ONLY |

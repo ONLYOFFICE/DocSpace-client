@@ -38,7 +38,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Usage for a period and the usage report | `page/TenantPanel/Statistics.tsx` | CODE-ONLY |
 | Quota report on the server | `server`, "Docs Connect quota report" | SERVER-SPEC |
 | **Buying and changing a plan** | | |
-| Defaults and order summary; Dev Pack total; buy with credits; insufficient funds; prorated upgrade; scheduled reduction; scheduled Dev Pack disable, also with a user change; server-priced Dev Pack upgrade; top-up dialog without a card | `dcb:149, 171, 191, 220, 242, 290, 318, 354, 385, 431` | E2E-CONFIRMED |
+| Defaults and order summary; Dev Pack total; buy with credits; insufficient funds; prorated upgrade; scheduled reduction; scheduled Dev Pack disable, also with a user change; server-priced Dev Pack upgrade; top-up dialog without a card | `dcb:151, 173, 193, 222, 244, 292, 320, 356, 387, 433` | E2E-CONFIRMED |
 | Price of a deactivated plan follows its previous Dev Pack | `page/__tests__/utils.price.test.ts:66-117` | UNIT-CONFIRMED |
 | Dev Pack on the server | `server`, "Moving to Docs Connect Dev Pack" | SERVER-SPEC |
 | **Paying for a plan safely** | | |

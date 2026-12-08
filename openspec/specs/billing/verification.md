@@ -44,7 +44,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Unlinked or expired card** | | |
 | The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:438, 470, 502, 519, 545` | E2E-CONFIRMED |
 | **Overview** | | |
-| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:183, 227, 255, 270, 292, 341, 356, 378` | E2E-CONFIRMED |
+| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:184, 228, 256, 271, 293, 342, 357, 379` | E2E-CONFIRMED |
 | **Active add-ons** | | |
 | Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
 | Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:234, 264, 300` | E2E-CONFIRMED |
@@ -63,12 +63,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Refund covers the plan; short refund named; confirm sends the count | `plan:1051, 1094, 1164` | E2E-CONFIRMED |
 | **Payment methods that settle later** | | |
 | Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:241, 640, 669` | E2E-CONFIRMED |
-| Purchases become top-ups; dialog closes when the checkout opens | `plan:221, 367, 884, 919, 1035`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
+| Purchases become top-ups; dialog closes when the checkout opens | `plan:221, 367, 884, 919, 1035`; `billing-storage-plan.spec.ts:205`; `billing-docs-connect-plan.spec.ts:245, 269, 300` | E2E-CONFIRMED |
 | Transfer flow on return; activation left for later | `complete:717, 770` | E2E-CONFIRMED |
 | **Grace period** | | |
-| Billing open with the payer rules; Overview asks to top up and renew | `access:392, 416`; `billing-overview.spec.ts:292` | E2E-CONFIRMED |
+| Billing open with the payer rules; Overview asks to top up and renew | `access:392, 416`; `billing-overview.spec.ts:293` | E2E-CONFIRMED |
 | Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
-| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:777, 795`; `billing-overview.spec.ts:311` | E2E-CONFIRMED |
+| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:777, 795`; `billing-overview.spec.ts:312` | E2E-CONFIRMED |
 | Grace period of a delayed payment method and the restricted flag on the server | `server change`, "Grace period of a delayed payment method"; "Restricted flag of the tariff" | SERVER-SPEC |
 | **Wallet** | | |
 | No auto top-up before a first top-up; thresholds; running top-up | `wallet:220, 270, 292` | E2E-CONFIRMED |
@@ -97,7 +97,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | AI warning and no backups on a short wallet; failed switch turns back | `addons:122, 417, 440, 460` | E2E-CONFIRMED |
 | **Storage add-on** | | |
 | Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:337, 357, 388, 448, 481, 495, 537, 553, 579` | E2E-CONFIRMED |
-| Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:152, 240, 285, 327, 340, 384, 422, 450, 477` | E2E-CONFIRMED |
+| Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:156, 244, 289, 331, 344, 388, 426, 454, 481` | E2E-CONFIRMED |
 | Deactivated storage warning on the tariff page | `pages:1346, 1361, 1382` | E2E-CONFIRMED |
 | **Backup, AI tools and AI search pages** | | |
 | Backup counts, enabling, balance, empty wallet, top-up, report, failure, non-payer, free plan | `pages:665, 688, 708, 730, 754, 775, 783, 813, 831, 846` | E2E-CONFIRMED |
@@ -105,10 +105,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Charges listed per page | `pages:1398, 1423, 1450, 1475, 1515, 1540` | E2E-CONFIRMED |
 | **Docs Connect plan** | | |
 | Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1125, 1149, 1179, 1195, 1210, 1229, 1256, 1278, 1303` | E2E-CONFIRMED |
-| Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:130, 169, 194, 216, 337, 363` | E2E-CONFIRMED |
+| Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:135, 174, 199, 221, 342, 368` | E2E-CONFIRMED |
 | Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:108, 133, 149, 166, 187, 207, 226` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
-| Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:137, 159, 176, 206, 225, 244, 272, 293, 307` | E2E-CONFIRMED |
+| Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
 | Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:152, 187, 217, 247, 264, 282, 304` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |

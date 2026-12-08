@@ -264,8 +264,6 @@ class DialogsStore {
 
   selectFileKnowledgeRoomDialogVisible = false;
 
-  generateSkillDialogVisible = false;
-
   /** The skill file the "Edit skill" dialog is open on. */
   editSkillFile: Nullable<TFile> = null;
 
@@ -1056,11 +1054,6 @@ class DialogsStore {
   /** The workspace picker that copies files into the current Knowledge room. */
   setSelectFileKnowledgeRoomDialogVisible = (visible: boolean) => {
     this.selectFileKnowledgeRoomDialogVisible = visible;
-  };
-
-  /** The panel that writes a skill with AI into the current Instructions room. */
-  setGenerateSkillDialogVisible = (visible: boolean) => {
-    this.generateSkillDialogVisible = visible;
   };
 
   /** Opens the skill dialog empty, to create a skill in the skill set. */

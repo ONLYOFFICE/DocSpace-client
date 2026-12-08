@@ -1131,8 +1131,10 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileKnowledgeRoomDialogVisible(true);
   };
 
-  onShowGenerateSkillDialog = () => {
-    this.dialogsStore.setGenerateSkillDialogVisible(true);
+  // The request is performed by SkillSetChatBridge, which holds the chat
+  // stores: the chat opens with a skill asked for in its composer.
+  onCreateSkillWithAI = () => {
+    this.filesActionsStore.aiPresetsStore?.requestCreateSkill();
   };
 
   /**

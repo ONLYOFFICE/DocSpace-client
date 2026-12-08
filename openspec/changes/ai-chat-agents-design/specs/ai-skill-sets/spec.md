@@ -167,6 +167,14 @@ The skill SHALL be written in that conversation and saved into the skill set by 
 - **WHEN** the chat is open in a room that is not a skill set
 - **THEN** the chat has no `create_skill` tool and creates no skill there
 
+#### Scenario: Approved after moving to another skill set
+- **WHEN** the model asks to create a skill in one skill set and the user approves the call after opening another skill set
+- **THEN** the skill is saved into the skill set the user is in when approving, under the user's rights there
+
+#### Scenario: Name already taken
+- **WHEN** the model calls `create_skill` with a title that gives the name of a skill the skill set already holds
+- **THEN** no file is created and the model is told that the skill exists
+
 ### Requirement: Markdown toolbar
 The toolbar over the instructions SHALL offer Bold, Italic, Heading, Bulleted list, Numbered list, Code and Link, in that order, each named on hover, and SHALL carry the note "Markdown supported" (`Common:MarkdownSupported`). Using a button SHALL keep the focus in the editor. The toolbar SHALL be disabled while the skill loads or saves.
 

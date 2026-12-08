@@ -102,7 +102,7 @@ const SkillEditor = ({
     <div
       className={className ? `${styles.editor} ${className}` : styles.editor}
       dir="ltr"
-      data-testid="generate-skill-editor"
+      data-testid="skill-editor"
     >
       <CodeMirror
         value={value}

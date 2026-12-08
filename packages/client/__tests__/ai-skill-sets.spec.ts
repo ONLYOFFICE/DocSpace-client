@@ -98,7 +98,7 @@ const rowOrder = async (page: Page, titles: string[]) => {
 
 /** The editor of the Edit skill dialog. */
 const editor = (page: Page) =>
-  page.getByTestId("generate-skill-editor").locator(".cm-content");
+  page.getByTestId("skill-editor").locator(".cm-content");
 /** The instructions view: the skill's Markdown laid out, not its source. */
 const preview = (page: Page) => page.getByTestId("view-skill-preview");
 const editorLine = (page: Page, index: number) =>
@@ -504,7 +504,7 @@ test.describe("AI Chat: Skill sets", () => {
       ).toBeVisible();
       await expect(preview(page).locator("ol > li")).toHaveCount(2);
       await expect(preview(page)).not.toContainText("##");
-      await expect(page.getByTestId("generate-skill-editor")).toHaveCount(0);
+      await expect(page.getByTestId("skill-editor")).toHaveCount(0);
       await expect(page.getByTestId("view-skill-close")).toBeVisible();
 
       // Edit turns it into the Edit skill form on the same skill.
@@ -671,7 +671,7 @@ test.describe("AI Chat: Skill sets", () => {
       // The instructions to read, not the form, also for who may edit.
       await expect(page.getByTestId("view-skill-dialog")).toBeAttached();
       await expect(preview(page)).toContainText("Read the whole document");
-      await expect(page.getByTestId("generate-skill-editor")).toHaveCount(0);
+      await expect(page.getByTestId("skill-editor")).toHaveCount(0);
       await expect(page.getByTestId("edit-skill-name")).toHaveCount(0);
       expect(await dialogWidth(page)).toBe(DIALOG_WIDTH);
 
@@ -696,7 +696,7 @@ test.describe("AI Chat: Skill sets", () => {
       // The skill's instructions in its dialog, not the document editor.
       await expect(page.getByTestId("view-skill-dialog")).toBeAttached();
       await expect(preview(page)).toContainText("Read the whole document");
-      await expect(page.getByTestId("generate-skill-editor")).toHaveCount(0);
+      await expect(page.getByTestId("skill-editor")).toHaveCount(0);
       await expect(page.getByTestId("view-skill-edit")).toBeVisible();
       expect(page.url()).not.toContain("doceditor");
     });
@@ -766,7 +766,7 @@ test.describe("AI Chat: Skill sets", () => {
 
       await expect(page.getByTestId("view-skill-dialog")).toBeAttached();
       await expect(preview(page)).toContainText("Read the whole document");
-      await expect(page.getByTestId("generate-skill-editor")).toHaveCount(0);
+      await expect(page.getByTestId("skill-editor")).toHaveCount(0);
       await expect(page.getByTestId("view-skill-edit")).toHaveCount(0);
 
       await page.getByTestId("view-skill-close").click();

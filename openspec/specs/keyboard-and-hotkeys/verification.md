@@ -46,8 +46,8 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Reaching the page by Tab** | | |
 | Visible stops, reachability, reverse order, collapsed sections, search, filter panel, room menu, sorting, view switch, sidebar collapse, group tabs | `kn:225, 237, 275, 308, 336, 350, 369, 398, 412, 431, 441, 473` | E2E-CONFIRMED |
 | **Contacts hotkeys** | | |
-| People: moving, Ctrl+A, Esc and Shift+N, ranges, nothing under the menu, copy with and without a selection | `chk:123, 140, 156, 168, 178, 194, 202` | E2E-CONFIRMED |
-| Groups: the same keys | `chk:229, 237, 245, 259, 271, 287` | E2E-CONFIRMED |
+| People: moving, Ctrl+A, Esc and Shift+N, ranges, nothing under the menu, copy with and without a selection | `chk:127, 144, 160, 172, 182, 198, 206` | E2E-CONFIRMED |
+| Groups: the same keys | `chk:233, 241, 249, 263, 275, 291` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

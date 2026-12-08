@@ -51,17 +51,17 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Focus in dialogs and panels** | | |
 | Dialogs, filter panel, viewer, Move to, nested panels | `modal-focus-trap.spec.ts:282-705` | E2E-CONFIRMED |
 | **Fitting the top row** | | |
-| Collapse button at the trailing edge; squeezed slot collapses | `top-row-fit.spec.ts:179, 256, 307, 462` | E2E-CONFIRMED |
+| Collapse button at the trailing edge; squeezed slot collapses | `top-row-fit.spec.ts:183, 260, 311, 466` | E2E-CONFIRMED |
 | Settings on a phone open the section list | `settings-mobile-section-list.spec.ts:74` | E2E-CONFIRMED |
 | **A crowded room header** | | |
-| Nothing spills out of the row; ellipsis on a shortened share label; tariff line hidden instead of cut; chat button label given up first; readable minimum of the name | `room-header-crowding.spec.ts:351, 388, 449, 485, 518` | E2E-CONFIRMED |
-| Frames per language, width and name length | `room-header-crowding.spec.ts:328` | E2E-CONFIRMED |
+| Nothing spills out of the row; ellipsis on a shortened share label; tariff line hidden instead of cut; chat button label given up first; readable minimum of the name | `room-header-crowding.spec.ts:355, 392, 453, 489, 522` | E2E-CONFIRMED |
+| Frames per language, width and name length | `room-header-crowding.spec.ts:332` | E2E-CONFIRMED |
 
 ## Left out of the spec
 
 | What | Why | Where |
 |---|---|---|
-| The AI chat button of the top row | Owned by the change `ai-chat-agents-design` | `top-row-fit.spec.ts:218` |
+| The AI chat button of the top row | Owned by the change `ai-chat-agents-design` | `top-row-fit.spec.ts:222` |
 | Sidebar items of the Private and AI sections | Owned by `private-rooms/sidebar-section` and the change `ai-chat-agents-design` | `packages/client/src/components/ClientArticleSidebar/__tests__/ClientArticleSidebar.test.tsx` |
 | Billing redirects of the private route | Owned by `billing` | `shared/routes/Route.private.payments.test.tsx` |
 | Pages kept for the next sign-in | Owned by `authentication` | `shared/routes/Route.private.referenceUrl.test.tsx`; `shared/utils/referenceUrl.test.ts` |

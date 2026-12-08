@@ -22,11 +22,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Notification channels** | | |
-| The tab with its channels; Telegram configured but not linked; linked with the username (screenshots) | `pr:190, 216, 273` | E2E-CONFIRMED |
+| The tab with its channels; Telegram configured but not linked; linked with the username (screenshots) | `pr:194, 220, 277` | E2E-CONFIRMED |
 | Not configured: settings link for an admin, `Notifications:AdminSetupRequired` for others; invalid address marked | `notif/sub-components/Channel.tsx:80-163` | CODE-ONLY |
 | Channels of the installation | `server`, "Delivery channels of the installation" | SERVER-SPEC |
 | **Linking Telegram** | | |
-| Connect dialog | `pr:242` | E2E-CONFIRMED |
+| Connect dialog | `pr:246` | E2E-CONFIRMED |
 | Link reported by the server event; disconnect after confirmation with its toast | `notif/NotificationsChannels.tsx:88-115`; `packages/client/src/components/dialogs/DisconnectAccountDialog/index.tsx` | CODE-ONLY |
 | The link on the server | `server`, "Telegram link of a profile" | SERVER-SPEC |
 | **Notification kinds** | | |

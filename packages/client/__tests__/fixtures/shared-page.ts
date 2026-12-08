@@ -91,6 +91,7 @@ const resetPage = async (
 
 export const test = base.extend<
   {
+    shared: TSharedPage;
     page: Page;
     mockRequest: WorkerFixture;
     wsMock: PlaywrightWebSocketMock;
@@ -99,7 +100,7 @@ export const test = base.extend<
     baseUrl: string;
     sharedContextOptions: BrowserContextOptions;
     freshPage: boolean;
-    shared: TSharedPage;
+    openShared: (file: string) => Promise<TSharedPage>;
   }
 >({
   baseUrl: [
@@ -110,35 +111,48 @@ export const test = base.extend<
   ],
   sharedContextOptions: [{}, { scope: "worker", option: true }],
   freshPage: [false, { scope: "worker", option: true }],
-  shared: [
+  openShared: [
     async ({ browser, sharedContextOptions }, use) => {
-      const context = await browser.newContext({
-        ...devices["Desktop Chrome"],
-        viewport: DEFAULT_VIEWPORT,
-        ...sharedContextOptions,
-      });
-      await context.addInitScript((keys: string[]) => {
-        for (const key of keys) window.localStorage.setItem(key, "true");
-      }, [ARBITER_FLAG_KEY]);
+      const state: { file?: string; shared?: TSharedPage } = {};
 
-      const page = await context.newPage();
-      const session = await context.newCDPSession(page);
-      const mockRequest = new WorkerFixture({
-        page,
-        initialHandlers: [
-          ...allHandlers(TEST_PORT),
-          http.get(/(\/client)?\/locales\/.*\.json(\?.*)?$/, () =>
-            passthrough(),
-          ),
-        ],
-      });
-      await mockRequest.start();
+      await use(async (file) => {
+        if (state.shared && state.file === file) return state.shared;
+        await state.shared?.context.close();
 
-      await use({ context, page, session, mockRequest });
-      await context.close();
+        const context = await browser.newContext({
+          ...devices["Desktop Chrome"],
+          viewport: DEFAULT_VIEWPORT,
+          ...sharedContextOptions,
+        });
+        await context.addInitScript((keys: string[]) => {
+          for (const key of keys) window.localStorage.setItem(key, "true");
+        }, [ARBITER_FLAG_KEY]);
+
+        const page = await context.newPage();
+        const session = await context.newCDPSession(page);
+        const mockRequest = new WorkerFixture({
+          page,
+          initialHandlers: [
+            ...allHandlers(TEST_PORT),
+            http.get(/(\/client)?\/locales\/.*\.json(\?.*)?$/, () =>
+              passthrough(),
+            ),
+          ],
+        });
+        await mockRequest.start();
+
+        state.file = file;
+        state.shared = { context, page, session, mockRequest };
+        return state.shared;
+      });
+
+      await state.shared?.context.close();
     },
     { scope: "worker" },
   ],
+  shared: async ({ openShared }, use, testInfo) => {
+    await use(await openShared(testInfo.file));
+  },
   context: async ({ shared }, use) => {
     await use(shared.context);
   },

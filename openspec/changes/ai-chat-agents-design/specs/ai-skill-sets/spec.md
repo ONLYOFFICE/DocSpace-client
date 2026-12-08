@@ -153,11 +153,15 @@ Where AI is available, the create menu of a skill set SHALL offer "Create skill 
 - **THEN** no dialog opens, the chat opens beside the list and its composer reads "I want to create a skill for this skill set. Ask me what it should do, then create it."
 
 ### Requirement: Skill written in the chat
-The skill SHALL be written in that conversation and saved into the skill set by the chat's `create_skill` tool, which the AI service offers in a skill set the user may create files in. Nothing SHALL be stored before that call.
+The skill SHALL be written in that conversation and saved into the skill set by the chat's `create_skill` tool, which the AI service offers only in a skill set the user may create files in and which asks the user for approval. Nothing SHALL be stored before that call, and the tool SHALL write into no room of another kind.
 
 #### Scenario: Skill saved by the chat
 - **WHEN** the chat's model calls `create_skill` in a conversation opened in a skill set the user may create files in
 - **THEN** the skill appears in the list of that skill set as a new file
+
+#### Scenario: No skill outside a skill set
+- **WHEN** the chat is open in a room that is not a skill set
+- **THEN** the chat has no `create_skill` tool and creates no skill there
 
 ### Requirement: Markdown toolbar
 The toolbar over the instructions SHALL offer Bold, Italic, Heading, Bulleted list, Numbered list, Code and Link, in that order, each named on hover, and SHALL carry the note "Markdown supported" (`Common:MarkdownSupported`). Using a button SHALL keep the focus in the editor. The toolbar SHALL be disabled while the skill loads or saves.

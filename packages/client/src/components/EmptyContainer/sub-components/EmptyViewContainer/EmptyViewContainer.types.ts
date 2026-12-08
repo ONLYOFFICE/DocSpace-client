@@ -91,7 +91,6 @@ export interface InjectedEmptyViewContainerProps
       TStore["dialogsStore"],
       | "setSelectFileFormRoomDialogVisible"
       | "setSelectFileKnowledgeRoomDialogVisible"
-      | "setGenerateSkillDialogVisible"
       | "setQuotaWarningDialogVisible"
       | "setTemplateAccessSettingsVisible"
     >,
@@ -103,7 +102,8 @@ export interface InjectedEmptyViewContainerProps
       TStore["treeFoldersStore"],
       "myFolder" | "myFolderId" | "roomsFolder" | "isPrivacyFolder"
     >,
-    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading"> {
+    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading">,
+    Pick<TStore["aiPresetsStore"], "requestCreateSkill"> {
   selectedFolder: ReturnType<
     TStore["selectedFolderStore"]["getSelectedFolder"]
   >;

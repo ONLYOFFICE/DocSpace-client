@@ -19,6 +19,13 @@ The Agents entry (`Common:Agents`) of the sidebar SHALL open the list of agents,
 - **WHEN** a DocSpace admin who is a member of one of five agents opens Agents
 - **THEN** all five are listed
 
+### Requirement: Filter of the Agents list
+The filter of the Agents list SHALL offer the groups of the rooms filter except the room type: Owners (`Common:Owners`), Contacts (`Common:Contacts`), Tags (`Common:Tags`) when the portal has tags, and Third-party resource (`Common:ThirdPartyResource`) when a third-party storage is connected. It SHALL NOT offer a group for the skill sets or the knowledge bases linked to an agent: the list is not narrowed by them.
+
+#### Scenario: Agent with a skill set and a knowledge base
+- **WHEN** a room admin links a skill set and a knowledge base to an agent and opens the filter of the Agents list
+- **THEN** the filter offers Owners and Contacts, and no group for skill sets, knowledge bases or the room type
+
 ### Requirement: My agents and Templates tabs
 Over the filter the Agents list SHALL show two tabs, "My agents" (`Common:MyAgents`), selected by default, and "Templates" (`Common:Templates`). Both SHALL stay on the list's address, keep its title and sidebar entry, and be read from the address, so the choice survives a reload. While the section loads the tabs SHALL be drawn as a skeleton, as the header and the filter are.
 

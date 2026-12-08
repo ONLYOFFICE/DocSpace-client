@@ -77,16 +77,39 @@ import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { default as FilesStore } from "../FilesStore";
 
 import type { TClientConfigWithPdfViewer, TItem } from "./types";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import { mayHoldEncryptionKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   getEncryptedFileWithheld,
+  getEncryptedOpenRefusal,
   PRIVATE_FOLDER_WITHHELD,
   PRIVATE_ROOM_WITHHELD,
   withheldMenuKeys,
   type TPrivateMenuIntent,
 } from "@docspace/shared/services/private-room/private-menu-rules";
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 
 type TPrivateMenuKeys = Partial<Record<TPrivateMenuIntent, readonly string[]>>;
+
+// Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+const PRIVATE_ITEM_LINK_KEYS = new Set([
+  "sharing-settings",
+  "copy-shared-link",
+  "manage-links",
+]);
+
+/** The keys withheld for an entry of a private room, but its links for who manages them. */
+const withheldForEntry = (
+  keys: string[],
+  item: { externalLinksCount?: number; rootFolderType?: FolderType },
+  portalAllowsLinks: boolean | undefined,
+) =>
+  managesPrivateItemLinks(item, portalAllowsLinks)
+    ? keys.filter((key) => !PRIVATE_ITEM_LINK_KEYS.has(key))
+    : keys;
 
 /** The file menu keys of the intents a private room withholds. */
 const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
@@ -602,7 +625,7 @@ export const buildContextOptions = (
       ]);
     }
 
-    if (!canConvert) {
+    if (!canConvert || isTooLargeToConvert(item)) {
       fileOptions = removeOptions(fileOptions, ["download-as"]);
     }
 
@@ -653,12 +676,20 @@ export const buildContextOptions = (
       const userKeys = deps.userStore?.encryptionKeys;
       fileOptions = removeOptions(
         fileOptions,
-        withheldMenuKeys(
-          getEncryptedFileWithheld({
-            mustConvert,
-            hasKeys: mayHoldEncryptionKey(userKeys),
-          }),
-          PRIVATE_FILE_MENU_KEYS,
+        withheldForEntry(
+          withheldMenuKeys(
+            getEncryptedFileWithheld({
+              notOpenable:
+                getEncryptedOpenRefusal(
+                  item,
+                  deps.filesSettingsStore?.extsWebEncrypt,
+                ) !== null,
+              hasKeys: mayHoldEncryptionKey(userKeys),
+            }),
+            PRIVATE_FILE_MENU_KEYS,
+          ),
+          item,
+          deps.filesSettingsStore?.privateRoomLinks,
         ),
       );
 
@@ -893,9 +924,22 @@ export const buildContextOptions = (
     }
 
     if (item.private) {
+      // Spec: private-rooms/room-membership, "No public sharing for private rooms":
+      // the external link of the room stays for who manages its links.
+      const managesLinks = canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        deps.filesSettingsStore?.privateRoomLinks,
+      );
       roomOptions = removeOptions(
         roomOptions,
-        withheldMenuKeys(PRIVATE_ROOM_WITHHELD, PRIVATE_ROOM_MENU_KEYS),
+        withheldMenuKeys(
+          new Set(
+            Array.from(PRIVATE_ROOM_WITHHELD).filter(
+              (intent) => intent !== "external-link" || !managesLinks,
+            ),
+          ),
+          PRIVATE_ROOM_MENU_KEYS,
+        ),
       );
     }
 
@@ -1189,7 +1233,11 @@ export const buildContextOptions = (
   if (isPrivacyFolder || item.private) {
     folderOptions = removeOptions(
       folderOptions,
-      withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+      withheldForEntry(
+        withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+        item,
+        deps.filesSettingsStore?.privateRoomLinks,
+      ),
     );
 
     if (!canMove) {

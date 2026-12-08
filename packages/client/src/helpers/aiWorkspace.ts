@@ -78,6 +78,24 @@ export const getAiRoomListType = (
 ): RoomsType | null =>
   roomType != null && LIST_TYPES.has(roomType) ? (roomType as RoomsType) : null;
 
+/**
+ * A room of the section belongs to the open list. The Agents, the Skill sets
+ * and the Knowledge bases are one folder narrowed by the `type` of the rooms
+ * filter, so a room's parent tells nothing: only its room type does. A filter
+ * without a type lists the agents, as the address without one does.
+ */
+export const isRoomOfAiList = (
+  roomType: unknown,
+  listTypes: string | string[] | null | undefined,
+): boolean => {
+  const types = (Array.isArray(listTypes) ? listTypes : [listTypes])
+    .filter((type) => type != null && type !== "")
+    .map(Number);
+  return (types.length ? types : [RoomsType.AiProjectRoom]).includes(
+    Number(roomType),
+  );
+};
+
 /** The name of the list of a room type: the sidebar entry that opens it. */
 export const getAiListTitle = (
   t: (key: string) => string,
@@ -212,6 +230,15 @@ export const getAiWorkspaceCreateLabel = (
 export type TAiWorkspaceCreatePayload =
   | { startRoomType: RoomsType }
   | { isAiProjectCreate: true };
+
+/**
+ * The page is a list of the AI section (agents, skill sets, knowledge
+ * bases), whose create button makes rooms counted against the `aiagent`
+ * plan limit, not the rooms one. The bare `/ai-rooms` is the Rooms app.
+ */
+export const isAiWorkspacePath = (
+  pathname: string = window.location.pathname,
+): boolean => pathname.startsWith("/ai-rooms/");
 
 /**
  * What the create button creates in the list: the entry's room type, with

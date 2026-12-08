@@ -1,0 +1,21 @@
+{
+  "key_path": "MigratePerYear",
+  "content": "{{price}} /year",
+  "content_en_sha1_hash": "b70bd2a95f32387d6b219e8863ca8eb5106239da",
+  "created_at": "2026-12-01T08:27:13.879Z",
+  "updated_at": "2026-12-01T08:27:13.879Z",
+  "comment": {
+    "text": "Short value in a row of the Switch to wallet billing dialog (ui-kit MigrateToWalletDialog) showing the yearly cost of the current tariff; yearly counterpart of MigratePerMonth. {{price}} is the formatted currency amount; \"/year\" means per year — keep it as short as the month variant.",
+    "is_auto": false,
+    "updated_at": "2026-12-01T08:28:00.149Z"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

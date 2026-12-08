@@ -184,7 +184,13 @@ export const setPinAction = async (
     updatingFolderList(withFinishedOperation, isPin);
 
     if (isError) {
-      toastr.error(t("Common:RoomsPinLimitMessage"));
+      // Pinned agents have a limit of their own, so the notice names agents
+      // when agents were being pinned (Bug 85600).
+      toastr.error(
+        ofAgents
+          ? t("Common:AgentsPinLimitMessage")
+          : t("Common:RoomsPinLimitMessage"),
+      );
     }
 
     return;

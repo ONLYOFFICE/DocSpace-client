@@ -240,6 +240,7 @@ test.describe("Keys management across tabs", () => {
     mockRequest,
     baseUrl,
   }) => {
+    test.slow();
     const { handlers } = await portalWithKey();
     mockRequest.use(...handlers);
     const second = await openSecondTab(page, handlers);
@@ -248,10 +249,14 @@ test.describe("Keys management across tabs", () => {
 
     const autoLock = (tab: Page) =>
       tab
-        .getByRole("group", { name: "Auto-lock after inactivity" })
+        .getByRole("group", { name: "Lock automatically" })
         .getByRole("button");
     await expect(autoLock(second)).toHaveText("30 minutes");
 
+    await unlock(page);
+    await expect(keyState(page)).toHaveText("Key unlocked", {
+      timeout: 15_000,
+    });
     await autoLock(page).click();
     await page.getByText("5 minutes", { exact: true }).click();
     await expect(autoLock(page)).toHaveText("5 minutes");

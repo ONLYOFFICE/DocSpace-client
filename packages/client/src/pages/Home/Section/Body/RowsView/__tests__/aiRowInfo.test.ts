@@ -45,6 +45,19 @@ describe("getAiRowInfo", () => {
     ]);
   });
 
+  it("ends with the storage of an agent, a skill set and a knowledge base when given", () => {
+    const storage = "1 MB / 10 MB";
+    expect(getAiRowInfo("agent", { t, item: {}, ...dates, storage })).toEqual([
+      "Me",
+      "11/17/2026",
+      storage,
+    ]);
+    expect(getAiRowInfo("skillSet", { t, item: {}, ...dates, storage }).at(-1)).toBe(storage);
+    expect(getAiRowInfo("knowledgeBase", { t, item: {}, ...dates, storage }).at(-1)).toBe(
+      storage,
+    );
+  });
+
   it("gives an agent its owner and last modification, and a knowledge base how many agents use it too", () => {
     expect(getAiRowInfo("agent", { t, item: {}, ...dates })).toEqual(["Me", "11/17/2026"]);
     expect(

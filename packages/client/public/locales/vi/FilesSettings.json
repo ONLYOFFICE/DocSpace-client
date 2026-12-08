@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Không hiển thị lại thông báo hủy",
+  "ConfigureFileOpeningDescription": "Chọn cách bạn muốn mở tệp văn phòng khi xử lý chúng trong trình duyệt di động.",
   "DefaultHomepage": "Trang chủ mặc định",
   "GroupByRooms": "Nhóm theo phòng",
   "OpenSameTab": "Mở trình chỉnh sửa trong cùng một tab",

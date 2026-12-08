@@ -3,7 +3,7 @@
   "content": "Share agent",
   "content_en_sha1_hash": "7bdf7d08e7f85d395c9ffb3a8a55c6697e89f775",
   "created_at": "2026-11-27T15:01:21.525Z",
-  "updated_at": "2026-11-27T15:01:39.611Z",
+  "updated_at": "2026-12-07T07:47:33.613Z",
   "comment": {
     "text": "",
     "is_auto": false,
@@ -12,19 +12,19 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/AiPresetsBridge/index.tsx",
-      "line_number": 368,
+      "line_number": 374,
       "context": "});\n }\n if (canShareAgent) {\n actions.push({\n id: \"share\",\n label: t(\"Common:ShareAgent\"),\n icon: ShareReactSvgUrl,\n onClick: () => inviteToRoom(Number(id), RoomsType.AiProjectRoom),\n });\n }\n actions.push({",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 945,
+      "line_number": 956,
       "context": "? getAgentRights(selectedFolder)\n : null;\n const showShareAgent = !!agentRights?.share;\n \n const navigationButtonLabel = showShareAgent\n ? t(\"Common:ShareAgent\")\n : showNavigationButton\n ? isFormRoomRoot\n ? t(\"Files:ShareSpace\")\n : t(\"Files:ShareRoom\")\n : null;",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 500,
+      "line_number": 520,
       "context": "disabled: false,\n },\n {\n id: \"option_invite-users-to-room\",\n key: \"invite-users-to-room\",\n label: isAgent ? t(\"Common:ShareAgent\") : t(\"Common:InviteContacts\"),\n icon: PersonReactSvgUrl,\n onClick: () => self.onClickInviteUsers(item.id, item.roomType),\n disabled: false,\n },\n {",
       "module": "/packages/client"
     }

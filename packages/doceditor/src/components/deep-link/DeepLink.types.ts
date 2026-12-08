@@ -40,6 +40,8 @@ import { TDeepLinkConfig } from "./DeepLink.helper";
 export interface DeepLinkProps {
   fileInfo?: TFile;
   userEmail?: string;
+  /** A signed-in user remembers the choice in the profile, not on the device. */
+  isAuthenticated?: boolean;
 
   currentDeviceType?: DeviceType;
   deepLinkConfig?: TDeepLinkConfig;

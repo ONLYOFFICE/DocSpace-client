@@ -203,6 +203,7 @@ const defaultFakes = (): FakeStores => ({
   filesSettingsStore: {
     getIcon: () => "icon.svg",
     extsWebEdited: [],
+    extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
     confirmDelete: true,
   },
   dialogsStore: {
@@ -250,6 +251,7 @@ const defaultFakes = (): FakeStores => ({
   currentQuotaStore: {
     isDefaultRoomsQuotaSet: false,
     maxCountRoomsByQuota: 0,
+    refreshAIAgentsCount: vi.fn(),
   },
   indexingStore: {
     isIndexEditingMode: false,

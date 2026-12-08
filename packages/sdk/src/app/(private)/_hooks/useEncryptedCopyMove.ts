@@ -139,11 +139,14 @@ export const useEncryptedCopyMove = (): UseEncryptedCopyMoveReturn => {
 
         if (controller.signal.aborted) return;
 
-        await uploadFiles({
+        const result = await uploadFiles({
           files: [renamed(decrypted, copyNames.get(item))],
           folderId,
           roomId,
         });
+        if (controller.signal.aborted) return;
+        // Spec: private-rooms/sdk-surface, "SDK reports a copy of encrypted files as a copy"
+        if (result.ok) toastr.success(t("Common:FileCopiedCount", { count: 1 }));
       } catch (error) {
         if (controller.signal.aborted) return;
         // Typed crypto errors carry precise diagnostic messages; untyped errors
@@ -198,6 +201,8 @@ export const useEncryptedCopyMove = (): UseEncryptedCopyMoveReturn => {
       const failed: { title: string; error: unknown }[] = [];
       const decryptedOut: File[] = [];
       const decryptedIn: { item: EncryptedSourceItem; file: File }[] = [];
+      // Copies stored in a private room; the plain upload reports its own.
+      let stored = 0;
       try {
         const { decryptEncryptedItemToFile } = await loadCopyModule();
 
@@ -259,9 +264,8 @@ export const useEncryptedCopyMove = (): UseEncryptedCopyMoveReturn => {
 
             if (controller.signal.aborted) return;
 
-            if (!uploadResult.ok) {
-              failed.push({ title: item.title, error: null });
-            }
+            if (uploadResult.ok) stored += 1;
+            else failed.push({ title: item.title, error: null });
           } catch (error) {
             if (controller.signal.aborted) return;
             failed.push({ title: item.title, error });
@@ -269,6 +273,10 @@ export const useEncryptedCopyMove = (): UseEncryptedCopyMoveReturn => {
         }
 
         if (controller.signal.aborted) return;
+
+        if (stored > 0) {
+          toastr.success(t("Common:FileCopiedCount", { count: stored }));
+        }
 
         if (files.length === 1 && failed[0]?.error instanceof CryptoError) {
           toastr.error(getEncryptionErrorMessage(t, failed[0].error));

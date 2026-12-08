@@ -81,7 +81,11 @@ import {
   setInfoPanelMobileHidden,
   showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
-import { getAiWorkspaceCreatePayload } from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import {
   onClickEditRoom as onClickEditRoomHelper,
@@ -542,8 +546,17 @@ class ContextOptionsStore {
   // original .js silently ignored — the optional parameter keeps those calls
   // type-correct without changing runtime behavior.
   onDuplicate = (item: TContextItem, _t?: TTranslation) => {
-    if (item.isRoom && this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A skill set or a knowledge base counts against the AI agents limit.
+    const isAiHubRoom = item.isRoom && isAiHubRoomType(item.roomType);
+    const isWarning = isAiHubRoom
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : item.isRoom && this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiHubRoom ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -991,8 +1004,18 @@ class ContextOptionsStore {
     fromItem?: boolean,
     context: string = "context_menu",
   ) => {
-    if (this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A new room of the AI section counts against its own plan limit
+    // (`aiagent`), a room from an item against the rooms one.
+    const isAiWorkspace = !fromItem && isAiWorkspacePath();
+    const isWarning = isAiWorkspace
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiWorkspace ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -1108,15 +1131,12 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileKnowledgeRoomDialogVisible(true);
   };
 
-  onShowGenerateSkillDialog = () => {
-    this.dialogsStore.setGenerateSkillDialogVisible(true);
+  // The request is performed by SkillSetChatBridge, which holds the chat
+  // stores: the chat opens with a skill asked for in its composer.
+  onCreateSkillWithAI = () => {
+    this.filesActionsStore.aiPresetsStore?.requestCreateSkill();
   };
 
-  /**
-   * "Create skill with AI" is offered while the AI can write one: AI services
-   * are on and AI is set up on the portal (unknown counts as set up until the
-   * chat profiles are read, as for the AI rooms).
-   */
   /**
    * A Markdown file can be created: the Markdown plugin, which opens it for
    * editing, is enabled.
@@ -1133,10 +1153,23 @@ class ContextOptionsStore {
     return !!this.settingsStore.aiServicesEnabled;
   }
 
+  /**
+   * A skill can be written with AI where the chat that writes it works: the
+   * AI services are on and set up (unknown counts as set up until the chat
+   * profiles are read, as for the AI rooms), and the user may use the chat,
+   * as Shell's `canUseAi` says - a signed-in user who is no guest, on a
+   * portal whose paid period has not run out. Elsewhere the item would open
+   * nothing.
+   */
   get isCreateSkillWithAIAvailable() {
+    const { user } = this.userStore;
+
     return (
-      this.settingsStore.aiServicesEnabled &&
-      this.settingsStore.aiReady !== false
+      !!this.settingsStore.aiServicesEnabled &&
+      this.settingsStore.aiReady !== false &&
+      !!user &&
+      !user.isVisitor &&
+      !this.currentTariffStatusStore.isNotPaidPeriod
     );
   }
 

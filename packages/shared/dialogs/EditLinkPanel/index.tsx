@@ -38,6 +38,7 @@ import React, {
   useState,
   useEffect,
   useMemo,
+  useRef,
   FC,
   useCallback,
   useImperativeHandle,
@@ -45,6 +46,7 @@ import React, {
 } from "react";
 
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import FillFormsReactSvgUrl from "PUBLIC_DIR/images/form.fill.rect.svg?url";
 
@@ -71,6 +73,13 @@ import {
 import { parseToDateTime } from "@onlyoffice/apps-ui-kit/utils/date";
 
 import { ShareLinkService } from "../../services/share-link.service";
+import {
+  createPrivateItemLink,
+  PrivateLinkNotSavedError,
+  isPrivateLinkReady,
+  editPrivateItemLink,
+  getPrivateLinkNeed,
+} from "../../services/private-room/private-links";
 import type { TFileLink } from "../../api/files/types";
 import type { TError } from "../../utils/axiosClient";
 import type { TOption } from "@onlyoffice/apps-ui-kit/components/combobox";
@@ -120,8 +129,18 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
   setSearchParams,
   withBackButton = false,
   isExternalShareRestricted = false,
+  privateLinkUserId,
 }) => {
   const { t } = useTranslation("Common");
+
+  // A link of a private item: it reads only, its download cannot be
+  // forbidden, and its password never leaves the browser, so the password of
+  // a link that exists is neither shown nor changed here.
+  // Spec: private-rooms/room-membership, "External link of a private item keeps the link model of the portal"
+  const isPrivateLink = privateLinkUserId !== undefined;
+  const isNewPrivateLink = isPrivateLink && !link?.sharedTo?.id;
+  // A link to a folder or a room always carries a password.
+  const isPasswordRequired = isNewPrivateLink && !isFile(item);
 
   const accessLink = link?.access;
   const isLocked = !!link?.sharedTo?.password;
@@ -205,6 +224,13 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  // A ref, not the state: two Enter presses of one render both read the state as it was.
+  const isSaving = useRef(false);
+  // The files of a folder or a room wrapped for a new link so far.
+  const [wrapProgress, setWrapProgress] = useState<{
+    processed: number;
+    total: number;
+  } | null>(null);
   const [passwordValue, setPasswordValue] = useState(password);
   const [expirationDate, setExpirationDate] = useState(date);
 
@@ -219,8 +245,9 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
 
   const [isSameDate, setIsSameDate] = useState(false);
 
-  const [passwordAccessIsChecked, setPasswordAccessIsChecked] =
-    useState(isLocked);
+  const [passwordAccessIsChecked, setPasswordAccessIsChecked] = useState(
+    isLocked || isPasswordRequired,
+  );
 
   const [denyDownload, setDenyDownload] = useState(isDenyDownload);
 
@@ -255,8 +282,10 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
 
   const hasChanges = useUnsavedChanges(initData, currentDate) || !isSameDate;
 
-  const onPasswordAccessChange = () =>
+  const onPasswordAccessChange = () => {
+    if (isPasswordRequired) return;
     setPasswordAccessIsChecked(!passwordAccessIsChecked);
+  };
 
   const onDenyDownloadChange = () => setDenyDownload(!denyDownload);
 
@@ -296,8 +325,27 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
       errors.push("expiration");
     }
 
+    // Spec: private-rooms/room-membership, "A link without a password is limited to one file to view"
+    if (
+      isPrivateLink &&
+      !(isNewPrivateLink ? passwordAccessIsChecked : link?.sharedTo?.passwordRequired) &&
+      getPrivateLinkNeed(item, { expirationDate }) === "end-date" &&
+      !errors.includes("expiration")
+    ) {
+      errors.push("end-date");
+    }
+
     return errors;
-  }, [passwordAccessIsChecked, passwordValue, isPasswordValid, expirationDate]);
+  }, [
+    passwordAccessIsChecked,
+    passwordValue,
+    isPasswordValid,
+    expirationDate,
+    isPrivateLink,
+    isNewPrivateLink,
+    link,
+    item,
+  ]);
 
   const handleValidationErrors = (errors: string[]) => {
     if (errors.includes("password")) {
@@ -306,6 +354,9 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
     }
     if (errors.includes("expiration")) {
       setIsExpired(true);
+    }
+    if (errors.includes("end-date")) {
+      toastr.warning(t("Common:PrivateLinkNeedsEndDate"));
     }
   };
 
@@ -340,6 +391,43 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
 
   const executeApiCall = useCallback(
     async (updatedLink: TFileLink) => {
+      if (isNewPrivateLink) {
+        const made = await createPrivateItemLink(item, privateLinkUserId!, {
+          password: updatedLink.sharedTo.password,
+          title: updatedLink.sharedTo.title || undefined,
+          expirationDate: updatedLink.sharedTo.expirationDate ?? null,
+          internal: updatedLink.sharedTo.internal,
+          primary: updatedLink.sharedTo.primary,
+          onProgress: (processed, total) =>
+            setWrapProgress(total > 1 ? { processed, total } : null),
+        }).finally(() => setWrapProgress(null));
+
+        // The unlock was dismissed: the panel stays, with what was entered.
+        if (!made) return null;
+
+        updateLink?.(made.link);
+        // Spec: private-rooms/room-membership, "A link to a folder or a room is ready when every file has its key"
+        if (isPrivateLinkReady(made.link)) {
+          copyShareLink(
+            item,
+            {
+              ...made.link,
+              sharedTo: { ...made.link.sharedTo, shareLink: made.address },
+            },
+            t,
+          );
+        } else {
+          toastr.warning(t("Common:PrivateLinkNotReady"));
+        }
+        return made.link;
+      }
+
+      if (isPrivateLink) {
+        const response = await editPrivateItemLink(item, updatedLink);
+        updateLink?.(response);
+        return response;
+      }
+
       const response = await ShareLinkService.editLink(item, updatedLink);
 
       setLinkParams({ link: response, item });
@@ -353,27 +441,42 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
 
       return response;
     },
-    [t, item, updateLink, setLinkParams, setExternalLink],
+    [
+      t,
+      item,
+      updateLink,
+      setLinkParams,
+      setExternalLink,
+      isPrivateLink,
+      isNewPrivateLink,
+      privateLinkUserId,
+    ],
   );
 
   const handleApiError = (err: TError) => {
-    const error = err?.response?.data?.error?.message ?? err?.message;
+    const error =
+      err instanceof PrivateLinkNotSavedError
+        ? t("Common:PrivateLinkNotSaved")
+        : (err?.response?.data?.error?.message ?? err?.message);
     toastr.error(error);
   };
 
   const onSave = useCallback(async () => {
+    if (isSaving.current) return;
+
     const validationErrors = validateInputs();
     if (validationErrors.length > 0) {
       handleValidationErrors(validationErrors);
       return;
     }
 
+    isSaving.current = true;
     setIsLoading(true);
 
     try {
       const updatedLink = buildUpdatedLink();
 
-      await executeApiCall(updatedLink);
+      if (!(await executeApiCall(updatedLink))) return;
 
       onClose();
     } catch (err) {
@@ -382,6 +485,7 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
       // available when the current one has been revoked.
       handleApiError(err as TError);
     } finally {
+      isSaving.current = false;
       setIsLoading(false);
     }
   }, [validateInputs, buildUpdatedLink, executeApiCall, onClose]);
@@ -485,22 +589,25 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
 
   const isPrimary = link?.sharedTo?.primary;
 
-  const isValidLinkTitle = !!deferredLinkTitle.trim();
+  // A new link of a private item may go without a title: the server names it.
+  const isValidLinkTitle = isNewPrivateLink || !!deferredLinkTitle.trim();
 
   // The link carries a role that is not among the available rights any more, so
   // the server would reject any save - even a password-only one. Require the
   // user to pick a role that is still available instead of failing the request.
   const isRevokedAccess =
-    "disabled" in selectedAccessOption && !!selectedAccessOption.disabled;
+    !isPrivateLink &&
+    "disabled" in selectedAccessOption &&
+    !!selectedAccessOption.disabled;
 
   const isDisabledSaveButton =
-    !hasChanges ||
+    (!hasChanges && !isNewPrivateLink) ||
     isLoading ||
     isExpired ||
     !isValidLinkTitle ||
     isRevokedAccess;
 
-  const canChangeLifetime = link?.canEditExpirationDate;
+  const canChangeLifetime = isNewPrivateLink || link?.canEditExpirationDate;
 
   const disabledDenyDownload = link?.canEditDenyDownload === false;
   const canEditInternal = link?.canEditInternal;
@@ -524,6 +631,7 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
           onCloseUnsavedChangesDialog();
           onClose();
         }}
+        confirmLabel={t("Common:CloseButton")}
       />
 
       <ModalDialog
@@ -539,7 +647,9 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
         dataTestId="edit_link_panel_modal"
       >
         <ModalDialog.Header>
-          {isPrimary
+          {isNewPrivateLink
+            ? t("Common:RoomCreateNewLink")
+            : isPrimary
             ? t("Common:EditSharedLink")
             : isPublic || isFormRoom
               ? t("Common:EditAdditionalLink")
@@ -547,10 +657,23 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
         </ModalDialog.Header>
         <ModalDialog.Body>
           <div className={`${styles.editLinkBodyContent} edit-link_body`}>
+            {isPrivateLink ? (
+              <div className={styles.linkBlock}>
+                <Text
+                  className={styles.toggleDescription}
+                  fontSize="12px"
+                  fontWeight={400}
+                  dataTestId="edit_link_panel_private_key_notice"
+                >
+                  {t("Common:PrivateLinkCarriesKey")}
+                </Text>
+              </div>
+            ) : null}
             {/* A revoked access is worth showing even when it is the only
                 option left: the block carries the warning that explains why
                 the save button stays disabled. */}
-            {accessOptions.options.length > 1 || isRevokedAccess ? (
+            {!isPrivateLink &&
+            (accessOptions.options.length > 1 || isRevokedAccess) ? (
               <RoleLinkBlock
                 t={t}
                 accessOptions={accessOptions.options}
@@ -577,22 +700,34 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
                 onSelect={handleSelectLinkAccess}
               />
             ) : null}
-            <PasswordAccessBlock
-              t={t}
-              isLoading={isLoading}
-              headerText={t("Common:PasswordAccess")}
-              bodyText={t("Common:PasswordLink")}
-              isChecked={passwordAccessIsChecked}
-              isPasswordValid={isPasswordValid}
-              passwordValue={passwordValue}
-              setPasswordValue={setPasswordValue}
-              setIsPasswordValid={setIsPasswordValid}
-              onChange={onPasswordAccessChange}
-              passwordSettings={passwordSettings}
-              isPasswordErrorShow={isPasswordErrorShow}
-              setIsPasswordErrorShow={setIsPasswordErrorShow}
-            />
-            {!isFormRoom ? (
+            {isPrivateLink && !isNewPrivateLink ? (
+              // Spec: private-rooms/room-membership, "Password of a link is neither shown nor changed"
+              <ToggleBlock
+                withToggle={false}
+                headerText={t("Common:PasswordAccess")}
+                bodyText={t("Common:PrivateLinkPasswordFixed")}
+                dataTestId="edit_link_panel_password_fixed"
+              />
+            ) : (
+              <PasswordAccessBlock
+                t={t}
+                isLoading={isLoading}
+                headerText={t("Common:PasswordAccess")}
+                bodyText={t("Common:PasswordLink")}
+                isChecked={passwordAccessIsChecked}
+                isPasswordValid={isPasswordValid}
+                passwordValue={passwordValue}
+                setPasswordValue={setPasswordValue}
+                setIsPasswordValid={setIsPasswordValid}
+                onChange={onPasswordAccessChange}
+                // Spec: private-rooms/room-membership, "The password switch of a link that must have a password is disabled"
+                isToggleDisabled={isPasswordRequired}
+                passwordSettings={passwordSettings}
+                isPasswordErrorShow={isPasswordErrorShow}
+                setIsPasswordErrorShow={setIsPasswordErrorShow}
+              />
+            )}
+            {!isFormRoom && !isPrivateLink ? (
               <ToggleBlock
                 isLoading={isLoading}
                 headerText={t("Common:DisableDownload")}
@@ -619,6 +754,15 @@ const EditLinkPanel: FC<EditLinkPanelProps> = ({
           </div>
         </ModalDialog.Body>
         <ModalDialog.Footer>
+          {wrapProgress ? (
+            <div
+              className={styles.wrapProgress}
+              data-testid="edit_link_panel_wrap_progress"
+              role="status"
+            >
+              {t("Common:PrivateLinkPreparing", wrapProgress)}
+            </div>
+          ) : null}
           <Button
             scale
             primary

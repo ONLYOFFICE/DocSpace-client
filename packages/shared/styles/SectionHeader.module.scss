@@ -107,10 +107,10 @@
     -webkit-tap-highlight-color: #{colors.$tap-highlight};
 
     width: calc(100% + 40px);
-    height: 68px;
+    height: 60px;
 
     @include mixins.tablet-and-below {
-      height: 61px;
+      height: 53px;
       margin-block: 0;
       margin-inline: -16px 0;
       width: calc(100% + 32px);
@@ -266,6 +266,26 @@
 
   svg path {
     fill: currentColor;
+  }
+}
+
+// The row's width does not depend on its content, so it can be a size container.
+.headerContainer:has(.keyStateIndicator) {
+  container: section-header / inline-size;
+}
+
+// Spec: private-rooms/key-management, "Key state is shown in the header of a private room"
+// shortcut: a fixed width that fits the longest label we ship (ru), raise it
+// if a longer translation of Common:KeyLocked or the share button appears.
+@container section-header (width < 700px) {
+  .keyStateIndicator :global(.button-content) > span {
+    display: none;
+  }
+
+  // The button row keeps its whole content; the navigation button gives way
+  // by a width that leaves room for the rest of the row and a room name.
+  .headerContainer:has(.keyStateIndicator) :global(.navigation_button) {
+    max-width: max(50px, calc(100cqw - 320px));
   }
 }
 

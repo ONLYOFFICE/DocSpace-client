@@ -3,7 +3,7 @@
   "content": "Plugin enabled",
   "content_en_sha1_hash": "3063607d780a2074562d9247ffab948b5167f20d",
   "created_at": "2025-05-19T21:30:47.389Z",
-  "updated_at": "2026-11-27T15:01:39.947Z",
+  "updated_at": "2026-12-07T07:47:33.802Z",
   "comment": {
     "text": "This is a toast message confirming that a plugin has been successfully enabled. It appears briefly after a user activates a plugin.",
     "is_auto": true,
@@ -13,8 +13,14 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/PluginStore.ts",
-      "line_number": 1049,
-      "context": "});\n \n if (typeof status !== \"boolean\") return plugin;\n \n if (status) {\n if (t) toastr.success(t(\"Common:PluginEnabled\"));\n this.activatePlugin(name);\n } else {\n if (t) toastr.success(t(\"Common:PluginDisabled\"));\n this.deactivatePlugin(name);\n }",
+      "line_number": 1042,
+      "context": ");\n });\n \n if (t)\n toastr.success(\n enabled ? t(\"Common:PluginEnabled\") : t(\"Common:PluginDisabled\"),\n );\n } catch (e) {\n toastr.error(e as TData);\n \n await this.fetchUsersPlugins(false);",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/store/PluginStore.ts",
+      "line_number": 1042,
+      "context": ");\n });\n \n if (t)\n toastr.success(\n enabled ? t(\"Common:PluginEnabled\") : t(\"Common:PluginDisabled\"),\n );\n } catch (e) {\n toastr.error(e as TData);\n \n await this.fetchUsersPlugins(false);",
       "module": "/packages/client"
     }
   ],

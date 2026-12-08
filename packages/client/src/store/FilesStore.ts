@@ -81,6 +81,7 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
   setUserFilter,
@@ -1893,7 +1894,11 @@ class FilesStore {
       item.checked = true;
       item.format = null;
 
-      if (item.fileExst && item.viewAccessibility?.CanConvert) {
+      if (
+        item.fileExst &&
+        item.viewAccessibility?.CanConvert &&
+        !isTooLargeToConvert(item)
+      ) {
         if (isSpreadsheet(item.fileExst)) {
           sortedFiles.spreadsheets.push(item);
         } else if (isPresentation(item.fileExst)) {
@@ -1969,6 +1974,8 @@ class FilesStore {
       )
         return false;
 
+      if (isTooLargeToConvert(selected)) return false;
+
       return selected.viewAccessibility?.CanConvert;
     });
   }
@@ -2000,9 +2007,10 @@ class FilesStore {
 
   get hasRoomsToResetQuota() {
     const canResetCustomQuota = (item: TItem) => {
-      const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+      const { isDefaultQuotaSetForRoomType } =
+        this.authStore.currentQuotaStore;
 
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       if (item.providerKey) return false;
 
@@ -2017,10 +2025,11 @@ class FilesStore {
   }
 
   get hasRoomsToDisableQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
+    // A room of the AI section follows the AI Chat quota setting.
     const canDisableQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };
@@ -2033,10 +2042,10 @@ class FilesStore {
   }
 
   get hasRoomsToChangeQuota() {
-    const { isDefaultRoomsQuotaSet } = this.authStore.currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = this.authStore.currentQuotaStore;
 
     const canChangeQuota = (item: TItem) => {
-      if (!isDefaultRoomsQuotaSet) return false;
+      if (!isDefaultQuotaSetForRoomType(item.roomType)) return false;
 
       return item.security?.EditRoom;
     };

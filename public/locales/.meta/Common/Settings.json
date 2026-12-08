@@ -3,7 +3,7 @@
   "content": "Settings",
   "content_en_sha1_hash": "c7f73bb54d928922c3838bb789ee9fb8a5b1eb37",
   "created_at": "2025-05-19T21:30:48.587Z",
-  "updated_at": "2026-11-27T15:01:39.620Z",
+  "updated_at": "2026-12-07T07:47:33.619Z",
   "comment": {
     "text": "This is a label for a button or a title for a dialog, indicating a section or action related to configuration options.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/BillingSidebar/index.tsx",
-      "line_number": 146,
+      "line_number": 145,
       "context": "}, [t, navigate, visibleItems]);\n \n const onBack = isNotPaidPeriod\n ? () => navigate(\"/portal-settings/backup/data-backup\")\n : undefined;\n const backLabel = isNotPaidPeriod ? t(\"Common:Settings\") : undefined;\n \n return (\n <AppsSidebar\n groups={groups}\n activeId={activeId}",
       "module": "/packages/client"
     },
@@ -31,8 +31,14 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 783,
+      "line_number": 794,
       "context": "]);\n \n const currentTitle = React.useMemo(() => {\n if (isProfile) return t(\"Profile:MyProfile\");\n \n if (isSettingsPage) return t(\"Common:Settings\");\n \n if (getCategoryType(location) === CategoryType.Forms)\n return selectedFolder?.rootFolderType === FolderType.RoomTemplates\n ? t(\"Common:Templates\")\n : t(\"Common:Forms\");",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/getContextOptions.ts",
+      "line_number": 76,
+      "context": "const checked = isPluginRowChecked(row);\n \n if (hasPluginRowSettings(row, rights)) {\n options.push({\n key: \"plugin-settings\",\n label: t(\"Common:Settings\"),\n icon: PluginSettingsReactSvgUrl,\n onClick: () => actions.onSettings(row),\n });\n }",
       "module": "/packages/client"
     },
     {

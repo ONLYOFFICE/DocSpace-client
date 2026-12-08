@@ -43,6 +43,9 @@ export const isManager = (project: TAiProject) =>
 export const isOwner = (project: TAiProject) =>
   project.access === AiProjectAccess.Owner;
 
+export const hasByokProvider = (profile: object) =>
+  !!(profile as { byokProvider?: string | null }).byokProvider;
+
 /** Who may create projects and hold the owner / manager roles. */
 export const canManageProjects = (user?: {
   isOwner?: boolean;
@@ -104,19 +107,17 @@ export const savedProjectProfileId = (
 
 /**
  * Why a room of the agent form's room picker cannot be linked, or `null`
- * when it can: a Knowledge room while vectorization is off, or a room the
- * user may not manage - the server links only those, and refuses the whole
- * save over one that is not.
+ * when it can: only a Knowledge room while vectorization is off. Any role in
+ * a room, a Viewer included, is enough for the server to link it (server
+ * 0260cd9452). It refuses a room the user reads only through another agent,
+ * which nothing in the room tells apart from a Viewer's, so the picker
+ * offers it and the save reports the refusal.
  */
 export const roomLinkRefusal = (
-  room: { security?: { EditRoom?: boolean } | null },
   isKnowledge: boolean,
   vectorizationEnabled: boolean,
-): "vectorizationOff" | "noManageRights" | null => {
-  if (isKnowledge && !vectorizationEnabled) return "vectorizationOff";
-  if (!room.security?.EditRoom) return "noManageRights";
-  return null;
-};
+): "vectorizationOff" | null =>
+  isKnowledge && !vectorizationEnabled ? "vectorizationOff" : null;
 
 /**
  * Enter in the agent form's Tags field adds the typed tag (the tag dropdown

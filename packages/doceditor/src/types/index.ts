@@ -56,6 +56,7 @@ import type {
 } from "@onlyoffice/apps-ui-kit/selectors/Files/FilesSelector.types";
 import type {
   ConflictResolveType,
+  DeepLinkType,
   FilesSelectorFilterTypes,
   FolderType,
   StartFillingMode,
@@ -257,6 +258,8 @@ export type TResponse =
       hash?: string;
       shareKey?: string;
       deepLinkSettings?: number;
+      /** The signed-in user's own mode; set only on a phone while the portal mode is Choice. */
+      userDeepLinkMode?: DeepLinkType;
       baseSdkConfig?: TFrameConfig;
       /** Whether the connected Document Server can edit encrypted files. */
       docServiceEncryptionSupported?: boolean;
@@ -274,6 +277,8 @@ export type TResponse =
       hash?: string;
       shareKey?: string;
       deepLinkSettings?: number;
+      /** The signed-in user's own mode; set only on a phone while the portal mode is Choice. */
+      userDeepLinkMode?: DeepLinkType;
       baseSdkConfig?: TFrameConfig;
       /** False when the server refused an encrypted file for that reason. */
       docServiceEncryptionSupported?: false;

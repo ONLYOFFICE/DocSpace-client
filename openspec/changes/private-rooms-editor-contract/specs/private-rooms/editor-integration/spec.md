@@ -207,6 +207,17 @@ The editor SHALL send the mention notification of an encrypted file to the porta
 - **WHEN** a user mentions someone in a comment of a file that is not encrypted
 - **THEN** the notification request carries the comment text as before
 
+### Requirement: Crypto engine identifier and desktop key pair come from the user's key set
+The page SHALL take the crypto engine identifier of an encrypted file's editor configuration, and under the desktop application the key pair it hands over, from the key set it reads for the signed-in user, and SHALL take neither from the editor configuration of the server.
+
+#### Scenario: Desktop key pair comes from the loaded key set
+- **WHEN** the editor page runs in the desktop application and the key set of the user has been read
+- **THEN** the desktop application is given the public key, the sealed private key and the crypto engine id of the selected key of that set
+
+#### Scenario: Configuration without key pairs
+- **WHEN** the editor configuration of an encrypted file carries no key pair
+- **THEN** the keys reach the ready state, and the desktop application gets its key pair, as with one
+
 ## MODIFIED Requirements
 
 ### Requirement: DEK handed to the editor configuration
@@ -218,8 +229,8 @@ The editor SHALL pass the base64-encoded DEK, a crypto engine identifier and the
 - **AND** the document URL is unchanged and still references the encrypted blob
 
 #### Scenario: Engine id taken from the server
-- **WHEN** the server configuration lists key pairs with a crypto engine id
-- **THEN** that engine id is used; otherwise the client default is used
+- **WHEN** the key the page selected from the key set it read carries a crypto engine id
+- **THEN** that engine id is used; otherwise the entry carries none
 
 #### Scenario: Token handling
 - **WHEN** the server signs the editor configuration of an encrypted file

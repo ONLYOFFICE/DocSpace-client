@@ -89,7 +89,6 @@ const ITEMS = [
     path: "/billing/payment-method",
     icon: PaymentMethodReactSvgUrl,
     translationKey: "Common:PaymentMethod" as const,
-    hideWhenNotPaid: true,
   },
   {
     id: "billing-invoice-history",

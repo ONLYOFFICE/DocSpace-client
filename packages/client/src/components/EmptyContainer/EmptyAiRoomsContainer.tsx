@@ -39,6 +39,7 @@ import { inject, observer } from "mobx-react";
 
 import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
 import type { EmptyViewOptionsType } from "@onlyoffice/apps-ui-kit/components/empty-view";
+import type DialogsStore from "SRC_DIR/store/DialogsStore";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Events } from "@docspace/shared/enums";
 
@@ -77,8 +78,8 @@ type EmptyAiRoomsContainerProps = {
   vectorizationEnabled: boolean;
   canManage: boolean;
   isAdmin: boolean;
-  isWarningRoomsDialog: boolean;
-  setQuotaWarningDialogVisible: (visible: boolean) => void;
+  isWarningAIAgentsDialog: boolean;
+  setQuotaWarningDialogVisible: DialogsStore["setQuotaWarningDialogVisible"];
   selectedFolderId?: number | string | null;
 };
 
@@ -100,7 +101,7 @@ export const EmptyAiRoomsContainer = ({
   vectorizationEnabled,
   canManage,
   isAdmin,
-  isWarningRoomsDialog,
+  isWarningAIAgentsDialog,
   setQuotaWarningDialogVisible,
   selectedFolderId,
 }: EmptyAiRoomsContainerProps) => {
@@ -113,8 +114,9 @@ export const EmptyAiRoomsContainer = ({
   const standalone = !!aiNoAccessStores.standalone;
 
   const onCreate = () => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    if (isWarningAIAgentsDialog) {
+      setQuotaWarningDialogVisible(true, "aiAgents");
       return;
     }
     const event = new CustomEvent(Events.ROOM_CREATE, {
@@ -244,7 +246,7 @@ export default inject(
     vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
     canManage: canManageProjects(userStore.user),
     isAdmin: !!(userStore.user?.isOwner || userStore.user?.isAdmin),
-    isWarningRoomsDialog: currentQuotaStore.isWarningRoomsDialog,
+    isWarningAIAgentsDialog: currentQuotaStore.isWarningAIAgentsDialog,
     setQuotaWarningDialogVisible: dialogsStore.setQuotaWarningDialogVisible,
     selectedFolderId: selectedFolderStore.id,
   }),

@@ -3,7 +3,7 @@
   "content": "Skills",
   "content_en_sha1_hash": "e09212c7d3eaa769fbcf66f82a6263794e715931",
   "created_at": "2026-11-09T09:36:09.719Z",
-  "updated_at": "2026-11-27T15:01:39.805Z",
+  "updated_at": "2026-12-02T16:00:45.266Z",
   "comment": {
     "text": "Sidebar entry of the AI Chat section listing the Instructions rooms, whose files are the skills the chat uses. Short plural noun, no trailing punctuation.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/Details.utils.tsx",
-      "line_number": 550,
+      "line_number": 569,
       "context": "return null;\n if (\n \"roomType\" in this.item &&\n this.item.roomType === RoomsType.InstructionsRoom\n )\n return text(`${this.t(\"Common:Skills\")}: ${this.item.filesCount}`);\n if (\n \"roomType\" in this.item &&\n this.item.roomType === RoomsType.KnowledgeRoom\n )\n return text(`${this.t(\"Common:Files\")}: ${this.item.filesCount}`);",
       "module": "/packages/client"
     },
@@ -25,13 +25,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Body/RowsView/aiRowInfo.ts",
-      "line_number": 133,
-      "context": ": undefined;\n const values = (() => {\n switch (kind) {\n case \"skillSet\":\n return [\n `${t(\"Common:Skills\")}: ${item.filesCount ?? 0}`,\n usedBy,\n fileOwner,\n updatedDate,\n ];\n case \"knowledgeBase\":",
+      "line_number": 139,
+      "context": ": undefined;\n const values = (() => {\n switch (kind) {\n case \"skillSet\":\n return [\n `${t(\"Common:Skills\")}: ${item.filesCount ?? 0}`,\n usedBy,\n fileOwner,\n updatedDate,\n storage,\n ];",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Body/TableView/TableHeader.js",
-      "line_number": 371,
+      "line_number": 404,
       "context": "minWidth: 210,\n onClick: this.onRoomsFilter,\n },\n {\n key: \"SkillsSkillSets\",\n title: t(\"Common:Skills\"),\n enable: skillsSkillSetsColumnIsEnabled,\n resizable: true,\n onChange: this.onColumnChange,\n },\n {",
       "module": "/packages/client"
     },

@@ -609,6 +609,7 @@ export function dataReassignment(fromUserId, toUserId, deleteProfile) {
   });
 }
 
+/** @returns {Promise<import("../people/types").TTaskProgress | null>} */
 export function dataReassignmentProgress(id) {
   return request({
     method: "get",
@@ -1062,6 +1063,22 @@ export function setDefaultRoomQuota(enableQuota, defaultQuota) {
   const options = {
     method: "post",
     url: "/settings/roomquotasettings",
+    data,
+  };
+
+  return request(options);
+}
+
+// The default quota of the AI section rooms (AI projects, knowledge bases,
+// skill sets); read back as `aiAgentsQuota` of portal/payment/quota.
+export function setDefaultAIAgentQuota(enableQuota, defaultQuota) {
+  const data = {
+    enableQuota,
+    defaultQuota,
+  };
+  const options = {
+    method: "post",
+    url: "/settings/aiagentquotasettings",
     data,
   };
 

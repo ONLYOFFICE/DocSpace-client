@@ -298,6 +298,8 @@ const skillSetRoom = (set: SkillSetMock) => ({
   tags: [],
   mute: false,
   inRoom: true,
+  // The Info panel shows the storage of a skill set.
+  usedSpace: 35851,
   access: set.readOnly ? ACCESS_READ : ACCESS_OWNER,
   // A set holds its skills only: no folders.
   filesCount: set.skills.length,

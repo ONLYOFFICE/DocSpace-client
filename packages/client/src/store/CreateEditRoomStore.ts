@@ -87,6 +87,7 @@ import type OformsStore from "./OformsStore";
 import SelectedFolderStore from "./SelectedFolderStore";
 import TagsStore from "./TagsStore";
 import { ThirdPartyStore } from "./ThirdPartyStore";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
 
 class CreateEditRoomStore {
   roomParams: Nullable<TRoomParams> = null;
@@ -255,7 +256,9 @@ class CreateEditRoomStore {
       cb?: (room: TRoom) => void;
     },
   ) => {
-    const { isDefaultRoomsQuotaSet } = this.currentQuotaStore!;
+    // A room of the AI section follows the AI Chat quota setting.
+    const isDefaultQuotaSet =
+      this.currentQuotaStore!.isDefaultQuotaSetForRoomType(room.roomType);
     const { cover, clearCoverProps } = this.dialogsStore!;
     const { uploadedFile, getUploadedLogoData } = this.avatarEditorDialogStore!;
     const { changeRoomOwner, updateCurrentFolder } = this.filesActionsStore!;
@@ -318,7 +321,7 @@ class CreateEditRoomStore {
           enabled: false,
         },
       }),
-      ...(isDefaultRoomsQuotaSet &&
+      ...(isDefaultQuotaSet &&
         isQuotaChanged && {
           quota: +quotaLimit!,
         }),
@@ -559,7 +562,7 @@ class CreateEditRoomStore {
     } = this.filesActionsStore!;
     const { deleteThirdParty } = this.thirdPartyStore!;
     const { createRoom, selection, bufferSelection } = this.filesStore!;
-    const { isDefaultRoomsQuotaSet } = this.currentQuotaStore!;
+    const { isDefaultQuotaSetForRoomType } = this.currentQuotaStore!;
     const { cover, clearCoverProps } = this.dialogsStore!;
 
     const {
@@ -587,7 +590,9 @@ class CreateEditRoomStore {
     const thirdpartyAccount = storageLocation.thirdpartyAccount;
     const isThirdPartyRoom = isThirdparty && storageFolderId;
 
-    const quotaLimit = isDefaultRoomsQuotaSet && !isThirdparty ? quota : null;
+    // A room of the AI section follows the AI Chat quota setting.
+    const quotaLimit =
+      isDefaultQuotaSetForRoomType(type) && !isThirdparty ? quota : null;
 
     const tagsToAddList = tags.map((tag) => tag.name);
 
@@ -702,7 +707,15 @@ class CreateEditRoomStore {
         return toastr.error((room as unknown as { errorMsg: string }).errorMsg);
       }
 
-      this.dialogsStore!.setIsNewRoomByCurrentUser(true);
+      // A skill set or a knowledge base counts against the AI agents limit,
+      // whose count the server does not push over the socket: it is read
+      // again for the "almost exhausted" warning.
+      if (isAiHubRoomType(type)) {
+        this.dialogsStore!.setIsNewAIAgentByCurrentUser(true);
+        void this.currentQuotaStore!.fetchPortalQuota(true).catch(() => {});
+      } else {
+        this.dialogsStore!.setIsNewRoomByCurrentUser(true);
+      }
 
       // delete thirdparty account if not needed
       if (!isThirdparty && storageFolderId)

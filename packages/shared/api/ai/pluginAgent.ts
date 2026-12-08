@@ -37,10 +37,13 @@ import { authFetch } from "./index";
 
 /**
  * Whether the AI chat can build a plugin for the caller (`GET
- * api/2.0/ai/plugin-agent`): the installation runs a plugin agent and the
- * caller is the owner or a DocSpace admin. A portal whose AI service does not
- * know the route, a refusal and a failed request all read as "no": the
- * answer only decides whether building a plugin is offered.
+ * api/2.0/ai/plugin-agent`): the installation runs a plugin agent with plugins
+ * and their upload on. The owner or a DocSpace admin gets it to install for
+ * the portal. Any other member except a Guest gets it too, to install for
+ * themselves, when personal plugins are also on and the developer tools are
+ * not limited to admins. A portal whose AI service does not know the route,
+ * a refusal and a failed request all read as "no": the answer only decides
+ * whether building a plugin is offered.
  */
 export const getAiPluginAgentAvailable = async (): Promise<boolean> => {
   try {

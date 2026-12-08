@@ -36,7 +36,6 @@
 import BackupStore from "SRC_DIR/store/BackupStore";
 import SetupStore from "SRC_DIR/store/SettingsSetupStore";
 import SsoFormStore from "SRC_DIR/store/SsoFormStore";
-import PluginStore from "SRC_DIR/store/PluginStore";
 import FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import WebhooksStore from "SRC_DIR/store/WebhooksStore";
 import OAuthStore from "SRC_DIR/store/OAuthStore";
@@ -63,7 +62,6 @@ export interface DefaultHookSettingsPropsParams {
   authStore?: AuthStore;
   currentQuotaStore?: CurrentQuotasStore;
   ssoFormStore?: SsoFormStore;
-  pluginStore?: PluginStore;
   filesSettingsStore?: FilesSettingsStore;
   webhooksStore?: WebhooksStore;
   oauthStore?: OAuthStore;
@@ -86,7 +84,6 @@ export const createDefaultHookSettingsProps = ({
   authStore,
   currentQuotaStore,
   ssoFormStore,
-  pluginStore,
   filesSettingsStore,
   webhooksStore,
   oauthStore,
@@ -152,8 +149,6 @@ export const createDefaultHookSettingsProps = ({
     isSSOAvailable: currentQuotaStore?.isSSOAvailable,
     init: ssoFormStore?.init,
     isInit: ssoFormStore?.isInit,
-    isPluginsInit: pluginStore?.isInit,
-    updatePlugins: pluginStore?.updatePlugins,
     getConsumers: setup?.getConsumers,
     fetchAndSetConsumers: setup?.fetchAndSetConsumers,
     setInitSMTPSettings: setup?.setInitSMTPSettings,

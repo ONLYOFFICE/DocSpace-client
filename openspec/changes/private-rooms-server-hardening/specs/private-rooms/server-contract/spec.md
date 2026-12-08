@@ -63,15 +63,15 @@ The server SHALL list every stored write of a file's access entries in the file'
 - **THEN** no history entry and no audit event is recorded
 
 ### Requirement: Offboarding revokes private-room access
-For the B2B launch the server SHALL, when a user is deactivated, remove that user's wrapped file keys from every encrypted file and keep the user's membership and key pair. It SHALL refuse the deactivation of a user who owns a private room until the room has an owner with keys. A user activated again SHALL hold no file key until a member wraps the files for them.
+The server SHALL, when a user is deactivated, remove that user's wrapped file keys from every encrypted file and keep the user's membership and key pair. The People requests SHALL refuse to deactivate a user who owns a private room until the room has another owner; an account that a directory synchronization disables is not refused and loses its file keys the same way. A user activated again SHALL hold no file key until a member wraps the files for them.
 
 #### Scenario: Deprovisioned member
 - **WHEN** a member of private rooms is deactivated, by an administrator, in a status change of several users or by themselves
-- **THEN** the user's wrapped file keys are removed from every encrypted file in those rooms, the removal is in the audit trail, and the user stays among the members
+- **THEN** the user's wrapped file keys are removed from every encrypted file in those rooms, the removal of the keys the user held is in the audit trail, and the user stays among the members
 
 #### Scenario: Deprovisioned owner
 - **WHEN** the owner of a private room is deactivated while still its owner
-- **THEN** the deactivation is refused with a reason of its own and nothing changes
+- **THEN** the deactivation is refused with 403 and `ASC.Files.Core.Helpers.PrivateRoomOwnershipException` in `error.type`, nothing changes, and in a status change of several users nobody is deactivated
 
 #### Scenario: Owner after the room has passed on
 - **WHEN** the former owner is deactivated after the room has passed to a user with keys
@@ -174,21 +174,6 @@ The server SHALL replace only the user's encryption key record when the user's k
 #### Scenario: User with a linked sign-in provider deletes a key
 - **WHEN** a user whose account is linked to a sign-in provider deletes an encryption key
 - **THEN** the key is removed and the provider link stays
-
-### Requirement: No external or invitation links on a private room
-The server SHALL refuse with 403 to create or update an external link or an invitation link with any access on a private room, active or archived, or on a folder or file inside one, so that a private room is reached through membership only. Revoking a link that exists SHALL stay possible.
-
-#### Scenario: External link requested
-- **WHEN** a room manager requests an external link for a private room
-- **THEN** the server refuses the request with 403 and the room has no external link
-
-#### Scenario: Invitation link requested
-- **WHEN** a room manager requests an invitation link for a private room
-- **THEN** the server refuses the request with 403 and no link is created
-
-#### Scenario: Link revoked
-- **WHEN** a room manager sets the access of a link that a private room still holds to none
-- **THEN** the request is accepted and the link is removed
 
 ### Requirement: Room-level copies of a private room are refused
 The server SHALL refuse to duplicate a private room, to save it as a room template (403) and to export its index, and SHALL report the copy, duplicate, index-export, AI chat and vectorization rights as unavailable on a private room and on every file and folder inside it, whether the room is active or archived, because each of them carries the room's structure, titles or content outside the room.
@@ -392,33 +377,6 @@ The server SHALL deny the copy right on a private room, on a file inside it and 
 - **WHEN** the owner, a room manager, a content creator or an editor lists the encrypted files of an archived private room
 - **THEN** each file reports the copy right as false, as it does editing, renaming, moving and deleting
 
-### Requirement: Owner change requires the new owner's keys
-The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and SHALL refuse with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included; the missing files are read through the missing-file-keys request. The reassignment of a deleted user's rooms SHALL leave no private room with an owner who cannot open its files.
-
-#### Scenario: New owner without keys
-- **WHEN** ownership of a private room is given to a user without keys
-- **THEN** the change is refused with 403
-
-#### Scenario: New owner with keys
-- **WHEN** ownership is given to a user with keys who holds an access entry on every encrypted file
-- **THEN** the room owner changes
-
-#### Scenario: New owner missing entries
-- **WHEN** ownership is given to a user with keys who lacks an access entry on an encrypted file, in the room or in a subfolder
-- **THEN** the server answers 409 and the owner stays, until the entry is written and the change is asked again
-
-#### Scenario: Room without encrypted files
-- **WHEN** ownership of a private room holding plain files only is given to a user with keys
-- **THEN** the room owner changes
-
-#### Scenario: Previous owner without keys
-- **WHEN** an owner whose own key set is empty gives the room to a user with keys
-- **THEN** the change is refused with 403, since the share the previous owner gets in exchange passes the same key check as any new share
-
-#### Scenario: Rooms of a deleted user
-- **WHEN** the rooms of a user being deleted are reassigned to a user who lacks entries or has no keys at all
-- **THEN** no private room is left owned by a user who cannot open its files
-
 ### Requirement: Audit log scope for private rooms
 The server SHALL write audit events for key envelope creation, update and deletion, for every stored file access-entry write (actor, file, the recipients whose entries were stored) and for every member revocation from a private room.
 
@@ -458,7 +416,7 @@ The server SHALL NOT include the plaintext title of a private room or of its fol
 - **THEN** they carry its title
 
 ### Requirement: Private room creation requires keys
-The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and SHALL refuse with 400 the private flag on a room created on third-party storage, with or without keys, and on the AI hub room types (Knowledge, Instructions and AI project rooms). It SHALL otherwise store the room with the requested room type and the private setting.
+The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and SHALL refuse the flag with 400 on third-party storage, on the AI hub room types, on an AI agent, on the public and the form-filling room types, and on a room made from a template. It SHALL otherwise store the room with the requested room type and the private setting.
 
 #### Scenario: Caller without keys
 - **WHEN** a user without encryption keys creates a private room
@@ -482,7 +440,11 @@ The server SHALL refuse with 403 a room creation request that sets the private f
 
 #### Scenario: AI agent created as private
 - **WHEN** a user with encryption keys creates an AI agent with the private flag while the Document Server encrypts
-- **THEN** the server refuses the request with 400 and creates no agent, once decision 8 confirms the refusal the server proposes
+- **THEN** the server refuses the request with 400 and creates no agent
+
+#### Scenario: Room made from a template as private
+- **WHEN** a room is created from a template with the private flag
+- **THEN** the server answers 400 and creates no room
 
 #### Scenario: Public or form-filling room created as private
 - **WHEN** a room creation request sets the private flag with the public or the form-filling room type, whose rooms exist through an external link

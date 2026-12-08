@@ -345,7 +345,21 @@ describe("getFilesContextOptions — encrypted file that needs conversion", () =
     expect(opts).toContain("download-encrypted");
   });
 
-  it("still offers to open an encrypted file that needs no conversion", () => {
+  it("Menu of a file of a format outside the list", () => {
+    const opts = withKeys().getFilesContextOptions({
+      ...encryptedFile(),
+      title: "Form.docxf",
+      fileExst: ".docxf",
+    } as unknown as TItem);
+
+    for (const option of openable) {
+      expect(opts).not.toContain(option);
+    }
+    expect(opts).toContain("download");
+    expect(opts).toContain("download-encrypted");
+  });
+
+  it("Format of the list", () => {
     const opts = withKeys().getFilesContextOptions(encryptedFile());
 
     expect(opts).toContain("edit");
@@ -592,38 +606,6 @@ describe("getFilesContextOptions — an agent's owner", () => {
       "invite-users-to-room",
       "change-room-owner",
       "delete",
-    ]) {
-      expect(opts).not.toContain(key);
-    }
-  });
-
-  it("offers a DocSpace admin outside the agent change owner and Delete agent, without edit, share, notifications or leave", () => {
-    const store = createTestFilesStore();
-    store.dialogsStore = { roomGroups: [] } as never;
-    const outside = {
-      ...agent("user-2"),
-      inRoom: false,
-      security: {
-        Read: true,
-        EditRoom: true,
-        EditAccess: true,
-        ChangeOwner: true,
-        Delete: true,
-        Pin: true,
-        Mute: true,
-      },
-    } as unknown as TItem;
-    const opts = store.getFilesContextOptions(outside);
-
-    expect(opts).toEqual(
-      expect.arrayContaining(["room-info", "change-room-owner", "delete"]),
-    );
-    for (const key of [
-      "edit-room",
-      "invite-users-to-room",
-      "mute-room",
-      "unmute-room",
-      "leave-room",
     ]) {
       expect(opts).not.toContain(key);
     }

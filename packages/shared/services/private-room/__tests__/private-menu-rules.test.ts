@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   getEncryptedFileWithheld,
+  getEncryptedOpenRefusal,
   PRIVATE_FOLDER_WITHHELD,
   PRIVATE_ROOM_WITHHELD,
   withheldMenuKeys,
@@ -33,11 +34,57 @@ describe("private menu rules", () => {
     expect([...withheld].sort()).toEqual([...ALWAYS_FOR_ENCRYPTED_FILES].sort());
   });
 
-  it("an encrypted file that opens only after a server conversion cannot be opened", () => {
-    const withheld = getEncryptedFileWithheld({ mustConvert: true, hasKeys: true });
+  it("Menu of a file of a format outside the list: no entry opens it, download stays", () => {
+    const withheld = getEncryptedFileWithheld({ notOpenable: true, hasKeys: true });
 
     expect(withheld.has("open")).toBe(true);
     expect(withheld.has("download")).toBe(false);
+  });
+
+  describe("Only formats the editor opens encrypted are opened", () => {
+    const LIST = [".docx", ".pdf"];
+
+    it("Legacy format in a private room", () => {
+      expect(
+        getEncryptedOpenRefusal(
+          { fileExst: ".odt", viewAccessibility: { MustConvert: true, WebEdit: true } },
+          [".odt", ...LIST],
+        ),
+      ).toBe("convert");
+    });
+
+    it("Format outside the list that needs no conversion", () => {
+      expect(
+        getEncryptedOpenRefusal(
+          { fileExst: ".docxf", viewAccessibility: { WebEdit: true, WebView: true } },
+          LIST,
+        ),
+      ).toBe("format");
+    });
+
+    it("Format of the list", () => {
+      expect(
+        getEncryptedOpenRefusal(
+          { fileExst: ".DOCX", viewAccessibility: { WebView: true } },
+          LIST,
+        ),
+      ).toBeNull();
+    });
+
+    it("Image in a private room", () => {
+      expect(
+        getEncryptedOpenRefusal({ fileExst: ".png", viewAccessibility: {} }, LIST),
+      ).toBeNull();
+    });
+
+    it("List not loaded: no document opens", () => {
+      expect(
+        getEncryptedOpenRefusal(
+          { fileExst: ".docx", viewAccessibility: { WebEdit: true } },
+          undefined,
+        ),
+      ).toBe("format");
+    });
   });
 
   it("User without keys: neither opening nor download is offered", () => {

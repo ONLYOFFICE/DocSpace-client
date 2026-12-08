@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Älä näytä peruutusilmoitusta enää",
+  "ConfigureFileOpeningDescription": "Valitse, miten haluat avata toimistotiedostot, kun käsittelet niitä mobiiliselaimessa.",
   "DefaultHomepage": "Oletusetusivu",
   "GroupByRooms": "Ryhmittele huoneittain",
   "OpenSameTab": "Avaa editorit samassa välilehdessä",

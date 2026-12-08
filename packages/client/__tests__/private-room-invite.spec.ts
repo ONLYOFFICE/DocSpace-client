@@ -393,7 +393,7 @@ test.describe("Private room — invite entry point", () => {
     return { release, keyHolders, passphrase, countCarolAsMember };
   };
 
-  test("Re-encryption aborted: the panel is closed", async ({
+  test("Re-encryption goes on after the panel closed", async ({
     page,
     mockRequest,
     baseUrl,
@@ -406,9 +406,9 @@ test.describe("Private room — invite entry point", () => {
     );
     expect(keyHolders()).toEqual([TEST_USER_ID]);
 
-    const panel = page.getByRole("dialog", { name: "Invite", exact: true });
-    await panel.getByRole("button", { name: "Close" }).click();
-    await expect(panel).toBeHidden();
+    await expect(
+      page.getByRole("dialog", { name: "Invite", exact: true }),
+    ).toBeHidden();
     release();
 
     await expect
@@ -442,7 +442,7 @@ test.describe("Private room — invite entry point", () => {
     ).toContainText("Access pending", { timeout: 15000 });
   });
 
-  test("Mixed invitation: the panel lists the invited member and the one without keys, and invites the latter again", async ({
+  test("Mixed invitation: the panel closes and a toast names the invitee without keys", async ({
     page,
     mockRequest,
     baseUrl,
@@ -519,52 +519,20 @@ test.describe("Private room — invite entry point", () => {
     await page.getByTestId("invite_panel_send_button").click();
     await unlockIfPrompted(page, passphrase);
 
-    await expect(page.getByTestId("invite_panel_result")).toBeVisible({
+    await expect(page.locator("#invite_panel_modal")).toBeHidden({
       timeout: 30000,
-    });
-    await expect(page.getByTestId("invite_panel_result_granted")).toContainText(
-      CAROL.displayName,
-    );
-    await expect(page.getByTestId("invite_panel_result_refused")).toContainText(
-      DAN.displayName,
-    );
-    await test.step("Re-encryption completes", async () => {
-      await expect(
-        // The upload of the file is still listed, so the indicator counts both.
-        page.getByRole("progressbar", { name: "Processes: 2" }),
-      ).toBeVisible();
     });
     await test.step("Reason shown once", async () => {
       await expect(
         page.getByRole("alert").filter({ hasText: DAN.displayName }),
-      ).toHaveCount(0);
-    });
-    await test.step("Result shown", async () => {
-      const result = page.getByRole("region", { name: "Invitation results" });
-      await expect(result).toBeFocused();
-      await expect(
-        result.getByRole("region", { name: "Invited", exact: true }),
-      ).toContainText(CAROL.displayName);
-    });
-    await test.step("Result with a skipped invitee", async () => {
-      await expect(
-        page.getByRole("region", { name: "Not invited" }),
-      ).toContainText(DAN.displayName);
+      ).toHaveCount(1, { timeout: 30000 });
     });
     const storedFile = filesHandle.current!.getFiles()[0];
     expect(storedFile.fileKeys.map((k) => String(k.userId)).sort()).toEqual(
       [CAROL.id, TEST_USER_ID].sort(),
     );
-
-    await page.getByTestId("invite_panel_invite_again_button").click();
-
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
-    await expect(page.getByTestId("invite_panel_send_button")).toBeVisible();
-    const panel = page.locator("#invite_panel_modal");
-    await expect(panel.getByText(DAN.displayName)).toBeVisible();
-    await expect(panel.getByText(CAROL.displayName)).toHaveCount(0);
   });
-  test("Mixed invitation: the panel names the invitee left out before the grant and shares the files with the one it added", async ({
+  test("Mixed invitation: a toast names the invitee left out before the grant and the files are shared with the one added", async ({
     page,
     mockRequest,
     baseUrl,
@@ -640,19 +608,25 @@ test.describe("Private room — invite entry point", () => {
     await page.getByTestId("invite_panel_send_button").click();
     await unlockIfPrompted(page, passphrase);
 
-    await expect(page.getByTestId("invite_panel_result")).toBeVisible({
+    await expect(page.locator("#invite_panel_modal")).toBeHidden({
       timeout: 30000,
     });
-    await expect(page.getByTestId("invite_panel_result_granted")).toContainText(
-      CAROL.displayName,
-    );
     // The invitees are verified before the security update: Dan has no key,
     // so he is left out of it and named as not invited, with the sentence a
     // refusal of the server would get.
-    await expect(page.getByTestId("invite_panel_result_refused")).toContainText(
-      DAN.displayName,
-    );
-    await expect(page.getByTestId("invite_panel_result_skipped")).toHaveCount(0);
+    await expect(
+      page.getByRole("alert").filter({ hasText: DAN.displayName }),
+    ).toContainText("Not invited", { timeout: 30000 });
+    await expect
+      .poll(
+        () =>
+          filesHandle
+            .current!.getFiles()[0]
+            .fileKeys.map((k) => String(k.userId))
+            .sort(),
+        { timeout: 30000 },
+      )
+      .toEqual([CAROL.id, TEST_USER_ID].sort());
     const storedFile = filesHandle.current!.getFiles()[0];
     expect(storedFile.fileKeys.map((k) => String(k.userId)).sort()).toEqual(
       [CAROL.id, TEST_USER_ID].sort(),
@@ -660,7 +634,7 @@ test.describe("Private room — invite entry point", () => {
   });
 });
 
-// Spec: private-rooms/room-membership, "The invitation result is readable".
+// Spec: private-rooms/room-membership, "The reasons kept in the invite form are readable".
 test.describe("Private room — the invite panel waits for its room", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
@@ -734,7 +708,7 @@ test.describe("Private room — the invite panel waits for its room", () => {
   });
 });
 
-test.describe("Private room — invitation result is readable", () => {
+test.describe("Private room — reasons kept in the invite form are readable", () => {
   test.use({ locale: "en-US", timezoneId: "UTC" });
 
   test.beforeEach(({ mockRequest }) => {
@@ -882,47 +856,6 @@ test.describe("Private room — invitation result is readable", () => {
   };
 
   for (const colorScheme of ["light", "dark"] as const) {
-    test(`Invitee left out and files not shared in the ${colorScheme} theme`, async ({
-      page,
-      mockRequest,
-      baseUrl,
-    }) => {
-      test.slow();
-      await page.emulateMedia({ colorScheme });
-      await inviteWithFailingKeyWrites(page, mockRequest, baseUrl, [0, 1]);
-
-      const pending = page.getByTestId("invite_panel_result_pending");
-      const refused = page.getByTestId("invite_panel_result_refused");
-      await expect(pending).toBeVisible({ timeout: 30000 });
-      await expect(refused).toContainText(DAN.displayName);
-
-      const names = await textStyle(pending.getByText(CAROL.displayName));
-      for (const [label, text] of [
-        [
-          "files not shared",
-          pending.getByText(/could not be made available|Failed to share/),
-        ],
-        ["invitee left out", refused.getByText(DAN.displayName)],
-      ] as const) {
-        const style = await textStyle(text);
-        expect(
-          contrastOf(style.colour, style.background),
-          `${label}: ${style.colour} on ${style.background}`,
-        ).toBeGreaterThanOrEqual(4.5);
-        expect(style.size, `${label} size`).toBeGreaterThanOrEqual(
-          names.size,
-        );
-      }
-      await expectElementScreenshot(
-        page.locator("#invite_panel_modal").getByRole("dialog"),
-        [
-          "desktop",
-          "private-room-invite",
-          `invite-result-${colorScheme}.png`,
-        ],
-      );
-    });
-
     test(`Reasons kept in the invite form in the ${colorScheme} theme`, async ({
       page,
       mockRequest,

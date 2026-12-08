@@ -19,6 +19,13 @@ The Agents entry (`Common:Agents`) of the sidebar SHALL open the list of agents,
 - **WHEN** a DocSpace admin who is a member of one of five agents opens Agents
 - **THEN** all five are listed
 
+### Requirement: Filter of the Agents list
+The filter of the Agents list SHALL offer the groups of the rooms filter except the room type: Owners (`Common:Owners`), Contacts (`Common:Contacts`), Tags (`Common:Tags`) when the portal has tags, and Third-party resource (`Common:ThirdPartyResource`) when a third-party storage is connected. It SHALL NOT offer a group for the skill sets or the knowledge bases linked to an agent: the list is not narrowed by them.
+
+#### Scenario: Agent with a skill set and a knowledge base
+- **WHEN** a room admin links a skill set and a knowledge base to an agent and opens the filter of the Agents list
+- **THEN** the filter offers Owners and Contacts, and no group for skill sets, knowledge bases or the room type
+
 ### Requirement: My agents and Templates tabs
 Over the filter the Agents list SHALL show two tabs, "My agents" (`Common:MyAgents`), selected by default, and "Templates" (`Common:Templates`). Both SHALL stay on the list's address, keep its title and sidebar entry, and be read from the address, so the choice survives a reload. While the section loads the tabs SHALL be drawn as a skeleton, as the header and the filter are.
 
@@ -147,15 +154,11 @@ The Skill sets and Knowledge bases rows of a card SHALL each name the linked roo
 - **THEN** the agent cards are drawn at their own height, with no row overlapping the next
 
 ### Requirement: Open chat from a card
-The "Open chat" button of a card SHALL open the agent's page on its chat. It SHALL be shown only on agents the user is a member of.
+The "Open chat" button of a card SHALL open the agent's page on its chat.
 
 #### Scenario: Member
 - **WHEN** a Member clicks "Open chat" on the card of "Legal Reviewer"
 - **THEN** the page of "Legal Reviewer" opens with its chat
-
-#### Scenario: DocSpace admin outside the agent
-- **WHEN** a DocSpace admin looks at the card of an agent they are not a member of
-- **THEN** the card has no "Open chat" button
 
 ### Requirement: Agent description
 An agent SHALL have an optional plain-text description. It SHALL be entered in the agent's create and edit form, shown on the agent's card and on the Details tab of its Info panel. An agent without one SHALL show no description on its card and no Description section on Details.

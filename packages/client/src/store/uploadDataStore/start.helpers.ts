@@ -35,10 +35,23 @@
 
 import { runInAction } from "mobx";
 import uniqueid from "lodash/uniqueId";
-import { checkIsFileExist, getFolderInfo } from "@docspace/shared/api/files";
+import {
+  checkIsFileExist,
+  getFolder,
+  getFolderInfo,
+} from "@docspace/shared/api/files";
+import FilesFilter from "@docspace/shared/api/files/filter";
+import type { TFolder } from "@docspace/shared/api/files/types";
+
+import { getVersionTarget } from "SRC_DIR/helpers/versionTarget";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
-import { RoomsType } from "@docspace/shared/enums";
+import {
+  FileStatus,
+  FilterType,
+  RoomsType,
+  SortByFieldName,
+} from "@docspace/shared/enums";
 import { requireUnlock } from "@docspace/shared/services/encryption/secret-storage";
 import i18n from "../../i18n";
 import {
@@ -398,6 +411,31 @@ export function keepBothPrivateNamesImpl(
   });
 }
 
+async function findVersionTarget(
+  folderId: number | string,
+  title: string,
+  folderInfo: TFolder,
+) {
+  if (folderInfo.providerItem || folderInfo.providerKey) return null;
+
+  const filter = FilesFilter.getDefault({ pageCount: 100 });
+  filter.search = title.replace(/\.[^.]+$/, "") || title;
+  filter.filterType = FilterType.FilesOnly;
+  filter.withSubfolders = false;
+  filter.sortBy = SortByFieldName.CreationDate;
+  filter.sortOrder = "ascending";
+
+  try {
+    const { files } = await getFolder(folderId, filter);
+    return getVersionTarget(
+      files.filter((f) => String(f.folderId) === String(folderId)),
+      title,
+    );
+  } catch {
+    return null;
+  }
+}
+
 export async function handleUploadConflictsImpl(
   self: UploadDataStore,
   t: TTranslation,
@@ -433,12 +471,36 @@ export async function handleUploadConflictsImpl(
       conflicts.push({ title, isFile: true });
     });
 
+    const versionTarget =
+      conflicts.length === 1 && privateRenames.length === 0
+        ? await findVersionTarget(
+            toFolderId!,
+            (conflicts[0] as { title: string }).title,
+            folderInfo,
+          )
+        : null;
+
     if (conflicts.length > 0) {
+      const conflictTitles = new Set(
+        conflicts.map((c) => (typeof c === "string" ? c : c.title)),
+      );
+      const editingTitles = (self.filesStore.files ?? [])
+        .filter(
+          (f) =>
+            String(f.folderId) === String(toFolderId) &&
+            conflictTitles.has(f.title) &&
+            ((f.fileStatus ?? 0) & FileStatus.IsEditing) ===
+              FileStatus.IsEditing,
+        )
+        .map((f) => f.title);
+
       self.setConflictDialogData(conflicts, {
         isUploadConflict: true,
         newUploadData: uploadData,
         folderTitle: folderInfo.title,
         ...(privateRenames.length > 0 && { privateRenames }),
+        ...(editingTitles.length > 0 && { editingTitles }),
+        ...(versionTarget && { versionTarget }),
       });
     } else {
       self.handleUploadAndOptionalConversion(uploadData, t, true);

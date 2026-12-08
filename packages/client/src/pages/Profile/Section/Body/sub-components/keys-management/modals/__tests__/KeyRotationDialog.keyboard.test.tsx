@@ -141,7 +141,7 @@ describe("KeyRotationDialog", () => {
     expect(confirmation).toHaveTextContent("Common:UnsavedChanges");
     expect(
       within(confirmation as HTMLElement).getByRole("button", {
-        name: "Common:CloseMenu",
+        name: "Common:CloseButton",
       }),
     ).toBeInTheDocument();
   });

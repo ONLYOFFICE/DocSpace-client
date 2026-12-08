@@ -61,7 +61,8 @@ export const getCrashReport = (
     localStorage: lsObject,
     reportTime,
     deviceInfo: deviceDetect(window.navigator.userAgent),
-    errorUrl: window.location.href,
+    // Spec: private-rooms/encryption-core, "The page of a visitor keeps the secret of a link to the address"
+    errorUrl: `${window.location.origin}${window.location.pathname}${window.location.search}`,
   };
 
   return report;

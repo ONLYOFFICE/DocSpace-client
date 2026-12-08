@@ -54,9 +54,7 @@ import { getMarkdownEdit, type TMarkdownAction } from "./markdown";
 import styles from "./EditSkillDialog.module.scss";
 
 // CodeMirror is loaded with the form, not with the panels.
-const SkillEditor = React.lazy(
-  () => import("../GenerateSkillDialog/SkillEditor"),
-);
+const SkillEditor = React.lazy(() => import("./SkillEditor"));
 
 type SkillFormProps = {
   /** The skill's name: the file's title, which gives the command. */

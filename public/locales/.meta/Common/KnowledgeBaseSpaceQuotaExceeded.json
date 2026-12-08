@@ -1,0 +1,29 @@
+{
+  "key_path": "KnowledgeBaseSpaceQuotaExceeded",
+  "content": "Knowledge base space quota exceeded ({{size}}).",
+  "content_en_sha1_hash": "3ad7f4a4c5df10402b2599e4b33f47b4f4926825",
+  "created_at": "2026-12-01T10:43:55.623Z",
+  "updated_at": "2026-12-01T11:28:31.371Z",
+  "comment": {
+    "text": "Error toast shown when files dropped or picked for upload into a knowledge base do not fit in its remaining storage quota; {{size}} is the knowledge base's quota with units (for example 100 MB).",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:45:35.021Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/store/filesActionsStore/selection.helpers.ts",
+      "line_number": 301,
+      "context": "// as a room.\n const error =\n roomType === RoomsType.InstructionsRoom\n ? t(\"Common:SkillSetSpaceQuotaExceeded\", { size })\n : roomType === RoomsType.KnowledgeRoom\n ? t(\"Common:KnowledgeBaseSpaceQuotaExceeded\", { size })\n : roomType === RoomsType.AiProjectRoom\n ? t(\"Common:AgentSpaceQuotaExceeded\", { size })\n : t(\"Common:RoomSpaceQuotaExceeded\", { size });\n throw new Error(error);\n }",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

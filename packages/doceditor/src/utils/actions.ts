@@ -35,6 +35,7 @@
 
 "use server";
 
+import { cache } from "react";
 import { headers } from "next/headers";
 
 import { createRequest } from "@docspace/shared/utils/next-ssr-helper";
@@ -396,8 +397,18 @@ export async function getSettings(share?: string) {
   }
 }
 
-/** The files settings of the portal; undefined when they cannot be read. */
+/**
+ * The files settings of the portal; undefined when they cannot be read.
+ * Memoized for one server request: opening a file may need them twice (the
+ * encryption check in `getData`, the personal deep link mode in the page), and
+ * both readers get one GET. React.cache is scoped to the request, so nothing
+ * is shared between users.
+ */
 export async function getFilesSettings(share?: string) {
+  return loadFilesSettings(share);
+}
+
+const loadFilesSettings = cache(async (share?: string) => {
   logger.debug("Start GET /files/settings");
 
   try {
@@ -421,7 +432,7 @@ export async function getFilesSettings(share?: string) {
   } catch (error) {
     logger.error(`Error in getFilesSettings: ${error}`);
   }
-}
+});
 
 export const checkIsAuthenticated = async () => {
   logger.debug("Start GET /authentication");

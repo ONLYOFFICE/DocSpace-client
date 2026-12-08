@@ -3,7 +3,7 @@
   "content": "Access rights changed",
   "content_en_sha1_hash": "cdefb979afa2c5e08443d77985f7b5d925f6b122",
   "created_at": "2025-10-03T13:19:11.191Z",
-  "updated_at": "2026-11-27T15:01:39.818Z",
+  "updated_at": "2026-12-07T07:47:33.728Z",
   "comment": {
     "text": "This is a toast message confirming that a user's access permissions to a document or room have been successfully updated.",
     "is_auto": true,
@@ -25,8 +25,8 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(private)/_components/members/PrivateMemberUser.tsx",
-      "line_number": 186,
-      "context": "invitations: [{ id: userId, access: option.access }],\n notify: true,\n sharingMessage: \"\",\n force: false,\n });\n toastr.success(t(\"Common:AccessRightsChanged\"));\n onRoleChanged?.();\n } catch (error) {\n // Spec: private-rooms/sdk-surface, \"SDK explains a refused access change in a private room\"\n toastr.error(\n isAccessChangeRefused(error)",
+      "line_number": 188,
+      "context": "invitations: [{ id: userId, access: option.access }],\n notify: true,\n sharingMessage: \"\",\n force: false,\n });\n toastr.success(t(\"Common:AccessRightsChanged\"));\n onRoleChanged?.();\n } catch (error) {\n toastr.error(getEncryptionErrorMessage(t, error));\n } finally {\n setIsRoleChanging(false);",
       "module": "/packages/sdk"
     },
     {

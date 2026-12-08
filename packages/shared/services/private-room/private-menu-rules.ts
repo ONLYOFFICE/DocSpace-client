@@ -85,19 +85,43 @@ export const ENCRYPTED_FILE_WITHHELD: ReadonlySet<TPrivateMenuIntent> = new Set(
   ],
 );
 
+/**
+ * Why the editor does not open an encrypted file: its format needs a server
+ * conversion, or the editor does not open it encrypted. Null for a file the
+ * editor opens and for one it never opens (media, archives).
+ * Spec: private-rooms/file-operations, "Only formats the editor opens encrypted are opened".
+ */
+export const getEncryptedOpenRefusal = (
+  file: {
+    fileExst?: string;
+    viewAccessibility?: {
+      MustConvert?: boolean;
+      WebEdit?: boolean;
+      WebView?: boolean;
+    };
+  },
+  extsWebEncrypt: readonly string[] | undefined,
+): "convert" | "format" | null => {
+  const access = file.viewAccessibility;
+  if (access?.MustConvert) return "convert";
+  if (!access?.WebEdit && !access?.WebView) return null;
+  return extsWebEncrypt?.includes((file.fileExst ?? "").toLowerCase())
+    ? null
+    : "format";
+};
+
 /** Withheld for an encrypted file, given whether it can be opened at all. */
 export const getEncryptedFileWithheld = ({
-  mustConvert,
+  notOpenable,
   hasKeys,
 }: {
-  /** The file opens only after a server conversion. */
-  mustConvert?: boolean;
+  /** The editor does not open the file, see getEncryptedOpenRefusal. */
+  notOpenable?: boolean;
   /** The user has an encryption key on the server. */
   hasKeys: boolean;
 }): ReadonlySet<TPrivateMenuIntent> => {
   const withheld = new Set<TPrivateMenuIntent>(ENCRYPTED_FILE_WITHHELD);
-  // Conversion runs on the server, which only ever holds the ciphertext.
-  if (mustConvert || !hasKeys) withheld.add("open");
+  if (notOpenable || !hasKeys) withheld.add("open");
   if (!hasKeys) withheld.add("download");
   return withheld;
 };

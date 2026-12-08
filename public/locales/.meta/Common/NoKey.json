@@ -3,7 +3,7 @@
   "content": "No key",
   "content_en_sha1_hash": "38878b052a56f7c2d14a9f05cff59b9d40d58023",
   "created_at": "2026-05-24T17:27:33.577Z",
-  "updated_at": "2026-11-27T15:01:39.762Z",
+  "updated_at": "2026-12-07T07:47:33.689Z",
   "comment": {
     "text": "Badge label shown when the encryption keys list is empty.",
     "is_auto": true,
@@ -12,16 +12,40 @@
   },
   "usage": [
     {
+      "file_path": "/packages/client/src/components/panels/InvitePanel/sub-components/InviteInput.js",
+      "line_number": 455,
+      "context": "[styles.isInfo]: true,\n })}\n title={t(\"Common:NoEncryptionKeyMarkHint\")}\n dataTestId=\"invite_search_item_no_key\"\n >\n {t(\"Common:NoKey\")}\n </Text>\n ) : null}\n </DropDownItem>\n );\n };",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/components/panels/InvitePanel/sub-components/MissingKeyLine.tsx",
+      "line_number": 47,
+      "context": "import styles from \"../InvitePanel.module.scss\";\n \n // Spec: private-rooms/room-membership, \"A selected invitee without a key carries the reason under the name\"\n const MissingKeyLine = ({ email }: { email?: string }) => {\n const { t } = useTranslation([\"Common\"]);\n const reason = t(\"Common:NoKey\");\n \n return (\n <div\n className={styles.missingKeyLine}\n data-testid=\"invite_item_no_key\"",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/client/src/components/panels/InvitePanel/useMissingKeyMarks.ts",
-      "line_number": 98,
+      "line_number": 140,
       "context": "}\n }),\n );\n \n const mark: TMark = {\n label: t(\"Common:NoKey\"),\n description: t(\"Common:NoEncryptionKeyMarkHint\"),\n };\n const marks: Record<string, TMark> = {};\n for (const id of ids) if (known.get(id) === false) marks[id] = mark;\n return marks;",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 342,
-      "context": "if (!key) {\n return (\n <div className={styles.noKeys}>\n <Badge\n label={t(\"Common:NoKey\")}\n backgroundColor={KEY_STATUS_BADGE_COLORS.noKey.background}\n color={KEY_STATUS_BADGE_COLORS.noKey.text}\n maxWidth=\"none\"\n />\n <Text fontSize=\"13px\" color={globalColors.gray}>",
+      "line_number": 362,
+      "context": "<div className={styles.keysListHeading}>\n <Text fontSize=\"16px\" fontWeight={700} lineHeight=\"22px\">\n {t(\"Common:EncryptionKeys\")}\n </Text>\n <Badge\n label={t(\"Common:NoKey\")}\n backgroundColor={getKeyStatusBadgeBackground(\"noKey\", isBase)}\n maxWidth=\"none\"\n />\n </div>\n <div className={styles.noKeyBlock} data-testid=\"keys_no_key_block\">",
       "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(private)/_components/members/PrivateMemberUser.tsx",
+      "line_number": 313,
+      "context": "className={styles.userSubtitle}\n fontWeight={600}\n title={t(\"Common:NoEncryptionKeyMarkHint\")}\n dataTestId=\"private_member_no_key\"\n >\n {t(\"Common:NoKey\")}\n </Text>\n </>\n ) : null}\n </div>\n ) : null}",
+      "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/shared/components/share/sub-components/User.tsx",
+      "line_number": 305,
+      "context": "fontSize=\"12px\"\n color=\"var(--info-panel-members-subtitle-color)\"\n title={t(\"Common:NoEncryptionKeyMarkHint\")}\n dataTestId=\"info_panel_members_user_no_key\"\n >\n {t(\"Common:NoKey\")}\n </Text>\n </>\n ) : null}\n {isAccessPending && onRetryAccess ? (\n <>",
+      "module": "/packages/shared"
     }
   ],
   "languages": {

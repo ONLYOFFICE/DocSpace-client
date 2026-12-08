@@ -116,7 +116,6 @@ import { getDate } from "@docspace/shared/components/share/Share.helpers";
 import ExternalLinks from "./sub-components/ExternalLinks";
 import InviteInput from "./sub-components/InviteInput";
 import ItemsList from "./sub-components/ItemsList";
-import InviteResult from "./sub-components/InviteResult";
 import LinkSettingsPanel from "../link-settings-panel";
 import type { LinkSettingsSubmitOption } from "../link-settings-panel/LinkSettingsPanel.types";
 import { fixAccess } from "./utils";
@@ -209,9 +208,9 @@ type InvitePanelProps = {
   ) => Promise<TInviteeVerification>;
   /**
    * Invoked once `setRoomSecurity` has resolved. Private rooms use it to
-   * wrap the file keys for the new members; the panel stays open until it
-   * settles and shows the outcome it resolves with, or closes on `null`.
-   * A rejection is shown as a toast. `skipped` names the invitees
+   * wrap the file keys for the new members. The panel has closed by then;
+   * the notices of the outcome it resolves with are shown as toasts, and a
+   * rejection as an error toast. `skipped` names the invitees
    * `onVerifyInvitees` left out.
    */
   onInviteSubmitted?: (
@@ -274,13 +273,8 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
   const [hasErrors, setHasErrors] = useState(false);
   const [shareLinks, setShareLinks] = useState<ShareLink[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [inviteOutcome, setInviteOutcome] = useState<TInviteOutcome | null>(
-    null,
-  );
   // Spec: private-rooms/room-membership, "An invitation that invited nobody keeps the invite form"
   const [notInvited, setNotInvited] = useState<string[]>([]);
-  // Counts sends and closes, so a re-wrap that ends after a close shows nothing.
-  const sendRunRef = useRef(0);
 
   // The reasons describe the list as it was sent; a changed list is a new one.
   useEffect(() => {
@@ -305,8 +299,6 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
   // ─── Handlers ───────────────────────────────────────────────────────────────
 
   const handleClose = () => {
-    sendRunRef.current += 1;
-    setInviteOutcome(null);
     setNotInvited([]);
     setInviteItems([]);
     onClose();
@@ -746,13 +738,13 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       const memberIds = (privateSend ? privateSend.accepted : invitations)
         .map((inv) => inv.id)
         .filter((id): id is string => typeof id === "string" && id.length > 0);
-      const showsResult =
+      const endsPrivateInvite =
         !!onInviteSubmitted &&
         (memberIds.length > 0 ||
           refused.length > 0 ||
           verification.skipped.length > 0);
 
-      if (!showsResult) {
+      if (!endsPrivateInvite) {
         setIsLoading(false);
         handleClose();
       }
@@ -767,45 +759,31 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       if (memberIds.length > 0 || !privateSend) onMembersUpdated?.();
 
       // Spec: private-rooms/sdk-surface, "Invite panel offers people only and reports the invitation result"
-      if (showsResult) {
-        const run = ++sendRunRef.current;
-
+      if (endsPrivateInvite) {
+        setIsLoading(false);
         if (memberIds.length === 0) {
-          setIsLoading(false);
           setNotInvited(notInvitedReasons(t, verification.skipped, refused));
           return;
         }
 
-        let outcome: TInviteOutcome | null = null;
-        if (memberIds.length > 0 || verification.skipped.length > 0) {
-          try {
-            outcome = await onInviteSubmitted(
-              memberIds,
-              displayNames,
-              verification.skipped,
-            );
-          } catch (encryptError) {
-            toastr.error(encryptError as string | Error);
-          }
+        handleClose();
+        for (const text of notInvitedReasons(t, [], refused)) {
+          toastr.warning(text);
         }
 
-        setIsLoading(false);
-        // The open panel names the invitees left out itself; the end of the
-        // re-wrap is still announced. A closed panel shows nothing.
-        const showsOutcome = run === sendRunRef.current;
-        for (const notice of outcome?.notices ?? []) {
-          if (!showsOutcome || !notice.namesLeftOut) {
-            toastr[notice.level](notice.text);
-          }
+        let outcome: TInviteOutcome | null = null;
+        try {
+          outcome = await onInviteSubmitted(
+            memberIds,
+            displayNames,
+            verification.skipped,
+          );
+        } catch (encryptError) {
+          toastr.error(encryptError as string | Error);
         }
-        if (!showsOutcome) return;
-        if (refused.length > 0) {
-          setInviteOutcome({
-            ...(outcome ?? { granted: [], pending: [], skipped: [] }),
-            refused,
-          });
-        } else if (outcome) setInviteOutcome(outcome);
-        else handleClose();
+        for (const notice of outcome?.notices ?? []) {
+          toastr[notice.level](notice.text);
+        }
       }
     } catch (err) {
       const error = err as {
@@ -853,23 +831,6 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
 
   const closeUsersPanel = () => {
     setAddUsersPanelVisible(false);
-  };
-
-  const canInviteAgain =
-    !!inviteOutcome?.skipped.length || !!inviteOutcome?.refused?.length;
-
-  const onInviteAgain = () => {
-    if (!inviteOutcome) return;
-    const skippedIds = new Set([
-      ...inviteOutcome.skipped.map((member) => member.id),
-      ...(inviteOutcome.refused ?? []).map(({ member }) => member.id),
-    ]);
-    setInviteItems(
-      inviteItems.filter(
-        (item) => typeof item.id === "string" && skippedIds.has(item.id),
-      ),
-    );
-    setInviteOutcome(null);
   };
 
   type TSelectorItemArg = {
@@ -1086,11 +1047,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       containerVisible={addUsersPanelVisible || linkSettingsPanelVisible}
       withBodyScroll
       id="invite_panel_modal"
-      aria-label={
-        inviteOutcome
-          ? t("Common:EncryptedInviteResultTitle")
-          : t("Common:Invite")
-      }
+      aria-label={t("Common:Invite")}
     >
       {addUsersPanelVisible ? (
         <ModalDialog.Container>
@@ -1193,79 +1150,50 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
 
       <ModalDialog.Header>
         <div className={styles.invitePanelHeader}>
-          {inviteOutcome
-            ? t("Common:EncryptedInviteResultTitle")
-            : t("Common:Invite")}
+          {t("Common:Invite")}
         </div>
       </ModalDialog.Header>
       <ModalDialog.Body>
-        {inviteOutcome ? (
-          <InviteResult t={t} outcome={inviteOutcome} />
-        ) : (
-          <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
-            <div
-              role="status"
-              data-testid="invite_panel_not_invited"
-              className={notInvited.length ? styles.notInvited : undefined}
-            >
-              {notInvited.map((reason) => (
-                <Text key={reason} fontSize="13px" fontWeight={600}>
-                  {reason}
-                </Text>
-              ))}
-            </div>
-            {bodyInvitePanel}
-          </PrivateRoomInviteContext.Provider>
-        )}
+        <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
+          {bodyInvitePanel}
+        </PrivateRoomInviteContext.Provider>
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        {inviteOutcome ? (
-          <>
-            {canInviteAgain ? (
-              <Button
-                className="invite-again"
-                scale
-                size={ButtonSize.normal}
-                primary
-                onClick={onInviteAgain}
-                label={t("Common:InviteAgain")}
-                testId="invite_panel_invite_again_button"
-              />
-            ) : null}
-            <Button
-              className="close-button"
-              scale
-              size={ButtonSize.normal}
-              primary={!canInviteAgain}
-              onClick={handleClose}
-              label={t("Common:CloseButton")}
-              testId="invite_panel_close_button"
-            />
-          </>
-        ) : (
-          <>
-            <Button
-              className="send-invitation"
-              scale
-              size={ButtonSize.normal}
-              isDisabled={hasErrors || !hasInvitedUsers}
-              primary
-              onClick={onClickSend}
-              label={t("Common:SendInvitation")}
-              isLoading={isLoading}
-              testId="invite_panel_send_button"
-            />
-            <Button
-              className="cancel-button"
-              scale
-              size={ButtonSize.normal}
-              onClick={handleClose}
-              label={t("Common:CancelButton")}
-              isDisabled={isLoading}
-              testId="invite_panel_cancel_button"
-            />
-          </>
-        )}
+        <div className={styles.footerColumn}>
+          <div
+            role="status"
+            data-testid="invite_panel_not_invited"
+            className={notInvited.length ? styles.notInvited : undefined}
+          >
+            {notInvited.map((reason) => (
+              <Text key={reason} fontSize="13px" fontWeight={600}>
+                {reason}
+              </Text>
+            ))}
+          </div>
+          <div className={styles.footerButtons}>
+          <Button
+            className="send-invitation"
+            scale
+            size={ButtonSize.normal}
+            isDisabled={hasErrors || !hasInvitedUsers}
+            primary
+            onClick={onClickSend}
+            label={t("Common:SendInvitation")}
+            isLoading={isLoading}
+            testId="invite_panel_send_button"
+          />
+          <Button
+            className="cancel-button"
+            scale
+            size={ButtonSize.normal}
+            onClick={handleClose}
+            label={t("Common:CancelButton")}
+            isDisabled={isLoading}
+            testId="invite_panel_cancel_button"
+          />
+          </div>
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

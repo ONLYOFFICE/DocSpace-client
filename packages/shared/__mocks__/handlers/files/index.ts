@@ -35,6 +35,8 @@
 
 import {
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
 } from "./filesSettings";
@@ -43,6 +45,7 @@ import { filesUsedSpaceHandler } from "./filesUsedSpace";
 import {
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
 } from "./folder";
@@ -55,10 +58,12 @@ import {
   emptyFormsRootHandler,
   roomListHandler,
   roomListResolver,
+  roomListSearchUnauthorizedHandler,
   createRoomHandler,
 } from "./roomList";
 import {
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -165,12 +170,16 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
   validatePublicRoomKeyHandler,
   emptyFormsRootHandler,
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -181,6 +190,7 @@ export {
   makeRoomLink,
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
   validatePublicRoomPasswordHandler,

@@ -146,6 +146,55 @@ test.describe("Tariff plan recalculation", () => {
     ]);
   });
 
+  test("a yearly wallet tariff is recalculated through adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(walletTariffHandler(), balanceHandler(500));
+
+    const payloads: string[] = [];
+    page.on("request", (request) => {
+      if (
+        request.method() === "PUT" &&
+        request.url().includes("portal/payment/calculatewallet")
+      )
+        payloads.push(request.postData() ?? "");
+    });
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
+    await expect(page.getByText(/per admin\/year/).first()).toBeVisible();
+
+    await page.getByTestId("quantity_picker_plus_icon").click();
+
+    await expect(page.getByText("Total due today")).toBeVisible();
+    await expect(
+      page.getByText("$93.50", { exact: true }),
+    ).toBeVisible(AFTER_ESTIMATE);
+    await expect(page.getByText("$7,040").first()).toBeVisible();
+    await expect(page.getByText("/year", { exact: true })).toBeVisible();
+    await expect(planButton(page)).toContainText(
+      "Pay $93.50 & Upgrade",
+      AFTER_ESTIMATE,
+    );
+
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toContain('"adminwalletyear":1');
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "upgrade-due-today-yearly.png",
+    ]);
+  });
+
   test("a short balance turns the upgrade into a top-up", async ({
     page,
     baseUrl,
@@ -581,6 +630,100 @@ test.describe("Not-paid portal", () => {
     expect(purchases).toHaveLength(0);
   });
 
+  test("a yearly wallet tariff without a card sends its product to Stripe checkout", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+      http.get(apiUrl("portal/payment/checkoutsetupurl"), () =>
+        jsonResponse("https://example.com/checkout"),
+      ),
+    );
+    const successUrls: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.pathname.endsWith("/portal/payment/checkoutsetupurl"))
+        successUrls.push(url.searchParams.get("SuccessUrl") ?? "");
+    });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    await expect(dialog.getByTestId("top_up_amount_input").first()).not.toHaveValue("");
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly.png",
+    ]);
+
+    const checkout = page.waitForEvent("popup");
+    await dialog.getByTestId("first_topup_continue_to_stripe").click();
+    await checkout;
+
+    const checkoutUrls = successUrls.filter((url) => url.includes("admins="));
+    expect(checkoutUrls).toHaveLength(1);
+    const successUrl = new URL(checkoutUrls[0]);
+    expect(successUrl.pathname).toBe("/billing/payment-complete");
+    expect(successUrl.searchParams.get("admins")).toBe("1");
+    expect(successUrl.searchParams.get("product")).toBe("adminwalletyear");
+  });
+
+  test("a top-up below the tariff shortfall names the minimum and blocks Stripe", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    const amountInput = dialog.getByTestId("top_up_amount_input").first();
+    await expect(amountInput).toHaveValue("94");
+
+    await amountInput.fill("50");
+
+    await expect(dialog.getByText("min $94")).toBeVisible();
+    await expect(
+      dialog.getByTestId("first_topup_continue_to_stripe"),
+    ).toBeDisabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly-below-minimum.png",
+    ]);
+  });
+
   // The card only matters for a top-up: credits that cover the tariff pay for
   // it from the wallet, as they do with a linked card.
   test("an inactive card with enough credits charges the wallet instead of Stripe", async ({
@@ -613,7 +756,7 @@ test.describe("Not-paid portal", () => {
 test.describe("Grace period with a delayed payment method", () => {
   const AWAITING_PAYMENT =
     "Awaiting payment. Once the funds reach your wallet, pay for the plan to renew it.";
-  const RESTRICTIONS = "admins can't create rooms";
+  const RESTRICTIONS = "admins can't add users";
 
   test.beforeEach(async ({ mockRequest, page }) => {
     useSaasBilling(mockRequest, {
@@ -980,6 +1123,40 @@ test.describe("Migration to wallet billing", () => {
     ]);
   });
 
+  test("a card charge below a cent is shown as <$0.01 with the exact amount in a tooltip", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      subscriptionBalanceHandler({
+        remainingBalance: 6989.9921875,
+        remainingBalanceInWalletCurrency: 6989.9921875,
+      }),
+    );
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await expect(dialog).toContainText("+ $6,989.99");
+    await expect(dialog).toContainText("- $7,039.99");
+    await expect(dialog).toContainText("Due on your card today");
+    await expect(dialog).toContainText("<$0.01");
+    await expect(
+      dialog.getByTestId("migrate_to_wallet_confirm_button"),
+    ).toContainText("Pay <$0.01");
+
+    await dialog.getByText("<$0.01", { exact: true }).hover();
+    await expect(page.getByTestId("migrate_card_charge_tooltip")).toContainText(
+      "$0.0078125",
+    );
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "migrate-card-charge-sub-cent.png",
+    ]);
+  });
+
   test("confirming sends the new admin count and closes the dialog", async ({
     page,
     baseUrl,
@@ -1006,6 +1183,84 @@ test.describe("Migration to wallet billing", () => {
     expect(payloads).toHaveLength(1);
     // The migration sends the absolute count; the ordinary upgrade sends the difference.
     expect(payloads[0]).toContain('"adminwallet":32');
+  });
+
+  test("a yearly tariff is priced per year from the yearly wallet quota", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(
+      subscriptionBalanceHandler({
+        remainingBalance: 6727,
+        remainingBalanceInWalletCurrency: 6727,
+      }),
+    );
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await expect(dialog).toContainText("Current tariff");
+    await expect(dialog).toContainText("$6,820 /year");
+    await expect(dialog).toContainText("Refund to wallet");
+    await expect(dialog).toContainText("+ $6,727.00");
+
+    await expect(dialog).toContainText("Admins: 32 × $240");
+    await expect(dialog).toContainText("$7,680 /year");
+    await expect(dialog).toContainText("- $6,777.00");
+    await expect(dialog).toContainText("Due on your card today");
+    await expect(dialog).toContainText("$903.00");
+    await expect(dialog).toContainText("Then $7,680/year auto-renews");
+    await expect(dialog).not.toContainText("/mo");
+
+    const confirmButton = dialog.getByTestId("migrate_to_wallet_confirm_button");
+    await expect(confirmButton).toContainText("Pay $903.00");
+
+    await dialog.getByTestId("migrate_to_wallet_agree_checkbox").click();
+    await expect(confirmButton).toBeEnabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "migrate-yearly.png",
+    ]);
+  });
+
+  test("confirming a yearly migration sends adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(subscriptionBalanceHandler());
+
+    const payloads: string[] = [];
+    page.on("request", (request) => {
+      if (
+        request.method() === "POST" &&
+        request.url().includes("subscription/movetowallet")
+      )
+        payloads.push(request.postData() ?? "");
+    });
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await dialog.getByTestId("migrate_to_wallet_agree_checkbox").click();
+    await dialog.getByTestId("migrate_to_wallet_confirm_button").click();
+
+    await expect(dialog).toHaveCount(0);
+
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toContain('"adminwalletyear":32');
+    expect(payloads[0]).not.toContain('"adminwallet":');
   });
 });
 

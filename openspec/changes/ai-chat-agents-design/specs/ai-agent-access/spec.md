@@ -81,12 +81,12 @@ A Member SHALL be offered: the chat, Agent info (`Common:AgentInfo`), the agent'
 - **WHEN** a Member who is not a member of the linked skill set opens one of its skills from the agent's Info panel
 - **THEN** the skill opens for reading
 
-### Requirement: What an admin outside the agent is offered
-A portal owner or DocSpace admin who is not a member of an agent SHALL be offered: the agent in the Agents list, Agent info, pin, copy link, change owner and Delete agent. They SHALL NOT be offered the chat, the agent in any agent menu, Edit agent, Rename, Share agent, notifications, leave, role changes or removals.
+### Requirement: No agent outside the user's own
+A user SHALL see only the agents they created or are a member of. A portal owner or DocSpace admin outside an agent SHALL NOT see it either: it SHALL NOT be in their Agents list nor in any agent menu, and its address SHALL answer with the server's error, as the server hides an agent from an admin outside it (server 049c42837b).
 
-#### Scenario: DocSpace admin opens someone else's agent
-- **WHEN** a DocSpace admin who is not a member opens an agent from the Agents list
-- **THEN** the "not a member" view is shown in place of the chat, and the actions menu has Agent info, copy link, change owner and Delete agent
+#### Scenario: DocSpace admin outside the agent
+- **WHEN** a DocSpace admin is not a member of an agent someone else created
+- **THEN** the agent is not in their Agents list
 
 #### Scenario: Room admin outside the agent
 - **WHEN** a room admin is not a member of an agent

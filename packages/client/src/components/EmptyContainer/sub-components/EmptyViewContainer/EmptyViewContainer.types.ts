@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 import type { NavigateFunction, LinkProps } from "react-router";
 
 import type {
@@ -90,7 +91,6 @@ export interface InjectedEmptyViewContainerProps
       TStore["dialogsStore"],
       | "setSelectFileFormRoomDialogVisible"
       | "setSelectFileKnowledgeRoomDialogVisible"
-      | "setGenerateSkillDialogVisible"
       | "setQuotaWarningDialogVisible"
       | "setTemplateAccessSettingsVisible"
     >,
@@ -102,17 +102,25 @@ export interface InjectedEmptyViewContainerProps
       TStore["treeFoldersStore"],
       "myFolder" | "myFolderId" | "roomsFolder" | "isPrivacyFolder"
     >,
-    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading"> {
+    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading">,
+    Pick<TStore["aiPresetsStore"], "requestCreateSkill"> {
   selectedFolder: ReturnType<
     TStore["selectedFolderStore"]["getSelectedFolder"]
   >;
   userId: string | undefined;
   isVisibleInfoPanel: boolean;
   isWarningRoomsDialog: boolean;
+  /** The plan's count of AI section rooms is used up, or the portal is unpaid. */
+  isWarningAIAgentsDialog: boolean;
   setVisibleInfoPanel: (arg: boolean) => void;
   setViewInfoPanel: TStore["infoPanelStore"]["setView"];
   isPublicRoom: boolean;
   isVisitor?: boolean;
+  /** The Private list itself, not Rooms and not a room. */
+  isPrivateRoomsRoot: boolean;
+  encryptionKeys?: TEncryptionKeyPair[] | null;
+  setUserEncryptionKeys?: (keys: TEncryptionKeyPair[]) => void;
+  userEmail?: string;
   isFrame?: boolean;
   logoText: string;
   filterFolderType: Nullable<number[]>;

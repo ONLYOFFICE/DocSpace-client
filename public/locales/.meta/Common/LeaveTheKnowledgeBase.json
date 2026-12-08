@@ -3,7 +3,7 @@
   "content": "Leave knowledge base",
   "content_en_sha1_hash": "e319ccd73ea6e5d8755b9dd9fed75b0aadb1a177",
   "created_at": "2026-11-21T13:03:53.854Z",
-  "updated_at": "2026-11-27T15:01:39.728Z",
+  "updated_at": "2026-12-02T16:00:44.796Z",
   "comment": {
     "text": "Item in the actions menu of a knowledge base in the AI Chat section; the current user stops being its member. Verb, imperative or the form the language uses for menu commands. Short menu label, no full stop. Knowledge base = a room of files the AI assistant searches; never call it a room. Match Common:CreateKnowledgeBase.",
     "is_auto": true,
@@ -25,7 +25,7 @@
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 985,
+      "line_number": 1005,
       "context": "id: \"option_leave-room\",\n key: \"leave-room\",\n label: isAgent\n ? t(\"Common:LeaveTheAgent\")\n : isKnowledgeBase\n ? t(\"Common:LeaveTheKnowledgeBase\")\n : isSkillSet\n ? t(\"Common:LeaveTheSkillSet\")\n : isFormSpace\n ? t(\"Common:LeaveTheFormSpace\")\n : t(\"Common:LeaveTheRoom\"),",
       "module": "/packages/client"
     }

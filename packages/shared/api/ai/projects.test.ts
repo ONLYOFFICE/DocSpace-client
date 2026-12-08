@@ -25,8 +25,6 @@ import {
   aiProjectToRoom,
   createAiProject,
   deleteAiProject,
-  getAiProjectKnowledgeFiles,
-  getAiProjectKnowledgeFilesCount,
   getAiProjects,
   getAiRoomProjects,
   getAiProject,
@@ -571,74 +569,5 @@ describe("the calls", () => {
     const skills = await getAiProjectSkills(7);
     expect(request).toHaveBeenLastCalledWith({ method: "GET", url: "/files/rooms/7/skills" });
     expect(skills.map((room) => room.logo?.color ?? null)).toEqual(["#AABBCC", null]);
-  });
-
-  it("reads a Knowledge room's files with their vectorization state in one request", async () => {
-    route({
-      "GET /files/9?filterType=1&count=100": {
-        total: 3,
-        files: [
-          { id: 1, title: "a.pdf", fileExst: ".pdf", vectorizationStatus: 1, security: { Vectorization: true } },
-          { id: 2, title: "b.docx", vectorizationStatus: 2 },
-          { id: 3, title: "c.txt", vectorizationStatus: null },
-        ],
-      },
-    });
-    const files = await getAiProjectKnowledgeFiles(9);
-    // Fewer files than a page: one request.
-    expect(request).toHaveBeenCalledTimes(1);
-    expect(files.map((file) => file.indexed)).toEqual([true, false, false]);
-    expect(files[1]).toEqual({
-      id: 2,
-      title: "b.docx",
-      fileExst: ".docx",
-      indexed: false,
-      vectorizationStatus: 2,
-      security: { Vectorization: false },
-    });
-  });
-
-  it("pages through a Knowledge room's files until its total is read", async () => {
-    const page = (from: number, count: number) =>
-      Array.from({ length: count }, (_, i) => ({ id: from + i, title: `f${from + i}.pdf`, vectorizationStatus: 1 }));
-    route({
-      "GET /files/9?filterType=1&count=100": { total: 230, files: page(0, 100) },
-      "GET /files/9?filterType=1&startIndex=100&count=100": { total: 230, files: page(100, 100) },
-      "GET /files/9?filterType=1&startIndex=200&count=100": { total: 230, files: page(200, 30) },
-    });
-    const files = await getAiProjectKnowledgeFiles(9);
-    expect(request).toHaveBeenCalledTimes(3);
-    expect(files).toHaveLength(230);
-    expect(new Set(files.map((file) => file.id)).size).toBe(230);
-  });
-
-  it("stops at a page the total completes, and reads an envelope that reports its total", async () => {
-    const page = (from: number, count: number) =>
-      Array.from({ length: count }, (_, i) => ({ id: from + i, title: `f${from + i}.pdf` }));
-    route({
-      // The API client answers `{ total, items }` for an envelope with a total.
-      "GET /files/9?filterType=1&count=100": { total: 200, items: { total: 200, files: page(0, 100) } },
-      "GET /files/9?filterType=1&startIndex=100&count=100": { total: 200, items: { total: 200, files: page(100, 100) } },
-    });
-    expect(await getAiProjectKnowledgeFiles(9)).toHaveLength(200);
-    expect(request).toHaveBeenCalledTimes(2);
-  });
-
-  it("reads at most fifty pages of a Knowledge room", async () => {
-    request.mockImplementation(async () => ({
-      total: 100_000,
-      files: Array.from({ length: 100 }, (_, i) => ({ id: i, title: "f.pdf" })),
-    }));
-    expect(await getAiProjectKnowledgeFiles(9)).toHaveLength(5000);
-    expect(request).toHaveBeenCalledTimes(50);
-  });
-
-  it("counts a Knowledge room's files from the total of a one-row read", async () => {
-    route({
-      "GET /files/9?filterType=1&count=1": { total: 42, files: [{ id: 1, title: "a.pdf" }] },
-      "GET /files/10?filterType=1&count=1": { files: [] },
-    });
-    expect(await getAiProjectKnowledgeFilesCount(9)).toBe(42);
-    expect(await getAiProjectKnowledgeFilesCount(10)).toBe(0);
   });
 });

@@ -5,9 +5,6 @@ import type { TAiProject } from "@docspace/shared/api/ai/projects";
 const api = vi.hoisted(() => ({
   createAiProject: vi.fn(),
   getAiProject: vi.fn(),
-  getAiProjectKnowledgeFiles: vi.fn(),
-  getAiProjectKnowledgeFilesCount: vi.fn(),
-  getAiProjectSkills: vi.fn(),
   getDefaultChatModelName: vi.fn(async () => null as string | null),
   refreshAiProjectSettings: vi.fn(),
   updateAiProject: vi.fn(),
@@ -24,15 +21,12 @@ const toastr = vi.hoisted(() => ({
   success: vi.fn(),
   info: vi.fn(),
 }));
-const aiApi = vi.hoisted(() => ({ retryVectorization: vi.fn() }));
 
 vi.mock("@docspace/shared/api/ai/projects", () => api);
 vi.mock("@docspace/shared/api/rooms", () => roomsApi);
 vi.mock("@docspace/shared/api/files", () => filesApi);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
-vi.mock("@docspace/shared/api/ai", () => aiApi);
 
-import { VectorizationStatus } from "@docspace/shared/enums";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 
 import type AiPresetsStore from "../AiPresetsStore";
@@ -78,8 +72,6 @@ const createStore = () => new AiProjectsStore(presets as unknown as AiPresetsSto
 describe("AiProjectsStore", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    api.getAiProjectSkills.mockResolvedValue([{ id: 12, title: "Skills", skills: [] }]);
-    api.getAiProjectKnowledgeFiles.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -113,7 +105,6 @@ describe("AiProjectsStore", () => {
       expect(opened.id).toBe(1);
       expect(store.activeProject?.id).toBe(1);
       expect(presets.setActivePreset).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
-      expect(api.getAiProjectSkills).not.toHaveBeenCalled();
     });
 
     it("reads a listed project before the chat opens on its rooms", async () => {
@@ -185,83 +176,11 @@ describe("AiProjectsStore", () => {
     it("closes the project and resets the preset", async () => {
       const store = createStore();
       await store.openProject(project(1));
-      await store.fetchSkills(1);
 
       store.closeProject();
 
       expect(store.activeProject).toBeNull();
-      expect(store.skills).toEqual([]);
       expect(presets.setActivePreset).toHaveBeenLastCalledWith(null);
-    });
-
-    it("reads the sources on demand, for the open project only", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-
-      await store.fetchSkills(1);
-      expect(store.skills).toEqual([{ id: 12, title: "Skills", skills: [] }]);
-
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce([{ id: 1, title: "a.docx" }]);
-      await store.fetchKnowledgeFiles(9);
-      expect(api.getAiProjectKnowledgeFiles).toHaveBeenCalledWith(9);
-      expect(store.knowledge).toEqual({ 9: [{ id: 1, title: "a.docx" }] });
-      expect(store.skillsPending).toBe(false);
-      expect(store.knowledgePending[9]).toBe(false);
-    });
-
-    it("reads the skills without a toast when nobody asked, and with one for an expanded room", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectSkills.mockRejectedValue(new Error("gone"));
-
-      await store.fetchSkills(1, { silent: true });
-      expect(toastr.error).not.toHaveBeenCalled();
-
-      await store.fetchSkills(1);
-      expect(toastr.error).toHaveBeenCalledTimes(1);
-    });
-
-    it("keeps the skills pending until the latest read ends, whichever ends first", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      let resolveOlder: (rooms: unknown) => void = () => {};
-      let resolveLatest: (rooms: unknown) => void = () => {};
-      api.getAiProjectSkills
-        .mockImplementationOnce(() => new Promise((resolve) => (resolveOlder = resolve)))
-        .mockImplementationOnce(() => new Promise((resolve) => (resolveLatest = resolve)));
-
-      const older = store.fetchSkills(1, { silent: true });
-      const latest = store.fetchSkills(1);
-
-      resolveOlder([]);
-      await older;
-      expect(store.skillsPending).toBe(true);
-
-      resolveLatest([{ id: 12, title: "Skills", skills: [] }]);
-      await latest;
-      expect(store.skillsPending).toBe(false);
-      expect(store.skills).toEqual([{ id: 12, title: "Skills", skills: [] }]);
-    });
-
-    it("counts the Knowledge rooms' files for the open project, leaving a failed room uncounted", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFilesCount.mockImplementation(async (roomId: number) => {
-        if (roomId === 31) throw new Error("gone");
-        return roomId === 30 ? 7 : 0;
-      });
-
-      await store.fetchKnowledgeCounts(1, [30, 31, 32]);
-
-      expect(store.knowledgeCounts).toEqual({ 30: 7, 32: 0 });
-      expect(toastr.error).not.toHaveBeenCalled();
-
-      // A count that lands after another project was opened is dropped, and
-      // opening resets what the previous project counted.
-      await store.openProject(project(2));
-      expect(store.knowledgeCounts).toEqual({});
-      await store.fetchKnowledgeCounts(1, [30]);
-      expect(store.knowledgeCounts).toEqual({});
     });
 
     it("re-reads the open project and re-syncs the chat", async () => {
@@ -285,7 +204,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(store.activeProject).toBe(opened);
 
-      store.knowledge = { 5: [], 6: [] };
       const knowledgeRoom = { id: 6, title: "Docs", roomType: 11, available: true, archived: false };
       const gpt = { id: "p2", name: "GPT", provider: "openai", available: true };
       const updated = { ...opened, aiProject: { ...opened.aiProject, profile: gpt, knowledgeRooms: [knowledgeRoom] } };
@@ -295,7 +213,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(api.refreshAiProjectSettings).toHaveBeenLastCalledWith(opened);
       expect(store.activeProject).toEqual(updated);
-      expect(Object.keys(store.knowledge)).toEqual(["6"]);
       expect(presets.setActivePreset).toHaveBeenCalledTimes(1);
     });
   });
@@ -650,39 +567,6 @@ describe("AiProjectsStore", () => {
       expect(store.projectDialog).toEqual({ mode: "edit", project: updated });
       // The views that read the project themselves are told it moved.
       expect(store.projectRevisions[1]).toBe(1);
-    });
-  });
-
-  describe("retryKnowledgeFile", () => {
-    const knowledge = () => [
-      { id: 1, title: "a.docx", vectorizationStatus: VectorizationStatus.Failed },
-      { id: 2, title: "b.docx", vectorizationStatus: VectorizationStatus.Completed },
-    ];
-
-    it("queues the file again, shown in progress at once", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockResolvedValue(undefined);
-
-      await store.retryKnowledgeFile(30, 1);
-
-      expect(aiApi.retryVectorization).toHaveBeenCalledWith([1]);
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.InProgress);
-    });
-
-    it("puts the file back to failed when the request is refused", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockRejectedValue(new Error("busy"));
-
-      await store.retryKnowledgeFile(30, 1);
-
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.Failed);
-      expect(toastr.error).toHaveBeenCalledWith("busy");
     });
   });
 

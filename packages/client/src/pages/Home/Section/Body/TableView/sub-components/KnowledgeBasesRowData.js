@@ -38,7 +38,7 @@ import { inject, observer } from "mobx-react";
 
 import { TableCell } from "@onlyoffice/apps-ui-kit/components/table";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { classNames, getLastColumn } from "@docspace/shared/utils";
+import { classNames } from "@docspace/shared/utils";
 
 import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
 
@@ -49,6 +49,7 @@ import SpaceQuota from "SRC_DIR/components/SpaceQuota";
 import FileNameCell from "./FileNameCell";
 import AuthorCell from "./AuthorCell";
 import DateCell from "./DateCell";
+import { getQuickButtonsColumn } from "./quickButtonsColumn";
 import {
   StyledBadgesContainer,
   StyledQuickButtonsContainer,
@@ -89,16 +90,15 @@ const KnowledgeBasesRowDataComponent = (props) => {
   const storageColumns = localStorage.getItem(tableStorageName);
   const lastColumn = useMemo(
     () =>
-      getLastColumn(tableStorageName) ??
-      (showStorageInfo && storageKnowledgeBasesColumnIsEnabled
-        ? "StorageKnowledgeBases"
-        : activityKnowledgeBasesColumnIsEnabled
-          ? "ActivityKnowledgeBases"
-          : ownerKnowledgeBasesColumnIsEnabled
-            ? "OwnerKnowledgeBases"
-            : usedByKnowledgeBasesColumnIsEnabled
-              ? "UsedByKnowledgeBases"
-              : "Name"),
+      getQuickButtonsColumn(tableStorageName, [
+        ["UsedByKnowledgeBases", usedByKnowledgeBasesColumnIsEnabled],
+        ["OwnerKnowledgeBases", ownerKnowledgeBasesColumnIsEnabled],
+        ["ActivityKnowledgeBases", activityKnowledgeBasesColumnIsEnabled],
+        [
+          "StorageKnowledgeBases",
+          showStorageInfo && storageKnowledgeBasesColumnIsEnabled,
+        ],
+      ]),
     [
       tableStorageName,
       storageColumns,

@@ -40,12 +40,37 @@ import { ThemeProviderComponent } from "@onlyoffice/apps-ui-kit/components/theme
 import type { ThemeProviderProps } from "@onlyoffice/apps-ui-kit/components/theme-provider";
 import { getFontFamilyDependingOnLanguage } from "@onlyoffice/apps-ui-kit/providers/theme/rtl-utils";
 
+import usePluginTheme, {
+  type TPluginTheme,
+  type TSetThemePaint,
+} from "./usePluginTheme";
+
+type ThemeProviderWrapperProps = PropsWithChildren<
+  Partial<Omit<ThemeProviderProps, "children">>
+> & {
+  pluginTheme?: string | null;
+  pluginThemeItem?: TPluginTheme;
+  isPluginThemePending?: boolean;
+  setThemePaint?: TSetThemePaint;
+};
+
 const ThemeProviderWrapper = ({
   children,
   theme,
   currentColorScheme,
-}: PropsWithChildren<Partial<Omit<ThemeProviderProps, "children">>>) => {
+  pluginTheme,
+  pluginThemeItem,
+  isPluginThemePending = false,
+  setThemePaint,
+}: ThemeProviderWrapperProps) => {
   const { i18n } = useTranslation();
+
+  usePluginTheme(
+    pluginTheme,
+    pluginThemeItem,
+    isPluginThemePending,
+    setThemePaint,
+  );
 
   const currentLang = i18n.language;
   const interfaceDirection = i18n.dir(currentLang);
@@ -69,17 +94,39 @@ const ThemeProviderWrapper = ({
   );
 };
 
-const ThemeProviderInjectWrapper = inject<TStore>(({ settingsStore }) => {
-  const { theme, timezone, currentColorScheme } = settingsStore;
+const ThemeProviderInjectWrapper = inject<TStore>(
+  ({ settingsStore, userStore, pluginStore }) => {
+    const {
+      theme,
+      timezone,
+      currentColorScheme,
+      enablePlugins,
+      isLoaded,
+      setThemePaint,
+    } = settingsStore;
 
-  window.theme = theme;
-  window.timezone = timezone;
+    const pluginTheme = userStore.isLoaded
+      ? (userStore.user?.pluginTheme ?? null)
+      : undefined;
 
-  return {
-    theme,
-    currentColorScheme,
-    timezone,
-  };
-})(observer(ThemeProviderWrapper));
+    window.theme = theme;
+    window.timezone = timezone;
+
+    return {
+      theme,
+      currentColorScheme,
+      timezone,
+      pluginTheme,
+      pluginThemeItem: pluginTheme
+        ? pluginStore.themeItems.get(pluginTheme)
+        : undefined,
+      isPluginThemePending:
+        !isLoaded ||
+        !userStore.isLoaded ||
+        (enablePlugins && !pluginStore.isLoaded),
+      setThemePaint,
+    };
+  },
+)(observer(ThemeProviderWrapper));
 
 export default ThemeProviderInjectWrapper;

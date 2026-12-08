@@ -58,6 +58,7 @@ import type {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  IThemeItem,
   ISettings,
   IMessage,
   IPostMessage,
@@ -77,6 +78,7 @@ import type {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  IThemePlugin,
   IPlugin,
   IApiPlugin,
   ISettingsPlugin,
@@ -226,6 +228,11 @@ export interface IProfileTabItemClient extends IProfileTabItem {
   pluginName: string;
 }
 
+export interface IThemeItemClient extends IThemeItem {
+  pluginName: string;
+  variant: string;
+}
+
 export interface IProfileFieldItemClient extends IProfileFieldItem {
   pluginName: string;
 }
@@ -315,7 +322,8 @@ export type TPlugin = {
   Partial<IDashboardWidgetPlugin> &
   Partial<IArticleWidgetPlugin> &
   Partial<IProfileTabPlugin> &
-  Partial<IProfileFieldPlugin>;
+  Partial<IProfileFieldPlugin> &
+  Partial<IThemePlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;

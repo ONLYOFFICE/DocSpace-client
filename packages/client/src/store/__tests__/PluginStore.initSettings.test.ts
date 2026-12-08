@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { runInAction } from "mobx";
 
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (importOriginal) => ({
@@ -191,6 +191,114 @@ describe.each([
 
     expect(store.plugins[0].status).toBe(PluginStatus.active);
     expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+  });
+});
+
+describe("PluginStore theme drawn from the plugin settings", () => {
+  class SettingsThemePlugin {
+    background = "#f7f0e1";
+
+    onLoadCallback = async () => {};
+
+    setAdminPluginSettingsValue = (settings: string | null) => {
+      this.background = settings ? JSON.parse(settings).background : "#f7f0e1";
+    };
+
+    getThemeItems = () =>
+      new Map([
+        [
+          "custom",
+          {
+            key: "custom",
+            label: "Custom",
+            base: "light",
+            palette: { background: this.background },
+          },
+        ],
+      ]);
+  }
+
+  const themePlugin = (settings: string | null) =>
+    ({ ...apiPlugin(settings), scopes: "Settings,Theme" }) as TAPIPlugin;
+
+  const background = (store: PluginStore) =>
+    store.themeItems.get(`${PLUGIN}:custom`)?.palette.background;
+
+  beforeEach(() => {
+    vi.stubGlobal("CSS", { supports: () => true });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("takes the palette from the stored settings", async () => {
+    const store = withFrame(
+      new SettingsThemePlugin() as unknown as TokenGatedPlugin,
+    );
+
+    await store.initPlugin(themePlugin(JSON.stringify({ background: "#e5ecf6" })));
+
+    expect(background(store)).toBe("#e5ecf6");
+  });
+
+  it("reads the palette again when the settings change", async () => {
+    const plugin = new SettingsThemePlugin();
+    const store = withFrame(plugin as unknown as TokenGatedPlugin);
+
+    await store.initPlugin(themePlugin(null));
+
+    expect(background(store)).toBe("#f7f0e1");
+
+    plugin.setAdminPluginSettingsValue(JSON.stringify({ background: "#e5ecf6" }));
+    store.updatePluginStatus(PLUGIN);
+
+    expect(background(store)).toBe("#e5ecf6");
+  });
+
+  it("keeps the theme when a status update brings the same palette", async () => {
+    const store = withFrame(
+      new SettingsThemePlugin() as unknown as TokenGatedPlugin,
+    );
+
+    await store.initPlugin(themePlugin(null));
+
+    const theme = store.themeItems.get(`${PLUGIN}:custom`);
+
+    store.updatePluginStatus(PLUGIN);
+
+    expect(store.themeItems.get(`${PLUGIN}:custom`)).toBe(theme);
+  });
+
+  it("previews only the themes of workspace plugins", () => {
+    const store = withFrame(
+      new SettingsThemePlugin() as unknown as TokenGatedPlugin,
+    );
+    const theme = (pluginName: string) => ({
+      key: "custom",
+      label: "Custom",
+      base: "light",
+      palette: {},
+      pluginName,
+      variant: `${pluginName}:custom`,
+    });
+
+    runInAction(() => {
+      store.plugins = [
+        { name: "shared", personal: false },
+        { name: "mine", personal: true },
+      ] as unknown as typeof store.plugins;
+      store.themeItems.set("shared:custom", theme("shared") as never);
+      store.themeItems.set("mine:custom", theme("mine") as never);
+    });
+
+    expect(store.themeItemsList.map(({ value }) => value.pluginName)).toEqual([
+      "mine",
+      "shared",
+    ]);
+    expect(
+      store.portalThemeItemsList.map(({ value }) => value.pluginName),
+    ).toEqual(["shared"]);
   });
 });
 

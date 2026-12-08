@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Nuk u gjetën modele",
   "NoPaymentMethod": "Nuk ka metodë pagese të lidhur",
   "NoPaymentMethodDesc": "Për të aksesuar shërbime me pagesë, ju lutemi lidhni një mënyrë pagese. Personi që e shton automatikisht do të caktohet si Pagues i këtij llogarie.",
+  "NoPermissionToViewContent": "Nuk keni lejet e nevojshme për të parë këtë përmbajtje.",
   "NoRecentFilesHereYet": "Nuk ka skedarë të fundit ende",
   "NoRecentFormsHereYet": "Nuk ka formularë të fundit ende",
   "NoRoomsFound": "Nuk u gjet asnjë dhomë",

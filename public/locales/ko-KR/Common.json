@@ -1784,6 +1784,7 @@
   "NoModelsFound": "모델을 찾을 수 없습니다",
   "NoPaymentMethod": "결제 수단이 연결되지 않았습니다",
   "NoPaymentMethodDesc": "유료 서비스를 이용하려면 결제 수단을 연결하세요. 추가하는 사람이 자동으로 이 계정의 지불자로 지정됩니다.",
+  "NoPermissionToViewContent": "이 콘텐츠를 보는 데 필요한 권한이 없습니다.",
   "NoRecentFilesHereYet": "최근 파일이 아직 없습니다.",
   "NoRecentFormsHereYet": "최근 양식이 아직 없습니다.",
   "NoRoomsFound": "룸을 찾을 수 없습니다",

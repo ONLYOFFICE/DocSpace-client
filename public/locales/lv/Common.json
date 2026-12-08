@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Modeļu nav atrasts",
   "NoPaymentMethod": "Nav saistīta maksājumu metode",
   "NoPaymentMethodDesc": "Lai piekļūtu maksas pakalpojumiem, lūdzu, pievienojiet apmaksas veidu. Persona, kas to pievienos, automātiski tiks iecelts par šī konta maksātāju.",
+  "NoPermissionToViewContent": "Jums nav nepieciešamo atļauju, lai skatītu šo saturu.",
   "NoRecentFilesHereYet": "Vēl nav neseno failu",
   "NoRecentFormsHereYet": "Vēl nav neseno veidlapu",
   "NoRoomsFound": "Nav atrasta neviena telpa",

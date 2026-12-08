@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Ei malleja löytynyt",
   "NoPaymentMethod": "Ei liitettyä maksutapaa",
   "NoPaymentMethodDesc": "Päästäksesi maksullisiin palveluihin, liitä maksutapa. Henkilöstä, joka lisää sen, tulee automaattisesti tämän tilin maksaja.",
+  "NoPermissionToViewContent": "Sinulla ei ole tarvittavia oikeuksia tämän sisällön tarkasteluun.",
   "NoRecentFilesHereYet": "Ei viimeaikaisia tiedostoja vielä",
   "NoRecentFormsHereYet": "Ei viimeaikaisia lomakkeita vielä",
   "NoRoomsFound": "Huoneita ei löytynyt",

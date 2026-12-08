@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Modellar tapılmadı",
   "NoPaymentMethod": "Ödəniş metodu bağlı deyil",
   "NoPaymentMethodDesc": "Ödənişli xidmətlərə daxil olmaq üçün ödəniş üsulunu bağlayın. Onu əlavə edən şəxs avtomatik olaraq bu hesabın Ödəyicisi kimi təyin ediləcək.",
+  "NoPermissionToViewContent": "Bu məzmuna baxmaq üçün lazımi icazələriniz yoxdur.",
   "NoRecentFilesHereYet": "Hələlik son fayl yoxdur",
   "NoRecentFormsHereYet": "Hələlik son anket yoxdur",
   "NoRoomsFound": "Otaqlar tapılmadı",

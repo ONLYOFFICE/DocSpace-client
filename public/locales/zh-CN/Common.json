@@ -1784,6 +1784,7 @@
   "NoModelsFound": "未找到模型",
   "NoPaymentMethod": "未关联支付方式",
   "NoPaymentMethodDesc": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款者。",
+  "NoPermissionToViewContent": "您没有查看此内容所需的权限。",
   "NoRecentFilesHereYet": "暂无最近文件",
   "NoRecentFormsHereYet": "暂无最近表单",
   "NoRoomsFound": "未找到房间",

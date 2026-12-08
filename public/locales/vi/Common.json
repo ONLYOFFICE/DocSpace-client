@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Không tìm thấy mô hình nào",
   "NoPaymentMethod": "Chưa liên kết phương thức thanh toán nào",
   "NoPaymentMethodDesc": "Để truy cập các dịch vụ trả phí, vui lòng liên kết phương thức thanh toán. Người thêm phương thức sẽ tự động được chỉ định là Bên thanh toán cho tài khoản này.",
+  "NoPermissionToViewContent": "Bạn không có quyền cần thiết để xem nội dung này.",
   "NoRecentFilesHereYet": "Chưa có tệp nào gần đây",
   "NoRecentFormsHereYet": "Chưa có biểu mẫu nào gần đây",
   "NoRoomsFound": "Không tìm thấy phòng nào",

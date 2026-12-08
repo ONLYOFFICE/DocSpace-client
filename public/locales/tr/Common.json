@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Model bulunamadı",
   "NoPaymentMethod": "Ödeme yöntemi bağlı değil",
   "NoPaymentMethodDesc": "Ücretli hizmetlere erişmek için lütfen bir ödeme yöntemi bağlayın. Bunu ekleyen kişi otomatik olarak bu hesabın Ödeyen'i olarak atanacaktır.",
+  "NoPermissionToViewContent": "Bu içeriği görüntülemek için gerekli izinlere sahip değilsiniz.",
   "NoRecentFilesHereYet": "Henüz son dosya yok",
   "NoRecentFormsHereYet": "Henüz son form yok",
   "NoRoomsFound": "Oda bulunamadı",

@@ -1784,6 +1784,7 @@
   "NoModelsFound": "Nema pronađenih modela",
   "NoPaymentMethod": "Nije povezan način plaćanja",
   "NoPaymentMethodDesc": "Da biste pristupili plaćenim uslugama, povežite način plaćanja. Osoba koja ga doda biće automatski dodeljena kao Platilac za ovaj nalog.",
+  "NoPermissionToViewContent": "Nemate potrebne dozvole za pregled ovog sadržaja.",
   "NoRecentFilesHereYet": "Još nema nedavnih fajlova",
   "NoRecentFormsHereYet": "Još nema nedavnih obrazaca",
   "NoRoomsFound": "Nema pronađenih prostorija",

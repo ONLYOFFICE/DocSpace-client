@@ -35,6 +35,7 @@
 
 import React from "react";
 import { RadioButton } from "@onlyoffice/apps-ui-kit/components/radio-button";
+import type { IThemePalette } from "@onlyoffice/docspace-plugin-sdk";
 
 import Preview from "SRC_DIR/pages/PortalSettings/categories/common/Appearance/preview";
 
@@ -51,6 +52,8 @@ type ThemePreviewProps = {
   theme: string;
   accentColor: string;
   themeId: string;
+  palette?: IThemePalette;
+  testId?: string;
 };
 
 const ThemePreview = (props: ThemePreviewProps) => {
@@ -63,6 +66,8 @@ const ThemePreview = (props: ThemePreviewProps) => {
     theme,
     accentColor,
     themeId,
+    palette,
+    testId = `theme_${theme}_radio_button`,
   } = props;
 
   return (
@@ -76,7 +81,7 @@ const ThemePreview = (props: ThemePreviewProps) => {
           value={value}
           isDisabled={isDisabled}
           isChecked={isChecked}
-          testId={`theme_${theme}_radio_button`}
+          testId={testId}
         />
       </div>
       <Preview
@@ -87,6 +92,7 @@ const ThemePreview = (props: ThemePreviewProps) => {
         themePreview={theme}
         withBorder={false}
         withTileActions={false}
+        palette={palette}
       />
     </div>
   );

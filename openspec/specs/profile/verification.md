@@ -60,7 +60,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Current session marked, others closable | `sub/login/active-session/SessionsTable/TableView/SessionsTableRow.js:59-125` | CODE-ONLY |
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
-| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |
+| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:89-192` | CODE-ONLY |
 | Dark theme applied | `profile.spec.ts:333` | E2E-CONFIRMED |
 | Theme on the server | `server`, "Theme of an account" | SERVER-SPEC |
 

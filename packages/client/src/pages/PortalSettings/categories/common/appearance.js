@@ -67,6 +67,10 @@ import appearanceStyles from "./Appearance/StyledApperance.module.scss";
 import Loader from "./sub-components/loaderAppearance";
 import ColorSchemeDialog from "./sub-components/colorSchemeDialog";
 import Preview from "./Appearance/preview";
+import {
+  getThemePreview,
+  isDarkThemeBase,
+} from "SRC_DIR/helpers/plugins/theme";
 
 const Appearance = (props) => {
   const {
@@ -82,6 +86,7 @@ const Appearance = (props) => {
     resetIsInit,
 
     appearanceBlockHelpUrl,
+    pluginThemes,
   } = props;
 
   const defaultAppliedColorAccent = currentColorScheme.main?.accent;
@@ -179,8 +184,22 @@ const Appearance = (props) => {
         ),
         iconName: DarkSvgUrl,
       },
+      ...pluginThemes.map(({ key, value }) => ({
+        id: `plugin-theme-${key}`,
+        name: value.label,
+        content: (
+          <Preview
+            previewAccent={previewAccent}
+            selectThemeId={selectThemeId}
+            colorCheckImg={colorCheckImg}
+            themePreview={getThemePreview(value.base)}
+            palette={value.palette}
+          />
+        ),
+        iconName: isDarkThemeBase(value.base) ? DarkSvgUrl : LightSvgUrl,
+      })),
     ],
-    [previewAccent, selectThemeId, colorCheckImg, tReady],
+    [previewAccent, selectThemeId, colorCheckImg, tReady, pluginThemes],
   );
 
   const [selectedItemId, setSelectedItemId] = useState(arrayItems[0].id);
@@ -874,7 +893,7 @@ const Appearance = (props) => {
   );
 };
 
-export default inject(({ settingsStore, common }) => {
+export default inject(({ settingsStore, common, pluginStore }) => {
   const {
     appearanceTheme,
     selectedThemeId,
@@ -902,5 +921,6 @@ export default inject(({ settingsStore, common }) => {
     resetIsInit,
 
     appearanceBlockHelpUrl,
+    pluginThemes: pluginStore.portalThemeItemsList,
   };
 })(withTranslation(["Profile", "Common", "Settings"])(observer(Appearance)));

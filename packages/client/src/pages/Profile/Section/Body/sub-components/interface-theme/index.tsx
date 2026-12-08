@@ -47,12 +47,20 @@ import { getEditorTheme } from "@docspace/shared/utils/common";
 import { hideLoader, showLoader } from "@docspace/shared/utils/common";
 import { TColorScheme } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 
+import {
+  getThemeBaseKey,
+  getThemePreview,
+} from "SRC_DIR/helpers/plugins/theme";
+import type { IThemeItemClient } from "SRC_DIR/helpers/plugins/types";
+
 import ThemePreview from "./ThemePreview";
 import styles from "./interface-theme.module.scss";
 
 type InterfaceThemeProps = {
   theme?: ThemeKeys;
-  changeTheme?: (theme: ThemeKeys) => Promise<void>;
+  pluginTheme?: string | null;
+  pluginThemes?: { key: string; value: IThemeItemClient }[];
+  changeTheme?: (theme: ThemeKeys, pluginTheme?: string) => Promise<unknown>;
   currentColorScheme?: TColorScheme;
   selectedThemeId?: string;
   isDesktopClient?: boolean;
@@ -63,6 +71,8 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
 
   const {
     theme,
+    pluginTheme,
+    pluginThemes = [],
     changeTheme,
     currentColorScheme,
     selectedThemeId,
@@ -70,19 +80,27 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
   } = props;
 
   const [currentTheme, setCurrentTheme] = useState(theme);
+  const [currentPluginTheme, setCurrentPluginTheme] = useState(pluginTheme);
 
-  const themeChange = async (newTheme: ThemeKeys) => {
+  const activePluginTheme = pluginThemes.some(
+    ({ key }) => key === currentPluginTheme,
+  )
+    ? currentPluginTheme
+    : undefined;
+
+  const themeChange = async (newTheme: ThemeKeys, newPluginTheme?: string) => {
     showLoader();
 
     try {
       setCurrentTheme(newTheme);
+      setCurrentPluginTheme(newPluginTheme);
 
       if (isDesktopClient && newTheme !== ThemeKeys.SystemStr) {
         const editorTheme = getEditorTheme(newTheme);
         window.AscDesktopEditor?.execCommand("portal:uitheme", editorTheme);
       }
 
-      await changeTheme?.(newTheme);
+      await changeTheme?.(newTheme, newPluginTheme);
     } catch (error) {
       console.error(error);
       toastr.error(error as string);
@@ -94,9 +112,15 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
   const onChangeTheme = (
     e: React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLInputElement>,
   ) => {
-    const target = e.currentTarget;
+    const { value } = e.currentTarget;
+    const item = pluginThemes.find(({ key }) => key === value)?.value;
 
-    themeChange(target.value as ThemeKeys);
+    if (item) {
+      themeChange(getThemeBaseKey(item.base), item.variant);
+      return;
+    }
+
+    themeChange(value as ThemeKeys);
   };
 
   const onChangeSystemTheme = (
@@ -147,8 +171,9 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
           themeId={selectedThemeId ?? ""}
           value={ThemeKeys.BaseStr}
           isChecked={
-            currentTheme === ThemeKeys.BaseStr ||
-            (isSystemTheme && systemThemeValue === ThemeKeys.BaseStr)
+            !activePluginTheme &&
+            (currentTheme === ThemeKeys.BaseStr ||
+              (isSystemTheme && systemThemeValue === ThemeKeys.BaseStr))
           }
           onChangeTheme={onChangeTheme}
           isDisabled={false}
@@ -160,12 +185,27 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
           themeId={selectedThemeId ?? ""}
           value={ThemeKeys.DarkStr}
           isChecked={
-            currentTheme === ThemeKeys.DarkStr ||
-            (isSystemTheme && systemThemeValue === ThemeKeys.DarkStr)
+            !activePluginTheme &&
+            (currentTheme === ThemeKeys.DarkStr ||
+              (isSystemTheme && systemThemeValue === ThemeKeys.DarkStr))
           }
           onChangeTheme={onChangeTheme}
           isDisabled={false}
         />
+        {pluginThemes.map(({ key, value }, index) => (
+          <ThemePreview
+            key={key}
+            label={value.label}
+            theme={getThemePreview(value.base)}
+            accentColor={currentColorScheme?.main?.accent ?? ""}
+            themeId={selectedThemeId ?? ""}
+            value={key}
+            isChecked={activePluginTheme === key}
+            onChangeTheme={onChangeTheme}
+            palette={value.palette}
+            testId={`theme_plugin_${index}_radio_button`}
+          />
+        ))}
       </div>
 
       <div className={styles.mobileThemesContainer}>
@@ -183,9 +223,14 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
               label: t("DarkTheme"),
               dataTestId: "dark_theme_radio_button",
             },
+            ...pluginThemes.map(({ key, value }, index) => ({
+              value: key,
+              label: value.label,
+              dataTestId: `plugin_theme_${index}_radio_button`,
+            })),
           ]}
           onClick={onChangeTheme}
-          selected={theme}
+          selected={activePluginTheme || theme}
           spacing="12px"
           isDisabled={false}
         />
@@ -194,7 +239,7 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
   );
 };
 
-export default inject(({ settingsStore, userStore }: TStore) => {
+export default inject(({ settingsStore, userStore, pluginStore }: TStore) => {
   const { changeTheme, user } = userStore;
   const { currentColorScheme, selectedThemeId, isDesktopClient } =
     settingsStore;
@@ -202,6 +247,8 @@ export default inject(({ settingsStore, userStore }: TStore) => {
   return {
     changeTheme,
     theme: user?.theme || "System",
+    pluginTheme: user?.pluginTheme,
+    pluginThemes: pluginStore.themeItemsList,
     currentColorScheme,
     selectedThemeId,
     isDesktopClient,

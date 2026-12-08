@@ -47,6 +47,7 @@ import {
   Base,
   Dark,
   type TColorScheme,
+  type TTheme,
 } from "@onlyoffice/apps-ui-kit/providers/theme";
 import { ThemeKeys } from "@onlyoffice/apps-ui-kit/enums";
 import { getCookie, setCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
@@ -144,6 +145,8 @@ class SettingsStore {
   cultures: string[] = [];
 
   theme = themes[initialTheme];
+
+  themePaint: ((theme: TTheme) => TTheme) | null = null;
 
   trustedDomains: string[] = [];
 
@@ -396,7 +399,7 @@ class SettingsStore {
   externalDbEnabled: boolean = false;
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, { themePaint: false });
 
     this.wsExternalDbSettings();
   }
@@ -1576,7 +1579,14 @@ class SettingsStore {
         theme = getSystemTheme();
     }
 
-    this.theme = themes[theme];
+    this.theme = this.themePaint
+      ? this.themePaint(themes[theme])
+      : themes[theme];
+  };
+
+  setThemePaint = (paint: ((theme: TTheme) => TTheme) | null) => {
+    this.themePaint = paint;
+    this.setTheme(this.theme.isBase ? ThemeKeys.BaseStr : ThemeKeys.DarkStr);
   };
 
   setMailDomainSettings = async (data: TMailDomainSettings) => {

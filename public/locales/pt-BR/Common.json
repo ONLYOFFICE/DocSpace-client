@@ -235,7 +235,7 @@
   "AIRoomTitle": "Sala de IA",
   "AISearch": "Pesquisa com IA",
   "AISearchEnabled": "Serviço de pesquisa com IA habilitado com sucesso.",
-  "AISearchEnabledDescription": "O histórico detalhado de transações, as estatísticas de uso e o gerenciamento do serviço estão disponíveis em Cobrança > Serviços > Pesquisa com IA.",
+  "AISearchEnabledDescription": "O histórico detalhado de transações, as estatísticas de uso e o gerenciamento do serviço estão disponíveis em Cobrança > Add-ons > Pesquisa com IA.",
   "AISearchEnabledTitle": "Pesquisa com IA ativada",
   "AISearchRequiresAIFeatures": "A pesquisa de IA requer agentes e ferramentas de IA.",
   "AISearchSpendMonth": "Para {{month}}",

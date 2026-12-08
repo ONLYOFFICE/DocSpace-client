@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI-huone",
   "AISearch": "AI-haku",
   "AISearchEnabled": "AI-hakupalvelu otettiin käyttöön onnistuneesti.",
-  "AISearchEnabledDescription": "Yksityiskohtainen tapahtumahistoria, käyttötilastot ja palvelunhallinta ovat saatavilla kohdassa Laskutus > Palvelut > AI-haku.",
+  "AISearchEnabledDescription": "Yksityiskohtainen tapahtumahistoria, käyttötilastot ja palvelunhallinta ovat saatavilla kohdassa Laskutus > Lisäosat > AI-haku.",
   "AISearchEnabledTitle": "AI-haku käytössä",
   "AISearchRequiresAIFeatures": "AI-haku vaatii AI-agentit ja -työkalut.",
   "AISearchSpendMonth": "Kuukaudelle {{month}}",

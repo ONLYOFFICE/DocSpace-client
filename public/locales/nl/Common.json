@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI Kamer",
   "AISearch": "AI-zoeken",
   "AISearchEnabled": "AI-zoekservice succesvol ingeschakeld.",
-  "AISearchEnabledDescription": "Gedetailleerde transactiegeschiedenis, gebruiksstatistieken en servicebeheer zijn beschikbaar in Facturering > Services > AI-zoeken.",
+  "AISearchEnabledDescription": "Gedetailleerde transactiegeschiedenis, gebruiksstatistieken en servicebeheer zijn beschikbaar in Facturering > Add-ons > AI-zoeken.",
   "AISearchEnabledTitle": "AI-zoeken ingeschakeld",
   "AISearchRequiresAIFeatures": "AI-zoeken vereist AI-agenten en -tools.",
   "AISearchSpendMonth": "Voor {{month}}",

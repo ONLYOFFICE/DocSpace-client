@@ -235,7 +235,7 @@
   "AIRoomTitle": "Phòng AI",
   "AISearch": "Tìm kiếm AI",
   "AISearchEnabled": "Đã bật dịch vụ tìm kiếm AI thành công.",
-  "AISearchEnabledDescription": "Lịch sử giao dịch chi tiết, thống kê sử dụng và quản lý dịch vụ có sẵn trong Thanh toán > Dịch vụ > Tìm kiếm AI.",
+  "AISearchEnabledDescription": "Lịch sử giao dịch chi tiết, thống kê sử dụng và quản lý dịch vụ có sẵn trong Thanh toán > Tiện ích bổ sung > Tìm kiếm AI.",
   "AISearchEnabledTitle": "Đã bật Tìm kiếm AI",
   "AISearchRequiresAIFeatures": "Tìm kiếm AI yêu cầu tác nhân và công cụ AI.",
   "AISearchSpendMonth": "Cho {{month}}",

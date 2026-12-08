@@ -235,7 +235,7 @@
   "AIRoomTitle": "Dhoma IA",
   "AISearch": "Kërkim me IA",
   "AISearchEnabled": "Shërbimi i kërkimit me IA u aktivizua me sukses.",
-  "AISearchEnabledDescription": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shërbimet > Kërkim me IA.",
+  "AISearchEnabledDescription": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shtesat > Kërkim me IA.",
   "AISearchEnabledTitle": "Kërkimi me IA është aktivizuar",
   "AISearchRequiresAIFeatures": "Kërkimi IA kërkon agjentë dhe mjete IA.",
   "AISearchSpendMonth": "Për {{month}}",

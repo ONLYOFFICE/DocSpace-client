@@ -235,7 +235,7 @@
   "AIRoomTitle": "KI-Raum",
   "AISearch": "KI-Suche",
   "AISearchEnabled": "KI-Suchdienst erfolgreich aktiviert.",
-  "AISearchEnabledDescription": "Detaillierte Transaktionshistorie, Nutzungsstatistiken und Serviceverwaltung sind verfügbar unter Abrechnung > Services > KI-Suche.",
+  "AISearchEnabledDescription": "Detaillierte Transaktionshistorie, Nutzungsstatistiken und Serviceverwaltung sind verfügbar unter Abrechnung > Add-ons > KI-Suche.",
   "AISearchEnabledTitle": "KI-Suche aktiviert",
   "AISearchRequiresAIFeatures": "KI-Suche erfordert KI-Agenten und Tools.",
   "AISearchSpendMonth": "Für {{month}}",

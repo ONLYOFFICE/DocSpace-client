@@ -235,7 +235,7 @@
   "AIRoomTitle": "Salle IA",
   "AISearch": "Recherche IA",
   "AISearchEnabled": "Le service de recherche IA a été activé avec succès.",
-  "AISearchEnabledDescription": "L'historique détaillé des transactions, les statistiques d'utilisation et la gestion des services sont disponibles dans Facturation > Services > Recherche IA.",
+  "AISearchEnabledDescription": "L'historique détaillé des transactions, les statistiques d'utilisation et la gestion des services sont disponibles dans Facturation > Extensions > Recherche IA.",
   "AISearchEnabledTitle": "Recherche IA activée",
   "AISearchRequiresAIFeatures": "La recherche IA nécessite des agents et outils IA.",
   "AISearchSpendMonth": "Pour {{month}}",

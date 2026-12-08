@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI místnost",
   "AISearch": "Vyhledávání AI",
   "AISearchEnabled": "Služba vyhledávání AI byla úspěšně povolena.",
-  "AISearchEnabledDescription": "Podrobná historie transakcí, statistiky používání a správa služeb jsou dostupné v části Fakturace > Služby > Vyhledávání AI.",
+  "AISearchEnabledDescription": "Podrobná historie transakcí, statistiky používání a správa služeb jsou dostupné v části Fakturace > Doplňky > Vyhledávání AI.",
   "AISearchEnabledTitle": "Vyhledávání AI je povoleno",
   "AISearchRequiresAIFeatures": "AI Vyhledávání vyžaduje AI agenty a nástroje.",
   "AISearchSpendMonth": "Za {{month}}",

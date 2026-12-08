@@ -235,7 +235,7 @@
   "AIRoomTitle": "Sală cu IA",
   "AISearch": "Căutare IA",
   "AISearchEnabled": "Serviciul de căutare IA a fost activat cu succes.",
-  "AISearchEnabledDescription": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Servicii > Căutare IA.",
+  "AISearchEnabledDescription": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Suplimente > Căutare IA.",
   "AISearchEnabledTitle": "Căutare IA activată",
   "AISearchRequiresAIFeatures": "Căutarea IA necesită agenți și instrumente IA.",
   "AISearchSpendMonth": "Pentru {{month}}",

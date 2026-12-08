@@ -235,7 +235,7 @@
   "AIRoomTitle": "Кімната AI",
   "AISearch": "AI-пошук",
   "AISearchEnabled": "Службу AI-пошуку успішно ввімкнено.",
-  "AISearchEnabledDescription": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Оплата > Сервіси > AI-пошук.",
+  "AISearchEnabledDescription": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Оплата > Надбудови > AI-пошук.",
   "AISearchEnabledTitle": "AI-пошук увімкнено",
   "AISearchRequiresAIFeatures": "Пошук з AI потребує агентів та інструментів AI.",
   "AISearchSpendMonth": "За {{month}}",

@@ -235,7 +235,7 @@
   "AIRoomTitle": "Yapay Zeka Odası",
   "AISearch": "AI araması",
   "AISearchEnabled": "AI arama hizmeti başarıyla etkinleştirildi.",
-  "AISearchEnabledDescription": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Hizmetler > AI araması bölümünde mevcuttur.",
+  "AISearchEnabledDescription": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Eklentiler > AI araması bölümünde mevcuttur.",
   "AISearchEnabledTitle": "AI araması etkin",
   "AISearchRequiresAIFeatures": "AI Arama, AI ajanları ve araçları gerektirir.",
   "AISearchSpendMonth": "{{month}} için",

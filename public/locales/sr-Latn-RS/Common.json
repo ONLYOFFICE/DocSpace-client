@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI soba",
   "AISearch": "AI pretraga",
   "AISearchEnabled": "Usluga AI pretrage je uspešno omogućena.",
-  "AISearchEnabledDescription": "Detaljna istorija transakcija, statistika korišćenja i upravljanje uslugama dostupni su u Naplata > Usluge > AI pretraga.",
+  "AISearchEnabledDescription": "Detaljna istorija transakcija, statistika korišćenja i upravljanje uslugama dostupni su u Naplata > Dodaci > AI pretraga.",
   "AISearchEnabledTitle": "AI pretraga je omogućena",
   "AISearchRequiresAIFeatures": "AI pretraga zahteva AI agente i alate.",
   "AISearchSpendMonth": "Za {{month}}",

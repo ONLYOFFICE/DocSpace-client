@@ -235,7 +235,7 @@
   "AIRoomTitle": "ຫ້ອງ AI",
   "AISearch": "ການຄົ້ນຫາ AI",
   "AISearchEnabled": "ເປີດໃຊ້ບໍລິການຄົ້ນຫາ AI ສຳເລັດແລ້ວ.",
-  "AISearchEnabledDescription": "ປະຫວັດການເຮັດທຸລະກໍາລະອຽດ, ສະຖິຕິການໃຊ້ງານ ແລະ ການຈັດການບໍລິການແມ່ນມີຢູ່ໃນ ການເກັບເງິນ > ບໍລິການ > ການຄົ້ນຫາ AI.",
+  "AISearchEnabledDescription": "ປະຫວັດການເຮັດທຸລະກໍາລະອຽດ, ສະຖິຕິການໃຊ້ງານ ແລະ ການຈັດການບໍລິການແມ່ນມີຢູ່ໃນ ການເກັບເງິນ > ສ່ວນເສີມ > ການຄົ້ນຫາ AI.",
   "AISearchEnabledTitle": "ການຄົ້ນຫາ AI ຖືກເປີດໃຊ້ງານແລ້ວ",
   "AISearchRequiresAIFeatures": "ການຄົ້ນຫາ AI ຕ້ອງການ AI ຕົວແທນ ແລະ ເຄື່ອງມື.",
   "AISearchSpendMonth": "ສຳລັບ {{month}}",

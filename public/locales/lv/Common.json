@@ -235,7 +235,7 @@
   "AIRoomTitle": "MI Istaba",
   "AISearch": "MI meklēšana",
   "AISearchEnabled": "MI meklēšanas pakalpojums ir veiksmīgi iespējots.",
-  "AISearchEnabledDescription": "Detalizēta darījumu vēsture, lietošanas statistika un pakalpojumu pārvaldība ir pieejama sadaļā Norēķini > Pakalpojumi > MI meklēšana.",
+  "AISearchEnabledDescription": "Detalizēta darījumu vēsture, lietošanas statistika un pakalpojumu pārvaldība ir pieejama sadaļā Norēķini > Papildinājumi > MI meklēšana.",
   "AISearchEnabledTitle": "MI meklēšana ir iespējota",
   "AISearchRequiresAIFeatures": "MI meklēšanai nepieciešami MI aģenti un rīki.",
   "AISearchSpendMonth": "Par {{month}}",

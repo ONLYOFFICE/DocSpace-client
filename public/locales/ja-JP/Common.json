@@ -235,7 +235,7 @@
   "AIRoomTitle": "AIルーム",
   "AISearch": "AI検索",
   "AISearchEnabled": "AI検索サービスが正常に有効になりました。",
-  "AISearchEnabledDescription": "詳細な取引履歴、使用状況の統計、サービス管理は、「請求 > サービス > AI検索」で利用できます。",
+  "AISearchEnabledDescription": "詳細な取引履歴、使用状況の統計、サービス管理は、「請求 > アドオン > AI検索」で利用できます。",
   "AISearchEnabledTitle": "AI検索が有効です",
   "AISearchRequiresAIFeatures": "AI検索にはAIエージェントとツールが必要です。",
   "AISearchSpendMonth": "{{month}}分",

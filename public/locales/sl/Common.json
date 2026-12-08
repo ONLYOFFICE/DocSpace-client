@@ -235,7 +235,7 @@
   "AIRoomTitle": "Soba z umetno inteligenco",
   "AISearch": "Iskanje z AI",
   "AISearchEnabled": "Storitev iskanja z AI je bila uspešno omogočena.",
-  "AISearchEnabledDescription": "Podrobna zgodovina transakcij, statistika uporabe in upravljanje storitev so na voljo v razdelku Zaračunavanje > Storitve > Iskanje z AI.",
+  "AISearchEnabledDescription": "Podrobna zgodovina transakcij, statistika uporabe in upravljanje storitev so na voljo v razdelku Zaračunavanje > Dodatki > Iskanje z AI.",
   "AISearchEnabledTitle": "Iskanje z AI je omogočeno",
   "AISearchRequiresAIFeatures": "Iskanje AI zahteva AI agente in orodja.",
   "AISearchSpendMonth": "Za {{month}}",

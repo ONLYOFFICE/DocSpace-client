@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI Otağı",
   "AISearch": "Süni intellekt axtarışı",
   "AISearchEnabled": "Süni intellekt axtarışı xidməti uğurla işə salındı.",
-  "AISearchEnabledDescription": "Ətraflı əməliyyat tarixçəsi, istifadə statistikası və xidmət idarəçiliyi Ödənişlər > Xidmətlər > Süni intellekt axtarışı bölməsində mövcuddur.",
+  "AISearchEnabledDescription": "Ətraflı əməliyyat tarixçəsi, istifadə statistikası və xidmət idarəçiliyi Ödənişlər > Əlavələr > Süni intellekt axtarışı bölməsində mövcuddur.",
   "AISearchEnabledTitle": "Süni intellekt axtarışı aktivdir",
   "AISearchRequiresAIFeatures": "AI Axtarış AI agentləri və alətlər tələb edir.",
   "AISearchSpendMonth": "{{month}} üçün",

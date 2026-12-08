@@ -235,7 +235,7 @@
   "AIRoomTitle": "AI කාමරය",
   "AISearch": "AI සෙවීම",
   "AISearchEnabled": "AI සෙවුම් සේවාව සාර්ථකව සබල කරන ලදී.",
-  "AISearchEnabledDescription": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත් කිරීම > සේවා > AI සෙවීම තුළ ලබා ගත හැකිය.",
+  "AISearchEnabledDescription": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත් කිරීම > ඇඩෝන > AI සෙවීම තුළ ලබා ගත හැකිය.",
   "AISearchEnabledTitle": "AI සෙවීම සක්‍රීයයි",
   "AISearchRequiresAIFeatures": "AI සෙවීමට AI නියෝජිතයන් සහ මෙවලම් අවශ්‍ය වේ.",
   "AISearchSpendMonth": "{{month}} සඳහා",

@@ -33,48 +33,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React from "react";
-
-import { VectorizationStatus } from "@docspace/shared/enums";
-
-import { useStore } from "SRC_DIR/store/useStore";
-import {
-  getKnowledgeBaseStatus,
-  KNOWLEDGE_BASE_REREAD_MS,
-} from "SRC_DIR/store/KnowledgeBasesStore";
+import { getLastColumn } from "@docspace/shared/utils";
 
 /**
- * How far a knowledge base shown in a list is indexed, as its table row
- * tells it: its files are read once per number of them, and again every
- * little while as long as some are being indexed, since indexing ends
- * without the room changing. `null` for no base, or one not read yet or
- * holding no files. The caller is an observer.
+ * The column a row puts its quick buttons in: the last one the header stored.
+ * The header stores the columns only once it is drawn, after the first rows;
+ * until then it is the last one switched on in `columns` (in header order),
+ * or a list opened for the first time would never show them.
  */
-export const useKnowledgeBaseStatus = (
-  room: { id: number | string; filesCount?: number } | null,
-): VectorizationStatus | null => {
-  const knowledgeBasesStore = useStore("knowledgeBasesStore");
-  const id = room?.id ?? null;
-  const filesCount = room?.filesCount;
-
-  const status =
-    id !== null
-      ? getKnowledgeBaseStatus(knowledgeBasesStore.get({ id, filesCount }))
-      : null;
-
-  React.useEffect(() => {
-    if (id !== null) knowledgeBasesStore.fetch({ id, filesCount });
-  }, [knowledgeBasesStore, id, filesCount]);
-
-  const isIndexing = status === VectorizationStatus.InProgress;
-  React.useEffect(() => {
-    if (id === null || !isIndexing) return undefined;
-    const timer = setInterval(
-      () => knowledgeBasesStore.fetch({ id, filesCount }, true),
-      KNOWLEDGE_BASE_REREAD_MS,
-    );
-    return () => clearInterval(timer);
-  }, [knowledgeBasesStore, id, filesCount, isIndexing]);
-
-  return status;
-};
+export const getQuickButtonsColumn = (
+  tableStorageName: string,
+  columns: [name: string, enabled: boolean | undefined][],
+): string =>
+  getLastColumn(tableStorageName) ??
+  columns.findLast(([, enabled]) => enabled)?.[0] ??
+  "Name";

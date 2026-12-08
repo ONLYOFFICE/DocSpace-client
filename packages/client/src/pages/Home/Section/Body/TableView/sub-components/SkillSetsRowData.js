@@ -39,7 +39,7 @@ import { inject, observer } from "mobx-react";
 
 import { TableCell } from "@onlyoffice/apps-ui-kit/components/table";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { classNames, getLastColumn } from "@docspace/shared/utils";
+import { classNames } from "@docspace/shared/utils";
 
 import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 
@@ -48,6 +48,7 @@ import SpaceQuota from "SRC_DIR/components/SpaceQuota";
 import FileNameCell from "./FileNameCell";
 import AuthorCell from "./AuthorCell";
 import DateCell from "./DateCell";
+import { getQuickButtonsColumn } from "./quickButtonsColumn";
 import {
   StyledBadgesContainer,
   StyledQuickButtonsContainer,
@@ -85,24 +86,19 @@ const SkillSetsRowDataComponent = (props) => {
     t,
   } = props;
 
-  // The header stores the columns only once it is drawn, after the first
-  // rows; until then the quick buttons go in the last column switched on, or
-  // a list opened for the first time would never show them.
   const storageColumns = localStorage.getItem(tableStorageName);
   const lastColumn = useMemo(
     () =>
-      getLastColumn(tableStorageName) ??
-      (showStorageInfo && storageSkillSetsColumnIsEnabled
-        ? "StorageSkillSets"
-        : activitySkillSetsColumnIsEnabled
-        ? "ActivitySkillSets"
-        : ownerSkillSetsColumnIsEnabled
-          ? "OwnerSkillSets"
-          : usedBySkillSetsColumnIsEnabled
-            ? "UsedBySkillSets"
-            : skillsSkillSetsColumnIsEnabled
-              ? "SkillsSkillSets"
-              : "Name"),
+      getQuickButtonsColumn(tableStorageName, [
+        ["SkillsSkillSets", skillsSkillSetsColumnIsEnabled],
+        ["UsedBySkillSets", usedBySkillSetsColumnIsEnabled],
+        ["OwnerSkillSets", ownerSkillSetsColumnIsEnabled],
+        ["ActivitySkillSets", activitySkillSetsColumnIsEnabled],
+        [
+          "StorageSkillSets",
+          showStorageInfo && storageSkillSetsColumnIsEnabled,
+        ],
+      ]),
     [
       tableStorageName,
       storageColumns,

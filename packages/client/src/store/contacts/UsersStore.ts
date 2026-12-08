@@ -269,7 +269,12 @@ class UsersStore {
       const { isAdmin, isRoomAdmin, isVisitor, isCollaborator } = data;
       const { pathname } = window.location;
 
-      const userData = { ...data, hasPersonalFolder };
+      const userData = {
+        theme: this.userStore.user?.theme,
+        pluginTheme: this.userStore.user?.pluginTheme,
+        ...data,
+        hasPersonalFolder,
+      };
 
       // What is already on screen was loaded with the old rights, and parts of
       // it start answering 403. Offer a reload instead of navigating away.

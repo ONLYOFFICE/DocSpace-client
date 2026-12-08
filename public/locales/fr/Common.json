@@ -1780,6 +1780,7 @@
   "NoModelsFound": "Aucun modèle trouvé",
   "NoPaymentMethod": "Aucune méthode de paiement liée",
   "NoPaymentMethodDesc": "Pour accéder aux services payants, veuillez lier un moyen de paiement. La personne qui l'ajoute sera automatiquement désignée comme payeur de ce compte.",
+  "NoPermissionToViewContent": "Vous n’avez pas les autorisations nécessaires pour afficher ce contenu.",
   "NoRecentFilesHereYet": "Aucun fichier récent pour le moment",
   "NoRecentFormsHereYet": "Aucun formulaire récent pour le moment",
   "NoRoomsFound": "Aucune salle trouvée",

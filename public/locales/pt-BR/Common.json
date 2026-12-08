@@ -1780,6 +1780,7 @@
   "NoModelsFound": "Nenhum modelo encontrado",
   "NoPaymentMethod": "Nenhum método de pagamento vinculado",
   "NoPaymentMethodDesc": "Para acessar serviços pagos, vincule um método de pagamento. A pessoa que adicioná-lo será automaticamente designada como Pagador desta conta.",
+  "NoPermissionToViewContent": "Você não tem as permissões necessárias para visualizar este conteúdo.",
   "NoRecentFilesHereYet": "Nenhum arquivo recente ainda",
   "NoRecentFormsHereYet": "Nenhum formulário recente ainda",
   "NoRoomsFound": "Nenhuma sala encontrada",

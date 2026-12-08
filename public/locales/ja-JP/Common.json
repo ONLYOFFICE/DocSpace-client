@@ -1780,6 +1780,7 @@
   "NoModelsFound": "モデルが見つかりません",
   "NoPaymentMethod": "支払い方法がリンクされていません",
   "NoPaymentMethodDesc": "有料サービスにアクセスするには、支払い方法を登録してください。登録した方が自動的にこのアカウントの支払人として設定されます。",
+  "NoPermissionToViewContent": "このコンテンツを表示するために必要な権限がありません。",
   "NoRecentFilesHereYet": "最近のファイルはまだありません",
   "NoRecentFormsHereYet": "最近のフォームはまだありません",
   "NoRoomsFound": "ルームが見つかりません",

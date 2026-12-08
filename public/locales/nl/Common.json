@@ -1780,6 +1780,7 @@
   "NoModelsFound": "Geen modellen gevonden",
   "NoPaymentMethod": "Geen betaalmethode gekoppeld",
   "NoPaymentMethodDesc": "Koppel een betaalmethode om toegang te krijgen tot betaalde diensten. De persoon die deze toevoegt, wordt automatisch aangewezen als de Betaler voor dit account.",
+  "NoPermissionToViewContent": "U heeft niet de benodigde rechten om deze inhoud te bekijken.",
   "NoRecentFilesHereYet": "Nog geen recente bestanden",
   "NoRecentFormsHereYet": "Nog geen recente formulieren",
   "NoRoomsFound": "Geen kamers gevonden",

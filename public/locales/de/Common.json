@@ -1780,6 +1780,7 @@
   "NoModelsFound": "Keine Modelle gefunden",
   "NoPaymentMethod": "Keine Zahlungsmethode verknüpft",
   "NoPaymentMethodDesc": "Um auf kostenpflichtige Dienste zuzugreifen, verknüpfen Sie bitte eine Zahlungsmethode. Die Person, die sie hinzufügt, wird automatisch als Zahler für dieses Konto festgelegt.",
+  "NoPermissionToViewContent": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Inhalt anzuzeigen.",
   "NoRecentFilesHereYet": "Noch keine zuletzt verwendeten Dateien",
   "NoRecentFormsHereYet": "Noch keine zuletzt verwendeten Formulare",
   "NoRoomsFound": "Keine Räume gefunden",

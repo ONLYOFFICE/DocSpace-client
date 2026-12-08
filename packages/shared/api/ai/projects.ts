@@ -41,6 +41,7 @@ import { isChatCapableProfile } from "./enums";
 import { getProfileAssignments, getProfileById } from "./index";
 import { getProgress } from "../files";
 import type { TOperation } from "../files/types";
+import type { TAiSummary } from "../rooms/types";
 
 /**
  * AI Projects: a project is a room of type 12 under the "AI rooms" root
@@ -55,8 +56,8 @@ import type { TOperation } from "../files/types";
  * are commented out and both are always empty. This
  * module composes the `aiProject` block the page reads from the room, its
  * sources, its model, its instructions and its suggestions. The list answers the rooms
- * without the block (`aiProject.partial`): a project is read again when it
- * is opened or picked.
+ * without the block (`aiProject.partial`), with what a card shows in
+ * `aiSummary` instead: a project is read again when it is opened or picked.
  *
  * Everything a project shares with a room (pin, mute, leave, owner change,
  * members, invitation links, history) goes through the room routes in
@@ -839,23 +840,16 @@ export const getAiProject = async (id: number, options?: { requireModel?: boolea
 };
 
 
-/** What a project's tile in the list says about it: its model and the names of its linked rooms. */
-export type TAiProjectSummary = {
-  /** The model's name; `null` when none is selected and the project runs on the portal default. */
-  model: string | null;
-  /** `false` when the stored model is gone or cannot chat. */
-  modelAvailable: boolean;
-  skills: string[];
-  knowledge: string[];
+/**
+ * The name of the model an agent's room names as its own (`aiSummary`):
+ * `null` when it has none and runs on the portal's chat model, `undefined`
+ * while not known (no summary, or a model whose name could not be read).
+ */
+export const getOwnModelName = (summary: TAiSummary | undefined): string | null | undefined => {
+  if (!summary) return undefined;
+  if (!summary.model) return null;
+  return summary.model.name ?? undefined;
 };
-
-/** The summary of a project already read in full. */
-export const toAiProjectSummary = ({ aiProject }: TAiProject): TAiProjectSummary => ({
-  model: aiProject.profile?.name ?? null,
-  modelAvailable: aiProject.profile?.available !== false,
-  skills: aiProject.instructionsRooms.map((room) => room.title).filter(Boolean),
-  knowledge: aiProject.knowledgeRooms.map((room) => room.title).filter(Boolean),
-});
 
 /**
  * The name of the model an agent without one of its own runs on: the profile
@@ -871,26 +865,6 @@ export const getDefaultChatModelName = async (): Promise<string | null> => {
   } catch {
     return null;
   }
-};
-
-/**
- * The summary of a project of the list, which answers the rooms without
- * their settings: its linked rooms and its model, without the room itself,
- * the instructions or the suggestions.
- */
-export const getAiProjectSummary = async (id: number): Promise<TAiProjectSummary> => {
-  const [sources, profile] = await Promise.all([
-    getSources(id),
-    // A model that cannot be read leaves the project on the portal default.
-    getModel(id).catch(() => null),
-  ]);
-  const titles = (rooms: TSourceDto[] | undefined) => (rooms ?? []).map((room) => room.title).filter(Boolean);
-  return {
-    model: profile?.name ?? null,
-    modelAvailable: profile?.available !== false,
-    skills: titles(sources.instructionsRooms),
-    knowledge: titles(sources.knowledgeRooms),
-  };
 };
 
 /**

@@ -44,11 +44,9 @@ import {
   getAiProjectKnowledgeFiles,
   getAiProjectKnowledgeFilesCount,
   getAiProjectSkills,
-  getAiProjectSummary,
   getDefaultChatModelName,
   refreshAiProjectSettings,
   toAiProject,
-  toAiProjectSummary,
   updateAiProject,
 } from "@docspace/shared/api/ai/projects";
 // A project is a room: what it shares with a room goes through the room routes.
@@ -65,7 +63,6 @@ import type {
   TAiProjectRoomDto,
   TAiProjectSkillsRoom,
   TAiProjectSource,
-  TAiProjectSummary,
 } from "@docspace/shared/api/ai/projects";
 import { createLoader } from "@docspace/shared/utils/createLoader";
 
@@ -156,21 +153,12 @@ class AiProjectsStore {
   skills: TAiProjectSkillsRoom[] = [];
 
   /**
-   * What the tiles of the list say about their projects, by project id: the
-   * list answers the rooms without their settings, so each tile asks for
-   * its own (`fetchTileSummary`).
+   * Bumped each time the agents' list is read again: the portal's chat model
+   * is read again with it.
    */
-  tileSummaries: Record<number, TAiProjectSummary> = {};
+  agentsListRead = 0;
 
-  /**
-   * Bumped each time the agents' list is read again: every tile reads its
-   * summary again, showing the one it has until the answer lands.
-   */
-  tileSummariesRead = 0;
-
-  /** The `tileSummariesRead` each summary, and the portal's model, was read in. */
-  private summaryReads: Record<number, number> = {};
-
+  /** The `agentsListRead` the portal's model was read in. */
   private defaultModelRead = -1;
 
   /**
@@ -188,9 +176,6 @@ class AiProjectsStore {
   portalHasChatModel: boolean | null = null;
 
   private defaultModelRequest: Promise<void> | null = null;
-
-  /** The summary reads in flight, by project id. */
-  private summaryRequests: Record<number, Promise<void>> = {};
 
   /** The files of each expanded Knowledge room, by room id. */
   knowledge: Record<number, TAiProjectKnowledgeFile[]> = {};
@@ -255,8 +240,6 @@ class AiProjectsStore {
       aiPresetsStore: false,
       treeFoldersStore: false,
       openRequest: false,
-      summaryRequests: false,
-      summaryReads: false,
       defaultModelRead: false,
     } as never);
   }
@@ -510,52 +493,9 @@ class AiProjectsStore {
   private isChatOn = (id: number) =>
     this.activeProject?.id === id || this.aiPresetsStore.activePreset?.id === String(id);
 
-  /**
-   * Reads the summary a project's tile shows, once per read of the list:
-   * later calls reuse the answer until the list is read again
-   * (`refreshTileSummaries`), and a failed read is tried again by the next
-   * tile that asks.
-   */
-  fetchTileSummary = (id: number): Promise<void> => {
-    void this.fetchDefaultModel();
-    if (this.tileSummaries[id] && this.summaryReads[id] === this.tileSummariesRead) return Promise.resolve();
-    const pending = this.summaryRequests[id];
-    if (pending) return pending;
-    const read = this.tileSummariesRead;
-    const request = getAiProjectSummary(id)
-      .then((summary) => {
-        runInAction(() => {
-          this.tileSummaries[id] = summary;
-          this.summaryReads[id] = read;
-        });
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        delete this.summaryRequests[id];
-      });
-    this.summaryRequests[id] = request;
-    return request;
-  };
-
-  /**
-   * The agents' list was read again: each tile reads its summary again, and
-   * the portal's chat model is read again with them.
-   */
-  refreshTileSummaries = () => {
-    this.tileSummariesRead += 1;
-  };
-
-  /** A project changed (its room was updated): its summary is read again if a tile showed it. */
-  refreshTileSummary = (id: number): Promise<void> => {
-    if (!this.tileSummaries[id]) return Promise.resolve();
-    delete this.summaryReads[id];
-    return this.fetchTileSummary(id);
-  };
-
-  /** A project is gone: its summary goes with it. */
-  forgetTileSummary = (id: number) => {
-    delete this.tileSummaries[id];
-    delete this.summaryReads[id];
+  /** The agents' list was read again: the portal's chat model is read again with it. */
+  markAgentsListRead = () => {
+    this.agentsListRead += 1;
   };
 
   setPortalHasChatModel = (value: boolean | null) => {
@@ -564,11 +504,11 @@ class AiProjectsStore {
 
   /**
    * Reads the portal's chat model once per read of the list; a read that
-   * found none is tried again by the next tile.
+   * found none is tried again by the next card.
    */
   fetchDefaultModel = (): Promise<void> => {
-    if (this.defaultModelName && this.defaultModelRead === this.tileSummariesRead) return Promise.resolve();
-    const read = this.tileSummariesRead;
+    if (this.defaultModelName && this.defaultModelRead === this.agentsListRead) return Promise.resolve();
+    const read = this.agentsListRead;
     this.defaultModelRequest ??= getDefaultChatModelName()
       .then((name) => {
         runInAction(() => {
@@ -589,11 +529,6 @@ class AiProjectsStore {
    */
   private replaceProject = (project: TAiProject) => {
     this.projectRevisions[project.id] = (this.projectRevisions[project.id] ?? 0) + 1;
-    // A project read in full is also what its tile shows.
-    if (!project.aiProject.partial) {
-      this.tileSummaries[project.id] = toAiProjectSummary(project);
-      this.summaryReads[project.id] = this.tileSummariesRead;
-    }
     if (this.activeProject?.id === project.id) this.activeProject = project;
   };
 

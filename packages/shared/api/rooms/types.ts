@@ -101,6 +101,20 @@ export type TWatermark = {
   isImage?: boolean;
 };
 
+/** A room an agent links, as its `aiSummary` names it. */
+export type TAiSummaryRoom = { id: number; title: string };
+
+/**
+ * What an agent is made of, as its room answers it: its own chat model,
+ * `null` when it has none or its profile is gone (`name` is `null` when the
+ * models could not be read), and its linked rooms by title.
+ */
+export type TAiSummary = {
+  model: { profileId: string; name: string | null } | null;
+  skillSets: TAiSummaryRoom[];
+  knowledgeBases: TAiSummaryRoom[];
+};
+
 export type TRoom = {
   parentId: number;
   filesCount: number;
@@ -110,6 +124,8 @@ export type TRoom = {
    * not. Only a skill set and a knowledge base carry it.
    */
   linkedProjectsCount?: number;
+  /** Only an agent carries it. */
+  aiSummary?: TAiSummary;
   new: number;
   mute: boolean;
   tags: string[];

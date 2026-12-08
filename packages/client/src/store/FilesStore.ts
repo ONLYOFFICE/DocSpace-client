@@ -415,12 +415,8 @@ class FilesStore {
   arrRoomGroups: unknown[] = [];
 
   // Attached post-construction in store/index.ts, not observable: the
-  // agents' tiles read their summaries again with the list, and when an
-  // agent's room is updated or deleted.
-  declare aiProjectsStore?: Pick<
-    AiProjectsStore,
-    "refreshTileSummaries" | "refreshTileSummary" | "forgetTileSummary"
-  >;
+  // agents' cards read the portal's chat model again with the list.
+  declare aiProjectsStore?: Pick<AiProjectsStore, "markAgentsListRead">;
 
   // created by a constructor assignment before
   // makeAutoObservable in the old JS (never a class field) — `declare`

@@ -330,7 +330,7 @@ test.describe("AI settings on SaaS", () => {
     await expect(page.getByText(AI_ENABLED_TITLE)).toBeVisible(FIRST_RENDER);
     await expect(
       page.getByText(
-        "service management are available in Billing > Services > AI agents & tools.",
+        "service management are available in Billing > Add-ons > AI agents & tools.",
       ),
     ).toBeVisible();
     await expect(
@@ -435,7 +435,7 @@ test.describe("AI settings on SaaS", () => {
     );
     await expect(
       page.getByText(
-        "service management are available in Billing > Services > AI Search.",
+        "service management are available in Billing > Add-ons > AI Search.",
       ),
     ).toBeVisible();
     await expect(

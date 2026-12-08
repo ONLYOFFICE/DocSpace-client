@@ -41,8 +41,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Login tab opens the portal, stays while dead; public-room popup stays | `login-elsewhere.spec.ts:53, 71, 92` | E2E-CONFIRMED |
 | Logout in another tab | `packages/shared/store/AuthStore.logout.test.ts:91, 104` | UNIT-CONFIRMED |
 | **Confirmation links** | | |
-| Invalid, expired, paid users limit, quota; invite pages | `packages/login/src/components/ConfirmRoute.tsx:110-172` | CODE-ONLY |
-| Expired password link | `passwordChange.spec.ts:132` | E2E-CONFIRMED |
+| Invalid link opens the invalid link page, with the culture of the link | `confirm/layout.tsx:80-116`; `src/proxy.ts`; `src/app/layout.tsx` | CODE-ONLY |
+| Expired, paid users limit, quota; invite pages | `packages/login/src/components/ConfirmRoute.tsx:111-166` | CODE-ONLY |
+| Invalid link; unblock link refused on Unblock; invalid link on a blocked portal; other invalid link on a blocked portal | `passwordChange.spec.ts:115`; `portalUnblock.spec.ts:69, 83, 99, 118` | E2E-CONFIRMED |
+| Invalid invitation link in the culture of the link | `linkInvite.spec.ts:413` | E2E-CONFIRMED |
+| Expired password link | `passwordChange.spec.ts:134` | E2E-CONFIRMED |
 | Link rules on the server | `../server/openspec/specs/invitations/spec.md`, "Following an invitation link"; `../server/openspec/specs/people-and-groups/spec.md`, "Activation status through a confirmation link"; `../server/openspec/specs/access-settings/spec.md`, "Changing a password through a confirmation link"; `../server/openspec/specs/portal-lifecycle/spec.md`, "Confirmation links of the lifecycle flows" (the portal flows); none of them names the paid users limit result the page handles | SERVER-SPEC |
 | **Sign-in by a confirmation link** | | |
 | Success; with reference URL; with file handler; with two-factor | `auth.spec.ts:90, 106, 128, 154` | E2E-CONFIRMED |
@@ -55,7 +58,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Login page with the confirmation message; profile with the success marker | `confirm/EmailActivation/`; `confirm/EmailChange/`; `form:361-380` | CODE-ONLY |
 | Email change rules | `../server/openspec/specs/people-and-groups/spec.md`, "Applying an email change from a link" | SERVER-SPEC |
 | **Password change** | | |
-| Render, success, error, invalid, expired, user excluded | `passwordChange.spec.ts:68, 78, 102, 115, 132, 149` | E2E-CONFIRMED |
+| Render, success, error, invalid, expired, user excluded | `passwordChange.spec.ts:68, 78, 102, 115, 134, 151` | E2E-CONFIRMED |
 | Login page with `ChangePasswordSuccess` | `form:382-387` | CODE-ONLY |
 | **Two-factor authentication** | | |
 | Setup render, success, with link data, not validated | `tfaActivation.spec.ts:74, 84, 108, 130` | E2E-CONFIRMED |

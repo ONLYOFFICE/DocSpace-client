@@ -3,7 +3,7 @@
   "content": "Create encryption key",
   "content_en_sha1_hash": "83a048ddb451bb8144a1d36eb0503d4117c6f38e",
   "created_at": "2026-12-02T10:00:30.689Z",
-  "updated_at": "2026-12-02T16:00:44.835Z",
+  "updated_at": "2026-12-07T07:47:33.623Z",
   "comment": {
     "text": "Title of the first screen of the key setup dialog, which introduces the encryption key before the user creates it, and label of the button of the empty Encrypted rooms section that opens this dialog. Short imperative, no period.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/EmptyContainer/EmptyEncryptedRoomsNoKey.tsx",
-      "line_number": 122,
+      "line_number": 123,
       "context": "}\n options={[\n {\n type: \"button\",\n key: \"create-encryption-key\",\n title: t(\"Common:KeySetupTitle\"),\n onClick: generate.request,\n isLoading: generate.isPending,\n },\n ]}\n />",
       "module": "/packages/client"
     },

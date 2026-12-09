@@ -144,7 +144,10 @@ const proofMatches = async (proof: unknown, proofHash: string) => {
  * inside the session, the public keys of the members without a private
  * half, and one entry of the link with `isLink` and `fileKeyEnc`, null when
  * no member has made the wrap; 403 without the token, outside the session
- * and for a file the link does not cover.
+ * and for a file the link does not cover. A member of the room gets the
+ * member key set without the entry of the link, whatever the link and its
+ * session (SecurityController.GetEncryptionAccess,
+ * EncryptionKeyPairDtoHelper.ReadsThroughLinkOnlyAsync).
  */
 export const privateLinkVisitorHandlers = (
   port: string,
@@ -244,6 +247,9 @@ export const privateLinkVisitorHandlers = (
       const fileId = Number(params.fileId);
       const token = request.headers.get("Request-Token");
       const covered = fileId in opts.files;
+      if (roomMember && covered) {
+        return json(opts.memberKeys.map((key) => ({ ...key })));
+      }
       if (token !== opts.key || !open || settled() !== null || !covered) {
         return refusal(403, "Access denied");
       }

@@ -1,0 +1,29 @@
+{
+  "key_path": "KnowledgeBaseFromRoomProtectedNotice",
+  "content": "This room protects its content, and the knowledge base does not keep that protection. Everyone with access to the knowledge base, and every AI agent connected to it, will be able to read the copied content.",
+  "content_en_sha1_hash": "b71021778a69ff25a4ed02f871d588d192b21736",
+  "created_at": "2026-12-09T09:25:51.827Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "Warning box in the Create knowledge base dialog, shown only for a room with a watermark, a download restriction or a Virtual Data Room. Says that the copy loses that protection and who will be able to read it.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 310,
+      "context": "{needsConfirmation ? (\n <div\n className={styles.protection}\n data-testid=\"create-knowledge-base-from-room-protection\"\n >\n <Text>{t(\"Files:KnowledgeBaseFromRoomProtectedNotice\")}</Text>\n <Checkbox\n label={t(\"Files:KnowledgeBaseFromRoomProtectedConfirm\")}\n isChecked={isProtectionConfirmed}\n isDisabled={isStarting}\n onChange={() => setIsProtectionConfirmed((value) => !value)}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

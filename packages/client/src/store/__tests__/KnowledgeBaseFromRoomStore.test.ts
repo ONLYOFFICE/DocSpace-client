@@ -238,7 +238,7 @@ describe("KnowledgeBaseFromRoomStore - Result of the operation", () => {
     await store.start({ id: 7 }, "Contracts", false, t);
     await tick();
 
-    expect(toast.success).toHaveBeenCalledWith("Common:KnowledgeBaseCreated");
+    expect(toast.success).toHaveBeenCalledWith("Files:KnowledgeBaseFromRoomCreated");
     expect(fetchPortalQuota).toHaveBeenCalledWith(true);
     expect(onOpenNewRoom).toHaveBeenCalledWith({
       id: 812,

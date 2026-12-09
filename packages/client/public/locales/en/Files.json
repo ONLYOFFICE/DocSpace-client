@@ -69,6 +69,7 @@
   "GenerateMetadata": "Generate metadata",
   "Index": "Index",
   "KnowledgeBaseCreatedFilesSkipped": "Knowledge base created. Files not copied: {{count}}",
+  "KnowledgeBaseFromRoomCreated": "Knowledge base created",
   "KnowledgeBaseFromRoomCreditsWarning": "The copied files will be indexed. Indexing spends AI credits.",
   "KnowledgeBaseFromRoomDescription": "The files of the room will be copied into a new knowledge base. The room itself stays unchanged, and files added to it later will not appear in the knowledge base.",
   "KnowledgeBaseFromRoomFilesToCopy": "Files to be copied: {{count}} ({{size}})",

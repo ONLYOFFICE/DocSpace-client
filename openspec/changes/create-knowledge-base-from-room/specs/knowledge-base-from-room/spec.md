@@ -166,7 +166,7 @@ operation that is already running, the client SHALL follow that operation.
 
 ### Requirement: Result of the operation
 
-When the operation ends without an error the client SHALL show `Common:KnowledgeBaseCreated`, refresh the count of AI
+When the operation ends without an error the client SHALL show `Files:KnowledgeBaseFromRoomCreated`, refresh the count of AI
 rooms used by the tariff, and open the new knowledge base in the AI rooms section. When files were skipped during the
 copy, the message SHALL also say how many.
 

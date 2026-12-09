@@ -1,0 +1,35 @@
+{
+  "key_path": "KnowledgeBaseFromRoomName",
+  "content": "Knowledge base name",
+  "content_en_sha1_hash": "507d3d272745099bed8b1ee5ee04c09c3c696b49",
+  "created_at": "2026-12-09T09:25:51.815Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "Label above the text field in the Create knowledge base dialog where the user types the name of the new knowledge base. Short noun phrase.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 222,
+      "context": "<Text>{t(\"Files:KnowledgeBaseFromRoomDescription\")}</Text>\n \n <FieldContainer\n isVertical\n labelVisible\n labelText={t(\"Files:KnowledgeBaseFromRoomName\")}\n hasError={hasWrongCharacter}\n errorMessage={t(\"Common:ContainsSpecCharacter\")}\n className={styles.nameField}\n >\n <TextInput",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 222,
+      "context": "<Text>{t(\"Files:KnowledgeBaseFromRoomDescription\")}</Text>\n \n <FieldContainer\n isVertical\n labelVisible\n labelText={t(\"Files:KnowledgeBaseFromRoomName\")}\n hasError={hasWrongCharacter}\n errorMessage={t(\"Common:ContainsSpecCharacter\")}\n className={styles.nameField}\n >\n <TextInput",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

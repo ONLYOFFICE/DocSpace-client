@@ -1,0 +1,29 @@
+{
+  "key_path": "KnowledgeBaseFromRoomNoAccess",
+  "content": "No permission to copy: {{count}}",
+  "content_en_sha1_hash": "7989d9a73af1d6e13849d1173ee41000ced9dcf6",
+  "created_at": "2026-12-09T09:25:51.818Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "List item under the heading about files that will not be copied, in the Create knowledge base dialog: files the current user is not allowed to copy. {{count}} is the number of such files and follows a colon.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 195,
+      "context": "}),\n },\n {\n key: \"access\",\n count: summary.skipped.noAccess,\n text: t(\"Files:KnowledgeBaseFromRoomNoAccess\", {\n count: summary.skipped.noAccess,\n }),\n },\n ].filter((reason) => reason.count > 0)\n : [];",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

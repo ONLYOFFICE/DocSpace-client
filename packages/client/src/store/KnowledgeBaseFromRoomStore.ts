@@ -273,7 +273,7 @@ class KnowledgeBaseFromRoomStore {
         ? t("Files:KnowledgeBaseCreatedFilesSkipped", {
             count: status.skippedCount,
           })
-        : t("Common:KnowledgeBaseCreated"),
+        : t("Files:KnowledgeBaseFromRoomCreated"),
     );
 
     // A knowledge base counts against the AI rooms limit, whose count the

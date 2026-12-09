@@ -1,0 +1,29 @@
+{
+  "key_path": "KnowledgeBaseFromRoomProtectedConfirm",
+  "content": "I understand that the protection will not be kept",
+  "content_en_sha1_hash": "5e490e09e51d0a9d3b14eb268733fb2f6e28c98a",
+  "created_at": "2026-12-09T09:25:51.824Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "Checkbox label under the protection warning in the Create knowledge base dialog; the user must tick it before the Create button is enabled. First person, a statement of consent.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 312,
+      "context": "className={styles.protection}\n data-testid=\"create-knowledge-base-from-room-protection\"\n >\n <Text>{t(\"Files:KnowledgeBaseFromRoomProtectedNotice\")}</Text>\n <Checkbox\n label={t(\"Files:KnowledgeBaseFromRoomProtectedConfirm\")}\n isChecked={isProtectionConfirmed}\n isDisabled={isStarting}\n onChange={() => setIsProtectionConfirmed((value) => !value)}\n dataTestId=\"create-knowledge-base-from-room-confirm-protected\"\n />",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

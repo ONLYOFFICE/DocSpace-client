@@ -1,0 +1,29 @@
+{
+  "key_path": "KnowledgeBaseFromRoomDescription",
+  "content": "The files of the room will be copied into a new knowledge base. The room itself stays unchanged, and files added to it later will not appear in the knowledge base.",
+  "content_en_sha1_hash": "db58ff9652010201a01cc51ea498401ed5c30ba6",
+  "created_at": "2026-12-09T09:25:51.807Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "Opening paragraph of the Create knowledge base dialog opened from a room menu. Explains that the room's files are copied once into a new knowledge base, the room is not changed and later files are not synchronized.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 217,
+      "context": "<ModalDialog.Body>\n <div\n className={styles.content}\n data-testid=\"create-knowledge-base-from-room-dialog\"\n >\n <Text>{t(\"Files:KnowledgeBaseFromRoomDescription\")}</Text>\n \n <FieldContainer\n isVertical\n labelVisible\n labelText={t(\"Files:KnowledgeBaseFromRoomName\")}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

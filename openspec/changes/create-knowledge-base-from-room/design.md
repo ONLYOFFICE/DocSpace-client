@@ -175,8 +175,9 @@ on the server and not only in the browser.
 - The progress goes to the secondary operations progress under a new operation name, polled from the status call the
   way the template flow polls; on completion the client refreshes the AI rooms count and navigates to
   `/ai-rooms/{id}`.
-- New `Files` keys for the menu item and the dialog; existing `Common` keys for the result and the indexing-off
-  refusals.
+- New `Files` keys for the dialog, the progress label and the result (`Files:KnowledgeBaseFromRoomCreated`; a
+  `Common` key of that wording would repeat `Webhooks:KnowledgeBaseCreated`, which the locale tests refuse); the
+  existing `Common:CreateKnowledgeBase` for the menu item and `Common` keys for the indexing-off refusals.
 
 ## Risks / Trade-offs
 

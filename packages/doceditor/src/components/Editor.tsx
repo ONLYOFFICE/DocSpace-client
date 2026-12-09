@@ -671,7 +671,9 @@ const EditorBody = ({
           <Button
             primary
             size={ButtonSize.medium}
-            label={t("Common:GoToDocuments")}
+            label={t("Common:GoToSection", {
+              sectionName: t("Common:Documents"),
+            })}
             onClick={() =>
               window.location.assign(
                 combineUrl(window.ClientConfig?.proxy?.url, "/rooms/personal"),

@@ -640,7 +640,7 @@ describe("Editor", () => {
         "Common:PrivateLinkOpenWholeHeader",
       );
       expect(container?.textContent).toContain("Common:PrivateLinkOpenWholeHint");
-      expect(goToDocuments()?.textContent).toContain("Common:GoToDocuments");
+      expect(goToDocuments()?.textContent).toContain("Common:GoToSection");
       expect(
         container?.querySelector('[data-testid="no_key_dialog"]'),
       ).toBeNull();

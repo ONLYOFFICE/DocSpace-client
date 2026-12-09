@@ -25,12 +25,12 @@ The editor SHALL show Common:PrivateLinkOpenWholeHeader and Common:PrivateLinkOp
 - **WHEN** the address carries the key of the link and its secret
 - **THEN** the file opens with the key of the link, as for any visitor of the link
 
-### Requirement: The page of a linked file opened without its secret leads to Documents
-The page of a linked file opened without its secret SHALL offer a signed-in user who is not a guest the button Common:GoToSection, naming Common:Documents, which opens the Documents section of the portal. It SHALL NOT offer a button to a guest or to a visitor without an account.
+### Requirement: The page of a linked file opened without its secret leads to Files
+The page of a linked file opened without its secret SHALL offer a signed-in user who is not a guest the button Common:GoToSection, naming Common:Files, which opens the Files section of the portal. It SHALL NOT offer a button to a guest or to a visitor without an account.
 
 #### Scenario: Signed-in user leaves the page
 - **WHEN** a signed-in user who is not a guest presses the button on that page
-- **THEN** the Documents section of the portal opens
+- **THEN** the Files section of the portal opens
 
 #### Scenario: Guest or visitor without an account
 - **WHEN** the page is shown to a guest or to a visitor who is not signed in
@@ -49,7 +49,7 @@ The editor SHALL show each page it shows in place of an encrypted file as the pa
 
 #### Scenario: Password of a link asked in the editor
 - **WHEN** the editor asks a visitor for the password of a link
-- **THEN** the portal logo is shown above a framed form with Common:PasswordRequired, the password field and the button Common:ContinueButton
+- **THEN** the portal logo is shown above a framed form with Common:PasswordRequired, the password field and the button Common:ContinueButton, and a refused password shows Common:PrivateLinkWrongPasswordOrAddress under the field
 
 ## MODIFIED Requirements
 

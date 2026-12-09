@@ -55,9 +55,9 @@ The existing `Common:PrivateLinkIncompleteHeader` ("The link was copied incomple
 
 `ValidationInfo.IsRoomMember` (`ExternalLinkHelper.GetEntryAndProcessAsync`) shall follow the rule of `ReadsThroughLinkOnlyAsync`: the owner of the room (`CreateBy`), or a holder of a pure share other than `Restrict` or `None`. This also stops counting a record that grants no access. The visitor's page needs no code for it: it already calls `goToRoom` when the flag is set, and the mock already has `setRoomMember`.
 
-### 4. A button to Documents for signed-in users who are not guests
+### 4. A button to Files for signed-in users who are not guests
 
-The page offers `Common:GoToSection` with `sectionName` set to `Common:Documents`, as the other "go to a section" buttons of the client do (decided by the owner on 2026-12-09, over the rule of `.claude/rules/i18n.md` on nouns passed as variables), which opens the Documents section of the portal: the personal folder route of the client. It is not shown to a visitor without an account, who has no portal to go to. It is also not shown to a guest. The server gives a guest a personal folder id (`GlobalFolder`, `IsGuestAsync` branch), but whether a guest sees a Documents section in the client is not settled here, so the page does not offer one. The editor reads the user's type from the user it already loads.
+The page offers `Common:GoToSection` with `sectionName` set to `Common:Files`, as the other "go to a section" buttons of the client do (decided by the owner on 2026-12-09, over the rule of `.claude/rules/i18n.md` on nouns passed as variables), which opens the Files section of the portal (`/rooms/personal`), named so in its side menu. It is not shown to a visitor without an account, who has no portal to go to. It is also not shown to a guest. The server gives a guest a personal folder id (`GlobalFolder`, `IsGuestAsync` branch), but whether a guest sees a Files section in the client is not settled here, so the page does not offer one. The editor reads the user's type from the user it already loads.
 
 ### 5. One look for every page in place of an encrypted file
 
@@ -76,7 +76,7 @@ Decided by the owner on 2026-12-09, from the design canvas (artboards `MixEd*` a
 | key-replaced | `EncryptedFileCannotOpenHeader` (new) | `EncryptedFileKeyReplacedHint` (new) | none |
 | no-access | `EncryptedFileNoAccessYet` | none | none |
 | error | `SomethingWentWrong` | none | none |
-| link-incomplete | `PrivateLinkOpenWholeHeader` (new) | `PrivateLinkOpenWholeHint` (new) | `GoToSection` with `Documents`, decision 4 |
+| link-incomplete | `PrivateLinkOpenWholeHeader` (new) | `PrivateLinkOpenWholeHint` (new) | `GoToSection` with `Files`, decision 4 |
 
 The English text of the new keys is that of the artboards. The design's header of the locked state reads "Your encryption key is locked"; the owner chose on 2026-12-09 to reuse the title of the locked bar instead of a new key. The design's button reads "Unlock key", while the shared `Common:UnlockKey` reads "Unlock" and stays so. The combined keys the states use today stay in `Common`, since other places use them.
 

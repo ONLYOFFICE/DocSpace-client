@@ -10,7 +10,7 @@ Testers of the external links of private rooms reported a white screen: a signed
 ## What Changes
 
 - The editor of an encrypted file whose address carries the key of an external link (`share`) but not its secret shows a page of its own, unless the caller is a member of the room. The page says that the file opens only through the whole address of the link, including the part after `#`. It replaces the key dialog, `Common:EncryptedFileNoAccessYet` and `Common:SomethingWentWrong` on that path.
-- The page offers a signed-in user who is not a guest a button to the Documents section of the portal. A guest and a visitor without an account get no button.
+- The page offers a signed-in user who is not a guest a button to the Files section of the portal. A guest and a visitor without an account get no button.
 - A member of the room, the owner included, who opens such an editor address keeps the member path with their own key. The editor takes membership from the file keys route of the server, which already names the owner a member, so it does not wait for the backend change below.
 - Backend: the validation of an external link names the owner of the room as a member, by the rule the file keys route already applies. The visitor's page then sends the owner to the room, as it sends every member.
 - Every page the editor shows in place of an encrypted file takes the look of the visitor's page of a link (`/share/private`) and of the design canvas (artboards `MixEd*` and `MixVisPassword`): a full page with the illustration, a header, a hint where one is given and the button of the state. A loader replaces the loading text, and the password form of a link gets the portal logo and a frame. The single-line texts of the locked, no-key, load-failed and key-replaced states are split into a header and a hint.
@@ -24,7 +24,7 @@ Out of scope:
 
 Decided by the owner on 2026-12-09:
 - The text of the new page, as written in design.md, decision 2.
-- A button to Documents for signed-in users (design.md, decision 4).
+- A button to Files for signed-in users (design.md, decision 4).
 - The look of every page the editor shows in place of an encrypted file, with the texts of the design canvas: a header and a hint per state (design.md, decision 5). The unlock button keeps `Common:UnlockKey` ("Unlock").
 - The client part goes ahead without waiting for the backend change.
 
@@ -49,7 +49,7 @@ None.
 ## Impact
 
 - Doceditor: `packages/doceditor/src/hooks/useFileEncryptionKeys.ts`, which gains a key flow state. `packages/doceditor/src/components/Editor.tsx`, which renders it.
-- Locales: eight new `Common` keys in `public/locales/en/Common.json` with their `.meta`, translated through the translation skills. The buttons use the existing `Common:GoToSection`, `Common:Documents`, `Common:UnlockKey`, `Common:TryAgain` and `Common:ContinueButton`.
+- Locales: eight new `Common` keys in `public/locales/en/Common.json` with their `.meta`, translated through the translation skills. The buttons use the existing `Common:GoToSection`, `Common:Files`, `Common:UnlockKey`, `Common:TryAgain` and `Common:ContinueButton`.
 - Doceditor unit tests: the cases of `packages/doceditor/src/components/__tests__/Editor.test.tsx` that name the keys of the states.
 - Tests: a doceditor unit test of the key flow, and an E2E case in `packages/doceditor/__tests__/private-room-editor.spec.ts`. The MSW handler of the link validation reports `isRoomMember` for the owner once the server does.
 - Server (`../server`, done by the backend team on its own branch): `ExternalLinkHelper.GetEntryAndProcessAsync`, which sets `ValidationInfo.IsRoomMember`, with a server test. The client part of point 2 is only the mock and the spec; the page already sends a member to the room.

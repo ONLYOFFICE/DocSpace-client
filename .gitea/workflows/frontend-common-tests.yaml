@@ -443,8 +443,8 @@ jobs:
   playwright-sdk:
     name: "SDK e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_sdk == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_sdk == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 25
     steps:
       - name: Checkout repository
@@ -497,8 +497,8 @@ jobs:
   playwright-client:
     name: "Client e2e tests (shard ${{ matrix.shard }}/5)"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_client == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_client == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -593,8 +593,8 @@ jobs:
   playwright-doceditor:
     name: "Doceditor e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_doceditor == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_doceditor == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -647,8 +647,8 @@ jobs:
   playwright-login:
     name: "Login e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_login == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_login == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -701,8 +701,8 @@ jobs:
   playwright-management:
     name: "Management e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_management == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_management == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository

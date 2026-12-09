@@ -166,7 +166,7 @@ const DataManagementWrapper = (props) => {
         await getAutoBackupData();
       },
     },
-    ...pluginTabs.tabs,
+    ...(isManagement() ? [] : pluginTabs.tabs),
   ];
 
   useEffect(() => {

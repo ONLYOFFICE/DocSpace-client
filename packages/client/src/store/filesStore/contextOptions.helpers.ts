@@ -595,10 +595,9 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["move-to"]);
     }
 
-    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me or Recent offers no copy"
+    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me offers no copy"
     const isLinkEntry =
-      isEncrypted &&
-      (isRecentFolder || !!deps.treeFoldersStore.isSharedWithMeFolder);
+      isEncrypted && !!deps.treeFoldersStore.isSharedWithMeFolder;
 
     if ((!canCopy && !isEncrypted) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["copy-to"]);

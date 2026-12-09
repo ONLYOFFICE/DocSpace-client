@@ -94,6 +94,24 @@ const getStatusCode = (error: unknown) =>
   (error as TRequestError)?.response?.status;
 
 /**
+ * The answer of the status route when it is a record of the operation, or
+ * nothing. A proxy or a route of the same prefix may answer the request with
+ * a page or another body, and such an answer must not pass for an operation.
+ */
+const asStatus = (value: unknown): TKnowledgeBaseCreatingStatus | undefined => {
+  if (!value || typeof value !== "object") return undefined;
+
+  const { roomId, progress, isCompleted } =
+    value as Partial<TKnowledgeBaseCreatingStatus>;
+
+  return typeof roomId === "number" &&
+    typeof progress === "number" &&
+    typeof isCompleted === "boolean"
+    ? (value as TKnowledgeBaseCreatingStatus)
+    : undefined;
+};
+
+/**
  * Makes a knowledge base as a one-time copy of a room: starts the server
  * operation, follows it in the operations progress and shows its result.
  * Spec: knowledge-base-from-room.
@@ -232,7 +250,7 @@ class KnowledgeBaseFromRoomStore {
   /** The account's record, or nothing when there is none or it cannot be read. */
   private readStatus = async () => {
     try {
-      return await getKnowledgeBaseCreatingStatus();
+      return asStatus(await getKnowledgeBaseCreatingStatus());
     } catch {
       return undefined;
     }
@@ -318,7 +336,7 @@ class KnowledgeBaseFromRoomStore {
         let next: TKnowledgeBaseCreatingStatus | undefined;
 
         try {
-          next = await getKnowledgeBaseCreatingStatus();
+          next = asStatus(await getKnowledgeBaseCreatingStatus());
           failedReads = 0;
         } catch (error) {
           failedReads += 1;

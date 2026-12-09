@@ -302,6 +302,19 @@ describe("KnowledgeBaseFromRoomStore - Progress of the operation", () => {
     expect(toast.info).not.toHaveBeenCalled();
   });
 
+  it("An answer before the start that is not a record does not stand in the way", async () => {
+    api.getKnowledgeBaseCreatingStatus.mockResolvedValueOnce({
+      files: [],
+      folders: [],
+      current: { id: 2002 },
+    });
+    api.createKnowledgeBaseFromRoom.mockResolvedValue(status());
+    const { store } = setup();
+
+    expect(await store.start({ id: 7 }, "Contracts", false, t)).toBe(true);
+    expect(toast.info).not.toHaveBeenCalled();
+  });
+
   it("The start goes on when the status cannot be read before it", async () => {
     api.getKnowledgeBaseCreatingStatus.mockRejectedValueOnce(
       new Error("Network Error"),
@@ -446,6 +459,20 @@ describe("KnowledgeBaseFromRoomStore - An operation found on load", () => {
 
     expect(steps).toEqual([]);
     expect(store.isRunning).toBe(false);
+  });
+
+  it.each([
+    ["a folder", { files: [], folders: [], current: { id: 2002 } }],
+    ["a page", "<!DOCTYPE html><html></html>"],
+  ])("An answer that is not a record: %s", async (_, answer) => {
+    api.getKnowledgeBaseCreatingStatus.mockResolvedValueOnce(answer);
+    const { store, steps } = setup();
+
+    await store.resume();
+
+    expect(steps).toEqual([]);
+    expect(store.isRunning).toBe(false);
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it("An operation that has ended is not reported again", async () => {

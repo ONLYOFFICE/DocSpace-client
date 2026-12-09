@@ -179,7 +179,8 @@ operation, and SHALL NOT report the base asked for as created.
 
 When the client has loaded for a DocSpace admin or a room admin, it SHALL read the status of the account's operation
 and, when one is still running, SHALL show it in the operations progress and follow it to its end as an operation
-started in this tab. An operation that has already ended SHALL NOT be reported again.
+started in this tab. An operation that has already ended SHALL NOT be reported again. An answer that is not a record
+of the operation SHALL be taken as no operation.
 
 #### Scenario: The page is loaded again
 
@@ -190,6 +191,11 @@ started in this tab. An operation that has already ended SHALL NOT be reported a
 
 - **WHEN** the client loads and the account has no operation, or one that has ended
 - **THEN** nothing is shown
+
+#### Scenario: An answer that is not a record
+
+- **WHEN** the status request is answered with a page or another body that is not the record of an operation
+- **THEN** nothing is shown, and a start is not refused because of it
 
 ### Requirement: An operation that went silent
 

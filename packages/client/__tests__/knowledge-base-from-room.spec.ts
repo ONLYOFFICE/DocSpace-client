@@ -28,6 +28,7 @@ import {
   roomListResolver,
   TypeRoomList,
   knowledgeBaseFromRoomHandlers,
+  allSuitableSummary,
   nothingSuitableSummary,
   protectedRoomSummary,
   KNOWLEDGE_BASE_ERRORS,
@@ -310,16 +311,21 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       baseUrl,
       mockRequest,
     }) => {
-      serve(mockRequest as never, { progressSteps: [35, 70] });
+      // A room where every file fits: only then nothing is reported as
+      // skipped and the plain message is shown.
+      serve(mockRequest as never, {
+        summary: allSuitableSummary,
+        progressSteps: [35, 70],
+      });
 
       await openDialog(page, baseUrl);
       await nameField(page).fill("Contracts base");
       await confirmButton(page).click();
 
       await expect(dialog(page)).toHaveCount(0);
-      await expect(page.getByText("Knowledge base created")).toBeVisible({
-        timeout: 15000,
-      });
+      await expect(
+        page.getByText("Knowledge base created", { exact: true }),
+      ).toBeVisible({ timeout: 15000 });
       await expect(page).toHaveURL(
         new RegExp(`/ai-rooms/${KNOWLEDGE_BASE_INDEXED_ID}/`),
       );
@@ -335,9 +341,9 @@ test.describe("Rooms: a knowledge base made from a room", () => {
         copiedCount: 40,
       });
 
-      // "The copy is a one-time snapshot" and "What is not carried over":
-      // the base opens as any knowledge base, and its menu offers no way to
-      // bring anything over from the room.
+      // The base opens as any knowledge base, and its own menu does not
+      // offer the action: a knowledge base is never a source. That the copy
+      // is a one-time snapshot is not something this test can prove.
       await expect(page.getByText(BASE_TITLE).first()).toBeVisible();
       await expect(
         table(page).locator("[data-testid^=table-row-]"),
@@ -352,13 +358,15 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       baseUrl,
       mockRequest,
     }) => {
+      // The mixed room: 7 files the summary leaves out and 2 whose copy
+      // fails. The operation reports them together.
       serve(mockRequest as never, { progressSteps: [], failedCopies: 2 });
 
       await openDialog(page, baseUrl);
       await confirmButton(page).click();
 
       await expect(
-        page.getByText("Knowledge base created. Files not copied: 2"),
+        page.getByText("Knowledge base created. Files not copied: 9"),
       ).toBeVisible({ timeout: 15000 });
       await expect(page).toHaveURL(
         new RegExp(`/ai-rooms/${KNOWLEDGE_BASE_INDEXED_ID}/`),

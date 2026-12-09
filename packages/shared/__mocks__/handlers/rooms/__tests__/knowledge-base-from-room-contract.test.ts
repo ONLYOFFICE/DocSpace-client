@@ -14,6 +14,7 @@ import {
   type KnowledgeBaseFromRoomHandle,
   type KnowledgeBaseFromRoomOptions,
   knowledgeBaseFromRoomHandlers,
+  allSuitableSummary,
   mixedRoomSummary,
   nothingSuitableSummary,
   protectedRoomSummary,
@@ -248,7 +249,11 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
   });
 
   it("Progress and a successful end", async () => {
-    serve({ progressSteps: [35, 70], roomId: 812 });
+    serve({
+      summary: allSuitableSummary,
+      progressSteps: [35, 70],
+      roomId: 812,
+    });
     await start();
 
     expect((await getStatus()).body.response).toMatchObject({
@@ -267,7 +272,25 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
     });
   });
 
-  it("Files skipped during the copy", async () => {
+  // CreateKnowledgeBaseOperation.DoJob: SkippedCount starts as the files of
+  // the room that are not eligible, before a single copy is made.
+  it("Files the summary leaves out are counted as skipped", async () => {
+    serve({ progressSteps: [35] });
+
+    expect((await start()).body.response.skippedCount).toBe(0);
+    expect((await getStatus()).body.response).toMatchObject({
+      progress: 35,
+      skippedCount: 7,
+    });
+    expect((await getStatus()).body.response).toMatchObject({
+      progress: 100,
+      error: null,
+      copiedCount: 40,
+      skippedCount: 7,
+    });
+  });
+
+  it("Files skipped during the copy are added to them", async () => {
     serve({ progressSteps: [], failedCopies: 2 });
     await start();
 
@@ -275,7 +298,7 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
       progress: 100,
       error: null,
       copiedCount: 38,
-      skippedCount: 2,
+      skippedCount: 9,
     });
   });
 
@@ -304,7 +327,7 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
       roomId: -1,
       error: KNOWLEDGE_BASE_ERRORS.nothingCopied,
       isCompleted: true,
-      skippedCount: 40,
+      skippedCount: 47,
     });
     expect(body.response.progress).toBeLessThan(100);
   });

@@ -257,8 +257,8 @@ class KnowledgeBaseFromRoomStore {
           continue;
         }
 
-        // The record is kept until the next start, so an answer without one
-        // means the operation was lost on the server.
+        // The record outlives the operation by an hour, so an answer without
+        // one means the operation was lost on the server.
         if (!next) throw new Error(t("Common:UnexpectedError"));
 
         status = next;

@@ -105,7 +105,9 @@ export type TCreateKnowledgeBaseFromRoomData = {
 };
 
 // Server: KnowledgeBaseCreatingStatusDto. `roomId` is -1 until the base
-// exists and after a failed operation; `error` is null when there is none.
+// exists and after a failed operation that deleted it; `error` is null when
+// there is none. `skippedCount` holds the files of the room that were left
+// out as not eligible and the files whose copy failed.
 export type TKnowledgeBaseCreatingStatus = {
   roomId: number;
   progress: number;

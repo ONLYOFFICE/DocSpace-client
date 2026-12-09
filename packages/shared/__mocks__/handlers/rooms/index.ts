@@ -58,6 +58,7 @@ export {
 
 export {
   knowledgeBaseFromRoomHandlers,
+  allSuitableSummary,
   mixedRoomSummary,
   nothingSuitableSummary,
   emptyRoomSummary,

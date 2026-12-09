@@ -64,6 +64,14 @@ export const mixedRoomSummary: KnowledgeBaseSourceSummary = {
   protected: false,
 };
 
+/** A room of 40 files, each of which a knowledge base accepts. */
+export const allSuitableSummary: KnowledgeBaseSourceSummary = {
+  eligibleCount: 40,
+  eligibleSize: 125829120,
+  skipped: { unsupportedFormat: 0, tooLarge: 0, noAccess: 0 },
+  protected: false,
+};
+
 /** A room of 12 images: nothing a knowledge base accepts. */
 export const nothingSuitableSummary: KnowledgeBaseSourceSummary = {
   eligibleCount: 0,
@@ -134,7 +142,10 @@ export type KnowledgeBaseFromRoomOptions = {
    * at 50 percent when left out.
    */
   progressSteps?: number[];
-  /** Files of the eligible ones whose copy fails: counted as skipped. */
+  /**
+   * Files of the eligible ones whose copy fails. The operation counts them
+   * as skipped on top of the files the summary leaves out.
+   */
   failedCopies?: number;
   /** An error the operation ends with after it had started. */
   failure?: string;
@@ -272,10 +283,15 @@ export const knowledgeBaseFromRoomHandlers = (
 
   /**
    * Mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseCreatingStatus:
-   * the caller's own record, kept after the operation ends until the next
-   * start, and an answer without a body when there is none. A failed
-   * operation, and one that copied nothing, ends with `roomId` -1 and the
-   * error; only a successful one reaches 100 percent.
+   * the caller's own record, kept after the operation ends, and an answer
+   * without a body when there is none. A failed operation, and one that
+   * copied nothing, ends with `roomId` -1 and the error; only a successful
+   * one reaches 100 percent.
+   *
+   * `skippedCount` is what CreateKnowledgeBaseOperation.DoJob counts: every
+   * file of the room that is not eligible, from the moment the job has read
+   * the room, plus every eligible file whose copy failed. It is 0 only for a
+   * room where each file was copied.
    */
   const getStatus = http.get(`${rooms}/knowledgebase/status`, () => {
     requests.push({ method: "GET", url: `${rooms}/knowledgebase/status` });
@@ -283,9 +299,14 @@ export const knowledgeBaseFromRoomHandlers = (
     if (!job) return okResponse();
     if (job.isCompleted) return okResponse(job);
 
+    const leftOut =
+      summary.skipped.unsupportedFormat +
+      summary.skipped.tooLarge +
+      summary.skipped.noAccess;
+
     const progress = steps.shift();
     if (progress !== undefined) {
-      job = { ...job, progress };
+      job = { ...job, progress, skippedCount: leftOut };
       return okResponse(job);
     }
 
@@ -295,14 +316,20 @@ export const knowledgeBaseFromRoomHandlers = (
       opts.failure ?? (copied === 0 ? KNOWLEDGE_BASE_ERRORS.nothingCopied : null);
 
     job = error
-      ? { ...job, roomId: -1, error, isCompleted: true, skippedCount: failed }
+      ? {
+          ...job,
+          roomId: -1,
+          error,
+          isCompleted: true,
+          skippedCount: leftOut + failed,
+        }
       : {
           roomId: opts.roomId ?? 500,
           progress: 100,
           error: null,
           isCompleted: true,
           copiedCount: copied,
-          skippedCount: failed,
+          skippedCount: leftOut + failed,
         };
 
     return okResponse(job);

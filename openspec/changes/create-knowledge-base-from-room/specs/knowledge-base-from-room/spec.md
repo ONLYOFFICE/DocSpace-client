@@ -182,8 +182,10 @@ operation as failed only after three reads in a row have failed.
 ### Requirement: Result of the operation
 
 When the operation ends without an error the client SHALL show `Files:KnowledgeBaseFromRoomCreated`, refresh the count of AI
-rooms used by the tariff, and open the new knowledge base in the AI rooms section. When files were skipped during the
-copy, the message SHALL also say how many.
+rooms used by the tariff, and open the new knowledge base in the AI rooms section. When the operation reports files
+that were not copied, the message SHALL also say how many. The server counts as not copied every file of the room that
+the summary leaves out and every file whose copy failed, so the plain message is shown only for a room where each file
+was copied.
 
 #### Scenario: All files copied
 
@@ -192,8 +194,8 @@ copy, the message SHALL also say how many.
 
 #### Scenario: Some files skipped
 
-- **WHEN** the operation ends and reports 38 copied files and 2 skipped
-- **THEN** the knowledge base opens and the message says that 2 files were not copied
+- **WHEN** the operation ends for a room of 40 suitable files and 7 the summary left out, and the copy of 2 files failed
+- **THEN** the knowledge base opens and the message says that 9 files were not copied
 
 ### Requirement: A failed operation
 

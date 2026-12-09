@@ -93,7 +93,7 @@ file that does not pass.
 
 ### Server contract
 
-Implemented by the server change of the same name; read at `../server` commit `519263cf02` (branch
+Implemented by the server change of the same name; read at `../server` commit `519263cf02` and again at `d47c800ca9` (branch
 `feature/create-knowledge-from-room`) through CodeGraph and then in the source. The three actions live in
 `products/ASC.Files/Server/Api/KnowledgeBaseFromRoomController.cs`; the controller carries `[AiFeature]`, so each of
 them answers 403 while AI features are turned off on the portal, and 401 to an anonymous caller.
@@ -121,10 +121,14 @@ them answers 403 while AI features are turned off on the portal, and 401 to an a
 - `GET api/2.0/files/rooms/knowledgebase/status` (`GetKnowledgeBaseCreatingStatus`, operation
   `getKnowledgeBaseCreatingStatus`) returns the caller's own job as `KnowledgeBaseCreatingStatusDto`
   (`products/ASC.Files/Server/ApiModels/ResponseDto/KnowledgeBaseCreatingStatusDto.cs`): `roomId` (-1 until the
-  base exists and after a failed job), `progress` (0 to 100; 100 only after a successful job), `error` (null while
-  the job runs and after a successful one), `isCompleted`, `copiedCount`, `skippedCount`. The body is empty when the
-  account has no record; the record stays until the account starts its next job (`KnowledgeBaseWorker`,
-  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseWorker.cs`).
+  base exists and after a failed job that deleted its room; a failed job that could not delete the room keeps its
+  id), `progress` (0 to 100; 100 only after a successful job), `error` (null while
+  the job runs and after a successful one), `isCompleted`, `copiedCount`, `skippedCount`. `skippedCount` holds every file of the
+  room that is not eligible, from the moment the job has read the room, plus every eligible file whose copy failed
+  (`CreateKnowledgeBaseOperation.DoJob`, `products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs`).
+  The body is empty when the account has no record; the record is kept for an hour after the job last published it
+  (`CreateKnowledgeBaseOperation.TimeUntilUnregisterInSeconds`) and is replaced by the account's next job
+  (`KnowledgeBaseWorker`, `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseWorker.cs`).
 - The room carries `CreateKnowledgeBase` in its `security` object (`FilesSecurityActions.CreateKnowledgeBase` and
   the rule in `FilterEntryAsync`, `products/ASC.Files/Core/Core/Security/FileSecurity.cs`): true when the room is a
   Custom, Collaboration, Public, Form filling or Virtual Data Room in Rooms on the portal's own storage and not
@@ -135,7 +139,8 @@ What differs from the contract this change was planned against: a room that is n
 the right are refused with 403, not 400, and the 403 does not say whether vectorization is the reason, so the client
 decides the indexing-off text from the AI configuration (`vectorizationEnabled`), which it reads again on that
 refusal; a second
-start while the job runs is not an error but the running job; a failed job reports `roomId` -1.
+start while the job runs is not an error but the running job; a failed job reports `roomId` -1 unless its room
+could not be deleted. The client reads `roomId` only after a job that ended without an error.
 
 A right on the room, rather than rules recomputed in the client, follows how `Duplicate` and `CreateRoomFrom` already
 work and keeps the two repositories from disagreeing about who may do what.
@@ -156,7 +161,8 @@ out, so filled-in forms with personal data never reach a base.
 
 The summary is read when the dialog opens and the room may change before the copy runs. The operation therefore
 applies the same checks again for each file and reports `copiedCount` and `skippedCount`; the client shows the
-skipped count in the result. The start is refused only when no file is eligible at that moment.
+skipped count in the result. That count is not only the copies that failed: it starts as the number of files the
+checks leave out, so it repeats what the summary said and adds what went wrong during the copy. The start is refused only when no file is eligible at that moment.
 
 ### Protected rooms
 

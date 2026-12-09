@@ -42,6 +42,7 @@ import { LoaderWrapper } from "@onlyoffice/apps-ui-kit/components/loader-wrapper
 import { AI_ENUM, AI_SEARCH_ENUM } from "@onlyoffice/apps-ui-kit/billing/constants";
 import { DeviceType } from "@docspace/shared/enums";
 import componentLoader from "@docspace/shared/utils/component-loader";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 
 import { Component as Customization } from "../categories/common";
@@ -81,7 +82,9 @@ const AISettings = React.lazy(() =>
   })),
 );
 
-const getViewFromPathname = (pathname: string): TView => {
+const getViewFromPathname = (fullPathname: string): TView => {
+  const pathname = stripPluginPath(fullPathname);
+
   if (pathname.includes("customization")) return "customization";
   if (pathname.includes("security")) return "security";
   if (pathname.includes("restore")) return "restore";

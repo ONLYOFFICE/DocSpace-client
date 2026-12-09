@@ -21,16 +21,16 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Claim | Source | Status |
 |---|---|---|
 | **Starting a tour** | | |
-| Never offered on its own; the help button opens the dialog; the tour it starts is the dashboard's; closing leaves the page | `dt:290, 310, 321, 333` | E2E-CONFIRMED |
+| Never offered on its own; the help button opens the dialog; the tour it starts is the dashboard's; closing leaves the page | `dt:294, 314, 325, 337` | E2E-CONFIRMED |
 | The request is spent when the tour starts and cleared when it ends | `packages/client/src/store/__tests__/DashboardTourStore.test.ts:15, 26` | UNIT-CONFIRMED |
 | A section tour requested from its card starts once the section is ready; a request on a phone is dropped | `packages/client/src/pages/Dashboard/index.tsx:503-507`; `tour/usePendingTour.ts:58-90` | CODE-ONLY |
 | Section tours armed by their request start once the section loads | `packages/client/__tests__/helpers/tour.ts:60-91` (used by `ft`, `rt`, `fmt`) | E2E-CONFIRMED |
 | **Audiences of a tour** | | |
 | Mapping of user types to audiences | `tour/__tests__/audience.test.ts:41-70` | UNIT-CONFIRMED |
-| Admin, user and guest walkthroughs of each tour | `dt:172, 186, 204`; `ft:144, 156, 298, 329`; `rt:131, 143, 164`; `fmt:223, 261, 278` | E2E-CONFIRMED |
+| Admin, user and guest walkthroughs of each tour | `dt:176, 190, 208`; `ft:144, 156, 298, 329`; `rt:131, 143, 164`; `fmt:223, 261, 278` | E2E-CONFIRMED |
 | Nothing that creates for users and guests; no create button at the close; guest without Trash | `steps(Files):313, 325, 334, 354, 380`; `steps(Rooms):190, 197, 226, 331`; `steps(Forms):187, 194, 206, 470` | UNIT-CONFIRMED |
 | **Steps follow the page** | | |
-| Profile step dropped after dismissal; ends on the sidebar | `dt:222, 261` | E2E-CONFIRMED |
+| Profile step dropped after dismissal; ends on the sidebar | `dt:226, 265` | E2E-CONFIRMED |
 | Missing cards and narrow screens drop their steps; top-to-bottom order | `steps(Dashboard):35-133, 210-227`; `steps(Files):421-454`; `steps(Rooms):318-344`; `steps(Forms):389-427` | UNIT-CONFIRMED |
 | New menu opened and put away; hidden share button revealed; info panel opened for the member step | `ft:173, 203`; `rt:206` | E2E-CONFIRMED |
 | Targets checked before the run; menus and controls opened on the way in and closed on the way out | `tour/__tests__/stepBuilders.test.ts:103-195, 333-509` | UNIT-CONFIRMED |

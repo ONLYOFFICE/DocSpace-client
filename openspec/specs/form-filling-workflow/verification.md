@@ -50,7 +50,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Options by `StartFilling`, `ResetFilling`, `StopFilling`, `FillingStatus`; edit before the start; make form | `packages/client/src/store/filesStore/contextOptions.helpers.ts:475-517, 588-589` | CODE-ONLY |
 | Filling status and draft badges | `packages/shared/components/badges/Badges.test.tsx:157, 172` | UNIT-CONFIRMED |
 | **Only PDF forms in a Form filling room** | | |
-| Room under the Rooms address and its subfolder | `quick-actions.spec.ts:237, 255` | E2E-CONFIRMED |
+| Room under the Rooms address and its subfolder | `quick-actions.spec.ts:241, 259` | E2E-CONFIRMED |
 | **After a form is submitted** | | |
 | Submit leads to the completed form page | `events:1083-1123` | CODE-ONLY |
 | Completed form, empty state, no fill result | `doc/__tests__/completed-form.spec.ts:45, 66, 88` | E2E-CONFIRMED |

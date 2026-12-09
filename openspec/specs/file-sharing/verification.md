@@ -57,15 +57,15 @@ server decides it; cited from `../server/openspec/specs`).
 | `removeSecurityInfo` for a room reached by link; disabled for owner, admins and rooms not reached by link | `menu:903-913`; `packages/client/src/store/contextOptionsStore/actions.helpers.tsx:379-417` | CODE-ONLY |
 | **The Recent section** | | |
 | The editor adds an opened document with `addFileToRecent` | `packages/doceditor/src/hooks/useEditorEvents.ts:1203` | CODE-ONLY |
-| List and empty view | `recent.spec.ts:57-90` | E2E-CONFIRMED |
-| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:191-222`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
+| List and empty view | `recent.spec.ts:61-94` | E2E-CONFIRMED |
+| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:195-226`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
 | Offered only in Recent | `menu:1037-1043` | CODE-ONLY |
 | **Favorites** | | |
 | Mark: `Common:MarkedAsFavorite` | `favorites.spec.ts:316-347`; `packages/client/src/store/ContextOptionsStore.tsx:373-384` | E2E-CONFIRMED |
 | Remove in Favorites: entry dropped, empty view | `favorites.spec.ts:105-157`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:102-112` | E2E-CONFIRMED |
 | Section and empty view | `favorites.spec.ts:63-103` | E2E-CONFIRMED |
 | **Context menus of Recent and Favorites entries** | | |
-| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:92-189` (screenshots) | E2E-CONFIRMED |
+| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:96-193` (screenshots) | E2E-CONFIRMED |
 | Favorites: folder, file by link, in a room, shared, Archive, image | `favorites.spec.ts:159-314` (screenshots) | E2E-CONFIRMED |
 
 ## Left out of the spec

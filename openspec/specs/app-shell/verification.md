@@ -33,7 +33,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Steps aside from the create button; takes the corner back; hides and returns | `live-chat.spec.ts:359, 388, 413, 432, 485, 507` | E2E-CONFIRMED |
 | Widget follows floating buttons and the switch | `packages/client/src/components/AppsSidebar/__tests__/LiveChatBlock.test.tsx:126-220` | UNIT-CONFIRMED |
 | **About** | | |
-| Dialog and mobile page per edition, products, AI tools beta, company | `about.spec.ts:201, 220` | E2E-CONFIRMED |
+| Dialog and mobile page per edition, products, AI tools beta, company | `about.spec.ts:205, 224` | E2E-CONFIRMED |
 | Legal links per edition; no link without an address | `shared/components/about-dialog/AboutDialog.test.tsx:91, 104, 111, 118` | UNIT-CONFIRMED |
 | **Error pages** | | |
 | 401, 403, 404, offline, unavailable, access restricted, 520 with the report | `shared/components/errors/Errors.test.tsx:103-286` | UNIT-CONFIRMED |

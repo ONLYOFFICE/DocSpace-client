@@ -28,12 +28,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | **The plugins page** | | |
 | Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:62, 79, 108, 210` | E2E-CONFIRMED |
-| An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:99`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:258, 272`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 157, 267` | E2E-CONFIRMED |
-| Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:141, 176, 208`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/TableRow.test.tsx:100, 116` | E2E-CONFIRMED |
+| An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:103`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:258, 272`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 157, 267` | E2E-CONFIRMED |
+| Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:145, 180, 212`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/TableRow.test.tsx:100, 116` | E2E-CONFIRMED |
 | Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:97, 103, 109, 115, 126, 190, 201` | UNIT-CONFIRMED |
 | Loader kept until the members' plugins are read | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:364` | UNIT-CONFIRMED |
 | **Uploading a plugin** | | |
-| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:317, 418`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:395, 425, 522, 536` | E2E-CONFIRMED |
+| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:321, 422`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:395, 425, 522, 536` | E2E-CONFIRMED |
 | A member uploads for themselves alone and is told so; no drop and no upload text for one who cannot upload | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:602, 494, 481, 515` | UNIT-CONFIRMED |
 | No personal upload for a guest | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx:130-132` | CODE-ONLY |
 | A drop on the page, the archive among other files, other files refused | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:435, 449, 461, 472` | UNIT-CONFIRMED |
@@ -53,14 +53,14 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:150-264` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
 | **Personal plugins** | | |
-| A shadowed own plugin: off, not switchable or set up, deletable for oneself alone; same name in any case or same global | `personal-plugins.spec.ts:370`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:165, 289`; `packages/client/src/helpers/plugins/__tests__/personal.test.ts:55, 64` | E2E-CONFIRMED |
+| A shadowed own plugin: off, not switchable or set up, deletable for oneself alone; same name in any case or same global | `personal-plugins.spec.ts:374`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:165, 289`; `packages/client/src/helpers/plugins/__tests__/personal.test.ts:55, 64` | E2E-CONFIRMED |
 | The note names the workspace plugin's version or says it is off | `packages/client/src/helpers/plugins/__tests__/personal.test.ts:216, 224` | UNIT-CONFIRMED |
 | A workspace plugin unloads the personal one it shadows; deleting it brings the personal one back | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:375, 386, 560` | UNIT-CONFIRMED |
 | None read while personal plugins are off | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:290` | UNIT-CONFIRMED |
 | A change in another tab applies here, new domains ask for a reload, nothing loads after the paid period | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:908, 926, 948, 1012`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:177` | UNIT-CONFIRMED |
 | Personal plugins, their switch and name clashes on the server | `server change`, "Switch for personal plugins"; "Personal plugins"; "A plugin name belongs to the higher level" | SERVER-SPEC |
 | **Members' plugins for an administrator** | | |
-| A member's plugin switched for that member alone; deleted after a confirmation naming the plugin and the member; no settings | `personal-plugins.spec.ts:234, 268`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:614, 711`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:258, 305`; `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1769` | E2E-CONFIRMED |
+| A member's plugin switched for that member alone; deleted after a confirmation naming the plugin and the member; no settings | `personal-plugins.spec.ts:238, 272`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:614, 711`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:258, 305`; `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1769` | E2E-CONFIRMED |
 | Read again for a member's change elsewhere and after a reconnect, not for its own; no listening for a member | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:298, 324, 355` | UNIT-CONFIRMED |
 | A refused switch or deletion leaves the server's state; a row another administrator deleted leaves | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1791, 1808, 1823` | UNIT-CONFIRMED |
 | The members' plugins on the server | `server change`, "Personal plugins of members for an administrator"; "Freshness of the plugins of members" | SERVER-SPEC |
@@ -81,7 +81,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Sidebar entries and plugin pages** | | |
 | Buttons, also collapsed and in settings | `article-button.spec.ts:62, 86, 105, 118, 144, 184` | E2E-CONFIRMED |
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:98-313` | E2E-CONFIRMED |
-| Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:176-387` | E2E-CONFIRMED |
+| Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:180-391` | E2E-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:97, 143, 161, 190, 278` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:102, 139, 153, 167` | E2E-CONFIRMED |

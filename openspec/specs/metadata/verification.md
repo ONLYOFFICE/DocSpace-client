@@ -42,19 +42,19 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | The write right on the server | `server`, "The right to write the metadata of an entry" | SERVER-SPEC |
 | **Metadata of an entry** | | |
 | Visible templates with fields sorted by name; empty state | `view/__tests__/utils.test.ts:156, 185` | UNIT-CONFIRMED |
-| Removing a template after confirmation | `mip:255` | E2E-CONFIRMED |
+| Removing a template after confirmation | `mip:259` | E2E-CONFIRMED |
 | Re-read on the server's update event | `view/hooks/useEntryMetadata.ts:103-115`; `server`, "Clients are told about metadata changes" | CODE-ONLY |
 | **Adding a template and its values** | | |
-| Adding from the empty state with values; editing values; fractional number refused | `mip:112, 203` | E2E-CONFIRMED |
+| Adding from the empty state with values; editing values; fractional number refused | `mip:116, 207` | E2E-CONFIRMED |
 | Only unassigned templates with fields, searchable | `view/__tests__/utils.test.ts:196, 208` | UNIT-CONFIRMED |
 | Whole numbers within the safe range; only changed values sent; date kept as the UTC day | `view/__tests__/utils.test.ts:321, 328, 339, 350`; `shared:67, 84, 96` | UNIT-CONFIRMED |
 | Empty list: admin led to the settings, others told to ask an admin | `view/sub-components/TemplatePanel/TemplateList.tsx` | CODE-ONLY |
 | **Custom fields** | | |
-| Adding with a taken name refused; renaming | `mip:291, 353` | E2E-CONFIRMED |
+| Adding with a taken name refused; renaming | `mip:295, 357` | E2E-CONFIRMED |
 | At most 50; case-only rename refused; rename as removal plus write | `view/__tests__/utils.test.ts:178, 407, 436` | UNIT-CONFIRMED |
 | Limit on the server | `server`, "Limits and dictionary of the custom fields" | SERVER-SPEC |
 | **Applying a template to the content** | | |
-| Conflict choice sent; progress; turned off without asking | `mip:408, 472, 508` | E2E-CONFIRMED |
+| Conflict choice sent; progress; turned off without asking | `mip:412, 476, 512` | E2E-CONFIRMED |
 | Run shown on its templates, bar full only on success, outcome of a launched run | `view/__tests__/utils.test.ts:482, 490, 503` | UNIT-CONFIRMED |
 | Done or failed toast | `view/hooks/useMetadataCascade.ts:57-76` | CODE-ONLY |
 | The cascade on the server | `server`, "Cascade of a template over the content of a folder" | SERVER-SPEC |

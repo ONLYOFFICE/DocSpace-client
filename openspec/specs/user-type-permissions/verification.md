@@ -27,7 +27,7 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Section matrix on the server | `server`, "Section availability by user type" | SERVER-SPEC |
 | **Creating rooms** | | |
 | Create action follows the section's `security.Create` | `packages/client/src/pages/Home/Section/Header/index.js:892-898, 1065-1071` | CODE-ONLY |
-| Create action disappears when the type is lowered | `rooms-forbidden.spec.ts:206` | E2E-CONFIRMED |
+| Create action disappears when the type is lowered | `rooms-forbidden.spec.ts:211` | E2E-CONFIRMED |
 | Who may create rooms | `server`, "Room creation and management in the Rooms section" | SERVER-SPEC |
 | **Inviting to the portal by type** | | |
 | Invite menu per caller type, nothing while inviting is off | `ctx:697-777` | CODE-ONLY |
@@ -52,13 +52,13 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | **Portal owner actions** | | |
 | Owner change on own row, reset authenticator, disabled without an app | `users:752-755, 775-777`; `ctx:293-301` | CODE-ONLY |
 | **Own type lowered during a session** | | |
-| Bar with reload, room re-read, create action gone | `rooms-forbidden.spec.ts:206` | E2E-CONFIRMED |
-| Bar dismissed; raised type shows none; unchanged type shows none | `rooms-forbidden.spec.ts:257, 275, 367` | E2E-CONFIRMED |
-| Rights re-read inside a subfolder | `rooms-forbidden.spec.ts:444` | E2E-CONFIRMED |
+| Bar with reload, room re-read, create action gone | `rooms-forbidden.spec.ts:211` | E2E-CONFIRMED |
+| Bar dismissed; raised type shows none; unchanged type shows none | `rooms-forbidden.spec.ts:262, 280, 372` | E2E-CONFIRMED |
+| Rights re-read inside a subfolder | `rooms-forbidden.spec.ts:449` | E2E-CONFIRMED |
 | Lowered to Guest: who changed it; read-only personal folder warning | `users:276-293`; `packages/client/src/components/dialogs/ReducedRightsDialog/index.tsx:82-86`; `packages/client/src/pages/Home/Section/getWarningText.tsx:65-66` | CODE-ONLY |
 | **A refused request keeps the user in place** | | |
-| One toast, room stays open | `rooms-forbidden.spec.ts:148, 478` | E2E-CONFIRMED |
-| Lowered type found after a denial or a socket reconnect | `rooms-forbidden.spec.ts:314, 344` | E2E-CONFIRMED |
+| One toast, room stays open | `rooms-forbidden.spec.ts:153, 483` | E2E-CONFIRMED |
+| Lowered type found after a denial or a socket reconnect | `rooms-forbidden.spec.ts:319, 349` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

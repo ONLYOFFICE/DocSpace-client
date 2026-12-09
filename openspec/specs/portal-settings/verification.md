@@ -26,7 +26,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Backup, Payments and the owner's Delete data only | `sidebar:199-205` | CODE-ONLY |
 | Billing pages of an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:220, 233` | E2E-CONFIRMED |
 | **Tabs of Customization** | | |
-| General and Appearance shown, Branding hidden on Community Edition and shown elsewhere | `packages/client/__tests__/branding-community.spec.ts:64, 100` | E2E-CONFIRMED |
+| General and Appearance shown, Branding hidden on Community Edition and shown elsewhere | `packages/client/__tests__/branding-community.spec.ts:68, 104` | E2E-CONFIRMED |
 | Document and metadata templates tabs; phone list of General pages | `common/index.tsx:115-160`; `common/customization.js:83-88` | CODE-ONLY |
 | Document templates tab opens | `packages/client/__tests__/default-templates.spec.ts:54` | E2E-CONFIRMED |
 | **The General page** | | |

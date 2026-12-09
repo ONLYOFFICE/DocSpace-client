@@ -29,7 +29,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Reload after the trial starts | `page/PromoPage.tsx` | CODE-ONLY |
 | Trial on the server | `server`, "Docs Connect trial" | SERVER-SPEC |
 | **Tabs of the instance** | | |
-| Settings by deep link | `dcs:120` | E2E-CONFIRMED |
+| Settings by deep link | `dcs:122` | E2E-CONFIRMED |
 | Locked tabs lead to Statistics | `dc:293, 532` | E2E-CONFIRMED |
 | Expired trial and deactivated subscription lock; active one does not | `page/__tests__/utils.locked.test.ts:62-87` | UNIT-CONFIRMED |
 | **Statistics** | | |
@@ -44,11 +44,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Paying for a plan safely** | | |
 | Top-up once on retries, only the missing part, none while a deposit is pending; no plan change after a failed top-up; delayed payment; canceled checkout; translated declines | `packages/client/src/store/__tests__/DocsConnectStore.buyPlan.test.ts:204-525` | UNIT-CONFIRMED |
 | **Settings of the instance** | | |
-| Deep link, save, empty secret, cancel, IP rule with failed deletion rolled back, secret copied, demo code | `dcs:120, 134, 169, 181, 193, 243, 256` | E2E-CONFIRMED |
+| Deep link, save, empty secret, cancel, IP rule with failed deletion rolled back, secret copied, demo code | `dcs:122, 136, 171, 183, 195, 245, 258` | E2E-CONFIRMED |
 | JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |
 | Configuration on the server: tenant name, secret and header, anonymous access, file size limit, WOPI and the address rules | `server`, "Updating the Docs Connect configuration"; `../server/web/ASC.Web.Api/ApiModels/RequestsDto/DocsCloudConfigRequestDto.cs` | SERVER-SPEC |
 | **Preview of the editors** | | |
-| Fallback when unreachable; hint when the token cannot be signed | `dcs:284, 303` | E2E-CONFIRMED |
+| Fallback when unreachable; hint when the token cannot be signed | `dcs:286, 305` | E2E-CONFIRMED |
 | Desktop only | `page/TenantPanel/Preview.tsx` | CODE-ONLY |
 | **Using the instance for the portal** | | |
 | Ready banner with Connect editors, confirmation, promo otherwise | `packages/client/src/pages/PortalSettings/categories/integration/DocumentService/index.js:254-410`; `page/TenantPanel/sub-components/ApplyToPortalDialog.tsx` | CODE-ONLY |

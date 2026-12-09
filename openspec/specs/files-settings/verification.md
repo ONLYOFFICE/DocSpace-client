@@ -22,10 +22,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 |---|---|---|
 | **Personal file settings** | | |
 | The switches of the tab, each saved on change | `fm:108-255`; `store:400-470` | CODE-ONLY |
-| Quick actions toggle and its caption | `quick-actions.spec.ts:160, 182` | E2E-CONFIRMED |
+| Quick actions toggle and its caption | `quick-actions.spec.ts:164, 186` | E2E-CONFIRMED |
 | Switches on the server | `server`, "Personal file settings switches"; "Switches for quick actions and room grouping" | SERVER-SPEC |
 | **The quick actions bar** | | |
-| Hide with a toast to bring it back; keyboard; off for a user who turned it off; back when refused | `quick-actions.spec.ts:82, 105, 125, 140` | E2E-CONFIRMED |
+| Hide with a toast to bring it back; keyboard; off for a user who turned it off; back when refused | `quick-actions.spec.ts:86, 109, 129, 144` | E2E-CONFIRMED |
 | Stored value, saved value wins, failures keep the previous value, Undo races | `packages/client/src/store/__tests__/FilesSettingsStore.quickActions.test.ts:87-210` | UNIT-CONFIRMED |
 | **Document templates** | | |
 | Page, select a template, customized template, preview by title, long labels | `default-templates.spec.ts:54, 74, 145, 199, 237, 284` | E2E-CONFIRMED |
@@ -43,4 +43,4 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Start page choices | Owned by `apps` | `packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
 | Connecting Docs Connect editors | Owned by `docs-connect` | `ds/index.js:254-400` |
 | Conversion prompt | Owned by `file-operations` | `packages/client/src/components/dialogs/ConvertDialog/index.js:107-141` |
-| Quick actions of a form room | Owned by `form-filling-workflow` | `quick-actions.spec.ts:237, 255` |
+| Quick actions of a form room | Owned by `form-filling-workflow` | `quick-actions.spec.ts:241, 259` |

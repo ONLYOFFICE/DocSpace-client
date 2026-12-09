@@ -46,11 +46,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Overview** | | |
 | Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:184, 228, 256, 271, 293, 342, 357, 379` | E2E-CONFIRMED |
 | **Active add-ons** | | |
-| Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
-| Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:234, 264, 300` | E2E-CONFIRMED |
-| Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:318, 353, 388` | E2E-CONFIRMED |
+| Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:207` | E2E-CONFIRMED |
+| Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:235, 265, 301` | E2E-CONFIRMED |
+| Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:319, 354, 389` | E2E-CONFIRMED |
 | **Active services** | | |
-| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
+| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:207` | E2E-CONFIRMED |
 | The services in force carry one of six names: `disk-storage`, `backup`, `ai-tools`, `ai-search`, `docscloud`, `docscloud-devpack`; the Docs Connect trial, whose quota has no service name, is reported as `docscloud`. They are the active additional quotas of the tariff that are wallet products or the trial, plus the services switched on by hand; the administrators plans are primary quotas, not add-ons; no BYOK entry, BYOK spend is merged into AI tools by `mergeByok` | server `Active services`; `web/ASC.Web.Api/Core/PaymentHelper.cs` [GetActiveServicesAsync, ToActiveServiceDtoAsync, GetServiceUsageWithByokMergedAsync], `common/ASC.Core.Common/Tenants/TenantWalletService.cs` [TenantWalletService], `common/ASC.Core.Common/EF/Model/Tenant/DbQuota.cs` [the wallet quotas] | SERVER-SPEC |
 | **Tariff plan** | | |
 | Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:120, 262, 286, 313, 406` | E2E-CONFIRMED |
@@ -109,7 +109,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:108, 133, 149, 166, 187, 207, 226` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
 | Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
-| Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:152, 187, 217, 247, 264, 282, 304` | E2E-CONFIRMED |
+| Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
 | Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 571, 599, 625, 651, 674, 690, 705` | E2E-CONFIRMED |

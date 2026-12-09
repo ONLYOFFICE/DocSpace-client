@@ -44,7 +44,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { myDocumentsResolver } from "@docspace/shared/__mocks__/handlers/files/documents";
 import { BASE_URL, type WorkerFixture } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Dropping files onto a folder and rubber-band selection both find the item
 // under the pointer by the `value` attribute that the item's DragAndDrop puts

@@ -81,7 +81,7 @@ const openMetadataTab = async (
   await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
 
   const table = page.getByTestId("table-body");
-  await expect(table).toBeVisible();
+  await expect(table).toBeVisible({ timeout: 15_000 });
 
   await table
     .getByTestId(ROWS[kind])

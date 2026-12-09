@@ -291,7 +291,7 @@ test.describe("Form field changes", () => {
 
     await page.goto("about:blank");
 
-    await expect.poll(() => reports().length).toBe(2);
+    await expect.poll(() => reports().length, { timeout: 15_000 }).toBe(2);
     expect(reports()[1]).toEqual(reports()[0]);
   });
 

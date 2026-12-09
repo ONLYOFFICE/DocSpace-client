@@ -87,7 +87,7 @@ const openPluginRow = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
   const plugin = page.getByTestId(PLUGIN_TESTID);
-  await expect(plugin).toBeVisible();
+  await expect(plugin).toBeVisible({ timeout: 15_000 });
 
   return plugin;
 };

@@ -54,7 +54,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Render, success, error, tariff limit, user existed, quota failed | `activation.spec.ts:76, 93, 122, 144, 161, 178` | E2E-CONFIRMED |
 | **Email confirmation and change** | | |
 | Email activation success and error | `emailActivation.spec.ts:64, 84` | E2E-CONFIRMED |
-| Email change without a session, success, error | `emailChange.spec.ts:72, 82, 104` | E2E-CONFIRMED |
+| Email change without a session, success, error | `emailChange.spec.ts:72, 87, 109` | E2E-CONFIRMED |
 | Login page with the confirmation message; profile with the success marker | `confirm/EmailActivation/`; `confirm/EmailChange/`; `form:361-380` | CODE-ONLY |
 | Email change rules | `../server/openspec/specs/people-and-groups/spec.md`, "Applying an email change from a link" | SERVER-SPEC |
 | **Password change** | | |

@@ -25,8 +25,8 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 
 ## 5. Operation and result
 
-- [ ] 5.1 Start the operation on confirm, show it in the secondary operations progress under its own operation name, poll the status until it ends, and refuse a second start while the user's operation runs. Verify: store unit tests for "Progress of the operation" pass with `cd packages/client && pnpm exec vitest run src/store`.
-- [ ] 5.2 On success show `Common:KnowledgeBaseCreated` (with the skipped count when there is one), refresh the AI rooms count and open the base under `/ai-rooms/{id}`; on a refused start or a failed operation show the server error, the tariff limit message or the indexing-off text, and do not navigate. Verify: store unit tests for "Result of the operation", "A failed operation" and "A start refused while indexing is off" pass with the same command.
+- [x] 5.1 Start the operation on confirm, show it in the secondary operations progress under its own operation name, poll the status until it ends, and refuse a second start while the user's operation runs. Verify: store unit tests for "Progress of the operation" pass with `cd packages/client && pnpm exec vitest run src/store`.
+- [x] 5.2 On success show `Common:KnowledgeBaseCreated` (with the skipped count when there is one), refresh the AI rooms count and open the base under `/ai-rooms/{id}`; on a refused start or a failed operation show the server error, the tariff limit message or the indexing-off text, and do not navigate. Verify: store unit tests for "Result of the operation", "A failed operation" and "A start refused while indexing is off" pass with the same command.
 
 ## 6. End-to-end tests and verification rows
 

@@ -1466,6 +1466,7 @@
   "KeyUnlockNote": "Unlock to see file names and to open, upload and download files.",
   "Kilobyte": "KB",
   "Knowledge": "Knowledge base",
+  "KnowledgeBaseCreated": "Knowledge base created",
   "KnowledgeBaseDescription": "Give AI agents access to a knowledge base. Your documents are indexed using the text-embedding-3-small model, so agents can search and answer questions based on your data. This feature is built for finding relevant information, it doesn't generate summaries or perform broader analysis.",
   "KnowledgeBaseIndexingFailed": "Indexing failed",
   "KnowledgeBaseIndexingFailedInfo": "Some files of this knowledge base could not be indexed. Open it to see which ones.",

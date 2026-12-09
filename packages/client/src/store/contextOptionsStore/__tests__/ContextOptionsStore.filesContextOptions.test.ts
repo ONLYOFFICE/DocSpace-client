@@ -912,7 +912,7 @@ describe("ContextOptionsStore.getFilesContextOptions - a knowledge base made fro
         isHeader,
       ) as TOption[],
     );
-    return { menu, setCreateKnowledgeBaseFromRoomDialog };
+    return { menu, setCreateKnowledgeBaseFromRoomDialog, store };
   };
 
   it.each([
@@ -942,6 +942,18 @@ describe("ContextOptionsStore.getFilesContextOptions - a knowledge base made fro
       "create-knowledge-base",
     );
     expect(menu.map((option) => option.key)).toContain("duplicate-room");
+  });
+
+  // Spec: "Progress of the operation", scenario "A second start".
+  it("Choosing the action while the user's operation runs opens no dialog", () => {
+    const { menu, setCreateKnowledgeBaseFromRoomDialog, store } = build(room());
+    const refuseWhileRunning = vi.fn(() => true);
+    store.knowledgeBaseFromRoomStore = { refuseWhileRunning } as never;
+
+    menu.find((o) => o.key === "create-knowledge-base")!.onClick!();
+
+    expect(refuseWhileRunning).toHaveBeenCalledWith(t);
+    expect(setCreateKnowledgeBaseFromRoomDialog).not.toHaveBeenCalled();
   });
 
   it("Choosing the action opens the dialog for that room and creates nothing", () => {

@@ -391,8 +391,7 @@ class DialogsStore {
 
   createRoomTemplateDialogVisible = false;
 
-  // The room a knowledge base is being made from; kept after the dialog is
-  // hidden so that its closing animation still has the name to show.
+  // The room a knowledge base is being made from, while its dialog is open.
   createKnowledgeBaseFromRoomDialog: {
     visible: boolean;
     room: Nullable<TRoom>;
@@ -1292,7 +1291,7 @@ class DialogsStore {
   ) => {
     this.createKnowledgeBaseFromRoomDialog = {
       visible,
-      room: room ?? this.createKnowledgeBaseFromRoomDialog.room,
+      room: visible ? room : null,
     };
   };
 

@@ -668,7 +668,7 @@ export const getFilesContextOptionsImpl = (
       key: "create-knowledge-base",
       label: t("Common:CreateKnowledgeBase"),
       icon: CatalogKnowledgeBasesReactSvgUrl,
-      onClick: () => self.onCreateKnowledgeBase(item),
+      onClick: () => self.onCreateKnowledgeBase(item, t),
       disabled: !item.security?.CreateKnowledgeBase,
     },
     {

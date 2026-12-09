@@ -1,0 +1,29 @@
+{
+  "key_path": "OAuthAiWriteDescription",
+  "content": "Chat with AI, view and manage AI chats and settings",
+  "content_en_sha1_hash": "4733672507337ec925e9bab1f5533e22c2d9fa18",
+  "created_at": "2026-12-04T16:12:46.757Z",
+  "updated_at": "2026-12-04T16:14:21.909Z",
+  "comment": {
+    "text": "Description of the write permission of the AI group: a bullet on the OAuth consent page and in the application info dialog, and the text after the Write checkbox in the OAuth application form. The application may send messages to the AI chat on the user's behalf and view and manage the user's AI chats and the AI settings. Chat is a verb here; verb phrase without a subject, no trailing period.",
+    "is_auto": true,
+    "updated_at": "2026-12-04T16:14:21.909Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/utils/oauth/index.ts",
+      "line_number": 166,
+      "context": "case ScopeGroup.rooms:\n if (type === ScopeType.read) return t(\"Common:OAuthRoomsReadDescription\");\n return t(\"Common:OAuthRoomsWriteDescription\");\n case ScopeGroup.ai:\n if (type === ScopeType.read) return t(\"Common:OAuthAiReadDescription\");\n return t(\"Common:OAuthAiWriteDescription\");\n case ScopeGroup.openid:\n return t(\"Common:OAuthOpenidOpenidDescription\");\n default:\n return \"\";\n }",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

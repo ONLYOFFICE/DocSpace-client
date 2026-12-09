@@ -52,6 +52,7 @@ export const enum ScopeGroup {
   contacts = "contacts",
   profiles = "profiles",
   rooms = "rooms",
+  ai = "ai",
   openid = "openid",
 }
 

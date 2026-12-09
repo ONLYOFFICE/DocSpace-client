@@ -289,10 +289,13 @@ test.describe("Form field changes", () => {
     await refused;
     expect(reports()).toHaveLength(1);
 
+    const flushed = page.waitForRequest(
+      (request) =>
+        request.method() === "PUT" && request.url().endsWith("/fieldchanges"),
+    );
     await page.goto("about:blank");
 
-    await expect.poll(() => reports().length, { timeout: 15_000 }).toBe(2);
-    expect(reports()[1]).toEqual(reports()[0]);
+    expect((await flushed).postDataJSON()).toEqual(reports()[0]);
   });
 
   test("Second rename right after the first, then the editor closed at once: the last rename reaches the server", async ({

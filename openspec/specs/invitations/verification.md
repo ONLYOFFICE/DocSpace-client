@@ -46,7 +46,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Quota rules | `../server/openspec/specs/invitations/spec.md`, "Paid-user limit when inviting" | SERVER-SPEC |
 | **Joining through an invitation link** | | |
 | Email step, sign-in, registration (standalone and SaaS) | `linkInvite.spec.ts:79-160, 184, 249, 284` | E2E-CONFIRMED |
-| Errors, quota, expired | `linkInvite.spec.ts:165, 219, 325, 348, 381, 397` | E2E-CONFIRMED |
+| Errors, quota, expired | `linkInvite.spec.ts:165, 219, 325, 348, 381, 400` | E2E-CONFIRMED |
 | **Accepting an email invitation** | | |
 | Render, success, error in both variants | `empInvite.spec.ts:68-191` | E2E-CONFIRMED |
 | **Sharing a guest with another manager** | | |

@@ -1,0 +1,46 @@
+# Tasks
+
+Keep the pre-push gate in mind throughout: tsc, Biome, the locale tests and the shared, client and sdk unit tests must
+stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
+
+## 1. Server contract
+
+- [ ] 1.1 Wait for the server change `create-knowledge-base-from-room` in `../server` to land the summary, start and status operations and the `CreateKnowledgeBase` right; then read them through CodeGraph and in the source, and replace "Server contract" of `design.md` with what the server implements (routes, field names, status codes, the controller actions and DTO files, the server commit id). Verify: every contract line of `design.md` cites a server file, and `npx -y @fission-ai/openspec@2.3.0 validate create-knowledge-base-from-room --strict` passes.
+- [ ] 1.2 If the server contract differs from the delta spec (a reason of skipping, a status code, the protected flag), update `specs/knowledge-base-from-room/spec.md` before any code. Verify: the same validate command passes and the difference is named in the commit body.
+
+## 2. API and mocks
+
+- [ ] 2.1 Add the summary, start and status calls with their types to `packages/shared/api/rooms`, and the `CreateKnowledgeBase` right to the room security type. Verify: `pnpm exec tsc --noEmit -p tsconfig.json` in `packages/shared` and `packages/client`.
+- [ ] 2.2 Add MSW handlers for the three calls under `packages/shared/__mocks__/handlers/rooms`, mirroring the server actions named in task 1.1 (doc comment names each action), with variants for a mixed room, a room with nothing suitable, a protected room, a refused start (tariff limit, indexing off) and an operation that ends with an error or with skipped files. Verify: a contract test next to `create-room-contract.test.ts` passes with `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms`, and `tsc` passes in `packages/login` and `packages/management`.
+
+## 3. Menu action
+
+- [ ] 3.1 Add the menu key next to `duplicate-room` in the room menu, gated by the `CreateKnowledgeBase` right and never offered for a private room, a third-party storage room, an archived room, a template or an AI room; add its label and handler, so that the header menu and the Info panel menu get it too. Update the context-menu snapshots. Verify: new unit cases for "Where the action is offered" and "Rooms that are never a source" in the files store context-options tests pass with `cd packages/client && pnpm exec vitest run src/store/filesStore src/store/contextOptionsStore`.
+- [ ] 3.2 Add the `en` strings of the menu item and the dialog, write their translator comments with the `translate-comments` skill, translate them with the `translate-locales` skill, and run the locale tests. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes.
+
+## 4. Dialog
+
+- [ ] 4.1 Build the dialog: it reads the summary, shows the counts, the size and the reasons, holds the name field prefilled with the room name, and keeps the confirm button disabled while loading, on a failed summary, with a blank name, or with nothing suitable to copy. Verify: unit tests for "Summary before the start", "Name of the new knowledge base" and "Nothing suitable to copy" pass with `cd packages/client && pnpm exec vitest run src/components/dialogs`.
+- [ ] 4.2 Add the AI credits warning and the protected-room notice with its confirmation, and send `confirmProtected` with the start. Verify: unit tests for "Warning about AI credits" and "Confirmation for a protected room" in the same test file pass.
+
+## 5. Operation and result
+
+- [ ] 5.1 Start the operation on confirm, show it in the secondary operations progress under its own operation name, poll the status until it ends, and refuse a second start while the user's operation runs. Verify: store unit tests for "Progress of the operation" pass with `cd packages/client && pnpm exec vitest run src/store`.
+- [ ] 5.2 On success show `Common:KnowledgeBaseCreated` (with the skipped count when there is one), refresh the AI rooms count and open the base under `/ai-rooms/{id}`; on a refused start or a failed operation show the server error, the tariff limit message or the indexing-off text, and do not navigate. Verify: store unit tests for "Result of the operation" and "A failed operation" pass with the same command.
+
+## 6. End-to-end tests and verification rows
+
+- [ ] 6.1 Add `packages/client/__tests__/knowledge-base-from-room.spec.ts` covering: the action in the three menus and its absence without the right; the summary of a mixed room; nothing suitable; the protected-room confirmation; progress and navigation to the base; skipped files in the result; a refused start; and the limits "The copy is a one-time snapshot" and "What is not carried over" (the base opens with its creator only and no folders, and no update action is offered). Take the screenshots with `pnpm test:e2e:docker:update-screenshots`. Verify: `cd packages/client && pnpm exec playwright test __tests__/knowledge-base-from-room.spec.ts` passes in the E2E container.
+- [ ] 6.2 Write `specs/knowledge-base-from-room/verification.md` with one row per requirement and scenario of the delta, citing the tests of groups 3 to 6 (E2E-CONFIRMED or UNIT-CONFIRMED), SERVER-SPEC for what only the server decides, and CODE-ONLY with the reason for anything no test reaches. Verify: `node .claude/scripts/openspec/coverage.mjs stale` reports no row of this change.
+
+## 7. Integration checks
+
+- [ ] 7.1 Run the whole gate without pushing: `pnpm test:pre-push`. Verify: it ends green.
+- [ ] 7.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: it reports no error and no warning for this change.
+
+## Workflow follow-up
+
+- The server work is the change `create-knowledge-base-from-room` in `../server`, proposed and applied there under
+  that repository's own rules; task 1.1 waits for it.
+- Archive the change after both sides are merged, with the `confirm-main-specs` check and the verification rows moved
+  into the new main spec.

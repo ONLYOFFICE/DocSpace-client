@@ -8,7 +8,7 @@ The Backend task is done in `../server` by the backend team, on its own branch; 
 
 ## 2. Client: no copy for such entries
 
-- [ ] 2.1 In `packages/client/src/store/filesStore/contextOptions.helpers.ts`, withhold `copy-to` and `duplicate` for an encrypted file while the section is Shared with me or Recent. Verify: cases named after the scenarios of the delta in `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts` (`cd packages/client && pnpm exec vitest run src/store/filesStore`), and `pnpm exec tsc --noEmit -p tsconfig.json` in `packages/client`.
+- [x] 2.1 In `packages/client/src/store/filesStore/contextOptions.helpers.ts`, withhold `copy-to` and `duplicate` for an encrypted file while the section is Shared with me or Recent. Verify: cases named after the scenarios of the delta in `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts` (`cd packages/client && pnpm exec vitest run src/store/filesStore`), and `pnpm exec tsc --noEmit -p tsconfig.json` in `packages/client`.
 
 ## 3. Client, after the backend
 

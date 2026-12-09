@@ -201,6 +201,48 @@ const storeReadingMove = () =>
     },
   });
 
+describe("getFilesContextOptions — An encrypted file in Shared with me or Recent offers no copy", () => {
+  // The server answers no copy or move right on a file the user reached through a link.
+  const linkEntry = (): TItem =>
+    encryptedRoomFile({ Move: false, Copy: false, Duplicate: false });
+
+  it("Encrypted file in Shared with me", () => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isSharedWithMeFolder: true },
+      accessRightsStore: {
+        canMoveItems: (item: { security?: { Move?: boolean } }) =>
+          !!item.security?.Move,
+      },
+    });
+    const opts = store.getFilesContextOptions(linkEntry());
+
+    expect(opts).not.toContain("copy-to");
+    expect(opts).not.toContain("duplicate");
+    expect(opts).not.toContain("move");
+    expect(opts).toContain("download-encrypted");
+  });
+
+  it("Encrypted file in Recent", () => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isRecentFolder: true },
+    });
+    const opts = store.getFilesContextOptions(linkEntry());
+
+    expect(opts).not.toContain("copy-to");
+    expect(opts).not.toContain("duplicate");
+  });
+
+  it("Encrypted file in its private room", () => {
+    const store = storeReadingMove();
+    const opts = store.getFilesContextOptions(
+      encryptedRoomFile({ Move: true }),
+    );
+
+    expect(opts).toContain("copy-to");
+    expect(opts).toContain("duplicate");
+  });
+});
+
 describe("getFilesContextOptions — Duplicate of an encrypted file", () => {
   it("Duplicate offered for an encrypted file", () => {
     const store = storeReadingMove();

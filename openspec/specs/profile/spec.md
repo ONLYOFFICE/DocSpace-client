@@ -16,7 +16,7 @@ Operations called: `getSelfProfile`, `updateMember`, `sendEmailChangeInstruction
 `logOutAllExceptThisConnection`, `logOutAllActiveConnectionsChangePassword`, `changePortalTheme`.
 
 Out of scope: the Notifications tab (`notifications`); the File management tab (`files-settings`); the Authorized apps
-tab (`oauth2-applications`); the Keys management tab (`private-rooms/key-management`); editing other accounts
+tab (`oauth2-applications`); the Encryption tab (`private-rooms/key-management`); editing other accounts
 (`people-and-groups`); the pages behind the emailed links, such as confirming an email change or a deletion
 (`authentication`); the profile menu's other entries (`app-shell`).
 
@@ -28,7 +28,7 @@ profile dialogs, the active sessions store.
 ### Requirement: Tabs of the profile
 
 The profile SHALL offer the tabs Login, Notifications, File management, Interface theme and, where the portal has an
-identity server, Authorized apps, plus Keys management where private rooms allow it, followed by the tabs plugins add.
+identity server, Authorized apps, plus Encryption (the keys management page) where private rooms allow it, followed by the tabs plugins add.
 The address SHALL name the open tab, and a portal tab the user does not have SHALL open the first tab.
 
 #### Scenario: Open by address

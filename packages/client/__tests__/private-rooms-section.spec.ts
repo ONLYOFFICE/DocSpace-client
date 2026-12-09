@@ -2112,7 +2112,7 @@ test.describe("Private section — key state indicator", () => {
       popover.getByRole("group", { name: "Lock automatically" }),
     ).toBeVisible();
     await expect(
-      popover.getByRole("link", { name: "Keys management" }),
+      popover.getByRole("link", { name: "Open encryption settings" }),
     ).toBeVisible();
 
     await popover.getByRole("button", { name: "Lock now" }).click();

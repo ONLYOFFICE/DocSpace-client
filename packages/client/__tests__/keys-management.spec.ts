@@ -72,7 +72,7 @@ test.describe("Profile > Keys Management", () => {
     await page.goto(`${baseUrl}/profile/keys-management`);
 
     const tab = page.getByTestId("keys-management_tab");
-    await expect(tab).toContainText("Keys management", { timeout: 15000 });
+    await expect(tab).toContainText("Encryption", { timeout: 15000 });
     await expect(tab.getByText("BETA", { exact: true })).toHaveCount(0);
   });
 

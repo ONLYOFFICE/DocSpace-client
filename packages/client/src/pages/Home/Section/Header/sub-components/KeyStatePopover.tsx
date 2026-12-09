@@ -177,7 +177,7 @@ const KeyStatePopover = ({
             onClick={onOpenKeysManagement}
             dataTestId="key_state_keys_management_link"
           >
-            {t("Common:KeysManagement")}
+            {t("Common:OpenKeysManagement")}
           </Link>
         </div>
         {isDeviceRemembered ? (

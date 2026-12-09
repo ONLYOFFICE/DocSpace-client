@@ -151,6 +151,12 @@ export type KnowledgeBaseFromRoomOptions = {
   failure?: string;
   /** The id of the knowledge base the operation makes. */
   roomId?: number;
+  /**
+   * An operation of the caller that is already running when the handlers are
+   * set up: one started in another tab or before the page was loaded again.
+   * It runs through `progressSteps` as a started one does.
+   */
+  running?: KnowledgeBaseCreatingStatus;
   handle?: { current: KnowledgeBaseFromRoomHandle | null };
 };
 
@@ -176,8 +182,10 @@ export const knowledgeBaseFromRoomHandlers = (
 ) => {
   const summary = opts.summary ?? mixedRoomSummary;
   const requests: RequestLog[] = [];
-  let job: KnowledgeBaseCreatingStatus | null = null;
-  let steps: number[] = [];
+  let job: KnowledgeBaseCreatingStatus | null = opts.running
+    ? { ...opts.running }
+    : null;
+  let steps: number[] = opts.running ? [...(opts.progressSteps ?? [50])] : [];
 
   const handle: KnowledgeBaseFromRoomHandle = {
     getRequests: () => [...requests],
@@ -339,3 +347,14 @@ export const knowledgeBaseFromRoomHandlers = (
   // id by a handler of `rooms/:roomId` registered before it.
   return [getStatus, getSummary, start];
 };
+
+/**
+ * The status route for a caller with no operation: an answer without a body.
+ * The client reads the status once it has loaded, so every spec is served
+ * this one unless it sets up its own.
+ */
+export const knowledgeBaseNoOperationHandler = (port: string) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/knowledgebase/status`,
+    () => okResponse(),
+  );

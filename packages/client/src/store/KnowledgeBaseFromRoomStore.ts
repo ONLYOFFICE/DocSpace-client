@@ -34,6 +34,7 @@
  */
 
 
+import { createElement } from "react";
 import { makeAutoObservable, runInAction } from "mobx";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -41,6 +42,7 @@ import {
   createKnowledgeBaseFromRoom,
   getKnowledgeBaseCreatingStatus,
   getKnowledgeBaseSourceSummary,
+  getRoomInfo,
 } from "@docspace/shared/api/rooms";
 import type {
   TKnowledgeBaseCreatingStatus,
@@ -52,6 +54,9 @@ import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import type { TTranslation } from "@docspace/shared/types";
+
+import KnowledgeBaseCreatedToast from "../components/KnowledgeBaseCreatedToast";
+import i18n from "../i18n";
 
 import type CreateEditRoomStore from "./CreateEditRoomStore";
 import type DialogsStore from "./DialogsStore";
@@ -66,6 +71,13 @@ export const KNOWLEDGE_BASE_POLL_INTERVAL = 1000;
  * one request, so a single lost answer says nothing about the operation.
  */
 export const KNOWLEDGE_BASE_POLL_FAILURES_LIMIT = 3;
+
+/**
+ * How long a running operation may report no change before the client stops
+ * following it, in milliseconds. The server takes a record silent for that
+ * long as left behind and lets the next start replace it.
+ */
+export const KNOWLEDGE_BASE_SILENCE_LIMIT = 10 * 60 * 1000;
 
 /**
  * The one operation of this kind a user may run: the server keeps a single
@@ -152,6 +164,11 @@ class KnowledgeBaseFromRoomStore {
 
     this.isRunning = true;
 
+    // The server answers a start with the account's running operation and
+    // starts nothing, so what the account has is read first: without it the
+    // answer of another tab's operation would pass for the one asked here.
+    const before = await this.readStatus();
+
     let status: TKnowledgeBaseCreatingStatus;
 
     try {
@@ -167,11 +184,58 @@ class KnowledgeBaseFromRoomStore {
       return false;
     }
 
+    // A record that had made its room and is answered without one was left
+    // behind and replaced by this start; any other unfinished record is the
+    // operation the server answered with.
+    const isAnotherOperation =
+      !!before &&
+      !before.isCompleted &&
+      !(before.roomId > 0 && status.roomId <= 0);
+
+    if (isAnotherOperation) {
+      toastr.info(t("Files:KnowledgeBaseIsBeingCreated"));
+      void this.follow(status, undefined, t);
+      return false;
+    }
+
     // Not awaited: the dialog closes and the operation is followed in the
     // operations progress.
     void this.follow(status, title.trim(), t);
 
     return true;
+  };
+
+  /**
+   * Spec: "An operation found on load". Picks up the account's running
+   * operation after the page was loaded again or opened in another tab.
+   */
+  resume = async () => {
+    if (this.isRunning) return;
+
+    const status = await this.readStatus();
+
+    if (!status || status.isCompleted || this.isRunning) return;
+
+    runInAction(() => {
+      this.isRunning = true;
+    });
+
+    try {
+      await i18n.loadNamespaces(["Files", "Common"]);
+    } catch {
+      // The keys are shown as they are when the texts cannot be loaded.
+    }
+
+    await this.follow(status, undefined, i18n.t.bind(i18n) as TTranslation);
+  };
+
+  /** The account's record, or nothing when there is none or it cannot be read. */
+  private readStatus = async () => {
+    try {
+      return await getKnowledgeBaseCreatingStatus();
+    } catch {
+      return undefined;
+    }
   };
 
   /**
@@ -209,9 +273,13 @@ class KnowledgeBaseFromRoomStore {
     toastr.error(error as Error);
   };
 
+  /**
+   * Follows the operation to its end. `title` is left out for an operation
+   * this tab did not start; the name of its base is then read from the base.
+   */
   private follow = async (
     started: TKnowledgeBaseCreatingStatus,
-    title: string,
+    title: string | undefined,
     t: TTranslation,
   ) => {
     const { setSecondaryProgressBarData } = this.secondaryProgressDataStore;
@@ -241,6 +309,7 @@ class KnowledgeBaseFromRoomStore {
     });
 
     let failedReads = 0;
+    let silentReads = 0;
 
     try {
       while (!status.isCompleted) {
@@ -261,7 +330,20 @@ class KnowledgeBaseFromRoomStore {
         // one means the operation was lost on the server.
         if (!next) throw new Error(t("Common:UnexpectedError"));
 
+        const isSilent =
+          !next.isCompleted &&
+          next.progress === status.progress &&
+          next.roomId === status.roomId;
+
+        silentReads = isSilent ? silentReads + 1 : 0;
         status = next;
+
+        if (
+          silentReads * KNOWLEDGE_BASE_POLL_INTERVAL >=
+          KNOWLEDGE_BASE_SILENCE_LIMIT
+        ) {
+          throw new Error(t("Common:UnexpectedError"));
+        }
 
         if (!status.isCompleted) {
           setSecondaryProgressBarData({ ...item, percent: status.progress });
@@ -288,24 +370,38 @@ class KnowledgeBaseFromRoomStore {
 
     setSecondaryProgressBarData({ ...item, percent: 100, completed: true });
 
-    toastr.success(
-      status.skippedCount > 0
-        ? t("Files:KnowledgeBaseCreatedFilesSkipped", {
-            count: status.skippedCount,
-          })
-        : t("Files:KnowledgeBaseFromRoomCreated"),
-    );
-
     // A knowledge base counts against the AI rooms limit, whose count the
     // server does not push over the socket.
     void this.currentQuotaStore.fetchPortalQuota(true).catch(() => {});
 
-    await this.createEditRoomStore.onOpenNewRoom({
+    const room = {
       id: status.roomId,
-      title,
+      title: title ?? (await this.readTitle(status.roomId)),
       roomType: RoomsType.KnowledgeRoom,
       rootFolderType: FolderType.AiHub,
-    } as TRoom);
+    } as TRoom;
+
+    // The user is left where they are: the message names the base and its
+    // name opens it, as the messages of the file operations do.
+    toastr.success(
+      createElement(KnowledgeBaseCreatedToast, {
+        title: room.title,
+        skippedCount: status.skippedCount,
+        onOpen: () => {
+          toastr.clear();
+          void this.createEditRoomStore.onOpenNewRoom(room);
+        },
+      }),
+    );
+  };
+
+  /** The name of a base this tab did not name; its id when it cannot be read. */
+  private readTitle = async (roomId: number) => {
+    try {
+      return ((await getRoomInfo(roomId)) as TRoom).title;
+    } catch {
+      return `#${roomId}`;
+    }
   };
 }
 

@@ -121,6 +121,32 @@ const confirmButton = (page: Page) =>
   page.getByTestId("create-knowledge-base-from-room-submit");
 const protection = (page: Page) =>
   page.getByTestId("create-knowledge-base-from-room-protection");
+/** The name of the new base in the message of the result; it opens the base. */
+const createdLink = (page: Page) =>
+  page.getByTestId("knowledge_base_created_link");
+
+/** An operation of the user that runs already, started somewhere else. */
+const OTHER_BASE_TITLE = "Base from another tab";
+const runningOperation = {
+  roomId: KNOWLEDGE_BASE_INDEXED_ID,
+  progress: 40,
+  error: null,
+  isCompleted: false,
+  copiedCount: 16,
+  skippedCount: 0,
+};
+/** The base that operation makes, read for its name when it ends. */
+const otherBaseHandler = () =>
+  http.get(`${API}/files/rooms/${KNOWLEDGE_BASE_INDEXED_ID}`, () =>
+    HttpResponse.json({
+      response: {
+        id: KNOWLEDGE_BASE_INDEXED_ID,
+        title: OTHER_BASE_TITLE,
+        roomType: 11,
+        rootFolderType: 34,
+      },
+    }),
+  );
 
 /** Opens the room's menu in the Rooms list down to the items next to Duplicate. */
 const openListMenu = async (page: Page, baseUrl: string) => {
@@ -196,7 +222,12 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       await openListMenu(page, baseUrl);
 
       await expect(action(page)).toHaveCount(0);
-      expect(operation.current!.getRequests()).toEqual([]);
+      // The status read on load is the only request: no summary, no start.
+      expect(
+        operation
+          .current!.getRequests()
+          .filter((request) => !request.url.endsWith("/knowledgebase/status")),
+      ).toEqual([]);
     });
 
     test("Header and Info panel", async ({ page, baseUrl, mockRequest }) => {
@@ -251,9 +282,17 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       // Closing the dialog creates nothing.
       await page.getByTestId("create-knowledge-base-from-room-cancel").click();
       await expect(dialog(page)).toHaveCount(0);
+      // The status read on load and the summary; nothing was started.
       expect(
-        operation.current!.getRequests().map((request) => request.method),
-      ).toEqual(["GET"]);
+        operation
+          .current!.getRequests()
+          .some((request) => request.method === "POST"),
+      ).toBe(false);
+      expect(
+        operation
+          .current!.getRequests()
+          .filter((request) => request.url.endsWith("/knowledgebase/summary")),
+      ).toHaveLength(1);
       expect(operation.current!.getJob()).toBeNull();
     });
 
@@ -306,7 +345,7 @@ test.describe("Rooms: a knowledge base made from a room", () => {
   });
 
   test.describe("The operation", () => {
-    test("Progress and navigation to the base", async ({
+    test("Progress and the link to the base", async ({
       page,
       baseUrl,
       mockRequest,
@@ -323,9 +362,15 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       await confirmButton(page).click();
 
       await expect(dialog(page)).toHaveCount(0);
-      await expect(
-        page.getByText("Knowledge base created", { exact: true }),
-      ).toBeVisible({ timeout: 15000 });
+      // The message names the base and leaves the user in the Rooms list;
+      // the name is the way into the base.
+      await expect(createdLink(page)).toHaveText("Contracts base", {
+        timeout: 15000,
+      });
+      await expect(page.getByText(/Files not copied/)).toHaveCount(0);
+      await expect(page).toHaveURL(/\/rooms\/shared\//);
+
+      await createdLink(page).click();
       await expect(page).toHaveURL(
         new RegExp(`/ai-rooms/${KNOWLEDGE_BASE_INDEXED_ID}/`),
       );
@@ -365,12 +410,64 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       await openDialog(page, baseUrl);
       await confirmButton(page).click();
 
+      await expect(page.getByText(/created\. Files not copied: 9/)).toBeVisible({
+        timeout: 15000,
+      });
+      await expect(createdLink(page)).toHaveText(ROOM_TITLE);
+      await expect(page).toHaveURL(/\/rooms\/shared\//);
+    });
+
+    test("An operation started in another tab", async ({
+      page,
+      baseUrl,
+      mockRequest,
+    }) => {
+      serve(mockRequest as never, {
+        summary: allSuitableSummary,
+        running: runningOperation,
+        progressSteps: [70, 85, 95],
+      });
+      mockRequest.use(otherBaseHandler() as never);
+
+      // The page picks the operation up as it loads, so the action answers
+      // that a base is being made and opens no dialog.
+      await openListMenu(page, baseUrl);
+      await action(page).click();
+
       await expect(
-        page.getByText("Knowledge base created. Files not copied: 9"),
-      ).toBeVisible({ timeout: 15000 });
-      await expect(page).toHaveURL(
-        new RegExp(`/ai-rooms/${KNOWLEDGE_BASE_INDEXED_ID}/`),
-      );
+        page.getByText("The knowledge base is still being created."),
+      ).toBeVisible();
+      await expect(dialog(page)).toHaveCount(0);
+
+      // The result names the base that operation made.
+      await expect(createdLink(page)).toHaveText(OTHER_BASE_TITLE, {
+        timeout: 20000,
+      });
+      expect(
+        operation
+          .current!.getRequests()
+          .some((request) => request.method === "POST"),
+      ).toBe(false);
+    });
+
+    test("An operation found on load", async ({
+      page,
+      baseUrl,
+      mockRequest,
+    }) => {
+      serve(mockRequest as never, {
+        summary: allSuitableSummary,
+        running: runningOperation,
+        progressSteps: [70],
+      });
+      mockRequest.use(otherBaseHandler() as never);
+
+      await page.goto(`${baseUrl}${ROOMS_URL}`);
+
+      await expect(createdLink(page)).toHaveText(OTHER_BASE_TITLE, {
+        timeout: 20000,
+      });
+      await expect(page).toHaveURL(/\/rooms\/shared\//);
     });
 
     test("A failed operation", async ({ page, baseUrl, mockRequest }) => {

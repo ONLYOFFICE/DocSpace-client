@@ -146,8 +146,7 @@ the confirm button MUST stay disabled until it is ticked. The creation request S
 
 Confirming SHALL start the server operation, close the dialog and show the operation in the operations progress with
 its percentage until it ends. The client SHALL read the progress from the status of the operation and SHALL NOT start
-a second operation of this kind for the same user while one is running. When the server answers a start with an
-operation that is already running, the client SHALL follow that operation.
+a second operation of this kind for the same user while one is running.
 
 #### Scenario: Running
 
@@ -159,10 +158,48 @@ operation that is already running, the client SHALL follow that operation.
 - **WHEN** the user chooses the action again while their operation is still running
 - **THEN** the client does not start another one and tells the user that the knowledge base is still being created
 
+### Requirement: An operation started somewhere else
+
+The server keeps one operation of this kind for an account and answers a start with the running one, starting nothing.
+The client SHALL read the status before a start. When the account's operation is still running and the server answers
+the start with it, the client SHALL tell the user that a knowledge base is still being created, SHALL follow that
+operation, and SHALL NOT report the base asked for as created.
+
 #### Scenario: An operation started in another tab
 
-- **WHEN** the user confirms while their operation started in another tab is still running, and the server answers with that operation
-- **THEN** the operations progress shows that operation and no second knowledge base is created
+- **WHEN** the user confirms the dialog for the room "Contracts" while their operation started in another tab is still running
+- **THEN** the client says that a knowledge base is still being created, the operations progress shows that operation, and its result names the base that operation made
+
+#### Scenario: A record left behind
+
+- **WHEN** the status read before the start shows an unfinished operation that had made its room, and the server answers the start with an operation that has no room yet
+- **THEN** the client follows the answer as the operation asked for
+
+### Requirement: An operation found on load
+
+When the client has loaded for a DocSpace admin or a room admin, it SHALL read the status of the account's operation
+and, when one is still running, SHALL show it in the operations progress and follow it to its end as an operation
+started in this tab. An operation that has already ended SHALL NOT be reported again.
+
+#### Scenario: The page is loaded again
+
+- **WHEN** the user reloads the page while their operation is at 45 percent
+- **THEN** the operations progress shows the creation of the knowledge base, and the result is shown when it ends
+
+#### Scenario: Nothing is running
+
+- **WHEN** the client loads and the account has no operation, or one that has ended
+- **THEN** nothing is shown
+
+### Requirement: An operation that went silent
+
+The client SHALL stop following an operation whose status has not changed for ten minutes and SHALL report it as
+failed. The server takes such a record as left behind and lets the next start replace it.
+
+#### Scenario: No change for ten minutes
+
+- **WHEN** the status of a running operation stays the same for ten minutes
+- **THEN** the operations progress shows an error and the user can start again
 
 ### Requirement: A lost answer about the progress
 
@@ -181,21 +218,40 @@ operation as failed only after three reads in a row have failed.
 
 ### Requirement: Result of the operation
 
-When the operation ends without an error the client SHALL show `Files:KnowledgeBaseFromRoomCreated`, refresh the count of AI
-rooms used by the tariff, and open the new knowledge base in the AI rooms section. When the operation reports files
-that were not copied, the message SHALL also say how many. The server counts as not copied every file of the room that
-the summary leaves out and every file whose copy failed, so the plain message is shown only for a room where each file
-was copied.
+When the operation ends without an error the client SHALL show `Files:KnowledgeBaseFromRoomCreated` with the name of
+the new knowledge base and SHALL refresh the count of AI rooms used by the tariff. The client SHALL NOT navigate: the
+name in the message SHALL be a link that opens the base in the AI rooms section. When the operation reports files
+that were not copied, the message SHALL be `Files:KnowledgeBaseCreatedFilesSkipped` with their number.
 
 #### Scenario: All files copied
 
 - **WHEN** the operation ends and reports 40 copied files and none skipped
-- **THEN** the knowledge base opens under the AI rooms section and the success message is shown
+- **THEN** the success message names the knowledge base and the user stays where they are
+
+#### Scenario: Opening the base
+
+- **WHEN** the user follows the name of the knowledge base in the message
+- **THEN** the knowledge base opens under the AI rooms section
 
 #### Scenario: Some files skipped
 
 - **WHEN** the operation ends for a room of 40 suitable files and 7 the summary left out, and the copy of 2 files failed
-- **THEN** the knowledge base opens and the message says that 9 files were not copied
+- **THEN** the message names the knowledge base and says that 9 files were not copied
+
+#### Scenario: A base this tab did not name
+
+- **WHEN** an operation that was started in another tab or found on load ends
+- **THEN** the message carries the name read from the new knowledge base
+
+### Requirement: Files counted as not copied
+
+The server counts as not copied every file of the room that the summary leaves out and every file whose copy failed,
+so the plain message SHALL be shown only for a room where each file was copied.
+
+#### Scenario: A room with files of an unsupported format
+
+- **WHEN** the operation ends for a room where every suitable file was copied and 3 files were left out for their format
+- **THEN** the message says that 3 files were not copied
 
 ### Requirement: A failed operation
 

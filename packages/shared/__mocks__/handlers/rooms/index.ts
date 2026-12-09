@@ -58,6 +58,7 @@ export {
 
 export {
   knowledgeBaseFromRoomHandlers,
+  knowledgeBaseNoOperationHandler,
   allSuitableSummary,
   mixedRoomSummary,
   nothingSuitableSummary,
@@ -71,4 +72,9 @@ export {
   type KnowledgeBaseFromRoomOptions,
 } from "./knowledgeBaseFromRoom";
 
-export const roomsHandlers = (port: string) => [roomTagsHandler(port)];
+import { knowledgeBaseNoOperationHandler } from "./knowledgeBaseFromRoom";
+
+export const roomsHandlers = (port: string) => [
+  roomTagsHandler(port),
+  knowledgeBaseNoOperationHandler(port),
+];

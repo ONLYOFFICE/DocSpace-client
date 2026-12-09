@@ -179,9 +179,21 @@ on the server and not only in the browser.
 - A dialog of its own under `packages/client/src/components/dialogs`, opened through the dialogs store. It owns the
   summary request, the name, the warnings and the confirmation.
 - The progress goes to the secondary operations progress under a new operation name, polled from the status call the
-  way the template flow polls; on completion the client refreshes the AI rooms count and navigates to
-  `/ai-rooms/{id}`.
-- New `Files` keys for the dialog, the progress label and the result (`Files:KnowledgeBaseFromRoomCreated`; a
+  way the template flow polls; on completion the client refreshes the AI rooms count and shows a message that names
+  the base as a link to `/ai-rooms/{id}`. It does not navigate: the operation can take minutes, and the user may be
+  anywhere by then. The message is built as the messages of the file operations are (`Trans` with a link component,
+  `SecondaryProgressDataStore`).
+- One operation at a time for an account, as the server has it. The store reads the status before a start: when the
+  account's operation is still running and the server answers the start with it, the user is told that a base is
+  still being created and that operation is followed, with the name of its base read from the base when it ends. The
+  status carries no id of the job, so the two are told apart by the room: a record that had made its room and is
+  answered without one was left behind and replaced.
+- The shell reads the status once the client has loaded for a DocSpace admin or a room admin and follows a running
+  operation, so a reload or a second tab does not lose it. An operation whose status does not change for ten minutes
+  (the server's own window for a record left behind) is reported as failed, so that a dead record cannot hold the
+  progress panel for as long as the server keeps it.
+- New `Files` keys for the dialog, the progress label and the result (`Files:KnowledgeBaseFromRoomCreated` and
+  `Files:KnowledgeBaseCreatedFilesSkipped`, both with the name of the base inside a `<1>` tag; a
   `Common` key of that wording would repeat `Webhooks:KnowledgeBaseCreated`, which the locale tests refuse); the
   existing `Common:CreateKnowledgeBase` for the menu item and `Common` keys for the indexing-off refusals.
 

@@ -14,6 +14,7 @@ import {
   type KnowledgeBaseFromRoomHandle,
   type KnowledgeBaseFromRoomOptions,
   knowledgeBaseFromRoomHandlers,
+  knowledgeBaseNoOperationHandler,
   allSuitableSummary,
   mixedRoomSummary,
   nothingSuitableSummary,
@@ -330,6 +331,41 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
       skippedCount: 47,
     });
     expect(body.response.progress).toBeLessThan(100);
+  });
+
+  it("An operation that already runs", async () => {
+    const running = {
+      roomId: 640,
+      progress: 40,
+      error: null,
+      isCompleted: false,
+      copiedCount: 16,
+      skippedCount: 0,
+    };
+    serve({ summary: allSuitableSummary, running, progressSteps: [70] });
+
+    // A start is answered with it and starts nothing.
+    expect((await start()).body.response).toEqual(running);
+    expect((await getStatus()).body.response).toMatchObject({
+      roomId: 640,
+      progress: 70,
+      isCompleted: false,
+    });
+    expect((await getStatus()).body.response).toMatchObject({
+      progress: 100,
+      isCompleted: true,
+    });
+  });
+
+  it("The default handler answers without a record", async () => {
+    const server = setupServer(knowledgeBaseNoOperationHandler(PORT));
+    server.listen({ onUnhandledRequest: "error" });
+    servers.push(server);
+
+    const { status, body } = await getStatus();
+
+    expect(status).toBe(200);
+    expect(body.response).toBeUndefined();
   });
 
   it("The record stays until the next start", async () => {

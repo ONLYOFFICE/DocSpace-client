@@ -178,6 +178,7 @@ const Shell = ({ page = "home", ...rest }) => {
     setLogoText,
     standalone,
     isGuest,
+    resumeKnowledgeBaseCreation,
     isNotPaidPeriod,
     isAdmin,
     isPayer,
@@ -776,6 +777,15 @@ const Shell = ({ page = "home", ...rest }) => {
     };
   }, [isLoaded]);
 
+  // Spec: knowledge-base-from-room, "An operation found on load". Only the
+  // users who may make a knowledge base have an operation to pick up.
+  useEffect(() => {
+    if (!isLoaded || !isAuthenticated || isFrame) return;
+    if (!isAdmin && !isRoomAdmin) return;
+
+    resumeKnowledgeBaseCreation();
+  }, [isLoaded, isAuthenticated, isAdmin, isRoomAdmin]);
+
   // fix night mode for IOS firefox
   useEffect(() => {
     if (isIOS && isMobile && isFirefox) {
@@ -1220,6 +1230,7 @@ const ShellWrapper = inject(
     filesStore,
     appsStore,
     pluginStore,
+    knowledgeBaseFromRoomStore,
   }) => {
     const { i18n } = useTranslation();
 
@@ -1313,6 +1324,7 @@ const ShellWrapper = inject(
       language,
       isLoaded,
       isAuthenticated: authStore.isAuthenticated,
+      resumeKnowledgeBaseCreation: knowledgeBaseFromRoomStore.resume,
 
       isDesktop: isDesktopClient,
       FirebaseHelper: firebaseHelper,

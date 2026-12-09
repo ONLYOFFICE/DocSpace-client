@@ -38,6 +38,13 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 - [x] 7.1 Run the whole gate without pushing: `pnpm test:pre-push`. Verify: it ends green.
 - [x] 7.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: it reports no error and no warning for this change.
 
+## 8. Findings of the test on the stand
+
+- [x] 8.1 Read the status before a start and refuse honestly when the server answers with the account's running operation: say that a knowledge base is still being created, follow that operation, and do not report the base asked for as created. Verify: store unit tests for "An operation started somewhere else" pass with `cd packages/client && pnpm exec vitest run src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts`.
+- [x] 8.2 Pick the account's running operation up when the client has loaded for a DocSpace admin or a room admin, and stop following an operation whose status has not changed for ten minutes. Add a default mock of the status route for every E2E spec. Verify: store unit tests for "An operation found on load" and "An operation that went silent" pass with the same command, and the contract test passes with `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms`.
+- [x] 8.3 Replace the navigation to the new base with a message that names the base as a link, built as the messages of the file operations are; reword `Files:KnowledgeBaseFromRoomCreated` and `Files:KnowledgeBaseCreatedFilesSkipped` to carry the name in every language, with their translator comments. Verify: `cd packages/client && pnpm exec vitest run src/components/KnowledgeBaseCreatedToast` and `cd common/tests && npx vitest run test/locales.test.js` pass.
+- [x] 8.4 Update the E2E spec for the link, add the cases of an operation started in another tab and of one found on load, and regenerate `verification.md`. Verify: `cd packages/client && pnpm exec playwright test __tests__/knowledge-base-from-room.spec.ts` passes in the rebuilt E2E container, and `pnpm test:pre-push` ends green.
+
 ## Workflow follow-up
 
 - The server work is the change `create-knowledge-base-from-room` in `../server`, proposed and applied there under

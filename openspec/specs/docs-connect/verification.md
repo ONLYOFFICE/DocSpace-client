@@ -20,7 +20,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Who gets Docs Connect** | | |
-| User kept out by address and told why; admin gets the page | `dev-tools-access.spec.ts:208, 223, 240` | E2E-CONFIRMED |
+| User kept out by address and told why; admin gets the page | `dev-tools-access.spec.ts:212, 227, 244` | E2E-CONFIRMED |
 | Server installation: no surface, no request, address refused | `dc:589` | E2E-CONFIRMED |
 | SaaS only, administrators only | `packages/shared/utils/devToolsAccess.ts:88-109` | CODE-ONLY |
 | Tenant operations on the server | `server`, "Access to Docs Connect tenant operations" | SERVER-SPEC |

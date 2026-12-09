@@ -21,7 +21,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Tabs by file type, PDF only without tabs from the Forms section, tab switch resets the filter | `tg/index.tsx:57-135, 222-272` | CODE-ONLY |
 | Taxonomy reloaded for the new type on reset; filter panel closed on a tab switch | `os:493, 551` | UNIT-CONFIRMED |
 | **Filtering templates** | | |
-| Purpose and categories as chips; Clear all keeps the search; language switch keeps the categories the language has | `tgf:104, 135, 160` | E2E-CONFIRMED |
+| Purpose and categories as chips; Clear all keeps the search; language switch keeps the categories the language has | `tgf:108, 139, 164` | E2E-CONFIRMED |
 | Groups by purpose, alphabetical; categories without templates hidden; add and remove; purpose switch drops the other purpose's categories; gallery language; Clear all | `os:367, 374, 382, 407, 417, 441, 512, 563, 579` | UNIT-CONFIRMED |
 | Filter request params and per-extension counts | `oapi:53, 87, 94, 186, 200` | UNIT-CONFIRMED |
 | Clear all only with two or more chips | `tg/Filter/SelectedFilters/index.tsx:155` | CODE-ONLY |
@@ -32,7 +32,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | A file of the template's type named and opened in the editor | `packages/client/src/store/contextOptionsStore/actions.helpers.tsx:644-680` | CODE-ONLY |
 | **Keyboard in the gallery** | | |
 | Files list hotkeys blocked; Esc in the submit dialog closes only it | `tgh:84, 103` | E2E-CONFIRMED |
-| Esc closes the filter panel first; click outside closes it; arrows leave the tiles alone with the panel open | `tgf:201, 216, 226` | E2E-CONFIRMED |
+| Esc closes the filter panel first; click outside closes it; arrows leave the tiles alone with the panel open | `tgf:205, 220, 230` | E2E-CONFIRMED |
 | Focused tab or button keeps its keys; tiles walked otherwise | `tg/hooks/__tests__/useTemplateGalleryHotkeys.test.tsx:58, 75` | UNIT-CONFIRMED |
 | Enter, `i`, Home and End | `tg/hooks/useTemplateGalleryHotkeys.ts:196-236` | CODE-ONLY |
 | **Loading and errors** | | |

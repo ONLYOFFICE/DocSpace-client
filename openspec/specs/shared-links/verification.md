@@ -36,7 +36,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Read by default; FFR form Filling; other form Editing else Filling; FFR folder Filling | `service:86-139` | CODE-ONLY |
 | **Default audience of a new link** | | |
 | File/folder link internal only from the default internal-link setting | `service:146-261` (`internal` argument), `packages/client/src/pages/Home/InfoPanel/Body/views/Share/index.tsx:142` | CODE-ONLY |
-| Default on: the created file link is requested with `internal: true` | `external-sharing-share-panel.spec.ts:160-214` (the run also has documents restricted) | E2E-CONFIRMED |
+| Default on: the created file link is requested with `internal: true` | `external-sharing-share-panel.spec.ts:164-218` (the run also has documents restricted) | E2E-CONFIRMED |
 | Room link from Members: an additional one internal when restricted or by default, the first one by default only, never internal in a Public room | `packages/client/src/pages/Home/InfoPanel/Body/views/Members/index.tsx:175-187` | CODE-ONLY |
 | Public room links always for anyone on the server side | `../server/openspec/specs/shared-links/spec.md`, "A fixed \"who has access\" value silently skips the update" | SERVER-SPEC |
 | **Adding more links and the link limit** | | |
@@ -90,18 +90,18 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Enter on a control stays with the control; Enter with nothing focused saves | `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:328, 343` | UNIT-CONFIRMED |
 | **External links blocked by the administrator** | | |
 | Restricted area: rooms for items under Rooms, documents otherwise | `packages/client/src/store/FilesSettingsStore.ts:276-304` | CODE-ONLY |
-| `Common:BlockedByAdmin`, no expiration line, static access, menu Copy link + Delete/Revoke | `external-sharing-share-panel.spec.ts:222-291`; `external-sharing-rooms.spec.ts:297-331`; `LinkRow:166-229`; `useShare:473-496` | E2E-CONFIRMED |
-| Label kept when existing links are allowed | `external-sharing-share-panel.spec.ts:297-333` | E2E-CONFIRMED |
+| `Common:BlockedByAdmin`, no expiration line, static access, menu Copy link + Delete/Revoke | `external-sharing-share-panel.spec.ts:226-295`; `external-sharing-rooms.spec.ts:297-331`; `LinkRow:166-229`; `useShare:473-496` | E2E-CONFIRMED |
+| Label kept when existing links are allowed | `external-sharing-share-panel.spec.ts:301-337` | E2E-CONFIRMED |
 | Rooms-only restriction leaves My documents links unmarked | `external-sharing-rooms.spec.ts:373-445` | E2E-CONFIRMED |
 | **Copying a blocked link** | | |
 | Room quick button and context menu refused with `Common:LinkBlockedByAdminWarning` | `external-sharing-rooms.spec.ts:456, 482` | E2E-CONFIRMED |
 | File inside a restricted room, quick button and context menu | `external-sharing-rooms.spec.ts:521, 546` | E2E-CONFIRMED |
 | From the link row; copied as usual when existing links are allowed | `useShare:436-470`; `MembersLinkRow:304-310`; `FilesSettingsStore.ts:296-304` | CODE-ONLY |
 | **New links while external sharing is restricted** | | |
-| "Anyone with the link" disabled with `Common:ExternalLinksDisabledByAdmin` (row) | `external-sharing-share-panel.spec.ts:134-158`; `LinkRow:99-113` | E2E-CONFIRMED |
+| "Anyone with the link" disabled with `Common:ExternalLinksDisabledByAdmin` (row) | `external-sharing-share-panel.spec.ts:138-162`; `LinkRow:99-113` | E2E-CONFIRMED |
 | Same in the settings panel | `EditLinkPanel:163-175` | CODE-ONLY |
 | No add button in a restricted Public room | `external-sharing-rooms.spec.ts:333-370`; `Members:190-192` | E2E-CONFIRMED |
-| No creation for a file inside a Public room when existing links are blocked | `external-sharing-share-panel.spec.ts:336-388`; `useShare:547-550, 596` | E2E-CONFIRMED |
+| No creation for a file inside a Public room when existing links are blocked | `external-sharing-share-panel.spec.ts:340-392`; `useShare:547-550, 596` | E2E-CONFIRMED |
 | Restriction bar `Common:ExternalLinksDisabledForGuests` for a room with external links; absent for a documents-only restriction | `external-sharing-rooms.spec.ts:258-295`; `Members:227-242` | E2E-CONFIRMED |
 | **Public rooms while external sharing is restricted for rooms** | | |
 | Public room type disabled in the create-room dialog; not for a documents-only restriction | `external-sharing-rooms.spec.ts:169, 213`; `packages/client/src/components/dialogs/CreateEditRoomDialog/sub-components/RoomTypeList/index.tsx:98, 207, 222`; `packages/client/src/components/GlobalEvents/CreateRoomEvent.tsx:396-397` | E2E-CONFIRMED |

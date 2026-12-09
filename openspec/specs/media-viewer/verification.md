@@ -42,7 +42,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Opens on a folder file, reports a file outside the playlist | `tests/MediaViewerDataStore.pluginPlaylist.test.ts:101-140` | UNIT-CONFIRMED |
 | Plugin switches the shown file | `tests/MediaViewerDataStore.pluginUpdate.test.ts:106-149` | UNIT-CONFIRMED |
 | Own history entry; not handed over to the portal's viewer once closed | `tests/MediaViewerDataStore.history.test.ts:152, 163`; `tests/MediaViewerDataStore.pluginClose.test.ts:120-161` | UNIT-CONFIRMED |
-| Next, Previous and file change reach the plugin | `plugins/media-viewer.spec.ts:142, 174, 206` | E2E-CONFIRMED |
+| Next, Previous and file change reach the plugin | `plugins/media-viewer.spec.ts:146, 178, 210` | E2E-CONFIRMED |
 
 ## Left out of the spec
 
@@ -51,4 +51,4 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Zoom, rotation, the players and the viewer's own menu layout | Implemented in ui-kit, a separate repository | `@onlyoffice/apps-ui-kit/media-viewer` |
 | Encrypted files in the viewer | Owned by `private-rooms/file-operations` | `packages/shared/components/media-viewer/MediaViewer.encryption.test.tsx` |
 | A guard that keeps a file the viewer cannot play out of it never matches | Reachable only through a hand-typed viewer address of such a file; not checked in a browser | `store:192-215` |
-| Plugin callbacks on load showing toasts | Owned by `plugins` | `plugins/media-viewer.spec.ts:81, 117` |
+| Plugin callbacks on load showing toasts | Owned by `plugins` | `plugins/media-viewer.spec.ts:85, 121` |

@@ -36,7 +36,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Plugin cards placed by the sections the reader may open | `dash/__tests__/utils.test.ts:48-76` | UNIT-CONFIRMED |
 | **Developer Tools card** | | |
 | Shown where offered, gone when limited for the reader; integrations card along with it on SaaS | `da:618-634` | E2E-CONFIRMED |
-| Guest shown the section and told why; refusal as a toast; documentation still a link; User told why Docs Connect does not open | `dta:123, 147, 193, 223` | E2E-CONFIRMED |
+| Guest shown the section and told why; refusal as a toast; documentation still a link; User told why Docs Connect does not open | `dta:127, 151, 197, 227` | E2E-CONFIRMED |
 | **Integrations card** | | |
 | Steps for a platform; manage once an instance exists; room admin refused with the reason; API reference for another platform; each tile its platform | `id:125, 148, 175, 202, 224` | E2E-CONFIRMED |
 | Connect link for owner and admins on SaaS only | `da:618-634` | E2E-CONFIRMED |

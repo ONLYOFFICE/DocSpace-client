@@ -54,8 +54,12 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9200;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";

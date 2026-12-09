@@ -28,7 +28,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Tabs of Customization** | | |
 | General and Appearance shown, Branding hidden on Community Edition and shown elsewhere | `packages/client/__tests__/branding-community.spec.ts:68, 104` | E2E-CONFIRMED |
 | Document and metadata templates tabs; phone list of General pages | `common/index.tsx:115-160`; `common/customization.js:83-88` | CODE-ONLY |
-| Document templates tab opens | `packages/client/__tests__/default-templates.spec.ts:54` | E2E-CONFIRMED |
+| Document templates tab opens | `packages/client/__tests__/default-templates.spec.ts:58` | E2E-CONFIRMED |
 | **The General page** | | |
 | Sections in order, renaming where allowed, banners on Enterprise only | `common/customization.js:89-119` | CODE-ONLY |
 | **Language and time zone** | | |
@@ -50,6 +50,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | Settings list on a phone from the profile menu | Owned by `app-shell` | `sidebarTest:153, 166, 172`; `packages/client/__tests__/settings-mobile-section-list.spec.ts:74` |
 | AI services switch and AI settings | Owned by the change `ai-chat-agents-design` | `common/Customization/ai-services-management.tsx`; `packages/client/__tests__/ai-settings-saas.spec.ts` |
-| Document templates | Owned by `files-settings` | `packages/client/__tests__/default-templates.spec.ts:74-284` |
+| Document templates | Owned by `files-settings` | `packages/client/__tests__/default-templates.spec.ts:78-288` |
 | Portal renaming | Owned by `portal-lifecycle` | `common/Customization/portal-renaming.js` |
 | Integration dialogs of the dashboard | Owned by `dashboard` | `packages/client/__tests__/integrations-dialogs.spec.ts` |

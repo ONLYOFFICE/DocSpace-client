@@ -25,7 +25,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Help, support, feature, hotkeys, live chat, About, sign out in a frame | `menu:522-687` | CODE-ONLY |
 | **Menu entries as links** | | |
 | One new tab per middle click for Profile, Contacts, Settings | `profile-menu-links.spec.ts:56` | E2E-CONFIRMED |
-| Contacts link absolute from a nested page | `accounts-access.spec.ts:101` | E2E-CONFIRMED |
+| Contacts link absolute from a nested page | `accounts-access.spec.ts:105` | E2E-CONFIRMED |
 | **Plugin entries in the profile menu** | | |
 | Placement, separators, folding into one submenu | `packages/client/src/store/utils/__tests__/profileMenu.test.ts:61-138` | UNIT-CONFIRMED |
 | **Live chat** | | |

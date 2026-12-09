@@ -106,7 +106,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Docs Connect plan** | | |
 | Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1125, 1149, 1179, 1195, 1210, 1229, 1256, 1278, 1303` | E2E-CONFIRMED |
 | Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:135, 174, 199, 221, 342, 368` | E2E-CONFIRMED |
-| Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:108, 133, 149, 166, 187, 207, 226` | E2E-CONFIRMED |
+| Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:110, 135, 151, 168, 189, 209, 228` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
 | Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
 | Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |

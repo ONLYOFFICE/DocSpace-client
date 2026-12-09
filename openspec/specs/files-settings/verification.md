@@ -28,7 +28,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Hide with a toast to bring it back; keyboard; off for a user who turned it off; back when refused | `quick-actions.spec.ts:86, 109, 129, 144` | E2E-CONFIRMED |
 | Stored value, saved value wins, failures keep the previous value, Undo races | `packages/client/src/store/__tests__/FilesSettingsStore.quickActions.test.ts:87-210` | UNIT-CONFIRMED |
 | **Document templates** | | |
-| Page, select a template, customized template, preview by title, long labels | `default-templates.spec.ts:54, 74, 145, 199, 237, 284` | E2E-CONFIRMED |
+| Page, select a template, customized template, preview by title, long labels | `default-templates.spec.ts:58, 78, 149, 203, 241, 288` | E2E-CONFIRMED |
 | From the portal or the device, same format, download, reset with confirmation | `packages/client/src/pages/PortalSettings/categories/common/DefaultTemplates/TemplatesRow.tsx:93-265`; `packages/client/src/store/portal-settings/DefaultTemplatesStore.ts:107-141` | CODE-ONLY |
 | Templates on the server | `server`, "Default template from an existing file"; "Default template from an upload"; "Default template reset" | SERVER-SPEC |
 | **Document Server address** | | |

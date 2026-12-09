@@ -29,7 +29,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Several at once, duplicates skipped, removal, read-only for Room admins and Users, HTTPS warning | `js/sub-components/csp.js:64-96, 151-160, 210` | CODE-ONLY |
 | Domains on the server | `server`, "Configuring the Content Security Policy"; "Domains of the Content Security Policy" | SERVER-SPEC |
 | **Connectors** | | |
-| Listed below the presets, catalog tile, embedding and automation instructions, catalog fallback, from a preset page | `sdk-connectors.spec.ts:84, 134, 148, 181, 207, 227, 273` | E2E-CONFIRMED |
+| Listed below the presets, catalog tile, embedding and automation instructions, catalog fallback, from a preset page | `sdk-connectors.spec.ts:88, 138, 152, 185, 211, 231, 277` | E2E-CONFIRMED |
 | Catalog order, pages from external resources, split, icon, repository and steps | `js/sub-components/__tests__/sdk-connectors-catalog.test.ts:76-199` | UNIT-CONFIRMED |
 | **Methods a host may call** | | |
 | Wrong-mode reply, result, error, setCustomActions, folder info, host window only | `useSDK/useSDK.dispatch.test.ts:94, 105, 113, 128, 139, 150` | UNIT-CONFIRMED |

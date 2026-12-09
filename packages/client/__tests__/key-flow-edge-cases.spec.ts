@@ -43,11 +43,15 @@ import {
   type PrivacyroomHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   bootstrapEncryption,
   passKeySetupExplanation,
 } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Must satisfy the rules of a new passphrase (PASSPHRASE_SETTINGS): at
 // least 12 characters and no common pattern.

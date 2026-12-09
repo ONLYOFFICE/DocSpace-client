@@ -20,13 +20,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Who gets Developer Tools** | | |
-| Guest shown the section, refused with a toast, kept out by address; documentation still a link | `dev-tools-access.spec.ts:123, 147, 193, 252` | E2E-CONFIRMED |
+| Guest shown the section, refused with a toast, kept out by address; documentation still a link | `dev-tools-access.spec.ts:127, 151, 197, 256` | E2E-CONFIRMED |
 | Who opens and who is offered the section | `access:36-77` | CODE-ONLY |
 | Offered by user type and the limit, on the dashboard | `dashboard-appearance.spec.ts:546` | E2E-CONFIRMED |
 | The rule on the server | `server`, "Developer Tools access rule"; "Reading and changing the Developer Tools restriction" | SERVER-SPEC |
 | **The Developer Tools overview** | | |
 | Cards and links; Docs Connect only on SaaS for administrators | `dt/Main/index.tsx:73-190`; `packages/client/src/components/DeveloperToolsSidebar/index.tsx:80-170`; `access:88-109` | CODE-ONLY |
-| User kept out of Docs Connect by address and told why; admin gets it | `dev-tools-access.spec.ts:208, 223, 240` | E2E-CONFIRMED |
+| User kept out of Docs Connect by address and told why; admin gets it | `dev-tools-access.spec.ts:212, 227, 244` | E2E-CONFIRMED |
 | **Creating and editing a webhook** | | |
 | Name, URL, secret, SSL, events and target IDs; list state, settings, delete | `wh/sub-components/WebhookDialog.js`; `wh/sub-components/TriggersForm.tsx`; `wh/sub-components/SecretKeyInput.js`; `wh/sub-components/SSLVerification.js`; `wh/sub-components/DeleteWebhookDialog.js` | CODE-ONLY |
 | Webhooks on the server | `server`, "Creating a webhook configuration"; "Validation of the target URL"; "Switching a webhook on or off"; "Removing a webhook configuration" | SERVER-SPEC |

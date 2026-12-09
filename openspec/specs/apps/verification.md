@@ -29,15 +29,15 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Files always on and locked; failure toast | `src/helpers/apps-catalog.tsx:103`; `page:81-91, 101-105` | CODE-ONLY |
 | Writes need the portal-settings right | `server`, "Who may read and who may write"; "Switching an application on or off" | SERVER-SPEC |
 | **Switches wait for the real state** | | |
-| Locked while pending, locked after a failed load, real state once loaded | `apps-disabled.spec.ts:143, 161, 176` | E2E-CONFIRMED |
+| Locked while pending, locked after a failed load, real state once loaded | `apps-disabled.spec.ts:147, 165, 180` | E2E-CONFIRMED |
 | Locked while saving | `page:105` | CODE-ONLY |
 | **A switched-off application is gone** | | |
-| Rooms address redirected to the dashboard | `apps-disabled.spec.ts:93, 106` | E2E-CONFIRMED |
+| Rooms address redirected to the dashboard | `apps-disabled.spec.ts:97, 110` | E2E-CONFIRMED |
 | Redirect; shared route open while either app is on | `guardTest:105, 114` | UNIT-CONFIRMED |
 | Sidebar leaves out Rooms and Forms | `src/components/ClientArticleSidebar/index.tsx:623, 701, 1014-1015` | CODE-ONLY |
 | **Before the list of applications arrives** | | |
 | Waits on standalone, not in SaaS; passes after a failed load; asks for the list | `guardTest:86, 93, 99, 123` | UNIT-CONFIRMED |
-| Rooms open after a failed load | `apps-disabled.spec.ts:122` | E2E-CONFIRMED |
+| Rooms open after a failed load | `apps-disabled.spec.ts:126` | E2E-CONFIRMED |
 | Optimistic until loaded; failure flagged and cleared on retry | `storeTest:108, 115, 127` | UNIT-CONFIRMED |
 | **What a switched-off application takes along** | | |
 | No create-room entry while Rooms is off | `src/store/filesStore/__tests__/FilesStore.contextOptions.test.ts:228`; `src/store/filesActionsStore/__tests__/FilesActionsStore.isAvailableOption.test.ts:135` | UNIT-CONFIRMED |

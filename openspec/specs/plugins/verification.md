@@ -27,7 +27,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **The plugins page** | | |
-| Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:62, 79, 108, 210` | E2E-CONFIRMED |
+| Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:66, 83, 112, 214` | E2E-CONFIRMED |
 | An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:103`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:258, 272`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 157, 267` | E2E-CONFIRMED |
 | Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:145, 180, 212`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/TableRow.test.tsx:100, 116` | E2E-CONFIRMED |
 | Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:97, 103, 109, 115, 126, 190, 201` | UNIT-CONFIRMED |
@@ -45,10 +45,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | The toast for each result (success, load, initialization, compatibility); no test asserts them | `page/hooks/usePluginUpload.ts:58-77` | CODE-ONLY |
 | The access warning of the upload dialog | `page/sub-components/PluginUploadDialog.tsx:139` | CODE-ONLY |
 | **Switching, configuring and deleting a plugin** | | |
-| Toggle and delete | `plugins.spec.ts:141, 174` | E2E-CONFIRMED |
+| Toggle and delete | `plugins.spec.ts:145, 178` | E2E-CONFIRMED |
 | A workspace plugin switched once confirmed and left as it is on cancel; one's own with no confirmation | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:653, 677, 691` | UNIT-CONFIRMED |
 | Workspace plugins for administrators only, a system plugin kept off a server installation, one's own managed, settings only when declared and on | `packages/client/src/helpers/plugins/__tests__/rows.test.ts:225, 234, 241, 247, 252`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:676` | UNIT-CONFIRMED |
-| Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:71, 91, 112, 132, 195, 215` | E2E-CONFIRMED |
+| Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:75, 95, 116, 136, 199, 219` | E2E-CONFIRMED |
 | Deleting a workspace plugin only where the installation allows it; no test turns the switch off | `packages/client/src/helpers/plugins/rows.ts:222-230`; `page/index.tsx:370-371` | CODE-ONLY |
 | Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:150-264` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
@@ -76,10 +76,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Order by plugin name, numbers as numbers | `store/PluginStore.navigationOrder.test.ts:100-128` | UNIT-CONFIRMED |
 | Group lists and roles on the Home page | `workspace-app.spec.ts:161, 181, 425, 465` | E2E-CONFIRMED |
 | **Context menu and main button entries** | | |
-| Context menu by file type, nested under More options, group actions | `context-menu.spec.ts:78, 96, 114, 147, 178, 216, 231` | E2E-CONFIRMED |
-| Main button More submenu and nested items | `main-button.spec.ts:83, 104, 124, 144, 173, 192` | E2E-CONFIRMED |
+| Context menu by file type, nested under More options, group actions | `context-menu.spec.ts:82, 100, 118, 151, 182, 220, 235` | E2E-CONFIRMED |
+| Main button More submenu and nested items | `main-button.spec.ts:87, 108, 128, 148, 177, 196` | E2E-CONFIRMED |
 | **Sidebar entries and plugin pages** | | |
-| Buttons, also collapsed and in settings | `article-button.spec.ts:62, 86, 105, 118, 144, 184` | E2E-CONFIRMED |
+| Buttons, also collapsed and in settings | `article-button.spec.ts:66, 90, 109, 122, 148, 188` | E2E-CONFIRMED |
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:98-313` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:180-391` | E2E-CONFIRMED |
 | **Profile entries** | | |
@@ -87,20 +87,20 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:102, 139, 153, 167` | E2E-CONFIRMED |
 | Card rows, filters, phone | `profile-field.spec.ts:112, 151, 167` | E2E-CONFIRMED |
 | **Info panel tabs** | | |
-| Tabs by item and file type, content and its loading | `info-panel.spec.ts:88-264` | E2E-CONFIRMED |
+| Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:67, 88, 110` | E2E-CONFIRMED |
-| Media viewer callbacks | `media-viewer.spec.ts:63-206` | E2E-CONFIRMED |
+| Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |
 | Portal events | `event-listener.spec.ts:68, 88` | E2E-CONFIRMED |
 | **What a plugin can show** | | |
-| Create dialog and modal dialog | `create-dialog-sample.spec.ts:87-208`; `modal-dialog-sample.spec.ts:81-193` | E2E-CONFIRMED |
+| Create dialog and modal dialog | `create-dialog-sample.spec.ts:91-212`; `modal-dialog-sample.spec.ts:85-197` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:131-443` | E2E-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |
-| Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:243` | E2E-CONFIRMED |
+| Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:247` | E2E-CONFIRMED |
 | Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:82` | UNIT-CONFIRMED |
 | Documentation link; the repository opens in a new tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx:121, 167` | CODE-ONLY |
 

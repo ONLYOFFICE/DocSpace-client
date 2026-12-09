@@ -19,8 +19,8 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Claim | Source | Status |
 |---|---|---|
 | **Sections by user type** | | |
-| Owner, DocSpace admin, Room admin see the Accounts list | `accounts-access.spec.ts:58, 72, 87` | E2E-CONFIRMED |
-| User and Guest get the no-access empty view | `accounts-access.spec.ts:130, 147` | E2E-CONFIRMED |
+| Owner, DocSpace admin, Room admin see the Accounts list | `accounts-access.spec.ts:62, 76, 91` | E2E-CONFIRMED |
+| User and Guest get the no-access empty view | `accounts-access.spec.ts:134, 151` | E2E-CONFIRMED |
 | No Contacts entry in the profile menu for a User or a Guest | `packages/client/src/store/ProfileActionsStore.tsx:583-586` | CODE-ONLY |
 | Portal settings for Owner and DocSpace admin, 401 otherwise | `packages/client/src/pages/PortalSettings/index.js:74`; `route:417-429` | CODE-ONLY |
 | My documents closed to a Guest without a personal folder | `packages/client/src/routes/client.js:122-136`; `route:421-422` | CODE-ONLY |

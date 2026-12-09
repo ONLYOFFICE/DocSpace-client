@@ -59,7 +59,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Done or failed toast | `view/hooks/useMetadataCascade.ts:57-76` | CODE-ONLY |
 | The cascade on the server | `server`, "Cascade of a template over the content of a folder" | SERVER-SPEC |
 | **Filtering by metadata** | | |
-| Text and choice; number comparison with a fraction refused; chip removal; deleted option dropped from a link; empty state; kept while searching | `mf:108, 168, 209, 229, 250, 280` | E2E-CONFIRMED |
+| Text and choice; number comparison with a fraction refused; chip removal; deleted option dropped from a link; empty state; kept while searching | `mf:112, 172, 213, 233, 254, 284` | E2E-CONFIRMED |
 | Operators per type; deleted fields and options dropped; chips; shown only with a filterable template or a set filter | `filter/__tests__/utils.test.ts:97, 181, 223, 313, 340, 386` | UNIT-CONFIRMED |
 | Not offered in public rooms, third-party, private folders and unsupported roots | `packages/client/src/pages/Home/Section/Filter/index.js:276-280` | CODE-ONLY |
 | Sections the server takes or refuses | `server`, "Sections that take or refuse the metadata filter" | SERVER-SPEC |

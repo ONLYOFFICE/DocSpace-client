@@ -38,7 +38,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { PLUGIN_TAB_WAIT_MS } from "../profileTabs";
+import { PLUGIN_TAB_WAIT_MS } from "SRC_DIR/helpers/plugins/tabs";
 
 vi.mock("react-i18next", async (io) => ({
   ...((await io()) as Record<string, unknown>),

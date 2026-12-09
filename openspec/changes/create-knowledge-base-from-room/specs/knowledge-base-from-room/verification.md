@@ -1,0 +1,58 @@
+# knowledge-base-from-room - verification
+
+> Written 2026-12-09 on `feature/create-knowledge-from-room` for the change `create-knowledge-base-from-room`. The
+> unit tests cited here passed on this branch; the E2E spec passed in the E2E container when its screenshots were
+> taken. Server facts were read at `../server` commit `519263cf02`.
+
+Every requirement and scenario of `spec.md`, with where it is shown. Paths are relative to the repository root.
+`server` = the delta of the server change, `../server/openspec/changes/create-knowledge-base-from-room/specs/room-types/spec.md`,
+which becomes part of `../server/openspec/specs/room-types/spec.md` when that change is archived.
+
+Status: **E2E-CONFIRMED** (a Playwright test asserts it, partly by screenshot), **UNIT-CONFIRMED** (a Vitest test
+asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the server decides it).
+
+| Claim | Source | Status |
+|-------|--------|--------|
+| **Where the action is offered** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:174` | E2E-CONFIRMED |
+| A room admin on a Custom room | `packages/client/__tests__/knowledge-base-from-room.spec.ts:174`, `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:688` | E2E-CONFIRMED |
+| The right is absent | `packages/client/__tests__/knowledge-base-from-room.spec.ts:192`, `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:695` | E2E-CONFIRMED |
+| Header and Info panel | `packages/client/__tests__/knowledge-base-from-room.spec.ts:201`, `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.filesContextOptions.test.ts:922` | E2E-CONFIRMED |
+| **Rooms that are never a source** | `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:715` (the cases set the right to true and still get no item; the menu item is the only caller of the summary and of the start) | UNIT-CONFIRMED |
+| A private room | `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:717` | UNIT-CONFIRMED |
+| A knowledge base | `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:739` (with the table case "A knowledge base" above it) | UNIT-CONFIRMED |
+| An archived room | `packages/client/src/store/filesStore/__tests__/FilesStore.contextOptions.branches.test.ts:719` | UNIT-CONFIRMED |
+| **Summary before the start** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:228`, `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:99` | E2E-CONFIRMED |
+| A mixed room | `packages/client/__tests__/knowledge-base-from-room.spec.ts:228` | E2E-CONFIRMED |
+| Closing the dialog | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:121`, `packages/client/__tests__/knowledge-base-from-room.spec.ts:250` | UNIT-CONFIRMED |
+| The summary cannot be read | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:133` | UNIT-CONFIRMED |
+| **Name of the new knowledge base** | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:167` (the rules of a room name: the forbidden characters and the 170-character limit) | UNIT-CONFIRMED |
+| Default name | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:168` | UNIT-CONFIRMED |
+| Blank name | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:175` | UNIT-CONFIRMED |
+| **Nothing suitable to copy** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:259` | E2E-CONFIRMED |
+| Only images | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:224`, `packages/client/__tests__/knowledge-base-from-room.spec.ts:259` | UNIT-CONFIRMED |
+| An empty room | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:239` | UNIT-CONFIRMED |
+| **Warning about AI credits** | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:250` | UNIT-CONFIRMED |
+| Files to copy | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:251` | UNIT-CONFIRMED |
+| **Confirmation for a protected room** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:274` (the request body with `confirmProtected` is asserted there) | E2E-CONFIRMED |
+| A Virtual Data Room | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:277` (the dialog reads `protected` from the summary; which rooms are protected is the server's "Protected source rooms") | UNIT-CONFIRMED |
+| Confirmation ticked | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:292` | UNIT-CONFIRMED |
+| A room without protection | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:317` | UNIT-CONFIRMED |
+| **Progress of the operation** | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:168`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:160` | UNIT-CONFIRMED |
+| Running | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:137` | UNIT-CONFIRMED |
+| A second start | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:188`, `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.filesContextOptions.test.ts:948` | UNIT-CONFIRMED |
+| An operation started in another tab | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:203` | UNIT-CONFIRMED |
+| **Result of the operation** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:308` | E2E-CONFIRMED |
+| All files copied | `packages/client/__tests__/knowledge-base-from-room.spec.ts:308`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:236` | E2E-CONFIRMED |
+| Some files skipped | `packages/client/__tests__/knowledge-base-from-room.spec.ts:350`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:255` | E2E-CONFIRMED |
+| **A failed operation** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:272` | E2E-CONFIRMED |
+| Tariff limit reached | `packages/client/__tests__/knowledge-base-from-room.spec.ts:383`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:273` | E2E-CONFIRMED |
+| The operation fails midway | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:301` | E2E-CONFIRMED |
+| **A start refused while indexing is off** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:403`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:395` (the E2E case signs in as the owner and reads the text for admins) | E2E-CONFIRMED |
+| Indexing turned off meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:378` (a room admin reads the text for users) | UNIT-CONFIRMED |
+| The right was taken away meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:417` | UNIT-CONFIRMED |
+| **The copy is a one-time snapshot** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:338` (the opened base offers no action to bring anything over); the client has no code that links a base to its source room, so there is nothing else for a test to reach | E2E-CONFIRMED |
+| The source room afterwards | server, "What the job creates" (`products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs` [CreateKnowledgeBaseOperation.DoJob]: the job reads the source room and writes into the new base only) | SERVER-SPEC |
+| A file added later | `packages/client/__tests__/knowledge-base-from-room.spec.ts:338` | E2E-CONFIRMED |
+| **What is not carried over** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:228` (the screenshot of the dialog: a name field and nothing to pick or carry over); the start request holds `title` and `confirmProtected` only, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:137` | E2E-CONFIRMED |
+| A room with members and a link | server, "What the job creates", scenario "Nothing carried over" (`products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs` [CreateKnowledgeBaseOperation.DoJob]) | SERVER-SPEC |
+| Files in folders | server, "What the job creates", scenario "Nested folders are flattened" (same file and method) | SERVER-SPEC |

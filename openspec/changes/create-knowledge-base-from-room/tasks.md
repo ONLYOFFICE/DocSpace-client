@@ -31,7 +31,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 ## 6. End-to-end tests and verification rows
 
 - [x] 6.1 Add `packages/client/__tests__/knowledge-base-from-room.spec.ts` covering: the action in the three menus and its absence without the right; the summary of a mixed room; nothing suitable; the protected-room confirmation; progress and navigation to the base; skipped files in the result; a refused start; and the limits "The copy is a one-time snapshot" and "What is not carried over" (the base opens with its creator only and no folders, and no update action is offered). Take the screenshots with `pnpm test:e2e:docker:update-screenshots`. Verify: `cd packages/client && pnpm exec playwright test __tests__/knowledge-base-from-room.spec.ts` passes in the E2E container.
-- [ ] 6.2 Write `specs/knowledge-base-from-room/verification.md` with one row per requirement and scenario of the delta, citing the tests of groups 3 to 6 (E2E-CONFIRMED or UNIT-CONFIRMED), SERVER-SPEC for what only the server decides, and CODE-ONLY with the reason for anything no test reaches. Verify: `node .claude/scripts/openspec/coverage.mjs stale` reports no row of this change.
+- [x] 6.2 Write `specs/knowledge-base-from-room/verification.md` with one row per requirement and scenario of the delta, citing the tests of groups 3 to 6 (E2E-CONFIRMED or UNIT-CONFIRMED), SERVER-SPEC for what only the server decides, and CODE-ONLY with the reason for anything no test reaches. Verify: `node .claude/scripts/openspec/coverage.mjs stale` reports no row of this change.
 
 ## 7. Integration checks
 

@@ -93,28 +93,57 @@ file that does not pass.
 
 ### Server contract
 
-Not on the server yet; this is the contract the server change of the same name implements and the client is built
-against. Field names are fixed here so that the mocks and the server agree; they are re-read from the server source
-before any mock is written (tasks, group 1).
+Implemented by the server change of the same name; read at `../server` commit `519263cf02` (branch
+`feature/create-knowledge-from-room`) through CodeGraph and then in the source. The three actions live in
+`products/ASC.Files/Server/Api/KnowledgeBaseFromRoomController.cs`; the controller carries `[AiFeature]`, so each of
+them answers 403 while AI features are turned off on the portal, and 401 to an anonymous caller.
 
-- `GET api/2.0/files/rooms/{id}/knowledgebase/summary` returns `eligibleCount`, `eligibleSize` (bytes),
-  `skipped` with `unsupportedFormat`, `tooLarge` and `noAccess` counts, and `protected` (true for a room with a
-  watermark, a download restriction, or a Virtual Data Room). It reads only; 403 when the caller lacks the right, 404
-  when the room does not exist.
-- `POST api/2.0/files/rooms/{id}/knowledgebase` with `title` and `confirmProtected` starts the operation and returns
-  its status. It answers 400 for a blank title, for a room that is never a source, for a protected room without
-  `confirmProtected`, and for a room with no eligible file; 402 at the tariff limit of AI rooms; 403 when the caller
-  lacks the right or indexing is not set up.
-- `GET api/2.0/files/rooms/knowledgebase/status` returns the caller's own operation: `roomId`, `progress`, `error`,
-  `isCompleted`, `copiedCount`, `skippedCount`.
-- The room carries a new right in its `security` object, `CreateKnowledgeBase`, true when the room is an eligible
-  source, the caller may read it and may create in the AI rooms root, and indexing is set up.
+- `GET api/2.0/files/rooms/{id}/knowledgebase/summary` (`GetKnowledgeBaseSourceSummary`, operation
+  `getKnowledgeBaseSourceSummary`) returns `KnowledgeBaseSourceSummaryDto`
+  (`products/ASC.Files/Server/ApiModels/ResponseDto/KnowledgeBaseSourceSummaryDto.cs`): `eligibleCount`,
+  `eligibleSize` (bytes), `skipped` with `unsupportedFormat`, `tooLarge` and `noAccess`, and `protected`. It reads
+  only. 403 when the room's `CreateKnowledgeBase` right is false for the caller, 404 when the id names no room
+  (`KnowledgeBaseSourceReader.GetSourceRoomAsync`, `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseSourceReader.cs`).
+  A file is counted under one reason, in the order access, format, size (`KnowledgeBaseSource.GetSkipReason`,
+  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseSource.cs`); `protected` is true for a Virtual Data Room, a
+  download restriction or a watermark (`KnowledgeBaseSource.IsProtected`, same file).
+- `POST api/2.0/files/rooms/{id}/knowledgebase` (`CreateKnowledgeBaseFromRoom`, operation
+  `createKnowledgeBaseFromRoom`) takes the body `CreateKnowledgeBaseFromRoomRequest`
+  (`products/ASC.Files/Server/ApiModels/RequestDto/CreateKnowledgeBaseFromRoomRequestDto.cs`): `title` (required, not
+  blank, at most 170 characters) and `confirmProtected` (optional, ignored for a room that is not protected). It
+  returns `KnowledgeBaseCreatingStatusDto`. The checks run in this order
+  (`KnowledgeBaseFromRoomService.StartAsync`,
+  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseFromRoomService.cs`): while the caller's job runs, that job is
+  returned with 200 and nothing else is checked or started; 400 for a bad `title` (model validation); 404 when the id
+  names no room; 403 when the right is false, which covers a room that is never a source and vectorization that is
+  not set up, with the general "not enough permission" message for both; 402 at the tariff limit of AI rooms; 400
+  for a protected room without `confirmProtected` true; 400 for a room with no eligible file.
+- `GET api/2.0/files/rooms/knowledgebase/status` (`GetKnowledgeBaseCreatingStatus`, operation
+  `getKnowledgeBaseCreatingStatus`) returns the caller's own job as `KnowledgeBaseCreatingStatusDto`
+  (`products/ASC.Files/Server/ApiModels/ResponseDto/KnowledgeBaseCreatingStatusDto.cs`): `roomId` (-1 until the
+  base exists and after a failed job), `progress` (0 to 100; 100 only after a successful job), `error` (null while
+  the job runs and after a successful one), `isCompleted`, `copiedCount`, `skippedCount`. The body is empty when the
+  account has no record; the record stays until the account starts its next job (`KnowledgeBaseWorker`,
+  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseWorker.cs`).
+- The room carries `CreateKnowledgeBase` in its `security` object (`FilesSecurityActions.CreateKnowledgeBase` and
+  the rule in `FilterEntryAsync`, `products/ASC.Files/Core/Core/Security/FileSecurity.cs`): true when the room is a
+  Custom, Collaboration, Public, Form filling or Virtual Data Room in Rooms on the portal's own storage and not
+  private (`KnowledgeBaseSource.IsSourceRoom`), the caller is neither a user nor a guest and may read the room, AI
+  features are on and vectorization is set up.
+
+What differs from the contract this change was planned against: a room that is never a source and a caller without
+the right are refused with 403, not 400, and the 403 does not say whether vectorization is the reason, so the client
+decides the indexing-off text from the AI configuration (`vectorizationEnabled`), which it reads again on that
+refusal; a second
+start while the job runs is not an error but the running job; a failed job reports `roomId` -1.
 
 A right on the room, rather than rules recomputed in the client, follows how `Duplicate` and `CreateRoomFrom` already
 work and keeps the two repositories from disagreeing about who may do what.
 
-The operation creates the base through the existing room creation path, so the tariff limit, the indexing check, the
-audit record and the webhook of a created knowledge base stay the ones `CreateRoomAsync` already produces.
+The job (`CreateKnowledgeBaseOperation`, `products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs`)
+creates the base through the existing room creation path, so the tariff limit, the indexing check and the webhook of
+a created knowledge base are the ones `CreateRoomAsync` already produces. When it fails after the base was created,
+or copies nothing, it deletes the copies and the base and reports the `error`.
 
 ### Flattening
 
@@ -161,8 +190,8 @@ on the server and not only in the browser.
   it skipped.
 - [The copy doubles the storage the content takes] → accepted; the base counts against the portal and AI rooms
   quota as any knowledge base does.
-- [The client is built before the server] → the client tasks that need the contract are blocked on the server
-  change and re-read the server source before the mocks are written.
+- [The server contract moves after the client is built] → the contract above names the server commit it was read
+  at; the mocks name the server action they mirror.
 - [Context-menu snapshot tests change] → updated in the same task as the menu key.
 
 ## Migration Plan

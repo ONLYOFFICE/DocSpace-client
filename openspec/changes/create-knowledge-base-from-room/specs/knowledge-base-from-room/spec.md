@@ -146,7 +146,8 @@ the confirm button MUST stay disabled until it is ticked. The creation request S
 
 Confirming SHALL start the server operation, close the dialog and show the operation in the operations progress with
 its percentage until it ends. The client SHALL read the progress from the status of the operation and SHALL NOT start
-a second operation of this kind for the same user while one is running.
+a second operation of this kind for the same user while one is running. When the server answers a start with an
+operation that is already running, the client SHALL follow that operation.
 
 #### Scenario: Running
 
@@ -157,6 +158,11 @@ a second operation of this kind for the same user while one is running.
 
 - **WHEN** the user chooses the action again while their operation is still running
 - **THEN** the client does not start another one and tells the user that the knowledge base is still being created
+
+#### Scenario: An operation started in another tab
+
+- **WHEN** the user confirms while their operation started in another tab is still running, and the server answers with that operation
+- **THEN** the operations progress shows that operation and no second knowledge base is created
 
 ### Requirement: Result of the operation
 
@@ -178,24 +184,34 @@ copy, the message SHALL also say how many.
 
 When the start is refused or the operation ends with an error, the client SHALL show the error the server gave, SHALL
 NOT navigate, and SHALL leave the user in the place they were. A refusal for the tariff limit of AI rooms SHALL be
-shown as that limit, and a refusal because indexing is turned off SHALL be shown as
-`Common:KnowledgeRoomCreationNeedsVectorizationAdmin` to a DocSpace admin and
-`Common:KnowledgeRoomCreationNeedsVectorizationUser` to others.
+shown as that limit.
 
 #### Scenario: Tariff limit reached
 
 - **WHEN** the start is refused because the portal reached its limit of AI rooms
 - **THEN** the client shows the limit message and creates nothing
 
-#### Scenario: Indexing turned off meanwhile
-
-- **WHEN** indexing was turned off after the menu was opened and the start is refused for it
-- **THEN** a room admin sees the text of `Common:KnowledgeRoomCreationNeedsVectorizationUser` and stays in the room
-
 #### Scenario: The operation fails midway
 
 - **WHEN** the operation ends with an error after the start
 - **THEN** the operations progress shows the error and no knowledge base is opened
+
+### Requirement: A start refused while indexing is off
+
+The server refuses a start for a missing right and for indexing that is turned off with the same answer. On that
+refusal the client SHALL read the portal's AI configuration again and, when it reports indexing as off, SHALL show
+`Common:KnowledgeRoomCreationNeedsVectorizationAdmin` to a DocSpace admin and
+`Common:KnowledgeRoomCreationNeedsVectorizationUser` to others instead of the server's text.
+
+#### Scenario: Indexing turned off meanwhile
+
+- **WHEN** indexing was turned off after the menu was opened, the start is refused, and the AI configuration read again reports indexing as off
+- **THEN** a room admin sees the text of `Common:KnowledgeRoomCreationNeedsVectorizationUser` and stays in the room
+
+#### Scenario: The right was taken away meanwhile
+
+- **WHEN** the start is refused and the AI configuration read again reports indexing as on
+- **THEN** the client shows the error the server gave and creates nothing
 
 ### Requirement: The copy is a one-time snapshot
 

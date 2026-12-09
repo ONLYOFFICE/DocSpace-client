@@ -5,8 +5,8 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 
 ## 1. Server contract
 
-- [ ] 1.1 Wait for the server change `create-knowledge-base-from-room` in `../server` to land the summary, start and status operations and the `CreateKnowledgeBase` right; then read them through CodeGraph and in the source, and replace "Server contract" of `design.md` with what the server implements (routes, field names, status codes, the controller actions and DTO files, the server commit id). Verify: every contract line of `design.md` cites a server file, and `npx -y @fission-ai/openspec@2.3.0 validate create-knowledge-base-from-room --strict` passes.
-- [ ] 1.2 If the server contract differs from the delta spec (a reason of skipping, a status code, the protected flag), update `specs/knowledge-base-from-room/spec.md` before any code. Verify: the same validate command passes and the difference is named in the commit body.
+- [x] 1.1 Wait for the server change `create-knowledge-base-from-room` in `../server` to land the summary, start and status operations and the `CreateKnowledgeBase` right; then read them through CodeGraph and in the source, and replace "Server contract" of `design.md` with what the server implements (routes, field names, status codes, the controller actions and DTO files, the server commit id). Verify: every contract line of `design.md` cites a server file, and `npx -y @fission-ai/openspec@2.3.0 validate create-knowledge-base-from-room --strict` passes.
+- [x] 1.2 If the server contract differs from the delta spec (a reason of skipping, a status code, the protected flag), update `specs/knowledge-base-from-room/spec.md` before any code. Verify: the same validate command passes and the difference is named in the commit body.
 
 ## 2. API and mocks
 
@@ -26,7 +26,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 ## 5. Operation and result
 
 - [ ] 5.1 Start the operation on confirm, show it in the secondary operations progress under its own operation name, poll the status until it ends, and refuse a second start while the user's operation runs. Verify: store unit tests for "Progress of the operation" pass with `cd packages/client && pnpm exec vitest run src/store`.
-- [ ] 5.2 On success show `Common:KnowledgeBaseCreated` (with the skipped count when there is one), refresh the AI rooms count and open the base under `/ai-rooms/{id}`; on a refused start or a failed operation show the server error, the tariff limit message or the indexing-off text, and do not navigate. Verify: store unit tests for "Result of the operation" and "A failed operation" pass with the same command.
+- [ ] 5.2 On success show `Common:KnowledgeBaseCreated` (with the skipped count when there is one), refresh the AI rooms count and open the base under `/ai-rooms/{id}`; on a refused start or a failed operation show the server error, the tariff limit message or the indexing-off text, and do not navigate. Verify: store unit tests for "Result of the operation", "A failed operation" and "A start refused while indexing is off" pass with the same command.
 
 ## 6. End-to-end tests and verification rows
 

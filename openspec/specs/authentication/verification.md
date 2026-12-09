@@ -38,7 +38,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Reference page, same user, once | `route:118, 126, 135, 144, 161, 242` | UNIT-CONFIRMED |
 | Two-factor page, portal root; `referenceUrl` only within the portal | `form:479-523` | CODE-ONLY |
 | **Signing in elsewhere** | | |
-| Login tab opens the portal, stays while dead; public-room popup stays | `login-elsewhere.spec.ts:53, 71, 92` | E2E-CONFIRMED |
+| Login tab opens the portal, stays while dead; public-room popup stays | `login-elsewhere.spec.ts:53, 71, 97` | E2E-CONFIRMED |
 | Logout in another tab | `packages/shared/store/AuthStore.logout.test.ts:91, 104` | UNIT-CONFIRMED |
 | **Confirmation links** | | |
 | Invalid link opens the invalid link page, with the culture of the link | `confirm/layout.tsx:80-116`; `src/proxy.ts`; `src/app/layout.tsx` | CODE-ONLY |

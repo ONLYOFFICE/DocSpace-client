@@ -281,8 +281,13 @@ test.describe("Form field changes", () => {
     await openEditor(fixtures);
 
     await openForm(page, [field("1", "name")]);
+    const refused = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/fieldchanges") && response.status() === 500,
+    );
     await changeFields(page, [field("1", "fullName")]);
-    await expect.poll(() => reports().length).toBe(1);
+    await refused;
+    expect(reports()).toHaveLength(1);
 
     await page.goto("about:blank");
 

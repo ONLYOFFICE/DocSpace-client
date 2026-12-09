@@ -253,6 +253,7 @@ test.describe("Rooms app off: Create room in Files (bug 84823)", () => {
 
       if (off) {
         await page.mouse.move(900, 850);
+        await expect(page.locator(".react-tooltip__show")).toHaveCount(0);
         await expectScreenshot(page, [
           "desktop",
           "rooms-app-off",

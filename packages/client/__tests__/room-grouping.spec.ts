@@ -747,6 +747,7 @@ test.describe("Room grouping", () => {
       // Room selector should open
       const roomSelector = page.getByTestId("room_selector");
       await expect(roomSelector).toBeVisible();
+      await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
       // Screenshot: Room selector panel for creating a new group
       await expectScreenshot(page, [
@@ -800,6 +801,7 @@ test.describe("Room grouping", () => {
 
       if (await submitButton.isVisible()) {
         await expect(submitButton).toBeDisabled();
+        await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
         // Screenshot: Room selector with disabled Select button
         await expectScreenshot(page, [
@@ -1007,6 +1009,7 @@ test.describe("Room grouping", () => {
       // Room selector should open for editing group rooms
       const roomSelector = page.getByTestId("room_selector");
       await expect(roomSelector).toBeVisible();
+      await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
       // Screenshot: Room list panel for editing group rooms
       await expectScreenshot(page, [

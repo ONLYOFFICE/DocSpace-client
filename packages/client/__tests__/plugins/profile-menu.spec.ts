@@ -291,6 +291,7 @@ test.describe("Profile menu plugin entries on a phone", () => {
     ]);
     await page.goto(`${baseUrl}${PERSONAL_FOLDER_URL}`);
     await pluginsLoaded;
+    await expect(page.getByTestId("ai-chat-button")).toBeVisible();
 
     await page.getByTestId("avatar").first().click();
 

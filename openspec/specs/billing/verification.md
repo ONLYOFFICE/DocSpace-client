@@ -39,7 +39,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:121, 142, 158, 172, 187` | E2E-CONFIRMED |
 | Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:206, 227, 248, 270, 294` | E2E-CONFIRMED |
 | Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:443-742` | E2E-CONFIRMED |
-| The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:178, 205` | E2E-CONFIRMED |
+| The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:180, 208` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
 | **Unlinked or expired card** | | |
 | The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:438, 470, 502, 519, 545` | E2E-CONFIRMED |
@@ -84,7 +84,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:310, 371, 400, 422, 455, 479, 497` | E2E-CONFIRMED |
 | Promo codes on the server | `server`, "Redeeming a promo code"; "Bonus balance" | SERVER-SPEC |
 | **Low balance bar** | | |
-| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:130, 155, 178, 205, 237` | E2E-CONFIRMED |
+| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:130, 156, 180, 208, 241` | E2E-CONFIRMED |
 | DocSpace admins only; closed for the session, back with the next low balance | `packages/client/src/components/MainBar/Bar.js:145-153, 384-407` | CODE-ONLY |
 | Low balance watch on the server (its letter; the socket event the bar listens to is not in the server specs) | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
 | **Add-ons** | | |

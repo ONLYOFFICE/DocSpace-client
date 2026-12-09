@@ -44,11 +44,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Edit room groups panel, toggle, Save/Cancel, revert | `room-grouping.spec.ts:136-339` | E2E-CONFIRMED |
 | Group items disabled with grouping off; info tooltip | `room-grouping.spec.ts:341-495` | E2E-CONFIRMED |
 | Tags row filters, All rooms active by default, hidden when off | `room-grouping.spec.ts:497-610` | E2E-CONFIRMED |
-| Create group from the header menu; Create new group disabled when off | `room-grouping.spec.ts:612-864` | E2E-CONFIRMED |
-| Delete asks, Cancel keeps; group item opens its rooms | `room-grouping.spec.ts:866-1030` | E2E-CONFIRMED |
+| Create group from the header menu; Create new group disabled when off | `room-grouping.spec.ts:612-866` | E2E-CONFIRMED |
+| Delete asks, Cancel keeps; group item opens its rooms | `room-grouping.spec.ts:868-1033` | E2E-CONFIRMED |
 | **Choosing rooms for a group** | | |
-| Select disabled until a room is picked | `room-grouping.spec.ts:761` | E2E-CONFIRMED |
-| Focus, arrows, Space/Enter, Enter after scrolling, Escape returns focus | `room-grouping.spec.ts:1148-1254` | E2E-CONFIRMED |
+| Select disabled until a room is picked | `room-grouping.spec.ts:762` | E2E-CONFIRMED |
+| Focus, arrows, Space/Enter, Enter after scrolling, Escape returns focus | `room-grouping.spec.ts:1151-1257` | E2E-CONFIRMED |
 | **Pinning rooms** | | |
 | Pin only unpinned, unpin only pinned | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:15, 50` | UNIT-CONFIRMED |
 | **Archiving and restoring rooms** | | |
@@ -68,7 +68,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Order saved, reorder leaves index mode | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.index.test.ts:31, 49, 58` | UNIT-CONFIRMED |
 | One export at a time; success toast | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.exportIndex.test.ts:18, 26, 37` | UNIT-CONFIRMED |
 | **Lifetime mark in the Rooms list** | | |
-| Icon on the title line, truncation, tooltip | `room-grouping.spec.ts:1032-1146` | E2E-CONFIRMED |
+| Icon on the title line, truncation, tooltip | `room-grouping.spec.ts:1035-1149` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

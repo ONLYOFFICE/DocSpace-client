@@ -11,7 +11,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 ## 2. API and mocks
 
 - [x] 2.1 Add the summary, start and status calls with their types to `packages/shared/api/rooms`, and the `CreateKnowledgeBase` right to the room security type. Verify: `pnpm exec tsc --noEmit -p tsconfig.json` in `packages/shared` and `packages/client`.
-- [ ] 2.2 Add MSW handlers for the three calls under `packages/shared/__mocks__/handlers/rooms`, mirroring the server actions named in task 1.1 (doc comment names each action), with variants for a mixed room, a room with nothing suitable, a protected room, a refused start (tariff limit, indexing off) and an operation that ends with an error or with skipped files. Verify: a contract test next to `create-room-contract.test.ts` passes with `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms`, and `tsc` passes in `packages/login` and `packages/management`.
+- [x] 2.2 Add MSW handlers for the three calls under `packages/shared/__mocks__/handlers/rooms`, mirroring the server actions named in task 1.1 (doc comment names each action), with variants for a mixed room, a room with nothing suitable, a protected room, a refused start (tariff limit, indexing off) and an operation that ends with an error or with skipped files. Verify: a contract test next to `create-room-contract.test.ts` passes with `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms`, and `tsc` passes in `packages/login` and `packages/management`.
 
 ## 3. Menu action
 

@@ -1,0 +1,323 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { afterEach, describe, expect, it } from "vitest";
+
+import { setupServer } from "../../../e2e/msw-compat";
+import { API_PREFIX, BASE_URL } from "../../../e2e/utils";
+import {
+  emptyRoomSummary,
+  KNOWLEDGE_BASE_ERRORS,
+  type KnowledgeBaseFromRoomHandle,
+  type KnowledgeBaseFromRoomOptions,
+  knowledgeBaseFromRoomHandlers,
+  mixedRoomSummary,
+  nothingSuitableSummary,
+  protectedRoomSummary,
+} from "../knowledgeBaseFromRoom";
+
+const PORT = "3204";
+const ROOMS_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/files/rooms`;
+const ROOM_ID = 7;
+
+const call = async (
+  method: "GET" | "POST",
+  url: string,
+  body?: Record<string, unknown>,
+) => {
+  const res = await fetch(url, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    ...(body && { body: JSON.stringify(body) }),
+  });
+  return { status: res.status, body: await res.json() };
+};
+const getSummary = () =>
+  call("GET", `${ROOMS_URL}/${ROOM_ID}/knowledgebase/summary`);
+const start = (body: Record<string, unknown> = { title: "Contracts" }) =>
+  call("POST", `${ROOMS_URL}/${ROOM_ID}/knowledgebase`, body);
+const getStatus = () => call("GET", `${ROOMS_URL}/knowledgebase/status`);
+
+/** One mock server per variant of the room, closed after the test. */
+const servers: Array<{ close: () => void }> = [];
+const serve = (opts: KnowledgeBaseFromRoomOptions = {}) => {
+  const handle: { current: KnowledgeBaseFromRoomHandle | null } = {
+    current: null,
+  };
+  const server = setupServer(
+    ...knowledgeBaseFromRoomHandlers(PORT, { ...opts, handle }),
+  );
+  server.listen({ onUnhandledRequest: "error" });
+  servers.push(server);
+  return handle.current!;
+};
+
+afterEach(() => {
+  while (servers.length) servers.pop()!.close();
+});
+
+describe("knowledgeBaseFromRoom mock - GET rooms/{id}/knowledgebase/summary (mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseSourceSummary)", () => {
+  it("A mixed room", async () => {
+    serve();
+
+    const { status, body } = await getSummary();
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual(mixedRoomSummary);
+    expect(body.response).toMatchObject({
+      eligibleCount: 40,
+      skipped: { unsupportedFormat: 6, tooLarge: 1, noAccess: 0 },
+      protected: false,
+    });
+  });
+
+  it.each([
+    ["only images", nothingSuitableSummary],
+    ["no files", emptyRoomSummary],
+  ])("A room with nothing suitable: %s", async (_, summary) => {
+    serve({ summary });
+
+    const { status, body } = await getSummary();
+
+    expect(status).toBe(200);
+    expect(body.response.eligibleCount).toBe(0);
+  });
+
+  it("A protected room", async () => {
+    serve({ summary: protectedRoomSummary });
+
+    const { body } = await getSummary();
+
+    expect(body.response.protected).toBe(true);
+  });
+
+  it("A room without the right", async () => {
+    serve({ canCreate: false });
+
+    const { status, body } = await getSummary();
+
+    expect(status).toBe(403);
+    expect(body.error.message).toBe(KNOWLEDGE_BASE_ERRORS.security);
+  });
+
+  it("An id that names no room", async () => {
+    serve({ roomExists: false, canCreate: false });
+
+    const { status } = await getSummary();
+
+    expect(status).toBe(404);
+  });
+
+  it("The summary starts nothing", async () => {
+    const handle = serve();
+
+    await getSummary();
+
+    expect(handle.getJob()).toBeNull();
+    expect((await getStatus()).body.response).toBeUndefined();
+  });
+});
+
+describe("knowledgeBaseFromRoom mock - POST rooms/{id}/knowledgebase (mirrors KnowledgeBaseFromRoomService.StartAsync)", () => {
+  it("A start answers with the operation", async () => {
+    const handle = serve();
+
+    const { status, body } = await start();
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      roomId: -1,
+      progress: 0,
+      error: null,
+      isCompleted: false,
+      copiedCount: 0,
+      skippedCount: 0,
+    });
+    expect(handle.getRequests().at(-1)?.body).toEqual({ title: "Contracts" });
+  });
+
+  it.each([
+    ["no title", {}],
+    ["a blank title", { title: "   " }],
+    ["a title of 171 characters", { title: "a".repeat(171) }],
+  ])("A bad title: %s", async (_, body) => {
+    const handle = serve();
+
+    const { status } = await start(body);
+
+    expect(status).toBe(400);
+    expect(handle.getJob()).toBeNull();
+  });
+
+  it("A title of 170 characters", async () => {
+    serve();
+
+    expect((await start({ title: "a".repeat(170) })).status).toBe(200);
+  });
+
+  it("A second start while the operation runs", async () => {
+    serve({ progressSteps: [35, 70] });
+    await start();
+    await getStatus();
+
+    const { status, body } = await start({ title: "Another" });
+
+    expect(status).toBe(200);
+    expect(body.response).toMatchObject({ progress: 35, isCompleted: false });
+  });
+
+  it("A room without the right", async () => {
+    const handle = serve({ canCreate: false, agentLimitReached: 5 });
+
+    const { status, body } = await start();
+
+    expect(status).toBe(403);
+    expect(body.error.message).toBe(KNOWLEDGE_BASE_ERRORS.security);
+    expect(handle.getJob()).toBeNull();
+  });
+
+  it("An id that names no room", async () => {
+    serve({ roomExists: false });
+
+    expect((await start()).status).toBe(404);
+  });
+
+  it("The tariff limit goes before the protection and the files", async () => {
+    const handle = serve({
+      agentLimitReached: 5,
+      summary: { ...protectedRoomSummary, eligibleCount: 0 },
+    });
+
+    const { status, body } = await start();
+
+    expect(status).toBe(402);
+    expect(body.error.message).toBe(KNOWLEDGE_BASE_ERRORS.agentLimit(5));
+    expect(handle.getJob()).toBeNull();
+  });
+
+  it("A protected room without the confirmation", async () => {
+    const handle = serve({
+      summary: { ...protectedRoomSummary, eligibleCount: 0 },
+    });
+
+    const { status, body } = await start({ title: "Deal" });
+
+    expect(status).toBe(400);
+    expect(body.error.message).toBe(KNOWLEDGE_BASE_ERRORS.protectedRoom);
+    expect(handle.getJob()).toBeNull();
+  });
+
+  it("A protected room with the confirmation", async () => {
+    serve({ summary: protectedRoomSummary });
+
+    const { status } = await start({ title: "Deal", confirmProtected: true });
+
+    expect(status).toBe(200);
+  });
+
+  it("The confirmation is ignored for a room without protection", async () => {
+    serve();
+
+    expect((await start({ title: "A", confirmProtected: true })).status).toBe(
+      200,
+    );
+  });
+
+  it("A room with nothing suitable", async () => {
+    const handle = serve({ summary: nothingSuitableSummary });
+
+    const { status, body } = await start();
+
+    expect(status).toBe(400);
+    expect(body.error.message).toBe(KNOWLEDGE_BASE_ERRORS.noEligibleFiles);
+    expect(handle.getJob()).toBeNull();
+  });
+});
+
+describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseCreatingStatus)", () => {
+  it("No record", async () => {
+    serve();
+
+    const { status, body } = await getStatus();
+
+    expect(status).toBe(200);
+    expect(body.response).toBeUndefined();
+  });
+
+  it("Progress and a successful end", async () => {
+    serve({ progressSteps: [35, 70], roomId: 812 });
+    await start();
+
+    expect((await getStatus()).body.response).toMatchObject({
+      roomId: -1,
+      progress: 35,
+      isCompleted: false,
+    });
+    expect((await getStatus()).body.response.progress).toBe(70);
+    expect((await getStatus()).body.response).toEqual({
+      roomId: 812,
+      progress: 100,
+      error: null,
+      isCompleted: true,
+      copiedCount: 40,
+      skippedCount: 0,
+    });
+  });
+
+  it("Files skipped during the copy", async () => {
+    serve({ progressSteps: [], failedCopies: 2 });
+    await start();
+
+    expect((await getStatus()).body.response).toMatchObject({
+      progress: 100,
+      error: null,
+      copiedCount: 38,
+      skippedCount: 2,
+    });
+  });
+
+  it("An operation that ends with an error", async () => {
+    serve({ progressSteps: [60], failure: "Storage is not available" });
+    await start();
+    await getStatus();
+
+    const { body } = await getStatus();
+
+    expect(body.response).toMatchObject({
+      roomId: -1,
+      progress: 60,
+      error: "Storage is not available",
+      isCompleted: true,
+    });
+  });
+
+  it("No file could be copied", async () => {
+    serve({ progressSteps: [], failedCopies: 40 });
+    await start();
+
+    const { body } = await getStatus();
+
+    expect(body.response).toMatchObject({
+      roomId: -1,
+      error: KNOWLEDGE_BASE_ERRORS.nothingCopied,
+      isCompleted: true,
+      skippedCount: 40,
+    });
+    expect(body.response.progress).toBeLessThan(100);
+  });
+
+  it("The record stays until the next start", async () => {
+    serve({ progressSteps: [] });
+    await start();
+    await getStatus();
+
+    expect((await getStatus()).body.response.isCompleted).toBe(true);
+
+    const { body } = await start({ title: "Again" });
+
+    expect(body.response).toMatchObject({ roomId: -1, isCompleted: false });
+  });
+});

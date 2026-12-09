@@ -113,9 +113,9 @@ them answers 403 while AI features are turned off on the portal, and 401 to an a
   blank, at most 170 characters) and `confirmProtected` (optional, ignored for a room that is not protected). It
   returns `KnowledgeBaseCreatingStatusDto`. The checks run in this order
   (`KnowledgeBaseFromRoomService.StartAsync`,
-  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseFromRoomService.cs`): while the caller's job runs, that job is
-  returned with 200 and nothing else is checked or started; 400 for a bad `title` (model validation); 404 when the id
-  names no room; 403 when the right is false, which covers a room that is never a source and vectorization that is
+  `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseFromRoomService.cs`): 400 for a bad `title` (model validation, before
+  the action runs); while the caller's job runs, that job is returned with 200 and nothing else is checked or
+  started; 404 when the id names no room; 403 when the right is false, which covers a room that is never a source and vectorization that is
   not set up, with the general "not enough permission" message for both; 402 at the tariff limit of AI rooms; 400
   for a protected room without `confirmProtected` true; 400 for a room with no eligible file.
 - `GET api/2.0/files/rooms/knowledgebase/status` (`GetKnowledgeBaseCreatingStatus`, operation

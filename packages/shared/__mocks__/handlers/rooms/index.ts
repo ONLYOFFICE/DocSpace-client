@@ -56,4 +56,18 @@ export {
   type RoomMembersHandlerOptions,
 } from "./roomMembers";
 
+export {
+  knowledgeBaseFromRoomHandlers,
+  mixedRoomSummary,
+  nothingSuitableSummary,
+  emptyRoomSummary,
+  protectedRoomSummary,
+  KNOWLEDGE_BASE_ERRORS,
+  KNOWLEDGE_BASE_TITLE_MAX_LENGTH,
+  type KnowledgeBaseSourceSummary,
+  type KnowledgeBaseCreatingStatus,
+  type KnowledgeBaseFromRoomHandle,
+  type KnowledgeBaseFromRoomOptions,
+} from "./knowledgeBaseFromRoom";
+
 export const roomsHandlers = (port: string) => [roomTagsHandler(port)];

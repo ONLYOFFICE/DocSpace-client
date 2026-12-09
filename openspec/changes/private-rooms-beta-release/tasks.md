@@ -82,6 +82,13 @@ Group 0 holds the beta gate. PR !798 merged the code into `release/v4.1.0` on 20
 
   Verify: that record.
 
+## 7. Tab title
+
+- [ ] 7.1 Title the keys management tab of the profile "Encryption" (proposal decision 7). Change the English of Common:KeysManagement to "Encryption", of Common:OpenKeysManagement to "Open encryption settings", of Common:EncryptionKeysManagedInProfile to "Encryption keys are managed in your {{productName}} profile, on the Encryption tab." and the link of Common:GhostStateDetected to "Open encryption settings"; key ids, the `/profile/keys-management` address and the component names stay. The link of the key state popover (`KeyStatePopover.tsx`) shows Common:OpenKeysManagement instead of the tab title, so it reads as a way to the page rather than a switch (owner, 2026-12-09). Refresh the four `.meta` comments with `/translate-comments`, then retranslate the keys in every language that has them with `/translate-key`. Update the tab title asserted in `packages/client/__tests__/keys-management.spec.ts` and the popover link name in `private-rooms-section.spec.ts`, and regenerate the six screenshots under `__tests__/screenshots/chromium/*/keys-management/`, whose tab bar shows the title. Sync the requirements "Keys management tab follows the Private section" and "Key state indicator leads to the key actions" into the main spec, update the `KeyStateIndicator.test.tsx` case "Popover of an unlocked key", and name the tab Encryption in the tab list of `openspec/specs/profile/spec.md` and in `release-notes.md`. Verify:
+  - `cd common/tests && npx vitest run test/locales.test.js`;
+  - `cd packages/client && docker-compose -f compose.yaml run --rm -T -e WORKERS=3 tests-dev pnpm exec playwright test __tests__/keys-management.spec.ts __tests__/private-rooms-section.spec.ts --reporter=line`;
+  - `node .claude/scripts/openspec/coverage.mjs stale` and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`.
+
 ## Workflow follow-up
 
 - Archive with `/openspec-archive-change private-rooms-beta-release` once 3.1 to 3.3 and the tasks that follow them are on `release/v4.1.0`. At the archive, rewrite the Purpose of `private-rooms/feature-gating` in the main spec so it describes the beta shown to every user instead of the tester opt-in.

@@ -22,7 +22,7 @@ The client part does not wait for group 1 (decided by the owner on 2026-12-09; d
 
 ## 4. Integration
 
-- [ ] 4.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`) and fix what it reports in this change. Verify: the command exits with 0.
+- [x] 4.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`) and fix what it reports in this change. Verify: the command exits with 0.
 
 ## Workflow follow-up
 

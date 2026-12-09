@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Ova datoteka ne može da se otvori",
   "EncryptedFileKeyReplaced": "Ova datoteka je šifrovana za ključ za šifrovanje koji više nemate. Vaš trenutni ključ ne može da je otvori.",
   "EncryptedFileKeyReplacedHint": "Šifrovana je za ključ za šifrovanje koji više nemate. Vaš trenutni ključ ne može da je otvori.",
-  "EncryptedFileLockedHeader": "Vaš ključ za šifrovanje je zaključan",
   "EncryptedFileNoAccessYet": "Još nemate pristup ovoj šifrovanoj datoteci.",
   "EncryptedFileNoKeyText": "Ovaj dokument se nalazi u šifrovanoj sobi. Napravite svoj ključ za šifrovanje da biste radili sa datotekama šifrovanih soba.",
   "EncryptedFileNoKeyTitle": "Potreban vam je ključ za šifrovanje da biste otvorili ovu datoteku",

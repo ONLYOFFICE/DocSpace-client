@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Ky skedar nuk mund të hapet",
   "EncryptedFileKeyReplaced": "Ky skedar u kriptua për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë.",
   "EncryptedFileKeyReplacedHint": "U kriptua për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë.",
-  "EncryptedFileLockedHeader": "Çelësi juaj i kriptimit është i bllokuar",
   "EncryptedFileNoAccessYet": "Ende nuk keni akses në këtë skedar të enkriptuar.",
   "EncryptedFileNoKeyText": "Ky dokument ndodhet në një dhomë të enkriptuar. Krijoni çelësin tuaj të enkriptimit për të punuar me skedarët e dhomave të enkriptuara.",
   "EncryptedFileNoKeyTitle": "Ju duhet një çelës enkriptimi për ta hapur këtë skedar",

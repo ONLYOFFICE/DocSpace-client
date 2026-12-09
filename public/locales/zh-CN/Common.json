@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "无法打开此文件",
   "EncryptedFileKeyReplaced": "此文件是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。",
   "EncryptedFileKeyReplacedHint": "它是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。",
-  "EncryptedFileLockedHeader": "您的加密密钥已锁定",
   "EncryptedFileNoAccessYet": "您尚无权访问此加密文件。",
   "EncryptedFileNoKeyText": "此文档位于加密房间中。请创建您的加密密钥，以处理加密房间中的文件。",
   "EncryptedFileNoKeyTitle": "您需要加密密钥才能打开此文件",

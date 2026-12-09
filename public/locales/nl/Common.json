@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Dit bestand kan niet worden geopend",
   "EncryptedFileKeyReplaced": "Dit bestand is versleuteld voor een versleutelingssleutel die u niet meer hebt. Uw huidige sleutel kan het niet openen.",
   "EncryptedFileKeyReplacedHint": "Het is versleuteld voor een versleutelingssleutel die u niet meer hebt. Uw huidige sleutel kan het niet openen.",
-  "EncryptedFileLockedHeader": "Uw versleutelingssleutel is vergrendeld",
   "EncryptedFileNoAccessYet": "U hebt nog geen toegang tot dit versleutelde bestand.",
   "EncryptedFileNoKeyText": "Dit document staat in een versleutelde kamer. Maak uw versleutelingssleutel aan om met de bestanden van versleutelde kamers te werken.",
   "EncryptedFileNoKeyTitle": "U hebt een versleutelingssleutel nodig om dit bestand te openen",

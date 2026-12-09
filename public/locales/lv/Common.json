@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Šo failu nevar atvērt",
   "EncryptedFileKeyReplaced": "Šis fails tika šifrēts šifrēšanas atslēgai, kuras jums vairs nav. Jūsu pašreizējā atslēga to nevar atvērt.",
   "EncryptedFileKeyReplacedHint": "Tas tika šifrēts šifrēšanas atslēgai, kuras jums vairs nav. Jūsu pašreizējā atslēga to nevar atvērt.",
-  "EncryptedFileLockedHeader": "Jūsu šifrēšanas atslēga ir bloķēta",
   "EncryptedFileNoAccessYet": "Jums vēl nav piekļuves šim šifrētajam failam.",
   "EncryptedFileNoKeyText": "Šis dokuments atrodas šifrētā telpā. Izveidojiet savu šifrēšanas atslēgu, lai strādātu ar šifrēto telpu failiem.",
   "EncryptedFileNoKeyTitle": "Lai atvērtu šo failu, nepieciešama šifrēšanas atslēga",

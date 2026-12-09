@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Te datoteke ni mogoče odpreti",
   "EncryptedFileKeyReplaced": "Ta datoteka je bila šifrirana za šifrirni ključ, ki ga nimate več. Vaš trenutni ključ je ne more odpreti.",
   "EncryptedFileKeyReplacedHint": "Šifrirana je bila za šifrirni ključ, ki ga nimate več. Vaš trenutni ključ je ne more odpreti.",
-  "EncryptedFileLockedHeader": "Vaš šifrirni ključ je zaklenjen",
   "EncryptedFileNoAccessYet": "Do te šifrirane datoteke še nimate dostopa.",
   "EncryptedFileNoKeyText": "Ta dokument je v šifrirani sobi. Ustvarite svoj šifrirni ključ, da boste lahko delali z datotekami v šifriranih sobah.",
   "EncryptedFileNoKeyTitle": "Za odpiranje te datoteke potrebujete šifrirni ključ",

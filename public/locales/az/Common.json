@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Bu faylı açmaq mümkün deyil",
   "EncryptedFileKeyReplaced": "Bu fayl artıq sizdə olmayan şifrələmə açarı üçün şifrələnib. Cari açarınız onu aça bilmir.",
   "EncryptedFileKeyReplacedHint": "O, artıq sizdə olmayan şifrələmə açarı üçün şifrələnib. Cari açarınız onu aça bilmir.",
-  "EncryptedFileLockedHeader": "Şifrələmə açarınız kilidlidir",
   "EncryptedFileNoAccessYet": "Bu şifrəli fayla hələ girişiniz yoxdur.",
   "EncryptedFileNoKeyText": "Bu sənəd şifrələnmiş otaqdadır. Şifrələnmiş otaqların fayllarıyla işləmək üçün şifrələmə açarınızı yaradın.",
   "EncryptedFileNoKeyTitle": "Bu faylı açmaq üçün şifrələmə açarı lazımdır",

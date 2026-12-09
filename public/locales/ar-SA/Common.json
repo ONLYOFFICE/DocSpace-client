@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "لا يمكن فتح هذا الملف",
   "EncryptedFileKeyReplaced": "تم تشفير هذا الملف بمفتاح تشفير لم يعد لديك. لا يمكن لمفتاحك الحالي فتحه.",
   "EncryptedFileKeyReplacedHint": "تم تشفيره بمفتاح تشفير لم يعد لديك. لا يمكن لمفتاحك الحالي فتحه.",
-  "EncryptedFileLockedHeader": "مفتاح التشفير الخاص بك مقفل",
   "EncryptedFileNoAccessYet": "ليس لديك حق الوصول إلى هذا الملف المشفر بعد.",
   "EncryptedFileNoKeyText": "هذا المستند موجود في غرفة مشفرة. أنشئ مفتاح التشفير الخاص بك للعمل مع ملفات الغرف المشفرة.",
   "EncryptedFileNoKeyTitle": "تحتاج إلى مفتاح تشفير لفتح هذا الملف",

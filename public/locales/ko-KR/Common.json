@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "이 파일을 열 수 없습니다",
   "EncryptedFileKeyReplaced": "이 파일은 더 이상 가지고 있지 않은 암호화 키용으로 암호화되었습니다. 현재 키로는 열 수 없습니다.",
   "EncryptedFileKeyReplacedHint": "이 파일은 더 이상 가지고 있지 않은 암호화 키용으로 암호화되었습니다. 현재 키로는 열 수 없습니다.",
-  "EncryptedFileLockedHeader": "암호화 키가 잠겨 있습니다",
   "EncryptedFileNoAccessYet": "아직 이 암호화된 파일에 액세스할 수 없습니다.",
   "EncryptedFileNoKeyText": "이 문서는 암호화된 방에 있습니다. 암호화된 방의 파일을 사용하려면 암호화 키를 만드세요.",
   "EncryptedFileNoKeyTitle": "이 파일을 열려면 암호화 키가 필요합니다",

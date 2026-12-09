@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Não é possível abrir este ficheiro",
   "EncryptedFileKeyReplaced": "Este ficheiro foi encriptado para uma chave de encriptação que já não tem. A sua chave atual não o consegue abrir.",
   "EncryptedFileKeyReplacedHint": "Foi encriptado para uma chave de encriptação que já não tem. A sua chave atual não o consegue abrir.",
-  "EncryptedFileLockedHeader": "A sua chave de encriptação está bloqueada",
   "EncryptedFileNoAccessYet": "Ainda não tem acesso a este ficheiro encriptado.",
   "EncryptedFileNoKeyText": "Este documento está numa sala encriptada. Crie a sua chave de encriptação para trabalhar com os ficheiros das salas encriptadas.",
   "EncryptedFileNoKeyTitle": "Precisa de uma chave de encriptação para abrir este ficheiro",

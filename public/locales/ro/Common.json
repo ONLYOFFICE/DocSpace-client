@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Acest fișier nu poate fi deschis",
   "EncryptedFileKeyReplaced": "Acest fișier a fost criptat pentru o cheie de criptare pe care nu o mai aveți. Cheia dvs. actuală nu îl poate deschide.",
   "EncryptedFileKeyReplacedHint": "A fost criptat pentru o cheie de criptare pe care nu o mai aveți. Cheia dvs. actuală nu îl poate deschide.",
-  "EncryptedFileLockedHeader": "Cheia dvs. de criptare este blocată",
   "EncryptedFileNoAccessYet": "Încă nu aveți acces la acest fișier criptat.",
   "EncryptedFileNoKeyText": "Acest document se află într-o sală criptată. Creați-vă cheia de criptare pentru a lucra cu fișierele din sălile criptate.",
   "EncryptedFileNoKeyTitle": "Aveți nevoie de o cheie de criptare pentru a deschide acest fișier",

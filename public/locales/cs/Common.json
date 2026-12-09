@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Tento soubor nelze otevřít",
   "EncryptedFileKeyReplaced": "Tento soubor byl zašifrován pro šifrovací klíč, který již nemáte. Váš aktuální klíč jej nemůže otevřít.",
   "EncryptedFileKeyReplacedHint": "Byl zašifrován pro šifrovací klíč, který již nemáte. Váš aktuální klíč jej nemůže otevřít.",
-  "EncryptedFileLockedHeader": "Váš šifrovací klíč je uzamčen",
   "EncryptedFileNoAccessYet": "K tomuto zašifrovanému souboru zatím nemáte přístup.",
   "EncryptedFileNoKeyText": "Tento dokument je v šifrované místnosti. Vytvořte si šifrovací klíč, abyste mohli pracovat se soubory v šifrovaných místnostech.",
   "EncryptedFileNoKeyTitle": "K otevření tohoto souboru potřebujete šifrovací klíč",

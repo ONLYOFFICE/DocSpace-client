@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "This file cannot be opened",
   "EncryptedFileKeyReplaced": "This file was encrypted for an encryption key you no longer have. Your current key cannot open it.",
   "EncryptedFileKeyReplacedHint": "It was encrypted for an encryption key you no longer have. Your current key cannot open it.",
-  "EncryptedFileLockedHeader": "Your encryption key is locked",
   "EncryptedFileNoAccessYet": "You do not have access to this encrypted file yet.",
   "EncryptedFileNoKeyText": "This document is in an encrypted room. Create your encryption key to work with the files of encrypted rooms.",
   "EncryptedFileNoKeyTitle": "You need an encryption key to open this file",

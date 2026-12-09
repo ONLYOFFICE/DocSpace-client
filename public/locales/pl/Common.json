@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Nie można otworzyć tego pliku",
   "EncryptedFileKeyReplaced": "Ten plik został zaszyfrowany dla klucza szyfrowania, którego już nie masz. Twój obecny klucz nie może go otworzyć.",
   "EncryptedFileKeyReplacedHint": "Został zaszyfrowany dla klucza szyfrowania, którego już nie masz. Twój obecny klucz nie może go otworzyć.",
-  "EncryptedFileLockedHeader": "Twój klucz szyfrowania jest zablokowany",
   "EncryptedFileNoAccessYet": "Nie masz jeszcze dostępu do tego zaszyfrowanego pliku.",
   "EncryptedFileNoKeyText": "Ten dokument znajduje się w zaszyfrowanym pokoju. Utwórz swój klucz szyfrowania, aby pracować z plikami w zaszyfrowanych pokojach.",
   "EncryptedFileNoKeyTitle": "Aby otworzyć ten plik, potrzebny jest klucz szyfrowania",

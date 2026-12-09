@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Bu dosya açılamıyor",
   "EncryptedFileKeyReplaced": "Bu dosya, artık sahip olmadığınız bir şifreleme anahtarı için şifrelendi. Mevcut anahtarınız onu açamaz.",
   "EncryptedFileKeyReplacedHint": "Artık sahip olmadığınız bir şifreleme anahtarı için şifrelendi. Mevcut anahtarınız onu açamaz.",
-  "EncryptedFileLockedHeader": "Şifreleme anahtarınız kilitli",
   "EncryptedFileNoAccessYet": "Bu şifrelenmiş dosyaya henüz erişiminiz yok.",
   "EncryptedFileNoKeyText": "Bu belge şifreli bir odada. Şifreli odaların dosyalarıyla çalışmak için şifreleme anahtarınızı oluşturun.",
   "EncryptedFileNoKeyTitle": "Bu dosyayı açmak için bir şifreleme anahtarına ihtiyacınız var",

@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "このファイルを開けません",
   "EncryptedFileKeyReplaced": "このファイルは、お持ちでなくなった暗号化キー用に暗号化されています。現在のキーでは開けません。",
   "EncryptedFileKeyReplacedHint": "このファイルは、お持ちでなくなった暗号化キー用に暗号化されています。現在のキーでは開けません。",
-  "EncryptedFileLockedHeader": "暗号化キーがロックされています",
   "EncryptedFileNoAccessYet": "この暗号化ファイルへのアクセス権はまだありません。",
   "EncryptedFileNoKeyText": "このドキュメントは暗号化ルームにあります。暗号化ルームのファイルを扱うには、暗号化キーを作成してください。",
   "EncryptedFileNoKeyTitle": "このファイルを開くには暗号化キーが必要です",

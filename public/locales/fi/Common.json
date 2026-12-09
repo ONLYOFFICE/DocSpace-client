@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Tätä tiedostoa ei voi avata",
   "EncryptedFileKeyReplaced": "Tämä tiedosto on salattu salausavaimelle, jota sinulla ei enää ole. Nykyinen avaimesi ei voi avata sitä.",
   "EncryptedFileKeyReplacedHint": "Se on salattu salausavaimelle, jota sinulla ei enää ole. Nykyinen avaimesi ei voi avata sitä.",
-  "EncryptedFileLockedHeader": "Salausavaimesi on lukittu",
   "EncryptedFileNoAccessYet": "Sinulla ei ole vielä pääsyä tähän salattuun tiedostoon.",
   "EncryptedFileNoKeyText": "Tämä asiakirja on salatussa huoneessa. Luo salausavaimesi, jotta voit työskennellä salattujen huoneiden tiedostojen kanssa.",
   "EncryptedFileNoKeyTitle": "Tarvitset salausavaimen avataksesi tämän tiedoston",

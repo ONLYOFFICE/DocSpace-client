@@ -1024,7 +1024,6 @@
   "EncryptedFileCannotOpenHeader": "Không thể mở tệp này",
   "EncryptedFileKeyReplaced": "Tệp này đã được mã hóa cho một khóa mã hóa mà bạn không còn giữ. Khóa hiện tại của bạn không thể mở tệp.",
   "EncryptedFileKeyReplacedHint": "Tệp đã được mã hóa cho một khóa mã hóa mà bạn không còn giữ. Khóa hiện tại của bạn không thể mở tệp.",
-  "EncryptedFileLockedHeader": "Khóa mã hóa của bạn đang bị khóa",
   "EncryptedFileNoAccessYet": "Bạn chưa có quyền truy cập tệp được mã hóa này.",
   "EncryptedFileNoKeyText": "Tài liệu này nằm trong phòng mã hoá. Hãy tạo khoá mã hoá của bạn để làm việc với các tập tin của phòng mã hoá.",
   "EncryptedFileNoKeyTitle": "Bạn cần khoá mã hoá để mở tập tin này",

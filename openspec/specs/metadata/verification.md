@@ -24,12 +24,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Metadata templates page** | | |
-| Create, rename, delete after confirmation, show a hidden template again | `mt:84, 180, 237, 259` | E2E-CONFIRMED |
+| Create, rename, delete after confirmation, show a hidden template again | `mt:88, 184, 241, 263` | E2E-CONFIRMED |
 | Columns of the list | `tpl/sub-components/TableView/TableHeader.tsx` | CODE-ONLY |
 | Templates are managed by a DocSpace admin only | `server`, "Creating a metadata template"; "Updating a metadata template"; "Deleting a metadata template"; `../server/products/ASC.Files/Core/Core/Metadata/MetadataService.cs` (`DemandTemplateManagementAsync`) | SERVER-SPEC |
 | **Editing a template** | | |
-| Taken field name, repeated option | `mt:147` | E2E-CONFIRMED |
-| Field deletion confirmed on save | `mt:180` | E2E-CONFIRMED |
+| Taken field name, repeated option | `mt:151` | E2E-CONFIRMED |
+| Field deletion confirmed on save | `mt:184` | E2E-CONFIRMED |
 | Name taken ignoring case, `System` held back, at least one field, unique non-empty options, Save needs a change | `tpl/__tests__/utils.test.ts:168, 186, 402, 412, 416, 473, 489` | UNIT-CONFIRMED |
 | Reordering, new positions sent | `tpl/__tests__/utils.test.ts:113, 325, 425-437` | UNIT-CONFIRMED |
 | A partial write is reported and the list reloaded; the last field is never left alone to delete | `tpl/__tests__/utils.test.ts:207, 244, 261` | UNIT-CONFIRMED |

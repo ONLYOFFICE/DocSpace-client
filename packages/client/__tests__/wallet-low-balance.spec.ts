@@ -50,9 +50,14 @@ import {
   API_PREFIX,
   BASE_URL,
 } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const SELF_EMAIL = "test@gmail.com";
 const PAGE_URL = "/files/favorite/filter?folder=1";

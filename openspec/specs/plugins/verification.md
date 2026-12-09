@@ -65,8 +65,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | A refused switch or deletion leaves the server's state; a row another administrator deleted leaves | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1791, 1808, 1823` | UNIT-CONFIRMED |
 | The members' plugins on the server | `server change`, "Personal plugins of members for an administrator"; "Freshness of the plugins of members" | SERVER-SPEC |
 | **Broken plugins** | | |
-| Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:79, 99, 113, 134, 164` | E2E-CONFIRMED |
-| Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:83, 99, 109, 127` | E2E-CONFIRMED |
+| Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:83, 103, 117, 138, 168` | E2E-CONFIRMED |
+| Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:87, 103, 113, 131` | E2E-CONFIRMED |
 | Nothing published by a broken plugin; mark cleared on a successful retry; error texts | `store/PluginStore.loadError.test.ts:128-559`; `helpers/errors.test.ts:55-165` | UNIT-CONFIRMED |
 | **Language of a plugin** | | |
 | Name and description: English by default, translated, fallback for an unsupported language | `locale-sample.spec.ts:130, 141, 154, 174, 198, 219` | E2E-CONFIRMED |
@@ -83,20 +83,20 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:98-313` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:180-391` | E2E-CONFIRMED |
 | **Profile entries** | | |
-| Menu entries | `profile-menu.spec.ts:97, 143, 161, 190, 278` | E2E-CONFIRMED |
-| Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:102, 139, 153, 167` | E2E-CONFIRMED |
-| Card rows, filters, phone | `profile-field.spec.ts:112, 151, 167` | E2E-CONFIRMED |
+| Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
+| Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |
+| Card rows, filters, phone | `profile-field.spec.ts:116, 155, 171` | E2E-CONFIRMED |
 | **Info panel tabs** | | |
 | Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
 | **Files and events a plugin handles** | | |
-| File clicks | `file-item.spec.ts:67, 88, 110` | E2E-CONFIRMED |
+| File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |
-| Portal events | `event-listener.spec.ts:68, 88` | E2E-CONFIRMED |
+| Portal events | `event-listener.spec.ts:72, 92` | E2E-CONFIRMED |
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:91-212`; `modal-dialog-sample.spec.ts:85-197` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:131-443` | E2E-CONFIRMED |
-| Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
-| Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
+| Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
+| Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:93-169`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |

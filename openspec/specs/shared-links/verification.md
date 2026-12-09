@@ -28,8 +28,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Room links block only for non-private Public, Custom and Form filling rooms, with `EditAccess`, not for templates, not while searching | `Members:173-178, 499-502` | CODE-ONLY |
 | Viewer of a Public room gets no links block | `Members:175` (`security.EditAccess`) | CODE-ONLY |
 | **Creating the first link** | | |
-| File without links: `Common:CreateAndCopy` row; activating creates, lists and copies the link | `share-panel-list.spec.ts:116-134`; `useShare:164-210, 595-606` | E2E-CONFIRMED |
-| Create row is a Tab stop pressed by Enter; the new row takes the focus | `share-panel-list.spec.ts:136-171`; `packages/shared/components/share/hooks/__tests__/useShare.focus.test.tsx:104, 136` | E2E-CONFIRMED |
+| File without links: `Common:CreateAndCopy` row; activating creates, lists and copies the link | `share-panel-list.spec.ts:120-138`; `useShare:164-210, 595-606` | E2E-CONFIRMED |
+| Create row is a Tab stop pressed by Enter; the new row takes the focus | `share-panel-list.spec.ts:140-175`; `packages/shared/components/share/hooks/__tests__/useShare.focus.test.tsx:104, 136` | E2E-CONFIRMED |
 | Room without a link: `Files:CreateNewLink` row, link created, copied, `Files:LinkSuccessfullyCreatedAndCopied` | `Members:125-151, 275-299` | CODE-ONLY |
 | Creation failure: server message as error toast, list emptied back | `useShare:186-203` | CODE-ONLY |
 | **Default access of a new link** | | |
@@ -44,8 +44,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | The limits themselves | `../server/openspec/specs/shared-links/spec.md`, "Link count limits" | SERVER-SPEC |
 | **Contents of a link row** | | |
 | Title, copy button, expiration line, audience and access selectors, actions menu; locked mark for a password | `LinkRow:159-240` | CODE-ONLY |
-| File with a link is listed | `share-panel-list.spec.ts:228-246` | E2E-CONFIRMED |
-| Copy button is a Tab stop and copies once per activation | `share-panel-list.spec.ts:173-226`; `packages/shared/components/share/sub-components/LinkTitle.tsx:58-63` | E2E-CONFIRMED |
+| File with a link is listed | `share-panel-list.spec.ts:232-250` | E2E-CONFIRMED |
+| Copy button is a Tab stop and copies once per activation | `share-panel-list.spec.ts:177-230`; `packages/shared/components/share/sub-components/LinkTitle.tsx:58-63` | E2E-CONFIRMED |
 | Audience selector static without `canEditInternal`; access selector static with one option | `packages/shared/components/share/sub-components/LinkTypeSelector.tsx:80-82`; `AccessRightSelector.tsx:80-94` | CODE-ONLY |
 | **Access offered for a link** | | |
 | Only `availableShareRights` (primary list for the primary link); file labels vs room labels with descriptions | `helpers:115-200, 245-310`; `packages/shared/components/share/Share.helpers.test.ts:63, 78, 149` | UNIT-CONFIRMED |
@@ -56,9 +56,9 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Filling access for a form outside the rooms** | | |
 | Filling outside the rooms opens the form sharing panel; the change runs on its confirmation | `useShare:335-348`; `packages/client/src/components/panels/ShareFormPanel/index.js:52-76` | CODE-ONLY |
 | **A current access that is no longer available** | | |
-| Kept selected and disabled in the row | `share-link-revoked-access.spec.ts:231-275`; `helpers:245-283`; `packages/shared/components/share/Share.helpers.test.ts:92, 104, 116, 132, 160` | E2E-CONFIRMED |
-| Settings panel: selected and disabled, `Common:RoleForLinkNotAvailable`, Save disabled | `share-link-revoked-access.spec.ts:146-200`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:244, 263, 279` | E2E-CONFIRMED |
-| Picking an available role enables Save | `share-link-revoked-access.spec.ts:202-229`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:262` | E2E-CONFIRMED |
+| Kept selected and disabled in the row | `share-link-revoked-access.spec.ts:235-279`; `helpers:245-283`; `packages/shared/components/share/Share.helpers.test.ts:92, 104, 116, 132, 160` | E2E-CONFIRMED |
+| Settings panel: selected and disabled, `Common:RoleForLinkNotAvailable`, Save disabled | `share-link-revoked-access.spec.ts:150-204`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:244, 263, 279` | E2E-CONFIRMED |
+| Picking an available role enables Save | `share-link-revoked-access.spec.ts:206-233`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:262` | E2E-CONFIRMED |
 | Form filling room: the panel always selects Form filling | `packages/shared/dialogs/EditLinkPanel/index.tsx:210-217` | CODE-ONLY |
 | **Link expiration in the row** | | |
 | Menu 12 hours / 1 day / 7 days / Unlimited / Custom; `Common:NoTimeLimit` without `canEditExpirationDate` | `packages/shared/components/share/sub-components/LinkExpiration.tsx:68-79`; `ExpiredComboBox.tsx:75-171`; `helpers:331-381`; `packages/shared/components/share/Share.helpers.test.ts:50` (digits of the period labels) | CODE-ONLY |

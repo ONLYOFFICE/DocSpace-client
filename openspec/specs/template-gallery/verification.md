@@ -28,10 +28,10 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Template details** | | |
 | Details panel with description, properties and the suggest link | `packages/client/src/pages/Home/InfoPanel/Body/views/Gallery/index.tsx:68-150`; `tg/Tiles/index.tsx:68-74` | CODE-ONLY |
 | **Creating from a template** | | |
-| Enter in the Forms section opens the space dialog without creating | `tgh:123` | E2E-CONFIRMED |
+| Enter in the Forms section opens the space dialog without creating | `tgh:127` | E2E-CONFIRMED |
 | A file of the template's type named and opened in the editor | `packages/client/src/store/contextOptionsStore/actions.helpers.tsx:644-680` | CODE-ONLY |
 | **Keyboard in the gallery** | | |
-| Files list hotkeys blocked; Esc in the submit dialog closes only it | `tgh:84, 103` | E2E-CONFIRMED |
+| Files list hotkeys blocked; Esc in the submit dialog closes only it | `tgh:88, 107` | E2E-CONFIRMED |
 | Esc closes the filter panel first; click outside closes it; arrows leave the tiles alone with the panel open | `tgf:205, 220, 230` | E2E-CONFIRMED |
 | Focused tab or button keeps its keys; tiles walked otherwise | `tg/hooks/__tests__/useTemplateGalleryHotkeys.test.tsx:58, 75` | UNIT-CONFIRMED |
 | Enter, `i`, Home and End | `tg/hooks/useTemplateGalleryHotkeys.ts:196-236` | CODE-ONLY |

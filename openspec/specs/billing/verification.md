@@ -39,7 +39,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:121, 142, 158, 172, 187` | E2E-CONFIRMED |
 | Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:206, 227, 248, 270, 294` | E2E-CONFIRMED |
 | Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:443-742` | E2E-CONFIRMED |
-| The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:173, 200` | E2E-CONFIRMED |
+| The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:178, 205` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
 | **Unlinked or expired card** | | |
 | The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:438, 470, 502, 519, 545` | E2E-CONFIRMED |
@@ -84,7 +84,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:310, 371, 400, 422, 455, 479, 497` | E2E-CONFIRMED |
 | Promo codes on the server | `server`, "Redeeming a promo code"; "Bonus balance" | SERVER-SPEC |
 | **Low balance bar** | | |
-| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:125, 150, 173, 200, 232` | E2E-CONFIRMED |
+| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:130, 155, 178, 205, 237` | E2E-CONFIRMED |
 | DocSpace admins only; closed for the session, back with the next low balance | `packages/client/src/components/MainBar/Bar.js:145-153, 384-407` | CODE-ONLY |
 | Low balance watch on the server (its letter; the socket event the bar listens to is not in the server specs) | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
 | **Add-ons** | | |
@@ -115,7 +115,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 571, 599, 625, 651, 674, 690, 705` | E2E-CONFIRMED |
 | Without payment details to the wallet | `access:107` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
-| Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:194, 207, 220, 233, 246` | E2E-CONFIRMED |
+| Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:196, 209, 222, 235, 248` | E2E-CONFIRMED |
 | Sidebar of two pages; read-only wallet; hidden pages back to the tariff page | `access:321, 354, 378` | E2E-CONFIRMED |
 | Not-paid admin finishes the checkout return; other pages lead to the tariff plan | `packages/shared/routes/Route.private.payments.test.tsx:157, 168` | UNIT-CONFIRMED |
 | Payment gate on the server | `server`, "Payment gate while the portal is not paid"; "Tariff state of a portal" | SERVER-SPEC |
@@ -131,8 +131,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | The Docs Connect service: tenant, trial, statistics, settings, preview, its own plan panel | Owned by `docs-connect` | `docs-connect.spec.ts`; `docs-connect-settings.spec.ts`; `docs-connect-buy-plan.spec.ts` |
 | AI spending limit reached in the chat | Owned by the change `ai-chat-agents-design` | `ai-chat-service-limit.spec.ts` |
-| No AI request on a portal with AI switched off | Owned by the change `ai-chat-agents-design` | `ai-services-disabled.spec.ts:133, 157` |
+| No AI request on a portal with AI switched off | Owned by the change `ai-chat-agents-design` | `ai-services-disabled.spec.ts:137, 161` |
 | Billing entry of the profile menu | Owned by `app-shell` | `access:581, 595` |
 | Upgrade path dialog of the dashboard | Owned by `dashboard` | `packages/shared/dialogs/upgrade-path-dialog/UpgradePathDialog.test.tsx` |
-| Admin limit warning when inviting | Owned by `invitations` | `invite-quota-warning-dialog.spec.ts:141` |
+| Admin limit warning when inviting | Owned by `invitations` | `invite-quota-warning-dialog.spec.ts:145` |
 | The administrators count read-only and the storage switch behind a dialog in the grace period | Shown by the ui-kit billing pages; no client test | the `@onlyoffice/apps-ui-kit` billing module |

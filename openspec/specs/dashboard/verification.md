@@ -21,12 +21,12 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Welcome header** | | |
 | Plan line for a SaaS owner or admin, naming the plan; none for others or on a server installation; Community upgrade line for its admins and owner | `da:582-602` | E2E-CONFIRMED |
 | Upgrade and customize offers lead to the payments page | `dash/sub-components/Header.tsx:121-150` | CODE-ONLY |
-| The Community offer opens a dialog comparing Docs Enterprise and Docs Developer, with demo, support and sales links, fitting a desktop, a laptop and a phone | `upgrade-path-dialog.spec.ts:152` | E2E-CONFIRMED |
+| The Community offer opens a dialog comparing Docs Enterprise and Docs Developer, with demo, support and sales links, fitting a desktop, a laptop and a phone | `upgrade-path-dialog.spec.ts:154` | E2E-CONFIRMED |
 | **Profile card** | | |
 | Card for everyone; rename pencil for admin and owner only; type with its help icon except for the owner | `da:566-580` | E2E-CONFIRMED |
 | Set password reached with Tab and opened with Enter | `dashboard-profile-keyboard.spec.ts:58` | E2E-CONFIRMED |
 | **Creating and uploading** | | |
-| Guest tiles and upload link disabled with the explanation; an ordinary user without it | `gr:90, 108, 119, 140` | E2E-CONFIRMED |
+| Guest tiles and upload link disabled with the explanation; an ordinary user without it | `gr:94, 112, 123, 144` | E2E-CONFIRMED |
 | AI Chat action only with AI on and not for a guest | `da:635-644` | E2E-CONFIRMED |
 | New files go to My documents | `dash/hooks/useCreateActions.tsx:85-159` | CODE-ONLY |
 | **Application cards** | | |
@@ -38,13 +38,13 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Shown where offered, gone when limited for the reader; integrations card along with it on SaaS | `da:618-634` | E2E-CONFIRMED |
 | Guest shown the section and told why; refusal as a toast; documentation still a link; User told why Docs Connect does not open | `dta:127, 151, 197, 227` | E2E-CONFIRMED |
 | **Integrations card** | | |
-| Steps for a platform; manage once an instance exists; room admin refused with the reason; API reference for another platform; each tile its platform | `id:125, 148, 175, 202, 224` | E2E-CONFIRMED |
+| Steps for a platform; manage once an instance exists; room admin refused with the reason; API reference for another platform; each tile its platform | `id:129, 152, 179, 206, 228` | E2E-CONFIRMED |
 | Connect link for owner and admins on SaaS only | `da:618-634` | E2E-CONFIRMED |
 | **Welcome dialog** | | |
 | Opens only from the help button; no help button where no tour runs | `dash/sub-components/Header.tsx:79-83, 157-164`; `.claude/rules/dashboard-matrix.md` ("Nothing has to be dismissed on arrival") | CODE-ONLY |
 | **Layout of the dashboard** | | |
 | Filled rows in 3, 2 and 1 columns | `da:674-677` | E2E-CONFIRMED |
-| Same width with and without a scrollbar, no flicker | `dashboard-scrollbar-loop.spec.ts:106, 131` | E2E-CONFIRMED |
+| Same width with and without a scrollbar, no flicker | `dashboard-scrollbar-loop.spec.ts:108, 133` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

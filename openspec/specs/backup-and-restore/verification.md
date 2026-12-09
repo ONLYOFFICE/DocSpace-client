@@ -22,7 +22,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **The backup page** | | |
 | Two tabs; only the manual backup while unpaid | `packages/client/src/pages/PortalSettings/categories/data-management/index.js:143-232` | CODE-ONLY |
 | Paid destinations disabled while unpaid | `manual:410` | UNIT-CONFIRMED |
-| Backup page reachable on an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:220` | E2E-CONFIRMED |
+| Backup page reachable on an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:222` | E2E-CONFIRMED |
 | Backups allowed while unpaid | `server`, "Payment state of the portal" | SERVER-SPEC |
 | **Manual backup** | | |
 | Destinations, temporary storage and download, Documents, connected account, storage | `manual:199, 246, 268, 284, 293, 302, 315, 333, 351` | UNIT-CONFIRMED |

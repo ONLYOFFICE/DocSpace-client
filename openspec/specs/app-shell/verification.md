@@ -20,11 +20,11 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **The profile menu** | | |
 | Billing entry for an admin, none for a member | `billing-access.spec.ts:581, 595` | E2E-CONFIRMED |
 | Entries by type, edition and installation; unpaid period | `menu:450-635` | CODE-ONLY |
-| Editors' admin panel right below Settings for an administrator of a server installation, opened in a new tab; none for a Room admin, on SaaS or without a published address | `docs-admin-panel.spec.ts:101, 133, 166, 176, 191` | E2E-CONFIRMED |
+| Editors' admin panel right below Settings for an administrator of a server installation, opened in a new tab; none for a Room admin, on SaaS or without a published address | `docs-admin-panel.spec.ts:105, 137, 170, 180, 195` | E2E-CONFIRMED |
 | **Help and session entries of the profile menu** | | |
 | Help, support, feature, hotkeys, live chat, About, sign out in a frame | `menu:522-687` | CODE-ONLY |
 | **Menu entries as links** | | |
-| One new tab per middle click for Profile, Contacts, Settings | `profile-menu-links.spec.ts:56` | E2E-CONFIRMED |
+| One new tab per middle click for Profile, Contacts, Settings | `profile-menu-links.spec.ts:60` | E2E-CONFIRMED |
 | Contacts link absolute from a nested page | `accounts-access.spec.ts:105` | E2E-CONFIRMED |
 | **Plugin entries in the profile menu** | | |
 | Placement, separators, folding into one submenu | `packages/client/src/store/utils/__tests__/profileMenu.test.ts:61-138` | UNIT-CONFIRMED |
@@ -40,12 +40,12 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Crash page from the error boundary | `shared/components/error-boundary/ErrorBoundary.test.tsx:153-209` | UNIT-CONFIRMED |
 | Invalid link page | `shared/components/errors/ErrorInvalidLink.tsx` | CODE-ONLY |
 | **Recovering from a broken load** | | |
-| Client: bootstrap in the head, retry, outage, bounded reloads | `chunk-retry.spec.ts:70, 86, 129, 163` | E2E-CONFIRMED |
+| Client: bootstrap in the head, retry, outage, bounded reloads | `chunk-retry.spec.ts:74, 90, 133, 167` | E2E-CONFIRMED |
 | Login app: the same | `packages/login/__tests__/chunk-retry.spec.ts:60, 76, 108, 142` | E2E-CONFIRMED |
 | Visibility and connectivity gates, reload budget | `shared/utils/chunk-retry-script.test.ts:192-592`; `shared/utils/chunk-load-error.test.ts:89-287` | UNIT-CONFIRMED |
 | Chunk crash reloads, but not right after a reload | `shared/components/error-boundary/ErrorBoundary.test.tsx:224, 244` | UNIT-CONFIRMED |
 | **A portal name that no longer exists** | | |
-| Client redirect without a detour | `portal-not-found.spec.ts:84` | E2E-CONFIRMED |
+| Client redirect without a detour | `portal-not-found.spec.ts:88` | E2E-CONFIRMED |
 | Login app: redirect, no bounce, live portal, rejected session, API error, unreachable API | `packages/login/__tests__/portalNotFound.spec.ts:84-226` | E2E-CONFIRMED |
 | Private route leaves the redirect alone | `shared/routes/Route.portalNotFound.test.tsx:101, 107` | UNIT-CONFIRMED |
 | **Focus in dialogs and panels** | | |

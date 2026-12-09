@@ -20,7 +20,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Presets** | | |
-| Two columns, shrinking together, one column below 600px | `sdk-presets.spec.ts:107, 128, 151` | E2E-CONFIRMED |
+| Two columns, shrinking together, one column below 600px | `sdk-presets.spec.ts:111, 132, 155` | E2E-CONFIRMED |
 | The preset list | `js/presets/` (DocSpace, Manager, SimpleRoom, RoomSelector, FileSelector, Editor, Viewer, MediaViewer, Uploader) | CODE-ONLY |
 | **A preset page** | | |
 | Sample code highlighted | `javascript-sdk-code-highlighting.spec.ts:64` | E2E-CONFIRMED |

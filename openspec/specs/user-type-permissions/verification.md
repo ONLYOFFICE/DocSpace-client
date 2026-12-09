@@ -33,7 +33,7 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Invite menu per caller type, nothing while inviting is off | `ctx:697-777` | CODE-ONLY |
 | Invitation matrix | `server`, "Inviting users by type" | SERVER-SPEC |
 | **Changing another account's type** | | |
-| Owner's type list includes DocSpace admin, each with a description | `contacts-change-type-mobile.spec.ts:155` | E2E-CONFIRMED |
+| Owner's type list includes DocSpace admin, each with a description | `contacts-change-type-mobile.spec.ts:159` | E2E-CONFIRMED |
 | Options per caller; Guest only while guests may be invited | `ctx:353-445` | CODE-ONLY |
 | Not for self, the Owner, a disabled account, another admin to an admin | `rights:130-157` | CODE-ONLY |
 | Room admin turns a guest into a User without a list | `ctx:310-326, 471-486` | CODE-ONLY |

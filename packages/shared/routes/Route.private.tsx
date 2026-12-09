@@ -135,7 +135,9 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       sessionStorage.setItem("sessionUserId", user.id);
     }
 
-    const isAccountsPage = location.pathname.includes("/accounts");
+    const pathname = stripPluginPath(location.pathname);
+
+    const isAccountsPage = pathname.includes("/accounts");
 
     const isPortalUrl =
       location.pathname === "/preparation-portal" ||
@@ -177,8 +179,6 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
     const isPortalRenameUrl =
       location.pathname ===
       "/portal-settings/customization/general/portal-renaming";
-
-    const pathname = stripPluginPath(location.pathname);
 
     const isOAuthPage = pathname.includes("/developer-tools/oauth");
     const isAuthorizedAppsPage = pathname.includes("authorized-apps");

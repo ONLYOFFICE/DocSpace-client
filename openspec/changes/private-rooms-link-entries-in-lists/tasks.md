@@ -16,4 +16,4 @@ The Backend task is done in `../server` by the backend team, on its own branch; 
 
 ## 4. Integration
 
-- [ ] 4.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`). Verify: the command exits with 0.
+- [x] 4.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`). Verify: the command exits with 0.

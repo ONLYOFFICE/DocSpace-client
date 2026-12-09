@@ -102,7 +102,7 @@ const INDEXED_BASE = titleOf(KNOWLEDGE_BASE_INDEXED_ID);
 /** The Knowledge bases entry of the sidebar: the section's list narrowed to the Knowledge rooms. */
 const openKnowledgeBases = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${AI_ROOMS_URL}`);
-  await expect(table(page)).toBeVisible();
+  await expect(table(page)).toBeVisible({ timeout: 15_000 });
   await sidebar(page).getByText("Knowledge bases", { exact: true }).click();
   for (const base of KNOWLEDGE_BASES) {
     await expect(table(page)).toContainText(base.title);

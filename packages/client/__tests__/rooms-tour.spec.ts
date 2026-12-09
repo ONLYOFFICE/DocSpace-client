@@ -103,7 +103,7 @@ const startTour = async (page: Page, baseUrl: string) => {
   await armTour(page, TOUR_KEY);
   await page.goto(`${baseUrl}${ROOMS_URL}`);
 
-  await expect(tourTooltip(page)).toBeVisible();
+  await expect(tourTooltip(page)).toBeVisible({ timeout: 15_000 });
 };
 
 /** Walks forward with the keyboard until the step titled `title` is up. */

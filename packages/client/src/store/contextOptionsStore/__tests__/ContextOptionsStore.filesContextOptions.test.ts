@@ -858,3 +858,102 @@ describe("ContextOptionsStore.getFilesContextOptions - the Download submenu", ()
     expect(find(model, "download-encrypted")).toBeUndefined();
   });
 });
+
+// Spec: knowledge-base-from-room (change create-knowledge-base-from-room),
+// "Where the action is offered".
+describe("ContextOptionsStore.getFilesContextOptions - a knowledge base made from a room", () => {
+  type TOption = {
+    key: string;
+    label?: string;
+    disabled?: boolean;
+    onClick?: () => void;
+    items?: TOption[];
+  };
+  const room = (over: Record<string, unknown> = {}) => ({
+    id: 7,
+    title: "Contracts 2026",
+    isRoom: true,
+    roomType: RoomsType.EditingRoom,
+    rootFolderType: FolderType.Rooms,
+    security: { Duplicate: true, Download: true, CreateKnowledgeBase: true },
+    viewAccessibility: {},
+    contextOptions: [
+      "select",
+      "open",
+      "separator0",
+      "edit-room",
+      "room-info",
+      "separator1",
+      "duplicate-room",
+      "create-knowledge-base",
+      "download",
+      "delete",
+    ],
+    ...over,
+  });
+  const flatten = (menu: TOption[]): TOption[] =>
+    menu.flatMap((option) => [option, ...flatten(option.items ?? [])]);
+  const build = (
+    item: ReturnType<typeof room>,
+    isInfoPanel = false,
+    isHeader = false,
+  ) => {
+    const setCreateKnowledgeBaseFromRoomDialog = vi.fn();
+    const store = createTestContextOptionsStore();
+    store.dialogsStore = {
+      roomGroups: [],
+      setCreateKnowledgeBaseFromRoomDialog,
+    } as never;
+    const menu = flatten(
+      store.getFilesContextOptions(
+        item as never,
+        t,
+        isInfoPanel,
+        isHeader,
+      ) as TOption[],
+    );
+    return { menu, setCreateKnowledgeBaseFromRoomDialog };
+  };
+
+  it.each([
+    ["the Rooms list", false, false],
+    ["the Info panel", true, false],
+    ["the header of the opened room", false, true],
+  ])("The action in the menu of %s", (_, isInfoPanel, isHeader) => {
+    const { menu } = build(room(), isInfoPanel, isHeader);
+    const keys = menu.map((option) => option.key);
+    const option = menu.find((o) => o.key === "create-knowledge-base");
+
+    expect(option).toMatchObject({
+      label: "Common:CreateKnowledgeBase",
+      disabled: false,
+    });
+    expect(keys.indexOf("create-knowledge-base")).toBe(
+      keys.indexOf("duplicate-room") + 1,
+    );
+  });
+
+  it("The right is absent", () => {
+    const { menu } = build(
+      room({ security: { Duplicate: true, Download: true } }),
+    );
+
+    expect(menu.map((option) => option.key)).not.toContain(
+      "create-knowledge-base",
+    );
+    expect(menu.map((option) => option.key)).toContain("duplicate-room");
+  });
+
+  it("Choosing the action opens the dialog for that room and creates nothing", () => {
+    const item = room();
+    const { menu, setCreateKnowledgeBaseFromRoomDialog } = build(item);
+
+    menu.find((o) => o.key === "create-knowledge-base")!.onClick!();
+
+    expect(setCreateKnowledgeBaseFromRoomDialog).toHaveBeenCalledTimes(1);
+    expect(setCreateKnowledgeBaseFromRoomDialog).toHaveBeenCalledWith(
+      true,
+      item,
+    );
+  });
+});

@@ -62,6 +62,7 @@ import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
 import LockedReactSvgUrl from "PUBLIC_DIR/images/icons/16/locked.react.svg?url";
 import CopyReactSvgUrl from "PUBLIC_DIR/images/icons/16/copy.react.svg?url";
 import DuplicateReactSvgUrl from "PUBLIC_DIR/images/icons/16/duplicate.react.svg?url";
+import CatalogKnowledgeBasesReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.knowledge-bases.react.svg?url";
 import FormFillRectSvgUrl from "PUBLIC_DIR/images/form.fill.rect.svg?url";
 import AccessEditReactSvgUrl from "PUBLIC_DIR/images/access.edit.react.svg?url";
 import EyeReactSvgUrl from "PUBLIC_DIR/images/eye.react.svg?url";
@@ -663,6 +664,14 @@ export const getFilesContextOptionsImpl = (
       disabled: !item.security?.Duplicate,
     },
     {
+      id: "option_create-knowledge-base",
+      key: "create-knowledge-base",
+      label: t("Common:CreateKnowledgeBase"),
+      icon: CatalogKnowledgeBasesReactSvgUrl,
+      onClick: () => self.onCreateKnowledgeBase(item),
+      disabled: !item.security?.CreateKnowledgeBase,
+    },
+    {
       id: "option_reconnect-storage",
       key: "reconnect-storage",
       label: t("Common:ReconnectStorage"),
@@ -1145,6 +1154,7 @@ export const getFilesContextOptionsImpl = (
     [
       { key: "save-as-template" },
       { key: "duplicate-room" },
+      { key: "create-knowledge-base" },
       { key: "download" },
       { key: "room-info" },
       { key: "embedding-settings" },

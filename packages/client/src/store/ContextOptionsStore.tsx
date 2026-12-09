@@ -686,6 +686,15 @@ class ContextOptionsStore {
   // Kept as a delegating member — external consumers (Section Header) call it.
   onClickEditRoom = (item: TContextItem) => onClickEditRoomHelper(item);
 
+  // Spec: knowledge-base-from-room, "Summary before the start": the action
+  // only opens the dialog; nothing is created before the user confirms there.
+  onCreateKnowledgeBase = (item: TContextItem) => {
+    this.dialogsStore.setCreateKnowledgeBaseFromRoomDialog(
+      true,
+      item as unknown as TRoom,
+    );
+  };
+
   onSaveAsTemplate = (item: TContextItem) => {
     const event: TStoreCustomEvent = new CustomEvent(Events.SAVE_AS_TEMPLATE, {
       detail: {

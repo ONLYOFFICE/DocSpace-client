@@ -15,7 +15,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 
 ## 3. Menu action
 
-- [ ] 3.1 Add the menu key next to `duplicate-room` in the room menu, gated by the `CreateKnowledgeBase` right and never offered for a private room, a third-party storage room, an archived room, a template or an AI room; add its label and handler, so that the header menu and the Info panel menu get it too. Update the context-menu snapshots. Verify: new unit cases for "Where the action is offered" and "Rooms that are never a source" in the files store context-options tests pass with `cd packages/client && pnpm exec vitest run src/store/filesStore src/store/contextOptionsStore`.
+- [x] 3.1 Add the menu key next to `duplicate-room` in the room menu, gated by the `CreateKnowledgeBase` right and never offered for a private room, a third-party storage room, an archived room, a template or an AI room; add its label and handler, so that the header menu and the Info panel menu get it too. Update the context-menu snapshots. Verify: new unit cases for "Where the action is offered" and "Rooms that are never a source" in the files store context-options tests pass with `cd packages/client && pnpm exec vitest run src/store/filesStore src/store/contextOptionsStore`.
 - [ ] 3.2 Add the `en` strings of the menu item and the dialog, write their translator comments with the `translate-comments` skill, translate them with the `translate-locales` skill, and run the locale tests. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes.
 
 ## 4. Dialog

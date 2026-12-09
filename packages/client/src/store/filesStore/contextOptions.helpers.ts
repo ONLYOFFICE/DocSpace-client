@@ -883,6 +883,7 @@ export const buildContextOptions = (
       "save-as-template",
       "separator1",
       "duplicate-room",
+      "create-knowledge-base",
       "download",
       "download-encrypted",
       "change-room-owner",
@@ -1014,6 +1015,22 @@ export const buildContextOptions = (
 
     if (!canDuplicate) {
       roomOptions = removeOptions(roomOptions, ["duplicate-room"]);
+    }
+
+    // Spec: knowledge-base-from-room, "Where the action is offered": the
+    // server decides who may make a knowledge base from the room and reports
+    // it as a right of the room. "Rooms that are never a source" are left
+    // out whatever that right says.
+    if (
+      !item.security?.CreateKnowledgeBase ||
+      item.private ||
+      item.providerKey ||
+      isArchiveFolder ||
+      item.rootFolderType !== FolderType.Rooms ||
+      isAiHubRoom ||
+      isAiProject
+    ) {
+      roomOptions = removeOptions(roomOptions, ["create-knowledge-base"]);
     }
 
     if (!canDownload) {

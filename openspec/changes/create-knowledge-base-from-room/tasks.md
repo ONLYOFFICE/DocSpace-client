@@ -35,8 +35,8 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 
 ## 7. Integration checks
 
-- [ ] 7.1 Run the whole gate without pushing: `pnpm test:pre-push`. Verify: it ends green.
-- [ ] 7.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: it reports no error and no warning for this change.
+- [x] 7.1 Run the whole gate without pushing: `pnpm test:pre-push`. Verify: it ends green.
+- [x] 7.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: it reports no error and no warning for this change.
 
 ## Workflow follow-up
 

@@ -60,7 +60,10 @@ import config from "../../../../../package.json";
 import ManualBackup from "./backup/manual-backup";
 import AutoBackup from "./backup/auto-backup";
 import useBackup from "./backup/useBackup";
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 const DataManagementWrapper = (props) => {
   const {
@@ -102,6 +105,8 @@ const DataManagementWrapper = (props) => {
   const { getManualBackupData, getAutoBackupData } = useBackup(
     defaultProps.backup,
   );
+
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.Backup);
 
   const renderTooltip = (helpInfo, className) => {
     const isAutoBackupPage = window.location.pathname.includes(
@@ -161,12 +166,14 @@ const DataManagementWrapper = (props) => {
         await getAutoBackupData();
       },
     },
+    ...pluginTabs.tabs,
   ];
 
   useEffect(() => {
     const path = location.pathname;
-    const currentTab = data.find((item) => path.includes(item.id));
-    if (currentTab && data.length) setCurrentTabId(currentTab.id);
+    const currentTab =
+      pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
+    if (currentTab) setCurrentTabId(currentTab);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -206,7 +213,7 @@ const DataManagementWrapper = (props) => {
   const onSelect = (e) => {
     const url = isManagement()
       ? `/management/settings/backup/${e.id}`
-      : `/portal-settings/backup/${e.id}`;
+      : `/portal-settings/backup/${getPluginTabPath(e.id)}`;
 
     navigate(
       combineUrl(window.DocSpaceConfig?.proxy?.url, config.homepage, url),
@@ -218,6 +225,8 @@ const DataManagementWrapper = (props) => {
     return (
       <ManualBackup buttonSize={buttonSize} renderTooltip={renderTooltip} />
     );
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   return (
     <Tabs

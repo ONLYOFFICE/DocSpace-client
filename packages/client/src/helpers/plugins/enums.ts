@@ -44,6 +44,7 @@ import {
   UsersType,
   Devices,
   Section,
+  SettingsSection,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 enum PluginScopes {
@@ -62,11 +63,13 @@ enum PluginScopes {
   ArticleWidget = "ArticleWidget",
   ProfileTab = "ProfileTab",
   ProfileField = "ProfileField",
+  SettingsTab = "SettingsTab",
 }
 
 export {
   PluginScopes,
   Section,
+  SettingsSection,
   Actions as PluginActions,
   FilesType as PluginFileType,
   Events as PluginEvents,

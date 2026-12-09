@@ -51,7 +51,11 @@ import DocumentService from "./DocumentService";
 import PluginPage from "./Plugins";
 import useIntegration from "./useIntegration";
 
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
+
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 const IntegrationWrapper = (props) => {
   const {
@@ -85,6 +89,8 @@ const IntegrationWrapper = (props) => {
   } = useIntegration({
     ...defaultProps.integration,
   });
+
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.Integration);
 
   const data = [
     {
@@ -143,9 +149,11 @@ const IntegrationWrapper = (props) => {
     });
   }
 
+  data.push(...pluginTabs.tabs);
+
   const getCurrentTabId = () => {
     const path = window.location.pathname;
-    return data.find((item) => path.includes(item.id))?.id;
+    return pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
   };
 
   const [currentTabId, setCurrentTabId] = useState(getCurrentTabId);
@@ -160,10 +168,12 @@ const IntegrationWrapper = (props) => {
       combineUrl(
         window.ClientConfig?.proxy?.url,
         config.homepage,
-        `/portal-settings/integration/${e.id}`,
+        `/portal-settings/integration/${getPluginTabPath(e.id)}`,
       ),
     );
   };
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   return (
     <Tabs

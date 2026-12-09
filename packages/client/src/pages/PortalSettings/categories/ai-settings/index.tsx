@@ -77,6 +77,8 @@ import {
 import { DeviceType } from "@docspace/shared/enums";
 
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
 
 import type AISettingsStore from "SRC_DIR/store/portal-settings/AISettingsStore";
 import type PaymentStore from "SRC_DIR/store/PaymentStore";
@@ -91,6 +93,7 @@ import AiModelsSaas from "./models/AiModelsSaas";
 import AILimits from "./limits";
 import ByokKeys from "./byok";
 import AIFeaturesBanner from "./sub-components/AIFeaturesBanner";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 const BASE_PATH = "/portal-settings/ai-settings";
 
@@ -159,21 +162,27 @@ const AISettings = ({
   // non-AI-Models tabs render informational/pricing cards, so they stay open.
   const gateNonAiModelsTabs = standalone && !hasProfiles;
 
-  const [currentTabId, setCurrentTabId] = React.useState(() =>
-    detectTabFromPath(location.pathname),
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.AI);
+
+  const [currentTabId, setCurrentTabId] = React.useState<string>(
+    () => pluginTabs.tabId ?? detectTabFromPath(location.pathname),
   );
 
   React.useEffect(() => {
-    setCurrentTabId(detectTabFromPath(location.pathname));
+    setCurrentTabId(pluginTabs.tabId ?? detectTabFromPath(location.pathname));
   }, [location.pathname]);
 
   // If the user lands on a non-AI-Models tab while profiles are empty
   // (e.g. last profile was deleted), bounce back to AI Models.
   React.useEffect(() => {
-    if (gateNonAiModelsTabs && currentTabId !== TAB_IDS.AI_MODELS) {
+    if (
+      gateNonAiModelsTabs &&
+      currentTabId !== TAB_IDS.AI_MODELS &&
+      !pluginTabs.tabId
+    ) {
       navigate(`${BASE_PATH}/${TAB_IDS.AI_MODELS}`, { replace: true });
     }
-  }, [gateNonAiModelsTabs, currentTabId, navigate]);
+  }, [gateNonAiModelsTabs, currentTabId, navigate, pluginTabs.tabId]);
 
   // Load the data a tab needs when it becomes active. Standalone Knowledge is
   // the only tab fed from this package's store; the rest are chat-lib pages
@@ -197,8 +206,8 @@ const AISettings = ({
 
   const onSelect = (element: TTabItem) => {
     if (element.isDisabled) return;
-    setCurrentTabId(element.id as (typeof TAB_IDS)[keyof typeof TAB_IDS]);
-    navigate(`${BASE_PATH}/${element.id}`);
+    setCurrentTabId(element.id);
+    navigate(`${BASE_PATH}/${getPluginTabPath(element.id)}`);
   };
 
   const makeOnClick = (id: string) => () => {
@@ -272,7 +281,10 @@ const AISettings = ({
       onClick: makeOnClick(TAB_IDS.DOCUMENT_AGENT),
       isDisabled: disableNonAiModels,
     },
+    ...pluginTabs.tabs,
   ];
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   const tabsStickyTop = SECTION_HEADER_HEIGHT[currentDeviceType!];
 

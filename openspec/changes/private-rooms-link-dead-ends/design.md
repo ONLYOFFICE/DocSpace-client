@@ -70,7 +70,7 @@ Decided by the owner on 2026-12-09, from the design canvas (artboards `MixEd*` a
 
 | State | Header | Hint | Button |
 |---|---|---|---|
-| unlock-cancelled | `EncryptedFileLockedHeader` (new) | `EncryptedFileUnlockToOpen` | `UnlockKey` |
+| unlock-cancelled | `PrivateRoomLockedBarTitle` ("Your key is locked", the title of the locked bar of a private room) | `EncryptedFileUnlockToOpen` | `UnlockKey` |
 | no-key | `EncryptionKeyMissingHeader` (new) | `EncryptionKeyMissingHint` (new) | none; the key dialog stays |
 | load-failed | `EncryptionKeysLoadFailedHeader` (new) | `EncryptionKeysLoadFailedHint` (new) | `TryAgain` |
 | key-replaced | `EncryptedFileCannotOpenHeader` (new) | `EncryptedFileKeyReplacedHint` (new) | none |
@@ -78,7 +78,7 @@ Decided by the owner on 2026-12-09, from the design canvas (artboards `MixEd*` a
 | error | `SomethingWentWrong` | none | none |
 | link-incomplete | `PrivateLinkOpenWholeHeader` (new) | `PrivateLinkOpenWholeHint` (new) | `GoToSection` with `Documents`, decision 4 |
 
-The English text of the new keys is that of the artboards. The design's button reads "Unlock key", while the shared `Common:UnlockKey` reads "Unlock" and stays so. The combined keys the states use today stay in `Common`, since other places use them.
+The English text of the new keys is that of the artboards. The design's header of the locked state reads "Your encryption key is locked"; the owner chose on 2026-12-09 to reuse the title of the locked bar instead of a new key. The design's button reads "Unlock key", while the shared `Common:UnlockKey` reads "Unlock" and stays so. The combined keys the states use today stay in `Common`, since other places use them.
 
 No screenshots are added for the states: `ErrorContainer` brings the theme and the narrow layout itself. The unit cases check the keys, and the E2E cases check the test ids.
 

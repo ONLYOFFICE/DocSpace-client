@@ -66,7 +66,7 @@ For an encrypted file, the editor SHALL NOT mount the document editor component 
 
 #### Scenario: Unlock dismissed
 - **WHEN** the key flow ends in the unlock-cancelled state
-- **THEN** the page shows Common:EncryptedFileLockedHeader with Common:EncryptedFileUnlockToOpen, the button Common:UnlockKey and no editor component
+- **THEN** the page shows Common:PrivateRoomLockedBarTitle with Common:EncryptedFileUnlockToOpen, the button Common:UnlockKey and no editor component
 
 #### Scenario: No access entry
 - **WHEN** the key flow ends in the no-access state

@@ -483,6 +483,7 @@ jobs:
         run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} || true
       - name: Upload blob report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: blob-report-client-${{ matrix.shard }}
@@ -511,11 +512,13 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Download blob reports
         uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: blob-report-client-*
           path: all-blob-reports
           merge-multiple: true
       - name: Merge reports
+        continue-on-error: true
         run: |
           npx -y @playwright/test@1.65.2 merge-reports --reporter html ./all-blob-reports
           test -f playwright-report/client/index.html
@@ -524,6 +527,7 @@ jobs:
           PLAYWRIGHT_HTML_OPEN: never
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-client
@@ -570,6 +574,7 @@ jobs:
         run: docker rm -f playwright-login-${{ github.run_id }} || true
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-login
@@ -623,6 +628,7 @@ jobs:
         run: docker rm -f playwright-doceditor-${{ github.run_id }} || true
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-doceditor
@@ -681,6 +687,7 @@ jobs:
         run: docker rm -f playwright-sdk-${{ github.run_id }}-${{ matrix.shard }} || true
       - name: Upload blob report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: blob-report-sdk-${{ matrix.shard }}
@@ -709,11 +716,13 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Download blob reports
         uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: blob-report-sdk-*
           path: all-blob-reports
           merge-multiple: true
       - name: Merge reports
+        continue-on-error: true
         run: |
           npx -y @playwright/test@1.65.2 merge-reports --reporter html ./all-blob-reports
           test -f playwright-report/sdk/index.html
@@ -722,6 +731,7 @@ jobs:
           PLAYWRIGHT_HTML_OPEN: never
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-sdk
@@ -768,6 +778,7 @@ jobs:
         run: docker rm -f playwright-management-${{ github.run_id }} || true
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-management
@@ -874,6 +885,7 @@ jobs:
 
       - name: Upload Test Results Report
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: test-results-report

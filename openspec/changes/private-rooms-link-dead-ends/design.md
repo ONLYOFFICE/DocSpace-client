@@ -13,6 +13,8 @@ What the code does today:
 
 No stashed design document covers these paths.
 
+The server facts above were read on `release/v4.1.0` of `../server` at `5dc47a7d78` (2026-12-09).
+
 ## Goals / Non-Goals
 
 **Goals:**

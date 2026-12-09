@@ -1,6 +1,6 @@
 # Tasks
 
-The Backend task is done in `../server` by the backend team, on its own branch. Nothing of it is committed from this repository. A Client task that depends on it starts only after it has merged into the branch this repository follows and has been read through CodeGraph. One task is one commit with its tick (the "Commits" paragraph of `openspec/config.yaml`).
+The Backend task is done in `../server` by the backend team, on its own branch. Nothing of it is committed from this repository. A Client task that depends on it starts only after it has merged into the branch this repository follows and has been read through CodeGraph. One task is one commit with its tick (the "Commits" paragraph of `openspec/config.yaml`). The server was last read at `5dc47a7d78` of `release/v4.1.0` (2026-12-09).
 
 ## 1. Backend: the owner is a member for the validation of a link
 

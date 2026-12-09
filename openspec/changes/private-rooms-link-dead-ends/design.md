@@ -57,7 +57,32 @@ The existing `Common:PrivateLinkIncompleteHeader` ("The link was copied incomple
 
 The page offers `Common:GoToSection` with `sectionName` set to `Common:Documents`, which opens the Documents section of the portal: the personal folder route of the client. It is not shown to a visitor without an account, who has no portal to go to. It is also not shown to a guest. The server gives a guest a personal folder id (`GlobalFolder`, `IsGuestAsync` branch), but whether a guest sees a Documents section in the client is not settled here, so the page does not offer one. The editor reads the user's type from the user it already loads.
 
+### 5. One look for every page in place of an encrypted file
+
+Decided by the owner on 2026-12-09, from the design canvas (artboards `MixEd*` and `MixVisPassword`). No new component is built:
+
+- `KEY_FLOW_ENDS` in `Editor.tsx` gives each state a header key, an optional hint key and the action it already has.
+- Its one render branch shows `ErrorContainer` (`hideLogo`) inside `EditorMessage`, in place of the plain `<div>`. `EditorMessage` keeps the quota bar on top.
+- Loading shows the ui-kit `Loader` (`track`, 48px) instead of `Common:LoadingProcessing`.
+- `LinkPasswordForm` is wrapped in `FormWrapper` under `PortalLogo`, as on `/share/private`.
+
+| State | Header | Hint | Button |
+|---|---|---|---|
+| unlock-cancelled | `EncryptedFileLockedHeader` (new) | `EncryptedFileUnlockToOpen` | `UnlockKey` |
+| no-key | `EncryptionKeyMissingHeader` (new) | `EncryptionKeyMissingHint` (new) | none; the key dialog stays |
+| load-failed | `EncryptionKeysLoadFailedHeader` (new) | `EncryptionKeysLoadFailedHint` (new) | `TryAgain` |
+| key-replaced | `EncryptedFileCannotOpenHeader` (new) | `EncryptedFileKeyReplacedHint` (new) | none |
+| no-access | `EncryptedFileNoAccessYet` | none | none |
+| error | `SomethingWentWrong` | none | none |
+| link-incomplete | `PrivateLinkOpenWholeHeader` (new) | `PrivateLinkOpenWholeHint` (new) | `GoToSection` with `Documents`, decision 4 |
+
+The English text of the new keys is that of the artboards. The design's button reads "Unlock key", while the shared `Common:UnlockKey` reads "Unlock" and stays so. The combined keys the states use today stay in `Common`, since other places use them.
+
+No screenshots are added for the states: `ErrorContainer` brings the theme and the narrow layout itself. The unit cases check the keys, and the E2E cases check the test ids.
+
 ## Risks / Trade-offs
+
+- [`ErrorContainer` inside the padded `EditorMessage` may not fit a phone screen] → It is checked by hand on the stand at phone width during task 2.5. `isEditor` is the fallback if it does not fit.
 
 - [A member reaches the editor through an address whose link is revoked or expired] → The file keys route answers a member with the member key set whatever the state of the link, so the member flow runs. A unit case covers it.
 - [One more request on the editor page] → Only on the path with `share` and no secret, which is rare. The member flow that follows reads its own route, so the answer is not reused.

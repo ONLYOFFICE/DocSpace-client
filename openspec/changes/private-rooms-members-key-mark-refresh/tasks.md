@@ -6,4 +6,4 @@
 
 ## 2. Integration
 
-- [ ] 2.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`) and fix what it reports in this change. Verify: the command exits with 0.
+- [x] 2.1 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` (with `OPENSPEC_TELEMETRY=0`) and fix what it reports in this change. Verify: the command exits with 0.

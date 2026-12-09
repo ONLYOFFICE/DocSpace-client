@@ -560,24 +560,31 @@ describe("Editor", () => {
       await renderWithStatus(status);
 
       expect(editorMounted()).toBe(false);
-      expect(container?.textContent).toContain("Common:LoadingProcessing");
+      expect(container?.querySelector('[role="status"]')).not.toBeNull();
       expect(retryButton()).toBeNull();
     });
 
     it.each([
-      ["No access entry", "no-access", "Common:EncryptedFileNoAccessYet"],
+      ["No access entry", "no-access", "Common:EncryptedFileNoAccessYet", ""],
       [
         "Wrapped for a key the user no longer holds",
         "key-replaced",
-        "Common:EncryptedFileKeyReplaced",
+        "Common:EncryptedFileCannotOpenHeader",
+        "Common:EncryptedFileKeyReplacedHint",
       ],
-      ["No key", "no-key", "Common:EncryptionKeysNotConfigured"],
-      ["Key flow error", "error", "Common:SomethingWentWrong"],
-    ] as const)("%s", async (_name, status, message) => {
+      [
+        "No key",
+        "no-key",
+        "Common:EncryptionKeyMissingHeader",
+        "Common:EncryptionKeyMissingHint",
+      ],
+      ["Key flow error", "error", "Common:SomethingWentWrong", ""],
+    ] as const)("%s", async (_name, status, header, hint) => {
       await renderWithStatus(status);
 
       expect(editorMounted()).toBe(false);
-      expect(container?.textContent).toContain(message);
+      expect(container?.querySelector("h1")?.textContent).toBe(header);
+      expect(container?.textContent).toContain(hint);
       expect(retryButton()).toBeNull();
     });
 
@@ -585,20 +592,23 @@ describe("Editor", () => {
       [
         "Unlock dismissed",
         "unlock-cancelled",
+        "Common:EncryptedFileLockedHeader",
         "Common:EncryptedFileUnlockToOpen",
         "Common:UnlockKey",
       ],
       [
         "Request failed",
         "load-failed",
-        "Common:EncryptionKeysLoadFailed",
+        "Common:EncryptionKeysLoadFailedHeader",
+        "Common:EncryptionKeysLoadFailedHint",
         "Common:TryAgain",
       ],
-    ] as const)("%s", async (_name, status, message, action) => {
+    ] as const)("%s", async (_name, status, header, hint, action) => {
       await renderWithStatus(status);
 
       expect(editorMounted()).toBe(false);
-      expect(container?.textContent).toContain(message);
+      expect(container?.querySelector("h1")?.textContent).toBe(header);
+      expect(container?.textContent).toContain(hint);
       const button = retryButton();
       expect(button?.textContent).toContain(action);
 
@@ -633,7 +643,7 @@ describe("Editor", () => {
 
       expect(dialog()).toBeNull();
       expect(container?.textContent).toContain(
-        "Common:EncryptionKeysNotConfigured",
+        "Common:EncryptionKeyMissingHint",
       );
     });
 

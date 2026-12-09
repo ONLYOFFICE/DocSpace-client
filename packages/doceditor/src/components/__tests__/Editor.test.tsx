@@ -66,7 +66,8 @@ const env = vi.hoisted(() => {
         | "key-replaced"
         | "no-key"
         | "load-failed"
-        | "error",
+        | "error"
+        | "link-incomplete",
       encryptionKeys: undefined as Record<string, unknown> | undefined,
       retry: () => {},
     },
@@ -615,6 +616,44 @@ describe("Editor", () => {
       await act(async () => button?.click());
 
       expect(env.encryption.retry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("Editor of a linked file opened without its secret names the whole link", () => {
+    const goToDocuments = () =>
+      container?.querySelector('[data-testid="go-to-documents"]') ?? null;
+    const renderIncomplete = async (props: Partial<EditorProps> = {}) => {
+      env.encryption.status = "link-incomplete";
+      env.encryption.encryptionKeys = undefined;
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+        ...props,
+      });
+    };
+
+    it("Signed-in user leaves the page", async () => {
+      await renderIncomplete();
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.querySelector("h1")?.textContent).toBe(
+        "Common:PrivateLinkOpenWholeHeader",
+      );
+      expect(container?.textContent).toContain("Common:PrivateLinkOpenWholeHint");
+      expect(goToDocuments()?.textContent).toContain("Common:GoToDocuments");
+      expect(
+        container?.querySelector('[data-testid="no_key_dialog"]'),
+      ).toBeNull();
+    });
+
+    it.each([
+      ["Guest", { user: { ...user, isVisitor: true } }],
+      ["Visitor without an account", { user: undefined }],
+    ] as const)("%s: no button", async (_name, props) => {
+      await renderIncomplete(props);
+
+      expect(container?.textContent).toContain("Common:PrivateLinkOpenWholeHint");
+      expect(goToDocuments()).toBeNull();
     });
   });
 

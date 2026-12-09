@@ -42,6 +42,7 @@ import {
   privacyroomKeysHandlers,
   type PrivacyroomHandlerHandle,
   privateLinkVisitorHandlers,
+  type PrivateLinkVisitorHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import type { SetupServer } from "@docspace/shared/__mocks__/e2e";
 import { encryptFile } from "@docspace/shared/services/encryption/file-keys";
@@ -182,6 +183,7 @@ const serveLinkedFile = async (
   mockBoth: (...handlers: THandler[]) => void,
   port: string,
   password?: string,
+  handle?: { current: PrivateLinkVisitorHandle | null },
 ) => {
   const secret = generateLinkSecret();
   const { material } = await createLinkKey(secret, password);
@@ -233,6 +235,7 @@ const serveLinkedFile = async (
       ...material,
       memberKeys: [{ id: "key-1", userId: SELF_ID, publicKey: memberPublicKey }],
       files: { [FILE_ID]: forLink },
+      handle,
     }),
   );
 
@@ -421,6 +424,66 @@ test.describe("Private room editor: a visitor of an external link", () => {
     // The key of no user is asked for, and the part after # is sent nowhere.
     await expect(passphrasePrompt(page)).toHaveCount(0);
     expect(sent.some((entry) => entry.includes(secret))).toBe(false);
+  });
+
+  test("Signed-in user without a key opens the file from Shared with me", async ({
+    page,
+    port,
+    baseUrl,
+    serverRequestInterceptor,
+    clientRequestInterceptor,
+  }) => {
+    test.slow();
+    const mockBoth = (...handlers: THandler[]) => {
+      serverRequestInterceptor.use(...handlers);
+      clientRequestInterceptor.use(...handlers);
+    };
+    mockBoth(filesSettingsHandler(port));
+    const { secret } = await serveLinkedFile(mockBoth, port);
+    await stubDocsApi(page);
+    const address = `${baseUrl}/doceditor?fileId=${FILE_ID}&share=${LINK_KEY}&action=view`;
+
+    // The whole address opens the session of the link, as a first visit does.
+    await page.goto(`${address}#${secret}`);
+    await expect
+      .poll(async () => (await editorConfigs(page)).length, { timeout: 15000 })
+      .toBeGreaterThan(0);
+
+    await page.goto(address);
+
+    await expect(
+      page.getByRole("heading", { name: "Open this file through its link" }),
+    ).toBeVisible({ timeout: 15000 });
+    await expect(page.getByTestId("go-to-documents")).toBeVisible();
+    await expect(page.getByTestId("no_key_dialog_create")).toHaveCount(0);
+    expect(await editorConfigs(page)).toEqual([]);
+  });
+
+  test("Member opens the file without the secret", async ({
+    page,
+    port,
+    baseUrl,
+    serverRequestInterceptor,
+    clientRequestInterceptor,
+  }) => {
+    test.slow();
+    const mockBoth = (...handlers: THandler[]) => {
+      serverRequestInterceptor.use(...handlers);
+      clientRequestInterceptor.use(...handlers);
+    };
+    mockBoth(filesSettingsHandler(port));
+    const link: { current: PrivateLinkVisitorHandle | null } = { current: null };
+    await serveLinkedFile(mockBoth, port, undefined, link);
+    link.current!.setRoomMember(true);
+    await stubDocsApi(page);
+
+    await page.goto(
+      `${baseUrl}/doceditor?fileId=${FILE_ID}&share=${LINK_KEY}&action=view`,
+    );
+
+    // The member flow of a user without a key ends at the key dialog.
+    await expect(page.getByTestId("no_key_dialog_create")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByTestId("go-to-documents")).toHaveCount(0);
   });
 
   test("Link with a password: the editor asks for it again", async ({

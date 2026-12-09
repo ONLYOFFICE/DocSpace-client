@@ -43,6 +43,7 @@ import { DocumentEditor, type IConfig } from "@onlyoffice/apps-ui-kit/document-e
 
 import { ThemeKeys } from "@docspace/shared/enums";
 import { getEditorTheme } from "@docspace/shared/utils";
+import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { EDITOR_ID } from "@docspace/shared/constants";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
 import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
@@ -96,6 +97,8 @@ type TKeyFlowText =
   | "Common:EncryptionKeyMissingHint"
   | "Common:EncryptionKeysLoadFailedHeader"
   | "Common:EncryptionKeysLoadFailedHint"
+  | "Common:PrivateLinkOpenWholeHeader"
+  | "Common:PrivateLinkOpenWholeHint"
   | "Common:SomethingWentWrong";
 
 /** A page under the bar, in place of the editor. */
@@ -129,6 +132,10 @@ const KEY_FLOW_ENDS: Partial<Record<TFileEncryptionStatus, TKeyFlowEnd>> = {
     action: "Common:TryAgain",
   },
   error: { header: "Common:SomethingWentWrong" },
+  "link-incomplete": {
+    header: "Common:PrivateLinkOpenWholeHeader",
+    hint: "Common:PrivateLinkOpenWholeHint",
+  },
 };
 
 /**
@@ -605,6 +612,10 @@ const EditorBody = ({
         return t("Common:EncryptionKeysLoadFailedHeader");
       case "Common:EncryptionKeysLoadFailedHint":
         return t("Common:EncryptionKeysLoadFailedHint");
+      case "Common:PrivateLinkOpenWholeHeader":
+        return t("Common:PrivateLinkOpenWholeHeader");
+      case "Common:PrivateLinkOpenWholeHint":
+        return t("Common:PrivateLinkOpenWholeHint");
       default:
         return t("Common:SomethingWentWrong");
     }
@@ -653,6 +664,20 @@ const EditorBody = ({
             label={keyFlowAction(end.action)}
             onClick={encryption.retry}
             testId="encryption-key-retry"
+          />
+        ) : null}
+        {/* Spec: private-rooms/editor-integration, "The page of a linked file opened without its secret leads to Documents" */}
+        {encryption.status === "link-incomplete" && user && !user.isVisitor ? (
+          <Button
+            primary
+            size={ButtonSize.medium}
+            label={t("Common:GoToDocuments")}
+            onClick={() =>
+              window.location.assign(
+                combineUrl(window.ClientConfig?.proxy?.url, "/rooms/personal"),
+              )
+            }
+            testId="go-to-documents"
           />
         ) : null}
       </ErrorContainer>,

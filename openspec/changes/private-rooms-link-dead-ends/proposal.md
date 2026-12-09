@@ -14,7 +14,7 @@ Testers of the external links of private rooms reported a white screen: a signed
 - A member of the room, the owner included, who opens such an editor address keeps the member path with their own key. The editor takes membership from the file keys route of the server, which already names the owner a member, so it does not wait for the backend change below.
 - Backend: the validation of an external link names the owner of the room as a member, by the rule the file keys route already applies. The visitor's page then sends the owner to the room, as it sends every member.
 - Every page the editor shows in place of an encrypted file takes the look of the visitor's page of a link (`/share/private`) and of the design canvas (artboards `MixEd*` and `MixVisPassword`): a full page with the illustration, a header, a hint where one is given and the button of the state. A loader replaces the loading text, and the password form of a link gets the portal logo and a frame. The single-line texts of the locked, no-key, load-failed and key-replaced states are split into a header and a hint.
-- New i18n keys in `Common`: two for the page of point 1, seven for the headers and hints of the states.
+- New i18n keys in `Common`: three for the page of point 1 and its button, seven for the headers and hints of the states.
 
 Out of scope:
 - The encrypted files of private rooms that a link puts into Shared with me: the placeholder title and the Copy entry shown there.
@@ -49,7 +49,7 @@ None.
 ## Impact
 
 - Doceditor: `packages/doceditor/src/hooks/useFileEncryptionKeys.ts`, which gains a key flow state. `packages/doceditor/src/components/Editor.tsx`, which renders it.
-- Locales: nine new `Common` keys in `public/locales/en/Common.json` with their `.meta`, translated through the translation skills. The buttons use the existing `Common:GoToSection`, `Common:Documents`, `Common:UnlockKey`, `Common:TryAgain` and `Common:ContinueButton`.
+- Locales: ten new `Common` keys in `public/locales/en/Common.json` with their `.meta`, translated through the translation skills. The button to Documents has the new `Common:GoToDocuments`; the others use the existing `Common:UnlockKey`, `Common:TryAgain` and `Common:ContinueButton`.
 - Doceditor unit tests: the cases of `packages/doceditor/src/components/__tests__/Editor.test.tsx` that name the keys of the states.
 - Tests: a doceditor unit test of the key flow, and an E2E case in `packages/doceditor/__tests__/private-room-editor.spec.ts`. The MSW handler of the link validation reports `isRoomMember` for the owner once the server does.
 - Server (`../server`, done by the backend team on its own branch): `ExternalLinkHelper.GetEntryAndProcessAsync`, which sets `ValidationInfo.IsRoomMember`, with a server test. The client part of point 2 is only the mock and the spec; the page already sends a member to the room.

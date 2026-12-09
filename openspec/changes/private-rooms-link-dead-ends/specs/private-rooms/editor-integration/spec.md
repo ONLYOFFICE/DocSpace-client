@@ -26,7 +26,7 @@ The editor SHALL show Common:PrivateLinkOpenWholeHeader and Common:PrivateLinkOp
 - **THEN** the file opens with the key of the link, as for any visitor of the link
 
 ### Requirement: The page of a linked file opened without its secret leads to Documents
-The page of a linked file opened without its secret SHALL offer a signed-in user who is not a guest the button Common:GoToSection, naming Common:Documents, which opens the Documents section of the portal. It SHALL NOT offer a button to a guest or to a visitor without an account.
+The page of a linked file opened without its secret SHALL offer a signed-in user who is not a guest the button Common:GoToDocuments, which opens the Documents section of the portal. It SHALL NOT offer a button to a guest or to a visitor without an account.
 
 #### Scenario: Signed-in user leaves the page
 - **WHEN** a signed-in user who is not a guest presses the button on that page

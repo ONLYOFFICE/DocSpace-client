@@ -81,6 +81,38 @@ export type TRoomSecurity = {
   Download: boolean;
   CopySharedLink: boolean;
   UseChat: boolean;
+  CreateKnowledgeBase: boolean;
+};
+
+// Server: KnowledgeBaseSourceSummaryDto. Every file of the room is counted
+// once: either as eligible or under the first reason that leaves it out
+// (access, then format, then size).
+export type TKnowledgeBaseSourceSummary = {
+  eligibleCount: number;
+  eligibleSize: number;
+  skipped: {
+    unsupportedFormat: number;
+    tooLarge: number;
+    noAccess: number;
+  };
+  protected: boolean;
+};
+
+// Server: CreateKnowledgeBaseFromRoomRequest.
+export type TCreateKnowledgeBaseFromRoomData = {
+  title: string;
+  confirmProtected?: boolean;
+};
+
+// Server: KnowledgeBaseCreatingStatusDto. `roomId` is -1 until the base
+// exists and after a failed operation; `error` is null when there is none.
+export type TKnowledgeBaseCreatingStatus = {
+  roomId: number;
+  progress: number;
+  error: string | null;
+  isCompleted: boolean;
+  copiedCount: number;
+  skippedCount: number;
 };
 
 export type TRoomLifetime = {

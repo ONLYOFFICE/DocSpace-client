@@ -54,7 +54,10 @@ import {
 } from "../../utils/common";
 import RoomsFilter from "./filter";
 import {
+  TCreateKnowledgeBaseFromRoomData,
   TGetRooms,
+  TKnowledgeBaseCreatingStatus,
+  TKnowledgeBaseSourceSummary,
   TExportRoomIndexTask,
   TPublicRoomPassword,
   TValidateShareRoom,
@@ -682,6 +685,44 @@ export function getCreateRoomFromTemplateProgress() {
   };
 
   return request(options);
+}
+
+export function getKnowledgeBaseSourceSummary(
+  roomId: number,
+  signal?: AbortSignal,
+) {
+  const options: AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/${roomId}/knowledgebase/summary`,
+    signal,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseSourceSummary>;
+}
+
+// While the caller's operation is running the server starts nothing and
+// answers with that operation, so the result is always the one to follow.
+export function createKnowledgeBaseFromRoom(
+  roomId: number,
+  data: TCreateKnowledgeBaseFromRoomData,
+) {
+  const options: AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/knowledgebase`,
+    data,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseCreatingStatus>;
+}
+
+// Resolves with nothing when the account has no record of such an operation.
+export function getKnowledgeBaseCreatingStatus() {
+  const options: AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/knowledgebase/status`,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseCreatingStatus | undefined>;
 }
 
 export function getTemplateAvailable(id: number) {

@@ -68,6 +68,7 @@ type TStep = {
 const setup = (
   over: {
     isAdmin?: boolean;
+    isOwner?: boolean;
     vectorizationAfterRefusal?: boolean;
     getAIConfigFails?: boolean;
   } = {},
@@ -101,7 +102,9 @@ const setup = (
     { setQuotaWarningDialogVisible } as never,
     { fetchPortalQuota } as never,
     settingsStore as never,
-    { user: { isAdmin: over.isAdmin ?? false } } as never,
+    {
+      user: { isAdmin: over.isAdmin ?? false, isOwner: over.isOwner ?? false },
+    } as never,
     { onOpenNewRoom } as never,
     wait,
   );
@@ -392,6 +395,17 @@ describe("KnowledgeBaseFromRoomStore - A start refused while indexing is off", (
   it("A DocSpace admin is told to set indexing up", async () => {
     api.createKnowledgeBaseFromRoom.mockRejectedValue(refusal(403, SECURITY));
     const { store } = setup({ isAdmin: true, vectorizationAfterRefusal: false });
+
+    await store.start({ id: 7 }, "Contracts", false, t);
+
+    expect(toast.error).toHaveBeenCalledWith(
+      "Common:KnowledgeRoomCreationNeedsVectorizationAdmin",
+    );
+  });
+
+  it("The owner of the portal is told to set indexing up", async () => {
+    api.createKnowledgeBaseFromRoom.mockRejectedValue(refusal(403, SECURITY));
+    const { store } = setup({ isOwner: true, vectorizationAfterRefusal: false });
 
     await store.start({ id: 7 }, "Contracts", false, t);
 

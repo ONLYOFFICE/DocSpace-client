@@ -188,8 +188,10 @@ class KnowledgeBaseFromRoomStore {
       }
 
       if (this.settingsStore.aiConfig?.vectorizationEnabled === false) {
+        const { user } = this.userStore;
+
         toastr.error(
-          this.userStore.user?.isAdmin
+          user?.isOwner || user?.isAdmin
             ? t("Common:KnowledgeRoomCreationNeedsVectorizationAdmin")
             : t("Common:KnowledgeRoomCreationNeedsVectorizationUser"),
         );

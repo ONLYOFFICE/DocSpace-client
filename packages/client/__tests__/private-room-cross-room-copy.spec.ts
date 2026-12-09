@@ -57,7 +57,7 @@ import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils"
 import type { Page } from "@playwright/test";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -136,7 +136,7 @@ const serveTwoPrivateRooms = async (
     destHoldsFolder = false,
   } = {},
 ): Promise<TRooms> => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

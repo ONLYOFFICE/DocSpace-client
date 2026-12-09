@@ -61,7 +61,7 @@ import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -410,7 +410,7 @@ async function openOwnRoom(
   baseUrl: string,
   { withFolder = false }: { withFolder?: boolean } = {},
 ) {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

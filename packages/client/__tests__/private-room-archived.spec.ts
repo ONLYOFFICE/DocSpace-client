@@ -59,7 +59,7 @@ import { http } from "msw";
 import type { Page } from "@playwright/test";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -101,7 +101,7 @@ const serveArchivedPrivateRoom = async (
   mockRequest: WorkerFixture,
   baseUrl: string,
 ): Promise<TArchivedRoom> => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

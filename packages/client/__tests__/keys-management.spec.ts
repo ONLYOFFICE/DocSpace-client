@@ -56,6 +56,7 @@ import {
   bootstrapEncryption,
   completeKeySetup,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
 
 test.use({
@@ -342,7 +343,7 @@ test.describe("Profile > Keys Management", () => {
   // phrase has a block of its own in Keys management"
   test("Locked key", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { passphrase } = await bootstrapEncryption(
+    const { passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,

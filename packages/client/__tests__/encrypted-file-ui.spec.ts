@@ -57,7 +57,7 @@ import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -576,7 +576,7 @@ test.describe("Media viewer of an encrypted file", () => {
     bytes?: Uint8Array;
     title?: string;
   }) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -743,7 +743,7 @@ test.describe("Encrypted file moved out of a private room", () => {
     mockRequest: WorkerFixture;
     baseUrl: string;
   }) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,

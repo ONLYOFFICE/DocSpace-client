@@ -46,8 +46,8 @@ import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
 import {
-  bootstrapEncryption,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
@@ -235,7 +235,7 @@ test.describe("Keys management — edge cases", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     // The shortest preset. The legacy key is migrated to the per-user key on
     // first read.

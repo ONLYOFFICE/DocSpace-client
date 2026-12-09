@@ -56,7 +56,7 @@ import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -116,7 +116,7 @@ async function openReportsRoom(
   baseUrl: string,
   seeds: Seed[],
 ) {
-  const { keysHandle: bobKeysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle: bobKeysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
@@ -290,7 +290,7 @@ test.describe("Private room — cross-user file exchange", () => {
     baseUrl,
   }) => {
     const { keysHandle: bobKeysHandle, passphrase: bobPassphrase } =
-      await bootstrapEncryption(page, mockRequest, baseUrl);
+      await seedEncryptionKey(page, mockRequest, baseUrl,);
     const bobServerKey = bobKeysHandle.getKeys()[0];
     expect(bobServerKey).toBeDefined();
     const bobPublicKeyB64 = bobServerKey.publicKey;

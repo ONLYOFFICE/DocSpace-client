@@ -56,7 +56,7 @@ import type { Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -110,7 +110,7 @@ test.describe("Private room — members bootstrap", () => {
     mockRequest,
     baseUrl,
   }) => {
-    const { keysHandle } = await bootstrapEncryption(
+    const { keysHandle } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -165,7 +165,7 @@ test.describe("Private room — pending access", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -334,7 +334,7 @@ test.describe("Private room — member removal during uploads", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,

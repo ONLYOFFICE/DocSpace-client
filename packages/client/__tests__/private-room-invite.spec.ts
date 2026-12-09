@@ -55,7 +55,7 @@ import type { Locator, Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { bootstrapEncryption, seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 test.use({
   sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
@@ -143,7 +143,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl,);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -174,7 +174,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl,);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -221,7 +221,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl,);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -250,7 +250,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl,);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -290,7 +290,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest: WorkerFixture,
     baseUrl: string,
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -455,7 +455,7 @@ test.describe("Private room — invite entry point", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -545,7 +545,7 @@ test.describe("Private room — invite entry point", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -655,7 +655,7 @@ test.describe("Private room — the invite panel waits for its room", () => {
 
   test("Room read fails", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { keysHandle } = await bootstrapEncryption(page, mockRequest, baseUrl);
+    const { keysHandle } = await seedEncryptionKey(page, mockRequest, baseUrl,);
     const accessHandle: { current: PrivacyroomAccessHandlerHandle | null } = {
       current: null,
     };
@@ -773,7 +773,7 @@ test.describe("Private room — reasons kept in the invite form are readable", (
     baseUrl: string,
     selectorItems: number[],
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -899,7 +899,7 @@ test.describe("Private room — people without a key are marked", () => {
     baseUrl: string,
     dan: typeof DAN = DAN,
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,

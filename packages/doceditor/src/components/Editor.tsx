@@ -50,6 +50,7 @@ import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import ErrorContainer from "@onlyoffice/apps-ui-kit/components/error-container/ErrorContainer";
+import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { FormWrapper } from "@onlyoffice/apps-ui-kit/components/form-wrapper";
 import { Loader, LoaderTypes } from "@onlyoffice/apps-ui-kit/components/loader";
 import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
@@ -175,23 +176,26 @@ const LinkPasswordForm = ({
           <Text fontSize="16px" fontWeight="600">
             {t("Common:PasswordRequired")}
           </Text>
-          <PasswordInput
-            simpleView
-            id="link-password"
-            inputName="password"
-            placeholder={t("Common:Password")}
-            inputValue={password}
+          <FieldContainer
+            isVertical
+            labelVisible={false}
             hasError={isWrong}
-            size={InputSize.large}
-            scale
-            autoComplete="off"
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          {isWrong ? (
-            <div data-testid="link-password-wrong" role="alert">
-              {t("Common:PrivateLinkWrongPasswordOrAddress")}
-            </div>
-          ) : null}
+            errorMessage={t("Common:PrivateLinkWrongPasswordOrAddress")}
+          >
+            <PasswordInput
+              simpleView
+              id="link-password"
+              inputName="password"
+              placeholder={t("Common:Password")}
+              inputValue={password}
+              hasError={isWrong}
+              size={InputSize.large}
+              scale
+              autoComplete="off"
+              isDisableTooltip
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </FieldContainer>
           <Button
             primary
             type="submit"
@@ -208,7 +212,12 @@ const LinkPasswordForm = ({
 const EditorMessage = ({
   config,
   children,
-}: Pick<EditorProps, "config"> & { children: React.ReactNode }) => (
+  isFullPage,
+}: Pick<EditorProps, "config"> & {
+  children: React.ReactNode;
+  /** The child fills the screen itself, as the error container of the kit does. */
+  isFullPage?: boolean;
+}) => (
   <div
     style={{
       display: "flex",
@@ -228,15 +237,19 @@ const EditorMessage = ({
       <Bar quotaExceededScope={config?.quotaExceededScope} />
     </div>
     <div
-      style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        padding: "24px",
-      }}
+      style={
+        isFullPage
+          ? { flex: 1, minHeight: 0 }
+          : {
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              padding: "24px",
+            }
+      }
     >
       {children}
     </div>
@@ -626,8 +639,10 @@ const EditorBody = ({
       ? t("Common:UnlockKey")
       : t("Common:TryAgain");
 
-  const renderMessage = (message: React.ReactNode) => (
-    <EditorMessage config={config}>{message}</EditorMessage>
+  const renderMessage = (message: React.ReactNode, isFullPage?: boolean) => (
+    <EditorMessage config={config} isFullPage={isFullPage}>
+      {message}
+    </EditorMessage>
   );
 
   if (isEncryptionGating && encryption.status === "link-password") {
@@ -672,7 +687,7 @@ const EditorBody = ({
             primary
             size={ButtonSize.medium}
             label={t("Common:GoToSection", {
-              sectionName: t("Common:Documents"),
+              sectionName: t("Common:Files"),
             })}
             onClick={() =>
               window.location.assign(
@@ -683,6 +698,7 @@ const EditorBody = ({
           />
         ) : null}
       </ErrorContainer>,
+      true,
     );
   }
 

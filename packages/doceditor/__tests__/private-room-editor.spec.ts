@@ -516,7 +516,9 @@ test.describe("Private room editor: a visitor of an external link", () => {
 
     await form.locator("#link-password").fill("not the password");
     await page.getByTestId("link-password-submit").click();
-    await expect(page.getByTestId("link-password-wrong")).toBeVisible();
+    await expect(
+      page.getByText("The password is wrong or the link was copied incompletely"),
+    ).toBeVisible();
     expect(await editorConfigs(page)).toEqual([]);
 
     await form.locator("#link-password").fill(LINK_PASSWORD);

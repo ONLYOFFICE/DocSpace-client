@@ -49,6 +49,8 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import LoaderTabs from "../categories/common/sub-components/loaderTabs";
 
+import styles from "./pluginSettingsTabs.module.scss";
+
 const SECTION_PATH: Record<SettingsSection, string> = {
   [SettingsSection.Customization]: "/portal-settings/customization",
   [SettingsSection.Security]: "/portal-settings/security",
@@ -73,10 +75,12 @@ export const usePluginSettingsTabs = (section: SettingsSection) => {
     id: getPluginTabId(key),
     name: value.label,
     content: (
-      <PluginWrappedComponent
-        pluginName={value.pluginName}
-        component={value.component}
-      />
+      <div className={styles.pluginTab}>
+        <PluginWrappedComponent
+          pluginName={value.pluginName}
+          component={value.component}
+        />
+      </div>
     ),
     onClick: () => {},
   }));

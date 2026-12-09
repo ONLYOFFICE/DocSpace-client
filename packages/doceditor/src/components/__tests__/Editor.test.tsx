@@ -593,7 +593,7 @@ describe("Editor", () => {
       [
         "Unlock dismissed",
         "unlock-cancelled",
-        "Common:EncryptedFileLockedHeader",
+        "Common:PrivateRoomLockedBarTitle",
         "Common:EncryptedFileUnlockToOpen",
         "Common:UnlockKey",
       ],

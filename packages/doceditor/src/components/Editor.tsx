@@ -88,7 +88,7 @@ import Bar from "./Bar";
 type TCustomization = NonNullable<IConfig["editorConfig"]>["customization"];
 
 type TKeyFlowText =
-  | "Common:EncryptedFileLockedHeader"
+  | "Common:PrivateRoomLockedBarTitle"
   | "Common:EncryptedFileUnlockToOpen"
   | "Common:EncryptedFileNoAccessYet"
   | "Common:EncryptedFileCannotOpenHeader"
@@ -113,7 +113,7 @@ type TKeyFlowEnd = {
 // Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready"
 const KEY_FLOW_ENDS: Partial<Record<TFileEncryptionStatus, TKeyFlowEnd>> = {
   "unlock-cancelled": {
-    header: "Common:EncryptedFileLockedHeader",
+    header: "Common:PrivateRoomLockedBarTitle",
     hint: "Common:EncryptedFileUnlockToOpen",
     action: "Common:UnlockKey",
   },
@@ -594,8 +594,8 @@ const EditorBody = ({
   // The keys are spelled out so the locale scanner finds them.
   const keyFlowText = (key: TKeyFlowText) => {
     switch (key) {
-      case "Common:EncryptedFileLockedHeader":
-        return t("Common:EncryptedFileLockedHeader");
+      case "Common:PrivateRoomLockedBarTitle":
+        return t("Common:PrivateRoomLockedBarTitle");
       case "Common:EncryptedFileUnlockToOpen":
         return t("Common:EncryptedFileUnlockToOpen");
       case "Common:EncryptedFileNoAccessYet":

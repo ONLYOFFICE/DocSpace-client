@@ -49,8 +49,11 @@ import {
 const path = "/sdk/file-selector";
 
 // The page reads the path of a folder named by `id` before it lists anything.
-test.beforeEach(({ port, serverRequestInterceptor }) => {
+test.beforeEach(async ({ page, baseUrl, port, serverRequestInterceptor }) => {
   serverRequestInterceptor.use(folderPathHandler(port));
+  await page
+    .context()
+    .addCookies([{ name: "asc_auth_key", value: "e2e-test-token", url: baseUrl }]);
 });
 
 describe("File selector single param light", () => {

@@ -44,8 +44,26 @@
 //
 // CommonJS on purpose -- a next.config.js is loaded as CommonJS.
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+
+let installedLockHash;
+
+const getInstalledLockHash = (appDir) => {
+  if (installedLockHash !== undefined) return installedLockHash;
+
+  const root = path.resolve(appDir, "../..");
+  const lockfile = ["node_modules/.pnpm/lock.yaml", "pnpm-lock.yaml"]
+    .map((file) => path.join(root, file))
+    .find((file) => fs.existsSync(file));
+
+  installedLockHash = lockfile
+    ? crypto.createHash("sha1").update(fs.readFileSync(lockfile)).digest("hex")
+    : "";
+
+  return installedLockHash;
+};
 
 const UI_KIT_PACKAGE = "@onlyoffice/apps-ui-kit";
 const UI_KIT_SRC_ENV = "DOCSPACE_UI_KIT_SRC";
@@ -140,11 +158,13 @@ const swcRules = (rules, found = []) => {
 };
 
 /**
- * Points an app's webpack config at a ui-kit checkout. A no-op when the
- * variable is unset, so every next.config.js can call it unconditionally.
- * Returns the checkout path, for the log line.
+ * Points an app's webpack config at a ui-kit checkout. Every next.config.js
+ * calls it unconditionally. Returns the checkout path, for the log line.
  */
 const applyUiKitSourceMode = (config, appDir) => {
+  if (config.cache && typeof config.cache === "object")
+    config.cache.version = `${config.cache.version ?? ""}|lock=${getInstalledLockHash(appDir)}`;
+
   const checkout = readCheckout(appDir);
 
   if (!checkout) return null;

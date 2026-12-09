@@ -5,17 +5,7 @@ import type { TAiProject } from "@docspace/shared/api/ai/projects";
 const api = vi.hoisted(() => ({
   createAiProject: vi.fn(),
   getAiProject: vi.fn(),
-  getAiProjectKnowledgeFiles: vi.fn(),
-  getAiProjectKnowledgeFilesCount: vi.fn(),
-  getAiProjectSkills: vi.fn(),
-  getAiProjectSummary: vi.fn(),
   getDefaultChatModelName: vi.fn(async () => null as string | null),
-  toAiProjectSummary: vi.fn((p: { aiProject: { profile?: { name?: string } | null } }) => ({
-    model: p.aiProject.profile?.name ?? null,
-    modelAvailable: true,
-    skills: ["from project"],
-    knowledge: [],
-  })),
   refreshAiProjectSettings: vi.fn(),
   updateAiProject: vi.fn(),
   toAiProject: vi.fn((dto: Record<string, unknown>) => ({ ...dto, aiProject: {} })),
@@ -31,15 +21,12 @@ const toastr = vi.hoisted(() => ({
   success: vi.fn(),
   info: vi.fn(),
 }));
-const aiApi = vi.hoisted(() => ({ retryVectorization: vi.fn() }));
 
 vi.mock("@docspace/shared/api/ai/projects", () => api);
 vi.mock("@docspace/shared/api/rooms", () => roomsApi);
 vi.mock("@docspace/shared/api/files", () => filesApi);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
-vi.mock("@docspace/shared/api/ai", () => aiApi);
 
-import { VectorizationStatus } from "@docspace/shared/enums";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 
 import type AiPresetsStore from "../AiPresetsStore";
@@ -85,8 +72,6 @@ const createStore = () => new AiProjectsStore(presets as unknown as AiPresetsSto
 describe("AiProjectsStore", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    api.getAiProjectSkills.mockResolvedValue([{ id: 12, title: "Skills", skills: [] }]);
-    api.getAiProjectKnowledgeFiles.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -120,7 +105,6 @@ describe("AiProjectsStore", () => {
       expect(opened.id).toBe(1);
       expect(store.activeProject?.id).toBe(1);
       expect(presets.setActivePreset).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
-      expect(api.getAiProjectSkills).not.toHaveBeenCalled();
     });
 
     it("reads a listed project before the chat opens on its rooms", async () => {
@@ -192,83 +176,11 @@ describe("AiProjectsStore", () => {
     it("closes the project and resets the preset", async () => {
       const store = createStore();
       await store.openProject(project(1));
-      await store.fetchSkills(1);
 
       store.closeProject();
 
       expect(store.activeProject).toBeNull();
-      expect(store.skills).toEqual([]);
       expect(presets.setActivePreset).toHaveBeenLastCalledWith(null);
-    });
-
-    it("reads the sources on demand, for the open project only", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-
-      await store.fetchSkills(1);
-      expect(store.skills).toEqual([{ id: 12, title: "Skills", skills: [] }]);
-
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce([{ id: 1, title: "a.docx" }]);
-      await store.fetchKnowledgeFiles(9);
-      expect(api.getAiProjectKnowledgeFiles).toHaveBeenCalledWith(9);
-      expect(store.knowledge).toEqual({ 9: [{ id: 1, title: "a.docx" }] });
-      expect(store.skillsPending).toBe(false);
-      expect(store.knowledgePending[9]).toBe(false);
-    });
-
-    it("reads the skills without a toast when nobody asked, and with one for an expanded room", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectSkills.mockRejectedValue(new Error("gone"));
-
-      await store.fetchSkills(1, { silent: true });
-      expect(toastr.error).not.toHaveBeenCalled();
-
-      await store.fetchSkills(1);
-      expect(toastr.error).toHaveBeenCalledTimes(1);
-    });
-
-    it("keeps the skills pending until the latest read ends, whichever ends first", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      let resolveOlder: (rooms: unknown) => void = () => {};
-      let resolveLatest: (rooms: unknown) => void = () => {};
-      api.getAiProjectSkills
-        .mockImplementationOnce(() => new Promise((resolve) => (resolveOlder = resolve)))
-        .mockImplementationOnce(() => new Promise((resolve) => (resolveLatest = resolve)));
-
-      const older = store.fetchSkills(1, { silent: true });
-      const latest = store.fetchSkills(1);
-
-      resolveOlder([]);
-      await older;
-      expect(store.skillsPending).toBe(true);
-
-      resolveLatest([{ id: 12, title: "Skills", skills: [] }]);
-      await latest;
-      expect(store.skillsPending).toBe(false);
-      expect(store.skills).toEqual([{ id: 12, title: "Skills", skills: [] }]);
-    });
-
-    it("counts the Knowledge rooms' files for the open project, leaving a failed room uncounted", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFilesCount.mockImplementation(async (roomId: number) => {
-        if (roomId === 31) throw new Error("gone");
-        return roomId === 30 ? 7 : 0;
-      });
-
-      await store.fetchKnowledgeCounts(1, [30, 31, 32]);
-
-      expect(store.knowledgeCounts).toEqual({ 30: 7, 32: 0 });
-      expect(toastr.error).not.toHaveBeenCalled();
-
-      // A count that lands after another project was opened is dropped, and
-      // opening resets what the previous project counted.
-      await store.openProject(project(2));
-      expect(store.knowledgeCounts).toEqual({});
-      await store.fetchKnowledgeCounts(1, [30]);
-      expect(store.knowledgeCounts).toEqual({});
     });
 
     it("re-reads the open project and re-syncs the chat", async () => {
@@ -292,7 +204,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(store.activeProject).toBe(opened);
 
-      store.knowledge = { 5: [], 6: [] };
       const knowledgeRoom = { id: 6, title: "Docs", roomType: 11, available: true, archived: false };
       const gpt = { id: "p2", name: "GPT", provider: "openai", available: true };
       const updated = { ...opened, aiProject: { ...opened.aiProject, profile: gpt, knowledgeRooms: [knowledgeRoom] } };
@@ -302,7 +213,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(api.refreshAiProjectSettings).toHaveBeenLastCalledWith(opened);
       expect(store.activeProject).toEqual(updated);
-      expect(Object.keys(store.knowledge)).toEqual(["6"]);
       expect(presets.setActivePreset).toHaveBeenCalledTimes(1);
     });
   });
@@ -660,120 +570,39 @@ describe("AiProjectsStore", () => {
     });
   });
 
-  describe("retryKnowledgeFile", () => {
-    const knowledge = () => [
-      { id: 1, title: "a.docx", vectorizationStatus: VectorizationStatus.Failed },
-      { id: 2, title: "b.docx", vectorizationStatus: VectorizationStatus.Completed },
-    ];
-
-    it("queues the file again, shown in progress at once", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockResolvedValue(undefined);
-
-      await store.retryKnowledgeFile(30, 1);
-
-      expect(aiApi.retryVectorization).toHaveBeenCalledWith([1]);
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.InProgress);
-    });
-
-    it("puts the file back to failed when the request is refused", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockRejectedValue(new Error("busy"));
-
-      await store.retryKnowledgeFile(30, 1);
-
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.Failed);
-      expect(toastr.error).toHaveBeenCalledWith("busy");
-    });
-  });
-
-  describe("the tile summaries", () => {
-    const summary = { model: "Claude", modelAvailable: true, skills: ["Legal"], knowledge: ["Wiki"] };
-
-    it("reads the portal's chat model once for the tiles of agents without their own", async () => {
-      api.getAiProjectSummary.mockResolvedValue(summary);
+  describe("the portal's chat model", () => {
+    it("is read once for the cards of agents without their own", async () => {
       api.getDefaultChatModelName.mockResolvedValue("GLM 5.3 Flash");
       const store = createStore();
-      await Promise.all([store.fetchTileSummary(1), store.fetchTileSummary(2)]);
+      await Promise.all([store.fetchDefaultModel(), store.fetchDefaultModel()]);
       await store.fetchDefaultModel();
       expect(store.defaultModelName).toBe("GLM 5.3 Flash");
       expect(api.getDefaultChatModelName).toHaveBeenCalledTimes(1);
     });
 
-    it("reads a project's summary once, however many tiles ask", async () => {
-      api.getAiProjectSummary.mockResolvedValue(summary);
-      const store = createStore();
-      await Promise.all([store.fetchTileSummary(7), store.fetchTileSummary(7)]);
-      await store.fetchTileSummary(7);
-
-      expect(api.getAiProjectSummary).toHaveBeenCalledTimes(1);
-      expect(store.tileSummaries[7]).toEqual(summary);
-    });
-
-    it("tries a failed read again for the next tile that asks", async () => {
-      api.getAiProjectSummary.mockRejectedValueOnce(new Error("down")).mockResolvedValueOnce(summary);
-      const store = createStore();
-      await store.fetchTileSummary(7);
-      expect(store.tileSummaries[7]).toBeUndefined();
-
-      await store.fetchTileSummary(7);
-      expect(store.tileSummaries[7]).toEqual(summary);
-    });
-
-    it("takes the summary of a project saved in the form, without a read", async () => {
-      api.updateAiProject.mockResolvedValue(project(7));
-      const store = createStore();
-      await store.updateProject(7, { title: "Renamed" });
-
-      expect(store.tileSummaries[7]).toMatchObject({ model: "Claude", skills: ["from project"] });
-      await store.fetchTileSummary(7);
-      expect(api.getAiProjectSummary).not.toHaveBeenCalled();
-    });
-
-    it("reads the summaries and the portal's model again once the list is read again, showing the old ones meanwhile", async () => {
-      api.getAiProjectSummary.mockResolvedValue(summary);
+    it("is read again once the list is read again, showing the old one meanwhile", async () => {
       api.getDefaultChatModelName.mockResolvedValue("GLM 5.3 Flash");
       const store = createStore();
-      await store.fetchTileSummary(7);
       await store.fetchDefaultModel();
 
-      store.refreshTileSummaries();
-      expect(store.tileSummaries[7]).toEqual(summary);
-      const renamed = { ...summary, skills: ["Contracts"] };
-      api.getAiProjectSummary.mockResolvedValue(renamed);
+      store.markAgentsListRead();
+      expect(store.defaultModelName).toBe("GLM 5.3 Flash");
       api.getDefaultChatModelName.mockResolvedValue("Claude");
-      await store.fetchTileSummary(7);
+      await store.fetchDefaultModel();
       await store.fetchDefaultModel();
 
-      expect(api.getAiProjectSummary).toHaveBeenCalledTimes(2);
-      expect(store.tileSummaries[7]).toEqual(renamed);
+      expect(api.getDefaultChatModelName).toHaveBeenCalledTimes(2);
       expect(store.defaultModelName).toBe("Claude");
-      // Read once per read of the list.
-      await store.fetchTileSummary(7);
-      expect(api.getAiProjectSummary).toHaveBeenCalledTimes(2);
     });
 
-    it("reads a shown summary again when its project changes, and drops it when the project is gone", async () => {
-      api.getAiProjectSummary.mockResolvedValue(summary);
+    it("is tried again by the next card when none was found", async () => {
+      api.getDefaultChatModelName.mockResolvedValueOnce(null).mockResolvedValueOnce("GLM 5.3 Flash");
       const store = createStore();
-      // Never shown: nothing to read again.
-      await store.refreshTileSummary(7);
-      expect(api.getAiProjectSummary).not.toHaveBeenCalled();
+      await store.fetchDefaultModel();
+      expect(store.defaultModelName).toBeNull();
 
-      await store.fetchTileSummary(7);
-      const changed = { ...summary, model: "GPT" };
-      api.getAiProjectSummary.mockResolvedValue(changed);
-      await store.refreshTileSummary(7);
-      expect(store.tileSummaries[7]).toEqual(changed);
-
-      store.forgetTileSummary(7);
-      expect(store.tileSummaries[7]).toBeUndefined();
+      await store.fetchDefaultModel();
+      expect(store.defaultModelName).toBe("GLM 5.3 Flash");
     });
   });
 });

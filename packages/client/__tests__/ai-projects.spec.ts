@@ -576,6 +576,35 @@ test.describe("AI Chat section", () => {
       await expect(page.getByTestId("ai-template-verified")).toHaveCount(0);
     });
 
+    // Spec: ai-agents-list, "A card reads nothing of its own"
+    test("draws the cards from the list alone, with no read per agent", async ({
+      page,
+      baseUrl,
+    }) => {
+      const perAgentReads: string[] = [];
+      page.on("request", (request) => {
+        const url = request.url();
+        if (
+          /\/files\/rooms\/\d+\/(sources|model)(\?|$)/.test(url) ||
+          url.includes("/ai/profiles/get-by-id")
+        )
+          perAgentReads.push(url);
+      });
+      await page.goto(`${baseUrl}${AGENTS_URL}`);
+
+      const card = tileOf(page, AI_PROJECT_WITH_SOURCES.title);
+      await expect(card.getByTestId("ai-project-tile-model")).toHaveText(
+        AI_PROJECT_WITH_SOURCES.aiProject.profile!.name,
+      );
+      await expect(card.getByTestId("ai-project-tile-skills-item")).toHaveCount(2);
+      await expect(card.getByTestId("ai-project-tile-knowledge")).toContainText(
+        AI_PROJECT_WITH_SOURCES.aiProject.knowledgeRooms[0].title,
+      );
+      await expect(tileOf(page, FINANCE_AGENT.title)).toBeVisible();
+
+      expect(perAgentReads).toEqual([]);
+    });
+
     // Spec: ai-agents-list, "Agent card" (every card of the list is as high)
     test("draws the agent cards in rows that do not overlap", async ({
       page,

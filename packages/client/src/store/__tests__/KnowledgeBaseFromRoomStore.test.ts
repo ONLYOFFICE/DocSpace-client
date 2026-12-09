@@ -25,7 +25,8 @@ const toast = vi.hoisted(() => ({
 vi.mock("@docspace/shared/api/rooms", () => api);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr: toast }));
 
-const { default: KnowledgeBaseFromRoomStore } = await import(
+const { default: KnowledgeBaseFromRoomStore, KNOWLEDGE_BASE_POLL_FAILURES_LIMIT } =
+  await import(
   "../KnowledgeBaseFromRoomStore"
 );
 
@@ -325,15 +326,52 @@ describe("KnowledgeBaseFromRoomStore - A failed operation", () => {
     expect(store.isRunning).toBe(false);
   });
 
+  it("A read of the status that fails once does not end the operation", async () => {
+    api.createKnowledgeBaseFromRoom.mockResolvedValue(status());
+    api.getKnowledgeBaseCreatingStatus
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockResolvedValueOnce(status({ progress: 40 }))
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockResolvedValueOnce(done());
+    const { store, steps, tick, onOpenNewRoom } = setup();
+
+    await store.start({ id: 7 }, "Contracts", false, t);
+    await tick();
+    await tick();
+
+    expect(store.isRunning).toBe(true);
+    expect(steps.some((step) => step.alert)).toBe(false);
+
+    await tick();
+    expect(steps.at(-1)).toMatchObject({ percent: 40 });
+
+    // The count of failed reads starts again after an answer.
+    await tick();
+    await tick();
+    await tick();
+
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(onOpenNewRoom).toHaveBeenCalled();
+    expect(store.isRunning).toBe(false);
+  });
+
   it("The status cannot be read", async () => {
     api.createKnowledgeBaseFromRoom.mockResolvedValue(status());
-    api.getKnowledgeBaseCreatingStatus.mockRejectedValueOnce(
+    api.getKnowledgeBaseCreatingStatus.mockRejectedValue(
       new Error("Network Error"),
     );
     const { store, steps, tick, onOpenNewRoom } = setup();
 
     await store.start({ id: 7 }, "Contracts", false, t);
-    await tick();
+    for (let read = 0; read < KNOWLEDGE_BASE_POLL_FAILURES_LIMIT; read += 1) {
+      await tick();
+    }
+
+    expect(api.getKnowledgeBaseCreatingStatus).toHaveBeenCalledTimes(
+      KNOWLEDGE_BASE_POLL_FAILURES_LIMIT,
+    );
 
     expect(steps.at(-1)).toMatchObject({
       label: "Network Error",

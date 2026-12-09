@@ -164,6 +164,21 @@ operation that is already running, the client SHALL follow that operation.
 - **WHEN** the user confirms while their operation started in another tab is still running, and the server answers with that operation
 - **THEN** the operations progress shows that operation and no second knowledge base is created
 
+### Requirement: A lost answer about the progress
+
+A read of the status that fails SHALL NOT end the following of the operation by itself. The client SHALL report the
+operation as failed only after three reads in a row have failed.
+
+#### Scenario: One answer about the progress is lost
+
+- **WHEN** a read of the status fails once while the operation is running, and the next read succeeds
+- **THEN** the operations progress goes on showing the operation and no error is shown
+
+#### Scenario: The status cannot be read
+
+- **WHEN** three reads of the status in a row fail
+- **THEN** the operations progress shows the error and no knowledge base is opened
+
 ### Requirement: Result of the operation
 
 When the operation ends without an error the client SHALL show `Files:KnowledgeBaseFromRoomCreated`, refresh the count of AI

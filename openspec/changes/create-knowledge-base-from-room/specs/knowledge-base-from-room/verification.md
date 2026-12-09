@@ -37,22 +37,25 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | A Virtual Data Room | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:277` (the dialog reads `protected` from the summary; which rooms are protected is the server's "Protected source rooms") | UNIT-CONFIRMED |
 | Confirmation ticked | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:292` | UNIT-CONFIRMED |
 | A room without protection | `packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/__tests__/CreateKnowledgeBaseFromRoomDialog.test.tsx:317` | UNIT-CONFIRMED |
-| **Progress of the operation** | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:168`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:160` | UNIT-CONFIRMED |
-| Running | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:137` | UNIT-CONFIRMED |
-| A second start | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:188`, `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.filesContextOptions.test.ts:948` | UNIT-CONFIRMED |
-| An operation started in another tab | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:203` | UNIT-CONFIRMED |
+| **Progress of the operation** | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:169`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:161` | UNIT-CONFIRMED |
+| Running | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:138` | UNIT-CONFIRMED |
+| A second start | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:189`, `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.filesContextOptions.test.ts:948` | UNIT-CONFIRMED |
+| An operation started in another tab | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:204` | UNIT-CONFIRMED |
+| **A lost answer about the progress** | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:329`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:360` (the limit is `KNOWLEDGE_BASE_POLL_FAILURES_LIMIT`) | UNIT-CONFIRMED |
+| The status cannot be read | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:360` | UNIT-CONFIRMED |
+| One answer about the progress is lost | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:329` | UNIT-CONFIRMED |
 | **Result of the operation** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:308` | E2E-CONFIRMED |
-| All files copied | `packages/client/__tests__/knowledge-base-from-room.spec.ts:308`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:236` | E2E-CONFIRMED |
-| Some files skipped | `packages/client/__tests__/knowledge-base-from-room.spec.ts:350`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:255` | E2E-CONFIRMED |
-| **A failed operation** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:272` | E2E-CONFIRMED |
-| Tariff limit reached | `packages/client/__tests__/knowledge-base-from-room.spec.ts:383`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:273` | E2E-CONFIRMED |
-| The operation fails midway | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:301` | E2E-CONFIRMED |
-| **A start refused while indexing is off** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:403`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:395` (the E2E case signs in as the owner and reads the text for admins) | E2E-CONFIRMED |
-| Indexing turned off meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:378` (a room admin reads the text for users) | UNIT-CONFIRMED |
-| The right was taken away meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:417` | UNIT-CONFIRMED |
+| All files copied | `packages/client/__tests__/knowledge-base-from-room.spec.ts:308`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:237` | E2E-CONFIRMED |
+| Some files skipped | `packages/client/__tests__/knowledge-base-from-room.spec.ts:350`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:256` | E2E-CONFIRMED |
+| **A failed operation** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:273` | E2E-CONFIRMED |
+| Tariff limit reached | `packages/client/__tests__/knowledge-base-from-room.spec.ts:383`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:274` | E2E-CONFIRMED |
+| The operation fails midway | `packages/client/__tests__/knowledge-base-from-room.spec.ts:368`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:302` | E2E-CONFIRMED |
+| **A start refused while indexing is off** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:403`, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:433` (the E2E case signs in as the owner and reads the text for admins) | E2E-CONFIRMED |
+| Indexing turned off meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:416` (a room admin reads the text for users) | UNIT-CONFIRMED |
+| The right was taken away meanwhile | `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:455` | UNIT-CONFIRMED |
 | **The copy is a one-time snapshot** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:338` (the opened base offers no action to bring anything over); the client has no code that links a base to its source room, so there is nothing else for a test to reach | E2E-CONFIRMED |
 | The source room afterwards | server, "What the job creates" (`products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs` [CreateKnowledgeBaseOperation.DoJob]: the job reads the source room and writes into the new base only) | SERVER-SPEC |
 | A file added later | `packages/client/__tests__/knowledge-base-from-room.spec.ts:338` | E2E-CONFIRMED |
-| **What is not carried over** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:228` (the screenshot of the dialog: a name field and nothing to pick or carry over); the start request holds `title` and `confirmProtected` only, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:137` | E2E-CONFIRMED |
+| **What is not carried over** | `packages/client/__tests__/knowledge-base-from-room.spec.ts:228` (the screenshot of the dialog: a name field and nothing to pick or carry over); the start request holds `title` and `confirmProtected` only, `packages/client/src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts:138` | E2E-CONFIRMED |
 | A room with members and a link | server, "What the job creates", scenario "Nothing carried over" (`products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs` [CreateKnowledgeBaseOperation.DoJob]) | SERVER-SPEC |
 | Files in folders | server, "What the job creates", scenario "Nested folders are flattened" (same file and method) | SERVER-SPEC |

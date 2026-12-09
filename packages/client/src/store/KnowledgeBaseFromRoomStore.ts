@@ -61,6 +61,13 @@ import type SecondaryProgressDataStore from "./SecondaryProgressDataStore";
 export const KNOWLEDGE_BASE_POLL_INTERVAL = 1000;
 
 /**
+ * How many reads of the status may fail in a row before the operation is
+ * reported as failed. The server goes on with the copy whatever happens to
+ * one request, so a single lost answer says nothing about the operation.
+ */
+export const KNOWLEDGE_BASE_POLL_FAILURES_LIMIT = 3;
+
+/**
  * The one operation of this kind a user may run: the server keeps a single
  * record per account, so the progress panel holds a single item for it.
  */
@@ -233,11 +240,22 @@ class KnowledgeBaseFromRoomStore {
       alert: false,
     });
 
+    let failedReads = 0;
+
     try {
       while (!status.isCompleted) {
         await this.wait(KNOWLEDGE_BASE_POLL_INTERVAL);
 
-        const next = await getKnowledgeBaseCreatingStatus();
+        let next: TKnowledgeBaseCreatingStatus | undefined;
+
+        try {
+          next = await getKnowledgeBaseCreatingStatus();
+          failedReads = 0;
+        } catch (error) {
+          failedReads += 1;
+          if (failedReads >= KNOWLEDGE_BASE_POLL_FAILURES_LIMIT) throw error;
+          continue;
+        }
 
         // The record is kept until the next start, so an answer without one
         // means the operation was lost on the server.

@@ -20,8 +20,8 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 
 ## 4. Dialog
 
-- [ ] 4.1 Build the dialog: it reads the summary, shows the counts, the size and the reasons, holds the name field prefilled with the room name, and keeps the confirm button disabled while loading, on a failed summary, with a blank name, or with nothing suitable to copy. Verify: unit tests for "Summary before the start", "Name of the new knowledge base" and "Nothing suitable to copy" pass with `cd packages/client && pnpm exec vitest run src/components/dialogs`.
-- [ ] 4.2 Add the AI credits warning and the protected-room notice with its confirmation, and send `confirmProtected` with the start. Verify: unit tests for "Warning about AI credits" and "Confirmation for a protected room" in the same test file pass.
+- [x] 4.1 Build the dialog: it reads the summary, shows the counts, the size and the reasons, holds the name field prefilled with the room name, and keeps the confirm button disabled while loading, on a failed summary, with a blank name, or with nothing suitable to copy. Verify: unit tests for "Summary before the start", "Name of the new knowledge base" and "Nothing suitable to copy" pass with `cd packages/client && pnpm exec vitest run src/components/dialogs`.
+- [x] 4.2 Add the AI credits warning and the protected-room notice with its confirmation, and send `confirmProtected` with the start. Verify: unit tests for "Warning about AI credits" and "Confirmation for a protected room" in the same test file pass.
 
 ## 5. Operation and result
 

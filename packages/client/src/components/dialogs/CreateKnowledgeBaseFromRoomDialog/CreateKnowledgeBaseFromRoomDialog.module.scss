@@ -1,0 +1,43 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nameField {
+  margin: 0;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding-block: 8px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reasons {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.error {
+  color: var(--status-error);
+}
+
+.notice,
+.protection {
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--info-bar-background);
+}
+
+.protection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

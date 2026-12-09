@@ -32,6 +32,8 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { tfaAppSettingsHandler } from "@docspace/shared/__mocks__/handlers/settings/tfaAppSettings";
 
+import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
+
 import { expect, test, TEST_PORT } from "../fixtures/base";
 import { fakePlugins, openWithPlugins } from "../helpers/plugins";
 
@@ -78,6 +80,9 @@ const fakePluginHandlers = (plugins: TFakeSettingsTabPlugin[]) =>
 
 const tab = (page: Page, name: string) => page.getByRole("tab", { name });
 
+const sectionHeader = (page: Page) =>
+  page.locator(".settings-section_header .header");
+
 test.describe("Settings tab plugin scope", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
@@ -86,7 +91,7 @@ test.describe("Settings tab plugin scope", () => {
     );
   });
 
-  test("The plugin's tab follows the section's own tabs and opens at its own address", async ({
+  test("The plugin's tab follows the section's own tabs, opens at its own address and fills the page under the tab bar", async ({
     page,
     baseUrl,
     mockRequest,
@@ -101,8 +106,32 @@ test.describe("Settings tab plugin scope", () => {
     await tab(page, "DLP").click();
     await page.waitForURL(`**${SECURITY_URL}/p/dlp-rules`);
 
-    await expect(page.locator("#dlp-tab")).toContainText(
-      "Three rules check every upload.",
+    const content = page.locator("#dlp-tab");
+    await expect(content).toContainText("Three rules check every upload.");
+    await expect(sectionHeader(page)).toHaveText("Security");
+
+    const contentBox = await content.boundingBox();
+    const bodyBox = await page.locator(".tabs-body").boundingBox();
+    const headerBox = await sectionHeader(page).boundingBox();
+
+    if (!contentBox || !bodyBox || !headerBox)
+      throw new Error("The tab is not laid out");
+
+    expect(contentBox.width).toBeCloseTo(bodyBox.width, 0);
+
+    await page.mouse.move(0, 0);
+
+    await expectScreenshot(
+      page,
+      ["desktop", "plugins-settings-tab", "settings-tab.png"],
+      {
+        clip: {
+          x: headerBox.x,
+          y: headerBox.y,
+          width: 1000,
+          height: contentBox.y + contentBox.height + 16 - headerBox.y,
+        },
+      },
     );
   });
 
@@ -122,6 +151,7 @@ test.describe("Settings tab plugin scope", () => {
 
     await expect(page.locator("#dlp-tab")).toBeVisible();
     await expect(tab(page, "DLP")).toHaveAttribute("aria-selected", "true");
+    await expect(sectionHeader(page)).toHaveText("Security");
   });
 
   test("A plugin tab address no plugin owns sends the user to the section's first tab", async ({

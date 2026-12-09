@@ -26,35 +26,42 @@ No stashed design document covers these paths.
 
 ## Decisions
 
-### 1. The editor asks the link whether the caller is a member, before the member flow
+The owner decided decisions 2 and 4 on 2026-12-09 and confirmed the text of decision 2. They also chose that the client does not wait for the backend; decision 1 meets that without a membership rule of its own.
 
-When the address has `share` and no valid secret, the key flow first calls `validatePublicRoomKey(share)`, the same `GET files/share/{key}` it already calls for a visitor. If the answer names a working link of a private item (`isPrivate`, status `Ok` or `RequiredPassword`) and `isRoomMember` is false, the flow ends in a new state, `link-incomplete`. In every other case it goes on with the member flow as today. The status matters because `ExternalLinkHelper.ValidateAsync` returns before it computes `isRoomMember` for any other status: an expired link keeps its record and answers `isPrivate` with `isRoomMember` false even for a member.
+### 1. The editor asks the file keys route whether the caller is a member
 
-- Rule chosen: membership decides, not the type of the caller. A member keeps a working editor with their own key, and every non-member gets the new page. That includes a visitor without an account, who has no member flow at all and today reaches `Common:SomethingWentWrong`.
-- An invalid or expired link goes to the member flow. Such a link gives a non-member no editor configuration: the page of the server render already sends that case to `/share/private`. So only a member can reach the editor with it, and the member flow stays.
+When the address has `share` and no valid secret, the key flow first reads `GET files/file/{fileId}/publickeys` (`getFilePublicKeys`, the call of the visitor path). The request carries the link key in `Request-Token`, which the request client takes from the `share` parameter of the address. If the answer holds an entry with `isLink` true, the caller reads the file only through the link: the flow ends in a new state, `link-incomplete`. Otherwise the flow goes on with the member flow as today.
+
+The server decides the answer (`SecurityController.GetEncryptionAccess` → `EncryptionKeyPairDtoHelper`, `../server/products/ASC.Files/Core/Core/Entries/EncryptionKeyPairDto.cs`). A caller without an account, or one for whom `ReadsThroughLinkOnlyAsync` is true, gets `GetLinkSessionKeysAsync`: one entry of the link (`IsLink` mapped to true) and the members' public keys. The owner of the room (`CreateBy`) and a holder of a pure share other than `Restrict` or `None` get the member key set, which has no link entry.
+
+- Rule chosen: the server's own membership rule of the file keys route, which already names the owner a member. The editor works for the owner before the backend task of decision 3. The client adds no rule of its own.
+- A visitor without an account has no member flow. If the request fails for them, the flow also ends in `link-incomplete`, instead of `Common:SomethingWentWrong`. For a signed-in caller a failed request goes on to the member flow, which ends in its own states.
+- Alternative rejected: `GET files/share/{key}` and its `isRoomMember`. That flag names the owner no member until the backend task lands. It is also not computed for an expired link, so a member with an expired link would be taken for a visitor.
 - Alternative rejected: running the member flow first and replacing its end states when `share` is present. The `no-key` dialog would open first, and the check would come too late.
 - Alternative rejected: deciding from `share` alone. A member whose saved address carries a link key would lose the editor.
 
 ### 2. The page reuses the look of the visitor's page
 
-The state renders `ErrorContainer` from `@onlyoffice/apps-ui-kit`, the component of the `/share/private` messages, with a header and a hint. It has no button. Proposed English text, to be confirmed:
+The state renders `ErrorContainer` from `@onlyoffice/apps-ui-kit`, the component of the `/share/private` messages, with a header and a hint:
 
 - `Common:PrivateLinkOpenWholeHeader`: "Open this file through its link"
 - `Common:PrivateLinkOpenWholeHint`: "This file was shared with you through a link. Open the whole address of the link you received, including the part after #."
 
-The existing `Common:PrivateLinkIncompleteHeader` ("The link was copied incompletely") is not reused: the user who comes from Shared with me copied nothing. A button is left out, since the page has neither the address of the link nor a place that would help. Brand and product names are not in the text.
+The existing `Common:PrivateLinkIncompleteHeader` ("The link was copied incompletely") is not reused: the user who comes from Shared with me copied nothing. Brand and product names are not in the text.
 
 ### 3. Backend: one membership rule for both routes
 
-`ValidationInfo.IsRoomMember` shall follow the rule of `ReadsThroughLinkOnlyAsync`: the owner of the room (`CreateBy`), or a holder of a pure share other than `Restrict` or `None`. This also stops counting a record that grants no access. The client needs no code for it: the visitor's page already calls `goToRoom` when the flag is set, and the mock already has `setRoomMember`.
+`ValidationInfo.IsRoomMember` (`ExternalLinkHelper.GetEntryAndProcessAsync`) shall follow the rule of `ReadsThroughLinkOnlyAsync`: the owner of the room (`CreateBy`), or a holder of a pure share other than `Restrict` or `None`. This also stops counting a record that grants no access. The visitor's page needs no code for it: it already calls `goToRoom` when the flag is set, and the mock already has `setRoomMember`.
 
-Alternative rejected: the client treating a 200 answer of a member route as membership. That would mean a second request on a page that must stay anonymous-safe, and it would leave two server rules in place.
+### 4. A button to Documents for signed-in users who are not guests
+
+The page offers `Common:GoToSection` with `sectionName` set to `Common:Documents`, which opens the Documents section of the portal: the personal folder route of the client. It is not shown to a visitor without an account, who has no portal to go to. It is also not shown to a guest. The server gives a guest a personal folder id (`GlobalFolder`, `IsGuestAsync` branch), but whether a guest sees a Documents section in the client is not settled here, so the page does not offer one. The editor reads the user's type from the user it already loads.
 
 ## Risks / Trade-offs
 
-- [A member reaches the editor through an address whose link is revoked or expired] → Only a working link can end in the new state (decision 1), so the member flow runs. Unit cases cover an expired and an invalid answer.
-- [Until the backend change lands, the owner's editor address with `share` would show the new page] → With the backend task not done, the editor treats the owner as a non-member. Order: the client task that adds the state waits for the backend task, or is accepted with this known gap for the owner.
-- [One more request on the editor page] → Only on the path with `share` and no secret, which is rare. The answer is not cached between attempts.
+- [A member reaches the editor through an address whose link is revoked or expired] → The file keys route answers a member with the member key set whatever the state of the link, so the member flow runs. A unit case covers it.
+- [One more request on the editor page] → Only on the path with `share` and no secret, which is rare. The member flow that follows reads its own route, so the answer is not reused.
+- [The visitor's page still treats the owner as a visitor until the backend task lands] → Decision 3. The editor is not affected (decision 1).
 
 ## Migration Plan
 

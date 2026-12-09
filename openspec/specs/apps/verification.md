@@ -33,10 +33,12 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Locked while saving | `page:105` | CODE-ONLY |
 | **A switched-off application is gone** | | |
 | Rooms address redirected to the dashboard | `apps-disabled.spec.ts:97, 110` | E2E-CONFIRMED |
-| Redirect; shared route open while either app is on | `guardTest:105, 114` | UNIT-CONFIRMED |
+| Redirect; shared route open while either app is on | `guardTest:116, 125` | UNIT-CONFIRMED |
 | Sidebar leaves out Rooms and Forms | `src/components/ClientArticleSidebar/index.tsx:623, 701, 1014-1015` | CODE-ONLY |
 | **Before the list of applications arrives** | | |
-| Waits on standalone, not in SaaS; passes after a failed load; asks for the list | `guardTest:86, 93, 99, 123` | UNIT-CONFIRMED |
+| Waits on standalone, not in SaaS; passes after a failed load; asks for the list | `guardTest:86, 93, 99, 134` | UNIT-CONFIRMED |
+| The E2E rooms address waits for the list on every installation | `guardTest:105`; `storeTest:154, 161` | UNIT-CONFIRMED |
+| E2E rooms address on a portal that is not standalone | `private-rooms-app-off.spec.ts:167` | E2E-CONFIRMED |
 | Rooms open after a failed load | `apps-disabled.spec.ts:126` | E2E-CONFIRMED |
 | Optimistic until loaded; failure flagged and cleared on retry | `storeTest:108, 115, 127` | UNIT-CONFIRMED |
 | **What a switched-off application takes along** | | |
@@ -54,7 +56,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 
 | What | Why | Where |
 |---|---|---|
-| The Private application and its section | Owned by `private-rooms/feature-gating` and `private-rooms/sidebar-section` | `storeTest:174-294` |
+| The Private application and its section | Owned by `private-rooms/feature-gating` and `private-rooms/sidebar-section` | `storeTest:190-310` |
 | Application cards of the dashboard and enabling from there | Owned by `dashboard` | `src/pages/Dashboard/hooks/__tests__/useModuleItems.test.tsx` |
-| Installing and removing the AI forms and arbiter applications; a guest kept out of the AI files page | Owned by the change `ai-chat-agents-design` | `store:238-329`; `guardTest:131` |
+| Installing and removing the AI forms and arbiter applications; a guest kept out of the AI files page | Owned by the change `ai-chat-agents-design` | `store:241-331`; `guardTest:142` |
 | The SaaS client ignores a flag stored as off on the server | A product decision stated in Purpose, not a defect | `store:197-202` |

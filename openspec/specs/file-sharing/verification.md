@@ -58,14 +58,14 @@ server decides it; cited from `../server/openspec/specs`).
 | **The Recent section** | | |
 | The editor adds an opened document with `addFileToRecent` | `packages/doceditor/src/hooks/useEditorEvents.ts:1203` | CODE-ONLY |
 | List and empty view | `recent.spec.ts:61-94` | E2E-CONFIRMED |
-| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:196-227`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
+| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:197-228`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
 | Offered only in Recent | `menu:1037-1043` | CODE-ONLY |
 | **Favorites** | | |
 | Mark: `Common:MarkedAsFavorite` | `favorites.spec.ts:316-347`; `packages/client/src/store/ContextOptionsStore.tsx:373-384` | E2E-CONFIRMED |
 | Remove in Favorites: entry dropped, empty view | `favorites.spec.ts:105-157`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:102-112` | E2E-CONFIRMED |
 | Section and empty view | `favorites.spec.ts:63-103` | E2E-CONFIRMED |
 | **Context menus of Recent and Favorites entries** | | |
-| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:96-194` (screenshots) | E2E-CONFIRMED |
+| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:96-195` (screenshots) | E2E-CONFIRMED |
 | Favorites: folder, file by link, in a room, shared, Archive, image | `favorites.spec.ts:159-314` (screenshots) | E2E-CONFIRMED |
 
 ## Left out of the spec

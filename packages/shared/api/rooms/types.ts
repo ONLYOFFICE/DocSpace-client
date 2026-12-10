@@ -45,6 +45,7 @@ import type {
   RoomsType,
   ShareAccessRights,
   ValidationStatus,
+  VectorizationStatus,
 } from "../../enums";
 import type {
   TAvailableShareRights,
@@ -101,6 +102,20 @@ export type TWatermark = {
   isImage?: boolean;
 };
 
+/** A room an agent links, as its `aiSummary` names it. */
+export type TAiSummaryRoom = { id: number; title: string };
+
+/**
+ * What an agent is made of, as its room answers it: its own chat model,
+ * `null` when it has none or its profile is gone (`name` is `null` when the
+ * models could not be read), and its linked rooms by title.
+ */
+export type TAiSummary = {
+  model: { profileId: string; name: string | null } | null;
+  skillSets: TAiSummaryRoom[];
+  knowledgeBases: TAiSummaryRoom[];
+};
+
 export type TRoom = {
   parentId: number;
   filesCount: number;
@@ -110,6 +125,14 @@ export type TRoom = {
    * not. Only a skill set and a knowledge base carry it.
    */
   linkedProjectsCount?: number;
+  /** Only an agent carries it. */
+  aiSummary?: TAiSummary;
+  /**
+   * How far the files of a knowledge base are indexed: `Failed` when one
+   * could not be, else `InProgress` while one is, else `Completed`; `null`
+   * when no file is queued. Only a knowledge base carries it.
+   */
+  vectorizationStatus?: VectorizationStatus | null;
   new: number;
   mute: boolean;
   tags: string[];
@@ -420,6 +443,12 @@ export enum FeedActionKeys {
   RoomGroupRemove = "RoomGroupRemove",
   AgentCreated = "AgentCreated",
   AgentRenamed = "AgentRenamed",
+  SkillSetCreated = "SkillSetCreated",
+  SkillSetRenamed = "SkillSetRenamed",
+  KnowledgeBaseCreated = "KnowledgeBaseCreated",
+  KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
+  SkillSetCopied = "SkillSetCopied",
+  KnowledgeBaseCopied = "KnowledgeBaseCopied",
 }
 
 export type CapitalizedFeedAction = Capitalize<FeedAction>;

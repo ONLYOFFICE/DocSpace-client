@@ -82,40 +82,32 @@ const renderDetails = (
 beforeEach(() => vi.clearAllMocks());
 
 describe("Details of a knowledge base", () => {
-  it("counts its files and tells its state from them, read again on selection", async () => {
-    const getKnowledgeBase = vi.fn(() => ({ total: 3, inProgress: 1, failed: 0 }));
-    const fetchKnowledgeBase = vi.fn();
-    const { container } = renderDetails(base, { getKnowledgeBase, fetchKnowledgeBase });
+  it("counts its files and tells its state as its room carries it", async () => {
+    const { container } = renderDetails({ ...base, vectorizationStatus: VectorizationStatus.InProgress });
 
     await waitFor(() =>
       expect(propertyValue(container, "Common:Status")).toBe("Common:Indexing"),
     );
     expect(propertyValue(container, "Common:Content")).toBe("Common:Files: 3");
-    expect(getKnowledgeBase).toHaveBeenCalledWith({ id: 21, filesCount: 3 });
-    expect(fetchKnowledgeBase).toHaveBeenCalledWith({ id: 21, filesCount: 3 }, true);
     // A knowledge base is not told by its room type.
     expect(propertyValue(container, "Common:Type")).toBeUndefined();
   });
 
   it("reads \"Error\" when a file failed and \"Indexed\" when all are done", async () => {
-    const failed = renderDetails(base, {
-      getKnowledgeBase: () => ({ total: 3, inProgress: 0, failed: 1 }),
-    });
+    const failed = renderDetails({ ...base, vectorizationStatus: VectorizationStatus.Failed });
     await waitFor(() =>
       expect(propertyValue(failed.container, "Common:Status")).toBe("Common:Error"),
     );
     failed.unmount();
 
-    const done = renderDetails(base, {
-      getKnowledgeBase: () => ({ total: 3, inProgress: 0, failed: 0 }),
-    });
+    const done = renderDetails({ ...base, vectorizationStatus: VectorizationStatus.Completed });
     await waitFor(() =>
       expect(propertyValue(done.container, "Common:Status")).toBe("Common:Indexed"),
     );
   });
 
-  it("shows no Status until the base is read", async () => {
-    const { container } = renderDetails(base, { getKnowledgeBase: () => null });
+  it("shows no Status for a base with no file queued", async () => {
+    const { container } = renderDetails({ ...base, vectorizationStatus: null });
     await waitFor(() =>
       expect(propertyValue(container, "Common:Content")).toBe("Common:Files: 3"),
     );

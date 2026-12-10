@@ -988,6 +988,10 @@ The system SHALL mark with Common:NoKey, in the members list of a private room, 
 - **WHEN** the members list of a room that is not private is shown
 - **THEN** no mark is shown and no key list is read
 
+#### Scenario: Member invited while the list is open
+- **WHEN** a member who holds a key is invited into the private room while its members list is open
+- **THEN** the key list is read again and the row of the new member carries no mark
+
 ### Requirement: The header button of a private room follows the portal's setting of links
 The system SHALL NOT show the header button that copies the link of a room (Files:ShareRoom) for a private room while the portal setting for external links of private rooms is off, and SHALL follow a change of the setting without a reload.
 

@@ -43,7 +43,7 @@ import {
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import { getUrlWithQueryParams } from "./helpers/getUrlWithQueryParams";
-import { test } from "./fixtures/base";
+import { expect, test } from "./fixtures/base";
 import { userExistsHandler } from "@docspace/shared/__mocks__/handlers/people/self";
 import { loginHandler } from "@docspace/shared/__mocks__/handlers/authentication/login";
 
@@ -408,4 +408,24 @@ test("link invite expired", async ({
     "link-invite",
     "link-invite-expired.png",
   ]);
+});
+
+test("link invite invalid link keeps the culture of the link", async ({
+  page,
+  baseUrl,
+  serverRequestInterceptor,
+  port,
+}) => {
+  // An invitation link carries the culture it was sent in; the invalid link
+  // page must speak it even when no language cookie is set yet.
+  serverRequestInterceptor.use(confirmHandler(port, ErrorConfirm.Invalid));
+
+  const urlWithCulture = getUrlWithQueryParams(URL, [
+    ...QUERY_PARAMS,
+    { name: "culture", value: "fr" },
+  ]);
+
+  await page.goto(`${baseUrl}${urlWithCulture}`);
+
+  await expect(page.getByText("Lien incorrect")).toBeVisible();
 });

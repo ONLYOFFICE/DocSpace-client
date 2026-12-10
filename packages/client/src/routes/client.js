@@ -51,6 +51,7 @@ import ErrorBoundary from "../components/ErrorBoundaryWrapper";
 import ProtectedAppRoute from "../components/ProtectedAppRoute";
 import PrivateRoomsSectionRoute from "../components/PrivateRoomsSectionRoute";
 import E2eRoomsRedirect from "../components/PrivateRoomsSectionRoute/E2eRoomsRedirect";
+import FormerAddressRedirect from "../components/PrivateRoomsSectionRoute/FormerAddressRedirect";
 import AiRoomsRoute from "../components/AiRoomsRoute";
 
 import { profileClientRoutes, generalClientRoutes } from "./general";
@@ -820,7 +821,7 @@ const ClientRoutes = [
   },
   {
     // Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
-    path: "/share/private",
+    path: "/share/encrypted",
     caseSensitive: true,
     async lazy() {
       const { PrivateLinkPage } = await componentLoader(
@@ -837,6 +838,14 @@ const ClientRoutes = [
 
       return { Component };
     },
+  },
+  {
+    // Spec: private-rooms/encryption-core, "The former address of the visitor's page leads to it for one release"
+    path: "/share/private",
+    caseSensitive: true,
+    element: (
+      <FormerAddressRedirect from="/share/private" to="/share/encrypted" />
+    ),
   },
   {
     path: "/rooms/share",

@@ -12,7 +12,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 ## 2. Visitor page
 
 - [x] 2.1 Point `PRIVATE_LINK_PAGE_PATH` at `/share/encrypted`. Make `isPrivateLinkPage` and the first script of `packages/client/index.html` match `/share/(private|encrypted)/?` (case-sensitive). Verify with `cd packages/shared && pnpm exec vitest run utils/privateLinkPage.test.ts utils/crashReport.test.ts` and `cd packages/client && pnpm exec vitest run config/plugins/private-link-policy.test.ts`, extended with the former path, a closing slash and another letter case
-- [ ] 2.2 Rename the `/share/private` route in `packages/client/src/routes/client.js` to `/share/encrypted`. Add a `/share/private` route that replaces the address with `/share/encrypted`, keeping the query and the part after `#` (encryption-core, "The former address of the visitor's page leads to it for one release"). Verify with `cd packages/client && pnpm exec vitest run src/pages/PrivateLink src/pages/PublicPreview src/__tests__/Client.test.tsx`, with a case for the former address carrying `?key=…#…`
+- [x] 2.2 Rename the `/share/private` route in `packages/client/src/routes/client.js` to `/share/encrypted`. Add a `/share/private` route that replaces the address with `/share/encrypted`, keeping the query and the part after `#` (encryption-core, "The former address of the visitor's page leads to it for one release"). Verify with `cd packages/client && pnpm exec vitest run src/pages/PrivateLink src/pages/PublicPreview src/__tests__/Client.test.tsx`, with a case for the former address carrying `?key=…#…`
 
 ## 3. Section addresses in the client
 

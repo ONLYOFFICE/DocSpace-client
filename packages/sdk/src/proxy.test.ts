@@ -72,7 +72,7 @@ describe("proxy — /media-viewer", () => {
 
   test("Link of a private item: the frame is redirected to the portal's own page", async () => {
     vi.mocked(handlePublicRoomValidation).mockResolvedValueOnce({
-      portalRedirect: "/share/private?key=k",
+      portalRedirect: "/share/encrypted?key=k",
       status: ValidationStatus.Password,
     });
 
@@ -80,7 +80,7 @@ describe("proxy — /media-viewer", () => {
 
     expect(response!.status).toBe(307);
     expect(new URL(response!.headers.get("location")!).pathname).toBe(
-      "/share/private",
+      "/share/encrypted",
     );
     expect(response!.headers.get("x-middleware-rewrite")).toBeNull();
   });

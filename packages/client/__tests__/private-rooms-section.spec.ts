@@ -2273,7 +2273,7 @@ test.describe("Private section — key state indicator", () => {
     await expect(popover).toHaveCount(0);
     await expect(indicator(page)).toBeFocused();
 
-    await navigateInApp(page, "/profile/keys-management");
+    await navigateInApp(page, "/profile/encryption");
     await expect(page.getByTestId("auto_lock_timeout_combobox")).toContainText(
       "5 minutes",
       { timeout: 15000 },

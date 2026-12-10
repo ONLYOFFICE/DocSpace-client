@@ -84,7 +84,7 @@ export async function bootstrapEncryption(
     }),
   );
 
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
 
   const generateBtn = page.getByRole("button", {
     name: "Create key",

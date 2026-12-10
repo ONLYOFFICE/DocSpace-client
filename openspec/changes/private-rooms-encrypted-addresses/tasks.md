@@ -45,7 +45,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 ## 9. Encryption tab address
 
 - [x] 9.1 Move the profile tab from `/profile/keys-management` to `/profile/encryption` with the tab id `encryption` (key-management, "Keys management tab follows the Private section"), in the client routes and profile tabs, both `EncryptionProviderWrapper`s, `KeyStatePopover`, the SDK links (`keys-management-link.ts`, `parity-check.ts`, the room dialog) and the shared helpers; drop the `isKeysManagement` exclusion in `Route.private.tsx`. Redirect `/profile/keys-management` there for one release (key-management, "The former address of the encryption tab leads to it for one release"). Verify with the unit suites of client, shared and sdk, a route case for the former address, and `pnpm exec tsc` in client, shared, sdk and doceditor
-- [ ] 9.2 Update the E2E specs that open the tab, add one case for the former address to `keys-management.spec.ts`, and run them in Docker. Update any `verification.md` row `coverage.mjs stale` lists, then run the gate of task 7.1
+- [x] 9.2 Update the E2E specs that open the tab, add one case for the former address to `keys-management.spec.ts`, and run them in Docker. Update any `verification.md` row `coverage.mjs stale` lists, then run the gate of task 7.1
 
 ## Workflow follow-up
 

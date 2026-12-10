@@ -45,6 +45,7 @@ import {
   ShareAccessRights,
   ShareLinkType,
 } from "../../enums";
+import type { TReqOption } from "../../utils/axiosClient";
 import { request } from "../client";
 import type { TFileLink } from "../files/types";
 import {
@@ -691,10 +692,11 @@ export function getKnowledgeBaseSourceSummary(
   roomId: number,
   signal?: AbortSignal,
 ) {
-  const options: AxiosRequestConfig = {
+  const options: TReqOption & AxiosRequestConfig = {
     method: "get",
     url: `/files/rooms/${roomId}/knowledgebase/summary`,
     signal,
+    skipForbidden: true,
   };
 
   return request(options) as Promise<TKnowledgeBaseSourceSummary>;
@@ -706,10 +708,11 @@ export function createKnowledgeBaseFromRoom(
   roomId: number,
   data: TCreateKnowledgeBaseFromRoomData,
 ) {
-  const options: AxiosRequestConfig = {
+  const options: TReqOption & AxiosRequestConfig = {
     method: "post",
     url: `/files/rooms/${roomId}/knowledgebase`,
     data,
+    skipForbidden: true,
   };
 
   return request(options) as Promise<TKnowledgeBaseCreatingStatus>;
@@ -717,9 +720,10 @@ export function createKnowledgeBaseFromRoom(
 
 // Resolves with nothing when the account has no record of such an operation.
 export function getKnowledgeBaseCreatingStatus() {
-  const options: AxiosRequestConfig = {
+  const options: TReqOption & AxiosRequestConfig = {
     method: "get",
     url: `/files/rooms/knowledgebase/status`,
+    skipForbidden: true,
   };
 
   return request(options) as Promise<TKnowledgeBaseCreatingStatus | undefined>;

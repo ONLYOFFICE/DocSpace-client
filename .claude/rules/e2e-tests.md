@@ -80,6 +80,12 @@ runner at once, and a runner tops out at 3-4 busy workers (about 45 tests a
 minute; 16 workers gave 58 a minute and some 100 timeouts). Sizing from the
 machine does not work there: the cores say nothing about the other jobs, and
 the load average right after the image build counts that build and gives 1.
+
+For the same reason every `playwright.config.ts` raises `expect.timeout` from 5
+to 10 s on CI: a runner stalls for a few seconds now and then, and whatever
+assertion is waiting at that moment fails, a different one in every run. An
+assertion with its own `timeout` keeps it.
+
 The divisors are measured on the full client suite: a worker keeps about 2.2
 cores busy and needs about 1 GiB. Past that the run gets barely faster and the
 tours start timing out (24 cores: 5 workers 26 min, 8 workers 19 min, 10

@@ -52,6 +52,7 @@ export default defineConfig({
   },
   snapshotPathTemplate: "{testDir}/screenshots{/projectName}/{arg}{ext}",
   expect: {
+    timeout: process.env.CI ? 10_000 : 5_000,
     toHaveScreenshot: {
       threshold: 0.16,
       // maxDiffPixelRatio: 0.02,

@@ -5,7 +5,7 @@
 Defines how the web client manages web plugins on the Plugin SDK page of Developer Tools: the workspace plugins, the
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
-the main button, the sidebar, the profile, the info panel and the Home page, the files and events it handles, the
+the main button, the sidebar, the profile, the portal settings, the info panel and the Home page, the files and events it handles, the
 dialogs and selectors it opens, and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
@@ -168,6 +168,28 @@ the Login tab.
 
 - **WHEN** a user opens the address of a plugin's profile tab
 - **THEN** the tab opens once the plugins have loaded
+
+### Requirement: Portal settings tabs
+
+A plugin SHALL add tabs to the Customization, Security, Backup, Integration and AI sections of the portal settings,
+after the section's own tabs, each opening at its own address once plugins load; an address of a tab no plugin owns
+SHALL open the section's first tab. A tab's key SHALL NOT change the section's header, tab or access rules, and a
+personal plugin SHALL add no settings tab.
+
+#### Scenario: Key named like a portal tab
+
+- **WHEN** a user opens the address of a plugin's Security tab whose key holds the name of a portal tab
+- **THEN** the plugin's tab opens under the Security header
+
+#### Scenario: Unknown settings tab
+
+- **WHEN** a user opens a plugin tab address of Backup that no plugin owns
+- **THEN** the client opens the first tab of Backup
+
+#### Scenario: Member without settings access
+
+- **WHEN** a user who is neither the owner nor an administrator opens a plugin tab address of a settings section
+- **THEN** the client shows the 401 page
 
 ### Requirement: Info panel tabs
 

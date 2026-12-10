@@ -79,7 +79,9 @@ address), `cd7504e8c0` (`share/encrypted`), `7f56e63df3` (`@encrypted`),
 test) and `c4a558817a` (checks); buildtools `6b39ecc061` (both paths in the
 Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
 `[HttpPut("settings/external/encrypted")]`, `PrivateLinkPath =
-"share/encrypted"` and `encrypted/{id}/filter?folder={id}`.
+"share/encrypted"` and `encrypted/{id}/filter?folder={id}`; the last one
+is from `3ef5bc246a`, which shortened `fbd846966b`'s `encrypted-rooms/…`
+to the `/encrypted` slug.
 
 ## Goals / Non-Goals
 

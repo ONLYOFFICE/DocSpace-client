@@ -40,7 +40,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 ## 8. Shorter slug
 
 - [x] 8.1 Rename the section slug `/encrypted-rooms` to `/encrypted` in the client, the SDK (`/sdk/encrypted`, route folder `(private)/encrypted`), the shared helpers, the mocks and the unit and E2E tests; the former `/private` addresses now lead there. Drop what only the longer slug needed: the app banner's exclusion of the section with its test, and the reordering of the SDK proxy branches. Verify with the unit suites of client, shared and sdk, `pnpm exec tsc` in each, the Docker E2E runs of task 6.1, and the gate of task 7.1
-- [ ] 8.2 In `../server`, write `encrypted/{id}/filter?folder={id}` for the section root in `PathProvider.GetFolderUrl` (its change, task 5.1), and confirm the spelling with CodeGraph
+- [x] 8.2 In `../server`, write `encrypted/{id}/filter?folder={id}` for the section root in `PathProvider.GetFolderUrl` (its change, task 5.1), and confirm the spelling with CodeGraph
 
 ## Workflow follow-up
 

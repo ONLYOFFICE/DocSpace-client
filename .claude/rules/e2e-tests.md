@@ -15,9 +15,12 @@ E2E tests run against a fully mocked backend:
 
 - Specs live in `packages/client/__tests__/*.spec.ts` (plugin specs under
   `__tests__/plugins/`).
-- `__tests__/fixtures/base.ts` extends the Playwright `test` with `mockRequest`
-  (MSW request interception) and `wsMock` (WebSocket mock). Import `test` from
-  there, never from `@playwright/test` directly.
+- `__tests__/fixtures/shared-page.ts` extends the Playwright `test` with
+  `mockRequest` (MSW request interception) and `wsMock` (WebSocket mock) on a
+  page shared by the tests of a spec file (see "Shared page" below). Import
+  `test` and `expect` from there, never from `@playwright/test` directly.
+  `__tests__/fixtures/base.ts` gives every test its own context; only the
+  specs the shared page cannot serve still use it.
 - API handlers are grouped by domain in `packages/shared/__mocks__/handlers/`
   (`files`, `rooms`, `people`, `settings`, `ai`, …). Add or override handlers
   there when a spec needs new API behavior.
@@ -29,6 +32,32 @@ E2E tests run against a fully mocked backend:
   `playwright.config.ts` imports; workers get it through `NODE_OPTIONS`).
   An `ERR_UNKNOWN_FILE_EXTENSION ".css"` from a spec means a runner that did
   not go through that module.
+
+## Shared page
+
+Starting the app is most of the cost of a test, so a spec file runs its tests
+in one browser context and page instead of a new one per test:
+
+- `openShared` opens the context once per worker and spec file and closes it
+  when the next file starts. Its options come from `devices["Desktop Chrome"]`
+  plus the worker option `sharedContextOptions`
+  (`test.use({ sharedContextOptions: { locale, timezoneId } })`).
+- Every spec on it declares `test.describe.configure({ mode: "default" })`, so
+  the tests of the file run in order in one worker and reuse the page.
+- `freshPage` (default `true`) resets the page before each test: it closes
+  extra tabs, goes to `about:blank`, restarts the mock interceptor, clears the
+  origin storage (IndexedDB included) and cookies, applies the test's
+  `viewport` and `colorScheme` and moves the mouse to the corner. `mockRequest`
+  drops the handlers the previous test added. `hotkeys` and `billing-wallet`
+  set `freshPage: false` and keep the app loaded between tests on purpose.
+- `navigateInApp(page, path)` changes the route of a loaded app without a
+  reload; `isAppLoaded` tells whether the page is on the app.
+- The reset cannot undo `page.addInitScript`, `page.clock`, a test's own
+  `page.route` or a WebSocket mock: they stay for the rest of the file. A test
+  that needs one sets it itself, never relying on an earlier test; one that
+  sets it must not break the tests after it.
+- Specs that change the device inside a `describe` (`isMobile`, `hasTouch`,
+  a phone preset) or seed storage once for a whole flow stay on `base.ts`.
 
 ## Screenshots — Docker only
 

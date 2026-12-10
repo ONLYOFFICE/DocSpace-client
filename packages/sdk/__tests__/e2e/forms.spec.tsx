@@ -131,6 +131,9 @@ test.describe("SDK forms mode — frame methods and custom actions", () => {
     config: object = {},
   ) => {
     await seedAuthCookie(page, baseUrl);
+    await page.addInitScript(() =>
+      window.localStorage.setItem("forms_tour_completed", "true"),
+    );
     return openInSdkHost(page, baseUrl, framePath, {
       mode: "forms",
       id: String(formsRoomId),

@@ -42,8 +42,8 @@ const t = ((key: string) => key) as never;
 // Spec: private-rooms/sidebar-section, "Create entries of the section name the private room"
 describe("getNewRoomLabel", () => {
   it("Create button in the Private list", () => {
-    expect(getNewRoomLabel(t, "/private/filter")).toBe("Common:NewPrivateRoom");
-    expect(getNewRoomLabel(t, "/private/archived/filter")).toBe(
+    expect(getNewRoomLabel(t, "/encrypted-rooms/filter")).toBe("Common:NewPrivateRoom");
+    expect(getNewRoomLabel(t, "/encrypted-rooms/archived/filter")).toBe(
       "Common:NewPrivateRoom",
     );
   });

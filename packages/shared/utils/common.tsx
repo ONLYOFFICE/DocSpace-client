@@ -1642,16 +1642,16 @@ const ROUTE_ID = "-?\\d+";
 
 /** The Private section of the sidebar: private rooms listed apart from Rooms. */
 export const isPrivateRoomsRoute = (pathname: string) =>
-  pathname === "/private" || pathname.startsWith("/private/");
+  pathname === "/encrypted-rooms" || pathname.startsWith("/encrypted-rooms/");
 
 export const getCategoryType = (location: { pathname: string }) => {
   let categoryType: ValueOf<typeof CategoryType> = CategoryType.Shared;
   const { pathname } = location;
 
   if (isPrivateRoomsRoute(pathname)) {
-    const privateRoomRegexp = new RegExp(`^/private/(${ROUTE_ID})(/|$)`);
+    const privateRoomRegexp = new RegExp(`^/encrypted-rooms/(${ROUTE_ID})(/|$)`);
 
-    if (pathname.startsWith("/private/archived")) {
+    if (pathname.startsWith("/encrypted-rooms/archived")) {
       categoryType = CategoryType.PrivateArchive;
     } else if (privateRoomRegexp.test(pathname)) {
       categoryType = CategoryType.PrivateRoom;

@@ -144,12 +144,13 @@ copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
    change also renames the server tests in `08_Private/ExternalLinks/*` and
    regenerates `files_2.0.json` and the C# SDK.
 
-6. **One string per address on each side.** The client keeps one constant
-   per prefix (the section helper's `PRIVATE_LIST` / `PRIVATE_ARCHIVE`, the
-   SDK's address helper, `PRIVATE_LINK_PAGE_PATH`). Every other site that
-   spells `/private` today is moved to one of them rather than to a new
-   literal, so that the redirect removal after 4.1 is a deletion of the
-   redirect routes alone.
+6. **The literals change in place.** Every site that spells a section
+   address is changed to the new spelling where it stands, without new
+   shared constants: after the change no code spells the former addresses
+   except the redirects, so removing them after 4.1 touches the redirect
+   routes alone either way.
+   - Alternative: move every site to one constant per prefix. Rejected:
+     a larger diff for the same result.
 
 7. **Wording of one MODIFIED requirement.** The modified "Section
    addresses" grows past 500 characters with the longer slug. Its lead-in

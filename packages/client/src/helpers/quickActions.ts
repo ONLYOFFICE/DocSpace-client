@@ -71,7 +71,7 @@ export type SectionFlags = {
   // View-level flags (already computed in Home/Header).
   isFormsSection?: boolean; // the "Forms" section root (CategoryType.Forms)
   isPrivateRoomsSection?: boolean; // the Private list address (CategoryType.PrivateRooms)
-  isPrivateRoute?: boolean; // any `/private` address
+  isPrivateRoute?: boolean; // any `/encrypted-rooms` address
   // The "AI Rooms" section root and an AI project room: no tile set applies
   // (the room tiles are the ordinary room types; a project holds no files).
   isAiProjectsSection?: boolean;
@@ -125,7 +125,7 @@ export const getQuickActionsSection = (
   // Spec: private-rooms/sidebar-section, "Quick actions in the section"
   if (isPrivateRoomsSection && isRoomsFolder) return null;
 
-  // Rooms list root → room tiles. A `/private` address still holding the rooms
+  // Rooms list root → room tiles. A `/encrypted-rooms` address still holding the rooms
   // root, as under its no-access view, gets none.
   // Spec: private-rooms/sidebar-section, "Navigation up and out stays in the section"
   if (isRoomsFolder) return isPrivateRoute ? null : "rooms";

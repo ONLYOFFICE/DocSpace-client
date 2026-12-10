@@ -44,7 +44,7 @@ const { navigateMock, chat, route } = vi.hoisted(() => ({
   navigateMock: vi.fn(),
   // The chat panel's store, or none (a host without the AI providers).
   chat: { store: null as null | Record<string, unknown> },
-  route: { pathname: "/private/filter", search: "" },
+  route: { pathname: "/encrypted-rooms/filter", search: "" },
 }));
 
 vi.mock("react-router", () => ({
@@ -251,7 +251,7 @@ describe("ClientArticleSidebar — an opened AI room on its short address", () =
     try {
       renderSidebar(aiHub, { selectedFolder });
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted-rooms/filter";
       route.search = "";
     }
     return screen.getByTestId("nav").dataset.activeId;
@@ -322,7 +322,7 @@ describe("ClientArticleSidebar — an opened AI room on its short address", () =
       );
       expect(activeId()).toBe("ai-rooms-skills");
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted-rooms/filter";
       route.search = "";
     }
   });
@@ -381,7 +381,7 @@ describe("ClientArticleSidebar — collapsed", () => {
         hasMoreThreads: true,
       });
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted-rooms/filter";
       route.search = "";
     }
 

@@ -166,53 +166,53 @@ describe("FilesActionsStore — exits from the Private section", () => {
     });
 
   it("moveToRoomsPage from a private room returns to the Private list", () => {
-    openAddress("/private/12/filter", "?folder=12");
+    openAddress("/encrypted-rooms/12/filter", "?folder=12");
 
     backStore(5).moveToRoomsPage();
 
     const [url] = navigate.mock.calls[0];
-    expect(url.startsWith("/private/filter?")).toBe(true);
+    expect(url.startsWith("/encrypted-rooms/filter?")).toBe(true);
     expect(url).toContain(`searchArea=${RoomSearchArea.Active}`);
   });
 
   it("Restore from the archive", () => {
     openAddress(
-      "/private/archived/filter",
+      "/encrypted-rooms/archived/filter",
       `?searchArea=${RoomSearchArea.Archive}`,
     );
 
     backStore().moveToRoomsPage();
 
     const [url] = navigate.mock.calls[0];
-    expect(url.startsWith("/private/archived/filter?")).toBe(true);
+    expect(url.startsWith("/encrypted-rooms/archived/filter?")).toBe(true);
     expect(url).toContain(`searchArea=${RoomSearchArea.Archive}`);
     expect(url).not.toContain("privacyFilter");
   });
 
   it("moveToRoomsPage from an archived private room returns to Private → Archive", () => {
-    openAddress("/private/archived/filter", "?folder=12");
+    openAddress("/encrypted-rooms/archived/filter", "?folder=12");
 
     backStore(5).moveToRoomsPage();
 
     const [url] = navigate.mock.calls[0];
-    expect(url.startsWith("/private/archived/filter?")).toBe(true);
+    expect(url.startsWith("/encrypted-rooms/archived/filter?")).toBe(true);
     expect(url).toContain(`searchArea=${RoomSearchArea.Archive}`);
   });
 
   it("Back from a private room: back at the room's root opens the Private list", () => {
-    openAddress("/private/12/filter", "?folder=12");
+    openAddress("/encrypted-rooms/12/filter", "?folder=12");
 
     backStore(5).onClickBack();
 
-    expect(navigate.mock.calls[0][0].startsWith("/private/filter?")).toBe(true);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted-rooms/filter?")).toBe(true);
   });
 
   it("keeps back on the Private list in the section", () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted-rooms/filter");
 
     backStore().onClickBack();
 
-    expect(navigate.mock.calls[0][0].startsWith("/private/filter?")).toBe(true);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted-rooms/filter?")).toBe(true);
   });
 });
 

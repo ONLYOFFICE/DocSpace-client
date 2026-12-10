@@ -116,7 +116,7 @@ describe("getDefaultStartPageUrl", () => {
       getDefaultStartPageUrl(FolderType.PrivateRooms, {
         isPrivateRoomsSectionAvailable: true,
       }),
-    ).toBe("/private/filter");
+    ).toBe("/encrypted-rooms/filter");
   });
 
   it("Section not available: a start page set to Private opens Rooms", () => {

@@ -103,7 +103,7 @@ describe("FilesActionsStore.getHeaderMenu — Private section", () => {
     window.history.pushState({}, "", "/rooms/shared/filter");
     const inRooms = ids(menuFor({ isRoomsFolder: true }));
 
-    window.history.pushState({}, "", "/private/filter");
+    window.history.pushState({}, "", "/encrypted-rooms/filter");
     const inPrivate = ids(menuFor({ isRoomsFolder: true }));
 
     // Spec: private-rooms/sidebar-section, "Room groups in the section"

@@ -63,20 +63,20 @@ describe("isPrivateRoomsSectionRoot", () => {
 
   it("Private list: the list and its Archive are the roots of the section", () => {
     expect(
-      isPrivateRoomsSectionRoot(at("/private/filter"), true, false),
+      isPrivateRoomsSectionRoot(at("/encrypted-rooms/filter"), true, false),
     ).toBe(true);
     expect(
-      isPrivateRoomsSectionRoot(at("/private/archived/filter"), false, true),
+      isPrivateRoomsSectionRoot(at("/encrypted-rooms/archived/filter"), false, true),
     ).toBe(true);
   });
 
   it("Inside a room: a room or a folder is not a root", () => {
     expect(
-      isPrivateRoomsSectionRoot(at("/private/15/filter"), false, false),
+      isPrivateRoomsSectionRoot(at("/encrypted-rooms/15/filter"), false, false),
     ).toBe(false);
     // The list address names a room in its query while that room loads.
     expect(
-      isPrivateRoomsSectionRoot(at("/private/filter"), false, false),
+      isPrivateRoomsSectionRoot(at("/encrypted-rooms/filter"), false, false),
     ).toBe(false);
   });
 

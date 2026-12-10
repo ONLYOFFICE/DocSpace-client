@@ -82,7 +82,7 @@ export const checkProtocol = (fileId, withRedirect) =>
       window.removeEventListener("blur", onBlur);
       withRedirect &&
         window.open(
-          combineUrl("", homepage, `private?fileId=${fileId}`),
+          combineUrl("", homepage, `encrypted-rooms?fileId=${fileId}`),
           "_blank",
         );
     }, 1000);

@@ -407,7 +407,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private",
+            path: "encrypted-rooms",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -417,7 +417,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/filter",
+            path: "encrypted-rooms/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -427,7 +427,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/archived",
+            path: "encrypted-rooms/archived",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -437,7 +437,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/archived/filter",
+            path: "encrypted-rooms/archived/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -447,7 +447,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/:room",
+            path: "encrypted-rooms/:room",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -457,7 +457,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/:room/filter",
+            path: "encrypted-rooms/:room/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>

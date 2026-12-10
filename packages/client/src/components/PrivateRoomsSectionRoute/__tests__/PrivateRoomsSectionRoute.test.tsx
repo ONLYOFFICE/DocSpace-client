@@ -42,7 +42,7 @@ vi.mock("mobx-react", () => ({
 }));
 
 const location = vi.hoisted(() => ({
-  pathname: "/private/12/filter",
+  pathname: "/encrypted-rooms/12/filter",
   search: "?folder=12",
   state: { highlight: 7 },
 }));

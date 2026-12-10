@@ -496,9 +496,9 @@ describe("A visitor opens an external link without an account", () => {
     });
 
     it.each([
-      ["of the room", { type: 1, id: "18" }, "", "/private/18/filter?folder=18"],
-      ["of a folder opened at a subfolder", { type: 1, id: "18" }, "&folder=7", "/private/7/filter?folder=7"],
-      ["of a file", { type: 2, id: "21" }, "", "/private/9/filter?folder=9"],
+      ["of the room", { type: 1, id: "18" }, "", "/encrypted-rooms/18/filter?folder=18"],
+      ["of a folder opened at a subfolder", { type: 1, id: "18" }, "&folder=7", "/encrypted-rooms/7/filter?folder=7"],
+      ["of a file", { type: 2, id: "21" }, "", "/encrypted-rooms/9/filter?folder=9"],
     ])("Link %s", async (_name, over, query, target) => {
       validatePublicRoomKey.mockResolvedValue(
         status({ ...over, isRoomMember: true, passwordRequired: true }),

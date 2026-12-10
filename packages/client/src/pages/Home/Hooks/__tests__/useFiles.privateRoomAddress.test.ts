@@ -92,8 +92,8 @@ describe("useFiles: room address", () => {
   });
 
   it.each([
-    ["private", "/private/12/filter", "/private/12/filter?folder=12"],
-    ["private, without /filter", "/private/12", "/private/12/filter?folder=12"],
+    ["private", "/encrypted-rooms/12/filter", "/encrypted-rooms/12/filter?folder=12"],
+    ["private, without /filter", "/encrypted-rooms/12", "/encrypted-rooms/12/filter?folder=12"],
     ["Rooms", "/rooms/shared/12/filter", "/rooms/shared/12/filter?folder=12"],
     ["Forms", "/forms/12/filter", "/forms/12/filter?folder=12"],
   ])(
@@ -108,7 +108,7 @@ describe("useFiles: room address", () => {
   );
 
   it.each([
-    ["private", "/private/12/filter"],
+    ["private", "/encrypted-rooms/12/filter"],
     ["Rooms", "/rooms/shared/12/filter"],
     ["Forms", "/forms/12/filter"],
   ])("Room address: %s", async (_name, address) => {
@@ -119,7 +119,7 @@ describe("useFiles: room address", () => {
   });
 
   it("leaves a room address with other list parameters as it is", async () => {
-    await open("/private/12/filter", "?page=1&count=100");
+    await open("/encrypted-rooms/12/filter", "?page=1&count=100");
 
     expect(navigate).not.toHaveBeenCalled();
     expect(fetchRooms).toHaveBeenCalledTimes(1);

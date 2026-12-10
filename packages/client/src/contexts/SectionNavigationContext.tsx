@@ -46,7 +46,7 @@ const SECTION_PREFIXES = [
   "/dashboard",
   "/billing",
   "/forms",
-  "/private",
+  "/encrypted-rooms",
   "/ai-files",
   "/ai-forms",
   "/ai-arbiter",

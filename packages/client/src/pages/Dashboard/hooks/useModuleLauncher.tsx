@@ -146,7 +146,7 @@ export const useModuleLauncher = ({
           if (!isAppEnabled("e2e-rooms")) {
             await enable("e2e-rooms", true);
           }
-          navigate("/private/filter");
+          navigate("/encrypted-rooms/filter");
         } catch (err) {
           console.error("Failed to enable e2e-rooms", err);
           toastr.error(t("Common:SomethingWentWrong"));

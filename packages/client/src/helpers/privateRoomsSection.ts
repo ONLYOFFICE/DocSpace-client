@@ -37,8 +37,8 @@ import { CategoryType } from "@docspace/shared/constants";
 import { RoomSearchArea } from "@docspace/shared/enums";
 import { getCategoryType } from "@docspace/shared/utils/common";
 
-const PRIVATE_LIST = "/private";
-const PRIVATE_ARCHIVE = "/private/archived";
+const PRIVATE_LIST = "/encrypted-rooms";
+const PRIVATE_ARCHIVE = "/encrypted-rooms/archived";
 const ROOMS_LIST = "/rooms/shared";
 
 const PRIVATE_CATEGORIES: number[] = [
@@ -86,7 +86,7 @@ export const getRoomsAddressOfPrivateAddress = ({
 
 /**
  * The Private section address of a Rooms address of a room or folder: an
- * active one keeps its path under /private, an archived one opens in the
+ * active one keeps its path under /encrypted-rooms, an archived one opens in the
  * private archive with its folder.
  */
 export const getPrivateAddressOfRoomsAddress = (

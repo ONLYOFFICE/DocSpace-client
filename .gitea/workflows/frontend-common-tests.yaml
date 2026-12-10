@@ -477,14 +477,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-sdk-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: playwright-report-sdk
           path: playwright-report/sdk/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -536,14 +535,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} || true
       - name: Upload blob report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: blob-report-client-${{ matrix.shard }}
           path: blob-report/
           retention-days: 1
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -565,29 +563,28 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Download blob reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v3
         continue-on-error: true
         with:
-          pattern: blob-report-client-*
-          path: all-blob-reports
-          merge-multiple: true
+          path: downloaded
       - name: Merge reports
         continue-on-error: true
         run: |
+          mkdir -p all-blob-reports
+          cp downloaded/blob-report-client-*/*.zip all-blob-reports/
           npx -y @playwright/test@1.65.2 merge-reports --reporter html ./all-blob-reports
           test -f playwright-report/client/index.html
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/client
           PLAYWRIGHT_HTML_OPEN: never
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: playwright-report-client
           path: playwright-report/client/
           retention-days: 7
-          if-no-files-found: ignore
 
   # Playwright Doceditor tests
   playwright-doceditor:
@@ -627,14 +624,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-doceditor-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: playwright-report-doceditor
           path: playwright-report/doceditor/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -681,14 +677,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-login-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: playwright-report-login
           path: playwright-report/login/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -735,14 +730,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-management-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:
           name: playwright-report-management
           path: playwright-report/management/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -842,7 +836,7 @@ jobs:
           echo "Report generated successfully!"
 
       - name: Upload Test Results Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         continue-on-error: true
         if: always()
         with:

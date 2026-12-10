@@ -1650,7 +1650,7 @@
   "ManagerSearchBlockDescription": "You can disable the search, filter and sort options.",
   "ManagerTypesDescription": "Admin account types and their privileges",
   "ManageSkillSets": "Manage skill sets...",
-  "ManageSources": "Manage sources...",
+  "ManageSources": "Manage working folders...",
   "ManageStorageQuota": "Manage storage quota",
   "Manual": "Manual",
   "ManualBackupDescription": "Download all the data in your workspace as a single file.",

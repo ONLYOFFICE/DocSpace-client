@@ -1650,7 +1650,7 @@
   "ManagerSearchBlockDescription": "Voit poistaa haun, suodattimen ja järjestelyn pois käytöstä.",
   "ManagerTypesDescription": "Järjestelmänvalvojan tilityypit ja niiden etuoikeudet",
   "ManageSkillSets": "Hallitse taitokokoelmia...",
-  "ManageSources": "Hallitse lähteitä...",
+  "ManageSources": "Hallitse työkansioita...",
   "ManageStorageQuota": "Hallitse muistikiintiötä",
   "Manual": "Manuaalinen",
   "ManualBackupDescription": "Lataa kaikki työtilasi tiedot yhtenä tiedostona.",

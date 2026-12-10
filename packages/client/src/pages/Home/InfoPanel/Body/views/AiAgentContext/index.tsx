@@ -74,7 +74,7 @@ import styles from "./AiAgentContext.module.scss";
 // browser's own title.
 const TOOLTIP_ID = "ai-agent-context-tooltip";
 
-// The data sources of this portal, as the chat's store marks them.
+// The working folders of this portal, as the chat's store marks them.
 const PORTAL_CLOUD = "docspace";
 
 type TContext = {
@@ -174,9 +174,10 @@ const RemoveButton = ({ testId, name, onClick }: RemoveButtonProps) => {
 };
 
 /**
- * Data sources: the folders and rooms the user connected to the chat that
+ * Working folders: the folders and rooms the user connected to the chat that
  * runs on the agent. They are the user's own, not the agent's: every member
- * removes one from its row and connects one more with "Manage sources...",
+ * removes one from its row and connects one more with "Manage working
+ * folders...", while none is connected the section says so,
  * as in the composer's menus, until the limit. Rendered only while the chat
  * runs on the agent, which is when the chat's stores hold its sources.
  */
@@ -196,6 +197,14 @@ const DataSources = () => {
       label={chatT("DataSources")}
       hint={chatT("DataSourcesHint")}
     >
+      {rows.length === 0 ? (
+        <Text
+          className={styles.empty}
+          data-testid="ai-agent-context-data-sources-empty"
+        >
+          {chatT("DataSourcesEmpty")}
+        </Text>
+      ) : null}
       {rows.map(({ cloud, room }) => (
         <div
           className={styles.dataSource}

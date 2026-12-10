@@ -73,9 +73,9 @@ import { expect, test, TEST_PORT } from "./fixtures/base";
 
 /**
  * The composer's menus for the sources of a chat (`ai-chat-source-menus`):
- * the "+" menu's Skill sets, Knowledge bases and Data sources, and the slash
+ * the "+" menu's Skill sets, Knowledge bases and Working folders, and the slash
  * menu, which lists the skills and, under them, the knowledge bases and the
- * data sources.
+ * working folders.
  *
  * A chat on the default agent (the Rooms list's chat panel) starts with the
  * sources its draft keeps in the browser (`aiChatDraftSourcesStorage`); a
@@ -327,7 +327,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Sources in the \"+\" menu"
-  test("Desktop: the + menu lists the sources after its file entries, and Data sources opens its list beside the menu", async ({
+  test("Desktop: the + menu lists the sources after its file entries, and Working folders opens its list beside the menu", async ({
     page,
     baseUrl,
     mockRequest,
@@ -338,7 +338,7 @@ test.describe("AI chat composer: the default agent", () => {
     await openDefaultChat(page, baseUrl);
     await openPlusMenu(page);
 
-    // Skill sets and Knowledge bases in one group, Data sources in the
+    // Skill sets and Knowledge bases in one group, Working folders in the
     // next, then web search. It is not set up on this portal, so its row
     // offers to set it up and there is no switch.
     const order = [
@@ -516,11 +516,11 @@ test.describe("AI chat composer: the default agent", () => {
       "Manage skill sets...",
     );
 
-    // The knowledge bases and the data sources are in the "+" menu only.
+    // The knowledge bases and the working folders are in the "+" menu only.
     await expect(menu).not.toContainText(COMPANY_POLICIES.name);
     await expect(menu).not.toContainText(CONTRACTS_2026.name);
     await expect(menu).not.toContainText("Manage knowledge bases...");
-    await expect(menu).not.toContainText("Manage sources...");
+    await expect(menu).not.toContainText("Manage working folders...");
   });
 
   // Spec: ai-chat-source-menus, "Filtering the slash menu"
@@ -755,7 +755,7 @@ test.describe("AI chat composer: the default agent", () => {
     await expect(list).not.toContainText("Manage knowledge bases...");
   });
 
-  // Spec: ai-chat-source-menus, "Data sources list"
+  // Spec: ai-chat-source-menus, "Working folders list"
   test("A room and a folder: flat rows, the room first and the folder second, then the place the chat is open in, each with its remove control", async ({
     page,
     baseUrl,
@@ -768,16 +768,16 @@ test.describe("AI chat composer: the default agent", () => {
     const list = await openPlusList(page, "data-sources");
     await expect(
       list.getByTestId("attachment-menu-data-sources-title"),
-    ).toHaveText(/data sources/i);
+    ).toHaveText(/working folders/i);
     await expect(
       list.getByTestId("attachment-menu-data-sources-hint"),
     ).toBeVisible();
-    // The Manage sources... row under them shares the rows' test id.
+    // The Manage working folders... row under them shares the rows' test id.
     const rows = list
       .getByTestId("attachment-menu-data-sources-item")
-      .filter({ hasNotText: "Manage sources..." });
+      .filter({ hasNotText: "Manage working folders..." });
     // Spec: ai-chat-source-menus, "Chat opened from the Rooms list" - the
-    // place the chat is open in is kept among its data sources
+    // place the chat is open in is kept among its working folders
     // (`contextFolder`) after the connected ones: the rounds are sent with it.
     await expect(rows).toHaveCount(3);
     await expect(rows.nth(0)).toContainText(DESIGN_FOR_MARKETING.name);
@@ -801,8 +801,8 @@ test.describe("AI chat composer: the default agent", () => {
     ]);
   });
 
-  // Spec: ai-chat-source-menus, "Data sources limit"
-  test("Twenty connected: + > Data sources shows them with their remove controls and no Manage sources row", async ({
+  // Spec: ai-chat-source-menus, "Working folders limit"
+  test("Twenty connected: + > Working folders shows them with their remove controls and no Manage working folders row", async ({
     page,
     baseUrl,
     mockRequest,
@@ -826,7 +826,7 @@ test.describe("AI chat composer: the default agent", () => {
     await expect(
       list.getByTestId("attachment-menu-data-sources-item-action"),
     ).toHaveCount(20);
-    await expect(list).not.toContainText("Manage sources...");
+    await expect(list).not.toContainText("Manage working folders...");
   });
 
   // Spec: ai-chat-source-menus, "Manage rows"

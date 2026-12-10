@@ -110,7 +110,7 @@ export const test = base.extend<
     { scope: "worker", auto: true },
   ],
   sharedContextOptions: [{}, { scope: "worker", option: true }],
-  freshPage: [false, { scope: "worker", option: true }],
+  freshPage: [true, { scope: "worker", option: true }],
   openShared: [
     async ({ browser, sharedContextOptions }, use) => {
       const state: { file?: string; shared?: TSharedPage } = {};

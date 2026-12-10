@@ -58,7 +58,7 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ sharedContextOptions: { locale: "en-US", timezoneId: "UTC" } });
+test.use({ freshPage: false, sharedContextOptions: { locale: "en-US", timezoneId: "UTC" } });
 test.describe.configure({ mode: "default" });
 
 const TOP_UP_SETTINGS_PATH = "portal/payment/topupsettings";

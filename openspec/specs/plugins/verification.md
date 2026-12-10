@@ -94,7 +94,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Portal events | `event-listener.spec.ts:72, 92` | E2E-CONFIRMED |
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:91-212`; `modal-dialog-sample.spec.ts:85-197` | E2E-CONFIRMED |
-| Selectors | `selector.spec.ts:131-443` | E2E-CONFIRMED |
+| Selectors | `selector.spec.ts:131-444` | E2E-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:93-169`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |

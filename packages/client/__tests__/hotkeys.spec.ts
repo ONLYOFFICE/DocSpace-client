@@ -52,6 +52,7 @@ import {
   test,
 } from "./fixtures/shared-page";
 
+test.use({ freshPage: false });
 test.describe.configure({ mode: "default" });
 
 const FOLDER_ID = 12764;

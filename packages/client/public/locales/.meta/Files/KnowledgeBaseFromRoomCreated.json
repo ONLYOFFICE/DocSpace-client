@@ -3,14 +3,21 @@
   "content": "Knowledge base <1>{{title}}</1> created",
   "content_en_sha1_hash": "0e12734ce744082bab3ceede0db789f3104f8fb9",
   "created_at": "2026-12-09T13:51:50.089Z",
-  "updated_at": "2026-12-09T13:52:26.654Z",
+  "updated_at": "2026-12-10T09:18:20.102Z",
   "comment": {
     "text": "Success toast shown when a knowledge base has been made as a copy of a room and every file was copied. {{title}} is the name of the new knowledge base; the <1> tag turns it into a link that opens the base, so keep the name inside the tag. No period at the end.",
     "is_auto": true,
     "updated_at": "2026-12-09T13:52:26.654Z",
     "model": "claude-fable-5-2"
   },
-  "usage": [],
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/KnowledgeBaseCreatedToast/index.tsx",
+      "line_number": 93,
+      "context": "/>\n ) : (\n <Trans\n t={t}\n ns=\"Files\"\n i18nKey=\"KnowledgeBaseFromRoomCreated\"\n values={{ title }}\n components={components}\n />\n );\n };",
+      "module": "/packages/client"
+    }
+  ],
   "languages": {
     "en": {
       "ai_translated": false,

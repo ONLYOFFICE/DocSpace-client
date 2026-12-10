@@ -48,7 +48,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 ## 9. The dialog names the files
 
 - [x] 9.1 Turn the dialog into a side panel in the style of "Download as": the files of the summary's `files` in two groups, "Will be copied" (closed) and "Will not be copied" (open, each file with its reason), 100 rows a page with "Show more", no file sizes, and a notice that the preparation is paid in place of the AI credits warning; drop the keys the counts used. Verify: `cd packages/client && pnpm exec vitest run src/components/dialogs/CreateKnowledgeBaseFromRoomDialog` and `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms` pass.
-- [ ] 9.2 Translate the new `Files:KnowledgeBaseFromRoom*` keys into the languages other than English and Russian, with their translator comments. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes, completeness included.
+- [x] 9.2 Translate the new `Files:KnowledgeBaseFromRoom*` keys into the languages other than English and Russian, with their translator comments. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes, completeness included.
 - [ ] 9.3 Update the screenshots of the dialog in the E2E container. Verify: `pnpm test:e2e:docker:start __tests__/knowledge-base-from-room.spec.ts` passes.
 
 ## Workflow follow-up

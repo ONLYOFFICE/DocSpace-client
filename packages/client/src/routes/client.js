@@ -466,6 +466,13 @@ const ClientRoutes = [
               </PrivateRoute>
             ),
           },
+          {
+            // Spec: private-rooms/sidebar-section, "Former section addresses lead to the section for one release"
+            path: "private/*",
+            element: (
+              <FormerAddressRedirect from="/private" to="/encrypted-rooms" />
+            ),
+          },
           // The AI sections, gated by the portal's AI switch rather than by an
           // app. "AI rooms" (Instructions and Knowledge rooms, searchArea=AiHub)
           // takes the nested `/ai-rooms/*` paths the server links to, with its

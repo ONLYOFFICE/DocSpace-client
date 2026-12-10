@@ -38,12 +38,15 @@ import { describe, expect, it, vi } from "vitest";
 
 const location = vi.hoisted(() => ({ pathname: "", search: "", hash: "" }));
 
-vi.mock("react-router", () => ({
+vi.mock("react-router", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   Navigate: ({ to }: { to: string }) => (
     <div data-testid="redirect" data-to={to} />
   ),
   useLocation: () => location,
 }));
+
+const { matchRoutes } = await import("react-router");
 
 const { default: FormerAddressRedirect } = await import(
   "../FormerAddressRedirect"
@@ -79,5 +82,38 @@ describe("The former address of the visitor's page leads to it for one release",
     expect(
       redirectOf("/share/private/?key=k", "/share/private", "/share/encrypted"),
     ).toBe("/share/encrypted/?key=k");
+  });
+});
+
+describe("Former section addresses lead to the section for one release", () => {
+  const section = (address: string) =>
+    redirectOf(address, "/private", "/encrypted-rooms");
+
+  it("Former list address", () => {
+    expect(section("/private/filter")).toBe("/encrypted-rooms/filter");
+  });
+
+  it("Former room address from a letter", () => {
+    expect(section("/private/12/filter?folder=12")).toBe(
+      "/encrypted-rooms/12/filter?folder=12",
+    );
+  });
+
+  it("Former archive address", () => {
+    expect(section("/private/archived/filter?folder=12")).toBe(
+      "/encrypted-rooms/archived/filter?folder=12",
+    );
+  });
+
+  it("Former root path of an embedding frame", () => {
+    expect(section("/private/")).toBe("/encrypted-rooms/");
+  });
+
+  it("A path that only begins the same", () => {
+    // The route of the redirect in routes/client.js.
+    const routes = [{ path: "private/*" }];
+
+    expect(matchRoutes(routes, "/private")).not.toBeNull();
+    expect(matchRoutes(routes, "/private-notes")).toBeNull();
   });
 });

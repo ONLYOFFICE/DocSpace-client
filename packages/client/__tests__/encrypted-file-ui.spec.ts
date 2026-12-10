@@ -126,7 +126,7 @@ test.describe("Encrypted file UI in private room", () => {
     );
     installRoomWithEncryptedFile(mockRequest, filesHandle);
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -156,7 +156,7 @@ test.describe("Encrypted file UI in private room", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(page.getByTestId("table-row-0")).toBeVisible({
       timeout: 15000,
     });
@@ -202,7 +202,7 @@ test.describe("Encrypted file UI in private room", () => {
     };
     installRoomWithEncryptedFile(mockRequest, filesHandle);
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -234,7 +234,7 @@ test.describe("Encrypted file UI in private room", () => {
     );
     installRoomWithEncryptedFile(mockRequest, filesHandle);
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -285,7 +285,7 @@ test.describe("Encrypted file UI in private room", () => {
     );
     installRoomWithEncryptedFile(mockRequest, filesHandle);
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -344,7 +344,7 @@ test.describe("Encrypted file UI in private room", () => {
       }
     });
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
 
@@ -400,7 +400,7 @@ test.describe("Encrypted file UI in private room", () => {
         res.ok(),
       { timeout: 15000 },
     );
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     const { security } = (await (await listed).json()).response.files[0];
     expect(security).toMatchObject({ EditHistory: false });
 
@@ -468,7 +468,7 @@ test.describe("Encrypted file UI in private room", () => {
         res.ok(),
       { timeout: 15000 },
     );
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     const { security } = (await (await listed).json()).response.files[0];
     expect(security).toMatchObject({
       CustomFilter: false,
@@ -624,7 +624,7 @@ test.describe("Media viewer of an encrypted file", () => {
     ]);
 
     await page.goto(
-      `${baseUrl}/private/${VIEWER_ROOM_ID}/filter?folder=${VIEWER_ROOM_ID}`,
+      `${baseUrl}/encrypted-rooms/${VIEWER_ROOM_ID}/filter?folder=${VIEWER_ROOM_ID}`,
     );
     const table = page.getByTestId("table-body");
     await expect(table).toBeVisible({ timeout: 15000 });
@@ -812,7 +812,7 @@ test.describe("Encrypted file moved out of a private room", () => {
     ]);
 
     await page.goto(
-      `${baseUrl}/private/${MOVE_ROOM_ID}/filter?folder=${MOVE_ROOM_ID}`,
+      `${baseUrl}/encrypted-rooms/${MOVE_ROOM_ID}/filter?folder=${MOVE_ROOM_ID}`,
     );
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });

@@ -31,7 +31,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 
 ## 6. End-to-end
 
-- [ ] 6.1 Update the E2E specs that open or assert the addresses: `packages/client/__tests__/{private-rooms-section,private-room-archived,private-room-cross-room-copy,private-room-editor,private-room-external-links,private-room-invite,private-room-members,private-room-tofu,private-room-upload-target,keys-management-advanced,dashboard-appearance}.spec.ts`, `packages/doceditor/__tests__/private-room-editor.spec.ts` and `packages/sdk/__tests__/e2e/private/private-links.spec.ts`. Add to `private-rooms-section.spec.ts` one case for a former room address and to `private-room-external-links.spec.ts` one for a former link address. Verify by running them in Docker (`pnpm test:e2e:docker:start` with the spec filter), and update any `verification.md` row `coverage.mjs stale` lists
+- [x] 6.1 Update the E2E specs that open or assert the addresses: `packages/client/__tests__/{private-rooms-section,private-room-archived,private-room-cross-room-copy,private-room-editor,private-room-external-links,private-room-invite,private-room-members,private-room-tofu,private-room-upload-target,keys-management-advanced,dashboard-appearance}.spec.ts`, `packages/doceditor/__tests__/private-room-editor.spec.ts` and `packages/sdk/__tests__/e2e/private/private-links.spec.ts`. Add to `private-rooms-section.spec.ts` one case for a former room address and to `private-room-external-links.spec.ts` one for a former link address. Verify by running them in Docker (`pnpm test:e2e:docker:start` with the spec filter), and update any `verification.md` row `coverage.mjs stale` lists
 
 ## 7. Gate
 

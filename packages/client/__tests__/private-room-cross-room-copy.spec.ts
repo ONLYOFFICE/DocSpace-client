@@ -259,7 +259,7 @@ const openRoomInApp = async (page: Page, roomId: number, url: string) => {
 };
 
 const activeRoomUrl = (roomId: number) =>
-  `/private/${roomId}/filter?folder=${roomId}`;
+  `/encrypted-rooms/${roomId}/filter?folder=${roomId}`;
 
 /** The list shows titles without their extension. */
 const row = (page: Page, title: string) =>
@@ -566,7 +566,7 @@ test.describe("Private room — copy into another encrypted room", () => {
     await openRoomInApp(
       page,
       SOURCE_ROOM_ID,
-      `/private/archived/filter?folder=${SOURCE_ROOM_ID}`,
+      `/encrypted-rooms/archived/filter?folder=${SOURCE_ROOM_ID}`,
     );
     await expect(row(page, PLAN.name)).toBeVisible({ timeout: 15000 });
 

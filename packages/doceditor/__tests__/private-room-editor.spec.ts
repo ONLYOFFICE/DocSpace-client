@@ -561,7 +561,7 @@ test.describe("Private room editor: a visitor of an external link", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/share/private?key=${LINK_KEY}#${secret}`,
+      `${baseUrl}/share/encrypted?key=${LINK_KEY}#${secret}`,
     );
     await expect(page.getByTestId("form-wrapper")).toHaveCount(0);
   });

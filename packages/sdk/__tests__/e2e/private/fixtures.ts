@@ -49,7 +49,7 @@ export type TMockBoth = (...handlers: THandler[]) => void;
 
 /**
  * Private-rooms e2e fixture: extends the shared base with an automatic
- * `asc_auth_key` cookie, so the Next.js server components under /sdk/private
+ * `asc_auth_key` cookie, so the Next.js server components under /sdk/encrypted-rooms
  * do not treat the session as anonymous, and with the crypto fixture identity
  * as the signed-in user's stored key. Kept separate from the base fixture so
  * suites that intentionally test the anonymous flow remain unaffected.

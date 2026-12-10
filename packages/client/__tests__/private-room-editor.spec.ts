@@ -78,7 +78,7 @@ const seedEncryptedFile = {
 // The seeded key is a fixture, so name recovery asks for the passphrase once
 // the list is in; opening does not depend on it.
 const openRoomList = async (page: Page, baseUrl: string) => {
-  await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+  await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
   const row = page.getByTestId("table-row-0");
   await expect(row).toBeVisible({ timeout: 15000 });
 
@@ -161,6 +161,6 @@ test.describe("Private room editor", () => {
       page.getByText("Encrypted files cannot be opened in this editor."),
     ).toBeVisible({ timeout: 10000 });
     expect(popups).toBe(0);
-    expect(new URL(page.url()).pathname).toBe(`/private/${ROOM_ID}/filter`);
+    expect(new URL(page.url()).pathname).toBe(`/encrypted-rooms/${ROOM_ID}/filter`);
   });
 });

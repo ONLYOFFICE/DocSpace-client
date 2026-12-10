@@ -257,7 +257,7 @@ describe("Key state indicator leads to the key actions", () => {
       inside.getByRole("button", { name: "Common:LockNow" }),
     ).toBeInTheDocument();
     expect(
-      inside.getByRole("link", { name: "Common:KeysManagement" }),
+      inside.getByRole("link", { name: "Common:OpenKeysManagement" }),
     ).toHaveAttribute("href", "/profile/keys-management");
   });
 

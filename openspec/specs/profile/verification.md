@@ -71,6 +71,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Notifications tab and the Telegram channel | Owned by `notifications` | `profile.spec.ts:194-277` |
 | File management tab and the default page setting | Owned by `files-settings` | `profile.spec.ts:303`; `sub/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
 | Authorized apps tab | Owned by `oauth2-applications` | `profile.spec.ts:373, 397` |
-| Keys management tab | Owned by `private-rooms/key-management` | `body/__tests__/ProfileTabs.test.tsx:186-255`; `sub/keys-management/` |
+| Encryption tab (keys management) | Owned by `private-rooms/key-management` | `body/__tests__/ProfileTabs.test.tsx:186-255`; `sub/keys-management/` |
 | Profile menu entries opening one tab on a middle click | Owned by `app-shell` | `profile-menu-links.spec.ts:60` |
 | The language change scenario | Its E2E is commented out | `profile.spec.ts:80-99` |

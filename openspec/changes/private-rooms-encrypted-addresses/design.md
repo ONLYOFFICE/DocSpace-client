@@ -123,18 +123,19 @@ copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
    the rooms branch sets none of these headers. `proxy.test.ts` pins both
    the order and the redirect.
 
-4. **Substring path checks are anchored.** These checks would also match
-   `/encrypted-rooms…` and are changed to test the first segment:
-   - `includes("rooms")`: `components/SmartBanner/index.js:54`,
-     `store/InfoPanelStore.ts:533`, `sdk/src/proxy.ts:165`;
-   - `includes("/rooms/archived")` or `"rooms/archived"`:
-     `components/Article/Body/index.js:335`,
-     `helpers/articleNavigation.ts:287`,
-     `store/contacts/UsersStore.ts:332`, `shared/utils/axiosClient.ts:596`.
-
-   Each gets a unit case with an `/encrypted-rooms/archived/filter` path
-   (sidebar-section, "Section addresses are told apart from Rooms addresses
-   by their first segment").
+4. **Only the substring checks that `/encrypted-rooms` matches change.**
+   A check for `"/rooms/…"` with its leading slash never matches
+   `/encrypted-rooms/…`, where `rooms` follows a hyphen, so
+   `Article/Body/index.js` and `articleNavigation.ts` (which also tests the
+   section first), `axiosClient.ts` and `UsersStore.ts` (whose
+   `"rooms/archived"` sits behind `isPrivateRoomsRoute`) stay as they are;
+   the renamed unit cases already pass `/encrypted-rooms/archived/filter`
+   through them. `InfoPanelStore.getIsRooms` ORs its `"rooms"` match with
+   `isPrivateRoomsRoute`, so its answer does not change either. Two checks
+   do match: `sdk/src/proxy.ts`, handled by decision 3, and
+   `components/SmartBanner/index.js`, whose `includes("rooms")` would start
+   showing the app banner in the section; it now excludes
+   `isPrivateRoomsRoute` and keeps `/ai-rooms` as it was.
    - Alternative: pick a slug without `rooms`. Rejected: the owner chose
      `/encrypted-rooms`, in step with `/ai-rooms`.
 

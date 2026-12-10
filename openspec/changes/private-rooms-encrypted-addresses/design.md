@@ -1,0 +1,188 @@
+# Design
+
+## Context
+
+See proposal.md, "Why". No stashed design document covers the addresses;
+`private-rooms-encrypted-rooms-redesign` (design.md, Non-Goals) left them
+out on purpose.
+
+Where each address is built today:
+
+- Client section: the six `private…` routes of
+  `packages/client/src/routes/client.js` behind `PrivateRoomsSectionRoute`,
+  `isPrivateRoomsRoute` and `getCategoryType` in
+  `packages/shared/utils/common.tsx`, `PRIVATE_LIST` / `PRIVATE_ARCHIVE`
+  in `packages/client/src/helpers/privateRoomsSection.ts` (also the target
+  of `E2eRoomsRedirect`), and the address builders in `helpers/utils.js`,
+  `helpers/files-helpers.js`, `helpers/quickActions.ts`,
+  `ClientArticleSidebar`, `SectionNavigationContext`, the Dashboard hooks,
+  `Home/Section/Filter` and `filesActionsStore/rooms.helpers.ts`.
+- Visitor page: `PRIVATE_LINK_PAGE_PATH` and `isPrivateLinkPage` in
+  `packages/shared/utils/privateLinkPage.ts`, the same pattern in the first
+  script of `packages/client/index.html` (kept in step by
+  `config/plugins/private-link-policy.test.ts`), and the route
+  `/share/private` (case-sensitive) in `client.js`.
+- SDK: the route folder `packages/sdk/src/app/(private)/private` (the group
+  `(private)` is not part of the URL), the matcher entries and the
+  `startsWith("/private")` branch of `packages/sdk/src/proxy.ts`, which sets
+  the private pages' security headers, and `getPrivateRoomAddress` in
+  `packages/sdk/src/utils/private-room-address.ts`.
+
+Server, found with CodeGraph in `../server` (index built 2026-12-10) and
+read in the source:
+
+- `PathProvider.GetFolderUrl` (`products/ASC.Files/Core/Helpers/PathProvider.cs`)
+  maps `FolderType.PrivateRooms` to `private/{id}/filter?folder={id}`. Its
+  callers: `NotifyClient.SendShareNoticeAsync` and `SendEditorMentions`
+  (letters), `Configuration.GetGoBack` (the editor's back link),
+  `ProductEntryPoint.GetAuditEventsAsync` (audit links), and through
+  `GetFolderUrlByIdAsync` `FileHandler.CreateFile`, `FileHandler.RedirectAsync`
+  and `FilesSpaceUsageStatManager.GetStatDataAsync`.
+- `ExternalShare.GetLinkDataAsync`
+  (`products/ASC.Files/Core/Core/Security/ExternalShare.cs`) builds
+  `share/private?key=…` from the constant `PrivateLinkPath`. Its callers:
+  `FileEntryDto.GetAsync` (`shareLink`), `FileSharing.ToAceAsync`,
+  `FileStorageService.GetPureSharesAsync`, `GetPrimaryExternalLinkAsync`
+  and `SetExternalLinkAsync`.
+- `FoldersControllerCommon.GetPrivateRoomsFolder`
+  (`products/ASC.Files/Server/Api/FoldersController.cs`, `[HttpGet("@private")]`)
+  is its only caller. It was added on 2026-11-06 (c866c055e1), so no
+  release has it.
+- `SettingsController.PrivateRoomLinks`
+  (`products/ASC.Files/Server/Api/SettingsController.cs`,
+  `[HttpPut("settings/external/private")]`) was added on 2026-11-24
+  (0b45c6d101), so no release has it.
+- `PrivacyRoomController` (`[ApiEndpoint("privacyroom")]`) is in v4.0.2
+  with `keys`, `{roomId}/access` and `keys/{id}`.
+  `ApiEndpointAttribute` (`common/ASC.Api.Core/Routing/ApiEndpointAttribute.cs`)
+  is `AllowMultiple = false`, so a second prefix would need a second
+  controller class.
+
+The web client never calls `files/@private`: it takes the section root's id
+from the root folders (`TreeFoldersStore.privateRoomsFolderId`). Only the
+MSW handlers (`privateRoomList.ts`, `apps/index.ts`) and their contract
+test name it. `files/settings/external/private` is called by
+`setPrivateRoomLinks` in `packages/shared/api/files/index.ts`, from the
+administrator's switch `privateRoomLinksSwitch.tsx`.
+
+buildtools: the Lua block in `config/nginx/onlyoffice.conf` sets
+`is_private_link` for `/share/private` and `/share/private/`, and then reads
+the strict policy from the cache key `csp:<host>:private`. The same block is
+copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
+
+## Goals / Non-Goals
+
+**Goals:**
+- One slug, `/encrypted-rooms`, for every address of the section, and
+  `/share/encrypted` for the visitor's page, built the same way by the
+  client and the server.
+- Old addresses keep working through 4.1 without code that has to be
+  found and removed later from many places: one redirect per address
+  family.
+
+**Non-Goals:**
+- Code names (`private*` identifiers, the `(private)` route group, file
+  and folder names other than the SDK URL folder, `PrivateRoomsSectionRoute`).
+- The cache key `csp:<host>:private` and the server's `CspSettingsHelper`.
+  They are internal, and renaming them would force a cache migration for no
+  visible gain.
+- `privacyroom/*` (proposal, "Out of scope").
+
+## Decisions
+
+1. **The redirect is one route per address family, in front of the guards.**
+   - `client.js` gets `path: "/private/*"` (and `/private`), whose element
+     replaces the leading `/private` with `/encrypted-rooms` and keeps
+     `search` and `hash` (`<Navigate replace>`), as `E2eRoomsRedirect`
+     does. It sits outside `PrivateRoomsSectionRoute`, so the target
+     decides availability once (an unavailable section still falls back to
+     Rooms there).
+   - `/share/private` gets the same kind of element, to `/share/encrypted`.
+   - Alternative: keep the `/private` routes rendering the section during
+     4.1. Rejected: every helper would have to know two prefixes, and the
+     removal would touch them all again.
+   - Alternative: a server or nginx 301. Rejected: the client already owns
+     these routes, and an nginx rewrite would need a matching buildtools
+     revert.
+
+2. **The visitor-page policy matches both paths for one release.** The
+   former address loads the same SPA before it redirects, and its query
+   names the link. So `isPrivateLinkPage`, the first script of `index.html`
+   and the nginx Lua rule match `/share/(private|encrypted)/?`, and stay
+   case-sensitive. The redirect element keeps the part after `#`, which is
+   never sent to a server.
+
+3. **The SDK redirects in `proxy.ts`.** A `NextResponse.redirect` from
+   `/private…` to `/encrypted-rooms…` (basePath `/sdk` is added by Next),
+   carrying the same framing, opener and resource headers the private branch
+   sets today. The private branch has to be checked **before**
+   `pathname.includes("rooms")`: `/encrypted-rooms` contains `rooms`, and
+   the rooms branch sets none of these headers. `proxy.test.ts` pins both
+   the order and the redirect.
+
+4. **Substring path checks are anchored.** These checks would also match
+   `/encrypted-rooms…` and are changed to test the first segment:
+   - `includes("rooms")`: `components/SmartBanner/index.js:54`,
+     `store/InfoPanelStore.ts:533`, `sdk/src/proxy.ts:165`;
+   - `includes("/rooms/archived")` or `"rooms/archived"`:
+     `components/Article/Body/index.js:335`,
+     `helpers/articleNavigation.ts:287`,
+     `store/contacts/UsersStore.ts:332`, `shared/utils/axiosClient.ts:596`.
+
+   Each gets a unit case with an `/encrypted-rooms/archived/filter` path
+   (sidebar-section, "Section addresses are told apart from Rooms addresses
+   by their first segment").
+   - Alternative: pick a slug without `rooms`. Rejected: the owner chose
+     `/encrypted-rooms`, in step with `/ai-rooms`.
+
+5. **The server renames without aliases.** `@private` and
+   `settings/external/private` were added in 4.1 and no release has them,
+   so an alias would only carry dead routes into 4.1. The paired server
+   change also renames the server tests in `08_Private/ExternalLinks/*` and
+   regenerates `files_2.0.json` and the C# SDK.
+
+6. **One string per address on each side.** The client keeps one constant
+   per prefix (the section helper's `PRIVATE_LIST` / `PRIVATE_ARCHIVE`, the
+   SDK's address helper, `PRIVATE_LINK_PAGE_PATH`). Every other site that
+   spells `/private` today is moved to one of them rather than to a new
+   literal, so that the redirect removal after 4.1 is a deletion of the
+   redirect routes alone.
+
+7. **Wording of one MODIFIED requirement.** The modified "Section
+   addresses" grows past 500 characters with the longer slug. Its lead-in
+   "these section addresses" became "these addresses" (the requirement's
+   title already says so); nothing else changed.
+
+## Risks / Trade-offs
+
+- [Letters, links and bookmarks from before the change stop working after
+  one release] → the redirects cover 4.1. A follow-up change removes them,
+  and its proposal names this break again.
+- [An embedding host still configured with `rootPath: "/private/"` after
+  the redirects go] → sidebar-section's former-addresses scenario covers it
+  through 4.1. The Embed SDK documentation is updated by its owners
+  (proposal, "Out of scope").
+- [Client and server land in different releases: the client's section works
+  either way, but `shareLink` and letter addresses would point at the other
+  spelling] → both are covered by the redirects in one direction only (old →
+  new), so the client must not ship before the server. Merge order:
+  server, buildtools, client, in one release.
+- [nginx misses the new path, and the visitor's page loses its strict
+  policy] → the buildtools task lands before the client task that renames
+  the page, and the server's `PrivateLinkProxyCspTests` asks for both paths.
+- [The SDK private branch keeps a substring check that later matches another
+  `…rooms` page] → the branch tests the first segment (`/encrypted-rooms` or
+  `/private` only).
+
+## Migration Plan
+
+1. Server change merged (letters, links and API use the new spelling).
+2. buildtools: nginx matches both visitor paths.
+3. Client: routes, helpers, SDK, mocks and tests move to the new slug, and
+   the redirects are added.
+4. Rollback reverts all three. The redirects only go from old to new
+   addresses, so a client rollback alone would leave server-built links
+   unreachable until the server is rolled back too.
+
+After 4.1 ships, a change of its own removes the redirects, the
+`private` alternative of the visitor-page pattern and the nginx match.

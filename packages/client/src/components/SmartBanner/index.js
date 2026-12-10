@@ -39,7 +39,6 @@ import { inject, observer } from "mobx-react";
 import { useLocation } from "react-router";
 import SmartBanner from "react-smartbanner";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
-import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import "./main.css";
 
 const ReactSmartBanner = (props) => {
@@ -52,7 +51,7 @@ const ReactSmartBanner = (props) => {
     const cookieInstalled = getCookie("smartbanner-installed");
     const path = window.location.pathname.toLowerCase();
     if (
-      ((path.includes("rooms") && !isPrivateRoomsRoute(path)) ||
+      (path.includes("rooms") ||
         path.includes("files") ||
         path.includes("shared-with-me") ||
         path.includes("recent")) &&

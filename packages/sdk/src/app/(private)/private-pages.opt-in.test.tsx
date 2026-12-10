@@ -47,18 +47,18 @@ vi.mock("@/api/rooms", () => ({ getRooms: vi.fn() }));
 vi.mock("@/api/settings", () => ({ getSettings: vi.fn() }));
 vi.mock("@/api/people", () => ({ getSelf: vi.fn() }));
 
-vi.mock("./encrypted-rooms/page.client", () => ({ default: () => null }));
-vi.mock("./encrypted-rooms/archive/page.client", () => ({ default: () => null }));
-vi.mock("./encrypted-rooms/[roomId]/page.client", () => ({ default: () => null }));
+vi.mock("./encrypted/page.client", () => ({ default: () => null }));
+vi.mock("./encrypted/archive/page.client", () => ({ default: () => null }));
+vi.mock("./encrypted/[roomId]/page.client", () => ({ default: () => null }));
 
 import { getFilesSettings, getFolder } from "@/api/files";
 import { getRooms } from "@/api/rooms";
 import { getSettings } from "@/api/settings";
 import { getSelf } from "@/api/people";
 
-import PrivateRooms from "./encrypted-rooms/page";
-import PrivateArchive from "./encrypted-rooms/archive/page";
-import PrivateRoomFiles from "./encrypted-rooms/[roomId]/page";
+import PrivateRooms from "./encrypted/page";
+import PrivateArchive from "./encrypted/archive/page";
+import PrivateRoomFiles from "./encrypted/[roomId]/page";
 
 describe("private pages opt-in gate", () => {
   test("Flag absent", async () => {

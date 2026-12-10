@@ -79,12 +79,12 @@ address), `cd7504e8c0` (`share/encrypted`), `7f56e63df3` (`@encrypted`),
 test) and `c4a558817a` (checks); buildtools `6b39ecc061` (both paths in the
 Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
 `[HttpPut("settings/external/encrypted")]`, `PrivateLinkPath =
-"share/encrypted"` and `encrypted-rooms/{id}/filter?folder={id}`.
+"share/encrypted"` and `encrypted/{id}/filter?folder={id}`.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- One slug, `/encrypted-rooms`, for every address of the section, and
+- One slug, `/encrypted`, for every address of the section, and
   `/share/encrypted` for the visitor's page, built the same way by the
   client and the server.
 - Old addresses keep working through 4.1 without code that has to be
@@ -103,7 +103,7 @@ Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
 
 1. **The redirect is one route per address family, in front of the guards.**
    - `client.js` gets `path: "/private/*"` (and `/private`), whose element
-     replaces the leading `/private` with `/encrypted-rooms` and keeps
+     replaces the leading `/private` with `/encrypted` and keeps
      `search` and `hash` (`<Navigate replace>`), as `E2eRoomsRedirect`
      does. It sits outside `PrivateRoomsSectionRoute`, so the target
      decides availability once (an unavailable section still falls back to
@@ -124,28 +124,23 @@ Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
    never sent to a server.
 
 3. **The SDK redirects in `proxy.ts`.** A `NextResponse.redirect` from
-   `/private…` to `/encrypted-rooms…` (basePath `/sdk` is added by Next),
+   `/private…` to `/encrypted…` (basePath `/sdk` is added by Next),
    carrying the same framing, opener and resource headers the private branch
-   sets today. The private branch has to be checked **before**
-   `pathname.includes("rooms")`: `/encrypted-rooms` contains `rooms`, and
-   the rooms branch sets none of these headers. `proxy.test.ts` pins both
-   the order and the redirect.
+   sets today. The branch tests the first segment, so `/private-notes` or
+   another page that only begins the same is not taken for it.
+   `proxy.test.ts` pins the redirect and its headers.
 
-4. **Only the substring checks that `/encrypted-rooms` matches change.**
-   A check for `"/rooms/…"` with its leading slash never matches
-   `/encrypted-rooms/…`, where `rooms` follows a hyphen, so
-   `Article/Body/index.js` and `articleNavigation.ts` (which also tests the
-   section first), `axiosClient.ts` and `UsersStore.ts` (whose
-   `"rooms/archived"` sits behind `isPrivateRoomsRoute`) stay as they are;
-   the renamed unit cases already pass `/encrypted-rooms/archived/filter`
-   through them. `InfoPanelStore.getIsRooms` ORs its `"rooms"` match with
-   `isPrivateRoomsRoute`, so its answer does not change either. Two checks
-   do match: `sdk/src/proxy.ts`, handled by decision 3, and
-   `components/SmartBanner/index.js`, whose `includes("rooms")` would start
-   showing the app banner in the section; it now excludes
-   `isPrivateRoomsRoute` and keeps `/ai-rooms` as it was.
-   - Alternative: pick a slug without `rooms`. Rejected: the owner chose
-     `/encrypted-rooms`, in step with `/ai-rooms`.
+4. **The slug is `/encrypted`, which no Rooms path check matches.** The
+   checks that tell Rooms addresses apart (`includes("rooms")`,
+   `includes("/rooms/archived")`, `"rooms/archived"`) never match
+   `/encrypted…`, so none of them changes; the renamed unit cases pass
+   `/encrypted/archived/filter` through them. An earlier slug,
+   `/encrypted-rooms`, contained `rooms` and needed the SDK proxy branches
+   reordered and the app banner's check narrowed; the owner chose the
+   shorter slug on 2026-12-10, before any release, and both workarounds
+   were dropped.
+   - Alternative: `/encrypted-rooms`, in step with `/ai-rooms`. Rejected:
+     every `rooms` substring check would have to keep it out.
 
 5. **The server renames without aliases.** `@private` and
    `settings/external/private` were added in 4.1 and no release has them,
@@ -187,9 +182,6 @@ Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
 - [nginx misses the new path, and the visitor's page loses its strict
   policy] → the buildtools task lands before the client task that renames
   the page, and the server's `PrivateLinkProxyCspTests` asks for both paths.
-- [The SDK private branch keeps a substring check that later matches another
-  `…rooms` page] → the branch tests the first segment (`/encrypted-rooms` or
-  `/private` only).
 
 ## Migration Plan
 

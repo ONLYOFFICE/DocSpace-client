@@ -638,7 +638,7 @@ self: FilesActionStore,t: TTranslation, isOwner = false, force = false
               const list = isPrivateRoomsRoute(
                 window.DocSpace.location.pathname,
               )
-                ? "/encrypted-rooms/filter"
+                ? "/encrypted/filter"
                 : "rooms/shared/filter";
               window.DocSpace.navigate(`${list}?${filter.toUrlParams()}`);
             }

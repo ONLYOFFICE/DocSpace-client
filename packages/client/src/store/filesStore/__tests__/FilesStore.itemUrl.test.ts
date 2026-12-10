@@ -81,7 +81,7 @@ describe("FilesStore.getItemUrl — characterization", () => {
     store.categoryType = CategoryType.PrivateRooms;
 
     expect(store.getItemUrl(12, true, false, false)).toContain(
-      "/encrypted-rooms/12/filter?folder=12",
+      "/encrypted/12/filter?folder=12",
     );
   });
 
@@ -90,7 +90,7 @@ describe("FilesStore.getItemUrl — characterization", () => {
     store.categoryType = CategoryType.PrivateRoom;
 
     expect(store.getItemUrl(13, true, false, false)).toContain(
-      "/encrypted-rooms/13/filter?folder=13",
+      "/encrypted/13/filter?folder=13",
     );
   });
 });

@@ -60,7 +60,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/encrypted-rooms/7001",
+  usePathname: () => "/encrypted/7001",
   useSearchParams: () => mocks.searchParams,
 }));
 
@@ -275,7 +275,7 @@ describe("List in a private room", () => {
     window.history.replaceState(
       {},
       "",
-      "/encrypted-rooms/7001?folder=7002&search=Quarterly",
+      "/encrypted/7001?folder=7002&search=Quarterly",
     );
     const refetch = vi.mocked(useFilesSocket).mock.lastCall?.[2] as
       | (() => Promise<void>)

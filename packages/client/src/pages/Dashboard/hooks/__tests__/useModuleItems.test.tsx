@@ -73,7 +73,7 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(card?.buttonLabel).toBe("Common:CreatePrivateRoom");
 
     card?.onAction();
-    expect(navigate).toHaveBeenCalledWith("/encrypted-rooms/filter");
+    expect(navigate).toHaveBeenCalledWith("/encrypted/filter");
     expect(takePrivateRoomCreateRequest()).toBe(true);
   });
 
@@ -83,7 +83,7 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(card?.buttonLabel).toBe("Common:Open");
 
     card?.onAction();
-    expect(navigate).toHaveBeenCalledWith("/encrypted-rooms/filter");
+    expect(navigate).toHaveBeenCalledWith("/encrypted/filter");
     expect(takePrivateRoomCreateRequest()).toBe(false);
   });
 

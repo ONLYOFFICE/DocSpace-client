@@ -51,7 +51,7 @@ vi.mock("react-i18next", () => ({
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => env.searchParams,
-  usePathname: () => "/encrypted-rooms/10",
+  usePathname: () => "/encrypted/10",
 }));
 
 vi.mock("@docspace/shared/utils/common", async (importOriginal) => ({
@@ -105,7 +105,7 @@ describe("Filter", () => {
   };
 
   beforeEach(() => {
-    window.history.replaceState(null, "", `/encrypted-rooms/10${ADDRESS}`);
+    window.history.replaceState(null, "", `/encrypted/10${ADDRESS}`);
     env.searchParams = new URLSearchParams(ADDRESS);
     env.props = null;
   });

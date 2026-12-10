@@ -162,12 +162,21 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  // Before the `rooms` branch below, which /encrypted-rooms would also match.
-  const firstSegment = request.nextUrl.pathname.split("/")[1];
-  if (firstSegment === "encrypted-rooms" || firstSegment === "private") {
+  if (request.nextUrl.pathname.includes("rooms")) {
     requestHeaders.set(FILTER_HEADER, searchParams.toString());
 
-    // CSP applied to /sdk/encrypted-rooms/* only. We deliberately use 'unsafe-inline'
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
+  const firstSegment = request.nextUrl.pathname.split("/")[1];
+  if (firstSegment === "encrypted" || firstSegment === "private") {
+    requestHeaders.set(FILTER_HEADER, searchParams.toString());
+
+    // CSP applied to /sdk/encrypted/* only. We deliberately use 'unsafe-inline'
     // instead of nonces in v1: Next 16's <Script strategy="beforeInteractive">
     // inlines its bootstrap with a server-side nonce that doesn't survive
     // rehydration cleanly (server prerender vs client mismatch). A nonce-CSP
@@ -213,7 +222,7 @@ export async function proxy(request: NextRequest) {
     const formerAddress = request.nextUrl.clone();
     formerAddress.pathname = formerAddress.pathname.replace(
       /^\/private/,
-      "/encrypted-rooms",
+      "/encrypted",
     );
     const response =
       firstSegment === "private"
@@ -237,16 +246,6 @@ export async function proxy(request: NextRequest) {
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     return response;
-  }
-
-  if (request.nextUrl.pathname.includes("rooms")) {
-    requestHeaders.set(FILTER_HEADER, searchParams.toString());
-
-    return NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    });
   }
 
   const isMediaViewer = request.nextUrl.pathname === "/media-viewer";
@@ -351,8 +350,8 @@ export const config = {
     "/ai-agents/:path*",
     "/rooms",
     "/rooms/:path*",
-    "/encrypted-rooms",
-    "/encrypted-rooms/:path*",
+    "/encrypted",
+    "/encrypted/:path*",
     "/private",
     "/private/:path*",
     "/archive",

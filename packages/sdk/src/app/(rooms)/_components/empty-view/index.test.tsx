@@ -84,13 +84,13 @@ describe("RoomsEmptyView in the archive", () => {
       <RoomsEmptyView
         isFiltered={false}
         isArchive
-        roomsPath="/encrypted-rooms?privateRooms=true"
+        roomsPath="/encrypted?privateRooms=true"
       />,
     );
 
     expect(env.view?.title).toBe("Common:ArchiveEmptyScreenHeader");
     env.view?.options[0].onClick({ preventDefault: () => {} });
-    expect(env.push).toHaveBeenCalledWith("/encrypted-rooms?privateRooms=true");
+    expect(env.push).toHaveBeenCalledWith("/encrypted?privateRooms=true");
   });
 
   it("leads to the rooms by default", () => {
@@ -106,9 +106,9 @@ describe("RoomsEmptyView of a filtered private list", () => {
     window.history.replaceState(
       null,
       "",
-      "/encrypted-rooms?privateRooms=true&filterValue=report",
+      "/encrypted?privateRooms=true&filterValue=report",
     );
-    renderView(<RoomsEmptyView isFiltered roomsPath="/encrypted-rooms" />);
+    renderView(<RoomsEmptyView isFiltered roomsPath="/encrypted" />);
 
     env.view?.options[0].onClick({ preventDefault: () => {} });
 

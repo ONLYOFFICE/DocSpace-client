@@ -41,7 +41,7 @@ import { describe, expect, it, vi } from "vitest";
 import { FolderType } from "@docspace/shared/enums";
 
 vi.mock("react-router", () => ({
-  useLocation: () => ({ pathname: "/encrypted-rooms/filter", search: "", state: null }),
+  useLocation: () => ({ pathname: "/encrypted/filter", search: "", state: null }),
   useNavigate: () => vi.fn(),
   Outlet: () => null,
 }));

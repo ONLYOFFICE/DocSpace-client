@@ -45,7 +45,7 @@ const mod: ModuleItem = {
   description: "Common:DashboardE2eRoomsDescription",
   installed: true,
   buttonLabel: "Common:Open",
-  href: "/encrypted-rooms/filter",
+  href: "/encrypted/filter",
   onAction: vi.fn(),
   noTour: true,
 };

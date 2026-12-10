@@ -407,7 +407,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms",
+            path: "encrypted",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -417,7 +417,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms/filter",
+            path: "encrypted/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -427,7 +427,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms/archived",
+            path: "encrypted/archived",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -437,7 +437,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms/archived/filter",
+            path: "encrypted/archived/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -447,7 +447,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms/:room",
+            path: "encrypted/:room",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -457,7 +457,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "encrypted-rooms/:room/filter",
+            path: "encrypted/:room/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -470,7 +470,7 @@ const ClientRoutes = [
             // Spec: private-rooms/sidebar-section, "Former section addresses lead to the section for one release"
             path: "private/*",
             element: (
-              <FormerAddressRedirect from="/private" to="/encrypted-rooms" />
+              <FormerAddressRedirect from="/private" to="/encrypted" />
             ),
           },
           // The AI sections, gated by the portal's AI switch rather than by an

@@ -246,7 +246,7 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
     roomCreatedHere = false,
   ) => {
     window.history.pushState({}, "", pathname);
-    const isPrivateList = pathname.startsWith("/encrypted-rooms");
+    const isPrivateList = pathname.startsWith("/encrypted");
     const setFoldersCount = vi.fn();
     const counts = { foldersCount: 0, setFoldersCount };
     const store = createTestFilesStore({
@@ -302,7 +302,7 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
 
   it("Own room created", async () => {
     const { setFoldersCount } = await roomArrival(
-      "/encrypted-rooms/filter",
+      "/encrypted/filter",
       true,
       "user-1",
       true,
@@ -316,11 +316,11 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
   });
 
   it("Invited to a private room: inserted into the Private list", async () => {
-    expect(await roomArrives("/encrypted-rooms/filter", true)).toEqual([100]);
+    expect(await roomArrives("/encrypted/filter", true)).toEqual([100]);
   });
 
   it("Ordinary room created in another tab: not inserted into the Private list", async () => {
-    expect(await roomArrives("/encrypted-rooms/filter", false, "user-1")).toEqual([]);
+    expect(await roomArrives("/encrypted/filter", false, "user-1")).toEqual([]);
   });
 
   it("Ordinary room created in another tab: inserted into the Rooms list", async () => {

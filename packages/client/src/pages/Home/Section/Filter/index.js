@@ -228,8 +228,8 @@ const SectionFilterContent = ({
 
       if (isPrivateSection)
         return getCategoryType(location) === CategoryType.PrivateArchive
-          ? "encrypted-rooms/archived"
-          : "encrypted-rooms";
+          ? "encrypted/archived"
+          : "encrypted";
 
       return searchArea === RoomSearchArea.Active ||
         searchArea === RoomSearchArea.Templates

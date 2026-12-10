@@ -54,17 +54,17 @@ describe("private rooms opt-in in the frame URL", () => {
   it("keeps the opt-in on an internal path", () => {
     const current = new URLSearchParams("privateRooms=true&theme=Dark");
 
-    expect(withPrivateRoomsOptIn("/encrypted-rooms/42", current)).toBe(
-      "/encrypted-rooms/42?privateRooms=true",
+    expect(withPrivateRoomsOptIn("/encrypted/42", current)).toBe(
+      "/encrypted/42?privateRooms=true",
     );
-    expect(withPrivateRoomsOptIn("/encrypted-rooms?folder=7", current)).toBe(
-      "/encrypted-rooms?folder=7&privateRooms=true",
+    expect(withPrivateRoomsOptIn("/encrypted?folder=7", current)).toBe(
+      "/encrypted?folder=7&privateRooms=true",
     );
   });
 
   it("leaves the path alone without an opt-in", () => {
-    expect(withPrivateRoomsOptIn("/encrypted-rooms/42", new URLSearchParams())).toBe(
-      "/encrypted-rooms/42",
+    expect(withPrivateRoomsOptIn("/encrypted/42", new URLSearchParams())).toBe(
+      "/encrypted/42",
     );
   });
 });

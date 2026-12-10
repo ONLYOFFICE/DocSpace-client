@@ -107,7 +107,7 @@ const pickRoleWithKeyboard = async (page: Page, option: string) => {
 };
 
 const openInvitePanelWithInvitees = async (page: Page, baseUrl: string) => {
-  await page.goto(`${baseUrl}/encrypted-rooms/filter`);
+  await page.goto(`${baseUrl}/encrypted/filter`);
   const row = page.getByTestId("table-row-0");
   await expect(row).toBeVisible({ timeout: 15000 });
   await row.getByTestId("context-menu-button").first().click();
@@ -146,7 +146,7 @@ test.describe("Private room — invite entry point", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/encrypted-rooms/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     const table = page.getByTestId("table-body");
     await expect(table).toBeVisible({ timeout: 15000 });
@@ -177,7 +177,7 @@ test.describe("Private room — invite entry point", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/encrypted-rooms/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
@@ -322,7 +322,7 @@ test.describe("Private room — invite entry point", () => {
     const ownKey = { ...keysHandle.getKeys()[0], userId: TEST_USER_ID };
     accessHandle.current!.setRoomKeys(ROOM_ID, [ownKey]);
 
-    await navigateInApp(page, `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -368,7 +368,7 @@ test.describe("Private room — invite entry point", () => {
       await route.fallback().catch(() => {});
     });
 
-    await navigateInApp(page, "/encrypted-rooms/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
@@ -488,7 +488,7 @@ test.describe("Private room — invite entry point", () => {
     ]);
 
     // An encrypted file in the room, wrapped for the inviter only.
-    await navigateInApp(page, `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -506,7 +506,7 @@ test.describe("Private room — invite entry point", () => {
       .poll(() => filesHandle.current!.getFiles().length, { timeout: 30000 })
       .toBe(1);
 
-    await navigateInApp(page, "/encrypted-rooms/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
@@ -577,7 +577,7 @@ test.describe("Private room — invite entry point", () => {
       },
     ]);
 
-    await navigateInApp(page, `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -595,7 +595,7 @@ test.describe("Private room — invite entry point", () => {
       .poll(() => filesHandle.current!.getFiles().length, { timeout: 30000 })
       .toBe(1);
 
-    await navigateInApp(page, "/encrypted-rooms/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
@@ -672,7 +672,7 @@ test.describe("Private room — the invite panel waits for its room", () => {
       { ...keysHandle.getKeys()[0], userId: TEST_USER_ID },
     ]);
 
-    await navigateInApp(page, `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -798,7 +798,7 @@ test.describe("Private room — reasons kept in the invite form are readable", (
     const ownKey = { ...keysHandle.getKeys()[0], userId: TEST_USER_ID };
     accessHandle.current!.setRoomKeys(ROOM_ID, [ownKey]);
 
-    await navigateInApp(page, `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -840,7 +840,7 @@ test.describe("Private room — reasons kept in the invite form are readable", (
       await route.fallback();
     });
 
-    await navigateInApp(page, "/encrypted-rooms/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
@@ -931,7 +931,7 @@ test.describe("Private room — people without a key are marked", () => {
       },
     ]);
 
-    await navigateInApp(page, "/encrypted-rooms/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();

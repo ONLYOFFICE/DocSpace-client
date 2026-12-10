@@ -293,7 +293,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Room admin creates from the section: opens on the Private type", () => {
-    window.history.pushState({}, "", "/encrypted-rooms/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore().onCreateRoom();
@@ -305,7 +305,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Hotkey in the section: keeps the context of the entry point", () => {
-    window.history.pushState({}, "", "/encrypted-rooms/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore().onCreateRoom(null, false, "hotkey");
@@ -317,7 +317,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Private rooms need a secure context: a toast and nothing dispatched", () => {
-    window.history.pushState({}, "", "/encrypted-rooms/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     vi.stubGlobal("crypto", {});
     const spy = dispatched();
 
@@ -330,7 +330,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Creation started in the Private section", () => {
-    window.history.pushState({}, "", "/encrypted-rooms/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore({

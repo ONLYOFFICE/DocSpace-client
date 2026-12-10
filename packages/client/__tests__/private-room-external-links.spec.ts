@@ -514,7 +514,7 @@ async function openOwnRoom(
     }),
   );
 
-  await page.goto(`${baseUrl}/encrypted-rooms/${OWN_ROOM_ID}/filter?folder=${OWN_ROOM_ID}`);
+  await page.goto(`${baseUrl}/encrypted/${OWN_ROOM_ID}/filter?folder=${OWN_ROOM_ID}`);
   const row = page.getByTestId("table-row-0");
   await expect(row).toBeVisible({ timeout: 15000 });
   await dismissPassphrase(page);

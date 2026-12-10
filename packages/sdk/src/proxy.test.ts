@@ -253,7 +253,7 @@ describe("proxy — private routes", () => {
   const directives = (headers: Headers) =>
     (headers.get("Content-Security-Policy") ?? "").split("; ");
 
-  test.each(["/encrypted-rooms", "/encrypted-rooms/123", "/encrypted-rooms/archive"])(
+  test.each(["/encrypted", "/encrypted/123", "/encrypted/archive"])(
     "Private page served: %s carries the private-surface policy",
     async (path) => {
       const headers = await privateHeaders(path, "production");
@@ -271,7 +271,7 @@ describe("proxy — private routes", () => {
   );
 
   test("Connections in production", async () => {
-    const headers = await privateHeaders("/encrypted-rooms", "production");
+    const headers = await privateHeaders("/encrypted", "production");
     const csp = headers.get("Content-Security-Policy") ?? "";
 
     expect(directives(headers)).toContain("connect-src 'self' https:");
@@ -282,7 +282,7 @@ describe("proxy — private routes", () => {
   });
 
   test("Connections in development", async () => {
-    const headers = await privateHeaders("/encrypted-rooms", "development");
+    const headers = await privateHeaders("/encrypted", "development");
 
     expect(directives(headers)).toEqual(
       expect.arrayContaining([
@@ -296,14 +296,14 @@ describe("proxy — private routes", () => {
   test.each(["production", "development"])(
     "Private page framed by the portal (%s)",
     async (env) => {
-      const headers = await privateHeaders("/encrypted-rooms/123", env);
+      const headers = await privateHeaders("/encrypted/123", env);
 
       expect(directives(headers)).toContain("frame-ancestors 'self'");
     },
   );
 
   test("Private page framed by another origin", async () => {
-    const headers = await privateHeaders("/encrypted-rooms/archive", "production");
+    const headers = await privateHeaders("/encrypted/archive", "production");
 
     expect(
       directives(headers).filter((d) => d.startsWith("frame-ancestors")),
@@ -315,9 +315,9 @@ describe("proxy — private routes", () => {
 
 describe("Former SDK private addresses lead to the new ones for one release", () => {
   test.each([
-    ["/private", "/encrypted-rooms"],
-    ["/private/123?folder=5", "/encrypted-rooms/123?folder=5"],
-    ["/private/archive", "/encrypted-rooms/archive"],
+    ["/private", "/encrypted"],
+    ["/private/123?folder=5", "/encrypted/123?folder=5"],
+    ["/private/archive", "/encrypted/archive"],
   ])("Former room address: %s", async (from, to) => {
     const response = await proxy(makeRequest(from));
 

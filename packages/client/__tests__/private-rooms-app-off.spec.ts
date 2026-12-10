@@ -267,7 +267,7 @@ test.describe("Private rooms with the E2E rooms app off", () => {
       { timeout: 15000 },
     );
 
-    await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await expect(page).toHaveURL(
       `${baseUrl}/rooms/shared/${ROOM_ID}/filter?folder=${ROOM_ID}`,

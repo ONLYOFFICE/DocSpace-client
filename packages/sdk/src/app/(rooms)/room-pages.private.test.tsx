@@ -98,8 +98,8 @@ describe("generic room pages of a private room", () => {
     ).rejects.toThrow("NEXT_REDIRECT");
 
     expect(vi.mocked(redirect).mock.calls).toEqual([
-      ["/encrypted-rooms/7001?privateRooms=true&theme=Base"],
-      ["/encrypted-rooms/7001?privateRooms=true"],
+      ["/encrypted/7001?privateRooms=true&theme=Base"],
+      ["/encrypted/7001?privateRooms=true"],
     ]);
     expect(getFolder).not.toHaveBeenCalled();
   });
@@ -117,7 +117,7 @@ describe("generic room pages of a private room", () => {
 
     expect(getFolderPath).toHaveBeenCalledWith("7020");
     expect(redirect).toHaveBeenCalledWith(
-      "/encrypted-rooms/7001?folder=7020&privateRooms=true",
+      "/encrypted/7001?folder=7020&privateRooms=true",
     );
     expect(getFolder).not.toHaveBeenCalled();
   });
@@ -135,7 +135,7 @@ describe("generic room pages of a private room", () => {
 
     expect(getFolderPath).toHaveBeenCalledTimes(1);
     expect(getFolder).not.toHaveBeenCalled();
-    expect(redirect).toHaveBeenCalledWith("/encrypted-rooms/7001?folder=7020");
+    expect(redirect).toHaveBeenCalledWith("/encrypted/7001?folder=7020");
   });
 
   test("Room of the folder cannot be read", async () => {

@@ -5,4 +5,4 @@ The system SHALL navigate into a newly created private room immediately after cr
 
 #### Scenario: Creation succeeds
 - **WHEN** a private room is created successfully
-- **THEN** the current view becomes the root folder of the new room at `/encrypted-rooms/{roomId}/filter`, with the Private item highlighted
+- **THEN** the current view becomes the root folder of the new room at `/encrypted/{roomId}/filter`, with the Private item highlighted

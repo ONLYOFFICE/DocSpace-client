@@ -126,7 +126,7 @@ test.describe("Private room — member key checked on upload", () => {
     await page.evaluate(
       (url) =>
         (window as unknown as { DocSpace: { navigate: (u: string) => void } }).DocSpace.navigate(url),
-      `/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
     );
     await page.waitForResponse(
       (res) =>

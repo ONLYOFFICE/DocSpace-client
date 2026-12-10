@@ -87,26 +87,26 @@ describe("The former address of the visitor's page leads to it for one release",
 
 describe("Former section addresses lead to the section for one release", () => {
   const section = (address: string) =>
-    redirectOf(address, "/private", "/encrypted-rooms");
+    redirectOf(address, "/private", "/encrypted");
 
   it("Former list address", () => {
-    expect(section("/private/filter")).toBe("/encrypted-rooms/filter");
+    expect(section("/private/filter")).toBe("/encrypted/filter");
   });
 
   it("Former room address from a letter", () => {
     expect(section("/private/12/filter?folder=12")).toBe(
-      "/encrypted-rooms/12/filter?folder=12",
+      "/encrypted/12/filter?folder=12",
     );
   });
 
   it("Former archive address", () => {
     expect(section("/private/archived/filter?folder=12")).toBe(
-      "/encrypted-rooms/archived/filter?folder=12",
+      "/encrypted/archived/filter?folder=12",
     );
   });
 
   it("Former root path of an embedding frame", () => {
-    expect(section("/private/")).toBe("/encrypted-rooms/");
+    expect(section("/private/")).toBe("/encrypted/");
   });
 
   it("A path that only begins the same", () => {

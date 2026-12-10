@@ -132,9 +132,9 @@ describe("resolveOpenFolderTarget — the section does not decide encryption", (
 
   afterEach(() => window.history.pushState({}, "", "/"));
 
-  it("Private room opened under Rooms: the same encrypted target as under /encrypted-rooms", () => {
+  it("Private room opened under Rooms: the same encrypted target as under /encrypted", () => {
     const underRooms = targetUnder(`/rooms/shared/60/filter?folder=60`);
-    const underPrivate = targetUnder(`/encrypted-rooms/60/filter?folder=60`);
+    const underPrivate = targetUnder(`/encrypted/60/filter?folder=60`);
 
     expect(underRooms).toEqual({
       folderId: 60,

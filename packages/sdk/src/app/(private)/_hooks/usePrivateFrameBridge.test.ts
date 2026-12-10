@@ -39,17 +39,17 @@ import { sectionFromPathname, withoutSearchText } from "./usePrivateFrameBridge"
 
 describe("usePrivateFrameBridge / sectionFromPathname", () => {
   it("maps the archive route to 'archive'", () => {
-    expect(sectionFromPathname("/encrypted-rooms/archive")).toBe("archive");
-    expect(sectionFromPathname("/encrypted-rooms/archive?foo=bar")).toBe("archive");
+    expect(sectionFromPathname("/encrypted/archive")).toBe("archive");
+    expect(sectionFromPathname("/encrypted/archive?foo=bar")).toBe("archive");
   });
 
   it("maps the rooms list to 'rooms'", () => {
-    expect(sectionFromPathname("/encrypted-rooms")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted")).toBe("rooms");
   });
 
   it("maps a room-files sub-route to 'rooms' (still under the active section)", () => {
-    expect(sectionFromPathname("/encrypted-rooms/12345")).toBe("rooms");
-    expect(sectionFromPathname("/encrypted-rooms/12345?folder=678")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted/12345")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted/12345?folder=678")).toBe("rooms");
   });
 
   it("falls back to 'rooms' for unexpected paths", () => {
@@ -57,8 +57,8 @@ describe("usePrivateFrameBridge / sectionFromPathname", () => {
     expect(sectionFromPathname("/something-else")).toBe("rooms");
   });
 
-  it("treats the /encrypted-rooms/archive prefix as the archive section", () => {
-    expect(sectionFromPathname("/encrypted-rooms/archived-room")).toBe("archive");
+  it("treats the /encrypted/archive prefix as the archive section", () => {
+    expect(sectionFromPathname("/encrypted/archived-room")).toBe("archive");
   });
 });
 

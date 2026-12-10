@@ -624,7 +624,7 @@ test.describe("Keys management — advanced flows", () => {
           res.ok(),
         { timeout: 15000 },
       );
-      await navigate(`/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+      await navigate(`/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
       await loaded;
     };
     const upload = (name: string) =>

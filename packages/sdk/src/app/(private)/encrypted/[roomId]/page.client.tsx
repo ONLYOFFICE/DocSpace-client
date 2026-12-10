@@ -168,7 +168,7 @@ const PrivateRoomFilesPage: React.FC<PrivateRoomFilesPageProps> = ({
     (folderId: number | string) => {
       const roomsRootId = folderData.pathParts?.[0]?.id;
       if (roomsRootId !== undefined && folderId === roomsRootId) {
-        router.push(privateRoute("/encrypted-rooms"));
+        router.push(privateRoute("/encrypted"));
         return true;
       }
       return false;

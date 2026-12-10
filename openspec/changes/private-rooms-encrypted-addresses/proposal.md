@@ -15,15 +15,15 @@ these addresses (v4.0.2 has none of them), so they can still change before
 ## What Changes
 
 - **BREAKING** (addresses): the section moves from `/private…` to
-  `/encrypted-rooms…`: the list `/encrypted-rooms/filter`, a room
-  `/encrypted-rooms/{id}/filter`, the archive
-  `/encrypted-rooms/archived/filter`.
+  `/encrypted…`: the list `/encrypted/filter`, a room
+  `/encrypted/{id}/filter`, the archive
+  `/encrypted/archived/filter`.
 - **BREAKING**: the page of a visitor of an external link moves from
   `/share/private` to `/share/encrypted`, with the same `key` and `folder`
   parameters and the same page policy.
 - **BREAKING**: the SDK private pages move from `/sdk/private`,
-  `/sdk/private/[roomId]`, `/sdk/private/archive` to `/sdk/encrypted-rooms…`.
-- `/e2e-rooms` keeps leading into the section, now to `/encrypted-rooms…`.
+  `/sdk/private/[roomId]`, `/sdk/private/archive` to `/sdk/encrypted…`.
+- `/e2e-rooms` keeps leading into the section, now to `/encrypted…`.
 - For one release the old addresses keep working: `/private…`,
   `/share/private` and `/sdk/private…` are replaced with their new
   counterparts, keeping the query and the fragment. The page at
@@ -32,7 +32,7 @@ these addresses (v4.0.2 has none of them), so they can still change before
   its own.
 - Paired server change `private-rooms-encrypted-addresses` in `../server`:
   - the address it writes for the section root becomes
-    `encrypted-rooms/{id}/filter?folder={id}`. A private room keeps its Rooms
+    `encrypted/{id}/filter?folder={id}`. A private room keeps its Rooms
     address in letters, the editor's back link and audit links (its root
     folder type is Rooms), and the client moves that address into the section
     as it does today;
@@ -74,7 +74,7 @@ None.
 - Section addresses, "Navigation into the new private room", "E2E rooms
   entry points lead to the section" and the other sidebar-section
   requirements that name addresses: every user who opens encrypted rooms
-  sees `/encrypted-rooms…` instead of `/private…`. A bookmark to `/private…` still opens the same place for one release,
+  sees `/encrypted…` instead of `/private…`. A bookmark to `/private…` still opens the same place for one release,
   then stops.
 - "The address of a link of a private item is one route without a secret":
   every new or read link of a private item reads `share/encrypted?key=…`.
@@ -83,7 +83,7 @@ None.
   need the new address.
 - SDK requirements: an embedding host that opens `/sdk/private…` directly is
   redirected for one release. A host that embeds the client with the root
-  path `/private/` lands on `/encrypted-rooms` through the same redirect, and
+  path `/private/` lands on `/encrypted` through the same redirect, and
   has to change its configuration before the redirects are removed.
 - "The E2E rooms app gates private rooms" and "Private root": API callers of
   `GET files/@private` and `PUT files/settings/external/private` get 404
@@ -108,8 +108,8 @@ None.
 
 ## Decisions taken by a human
 
-- The new slug is `/encrypted-rooms` (owner, 2026-12-10), in step with
-  `/ai-rooms`.
+- The new slug is `/encrypted` (owner, 2026-12-10; first chosen as
+  `/encrypted-rooms`, shortened the same day before any release).
 - The former addresses redirect for exactly one release (owner,
   2026-12-10).
 
@@ -123,9 +123,6 @@ None.
   `packages/sdk/src/utils/private-room-address.ts`; MSW handlers for
   `files/@private` and `files/settings/external/private`; unit tests and
   the E2E specs that open these addresses.
-- Path checks that test a substring (`includes("rooms")`,
-  `includes("/rooms/archived")`) would also match `/encrypted-rooms…` and
-  are anchored as part of this change (see design.md).
 - Server: `../server` change of the same name. Depends on it landing in the
   same release.
 - buildtools: `config/nginx/onlyoffice.conf` and the copy of its rule in

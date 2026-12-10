@@ -113,7 +113,7 @@ export type UseModuleItemsProps = {
 export type PrivateRoomsCardState = "on" | "off" | "none";
 
 const APPS_SETTINGS_PATH = "/portal-settings/apps";
-const PRIVATE_ROOMS_PATH = "/encrypted-rooms/filter";
+const PRIVATE_ROOMS_PATH = "/encrypted/filter";
 const AI_HUB_PATH = "/ai-rooms/filter";
 
 /**

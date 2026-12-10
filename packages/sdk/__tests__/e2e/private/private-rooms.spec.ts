@@ -34,7 +34,7 @@
  */
 
 // =============================================================================
-// Playwright e2e for the (private) route group (/sdk/encrypted-rooms/*).
+// Playwright e2e for the (private) route group (/sdk/encrypted/*).
 //
 // The signed-in user holds the crypto fixture identity (./fixtures); the
 // tests encrypt their files in Node with the shared crypto services and
@@ -96,8 +96,8 @@ import {
   type TMockBoth,
 } from "./fixtures";
 
-const PRIVATE_LIST = "/sdk/encrypted-rooms";
-const PRIVATE_ARCHIVE = "/sdk/encrypted-rooms/archive";
+const PRIVATE_LIST = "/sdk/encrypted";
+const PRIVATE_ARCHIVE = "/sdk/encrypted/archive";
 // The host opt-in the private pages require until the feature is released.
 const OPT_IN = "?privateRooms=true";
 
@@ -1931,7 +1931,7 @@ test.describe("(private) — archive", () => {
         .filter((request) => request.method === "PUT")
         .map((request) => request.body),
     ).toMatchObject([{ destFolderId: ROOMS_SECTION_ID, folderIds: [ROOM_ID] }]);
-    await expect(page).toHaveURL(/\/sdk\/encrypted-rooms(\?|$)/);
+    await expect(page).toHaveURL(/\/sdk\/encrypted(\?|$)/);
   });
 
   // §17.2 #17
@@ -1945,8 +1945,8 @@ test.describe("(private) — archive", () => {
       await test.step(
         "route constants are defined and mutually exclusive",
         async () => {
-          expect(PRIVATE_LIST).toBe("/sdk/encrypted-rooms");
-          expect(PRIVATE_ARCHIVE).toBe("/sdk/encrypted-rooms/archive");
+          expect(PRIVATE_LIST).toBe("/sdk/encrypted");
+          expect(PRIVATE_ARCHIVE).toBe("/sdk/encrypted/archive");
           expect(PRIVATE_LIST).not.toBe(PRIVATE_ARCHIVE);
           expect(PRIVATE_ARCHIVE.startsWith(PRIVATE_LIST + "/")).toBe(true);
         },

@@ -271,7 +271,7 @@ describe("ContextOptionsStore.getGroupContextOptions — Private section", () =>
 
   it("Context menu of a private room in the section", () => {
     const inRooms = keysFor("/rooms/shared/filter");
-    const inPrivate = keysFor("/encrypted-rooms/filter");
+    const inPrivate = keysFor("/encrypted/filter");
 
     // Spec: private-rooms/sidebar-section, "Room groups in the section"
     expect(inRooms).toEqual(expect.arrayContaining(ROOM_GROUP_KEYS));

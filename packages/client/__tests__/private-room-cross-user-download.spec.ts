@@ -209,7 +209,7 @@ async function openReportsRoom(
     },
   ]);
 
-  await page.goto(`${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+  await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
   await expect(page.getByTestId("table-row-0")).toContainText(FOLDER_TITLE, {
     timeout: 15000,
   });
@@ -361,7 +361,7 @@ test.describe("Private room — cross-user file exchange", () => {
     ]);
 
     await page.goto(
-      `${baseUrl}/encrypted-rooms/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
     );
     await page.waitForResponse(
       (res) =>

@@ -224,13 +224,13 @@ export const getCategoryUrl = (categoryType, folderId) => {
       return `/forms/${folderId}/filter`;
 
     case CategoryType.PrivateRooms:
-      return "/encrypted-rooms/filter";
+      return "/encrypted/filter";
 
     case CategoryType.PrivateRoom:
-      return `/encrypted-rooms/${folderId}/filter`;
+      return `/encrypted/${folderId}/filter`;
 
     case CategoryType.PrivateArchive:
-      return "/encrypted-rooms/archived/filter";
+      return "/encrypted/archived/filter";
 
     // The bare `/ai-rooms` is the Rooms app's SDK frame page; the "AI rooms"
     // section lives on the nested paths the server links to.

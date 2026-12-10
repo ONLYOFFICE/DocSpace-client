@@ -131,7 +131,7 @@ test.describe("(private) — multi-tab & storage (§17.3)", () => {
       //     Tab A posts a lock message; tab B's BroadcastChannel listener calls
       //     lock() on its own EncryptionSessionStore within 200ms.
       //   - To implement: create two Page instances from the same BrowserContext
-      //     (same origin → same BroadcastChannel), both navigate to /sdk/encrypted-rooms,
+      //     (same origin → same BroadcastChannel), both navigate to /sdk/encrypted,
       //     unlock identity in tab A, lock via page.evaluate() in tab A,
       //     assert locked state in tab B.
       //
@@ -151,7 +151,7 @@ test.describe("(private) — multi-tab & storage (§17.3)", () => {
       //   - User A locks → User B's tab (different userId channel) must NOT lock.
       //   - Implementation: two BrowserContext instances (different cookies),
       //     both with MSW mocked to return different user IDs from GET /people/@self,
-      //     both navigate to /sdk/encrypted-rooms.
+      //     both navigate to /sdk/encrypted.
       //
       // Channel name is docspace-encryption-lock:${userId} — cross-user isolation.
     },
@@ -166,7 +166,7 @@ test.describe("(private) — host frame-bridge sync (P2)", () => {
     mockBoth,
   }) => {
     mockBoth(privateRoomListHandler(port, { roomId: ROOM_ID, title: ROOM_TITLE }));
-    await openInSdkHost(page, baseUrl, `/sdk/encrypted-rooms${OPT_IN}`, {
+    await openInSdkHost(page, baseUrl, `/sdk/encrypted${OPT_IN}`, {
       privateRooms: true,
     });
     await expect
@@ -177,7 +177,7 @@ test.describe("(private) — host frame-bridge sync (P2)", () => {
 
     await expect
       .poll(async () => (await readSdkEvents(page, "onNavigate")).at(-1))
-      .toMatchObject({ section: "archive", pathname: "/sdk/encrypted-rooms/archive" });
+      .toMatchObject({ section: "archive", pathname: "/sdk/encrypted/archive" });
   });
 
   const embedPrivateList = async (
@@ -187,7 +187,7 @@ test.describe("(private) — host frame-bridge sync (P2)", () => {
     mockBoth: TMockBoth,
   ) => {
     mockBoth(privateRoomListHandler(port, { roomId: ROOM_ID, title: ROOM_TITLE }));
-    await openInSdkHost(page, baseUrl, `/sdk/encrypted-rooms${OPT_IN}`, {
+    await openInSdkHost(page, baseUrl, `/sdk/encrypted${OPT_IN}`, {
       privateRooms: true,
     });
     const frame = page.frame({ name: "frameDocSpace__#ds-frame" });
@@ -216,7 +216,7 @@ test.describe("(private) — host frame-bridge sync (P2)", () => {
     await expect
       .poll(() => lastNavigation(page))
       .toMatchObject({ section: "archive" });
-    expect(new URL(frame.url()).pathname).toBe("/sdk/encrypted-rooms/archive");
+    expect(new URL(frame.url()).pathname).toBe("/sdk/encrypted/archive");
     expect(
       await frame.evaluate(
         () => (window as unknown as { __sameDocument?: boolean }).__sameDocument,
@@ -235,7 +235,7 @@ test.describe("(private) — host frame-bridge sync (P2)", () => {
     await openInSdkHost(
       page,
       baseUrl,
-      `/sdk/encrypted-rooms${OPT_IN}&filterValue=Board%20plans&search=Board`,
+      `/sdk/encrypted${OPT_IN}&filterValue=Board%20plans&search=Board`,
       { privateRooms: true },
     );
     await expect

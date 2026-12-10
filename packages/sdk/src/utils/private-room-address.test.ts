@@ -56,7 +56,7 @@ describe("getPrivateRoomAddress", () => {
 
     expect(loadPath).toHaveBeenCalledTimes(1);
     expect(loadPath).toHaveBeenCalledWith(11);
-    expect(address).toBe("/encrypted-rooms/10?folder=11&sortBy=Title&privateRooms=true");
+    expect(address).toBe("/encrypted/10?folder=11&sortBy=Title&privateRooms=true");
   });
 
   it("Folder named with a search text: the room itself", async () => {
@@ -66,7 +66,7 @@ describe("getPrivateRoomAddress", () => {
       async () => [room(true)],
     );
 
-    expect(address).toBe("/encrypted-rooms/10");
+    expect(address).toBe("/encrypted/10");
   });
 
   it("Room of the folder cannot be read", async () => {

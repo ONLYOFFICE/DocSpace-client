@@ -43,7 +43,7 @@ const { stores, location } = vi.hoisted(() => ({
     treeFoldersStore: { isRoomsFolder: true },
     contextOptionsStore: { onCreateRoom: vi.fn() },
   },
-  location: { pathname: "/encrypted-rooms/filter", search: "" },
+  location: { pathname: "/encrypted/filter", search: "" },
 }));
 
 vi.mock("react-router", () => ({ useLocation: () => location }));
@@ -62,7 +62,7 @@ describe("usePrivateRoomCreateRequest", () => {
     stores.authStore.isRoomAdmin = true;
     stores.clientLoadingStore.firstLoad = false;
     stores.treeFoldersStore.isRoomsFolder = true;
-    location.pathname = "/encrypted-rooms/filter";
+    location.pathname = "/encrypted/filter";
   });
 
   it("Room admin: the creation starts once the Private list is shown", () => {

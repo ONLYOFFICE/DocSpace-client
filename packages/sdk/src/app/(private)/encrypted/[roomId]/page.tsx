@@ -111,7 +111,7 @@ export default async function PrivateRoomFiles({
   } catch {
     // Server returned an error (403 access denied, 404 missing, 401 expired
     // auth, etc). Fall through to notFound() — Next renders not-found.tsx
-    // and the user can navigate back to /sdk/encrypted-rooms rooms list from there.
+    // and the user can navigate back to /sdk/encrypted rooms list from there.
     notFound();
   }
 

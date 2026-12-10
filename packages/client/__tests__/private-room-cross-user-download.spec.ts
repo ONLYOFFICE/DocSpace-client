@@ -290,7 +290,7 @@ test.describe("Private room — cross-user file exchange", () => {
     baseUrl,
   }) => {
     const { keysHandle: bobKeysHandle, passphrase: bobPassphrase } =
-      await seedEncryptionKey(page, mockRequest, baseUrl,);
+      await seedEncryptionKey(page, mockRequest, baseUrl);
     const bobServerKey = bobKeysHandle.getKeys()[0];
     expect(bobServerKey).toBeDefined();
     const bobPublicKeyB64 = bobServerKey.publicKey;

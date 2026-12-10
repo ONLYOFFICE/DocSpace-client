@@ -143,7 +143,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -174,7 +174,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -221,7 +221,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -250,7 +250,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -655,7 +655,7 @@ test.describe("Private room — the invite panel waits for its room", () => {
 
   test("Room read fails", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { keysHandle } = await seedEncryptionKey(page, mockRequest, baseUrl,);
+    const { keysHandle } = await seedEncryptionKey(page, mockRequest, baseUrl);
     const accessHandle: { current: PrivacyroomAccessHandlerHandle | null } = {
       current: null,
     };

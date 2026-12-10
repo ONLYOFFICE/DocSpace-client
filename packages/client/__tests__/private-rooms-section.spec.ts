@@ -2093,7 +2093,7 @@ test.describe("Private section — key state indicator", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl,);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
     return passphrase;
@@ -2154,7 +2154,7 @@ test.describe("Private section — key state indicator", () => {
     baseUrl,
   }) => {
     test.slow();
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     await navigateInApp(
       page,
@@ -2359,7 +2359,7 @@ test.describe("Private section — a new file with a locked key", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl,);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,
@@ -2422,7 +2422,7 @@ test.describe("Private section — a new file with a locked key", () => {
 
   test("Default name of a new file", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    await seedEncryptionKey(page, mockRequest, baseUrl,);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,

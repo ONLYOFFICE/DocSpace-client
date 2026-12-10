@@ -192,29 +192,49 @@ async function rememberKeyOnDevice(
         bytes(privateKey),
       );
 
-      const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const request = indexedDB.open("docspace-device-unlock", 1);
-        request.onupgradeneeded = () =>
-          request.result.createObjectStore("device_unlock", {
-            keyPath: "userId",
-          });
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction("device_unlock", "readwrite");
-        tx.objectStore("device_unlock").put({
-          userId,
-          publicKey,
-          wrappingKey,
-          iv: iv.buffer,
-          ciphertext,
-          updatedAt: Date.now(),
+      const put = async (
+        name: string,
+        version: number,
+        storeName: string,
+        record: object,
+      ) => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const request = indexedDB.open(name, version);
+          request.onupgradeneeded = () =>
+            request.result.createObjectStore(storeName, { keyPath: "userId" });
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
         });
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      };
+
+      const now = Date.now();
+      await put("docspace-device-unlock", 1, "device_unlock", {
+        userId,
+        publicKey,
+        wrappingKey,
+        iv: iv.buffer,
+        ciphertext,
+        updatedAt: now,
       });
-      db.close();
+      await put(`docspace-tofu-${userId}`, 2, "known_keys", {
+        userId,
+        keys: [
+          {
+            publicKey,
+            firstSeenAt: now,
+            lastSeenAt: now,
+            verifiedAt: null,
+            source: "accepted",
+          },
+        ],
+      });
     },
     {
       userId: SEEDED_KEY.userId,

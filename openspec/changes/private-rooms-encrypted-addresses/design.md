@@ -166,6 +166,15 @@ to the `/encrypted` slug.
    "these section addresses" became "these addresses" (the requirement's
    title already says so); nothing else changed.
 
+8. **The profile tab is `/profile/encryption`.** The tab is titled
+   "Encryption" (`Common:KeysManagement`), so its address takes that word.
+   The tab id is the path segment (`getProfileTabId`), so it becomes
+   `encryption` too; component and file names stay. 4.0.x shipped
+   `/profile/keys-management`, so it redirects for one release, outside the
+   profile guards, and the guard then decides the new address. The
+   `keys-management` exclusion from the admin-only `management` check in
+   `Route.private.tsx` matches nothing any more and goes.
+
 ## Risks / Trade-offs
 
 - [Links and bookmarks from before the change stop working after one

@@ -23,9 +23,11 @@ these addresses (v4.0.2 has none of them), so they can still change before
   parameters and the same page policy.
 - **BREAKING**: the SDK private pages move from `/sdk/private`,
   `/sdk/private/[roomId]`, `/sdk/private/archive` to `/sdk/encrypted…`.
+- **BREAKING**: the profile tab of the encryption key moves from
+  `/profile/keys-management` to `/profile/encryption`, after its title.
 - `/e2e-rooms` keeps leading into the section, now to `/encrypted…`.
 - For one release the old addresses keep working: `/private…`,
-  `/share/private` and `/sdk/private…` are replaced with their new
+  `/share/private`, `/sdk/private…` and `/profile/keys-management` are replaced with their new
   counterparts, keeping the query and the fragment. The page at
   `/share/private` gets the same script policy as the visitor's page until it
   is replaced. The release after 4.1 removes these redirects in a change of
@@ -68,6 +70,8 @@ None.
   (`shareLink` of the link DTOs).
 - `private-rooms/encryption-core`: adds the former visitor-page address and
   the policy it is served with while it redirects.
+- `private-rooms/key-management`: the address of the profile tab. Adds the
+  redirect of its former address.
 
 ## Breaks current behaviour
 
@@ -112,6 +116,8 @@ None.
   `/encrypted-rooms`, shortened the same day before any release).
 - The former addresses redirect for exactly one release (owner,
   2026-12-10).
+- The profile tab `/profile/keys-management` follows the encryption naming
+  too (owner, 2026-12-10); its address is `/profile/encryption`.
 
 ## Impact
 

@@ -28,16 +28,19 @@ Where each address is built today:
   the private pages' security headers, and `getPrivateRoomAddress` in
   `packages/sdk/src/utils/private-room-address.ts`.
 
-Server, found with CodeGraph in `../server` (index built 2026-12-10) and
-read in the source:
+Server, found with CodeGraph in `../server` (index built 2026-12-10 at
+`24fe39bfc0`, no newer server commit at the start of the implementation)
+and read in the source:
 
 - `PathProvider.GetFolderUrl` (`products/ASC.Files/Core/Helpers/PathProvider.cs`)
-  maps `FolderType.PrivateRooms` to `private/{id}/filter?folder={id}`. Its
-  callers: `NotifyClient.SendShareNoticeAsync` and `SendEditorMentions`
-  (letters), `Configuration.GetGoBack` (the editor's back link),
-  `ProductEntryPoint.GetAuditEventsAsync` (audit links), and through
-  `GetFolderUrlByIdAsync` `FileHandler.CreateFile`, `FileHandler.RedirectAsync`
-  and `FilesSpaceUsageStatManager.GetStatDataAsync`.
+  picks the address by the folder's root folder type and maps
+  `FolderType.PrivateRooms` to `private/{id}/filter?folder={id}`. Only the
+  section root has that root folder type: a private room and its folders
+  have the Rooms root type (server-contract, "Private root"), so letters,
+  the editor's back link and audit links name them
+  `rooms/shared/{id}/filter?folder={id}`, and the client moves such an
+  address into the section (sidebar-section, "Private rooms open inside the
+  section"). Neither changes here.
 - `ExternalShare.GetLinkDataAsync`
   (`products/ASC.Files/Core/Core/Security/ExternalShare.cs`) builds
   `share/private?key=…` from the constant `PrivateLinkPath`. Its callers:
@@ -155,18 +158,19 @@ copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
 
 ## Risks / Trade-offs
 
-- [Letters, links and bookmarks from before the change stop working after
-  one release] → the redirects cover 4.1. A follow-up change removes them,
+- [Links and bookmarks from before the change stop working after one
+  release] → the redirects cover 4.1. A follow-up change removes them,
   and its proposal names this break again.
 - [An embedding host still configured with `rootPath: "/private/"` after
   the redirects go] → sidebar-section's former-addresses scenario covers it
   through 4.1. The Embed SDK documentation is updated by its owners
   (proposal, "Out of scope").
-- [Client and server land in different releases: the client's section works
-  either way, but `shareLink` and letter addresses would point at the other
-  spelling] → both are covered by the redirects in one direction only (old →
-  new), so the client must not ship before the server. Merge order:
-  server, buildtools, client, in one release.
+- [Client and server land in different releases] → neither order works
+  alone: an older client does not serve the `share/encrypted` a newer
+  server returns in `shareLink`, and a newer client's switch of private
+  room links calls `settings/external/encrypted`, which an older server
+  does not have. Both land in one release; merge order server,
+  buildtools, client.
 - [nginx misses the new path, and the visitor's page loses its strict
   policy] → the buildtools task lands before the client task that renames
   the page, and the server's `PrivateLinkProxyCspTests` asks for both paths.
@@ -176,7 +180,8 @@ copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
 
 ## Migration Plan
 
-1. Server change merged (letters, links and API use the new spelling).
+1. Server change merged (`shareLink`, the section root address and the two
+   routes use the new spelling).
 2. buildtools: nginx matches both visitor paths.
 3. Client: routes, helpers, SDK, mocks and tests move to the new slug, and
    the redirects are added.

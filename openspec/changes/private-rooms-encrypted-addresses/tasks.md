@@ -6,7 +6,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 
 ## 1. Server and buildtools land first
 
-- [ ] 1.1 In `../server`, implement its change `private-rooms-encrypted-addresses` (folder address `encrypted-rooms/{id}/filter?folder={id}`, link address `share/encrypted?key=…`, `GET files/@encrypted`, `PUT files/settings/external/encrypted`). Then confirm with CodeGraph (`codegraph explore "PathProvider GetFolderUrl ExternalShare GetLinkDataAsync GetPrivateRoomsFolder PrivateRoomLinks"`) that the source has the new spelling, and record the server commit in design.md, "Context"
+- [ ] 1.1 In `../server`, implement its change `private-rooms-encrypted-addresses` (section root address `encrypted-rooms/{id}/filter?folder={id}`, link address `share/encrypted?key=…`, `GET files/@encrypted`, `PUT files/settings/external/encrypted`). Then confirm with CodeGraph (`codegraph explore "PathProvider GetFolderUrl ExternalShare GetLinkDataAsync GetPrivateRoomsFolder PrivateRoomLinks"`) that the source has the new spelling, and record the server commit in design.md, "Context"
 - [ ] 1.2 In `../buildtools` (its own branch), make the Lua rule in `config/nginx/onlyoffice.conf` and its copy in `install/docker/build/entrypoints/docker-standalone-entrypoint.sh` match `/share/encrypted`, `/share/encrypted/`, `/share/private` and `/share/private/`. Verify with `nginx -t` on the stand, and with the server's `PrivateLinkProxyCspTests` asking for both paths
 
 ## 2. Visitor page

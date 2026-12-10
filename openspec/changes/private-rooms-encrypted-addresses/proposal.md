@@ -7,8 +7,8 @@ section and its rooms to "Encrypted rooms" in every text, and kept the
 addresses as a non-goal. The addresses still say `private`: the section at
 `/private`, the visitor's page at `/share/private`, the SDK pages at
 `/sdk/private`, and the two routes of the server added for this version. A user
-who reads "Encrypted rooms" in the menu sees `/private` in the address bar and
-in every link the server writes into a letter. No released version carries
+who reads "Encrypted rooms" in the menu sees `/private` in the address bar, and
+`/share/private` in every external link of an encrypted item. No released version carries
 these addresses (v4.0.2 has none of them), so they can still change before
 4.1 ships.
 
@@ -31,9 +31,11 @@ these addresses (v4.0.2 has none of them), so they can still change before
   is replaced. The release after 4.1 removes these redirects in a change of
   its own.
 - Paired server change `private-rooms-encrypted-addresses` in `../server`:
-  - the folder address the server writes into letters, the editor's back
-    link, audit links and file redirects becomes
-    `encrypted-rooms/{id}/filter?folder={id}`;
+  - the address it writes for the section root becomes
+    `encrypted-rooms/{id}/filter?folder={id}`. A private room keeps its Rooms
+    address in letters, the editor's back link and audit links (its root
+    folder type is Rooms), and the client moves that address into the section
+    as it does today;
   - the link address it returns in `shareLink` becomes
     `share/encrypted?key=<key>`;
   - **BREAKING** (API, added in 4.1): `GET api/2.0/files/@private` becomes
@@ -72,9 +74,8 @@ None.
 - Section addresses, "Navigation into the new private room", "E2E rooms
   entry points lead to the section" and the other sidebar-section
   requirements that name addresses: every user who opens encrypted rooms
-  sees `/encrypted-rooms…` instead of `/private…`. A bookmark or a letter
-  link to `/private…` still opens the same place for one release, then
-  stops.
+  sees `/encrypted-rooms…` instead of `/private…`. A bookmark to `/private…` still opens the same place for one release,
+  then stops.
 - "The address of a link of a private item is one route without a secret":
   every new or read link of a private item reads `share/encrypted?key=…`.
   Links handed out before the change open through the redirect for one

@@ -34,7 +34,8 @@
  */
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -44,6 +45,9 @@ import {
   TypeRoomList,
 } from "@docspace/shared/__mocks__/handlers";
 import { ShareAccessRights } from "@docspace/shared/enums";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Context menu DocAdmin", () => {
   test.beforeEach(({ mockRequest }) => {

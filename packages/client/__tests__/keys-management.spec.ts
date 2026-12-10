@@ -50,12 +50,20 @@ import {
   type PrivacyroomHandlerHandle,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   bootstrapEncryption,
   completeKeySetup,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Profile > Keys Management", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -335,7 +343,7 @@ test.describe("Profile > Keys Management", () => {
   // phrase has a block of its own in Keys management"
   test("Locked key", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { passphrase } = await bootstrapEncryption(
+    const { passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -379,8 +387,6 @@ test.describe("Profile > Keys Management", () => {
 // to narrow screens". The passphrase dialog opens as a centred modal on a wide
 // screen and as an aside panel on a narrow one.
 test.describe("Profile > Keys Management: key dialogs on screen", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const MOBILE = { width: 390, height: 844 };
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -916,8 +922,6 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
 });
 
 test.describe("Profile > Keys Management: keyboard only", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const PASSPHRASE = "Test-Horse-Battery-Staple-99!";
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 

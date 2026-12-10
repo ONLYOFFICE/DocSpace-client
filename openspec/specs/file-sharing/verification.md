@@ -45,28 +45,28 @@ server decides it; cited from `../server/openspec/specs`).
 | **Access changed elsewhere** | | |
 | Socket self-restriction events update the record | `useMembers:102-145` | CODE-ONLY |
 | **The Shared with me section** | | |
-| Section lists shared entries | `shared-with-me.spec.ts:62-76` | E2E-CONFIRMED |
-| Empty view | `shared-with-me.spec.ts:78-101` | E2E-CONFIRMED |
-| `Common:SharedBy` column shown and hideable | `shared-with-me.spec.ts:229-268` | E2E-CONFIRMED |
-| `Common:AccessLevel` column shown and hideable | `shared-with-me.spec.ts:270-311` | E2E-CONFIRMED |
+| Section lists shared entries | `shared-with-me.spec.ts:66-80` | E2E-CONFIRMED |
+| Empty view | `shared-with-me.spec.ts:82-105` | E2E-CONFIRMED |
+| `Common:SharedBy` column shown and hideable | `shared-with-me.spec.ts:233-272` | E2E-CONFIRMED |
+| `Common:AccessLevel` column shown and hideable | `shared-with-me.spec.ts:274-315` | E2E-CONFIRMED |
 | **Removing an entry from Shared with me** | | |
-| Context menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:103-159`; `menu:1044-1058`; `packages/client/src/components/dialogs/DeleteDialog/index.js:157, 209-210, 293` | E2E-CONFIRMED |
-| Header menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:161-227` | E2E-CONFIRMED |
+| Context menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:107-163`; `menu:1044-1058`; `packages/client/src/components/dialogs/DeleteDialog/index.js:157, 209-210, 293` | E2E-CONFIRMED |
+| Header menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:165-231` | E2E-CONFIRMED |
 | Offered only in Shared with me | `menu:1053-1057` | CODE-ONLY |
 | **Removing a room reached by a link from the list** | | |
 | `removeSecurityInfo` for a room reached by link; disabled for owner, admins and rooms not reached by link | `menu:903-913`; `packages/client/src/store/contextOptionsStore/actions.helpers.tsx:379-417` | CODE-ONLY |
 | **The Recent section** | | |
 | The editor adds an opened document with `addFileToRecent` | `packages/doceditor/src/hooks/useEditorEvents.ts:1203` | CODE-ONLY |
-| List and empty view | `recent.spec.ts:57-90` | E2E-CONFIRMED |
-| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:191-222`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
+| List and empty view | `recent.spec.ts:61-94` | E2E-CONFIRMED |
+| Remove from list: removed, `Files:RemovedFromRecent` | `recent.spec.ts:197-228`; `packages/client/src/store/filesActionsStore/selection.helpers.ts:734-752` | E2E-CONFIRMED |
 | Offered only in Recent | `menu:1037-1043` | CODE-ONLY |
 | **Favorites** | | |
-| Mark: `Common:MarkedAsFavorite` | `favorites.spec.ts:312-343`; `packages/client/src/store/ContextOptionsStore.tsx:373-384` | E2E-CONFIRMED |
-| Remove in Favorites: entry dropped, empty view | `favorites.spec.ts:101-153`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:102-112` | E2E-CONFIRMED |
-| Section and empty view | `favorites.spec.ts:59-99` | E2E-CONFIRMED |
+| Mark: `Common:MarkedAsFavorite` | `favorites.spec.ts:316-347`; `packages/client/src/store/ContextOptionsStore.tsx:373-384` | E2E-CONFIRMED |
+| Remove in Favorites: entry dropped, empty view | `favorites.spec.ts:105-157`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:102-112` | E2E-CONFIRMED |
+| Section and empty view | `favorites.spec.ts:63-103` | E2E-CONFIRMED |
 | **Context menus of Recent and Favorites entries** | | |
-| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:92-189` (screenshots) | E2E-CONFIRMED |
-| Favorites: folder, file by link, in a room, shared, Archive, image | `favorites.spec.ts:155-310` (screenshots) | E2E-CONFIRMED |
+| Recent: file by link, in a room, shared with me, Archive, image, plain file | `recent.spec.ts:96-195` (screenshots) | E2E-CONFIRMED |
+| Favorites: folder, file by link, in a room, shared, Archive, image | `favorites.spec.ts:159-314` (screenshots) | E2E-CONFIRMED |
 
 ## Left out of the spec
 

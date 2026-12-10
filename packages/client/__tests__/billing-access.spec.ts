@@ -36,7 +36,7 @@
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   GRACE_NOW,
   PAID_NOW,
@@ -47,7 +47,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Billing route guard", () => {
   test("a member is sent to 401 from the tariff page", async ({

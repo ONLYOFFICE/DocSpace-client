@@ -59,8 +59,12 @@ import {
 } from "@docspace/shared/services/encryption/link-key";
 import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const MEMBER_ID = "11111111-1111-1111-1111-111111111111";
 const LINK_ID = "33333333-3333-4333-8333-333333333333";
@@ -406,7 +410,7 @@ async function openOwnRoom(
   baseUrl: string,
   { withFolder = false }: { withFolder?: boolean } = {},
 ) {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

@@ -27,7 +27,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 
 ## 5. Mocks and contract tests
 
-- [ ] 5.1 Rename `files/@private` to `files/@encrypted` in `packages/shared/__mocks__/handlers/files/privateRoomList.ts` and `handlers/apps/index.ts`, and `files/settings/external/private` to `…/external/encrypted` in `handlers/files/filesSettings.ts` and `setPrivateRoomLinks` (`packages/shared/api/files/index.ts`), as the server of task 1.1 serves them. Verify with `cd packages/shared && pnpm exec vitest run __mocks__/handlers` (the `rooms-list-contract` and `files-settings-contract` tests) and `pnpm exec tsc` in shared, client, login and management
+- [x] 5.1 Rename `files/@private` to `files/@encrypted` in `packages/shared/__mocks__/handlers/files/privateRoomList.ts` and `handlers/apps/index.ts`, and `files/settings/external/private` to `…/external/encrypted` in `handlers/files/filesSettings.ts` and `setPrivateRoomLinks` (`packages/shared/api/files/index.ts`), as the server of task 1.1 serves them. Verify with `cd packages/shared && pnpm exec vitest run __mocks__/handlers` (the `rooms-list-contract` and `files-settings-contract` tests) and `pnpm exec tsc` in shared, client, login and management
 
 ## 6. End-to-end
 

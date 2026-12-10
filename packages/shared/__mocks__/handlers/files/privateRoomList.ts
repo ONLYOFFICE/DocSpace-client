@@ -43,7 +43,7 @@ import {
   withRoomPrivacyFilter,
 } from "./roomList";
 
-export const PATH_PRIVATE_SECTION = "files/@private";
+export const PATH_PRIVATE_SECTION = "files/@encrypted";
 
 export type PrivateRoomListOptions = {
   roomId: number;
@@ -267,7 +267,7 @@ export type PrivateSectionOptions = PrivateRoomListOptions & {
 };
 
 /**
- * Mirrors FoldersControllerCommon.GetPrivateRoomsFolder (HttpGet "@private"):
+ * Mirrors FoldersControllerCommon.GetPrivateRoomsFolder (HttpGet "@encrypted"):
  * the content of the Private root, which is the private rooms the caller is
  * a member of, with the root as `current` (root folder type 42). While the
  * `e2e-rooms` app is off the action throws ItemNotFoundException with

@@ -41,14 +41,17 @@
   gap: 12px;
 }
 
-// The groups follow the "Download as" dialog: a full-width header that
-// turns grey when open, 48px rows, a divider under an open list.
+// The groups follow the "Download as" dialog: a header that turns grey when
+// open, 48px rows, a divider under an open list. The header stays inside the
+// content width: the aside's scroll area clips a negative inline margin on
+// one side only.
 .group {
   .groupHeader {
-    width: calc(100% + 32px);
+    width: 100%;
     height: 48px;
-    margin-inline: -16px;
-    padding-inline: 16px;
+    margin: 0;
+    padding-inline: 12px;
+    border-radius: 6px;
     box-sizing: border-box;
     display: flex;
     align-items: center;

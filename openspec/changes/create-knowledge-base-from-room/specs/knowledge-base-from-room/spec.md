@@ -60,15 +60,30 @@ summary or the creation operation.
 
 ### Requirement: Summary before the start
 
-Choosing the action SHALL open a dialog that reads the summary of the room from the server and shows the number of
-files that will be copied, their total size, and the number of files left out for each reason: a format that cannot be
-indexed, a file over the size limit, and a file the user may not copy. While the summary is loading the dialog SHALL
-show a loader and its confirm button SHALL be disabled. Nothing SHALL be created before the user confirms.
+Choosing the action SHALL open a side panel that reads the summary of the room and names its files in two groups:
+"Will be copied", closed at first, and "Will not be copied", open at first, each file there with its reason. It SHALL
+show no file sizes. While the summary loads, the confirm button SHALL be disabled. Nothing SHALL be created before the
+user confirms.
 
 #### Scenario: A mixed room
 
-- **WHEN** a room admin chooses the action on a room with 40 indexable files of 120 MB in all, 6 files of an unsupported format and 1 file over the size limit
-- **THEN** the dialog says that 40 files (120 MB) will be copied, that 6 are left out for their format and 1 for its size
+- **WHEN** a room admin chooses the action on a room with 40 indexable files, 6 files of an unsupported format and 1 file over the size limit
+- **THEN** the panel shows "Will be copied" with 40 files, closed, and "Will not be copied" with 7 files, open, 6 of them marked "Format not supported" and 1 "File too large"
+
+#### Scenario: Opening the files that will be copied
+
+- **WHEN** the user opens "Will be copied"
+- **THEN** it lists the 40 files by name, without a reason
+
+#### Scenario: A long list
+
+- **WHEN** 105 files are left out
+- **THEN** "Will not be copied" lists 100 of them and a "Show more" that lists the other 5
+
+#### Scenario: Loading the summary
+
+- **WHEN** the summary has not been read yet
+- **THEN** the panel shows a loader and its confirm button is disabled
 
 #### Scenario: Closing the dialog
 
@@ -97,28 +112,29 @@ button SHALL be disabled while the name is blank. The name SHALL follow the rule
 
 ### Requirement: Nothing suitable to copy
 
-When the summary reports no file that will be copied, the dialog SHALL say so with the reasons the files were left out
-and SHALL keep the confirm button disabled. The client SHALL NOT create an empty knowledge base through this action.
+When the summary reports no file that will be copied, the dialog SHALL say so, list the files left out with their
+reasons, and keep the confirm button disabled. The client SHALL NOT create an empty knowledge base through this action.
 
 #### Scenario: Only images
 
 - **WHEN** the user chooses the action on a room that holds 12 images and nothing else
-- **THEN** the dialog says that the room has no files a knowledge base can take, names 12 files left out for their format, and cannot be confirmed
+- **THEN** the dialog says that the room has no files a knowledge base can take, lists 12 files under "Will not be copied" marked "Format not supported", shows no "Will be copied", and cannot be confirmed
 
 #### Scenario: An empty room
 
 - **WHEN** the user chooses the action on a room with no files
 - **THEN** the dialog says that the room has no files a knowledge base can take and cannot be confirmed
 
-### Requirement: Warning about AI credits
+### Requirement: The preparation is paid
 
-The dialog SHALL tell the user, before the start, that the copied files are indexed and that indexing spends the
-portal's AI credits. The warning SHALL be shown whenever at least one file will be copied.
+The dialog SHALL tell the user, before the start, that preparing files for a knowledge base is paid like the other AI
+features of the portal, without naming AI credits or who is charged: a portal paying from its wallet and one using its
+own AI provider key read the same text. The notice SHALL be shown whenever at least one file will be copied.
 
 #### Scenario: Files to copy
 
 - **WHEN** the summary reports 40 files to copy
-- **THEN** the dialog shows the warning about AI credits above its buttons
+- **THEN** the dialog shows that the preparation is paid
 
 ### Requirement: Confirmation for a protected room
 

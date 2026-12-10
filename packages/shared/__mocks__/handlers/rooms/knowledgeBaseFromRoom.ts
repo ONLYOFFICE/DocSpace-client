@@ -38,13 +38,63 @@ import { http } from "msw";
 import { BASE_URL, API_PREFIX } from "../../e2e/utils";
 import type { RequestLog } from "../privacyroom";
 
+/** KnowledgeBaseSkipReason, as the summary sends it: by name. */
+export type KnowledgeBaseSkipReason =
+  | "None"
+  | "NoAccess"
+  | "UnsupportedFormat"
+  | "TooLarge";
+
+/** KnowledgeBaseSourceFileDto. */
+export type KnowledgeBaseSourceFile = {
+  id: number;
+  title: string;
+  reason: KnowledgeBaseSkipReason;
+};
+
 /** KnowledgeBaseSourceSummaryDto. */
 export type KnowledgeBaseSourceSummary = {
   eligibleCount: number;
   eligibleSize: number;
   skipped: { unsupportedFormat: number; tooLarge: number; noAccess: number };
   protected: boolean;
+  files: KnowledgeBaseSourceFile[];
 };
+
+/**
+ * The files a summary of these counts names, as the server lists them: one
+ * entry per counted file, its reason the one it is counted under.
+ */
+const filesOf = (
+  eligible: number,
+  skipped: KnowledgeBaseSourceSummary["skipped"],
+): KnowledgeBaseSourceFile[] => {
+  let id = 1000;
+  const make = (
+    count: number,
+    reason: KnowledgeBaseSkipReason,
+    title: (n: number) => string,
+  ) =>
+    Array.from({ length: count }, (_, i) => ({
+      id: ++id,
+      title: title(i + 1),
+      reason,
+    }));
+
+  return [
+    ...make(eligible, "None", (n) => `Document ${n}.docx`),
+    ...make(skipped.unsupportedFormat, "UnsupportedFormat", (n) => `Video ${n}.mp4`),
+    ...make(skipped.tooLarge, "TooLarge", (n) => `Annual report ${n}.pdf`),
+    ...make(skipped.noAccess, "NoAccess", (n) => `Budget ${n}.xlsx`),
+  ];
+};
+
+const summaryOf = (
+  summary: Omit<KnowledgeBaseSourceSummary, "files">,
+): KnowledgeBaseSourceSummary => ({
+  ...summary,
+  files: filesOf(summary.eligibleCount, summary.skipped),
+});
 
 /** KnowledgeBaseCreatingStatusDto. */
 export type KnowledgeBaseCreatingStatus = {
@@ -57,44 +107,44 @@ export type KnowledgeBaseCreatingStatus = {
 };
 
 /** A room with files of every kind: 40 fit, 6 of a wrong format, 1 too large. */
-export const mixedRoomSummary: KnowledgeBaseSourceSummary = {
+export const mixedRoomSummary: KnowledgeBaseSourceSummary = summaryOf({
   eligibleCount: 40,
   eligibleSize: 125829120,
   skipped: { unsupportedFormat: 6, tooLarge: 1, noAccess: 0 },
   protected: false,
-};
+});
 
 /** A room of 40 files, each of which a knowledge base accepts. */
-export const allSuitableSummary: KnowledgeBaseSourceSummary = {
+export const allSuitableSummary: KnowledgeBaseSourceSummary = summaryOf({
   eligibleCount: 40,
   eligibleSize: 125829120,
   skipped: { unsupportedFormat: 0, tooLarge: 0, noAccess: 0 },
   protected: false,
-};
+});
 
 /** A room of 12 images: nothing a knowledge base accepts. */
-export const nothingSuitableSummary: KnowledgeBaseSourceSummary = {
+export const nothingSuitableSummary: KnowledgeBaseSourceSummary = summaryOf({
   eligibleCount: 0,
   eligibleSize: 0,
   skipped: { unsupportedFormat: 12, tooLarge: 0, noAccess: 0 },
   protected: false,
-};
+});
 
 /** A room with no files at all. */
-export const emptyRoomSummary: KnowledgeBaseSourceSummary = {
+export const emptyRoomSummary: KnowledgeBaseSourceSummary = summaryOf({
   eligibleCount: 0,
   eligibleSize: 0,
   skipped: { unsupportedFormat: 0, tooLarge: 0, noAccess: 0 },
   protected: false,
-};
+});
 
 /** A Virtual Data Room, or a room with a watermark or a download restriction. */
-export const protectedRoomSummary: KnowledgeBaseSourceSummary = {
+export const protectedRoomSummary: KnowledgeBaseSourceSummary = summaryOf({
   eligibleCount: 8,
   eligibleSize: 4194304,
   skipped: { unsupportedFormat: 0, tooLarge: 0, noAccess: 2 },
   protected: true,
-};
+});
 
 export const KNOWLEDGE_BASE_ERRORS = {
   /** FilesCommonResource.ErrorMessage_SecurityException. */

@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding-block: 16px;
 }
 
 .nameField {
@@ -17,12 +18,10 @@
 .summary {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
-.reasons {
-  margin: 0;
-  padding-inline-start: 20px;
+.nothingToCopy {
+  margin-block-end: 8px;
 }
 
 .error {
@@ -40,4 +39,94 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+// The groups follow the "Download as" dialog: a full-width header that
+// turns grey when open, 48px rows, a divider under an open list.
+.group {
+  .groupHeader {
+    width: calc(100% + 32px);
+    height: 48px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: start;
+  }
+
+  .groupTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .groupIcon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+
+    path {
+      fill: var(--text-color);
+    }
+  }
+
+  .groupCount {
+    flex-shrink: 0;
+    color: var(--download-dialog-text-color);
+  }
+
+  .groupList {
+    border-block-end: 1px solid var(--modal-dialog-header-border-color);
+    margin-block-end: 16px;
+    padding-block-end: 4px;
+  }
+
+  &.isOpen {
+    .groupHeader {
+      background: var(--download-dialog-bg);
+    }
+
+    .groupIcon {
+      transform: rotate(270deg);
+    }
+  }
+}
+
+.fileRow {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fileIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.fileTitle {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.fileNote {
+  flex-shrink: 0;
+  color: var(--download-dialog-text-color);
+  white-space: nowrap;
+}
+
+.showMore {
+  display: inline-block;
+  margin-block: 8px;
 }

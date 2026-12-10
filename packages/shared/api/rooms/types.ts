@@ -84,9 +84,24 @@ export type TRoomSecurity = {
   CreateKnowledgeBase: boolean;
 };
 
+// Server: KnowledgeBaseSkipReason, sent as its name. `None` is a file the
+// knowledge base takes; the others are the first reason that leaves it out.
+export type TKnowledgeBaseSkipReason =
+  | "None"
+  | "NoAccess"
+  | "UnsupportedFormat"
+  | "TooLarge";
+
+// Server: KnowledgeBaseSourceFileDto.
+export type TKnowledgeBaseSourceFile = {
+  id: number;
+  title: string;
+  reason: TKnowledgeBaseSkipReason;
+};
+
 // Server: KnowledgeBaseSourceSummaryDto. Every file of the room is counted
 // once: either as eligible or under the first reason that leaves it out
-// (access, then format, then size).
+// (access, then format, then size). `files` names each counted file.
 export type TKnowledgeBaseSourceSummary = {
   eligibleCount: number;
   eligibleSize: number;
@@ -96,6 +111,7 @@ export type TKnowledgeBaseSourceSummary = {
     noAccess: number;
   };
   protected: boolean;
+  files: TKnowledgeBaseSourceFile[];
 };
 
 // Server: CreateKnowledgeBaseFromRoomRequest.

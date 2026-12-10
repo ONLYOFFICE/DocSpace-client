@@ -76,6 +76,23 @@ describe("knowledgeBaseFromRoom mock - GET rooms/{id}/knowledgebase/summary (mir
     });
   });
 
+  it("The files are named", async () => {
+    serve();
+
+    const { body } = await getSummary();
+    const reasons = (body.response.files as Array<{ reason: string }>).map(
+      (file) => file.reason,
+    );
+
+    // One entry per counted file, under the reason it is counted for.
+    expect(reasons.filter((reason) => reason === "None")).toHaveLength(40);
+    expect(
+      reasons.filter((reason) => reason === "UnsupportedFormat"),
+    ).toHaveLength(6);
+    expect(reasons.filter((reason) => reason === "TooLarge")).toHaveLength(1);
+    expect(reasons).not.toContain("NoAccess");
+  });
+
   it.each([
     ["only images", nothingSuitableSummary],
     ["no files", emptyRoomSummary],

@@ -53,14 +53,19 @@ import {
   TextInput,
 } from "@onlyoffice/apps-ui-kit/components/text-input";
 import type {
+  TKnowledgeBaseSkipReason,
   TKnowledgeBaseSourceSummary,
   TRoom,
 } from "@docspace/shared/api/rooms/types";
 import type { TTranslation } from "@docspace/shared/types";
-import { getConvertedSize } from "@docspace/shared/utils/common";
+import { getFileExtension } from "@docspace/shared/utils/common";
 import { removeEmojiCharacters } from "@docspace/shared/utils";
 
 import styles from "./CreateKnowledgeBaseFromRoomDialog.module.scss";
+import {
+  SourceFilesGroup,
+  type TSourceFileRow,
+} from "./sub-components/SourceFilesGroup";
 
 /** The longest name the server accepts for the new knowledge base. */
 export const KNOWLEDGE_BASE_TITLE_MAX_LENGTH = 170;
@@ -82,6 +87,8 @@ export type CreateKnowledgeBaseFromRoomDialogProps = {
   onClose: () => void;
   /** The characters a room name may not hold. */
   folderFormValidation: RegExp;
+  /** The 32px icon of a file of this extension. */
+  getIcon: (size: number, fileExst: string) => string;
 };
 
 const getErrorMessage = (error: unknown, fallback: string) => {
@@ -95,11 +102,25 @@ const getErrorMessage = (error: unknown, fallback: string) => {
   );
 };
 
+const getReasonText = (reason: TKnowledgeBaseSkipReason, t: TTranslation) => {
+  switch (reason) {
+    case "NoAccess":
+      return t("Files:KnowledgeBaseFromRoomReasonNoAccess");
+    case "TooLarge":
+      return t("Files:KnowledgeBaseFromRoomReasonTooLarge");
+    case "UnsupportedFormat":
+      return t("Files:KnowledgeBaseFromRoomReasonFormat");
+    default:
+      return undefined;
+  }
+};
+
 /**
- * Asks before a knowledge base is made as a one-time copy of a room: shows
- * what will be copied and what is left out, takes the name of the base and,
- * for a protected room, an explicit confirmation. Nothing is created before
- * the user confirms. Spec: knowledge-base-from-room.
+ * Asks before a knowledge base is made as a one-time copy of a room: names
+ * the files that will be copied and those left out with the reason, takes
+ * the name of the base and, for a protected room, an explicit confirmation.
+ * A side panel in the style of the "Download as" dialog. Nothing is created
+ * before the user confirms. Spec: knowledge-base-from-room.
  */
 export const CreateKnowledgeBaseFromRoomDialog = ({
   room,
@@ -107,6 +128,7 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
   start,
   onClose,
   folderFormValidation,
+  getIcon,
 }: CreateKnowledgeBaseFromRoomDialogProps) => {
   const { t } = useTranslation(["Files", "Common"]);
 
@@ -173,40 +195,28 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
     }
   };
 
-  const skipped = summary
-    ? [
-        {
-          key: "format",
-          count: summary.skipped.unsupportedFormat,
-          text: t("Files:KnowledgeBaseFromRoomUnsupportedFormat", {
-            count: summary.skipped.unsupportedFormat,
-          }),
-        },
-        {
-          key: "size",
-          count: summary.skipped.tooLarge,
-          text: t("Files:KnowledgeBaseFromRoomTooLarge", {
-            count: summary.skipped.tooLarge,
-          }),
-        },
-        {
-          key: "access",
-          count: summary.skipped.noAccess,
-          text: t("Files:KnowledgeBaseFromRoomNoAccess", {
-            count: summary.skipped.noAccess,
-          }),
-        },
-      ].filter((reason) => reason.count > 0)
-    : [];
+  const toRow = (file: TKnowledgeBaseSourceSummary["files"][number]) => ({
+    id: file.id,
+    title: file.title,
+    icon: getIcon(32, getFileExtension(file.title) || ".file"),
+    note: getReasonText(file.reason, t),
+  });
+  const files = summary?.files ?? [];
+  const copied: TSourceFileRow[] = files
+    .filter((file) => file.reason === "None")
+    .map(toRow);
+  const leftOut: TSourceFileRow[] = files
+    .filter((file) => file.reason !== "None")
+    .map(toRow);
 
   return (
     <ModalDialog
       visible
       withForm
-      autoMaxHeight
+      withBodyScroll
       onClose={onClose}
       onSubmit={onConfirm}
-      displayType={ModalDialogType.modal}
+      displayType={ModalDialogType.aside}
     >
       <ModalDialog.Header>{t("Common:CreateKnowledgeBase")}</ModalDialog.Header>
       <ModalDialog.Body>
@@ -214,7 +224,7 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
           className={styles.content}
           data-testid="create-knowledge-base-from-room-dialog"
         >
-          <Text>{t("Files:KnowledgeBaseFromRoomDescription")}</Text>
+          <Text>{t("Files:KnowledgeBaseFromRoomCopyInfo")}</Text>
 
           <FieldContainer
             isVertical
@@ -260,45 +270,12 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
             </Text>
           ) : null}
 
-          {summary ? (
-            <div
-              className={styles.summary}
-              data-testid="create-knowledge-base-from-room-summary"
-            >
-              {hasFiles ? (
-                <Text fontWeight={600}>
-                  {t("Files:KnowledgeBaseFromRoomFilesToCopy", {
-                    count: summary.eligibleCount,
-                    size: getConvertedSize(t, summary.eligibleSize),
-                  })}
-                </Text>
-              ) : (
-                <Text fontWeight={600}>
-                  {t("Files:KnowledgeBaseFromRoomNothingToCopy")}
-                </Text>
-              )}
-
-              {skipped.length ? (
-                <>
-                  <Text>{t("Files:KnowledgeBaseFromRoomLeftOut")}</Text>
-                  <ul className={styles.reasons}>
-                    {skipped.map((reason) => (
-                      <li key={reason.key}>
-                        <Text as="span">{reason.text}</Text>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-            </div>
-          ) : null}
-
           {hasFiles ? (
             <Text
               className={styles.notice}
-              data-testid="create-knowledge-base-from-room-credits"
+              data-testid="create-knowledge-base-from-room-paid-notice"
             >
-              {t("Files:KnowledgeBaseFromRoomCreditsWarning")}
+              {t("Files:KnowledgeBaseFromRoomPaidNotice")}
             </Text>
           ) : null}
 
@@ -315,6 +292,43 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
                 onChange={() => setIsProtectionConfirmed((value) => !value)}
                 dataTestId="create-knowledge-base-from-room-confirm-protected"
               />
+            </div>
+          ) : null}
+
+          {summary ? (
+            <div
+              className={styles.summary}
+              data-testid="create-knowledge-base-from-room-summary"
+            >
+              {!hasFiles ? (
+                <Text className={styles.nothingToCopy} fontWeight={600}>
+                  {t("Files:KnowledgeBaseFromRoomNothingToCopy")}
+                </Text>
+              ) : null}
+
+              {copied.length ? (
+                <SourceFilesGroup
+                  title={t("Files:KnowledgeBaseFromRoomWillBeCopied")}
+                  countText={t("Files:KnowledgeBaseFromRoomFilesCount", {
+                    count: copied.length,
+                  })}
+                  files={copied}
+                  isOpenByDefault={false}
+                  testId="create-knowledge-base-from-room-copied"
+                />
+              ) : null}
+
+              {leftOut.length ? (
+                <SourceFilesGroup
+                  title={t("Files:KnowledgeBaseFromRoomWillNotBeCopied")}
+                  countText={t("Files:KnowledgeBaseFromRoomFilesCount", {
+                    count: leftOut.length,
+                  })}
+                  files={leftOut}
+                  isOpenByDefault
+                  testId="create-knowledge-base-from-room-left-out"
+                />
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -344,12 +358,18 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
 };
 
 export default inject(
-  ({ dialogsStore, knowledgeBaseFromRoomStore, settingsStore }: TStore) => ({
+  ({
+    dialogsStore,
+    knowledgeBaseFromRoomStore,
+    settingsStore,
+    filesSettingsStore,
+  }: TStore) => ({
     room: dialogsStore.createKnowledgeBaseFromRoomDialog.room,
     getSummary: knowledgeBaseFromRoomStore.getSummary,
     start: knowledgeBaseFromRoomStore.start,
     onClose: () => dialogsStore.setCreateKnowledgeBaseFromRoomDialog(false),
     folderFormValidation: settingsStore.folderFormValidation,
+    getIcon: filesSettingsStore.getIcon,
   }),
 )(
   observer(

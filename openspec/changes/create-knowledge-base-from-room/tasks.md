@@ -21,7 +21,7 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 ## 4. Dialog
 
 - [x] 4.1 Build the dialog: it reads the summary, shows the counts, the size and the reasons, holds the name field prefilled with the room name, and keeps the confirm button disabled while loading, on a failed summary, with a blank name, or with nothing suitable to copy. Verify: unit tests for "Summary before the start", "Name of the new knowledge base" and "Nothing suitable to copy" pass with `cd packages/client && pnpm exec vitest run src/components/dialogs`.
-- [x] 4.2 Add the AI credits warning and the protected-room notice with its confirmation, and send `confirmProtected` with the start. Verify: unit tests for "Warning about AI credits" and "Confirmation for a protected room" in the same test file pass.
+- [x] 4.2 Add the notice that the preparation is paid (first written as an AI credits warning) and the protected-room notice with its confirmation, and send `confirmProtected` with the start. Verify: unit tests for "The preparation is paid" and "Confirmation for a protected room" in the same test file pass.
 
 ## 5. Operation and result
 
@@ -44,6 +44,12 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 - [x] 8.2 Pick the account's running operation up when the client has loaded for a DocSpace admin or a room admin, and stop following an operation whose status has not changed for ten minutes. Add a default mock of the status route for every E2E spec. Verify: store unit tests for "An operation found on load" and "An operation that went silent" pass with the same command, and the contract test passes with `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms`.
 - [x] 8.3 Replace the navigation to the new base with a message that names the base as a link, built as the messages of the file operations are; reword `Files:KnowledgeBaseFromRoomCreated` and `Files:KnowledgeBaseCreatedFilesSkipped` to carry the name in every language, with their translator comments. Verify: `cd packages/client && pnpm exec vitest run src/components/KnowledgeBaseCreatedToast` and `cd common/tests && npx vitest run test/locales.test.js` pass.
 - [x] 8.4 Update the E2E spec for the link, add the cases of an operation started in another tab and of one found on load, and regenerate `verification.md`. Verify: `cd packages/client && pnpm exec playwright test __tests__/knowledge-base-from-room.spec.ts` passes in the rebuilt E2E container, and `pnpm test:pre-push` ends green.
+
+## 9. The dialog names the files
+
+- [x] 9.1 Turn the dialog into a side panel in the style of "Download as": the files of the summary's `files` in two groups, "Will be copied" (closed) and "Will not be copied" (open, each file with its reason), 100 rows a page with "Show more", no file sizes, and a notice that the preparation is paid in place of the AI credits warning; drop the keys the counts used. Verify: `cd packages/client && pnpm exec vitest run src/components/dialogs/CreateKnowledgeBaseFromRoomDialog` and `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms` pass.
+- [ ] 9.2 Translate the new `Files:KnowledgeBaseFromRoom*` keys into the languages other than English and Russian, with their translator comments. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes, completeness included.
+- [ ] 9.3 Update the screenshots of the dialog in the E2E container. Verify: `pnpm test:e2e:docker:start __tests__/knowledge-base-from-room.spec.ts` passes.
 
 ## Workflow follow-up
 

@@ -115,6 +115,8 @@ const dialog = (page: Page) =>
   page.getByTestId("create-knowledge-base-from-room-dialog");
 const summary = (page: Page) =>
   page.getByTestId("create-knowledge-base-from-room-summary");
+const leftOutRows = (page: Page) =>
+  page.getByTestId("create-knowledge-base-from-room-left-out-row");
 const nameField = (page: Page) =>
   page.getByTestId("create-knowledge-base-from-room-name");
 const confirmButton = (page: Page) =>
@@ -263,15 +265,21 @@ test.describe("Rooms: a knowledge base made from a room", () => {
 
       await openDialog(page, baseUrl);
 
-      await expect(summary(page)).toContainText(
-        "Files to be copied: 40 (120 MB)",
-      );
-      await expect(summary(page)).toContainText("Unsupported format: 6");
-      await expect(summary(page)).toContainText("Over the size limit: 1");
-      await expect(summary(page)).not.toContainText("No permission to copy");
+      await expect(summary(page)).toContainText("Will be copied");
+      await expect(summary(page)).toContainText("Files: 40");
+      await expect(summary(page)).toContainText("Will not be copied");
+      // The files left out are listed open, each with its reason.
+      await expect(leftOutRows(page)).toHaveCount(7);
+      await expect(
+        leftOutRows(page).filter({ hasText: "Format not supported" }),
+      ).toHaveCount(6);
+      await expect(
+        leftOutRows(page).filter({ hasText: "File too large" }),
+      ).toHaveCount(1);
+      await expect(summary(page)).not.toContainText("Copying not allowed");
       await expect(nameField(page)).toHaveValue(ROOM_TITLE);
       await expect(
-        page.getByTestId("create-knowledge-base-from-room-credits"),
+        page.getByTestId("create-knowledge-base-from-room-paid-notice"),
       ).toBeVisible();
       await expect(confirmButton(page)).toBeEnabled();
       await expectScreenshot(page, [
@@ -305,10 +313,11 @@ test.describe("Rooms: a knowledge base made from a room", () => {
       await expect(summary(page)).toContainText(
         "This room has no files that a knowledge base can take.",
       );
-      await expect(summary(page)).toContainText("Unsupported format: 12");
+      await expect(summary(page)).not.toContainText("Will be copied");
+      await expect(leftOutRows(page)).toHaveCount(12);
       await expect(confirmButton(page)).toBeDisabled();
       await expect(
-        page.getByTestId("create-knowledge-base-from-room-credits"),
+        page.getByTestId("create-knowledge-base-from-room-paid-notice"),
       ).toHaveCount(0);
     });
 

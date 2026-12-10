@@ -9,22 +9,54 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { TKnowledgeBaseSourceSummary } from "@docspace/shared/api/rooms/types";
+import type {
+  TKnowledgeBaseSkipReason,
+  TKnowledgeBaseSourceFile,
+  TKnowledgeBaseSourceSummary,
+} from "@docspace/shared/api/rooms/types";
 
 import {
   CreateKnowledgeBaseFromRoomDialog,
   KNOWLEDGE_BASE_TITLE_MAX_LENGTH,
 } from "../index";
+import { SOURCE_FILES_PAGE_SIZE } from "../sub-components/SourceFilesGroup";
+
+/** The files a summary of these counts lists, as the server names them. */
+const filesOf = (
+  eligible: number,
+  skipped: TKnowledgeBaseSourceSummary["skipped"],
+): TKnowledgeBaseSourceFile[] => {
+  let id = 0;
+  const make = (count: number, reason: TKnowledgeBaseSkipReason, ext: string) =>
+    Array.from({ length: count }, () => {
+      id += 1;
+      return { id, title: `File ${id}${ext}`, reason };
+    });
+
+  return [
+    ...make(eligible, "None", ".docx"),
+    ...make(skipped.unsupportedFormat, "UnsupportedFormat", ".mp4"),
+    ...make(skipped.tooLarge, "TooLarge", ".pdf"),
+    ...make(skipped.noAccess, "NoAccess", ".xlsx"),
+  ];
+};
 
 const summaryOf = (
-  over: Partial<TKnowledgeBaseSourceSummary> = {},
-): TKnowledgeBaseSourceSummary => ({
-  eligibleCount: 40,
-  eligibleSize: 125829120,
-  skipped: { unsupportedFormat: 6, tooLarge: 1, noAccess: 0 },
-  protected: false,
-  ...over,
-});
+  over: Partial<Omit<TKnowledgeBaseSourceSummary, "files">> = {},
+): TKnowledgeBaseSourceSummary => {
+  const summary = {
+    eligibleCount: 40,
+    eligibleSize: 125829120,
+    skipped: { unsupportedFormat: 6, tooLarge: 1, noAccess: 0 },
+    protected: false,
+    ...over,
+  };
+
+  return {
+    ...summary,
+    files: filesOf(summary.eligibleCount, summary.skipped),
+  };
+};
 const nothing = (unsupportedFormat: number) =>
   summaryOf({
     eligibleCount: 0,
@@ -55,6 +87,7 @@ const renderDialog = (
       start={start}
       onClose={onClose}
       folderFormValidation={/[*+:"<>?|\\/]/gim}
+      getIcon={(_size, fileExst) => `icon${fileExst}`}
     />,
   );
 
@@ -68,6 +101,9 @@ const nameField = () =>
 const summaryText = async () =>
   (await screen.findByTestId("create-knowledge-base-from-room-summary"))
     .textContent;
+const COPIED = "create-knowledge-base-from-room-copied";
+const LEFT_OUT = "create-knowledge-base-from-room-left-out";
+const rowsOf = (group: string) => screen.queryAllByTestId(`${group}-row`);
 
 describe("CreateKnowledgeBaseFromRoomDialog - Summary before the start", () => {
   it("A mixed room", async () => {
@@ -76,24 +112,67 @@ describe("CreateKnowledgeBaseFromRoomDialog - Summary before the start", () => {
     const text = await summaryText();
 
     expect(getSummary).toHaveBeenCalledWith(7, expect.any(AbortSignal));
-    expect(text).toContain("Files:KnowledgeBaseFromRoomFilesToCopy");
-    expect(text).toContain("Files:KnowledgeBaseFromRoomUnsupportedFormat");
-    expect(text).toContain("Files:KnowledgeBaseFromRoomTooLarge");
-    // No file is left out for access, so that reason is not listed.
-    expect(text).not.toContain("Files:KnowledgeBaseFromRoomNoAccess");
+    expect(text).toContain("Files:KnowledgeBaseFromRoomWillBeCopied");
+    expect(text).toContain("Files:KnowledgeBaseFromRoomWillNotBeCopied");
+    // The files that will be copied are closed, those left out open.
+    expect(rowsOf(COPIED)).toHaveLength(0);
+    expect(rowsOf(LEFT_OUT)).toHaveLength(7);
     expect(confirmButton()).toBeEnabled();
   });
 
-  it("Every reason that left a file out is listed", async () => {
+  it("Each file left out is named with its reason", async () => {
     renderDialog(async () =>
-      summaryOf({ skipped: { unsupportedFormat: 0, tooLarge: 0, noAccess: 3 } }),
+      summaryOf({ skipped: { unsupportedFormat: 1, tooLarge: 1, noAccess: 1 } }),
     );
+    await summaryText();
 
-    const text = await summaryText();
+    const rows = rowsOf(LEFT_OUT).map((row) => row.textContent);
 
-    expect(text).toContain("Files:KnowledgeBaseFromRoomNoAccess");
-    expect(text).not.toContain("Files:KnowledgeBaseFromRoomUnsupportedFormat");
-    expect(text).not.toContain("Files:KnowledgeBaseFromRoomTooLarge");
+    expect(rows).toEqual([
+      "File 41.mp4Files:KnowledgeBaseFromRoomReasonFormat",
+      "File 42.pdfFiles:KnowledgeBaseFromRoomReasonTooLarge",
+      "File 43.xlsxFiles:KnowledgeBaseFromRoomReasonNoAccess",
+    ]);
+  });
+
+  it("The files that will be copied open on a click, without a reason", async () => {
+    const { user } = renderDialog(async () =>
+      summaryOf({ eligibleCount: 3 }),
+    );
+    await summaryText();
+
+    const header = screen.getByTestId(`${COPIED}-header`);
+    expect(header).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(header);
+
+    expect(header).toHaveAttribute("aria-expanded", "true");
+    expect(rowsOf(COPIED).map((row) => row.textContent)).toEqual([
+      "File 1.docx",
+      "File 2.docx",
+      "File 3.docx",
+    ]);
+  });
+
+  it("A long list grows by a page on Show more", async () => {
+    const { user } = renderDialog(async () =>
+      summaryOf({
+        eligibleCount: 0,
+        skipped: {
+          unsupportedFormat: SOURCE_FILES_PAGE_SIZE + 5,
+          tooLarge: 0,
+          noAccess: 0,
+        },
+      }),
+    );
+    await summaryText();
+
+    expect(rowsOf(LEFT_OUT)).toHaveLength(SOURCE_FILES_PAGE_SIZE);
+
+    await user.click(screen.getByTestId(`${LEFT_OUT}-show-more`));
+
+    expect(rowsOf(LEFT_OUT)).toHaveLength(SOURCE_FILES_PAGE_SIZE + 5);
+    expect(screen.queryByTestId(`${LEFT_OUT}-show-more`)).toBeNull();
   });
 
   it("A loader and a disabled confirm button while the summary is read", async () => {
@@ -227,8 +306,9 @@ describe("CreateKnowledgeBaseFromRoomDialog - Nothing suitable to copy", () => {
     const text = await summaryText();
 
     expect(text).toContain("Files:KnowledgeBaseFromRoomNothingToCopy");
-    expect(text).toContain("Files:KnowledgeBaseFromRoomUnsupportedFormat");
-    expect(text).not.toContain("Files:KnowledgeBaseFromRoomFilesToCopy");
+    expect(text).toContain("Files:KnowledgeBaseFromRoomWillNotBeCopied");
+    expect(text).not.toContain("Files:KnowledgeBaseFromRoomWillBeCopied");
+    expect(rowsOf(LEFT_OUT)).toHaveLength(12);
     expect(confirmButton()).toBeDisabled();
 
     await user.click(confirmButton());
@@ -242,19 +322,20 @@ describe("CreateKnowledgeBaseFromRoomDialog - Nothing suitable to copy", () => {
     const text = await summaryText();
 
     expect(text).toContain("Files:KnowledgeBaseFromRoomNothingToCopy");
-    expect(text).not.toContain("Files:KnowledgeBaseFromRoomLeftOut");
+    expect(screen.queryByTestId(COPIED)).toBeNull();
+    expect(screen.queryByTestId(LEFT_OUT)).toBeNull();
     expect(confirmButton()).toBeDisabled();
   });
 });
 
-describe("CreateKnowledgeBaseFromRoomDialog - Warning about AI credits", () => {
+describe("CreateKnowledgeBaseFromRoomDialog - The preparation is paid", () => {
   it("Files to copy", async () => {
     renderDialog();
     await summaryText();
 
     expect(
-      screen.getByTestId("create-knowledge-base-from-room-credits"),
-    ).toHaveTextContent("Files:KnowledgeBaseFromRoomCreditsWarning");
+      screen.getByTestId("create-knowledge-base-from-room-paid-notice"),
+    ).toHaveTextContent("Files:KnowledgeBaseFromRoomPaidNotice");
   });
 
   it("No warning when nothing will be copied", async () => {
@@ -262,7 +343,7 @@ describe("CreateKnowledgeBaseFromRoomDialog - Warning about AI credits", () => {
     await summaryText();
 
     expect(
-      screen.queryByTestId("create-knowledge-base-from-room-credits"),
+      screen.queryByTestId("create-knowledge-base-from-room-paid-notice"),
     ).toBeNull();
   });
 });

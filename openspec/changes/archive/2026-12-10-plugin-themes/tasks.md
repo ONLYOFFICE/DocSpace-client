@@ -17,4 +17,4 @@
 - [x] 3.2 Draw the chosen theme from `ThemeProviderWrapper` (`usePluginTheme`: rules read from the stylesheets, rebuilt when one is added, the style kept last), with the cache of decision 5, and repaint the theme object through `settingsStore.setThemePaint`
 - [x] 3.3 Plugin theme cards on the Interface theme tab, preview tabs in Appearance
 - [x] 3.4 E2E in `packages/client/__tests__/plugins/theme.spec.ts`: a plugin theme on the Interface theme tab, choosing it, the preview tab in Appearance for a portal plugin only, and a saved theme of a disabled plugin
-- [ ] 3.5 Sync the main specs and their `verification.md` rows, then archive the change
+- [x] 3.5 Sync the main specs and their `verification.md` rows, then archive the change

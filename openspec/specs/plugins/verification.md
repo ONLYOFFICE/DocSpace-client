@@ -103,6 +103,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:243` | E2E-CONFIRMED |
 | Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:82` | UNIT-CONFIRMED |
 | Documentation link; the repository opens in a new tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx:121, 167` | CODE-ONLY |
+| **Plugin themes** | | |
+| Chosen plugin theme drawn over its base in the theme's colours | `theme.spec.ts:160, 194` | E2E-CONFIRMED |
+| Palette by role: unknown roles and values that are not colours dropped; invalid theme not offered | `helpers/theme.test.ts:68, 74, 88, 95` | UNIT-CONFIRMED |
+| Every colour of a role the base paints repainted, component variables included; roles without a colour keep the base | `helpers/theme.test.ts:145, 156, 162, 169, 210, 238, 255`; `packages/client/src/components/ThemeProviderWrapper/__tests__/usePluginTheme.test.ts:74, 85, 94, 106, 121` | UNIT-CONFIRMED |
+| Colours of the theme object | `helpers/theme.test.ts:175, 282, 289`; `packages/shared/store/SettingsStore.themePaint.test.ts:59, 74` | UNIT-CONFIRMED |
+| Accent kept | `helpers/theme.test.ts:210, 309` | UNIT-CONFIRMED |
+| Palette from the plugin settings; status update reads the themes again | `store/PluginStore.initSettings.test.ts:235, 245, 259` | UNIT-CONFIRMED |
+| No plugin theme in an Embed SDK frame | `helpers/theme.test.ts:409` | UNIT-CONFIRMED |
+| **Plugin theme while plugins load** | | |
+| Cached colours while the account or the plugins load; the base once the list has loaded without the theme | `helpers/theme.test.ts:327, 338, 351, 364, 373, 381, 392, 400` | UNIT-CONFIRMED |
+| Plugin gone | `theme.spec.ts:271` | E2E-CONFIRMED |
+| Sign out deletes the cached colours | `packages/shared/store/AuthStore.oauth.test.ts:196` | UNIT-CONFIRMED |
 
 ## Left out of the spec
 

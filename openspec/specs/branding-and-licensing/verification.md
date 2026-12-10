@@ -41,6 +41,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Sections listed, company and links hidden when not offered, links open pages | `brand/MobileView/MobileView.test.tsx:51, 60, 66, 72` | UNIT-CONFIRMED |
 | **Colour themes** | | |
 | Preview, pick and save, limit of nine, standard themes locked, delete selects another | `common/appearance.js:150-185, 218-270, 330-378, 508-580, 670-690` | CODE-ONLY |
+| Preview tab of a workspace plugin's theme, none for a personal plugin's | `packages/client/__tests__/plugins/theme.spec.ts:236`; `packages/client/src/store/__tests__/PluginStore.initSettings.test.ts:273` | E2E-CONFIRMED |
 | Themes on the server | `server`, "Adding, changing and selecting a colour theme"; "Deleting a colour theme" | SERVER-SPEC |
 | **Greeting title** | | |
 | Empty refused, save, restore, success message | `common/Customization/welcome-page-settings.js:280-296, 315-356, 415-425` | CODE-ONLY |

@@ -95,6 +95,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:87-208`; `modal-dialog-sample.spec.ts:81-193` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:127-439` | E2E-CONFIRMED |
+| AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:102, 110` | UNIT-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:79, 100, 130`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:89-165`; `api-sample.spec.ts:115-196`; `navigation-sample.spec.ts:87, 117` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |

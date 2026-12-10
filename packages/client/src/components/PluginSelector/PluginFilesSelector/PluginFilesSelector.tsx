@@ -99,6 +99,7 @@ const PluginFilesSelector = ({
     cancelButtonLabel,
     submitButtonLabel,
     isRoomsOnly,
+    withAIChat,
     isMultiSelect,
     filterParam,
   } = selectorProps;
@@ -165,9 +166,7 @@ const PluginFilesSelector = ({
       selectedItemType,
       isRoot,
       selectedItemSecurity: selectedItemSecurity as
-        | FilesSecurity
-        | Security
-        | undefined,
+        FilesSecurity | Security | undefined,
       selectedFileInfo,
     });
 
@@ -231,6 +230,7 @@ const PluginFilesSelector = ({
       withFooterInput={!!withFooterInput}
       disabledItems={[]}
       isRoomsOnly={!!isRoomsOnly}
+      withAIRoomsTreeFolder={!!withAIChat}
       withRoomsTreeFolder={withRoomsTreeFolder}
       withFormsTreeFolder={withFormsTreeFolder}
       isThirdParty={false}

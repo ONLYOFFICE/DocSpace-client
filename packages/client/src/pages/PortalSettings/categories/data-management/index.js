@@ -106,7 +106,10 @@ const DataManagementWrapper = (props) => {
     defaultProps.backup,
   );
 
-  const pluginTabs = usePluginSettingsTabs(SettingsSection.Backup);
+  const backupPluginTabs = usePluginSettingsTabs(SettingsSection.Backup);
+  const pluginTabs = isManagement()
+    ? { tabs: [], tabId: null, fallback: null }
+    : backupPluginTabs;
 
   const renderTooltip = (helpInfo, className) => {
     const isAutoBackupPage = window.location.pathname.includes(
@@ -166,7 +169,7 @@ const DataManagementWrapper = (props) => {
         await getAutoBackupData();
       },
     },
-    ...(isManagement() ? [] : pluginTabs.tabs),
+    ...pluginTabs.tabs,
   ];
 
   useEffect(() => {

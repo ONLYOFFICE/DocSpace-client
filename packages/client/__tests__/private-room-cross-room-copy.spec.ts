@@ -55,8 +55,12 @@ import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-
 import { isDSE3Format } from "@docspace/shared/services/encryption/streaming-encryption";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const SOURCE_ROOM_ID = 9520;
 const SOURCE_ROOM_TITLE = "Source Private Room";
@@ -132,7 +136,7 @@ const serveTwoPrivateRooms = async (
     destHoldsFolder = false,
   } = {},
 ): Promise<TRooms> => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

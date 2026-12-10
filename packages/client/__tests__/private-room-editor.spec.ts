@@ -45,7 +45,11 @@ import {
   type EncryptedFilesHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9400;
 const FILE_ID = 8800;

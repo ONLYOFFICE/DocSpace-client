@@ -53,8 +53,15 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Locator, Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { bootstrapEncryption, seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9300;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
@@ -136,7 +143,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -167,7 +174,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
@@ -214,7 +221,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -243,7 +250,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     mockRequest.use(
       privateRoomListHandler(TEST_PORT, {
         roomId: ROOM_ID,
@@ -283,7 +290,7 @@ test.describe("Private room — invite entry point", () => {
     mockRequest: WorkerFixture,
     baseUrl: string,
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -369,7 +376,7 @@ test.describe("Private room — invite entry point", () => {
     });
 
     await navigateInApp(page, "/encrypted/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -448,7 +455,7 @@ test.describe("Private room — invite entry point", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -507,7 +514,7 @@ test.describe("Private room — invite entry point", () => {
       .toBe(1);
 
     await navigateInApp(page, "/encrypted/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -538,7 +545,7 @@ test.describe("Private room — invite entry point", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -596,7 +603,7 @@ test.describe("Private room — invite entry point", () => {
       .toBe(1);
 
     await navigateInApp(page, "/encrypted/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -648,7 +655,7 @@ test.describe("Private room — the invite panel waits for its room", () => {
 
   test("Room read fails", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { keysHandle } = await bootstrapEncryption(page, mockRequest, baseUrl);
+    const { keysHandle } = await seedEncryptionKey(page, mockRequest, baseUrl);
     const accessHandle: { current: PrivacyroomAccessHandlerHandle | null } = {
       current: null,
     };
@@ -709,8 +716,6 @@ test.describe("Private room — the invite panel waits for its room", () => {
 });
 
 test.describe("Private room — reasons kept in the invite form are readable", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
       rootHandler(TEST_PORT),
@@ -768,7 +773,7 @@ test.describe("Private room — reasons kept in the invite form are readable", (
     baseUrl: string,
     selectorItems: number[],
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -841,7 +846,7 @@ test.describe("Private room — reasons kept in the invite form are readable", (
     });
 
     await navigateInApp(page, "/encrypted/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -894,7 +899,7 @@ test.describe("Private room — people without a key are marked", () => {
     baseUrl: string,
     dan: typeof DAN = DAN,
   ) => {
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -932,7 +937,7 @@ test.describe("Private room — people without a key are marked", () => {
     ]);
 
     await navigateInApp(page, "/encrypted/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();

@@ -43,8 +43,12 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { settingsAuth } from "@docspace/shared/__mocks__/handlers/settings/settings";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import type { UserType } from "@docspace/shared/__mocks__/handlers/people/self";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The "Docs Admin Panel" entry in the sidebar profile menu.

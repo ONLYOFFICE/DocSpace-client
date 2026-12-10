@@ -29,98 +29,98 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Who reaches Billing** | | |
-| Member to 401 from the tariff page and the checkout return; Room admin from the wallet; admin opens the tariff page | `access:53, 65, 77, 89` | E2E-CONFIRMED |
+| Member to 401 from the tariff page and the checkout return; Room admin from the wallet; admin opens the tariff page | `access:57, 69, 81, 93` | E2E-CONFIRMED |
 | Old payments addresses forwarded on SaaS, kept on a server installation | `packages/client/src/routes/portalSettings.js:66-83` | CODE-ONLY |
 | SaaS billing left alone; admin kept in, member bounced to 401 | `packages/shared/routes/Route.private.payments.test.tsx:135, 145, 178` | UNIT-CONFIRMED |
 | Server installation: admin and owner to the license page, member home, wallet closed, no loop; Community closed | `packages/shared/routes/Route.private.payments.test.tsx:85, 91, 100, 109, 115, 125` | UNIT-CONFIRMED |
 | **Billing pages** | | |
-| Every page on phone and tablet, and in the dark theme | `billing-layouts.spec.ts:297, 333` | E2E-CONFIRMED |
+| Every page on phone and tablet, and in the dark theme | `billing-layouts.spec.ts:301, 337` | E2E-CONFIRMED |
 | **Only the payer manages the card and the plan** | | |
-| Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:117, 138, 154, 168, 183` | E2E-CONFIRMED |
-| Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:202, 223, 244, 266, 290` | E2E-CONFIRMED |
-| Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:441-740` | E2E-CONFIRMED |
-| The payer named while a portal user, by a mailto link otherwise | `access:244, 466`; `wallet-low-balance.spec.ts:173, 200` | E2E-CONFIRMED |
+| Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:121, 142, 158, 172, 187` | E2E-CONFIRMED |
+| Payer acts without a warning; payer named with mailto; departed payer: provider portal for the owner only | `access:206, 227, 248, 270, 294` | E2E-CONFIRMED |
+| Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:443-742` | E2E-CONFIRMED |
+| The payer named while a portal user, by a mailto link otherwise | `access:248, 470`; `wallet-low-balance.spec.ts:180, 208` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
 | **Unlinked or expired card** | | |
-| The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:434, 466, 498, 515, 541` | E2E-CONFIRMED |
+| The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:438, 470, 502, 519, 545` | E2E-CONFIRMED |
 | **Overview** | | |
-| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:183, 227, 255, 270, 292, 341, 356, 378` | E2E-CONFIRMED |
+| Cards for payer and non-payer; empty states; free plan; grace period; unlinked card; links; top-up | `billing-overview.spec.ts:184, 228, 256, 271, 293, 342, 357, 379` | E2E-CONFIRMED |
 | **Active add-ons** | | |
-| Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
-| Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:234, 264, 300` | E2E-CONFIRMED |
-| Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:318, 353, 388` | E2E-CONFIRMED |
+| Count; subscriptions and pay as you go grouped; usage against a limit or no limit; each AI service's spend without a limit | `billing-active-addons.spec.ts:207` | E2E-CONFIRMED |
+| Portal limit: one AI row with the spent amount against the limit, a per-service legend and the reset date; lifetime limit; disabled limit ignored | `billing-active-addons.spec.ts:235, 265, 301` | E2E-CONFIRMED |
+| Per-user limit explained with its period or as lifetime, the link opens Contacts; the portal limit wins over it | `billing-active-addons.spec.ts:319, 354, 389` | E2E-CONFIRMED |
 | **Active services** | | |
-| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:206` | E2E-CONFIRMED |
+| One entry per wallet service in force; the card counts four for storage, backups, AI tools and AI search | `billing-active-addons.spec.ts:207` | E2E-CONFIRMED |
 | The services in force carry one of six names: `disk-storage`, `backup`, `ai-tools`, `ai-search`, `docscloud`, `docscloud-devpack`; the Docs Connect trial, whose quota has no service name, is reported as `docscloud`. They are the active additional quotas of the tariff that are wallet products or the trial, plus the services switched on by hand; the administrators plans are primary quotas, not add-ons; no BYOK entry, BYOK spend is merged into AI tools by `mergeByok` | server `Active services`; `web/ASC.Web.Api/Core/PaymentHelper.cs` [GetActiveServicesAsync, ToActiveServiceDtoAsync, GetServiceUsageWithByokMergedAsync], `common/ASC.Core.Common/Tenants/TenantWalletService.cs` [TenantWalletService], `common/ASC.Core.Common/EF/Model/Tenant/DbQuota.cs` [the wallet quotas] | SERVER-SPEC |
 | **Tariff plan** | | |
-| Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:115, 258, 282, 309, 402` | E2E-CONFIRMED |
-| Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:522, 563, 1279, 1298` | E2E-CONFIRMED |
+| Prorated increase; scheduled decrease; locked calculator; order summary; downgrade confirmation | `plan:120, 262, 286, 313, 406` | E2E-CONFIRMED |
+| Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:526, 567, 1283, 1302` | E2E-CONFIRMED |
 | **Paying for a plan** | | |
-| Short balance becomes a top-up; inactive card to checkout or wallet | `plan:198, 604, 729` | E2E-CONFIRMED |
-| First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:813, 846, 962` | E2E-CONFIRMED |
+| Short balance becomes a top-up; inactive card to checkout or wallet | `plan:202, 608, 733` | E2E-CONFIRMED |
+| First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:817, 850, 966` | E2E-CONFIRMED |
 | Checkout on the server: open to any DocSpace admin, to the payer alone once the customer has an e-mail; a plan paid from the wallet | `server`, "Billing account page and payment method" (`getCheckoutSetupUrl`); "Buying wallet services"; `../server/web/ASC.Web.Api/Api/PaymentsController.cs` (`GetCheckoutSetupUrl`) | SERVER-SPEC |
 | **Moving a subscription to wallet billing** | | |
-| Refund covers the plan; short refund named; confirm sends the count | `plan:1047, 1090, 1160` | E2E-CONFIRMED |
+| Refund covers the plan; short refund named; confirm sends the count | `plan:1051, 1094, 1164` | E2E-CONFIRMED |
 | **Payment methods that settle later** | | |
-| Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:220, 619, 648` | E2E-CONFIRMED |
-| Purchases become top-ups; dialog closes when the checkout opens | `plan:217, 363, 880, 915, 1031`; `billing-storage-plan.spec.ts:201`; `billing-docs-connect-plan.spec.ts:240, 264, 295` | E2E-CONFIRMED |
-| Transfer flow on return; activation left for later | `complete:713, 766` | E2E-CONFIRMED |
+| Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:241, 640, 669` | E2E-CONFIRMED |
+| Purchases become top-ups; dialog closes when the checkout opens | `plan:221, 367, 884, 919, 1035`; `billing-storage-plan.spec.ts:205`; `billing-docs-connect-plan.spec.ts:245, 269, 300` | E2E-CONFIRMED |
+| Transfer flow on return; activation left for later | `complete:717, 770` | E2E-CONFIRMED |
 | **Grace period** | | |
-| Billing open with the payer rules; Overview asks to top up and renew | `access:388, 412`; `billing-overview.spec.ts:292` | E2E-CONFIRMED |
+| Billing open with the payer rules; Overview asks to top up and renew | `access:392, 416`; `billing-overview.spec.ts:293` | E2E-CONFIRMED |
 | Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
-| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:773, 791`; `billing-overview.spec.ts:311` | E2E-CONFIRMED |
+| Unrestricted with a payment that settles later: payment awaited, no restrictions, wallet top-up, plan paid once funds arrive | `plan:777, 795`; `billing-overview.spec.ts:312` | E2E-CONFIRMED |
 | Grace period of a delayed payment method and the restricted flag on the server | `server change`, "Grace period of a delayed payment method"; "Restricted flag of the tariff" | SERVER-SPEC |
 | **Wallet** | | |
-| No auto top-up before a first top-up; thresholds; running top-up | `wallet:199, 249, 271` | E2E-CONFIRMED |
-| History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:292, 311, 331, 345, 368, 396, 426, 475, 522` | E2E-CONFIRMED |
-| Report follows the filter; socket refresh; spend links to Usage | `wallet:801, 835, 871` | E2E-CONFIRMED |
+| No auto top-up before a first top-up; thresholds; running top-up | `wallet:220, 270, 292` | E2E-CONFIRMED |
+| History, AI token usage, empty history, type, dates, contact, keyboard, Escape | `wallet:313, 332, 352, 366, 389, 417, 447, 496, 543` | E2E-CONFIRMED |
+| Report follows the filter; socket refresh; spend links to Usage | `wallet:822, 856, 892` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
-| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:606, 676, 713, 749, 772` | E2E-CONFIRMED |
-| Upcoming payments, nothing scheduled, direct address | `wallet:544, 581, 597` | E2E-CONFIRMED |
+| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:627, 697, 734, 770, 793` | E2E-CONFIRMED |
+| Upcoming payments, nothing scheduled, direct address | `wallet:565, 602, 618` | E2E-CONFIRMED |
 | Top-up and automatic top-up on the server | `server`, "Wallet top-up"; "Automatic top-up settings" | SERVER-SPEC |
 | **Promo credits and codes** | | |
-| Credits added, expiry flag, no expiry line, spend split, unchanged without promo | `bonus:183, 213, 236, 257, 290` | E2E-CONFIRMED |
-| Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:306, 367, 396, 418, 451, 475, 493` | E2E-CONFIRMED |
+| Credits added, expiry flag, no expiry line, spend split, unchanged without promo | `bonus:187, 217, 240, 261, 294` | E2E-CONFIRMED |
+| Redeem, refusal reason, too many attempts, link a card first, unconfirmed code, footer, operation split | `bonus:310, 371, 400, 422, 455, 479, 497` | E2E-CONFIRMED |
 | Promo codes on the server | `server`, "Redeeming a promo code"; "Bonus balance" | SERVER-SPEC |
 | **Low balance bar** | | |
-| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:125, 150, 173, 200, 232` | E2E-CONFIRMED |
+| Payer link to the simplified top-up; non-payer and departed payer; socket raises, top-up hides | `wallet-low-balance.spec.ts:130, 156, 180, 208, 241` | E2E-CONFIRMED |
 | DocSpace admins only; closed for the session, back with the next low balance | `packages/client/src/components/MainBar/Bar.js:145-153, 384-407` | CODE-ONLY |
 | Low balance watch on the server (its letter; the socket event the bar listens to is not in the server specs) | `server`, "Automatic top-up and low-balance watch" | SERVER-SPEC |
 | **Add-ons** | | |
-| List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:84, 103, 137, 154, 174, 199, 211, 260, 344, 362, 374, 390` | E2E-CONFIRMED |
+| List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:88, 107, 141, 158, 178, 203, 215, 264, 348, 366, 378, 394` | E2E-CONFIRMED |
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
-| Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:443, 476, 629, 1144` | E2E-CONFIRMED |
+| Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:448, 481, 634, 1149` | E2E-CONFIRMED |
 | Renewal from the wallet before the due date; a failed renewal sends the failure letter (what becomes of the service is not in the server specs) | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
-| Unlinked card leads to the provider | `addons:287, 307, 319`; `pages:614, 629` | E2E-CONFIRMED |
-| AI warning and no backups on a short wallet; failed switch turns back | `addons:118, 413, 436, 456` | E2E-CONFIRMED |
+| Unlinked card leads to the provider | `addons:291, 311, 323`; `pages:619, 634` | E2E-CONFIRMED |
+| AI warning and no backups on a short wallet; failed switch turns back | `addons:122, 417, 440, 460` | E2E-CONFIRMED |
 | **Storage add-on** | | |
-| Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:332, 352, 383, 443, 476, 490, 532, 548, 574` | E2E-CONFIRMED |
-| Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:152, 240, 285, 327, 340, 384, 422, 450, 477` | E2E-CONFIRMED |
-| Deactivated storage warning on the tariff page | `pages:1341, 1356, 1377` | E2E-CONFIRMED |
+| Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:337, 357, 388, 448, 481, 495, 537, 553, 579` | E2E-CONFIRMED |
+| Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:156, 244, 289, 331, 344, 388, 426, 454, 481` | E2E-CONFIRMED |
+| Deactivated storage warning on the tariff page | `pages:1346, 1361, 1382` | E2E-CONFIRMED |
 | **Backup, AI tools and AI search pages** | | |
-| Backup counts, enabling, balance, empty wallet, top-up, report, failure, non-payer, free plan | `pages:660, 683, 703, 725, 749, 770, 778, 808, 826, 841` | E2E-CONFIRMED |
-| AI tools and AI search usage, switches, warnings, non-payer | `pages:876, 897, 917, 936, 960, 971, 998, 1011, 1044, 1064, 1076` | E2E-CONFIRMED |
-| Charges listed per page | `pages:1393, 1418, 1445, 1470, 1510, 1535` | E2E-CONFIRMED |
+| Backup counts, enabling, balance, empty wallet, top-up, report, failure, non-payer, free plan | `pages:665, 688, 708, 730, 754, 775, 783, 813, 831, 846` | E2E-CONFIRMED |
+| AI tools and AI search usage, switches, warnings, non-payer | `pages:881, 902, 922, 941, 965, 976, 1003, 1016, 1049, 1069, 1081` | E2E-CONFIRMED |
+| Charges listed per page | `pages:1398, 1423, 1450, 1475, 1515, 1540` | E2E-CONFIRMED |
 | **Docs Connect plan** | | |
-| Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1120, 1144, 1174, 1190, 1205, 1224, 1251, 1273, 1298` | E2E-CONFIRMED |
-| Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:130, 169, 194, 216, 337, 363` | E2E-CONFIRMED |
-| Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:108, 133, 149, 166, 187, 207, 226` | E2E-CONFIRMED |
+| Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1125, 1149, 1179, 1195, 1210, 1229, 1256, 1278, 1303` | E2E-CONFIRMED |
+| Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:135, 174, 199, 221, 342, 368` | E2E-CONFIRMED |
+| Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:110, 135, 151, 168, 189, 209, 228` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
-| Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:137, 159, 176, 206, 225, 244, 272, 293, 307` | E2E-CONFIRMED |
-| Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:152, 187, 217, 247, 264, 282, 304` | E2E-CONFIRMED |
+| Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
+| Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
-| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:157, 198, 233, 250, 270, 304, 341, 421, 450, 494, 518, 543, 567, 595, 621, 647, 670, 686, 701` | E2E-CONFIRMED |
-| Without payment details to the wallet | `access:103` | E2E-CONFIRMED |
+| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 571, 599, 625, 651, 674, 690, 705` | E2E-CONFIRMED |
+| Without payment details to the wallet | `access:107` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
-| Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:194, 207, 220, 233, 246` | E2E-CONFIRMED |
-| Sidebar of two pages; read-only wallet; hidden pages back to the tariff page | `access:317, 350, 374` | E2E-CONFIRMED |
+| Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:196, 209, 222, 235, 248` | E2E-CONFIRMED |
+| Sidebar of two pages; read-only wallet; hidden pages back to the tariff page | `access:321, 354, 378` | E2E-CONFIRMED |
 | Not-paid admin finishes the checkout return; other pages lead to the tariff plan | `packages/shared/routes/Route.private.payments.test.tsx:157, 168` | UNIT-CONFIRMED |
 | Payment gate on the server | `server`, "Payment gate while the portal is not paid"; "Tariff state of a portal" | SERVER-SPEC |
 | **Payments on a server installation** | | |
-| Enterprise and Developer license states; Community Edition | `payments.spec.ts:113-406` | E2E-CONFIRMED |
+| Enterprise and Developer license states; Community Edition | `payments.spec.ts:115-408` | E2E-CONFIRMED |
 | Trial and enterprise views, license upload and activation, sales contact | `packages/shared/pages/Payments/Standalone/Standalone.test.tsx:67-141` | UNIT-CONFIRMED |
 | Upgrade page of Community Edition | `packages/shared/pages/Payments/Bonus/Bonus.test.tsx:17, 29, 44, 66` | UNIT-CONFIRMED |
 | Single tariff of a self-hosted installation | `server`, "Single tariff of a self-hosted installation" | SERVER-SPEC |
@@ -131,8 +131,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | The Docs Connect service: tenant, trial, statistics, settings, preview, its own plan panel | Owned by `docs-connect` | `docs-connect.spec.ts`; `docs-connect-settings.spec.ts`; `docs-connect-buy-plan.spec.ts` |
 | AI spending limit reached in the chat | Owned by the change `ai-chat-agents-design` | `ai-chat-service-limit.spec.ts` |
-| No AI request on a portal with AI switched off | Owned by the change `ai-chat-agents-design` | `ai-services-disabled.spec.ts:133, 157` |
-| Billing entry of the profile menu | Owned by `app-shell` | `access:577, 591` |
+| No AI request on a portal with AI switched off | Owned by the change `ai-chat-agents-design` | `ai-services-disabled.spec.ts:137, 161` |
+| Billing entry of the profile menu | Owned by `app-shell` | `access:581, 595` |
 | Upgrade path dialog of the dashboard | Owned by `dashboard` | `packages/shared/dialogs/upgrade-path-dialog/UpgradePathDialog.test.tsx` |
-| Admin limit warning when inviting | Owned by `invitations` | `invite-quota-warning-dialog.spec.ts:141` |
+| Admin limit warning when inviting | Owned by `invitations` | `invite-quota-warning-dialog.spec.ts:145` |
 | The administrators count read-only and the storage switch behind a dialog in the grace period | Shown by the ui-kit billing pages; no client test | the `@onlyoffice/apps-ui-kit` billing module |

@@ -28,15 +28,15 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Room links block only for non-private Public, Custom and Form filling rooms, with `EditAccess`, not for templates, not while searching | `Members:173-178, 499-502` | CODE-ONLY |
 | Viewer of a Public room gets no links block | `Members:175` (`security.EditAccess`) | CODE-ONLY |
 | **Creating the first link** | | |
-| File without links: `Common:CreateAndCopy` row; activating creates, lists and copies the link | `share-panel-list.spec.ts:116-134`; `useShare:164-210, 595-606` | E2E-CONFIRMED |
-| Create row is a Tab stop pressed by Enter; the new row takes the focus | `share-panel-list.spec.ts:136-171`; `packages/shared/components/share/hooks/__tests__/useShare.focus.test.tsx:104, 136` | E2E-CONFIRMED |
+| File without links: `Common:CreateAndCopy` row; activating creates, lists and copies the link | `share-panel-list.spec.ts:120-138`; `useShare:164-210, 595-606` | E2E-CONFIRMED |
+| Create row is a Tab stop pressed by Enter; the new row takes the focus | `share-panel-list.spec.ts:140-175`; `packages/shared/components/share/hooks/__tests__/useShare.focus.test.tsx:104, 136` | E2E-CONFIRMED |
 | Room without a link: `Files:CreateNewLink` row, link created, copied, `Files:LinkSuccessfullyCreatedAndCopied` | `Members:125-151, 275-299` | CODE-ONLY |
 | Creation failure: server message as error toast, list emptied back | `useShare:186-203` | CODE-ONLY |
 | **Default access of a new link** | | |
 | Read by default; FFR form Filling; other form Editing else Filling; FFR folder Filling | `service:86-139` | CODE-ONLY |
 | **Default audience of a new link** | | |
 | File/folder link internal only from the default internal-link setting | `service:146-261` (`internal` argument), `packages/client/src/pages/Home/InfoPanel/Body/views/Share/index.tsx:142` | CODE-ONLY |
-| Default on: the created file link is requested with `internal: true` | `external-sharing-share-panel.spec.ts:160-214` (the run also has documents restricted) | E2E-CONFIRMED |
+| Default on: the created file link is requested with `internal: true` | `external-sharing-share-panel.spec.ts:164-218` (the run also has documents restricted) | E2E-CONFIRMED |
 | Room link from Members: an additional one internal when restricted or by default, the first one by default only, never internal in a Public room | `packages/client/src/pages/Home/InfoPanel/Body/views/Members/index.tsx:175-187` | CODE-ONLY |
 | Public room links always for anyone on the server side | `../server/openspec/specs/shared-links/spec.md`, "A fixed \"who has access\" value silently skips the update" | SERVER-SPEC |
 | **Adding more links and the link limit** | | |
@@ -44,8 +44,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | The limits themselves | `../server/openspec/specs/shared-links/spec.md`, "Link count limits" | SERVER-SPEC |
 | **Contents of a link row** | | |
 | Title, copy button, expiration line, audience and access selectors, actions menu; locked mark for a password | `LinkRow:159-240` | CODE-ONLY |
-| File with a link is listed | `share-panel-list.spec.ts:228-246` | E2E-CONFIRMED |
-| Copy button is a Tab stop and copies once per activation | `share-panel-list.spec.ts:173-226`; `packages/shared/components/share/sub-components/LinkTitle.tsx:58-63` | E2E-CONFIRMED |
+| File with a link is listed | `share-panel-list.spec.ts:232-250` | E2E-CONFIRMED |
+| Copy button is a Tab stop and copies once per activation | `share-panel-list.spec.ts:177-230`; `packages/shared/components/share/sub-components/LinkTitle.tsx:58-63` | E2E-CONFIRMED |
 | Audience selector static without `canEditInternal`; access selector static with one option | `packages/shared/components/share/sub-components/LinkTypeSelector.tsx:80-82`; `AccessRightSelector.tsx:80-94` | CODE-ONLY |
 | **Access offered for a link** | | |
 | Only `availableShareRights` (primary list for the primary link); file labels vs room labels with descriptions | `helpers:115-200, 245-310`; `packages/shared/components/share/Share.helpers.test.ts:63, 78, 149` | UNIT-CONFIRMED |
@@ -56,9 +56,9 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Filling access for a form outside the rooms** | | |
 | Filling outside the rooms opens the form sharing panel; the change runs on its confirmation | `useShare:335-348`; `packages/client/src/components/panels/ShareFormPanel/index.js:52-76` | CODE-ONLY |
 | **A current access that is no longer available** | | |
-| Kept selected and disabled in the row | `share-link-revoked-access.spec.ts:231-275`; `helpers:245-283`; `packages/shared/components/share/Share.helpers.test.ts:92, 104, 116, 132, 160` | E2E-CONFIRMED |
-| Settings panel: selected and disabled, `Common:RoleForLinkNotAvailable`, Save disabled | `share-link-revoked-access.spec.ts:146-200`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:244, 263, 279` | E2E-CONFIRMED |
-| Picking an available role enables Save | `share-link-revoked-access.spec.ts:202-229`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:262` | E2E-CONFIRMED |
+| Kept selected and disabled in the row | `share-link-revoked-access.spec.ts:235-279`; `helpers:245-283`; `packages/shared/components/share/Share.helpers.test.ts:92, 104, 116, 132, 160` | E2E-CONFIRMED |
+| Settings panel: selected and disabled, `Common:RoleForLinkNotAvailable`, Save disabled | `share-link-revoked-access.spec.ts:150-204`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:244, 263, 279` | E2E-CONFIRMED |
+| Picking an available role enables Save | `share-link-revoked-access.spec.ts:206-233`; `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:262` | E2E-CONFIRMED |
 | Form filling room: the panel always selects Form filling | `packages/shared/dialogs/EditLinkPanel/index.tsx:210-217` | CODE-ONLY |
 | **Link expiration in the row** | | |
 | Menu 12 hours / 1 day / 7 days / Unlimited / Custom; `Common:NoTimeLimit` without `canEditExpirationDate` | `packages/shared/components/share/sub-components/LinkExpiration.tsx:68-79`; `ExpiredComboBox.tsx:75-171`; `helpers:331-381`; `packages/shared/components/share/Share.helpers.test.ts:50` (digits of the period labels) | CODE-ONLY |
@@ -68,8 +68,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Copies the address; `Common:LinkCopiedToClipboard` naming audience, access, password, restriction, expiration | `helpers:536-627` | CODE-ONLY |
 | Expired link: nothing copied, `Common:LinkExpired` | `useShare:436-440`; `LinkRow:189-193` | CODE-ONLY |
 | **Copying the shared link from the file list** | | |
-| Quick button and `Common:CopySharedLink` copy the primary link with the toast and the manage link | `packages/client/src/HOCs/withQuickButtons.js:105-134`; `actions:324-377, 739-785`; `shared-with-me.spec.ts:313` | E2E-CONFIRMED |
-| Toast link opens the info panel on the item | `shared-with-me.spec.ts:366`; `packages/client/src/store/contextOptionsStore/headerOptions.helpers.ts:196-206`; `helpers:514-534` | E2E-CONFIRMED |
+| Quick button and `Common:CopySharedLink` copy the primary link with the toast and the manage link | `packages/client/src/HOCs/withQuickButtons.js:105-134`; `actions:324-377, 739-785`; `shared-with-me.spec.ts:317` | E2E-CONFIRMED |
+| Toast link opens the info panel on the item | `shared-with-me.spec.ts:370`; `packages/client/src/store/contextOptionsStore/headerOptions.helpers.ts:196-206`; `helpers:514-534` | E2E-CONFIRMED |
 | Expired primary link refused from the context menu | `actions:331-335, 751-754` | CODE-ONLY |
 | **Link actions menu** | | |
 | Link settings, Copy shared link, Embed, then Revoke (`canRevoke`) or Delete | `useShare:473-529`; `MembersLinkRow:146-210` | CODE-ONLY |
@@ -90,22 +90,22 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Enter on a control stays with the control; Enter with nothing focused saves | `packages/shared/dialogs/EditLinkPanel/EditLinkPanel.test.tsx:328, 343` | UNIT-CONFIRMED |
 | **External links blocked by the administrator** | | |
 | Restricted area: rooms for items under Rooms, documents otherwise | `packages/client/src/store/FilesSettingsStore.ts:276-304` | CODE-ONLY |
-| `Common:BlockedByAdmin`, no expiration line, static access, menu Copy link + Delete/Revoke | `external-sharing-share-panel.spec.ts:222-291`; `external-sharing-rooms.spec.ts:293-327`; `LinkRow:166-229`; `useShare:473-496` | E2E-CONFIRMED |
-| Label kept when existing links are allowed | `external-sharing-share-panel.spec.ts:297-333` | E2E-CONFIRMED |
-| Rooms-only restriction leaves My documents links unmarked | `external-sharing-rooms.spec.ts:369-441` | E2E-CONFIRMED |
+| `Common:BlockedByAdmin`, no expiration line, static access, menu Copy link + Delete/Revoke | `external-sharing-share-panel.spec.ts:226-295`; `external-sharing-rooms.spec.ts:297-331`; `LinkRow:166-229`; `useShare:473-496` | E2E-CONFIRMED |
+| Label kept when existing links are allowed | `external-sharing-share-panel.spec.ts:301-337` | E2E-CONFIRMED |
+| Rooms-only restriction leaves My documents links unmarked | `external-sharing-rooms.spec.ts:373-445` | E2E-CONFIRMED |
 | **Copying a blocked link** | | |
-| Room quick button and context menu refused with `Common:LinkBlockedByAdminWarning` | `external-sharing-rooms.spec.ts:452, 478` | E2E-CONFIRMED |
-| File inside a restricted room, quick button and context menu | `external-sharing-rooms.spec.ts:517, 542` | E2E-CONFIRMED |
+| Room quick button and context menu refused with `Common:LinkBlockedByAdminWarning` | `external-sharing-rooms.spec.ts:456, 482` | E2E-CONFIRMED |
+| File inside a restricted room, quick button and context menu | `external-sharing-rooms.spec.ts:521, 546` | E2E-CONFIRMED |
 | From the link row; copied as usual when existing links are allowed | `useShare:436-470`; `MembersLinkRow:304-310`; `FilesSettingsStore.ts:296-304` | CODE-ONLY |
 | **New links while external sharing is restricted** | | |
-| "Anyone with the link" disabled with `Common:ExternalLinksDisabledByAdmin` (row) | `external-sharing-share-panel.spec.ts:134-158`; `LinkRow:99-113` | E2E-CONFIRMED |
+| "Anyone with the link" disabled with `Common:ExternalLinksDisabledByAdmin` (row) | `external-sharing-share-panel.spec.ts:138-162`; `LinkRow:99-113` | E2E-CONFIRMED |
 | Same in the settings panel | `EditLinkPanel:163-175` | CODE-ONLY |
-| No add button in a restricted Public room | `external-sharing-rooms.spec.ts:329-366`; `Members:190-192` | E2E-CONFIRMED |
-| No creation for a file inside a Public room when existing links are blocked | `external-sharing-share-panel.spec.ts:336-388`; `useShare:547-550, 596` | E2E-CONFIRMED |
-| Restriction bar `Common:ExternalLinksDisabledForGuests` for a room with external links; absent for a documents-only restriction | `external-sharing-rooms.spec.ts:254-291`; `Members:227-242` | E2E-CONFIRMED |
+| No add button in a restricted Public room | `external-sharing-rooms.spec.ts:333-370`; `Members:190-192` | E2E-CONFIRMED |
+| No creation for a file inside a Public room when existing links are blocked | `external-sharing-share-panel.spec.ts:340-392`; `useShare:547-550, 596` | E2E-CONFIRMED |
+| Restriction bar `Common:ExternalLinksDisabledForGuests` for a room with external links; absent for a documents-only restriction | `external-sharing-rooms.spec.ts:258-295`; `Members:227-242` | E2E-CONFIRMED |
 | **Public rooms while external sharing is restricted for rooms** | | |
-| Public room type disabled in the create-room dialog; not for a documents-only restriction | `external-sharing-rooms.spec.ts:165, 209`; `packages/client/src/components/dialogs/CreateEditRoomDialog/sub-components/RoomTypeList/index.tsx:98, 207, 222`; `packages/client/src/components/GlobalEvents/CreateRoomEvent.tsx:396-397` | E2E-CONFIRMED |
-| Restricted badge on a Public room with external links | `external-sharing-rooms.spec.ts:134-163`; `packages/shared/utils/getRoomBadgeUrl.tsx:94`; `packages/client/src/HOCs/withFileActions.js:395-405` | E2E-CONFIRMED |
+| Public room type disabled in the create-room dialog; not for a documents-only restriction | `external-sharing-rooms.spec.ts:169, 213`; `packages/client/src/components/dialogs/CreateEditRoomDialog/sub-components/RoomTypeList/index.tsx:98, 207, 222`; `packages/client/src/components/GlobalEvents/CreateRoomEvent.tsx:396-397` | E2E-CONFIRMED |
+| Restricted badge on a Public room with external links | `external-sharing-rooms.spec.ts:138-167`; `packages/shared/utils/getRoomBadgeUrl.tsx:94`; `packages/client/src/HOCs/withFileActions.js:395-405` | E2E-CONFIRMED |
 | **Opening a room link in the browser** | | |
 | Key validated; Ok shows contents, signed-in user taken to the room; Invalid/Expired error page; ExternalAccessDenied to sign-in with return | `packages/client/src/pages/PublicRoom/index.js:70-139`; `packages/client/src/store/PublicRoomStore.ts:371-409` | CODE-ONLY |
 | Password form: empty refused, wrong password `Common:IncorrectPassword`, success continues | `packages/shared/pages/PublicRoom/PublicRoomPasswordForm/PublicRoomPasswordForm.test.tsx:110, 123, 147, 173`; `packages/client/src/pages/PublicRoom/sub-components/RoomPassword.js:40` | UNIT-CONFIRMED |

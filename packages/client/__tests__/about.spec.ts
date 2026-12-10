@@ -48,8 +48,12 @@ import { settingsAuth } from "@docspace/shared/__mocks__/handlers/settings/setti
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { PAID_NOW } from "./helpers/billing";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * About this program, on a server and on SaaS.

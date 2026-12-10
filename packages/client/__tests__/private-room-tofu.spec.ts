@@ -49,7 +49,7 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
 import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
 
 const ROOM_ID = 9450;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
@@ -96,7 +96,7 @@ test.describe("Private room — member key checked on upload", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,

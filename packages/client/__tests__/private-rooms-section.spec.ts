@@ -67,12 +67,17 @@ import {
 } from "@docspace/shared/__mocks__/e2e";
 import { http } from "msw";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip } from "./helpers/tour";
 import {
   bootstrapEncryption,
   completeKeySetup,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9500;
 /** The pending flag of the Rooms tour, packages/client/src/store/RoomsTourStore.ts */
@@ -2099,7 +2104,7 @@ test.describe("Private section — key state indicator", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await bootstrapEncryption(page, mockRequest, baseUrl);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
     return passphrase;
@@ -2160,7 +2165,7 @@ test.describe("Private section — key state indicator", () => {
     baseUrl,
   }) => {
     test.slow();
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     await navigateInApp(
       page,
@@ -2365,7 +2370,7 @@ test.describe("Private section — a new file with a locked key", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await bootstrapEncryption(page, mockRequest, baseUrl);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,
@@ -2428,7 +2433,7 @@ test.describe("Private section — a new file with a locked key", () => {
 
   test("Default name of a new file", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
     await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,

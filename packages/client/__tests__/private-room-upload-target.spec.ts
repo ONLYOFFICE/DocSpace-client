@@ -55,8 +55,12 @@ import {
 import { isDSE3Format } from "@docspace/shared/services/encryption/streaming-encryption";
 import { http } from "msw";
 import type { Locator, Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9470;
 const ROOM_TITLE = "Private Test Room";
@@ -106,7 +110,7 @@ const openPrivateRoomWithKey = async (
   roomUrl = `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
   withAppOff = false,
 ) => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
@@ -618,11 +622,10 @@ const openListOfRooms = async (
         ),
     ),
   );
-  if (view === "tile") {
-    await page.addInitScript(() =>
-      window.localStorage.setItem("viewAs", "tile"),
-    );
-  }
+  await page.addInitScript((tile) => {
+    if (tile) window.localStorage.setItem("viewAs", "tile");
+    else window.localStorage.removeItem("viewAs");
+  }, view === "tile");
 
   const [url, title] =
     list === "private"

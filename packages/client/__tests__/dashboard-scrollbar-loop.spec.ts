@@ -39,7 +39,8 @@ import {
   TypeSettings,
   selfByTypeHandler,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 // Bug 85087. While its scrollbar is shown, the ui-kit Scrollbar pulls the
 // scroller under it 1px further than the scrollbar is wide whenever the zoom
@@ -61,7 +62,8 @@ const WIDTH = 645;
 const TALL = 6000;
 
 // The 1px over-compensation only happens at a zoom level other than 1.
-test.use({ deviceScaleFactor: 2 });
+test.use({ sharedContextOptions: { deviceScaleFactor: 2 }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 type TLayoutState = { overflowY: string; width: number };
 

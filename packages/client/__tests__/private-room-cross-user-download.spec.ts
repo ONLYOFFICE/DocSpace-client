@@ -54,8 +54,12 @@ import { unzipSync } from "fflate";
 import type { Download, Locator, Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const BOB_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ALICE_ID = "11111111-1111-1111-1111-111111111111";
@@ -112,7 +116,7 @@ async function openReportsRoom(
   baseUrl: string,
   seeds: Seed[],
 ) {
-  const { keysHandle: bobKeysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle: bobKeysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
@@ -286,7 +290,7 @@ test.describe("Private room — cross-user file exchange", () => {
     baseUrl,
   }) => {
     const { keysHandle: bobKeysHandle, passphrase: bobPassphrase } =
-      await bootstrapEncryption(page, mockRequest, baseUrl);
+      await seedEncryptionKey(page, mockRequest, baseUrl);
     const bobServerKey = bobKeysHandle.getKeys()[0];
     expect(bobServerKey).toBeDefined();
     const bobPublicKeyB64 = bobServerKey.publicKey;

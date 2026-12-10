@@ -24,12 +24,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Metadata templates page** | | |
-| Create, rename, delete after confirmation, show a hidden template again | `mt:84, 180, 237, 259` | E2E-CONFIRMED |
+| Create, rename, delete after confirmation, show a hidden template again | `mt:88, 184, 241, 263` | E2E-CONFIRMED |
 | Columns of the list | `tpl/sub-components/TableView/TableHeader.tsx` | CODE-ONLY |
 | Templates are managed by a DocSpace admin only | `server`, "Creating a metadata template"; "Updating a metadata template"; "Deleting a metadata template"; `../server/products/ASC.Files/Core/Core/Metadata/MetadataService.cs` (`DemandTemplateManagementAsync`) | SERVER-SPEC |
 | **Editing a template** | | |
-| Taken field name, repeated option | `mt:147` | E2E-CONFIRMED |
-| Field deletion confirmed on save | `mt:180` | E2E-CONFIRMED |
+| Taken field name, repeated option | `mt:151` | E2E-CONFIRMED |
+| Field deletion confirmed on save | `mt:184` | E2E-CONFIRMED |
 | Name taken ignoring case, `System` held back, at least one field, unique non-empty options, Save needs a change | `tpl/__tests__/utils.test.ts:168, 186, 402, 412, 416, 473, 489` | UNIT-CONFIRMED |
 | Reordering, new positions sent | `tpl/__tests__/utils.test.ts:113, 325, 425-437` | UNIT-CONFIRMED |
 | A partial write is reported and the list reloaded; the last field is never left alone to delete | `tpl/__tests__/utils.test.ts:207, 244, 261` | UNIT-CONFIRMED |
@@ -42,34 +42,34 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | The write right on the server | `server`, "The right to write the metadata of an entry" | SERVER-SPEC |
 | **Metadata of an entry** | | |
 | Visible templates with fields sorted by name; empty state | `view/__tests__/utils.test.ts:156, 185` | UNIT-CONFIRMED |
-| Removing a template after confirmation | `mip:255` | E2E-CONFIRMED |
+| Removing a template after confirmation | `mip:259` | E2E-CONFIRMED |
 | Re-read on the server's update event | `view/hooks/useEntryMetadata.ts:103-115`; `server`, "Clients are told about metadata changes" | CODE-ONLY |
 | **Adding a template and its values** | | |
-| Adding from the empty state with values; editing values; fractional number refused | `mip:112, 203` | E2E-CONFIRMED |
+| Adding from the empty state with values; editing values; fractional number refused | `mip:116, 207` | E2E-CONFIRMED |
 | Only unassigned templates with fields, searchable | `view/__tests__/utils.test.ts:196, 208` | UNIT-CONFIRMED |
 | Whole numbers within the safe range; only changed values sent; date kept as the UTC day | `view/__tests__/utils.test.ts:321, 328, 339, 350`; `shared:67, 84, 96` | UNIT-CONFIRMED |
 | Empty list: admin led to the settings, others told to ask an admin | `view/sub-components/TemplatePanel/TemplateList.tsx` | CODE-ONLY |
 | **Custom fields** | | |
-| Adding with a taken name refused; renaming | `mip:291, 353` | E2E-CONFIRMED |
+| Adding with a taken name refused; renaming | `mip:295, 357` | E2E-CONFIRMED |
 | At most 50; case-only rename refused; rename as removal plus write | `view/__tests__/utils.test.ts:178, 407, 436` | UNIT-CONFIRMED |
 | Limit on the server | `server`, "Limits and dictionary of the custom fields" | SERVER-SPEC |
 | **Applying a template to the content** | | |
-| Conflict choice sent; progress; turned off without asking | `mip:408, 472, 508` | E2E-CONFIRMED |
+| Conflict choice sent; progress; turned off without asking | `mip:412, 476, 512` | E2E-CONFIRMED |
 | Run shown on its templates, bar full only on success, outcome of a launched run | `view/__tests__/utils.test.ts:482, 490, 503` | UNIT-CONFIRMED |
 | Done or failed toast | `view/hooks/useMetadataCascade.ts:57-76` | CODE-ONLY |
 | The cascade on the server | `server`, "Cascade of a template over the content of a folder" | SERVER-SPEC |
 | **Filtering by metadata** | | |
-| Text and choice; number comparison with a fraction refused; chip removal; deleted option dropped from a link; empty state; kept while searching | `mf:108, 168, 209, 229, 250, 280` | E2E-CONFIRMED |
+| Text and choice; number comparison with a fraction refused; chip removal; deleted option dropped from a link; empty state; kept while searching | `mf:112, 172, 213, 233, 254, 284` | E2E-CONFIRMED |
 | Operators per type; deleted fields and options dropped; chips; shown only with a filterable template or a set filter | `filter/__tests__/utils.test.ts:97, 181, 223, 313, 340, 386` | UNIT-CONFIRMED |
 | Not offered in public rooms, third-party, private folders and unsupported roots | `packages/client/src/pages/Home/Section/Filter/index.js:276-280` | CODE-ONLY |
 | Sections the server takes or refuses | `server`, "Sections that take or refuse the metadata filter" | SERVER-SPEC |
 | **Filling metadata with AI** | | |
-| Hidden while no model is ready; filling; undo by field and keyboard; suggesting custom fields; opening from the tab | `mai:128, 143, 192, 227, 254, 271` | E2E-CONFIRMED |
+| Hidden while no model is ready; filling; undo by field and keyboard; suggesting custom fields; opening from the tab | `mai:134, 149, 198, 233, 260, 277` | E2E-CONFIRMED |
 | Files only; filling only with fields; hidden where AI cannot read or write | `ai/__tests__/utils.test.ts:147, 155, 164` | UNIT-CONFIRMED |
 | Undo, redo and Ctrl+Z handling | `ai/__tests__/utils.test.ts:317, 348`; `ai/__tests__/useUndoHistory.test.ts:44-100` | UNIT-CONFIRMED |
 | The AI routes on the server | `../server/openspec/specs/ai-agents/spec.md`, "Metadata values filled from a file"; "Metadata fields proposed for a file"; "The model and the failures of the metadata routes"; `../server/common/ASC.AI.Chat/app/controllers/metaController.ts` (`fill`, `generate`) | SERVER-SPEC |
 | **AI refusals** | | |
-| Admin led to the model assignment; regular user asked to contact the Full admin; unexpected error; limit reached | `mai:295, 325, 344, 404, 414` | E2E-CONFIRMED |
+| Admin led to the model assignment; regular user asked to contact the Full admin; unexpected error; limit reached | `mai:301, 331, 350, 406, 416` | E2E-CONFIRMED |
 | Missing model told apart; each refusal explained; spending limit, empty wallet and provider credits told apart | `ai/__tests__/utils.test.ts:474, 480, 493, 513, 539` | UNIT-CONFIRMED |
 
 ## Left out of the spec

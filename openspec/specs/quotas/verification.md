@@ -19,7 +19,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Claim | Source | Status |
 |---|---|---|
 | **Storage management page** | | |
-| Page loads its data, creation date and the room quota switch shown | `packages/client/__tests__/ai-services-disabled.spec.ts:119` | E2E-CONFIRMED |
+| Page loads its data, creation date and the room quota switch shown | `packages/client/__tests__/ai-services-disabled.spec.ts:123` | E2E-CONFIRMED |
 | Active users, region on SaaS, used and total storage, sections diagram | `sm/index.js:79-90`; `sm/MainInfo.js:56-64`; `sm/StorageSpaceUsed.js:121-168`; `sm/sub-components/Diagram.js` | CODE-ONLY |
 | Recalculation started when never done, busy while the server runs it, page reloaded when it ends, error shown | `packages/client/src/store/__tests__/StorageManagement.test.ts:141, 163, 179` | UNIT-CONFIRMED |
 | Recalculate button busy and started by hand | `sm/sub-components/RecalculateButton.js:59-98` | CODE-ONLY |

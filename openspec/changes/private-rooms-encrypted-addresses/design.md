@@ -73,6 +73,14 @@ buildtools: the Lua block in `config/nginx/onlyoffice.conf` sets
 the strict policy from the cache key `csp:<host>:private`. The same block is
 copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
 
+Implemented on the paired branches: server `fbd846966b` (section root
+address), `cd7504e8c0` (`share/encrypted`), `7f56e63df3` (`@encrypted`),
+`c9d994c8e0` (`settings/external/encrypted`), `5ff1f96091` (proxy policy
+test) and `c4a558817a` (checks); buildtools `6b39ecc061` (both paths in the
+Lua rule). A CodeGraph sync after them finds `[HttpGet("@encrypted")]`,
+`[HttpPut("settings/external/encrypted")]`, `PrivateLinkPath =
+"share/encrypted"` and `encrypted-rooms/{id}/filter?folder={id}`.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -142,8 +150,11 @@ copied into `install/docker/build/entrypoints/docker-standalone-entrypoint.sh`.
 5. **The server renames without aliases.** `@private` and
    `settings/external/private` were added in 4.1 and no release has them,
    so an alias would only carry dead routes into 4.1. The paired server
-   change also renames the server tests in `08_Private/ExternalLinks/*` and
-   regenerates `files_2.0.json` and the C# SDK.
+   change also renames the server tests in `08_Private/ExternalLinks/*`.
+   It leaves `files_2.0.json`, `sdk/docspace-api-spec` and the SDKs to the
+   next regular regeneration: a fresh emission renames the two routes and
+   nothing else of this change, but also carries other branches' pending
+   documentation. Until then the server tests call `@encrypted` raw.
 
 6. **The literals change in place.** Every site that spells a section
    address is changed to the new spelling where it stands, without new

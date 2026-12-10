@@ -45,6 +45,7 @@ import {
   freeQuotaHandler,
   quotaHandler,
   rootHandler,
+  roomTagsHandler,
   selfActivationStatusHandler,
   selfByTypeHandler,
   settingsHandler,
@@ -727,6 +728,7 @@ test.describe("Dashboard card of private rooms", () => {
       selfByTypeHandler(TEST_PORT, userType),
       selfActivationStatusHandler(TEST_PORT, null, false, true),
       rootHandler(TEST_PORT),
+      roomTagsHandler(TEST_PORT),
     );
     await openDashboard(page, baseUrl, DESKTOP);
   };

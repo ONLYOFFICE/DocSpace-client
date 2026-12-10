@@ -249,7 +249,6 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-
   const isMediaViewer = request.nextUrl.pathname === "/media-viewer";
 
   if (request.nextUrl.pathname.includes("public-room") || isMediaViewer) {

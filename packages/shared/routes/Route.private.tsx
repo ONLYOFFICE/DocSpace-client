@@ -314,7 +314,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       !isInvoicesUrl &&
       !isBackupUrl &&
       !isPortalDeletionUrl &&
-      !location.pathname.includes("wallet")
+      !pathname.includes("wallet")
     ) {
       return (
         <Navigate

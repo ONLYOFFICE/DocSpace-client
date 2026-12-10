@@ -46,8 +46,13 @@ const LocationProbe = () => {
   return <span data-testid="pathname">{location.pathname}</span>;
 };
 
-const renderAt = (pathname: string, isAdmin: boolean) => {
+const renderAt = (
+  pathname: string,
+  isAdmin: boolean,
+  extra: Partial<PrivateRouteProps> = {},
+) => {
   const props = {
+    ...extra,
     isAdmin,
     isLoaded: true,
     isAuthenticated: true,
@@ -89,5 +94,13 @@ describe("PrivateRoute on a plugin tab address", () => {
 
   it("still lets a non-admin into a plugin page of the accounts section", () => {
     expect(renderAt("/accounts/p/crm", false).rendered()).toBe(true);
+  });
+
+  it("sends an admin of an unpaid portal to billing when the plugin tab key holds wallet", () => {
+    const view = renderAt("/portal-settings/security/p/wallet-sync", true, {
+      isNotPaidPeriod: true,
+    });
+
+    expect(view.pathname()).toBe("/billing/tariff-plan");
   });
 });

@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(mocks.search),
   useRouter: () => ({ replace: mocks.replace }),
-  usePathname: () => "/private",
+  usePathname: () => "/encrypted-rooms",
 }));
 vi.mock("@docspace/shared/utils/common", () => ({
   frameCallEvent: vi.fn(),
@@ -66,7 +66,7 @@ describe("Private pages keep the host opt-in", () => {
   it("Room opened after sorting", () => {
     renderInPrivateLayout(<RouteCapture />);
 
-    expect(route("/private/42")).toBe("/private/42?privateRooms=true");
+    expect(route("/encrypted-rooms/42")).toBe("/encrypted-rooms/42?privateRooms=true");
   });
 
   it("Room opened after sorting, through the host's navigateSection", () => {
@@ -77,7 +77,7 @@ describe("Private pages keep the host opt-in", () => {
     });
 
     expect(mocks.replace).toHaveBeenCalledWith(
-      "/private/archive?privateRooms=true",
+      "/encrypted-rooms/archive?privateRooms=true",
     );
   });
 
@@ -86,6 +86,6 @@ describe("Private pages keep the host opt-in", () => {
     root = createRoot(document.createElement("div"));
     act(() => root!.render(<RouteCapture />));
 
-    expect(route("/private/42")).toBe("/private/42?privateRooms=true");
+    expect(route("/encrypted-rooms/42")).toBe("/encrypted-rooms/42?privateRooms=true");
   });
 });

@@ -98,7 +98,7 @@ export default async function PrivateLayout({
 
     const proto = hdrs.get("x-forwarded-proto") || "https";
     const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "";
-    const pathname = hdrs.get(PATHNAME_HEADER) ?? "/private";
+    const pathname = hdrs.get(PATHNAME_HEADER) ?? "/encrypted-rooms";
 
     const returnParams = new URLSearchParams();
     for (const key of FORWARDED_PARAMS) {

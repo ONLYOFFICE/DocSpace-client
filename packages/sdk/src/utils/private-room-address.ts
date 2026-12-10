@@ -60,5 +60,5 @@ export async function getPrivateRoomAddress(
   else params.set("folder", String(folder.id));
   const query = params.toString();
 
-  return `/private/${roomId}${query ? `?${query}` : ""}`;
+  return `/encrypted-rooms/${roomId}${query ? `?${query}` : ""}`;
 }

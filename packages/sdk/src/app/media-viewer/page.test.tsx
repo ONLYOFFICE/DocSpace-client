@@ -124,7 +124,7 @@ describe("media-viewer page", () => {
   });
 
   test("shows the not-available view for a folder of a private room", async () => {
-    vi.mocked(getPrivateRoomAddress).mockResolvedValue("/private/19");
+    vi.mocked(getPrivateRoomAddress).mockResolvedValue("/encrypted-rooms/19");
 
     const element = await render();
 

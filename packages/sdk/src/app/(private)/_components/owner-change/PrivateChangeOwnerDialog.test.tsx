@@ -252,7 +252,7 @@ describe("PrivateChangeOwnerDialog", () => {
       userId: "me",
     });
     expect(mocks.toastr.success).toHaveBeenCalledWith("Common:YouLeftTheRoom");
-    expect(mocks.push).toHaveBeenCalledWith("/private?privateRooms=true");
+    expect(mocks.push).toHaveBeenCalledWith("/encrypted-rooms?privateRooms=true");
   });
 
   it("Leave after an owner change fails for another reason", async () => {

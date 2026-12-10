@@ -162,20 +162,12 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  if (request.nextUrl.pathname.includes("rooms")) {
+  // Before the `rooms` branch below, which /encrypted-rooms would also match.
+  const firstSegment = request.nextUrl.pathname.split("/")[1];
+  if (firstSegment === "encrypted-rooms" || firstSegment === "private") {
     requestHeaders.set(FILTER_HEADER, searchParams.toString());
 
-    return NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    });
-  }
-
-  if (request.nextUrl.pathname.startsWith("/private")) {
-    requestHeaders.set(FILTER_HEADER, searchParams.toString());
-
-    // CSP applied to /sdk/private/* only. We deliberately use 'unsafe-inline'
+    // CSP applied to /sdk/encrypted-rooms/* only. We deliberately use 'unsafe-inline'
     // instead of nonces in v1: Next 16's <Script strategy="beforeInteractive">
     // inlines its bootstrap with a server-side nonce that doesn't survive
     // rehydration cleanly (server prerender vs client mismatch). A nonce-CSP
@@ -216,9 +208,17 @@ export async function proxy(request: NextRequest) {
       "form-action 'self'",
     ].join("; ");
 
-    const response = NextResponse.next({
-      request: { headers: requestHeaders },
-    });
+    // Spec: private-rooms/sdk-surface, "Former SDK private addresses lead to the new ones for one release"
+    // shortcut: the `private` redirect serves 4.1 only; remove it after 4.1.
+    const formerAddress = request.nextUrl.clone();
+    formerAddress.pathname = formerAddress.pathname.replace(
+      /^\/private/,
+      "/encrypted-rooms",
+    );
+    const response =
+      firstSegment === "private"
+        ? NextResponse.redirect(formerAddress)
+        : NextResponse.next({ request: { headers: requestHeaders } });
     response.headers.set("Content-Security-Policy", csp);
     response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
     response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
@@ -238,6 +238,17 @@ export async function proxy(request: NextRequest) {
     response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     return response;
   }
+
+  if (request.nextUrl.pathname.includes("rooms")) {
+    requestHeaders.set(FILTER_HEADER, searchParams.toString());
+
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
 
   const isMediaViewer = request.nextUrl.pathname === "/media-viewer";
 
@@ -341,6 +352,8 @@ export const config = {
     "/ai-agents/:path*",
     "/rooms",
     "/rooms/:path*",
+    "/encrypted-rooms",
+    "/encrypted-rooms/:path*",
     "/private",
     "/private/:path*",
     "/archive",

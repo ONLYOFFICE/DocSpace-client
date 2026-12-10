@@ -96,7 +96,7 @@ const PrivateRoomsPageInner: React.FC<PrivateRoomsPageProps> = ({
 
   const openRoom = React.useCallback(
     (roomId: number | string) => {
-      router.push(privateRoute(`/private/${roomId}`));
+      router.push(privateRoute(`/encrypted-rooms/${roomId}`));
       return true;
     },
     [router, privateRoute],
@@ -157,7 +157,7 @@ const PrivateRoomsPageInner: React.FC<PrivateRoomsPageProps> = ({
               <RoomsEmptyView
                 isFiltered={false}
                 isArchive
-                roomsPath={privateRoute("/private")}
+                roomsPath={privateRoute("/encrypted-rooms")}
               />
             ) : (
               <EmptyPrivateRoomsList />

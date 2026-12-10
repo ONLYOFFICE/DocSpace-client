@@ -117,3 +117,15 @@ describe("Former section addresses lead to the section for one release", () => {
     expect(matchRoutes(routes, "/private-notes")).toBeNull();
   });
 });
+
+describe("The former address of the encryption tab leads to it for one release", () => {
+  it("Bookmark from before the change", () => {
+    expect(
+      redirectOf(
+        "/profile/keys-management?x=1#key",
+        "/profile/keys-management",
+        "/profile/encryption",
+      ),
+    ).toBe("/profile/encryption?x=1#key");
+  });
+});

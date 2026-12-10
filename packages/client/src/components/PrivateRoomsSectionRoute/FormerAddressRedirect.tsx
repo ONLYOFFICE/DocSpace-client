@@ -36,8 +36,8 @@
 import { Navigate, useLocation } from "react-router";
 
 /**
- * Sends a former encrypted rooms address to the same place under its new
- * prefix, with the query and the part after `#`.
+ * Sends a former encryption address to the same place under its new prefix,
+ * with the query and the part after `#`.
  * shortcut: serves the 4.1 release only; remove it with its routes after 4.1.
  */
 const FormerAddressRedirect = ({ from, to }: { from: string; to: string }) => {

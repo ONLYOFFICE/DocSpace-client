@@ -35,7 +35,7 @@ One task, one commit (`openspec/config.yaml`, "Commits").
 
 ## 7. Gate
 
-- [ ] 7.1 Confirm that `grep -rn -E "['\"\`]/private([/'\"\`?]|$)|share/private" packages --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --include='*.html'` lists only the redirect routes, the visitor-page pattern and their tests. Then run `pnpm test:pre-push` and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`
+- [x] 7.1 Confirm that `grep -rn -E "['\"\`]/private([/'\"\`?]|$)|share/private" packages --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --include='*.html'` lists only the redirect routes, the visitor-page pattern and their tests. Then run `pnpm test:pre-push` and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`
 
 ## Workflow follow-up
 

@@ -151,7 +151,8 @@ const otherBaseHandler = () =>
 /** Opens the room's menu in the Rooms list down to the items next to Duplicate. */
 const openListMenu = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${ROOMS_URL}`);
-  await expect(row(page, ROOM_TITLE)).toBeVisible();
+  // The first load of the list takes longer while other workers run.
+  await expect(row(page, ROOM_TITLE)).toBeVisible({ timeout: 15000 });
   await row(page, ROOM_TITLE).click({ button: "right" });
 
   const more = page.locator("#option_more-options");

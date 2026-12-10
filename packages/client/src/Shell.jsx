@@ -778,13 +778,23 @@ const Shell = ({ page = "home", ...rest }) => {
   }, [isLoaded]);
 
   // Spec: knowledge-base-from-room, "An operation found on load". Only the
-  // users who may make a knowledge base have an operation to pick up.
+  // users who may make a knowledge base have an operation to pick up, and
+  // only where AI may be used: the route is behind `[AiFeature]`, and an
+  // unpaid portal sends no AI request at all (see `canUseAi` below).
   useEffect(() => {
     if (!isLoaded || !isAuthenticated || isFrame) return;
     if (!isAdmin && !isRoomAdmin) return;
+    if (isNotPaidPeriod || !aiServicesEnabled) return;
 
     resumeKnowledgeBaseCreation();
-  }, [isLoaded, isAuthenticated, isAdmin, isRoomAdmin]);
+  }, [
+    isLoaded,
+    isAuthenticated,
+    isAdmin,
+    isRoomAdmin,
+    isNotPaidPeriod,
+    aiServicesEnabled,
+  ]);
 
   // fix night mode for IOS firefox
   useEffect(() => {

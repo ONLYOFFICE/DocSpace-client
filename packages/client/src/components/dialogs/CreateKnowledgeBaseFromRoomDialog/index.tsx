@@ -208,6 +208,12 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
   const leftOut: TSourceFileRow[] = files
     .filter((file) => file.reason !== "None")
     .map(toRow);
+  // The server lists at most the first files of a room, so the headers count
+  // from its totals and the lists may hold fewer rows than they say.
+  const leftOutCount =
+    (summary?.skipped.unsupportedFormat ?? 0) +
+    (summary?.skipped.tooLarge ?? 0) +
+    (summary?.skipped.noAccess ?? 0);
 
   return (
     <ModalDialog
@@ -306,11 +312,11 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
                 </Text>
               ) : null}
 
-              {copied.length ? (
+              {summary.eligibleCount > 0 ? (
                 <SourceFilesGroup
                   title={t("Files:KnowledgeBaseFromRoomWillBeCopied")}
                   countText={t("Files:KnowledgeBaseFromRoomFilesCount", {
-                    count: copied.length,
+                    count: summary.eligibleCount,
                   })}
                   files={copied}
                   isOpenByDefault={false}
@@ -318,11 +324,11 @@ export const CreateKnowledgeBaseFromRoomDialog = ({
                 />
               ) : null}
 
-              {leftOut.length ? (
+              {leftOutCount > 0 ? (
                 <SourceFilesGroup
                   title={t("Files:KnowledgeBaseFromRoomWillNotBeCopied")}
                   countText={t("Files:KnowledgeBaseFromRoomFilesCount", {
-                    count: leftOut.length,
+                    count: leftOutCount,
                   })}
                   files={leftOut}
                   isOpenByDefault

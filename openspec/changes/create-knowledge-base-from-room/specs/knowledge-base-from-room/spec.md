@@ -62,8 +62,8 @@ summary or the creation operation.
 
 Choosing the action SHALL open a side panel that reads the summary of the room and names its files in two groups:
 "Will be copied", closed at first, and "Will not be copied", open at first, each file there with its reason. It SHALL
-show no file sizes. While the summary loads, the confirm button SHALL be disabled. Nothing SHALL be created before the
-user confirms.
+show no file sizes, and each group SHALL count the server's totals, not the listed files. While the summary loads, the
+confirm button SHALL be disabled. Nothing SHALL be created before the user confirms.
 
 #### Scenario: A mixed room
 
@@ -79,6 +79,11 @@ user confirms.
 
 - **WHEN** 105 files are left out
 - **THEN** "Will not be copied" lists 100 of them and a "Show more" that lists the other 5
+
+#### Scenario: More files than the summary lists
+
+- **WHEN** a room has 2500 indexable files and 1235 left out, and the summary lists only its first 1000 files, all of them left out
+- **THEN** "Will be copied" shows with 2500 files (`eligibleCount`) though none of them is listed, and "Will not be copied" with 1235 (the sum of `skipped`), listing the 1000 files the summary named
 
 #### Scenario: Loading the summary
 

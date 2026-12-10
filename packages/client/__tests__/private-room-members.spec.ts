@@ -247,7 +247,7 @@ test.describe("Private room — pending access", () => {
     });
 
     await navigateInApp(page, "/private/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -407,7 +407,7 @@ test.describe("Private room — member removal during uploads", () => {
       .toBe(1);
 
     await navigateInApp(page, "/private/filter");
-    const row = page.getByTestId("table-row-0");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await page.locator(".info-panel-toggle").click();
     await row.click();

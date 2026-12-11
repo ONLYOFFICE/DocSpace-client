@@ -62,7 +62,10 @@ The change MUST NOT be applied until all of the following hold:
    - if the launch scope is B2B: recovery and offboarding as well; since
      2026-11-16 the recovery is `private-rooms-admin-recovery`, archived.
 5. External penetration test performed on the crypto core and the private
-   room flows, with the summary published (stashed task #69).
+   room flows, with the summary published (stashed task #69). Where the
+   release carries the recovery key of `private-rooms-recovery-key-recipient`,
+   the test includes a cryptographer's review of the derivation of its key
+   pair and of the wrap format made for it (added 2026-12-11).
 6. Accessibility pass on the key dialogs and the private-room panels.
 7. A Document Server release implementing the encrypted-editing contract is
    named and exercised on staging.

@@ -349,6 +349,7 @@ export const messageActions = ({
             break;
           case InfoPanelView.infoDetails:
           case InfoPanelView.infoHistory:
+          case InfoPanelView.infoMetadata:
             setView(message.infoPanelTab);
             break;
           default:

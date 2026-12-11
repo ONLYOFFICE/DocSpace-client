@@ -103,6 +103,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:102, 110` | UNIT-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:93-169`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
+| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |

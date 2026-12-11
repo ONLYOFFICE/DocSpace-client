@@ -58,10 +58,14 @@ Out of scope, each owned by a later stage:
 
 Decisions that need a human:
 
-1. The scheme that derives the key pair from the 24 words has to be reviewed
-   by a cryptographer before the first key is created on any portal, because
-   it cannot be changed afterwards. design.md, decision 3, holds the scheme
-   proposed; task 3.1 is the review and blocks task 3.2.
+1. The scheme that derives the key pair from the 24 words is built from
+   published standards only, is checked against their test vectors and gets
+   an internal review before it is implemented (task 3.1, decided by the
+   owner on 2026-12-11). The review by an outside cryptographer does not
+   block development: it is a condition of general availability, added to
+   the external test of `private-rooms-release-gate` (its task 1.8). Until
+   that review a recovery key may be created on test stands and in beta
+   only. design.md, decision 3, holds the scheme.
 2. The stage-1 contract with the server is a draft both teams still have to
    agree on. The points it leaves open are listed in design.md, "Open
    Questions".

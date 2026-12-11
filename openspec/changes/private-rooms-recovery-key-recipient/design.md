@@ -150,53 +150,117 @@ that repository is not touched.
    without a sender by passing the wrong argument.
 2. **Layout and binding of version 3.** Magic `HPKE`, version `0x03`, suite
    `0x01`, encapsulated key (32), the maker's user id (16), ciphertext (48):
-   102 bytes. HPKE base mode. The info is the label
-   `docspace-dek-wrap-recovery-v3`, the byte `0x01` that follows the label in
-   version 2, the id of the recovery key (16) and the file id as 8 bytes: the
-   info of version 2 without its sender id. The maker's id is not part of the info: it is a hint, and a
-   base-mode wrap cannot prove its maker whatever is bound. The size check
-   becomes a lookup by version; both versions give 102 today. The server is
-   asked to check the length and the version byte only. Alternative: drop the
-   16 bytes of the maker. Rejected: the size would differ from version 2, and
-   the later audit of recoveries wants the hint.
-3. **Key derivation, proposed and not yet approved.** The 24 words are
-   validated and turned back into their 32 bytes of entropy; HKDF-SHA256 over
-   that entropy with an empty salt and the info `docspace-recovery-key-v1`
-   gives 32 bytes; `DeriveKeyPair` of DHKEM(X25519, HKDF-SHA256) (RFC 9180,
-   7.1.3) turns them into the key pair. The HPKE library already in the
-   bundle has `deriveKeyPair`. No password hash: the input is 256 random
-   bits, and a slow hash would need a salt that has nowhere to live. No
-   server value enters the derivation: the id of the key is assigned after
-   the public key is sent. Alternatives: the entropy as the private scalar
-   (no label, so the same words would give the same key in any other use);
-   Argon2id over the words with a fixed salt, as the personal recovery slot
-   does with a random one (binds the key to the text form of the words and
-   costs seconds for no gain); the BIP-39 seed (brings the optional BIP-39
-   passphrase into a scheme that must have none). The scheme is frozen by the
-   first key created with it, so the review of task 3.1 comes before task
-   3.2, and the known-answer vector of the spec is recorded only after it.
-   The review also confirms decision 2.
-4. **Three service functions, no state.** Generate a secret; register a key
-   from a secret (derive, send the public half, return the id and the
-   fingerprint); check a secret against the published key. Each derives the
-   key inside one call and erases the private bytes and its copy of the words
-   in a `finally`. None of them imports the secret storage, the device unlock
-   store or the passkey module. They live in a new module under
-   `packages/shared/services/encryption` and are not re-exported from
-   `lib-entry.ts`. The check takes the published key as an argument and sends
-   nothing. Alternative: a slot for the recovery key next to the personal
-   one. Rejected: it would give the key a lifetime beyond the operation.
-5. **The check of the secret compares public keys only.** The plan also asks
-   to open one stored wrap. Stage 1 cannot: no client writes a wrap for the
-   recovery key yet, and no route hands one out. That half of the check
-   belongs to the stage that adds those routes.
+   102 bytes, sent in the base64 of version 2. HPKE `mode_base` (0x00), no
+   PSK, KEM 0x0020 / KDF 0x0001 / AEAD 0x0002, which is what suite byte
+   `0x01` stands for. The info is, in this order: the ASCII label
+   `docspace-dek-wrap-v3` (20 bytes, no terminator, no length prefix), the
+   byte `0x01` that follows the label in version 2, the maker's user id
+   (16), the id of the recovery key (16), the file id as an unsigned 64-bit
+   big-endian integer greater than 0. That is 61 bytes, the info of version
+   2 under another label, inside the 64 bytes RFC 9180 (7.2.1) recommends.
+   Every id is 16 bytes in the order of the UUID's text form, as
+   `uuidToBytes` gives them, not the mixed order of a .NET
+   `Guid.ToByteArray()`. The AAD is empty; one seal, sequence number 0; the
+   ciphertext is the 32-byte file key and the 16-byte tag. The maker's id
+   is bound so that nobody who lacks the file key can alter it in a stored
+   wrap. It is still no proof of the maker: in base mode whoever knows the
+   file key can name anyone (this answers the former open question 8).
+   Opening takes the maker's id from the blob, and the ids of the key and
+   of the file from the caller. Version 3 gets functions of its own with
+   their own version check; the shared size constant and `inspectWrap` stay
+   as they are, since both ship in the library built for the Document
+   Server. The server is asked to check the length and the version byte
+   only. Alternatives: drop the 16 bytes of the maker (the size would
+   differ from version 2, and the later audit of recoveries wants the
+   hint); a table of sizes by version (it changes the order of the checks
+   in code that ships in the Document Server library, for no gain while
+   both sizes are 102); the label `docspace-dek-wrap-recovery-v3` of the
+   first draft (with the maker bound the info would be 70 bytes).
+3. **Key derivation, from published standards only.** The typed words are
+   normalised as `normalizeMnemonic` does today (NFKD, trim, lower case,
+   split on white space), validated, and turned back into the 32 bytes of
+   BIP-39 entropy, not the BIP-39 seed; the bits of the first word are the
+   high bits of byte 0. HKDF-SHA256, Extract then Expand (RFC 5869, section
+   2), takes that entropy as IKM, a salt of zero length, the 24 ASCII bytes
+   `docspace-recovery-key-v1` as info (no terminator, no length prefix) and
+   L = 32. Those 32 bytes are the `ikm` of `DeriveKeyPair` of DHKEM(X25519,
+   HKDF-SHA256), KEM 0x0020 (RFC 9180, 7.1.3); the key pair is its output
+   as it is. In the installed library `deriveKeyPair` works on the KEM
+   object (`DhkemX25519HkdfSha256`, or the `kem` of the suite), not on the
+   bare `X25519` primitive the code builds today, which refuses the call.
+   Turning words back into entropy is new code: `validateMnemonic` computes
+   the entropy and discards it, so one function is taken out of it and
+   `validateMnemonic` becomes a wrapper over that function. The HKDF step
+   repeats what `DeriveKeyPair` does inside and is kept: `DeriveKeyPair`
+   has no place for a label of ours, and RFC 9180 (9.2.3) forbids using its
+   `ikm` anywhere else. No password hash: the input is 256 random bits, and
+   a slow hash would need a salt that has nowhere to live. No server value
+   enters the derivation: the id of the key is assigned after the public
+   key is sent, and a value of the server adds nothing against the server.
+   Alternatives: the entropy as the private scalar (no label); Argon2id
+   over the words with a fixed salt, as the personal recovery slot does
+   with a random one (binds the key to the text form of the words and costs
+   seconds for no gain); the BIP-39 seed (brings the optional BIP-39
+   passphrase into a scheme that must have none). Every primitive is a
+   published standard; the composition and the labels are ours and are what
+   the reviews examine. The tests pin each step to its standard: the
+   24-word entries of the BIP-39 vectors (`vectors.json` of
+   trezor/python-mnemonic) for words and entropy, RFC 5869 A.1 to A.3 for
+   HKDF-SHA256, RFC 9180 A.1.1 (`ikmR` to `skRm` and `pkRm`, `ikmE` to
+   `skEm` and `pkEm`) for `DeriveKeyPair`, and the entry kem 32 / kdf 1 /
+   aead 2 / mode 0 of the CFRG `test-vectors.json` for a base-mode wrap of
+   this suite. The whole chain is pinned to one recorded known answer,
+   compared on the public key. The review ran the chain on the installed
+   libraries: the words of 32 bytes `0x7f` (`legal winner thank year wave
+   sausage worth useful` three times, the last word `title`) gave the
+   public key
+   `71b695224c645ca02105db6fb8d1e382b2fc0c12763c0909366045f432e5e314`;
+   task 3.2 confirms it before recording it. The scheme is version 1, named
+   in its label. A later version means a new recovery key: the portal
+   changes its key as a later stage of the plan provides, and the check of
+   a secret tries every version the client knows. A key made with a scheme
+   found wanting protected its files less well until it was changed; that
+   is why the internal review comes before any code of version 3 or of the
+   derivation, and why the outside review is a condition of general
+   availability (`private-rooms-release-gate`, task 1.8).
+4. **Two service functions, no state.** Create a key: generate the words,
+   derive the pair, send the public half, and return the words, the id and
+   the fingerprint once. Check a secret: take typed words and compare. No
+   function creates a key from words a caller supplies, so that a person's
+   own recovery phrase, the words of another portal or of a test stand
+   cannot become the key of a portal; the same words give the same key
+   everywhere, and one secret belongs to one portal. Neither function
+   needs the private half in this stage: creation takes the public key from
+   the derived pair and zeroes the private one at once. The module holds no
+   reference to key material after a call returns and zeroes, in a
+   `finally`, every buffer it created or got from the library (the entropy,
+   the output of HKDF, the bytes behind the private key object). The words
+   are a JavaScript string and cannot be zeroed; the module keeps no
+   reference to them. Copies inside the library and the engine are out of
+   reach, so erasing is best effort and is specified as such. Words and key
+   bytes never enter the text of an error or a log. The module imports
+   neither the secret storage, the device unlock store nor the passkey
+   module, and its errors live in a module of their own: the library built
+   for the Document Server exports everything of `errors.ts`. Alternative:
+   three functions with a separate "register from a secret". Rejected by
+   the internal review for the reason above.
+5. **The check of the secret compares public keys only.** It reports the
+   id and the fingerprint of the key it compared with. A match says that
+   the words belong to the key this browser was shown; it does not say
+   that other users are shown the same key, nor that any wrap exists or
+   opens. The plan also asks the check to open a real wrap; in stage 1 the
+   client writes none and no route serves one. A control wrap made at
+   creation and kept with the key record would let the check prove the id
+   and the format as well; it is put to the server team as open question 9.
 6. **The recovery key is read where the settings are already read.** The
    optional field is added to `TFilesSettings`; the client store keeps it and
    replaces it on the socket event, as it does for `privateRoomLinks`. The
    SDK, the editor and the management app get the type and no code: they need
    the key only when they wrap for it. A key whose state is not `active`, or
    whose public key is not 32 bytes, is kept for display and never reported
-   as usable, so that a state added later is not mistaken for an active key.
+   as active, so that a state added later is not mistaken for an active key.
+   Active is no statement of trust: how a browser comes to trust the key is
+   the subject of the stage that first wraps for it.
 7. **The server-contract delta states the behaviour asked.** MODIFIED where
    the main spec has a requirement on the subject, ADDED otherwise, as in
    `private-rooms-server-followups` (its decision 2). The main spec keeps
@@ -214,9 +278,12 @@ that repository is not touched.
 
 ## Risks / Trade-offs
 
-- [The derivation scheme is found wanting after a key exists] → Task 3.1
-  blocks task 3.2, the scheme carries a version in its label, and no
-  interface can create a key in stage 1.
+- [The derivation scheme is found wanting after a key exists] → The scheme
+  uses published standards only and is pinned to their vectors, the internal
+  review of task 3.1 comes before task 3.2, the scheme carries a version in
+  its label so a new one arrives as a change of the key, no interface can
+  create a key in stage 1, and the outside review is a condition of general
+  availability.
 - [The server lands other names or shapes than the draft] → The delta avoids
   the names; the tasks of group 4 start by reading the branch through CodeGraph and
   revise the delta, design.md and tasks.md first.
@@ -232,6 +299,57 @@ that repository is not touched.
   proposal.md, decision 3; task 1.2.
 - [Stage 1 ships functions nothing in the product calls] → Accepted: the
   unit tests are their callers until the later stages.
+
+- [An entry for the recovery key is written once and nobody can open it
+  before a recovery] → The server is asked to accept it only from the user
+  its maker's id names and to record the write (open question 10); the
+  holder of the secret verifies coverage in a later stage of the plan; the
+  key of a file does not change when a new version of the file is saved
+  (`private-rooms-editor-contract`, "no new key wraps"), so an entry
+  written once stays the right one.
+- [The same words give the same key on any portal] → No function creates a
+  key from supplied words (decision 4); one secret belongs to one portal;
+  the server is asked later to refuse a public key it has seen as a former
+  recovery key (open question 11).
+- [Erasing key material in a browser is best effort] → The requirement asks
+  for what can be done and tested: no reference kept, the module's buffers
+  zeroed, nothing stored, nothing in errors or logs.
+- [One long-lived public key receives the key of every covered file] → Known
+  and accepted for this design; a change of the key replaces it for new
+  wraps only.
+
+## Internal review of 2026-12-11
+
+Task 3.1 asks for at least two reviewers who do not see each other's
+findings and one senior developer of the team. Three independent reviews
+were made on 2026-12-11, each with its own brief and without sight of the
+others: conformance to the standards (RFC 9180, RFC 5869, BIP-39, read in
+the original), attacks and misuse, and whether the scheme can be built on
+the installed libraries (the chain was run outside the repository and
+agreed with the published vectors of BIP-39, RFC 5869 and RFC 9180 A.1.1).
+None found a departure from a standard or a way to derive a weak key.
+What they asked for, and what was done:
+
+| Finding | Asked by | Done |
+|---|---|---|
+| Parameters not stated to the byte (HKDF form, lengths, byte orders, AAD, mode) | standards | Decisions 2 and 3 state them |
+| Bind the maker's id into the info; keep the info within 64 bytes | all three | Decision 2; label shortened to `docspace-dek-wrap-v3` |
+| Keep the HKDF step before `DeriveKeyPair` | standards, attacks | Kept, reason recorded in decision 3 |
+| No key from words a caller supplies | attacks | Decision 4, requirement and scenario |
+| Erasing as written cannot be done or tested | attacks, build | Requirement rewritten; decision 4 |
+| `deriveKeyPair` fails on the object the code uses today | build | Decision 3, task 3.2 |
+| Words back to entropy is new code | attacks, build | Decision 3, task 3.2 |
+| A size table by version changes shipped library code | build | Decision 2: version 3 has its own functions |
+| New error classes would reach the Document Server library | build | Decision 4, task 2.3 compares the whole export list |
+| The format is reviewed before it is coded | build | Task 3.1 comes before tasks 2.1 and 3.2 |
+| The check of a secret proves less than it seems | attacks | Decision 5, requirement; control wrap as open question 9 |
+| "Usable" could be read as "trusted" | attacks | The settings requirement says active, and that no wrap is made on its strength |
+| The entry is written once and cannot be verified before a recovery | attacks | Risk recorded; open question 10 to the server team |
+| Public keys of low order | standards, attacks | The library refuses them when sealing; a scenario belongs to the stage that writes wraps |
+
+Still open: the senior developer's review, and the outside review of
+`private-rooms-release-gate` task 1.8. Not verified by the reviews: real
+browsers, the build of the Document Server library, the server.
 
 ## Migration Plan
 
@@ -276,6 +394,16 @@ task that depends on it; none changes the tasks that can start today.
    here; task 4.1 decides it from the code.
 7. Whether the announcement of a change reaches the pages over the same
    socket room as the links setting does.
-8. Whether the recovery of a later stage wants the maker's id of a version 3
-   wrap bound into the key schedule after all (decision 2). To be answered
-   in the review of task 3.1, before any version 3 wrap is stored.
+8. Answered by the internal review of 2026-12-11: the maker's id of a
+   version 3 wrap is bound into the key schedule (decision 2). The outside
+   review is asked to confirm it.
+9. Whether the server keeps a control wrap with the key record: a version 3
+   wrap of a random key, made at creation under a reserved file id, that
+   the check of a secret opens (decision 5).
+10. Whether the server refuses an entry for the recovery key whose maker's
+    id, bytes 38 to 53 of the blob, is not the id of the caller, and
+    whether it records the write in the audit trail in this stage. The
+    review asks for both: the entry is written once and nobody can open it
+    before a recovery, so who wrote it must be on record.
+11. Whether the server refuses a public key equal to a former recovery key
+    of the portal; it belongs to the stage that changes the key.

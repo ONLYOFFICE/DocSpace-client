@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: File key wrapped for the recovery key without a sender
-The system SHALL wrap a file key for the recovery key of the portal with HPKE in base mode (DHKEM X25519 / HKDF-SHA256 / AES-256-GCM), with no sender key, under a label of its own, binding the id of the recovery key and the server-assigned file id into the key schedule. The blob SHALL be 102 bytes, as a version 2 wrap, and SHALL carry version 3, the suite and the user id of whoever made it.
+The system SHALL wrap a file key for the recovery key of the portal with HPKE in base mode (DHKEM X25519 / HKDF-SHA256 / AES-256-GCM), with no sender key, under a label of its own, binding the user id of whoever made it, the id of the recovery key and the server-assigned file id into the key schedule. The blob SHALL be 102 bytes, as a version 2 wrap, and SHALL carry version 3, the suite and the user id of whoever made it.
 
 #### Scenario: Opened with the recovery key alone
 - **WHEN** a version 3 wrap is opened with the private half of the recovery key, the id of that key and the id of the file
@@ -31,13 +31,21 @@ The system SHALL wrap a file key for the recovery key of the portal with HPKE in
 
 #### Scenario: Erased private key
 - **WHEN** a version 3 wrap is opened with a private key of 32 zero bytes
-- **THEN** opening fails as an encryption failure
+- **THEN** it is refused as an invalid key, as a version 2 wrap is
+
+#### Scenario: Maker's id altered in a stored wrap
+- **WHEN** the 16 bytes of the maker's id of a version 3 wrap are changed after it was made
+- **THEN** opening fails
+
+#### Scenario: File id that is no file id
+- **WHEN** a version 3 wrap is asked for a file id that is zero, negative or not an integer
+- **THEN** it is refused and nothing is wrapped
 
 ### Requirement: The maker named in a recovery-key wrap is not proof
 The system SHALL NOT treat the user id carried in a version 3 wrap as proof of who made the wrap or of who wrote the file. It is a hint for a record of events, and nothing SHALL be shown or decided as verified on its strength.
 
 #### Scenario: Wrap that names another user
-- **WHEN** a version 3 wrap carries the id of a user who did not make it
+- **WHEN** a version 3 wrap was made with the id of a user who did not make it
 - **THEN** it opens as any version 3 wrap for that file and recovery key, and nothing reports that user as its verified maker
 
 ### Requirement: Version 3 is used for the recovery key only
@@ -67,14 +75,18 @@ The system SHALL NOT export the making or the opening of a version 3 wrap, or th
 
 #### Scenario: Library exports inspected
 - **WHEN** the exports of the library built for the Document Server are listed
-- **THEN** none makes or opens a version 3 wrap or derives a recovery key pair, and the version constant it exports is 2
+- **THEN** the list equals the recorded list of its exports, so nothing for a version 3 wrap or a recovery key pair was added, and the version constant it exports is 2
 
 ### Requirement: The recovery secret is 24 generated words
-The system SHALL generate the secret of a recovery key as 24 words from 256 random bits with a checksum, from the word list of the personal recovery phrase. It SHALL NOT take a secret chosen by a person: generation has no input.
+The system SHALL generate the secret of a recovery key as 24 words from 256 random bits with a checksum, from the word list of the personal recovery phrase. It SHALL NOT take a secret chosen by a person: generation has no input, and the system SHALL offer no way to create a recovery key from words a caller supplies.
 
 #### Scenario: Secret generated
 - **WHEN** a recovery secret is generated twice
 - **THEN** each result is 24 words that pass the checksum, and the two differ
+
+#### Scenario: Words offered for a new key
+- **WHEN** a caller holds 24 valid words and wants a recovery key made from them
+- **THEN** no function of the system accepts them for creating a key; typed words are accepted by the check of a secret only
 
 ### Requirement: The recovery key pair is derived from the secret alone
 The system SHALL derive the X25519 key pair of the recovery key from the 24 words alone, so that the same words give the same key pair in any browser at any time. The derivation SHALL use no value supplied by the server and nothing stored, and SHALL run under a label that no other key of the product is derived under.
@@ -99,19 +111,23 @@ The system SHALL derive the X25519 key pair of the recovery key from the 24 word
 The system SHALL send the server nothing of a recovery key but its public half. The 24 words, the private half and any sealed form of either SHALL NOT be sent, and nothing sealed SHALL be kept on the server for the recovery key.
 
 #### Scenario: Key registered
-- **WHEN** a recovery key is registered from its 24 words
-- **THEN** the request carries the 32-byte public key and nothing else, and the answer's key id is returned to the caller with the fingerprint of that public key
+- **WHEN** a recovery key is created
+- **THEN** new words are generated, the request carries the 32-byte public key derived from them and nothing else, and the words, the answer's key id and the fingerprint of that public key are returned to the caller once
 
 #### Scenario: Registration refused
 - **WHEN** the server refuses the registration
 - **THEN** the refusal is reported with its cause, and nothing of the key stays in the browser
 
 ### Requirement: The recovery private key lives for one operation
-The system SHALL keep the private half of a recovery key, and the words it came from, in memory for the one operation that asked for them, and SHALL erase them when it ends, whether it succeeded or failed. They SHALL NOT enter the cache of the personal key, a remembered-device record, a passkey record or any storage of the browser.
+The system SHALL hold no reference to the private half of a recovery key or to its words once the operation that asked for them has ended, and SHALL zero every buffer of key material it created or got from the crypto library, whether the operation succeeded or failed. Neither SHALL enter the cache of the personal key, a remembered-device record, a passkey record, any storage of the browser, the text of an error or a log. Copies inside the browser engine are out of reach: erasing is best effort.
 
 #### Scenario: Operation ends
 - **WHEN** an operation that derived the recovery key ends, with a result or with an error
-- **THEN** the bytes of the private key are erased and no later call can read them without the words
+- **THEN** the buffers the operation held are zeroed and no later call can use the key without the words
+
+#### Scenario: Error raised
+- **WHEN** an operation with the recovery key fails
+- **THEN** the text of the error carries neither a word of the secret nor a byte of the key
 
 #### Scenario: Browser storage after an operation
 - **WHEN** a recovery key was registered or checked on a device that remembers the user's personal key and has a passkey enrolled
@@ -126,7 +142,7 @@ The system SHALL keep the private half of a recovery key, and the words it came 
 - **THEN** neither key affects the other
 
 ### Requirement: The recovery secret can be checked against the published key
-The system SHALL check a recovery secret by deriving the key pair again and comparing its public half, in constant time, with the public key the portal publishes. The check SHALL send the server nothing, and SHALL tell a secret that is no valid secret from a valid one that belongs to another key.
+The system SHALL check a recovery secret by deriving the key pair again and comparing its public half with the public key the portal publishes, and SHALL name the id and the fingerprint of the key it compared with. The check SHALL send the server nothing, and SHALL tell a secret that is no valid secret from a valid one that belongs to another key.
 
 #### Scenario: Secret of the published key
 - **WHEN** the 24 words of the portal's recovery key are checked
@@ -145,7 +161,7 @@ The system SHALL check a recovery secret by deriving the key pair again and comp
 - **THEN** the check reports that there is nothing to compare with, and MUST NOT report a match
 
 ### Requirement: The recovery key of the portal is read from the files settings
-The system SHALL take the recovery key of the portal (its id, public key and state) from the files settings it already loads, and SHALL treat a portal whose settings carry none as having no recovery key. It SHALL compute the fingerprint of that key in the browser, as the fingerprint of a personal key. A key whose state is not active, or whose public key is not 32 bytes, SHALL NOT count as usable.
+The system SHALL take the recovery key of the portal (its id, public key and state) from the files settings it already loads, and SHALL treat a portal whose settings carry none as having no recovery key. It SHALL compute the fingerprint of that key in the browser, as the fingerprint of a personal key. A key whose state is not active, or whose public key is not 32 bytes, SHALL NOT count as active. Being active is no statement of trust: no wrap is made on its strength in this change.
 
 #### Scenario: Settings without the key
 - **WHEN** the files settings carry no recovery key
@@ -157,15 +173,15 @@ The system SHALL take the recovery key of the portal (its id, public key and sta
 
 #### Scenario: State the client does not know
 - **WHEN** the recovery key comes with a state other than active
-- **THEN** the key is kept for display and MUST NOT count as usable
+- **THEN** the key is kept for display and MUST NOT count as active
 
 #### Scenario: Malformed public key
 - **WHEN** the public key of the recovery key does not decode to 32 bytes
-- **THEN** the key MUST NOT count as usable
+- **THEN** the key MUST NOT count as active
 
 #### Scenario: Key changed while the page is open
 - **WHEN** the portal announces a change of its recovery key to an open page
-- **THEN** the page holds the announced value, or no key, without a reload
+- **THEN** the page reads the files settings again and holds their key, or no key, without a reload
 
 ### Requirement: Nothing changes on a portal without a recovery key
 The system SHALL NOT send a new request, show a new dialog or show a new text on a portal whose files settings carry no recovery key. The requests of an upload, a download, an invitation, a link and a re-wrap SHALL be the ones sent before this change.

@@ -342,6 +342,8 @@ const BATCH_REFUSAL = (parameter: string) =>
   `Value does not fall within the expected range. (Parameter '${parameter}')`;
 const SECURITY_MESSAGE =
   "You don't have enough permission to perform the operation";
+/** FilesCommonResource.ErrorMessage_FileNotFound, sent as an InvalidOperationException. */
+const FILE_NOT_FOUND_MESSAGE = "The required file was not found";
 
 const okResponse = <T>(response: T, statusCode = 200): Response =>
   new Response(
@@ -843,13 +845,8 @@ export const encryptedFilesHandlers = (
     isSaas: () => isSaas,
     write: (fileId, body) => {
       const f = files.get(fileId);
-      if (!f) return refusal(403, `file ${fileId} not found`);
-      if (!callerMayCreate) {
-        return refusal(
-          403,
-          "You don't have enough permission to perform the operation",
-        );
-      }
+      if (!f) return refusal(403, FILE_NOT_FOUND_MESSAGE);
+      if (!callerMayCreate) return refusal(403, "Access denied");
       const activeKeyId =
         recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
       const forRecoveryKey = (k: EncryptedFileKey) =>
@@ -909,7 +906,7 @@ export const encryptedFilesHandlers = (
     },
     readOwn: (fileId) => {
       const f = files.get(fileId);
-      if (!f) return refusal(403, `file ${fileId} not found`);
+      if (!f) return refusal(403, FILE_NOT_FOUND_MESSAGE);
       return {
         ok: true,
         value: f.fileKeys
@@ -1182,12 +1179,14 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesControllerCommon.SetEncryptionInfoBatch (HttpPut
-     * "access", ../server at c44e9b52c4): 403 on SaaS; 400 for the whole call
+     * "access", ../server at 33150ac112): 403 on SaaS; 400 for the whole call
      * when the body is no list, has more than 200 items, an empty item, a
      * file named twice or a file id that is no integer; then each file goes
      * through the write for one file, in the room that holds it, and a
-     * refused file answers its status code and message in `error` of its
-     * item with both lists empty, without failing the others.
+     * refused file answers in `error` of its item, with both lists empty,
+     * the status code and text the write for one file answers
+     * (ApiRefusal.Of: "Access denied" for a missing right), without failing
+     * the others.
      */
     http.put(`${apiBase}/files/access`, async ({ request }) => {
       const body = (await request.json().catch(() => undefined)) as unknown;
@@ -1231,7 +1230,7 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesControllerCommon.GetOwnEncryptionInfoBatch (HttpPost
-     * "access/own", ../server at c44e9b52c4): 403 on SaaS; 400 when
+     * "access/own", ../server at 33150ac112): 403 on SaaS; 400 when
      * `fileIds` is missing, holds an id that is no integer or more than 200
      * ids once repeats are counted once; then one item per id, first
      * occurrence first, with the caller's own entries in `fileKeys`, or the

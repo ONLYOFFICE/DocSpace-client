@@ -170,7 +170,14 @@ The batch routes got their logic in `d219d14ea1` and `6459886f51`, read
 in the source at `c44e9b52c4` of the local server branch before its push;
 pushed unchanged, the branch at `c6fb771901` (2026-12-11), whose last
 commit changes the server's `tasks.md` only. The mocks and the delta of
-this change match the server at that commit.
+this change match the server at that commit. The hand-over fixes of
+`33150ac112` (2026-12-11) change no shape: a refused file of a batch now
+answers the status code and text the call for one file answers
+(`ApiRefusal.Of`: "Access denied" for a missing right, "The required file
+was not found" for a missing file), the batch read checks the files in one
+pass (`FileStorageService.GetOwnFileKeysOfFilesAsync`), and the audit record
+of a batch is written even when a later file fails the call. The mocks
+mirror the texts.
 `SetEncryptionInfoBatch` answers 403 on SaaS, then 400 for the whole call
 when the list is missing, has more than 200 items (`BatchLimit`), an empty
 item or a file named twice; it sends each file through
@@ -536,7 +543,10 @@ holds; whoever archives it drops that section first.
   with the Nx cache skipped), and `openspec validate --all --strict` 65 of
   65 valid.
 - Task 5.2, 2026-12-11: the client of `release/v4.1.0` at `cc88316a963`,
-  without this change, against `../server` at `c6fb771901`, run as the CE
+  without this change, against `../server` built from its working tree at
+  23:48, when the branch stood at `c6fb771901` and the fixes of
+  `33150ac112` (committed at 23:53) may already have been in the tree, run
+  as the CE
   `frontend-dev` profile with `files:docservice:encryption-assume-supported`
   set, since the Document Server of the stand (10.0.0.169) has no crypto
   library and no private room could be created otherwise; encrypted editing

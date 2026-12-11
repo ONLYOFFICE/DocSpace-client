@@ -619,14 +619,14 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: 60,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
-        error: { statusCode: 403, message: expect.any(String) },
+        error: { statusCode: 403, message: "Access denied" },
       },
       { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
       {
         fileId: 99999,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
-        error: { statusCode: 403, message: expect.any(String) },
+        error: { statusCode: 403, message: "The required file was not found" },
       },
     ]);
     expect(movingHandle.current!.getFile(60).fileKeys).toEqual([]);
@@ -740,7 +740,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
 
     expect(body.response[0]).toEqual({
       fileId: 99999,
-      error: { statusCode: 403, message: expect.any(String) },
+      error: { statusCode: 403, message: "The required file was not found" },
     });
     expect(body.response[1].fileKeys).toHaveLength(1);
   });

@@ -67,7 +67,17 @@ import type {
   TFilesColumnsOptions,
   TFilesTableItem,
 } from "../DataTableView.types";
-import type { TCellKind, TSection, TSectionColumn } from "./sections";
+import {
+  getPersistedString,
+  setPersistedString,
+} from "SRC_DIR/store/utils/persistence";
+import type TableStore from "SRC_DIR/store/TableStore";
+import {
+  readColumnFlags,
+  type TCellKind,
+  type TSection,
+  type TSectionColumn,
+} from "./sections";
 
 type TCellProps = { isLast: boolean; sideColor: string };
 
@@ -120,6 +130,29 @@ export const filesColumnsRecord = (
       return column.slotWhenAbsent === false ? [] : [""];
     }),
   ].join(",");
+
+/**
+ * What the old header does on mount: read the stored visible columns into
+ * `tableStore`, and store the defaults when there is nothing yet. The flags
+ * are read after `getColumns`, which in the SDK frame has just applied
+ * `viewTableColumns`: the ones the caller rendered with are still the store's
+ * defaults, and storing those made the frame's columns last one visit.
+ */
+export const restoreFilesColumns = (
+  section: TSection,
+  options: TFilesColumnsOptions,
+  tableStore: TableStore,
+) => {
+  tableStore.getColumns([]);
+
+  const { tableStorageName } = tableStore;
+  if (getPersistedString(tableStorageName)) return;
+
+  setPersistedString(
+    tableStorageName,
+    filesColumnsRecord(section, readColumnFlags(section, tableStore), options),
+  );
+};
 
 /** The section's column with this id, among those it has. */
 export const findSectionColumn = (

@@ -1,10 +1,11 @@
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import type { TFunction } from "i18next";
 
 import {
   filesColumnsRecord,
   findSectionColumn,
   getFilesColumns,
+  restoreFilesColumns,
 } from "../columns/filesColumns";
 import { SECTIONS, readColumnFlags } from "../columns/sections";
 import type {
@@ -727,6 +728,60 @@ describe("trash, recent and favorites columns", () => {
       Erasure: true,
       SizeTrash: true,
       TypeTrash: false,
+    });
+  });
+});
+
+describe("restoring the visible columns on mount", () => {
+  // A documents folder, seen in the SDK frame or not.
+  const frameStore = (viewTableColumns?: string) =>
+    new TableStore(
+      {} as never,
+      {} as never,
+      { user: { id: "user" } } as never,
+      {
+        isFrame: !!viewTableColumns,
+        frameConfig: viewTableColumns ? { viewTableColumns } : undefined,
+      } as never,
+      {} as never,
+      { isIndexedFolder: false } as never,
+      { usersStore: { contactsTab: false } } as never,
+    );
+
+  afterEach(() => localStorage.clear());
+
+  it("stores the frame's columns, not the store's defaults, when nothing is stored", () => {
+    const store = frameStore("Name,Size");
+
+    restoreFilesColumns(files, options(), store);
+
+    expect(localStorage.getItem(store.tableStorageName)).toBe(
+      "Name,false,false,false,,Size,false",
+    );
+  });
+
+  it("stores the store's defaults outside the frame", () => {
+    const store = frameStore();
+
+    restoreFilesColumns(files, options(), store);
+
+    expect(localStorage.getItem(store.tableStorageName)).toBe(
+      filesColumnsRecord(files, readColumnFlags(files, store), options()),
+    );
+  });
+
+  it("leaves a stored record alone, and reads it into the store", () => {
+    const store = frameStore("Name,Size");
+    localStorage.setItem(store.tableStorageName, "Name,Author,false,,,false");
+
+    restoreFilesColumns(files, options(), store);
+
+    expect(localStorage.getItem(store.tableStorageName)).toBe(
+      "Name,Author,false,,,false",
+    );
+    expect(readColumnFlags(files, store)).toMatchObject({
+      Author: true,
+      Size: false,
     });
   });
 });

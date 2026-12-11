@@ -56,15 +56,13 @@ import {
 import type { TTheme } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 
 import { getInitialSortOrder } from "SRC_DIR/helpers/columnSortOrder";
-import {
-  getPersistedString,
-  setPersistedString,
-} from "SRC_DIR/store/utils/persistence";
+import { setPersistedString } from "SRC_DIR/store/utils/persistence";
 
 import {
   filesColumnsRecord,
   findSectionColumn,
   getFilesColumns,
+  restoreFilesColumns,
 } from "./columns/filesColumns";
 import {
   SECTIONS,
@@ -110,7 +108,7 @@ type InjectedProps = {
   columnFlags: TFilesColumnFlags;
   tableStorageName: string;
   columnWidthsStorageName: string;
-  getColumns: TStore["tableStore"]["getColumns"];
+  restoreColumns: (section: TSection, options: TFilesColumnsOptions) => void;
   setColumnEnable: TStore["tableStore"]["setColumnEnable"];
   highlightFile: TStore["filesStore"]["highlightFile"];
   scrollToItem: TStore["filesStore"]["scrollToItem"];
@@ -159,7 +157,7 @@ const DataTableView = ({
   columnFlags,
   tableStorageName,
   columnWidthsStorageName,
-  getColumns,
+  restoreColumns,
   setColumnEnable,
   highlightFile,
   scrollToItem,
@@ -242,9 +240,8 @@ const DataTableView = ({
     ],
   );
 
-  // What the old header does on mount: read the stored visible columns into
-  // tableStore, and store the defaults when there is nothing yet. Before paint,
-  // so the first frame already has the right columns.
+  // The old header's mount (`restoreFilesColumns`), before paint, so the first
+  // frame already has the right columns.
   //
   // Not while tableStore resolves the Contacts keys, which it does from the
   // moment the route heads there until this view unmounts, and back on the
@@ -253,13 +250,7 @@ const DataTableView = ({
   useLayoutEffect(() => {
     if (!inFilesScope) return;
 
-    getColumns([]);
-
-    if (!getPersistedString(tableStorageName))
-      setPersistedString(
-        tableStorageName,
-        filesColumnsRecord(section, flags, options),
-      );
+    restoreColumns(section, options);
     // Only when the section changes, as in the old header.
   }, [tableStorageName, inFilesScope]);
 
@@ -474,7 +465,8 @@ export default inject<TStore>(
       columnFlags: readColumnFlags(section, tableStore),
       tableStorageName: tableStore.tableStorageName,
       columnWidthsStorageName: tableStore.columnWidthsStorageName,
-      getColumns: tableStore.getColumns,
+      restoreColumns: (section: TSection, options: TFilesColumnsOptions) =>
+        restoreFilesColumns(section, options, tableStore),
       setColumnEnable: tableStore.setColumnEnable,
       highlightFile,
       scrollToItem,

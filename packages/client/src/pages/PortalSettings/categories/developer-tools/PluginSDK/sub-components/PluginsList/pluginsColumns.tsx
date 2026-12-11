@@ -282,6 +282,8 @@ export const getPluginsColumns = ({
     settingsColumn<TPluginRow>({
       title: t("Common:TableSettingsTitle"),
       withContextMenu: true,
+      // The old table's id for the row menu, which the plugin specs look for.
+      contextMenuButtonTestId: "context-menu-button",
     }),
   ];
 };

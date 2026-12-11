@@ -7,11 +7,11 @@ The system SHALL show the Keys management tab in the profile, titled Common:Keys
 
 #### Scenario: Section available
 - **WHEN** a user opens their profile while the Private section is available
-- **THEN** the Keys management tab is shown and `/profile/keys-management` opens it
+- **THEN** the Keys management tab is shown and `/profile/encryption` opens it
 
 #### Scenario: App off, no key
 - **WHEN** a user without an encryption key opens their profile on a portal where the E2E rooms app is off
-- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+- **THEN** no Keys management tab is shown and `/profile/encryption` does not resolve to the page
 
 #### Scenario: App off, key held
 - **WHEN** a user who holds an encryption key opens their profile on a portal where the E2E rooms app is off
@@ -19,7 +19,7 @@ The system SHALL show the Keys management tab in the profile, titled Common:Keys
 
 #### Scenario: Guest
 - **WHEN** a guest opens their profile, with the Private section available, or with a key that an account made a guest by an earlier server still holds
-- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+- **THEN** no Keys management tab is shown and `/profile/encryption` does not resolve to the page
 
 #### Scenario: User turned into a guest
 - **WHEN** a user who held an encryption key is turned into a guest and opens their profile

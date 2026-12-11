@@ -34,10 +34,10 @@ The system SHALL make the Private section available while the E2E rooms app is o
 - **THEN** the address opens under Rooms, the server answers that the room is not found, and nothing of the room is shown
 
 ### Requirement: Private addresses open in Rooms while the section is not available
-The system SHALL open a `/private` address under the matching Rooms address, keeping its query, when the section is not available. The list and room addresses map to `/rooms/shared`, and the archive addresses to `/rooms/archived`.
+The system SHALL open a `/encrypted` address under the matching Rooms address, keeping its query, when the section is not available. The list and room addresses map to `/rooms/shared`, and the archive addresses to `/rooms/archived`.
 
 #### Scenario: Link opened while the section is not available
-- **WHEN** a member of a private room opens `/private/{roomId}/filter` on a standalone portal where the E2E rooms app is off
+- **WHEN** a member of a private room opens `/encrypted/{roomId}/filter` on a standalone portal where the E2E rooms app is off
 - **THEN** the address is replaced with `/rooms/shared/{roomId}/filter`
 
 ### Requirement: Apps catalog titles the E2E rooms app Private

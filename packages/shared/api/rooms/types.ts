@@ -81,6 +81,59 @@ export type TRoomSecurity = {
   Download: boolean;
   CopySharedLink: boolean;
   UseChat: boolean;
+  CreateKnowledgeBase: boolean;
+};
+
+// Server: KnowledgeBaseSkipReason, sent as its name. `None` is a file the
+// knowledge base takes; the others are the first reason that leaves it out.
+export type TKnowledgeBaseSkipReason =
+  | "None"
+  | "NoAccess"
+  | "UnsupportedFormat"
+  | "TooLarge";
+
+// Server: KnowledgeBaseSourceFileDto.
+export type TKnowledgeBaseSourceFile = {
+  id: number;
+  title: string;
+  reason: TKnowledgeBaseSkipReason;
+};
+
+// Server: KnowledgeBaseSourceSummaryDto. Every file of the room is counted
+// once: either as eligible or under the first reason that leaves it out
+// (access, then format, then size). `files` names each counted file.
+export type TKnowledgeBaseSourceSummary = {
+  eligibleCount: number;
+  eligibleSize: number;
+  skipped: {
+    unsupportedFormat: number;
+    tooLarge: number;
+    noAccess: number;
+  };
+  protected: boolean;
+  files: TKnowledgeBaseSourceFile[];
+};
+
+// Server: CreateKnowledgeBaseFromRoomRequest.
+export type TCreateKnowledgeBaseFromRoomData = {
+  title: string;
+  confirmProtected?: boolean;
+};
+
+// Server: KnowledgeBaseCreatingStatusDto, the record of one job. Each start
+// makes a job of its own, named by `id`. `roomId` is -1 until the base
+// exists and after a failed operation that deleted it; `error` is null when
+// there is none. `skippedCount` holds the files of the room that were left
+// out as not eligible and the files whose copy failed.
+export type TKnowledgeBaseCreatingStatus = {
+  id: string;
+  sourceRoomId: number;
+  roomId: number;
+  progress: number;
+  error: string | null;
+  isCompleted: boolean;
+  copiedCount: number;
+  skippedCount: number;
 };
 
 export type TRoomLifetime = {

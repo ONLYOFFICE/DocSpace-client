@@ -391,6 +391,12 @@ class DialogsStore {
 
   createRoomTemplateDialogVisible = false;
 
+  // The room a knowledge base is being made from, while its dialog is open.
+  createKnowledgeBaseFromRoomDialog: {
+    visible: boolean;
+    room: Nullable<TRoom>;
+  } = { visible: false, room: null };
+
   templateAccessSettingsVisible = false;
 
   templateEventVisible = false;
@@ -1276,6 +1282,16 @@ class DialogsStore {
     this.fillPDFDialogData = {
       visible,
       data,
+    };
+  };
+
+  setCreateKnowledgeBaseFromRoomDialog = (
+    visible: boolean,
+    room: Nullable<TRoom> = null,
+  ) => {
+    this.createKnowledgeBaseFromRoomDialog = {
+      visible,
+      room: visible ? room : null,
     };
   };
 

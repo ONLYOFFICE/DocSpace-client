@@ -92,7 +92,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Widgets that name tabs shown only on those, a portal tab by its name and a plugin tab by its key | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:485` | UNIT-CONFIRMED |
 | Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
 | Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
-| Under the item's title on every tab with the selection as its current file, none for an item it does not name; one that names tabs only on those | `info-panel-widget.spec.ts:132, 178` | E2E-CONFIRMED |
+| Under the item's title on every tab with the selection as its current file, none for an item it does not name; one that names tabs only on those | `info-panel-widget.spec.ts:130, 176` | E2E-CONFIRMED |
 | Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3091-3093` | CODE-ONLY |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |

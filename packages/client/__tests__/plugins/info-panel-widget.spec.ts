@@ -46,7 +46,6 @@ test.describe.configure({ mode: "default" });
 
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
 
-// row-0 = folder, row-1 = .mp4, row-2 = .jpg, row-3 = .docx
 const ROW_DOCX = 3;
 const ROW_FOLDER = 0;
 const DOCX_TITLE = "ONLYOFFICE Document Sample.docx";
@@ -98,7 +97,6 @@ const widget = (page: Page, name: string) => page.locator(`#${name}-status`);
 async function selectRow(page: Page, rowIndex: number) {
   const row = page.getByTestId("table-body").getByTestId(`table-row-${rowIndex}`);
   await expect(row).toBeVisible();
-  // Under the pointer the icon turns into the row's checkbox, which takes the click.
   await row.getByTestId("room-icon-image").click({ force: true });
 }
 

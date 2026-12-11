@@ -76,10 +76,25 @@ export async function generateRecoveryMnemonic(): Promise<string> {
     }
     words.push(wordlist[index]);
   }
+  entropy.fill(0);
+  bits.fill(0);
   return words.join(" ");
 }
 
 export async function validateMnemonic(mnemonic: string): Promise<boolean> {
+  const entropy = await mnemonicToEntropy(mnemonic);
+  if (!entropy) return false;
+  entropy.fill(0);
+  return true;
+}
+
+/**
+ * The 32 bytes of BIP-39 entropy the 24 words stand for, or null when they
+ * are no valid phrase (count, word list or checksum). The caller zeroes them.
+ */
+export async function mnemonicToEntropy(
+  mnemonic: string,
+): Promise<Uint8Array | null> {
   const wordlist = await getWordlist();
   const words = mnemonic
     .normalize("NFKD")
@@ -87,11 +102,11 @@ export async function validateMnemonic(mnemonic: string): Promise<boolean> {
     .toLowerCase()
     .split(/\s+/);
 
-  if (words.length !== 24) return false;
+  if (words.length !== 24) return null;
 
   const wordSet = new Set(wordlist);
   for (const word of words) {
-    if (!wordSet.has(word)) return false;
+    if (!wordSet.has(word)) return null;
   }
 
   const indices = words.map((w) => wordlist.indexOf(w));
@@ -108,11 +123,14 @@ export async function validateMnemonic(mnemonic: string): Promise<boolean> {
   }
   const entropy = bits.slice(0, 32);
   const checksumByte = bits[32];
+  bits.fill(0);
 
   const subtle = getCrypto();
   const hash = await subtle.digest("SHA-256", entropy as BufferSource);
   const expectedChecksum = new Uint8Array(hash)[0];
-  return checksumByte === expectedChecksum;
+  if (checksumByte === expectedChecksum) return entropy;
+  entropy.fill(0);
+  return null;
 }
 
 export function splitMnemonicForDisplay(

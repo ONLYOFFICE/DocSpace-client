@@ -35,11 +35,12 @@
 
 import { RoomsType } from "@onlyoffice/apps-ui-kit/enums";
 
-import { VectorizationStatus } from "../../enums";
 import { request } from "../client";
 import { isChatCapableProfile } from "./enums";
-import { getProfileById } from "./index";
+import { getProfileAssignments, getProfileById } from "./index";
+import { getProgress } from "../files";
 import type { TOperation } from "../files/types";
+import type { TAiSummary } from "../rooms/types";
 
 /**
  * AI Projects: a project is a room of type 12 under the "AI rooms" root
@@ -48,10 +49,14 @@ import type { TOperation } from "../files/types";
  * (list with `searchArea=AiHub&type=12`, create, read, update, delete); its
  * linked rooms are `files/rooms/{id}/sources` and the skills of those rooms
  * `files/rooms/{id}/skills`. The project's model is proxied by ASC.AI.Chat
- * (`ai/projects/{id}/model`) until Files serves it. This module composes the
- * `aiProject` block the page reads from the room, its sources and its model. The list answers the rooms
- * without the block (`aiProject.partial`): a project is read again when it
- * is opened or picked.
+ * (`ai/projects/{id}/model`) until Files serves it. The project's own
+ * instructions and suggestion chips (`files/rooms/{id}/instructions`,
+ * `files/rooms/{id}/suggestions`) are removed on the server: their requests
+ * are commented out and both are always empty. This
+ * module composes the `aiProject` block the page reads from the room, its
+ * sources, its model, its instructions and its suggestions. The list answers the rooms
+ * without the block (`aiProject.partial`), with what a card shows in
+ * `aiSummary` instead: a project is read again when it is opened or picked.
  *
  * Everything a project shares with a room (pin, mute, leave, owner change,
  * members, invitation links, history) goes through the room routes in
@@ -60,13 +65,18 @@ import type { TOperation } from "../files/types";
 
 const roomsUrl = "/files/rooms";
 const modelUrl = (id: number) => `${roomsUrl}/${id}/model`;
+// The server removed `files/rooms/{id}/instructions` and
+// `files/rooms/{id}/suggestions`: their requests are commented out below,
+// and an agent has no instructions or suggestions of its own any more.
+// const instructionsUrl = (id: number) => `${roomsUrl}/${id}/instructions`;
+// const suggestionsUrl = (id: number) => `${roomsUrl}/${id}/suggestions`;
 
-/** `FileShare` on the server, limited to what a project uses: a Member is the room's Read. */
+/** `FileShare` on the server, limited to what a project uses: a Member is the room's Content creator. */
 export const AiProjectAccess = {
   None: 0,
   Owner: 1,
-  Member: 2,
   ProjectManager: 9,
+  Member: 11,
 } as const;
 export type TAiProjectAccess =
   (typeof AiProjectAccess)[keyof typeof AiProjectAccess];
@@ -76,6 +86,18 @@ export const KNOWLEDGE_ROOM_TYPE = RoomsType.KnowledgeRoom;
 export const AI_PROJECT_ROOM_TYPE = RoomsType.AiProjectRoom;
 /** Rooms of one type a project links at most (`AiHubService.MaxRoomsPerType`). */
 export const AI_PROJECT_MAX_ROOMS_PER_TYPE = 20;
+/** Suggestion chips a project keeps at most. */
+export const AI_PROJECT_MAX_SUGGESTIONS = 10;
+/** Characters the instructions, and each prompt of a suggestion, hold at most. */
+export const AI_PROJECT_MAX_TEXT_LENGTH = 10000;
+/** Characters the label of a suggestion holds at most. */
+export const AI_PROJECT_MAX_SUGGESTION_NAME_LENGTH = 255;
+
+/** A suggestion chip of the project's empty chat: its label, and the prompt a click puts into the composer. */
+export type TAiProjectSuggestion = {
+  name: string;
+  prompt: string;
+};
 
 export type TAiProjectUser = {
   id: string;
@@ -131,10 +153,12 @@ export type TAiProjectCover = { id: string; data: string };
 /**
  * A non-fatal problem of the last create or update, after the project itself
  * was saved. `roomUnavailable`: rooms the server refused to link or unlink;
- * `modelNotSaved`: the model the server refused to store.
+ * `modelNotSaved`: the model the server refused to store;
+ * `instructionsNotSaved`: the instructions the server refused to store;
+ * `suggestionsNotSaved`: the suggestions the server refused to store.
  */
 export type TAiProjectWarning = {
-  code: "roomUnavailable" | "modelNotSaved";
+  code: "roomUnavailable" | "modelNotSaved" | "instructionsNotSaved" | "suggestionsNotSaved";
   roomId: number | null;
   subjectId: string | null;
   /** Localised on the server. */
@@ -143,6 +167,10 @@ export type TAiProjectWarning = {
 
 export type TAiProjectSettings = {
   profile: TAiProjectProfile | null;
+  /** The project's own instructions to the chat (its role, tone, main tasks); "" when none. */
+  instructions: string;
+  /** The suggestion chips of the project's empty chat, in their order. */
+  suggestions: TAiProjectSuggestion[];
   instructionsRooms: TAiProjectSource[];
   knowledgeRooms: TAiProjectSource[];
   canEditSettings: boolean;
@@ -153,6 +181,12 @@ export type TAiProjectSettings = {
    * unknown until the project is read on its own.
    */
   partial?: true;
+  /**
+   * The model could not be read: `profile` is `null` for want of an answer,
+   * not because the project has no model of its own. The chat runs on as
+   * the server decides; the project form must not save over the real model.
+   */
+  modelUnread?: true;
 };
 
 /** The room security flags a project reads, plus `Leave`, which the client derives. */
@@ -185,6 +219,14 @@ export type TAiProject = {
   logo: TAiProjectLogo;
   security: TAiProjectSecurity;
   aiProject: TAiProjectSettings;
+  /**
+   * The storage the project takes and its quota, as a room carries them;
+   * the server sends them only to who may edit the project. The quota
+   * follows the AI Chat quota setting (`aiAgentsQuota`).
+   */
+  usedSpace?: number;
+  quotaLimit?: number;
+  isCustomQuota?: boolean;
 };
 
 export type TAiProjectsPage = {
@@ -198,6 +240,10 @@ export type TAiProjectsPage = {
 
 export type TAiProjectSettingsRequest = {
   profileId?: string | null;
+  /** The instructions to the chat; "" clears them, `undefined` keeps them. */
+  instructions?: string;
+  /** The suggestion chips, at most `AI_PROJECT_MAX_SUGGESTIONS`; `[]` clears them, `undefined` keeps them. */
+  suggestions?: TAiProjectSuggestion[];
   instructionsRoomIds?: number[];
   knowledgeRoomIds?: number[];
   /**
@@ -225,6 +271,8 @@ export type TAiProjectRequest = {
    * initials), and `image` for an uploaded picture, sent as the room's `logo`.
    */
   logo?: { color?: string; cover?: string; image?: TAiProjectLogoUpload };
+  /** The storage quota in bytes, `-1` for none, as a room takes it; sent when present. */
+  quota?: number;
   aiProject?: TAiProjectSettingsRequest;
 };
 
@@ -252,17 +300,6 @@ type TAiProjectLinkedRoom = {
  */
 export type TAiProjectSkillsRoom = Omit<TAiProjectLinkedRoom, "available"> & {
   skills: TAiProjectSkill[];
-};
-
-export type TAiProjectKnowledgeFile = {
-  id: number;
-  title: string;
-  fileExst: string;
-  indexed: boolean;
-  /** `VectorizationStatus` of the file; `null` when it was never queued. */
-  vectorizationStatus?: VectorizationStatus | null;
-  /** `Vectorization`: the caller may queue the file again after a failure. */
-  security?: { Vectorization: boolean };
 };
 
 /** The sort keys of the rooms list a project takes. */
@@ -310,12 +347,20 @@ type TRoomSource = Omit<TAiProjectSource, "title" | "available" | "archived" | "
 };
 
 /** A project as a room route answers it: the room with its `aiProject` block. */
-export type TAiProjectRoomDto = Omit<Partial<TAiProject>, "logo" | "security" | "aiProject"> & {
+export type TAiProjectRoomDto = Omit<
+  Partial<TAiProject>,
+  "logo" | "security" | "aiProject" | "usedSpace" | "quotaLimit" | "isCustomQuota"
+> & {
   id: number;
+  usedSpace?: number | null;
+  quotaLimit?: number | null;
+  isCustomQuota?: boolean | null;
   logo?: Partial<TAiProjectLogo> | null;
   security?: Record<string, boolean>;
   aiProject?:
-    | (Omit<TAiProjectSettings, "instructionsRooms" | "knowledgeRooms"> & {
+    | (Omit<TAiProjectSettings, "instructions" | "suggestions" | "instructionsRooms" | "knowledgeRooms"> & {
+        instructions?: string | null;
+        suggestions?: TAiProjectSuggestion[] | null;
         instructionsRooms?: TRoomSource[];
         knowledgeRooms?: TRoomSource[];
       })
@@ -376,12 +421,19 @@ export const toAiProject = (folder: TAiProjectRoomDto): TAiProject => {
     },
     aiProject: {
       profile: settings?.profile ?? null,
+      instructions: settings?.instructions ?? "",
+      suggestions: settings?.suggestions ?? [],
       instructionsRooms: (settings?.instructionsRooms ?? []).map(toSource),
       knowledgeRooms: (settings?.knowledgeRooms ?? []).map(toSource),
       canEditSettings: settings?.canEditSettings ?? !!security.EditRoom,
       ...(settings?.warnings?.length ? { warnings: settings.warnings } : {}),
       ...(settings ? {} : { partial: true as const }),
     },
+    // Only when sent: the server answers `usedSpace: null` to who may not edit
+    // the project, and the Info panel tells a hidden used space by its absence.
+    ...(folder.usedSpace != null ? { usedSpace: folder.usedSpace } : {}),
+    ...(folder.quotaLimit != null ? { quotaLimit: folder.quotaLimit } : {}),
+    ...(folder.isCustomQuota != null ? { isCustomQuota: folder.isCustomQuota } : {}),
   };
 };
 
@@ -405,9 +457,10 @@ export const aiProjectToRoom = (project: TAiProject) => ({
 
 // The room fields `files/rooms` takes; the `aiProject` block goes to the
 // sources and model routes.
-const toRoomFields = ({ title, tags, logo }: TAiProjectRequest) => {
+const toRoomFields = ({ title, tags, logo, quota }: TAiProjectRequest) => {
   const body: Record<string, unknown> = {};
   if (title !== undefined) body.title = title;
+  if (quota !== undefined) body.quota = quota;
   if (tags !== undefined) body.tags = tags;
   if (logo?.color !== undefined) body.color = logo.color.replace("#", "");
   if (logo?.cover !== undefined) body.cover = logo.cover;
@@ -416,11 +469,6 @@ const toRoomFields = ({ title, tags, logo }: TAiProjectRequest) => {
 };
 
 /* --------------------------------- Calls --------------------------------- */
-
-/** `FilterType.FilesOnly`. */
-const FILTER_FILES_ONLY = 1;
-/** Page size of the Files API, also the most files a Knowledge room keeps; a larger `count` answers 400. */
-const FILES_PAGE_SIZE = 100;
 
 /** A linked room as `GET files/rooms/{id}/sources` answers it. */
 type TSourceDto = { id: number; title: string; logo?: Partial<TAiProjectLogo> | null };
@@ -468,9 +516,37 @@ export const getAiProjectModel = async (id: number, known?: TAiProjectProfile | 
 };
 
 /**
- * The project room with the `aiProject` block composed from its sources and
- * its model (`null`: the portal default); every room the server lists is
- * active and readable.
+ * The project's instructions to the chat (`GET files/rooms/{id}/instructions`,
+ * readable by every member); "" when none are set.
+ */
+export const getAiProjectInstructions = async (_id: number) => {
+  // Removed on the server (see `instructionsUrl`).
+  // const res = (await request({ method: "GET", url: instructionsUrl(id) })) as { instructions?: string | null } | null;
+  // return res?.instructions ?? "";
+  return "";
+};
+
+/** Two suggestion lists with the same chips in the same order. */
+const sameSuggestions = (a: TAiProjectSuggestion[], b: TAiProjectSuggestion[]) =>
+  a.length === b.length && a.every((item, i) => item.name === b[i].name && item.prompt === b[i].prompt);
+
+/**
+ * The suggestion chips of the project's empty chat
+ * (`GET files/rooms/{id}/suggestions`, readable by every member); `[]` when none.
+ */
+export const getAiProjectSuggestions = async (_id: number): Promise<TAiProjectSuggestion[]> => {
+  // Removed on the server (see `suggestionsUrl`).
+  // const res = (await request({ method: "GET", url: suggestionsUrl(id) })) as {
+  //   suggestions?: TAiProjectSuggestion[] | null;
+  // } | null;
+  // return res?.suggestions ?? [];
+  return [];
+};
+
+/**
+ * The project room with the `aiProject` block composed from its sources,
+ * its model (`null`: the portal default) and its instructions; every room
+ * the server lists is active and readable.
  */
 const toSourceRooms = (sources: TSourcesDto) => {
   const toSource = (roomType: number) => (source: TSourceDto) => ({
@@ -487,16 +563,21 @@ const toSourceRooms = (sources: TSourcesDto) => {
   };
 };
 
+type TChatSettings = { instructions: string; suggestions: TAiProjectSuggestion[] };
+
 const withSources = (
   room: TAiProjectRoomDto,
   sources: TSourcesDto,
   profile: TAiProjectProfile | null,
+  { instructions, suggestions }: TChatSettings,
   warnings: TAiProjectWarning[] = [],
 ): TAiProjectRoomDto => {
   return {
     ...room,
     aiProject: {
       profile,
+      instructions,
+      suggestions,
       ...toSourceRooms(sources),
       canEditSettings: !!room.security?.EditRoom,
       ...(warnings.length ? { warnings } : {}),
@@ -603,6 +684,50 @@ const saveModel = async (id: number, profileId: string | null | undefined) => {
   return { profile: await getModel(id).catch(() => null), warnings };
 };
 
+/**
+ * Stores the instructions sent and answers the ones the project keeps; a
+ * refused write does not fail the save, keeps `previous` and comes back as
+ * a warning.
+ */
+const saveInstructions = async (_id: number, instructions: string, _previous: string) => {
+  const warnings: TAiProjectWarning[] = [];
+  // Removed on the server (see `instructionsUrl`): nothing is written.
+  // try {
+  //   const res = (await request({ method: "PUT", url: instructionsUrl(id), data: { instructions } })) as {
+  //     instructions?: string | null;
+  //   } | null;
+  //   return { instructions: res?.instructions ?? instructions, warnings };
+  // } catch (e) {
+  //   warnings.push({ code: "instructionsNotSaved", roomId: null, subjectId: null, message: errorMessage(e) });
+  //   return { instructions: previous, warnings };
+  // }
+  return { instructions, warnings };
+};
+
+/**
+ * Stores the suggestions sent and answers the ones the project keeps; a
+ * refused write does not fail the save, keeps `previous` and comes back as
+ * a warning.
+ */
+const saveSuggestions = async (
+  _id: number,
+  suggestions: TAiProjectSuggestion[],
+  _previous: TAiProjectSuggestion[],
+) => {
+  const warnings: TAiProjectWarning[] = [];
+  // Removed on the server (see `suggestionsUrl`): nothing is written.
+  // try {
+  //   const res = (await request({ method: "PUT", url: suggestionsUrl(id), data: { suggestions } })) as {
+  //     suggestions?: TAiProjectSuggestion[] | null;
+  //   } | null;
+  //   return { suggestions: res?.suggestions ?? suggestions, warnings };
+  // } catch (e) {
+  //   warnings.push({ code: "suggestionsNotSaved", roomId: null, subjectId: null, message: errorMessage(e) });
+  //   return { suggestions: previous, warnings };
+  // }
+  return { suggestions, warnings };
+};
+
 export const getAiProjects = async (
   query: TAiProjectsQuery = {},
   signal?: AbortSignal,
@@ -619,20 +744,108 @@ export const getAiProjects = async (
   return { ...page, folders: page.folders.map(toAiProject) } as TAiProjectsPage;
 };
 
+/** An agent that uses a skill set or a knowledge base, as the room lists it. */
+export type TAiRoomProject = {
+  id: number;
+  title: string;
+  logo: TAiProjectLogo;
+};
+
+export type TAiRoomProjectsPage = {
+  items: TAiRoomProject[];
+  /** The agents of all pages the caller may read. */
+  total: number;
+};
+
+/**
+ * The agents that use a skill set or a knowledge base
+ * (`GET files/rooms/{id}/projects`), one page sorted by title. Only the
+ * agents the caller may read are listed, so `total` can be lower than the
+ * room's `linkedProjectsCount`, which counts every agent.
+ */
+export const getAiRoomProjects = async (
+  roomId: number,
+  query: { startIndex?: number; count?: number } = {},
+  signal?: AbortSignal,
+): Promise<TAiRoomProjectsPage> => {
+  const res = await request({
+    method: "GET",
+    url: `${roomsUrl}/${roomId}/projects${toParams(query)}`,
+    signal,
+  });
+  // An envelope that reports `total` reaches here as `{ total, items }`.
+  const paged = !!res && typeof res === "object" && "items" in res;
+  const list = ((paged ? (res as { items: unknown }).items : res) ?? []) as (Omit<TAiRoomProject, "logo"> & {
+    logo?: Partial<TAiProjectLogo> | null;
+  })[];
+  return {
+    items: list.map((project) => ({ id: project.id, title: project.title ?? "", logo: toLogo(project.logo) })),
+    total: paged ? Number((res as { total?: number }).total ?? list.length) : list.length,
+  };
+};
+
 /** Drops the project's uploaded logo; it is drawn by its colour and cover again. */
 export const deleteAiProjectLogo = async (id: number) => {
   const res = await request({ method: "DELETE", url: `${roomsUrl}/${id}/logo` });
   return toAiProject(res as TAiProjectRoomDto);
 };
 
-export const getAiProject = async (id: number) => {
-  const [room, sources, profile] = await Promise.all([
+/** The project with its `modelUnread` mark set or dropped. */
+const withModelUnread = (project: TAiProject, unread: boolean): TAiProject => {
+  const { modelUnread: _, ...aiProject } = project.aiProject;
+  return { ...project, aiProject: unread ? { ...aiProject, modelUnread: true } : aiProject };
+};
+
+/**
+ * Reads a project in full. A model that cannot be read leaves the project
+ * without one, marked `modelUnread`; with `requireModel` (the project form,
+ * which saves the model it shows) the read fails instead.
+ */
+export const getAiProject = async (id: number, options?: { requireModel?: boolean }) => {
+  let modelUnread = false;
+  const [room, sources, profile, instructions, suggestions] = await Promise.all([
     request({ method: "GET", url: `${roomsUrl}/${id}` }),
     getSources(id),
-    // A model that cannot be read leaves the project on the portal default.
-    getModel(id).catch(() => null),
+    options?.requireModel
+      ? getModel(id)
+      : getModel(id).catch(() => {
+          modelUnread = true;
+          return null;
+        }),
+    // Instructions or suggestions that cannot be read leave the chat without them.
+    getAiProjectInstructions(id).catch(() => ""),
+    getAiProjectSuggestions(id).catch(() => []),
   ]);
-  return toAiProject(withSources(room as TAiProjectRoomDto, sources, profile));
+  const project = toAiProject(withSources(room as TAiProjectRoomDto, sources, profile, { instructions, suggestions }));
+  return modelUnread ? withModelUnread(project, true) : project;
+};
+
+
+/**
+ * The name of the model an agent's room names as its own (`aiSummary`):
+ * `null` when it has none and runs on the portal's chat model, `undefined`
+ * while not known (no summary, or a model whose name could not be read).
+ */
+export const getOwnModelName = (summary: TAiSummary | undefined): string | null | undefined => {
+  if (!summary) return undefined;
+  if (!summary.model) return null;
+  return summary.model.name ?? undefined;
+};
+
+/**
+ * The name of the model an agent without one of its own runs on: the profile
+ * bound to the `Chat` action, or to the `Default` slot when that action has
+ * none. `null` when neither is bound or the profile cannot be read.
+ */
+export const getDefaultChatModelName = async (): Promise<string | null> => {
+  try {
+    const assignments = await getProfileAssignments();
+    const profileId = assignments.Chat ?? assignments.Default;
+    if (!profileId) return null;
+    return (await getProfileById(profileId))?.name ?? null;
+  } catch {
+    return null;
+  }
 };
 
 /**
@@ -642,19 +855,43 @@ export const getAiProject = async (id: number) => {
  */
 export const refreshAiProjectSettings = async (project: TAiProject): Promise<TAiProject> => {
   const known = project.aiProject.profile;
-  const [sources, profile] = await Promise.all([
+  const knownInstructions = project.aiProject.instructions;
+  const knownSuggestions = project.aiProject.suggestions;
+  // A model still unread stays marked; one read now drops the mark.
+  let modelUnread = !!project.aiProject.modelUnread;
+  const [sources, profile, instructions, readSuggestions] = await Promise.all([
     getSources(project.id),
-    getAiProjectModel(project.id, known).catch(() => known),
+    getAiProjectModel(project.id, known)
+      .then((read) => {
+        modelUnread = false;
+        return read;
+      })
+      .catch(() => known),
+    getAiProjectInstructions(project.id).catch(() => knownInstructions),
+    getAiProjectSuggestions(project.id).catch(() => knownSuggestions),
   ]);
-  const { instructionsRooms, knowledgeRooms } = toAiProject(withSources({ id: project.id }, sources, profile)).aiProject;
+  // The same chips keep their list, so the chat does not rebuild them.
+  const suggestions = sameSuggestions(readSuggestions, knownSuggestions) ? knownSuggestions : readSuggestions;
+  const { instructionsRooms, knowledgeRooms } = toAiProject(
+    withSources({ id: project.id }, sources, profile, { instructions, suggestions }),
+  ).aiProject;
   const ids = (rooms: TAiProjectSource[]) => rooms.map(({ id, title }) => `${id}:${title}`).join(",");
   if (
     profile === known &&
+    modelUnread === !!project.aiProject.modelUnread &&
+    instructions === knownInstructions &&
+    suggestions === knownSuggestions &&
     ids(instructionsRooms) === ids(project.aiProject.instructionsRooms) &&
     ids(knowledgeRooms) === ids(project.aiProject.knowledgeRooms)
   )
     return project;
-  return { ...project, aiProject: { ...project.aiProject, profile, instructionsRooms, knowledgeRooms } };
+  return withModelUnread(
+    {
+      ...project,
+      aiProject: { ...project.aiProject, profile, instructions, suggestions, instructionsRooms, knowledgeRooms },
+    },
+    modelUnread,
+  );
 };
 
 export const createAiProject = async (data: TAiProjectRequest) => {
@@ -670,7 +907,20 @@ export const createAiProject = async (data: TAiProjectRequest) => {
   const model = data.aiProject?.profileId
     ? await saveModel(room.id, data.aiProject.profileId)
     : { profile: null, warnings: [] };
-  return toAiProject(withSources(room, sources, model.profile, [...warnings, ...model.warnings]));
+  // A new project has no instructions until some are written.
+  const text = data.aiProject?.instructions ?? "";
+  const saved = text ? await saveInstructions(room.id, text, "") : { instructions: "", warnings: [] };
+  const chips = data.aiProject?.suggestions ?? [];
+  const savedChips = chips.length ? await saveSuggestions(room.id, chips, []) : { suggestions: [], warnings: [] };
+  return toAiProject(
+    withSources(
+      room,
+      sources,
+      model.profile,
+      { instructions: saved.instructions, suggestions: savedChips.suggestions },
+      [...warnings, ...model.warnings, ...saved.warnings, ...savedChips.warnings],
+    ),
+  );
 };
 
 /** The room fields of an edit that differ from the opened project; an uploaded picture always goes. */
@@ -726,28 +976,77 @@ export const updateAiProject = async (id: number, data: TAiProjectRequest, curre
   const { warnings, removed, added } = await syncSources(id, data.aiProject, linked);
   const sources = await syncedSources(id, linked, removed, added, data.aiProject?.rooms);
   const profileId = data.aiProject?.profileId;
-  const model =
-    current && (profileId === undefined || profileId === (current.aiProject.profile?.id ?? null))
-      ? { profile: current.aiProject.profile, warnings: [] as TAiProjectWarning[] }
-      : await saveModel(id, profileId);
-  const allWarnings = [...warnings, ...model.warnings];
+  const keepModel =
+    !!current && (profileId === undefined || profileId === (current.aiProject.profile?.id ?? null));
+  const model = keepModel
+    ? { profile: current.aiProject.profile, warnings: [] as TAiProjectWarning[] }
+    : await saveModel(id, profileId);
+  // A model kept from a project whose model could not be read is still unknown.
+  const modelUnread = keepModel && !!current?.aiProject.modelUnread;
+  // The instructions are written only when the form changed them; without
+  // the opened project they are read back.
+  const text = data.aiProject?.instructions;
+  const previous = current?.aiProject.instructions ?? "";
+  const saved =
+    text === undefined || (current && text === previous)
+      ? {
+          instructions: current ? previous : await getAiProjectInstructions(id).catch(() => ""),
+          warnings: [] as TAiProjectWarning[],
+        }
+      : await saveInstructions(id, text, previous);
+  // The suggestions likewise.
+  const chips = data.aiProject?.suggestions;
+  const previousChips = current?.aiProject.suggestions ?? [];
+  const savedChips =
+    chips === undefined || (current && sameSuggestions(chips, previousChips))
+      ? {
+          suggestions: current ? previousChips : await getAiProjectSuggestions(id).catch(() => []),
+          warnings: [] as TAiProjectWarning[],
+        }
+      : await saveSuggestions(id, chips, previousChips);
+  const chat = { instructions: saved.instructions, suggestions: savedChips.suggestions };
+  const allWarnings = [...warnings, ...model.warnings, ...saved.warnings, ...savedChips.warnings];
   if (current && !room) {
     const { aiProject } = toAiProject(
-      withSources({ id, security: current.security } as TAiProjectRoomDto, sources, model.profile, allWarnings),
+      withSources(
+        { id, security: current.security } as TAiProjectRoomDto,
+        sources,
+        model.profile,
+        chat,
+        allWarnings,
+      ),
     );
-    return { ...current, aiProject };
+    return withModelUnread({ ...current, aiProject }, modelUnread);
   }
-  return toAiProject(withSources(room as TAiProjectRoomDto, sources, model.profile, allWarnings));
+  return withModelUnread(
+    toAiProject(withSources(room as TAiProjectRoomDto, sources, model.profile, chat, allWarnings)),
+    modelUnread,
+  );
 };
 
-/** Starts the delete; the answer is the file operation to follow. */
+/** How often a queued delete is asked how far it got. */
+export const AI_PROJECT_DELETE_POLL_MS = 1000;
+
+/**
+ * Deletes a project for good. The server queues the delete as a file
+ * operation: it is followed until it ends, as the Files list follows its
+ * own, and one that ends with an error rejects with it. An operation the
+ * server no longer lists has ended.
+ */
 export const deleteAiProject = async (id: number) => {
-  const res = await request({
+  let operation = (await request({
     method: "DELETE",
     url: `${roomsUrl}/${id}`,
     data: { deleteAfter: false },
-  });
-  return res as TOperation;
+  })) as TOperation | undefined;
+  while (operation?.id && !operation.finished && !operation.error) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, AI_PROJECT_DELETE_POLL_MS);
+    });
+    const operationId: string = operation.id;
+    operation = (await getProgress(operationId))?.find((item) => item.id === operationId);
+  }
+  if (operation?.error) throw new Error(operation.error);
 };
 
 export const getAiProjectSkills = async (id: number) => {
@@ -756,36 +1055,4 @@ export const getAiProjectSkills = async (id: number) => {
     ...room,
     logo: room.logo ? toLogo(room.logo) : null,
   }));
-};
-
-type TKnowledgeFileDto = {
-  id: number;
-  title: string;
-  fileExst?: string;
-  vectorizationStatus?: VectorizationStatus | null;
-  security?: { Vectorization?: boolean };
-};
-
-/**
- * A linked Knowledge room's files (`GET files/{roomId}`, files only) with
- * their vectorization state, read when its row in the Knowledge card is
- * expanded. One page holds them all: a Knowledge room keeps at most 100
- * files.
- */
-export const getAiProjectKnowledgeFiles = async (roomId: number): Promise<TAiProjectKnowledgeFile[]> => {
-  const page = (await request({
-    method: "GET",
-    url: `/files/${roomId}${toParams({ filterType: FILTER_FILES_ONLY, count: FILES_PAGE_SIZE })}`,
-  })) as { files?: TKnowledgeFileDto[] };
-  return (page.files ?? []).map((file) => {
-    const status = file.vectorizationStatus ?? null;
-    return {
-      id: file.id,
-      title: file.title,
-      fileExst: file.fileExst ?? file.title.slice(file.title.lastIndexOf(".")),
-      indexed: status === VectorizationStatus.Completed,
-      vectorizationStatus: status,
-      security: { Vectorization: !!file.security?.Vectorization },
-    };
-  });
 };

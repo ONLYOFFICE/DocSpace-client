@@ -31,6 +31,7 @@ vi.mock("@docspace/shared/api/files", async (importOriginal) => {
   return {
     ...actual,
     getFileInfo: vi.fn(),
+    getFolder: vi.fn(),
     getFolderInfo: vi.fn(),
     convertFile: vi.fn(),
     startUploadSession: vi.fn(),
@@ -43,6 +44,8 @@ vi.mock("@docspace/shared/api/files", async (importOriginal) => {
     fileCopyAs: vi.fn(),
     checkIsFileExist: vi.fn(),
     setFileEncryptionKeys: vi.fn(),
+    deleteFile: vi.fn(),
+    getProgress: vi.fn(),
     getFileEncryptionAccess: vi.fn(),
     getFileConversationProgress: vi.fn(),
     removeFiles: vi.fn(),

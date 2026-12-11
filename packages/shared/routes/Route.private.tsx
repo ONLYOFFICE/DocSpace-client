@@ -147,6 +147,9 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       location.pathname === "/billing/tariff-plan";
     const isPaymentCompleteUrl =
       location.pathname === "/billing/payment-complete";
+    const isPaymentMethodUrl =
+      location.pathname === "/billing/payment-method";
+    const isInvoicesUrl = location.pathname === "/billing/invoices";
     const isBackupUrl =
       location.pathname === "/portal-settings/backup/data-backup";
 
@@ -185,7 +188,6 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       "/portal-settings/management",
     );
     const isFileManagement = location.pathname.includes("file-management");
-    const isKeysManagement = location.pathname.includes("keys-management");
     const isManagement =
       location.pathname.includes("management") &&
       !location.pathname.includes("ad-management");
@@ -304,6 +306,8 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       (user?.isOwner || user?.isAdmin) &&
       !isPaymentsUrl &&
       !isPaymentCompleteUrl &&
+      !isPaymentMethodUrl &&
+      !isInvoicesUrl &&
       !isBackupUrl &&
       !isPortalDeletionUrl &&
       !location.pathname.includes("wallet")
@@ -351,12 +355,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       );
     }
 
-    if (
-      isManagement &&
-      !isPortalManagement &&
-      !isFileManagement &&
-      !isKeysManagement
-    ) {
+    if (isManagement && !isPortalManagement && !isFileManagement) {
       if (isLoaded && !isAuthenticated) return <Navigate replace to="/" />;
       if ((user && !user?.isAdmin && !user?.isOwner) || limitedAccessSpace)
         return <Navigate replace to="/error/403" />;
@@ -399,10 +398,6 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       // Docs Connect is SaaS-only and admin/owner-only even when the rest of
       // the section is open, so a standalone portal, a room admin or a user who
       // guesses the URL is bounced too.
-      // Docs Connect is SaaS-only. Within SaaS it opens for whoever the
-      // section opens for - a room admin or a user reads it with the
-      // configure action refused and an explanation above it, which is the
-      // page's own job (see `canManageDocsConnect`).
       if (
         isDocsConnectPage &&
         !canOpenDocsConnect(user, standalone, limitedAccessDevToolsForUsers)

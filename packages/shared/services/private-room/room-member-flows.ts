@@ -34,45 +34,85 @@
  */
 
 import type { TFunction } from "i18next";
+import type { TTranslation } from "../../types";
+import chunk from "lodash/chunk";
 
 import {
+  CANDIDATE_KEYS_BATCH_SIZE,
   getRoomCandidateKeys,
   getRoomMissingFileKeys,
 } from "../../api/privacy";
-import { setRoomSecurity } from "../../api/rooms";
+import { getRoomMembers, setRoomSecurity } from "../../api/rooms";
+import { MembersSubjectType } from "../../enums";
+import { readAllPages } from "../../utils/readAllPages";
 import type { IdentityKeyPair } from "../encryption/types";
 import {
   addMembersToEncryptedRoom,
   backfillEncryptedFilesForRoomMembers,
   rewrapMissingFilesForMember,
   validateMembersForEncryption,
+  type FileEncryptionOpResult,
   type NewRoomMember,
   type RoomEncryptionOptions,
   type SkippedRoomMember,
+  waitsForAccess,
 } from "./room-encryption";
 import { selectMemberKeys } from "./room-member-keys";
 import { pendingAccessStore } from "./pending-access";
+
+/**
+ * Reads the room's missing file keys from the server and marks the listed
+ * members as pending access. A caller the server refuses, or a failed
+ * request, leaves the marks as they are.
+ * Spec: private-rooms/room-membership, "Partial re-encryption failure is reported"
+ */
+export async function loadPendingAccess(roomId: number): Promise<void> {
+  const sinceLocalWrites = pendingAccessStore.localWrites;
+  let listed: Awaited<ReturnType<typeof getRoomMissingFileKeys>>;
+  try {
+    listed = await getRoomMissingFileKeys(roomId);
+  } catch {
+    return;
+  }
+  pendingAccessStore.applyServerList(
+    roomId,
+    listed
+      .filter((entry) => !entry.isLink)
+      .map((entry) => ({
+        userId: String(entry.userId),
+        fileIds: entry.fileIds ?? [],
+      })),
+    sinceLocalWrites,
+  );
+}
 
 /** A message a membership flow asks its caller to show. */
 export type TMemberFlowNotice = {
   level: "success" | "warning" | "error";
   text: string;
+  /** Names the invitees left out, which an open invite panel shows itself. */
+  namesLeftOut?: true;
 };
 
 /** An item of the invite list: a user, or a group when `isGroup` is set. */
 export type TInviteItem = {
   id?: string;
   isGroup?: boolean;
+  /** An address typed in the invite field: its id is local, not a user's. */
+  isEmailInvite?: boolean;
   displayName?: string;
   email?: string;
 };
 
-/** The invited people whose file keys are re-wrapped: users, not groups. */
+/**
+ * The invited people whose file keys are re-wrapped: portal users, not
+ * groups or typed addresses.
+ */
 export const getMembersToRewrap = (
   inviteItems: TInviteItem[],
 ): NewRoomMember[] =>
   inviteItems
-    .filter((item) => item.id && !item.isGroup)
+    .filter((item) => item.id && !item.isGroup && !item.isEmailInvite)
     .map((item) => ({
       id: item.id as string,
       displayName: (item.displayName || item.email) as string,
@@ -105,7 +145,11 @@ export async function verifyInvitees({
   if (invitees.length === 0) return { verified: [], skipped: [] };
 
   const memberIds = invitees.map((member) => member.id);
-  const candidateKeys = await getRoomCandidateKeys(roomId, memberIds);
+  // Spec: private-rooms/room-membership, "The key check of invitees is sent in batches"
+  const candidateKeys = [];
+  for (const batch of chunk(memberIds, CANDIDATE_KEYS_BATCH_SIZE)) {
+    candidateKeys.push(...(await getRoomCandidateKeys(roomId, batch)));
+  }
   const displayNames: Record<string, string | undefined> = {};
   for (const member of invitees) displayNames[member.id] = member.displayName;
 
@@ -121,7 +165,10 @@ export async function verifyInvitees({
     ...member,
     displayName: displayNames[member.id],
   }));
-  return { verified, skipped };
+  return {
+    verified,
+    skipped: skipped.map((member) => ({ ...member, notInvited: true })),
+  };
 }
 
 /** How the per-invitee requests of a private-room invitation ended. */
@@ -188,6 +235,34 @@ export type TInviteOutcome = {
   failed?: true;
   /** Invitees the server refused, who never became members. */
   refused?: TRefusedInvitee[];
+  /** The messages of the re-wrap, for a caller that can no longer show the result. */
+  notices?: TMemberFlowNotice[];
+  /** The files that are wrapped for a key the inviter no longer holds. */
+  keyReplacedFileIds?: number[];
+};
+
+const keyReplacedIdsOf = (fileResults: FileEncryptionOpResult[]) =>
+  fileResults.filter((r) => r.keyReplaced).map((r) => r.fileId);
+
+/**
+ * The message for files that could not be re-wrapped: the cause when every
+ * one of them is wrapped for a key the inviter no longer holds.
+ */
+// Spec: private-rooms/room-membership, "A re-wrap names a key the inviter no longer holds"
+export const reencryptFailureText = (
+  t: TTranslation,
+  fileIds: readonly number[],
+  keyReplacedFileIds: readonly number[] = [],
+): string => {
+  const failed = Array.from(new Set(fileIds));
+  const count = failed.length;
+  const replaced = new Set(keyReplacedFileIds);
+  if (count > 0 && failed.every((id) => replaced.has(id))) {
+    return count === 1
+      ? t("Common:PrivateRoomReplacedKeyBarText_one", { count })
+      : t("Common:PrivateRoomReplacedKeyBarText_other", { count });
+  }
+  return t("Common:EncryptedReencryptPartialFailure", { count });
 };
 
 const getInviteOutcome = (
@@ -222,18 +297,35 @@ export function skippedMemberNotices(
   if (skippedMembers.length === 0) return notices;
   const formatName = (m: { id: string; displayName?: string }) =>
     m.displayName || members.find((n) => n.id === m.id)?.displayName || m.id;
+  // Spec: private-rooms/room-membership, "Invitees without usable keys are skipped with a warning"
+  const notInvitedNames = skippedMembers
+    .filter((m) => m.reason === "no-key" && m.notInvited)
+    .map(formatName);
   const noKeyNames = skippedMembers
-    .filter((m) => m.reason === "no-key")
+    .filter((m) => m.reason === "no-key" && !m.notInvited)
     .map(formatName);
   const mismatchNames = skippedMembers
     .filter((m) => m.reason === "key-mismatch-refused")
     .map(formatName);
+  const uncheckedNames = skippedMembers
+    .filter((m) => waitsForAccess(m.reason))
+    .map(formatName);
+  if (notInvitedNames.length > 0) {
+    notices.push({
+      level: "warning",
+      text: t("Common:EncryptedInviteNoKey", {
+        users: notInvitedNames.join(", "),
+      }),
+      namesLeftOut: true,
+    });
+  }
   if (noKeyNames.length > 0) {
     notices.push({
       level: "warning",
       text: t("Common:EncryptedSkippedNoKeys", {
         users: noKeyNames.join(", "),
       }),
+      namesLeftOut: true,
     });
   }
   if (mismatchNames.length > 0) {
@@ -242,9 +334,67 @@ export function skippedMemberNotices(
       text: t("Common:EncryptedSkippedKeyMismatch", {
         users: mismatchNames.join(", "),
       }),
+      namesLeftOut: true,
+    });
+  }
+  if (uncheckedNames.length > 0) {
+    notices.push({
+      level: "warning",
+      text: t("Common:EncryptedInviteFailed", {
+        users: uncheckedNames.join(", "),
+      }),
+      namesLeftOut: true,
     });
   }
   return notices;
+}
+
+/**
+ * The sentences that name everyone an invitation left out when it invited
+ * nobody: the invitees the key check skipped and the ones the server refused.
+ */
+// Spec: private-rooms/room-membership, "An invitation that invited nobody keeps the invite form"
+export function notInvitedReasons(
+  t: TFunction,
+  skipped: SkippedRoomMember[],
+  refused: TRefusedInvitee[] = [],
+): string[] {
+  const nameOf = (m: { id: string; displayName?: string }) =>
+    m.displayName || m.id;
+  const namesOf = (members: { id: string; displayName?: string }[]) =>
+    members.map(nameOf).join(", ");
+
+  const withoutKey = [
+    ...skipped.filter((m) => m.reason === "no-key"),
+    ...refused.filter((entry) => entry.noKey).map((entry) => entry.member),
+  ];
+  const withRefusedKey = skipped.filter(
+    (m) => m.reason === "key-mismatch-refused",
+  );
+  const refusedOtherwise = [
+    ...skipped.filter((m) => waitsForAccess(m.reason)),
+    ...refused.filter((entry) => !entry.noKey).map((entry) => entry.member),
+  ];
+
+  const reasons: string[] = [];
+  if (withoutKey.length > 0) {
+    reasons.push(
+      t("Common:EncryptedInviteNoKey", { users: namesOf(withoutKey) }),
+    );
+  }
+  if (withRefusedKey.length > 0) {
+    reasons.push(
+      t("Common:EncryptedSkippedKeyMismatch", {
+        users: namesOf(withRefusedKey),
+      }),
+    );
+  }
+  if (refusedOtherwise.length > 0) {
+    reasons.push(
+      t("Common:EncryptedInviteFailed", { users: namesOf(refusedOtherwise) }),
+    );
+  }
+  return reasons;
 }
 
 // Spec: private-rooms/room-membership, "Invited members receive re-wrapped file keys"
@@ -281,11 +431,11 @@ export async function rewrapForInvitedMembers({
       const failures = fileResults.filter((r) => !r.success);
       const hasAlert = failures.length > 0 || allSkipped.length > 0;
       onProgress({ percent: 100, completed: true, alert: hasAlert });
-      const outcome = getInviteOutcome(
-        newMembers,
-        allSkipped,
-        missingFileIdsByMember,
-      );
+      const keyReplacedFileIds = keyReplacedIdsOf(fileResults);
+      const outcome: TInviteOutcome = {
+        ...getInviteOutcome(newMembers, allSkipped, missingFileIdsByMember),
+        ...(keyReplacedFileIds.length > 0 && { keyReplacedFileIds }),
+      };
       for (const member of outcome.granted) {
         pendingAccessStore.clear(roomId, member.id);
       }
@@ -299,9 +449,11 @@ export async function rewrapForInvitedMembers({
       if (failures.length > 0) {
         notices.push({
           level: "warning",
-          text: t("Common:EncryptedReencryptPartialFailure", {
-            count: failures.length,
-          }),
+          text: reencryptFailureText(
+            t,
+            failures.map((r) => r.fileId),
+            keyReplacedFileIds,
+          ),
         });
       } else if (allSkipped.length === 0) {
         notices.push({ level: "success", text: t("Common:UsersInvited") });
@@ -381,7 +533,7 @@ export async function retryPendingAccess({
   };
 
   try {
-    const { skippedMembers, missingFileIdsByMember } =
+    const { fileResults, skippedMembers, missingFileIdsByMember } =
       pending.missingFileIds === "all"
         ? await addMembersToEncryptedRoom(roomId, [member], options)
         : await rewrapMissingFilesForMember(
@@ -415,9 +567,11 @@ export async function retryPendingAccess({
       pendingAccessStore.record({ roomId, userId: member.id, missingFileIds });
       return {
         level: "warning",
-        text: t("Common:EncryptedReencryptPartialFailure", {
-          count: missingFileIds.length,
-        }),
+        text: reencryptFailureText(
+          t,
+          missingFileIds,
+          keyReplacedIdsOf(fileResults),
+        ),
       };
     }
 
@@ -469,8 +623,9 @@ export async function rewrapPendingAccessOfMember({
 }
 
 /**
- * Checks that a new owner of the room holds a verified key. Resolves with the
- * refusal to show, or null when the candidate can own the room.
+ * Checks that a new owner of the room is one of its members and holds a
+ * verified key. Resolves with the refusal to show, or null when the
+ * candidate can own the room.
  */
 export async function getNewOwnerKeyRefusal(
   t: TFunction,
@@ -478,6 +633,26 @@ export async function getNewOwnerKeyRefusal(
   candidate: { id: string; label?: string; displayName?: string },
   currentUserId: string,
 ): Promise<string | null> {
+  // Spec: private-rooms/room-membership, "Owner candidates are current members"
+  let members: Awaited<ReturnType<typeof getRoomMembers>>["items"];
+  try {
+    members = await readAllPages((startIndex) =>
+      getRoomMembers(roomId, { count: 100, startIndex }),
+    );
+  } catch {
+    return t("Common:OwnerCandidatesLoadFailed");
+  }
+  const isMember = members.some(
+    (member) =>
+      member?.subjectType === MembersSubjectType.User &&
+      String(member.sharedTo?.id) === String(candidate.id),
+  );
+  if (!isMember) {
+    return t("Common:EncryptedChangeOwnerNotMember", {
+      user: candidate.label || candidate.displayName || candidate.id,
+    });
+  }
+
   const { skipped } = await validateMembersForEncryption(
     Number(roomId),
     [candidate.id],
@@ -535,4 +710,28 @@ export async function prepareNewOwner({
   }
   const stillMissing = new Set(missingFileIdsByMember[candidateId] ?? []);
   return { missingFileIds: fileIds.filter((id) => stillMissing.has(id)) };
+}
+
+/**
+ * The number of files the server names as lacking the candidate's entry
+ * when it refused an owner change with 409, for example a file uploaded
+ * after `prepareNewOwner`; 0 for any other refusal or when none is listed.
+ */
+// Spec: private-rooms/room-membership, "Ownership transfer wraps the candidate's missing files"
+export async function countMissingFilesOfRefusedOwnerChange(
+  error: unknown,
+  roomId: number | string,
+  candidateId: string,
+): Promise<number> {
+  const status = (error as { response?: { status?: number } })?.response
+    ?.status;
+  if (status !== 409) return 0;
+  const listed = await getRoomMissingFileKeys(roomId, [candidateId]).catch(
+    () => [],
+  );
+  const candidate = candidateId.toLowerCase();
+  return (
+    listed.find((entry) => entry.userId.toLowerCase() === candidate)?.fileIds
+      .length ?? 0
+  );
 }

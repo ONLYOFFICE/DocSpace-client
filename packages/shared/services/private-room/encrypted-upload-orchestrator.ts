@@ -38,24 +38,29 @@ import type { TFunction } from "i18next";
 import { RoomsType } from "../../enums";
 import {
   abortUploadSession,
+  deleteFile,
   finalizeUploadSession,
   getFileEncryptionAccess,
+  getProgress,
   setFileEncryptionKeys,
   startUploadSession,
   uploadChunkParallel,
   uploadChunkSequential,
 } from "../../api/files";
-import type { TFile } from "../../api/files/types";
+import type { TFile, TOperation } from "../../api/files/types";
 import { getUserById } from "../../api/people";
 import { getRoomEncryptionKeys } from "../../api/privacy";
 import { requestDeviceSetupHint } from "../encryption/device-setup-hint-notifier";
-import { rememberEncryptedFilename } from "../encryption/filename-cache";
-import { wipeDek } from "../encryption/file-keys";
+import {
+  forgetEncryptedFilename,
+  rememberEncryptedFilename,
+} from "../encryption/filename-cache";
+import { decryptFileFromBlob, wipeDek } from "../encryption/file-keys";
 import { wrapDekForRecipients } from "../encryption/room-file-access";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
 import { CryptoError } from "../encryption/errors";
 import type { DSE3Header, IdentityKeyPair } from "../encryption/types";
-import { selectMemberKeys } from "./room-member-keys";
+import { selectLinkKeys, selectMemberKeys } from "./room-member-keys";
 import { pendingAccessStore } from "./pending-access";
 import {
   verifyMemberKeys,
@@ -69,7 +74,6 @@ import {
 import {
   assertEncryptedUploadName,
   EncryptedReimportError,
-  makeOpaqueUploadName,
   prepareEncryptedUpload,
   recoverDekForReimport,
   sniffDse3Upload,
@@ -78,6 +82,7 @@ import {
 } from "./encrypted-upload";
 import {
   listDecryptedFileNames,
+  nameUploadsForComparison,
   resolveNameClashes,
   type TNameClash,
 } from "./encrypted-name-clash";
@@ -158,12 +163,17 @@ export interface EncryptedFileUploadArgs {
    * queues the fan-outs, so a changed member key is asked about once.
    */
   serializeFanOut?: <T>(fanOut: () => Promise<T>) => Promise<T>;
+  /**
+   * The name the file is stored under instead of its own ("keep both" of a
+   * name clash). A container keeps its own name, which the key recovery reads.
+   */
+  name?: string;
 }
 
 export interface OrchestrateEncryptedUploadArgs
   extends Omit<
     EncryptedFileUploadArgs,
-    "identity" | "userId" | "publicKeyId" | "publicKey"
+    "identity" | "userId" | "publicKeyId" | "publicKey" | "name"
   > {
   files: File[];
   /** The upload-panel ids of `files`, in order; generated when left out. */
@@ -207,6 +217,8 @@ export type EncryptedUploadRetryItem = {
 export type EncryptedUploadNameClash = {
   uploadId: string;
   file: File;
+  /** The name compared: for a re-imported container, the recovered one. */
+  name: string;
   renamed: string;
 };
 
@@ -251,6 +263,32 @@ export class EncryptedWrapError extends Error {
     this.cause = cause;
   }
 }
+
+/** The destination folder could not be listed, so its names were not compared. */
+export class EncryptedNameCheckError extends Error {
+  constructor(cause: unknown) {
+    super("The names of the destination folder could not be compared");
+    this.name = "EncryptedNameCheckError";
+    this.cause = cause;
+  }
+}
+
+/**
+ * The file was stored, its uploader's entry could not be written, and the
+ * stored file was removed again.
+ */
+export class EncryptedUploadNotKeptError extends Error {
+  constructor(cause: unknown) {
+    super("The uploaded file could not be sealed and was removed");
+    this.name = "EncryptedUploadNotKeptError";
+    this.cause = cause;
+  }
+}
+
+const OWN_ENTRY_WRITE_ATTEMPTS = 3;
+const OWN_ENTRY_RETRY_DELAY_MS = 250;
+const REMOVAL_CHECKS = 20;
+const REMOVAL_CHECK_DELAY_MS = 300;
 
 export interface OrchestrateResult {
   results: UploadFileResult[];
@@ -337,6 +375,12 @@ export async function nameSkippedMembers(
 export const getEncryptedUploadErrorMessage = (t: TFunction, error: unknown) => {
   if (error instanceof EncryptedReimportError) {
     return t("Common:EncryptionReimportFailed");
+  }
+  if (error instanceof EncryptedUploadNotKeptError) {
+    return t("Common:EncryptionUploadNotKept");
+  }
+  if (error instanceof EncryptedNameCheckError) {
+    return t("Common:EncryptedNameCheckFailed");
   }
   if (error instanceof EncryptedWrapError) {
     return t("Common:EncryptionUploadWrapFailed");
@@ -489,6 +533,63 @@ function extractFileFromUploadResponse(res: unknown): TFile | undefined {
   return candidate.data?.file ?? candidate.file ?? candidate.response?.file;
 }
 
+const pause = (ms: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+/**
+ * Writes the uploader's own entry, trying the request again when it fails.
+ * A write whose answer was lost may still have landed, so the last word is
+ * the entry the server holds for the caller.
+ */
+async function writeOwnEntry(
+  fileId: number | string,
+  ownWraps: Awaited<ReturnType<typeof wrapDekForRecipients>>,
+): Promise<boolean> {
+  for (let attempt = 1; attempt <= OWN_ENTRY_WRITE_ATTEMPTS; attempt += 1) {
+    try {
+      await setFileEncryptionKeys(fileId, ownWraps);
+      return true;
+    } catch {
+      if (attempt < OWN_ENTRY_WRITE_ATTEMPTS) {
+        await pause(OWN_ENTRY_RETRY_DELAY_MS);
+      }
+    }
+  }
+  try {
+    const access = await getFileEncryptionAccess(fileId);
+    return (access?.fileKeys ?? []).length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Deletes a stored upload nobody can decrypt. The request only queues the
+ * deletion, so the file counts as removed once its operation has finished
+ * without an error.
+ */
+async function removeStoredUpload(fileId: number | string): Promise<boolean> {
+  try {
+    const queued = await deleteFile(Number(fileId), false, true);
+    let operation: TOperation | undefined = queued?.[0];
+    for (
+      let check = 0;
+      operation && !operation.finished && check < REMOVAL_CHECKS;
+      check += 1
+    ) {
+      await pause(REMOVAL_CHECK_DELAY_MS);
+      const operationId: string = operation.id;
+      const progress: TOperation[] | undefined = await getProgress(operationId);
+      operation = progress?.find((candidate) => candidate.id === operationId);
+    }
+    return !!operation?.finished && !operation.error;
+  } catch {
+    return false;
+  }
+}
+
 async function wrapDekForSelfAndRoom(args: {
   fileId: number | string;
   dek: Uint8Array;
@@ -516,14 +617,30 @@ async function wrapDekForSelfAndRoom(args: {
 
   // 1. Self-wrap first — guarantees the uploader can decrypt even if the room
   // member fanout fails mid-flight.
-  const ownWraps = await wrapDekForRecipients({
-    dek,
-    senderIdentity: identity,
-    senderUserId: userId,
-    recipients: [{ userId, publicKey, publicKeyId }],
-    fileId: fileIdNumeric,
-  });
-  await setFileEncryptionKeys(fileId, ownWraps);
+  // Spec: file-operations, "A stored upload without the uploader's entry is not kept"
+  let ownEntryWritten = false;
+  let ownEntryError: unknown;
+  try {
+    const ownWraps = await wrapDekForRecipients({
+      dek,
+      senderIdentity: identity,
+      senderUserId: userId,
+      recipients: [{ userId, publicKey, publicKeyId }],
+      fileId: fileIdNumeric,
+    });
+    if (ownWraps.length === 0) {
+      throw new Error("the file key could not be wrapped for the uploader");
+    }
+    ownEntryWritten = await writeOwnEntry(fileId, ownWraps);
+  } catch (error) {
+    ownEntryError = error;
+  }
+  if (!ownEntryWritten) {
+    const removed = await removeStoredUpload(fileId);
+    throw removed
+      ? new EncryptedUploadNotKeptError(ownEntryError)
+      : new EncryptedWrapError(ownEntryError);
+  }
 
   const fanOutToRoom = async (): Promise<TRoomShare> => {
     let readMembers: string[] = [];
@@ -550,24 +667,48 @@ async function wrapDekForSelfAndRoom(args: {
         });
       }
 
-      readMembers = recipients.map((recipient) => recipient.userId);
-      if (recipients.length === 0) return { skipped: [] };
+      // Spec: private-rooms/encryption-core, "An external link has a key pair of its own"
+      const links = selectLinkKeys(publicKeys);
 
-      const { verified, skipped } = await verifyMemberKeys(recipients, {
-        scopeUserId: userId,
-        refusals,
-      });
-      if (verified.length === 0) return { skipped };
+      readMembers = recipients.map((recipient) => recipient.userId);
+      if (recipients.length === 0 && links.length === 0) return { skipped: [] };
+
+      const { verified, skipped: unverified } = await verifyMemberKeys(
+        recipients,
+        { scopeUserId: userId, refusals },
+      );
+      // A key that could not be checked or used is not a refused key change:
+      // the member is one the upload could not share with, and waits.
+      // Spec: private-rooms/encryption-core, "A peer key that could not be checked is reported per operation"
+      const skipped = unverified.filter(
+        (s) => s.reason === "key-mismatch-refused",
+      );
+      const notShared = unverified
+        .filter((s) => s.reason !== "key-mismatch-refused")
+        .map((s) => s.userId);
+      if (verified.length === 0 && links.length === 0) {
+        return notShared.length > 0 ? { skipped, failedFor: notShared } : { skipped };
+      }
 
       const newKeys = await wrapDekForRecipients({
         dek,
         senderIdentity: identity,
         senderUserId: userId,
-        recipients: verified,
+        // The server stores the wrap of a link that covers the file and
+        // names any other link among the skipped.
+        recipients: [...verified, ...links],
         fileId: fileIdNumeric,
       });
 
-      if (newKeys.length === 0) return { skipped };
+      // A member whose key could not be wrapped for waits for access.
+      const leftOut = [
+        ...notShared,
+        ...verified
+          .filter((r) => !newKeys.some((k) => k.userId === r.userId))
+          .map((r) => r.userId),
+      ];
+      const notWrapped = leftOut.length > 0 ? { failedFor: leftOut } : {};
+      if (newKeys.length === 0) return { skipped, ...notWrapped };
 
       const allKeys = [
         ...existingFileKeys.map((k) => ({
@@ -578,9 +719,12 @@ async function wrapDekForSelfAndRoom(args: {
         ...newKeys,
       ];
       const written = await setFileEncryptionKeys(fileId, allKeys);
-      const unreadableFor = (written?.skippedUserIds ?? []).map(String);
+      const unreadableFor = (written?.skippedUserIds ?? [])
+        .map(String)
+        .filter((id) => !links.some((link) => link.userId === id));
       return {
         skipped,
+        ...notWrapped,
         ...(unreadableFor.length > 0 ? { unreadableFor } : {}),
       };
     } catch {
@@ -592,11 +736,13 @@ async function wrapDekForSelfAndRoom(args: {
   return serializeFanOut ? serializeFanOut(fanOutToRoom) : fanOutToRoom();
 }
 
-/** A file downloaded without decryption goes back under its original key. */
-async function prepareReimport(
+/** A file downloaded without decryption is decrypted and uploaded again under a new key. */
+// Spec: private-rooms/file-operations, "Re-import of a file downloaded without decryption"
+export async function prepareReimport(
   file: File,
   header: DSE3Header,
-  { roomId, userId, identity }: EncryptedFileUploadArgs,
+  { roomId, userId, identity, name }: EncryptedFileUploadArgs,
+  encrypt: (clearFile: File) => Promise<PreparedUpload>,
 ): Promise<PreparedUpload> {
   const { dek, realName } = await recoverDekForReimport({
     file,
@@ -605,15 +751,22 @@ async function prepareReimport(
     userId,
     identity,
   });
-  return {
-    data: file,
-    encrypted: true,
-    dek,
-    uploadFileName: makeOpaqueUploadName(file.name),
-    originalFileType: file.type || "application/octet-stream",
-    originalFileSize: file.size,
-    originalFileName: realName,
-  };
+  let clear: Blob;
+  try {
+    ({ data: clear } = await decryptFileFromBlob(file, dek));
+  } catch (error) {
+    throw new EncryptedReimportError(
+      `re-imported container does not decrypt: ${(error as Error)?.message}`,
+    );
+  } finally {
+    wipeDek(dek);
+  }
+  return encrypt(
+    new File([clear], name ?? realName, {
+      type: file.type,
+      lastModified: file.lastModified,
+    }),
+  );
 }
 
 /**
@@ -639,6 +792,7 @@ export async function uploadEncryptedFile(
     memberKeyRefusals,
     uploadThreads = 1,
     serializeFanOut,
+    name,
   } = args;
 
   let prepared: PreparedUpload | null = null;
@@ -651,18 +805,26 @@ export async function uploadEncryptedFile(
     // Signal the encryption phase so the upload-panel row can show a label.
     uploadStore?.setItemLabel?.(uploadId, "encrypting");
     try {
+      const encrypt = (clearFile: File) =>
+        prepareEncryptedUpload({
+          file: clearFile,
+          folderId: typeof folderId === "number" ? folderId : Number(folderId),
+          roomType: RoomsType.CustomRoom,
+          isPrivate: true,
+          onProgress: (fraction) =>
+            uploadStore?.reportEncryptionProgress?.(uploadId, fraction),
+        });
       const reimportHeader = await sniffDse3Upload(file);
       prepared = reimportHeader
-        ? await prepareReimport(file, reimportHeader, args)
-        : await prepareEncryptedUpload({
-            file,
-            folderId:
-              typeof folderId === "number" ? folderId : Number(folderId),
-            roomType: RoomsType.CustomRoom,
-            isPrivate: true,
-            onProgress: (fraction) =>
-              uploadStore?.reportEncryptionProgress?.(uploadId, fraction),
-          });
+        ? await prepareReimport(file, reimportHeader, args, encrypt)
+        : await encrypt(
+            name
+              ? new File([file], name, {
+                  type: file.type,
+                  lastModified: file.lastModified,
+                })
+              : file,
+          );
     } finally {
       // Always clear the label whether encryption succeeded or failed.
       uploadStore?.setItemLabel?.(uploadId, undefined);
@@ -736,7 +898,14 @@ export async function uploadEncryptedFile(
         serializeFanOut,
       });
     } catch (error) {
-      throw new EncryptedWrapError(error);
+      if (error instanceof EncryptedUploadNotKeptError) {
+        forgetEncryptedFilename(fileId);
+        stored = {};
+        throw error;
+      }
+      throw error instanceof EncryptedWrapError
+        ? error
+        : new EncryptedWrapError(error);
     }
     const skippedMembers = share.skipped;
     // Spec: private-rooms/room-membership, "Trusting a changed key wraps what the member missed"
@@ -839,8 +1008,12 @@ async function checkUploadNameClashes(
   userId: string,
   identity: IdentityKeyPair,
   onNameClash: (clashes: EncryptedUploadNameClash[]) => Promise<boolean>,
-): Promise<Map<string, string> | null> {
+): Promise<{
+  renames: Map<string, string>;
+  unchecked: Map<string, Error>;
+} | null> {
   const byFolder = new Map<string, EncryptedUploadRetryItem[]>();
+  const unchecked = new Map<string, Error>();
   for (const entry of entries) {
     const key = String(entry.folderId);
     byFolder.set(key, [...(byFolder.get(key) ?? []), entry]);
@@ -858,28 +1031,45 @@ async function checkUploadNameClashes(
         identity,
       );
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: the upload goes on without the check; the failure is logged for triage.
-      console.error("[ENCRYPTION] upload name clashes not checked:", error);
+      // Spec: private-rooms/file-operations, "The name comparison of a private upload is not skipped"
+      const failure = new EncryptedNameCheckError(error);
+      for (const entry of folderEntries) unchecked.set(entry.uploadId, failure);
       continue;
     }
-    clashes.push(
-      ...resolveNameClashes(
-        folderEntries.map((entry) => ({ item: entry, name: entry.file.name })),
-        existingNames,
-      ),
+    const { named, failed } = await nameUploadsForComparison(
+      folderEntries,
+      (entry) => entry.file,
+      roomId,
+      userId,
+      identity,
     );
+    for (const { item, error } of failed) {
+      unchecked.set(
+        item.uploadId,
+        error instanceof EncryptedReimportError
+          ? error
+          : new EncryptedReimportError((error as Error)?.message),
+      );
+    }
+    clashes.push(...resolveNameClashes(named, existingNames));
   }
 
-  if (clashes.length === 0) return new Map();
+  if (clashes.length === 0) return { renames: new Map(), unchecked };
   const keepBoth = await onNameClash(
-    clashes.map(({ item, renamed }) => ({
+    clashes.map(({ item, name, renamed }) => ({
       uploadId: item.uploadId,
       file: item.file,
+      name,
       renamed,
     })),
   );
   return keepBoth
-    ? new Map(clashes.map(({ item, renamed }) => [item.uploadId, renamed]))
+    ? {
+        renames: new Map(
+          clashes.map(({ item, renamed }) => [item.uploadId, renamed]),
+        ),
+        unchecked,
+      }
     : null;
 }
 
@@ -915,15 +1105,18 @@ async function runEncryptedUploadBatch(
     };
   }
 
-  const renames = options.onNameClash
+  const nameCheck = options.onNameClash
     ? await checkUploadNameClashes(
         entries,
         gate.userId,
         gate.identity,
         options.onNameClash,
       )
-    : new Map<string, string>();
-  if (!renames) {
+    : {
+        renames: new Map<string, string>(),
+        unchecked: new Map<string, Error>(),
+      };
+  if (!nameCheck) {
     return {
       results: entries.map(({ file, uploadId }) => ({
         ok: false,
@@ -976,15 +1169,27 @@ async function runEncryptedUploadBatch(
       continue;
     }
 
-    const renamed = renames.get(uploadId);
+    const uncheckedName = nameCheck.unchecked.get(uploadId);
+    if (uncheckedName) {
+      options.onFileError?.(file, uncheckedName, uploadId);
+      results.push({
+        ok: false,
+        uploadId,
+        originalName: file.name,
+        error: uncheckedName,
+      });
+      continue;
+    }
+
     const result = await uploadEncryptedFile(
-      renamed
-        ? new File([file], renamed, {
-            type: file.type,
-            lastModified: file.lastModified,
-          })
-        : file,
-      { ...fileArgs, folderId, roomId, signal },
+      file,
+      {
+        ...fileArgs,
+        folderId,
+        roomId,
+        signal,
+        name: nameCheck.renames.get(uploadId),
+      },
       uploadId,
     );
     results.push(result);

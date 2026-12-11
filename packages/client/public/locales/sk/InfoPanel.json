@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Sekcia «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Priestor «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analyzujte odpovede pomocou AI",
-  "FormRoomAIModalConnect": "Pripojiť databázu",
-  "FormRoomAIModalDescription": "Pripojte databázu na analýzu všetkých zhromaždených odpovedí pomocou \"Ask AI\". Môžete pokračovať aj bez nej a pýtať sa len na tento formulár.",
-  "FormRoomAIModalTitle": "Získajte lepšie informácie",
   "FormRoomAINotConnectedDescription": "Ukladajte odpovede ako štruktúrované údaje. V nastaveniach priestoru zapnite synchronizáciu databázy, aby ste odomkli analýzu s podporou AI pomocou \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Pripojte poskytovateľa AI v nastaveniach pracovného priestoru, aby ste mohli analyzovať údaje formulárov pomocou \"Ask AI\", vytvárať grafy a objavovať prehľady.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Požiadajte <1>supersprávcu</1>, aby v nastaveniach pracovného priestoru pripojil a zapnul poskytovateľa AI, aby ste mohli analyzovať údaje z formulárov pomocou \"Ask AI\", vytvárať grafy a získavať poznatky.",
@@ -37,8 +34,10 @@
   "GoToDate": "Prejsť na dátum",
   "GroupsEmptyScreenText": "Pozrite si detaily skupín tu.",
   "GuestsEmptyScreenText": "Podrobnosti o hosťoch nájdete tu",
+  "HistoryEmptyForDateText": "K tomuto dátumu nie je žiadna aktivita",
   "HistoryEmptyScreenText": "Tu sa zobrazí história aktivít",
   "HistoryThirdParty": "Zobrazenie histórie nie je možné pre verejné miestnosti s pripojenými úložiskami tretích strán",
+  "KnowledgeBasesEmptyScreenText": "Podrobnosti o znalostnej báze nájdete tu",
   "LastUpdateInfo": "Posledná aktualizácia",
   "LifetimeEnds": "Doba používania sa končí",
   "MembersEmptyScreenText": "Tu nájdete podrobnosti o členoch",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Podrobnosti o miestnosti nájdete tu",
   "SelectedGroups": "Vybrané skupiny",
   "SelectedUsers": "Vybrané účty",
+  "SkillSetsEmptyScreenText": "Podrobnosti o sade zručností nájdete tu",
   "StorageType": "Typ úložného priestoru",
   "Users": "Používatelia"
 }

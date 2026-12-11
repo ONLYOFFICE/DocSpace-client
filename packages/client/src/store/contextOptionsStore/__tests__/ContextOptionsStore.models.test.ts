@@ -79,6 +79,21 @@ describe("ContextOptionsStore.getFolderModel — characterization", () => {
       "upload-files",
     ]);
   });
+
+  it("No keys", () => {
+    const store = createTestContextOptionsStore({
+      selectedFolderStore: { security: { Create: true } },
+      treeFoldersStore: { isPrivacyFolder: true },
+      uploadDataStore: { shouldEncryptCurrentUpload: () => false },
+    });
+    const model = store.getFolderModel(t) as { key: string }[];
+
+    expect(model.map((option) => option.key)).toEqual([
+      "new-folder",
+      "separator",
+      "upload-files",
+    ]);
+  });
 });
 
 describe("ContextOptionsStore.getFolderModel — Knowledge room", () => {
@@ -104,27 +119,38 @@ describe("ContextOptionsStore.getFolderModel — Knowledge room", () => {
 describe("ContextOptionsStore.getFolderModel — Instructions room", () => {
   const instructionsRoom = { security: { Create: true }, roomType: RoomsType.InstructionsRoom };
 
-  it("offers the workspace and device uploads, as a Knowledge room does, and a skill written by AI", () => {
+  it("offers a skill written by AI first, then a skill from the template, then the workspace and device uploads", () => {
     const store = createTestContextOptionsStore({ selectedFolderStore: instructionsRoom });
     expect(menuShape(store.getFolderModel(t) as unknown[])).toEqual([
+      { key: "create-skill-with-ai", label: "Common:CreateSkillWithAI" },
+      { key: "new-markdown", label: "Common:CreateSkill" },
+      { key: "separator", label: undefined },
       { key: "upload-from-storage", label: "EmptyView:UploadFromPortalTitle" },
       { key: "upload-from-device", label: "EmptyView:UploadDeviceOptionTitle" },
-      { key: "create-skill-with-ai", label: "Common:CreateSkillWithAI" },
     ]);
   });
 
-  it("keeps all three while vectorization is off", () => {
+  it("keeps them all while vectorization is off", () => {
     const store = createTestContextOptionsStore({
       selectedFolderStore: instructionsRoom,
       settingsStore: { aiConfig: { vectorizationEnabled: false } },
     });
-    expect(menuShape(store.getFolderModel(t) as unknown[])).toHaveLength(3);
+    expect(menuShape(store.getFolderModel(t) as unknown[])).toHaveLength(5);
   });
 
+  // The template needs the AI service, not a model; writing with AI needs both.
   it.each([
-    ["AI is not set up on the portal", { aiReady: false }],
-    ["AI services are off", { aiServicesEnabled: false }],
-  ])("keeps only the uploads while %s", (_, settingsStore) => {
+    [
+      "the template and the uploads while AI is not set up on the portal",
+      { aiReady: false },
+      ["new-markdown", "separator", "upload-from-storage", "upload-from-device"],
+    ],
+    [
+      "only the uploads while AI services are off",
+      { aiServicesEnabled: false },
+      ["upload-from-storage", "upload-from-device"],
+    ],
+  ])("keeps %s", (_, settingsStore, keys) => {
     const store = createTestContextOptionsStore({
       selectedFolderStore: instructionsRoom,
       settingsStore,
@@ -133,7 +159,27 @@ describe("ContextOptionsStore.getFolderModel — Instructions room", () => {
       menuShape(store.getFolderModel(t) as unknown[]).map(
         (item) => (item as { key: string }).key,
       ),
-    ).toEqual(["upload-from-storage", "upload-from-device"]);
+    ).toEqual(keys);
+  });
+
+  // Writing with AI opens the chat, so it is offered where the chat works.
+  it.each([
+    ["a guest", { userStore: { user: { id: "user-1", isVisitor: true } } }],
+    ["a visitor who is not signed in", { userStore: { user: undefined } }],
+    [
+      "a portal whose paid period has run out",
+      { currentTariffStatusStore: { isNotPaidPeriod: true } },
+    ],
+  ])("keeps the template and the uploads for %s", (_, stores) => {
+    const store = createTestContextOptionsStore({
+      selectedFolderStore: instructionsRoom,
+      ...stores,
+    });
+    expect(
+      menuShape(store.getFolderModel(t) as unknown[]).map(
+        (item) => (item as { key: string }).key,
+      ),
+    ).toEqual(["new-markdown", "separator", "upload-from-storage", "upload-from-device"]);
   });
 
   it("offers the skill while it is not known yet whether AI is set up", () => {
@@ -141,7 +187,7 @@ describe("ContextOptionsStore.getFolderModel — Instructions room", () => {
       selectedFolderStore: instructionsRoom,
       settingsStore: { aiReady: null },
     });
-    expect(menuShape(store.getFolderModel(t) as unknown[])).toHaveLength(3);
+    expect(menuShape(store.getFolderModel(t) as unknown[])).toHaveLength(5);
   });
 });
 
@@ -225,12 +271,11 @@ describe("ContextOptionsStore.getGroupContextOptions — Private section", () =>
 
   it("Context menu of a private room in the section", () => {
     const inRooms = keysFor("/rooms/shared/filter");
-    const inPrivate = keysFor("/private/filter");
+    const inPrivate = keysFor("/encrypted/filter");
 
+    // Spec: private-rooms/sidebar-section, "Room groups in the section"
     expect(inRooms).toEqual(expect.arrayContaining(ROOM_GROUP_KEYS));
-    expect(inPrivate).toEqual(
-      inRooms.filter((key) => !ROOM_GROUP_KEYS.includes(key as string)),
-    );
+    expect(inPrivate).toEqual(inRooms);
   });
 });
 

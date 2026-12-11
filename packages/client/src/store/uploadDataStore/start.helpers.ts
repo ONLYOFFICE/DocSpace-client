@@ -35,13 +35,28 @@
 
 import { runInAction } from "mobx";
 import uniqueid from "lodash/uniqueId";
-import { checkIsFileExist, getFolderInfo } from "@docspace/shared/api/files";
+import {
+  checkIsFileExist,
+  getFolder,
+  getFolderInfo,
+} from "@docspace/shared/api/files";
+import FilesFilter from "@docspace/shared/api/files/filter";
+import type { TFolder } from "@docspace/shared/api/files/types";
+
+import { getVersionTarget } from "SRC_DIR/helpers/versionTarget";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
-import { RoomsType } from "@docspace/shared/enums";
+import {
+  FileStatus,
+  FilterType,
+  RoomsType,
+  SortByFieldName,
+} from "@docspace/shared/enums";
 import { requireUnlock } from "@docspace/shared/services/encryption/secret-storage";
+import i18n from "../../i18n";
 import {
   listDecryptedFileNames,
+  nameUploadsForComparison,
   resolveNameClashes,
 } from "@docspace/shared/services/private-room/encrypted-name-clash";
 
@@ -51,7 +66,10 @@ import type { TConflictResolveDialogData } from "SRC_DIR/components/dialogs/Conf
 import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
-import { finishUploadIfSettled } from "./chunkUpload.helpers";
+import {
+  finishUploadIfSettled,
+  retryFinalizeImpl,
+} from "./chunkUpload.helpers";
 import type {
   default as UploadDataStore,
   TAxiosLikeError,
@@ -238,6 +256,8 @@ export type TPrivateRename = {
   title: string;
   /** The name the new file takes. */
   name: string;
+  /** A re-imported container, whose own name must stay for its recovery. */
+  recovered: boolean;
 };
 
 /**
@@ -250,6 +270,8 @@ async function findPrivateNameClashes(
   self: UploadDataStore,
   items: TUploadFile[],
 ): Promise<TPrivateRename[]> {
+  // Spec: private-rooms/file-operations, "The name comparison of a private upload is not skipped"
+  if (await failPrivateItemsOnUnreadableKeyList(self, items)) return [];
   const privateItems = items.filter((f) => self.willEncryptItem(f));
   if (privateItems.length === 0) return [];
 
@@ -271,21 +293,91 @@ async function findPrivateNameClashes(
     const roomId = folderItems[0].target.encryptionRoomId;
     if (roomId === null) continue;
 
-    const existingNames = await listDecryptedFileNames(
-      folderId,
+    let existingNames: string[];
+    try {
+      existingNames = await listDecryptedFileNames(
+        folderId,
+        roomId,
+        String(userId),
+        identity,
+      );
+    } catch {
+      // Spec: private-rooms/file-operations, "The name comparison of a private upload is not skipped"
+      failQueuedItems(
+        self,
+        folderItems,
+        i18n.t("Common:EncryptedNameCheckFailed"),
+      );
+      continue;
+    }
+    const { named, failed } = await nameUploadsForComparison(
+      folderItems,
+      (item) => item.file,
       roomId,
       String(userId),
       identity,
     );
-    const clashes = resolveNameClashes(
-      folderItems.map((item) => ({ item, name: item.file.name })),
-      existingNames,
+    failQueuedItems(
+      self,
+      failed.map(({ item }) => item),
+      i18n.t("Common:EncryptionReimportFailed"),
     );
-    clashes.forEach(({ item, name, renamed }) => {
-      renames.push({ uniqueId: item.uniqueId, title: name, name: renamed });
-    });
+    const recovered = new Set(
+      named.filter((n) => n.recovered).map((n) => n.item.uniqueId),
+    );
+    resolveNameClashes(named, existingNames).forEach(
+      ({ item, name, renamed }) => {
+        renames.push({
+          uniqueId: item.uniqueId,
+          title: name,
+          name: renamed,
+          recovered: recovered.has(item.uniqueId),
+        });
+      },
+    );
   }
   return renames;
+}
+
+/**
+ * Reads a key list that is not known yet, so that the files bound for a
+ * private room are counted as the gate will count them; when the read fails,
+ * those files fail as the gate would fail them. True when they failed.
+ */
+async function failPrivateItemsOnUnreadableKeyList(
+  self: UploadDataStore,
+  items: TUploadFile[],
+) {
+  if (!(await self.isKeyListUnreadable())) return false;
+
+  failQueuedItems(
+    self,
+    items.filter((item) => item.target.isPrivate),
+    i18n.t("Common:EncryptionKeysLoadFailed"),
+  );
+  return true;
+}
+
+/** Fails files before they are sent; the rows may not be queued yet. */
+function failQueuedItems(
+  self: UploadDataStore,
+  items: TUploadFile[],
+  errorMessage: string,
+) {
+  runInAction(() => {
+    items.forEach((item) => {
+      item.inAction = true;
+      item.error = errorMessage;
+      item.percent = 0;
+      const historyItem = self.uploadedFilesHistory.find(
+        (f) => f.uniqueId === item.uniqueId,
+      );
+      if (historyItem) {
+        historyItem.error = errorMessage;
+        historyItem.percent = 0;
+      }
+    });
+  });
 }
 
 /** Keeps both files of a private clash: the new one takes its suffixed name. */
@@ -299,10 +391,14 @@ export function keepBothPrivateNamesImpl(
     ...(uploadData.uploadedFilesHistory ?? []),
   ];
 
-  renames.forEach(({ uniqueId, name }) => {
+  renames.forEach(({ uniqueId, name, recovered }) => {
     items
       .filter((item) => item.uniqueId === uniqueId)
       .forEach((item) => {
+        if (recovered) {
+          item.keepBothName = name;
+          return;
+        }
         const { file } = item;
         item.file = Object.assign(
           new File([file], name, {
@@ -313,6 +409,31 @@ export function keepBothPrivateNamesImpl(
         );
       });
   });
+}
+
+async function findVersionTarget(
+  folderId: number | string,
+  title: string,
+  folderInfo: TFolder,
+) {
+  if (folderInfo.providerItem || folderInfo.providerKey) return null;
+
+  const filter = FilesFilter.getDefault({ pageCount: 100 });
+  filter.search = title.replace(/\.[^.]+$/, "") || title;
+  filter.filterType = FilterType.FilesOnly;
+  filter.withSubfolders = false;
+  filter.sortBy = SortByFieldName.CreationDate;
+  filter.sortOrder = "ascending";
+
+  try {
+    const { files } = await getFolder(folderId, filter);
+    return getVersionTarget(
+      files.filter((f) => String(f.folderId) === String(folderId)),
+      title,
+    );
+  } catch {
+    return null;
+  }
 }
 
 export async function handleUploadConflictsImpl(
@@ -350,12 +471,36 @@ export async function handleUploadConflictsImpl(
       conflicts.push({ title, isFile: true });
     });
 
+    const versionTarget =
+      conflicts.length === 1 && privateRenames.length === 0
+        ? await findVersionTarget(
+            toFolderId!,
+            (conflicts[0] as { title: string }).title,
+            folderInfo,
+          )
+        : null;
+
     if (conflicts.length > 0) {
+      const conflictTitles = new Set(
+        conflicts.map((c) => (typeof c === "string" ? c : c.title)),
+      );
+      const editingTitles = (self.filesStore.files ?? [])
+        .filter(
+          (f) =>
+            String(f.folderId) === String(toFolderId) &&
+            conflictTitles.has(f.title) &&
+            ((f.fileStatus ?? 0) & FileStatus.IsEditing) ===
+              FileStatus.IsEditing,
+        )
+        .map((f) => f.title);
+
       self.setConflictDialogData(conflicts, {
         isUploadConflict: true,
         newUploadData: uploadData,
         folderTitle: folderInfo.title,
         ...(privateRenames.length > 0 && { privateRenames }),
+        ...(editingTitles.length > 0 && { editingTitles }),
+        ...(versionTarget && { versionTarget }),
       });
     } else {
       self.handleUploadAndOptionalConversion(uploadData, t, true);
@@ -498,6 +643,9 @@ async function unlockRetriedFiles(
   self: UploadDataStore,
   retryFiles: TUploadFile[],
 ) {
+  if (await failPrivateItemsOnUnreadableKeyList(self, retryFiles)) {
+    return retryFiles.filter((f) => !f.target.isPrivate);
+  }
   if (await self.ensureEncryptionUnlockedForBatch(retryFiles)) {
     return retryFiles;
   }
@@ -582,6 +730,12 @@ export async function retryUploadFilesImpl(
     };
 
     self.primaryProgressDataStore.setPrimaryProgressBarData(progressData);
+  }
+
+  const { pendingFinalize } = retryFile;
+  if (pendingFinalize) {
+    await retryFinalizeImpl(self, uniqueId, pendingFinalize, t);
+    return;
   }
 
   sendRetriedFiles(self, [retryFile], t);

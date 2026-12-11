@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Sekcja «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Obszar «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analizuj odpowiedzi za pomocą AI",
-  "FormRoomAIModalConnect": "Połącz z bazą danych",
-  "FormRoomAIModalDescription": "Połącz baz danych, aby analizować wszystkie zebrane odpowiedzi pomocą \"Ask AI\". Możeszynuować bez i zadawać pytania tylko o ten formularz.",
-  "FormRoomAIModalTitle": "Uzyskaj lepsze spostrzeżenia",
   "FormRoomAINotConnectedDescription": "Przechowuj odpowiedzi jako dane ustrukturyzowane. Włącz synchronizację bazy danych w ustawieniach obszaru, aby odblokować analizę opartą na AI za pomocą \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Połącz dostawcę AI w ustawieniach przestrzeni roboczej, aby analizować dane z formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać nowe spostrzeżenia.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Poproś <1>superadministratora</1> o podłączenie i włączenie dostawcy AI w ustawieniach przestrzeni roboczej, aby analizować dane formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać wnioski.",
@@ -37,8 +34,10 @@
   "GoToDate": "Przejdź do daty",
   "GroupsEmptyScreenText": "Zobacz szczegóły grup tutaj",
   "GuestsEmptyScreenText": "Zobacz dane gości tutaj",
+  "HistoryEmptyForDateText": "Brak aktywności w tym dniu",
   "HistoryEmptyScreenText": "Historia aktywności będzie widoczna tutaj",
   "HistoryThirdParty": "Wyświetlanie historii jest niedostępne dla pokoi publicznych z podłączonymi pamięciami podmiotów trzecich",
+  "KnowledgeBasesEmptyScreenText": "Zobacz szczegóły bazy wiedzy tutaj",
   "LastUpdateInfo": "Ostatnia aktualizacja",
   "LifetimeEnds": "Koniec okresu ważności",
   "MembersEmptyScreenText": "Zobacz dane członków tutaj",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Zobacz dane pokoi tutaj",
   "SelectedGroups": "Wybrane grupy",
   "SelectedUsers": "Wybierz konta",
+  "SkillSetsEmptyScreenText": "Zobacz szczegóły zestawu umiejętności tutaj",
   "StorageType": "Rodzaj pamięci",
   "Users": "Użytkownicy"
 }

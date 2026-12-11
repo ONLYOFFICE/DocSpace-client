@@ -52,6 +52,7 @@ import {
   getPrivateAddressOfE2eRoomsAddress,
   getRoomsAddressOfPrivateAddress,
   getSectionAddressCorrection,
+  isKeysManagementAvailable,
   isPrivateRoomsListRoot,
   type TSectionDecision,
 } from "../privateRoomsSection";
@@ -64,12 +65,12 @@ const categoryOf = (pathname: string) => getCategoryType({ pathname });
 
 describe("Private section addresses", () => {
   it.each([
-    ["/private", CategoryType.PrivateRooms],
-    ["/private/filter", CategoryType.PrivateRooms],
-    ["/private/123", CategoryType.PrivateRoom],
-    ["/private/123/filter", CategoryType.PrivateRoom],
-    ["/private/archived", CategoryType.PrivateArchive],
-    ["/private/archived/filter", CategoryType.PrivateArchive],
+    ["/encrypted", CategoryType.PrivateRooms],
+    ["/encrypted/filter", CategoryType.PrivateRooms],
+    ["/encrypted/123", CategoryType.PrivateRoom],
+    ["/encrypted/123/filter", CategoryType.PrivateRoom],
+    ["/encrypted/archived", CategoryType.PrivateArchive],
+    ["/encrypted/archived/filter", CategoryType.PrivateArchive],
   ])("classifies %s", (pathname, category) => {
     expect(isPrivateRoomsRoute(pathname)).toBe(true);
     expect(categoryOf(pathname)).toBe(category);
@@ -91,9 +92,9 @@ describe("Private section addresses", () => {
   });
 
   it.each([
-    [CategoryType.PrivateRooms, undefined, "/private/filter"],
-    [CategoryType.PrivateRoom, 123, "/private/123/filter"],
-    [CategoryType.PrivateArchive, undefined, "/private/archived/filter"],
+    [CategoryType.PrivateRooms, undefined, "/encrypted/filter"],
+    [CategoryType.PrivateRoom, 123, "/encrypted/123/filter"],
+    [CategoryType.PrivateArchive, undefined, "/encrypted/archived/filter"],
   ])("builds the address of category %s", (category, folderId, url) => {
     expect(getCategoryUrl(category, folderId)).toBe(url);
     expect(categoryOf(url)).toBe(category);
@@ -102,7 +103,7 @@ describe("Private section addresses", () => {
   it("opens an archived private room as the archive address with its folder", () => {
     const url = `${getCategoryUrl(CategoryType.PrivateArchive, 123)}?folder=123`;
 
-    expect(url).toBe("/private/archived/filter?folder=123");
+    expect(url).toBe("/encrypted/archived/filter?folder=123");
     expect(categoryOf(new URL(url, "http://x").pathname)).toBe(
       CategoryType.PrivateArchive,
     );
@@ -111,23 +112,29 @@ describe("Private section addresses", () => {
 
 describe("Private section addresses without the section", () => {
   it.each([
-    ["/private", "", "/rooms/shared", CategoryType.Shared],
+    ["/encrypted", "", "/rooms/shared", CategoryType.Shared],
     [
-      "/private/filter",
+      "/encrypted/filter",
       "?searchArea=Active",
       "/rooms/shared/filter?searchArea=Active",
       CategoryType.Shared,
     ],
-    ["/private/123", "", "/rooms/shared/123", CategoryType.SharedRoom],
     [
-      "/private/123/filter",
+      "/encrypted/filter",
+      "?page=1&searchArea=PrivateRooms&sortby=DateAndTime",
+      "/rooms/shared/filter?page=1&searchArea=Active&sortby=DateAndTime",
+      CategoryType.Shared,
+    ],
+    ["/encrypted/123", "", "/rooms/shared/123", CategoryType.SharedRoom],
+    [
+      "/encrypted/123/filter",
       "?folder=123",
       "/rooms/shared/123/filter?folder=123",
       CategoryType.SharedRoom,
     ],
-    ["/private/archived", "", "/rooms/archived", CategoryType.Archive],
+    ["/encrypted/archived", "", "/rooms/archived", CategoryType.Archive],
     [
-      "/private/archived/filter",
+      "/encrypted/archived/filter",
       "?folder=123",
       "/rooms/archived/filter?folder=123",
       CategoryType.Archive,
@@ -146,9 +153,9 @@ describe("Private section in the sidebar", () => {
   const ids = { roomsFolderId: 1, archiveFolderId: 2 };
 
   it.each([
-    ["/private/filter", "private-rooms"],
-    ["/private/123/filter", "private-rooms"],
-    ["/private/archived/filter", "private-rooms-archive"],
+    ["/encrypted/filter", "private-rooms"],
+    ["/encrypted/123/filter", "private-rooms"],
+    ["/encrypted/archived/filter", "private-rooms-archive"],
   ])("highlights %s", (pathname, activeId) => {
     expect(getClientActiveId(pathname, ids, "?folder=123")).toBe(activeId);
   });
@@ -182,7 +189,7 @@ describe("Private section of a room opened from elsewhere", () => {
   it("leaves a target that is not private where it was", () => {
     expect(
       getCategoryTypeByFolderTypeInSection(FolderType.Rooms, 12, {
-        pathname: "/private/12/filter",
+        pathname: "/encrypted/12/filter",
       }),
     ).toBe(CategoryType.SharedRoom);
     expect(
@@ -193,24 +200,41 @@ describe("Private section of a room opened from elsewhere", () => {
   });
 });
 
+describe("The list answered under the Private root", () => {
+  it("is the Private list, with or without the address' say", () => {
+    expect(
+      getCategoryTypeByFolderTypeInSection(FolderType.PrivateRooms, 0, {
+        isPrivate: true,
+      }),
+    ).toBe(CategoryType.PrivateRooms);
+    expect(
+      getCategoryTypeByFolderTypeInSection(FolderType.PrivateRooms, 0, {
+        isPrivate: false,
+        pathname: "/encrypted/filter",
+      }),
+    ).toBe(CategoryType.PrivateRooms);
+  });
+});
+
 describe("Frame opened in the Private section", () => {
   // The address the SDK JS manager builds from its root path:
   // `{rootPath}{id}/filter?...`, the id also given as `folder`.
   const managerAddress = (rootPath: string, id?: number) =>
     `${rootPath}${id ? `${id}/` : ""}filter`;
 
-  it("opens the Private list from the root path /private/ with the Private scope", () => {
-    const categoryType = categoryOf(managerAddress("/private/"));
+  it("opens the Private list from the root path /encrypted/ with the Private scope", () => {
+    const categoryType = categoryOf(managerAddress("/encrypted/"));
 
     expect(categoryType).toBe(CategoryType.PrivateRooms);
-    expect(getRoomsRequestScope(categoryType, undefined, true)).toEqual({
-      privacyFilter: RoomPrivacyFilter.Private,
-      searchArea: RoomSearchArea.Active,
+    expect(getRoomsRequestScope(categoryType, undefined)).toEqual({
+      privacyFilter: null,
+      searchArea: RoomSearchArea.PrivateRooms,
+      lists: "private",
     });
   });
 
-  it("opens a private room the host names under the root path /private/", () => {
-    expect(categoryOf(managerAddress("/private/", 12))).toBe(
+  it("opens a private room the host names under the root path /encrypted/", () => {
+    expect(categoryOf(managerAddress("/encrypted/", 12))).toBe(
       CategoryType.PrivateRoom,
     );
   });
@@ -218,18 +242,18 @@ describe("Frame opened in the Private section", () => {
 
 describe("Private list root, as the header title reads it", () => {
   it("is the list address with the rooms root loaded", () => {
-    expect(isPrivateRoomsListRoot({ pathname: "/private/filter" }, true)).toBe(
+    expect(isPrivateRoomsListRoot({ pathname: "/encrypted/filter" }, true)).toBe(
       true,
     );
   });
 
   it("Row link of the Rooms list: a room loaded under the list address is not the list", () => {
-    expect(isPrivateRoomsListRoot({ pathname: "/private/filter" }, false)).toBe(
+    expect(isPrivateRoomsListRoot({ pathname: "/encrypted/filter" }, false)).toBe(
       false,
     );
   });
 
-  it.each(["/private/12/filter", "/private/archived/filter", "/rooms/shared/filter"])(
+  it.each(["/encrypted/12/filter", "/encrypted/archived/filter", "/rooms/shared/filter"])(
     "is not %s",
     (pathname) => {
       expect(isPrivateRoomsListRoot({ pathname }, true)).toBe(false);
@@ -251,14 +275,14 @@ describe("Section decided before the folder is shown", () => {
     });
 
   it.each([
-    ["/rooms/shared/12/filter", "?folder=12", "/private/12/filter?folder=12"],
-    ["/rooms/shared/filter", "?folder=12", "/private/12/filter?folder=12"],
+    ["/rooms/shared/12/filter", "?folder=12", "/encrypted/12/filter?folder=12"],
+    ["/rooms/shared/filter", "?folder=12", "/encrypted/12/filter?folder=12"],
     [
       "/rooms/archived/filter",
       "?folder=12&page=1",
-      "/private/archived/filter?folder=12&page=1",
+      "/encrypted/archived/filter?folder=12&page=1",
     ],
-    ["/rooms/archived/12/filter", "", "/private/archived/filter?folder=12"],
+    ["/rooms/archived/12/filter", "", "/encrypted/archived/filter?folder=12"],
   ])(
     "moves a private room opened at %s%s to the section",
     (pathname, search, address) => {
@@ -267,9 +291,9 @@ describe("Section decided before the folder is shown", () => {
   );
 
   it.each([
-    ["/private/12/filter", "?folder=12", "/rooms/shared/12/filter?folder=12"],
+    ["/encrypted/12/filter", "?folder=12", "/rooms/shared/12/filter?folder=12"],
     [
-      "/private/archived/filter",
+      "/encrypted/archived/filter",
       "?folder=12",
       "/rooms/archived/filter?folder=12",
     ],
@@ -281,7 +305,7 @@ describe("Section decided before the folder is shown", () => {
   );
 
   it.each([
-    ["/private/12/filter", true],
+    ["/encrypted/12/filter", true],
     ["/rooms/shared/12/filter", false],
     ["/rooms/personal/filter", true],
     ["/forms/12/filter", true],
@@ -295,11 +319,11 @@ describe("Section decided before the folder is shown", () => {
   ])("keeps the address while %s", (_, decision) => {
     expect(decide(decision)).toBeNull();
     expect(
-      decide({ ...decision, pathname: "/private/12/filter", isPrivate: false }),
+      decide({ ...decision, pathname: "/encrypted/12/filter", isPrivate: false }),
     ).toBeNull();
   });
 
-  it.each(["/rooms/shared/12/filter", "/private/12/filter"])(
+  it.each(["/rooms/shared/12/filter", "/encrypted/12/filter"])(
     "sends an ordinary room at %s to the dashboard while the Rooms app is off",
     (pathname) => {
       expect(decide({ pathname, isPrivate: false, isRoomsAppOff: true })).toBe(
@@ -310,18 +334,34 @@ describe("Section decided before the folder is shown", () => {
 
   it("moves a private room while the Rooms app is off", () => {
     expect(decide({ isRoomsAppOff: true })).toBe(
-      "/private/12/filter?folder=12",
+      "/encrypted/12/filter?folder=12",
     );
   });
 });
 
 describe("E2E rooms bookmarks", () => {
   it.each([
-    ["", "/private/filter"],
-    ["?section=rooms", "/private/filter"],
-    ["?section=archive", "/private/archived/filter"],
+    ["", "/encrypted/filter"],
+    ["?section=rooms", "/encrypted/filter"],
+    ["?section=archive", "/encrypted/archived/filter"],
   ])("/e2e-rooms%s opens %s", (search, address) => {
     expect(getPrivateAddressOfE2eRoomsAddress(search)).toBe(address);
   });
 });
 
+describe("Keys management tab follows the Private section", () => {
+  const KEYS = [{ id: "key-1" }];
+
+  it.each([
+    ["Section available", true, [], false, true],
+    ["App off, no key", false, [], false, false],
+    ["App off, key held", false, KEYS, false, true],
+    ["Guest", true, [], true, false],
+    ["Guest holding a key", false, KEYS, true, false],
+    ["user not loaded yet", true, null, undefined, true],
+  ])("%s", (_name, isSectionAvailable, keys, isGuest, expected) => {
+    expect(isKeysManagementAvailable(isSectionAvailable, keys, isGuest)).toBe(
+      expected,
+    );
+  });
+});

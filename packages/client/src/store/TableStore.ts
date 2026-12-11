@@ -34,6 +34,7 @@
  */
 
 import { makeAutoObservable } from "mobx";
+import { FolderType, RoomsType } from "@docspace/shared/enums";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
@@ -65,6 +66,22 @@ const TABLE_RECENT_COLUMNS = `recentTableColumns_ver-${TableVersions.Recent}`;
 const TABLE_FAVORITES_COLUMNS = `favoritesTableColumns_ver-${TableVersions.Favorites}`;
 const TABLE_VDR_INDEXING_COLUMNS = `vdrIndexingColumns_ver-${TableVersions.Rooms}`;
 const TABLE_TEMPLATES_ROOM_COLUMNS = `templatesRoomsTableColumns_ver-${TableVersions.Rooms}`;
+// The lists of the AI section (AI Workspace, Skills, Knowledge) are rooms
+// tables without the Type column: every row of a list is of one type. Their
+// column list and sizes are kept apart from the Rooms ones, which do have
+// it, so neither table resets or rewrites the other's, under their own
+// version (`TableVersions.AiRooms`): bump it when these columns change, and
+// what the browsers stored for the old set is no longer read.
+const TABLE_AI_ROOMS_COLUMNS = `aiRoomsTableColumns_ver-${TableVersions.AiRooms}`;
+// The Skill sets list: the rooms of one type by the number of their skills,
+// without tags. Kept apart from the other lists of the AI section.
+const TABLE_SKILL_SETS_COLUMNS = `skillSetsTableColumns_ver-${TableVersions.SkillSets}`;
+// The Knowledge bases list: the rooms of one type, without type or tags.
+const TABLE_KNOWLEDGE_BASES_COLUMNS = `knowledgeBasesTableColumns_ver-${TableVersions.KnowledgeBases}`;
+// An open knowledge base lists its files by size, who added them and when.
+const TABLE_KNOWLEDGE_FILES_COLUMNS = `knowledgeFilesTableColumns_ver-${TableVersions.KnowledgeFiles}`;
+// An open skill set lists skills, not files: its own columns and sizes.
+const TABLE_SKILLS_COLUMNS = `skillsTableColumns_ver-${TableVersions.Skills}`;
 const TABLE_SHARED_WITH_ME_COLUMNS = `sharedWithMeTableColumns_ver-${TableVersions.SharedWithMe}`;
 const TABLE_IN_SHARED_FOLDER_COLUMNS = `inSharedFolderTableColumns_ver-${TableVersions.InSharedFolder}`;
 
@@ -80,6 +97,9 @@ const COLUMN_WIDTHS_VERSION = "1";
  */
 export type TTableScope =
   | "templates"
+  | "knowledgeBases"
+  | "skillSets"
+  | "aiRooms"
   | "rooms"
   | "people"
   | "guests"
@@ -90,6 +110,8 @@ export type TTableScope =
   | "favorites"
   | "sharedWithMe"
   | "inSharedFolder"
+  | "knowledgeFiles"
+  | "skills"
   | "vdrIndexing"
   | "files";
 
@@ -107,6 +129,18 @@ const TABLE_STORAGE_KEYS: Record<TTableScope, TTableStorageKeys> = {
   templates: {
     columns: TABLE_TEMPLATES_ROOM_COLUMNS,
     widths: widthsKey("templatesRooms"),
+  },
+  knowledgeBases: {
+    columns: TABLE_KNOWLEDGE_BASES_COLUMNS,
+    widths: widthsKey("knowledgeBases"),
+  },
+  skillSets: {
+    columns: TABLE_SKILL_SETS_COLUMNS,
+    widths: widthsKey("skillSets"),
+  },
+  aiRooms: {
+    columns: TABLE_AI_ROOMS_COLUMNS,
+    widths: widthsKey("aiRooms"),
   },
   rooms: {
     columns: TABLE_ROOMS_COLUMNS,
@@ -147,6 +181,14 @@ const TABLE_STORAGE_KEYS: Record<TTableScope, TTableStorageKeys> = {
   inSharedFolder: {
     columns: TABLE_IN_SHARED_FOLDER_COLUMNS,
     widths: widthsKey("inSharedFolder"),
+  },
+  knowledgeFiles: {
+    columns: TABLE_KNOWLEDGE_FILES_COLUMNS,
+    widths: widthsKey("knowledgeFiles"),
+  },
+  skills: {
+    columns: TABLE_SKILLS_COLUMNS,
+    widths: widthsKey("skills"),
   },
   vdrIndexing: {
     columns: TABLE_VDR_INDEXING_COLUMNS,
@@ -298,6 +340,43 @@ class TableStore {
 
   templateRoomQuotaColumnIsEnable = false;
 
+  /**
+   * The Files store, attached after construction: its rooms filter says
+   * which list of the AI section is shown.
+   */
+  filesStore: { roomsFilter: { type?: string | string[] | null } } | null =
+    null;
+
+  skillsSkillSetsColumnIsEnabled = true;
+
+  usedBySkillSetsColumnIsEnabled = true;
+
+  ownerSkillSetsColumnIsEnabled = true;
+
+  activitySkillSetsColumnIsEnabled = true;
+
+  // The storage (and quota) of a skill set or a knowledge base, off by
+  // default as the rooms' Storage column is.
+  storageSkillSetsColumnIsEnabled = false;
+
+  usedByKnowledgeBasesColumnIsEnabled = true;
+
+  ownerKnowledgeBasesColumnIsEnabled = true;
+
+  activityKnowledgeBasesColumnIsEnabled = true;
+
+  storageKnowledgeBasesColumnIsEnabled = false;
+
+  sizeKnowledgeFileColumnIsEnabled = true;
+
+  authorKnowledgeFileColumnIsEnabled = true;
+
+  createdKnowledgeFileColumnIsEnabled = true;
+
+  descriptionSkillColumnIsEnabled = true;
+
+  modifiedSkillColumnIsEnabled = true;
+
   constructor(
     authStore: AuthStore,
     treeFoldersStore: TreeFoldersStore,
@@ -307,7 +386,7 @@ class TableStore {
     selectedFolderStore: SelectedFolderStore,
     peopleStore: PeopleStore,
   ) {
-    makeAutoObservable(this);
+    makeAutoObservable(this, { filesStore: false });
 
     this.authStore = authStore;
     this.treeFoldersStore = treeFoldersStore;
@@ -524,6 +603,100 @@ class TableStore {
   setInsideGroupColumnAiSpending = (enable: boolean) =>
     (this.aiSpendingInsideGroupColumnIsEnabled = enable);
 
+  /** An open skill set: the table lists its skills by name, description and date. */
+  get isSkillSet() {
+    const { roomType, parentRoomType } = this.selectedFolderStore;
+    return (
+      !this.treeFoldersStore.isAiSectionFolder &&
+      (roomType === RoomsType.InstructionsRoom ||
+        parentRoomType === FolderType.InstructionsRoom)
+    );
+  }
+
+  /** The one room type the AI section's list is narrowed to; `null` elsewhere. */
+  private get aiSectionListType() {
+    if (!this.treeFoldersStore.isAiSectionFolder) return null;
+    const type = this.filesStore?.roomsFilter.type;
+    const types = Array.isArray(type) ? type : type ? [type] : [];
+    return types.length === 1 ? Number(types[0]) : null;
+  }
+
+  /** The Skill sets list of the AI section: the rooms list narrowed to the Instructions rooms. */
+  get isSkillSetsList() {
+    return this.aiSectionListType === RoomsType.InstructionsRoom;
+  }
+
+  /** The Knowledge bases list of the AI section: the rooms list narrowed to the Knowledge rooms. */
+  get isKnowledgeBasesList() {
+    return this.aiSectionListType === RoomsType.KnowledgeRoom;
+  }
+
+  /** An open knowledge base: the table lists its files by size, who added them and when. */
+  get isKnowledgeBase() {
+    const { roomType, parentRoomType } = this.selectedFolderStore;
+    return (
+      !this.treeFoldersStore.isAiSectionFolder &&
+      (roomType === RoomsType.KnowledgeRoom ||
+        parentRoomType === FolderType.KnowledgeRoom)
+    );
+  }
+
+  setStorageKnowledgeBasesColumn = (enable: boolean) => {
+    this.storageKnowledgeBasesColumnIsEnabled = enable;
+  };
+
+  setStorageSkillSetsColumn = (enable: boolean) => {
+    this.storageSkillSetsColumnIsEnabled = enable;
+  };
+
+  setUsedByKnowledgeBasesColumn = (enable: boolean) => {
+    this.usedByKnowledgeBasesColumnIsEnabled = enable;
+  };
+
+  setOwnerKnowledgeBasesColumn = (enable: boolean) => {
+    this.ownerKnowledgeBasesColumnIsEnabled = enable;
+  };
+
+  setActivityKnowledgeBasesColumn = (enable: boolean) => {
+    this.activityKnowledgeBasesColumnIsEnabled = enable;
+  };
+
+  setSizeKnowledgeFileColumn = (enable: boolean) => {
+    this.sizeKnowledgeFileColumnIsEnabled = enable;
+  };
+
+  setAuthorKnowledgeFileColumn = (enable: boolean) => {
+    this.authorKnowledgeFileColumnIsEnabled = enable;
+  };
+
+  setCreatedKnowledgeFileColumn = (enable: boolean) => {
+    this.createdKnowledgeFileColumnIsEnabled = enable;
+  };
+
+  setSkillsSkillSetsColumn = (enable: boolean) => {
+    this.skillsSkillSetsColumnIsEnabled = enable;
+  };
+
+  setUsedBySkillSetsColumn = (enable: boolean) => {
+    this.usedBySkillSetsColumnIsEnabled = enable;
+  };
+
+  setOwnerSkillSetsColumn = (enable: boolean) => {
+    this.ownerSkillSetsColumnIsEnabled = enable;
+  };
+
+  setActivitySkillSetsColumn = (enable: boolean) => {
+    this.activitySkillSetsColumnIsEnabled = enable;
+  };
+
+  setDescriptionSkillColumn = (enable: boolean) => {
+    this.descriptionSkillColumnIsEnabled = enable;
+  };
+
+  setModifiedSkillColumn = (enable: boolean) => {
+    this.modifiedSkillColumnIsEnabled = enable;
+  };
+
   setColumnsEnable = (frameTableColumns: string | null) => {
     const storageColumns = getPersistedString(this.tableStorageName);
     const splitColumns = storageColumns
@@ -573,7 +746,35 @@ class TableStore {
         return;
       }
 
+      case "skillSets":
+        this.setSkillsSkillSetsColumn(splitColumns.includes("SkillsSkillSets"));
+        this.setUsedBySkillSetsColumn(splitColumns.includes("UsedBySkillSets"));
+        this.setOwnerSkillSetsColumn(splitColumns.includes("OwnerSkillSets"));
+        this.setActivitySkillSetsColumn(
+          splitColumns.includes("ActivitySkillSets"),
+        );
+        this.setStorageSkillSetsColumn(
+          splitColumns.includes("StorageSkillSets"),
+        );
+        return;
+
+      case "knowledgeBases":
+        this.setUsedByKnowledgeBasesColumn(
+          splitColumns.includes("UsedByKnowledgeBases"),
+        );
+        this.setOwnerKnowledgeBasesColumn(
+          splitColumns.includes("OwnerKnowledgeBases"),
+        );
+        this.setActivityKnowledgeBasesColumn(
+          splitColumns.includes("ActivityKnowledgeBases"),
+        );
+        this.setStorageKnowledgeBasesColumn(
+          splitColumns.includes("StorageKnowledgeBases"),
+        );
+        return;
+
       case "rooms":
+      case "aiRooms":
         this.setRoomColumnType(splitColumns.includes("Type"));
         this.setRoomColumnTags(splitColumns.includes("Tags"));
         this.setRoomColumnOwner(splitColumns.includes("Owner"));
@@ -641,6 +842,25 @@ class TableStore {
         this.setTypeFavoritesColumn(splitColumns.includes("TypeFavorites"));
         return;
 
+      case "knowledgeFiles":
+        this.setSizeKnowledgeFileColumn(
+          splitColumns.includes("SizeKnowledgeFile"),
+        );
+        this.setAuthorKnowledgeFileColumn(
+          splitColumns.includes("AuthorKnowledgeFile"),
+        );
+        this.setCreatedKnowledgeFileColumn(
+          splitColumns.includes("CreatedKnowledgeFile"),
+        );
+        return;
+
+      case "skills":
+        this.setDescriptionSkillColumn(
+          splitColumns.includes("DescriptionSkill"),
+        );
+        this.setModifiedSkillColumn(splitColumns.includes("ModifiedSkill"));
+        return;
+
       default:
     }
 
@@ -665,11 +885,65 @@ class TableStore {
   setColumnEnable = (key: string) => {
     const scope = this.tableScope;
 
-    const isRooms = scope === "rooms";
+    const isRooms = scope === "rooms" || scope === "aiRooms";
     const isContactsPeople = scope === "people";
     const isContactsInsideGroup = scope === "insideGroup";
 
     switch (key) {
+      case "SkillsSkillSets":
+        this.setSkillsSkillSetsColumn(!this.skillsSkillSetsColumnIsEnabled);
+        return;
+      case "UsedBySkillSets":
+        this.setUsedBySkillSetsColumn(!this.usedBySkillSetsColumnIsEnabled);
+        return;
+      case "UsedByKnowledgeBases":
+        this.setUsedByKnowledgeBasesColumn(
+          !this.usedByKnowledgeBasesColumnIsEnabled,
+        );
+        return;
+      case "OwnerSkillSets":
+        this.setOwnerSkillSetsColumn(!this.ownerSkillSetsColumnIsEnabled);
+        return;
+      case "ActivitySkillSets":
+        this.setActivitySkillSetsColumn(!this.activitySkillSetsColumnIsEnabled);
+        return;
+      case "StorageSkillSets":
+        this.setStorageSkillSetsColumn(!this.storageSkillSetsColumnIsEnabled);
+        return;
+      case "StorageKnowledgeBases":
+        this.setStorageKnowledgeBasesColumn(
+          !this.storageKnowledgeBasesColumnIsEnabled,
+        );
+        return;
+      case "OwnerKnowledgeBases":
+        this.setOwnerKnowledgeBasesColumn(
+          !this.ownerKnowledgeBasesColumnIsEnabled,
+        );
+        return;
+      case "ActivityKnowledgeBases":
+        this.setActivityKnowledgeBasesColumn(
+          !this.activityKnowledgeBasesColumnIsEnabled,
+        );
+        return;
+      case "SizeKnowledgeFile":
+        this.setSizeKnowledgeFileColumn(!this.sizeKnowledgeFileColumnIsEnabled);
+        return;
+      case "AuthorKnowledgeFile":
+        this.setAuthorKnowledgeFileColumn(
+          !this.authorKnowledgeFileColumnIsEnabled,
+        );
+        return;
+      case "CreatedKnowledgeFile":
+        this.setCreatedKnowledgeFileColumn(
+          !this.createdKnowledgeFileColumnIsEnabled,
+        );
+        return;
+      case "DescriptionSkill":
+        this.setDescriptionSkillColumn(!this.descriptionSkillColumnIsEnabled);
+        return;
+      case "ModifiedSkill":
+        this.setModifiedSkillColumn(!this.modifiedSkillColumnIsEnabled);
+        return;
       case "Location":
         this.setLocationColumn(!this.locationColumnIsEnabled);
         return;
@@ -941,8 +1215,10 @@ class TableStore {
       this.peopleStore.usersStore.contactsTab || getContactsView();
 
     if (isTemplatesFolder) return "templates";
-    if (isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder)
-      return "rooms";
+    if (this.isKnowledgeBasesList) return "knowledgeBases";
+    if (this.isSkillSetsList) return "skillSets";
+    if (isAiSectionFolder) return "aiRooms";
+    if (isRoomsFolder || isArchiveFolder || isFormsFolder) return "rooms";
     if (contactsView === "people") return "people";
     if (contactsView === "guests") return "guests";
     if (contactsView === "groups") return "groups";
@@ -952,6 +1228,8 @@ class TableStore {
     if (isFavoritesFolder) return "favorites";
     if (isSharedWithMeFolder) return "sharedWithMe";
     if (isInSharedFolder) return "inSharedFolder";
+    if (this.isKnowledgeBase) return "knowledgeFiles";
+    if (this.isSkillSet) return "skills";
     if (this.selectedFolderStore.isIndexedFolder) return "vdrIndexing";
     return "files";
   }

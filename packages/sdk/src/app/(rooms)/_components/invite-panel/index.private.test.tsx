@@ -205,7 +205,7 @@ describe("InvitePanel of a private room", () => {
     expect(mocks.selector?.withGroups).toBe(true);
   });
 
-  it("Order of operations: the invitees are verified, the keys are re-wrapped after the security update, and the panel stays open with the result until closed", async () => {
+  it("Order of operations: the invitees are verified, the keys are re-wrapped after the security update, and the panel closes before the re-wrap ends", async () => {
     const onBeforeSubmit = vi.fn(async () => true);
     const onVerifyInvitees = vi.fn(async () => ({
       verified: [{ id: "bob", displayName: "Bob" }],
@@ -241,28 +241,29 @@ describe("InvitePanel of a private room", () => {
       onInviteSubmitted,
     ].map((fn) => fn.mock.invocationCallOrder[0]);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(onClose).not.toHaveBeenCalled();
-    expect(find("invite_panel_result")).toBeNull();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(mocks.toastr.success).not.toHaveBeenCalled();
 
     await act(async () => {
       finish({
         granted: [{ id: "bob", displayName: "Bob" }],
         pending: [],
         skipped: [],
+        notices: [{ level: "success", text: "Common:UsersInvited" }],
       });
     });
 
-    expect(find("invite_panel_result_granted")?.textContent).toContain("Bob");
-    expect(find("invite_panel_invite_again_button")).toBeNull();
-    expect(onClose).not.toHaveBeenCalled();
-
-    await click("invite_panel_close_button");
-
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(mocks.toastr.success).toHaveBeenCalledWith("Common:UsersInvited");
+    expect(find("invite_panel_result")).toBeNull();
   });
 
-  it("Mixed invitation: the skipped invitee is left out of the security update, the panel stays open listing them with the reason, and Invite again sends only them", async () => {
-    const dan = { id: "dan", displayName: "Dan", reason: "no-key" as const };
+  it("Mixed invitation: the skipped invitee is left out of the security update, the panel closes, and a toast names them with the reason", async () => {
+    const dan = {
+      id: "dan",
+      displayName: "Dan",
+      reason: "no-key" as const,
+      notInvited: true as const,
+    };
     const onVerifyInvitees = vi.fn(async () => ({
       verified: [{ id: "bob", displayName: "Bob" }],
       skipped: [dan],
@@ -276,6 +277,13 @@ describe("InvitePanel of a private room", () => {
         granted: [{ id: "bob", displayName: "Bob" }],
         pending: [],
         skipped,
+        notices: [
+          {
+            level: "warning" as const,
+            text: "Common:EncryptedInviteNoKey Dan",
+            namesLeftOut: true as const,
+          },
+        ],
       }),
     );
     const { onClose } = await renderPanel({
@@ -297,25 +305,45 @@ describe("InvitePanel of a private room", () => {
       { bob: "Bob", dan: "Dan" },
       [dan],
     );
-    expect(find("invite_panel_result_granted")?.textContent).toContain("Bob");
-    expect(find("invite_panel_result_skipped")?.textContent).toContain(
-      "Common:EncryptedSkippedNoKeys",
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(mocks.toastr.warning).toHaveBeenCalledTimes(1);
+    expect(mocks.toastr.warning).toHaveBeenCalledWith(
+      "Common:EncryptedInviteNoKey Dan",
     );
-    expect(onClose).not.toHaveBeenCalled();
+  });
 
-    await click("invite_panel_invite_again_button");
-
-    expect(find("invite_panel_result")).toBeNull();
-    onVerifyInvitees.mockResolvedValueOnce({
-      verified: [{ id: "dan", displayName: "Dan" }],
-      skipped: [],
+  it("Nobody invited", async () => {
+    const dan = {
+      id: "dan",
+      displayName: "Dan",
+      reason: "no-key" as const,
+      notInvited: true as const,
+    };
+    const onVerifyInvitees = vi.fn(async () => ({
+      verified: [],
+      skipped: [dan],
+    }));
+    const onInviteSubmitted = vi.fn(async () => null);
+    const { onClose } = await renderPanel({
+      isPrivateRoom: true,
+      onBeforeSubmit: async () => true,
+      onVerifyInvitees,
+      onInviteSubmitted,
     });
+
+    await click("add_bob_and_dan");
     await click("invite_panel_send_button");
 
-    expect(mocks.setRoomSecurity).toHaveBeenCalledTimes(2);
-    expect(mocks.setRoomSecurity.mock.calls[1][1].invitations).toEqual([
-      { id: "dan", access: ShareAccessRights.Editing },
-    ]);
+    const block = find("invite_panel_not_invited");
+    expect(block?.getAttribute("role")).toBe("status");
+    expect(block?.textContent).toContain("Common:EncryptedInviteNoKey");
+    expect(
+      block?.nextElementSibling?.contains(find("invite_panel_send_button")),
+    ).toBe(true);
+    expect(mocks.setRoomSecurity).not.toHaveBeenCalled();
+    expect(onInviteSubmitted).not.toHaveBeenCalled();
+    expect(mocks.toastr.warning).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("One invitee has never registered a key", async () => {
@@ -347,23 +375,15 @@ describe("InvitePanel of a private room", () => {
       expect.anything(),
       [],
     );
-    expect(find("invite_panel_result_granted")?.textContent).toContain("Bob");
-    expect(find("invite_panel_result_refused")?.textContent).toContain(
-      "Common:EncryptedInviteNoKey",
+    expect(mocks.toastr.warning).toHaveBeenCalledWith(
+      expect.stringContaining("Common:EncryptedInviteNoKey"),
     );
     expect(mocks.toastr.error).not.toHaveBeenCalled();
-    expect(onClose).not.toHaveBeenCalled();
-
-    await click("invite_panel_invite_again_button");
-    await click("invite_panel_send_button");
-
-    expect(mocks.setRoomSecurity.mock.calls[2][1].invitations).toEqual([
-      { id: "dan", access: ShareAccessRights.Editing },
-    ]);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("Some files fail: the panel lists the invitee as pending with the failed file count", async () => {
-    await renderPanel({
+  it("Some files fail: the panel closes and the number of files not shared is announced", async () => {
+    const { onClose } = await renderPanel({
       isPrivateRoom: true,
       onBeforeSubmit: async () => true,
       onInviteSubmitted: async () => ({
@@ -372,16 +392,22 @@ describe("InvitePanel of a private room", () => {
           { member: { id: "bob", displayName: "Bob" }, missingFileIds: [7] },
         ],
         skipped: [],
+        notices: [
+          {
+            level: "warning",
+            text: "Common:EncryptedReencryptPartialFailure",
+          },
+        ],
       }),
     });
 
     await click("add_bob");
     await click("invite_panel_send_button");
 
-    const pending = find("invite_panel_result_pending")?.textContent;
-    expect(pending).toContain("Common:EncryptedAccessPending");
-    expect(pending).toContain("Bob");
-    expect(pending).toContain("Common:EncryptedReencryptPartialFailure");
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(mocks.toastr.warning).toHaveBeenCalledWith(
+      "Common:EncryptedReencryptPartialFailure",
+    );
   });
 
   it("shows a failed re-wrap as a toast and closes the panel", async () => {

@@ -53,22 +53,77 @@
 }
 
 .passphraseField {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+// Stands in the row of the field label, at its end.
 .generateRow {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  line-height: 20px;
+}
+
+.ruleRow {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+
+  .strengthRow {
+    margin-top: 0;
+  }
 }
 
 .rememberRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin-top: 8px;
+
+  :global(.checkbox-text) {
+    font-weight: 600;
+  }
+}
+
+// The hint starts under the label: the 16px box plus the 12px gap of the
+// kit checkbox.
+.rememberHint {
+  padding-inline-start: 28px;
+  line-height: 16px;
 }
 
 .passkeyRow {
   margin-top: 8px;
+}
+
+.lengthRule {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+
+  svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  &.unmet {
+    color: var(--status-error);
+  }
+
+  &.met {
+    color: var(--status-icon-color-positive);
+  }
 }
 
 .strengthRow {
@@ -81,4 +136,5 @@
 .forgotRow {
   display: flex;
   justify-content: flex-start;
+  margin-top: 8px;
 }

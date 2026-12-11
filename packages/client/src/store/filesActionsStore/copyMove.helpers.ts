@@ -36,9 +36,11 @@
 import {
   checkFileConflicts,
   duplicate,
+  getFileEncryptionAccess,
   getFolder,
 } from "@docspace/shared/api/files";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
   isFile as isFileCheck,
@@ -63,6 +65,7 @@ import type {
 } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import i18n from "../../i18n";
+import { resolveOwnKeysForAction } from "SRC_DIR/helpers/ownKeyListNotice";
 import type FilesActionStore from "../FilesActionsStore";
 import type DialogsStore from "../DialogsStore";
 import type { TUploadTarget } from "../uploadDataStore/helpers";
@@ -273,12 +276,10 @@ self: FilesActionStore,
   },
 
 )=> {
-  const { user, encryptionKeys } = self.userStore;
+  const { user } = self.userStore;
 
-  if (!encryptionKeys || encryptionKeys.length === 0) {
-    toastr.error(i18n.t("Common:EncryptionKeysNotConfigured"));
-    return;
-  }
+  const ownKeys = await resolveOwnKeysForAction(self.userStore);
+  if (!ownKeys) return;
 
   const userId = user?.id;
   if (!userId) return;
@@ -303,9 +304,28 @@ self: FilesActionStore,
     return;
   }
 
+  // Spec: private-rooms/file-operations, "A file without a wrap for the user is reported as no access"
+  if (items.length === 1) {
+    let hasOwnEntry = false;
+    try {
+      const access = await getFileEncryptionAccess(items[0].id);
+      hasOwnEntry = !!access?.fileKeys?.some(
+        (k) => String(k.userId) === String(userId),
+      );
+    } catch (error) {
+      console.error("[ENCRYPTION] copy access not read:", error);
+      reportFailed([items[0].title]);
+      return;
+    }
+    if (!hasOwnEntry) {
+      toastr.error(i18n.t("Common:EncryptedFileNoAccessYet"));
+      return;
+    }
+  }
+
   const identity = await requireUnlock(String(userId));
   if (!identity) {
-    toastr.error(i18n.t("Common:EncryptionLockedAddMembers"));
+    toastr.error(i18n.t("Common:EncryptionLockedCopy"));
     return;
   }
 
@@ -331,6 +351,7 @@ self: FilesActionStore,
 
   const decrypted: { item: TActionItem; file: File }[] = [];
   const failed: string[] = [];
+  let keyReplaced = false;
 
   for (const item of items) {
     try {
@@ -354,6 +375,7 @@ self: FilesActionStore,
         `[ENCRYPTION] client copy failed for file ${item.id}:`,
         error,
       );
+      keyReplaced = error instanceof KeyReplacedError;
       failed.push(item.title);
     }
   }
@@ -383,6 +405,12 @@ self: FilesActionStore,
 
   if (filesToUpload.length > 0) {
     self.uploadDataStore.startUpload(filesToUpload, target, i18n.t);
+  }
+
+  // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
+  if (items.length === 1 && keyReplaced) {
+    toastr.error(i18n.t("Common:EncryptedFileKeyReplaced"));
+    return;
   }
 
   if (failed.length > 0) {
@@ -657,12 +685,18 @@ export const moveDragItemsImpl = (
 self: FilesActionStore,
   destFolderId: number | string,
   folderTitle: string,
-  destFolderInfo: TFolder & {
+  passedFolderInfo?: TFolder & {
     private?: boolean;
     rootFolderId?: number | string;
   },
 
 )=> {
+  // A row of any loaded page, not only of the first one.
+  const destFolderInfo =
+    passedFolderInfo ??
+    (self.filesStore.folders.find((folder) =>
+      isSameId(folder.id, destFolderId),
+    ) as typeof passedFolderInfo);
   const sourceInPrivateRoom = self.treeFoldersStore.isPrivacyFolder;
   const { bufferSelection: dragBufferSelection } = self.filesStore;
   const dragSelection = (

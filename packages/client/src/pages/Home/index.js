@@ -69,6 +69,7 @@ import SectionWrapper from "SRC_DIR/components/Section";
 import DragTooltip from "SRC_DIR/components/DragTooltip";
 import SectionTours from "SRC_DIR/components/Tour/SectionTours";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
+import { isEmptyRoomGroup } from "SRC_DIR/helpers/quickActions";
 import { isPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
 
 import {
@@ -100,13 +101,21 @@ import {
 } from "./Hooks";
 import { useQuickActions } from "./Hooks/useQuickActions";
 import { useHideQuickActions } from "./Hooks/useHideQuickActions";
+import { usePrivateRoomCreateRequest } from "./Hooks/usePrivateRoomCreateRequest";
 import { useSectionDrop } from "./Hooks/useSectionDrop";
+
+import {
+  hasAiWorkspaceTemplates,
+  isAiWorkspaceTemplates,
+} from "SRC_DIR/helpers/aiWorkspace";
+import AiTemplatesCatalog from "./Section/Body/AiTemplatesCatalog";
 
 import styles from "./Home.module.scss";
 
 // `observer` is required because we read MobX observables from the shared
 // AiChatStore directly here (via `useAiChatPanel`): without it, the AI chat
 // panel's visibility changes (e.g. closing) would not re-render Home.
+
 const PureHome = observer((props) => {
   const {
     currentClientView,
@@ -171,6 +180,7 @@ const PureHome = observer((props) => {
     loadCurrentUser,
     i18n,
     getRooms,
+    isPrivateRoomsSectionAvailable,
     setSelectedFolder,
     userId,
     getFolderModel,
@@ -222,7 +232,6 @@ const PureHome = observer((props) => {
     canCreateFiles,
     canCreateEncrypted,
     canCreateRooms,
-    onCreateRoom,
     isDocumentsFolder,
     isRoom,
     isFormRoomFolder,
@@ -236,11 +245,10 @@ const PureHome = observer((props) => {
     isFavoritesFolder,
     isRecentFolder,
     templateGalleryAvailable,
-    setTemplateGalleryVisible,
-    setOformFromFolderId,
-    setCreateRoomFromTemplate,
+    onShowTemplateGallery,
 
     infoPanelStore,
+    getIsAiProjectRoomRoot,
   } = props;
 
   const [shouldShowFilter, setShouldShowFilter] = React.useState(false);
@@ -269,9 +277,7 @@ const PureHome = observer((props) => {
 
   // console.log(t("Common:ComingSoon"))
 
-  const isSettingsPage =
-    location.pathname.includes("settings") &&
-    !location.pathname.includes("settings/plugins");
+  const isSettingsPage = location.pathname.includes("settings");
 
   const isPluginSection = isPluginSectionPath(location.pathname);
 
@@ -288,7 +294,35 @@ const PureHome = observer((props) => {
   // AiAgentProviders' context.
   const isAiChatAvailable = useIsAiChatAvailable();
 
-  usePanelExclusivity(infoPanelStore);
+  // The Templates tab of an AI Chat section list draws the catalog of
+  // shipped templates in place of the list and its filter.
+  const isAiTemplatesTab =
+    getCategoryType(location) === CategoryType.AiHub &&
+    isAiWorkspaceTemplates(location.search);
+
+  // The Templates tab was opened from the Agents list, so the header, the
+  // tabs and the filter of that list are still the loaded ones. The list's
+  // view, mounted again on the way back, keeps them instead of covering the
+  // section with skeletons. A tab opened by a reload has no list behind it,
+  // and a tab left for another list has that list's section to load.
+  const isAgentsList =
+    !isAiTemplatesTab &&
+    getCategoryType(location) === CategoryType.AiHub &&
+    location.pathname.startsWith("/ai-rooms/filter") &&
+    hasAiWorkspaceTemplates(location.search);
+  // The list shown before this render: read while rendering, written after.
+  const wasAgentsListRef = React.useRef(false);
+  const keepSectionLoaded = isAgentsList && wasAgentsListRef.current;
+  React.useEffect(() => {
+    if (isAiTemplatesTab) return;
+
+    wasAgentsListRef.current = isAgentsList;
+  }, [isAiTemplatesTab, isAgentsList]);
+
+  // An agent's page draws its chat in the section body (AiProjectView),
+  // beside the Info panel rather than in its place.
+  usePanelExclusivity(infoPanelStore, getIsAiProjectRoomRoot);
+  usePrivateRoomCreateRequest();
 
   // An open AI project draws its chat in the section body (AiProjectView),
   // so the side panel stays out of the way while a project room is shown.
@@ -342,11 +376,6 @@ const PureHome = observer((props) => {
   const isPrivateRoomsSection =
     getCategoryType(location) === CategoryType.PrivateRooms;
 
-  const onCreatePrivateRoom = useCallback(
-    () => onCreateRoom(null, false, "sidebar"),
-    [onCreateRoom],
-  );
-
   // Quick-actions banner (ported from the SDK): create tiles above the
   // files/rooms list. The hook resolves which tile set applies (or none) from
   // the current section + create permission.
@@ -356,10 +385,7 @@ const PureHome = observer((props) => {
     canCreateEncrypted,
     canCreateRooms,
     templateGalleryAvailable,
-    setTemplateGalleryVisible,
-    setOformFromFolderId,
-    setCreateRoomFromTemplate,
-    onCreatePrivateRoom,
+    onShowTemplateGallery,
     isDocumentsFolder,
     isRoom,
     isFormRoom,
@@ -381,7 +407,15 @@ const PureHome = observer((props) => {
     isSettingsPage,
   });
   const showQuickActions =
-    quickActionsEnabled && quickActions.show && !isEmptyPage;
+    quickActionsEnabled &&
+    quickActions.show &&
+    (!isEmptyPage ||
+      isEmptyRoomGroup({
+        isEmptyPage,
+        roomsFilterGroupId,
+        isRoomsFolder,
+        isFormsSection,
+      }));
 
   const onHideQuickActions = useHideQuickActions({ t, setShowQuickActions });
 
@@ -450,6 +484,7 @@ const PureHome = observer((props) => {
     i18n,
     getRooms,
     isLoading,
+    isPrivateRoomsSectionAvailable,
   });
 
   const getContextModel = useCallback(() => {
@@ -667,9 +702,12 @@ const PureHome = observer((props) => {
   const isValidMainContent = hasVisibleContent && !isErrorRoomNotAvailable;
   const isValidContactsContent = !isContactsEmptyView && isContactsPage;
 
+  // An agent's page draws its chat in the section body and has no list to
+  // filter.
   const shouldRenderSectionFilter =
     (isContactsPage ? isValidContactsContent : isValidMainContent) &&
-    !isSettingsPage;
+    !isSettingsPage &&
+    !isAiProjectRoomRoot;
 
   React.useEffect(() => {
     if (isChangePageRequestRunning) return;
@@ -738,6 +776,7 @@ const PureHome = observer((props) => {
           {!isPluginSection &&
           !isErrorAvailable &&
           shouldShowFilter &&
+          !isAiTemplatesTab &&
           !isProfile &&
           (!isFrame || showFilter) ? (
             <Section.SectionFilter>
@@ -761,7 +800,11 @@ const PureHome = observer((props) => {
           ) : null}
 
           <Section.SectionBody>
-            <Outlet />
+            {isAiTemplatesTab ? (
+              <AiTemplatesCatalog />
+            ) : (
+              <Outlet context={{ keepSectionLoaded }} />
+            )}
           </Section.SectionBody>
 
           <Section.InfoPanelHeader>
@@ -826,9 +869,9 @@ export const Component = inject(
     profileActionsStore,
     pluginStore,
     infoPanelStore,
-    oformsStore,
     paymentStore,
     currentTariffStatusStore,
+    appsStore,
   }) => {
     const {
       setSelectedFolder,
@@ -1044,6 +1087,7 @@ export const Component = inject(
       isAiProjectRoomRoot,
       isArchiveFolder,
       isIndexEditingMode: indexingStore.isIndexEditingMode,
+      isPrivateRoomsSectionAvailable: appsStore.isPrivateRoomsSectionAvailable,
 
       disableDrag,
 
@@ -1154,7 +1198,6 @@ export const Component = inject(
       canCreateFiles: folderSecurity?.Create,
       canCreateEncrypted: uploadDataStore.shouldEncryptCurrentUpload(),
       canCreateRooms: isAdmin || isRoomAdmin,
-      onCreateRoom: contextOptionsStore.onCreateRoom,
       isDocumentsFolder,
       isRoom,
       isFormRoomFolder:
@@ -1165,9 +1208,7 @@ export const Component = inject(
       isFavoritesFolder,
       isRecentFolder,
       templateGalleryAvailable: settingsStore.templateGalleryAvailable,
-      setTemplateGalleryVisible: oformsStore.setTemplateGalleryVisible,
-      setOformFromFolderId: oformsStore.setOformFromFolderId,
-      setCreateRoomFromTemplate: oformsStore.setCreateRoomFromTemplate,
+      onShowTemplateGallery: contextOptionsStore.onShowTemplateGallery,
 
 
       setIsAboutDialogVisible: profileActionsStore.setIsAboutDialogVisible,
@@ -1178,6 +1219,8 @@ export const Component = inject(
       getPluginIconUrl,
 
       infoPanelStore,
+      // Read when the chat or the Info panel opens, not when Home renders.
+      getIsAiProjectRoomRoot: () => treeFoldersStore.isAiProjectRoomRoot,
     };
   },
 )(observer(HomeWithGuard));

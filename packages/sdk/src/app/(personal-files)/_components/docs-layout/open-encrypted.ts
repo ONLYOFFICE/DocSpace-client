@@ -36,12 +36,13 @@
 import type { TFileItem } from "@/app/(docspace)/_hooks/useItemList";
 import type { TFilesSettings } from "@docspace/shared/api/files/types";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 
 /**
  * Whether the private page keeps an encrypted file out of the editor, the
  * Document Server being unable to edit it; the user is told instead.
  */
-// Spec: private-rooms/editor-integration, "SDK does not open encrypted files in the editor"
+// Spec: private-rooms/editor-integration, "SDK opens encrypted files only with the Document Server capability"
 export const refusesEncryptedOpen = (
   isPrivate: boolean | undefined,
   file: Pick<TFileItem, "encrypted">,
@@ -53,3 +54,52 @@ export const refusesEncryptedOpen = (
   !!isPrivate &&
   !!file.encrypted &&
   !isEncryptedEditingAvailable(filesSettings);
+
+/**
+ * What opening a file of the list does: the conversion dialog, the editor,
+ * or a message when an encrypted file can be neither converted nor edited.
+ */
+export const makeOpenFile =
+  ({
+    isPrivate,
+    filesSettings,
+    t,
+    info,
+    requestConvert,
+    openFileInEditor,
+  }: {
+    isPrivate: boolean | undefined;
+    filesSettings:
+      | (Pick<TFilesSettings, "docServiceEncryptionSupported"> &
+          Partial<Pick<TFilesSettings, "extsWebEncrypt">>)
+      | null
+      | undefined;
+    t: (key: string) => string;
+    info: (message: string) => void;
+    requestConvert: (file: TFileItem) => void;
+    openFileInEditor: (file: TFileItem, preview?: boolean) => void;
+  }) =>
+  (file: TFileItem, preview?: boolean) => {
+    // Spec: private-rooms/sdk-surface, "SDK does not send an encrypted file to conversion"
+    if (file.encrypted && file.viewAccessibility?.MustConvert) {
+      info(t("Common:PrivateRoomConvertNotSupported"));
+      return;
+    }
+    // Spec: private-rooms/sdk-surface, "SDK opens only formats the editor opens encrypted"
+    if (
+      file.encrypted &&
+      getEncryptedOpenRefusal(file, filesSettings?.extsWebEncrypt)
+    ) {
+      info(t("Common:PrivateRoomFormatNotSupported"));
+      return;
+    }
+    if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {
+      info(t("Common:PrivateRoomEditorNotSupported"));
+      return;
+    }
+    if (!preview && file.viewAccessibility?.MustConvert) {
+      requestConvert(file);
+      return;
+    }
+    openFileInEditor(file, preview);
+  };

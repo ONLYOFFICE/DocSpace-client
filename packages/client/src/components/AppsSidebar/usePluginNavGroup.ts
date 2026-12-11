@@ -34,6 +34,7 @@
  */
 
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
 import type {
@@ -42,7 +43,10 @@ import type {
 } from "@onlyoffice/apps-ui-kit/components/nav-menu";
 
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
-import { getPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
+import {
+  getPluginSectionPath,
+  isPluginSectionPathActive,
+} from "SRC_DIR/helpers/plugins/navigation";
 import type PluginStore from "SRC_DIR/store/PluginStore";
 
 export type PluginNavigationItems = NonNullable<
@@ -63,15 +67,13 @@ const PLUGIN_GROUP_ID = "plugin-navigation";
 
 const EMPTY_RESULT: UsePluginNavGroupResult = { pluginGroup: null };
 
-const isActivePath = (pathname: string, path: string) =>
-  pathname === path || pathname.startsWith(`${path}/`);
-
 const getNavItemId = (itemKey: string) => `${PLUGIN_GROUP_ID}-${itemKey}`;
 
 export const usePluginNavGroup = ({
   section,
   items,
 }: UsePluginNavGroupProps): UsePluginNavGroupResult => {
+  const { t } = useTranslation(["Common"]);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -100,12 +102,19 @@ export const usePluginNavGroup = ({
     });
 
     const activeItem = sectionItems.find(({ key }) =>
-      isActivePath(pathname, getPluginSectionPath(section, key)),
+      isPluginSectionPathActive(pathname, section, key),
     );
 
     return {
-      pluginGroup: { id: PLUGIN_GROUP_ID, items: navItems },
+      // Captioned like the products above, so the plugins' entries - external
+      // services connected to the portal - read as a block of their own. The
+      // caption wraps rather than clips, and icon-only mode hides it.
+      pluginGroup: {
+        id: PLUGIN_GROUP_ID,
+        label: t("Common:IntegrationsSectionTitle"),
+        items: navItems,
+      },
       activePluginItemId: activeItem && getNavItemId(activeItem.key),
     };
-  }, [section, items, pathname, navigate]);
+  }, [section, items, pathname, navigate, t]);
 };

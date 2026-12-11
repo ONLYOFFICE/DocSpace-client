@@ -97,13 +97,16 @@ describe("useGenerateKeyFlow with its dialogs", () => {
     });
 
     await user.click(trigger);
+    // Key setup opens on its introduction; its action leads to the passphrase.
+    screen.getByRole("button", { name: "Common:KeySetupStart" }).focus();
+    await user.keyboard("{Enter}");
     const field = screen.getByPlaceholderText("Common:Passphrase");
     expect(field).toHaveFocus();
     await user.type(field, "Correct1horse!battery");
 
     await user.keyboard("{Escape}");
     expect(
-      screen.getByRole("button", { name: "Common:CloseMenu" }),
+      screen.getByRole("button", { name: "Common:KeySetupDiscardConfirm" }),
     ).toBeInTheDocument();
     await user.keyboard("{Enter}");
 

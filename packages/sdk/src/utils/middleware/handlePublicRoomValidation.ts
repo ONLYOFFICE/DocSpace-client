@@ -36,6 +36,7 @@
 import { NextRequest } from "next/server";
 
 import { ValidationStatus } from "@docspace/shared/enums";
+import { getPrivateLinkPagePath } from "@docspace/shared/utils/privateLinkPage";
 
 import { validatePublicRoomKey } from "@/api/rooms";
 import { PUBLIC_ROOM_TITLE_HEADER } from "@/utils/constants";
@@ -50,7 +51,13 @@ export async function handlePublicRoomValidation(
   request: NextRequest,
   requestHeaders: Headers,
   shareKey: string,
-): Promise<{ redirect?: string; anonymousSessionKeyCookie?: string } | null> {
+): Promise<{
+  redirect?: string;
+  /** A page of the portal outside the SDK, which the frame is sent to. */
+  portalRedirect?: string;
+  status?: ValidationStatus;
+  anonymousSessionKeyCookie?: string;
+} | null> {
   if (!shareKey || request.nextUrl.pathname.includes("public-room/password")) {
     return null;
   }
@@ -59,6 +66,17 @@ export async function handlePublicRoomValidation(
 
   const { response: validation, anonymousSessionKeyCookie } =
     await validatePublicRoomKey(shareKey, search);
+
+  // Spec: private-rooms/sdk-surface, "No external links of private items in the SDK"
+  if (validation.isPrivate) {
+    return {
+      portalRedirect: getPrivateLinkPagePath(
+        shareKey,
+        search.get("folderId") ?? search.get("folder"),
+      ),
+      status: validation.status,
+    };
+  }
 
   const redirectPath = redirects[validation.status];
   if (!redirectPath) return { anonymousSessionKeyCookie };
@@ -72,5 +90,6 @@ export async function handlePublicRoomValidation(
 
   return {
     redirect: redirectPath,
+    status: validation.status,
   };
 }

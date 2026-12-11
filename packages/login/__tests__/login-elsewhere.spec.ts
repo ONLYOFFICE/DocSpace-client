@@ -60,9 +60,12 @@ test("a login tab opens the portal once the session is alive again", async ({
   // A 401 lands tabs here with authError=true, which keeps the login proxy
   // from trusting the cookie - so a reload would not leave the form; the tab
   // has to open the portal root itself.
-  await comeBackToTab(page);
-
-  await page.waitForURL(`${baseUrl}/`);
+  // The form is on the screen before the page listens for the return, so the
+  // user comes back until the tab answers.
+  await expect(async () => {
+    await comeBackToTab(page);
+    await expect(page).toHaveURL(`${baseUrl}/`, { timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
 });
 
 test("a login tab stays on the form while the session is still dead", async ({
@@ -76,11 +79,16 @@ test("a login tab stays on the form while the session is still dead", async ({
   await page.goto(`${baseUrl}/login`);
   await expect(page.getByTestId("login_button")).toBeVisible();
 
-  const checked = page.waitForResponse((response) =>
-    isSessionCheck(response.request().method(), response.url()),
-  );
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await checked;
+  let checked = false;
+  page.on("response", (response) => {
+    if (isSessionCheck(response.request().method(), response.url()))
+      checked = true;
+  });
+
+  await expect(async () => {
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect.poll(() => checked, { timeout: 2000 }).toBe(true);
+  }).toPass({ timeout: 20_000 });
 
   expect(page.url()).toBe(`${baseUrl}/login`);
   await expect(page.getByTestId("login_button")).toBeVisible();

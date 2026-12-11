@@ -49,7 +49,7 @@
   gap: 4px;
 }
 
-// "Select room" on a row of its own; the chosen rooms wrap below it.
+// "Add skill set" / "Add knowledge base" on a row of its own; the chosen rooms wrap below it.
 .addRow {
   display: flex;
 }
@@ -87,4 +87,17 @@
   > :nth-child(2) {
     min-width: 0;
   }
+}
+
+
+.modelOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.modelName {
+  min-width: 0;
 }

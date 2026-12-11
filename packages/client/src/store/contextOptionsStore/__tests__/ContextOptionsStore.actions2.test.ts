@@ -165,13 +165,45 @@ describe("ContextOptionsStore — action handler delegation (batch 4)", () => {
       dialogsStore: { setQuotaWarningDialogVisible },
     });
     store.onCreateRoom();
-    expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(true);
+    expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(true, "rooms");
+  });
+
+  it("onCreateRoom in the AI section checks the AI agents limit, not the rooms one", () => {
+    const setQuotaWarningDialogVisible = vi.fn();
+    window.history.pushState({}, "", "/ai-rooms/filter");
+    try {
+      const limited = createTestContextOptionsStore({
+        currentQuotaStore: {
+          isWarningRoomsDialog: false,
+          isWarningAIAgentsDialog: true,
+        },
+        dialogsStore: { setQuotaWarningDialogVisible },
+      });
+      limited.onCreateRoom();
+      expect(setQuotaWarningDialogVisible).toHaveBeenCalledWith(
+        true,
+        "aiAgents",
+      );
+
+      setQuotaWarningDialogVisible.mockClear();
+      const roomsFull = createTestContextOptionsStore({
+        currentQuotaStore: {
+          isWarningRoomsDialog: true,
+          isWarningAIAgentsDialog: false,
+        },
+        dialogsStore: { setQuotaWarningDialogVisible },
+      });
+      roomsFull.onCreateRoom();
+      expect(setQuotaWarningDialogVisible).not.toHaveBeenCalled();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
   });
 
   it("onClickInviteUsers opens the invite panel outside a grace period", () => {
     const setInvitePanelOptions = vi.fn();
     const store = createTestContextOptionsStore({
-      currentTariffStatusStore: { isGracePeriod: false },
+      currentTariffStatusStore: { isGracePeriodRestricted: false },
       dialogsStore: { setInvitePanelOptions },
     });
     store.onClickInviteUsers(9, undefined);
@@ -261,7 +293,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Room admin creates from the section: opens on the Private type", () => {
-    window.history.pushState({}, "", "/private/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore().onCreateRoom();
@@ -273,7 +305,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Hotkey in the section: keeps the context of the entry point", () => {
-    window.history.pushState({}, "", "/private/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore().onCreateRoom(null, false, "hotkey");
@@ -285,7 +317,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Private rooms need a secure context: a toast and nothing dispatched", () => {
-    window.history.pushState({}, "", "/private/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     vi.stubGlobal("crypto", {});
     const spy = dispatched();
 
@@ -298,7 +330,7 @@ describe("ContextOptionsStore.onCreateRoom — Private section", () => {
   });
 
   it("Creation started in the Private section", () => {
-    window.history.pushState({}, "", "/private/filter");
+    window.history.pushState({}, "", "/encrypted/filter");
     const spy = dispatched();
 
     createTestContextOptionsStore({

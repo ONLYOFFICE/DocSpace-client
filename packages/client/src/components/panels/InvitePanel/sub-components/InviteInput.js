@@ -63,6 +63,7 @@ import {
   RoomsType,
 } from "@docspace/shared/enums";
 import { checkIfAccessPaid } from "@docspace/shared/utils/filterPaidRoleOptions";
+import { isInviteeOffered } from "@docspace/shared/utils/inviteRoles";
 import withCultureNames from "SRC_DIR/HOCs/withCultureNames";
 
 import AtReactSvgUrl from "PUBLIC_DIR/images/@.react.svg?url";
@@ -73,6 +74,7 @@ import EveryoneIconUrl from "PUBLIC_DIR/images/icons/16/departments.react.svg?ur
 import PaidQuotaLimitError from "SRC_DIR/components/PaidQuotaLimitError";
 import { StyledSendClockIcon } from "SRC_DIR/components/Icons";
 import { getUserType } from "@docspace/shared/utils/common";
+import { offersGuestInvitation } from "@docspace/shared/services/private-room/invite-panel-rules";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 
 import styles from "../InvitePanel.module.scss";
@@ -114,10 +116,15 @@ const InviteInput = ({
   inputValue,
   setInputValue,
   usersList,
+  missingKeyIds,
   setUsersList,
-  allowInvitingGuests,
+  allowInvitingGuests: portalAllowsGuests,
   isPrivateRoom,
 }) => {
+  const allowInvitingGuests = offersGuestInvitation(
+    portalAllowsGuests,
+    isPrivateRoom,
+  );
   const [isChangeLangMail, setIsChangeLangMail] = useState(false);
   const [isAddEmailPanelBlocked, setIsAddEmailPanelBlocked] = useState(true);
 
@@ -286,10 +293,9 @@ const InviteInput = ({
 
       // A project takes no guests, neither new nor existing ones, and no
       // groups, which join as Member only.
-      const items =
-        roomTypeRef.current === RoomsType.AiProjectRoom
-          ? users.items.filter((u) => !u.isVisitor && !u.isGroup)
-          : users.items;
+      const items = users.items.filter((u) =>
+        isInviteeOffered(roomTypeRef.current, u),
+      );
 
       setUsersList(
         roomId === -1 ? items.map((u) => ({ ...u, shared: true })) : items,
@@ -335,7 +341,8 @@ const InviteInput = ({
   };
 
   const addUser = (item) => {
-    const { shared, status, roomType, access, isGroup = false } = item;
+    // The roles are those of the panel's room: a user or a group carries no room type.
+    const { shared, status, access, isGroup = false } = item;
     const isDisabled = status === EmployeeStatus.Disabled;
 
     if (isDisabled) {
@@ -351,7 +358,7 @@ const InviteInput = ({
         const topFreeRole = getTopFreeRole(t, roomType);
 
         if (access !== topFreeRole?.access) {
-          item = makeFreeRole(item, t, topFreeRole);
+          item = makeFreeRole(item, t, topFreeRole, roomType);
 
           if (isUserTariffLimit) {
             toastr.error(<PaidQuotaLimitError />);
@@ -437,6 +444,17 @@ const InviteInput = ({
             {t("Common:Disabled")}
           </Text>
         ) : null}
+        {!isGroup && missingKeyIds?.has(String(id)) ? (
+          <Text
+            className={classNames(styles.searchItemText, {
+              [styles.isInfo]: true,
+            })}
+            title={t("Common:NoEncryptionKeyMarkHint")}
+            dataTestId="invite_search_item_no_key"
+          >
+            {t("Common:NoKey")}
+          </Text>
+        ) : null}
       </DropDownItem>
     );
   };
@@ -474,7 +492,7 @@ const InviteInput = ({
               roomId === -1 ? EmployeeType.User : getTopFreeRole(t, roomType);
 
             if (roomId !== -1 && item.access !== topFreeRole?.access) {
-              item = makeFreeRole(item, t, topFreeRole);
+              item = makeFreeRole(item, t, topFreeRole, roomType);
             }
           }
 
@@ -641,9 +659,11 @@ const InviteInput = ({
       >
         {roomId === -1
           ? t("InviteMembersManuallyDescription")
-          : !allowInvitingGuests
-            ? t("Common:InviteToRoomManuallyInfoMembers")
-            : t("Common:InviteToRoomManuallyInfoGuest")}
+          : roomType === RoomsType.AiProjectRoom
+            ? t("Common:InviteToAgentManuallyInfoMembers")
+            : !allowInvitingGuests
+              ? t("Common:InviteToRoomManuallyInfoMembers")
+              : t("Common:InviteToRoomManuallyInfoGuest")}
       </Text>
       {roomId === -1 || allowInvitingGuests ? (
         <div className={styles.inviteLanguage}>
@@ -662,9 +682,7 @@ const InviteInput = ({
               scaledOptions={false}
               size="content"
               manualWidth="280px"
-              showDisabledItems
               dropDownMaxHeight={364}
-              withBlur={isMobileView}
               isDefaultMode={!isMobileView}
               fillIcon={false}
               modernView

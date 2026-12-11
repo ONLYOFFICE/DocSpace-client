@@ -36,13 +36,11 @@
 import { makeAutoObservable, runInAction } from "mobx";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { retryVectorization } from "@docspace/shared/api/ai";
-import { ShareAccessRights, VectorizationStatus } from "@docspace/shared/enums";
+import { ShareAccessRights } from "@docspace/shared/enums";
 import {
   createAiProject,
   getAiProject,
-  getAiProjectKnowledgeFiles,
-  getAiProjectSkills,
+  getDefaultChatModelName,
   refreshAiProjectSettings,
   toAiProject,
   updateAiProject,
@@ -56,15 +54,33 @@ import {
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type {
   TAiProject,
-  TAiProjectKnowledgeFile,
   TAiProjectRequest,
   TAiProjectRoomDto,
-  TAiProjectSkillsRoom,
+  TAiProjectSource,
 } from "@docspace/shared/api/ai/projects";
-import { createLoader } from "@docspace/shared/utils/createLoader";
 
 import type AiPresetsStore from "./AiPresetsStore";
+import type TreeFoldersStore from "./TreeFoldersStore";
 import { toAiPreset } from "./AiPresetsStore";
+import { getAgentRights } from "SRC_DIR/helpers/agentRights";
+
+/** The Skill sets connected and disconnected in the chat's composer. */
+type TSkillRoomsChange = { added: { id: string }[]; removed: string[] };
+
+/** The two kinds of rooms an agent links: its Skill sets and its Knowledge bases. */
+export type TAgentRoomsKind = "instructions" | "knowledge";
+
+/** The agent's rooms behind a list of the chat's composer. */
+export const toAgentRoomsKind = (kind: "skills" | "knowledge"): TAgentRoomsKind =>
+  kind === "knowledge" ? "knowledge" : "instructions";
+
+export type TRoomsSelectorState = {
+  /** The agent's room id. */
+  id: number;
+  kind: TAgentRoomsKind;
+  /** The rooms of that kind the agent links, ticked when the selector opens. */
+  rooms: TAiProjectSource[];
+};
 
 export type TProjectDialogState =
   | { mode: "create" }
@@ -84,6 +100,20 @@ export const errorMessage = (e: unknown): string => {
   return String(e);
 };
 
+/**
+ * The portal's plan is not paid (the grace period): the server refuses to
+ * create an agent, as it does a room, with a bare 402 that carries no text
+ * to show (Bug 84716).
+ */
+export const isPaymentRequired = (e: unknown): boolean =>
+  typeof e === "object" &&
+  e !== null &&
+  (e as { response?: { status?: number } }).response?.status === 402;
+
+/** The project form can open on the project as it is: its settings and its model were read. */
+const canOpenInForm = (project: TAiProject) =>
+  !project.aiProject.partial && !project.aiProject.modelUnread;
+
 /** The non-fatal problems the server reports on a changed project (a skipped Viewer grant, ...). */
 const showWarnings = (project: TAiProject) => {
   project.aiProject.warnings?.forEach((warning) => toastr.warning(warning.message));
@@ -96,42 +126,68 @@ const showWarnings = (project: TAiProject) => {
  * Rooms root (`FolderType.AiHub`), listed, filtered, pinned and deleted by
  * the Files stores like any room. This store only holds what the Files
  * stores do not know about a room of type 12: its `aiProject` block (model
- * and linked rooms, from `files/rooms/{id}/sources`), the skills and
- * knowledge files of its sources, and the create / edit form that saves
- * through `files/rooms` (see `api/ai/projects`). The chat is handed the open project through
- * `AiPresetsStore.activePreset`, the same hook a saved preset used, so the
- * Shell wiring stays as it is.
+ * and linked rooms, from `files/rooms/{id}/sources`), and the create / edit
+ * form that saves through `files/rooms` (see `api/ai/projects`). The chat is
+ * handed the open project through `AiPresetsStore.activePreset`, the same
+ * hook a saved preset used, so the Shell wiring stays as it is.
  */
 class AiProjectsStore {
   aiPresetsStore: AiPresetsStore;
+
+  /** Set once the root store is wired: it keeps the pinned agents the sidebar lists. */
+  treeFoldersStore: TreeFoldersStore | null = null;
 
   private userStore: UserStore;
 
   /** The project open in the chat; `null` outside a project. */
   activeProject: TAiProject | null = null;
 
-  skills: TAiProjectSkillsRoom[] = [];
+  /**
+   * Bumped each time the agents' list is read again: the portal's chat model
+   * is read again with it.
+   */
+  agentsListRead = 0;
 
-  /** The files of each expanded Knowledge room, by room id. */
-  knowledge: Record<number, TAiProjectKnowledgeFile[]> = {};
+  /** The `agentsListRead` the portal's model was read in. */
+  private defaultModelRead = -1;
 
   /**
-   * A sources read in flight (`*Pending`) and one in flight long enough to
-   * show (`*Loading`): the skeleton appears after `SHOW_LOADER_TIMER` and
-   * stays at least `MIN_LOADER_TIMER` (`createLoader`), so a fast answer
-   * flashes nothing and a slow one does not flicker. While a read is
-   * pending the card shows neither the list nor its empty text.
+   * The model an agent without one of its own runs on, by name: what its
+   * tile shows in place of a model. `null` until read, or when the portal
+   * has no chat model bound.
    */
-  skillsPending = false;
+  defaultModelName: string | null = null;
 
-  skillsLoading = false;
+  /**
+   * Whether the portal has a chat model for an agent without one of its
+   * own (the `Chat` assignment, else the `Default` slot), as the chat's
+   * profiles read it (AiPresetsBridge); `null` until they are read.
+   */
+  portalHasChatModel: boolean | null = null;
 
-  /** As `skills*`, per Knowledge room. */
-  knowledgePending: Record<number, boolean> = {};
-
-  knowledgeLoading: Record<number, boolean> = {};
+  private defaultModelRequest: Promise<void> | null = null;
 
   projectDialog: TProjectDialogState | null = null;
+
+  /**
+   * Set, as a new object each time, when a model picked in the chat on an
+   * agent was not saved: the chat goes back to the agent's model.
+   */
+  modelRejected: { id: number } | null = null;
+
+  /** `modelRejected`, read through a function that keeps its identity. */
+  getModelRejected = () => this.modelRejected;
+
+  /** The rooms selector open on an agent outside its form; `null` while closed. */
+  roomsSelector: TRoomsSelectorState | null = null;
+
+  /**
+   * Bumped, by project id, each time a project is taken over as the server
+   * has it after a change (a save here, an edit announced from elsewhere):
+   * views that read a project on their own, as the Info panel's Context tab
+   * does, read it again when its number moves.
+   */
+  projectRevisions: Record<number, number> = {};
 
   /**
    * Bumped by every open and close: a read by id that lands after another
@@ -142,14 +198,200 @@ class AiProjectsStore {
   constructor(aiPresetsStore: AiPresetsStore, userStore: UserStore) {
     this.aiPresetsStore = aiPresetsStore;
     this.userStore = userStore;
-    makeAutoObservable(this, { aiPresetsStore: false, openRequest: false } as never);
+    makeAutoObservable(this, {
+      aiPresetsStore: false,
+      treeFoldersStore: false,
+      openRequest: false,
+      defaultModelRead: false,
+    } as never);
   }
 
   /* ------------------------------ Project ------------------------------ */
 
-  // The sources (skills, knowledge files) are not read here: the cards read
-  // a room's list when its row is expanded (fetchSkills / fetchKnowledgeFiles),
-  // and the chat takes the current skills from the server on every round.
+  /**
+   * Opens the selector of one kind of the agent's rooms, the one its form
+   * opens: "Manage skill sets..." and "Manage knowledge bases..." of the
+   * agent's Info panel and of its chat. The agent is read first, unless it
+   * is the open project, so the selector ticks the rooms the server has.
+   * Opens nothing for one who may not change the agent.
+   */
+  openRoomsSelector = async (id: number, kind: TAgentRoomsKind) => {
+    const project = await this.readProject(id);
+    if (!project || !getAgentRights(project).edit) return;
+    runInAction(() => {
+      this.roomsSelector = {
+        id,
+        kind,
+        rooms: kind === "instructions" ? project.aiProject.instructionsRooms : project.aiProject.knowledgeRooms,
+      };
+    });
+  };
+
+  closeRoomsSelector = () => (this.roomsSelector = null);
+
+  /**
+   * Sets the rooms of one kind linked to an agent, as its rooms selector
+   * picked them. Only the links are written: the room itself, the model and
+   * the instructions stay as they are. Saved after the changes before it,
+   * from the agent as the server has it then. Resolves to `false` when the
+   * save failed.
+   */
+  setRooms = (id: number, kind: TAgentRoomsKind, rooms: TAiProjectSource[]): Promise<boolean> =>
+    this.saveRooms(id, kind, () => rooms);
+
+  /**
+   * Unlinks one room of an agent, from the bin of its row in the agent's
+   * Info panel. The rest of the agent's rooms of that kind, unavailable ones
+   * included, stay linked.
+   */
+  unlinkRoom = (id: number, kind: TAgentRoomsKind, roomId: number): Promise<boolean> =>
+    this.saveRooms(id, kind, (linked) => linked.filter((room) => room.id !== roomId));
+
+  private saveRooms = (
+    id: number,
+    kind: TAgentRoomsKind,
+    pick: (linked: TAiProjectSource[]) => TAiProjectSource[],
+  ): Promise<boolean> => {
+    const save = this.skillRoomsSaves.then(async () => {
+      const current = await this.readProject(id);
+      if (!current || !getAgentRights(current).edit) return false;
+      const { instructionsRooms, knowledgeRooms } = current.aiProject;
+      const instructions = kind === "instructions" ? pick(instructionsRooms) : instructionsRooms;
+      const knowledge = kind === "knowledge" ? pick(knowledgeRooms) : knowledgeRooms;
+      try {
+        const project = await updateAiProject(
+          current.id,
+          {
+            aiProject: {
+              instructionsRoomIds: instructions.map((room) => room.id),
+              knowledgeRoomIds: knowledge.map((room) => room.id),
+              rooms: [...instructions, ...knowledge],
+            },
+          },
+          current,
+        );
+        showWarnings(project);
+        runInAction(() => this.replaceProject(project));
+        if (this.isChatOn(current.id)) this.syncPreset(project);
+        return true;
+      } catch (e) {
+        toastr.error(errorMessage(e));
+        return false;
+      }
+    });
+    this.skillRoomsSaves = save;
+    return save;
+  };
+
+  /**
+   * Saves the model picked in the composer of the chat that runs on an
+   * agent as the agent's model. Only the model is written. Saved after the
+   * changes before it, from the agent as the server has it then. When the
+   * save fails, or the user may not change the agent, the chat is asked to
+   * go back to the agent's model (`modelRejected`). Resolves to `false` when
+   * nothing was saved.
+   */
+  setModel = (id: number, profileId: string): Promise<boolean> => {
+    const save = this.skillRoomsSaves.then(async () => {
+      const current = await this.readProject(id);
+      if (!current) return false;
+      if (current.aiProject.profile?.id === profileId) return true;
+      if (getAgentRights(current).edit) {
+        try {
+          const project = await updateAiProject(current.id, { aiProject: { profileId } }, current);
+          showWarnings(project);
+          runInAction(() => this.replaceProject(project));
+          if (this.isChatOn(current.id)) this.syncPreset(project);
+          return true;
+        } catch (e) {
+          toastr.error(errorMessage(e));
+        }
+      }
+      if (this.isChatOn(current.id)) {
+        this.syncPreset(current);
+        runInAction(() => (this.modelRejected = { id: current.id }));
+      }
+      return false;
+    });
+    this.skillRoomsSaves = save;
+    return save;
+  };
+
+  /** The agent as the server has it: the open project, or read by id. */
+  private readProject = async (id: number): Promise<TAiProject | null> => {
+    if (this.activeProject?.id === id && !this.activeProject.aiProject.partial) return this.activeProject;
+    try {
+      return await getAiProject(id);
+    } catch (e) {
+      toastr.error(errorMessage(e));
+      return null;
+    }
+  };
+
+  private skillRoomsSaves: Promise<unknown> = Promise.resolve();
+
+  /**
+   * Links and unlinks Instructions rooms of the open project, as the chat's
+   * slash menu connected and disconnected its Skill sets. Only the change is
+   * applied, so a room the chat does not list (one without skills) stays
+   * linked. Changes are saved one after another: each starts from the
+   * project the one before it left. Resolves to `false` when the change
+   * was not saved - also when the project was written but the server
+   * refused to link or unlink a room, which the save reports as a warning
+   * rather than an error - so the chat goes back to the rooms it has.
+   */
+  changeActiveSkillRooms = (change: TSkillRoomsChange): Promise<boolean> =>
+    this.queueSkillRoomsSave(() => Promise.resolve(this.activeProject), change);
+
+  /**
+   * The same for an agent picked in the chat panel, which is not the open
+   * project: the agent is read first, so the change starts from what the
+   * server has, and the picked agent then follows the saved one.
+   */
+  changeSkillRooms = (id: number, change: TSkillRoomsChange): Promise<boolean> =>
+    this.queueSkillRoomsSave(() => this.readProject(id), change);
+
+  private queueSkillRoomsSave = (
+    read: () => Promise<TAiProject | null>,
+    change: TSkillRoomsChange,
+  ): Promise<boolean> => {
+    const save = this.skillRoomsSaves.then(async () => {
+      const current = await read();
+      if (!current || !getAgentRights(current).edit) return false;
+      const { instructionsRooms, knowledgeRooms } = current.aiProject;
+      const removed = new Set(change.removed.map(Number));
+      const kept = instructionsRooms.map((room) => room.id).filter((id) => !removed.has(id));
+      const added = change.added.map((room) => Number(room.id)).filter((id) => Number.isFinite(id) && !kept.includes(id));
+      if (!added.length && kept.length === instructionsRooms.length) return true;
+      try {
+        const project = await updateAiProject(
+          current.id,
+          {
+            aiProject: {
+              instructionsRoomIds: [...kept, ...added],
+              knowledgeRoomIds: knowledgeRooms.map((room) => room.id),
+              // A newly linked room is not among these: it is read back.
+              rooms: [...instructionsRooms, ...knowledgeRooms],
+            },
+          },
+          current,
+        );
+        showWarnings(project);
+        runInAction(() => this.replaceProject(project));
+        if (this.isChatOn(current.id)) this.syncPreset(project);
+        const wanted = [...kept, ...added];
+        const linked = project.aiProject.instructionsRooms.map((room) => room.id);
+        return linked.length === wanted.length && wanted.every((id) => linked.includes(id));
+      } catch (e) {
+        toastr.error(errorMessage(e));
+        return false;
+      }
+    });
+    this.skillRoomsSaves = save;
+    return save;
+  };
+
+  // The chat takes the current skills from the server on every round.
   // A project from the Files list comes without its linked rooms
   // (`partial`): it is read on its own first, so the chat opens on the
   // project's rooms. Resolves to the project as opened; a failed read opens
@@ -157,8 +399,6 @@ class AiProjectsStore {
   openProject = async (project: TAiProject): Promise<TAiProject> => {
     this.openRequest += 1;
     this.activeProject = project;
-    this.skills = [];
-    this.knowledge = {};
     let opened = project;
     if (project.aiProject.partial) {
       try {
@@ -191,8 +431,6 @@ class AiProjectsStore {
   closeProject = () => {
     this.openRequest += 1;
     this.activeProject = null;
-    this.skills = [];
-    this.knowledge = {};
     this.aiPresetsStore.setActivePreset(null);
   };
 
@@ -205,13 +443,54 @@ class AiProjectsStore {
     this.aiPresetsStore.setActivePreset(toAiPreset(project));
   };
 
-  /** The open project (and the one in the edit form), as the server has it now. */
-  private replaceProject = (project: TAiProject) => {
-    if (this.activeProject?.id === project.id) this.activeProject = project;
-    if (this.projectDialog?.mode === "edit" && this.projectDialog.project.id === project.id) {
-      this.projectDialog = { mode: "edit", project };
-    }
+  /** The chat runs on the project: open on its page, or picked in the chat panel. */
+  private isChatOn = (id: number) =>
+    this.activeProject?.id === id || this.aiPresetsStore.activePreset?.id === String(id);
+
+  /** The agents' list was read again: the portal's chat model is read again with it. */
+  markAgentsListRead = () => {
+    this.agentsListRead += 1;
   };
+
+  setPortalHasChatModel = (value: boolean | null) => {
+    this.portalHasChatModel = value;
+  };
+
+  /**
+   * Reads the portal's chat model once per read of the list; a read that
+   * found none is tried again by the next card.
+   */
+  fetchDefaultModel = (): Promise<void> => {
+    if (this.defaultModelName && this.defaultModelRead === this.agentsListRead) return Promise.resolve();
+    const read = this.agentsListRead;
+    this.defaultModelRequest ??= getDefaultChatModelName()
+      .then((name) => {
+        runInAction(() => {
+          this.defaultModelName = name;
+          this.defaultModelRead = read;
+        });
+      })
+      .finally(() => {
+        this.defaultModelRequest = null;
+      });
+    return this.defaultModelRequest;
+  };
+
+  /**
+   * The open project as the server has it now. The edit form keeps the
+   * project it was opened on: it saves what changed against that one, so a
+   * change made elsewhere meanwhile is not written back over.
+   */
+  private replaceProject = (project: TAiProject) => {
+    this.projectRevisions[project.id] = (this.projectRevisions[project.id] ?? 0) + 1;
+    if (this.activeProject?.id === project.id) this.activeProject = project;
+  };
+
+  /** The edit form open on the project, if it is. */
+  private formProject = (id: number) =>
+    this.projectDialog?.mode === "edit" && this.projectDialog.project.id === id
+      ? this.projectDialog.project
+      : null;
 
   refreshActiveProject = async () => {
     if (!this.activeProject) return;
@@ -227,8 +506,7 @@ class AiProjectsStore {
   /**
    * Follows an edit of the open project made elsewhere (the server announces
    * it as an update of the project room): the model and the linked rooms are
-   * read again and, when they changed, reach the project and its chat. A
-   * Knowledge room no longer linked drops its files.
+   * read again and, when they changed, reach the project and its chat.
    */
   refreshActiveSettings = async () => {
     const project = this.activeProject;
@@ -236,74 +514,10 @@ class AiProjectsStore {
     try {
       const updated = await refreshAiProjectSettings(project);
       if (updated === project || this.activeProject !== project) return;
-      runInAction(() => {
-        this.replaceProject(updated);
-        const linked = new Set(updated.aiProject.knowledgeRooms.map((room) => room.id));
-        Object.keys(this.knowledge)
-          .map(Number)
-          .filter((id) => !linked.has(id))
-          .forEach((id) => delete this.knowledge[id]);
-      });
+      runInAction(() => this.replaceProject(updated));
       this.syncPreset(updated);
     } catch {
       // The next open reads the project anyway.
-    }
-  };
-
-  fetchSkills = async (id: number) => {
-    const { startLoader, endLoader } = createLoader();
-    this.skillsPending = true;
-    startLoader(() => runInAction(() => (this.skillsLoading = true)));
-    try {
-      const rooms = await getAiProjectSkills(id);
-      runInAction(() => {
-        if (this.activeProject?.id === id) this.skills = rooms;
-      });
-    } catch (e) {
-      toastr.error(errorMessage(e));
-    } finally {
-      runInAction(() => (this.skillsPending = false));
-      endLoader(() => runInAction(() => (this.skillsLoading = false)));
-    }
-  };
-
-  /** Reads a linked Knowledge room's files when its row is expanded. */
-  fetchKnowledgeFiles = async (roomId: number) => {
-    if (this.knowledgePending[roomId]) return;
-    const projectId = this.activeProject?.id;
-    const { startLoader, endLoader } = createLoader();
-    this.knowledgePending[roomId] = true;
-    startLoader(() => runInAction(() => (this.knowledgeLoading[roomId] = true)));
-    try {
-      const files = await getAiProjectKnowledgeFiles(roomId);
-      runInAction(() => {
-        if (this.activeProject?.id === projectId) this.knowledge[roomId] = files;
-      });
-    } catch (e) {
-      toastr.error(errorMessage(e));
-    } finally {
-      runInAction(() => (this.knowledgePending[roomId] = false));
-      endLoader(() => runInAction(() => (this.knowledgeLoading[roomId] = false)));
-    }
-  };
-
-  /**
-   * Queues a failed knowledge file for vectorization again from the Knowledge
-   * card. The file turns to in progress at once and back to failed when the
-   * request is refused.
-   */
-  retryKnowledgeFile = async (roomId: number, fileId: number) => {
-    const setStatus = (status: VectorizationStatus) =>
-      runInAction(() => {
-        const file = this.knowledge[roomId]?.find((f) => f.id === fileId);
-        if (file) file.vectorizationStatus = status;
-      });
-    setStatus(VectorizationStatus.InProgress);
-    try {
-      await retryVectorization([fileId]);
-    } catch (e) {
-      setStatus(VectorizationStatus.Failed);
-      toastr.error(errorMessage(e));
     }
   };
 
@@ -313,6 +527,10 @@ class AiProjectsStore {
   createProject = async (data: TAiProjectRequest) => {
     const project = await createAiProject(data);
     showWarnings(project);
+    // The chat's agents menu offers the new project, and the sidebar lists
+    // it under Agents while it has room for it.
+    void this.aiPresetsStore.fetchPresets();
+    this.treeFoldersStore?.syncAiHubRootProject(project);
     return project;
   };
 
@@ -326,9 +544,33 @@ class AiProjectsStore {
       const room = toAiProject((await removeLogoFromRoom(id)) as TAiProjectRoomDto);
       project = { ...room, aiProject: project.aiProject };
     }
+    return this.applyUpdatedProject(project);
+  };
+
+  /**
+   * Saves a new name alone, from Rename of the agent's menu: the model, the
+   * instructions and the linked rooms stay as the agent has them. `null`
+   * when the agent could not be read (a toast says why).
+   */
+  renameProject = async (id: number, title: string) => {
+    const current = await this.readProject(id);
+    if (!current) return null;
+    return this.applyUpdatedProject(await updateAiProject(id, { title }, current));
+  };
+
+  private applyUpdatedProject = (project: TAiProject) => {
+    const { id } = project;
     showWarnings(project);
-    runInAction(() => this.replaceProject(project));
-    if (this.activeProject?.id === id) this.syncPreset(project);
+    runInAction(() => {
+      this.replaceProject(project);
+      // The form saved: it now stands on what the server has.
+      if (this.formProject(id)) this.projectDialog = { mode: "edit", project };
+    });
+    if (this.isChatOn(id)) this.syncPreset(project);
+    // A rename shows in the chat's agents menu and, for a project the
+    // sidebar lists, under Agents.
+    void this.aiPresetsStore.fetchPresets();
+    this.treeFoldersStore?.syncAiHubRootProject(project);
     return project;
   };
 
@@ -337,6 +579,9 @@ class AiProjectsStore {
       invitations: [{ id: this.userStore.user?.id, access: ShareAccessRights.None }],
     });
     if (this.activeProject?.id === project.id) this.closeProject();
+    // A left project leaves the sidebar and the chat's agents menu.
+    void this.aiPresetsStore.fetchPresets();
+    this.treeFoldersStore?.removeAiHubRootProject(project.id);
   };
 
   /** The owner hands the project over from the project form or its intro. */
@@ -350,7 +595,17 @@ class AiProjectsStore {
     }
     try {
       const updated = await getAiProject(project.id);
-      runInAction(() => this.replaceProject(updated));
+      runInAction(() => {
+        this.replaceProject(updated);
+        // The form shows the new owner and the rights left; what it edits
+        // stays as it was opened.
+        const opened = this.formProject(updated.id);
+        if (opened)
+          this.projectDialog = {
+            mode: "edit",
+            project: { ...opened, createdBy: updated.createdBy, access: updated.access, security: updated.security },
+          };
+      });
     } catch (e) {
       toastr.error(errorMessage(e));
     }
@@ -360,21 +615,32 @@ class AiProjectsStore {
 
   openCreateDialog = () => (this.projectDialog = { mode: "create" });
 
-  openEditDialog = (project: TAiProject) =>
-    (this.projectDialog = { mode: "edit", project });
+  /**
+   * Opens the form on a project. The form saves the model it shows, so a
+   * project read without its settings, or whose model could not be read, is
+   * read again first (`openEditDialogById`).
+   */
+  openEditDialog = (project: TAiProject) => {
+    if (!canOpenInForm(project)) {
+      void this.openEditDialogById(project.id);
+      return;
+    }
+    this.projectDialog = { mode: "edit", project };
+  };
 
   /**
    * "Edit" on a project room of the Files list: the room comes without its
    * `aiProject` block, so the project is read first and the form opens on
-   * the model and the rooms the server has.
+   * the model and the rooms the server has. A model that cannot be read
+   * opens no form: it would show none and could be saved over.
    */
   openEditDialogById = async (id: number) => {
-    if (this.activeProject?.id === id && !this.activeProject.aiProject.partial) {
+    if (this.activeProject?.id === id && canOpenInForm(this.activeProject)) {
       this.openEditDialog(this.activeProject);
       return;
     }
     try {
-      const project = await getAiProject(id);
+      const project = await getAiProject(id, { requireModel: true });
       runInAction(() => this.openEditDialog(project));
     } catch (e) {
       toastr.error(errorMessage(e));

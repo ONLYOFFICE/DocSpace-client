@@ -41,7 +41,10 @@ import DeleteIcon from "PUBLIC_DIR/images/mobile.actions.remove.react.svg";
 import CheckIcon from "PUBLIC_DIR/images/check.edit.react.svg";
 import CrossIcon from "PUBLIC_DIR/images/cross.edit.react.svg";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useContext } from "react";
+import { PrivateRoomInviteContext } from "@docspace/shared/services/private-room/invite-panel-rules";
+import { MissingKeyContext } from "../useMissingKeyMarks";
+import MissingKeyLine from "./MissingKeyLine";
 import { inject, observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -61,11 +64,12 @@ import {
 } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { getAccessOptions } from "@docspace/shared/utils/getAccessOptions";
 
-import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
+import { getInviteeRoleOptions } from "@docspace/shared/utils/inviteRoles";
 
 import PaidQuotaLimitError from "SRC_DIR/components/PaidQuotaLimitError";
 import Filter from "@docspace/shared/api/people/filter";
@@ -168,6 +172,9 @@ const Item = ({
 
   const type = isEmailInvite ? userType : (getUserType(item) ?? userType);
 
+  const isPrivateRoom = useContext(PrivateRoomInviteContext);
+  const hasNoKey = useContext(MissingKeyContext).has(String(item.id));
+
   const accesses = getAccessOptions(
     t,
     roomType,
@@ -176,6 +183,7 @@ const Item = ({
     isOwner,
     isAdmin,
     standalone,
+    isPrivateRoom,
   );
 
   const isRolePaid = isPaidUserRole(access);
@@ -187,15 +195,11 @@ const Item = ({
 
   const isGroupRoleFiltered = isRolePaid && item.isGroup;
 
+  // The roles by the invitee's type: the paid ones are left to admins.
   const filteredAccesses =
     roomId === -1
       ? accesses
-      : item.isGroup ||
-          isUserRolesFilterd ||
-          type === EmployeeType.Guest ||
-          type === EmployeeType.User
-        ? filterPaidRoleOptions(accesses)
-        : accesses;
+      : getInviteeRoleOptions(accesses, { type, isGroup: item.isGroup });
 
   const defaultAccess =
     isUserRolesFilterd || isGroupRoleFiltered
@@ -299,6 +303,8 @@ const Item = ({
     const newItems = inviteItems.filter((inviteItem) => inviteItem.id !== id);
 
     setInviteItems(newItems);
+    // The control that removed the row goes with it: keep the focus in the panel.
+    inputsRef?.current?.querySelector("input")?.focus();
   };
 
   const selectItemAccess = (selected) => {
@@ -330,7 +336,9 @@ const Item = ({
           {status === EmployeeStatus.Pending ? <StyledSendClockIcon /> : null}
         </div>
 
-        {!isGroup ? (
+        {hasNoKey ? (
+          <MissingKeyLine email={email} />
+        ) : !isGroup ? (
           <Text
             className={styles.aboutLabel}
             fontWeight={400}
@@ -346,9 +354,7 @@ const Item = ({
         <div className={styles.errorWrapper}>
           <HelpButton
             className={styles.helpButton}
-            iconName={InfoEditReactSvgUrl}
             displayType="auto"
-            offsetRight={0}
             tooltipContent={
               hasNotFoundEmail
                 ? t("Common:EmailErrorMessageUserNotFound")
@@ -358,24 +364,30 @@ const Item = ({
             size={16}
             color="--warning-color"
           />
-          <DeleteIcon
+          <IconButton
             className={classNames(styles.rowIcons, {
               [styles.isClicked]: true,
             })}
-            size="medium"
+            iconNode={<DeleteIcon />}
+            size={16}
+            isClickable
             onClick={removeItem}
-            data-testid="invite_panel_item_delete_button"
+            ariaLabel={t("Common:RemoveInvitee", { name: displayName || email })}
+            dataTestId="invite_panel_item_delete_button"
           />
         </div>
       ) : hideSelector ? (
         <div className={styles.deleteWrapper}>
-          <DeleteIcon
+          <IconButton
             className={classNames(styles.rowIcons, {
               [styles.isClicked]: true,
             })}
-            size="medium"
+            iconNode={<DeleteIcon />}
+            size={16}
+            isClickable
             onClick={removeItem}
-            data-testid="invite_panel_item_delete_button"
+            ariaLabel={t("Common:RemoveInvitee", { name: displayName || email })}
+            dataTestId="invite_panel_item_delete_button"
           />
         </div>
       ) : (
@@ -385,7 +397,6 @@ const Item = ({
               <HelpButton
                 className={styles.helpButton}
                 tooltipContent={warning}
-                iconName={InfoRoleSvgUrl}
                 size={16}
               />
             </div>
@@ -399,6 +410,7 @@ const Item = ({
             containerRef={inputsRef}
             isOwner={isOwner}
             withRemove
+            subjectName={displayName || email}
             filteredAccesses={filteredAccesses}
             setIsOpenItemAccess={setIsOpenItemAccess}
             isMobileView={isMobileView}

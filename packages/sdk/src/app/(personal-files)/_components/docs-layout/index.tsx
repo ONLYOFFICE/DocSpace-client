@@ -61,6 +61,7 @@ import { QuickActions } from "@onlyoffice/apps-ui-kit/components/quick-actions";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import WarningComponent from "@onlyoffice/apps-ui-kit/components/navigation/sub-components/WarningComponent";
 import EmptyPrivateRoomView from "@docspace/shared/components/empty-views/empty-private-room";
+import { isFolder as isFolderBelowRoom } from "@docspace/shared/utils/typeGuards";
 
 import { SectionWrapper } from "@/app/(docspace)/_components/section";
 import Header from "@/app/(docspace)/_components/header";
@@ -145,6 +146,7 @@ import {
   getPrivateFileContextOptions,
   PRIVATE_FOLDER_CONTEXT_OPTIONS,
 } from "../../_constants/private-context-options";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 
 import {
   useOpenAiChat,
@@ -160,7 +162,7 @@ import {
 
 import styles from "./DocsLayout.module.scss";
 import { makeDropUpload } from "./drop-upload";
-import { refusesEncryptedOpen } from "./open-encrypted";
+import { makeOpenFile } from "./open-encrypted";
 
 type DocsLayoutProps = {
   folders: TFolder[];
@@ -212,6 +214,13 @@ type DocsLayoutProps = {
 type DocsLayoutAiBindings = AiChatPanelBindings & {
   onAskAI: (item: TFileItem) => void;
 };
+
+// The picker refetches its list whenever one of these props changes, and a
+// loaded list re-renders this layout (the decrypted names of the picker), so
+// they keep one identity: inline values would make it refetch without end.
+const NO_TREE_FOLDERS: FolderDtoInteger[] = [];
+const noArchiveError = () => "";
+const isPrivateRoom = (room: FolderDtoInteger) => room?.private === true;
 
 const getSubmitLabel = (mode: SelectorMode, t: (key: string) => string) => {
   if (mode === "copy") return t("Common:CopyHere");
@@ -314,6 +323,9 @@ const DocsLayoutCore = observer(
     const showQuickActions =
       isActionButtonEnabled && quickActionItems.length > 0;
 
+    const docsSettingsStore = useDocsSettingsStore();
+    const { filesSettings: portalFilesSettings } = docsSettingsStore;
+
     // Private rooms, active and archived alike, filter each item's options;
     // non-private rooms have no filter.
     const allowedContextOptions = React.useMemo(
@@ -321,11 +333,15 @@ const DocsLayoutCore = observer(
         isPrivate
           ? (file: TFile) =>
               getPrivateFileContextOptions({
-                mustConvert: file.viewAccessibility?.MustConvert,
+                notOpenable:
+                  getEncryptedOpenRefusal(
+                    file,
+                    portalFilesSettings?.extsWebEncrypt,
+                  ) !== null,
                 hasKeys: !!hasEncryptionKeys,
               })
           : undefined,
-      [isPrivate, hasEncryptionKeys],
+      [isPrivate, hasEncryptionKeys, portalFilesSettings],
     );
     const allowedFolderContextOptions = isPrivate
       ? PRIVATE_FOLDER_CONTEXT_OPTIONS
@@ -343,9 +359,16 @@ const DocsLayoutCore = observer(
           canCreate={isActionButtonEnabled}
           onCreateFolder={handleCreateFolder}
           onUploadFiles={onUploadFiles}
+          isFolder={isFolderBelowRoom(current)}
         />
       );
-    }, [isPrivate, isActionButtonEnabled, handleCreateFolder, onUploadFiles]);
+    }, [
+      isPrivate,
+      isActionButtonEnabled,
+      handleCreateFolder,
+      onUploadFiles,
+      current,
+    ]);
 
     useDocsFrameBridge({
       isReady: true,
@@ -364,6 +387,13 @@ const DocsLayoutCore = observer(
       closeRenameDialog,
       confirmRename,
     } = useRenameActions();
+
+    const { defaultUploadFilesToFolder } = docsActions;
+    const uploadDecryptedCopies = React.useCallback(
+      (files: File[], folderId: number | string) =>
+        defaultUploadFilesToFolder(files, folderId, true),
+      [defaultUploadFilesToFolder],
+    );
 
     const {
       selectorDialogVisible,
@@ -391,7 +421,7 @@ const DocsLayoutCore = observer(
       closeConflictDialog,
       confirmConflict,
     } = useFileOperations({
-      uploadDecryptedFiles: docsActions.defaultUploadFilesToFolder,
+      uploadDecryptedFiles: uploadDecryptedCopies,
     });
 
     const {
@@ -503,23 +533,19 @@ const DocsLayoutCore = observer(
       onFolderDragLeave: () => dragStore.setOsHoveredFolderTitle(null),
     };
 
-    const docsSettingsStore = useDocsSettingsStore();
-    const { filesSettings: portalFilesSettings } = docsSettingsStore;
     const storeOriginalFiles =
       portalFilesSettings?.storeOriginalFiles ?? false;
 
-    const openFileHandler = React.useCallback(
-      (file: TFileItem, preview?: boolean) => {
-        if (refusesEncryptedOpen(isPrivate, file, portalFilesSettings)) {
-          toastr.info(t("Common:PrivateRoomEditorNotSupported"));
-          return;
-        }
-        if (!preview && file.viewAccessibility?.MustConvert) {
-          requestConvert(file);
-          return;
-        }
-        openFileInEditor(file, preview);
-      },
+    const openFileHandler = React.useMemo(
+      () =>
+        makeOpenFile({
+          isPrivate,
+          filesSettings: portalFilesSettings,
+          t,
+          info: (message) => toastr.info(message),
+          requestConvert,
+          openFileInEditor,
+        }),
       [openFileInEditor, requestConvert, isPrivate, portalFilesSettings, t],
     );
     const shareHandler = React.useCallback(
@@ -792,7 +818,7 @@ const DocsLayoutCore = observer(
                                   }
                                   treeFolders={
                                     (foldersTree ??
-                                      []) as unknown as FolderDtoInteger[]
+                                      NO_TREE_FOLDERS) as unknown as FolderDtoInteger[]
                                   }
                                   filesSettings={
                                     filesSettings as unknown as NonNullable<
@@ -805,6 +831,10 @@ const DocsLayoutCore = observer(
                                   isRoomsOnly={false}
                                   isThirdParty={false}
                                   openRoot={selectorMode === "restore"}
+                                  // Spec: private-rooms/sdk-surface, "SDK copy picker lists private rooms under a Private entry"
+                                  withPrivateTreeFolder={
+                                    !!isPrivate && selectorMode === "copy"
+                                  }
                                   // withInit
                                   // initItems={
                                   //   selectorInitData.items as unknown as FolderDtoInteger[]
@@ -824,7 +854,8 @@ const DocsLayoutCore = observer(
                                   cancelButtonLabel={t("Common:CancelButton")}
                                   withCancelButton
                                   withBreadCrumbs
-                                  withSearch
+                                  // Spec: private-rooms/sdk-surface, "No search in private rooms"
+                                  withSearch={!isPrivate}
                                   withCreate={!!selectorMode}
                                   createDefineRoomType={RoomsType.CustomRoom}
                                   withFooterInput={false}
@@ -849,12 +880,9 @@ const DocsLayoutCore = observer(
                                   }
                                   disabledItems={disabledItems}
                                   isRoomDisabled={
-                                    !isPrivate
-                                      ? (room: FolderDtoInteger) =>
-                                          room?.private === true
-                                      : undefined
+                                    !isPrivate ? isPrivateRoom : undefined
                                   }
-                                  getFilesArchiveError={() => ""}
+                                  getFilesArchiveError={noArchiveError}
                                   pinnedRootId={selectorPinnedRootId}
                                   getIsDisabled={
                                     getSelectorIsDisabled as unknown as FilesSelectorProps["getIsDisabled"]

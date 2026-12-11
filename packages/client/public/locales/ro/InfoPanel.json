@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Secțiune «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Spațiul «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Anal răspunsurilor cuul IA",
-  "FormRoomAIModalConnect": "Conectarează baza de date",
-  "FormRoomAIModalDescription": "Conectați o bază de date pentru a analiza toate răspunsurile colectate cu \"Ask AI\". Puteți continua fără aceasta și să puneți întrebări doar despre acest formular.",
-  "FormRoomAIModalTitle": "Obține informații mai detaliate",
   "FormRoomAINotConnectedDescription": "Stocați răspunsurile ca date structurate. Activați sincronizarea bazei de date în setările spațiului pentru a debloca analiza bazată pe IA cu \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Conectați un furnizor IA în setările spațiului de lucru pentru a analiza datele din formulare cu \"Ask AI\", a crea grafice și a descoperi informații utile.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Rugați <1>superadministratorul</1> să conecteze și să activeze un furnizor de IA în setările spațiului de lucru pentru a analiza datele formularelor cu \"Ask AI\", a crea diagrame și a descoperi informații utile.",
@@ -37,8 +34,10 @@
   "GoToDate": "Mergeți la dată",
   "GroupsEmptyScreenText": "Detaliile grupurilor aici",
   "GuestsEmptyScreenText": "Afișare detalii invitaților aici",
+  "HistoryEmptyForDateText": "Nu există activitate pentru această dată",
   "HistoryEmptyScreenText": "Istoricul activităților va fi afișat aici",
   "HistoryThirdParty": "Afișarea istoricului nu este disponibilă pentru sălile publice care sunt conectate la servicii terțe de stocare",
+  "KnowledgeBasesEmptyScreenText": "Detalii despre baza de cunoștințe aici",
   "LastUpdateInfo": "Ultima actualizare",
   "LifetimeEnds": "Durată de viață se încheie",
   "MembersEmptyScreenText": "Detaliile membrilor aici",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Detaliile sălilor aici",
   "SelectedGroups": "Grupele selectate",
   "SelectedUsers": "Conturi selectate",
+  "SkillSetsEmptyScreenText": "Detalii despre setul de abilități aici",
   "StorageType": "Tip de stocare",
   "Users": "Utilizatori"
 }

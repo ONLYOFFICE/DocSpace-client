@@ -34,10 +34,14 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/settings/plugin.js";
-const PLUGINS_PAGE_URL = "/portal-settings/integration/plugins";
+const PLUGINS_PAGE_URL = "/developer-tools/plugin-sdk";
 
 async function openSettingsDialog(
   page: import("@playwright/test").Page,
@@ -50,9 +54,8 @@ async function openSettingsDialog(
   const pluginItem = page.getByTestId("plugin_settings");
   await expect(pluginItem).toBeVisible();
 
-  const gearButton = pluginItem.getByTestId("open_settings_icon_button");
-  await expect(gearButton).toBeVisible();
-  await gearButton.click();
+  await pluginItem.getByTestId("context-menu-button").first().click();
+  await page.getByTestId("plugin-settings").click();
 
   await expect(page.getByTestId("settings_plugin_save_button")).toBeVisible();
 }
@@ -77,8 +80,6 @@ test.describe("Settings Plugin — ISettingsPlugin via portal-settings", () => {
     await page.goto(`${baseUrl}${PLUGINS_PAGE_URL}`);
     await pluginLoaded;
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
-
     const pluginItem = page.getByTestId("plugin_settings");
     await expect(pluginItem).toBeVisible();
 
@@ -89,9 +90,9 @@ test.describe("Settings Plugin — ISettingsPlugin via portal-settings", () => {
     ]);
   });
 
-  // ── 2. Clicking the gear icon opens the settings dialog ───────────────────
+  // ── 2. Settings in the plugin menu opens the settings dialog ──────────────
 
-  test("Clicking the gear icon opens the settings dialog", async ({
+  test("Settings in the plugin menu opens the settings dialog", async ({
     page,
     baseUrl,
   }) => {
@@ -172,8 +173,8 @@ test.describe("Settings Plugin — ISettingsPlugin via portal-settings", () => {
 
     // Re-open the dialog to verify the plugin's onLoad returns updated values.
     const pluginItem = page.getByTestId("plugin_settings");
-    const gearButton = pluginItem.getByTestId("open_settings_icon_button");
-    await gearButton.click();
+    await pluginItem.getByTestId("context-menu-button").first().click();
+    await page.getByTestId("plugin-settings").click();
     await expect(page.getByTestId("settings_plugin_save_button")).toBeVisible();
 
     // Updated endpoint should be reflected.

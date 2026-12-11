@@ -1,20 +1,20 @@
 {
   "key_path": "RememberDeviceHint",
-  "content": "The key stays on this device through auto-lock for 30 days. Do not use this on a shared computer.",
-  "content_en_sha1_hash": "e111e0d15b104f3a42660cb4717e309cba44ef3e",
-  "created_at": "2026-10-20T17:01:15.182Z",
-  "updated_at": "2026-11-05T16:49:40.027Z",
+  "content": "Your key stays unlocked on this device for 30 days. Don't use this on a shared computer.",
+  "content_en_sha1_hash": "68bde843899c40c0a13f9335ffa070f019fc572c",
+  "created_at": "2026-12-02T11:36:52.584Z",
+  "updated_at": "2026-12-02T11:37:44.288Z",
   "comment": {
-    "text": "Small hint under the \"Don't ask again on this device\" checkbox in the passphrase unlock dialog for end-to-end encrypted private rooms. Says that the unlocked encryption key stays on this computer even when the session auto-locks, for at most 30 days, and warns against ticking the box on a shared computer. 'Auto-lock' is the automatic locking after inactivity or when the tab is hidden.",
+    "text": "Small hint under the remember-device checkbox in the passphrase unlock dialog for end-to-end encrypted rooms. Says that the encryption key stays unlocked on this device for 30 days, and warns against ticking the box on a shared computer. Two short sentences; the second is an imperative addressed to the user.",
     "is_auto": true,
-    "updated_at": "2026-10-20T17:02:13.814Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-02T11:37:44.288Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/passphrase-modal/PassphraseModal.tsx",
-      "line_number": 372,
-      "context": "isDisabled={isLoading}\n onChange={(e) => setRememberDevice(e.target.checked)}\n label={t(\"Common:RememberDeviceLabel\")}\n />\n <Text fontSize=\"12px\" color=\"var(--text-secondary)\">\n {t(\"Common:RememberDeviceHint\")}\n </Text>\n </div>\n ) : null}\n \n {onPasskeyUnlock && !isNew ? (",
+      "line_number": 278,
+      "context": "<Text\n fontSize=\"12px\"\n color=\"var(--text-secondary)\"\n className={styles.rememberHint}\n >\n {t(\"Common:RememberDeviceHint\")}\n </Text>\n </div>\n ) : null}\n \n {/* Spec: private-rooms/key-management, \"Forgot passphrase link\" */}",
       "module": "/packages/shared"
     }
   ],

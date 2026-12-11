@@ -39,8 +39,11 @@ import React from "react";
 import type { EditorConfigBase } from "@onlyoffice/doceditor-types";
 
 import { getFileEncryptionAccess } from "@docspace/shared/api/files";
+import { getFilePublicKeys } from "@docspace/shared/api/privacy";
+import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
 import { useEncryptionOptional } from "@docspace/shared/context/encryption";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
+import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
 import { wipeDek } from "@docspace/shared/services/encryption/file-keys";
 import { EDITOR_CONTRACT_VERSION } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
@@ -53,28 +56,84 @@ import {
   parseDSE3Header,
 } from "@docspace/shared/services/encryption/streaming-encryption";
 import { loadFileSenderKeysSafe } from "@docspace/shared/services/private-room/room-member-keys";
+import {
+  openVisitorLink,
+  readLinkSecret,
+  readVisitorFileDek,
+} from "@docspace/shared/services/private-room/private-link-visitor";
 import type { TUser } from "@docspace/shared/api/people/types";
+import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 
-import { useEncryptionKeysReady } from "@/components/EncryptionProviderWrapper";
+import {
+  useEncryptionKeysLoad,
+  useEncryptionKeysReady,
+  useLoadedEncryptionKeys,
+} from "@/components/EncryptionProviderWrapper";
 import type { IInitialConfig } from "@/types";
 
 export type TEditorEncryptionKeys = NonNullable<
   EditorConfigBase["encryptionKeys"]
 >;
 
+/**
+ * Where the key flow of an encrypted file stands. The last six are its ends
+ * without a key: the unlock dialog was dismissed, the file holds no wrap for
+ * the user, its wrap names a key the user no longer holds, the user holds no
+ * key, a request failed, or anything else.
+ * Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready"
+ */
 export type TFileEncryptionStatus =
   | "off"
   | "loading"
   | "unlocking"
   | "ready"
-  | "error";
+  | "unlock-cancelled"
+  | "no-access"
+  | "key-replaced"
+  | "no-key"
+  | "load-failed"
+  | "error"
+  /** A visitor of a link that has a password: the page waits for it. */
+  | "link-password"
+  /** A non-member at an address with the key of a link but not its secret. */
+  | "link-incomplete";
 
-export type TUseFileEncryptionKeys = {
+type TFileEncryptionState = {
   status: TFileEncryptionStatus;
   encryptionKeys?: TEditorEncryptionKeys;
+  /** The password of the link sent last did not open it. */
+  linkPasswordWrong?: boolean;
 };
 
+export type TUseFileEncryptionKeys = TFileEncryptionState & {
+  /** Runs the flow again; a failed read of the user's key list is repeated first. */
+  retry: () => void;
+  /** Opens a link that has a password with what its visitor typed. */
+  submitLinkPassword: (password: string) => void;
+};
+
+type TFileEncryptionAccess = Awaited<
+  ReturnType<typeof getFileEncryptionAccess>
+>;
+
 const HEADER_FETCH_BYTES = 4096;
+
+/** True for a request the server did not answer: the time limit or the network. */
+const gotNoAnswer = (error: unknown) => {
+  const failure = error as { isAxiosError?: boolean; response?: unknown } | null;
+  return !!failure?.isAxiosError && !failure.response;
+};
+
+const readAccessEntries = async (
+  fileId: number,
+): Promise<TFileEncryptionAccess> => {
+  try {
+    return await getFileEncryptionAccess(fileId);
+  } catch (error) {
+    if (!gotNoAnswer(error)) throw error;
+    return getFileEncryptionAccess(fileId);
+  }
+};
 
 // The real filename of an encrypted file exists only inside its DSE3 header;
 // the server-side title is an opaque placeholder. Decrypt the name while the
@@ -110,15 +169,32 @@ const recoverFilenameWithDek = async (
   }
 };
 
+/** The server answers a caller who reads the file only through the link with the entry of the link. */
+const readsThroughLinkOnly = async (fileId: number, hasUser: boolean) => {
+  try {
+    return !!(await getFilePublicKeys(fileId))?.some((key) => key.isLink);
+  } catch {
+    return !hasUser;
+  }
+};
+
 const useFileEncryptionKeys = (
   config: IInitialConfig | undefined,
   user: TUser | undefined,
 ): TUseFileEncryptionKeys => {
   const isEncrypted = !!config?.file?.encrypted;
 
-  const [state, setState] = React.useState<TUseFileEncryptionKeys>({
+  const [state, setState] = React.useState<TFileEncryptionState>({
     status: isEncrypted ? "loading" : "off",
   });
+  const [attempt, setAttempt] = React.useState(0);
+  // What the visitor of a link typed; kept for this page only.
+  const linkPassword = React.useRef("");
+  // Spec: private-rooms/editor-integration, "Editor fetches the file's access entries"
+  const accessRequest = React.useRef<{
+    key: string;
+    entries: Promise<TFileEncryptionAccess>;
+  } | null>(null);
 
   const fileId = config?.file?.id;
   const fileViewUrl = config?.file?.viewUrl;
@@ -134,7 +210,12 @@ const useFileEncryptionKeys = (
 
   const encryption = useEncryptionOptional();
   const requireIdentity = encryption?.requireIdentity;
+  const hasEncryptionContext = !!encryption;
+  const hasConfiguredKey = !!encryption?.hasConfiguredKey;
   const keysReady = useEncryptionKeysReady();
+  const loadedKeys = useLoadedEncryptionKeys();
+  const { failed: keysLoadFailed, reload: reloadKeys } =
+    useEncryptionKeysLoad();
 
   React.useEffect(() => {
     if (!isEncrypted) {
@@ -145,7 +226,90 @@ const useFileEncryptionKeys = (
     let cancelled = false;
     let dek: Uint8Array | null = null;
 
+    // A visitor of an external link: the address carries the key of the
+    // link and, after #, its secret. The file key is opened with the key of
+    // the link, and no key of a user is asked for.
+    // Spec: private-rooms/file-operations, "What a visitor of an external link can do"
+    const acquireAsVisitor = async (share: string, secret: string) => {
+      try {
+        const numericFileId =
+          typeof fileId === "number" ? fileId : Number(fileId);
+        setState({ status: "loading" });
+
+        // The sealed key of a link comes with a proof alone, so the page of
+        // the editor opens the link again. A link with a password is asked
+        // for it first: a proof without it would count as a wrong password.
+        const linkStatus = await validatePublicRoomKey(share);
+        const needsPassword = !!linkStatus?.passwordRequired;
+        const password = linkPassword.current;
+        if (needsPassword && !password) {
+          if (!cancelled) setState({ status: "link-password" });
+          return;
+        }
+
+        const opened = await openVisitorLink(
+          share,
+          secret,
+          needsPassword ? password : undefined,
+        );
+        if (opened.state === "wrong-proof" && needsPassword) {
+          linkPassword.current = "";
+          if (!cancelled) {
+            setState({ status: "link-password", linkPasswordWrong: true });
+          }
+          return;
+        }
+        if (opened.state !== "open") {
+          if (!cancelled) setState({ status: "no-access" });
+          return;
+        }
+        const key = await readVisitorFileDek(opened.link, numericFileId);
+        if (key === "not-ready") {
+          if (!cancelled) setState({ status: "no-access" });
+          return;
+        }
+        dek = key;
+        await recoverFilenameWithDek(numericFileId, fileViewUrl, dek);
+        if (cancelled) return;
+        setState({
+          status: "ready",
+          encryptionKeys: {
+            dek: arrayBufferToBase64(dek),
+            contractVersion: EDITOR_CONTRACT_VERSION,
+          },
+        });
+      } catch (error) {
+        // The request of the error carries the proof of the link: only its status or message is logged.
+        const { response, message } = error as {
+          response?: { status?: number };
+          message?: string;
+        };
+        console.error(
+          "[ENCRYPTION] editor key of a link failed:",
+          response?.status ?? message,
+        );
+        if (!cancelled) setState({ status: "error" });
+      } finally {
+        if (dek) {
+          wipeDek(dek);
+          dek = null;
+        }
+      }
+    };
+
     const acquire = async () => {
+      const share = new URLSearchParams(window.location.search).get("share");
+      const secret = share ? readLinkSecret(window.location.hash) : null;
+      if (share && secret) {
+        await acquireAsVisitor(share, secret);
+        return;
+      }
+      // Spec: private-rooms/editor-integration, "Editor of a linked file opened without its secret names the whole link"
+      if (share && (await readsThroughLinkOnly(Number(fileId), !!userId))) {
+        if (!cancelled) setState({ status: "link-incomplete" });
+        return;
+      }
+
       try {
         const currentUserId = userId ? String(userId) : "";
         const numericFileId =
@@ -161,12 +325,41 @@ const useFileEncryptionKeys = (
 
         setState({ status: "loading" });
 
-        const info = await getFileEncryptionAccess(numericFileId);
+        // The user's key list comes first: without a key no wrap can exist.
+        if (hasEncryptionContext && keysReady) {
+          if (keysLoadFailed) {
+            setState({ status: "load-failed" });
+            return;
+          }
+          if (!hasConfiguredKey) {
+            setState({ status: "no-key" });
+            return;
+          }
+        }
+
+        const accessKey = `${numericFileId}:${attempt}`;
+        if (accessRequest.current?.key !== accessKey) {
+          accessRequest.current = {
+            key: accessKey,
+            entries: readAccessEntries(numericFileId),
+          };
+        }
+
+        let info: TFileEncryptionAccess;
+        try {
+          info = await accessRequest.current.entries;
+        } catch (error) {
+          console.error("[ENCRYPTION] editor access entries failed:", error);
+          if (!cancelled) setState({ status: "load-failed" });
+          return;
+        }
+
         const hasOwnEntry = info?.fileKeys?.some(
           (k) => String(k.userId) === currentUserId,
         );
         if (!info?.fileKeys || !hasOwnEntry) {
-          throw new Error("No encryption access for the current user");
+          if (!cancelled) setState({ status: "no-access" });
+          return;
         }
 
         if (cancelled) return;
@@ -174,9 +367,13 @@ const useFileEncryptionKeys = (
 
         const identity = (await requireIdentity?.()) ?? null;
         if (!identity) {
-          if (!cancelled) {
-            setState({ status: keysReady ? "error" : "unlocking" });
-          }
+          if (cancelled) return;
+          // The flow runs again when the key list arrives.
+          if (!keysReady) setState({ status: "unlocking" });
+          else
+            setState({
+              status: hasEncryptionContext ? "unlock-cancelled" : "error",
+            });
           return;
         }
         if (cancelled) return;
@@ -189,6 +386,7 @@ const useFileEncryptionKeys = (
         dek = await unwrapDekForCurrentUser({
           fileKeys: info.fileKeys,
           roomMemberKeys,
+          userKeys: info.userKeys,
           currentUserId,
           currentIdentity: identity,
           fileId: numericFileId,
@@ -197,23 +395,24 @@ const useFileEncryptionKeys = (
         await recoverFilenameWithDek(numericFileId, fileViewUrl, dek);
         if (cancelled) return;
 
-        const serverKeyPairs = config?.editorConfig?.encryptionKeys;
-        const serverCryptoEngineId = (
-          serverKeyPairs?.find((k) => String(k.userId) === currentUserId) ??
-          serverKeyPairs?.[0]
-        )?.cryptoEngineId;
+        // Spec: private-rooms/editor-integration, "DEK handed to the editor configuration"
+        const cryptoEngineId = selectUserKey(loadedKeys)?.cryptoEngineId;
 
         const encryptionKeys: TEditorEncryptionKeys = {
           dek: arrayBufferToBase64(dek),
           contractVersion: EDITOR_CONTRACT_VERSION,
         };
-        if (typeof serverCryptoEngineId === "string") {
-          encryptionKeys.cryptoEngineId = serverCryptoEngineId;
+        if (typeof cryptoEngineId === "string") {
+          encryptionKeys.cryptoEngineId = cryptoEngineId;
         }
 
         if (cancelled) return;
         setState({ status: "ready", encryptionKeys });
       } catch (error) {
+        if (error instanceof KeyReplacedError) {
+          if (!cancelled) setState({ status: "key-replaced" });
+          return;
+        }
         console.error("[ENCRYPTION] editor key acquisition failed:", error);
         if (!cancelled) setState({ status: "error" });
       } finally {
@@ -236,10 +435,27 @@ const useFileEncryptionKeys = (
     userId,
     roomId,
     requireIdentity,
+    hasEncryptionContext,
+    hasConfiguredKey,
     keysReady,
+    keysLoadFailed,
+    attempt,
   ]);
 
-  return state;
+  const retry = React.useCallback(() => {
+    if (keysLoadFailed) reloadKeys();
+    setAttempt((current) => current + 1);
+  }, [keysLoadFailed, reloadKeys]);
+
+  const submitLinkPassword = React.useCallback((password: string) => {
+    linkPassword.current = password;
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return React.useMemo(
+    () => ({ ...state, retry, submitLinkPassword }),
+    [state, retry, submitLinkPassword],
+  );
 };
 
 export default useFileEncryptionKeys;

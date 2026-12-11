@@ -62,27 +62,24 @@ The server SHALL list every stored write of a file's access entries in the file'
 - **WHEN** a key write skips every recipient
 - **THEN** no history entry and no audit event is recorded
 
-### Requirement: Administrative recovery of a user's identity
-For the B2B launch the server SHALL support organisational recovery: a user MAY enrol by wrapping their private key for a recovery administrator's public key, and a recovery administrator SHALL be able to retrieve that wrap for a user who lost every passphrase and recovery phrase, with every retrieval audited.
-
-#### Scenario: Enrolment
-- **WHEN** a user enrols in organisational recovery
-- **THEN** the server stores the wrap for the recovery administrator and never the raw private key
-
-#### Scenario: Recovery
-- **WHEN** a recovery administrator retrieves a user's wrap
-- **THEN** an audit event records the administrator, the user and the time
-
 ### Requirement: Offboarding revokes private-room access
-For the B2B launch the server SHALL, when a user is deprovisioned (SCIM or manual deactivation), remove that user's access entries from every encrypted file and, if the user owned private rooms, require an explicit new owner before the deactivation completes.
+The server SHALL, when a user is deactivated, remove that user's wrapped file keys from every encrypted file and keep the user's membership and key pair. The People requests SHALL refuse to deactivate a user who owns a private room until the room has another owner; an account that a directory synchronization disables is not refused and loses its file keys the same way. A user activated again SHALL hold no file key until a member wraps the files for them.
 
 #### Scenario: Deprovisioned member
-- **WHEN** a member of private rooms is deprovisioned
-- **THEN** the user's access entries are removed from every encrypted file in those rooms
+- **WHEN** a member of private rooms is deactivated, by an administrator, in a status change of several users or by themselves
+- **THEN** the user's wrapped file keys are removed from every encrypted file in those rooms, the removal of the keys the user held is in the audit trail, and the user stays among the members
 
 #### Scenario: Deprovisioned owner
-- **WHEN** the owner of a private room is deprovisioned without a new owner
-- **THEN** the deactivation is refused until a new owner with keys is named
+- **WHEN** the owner of a private room is deactivated while still its owner
+- **THEN** the deactivation is refused with 403 and `ASC.Files.Core.Helpers.PrivateRoomOwnershipException` in `error.type`, nothing changes, and in a status change of several users nobody is deactivated
+
+#### Scenario: Owner after the room has passed on
+- **WHEN** the former owner is deactivated after the room has passed to a user with keys
+- **THEN** the deactivation succeeds as for a member
+
+#### Scenario: Member activated again
+- **WHEN** a deactivated member is activated again
+- **THEN** the user holds the key pair and no file key, and opens a file only after a member has wrapped its key for them
 
 ### Requirement: Administrator bypass excludes archived private rooms
 The server SHALL NOT grant a portal administrator, the portal owner included, who is not a member of an archived private room any right by role alone: no read, copy or download on its files and folders, and no move, delete or index export on the room. This SHALL match an active private room. An administrator who is a member SHALL keep the rights of their own share.
@@ -178,21 +175,6 @@ The server SHALL replace only the user's encryption key record when the user's k
 - **WHEN** a user whose account is linked to a sign-in provider deletes an encryption key
 - **THEN** the key is removed and the provider link stays
 
-### Requirement: No external or invitation links on a private room
-The server SHALL refuse with 403 to create or update an external link or an invitation link with any access on a private room, active or archived, or on a folder or file inside one, so that a private room is reached through membership only. Revoking a link that exists SHALL stay possible.
-
-#### Scenario: External link requested
-- **WHEN** a room manager requests an external link for a private room
-- **THEN** the server refuses the request with 403 and the room has no external link
-
-#### Scenario: Invitation link requested
-- **WHEN** a room manager requests an invitation link for a private room
-- **THEN** the server refuses the request with 403 and no link is created
-
-#### Scenario: Link revoked
-- **WHEN** a room manager sets the access of a link that a private room still holds to none
-- **THEN** the request is accepted and the link is removed
-
 ### Requirement: Room-level copies of a private room are refused
 The server SHALL refuse to duplicate a private room, to save it as a room template (403) and to export its index, and SHALL report the copy, duplicate, index-export, AI chat and vectorization rights as unavailable on a private room and on every file and folder inside it, whether the room is active or archived, because each of them carries the room's structure, titles or content outside the room.
 
@@ -228,15 +210,11 @@ The server SHALL refuse with 403 an upload session into a private room, or into 
 - **THEN** the server accepts it as before
 
 ### Requirement: File keys follow the share
-The server SHALL remove a user's file keys from every encrypted file of a private room, subfolders included, when the user loses access to it (their own or their group's share removed or set to none, a leave, a clearing), and from every file on the portal when their personal data is deleted, keeping the keys of the room's creator and of a share removed before a change of owner; each room revocation SHALL be audited with the room and the users and SHALL NOT appear in the file or folder history.
+The server SHALL remove a user's file keys from every encrypted file of a private room, subfolders included, when the user loses access to it (their share removed or set to none, a leave, a clearing), and from every file on the portal when their personal data is deleted, keeping the keys of the room's current owner and of a share removed before a change of owner; each room revocation SHALL be audited with the room and the users and SHALL NOT appear in the file or folder history.
 
 #### Scenario: Member removed
 - **WHEN** a room manager removes a member from a private room
 - **THEN** the member's keys are gone from every encrypted file of the room and the other members keep theirs
-
-#### Scenario: Group removed
-- **WHEN** a room manager removes a group from a private room
-- **THEN** every member of the group who loses access to the room with it loses their keys on every encrypted file of the room, and a member who keeps access through another share keeps theirs
 
 #### Scenario: Member leaves
 - **WHEN** a member leaves a private room
@@ -252,10 +230,10 @@ The server SHALL remove a user's file keys from every encrypted file of a privat
 
 #### Scenario: Owner changed
 - **WHEN** ownership of a private room is transferred
-- **THEN** the new owner's share removed by the transfer costs them no key
+- **THEN** the new owner's share removed by the transfer costs them no key, and from then on the new owner is the one whose keys a removal keeps
 
 ### Requirement: Clearing the access of a private room
-The server SHALL refuse with 403 a portal administrator who is not a member clearing the access of a private room or of an entry inside one, while the clearing of an ordinary room by an administrator stays as it was; whoever loses access to a private room through a clearing SHALL lose their wrapped file keys, the room's creator excepted.
+The server SHALL refuse with 403 a portal administrator who is not a member clearing the access of a private room or of an entry inside one, while the clearing of an ordinary room by an administrator stays as it was; whoever loses access to a private room through a clearing SHALL lose their wrapped file keys, the room's current owner excepted.
 
 #### Scenario: Access cleared by an administrator outside the room
 - **WHEN** a portal administrator who is not a member clears the access of a private room
@@ -266,7 +244,7 @@ The server SHALL refuse with 403 a portal administrator who is not a member clea
 - **THEN** the members lose their keys on every encrypted file of the room and the owner keeps theirs
 
 ### Requirement: Private rooms need a Document Server that encrypts
-The server SHALL refuse with 403, after the key check, the creation of a private room or a private AI agent, and with 415 the editor configuration of an encrypted file of a private room, while the connected Document Server does not serve the crypto library the browser decrypts with.
+The server SHALL refuse with 403, after the key check, the creation of a private room, and with 415 the editor configuration of an encrypted file of a private room, while the connected Document Server does not serve the crypto library the browser decrypts with.
 
 #### Scenario: Room created without the library
 - **WHEN** a user with encryption keys creates a private room and the Document Server does not serve the crypto library
@@ -312,11 +290,11 @@ The server SHALL answer the editor configuration of an encrypted file with the A
 ## MODIFIED Requirements
 
 ### Requirement: File access entries write
-The server SHALL, when the caller can read the file, the file's parent room is private and the caller can create content in it, store the submitted entries of the listed users who can read the file, replacing their previous entries and keeping every other user's entry, and SHALL answer the ids of the listed users it skipped because they cannot read the file; otherwise it SHALL answer 403 and store nothing. Each listed user SHALL be checked on a fresh read of the file. Leaving a user out never revokes their entry.
+The server SHALL store the submitted entries of the listed users who can read the file, one entry per user and file, keeping every other user's entry, and SHALL answer the ids of the users it skipped because they cannot read the file. It SHALL do so only when the caller can read the file and create content in its parent room, which is private; otherwise it SHALL answer 403 and store nothing. Each listed user SHALL be checked on a fresh read of the file.
 
-#### Scenario: Authorised replace
+#### Scenario: Authorised write
 - **WHEN** a room member with create rights submits entries for users who can all read the file
-- **THEN** the previous entries for those users are replaced by the submitted ones and no id is reported as skipped
+- **THEN** the submitted entries are stored for those users and no id is reported as skipped
 
 #### Scenario: Non-private parent room
 - **WHEN** the file's parent room is not private
@@ -350,15 +328,15 @@ The server SHALL refuse a conversion started through the conversion check, the d
 - **THEN** the server answers 403 and creates no copy
 
 ### Requirement: Server-side copy out of a private room is refused
-The server SHALL refuse a batch copy of a file or a folder from inside a private room to a folder outside that room, whether the room is active or archived, before the operation is queued, so no copy and no folder tree is created; it SHALL refuse a batch move or copy of a folder from outside into a private room; and only a move within the same private room SHALL pass the private-room check.
+The server SHALL refuse a batch copy of a file or a folder from inside a private room to a folder outside that room, whether the room is active or archived, before the operation is queued, so no copy and no folder tree is created; it SHALL refuse a batch move or copy of a folder from outside into a private room; and only a move within the same private room SHALL pass the private-room check. A refusal before the operation is queued is a 403 with the message "Access denied".
 
 #### Scenario: Copy out of an archived private room
 - **WHEN** a member requests a batch copy of an encrypted file from an archived private room to My documents
-- **THEN** the server refuses the request with "You don't have enough permission to move the file", queues no operation and creates no file
+- **THEN** the server refuses the request with 403 "Access denied", queues no operation and creates no file
 
 #### Scenario: Copy out of an active private room
 - **WHEN** a member requests a batch copy of an encrypted file from an active private room to My documents
-- **THEN** the server refuses the request with "You don't have enough permission to copy the file" and creates no file
+- **THEN** the server refuses the request with 403 "Access denied" and creates no file
 
 #### Scenario: Copy within the same private room
 - **WHEN** a member requests a batch copy of an encrypted file into a subfolder of the same private room
@@ -366,7 +344,7 @@ The server SHALL refuse a batch copy of a file or a folder from inside a private
 
 #### Scenario: Move into another private room
 - **WHEN** a member of two private rooms requests a batch move of an encrypted file from one into the other
-- **THEN** the server refuses the file with "You don't have enough permission to move the file" and moves nothing
+- **THEN** the server refuses the request with 403 "Access denied" and moves nothing
 
 #### Scenario: Subfolder moved out
 - **WHEN** the owner requests a batch move of a subfolder of a private room to a folder in My documents
@@ -384,17 +362,6 @@ The server SHALL refuse a batch copy of a file or a folder from inside a private
 - **WHEN** the owner requests a batch copy of a subfolder of an archived private room to a folder outside it
 - **THEN** no folder, not even an empty one, lands outside
 
-### Requirement: File public keys
-The server SHALL return, for one file in a private room, active or archived, the keys of every user with a direct user share on the file, its parent folders or its room, plus the owner, skipping groups and users without stored keys, with the private half only on the caller's own entries; it SHALL answer 415 for a file outside a private room. Existing access entries are not consulted.
-
-#### Scenario: Keys of a file
-- **WHEN** a reader of the file requests its public keys
-- **THEN** every user who reaches the file through a user share and has stored keys is returned, whether or not an access entry exists for them
-
-#### Scenario: File in an archived private room
-- **WHEN** a reader requests the public keys of a file in an archived private room
-- **THEN** the keys are returned as for a file in an active private room, and the server MUST NOT answer 415
-
 ### Requirement: Copy right inside archived private rooms
 The server SHALL deny the copy right on a private room, on a file inside it and on a subfolder of it, to every user, room owner included, whether the room is active or archived. In an archived private room the other rights follow the rules of every archived room.
 
@@ -405,29 +372,6 @@ The server SHALL deny the copy right on a private room, on a file inside it and 
 #### Scenario: File in an archived private room
 - **WHEN** the owner, a room manager, a content creator or an editor lists the encrypted files of an archived private room
 - **THEN** each file reports the copy right as false, as it does editing, renaming, moving and deleting
-
-### Requirement: Owner change requires the new owner's keys
-The server SHALL refuse with 403 an ownership change of a private room when the new owner has no encryption keys or an empty key set, and SHALL refuse with 409, leaving the owner as it is, when the new owner, unless they created the room, holds no access entry on some encrypted file of the room, subfolders included; the missing files are read through the missing-file-keys request. The reassignment of a deleted user's rooms SHALL NOT apply the 409 check.
-
-#### Scenario: New owner without keys
-- **WHEN** ownership of a private room is given to a user without keys
-- **THEN** the change is refused with 403
-
-#### Scenario: New owner with keys
-- **WHEN** ownership is given to a user with keys who holds an access entry on every encrypted file
-- **THEN** the room owner changes
-
-#### Scenario: New owner missing entries
-- **WHEN** ownership is given to a user with keys who lacks an access entry on an encrypted file, in the room or in a subfolder
-- **THEN** the server answers 409 and the owner stays, until the entry is written and the change is asked again
-
-#### Scenario: Room without encrypted files
-- **WHEN** ownership of a private room holding plain files only is given to a user with keys
-- **THEN** the room owner changes
-
-#### Scenario: Rooms of a deleted user
-- **WHEN** the rooms of a user being deleted are reassigned to a user with keys who lacks entries
-- **THEN** the reassignment completes
 
 ### Requirement: Audit log scope for private rooms
 The server SHALL write audit events for key envelope creation, update and deletion, for every stored file access-entry write (actor, file, the recipients whose entries were stored) and for every member revocation from a private room.
@@ -448,8 +392,12 @@ The server SHALL write audit events for key envelope creation, update and deleti
 The server SHALL NOT include the plaintext title of a private room or of its folders in invitation e-mails or in the letters and pushes about the room and its content; it SHALL name the room with a neutral label ("Private room") and a folder of it with another ("Private folder"), next to the link that resolves the title in the portal.
 
 #### Scenario: Invite to a private room
-- **WHEN** a user, new or existing, is invited to a private room by e-mail, or the invitation is resent
+- **WHEN** an invitation e-mail to a private room is sent or resent
 - **THEN** the e-mail contains a link to the room and the neutral label, and not the room title
+
+#### Scenario: Address invited without a user id
+- **WHEN** the share request of a private room names an e-mail address and no user id
+- **THEN** the server answers 403, since the key check runs before the address is resolved; no account is created and no letter is sent
 
 #### Scenario: Room notices
 - **WHEN** a file or folder is created or uploaded in a private room, a member's access or role changes, or the room is archived or removed
@@ -464,7 +412,7 @@ The server SHALL NOT include the plaintext title of a private room or of its fol
 - **THEN** they carry its title
 
 ### Requirement: Private room creation requires keys
-The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and SHALL refuse with 400 the private flag on a room created on third-party storage, with or without keys, and on the AI hub room types (Knowledge, Instructions and AI project rooms). It SHALL otherwise store the room with the requested room type and the private setting; an AI agent created with the flag is stored as a private agent under the same key and Document Server checks as a room.
+The server SHALL refuse with 403 a room creation request that sets the private flag when the caller has no stored key record or an empty key set, and SHALL refuse the flag with 400 on third-party storage, on the AI hub room types, on an AI agent, on the public and the form-filling room types, and on a room made from a template. It SHALL otherwise store the room with the requested room type and the private setting.
 
 #### Scenario: Caller without keys
 - **WHEN** a user without encryption keys creates a private room
@@ -488,14 +436,24 @@ The server SHALL refuse with 403 a room creation request that sets the private f
 
 #### Scenario: AI agent created as private
 - **WHEN** a user with encryption keys creates an AI agent with the private flag while the Document Server encrypts
-- **THEN** the agent is created with the private setting
+- **THEN** the server refuses the request with 400 and creates no agent
+
+#### Scenario: Room made from a template as private
+- **WHEN** a room is created from a template with the private flag
+- **THEN** the server answers 400 and creates no room
 
 #### Scenario: Public or form-filling room created as private
 - **WHEN** a room creation request sets the private flag with the public or the form-filling room type, whose rooms exist through an external link
 - **THEN** the server answers 400 and creates no room
 
-## REMOVED Requirements
+### Requirement: No administrative recovery endpoints
+The server SHALL NOT expose endpoints for administrative key recovery.
 
-### Requirement: No recovery, offboarding or file-key audit endpoints
-**Reason**: Replaced by the administrative recovery, offboarding and per-file access history requirements above.
-**Migration**: Implement the endpoints on the server; the client enrolment and recovery flows follow in the keys-management tab.
+#### Scenario: Recovery requested
+- **WHEN** a client calls an administrative recovery endpoint
+- **THEN** the server answers 404 because no such route exists
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: No recovery or offboarding endpoints`
+- TO: `### Requirement: No administrative recovery endpoints`

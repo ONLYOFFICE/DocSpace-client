@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "කොටස «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "අවකාශය «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "AI සමඟ ප්‍රතිචාර විශ්ලේෂණය කරන්න",
-  "FormRoomAIModalConnect": "දත්ත සමුදාය සම්බන්ධ කරන්න",
-  "FormRoomAIModalDescription": "\"Ask AI\" සමඟ එකතු කළ සියලු ප්‍රතිචාර විශ්ලේෂණය කිරීමට දත්ත ගබඩාවක් සම්බන්ධ කරන්න. ඔබට එය නොමැතිව ඉදිරියට යාමට සහ මෙම පෝරමය ගැන පමණක් අසාගත හැකිය.",
-  "FormRoomAIModalTitle": "ව අවබෝධයක් ලබා ගන්න",
   "FormRoomAINotConnectedDescription": "ප්‍රතිචාර ව්‍යුහගත දත්ත ලෙස ගබඩා කරන්න. \"Ask AI\" සමඟ AI-ශක්තිය ලත් විශ්ලේෂණය අගුළු හැරීමට අවකාශ සැකසුම් හි දත්ත ගබඩා සමමුහුර්ත කිරීම සක්‍රිය කරන්න.",
   "FormRoomAIProviderNotConnected": "වැඩ අවකාශයේ සැකසුම් හි AI සපයන්නෙකු සම්බන්ධ කරන්න, \"Ask AI\" සමඟ පෝරම දත්ත විශ්ලේෂණය කිරීමට, ප්‍රස්තාර නිර්මාණය කිරීමට සහ අවබෝධය සොයා ගැනීමට.",
   "FormRoomAIProviderNotConnectedAskAdmin": "\"Ask AI\" සමඟ පෝරම දත්ත විශ්ලේෂණය කිරීමට, ප්‍රස්තාර නිර්මාණය කිරීමට සහ තීක්ෂ්ණ බුද්ධිය සොයා ගැනීමට, වැඩ අවකාශයේ සැකසුම්වල AI සපයන්නෙකු සම්බන්ධ කර සක්‍රීය කිරීමට <1>සුපිරි පරිපාලකගෙන්</1> ඉල්ලා සිටින්න.",
@@ -37,8 +34,10 @@
   "GoToDate": "දිනයට යන්න",
   "GroupsEmptyScreenText": "කණ්ඩායම් විස්තර මෙතැනින් බලන්න",
   "GuestsEmptyScreenText": "අමුත්තන්ගේ විස්තර මෙහි බලන්න",
+  "HistoryEmptyForDateText": "මෙම දිනය සඳහා ක්‍රියාකාරකම් නොමැත",
   "HistoryEmptyScreenText": "ක්‍රියාකාරකම් ඉතිහාසය මෙහි පෙන්වනු ඇත",
   "HistoryThirdParty": "ඉතිහාස ප්‍රදර්ශනය, සම්බන්ධිත තෙවන පාර්ශව ගබඩා සහිත පොදු කාමර සඳහා නොපවතී.",
+  "KnowledgeBasesEmptyScreenText": "දැනුම් පදනමේ විස්තර මෙතැන බලන්න",
   "LastUpdateInfo": "අවසන් යාවත්කාලීන කිරීම",
   "LifetimeEnds": "ආයු කාලය අවසන් වේ",
   "MembersEmptyScreenText": "මෙසේ සාමාජික විස්තර බලන්න:",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "කාමරයේ විස්තර මෙතැන බලන්න",
   "SelectedGroups": "තෝරාගත් කණ්ඩායම්",
   "SelectedUsers": "තෝරාගත් ගිණුම්",
+  "SkillSetsEmptyScreenText": "කුසලතා කට්ටලයේ විස්තර මෙතැන බලන්න",
   "StorageType": "ආචයන වර්ගය",
   "Users": "පරිශ්‍රීලකයින්"
 }

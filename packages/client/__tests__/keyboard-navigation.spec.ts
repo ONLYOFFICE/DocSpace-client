@@ -34,7 +34,8 @@
  */
 
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -45,6 +46,9 @@ import {
   roomGroupsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { ShareAccessRights } from "@docspace/shared/enums";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 type TabStop = {
   name: string;

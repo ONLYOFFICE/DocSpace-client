@@ -514,7 +514,7 @@ const CreateEditRoomDialog = ({
                         isHovered
                         color="accent"
                         onClick={() =>
-                          window.open("/profile/keys-management", "_blank")
+                          window.open("/profile/encryption", "_blank")
                         }
                       >
                         {t("Common:OpenKeysManagement")}
@@ -610,7 +610,7 @@ const CreateEditRoomDialog = ({
                     {t("Common:PrivateRoomTitle")}
                   </Text>
                   <Text fontSize="12px" className={styles.privacyDescription}>
-                    {t("Common:PrivateRoomDescription")}
+                    {t("Common:PrivateRoomPanelDescription")}
                   </Text>
                 </div>
               </div>

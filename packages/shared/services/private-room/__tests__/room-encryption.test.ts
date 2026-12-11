@@ -37,14 +37,19 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 import { generateIdentityKeyPair } from "../../encryption/identity";
 import { generateDEK } from "../../encryption/file-keys";
-import { wrapDekForRecipients } from "../../encryption/room-file-access";
+import {
+  unwrapDekForCurrentUser,
+  wrapDekForRecipients,
+} from "../../encryption/room-file-access";
 import { inspectWrap } from "../../encryption/hpke";
 import {
+  TofuStore,
   getTofuStore,
   registerKeyMismatchHandler,
   resetTofuStores,
   unregisterKeyMismatchHandler,
 } from "../../encryption/tofu-store";
+import { mockIDB, resetMockIDB } from "./_helpers/mock-idb";
 import type {
   IdentityKeyPair,
   ServerAccessKeyDto,
@@ -55,6 +60,7 @@ import {
   backfillEncryptedFilesForRoomMembers,
   rewrapMissingFilesForMember,
   validateMembersForEncryption,
+  wrapFilesForLink,
 } from "../room-encryption";
 import { verifyMemberKeys } from "../member-key-verification";
 
@@ -96,135 +102,6 @@ vi.mock("../../../api/files/filter", () => {
   }
   return { default: FilesFilter };
 });
-
-type Store = Map<string, unknown>;
-
-class MockOpenRequest {
-  result: MockDB | null = null;
-  transaction: MockTransaction | null = null;
-  error: Error | null = null;
-  onupgradeneeded:
-    | ((event: { oldVersion: number; newVersion: number | null }) => void)
-    | null = null;
-  onsuccess: (() => void) | null = null;
-  onerror: (() => void) | null = null;
-  onblocked: (() => void) | null = null;
-}
-
-class MockRequest<T> {
-  result: T | undefined;
-  error: Error | null = null;
-  onsuccess: (() => void) | null = null;
-  onerror: (() => void) | null = null;
-}
-
-class MockObjectStoreNames {
-  constructor(private names: Set<string>) {}
-  contains(name: string): boolean {
-    return this.names.has(name);
-  }
-}
-
-class MockObjectStore {
-  constructor(private store: Store) {}
-
-  get(key: string): MockRequest<unknown> {
-    const req = new MockRequest<unknown>();
-    queueMicrotask(() => {
-      req.result = this.store.get(key);
-      req.onsuccess?.();
-    });
-    return req;
-  }
-
-  put(value: { userId: string }): MockRequest<void> {
-    const req = new MockRequest<void>();
-    queueMicrotask(() => {
-      this.store.set(value.userId, value);
-      req.onsuccess?.();
-    });
-    return req;
-  }
-
-  delete(key: string): MockRequest<void> {
-    const req = new MockRequest<void>();
-    queueMicrotask(() => {
-      this.store.delete(key);
-      req.onsuccess?.();
-    });
-    return req;
-  }
-
-  getAll(): MockRequest<unknown[]> {
-    const req = new MockRequest<unknown[]>();
-    queueMicrotask(() => {
-      req.result = Array.from(this.store.values());
-      req.onsuccess?.();
-    });
-    return req;
-  }
-
-  clear(): MockRequest<void> {
-    const req = new MockRequest<void>();
-    queueMicrotask(() => {
-      this.store.clear();
-      req.onsuccess?.();
-    });
-    return req;
-  }
-}
-
-class MockTransaction {
-  constructor(private store: Store) {}
-  objectStore(_name: string): MockObjectStore {
-    return new MockObjectStore(this.store);
-  }
-}
-
-class MockDB {
-  objectStoreNames: MockObjectStoreNames;
-  constructor(
-    private store: Store,
-    private storeNames: Set<string>,
-  ) {
-    this.objectStoreNames = new MockObjectStoreNames(storeNames);
-  }
-  createObjectStore(name: string, _options: { keyPath: string }): void {
-    this.storeNames.add(name);
-  }
-  transaction(_names: string, _mode: IDBTransactionMode): MockTransaction {
-    return new MockTransaction(this.store);
-  }
-}
-
-const dbs = new Map<string, { store: Store; storeNames: Set<string> }>();
-
-function resetMockIDB(): void {
-  dbs.clear();
-}
-
-const mockIDB = {
-  open(name: string, version = 1): MockOpenRequest {
-    const req = new MockOpenRequest();
-    let entry = dbs.get(name);
-    const isFresh = !entry;
-    if (!entry) {
-      entry = { store: new Map(), storeNames: new Set() };
-      dbs.set(name, entry);
-    }
-    const db = new MockDB(entry.store, entry.storeNames);
-    queueMicrotask(() => {
-      req.result = db;
-      if (isFresh) {
-        req.transaction = new MockTransaction(entry.store);
-        req.onupgradeneeded?.({ oldVersion: 0, newVersion: version });
-        req.transaction = null;
-      }
-      req.onsuccess?.();
-    });
-    return req;
-  },
-};
 
 const ALICE = "11111111-1111-1111-1111-111111111111";
 const BOB = "22222222-2222-2222-2222-222222222222";
@@ -320,6 +197,90 @@ describe("addMembersToEncryptedRoom", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  describe("wrapFilesForLink", () => {
+    const LINK_ID = "44444444-4444-4444-8444-444444444444";
+    let link: IdentityKeyPair;
+
+    beforeEach(async () => {
+      link = await generateIdentityKeyPair();
+      getFilePublicKeysMock.mockReset();
+      getFilePublicKeysMock.mockResolvedValue([
+        { userId: ALICE, publicKey: pubB64(alice) },
+      ]);
+      getFileEncryptionAccessMock.mockResolvedValue({
+        fileKeys: aliceOwnWrap,
+        userKeys: [],
+      });
+    });
+
+    const wrap = (item: { id: number; isFile: boolean }) =>
+      wrapFilesForLink(
+        item,
+        { id: LINK_ID, publicKey: pubB64(link) },
+        { currentUserId: ALICE, identity: alice },
+      );
+
+    it("Link to a file created", async () => {
+      const { missingFileIds } = await wrap({ id: FILE_ID, isFile: true });
+
+      expect(missingFileIds).toEqual([]);
+      const written = setFileEncryptionKeysMock.mock
+        .calls[0][1] as ServerAccessKeyDto[];
+      expect(written.map((k) => k.userId)).toEqual([ALICE, LINK_ID]);
+
+      // The key of the link opens the wrap made for it.
+      const opened = await unwrapDekForCurrentUser({
+        fileKeys: written,
+        roomMemberKeys: [{ userId: ALICE, publicKey: pubB64(alice) }],
+        currentUserId: LINK_ID,
+        currentIdentity: link,
+        fileId: FILE_ID,
+      });
+      expect(Array.from(opened)).toEqual(Array.from(dek));
+    });
+
+    it("Link to a folder created: a file that cannot be opened is left for the backfill", async () => {
+      const UNREADABLE = FILE_ID + 1;
+      getFolderMock.mockResolvedValue({
+        folders: [],
+        files: [
+          { id: FILE_ID, encrypted: true },
+          { id: UNREADABLE, encrypted: true },
+          { id: FILE_ID + 2, encrypted: false },
+        ],
+        total: 3,
+      });
+      getFileEncryptionAccessMock.mockImplementation(async (id: number) =>
+        id === FILE_ID
+          ? { fileKeys: aliceOwnWrap, userKeys: [] }
+          : { fileKeys: [] },
+      );
+
+      const { missingFileIds } = await wrap({ id: 77, isFile: false });
+
+      expect(missingFileIds).toEqual([UNREADABLE]);
+      expect(setFileEncryptionKeysMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("Server stores no wrap for the link", async () => {
+      setFileEncryptionKeysMock.mockResolvedValue({
+        skippedUserIds: [LINK_ID],
+      });
+
+      expect(await wrap({ id: FILE_ID, isFile: true })).toEqual({
+        missingFileIds: [FILE_ID],
+      });
+    });
+
+    it("Files of the folder cannot be listed", async () => {
+      getFolderMock.mockRejectedValue(new Error("403"));
+
+      expect(await wrap({ id: 77, isFile: false })).toEqual({
+        missingFileIds: null,
+      });
+    });
   });
 
   it("returns empty result when newMembers is empty", async () => {
@@ -910,6 +871,39 @@ describe("backfillEncryptedFilesForRoomMembers", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("File added under a linked folder: the backfill wraps it for the link", async () => {
+    const LINK_ID = "44444444-4444-4444-8444-444444444444";
+    const link = await generateIdentityKeyPair();
+    getRoomMissingFileKeysMock.mockResolvedValue([
+      { userId: LINK_ID, fileIds: [FILE_ID], isLink: true },
+    ]);
+    getFileEncryptionAccessMock.mockResolvedValue({
+      fileKeys: aliceOwnWrap,
+      userKeys: [],
+    });
+    getFilePublicKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+      { id: LINK_ID, userId: LINK_ID, publicKey: pubB64(link), isLink: true },
+    ]);
+
+    const result = await backfillEncryptedFilesForRoomMembers(ROOM_ID, {
+      currentUserId: ALICE,
+      identity: alice,
+    });
+
+    const written = setFileEncryptionKeysMock.mock.calls[0][1] as Array<{
+      userId: string;
+    }>;
+    expect(written.map((k) => k.userId)).toEqual([ALICE, LINK_ID]);
+    expect(result.missingFileIdsByMember).toEqual({});
+    expect(result.skippedMembers).toEqual([]);
   });
 
   it("Backfill wraps the missing files only", async () => {
@@ -1574,5 +1568,177 @@ describe("verifyMemberKeys", () => {
 
     expect(handler).toHaveBeenCalledTimes(1);
     expect(result.verified).toHaveLength(1);
+  });
+});
+
+describe("Peer keys that could not be checked or used, in the room flows", () => {
+  const SECOND_FILE_ID = FILE_ID + 1;
+  let alice: IdentityKeyPair;
+  let bob: IdentityKeyPair;
+  let carol: IdentityKeyPair;
+  let ownWrap: ServerAccessKeyDto[];
+
+  /** The pin of BOB cannot be read or stored; every other check is real. */
+  const bobUnchecked = () => {
+    const real = TofuStore.prototype.checkKey;
+    return vi
+      .spyOn(TofuStore.prototype, "checkKey")
+      .mockImplementation(function (this: TofuStore, userId, publicKey) {
+        return userId === BOB
+          ? Promise.resolve({ kind: "unavailable" as const })
+          : real.call(this, userId, publicKey);
+      });
+  };
+
+  const usersWrappedFor = () =>
+    setFileEncryptionKeysMock.mock.calls.flatMap(([, keys]) =>
+      (keys as ServerAccessKeyDto[]).map((k) => String(k.userId)),
+    );
+
+  beforeEach(async () => {
+    alice = await generateIdentityKeyPair();
+    bob = await generateIdentityKeyPair();
+    carol = await generateIdentityKeyPair();
+    ownWrap = await wrapDekForRecipients({
+      dek: generateDEK(),
+      senderIdentity: alice,
+      senderUserId: ALICE,
+      recipients: [{ userId: ALICE, publicKey: pubB64(alice) }],
+      fileId: SECOND_FILE_ID,
+    });
+
+    getFolderMock.mockReset();
+    getFileEncryptionAccessMock.mockReset();
+    getFileEncryptionAccessMock.mockResolvedValue({
+      fileKeys: ownWrap,
+      userKeys: [],
+    });
+    setFileEncryptionKeysMock.mockReset();
+    setFileEncryptionKeysMock.mockResolvedValue({});
+    getRoomEncryptionKeysMock.mockReset();
+    getFilePublicKeysMock.mockReset();
+    getRoomMissingFileKeysMock.mockReset();
+
+    resetMockIDB();
+    resetTofuStores();
+    vi.stubGlobal("indexedDB", mockIDB);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("Invitee whose key could not be checked", async () => {
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    bobUnchecked();
+
+    const result = await validateMembersForEncryption(
+      ROOM_ID,
+      [BOB],
+      ALICE,
+      undefined,
+      { [BOB]: "Bob" },
+    );
+
+    expect(result.valid).toEqual([]);
+    expect(result.skipped).toEqual([
+      { id: BOB, displayName: "Bob", reason: "key-unchecked" },
+    ]);
+  });
+
+  it("Invitation with one unusable key", async () => {
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: BOB, publicKey: "not a key" },
+      { userId: CAROL, publicKey: pubB64(carol) },
+    ]);
+
+    const result = await validateMembersForEncryption(
+      ROOM_ID,
+      [BOB, CAROL],
+      ALICE,
+      undefined,
+      { [BOB]: "Bob", [CAROL]: "Carol" },
+    );
+
+    expect(result.valid).toEqual([{ id: CAROL, publicKey: pubB64(carol) }]);
+    expect(result.skipped).toEqual([
+      { id: BOB, displayName: "Bob", reason: "key-unusable" },
+    ]);
+  });
+
+  it("Re-wrap for a member whose key could not be checked", async () => {
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    bobUnchecked();
+
+    const result = await rewrapMissingFilesForMember(
+      ROOM_ID,
+      BOB,
+      [SECOND_FILE_ID],
+      { currentUserId: ALICE, identity: alice },
+    );
+
+    expect(usersWrappedFor()).not.toContain(BOB);
+    expect(result.skippedMembers).toEqual([]);
+    expect(result.missingFileIdsByMember).toEqual({ [BOB]: [SECOND_FILE_ID] });
+  });
+
+  const backfill = (onKeyChange = vi.fn(async () => "refuse" as const)) =>
+    backfillEncryptedFilesForRoomMembers(ROOM_ID, {
+      currentUserId: ALICE,
+      identity: alice,
+      onKeyChange,
+    });
+
+  it("Backfill with a key that could not be checked", async () => {
+    getRoomMissingFileKeysMock.mockResolvedValue([
+      { userId: BOB, fileIds: [SECOND_FILE_ID] },
+    ]);
+    getFilePublicKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    const check = bobUnchecked();
+    const onKeyChange = vi.fn(async () => "refuse" as const);
+
+    await backfill(onKeyChange);
+
+    expect(onKeyChange).not.toHaveBeenCalled();
+    expect(usersWrappedFor()).not.toContain(BOB);
+
+    // The next sweep checks the member again.
+    check.mockRestore();
+    await backfill();
+    expect(usersWrappedFor()).toContain(BOB);
+  });
+
+  it("Backfill with one unusable key", async () => {
+    getRoomMissingFileKeysMock.mockResolvedValue([
+      { userId: BOB, fileIds: [SECOND_FILE_ID] },
+      { userId: CAROL, fileIds: [SECOND_FILE_ID] },
+    ]);
+    getFilePublicKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: "not a key" },
+      { userId: CAROL, publicKey: pubB64(carol) },
+    ]);
+
+    await backfill();
+
+    expect(usersWrappedFor()).toContain(CAROL);
+    expect(usersWrappedFor()).not.toContain(BOB);
+
+    // Once the member lists a well-formed key, the next sweep wraps for them.
+    getFilePublicKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    await backfill();
+    expect(usersWrappedFor()).toContain(BOB);
   });
 });

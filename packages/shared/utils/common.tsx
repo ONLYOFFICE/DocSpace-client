@@ -37,6 +37,7 @@ import type { Location } from "react-router";
 import find from "lodash/find";
 import { findWindows } from "windows-iana";
 import { getCultureLabel } from "../constants/cultures";
+import { isPrivateLinkPage } from "./privateLinkPage";
 import {
   parseToDateTime,
   startOf,
@@ -172,8 +173,15 @@ export const isPublicRoom = () => {
   );
 };
 
+/**
+ * A page a visitor of a link opens outside the portal's own interface: the
+ * preview of a shared file, or the page of a link of a private item.
+ */
 export const isPublicPreview = () => {
-  return window.location.pathname.includes("/share/preview/");
+  return (
+    window.location.pathname.includes("/share/preview/") ||
+    isPrivateLinkPage(window.location.pathname)
+  );
 };
 
 export const parseDomain = (
@@ -925,6 +933,12 @@ export const sortInDisplayOrder = (folders: TGetFolder[]) => {
   );
   if (formsFolder) sorted.push(formsFolder);
 
+  const privateRoomsFolder = find(
+    folders,
+    (folder) => folder.current.rootFolderType === FolderType.PrivateRooms,
+  );
+  if (privateRoomsFolder) sorted.push(privateRoomsFolder);
+
   const aiHubFolder = find(
     folders,
     (folder) => folder.current.rootFolderType === FolderType.AiHub,
@@ -1190,7 +1204,7 @@ export const getEditorTheme = (theme?: ThemeKeys) => {
   }
 };
 
-const languages: string[] = ["ar-SA"];
+const languages: string[] = [];
 export const isBetaLanguage = (language: string): boolean => {
   return languages.includes(language);
 };
@@ -1628,16 +1642,16 @@ const ROUTE_ID = "-?\\d+";
 
 /** The Private section of the sidebar: private rooms listed apart from Rooms. */
 export const isPrivateRoomsRoute = (pathname: string) =>
-  pathname === "/private" || pathname.startsWith("/private/");
+  pathname === "/encrypted" || pathname.startsWith("/encrypted/");
 
 export const getCategoryType = (location: { pathname: string }) => {
   let categoryType: ValueOf<typeof CategoryType> = CategoryType.Shared;
   const { pathname } = location;
 
   if (isPrivateRoomsRoute(pathname)) {
-    const privateRoomRegexp = new RegExp(`^/private/(${ROUTE_ID})(/|$)`);
+    const privateRoomRegexp = new RegExp(`^/encrypted/(${ROUTE_ID})(/|$)`);
 
-    if (pathname.startsWith("/private/archived")) {
+    if (pathname.startsWith("/encrypted/archived")) {
       categoryType = CategoryType.PrivateArchive;
     } else if (privateRoomRegexp.test(pathname)) {
       categoryType = CategoryType.PrivateRoom;

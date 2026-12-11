@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Sección «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Espacio «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analizar respuestas con IA",
-  "FormRoomAIModalConnect": "Conectar base de datos",
-  "FormRoomAIModalDescription": "Conecte una base de datos para analizar todas las respuestas recopiladas con \"Ask AI\". Puede continuar sin ella y preguntar solo sobre este formulario.",
-  "FormRoomAIModalTitle": "Obtenga mejores información",
   "FormRoomAINotConnectedDescription": "Almacene las respuestas como datos estructurados. Active la sincronización de la base de datos en la configuración del espacio para desbloquear el análisis de IA con \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Conecte un proveedor de IA en la configuración del espacio de trabajo para analizar los datos del formulario con \"Ask AI\", crear gráficos y descubrir información.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Pida al <1>superadministrador</1> que conecte y habilite un proveedor de IA en la configuración del espacio de trabajo para analizar los datos de los formularios con \"Ask AI\", crear gráficos y descubrir información.",
@@ -37,8 +34,10 @@
   "GoToDate": "Ir a la fecha",
   "GroupsEmptyScreenText": "Vea detalles de los grupos aquí",
   "GuestsEmptyScreenText": "Ver detalles de los invitados aquí",
+  "HistoryEmptyForDateText": "No hay actividad en esta fecha",
   "HistoryEmptyScreenText": "El historial de actividad se mostrará aquí",
   "HistoryThirdParty": "La visualización del historial no está disponible para salas públicas con almacenamientos de terceros conectados",
+  "KnowledgeBasesEmptyScreenText": "Vea los detalles de la base de conocimientos aquí",
   "LastUpdateInfo": "Última actualización",
   "LifetimeEnds": "La vida útil termina",
   "MembersEmptyScreenText": "Consulte aquí los datos de los miembros",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Vea los detalles de las salas aquí",
   "SelectedGroups": "Grupos seleccionados",
   "SelectedUsers": "Cuentas seleccionadas",
+  "SkillSetsEmptyScreenText": "Vea los detalles del conjunto de habilidades aquí",
   "StorageType": "Tipo de almacenamiento",
   "Users": "Usuarios"
 }

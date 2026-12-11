@@ -60,11 +60,19 @@ The system SHALL NOT offer the "Upload folder" action or the Shift+I hotkey insi
 - **THEN** no folder is created and Common:FolderUploadNotSupportedInPrivateRoom is shown
 
 ### Requirement: Re-import of a file downloaded without decryption
-The system SHALL recognise an uploaded file that is already in the encrypted container format, recover its original file key through the uploader's unlocked identity, and upload it without encrypting it a second time.
+The system SHALL recognise an uploaded file that is already in the encrypted container format, recover its original file key through the uploader's unlocked identity, decrypt it, which verifies every chunk, and upload it encrypted again under a new file key and its original name, like any other upload. It SHALL NOT encrypt the container a second time.
 
 #### Scenario: Ciphertext re-uploaded
 - **WHEN** a file previously downloaded "without decryption" is uploaded back into the same private room
-- **THEN** it is stored with its original file key and remains readable to room members
+- **THEN** it is stored under its original name and remains readable to room members
+
+#### Scenario: Re-import gets a key of its own
+- **WHEN** a file is re-imported while the file it was downloaded from is still in the room
+- **THEN** the two files are encrypted under different file keys and different file nonces
+
+#### Scenario: Damaged container
+- **WHEN** a chunk of a re-imported container fails its authentication
+- **THEN** no byte is sent and the item fails with Common:EncryptionReimportFailed
 
 #### Scenario: Identity locked during re-import
 - **WHEN** such a file is uploaded while the identity is locked and the user declines to unlock
@@ -196,11 +204,19 @@ The system SHALL retry a failed upload, from the upload panel or after a quota f
 - **THEN** no upload session is started for the retried file until the prompt is answered; if it is declined the file fails with Common:EncryptionLockedUpload, and it is never uploaded twice
 
 ### Requirement: Create new file in a private room
-The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. Creation errors SHALL be reported through localized messages.
+The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. When the user's key is locked, a create action SHALL ask for the unlock in the page it started from before the name dialog, so that the editor tab opens on the user's Create and no empty tab waits for the unlock. Creation errors SHALL be reported through localized messages.
 
 #### Scenario: Create document with keys
 - **WHEN** a user with keys chooses "New document" in a private room
 - **THEN** an encrypted empty document is created and listed
+
+#### Scenario: Key locked
+- **WHEN** a user whose key is locked chooses "New document" in a private room
+- **THEN** the unlock dialog is shown in the same page before the name dialog, no tab is opened yet, and after the unlock the name dialog is shown and Create opens one editor tab
+
+#### Scenario: Unlock declined
+- **WHEN** a user whose key is locked chooses "New document" in a private room and cancels the unlock dialog
+- **THEN** no name dialog is shown, no tab is opened and no file is created
 
 #### Scenario: Unsupported extension requested
 - **WHEN** a create request for any other extension reaches the private-room creation path
@@ -247,11 +263,19 @@ The system SHALL list "New PDF form" among the create entries of a private room 
 - **THEN** the entries are document, spreadsheet, presentation, PDF form, folder and upload files
 
 ### Requirement: Rename withheld for encrypted files
-The system SHALL NOT offer rename for an encrypted file, neither in the context menu nor via the F2 hotkey.
+The system SHALL NOT offer rename for an encrypted file, neither in the context menu, nor in the media viewer menu, nor via the F2 hotkey.
 
 #### Scenario: F2 on encrypted file
 - **WHEN** the user presses F2 with an encrypted file selected
 - **THEN** no rename editor opens
+
+#### Scenario: Media viewer menu of an encrypted file
+- **WHEN** the user opens the menu of an encrypted file in the media viewer, on a desktop or on a mobile device, including the menu of a PDF
+- **THEN** rename is absent, whatever rename right the server reports for the file
+
+#### Scenario: Media viewer menu of a file that is not encrypted
+- **WHEN** the user opens the media viewer menu of a file that is not encrypted and may be renamed
+- **THEN** rename is present
 
 ### Requirement: Transfer into a private room is refused
 The system SHALL refuse to copy or move items from outside into a private room, showing Common:CannotTransferToPrivateRoom, and SHALL exclude private rooms from the destination picker for such operations.
@@ -276,7 +300,7 @@ The system SHALL refuse to copy or move a folder out of a private room, showing 
 - **THEN** the folder is not transferred and Common:CannotTransferFolderFromPrivateRoom is shown, while the selected encrypted files are copied re-encrypted
 
 ### Requirement: Files leaving a private room are decrypted
-The system SHALL decrypt files copied or moved out of a private room on the client and upload them as plaintext, after warning that they will be saved decrypted: in the destination picker, or in a confirmation before anything moves when the transfer starts without it (drag and drop, cut and paste). On move it SHALL delete each source only after its decrypted copy succeeded, and SHALL report Common:EncryptedCopyFailed with the failed names on error.
+The system SHALL decrypt files copied or moved out of a private room on the client and upload them as plaintext, after warning that they will be saved decrypted: in the destination picker, or in a confirmation before anything moves when the transfer starts without it (drag and drop, cut and paste). On move it SHALL delete each source only after its decrypted copy succeeded, and SHALL name the failed files with Common:EncryptedCopyFailed (copy) or Common:EncryptedMovePartialFailure (move).
 
 #### Scenario: Copy to My documents
 - **WHEN** the user copies an encrypted file to a folder outside the room and confirms
@@ -314,7 +338,7 @@ The system SHALL allow copying an encrypted file to the root of the same private
 - **THEN** the copy is stored as "Report (2).docx" and no conflict dialog is shown
 
 #### Scenario: Duplicate started outside the room
-- **WHEN** an encrypted file is duplicated from a list outside its room, such as Recent
+- **WHEN** an encrypted file is duplicated while the open folder is not its private room
 - **THEN** the copy is encrypted for the file's room as a Duplicate inside the room would be, and its content MUST NOT be sent as plaintext
 
 ### Requirement: Duplicate of an encrypted file follows the move right
@@ -334,22 +358,30 @@ The system SHALL offer Duplicate in the context menu of an encrypted file of an 
 - **THEN** no Duplicate entry is shown
 
 ### Requirement: Download decrypts on the client
-The system SHALL download an encrypted file by fetching the ciphertext, decrypting it in the browser with the unlocked identity and saving it under its original name, reporting progress and surfacing a localized error on failure.
+The system SHALL download an encrypted file by fetching the ciphertext, decrypting it in the browser with the unlocked identity and saving it under its original name made plain as "Saved names are plain file names" describes, reporting progress and surfacing a localized error on failure.
 
 #### Scenario: Single file download
 - **WHEN** the user downloads one encrypted file and the identity is unlocked
-- **THEN** the browser saves the plaintext file with its original name
+- **THEN** the browser saves the plaintext file with its original name, made plain by the rule of "Saved names are plain file names"
 
 #### Scenario: Unlock declined
 - **WHEN** the user dismisses the passphrase prompt during download
 - **THEN** nothing is downloaded
 
 #### Scenario: No own access entry
-- **WHEN** the user downloads one encrypted file for which they hold no access entry
-- **THEN** nothing is downloaded and Common:EncryptionDownloadFailed is shown
+- **WHEN** a user who holds a key downloads one encrypted file for which they hold no access entry
+- **THEN** nothing is downloaded, no passphrase prompt is raised, and Common:EncryptedFileNoAccessYet is shown, not Common:EncryptionDownloadFailed
+
+#### Scenario: Download from the media viewer
+- **WHEN** the user downloads an encrypted file from the media viewer with its download button or Ctrl+S, and the identity is unlocked
+- **THEN** the browser saves the plaintext file under its original name, made plain by the same rule, and the ciphertext MUST NOT be handed to the browser as the download
+
+#### Scenario: Download from the media viewer of a file that cannot be found
+- **WHEN** the user downloads an encrypted file from the media viewer, and the file is neither in the current folder list nor the file the viewer was opened for
+- **THEN** Common:EncryptionDownloadFailed is shown, nothing is downloaded, and the ciphertext MUST NOT be handed to the browser as the download
 
 ### Requirement: Multiple encrypted files download as a decrypted zip
-The system SHALL decrypt each selected encrypted file and deliver them together as Files.zip, a decrypted name that clashes with another taking the lowest numbered suffix no other entry has. A selected folder that lies in a private room SHALL be included as its decrypted subtree under the folder's name, and no server archive SHALL be requested for it. Non-encrypted files and folders outside private rooms of the same selection download through the standard path.
+The system SHALL decrypt each selected encrypted file and deliver them together as Files.zip, entries named and kept apart as "Archive directories come from the folder tree" describes. A selected folder that lies in a private room SHALL be included as its decrypted subtree under the folder's name, and no server archive SHALL be requested for it. Non-encrypted files and folders outside private rooms of the same selection download through the standard path.
 
 #### Scenario: Several encrypted files selected
 - **WHEN** the user downloads a selection of encrypted files
@@ -359,12 +391,24 @@ The system SHALL decrypt each selected encrypted file and deliver them together 
 - **WHEN** two selected files decrypt to the same name and a third already carries that name with the suffix (1)
 - **THEN** the zip holds all three, the clashing one under the suffix (2)
 
+#### Scenario: Names that differ only in case
+- **WHEN** two selected files decrypt to "Budget.xlsx" and "budget.xlsx"
+- **THEN** the zip holds "Budget.xlsx" and "budget (1).xlsx"
+
 #### Scenario: Files and folders selected
 - **WHEN** an encrypted file and a folder of the same private room are selected and "Download" is picked in the header menu
 - **THEN** one Files.zip is saved with the file under its decrypted name at the root and the folder's files under their decrypted names inside a directory named after the folder, and no server archive is requested
 
+#### Scenario: No file can be decrypted
+- **WHEN** none of the files can be decrypted and at least one of them fails for another reason than a key the user no longer holds
+- **THEN** no zip is saved and Files:DecryptAllFailed is shown
+
+#### Scenario: Every file is wrapped for a key the user no longer holds
+- **WHEN** every file is wrapped for a key the user no longer holds
+- **THEN** no zip is saved and Common:PrivateRoomReplacedKeyBarText is shown with the number of those files, not Files:DecryptAllFailed
+
 ### Requirement: Download without decryption
-The system SHALL offer "Download without decryption" for encrypted files and for folders in a private room, in the item context menu and in the bulk header menu of a private room; for a file it SHALL save the ciphertext container, for a folder it SHALL request a server archive of the ciphertext.
+The system SHALL offer "Download without decryption" for encrypted files and for folders in a private room, in the item context menu and in the bulk header menu of a private room; for a file it SHALL save the ciphertext container, for a folder it SHALL request a server archive of the ciphertext. The entry SHALL be labelled Common:DownloadWithoutDecryption, which names what is saved ("Download encrypted copy"); the specs keep calling the action download without decryption.
 
 #### Scenario: Encrypted file
 - **WHEN** the user picks download-encrypted on a file
@@ -378,8 +422,12 @@ The system SHALL offer "Download without decryption" for encrypted files and for
 - **WHEN** several encrypted files are selected in a private room and the header menu is opened
 - **THEN** "Download without decryption" is offered next to "Download"
 
+#### Scenario: Label of the entry
+- **WHEN** several encrypted files are selected in a private room and the header menu is opened in English
+- **THEN** the entry reads "Download encrypted copy"
+
 ### Requirement: Decrypted folder download
-The system SHALL offer "Download" for a folder inside a private room and for the room itself, from its context menu or with the folder selected alone in the header menu; it SHALL decrypt every file in the subtree on the client and save them as one zip with original names, each under its path inside the folder, a name that clashes inside its folder taking the lowest numbered suffix no other entry has, with the same progress and error reporting as the multi-file decrypted download.
+The system SHALL offer "Download" for a folder inside a private room and for the room itself, from its context menu or with the folder selected alone in the header menu; it SHALL decrypt every file in the subtree on the client and save them as one zip with original names, each under its path inside the folder, named and kept apart as "Archive directories come from the folder tree" describes, with the same progress as the multi-file decrypted download.
 
 #### Scenario: Folder context menu
 - **WHEN** the context menu of a folder in a private room is opened
@@ -389,6 +437,10 @@ The system SHALL offer "Download" for a folder inside a private room and for the
 - **WHEN** the user picks "Download" on a folder containing encrypted files
 - **THEN** a zip with the decrypted files under their original names is saved and progress is shown
 
+#### Scenario: Names that differ only in case inside a folder
+- **WHEN** the user picks "Download" on a folder holding two files that decrypt to "Budget.xlsx" and "budget.xlsx"
+- **THEN** the zip holds "Budget.xlsx" and "budget (1).xlsx" in that folder's directory
+
 #### Scenario: A file cannot be decrypted
 - **WHEN** one file in the subtree has no access entry for the user
 - **THEN** the zip is produced without it and Common:EncryptedDownloadPartial names the skipped file
@@ -396,6 +448,14 @@ The system SHALL offer "Download" for a folder inside a private room and for the
 #### Scenario: Folder selected in the header menu
 - **WHEN** a folder of a private room is the only selected item and "Download" is picked in the header menu
 - **THEN** the same zip is saved as from the folder's context menu, named after the folder, and no server archive of its ciphertext is requested
+
+#### Scenario: No file can be decrypted
+- **WHEN** none of the files can be decrypted and at least one of them fails for another reason than a key the user no longer holds
+- **THEN** no zip is saved and Files:DecryptAllFailed is shown
+
+#### Scenario: Every file is wrapped for a key the user no longer holds
+- **WHEN** every file is wrapped for a key the user no longer holds
+- **THEN** no zip is saved and Common:PrivateRoomReplacedKeyBarText is shown with the number of those files, not Files:DecryptAllFailed
 
 ### Requirement: Deletion bypasses the recycle bin
 The system SHALL delete items in a private room permanently, never moving them to the recycle bin, and SHALL always show the delete confirmation with the permanent-deletion note, whichever way the deletion starts: the item menu, the menu of a selection, the header menu, the Delete key or the menu of the folder being viewed.
@@ -409,50 +469,114 @@ The system SHALL delete items in a private room permanently, never moving them t
 - **THEN** the confirmation dialog is shown before anything is deleted, and nothing MUST be deleted without it
 
 ### Requirement: Version operations withheld
-The system SHALL NOT offer version history, finalize version, version list or version blocking for an encrypted file.
+The system SHALL NOT offer version history, finalize version, version list, version blocking or editing of the version comment for an encrypted file. The version badge of an encrypted file MAY show the version count, but SHALL NOT open the version history or carry the Common:ShowVersionHistory tooltip, whatever history rights the server reports for the file.
 
 #### Scenario: Context menu of an encrypted file
 - **WHEN** the context menu of an encrypted file is opened
 - **THEN** show-version-history, finalize-version, version and block-unblock-version are absent
 
+#### Scenario: Version badge of an encrypted file
+- **WHEN** the user clicks the version badge of an encrypted file that has several versions, in a list, table or tile view, and the server reports the ReadHistory right on it
+- **THEN** the version history panel MUST NOT open, no version list is requested, and the badge has no Common:ShowVersionHistory tooltip
+
+#### Scenario: Version badge of a file that is not encrypted
+- **WHEN** the user clicks the version badge of a file that is not encrypted and has several versions, and the server reports the ReadHistory right on it
+- **THEN** the version history panel opens, and the badge carries the Common:ShowVersionHistory tooltip
+
+#### Scenario: Version comment of an encrypted file in the info panel
+- **WHEN** the Details view of the info panel shows an encrypted file and the server reports the EditHistory right on it
+- **THEN** the comment has no Common:EditButton or Common:AddButton control, no version list is requested, and a comment MUST NOT be sent to the server
+
+#### Scenario: Version comment of a file that is not encrypted in the info panel
+- **WHEN** the Details view of the info panel shows a file that is not encrypted and the server reports the EditHistory right on it
+- **THEN** the comment carries the Common:EditButton or Common:AddButton control
+
 ### Requirement: Favorites, conversion and download-as withheld
-The system SHALL NOT offer mark-as-favorite, convert or download-as for an encrypted file, nor favorites for a folder in a private room.
+The system SHALL NOT offer mark-as-favorite, convert or download-as for an encrypted file, nor favorites for a folder in a private room. The convert badge SHALL NOT be shown for an encrypted file and SHALL NOT open the conversion dialog, whatever conversion rights the server reports for it.
 
 #### Scenario: Encrypted file
 - **WHEN** the context menu of an encrypted file is opened
 - **THEN** mark-as-favorite, convert and download-as are absent
 
-### Requirement: Files that need conversion cannot be opened
-The system SHALL NOT open an encrypted file whose format requires server conversion and SHALL show Common:PrivateRoomConvertNotSupported instead; view, preview and edit entries SHALL be absent for it.
+#### Scenario: Convert badge of an encrypted file
+- **WHEN** an encrypted file whose format must be converted is listed in a list, table or tile view, and the server reports the Convert right on it
+- **THEN** no convert badge is shown, and the conversion dialog cannot be opened for it
+
+#### Scenario: Convert badge of a file that is not encrypted
+- **WHEN** a file that is not encrypted and must be converted is listed, and the server reports the Convert right on it
+- **THEN** the convert badge is shown and opens the conversion dialog
+
+### Requirement: Only formats the editor opens encrypted are opened
+The system SHALL open an encrypted file in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no server conversion. For any other encrypted file that would open in the editor, view, preview and edit entries SHALL be absent and an open action SHALL show a message that names the cause; nothing SHALL open. Download and the media viewer are not affected.
 
 #### Scenario: Legacy format in a private room
 - **WHEN** the user double-clicks an encrypted file that must be converted before viewing
 - **THEN** Common:PrivateRoomConvertNotSupported is shown and nothing opens
 
+#### Scenario: Format outside the list that needs no conversion
+- **WHEN** the user double-clicks an encrypted file whose format needs no conversion and is not among the formats the editor opens encrypted
+- **THEN** Common:PrivateRoomFormatNotSupported is shown, and neither the editor nor the conversion dialog opens
+
+#### Scenario: Menu of a file of a format outside the list
+- **WHEN** the user opens the context menu of such a file
+- **THEN** no view, preview or edit entry is shown, and both downloads are offered
+
+#### Scenario: Format of the list
+- **WHEN** the user opens an encrypted file whose format is in the list and needs no conversion
+- **THEN** the editor opens as before
+
+#### Scenario: Open action that does not come from the list of files
+- **WHEN** an encrypted file of a format outside the list is opened from the media viewer, from a link of the file or after another action that leads to the editor
+- **THEN** the same message is shown and no editor page is opened
+
+#### Scenario: Image in a private room
+- **WHEN** the user opens an encrypted image, video or sound file
+- **THEN** the media viewer opens it as before
+
 ### Requirement: Media preview decrypts on the client
-The system SHALL fetch and decrypt an encrypted image, audio or video in the browser before showing it in the media viewer, SHALL close the viewer when the user dismisses the passphrase prompt, and SHALL report decryption failures with a localized message.
+The system SHALL fetch and decrypt an encrypted image, audio or video in the browser before showing it in the media viewer, SHALL close the viewer when the user dismisses the passphrase prompt, and SHALL report decryption failures with a localized message. An encrypted TIFF (.tif, .tiff) or HEIC (.heic, .heif) image SHALL be decoded in the browser after decryption and shown as an unencrypted one of that format is.
 
 #### Scenario: Open encrypted image
 - **WHEN** the user opens an encrypted image with the identity unlocked
 - **THEN** the decrypted image is displayed and the viewer never requests a server-rendered preview
+
+#### Scenario: Open encrypted TIFF or HEIC image
+- **WHEN** the user opens an encrypted TIFF or HEIC image with the identity unlocked
+- **THEN** the decrypted image is decoded in the browser and displayed, the viewer never requests a server-rendered preview, and the decrypted content MUST NOT be sent to the server for decoding
 
 #### Scenario: Passphrase prompt dismissed
 - **WHEN** the viewer needs the identity and the user cancels the prompt
 - **THEN** the viewer closes
 
 ### Requirement: Opening without keys is withheld
-The system SHALL NOT offer view, preview, edit, open or download entries for an encrypted file when the user has no encryption key, and SHALL show a "no access" badge on such files.
+The system SHALL NOT offer view, preview, edit, open or download entries for an encrypted file when the user's key list is known to hold no key, and SHALL show a "no access" badge on such files. While the key list is not known, because it has not loaded or failed to load, the system SHALL NOT show that badge or withhold those entries on account of keys.
 
 #### Scenario: User without keys
 - **WHEN** a user with no encryption key lists a private room
 - **THEN** every encrypted file shows the lock badge titled Common:NoAccessToEncryptedFile and its menu has no open or download entries
 
+#### Scenario: Key list not known
+- **WHEN** a user lists a private room while their key list has not loaded or failed to load
+- **THEN** no encrypted file shows the lock badge titled Common:NoAccessToEncryptedFile on account of keys, and the menus keep their open and download entries
+
 ### Requirement: Entering a private room without keys warns
-The system SHALL show Common:EncryptionKeysNotConfigured when a user without encryption keys navigates into a private room.
+The system SHALL show Common:EncryptionKeysNotConfigured when a user whose key list is known to hold no key navigates into a private room. When the key list is not known, the system SHALL read it again on entering the room and, when that read fails, SHALL show Common:EncryptionKeysLoadFailed with a Common:TryAgain action instead; the action SHALL read the list again.
 
 #### Scenario: Navigate into room
 - **WHEN** a user with no keys opens a private room
 - **THEN** the warning toast Common:EncryptionKeysNotConfigured is shown
+
+#### Scenario: Key list could not be loaded
+- **WHEN** a user opens a private room while their key list is not known, and the read of the list fails
+- **THEN** the error toast Common:EncryptionKeysLoadFailed is shown with Common:TryAgain, and Common:EncryptionKeysNotConfigured is not shown
+
+#### Scenario: Retry succeeds
+- **WHEN** the user presses Common:TryAgain and the read of the list succeeds with a key
+- **THEN** the room asks to unlock the key and shows the decrypted file names after the unlock, without a page reload
+
+#### Scenario: Retry fails
+- **WHEN** the user presses Common:TryAgain and the read of the list fails again
+- **THEN** Common:EncryptionKeysLoadFailed is shown again with Common:TryAgain
 
 ### Requirement: Encrypted names are recovered on every list update
 The system SHALL resolve the display names of encrypted files from their containers whenever the file list changes, including navigation, refresh and socket-driven updates, and SHALL cache resolved names for the session.
@@ -480,7 +604,7 @@ The system SHALL, for "Open location" on an encrypted file, navigate to the pare
 - **THEN** the parent folder opens with the file highlighted via client-side search
 
 ### Requirement: Feeds show resolved names
-The system SHALL show the decrypted display name of encrypted files in Recent, History and New-files feeds and in notifications that name a file, recovering the name from the file header when it is not cached and the identity is unlocked; while locked or before recovery completes the opaque name is shown.
+The system SHALL show the decrypted display name of encrypted files in the History and New-files feeds and in notifications that name a file, recovering the name from the file header when it is not cached and the identity is unlocked; while locked or before recovery completes the opaque name is shown. Recent is not one of these feeds: the server never records an encrypted file as recent.
 
 #### Scenario: History tab
 - **WHEN** the History tab of a private room is opened with the identity unlocked
@@ -494,6 +618,10 @@ The system SHALL show the decrypted display name of encrypted files in Recent, H
 - **WHEN** a feed lists encrypted files while the identity is locked
 - **THEN** the opaque names are shown and no unlock prompt is raised by the feed itself
 
+#### Scenario: Recent after opening an encrypted file
+- **WHEN** the user opens an encrypted file and then opens Recent
+- **THEN** the encrypted file is not listed there
+
 ### Requirement: Forms are not fillable in private rooms
 The system SHALL NOT offer fill-form, start-filling, filling-status, stop-filling, make-form or submit-to-gallery for an encrypted file.
 
@@ -502,14 +630,14 @@ The system SHALL NOT offer fill-form, start-filling, filling-status, stop-fillin
 - **THEN** no form filling or gallery entry is present
 
 ### Requirement: Context-menu entries withheld for encrypted files
-The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, sharing-settings, copy-shared-link, manage-links, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
+The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
 
 #### Scenario: Full menu of an encrypted file
 - **WHEN** the context menu of an encrypted file is built
 - **THEN** none of the listed entries is present and download-encrypted is present
 
 ### Requirement: Context-menu entries withheld for folders in private rooms
-The system SHALL NOT show sharing-settings, copy-shared-link, manage-links, link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
+The system SHALL NOT show link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
 
 #### Scenario: Folder menu in a private room
 - **WHEN** the context menu of a folder inside a private room is built
@@ -635,7 +763,7 @@ The system SHALL offer the standard "Download" for a folder inside an archived p
 - **THEN** download and download-encrypted are present, and sharing-settings, copy-shared-link, manage-links, link-for-room-members, mark-as-favorite, copy-to and duplicate are absent
 
 ### Requirement: Copy hotkey withheld in an archived private room
-The system SHALL NOT put any item of an archived private room on the clipboard with Ctrl+C, although the server grants the copy right there. Copying out of such a room goes through the Copy dialog or drag-and-drop, where files are decrypted.
+The system SHALL NOT put any item of an archived private room on the clipboard with Ctrl+C. Copying out of such a room goes through the Copy dialog or drag-and-drop, where files are decrypted.
 
 #### Scenario: Ctrl+C on encrypted files
 - **WHEN** a member selects encrypted files in an archived private room and presses Ctrl+C
@@ -739,11 +867,11 @@ The destination picker SHALL NOT show the Common:EncryptedTransferBannerTitle wa
 - **THEN** no decryption warning is shown
 
 ### Requirement: Errors on encrypted paths are localized
-The system SHALL take every message of an encrypted copy, download or open from the locale files, with no English fallback text in code; an error without a specific message SHALL show Common:EncryptedOperationFailed.
+The system SHALL take every message of an encrypted copy, download or open from the locale files, with no English fallback text in code. An error without a specific message SHALL show the general message of its operation: Common:EncryptionDownloadFailed for a decrypting download, Common:EncryptedCopyFailed or Common:EncryptedMovePartialFailure for a copy or a move, Common:EncryptionDecryptPartialFailed in the media viewer, and Common:EncryptedOperationFailed for a download without decryption.
 
 #### Scenario: Error text is localized
-- **WHEN** an encrypted copy, download or open fails with an error that has no specific message
-- **THEN** the toast shows Common:EncryptedOperationFailed in the user's language, never the raw error object
+- **WHEN** a decrypting download fails with an error that has no specific message
+- **THEN** the toast shows Common:EncryptionDownloadFailed in the user's language, never the raw error object
 
 #### Scenario: Download without decryption fails
 - **WHEN** "Download without decryption" is picked in the header menu of a private room or in the context menu of a folder in one, and the server archive request fails without a specific message
@@ -774,3 +902,587 @@ The SDK SHALL take the cancel signal of every file of an encrypted upload batch 
 #### Scenario: File cancelled while waiting
 - **WHEN** a user uploads two files into a private room through the SDK and cancels the second while the first is still uploading
 - **THEN** the second file is not uploaded, no file is created for it, and its row is gone
+
+### Requirement: Key writes are left out of the History tab
+The system SHALL leave the file-keys-issued entry the server lists in a file's and a folder's history (action FileKeysSet, 5164) out of the History tab of a private room and of its files, rendering the other entries as before; the write stays in the audit trail with its recipients.
+
+#### Scenario: Key write listed
+- **WHEN** the history of a private room or of one of its files carries a file-keys-issued entry
+- **THEN** the tab shows nothing for it and the other entries as usual
+
+### Requirement: A stored upload without the uploader's entry is not kept
+The system SHALL, when the uploader's own access entry of a stored encrypted upload cannot be written, try the write again while the key is in memory, and SHALL then delete the stored file permanently and report the upload as failed, since nobody could decrypt it. It SHALL keep a file whose entry turns out to be written. When the deletion fails too, it SHALL report Common:EncryptionUploadWrapFailed for the stored file.
+
+#### Scenario: Entry written on a later try
+- **WHEN** the first write of the uploader's entry fails and a later try succeeds
+- **THEN** the upload is reported as uploaded and no error is shown
+
+#### Scenario: Entry cannot be written
+- **WHEN** every try to write the uploader's entry of a stored upload fails
+- **THEN** the stored file is deleted permanently, the row shows Common:EncryptionUploadNotKept as a failed upload that can be retried, and no file is listed for it
+
+#### Scenario: Key cannot be wrapped
+- **WHEN** wrapping the key for the uploader fails after the ciphertext is stored
+- **THEN** no write is tried, the stored file is deleted permanently and the upload is reported as failed
+
+#### Scenario: Entry written although the write reported a failure
+- **WHEN** the write reported a failure and the file turns out to hold the uploader's entry
+- **THEN** the file MUST NOT be deleted, and the upload is reported as uploaded
+
+#### Scenario: Deletion fails
+- **WHEN** the uploader's entry cannot be written and the deletion of the stored file fails as well
+- **THEN** the file stays listed, its row shows Common:EncryptionUploadWrapFailed, and the failure is not reported as a successful upload
+
+#### Scenario: Upload through the SDK
+- **WHEN** the uploader's entry cannot be written for an upload made through the SDK
+- **THEN** the stored file is deleted permanently and the row fails with Common:EncryptionUploadNotKept
+
+### Requirement: An unknown key list is read again before an action is refused
+The system SHALL read the user's key list again when a download, a copy or move, an upload or a file creation in a private room starts while the list is not known. It SHALL refuse the action as for a user without a key only when the list is known to be empty, and SHALL report Common:EncryptionKeysLoadFailed and do nothing when the read fails.
+
+#### Scenario: Read succeeds with a key
+- **WHEN** a user who holds a key downloads an encrypted file while the key list is not known, and the read of the list succeeds
+- **THEN** the download goes on as with a loaded list
+
+#### Scenario: Read fails
+- **WHEN** a user downloads, copies, moves, uploads or creates a file in a private room while the key list is not known, and the read of the list fails
+- **THEN** Common:EncryptionKeysLoadFailed is shown, nothing is sent, and neither Common:EncryptionKeysNotConfigured nor the device-setup hint is shown
+
+#### Scenario: Read answers with an empty list
+- **WHEN** the read of the list succeeds and holds no key
+- **THEN** the action is refused as for a user without a key
+
+### Requirement: A file without a wrap for the user is reported as no access
+The system SHALL report a file whose access entries hold no wrap for a user who has a key with Common:EncryptedFileNoAccessYet when the user downloads, copies, moves or opens that file alone, and SHALL name it in the report of the batch when it is one of several files of a copy, move or decrypted archive. For a download, copy or move of that file alone it SHALL do so before it asks for the passphrase. It SHALL NOT advise that user to set up encryption keys.
+
+#### Scenario: Key holder without a wrap
+- **WHEN** a user who holds a key downloads, copies, moves out or opens an encrypted file that is not wrapped for them, and that file is the only one of the action
+- **THEN** the message is Common:EncryptedFileNoAccessYet, not Common:NoAccessToEncryptedFile, Common:EncryptionDownloadFailed or Common:EncryptedCopyFailed
+
+#### Scenario: Copy of one file without a wrap while the key is locked
+- **WHEN** a user who holds a key and whose key is locked copies or moves out of a private room one encrypted file that is not wrapped for them
+- **THEN** Common:EncryptedFileNoAccessYet is shown, no passphrase prompt is raised, and nothing is uploaded or deleted
+
+#### Scenario: One file of several without a wrap
+- **WHEN** a user who holds a key copies two encrypted files out of a private room and one of them is not wrapped for them
+- **THEN** the other file is copied and Common:EncryptedCopyFailed names the file that is not wrapped for them
+
+#### Scenario: User without a key
+- **WHEN** a user whose key list is known to hold no key lists a private room
+- **THEN** the lock badge keeps the title Common:NoAccessToEncryptedFile
+
+### Requirement: Client search covers the open folder up to 10,000 items
+The system SHALL NOT search a private room beyond the folder that is open: its subfolders and the other folders of the room are not searched. The system SHALL load at most 10,000 items of that folder for a search; when the folder holds more, it SHALL show Files:ClientSearchPartialResults and match only the loaded items.
+
+#### Scenario: Match in a subfolder
+- **WHEN** the user searches in a folder of a private room for a name that only a file in one of its subfolders has
+- **THEN** the file is not found
+
+#### Scenario: Folder above the limit
+- **WHEN** the user searches in a folder of a private room that holds more than 10,000 items
+- **THEN** Files:ClientSearchPartialResults is shown and a file beyond the loaded items is not found even though its name matches
+
+### Requirement: Name sort orders only the loaded items
+The system SHALL NOT order a whole folder of a private room by decrypted name while only a part of it is loaded: the server orders the pages by the opaque stored names, and the client re-orders the loaded items among themselves. An item of a page not loaded yet takes its place only once that page is loaded.
+
+#### Scenario: Folder larger than one page
+- **WHEN** a folder of a private room holds more items than one page and the list is sorted by name without a search
+- **THEN** the loaded items are in the order of their decrypted names, and scrolling to the next page can place a newly loaded item above items already shown
+
+### Requirement: Decrypted zip is assembled in memory
+The system SHALL NOT stream a decrypted zip to disk: every selected file is decrypted in memory, and the archive is built in memory from all of them before it is saved. No size limit is enforced on the selection.
+
+#### Scenario: Large selection
+- **WHEN** the user downloads a selection of encrypted files whose total size is close to the browser's memory limit
+- **THEN** the download may fail with a memory error, and no partial archive is saved
+
+### Requirement: An interrupted encrypted download starts over
+The system SHALL NOT resume the download of an encrypted file: the ciphertext is fetched as a whole before decryption, and a download that fails part-way SHALL be reported as failed, with nothing saved and no partial plaintext shown.
+
+#### Scenario: Connection lost during a download
+- **WHEN** the connection is lost while an encrypted file is being fetched for a decrypting download
+- **THEN** the download fails with an error, no file is saved, and a new download fetches the file from its start
+
+### Requirement: Destination picker lists private rooms under a Private entry
+The system SHALL list the private rooms a copy may go to under a Private entry at the root of the Copy dialog, since the Rooms list of the picker holds no private room. The entry SHALL be offered only for a copy whose source lies in a private room and only while the Private section is available. A Move SHALL NOT get it, and neither SHALL a source outside private rooms.
+
+#### Scenario: Destination picker in a private room
+- **WHEN** the user opens the Copy dialog on a file of a private room and goes to the root of the picker
+- **THEN** the root lists a Private entry beside Rooms, the entry lists the user's private rooms, and no private room is listed under Rooms
+
+#### Scenario: Copy to another private room
+- **WHEN** the user picks another private room under the Private entry and confirms
+- **THEN** the file is copied there re-encrypted for that room
+
+#### Scenario: Path of the open room
+- **WHEN** the Copy dialog opens inside a private room
+- **THEN** its path names Private above the room, and one level up lists the private rooms
+
+#### Scenario: Move dialog
+- **WHEN** the user opens the Move dialog on a file of a private room
+- **THEN** the picker stays pinned to that room and offers no Private entry
+
+#### Scenario: Source outside private rooms
+- **WHEN** the user copies a file that is not in a private room
+- **THEN** the picker offers no Private entry and no private room can be picked
+
+#### Scenario: Section not available
+- **WHEN** the Private section is not available
+- **THEN** the picker offers no Private entry
+
+### Requirement: Empty folder inside a private room shows a folder empty view
+The system SHALL show, for an empty folder below the root of a private room, an empty folder view with the title and illustration of an empty folder and the create and upload entries the room allows, and SHALL NOT show there the welcome of the room with its list of encryption properties. The welcome SHALL stay at the room root. The entries SHALL follow "Create new file in a private room" and "Folder upload disabled in private rooms".
+
+#### Scenario: Empty folder with keys
+- **WHEN** a user with keys and the create right opens an empty folder inside a private room
+- **THEN** the view shows the empty folder title and the same create and upload entries as the empty room root shows that user, described with Common:PrivateRoomFolderEmptyDescription, and no list of encryption properties
+
+#### Scenario: Empty folder without keys
+- **WHEN** a user who has no encryption key opens an empty folder inside a private room
+- **THEN** the view offers no file creation, only folder creation and upload
+
+#### Scenario: Empty folder without the create right
+- **WHEN** a user who may not create in the room opens an empty folder inside it
+- **THEN** the view shows the empty folder title and no create or upload entry
+
+#### Scenario: Room root
+- **WHEN** a user opens an empty private room at its root
+- **THEN** the welcome of the room with its list of encryption properties is shown
+
+#### Scenario: Folder of an archived private room
+- **WHEN** a member opens an empty folder inside an archived private room
+- **THEN** the empty folder view is shown without create or upload entries
+
+### Requirement: Download submenu names both results
+The system SHALL label the two entries of the Download submenu of the client's context menu by what each saves when the submenu holds the download without decryption: Common:DownloadDecryptedCopy for the decrypting download and Common:DownloadEncryptedCopy for the ciphertext one. A Download submenu without that entry SHALL keep Common:OriginalFormat.
+
+#### Scenario: Encrypted file
+- **WHEN** the Download submenu of an encrypted file, of a folder in a private room or of a private room is opened
+- **THEN** it offers Common:DownloadDecryptedCopy and Common:DownloadEncryptedCopy, and neither Common:OriginalFormat nor a second "Download"
+
+#### Scenario: File outside private rooms
+- **WHEN** the Download submenu of a file outside private rooms is opened
+- **THEN** its plain download reads Common:OriginalFormat as before
+
+### Requirement: The media viewer reports a file that is not shared yet as no access
+The system SHALL show Common:EncryptedFileNoAccessYet in the media viewer when the opened encrypted file holds no wrap for a user who has a key, before it asks for the passphrase or fetches the file, and SHALL keep Common:EncryptionDecryptPartialFailed for a failure that has no message of its own.
+
+#### Scenario: Image not shared with the user yet
+- **WHEN** a user who holds a key opens in the media viewer an encrypted image that is not wrapped for them
+- **THEN** the viewer shows Common:EncryptedFileNoAccessYet
+
+#### Scenario: Not shared yet while the key is locked
+- **WHEN** a user whose key is locked opens in the media viewer an encrypted image that is not wrapped for them
+- **THEN** the viewer shows Common:EncryptedFileNoAccessYet, no passphrase prompt is raised and the file content is not fetched
+
+#### Scenario: File wrapped but damaged
+- **WHEN** the file is wrapped for the user and its decryption fails
+- **THEN** the viewer shows Common:EncryptionDecryptPartialFailed with the name of the file
+
+#### Scenario: Next file in the viewer
+- **WHEN** the user moves from a file that is not shared yet to one that is
+- **THEN** the second file is shown and the message of the first is gone
+
+### Requirement: Saved names are plain file names
+The system SHALL make every name a decrypted download hands to the file system, the suggested name of a saved file, each archive entry and the archive's own name, a plain file name: NFC, no control or text-direction characters, each of `/ \ : * ? " < > |` replaced by `_`, no leading or trailing spaces, no trailing dots, a reserved device name prefixed with `_`, at most 255 bytes in UTF-8 with the extension kept. When nothing is left, the next known name is used, ending with the file's id.
+
+#### Scenario: Ordinary name
+- **WHEN** an encrypted file whose decrypted name is "Report 2026.docx" is downloaded
+- **THEN** the browser is asked to save it as "Report 2026.docx"
+
+#### Scenario: Name with separators
+- **WHEN** a decrypted name holds "/" or "\" between its parts, at its start or at its end
+- **THEN** each separator is saved as "_" and the name stays one segment, with no directory created
+
+#### Scenario: Name with a parent reference
+- **WHEN** a decrypted name is made of ".." followed by a separator and a further name
+- **THEN** it is saved as one segment that starts with ".._", and no entry or save name refers to a directory above it
+
+#### Scenario: Name with a drive prefix
+- **WHEN** a decrypted name starts with a drive letter and a colon
+- **THEN** the colon is saved as "_" and the name names no drive
+
+#### Scenario: Name with characters file systems reject
+- **WHEN** a decrypted name holds any of `: * ? " < > |`
+- **THEN** each of them is saved as "_"
+
+#### Scenario: Name with control characters
+- **WHEN** a decrypted name holds control characters or text-direction characters
+- **THEN** they are left out of the saved name and the other characters keep their order
+
+#### Scenario: Name with trailing dots or spaces
+- **WHEN** a decrypted name ends with dots or spaces, or starts with spaces
+- **THEN** those spaces and the trailing dots are left out of the saved name
+
+#### Scenario: Reserved device name
+- **WHEN** the part of a decrypted name before its first dot is CON, PRN, AUX, NUL, or COM or LPT followed by one of the digits 1 to 9 or the superscript digits ¹, ² and ³, in any letter case
+- **THEN** the saved name is the same name with "_" in front of it
+
+#### Scenario: Overlong name
+- **WHEN** a decrypted name takes more than 255 bytes in UTF-8
+- **THEN** the saved name is shortened before its extension to at most 255 bytes, without splitting a character, and keeps the extension
+
+#### Scenario: Nothing left of the name
+- **WHEN** a decrypted name is empty, or is made only of dots, spaces or characters that are left out
+- **THEN** the file is saved under the title the server stores for it, made plain by the same rule, and under its id when nothing is left of that either
+
+#### Scenario: Name shown in the list
+- **WHEN** a file whose saved name differs from its decrypted name is shown in the list, a picker or a feed
+- **THEN** the list keeps showing the decrypted name
+
+### Requirement: Archive directories come from the folder tree
+The system SHALL build the directories of a decrypted archive only from the folders it walked, one directory per folder named by the rule of "Saved names are plain file names" with the folder's id when nothing is left; a file name SHALL NOT add a directory. Inside one directory, files and folders SHALL share one set of names compared without regard to letter case; a later clash takes the lowest free numbered suffix.
+
+#### Scenario: File name with a separator inside a folder archive
+- **WHEN** a folder of a private room is downloaded and one of its files has a decrypted name with separators
+- **THEN** that file is one entry directly in the directory of its folder, and the archive holds no other directory than those of the walked folders
+
+#### Scenario: Folder title with a separator
+- **WHEN** a folder whose title holds a separator is downloaded inside its parent folder
+- **THEN** its files are in one directory whose name is the title with the separator saved as "_"
+
+#### Scenario: Sibling folders that differ only in case
+- **WHEN** a folder holds two subfolders titled "Plans" and "plans"
+- **THEN** the archive holds the directories "Plans" and "plans (1)", each with the files of its own folder
+
+#### Scenario: File and folder of the same name
+- **WHEN** a folder holds a subfolder titled "Notes" and a file whose decrypted name is "notes"
+- **THEN** the subfolder and the file are saved under different names in that directory
+
+#### Scenario: Archive named after a folder
+- **WHEN** a folder whose title holds a separator is downloaded as an archive of its own
+- **THEN** the archive is saved under the title made plain by the same rule, followed by ".zip"
+
+### Requirement: Frame methods create nothing in a private room without the opt-in
+The client running in an embedding frame SHALL refuse the `createFile` frame method for a private room or a folder inside one, and the `createFolder` method there unless the frame configuration carries the private-rooms opt-in. It SHALL decide from the room on the folder's path before any request about the new item, answer the host with an error and leave the list as it is.
+
+#### Scenario: File created into a private room through a frame method
+- **WHEN** the host calls `createFile` with a private room or a folder inside one, whether or not the frame carries the opt-in
+- **THEN** the host receives an error, no request carries the title of the file, and no file is created
+
+#### Scenario: Folder created into a private room without the opt-in
+- **WHEN** the host of a frame without the private-rooms opt-in calls `createFolder` with a private room or a folder inside one
+- **THEN** the host receives an error, no request carries the title of the folder, and no folder is created
+
+#### Scenario: Folder created into a private room with the opt-in
+- **WHEN** the host of a frame with the private-rooms opt-in calls `createFolder` with a private room or a folder inside one
+- **THEN** the folder is created and returned to the host, as in a room without the private setting
+
+#### Scenario: Folder outside private rooms
+- **WHEN** the host calls `createFile` or `createFolder` with a folder outside private rooms
+- **THEN** the item is created and returned to the host as before
+
+### Requirement: The media viewer menu of an encrypted file withholds link and download-as entries
+The media viewer SHALL NOT offer download-as or the room-member link entry (link-for-room-members, labelled Common:CopyLink) in the menu of an encrypted file, whatever rights the server reports for it. Download and download without decryption follow "Download decrypts on the client".
+
+#### Scenario: Media viewer menu of an encrypted PDF
+- **WHEN** the media viewer shows an encrypted PDF and the server reports the Download right on it
+- **THEN** its menu has no download-as entry and no Common:CopyLink entry
+
+#### Scenario: Media viewer menu of a PDF that is not encrypted
+- **WHEN** the media viewer shows a PDF that is not encrypted and the server reports the Download right on it
+- **THEN** its menu offers download-as and Common:CopyLink
+
+### Requirement: A move by drag and drop inside a private room stays a move
+The system SHALL move files and folders that the user drags onto a folder of the same private room through the server, without decryption and without the decryption confirmation, wherever that folder's row comes from: the first page of the list, a page loaded by scrolling, or a list update.
+
+#### Scenario: Drop on a folder row loaded by scrolling
+- **WHEN** the user drags encrypted files of a private room onto a folder row of the same folder that was loaded by scrolling to a later page, holding the Move right on them
+- **THEN** the server moves them into that folder, they keep their ids, and no Common:EncryptedTransferBannerTitle confirmation is shown
+- **AND** nothing MUST be decrypted, uploaded or copied
+
+#### Scenario: Drop on a folder row of the first page
+- **WHEN** the user drags encrypted files of a private room onto a folder row of the first page of the same folder
+- **THEN** the server moves them into that folder and no confirmation is shown
+
+#### Scenario: Drop on a folder outside private rooms
+- **WHEN** the user drags encrypted files of a private room onto a folder outside private rooms
+- **THEN** the Common:EncryptedTransferBannerTitle confirmation is shown first, as "Files leaving a private room are decrypted" describes
+
+### Requirement: A declined unlock on a copy or move says nothing was transferred
+The system SHALL show Common:EncryptionLockedCopy, and SHALL NOT show Common:EncryptionLockedAddMembers, when the user declines to unlock as an encrypted copy, move or duplicate starts: out of a private room, into another private room or inside the same room. Nothing SHALL be transferred and no source SHALL be deleted.
+
+#### Scenario: Unlock declined on a copy out of a private room
+- **WHEN** the user copies an encrypted file to My documents and dismisses the passphrase prompt
+- **THEN** Common:EncryptionLockedCopy is shown, no file is copied, and Common:EncryptionLockedAddMembers is not shown
+
+#### Scenario: Unlock declined on a move out of a private room
+- **WHEN** the user moves encrypted files out of a private room, confirms the decryption warning and dismisses the passphrase prompt
+- **THEN** Common:EncryptionLockedCopy is shown and every source stays in the room
+
+#### Scenario: Unlock declined on a duplicate
+- **WHEN** the user duplicates an encrypted file and dismisses the passphrase prompt
+- **THEN** Common:EncryptionLockedCopy is shown and no copy is stored
+
+### Requirement: A late encrypted upload result reaches only its own row
+The system SHALL apply the result of an encrypted upload, whenever it arrives, only to the upload row it was started for, and SHALL change no row of another file or batch. A row that the user cancelled SHALL free its place in the upload queue once, so that the queue never runs more uploads at once than its limit.
+
+#### Scenario: Result after cancel all and a new drop
+- **WHEN** the user cancels all uploads while an encrypted file is in its wrap stage and drops new files before that stage ends
+- **THEN** the late result marks no row of the new batch as uploaded, every new file is sent, and the cancelled file is handled as "Cancelling an encrypted upload" describes
+
+#### Scenario: Row cancelled while the unlock prompt is open
+- **WHEN** the user cancels the row of an encrypted upload while its unlock prompt is open and then dismisses the prompt
+- **THEN** the row stays cancelled without an error, and the queue starts no more uploads at once than its limit
+
+#### Scenario: Cancel all while the unlock prompt is open
+- **WHEN** the user cancels all uploads while the unlock prompt of an encrypted upload is open, dismisses the prompt and drops new files
+- **THEN** the new files are sent no more at once than the queue's limit, and no row of the new batch shows the dismissed prompt's error
+
+### Requirement: An upload into a private room is sent only as a verified container
+The system SHALL send bytes into a private room only as a container it produced for that upload, or as a container whose header it parsed and whose file key it recovered through the uploader's identity (see "Re-import of a file downloaded without decryption"). Which applies SHALL be decided from the file's content on every send, a retry included, and the checks before the upload (unlock of the batch, name comparison, auto-lock pause) SHALL count the file as the send does.
+
+#### Scenario: File that is not a container
+- **WHEN** a file that is not in the encrypted container format is uploaded into a private room
+- **THEN** it is encrypted before any byte is sent
+
+#### Scenario: Container whose key cannot be recovered
+- **WHEN** a file in the encrypted container format is uploaded into a private room and no file of the room yields its key
+- **THEN** no byte is sent and the item fails with Common:EncryptionReimportFailed
+
+#### Scenario: Container with an unreadable header
+- **WHEN** a file starts with the container's magic but its header cannot be parsed
+- **THEN** no byte is sent and the item fails with Common:EncryptionReimportFailed
+
+#### Scenario: Retry after a failed send
+- **WHEN** an encrypted upload failed while its chunks were sent and the user retries it while locked
+- **THEN** the unlock prompt of the batch is raised for it, the name comparison includes it, and it is encrypted again before any byte is sent
+
+### Requirement: The name comparison of a private upload is not skipped
+The system SHALL run the comparison of "Name clashes in a private room are checked on the client" for every file sent encrypted. A key list that is not known SHALL be read again before the files are compared. When the destination folder cannot be listed, its files SHALL NOT be sent and SHALL fail with Common:EncryptedNameCheckFailed. A re-imported container SHALL be compared under its original name, or fail with Common:EncryptionReimportFailed when it cannot be recovered.
+
+#### Scenario: Key list not known when the upload starts
+- **WHEN** a user who holds a key uploads "Report.docx" into a private room folder holding a file of that decrypted name while the key list is not known, and the read of the list succeeds
+- **THEN** the clash is offered before anything is sent, and the key stays unlocked for the upload as for a batch with a known list
+
+#### Scenario: Folder listing fails in the client
+- **WHEN** the listing of the destination folder fails while the names of an upload into a private room are compared
+- **THEN** none of the files bound for that folder is sent and each fails with Common:EncryptedNameCheckFailed
+
+#### Scenario: Folder listing fails in the SDK
+- **WHEN** the listing of the destination folder fails while the SDK compares the names of an encrypted upload batch
+- **THEN** none of the files bound for that folder is sent and each fails with Common:EncryptedNameCheckFailed
+
+#### Scenario: Re-imported container in the folder of its source
+- **WHEN** a file downloaded without decryption from a folder of a private room is uploaded back into that folder, which still holds the source file
+- **THEN** the clash is offered under the source file's decrypted name, and keeping both stores the re-import under the suffixed name
+
+#### Scenario: Name of a re-imported container cannot be recovered
+- **WHEN** a container whose source file is not in the destination room is uploaded into a private room folder
+- **THEN** nothing of it is sent and it fails with Common:EncryptionReimportFailed
+
+### Requirement: A file wrapped for a key the user no longer holds is reported as such
+The system SHALL treat an encrypted file as wrapped for a key the user no longer holds only when its access entry for the user names a key that is not in the user's key list and the user's key does not open that entry. It SHALL report such a file with Common:EncryptedFileKeyReplaced when the user downloads, copies, moves or opens in the media viewer that file alone, and SHALL name it in the report of the batch when it is one of several. It SHALL NOT report a file that the user's key opens.
+
+#### Scenario: Download of one such file
+- **WHEN** a user who replaced their key downloads one encrypted file that is wrapped for the previous key
+- **THEN** Common:EncryptedFileKeyReplaced is shown, not Common:EncryptionDownloadFailed, and nothing is saved
+
+#### Scenario: Media viewer
+- **WHEN** that user opens such an image in the media viewer
+- **THEN** the viewer shows Common:EncryptedFileKeyReplaced, not Common:EncryptionDecryptPartialFailed
+
+#### Scenario: Key locked
+- **WHEN** that user's key is locked and they copy one such file out of the private room
+- **THEN** the passphrase is asked for first, Common:EncryptedFileKeyReplaced is shown once the key is unlocked, and nothing is uploaded or deleted
+
+#### Scenario: One file of several
+- **WHEN** that user copies two encrypted files out of a private room and one of them is wrapped for the previous key
+- **THEN** the other file is copied and Common:EncryptedCopyFailed names the file that is wrapped for the previous key
+
+#### Scenario: Entry without a key id
+- **WHEN** the user's access entry of a file names no key, or the all-zero id
+- **THEN** the file is handled as a file wrapped for the user, as before
+
+#### Scenario: Key list not known
+- **WHEN** the access entries of a file arrive without the user's key list
+- **THEN** the file is not reported with Common:EncryptedFileKeyReplaced
+
+#### Scenario: Key imported again
+- **WHEN** the user deleted their key and imported the same key again from its export, so that the wraps of earlier files name a key id that the key list no longer holds
+- **THEN** those files download, copy, move and open as before, and Common:EncryptedFileKeyReplaced is not shown
+
+### Requirement: A private room names the files wrapped for a key the user no longer holds
+The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:PrivateRoomReplacedKeyBarText with the number of files) above the file list of a private room, or of a folder inside one, while files wrapped for a key the user no longer holds are among the loaded items. The notice SHALL be shown on every visit and SHALL NOT be dismissible. It SHALL NOT be shown together with the locked-key block.
+
+#### Scenario: Room of a user who replaced the key
+- **WHEN** a user who replaced their key opens a private room whose six files are wrapped for the previous key
+- **THEN** the notice is shown above the list and gives the number six
+
+#### Scenario: Page reload
+- **WHEN** that user reloads the page in the room
+- **THEN** the notice is shown again
+
+#### Scenario: Mixed room
+- **WHEN** the room holds two files wrapped for the previous key and one wrapped for the current key
+- **THEN** the notice gives the number two and the third file shows its decrypted name
+
+#### Scenario: No such files
+- **WHEN** every loaded file is wrapped for a key the user holds
+- **THEN** the notice is not shown
+
+#### Scenario: Key locked
+- **WHEN** the user's key is locked and the locked-key block is shown
+- **THEN** the notice is not shown until the key is unlocked
+
+#### Scenario: Leaving the room
+- **WHEN** the user moves from that room to a section that is not a private room
+- **THEN** the notice is gone
+
+#### Scenario: Key imported again
+- **WHEN** the user deleted their key and imported the same key again from its export, so that the wraps of earlier files name a key id that the key list no longer holds
+- **THEN** the notice is not shown and those files show their decrypted names
+
+#### Scenario: Counted until the names are cleared
+- **WHEN** a file was counted and its access entry changes while the page stays open
+- **THEN** the file stays counted until the key is locked, the user changes or the page is loaded again
+
+### Requirement: A visitor opens an external link without an account
+The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. An image, a video or a sound file SHALL open in the portal's media viewer, decrypted in the page with the key of the link; the viewer SHALL move between the images and videos of the open folder. It SHALL NOT upload, store or send the decrypted content or the secret of the address.
+
+#### Scenario: Link to a file
+- **WHEN** a visitor opens a valid link to an encrypted file
+- **THEN** the file is shown under its decrypted name, with the icon of its format, a download of the decrypted file, the media viewer for an image, a video or a sound file and the editor for a document
+
+#### Scenario: Link to a folder or a room
+- **WHEN** a visitor opens a valid link to a folder or a private room
+- **THEN** its files and folders are listed under their decrypted names
+
+#### Scenario: Image opened through a link
+- **WHEN** a visitor opens an image of a linked folder
+- **THEN** the media viewer of the portal shows it decrypted under its real name, with the next and the previous image or video of the folder, a download of the decrypted file and a close button, and nothing of it is shown inside the list
+
+#### Scenario: File the link has no key for
+- **WHEN** a listed file has no wrap for the link yet
+- **THEN** the file is shown as not available yet and cannot be opened
+
+#### Scenario: Revoked or expired link
+- **WHEN** a visitor opens a link that was revoked or whose end date has passed
+- **THEN** the page says the link no longer works and nothing is decrypted
+
+#### Scenario: Member of the room opens a link
+- **WHEN** a signed-in member of the room opens a link of the room, of a folder or of a file in it
+- **THEN** no password is asked and the member is taken to the room, to the folder, or to the folder that holds the file, where the item opens with the member's own key
+
+#### Scenario: Decryption fails
+- **WHEN** the download or the preview of a file cannot be decrypted, or its request fails
+- **THEN** the page shows Common:PrivateLinkDecryptFailed and the file can be tried again
+
+#### Scenario: Folder left while it loads
+- **WHEN** the visitor opens another folder before the listing of the previous one arrives
+- **THEN** only the listing of the folder now open is shown
+
+### Requirement: What a visitor of an external link can do
+The system SHALL let a visitor read and download the files a link covers, and open a document in the editor for viewing. It SHALL NOT let a visitor change, upload, delete, move, rename or share anything, or see the members of the room.
+
+#### Scenario: Document opened through a link
+- **WHEN** a visitor of a link opens a text document, a spreadsheet or a presentation
+- **THEN** it opens in the editor for viewing only
+
+#### Scenario: Link for DocSpace users only
+- **WHEN** a signed-in user of the portal who is not a member opens a link made for DocSpace users only
+- **THEN** the item opens with the key of the link, and the user does not become a member of the room
+
+#### Scenario: Link for DocSpace users only opened without signing in
+- **WHEN** a visitor who is not signed in opens such a link
+- **THEN** the sign-in is asked first and nothing is decrypted before it
+
+#### Scenario: Visitor looks for other actions
+- **WHEN** a visitor opens the menu of an item reached through a link
+- **THEN** it offers no upload, delete, move, rename, share or members entry
+
+### Requirement: Link entries of private items are shown to those who manage links
+The system SHALL show sharing-settings, copy-shared-link and manage-links for an encrypted file and for a folder inside an active private room only to a member who may manage the room's links, while the portal allows external links of private rooms.
+
+#### Scenario: Manager opens the menu of an encrypted file
+- **WHEN** the owner or a room manager opens the context menu of an encrypted file
+- **THEN** the three link entries are present
+
+#### Scenario: Other member opens the menu
+- **WHEN** a member who may not manage links opens the same menu
+- **THEN** none of the three entries is present
+
+#### Scenario: Archived room or links forbidden by the portal
+- **WHEN** the room is archived, or the portal setting for external links of private rooms is off
+- **THEN** none of the three entries is present for anybody
+
+### Requirement: A failed download from the media viewer of a visitor is reported
+The system SHALL show Common:PrivateLinkDecryptFailed when a file a visitor downloads from the media viewer of a link cannot be decrypted, and SHALL NOT save a file in that case.
+
+#### Scenario: Download from the viewer cannot be decrypted
+- **WHEN** a visitor downloads an image from the media viewer and its decryption fails
+- **THEN** Common:PrivateLinkDecryptFailed is shown, no file is saved, and the viewer stays open
+
+### Requirement: A folder of a link that cannot be read keeps the way back
+The system SHALL keep Common:Back on the page of a visitor when a folder below the item of the link cannot be read, next to Common:LinkNoLongerAvailable, so that the folder above opens again.
+
+#### Scenario: Subfolder cannot be read
+- **WHEN** a visitor opens a subfolder and its listing fails
+- **THEN** Common:LinkNoLongerAvailable is shown with Common:Back, and Common:Back opens the folder above
+
+#### Scenario: Item of the link cannot be read
+- **WHEN** the listing of the folder the link points at fails
+- **THEN** Common:LinkNoLongerAvailable is shown, and no Common:Back is offered since nothing is above
+
+### Requirement: A visitor is offered the editor only for a format it opens encrypted
+The system SHALL offer a visitor of an external link the preview of a document in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no conversion. For any other document the page SHALL offer the download only. While the files settings are not read, the page SHALL NOT offer the editor.
+
+#### Scenario: Supported document
+- **WHEN** a visitor opens the menu of a linked file of a format of the list
+- **THEN** the preview in the editor and the download are offered
+
+#### Scenario: Document of another format
+- **WHEN** a visitor clicks a linked file whose format needs conversion or is outside the list
+- **THEN** the file is downloaded decrypted and no editor page opens
+
+#### Scenario: Settings not read
+- **WHEN** the read of the files settings fails on the visitor's page
+- **THEN** no file is offered the editor, and the download works
+
+### Requirement: The visitor's page shows dates in the time zone of the browser
+The system SHALL show the dates of the items on the page of an external link of a private item in the time zone of the visitor's browser, whatever time zone the portal is set to.
+
+#### Scenario: Portal in another time zone
+- **WHEN** a visitor whose browser is in a time zone other than the portal's opens a linked folder
+- **THEN** the date of each item is the moment of its last change in the browser's time zone
+
+### Requirement: A refused proof of a link with a password names both causes
+The system SHALL show Common:PrivateLinkWrongPasswordOrAddress when the server refuses the proof of a link that asks for a password, since the page cannot tell a wrong password from a changed address. It SHALL keep the password field so the visitor can try again, and SHALL NOT say that the password alone is wrong.
+
+#### Scenario: Wrong password
+- **WHEN** a visitor enters a wrong password for a link
+- **THEN** Common:PrivateLinkWrongPasswordOrAddress is shown under the field and the field stays
+
+#### Scenario: Address with a changed part after the hash sign
+- **WHEN** a visitor opens an address whose part after the hash sign has the right form and another value, and enters the right password
+- **THEN** the same message is shown, not Common:IncorrectPassword
+
+### Requirement: The search field of a private room names its reach
+The system SHALL show Files:SearchInOpenFolder as the placeholder of the search field while a private room or a folder inside one is open, active or archived, and Common:Search everywhere else.
+
+#### Scenario: Folder of a private room
+- **WHEN** a folder of a private room is open
+- **THEN** the search field shows Files:SearchInOpenFolder
+
+#### Scenario: Room that is not private
+- **WHEN** a room that is not private is open
+- **THEN** the search field shows Common:Search
+
+### Requirement: A copy or a duplicate of an encrypted file is not reported as an upload
+The system SHALL report the end of a copy or a duplicate of encrypted files, into the same private room or another one, with Common:FileCopiedCount, and the end of a move of encrypted files out of a private room with Common:FileMovedCount. It SHALL NOT show Common:ItemsSuccessfullyUploaded for them.
+
+#### Scenario: Duplicate
+- **WHEN** the user duplicates an encrypted file and the copy is stored
+- **THEN** Common:FileCopiedCount is shown with the count 1, and no text about uploaded elements is shown
+
+#### Scenario: Copy of several files
+- **WHEN** the user copies two encrypted files into a folder of the room and both are stored
+- **THEN** Common:FileCopiedCount is shown with the count 2
+
+#### Scenario: Files moved out of a private room
+- **WHEN** the user moves two encrypted files out of a private room and both are stored
+- **THEN** Common:FileMovedCount is shown with the count 2
+
+#### Scenario: Upload from the device
+- **WHEN** the user uploads a file from the device into a private room
+- **THEN** Common:ItemsSuccessfullyUploaded is shown as before

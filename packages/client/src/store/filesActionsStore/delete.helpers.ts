@@ -613,6 +613,8 @@ self: FilesActionStore,
           operation,
           operationId,
         });
+        // A removed AI section room frees a place under the aiagent limit.
+        self.currentQuotaStore.refreshAIAgentsCount();
       })
       .then(() => {
         toastr.success(
@@ -728,6 +730,13 @@ self: FilesActionStore,
       pbData.operationId,
       pbData.operation,
     );
+    // An agent the sidebar and the chat's agents menu list leaves them.
+    const presets = self.aiPresetsStore;
+    const deleted = new Set(id.map(String));
+    if (presets?.presets.some((preset) => deleted.has(preset.id)))
+      void presets.fetchPresets();
+    for (const deletedId of deleted)
+      self.treeFoldersStore.removeAiHubRootProject(deletedId);
   } catch (err) {
     setSecondaryProgressBarData({
       completed: true,

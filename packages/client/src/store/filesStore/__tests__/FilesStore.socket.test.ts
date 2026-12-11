@@ -34,7 +34,7 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { FileType, FolderType } from "@docspace/shared/enums";
+import { FileType, FolderType, RoomsType } from "@docspace/shared/enums";
 
 import { createTestFilesStore } from "./testHarness";
 import type { TItem } from "../types";
@@ -133,6 +133,34 @@ describe("FilesStore.wsModifyFolderDelete — characterization", () => {
   });
 });
 
+describe("FilesStore.redirectToParent — a room of the AI section is removed", () => {
+  it.each([
+    ["an agent", RoomsType.AiProjectRoom],
+    ["a skill set", RoomsType.InstructionsRoom],
+    ["a knowledge base", RoomsType.KnowledgeRoom],
+  ])("opens the list of %s's kind", (_, roomType) => {
+    const navigate = vi.fn();
+    (window as unknown as { DocSpace: unknown }).DocSpace = {
+      navigate,
+      location: { pathname: "/ai-rooms/12/filter", search: "?folder=12" },
+    };
+
+    createTestFilesStore().redirectToParent(
+      { id: 12 } as never,
+      [{ id: 1, roomType: null }, { id: 12, roomType }] as never,
+      true,
+      false,
+      FolderType.AiHub,
+    );
+
+    const url = String(navigate.mock.calls[0][0]);
+    expect(url.startsWith("/ai-rooms/filter?")).toBe(true);
+    expect(new URLSearchParams(url.split("?")[1]).getAll("type")).toEqual([
+      String(roomType),
+    ]);
+  });
+});
+
 describe("FilesStore.redirectToParent — Removed from an archived private room", () => {
   const ARCHIVE_ID = 2003;
   const ROOM_ID = 12;
@@ -156,12 +184,12 @@ describe("FilesStore.redirectToParent — Removed from an archived private room"
   };
 
   it.each([
-    ["its active-form address", "/private/12/filter"],
-    ["its archive address", "/private/archived/filter"],
+    ["its active-form address", "/encrypted/12/filter"],
+    ["its archive address", "/encrypted/archived/filter"],
   ])("opens Private → Archive from %s", (_, pathname) => {
     const url = removedFromArchivedRoomAt(pathname, `?folder=${ROOM_ID}`);
 
-    expect(url.startsWith("/private/archived/filter?")).toBe(true);
+    expect(url.startsWith("/encrypted/archived/filter?")).toBe(true);
     expect(url).toContain("searchArea=Archive");
   });
 

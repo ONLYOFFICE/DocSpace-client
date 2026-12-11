@@ -291,14 +291,80 @@ export const openEditHandler = (port: string, editWithPassword?: boolean) => {
   });
 };
 
-// openedit failing the ways the editor cannot read: an ASP.NET problem
-// details body (not OK, JSON, no `error`), or a proxy's HTML 502 page.
+export type TOpenEditFormOptions = {
+  // The version of the form the editor opens.
+  version?: number;
+  mode?: "edit" | "view";
+  // Off for a filled form or a draft of the same room.
+  edit?: boolean;
+  // StartFillingMode; 3 is the original form of a form-filling room.
+  startFillingMode?: number;
+  // Off with Community Edition editors; by default on for the original form of a form-filling room only.
+  trackFormFieldChanges?: boolean;
+};
+
+// A PDF form opened in the editor, by default the original form of a form-filling room opened for editing.
+export const openEditForm = ({
+  version = 1,
+  mode = "edit",
+  edit = true,
+  startFillingMode = 3,
+  trackFormFieldChanges = startFillingMode === 3,
+}: TOpenEditFormOptions = {}) => {
+  const config = structuredClone(openEditSuccess);
+  const { response } = config;
+
+  response.documentType = "pdf";
+  response.document.fileType = "pdf";
+  response.document.isForm = true;
+  response.document.title = "Form.pdf";
+  response.document.permissions.edit = edit;
+  response.editorConfig.mode = mode;
+  response.startFillingMode = startFillingMode;
+  response.file.version = version;
+  response.file.fileExst = ".pdf";
+  response.file.title = "Form.pdf";
+
+  return {
+    ...config,
+    response: {
+      ...response,
+      startFilling: startFillingMode === 3,
+      trackFormFieldChanges,
+    },
+  };
+};
+
+export const openEditFormHandler = (
+  port: string,
+  options?: TOpenEditFormOptions,
+) => {
+  return http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH_OPEN_EDIT}`, () => {
+    return new Response(JSON.stringify(openEditForm(options)));
+  });
+};
+
+// openedit failing: the server's own access-denied answer, or the ways the
+// editor cannot read - an ASP.NET problem details body (not OK, JSON, no
+// `error`), or a proxy's HTML 502 page.
 export const openEditFailedHandler = (
   port: string,
-  kind: "problem-details" | "bad-gateway",
+  kind: "problem-details" | "bad-gateway" | "access-denied",
 ) => {
   return http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH_OPEN_EDIT}`, () =>
-    kind === "problem-details"
+    kind === "access-denied"
+      ? new Response(
+          JSON.stringify({
+            error: {
+              message: "Access denied",
+              type: "System.Security.SecurityException",
+            },
+            status: 1,
+            statusCode: 403,
+          }),
+          { status: 403, headers: { "content-type": "application/json" } },
+        )
+      : kind === "problem-details"
       ? new Response(
           JSON.stringify({
             type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",

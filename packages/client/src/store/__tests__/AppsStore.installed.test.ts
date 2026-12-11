@@ -150,6 +150,22 @@ describe("AppsStore.isInstalled", () => {
   });
 });
 
+describe("AppsStore.isDecidedByList", () => {
+  it("decides every app on standalone", () => {
+    const store = createStore(true);
+
+    expect(store.isDecidedByList("ai-rooms")).toBe(true);
+    expect(store.isDecidedByList("e2e-rooms")).toBe(true);
+  });
+
+  it("decides only the E2E rooms app on a portal that is not standalone", () => {
+    const store = createStore(false);
+
+    expect(store.isDecidedByList("ai-rooms")).toBe(false);
+    expect(store.isDecidedByList("e2e-rooms")).toBe(true);
+  });
+});
+
 describe("AppsStore.isPrivateRoomsSectionAvailable in an SDK frame", () => {
   const createFramedStore = (standalone = false) => {
     const settingsStore = observable({
@@ -257,11 +273,32 @@ describe("AppsStore.isPrivateRoomsSectionAvailable in an SDK frame", () => {
 });
 
 describe("AppsStore.isPrivateRoomsSectionAvailable", () => {
-  it("SaaS portal", async () => {
-    getApps.mockResolvedValue([{ id: "e2e-rooms", enabled: false }]);
+  it("Portal that is not standalone with the app on", async () => {
+    getApps.mockResolvedValue([{ id: "e2e-rooms", enabled: true }]);
     const store = createStore(false);
 
     await store.fetchApps();
+
+    expect(store.isPrivateRoomsSectionAvailable).toBe(true);
+  });
+
+  it("App off on a portal that is not standalone", async () => {
+    getApps.mockResolvedValue([
+      { id: "e2e-rooms", enabled: false },
+      { id: "ai-rooms", enabled: false },
+    ]);
+    const store = createStore(false);
+
+    await store.fetchApps();
+
+    expect(store.isPrivateRoomsSectionAvailable).toBe(false);
+    expect(store.isInstalled("e2e-rooms")).toBe(false);
+    expect(store.isInstalled("ai-rooms")).toBe(true);
+    expect(store.isPrivateRoomsAppSwitchedOff).toBe(false);
+  });
+
+  it("is optimistic on a portal that is not standalone until the list arrives", () => {
+    const store = createStore(false);
 
     expect(store.isPrivateRoomsSectionAvailable).toBe(true);
   });

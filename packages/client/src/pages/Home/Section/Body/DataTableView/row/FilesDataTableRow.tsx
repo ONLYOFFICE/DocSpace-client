@@ -188,6 +188,7 @@ const FilesRow = (props: TFilesDataTableRowProps & THocProps) => {
       icon={item.icon}
       fileExst={item.fileExst}
       isRoom={item.isRoom}
+      roomType={"roomType" in item ? item.roomType : undefined}
       isPrivateRoom={item.isPrivateRoom}
       title={item.title}
       showDefault={hasLogo ? undefined : item.isRoom}

@@ -77,6 +77,10 @@ import {
 } from "@docspace/shared/enums";
 
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
+import {
+  isAiWorkspaceCreateRefused,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 
 import MobileView from "./MobileView";
 
@@ -103,8 +107,10 @@ const ArticleMainButtonContent = (props) => {
     selectFileFormRoomDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
-    setGenerateSkillDialogVisible,
+    requestCreateSkill,
     isCreateSkillWithAIAvailable,
+    isCreateSkillAvailable,
+    isCreateMarkdownAvailable,
     knowledgeUploadAccept,
     showArticleLoader,
     isFavoritesFolder,
@@ -116,10 +122,9 @@ const ArticleMainButtonContent = (props) => {
     currentRoomType,
     vectorizationEnabled,
     isAiRoomsOff,
+    isAiHubFolder,
     isRoomsFolder,
     isArchiveFolder,
-
-    setOformFromFolderId,
 
     enablePlugins,
     mainButtonItemsList,
@@ -147,10 +152,11 @@ const ArticleMainButtonContent = (props) => {
     isFolder,
     createFoldersTree,
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     getContactsModel,
     contactsCanCreate,
     contactsTab,
-    setTemplateGalleryVisible,
+    showTemplateGallery,
     templateGalleryAvailable,
 
     allowInvitingMembers,
@@ -193,6 +199,10 @@ const ArticleMainButtonContent = (props) => {
 
   const isAccountsPage = location.pathname.includes("/accounts");
   const isSettingsPage = location.pathname.includes("settings");
+  // "New room" in the Knowledge bases list would create a Knowledge room.
+  const isKnowledgeCreateOff =
+    !!isAiHubFolder &&
+    isAiWorkspaceCreateRefused(location.search, vectorizationEnabled);
   const contactsView = getContactsView(location);
   const isContactsGroupsPage = contactsView === "groups";
 
@@ -237,8 +247,10 @@ const ArticleMainButtonContent = (props) => {
   );
 
   const onCreateRoom = React.useCallback(() => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    const isAiWorkspace = isAiWorkspacePath();
+    if (isAiWorkspace ? isWarningAIAgentsDialog : isWarningRoomsDialog) {
+      setQuotaWarningDialogVisible(true, isAiWorkspace ? "aiAgents" : "rooms");
       return;
     }
 
@@ -249,7 +261,7 @@ const ArticleMainButtonContent = (props) => {
       event.payload = { isFormsCreate: true };
     }
     window.dispatchEvent(event);
-  }, [isWarningRoomsDialog, currentFolderId]);
+  }, [isWarningRoomsDialog, isWarningAIAgentsDialog, currentFolderId]);
 
   const onShowSelectFileDialog = React.useCallback(() => {
     if (isMobile) {
@@ -290,9 +302,9 @@ const ArticleMainButtonContent = (props) => {
     setSelectFileKnowledgeRoomDialogVisible(true);
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
-  const onShowGenerateSkillDialog = React.useCallback(() => {
-    setGenerateSkillDialogVisible(true);
-  }, [setGenerateSkillDialogVisible]);
+  const onCreateSkillWithAI = React.useCallback(() => {
+    requestCreateSkill();
+  }, [requestCreateSkill]);
 
   const onUploadFolderClick = React.useCallback(() => {
     inputFolderElement.current.click();
@@ -304,10 +316,10 @@ const ArticleMainButtonContent = (props) => {
 
   const onInputClick = React.useCallback((e) => (e.target.value = null), []);
 
-  const onShowTemplateGallery = () => {
-    setTemplateGalleryVisible(true);
-    setOformFromFolderId(currentFolderId);
-  };
+  // Goes through the store action so that at the Forms root the picked
+  // template creates a form space, as the header menu does (bug 83750).
+  // Called without the click event, which would read as `createRoomFromTemplate`.
+  const onShowTemplateGallery = () => showTemplateGallery();
 
   React.useEffect(() => {
     const isFolderHiddenDropdown =
@@ -500,6 +512,19 @@ const ArticleMainButtonContent = (props) => {
       key: "template-gallery",
     };
 
+    // Markdown is created and edited through the Markdown plugin, so it is
+    // offered only while the plugin is enabled.
+    const createNewMarkdown = {
+      id: "actions_new-markdown",
+      className: "main-button_drop-down",
+      icon: ActionsDocumentsReactSvgUrl,
+      label: t("Common:MarkdownFile"),
+      onClick: onCreate,
+      action: "md",
+      key: "md",
+    };
+    const markdownActions = isCreateMarkdownAvailable ? [createNewMarkdown] : [];
+
     const createNewPresentationPptx = {
       id: "actions_new-presentation",
       className: "main-button_drop-down",
@@ -553,9 +578,10 @@ const ArticleMainButtonContent = (props) => {
 
     // Instructions and Knowledge rooms are flat and hold one kind of file:
     // no folders and no folder upload. An Instructions room takes Markdown
-    // skills (a new empty file has no frontmatter, which the server
-    // refuses); a Knowledge room takes files to index, never edited, and
-    // none at all while vectorization is off.
+    // skills: uploaded, or created from the skill template by the AI
+    // service (the server refuses a skill without its frontmatter); a
+    // Knowledge room takes files to index, never edited, and none at all
+    // while vectorization is off.
     if (
       currentRoomType === RoomsType.InstructionsRoom ||
       currentRoomType === RoomsType.KnowledgeRoom
@@ -588,19 +614,32 @@ const ArticleMainButtonContent = (props) => {
         className: "main-button_drop-down",
         icon: AIReactSvgUrl,
         label: t("Common:CreateSkillWithAI"),
-        onClick: onShowGenerateSkillDialog,
+        onClick: onCreateSkillWithAI,
         key: "create-skill-with-ai",
       };
-      const sourceUploadActions = isKnowledgeRoom
-        ? vectorizationEnabled
-          ? sourceRoomUploadActions
-          : []
-        : isCreateSkillWithAIAvailable
-          ? [...sourceRoomUploadActions, createSkillWithAI]
-          : sourceRoomUploadActions;
+      const sourceUploadActions =
+        isKnowledgeRoom && !vectorizationEnabled ? [] : sourceRoomUploadActions;
+      // Writing a skill with AI comes first, then the form, then the
+      // uploads.
+      const sourceCreateActions = isKnowledgeRoom
+        ? []
+        : [
+            ...(isCreateSkillWithAIAvailable ? [createSkillWithAI] : []),
+            ...(isCreateSkillAvailable
+              ? [{ ...createNewMarkdown, label: t("Common:CreateSkill") }]
+              : []),
+          ];
       setUploadActions(sourceUploadActions);
-      setActions([]);
-      setModel(sourceUploadActions);
+      setActions(sourceCreateActions);
+      setModel(
+        sourceCreateActions.length > 0
+          ? [
+              ...sourceCreateActions,
+              { isSeparator: true, key: "separator" },
+              ...sourceUploadActions,
+            ]
+          : sourceUploadActions,
+      );
 
       return;
     }
@@ -622,6 +661,7 @@ const ArticleMainButtonContent = (props) => {
           createNewSpreadsheetXlsx,
           createNewPresentationPptx,
           isPrivacy ? createNewPdfForm : formActions,
+          ...(isPrivacy ? [] : markdownActions),
           createNewFolder,
         ]
       : [createNewFolder];
@@ -686,8 +726,10 @@ const ArticleMainButtonContent = (props) => {
     onShowSelectFileDialog,
     onShowFormRoomSelectFileDialog,
     onShowKnowledgeRoomSelectFileDialog,
-    onShowGenerateSkillDialog,
+    onCreateSkillWithAI,
     isCreateSkillWithAIAvailable,
+    isCreateSkillAvailable,
+    isCreateMarkdownAvailable,
     onUploadFileClick,
     onUploadFolderClick,
     createActionsForFormRoom,
@@ -726,8 +768,9 @@ const ArticleMainButtonContent = (props) => {
 
     // A Knowledge room with vectorization off has nothing to offer: no
     // upload, no create.
-    // Nothing is created in "AI rooms" until AI is set up on the portal.
-    if (isAiRoomsOff) visibilityValue = false;
+    // Nothing is created in "AI rooms" until AI is set up on the portal,
+    // nor in the Knowledge bases list while vectorization is off.
+    if (isAiRoomsOff || isKnowledgeCreateOff) visibilityValue = false;
 
     if (currentRoomType === RoomsType.KnowledgeRoom && !vectorizationEnabled)
       visibilityValue = false;
@@ -761,7 +804,10 @@ const ArticleMainButtonContent = (props) => {
     isDisabled = (isFrame && disableActionButton) || !contactsCanCreate;
   } else {
     isDisabled =
-      (isFrame && disableActionButton) || !security?.Create || isAiRoomsOff;
+      (isFrame && disableActionButton) ||
+      !security?.Create ||
+      isAiRoomsOff ||
+      isKnowledgeCreateOff;
   }
 
   if (showArticleLoader)
@@ -874,6 +920,7 @@ export default inject(
     peopleStore,
     filesSettingsStore,
     contextOptionsStore,
+    aiPresetsStore,
   }) => {
     const { showArticleLoader } = clientLoadingStore;
     const {
@@ -898,7 +945,6 @@ export default inject(
       selectFileFormRoomDialogVisible,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
     } = dialogsStore;
 
     const {
@@ -926,10 +972,10 @@ export default inject(
 
     const { isAdmin, isOwner, isRoomAdmin, isCollaborator } = userStore.user;
 
-    const { showWarningDialog, isWarningRoomsDialog } = currentQuotaStore;
+    const { showWarningDialog, isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
-    const { setOformFromFolderId, oformsFilter, setTemplateGalleryVisible } =
-      oformsStore;
+    const { oformsFilter } = oformsStore;
     const { mainButtonItemsList } = pluginStore;
 
     const { frameConfig, isFrame } = settingsStore;
@@ -939,6 +985,7 @@ export default inject(
     return {
       isAiRoomsOff:
         treeFoldersStore.isAiHubFolder && settingsStore.aiReady === false,
+      isAiHubFolder: treeFoldersStore.isAiHubFolder,
       setQuotaWarningDialogVisible,
       showText: settingsStore.showText,
       isMobileArticle: settingsStore.isMobileArticle,
@@ -966,7 +1013,6 @@ export default inject(
       currentRoomType,
     vectorizationEnabled,
 
-      setOformFromFolderId,
       oformsFilter,
 
       enablePlugins,
@@ -997,19 +1043,22 @@ export default inject(
       selectFileFormRoomDialogVisible,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
+      requestCreateSkill: aiPresetsStore.requestCreateSkill,
       isCreateSkillWithAIAvailable:
         contextOptionsStore.isCreateSkillWithAIAvailable,
+      isCreateSkillAvailable: contextOptionsStore.isCreateSkillAvailable,
+      isCreateMarkdownAvailable: contextOptionsStore.isCreateMarkdownAvailable,
       knowledgeUploadAccept: filesSettingsStore.knowledgeUploadAccept,
       createFoldersTree,
 
       showWarningDialog,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
 
       getContactsModel: peopleStore.contextOptionsStore.getContactsModel,
       contactsCanCreate: peopleStore.contextOptionsStore.contactsCanCreate,
       contactsTab: peopleStore.usersStore.contactsTab,
-      setTemplateGalleryVisible,
+      showTemplateGallery: contextOptionsStore.onShowTemplateGallery,
       templateGalleryAvailable,
 
       allowInvitingMembers,

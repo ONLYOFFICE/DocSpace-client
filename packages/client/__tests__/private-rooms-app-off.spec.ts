@@ -40,6 +40,7 @@ import {
   encryptedFilesHandlers,
   filesSettingsHandler,
   privateRoomListHandler,
+  privateRoomsAppOffHandlers,
   privacyroomKeysHandlers,
   roomListHandler,
   rootHandler,
@@ -48,7 +49,11 @@ import {
   TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // A standalone portal (the default settings mock) whose administrator switched
 // the E2E rooms app off.
@@ -108,7 +113,7 @@ const recordRoomsRequests = (page: Page) => {
 test.describe("Private rooms with the E2E rooms app off", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
-      rootHandler(TEST_PORT),
+      rootHandler(TEST_PORT, { withPrivateRoot: false }),
       settingsHandler(TEST_PORT, TypeSettings.Authenticated),
       selfActivationStatusHandler(TEST_PORT, null, false, true),
       capabilitiesHandler(TEST_PORT, true),
@@ -129,18 +134,98 @@ test.describe("Private rooms with the E2E rooms app off", () => {
 
     await page.goto(`${baseUrl}${ROOMS_URL}filter`);
 
-    await expect(roomLink(page, "Existing Private Room")).toBeVisible({
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
       timeout: 15000,
     });
-    await expect(roomLink(page, "Ordinary Room")).toBeVisible();
+    await expect(roomLink(page, "Existing Private Room")).toHaveCount(0);
     await expect(navItem(page, "forms")).toBeVisible();
     await expect(navItem(page, "private-rooms")).toHaveCount(0);
     for (const params of roomsRequests)
       expect(params.has("privacyFilter")).toBe(false);
 
+    // The shared Archive holds private rooms too, so its request keeps the
+    // non-private filter (RoomPrivacyFilter.NotPrivate).
+    roomsRequests.length = 0;
+    await page.goto(`${baseUrl}/rooms/archived/filter`);
+
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
+      timeout: 15000,
+    });
+    await expect(roomLink(page, "Existing Private Room")).toHaveCount(0);
+    const archiveRequests = roomsRequests.filter(
+      (params) => params.get("searchArea") === "Archive",
+    );
+    expect(archiveRequests.length).toBeGreaterThan(0);
+    for (const params of archiveRequests)
+      expect(params.get("privacyFilter")).toBe("2");
+
     await page.goto(`${baseUrl}/e2e-rooms`);
 
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
+  });
+
+  test("App off on a portal that is not standalone", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedNoStandalone),
+      privateRoomListHandler(TEST_PORT, {
+        roomId: 9700,
+        title: "Existing Private Room",
+        ordinaryRooms: [{ roomId: 9701, title: "Ordinary Room" }],
+      }),
+    );
+
+    await page.goto(`${baseUrl}${ROOMS_URL}filter`);
+
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
+      timeout: 15000,
+    });
+    await expect(roomLink(page, "Existing Private Room")).toHaveCount(0);
+    await expect(navItem(page, "private-rooms")).toHaveCount(0);
+
+    await page.goto(`${baseUrl}/e2e-rooms`);
+
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 });
+  });
+
+  test("App switched on", async ({ page, mockRequest, wsMock, baseUrl }) => {
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+    );
+    await wsMock.setupWebSocketMock();
+    mockRequest.use(
+      privateRoomListHandler(TEST_PORT, {
+        roomId: 9700,
+        title: "Existing Private Room",
+        ordinaryRooms: [{ roomId: 9701, title: "Ordinary Room" }],
+      }),
+    );
+    await page.goto(`${baseUrl}${ROOMS_URL}filter`);
+    await expect(roomLink(page, "Ordinary Room")).toBeVisible({
+      timeout: 15000,
+    });
+    await expect(navItem(page, "private-rooms")).toHaveCount(0);
+
+    // The server lists the Private root once the app is on.
+    mockRequest.use(
+      rootHandler(TEST_PORT, { privateRootNew: 2 }),
+      appsHandler(TEST_PORT),
+    );
+    wsMock.emitSocketEvent("s:change-app-enabled", {
+      id: "e2e-rooms",
+      enabled: true,
+    } as never);
+
+    const item = navItem(page, "private-rooms").locator(
+      "xpath=ancestor::li[1]",
+    );
+    await expect(item.locator(".new-items")).toHaveText("2", {
+      timeout: 15000,
+    });
+    wsMock.closeConnection();
   });
 
   test("Browser-local flag ignored", async ({ page, mockRequest, baseUrl }) => {
@@ -163,12 +248,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(navItem(page, "private-rooms")).toHaveCount(0);
   });
 
-  test("Link opened while the section is not available", async ({
+  test("App off, private room requested by id", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(
+      ...privateRoomsAppOffHandlers(TEST_PORT, { roomId: ROOM_ID }),
       ...encryptedFilesHandlers(TEST_PORT, {
         roomId: ROOM_ID,
         title: "Shared Private Room",
@@ -178,17 +264,24 @@ test.describe("Private rooms with the E2E rooms app off", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    const refused = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname.endsWith(`/files/${ROOM_ID}`) &&
+        response.status() === 404,
+      { timeout: 15000 },
+    );
+
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await expect(page).toHaveURL(
       `${baseUrl}/rooms/shared/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
-    await expect(
-      page
-        .locator('[data-testid^="table-row-"]')
-        .filter({ hasText: FILE_TITLE.replace(/\.txt$/, "") }),
-    ).toBeVisible({ timeout: 15000 });
+    await refused;
+    await expect(page.locator('[data-testid^="table-row-"]')).toHaveCount(0);
+    await expect(page.getByText(FILE_TITLE.replace(/\.txt$/, ""))).toHaveCount(
+      0,
+    );
   });
 
   test("Chooser with the app off", async ({ page, mockRequest, baseUrl }) => {
@@ -205,13 +298,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
   test("App off, no key", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15000 })
       .toBe("/profile/login");
     await expect(page.getByTestId("main-profile")).toBeVisible();
-    await expect(page.getByTestId("keys-management_tab")).toHaveCount(0);
+    await expect(page.getByTestId("encryption_tab")).toHaveCount(0);
   });
 
   test("App off, key held", async ({ page, mockRequest, baseUrl }) => {
@@ -223,13 +316,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(page.getByTestId("main-profile")).toBeVisible({
       timeout: 15000,
     });
-    await expect(page.getByTestId("keys-management_tab")).toBeVisible();
+    await expect(page.getByTestId("encryption_tab")).toBeVisible();
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
-    await expect(page.getByTestId("keys-management_tab")).toBeVisible({
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
       timeout: 15000,
     });
-    expect(new URL(page.url()).pathname).toBe("/profile/keys-management");
+    expect(new URL(page.url()).pathname).toBe("/profile/encryption");
   });
 });

@@ -34,168 +34,164 @@
  */
 
 import { useEffect } from "react";
-import { inject, observer } from "mobx-react";
-import { useTranslation } from "react-i18next";
+import { observer } from "mobx-react";
+import { Trans, useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
-import { SettingsStore } from "@docspace/shared/store/SettingsStore";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
+import { RectangleSkeleton } from "@docspace/shared/skeletons";
+import { getBrandName } from "@docspace/shared/constants/brands";
 
+import GithubLight from "PUBLIC_DIR/images/thirdparties/github.light.react.svg";
+import GithubDark from "PUBLIC_DIR/images/thirdparties/github.dark.react.svg";
+
+import {
+  getPluginHash,
+  getPluginUrl,
+  PLUGIN_SDK_PATH,
+} from "SRC_DIR/helpers/plugins/utils";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
-import PluginStore from "SRC_DIR/store/PluginStore";
-import ClientLoadingStore from "SRC_DIR/store/ClientLoadingStore";
-
-import Dropzone from "./sub-components/Dropzone";
-import PluginItem from "./sub-components/PluginItem";
-import EmptyScreen from "./sub-components/EmptyScreen";
-import ListLoader from "./sub-components/ListLoader";
-import UploadDescription from "./sub-components/UploadDescription";
-import PluginCacheWarningDialog from "./sub-components/PluginCacheWarningDialog";
-import usePluginUpload from "./hooks/usePluginUpload";
+import { getHomePageUrl } from "SRC_DIR/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/utils";
+import { useStore } from "SRC_DIR/store/useStore";
 
 import styles from "./Plugins.module.scss";
-import { PluginsProps } from "./Plugins.types";
 
-const PluginPage = ({
-  withUpload,
+const SKELETONS = ["plugin-1", "plugin-2", "plugin-3"];
 
-  pluginList,
-
-  openSettingsDialog,
-  updatePlugin,
-  addPlugin,
-
-  theme,
-  isEmptyList,
-  currentColorScheme,
-  pluginsSdkUrl,
-
-  showPortalSettingsLoader,
-}: PluginsProps) => {
+const PluginSamples = () => {
   const { t, ready } = useTranslation(["WebPlugins", "Common"]);
+  const navigate = useNavigate();
+  const { isBase } = useTheme();
 
-  const { onDrop, showCacheWarning, handleCloseCacheWarning } = usePluginUpload(
-    { addPlugin },
-  );
+  const { apiPluginSDKLink } = useStore("settingsStore");
+  const { systemPluginList, isLoaded } = useStore("pluginStore");
 
   useEffect(() => {
-    setDocumentTitle(t("Common:Plugins"));
-  }, [t]);
+    if (ready) setDocumentTitle(t("Common:Plugins"));
+  }, [ready, t]);
+
+  const renderSamples = () => {
+    if (!isLoaded)
+      return SKELETONS.map((key) => (
+        <RectangleSkeleton
+          key={key}
+          width="100%"
+          height="164px"
+          borderRadius="6px"
+        />
+      ));
+
+    return systemPluginList.map((plugin) => {
+      const homePage = getHomePageUrl(plugin.homePage);
+
+      return (
+        <div
+          key={plugin.name}
+          className={styles.pluginListItem}
+          data-testid={`plugin_sample_${plugin.name}`}
+        >
+          <div className={styles.pluginListItemInfo}>
+            <img
+              className={styles.pluginLogo}
+              src={getPluginUrl(
+                plugin.url,
+                `/assets/${plugin.image}?hash=${getPluginHash(plugin)}`,
+              )}
+              alt=""
+            />
+            <div className={styles.pluginInfoContainer}>
+              <Text>{plugin.nameLocale}</Text>
+              <Text className={styles.description}>
+                {t("Common:VersionShort")} {plugin.version}
+              </Text>
+            </div>
+          </div>
+          <Text
+            className={styles.descriptionText}
+            title={plugin.descriptionLocale}
+          >
+            {plugin.descriptionLocale}
+          </Text>
+          {homePage ? (
+            <Button
+              icon={isBase ? <GithubLight /> : <GithubDark />}
+              onClick={() => window.open(homePage, "_blank", "noopener")}
+              scale
+              label={t("GoToRepo")}
+              size={ButtonSize.small}
+              testId={`${plugin.name}_go_to_repo_button`}
+            />
+          ) : null}
+        </div>
+      );
+    });
+  };
 
   return (
-    <>
-      {showPortalSettingsLoader ||
-      (!isEmptyList && pluginList.length === 0) ||
-      !ready ? (
-        <div className={styles.container}>
-          <ListLoader withUpload={withUpload} />
-        </div>
-      ) : isEmptyList ? (
-        <div className={styles.emptyContainer}>
-          <EmptyScreen
-            t={t}
-            theme={theme}
-            onDrop={onDrop}
-            withUpload={withUpload}
-            pluginsSdkUrl={pluginsSdkUrl}
-            currentColorScheme={currentColorScheme}
-          />
-        </div>
-      ) : (
-        <div className={styles.container}>
-          {/* <Header
-            t={t}
-            currentColorScheme={currentColorScheme}
-           
-            withUpload={withUpload}
-          /> */}
-          {withUpload ? (
-            <>
-              <UploadDescription
-                t={t}
-                pluginsSdkUrl={pluginsSdkUrl}
-                currentColorScheme={currentColorScheme}
+    <div className={styles.container}>
+      <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+        {t("ExpandFunctionality")}
+      </Text>
+      <Text
+        className={styles.description}
+        fontSize="13px"
+        fontWeight={400}
+        lineHeight="20px"
+      >
+        <Trans
+          ns="WebPlugins"
+          t={t}
+          i18nKey="PluginSDKDescription"
+          values={{ github: getBrandName("GitHub") }}
+          components={{ 1: <span /> }}
+        />
+      </Text>
+      <Text
+        className={styles.description}
+        fontSize="13px"
+        fontWeight={400}
+        lineHeight="20px"
+      >
+        <Trans
+          ns="WebPlugins"
+          t={t}
+          i18nKey="PluginSDKInstruction"
+          components={{
+            1: (
+              <Link
+                type={LinkType.page}
+                target={LinkTarget.blank}
+                href={apiPluginSDKLink}
+                tag="a"
+                color="accent"
+                isHovered
+                dataTestId="read_instructions_link"
               />
-              <Dropzone
-                onDrop={onDrop}
-                isDisabled={!withUpload}
-                isLoading={false}
-                dataTestId="upload_plugin_dropzone"
-              />
-              <PluginCacheWarningDialog
-                visible={showCacheWarning}
-                onClose={handleCloseCacheWarning}
-              />
-            </>
-          ) : null}
-          <div className={styles.pluginListContainer}>
-            {pluginList.map((plugin) => (
-              <PluginItem
-                key={`plugin-${plugin.name}-${plugin.version}`}
-                openSettingsDialog={openSettingsDialog}
-                updatePlugin={updatePlugin}
-                theme={theme}
-                dataTestId={`plugin_${plugin.name}`}
-                {...plugin}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </>
+            ),
+          }}
+        />
+      </Text>
+      <Button
+        className={styles.pluginSdkButton}
+        label={t("Common:GoToSection", { sectionName: t("PluginSDK") })}
+        size={ButtonSize.small}
+        primary
+        onClick={() => navigate(PLUGIN_SDK_PATH)}
+        testId="plugin_sdk_page_button"
+      />
+      {!isLoaded || systemPluginList.length ? (
+        <>
+          <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+            {t("PluginSamples")}
+          </Text>
+          <div className={styles.pluginList}>{renderSamples()}</div>
+        </>
+      ) : null}
+    </div>
   );
 };
 
-export default inject(
-  ({
-    settingsStore,
-    pluginStore,
-    clientLoadingStore,
-  }: {
-    settingsStore: SettingsStore;
-    pluginStore: PluginStore;
-    clientLoadingStore: ClientLoadingStore;
-  }) => {
-    const { pluginOptions, currentColorScheme, theme, pluginsSdkUrl } =
-      settingsStore;
-
-    const { showPortalSettingsLoader } = clientLoadingStore;
-
-    const withUpload = pluginOptions.upload;
-
-    const {
-      pluginList,
-      updatePlugin,
-      updatePlugins,
-      setCurrentSettingsDialogPlugin,
-      setSettingsPluginDialogVisible,
-
-      addPlugin,
-
-      isEmptyList,
-    } = pluginStore;
-
-    const openSettingsDialog = (pluginName: string) => {
-      setSettingsPluginDialogVisible(true);
-      setCurrentSettingsDialogPlugin({ pluginName });
-    };
-
-    return {
-      withUpload,
-
-      pluginList,
-
-      updatePlugin,
-      updatePlugins,
-
-      openSettingsDialog,
-
-      addPlugin,
-
-      currentColorScheme,
-      theme,
-      isEmptyList,
-      pluginsSdkUrl,
-
-      showPortalSettingsLoader,
-    };
-  },
-)(observer(PluginPage));
+export default observer(PluginSamples);

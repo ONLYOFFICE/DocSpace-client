@@ -34,7 +34,8 @@
  */
 
 import { makeAutoObservable, observable, runInAction } from "mobx";
-import axios from "axios";
+
+import { getAiPluginAgentAvailable } from "@docspace/shared/api/ai/pluginAgent";
 import cloneDeep from "lodash/cloneDeep";
 
 import type React from "react";
@@ -48,6 +49,7 @@ import type {
   IModalDialog,
   TSelector,
   IMediaViewer,
+  IHtmlFrame,
   IFloatingOperationsButton,
 } from "@onlyoffice/docspace-plugin-sdk";
 
@@ -62,7 +64,10 @@ import type {
   TFileSecurity,
   TFolderSecurity,
 } from "@docspace/shared/api/files/types";
-import type { TAPIPlugin } from "@docspace/shared/api/plugins/types";
+import type {
+  TAPIPlugin,
+  TMemberPlugin,
+} from "@docspace/shared/api/plugins/types";
 
 import type { TTranslation } from "@docspace/shared/types";
 import { LANGUAGE } from "@docspace/shared/constants";
@@ -95,6 +100,10 @@ import type {
   IArticleButtonItemClient,
   IArticleNavigationItem,
   IArticleNavigationItemClient,
+  IDashboardWidgetItemClient,
+  IArticleWidgetItemClient,
+  IProfileTabItemClient,
+  IProfileFieldItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -104,16 +113,34 @@ import type {
   TMessageActionsParams,
 } from "SRC_DIR/helpers/plugins/types";
 
-import { getPluginUrl, messageActions } from "../helpers/plugins/utils";
+import {
+  getPluginHash,
+  getPluginUrl,
+  messageActions,
+  PLUGIN_WAIT_MS,
+  settleWithin,
+} from "../helpers/plugins/utils";
 import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
-import { matchesUserRole } from "../helpers/plugins/roles";
+import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
+import {
+  clashesWith,
+  getPluginLoadKey,
+  hasCspDomains,
+  isUserPlugin,
+  type TSettingsDialogRequest,
+} from "../helpers/plugins/personal";
+import { getLocalizedText } from "../helpers/plugins/locale";
+import {
+  isSupersededPluginItem,
+  MARKDOWN_EXTENSION,
+} from "../helpers/plugins/markdown";
 import { createPluginApi } from "../helpers/plugins/react/api";
 import {
   createModuleEvents,
   releaseModuleEvents,
   setModuleEventDispatcher,
 } from "../helpers/plugins/react/socket";
-import type { RoomsType } from "@docspace/shared/enums";
+import { DeviceType, type RoomsType } from "@docspace/shared/enums";
 import { pluginRoomTypes, toCurrentUser } from "../helpers/plugins/react/utils";
 import {
   PluginFileType,
@@ -139,6 +166,20 @@ const prefix = window.ClientConfig?.api?.prefix || apiPrefix;
 // One client for every plugin: it holds no per-plugin state, and a plugin that
 // lists `api` in a dependency array must not see a new object on every render.
 const pluginApi = createPluginApi();
+
+// Plugins load in parallel and each adds its items once its bundle has loaded, so a map holds them in the order the
+// downloads happened to finish - a different order after every reload. Sorting by plugin name gives a stable order
+// that an administrator can arrange by naming the plugins (numeric parts compare as numbers); the sort is stable,
+// so the items of one plugin keep the order the plugin gave them.
+const listByPluginName = <T extends { pluginName: string }>(
+  items: Map<string, T>,
+) =>
+  Array.from(items, ([key, value]) => ({ key, value: { ...value } })).sort(
+    (a, b) =>
+      a.value.pluginName.localeCompare(b.value.pluginName, "en", {
+        numeric: true,
+      }),
+  );
 
 type TDispatchMessage = Pick<
   TMessageActionsParams,
@@ -178,15 +219,25 @@ class PluginStore {
 
   articleNavigationItems: Map<string, IArticleNavigationItemClient> = new Map();
 
+  dashboardWidgetItems: Map<string, IDashboardWidgetItemClient> = new Map();
+
+  articleWidgetItems: Map<string, IArticleWidgetItemClient> = new Map();
+
+  profileTabItems: Map<string, IProfileTabItemClient> = new Map();
+
+  profileFieldItems: Map<string, IProfileFieldItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
 
   isLoaded = false;
 
+  isPersonalLoaded = false;
+
   settingsPluginDialogVisible = false;
 
-  currentSettingsDialogPlugin: null | { pluginName: string } = null;
+  currentSettingsDialogPlugin: null | TSettingsDialogRequest = null;
 
   pluginDialogVisible = false;
 
@@ -203,9 +254,50 @@ class PluginStore {
 
   deletePluginDialogVisible = false;
 
-  deletePluginDialogProps: null | { pluginName: string } = null;
+  deletePluginDialogProps: null | {
+    pluginName: string;
+    personal?: boolean;
+    member?: boolean;
+    userId?: string;
+    userName?: string;
+    pluginTitle?: string;
+  } = null;
 
-  isEmptyList = false;
+  personalPlugins: TAPIPlugin[] = [];
+
+  usersPlugins: TMemberPlugin[] = [];
+
+  isUsersPluginsLoaded = false;
+
+  reloadRequiredPlugins: string[] = [];
+
+  pendingPersonalUploads = 0;
+
+  personalReads = 0;
+
+  appliedPersonalRead = 0;
+
+  usersPluginsVersion = 0;
+
+  usersPluginsReads = 0;
+
+  deferredPersonalChanges = new Set<string>();
+
+  personalChanges: Promise<void> = Promise.resolve();
+
+  personalEpoch = 0;
+
+  activatingPlugins = new Set<string>();
+
+  restartingPlugins = new Set<string>();
+
+  /**
+   * The AI chat can build a plugin for the user (the server's plugin agent
+   * is set up and offered to them); false until the plugins page has asked.
+   */
+  aiPluginAgentAvailable = false;
+
+  aiPluginAgentChecked = false;
 
   needPageReload = false;
 
@@ -241,9 +333,23 @@ class PluginStore {
       this.dispatchMessage({ message, pluginName }),
     );
 
-    makeAutoObservable(this, {
+    makeAutoObservable<this, "pluginLoads">(this, {
+      pluginLoads: false,
       reactPluginModalState: observable.ref,
       reactSettingsSaveButtonState: observable.ref,
+      articleWidgetItems: observable.shallow,
+      profileTabItems: observable.shallow,
+      profileFieldItems: observable.shallow,
+      pendingPersonalUploads: false,
+      personalReads: false,
+      appliedPersonalRead: false,
+      usersPluginsVersion: false,
+      usersPluginsReads: false,
+      deferredPersonalChanges: false,
+      personalChanges: false,
+      personalEpoch: false,
+      activatingPlugins: false,
+      restartingPlugins: false,
     });
 
     // Subscribe to plugin state changes via WebSocket
@@ -259,18 +365,333 @@ class PluginStore {
       SocketEvents.ChangeWebPlugin,
       this.handlePluginStateChange,
     );
+
+    SocketHelper?.on(
+      SocketEvents.ChangePersonalWebPlugin,
+      this.handlePersonalPluginStateChange,
+    );
   };
 
-  handlePluginStateChange = (data: TChangeWebPluginData) => {
+  private enqueue = (
+    work: () => unknown,
+    failure: string,
+    ms = PLUGIN_WAIT_MS,
+  ) => {
+    this.personalChanges = this.personalChanges
+      .then(() => {
+        this.personalEpoch += 1;
+
+        return settleWithin(Promise.resolve(work()), ms);
+      })
+      .catch((e) => {
+        console.error(failure, e);
+      });
+
+    return this.personalChanges;
+  };
+
+  handlePersonalPluginStateChange = ({
+    webPluginName,
+  }: TChangeWebPluginData) => {
+    if (!this.isInit) return this.personalChanges;
+
+    if (this.pendingPersonalUploads) {
+      this.deferredPersonalChanges.add(webPluginName);
+
+      return this.personalChanges;
+    }
+
+    return this.queuePersonalChange(webPluginName);
+  };
+
+  private queuePersonalChange = (name: string, retried = false) =>
+    this.enqueue(
+      () => this.applyPersonalChange(name, retried),
+      `[Plugin: ${name}] Personal plugin change failed:`,
+    );
+
+  private finishPersonalUpload = () => {
+    this.pendingPersonalUploads -= 1;
+
+    if (this.pendingPersonalUploads) return;
+
+    const names = [...this.deferredPersonalChanges];
+
+    this.deferredPersonalChanges.clear();
+
+    for (const name of names) this.queuePersonalChange(name);
+  };
+
+  private applyPersonalChange = async (name: string, retried = false) => {
+    if (this.settingsStore.pluginOptions?.personal === false) {
+      runInAction(() => {
+        this.personalPlugins = [];
+      });
+
+      await this.syncPersonalPlugin(name);
+      return;
+    }
+
+    const read = await this.fetchPersonalPlugins(false);
+
+    if (read === "superseded") {
+      this.queuePersonalChange(name, retried);
+      return;
+    }
+
+    if (read === "failed") {
+      if (!retried)
+        setTimeout(() => this.queuePersonalChange(name, true), PLUGIN_WAIT_MS);
+
+      return;
+    }
+
+    if (this.pendingPersonalUploads) {
+      this.deferredPersonalChanges.add(name);
+      return;
+    }
+
+    await this.syncSessionCsp(
+      this.personalPlugins.filter((p) => p.name === name),
+    );
+
+    await this.syncPersonalPlugin(name);
+  };
+
+  private syncSessionCsp = async (plugins: TAPIPlugin[]) => {
+    const needsCsp = plugins.some(
+      (own) =>
+        own.enabled &&
+        hasCspDomains(own) &&
+        !this.reloadRequiredPlugins.includes(own.name) &&
+        !this.plugins.some(
+          (p) =>
+            p.personal && p.name === own.name && p.enabled && p.url === own.url,
+        ),
+    );
+
+    if (!needsCsp) return;
+
+    try {
+      await api.plugins.getPlugins(null);
+    } catch (e) {
+      console.error("[Plugins] Session CSP sync failed:", e);
+    }
+  };
+
+  private syncPersonalPlugin = async (name: string) => {
+    const epoch = this.personalEpoch;
+
+    await this.applyPersonalState(name);
+
+    if (epoch !== this.personalEpoch) this.queuePersonalChange(name);
+  };
+
+  private applyPersonalState = async (name: string): Promise<void> => {
+    const loadKey = getPluginLoadKey(name, true);
+    const running = this.pluginLoads.get(loadKey);
+
+    if (running) {
+      await running.catch(() => undefined);
+
+      return this.applyPersonalState(name);
+    }
+
+    const loaded = this.plugins.find((p) => p.personal && p.name === name);
+    const own = this.personalPlugins.find((p) => p.name === name);
+
+    if (!own) {
+      if (!loaded) return;
+
+      if (loaded.enabled) await this.deactivatePlugin(name);
+
+      runInAction(() => {
+        this.plugins = this.plugins.filter((p) => p !== loaded);
+      });
+
+      return;
+    }
+
+    if (!own.enabled && loaded) {
+      if (loaded.enabled) await this.deactivatePlugin(name);
+
+      return;
+    }
+
+    if (
+      this.isNotPaidPeriod ||
+      this.plugins.some((p) => !p.personal && clashesWith(own, p))
+    )
+      return;
+
+    if (!own.enabled) {
+      await this.trackPluginLoad(loadKey, this.loadPlugin(own, true)).catch(
+        (e) => {
+          console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
+        },
+      );
+
+      return;
+    }
+
+    if (loaded && loaded.url === own.url) {
+      if (loaded.settings !== own.settings) {
+        runInAction(() => {
+          loaded.settings = own.settings;
+        });
+
+        if (loaded.enabled && loaded.scopes.includes(PluginScopes.Settings)) {
+          loaded.setAdminPluginSettingsValue?.(own.settings || null);
+          this.updatePluginStatus(name);
+        }
+      }
+
+      if (!loaded.enabled) await this.activatePlugin(name);
+      return;
+    }
+
+    try {
+      await this.trackPluginLoad(loadKey, this.loadPlugin(own));
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
+
+      this.setInitError(name, toPluginError(e), true);
+    }
+
+    this.markReloadRequired(own);
+  };
+
+  private applyLocalPersonalChange = (
+    update: (plugins: TAPIPlugin[]) => TAPIPlugin[],
+  ) => {
+    runInAction(() => {
+      this.personalPlugins = update(this.personalPlugins);
+    });
+
+    this.personalReads += 1;
+    this.appliedPersonalRead = this.personalReads;
+  };
+
+  private markReloadRequired = (
+    plugin: Pick<TAPIPlugin, "name" | "personal" | "cspDomains">,
+  ) => {
+    if (
+      !plugin.personal ||
+      !hasCspDomains(plugin) ||
+      this.reloadRequiredPlugins.includes(plugin.name)
+    )
+      return;
+
+    runInAction(() => {
+      this.reloadRequiredPlugins = [...this.reloadRequiredPlugins, plugin.name];
+    });
+  };
+
+  private loadPlugin = async (plugin: TAPIPlugin, fromList?: boolean) => {
+    if (plugin.runtime === "module") await this.initModulePlugin(plugin);
+    else await this.initPlugin(plugin, undefined, fromList);
+  };
+
+  // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
+  // one made outside this tab (another session, an AI agent calling the API). A plugin this tab holds is only switched
+  // on or off, and dropped when a switch-off turns out to be its deletion; one it does not hold yet, and is not loading
+  // already, is read from the portal and loaded.
+  handlePluginStateChange = async (data: TChangeWebPluginData) => {
     const { webPluginName, enabled } = data;
 
-    const plugin = this.plugins.find((p) => p.name === webPluginName);
+    const plugin = this.plugins.find(
+      (p) => p.name === webPluginName && !p.personal,
+    );
 
-    if (!plugin || plugin.enabled === enabled) return;
+    if (plugin) {
+      if (plugin.enabled !== enabled)
+        await (enabled
+          ? this.activatePlugin(webPluginName)
+          : this.deactivatePlugin(webPluginName));
 
-    return enabled
-      ? this.activatePlugin(webPluginName)
-      : this.deactivatePlugin(webPluginName);
+      if (!enabled) await this.dropDeletedPortalPlugin(plugin);
+
+      return;
+    }
+
+    const loadKey = getPluginLoadKey(webPluginName, false);
+
+    // already being loaded - by addPlugin or updatePlugins of this tab, or by an earlier event
+    if (!enabled || this.isNotPaidPeriod || this.pluginLoads.has(loadKey))
+      return;
+
+    await this.trackPluginLoad(
+      loadKey,
+      this.loadPluginFromPortal(webPluginName),
+    );
+  };
+
+  // load key (the name, or the name of a personal plugin under its own prefix) -> the load in progress, so the socket
+  // event, an upload in this tab and a list refresh never load one plugin twice (a second load appends a second script
+  // to the frame and registers its items again). An entry lives only while its load runs.
+  private pluginLoads = new Map<string, Promise<unknown>>();
+
+  private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
+    this.pluginLoads.set(name, load);
+
+    try {
+      return await load;
+    } finally {
+      this.pluginLoads.delete(name);
+    }
+  };
+
+  private dropDeletedPortalPlugin = async (plugin: TPlugin) => {
+    try {
+      await api.plugins.getPlugin(plugin.name);
+
+      return;
+    } catch (e) {
+      if ((e as { response?: { status?: number } })?.response?.status !== 404)
+        return;
+    }
+
+    if (plugin.enabled || !this.plugins.includes(plugin)) return;
+
+    runInAction(() => {
+      this.plugins = this.plugins.filter((p) => p !== plugin);
+    });
+
+    if (
+      this.settingsStore.pluginOptions?.personal === false ||
+      this.userStore.user?.isVisitor
+    )
+      return;
+
+    await this.enqueue(async () => {
+      if ((await this.fetchPersonalPlugins(false)) === "failed") return;
+
+      for (const own of this.personalPlugins)
+        if (clashesWith(own, plugin)) this.queuePersonalChange(own.name);
+    }, `[Plugin: ${plugin.name}] Personal plugin change failed:`);
+  };
+
+  private loadPluginFromPortal = async (name: string) => {
+    try {
+      const apiPlugin = await api.plugins.getPlugin(name);
+
+      // disabled meanwhile, or loaded by a list refresh while the request was out
+      if (
+        !apiPlugin?.enabled ||
+        this.plugins.some((p) => p.name === name && !p.personal)
+      )
+        return;
+
+      this.setNeedPageReload(true);
+
+      if (apiPlugin.runtime === "module") {
+        await this.initModulePlugin(apiPlugin);
+      } else {
+        await this.initPlugin(apiPlugin);
+      }
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Failed to load the plugin:`, e);
+    }
   };
 
   dispatchMessage = ({
@@ -299,6 +720,10 @@ class PluginStore {
       updateEventListenerItems: this.updateEventListenerItems,
       updateArticleButtonItems: this.updateArticleButtonItems,
       updateArticleNavigationItems: this.updateArticleNavigationItems,
+      updateDashboardWidgetItems: this.updateDashboardWidgetItems,
+      updateArticleWidgetItem: this.updateArticleWidgetItem,
+      updateProfileTabItems: this.updateProfileTabItems,
+      updateProfileFieldItems: this.updateProfileFieldItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -311,7 +736,14 @@ class PluginStore {
       setPluginMediaViewerProps: this.setPluginMediaViewerProps,
       setReactPluginModalState: this.setReactPluginModalState,
       reactPluginCurrentFile: currentFile,
+      closeMobileArticle: this.closeMobileArticle,
     });
+  };
+
+  closeMobileArticle = () => {
+    if (this.settingsStore.currentDeviceType === DeviceType.mobile) {
+      this.settingsStore.setArticleOpen(false);
+    }
   };
 
   setReactPluginModalState = (
@@ -331,11 +763,16 @@ class PluginStore {
     this.needPageReload = value;
   };
 
-  setIsEmptyList = (value: boolean) => {
-    this.isEmptyList = value;
+  /** Asks the AI service whether it offers the user its plugin agent. */
+  checkAiPluginAgent = async () => {
+    const available = await getAiPluginAgentAvailable();
+    runInAction(() => {
+      this.aiPluginAgentAvailable = available;
+      this.aiPluginAgentChecked = true;
+    });
   };
 
-  setCurrentSettingsDialogPlugin = (value: null | { pluginName: string }) => {
+  setCurrentSettingsDialogPlugin = (value: null | TSettingsDialogRequest) => {
     this.currentSettingsDialogPlugin = value;
     this.reactSettingsSaveButtonState = null;
   };
@@ -364,7 +801,7 @@ class PluginStore {
     this.deletePluginDialogVisible = value;
   };
 
-  setDeletePluginDialogProps = (value: null | { pluginName: string }) => {
+  setDeletePluginDialogProps = (value: PluginStore["deletePluginDialogProps"]) => {
     this.deletePluginDialogProps = value;
   };
 
@@ -439,6 +876,10 @@ class PluginStore {
     this.isLoaded = isLoaded;
   };
 
+  setIsPersonalLoaded = (isPersonalLoaded: boolean) => {
+    this.isPersonalLoaded = isPersonalLoaded;
+  };
+
   initPlugins = async () => {
     if (this.isNotPaidPeriod) {
       this.setIsLoaded(true);
@@ -461,35 +902,55 @@ class PluginStore {
     this.setIsInit(true);
   };
 
-  updatePlugins = async (fromList?: boolean) => {
+  updatePlugins = (fromList?: boolean) => {
     if (this.isNotPaidPeriod) {
       this.setIsLoaded(true);
-      return;
+      return Promise.resolve();
     }
 
-    const abortController = new AbortController();
-    this.settingsStore.addAbortControllers(abortController);
+    this.setIsLoaded(false);
+
+    return this.enqueue(
+      () => this.loadPluginList(fromList),
+      "[Plugins] Plugin list load failed:",
+      PLUGIN_WAIT_MS * 2,
+    );
+  };
+
+  private loadPluginList = async (fromList?: boolean) => {
+    const epoch = this.personalEpoch;
+
+    this.setIsLoaded(false);
 
     try {
-      this.plugins = [];
+      runInAction(() => {
+        this.plugins = [];
+      });
 
-      const plugins = await api.plugins.getPlugins(
-        null,
-        abortController.signal,
-      );
+      const plugins = await api.plugins.getPlugins(null);
 
-      this.setIsEmptyList(plugins.length === 0);
       await Promise.allSettled(
-        plugins.map((plugin) =>
-          plugin.runtime === "module"
-            ? this.initModulePlugin(plugin)
-            : this.initPlugin(plugin, undefined, fromList),
-        ),
+        plugins.map((plugin) => {
+          // the list was cleared above: a plugin in it now was loaded meanwhile by the socket event, and one the
+          // event is loading right now is waited for - neither is loaded a second time
+          if (this.plugins.some((p) => p.name === plugin.name))
+            return Promise.resolve();
+
+          const loadKey = getPluginLoadKey(plugin.name, plugin.personal);
+
+          return settleWithin(
+            this.pluginLoads.get(loadKey) ??
+              this.trackPluginLoad(loadKey, this.loadPlugin(plugin, fromList)),
+          );
+        }),
       );
-    } catch (e) {
-      if (axios.isCancel(e)) {
-        return;
+
+      if (epoch !== this.personalEpoch) {
+        for (const plugin of this.plugins.filter((p) => p.personal)) {
+          this.queuePersonalChange(plugin.name);
+        }
       }
+    } catch (e) {
       console.log(e);
     } finally {
       this.setIsLoaded(true);
@@ -517,32 +978,144 @@ class PluginStore {
     return true;
   };
 
-  checkPluginCacheWarning = (plugin: TAPIPlugin) => {
-    return this.plugins.some(
-      (p) => p.name === plugin.name && p.version === plugin.version,
-    );
+  setIsUsersPluginsLoaded = (isUsersPluginsLoaded: boolean) => {
+    if (!isUsersPluginsLoaded) this.usersPluginsVersion += 1;
+
+    this.isUsersPluginsLoaded = isUsersPluginsLoaded;
   };
 
-  addPlugin = async (data: FormData) => {
+  private setUsersPlugins = (plugins: TMemberPlugin[]) => {
+    const reading = this.usersPluginsReads > 0;
+
+    this.usersPluginsVersion += 1;
+    this.usersPlugins = plugins;
+
+    if (reading) this.fetchUsersPlugins(false);
+  };
+
+  fetchUsersPlugins = async (notifyError = true) => {
+    this.usersPluginsVersion += 1;
+
+    const version = this.usersPluginsVersion;
+
+    this.usersPluginsReads += 1;
+
     try {
-      const plugin = await api.plugins.addPlugin(data);
+      const plugins = await api.plugins.getMembersPlugins();
+
+      if (version === this.usersPluginsVersion)
+        runInAction(() => {
+          this.usersPlugins = plugins;
+          this.isUsersPluginsLoaded = true;
+        });
+    } catch (e) {
+      if (notifyError) toastr.error(e as TData);
+
+      if (version === this.usersPluginsVersion)
+        runInAction(() => {
+          this.isUsersPluginsLoaded = true;
+        });
+    } finally {
+      this.usersPluginsReads -= 1;
+    }
+  };
+
+  updateUserPlugin = async (
+    userId: string,
+    name: string,
+    enabled: boolean,
+    t?: TTranslation,
+  ) => {
+    try {
+      await api.plugins.updateMemberPlugin(userId, name, enabled);
+
+      runInAction(() => {
+        this.setUsersPlugins(
+          this.usersPlugins.map((p) =>
+            isUserPlugin(p, userId, name) ? { ...p, enabled } : p,
+          ),
+        );
+      });
+
+      if (t)
+        toastr.success(
+          enabled ? t("Common:PluginEnabled") : t("Common:PluginDisabled"),
+        );
+    } catch (e) {
+      toastr.error(e as TData);
+
+      await this.fetchUsersPlugins(false);
+    }
+  };
+
+  deleteUserPlugin = async (userId: string, name: string, t: TTranslation) => {
+    try {
+      await api.plugins.deleteMemberPlugin(userId, name);
+
+      runInAction(() => {
+        this.setUsersPlugins(
+          this.usersPlugins.filter((p) => !isUserPlugin(p, userId, name)),
+        );
+      });
+
+      toastr.success(t("PluginDeletedSuccessfully"));
+    } catch (e) {
+      toastr.error(e as TData);
+
+      await this.fetchUsersPlugins(false);
+    }
+  };
+
+  fetchPersonalPlugins = async (notifyError = true) => {
+    this.personalReads += 1;
+
+    const read = this.personalReads;
+
+    try {
+      const plugins = await api.plugins.getPersonalPlugins();
+
+      if (read <= this.appliedPersonalRead) return "superseded";
+
+      this.appliedPersonalRead = read;
+
+      runInAction(() => {
+        this.personalPlugins = plugins;
+      });
+
+      return "applied";
+    } catch (e) {
+      console.error("[Plugins] Reading the personal plugins failed:", e);
+
+      if (notifyError) toastr.error(e as TData);
+
+      return "failed";
+    } finally {
+      this.setIsPersonalLoaded(true);
+    }
+  };
+
+  addPlugin = async (data: FormData, personal = false) => {
+    if (personal) this.pendingPersonalUploads += 1;
+
+    try {
+      const plugin = await api.plugins.addPlugin(data, personal);
 
       const isPluginCompatible = this.checkPluginCompatibility(
         plugin.minDocSpaceVersion,
       );
 
-      const isPluginInCache = this.checkPluginCacheWarning(plugin);
-
-      this.setNeedPageReload(true);
+      if (!personal) this.setNeedPageReload(true);
 
       let thrownInitError: TPluginError | undefined;
 
       try {
-        if (plugin.runtime === "module") {
-          await this.initModulePlugin(plugin);
-        } else {
-          await this.initPlugin(plugin);
-        }
+        const loadKey = getPluginLoadKey(plugin.name, personal);
+
+        // the portal's change-web-plugin event may have come first and already be loading this plugin
+        await settleWithin(
+          this.pluginLoads.get(loadKey) ??
+            this.trackPluginLoad(loadKey, this.loadPlugin(plugin)),
+        );
       } catch (e) {
         console.error(
           `[Plugin: ${plugin.name}] Plugin initialization failed:`,
@@ -552,38 +1125,70 @@ class PluginStore {
         thrownInitError = toPluginError(e);
       }
 
-      const storedPlugin = this.plugins.find((p) => p.name === plugin.name);
+      if (personal) this.fetchPersonalPlugins(false);
+
+      this.markReloadRequired(plugin);
+
+      const storedPlugin = this.plugins.find(
+        (p) => p.name === plugin.name && !!p.personal === personal,
+      );
 
       return {
         isPluginCompatible,
-        isPluginInCache,
         loadError: storedPlugin?.loadError,
         initError: storedPlugin?.initError ?? thrownInitError,
+        needsReload: this.reloadRequiredPlugins.includes(plugin.name),
       };
     } catch (e) {
       toastr.error(e as TData);
+
+      if (personal) this.fetchPersonalPlugins(false);
+    } finally {
+      if (personal) this.finishPersonalUpload();
     }
   };
 
-  uninstallPlugin = async (name: string, t: TTranslation) => {
-    const pluginIdx = this.plugins.findIndex((p) => p.name === name);
-
+  uninstallPlugin = async (name: string, t: TTranslation, personal = false) => {
     try {
-      await api.plugins.deletePlugin(name);
+      await api.plugins.deletePlugin(name, personal);
 
-      this.deactivatePlugin(name);
+      const pluginIdx = this.plugins.findIndex(
+        (p) => p.name === name && !!p.personal === personal,
+      );
+      const removed = pluginIdx === -1 ? undefined : this.plugins[pluginIdx];
 
       if (pluginIdx !== -1) {
+        this.deactivatePlugin(name);
+
         runInAction(() => {
           this.plugins.splice(pluginIdx, 1);
-
-          if (this.plugins.length === 0) this.setIsEmptyList(true);
         });
       }
+
+      if (personal) {
+        this.applyLocalPersonalChange((plugins) =>
+          plugins.filter((p) => p.name !== name),
+        );
+
+        this.fetchPersonalPlugins(false);
+      } else {
+        this.personalPlugins
+          .filter((own) =>
+            removed
+              ? clashesWith(own, removed)
+              : own.name.toLowerCase() === name.toLowerCase(),
+          )
+          .forEach((own) => {
+            this.queuePersonalChange(own.name);
+          });
+      }
+
       toastr.success(t("PluginDeletedSuccessfully"));
     } catch (e) {
       toastr.error(e as TData);
       console.log(e);
+
+      if (personal) this.fetchPersonalPlugins(false);
     }
   };
 
@@ -594,11 +1199,17 @@ class PluginStore {
 
     const language = plugin.getLanguage?.() ?? currentLanguage;
 
-    plugin.nameLocale = plugin.nameLocaleMap?.[language] || plugin.name;
+    plugin.nameLocale = getLocalizedText(
+      plugin.nameLocaleMap,
+      language,
+      plugin.name,
+    );
 
-    plugin.descriptionLocale =
-      plugin.descriptionLocaleMap?.[language] ||
-      plugin.description;
+    plugin.descriptionLocale = getLocalizedText(
+      plugin.descriptionLocaleMap,
+      language,
+      plugin.description,
+    );
   };
 
   initPlugin = (
@@ -682,7 +1293,7 @@ class PluginStore {
             error,
           );
 
-          this.setInitError(plugin.name, toPluginError(error));
+          this.setInitError(plugin.name, toPluginError(error), plugin.personal);
 
           reject(error);
         }
@@ -784,6 +1395,22 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ArticleNavigation)) {
       this.updateArticleNavigationItems(name);
     }
+
+    if (scopes.includes(PluginScopes.DashboardWidget)) {
+      this.updateDashboardWidgetItems(name);
+    }
+
+    if (scopes.includes(PluginScopes.ArticleWidget)) {
+      this.updateArticleWidgetItem(name);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileTab)) {
+      this.updateProfileTabItems(name);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileField)) {
+      this.updateProfileFieldItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -821,19 +1448,76 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ArticleNavigation)) {
       this.deactivateArticleNavigationItems(plugin);
     }
+
+    if (scopes.includes(PluginScopes.DashboardWidget)) {
+      this.deactivateDashboardWidgetItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.ArticleWidget)) {
+      this.articleWidgetItems.delete(plugin.name);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileTab)) {
+      this.deactivateProfileTabItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.ProfileField)) {
+      this.deactivateProfileFieldItems(plugin);
+    }
+  };
+
+  private unloadShadowedPersonalPlugins = (plugin: TPlugin) => {
+    const shadowed = this.plugins.filter(
+      (p) => p.personal && clashesWith(p, plugin),
+    );
+
+    if (!shadowed.length) return;
+
+    shadowed.forEach((p) => {
+      p.enabled = false;
+      this.uninstallPluginCss(p);
+      this.unregisterPluginItems(p);
+      releaseModuleEvents(p.name);
+    });
+
+    runInAction(() => {
+      this.plugins = this.plugins.filter((p) => !shadowed.includes(p));
+      this.reloadRequiredPlugins = this.reloadRequiredPlugins.filter(
+        (name) => !shadowed.some((p) => p.name === name),
+      );
+    });
   };
 
   private addToPluginList = (plugin: TPlugin) => {
-    const idx = this.plugins.findIndex((p) => p.name === plugin.name);
+    if (!plugin.personal) {
+      this.unloadShadowedPersonalPlugins(plugin);
+    } else if (this.plugins.some((p) => !p.personal && clashesWith(plugin, p))) {
+      return plugin;
+    }
+
+    const idx = this.plugins.findIndex(
+      (p) => p.name === plugin.name && !!p.personal === !!plugin.personal,
+    );
 
     if (idx === -1) {
       runInAction(() => {
         this.plugins = [plugin, ...this.plugins];
       });
 
-      this.setIsEmptyList(false);
-
       return this.plugins[0];
+    }
+
+    const previous = this.plugins[idx];
+
+    if (previous !== plugin && previous.enabled) {
+      try {
+        this.uninstallPluginCss(previous);
+        this.unregisterPluginItems(previous);
+      } catch (e) {
+        console.error(`[Plugin: ${plugin.name}] Failed to unregister:`, e);
+      } finally {
+        releaseModuleEvents(previous.name);
+      }
     }
 
     runInAction(() => {
@@ -846,8 +1530,11 @@ class PluginStore {
   private setInitError = (
     name: string,
     initError: TPluginError | undefined,
+    personal: boolean | undefined,
   ) => {
-    const idx = this.plugins.findIndex((p) => p.name === name);
+    const idx = this.plugins.findIndex(
+      (p) => p.name === name && !!p.personal === !!personal,
+    );
 
     if (idx === -1) return;
 
@@ -873,7 +1560,9 @@ class PluginStore {
       loadError: error,
     } as unknown as TPlugin;
 
-    const previous = this.plugins.find((p) => p.name === plugin.name);
+    const previous = this.plugins.find(
+      (p) => p.name === plugin.name && !!p.personal === !!plugin.personal,
+    );
 
     if (previous) {
       try {
@@ -896,6 +1585,8 @@ class PluginStore {
     addToList = true,
   ) => {
     const storedPlugin = addToList ? this.addToPluginList(plugin) : plugin;
+
+    if (addToList && !this.plugins.includes(storedPlugin)) return storedPlugin;
 
     this.initLocalePlugin(storedPlugin);
 
@@ -930,7 +1621,7 @@ class PluginStore {
       this.updatePluginStatus(name);
     }
 
-    if (plugin.status === PluginStatus.hide) return;
+    if (!plugin.enabled || plugin.status === PluginStatus.hide) return;
 
     this.installPluginCss(plugin);
 
@@ -959,12 +1650,22 @@ class PluginStore {
         name,
         currentStatus,
         currentSettings,
+        oldPlugin?.personal,
       );
 
       if (oldPlugin)
         runInAction(() => {
           oldPlugin.settings = currentSettings;
         });
+
+      if (oldPlugin?.personal)
+        this.applyLocalPersonalChange((plugins) =>
+          plugins.map((p) =>
+            p.name === name
+              ? { ...p, enabled: currentStatus, settings: currentSettings }
+              : p,
+          ),
+        );
 
       if (typeof status !== "boolean") return plugin;
 
@@ -980,6 +1681,15 @@ class PluginStore {
     } catch (e) {
       toastr.error(e as TData);
       console.log(e);
+
+      if (
+        status === true &&
+        this.pluginList.find((p) => p.name === name)?.personal &&
+        (await this.fetchPersonalPlugins(false)) !== "failed" &&
+        this.personalPlugins.some((p) => p.name === name && p.enabled)
+      ) {
+        this.activatePlugin(name);
+      }
     }
   };
 
@@ -988,44 +1698,69 @@ class PluginStore {
 
     if (idx === -1) return;
 
+    if (this.activatingPlugins.has(name)) {
+      if (!this.plugins[idx].enabled) this.restartingPlugins.add(name);
+
+      return;
+    }
+
+    if (this.plugins[idx].enabled && !this.plugins[idx].initError) return;
+
+    this.markReloadRequired(this.plugins[idx]);
+
     runInAction(() => {
       this.plugins[idx].enabled = true;
       this.plugins.splice(idx, 1, this.plugins[idx]);
     });
 
-    this.setNeedPageReload(true);
-
     const plugin = this.plugins[idx];
+
+    if (!plugin.personal) this.setNeedPageReload(true);
+
+    this.activatingPlugins.add(name);
 
     try {
       await this.runPluginInit(plugin, plugin.settings || null, false);
 
-      this.setInitError(name, undefined);
+      this.setInitError(name, undefined, plugin.personal);
     } catch (e) {
       console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
 
-      this.setInitError(name, toPluginError(e));
+      this.setInitError(name, toPluginError(e), plugin.personal);
+    } finally {
+      this.activatingPlugins.delete(name);
     }
+
+    if (this.restartingPlugins.delete(name)) await this.activatePlugin(name);
   };
 
   deactivatePlugin = async (name: string) => {
     const idx = this.plugins.findIndex((p) => p.name === name);
+
+    this.restartingPlugins.delete(name);
 
     if (idx === -1) return;
 
     runInAction(() => {
       this.plugins[idx].enabled = false;
       this.plugins.splice(idx, 1, this.plugins[idx]);
+      this.reloadRequiredPlugins = this.reloadRequiredPlugins.filter(
+        (n) => n !== name,
+      );
     });
 
     const plugin = this.plugins[idx];
 
-    this.uninstallPluginCss(plugin);
+    try {
+      this.uninstallPluginCss(plugin);
 
-    this.unregisterPluginItems(plugin);
-
-    // a disabled plugin keeps no socket listeners or module rooms behind
-    releaseModuleEvents(plugin.name);
+      this.unregisterPluginItems(plugin);
+    } catch (e) {
+      console.error(`[Plugin: ${name}] Failed to unregister:`, e);
+    } finally {
+      // a disabled plugin keeps no socket listeners or module rooms behind
+      releaseModuleEvents(plugin.name);
+    }
   };
 
   getUserRole = () => {
@@ -1239,7 +1974,7 @@ class PluginStore {
 
     if (!plugin) return;
 
-    return `${plugin.iconUrl}/assets/${icon}?hash=${plugin.version}`;
+    return `${plugin.iconUrl}/assets/${icon}?hash=${getPluginHash(plugin)}`;
   };
 
   /** Drops this plugin's items that the finished `update*Items` pass did not produce. */
@@ -1307,7 +2042,7 @@ class PluginStore {
         onClick,
         onGroupClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
       };
 
       // Recursively process nested items if they exist
@@ -1325,6 +2060,8 @@ class PluginStore {
 
     // Process all top-level items
     Array.from(items).forEach(([key, value]: [string, IContextMenuItem]) => {
+      if (isSupersededPluginItem(plugin, key)) return;
+
       const contextMenuItem = processContextMenuItem(value);
       this.contextMenuItems.set(key, contextMenuItem);
       actualKeys.add(key);
@@ -1337,14 +2074,7 @@ class PluginStore {
   deactivateContextMenuItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IContextMenuItem> | undefined =
-      plugin.getContextMenuItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]: [string, IContextMenuItem]) => {
-      this.contextMenuItems.delete(key);
-    });
+    this.removeMissingItems(this.contextMenuItems, plugin.name, new Set());
   };
 
   updateInfoPanelItems = (name: string) => {
@@ -1396,14 +2126,7 @@ class PluginStore {
   deactivateInfoPanelItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IInfoPanelItem> | undefined =
-      plugin.getInfoPanelItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.infoPanelItems.delete(key);
-    });
+    this.removeMissingItems(this.infoPanelItems, plugin.name, new Set());
   };
 
   updateMainButtonItems = (name: string) => {
@@ -1429,6 +2152,8 @@ class PluginStore {
         : true;
 
       if (!correctUserType || !correctDevice) return;
+
+      if (isSupersededPluginItem(plugin, key)) return;
 
       const newItems: IMainButtonItemClient[] = [];
 
@@ -1466,7 +2191,7 @@ class PluginStore {
           newItems.push({
             ...rest,
             onClick,
-            icon: `${plugin.iconUrl}/assets/${i.icon}?hash=${plugin.version}`,
+            icon: `${plugin.iconUrl}/assets/${i.icon}?hash=${getPluginHash(plugin)}`,
             pluginName: plugin.name,
           });
         });
@@ -1478,7 +2203,7 @@ class PluginStore {
         ...value,
         onClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
         items: newItems.length > 0 ? newItems : undefined,
       });
       actualKeys.add(key);
@@ -1490,14 +2215,7 @@ class PluginStore {
   deactivateMainButtonItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IMainButtonItem> | undefined =
-      plugin.getMainButtonItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.mainButtonItems.delete(key);
-    });
+    this.removeMissingItems(this.mainButtonItems, plugin.name, new Set());
   };
 
   updateProfileMenuItems = (name: string) => {
@@ -1536,7 +2254,7 @@ class PluginStore {
         ...value,
         onClick,
         pluginName: plugin.name,
-        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`,
+        icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
       });
       actualKeys.add(key);
     });
@@ -1547,14 +2265,7 @@ class PluginStore {
   deactivateProfileMenuItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IProfileMenuItem> | undefined =
-      plugin.getProfileMenuItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.profileMenuItems.delete(key);
-    });
+    this.removeMissingItems(this.profileMenuItems, plugin.name, new Set());
   };
 
   updateEventListenerItems = (name: string) => {
@@ -1602,14 +2313,7 @@ class PluginStore {
   deactivateEventListenerItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IEventListenerItem> | undefined =
-      plugin.getEventListenerItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.eventListenerItems.delete(key);
-    });
+    this.removeMissingItems(this.eventListenerItems, plugin.name, new Set());
   };
 
   updateFileItems = (name: string) => {
@@ -1631,10 +2335,10 @@ class PluginStore {
       if (!correctUserType) return;
 
       const fileIcon = value.fileRowIcon
-        ? `${plugin.iconUrl}/assets/${value.fileRowIcon}?hash=${plugin.version}`
+        ? `${plugin.iconUrl}/assets/${value.fileRowIcon}?hash=${getPluginHash(plugin)}`
         : undefined;
       const fileIconTile = value.fileTileIcon
-        ? `${plugin.iconUrl}/assets/${value.fileTileIcon}?hash=${plugin.version}`
+        ? `${plugin.iconUrl}/assets/${value.fileTileIcon}?hash=${getPluginHash(plugin)}`
         : fileIcon;
 
       const onClick = async (item: TFile) => {
@@ -1686,13 +2390,7 @@ class PluginStore {
   deactivateFileItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IFileItem> | undefined = plugin.getFileItems?.();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.fileItems.delete(key);
-    });
+    this.removeMissingItems(this.fileItems, plugin.name, new Set());
   };
 
   initPostMessagePlugin = (plugin: TPlugin) => {
@@ -1749,6 +2447,7 @@ class PluginStore {
 
     const userRole = this.getUserRole();
     const device = this.getCurrentDevice();
+    const { user } = this.userStore;
 
     const actualItems = new Map<string, IArticleNavigationItemClient>();
 
@@ -1759,14 +2458,21 @@ class PluginStore {
         ? value.devices.includes(device)
         : true;
 
-      if (!correctUserType || !correctDevice) continue;
+      const correctAccess = matchesUserAccess(value, user);
 
-      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${plugin.version}`;
+      if (!correctUserType || !correctDevice || !correctAccess) continue;
+
+      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`;
 
       actualItems.set(key, {
         ...value,
         icon,
         pluginName: plugin.name,
+        dashboardCard: value.dashboardCard && {
+          ...value.dashboardCard,
+          description:
+            value.dashboardCard.description ?? plugin.descriptionLocale,
+        },
       });
     }
 
@@ -1779,6 +2485,135 @@ class PluginStore {
     actualItems.forEach((value, key) => {
       this.articleNavigationItems.set(key, value);
     });
+  };
+
+  updateDashboardWidgetItems = (name: string) => {
+    const plugin = this.plugins.find((p) => p.name === name);
+
+    if (!plugin || !plugin.enabled) return;
+
+    const items = plugin.getDashboardWidgetItems?.();
+
+    if (!items) return;
+
+    const userRole = this.getUserRole();
+    const { user } = this.userStore;
+
+    const actualItems = new Map<string, IDashboardWidgetItemClient>();
+
+    items.forEach((item, key) => {
+      if (
+        !matchesUserRole(item.usersTypes, userRole) ||
+        !matchesUserAccess(item, user)
+      )
+        return;
+
+      actualItems.set(key, {
+        ...item,
+        title: item.title ?? plugin.nameLocale,
+        pluginName: plugin.name,
+      });
+    });
+
+    this.removeMissingItems(
+      this.dashboardWidgetItems,
+      plugin.name,
+      new Set(actualItems.keys()),
+    );
+
+    actualItems.forEach((value, key) =>
+      this.dashboardWidgetItems.set(key, value),
+    );
+  };
+
+  updateArticleWidgetItem = (name: string) => {
+    const plugin = this.plugins.find((p) => p.name === name);
+
+    if (!plugin || !plugin.enabled) return;
+
+    const item = plugin.getArticleWidgetItem?.();
+
+    if (
+      item &&
+      matchesUserRole(item.usersTypes, this.getUserRole()) &&
+      (!item.devices || item.devices.includes(this.getCurrentDevice())) &&
+      matchesUserAccess(item, this.userStore.user)
+    ) {
+      this.articleWidgetItems.set(name, {
+        ...item,
+        icon: item.icon && this.getPluginIconUrl(name, item.icon),
+        label: plugin.nameLocale,
+        pluginName: name,
+      });
+    } else {
+      this.articleWidgetItems.delete(name);
+    }
+  };
+
+  updateProfileTabItems = (name: string) => {
+    this.syncProfileItems(this.profileTabItems, name, (plugin) =>
+      plugin.getProfileTabItems?.(),
+    );
+  };
+
+  updateProfileFieldItems = (name: string) => {
+    this.syncProfileItems(this.profileFieldItems, name, (plugin) =>
+      plugin.getProfileFieldItems?.(),
+    );
+  };
+
+  private syncProfileItems = <
+    T extends IProfileTabItemClient | IProfileFieldItemClient,
+  >(
+    target: Map<string, T>,
+    name: string,
+    getItems: (plugin: TPlugin) => Map<string, Omit<T, "pluginName">> | undefined,
+  ) => {
+    const plugin = this.plugins.find((p) => p.name === name);
+
+    if (!plugin || !plugin.enabled) return;
+
+    const items = getItems(plugin);
+
+    if (!items) return;
+
+    const userRole = this.getUserRole();
+    const device = this.getCurrentDevice();
+    const { user } = this.userStore;
+
+    const actualItems = new Map<string, T>();
+
+    items.forEach((item, key) => {
+      if (
+        matchesUserRole(item.usersTypes, userRole) &&
+        (!item.devices || item.devices.includes(device)) &&
+        matchesUserAccess(item, user)
+      ) {
+        actualItems.set(key, { ...item, pluginName: name } as T);
+      }
+    });
+
+    this.removeMissingItems(target, name, new Set(actualItems.keys()));
+
+    actualItems.forEach((value, key) => target.set(key, value));
+  };
+
+  deactivateDashboardWidgetItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.dashboardWidgetItems, plugin.name, new Set());
+  };
+
+  deactivateProfileTabItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.profileTabItems, plugin.name, new Set());
+  };
+
+  deactivateProfileFieldItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.profileFieldItems, plugin.name, new Set());
   };
 
   deactivateArticleNavigationItems = (plugin: TPlugin) => {
@@ -1794,14 +2629,7 @@ class PluginStore {
   deactivateArticleButtonItems = (plugin: TPlugin) => {
     if (!plugin) return;
 
-    const items: Map<string, IArticleButtonItem> | undefined =
-      plugin.getArticleButtonItems && plugin.getArticleButtonItems();
-
-    if (!items) return;
-
-    Array.from(items).forEach(([key]) => {
-      this.articleButtonItems.delete(key);
-    });
+    this.removeMissingItems(this.articleButtonItems, plugin.name, new Set());
   };
 
   get pluginList() {
@@ -1842,22 +2670,9 @@ class PluginStore {
   }
 
   get profileMenuItemsList() {
-    const items = Array.from(this.profileMenuItems, ([key, value]) => {
-      return {
-        key,
-        value: {
-          ...value,
-        },
-      };
-    });
+    const items = listByPluginName(this.profileMenuItems);
 
-    if (items.length > 0) {
-      // items.sort((a, b) => a.value.position < b.value.position);
-
-      return items;
-    }
-
-    return null;
+    return items.length > 0 ? items : null;
   }
 
   get mainButtonItemsList() {
@@ -1895,6 +2710,23 @@ class PluginStore {
 
     return null;
   }
+
+  /**
+   * The enabled plugin item that opens `.md` files, or null: Markdown is
+   * edited and created only through it (see helpers/plugins/markdown).
+   */
+  get markdownFileItem() {
+    if (!this.settingsStore.enablePlugins) return null;
+
+    return this.fileItems.get(MARKDOWN_EXTENSION) ?? null;
+  }
+
+  get isMarkdownEditorAvailable() {
+    return !!this.markdownFileItem;
+  }
+
+  /** Opens a `.md` file in the Markdown plugin, for editing when allowed. */
+  openMarkdownFile = (file: TFile) => this.markdownFileItem?.onClick(file);
 
   get fileItemsList() {
     const items = Array.from(this.fileItems, ([key, value]) => {
@@ -2016,6 +2848,14 @@ class PluginStore {
             message: { actions: [Actions.closeMediaViewer] },
             pluginName,
           }),
+        showHtmlInFrame: (props: IHtmlFrame) =>
+          this.dispatchMessage({
+            message: {
+              actions: [Actions.showHtmlInFrame],
+              htmlFrameProps: props,
+            },
+            pluginName,
+          }),
         updateMediaViewer: (props: IMediaViewer) =>
           this.dispatchMessage({
             message: {
@@ -2058,6 +2898,10 @@ class PluginStore {
         updateArticleNavigationItems: redraw(
           Actions.updateArticleNavigationItems,
         ),
+        updateDashboardWidgetItems: redraw(Actions.updateDashboardWidgetItems),
+        updateArticleWidgetItem: redraw(Actions.updateArticleWidgetItem),
+        updateProfileTabItems: redraw(Actions.updateProfileTabItems),
+        updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
       },
       api: pluginApi,
       settings: {
@@ -2078,6 +2922,7 @@ class PluginStore {
             pluginName,
             entry.enabled,
             settingsStr,
+            entry.personal,
           );
           runInAction(() => {
             entry.settings = settingsStr;
@@ -2163,7 +3008,7 @@ class PluginStore {
         e,
       );
 
-      this.setInitError(plugin.name, toPluginError(e));
+      this.setInitError(plugin.name, toPluginError(e), plugin.personal);
 
       throw e;
     }
@@ -2191,28 +3036,29 @@ class PluginStore {
   };
 
   get articleNavigationItemsList() {
-    // Plugins load in parallel and each adds its items once its bundle has loaded, so the map holds them in the
-    // order the downloads happened to finish - a different order after every reload. Sorting by plugin name gives a
-    // stable sidebar that an administrator can arrange by naming the plugins (numeric parts compare as numbers);
-    // the sort is stable, so the items of one plugin keep the order the plugin gave them.
-    const items = Array.from(this.articleNavigationItems, ([key, value]) => {
-      return {
-        key,
-        value: {
-          ...value,
-        },
-      };
-    }).sort((a, b) =>
-      a.value.pluginName.localeCompare(b.value.pluginName, "en", {
-        numeric: true,
-      }),
-    );
+    const items = listByPluginName(this.articleNavigationItems);
 
     if (items.length > 0) {
       return items;
     }
 
     return null;
+  }
+
+  get dashboardWidgetItemsList() {
+    return listByPluginName(this.dashboardWidgetItems);
+  }
+
+  get articleWidgetItemsList() {
+    return listByPluginName(this.articleWidgetItems);
+  }
+
+  get profileTabItemsList() {
+    return listByPluginName(this.profileTabItems);
+  }
+
+  get profileFieldItemsList() {
+    return listByPluginName(this.profileFieldItems);
   }
 }
 

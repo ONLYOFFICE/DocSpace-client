@@ -40,7 +40,7 @@ import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import { PaymentMethodStatus } from "@docspace/shared/enums";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   apiUrl,
   jsonResponse,
@@ -49,7 +49,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const DEPOSIT_PATH = "portal/payment/deposit";
 const UPDATE_WALLET_PATH = "portal/payment/updatewallet";
@@ -383,6 +387,39 @@ test.describe("Payment complete page", () => {
     await successButton(page).click();
 
     await page.waitForURL("**/billing/tariff-plan");
+  });
+
+  test("a yearly tariff purchase adds the admins as adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(updateWalletHandler());
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await page.goto(
+      `${baseUrl}${completeUrl({
+        amount: "150",
+        admins: "5",
+        product: "adminwalletyear",
+        storage: "200 GB",
+        plan: "Business",
+        price: "$150.00",
+      })}`,
+    );
+
+    await expect(page.getByText("Business plan activated")).toBeVisible(
+      FIRST_RENDER,
+    );
+    expect(purchases).toHaveLength(1);
+    await expect(page.getByText("+5 admins")).toBeVisible();
+    await expect(
+      page.getByText("Storage: 200 GB | $150.00 per year"),
+    ).toBeVisible();
+    expect(purchases[0]).toContain('"adminwalletyear":5');
+    expect(purchases[0]).not.toContain('"adminwallet":');
+
+    await expectScreenshot(page, shot("success-tariff-yearly.png"));
   });
 
   test("in the not-paid period the callback still tops up and buys the plan", async ({

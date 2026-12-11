@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Osio «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Tila «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analysoi vastaukset tekoälyllä",
-  "FormRoomAIModalConnect": "Yhdistä tietokanta",
-  "FormRoomAIModalDescription": "Yhdistä tietokanta analysoidaksesi kaikki kerätyt vastaukset \"Ask AI\" -toiminnolla. Voit jatkaa ilman sitä ja kysyä vain tästä lomakkeesta.",
-  "FormRoomAIModalTitle": "Hanki parempia oivalluksia",
   "FormRoomAINotConnectedDescription": "Tallenna vastaukset jäsenneltynä datana. Ota tietokannan synkronointi käyttöön tilan asetuksissa avataksesi tekoälypohjaisen analyysin \"Ask AI\" -toiminnolla.",
   "FormRoomAIProviderNotConnected": "Yhdistä AI-palveluntarjoaja työtilan asetuksissa analysoidaksesi lomakkeen tietoja \"Ask AI\" -toiminnolla, luodaksesi kaavioita ja löytääksesi oivalluksia.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Pyydä <1>pääjärjestelmänvalvojaa</1> yhdistämään ja ottamaan käyttöön AI-palveluntarjoaja työtilan asetuksissa, jotta voit analysoida lomaketietoja \"Ask AI\":n avulla, luoda kaavioita ja löytää oivalluksia.",
@@ -37,8 +34,10 @@
   "GoToDate": "Siirry päivämäärään",
   "GroupsEmptyScreenText": "Katso ryhmän tiedot tässä",
   "GuestsEmptyScreenText": "Katso vieraiden tiedot täältä",
+  "HistoryEmptyForDateText": "Tälle päivämäärälle ei ole toimintaa",
   "HistoryEmptyScreenText": "Toimintahistoria näytetään tässä",
   "HistoryThirdParty": "Historian näyttö ei ole saatavilla julkisiin huoneisiin, jotka ovat yhteydessä kolmansien osapuolien muisteihin.",
+  "KnowledgeBasesEmptyScreenText": "Katso tietämyskannan tiedot täältä",
   "LastUpdateInfo": "Viimeisin päivitys",
   "LifetimeEnds": "Käyttöikä päättyy",
   "MembersEmptyScreenText": "Katso jäsentiedot täältä",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Katso huonetiedot täältä",
   "SelectedGroups": "Valitut ryhmät",
   "SelectedUsers": "Valitut tilit",
+  "SkillSetsEmptyScreenText": "Katso taitokokoelman tiedot täältä",
   "StorageType": "Muistityyppi",
   "Users": "Käyttäjät"
 }

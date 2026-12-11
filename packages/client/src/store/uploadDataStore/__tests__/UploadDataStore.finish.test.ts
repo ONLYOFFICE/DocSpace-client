@@ -158,6 +158,74 @@ describe("UploadDataStore.finishUploadFiles — characterization", () => {
     expect(store.percent).toBe(0);
   });
 
+  it("stays silent after a successful retry while several already-shown errors remain", () => {
+    const { store, fakes } = createTestUploadDataStore();
+    store.files = [makeUploadFile({ action: "uploaded", toFolderId: 7 })];
+    store.uploadedFilesHistory = [
+      makeUploadFile({ action: "uploaded", error: "", errorShown: false }),
+      makeUploadFile({ error: "first failure", errorShown: true }),
+      makeUploadFile({ error: "second failure", errorShown: true }),
+    ];
+
+    store.finishUploadFiles(t);
+
+    expect(toastr.error).not.toHaveBeenCalled();
+    expect(toastr.warning).not.toHaveBeenCalled();
+    expect(toastr.success).not.toHaveBeenCalled();
+    expect(
+      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
+    ).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: true,
+      errorCount: 2,
+    });
+    expect(store.uploaded).toBe(true);
+  });
+
+  it("finishes without throwing after a successful retry while one already-shown error remains", () => {
+    const { store, fakes } = createTestUploadDataStore();
+    store.files = [makeUploadFile({ action: "uploaded", toFolderId: 7 })];
+    store.uploadedFilesHistory = [
+      makeUploadFile({ action: "uploaded", error: "", errorShown: false }),
+      makeUploadFile({ error: "first failure", errorShown: true }),
+    ];
+    store.uploaded = false;
+
+    expect(() => store.finishUploadFiles(t)).not.toThrow();
+
+    expect(toastr.error).not.toHaveBeenCalled();
+    expect(toastr.success).not.toHaveBeenCalled();
+    expect(
+      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
+    ).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: true,
+      errorCount: 1,
+    });
+    expect(store.uploaded).toBe(true);
+    expect(
+      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
+    ).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      completed: true,
+    });
+  });
+
+  it("toasts only the new error of a failed retry, not the already-shown ones", () => {
+    const { store } = createTestUploadDataStore();
+    store.files = [makeUploadFile({ toFolderId: 7 })];
+    store.uploadedFilesHistory = [
+      makeUploadFile({ error: "Broken pipe", errorShown: false }),
+      makeUploadFile({ error: "first failure", errorShown: true }),
+      makeUploadFile({ error: "second failure", errorShown: true }),
+    ];
+
+    store.finishUploadFiles(t);
+
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Broken pipe");
+  });
+
   it("deferred reset clobbers an upload that starts inside the TIMEOUT window (known race)", () => {
     const { store } = createTestUploadDataStore();
     store.files = [makeUploadFile({ action: "uploaded", toFolderId: 3 })];
@@ -184,6 +252,55 @@ describe("UploadDataStore.finishUploadFiles — characterization", () => {
 });
 
 describe("UploadDataStore.showFinishUploadToastr — characterization", () => {
+  // Spec: private-rooms/file-operations, "A copy or a duplicate of an encrypted file is not reported as an upload"
+  describe("A copy or a duplicate of an encrypted file is not reported as an upload", () => {
+    const report = (contexts: (object | undefined)[]) => {
+      const { store } = createTestUploadDataStore();
+      const files = contexts.map((uploadContext) => {
+        const item = makeUploadFile({ action: "uploaded" });
+        return { ...item, file: Object.assign(item.file ?? {}, { uploadContext }) };
+      });
+      const tSpy = vi.fn((key: string) => key);
+      store.showFinishUploadToastr(
+        tSpy as unknown as TTranslation,
+        0,
+        files as never,
+        [],
+        0,
+      );
+      return tSpy;
+    };
+    const copy = { isPrivate: true };
+    const move = { isPrivate: false, moveSource: { fileId: 1, title: "a" } };
+
+    it("Duplicate", () => {
+      expect(report([copy])).toHaveBeenCalledWith("Common:FileCopiedCount", {
+        count: 1,
+      });
+    });
+
+    it("Copy of several files", () => {
+      expect(report([copy, copy])).toHaveBeenCalledWith(
+        "Common:FileCopiedCount",
+        { count: 2 },
+      );
+    });
+
+    it("Files moved out of a private room", () => {
+      expect(report([move, move])).toHaveBeenCalledWith(
+        "Common:FileMovedCount",
+        { count: 2 },
+      );
+    });
+
+    it("Upload from the device", () => {
+      expect(report([undefined, copy])).toHaveBeenCalledWith(
+        "Common:ItemsSuccessfullyUploaded",
+        { count: 2 },
+      );
+    });
+  });
+
   it("shows a single success toast when there are no errors", () => {
     const { store, fakes } = createTestUploadDataStore();
     const ok1 = makeUploadFile({ action: "uploaded" });

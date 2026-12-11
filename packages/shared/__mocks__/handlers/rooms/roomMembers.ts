@@ -53,18 +53,24 @@ export type RoomMembersHandlerOptions = {
   links?: unknown[];
   handle?: { current: RoomMembersHandlerHandle | null };
   /**
-   * Users who never registered an encryption key, for a private room. The
-   * server (`FileSharing.SetAceObjectAsync`) saves the invitees of a request
-   * one by one and calls `EncryptionLoginProvider.ThrowIfKeysAreNotSetAsync`
-   * for each; its `InvalidOperationException` becomes a 403 in
-   * `UnhandledExceptionMiddleware`, after the invitees before it were saved.
+   * Users who never registered an encryption key, for a private room. A
+   * share request that gives one of them access for the first time is
+   * answered with 403; one who already holds a share can be removed or
+   * given another role.
    */
   withoutKeys?: string[];
   /**
+   * Portal groups, for a private room. A group named with an access other
+   * than FileShare.None is answered with 403, also one the room still
+   * holds; removing it goes through. The request carries no subject type,
+   * hence this option.
+   */
+  groups?: string[];
+  /**
    * The room's files. A share set to None (FileShare.None) for a member
-   * who held one removes that member's file keys once the request went
-   * through, as SetAceObjectAsync calls RevokeFileKeysAsync after its loop;
-   * the mock's groups have no members, so every subject counts as a user.
+   * who held one removes that member's file keys, as SetAceObjectAsync
+   * calls RevokeFileKeysAsync for the members a request takes out; the
+   * mock's groups have no members, so every subject counts as a user.
    */
   files?: { current: EncryptedFilesHandlerHandle | null };
 };
@@ -86,17 +92,24 @@ const okResponse = <T>(response: T): Response =>
     { headers: { "Content-Type": "application/json" } },
   );
 
-const noKeyResponse = (): Response =>
+const refusedResponse = (message: string, type: string): Response =>
   new Response(
-    JSON.stringify({
-      status: 1,
-      statusCode: 403,
-      error: {
-        message: "The user does not have an encryption key",
-        type: "System.InvalidOperationException",
-      },
-    }),
+    JSON.stringify({ status: 1, statusCode: 403, error: { message, type } }),
     { status: 403, headers: { "Content-Type": "application/json" } },
+  );
+
+/** EncryptionLoginProvider.ThrowIfKeysAreNotSetAsync. */
+const noKeyResponse = (): Response =>
+  refusedResponse(
+    "The user does not have an encryption key",
+    "ASC.Web.Studio.Core.EncryptionKeyNotSetException",
+  );
+
+/** FilesCommonResource.ErrorMessage_GroupInPrivateRoom. */
+const groupResponse = (): Response =>
+  refusedResponse(
+    "A group cannot be invited to a private room: file keys are issued to each user",
+    "System.InvalidOperationException",
   );
 
 /**
@@ -188,15 +201,33 @@ export const roomMembersHandlers = (
       return okResponse({ items, total: items.length });
     }),
 
+    /**
+     * VirtualRoomsController.SetRoomSecurity, which runs
+     * FileSharingAceHelper.SetAceObjectAsync. In a private room
+     * ValidatePrivateRoomMembersAsync checks the whole request before
+     * anything is written: a group with an access is refused, and a user
+     * who holds no share of the room yet must hold a key.
+     */
     http.put(baseUrl, async ({ request }) => {
       const body = (await request.json()) as {
         invitations?: Array<{ id: string; access?: number; email?: string }>;
       };
       requests.push({ method: "PUT", url: baseUrl, body });
 
+      const isGroup = (id: string) => opts.groups?.includes(id) ?? false;
+      const invitations = body.invitations ?? [];
+
+      for (const inv of invitations) {
+        if (inv.access === SHARE_NONE) continue;
+        if (isGroup(inv.id)) return groupResponse();
+        const isMember = state.some((m) => m.id === inv.id);
+        if (!isMember && opts.withoutKeys?.includes(inv.id)) {
+          return noKeyResponse();
+        }
+      }
+
       const removed: string[] = [];
-      for (const inv of body.invitations ?? []) {
-        if (opts.withoutKeys?.includes(inv.id)) return noKeyResponse();
+      for (const inv of invitations) {
         const existing = state.find((m) => m.id === inv.id);
         if (existing) {
           if (inv.access === SHARE_NONE) removed.push(inv.id);
@@ -207,6 +238,7 @@ export const roomMembersHandlers = (
           id: inv.id,
           email: inv.email,
           access: inv.access ?? 11,
+          isGroup: isGroup(inv.id) || undefined,
         });
       }
       opts.files?.current?.revokeFileKeys(removed);

@@ -35,6 +35,8 @@
 
 import { inject, observer } from "mobx-react";
 
+import { canManagePrivateLinks as canManagePrivateLinksOf } from "@docspace/shared/services/private-room/private-links";
+
 import InfoPanelHeaderTemplateGallery from "./headerTemplateGallery";
 import InfoPanelHeaderGeneral from "./headerGeneral";
 import { InfoPanelHeaderContentProps } from "./Header.types";
@@ -59,6 +61,10 @@ const InfoPanelHeaderContent = ({
     infoPanelItemsList,
     enablePlugins,
     isRecentFolder,
+    isPrivacyFolder,
+    canManagePrivateLinks,
+    aiChatProjectId,
+    isAiTemplate,
   } = restProps as Exclude<InfoPanelHeaderContentProps, { isGallery: true }>;
 
   return (
@@ -72,6 +78,10 @@ const InfoPanelHeaderContent = ({
       infoPanelItemsList={infoPanelItemsList}
       enablePlugins={enablePlugins}
       isRecentFolder={isRecentFolder}
+      isPrivacyFolder={isPrivacyFolder}
+      canManagePrivateLinks={canManagePrivateLinks}
+      aiChatProjectId={aiChatProjectId}
+      isAiTemplate={isAiTemplate}
     />
   );
 };
@@ -82,12 +92,15 @@ export default inject(
     infoPanelStore,
     pluginStore,
     treeFoldersStore,
+    aiProjectsStore,
+    aiTemplatesStore,
+    filesSettingsStore,
   }: TStore) => {
     const { infoPanelItemsList } = pluginStore;
 
     const {
-      roomsView,
-      fileView,
+      // An agent, a skill set and a knowledge base open on a tab of their own.
+      currentRoomsView: roomsView,
       setView,
 
       setIsVisible,
@@ -98,12 +111,13 @@ export default inject(
 
     const selection = infoPanelStore.infoPanelSelection;
 
-    const { isRecentFolder } = treeFoldersStore;
+    const { isRecentFolder, isPrivacyFolder } = treeFoldersStore;
 
     return {
       selection,
       roomsView,
-      fileView,
+      // A skill opens on its own tab (Details until another is picked).
+      fileView: infoPanelStore.currentFileView,
       setView,
 
       setIsVisible,
@@ -114,6 +128,13 @@ export default inject(
       enablePlugins,
 
       isRecentFolder,
+      isPrivacyFolder,
+      canManagePrivateLinks: canManagePrivateLinksOf(
+        infoPanelStore.infoPanelRoomSelection,
+        filesSettingsStore.privateRoomLinks,
+      ),
+      aiChatProjectId: aiProjectsStore.activeProject?.id ?? null,
+      isAiTemplate: !!aiTemplatesStore.selected,
     };
   },
 )(observer(InfoPanelHeaderContent));

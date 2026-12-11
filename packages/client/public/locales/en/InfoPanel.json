@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Section «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Space «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analyze responses with AI",
-  "FormRoomAIModalConnect": "Connect database",
-  "FormRoomAIModalDescription": "Connect a database to analyze all collected responses with Ask AI. You can continue without it and ask about this form only.",
-  "FormRoomAIModalTitle": "Get better insights",
   "FormRoomAINotConnectedDescription": "Store responses as structured data. Enable database sync in space settings to unlock AI-powered analysis with Ask AI.",
   "FormRoomAIProviderNotConnected": "Connect an AI provider in the workspace settings to analyze form data with Ask AI, create charts, and uncover insights.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Ask the <1>Full admin</1> to connect and enable an AI provider in the workspace settings to analyze form data with Ask AI, create charts, and uncover insights.",
@@ -37,8 +34,10 @@
   "GoToDate": "Go to date",
   "GroupsEmptyScreenText": "See groups details here",
   "GuestsEmptyScreenText": "See guests details here",
+  "HistoryEmptyForDateText": "There is no activity for this date",
   "HistoryEmptyScreenText": "Activity history will be shown here",
   "HistoryThirdParty": "History display is not available for public rooms with connected third-party storages",
+  "KnowledgeBasesEmptyScreenText": "See knowledge base details here",
   "LastUpdateInfo": "Last update",
   "LifetimeEnds": "Lifetime ends",
   "MembersEmptyScreenText": "See members details here",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "See rooms details here",
   "SelectedGroups": "Selected groups",
   "SelectedUsers": "Selected accounts",
+  "SkillSetsEmptyScreenText": "See skill set details here",
   "StorageType": "Storage type",
   "Users": "Users"
 }

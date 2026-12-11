@@ -344,7 +344,11 @@ class UsersStore {
 
       const roomsFilter = RoomsFilter.getDefault(
         id,
-        isArchive ? RoomSearchArea.Archive : RoomSearchArea.Active,
+        isArchive
+          ? RoomSearchArea.Archive
+          : isPrivate
+            ? RoomSearchArea.PrivateRooms
+            : RoomSearchArea.Active,
       );
       // fetchRooms(folderId, filter) — this caller has
       // always passed the filter in the folderId slot (the filter argument
@@ -826,7 +830,9 @@ class UsersStore {
           if (isMySelf) {
             options.push("profile");
           } else {
-            options.push("invite-again");
+            // Only the invites the server will really resend (Bug 85582).
+            if (this.accessRightsStore.canResendInviteTo(userRole))
+              options.push("invite-again");
             options.push("details");
           }
 

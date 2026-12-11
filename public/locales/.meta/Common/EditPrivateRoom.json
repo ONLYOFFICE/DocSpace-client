@@ -1,14 +1,14 @@
 {
   "key_path": "EditPrivateRoom",
-  "content": "Edit private room",
-  "content_en_sha1_hash": "9bc9c7e40dc0ffa66a66464b89d92685226840d9",
-  "created_at": "2026-06-09T09:42:41.645Z",
-  "updated_at": "2026-11-06T10:45:55.872Z",
+  "content": "Edit encrypted room",
+  "content_en_sha1_hash": "f47d521e0910ab676a59aaa3078c606050a790ab",
+  "created_at": "2026-12-02T10:00:14.412Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Dialog title in the header of a modal window that appears when modifying an existing private room.",
+    "text": "Title of the panel that edits an existing encrypted room. Short imperative, no period. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
     "is_auto": true,
-    "updated_at": "2026-06-09T10:17:05.082Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
@@ -25,13 +25,49 @@
       "ai_spell_check_issues": [],
       "approved_at": null
     },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
     "de": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
     "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "fi": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
@@ -61,6 +97,42 @@
       "ai_spell_check_issues": [],
       "approved_at": null
     },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
@@ -79,6 +151,30 @@
       "ai_spell_check_issues": [],
       "approved_at": null
     },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
@@ -86,6 +182,24 @@
       "approved_at": null
     },
     "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "vi": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],

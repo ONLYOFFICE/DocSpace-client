@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Seção «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Espaço «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analisar respostas com IA",
-  "FormRoomAIModalConnect": "Conectar banco de dados",
-  "FormRoomAIModalDescription": "Conecte um banco de dados para analisar todas as respostas coletadas com o \"Ask AI\". Você pode continuar sem ele e fazer perguntas apenas sobre este formulário.",
-  "FormRoomAIModalTitle": "Obtenha melhores insights",
   "FormRoomAINotConnectedDescription": "Armazene respostas como dados estruturados. Ative a sincronização do banco de dados nas configurações do espaço para desbloquear a análise de IA com \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Conecte um provedor de IA nas configurações do espaço de trabalho para analisar dados de formulário com \"Ask AI\", criar gráficos e descobrir insights.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Peça ao <1>superadministrador</1> para conectar e ativar um provedor de IA nas configurações do espaço de trabalho para analisar os dados dos formulários com o \"Ask AI\", criar gráficos e descobrir insights.",
@@ -37,8 +34,10 @@
   "GoToDate": "Ir para a data",
   "GroupsEmptyScreenText": "Veja os detalhes dos grupos aqui",
   "GuestsEmptyScreenText": "Veja os detalhes dos convidados aqui",
+  "HistoryEmptyForDateText": "Não há atividade nesta data",
   "HistoryEmptyScreenText": "O histórico de atividades será mostrado aqui",
   "HistoryThirdParty": "A exibição do histórico não está disponível para salas públicas com armazenamentos de terceiros conectados",
+  "KnowledgeBasesEmptyScreenText": "Veja os detalhes da base de conhecimento aqui",
   "LastUpdateInfo": "Última atualização",
   "LifetimeEnds": "Fim da vida útil",
   "MembersEmptyScreenText": "Veja os detalhes dos membros aqui",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Veja os detalhes dos quartos aqui",
   "SelectedGroups": "Grupos selecionados",
   "SelectedUsers": "Contas selecionadas",
+  "SkillSetsEmptyScreenText": "Veja os detalhes do conjunto de habilidades aqui",
   "StorageType": "Tipo de armazenamento",
   "Users": "Usuários"
 }

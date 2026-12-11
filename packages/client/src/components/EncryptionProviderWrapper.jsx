@@ -51,6 +51,7 @@ import {
   clearDeviceSetupHintHandler,
 } from "@docspace/shared/services/encryption/device-setup-hint-notifier";
 import { getEncryptionKeys } from "@docspace/shared/api/privacy";
+import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import {
   PassphraseModal,
   usePasskeyUnlock,
@@ -59,6 +60,11 @@ import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
+import {
+  getOpenRoomId,
+  roomUnlockRequest,
+} from "SRC_DIR/helpers/roomUnlockRequest";
 
 const FilenameRecoveryEffect = inject(({ filesStore }) => ({
   recover: filesStore?.recoverEncryptedFilenamesForCurrentView,
@@ -72,38 +78,50 @@ const FilenameRecoveryEffect = inject(({ filesStore }) => ({
   }),
 );
 
-const RoomUnlockEffect = inject(({ selectedFolderStore, filesStore }) => ({
-  isPrivate: selectedFolderStore?.private,
-  folderId: selectedFolderStore?.id,
+// Spec: private-rooms/key-management, "The unlock dialog on entry is raised once per private room"
+export const RoomUnlockEffect = inject(
+  ({ selectedFolderStore, filesStore, treeFoldersStore }) => ({
+  // A folder inside a private room is not private itself; its room is.
+  isPrivate: treeFoldersStore?.isPrivacyFolder,
+  roomId: getOpenRoomId(selectedFolderStore),
   sync: filesStore?.syncEncryptedRoom,
-}))(
-  observer(({ isPrivate, folderId, sync }) => {
+}),
+)(
+  observer(({ isPrivate, roomId, sync }) => {
     const { isUnlocked, hasConfiguredKey, requireIdentity } = useEncryption();
     const promptedIdRef = React.useRef(null);
 
     React.useEffect(() => {
       if (!isPrivate) {
         promptedIdRef.current = null;
+        roomUnlockRequest.reset();
         return undefined;
       }
-      if (isUnlocked || !hasConfiguredKey || folderId == null) return undefined;
-      if (promptedIdRef.current === folderId) return undefined;
-      promptedIdRef.current = folderId;
+      if (!hasConfiguredKey || roomId == null) return undefined;
+      if (isUnlocked) {
+        // A key that locks later brings the bar, not a new prompt.
+        promptedIdRef.current = roomId;
+        roomUnlockRequest.settle(roomId);
+        return undefined;
+      }
+      if (promptedIdRef.current === roomId) return undefined;
+      promptedIdRef.current = roomId;
 
       let cancelled = false;
       requireIdentity().then((identity) => {
+        roomUnlockRequest.settle(roomId);
         if (!cancelled && identity) sync?.();
       });
       return () => {
         cancelled = true;
       };
-    }, [isPrivate, isUnlocked, hasConfiguredKey, folderId, requireIdentity, sync]);
+    }, [isPrivate, isUnlocked, hasConfiguredKey, roomId, requireIdentity, sync]);
 
     return null;
   }),
 );
 
-const GhostStateToastEffect = () => {
+export const GhostStateToastEffect = () => {
   const { t } = useTranslation(["Common"]);
   React.useEffect(() => {
     registerGhostStateHandler(() => {
@@ -119,7 +137,7 @@ const GhostStateToastEffect = () => {
               color="accent"
               onClick={() => {
                 toastr.clear();
-                window.location.href = "/profile/keys-management";
+                window.location.href = "/profile/encryption";
               }}
             />,
           ]}
@@ -145,7 +163,7 @@ const showDeviceSetupHint = (t) => {
       color="accent"
       onClick={() => {
         toastr.clear();
-        window.location.href = "/profile/keys-management";
+        window.location.href = "/profile/encryption";
       }}
     />
   );
@@ -162,11 +180,12 @@ const showDeviceSetupHint = (t) => {
   );
 };
 
-const DeviceSetupHintEffect = inject(({ selectedFolderStore }) => ({
+// Spec: private-rooms/key-management, "Device setup hint on entering a private room without keys"
+export const DeviceSetupHintEffect = inject(({ selectedFolderStore }) => ({
   isPrivate: selectedFolderStore?.private,
 }))(
   observer(({ isPrivate }) => {
-    const { hasConfiguredKey } = useEncryption();
+    const { hasConfiguredKey, keysLoaded } = useEncryption();
     const { t } = useTranslation(["Common"]);
 
     React.useEffect(() => {
@@ -175,7 +194,7 @@ const DeviceSetupHintEffect = inject(({ selectedFolderStore }) => ({
     }, [t]);
 
     React.useEffect(() => {
-      if (!isPrivate || hasConfiguredKey) return;
+      if (!isPrivate || !keysLoaded || hasConfiguredKey) return;
       try {
         if (sessionStorage.getItem(DEVICE_SETUP_HINT_SESSION_KEY) === "1")
           return;
@@ -183,7 +202,7 @@ const DeviceSetupHintEffect = inject(({ selectedFolderStore }) => ({
       } catch {}
 
       showDeviceSetupHint(t);
-    }, [isPrivate, hasConfiguredKey, t]);
+    }, [isPrivate, keysLoaded, hasConfiguredKey, t]);
 
     return null;
   }),
@@ -206,7 +225,6 @@ const PassphraseUnlockAdapter = inject(({ userStore }) => ({
       encryptionKeys,
       setUserEncryptionKeys,
     }) => {
-      const { t } = useTranslation(["Common"]);
       const [isRecovering, setIsRecovering] = React.useState(false);
 
       const refreshKeysFromServer = React.useCallback(async () => {
@@ -243,7 +261,7 @@ const PassphraseUnlockAdapter = inject(({ userStore }) => ({
           return;
         }
         onCancel();
-        window.location.href = "/profile/keys-management";
+        window.location.href = "/profile/encryption";
       };
 
       if (isRecovering) return recover.modals;
@@ -257,7 +275,6 @@ const PassphraseUnlockAdapter = inject(({ userStore }) => ({
           onSubmit={onSubmit}
           onCancel={onCancel}
           onForgotPassphrase={handleForgotPassphrase}
-          submitLabel={t("Common:Confirm")}
           showRememberDevice
           onPasskeyUnlock={passkey.available ? passkey.unlock : undefined}
           isPasskeyUnlocking={passkey.isUnlocking}
@@ -274,6 +291,14 @@ const EncryptionProviderWrapper = observer(({ userStore, children }) => {
   const ownerId = userStore?.user?.id;
   const ownerIdStr = ownerId ? String(ownerId) : undefined;
 
+  useDeviceRecordPruning(ownerIdStr, Array.isArray(keys) ? keys : null);
+
+  // Spec: private-rooms/key-management, "Other tabs read the key list again after a key change"
+  const handleKeysChanged = React.useCallback(() => {
+    userStore?.clearEncryptionKeys?.();
+    void userStore?.ensureEncryptionKeys?.();
+  }, [userStore]);
+
   const chosen = selectUserKey(keys);
 
   const userKeys =
@@ -288,8 +313,10 @@ const EncryptionProviderWrapper = observer(({ userStore, children }) => {
   return (
     <EncryptionProvider
       userKeys={userKeys}
+      keysLoaded={Array.isArray(keys)}
       PassphraseDialog={PassphraseUnlockAdapter}
       KeyChangeDialog={KeyChangeDialog}
+      onKeysChanged={handleKeysChanged}
     >
       <FilenameRecoveryEffect />
       <RoomUnlockEffect />

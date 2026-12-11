@@ -39,11 +39,15 @@ The system SHALL derive the optional recovery slot from a 24-word BIP-39 phrase 
 - **THEN** it is rejected without a key-derivation attempt
 
 ### Requirement: Per-file content key
-The system SHALL encrypt every file in a private room with its own random 32-byte AES-256 key (DEK). There SHALL be no room-level key.
+The system SHALL encrypt every file in a private room with its own random 32-byte AES-256 key (DEK), a file re-imported from a container downloaded without decryption included. There SHALL be no room-level key.
 
 #### Scenario: Two files in one room
 - **WHEN** two files are uploaded to the same private room
 - **THEN** each is encrypted with a different DEK
+
+#### Scenario: Re-imported copy
+- **WHEN** a container downloaded without decryption is uploaded back while the file it came from is still in the room
+- **THEN** the new file is encrypted with a DEK different from that of the file it came from
 
 ### Requirement: DEK wrapped per recipient with authenticated HPKE
 The system SHALL wrap the DEK once per room member using HPKE in authenticated mode (DHKEM X25519 / HKDF-SHA256 / AES-256-GCM) under the sender's identity key, binding the sender user id, recipient user id and the server-assigned file id into the key schedule. The wrap blob SHALL carry its version, suite and sender id.
@@ -136,11 +140,19 @@ The system SHALL upload every encrypted file under an opaque random UUID name th
 - **THEN** their original names are not sent to the server's upload conflict check, and MUST NOT appear in any request before or during the upload
 
 ### Requirement: PDF form flag in the header
-The system SHALL set the IS_FORM header flag when the plaintext is detected as a PDF form, so the server can classify the encrypted file as a form without decrypting it.
+The system SHALL set the IS_FORM header flag when the plaintext is detected as a PDF form, so the server can classify the encrypted file as a form without decrypting it. The detection SHALL apply the server's own plaintext rule to the first 300 bytes of a `.pdf` upload (the PDF binary comment, the first object, the form signature before the stream marker), so an encrypted upload is classified exactly as its plaintext would be by the server.
 
 #### Scenario: Form uploaded
 - **WHEN** a PDF form is uploaded to a private room
 - **THEN** the DSE3 header carries the IS_FORM flag and the server lists the file as a form
+
+#### Scenario: Marker outside the server's window
+- **WHEN** a `.pdf` whose form marker lies beyond the first 300 bytes, or lacks the first-object prefix, is uploaded to a private room
+- **THEN** the flag is not set, because the server would not classify the plaintext as a form either
+
+#### Scenario: Non-PDF upload
+- **WHEN** a file whose extension is not `.pdf` is uploaded to a private room
+- **THEN** the flag is not set and the plaintext is not inspected for the form signature
 
 ### Requirement: Secure context required
 The system SHALL refuse every encryption operation when WebCrypto is unavailable (non-HTTPS origin or unsupported browser), and SHALL tell the user with Common:EncryptionRequiresHttps where a user action triggered it.
@@ -165,7 +177,7 @@ The system SHALL keep the unlocked private key only in process memory, in a sing
 - **THEN** the next operation restores the key from the record without a prompt
 
 ### Requirement: Remembered device keeps the key in IndexedDB
-The system SHALL, when the user opts to remember the device, store the private key in IndexedDB encrypted with AES-GCM under a non-extractable wrapping key kept in the same database, together with the time it was written. It SHALL restore the key silently on the next identity request, including after auto-lock, until the user locks or forgets the device or the record is older than the maximum age (30 days by default).
+The system SHALL, when the user opts to remember the device, store the private key in IndexedDB encrypted with AES-GCM under a non-extractable wrapping key kept in the same database, together with the time it was written. It SHALL restore the key silently on the next identity request, including after auto-lock, until the user locks or forgets the device, deletes or resets the key, or the record is older than the maximum age (30 days by default).
 
 #### Scenario: Silent restore
 - **WHEN** a remembered device needs the identity after a page reload
@@ -174,6 +186,10 @@ The system SHALL, when the user opts to remember the device, store the private k
 #### Scenario: Explicit lock forgets the device
 - **WHEN** the user chooses Lock now or Forget device
 - **THEN** the IndexedDB record is deleted
+
+#### Scenario: Key deletion forgets the device
+- **WHEN** the user deletes the key the record holds, or resets all keys, on this device
+- **THEN** the IndexedDB record is deleted in the same action
 
 #### Scenario: Record older than the maximum age
 - **WHEN** a restore finds a record written more than 30 days ago, or with a timestamp in the future
@@ -195,30 +211,62 @@ The system SHALL support unlocking with a platform passkey: the private key is s
 - **THEN** enrolment reports failure and no record is written
 
 ### Requirement: Peer public keys are pinned on first use
-The system SHALL pin each peer's public key the first time it is seen (per current user, in IndexedDB with an in-memory fallback when IndexedDB is unavailable), and SHALL compare later keys against the peer's pinned and accepted keys in constant time. A pin that cannot be read SHALL count as a refused key change, never as a first sight.
+The system SHALL pin each peer's public key the first time it is seen, per current user, in IndexedDB, and in memory for the session only when the browser gives the page no IndexedDB. A key SHALL count as first seen only once its pin is stored. Later keys SHALL be compared with the peer's pinned and accepted keys in constant time. A pin that cannot be read or stored SHALL count as a refused key change, never as a first sight.
 
 #### Scenario: First sight
 - **WHEN** a peer's key is seen for the first time
-- **THEN** it is stored as the pinned key for that user
+- **THEN** it is stored as the pinned key for that user before the operation that needed it goes on
 
 #### Scenario: IndexedDB unavailable
-- **WHEN** IndexedDB cannot be opened
+- **WHEN** the browser gives the page no IndexedDB, or refuses it any database
 - **THEN** pins are kept in memory for the session and the operation continues
 
 #### Scenario: Pin cannot be read
 - **WHEN** the pin store is open but reading a peer's pin fails
 - **THEN** the key is not pinned, no file is decrypted with it, no wrap is produced for it, and the stored pin is not overwritten
 
+#### Scenario: Pin cannot be stored
+- **WHEN** a peer's key is seen for the first time and storing its pin does not complete
+- **THEN** the operation that needed the key is refused: no file is decrypted with it and no wrap is produced for it
+
+#### Scenario: Pin store cannot be opened
+- **WHEN** the browser offers IndexedDB but the current user's pin store cannot be opened, or its opening is blocked by another tab
+- **THEN** the operation that needed a peer key is refused, and the next operation that needs one opens the store again
+
+#### Scenario: Last-seen time not recorded
+- **WHEN** a peer's key matches its pin and recording the time it was last seen does not complete
+- **THEN** the key is used as a match
+
 ### Requirement: Key mismatch on unwrap is refused unless a resolver accepts it
-The system SHALL, before unwrapping a DEK, compare the sender's public key with the pin. On mismatch it SHALL ask the registered key-change resolver; without a resolver, or when the resolver refuses, the unwrap SHALL fail with an authentication error before any decryption.
+The system SHALL compare the sender's public key with the pins when it unwraps a DEK, trying keys that match a pin first. It SHALL ask the key-change resolver only about a changed key that opened the wrap, and release that DEK only once the key is accepted and stored; without a resolver, or on refusal, the DEK SHALL be wiped and the unwrap fail with an authentication error. A key seen first SHALL be pinned only after it opened the wrap, and its DEK released only once the pin is stored.
 
 #### Scenario: No resolver registered
 - **WHEN** a sender key mismatch is detected in a context with no dialog
-- **THEN** the file is not decrypted
+- **THEN** the file is not decrypted and the file key the changed key opened is wiped without being handed over
 
 #### Scenario: User accepts the new key
 - **WHEN** the key-change dialog is accepted
 - **THEN** the new key joins the peer's trusted keys and the unwrap proceeds
+
+#### Scenario: Unwrap waits for the decision
+- **WHEN** a sender key differs from its pin and the key-change dialog has not been answered
+- **THEN** the file key is not handed over and nothing is decrypted until the user accepts the key
+
+#### Scenario: Listed changed key that does not open the wrap
+- **WHEN** a sender with a pin is listed with two changed keys and the wrap was made with the second
+- **THEN** the key-change dialog asks about the second key only, and the first is not trusted
+
+#### Scenario: Pinned key listed beside a changed one
+- **WHEN** the sender is listed with a pinned key and a changed key, and the wrap was made with the pinned key
+- **THEN** the file is decrypted and no key-change dialog is shown
+
+#### Scenario: Listed key that does not open the wrap
+- **WHEN** a sender without a pin is listed with two keys and only the second opens the wrap
+- **THEN** only the second key is pinned for the sender
+
+#### Scenario: Sender pin cannot be stored
+- **WHEN** a sender key seen for the first time opens the wrap and its pin cannot be stored
+- **THEN** the file is not decrypted and the file key is not handed to the caller
 
 ### Requirement: Accepted peer keys stay trusted
 The system SHALL NOT withdraw trust from a peer key once it was pinned or accepted, because the server may list several key pairs for one user and files are wrapped by any of them. A key the server lists again for that peer is used without a dialog, even after a later key was accepted; protection against a re-listed key whose private half leaked rests on the server.
@@ -232,7 +280,7 @@ The system SHALL NOT withdraw trust from a peer key once it was pinned or accept
 - **THEN** it is used without the key-change dialog
 
 ### Requirement: Member keys are verified against pins when granting access
-The system SHALL check each member's public key against its pin before wrapping a file key for them during invitation, backfill and upload fan-out, and SHALL skip members whose key mismatches and was not accepted.
+The system SHALL check each member's public key against its pin before wrapping a file key for them during invitation, backfill and upload fan-out, and SHALL skip members whose key mismatches and was not accepted. A changed key the user accepts SHALL be used only once it is stored among the member's trusted keys.
 
 #### Scenario: Invited member with changed key
 - **WHEN** a member being granted access has a key that mismatches its pin and the user refuses it
@@ -240,13 +288,21 @@ The system SHALL check each member's public key against its pin before wrapping 
 
 #### Scenario: Unpinned member at upload
 - **WHEN** the server lists a member whose key has never been seen on this device
-- **THEN** the key is pinned and the wrap is produced
+- **THEN** the key is pinned and the wrap is produced once the pin is stored
+
+#### Scenario: Accepted key cannot be stored
+- **WHEN** the user accepts a member's changed key and storing it among the trusted keys does not complete
+- **THEN** no wrap is produced for that key and the member is reported as a key that could not be checked
+
+#### Scenario: Two keys of one peer accepted at once
+- **WHEN** two tabs of the same user accept different changed keys of one peer at the same time
+- **THEN** both keys are among the peer's trusted keys
 
 ### Requirement: Decrypted filenames are session-scoped
 The system SHALL cache decrypted filenames only in sessionStorage and SHALL clear the cache whenever the identity is locked, an unlocked session that expires on its own included.
 
 #### Scenario: Lock clears names
-- **WHEN** the identity locks (explicitly, on idle, or on tab hidden)
+- **WHEN** the identity locks (explicitly or on idle)
 - **THEN** the filename cache is emptied and the list shows opaque names until the next unlock
 
 #### Scenario: Unlocked session expires
@@ -261,11 +317,11 @@ The system SHALL keep the auto-lock preset in localStorage and SHALL ignore valu
 - **THEN** the default preset is used
 
 ### Requirement: Revocation removes access-list entries only
-The system SHALL NOT generate a new DEK or re-encrypt file content when a member is removed from a private room. The server keeps the removed member's wraps in each file's access list, because an access-list write replaces only the users it names and never removes anyone else; access ends only because the server refuses the removed member read access.
+The system SHALL NOT generate a new DEK or re-encrypt file content when a member is removed from a private room. The server deletes the removed member's wrapped keys from the files of the room itself when their share of the room is removed, the room's current owner excepted; the ciphertext stays as it is, so what the member saved or decrypted before stays readable to them.
 
 #### Scenario: Member removed
 - **WHEN** a member is removed from a private room
-- **THEN** the ciphertext and each file's access list on the server are unchanged, and the server no longer lets the member read the files
+- **THEN** the ciphertext is unchanged, the member's entries are gone from each file's access list, and the server no longer lets the member read the files
 
 ### Requirement: No forward secrecy for already-decrypted content
 The system SHALL NOT attempt to revoke access to content a removed member already decrypted or to a DEK they already unwrapped; protection of such content rests on the server refusing further downloads.
@@ -331,8 +387,8 @@ The system SHALL operate with exactly one identity key per user. When the server
 - **WHEN** the user's only access entry on a file was wrapped for an envelope that is not the selected one
 - **THEN** the file cannot be unwrapped and the ghost-state notification applies
 
-### Requirement: DSE3 header flags and name length are not authenticated
-The system SHALL NOT authenticate the flags byte or the name length of a DSE3 header in this version; only the chunk payloads and the encrypted name are authenticated. Someone able to rewrite a stored ciphertext can change the flags the header carries or remove the encrypted name without decryption detecting it. The file content cannot be changed undetected.
+### Requirement: DSE3 header flags, chunk size and name length are not authenticated
+The system SHALL NOT authenticate the flags byte, the chunk size or the name length of a DSE3 version-2 header; only the chunk payloads with their count and position, the file nonce and the encrypted name are authenticated. Someone able to rewrite a stored ciphertext can change the flags the header carries or remove the encrypted name without decryption detecting it. A rewritten chunk size breaks the framing of the chunks, so decryption fails.
 
 #### Scenario: Form flag cleared in storage
 - **WHEN** the IS_FORM flag is cleared in the header of a stored encrypted PDF form
@@ -344,6 +400,10 @@ The system SHALL NOT authenticate the flags byte or the name length of a DSE3 he
 
 #### Scenario: Content still authenticated
 - **WHEN** the chunk bytes, the chunk count or the file nonce of a stored encrypted file are changed
+- **THEN** decryption fails with an authentication or format error and MUST NOT return any plaintext
+
+#### Scenario: Chunk size rewritten in storage
+- **WHEN** the chunk size in the header of a stored encrypted file of more than one chunk is changed
 - **THEN** decryption fails with an authentication or format error and MUST NOT return any plaintext
 
 ### Requirement: A lock wipes only the cache slot
@@ -363,3 +423,292 @@ The system SHALL refuse to wrap or unwrap a file key with a private key whose by
 #### Scenario: All-zero private key
 - **WHEN** a wrap is requested with a private key of 32 zero bytes
 - **THEN** the wrap fails and no access entry is written
+
+### Requirement: Older versions of a file are not detected
+The system SHALL NOT detect that the server returned an older version of the same file in place of the current one. Every version of a file is encrypted under that file's one data key, and the chunk authentication binds the version's file nonce, the chunk count and each chunk's position, but neither the file id nor a version number. The ciphertext of another file still fails, because it was encrypted under another key.
+
+#### Scenario: Older version served
+- **WHEN** the server returns an earlier stored version of an encrypted file in place of its current version
+- **THEN** the earlier version decrypts without an error and the user sees its content
+
+#### Scenario: Another file served
+- **WHEN** the server returns the ciphertext of another encrypted file in place of this one
+- **THEN** decryption fails with an authentication error and MUST NOT return any plaintext
+
+### Requirement: Encryption protects against a storage leak and a passive server
+The system SHALL keep the content and the original name of every file of a private room unreadable to anyone who holds the stored data without a member's unlocked key: a copy of the file storage, of the database or of a backup, and a server that stores and returns what clients send it without altering it. This is the protection the encryption is designed to give; the limits of it are requirements of their own.
+
+#### Scenario: Stored data copied
+- **WHEN** someone obtains the stored files, the access lists and the identity envelopes of a portal, and no member's passphrase or recovery phrase
+- **THEN** no file content and no original file name of a private room can be read from them
+
+#### Scenario: Server relays without altering
+- **WHEN** the server stores and returns ciphertext, wraps and public keys exactly as the clients sent them
+- **THEN** it MUST NOT be able to decrypt any file of a private room
+
+### Requirement: No protection against an active server
+The system SHALL NOT protect the files of a private room against a server that alters what it answers. The server names the members a file key is wrapped for and supplies their public keys, and a key seen for the first time is pinned without a question. A server that lists a key of its own for a member, or adds a member, receives a wrap of every file uploaded or re-wrapped after that.
+
+#### Scenario: Key supplied by the server for an unseen member
+- **WHEN** the server lists, for a member this device has never seen, a public key that is not that member's
+- **THEN** the key is pinned as first seen, no dialog is shown, and the files uploaded afterwards are wrapped for it
+
+#### Scenario: Member added by the server
+- **WHEN** the server lists among the members of a private room a user the room's people never invited
+- **THEN** the next upload wraps its file key for that user as for any member
+
+#### Scenario: Key replaced for a pinned member
+- **WHEN** the server lists a different key for a member whose key is already pinned on this device
+- **THEN** the key-change dialog is shown and no wrap is produced for the new key unless the user accepts it
+
+### Requirement: A first-seen peer key is not offered for verification
+The system SHALL NOT show the fingerprint of a peer key that is seen for the first time, and SHALL NOT let a user mark a peer key as verified. A user's own fingerprint is shown in Keys management, and a peer's known and new fingerprints only in the key-change dialog, so a key can be compared with its owner outside the portal only after it changed.
+
+#### Scenario: Key of a new member
+- **WHEN** a file key is wrapped for a member whose key this device sees for the first time
+- **THEN** no fingerprint of that key is shown and nothing asks the user to compare it
+
+#### Scenario: Members of a private room
+- **WHEN** a user opens the members of a private room
+- **THEN** no key fingerprint of another member is shown and no action marks a member's key as verified
+
+### Requirement: Metadata is visible to the server
+The system SHALL NOT hide from the server the title of a private room and of its folders, the size of each file, the length of its encrypted name, the number of its chunks, whether it is a PDF form, which user wrapped each file key, the room's members and roles, and the times of upload and change. Only the file content and the base name of a file are encrypted.
+
+#### Scenario: Room and folder titles
+- **WHEN** a private room or a folder in it is created or renamed
+- **THEN** its title is sent to the server and stored as plain text
+
+#### Scenario: File size
+- **WHEN** an encrypted file is stored
+- **THEN** the size of its content follows from the stored size, which adds a fixed header, the encrypted name and a fixed overhead per chunk
+
+#### Scenario: Sender of a wrap
+- **WHEN** a file key is wrapped for a member
+- **THEN** the access entry names the user who wrapped it
+
+### Requirement: The first sight of a peer key is decided once per peer
+The system SHALL decide the first sight of a peer's key once per current user and peer, also when several operations or tabs see keys of that peer at the same time: exactly one key SHALL be pinned as first seen, and every other key seen meanwhile SHALL be compared with that pin.
+
+#### Scenario: Two keys of one peer seen at once
+- **WHEN** two operations see different keys of a peer without a pin at the same time
+- **THEN** one key is pinned as first seen, and the other is treated as a changed key and MUST NOT be used unless the user accepts it
+
+#### Scenario: One key of one peer seen twice at once
+- **WHEN** two operations see the same key of a peer without a pin at the same time
+- **THEN** the key is pinned once, both operations go on, and no key-change dialog is shown
+
+#### Scenario: Two tabs see a new peer
+- **WHEN** two tabs of the same user see different keys of a peer without a pin at the same time
+- **THEN** exactly one key is pinned as first seen, and the other tab treats its key as a changed key
+
+### Requirement: A peer key that could not be checked is reported per operation
+The system SHALL refuse the part of an operation that needs a peer key whose pin could not be read or stored, or whose pin store could not be opened. It SHALL NOT show the key-change dialog for it, SHALL NOT report it as a refused key change or remember it as one, SHALL NOT raise the ghost-state notification for it, and SHALL tell the user in the operation's own terms.
+
+#### Scenario: Upload with a key that could not be checked
+- **WHEN** a member's key cannot be checked during the fan-out of an upload
+- **THEN** the file is uploaded, no wrap is written for that member, the member is kept as pending access for the file, and Common:EncryptedUploadShareFailed names the member, not Common:EncryptedUploadNotSharedWith
+
+#### Scenario: Next file of the batch checks again
+- **WHEN** a member's key could not be checked for one file of an upload batch
+- **THEN** the next file of the batch checks that key again and does not treat it as refused
+
+#### Scenario: Invitee whose key could not be checked
+- **WHEN** an invitee's key cannot be checked
+- **THEN** the invitee does not become a room member, no file access entry is created for them, and the invite panel names them under Common:EncryptedInviteFailed
+
+#### Scenario: Re-wrap for a member whose key could not be checked
+- **WHEN** a member's key cannot be checked while the files they lack are wrapped for them
+- **THEN** no wrap is written for them, Common:EncryptedReencryptPartialFailure counts the files, and the member row shows Common:EncryptedAccessPending
+
+#### Scenario: Backfill with a key that could not be checked
+- **WHEN** the backfill sweep cannot check a member's key
+- **THEN** no dialog is shown, no wrap is written for that member, and the member is reconsidered on the next sweep
+
+#### Scenario: Download, copy or preview with a sender key that could not be checked
+- **WHEN** the sender key of a file cannot be checked during a download, a copy or a preview
+- **THEN** the file is not decrypted, Common:EncryptedKeyCheckFailed is shown, and the ghost-state toast is not shown
+
+#### Scenario: Name recovery with a sender key that could not be checked
+- **WHEN** the sender key of a file in the list cannot be checked while its original name is recovered
+- **THEN** the file keeps its opaque name and the ghost-state toast is not shown
+
+### Requirement: An unusable member key affects only that member
+The system SHALL treat a listed public key that is not a well-formed X25519 public key as unusable for that member alone: it SHALL NOT be pinned or wrapped for, the other members of the same fan-out, invitation, re-wrap or backfill SHALL still get their wraps, and an unwrap SHALL go on to the sender's next candidate key.
+
+#### Scenario: Upload with one unusable member key
+- **WHEN** one member of a private room is listed with an unusable key during an upload
+- **THEN** the file is uploaded, every other member gets a wrap, the member is kept as pending access for the file, and Common:EncryptedUploadShareFailed names only that member
+
+#### Scenario: Invitation with one unusable key
+- **WHEN** one invitee of several is listed with an unusable key
+- **THEN** that invitee does not become a room member and is named under Common:EncryptedInviteFailed, and every other verified invitee gets a wrap of every file
+
+#### Scenario: Backfill with one unusable key
+- **WHEN** the backfill sweep meets a member listed with an unusable key
+- **THEN** every other member gets their wraps, and the member is reconsidered on the next sweep
+
+#### Scenario: Unusable sender candidate
+- **WHEN** one of the sender's listed keys is unusable and another opens the wrap
+- **THEN** the file is decrypted
+
+#### Scenario: Unusable key is not pinned
+- **WHEN** a member without a pin is listed with an unusable key
+- **THEN** no pin is stored for the member, and a well-formed key listed later for them is seen for the first time
+
+### Requirement: An external link has a key pair of its own
+The system SHALL give each external link of a private item an X25519 key pair made in the creator's browser, and SHALL wrap for the link's public key the key of every file the link covers, as for a member, with the id of the link as the recipient. The private key of the link SHALL NOT reach the server unsealed.
+
+#### Scenario: Link to a file created
+- **WHEN** a member creates an external link to an encrypted file
+- **THEN** the server receives the link's public key, its sealed private key and one wrap of the file key for the link
+
+#### Scenario: File added under a linked folder
+- **WHEN** a member uploads a file into a folder or a room that an external link covers
+- **THEN** the file key is wrapped for the link as well as for the members
+
+#### Scenario: Wrap made for a member offered to a link
+- **WHEN** a wrap made for a member, or for another link, is opened with the key of a link
+- **THEN** opening fails
+
+### Requirement: The secret of a link stays in the address
+The system SHALL seal the private key of a link under a key derived from 256 random bits placed after `#` in the address, mixed with the link's password when one is set, and SHALL derive the value shown to the server as a proof under a separate label, so that the proof does not open the sealed key.
+
+#### Scenario: Address without the secret
+- **WHEN** the address of a link is opened without the part after `#`
+- **THEN** nothing is decrypted and the page says the link is incomplete
+
+#### Scenario: Wrong password
+- **WHEN** a visitor enters a wrong password for a link that has one
+- **THEN** the sealed key does not open and no file key is produced
+
+#### Scenario: Proof seen by the server
+- **WHEN** the server holds the proof value of a link and its sealed private key
+- **THEN** the proof value does not open the sealed key
+
+### Requirement: A link holder reads what the link covers
+The system SHALL NOT claim that a private item with an external link is closed to anybody but its members: whoever holds the address, and the password when one is set, reads every file the link covers. Revoking a link SHALL NOT be presented as recalling what was already opened or downloaded.
+
+#### Scenario: Link created
+- **WHEN** a member creates an external link
+- **THEN** the interface says that anybody with the address can read the item, and offers a password and an end date
+
+#### Scenario: Link revoked
+- **WHEN** a member revokes an external link
+- **THEN** the interface says that what was opened through it stays with whoever opened it
+
+### Requirement: The page of a visitor keeps the secret of a link to the address
+The system SHALL read the secret of an opened link from the part of the address after `#` and leave it there, so that the address opens the item again. It SHALL NOT write the secret to a log, to browser storage or to statistics, send it to any server, or load on that page a script from an origin other than the portal and its Document Server.
+
+#### Scenario: Link opened
+- **WHEN** a visitor opens the address of a link
+- **THEN** the item is shown and no request of the page carries the part after `#`
+
+#### Scenario: Page reloaded
+- **WHEN** the visitor reloads the page
+- **THEN** the item opens again from the same address, after the password when the link has one
+
+#### Scenario: Script from another origin
+- **WHEN** code on the page of a visitor asks for a script from an origin other than the portal and its Document Server
+- **THEN** the policy of the page itself refuses it, whatever policy the answer of the server carried
+
+#### Scenario: Error report
+- **WHEN** an error report is made, on its own or by hand, on the page of a visitor or in the editor opened through a link
+- **THEN** the address it names ends before `#`, and no other field of the report carries the part after it
+
+#### Scenario: Address in another letter case
+- **WHEN** the path of the visitor page is opened in another letter case
+- **THEN** the visitor page is not shown at that path
+
+### Requirement: Texts name who was given access, not who is a member
+The system SHALL describe a private item that can carry an external link by who the user gave access to: the members of the room and the holders of the links the user made, with the service holding no key. It SHALL NOT say that only members can read, or use the term zero-knowledge.
+
+#### Scenario: Description of private rooms
+- **WHEN** the interface describes who can read a private room
+- **THEN** it names the members and the holders of links the user made, and says the service has no key
+
+#### Scenario: Link created
+- **WHEN** a link is created
+- **THEN** the interface says the link carries the key, so anybody who has it opens the item, and that the server does not get the key
+
+### Requirement: The secret of a link is wrapped for those who manage links
+The system SHALL wrap the secret of an external link for the public key of the room's owner and of each room manager, as a file key is wrapped and bound to the link, so that any of them can show the address again. It SHALL NOT store the secret anywhere else, SHALL NOT store the private key of the link anywhere but sealed on the server, and SHALL wrap the secret for a manager named later from the browser of one who holds it.
+
+#### Scenario: Address copied by another manager
+- **WHEN** a room manager who did not create the link copies its address
+- **THEN** the secret is unwrapped with that manager's key and the address is the one the creator got
+
+#### Scenario: Wrap offered to another link
+- **WHEN** the wrap made for one link is opened as the wrap of another link, or with the key of another user
+- **THEN** opening fails
+
+#### Scenario: Manager named later
+- **WHEN** a member becomes a room manager after a link was created
+- **THEN** the secret is wrapped for them the next time a manager who holds it, with the key unlocked, looks at the links of the item or copies the address
+
+#### Scenario: Links listed with the key locked
+- **WHEN** a manager who holds the secret looks at the links of an item while their key is locked
+- **THEN** no unlock is asked and no wrap is made
+
+#### Scenario: Manager whose key does not pass the check
+- **WHEN** the key the room lists for a manager differs from the one seen before, or the manager has no key
+- **THEN** no wrap is made for that manager, and the others get theirs
+
+#### Scenario: Member who does not manage links
+- **WHEN** a member with a lower role looks at a link of the room
+- **THEN** no wrap of its secret exists for them and the address cannot be shown
+
+### Requirement: The page asks before a new link is left without its wrapped secret
+The system SHALL ask before the page is closed or reloaded while a new link exists on the server and its secret is not yet wrapped for those who manage links.
+
+#### Scenario: Page closed before the secret is wrapped
+- **WHEN** the creator closes or reloads the page after the server has created a link and before its secret is wrapped
+- **THEN** the browser asks to confirm leaving the page first, and does not ask once the secret is wrapped
+
+### Requirement: The secret of a link is encoded for an address
+The system SHALL write the secret of a link after `#` as 43 characters of the URL-safe base64 alphabet without padding, and SHALL check the length and the alphabet of what it reads before any request to the server. A secret that fails the check SHALL be reported as an address copied incompletely, not as a wrong password or a missing link.
+
+#### Scenario: Secret cut short
+- **WHEN** a visitor opens an address whose part after `#` has fewer than 43 characters
+- **THEN** the page says the address was copied incompletely and sends nothing
+
+#### Scenario: Foreign character in the secret
+- **WHEN** the part after `#` holds a character outside the alphabet
+- **THEN** the page says the address was copied incompletely
+
+#### Scenario: Shortened address
+- **WHEN** the secret is appended to the shortened form of the link's address
+- **THEN** the address opens the item as the long one does
+
+### Requirement: A new link without the creator's wrap is revoked
+The system SHALL end the creation of a link either with its secret wrapped for the creator on the server or with the link revoked and the creation reported as failed (Common:PrivateLinkNotSaved). It SHALL NOT leave a link whose address its creator cannot read again.
+
+#### Scenario: Wrap of the creator not stored
+- **WHEN** the request that stores the wrapped secret fails, or its answer holds no wrap for the creator
+- **THEN** the link is revoked, its address is not copied or shown, and the creator sees Common:PrivateLinkNotSaved
+
+#### Scenario: Revocation fails as well
+- **WHEN** the link cannot be revoked after its wrap was not stored
+- **THEN** the creation is still reported as failed and the link stays listed for a manager to revoke
+
+### Requirement: Wraps passed on keep the settings of a link
+The system SHALL send the wraps of a link's secret made for other managers, beside what the user does, with the settings of the link as the server holds them just before the request, so that the request does not undo a change of its title, end date, audience or primary flag made elsewhere.
+
+#### Scenario: Settings changed by another manager
+- **WHEN** another manager changed the end date of a link after this page listed it, and this page then passes the secret on
+- **THEN** the link keeps the end date the other manager set
+
+#### Scenario: Link revoked meanwhile
+- **WHEN** the link is no longer on the server when the wraps are about to be sent
+- **THEN** no request is sent for it
+
+### Requirement: The page of a visitor is one page with and without a closing slash
+The system SHALL treat the path of the page of a visitor the same with and without a closing slash: the policy of the page and the layout of a public page, without the navigation of the portal, SHALL apply to both spellings.
+
+#### Scenario: Address with a closing slash
+- **WHEN** a visitor opens the address of a link whose path ends with a slash
+- **THEN** the page carries its own policy and shows no navigation of the portal, as without the slash
+
+#### Scenario: Another path that begins the same
+- **WHEN** a page whose path only begins with the path of the visitor page is opened
+- **THEN** neither the policy nor the layout of the visitor page applies

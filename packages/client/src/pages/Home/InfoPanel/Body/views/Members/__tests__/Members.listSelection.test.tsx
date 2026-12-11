@@ -37,7 +37,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ShareAccessRights } from "@docspace/shared/enums";
+import {
+  FolderType,
+  RoomsType,
+  ShareAccessRights,
+} from "@docspace/shared/enums";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 
 import {
@@ -95,6 +99,13 @@ vi.mock("@docspace/shared/components/share/sub-components/User", () => ({
   ),
 }));
 
+// The row of a link is covered by its own tests; here only its presence counts.
+vi.mock("../sub-components/LinkRow", () => ({
+  default: ({ link }: { link: { sharedTo: { title: string } } }) => (
+    <div data-testid="stub_link_row">{link.sharedTo.title}</div>
+  ),
+}));
+
 const { default: Members } = await import("../index");
 
 const members = (): TInfoPanelMembers =>
@@ -126,9 +137,11 @@ const members = (): TInfoPanelMembers =>
     expected: [],
   }) as unknown as TInfoPanelMembers;
 
-const renderMembersOf = (room: TRoom) => {
+const renderMembersOf = (room: TRoom, archivedLinks?: object[]) => {
   const setRemoveUserConfirmation = vi.fn();
   const changeUserRole = vi.fn(async () => {});
+  const setLinkParams = vi.fn();
+  const setEditLinkPanelIsVisible = vi.fn();
 
   render(
     <Provider
@@ -144,19 +157,22 @@ const renderMembersOf = (room: TRoom) => {
       selectedFolderStore={{ id: 2, isRootFolder: true }}
       publicRoomStore={{
         primaryLink: null,
-        additionalLinks: [],
+        additionalLinks: archivedLinks ?? [],
         setExternalLink: vi.fn(),
         hasExternalLinks: false,
       }}
       treeFoldersStore={{
-        isArchiveFolderRoot: false,
+        isArchiveFolderRoot: !!archivedLinks,
         isAIAgentsFolderRoot: false,
       }}
+      filesSettingsStore={{ privateRoomLinks: true }}
       dialogsStore={{
         setTemplateAccessSettingsVisible: vi.fn(),
         setEditMembersGroup: vi.fn(),
         setEditGroupMembersDialogVisible: vi.fn(),
         setRemoveUserConfirmation,
+        setLinkParams,
+        setEditLinkPanelIsVisible,
       }}
       infoPanelStore={{
         infoPanelRoomSelection: room,
@@ -182,7 +198,12 @@ const renderMembersOf = (room: TRoom) => {
     </Provider>,
   );
 
-  return { setRemoveUserConfirmation, changeUserRole };
+  return {
+    setRemoveUserConfirmation,
+    changeUserRole,
+    setLinkParams,
+    setEditLinkPanelIsVisible,
+  };
 };
 
 describe("Members tab of a room selected in a list", () => {
@@ -202,12 +223,71 @@ describe("Members tab of a room selected in a list", () => {
   });
 
   it("Members view of a room selected in a list", () => {
-    renderMembersOf(listItemOf(privateRoomDto()));
+    const { setLinkParams, setEditLinkPanelIsVisible } = renderMembersOf(
+      listItemOf(privateRoomDto()),
+    );
+
+    expect(
+      screen.getByTestId("info_panel_members_links_block"),
+    ).toBeInTheDocument();
+
+    // A link to a room needs a password: the settings of the link ask for it.
+    fireEvent.click(
+      screen.getByTestId("info_panel_members_create_additional_link"),
+    );
+    expect(setEditLinkPanelIsVisible).toHaveBeenCalledWith(true);
+    expect(setLinkParams.mock.calls[0][0]).toMatchObject({
+      privateLinkUserId: "admin",
+      link: { sharedTo: { primary: true } },
+    });
+  });
+
+  it("Member who may not change the access", () => {
+    renderMembersOf(
+      listItemOf(
+        privateRoomDto({
+          security: { EditAccess: false, Read: true },
+        } as Partial<TRoom>),
+      ),
+    );
 
     expect(screen.queryByTestId("info_panel_members_links_block")).toBeNull();
     expect(
       screen.queryByTestId("info_panel_members_create_additional_link"),
     ).toBeNull();
+  });
+
+  it("Room archived: the links it held are listed, with none to create", () => {
+    const archived = privateRoomDto({
+      rootFolderType: FolderType.Archive,
+      externalLinksCount: 1,
+      security: { EditAccess: false } as TRoom["security"],
+    });
+    const link = {
+      access: ShareAccessRights.ReadOnly,
+      sharedTo: { id: "link-1", title: "Shared link", passwordRequired: true },
+    };
+
+    renderMembersOf(listItemOf(archived), [link]);
+
+    expect(
+      screen.getByTestId("info_panel_members_links_block"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Shared link")).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("info_panel_members_add_new_link_button"),
+    ).toBeNull();
+    expect(
+      screen.queryByTestId("info_panel_members_create_additional_link"),
+    ).toBeNull();
+  });
+
+  it("Other room type", () => {
+    renderMembersOf(
+      listItemOf(privateRoomDto({ roomType: RoomsType.EditingRoom })),
+    );
+
+    expect(screen.queryByTestId("info_panel_members_links_block")).toBeNull();
   });
 
   it("Remove member of a room selected in a list", () => {
@@ -220,7 +300,7 @@ describe("Members tab of a room selected in a list", () => {
     expect(setRemoveUserConfirmation).toHaveBeenCalledWith(
       true,
       expect.any(Function),
-      true,
+      "encryptedRoom",
     );
     expect(mocks.updateRoomMemberRole).not.toHaveBeenCalled();
   });
@@ -242,5 +322,41 @@ describe("Members tab of a room selected in a list", () => {
     );
     expect(mocks.updateRoomMemberRole).toHaveBeenCalledTimes(1);
     expect(mocks.setFileEncryptionKeys).not.toHaveBeenCalled();
+  });
+
+  it("Agent manager removes a Member", async () => {
+    const { setRemoveUserConfirmation } = renderMembersOf(
+      listItemOf(roomDto({ roomType: RoomsType.AiProjectRoom })),
+    );
+
+    fireEvent.click(screen.getByTestId("member_bob_remove"));
+
+    expect(setRemoveUserConfirmation).toHaveBeenCalledWith(
+      true,
+      expect.any(Function),
+      "agentMember",
+    );
+    expect(mocks.updateRoomMemberRole).not.toHaveBeenCalled();
+
+    const [, confirm] = setRemoveUserConfirmation.mock.calls[0];
+    await confirm();
+
+    expect(mocks.updateRoomMemberRole).toHaveBeenCalledWith(
+      14,
+      expect.objectContaining({
+        invitations: [{ id: "bob", access: ShareAccessRights.None }],
+      }),
+    );
+  });
+
+  it("removes a member of an ordinary room without a confirmation", () => {
+    const { setRemoveUserConfirmation } = renderMembersOf(
+      listItemOf(roomDto()),
+    );
+
+    fireEvent.click(screen.getByTestId("member_bob_remove"));
+
+    expect(setRemoveUserConfirmation).not.toHaveBeenCalled();
+    expect(mocks.updateRoomMemberRole).toHaveBeenCalledTimes(1);
   });
 });

@@ -51,10 +51,16 @@ const HeaderComponent = ({
   defaultFolderType,
   isGuest,
   aiServicesEnabled,
+  isPrivateRoomsSectionAvailable,
+  isRoomsSectionAvailable,
+  isFormsSectionAvailable,
 }) => {
   const defaultUrl = getDefaultStartPageUrl(defaultFolderType, {
     isGuest,
     aiServicesEnabled,
+    isPrivateRoomsSectionAvailable,
+    isRoomsSectionAvailable,
+    isFormsSectionAvailable,
   });
   const logo = getLogoUrl(
     WhiteLabelLogoType.LightSmall,
@@ -88,7 +94,7 @@ const HeaderComponent = ({
 
 HeaderComponent.displayName = "Header";
 
-export default inject(({ settingsStore, userStore }) => {
+export default inject(({ settingsStore, userStore, appsStore }) => {
   const {
     currentProductId,
     theme,
@@ -105,6 +111,9 @@ export default inject(({ settingsStore, userStore }) => {
     defaultFolderType,
     isGuest: userStore.user?.isVisitor ?? false,
     aiServicesEnabled,
+    isPrivateRoomsSectionAvailable: appsStore?.isPrivateRoomsSectionAvailable,
+    isRoomsSectionAvailable: appsStore?.isInstalled("ai-rooms"),
+    isFormsSectionAvailable: appsStore?.isInstalled("ai-forms"),
     // currentProductName: (product && product.title) || "",
   };
 })(observer(HeaderComponent));

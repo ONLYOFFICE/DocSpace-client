@@ -34,6 +34,7 @@
  */
 
 import { useEffect, useState, useMemo, useRef } from "react";
+import { PrivateRoomInviteContext } from "@docspace/shared/services/private-room/invite-panel-rules";
 import { observer, inject } from "mobx-react";
 import { withTranslation, Trans } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -56,7 +57,7 @@ import {
   getMembersToRewrap,
   rewrapForInvitedMembers,
   sendPrivateRoomInvitations,
-  skippedMemberNotices,
+  notInvitedReasons,
   verifyInvitees,
 } from "@docspace/shared/services/private-room/room-member-flows";
 import { requireUnlock } from "@docspace/shared/services/encryption/secret-storage";
@@ -79,10 +80,14 @@ import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
 import PaidQuotaLimitError from "SRC_DIR/components/PaidQuotaLimitError";
 import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
 import { fixAccess } from "./utils";
+import {
+  MissingKeyContext,
+  useMissingKeyIds,
+  useMissingKeyMarks,
+} from "./useMissingKeyMarks";
 import ExternalLinks from "./sub-components/ExternalLinks";
 import InviteInput from "./sub-components/InviteInput";
 import ItemsList from "./sub-components/ItemsList";
-import InviteResult from "./sub-components/InviteResult";
 import LinkSettingsPanel from "../LinkSettingsPanel";
 import { copyShareLink } from "@docspace/shared/utils/copy";
 import { getDefaultAccessUser } from "@docspace/shared/utils/getDefaultAccessUser";
@@ -134,13 +139,22 @@ const InvitePanel = ({
   const [invitePanelIsLoding, setInvitePanelIsLoading] = useState(
     roomId !== -1,
   );
-  const [selectedRoom, setSelectedRoom] = useState(null);
+  // A room already in hand is the panel's room from its first render.
+  const [selectedRoom, setSelectedRoom] = useState(() => {
+    if (roomId === -1) return null;
+    const project = findAiProject(roomId);
+    if (project) return aiProjectToRoom(project);
+    return folders.find((folder) => folder.id === roomId) ?? null;
+  });
+  // Spec: private-rooms/room-membership, "The invite panel waits for the room it invites to"
+  const [roomLoad, setRoomLoad] = useState(
+    roomId === -1 || selectedRoom ? "loaded" : "loading",
+  );
   const [hasErrors, setHasErrors] = useState(false);
   const [shareLinks, setShareLinks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [inviteOutcome, setInviteOutcome] = useState(null);
-  // Counts sends and closes, so a re-wrap that ends after a close shows nothing.
-  const sendRunRef = useRef(0);
+  // Spec: private-rooms/room-membership, "An invitation that invited nobody keeps the invite form"
+  const [notInvited, setNotInvited] = useState([]);
   const [externalLinksVisible, setExternalLinksVisible] = useState(false);
   const [scrollAllPanelContent, setScrollAllPanelContent] = useState(false);
   const [activeLink, setActiveLink] = useState({});
@@ -166,8 +180,7 @@ const InvitePanel = ({
   const { isRTL } = useInterfaceDirection();
 
   const onClose = () => {
-    sendRunRef.current += 1;
-    setInviteOutcome(null);
+    setNotInvited([]);
     setInviteLanguage({ key: "", label: "" });
     setInfoPanelIsMobileHidden(false);
     setInvitePanelOptions({
@@ -233,18 +246,20 @@ const InvitePanel = ({
 
   const selectRoom = () => {
     if (aiProject) {
-      setSelectedRoom(aiProjectToRoom(aiProject));
-      return Promise.resolve();
+      const room = aiProjectToRoom(aiProject);
+      setSelectedRoom(room);
+      return Promise.resolve(room);
     }
 
     const room = folders.find((folder) => folder.id === roomId);
 
     if (room) {
       setSelectedRoom(room);
-      return Promise.resolve();
+      return Promise.resolve(room);
     }
     return getFolderInfo(roomId).then((info) => {
       setSelectedRoom(info);
+      return info;
     });
   };
 
@@ -314,9 +329,17 @@ const InvitePanel = ({
     }
 
     setInvitePanelIsLoading(true);
-    Promise.all([selectRoom(), getInfo()]).finally(() => {
-      disableInvitePanelLoader(false);
-    });
+    selectRoom()
+      .then(
+        (room) => {
+          setRoomLoad("loaded");
+          return room?.private ? undefined : getInfo();
+        },
+        () => setRoomLoad("failed"),
+      )
+      .finally(() => {
+        disableInvitePanelLoader(false);
+      });
   }, [roomId]);
 
   useEffect(() => {
@@ -442,7 +465,19 @@ const InvitePanel = ({
     );
   };
 
+  // The reasons describe the list as it was sent; a changed list is a new one.
+  useEffect(() => {
+    setNotInvited([]);
+  }, [inviteItems]);
+
+  const refusedMemberOf = (item) => ({
+    id: item.id ?? item.email,
+    displayName: item.displayName || item.groupName || item.email,
+  });
+
   const onClickSend = async () => {
+    if (roomLoad !== "loaded") return;
+    setNotInvited([]);
     const invitations = inviteItems.map((item) => {
       const newItem = {};
 
@@ -474,6 +509,13 @@ const InvitePanel = ({
       const invitedMembers = isPrivateInvite
         ? getMembersToRewrap(inviteItems)
         : [];
+      // Spec: private-rooms/room-membership, "A private-room invitation sends people only"
+      const memberIds = new Set(invitedMembers.map((member) => member.id));
+      const refusedNonUsers = isPrivateInvite
+        ? inviteItems
+            .filter((item) => !memberIds.has(item.id))
+            .map((item) => ({ member: refusedMemberOf(item), noKey: false }))
+        : [];
 
       let identity = null;
       if (isPrivateInvite && invitedMembers.length > 0) {
@@ -498,7 +540,7 @@ const InvitePanel = ({
       const invitationsToSend = isPrivateInvite
         ? invitations.filter(
             (invitation) =>
-              invitation.id === undefined ||
+              invitation.id !== undefined &&
               verifiedIds.has(String(invitation.id)),
           )
         : invitations;
@@ -516,16 +558,13 @@ const InvitePanel = ({
         ? getMembersToRewrap(privateSend.accepted.map(itemOf))
         : [];
       const refused = privateSend
-        ? privateSend.refused.map(({ invitation, noKey }) => {
-            const item = itemOf(invitation);
-            return {
-              member: {
-                id: item.id ?? item.email,
-                displayName: item.displayName || item.email,
-              },
+        ? [
+            ...refusedNonUsers,
+            ...privateSend.refused.map(({ invitation, noKey }) => ({
+              member: refusedMemberOf(itemOf(invitation)),
               noKey,
-            };
-          })
+            })),
+          ]
         : [];
 
       const result = !isRooms
@@ -555,10 +594,12 @@ const InvitePanel = ({
           parentId: selectedRoom?.parentId,
         });
       }
-      const showsResult =
-        isPrivateInvite && identity && invitedMembers.length > 0;
+      const endsPrivateInvite =
+        isPrivateInvite &&
+        ((identity && invitedMembers.length > 0) ||
+          refusedNonUsers.length > 0);
 
-      if (!showsResult) {
+      if (!endsPrivateInvite) {
         setIsLoading(false);
         onClose();
       }
@@ -574,22 +615,20 @@ const InvitePanel = ({
         );
       });
 
-      if (showsResult && newMembers.length === 0) {
+      if (endsPrivateInvite && newMembers.length === 0) {
         setIsLoading(false);
-        skippedMemberNotices(t, verification.skipped).forEach(
-          ({ level, text }) => toastr[level](text),
-        );
-        setInviteOutcome({
-          granted: [],
-          pending: [],
-          skipped: verification.skipped,
-          refused,
-        });
+        setNotInvited(notInvitedReasons(t, verification.skipped, refused));
         return;
       }
 
-      if (showsResult) {
-        const run = ++sendRunRef.current;
+      if (endsPrivateInvite) {
+        // Spec: private-rooms/room-membership, "Refused invitees are named after the invitation"
+        setIsLoading(false);
+        onClose();
+        notInvitedReasons(t, [], refused).forEach((text) =>
+          toastr.warning(text),
+        );
+
         const operationId = uniqueid("operation_");
 
         updateInfoPanelMembers();
@@ -599,7 +638,8 @@ const InvitePanel = ({
           operationId,
         });
 
-        let outcome = null;
+        // The re-wrap goes on after the panel closed; its notices say
+        // Common:UsersInvited or name the invitees the key check left out.
         const notices = await rewrapForInvitedMembers({
           t,
           roomId,
@@ -613,20 +653,8 @@ const InvitePanel = ({
               ...progress,
               operationId,
             }),
-          onOutcome: (value) => {
-            outcome = value;
-          },
         });
         notices.forEach(({ level, text }) => toastr[level](text));
-
-        setIsLoading(false);
-        if (run === sendRunRef.current) {
-          setInviteOutcome(
-            outcome
-              ? { ...outcome, refused }
-              : { granted: [], pending: [], skipped: [], refused },
-          );
-        }
         return;
       }
 
@@ -665,8 +693,6 @@ const InvitePanel = ({
   };
 
   const hasInvitedUsers = !!inviteItems.length;
-  const canInviteAgain =
-    !!inviteOutcome?.skipped.length || !!inviteOutcome?.refused?.length;
 
   const removeExist = (items) => {
     const filtered = items.reduce((unique, current) => {
@@ -682,19 +708,6 @@ const InvitePanel = ({
     if (items.length > filtered.length) toastr.warning(t("Common:UsersAlreadyAdded"));
 
     return filtered;
-  };
-
-  const onInviteAgain = () => {
-    const skippedIds = new Set([
-      ...inviteOutcome.skipped.map((member) => member.id),
-      ...(inviteOutcome.refused ?? []).map(({ member }) => member.id),
-    ]);
-    setInviteItems(
-      inviteItems.filter(
-        (item) => skippedIds.has(item.id) || skippedIds.has(item.email),
-      ),
-    );
-    setInviteOutcome(null);
   };
 
   const onCloseLinkSettingsPanel = () => {
@@ -912,6 +925,15 @@ const InvitePanel = ({
   };
 
   const isPrivateRoom = !!selectedRoom?.private;
+  // An agent takes no link invites: its members are invited by name only.
+  // A private room takes none either.
+  const hasLinkInvites =
+    !isPrivateRoom && roomType !== RoomsType.AiProjectRoom;
+  // Spec: private-rooms/room-membership, "People without a key are marked before the invitation is sent"
+  const getItemMarks = useMissingKeyMarks({ roomId, isPrivateRoom, t });
+  const missingKeyIds = useMissingKeyIds(getItemMarks, inviteItems);
+  // Spec: private-rooms/room-membership, "The search list of the invite panel marks a person without a key"
+  const searchMissingKeyIds = useMissingKeyIds(getItemMarks, usersList);
 
   const bodyInvitePanel = useMemo(() => {
     return (
@@ -925,7 +947,7 @@ const InvitePanel = ({
             dataTestId="invite_panel_ai_project_sources_bar"
           />
         ) : null}
-        {isPrivateRoom ? null : (
+        {hasLinkInvites ? (
           <ExternalLinks
             t={t}
             shareLinks={shareLinks}
@@ -945,7 +967,7 @@ const InvitePanel = ({
             setIsLinksToggling={setIsLinksToggling}
             setInviteContactsLink={setInviteContactsLink}
           />
-        )}
+        ) : null}
 
         <InviteInput
           t={t}
@@ -959,6 +981,7 @@ const InvitePanel = ({
           inputValue={inputValue}
           setInputValue={setInputValue}
           usersList={usersList}
+          missingKeyIds={searchMissingKeyIds}
           setUsersList={setUsersList}
           isPrivateRoom={isPrivateRoom}
         />
@@ -967,7 +990,7 @@ const InvitePanel = ({
             t={t}
             setHasErrors={setHasErrors}
             roomType={roomType}
-            externalLinksVisible={externalLinksVisible}
+            externalLinksVisible={hasLinkInvites && externalLinksVisible}
             scrollAllPanelContent={scrollAllPanelContent}
             inputsRef={inputsRef}
             invitePanelBodyRef={invitePanelBodyRef}
@@ -990,6 +1013,7 @@ const InvitePanel = ({
     invitePanelBodyRef,
     setInviteContactsLink,
     isPrivateRoom,
+    hasLinkInvites,
   ]);
 
   const closeUsersPanel = () => {
@@ -1030,6 +1054,7 @@ const InvitePanel = ({
     isOwner,
     isAdmin,
     standalone,
+    isPrivateRoom,
   );
 
   const invitedUsers = useMemo(
@@ -1081,10 +1106,11 @@ const InvitePanel = ({
         linkSettingsPanelVisible ||
         (!hideSelector ? addUsersPanelVisible : null)
       }
-      isLoading={invitePanelIsLoding}
+      isLoading={invitePanelIsLoding || roomLoad === "loading"}
       withBodyScroll
       isInvitePanelLoader
       id="invite_panel_modal"
+      aria-label={t("Common:Invite")}
     >
       {!hideSelector && addUsersPanelVisible ? (
         <ModalDialog.Container>
@@ -1124,6 +1150,7 @@ const InvitePanel = ({
               },
             }}
             currentUserId={currentUserId}
+            getItemMarks={getItemMarks}
           />
         </ModalDialog.Container>
       ) : null}
@@ -1152,13 +1179,7 @@ const InvitePanel = ({
 
       <ModalDialog.Header>
         <div className={styles.invitePanelHeader}>
-          {inviteOutcome ? (
-            t("Common:EncryptedInviteResultTitle")
-          ) : (
-            <>
-              {t("Common:Invite")} {roomId === -1 ? currentAccess?.label : ""}
-            </>
-          )}
+          {t("Common:Invite")} {roomId === -1 ? currentAccess?.label : ""}
           {roomId === -1 ? (
             <HelpButton
               tooltipMaxWidth="448px"
@@ -1199,38 +1220,48 @@ const InvitePanel = ({
         </div>
       </ModalDialog.Header>
       <ModalDialog.Body>
-        {inviteOutcome ? (
-          <InviteResult t={t} outcome={inviteOutcome} />
+        {roomLoad === "failed" ? (
+          <Text
+            role="alert"
+            fontSize="13px"
+            fontWeight={600}
+            dataTestId="invite_panel_room_load_failed"
+          >
+            {t("Common:InviteRoomLoadFailed")}
+          </Text>
         ) : (
-          bodyInvitePanel
+          <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
+            <MissingKeyContext.Provider value={missingKeyIds}>
+              {bodyInvitePanel}
+            </MissingKeyContext.Provider>
+          </PrivateRoomInviteContext.Provider>
         )}
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        {inviteOutcome ? (
-          <>
-            {canInviteAgain ? (
-              <Button
-                className="invite-again"
-                scale
-                size="normal"
-                primary
-                onClick={onInviteAgain}
-                label={t("Common:InviteAgain")}
-                testId="invite_panel_invite_again_button"
-              />
-            ) : null}
-            <Button
-              className="close-button"
-              scale
-              size="normal"
-              primary={!canInviteAgain}
-              onClick={onClose}
-              label={t("Common:CloseButton")}
-              testId="invite_panel_close_button"
-            />
-          </>
+        {roomLoad === "failed" ? (
+          <Button
+            className="close-button"
+            scale
+            size="normal"
+            primary
+            onClick={onClose}
+            label={t("Common:CloseButton")}
+            testId="invite_panel_close_button"
+          />
         ) : (
-          <>
+          <div className={styles.footerColumn}>
+            <div
+              role="status"
+              data-testid="invite_panel_not_invited"
+              className={notInvited.length ? styles.notInvited : undefined}
+            >
+              {notInvited.map((reason) => (
+                <Text key={reason} fontSize="13px" fontWeight={600}>
+                  {reason}
+                </Text>
+              ))}
+            </div>
+            <div className={styles.footerButtons}>
             <Button
               className="send-invitation"
               scale
@@ -1251,7 +1282,8 @@ const InvitePanel = ({
               isDisabled={isLoading}
               testId="invite_panel_cancel_button"
             />
-          </>
+            </div>
+          </div>
         )}
       </ModalDialog.Footer>
     </ModalDialog>

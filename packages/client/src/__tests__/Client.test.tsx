@@ -41,7 +41,7 @@ import { describe, expect, it, vi } from "vitest";
 import { FolderType } from "@docspace/shared/enums";
 
 vi.mock("react-router", () => ({
-  useLocation: () => ({ pathname: "/private/filter", search: "", state: null }),
+  useLocation: () => ({ pathname: "/encrypted/filter", search: "", state: null }),
   useNavigate: () => vi.fn(),
   Outlet: () => null,
 }));
@@ -136,6 +136,8 @@ const renderInFrame = (showMenu: boolean) =>
       }}
       filesActionsStore={{ emptyTrashInProgress: false }}
       dialogsStore={{ setEmptyTrashDialogVisible: vi.fn() }}
+      aiPresetsStore={{ presets: [] }}
+      selectedFolderStore={{ id: 1, rootFolderType: FolderType.USER, isRootFolder: true }}
       clientLoadingStore={{
         isLoaded: true,
         isLoading: false,

@@ -27,7 +27,7 @@ task 2.3 retires that limitation when the change resumes.
 
 ## 3. Upload, download, re-import and name recovery on version 3
 
-- [ ] 3.1 Run the private-room integration suites (`packages/shared/services/private-room/__tests__/{upload-download,filename-recovery,cross-user-download}.integration.test.ts`) against version-3 output, produced through the version parameter of 1.3, and against the default, and add a v2-fixture re-import case to `encrypted-upload-orchestrator.test.ts` asserting the re-imported container keeps its version-2 bytes; verify green.
+- [ ] 3.1 Run the private-room integration suites (`packages/shared/services/private-room/__tests__/{upload-download,filename-recovery,cross-user-download}.integration.test.ts`) against version-3 output, produced through the version parameter of 1.3, and against the default, and add a v2-fixture re-import case to `encrypted-upload-orchestrator.test.ts` asserting that a version-2 container is read and the re-import is written in the version the header builder writes (revised on 2026-11-20: a re-import is a new upload, `private-rooms-invite-and-upload-robustness` decision 1); verify green.
 - [ ] 3.2 Confirm the 4 KiB range read used for name recovery still covers the header for v3 (layout unchanged); verify with the existing `encrypted-filename-recovery.test.ts`.
 
 ## 4. Server and editor compatibility
@@ -45,5 +45,6 @@ task 2.3 retires that limitation when the change resumes.
 ## Workflow follow-up
 
 - Do not flip the written version (task 1.4) before task 4.3 is answered and the Document Server release that reads version 3 is named; the read side, the associated data and the tamper coverage do not wait.
-- `private-rooms-editor-contract` modifies the same "PDF form flag in the header" requirement (the server's plaintext rule); whichever change archives second re-applies the other's wording on top of the main spec before `openspec validate`.
-- Archive with `/opsx:archive private-rooms-dse3-header-authentication` after review.
+- `private-rooms-editor-contract` modifies the same "PDF form flag in the header" requirement (the server's plaintext rule); whichever change archives second re-applies the other's wording on top of the main spec before `openspec validate`. Done on 2026-11-10: the editor contract's wording (the 300-byte window and its two scenarios) reached the main spec by a sync, and this delta's block was rebased on it.
+- `private-rooms-spec-consistency` renamed the main limitation to "DSE3 header flags, chunk size and name length are not authenticated" (the chunk size joined the list) and added "Older versions of a file are not detected". When this change archives, its version-3 header binding must modify or remove that limitation for version-3 containers (version-2 files stay unauthenticated). The version-3 associated data binds the header bytes but neither the file id nor a version, so it does not close the older-version limitation.
+- Archive with `/openspec-archive-change private-rooms-dse3-header-authentication` after review.

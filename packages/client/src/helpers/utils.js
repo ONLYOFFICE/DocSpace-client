@@ -120,6 +120,11 @@ export const getCategoryTypeByFolderType = (folderType, parentId) => {
     case FolderType.Forms:
       return parentId > 0 ? CategoryType.Form : CategoryType.Forms;
 
+    // Only the Private root itself carries this type: a private room and
+    // everything in it report the Rooms root.
+    case FolderType.PrivateRooms:
+      return CategoryType.PrivateRooms;
+
     case FolderType.AiHub:
       return parentId > 0 ? CategoryType.AiHubRoom : CategoryType.AiHub;
 
@@ -219,13 +224,13 @@ export const getCategoryUrl = (categoryType, folderId) => {
       return `/forms/${folderId}/filter`;
 
     case CategoryType.PrivateRooms:
-      return "/private/filter";
+      return "/encrypted/filter";
 
     case CategoryType.PrivateRoom:
-      return `/private/${folderId}/filter`;
+      return `/encrypted/${folderId}/filter`;
 
     case CategoryType.PrivateArchive:
-      return "/private/archived/filter";
+      return "/encrypted/archived/filter";
 
     // The bare `/ai-rooms` is the Rooms app's SDK frame page; the "AI rooms"
     // section lives on the nested paths the server links to.

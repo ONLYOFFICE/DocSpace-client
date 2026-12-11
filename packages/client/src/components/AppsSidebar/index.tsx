@@ -88,11 +88,14 @@ import ArticleDevToolsBar from "@onlyoffice/apps-ui-kit/components/article/sub-c
 import { ArticleProfileLoader } from "@onlyoffice/apps-ui-kit/components/article/skeletons";
 import { useSectionNavigation } from "SRC_DIR/contexts/SectionNavigationContext";
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
+import type PluginStore from "SRC_DIR/store/PluginStore";
 import { closeAfter } from "./closeAfter";
+import { endAnimationOnSamePage } from "./endAnimationOnSamePage";
 import CollapseButton from "./CollapseButton";
 import ProfileBlock from "./ProfileBlock";
 import LiveChatBlock from "./LiveChatBlock";
 import AppsPluginItems from "./AppsPluginItems/AppsPluginItems";
+import ArticleWidgetSlot from "./ArticleWidgetSlot";
 import { BackButtonLoader, HeaderLoader, NavMenuLoader } from "./SidebarLoader";
 import { useSidebarShowText } from "./useSidebarShowText";
 import {
@@ -112,6 +115,13 @@ export type SidebarVariant = "primary" | "secondary";
 export type AppsSidebarProps = {
   groups: NavMenuGroup[];
   activeId?: string;
+  /**
+   * What the collapsed (icon-only) sidebar shows in place of `groups`, and
+   * its active entry: entries that only make sense with their text can be
+   * left out there. Without it the collapsed sidebar shows `groups`.
+   */
+  collapsedGroups?: NavMenuGroup[];
+  collapsedActiveId?: string;
   variant?: SidebarVariant;
   isNavLoading?: boolean;
   /** Hides the section "Back" button (secondary variant). */
@@ -135,6 +145,7 @@ type AppsSidebarViewProps = AppsSidebarProps & {
   articleOpen?: boolean;
   articleButtonItems?: AppsPluginsItems | null;
   articleNavigationItems?: PluginNavigationItems | null;
+  articleWidgetItems?: PluginStore["articleWidgetItemsList"];
   toggleArticleOpen?: () => void;
   onBack?: () => void;
   backLabel?: string;
@@ -142,8 +153,10 @@ type AppsSidebarViewProps = AppsSidebarProps & {
 };
 
 export const AppsSidebarView = ({
-  groups,
-  activeId,
+  groups: expandedGroups,
+  activeId: expandedActiveId,
+  collapsedGroups,
+  collapsedActiveId,
   variant = "primary",
   showText,
   toggleShowText,
@@ -156,11 +169,16 @@ export const AppsSidebarView = ({
   backLabel,
   articleButtonItems,
   articleNavigationItems,
+  articleWidgetItems,
   pluginSection,
   isNavLoading,
   limitedAccessDevToolsForUsers,
   withDevTools,
 }: AppsSidebarViewProps) => {
+  const isCollapsedView = !showText && !!collapsedGroups;
+  const groups = isCollapsedView ? collapsedGroups : expandedGroups;
+  const activeId = isCollapsedView ? collapsedActiveId : expandedActiveId;
+
   const showBackButton = variant === "secondary" && !hideBack;
   const hideFooter = variant === "secondary";
 
@@ -210,6 +228,12 @@ export const AppsSidebarView = ({
   // While the nav skeleton is up, the footer (plugin slots + banner) stays
   // hidden so it doesn't appear ahead of the navigation it sits under.
   const showFooter = !isNavLoading && (hasPluginItems || showDevToolsBar);
+  const pluginWidget =
+    pluginSection && !isNavLoading
+      ? articleWidgetItems?.find(
+          ({ value }) => !value.appears || value.appears.includes(pluginSection),
+        )?.value
+      : undefined;
 
   const handleBackdropClick = () => {
     toggleArticleOpen?.();
@@ -229,10 +253,24 @@ export const AppsSidebarView = ({
   // navigation click. Wrap every item/sub-item onClick to run its own handler
   // first (navigate) and then close the article. Off mobile the article is
   // pinned, so handlers pass through untouched.
-  const mobileGroups = useMemo(() => {
-    if (!isMobile) return navGroups;
+  // An entry that reopens the page on screen finishes its highlight's fill
+  // itself, since that page loads nothing to report the end.
+  const animatedGroups = useMemo(
+    () =>
+      navGroups.map((group) => ({
+        ...group,
+        items: group.items.map((item: NavMenuItem) => ({
+          ...endAnimationOnSamePage(item),
+          children: item.children?.map(endAnimationOnSamePage),
+        })),
+      })),
+    [navGroups],
+  );
 
-    return navGroups.map((group) => ({
+  const mobileGroups = useMemo(() => {
+    if (!isMobile) return animatedGroups;
+
+    return animatedGroups.map((group) => ({
       ...group,
       items: group.items.map((item: NavMenuItem) => ({
         ...item,
@@ -243,7 +281,7 @@ export const AppsSidebarView = ({
         })),
       })),
     }));
-  }, [navGroups, isMobile, toggleArticleOpen]);
+  }, [animatedGroups, isMobile, toggleArticleOpen]);
 
   const articleContent = (
     <>
@@ -328,6 +366,9 @@ export const AppsSidebarView = ({
               )}
             </div>
           )}
+          {pluginWidget ? (
+            <ArticleWidgetSlot item={pluginWidget} showText={showText} />
+          ) : null}
           {isNavLoading ? (
             <NavMenuLoader showText={showText} />
           ) : (
@@ -335,7 +376,7 @@ export const AppsSidebarView = ({
               groups={mobileGroups}
               activeItemId={activePluginItemId ?? activeId}
               iconOnly={!showText}
-              withExpandControl={isMobile}
+              keepExpanded
               withAnimation
               // Items that carry `linkData` render as real router links, so
               // middle-click / Ctrl-click / "Open link in new tab" work on the
@@ -419,6 +460,7 @@ type AppsSidebarConnectedProps = AppsSidebarProps & {
   toggleArticleOpen?: () => void;
   articleButtonItems?: AppsPluginsItems | null;
   articleNavigationItems?: PluginNavigationItems | null;
+  articleWidgetItems?: PluginStore["articleWidgetItemsList"];
   limitedAccessDevToolsForUsers?: boolean;
 };
 
@@ -466,6 +508,7 @@ export default inject<TStore>(
     isNotPaidPeriod: currentTariffStatusStore.isNotPaidPeriod,
     articleButtonItems: pluginStore?.articleButtonItemsList,
     articleNavigationItems: pluginStore?.articleNavigationItemsList,
+    articleWidgetItems: pluginStore?.articleWidgetItemsList,
     limitedAccessDevToolsForUsers: settingsStore.limitedAccessDevToolsForUsers,
   }),
 )(observer(AppsSidebar));

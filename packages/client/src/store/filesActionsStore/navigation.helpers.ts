@@ -57,6 +57,10 @@ import {
   getCategoryUrl,
 } from "SRC_DIR/helpers/utils";
 import { getSectionTrashTarget } from "SRC_DIR/helpers/articleNavigation";
+import {
+  getAiWorkspaceListType,
+  getAiWorkspaceListUrlOf,
+} from "SRC_DIR/helpers/aiWorkspace";
 import RoomsFilter from "@docspace/shared/api/rooms/filter";
 import UsersFilter from "@docspace/shared/api/people/filter";
 import GroupsFilter from "@docspace/shared/api/groups/filter";
@@ -70,8 +74,11 @@ import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 import { createFolderNavigation } from "SRC_DIR/helpers/createFolderNavigation";
 import { hideInfoPanel } from "SRC_DIR/helpers/info-panel";
+import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
+import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import { CategoryType } from "@docspace/shared/constants";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { SECTION_ROOT_FOLDER_TYPES } from "./helpers";
@@ -129,8 +136,27 @@ self: FilesActionStore
     filter.searchArea = RoomSearchArea.Forms;
   }
 
+  if (correctCategoryType === CategoryType.PrivateRooms) {
+    filter.searchArea = RoomSearchArea.PrivateRooms;
+  }
+
+  // A room of the AI Chat section goes back to the list it is in (Skill
+  // sets, Knowledge bases, Agents), as the sidebar entry opens it, or to the
+  // list it is on: the section's list with no type draws the Rooms body.
   if (correctCategoryType === CategoryType.AiHub) {
-    filter.searchArea = RoomSearchArea.AiHub;
+    const roomType =
+      self.selectedFolderStore.pathParts?.find((part) => part.roomType != null)
+        ?.roomType ??
+      self.selectedFolderStore.roomType ??
+      self.selectedFolderStore.navigationPath?.find((item) => item.isRoom)
+        ?.roomType ??
+      getAiWorkspaceListType(window.DocSpace.location.search);
+
+    window.DocSpace.navigate(
+      getAiWorkspaceListUrlOf(roomType, self.userStore?.user?.id),
+      { state, replace: true },
+    );
+    return;
   }
 
   if (
@@ -604,6 +630,13 @@ self: FilesActionStore,
       return;
     }
 
+    // A skill opens as a skill, not as the Markdown file that holds it: its
+    // instructions to read, with Edit there for those who may change it.
+    if (isSkillFile(item, self.selectedFolderStore)) {
+      self.dialogsStore.setEditSkillFile(item as unknown as TFile, true);
+      return;
+    }
+
     // an encrypted file stays on the normal open path: the plugin registered
     // for this extension could only pass ciphertext outside the room
     if (fileItemsList && enablePlugins && !item.encrypted) {
@@ -628,11 +661,19 @@ self: FilesActionStore,
       }
     }
 
-    // Conversion runs on the server, which only ever sees ciphertext for a
-    // private room, so neither the converter nor the editor can open such a
-    // file. Say that instead of failing later with a generic error.
-    if (item.encrypted && item.viewAccessibility?.MustConvert) {
-      toastr.info(t!("Common:PrivateRoomConvertNotSupported"));
+    // Spec: private-rooms/file-operations, "Only formats the editor opens encrypted are opened"
+    const openRefusal = item.encrypted
+      ? getEncryptedOpenRefusal(
+          item,
+          self.filesSettingsStore?.extsWebEncrypt,
+        )
+      : null;
+    if (openRefusal) {
+      toastr.info(
+        openRefusal === "convert"
+          ? t!("Common:PrivateRoomConvertNotSupported")
+          : t!("Common:PrivateRoomFormatNotSupported"),
+      );
       return;
     }
 
@@ -672,12 +713,15 @@ self: FilesActionStore,
           !item.startFilling;
 
       // A Knowledge room's files are sources to index: read or replaced by
-      // an upload, never edited, whatever the caller's role.
-      const readOnlyRoom =
+      // an upload, never edited, whatever the caller's role. A Markdown file
+      // reaching this point has no Markdown plugin to edit it (the plugin
+      // opened it above otherwise), so it is only viewed.
+      const readOnly =
         self.selectedFolderStore.roomType === RoomsType.KnowledgeRoom ||
-        self.selectedFolderStore.parentRoomType === FolderType.KnowledgeRoom;
+        self.selectedFolderStore.parentRoomType === FolderType.KnowledgeRoom ||
+        isMarkdownFile(item.fileExst);
 
-      return openDocEditor(id, readOnlyRoom, shareKey, canEditForm && !readOnlyRoom);
+      return openDocEditor(id, readOnly, shareKey, canEditForm && !readOnly);
     }
 
     if (isMediaOrImage) {

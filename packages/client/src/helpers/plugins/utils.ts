@@ -55,6 +55,7 @@ import {
   setRoomsView,
 } from "../info-panel";
 import { isPluginSectionPath } from "./navigation";
+import { showHtmlInFrame } from "./htmlFrame";
 
 import { TMessageActionsParams } from "./types";
 
@@ -79,6 +80,10 @@ export const messageActions = ({
   updateEventListenerItems,
   updateArticleButtonItems,
   updateArticleNavigationItems,
+  updateDashboardWidgetItems,
+  updateArticleWidgetItem,
+  updateProfileTabItems,
+  updateProfileFieldItems,
   updateFileItems,
   updateCreateDialogProps,
   updatePlugin,
@@ -86,6 +91,7 @@ export const messageActions = ({
   setPluginMediaViewerProps,
   setReactPluginModalState,
   reactPluginCurrentFile,
+  closeMobileArticle,
 }: TMessageActionsParams): void => {
   if (!message || !message.actions || message.actions.length === 0) return;
 
@@ -260,6 +266,22 @@ export const messageActions = ({
         updateArticleNavigationItems?.(pluginName);
 
         break;
+      case PluginActions.updateDashboardWidgetItems:
+        updateDashboardWidgetItems?.(pluginName);
+
+        break;
+      case PluginActions.updateArticleWidgetItem:
+        updateArticleWidgetItem?.(pluginName);
+
+        break;
+      case PluginActions.updateProfileTabItems:
+        updateProfileTabItems?.(pluginName);
+
+        break;
+      case PluginActions.updateProfileFieldItems:
+        updateProfileFieldItems?.(pluginName);
+
+        break;
       case PluginActions.updateFileItems:
         updateFileItems?.(pluginName);
 
@@ -281,18 +303,29 @@ export const messageActions = ({
 
         break;
       }
+      case PluginActions.showHtmlInFrame:
+        if (message.htmlFrameProps) showHtmlInFrame(message.htmlFrameProps);
+
+        break;
+
       case PluginActions.saveSettings:
         if (message.settings !== undefined) {
           updatePlugin?.(pluginName, null, message.settings);
         }
         break;
 
-      case PluginActions.navigate:
+      case PluginActions.navigate: {
         if (!message.navigatePath) return;
 
-        window.DocSpace.navigate(message.navigatePath);
+        const { pathname, search, hash } = window.location;
+
+        window.DocSpace.navigate(message.navigatePath, {
+          replace: message.navigatePath === `${pathname}${search}${hash}`,
+        });
+        closeMobileArticle?.();
 
         break;
+      }
 
       case PluginActions.openInfoPanel:
         setPluginDialogVisible?.(false);
@@ -357,6 +390,12 @@ export const messageActions = ({
   });
 };
 
+/** The Plugin SDK page of Developer Tools, which lists the plugins: the one Developer Tools page with an AI chat. */
+export const PLUGIN_SDK_PATH = "/developer-tools/plugin-sdk";
+
+export const isPluginSdkPath = (pathname: string): boolean =>
+  pathname.includes(PLUGIN_SDK_PATH);
+
 export const isPluginPage = (): boolean =>
   isPluginSectionPath(window.location.pathname);
 
@@ -374,6 +413,14 @@ export const getPluginUrl = (url: string, file: string): string => {
     file,
   );
 };
+
+export const getPluginHash = ({
+  url,
+  version,
+}: {
+  url?: string;
+  version: string;
+}): string => new URLSearchParams(url?.split("?")[1]).get("hash") ?? version;
 
 export const isSameId = (
   first: number | string | null | undefined,
@@ -403,3 +450,26 @@ export function borderToStyle(border: IBox["borderProp"]): {
   };
 }
 
+export const PLUGIN_WAIT_MS = 10000;
+
+export const settleWithin = (
+  work: Promise<unknown>,
+  ms = PLUGIN_WAIT_MS,
+): Promise<void> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timedOut = false;
+
+  work.catch((e) => {
+    if (timedOut) console.error("[Plugins] Failed after the wait:", e);
+  });
+
+  return Promise.race([
+    work.then(() => undefined),
+    new Promise<void>((resolve) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve();
+      }, ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+};

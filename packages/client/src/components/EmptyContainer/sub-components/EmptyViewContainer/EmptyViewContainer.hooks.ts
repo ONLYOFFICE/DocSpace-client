@@ -58,6 +58,10 @@ import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
+import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { useAIActivation } from "SRC_DIR/Hooks/useAIActivation";
 import { AI_SETTINGS_URL } from "SRC_DIR/helpers/constants";
 
@@ -145,6 +149,7 @@ export const useEmptyView = (
       isRootEmptyPage,
       rootFolderType,
       isPublicRoom,
+      isPrivateScope,
     );
 
     return { description, title, icon };
@@ -188,6 +193,7 @@ export const useOptions = (
     roomsFolder,
     userId,
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     setViewInfoPanel,
     onClickInviteUsers,
     setVisibleInfoPanel,
@@ -195,7 +201,7 @@ export const useOptions = (
     setQuotaWarningDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
-    setGenerateSkillDialogVisible,
+    requestCreateSkill,
     inviteUser: inviteRootUser,
     setTemplateAccessSettingsVisible,
 
@@ -211,6 +217,8 @@ export const useOptions = (
     onShowTemplateGallery,
     vectorizationEnabled = true,
     isCreateSkillWithAIAvailable = true,
+    isCreateMarkdownAvailable = false,
+    isCreateSkillAvailable = false,
     createRoom,
   }: EmptyViewContainerProps,
   t: TTranslation,
@@ -253,7 +261,11 @@ export const useOptions = (
   }, [roomsFolder?.rootFolderType, roomsFolder?.title, userId]);
 
   const onGoToPrivate = useCallback((): LinkProps => {
-    const newFilter = RoomsFilter.getDefault(userId, RoomSearchArea.Active);
+    const newFilter = RoomsFilter.getDefault(
+      userId,
+      RoomSearchArea.PrivateRooms,
+    );
+    newFilter.searchArea = RoomSearchArea.PrivateRooms;
 
     return {
       to: {
@@ -330,8 +342,10 @@ export const useOptions = (
       return;
     }
 
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    const isAiWorkspace = isAiWorkspacePath();
+    if (isAiWorkspace ? isWarningAIAgentsDialog : isWarningRoomsDialog) {
+      setQuotaWarningDialogVisible(true, isAiWorkspace ? "aiAgents" : "rooms");
       return;
     }
 
@@ -344,16 +358,17 @@ export const useOptions = (
         isAiProjectCreate?: boolean;
       };
     };
-    // In the "Forms" section only Form Filling Rooms can be created; "AI
-    // rooms" offers its own chooser.
+    // In the "Forms" section only Form Filling Rooms can be created; the AI
+    // Workspace list creates what it holds.
     if (window.location.pathname.startsWith("/forms")) {
       event.payload = { startRoomType: RoomsType.FormRoom };
     } else if (window.location.pathname.startsWith("/ai-rooms/")) {
-      event.payload = { isAiRoomsCreate: true };
+      event.payload = getAiWorkspaceCreatePayload(window.location.search);
     }
     window.dispatchEvent(event);
   }, [
     isWarningRoomsDialog,
+    isWarningAIAgentsDialog,
     setQuotaWarningDialogVisible,
     selectedFolder?.id,
     createRoom,
@@ -434,8 +449,8 @@ export const useOptions = (
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
   const createSkillWithAI = useCallback(() => {
-    setGenerateSkillDialogVisible?.(true);
-  }, [setGenerateSkillDialogVisible]);
+    requestCreateSkill?.();
+  }, [requestCreateSkill]);
 
   const onCreate = useCallback(
     (extension: ExtensionType, withoutDialog?: boolean) => {
@@ -527,6 +542,8 @@ export const useOptions = (
         vectorizationEnabled,
         isCreateSkillWithAIAvailable,
         isPrivateRoomsRoute(pathname),
+        isCreateMarkdownAvailable,
+        isCreateSkillAvailable,
       ),
     [
       type,
@@ -566,6 +583,8 @@ export const useOptions = (
       templateGalleryAvailable,
       vectorizationEnabled,
       isCreateSkillWithAIAvailable,
+      isCreateMarkdownAvailable,
+      isCreateSkillAvailable,
       pathname,
     ],
   );

@@ -36,7 +36,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { observable, runInAction } from "mobx";
 import api from "@docspace/shared/api";
-import type RoomsFilter from "@docspace/shared/api/rooms/filter";
+import RoomsFilter from "@docspace/shared/api/rooms/filter";
 import {
   FileType,
   FolderType,
@@ -143,6 +143,64 @@ const highTotalPayload = () => ({
   current: { id: 7, parentId: 0, rootFolderType: FolderType.Rooms, security: {} },
 });
 
+describe("FilesStore.fetchRooms — AI Workspace empty list", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const fetchEmptyAiList = async (filter: RoomsFilter) => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isAiSectionFolder: true },
+    });
+    vi.spyOn(api.rooms, "getRooms").mockResolvedValue(roomsPayload([]) as never);
+    store.setIsEmptyPage(false);
+    await store.fetchRooms(0, filter);
+    return store;
+  };
+
+  it("an empty agents list shows the section's own empty view", async () => {
+    const store = await fetchEmptyAiList(
+      RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub),
+    );
+    expect(store.isEmptyPage).toBe(true);
+  });
+
+  it("an empty Skills list shows the section's own empty view", async () => {
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+    filter.type = String(RoomsType.InstructionsRoom);
+    const store = await fetchEmptyAiList(filter);
+    expect(store.isEmptyPage).toBe(true);
+  });
+
+  it("a search with no results is still the filtered empty view", async () => {
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+    filter.filterValue = "plan";
+    const store = await fetchEmptyAiList(filter);
+    expect(store.isEmptyPage).toBe(false);
+  });
+});
+
+describe("FilesStore.fetchRooms — agents' cards", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const fetchIn = async (rootFolderType: FolderType) => {
+    const store = createTestFilesStore();
+    const aiProjectsStore = { markAgentsListRead: vi.fn() };
+    store.aiProjectsStore = aiProjectsStore;
+    const payload = roomsPayload([room(1)]);
+    payload.current.rootFolderType = rootFolderType;
+    vi.spyOn(api.rooms, "getRooms").mockResolvedValue(payload as never);
+    await store.fetchRooms(0);
+    return aiProjectsStore;
+  };
+
+  it("has the agents' cards read the portal's chat model again with the AI list", async () => {
+    expect((await fetchIn(FolderType.AiHub)).markAgentsListRead).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves them alone for another list", async () => {
+    expect((await fetchIn(FolderType.Rooms)).markAgentsListRead).not.toHaveBeenCalled();
+  });
+});
+
 describe("FilesStore.fetchRooms — last-page clamp", () => {
   afterEach(() => vi.restoreAllMocks());
 
@@ -193,7 +251,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Host enables private rooms in a frame: the rooms request waits for the frame configuration", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     let settle = () => {};
     store.appsStore = {
@@ -220,10 +278,14 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it.each([
-    ["/private/filter", RoomSearchArea.Active],
-    ["/private/12/filter", RoomSearchArea.Active],
-    ["/private/archived/filter", RoomSearchArea.Archive],
-  ])("List opened: Private on %s", async (pathname, searchArea) => {
+    ["/encrypted/filter", null, RoomSearchArea.PrivateRooms],
+    ["/encrypted/12/filter", null, RoomSearchArea.PrivateRooms],
+    [
+      "/encrypted/archived/filter",
+      RoomPrivacyFilter.Private,
+      RoomSearchArea.Archive,
+    ],
+  ])("List opened: Private on %s", async (pathname, privacyFilter, searchArea) => {
     openAddress(pathname);
     const store = storeOnRoomsList(true);
     const getRooms = vi
@@ -232,18 +294,19 @@ describe("FilesStore rooms requests — Private section scope", () => {
 
     await store.fetchRooms(0);
 
-    expect(sentFilter(getRooms)).toMatchObject({
-      privacyFilter: RoomPrivacyFilter.Private,
-      searchArea,
-    });
+    expect(sentFilter(getRooms)).toMatchObject({ privacyFilter, searchArea });
   });
 
   it.each([
-    ["/rooms/shared/filter", RoomSearchArea.Active],
-    ["/rooms/archived/filter", RoomSearchArea.Archive],
+    ["/rooms/shared/filter", RoomSearchArea.Active, null],
+    [
+      "/rooms/archived/filter",
+      RoomSearchArea.Archive,
+      RoomPrivacyFilter.NotPrivate,
+    ],
   ])(
-    "NotPrivate on %s while the section is available",
-    async (pathname, searchArea) => {
+    "Section available: %s",
+    async (pathname, searchArea, privacyFilter) => {
       openAddress(pathname);
       const store = storeOnRoomsList(true);
       const getRooms = vi
@@ -254,35 +317,58 @@ describe("FilesStore rooms requests — Private section scope", () => {
 
       await store.fetchRooms(0, filter);
 
-      expect(sentFilter(getRooms)).toMatchObject({
-        privacyFilter: RoomPrivacyFilter.NotPrivate,
-        searchArea,
-      });
+      expect(sentFilter(getRooms)).toMatchObject({ privacyFilter, searchArea });
     },
   );
 
   it.each([
     ["Search in Rooms", { filterValue: "budget" }],
     ["Room group opened in Rooms", { groupId: "group-1" }],
-  ])(
-    "%s: NotPrivate while the section is available",
-    async (_, query) => {
-      const store = storeOnRoomsList(true);
-      const getRooms = vi
-        .spyOn(api.rooms, "getRooms")
-        .mockResolvedValue(roomsPayload([room(1)]) as never);
-      const filter = Object.assign(store.roomsFilter.clone(), query);
+  ])("%s: no privacy filter", async (_, query) => {
+    const store = storeOnRoomsList(true);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+    const filter = Object.assign(store.roomsFilter.clone(), query);
 
-      await store.fetchRooms(0, filter);
+    await store.fetchRooms(0, filter);
 
-      expect(sentFilter(getRooms)).toMatchObject({
-        ...query,
-        privacyFilter: RoomPrivacyFilter.NotPrivate,
-      });
-    },
-  );
+    expect(sentFilter(getRooms)).toMatchObject({
+      ...query,
+      privacyFilter: null,
+    });
+  });
 
-  it("none while the section is not available", async () => {
+  it("Address asks Rooms for private rooms", async () => {
+    const store = storeOnRoomsList(true);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+    const filter = store.roomsFilter.clone();
+    filter.privacyFilter = RoomPrivacyFilter.Private;
+
+    await store.fetchRooms(0, filter);
+
+    expect(sentFilter(getRooms).privacyFilter).toBeNull();
+  });
+
+  it("Address with another search area", async () => {
+    const store = storeOnRoomsList(true);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+    const filter = store.roomsFilter.clone();
+    filter.searchArea = RoomSearchArea.Any;
+
+    await store.fetchRooms(0, filter);
+
+    expect(sentFilter(getRooms)).toMatchObject({
+      searchArea: RoomSearchArea.Any,
+      privacyFilter: RoomPrivacyFilter.NotPrivate,
+    });
+  });
+
+  it("Section not available: the same requests", async () => {
     const getRooms = vi
       .spyOn(api.rooms, "getRooms")
       .mockResolvedValue(roomsPayload([room(1)]) as never);
@@ -299,7 +385,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Address carries another privacy value: the URL privacyFilter and searchArea are overridden, roomsFilter is not mutated", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     const getRooms = vi
       .spyOn(api.rooms, "getRooms")
@@ -311,8 +397,8 @@ describe("FilesStore rooms requests — Private section scope", () => {
     await store.fetchRooms(0, filter);
 
     expect(sentFilter(getRooms)).toMatchObject({
-      privacyFilter: RoomPrivacyFilter.Private,
-      searchArea: RoomSearchArea.Active,
+      privacyFilter: null,
+      searchArea: RoomSearchArea.PrivateRooms,
     });
     expect(filter.privacyFilter).toBe(RoomPrivacyFilter.NotPrivate);
     expect(store.roomsFilter.privacyFilter).toBe(RoomPrivacyFilter.NotPrivate);
@@ -320,7 +406,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Next page: the next-page request keeps the scope", async () => {
-    openAddress("/private/archived/filter");
+    openAddress("/encrypted/archived/filter");
     const store = storeOnRoomsList(true);
     store.folders = [room(1)] as never;
     store.roomsFilter.total = 10;
@@ -339,7 +425,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Refill after archiving: the refill after rooms leave the list keeps the scope", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     store.folders = [room(1), room(2), room(3)] as never;
     store.roomsFilter.total = 200;
@@ -350,10 +436,32 @@ describe("FilesStore rooms requests — Private section scope", () => {
     await store.removeFiles(null, [1]);
 
     expect(sentFilter(getRooms)).toMatchObject({
-      privacyFilter: RoomPrivacyFilter.Private,
-      searchArea: RoomSearchArea.Active,
+      privacyFilter: null,
+      searchArea: RoomSearchArea.PrivateRooms,
     });
     expect(store.folders.map((f) => f.id)).toEqual([2, 3, 4]);
+  });
+
+  it.each([
+    ["on", false, true],
+    ["off", true, false],
+  ])("App switched %s", async (_, before, after) => {
+    // A folder of a room is open, so the rooms list itself is not reloaded.
+    openAddress("/rooms/shared/12/filter");
+    const store = storeOnRoomsList(true);
+    const fetchTreeFolders = vi.fn(async () => {});
+    store.treeFoldersStore.fetchTreeFolders = fetchTreeFolders as never;
+    const apps = observable({
+      isPrivateRoomsSectionAvailable: before,
+      isInstalled: () => true,
+    });
+    store.watchPrivateRoomsSection(apps);
+
+    runInAction(() => {
+      apps.isPrivateRoomsSectionAvailable = after;
+    });
+
+    await vi.waitFor(() => expect(fetchTreeFolders).toHaveBeenCalledTimes(1));
   });
 
   it("reloads the open Rooms list when the section availability flips", async () => {
@@ -377,12 +485,10 @@ describe("FilesStore rooms requests — Private section scope", () => {
       apps.isPrivateRoomsSectionAvailable = true;
     });
     await vi.waitFor(() => expect(getRooms).toHaveBeenCalledTimes(2));
-    expect(sentFilter(getRooms, 1).privacyFilter).toBe(
-      RoomPrivacyFilter.NotPrivate,
-    );
+    expect(sentFilter(getRooms, 1).privacyFilter).toBeNull();
   });
 
-  it.each(["/private/filter", "/rooms/shared/12/filter"])(
+  it.each(["/encrypted/filter", "/rooms/shared/12/filter"])(
     "leaves %s alone when the section availability flips",
     async (pathname) => {
       openAddress(pathname);
@@ -432,5 +538,69 @@ describe("FilesStore.fetchRooms — selection carried into the list", () => {
 
     expect(store.bufferSelection).toBeNull();
     expect(store.selection).toEqual([]);
+  });
+});
+
+describe("FilesStore room quota — the list stays in its section (Bug 84973)", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const requestedFilter = (getRooms: { mock: { calls: unknown[][] } }) =>
+    getRooms.mock.calls[0][0] as RoomsFilter;
+
+  const aiRoomsFilter = () => {
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+    filter.type = [String(RoomsType.KnowledgeRoom)];
+    return filter;
+  };
+
+  it("reads AI rooms again after a custom quota is set there", async () => {
+    const store = createTestFilesStore();
+    store.roomsFilter = aiRoomsFilter();
+    vi.spyOn(api.rooms, "setCustomRoomQuota").mockResolvedValue([] as never);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+
+    await store.setCustomRoomQuota([1], 100);
+
+    expect(requestedFilter(getRooms).searchArea).toBe(RoomSearchArea.AiHub);
+    expect(requestedFilter(getRooms).type).toEqual([
+      String(RoomsType.KnowledgeRoom),
+    ]);
+  });
+
+  it("reads AI rooms again after the quota is reset there", async () => {
+    const store = createTestFilesStore();
+    store.roomsFilter = aiRoomsFilter();
+    vi.spyOn(api.rooms, "resetRoomQuota").mockResolvedValue([] as never);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+
+    await store.resetRoomQuota([1]);
+
+    expect(requestedFilter(getRooms).searchArea).toBe(RoomSearchArea.AiHub);
+  });
+
+  it("keeps the default filter in the Rooms section", async () => {
+    const store = createTestFilesStore();
+    vi.spyOn(api.rooms, "setCustomRoomQuota").mockResolvedValue([] as never);
+    const getRooms = vi
+      .spyOn(api.rooms, "getRooms")
+      .mockResolvedValue(roomsPayload([room(1)]) as never);
+
+    await store.setCustomRoomQuota([1], 100);
+
+    expect(requestedFilter(getRooms).searchArea).toBe(RoomSearchArea.Active);
+  });
+
+  it("does not read the list again inside a room", async () => {
+    const store = createTestFilesStore();
+    vi.spyOn(api.rooms, "setCustomRoomQuota").mockResolvedValue([] as never);
+    const getRooms = vi.spyOn(api.rooms, "getRooms");
+
+    await store.setCustomRoomQuota([1], 100, true);
+
+    expect(getRooms).not.toHaveBeenCalled();
   });
 });

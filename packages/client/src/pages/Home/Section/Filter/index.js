@@ -41,7 +41,6 @@ import { withTranslation } from "react-i18next";
 
 import { isMobile, isTablet } from "@docspace/shared/utils";
 import {
-  AI_HUB_SECTION_TYPES,
   ROOMS_SECTION_TYPES,
 } from "@docspace/shared/utils/rooms";
 import FilterInput from "@onlyoffice/apps-ui-kit/components/filter";
@@ -89,7 +88,11 @@ import { getManyPDFTitle } from "@docspace/shared/utils/getPDFTite";
 
 import { getRoomTypeName } from "SRC_DIR/helpers/filesUtils";
 import { createGroup } from "SRC_DIR/helpers/contacts";
-import { getSectionCreateButton } from "SRC_DIR/helpers/getSectionCreateButton";
+import {
+  getSectionCreateButton,
+  isCreateButtonFloating,
+} from "SRC_DIR/helpers/getSectionCreateButton";
+import { getAiWorkspaceListType } from "SRC_DIR/helpers/aiWorkspace";
 
 import ViewRowsReactSvgUrl from "PUBLIC_DIR/images/view-rows.react.svg?url";
 import ViewTilesReactSvgUrl from "PUBLIC_DIR/images/view-tiles.react.svg?url";
@@ -102,6 +105,7 @@ import { isMetadataRootSupported } from "@docspace/shared/utils/metadata";
 
 import { useContactsFilter } from "./useContacts";
 import MetadataFilterSection from "./MetadataFilter";
+import AgentCategories from "./AgentCategories";
 import {
   METADATA_FILTER_GROUP,
   addMetadataGroup,
@@ -173,6 +177,7 @@ const SectionFilterContent = ({
 
   getSelectedFolder,
   selectedFolderId,
+  selectedFolderRoomType,
 
   getFolderModel,
   getContactsModel,
@@ -200,9 +205,11 @@ const SectionFilterContent = ({
   // Spec: private-rooms/sidebar-section, "Section filter"
   const isPrivateSection = isPrivateRoomsRoute(location.pathname);
 
-  // "AI rooms" is a root of its own (searchArea=AiHub) and filters by the
-  // Instructions, Knowledge and AI project types. The bare `/ai-rooms` is the
-  // SDK frame page, not this section.
+  // "AI Workspace" is a root of its own (searchArea=AiHub). Its room type is
+  // set by the sidebar entry (Agents, Skills, Knowledge base), so the filter
+  // neither offers a type nor shows the preset one as a chip, and keeps it
+  // while the other filters change. The bare `/ai-rooms` is the SDK frame
+  // page, not this section.
   const isAiHubSection = location.pathname.startsWith("/ai-rooms/");
 
   // Trash is a single, centralized folder reached from several sections
@@ -221,8 +228,8 @@ const SectionFilterContent = ({
 
       if (isPrivateSection)
         return getCategoryType(location) === CategoryType.PrivateArchive
-          ? "private/archived"
-          : "private";
+          ? "encrypted/archived"
+          : "encrypted";
 
       return searchArea === RoomSearchArea.Active ||
         searchArea === RoomSearchArea.Templates
@@ -232,9 +239,12 @@ const SectionFilterContent = ({
     [isFormsSection, isPrivateSection, location],
   );
 
+  // Spec: private-rooms/sidebar-section, "Room groups in the section"
   const roomGroupsSearchArea = isFormsSection
     ? RoomSearchArea.Forms
-    : RoomSearchArea.Active;
+    : isPrivateSection
+      ? RoomSearchArea.PrivateRooms
+      : RoomSearchArea.Active;
 
   const getRoomGroupsForSection = React.useCallback(
     () => getAllRoomGroups(roomGroupsSearchArea),
@@ -254,16 +264,16 @@ const SectionFilterContent = ({
     isContactsGuestsPage,
     isRoomsFolder,
     isAiHubFolder,
+    search: location.search,
     isFormsSection,
     isFormsFolder,
+    isKnowledgeBase: selectedFolderRoomType === RoomsType.KnowledgeRoom,
     selectedFolderId,
     getFolderModel,
     getContactsModel,
     onCreateRoom,
     createGroup,
   });
-
-  const isDesktopView = currentDeviceType === DeviceType.desktop;
 
   const isMetadataFilterAvailable =
     !isPublicRoom &&
@@ -366,7 +376,9 @@ const SectionFilterContent = ({
       if (isContactsPage) {
         onContactsFilter(data);
       } else if (isRooms) {
-        const type = getType(data) || null;
+        const type = isAiHubSection
+          ? roomsFilter.type
+          : getType(data) || null;
 
         const subjectId = getSubjectId(data) || null;
 
@@ -500,6 +512,12 @@ const SectionFilterContent = ({
       const newFilter = RoomsFilter.clean();
       newFilter.searchArea = roomsFilter.searchArea;
       newFilter.groupId = getPinnedGroupId() ?? null;
+      // A list of the AI Chat section is its rooms narrowed to one room
+      // type, which is the list itself and not a filter to clear: without
+      // it the Skill sets would turn into every room of the section.
+      if (roomsFilter.searchArea === RoomSearchArea.AiHub) {
+        newFilter.type = [String(getAiWorkspaceListType(location.search))];
+      }
 
       const path = getRoomsListBasePath(roomsFilter.searchArea);
 
@@ -526,6 +544,7 @@ const SectionFilterContent = ({
     isContactsPage,
 
     location.pathname,
+    location.search,
   ]);
 
   const onSearch = React.useCallback(
@@ -770,7 +789,7 @@ const SectionFilterContent = ({
         });
       }
 
-      if (roomsFilter.type) {
+      if (roomsFilter.type && !isAiHubSection) {
         const key = +roomsFilter.type;
 
         const label = getRoomTypeName(key, t);
@@ -932,6 +951,7 @@ const SectionFilterContent = ({
     i18n.language,
     roomsFilter.provider,
     roomsFilter.type,
+    isAiHubSection,
     roomsFilter.subjectId,
     roomsFilter.subjectFilter,
     roomsFilter.subjectOwnerId,
@@ -1148,9 +1168,7 @@ const SectionFilterContent = ({
     // Room types offered in the "Rooms" section filter. Form Filling Rooms live
     // in their own "Forms" section, and RoomsTypePrivate is a client-only
     // synthetic value, so both are excluded by ROOMS_SECTION_TYPES.
-    const roomTypeValues = isAiHubSection
-      ? AI_HUB_SECTION_TYPES
-      : ROOMS_SECTION_TYPES;
+    const roomTypeValues = ROOMS_SECTION_TYPES;
 
     const typeOptions = isRooms
       ? [
@@ -1211,20 +1229,6 @@ const SectionFilterContent = ({
                   key: RoomsType.VirtualDataRoom,
                   group: FilterGroups.roomFilterType,
                   label: t("Common:VirtualDataRoom"),
-                };
-              case RoomsType.InstructionsRoom:
-                return {
-                  id: "filter_type-instructions",
-                  key: RoomsType.InstructionsRoom,
-                  group: FilterGroups.roomFilterType,
-                  label: t("Common:InstructionsRooms"),
-                };
-              case RoomsType.KnowledgeRoom:
-                return {
-                  id: "filter_type-knowledge",
-                  key: RoomsType.KnowledgeRoom,
-                  group: FilterGroups.roomFilterType,
-                  label: t("Common:KnowledgeRooms"),
                 };
               case RoomsType.CustomRoom:
               default:
@@ -1396,9 +1400,9 @@ const SectionFilterContent = ({
       filterOptions.push(...ownerOptions);
       filterOptions.push(...subjectOptions);
 
-      // The "Forms" section holds one room type — no room-type filter is
-      // shown there.
-      if (!isFormsSection && !isPrivateSection)
+      // The "Forms" section holds one room type, and the AI Workspace entries
+      // preset theirs — no room-type filter is shown there.
+      if (!isFormsSection && !isPrivateSection && !isAiHubSection)
         filterOptions.push(...typeOptions);
 
       if (tags?.length > 0) {
@@ -1624,7 +1628,8 @@ const SectionFilterContent = ({
     commonOptions.push(name);
 
     if (isRooms) {
-      commonOptions.push(roomType);
+      // Each list of the AI Chat section holds one room type: no Type sort.
+      if (!isAiHubFolder) commonOptions.push(roomType);
       commonOptions.push(tags);
       commonOptions.push(owner);
       commonOptions.push(activityDate);
@@ -1646,6 +1651,7 @@ const SectionFilterContent = ({
     return commonOptions;
   }, [
     isRooms,
+    isAiHubFolder,
     isContactsPage,
 
     t,
@@ -1765,7 +1771,7 @@ const SectionFilterContent = ({
 
   const onSortButtonClick = (isOpen) => {
     if (currentDeviceType === DeviceType.mobile) {
-      setMainButtonMobileVisible(isOpen);
+      setMainButtonMobileVisible(!isOpen);
     }
   };
 
@@ -1793,6 +1799,8 @@ const SectionFilterContent = ({
 
       if (isAiHubFolder) {
         newFilter.searchArea = RoomSearchArea.AiHub;
+        // The sidebar entry's room type is not a filter to clear.
+        newFilter.type = roomsFilter.type;
       }
 
       const path = getRoomsListBasePath(newFilter.searchArea);
@@ -1842,7 +1850,10 @@ const SectionFilterContent = ({
       onClearFilter={onClearFilter}
       getSelectedInputValue={getSelectedInputValue}
       filterHeader={t("Common:AdvancedFilter")}
-      placeholder={t("Common:Search")}
+      // Spec: private-rooms/file-operations, "The search field of a private room names its reach"
+      placeholder={
+        isPrivacyFolder ? t("Files:SearchInOpenFolder") : t("Common:Search")
+      }
       view={t("Common:View")}
       isFavoritesFolder={isFavoritesFolder}
       isPersonalRoom={isPersonalRoom}
@@ -1873,19 +1884,31 @@ const SectionFilterContent = ({
       onFilterByGroup={onFilterByGroup}
       currentGroupId={getPinnedGroupId() ? null : roomsFilter?.groupId}
       withRoomGroups={
-        (isRoomsFolder || isFormsFolder) &&
-        !isPrivateSection &&
-        !getPinnedGroupId()
+        (isRoomsFolder || isFormsFolder) && !getPinnedGroupId()
       }
       isFormsSection={isFormsFolder}
       organizeRoomsGrouping={organizeRoomsGrouping}
       isFilterOrSearchActive={isFilterOrSearchActive}
-      showMainButton={showMainButton && isDesktopView}
+      showMainButton={
+        showMainButton && !isCreateButtonFloating(currentDeviceType)
+      }
       mainButtonProps={mainButtonProps}
     />
   );
 
-  return filterInput;
+  // The Agents list draws its category row under the filter.
+  const isAgentsList =
+    isAiHubFolder &&
+    getAiWorkspaceListType(location.search) === RoomsType.AiProjectRoom;
+
+  if (!isAgentsList) return filterInput;
+
+  return (
+    <>
+      {filterInput}
+      <AgentCategories />
+    </>
+  );
 };
 
 export default inject(
@@ -1953,14 +1976,19 @@ export default inject(
       isAiSectionFolder;
 
     const { isVisible: infoPanelVisible } = infoPanelStore;
-    const { showStorageInfo, isDefaultRoomsQuotaSet, isDefaultUsersQuotaSet } =
-      currentQuotaStore;
+    const {
+      showStorageInfo,
+      isDefaultRoomsQuotaSet,
+      isDefaultAIAgentsQuotaSet,
+      isDefaultUsersQuotaSet,
+    } = currentQuotaStore;
 
     const { isIndexEditingMode } = indexingStore;
     const {
       isIndexedFolder,
       getSelectedFolder,
       id: selectedFolderId,
+      roomType: selectedFolderRoomType,
     } = selectedFolderStore;
     const { getFolderModel, onCreateRoom } = contextOptionsStore;
 
@@ -1992,7 +2020,10 @@ export default inject(
     return {
       isRoomAdmin,
       showStorageInfo,
-      isDefaultRoomsQuotaSet,
+      // The AI section lists follow the AI Chat quota setting.
+      isDefaultRoomsQuotaSet: isAiSectionFolder
+        ? isDefaultAIAgentsQuotaSet
+        : isDefaultRoomsQuotaSet,
       isDefaultUsersQuotaSet,
 
       userId: user?.id,
@@ -2001,6 +2032,7 @@ export default inject(
       isVisitor: user?.isVisitor,
       getSelectedFolder,
       selectedFolderId,
+      selectedFolderRoomType,
 
       getFolderModel,
       getContactsModel,

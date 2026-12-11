@@ -42,6 +42,7 @@ import {
 	FileFillingFormStatus,
 	RoomsType,
 	ShareAccessRights,
+	VectorizationStatus,
 } from "../../enums";
 import Badges from ".";
 import styles from "./Badges.module.scss";
@@ -244,6 +245,85 @@ describe("<Badges />", () => {
 		});
 	});
 
+	describe("Convert badge", () => {
+		const mustConvert = {
+			...defaultItem,
+			viewAccessibility: { MustConvert: true } as never,
+		};
+
+		it("Convert badge of an encrypted file", () => {
+			const { container } = render(
+				<Badges {...defaultProps} item={{ ...mustConvert, encrypted: true }} />,
+			);
+
+			expect(container.querySelector(".can-convert")).not.toBeInTheDocument();
+		});
+
+		it("Convert badge of a file that is not encrypted", async () => {
+			const setConvertDialogVisible = vi.fn();
+			const { container } = render(
+				<Badges
+					{...defaultProps}
+					item={mustConvert}
+					setConvertDialogVisible={setConvertDialogVisible}
+				/>,
+			);
+
+			const badge = container.querySelector(".can-convert");
+			expect(badge).toBeInTheDocument();
+			await userEvent.click(badge as Element);
+			expect(setConvertDialogVisible).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("Version badge", () => {
+		const versionedItem = { ...defaultItem, versionGroup: 3 };
+
+		it.each(["row", "tile"] as TViewAs[])(
+			"Version badge of an encrypted file (%s view)",
+			async (viewAs) => {
+				const onShowVersionHistory = vi.fn();
+				render(
+					<Badges
+						{...defaultProps}
+						item={{ ...versionedItem, encrypted: true }}
+						viewAs={viewAs}
+						showNew={false}
+						onShowVersionHistory={onShowVersionHistory}
+					/>,
+				);
+
+				const versionBadge = screen.getByText("Common:VersionBadge");
+				await userEvent.click(versionBadge);
+
+				expect(onShowVersionHistory).not.toHaveBeenCalled();
+				expect(
+					screen.queryByTitle("Common:ShowVersionHistory"),
+				).not.toBeInTheDocument();
+			},
+		);
+
+		it("Version badge of a file that is not encrypted", async () => {
+			const onShowVersionHistory = vi.fn();
+			render(
+				<Badges
+					{...defaultProps}
+					item={versionedItem}
+					showNew={false}
+					onShowVersionHistory={onShowVersionHistory}
+				/>,
+			);
+
+			expect(
+				screen.getByTitle("Common:ShowVersionHistory"),
+			).toBeInTheDocument();
+
+			await userEvent.click(screen.getByText("Common:VersionBadge"));
+
+			expect(onShowVersionHistory).toHaveBeenCalledTimes(1);
+		});
+	});
+
 	describe("Lock functionality", () => {
 		it("renders locked file icon when file is locked", () => {
 			const lockedItem = {
@@ -351,6 +431,81 @@ describe("<Badges />", () => {
 				"info-tooltip",
 			);
 			expect(tooltipContainer).toHaveAttribute("data-tooltip-content");
+		});
+	});
+
+	describe("Indexing state of a file", () => {
+		it("draws an \"Indexing\" pill while the file is being indexed", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="table"
+					item={{
+						...defaultItem,
+						vectorizationStatus: VectorizationStatus.InProgress,
+					}}
+				/>,
+			);
+			const pill = screen.getByTestId("preparing-for-ai-badge");
+			expect(pill).toHaveTextContent("Common:Indexing");
+			expect(screen.queryByText("Common:Preparing")).not.toBeInTheDocument();
+			expect(
+				screen.queryByTestId("failed-vectorization-badge"),
+			).not.toBeInTheDocument();
+		});
+
+		it("draws an \"Error\" pill, not the alert icon, when indexing failed", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="table"
+					item={{
+						...defaultItem,
+						vectorizationStatus: VectorizationStatus.Failed,
+					}}
+				/>,
+			);
+			const pill = screen.getByTestId("failed-vectorization-badge");
+			expect(pill).toHaveTextContent("Common:Error");
+			expect(pill.tagName).not.toBe("BUTTON");
+			expect(
+				screen.queryByTestId("preparing-for-ai-badge"),
+			).not.toBeInTheDocument();
+		});
+
+		it("draws no \"Error\" pill in the tile view", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="tile"
+					item={{
+						...defaultItem,
+						vectorizationStatus: VectorizationStatus.Failed,
+					}}
+				/>,
+			);
+			expect(
+				screen.queryByTestId("failed-vectorization-badge"),
+			).not.toBeInTheDocument();
+		});
+
+		it("draws neither pill once the file is indexed", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="table"
+					item={{
+						...defaultItem,
+						vectorizationStatus: VectorizationStatus.Completed,
+					}}
+				/>,
+			);
+			expect(
+				screen.queryByTestId("preparing-for-ai-badge"),
+			).not.toBeInTheDocument();
+			expect(
+				screen.queryByTestId("failed-vectorization-badge"),
+			).not.toBeInTheDocument();
 		});
 	});
 });

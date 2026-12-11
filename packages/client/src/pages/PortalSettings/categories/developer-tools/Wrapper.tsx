@@ -43,7 +43,11 @@ import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 
 import PrivateRoute from "SRC_DIR/components/PrivateRouteWrapper";
 import ErrorBoundary from "SRC_DIR/components/ErrorBoundaryWrapper";
-import SectionWrapper from "SRC_DIR/components/Section";
+import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
+import ChatSection from "SRC_DIR/pages/PortalSettings/Layout/Section/ChatSection";
+
+import usePluginAiChat from "./PluginSDK/hooks/usePluginAiChat";
+import { SectionDropContext, type TSectionDrop } from "./useSectionDrop";
 
 import DeveloperToolsHeader from "./DeveloperToolsHeader";
 import HistoryHeader from "./Webhooks/WebhookHistory/sub-components/HistoryHeader";
@@ -67,6 +71,8 @@ const DeveloperToolsWrapperComponent = observer(
   ({ settingsStore, webhooksStore, oauthStore }: WrapperProps) => {
     const location = useLocation();
     const [isLoading, setIsLoading] = useState(true);
+    const [sectionDrop, setSectionDrop] = useState<TSectionDrop | null>(null);
+    const isPluginAiChat = usePluginAiChat();
     const prevSectionRef = useRef<string>("");
 
     const defaultProps = createDefaultHookSettingsProps({
@@ -131,29 +137,34 @@ const DeveloperToolsWrapperComponent = observer(
       <PrivateRoute>
         {/* @ts-expect-error ErrorBoundary props are injected from MobX stores */}
         <ErrorBoundary>
-          <SectionWrapper
-            withBodyScroll
-            viewAs="settings"
-            settingsStudio
-          >
-            <Section.SectionHeader>
-              {isWebhookHistory ? (
-                <HistoryHeader />
-              ) : isWebhookDetails ? (
-                <DetailsNavigationHeader />
-              ) : isOAuthForm ? (
-                <OAuthSectionHeader isEdit={isOAuthEdit} />
-              ) : (
-                <DeveloperToolsHeader />
-              )}
-            </Section.SectionHeader>
+          <SectionDropContext.Provider value={setSectionDrop}>
+            <ChatSection
+              withBodyScroll
+              viewAs="settings"
+              settingsStudio
+              withChat={isPluginAiChat && isPluginSdkPath(location.pathname)}
+              onDrop={sectionDrop?.onDrop}
+              dropPreviewLabel={sectionDrop?.label}
+            >
+              <Section.SectionHeader>
+                {isWebhookHistory ? (
+                  <HistoryHeader />
+                ) : isWebhookDetails ? (
+                  <DetailsNavigationHeader />
+                ) : isOAuthForm ? (
+                  <OAuthSectionHeader isEdit={isOAuthEdit} />
+                ) : (
+                  <DeveloperToolsHeader />
+                )}
+              </Section.SectionHeader>
 
-            <Section.SectionBody>
-              <LoaderWrapper isLoading={isLoading}>
-                <Outlet />
-              </LoaderWrapper>
-            </Section.SectionBody>
-          </SectionWrapper>
+              <Section.SectionBody>
+                <LoaderWrapper isLoading={isLoading}>
+                  <Outlet />
+                </LoaderWrapper>
+              </Section.SectionBody>
+            </ChatSection>
+          </SectionDropContext.Provider>
         </ErrorBoundary>
       </PrivateRoute>
     );

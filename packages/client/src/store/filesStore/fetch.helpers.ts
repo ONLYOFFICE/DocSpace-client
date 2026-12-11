@@ -72,6 +72,12 @@ import {
   setDocumentTitle,
 } from "SRC_DIR/helpers/utils";
 import { setInfoPanelSelectedRoom } from "SRC_DIR/helpers/info-panel";
+import { noticeOwnKeysOnRoomEntry } from "SRC_DIR/helpers/ownKeyListNotice";
+import {
+  getAiListTitle,
+  getAiRoomListType,
+  getAiWorkspaceTitle,
+} from "SRC_DIR/helpers/aiWorkspace";
 import {
   getSectionAddressCorrection,
   SECTION_DECIDED_STATE,
@@ -119,6 +125,8 @@ async function checkSectionAddress(
   isSuperseded: boolean;
 }> {
   const { appsStore } = self;
+  // Spec: private-rooms/sidebar-section, "Section addresses are decided before the folder is shown"
+  await appsStore?.waitForFrameOptIn?.();
   const decision = {
     pathname: address.pathname,
     search: address.search,
@@ -260,6 +268,8 @@ export function fetchFilesImpl(
   self.roomsController = null;
 
   let room: Nullable<TItem> = null;
+  // The room of the open folder, read once for the second part of the path.
+  let pathRoom: Nullable<TItem> = null;
 
   const controller = self.filesController;
   // Set when a corrected address or a newer fetch takes the loading over.
@@ -322,20 +332,7 @@ export function fetchFilesImpl(
       }
 
       if (data.current.private) {
-        const keys = self.userStore?.encryptionKeys;
-        if (!Array.isArray(keys) || keys.length === 0) {
-          toastr.warning(i18n.t("Common:EncryptionKeysNotConfigured"));
-        }
-
-        // The room id may differ from data.current.id when navigating into
-        // a sub-folder: pathParts[1] is the room, current is the sub-folder.
-        const resolvedRoomId = data.pathParts?.[1]?.id ?? data.current.id;
-        // Backfill envelopes for members who registered their keypair after
-        // being invited (their old files are otherwise locked out).
-        self.maybeBackfillEncryptedRoom(
-          resolvedRoomId,
-          data.current.security,
-        );
+        noticeOwnKeysOnRoomEntry(self.userStore);
       }
 
 
@@ -377,6 +374,16 @@ export function fetchFilesImpl(
 
       const currentFolder: TItem = data.current;
 
+      // A room of the AI Chat section: its list (Skill sets, Knowledge bases,
+      // Agents), which the root crumb names and leads back to.
+      const aiRoomListType =
+        data.current.rootFolderType === FolderType.AiHub
+          ? getAiRoomListType(
+              (data.pathParts[1] as TPathParts | undefined)?.roomType ??
+                data.current.roomType,
+            )
+          : null;
+
       const navigationPath = await Promise.all(
         data.pathParts.map(async (folder, idx) => {
           const { Rooms, Archive } = FolderType;
@@ -398,17 +405,23 @@ export function fetchFilesImpl(
           const { title, roomType, folderType } = folderInfo as TFolder &
             TPathParts;
 
+          const isAiListRoot = idx === 0 && aiRoomListType !== null;
+
           const isRootRoom =
-            idx === 0 &&
-            (data.current.rootFolderType === Rooms ||
-              data.current.rootFolderType === Archive);
+            (idx === 0 &&
+              (data.current.rootFolderType === Rooms ||
+                data.current.rootFolderType === Archive)) ||
+            isAiListRoot;
 
           // Form rooms live in the VirtualRooms tree, so the server names the
           // root path part "Rooms". On the /forms route that crumb already
           // navigates to the Forms list (see onClickFolder -> moveToRoomsPage),
           // so it must be labelled Forms to match where it leads.
-          const crumbTitle =
-            isRootRoom && window.location.pathname.startsWith("/forms")
+          // The server names the AI Chat section's root "AI rooms"; the crumb
+          // is the list the room is in, as the sidebar names it.
+          const crumbTitle = isAiListRoot
+            ? getAiListTitle(i18n.t, aiRoomListType)
+            : isRootRoom && window.location.pathname.startsWith("/forms")
               ? i18n.t("Common:Forms")
               : isRootRoom &&
                   folderType === Rooms &&
@@ -425,9 +438,11 @@ export function fetchFilesImpl(
           room = data.current;
 
           if (idx === 1) {
+            pathRoom = data.current;
             if (!isCurrentFolder) {
               room =
                 sectionCheck.room ?? (await api.files.getFolderInfo(folder.id));
+              pathRoom = room;
 
               shared = room.shared;
               external = room.external;
@@ -478,6 +493,11 @@ export function fetchFilesImpl(
           })
           .reverse();
       });
+
+      // Spec: private-rooms/room-membership, "The backfill sweep starts from any folder of the room"
+      if (pathRoom?.private) {
+        self.maybeBackfillEncryptedRoom(pathRoom.id ?? null, pathRoom.security);
+      }
 
       runInAction(() => {
         if (self.isPreview) {
@@ -808,13 +828,18 @@ export function fetchRoomsImpl(
           // Spec: private-rooms/sidebar-section, "Section titles and path labels"
           if (self.categoryType === CategoryType.PrivateRooms)
             setDocumentTitle(i18n.t("Common:Private"));
+          // The AI root is titled by the client, as the tree and the section
+          // header title it; the server's folder title is not shown anywhere.
+          if (self.categoryType === CategoryType.AiHub)
+            setDocumentTitle(
+              getAiWorkspaceTitle(i18n.t, window.location.search),
+            );
 
           const isEmptyList = data.folders.length === 0;
           if (filter && isEmptyList) {
             const {
               subjectId,
               filterValue,
-              type,
               withSubfolders: withRoomsSubfolders,
               searchInContent: searchInContentRooms,
               tags,
@@ -825,7 +850,7 @@ export function fetchRoomsImpl(
               subjectId ||
               filter.subjectOwnerId ||
               filterValue ||
-              type ||
+              filter.hasTypeFilter() ||
               filter.provider ||
               withRoomsSubfolders ||
               searchInContentRooms ||
@@ -846,6 +871,10 @@ export function fetchRoomsImpl(
           self.setFolders(data.folders);
           self.setFiles(EMPTY_ARRAY);
         });
+
+        // The agents' cards read the portal's chat model again with the list.
+        if (self.categoryType === CategoryType.AiHub)
+          self.aiProjectsStore?.markAgentsListRead();
 
         // Spec: private-rooms/sidebar-section, "Info panel in the section".
         const isListShown =
@@ -910,10 +939,10 @@ export function fetchRoomsImpl(
 
 /**
  * The copy of a rooms filter a list request sends: the Private section asks
- * for private rooms only, and Rooms for none while that section exists.
+ * for its own area, and Rooms for none of the private rooms.
  */
 export const scopeRoomsRequest = (
-  self: FilesStore,
+  _self: FilesStore,
   filter: TRoomsFilter,
 ): TRoomsFilter =>
   withRoomsRequestScope(
@@ -921,9 +950,40 @@ export const scopeRoomsRequest = (
     getRoomsRequestScope(
       getCategoryType(window.DocSpace?.location ?? window.location),
       filter.searchArea,
-      !!self.appsStore?.isPrivateRoomsSectionAvailable,
     ),
   );
+
+export async function refreshRoomsAfterQuotaChangeImpl(
+  self: FilesStore,
+  previousHref: string,
+) {
+  const location = window.location;
+  const previousLocation = new URL(previousHref);
+  if (
+    location.pathname !== previousLocation.pathname ||
+    new URLSearchParams(location.search).get("folder")
+  )
+    return;
+
+  // The stored filter can lag behind the URL, including after going back.
+  // A bare address (no query) means the section's default list; the
+  // pathname matched, so the stored filter still names the section.
+  const urlFilter = RoomsFilter.getFilter(location);
+  const activeFilter =
+    urlFilter ??
+    (location.search === previousLocation.search
+      ? self.roomsFilter.clone()
+      : RoomsFilter.getDefault(
+          self.userStore.user?.id,
+          self.roomsFilter.searchArea,
+        ));
+
+  try {
+    await self.fetchRooms(null, activeFilter, false, false, false);
+  } catch (error) {
+    if (!axios.isCancel(error)) throw error;
+  }
+}
 
 /** Reloads an open Rooms list when the Private section appears or goes away. */
 export function refetchRoomsListOnSectionChangeImpl(self: FilesStore) {

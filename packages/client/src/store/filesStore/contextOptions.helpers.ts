@@ -44,7 +44,28 @@ import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import { EMPTY_ARRAY } from "@docspace/shared/constants";
 
 import { removeOptions, removeSeparator } from "SRC_DIR/helpers/filesUtils";
+import {
+  getAgentRights,
+  type TAgentRightsSource,
+} from "SRC_DIR/helpers/agentRights";
+import { isSkillFile } from "@docspace/shared/utils/skillFile";
+
+/** What the context menu of a skill (a skill file of a skill set) may offer. */
+const SKILL_FILE_OPTIONS = new Set([
+  "select",
+  "edit",
+  "edit-skill",
+  "preview",
+  "view",
+  "link-for-room-members",
+  "move",
+  "move-to",
+  "copy-to",
+  "download",
+  "delete",
+]);
 import { PluginFileType } from "SRC_DIR/helpers/plugins/enums";
+import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import type { TMetadataAIItem } from "SRC_DIR/components/panels/MetadataAIPanel/types";
 import {
   getMetadataAIOptions,
@@ -56,15 +77,39 @@ import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { default as FilesStore } from "../FilesStore";
 
 import type { TClientConfigWithPdfViewer, TItem } from "./types";
+import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
+import { mayHoldEncryptionKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   getEncryptedFileWithheld,
+  getEncryptedOpenRefusal,
   PRIVATE_FOLDER_WITHHELD,
   PRIVATE_ROOM_WITHHELD,
   withheldMenuKeys,
   type TPrivateMenuIntent,
 } from "@docspace/shared/services/private-room/private-menu-rules";
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 
 type TPrivateMenuKeys = Partial<Record<TPrivateMenuIntent, readonly string[]>>;
+
+// Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+const PRIVATE_ITEM_LINK_KEYS = new Set([
+  "sharing-settings",
+  "copy-shared-link",
+  "manage-links",
+]);
+
+/** The keys withheld for an entry of a private room, but its links for who manages them. */
+const withheldForEntry = (
+  keys: string[],
+  item: { externalLinksCount?: number; rootFolderType?: FolderType },
+  portalAllowsLinks: boolean | undefined,
+) =>
+  managesPrivateItemLinks(item, portalAllowsLinks)
+    ? keys.filter((key) => !PRIVATE_ITEM_LINK_KEYS.has(key))
+    : keys;
 
 /** The file menu keys of the intents a private room withholds. */
 const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
@@ -257,8 +302,13 @@ export const buildContextOptions = (
 
     const canSubmitToFormGallery = item.security?.SubmitToFormGallery;
 
-    const canEditFile =
-      item.security!.Edit && item.viewAccessibility!.WebEdit;
+    // A Markdown file is edited by the Markdown plugin, never by the
+    // document editor: "Edit" is there only while the plugin is enabled.
+    const canEditFile = isMarkdownFile(item.fileExst)
+      ? !!item.security!.Edit &&
+        !isEncrypted &&
+        deps.pluginStore.isMarkdownEditorAvailable
+      : item.security!.Edit && item.viewAccessibility!.WebEdit;
     const canOpenPlayer =
       item.viewAccessibility!.ImageView || item.viewAccessibility!.MediaView;
     const canViewFile = item.viewAccessibility!.WebView;
@@ -336,6 +386,7 @@ export const buildContextOptions = (
       "copy-to",
       "duplicate",
       "restore",
+      "edit-skill",
       "rename",
       "edit-index",
       "separator2",
@@ -519,6 +570,15 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["rename"]);
     }
 
+    // A skill is edited as a skill by those who may edit and rename its file.
+    if (
+      !isSkillFile(item, deps.selectedFolderStore) ||
+      !canRenameItem ||
+      !item.security?.Edit
+    ) {
+      fileOptions = removeOptions(fileOptions, ["edit-skill"]);
+    }
+
     if (canOpenPlayer || !canEditFile) {
       fileOptions = removeOptions(fileOptions, ["edit"]);
     }
@@ -535,16 +595,23 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["move-to"]);
     }
 
-    if (!canCopy && !isEncrypted) {
+    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me offers no copy"
+    const isLinkEntry =
+      isEncrypted && !!deps.treeFoldersStore.isSharedWithMeFolder;
+
+    if ((!canCopy && !isEncrypted) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["copy-to"]);
     }
 
     // Spec: private-rooms/file-operations, "Duplicate of an encrypted file follows the move right"
-    if (!canDuplicate && !(isEncrypted && canMove)) {
+    if ((!canDuplicate && !(isEncrypted && canMove)) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["duplicate"]);
     }
 
-    if (!canMove && !canCopy && !canDuplicate && !isEncrypted) {
+    if (
+      (!canMove && !canCopy && !canDuplicate && !isEncrypted) ||
+      (isLinkEntry && !canMove)
+    ) {
       fileOptions = removeOptions(fileOptions, ["move"]);
     }
 
@@ -565,7 +632,7 @@ export const buildContextOptions = (
       ]);
     }
 
-    if (!canConvert) {
+    if (!canConvert || isTooLargeToConvert(item)) {
       fileOptions = removeOptions(fileOptions, ["download-as"]);
     }
 
@@ -616,12 +683,20 @@ export const buildContextOptions = (
       const userKeys = deps.userStore?.encryptionKeys;
       fileOptions = removeOptions(
         fileOptions,
-        withheldMenuKeys(
-          getEncryptedFileWithheld({
-            mustConvert,
-            hasKeys: Array.isArray(userKeys) && userKeys.length > 0,
-          }),
-          PRIVATE_FILE_MENU_KEYS,
+        withheldForEntry(
+          withheldMenuKeys(
+            getEncryptedFileWithheld({
+              notOpenable:
+                getEncryptedOpenRefusal(
+                  item,
+                  deps.filesSettingsStore?.extsWebEncrypt,
+                ) !== null,
+              hasKeys: mayHoldEncryptionKey(userKeys),
+            }),
+            PRIVATE_FILE_MENU_KEYS,
+          ),
+          item,
+          deps.filesSettingsStore?.privateRoomLinks,
         ),
       );
 
@@ -713,6 +788,15 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["embedding-settings"]);
     }
 
+    // A skill's menu offers only these, each still as its file's rights
+    // allow it (the checks above); everything else, plugins' items
+    // included, is left out.
+    if (isSkillFile(item, deps.selectedFolderStore)) {
+      fileOptions = fileOptions.filter(
+        (key) => SKILL_FILE_OPTIONS.has(key) || key.startsWith("separator"),
+      );
+    }
+
     fileOptions = removeSeparator(fileOptions);
 
     return fileOptions;
@@ -739,21 +823,39 @@ export const buildContextOptions = (
     return templateOptions;
   }
   if (isRoom) {
-    const canInviteUserInRoom = item.private
-      ? item.security?.EditRoom
-      : item.security?.EditAccess;
-    const canRemoveRoom = item.security?.Delete;
+    // An agent's actions are answered by its rights helper, as on every
+    // other entry point of the agent (ai-agent-access).
+    const agentRights =
+      item.roomType === RoomsType.AiProjectRoom
+        ? getAgentRights(item as TAgentRightsSource, deps.userStore.user?.id)
+        : null;
+
+    const canInviteUserInRoom = agentRights
+      ? agentRights.share
+      : item.private
+        ? item.security?.EditRoom
+        : item.security?.EditAccess;
+    const canRemoveRoom = agentRights
+      ? agentRights.delete
+      : item.security?.Delete;
 
     const canArchiveRoom = item.security?.Move;
-    const canPinRoom = item.security?.Pin;
+    const canPinRoom = agentRights ? agentRights.pin : item.security?.Pin;
 
-    const canEditRoom = item.security?.EditRoom;
+    const canEditRoom = agentRights
+      ? agentRights.edit
+      : item.security?.EditRoom;
 
-    const canViewRoomInfo =
-      item.security?.Read || isLockedSharedRoom(item as TRoom);
-    const canMuteRoom = item.security?.Mute && item.inRoom;
+    const canViewRoomInfo = agentRights
+      ? agentRights.info
+      : item.security?.Read || isLockedSharedRoom(item as TRoom);
+    const canMuteRoom = agentRights
+      ? agentRights.mute
+      : item.security?.Mute && item.inRoom;
 
-    const canChangeOwner = item.security?.ChangeOwner;
+    const canChangeOwner = agentRights
+      ? agentRights.changeOwner
+      : item.security?.ChangeOwner;
 
     const isPublicRoomType =
       item.roomType === RoomsType.PublicRoom ||
@@ -775,6 +877,7 @@ export const buildContextOptions = (
       "external-link",
       "embedding-settings",
       "room-info",
+      "rename",
       "create-group",
       "add-to-group",
       "remove-from-group",
@@ -828,9 +931,22 @@ export const buildContextOptions = (
     }
 
     if (item.private) {
+      // Spec: private-rooms/room-membership, "No public sharing for private rooms":
+      // the external link of the room stays for who manages its links.
+      const managesLinks = canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        deps.filesSettingsStore?.privateRoomLinks,
+      );
       roomOptions = removeOptions(
         roomOptions,
-        withheldMenuKeys(PRIVATE_ROOM_WITHHELD, PRIVATE_ROOM_MENU_KEYS),
+        withheldMenuKeys(
+          new Set(
+            Array.from(PRIVATE_ROOM_WITHHELD).filter(
+              (intent) => intent !== "external-link" || !managesLinks,
+            ),
+          ),
+          PRIVATE_ROOM_MENU_KEYS,
+        ),
       );
     }
 
@@ -874,8 +990,29 @@ export const buildContextOptions = (
       roomOptions = removeOptions(roomOptions, ["save-as-template"]);
     }
 
+    // The agent's menu has no Download and no Edit agent (ai-agent-page,
+    // "Actions menu of an agent"): its rooms are managed from its Info
+    // panel's Context tab and its chat.
     if (isAiProject) {
-      roomOptions = removeOptions(roomOptions, ["duplicate-room"]);
+      roomOptions = removeOptions(roomOptions, [
+        "edit-room",
+        "duplicate-room",
+        "download",
+        "download-encrypted",
+      ]);
+    }
+
+    // Rename is the agent's own item, for whoever may edit it: a room is
+    // renamed in its edit form, which an agent's menu does not offer.
+    if (!isAiProject || !canEditRoom) {
+      roomOptions = removeOptions(roomOptions, ["rename"]);
+    }
+
+    // The agent's owner hands the agent over through change owner before
+    // leaving it: no Leave agent is offered to them, nor to an admin who is
+    // not in the agent.
+    if (agentRights && !agentRights.leave) {
+      roomOptions = removeOptions(roomOptions, ["leave-room"]);
     }
 
     if (!canRemoveRoom) {
@@ -923,24 +1060,23 @@ export const buildContextOptions = (
     // store/index.js; the non-null assertion keeps the old unchecked read.
     const { roomGroups } = deps.dialogsStore!;
     const currentGroupId = deps.roomsFilter?.groupId;
+    // Spec: private-rooms/sidebar-section, "Room groups in the section"
     const itemGroupsArea =
       item.roomType === RoomsType.FormRoom
         ? RoomSearchArea.Forms
-        : RoomSearchArea.Active;
-    const sectionGroupsArea = deps.treeFoldersStore.isFormsFolder
-      ? RoomSearchArea.Forms
-      : RoomSearchArea.Active;
-    // Room groups are kept per Rooms / Forms area; the AI sections have
-    // none.
+        : item.private
+          ? RoomSearchArea.PrivateRooms
+          : RoomSearchArea.Active;
+    const sectionGroupsArea = deps.treeFoldersStore.roomGroupsArea;
+    // Room groups are kept per Rooms / Forms / Private area; the AI sections
+    // have none.
     if (
       !organizeRoomsGrouping ||
       isArchiveFolder ||
       item.rootFolderType === FolderType.Archive ||
       item.rootFolderType === FolderType.AiHub ||
       deps.treeFoldersStore.isAiSectionFolder ||
-      itemGroupsArea !== sectionGroupsArea ||
-      // Spec: private-rooms/sidebar-section, "No room groups in the section"
-      isPrivateRoomsRoute(window.location.pathname)
+      itemGroupsArea !== sectionGroupsArea
     ) {
       roomOptions = removeOptions(roomOptions, [
         "create-group",
@@ -1104,7 +1240,11 @@ export const buildContextOptions = (
   if (isPrivacyFolder || item.private) {
     folderOptions = removeOptions(
       folderOptions,
-      withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+      withheldForEntry(
+        withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+        item,
+        deps.filesSettingsStore?.privateRoomLinks,
+      ),
     );
 
     if (!canMove) {

@@ -54,6 +54,10 @@ import type {
   IProfileMenuItem,
   IArticleButtonItem,
   IArticleNavigationItem,
+  IDashboardWidgetItem,
+  IArticleWidgetItem,
+  IProfileTabItem,
+  IProfileFieldItem,
   ISettings,
   IMessage,
   IPostMessage,
@@ -69,6 +73,10 @@ import type {
   IProfileMenuPlugin,
   IArticleButtonPlugin,
   IArticleNavigationPlugin,
+  IDashboardWidgetPlugin,
+  IArticleWidgetPlugin,
+  IProfileTabPlugin,
+  IProfileFieldPlugin,
   IPlugin,
   IApiPlugin,
   ISettingsPlugin,
@@ -114,6 +122,7 @@ export type {
   IProfileMenuItem,
   IArticleButtonItem,
   IArticleNavigationItem,
+  IDashboardWidgetItem,
 };
 
 //Extended client-side types
@@ -202,6 +211,25 @@ export interface IArticleNavigationItemClient
   onLoad?: () => Promise<{ section: IBox }>;
 }
 
+export interface IDashboardWidgetItemClient
+  extends Required<Pick<IDashboardWidgetItem, "title">>,
+    Omit<IDashboardWidgetItem, "title"> {
+  pluginName: string;
+}
+
+export interface IArticleWidgetItemClient extends IArticleWidgetItem {
+  pluginName: string;
+  label: string;
+}
+
+export interface IProfileTabItemClient extends IProfileTabItem {
+  pluginName: string;
+}
+
+export interface IProfileFieldItemClient extends IProfileFieldItem {
+  pluginName: string;
+}
+
 export interface IMediaViewerClient extends IMediaViewer {
   pluginName: string;
 }
@@ -262,8 +290,10 @@ export type TPlugin = {
   createOn: Date;
   enabled: boolean;
   system: boolean;
+  personal?: boolean;
   url: string;
   cssUrl?: string;
+  cspDomains?: string;
   settings: string;
   iconUrl: string;
   loadError?: TPluginError;
@@ -281,7 +311,11 @@ export type TPlugin = {
   Partial<ISettingsPlugin> &
   Partial<IPostMessagePlugin> &
   Partial<IArticleButtonPlugin> &
-  Partial<IArticleNavigationPlugin>;
+  Partial<IArticleNavigationPlugin> &
+  Partial<IDashboardWidgetPlugin> &
+  Partial<IArticleWidgetPlugin> &
+  Partial<IProfileTabPlugin> &
+  Partial<IProfileFieldPlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -309,6 +343,11 @@ export interface TMessageActionsParams {
   updateEventListenerItems?: PluginStore["updateEventListenerItems"];
   updateArticleButtonItems?: PluginStore["updateArticleButtonItems"];
   updateArticleNavigationItems?: PluginStore["updateArticleNavigationItems"];
+  updateDashboardWidgetItems?: PluginStore["updateDashboardWidgetItems"];
+  updateArticleWidgetItem?: PluginStore["updateArticleWidgetItem"];
+  updateProfileTabItems?: PluginStore["updateProfileTabItems"];
+  updateProfileFieldItems?: PluginStore["updateProfileFieldItems"];
+  closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];
   setPluginMediaViewerVisible?: PluginStore["setPluginMediaViewerVisible"];

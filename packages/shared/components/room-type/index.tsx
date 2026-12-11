@@ -46,11 +46,13 @@ import { RoomsType, RoomsTypePrivate } from "../../enums";
 
 import { RoomLogo } from "@onlyoffice/apps-ui-kit/components/room-logo";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
+import { Link, LinkTarget, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { TooltipContainer } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import { consumeKey } from "@onlyoffice/apps-ui-kit/utils/consume-key";
 
 import {
+  getAiSourceTitleTranslation,
   getRoomTypeDescriptionTranslation,
   getRoomTypeTitleTranslation,
 } from "./RoomType.utils";
@@ -71,14 +73,23 @@ const RoomType = ({
   isTemplateRoom,
   isFormSection,
   isTemplateGallery,
+  helpUrl,
 }: RoomTypeProps) => {
   const { t } = useTranslation(["Common"]);
+
+  // The fixed type at the top of the form of a skill set or a knowledge
+  // base is named as the AI Chat section names it, not as a room type.
+  const aiSourceTitle =
+    type === "displayItem" && !isTemplate
+      ? getAiSourceTitleTranslation(t, roomType)
+      : null;
 
   const room = {
     type: roomType,
     title: isTemplateGallery
       ? t("Common:FromTemplateGallery")
-      : getRoomTypeTitleTranslation(t, roomType, isTemplate, isFormSection),
+      : (aiSourceTitle ??
+        getRoomTypeTitleTranslation(t, roomType, isTemplate, isFormSection)),
     description: isTemplateGallery
       ? t("Common:FromTemplateGalleryDescription")
       : getRoomTypeDescriptionTranslation(
@@ -161,6 +172,21 @@ const RoomType = ({
           <Text className="choose_room-title-text">{room.title}</Text>
         </div>
         <Text className="choose_room-description">{room.description}</Text>
+        {helpUrl && type === "displayItem" ? (
+          <Link
+            className="choose_room-help_link"
+            type={LinkType.page}
+            href={helpUrl}
+            target={LinkTarget.blank}
+            rel="noopener noreferrer"
+            fontSize="12px"
+            lineHeight="16px"
+            isHovered
+            dataTestId="room-type-help-link"
+          >
+            {t("Common:LearnMore")}
+          </Link>
+        ) : null}
       </div>
 
       <IconButton

@@ -35,6 +35,8 @@
 
 import {
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
 } from "./filesSettings";
@@ -43,6 +45,7 @@ import { filesUsedSpaceHandler } from "./filesUsedSpace";
 import {
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
 } from "./folder";
@@ -52,12 +55,15 @@ import {
 } from "./validatePublicRoomKey";
 import { validatePublicRoomPasswordHandler } from "./validatePublicRoomPassword";
 import {
+  emptyFormsRootHandler,
   roomListHandler,
   roomListResolver,
+  roomListSearchUnauthorizedHandler,
   createRoomHandler,
 } from "./roomList";
 import {
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -108,7 +114,11 @@ import {
   updateRoomGroupIconHandler,
 } from "./roomGroups";
 import { encryptedFilesHandlers } from "./encryptedFiles";
-import { privateRoomListHandler } from "./privateRoomList";
+import {
+  privateRoomListHandler,
+  privateSectionHandler,
+} from "./privateRoomList";
+import { roomsNewsHandler } from "./roomsNews";
 import {
   folderHistoryHandler,
   folderHistoryReportHandlers,
@@ -140,8 +150,11 @@ export {
 } from "./encryptedFiles";
 export {
   privateRoomListHandler,
+  privateSectionHandler,
   type PrivateRoomListOptions,
+  type PrivateSectionOptions,
 } from "./privateRoomList";
+export { roomsNewsHandler, type RoomsNewsRoom } from "./roomsNews";
 export { emptyTemplateHandler } from "./emptyTemplate";
 
 export {
@@ -157,11 +170,16 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
   validatePublicRoomKeyHandler,
+  emptyFormsRootHandler,
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -172,6 +190,7 @@ export {
   makeRoomLink,
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
   thirdPartyCreateFileHandler,
   thirdPartyFolderHandler,
   validatePublicRoomPasswordHandler,

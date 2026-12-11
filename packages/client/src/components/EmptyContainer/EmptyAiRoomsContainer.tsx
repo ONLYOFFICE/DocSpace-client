@@ -33,12 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 
 import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
 import type { EmptyViewOptionsType } from "@onlyoffice/apps-ui-kit/components/empty-view";
+import type DialogsStore from "SRC_DIR/store/DialogsStore";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Events } from "@docspace/shared/enums";
 
@@ -52,6 +53,13 @@ import {
   type ChatNoAccessStoreProps,
 } from "SRC_DIR/Hooks/useChatNoAccess";
 import { AI_SETTINGS_URL } from "SRC_DIR/helpers/constants";
+import {
+  getAiListEmptyTexts,
+  getAiWorkspaceCreatePayload,
+  getAiWorkspaceListType,
+  isAiWorkspaceCreateRefused,
+  type TAiWorkspaceCreatePayload,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { canManageProjects } from "SRC_DIR/pages/AiProjects/utils";
 
 import {
@@ -59,50 +67,63 @@ import {
   getAiRoomsAIOffTitle,
 } from "./sub-components/EmptyViewContainer/EmptyViewContainer.utils";
 
+/** The AI settings tab the embeddings provider is configured on. */
+const VECTORIZATION_SETTINGS_URL = `${AI_SETTINGS_URL}/knowledge`;
+
 type EmptyAiRoomsContainerProps = {
   aiNoAccessStores: ChatNoAccessStoreProps;
   /** AI is not set up on the portal (`settingsStore.aiReady === false`). */
   isAiOff: boolean;
+  /** Vectorization is on: a Knowledge room can be created. */
+  vectorizationEnabled: boolean;
   canManage: boolean;
   isAdmin: boolean;
-  isWarningRoomsDialog: boolean;
-  setQuotaWarningDialogVisible: (visible: boolean) => void;
+  isWarningAIAgentsDialog: boolean;
+  setQuotaWarningDialogVisible: DialogsStore["setQuotaWarningDialogVisible"];
   selectedFolderId?: number | string | null;
 };
 
 /**
- * The "AI rooms" root when it shows no list. With AI not set up on the
+ * A list of the AI Chat section - the Agents, the Skill sets or the
+ * Knowledge bases - when it shows no list. With AI not set up on the
  * portal it is the AI chat's "AI is off" view, list or not: the settings
  * link on standalone, activation on SaaS, "contact an admin" for everyone
- * else, and nothing can be created. Otherwise it is the empty state: a room
- * admin can create an Instructions room, a Knowledge room or an AI project
- * (the "AI rooms" chooser), a user or guest only waits for an invitation.
+ * else, and nothing can be created. Otherwise it is the empty state of that
+ * list: a room admin can create what the list holds, a user or guest only
+ * waits for an invitation. The Knowledge bases list with vectorization off
+ * creates nothing either: in place of the create option an admin gets the
+ * button to the knowledge base settings, as with AI off, and a room admin
+ * is told to contact one.
  */
-const EmptyAiRoomsContainer = ({
+export const EmptyAiRoomsContainer = ({
   aiNoAccessStores,
   isAiOff,
+  vectorizationEnabled,
   canManage,
   isAdmin,
-  isWarningRoomsDialog,
+  isWarningAIAgentsDialog,
   setQuotaWarningDialogVisible,
   selectedFolderId,
 }: EmptyAiRoomsContainerProps) => {
-  const { t } = useTranslation(["Common"]);
+  const { t } = useTranslation(["EmptyView", "Common"]);
   const { isBase } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
   // The chat's activation flow (SaaS) and top-up dialog.
   const { activation, topUpDialog } = useChatNoAccess(aiNoAccessStores);
   const standalone = !!aiNoAccessStores.standalone;
 
   const onCreate = () => {
-    if (isWarningRoomsDialog) {
-      setQuotaWarningDialogVisible(true);
+    // The AI section rooms have a plan limit of their own (`aiagent`).
+    if (isWarningAIAgentsDialog) {
+      setQuotaWarningDialogVisible(true, "aiAgents");
       return;
     }
     const event = new CustomEvent(Events.ROOM_CREATE, {
       detail: { parentId: selectedFolderId, context: "empty_state" },
-    }) as CustomEvent & { payload?: { isAiRoomsCreate?: boolean } };
-    event.payload = { isAiRoomsCreate: true };
+    }) as CustomEvent & { payload?: TAiWorkspaceCreatePayload };
+    // The list creates what it holds: the entry's room type, or an agent.
+    event.payload = getAiWorkspaceCreatePayload(window.location.search);
     window.dispatchEvent(event);
   };
 
@@ -153,26 +174,52 @@ const EmptyAiRoomsContainer = ({
     );
   }
 
-  const options: EmptyViewOptionsType = canManage
-    ? [
+  const texts = getAiListEmptyTexts(
+    t,
+    getAiWorkspaceListType(location.search),
+  );
+
+  // The Knowledge bases list creates nothing while vectorization is off: it
+  // says why, as the room type list does, and sends an admin to the settings
+  // where the embeddings provider is configured.
+  const isCreateRefused =
+    canManage && isAiWorkspaceCreateRefused(location.search, vectorizationEnabled);
+
+  let options: EmptyViewOptionsType = [];
+  if (isCreateRefused) {
+    if (isAdmin)
+      options = [
         {
-          key: "create-ai-room",
-          title: t("Common:NewRoom"),
-          description: t("Common:AiRoomsCreateDescription"),
-          icon: <CreateRoomIcon />,
-          onClick: onCreate,
+          key: "go-to-vectorization-settings",
+          type: "button",
+          title: t("Common:GoToSettings"),
+          onClick: () => navigate(VECTORIZATION_SETTINGS_URL),
         },
-      ]
-    : [];
+      ];
+  } else if (canManage) {
+    options = [
+      {
+        key: "create-ai-room",
+        title: texts.createTitle,
+        description: texts.createDescription,
+        icon: <CreateRoomIcon />,
+        onClick: onCreate,
+      },
+    ];
+  }
 
   return (
     <EmptyView
       icon={icon}
-      title={canManage ? t("Common:AiRoomsEmpty") : t("Common:AiRoomsEmptyUser")}
+      title={canManage ? texts.title : texts.userTitle}
       description={
-        canManage
-          ? t("Common:AiRoomsEmptyDescription")
-          : t("Common:AiRoomsEmptyUserDescription")
+        isCreateRefused
+          ? isAdmin
+            ? t("EmptyView:KnowledgeBasesNeedVectorizationAdmin")
+            : t("EmptyView:KnowledgeBasesNeedVectorizationUser")
+          : canManage
+            ? texts.description
+            : texts.userDescription
       }
       options={options}
     />
@@ -196,9 +243,10 @@ export default inject(
       authStore,
     } as TStore),
     isAiOff: settingsStore.aiReady === false,
+    vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
     canManage: canManageProjects(userStore.user),
     isAdmin: !!(userStore.user?.isOwner || userStore.user?.isAdmin),
-    isWarningRoomsDialog: currentQuotaStore.isWarningRoomsDialog,
+    isWarningAIAgentsDialog: currentQuotaStore.isWarningAIAgentsDialog,
     setQuotaWarningDialogVisible: dialogsStore.setQuotaWarningDialogVisible,
     selectedFolderId: selectedFolderStore.id,
   }),

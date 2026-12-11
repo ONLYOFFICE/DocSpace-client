@@ -37,7 +37,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
-import { messageActions } from "SRC_DIR/helpers/plugins/utils";
+import {
+  getPluginHash,
+  messageActions,
+  settleWithin,
+} from "SRC_DIR/helpers/plugins/utils";
 import { PluginActions, PluginToastType } from "SRC_DIR/helpers/plugins/enums";
 import type { TMessageActionsParams } from "SRC_DIR/helpers/plugins/types";
 
@@ -251,5 +255,111 @@ describe("messageActions", () => {
 
     warn.mockRestore();
     window.history.replaceState(null, "", "/");
+  });
+
+  it("closes the mobile sidebar without a second history entry when the page is already open", () => {
+    const navigate = vi.fn();
+    const closeMobileArticle = vi.fn();
+    (window as unknown as { DocSpace: unknown }).DocSpace = { navigate };
+    window.history.replaceState(null, "", "/p/results");
+
+    const go = (navigatePath: string) =>
+      messageActions({
+        ...params,
+        closeMobileArticle,
+        message: { actions: [PluginActions.navigate], navigatePath },
+      } as unknown as TMessageActionsParams);
+
+    go("/p/results");
+
+    expect(navigate).toHaveBeenLastCalledWith("/p/results", { replace: true });
+    expect(closeMobileArticle).toHaveBeenCalledTimes(1);
+
+    go("/rooms/shared");
+
+    expect(navigate).toHaveBeenLastCalledWith("/rooms/shared", {
+      replace: false,
+    });
+    expect(closeMobileArticle).toHaveBeenCalledTimes(2);
+
+    window.history.replaceState(null, "", "/");
+  });
+});
+
+describe("settleWithin", () => {
+  it("settles with the work when it ends in time", async () => {
+    await expect(settleWithin(Promise.resolve("done"), 1000)).resolves.toBe(
+      undefined,
+    );
+    await expect(
+      settleWithin(Promise.reject(new Error("failed")), 1000),
+    ).rejects.toThrow("failed");
+  });
+
+  it("settles once the time is up when the work never ends", async () => {
+    vi.useFakeTimers();
+
+    try {
+      let settled = false;
+
+      settleWithin(new Promise(() => {}), 1000).then(() => {
+        settled = true;
+      });
+
+      await vi.advanceTimersByTimeAsync(999);
+      expect(settled).toBe(false);
+
+      await vi.advanceTimersByTimeAsync(1);
+      expect(settled).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("logs a failure that comes after the time is up, and only that one", async () => {
+    vi.useFakeTimers();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    try {
+      let failLate = (_: Error) => {};
+      const late = settleWithin(
+        new Promise((_, reject) => {
+          failLate = reject;
+        }),
+        1000,
+      );
+
+      await vi.advanceTimersByTimeAsync(1000);
+      await late;
+      failLate(new Error("late"));
+      await vi.advanceTimersByTimeAsync(0);
+
+      await expect(
+        settleWithin(Promise.reject(new Error("early")), 1000),
+      ).rejects.toThrow("early");
+
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(error.mock.calls[0][1]).toEqual(new Error("late"));
+    } finally {
+      error.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("getPluginHash", () => {
+  it("takes the hash the portal put into the script address", () => {
+    expect(
+      getPluginHash({
+        url: "https://portal.test/storage/webplugins/root/p/plugin.js?hash=639000000000000000",
+        version: "1.0.0",
+      }),
+    ).toBe("639000000000000000");
+  });
+
+  it("falls back to the version for an address without a hash", () => {
+    expect(
+      getPluginHash({ url: "/plugins/p/plugin.js", version: "1.0.0" }),
+    ).toBe("1.0.0");
   });
 });

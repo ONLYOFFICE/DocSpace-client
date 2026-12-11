@@ -52,8 +52,6 @@ export type QuickActionsSection =
   | "form-room"
   // Private room: file-creation tiles wired to the client-side encryption flow.
   | "private"
-  // Private section list root: offer the single Private room tile.
-  | "private-rooms"
   // Archive / trash / templates / favorites / recent / contacts / profile /
   // settings: no quick-actions banner.
   | null;
@@ -73,7 +71,7 @@ export type SectionFlags = {
   // View-level flags (already computed in Home/Header).
   isFormsSection?: boolean; // the "Forms" section root (CategoryType.Forms)
   isPrivateRoomsSection?: boolean; // the Private list address (CategoryType.PrivateRooms)
-  isPrivateRoute?: boolean; // any `/private` address
+  isPrivateRoute?: boolean; // any `/encrypted` address
   // The "AI Rooms" section root and an AI project room: no tile set applies
   // (the room tiles are the ordinary room types; a project holds no files).
   isAiProjectsSection?: boolean;
@@ -121,11 +119,13 @@ export const getQuickActionsSection = (
   // Forms section root → collect-forms + from-template tiles.
   if (isFormsSection) return "forms";
 
-  // Private list root → the Private room tile. It is a Rooms list root too, so
-  // it must be checked first; a room named by the list address's query is not.
-  if (isPrivateRoomsSection && isRoomsFolder) return "private-rooms";
+  // Private list root → no banner: the create button of the section creates
+  // the private room. It is a Rooms list root too, so it must be checked
+  // first; a room named by the list address's query is not.
+  // Spec: private-rooms/sidebar-section, "Quick actions in the section"
+  if (isPrivateRoomsSection && isRoomsFolder) return null;
 
-  // Rooms list root → room tiles. A `/private` address still holding the rooms
+  // Rooms list root → room tiles. A `/encrypted` address still holding the rooms
   // root, as under its no-access view, gets none.
   // Spec: private-rooms/sidebar-section, "Navigation up and out stays in the section"
   if (isRoomsFolder) return isPrivateRoute ? null : "rooms";
@@ -143,6 +143,19 @@ export const getQuickActionsSection = (
 
   return null;
 };
+
+export const isEmptyRoomGroup = ({
+  isEmptyPage,
+  roomsFilterGroupId,
+  isRoomsFolder,
+  isFormsSection,
+}: {
+  isEmptyPage?: boolean;
+  roomsFilterGroupId?: number | string | null;
+  isRoomsFolder?: boolean;
+  isFormsSection?: boolean;
+}): boolean =>
+  !!isEmptyPage && !!roomsFilterGroupId && !!(isRoomsFolder || isFormsSection);
 
 // Whether the current section belongs to the Files/Rooms experience. The `+`
 // header button is hidden across ALL of these (including archive / trash /

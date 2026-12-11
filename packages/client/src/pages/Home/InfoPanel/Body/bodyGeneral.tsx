@@ -55,6 +55,7 @@ import Users from "./views/Users";
 import Groups from "./views/Groups";
 
 import FilesView from "./views/FilesView";
+import AiTemplate from "./views/AiTemplate";
 
 import commonStyles from "./helpers/Common.module.scss";
 
@@ -72,6 +73,10 @@ const InfoPanelBodyGeneral = ({
   infoPanelItemsList,
   enablePlugins,
   isRecentFolder,
+  isPrivacyFolder,
+  canManagePrivateLinks,
+  aiChatProjectId,
+  isAiTemplate,
 
   maxImageUploadSize,
 
@@ -122,10 +127,24 @@ const InfoPanelBodyGeneral = ({
         selection,
         isTrash,
         isRecentFolder,
+        isPrivacyFolder,
+        canManagePrivateLinks,
+        aiChatProjectId,
         enablePlugins,
         infoPanelItemsList,
+        isAiTemplate,
       }),
-    [selection, isTrash, isRecentFolder, enablePlugins, infoPanelItemsList],
+    [
+      selection,
+      isTrash,
+      isRecentFolder,
+      isPrivacyFolder,
+      canManagePrivateLinks,
+      aiChatProjectId,
+      enablePlugins,
+      infoPanelItemsList,
+      isAiTemplate,
+    ],
   );
 
   const currentView = useMemo(() => {
@@ -155,6 +174,9 @@ const InfoPanelBodyGeneral = ({
     if (isUsers || isGuests) return <Users isGuests={isGuests} />;
 
     if (isGroups) return <Groups />;
+
+    // A template of the Templates tab, selected over the list's folder.
+    if (isAiTemplate) return <AiTemplate view={deferredCurrentView} />;
 
     if (isSeveralItems || Array.isArray(selection))
       return <SeveralItems selectedItems={selection} />;

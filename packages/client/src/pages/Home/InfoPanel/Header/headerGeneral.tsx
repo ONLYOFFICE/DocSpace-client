@@ -47,6 +47,7 @@ import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 import { hideInfoPanel } from "SRC_DIR/helpers/info-panel";
 import { getAvailableInfoPanelTabs } from "SRC_DIR/helpers/info-panel/tabs";
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 import styles from "./Header.module.scss";
 import { HeaderProps } from "./Header.types";
@@ -62,6 +63,10 @@ const InfoPanelHeaderGeneral = ({
   enablePlugins,
 
   isRecentFolder,
+  isPrivacyFolder,
+  canManagePrivateLinks,
+  aiChatProjectId,
+  isAiTemplate,
 }: HeaderProps) => {
   const { t } = useTranslation(["Common", "InfoPanel"]);
 
@@ -80,13 +85,15 @@ const InfoPanelHeaderGeneral = ({
   const external =
     selection && "external" in selection ? selection.external : false;
 
+  // A selected template has tabs of its own over the list's folder.
   const withTabs =
-    !isRoot &&
-    !Array.isArray(selection) &&
-    !isContacts &&
-    !isTrash &&
-    !isLockedSharedRoom(selection as TRoom) &&
-    !(external && isLinkExpired);
+    !!isAiTemplate ||
+    (!isRoot &&
+      !Array.isArray(selection) &&
+      !isContacts &&
+      !isTrash &&
+      !isLockedSharedRoom(selection as TRoom) &&
+      !(external && isLinkExpired));
 
   const isTemplate =
     selection &&
@@ -101,8 +108,12 @@ const InfoPanelHeaderGeneral = ({
     selection,
     isTrash,
     isRecentFolder,
+    isPrivacyFolder,
+    canManagePrivateLinks,
+    aiChatProjectId,
     enablePlugins,
     infoPanelItemsList,
+    isAiTemplate,
   });
 
   const rawView = useRoomsView ? roomsView : fileView;
@@ -113,12 +124,19 @@ const InfoPanelHeaderGeneral = ({
   const tabItems = availableTabs.map((id) => {
     const name = match(id)
       .with(InfoPanelView.infoMembers, () =>
-        isTemplate ? t("Common:Accesses") : t("Common:Contacts"),
+        isTemplate
+          ? t("Common:Accesses")
+          : // An agent's members, as its invite panel and roles call them.
+            isAgent(selection)
+            ? t("Common:Members")
+            : t("Common:Contacts"),
       )
       .with(InfoPanelView.infoShare, () => t("Common:Share"))
       .with(InfoPanelView.infoHistory, () => t("Common:SubmenuHistory"))
       .with(InfoPanelView.infoDetails, () => t("Common:SubmenuDetails"))
       .with(InfoPanelView.infoMetadata, () => t("Common:SubmenuMetadata"))
+      .with(InfoPanelView.infoContext, () => t("Common:Context"))
+      .with(InfoPanelView.infoContent, () => t("Common:Content"))
       .otherwise(() => {
         const key = id.replace("info_plugin-", "");
         return (

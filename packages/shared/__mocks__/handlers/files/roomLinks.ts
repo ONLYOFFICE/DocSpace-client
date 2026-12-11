@@ -295,6 +295,19 @@ export const roomPrimaryLinkHandler = (
     () => HttpResponse.json({ response: makeRoomLink(internal) }),
   );
 
+export const roomPrimaryLinkUnauthorizedHandler = (
+  port: string,
+  roomId: number | string,
+) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}/link`,
+    () =>
+      HttpResponse.json(
+        { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+        { status: 401 },
+      ),
+  );
+
 export const roomLinksHandler = (
   port: string,
   roomId: number | string,
@@ -314,8 +327,7 @@ export const roomLinksHandler = (
  * FileStorageService.SetInvitationLinkAsync / SetExternalLinkAsync ->
  * FileSharingAceHelper.SetAceObjectAsync: since bd89a24dcd a link with an
  * access other than None on a private room is refused with 403
- * (SecurityException, "You don't have enough permission to perform the
- * operation"), whatever its kind; a revocation (access None) passes and the
+ * (SecurityException, which ResponseWrapper answers with "Access denied"), whatever its kind; a revocation (access None) passes and the
  * route answers null, the link being gone. An ordinary room answers the
  * link as requested. The mock keeps no links: the answer is built from the
  * request.
@@ -339,7 +351,7 @@ export const roomLinkSetHandler = (
         return HttpResponse.json(
           {
             error: {
-              message: "You don't have enough permission to perform the operation",
+              message: "Access denied",
             },
             status: 1,
             statusCode: 403,

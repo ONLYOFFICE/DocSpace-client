@@ -45,11 +45,19 @@ import {
   type RoomMemberPublicKey,
 } from "../encryption/room-file-access";
 import { wipeDek } from "../encryption/file-keys";
+import { KeyReplacedError } from "../encryption/errors";
 import {
   type KeyMismatchResolver,
 } from "../encryption/tofu-store";
-import { verifyMemberKey } from "./member-key-verification";
-import { loadRoomMemberKeys, selectMemberKeys } from "./room-member-keys";
+import {
+  type SkippedMemberKey,
+  verifyMemberKey,
+} from "./member-key-verification";
+import {
+  loadFileSenderKeysSafe,
+  loadRoomMemberKeys,
+  selectMemberKeys,
+} from "./room-member-keys";
 import FilesFilter from "../../api/files/filter";
 import type { TFile } from "../../api/files/types";
 import type { IdentityKeyPair, ServerAccessKeyDto } from "../encryption/types";
@@ -66,14 +74,26 @@ export interface FileEncryptionOpResult {
   skipped?: boolean;
   unreadable?: boolean;
   error?: string;
+  /** The file is wrapped for a key the caller no longer holds. */
+  keyReplaced?: true;
 }
 
-export type SkippedMemberReason = "no-key" | "key-mismatch-refused";
+export type SkippedMemberReason = "no-key" | SkippedMemberKey["reason"];
+
+/**
+ * A key that could not be checked or is unusable: not a refusal, so the
+ * member is left waiting for the files instead of being reported as skipped.
+ */
+// Spec: private-rooms/encryption-core, "A peer key that could not be checked is reported per operation"
+export const waitsForAccess = (reason: SkippedMemberReason) =>
+  reason === "key-unchecked" || reason === "key-unusable";
 
 export interface SkippedRoomMember {
   id: string;
   displayName?: string;
   reason: SkippedMemberReason;
+  /** Left out before room access was granted: they never became a member. */
+  notInvited?: true;
 }
 
 export interface RoomRewrapResult {
@@ -240,6 +260,7 @@ async function wrapFilesForMembers(
         dek = await unwrapDekForCurrentUser({
           fileKeys: info.fileKeys,
           roomMemberKeys,
+          userKeys: info.userKeys,
           currentUserId,
           currentIdentity: identity,
           fileId,
@@ -249,6 +270,7 @@ async function wrapFilesForMembers(
           fileId,
           success: false,
           error: e instanceof Error ? e.message : "unwrap failed",
+          ...(e instanceof KeyReplacedError && { keyReplaced: true as const }),
         });
         continue;
       }
@@ -294,7 +316,10 @@ async function wrapFilesForMembers(
         ...newKeys,
       ];
       const written = await setFileEncryptionKeys(fileId, allKeys);
-      for (const userId of written?.skippedUserIds ?? []) {
+      const notWrapped = recipients
+        .filter((r) => !newKeys.some((k) => k.userId === r.userId))
+        .map((r) => r.userId);
+      for (const userId of [...notWrapped, ...(written?.skippedUserIds ?? [])]) {
         const id = String(userId);
         if (!recipients.some((r) => String(r.userId) === id)) continue;
         notStoredFileIds.set(id, [...(notStoredFileIds.get(id) ?? []), fileId]);
@@ -319,7 +344,7 @@ async function wrapFilesForMembers(
   const skippedMembers: SkippedRoomMember[] = [];
   for (const m of validMembers) {
     const reason = skippedReasons.get(m.id);
-    if (reason) {
+    if (reason && !waitsForAccess(reason)) {
       skippedMembers.push({
         id: m.id,
         displayName: m.displayName,
@@ -336,7 +361,12 @@ async function wrapFilesForMembers(
   const missingFileIdsByMember: Record<string, number[]> = {};
   for (const m of validMembers) {
     if (String(m.id) === String(currentUserId)) continue;
-    if (skippedReasons.has(m.id)) continue;
+    const reason = skippedReasons.get(m.id);
+    if (reason && waitsForAccess(reason)) {
+      missingFileIdsByMember[m.id] = [...fileIds];
+      continue;
+    }
+    if (reason) continue;
     const missing = [
       ...failedFileIds,
       ...(notStoredFileIds.get(String(m.id)) ?? []),
@@ -348,9 +378,9 @@ async function wrapFilesForMembers(
 }
 
 /**
- * The encrypted files each member lacks a key on, by file, as the server
- * reports them for the room; null when the request fails, so the sweep
- * covers every file for every member instead.
+ * The encrypted files each member, and each external link, lacks a key on,
+ * by file, as the server reports them for the room; null when the request
+ * fails, so the sweep covers every file for every member instead.
  */
 async function readMissingFileKeys(
   roomId: number,
@@ -375,8 +405,11 @@ async function readMissingFileKeys(
  * Wraps, for every member with a verified key other than the caller, the
  * encrypted files of the room the server lists them as lacking a key on;
  * when that list cannot be read, every encrypted file for every member.
+ * An external link is covered the same way, for the files the server lists
+ * it as lacking, which are those it covers; without that list no link is.
  * Its callers bound how often it runs.
  * Spec: private-rooms/room-membership, "Backfill re-wraps every member".
+ * Spec: private-rooms/encryption-core, "An external link has a key pair of its own".
  *
  * Recipient discovery uses the file-level endpoint `getFilePublicKeys`;
  * room member keys are loaded once for HPKE-Auth sender verification.
@@ -404,7 +437,9 @@ export async function backfillEncryptedFilesForRoomMembers(
   // For HPKE-Auth sender verification we need a pool of known room-member
   // public keys (the sender of each existing wrap must be in here). Union
   // the room-level and file-level endpoints to maximise coverage.
-  const { list: roomMemberKeys } = await loadRoomMemberKeys(roomId);
+  const { list: roomMemberKeys, links = [] } =
+    await loadRoomMemberKeys(roomId);
+  const linkIds = new Set(links.map((link) => link.userId));
   const senderCandidates: RoomMemberPublicKey[] = [...roomMemberKeys];
   const senderSeen = new Set(
     roomMemberKeys.map((k) => `${k.userId}:${k.publicKey}`),
@@ -476,12 +511,16 @@ export async function backfillEncryptedFilesForRoomMembers(
             : [key],
       );
 
-      if (candidates.length === 0) {
+      const linkRecipients = lacking
+        ? links.filter((link) => lacking.has(link.userId))
+        : [];
+
+      if (candidates.length === 0 && linkRecipients.length === 0) {
         fileResults.push({ fileId: fileId, success: true });
         continue;
       }
 
-      const recipients: RoomMemberPublicKey[] = [];
+      const recipients: RoomMemberPublicKey[] = [...linkRecipients];
       for (const c of candidates) {
         const pk = await verifyAndCache(c.userId, c.publicKey);
         if (pk)
@@ -502,6 +541,7 @@ export async function backfillEncryptedFilesForRoomMembers(
         dek = await unwrapDekForCurrentUser({
           fileKeys: info.fileKeys,
           roomMemberKeys: senderCandidates,
+          userKeys: info.userKeys,
           currentUserId,
           currentIdentity: identity,
           fileId: fileId,
@@ -511,6 +551,7 @@ export async function backfillEncryptedFilesForRoomMembers(
           fileId: fileId,
           success: false,
           error: e instanceof Error ? e.message : "unwrap failed",
+          ...(e instanceof KeyReplacedError && { keyReplaced: true as const }),
         });
         continue;
       }
@@ -538,8 +579,15 @@ export async function backfillEncryptedFilesForRoomMembers(
       ];
       try {
         const written = await setFileEncryptionKeys(fileId, allKeys);
-        for (const userId of written?.skippedUserIds ?? []) {
+        const notWrapped = recipients
+          .filter((r) => !newKeys.some((k) => k.userId === r.userId))
+          .map((r) => r.userId);
+        for (const userId of [
+          ...notWrapped,
+          ...(written?.skippedUserIds ?? []),
+        ]) {
           const id = String(userId);
+          if (linkIds.has(id)) continue;
           if (!recipients.some((r) => String(r.userId) === id)) continue;
           missingFileIdsByMember[id] = [
             ...(missingFileIdsByMember[id] ?? []),
@@ -588,6 +636,89 @@ export async function backfillEncryptedFilesForRoomMembers(
   }
 
   return { fileResults, skippedMembers, missingFileIdsByMember };
+}
+
+/**
+ * Wraps for a new external link the keys of the files it covers: the file
+ * itself, or every encrypted file under the folder or the room. The caller
+ * opens each file with its own entry. Resolves to the files left without a
+ * wrap, which the backfill covers later; null when the files of the folder
+ * could not be listed.
+ *
+ * Spec: private-rooms/encryption-core, "An external link has a key pair of its own"
+ */
+export async function wrapFilesForLink(
+  item: { id: number; isFile: boolean },
+  link: { id: string; publicKey: string },
+  { currentUserId, identity, onProgress }: RoomEncryptionOptions,
+): Promise<{ missingFileIds: number[] | null }> {
+  let fileIds: number[];
+  try {
+    fileIds = item.isFile
+      ? [item.id]
+      : (await getEncryptedFilesInRoom(item.id)).map((file) => file.id);
+  } catch {
+    return { missingFileIds: null };
+  }
+
+  const missingFileIds: number[] = [];
+  onProgress?.(0, fileIds.length);
+
+  for (let i = 0; i < fileIds.length; i++) {
+    const fileId = fileIds[i];
+    try {
+      const [senderKeys, info] = await Promise.all([
+        loadFileSenderKeysSafe(fileId),
+        getFileEncryptionAccess(fileId),
+      ]);
+      const fileKeys = info?.fileKeys ?? [];
+      if (fileKeys.length === 0) throw new Error("no encryption keys for file");
+
+      const dek = await unwrapDekForCurrentUser({
+        fileKeys,
+        roomMemberKeys: senderKeys,
+        userKeys: info.userKeys,
+        currentUserId,
+        currentIdentity: identity,
+        fileId,
+        onKeyChange: async () => "refuse",
+      });
+      let newKeys: ServerAccessKeyDto[];
+      try {
+        newKeys = await wrapDekForRecipients({
+          dek,
+          senderIdentity: identity,
+          senderUserId: currentUserId,
+          recipients: [
+            { userId: link.id, publicKey: link.publicKey, publicKeyId: link.id },
+          ],
+          fileId,
+        });
+      } finally {
+        wipeDek(dek);
+      }
+      if (newKeys.length === 0) throw new Error("no wrap made for the link");
+
+      const written = await setFileEncryptionKeys(fileId, [
+        ...fileKeys
+          .filter((k) => String(k.userId) !== link.id)
+          .map((k) => ({
+            userId: k.userId,
+            publicKeyId: k.publicKeyId || "",
+            privateKeyEnc: k.privateKeyEnc,
+          })),
+        ...newKeys,
+      ]);
+      if ((written?.skippedUserIds ?? []).map(String).includes(link.id)) {
+        missingFileIds.push(fileId);
+      }
+    } catch {
+      missingFileIds.push(fileId);
+    }
+    onProgress?.(i + 1, fileIds.length);
+  }
+
+  return { missingFileIds };
 }
 
 export async function roomHasEncryptedFiles(roomId: number): Promise<boolean> {

@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 
@@ -65,7 +65,9 @@ import RebrandingSvg from "PUBLIC_DIR/images/icons/16/docs-connect.rebranding.re
 import ExternalLinkSvg from "PUBLIC_DIR/images/external.link.14.react.svg";
 
 import { formatCurrencyValue } from "@docspace/shared/utils/common";
+import { formatCurrencyIsolated } from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
+import { LATIN_NUMBERING_SYSTEM } from "@docspace/shared/utils/latin-digits";
 import type {
   TDocsConnectInfo,
   TDocsConnectDevPackCalculation,
@@ -85,6 +87,7 @@ import { DOCS_CONNECT_LINKS } from "../constants";
 import { PAYMENT_ROUTES } from "../../../payments/utils";
 
 import styles from "./BuyPlanPanel.module.scss";
+import { ControlCaption } from "@docspace/shared/components/control-caption";
 
 const MIN_USERS = 1;
 const DEFAULT_USERS = 50;
@@ -155,6 +158,7 @@ const BuyPlanPanel = ({
   closeBuyPlan,
 }: BuyPlanPanelProps) => {
   const { t, i18n } = useTranslation(["DocsConnect", "Common"]);
+  const devPackToggleId = useId();
   const { paymentApi } = useApi();
   const { fetchTransactionHistory } = usePaymentStore();
 
@@ -372,12 +376,17 @@ const BuyPlanPanel = ({
     formatCurrencyValue(i18n.language, amount, currency, 2);
 
   const formatCurrencyExact = (amount: number) =>
-    new Intl.NumberFormat(i18n.language, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 10,
-    }).format(amount);
+    formatCurrencyIsolated(
+      i18n.language,
+      new Intl.NumberFormat(i18n.language, {
+        numberingSystem: LATIN_NUMBERING_SYSTEM,
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 10,
+      }),
+      amount,
+    );
 
   const priceLoader = (
     <Loader
@@ -851,17 +860,19 @@ const BuyPlanPanel = ({
             <div className={styles.devPackCard}>
               <div className={styles.devPackHeader}>
                 <div>
-                  <Text fontSize="13px" fontWeight={600}>
-                    {t("DocsConnect:DevPack")}{" "}
-                    <Text
-                      as="span"
-                      fontSize="13px"
-                      fontWeight={400}
-                      className={styles.secondaryText}
-                    >
-                      {t("DocsConnect:OptionalAddOn")}
+                  <ControlCaption htmlFor={devPackToggleId} isDisabled={submitting}>
+                    <Text fontSize="13px" fontWeight={600}>
+                      {t("DocsConnect:DevPack")}{" "}
+                      <Text
+                        as="span"
+                        fontSize="13px"
+                        fontWeight={400}
+                        className={styles.secondaryText}
+                      >
+                        {t("DocsConnect:OptionalAddOn")}
+                      </Text>
                     </Text>
-                  </Text>
+                  </ControlCaption>
                   <Text fontSize="13px">
                     {t("DocsConnect:PlusPerUserPerMonth", {
                       price: formatCurrency(devPackPrice),
@@ -882,6 +893,7 @@ const BuyPlanPanel = ({
                   isChecked={devPack}
                   onChange={onToggleDevPack}
                   isDisabled={submitting}
+                  inputId={devPackToggleId}
                   dataTestId="docs_connect_devpack_toggle"
                 />
               </div>

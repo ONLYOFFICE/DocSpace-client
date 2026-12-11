@@ -55,6 +55,7 @@ import {
 } from "@onlyoffice/apps-ui-kit/components/data-table";
 import type { TTheme } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 
+import { getInitialSortOrder } from "SRC_DIR/helpers/columnSortOrder";
 import {
   getPersistedString,
   setPersistedString,
@@ -290,6 +291,7 @@ const DataTableView = ({
 
       if (newFilter.sortBy !== nextSortBy) {
         newFilter.sortBy = nextSortBy as typeof newFilter.sortBy;
+        newFilter.sortOrder = getInitialSortOrder(nextSortBy);
       } else {
         newFilter.sortOrder =
           newFilter.sortOrder === "ascending" ? "descending" : "ascending";

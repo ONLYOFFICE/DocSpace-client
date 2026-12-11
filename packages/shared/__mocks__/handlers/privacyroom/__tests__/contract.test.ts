@@ -214,6 +214,47 @@ describe("privacyroom mock - DELETE /privacyroom/keys/{id} (DeleteKeys / DeleteA
   });
 });
 
+describe("privacyroom mock - key writes refused (DemandKeyOwnerAsync, EncryptionLoginProvider.SetKeysAsync)", () => {
+  it("Guest creates a key", async () => {
+    keysHandle.current!.setGuest(true);
+
+    const { status } = await send("POST", {
+      id: ID_1,
+      publicKey: "p1",
+      privateKeyEnc: "e1",
+    });
+
+    expect(status).toBe(403);
+    expect(keysHandle.current!.getKeys()).toEqual([]);
+  });
+
+  it("Guest deletes a key", async () => {
+    await send("POST", { id: ID_1, publicKey: "p1", privateKeyEnc: "e1" });
+    keysHandle.current!.setGuest(true);
+
+    const res = await fetch(`${KEYS_URL}/${ID_1}`, { method: "DELETE" });
+
+    expect(res.status).toBe(403);
+    expect(keysHandle.current!.getKeys().map((k) => k.id)).toEqual([ID_1]);
+  });
+
+  it("Key set too large", async () => {
+    await send("POST", { id: ID_1, publicKey: "p1", privateKeyEnc: "e1" });
+
+    const { status, body } = await send("POST", {
+      id: ID_2,
+      publicKey: "p2",
+      privateKeyEnc: "x".repeat(70000),
+    });
+
+    expect(status).toBe(400);
+    expect(body.error?.message).toBe(
+      "The encryption keys are too large to be stored",
+    );
+    expect(keysHandle.current!.getKeys().map((k) => k.id)).toEqual([ID_1]);
+  });
+});
+
 describe("privacyroom mock - GET /privacyroom/{roomId}/access (GetUserKeysForRoom)", () => {
   const member = (userId: string, id: string, publicKey = `pk-${id}`) => ({
     id,
@@ -232,6 +273,18 @@ describe("privacyroom mock - GET /privacyroom/{roomId}/access (GetUserKeysForRoo
     expect(body.response!.map((k) => k.id)).toEqual(["own", "bob-1", "bob-2"]);
     expect(body.response![0].privateKeyEnc).toBe("enc-own");
     expect(body.response![1]).not.toHaveProperty("privateKeyEnc");
+  });
+
+  it("Link entry among the keys of a room", async () => {
+    accessHandle.current!.setRoomKeys(7, [member(CALLER, "own")]);
+    accessHandle.current!.setRoomLinks(7, [{ id: "link-1", publicKey: "pk-link" }]);
+    const body = (await (await fetch(ACCESS_URL(7))).json()) as Envelope;
+    expect(body.response![1]).toEqual({
+      id: "link-1",
+      userId: "link-1",
+      publicKey: "pk-link",
+      isLink: true,
+    });
   });
 
   it("drops entries without a public key", async () => {

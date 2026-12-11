@@ -48,13 +48,14 @@ import { usePrivateRoomsOptIn } from "./usePrivateRoute";
 export type PrivateFrameSection = "rooms" | "archive";
 
 export const sectionFromPathname = (pathname: string): PrivateFrameSection =>
-  pathname.startsWith("/private/archive") ? "archive" : "rooms";
+  pathname.startsWith("/encrypted/archive") ? "archive" : "rooms";
 
-// Spec: private-rooms/sdk-surface, "No search in private rooms".
+// Spec: private-rooms/sdk-surface, "Frame events carry no item of a private room".
 export const withoutSearchText = (query: string): string => {
   const params = new URLSearchParams(query);
-  if (!params.has("search")) return query;
+  if (!params.has("search") && !params.has("filterValue")) return query;
   params.delete("search");
+  params.delete("filterValue");
   const rest = params.toString();
   return rest ? `?${rest}` : "";
 };
@@ -89,9 +90,9 @@ export const usePrivateFrameBridge = () => {
     navigateSection: (data) => {
       const sec = (data as { section?: string } | undefined)?.section;
       if (sec === "archive") {
-        router.replace(withPrivateRoomsOptInWhen("/private/archive", optedIn));
+        router.replace(withPrivateRoomsOptInWhen("/encrypted/archive", optedIn));
       } else if (sec === "rooms") {
-        router.replace(withPrivateRoomsOptInWhen("/private", optedIn));
+        router.replace(withPrivateRoomsOptInWhen("/encrypted", optedIn));
       } else {
         throw new Error(`Unknown section: ${String(sec)}`);
       }

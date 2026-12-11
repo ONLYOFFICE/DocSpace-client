@@ -44,29 +44,22 @@ vi.mock("@onlyoffice/apps-ui-kit/ai-agent/providers/availability", () => ({
   useIsAiChatAvailable: () => true,
 }));
 
-import { useQuickActions } from "../useQuickActions";
+import { type QuickActionsResult, useQuickActions } from "../useQuickActions";
 
 describe("useQuickActions — Private section", () => {
   const privateList = { currentFolderId: 2002, isRoomsFolder: true };
 
-  it("Banner on a non-empty Private list: only the Private room tile", () => {
-    const onCreatePrivateRoom = vi.fn();
+  it("Banner on a non-empty Private list: no banner, whoever opens it", () => {
     const { result } = renderHook(() =>
       useQuickActions({
         ...privateList,
         isPrivateRoomsSection: true,
         canCreateRooms: true,
-        onCreatePrivateRoom,
       }),
     );
 
-    expect(result.current.show).toBe(true);
-    expect(result.current.items.map((item) => item.id)).toEqual([
-      "quick-private-room",
-    ]);
-
-    result.current.items[0].onClick?.({} as never);
-    expect(onCreatePrivateRoom).toHaveBeenCalledTimes(1);
+    expect(result.current.show).toBe(false);
+    expect(result.current.items).toEqual([]);
   });
 
   it("shows no banner to users who may not create rooms", () => {
@@ -81,7 +74,7 @@ describe("useQuickActions — Private section", () => {
     expect(result.current.show).toBe(false);
   });
 
-  it("Create menu opened", () => {
+  it("Banner inside a private room: Create menu opened", () => {
     const { result } = renderHook(() =>
       useQuickActions({
         currentFolderId: 50,
@@ -108,5 +101,49 @@ describe("useQuickActions — Private section", () => {
     expect(ids).toContain("quick-custom-room");
     expect(ids).toContain("quick-ai-chat");
     expect(ids).not.toContain("quick-private-room");
+  });
+});
+
+describe("useQuickActions — template gallery tiles", () => {
+  const clickTile = (items: QuickActionsResult["items"], dataTestId: string) =>
+    items
+      .find((item) => item.dataTestId === dataTestId)
+      ?.onClick?.({} as React.MouseEvent<HTMLElement>);
+
+  it("Forms root: the gallery tile opens it through the store action, creating a form space", () => {
+    const onShowTemplateGallery = vi.fn();
+    const { result } = renderHook(() =>
+      useQuickActions({
+        currentFolderId: 36,
+        isFormsSection: true,
+        canCreateRooms: true,
+        templateGalleryAvailable: true,
+        onShowTemplateGallery,
+      }),
+    );
+
+    clickTile(result.current.items, "quick-form-gallery");
+
+    expect(onShowTemplateGallery).toHaveBeenCalledTimes(1);
+    expect(onShowTemplateGallery).toHaveBeenCalledWith(true);
+  });
+
+  it("form filling room: the gallery tile opens it through the store action, creating a file", () => {
+    const onShowTemplateGallery = vi.fn();
+    const { result } = renderHook(() =>
+      useQuickActions({
+        currentFolderId: 70,
+        isRoom: true,
+        isFormRoom: true,
+        canCreateFiles: true,
+        templateGalleryAvailable: true,
+        onShowTemplateGallery,
+      }),
+    );
+
+    clickTile(result.current.items, "quick-form-template");
+
+    expect(onShowTemplateGallery).toHaveBeenCalledTimes(1);
+    expect(onShowTemplateGallery).toHaveBeenCalledWith();
   });
 });

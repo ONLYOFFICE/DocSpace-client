@@ -1,20 +1,20 @@
 {
   "key_path": "RecoveryPhraseHint",
-  "content": "Write down these 24 words in order and store them somewhere safe. They work across all your devices and are the only way to restore access to your encrypted files if you forget your passphrase.",
-  "content_en_sha1_hash": "4a806b1a191272b92708c1be4e997dd16c0ac261",
-  "created_at": "2026-05-24T17:27:36.532Z",
-  "updated_at": "2026-11-05T16:49:40.024Z",
+  "content": "If you forget your passphrase, these 24 words are the only way to get back into your encrypted files. Write them down in order, or download them, and keep them somewhere safe and offline.",
+  "content_en_sha1_hash": "cacb850a5acfe66c2383a99c0df4005fe0559c27",
+  "created_at": "2026-12-02T10:00:53.093Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Instructional description text within a modal dialog that provides guidance on how to securely store the recovery phrase.",
+    "text": "Description at the top of step 2 of the key setup dialog and of the recovery phrase dialog, above the warning and the list of 24 words. Two sentences: the words are the only way back to the encrypted files if the passphrase is forgotten; the user should write them down in order or download them, and keep them safe and offline.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:38:50.592Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
-      "file_path": "/packages/shared/dialogs/key-generation/RecoveryPhraseDisplayModal.tsx",
-      "line_number": 178,
-      "context": "</ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text className={styles.description}>\n {t(\"Common:RecoveryPhraseHint\")}\n </Text>\n \n <div className={styles.warningBox}>\n <Text fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:RecoveryPhraseWarning\")}",
+      "file_path": "/packages/shared/dialogs/key-generation/RecoveryPhraseContent.tsx",
+      "line_number": 147,
+      "context": "[words],\n );\n \n return (\n <div className={styles.container}>\n <Text className={styles.description}>{t(\"Common:RecoveryPhraseHint\")}</Text>\n \n <KeyWarningBar\n title={t(\"Common:RecoveryPhraseWarningTitle\")}\n text={t(\"Common:RecoveryPhraseWarningText\")}\n dataTestId=\"recovery_phrase_warning\"",
       "module": "/packages/shared"
     }
   ],

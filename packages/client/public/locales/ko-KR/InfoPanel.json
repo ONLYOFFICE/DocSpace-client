@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "섹션 «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "공간 «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "AI로 응답 분석",
-  "FormRoomAIModalConnect": "데이터베이스 연결",
-  "FormRoomAIModalDescription": "수집된 모든 응답을 \"Ask AI\"으로 분석하려면 데이터베이스를 연결하세요. 연결 없이 계속하여 이 양식에 대해서만 질문할 수도 있습니다.",
-  "FormRoomAIModalTitle": "더 나은 인사이트 얻기",
   "FormRoomAINotConnectedDescription": "응답을 구조화된 데이터로 저장합니다. \"Ask AI\"을 통한 AI 기반 분석을 사용하려면 공간 설정에서 데이터베이스 동기화를 활성화하세요.",
   "FormRoomAIProviderNotConnected": "양식 데이터를 \"Ask AI\"으로 분석하고, 차트를 만들고, 인사이트를 발견하려면 워크스페이스 설정에서 AI 공급자를 연결하세요.",
   "FormRoomAIProviderNotConnectedAskAdmin": "\"Ask AI\"로 양식 데이터를 분석하고 차트를 만들고 인사이트를 발견하려면 <1>슈퍼 관리자</1>에게 워크스페이스 설정에서 AI 공급자를 연결하고 활성화하도록 요청하세요.",
@@ -37,8 +34,10 @@
   "GoToDate": "날짜로 이동",
   "GroupsEmptyScreenText": "여기 그룹 세부 정보 보기",
   "GuestsEmptyScreenText": "여기에서 게스트 세부 정보를 확인하세요",
+  "HistoryEmptyForDateText": "이 날짜에는 활동이 없습니다",
   "HistoryEmptyScreenText": "활동 내역이 여기에 표시됩니다",
   "HistoryThirdParty": "연결된 타사 스토리지가 포함된 공개 룸의 경우 기록 표시를 사용할 수 없습니다",
+  "KnowledgeBasesEmptyScreenText": "여기에서 지식 기반 세부 정보를 확인하세요",
   "LastUpdateInfo": "최종 업데이트",
   "LifetimeEnds": "수명 만료",
   "MembersEmptyScreenText": "여기에서 멤버 세부 정보를 확인하세요",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "여기에서 방 세부 정보를 확인하세요",
   "SelectedGroups": "선택된 그룹",
   "SelectedUsers": "선택된 계정",
+  "SkillSetsEmptyScreenText": "여기에서 스킬 세트 세부 정보를 확인하세요",
   "StorageType": "스토리지 유형",
   "Users": "사용자"
 }

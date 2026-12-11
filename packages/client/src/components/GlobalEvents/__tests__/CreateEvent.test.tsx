@@ -55,8 +55,17 @@ const deferred = <T,>(): TDeferred<T> => {
 
 const mocks = vi.hoisted(() => ({
   runEncryptedFileCreation: vi.fn(),
+  isKeyListUnreadable: vi.fn(async () => false),
   toastr: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
+  getCached: vi.fn((): object | null => ({})),
+  requireUnlock: vi.fn(async (): Promise<object | null> => ({})),
 }));
+
+vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
+  SecretStorage: { getCached: mocks.getCached },
+  requireUnlock: mocks.requireUnlock,
+}));
+
 
 vi.mock("SRC_DIR/i18n", () => ({
   default: { t: (key: string) => key, exists: () => true, language: "en" },
@@ -100,6 +109,9 @@ vi.mock("@onlyoffice/apps-ui-kit/components/modal-dialog", () => {
   return { ModalDialog };
 });
 
+const { RoomsType } = await import("@docspace/shared/enums");
+const api = (await import("@docspace/shared/api")).default;
+
 const CreateEvent = (await import("../CreateEvent"))
   .default as unknown as React.ComponentType<Record<string, unknown>>;
 
@@ -110,7 +122,12 @@ const ROOM_ID = 20;
 const createStores = ({
   keepNewFileName = false,
   isPrivacy = true,
-}: { keepNewFileName?: boolean; isPrivacy?: boolean } = {}) => {
+  roomType = undefined,
+}: {
+  keepNewFileName?: boolean;
+  isPrivacy?: boolean;
+  roomType?: (typeof RoomsType)[keyof typeof RoomsType];
+} = {}) => {
   const filesSettingsStore = observable(
     {
       keepNewFileName,
@@ -133,8 +150,13 @@ const createStores = ({
       },
       setConvertPasswordDialogVisible: vi.fn(),
       setFormCreationInfo: vi.fn(),
+      setNewSkillFolderId: vi.fn(),
     },
-    { setConvertPasswordDialogVisible: false, setFormCreationInfo: false },
+    {
+      setConvertPasswordDialogVisible: false,
+      setFormCreationInfo: false,
+      setNewSkillFolderId: false,
+    },
   );
 
   const createFile = vi.fn();
@@ -163,6 +185,7 @@ const createStores = ({
       isIndexedFolder: false,
       navigationPath: [],
       isRoom: true,
+      roomType,
     },
     treeFoldersStore: { isRecycleBinFolder: false, isPrivacyFolder: isPrivacy },
     uploadDataStore: {
@@ -173,10 +196,15 @@ const createStores = ({
         publicKey: "public-key",
         publicKeyId: "key-1",
       }),
+      isKeyListUnreadable: mocks.isKeyListUnreadable,
     },
     oformsStore: { gallerySelected: null, setGallerySelected: vi.fn() },
     currentTariffStatusStore: { setPortalTariff: vi.fn() },
     publicRoomStore: { publicRoomKey: null },
+    pluginStore: {
+      openMarkdownFile: vi.fn(async () => undefined),
+      isMarkdownEditorAvailable: true,
+    },
   };
 };
 
@@ -240,6 +268,7 @@ describe("CreateEvent - one create action makes one file", () => {
 
   beforeEach(() => {
     creations = [];
+    mocks.getCached.mockReturnValue({});
     mocks.runEncryptedFileCreation.mockImplementation(() => {
       const creation = deferred<TCreated>();
       creations.push(creation);
@@ -332,6 +361,21 @@ describe("CreateEvent - one create action makes one file", () => {
     expect(stores.filesStore.openDocEditor).toHaveBeenCalledTimes(1);
   });
 
+  it("Read fails", async () => {
+    mocks.isKeyListUnreadable.mockResolvedValueOnce(true);
+    const stores = createStores({ keepNewFileName: true });
+    const request = createRequest("docx");
+    renderCreateEvent(stores, request);
+    await flush();
+
+    expect(mocks.runEncryptedFileCreation).not.toHaveBeenCalled();
+    expect(mocks.toastr.error).toHaveBeenCalledWith(
+      "Common:EncryptionKeysLoadFailed",
+    );
+    expect(stores.filesStore.openDocEditor).not.toHaveBeenCalled();
+    expect(request.onClose).toHaveBeenCalled();
+  });
+
   it("Another file type requested during a creation", async () => {
     const stores = createStores({ keepNewFileName: true });
     const view = renderCreateEvent(stores, createRequest("pptx"));
@@ -350,6 +394,48 @@ describe("CreateEvent - one create action makes one file", () => {
     ]);
   });
 
+  it("Key locked", async () => {
+    const user = userEvent.setup();
+    const unlock = deferred<object | null>();
+    mocks.getCached.mockReturnValue(null);
+    mocks.requireUnlock.mockReturnValueOnce(unlock.promise);
+    const stores = createStores();
+    renderCreateEvent(stores, createRequest("docx"));
+    await flush();
+
+    expect(mocks.requireUnlock).toHaveBeenCalledWith("user-1");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    mocks.getCached.mockReturnValue({});
+    await act(async () => {
+      unlock.resolve({});
+    });
+    expect(window.open).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Common:Create" }));
+    expect(window.open).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      creations[0].resolve({ fileId: 16 });
+    });
+    expect(mocks.runEncryptedFileCreation).toHaveBeenCalledTimes(1);
+    expect(stores.filesStore.openDocEditor).toHaveBeenCalledTimes(1);
+  });
+
+  it("Unlock declined", async () => {
+    mocks.getCached.mockReturnValue(null);
+    mocks.requireUnlock.mockResolvedValueOnce(null);
+    const stores = createStores();
+    const request = createRequest("docx");
+    renderCreateEvent(stores, request);
+    await flush();
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(window.open).not.toHaveBeenCalled();
+    expect(mocks.runEncryptedFileCreation).not.toHaveBeenCalled();
+    expect(request.onClose).toHaveBeenCalledTimes(1);
+  });
+
   it("Form room: Don't ask again ticked", async () => {
     const user = userEvent.setup();
     const stores = createStores({ isPrivacy: false });
@@ -366,5 +452,47 @@ describe("CreateEvent - one create action makes one file", () => {
 
     expect(stores.filesStore.createFile).toHaveBeenCalledTimes(1);
     expect(mocks.runEncryptedFileCreation).not.toHaveBeenCalled();
+  });
+});
+
+describe("CreateEvent - a Markdown file opens in the Markdown plugin", () => {
+  beforeEach(() => {
+    vi.spyOn(window, "open").mockImplementation(() => null);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("Folder: created empty and opened in the plugin", async () => {
+    const stores = createStores({ keepNewFileName: true, isPrivacy: false });
+    const file = { id: 40, folderId: ROOM_ID, fileExst: ".md" };
+    stores.filesStore.createFile.mockResolvedValue(file);
+    renderCreateEvent(stores, createRequest("md"));
+    await flush();
+
+    expect(stores.filesStore.createFile).toHaveBeenCalledWith(
+      ROOM_ID,
+      "Common:NewMarkdown.md",
+    );
+    expect(stores.pluginStore.openMarkdownFile).toHaveBeenCalledWith(file);
+    expect(window.open).not.toHaveBeenCalled();
+    expect(stores.filesStore.openDocEditor).not.toHaveBeenCalled();
+  });
+
+  it("Instructions room: New skill opens the skill dialog and creates nothing itself", async () => {
+    const stores = createStores({
+      isPrivacy: false,
+      roomType: RoomsType.InstructionsRoom,
+    });
+    const insertFile = vi.spyOn(api.files, "insertFile");
+    renderCreateEvent(stores, createRequest("md"));
+    await flush();
+
+    expect(stores.dialogsStore.setNewSkillFolderId).toHaveBeenCalledWith(ROOM_ID);
+    expect(stores.dialogsStore.eventDialogVisible).toBe(false);
+    expect(stores.filesStore.createFile).not.toHaveBeenCalled();
+    expect(insertFile).not.toHaveBeenCalled();
+    expect(stores.pluginStore.openMarkdownFile).not.toHaveBeenCalled();
   });
 });

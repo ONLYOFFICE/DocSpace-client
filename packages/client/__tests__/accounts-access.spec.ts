@@ -33,7 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   rootHandler,
   settingsHandler,
@@ -44,6 +45,9 @@ import {
   selfByTypeHandler,
   peopleListAccessDeniedHandler,
 } from "@docspace/shared/__mocks__/handlers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Accounts Access Control", () => {
   test.beforeEach(async ({ mockRequest }) => {

@@ -98,6 +98,8 @@ export type TItem = {
   encrypted?: boolean;
   fileExst?: string;
   filesCount?: number;
+  /** How many agents use the skill set or the knowledge base. */
+  linkedProjectsCount?: number;
   fileStatus?: FileStatus;
   fileType?: FileType;
   folderId?: number;
@@ -173,7 +175,7 @@ export type TItem = {
   isFavorite?: boolean;
   isTemplate?: boolean;
   isAvailable?: boolean;
-  vectorizationStatus?: VectorizationStatus;
+  vectorizationStatus?: VectorizationStatus | null;
   activeEditors?: Record<string, string>;
   editingBy?: Record<string, string>;
   fileEntryType?: number;

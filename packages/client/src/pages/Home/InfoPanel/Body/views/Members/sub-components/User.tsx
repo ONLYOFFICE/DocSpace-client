@@ -56,6 +56,8 @@ import { requireUnlock } from "@docspace/shared/services/encryption/secret-stora
 import { pendingAccessStore } from "@docspace/shared/services/private-room/pending-access";
 import { retryPendingAccess } from "@docspace/shared/services/private-room/room-member-flows";
 
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
+
 import MembersHelper from "../Members.utils";
 import type { UserProps } from "../Members.types";
 
@@ -66,6 +68,7 @@ const User = ({
   currentUser,
 
   hasNextPage,
+  hasNoKey,
 
   changeUserRole,
 
@@ -212,7 +215,16 @@ const User = ({
       return setRemoveUserConfirmation!(
         true,
         () => updateRole(option, false),
+        "encryptedRoom",
+      );
+    }
+
+    // Spec: ai-agent-access, "Removing a member warns about their conversations"
+    if (isRemoval && isAgent(room)) {
+      return setRemoveUserConfirmation!(
         true,
+        () => updateRole(option, false),
+        "agentMember",
       );
     }
 
@@ -237,6 +249,7 @@ const User = ({
       onRepeatInvitation={onRepeatInvitation}
       showInviteIcon={showInviteIcon}
       isAccessPending={isAccessPending}
+      hasNoKey={!!room.private && !isGroup && !!hasNoKey}
       onRetryAccess={security?.EditAccess ? onRetryAccess : undefined}
     />
   );

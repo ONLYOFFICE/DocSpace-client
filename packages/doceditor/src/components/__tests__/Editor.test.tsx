@@ -56,8 +56,20 @@ const env = vi.hoisted(() => {
   return {
     captured: { config: undefined as TEditorConfig | undefined },
     encryption: {
-      status: "off" as "off" | "loading" | "ready" | "error",
+      status: "off" as
+        | "off"
+        | "loading"
+        | "unlocking"
+        | "ready"
+        | "unlock-cancelled"
+        | "no-access"
+        | "key-replaced"
+        | "no-key"
+        | "load-failed"
+        | "error"
+        | "link-incomplete",
       encryptionKeys: undefined as Record<string, unknown> | undefined,
+      retry: () => {},
     },
     keyHookCalls: 0,
     events: {
@@ -92,6 +104,7 @@ const env = vi.hoisted(() => {
       onSDKWarning: vi.fn(),
       onSDKError: vi.fn(),
       onSDKRequestRename: vi.fn(),
+      reloadEditorPage: vi.fn(),
     },
     useAIAttachFile: vi.fn(),
   };
@@ -167,6 +180,9 @@ vi.mock("@/utils", () => ({
 }));
 
 vi.mock("@/components/Bar", () => ({ default: () => null }));
+vi.mock("@/components/NoKeyDialog", () => ({
+  default: () => <div data-testid="no_key_dialog" />,
+}));
 
 import Editor from "../Editor";
 
@@ -444,6 +460,30 @@ describe("Editor", () => {
     });
   });
 
+  describe("New document", () => {
+    it("New document from an encrypted file", async () => {
+      asEncrypted();
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+        filesSettings: { openEditorInSameTab: true } as EditorProps["filesSettings"],
+      });
+
+      expect(env.captured.config).toBeDefined();
+      expect(events().onRequestCreateNew).toBeUndefined();
+    });
+
+    it("New document from a file that is not encrypted", async () => {
+      await renderEditor({
+        config: makeConfig(false),
+        fileInfo: makeFileInfo(false),
+        filesSettings: { openEditorInSameTab: true } as EditorProps["filesSettings"],
+      });
+
+      expect(events().onRequestCreateNew).toBe(env.events.onSDKRequestCreateNew);
+    });
+  });
+
   describe("Rename", () => {
     it("Rename requested on an encrypted file: the rename event is absent", async () => {
       asEncrypted();
@@ -498,6 +538,165 @@ describe("Editor", () => {
     });
   });
 
+  describe("Editor not mounted until keys are ready", () => {
+    const renderWithStatus = async (status: typeof env.encryption.status) => {
+      env.encryption.status = status;
+      env.encryption.encryptionKeys = undefined;
+      env.encryption.retry = vi.fn();
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+    };
+
+    const retryButton = () =>
+      container?.querySelector<HTMLElement>(
+        '[data-testid="encryption-key-retry"]',
+      ) ?? null;
+
+    it.each([
+      ["Keys loading", "loading"],
+      ["Keys loading: unlocking", "unlocking"],
+    ] as const)("%s", async (_name, status) => {
+      await renderWithStatus(status);
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.querySelector('[role="status"]')).not.toBeNull();
+      expect(retryButton()).toBeNull();
+    });
+
+    it.each([
+      ["No access entry", "no-access", "Common:EncryptedFileNoAccessYet", ""],
+      [
+        "Wrapped for a key the user no longer holds",
+        "key-replaced",
+        "Common:EncryptedFileCannotOpenHeader",
+        "Common:EncryptedFileKeyReplacedHint",
+      ],
+      [
+        "No key",
+        "no-key",
+        "Common:EncryptionKeyMissingHeader",
+        "Common:EncryptionKeyMissingHint",
+      ],
+      ["Key flow error", "error", "Common:SomethingWentWrong", ""],
+    ] as const)("%s", async (_name, status, header, hint) => {
+      await renderWithStatus(status);
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.querySelector("h1")?.textContent).toBe(header);
+      expect(container?.textContent).toContain(hint);
+      expect(retryButton()).toBeNull();
+    });
+
+    it.each([
+      [
+        "Unlock dismissed",
+        "unlock-cancelled",
+        "Common:PrivateRoomLockedBarTitle",
+        "Common:EncryptedFileUnlockToOpen",
+        "Common:UnlockKey",
+      ],
+      [
+        "Request failed",
+        "load-failed",
+        "Common:EncryptionKeysLoadFailedHeader",
+        "Common:EncryptionKeysLoadFailedHint",
+        "Common:TryAgain",
+      ],
+    ] as const)("%s", async (_name, status, header, hint, action) => {
+      await renderWithStatus(status);
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.querySelector("h1")?.textContent).toBe(header);
+      expect(container?.textContent).toContain(hint);
+      const button = retryButton();
+      expect(button?.textContent).toContain(action);
+
+      await act(async () => button?.click());
+
+      expect(env.encryption.retry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("Editor of a linked file opened without its secret names the whole link", () => {
+    const goToDocuments = () =>
+      container?.querySelector('[data-testid="go-to-documents"]') ?? null;
+    const renderIncomplete = async (props: Partial<EditorProps> = {}) => {
+      env.encryption.status = "link-incomplete";
+      env.encryption.encryptionKeys = undefined;
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+        ...props,
+      });
+    };
+
+    it("Signed-in user leaves the page", async () => {
+      await renderIncomplete();
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.querySelector("h1")?.textContent).toBe(
+        "Common:PrivateLinkOpenWholeHeader",
+      );
+      expect(container?.textContent).toContain("Common:PrivateLinkOpenWholeHint");
+      expect(goToDocuments()?.textContent).toContain("Common:GoToSection");
+      expect(
+        container?.querySelector('[data-testid="no_key_dialog"]'),
+      ).toBeNull();
+    });
+
+    it.each([
+      ["Guest", { user: { ...user, isVisitor: true } }],
+      ["Visitor without an account", { user: undefined }],
+    ] as const)("%s: no button", async (_name, props) => {
+      await renderIncomplete(props);
+
+      expect(container?.textContent).toContain("Common:PrivateLinkOpenWholeHint");
+      expect(goToDocuments()).toBeNull();
+    });
+  });
+
+  describe("Editor not mounted until keys are ready: the dialog of a user without a key", () => {
+    const dialog = () =>
+      container?.querySelector('[data-testid="no_key_dialog"]') ?? null;
+    const renderNoKey = async (props: Partial<EditorProps> = {}) => {
+      env.encryption.status = "no-key";
+      env.encryption.encryptionKeys = undefined;
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+        ...props,
+      });
+    };
+
+    it("No key", async () => {
+      await renderNoKey();
+
+      expect(dialog()).not.toBeNull();
+      expect(editorMounted()).toBe(false);
+    });
+
+    it("Guest", async () => {
+      await renderNoKey({ user: { ...user, isVisitor: true } });
+
+      expect(dialog()).toBeNull();
+      expect(container?.textContent).toContain(
+        "Common:EncryptionKeyMissingHint",
+      );
+    });
+
+    it("shows no dialog for another end of the key flow", async () => {
+      env.encryption.status = "no-access";
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+
+      expect(dialog()).toBeNull();
+    });
+  });
+
   describe("Frame errors", () => {
     const libraryMissing = {
       data: {
@@ -525,7 +724,93 @@ describe("Editor", () => {
       );
     });
 
-    it("Frame error on a plain file: the editor stays mounted and the error is logged", async () => {
+    const errorRetryButton = () =>
+      container?.querySelector<HTMLElement>(
+        '[data-testid="editor-error-retry"]',
+      ) ?? null;
+
+    const openingRefused = {
+      data: {
+        errorCode: -82,
+        errorDescription: "An error has occurred while opening the file.",
+      },
+    };
+
+    const renderWithEditorError = async () => {
+      asEncrypted();
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+      const onError = events().onError as (event: object) => void;
+      await act(async () => onError(openingRefused));
+    };
+
+    it("Format refused by the editor", async () => {
+      asEncrypted();
+      await renderEditor({
+        config: makeConfig(true),
+        fileInfo: makeFileInfo(true),
+      });
+      const onError = events().onError as (event: object) => void;
+      await act(async () =>
+        onError({ data: { errorCode: -606, errorDescription: "raw text" } }),
+      );
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.textContent).toContain("Common:SomethingWentWrong");
+      expect(container?.textContent).toContain(
+        "Common:PrivateRoomFormatNotSupported",
+      );
+      expect(container?.textContent).not.toContain("raw text");
+    });
+
+    it("Plain file: error -606 leaves the editor mounted", async () => {
+      await renderEditor({
+        config: makeConfig(false),
+        fileInfo: makeFileInfo(false),
+      });
+      const onError = events().onError as (event: object) => void;
+      await act(async () =>
+        onError({ data: { errorCode: -606, errorDescription: "raw text" } }),
+      );
+
+      expect(editorMounted()).toBe(true);
+      expect(container?.textContent).not.toContain(
+        "Common:PrivateRoomFormatNotSupported",
+      );
+    });
+
+    it("Editor error with the button", async () => {
+      await renderWithEditorError();
+
+      expect(editorMounted()).toBe(false);
+      expect(container?.textContent).toContain("Common:SomethingWentWrong");
+      expect(container?.textContent).toContain(
+        openingRefused.data.errorDescription,
+      );
+      expect(errorRetryButton()?.textContent).toContain("Common:TryAgain");
+    });
+
+    it("Try again after an editor error", async () => {
+      await renderWithEditorError();
+
+      await act(async () => errorRetryButton()?.click());
+
+      expect(env.eventHelpers.reloadEditorPage).toHaveBeenCalledTimes(1);
+    });
+
+    it("No repeat without the user", async () => {
+      await renderWithEditorError();
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      });
+
+      expect(env.eventHelpers.reloadEditorPage).not.toHaveBeenCalled();
+      expect(errorRetryButton()).not.toBeNull();
+    });
+
+    it("Editor error on a plain file: the editor stays mounted and the error is logged", async () => {
       await renderEditor({
         config: makeConfig(false),
         fileInfo: makeFileInfo(false),
@@ -536,6 +821,7 @@ describe("Editor", () => {
 
       expect(env.eventHelpers.onSDKError).toHaveBeenCalledWith(libraryMissing);
       expect(editorMounted()).toBe(true);
+      expect(errorRetryButton()).toBeNull();
     });
   });
 

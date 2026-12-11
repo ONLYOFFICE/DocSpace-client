@@ -3,7 +3,7 @@
   "content": "Back",
   "content_en_sha1_hash": "b52b36b7269fbfc58ec24bb724691951a3decbe8",
   "created_at": "2025-05-19T21:30:43.167Z",
-  "updated_at": "2026-11-05T16:49:39.841Z",
+  "updated_at": "2026-12-07T07:47:33.649Z",
   "comment": {
     "text": "Button label. Navigates the user to the previous screen or step in a process.",
     "is_auto": true,
@@ -66,6 +66,12 @@
       "module": "/packages/client"
     },
     {
+      "file_path": "/packages/client/src/pages/PrivateLink/PrivateLinkContent.tsx",
+      "line_number": 459,
+      "context": "<div className={styles.folderHeader}>\n {path.length > 1 ? (\n <IconButton\n iconName={ArrowPathReactSvgUrl}\n size={17}\n title={t(\"Common:Back\")}\n onClick={() => setPath(path.slice(0, -1))}\n dataTestId=\"private_link_back\"\n />\n ) : null}\n <Text fontSize=\"21px\" fontWeight={700} lineHeight=\"28px\" truncate>",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/login/src/components/GreetingContainer/GreetingUserContainer.tsx",
       "line_number": 81,
       "context": "<Text\n fontWeight={600}\n onClick={onClickBack}\n dataTestId=\"greeting_back_text\"\n >\n {t(\"Common:Back\")}\n </Text>\n </div>\n ) : null}\n \n <Text fontWeight={600} fontSize=\"16px\">",
@@ -88,6 +94,12 @@
       "line_number": 144,
       "context": "zIndex: 10000,\n beforeTimeout: 15000,\n targetWaitTimeout: 15000,\n },\n locale: {\n back: t(\"Common:Back\"),\n close: t(\"Common:CloseButton\"),\n last: t(\"Common:Done\"),\n next: t(\"Common:Next\"),\n skip: t(\"Common:Skip\"),\n },",
       "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
+      "line_number": 331,
+      "context": "<Button\n scale\n key=\"BackButton\"\n onClick={onBack}\n size={ButtonSize.normal}\n label={t(\"Common:Back\")}\n isDisabled={isLoading}\n />\n )}\n </ModalDialog.Footer>\n </ModalDialog>",
+      "module": "/packages/shared"
     }
   ],
   "languages": {

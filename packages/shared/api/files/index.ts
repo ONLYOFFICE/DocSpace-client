@@ -42,8 +42,10 @@ import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import {
   ConflictResolveType,
+  type DeepLinkType,
   FolderType,
   type FormFillingManageAction,
+  RoomsType,
   ShareAccessRights,
 } from "../../enums";
 import {
@@ -85,6 +87,7 @@ import type {
   TUploadBackup,
   TFormRoleMappingRequest,
   TFileFillingFormStatus,
+  TFormFieldChangesRequest,
   TShareToUser,
   TDefaultTemplate,
   UpdateXlsxResponse,
@@ -248,7 +251,12 @@ export async function getFoldersTree() {
 
     const name = getFolderClassNameByType(type);
 
-    const newCount = type === FolderType.Forms ? current.new : newItems;
+    // Forms and Private are anchors with no children of their own: the
+    // server writes their count to the root itself, the top-level one is 0.
+    const newCount =
+      type === FolderType.Forms || type === FolderType.PrivateRooms
+        ? current.new
+        : newItems;
 
     return {
       ...current,
@@ -265,6 +273,18 @@ export async function getFoldersTree() {
       newItems: newCount,
       security,
       new: newCount,
+      // The AI rooms section lists up to five AI projects the caller
+      // created or was invited to, whatever `count` asks for: the pinned
+      // ones first, then the others, each group newest first. A server
+      // older than that listing answers the first room of the section
+      // instead, of any type, so only the projects are kept.
+      ...(type === FolderType.AiHub
+        ? {
+            aiHubRootProjects: (data.folders ?? []).filter(
+              (room) => room.roomType === RoomsType.AiProjectRoom,
+            ),
+          }
+        : {}),
     } as TFolder;
   });
 }
@@ -496,6 +516,20 @@ export async function createFile(
   };
 
   const res = (await request(options)) as TFile;
+
+  return res;
+}
+
+// The API client settles some calls with no answer: `undefined` for a 401 on
+// its way to the login page, `null` for an empty body. Only `true` and `false`
+// are answers of the server.
+export async function getTemplateGalleryAvailable() {
+  const options: AxiosRequestConfig = {
+    method: "get",
+    url: "/files/templateGallery/available",
+  };
+
+  const res = (await request(options)) as boolean | null | undefined;
 
   return res;
 }
@@ -1233,6 +1267,16 @@ export async function changeShowQuickActions(val: boolean) {
   return res;
 }
 
+export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
+  const res = (await request({
+    method: "put",
+    url: "files/deepLinkHandlingMode",
+    data: { handlingMode },
+  })) as DeepLinkType;
+
+  return res;
+}
+
 export async function changeOpenEditorInSameTab(val: boolean) {
   const data = { set: val };
   const res = (await request({
@@ -1383,6 +1427,19 @@ export async function setAccessControlSettings(
   })) as TAccessControlSettings;
 
   return res;
+}
+
+/**
+ * Allows or forbids external links of private rooms and of their items
+ * (`SettingsController.PrivateRoomLinks`), for a DocSpace admin; answers the
+ * stored value.
+ */
+export async function setPrivateRoomLinks(set: boolean) {
+  return (await request({
+    method: "put",
+    url: "/files/settings/external/encrypted",
+    data: { set },
+  })) as boolean;
 }
 
 export async function markAsFavorite(fileIds: number[], folderIds: number[]) {
@@ -1986,6 +2043,22 @@ export async function getConnectingStorages(paramsString?: string) {
   })) as TConnectingStorages;
 
   return res;
+}
+
+// keepalive: sent while the page is closing, the request outlives the page instead of being cancelled with it. The
+// filling waits for the report, so a server that does not answer is not waited for long.
+export async function reportFormFieldChanges(
+  fileId: string | number,
+  data: TFormFieldChangesRequest,
+  keepalive = false,
+): Promise<void> {
+  await request({
+    method: "put",
+    url: `files/file/${fileId}/fieldchanges`,
+    data,
+    timeout: 10000,
+    ...(keepalive && { adapter: "fetch", fetchOptions: { keepalive: true } }),
+  });
 }
 
 export async function startFilling(fileId: string | number): Promise<void> {

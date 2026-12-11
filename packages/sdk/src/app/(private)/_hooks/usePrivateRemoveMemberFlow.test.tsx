@@ -109,7 +109,12 @@ describe("usePrivateRemoveMemberFlow", () => {
   it("Remove a member", async () => {
     render();
 
-    await act(() => flow.remove({ roomId: 10, userId: "bob" }));
+    let removed = false;
+    await act(async () => {
+      removed = await flow.remove({ roomId: 10, userId: "bob" });
+    });
+
+    expect(removed).toBe(true);
 
     expect(mocks.setRoomSecurity).toHaveBeenCalledWith(10, {
       invitations: [{ id: "bob", access: ShareAccessRights.None }],
@@ -139,8 +144,12 @@ describe("usePrivateRemoveMemberFlow", () => {
     });
     render();
 
-    await act(() => flow.remove({ roomId: 10, userId: "bob" }));
+    let removed = true;
+    await act(async () => {
+      removed = await flow.remove({ roomId: 10, userId: "bob" });
+    });
 
     expect(mocks.toastr.error).toHaveBeenCalledWith("Common:EncryptionError");
+    expect(removed).toBe(false);
   });
 });

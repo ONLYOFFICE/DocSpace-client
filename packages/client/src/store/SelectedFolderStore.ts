@@ -49,6 +49,7 @@ import {
   FolderType,
   RoomsType,
   ShareAccessRights,
+  VectorizationStatus,
 } from "@docspace/shared/enums";
 import type {
   NonFunctionProperties,
@@ -65,6 +66,7 @@ import {
   TShareSettings,
 } from "@docspace/shared/api/files/types";
 import {
+  TAiSummary,
   TRoom,
   TRoomLifetime,
   TRoomSecurity,
@@ -235,6 +237,10 @@ class SelectedFolderStore {
 
   originalFormId: Nullable<number> = null;
 
+  vectorizationStatus: VectorizationStatus | null = null;
+
+  aiSummary: TAiSummary | undefined;
+
   constructor(protected settingsStore: SettingsStore) {
     makeAutoObservable(this);
   }
@@ -311,12 +317,15 @@ class SelectedFolderStore {
       ownedBy: this.ownedBy,
       sharedBy: this.sharedBy,
       isThirdPartyStorage: this.isThirdPartyStorage,
+      aiHubRoomKind: this.aiHubRoomKind,
       isRoomStorageQuotaExceeded: this.isRoomStorageQuotaExceeded,
       roomUsedSpace: this.roomUsedSpace,
       roomQuotaLimit: this.roomQuotaLimit,
       sendFormToExternalDB: this.sendFormToExternalDB,
       saveFormAsXLSX: this.saveFormAsXLSX,
       originalFormId: this.originalFormId,
+      vectorizationStatus: this.vectorizationStatus,
+      aiSummary: this.aiSummary,
     };
   };
 
@@ -385,6 +394,8 @@ class SelectedFolderStore {
     this.sendFormToExternalDB = false;
     this.saveFormAsXLSX = false;
     this.originalFormId = null;
+    this.vectorizationStatus = null;
+    this.aiSummary = undefined;
   };
 
   setFilesCount = (filesCount: number) => {
@@ -597,8 +608,40 @@ class SelectedFolderStore {
     return !!(this.providerItem || this.providerKey);
   }
 
+  /**
+   * The AI section room the folder is in, by its room type or, for a folder
+   * inside it, by the parent's folder type: its storage warning names it.
+   */
+  get aiHubRoomKind(): "skillSet" | "knowledgeBase" | "agent" | null {
+    if (this.rootFolderType !== FolderType.AiHub) return null;
+
+    if (
+      this.roomType === RoomsType.InstructionsRoom ||
+      this.parentRoomType === FolderType.InstructionsRoom
+    )
+      return "skillSet";
+
+    if (
+      this.roomType === RoomsType.KnowledgeRoom ||
+      this.parentRoomType === FolderType.KnowledgeRoom
+    )
+      return "knowledgeBase";
+
+    // An agent takes its storage quota from the same AI Chat setting.
+    if (
+      this.roomType === RoomsType.AiProjectRoom ||
+      this.parentRoomType === FolderType.AiProjectRoom
+    )
+      return "agent";
+
+    return null;
+  }
+
   get isRoomStorageQuotaExceeded() {
-    if (this.rootFolderType !== FolderType.Rooms) return false;
+    // A skill set, a knowledge base and an agent have a storage quota as a
+    // room does (the AI Chat quota setting).
+    if (this.rootFolderType !== FolderType.Rooms && !this.aiHubRoomKind)
+      return false;
 
     if (this.isThirdPartyStorage) return false;
 

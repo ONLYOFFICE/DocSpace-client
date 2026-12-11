@@ -58,6 +58,10 @@ enum PluginScopes {
   PostMessage = "PostMessage",
   ArticleButton = "ArticleButton",
   ArticleNavigation = "ArticleNavigation",
+  DashboardWidget = "DashboardWidget",
+  ArticleWidget = "ArticleWidget",
+  ProfileTab = "ProfileTab",
+  ProfileField = "ProfileField",
 }
 
 export {

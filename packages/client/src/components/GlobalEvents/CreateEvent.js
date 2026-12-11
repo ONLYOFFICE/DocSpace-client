@@ -37,7 +37,7 @@ import React, { useCallback } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 import api from "@docspace/shared/api";
-import { AnalyticsEvents } from "@docspace/shared/enums";
+import { AnalyticsEvents, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
@@ -50,14 +50,14 @@ import {
   getDefaultFileTestIdPrefix,
 } from "SRC_DIR/helpers/filesUtils";
 import { runEncryptedFileCreation } from "SRC_DIR/helpers/encryptedFileCreation";
-import {
-  getDisplayFileNames,
-  getUniqueFileTitle,
-} from "@docspace/shared/services/private-room/encrypted-create-rules";
 
 import { getTitleWithoutExtension } from "@docspace/shared/utils";
 import { frameCallEvent } from "@docspace/shared/utils/common";
 import { CryptoError } from "@docspace/shared/services/encryption/errors";
+import {
+  requireUnlock,
+  SecretStorage,
+} from "@docspace/shared/services/encryption/secret-storage";
 import { getEncryptionErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
 import Dialog from "./sub-components/Dialog";
 
@@ -102,10 +102,14 @@ const CreateEvent = ({
 
   isPrivacy,
   getUserEncryptionKeys,
+  isKeyListUnreadable,
   encryptionRoomId,
-  filesList,
   fetchFiles,
   openDocEditor,
+  isInstructionsRoom,
+  setNewSkillFolderId,
+  openMarkdownFile,
+  isMarkdownEditorAvailable,
 }) => {
   const [headerTitle, setHeaderTitle] = React.useState(null);
   const [startValue, setStartValue] = React.useState("");
@@ -178,6 +182,43 @@ const CreateEvent = ({
             clearActiveOperations(null, folderIds);
             onCloseAction();
           });
+      } else if (extension === "md" && !isPrivacy) {
+        // Markdown is edited by the Markdown plugin, not by the document
+        // editor: the file is created here and opened in the plugin, when
+        // it is enabled. A skill in an Instructions room never gets here:
+        // the skill dialog creates it (see the effect below).
+        const fileTitle = `${newValue.trimEnd()}.${extension}`;
+        // Without the plugin the new file opens view-only in the document
+        // editor, as any Markdown file does. A new tab is opened before the
+        // request: the browser blocks one opened after it.
+        const viewerWindow =
+          open && !isMarkdownEditorAvailable && openOnNewPage
+            ? window.open("", "_blank")
+            : null;
+
+        try {
+          const file = await createFile(parentId, fileTitle);
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: AnalyticsEvents.FileCreated,
+            id: file.id,
+            parentId: file.folderId,
+            file_type: extension,
+          });
+
+          onCloseAction();
+
+          if (open) {
+            if (isMarkdownEditorAvailable) await openMarkdownFile(file);
+            else openDocEditor(file.id, true, null, false, false, viewerWindow);
+          }
+        } catch (error) {
+          viewerWindow?.close();
+          isPaymentRequiredError(error);
+          toastr.error(error);
+          onCloseAction();
+        }
       } else if (isPrivacy) {
         const withEditor =
           openEditor && !(isFrame && frameConfig?.events?.onEditorOpen);
@@ -185,6 +226,13 @@ const CreateEvent = ({
           withEditor && openOnNewPage ? window.open("", "_blank") : null;
 
         try {
+          // Spec: private-rooms/file-operations, "An unknown key list is read again before an action is refused"
+          if (await isKeyListUnreadable()) {
+            editorWindow?.close();
+            toastr.error(t("Common:EncryptionKeysLoadFailed"));
+            return;
+          }
+
           const keys = getUserEncryptionKeys();
 
           const created = await runEncryptedFileCreation({
@@ -328,6 +376,8 @@ const CreateEvent = ({
       encryptionRoomId,
       fetchFiles,
       openDocEditor,
+      openMarkdownFile,
+      isMarkdownEditorAvailable,
     ],
   );
 
@@ -337,34 +387,56 @@ const CreateEvent = ({
   // Spec: private-rooms/file-operations, "One create action makes one file"
   React.useEffect(() => {
     const defaultName = getDefaultFileName(extension);
-    const suggestedName =
-      isPrivacy && extension
-        ? getUniqueFileTitle(
-            defaultName,
-            extension,
-            getDisplayFileNames(filesList ?? []),
-          )
-        : defaultName;
 
     if (title) {
       const item = { fileExst: extension, title };
 
       setStartValue(getTitleWithoutExtension(item, fromTemplate));
     } else {
-      setStartValue(suggestedName);
+      setStartValue(defaultName);
+    }
+
+    // A skill is not named in this dialog and filled in elsewhere: "New
+    // skill" opens the skill dialog, which takes its name, description and
+    // instructions and creates the file on Save.
+    if (extension === "md" && isInstructionsRoom && !isPrivacy) {
+      setNewSkillFolderId(parentId);
+      onCloseAction();
+      return undefined;
     }
 
     setHeaderTitle(defaultName);
 
     if (!extension) return setEventDialogVisible(true);
 
-    if (!keepNewFileName && !withoutDialog) {
-      setEventDialogVisible(true);
+    const start = () => {
+      if (!keepNewFileName && !withoutDialog) {
+        setEventDialogVisible(true);
+      } else {
+        onSaveRef.current(null, title || defaultName);
+      }
+    };
+
+    // Spec: private-rooms/file-operations, "Create new file in a private room"
+    // The key is unlocked before the name dialog, so Create opens the editor
+    // tab within its own click and no popup blocker stops it.
+    const userId = isPrivacy ? getUserEncryptionKeys().userId : null;
+    let active = true;
+
+    if (userId && !SecretStorage.getCached(userId)) {
+      requireUnlock(userId)
+        .catch(() => null)
+        .then((identity) => {
+          if (!active) return;
+          if (identity) start();
+          else onCloseAction();
+        });
     } else {
-      onSaveRef.current(null, title || suggestedName);
+      start();
     }
 
     return () => {
+      active = false;
       setEventDialogVisible(false);
     };
   }, [extension, title, fromTemplate, withoutDialog]);
@@ -399,6 +471,7 @@ export default inject(
     filesSettingsStore,
     currentTariffStatusStore,
     publicRoomStore,
+    pluginStore,
   }) => {
     const publicRoomKey = publicRoomStore.publicRoomKey;
 
@@ -408,7 +481,6 @@ export default inject(
 
       setIsUpdatingRowItem,
       setCreatedItem,
-      files,
       fetchFiles,
       openDocEditor,
     } = filesStore;
@@ -417,12 +489,16 @@ export default inject(
 
     const { completeAction, openItemAction } = filesActionsStore;
 
-    const { clearActiveOperations, fileCopyAs, getUserEncryptionKeys } =
-      uploadDataStore;
+    const {
+      clearActiveOperations,
+      fileCopyAs,
+      getUserEncryptionKeys,
+      isKeyListUnreadable,
+    } = uploadDataStore;
 
     const { isRecycleBinFolder, isPrivacyFolder } = treeFoldersStore;
 
-    const { id: parentId, isIndexedFolder } = selectedFolderStore;
+    const { id: parentId, isIndexedFolder, roomType } = selectedFolderStore;
 
     const encryptionRoomId =
       selectedFolderStore.navigationPath?.find((r) => r.isRoom)?.id ??
@@ -477,10 +553,14 @@ export default inject(
       frameConfig,
 
       getUserEncryptionKeys,
+      isKeyListUnreadable,
       encryptionRoomId,
-      filesList: files,
       fetchFiles,
       openDocEditor,
+      isInstructionsRoom: roomType === RoomsType.InstructionsRoom,
+      setNewSkillFolderId: dialogsStore.setNewSkillFolderId,
+      openMarkdownFile: pluginStore.openMarkdownFile,
+      isMarkdownEditorAvailable: pluginStore.isMarkdownEditorAvailable,
     };
   },
 )(observer(CreateEvent));

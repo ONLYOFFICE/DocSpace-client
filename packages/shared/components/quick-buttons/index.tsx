@@ -50,6 +50,7 @@ import LockedIconReact12Svg from "PUBLIC_DIR/images/icons/12/lock.react.svg?url"
 import FavoriteReactSvgUrl from "PUBLIC_DIR/images/favorite.react.svg?url";
 import FavoriteFillReactSvgUrl from "PUBLIC_DIR/images/favorite.fill.react.svg?url";
 import TabletLinkReactSvgUrl from "PUBLIC_DIR/images/tablet-link.react.svg?url";
+import ChatBubbleReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.ai-chat-bubble.react.svg?url";
 
 import { classNames, IconSizeType, isTablet, isDesktop } from "../../utils";
 import {
@@ -96,6 +97,9 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
     onRetryVectorization,
     isTrashFolder,
     openShareTab,
+    onUseInChat,
+    onOpenPrivateLinks,
+    privateLinksCount,
   } = props;
 
   const { id, shared, security } = item;
@@ -121,11 +125,16 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
   const isAvailableDownloadFile =
     isPublicRoom && item.security?.Download && viewAs === "tile";
 
-  const isAvailableShareFile = item.canShare && !isRoom(item);
+  // A skill set or a skill is put to use in the chat, not shared by a link.
+  const showUseInChat = !!onUseInChat;
+
+  const isAvailableShareFile =
+    item.canShare && !isRoom(item) && !showUseInChat;
 
   const isAvailableShareForUser =
     item.canShare &&
     !isRoom(item) &&
+    !showUseInChat &&
     (item.rootFolderType === FolderType.USER ||
       item.rootFolderType === FolderType.SHARE);
 
@@ -139,10 +148,13 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
     item?.access === ShareAccessRights.RoomManager ||
     item?.access === ShareAccessRights.None;
 
+  // The address of a link of a private room carries a secret the server
+  // does not hold, so there is no primary link to fetch and copy.
   const showCopyLinkIcon =
     isPublicRoomType &&
     haveLinksRight &&
     item.shared &&
+    !("private" in item && item.private) &&
     !isArchiveFolder &&
     !isTile;
 
@@ -276,6 +288,28 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
               title={t("Common:CreateRoom")}
             />
           ) : null}
+          {/* Spec: private-rooms/room-membership, "A private item shows its active links" */}
+          {onOpenPrivateLinks ? (
+            <IconButton
+              iconName={LinkReactSvgUrl}
+              className="badge copy-link icons-group link-shared"
+              size={sizeQuickButton}
+              onClick={onOpenPrivateLinks}
+              color="accent"
+              isDisabled={isDisabled}
+              hoverColor="accent"
+              title={t("Common:SharedLinks")}
+              dataTestId="quick-buttons-private-links"
+            />
+          ) : null}
+          {onOpenPrivateLinks && privateLinksCount ? (
+            <span
+              className={styles.privateLinksCount}
+              data-testid="quick-buttons-private-links-count"
+            >
+              {privateLinksCount}
+            </span>
+          ) : null}
           {showCopyLinkIcon ? (
             <IconButton
               iconName={TabletLinkReactSvgUrl}
@@ -285,6 +319,18 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
               isDisabled={isDisabled}
               hoverColor="accent"
               title={t("Common:CopySharedLink")}
+            />
+          ) : null}
+          {showUseInChat ? (
+            <IconButton
+              iconName={ChatBubbleReactSvgUrl}
+              className="badge use-in-chat icons-group"
+              size={sizeQuickButton}
+              onClick={onUseInChat}
+              isDisabled={isDisabled}
+              hoverColor="accent"
+              title={t("Common:UseInChat")}
+              dataTestId="quick-buttons-use-in-chat"
             />
           ) : null}
           {isAvailableShareFile && !isAvailableShareForUser ? (

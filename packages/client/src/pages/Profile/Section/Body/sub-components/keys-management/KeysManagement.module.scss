@@ -44,14 +44,6 @@
   }
 }
 
-.contentBody {
-  margin-bottom: 24px;
-
-  p {
-    line-height: 20px;
-  }
-}
-
 .inputGroup {
   display: flex;
   flex-wrap: wrap;
@@ -70,20 +62,16 @@
   }
 }
 
-.secondaryActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 12px;
-}
-
 .deviceSection {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--divider-color);
+  gap: 16px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .deviceRow {
@@ -125,16 +113,67 @@
 
 .detailsGrid {
   display: grid;
-  grid-template-columns: minmax(75px, auto) minmax(0, 1fr);
-  gap: 24px;
-  row-gap: 16px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px 24px;
   align-items: baseline;
   max-width: 100%;
+
+  @include mixins.mobile {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+
+    // A value follows its label closely; the next label stands apart.
+    .detailsLabel:not(:first-child),
+    .detailsToggleRow {
+      margin-top: 8px;
+    }
+  }
 }
 
 .detailsLabel {
-  color: var(--profile-description-text-color);
+  color: var(--text-secondary);
   white-space: nowrap;
+}
+
+.fingerprintCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+// Spec: private-rooms/key-management, "Key fingerprint is shown in groups"
+.fingerprintValue {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.fingerprintLine {
+  display: block;
+}
+
+.fingerprintHalf {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fingerprintGroup {
+  white-space: nowrap;
+}
+
+.fingerprintHint {
+  color: var(--text-secondary);
+  line-height: 16px;
+}
+
+.detailsToggleRow {
+  grid-column: 1 / -1;
+}
+
+// The rows under Details take part in the grid of the card; [hidden] keeps
+// them out while the disclosure is closed.
+.detailsMore:not([hidden]) {
+  display: contents;
 }
 
 .monoValue {
@@ -147,11 +186,52 @@
 }
 
 .keysList {
-  margin-bottom: 20px;
+  margin-bottom: 32px;
 }
 
-.keysListTitle {
+.keysListHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
   margin-bottom: 12px;
+}
+
+.keyStateNote.keyStateNote {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.intro.intro {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.unlockAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.recoverySection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.recoveryText.recoveryText {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .keysListItems {
@@ -164,8 +244,7 @@
   position: relative;
   padding: 16px;
   background: var(--row-background-color);
-  border-radius: 8px;
-  border: 1px solid var(--divider-color);
+  border-radius: 6px;
 }
 
 .statusRow {
@@ -179,18 +258,10 @@
   flex-wrap: wrap;
 }
 
-.keyItemBadges {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
 .keyItemActions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   // icons are the last thing that may be squeezed out of view
   flex-shrink: 0;
   margin-inline-start: auto;
@@ -232,6 +303,72 @@
   background: var(--row-background-color);
   border-radius: 8px;
   margin-bottom: 20px;
+}
+
+.noKeyBlock {
+  display: flex;
+  align-items: center;
+  gap: 24px 32px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+
+  @include mixins.mobile {
+    flex-direction: column;
+    text-align: center;
+
+    .noKeyBody {
+      align-items: center;
+    }
+
+    .noKeyActions {
+      justify-content: center;
+    }
+  }
+}
+
+.noKeyArt {
+  display: flex;
+  flex-shrink: 0;
+
+  svg {
+    width: 180px;
+    height: auto;
+  }
+}
+
+.noKeyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.noKeyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+
+.settingHint.settingHint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.resetBlock {
+  margin-top: 32px;
 }
 
 .resetSection {

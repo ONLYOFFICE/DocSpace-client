@@ -38,7 +38,7 @@ import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   GRACE_NOW,
   PAID_NOW,
@@ -51,10 +51,11 @@ import {
 
 // The overview is taller than the default viewport, so the shots take the whole page in.
 test.use({
-  locale: "en-US",
-  timezoneId: "UTC",
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
   viewport: { width: 1440, height: 1400 },
+  freshPage: true,
 });
+test.describe.configure({ mode: "default" });
 
 const OVERVIEW_ROUTE = "/billing/overview";
 const FIRST_RENDER = { timeout: 15000 };
@@ -81,7 +82,7 @@ const ACTIVE_SERVICES = [
     service: "ai-tools",
     serviceUnit: "tokens",
     subscription: false,
-    title: "AI services",
+    title: "AI agents & tools",
     limit: 0,
     used: null,
   },
@@ -116,7 +117,7 @@ const MONTH_USAGE = [
   usageRow({
     service: "ai-tools",
     serviceUnit: "tokens",
-    title: "AI services",
+    title: "AI agents & tools",
     totalQuantity: 12345,
     totalAmount: 1.5,
   }),
@@ -151,6 +152,12 @@ const overviewHandlers = ({
   ),
   http.get(apiUrl("portal/payment/topupsettings"), () =>
     jsonResponse({ enabled: false, minBalance: 10, upToBalance: 100 }),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/total"), () =>
+    jsonResponse(null),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/global"), () =>
+    jsonResponse(null),
   ),
 ];
 
@@ -201,12 +208,13 @@ test.describe("Billing overview", () => {
     await expect(planButton(page)).toHaveText("Upgrade plan");
 
     await expect(page.getByText("Spending in December")).toBeVisible();
-    await expect(page.getByText("Subscriptions", { exact: true })).toBeVisible();
-    await expect(page.getByText("Pay as you go", { exact: true })).toBeVisible();
+    await expect(page.getByText("Subscriptions", { exact: true })).toHaveCount(2);
+    await expect(page.getByText("Pay as you go", { exact: true })).toHaveCount(2);
 
-    await expect(page.getByText("Active add-ons")).toBeVisible();
-    for (const title of ["Disk storage", "Backups", "AI services"])
-      await expect(page.getByText(title, { exact: true })).toBeVisible();
+    const addons = page.getByTestId("overview_active_addons");
+    await expect(addons.getByText("Active add-ons")).toBeVisible();
+    for (const title of ["Disk storage, GB", "Backups, Copies", "AI agents & tools, $"])
+      await expect(addons.getByText(title, { exact: true })).toBeVisible();
 
     await expect(page.getByText("Upcoming payments")).toBeVisible();
     await expect(page.getByText("Business plan", { exact: true })).toBeVisible();
@@ -277,7 +285,7 @@ test.describe("Billing overview", () => {
       page.getByTestId("overview_manage_payment_method_link"),
     ).toHaveText("Manage");
     await expect(page.getByText(/admins \| .* rooms \| /)).toBeVisible();
-    await expect(topUpButton(page)).toHaveCount(0);
+    await expect(topUpButton(page)).toBeVisible();
 
     await expectScreenshot(page, ["desktop", "overview", "startup.png"]);
   });

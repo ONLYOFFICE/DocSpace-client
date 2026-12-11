@@ -51,6 +51,9 @@ type Props = {
   updateDefaultFolderType?: SettingsStore["updateDefaultFolderType"];
   userType?: UserStore["userType"];
   aiServicesEnabled?: SettingsStore["aiServicesEnabled"];
+  isPrivateRoomsSectionAvailable?: boolean;
+  isRoomsSectionAvailable?: boolean;
+  isFormsSectionAvailable?: boolean;
 };
 
 const StartPageSettingComponent = ({
@@ -58,6 +61,9 @@ const StartPageSettingComponent = ({
   updateDefaultFolderType,
   userType,
   aiServicesEnabled,
+  isPrivateRoomsSectionAvailable,
+  isRoomsSectionAvailable,
+  isFormsSectionAvailable,
 }: Props) => {
   const { t } = useTranslation(["FilesSettings", "Common"]);
 
@@ -85,13 +91,23 @@ const StartPageSettingComponent = ({
         key: FolderType.Forms,
       },
       {
-        label: t("Common:AiRooms"),
+        label: t("Common:Private"),
+        key: FolderType.PrivateRooms,
+      },
+      {
+        label: t("Common:AIChat"),
         key: FolderType.AiHub,
       },
     ];
 
     return options.filter((option) =>
-      isStartPageAvailable(option.key, { isGuest, aiServicesEnabled }),
+      isStartPageAvailable(option.key, {
+        isGuest,
+        aiServicesEnabled,
+        isPrivateRoomsSectionAvailable,
+        isRoomsSectionAvailable,
+        isFormsSectionAvailable,
+      }),
     );
   };
 
@@ -134,7 +150,7 @@ const StartPageSettingComponent = ({
 };
 
 export const DefaultPageSetting = inject(
-  ({ settingsStore, userStore }: TStore) => {
+  ({ settingsStore, userStore, appsStore }: TStore) => {
     const { defaultFolderType, updateDefaultFolderType, aiServicesEnabled } =
       settingsStore;
 
@@ -145,6 +161,9 @@ export const DefaultPageSetting = inject(
       updateDefaultFolderType,
       userType,
       aiServicesEnabled,
+      isPrivateRoomsSectionAvailable: appsStore.isPrivateRoomsSectionAvailable,
+      isRoomsSectionAvailable: appsStore.isInstalled("ai-rooms"),
+      isFormsSectionAvailable: appsStore.isInstalled("ai-forms"),
     };
   },
 )(observer(StartPageSettingComponent));

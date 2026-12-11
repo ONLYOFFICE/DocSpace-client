@@ -63,8 +63,8 @@ export const AI_HUB_SECTION_TYPES: RoomsType[] = [
 
 /**
  * The settings the server refuses (400) when an "AI rooms" type is created
- * or edited: none of them applies to those types. A project takes no quota
- * either.
+ * or edited: none of them applies to those types. Each of them keeps its
+ * storage quota (the AI Chat quota setting), an AI project included.
  */
 const AI_HUB_REFUSED_SETTINGS = [
   "indexing",
@@ -84,7 +84,6 @@ export const withoutSettingsRefusedForAiRooms = <T extends object>(
   if (roomType === undefined || !AI_HUB_SECTION_TYPES.includes(roomType)) return params;
   const allowed = { ...params } as Record<string, unknown>;
   AI_HUB_REFUSED_SETTINGS.forEach((key) => delete allowed[key]);
-  if (roomType === RoomsType.AiProjectRoom) delete allowed.quota;
   return allowed as T;
 };
 
@@ -299,44 +298,85 @@ const getFetchedRoomParams = (
 };
 
 export type TRoomsRequestScope = {
-  privacyFilter: RoomPrivacyFilter;
+  /** The filter the request carries; `null` sends none. */
+  privacyFilter: RoomPrivacyFilter | null;
   searchArea?: RoomSearchArea;
+  /** Whether the list holds the private rooms or the others. */
+  lists: "private" | "notPrivate";
 };
+
+/** Rooms searches that list their own items, never a private room. */
+const AREAS_WITH_OWN_LISTS: string[] = [
+  RoomSearchArea.Templates,
+  RoomSearchArea.FormTemplates,
+  RoomSearchArea.Forms,
+  RoomSearchArea.AIAgents,
+  RoomSearchArea.AiHub,
+];
 
 /**
  * What a rooms-list request must carry for the address it was made from. The
- * Private section lists only private rooms, in the area its address names;
- * while that section is available, Rooms and Rooms -> Archive list none.
- * Templates, Forms and AI agents searches are left alone.
+ * Private section is the server's `PrivateRooms` area, and its Archive the
+ * shared Archive with the private filter. The Rooms area never returns a
+ * private room, so Rooms sends no filter, and Rooms -> Archive, which holds
+ * both, sends the non-private one. Templates, Forms and AI agents searches
+ * are left alone; any other area of a Rooms address sends the non-private
+ * filter as well.
  */
 const getRoomsRequestScope = (
   categoryType: ValueOf<typeof CategoryType>,
   searchArea: RoomSearchArea | string | undefined,
-  isPrivateRoomsSectionAvailable: boolean,
 ): TRoomsRequestScope | null => {
   switch (categoryType) {
+    // Spec: private-rooms/sidebar-section, "Section lists only private rooms"
     case CategoryType.PrivateRooms:
     case CategoryType.PrivateRoom:
       return {
-        privacyFilter: RoomPrivacyFilter.Private,
-        searchArea: RoomSearchArea.Active,
+        privacyFilter: null,
+        searchArea: RoomSearchArea.PrivateRooms,
+        lists: "private",
       };
     case CategoryType.PrivateArchive:
       return {
         privacyFilter: RoomPrivacyFilter.Private,
         searchArea: RoomSearchArea.Archive,
+        lists: "private",
       };
     case CategoryType.Shared:
     case CategoryType.SharedRoom:
     case CategoryType.Archive:
     case CategoryType.ArchivedRoom: {
+      // A Rooms address may still carry the section's area, when a Private
+      // address was opened while the section is not available: it is the
+      // Rooms list all the same.
+      const isSectionArea = searchArea === RoomSearchArea.PrivateRooms;
       const isRoomsArea =
         !searchArea ||
+        isSectionArea ||
         searchArea === RoomSearchArea.Active ||
         searchArea === RoomSearchArea.Archive;
-      return isPrivateRoomsSectionAvailable && isRoomsArea
-        ? { privacyFilter: RoomPrivacyFilter.NotPrivate }
-        : null;
+      if (!isRoomsArea) {
+        if (AREAS_WITH_OWN_LISTS.includes(String(searchArea)))
+          return null;
+        // Spec: private-rooms/sidebar-section, "Rooms section never lists private rooms"
+        return {
+          privacyFilter: RoomPrivacyFilter.NotPrivate,
+          lists: "notPrivate",
+        };
+      }
+
+      // Spec: private-rooms/sidebar-section, "Rooms section never lists private rooms"
+      const isArchive =
+        searchArea === RoomSearchArea.Archive ||
+        (!searchArea &&
+          (categoryType === CategoryType.Archive ||
+            categoryType === CategoryType.ArchivedRoom));
+
+      return {
+        privacyFilter: isArchive ? RoomPrivacyFilter.NotPrivate : null,
+        ...(isSectionArea && { searchArea: RoomSearchArea.Active }),
+        lists: "notPrivate",
+      };
     }
     default:
       return null;

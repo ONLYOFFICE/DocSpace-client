@@ -64,6 +64,10 @@ import {
   refreshInfoPanel,
   setInfoPanelSelectedRoom,
 } from "SRC_DIR/helpers/info-panel";
+import {
+  getAiWorkspaceListUrlOf,
+  isRoomOfAiList,
+} from "SRC_DIR/helpers/aiWorkspace";
 import { showCreatedPDFFormDialog } from "SRC_DIR/components/dialogs/CreatedPDFFormDialog";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import i18n from "../../i18n";
@@ -71,6 +75,10 @@ import i18n from "../../i18n";
 import type { Nullable } from "@docspace/shared/types";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
+import {
+  toAiProject,
+  type TAiProjectRoomDto,
+} from "@docspace/shared/api/ai/projects";
 import type { TPathParts } from "@docspace/shared/types";
 import type { TOptSocket } from "@onlyoffice/apps-ui-kit/utils/socket";
 
@@ -126,9 +134,23 @@ export async function wsModifyFolderCreateImpl(
     // (JSON.parse of possibly-undefined data, user possibly null).
     const file = JSON.parse(opt?.data as string);
 
+    // An agent keeps the files of its conversations to itself and is listed
+    // as empty: the uploader's own create-file of a chat attachment is not
+    // an item, a count or a created file of the Files views.
+    if (
+      self.selectedFolderStore.roomType === RoomsType.AiProjectRoom &&
+      self.selectedFolderStore.id === file.folderId
+    )
+      return;
+
     if (self.selectedFolderStore.id !== file.folderId) {
       const movedToIndex = self.getFolderIndex(file.folderId);
-      if (movedToIndex > -1) self.folders[movedToIndex].filesCount++;
+      const movedTo = movedToIndex > -1 ? self.folders[movedToIndex] : null;
+      if (
+        movedTo &&
+        !("roomType" in movedTo && movedTo.roomType === RoomsType.AiProjectRoom)
+      )
+        movedTo.filesCount++;
       return;
     }
 
@@ -191,75 +213,108 @@ export async function wsModifyFolderCreateImpl(
 
     // A form room is listed in Forms, not in the Rooms folder it belongs to.
     const isFormRoom = folder?.roomType === RoomsType.FormRoom;
-    const isInSelectedFolder = (parentId: number | string) =>
-      isFormRoom
-        ? self.treeFoldersStore.isFormsFolder
-        : self.selectedFolderStore.id == parentId;
+    // Nor is a private room: the Private list is open under a root of its
+    // own, while the room reports the Rooms folder as its parent. Which of
+    // the two lists takes the room is decided below, by its private setting.
+    const isRoomOfOpenPrivateList = (parentId: number | string) =>
+      !!folder?.roomType &&
+      !!self.treeFoldersStore.isPrivateRoomsFolder &&
+      self.treeFoldersStore.roomsFolderId == parentId;
+    // The Agents, the Skill sets and the Knowledge bases are one folder, the
+    // root of the AI Chat section, narrowed to a room type: a room created
+    // there is listed only in the list of its own kind.
+    const isRoomOfAnotherAiList =
+      !!folder?.roomType &&
+      self.selectedFolderStore.rootFolderType === FolderType.AiHub &&
+      !isRoomOfAiList(folder.roomType, self.roomsFilter.type);
+    const isInSelectedFolder = (parentId: number | string) => {
+      if (isFormRoom) return self.treeFoldersStore.isFormsFolder;
+      if (isRoomOfAnotherAiList) return false;
+      return (
+        self.selectedFolderStore.id == parentId ||
+        isRoomOfOpenPrivateList(parentId)
+      );
+    };
+
+    // A new agent, created in another tab or shared with the user, joins the
+    // sidebar's Agents while there is room for it, whatever list is on screen.
+    if (folder?.roomType === RoomsType.AiProjectRoom)
+      self.treeFoldersStore.syncAiHubRootProject(
+        toAiProject(folder as TAiProjectRoomDto),
+      );
 
     // the parent folders are subscribed too, so a folder created in one of
     // them must not be counted here; a folder is counted where it is listed,
     // as its deletion is
-    if (!folder || isInSelectedFolder(folder.parentId)) {
+    const countsHere = !folder || isInSelectedFolder(folder.parentId);
+    const countIt = () =>
       self.selectedFolderStore.setFoldersCount(
         self.selectedFolderStore.foldersCount + 1,
       );
-    }
-
-    const foundIndex = self.folders.findIndex((x) => x.id == opt?.id);
-
-    if (foundIndex > -1 || !folder) return;
-
-    if (self.selectedFolderStore.id != folder.parentId) {
-      const movedToIndex = self.getFolderIndex(folder.parentId);
-      if (movedToIndex > -1) self.folders[movedToIndex].foldersCount++;
-    }
-
-    if (
-      !isInSelectedFolder(folder.parentId) ||
-      (folder.roomType &&
-        folder.createdBy.id === self.userStore.user!.id &&
-        self.roomCreated)
-    ) {
-      return (self.roomCreated = false);
-    }
-
-    // Spec: private-rooms/sidebar-section, "Live updates skip rooms the user cannot read"
-    const folderInfo = await api.files
-      .getFolderInfo(folder.id, true)
-      .catch(() => null);
-
-    if (!folderInfo || !isInSelectedFolder(folderInfo.parentId)) {
-      console.log("Skip UNSUBSCRIBED folder creation");
-      return;
-    }
-
-    console.log("[WS] create new folder", folderInfo.id, folderInfo.title);
-
     // Spec: private-rooms/sidebar-section, "Live updates respect the split"
-    if (folder.roomType) {
-      const scope = getRoomsRequestScope(
-        getCategoryType(window.DocSpace?.location ?? window.location),
-        self.roomsFilter.searchArea,
-        self.isPrivateRoomsSectionAvailable,
-      );
-      const isPrivate = !!folderInfo.private;
+    const isRoom = !!folder?.roomType;
+    if (countsHere && !isRoom) countIt();
+    let droppedByScope = false;
+
+    try {
+      const foundIndex = self.folders.findIndex((x) => x.id == opt?.id);
+
+      if (foundIndex > -1 || !folder) return;
+
+      if (self.selectedFolderStore.id != folder.parentId) {
+        const movedToIndex = self.getFolderIndex(folder.parentId);
+        if (movedToIndex > -1) self.folders[movedToIndex].foldersCount++;
+      }
+
       if (
-        (scope?.privacyFilter === RoomPrivacyFilter.Private && !isPrivate) ||
-        (scope?.privacyFilter === RoomPrivacyFilter.NotPrivate && isPrivate)
+        !isInSelectedFolder(folder.parentId) ||
+        (folder.roomType &&
+          folder.createdBy.id === self.userStore.user!.id &&
+          self.roomCreated)
       ) {
+        return (self.roomCreated = false);
+      }
+
+      // Spec: private-rooms/sidebar-section, "Live updates skip rooms the user cannot read"
+      const folderInfo = await api.files
+        .getFolderInfo(folder.id, true)
+        .catch(() => null);
+
+      if (!folderInfo || !isInSelectedFolder(folderInfo.parentId)) {
+        console.log("Skip UNSUBSCRIBED folder creation");
         return;
       }
+
+      console.log("[WS] create new folder", folderInfo.id, folderInfo.title);
+
+      // Spec: private-rooms/sidebar-section, "Live updates respect the split"
+      if (folder.roomType) {
+        const scope = getRoomsRequestScope(
+          getCategoryType(window.DocSpace?.location ?? window.location),
+          self.roomsFilter.searchArea,
+        );
+        const isPrivate = !!folderInfo.private;
+        if (
+          (scope?.lists === "private" && !isPrivate) ||
+          (scope?.lists === "notPrivate" && isPrivate)
+        ) {
+          droppedByScope = true;
+          return;
+        }
+      }
+
+      const newFolders = [folderInfo, ...self.folders];
+
+      const newFilter = self.filter;
+      newFilter.total += 1;
+
+      runInAction(() => {
+        self.setFilter(newFilter);
+        self.setFolders(newFolders);
+      });
+    } finally {
+      if (countsHere && isRoom && !droppedByScope) countIt();
     }
-
-    const newFolders = [folderInfo, ...self.folders];
-
-    const newFilter = self.filter;
-    newFilter.total += 1;
-
-    runInAction(() => {
-      self.setFilter(newFilter);
-      self.setFolders(newFolders);
-    });
   }
 }
 
@@ -369,6 +424,14 @@ export function refreshFolderImpl(
 
       self.setFolder(folderInfo);
 
+      if (folderInfo.roomType === RoomsType.AiProjectRoom) {
+        // Pinned, unpinned, renamed or given another logo, here or elsewhere:
+        // the sidebar's list of agents follows.
+        self.treeFoldersStore.syncAiHubRootProject(
+          toAiProject(folderInfo as unknown as TAiProjectRoomDto),
+        );
+      }
+
       refreshInfoPanel();
     })
     .catch(() => {
@@ -452,6 +515,9 @@ export function wsModifyFolderDeleteImpl(self: FilesStore, opt?: TOptSocket) {
       }
     });
   } else if (opt?.type === "folder" && opt?.id) {
+    // A deleted agent leaves the sidebar, whatever list is on screen.
+    self.treeFoldersStore.removeAiHubRootProject(opt.id);
+
     const { isRoom, isTemplate, pathParts, rootFolderType } =
       self.selectedFolderStore;
     const foundIndex = self.folders.findIndex((x) => x.id === opt?.id);
@@ -607,13 +673,16 @@ export function redirectToParentImpl(
 
   switch (rootFolderType) {
     case FolderType.AiHub: {
-      const searchArea = RoomSearchArea.AiHub;
-      const aiFilter = RoomsFilter.getDefault(userId as string, searchArea);
-      aiFilter.searchArea = searchArea;
-      const params = aiFilter.toUrlParams(userId as string, true);
-      const path = getCategoryUrl(CategoryType.AiHub);
+      // Back to the list of the room's kind: the Agents for an agent. The
+      // path's only room is the one of the section.
+      const roomType =
+        pathParts.find((part) => part.roomType != null)?.roomType ??
+        self.selectedFolderStore.roomType;
 
-      return window.DocSpace.navigate(`${path}?${params}`, { replace: true });
+      return window.DocSpace.navigate(
+        getAiWorkspaceListUrlOf(roomType, userId ?? undefined),
+        { replace: true },
+      );
     }
     case FolderType.Archive: {
       const archiveFilter = RoomsFilter.getDefault(
@@ -640,13 +709,16 @@ export function redirectToParentImpl(
         const categoryType = getCategoryType(window.DocSpace.location);
         const isForms = categoryType === CategoryType.Form;
 
+        const isPrivateRoom = categoryType === CategoryType.PrivateRoom;
+
         const roomsFilter = RoomsFilter.getDefault();
         if (isForms) roomsFilter.searchArea = RoomSearchArea.Forms;
+        if (isPrivateRoom) roomsFilter.searchArea = RoomSearchArea.PrivateRooms;
 
         const path = getCategoryUrl(
           isForms
             ? CategoryType.Forms
-            : categoryType === CategoryType.PrivateRoom
+            : isPrivateRoom
               ? CategoryType.PrivateRooms
               : CategoryType.Shared,
         );

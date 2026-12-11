@@ -127,6 +127,33 @@ export type KnowledgeConfig = {
   needReset?: boolean;
 };
 
+/** How far the document agent's model thinks; `default` follows the profile. */
+export type TDocumentAgentReasoning =
+  | "default"
+  | "off"
+  | "low"
+  | "medium"
+  | "high"
+  | "max";
+
+/**
+ * Tenant settings of the document agent (Portal settings → AI settings →
+ * Document Agent). The AI service reads them when it builds the agent's
+ * request: the model and the limits go into `metadata.docagent`.
+ */
+export type TDocumentAgentSettings = {
+  enabled: boolean;
+  /** The profile the agent runs on; null means the chat's own model. */
+  profileId: string | null;
+  reasoning: TDocumentAgentReasoning;
+  maxToolCalls: number;
+  maxFileBytes: number;
+  /** Whether the full log of every task is saved as a file. */
+  taskLog: boolean;
+  /** The folder the log files go to; null means next to the task's results. */
+  taskLogFolderId: string | null;
+};
+
 // `profileId` is injected by the Node AI service on GET /ai/agents/:id
 // (resolved from the Chat-action assignment), so it isn't part of the base
 // room contract.
@@ -261,32 +288,24 @@ export type TMetadataAIError = Error & {
   providerMessage?: string;
 };
 
-/** Limits of `POST ai/skills/generate`, as the skill frontmatter allows them. */
+/** Limits of a skill's name and description in the Edit skill form. */
 export const SKILL_TITLE_MAX_LENGTH = 64;
 export const SKILL_DESCRIPTION_MAX_LENGTH = 2000;
 
-export type TGenerateSkillRequest = {
-  /** The Instructions room the skill is written for. */
+export type TCreateSkillRequest = {
+  /** The Instructions room the skill is created in. */
   destId: number | string;
-  /** The skill's title; its kebab-case form becomes the skill's name. */
+  /** The file's title without the extension; the skill's name is derived from it. */
   title: string;
-  /** What the skill should do, in the user's words. */
-  description: string;
 };
 
-/** The generated skill, not saved yet: the user reviews it first. */
-export type TGenerateSkillResult = {
-  /** The skill's name; the file is saved as `<name>.md`. */
-  name: string;
-  /** The whole Markdown file, frontmatter included. */
-  content: string;
+/** The skill file created from the template. */
+export type TCreateSkillResult = {
+  id: string;
+  /** The title the file was saved under, extension included. */
+  title: string;
 };
 
-export type TGenerateSkillError = Error & {
-  status?: number;
-  code?: string;
-  providerMessage?: string;
-};
 
 
 export type TByokModel = {

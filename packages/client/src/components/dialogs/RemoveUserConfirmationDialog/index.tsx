@@ -39,19 +39,21 @@ import { useTranslation } from "react-i18next";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
+import type { TRemoveUserReason } from "./RemoveUserConfirmationDialog.types";
 
 type Props = {
   setRemoveUserConfirmation: (
     visible: boolean,
     callback?: () => Promise<void>,
-    isEncryptedRoom?: boolean,
+    reason?: TRemoveUserReason,
   ) => void;
   removeUserConfirmation: {
     visible: boolean;
     callback: () => Promise<void> | null;
-    isEncryptedRoom?: boolean;
+    reason?: TRemoveUserReason;
   };
 };
 
@@ -63,7 +65,31 @@ const RemoveUserConfirmationDialog = ({
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const isEncryptedRoom = !!removeUserConfirmation.isEncryptedRoom;
+  // Spec: ai-agent-access, "Removing a member warns about their conversations"
+  const reason = removeUserConfirmation.reason ?? "formFilling";
+  const warning =
+    reason === "encryptedRoom"
+      ? t("Common:RemoveUserFromEncryptedRoomWarning")
+      : reason === "agentMember"
+        ? t("Common:RemoveAgentMemberWarning")
+        : t("People:RemoveUserConfirmationText");
+
+  // The control that asked for the removal goes with the removed member, so
+  // the dialog has nothing to give the focus back to: it goes to the tab of
+  // the Members view. The dialog is unmounted as it closes; the microtask
+  // runs after the kit dialog's own return of focus in the same commit.
+  const removedRef = useRef(false);
+  useEffect(
+    () => () => {
+      if (!removedRef.current) return;
+      queueMicrotask(() => {
+        document
+          .querySelector<HTMLElement>('[data-testid="info_members_tab"]')
+          ?.focus();
+      });
+    },
+    [],
+  );
 
   const onClose = () => {
     if (isLoading) return;
@@ -75,6 +101,7 @@ const RemoveUserConfirmationDialog = ({
       try {
         setIsLoading(true);
         await removeUserConfirmation.callback();
+        removedRef.current = true;
       } catch (error) {
         toastr.error(error as Error);
         console.error(error);
@@ -90,13 +117,12 @@ const RemoveUserConfirmationDialog = ({
       isLoading={!ready}
       visible={removeUserConfirmation.visible}
       onClose={onClose}
+      aria-label={t("People:RemoveUser")}
     >
       <ModalDialog.Header>{t("People:RemoveUser")}</ModalDialog.Header>
       <ModalDialog.Body>
         <Text>
-          {isEncryptedRoom
-            ? t("Common:RemoveUserFromEncryptedRoomWarning")
-            : t("People:RemoveUserConfirmationText")}
+          {warning}
         </Text>
       </ModalDialog.Body>
       <ModalDialog.Footer>

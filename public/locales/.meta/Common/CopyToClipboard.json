@@ -3,7 +3,7 @@
   "content": "Copy to clipboard",
   "content_en_sha1_hash": "d8f482edf74e07a582e0836096d47a59b3bc03c2",
   "created_at": "2026-05-24T17:27:22.017Z",
-  "updated_at": "2026-11-05T16:49:39.946Z",
+  "updated_at": "2026-12-02T16:00:45.592Z",
   "comment": {
     "text": "Button label used to copy the recovery phrase to the clipboard.",
     "is_auto": true,
@@ -30,9 +30,9 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/shared/dialogs/key-generation/RecoveryPhraseDisplayModal.tsx",
-      "line_number": 210,
-      "context": "/>\n <Button\n scale\n size={ButtonSize.small}\n onClick={handleCopy}\n label={t(\"Common:CopyToClipboard\")}\n isDisabled={isLoading}\n />\n </div>\n \n <div className={styles.checkboxRow}>",
+      "file_path": "/packages/shared/dialogs/key-generation/RecoveryPhraseContent.tsx",
+      "line_number": 182,
+      "context": "isDisabled={isLoading}\n />\n {(\n [\n [\"Common:RecoveryKitPrint\", t(\"Common:RecoveryKitPrint\"), handlePrintKit],\n [\"Common:CopyToClipboard\", t(\"Common:CopyToClipboard\"), handleCopy],\n ] as const\n ).map(([key, label, onClick]) => (\n <Link\n key={key}\n type={LinkType.action}",
       "module": "/packages/shared"
     }
   ],

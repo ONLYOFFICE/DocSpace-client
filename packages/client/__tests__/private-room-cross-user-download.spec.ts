@@ -54,8 +54,12 @@ import { unzipSync } from "fflate";
 import type { Download, Locator, Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const BOB_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ALICE_ID = "11111111-1111-1111-1111-111111111111";
@@ -64,6 +68,7 @@ const FILE_ID = 8700;
 const ORIGINAL_TEXT = "Cross-user encrypted memo. If you can read this, the unwrap path picked the right roomMemberKeys.";
 const FOLDER_ID = 9710;
 const FOLDER_TITLE = "Reports";
+const REPLACED_KEY_ID = "3b01cb76-0000-4000-8000-00000000000b";
 
 function pubB64(kp: IdentityKeyPair): string {
   return arrayBufferToBase64(kp.publicKey.buffer as ArrayBuffer);
@@ -78,7 +83,12 @@ type Seed = {
   name: string;
   text: string;
   forBob: boolean;
+  /** Bob's wrap is made for a key pair he no longer holds, under its id. */
+  replacedKey?: boolean;
+  /** Bob's wrap is made for his key, under an id his key list does not hold. */
+  otherKeyId?: boolean;
   folderId?: number;
+  serverTitle?: string;
 };
 
 // Two files Bob can open and one wrapped for Alice alone, which the zip
@@ -106,16 +116,17 @@ async function openReportsRoom(
   baseUrl: string,
   seeds: Seed[],
 ) {
-  const { keysHandle: bobKeysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle: bobKeysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
   );
   const bobPublicKeyB64 = bobKeysHandle.getKeys()[0].publicKey;
   const alice = await generateIdentityKeyPair();
+  const bobPreviousKey = await generateIdentityKeyPair();
 
   const initialFiles = await Promise.all(
-    seeds.map(async ({ id, name, text, forBob, folderId }) => {
+    seeds.map(async ({ id, name, text, forBob, replacedKey, otherKeyId, folderId, serverTitle }) => {
       const plainBytes = new TextEncoder().encode(text);
       const { encryptedBlob, dek } = await encryptFile(plainBytes, {
         fileName: name,
@@ -126,14 +137,25 @@ async function openReportsRoom(
         senderUserId: ALICE_ID,
         recipients: [
           { userId: ALICE_ID, publicKey: pubB64(alice) },
-          ...(forBob ? [{ userId: BOB_ID, publicKey: bobPublicKeyB64 }] : []),
+          ...(forBob
+            ? [
+                {
+                  userId: BOB_ID,
+                  publicKey: replacedKey
+                    ? pubB64(bobPreviousKey)
+                    : bobPublicKeyB64,
+                  publicKeyId:
+                    replacedKey || otherKeyId ? REPLACED_KEY_ID : undefined,
+                },
+              ]
+            : []),
         ],
         fileId: id,
       });
       return {
         id,
         title: name,
-        serverTitle: `obfuscated-${id}.txt`,
+        serverTitle: serverTitle ?? `obfuscated-${id}.txt`,
         size: plainBytes.byteLength,
         encrypted: true,
         fileKeys,
@@ -152,6 +174,17 @@ async function openReportsRoom(
       ownerId: ALICE_ID,
       folders: [{ id: FOLDER_ID, title: FOLDER_TITLE }],
       initialFiles,
+      currentUserId: BOB_ID,
+      callerKeys: [
+        {
+          id: bobKeysHandle.getKeys()[0].id ?? "bob-1",
+          userId: BOB_ID,
+          publicKey: bobPublicKeyB64,
+          privateKeyEnc: bobKeysHandle.getKeys()[0].privateKeyEnc,
+          date: "2026-01-01T00:00:00.000Z",
+          cryptoEngineId: "",
+        },
+      ],
       roomUserKeys: [
         {
           id: "bob-1",
@@ -180,7 +213,7 @@ async function openReportsRoom(
     },
   ]);
 
-  await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+  await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
   await expect(page.getByTestId("table-row-0")).toContainText(FOLDER_TITLE, {
     timeout: 15000,
   });
@@ -206,7 +239,7 @@ async function enterPassphrase(prompt: Locator, passphrase: string) {
       .locator('input[name="passphrase"], #passphrase input')
       .first()
       .fill(passphrase);
-    await prompt.getByRole("button", { name: "Confirm" }).click();
+    await prompt.getByRole("button", { name: "Unlock", exact: true }).click();
   } catch {}
 }
 
@@ -257,7 +290,7 @@ test.describe("Private room — cross-user file exchange", () => {
     baseUrl,
   }) => {
     const { keysHandle: bobKeysHandle, passphrase: bobPassphrase } =
-      await bootstrapEncryption(page, mockRequest, baseUrl);
+      await seedEncryptionKey(page, mockRequest, baseUrl);
     const bobServerKey = bobKeysHandle.getKeys()[0];
     expect(bobServerKey).toBeDefined();
     const bobPublicKeyB64 = bobServerKey.publicKey;
@@ -332,7 +365,7 @@ test.describe("Private room — cross-user file exchange", () => {
     ]);
 
     await page.goto(
-      `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
     );
     await page.waitForResponse(
       (res) =>
@@ -375,7 +408,7 @@ test.describe("Private room — cross-user file exchange", () => {
     await downloadGroup.hover();
 
     const downloadDecrypt = page.getByRole("menuitem", {
-      name: "Original format",
+      name: "Decrypted copy",
       exact: true,
     });
     await expect(downloadDecrypt).toBeVisible({ timeout: 5000 });
@@ -391,7 +424,7 @@ test.describe("Private room — cross-user file exchange", () => {
         .first();
       await passphraseField.fill(bobPassphrase);
       await passphrasePrompt
-        .getByRole("button", { name: "Confirm" })
+        .getByRole("button", { name: "Unlock", exact: true })
         .click();
     } catch {}
 
@@ -425,12 +458,12 @@ test.describe("Private room — cross-user file exchange", () => {
     await downloadGroup.hover();
     await expect(
       page.getByRole("menuitem", {
-        name: "Download without decryption",
+        name: "Encrypted copy",
         exact: true,
       }),
     ).toBeVisible({ timeout: 5000 });
     await page
-      .getByRole("menuitem", { name: "Original format", exact: true })
+      .getByRole("menuitem", { name: "Decrypted copy", exact: true })
       .click();
 
     await enterPassphrase(passphrasePrompt, passphrase);
@@ -499,5 +532,143 @@ test.describe("Private room — cross-user file exchange", () => {
       [`${FOLDER_TITLE}/plan.txt`]: "Second plan",
     });
     expect(archiveRequests).toEqual([]);
+  });
+});
+
+// Spec: private-rooms/file-operations, "The media viewer reports a file that is not shared yet as no access"
+test.describe("Private room — media viewer of a file not shared yet", () => {
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      capabilitiesHandler(TEST_PORT, true),
+      filesSettingsHandler(TEST_PORT),
+    );
+  });
+
+  test("Image not shared with the user yet", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    const { passphrase, passphrasePrompt } = await openReportsRoom(
+      page,
+      mockRequest,
+      baseUrl,
+      [
+        {
+          id: 8730,
+          name: "photo.png",
+          text: "Alice only",
+          forBob: false,
+          serverTitle: "obfuscated-8730.png",
+        },
+      ],
+    );
+
+    await page
+      .getByTestId("table-body")
+      .getByTestId("files-cell-name-1")
+      .locator(".item-file-name")
+      .click();
+    await expect(page).toHaveURL(/\/media\/view\//);
+    await enterPassphrase(passphrasePrompt, passphrase);
+
+    await expect(
+      page.getByText("You do not have access to this encrypted file yet."),
+    ).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(/Failed to decrypt/)).toHaveCount(0);
+  });
+});
+
+// Spec: private-rooms/file-operations, "A private room names the files wrapped for a key the user no longer holds"
+test.describe("Private room — files wrapped for a key the user no longer holds", () => {
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      capabilitiesHandler(TEST_PORT, true),
+      filesSettingsHandler(TEST_PORT),
+    );
+  });
+
+  test("Room of a user who replaced the key", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    const { passphrase, passphrasePrompt } = await openReportsRoom(
+      page,
+      mockRequest,
+      baseUrl,
+      [
+        {
+          id: 8740,
+          name: "photo.png",
+          text: "Wrapped for the previous key",
+          forBob: true,
+          replacedKey: true,
+          serverTitle: "obfuscated-8740.png",
+        },
+      ],
+    );
+    const notice = page.getByTestId("private_room_replaced_key_notice");
+
+    await page.getByTestId("private_room_locked_block_unlock").click();
+    await enterPassphrase(passphrasePrompt, passphrase);
+
+    await expect(notice).toContainText("1 file here was encrypted", {
+      timeout: 15000,
+    });
+    await expect(
+      page.getByTestId("toast-content").filter({ hasText: "cannot unwrap" }),
+    ).toHaveCount(0);
+
+    // Media viewer
+    await page
+      .getByTestId("table-body")
+      .getByTestId("files-cell-name-1")
+      .locator(".item-file-name")
+      .click();
+    await expect(
+      page.getByText(
+        "This file was encrypted for an encryption key you no longer have.",
+      ),
+    ).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(/Failed to decrypt/)).toHaveCount(0);
+  });
+
+  test("Key imported again", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    const { passphrase, passphrasePrompt } = await openReportsRoom(
+      page,
+      mockRequest,
+      baseUrl,
+      [
+        {
+          id: 8741,
+          name: "kept.png",
+          text: "Wrapped for the same key under its earlier id",
+          forBob: true,
+          otherKeyId: true,
+          serverTitle: "obfuscated-8741.png",
+        },
+      ],
+    );
+
+    await page.getByTestId("private_room_locked_block_unlock").click();
+    await enterPassphrase(passphrasePrompt, passphrase);
+
+    // The list shows the decrypted name without its extension.
+    await expect(page.getByTestId("table-body")).toContainText("kept", {
+      timeout: 15000,
+    });
+    await expect(
+      page.getByTestId("private_room_replaced_key_notice"),
+    ).toHaveCount(0);
   });
 });

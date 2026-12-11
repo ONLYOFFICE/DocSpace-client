@@ -98,11 +98,16 @@ import "@docspace/shared/styles/theme.scss";
 
 import { isTourDemoId } from "SRC_DIR/api/tourDemo/data";
 import AiPresetsBridge from "SRC_DIR/components/AiPresetsBridge";
-import ProjectIntro from "SRC_DIR/pages/AiProjects/sub-components/project/ProjectIntro";
-import { useAiPresetsPickerActions } from "SRC_DIR/Hooks/useAiPresetsPickerActions";
+import ProjectModelUnavailable from "SRC_DIR/pages/AiProjects/sub-components/project/ProjectModelUnavailable";
+import { getSelectorRoomIcon } from "SRC_DIR/components/SkillIcon";
+import { isAgentModelUnavailable } from "SRC_DIR/pages/AiProjects/utils";
 import { useAiChatNotice } from "@docspace/shared/hooks/useAiChatNotice";
 import { PAYMENT_ROUTES } from "SRC_DIR/pages/PortalSettings/categories/payments/utils";
-import { getSuggestionSet } from "SRC_DIR/helpers/aiSuggestions";
+import {
+  getPluginSuggestionSet,
+  getSuggestionSet,
+} from "SRC_DIR/helpers/aiSuggestions";
+import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
 import { AIActivationBanner } from "SRC_DIR/pages/Home/View/AIActivationBanner";
 
 import config from "PACKAGE_FILE";
@@ -116,14 +121,25 @@ import IndicatorLoader from "./components/IndicatorLoader";
 import ErrorBoundary from "./components/ErrorBoundaryWrapper";
 import DialogsWrapper from "./components/dialogs/DialogsWrapper";
 import { AskAIChatBridge } from "./components/AskAIChatBridge";
+import { SkillSetChatBridge } from "./components/SkillSetChatBridge";
+import { AiChatPageBridge } from "./components/AiChatPageBridge";
+import { getAiThreadFilesCallbacks } from "./components/AiChatPageBridge/aiThreadFilesCallbacks";
 import { AiChatVisibilityBridge } from "./components/AiChatVisibilityBridge";
+import { toChatLocation } from "./helpers/aiChatLocation";
 import useCreateFileError from "./Hooks/useCreateFileError";
+import { getAgentRights } from "./helpers/agentRights";
 import { SectionNavigationProvider } from "./contexts/SectionNavigationContext";
 
 import ReactSmartBanner from "./components/SmartBanner";
+import PortraitOnlyNotice from "./components/PortraitOnlyNotice";
 
 // Stable empty list, so the chat provider's memo is not re-run each render.
 const NO_SUGGESTIONS = [];
+
+// The icon of a row in the chat's pickers of Skill sets ("skills") and
+// Knowledge bases ("knowledge"), the same for every room of the kind.
+const getChatRoomIcon = (kind) =>
+  getSelectorRoomIcon(kind === "knowledge" ? "knowledge" : "set");
 
 // How long a denied request's caller has to show its own error toast before
 // the generic "Access denied" one is shown in its place.
@@ -170,10 +186,13 @@ const Shell = ({ page = "home", ...rest }) => {
     getAIConfig,
     fetchTreeFolders,
     aiServicesEnabled,
+    aiPluginAgentAvailable,
     setAiServicesEnabled,
     fetchWalletBalance,
     setWalletLowBalance,
     chatScopeEntityId,
+    chatScopeName,
+    chatScopeRoomType,
     currentClientView,
     selectedFolderType,
     selectedRoomType,
@@ -182,16 +201,20 @@ const Shell = ({ page = "home", ...rest }) => {
     selectedIsRootFolder,
     selectedSecurity,
     isPrivacyFolder,
+    isRoomsSectionAvailable,
     isFormsFolderRoot,
     isFormRoomRoot,
     isAIReady,
-    aiPresetContextRooms,
-    aiPresets,
-    requestPresetApply,
-    fetchAiPresets,
+    aiChatContextRooms,
+    aiActivePresetId,
+    aiActivePresetSuggestions,
+    aiActivePresetCanEdit,
+    setAiAgentModel,
     isAiProjectOpen,
     aiActiveProject,
     openEditAiProject,
+    portalHasChatModel,
+    notifyAiChatThreadFilesChanged,
   } = rest;
 
   const [searchParams] = useSearchParams();
@@ -255,6 +278,35 @@ const Shell = ({ page = "home", ...rest }) => {
   // chips are the project's own rather than the section's.
   const isInsideAiProject =
     isAiProjectOpen && location.pathname.startsWith("/ai-rooms/");
+
+  // The chat runs on an agent: on the agent's page, or picked in the title
+  // menu of the chat panel (the agent's page sets it as well).
+  const isChatOnAgent = isInsideAiProject || !!aiActivePresetId;
+
+  // The agent the chat runs on, and whether the user may change its
+  // settings (the room's `EditRoom` right): only then the composer's model
+  // picker is open, and a model picked there is saved as the agent's.
+  const chatAgentId = isInsideAiProject
+    ? (aiActiveProject?.id ?? null)
+    : aiActivePresetId
+      ? Number(aiActivePresetId)
+      : null;
+  const canEditChatAgent = isInsideAiProject
+    ? !!aiActiveProject && getAgentRights(aiActiveProject).edit
+    : !!aiActivePresetCanEdit;
+  const isAgentModelLocked = isChatOnAgent && !canEditChatAgent;
+  const onAgentModelPicked = React.useMemo(
+    () =>
+      isChatOnAgent && canEditChatAgent && chatAgentId !== null
+        ? (profile, actionId) => {
+            // A row of the host's own actions is not a model of the agent.
+            if (actionId || !profile?.id) return;
+            void setAiAgentModel(chatAgentId, profile.id);
+          }
+        : undefined,
+    [isChatOnAgent, canEditChatAgent, chatAgentId, setAiAgentModel],
+  );
+
   useCreateFileError({
     setPortalTariff,
     setFormCreationInfo,
@@ -624,7 +676,6 @@ const Shell = ({ page = "home", ...rest }) => {
         organizationName: logoText,
         productName: getBrandName("ProductName"),
       })} ${t("BarMaintenanceDisclaimer")}`,
-      isMaintenance: true,
       onAction: () => {
         setMaintenanceExist(false);
         setSnackbarExist(false);
@@ -809,20 +860,29 @@ const Shell = ({ page = "home", ...rest }) => {
   // (Home page, section header) via context / `useIsAiChatAvailable()`. The
   // chat is offered only on file/room/document views — never on contacts,
   // profile, settings or the embedded chat view.
-  const isSettingsPage =
-    location.pathname.includes("settings") &&
-    !location.pathname.includes("settings/plugins");
+  const isSettingsPage = location.pathname.includes("settings");
 
+  // The Plugin SDK page of Developer Tools has the chat: its "Create with
+  // AI" opens it beside the plugin list to build a plugin - where the server
+  // offers the user its plugin agent, which that page asks about.
+  const isPluginSdkPage =
+    aiPluginAgentAvailable && isPluginSdkPath(location.pathname);
+
+  // The view and the folder are those of the Files pages and keep the value
+  // of the page left for the settings (nothing there sets them), so they do
+  // not decide for the plugins page: reached from Contacts, the profile or a
+  // private room, it would have no chat.
   const isAiChatAvailable =
     aiServicesEnabled &&
-    !isSettingsPage &&
-    currentClientView !== "users" &&
-    currentClientView !== "groups" &&
-    currentClientView !== "profile" &&
-    currentClientView !== "chat" &&
-    !isPrivacyFolder &&
     // Spec: private-rooms/sidebar-section, "No AI chat in the section"
-    !isPrivateRoomsRoute(location.pathname);
+    !isPrivateRoomsRoute(location.pathname) &&
+    (isPluginSdkPage ||
+      (!isSettingsPage &&
+        currentClientView !== "users" &&
+        currentClientView !== "groups" &&
+        currentClientView !== "profile" &&
+        currentClientView !== "chat" &&
+        !isPrivacyFolder));
 
   // The Forms section takes a single attachment: a question there is about one
   // form and the responses collected in it, and two forms in one message
@@ -853,6 +913,7 @@ const Shell = ({ page = "home", ...rest }) => {
       <IndicatorLoader />
       <ScrollToTop />
       <DialogsWrapper t={t} />
+      {!isFrame && !isEditor ? <PortraitOnlyNotice /> : null}
 
       <Main isDesktop={isDesktop}>
         {!isMobileOnly && !isFrame ? (
@@ -865,6 +926,8 @@ const Shell = ({ page = "home", ...rest }) => {
       </Main>
     </Layout>
   );
+
+  const pluginSuggestions = useMemo(() => getPluginSuggestionSet(t), [t]);
 
   const composerHeader = useMemo(() => <AIActivationBanner />, []);
 
@@ -912,35 +975,34 @@ const Shell = ({ page = "home", ...rest }) => {
     onChangeAiLimit,
   });
 
-  // "Choose AI Project" entry for the model picker: the user's AI projects,
-  // applied to the open chat by AiPresetsBridge (the chat stores live below
-  // AiAgentProviders). A project that is gone by now is only reported.
-  const onProjectPick = useCallback(
-    (preset) => {
-      void requestPresetApply(preset).then((applied) => {
-        if (!applied) toastr.info(t("Common:AIProjectNotAvailable"));
-      });
-    },
-    [requestPresetApply, t],
-  );
-  const profilePickerActions = useAiPresetsPickerActions(
-    aiPresets,
-    onProjectPick,
-  );
-
-  // The chat's own scope is only ever an AI project: the AI service
+  // The chat's own scope is only ever an AI project (an agent): the one
+  // whose page is open, or the one picked in the chat panel. The AI service
   // recognises the project by this id and takes the round's model and
-  // linked rooms from the project itself (`ai/projects/{id}/chat-context`).
-  // Threads are global per user, so no other location scopes the chat.
+  // linked rooms from the project itself (`ai/projects/{id}/chat-context`),
+  // and a conversation started on it belongs to it, so the history lists
+  // the agent's own conversations. No other location scopes the chat.
   const chatEntityId =
-    isInsideAiProject && aiActiveProject ? String(aiActiveProject.id) : undefined;
+    isInsideAiProject && aiActiveProject
+      ? String(aiActiveProject.id)
+      : (aiActivePresetId ?? undefined);
 
   // The location the rounds work in: the folder or room the chat is opened
   // in (the AI service's location line, generated files and uploads follow
   // it). An open project is no location: a project room holds no files, and
   // inside it the context is the folder picked in the project, else My
-  // documents, both resolved by the AI service itself.
-  const chatContextEntityId = isInsideAiProject ? undefined : chatScopeEntityId;
+  // documents, both resolved by the AI service itself. Neither is the
+  // Plugin SDK page: the folder opened before it is not where
+  // the chat is, so a plugin built there is saved in My documents.
+  const chatContextEntityId =
+    isInsideAiProject || isPluginSdkPage ? undefined : chatScopeEntityId;
+
+  // That location by name, for the chat's data sources: the rounds are sent
+  // with it whatever the sources say, so the list shows it (`contextFolder`).
+  const chatLocation = useMemo(
+    () =>
+      toChatLocation(chatContextEntityId, chatScopeName, chatScopeRoomType),
+    [chatContextEntityId, chatScopeName, chatScopeRoomType],
+  );
 
   // The note under an interrupted answer (Bug 83207: never the raw provider
   // text). It records what happened, in the past tense, and stays in the
@@ -982,10 +1044,19 @@ const Shell = ({ page = "home", ...rest }) => {
     [t, standalone, aiActiveProject, openEditAiProject],
   );
 
-  // Inside a project whose model is unavailable nothing can be sent until
-  // the model is changed; the intro says so and offers the change.
+  // Inside a project whose model is unavailable - its own one gone, or none
+  // of its own on a portal without a chat model - nothing can be sent until
+  // the model is changed; the notice in place of the chat's illustration says
+  // so and offers the change.
   const isProjectModelUnavailable =
-    isInsideAiProject && aiActiveProject?.aiProject.profile?.available === false;
+    isInsideAiProject &&
+    !!aiActiveProject &&
+    isAgentModelUnavailable(aiActiveProject, portalHasChatModel);
+
+  const threadFiles = useMemo(
+    () => getAiThreadFilesCallbacks(notifyAiChatThreadFilesChanged),
+    [notifyAiChatThreadFilesChanged],
+  );
 
   // AI chat host callbacks. Web Search settings save on an explicit button
   // (see `webSearchSaveMode` in AiAgentProviders); notify the user on success.
@@ -1010,10 +1081,21 @@ const Shell = ({ page = "home", ...rest }) => {
           status === 403 || /\bHTTP\s+403\b/.test(error?.message ?? "");
         if (!isForbidden) toastr.error(t("Common:UnexpectedError"));
       },
-      onStreamError: onAiStreamError,
-      onStreamEnd: onAiStreamEnd,
+      // The round's events also tell the agent page's Content tab that
+      // the conversation may have new files (see getAiThreadFilesCallbacks).
+      onStreamStart: threadFiles.onStreamStart,
+      onStreamStop: threadFiles.onStreamStop,
+      onToolCallResult: threadFiles.onToolCallResult,
+      onStreamError: (event) => {
+        onAiStreamError(event);
+        threadFiles.onStreamError(event);
+      },
+      onStreamEnd: (event) => {
+        onAiStreamEnd(event);
+        threadFiles.onStreamEnd(event);
+      },
     }),
-    [t, onAiStreamError, onAiStreamEnd],
+    [t, onAiStreamError, onAiStreamEnd, threadFiles],
   );
 
   // Defer mounting AiAgentProviders until authStore is loaded — otherwise
@@ -1028,6 +1110,7 @@ const Shell = ({ page = "home", ...rest }) => {
           theme={isBase ? PORTAL_BASE_THEME_ID : PORTAL_DARK_THEME_ID}
           isStandalone={standalone}
           isAvailable={isAiChatAvailable}
+          roomsSectionAvailable={isRoomsSectionAvailable}
           // Anonymous sessions (login redirect, public room, public preview)
           // would 401 on every AI call; guests are barred from AI both
           // server-side (endpoint checks) and by role — a guest can never
@@ -1036,46 +1119,77 @@ const Shell = ({ page = "home", ...rest }) => {
           // mounted for useStores() consumers; only hydration and the chat
           // UI are switched off.
           canUseAi={canUseAi}
+          // Scopes the chat's per-conversation source records to the user.
+          userId={userId ? String(userId) : undefined}
           callbacks={aiChatCallbacks}
           entityId={chatEntityId}
           contextEntityId={chatContextEntityId}
           // The picker area is always present (an explicit `false` also
           // overrides the lib's entityId default-hide heuristic — the chat
-          // is always entity-scoped here). Inside an AI project the model
-          // is fixed by the project, so the picker is a read-only label.
+          // is always entity-scoped here). A chat on an agent, on its page
+          // or in the panel, runs on the agent's model: the picker is a
+          // read-only label, unless the user may edit the agent - then a
+          // model picked there becomes the agent's.
           formatChatError={formatChatError}
+          // "Set up Web search..." and "Add model..." lead to the portal's
+          // AI settings, which only an admin may open.
+          canManageAiSettings={isAdmin}
+          // The model may pause a round to ask a clarifying question.
+          askUserQuestions
           hideProfilePicker={false}
-          profilePickerReadOnly={isInsideAiProject}
+          profilePickerReadOnly={isAgentModelLocked}
+          onProfilePickerSelect={onAgentModelPicked}
           isChatOpen={isChatOpen}
-          profilePickerActions={profilePickerActions}
-          // The picker opens on the current project list: one created,
-          // renamed or left elsewhere meanwhile is picked up.
-          onProfilePickerOpen={fetchAiPresets}
           composerHeader={standalone ? undefined : composerHeader}
           composerDisabled={
             isProjectModelUnavailable || (standalone ? undefined : !isAIReady)
           }
           composerNotice={aiComposerNotice}
-          // A chat opened from an AI preset or inside a project starts with
-          // no suggestion chips: its sources are the subject, not the page.
+          // A chat inside a project offers the project's own chips. An agent
+          // picked in the panel offers its own as well, and the chips of the
+          // section the panel is open in when it has none; on the plugins
+          // page those are the plugin chips.
           suggestions={
-            isInsideAiProject || aiPresetContextRooms ? NO_SUGGESTIONS : aiSuggestions
+            isInsideAiProject
+              ? (aiActiveProject?.aiProject.suggestions ?? NO_SUGGESTIONS)
+              : aiActivePresetSuggestions?.length
+                ? aiActivePresetSuggestions
+                : isPluginSdkPage
+                  ? pluginSuggestions
+                  : aiSuggestions
           }
-          // An empty project chat opens with the project's logo, name and
-          // sources instead of the default illustration.
+          // An empty agent chat opens with the default illustration, as
+          // any chat does. Only an agent whose model is unavailable says so
+          // in its place, as its composer is disabled.
+          // The composer's pickers of Skill sets and Knowledge bases draw
+          // their rows with the icon of the kind, not with the rooms' logos.
+          getContextRoomIcon={getChatRoomIcon}
           chatIntro={
-            isInsideAiProject && aiActiveProject ? (
-              <ProjectIntro project={aiActiveProject} />
+            isProjectModelUnavailable ? (
+              <ProjectModelUnavailable project={aiActiveProject} />
             ) : undefined
           }
           // Instructions rooms are connected on their own only from an AI
-          // project (its linked rooms, see AiPresetsBridge); standing in an
-          // Instructions room does not connect it, the user picks it in the
-          // composer like a knowledge base.
-          contextRoom={canUseAi ? aiPresetContextRooms : undefined}
-          attachmentLimit={isFormsSection ? 1 : undefined}
+          // project (its linked rooms, see AiPresetsBridge) or by a skill
+          // set's "Use in chat"; standing in an Instructions room does not
+          // connect it, the user picks it in the composer like a knowledge
+          // base.
+          contextRoom={canUseAi ? aiChatContextRooms : undefined}
+          // The location by name: the chat keeps it among its data sources
+          // while it is open and follows the user from place to place.
+          contextFolder={canUseAi ? chatLocation : null}
+          attachmentLimit={
+            // Not on the Plugin SDK page: the section there is
+            // the one opened before them.
+            isFormsSection && !isPluginSdkPage ? 1 : undefined
+          }
         >
           <AskAIChatBridge />
+          <SkillSetChatBridge />
+          <AiChatPageBridge
+            canLoadThreads={canUseAi}
+            chatEntityId={chatEntityId}
+          />
           <AiPresetsBridge enabled={canUseAi} />
 
           <AiChatVisibilityBridge onChange={setIsChatPanelVisible} />
@@ -1104,6 +1218,8 @@ const ShellWrapper = inject(
     paymentStore,
     peopleStore,
     filesStore,
+    appsStore,
+    pluginStore,
   }) => {
     const { i18n } = useTranslation();
 
@@ -1162,6 +1278,9 @@ const ShellWrapper = inject(
     // exceptions below decide whether it may be scoped there at all.
     const chatScopeId =
       selectedFolderStore.rootRoomId || selectedFolderStore.id;
+    const chatScopePart = selectedFolderStore.pathParts?.find(
+      (part) => String(part.id) === String(chatScopeId),
+    );
 
     const pagesWithoutNavMenu =
       clientError ||
@@ -1233,6 +1352,7 @@ const ShellWrapper = inject(
       setLogoText,
       standalone,
       setSocialAuthWelcomeDialogVisible,
+      aiPluginAgentAvailable: pluginStore.aiPluginAgentAvailable,
       getAIConfig,
       fetchTreeFolders: treeFoldersStore.fetchTreeFolders,
       aiServicesEnabled: settingsStore.aiServicesEnabled,
@@ -1251,16 +1371,25 @@ const ShellWrapper = inject(
       // rights of the opened folder / room do not allow are filtered out.
       selectedSecurity: selectedFolderStore.security,
       isPrivacyFolder: treeFoldersStore.isPrivacyFolder,
-      // The Instructions rooms of the project the chat runs on, as its
-      // context rooms; a new array per render, the ui-kit provider memoizes
-      // it by id and name.
-      aiPresetContextRooms: aiPresetsStore.activePresetContextRooms,
+      // The Rooms section is on in Settings -> Apps: the chat's selectors
+      // offer it only then, as the client's own selectors do (Bug 84833).
+      isRoomsSectionAvailable: appsStore?.isInstalled("ai-rooms") ?? true,
+      // The chat's context rooms: the Instructions rooms of the agent the
+      // chat runs on, else the skill sets "Use in chat" connected to the
+      // default agent's chat; a new array per render, the ui-kit provider
+      // memoizes it by id and name.
+      aiChatContextRooms: aiPresetsStore.chatContextRooms,
+      // The agent the chat runs on, picked in the panel or open on its page.
+      aiActivePresetId: aiPresetsStore.activePreset?.id ?? null,
+      aiActivePresetSuggestions: aiPresetsStore.activePreset?.suggestions,
+      aiActivePresetCanEdit: !!aiPresetsStore.activePreset?.rights.edit,
+      setAiAgentModel: aiProjectsStore.setModel,
       isAiProjectOpen: aiProjectsStore.activeProject !== null,
       aiActiveProject: aiProjectsStore.activeProject,
+      portalHasChatModel: aiProjectsStore.portalHasChatModel,
+      notifyAiChatThreadFilesChanged:
+        dialogsStore.notifyAiChatThreadFilesChanged,
       openEditAiProject: aiProjectsStore.openEditDialog,
-      aiPresets: aiPresetsStore.presets,
-      requestPresetApply: aiPresetsStore.requestApply,
-      fetchAiPresets: aiPresetsStore.fetchPresets,
       // The Forms section, in both its shapes: the bare Forms root, and a
       // form filling room with its In progress / Complete folders. Caps the
       // chat's attachments at one (see `attachmentLimit`).
@@ -1276,12 +1405,22 @@ const ShellWrapper = inject(
       // And a location whose id is not a room id (a third-party storage
       // folder carries a string id): the AI service accepts only integer
       // ids (Bug 84417), so send no location outright.
+      // And the list of the AI Chat section (the "AI rooms" root): it holds
+      // agents, not files, so it is no place for the rounds to work in and
+      // no data source - the AI service falls back to My documents.
       chatScopeEntityId:
         !chatScopeId ||
+        treeFoldersStore.isAiHubFolder ||
         isTourDemoId(chatScopeId) ||
         !/^\d+$/.test(String(chatScopeId))
           ? undefined
           : String(chatScopeId),
+      // What that location is called and, for a room, its type. The id above
+      // is the folder's top level under its section (`rootRoomId`: a room,
+      // or a folder of My documents), else the section's own root; the path
+      // holds both.
+      chatScopeName: chatScopePart?.title ?? "",
+      chatScopeRoomType: chatScopePart?.roomType,
     };
   },
 )(observer(Shell));

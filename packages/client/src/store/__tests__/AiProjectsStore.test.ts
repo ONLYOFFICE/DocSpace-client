@@ -5,8 +5,7 @@ import type { TAiProject } from "@docspace/shared/api/ai/projects";
 const api = vi.hoisted(() => ({
   createAiProject: vi.fn(),
   getAiProject: vi.fn(),
-  getAiProjectKnowledgeFiles: vi.fn(),
-  getAiProjectSkills: vi.fn(),
+  getDefaultChatModelName: vi.fn(async () => null as string | null),
   refreshAiProjectSettings: vi.fn(),
   updateAiProject: vi.fn(),
   toAiProject: vi.fn((dto: Record<string, unknown>) => ({ ...dto, aiProject: {} })),
@@ -22,19 +21,16 @@ const toastr = vi.hoisted(() => ({
   success: vi.fn(),
   info: vi.fn(),
 }));
-const aiApi = vi.hoisted(() => ({ retryVectorization: vi.fn() }));
 
 vi.mock("@docspace/shared/api/ai/projects", () => api);
 vi.mock("@docspace/shared/api/rooms", () => roomsApi);
 vi.mock("@docspace/shared/api/files", () => filesApi);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
-vi.mock("@docspace/shared/api/ai", () => aiApi);
 
-import { VectorizationStatus } from "@docspace/shared/enums";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 
 import type AiPresetsStore from "../AiPresetsStore";
-import AiProjectsStore, { errorMessage } from "../AiProjectsStore";
+import AiProjectsStore, { errorMessage, isPaymentRequired } from "../AiProjectsStore";
 
 const project = (id: number, title = `Project ${id}`, extra: Partial<TAiProject> = {}): TAiProject =>
   ({
@@ -45,6 +41,7 @@ const project = (id: number, title = `Project ${id}`, extra: Partial<TAiProject>
     mute: false,
     tags: [],
     access: 1,
+    inRoom: true,
     security: { EditRoom: true },
     logo: { color: "#FF6680" },
     aiProject: {
@@ -68,15 +65,13 @@ const listed = (id: number) =>
     } as unknown as TAiProject["aiProject"],
   });
 
-const presets = { setActivePreset: vi.fn() };
+const presets = { setActivePreset: vi.fn(), fetchPresets: vi.fn(async () => {}) };
 const userStore = { user: { id: "me" } } as unknown as UserStore;
 const createStore = () => new AiProjectsStore(presets as unknown as AiPresetsStore, userStore);
 
 describe("AiProjectsStore", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    api.getAiProjectSkills.mockResolvedValue([{ id: 12, title: "Skills", skills: [] }]);
-    api.getAiProjectKnowledgeFiles.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -92,6 +87,15 @@ describe("AiProjectsStore", () => {
     });
   });
 
+  describe("isPaymentRequired", () => {
+    it("tells the bare 402 of an unpaid portal from other failures", () => {
+      expect(isPaymentRequired({ response: { status: 402 }, message: "Request failed with status code 402" })).toBe(true);
+      expect(isPaymentRequired({ response: { status: 403 } })).toBe(false);
+      expect(isPaymentRequired(new Error("plain"))).toBe(false);
+      expect(isPaymentRequired(null)).toBe(false);
+    });
+  });
+
   describe("the open project", () => {
     it("hands a full project to the chat as the preset without a read", async () => {
       const store = createStore();
@@ -101,7 +105,6 @@ describe("AiProjectsStore", () => {
       expect(opened.id).toBe(1);
       expect(store.activeProject?.id).toBe(1);
       expect(presets.setActivePreset).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
-      expect(api.getAiProjectSkills).not.toHaveBeenCalled();
     });
 
     it("reads a listed project before the chat opens on its rooms", async () => {
@@ -173,28 +176,11 @@ describe("AiProjectsStore", () => {
     it("closes the project and resets the preset", async () => {
       const store = createStore();
       await store.openProject(project(1));
-      await store.fetchSkills(1);
 
       store.closeProject();
 
       expect(store.activeProject).toBeNull();
-      expect(store.skills).toEqual([]);
       expect(presets.setActivePreset).toHaveBeenLastCalledWith(null);
-    });
-
-    it("reads the sources on demand, for the open project only", async () => {
-      const store = createStore();
-      await store.openProject(project(1));
-
-      await store.fetchSkills(1);
-      expect(store.skills).toEqual([{ id: 12, title: "Skills", skills: [] }]);
-
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce([{ id: 1, title: "a.docx" }]);
-      await store.fetchKnowledgeFiles(9);
-      expect(api.getAiProjectKnowledgeFiles).toHaveBeenCalledWith(9);
-      expect(store.knowledge).toEqual({ 9: [{ id: 1, title: "a.docx" }] });
-      expect(store.skillsPending).toBe(false);
-      expect(store.knowledgePending[9]).toBe(false);
     });
 
     it("re-reads the open project and re-syncs the chat", async () => {
@@ -218,7 +204,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(store.activeProject).toBe(opened);
 
-      store.knowledge = { 5: [], 6: [] };
       const knowledgeRoom = { id: 6, title: "Docs", roomType: 11, available: true, archived: false };
       const gpt = { id: "p2", name: "GPT", provider: "openai", available: true };
       const updated = { ...opened, aiProject: { ...opened.aiProject, profile: gpt, knowledgeRooms: [knowledgeRoom] } };
@@ -228,7 +213,6 @@ describe("AiProjectsStore", () => {
       await store.refreshActiveSettings();
       expect(api.refreshAiProjectSettings).toHaveBeenLastCalledWith(opened);
       expect(store.activeProject).toEqual(updated);
-      expect(Object.keys(store.knowledge)).toEqual(["6"]);
       expect(presets.setActivePreset).toHaveBeenCalledTimes(1);
     });
   });
@@ -249,6 +233,67 @@ describe("AiProjectsStore", () => {
       expect(result).toBe(created);
       expect(toastr.warning).toHaveBeenCalledWith("room 5 is gone");
       expect(store.activeProject).toBeNull();
+      // The sidebar's Agents lists the latest projects.
+      expect(presets.fetchPresets).toHaveBeenCalled();
+    });
+
+    it("saves the model picked in the chat as the agent's model, only for one with EditRoom", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      api.updateAiProject.mockImplementation(async (id: number) =>
+        project(id, `Project ${id}`, {
+          aiProject: { ...project(id).aiProject, profile: { id: "p2", name: "GPT", available: true } },
+        } as Partial<TAiProject>),
+      );
+
+      expect(await store.setModel(1, "p2")).toBe(true);
+      expect(api.updateAiProject).toHaveBeenCalledWith(1, { aiProject: { profileId: "p2" } }, expect.objectContaining({ id: 1 }));
+      expect(store.activeProject?.aiProject.profile?.id).toBe("p2");
+      expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "1", profileId: "p2" }));
+      expect(store.modelRejected).toBeNull();
+
+      // The model the agent has already: nothing to write.
+      expect(await store.setModel(1, "p2")).toBe(true);
+      expect(api.updateAiProject).toHaveBeenCalledTimes(1);
+
+      // Without EditRoom nothing is written, and the chat goes back to the agent's model.
+      await store.openProject(project(2, "Project 2", { security: { Read: true } } as Partial<TAiProject>));
+      expect(await store.setModel(2, "p2")).toBe(false);
+      expect(api.updateAiProject).toHaveBeenCalledTimes(1);
+      expect(store.modelRejected).toEqual({ id: 2 });
+      expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "2", profileId: "p1" }));
+    });
+
+    it("unlinks one room of an agent and keeps the others of that kind", async () => {
+      const store = createStore();
+      await store.openProject(
+        project(1, "Project 1", {
+          aiProject: {
+            ...project(1).aiProject,
+            instructionsRooms: [
+              { id: 12, title: "Skills", available: true },
+              { id: 13, title: "Gone", available: false },
+            ],
+            knowledgeRooms: [{ id: 9, title: "Docs", available: true }],
+          },
+        } as Partial<TAiProject>),
+      );
+      api.updateAiProject.mockResolvedValue(project(1));
+
+      expect(await store.unlinkRoom(1, "instructions", 12)).toBe(true);
+      const { aiProject } = api.updateAiProject.mock.calls[0][1];
+      expect(aiProject.instructionsRoomIds).toEqual([13]);
+      expect(aiProject.knowledgeRoomIds).toEqual([9]);
+    });
+
+    it("goes back to the agent's model when the save fails", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      api.updateAiProject.mockRejectedValueOnce(new Error("refused"));
+
+      expect(await store.setModel(1, "p2")).toBe(false);
+      expect(toastr.error).toHaveBeenCalledWith("refused");
+      expect(store.modelRejected).toEqual({ id: 1 });
     });
 
     it("replaces an updated open project and re-syncs the chat", async () => {
@@ -261,6 +306,131 @@ describe("AiProjectsStore", () => {
 
       expect(store.activeProject).toEqual(updated);
       expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "1" }));
+    });
+
+    it("renames the open project with its name alone, against the project as it is", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      const opened = store.activeProject;
+      const renamed = project(1, "Renamed");
+      api.updateAiProject.mockResolvedValue(renamed);
+
+      await expect(store.renameProject(1, "Renamed")).resolves.toEqual(renamed);
+
+      expect(api.updateAiProject).toHaveBeenCalledWith(1, { title: "Renamed" }, opened);
+      expect(store.activeProject).toEqual(renamed);
+      expect(presets.fetchPresets).toHaveBeenCalled();
+    });
+
+    it("reads a project that is not open before renaming it, and renames nothing when it cannot be read", async () => {
+      const store = createStore();
+      api.getAiProject.mockResolvedValueOnce(project(5));
+      api.updateAiProject.mockResolvedValue(project(5, "Renamed"));
+
+      await store.renameProject(5, "Renamed");
+      expect(api.updateAiProject).toHaveBeenCalledWith(5, { title: "Renamed" }, project(5));
+
+      api.updateAiProject.mockClear();
+      api.getAiProject.mockRejectedValueOnce(new Error("gone"));
+      await expect(store.renameProject(6, "Other")).resolves.toBeNull();
+      expect(api.updateAiProject).not.toHaveBeenCalled();
+    });
+
+    it("re-syncs an agent picked in the chat panel when its form saves it, and no other", async () => {
+      const picked = { ...presets, activePreset: { id: "7" } };
+      const store = new AiProjectsStore(picked as unknown as AiPresetsStore, userStore);
+      api.updateAiProject.mockResolvedValue(project(8));
+      await store.updateProject(8, { title: "Other" } as never);
+      expect(presets.setActivePreset).not.toHaveBeenCalled();
+
+      api.updateAiProject.mockResolvedValue(project(7, "Renamed"));
+      await store.updateProject(7, { title: "Renamed" } as never);
+      expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "7", name: "Renamed" }));
+    });
+
+    it("saves the Skill sets the chat connected and disconnected, one change after another", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      const linked = (ids: number[]) =>
+        project(1, "Project 1", {
+          aiProject: {
+            ...project(1).aiProject,
+            instructionsRooms: ids.map((id) => ({ id, title: `Room ${id}`, available: true })),
+          } as TAiProject["aiProject"],
+        });
+      api.updateAiProject.mockResolvedValueOnce(linked([12, 13])).mockResolvedValueOnce(linked([13]));
+
+      const first = store.changeActiveSkillRooms({ added: [{ id: "13" }], removed: [] });
+      const second = store.changeActiveSkillRooms({ added: [], removed: ["12"] });
+
+      expect(await first).toBe(true);
+      expect(await second).toBe(true);
+      expect(api.updateAiProject.mock.calls[0][1].aiProject.instructionsRoomIds).toEqual([12, 13]);
+      // The second change starts from what the first one saved.
+      expect(api.updateAiProject.mock.calls[1][1].aiProject.instructionsRoomIds).toEqual([13]);
+      expect(store.activeProject?.aiProject.instructionsRooms.map((room) => room.id)).toEqual([13]);
+      expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "1" }));
+    });
+
+    it("writes nothing for a Skill sets change the project already has, and reports a refused save", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      api.updateAiProject.mockClear();
+
+      expect(await store.changeActiveSkillRooms({ added: [{ id: "12" }], removed: ["99"] })).toBe(true);
+      expect(api.updateAiProject).not.toHaveBeenCalled();
+
+      api.updateAiProject.mockRejectedValueOnce(new Error("refused"));
+      expect(await store.changeActiveSkillRooms({ added: [], removed: ["12"] })).toBe(false);
+      expect(toastr.error).toHaveBeenCalled();
+      expect(store.activeProject?.aiProject.instructionsRooms.map((room) => room.id)).toEqual([12]);
+    });
+
+    it("reports a Skill sets change as not saved when the server refused to unlink the room", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      // The project is written, but the refused unlink leaves the room linked
+      // and comes back as a warning.
+      api.updateAiProject.mockResolvedValueOnce(
+        project(1, "Project 1", {
+          aiProject: {
+            ...project(1).aiProject,
+            warnings: [{ code: "roomUnavailable", message: "You don't have enough permission" }],
+          } as TAiProject["aiProject"],
+        }),
+      );
+
+      expect(await store.changeActiveSkillRooms({ added: [], removed: ["12"] })).toBe(false);
+      expect(toastr.warning).toHaveBeenCalledWith("You don't have enough permission");
+      expect(store.activeProject?.aiProject.instructionsRooms.map((room) => room.id)).toEqual([12]);
+    });
+
+    it("saves a Skill sets change of an agent picked in the chat panel from the agent as the server has it", async () => {
+      const store = createStore();
+      const picked = { ...presets, activePreset: { id: "7" } };
+      const panelStore = new AiProjectsStore(picked as unknown as AiPresetsStore, userStore);
+      api.getAiProject.mockResolvedValueOnce(project(7));
+      api.updateAiProject.mockResolvedValueOnce(
+        project(7, "Project 7", {
+          aiProject: { ...project(7).aiProject, instructionsRooms: [] } as TAiProject["aiProject"],
+        }),
+      );
+
+      expect(await panelStore.changeSkillRooms(7, { added: [], removed: ["12"] })).toBe(true);
+      expect(api.getAiProject).toHaveBeenCalledWith(7);
+      expect(api.updateAiProject.mock.calls[0][1].aiProject.instructionsRoomIds).toEqual([]);
+      // The picked agent follows the saved one.
+      expect(presets.setActivePreset).toHaveBeenLastCalledWith(expect.objectContaining({ id: "7", contextRooms: [] }));
+
+      // An agent the user may not change is not saved, nor one that cannot be read.
+      api.getAiProject.mockResolvedValueOnce(
+        project(8, "Project 8", { security: { Read: true } } as Partial<TAiProject>),
+      );
+      expect(await store.changeSkillRooms(8, { added: [], removed: ["12"] })).toBe(false);
+      api.getAiProject.mockRejectedValueOnce(new Error("gone"));
+      expect(await store.changeSkillRooms(9, { added: [], removed: ["12"] })).toBe(false);
+      expect(toastr.error).toHaveBeenCalled();
+      expect(api.updateAiProject).toHaveBeenCalledTimes(1);
     });
 
     it("drops the uploaded logo after an update that removed it", async () => {
@@ -285,6 +455,7 @@ describe("AiProjectsStore", () => {
       await store.changeOwner(project(1), "u2", true);
       expect(filesApi.setFileOwner).toHaveBeenCalledWith("u2", [1]);
       expect(roomsApi.updateRoomMemberRole).not.toHaveBeenCalled();
+      expect(presets.fetchPresets).not.toHaveBeenCalled();
       expect(store.activeProject?.title).toBe("Handed over");
 
       await store.changeOwner(project(1), "u3", false);
@@ -292,6 +463,8 @@ describe("AiProjectsStore", () => {
         invitations: [{ id: "me", access: expect.anything() }],
       });
       expect(store.activeProject).toBeNull();
+      // The left project leaves the sidebar's agents.
+      expect(presets.fetchPresets).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -314,7 +487,7 @@ describe("AiProjectsStore", () => {
       const store = createStore();
 
       await store.openEditDialogById(5);
-      expect(api.getAiProject).toHaveBeenCalledWith(5);
+      expect(api.getAiProject).toHaveBeenCalledWith(5, { requireModel: true });
       expect(store.projectDialog).toEqual({ mode: "edit", project: project(5) });
 
       await store.openProject(project(1));
@@ -327,6 +500,62 @@ describe("AiProjectsStore", () => {
       expect(toastr.error).toHaveBeenCalledWith("no");
     });
 
+    it("keeps the edit form on the project it opened while the project changes elsewhere", async () => {
+      const store = createStore();
+      await store.openProject(project(1));
+      store.openEditDialog(project(1));
+      const elsewhere = project(1, "Renamed elsewhere");
+      api.refreshAiProjectSettings.mockResolvedValue(elsewhere);
+
+      await store.refreshActiveSettings();
+
+      expect(store.activeProject?.title).toBe("Renamed elsewhere");
+      expect(store.projectDialog).toEqual({ mode: "edit", project: project(1) });
+    });
+
+    it("shows the new owner in the open form, keeping what it edits", async () => {
+      const store = createStore();
+      store.openEditDialog(project(1));
+      api.getAiProject.mockResolvedValue(
+        project(1, "Renamed elsewhere", { createdBy: { id: "u2" }, access: 9 } as Partial<TAiProject>),
+      );
+
+      await store.changeOwner(project(1), "u2", true);
+
+      const form = store.projectDialog?.mode === "edit" ? store.projectDialog.project : null;
+      expect(form?.createdBy).toEqual({ id: "u2" });
+      expect(form?.access).toBe(9);
+      expect(form?.title).toBe("Project 1");
+    });
+
+    it("reads a project whose model could not be read before the form opens on it", async () => {
+      const unread = project(1, "Project 1", {
+        aiProject: { ...project(1).aiProject, profile: null, modelUnread: true },
+      });
+      api.getAiProject.mockResolvedValueOnce(project(1));
+      const store = createStore();
+
+      store.openEditDialog(unread);
+      expect(store.projectDialog).toBeNull();
+      await vi.waitFor(() => expect(store.projectDialog).toEqual({ mode: "edit", project: project(1) }));
+      expect(api.getAiProject).toHaveBeenCalledWith(1, { requireModel: true });
+    });
+
+    it("opens no form when the model still cannot be read", async () => {
+      const unread = project(1, "Project 1", {
+        aiProject: { ...project(1).aiProject, profile: null, modelUnread: true },
+      });
+      const store = createStore();
+      await store.openProject(unread);
+      api.getAiProject.mockRejectedValueOnce(new Error("model refused"));
+
+      await store.openEditDialogById(1);
+
+      expect(api.getAiProject).toHaveBeenCalledWith(1, { requireModel: true });
+      expect(toastr.error).toHaveBeenCalledWith("model refused");
+      expect(store.projectDialog).toBeNull();
+    });
+
     it("keeps the edit form on the project as the server has it after a save", async () => {
       const store = createStore();
       store.openEditDialog(project(1));
@@ -336,39 +565,44 @@ describe("AiProjectsStore", () => {
       await store.updateProject(1, { title: "Renamed" } as never);
 
       expect(store.projectDialog).toEqual({ mode: "edit", project: updated });
+      // The views that read the project themselves are told it moved.
+      expect(store.projectRevisions[1]).toBe(1);
     });
   });
 
-  describe("retryKnowledgeFile", () => {
-    const knowledge = () => [
-      { id: 1, title: "a.docx", vectorizationStatus: VectorizationStatus.Failed },
-      { id: 2, title: "b.docx", vectorizationStatus: VectorizationStatus.Completed },
-    ];
-
-    it("queues the file again, shown in progress at once", async () => {
+  describe("the portal's chat model", () => {
+    it("is read once for the cards of agents without their own", async () => {
+      api.getDefaultChatModelName.mockResolvedValue("GLM 5.3 Flash");
       const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockResolvedValue(undefined);
-
-      await store.retryKnowledgeFile(30, 1);
-
-      expect(aiApi.retryVectorization).toHaveBeenCalledWith([1]);
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.InProgress);
+      await Promise.all([store.fetchDefaultModel(), store.fetchDefaultModel()]);
+      await store.fetchDefaultModel();
+      expect(store.defaultModelName).toBe("GLM 5.3 Flash");
+      expect(api.getDefaultChatModelName).toHaveBeenCalledTimes(1);
     });
 
-    it("puts the file back to failed when the request is refused", async () => {
+    it("is read again once the list is read again, showing the old one meanwhile", async () => {
+      api.getDefaultChatModelName.mockResolvedValue("GLM 5.3 Flash");
       const store = createStore();
-      await store.openProject(project(1));
-      api.getAiProjectKnowledgeFiles.mockResolvedValueOnce(knowledge());
-      await store.fetchKnowledgeFiles(30);
-      aiApi.retryVectorization.mockRejectedValue(new Error("busy"));
+      await store.fetchDefaultModel();
 
-      await store.retryKnowledgeFile(30, 1);
+      store.markAgentsListRead();
+      expect(store.defaultModelName).toBe("GLM 5.3 Flash");
+      api.getDefaultChatModelName.mockResolvedValue("Claude");
+      await store.fetchDefaultModel();
+      await store.fetchDefaultModel();
 
-      expect(store.knowledge[30][0].vectorizationStatus).toBe(VectorizationStatus.Failed);
-      expect(toastr.error).toHaveBeenCalledWith("busy");
+      expect(api.getDefaultChatModelName).toHaveBeenCalledTimes(2);
+      expect(store.defaultModelName).toBe("Claude");
+    });
+
+    it("is tried again by the next card when none was found", async () => {
+      api.getDefaultChatModelName.mockResolvedValueOnce(null).mockResolvedValueOnce("GLM 5.3 Flash");
+      const store = createStore();
+      await store.fetchDefaultModel();
+      expect(store.defaultModelName).toBeNull();
+
+      await store.fetchDefaultModel();
+      expect(store.defaultModelName).toBe("GLM 5.3 Flash");
     });
   });
 });

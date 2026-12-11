@@ -51,7 +51,13 @@ import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 import { FolderType } from "@docspace/shared/enums";
 
-import { openShareTab } from "SRC_DIR/helpers/info-panel";
+import { openMembersTab, openShareTab } from "SRC_DIR/helpers/info-panel";
+import {
+  canManagePrivateLinks,
+  canManagePrivateRoomLinks,
+} from "@docspace/shared/services/private-room/private-links";
+import { getUseInChatSkillSet } from "SRC_DIR/helpers/skillSetChat";
+import { getUseInChatKnowledgeBase } from "SRC_DIR/helpers/knowledgeBaseChat";
 
 export default function withQuickButtons(WrappedComponent) {
   class WithQuickButtons extends React.Component {
@@ -181,6 +187,29 @@ export default function withQuickButtons(WrappedComponent) {
       retryVectorization([item]);
     };
 
+    // A skill set, the set of a skill, or a knowledge base put to use in a
+    // new chat.
+    getUseInChatRoom = () => {
+      const {
+        item,
+        isArchiveFolder,
+        canUseAiChat,
+        openFolder,
+        vectorizationEnabled,
+      } = this.props;
+      if (!canUseAiChat || isArchiveFolder) return null;
+      return (
+        getUseInChatSkillSet(item, openFolder) ??
+        getUseInChatKnowledgeBase(item, vectorizationEnabled)
+      );
+    };
+
+    onUseInChat = () => {
+      const { requestUseInChat } = this.props;
+      const room = this.getUseInChatRoom();
+      if (room) requestUseInChat(room);
+    };
+
     openShareTab = () => {
       const {
         item,
@@ -194,6 +223,45 @@ export default function withQuickButtons(WrappedComponent) {
       resetSelections();
       setBufferSelection(item);
       openShareTab();
+    };
+
+    // The links of a private room are in its Members tab, those of a file
+    // or a folder in the Share tab.
+    openPrivateLinks = () => {
+      const {
+        item,
+        setBufferSelection,
+        resetSelections,
+        showForcedInfoPanelLoader,
+      } = this.props;
+
+      showForcedInfoPanelLoader(item.id);
+
+      resetSelections();
+      setBufferSelection(item);
+      if (item.isRoom) openMembersTab();
+      else openShareTab();
+    };
+
+    // Spec: private-rooms/room-membership, "A private item shows its active links".
+    // The count comes only to who manages the links of the room, and counts
+    // the links of the entry that still work.
+    getPrivateLinksCount = () => {
+      const { item, isPrivacyFolder, openRoom, privateRoomLinks } = this.props;
+      if (!privateRoomLinks) return 0;
+      // Spec: private-rooms/room-membership, "No link mark on a file or a folder of an archived private room"
+      if (!item.isRoom && item.rootFolderType === FolderType.Archive) return 0;
+      if (typeof item.externalLinksCount === "number") {
+        return item.externalLinksCount;
+      }
+      // A server that answers no count: the entry tells only that it holds
+      // a link, and the room who manages it.
+      if (!item.shared) return 0;
+      const manages = item.isRoom
+        ? canManagePrivateRoomLinks(item)
+        : (item.encrypted === true || isPrivacyFolder) &&
+          canManagePrivateLinks(openRoom);
+      return manages ? undefined : 0;
     };
 
     render() {
@@ -245,6 +313,15 @@ export default function withQuickButtons(WrappedComponent) {
           onRetryVectorization={this.onRetryVectorization}
           isTrashFolder={isTrashFolder}
           openShareTab={this.openShareTab}
+          onOpenPrivateLinks={
+            this.getPrivateLinksCount() === 0
+              ? undefined
+              : this.openPrivateLinks
+          }
+          privateLinksCount={this.getPrivateLinksCount()}
+          onUseInChat={
+            this.getUseInChatRoom() ? this.onUseInChat : undefined
+          }
         />
       );
 
@@ -271,6 +348,9 @@ export default function withQuickButtons(WrappedComponent) {
       contextOptionsStore,
       selectedFolderStore,
       filesSettingsStore,
+      aiPresetsStore,
+      userStore,
+      currentTariffStatusStore,
     }) => {
       const {
         setFavoriteAction,
@@ -285,6 +365,7 @@ export default function withQuickButtons(WrappedComponent) {
         isTemplatesFolder,
         isTrashFolder,
         isRecentFolder,
+        isPrivacyFolder,
       } = treeFoldersStore;
 
       const { isIndexEditingMode } = indexingStore;
@@ -326,6 +407,32 @@ export default function withQuickButtons(WrappedComponent) {
         isTrashFolder,
         showForcedInfoPanelLoader,
         isLinkBlockedByAdmin: filesSettingsStore.isLinkBlockedByAdmin,
+        privateRoomLinks: filesSettingsStore.privateRoomLinks,
+        isPrivacyFolder,
+        // The room that is open, whose right decides the links of its items.
+        // shortcut: inside a subfolder the room is known only once the info
+        // panel has read it, so the mark of a nested item appears then;
+        // upgrade when the open folder carries the rights of its room.
+        openRoom: selectedFolderStore.isRoom
+          ? selectedFolderStore
+          : infoPanelStore.infoPanelRoom,
+        // Who may use the AI chat, as Shell decides it (`canUseAi`).
+        canUseAiChat:
+          authStore.isAuthenticated &&
+          !userStore?.user?.isVisitor &&
+          !currentTariffStatusStore?.isNotPaidPeriod &&
+          !!settingsStore.aiServicesEnabled,
+        // The open folder, which tells a skill of a skill set.
+        openFolder: {
+          id: selectedFolderStore.id,
+          title: selectedFolderStore.title,
+          roomType: selectedFolderStore.roomType,
+          parentRoomType: selectedFolderStore.parentRoomType,
+        },
+        requestUseInChat: aiPresetsStore.requestUseInChat,
+        // Knowledge bases are put to use only while vectorization is on.
+        vectorizationEnabled:
+          settingsStore.aiConfig?.vectorizationEnabled !== false,
       };
     },
   )(observer(WithQuickButtons));

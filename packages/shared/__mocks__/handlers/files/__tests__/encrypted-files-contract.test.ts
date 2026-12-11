@@ -458,6 +458,42 @@ describe("encryptedFiles mock — GET /files/file/{fileId}/publickeys (mirrors S
     expect(body.response[0].privateKeyEnc).toBe("ENC-A");
     expect(body.response[1]).not.toHaveProperty("privateKeyEnc");
   });
+
+  const key = (userId: string, id: string) => ({
+    id,
+    userId,
+    publicKey: `PK-${id}`,
+    privateKeyEnc: "",
+    date: "",
+    cryptoEngineId: "",
+  });
+  const userIdsOf = async (fileId: number) =>
+    (
+      (await (await fetch(PUBLIC_KEYS_URL(fileId))).json()) as {
+        response: Array<{ userId: string }>;
+      }
+    ).response
+      .map((k) => k.userId)
+      .sort();
+
+  it("Room owner who did not create the file", async () => {
+    handle.current!.setFiles([
+      { id: 9, title: "s.txt", encrypted: true, createdBy: BOB_ID },
+    ]);
+    handle.current!.setRoomUserKeys([key(ALICE_ID, "a"), key(BOB_ID, "b")]);
+
+    expect(await userIdsOf(9)).toEqual([ALICE_ID, BOB_ID].sort());
+  });
+
+  it("Creator who left the room", async () => {
+    const creatorId = "44444444-4444-4444-4444-444444444444";
+    handle.current!.setFiles([
+      { id: 10, title: "s.txt", encrypted: true, createdBy: creatorId },
+    ]);
+    handle.current!.setRoomUserKeys([key(ALICE_ID, "a"), key(BOB_ID, "b")]);
+
+    expect(await userIdsOf(10)).toEqual([ALICE_ID, BOB_ID].sort());
+  });
 });
 
 const CAROL_ID = "33333333-3333-3333-3333-333333333333";
@@ -504,6 +540,34 @@ describe("encryptedFiles mock — GET /privacyroom/{roomId}/access/missing (mirr
       },
       { id: 23, title: "plain.txt", encrypted: false, fileKeys: [] },
     ]);
+  });
+
+  it("Link among the missing wraps, and a wrap stored for it", async () => {
+    const LINK_ID = "44444444-4444-4444-8444-444444444444";
+    handle.current!.setLinks([{ id: LINK_ID, fileIds: [21] }]);
+
+    const before = await ask(ROOM_ID);
+    expect(before.body.response).toContainEqual({
+      userId: LINK_ID,
+      fileIds: [21],
+      isLink: true,
+    });
+
+    const put = (fileId: number) =>
+      fetch(FILE_ACCESS_URL(fileId), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify([
+          { userId: LINK_ID, publicKeyId: LINK_ID, privateKeyEnc: "l" },
+        ]),
+      }).then((res) => res.json());
+
+    // Wrap for a link that does not cover the file
+    expect((await put(22)).response.skippedUserIds).toEqual([LINK_ID]);
+    expect((await put(21)).response.skippedUserIds).toEqual([]);
+
+    const after = await ask(ROOM_ID, LINK_ID);
+    expect(after.body.response).toEqual([]);
   });
 
   it("Member without a key on one file", async () => {
@@ -619,6 +683,23 @@ describe("encryptedFiles mock — POST /files/owner (mirrors SecurityController.
 
     // The owner is handed the room untouched, so a repeat is safe.
     expect((await transfer(BOB_ID)).status).toBe(200);
+  });
+
+  it("Administrator who is a member", async () => {
+    handle.current!.setCurrentUserId(BOB_ID);
+    handle.current!.setOwnerChangers([ALICE_ID, BOB_ID]);
+    handle.current!.setFileKeys(21, [aliceEntry, bobEntry]);
+    handle.current!.setFileKeys(22, [aliceEntry, bobEntry]);
+
+    expect((await transfer(BOB_ID)).status).toBe(200);
+  });
+
+  it("Administrator outside the room", async () => {
+    handle.current!.setCurrentUserId(CAROL_ID);
+    handle.current!.setOwnerChangers([ALICE_ID]);
+
+    expect((await transfer(BOB_ID)).status).toBe(403);
+    expect(await creatorOf(21)).toBe(ALICE_ID);
   });
 
   it("New owner without keys", async () => {
@@ -781,7 +862,7 @@ describe("encryptedFiles mock — the copy right (mirrors FileSecurity.FilterEnt
       security: {
         Read: true,
         Download: true,
-        ReadHistory: true,
+        ReadHistory: false,
         Copy: false,
         Edit: false,
         Rename: false,
@@ -808,6 +889,191 @@ describe("encryptedFiles mock — the copy right (mirrors FileSecurity.FilterEnt
       title: "Archive",
       folderType: 20,
     });
+  });
+});
+
+describe("encryptedFiles mock — the room owner's rights and the versions (mirrors FileSecurity.FilterEntryAsync and FileDto)", () => {
+  type Listing = {
+    response: {
+      files: (Record<string, unknown> & {
+        security: Record<string, boolean>;
+      })[];
+    };
+  };
+  const list = async (roomId: number) =>
+    (await (
+      await fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/files/${roomId}`)
+    ).json()) as Listing;
+  const seed = { id: 1, title: "secret.docx", encrypted: true, fileKeys: [] };
+
+  const WITHHELD = {
+    Rename: false,
+    ReadHistory: false,
+    EditHistory: false,
+    Lock: false,
+    CopyLink: false,
+    CustomFilter: false,
+    SubmitToFormGallery: false,
+  };
+
+  it("Spreadsheet in an active private room", async () => {
+    handle.current!.setFiles([{ ...seed, title: "secret.xlsx" }]);
+
+    const { files } = (await list(ROOM_ID)).response;
+
+    expect(files[0].security).toMatchObject({
+      ...WITHHELD,
+      Comment: true,
+      Review: true,
+    });
+  });
+
+  it("File in an archived private room", async () => {
+    archivedHandle.current!.setFiles([seed]);
+
+    const { files } = (await list(ARCHIVED_ROOM_ID)).response;
+
+    expect(files[0].security).toMatchObject({
+      ...WITHHELD,
+      Comment: false,
+      Review: false,
+    });
+  });
+
+  it("keeps the rights of a file stored in the clear in a private room", async () => {
+    handle.current!.setFiles([{ ...seed, encrypted: false }]);
+
+    const { files } = (await list(ROOM_ID)).response;
+
+    expect(files[0].security).toMatchObject({
+      Rename: true,
+      ReadHistory: true,
+      Lock: true,
+      CopyLink: true,
+    });
+  });
+
+  const rightsOf = async (
+    title: string,
+    roomId = ROOM_ID,
+    bytes?: Uint8Array,
+  ) => {
+    const target = roomId === ROOM_ID ? handle : archivedHandle;
+    target.current!.setFiles([{ ...seed, title, bytes }]);
+    return (await list(roomId)).response.files[0].security;
+  };
+  /** A DSE3 header start: magic, version, reserved byte, flags. */
+  const dse3 = (flags: number) =>
+    new Uint8Array([0x44, 0x53, 0x45, 0x33, 2, 0, flags, 0]);
+
+  it("Owner rights on a spreadsheet", async () => {
+    expect(await rightsOf("secret.xlsx")).toMatchObject({
+      Comment: true,
+      Review: true,
+      CustomFilter: false,
+      EditHistory: false,
+      SubmitToFormGallery: false,
+      FillForms: false,
+      StartFilling: false,
+      FillingStatus: false,
+      ResetFilling: false,
+      StopFilling: false,
+      OpenForm: false,
+      AskAi: false,
+      Convert: false,
+      Embed: false,
+      Vectorization: false,
+    });
+  });
+
+  it("Owner rights on a PDF", async () => {
+    expect(await rightsOf("secret.pdf", ROOM_ID, dse3(0))).toMatchObject({
+      OpenForm: true,
+      FillForms: false,
+      SubmitToFormGallery: false,
+    });
+  });
+
+  it("Owner rights on a PDF form", async () => {
+    expect(await rightsOf("secret.pdf", ROOM_ID, dse3(0x02))).toMatchObject({
+      OpenForm: true,
+      FillForms: false,
+      SubmitToFormGallery: false,
+    });
+  });
+
+  it("Owner rights on an image", async () => {
+    expect(await rightsOf("secret.png")).toMatchObject({
+      Comment: true,
+      SubmitToFormGallery: false,
+      OpenForm: false,
+    });
+  });
+
+  it("Owner rights in an archived room", async () => {
+    expect(await rightsOf("secret.xlsx", ARCHIVED_ROOM_ID)).toMatchObject({
+      Comment: false,
+      Review: false,
+      CustomFilter: false,
+      EditHistory: false,
+      SubmitToFormGallery: false,
+      OpenForm: false,
+    });
+    expect(
+      await rightsOf("secret.pdf", ARCHIVED_ROOM_ID, dse3(0x02)),
+    ).toMatchObject({ SubmitToFormGallery: false, OpenForm: false });
+  });
+
+  it("Every right key is present", async () => {
+    const keys = Object.keys(await rightsOf("secret.docx")).sort();
+
+    expect(keys).toEqual(
+      [
+        "Read",
+        "Comment",
+        "FillForms",
+        "Review",
+        "Edit",
+        "Delete",
+        "CustomFilter",
+        "Rename",
+        "ReadHistory",
+        "Lock",
+        "EditHistory",
+        "Copy",
+        "Move",
+        "Duplicate",
+        "SubmitToFormGallery",
+        "Download",
+        "Convert",
+        "CreateRoomFrom",
+        "CopyLink",
+        "Embed",
+        "StartFilling",
+        "FillingStatus",
+        "ResetFilling",
+        "StopFilling",
+        "OpenForm",
+        "Vectorization",
+        "AskAi",
+      ].sort(),
+    );
+    expect(
+      Object.keys(await rightsOf("secret.docx", ARCHIVED_ROOM_ID)).sort(),
+    ).toEqual(keys);
+  });
+
+  it("Seeded version group", async () => {
+    handle.current!.setFiles([seed, { ...seed, id: 2, versionGroup: 3 }]);
+
+    const { files } = (await list(ROOM_ID)).response;
+
+    expect(
+      files.map((f) => [f.id, f.version, f.versionGroup]),
+    ).toEqual([
+      [1, 1, 1],
+      [2, 3, 3],
+    ]);
   });
 });
 
@@ -1674,7 +1940,7 @@ describe("encryptedFiles mock — moves inside a private room (mirrors Operation
 
     expect(status).toBe(403);
     expect(body.error.message).toBe(
-      "You don't have enough permission to move the folder",
+      "Access denied",
     );
   });
 
@@ -1686,7 +1952,7 @@ describe("encryptedFiles mock — moves inside a private room (mirrors Operation
 
     expect(status).toBe(403);
     expect(body.error.message).toBe(
-      "You don't have enough permission to move the folder",
+      "Access denied",
     );
   });
 
@@ -1800,6 +2066,20 @@ describe("encryptedFiles mock — GET /files/file/{fileId}/openedit (mirrors Edi
     expect(response.editorConfig.customization.mentionShare).toBe(true);
     expect(response.document.info.favorite).toBe(false);
     expect(response.file.encrypted).toBeUndefined();
+  });
+
+  it("AI tools hidden for an encrypted file", async () => {
+    const ai = async (fileId: number) =>
+      (
+        (await (await fetch(OPENEDIT_URL(fileId))).json()) as {
+          response: {
+            editorConfig: { customization: { ai: { disabled: boolean } } };
+          };
+        }
+      ).response.editorConfig.customization.ai;
+
+    expect(await ai(OPENEDIT_FILE_ID)).toEqual({ disabled: true });
+    expect(await ai(ORDINARY_FILE_ID)).toEqual({ disabled: false });
   });
 
   it("answers 404 for an unknown file", async () => {

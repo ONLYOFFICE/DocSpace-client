@@ -33,7 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import React from "react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -56,6 +63,7 @@ const mocks = vi.hoisted(() => ({
   rewrapMissingFilesForMember: vi.fn(),
   addMembersToEncryptedRoom: vi.fn(),
   requireUnlock: vi.fn(),
+  getRoomEncryptionKeys: vi.fn(),
   toastr: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 
@@ -68,6 +76,11 @@ vi.mock("@docspace/shared/api", () => ({
   },
 }));
 
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRoomEncryptionKeys: mocks.getRoomEncryptionKeys,
+}));
+
 vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
   rewrapMissingFilesForMember: mocks.rewrapMissingFilesForMember,
   addMembersToEncryptedRoom: mocks.addMembersToEncryptedRoom,
@@ -75,6 +88,7 @@ vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
 
 vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
   requireUnlock: mocks.requireUnlock,
+  SecretStorage: { hasUnlocked: () => false },
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -90,8 +104,10 @@ vi.mock("@docspace/shared/components/share/sub-components/User", () => ({
     user,
     isAccessPending,
     onRetryAccess,
+    hasNoKey,
   }: {
     user: { id: string };
+    hasNoKey?: boolean;
     isAccessPending?: boolean;
     onRetryAccess?: () => Promise<void>;
   }) => (
@@ -99,6 +115,7 @@ vi.mock("@docspace/shared/components/share/sub-components/User", () => ({
       {isAccessPending ? (
         <span data-testid={`member_${user.id}_pending`} />
       ) : null}
+      {hasNoKey ? <span data-testid={`member_${user.id}_no_key`} /> : null}
       {onRetryAccess ? (
         <button
           type="button"
@@ -141,6 +158,24 @@ const members = (): TInfoPanelMembers =>
 const renderMembersOf = (room: TRoom, list = members()) => {
   const setSecondaryProgressBarData = vi.fn();
 
+  let show: (next: { shown: TInfoPanelMembers; total: number }) => void =
+    () => {};
+  const Host = () => {
+    const [props, setProps] = React.useState({ shown: list, total: 2 });
+    show = setProps;
+    return (
+      <Members
+        members={props.shown}
+        total={props.total}
+        searchValue=""
+        isFirstLoading={false}
+        fetchMoreMembers={vi.fn(async () => {})}
+        changeUserRole={vi.fn(async () => {})}
+        scrollToTop={vi.fn()}
+      />
+    );
+  };
+
   render(
     <Provider
       userStore={{ user: { id: "admin" } }}
@@ -163,6 +198,7 @@ const renderMembersOf = (room: TRoom, list = members()) => {
         isArchiveFolderRoot: false,
         isAIAgentsFolderRoot: false,
       }}
+      filesSettingsStore={{ privateRoomLinks: true }}
       dialogsStore={{
         setTemplateAccessSettingsVisible: vi.fn(),
         setEditMembersGroup: vi.fn(),
@@ -181,26 +217,89 @@ const renderMembersOf = (room: TRoom, list = members()) => {
         secondaryProgressDataStore: { setSecondaryProgressBarData },
       }}
     >
-      <Members
-        members={list}
-        total={2}
-        searchValue=""
-        isFirstLoading={false}
-        fetchMoreMembers={vi.fn(async () => {})}
-        changeUserRole={vi.fn(async () => {})}
-        scrollToTop={vi.fn()}
-      />
+      <Host />
     </Provider>,
   );
 
-  return { setSecondaryProgressBarData };
+  return {
+    setSecondaryProgressBarData,
+    rerenderWith: (shown: TInfoPanelMembers, total: number) =>
+      act(() => show({ shown, total })),
+  };
 };
 
 const recordBob = (missingFileIds: number[] | "all") =>
   pendingAccessStore.record({ roomId: 14, userId: "bob", missingFileIds });
 
+// Spec: private-rooms/room-membership, "A member without a key is marked in the members list"
+describe("A member without a key is marked in the members list", () => {
+  const privateRoom = () => listItemOf(privateRoomDto({ id: 14 })) as TRoom;
+
+  it("Member who reset the key, Member with a key", async () => {
+    mocks.getRoomEncryptionKeys.mockResolvedValue([
+      { userId: "admin", publicKey: "a" },
+      { userId: "bob", publicKey: "link", isLink: true },
+    ]);
+    renderMembersOf(privateRoom());
+
+    expect(await screen.findByTestId("member_bob_no_key")).toBeInTheDocument();
+    expect(screen.queryByTestId("member_admin_no_key")).toBeNull();
+    expect(mocks.getRoomEncryptionKeys).toHaveBeenCalledWith(14);
+  });
+
+  it("Key list not read", async () => {
+    mocks.getRoomEncryptionKeys.mockRejectedValue(new Error("403"));
+    renderMembersOf(privateRoom());
+
+    await waitFor(() => expect(mocks.getRoomEncryptionKeys).toHaveBeenCalled());
+    expect(screen.queryByTestId("member_bob_no_key")).toBeNull();
+    expect(mocks.toastr.error).not.toHaveBeenCalled();
+  });
+
+  it("Member invited while the list is open", async () => {
+    mocks.getRoomEncryptionKeys.mockResolvedValue([
+      { userId: "admin", isLink: false },
+      { userId: "bob", isLink: false },
+    ]);
+    const { rerenderWith } = renderMembersOf(privateRoom());
+    await waitFor(() =>
+      expect(mocks.getRoomEncryptionKeys).toHaveBeenCalledTimes(1),
+    );
+
+    mocks.getRoomEncryptionKeys.mockResolvedValue([
+      { userId: "admin", isLink: false },
+      { userId: "bob", isLink: false },
+      { userId: "carol", isLink: false },
+    ]);
+    const withCarol = members();
+    withCarol.users.push({
+      id: "carol",
+      displayName: "carol tester",
+      email: "carol@example.com",
+      access: ShareAccessRights.Editing,
+      canEditAccess: true,
+    } as unknown as TInfoPanelMembers["users"][number]);
+    rerenderWith(withCarol, 3);
+
+    await waitFor(() =>
+      expect(mocks.getRoomEncryptionKeys).toHaveBeenCalledTimes(2),
+    );
+    await waitFor(() =>
+      expect(screen.queryByTestId("member_carol_no_key")).toBeNull(),
+    );
+  });
+
+  it("Room that is not private", () => {
+    renderMembersOf(listItemOf(roomDto({ id: 15 })) as TRoom);
+
+    expect(mocks.getRoomEncryptionKeys).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("member_bob_no_key")).toBeNull();
+  });
+});
+
 describe("Pending access in the Members view", () => {
   beforeEach(() => {
+    mocks.getRoomEncryptionKeys.mockResolvedValue([]);
     mocks.requireUnlock.mockImplementation(async () => identity);
   });
 

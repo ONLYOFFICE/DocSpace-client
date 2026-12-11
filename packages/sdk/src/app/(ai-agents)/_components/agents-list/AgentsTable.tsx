@@ -104,6 +104,7 @@ const cellTestId = () => SDK_TABLE_TEST_IDS.cell;
 
 const getColumns = (
   t: TFunction,
+  language: string,
   goToAgent: (id: TAgent["id"]) => void,
 ): DataTableColumn<TAgent>[] => [
   {
@@ -147,7 +148,7 @@ const getColumns = (
     cellTestId,
     cell: (agent) => (
       <Text fontSize="12px" fontWeight={600} truncate>
-        {formatCreated(agent.created)}
+        {formatCreated(agent.created, language)}
       </Text>
     ),
   },
@@ -222,10 +223,13 @@ const AgentsTable = ({
   agents: TAgent[];
   goToAgent: (id: TAgent["id"]) => void;
 }) => {
-  const { t } = useTranslation(["Common", "Files"]);
+  const { t, i18n } = useTranslation(["Common", "Files"]);
   const { user } = useAgentsUserStore();
 
-  const columns = React.useMemo(() => getColumns(t, goToAgent), [t, goToAgent]);
+  const columns = React.useMemo(
+    () => getColumns(t, i18n.language, goToAgent),
+    [t, i18n.language, goToAgent],
+  );
 
   const widthStorage = React.useMemo(
     () =>

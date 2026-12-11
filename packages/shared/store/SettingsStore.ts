@@ -200,6 +200,10 @@ class SettingsStore {
     uploadDomain: "",
   };
 
+  // The mobile app a document can be handed to; the editor offers it only when
+  // all three fields are set.
+  deepLink: Nullable<TSettings["deepLink"]> = null;
+
   logoUrl: Nullable<ILogo> = null;
 
   isDesktopClient = isDesktopEditors;
@@ -287,7 +291,11 @@ class SettingsStore {
 
   enablePlugins = false;
 
-  pluginOptions = { upload: false, delete: false };
+  pluginOptions = {
+    upload: false,
+    delete: false,
+    personal: false,
+  };
 
   domainValidator: TDomainValidator | null = null;
 
@@ -1000,6 +1008,16 @@ class SettingsStore {
       : this.helpCenterDomain;
   }
 
+  /**
+   * Help article about private rooms. Empty until the resources carry the
+   * entry: the bare help-center domain explains nothing about them.
+   */
+  get privateRoomsHelpUrl() {
+    return this.helpCenterDomain && this.helpCenterEntries?.privaterooms
+      ? `${this.helpCenterDomain}${this.helpCenterEntries.privaterooms}`
+      : undefined;
+  }
+
   get templateGalleryAvailable() {
     return !!(this.formGallery && this.formGallery.domain !== "");
   }
@@ -1136,6 +1154,7 @@ class SettingsStore {
       this.pluginOptions = {
         upload: origSettings.plugins.upload,
         delete: origSettings.plugins.delete,
+        personal: !!origSettings.plugins.personal,
       };
     }
 

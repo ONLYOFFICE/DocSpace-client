@@ -66,8 +66,9 @@ import type {
   TMetadataAIFillResult,
   TMetadataAIGenerateRequest,
   TMetadataAIGenerateResult,
-  TGenerateSkillRequest,
-  TGenerateSkillResult,
+  TCreateSkillRequest,
+  TCreateSkillResult,
+  TDocumentAgentSettings,
   TByokKey,
   TByokProvider,
 } from "./types";
@@ -81,6 +82,9 @@ const baseUrl = "/ai";
 // fire one (Bug 83181). Callers that self-toast skip it for 403 via this check.
 const isForbiddenError = (e: unknown): boolean =>
   (e as { response?: { status?: number } })?.response?.status === 403;
+
+const isNotFoundError = (e: unknown): boolean =>
+  (e as { response?: { status?: number } })?.response?.status === 404;
 
 const getAuthHeaders = async (): Promise<Record<string, string>> => {
   if (typeof window === "undefined") return {};
@@ -108,7 +112,7 @@ const getAuthHeaders = async (): Promise<Record<string, string>> => {
   return {};
 };
 
-const authFetch = async (
+export const authFetch = async (
   url: string,
   init: RequestInit = {},
 ): Promise<Response> => {
@@ -175,6 +179,37 @@ export const getKnowledgeConfig = async () => {
     console.log(e);
     if (!isForbiddenError(e)) toastr.error(e as string);
   }
+};
+
+// The document agent's tenant settings, kept by the AI service and reached
+// through the chat service's `/ai/document-agent/settings`. A profile or a
+// log folder that no longer exists comes back as null. A 403 (AI switched
+// off, a guest) and a 404 (a chat service without the route) leave the
+// caller on its defaults, with no toast.
+export const getDocumentAgentSettings = async () => {
+  try {
+    const res = await request({
+      method: "get",
+      url: `${baseUrl}/document-agent/settings`,
+    });
+
+    return res as TDocumentAgentSettings;
+  } catch (e) {
+    console.log(e);
+    if (!isForbiddenError(e) && !isNotFoundError(e)) toastr.error(e as string);
+  }
+};
+
+export const updateDocumentAgentSettings = async (
+  settings: TDocumentAgentSettings,
+) => {
+  const res = await request({
+    method: "put",
+    url: `${baseUrl}/document-agent/settings`,
+    data: settings,
+  });
+
+  return res as TDocumentAgentSettings;
 };
 
 export const updateKnowledgeConfig = async (
@@ -562,18 +597,18 @@ export const generateMetadataWithAI = (
   signal?: AbortSignal,
 ) => postMetadataAI<TMetadataAIGenerateResult>("generate", data, signal);
 
-/** Write a skill with AI for an Instructions room; the caller saves it after review. */
-export const generateSkillWithAI = async (
-  data: TGenerateSkillRequest,
-  signal?: AbortSignal,
-) => {
-  const response = await authFetch(`/api/2.0/ai/skills/generate`, {
+/**
+ * Create a skill in an Instructions room from the skill template. The AI
+ * service checks the title and that the folder is an Instructions room, and
+ * saves the file as `<title>.md`.
+ */
+export const createSkill = async (data: TCreateSkillRequest) => {
+  const response = await authFetch(`/api/2.0/ai/skills/create`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
-    signal,
   });
 
   const body = await response.json().catch(() => null);
@@ -581,10 +616,8 @@ export const generateSkillWithAI = async (
   if (!response.ok) {
     throw Object.assign(new Error(body?.error ?? response.statusText), {
       status: response.status,
-      code: body?.code,
-      providerMessage: body?.providerMessage,
     });
   }
 
-  return body as TGenerateSkillResult;
+  return body as TCreateSkillResult;
 };

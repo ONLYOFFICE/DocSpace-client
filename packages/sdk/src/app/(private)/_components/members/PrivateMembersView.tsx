@@ -47,6 +47,8 @@ import api from "@docspace/shared/api";
 import type { RoomMember, TGetRoomMembers } from "@docspace/shared/api/rooms/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { EmployeeActivationStatus } from "@docspace/shared/enums";
+import { getRoomEncryptionKeys } from "@docspace/shared/api/privacy";
+import { loadPendingAccess } from "@docspace/shared/services/private-room/room-member-flows";
 import {
   getUserType,
   getUserTypeTranslation,
@@ -60,6 +62,7 @@ import MembersEmptyContainer from "@/app/(docspace)/_components/info-panel/views
 import PrivateMemberUser from "./PrivateMemberUser";
 import {
   classifyMembers,
+  isListedMember,
   USERS_ONLY,
   type MemberSectionKey,
 } from "./PrivateMembersView.utils";
@@ -91,6 +94,8 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
   const [total, setTotal] = React.useState(0);
   const [isLoading, setIsLoading] = React.useState(true);
   const [isLoadingMore, setIsLoadingMore] = React.useState(false);
+  // The users the room's key list holds a key of; null while it is not read.
+  const [keyHolders, setKeyHolders] = React.useState<Set<string> | null>(null);
   // Bumped after an internal mutation (e.g. role change) to trigger a reload.
   const [internalRefreshKey, setInternalRefreshKey] = React.useState(0);
 
@@ -118,6 +123,19 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
   React.useEffect(() => {
     const controller = new AbortController();
     setIsLoading(true);
+    // Spec: private-rooms/sdk-surface, "Pending access in the SDK members list"
+    if (canInvite || canEditMembers) loadPendingAccess(roomId);
+    // Spec: private-rooms/sdk-surface, "SDK marks a member without a key in the members list"
+    getRoomEncryptionKeys(roomId)
+      .then((keys) => {
+        if (controller.signal.aborted) return;
+        setKeyHolders(
+          new Set(keys.filter((k) => !k.isLink).map((k) => k.userId)),
+        );
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setKeyHolders(null);
+      });
     fetchMembers(0, controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return;
@@ -129,7 +147,14 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
         if (!controller.signal.aborted) setIsLoading(false);
       });
     return () => controller.abort();
-  }, [fetchMembers, refreshKey, internalRefreshKey]);
+  }, [
+    fetchMembers,
+    refreshKey,
+    internalRefreshKey,
+    roomId,
+    canInvite,
+    canEditMembers,
+  ]);
 
   const handleLoadMore = React.useCallback(async () => {
     setIsLoadingMore(true);
@@ -157,9 +182,12 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
     );
   }
 
+  // The next page and Show more count the raw page; the list shows only
+  // members the grouped view lists, in a search too.
   const hasMore = members.length < total;
   const isSearching = !!filterValue?.trim();
-  const sections = classifyMembers(members);
+  const listed = members.filter(isListedMember);
+  const sections = classifyMembers(listed);
 
   const sectionTitle = (key: MemberSectionKey): string => {
     switch (key) {
@@ -215,6 +243,9 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
           canInvite={canInvite}
           isOwner={member.isOwner}
           isGroup={isGroup}
+          hasNoKey={
+            keyHolders !== null && !isGroup && !keyHolders.has(user.id)
+          }
           restrictPaidRoles={restrictPaidRoles}
           onRemoved={() => handleMemberRemoved(user.id)}
           onRoleChanged={handleRoleChanged}
@@ -227,7 +258,7 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
     <div className={styles.root}>
       <ul className={styles.list}>
         {isSearching
-          ? members.map(renderMember)
+          ? listed.map(renderMember)
           : sections.map((section) =>
               section.members.length === 0 ? null : (
                 <React.Fragment key={section.key}>
@@ -259,7 +290,7 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
         />
       ) : null}
 
-      {members.length === 0 ? <MembersEmptyContainer /> : null}
+      {listed.length === 0 ? <MembersEmptyContainer /> : null}
     </div>
   );
 };

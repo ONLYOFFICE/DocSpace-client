@@ -1,0 +1,29 @@
+{
+  "key_path": "AgentsPinLimitMessage",
+  "content": "You can't pin more than 10 agents to the top. Unpin some that are currently pinned.",
+  "content_en_sha1_hash": "f70231d9041a4ff26a30c1f49c9c128738a66104",
+  "created_at": "2026-12-02T08:45:35.963Z",
+  "updated_at": "2026-12-02T08:49:35.724Z",
+  "comment": {
+    "text": "Error toast shown when the user tries to pin another agent (an AI agent, listed like a room) to the top of the agents list after 10 are already pinned; the agent counterpart of the rooms pin-limit message. Two sentences: the limit, then an imperative suggestion to unpin some of the currently pinned agents.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T08:49:35.724Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/store/filesActionsStore/helpers.ts",
+      "line_number": 191,
+      "context": "if (isError) {\n // Pinned agents have a limit of their own, so the notice names agents\n // when agents were being pinned (Bug 85600).\n toastr.error(\n ofAgents\n ? t(\"Common:AgentsPinLimitMessage\")\n : t(\"Common:RoomsPinLimitMessage\"),\n );\n }\n \n return;",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

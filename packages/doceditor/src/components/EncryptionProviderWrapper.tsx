@@ -36,7 +36,6 @@
 "use client";
 
 import React from "react";
-import { useTranslation } from "react-i18next";
 
 import {
   EncryptionProvider,
@@ -44,6 +43,7 @@ import {
 } from "@docspace/shared/context/encryption";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import { getEncryptionKeys } from "@docspace/shared/api/privacy";
+import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
@@ -74,7 +74,6 @@ const PassphraseUnlockAdapter = ({
   onCancel,
   onUnlocked,
 }: PassphraseDialogProps) => {
-  const { t } = useTranslation(["Common"]);
   const { userId, encryptionKeys, refreshKeysFromServer } = React.useContext(
     EncryptionKeysDataContext,
   );
@@ -105,7 +104,7 @@ const PassphraseUnlockAdapter = ({
       return;
     }
     onCancel();
-    window.location.href = "/profile/keys-management";
+    window.location.href = "/profile/encryption";
   };
 
   if (isRecovering) return recover.modals;
@@ -119,7 +118,6 @@ const PassphraseUnlockAdapter = ({
       onSubmit={onSubmit}
       onCancel={onCancel}
       onForgotPassphrase={handleForgotPassphrase}
-      submitLabel={t("Common:Confirm")}
       showRememberDevice
       onPasskeyUnlock={passkey.available ? passkey.unlock : undefined}
       isPasskeyUnlocking={passkey.isUnlocking}
@@ -127,10 +125,34 @@ const PassphraseUnlockAdapter = ({
   );
 };
 
+/**
+ * The caller's key set as `GET privacyroom/keys` answered it; null until it
+ * is read and after a failed read.
+ */
+/** The user and the way to read the key list again, for a flow that registers a key. */
+export const useEncryptionKeysData = () =>
+  React.useContext(EncryptionKeysDataContext);
+
+export const useLoadedEncryptionKeys = () =>
+  React.useContext(EncryptionKeysDataContext).encryptionKeys;
+
 export const EncryptionKeysReadyContext = React.createContext(false);
 
 export const useEncryptionKeysReady = () =>
   React.useContext(EncryptionKeysReadyContext);
+
+export type TEncryptionKeysLoad = {
+  /** The read of the user's key list failed; the list is not known. */
+  failed: boolean;
+  /** Reads the list again. */
+  reload: () => void;
+};
+
+export const EncryptionKeysLoadContext =
+  React.createContext<TEncryptionKeysLoad>({ failed: false, reload: () => {} });
+
+export const useEncryptionKeysLoad = () =>
+  React.useContext(EncryptionKeysLoadContext);
 
 type TEncryptionProviderWrapperProps = {
   user?: TUser;
@@ -143,6 +165,8 @@ const EncryptionProviderWrapper = ({
 }: TEncryptionProviderWrapperProps) => {
   const [keys, setKeys] = React.useState<TEncryptionKeyPair[] | null>(null);
   const [keysReady, setKeysReady] = React.useState(false);
+  const [keysLoadFailed, setKeysLoadFailed] = React.useState(false);
+  const [loadAttempt, setLoadAttempt] = React.useState(0);
 
   const userId = user?.id ? String(user.id) : undefined;
 
@@ -154,12 +178,15 @@ const EncryptionProviderWrapper = ({
 
     let cancelled = false;
 
+    // Spec: private-rooms/editor-integration, "Editor loads the caller's key envelopes before opening an encrypted file"
     getEncryptionKeys()
       .then((res) => {
-        if (!cancelled) setKeys(res ?? []);
+        if (cancelled) return;
+        setKeys(res ?? []);
+        setKeysLoadFailed(false);
       })
       .catch(() => {
-        if (!cancelled) setKeys([]);
+        if (!cancelled) setKeysLoadFailed(true);
       })
       .finally(() => {
         if (!cancelled) setKeysReady(true);
@@ -168,7 +195,27 @@ const EncryptionProviderWrapper = ({
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, loadAttempt]);
+
+  const keysLoad = React.useMemo<TEncryptionKeysLoad>(
+    () => ({
+      failed: keysLoadFailed,
+      reload: () => {
+        setKeysReady(false);
+        setKeysLoadFailed(false);
+        setLoadAttempt((attempt) => attempt + 1);
+      },
+    }),
+    [keysLoadFailed],
+  );
+
+  useDeviceRecordPruning(userId, keys);
+
+  // Spec: private-rooms/key-management, "Other tabs read the key list again after a key change"
+  const handleKeysChanged = React.useCallback(() => {
+    setKeys(null);
+    keysLoad.reload();
+  }, [keysLoad]);
 
   const chosen = selectUserKey(keys);
 
@@ -199,11 +246,15 @@ const EncryptionProviderWrapper = ({
     <EncryptionKeysDataContext.Provider value={keysData}>
       <EncryptionProvider
         userKeys={userKeys}
+        keysLoaded={keys !== null}
         PassphraseDialog={PassphraseUnlockAdapter}
         KeyChangeDialog={KeyChangeDialog}
+        onKeysChanged={handleKeysChanged}
       >
         <EncryptionKeysReadyContext.Provider value={keysReady}>
-          {children}
+          <EncryptionKeysLoadContext.Provider value={keysLoad}>
+            {children}
+          </EncryptionKeysLoadContext.Provider>
         </EncryptionKeysReadyContext.Provider>
       </EncryptionProvider>
     </EncryptionKeysDataContext.Provider>

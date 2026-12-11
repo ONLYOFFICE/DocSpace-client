@@ -34,17 +34,20 @@
  */
 
 import { getFilePublicKeys, getRoomEncryptionKeys } from "../../api/privacy";
-import type { TEncryptionKeyPair } from "../../api/privacy/types";
+import type {
+  TEncryptionKeyPair,
+  TMemberEncryptionKey,
+} from "../../api/privacy/types";
 import type { RoomMemberPublicKey } from "../encryption/room-file-access";
 import { selectUserKey } from "../encryption/select-user-key";
 
 const toMemberKeys = (
-  keys: TEncryptionKeyPair[] | undefined,
+  keys: TMemberEncryptionKey[] | undefined,
 ): RoomMemberPublicKey[] => {
   const list: RoomMemberPublicKey[] = [];
   if (!Array.isArray(keys)) return list;
   for (const k of keys) {
-    if (!k?.userId || !k?.publicKey) continue;
+    if (!k?.userId || !k?.publicKey || k.isLink) continue;
     list.push({
       userId: String(k.userId),
       publicKey: k.publicKey,
@@ -55,6 +58,23 @@ const toMemberKeys = (
 };
 
 /**
+ * The external links among the keys of a room, each with its id in the
+ * place of a user id: a file key is wrapped for a link as for a member.
+ *
+ * Spec: private-rooms/encryption-core, "An external link has a key pair of its own"
+ */
+export const selectLinkKeys = (
+  keys: readonly TMemberEncryptionKey[] | null | undefined,
+): RoomMemberPublicKey[] =>
+  (Array.isArray(keys) ? keys : [])
+    .filter((k) => k?.isLink && k.userId && k.publicKey)
+    .map((k) => ({
+      userId: String(k.userId),
+      publicKey: k.publicKey,
+      publicKeyId: k.id,
+    }));
+
+/**
  * One key per user, chosen with `selectUserKey` from everything the server
  * lists for that user.
  * Spec: private-rooms/encryption-core, "One selected key per user".
@@ -62,7 +82,8 @@ const toMemberKeys = (
 export type TSelectableKey = Pick<
   TEncryptionKeyPair,
   "id" | "userId" | "publicKey" | "date"
->;
+> &
+  Pick<TMemberEncryptionKey, "isLink">;
 
 export function selectMemberKeys(
   keys: readonly TSelectableKey[] | null | undefined,
@@ -70,7 +91,7 @@ export function selectMemberKeys(
   const byUser = new Map<string, TSelectableKey[]>();
   if (Array.isArray(keys)) {
     for (const k of keys) {
-      if (!k?.userId || !k?.publicKey) continue;
+      if (!k?.userId || !k?.publicKey || k.isLink) continue;
       const userId = String(k.userId);
       const bucket = byUser.get(userId);
       if (bucket) bucket.push(k);
@@ -96,9 +117,15 @@ export async function loadRoomMemberKeys(
   keyByUserId: Map<string, RoomMemberPublicKey>;
   /** Every listed key: unwrapping needs all of a sender's keys. */
   list: RoomMemberPublicKey[];
+  /** The working links of the room and of the items in it. */
+  links: RoomMemberPublicKey[];
 }> {
   const keys = await getRoomEncryptionKeys(roomId);
-  return { keyByUserId: selectMemberKeys(keys), list: toMemberKeys(keys) };
+  return {
+    keyByUserId: selectMemberKeys(keys),
+    list: toMemberKeys(keys),
+    links: selectLinkKeys(keys),
+  };
 }
 
 export async function loadRoomMemberKeysSafe(

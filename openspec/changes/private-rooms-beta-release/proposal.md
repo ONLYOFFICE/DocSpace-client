@@ -28,8 +28,11 @@ a beta, with the E2E rooms app as the switch on standalone portals.
   existing feedback channels. The shared `BetaBadge` gets a description and a
   title override for this, since both are specific to RTL languages today.
 - Keys management stays reachable for users who already hold a key when the
-  app is switched off. Existing private rooms stay usable and are listed in
-  Rooms.
+  app is switched off. Existing private rooms are kept and are listed
+  nowhere, the Rooms section included (owner's decision,
+  confirmed 2026-11-10). The server leaves them out of the Rooms list; the
+  client keeps the non-private filter on Rooms → Archive for that
+  (2026-11-11).
 - An embedded client frame and the SDK private pages still need the host
   opt-in. Inside a frame, a browser value no longer opts in.
 - The E2E base fixture stops setting the flag, and an app-off spec replaces
@@ -82,8 +85,8 @@ None.
 
 - `private-rooms/feature-gating`: the browser-local opt-in is removed and the
   feature is offered on every portal, with the E2E rooms app as the standalone
-  switch. Existing rooms stay usable when the app is off. Frames take the host
-  opt-in alone. The E2E suite runs without the flag.
+  switch. Existing rooms are kept while the app is off and listed nowhere.
+  Frames take the host opt-in alone. The E2E suite runs without the flag.
 - `private-rooms/sidebar-section`: section availability follows the E2E rooms
   app instead of the flag, and the sidebar item carries the Beta badge with
   its own tooltip title.
@@ -141,3 +144,10 @@ None.
    spreadsheets or presentations may not open in the editor. Gate items 0.1
    and 0.2 stay open and feed the release notes (task 5.1); they no longer
    hold back tasks 3.1 to 3.3.
+7. **The profile tab is titled Encryption** (2026-12-09, proposed during
+   the internal testing of the beta). Only the visible title changes: the
+   i18n key ids, the `/profile/keys-management` address, the component names
+   and the requirement names of `private-rooms/key-management` stay, so the
+   specs keep calling the page "Keys management" and name its title through
+   Common:KeysManagement. Keeping the address spares a redirect for
+   bookmarks and for SDK builds that already link to it.

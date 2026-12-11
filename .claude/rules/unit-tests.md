@@ -11,6 +11,11 @@ paths:
 
 # Unit tests (Vitest)
 
+The Vitest configs are `vitest.config.mts` (and the client's
+`config/plugins/jsx-in-js.mts` they import), so Vite loads them as ES modules
+without its `configLoader: 'native'` compatibility warning; use
+`import.meta.dirname` there, not `__dirname`.
+
 ## Where tests live — and where they must not
 
 - **client**: under `packages/client/src/**`, plus `packages/client/config/**`
@@ -25,8 +30,9 @@ paths:
   `src/**/*.{test,spec}.{js,ts,jsx,tsx}`). The top-level
   `packages/doceditor/__tests__/` is **Playwright E2E** and is excluded. The
   suite runs in `jsdom` with `vitest/setupTests.ts` (TextEncoder/TextDecoder
-  polyfills) and inlines `@onlyoffice/apps-ui-kit` so its CSS imports load;
-  none of shared's always-on mocks below apply.
+  polyfills and the same in-memory `Storage` shim as shared) and inlines
+  `@onlyoffice/apps-ui-kit` so its CSS imports load; none of shared's other
+  always-on mocks below apply.
 - **ui-kit** is a third, separate suite living in its own repository, with its own setup and
   mocks; shared's setup does not apply there, and its `include` is an explicit
   directory list — a test outside those dirs silently does not run.

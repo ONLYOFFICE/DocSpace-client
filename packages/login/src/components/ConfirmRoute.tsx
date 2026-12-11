@@ -130,12 +130,6 @@ function ConfirmRoute(props: ConfirmRouteProps) {
         }));
         break;
       }
-      case ValidationResult.Invalid:
-        console.error("invalid link", {
-          confirmLinkParams,
-          validationResult: confirmLinkResult.result,
-        });
-        throw new Error(t("Common:InvalidLink"));
       case ValidationResult.Expired:
         console.error("expired link", {
           confirmLinkParams,

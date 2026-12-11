@@ -1,20 +1,20 @@
 {
   "key_path": "AutoLockLabel",
-  "content": "Auto-lock after inactivity",
-  "content_en_sha1_hash": "3317bd4a4c87eb2ec94b86913ccd99ac27080765",
-  "created_at": "2026-05-24T17:27:19.207Z",
-  "updated_at": "2026-11-05T16:49:39.980Z",
+  "content": "Lock automatically",
+  "content_en_sha1_hash": "2e930b859672b5812ba12bd2c2ff6767cc16819a",
+  "created_at": "2026-12-02T09:59:58.269Z",
+  "updated_at": "2026-12-07T07:47:33.617Z",
   "comment": {
-    "text": "Label for a setting in the Keys management section that enables automatic session locking after a period of inactivity.",
+    "text": "Label of the first setting in the Key lock group of the Keys management tab of the profile, beside a list of 5, 15 and 30 minutes: the encryption key locks by itself after that time without activity. Short label, verb phrase, no period.",
     "is_auto": true,
-    "updated_at": "2026-05-24T18:32:17.792Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/AutoLockSetting.tsx",
-      "line_number": 87,
-      "context": "return (\n <div className={styles.container} role=\"group\" aria-labelledby={labelId}>\n <div className={styles.label}>\n <Text id={labelId} fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:AutoLockLabel\")}\n </Text>\n <Text fontSize=\"12px\" color=\"var(--text-secondary)\">\n {t(\"Common:AutoLockHint\")}\n </Text>\n </div>",
+      "file_path": "/packages/client/src/components/AutoLockSetting/AutoLockSetting.tsx",
+      "line_number": 105,
+      "context": "return (\n <div className={styles.container} role=\"group\" aria-labelledby={labelId}>\n <div className={styles.label}>\n <Text id={labelId} fontSize=\"13px\" fontWeight={600} lineHeight=\"20px\">\n {t(\"Common:AutoLockLabel\")}\n </Text>\n </div>\n {hint}\n <ComboBox\n className={styles.select}",
       "module": "/packages/client"
     }
   ],

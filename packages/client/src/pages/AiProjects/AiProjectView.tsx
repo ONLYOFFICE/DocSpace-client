@@ -46,20 +46,22 @@ import { AiChatPanelBody } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel"
 import { useAiChatStore } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
 import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers/availability";
 import { useStores } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
-import { useIsDesktop } from "@onlyoffice/apps-ui-kit/hooks/use-is-desktop";
-import { EmptyView } from "@onlyoffice/apps-ui-kit/components/empty-view";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import type { TAiProject } from "@docspace/shared/api/ai/projects";
 import { getFolderInfo } from "@docspace/shared/api/files";
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { CategoryType } from "@docspace/shared/constants";
 
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
+import { toAgentRoomsKind } from "SRC_DIR/store/AiProjectsStore";
 
-import EmptyAccessLightIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.light.svg";
-import EmptyAccessDarkIcon from "PUBLIC_DIR/images/emptyview/empty.access.rights.dark.svg";
+import { getAgentRights } from "SRC_DIR/helpers/agentRights";
+import {
+  mapChatNoAccessStores,
+  useChatNoAccess,
+  type ChatNoAccessStoreProps,
+} from "SRC_DIR/Hooks/useChatNoAccess";
 
-import { ProjectSources } from "./sub-components/project/ProjectSources";
+import { readProjectFolder, writeProjectFolder } from "./folderContextMemory";
 import styles from "./AiProjectView.module.scss";
 
 type AiProjectViewProps = {
@@ -73,7 +75,8 @@ type AiProjectViewProps = {
   inRoom: boolean;
   setInRoom: (inRoom: boolean) => void;
   userId?: string;
-  infoPanelVisible: boolean;
+  /** What the chat's "AI is not available" screen is filled from. */
+  aiNoAccessStores: ChatNoAccessStoreProps;
 };
 
 // The chat's shape of a project's linked rooms. A room the caller can no
@@ -84,10 +87,12 @@ const toChatRooms = (rooms: TAiProject["aiProject"]["knowledgeRooms"]) =>
     .map((room) => ({ cloud: "docspace", id: String(room.id), name: room.title }));
 
 /**
- * The body of the AI Rooms section while an AI project room is open: the
- * project's chat with its sources column, drawn in place of the file list
- * (a project holds no files). The header stays the section's own, with the
- * room's title, menu and the chat toolbar.
+ * The body of the AI Rooms section while an agent (an AI project room) is
+ * open: its chat, which fills the section body in place of the file list (an
+ * agent lists no files). There is no sources column beside it: what the
+ * agent draws on is in the Info panel's Context tab and in the composer's
+ * "+" menu. The header stays the section's own, with the room's title, menu
+ * and the chat toolbar.
  *
  * Opening reads the project (`GET ai/projects/{id}`) and starts a fresh
  * thread on its model and rooms; leaving the room resets the chat.
@@ -98,72 +103,96 @@ const AiProjectView = ({
   inRoom,
   setInRoom,
   userId,
-  infoPanelVisible,
+  aiNoAccessStores,
 }: AiProjectViewProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isBase } = useTheme();
   const navigate = useNavigate();
   const aiChatStore = useAiChatStore();
   const isAiChatAvailable = useIsAiChatAvailable();
-  const isDesktop = useIsDesktop();
-  const { useRouter, useCloudsStore } = useStores();
-  // The chat history takes the sources' place: while it is open they hide.
-  const isHistoryOpen = useRouter((s: { currentPage: string }) => s.currentPage) === "history";
+  const { useCloudsStore } = useStores();
+  // Without these the chat cannot tell a portal whose models are all
+  // switched off from one with no provider, and offers to connect one
+  // (Bug 83381).
+  const { aiReady, noAccessProps, topUpDialog } =
+    useChatNoAccess(aiNoAccessStores);
 
   // The room on screen is the project: read it and start its chat. Another
   // project room replaces it; the same room is left as it is. A project the
   // caller is not a member of is not opened.
+  //
+  // While another agent is being read, the one before it stays on screen
+  // with its chat: the chat goes from one agent's greeting to the next one's
+  // with nothing in between. A read that fails leaves no chat. The room
+  // whose read has ended is kept, not a flag raised by the effect: the flag
+  // would come one render late and take the chat away for a frame.
+  const [readRoomId, setReadRoomId] = React.useState<number | null>(null);
+  const isOpening = readRoomId !== roomId;
   React.useEffect(() => {
     if (!inRoom) return undefined;
     let cancelled = false;
     void store.openProjectById(roomId).then((project) => {
+      if (!cancelled) setReadRoomId(roomId);
       if (cancelled || !project) return;
+      // A member who may not change the agent sees its settings without the
+      // means to change them; the toast says why, once per opening.
+      if (!getAgentRights(project).edit) toastr.info(t("Common:AIProjectReadOnly"));
       const { profile, instructionsRooms, knowledgeRooms } = project.aiProject;
       aiChatStore.openProject({
         profileId: profile?.id ?? null,
         profileName: profile?.name ?? null,
         instructionsRooms: toChatRooms(instructionsRooms),
         knowledgeRooms: toChatRooms(knowledgeRooms),
+        // The folder this project's chat last worked in comes back with it.
+        folderContext: readProjectFolder(userId, roomId),
       });
     });
     return () => {
       cancelled = true;
     };
-  }, [store, aiChatStore, roomId, inRoom]);
+  }, [store, aiChatStore, roomId, inRoom, userId, t]);
 
   // Set while the view unmounts, so closing the project on the way out is
   // not taken for a project that dropped under it.
   const isLeavingRef = React.useRef(false);
 
+  // The project's settings leave the chat with it: the model goes back to
+  // the default and its Instructions and Knowledge rooms are disconnected,
+  // and the panel closes, which drops the fullscreen flag the view kept set,
+  // so a chat opened elsewhere starts clean and as a side panel.
+  const releaseChat = React.useCallback(() => {
+    aiChatStore.applyPreset({ profileId: null, profileName: null, contextRooms: [], knowledgeRooms: [] });
+    aiChatStore.close();
+  }, [aiChatStore]);
+
   // Leaving the room (Back, another section, a deleted room) drops the open
-  // project with it, and takes its settings out of the chat: the model goes
-  // back to the default and its Instructions and Knowledge rooms are
-  // disconnected, so a chat opened elsewhere starts clean.
+  // project with it.
   React.useEffect(() => {
     isLeavingRef.current = false;
     return () => {
       isLeavingRef.current = true;
       if (store.activeProject) {
         store.closeProject();
-        aiChatStore.applyPreset({ profileId: null, profileName: null, contextRooms: [], knowledgeRooms: [] });
-        aiChatStore.close();
+        releaseChat();
       }
     };
-  }, [store, aiChatStore]);
+  }, [store, releaseChat]);
 
   // The project dropped under the open chat (left, or handed over without
-  // staying in it): the section goes back to the list.
+  // staying in it): the section goes back to the list. The project is
+  // already closed by then, so the unmount above has nothing to close and
+  // the chat is released here.
   React.useEffect(
     () =>
       reaction(
         () => store.activeProject,
         (project, previous) => {
           if (project === null && previous !== null && !isLeavingRef.current) {
+            releaseChat();
             navigate(getCategoryUrl(CategoryType.AiHub));
           }
         },
       ),
-    [store, navigate],
+    [store, navigate, releaseChat],
   );
 
   // An edit of the open project (here or by someone else) reaches its chat in
@@ -201,7 +230,7 @@ const AiProjectView = ({
 
   // A change of the project's model or linked rooms, here or elsewhere,
   // comes as an update of its room; both are read again so every member's
-  // chat and sources follow it.
+  // chat follows it.
   React.useEffect(() => {
     const onUpdate = ({ cmd, type, id }: { cmd?: string; type?: string; id?: number | string } = {}) => {
       if (cmd === "update" && type === "folder" && Number(id) === roomId) void store.refreshActiveSettings();
@@ -216,9 +245,9 @@ const AiProjectView = ({
   // comes as an update or a create of its room, a removal only as
   // `s:change-access-rights-folder` naming the caller. The Files list does not
   // carry the membership over to the open room, so the room is read again:
-  // a member gets the chat, an admin who is no longer one gets the "not a
-  // member" view, and anyone else, who cannot read the project any more,
-  // goes back to the AI rooms list.
+  // a member gets the chat, and anyone else, who cannot read the project any
+  // more, goes back to the AI rooms list. The server hides an agent from
+  // everyone outside it, a DocSpace admin included (server 049c42837b).
   React.useEffect(() => {
     let disposed = false;
     const recheck = () => {
@@ -255,54 +284,121 @@ const AiProjectView = ({
     };
   }, [inRoom, roomId, setInRoom, userId, navigate, t]);
 
-  // The sources column replaces the composer's chips while it is on screen.
+  // The project's chat fills the section body, and the chat reads that from
+  // its fullscreen flag: only then the history opens as a column beside the
+  // conversation, otherwise it replaces it. Opening the project sets the
+  // flag, but whatever closes the side chat panel drops it with the project
+  // still on screen - a sidebar click - and nothing put it back. The view
+  // keeps it set. The Info panel opens beside this chat and leaves it open
+  // (`usePanelExclusivity`).
+  const isProjectOnScreen = inRoom && isAiChatAvailable && store.activeProject?.id === roomId;
+  const isChatFullscreen = aiChatStore.effectiveFullscreen;
   React.useEffect(() => {
-    aiChatStore.setComposerContextHidden(true);
-    return () => aiChatStore.setComposerContextHidden(false);
-  }, [aiChatStore]);
+    if (isProjectOnScreen && !isChatFullscreen) aiChatStore.setFullscreen(true);
+  }, [aiChatStore, isProjectOnScreen, isChatFullscreen]);
 
-  // The context folder is picked only in the project's sources column. Once
-  // the project view is left, the folder would keep scoping every round with
-  // nothing on screen to show or remove it, so it goes with the view.
-  React.useEffect(() => () => useCloudsStore.getState().clearFolderContext(), [useCloudsStore]);
+  // The project's Skill sets and Knowledge bases are its settings: the
+  // chat's "+" menu lists them and its "Manage ..." opens the selector of
+  // the project's rooms of that list, as the project's form does - for
+  // those who may change the project; a member only sees the lists. The
+  // folders of Data sources stay the member's own pick. A Skill set
+  // disconnected from its row in the composer's slash menu is saved to the
+  // project; when the save fails, the chat goes back
+  // to the rooms the project has. A Knowledge base is unlinked from the
+  // project by the bin of its row in the "+" menu, as by the bin of the Info
+  // panel's Context tab; the chat follows the project once it is saved.
+  const activeProject = store.activeProject;
+  const canEditSources = !!activeProject && activeProject.id === roomId && getAgentRights(activeProject).edit;
+  React.useEffect(() => {
+    aiChatStore.setSourcesManager({
+      onManage: canEditSources
+        ? (kind) => {
+            const project = store.activeProject;
+            if (project) void store.openRoomsSelector(project.id, toAgentRoomsKind(kind));
+          }
+        : null,
+      onSkillRoomsChange: canEditSources
+        ? (change) => {
+            void store.changeActiveSkillRooms(change).then((saved) => {
+              const project = store.activeProject;
+              if (saved || !project) return;
+              const { profile, instructionsRooms, knowledgeRooms } = project.aiProject;
+              aiChatStore.applyPreset({
+                profileId: profile?.id ?? null,
+                profileName: profile?.name ?? null,
+                contextRooms: toChatRooms(instructionsRooms),
+                knowledgeRooms: toChatRooms(knowledgeRooms),
+              });
+            });
+          }
+        : undefined,
+      onKnowledgeRoomRemove: canEditSources
+        ? (knowledgeRoomId) => {
+            const project = store.activeProject;
+            if (project) void store.unlinkRoom(project.id, "knowledge", Number(knowledgeRoomId));
+          }
+        : undefined,
+    });
+    return () => aiChatStore.setSourcesManager(null);
+  }, [aiChatStore, store, canEditSources]);
 
-  if (!inRoom) {
-    return (
-      <EmptyView
-        icon={isBase ? <EmptyAccessLightIcon /> : <EmptyAccessDarkIcon />}
-        title={t("Common:AIProjectNotMember")}
-        description={t("Common:AIProjectNotMemberDescription")}
-        options={null}
-      />
-    );
-  }
+  // The folder the chat works in is remembered for the project while it is
+  // open: picked or swapped in the composer, it is kept; disconnected, it is
+  // forgotten. Once the project view is left, the folder would keep scoping
+  // every round with nothing on screen to show or remove it, so it goes with
+  // the view - after the memory stops listening, so leaving is not taken
+  // for disconnecting.
+  React.useEffect(() => {
+    if (!inRoom) return undefined;
+    const unsubscribe = useCloudsStore.subscribe((state, previous) => {
+      if (state.selectedFolderContext === previous.selectedFolderContext) return;
+      const selected = state.selectedFolderContext;
+      writeProjectFolder(userId, roomId, selected ? { cloud: selected.cloud, ...selected.room } : null);
+    });
+    return () => {
+      unsubscribe();
+      useCloudsStore.getState().clearFolderContext();
+    };
+  }, [useCloudsStore, inRoom, roomId, userId]);
+
+  // Only a member reads an agent; until the membership is read, or once it
+  // ends and the read above sends the user back to the list, nothing shows.
+  if (!inRoom) return null;
 
   const project = store.activeProject;
-  if (!isAiChatAvailable || !project || project.id !== roomId) return null;
+  if (!isAiChatAvailable || !project || (project.id !== roomId && !isOpening)) return null;
 
   return (
     // `chat-container` drops the body's vertical padding while the chat
     // shows, as for an agent's chat.
     <div className={classnames(styles.projectChat, "chat-container")}>
-      {!isDesktop && !isHistoryOpen && !infoPanelVisible ? (
-        <ProjectSources store={store} project={project} compact />
-      ) : null}
-      <div className={classnames(styles.panelBody, styles.projectBody)}>
-        {/* The history and the info panel each take the sources' place. */}
-        {isDesktop && !isHistoryOpen && !infoPanelVisible ? <ProjectSources store={store} project={project} /> : null}
-        <div className={styles.panelChat}>
-          <AiChatPanelBody />
-        </div>
+      <div className={styles.chatBody}>
+        <AiChatPanelBody aiReady={aiReady} noAccessProps={noAccessProps} />
       </div>
+      {topUpDialog}
     </div>
   );
 };
 
-export default inject(({ aiProjectsStore, infoPanelStore, selectedFolderStore, userStore }: TStore) => ({
-  aiProjectsStore,
-  roomId: Number(selectedFolderStore.id),
-  inRoom: selectedFolderStore.inRoom,
-  setInRoom: selectedFolderStore.setInRoom,
-  userId: userStore.user?.id,
-  infoPanelVisible: infoPanelStore.isVisible,
-}))(observer(AiProjectView));
+export default inject(
+  ({
+    aiProjectsStore,
+    selectedFolderStore,
+    userStore,
+    settingsStore,
+    paymentStore,
+    authStore,
+  }: TStore) => ({
+    aiProjectsStore,
+    roomId: Number(selectedFolderStore.id),
+    inRoom: selectedFolderStore.inRoom,
+    setInRoom: selectedFolderStore.setInRoom,
+    userId: userStore.user?.id,
+    aiNoAccessStores: mapChatNoAccessStores({
+      settingsStore,
+      userStore,
+      paymentStore,
+      authStore,
+    } as TStore),
+  }),
+)(observer(AiProjectView));

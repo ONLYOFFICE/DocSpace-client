@@ -147,11 +147,18 @@ export function showFinishUploadToastrImpl(
   filesWithErrors: TUploadFile[],
   filesWithAllErrors: number,
 ) {
-  if (totalErrorsCount === 0) {
+  if (filesWithAllErrors === 0) {
+    const count = filesWithoutErrors.length;
+    // Spec: private-rooms/file-operations, "A copy or a duplicate of an encrypted file is not reported as an upload"
+    const contexts = filesWithoutErrors.map((f) => f.file?.uploadContext);
+    const isCopy = count > 0 && contexts.every(Boolean);
+    const isMove = isCopy && contexts.every((context) => context?.moveSource);
     toastr.success(
-      t("Common:ItemsSuccessfullyUploaded", {
-        count: filesWithoutErrors.length,
-      }),
+      isMove
+        ? t("Common:FileMovedCount", { count })
+        : isCopy
+          ? t("Common:FileCopiedCount", { count })
+          : t("Common:ItemsSuccessfullyUploaded", { count }),
     );
     return;
   }
@@ -165,6 +172,8 @@ export function showFinishUploadToastrImpl(
   self.uploadedFilesHistory.forEach((f) => {
     f.errorShown = true;
   });
+
+  if (totalErrorsCount === 0) return;
 
   const hasQuotaError = filesWithErrors.some((f) => f.isQuotaError);
 
@@ -253,7 +262,7 @@ export function finishUploadFilesImpl(
 
   self.showFinishUploadToastr(
     t,
-    filesWithAllErrors.length,
+    filesWithErrors.length,
     filesWithoutErrors,
     filesWithErrors,
     filesWithAllErrors.length,

@@ -38,7 +38,7 @@ import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -50,11 +50,16 @@ import {
   walletServicesHandler,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const AI_MODELS_ROUTE = "/portal-settings/ai-settings/ai-models";
 const WEB_SEARCH_ROUTE = "/portal-settings/ai-settings/web-search";
 const KNOWLEDGE_ROUTE = "/portal-settings/ai-settings/knowledge";
+const DOCUMENT_AGENT_ROUTE = "/portal-settings/ai-settings/document-agent";
 const AI_PRICES_PATH = "portal/payment/ai-prices";
 const RESTRICTIONS_PATH = "portal/payment/ai-model/restrictions";
 const FIRST_RENDER = { timeout: 15000 };
@@ -208,7 +213,7 @@ test.describe("AI settings on SaaS", () => {
       page.getByText("Models & Knowledge base"),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(
       page.getByText("Pay-as-you-go, billed from your Wallet"),
@@ -329,11 +334,11 @@ test.describe("AI settings on SaaS", () => {
     await expect(page.getByText(AI_ENABLED_TITLE)).toBeVisible(FIRST_RENDER);
     await expect(
       page.getByText(
-        "service management are available in Billing > Services > AI agents & tools.",
+        "service management are available in Billing > Add-ons > AI agents & tools.",
       ),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(activateButton(page)).toHaveCount(0);
 
@@ -401,7 +406,7 @@ test.describe("AI settings on SaaS", () => {
       page.getByText("Web search and web crawling powered by Exa"),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expect(
@@ -434,11 +439,11 @@ test.describe("AI settings on SaaS", () => {
     );
     await expect(
       page.getByText(
-        "service management are available in Billing > Services > AI Search.",
+        "service management are available in Billing > Add-ons > AI Search.",
       ),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
     await expect(activateButton(page)).toHaveCount(0);
 
@@ -512,6 +517,64 @@ test.describe("AI settings on SaaS", () => {
     ]);
   });
 
+  test("the Document Agent tab shows its defaults until the portal saves some", async ({
+    page,
+    baseUrl,
+  }) => {
+    await page.goto(`${baseUrl}${DOCUMENT_AGENT_ROUTE}`);
+
+    await expect(
+      page.getByText("Enable Document Agent", { exact: true }),
+    ).toBeVisible(FIRST_RENDER);
+    await expect(
+      page.getByTestId("document-agent-enabled-toggle"),
+    ).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByText("Model and reasoning")).toBeVisible();
+    await expect(page.getByText("Task limits")).toBeVisible();
+    await expect(
+      page.getByTestId("document-agent-maxToolCalls-input"),
+    ).toHaveValue("150");
+    await expect(
+      page.getByTestId("document-agent-maxFileMb-input"),
+    ).toHaveValue("32");
+    await expect(
+      page.getByTestId("document-agent-tasklog-toggle"),
+    ).toHaveAttribute("aria-checked", "false");
+    // Nothing changed yet: nothing to save.
+    await expect(page.getByTestId("document-agent-save-button")).toBeDisabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "ai-settings",
+      "document-agent.png",
+    ]);
+  });
+
+  test("switching task logs on offers where to save them", async ({
+    page,
+    baseUrl,
+  }) => {
+    await page.goto(`${baseUrl}${DOCUMENT_AGENT_ROUTE}`);
+    await expect(
+      page.getByText("Enable Document Agent", { exact: true }),
+    ).toBeVisible(FIRST_RENDER);
+
+    await page
+      .getByTestId("document-agent-tasklog-toggle")
+      .locator("label")
+      .click();
+
+    await expect(page.getByText("Save logs to")).toBeVisible();
+    await expect(
+      page.getByText("Next to the task's results", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByTestId("document-agent-save-button")).toBeEnabled();
+    await page.getByTestId("document-agent-tasklog-folder-custom").click();
+    // A folder has to be picked before the choice can be saved.
+    await expect(page.getByTestId("files-selector-input")).toBeVisible();
+    await expect(page.getByTestId("document-agent-save-button")).toBeDisabled();
+  });
+
   test("a failed price request shows the reload screen", async ({
     page,
     baseUrl,
@@ -580,7 +643,7 @@ test.describe("AI settings on a phone", () => {
       page.getByText("Models & Knowledge base"),
     ).toBeVisible();
     await expect(
-      page.getByText("OpenRouter pricing, plus a 20% service fee"),
+      page.getByText("OpenRouter pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expectScreenshot(page, [
@@ -643,7 +706,7 @@ test.describe("AI settings on a phone", () => {
       page.getByText("Web search and web crawling powered by Exa"),
     ).toBeVisible();
     await expect(
-      page.getByText("Exa pricing, plus a 20% service fee"),
+      page.getByText("Exa pricing, plus an 20% service fee"),
     ).toBeVisible();
 
     await expectScreenshot(page, [

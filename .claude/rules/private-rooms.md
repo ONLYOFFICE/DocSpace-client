@@ -17,41 +17,53 @@ paths:
   - "packages/client/__tests__/private-room*.spec.ts"
   - "packages/client/__tests__/keys-management*.spec.ts"
   - "packages/client/__tests__/encrypted-file-ui.spec.ts"
+  - "packages/client/src/pages/PrivateLink/**"
+  - "packages/client/config/plugins/private-link-policy*"
+  - "packages/shared/utils/privateLinkPage.ts"
+  - "packages/shared/__mocks__/handlers/privacyroom/**"
+  - "packages/sdk/__tests__/e2e/private/**"
+  - "packages/doceditor/__tests__/private-room-editor.spec.ts"
   - "packages/doceditor/src/hooks/useFileEncryptionKeys.ts"
   - "packages/doceditor/src/components/EncryptionProviderWrapper.tsx"
   - "packages/sdk/src/app/(private)/**"
-  - "openspec/**"
+  - "openspec/specs/private-rooms/**"
+  - "openspec/changes/*private-rooms*/**"
+  - "openspec/changes/archive/*private-rooms*/**"
 ---
 
 # Private rooms are developed spec-first (OpenSpec)
 
-Private (end-to-end encrypted) rooms are the one feature of this repo managed
-with OpenSpec. The behaviour that exists on the branch is written down as
-main specs, and every planned change is a change folder:
+Private (end-to-end encrypted) rooms are developed through OpenSpec changes
+(the main specs of the rest of the product: `.claude/rules/openspec.md`). The
+behaviour that exists on the branch is written down as main specs, and every
+planned change is a change folder:
 
 - `openspec/specs/private-rooms/<capability>/spec.md` — current truth, one
   file per capability (feature-gating, encryption-core, key-management,
   room-membership, file-operations, editor-integration, sdk-surface,
-  server-contract). Deliberate v1 limitations are requirements phrased as
+  server-contract, sidebar-section). Deliberate v1 limitations are requirements phrased as
   SHALL NOT, so do not "fix" one without a change that modifies the spec.
 - `openspec/changes/<change>/` — proposal, delta specs, design, tasks for
   work that is not on the branch yet. `openspec list` shows them.
-- `openspec/config.yaml` — project context and artifact rules the `/opsx:*`
+- `openspec/config.yaml` — project context and artifact rules the `/openspec-*`
   commands apply.
 
 Workflow:
 
 1. Before touching code under the paths above, read the owning spec and run
    `openspec list` to see whether a change already covers the work.
-2. New work starts with `/opsx:propose <name>` (planning only), is
-   implemented with `/opsx:apply`, and ends with `/opsx:archive`, which
+2. New work starts with `/openspec-propose <name>` (planning only), is
+   implemented with `/openspec-apply-change`, and ends with `/openspec-archive-change`, which
    merges the delta into the main spec. Do not edit main specs by hand to
    describe behaviour that is not on the branch yet.
 3. A bug fix that changes observable behaviour still goes through a change,
    even a small one; a pure refactor sets `skip_specs: true`.
-4. `npx -y @fission-ai/openspec@latest validate --all --strict` must pass
-   before a push that touches `openspec/`. The CLI is not a repo dependency;
-   `npx` fetches it (set `OPENSPEC_TELEMETRY=0`).
+4. `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` must pass
+   before a push that touches `openspec/`. The pre-push gate runs it for such
+   a push with the version pinned in `lefthook.yml` (see CLAUDE.md, "Git
+   hooks"); run it yourself before committing a task so the push does not
+   find it. The CLI is not a repo dependency; `npx` fetches it (set
+   `OPENSPEC_TELEMETRY=0`).
 5. Specs own the what and the why. Do not restate a requirement or a
    design decision in code or test comments; where the behaviour is
    counter-intuitive on its own (fail closed, a withheld action), leave at most
@@ -77,12 +89,16 @@ Workflow:
    summary>`, e.g. `Client: Private rooms: refuse key-less uploads before the
    upload session`, or `OpenSpec: <change>: <summary>` for artifact-only
    commits; body in plain prose, ending with `OpenSpec: <change> <task id>`.
-   Commit directly on `release/v4.1.0` (the feature branch was merged there
-   by PR !798). No AI-attribution lines (CLAUDE.md), no `--no-verify`, no
+   Commit on the branch the work is done on: `release/v4.1.0` (the feature
+   branch was merged there by PR !798), or a feature branch made from it
+   that pairs with a branch of the same name in `../server`, such as
+   `feature/private-rooms-external-links`. No AI-attribution lines (CLAUDE.md), no `--no-verify`, no
    push unless asked. Full wording: the "Commits" paragraph of
    `openspec/config.yaml`.
-8. Private rooms are a beta offered to every user, with Beta badges on the
-   Private item and the Keys management tab. The section follows the E2E
+8. Private rooms are a beta offered to every user; the interface shows no
+   Beta badge since 2026-11-30 (`private-rooms-remove-beta-badge`), while
+   `private-rooms-release-gate` still holds the conditions of general
+   availability. The section follows the E2E
    rooms app (always on SaaS, the administrator's switch on standalone); an
    embedding frame also needs the host opt-in `privateRooms`
    (`packages/shared/utils/privateRooms.ts`). There is no browser-local
@@ -94,3 +110,19 @@ Workflow:
    ES2015 and no `downlevelIteration`, so a spread of a `Set` or `Map` or a
    `for...of` over one fails there with TS2802 while shared, client, sdk
    and doceditor pass. Use `Array.from` in the mocks.
+10. Security defects stay out of the repository, which is public. A defect
+    that lets somebody read, change or delete what their rights do not
+    allow, hands out a key, secret, token or personal data, skips a check,
+    or breaks the encryption a private room promises is not written into
+    any committed file before the fixing version is released: no spec,
+    design, task, release note, mock comment, test name or commit message
+    describes it, its route or its consequence. This covers the client,
+    `../server` and the Document Server. A defect counts while a released
+    version has it or the next release will ship with it; one fixed before
+    any release carried it is written up like any other fixed bug. Tell
+    the user about an open one in the conversation instead; the owner
+    decides where the details are kept. A task for such a fix says what
+    the behaviour shall be and how it is accepted, nothing about what goes
+    wrong today. A deliberate limit of the design, written as SHALL NOT in
+    the main specs, is not a defect. Full wording: the "Security defects"
+    paragraph of `openspec/config.yaml`.

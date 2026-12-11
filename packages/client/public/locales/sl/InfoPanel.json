@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Sekcija «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Prostor «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Analizirajteore z AI",
-  "FormRoomAIModalConnect": "Poveži z bazo podatkov",
-  "FormRoomAIModalDescription": "Povežite se z bazo podatkov za anal v zbranih odgovorov s funkcijo \"Ask AI\". Lahkojujete tudi brez postavlj vpraš le tej obrazci.",
-  "FormRoomAIModalTitle": "Pridobite boljše vpoglede",
   "FormRoomAINotConnectedDescription": "Shranite odgovore kot strukturirane podatke. Omogočite sinhronizacijo z bazo podatkov v nastavitvah prostora, da odklenete analizo s pomočjo AI s funkcijo \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Povežite ponudnika AI v nastavitvah delovnega prostora, da analizirate podatke obrazca z \"Ask AI\", ustvarjate diagrame in pridobivate vpoglede.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Prosite <1>superskrbnika</1>, da v nastavitvah delovnega prostora poveže in vklopi ponudnika AI, da boste lahko analizirali podatke obrazcev z \"Ask AI\", ustvarjali grafikone in odkrivali vpoglede.",
@@ -37,8 +34,10 @@
   "GoToDate": "Pojdi na datum",
   "GroupsEmptyScreenText": "Oglejte si podrobnosti skupin tukaj",
   "GuestsEmptyScreenText": "Oglejte si podrobnosti o gostih tukaj",
+  "HistoryEmptyForDateText": "Za ta datum ni dejavnosti",
   "HistoryEmptyScreenText": "Tukaj bo prikazana zgodovina aktivnosti",
   "HistoryThirdParty": "Prikaz zgodovine ni na voljo za javne sobe s povezanimi shrambami tretjih oseb",
+  "KnowledgeBasesEmptyScreenText": "Oglejte si podrobnosti zbirke znanja tukaj",
   "LastUpdateInfo": "Zadnja posodobitev",
   "LifetimeEnds": "Življenjska doba se je zaključila",
   "MembersEmptyScreenText": "Oglejte si podrobnosti članov tukaj",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Oglej si podrobnosti o sobah tukaj",
   "SelectedGroups": "Izbrane skupine",
   "SelectedUsers": "Izbrani računi",
+  "SkillSetsEmptyScreenText": "Oglejte si podrobnosti nabora veščin tukaj",
   "StorageType": "Vrsta shranjevanja",
   "Users": "Uporabniki"
 }

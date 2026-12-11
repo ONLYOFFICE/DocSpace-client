@@ -1,6 +1,6 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const request = vi.fn(async (_options: unknown): Promise<unknown> => ({}));
 
@@ -24,14 +24,17 @@ import {
   AI_PROJECT_ROOM_TYPE,
   aiProjectToRoom,
   createAiProject,
-  getAiProjectKnowledgeFiles,
+  deleteAiProject,
   getAiProjects,
+  getAiRoomProjects,
   getAiProject,
   getAiProjectSkills,
+  getOwnModelName,
   refreshAiProjectSettings,
   toAiProject,
   updateAiProject,
 } from "./projects";
+import type { TAiSummary } from "../rooms/types";
 
 type TFolder = Parameters<typeof toAiProject>[0];
 
@@ -89,6 +92,8 @@ describe("toAiProject", () => {
     expect(project.aiProject).toEqual({
       partial: true,
       profile: null,
+      instructions: "",
+      suggestions: [],
       instructionsRooms: [],
       knowledgeRooms: [],
       canEditSettings: true,
@@ -136,6 +141,33 @@ describe("the calls", () => {
       if (answer === undefined) throw new Error(`unexpected ${method} ${url}`);
       return typeof answer === "function" ? answer(options as { data?: unknown }) : answer;
     });
+
+  it("lists the agents that use a room, a page with its total", async () => {
+    route({
+      "GET /files/rooms/7/projects?startIndex=0&count=100": {
+        total: 3,
+        items: [
+          { id: 2, title: "Legal", logo: { color: "123456", medium: "" } },
+          { id: 5, title: "Sales", logo: null },
+        ],
+      },
+    });
+    expect(await getAiRoomProjects(7, { startIndex: 0, count: 100 })).toEqual({
+      total: 3,
+      items: [
+        { id: 2, title: "Legal", logo: { color: "#123456", medium: "" } },
+        { id: 5, title: "Sales", logo: { color: "" } },
+      ],
+    });
+  });
+
+  it("reads an answer without a total as the whole list", async () => {
+    route({ "GET /files/rooms/7/projects": [{ id: 2, title: "Legal", logo: { color: "#123456" } }] });
+    expect(await getAiRoomProjects(7)).toEqual({
+      total: 1,
+      items: [{ id: 2, title: "Legal", logo: { color: "#123456" } }],
+    });
+  });
 
   it("lists the AI projects of the AI rooms root, with only the set query fields", async () => {
     request.mockResolvedValueOnce({ total: 1, folders: [folder()] });
@@ -320,6 +352,16 @@ describe("the calls", () => {
 
   const PROFILE = { id: "p1", name: "Claude", provider: "anthropic", available: true };
 
+  it("names an agent's own model from its room's summary", () => {
+    const summary = (model: TAiSummary["model"]): TAiSummary => ({ model, skillSets: [], knowledgeBases: [] });
+    expect(getOwnModelName(summary({ profileId: "p1", name: "Claude" }))).toBe("Claude");
+    // No model of its own: the portal's chat model.
+    expect(getOwnModelName(summary(null))).toBeNull();
+    // A name the server could not read, or no summary at all: not known.
+    expect(getOwnModelName(summary({ profileId: "p1", name: null }))).toBeUndefined();
+    expect(getOwnModelName(undefined)).toBeUndefined();
+  });
+
   it("reads the project's model with the room, and the default when it cannot be read", async () => {
     route({
       "GET /files/rooms/7": folder({ aiProject: undefined }),
@@ -332,7 +374,101 @@ describe("the calls", () => {
       "GET /files/rooms/7": folder({ aiProject: undefined }),
       "GET /files/rooms/7/sources": sources(),
     });
-    expect((await getAiProject(7)).aiProject.profile).toBeNull();
+    const unread = await getAiProject(7);
+    expect(unread.aiProject.profile).toBeNull();
+    // Told apart from a project without a model of its own.
+    expect(unread.aiProject.modelUnread).toBe(true);
+  });
+
+  describe("deleteAiProject", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("follows the queued delete until its operation ends", async () => {
+      vi.useFakeTimers();
+      let polls = 0;
+      route({
+        "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
+        "get /files/fileops?id=op1": () => {
+          polls += 1;
+          return [{ id: "op1", finished: polls > 1, error: "" }];
+        },
+      });
+      let done = false;
+      const deleting = deleteAiProject(7).then(() => {
+        done = true;
+      });
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(done).toBe(false);
+      await vi.advanceTimersByTimeAsync(1000);
+      await deleting;
+      expect(polls).toBe(2);
+      expect(done).toBe(true);
+    });
+
+    it("rejects with the error the operation ended with", async () => {
+      vi.useFakeTimers();
+      route({
+        "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
+        "get /files/fileops?id=op1": [{ id: "op1", finished: true, error: "Room is locked" }],
+      });
+      const deleting = expect(deleteAiProject(7)).rejects.toThrow("Room is locked");
+      await vi.advanceTimersByTimeAsync(1000);
+      await deleting;
+    });
+
+    it("takes an operation the server no longer lists, or one done at once, as ended", async () => {
+      vi.useFakeTimers();
+      route({
+        "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
+        "get /files/fileops?id=op1": [],
+      });
+      const deleting = deleteAiProject(7);
+      await vi.advanceTimersByTimeAsync(1000);
+      await expect(deleting).resolves.toBeUndefined();
+
+      route({ "DELETE /files/rooms/7": { id: "op2", finished: true, error: "" } });
+      await expect(deleteAiProject(7)).resolves.toBeUndefined();
+    });
+  });
+
+  it("fails the read the project form opens on when the model cannot be read", async () => {
+    route({
+      "GET /files/rooms/7": folder({ aiProject: undefined }),
+      "GET /files/rooms/7/sources": sources(),
+    });
+    await expect(getAiProject(7, { requireModel: true })).rejects.toThrow("unexpected GET /files/rooms/7/model");
+
+    route({
+      "GET /files/rooms/7": folder({ aiProject: undefined }),
+      "GET /files/rooms/7/sources": sources(),
+      "GET /files/rooms/7/model": { profileId: null },
+    });
+    const project = await getAiProject(7, { requireModel: true });
+    expect(project.aiProject.profile).toBeNull();
+    expect(project.aiProject.modelUnread).toBeUndefined();
+  });
+
+  it("keeps an unread model unread through a save that leaves the model, and drops the mark once read", async () => {
+    route({
+      "GET /files/rooms/7": folder({ aiProject: undefined }),
+      "GET /files/rooms/7/sources": sources(),
+    });
+    const opened = await getAiProject(7);
+
+    request.mockClear();
+    const saved = await updateAiProject(7, { aiProject: { instructionsRoomIds: [] } }, opened);
+    expect(saved.aiProject.modelUnread).toBe(true);
+    expect(request).not.toHaveBeenCalledWith(expect.objectContaining({ url: "/files/rooms/7/model" }));
+
+    route({
+      "GET /files/rooms/7/sources": sources(),
+      "GET /files/rooms/7/model": { profileId: "p1" },
+    });
+    const refreshed = await refreshAiProjectSettings(opened);
+    expect(refreshed.aiProject.profile).toEqual(PROFILE);
+    expect(refreshed.aiProject.modelUnread).toBeUndefined();
   });
 
   it("re-reads only the model and sources of an open project, keeping it when nothing changed", async () => {
@@ -401,34 +537,37 @@ describe("the calls", () => {
     ]);
   });
 
+  it("sends no request for the instructions or the suggestions, which the server removed", async () => {
+    const touched = () =>
+      request.mock.calls.some(([config]) => /\/(instructions|suggestions)$/.test((config as { url?: string }).url ?? ""));
+
+    route({
+      "GET /files/rooms/7": folder({ aiProject: undefined }),
+      "GET /files/rooms/7/sources": sources(),
+    });
+    const read = await getAiProject(7);
+    expect(read.aiProject.instructions).toBe("");
+    expect(read.aiProject.suggestions).toEqual([]);
+
+    route({ "POST /files/rooms": folder({ aiProject: undefined }) });
+    const created = await createAiProject({
+      title: "Sales",
+      aiProject: { instructions: "Be brief.", suggestions: [{ name: "Hi", prompt: "Say hi" }] },
+    });
+    expect(created.aiProject.instructions).toBe("Be brief.");
+
+    const opened = toAiProject(folder({ aiProject: { ...folder().aiProject, instructions: "Old" } }));
+    route({});
+    const updated = await updateAiProject(7, { aiProject: { instructions: "New", suggestions: [] } }, opened);
+    expect(updated.aiProject.instructions).toBe("New");
+
+    expect(touched()).toBe(false);
+  });
+
   it("prefixes the linked rooms' colours in the skills list", async () => {
     request.mockResolvedValueOnce({ rooms: [{ id: 12, logo: { color: "AABBCC" } }, { id: 13, logo: null }] });
     const skills = await getAiProjectSkills(7);
     expect(request).toHaveBeenLastCalledWith({ method: "GET", url: "/files/rooms/7/skills" });
     expect(skills.map((room) => room.logo?.color ?? null)).toEqual(["#AABBCC", null]);
-  });
-
-  it("reads a Knowledge room's files with their vectorization state in one request", async () => {
-    route({
-      "GET /files/9?filterType=1&count=100": {
-        total: 3,
-        files: [
-          { id: 1, title: "a.pdf", fileExst: ".pdf", vectorizationStatus: 1, security: { Vectorization: true } },
-          { id: 2, title: "b.docx", vectorizationStatus: 2 },
-          { id: 3, title: "c.txt", vectorizationStatus: null },
-        ],
-      },
-    });
-    const files = await getAiProjectKnowledgeFiles(9);
-    expect(request).toHaveBeenCalledTimes(1);
-    expect(files.map((file) => file.indexed)).toEqual([true, false, false]);
-    expect(files[1]).toEqual({
-      id: 2,
-      title: "b.docx",
-      fileExst: ".docx",
-      indexed: false,
-      vectorizationStatus: 2,
-      security: { Vectorization: false },
-    });
   });
 });

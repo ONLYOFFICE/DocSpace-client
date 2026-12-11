@@ -190,6 +190,7 @@ export type TSettings = {
     enabled: boolean;
     upload: boolean;
     delete: boolean;
+    personal?: boolean;
   };
   deepLink: {
     androidPackageName: string;
@@ -304,6 +305,7 @@ export type THelpCenterEntries = {
   managingusers: string;
   oauth: string;
   passwordstrength: string;
+  privaterooms?: string;
   renaming: string;
   sessionlifetime: string;
   settings: string;

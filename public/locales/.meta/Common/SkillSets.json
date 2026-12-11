@@ -1,0 +1,71 @@
+{
+  "key_path": "SkillSets",
+  "content": "Skill sets",
+  "content_en_sha1_hash": "e9dcfc1ec8dd6fd273e0d9dd474d687a4bef2571",
+  "created_at": "2026-11-18T08:36:18.687Z",
+  "updated_at": "2026-12-07T07:47:33.621Z",
+  "comment": {
+    "text": "Title of the list of skill sets (rooms whose Markdown files are AI skills): the sidebar item under AI Chat, the list header, a field of the agent form and a row of the agent tile. Plural noun, the same term as Skill set.",
+    "is_auto": true,
+    "updated_at": "2026-11-18T08:38:08.350Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/ClientArticleSidebar/index.tsx",
+      "line_number": 885,
+      "context": "},\n ]\n : []),\n {\n id: \"ai-rooms-skills\",\n label: t(\"Common:SkillSets\"),\n icon: CatalogSkillSetsReactSvgUrl,\n ...nav(aiHubTypeUrl(RoomsType.InstructionsRoom)),\n },\n {\n id: \"ai-rooms-knowledge\",",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
+      "line_number": 88,
+      "context": "t: (key: string) => string,\n type: RoomsType | null,\n ): string => {\n switch (type) {\n case RoomsType.InstructionsRoom:\n return t(\"Common:SkillSets\");\n case RoomsType.KnowledgeRoom:\n return t(\"Common:AIProjectKnowledgeRooms\");\n default:\n return t(\"Common:Agents\");\n }",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/AgentRoomsSelector.tsx",
+      "line_number": 134,
+      "context": "const getRoomDisabledReason = () =>\n roomLinkRefusal(isKnowledge, vectorizationEnabled) === \"vectorizationOff\"\n ? t(\"Common:KnowledgeRoomsNeedVectorization\")\n : null;\n \n const headerLabel = isKnowledge ? t(\"Common:AIProjectKnowledgeRooms\") : t(\"Common:SkillSets\");\n const common = {\n isMultiSelect: true,\n // Room rows come with `disableMultiSelect`; this overrules it, as the\n // \"add rooms to a group\" dialog does.\n forceIsMultiSelect: true,",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
+      "line_number": 530,
+      "context": "/>\n <Text className={styles.hint} fontSize=\"12px\" lineHeight=\"16px\" noSelect>\n {t(\"Common:AIProjectModelHint\")}\n </Text>\n </div>\n {roomsBlock(t(\"Common:SkillSets\"), t(\"Common:AddSkillSet\"), t(\"Common:AIProjectInstructionsHint\"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}\n {roomsBlock(t(\"Common:AIProjectKnowledgeRooms\"), t(\"Common:AddKnowledgeBase\"), t(\"Common:AIProjectKnowledgeHint\"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}\n {showQuota ? (\n <QuotaForm\n label={t(\"Common:StorageQuota\")}\n description={t(\"CreateEditRoomDialog:StorageDescriptionAgent\")}",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/AiAgentContext/index.tsx",
+      "line_number": 363,
+      "context": "return (\n <div className={styles.context} data-testid=\"ai-agent-context\">\n {section(\n \"ai-agent-context-skills\",\n t(\"Common:SkillSets\"),\n chatT(\"SkillSetsHint\"),\n context.skillSets,\n (room) => {\n const skills = context.skills[room.id] ?? [];\n const isExpanded = skills.length > 0 && !collapsed[room.id];",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/AiTemplate/index.tsx",
+      "line_number": 230,
+      "context": "const context = (\n <div className={styles.context} data-testid=\"info_panel_ai_template_context\">\n {section(\n \"info_panel_ai_template_skills\",\n t(\"Common:SkillSets\"),\n skillSets.map((set) => (\n <div key={set.id}>\n {source(\"set\", set.name)}\n {set.files.length > 0 ? (\n <ul className={styles.skills}>",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Home/Section/Body/AiTemplatesCatalog/index.tsx",
+      "line_number": 276,
+      "context": "setSearch(\"\");\n setCategory(null);\n };\n \n const labels = {\n skills: t(\"Common:SkillSets\"),\n knowledge: t(\"Common:AIProjectKnowledgeRooms\"),\n files: t(\"Common:Files\"),\n };\n const installLabel = t(\"Common:Install\");",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Home/Section/Body/TilesView/AiProjectTile.tsx",
+      "line_number": 180,
+      "context": "};\n \n const rows = [\n ...(category ? [{ key: \"category\", label: t(\"Common:Category\"), value: text(\"category\", category) }] : []),\n { key: \"model\", label: t(\"Common:AIAgentModel\"), value: text(\"model\", model) },\n { key: \"skills\", label: t(\"Common:SkillSets\"), value: sources(\"skills\", SkillSetReactSvgUrl, summary?.skills) },\n {\n key: \"knowledge\",\n label: t(\"Common:AIProjectKnowledgeRooms\"),\n value: sources(\"knowledge\", KnowledgeReactSvgUrl, summary?.knowledge),\n },",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

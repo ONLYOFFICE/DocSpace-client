@@ -40,6 +40,7 @@ import { describe, it, expect } from "vitest";
 import {
   encryptChunked,
   decryptChunked,
+  decryptChunkedFromBlob,
   parseDSE3Header,
   getDSE3HeaderSize,
 } from "../streaming-encryption";
@@ -253,7 +254,7 @@ describe("DSE3 v2 tamper tests — AAD binding", () => {
   });
 });
 
-// Spec: encryption-core, "DSE3 header flags and name length are not authenticated"
+// Spec: encryption-core, "DSE3 header flags, chunk size and name length are not authenticated"
 describe("DSE3 v2 header flags and name length", () => {
   const FLAGS_OFFSET = 6;
   const NAME_LEN_OFFSET = 31;
@@ -300,5 +301,122 @@ describe("DSE3 v2 header flags and name length", () => {
     const { data, fileName } = await decryptFile(tampered, dek);
     expect(fileName).toBeNull();
     expect(await blobToUint8Array(data)).toEqual(plaintext);
+  });
+
+  it("Chunk size rewritten in storage", async () => {
+    const CHUNK_SIZE_OFFSET = 7;
+    const dek = generateDEK();
+    const tampered = new Uint8Array(await encryptN(dek, 2));
+    const halfChunk = DSE3_CHUNK_PLAINTEXT_SIZE / 2;
+    tampered[CHUNK_SIZE_OFFSET] = (halfChunk >>> 24) & 0xff;
+    tampered[CHUNK_SIZE_OFFSET + 1] = (halfChunk >>> 16) & 0xff;
+    tampered[CHUNK_SIZE_OFFSET + 2] = (halfChunk >>> 8) & 0xff;
+    tampered[CHUNK_SIZE_OFFSET + 3] = halfChunk & 0xff;
+
+    const error = await decryptFile(tampered, dek).then(
+      () => null,
+      (e: unknown) => e,
+    );
+
+    expect(
+      error instanceof DecryptionError || error instanceof InvalidFormatError,
+    ).toBe(true);
+  });
+});
+
+// Spec: encryption-core, "Older versions of a file are not detected"
+describe("DSE3 v2 versions of one file", () => {
+  it("Older version served", async () => {
+    const dek = generateDEK();
+    const older = fillRandom(new Uint8Array(256));
+    const current = fillRandom(new Uint8Array(256));
+    const olderVersion = await blobToUint8Array(
+      (await encryptFile(older, { dek })).encryptedBlob,
+    );
+    await encryptFile(current, { dek });
+
+    const { data } = await decryptFile(olderVersion, dek);
+
+    expect(await blobToUint8Array(data)).toEqual(older);
+  });
+
+  it("Another file served", async () => {
+    const dek = generateDEK();
+    const otherFile = await blobToUint8Array(
+      (await encryptFile(fillRandom(new Uint8Array(256)), { dek: generateDEK() }))
+        .encryptedBlob,
+    );
+
+    await expect(decryptFile(otherFile, dek)).rejects.toBeInstanceOf(
+      DecryptionError,
+    );
+  });
+});
+
+describe("DSE3 v2 extended container", () => {
+  const MAX_FINAL_CIPHERTEXT = DSE3_CHUNK_PLAINTEXT_SIZE + AES_GCM_TAG_SIZE;
+
+  async function container(plaintextSize: number, extraBytes: number) {
+    const dek = generateDEK();
+    const encrypted = await blobToUint8Array(
+      await encryptChunked(fillRandom(new Uint8Array(plaintextSize)), dek, null),
+    );
+    const header = parseDSE3Header(encrypted);
+    const headerSize = getDSE3HeaderSize(header);
+    const extended = new Uint8Array(encrypted.byteLength + extraBytes);
+    extended.set(encrypted);
+    fillRandom(extended.subarray(encrypted.byteLength));
+    return { dek, header, headerSize, extended };
+  }
+
+  type Decrypt = (
+    bytes: Uint8Array,
+    dek: Uint8Array,
+    header: ReturnType<typeof parseDSE3Header>,
+    headerSize: number,
+  ) => Promise<Blob>;
+
+  const decryptors: [string, Decrypt][] = [
+    ["decryptChunked", decryptChunked],
+    [
+      "decryptChunkedFromBlob",
+      (bytes, ...rest) => decryptChunkedFromBlob(new Blob([bytes as BlobPart]), ...rest),
+    ],
+  ];
+
+  describe.each(decryptors)("Extended container: %s", (_, decrypt) => {
+    it("refuses a byte appended after a partial last chunk as ciphertext", async () => {
+      const { dek, header, headerSize, extended } = await container(1000, 1);
+
+      await expect(
+        decrypt(extended, dek, header, headerSize),
+      ).rejects.toBeInstanceOf(DecryptionError);
+    });
+
+    it("refuses a partial last chunk padded past the largest final chunk", async () => {
+      const finalCiphertext = 1000 + AES_GCM_TAG_SIZE;
+      const { dek, header, headerSize, extended } = await container(
+        1000,
+        MAX_FINAL_CIPHERTEXT - finalCiphertext + 1,
+      );
+
+      const result = decrypt(extended, dek, header, headerSize);
+
+      await expect(result).rejects.toBeInstanceOf(InvalidFormatError);
+      await expect(result).rejects.toThrow("trailing bytes after final chunk");
+    });
+
+    it("refuses a byte appended after a full last chunk", async () => {
+      const { dek, header, headerSize, extended } = await container(
+        DSE3_CHUNK_PLAINTEXT_SIZE,
+        1,
+      );
+      expect(header.chunkCount).toBe(1);
+
+      const result = decrypt(extended, dek, header, headerSize);
+
+      await expect(result).rejects.toBeInstanceOf(InvalidFormatError);
+      await expect(result).rejects.toThrow("trailing bytes after final chunk");
+    });
   });
 });

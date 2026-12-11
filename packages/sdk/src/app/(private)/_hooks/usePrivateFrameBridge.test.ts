@@ -39,17 +39,17 @@ import { sectionFromPathname, withoutSearchText } from "./usePrivateFrameBridge"
 
 describe("usePrivateFrameBridge / sectionFromPathname", () => {
   it("maps the archive route to 'archive'", () => {
-    expect(sectionFromPathname("/private/archive")).toBe("archive");
-    expect(sectionFromPathname("/private/archive?foo=bar")).toBe("archive");
+    expect(sectionFromPathname("/encrypted/archive")).toBe("archive");
+    expect(sectionFromPathname("/encrypted/archive?foo=bar")).toBe("archive");
   });
 
   it("maps the rooms list to 'rooms'", () => {
-    expect(sectionFromPathname("/private")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted")).toBe("rooms");
   });
 
   it("maps a room-files sub-route to 'rooms' (still under the active section)", () => {
-    expect(sectionFromPathname("/private/12345")).toBe("rooms");
-    expect(sectionFromPathname("/private/12345?folder=678")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted/12345")).toBe("rooms");
+    expect(sectionFromPathname("/encrypted/12345?folder=678")).toBe("rooms");
   });
 
   it("falls back to 'rooms' for unexpected paths", () => {
@@ -57,8 +57,8 @@ describe("usePrivateFrameBridge / sectionFromPathname", () => {
     expect(sectionFromPathname("/something-else")).toBe("rooms");
   });
 
-  it("treats the /private/archive prefix as the archive section", () => {
-    expect(sectionFromPathname("/private/archived-room")).toBe("archive");
+  it("treats the /encrypted/archive prefix as the archive section", () => {
+    expect(sectionFromPathname("/encrypted/archived-room")).toBe("archive");
   });
 });
 
@@ -68,6 +68,15 @@ describe("usePrivateFrameBridge / withoutSearchText", () => {
       withoutSearchText("?folder=7002&search=Quarterly%20report&privateRooms=true"),
     ).toBe("?folder=7002&privateRooms=true");
     expect(withoutSearchText("?search=Quarterly")).toBe("");
+  });
+
+  it("Navigation after a search of the private rooms list", () => {
+    expect(
+      withoutSearchText(
+        "?filterValue=Board%20plans&sortBy=Title&searchArea=PrivateRooms&privateRooms=true",
+      ),
+    ).toBe("?sortBy=Title&searchArea=PrivateRooms&privateRooms=true");
+    expect(withoutSearchText("?filterValue=Board&search=Q1")).toBe("");
   });
 
   it("passes a query without a search text through unchanged", () => {

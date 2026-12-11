@@ -54,22 +54,47 @@ proposal.md.
    them, list every accepted limitation, and drop the beta-only known issues
    that the prerequisites closed.
 
-3. **The setting sits on top of the E2E rooms app, and an absent field means
-   on.** Standalone administrators keep the app they used during the beta. A
-   server without the field is one that predates the setting, and it ran the
-   beta with the section shown, so the client keeps showing it there.
-   - *Alternative:* an absent field means off.
-   - *Why not:* a client upgraded before its server would hide private rooms that users already rely on.
+3. **The setting is the E2E rooms app (decided by the owner on
+   2026-11-23).** The backend team offered the state of the app in place of
+   a new setting, and since `private-rooms-server-followups` 2.5 the server
+   closes private rooms by it on every installation. The client follows the
+   app on every portal (`private-rooms-server-followups` 3.6) and the SDK
+   private pages do the same (task 5.4), so no settings field, store getter
+   or settings mock is added. Until the state of the app is read the section
+   counts as available, as during the beta.
+   - *Alternative:* a setting of its own on top of the app, as this decision
+     read until 2026-11-23.
+   - *Why not:* two switches for one feature, and the server would have to
+     keep both in step.
 
 4. **The keys routes keep the guard of the beta.** It already renders the page
    while the section is available or the user holds a key; reading the
    setting changes only what "available" means.
+5. **A stored upload whose entry and whose deletion both fail is an accepted
+   limitation (decided by the owner on 2026-12-04).** Criterion 1.19 asked
+   that no failure leave an encrypted file on the server without the access
+   entry of its uploader. `private-rooms-upload-orphan-file` (archived
+   2026-11-11) closes every path but one: when the write of the entry fails
+   after its retries and the deletion of the stored file fails as well, the
+   file stays listed with Common:EncryptionUploadWrapFailed, which asks the
+   user to remove it and upload again. That is the behaviour the main spec
+   requires (`private-rooms/file-operations`, "A stored upload without the
+   uploader's entry is not kept", scenario "Deletion fails"), so the
+   criterion is met as that requirement states it, not as a guarantee that
+   holds through two failures in a row. Nobody can decrypt the file that
+   stays, and its uploader is told. Alternatives: a retry of the deletion
+   from the device at the next visit of the room, not taken, since it
+   covers only a user who returns on the same device and adds state kept
+   on the device; a removal by the server of a stored encrypted file that
+   has no entry of its uploader, which would also cover files orphaned
+   earlier and is a wish for the backend, not a condition of the release.
+   The release notes of task 3.2 list the limitation.
 
 ## Risks / Trade-offs
 
 - **Prerequisite changes are archived but regressions are found later.** →
-  The portal setting is the kill switch. Turning it off hides creation while
-  leaving data reachable.
+  The portal setting is the kill switch. Turning it off hides the feature;
+  nothing is deleted.
 - **The badge removal changes the sidebar screenshots once more.** →
   Regenerate them in the same task as the E2E update, and announce it to the
   teams that merge into the release branch.

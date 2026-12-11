@@ -51,8 +51,12 @@ const env = vi.hoisted(() => ({
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: { names?: string }) =>
-      options?.names ? `${key}:${options.names}` : key,
+    t: (key: string, options?: { names?: string; count?: number }) =>
+      options?.names
+        ? `${key}:${options.names}`
+        : options?.count !== undefined
+          ? `${key}:${options.count}`
+          : key,
   }),
 }));
 
@@ -61,7 +65,7 @@ vi.mock("@docspace/shared/context/encryption", () => ({
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
-  toastr: { error: vi.fn() },
+  toastr: { error: vi.fn(), success: vi.fn() },
 }));
 
 vi.mock("@docspace/shared/api/files", () => ({
@@ -98,6 +102,7 @@ vi.mock("./useEncryptedUpload", () => ({
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { decryptEncryptedItemToFile } from "@docspace/shared/services/private-room/encrypted-copy";
+import { NoAccessError } from "@docspace/shared/services/encryption/errors";
 
 import { useEncryptedCopyMove } from "./useEncryptedCopyMove";
 
@@ -204,17 +209,112 @@ describe("useEncryptedCopyMove", () => {
     expect(toastr.error).not.toHaveBeenCalled();
   });
 
-  it("Locked identity: the copy is cancelled with the locked-operation toast", async () => {
+  // Spec: private-rooms/sdk-surface, "SDK reports a copy of encrypted files as a copy"
+  describe("SDK reports a copy of encrypted files as a copy", () => {
+    const duplicate = () =>
+      act(() => actions.duplicateFile({ item: MEMO, roomId: 10, folderId: 10 }));
+
+    it("Duplicate in a private room", async () => {
+      await duplicate();
+
+      expect(toastr.success).toHaveBeenCalledTimes(1);
+      expect(toastr.success).toHaveBeenCalledWith("Common:FileCopiedCount:1");
+    });
+
+    it("Copy out of a private room: the plain upload reports it, the hook adds nothing", async () => {
+      await copyTo(30);
+
+      expect(env.uploadDecrypted).toHaveBeenCalledTimes(1);
+      expect(toastr.success).not.toHaveBeenCalled();
+    });
+
+    it("One file of several fails", async () => {
+      env.uploadFiles
+        .mockResolvedValueOnce({ ok: true })
+        .mockResolvedValueOnce({ ok: false });
+
+      await act(() =>
+        actions.copyFiles({
+          files: [MEMO, { ...MEMO, id: 8, title: "new.txt" }],
+          destFolderId: 21,
+          sourceRoomId: 10,
+          uploadDecrypted: env.uploadDecrypted,
+        }),
+      );
+
+      expect(toastr.success).toHaveBeenCalledWith("Common:FileCopiedCount:1");
+      expect(toastr.error).toHaveBeenCalledWith(
+        "Common:EncryptedCopyFailed:new.txt",
+      );
+    });
+
+    it("Nothing stored", async () => {
+      env.uploadFiles.mockResolvedValueOnce({ ok: false });
+
+      await duplicate();
+
+      expect(toastr.success).not.toHaveBeenCalled();
+    });
+  });
+
+  it("Unlock declined on a copy in the SDK", async () => {
     env.requireIdentity.mockResolvedValueOnce(null as never);
 
     await copyTo(21);
 
-    expect(toastr.error).toHaveBeenCalledWith(
-      "Common:EncryptionLockedAddMembers",
-    );
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:EncryptionLockedCopy");
     expect(decryptEncryptedItemToFile).not.toHaveBeenCalled();
     expect(env.uploadFiles).not.toHaveBeenCalled();
     expect(env.uploadDecrypted).not.toHaveBeenCalled();
+  });
+
+  it("Unlock declined on a duplicate in the SDK", async () => {
+    env.requireIdentity.mockResolvedValueOnce(null as never);
+
+    await act(() =>
+      actions.duplicateFile({ item: MEMO, roomId: 10, folderId: 10 }),
+    );
+
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:EncryptionLockedCopy");
+    expect(decryptEncryptedItemToFile).not.toHaveBeenCalled();
+    expect(env.uploadFiles).not.toHaveBeenCalled();
+  });
+
+  it("Duplicate of a file without a wrap in the SDK", async () => {
+    vi.mocked(decryptEncryptedItemToFile).mockRejectedValueOnce(
+      new NoAccessError("me"),
+    );
+
+    await act(() =>
+      actions.duplicateFile({ item: MEMO, roomId: 10, folderId: 10 }),
+    );
+
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:EncryptedFileNoAccessYet");
+    expect(env.uploadFiles).not.toHaveBeenCalled();
+  });
+
+  it("One file of several without a wrap in the SDK", async () => {
+    const notShared = { ...MEMO, id: 8, title: "new.txt" };
+    vi.mocked(decryptEncryptedItemToFile)
+      .mockResolvedValueOnce(new File(["plain"], "memo.txt"))
+      .mockRejectedValueOnce(new NoAccessError("me"));
+
+    await act(() =>
+      actions.copyFiles({
+        files: [MEMO, notShared],
+        destFolderId: 30,
+        sourceRoomId: 10,
+        uploadDecrypted: env.uploadDecrypted,
+      }),
+    );
+
+    const [uploaded] = env.uploadDecrypted.mock.calls[0] as unknown as [File[]];
+    expect(uploaded.map((f) => f.name)).toEqual(["memo.txt"]);
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:EncryptedCopyFailed:new.txt");
   });
 
   it("Destination unknown", async () => {

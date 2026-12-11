@@ -203,7 +203,7 @@
       "approved_at": null
     }
   },
-  "updated_at": "2026-11-06T10:45:54.555Z",
+  "updated_at": "2026-12-02T16:00:45.530Z",
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/portal-renaming.js",
@@ -219,7 +219,7 @@
     },
     {
       "file_path": "/packages/shared/utils/common.tsx",
-      "line_number": 226,
+      "line_number": 234,
       "context": "t: TTranslation,\n ) => {\n const validName = new RegExp(nameValidator.regex);\n switch (true) {\n case value === \"\":\n return setError(t(\"Common:PortalNameEmpty\"));\n case value.length < nameValidator.minLength ||\n value.length > nameValidator.maxLength:\n return setError(\n t(\"Common:PortalNameLength\", {\n minLength: nameValidator.minLength.toString(),",
       "module": "/packages/shared"
     }

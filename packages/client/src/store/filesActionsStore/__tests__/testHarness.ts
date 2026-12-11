@@ -92,6 +92,8 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
     error: vi.fn(),
     info: vi.fn(),
     warning: vi.fn(),
+    clear: vi.fn(),
+    isActive: vi.fn(() => false),
   },
 }));
 
@@ -164,6 +166,8 @@ const defaultFakes = (): FakeStores => ({
     fetchTreeFolders: vi.fn(async () => {}),
     updateTreeFoldersItem: vi.fn(),
     getRootFolder: () => ({}),
+    syncAiHubRootProject: vi.fn(),
+    removeAiHubRootProject: vi.fn(),
   },
   filesStore: {
     selection: [],
@@ -199,6 +203,7 @@ const defaultFakes = (): FakeStores => ({
   filesSettingsStore: {
     getIcon: () => "icon.svg",
     extsWebEdited: [],
+    extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
     confirmDelete: true,
   },
   dialogsStore: {
@@ -236,6 +241,8 @@ const defaultFakes = (): FakeStores => ({
   },
   userStore: {
     user: { id: "user-1", isAdmin: false },
+    encryptionKeys: [],
+    ensureEncryptionKeys: async () => [],
   },
   currentTariffStatusStore: {},
   peopleStore: {
@@ -244,6 +251,7 @@ const defaultFakes = (): FakeStores => ({
   currentQuotaStore: {
     isDefaultRoomsQuotaSet: false,
     maxCountRoomsByQuota: 0,
+    refreshAIAgentsCount: vi.fn(),
   },
   indexingStore: {
     isIndexEditingMode: false,

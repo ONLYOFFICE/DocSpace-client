@@ -53,13 +53,7 @@ import { createChunks, runWithConcurrency } from "@onlyoffice/apps-ui-kit/upload
 
 import { useTranslation } from "react-i18next";
 
-import {
-  getDisplayFileNames,
-  getUniqueFileTitle,
-} from "@docspace/shared/services/private-room/encrypted-create-rules";
-
 import { useNavigationStore } from "@/app/(docspace)/_store/NavigationStore";
-import { useFilesListStore } from "@/app/(docspace)/_store/FilesListStore";
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
 import { useUploadStore } from "@/app/(docspace)/_store/UploadStore";
 import { useSDKConfig } from "@/providers/SDKConfigProvider";
@@ -126,7 +120,6 @@ type UseDocsActionsOptions = {
 export default function useDocsActions(options?: UseDocsActionsOptions) {
   const router = useRouter();
   const navigationStore = useNavigationStore();
-  const filesListStore = useFilesListStore();
   const { filesSettings } = useFilesSettingsStore();
   const uploadStore = useUploadStore();
   const { sdkConfig } = useSDKConfig();
@@ -149,14 +142,19 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     files: { file: File; uniqueId: string }[];
     conflictNames: string[];
     folderId: number | string;
+    isCopy: boolean;
   } | null>(null);
 
   const [dialogVisible, setDialogVisible] = useState(false);
   const [dialogType, setDialogType] = useState<CreateFileDialogType>("folder");
   const [isCreating, setIsCreating] = useState(false);
 
+  // Spec: private-rooms/sdk-surface, "No upload or creation without the create right"
+  const isPrivatePage = !!options?.privateCreate;
+
   const navigateToCreate = useCallback(
     (folderId: number | string, fileTitle: string) => {
+      if (isPrivatePage) return;
       if (sdkConfig?.events?.onEditorOpen) {
         setIsCreating(true);
         createFile(folderId, fileTitle)
@@ -183,7 +181,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         frameConfig: sdkConfig,
       });
     },
-    [openInSameTab, sdkConfig, router],
+    [isPrivatePage, openInSameTab, sdkConfig, router],
   );
 
   useEffect(() => {
@@ -236,17 +234,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       if (filesSettings?.keepNewFileName) {
         const name = getDefaultFileName(type, t);
         if (createFileOverride && isDocumentType(type)) {
-          void createDocument(
-            folderId,
-            privateCreate
-              ? getUniqueFileTitle(
-                  name,
-                  type,
-                  getDisplayFileNames(filesListStore.items),
-                )
-              : name,
-            type,
-          );
+          void createDocument(folderId, name, type);
         } else if (type === "folder") {
           setIsCreating(true);
           createFolder(folderId, name)
@@ -275,8 +263,6 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       createFileOverride,
       createDocument,
       isFileCreationWithheld,
-      privateCreate,
-      filesListStore,
     ],
   );
 
@@ -327,6 +313,8 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       taggedFiles: { file: File; uniqueId: string }[],
       folderId: number | string,
       createNewIfExist: boolean,
+      // The files are decrypted copies leaving a private room, not an upload.
+      isCopy = false,
     ) => {
       const chunkSize = filesSettings?.chunkUploadSize ?? DEFAULT_CHUNK_SIZE;
       const maxThreads =
@@ -421,8 +409,11 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         const successCount = uploadStore.items.filter(
           (i) => i.status === "uploaded",
         ).length;
+        // Spec: private-rooms/sdk-surface, "SDK reports a copy of encrypted files as a copy"
         toastr.success(
-          t("Common:ItemsSuccessfullyUploaded", { count: successCount }),
+          isCopy
+            ? t("Common:FileCopiedCount", { count: successCount })
+            : t("Common:ItemsSuccessfullyUploaded", { count: successCount }),
         );
         router.refresh();
       }
@@ -431,7 +422,11 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
   );
 
   const defaultUploadFilesToFolder = useCallback(
-    async (files: FileList | File[], targetFolderId?: number | string) => {
+    async (
+      files: FileList | File[],
+      targetFolderId?: number | string,
+      isCopy = false,
+    ) => {
       const folderId = targetFolderId ?? getFolderId();
       if (!folderId) return;
 
@@ -458,6 +453,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
             files: taggedFiles,
             conflictNames,
             folderId,
+            isCopy,
           };
           setUploadConflictItems(
             conflictNames.map((name) => ({ title: name, isFile: true })),
@@ -469,7 +465,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         // If conflict check fails, proceed with upload (createNewIfExist=true as safe default)
       }
 
-      await doUpload(taggedFiles, folderId, true);
+      await doUpload(taggedFiles, folderId, true, isCopy);
     },
     [getFolderId, doUpload],
   );
@@ -478,8 +474,14 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     (files: FileList | File[], targetFolderId?: number | string) =>
       options?.uploadFilesToFolderOverride
         ? options.uploadFilesToFolderOverride(files, targetFolderId)
-        : defaultUploadFilesToFolder(files, targetFolderId),
-    [options?.uploadFilesToFolderOverride, defaultUploadFilesToFolder],
+        : isPrivatePage
+          ? Promise.resolve()
+          : defaultUploadFilesToFolder(files, targetFolderId),
+    [
+      options?.uploadFilesToFolderOverride,
+      isPrivatePage,
+      defaultUploadFilesToFolder,
+    ],
   );
 
   const confirmUploadConflict = useCallback(
@@ -497,7 +499,12 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
 
       setUploadConflictItems([]);
       const createNewIfExist = resolveType === ConflictResolveType.Duplicate;
-      await doUpload(pending.files, pending.folderId, createNewIfExist);
+      await doUpload(
+        pending.files,
+        pending.folderId,
+        createNewIfExist,
+        pending.isCopy,
+      );
     },
     [doUpload],
   );

@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Phần «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Không gian «{{folderTitle}}»",
   "FormRoomAIAnalyzeTitle": "Ph phản hồi bằng AI",
-  "FormRoomAIModalConnect": "Kết cơ dữ liệu",
-  "FormRoomAIModalDescription": "Kết nối cơ sở dữ liệu để phân tích tất cả các phản hồi đã thu thập bằng \"Ask AI\". Bạn có thể tiếp tục mà không cần kết nối và chỉ hỏi về biểu mẫu này.",
-  "FormRoomAIModalTitle": "Nhận thông tin chi tiết tốt hơn",
   "FormRoomAINotConnectedDescription": "Lưu trữ các phản hồi dưới dạng dữ liệu có cấu trúc. Bật đồng bộ hóa cơ sở dữ liệu trong cài đặt không gian để mở khóa phân tích AI với \"Ask AI\".",
   "FormRoomAIProviderNotConnected": "Kết nối nhà cung cấp AI trong cài đặt không gian làm việc để phân tích dữ liệu biểu mẫu bằng \"Ask AI\", tạo biểu đồ và khám phá thông tin chuyên sâu.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Hãy đề nghị <1>siêu quản trị viên</1> kết nối và bật một nhà cung cấp AI trong cài đặt không gian làm việc để phân tích dữ liệu biểu mẫu bằng \"Ask AI\", tạo biểu đồ và khám phá thông tin chi tiết.",
@@ -37,8 +34,10 @@
   "GoToDate": "Đến ngày",
   "GroupsEmptyScreenText": "Xem chi tiết nhóm tại đây",
   "GuestsEmptyScreenText": "Xem thông tin khách tại đây",
+  "HistoryEmptyForDateText": "Không có hoạt động nào trong ngày này",
   "HistoryEmptyScreenText": "Lịch sử hoạt động sẽ được hiển thị ở đây",
   "HistoryThirdParty": "Hiển thị lịch sử không khả dụng cho các phòng công cộng có kho lưu trữ của bên thứ ba được kết nối",
+  "KnowledgeBasesEmptyScreenText": "Xem chi tiết cơ sở kiến thức tại đây",
   "LastUpdateInfo": "Cập nhật lần cuối",
   "LifetimeEnds": "Thời gian tồn tại kết thúc",
   "MembersEmptyScreenText": "Xem chi tiết thành viên tại đây",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Xem chi tiết phòng tại đây",
   "SelectedGroups": "Các nhóm được chọn",
   "SelectedUsers": "Tài khoản đã chọn",
+  "SkillSetsEmptyScreenText": "Xem chi tiết bộ kỹ năng tại đây",
   "StorageType": "Kiểu lưu trữ",
   "Users": "Người dùng"
 }

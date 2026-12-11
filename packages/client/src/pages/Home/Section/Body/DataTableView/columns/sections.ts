@@ -55,7 +55,10 @@ export type TCellKind =
   | "sharedBy"
   | "accessLevel"
   | "tags"
-  | "quota";
+  | "quota"
+  | "skillsCount"
+  | "usedBy"
+  | "skillDescription";
 
 /** The `tableStore` property that says whether a column is on. */
 type TColumnFlag = {
@@ -100,6 +103,10 @@ export type TSection = {
   quickButtons: boolean;
   /** The rooms list: its sort lives in `roomsFilter`, not the files filter. */
   rooms?: boolean;
+  /** Each name is followed by its knowledge base's indexing status. */
+  knowledgeStatus?: boolean;
+  /** Names are shown without their file's extension. */
+  withoutExtension?: boolean;
   columns: TSectionColumn[];
 };
 
@@ -115,6 +122,11 @@ export type TFilesSection = Extract<
   | "vdrIndexing"
   | "rooms"
   | "templates"
+  | "aiRooms"
+  | "skillSets"
+  | "knowledgeBases"
+  | "skills"
+  | "knowledgeFiles"
 >;
 
 /** `<section>-cell-<part>-<index>`, the test ids of most old rows. */
@@ -164,6 +176,58 @@ const roomsColumns = (
     ...keys.storage,
     title: (t, { isDefaultRoomsQuotaSet, isArchiveFolder }) =>
       isDefaultRoomsQuotaSet && !isArchiveFolder
+        ? t("Common:StorageAndQuota")
+        : t("Common:Storage"),
+    cell: "quota",
+    testId: "storage",
+    sortKey: SortByFieldName.UsedSpace,
+    when: ({ showStorageInfo }) => showStorageInfo,
+    slotWhenAbsent: false,
+  },
+];
+
+/**
+ * The lists of the AI section hold rooms of one type each, so they have no
+ * Type column at all, not even an empty slot.
+ */
+const aiRoomsColumns = (): TSectionColumn[] =>
+  roomsColumns({
+    type: { id: "Type", flag: "roomColumnTypeIsEnabled" },
+    tags: { id: "Tags", flag: "roomColumnTagsIsEnabled" },
+    owner: { id: "Owner", flag: "roomColumnOwnerIsEnabled" },
+    activity: { id: "Activity", flag: "roomColumnActivityIsEnabled" },
+    storage: { id: "Storage", flag: "roomQuotaColumnIsEnable" },
+  }).filter((column) => column.id !== "Type");
+
+/**
+ * Owner, last change and storage of a Skill sets or Knowledge bases list:
+ * each of them a room. The storage is titled with the quota while the AI
+ * quota setting is on (`isDefaultRoomsQuotaSet` holds it in the AI section).
+ */
+const aiListColumns = (
+  keys: Record<
+    "owner" | "activity" | "storage",
+    Pick<TSectionColumn, "id" | "flag">
+  >,
+): TSectionColumn[] => [
+  {
+    ...keys.owner,
+    title: (t) => t("Common:Owner"),
+    cell: "author",
+    testId: "owner",
+    sortKey: SortByFieldName.Author,
+  },
+  {
+    ...keys.activity,
+    title: (t) => t("Common:LastModified"),
+    cell: "modified",
+    testId: "activity",
+    sortKey: SortByFieldName.ModifiedDate,
+  },
+  {
+    ...keys.storage,
+    title: (t, { isDefaultRoomsQuotaSet }) =>
+      isDefaultRoomsQuotaSet
         ? t("Common:StorageAndQuota")
         : t("Common:Storage"),
     cell: "quota",
@@ -509,7 +573,7 @@ export const SECTIONS: Record<TFilesSection, TSection> = {
     ],
   },
 
-  // Rooms, Archive, Forms and the AI section, all under the rooms keys.
+  // Rooms, Archive and Forms.
   rooms: {
     cellTestId: dashed("rooms"),
     nameSortable: true,
@@ -545,6 +609,144 @@ export const SECTIONS: Record<TFilesSection, TSection> = {
         flag: "templateRoomQuotaColumnIsEnable",
       },
     }),
+  },
+
+  // The AI section's own lists (AI Workspace and the like): the rooms
+  // columns and flags, without Type.
+  aiRooms: {
+    cellTestId: dashed("rooms"),
+    nameSortable: true,
+    quickButtons: true,
+    rooms: true,
+    columns: aiRoomsColumns(),
+  },
+
+  // The Skill sets list: each set by how many skills it holds (its Markdown
+  // files: a set has no folders) and how many agents use it.
+  skillSets: {
+    cellTestId: dashed("skill-sets"),
+    nameSortable: true,
+    quickButtons: true,
+    rooms: true,
+    columns: [
+      {
+        id: "SkillsSkillSets",
+        flag: "skillsSkillSetsColumnIsEnabled",
+        title: (t) => t("Common:Skills"),
+        cell: "skillsCount",
+        testId: "skills",
+      },
+      {
+        id: "UsedBySkillSets",
+        flag: "usedBySkillSetsColumnIsEnabled",
+        title: (t) => t("Common:UsedBy"),
+        cell: "usedBy",
+        testId: "used-by",
+      },
+      ...aiListColumns({
+        owner: { id: "OwnerSkillSets", flag: "ownerSkillSetsColumnIsEnabled" },
+        activity: {
+          id: "ActivitySkillSets",
+          flag: "activitySkillSetsColumnIsEnabled",
+        },
+        storage: {
+          id: "StorageSkillSets",
+          flag: "storageSkillSetsColumnIsEnabled",
+        },
+      }),
+    ],
+  },
+
+  // The Knowledge bases list: each base by how many agents use it; its name
+  // carries how far its files are indexed.
+  knowledgeBases: {
+    cellTestId: dashed("knowledge-bases"),
+    nameSortable: true,
+    quickButtons: true,
+    rooms: true,
+    knowledgeStatus: true,
+    columns: [
+      {
+        id: "UsedByKnowledgeBases",
+        flag: "usedByKnowledgeBasesColumnIsEnabled",
+        title: (t) => t("Common:UsedBy"),
+        cell: "usedBy",
+        testId: "used-by",
+      },
+      ...aiListColumns({
+        owner: {
+          id: "OwnerKnowledgeBases",
+          flag: "ownerKnowledgeBasesColumnIsEnabled",
+        },
+        activity: {
+          id: "ActivityKnowledgeBases",
+          flag: "activityKnowledgeBasesColumnIsEnabled",
+        },
+        storage: {
+          id: "StorageKnowledgeBases",
+          flag: "storageKnowledgeBasesColumnIsEnabled",
+        },
+      }),
+    ],
+  },
+
+  // An open skill set lists skills: what each is for, not what file it is.
+  skills: {
+    cellTestId: dashed("skills"),
+    nameSortable: true,
+    quickButtons: true,
+    withoutExtension: true,
+    columns: [
+      {
+        id: "DescriptionSkill",
+        flag: "descriptionSkillColumnIsEnabled",
+        title: (t) => t("Common:DescriptionLabel"),
+        cell: "skillDescription",
+        testId: "description",
+      },
+      {
+        id: "ModifiedSkill",
+        flag: "modifiedSkillColumnIsEnabled",
+        title: (t) => t("Common:LastModified"),
+        cell: "modified",
+        testId: "modified",
+        sortKey: SortByFieldName.ModifiedDate,
+      },
+    ],
+  },
+
+  // An open knowledge base lists what was added to it: how large each file
+  // is, who added it and when.
+  knowledgeFiles: {
+    cellTestId: dashed("knowledge-files"),
+    nameSortable: true,
+    quickButtons: true,
+    columns: [
+      {
+        id: "SizeKnowledgeFile",
+        flag: "sizeKnowledgeFileColumnIsEnabled",
+        title: (t) => t("Common:Size"),
+        cell: "size",
+        testId: "size",
+        sortKey: SortByFieldName.Size,
+      },
+      {
+        id: "AuthorKnowledgeFile",
+        flag: "authorKnowledgeFileColumnIsEnabled",
+        title: (t) => t("Common:AddedBy"),
+        cell: "author",
+        testId: "author",
+        sortKey: SortByFieldName.Author,
+      },
+      {
+        id: "CreatedKnowledgeFile",
+        flag: "createdKnowledgeFileColumnIsEnabled",
+        title: (t) => t("Common:Added"),
+        cell: "created",
+        testId: "created",
+        sortKey: SortByFieldName.CreationDate,
+      },
+    ],
   },
 };
 

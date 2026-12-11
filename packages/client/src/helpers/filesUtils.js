@@ -79,11 +79,17 @@ export const getRoomTypeName = (room, t) => {
     case RoomsType.KnowledgeRoom:
       return t("Common:KnowledgeRooms");
     case RoomsType.AiProjectRoom:
-      return t("Common:AIProjectRoomTitle");
+      return t("Common:AIAgent");
     default:
       break;
   }
 };
+
+// Spec: private-rooms/room-membership, "Private room type is labelled Private"
+export const getRoomTypeLabel = (room, t) =>
+  room?.private
+    ? t("Common:PrivateRoomType")
+    : getRoomTypeName(room?.roomType, t);
 
 export const getDefaultFileName = (format) => {
   switch (format) {

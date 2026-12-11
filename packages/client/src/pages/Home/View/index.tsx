@@ -36,7 +36,7 @@
 import React from "react";
 import { inject, observer } from "mobx-react";
 import { Trans, useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useOutletContext } from "react-router";
 
 import { getCategoryType } from "@docspace/shared/utils/common";
 import { CategoryType } from "@docspace/shared/constants";
@@ -75,6 +75,9 @@ import EmptyAiRoomsContainerConnected from "SRC_DIR/components/EmptyContainer/Em
 
 // Every prop of the project view is injected.
 const AiProjectView = AiProjectViewConnected as unknown as React.FC;
+
+/** The address of a room of the AI section (an agent, a skill set, a knowledge base). */
+const isAiRoomAddress = (pathname: string) => /^\/ai-rooms\/\d+\//.test(pathname);
 const EmptyAiRoomsContainer = EmptyAiRoomsContainerConnected as unknown as React.FC;
 
 type ViewProps = UseContactsProps &
@@ -272,7 +275,19 @@ const View = ({
     groupsAbortController,
   });
 
+  // Home says when the section around this view is already the loaded one:
+  // the Agents list left for its Templates tab and come back to. The header,
+  // the tabs and the filter stay then, and only the list is read again.
+  const outletContext = useOutletContext<
+    { keepSectionLoaded?: boolean } | undefined
+  >();
+  const keepSectionLoadedRef = React.useRef(
+    outletContext?.keepSectionLoaded === true,
+  );
+
   React.useLayoutEffect(() => {
+    if (keepSectionLoadedRef.current) return;
+
     setIsSectionHeaderLoading(true, false);
   }, [setIsSectionHeaderLoading]);
 
@@ -499,7 +514,11 @@ const View = ({
             />
           ) : currentView === "profile" ? (
             <ProfileSectionBodyContent />
-          ) : isAiProjectRoomRoot && !isLoading ? (
+          ) : isAiProjectRoomRoot &&
+            // On the way to another room of the AI section the agent's view
+            // stays: taken away for the load, it closed the agent and its
+            // chat showed the default greeting between two agents.
+            (!isLoading || isAiRoomAddress(location.pathname)) ? (
             <AiProjectView />
           ) : isAiRoomsOff && !isLoading ? (
             <EmptyAiRoomsContainer />

@@ -82,6 +82,12 @@ import {
   showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
 import {
+  getAiWorkspaceCreatePayload,
+  isAiWorkspacePath,
+} from "SRC_DIR/helpers/aiWorkspace";
+import { isAiHubRoomType } from "@docspace/shared/utils/aiHubRoomType";
+import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
+import {
   onClickEditRoom as onClickEditRoomHelper,
   onShowEditingToast,
   onShowInfoPanel as onShowInfoPanelHelper,
@@ -134,8 +140,6 @@ import {
   onCreateTemplateImpl,
   onSyncXlsxDataImpl,
   handleCopyPrimaryLinkImpl,
-  _resolveRoomImpl,
-  _syncInfoPanelRoomImpl,
   askAIImpl,
 } from "./contextOptionsStore/actions.helpers";
 import type DialogsStore from "./DialogsStore";
@@ -435,6 +439,13 @@ class ContextOptionsStore {
   };
 
   onClickLinkEdit = async (item: TContextItem) => {
+    // A Markdown file is edited by the Markdown plugin only; without it
+    // there is no editing, and the document editor is never opened for it.
+    if (isMarkdownFile(item.fileExst)) {
+      await this.pluginStore.openMarkdownFile(item as unknown as TFile);
+      return;
+    }
+
     // Confirm pausing form filling if form is active
     const confirmed = await this.confirmPauseFormSubmissions(item);
     if (!confirmed) return;
@@ -535,8 +546,17 @@ class ContextOptionsStore {
   // original .js silently ignored — the optional parameter keeps those calls
   // type-correct without changing runtime behavior.
   onDuplicate = (item: TContextItem, _t?: TTranslation) => {
-    if (item.isRoom && this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A skill set or a knowledge base counts against the AI agents limit.
+    const isAiHubRoom = item.isRoom && isAiHubRoomType(item.roomType);
+    const isWarning = isAiHubRoom
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : item.isRoom && this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiHubRoom ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -759,9 +779,9 @@ class ContextOptionsStore {
   // original .js forwarded as-is to getDefaultAccessUser — the cast keeps
   // that behavior.
   onClickInviteUsers = (roomId: number | string, roomType?: RoomsType) => {
-    const { isGracePeriod } = this.currentTariffStatusStore;
+    const { isGracePeriodRestricted } = this.currentTariffStatusStore;
 
-    if (isGracePeriod) {
+    if (isGracePeriodRestricted) {
       this.dialogsStore.setQuotaWarningDialogVisible(true);
     } else {
       this.dialogsStore.setInvitePanelOptions({
@@ -966,10 +986,6 @@ class ContextOptionsStore {
 
   getManageLinkOptions = (item: TContextItem)=> getManageLinkOptionsImpl(this, item);
 
-  _resolveRoom = async (): Promise<TContextItem | null>=> _resolveRoomImpl(this);
-
-  _syncInfoPanelRoom = (newRoom: TRoom)=> _syncInfoPanelRoomImpl(this, newRoom);
-
   askAI = async (item: TContextItem, analyze = false)=>
     askAIImpl(this, item, analyze);
 
@@ -988,8 +1004,18 @@ class ContextOptionsStore {
     fromItem?: boolean,
     context: string = "context_menu",
   ) => {
-    if (this.currentQuotaStore.isWarningRoomsDialog) {
-      this.dialogsStore.setQuotaWarningDialogVisible(true);
+    // A new room of the AI section counts against its own plan limit
+    // (`aiagent`), a room from an item against the rooms one.
+    const isAiWorkspace = !fromItem && isAiWorkspacePath();
+    const isWarning = isAiWorkspace
+      ? this.currentQuotaStore.isWarningAIAgentsDialog
+      : this.currentQuotaStore.isWarningRoomsDialog;
+
+    if (isWarning) {
+      this.dialogsStore.setQuotaWarningDialogVisible(
+        true,
+        isAiWorkspace ? "aiAgents" : "rooms",
+      );
       return;
     }
 
@@ -1032,9 +1058,10 @@ class ContextOptionsStore {
       event.payload = { isFormsCreate: true };
     }
 
-    // "AI rooms" draws its own chooser.
+    // The AI Workspace list creates what it holds: the entry's room type,
+    // or an agent on the root.
     if (!fromItem && window.location.pathname.startsWith("/ai-rooms/")) {
-      event.payload = { isAiRoomsCreate: true };
+      event.payload = getAiWorkspaceCreatePayload(window.location.search);
     }
 
     window.dispatchEvent(event);
@@ -1079,13 +1106,13 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileDialogVisible(true);
   };
 
-  // `createRoomFromTemplate` is set from the Forms root, where there is no
-  // folder to create a file in: the picked template must produce a form space
-  // built around it instead of a bare PDF (see onCreateTemplateImpl). Without
-  // it the create falls through to the file branch and the editor opens on a
-  // file the user may not create there -- "Access denied".
   onShowTemplateGallery = (createRoomFromTemplate = false) => {
-    this.oformsStore.setCreateRoomFromTemplate(createRoomFromTemplate);
+    // At the Forms root, a picked template must create a form space regardless
+    // of which menu opened the gallery.
+    const fromFormsRoot =
+      createRoomFromTemplate || this.treeFoldersStore.isFormsFolder;
+
+    this.oformsStore.setCreateRoomFromTemplate(fromFormsRoot);
     this.oformsStore.setTemplateGalleryVisible(true);
     // the original .js passed a possibly-null selected folder
     // id through unchecked — the non-null assertion keeps that behavior.
@@ -1104,19 +1131,45 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileKnowledgeRoomDialogVisible(true);
   };
 
-  onShowGenerateSkillDialog = () => {
-    this.dialogsStore.setGenerateSkillDialogVisible(true);
+  // The request is performed by SkillSetChatBridge, which holds the chat
+  // stores: the chat opens with a skill asked for in its composer.
+  onCreateSkillWithAI = () => {
+    this.filesActionsStore.aiPresetsStore?.requestCreateSkill();
   };
 
   /**
-   * "Create skill with AI" is offered while the AI can write one: AI services
-   * are on and AI is set up on the portal (unknown counts as set up until the
-   * chat profiles are read, as for the AI rooms).
+   * A Markdown file can be created: the Markdown plugin, which opens it for
+   * editing, is enabled.
+   */
+  get isCreateMarkdownAvailable() {
+    return this.pluginStore.isMarkdownEditorAvailable;
+  }
+
+  /**
+   * A skill can be created in an Instructions room: the AI service, which
+   * writes it from the skill template, is on. No model is needed for it.
+   */
+  get isCreateSkillAvailable() {
+    return !!this.settingsStore.aiServicesEnabled;
+  }
+
+  /**
+   * A skill can be written with AI where the chat that writes it works: the
+   * AI services are on and set up (unknown counts as set up until the chat
+   * profiles are read, as for the AI rooms), and the user may use the chat,
+   * as Shell's `canUseAi` says - a signed-in user who is no guest, on a
+   * portal whose paid period has not run out. Elsewhere the item would open
+   * nothing.
    */
   get isCreateSkillWithAIAvailable() {
+    const { user } = this.userStore;
+
     return (
-      this.settingsStore.aiServicesEnabled &&
-      this.settingsStore.aiReady !== false
+      !!this.settingsStore.aiServicesEnabled &&
+      this.settingsStore.aiReady !== false &&
+      !!user &&
+      !user.isVisitor &&
+      !this.currentTariffStatusStore.isNotPaidPeriod
     );
   }
 

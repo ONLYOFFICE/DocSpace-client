@@ -67,6 +67,9 @@ vi.mock("PUBLIC_DIR/images/icons/12/lock.react.svg?url", () => ({
 vi.mock("PUBLIC_DIR/images/favorite.react.svg?url", () => ({
   default: "favorite-icon.svg",
 }));
+vi.mock("PUBLIC_DIR/images/icons/16/catalog.ai-chat-bubble.react.svg?url", () => ({
+  default: "chat-bubble-icon.svg",
+}));
 
 // Mock isTablet and isDesktop
 vi.mock("../../utils", async () => {
@@ -98,6 +101,7 @@ const mockT = ((key: string, params?: Record<string, string>) => {
     "Common:FileWillBeDeletedPermanently": `File will be deleted permanently on ${params?.date || ""}`,
     "Common:SectionMoveNotification": `File will be moved to ${params?.sectionName || ""} on ${params?.date || ""}`,
     "Common:TrashSection": "Trash",
+    "Common:UseInChat": "Use in chat",
   };
 
   return translations[key] || key;
@@ -242,6 +246,106 @@ describe("<QuickButtons />", () => {
     await userEvent.click(shareButton);
 
     expect(onClickShare).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers Use in chat in place of the share link when given", async () => {
+    const onUseInChat = vi.fn();
+
+    renderWithTheme(
+      <QuickButtons {...baseProps} onUseInChat={onUseInChat} />,
+    );
+
+    expect(screen.queryByTitle("Copy Shared Link")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByTitle("Use in chat"));
+
+    expect(onUseInChat).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers Use in chat on a skill set, a room", () => {
+    renderWithTheme(
+      <QuickButtons
+        {...baseProps}
+        item={{
+          ...baseFileItem,
+          isRoom: true,
+          roomType: RoomsType.InstructionsRoom,
+        } as unknown as TFile}
+        onUseInChat={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTitle("Use in chat")).toBeInTheDocument();
+  });
+
+  describe("links of a private item", () => {
+    const privateRoom = {
+      ...baseFileItem,
+      isRoom: true,
+      private: true,
+      shared: true,
+      canShare: false,
+      roomType: RoomsType.CustomRoom,
+      access: ShareAccessRights.None,
+    } as unknown as TFile;
+
+    it("Item with links", async () => {
+      const onOpenPrivateLinks = vi.fn();
+      renderWithTheme(
+        <QuickButtons
+          {...baseProps}
+          item={privateRoom}
+          onOpenPrivateLinks={onOpenPrivateLinks}
+        />,
+      );
+
+      await userEvent.click(screen.getByTestId("quick-buttons-private-links"));
+
+      expect(onOpenPrivateLinks).toHaveBeenCalledTimes(1);
+      // The mark stands in place of the copy of a primary link, which a
+      // private room does not have.
+      expect(screen.queryByTitle("Copy Shared Link")).not.toBeInTheDocument();
+    });
+
+    it("Item with links: the mark carries their number", () => {
+      renderWithTheme(
+        <QuickButtons
+          {...baseProps}
+          item={privateRoom}
+          onOpenPrivateLinks={vi.fn()}
+          privateLinksCount={3}
+        />,
+      );
+
+      expect(
+        screen.getByTestId("quick-buttons-private-links-count"),
+      ).toHaveTextContent("3");
+    });
+
+    it("Manager in the SDK", () => {
+      // No handler given, as where the links are not offered: no mark, and
+      // no copy of a link either.
+      renderWithTheme(<QuickButtons {...baseProps} item={privateRoom} />);
+
+      expect(screen.queryByTestId("quick-buttons-private-links")).toBeNull();
+      expect(screen.queryByTitle("Copy Shared Link")).not.toBeInTheDocument();
+    });
+
+    it("keeps the copy of the primary link of an ordinary room", () => {
+      renderWithTheme(
+        <QuickButtons
+          {...baseProps}
+          item={{ ...privateRoom, private: false } as unknown as TFile}
+        />,
+      );
+
+      expect(screen.getByTitle("Copy Shared Link")).toBeInTheDocument();
+    });
+  });
+
+  it("offers no Use in chat by default", () => {
+    renderWithTheme(<QuickButtons {...baseProps} />);
+
+    expect(screen.queryByTitle("Use in chat")).not.toBeInTheDocument();
   });
 
   it("renders download button for public room files in tile view", () => {

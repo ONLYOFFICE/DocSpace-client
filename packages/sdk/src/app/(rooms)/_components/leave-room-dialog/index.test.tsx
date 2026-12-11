@@ -185,6 +185,21 @@ describe("LeaveRoomDialog", () => {
     expect(mocks.openFolder).not.toHaveBeenCalled();
   });
 
+  it.each([403, 500])("Leave fails: a %i keeps the dialog open", async (status) => {
+    const failure = Object.assign(new Error(String(status)), {
+      response: { status },
+    });
+    mocks.updateRoomMemberRole.mockImplementation(async () => {
+      throw failure;
+    });
+    const onClose = vi.fn();
+
+    await leave({ room: mocks.room as never, onClose });
+
+    expect(mocks.toastr.error).toHaveBeenCalledWith(failure);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("leaves an ordinary room through the role update", async () => {
     mocks.room = { ...mocks.room, private: false };
 

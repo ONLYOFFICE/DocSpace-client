@@ -138,7 +138,7 @@ export const getDescription = (
       parentRoomType,
     );
 
-  return getRoomDescription(t, isNotAdmin, isArchiveFolderRoot);
+  return getRoomDescription(t, isNotAdmin, isArchiveFolderRoot, type);
 };
 
 export const getTitle = (
@@ -191,11 +191,13 @@ export const getIcon = (
   isRootEmptyPage: boolean,
   rootFolderType: Nullable<FolderType>,
   isPublicRoom: boolean = false,
+  isPrivateScope: boolean = false,
 ): JSX.Element => {
   if (isRootEmptyPage && isPublicRoom)
     return isBaseTheme ? <DefaultFolderUserLight /> : <DefaultFolderUserDark />;
 
-  if (isRootEmptyPage) return getRootIcon(rootFolderType, access, isBaseTheme);
+  if (isRootEmptyPage)
+    return getRootIcon(rootFolderType, access, isBaseTheme, isPrivateScope);
 
   return isFolder
     ? getFolderIcon(parentRoomType, isBaseTheme, access, folderType)
@@ -225,6 +227,8 @@ export const getOptions = (
   vectorizationEnabled: boolean = true,
   isCreateSkillWithAIAvailable: boolean = true,
   isPrivateScope: boolean = false,
+  isCreateMarkdownAvailable: boolean = false,
+  isCreateSkillAvailable: boolean = false,
 ): EmptyViewOptionsType => {
   const isFormFiller = access === ShareAccessRights.FormFilling;
   const isCollaborator = access === ShareAccessRights.Collaborator;
@@ -435,18 +439,40 @@ export const getOptions = (
 
   // The flat AI source rooms: an Instructions room holds Markdown skills,
   // a Knowledge room holds files to index. Neither takes a folder.
-  // A skill is uploaded or written by AI, never created empty: the server
-  // refuses a Markdown file without its name / description frontmatter.
+  // A skill is uploaded, written by AI, or created from the skill template
+  // by the AI service: the server refuses a Markdown file without its
+  // name / description.
+  const createMarkdown: EmptyViewItemType = {
+    title: t("Common:CreateSkill"),
+    description: t("EmptyView:SkillSetMarkdownOnlyDescription"),
+    icon: <CreateNewFormIcon />,
+    key: "create-markdown",
+    disabled: !security?.Create,
+    onClick: () => actions.onCreate("md"),
+  };
+
   const uploadMarkdownFromDevice = createUploadFromDeviceOption(
     t("EmptyView:UploadDeviceOptionTitle"),
-    t("Common:InstructionsRoomMarkdownOnly"),
+    t("EmptyView:SkillSetMarkdownOnlyDescription"),
     "file",
   );
 
-  const uploadFilesFromDevice = createUploadFromDeviceOption(
+  // A knowledge base takes the formats vectorization reads, not any file.
+  const uploadKnowledgeFromDevice = createUploadFromDeviceOption(
     t("EmptyView:UploadDeviceOptionTitle"),
-    t("EmptyView:UploadDeviceOptionDescription"),
+    t("EmptyView:KnowledgeBaseUploadDeviceDescription"),
     "file",
+  );
+
+  // The members of a skill set or a knowledge base use it; they do not
+  // "work together in the room".
+  const inviteToSkillSet = createInviteOption(
+    t("Common:InviteContacts"),
+    t("EmptyView:SkillSetInviteDescription"),
+  );
+  const inviteToKnowledgeBase = createInviteOption(
+    t("Common:InviteContacts"),
+    t("EmptyView:KnowledgeBaseInviteDescription"),
   );
 
   // The workspace picker of a Knowledge or Instructions room copies several
@@ -454,12 +480,14 @@ export const getOptions = (
   // vectorization reads, or Markdown.
   const uploadKnowledgeFromStorage: EmptyViewItemType = {
     ...uploadAllFromDocSpace,
+    description: t("EmptyView:KnowledgeBaseUploadStorageDescription"),
     key: "upload-knowledge-from-storage",
     onClick: () => actions.uploadFromDocspaceKnowledgeRoom(),
   };
 
   const uploadMarkdownFromStorage: EmptyViewItemType = {
     ...uploadKnowledgeFromStorage,
+    description: t("EmptyView:SkillSetUploadStorageDescription"),
     key: "upload-markdown-from-storage",
   };
 
@@ -515,6 +543,16 @@ export const getOptions = (
         icon: FormReactSvgUrl,
         onClick: () => actions.onCreate("pdf"),
       },
+      ...(isCreateMarkdownAvailable
+        ? [
+            {
+              key: "create-markdown",
+              label: t("Common:MarkdownFile"),
+              icon: DocumentsReactSvgUrl,
+              onClick: () => actions.onCreate("md"),
+            },
+          ]
+        : []),
       { isSeparator: true, key: "separator" },
       {
         key: "create-folder",
@@ -530,7 +568,15 @@ export const getOptions = (
       .returnType<EmptyViewOptionsType>()
       // Spec: private-rooms/sidebar-section, "Section empty state"
       .with([FolderType.Rooms, P.when(() => isPrivateScope), P._], () =>
-        access === ShareAccessRights.None ? [createRoom] : [],
+        access === ShareAccessRights.None
+          ? [
+              {
+                ...createRoom,
+                title: t("Common:CreatePrivateRoom"),
+                description: t("Common:PrivateRoomDescription"),
+              },
+            ]
+          : [],
       )
       .with([FolderType.Rooms, ShareAccessRights.None, P._], () => [
         createRoom,
@@ -693,29 +739,39 @@ export const getOptions = (
         uploadFromDeviceAnyFile,
       ];
 
-    // Markdown only, uploaded from the device (a pick from the workspace
-    // could bring any format; a new empty file has no frontmatter).
+    // Markdown only: written by AI, created from the skill template, or
+    // uploaded. The skills come first, the people to share them with last.
     case RoomsType.InstructionsRoom: {
       if (isNotAdmin) return [];
 
-      const skillOptions = isCreateSkillWithAIAvailable
-        ? [uploadMarkdownFromStorage, uploadMarkdownFromDevice, createSkillWithAI]
-        : [uploadMarkdownFromStorage, uploadMarkdownFromDevice];
+      const skillOptions = [
+        ...(isCreateSkillWithAIAvailable ? [createSkillWithAI] : []),
+        ...(isCreateSkillAvailable ? [createMarkdown] : []),
+        uploadMarkdownFromStorage,
+        uploadMarkdownFromDevice,
+      ];
 
-      return isCollaborator ? skillOptions : [inviteUser, ...skillOptions];
+      return isCollaborator
+        ? skillOptions
+        : [...skillOptions, inviteToSkillSet];
     }
 
     // Files to index: uploaded, never created or edited; nothing at all
-    // while vectorization is off.
+    // while vectorization is off. The files come first, the people last.
     case RoomsType.KnowledgeRoom:
       if (isNotAdmin) return [];
 
-      if (!vectorizationEnabled) return isCollaborator ? [] : [inviteUser];
+      if (!vectorizationEnabled)
+        return isCollaborator ? [] : [inviteToKnowledgeBase];
 
       if (isCollaborator)
-        return [uploadKnowledgeFromStorage, uploadFilesFromDevice];
+        return [uploadKnowledgeFromStorage, uploadKnowledgeFromDevice];
 
-      return [inviteUser, uploadKnowledgeFromStorage, uploadFilesFromDevice];
+      return [
+        uploadKnowledgeFromStorage,
+        uploadKnowledgeFromDevice,
+        inviteToKnowledgeBase,
+      ];
     default:
       return [];
   }

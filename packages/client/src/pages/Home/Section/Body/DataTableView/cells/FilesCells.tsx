@@ -33,8 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import type React from "react";
+import { inject, observer } from "mobx-react";
 
 import type { TFile } from "@docspace/shared/api/files/types";
 import { VDRIndexingAction } from "@docspace/shared/enums";
@@ -42,6 +43,7 @@ import { classNames } from "@docspace/shared/utils";
 import { createPluginFileHandlers } from "@docspace/shared/utils/plugin-file-utils";
 import { DataTableRowCheckbox } from "@onlyoffice/apps-ui-kit/components/data-table";
 import { IndexIconButtons } from "@onlyoffice/apps-ui-kit/components/rows";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import AccessLevelCell from "./AccessLevelCell";
 import AuthorCell from "./AuthorCell";
@@ -55,9 +57,12 @@ import SizeCell from "./SizeCell";
 import TagsCell from "./TagsCell";
 import TypeCell from "./TypeCell";
 import SpaceQuota from "SRC_DIR/components/SpaceQuota";
+import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
+import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 
 import styles from "../DataTableView.module.scss";
 import cellStyles from "./FilesCells.module.scss";
+import textStyles from "./CellStyles.module.scss";
 import { type TFilesRowValue, useFilesRow } from "../row/FilesRowContext";
 import { useFilesTable } from "../row/FilesTableContext";
 
@@ -121,14 +126,40 @@ const withQuickButtons = (
   </>
 );
 
-export const NameCell = ({ isLast }: Pick<TCellProps, "isLast">) => {
+type TNameCellProps = Pick<TCellProps, "isLast"> & {
+  /** A knowledge base: its indexing status comes before the badges. */
+  knowledgeStatus?: boolean;
+  /** The name without its file's extension (a skill). */
+  withoutExtension?: boolean;
+};
+
+export const NameCell = ({
+  isLast,
+  knowledgeStatus,
+  withoutExtension,
+}: TNameCellProps) => {
   const row = useFilesRow();
   if (!row) return null;
 
+  const { vectorizationStatus } = row.item as {
+    vectorizationStatus?: React.ComponentProps<
+      typeof KnowledgeBaseStatusBadge
+    >["status"];
+  };
+
   return withQuickButtons(
     <>
-      <NameContent row={row} />
-      <div className={cellStyles.badges}>{row.badgesComponent}</div>
+      <NameContent row={row} withoutExtension={withoutExtension} />
+      <div className={cellStyles.badges}>
+        {knowledgeStatus ? (
+          <KnowledgeBaseStatusBadge
+            status={vectorizationStatus ?? null}
+            themeIsBase={row.theme.isBase}
+            className={textStyles.knowledgeStatus}
+          />
+        ) : null}
+        {row.badgesComponent}
+      </div>
     </>,
     isLast,
     true,
@@ -141,7 +172,13 @@ export const NameCell = ({ isLast }: Pick<TCellProps, "isLast">) => {
  * name as a link. While the rows are reordered the icon stays and the name
  * is no link.
  */
-const NameContent = ({ row }: { row: TFilesRowValue }) => {
+const NameContent = ({
+  row,
+  withoutExtension,
+}: {
+  row: TFilesRowValue;
+  withoutExtension?: boolean;
+}) => {
   const { item, isIndexEditingMode, linkStyles } = row;
 
   const linkProps = useMemo(
@@ -175,7 +212,9 @@ const NameContent = ({ row }: { row: TFilesRowValue }) => {
         linkProps={linkProps}
         indexingClass={isIndexEditingMode ? "item-file-name-index" : ""}
         titleWithoutExt={row.titleWithoutExt}
-        displayFileExtension={row.displayFileExtension}
+        displayFileExtension={
+          withoutExtension ? false : row.displayFileExtension
+        }
         fileExst={fileExst}
       />
     </>
@@ -340,6 +379,115 @@ export const QuotaColumnCell = ({ isLast }: TCellProps) => {
 
   return withQuickButtons(
     <SpaceQuota item={row.item} type="room" isReadOnly={!security?.EditRoom} />,
+    isLast,
+  );
+};
+
+/** A line of the row's side text, as the old rows drew counts and descriptions. */
+const SideText = ({
+  sideColor,
+  title,
+  children,
+}: {
+  sideColor: string;
+  title?: string;
+  children: React.ReactNode;
+}) => (
+  <Text
+    title={title}
+    fontSize="12px"
+    fontWeight={600}
+    color={sideColor}
+    className={textStyles.styledText}
+    truncate
+  >
+    {children}
+  </Text>
+);
+
+/** How many skills a skill set holds: its Markdown files, as a set has no folders. */
+export const SkillsCountColumnCell = ({ isLast, sideColor }: TCellProps) => {
+  const row = useFilesRow();
+  if (!row) return null;
+
+  const { filesCount } = row.item as { filesCount?: number };
+
+  return withQuickButtons(
+    <SideText sideColor={sideColor}>{filesCount ?? 0}</SideText>,
+    isLast,
+  );
+};
+
+/** How many agents use a skill set or a knowledge base. */
+export const UsedByColumnCell = ({ isLast, sideColor }: TCellProps) => {
+  const row = useFilesRow();
+  if (!row) return null;
+
+  const { linkedProjectsCount } = row.item as {
+    linkedProjectsCount?: number | null;
+  };
+
+  return withQuickButtons(
+    <SideText sideColor={sideColor}>
+      {getUsedByText(row.t, linkedProjectsCount)}
+    </SideText>,
+    isLast,
+  );
+};
+
+type TSkillSource = { id: number | string; version?: number; viewUrl?: string };
+
+type TSkillDescriptionProps = {
+  item: TSkillSource;
+  sideColor: string;
+  description?: string;
+  fetchSkill?: (file: TSkillSource) => void;
+};
+
+/**
+ * What a skill's description says. It is in the file's text, which the
+ * skills store reads once per version; a saved skill is dropped from the
+ * store and read again.
+ */
+const SkillDescriptionBase = ({
+  item,
+  sideColor,
+  description,
+  fetchSkill,
+}: TSkillDescriptionProps) => {
+  const { id, version, viewUrl } = item;
+  const hasSkill = description !== undefined;
+
+  useEffect(() => {
+    if (!hasSkill) fetchSkill?.({ id, version, viewUrl });
+  }, [fetchSkill, id, version, viewUrl, hasSkill]);
+
+  return (
+    <SideText sideColor={sideColor} title={description ?? ""}>
+      {description || null}
+    </SideText>
+  );
+};
+
+const SkillDescription = inject(
+  ({ skillsStore }: TStore, { item }: Pick<TSkillDescriptionProps, "item">) => {
+    const skill = skillsStore.get(item);
+    return {
+      description: skill ? (skill.description ?? "") : undefined,
+      fetchSkill: skillsStore.fetch,
+    };
+  },
+)(observer(SkillDescriptionBase));
+
+export const SkillDescriptionColumnCell = ({
+  isLast,
+  sideColor,
+}: TCellProps) => {
+  const row = useFilesRow();
+  if (!row) return null;
+
+  return withQuickButtons(
+    <SkillDescription item={row.item as TSkillSource} sideColor={sideColor} />,
     isLast,
   );
 };

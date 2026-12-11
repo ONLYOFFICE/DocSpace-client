@@ -46,7 +46,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { myDocumentsResolver } from "@docspace/shared/__mocks__/handlers/files/documents";
 import { BASE_URL, expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // The move-to-Trash confirmation: its wording, and the "Don't ask again"
 // checkbox that turns off the confirmDelete profile setting.

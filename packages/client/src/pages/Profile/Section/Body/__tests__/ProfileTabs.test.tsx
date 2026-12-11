@@ -34,9 +34,11 @@
  */
 
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { Provider } from "mobx-react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { PLUGIN_TAB_WAIT_MS } from "../profileTabs";
 
 vi.mock("react-i18next", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -46,9 +48,22 @@ vi.mock("react-i18next", async (io) => ({
     (props: P) => <Component {...props} t={(key: string) => key} />,
 }));
 
+const router = vi.hoisted(() => ({ pathname: "/profile/encryption" }));
+
 vi.mock("react-router", () => ({
   useNavigate: () => vi.fn(),
-  useLocation: () => ({ pathname: "/profile/keys-management", state: null }),
+  useLocation: () => ({ pathname: router.pathname, state: null }),
+  Navigate: ({ to }: { to: string }) => (
+    <div data-testid="navigate" data-to={to} />
+  ),
+}));
+
+vi.mock("@docspace/shared/skeletons/profile", () => ({
+  ProfileViewLoader: () => <div data-testid="profile-loader" />,
+}));
+
+vi.mock("SRC_DIR/components/plugins/PluginWrappedComponent", () => ({
+  default: () => null,
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/tabs", () => ({
@@ -108,15 +123,28 @@ const SectionBodyContent = (await import("../index"))
 type TKeysState = {
   isSectionAvailable?: boolean;
   encryptionKeys?: { id: string }[] | null;
+  isGuest?: boolean;
+  pluginTabKeys?: string[];
+  arePluginsLoaded?: boolean;
 };
 
 const renderProfileTabs = ({
   isSectionAvailable = true,
   encryptionKeys = [],
+  isGuest = false,
+  pluginTabKeys = [],
+  arePluginsLoaded = true,
 }: TKeysState = {}) =>
   render(
     <Provider
-      settingsStore={{ currentDeviceType: "desktop" }}
+      settingsStore={{ currentDeviceType: "desktop", enablePlugins: true }}
+      pluginStore={{
+        isLoaded: arePluginsLoaded,
+        profileTabItemsList: pluginTabKeys.map((key) => ({
+          key,
+          value: { key, label: key, component: () => null, pluginName: "p" },
+        })),
+      }}
       peopleStore={{
         targetUserStore: {
           setSubscriptions: vi.fn(),
@@ -143,38 +171,24 @@ const renderProfileTabs = ({
       setup={{ getSessions: vi.fn() }}
       filesStore={{ resetSelections: vi.fn() }}
       telegramStore={{ checkTg: vi.fn() }}
-      userStore={{ getEncryptionKeys: vi.fn(), encryptionKeys }}
+      userStore={{
+        getEncryptionKeys: vi.fn(),
+        encryptionKeys,
+        user: { isVisitor: isGuest },
+      }}
       appsStore={{ isPrivateRoomsSectionAvailable: isSectionAvailable }}
     >
       <SectionBodyContent />
     </Provider>,
   );
 
-describe("Keys management tab carries the Beta badge", () => {
-  it("Tab label", () => {
+describe("Keys management tab", () => {
+  it("shows no Beta badge", () => {
     renderProfileTabs();
 
-    const keysTab = screen.getByTestId("tab-keys-management");
+    const keysTab = screen.getByTestId("tab-encryption");
     expect(keysTab).toHaveTextContent("Common:KeysManagement");
-    expect(within(keysTab).getByTestId("beta-badge")).toHaveTextContent(
-      "Common:PrivateRoomsBetaDescription",
-    );
-  });
-
-  it("Badge tooltip", () => {
-    renderProfileTabs();
-
-    const badge = within(screen.getByTestId("tab-keys-management")).getByTestId(
-      "beta-badge",
-    );
-    expect(badge).toHaveAttribute("data-title", "Common:PrivateRoomsBetaTitle");
-    expect(badge).toHaveTextContent("Common:PrivateRoomsBetaDescription");
-  });
-
-  it("puts the badge on no other profile tab", () => {
-    renderProfileTabs();
-
-    expect(screen.getAllByTestId("beta-badge")).toHaveLength(1);
+    expect(screen.queryByTestId("beta-badge")).toBeNull();
   });
 });
 
@@ -182,13 +196,13 @@ describe("Keys management tab follows the Private section", () => {
   it("Section available", () => {
     renderProfileTabs({ isSectionAvailable: true, encryptionKeys: [] });
 
-    expect(screen.getByTestId("tab-keys-management")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-encryption")).toBeInTheDocument();
   });
 
   it("App off, no key", () => {
     renderProfileTabs({ isSectionAvailable: false, encryptionKeys: [] });
 
-    expect(screen.queryByTestId("tab-keys-management")).toBeNull();
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
     expect(screen.getByTestId("tab-login")).toBeInTheDocument();
   });
 
@@ -198,6 +212,82 @@ describe("Keys management tab follows the Private section", () => {
       encryptionKeys: [{ id: "key-1" }],
     });
 
-    expect(screen.getByTestId("tab-keys-management")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-encryption")).toBeInTheDocument();
+  });
+
+  it("Guest", () => {
+    renderProfileTabs({ isSectionAvailable: true, isGuest: true });
+
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
+    expect(screen.getByTestId("tab-login")).toBeInTheDocument();
+  });
+
+  it("Guest holding a key", () => {
+    renderProfileTabs({
+      isSectionAvailable: false,
+      encryptionKeys: [{ id: "key-1" }],
+      isGuest: true,
+    });
+
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
+  });
+});
+
+describe("Plugin tabs", () => {
+  afterEach(() => {
+    router.pathname = "/profile/encryption";
+  });
+
+  it("adds a plugin tab after the portal's own", () => {
+    renderProfileTabs({ pluginTabKeys: ["calendar-sync"] });
+
+    const ids = screen
+      .getAllByTestId(/^tab-/)
+      .map((tab) => tab.dataset.testid);
+    expect(ids.at(-1)).toBe("tab-p/calendar-sync");
+  });
+
+  it("keeps a plugin tab keyed like a portal tab apart from it", () => {
+    renderProfileTabs({ pluginTabKeys: ["login"] });
+
+    expect(screen.getByTestId("tab-login")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-p/login")).toBeInTheDocument();
+  });
+
+  it("shows the skeleton on a plugin tab address while the plugins load", () => {
+    router.pathname = "/profile/p/calendar-sync";
+    renderProfileTabs({ arePluginsLoaded: false });
+
+    expect(screen.getByTestId("profile-loader")).toBeInTheDocument();
+  });
+
+  it("stops waiting for a plugin tab when the plugins never finish loading", () => {
+    vi.useFakeTimers();
+
+    try {
+      router.pathname = "/profile/p/calendar-sync";
+      renderProfileTabs({ arePluginsLoaded: false });
+
+      act(() => {
+        vi.advanceTimersByTime(PLUGIN_TAB_WAIT_MS);
+      });
+
+      expect(screen.getByTestId("navigate")).toHaveAttribute(
+        "data-to",
+        "/profile/login",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("sends a plugin tab address no plugin owns to the login tab once the plugins are loaded", () => {
+    router.pathname = "/profile/p/calendar-sync";
+    renderProfileTabs();
+
+    expect(screen.getByTestId("navigate")).toHaveAttribute(
+      "data-to",
+      "/profile/login",
+    );
   });
 });

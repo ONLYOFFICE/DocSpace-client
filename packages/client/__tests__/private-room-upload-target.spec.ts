@@ -55,20 +55,24 @@ import {
 import { isDSE3Format } from "@docspace/shared/services/encryption/streaming-encryption";
 import { http } from "msw";
 import type { Locator, Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9470;
 const ROOM_TITLE = "Private Test Room";
 const ORDINARY_ROOM_ID = 9471;
 const ORDINARY_ROOM_TITLE = "Team Room";
 const REFUSAL =
-  /Open the private room to upload files to it|OpenPrivateRoomToUpload/;
+  /Open the encrypted room to upload files to it|OpenPrivateRoomToUpload/;
 const FOLDER_REFUSAL =
-  /Folders cannot be uploaded to a private room|FolderUploadNotSupportedInPrivateRoom/;
+  /Folders cannot be uploaded to an encrypted room|FolderUploadNotSupportedInPrivateRoom/;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ROOMS_URL = "/rooms/shared/filter";
-const PRIVATE_LIST_URL = "/private/filter";
+const PRIVATE_LIST_URL = "/encrypted/filter";
 /** One more than FilesSettingsStore.maxUploadFilesCount. */
 const QUEUED_FILE_COUNT = 6;
 const PLAINTEXT = "must never leave the browser";
@@ -88,7 +92,7 @@ const unlockIfPrompted = async (page: Page, passphrase: string) => {
       .locator('input[name="passphrase"], #passphrase input')
       .first()
       .fill(passphrase);
-    await prompt.getByRole("button", { name: "Confirm" }).click();
+    await prompt.getByRole("button", { name: "Unlock", exact: true }).click();
   }
 };
 
@@ -103,10 +107,10 @@ const openPrivateRoomWithKey = async (
   page: Page,
   mockRequest: WorkerFixture,
   baseUrl: string,
-  roomUrl = `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+  roomUrl = `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
   withAppOff = false,
 ) => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
@@ -376,6 +380,48 @@ test.describe("Private room — upload target fixed when the user starts the upl
     expect(carryingName).toEqual([]);
   });
 
+  test("Re-imported container in the folder of its source", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    const { filesHandle, passphrase } = await openPrivateRoomWithKey(
+      page,
+      mockRequest,
+      baseUrl,
+    );
+    const [file] = plaintextFiles(1);
+    await page.locator("#customFileInput").first().setInputFiles([file]);
+    await unlockIfPrompted(page, passphrase);
+    await expect
+      .poll(() => filesHandle.current!.getFiles().length, { timeout: 30000 })
+      .toBe(1);
+    // The file as "Download without decryption" saves it: its stored bytes under its stored name.
+    const [source] = filesHandle.current!.getFiles();
+    const container = {
+      name: source.serverTitle,
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from(source.bytes!),
+    };
+
+    await page.locator("#customFileInput").first().setInputFiles([container]);
+    const dialog = page.getByRole("dialog").filter({ hasText: "Action required" });
+    await expect(dialog).toBeVisible({ timeout: 15000 });
+    await expect(dialog).toContainText(file.name);
+    await dialog.getByText("Create file copy", { exact: true }).click();
+    await dialog.getByRole("button", { name: "OK", exact: true }).click();
+    await unlockIfPrompted(page, passphrase);
+
+    await expect
+      .poll(() => filesHandle.current!.getFiles().length, { timeout: 30000 })
+      .toBe(2);
+    // The table shows the extension apart from the title.
+    await expect(
+      page.getByTestId("table-body").getByText("note-0 (1)", { exact: true }),
+    ).toBeVisible({ timeout: 15000 });
+  });
+
   test("Retry from another folder", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     const { filesHandle, passphrase } = await openPrivateRoomWithKey(
@@ -403,6 +449,53 @@ test.describe("Private room — upload target fixed when the user starts the upl
       .toBe(1);
     expect(sent).toHaveLength(2);
     expectOnlyCiphertext(sent, filesHandle.current!);
+  });
+
+  test("Entry cannot be written", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    const { filesHandle, passphrase } = await openPrivateRoomWithKey(
+      page,
+      mockRequest,
+      baseUrl,
+    );
+    const storedBefore = filesHandle.current!.getFiles().length;
+    // Mock-only: the server has no mode that refuses every access write.
+    mockRequest.use(
+      http.put(
+        `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/files/:fileId(\\d+)/access`,
+        () =>
+          new Response(
+            JSON.stringify({
+              error: { message: "Access write failed" },
+              status: 1,
+              statusCode: 500,
+            }),
+            { status: 500, headers: { "Content-Type": "application/json" } },
+          ),
+      ),
+    );
+
+    await page.locator("#customFileInput").first().setInputFiles(plaintextFiles(1));
+    await unlockIfPrompted(page, passphrase);
+
+    await expect
+      .poll(
+        () =>
+          filesHandle
+            .current!.getRequests()
+            .filter((r) => r.method === "DELETE").length,
+        { timeout: 30000 },
+      )
+      .toBe(1);
+    expect(filesHandle.current!.getFiles()).toHaveLength(storedBefore);
+
+    await page.locator(".layout-progress-bar").getByTestId("icon-upload").click();
+    await expect(
+      page.getByText(
+        "The file was not saved: its encryption could not be completed. Upload it again.",
+      ),
+    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator(".enter-password", { hasText: "Retry" })).toBeVisible();
   });
 });
 
@@ -529,11 +622,10 @@ const openListOfRooms = async (
         ),
     ),
   );
-  if (view === "tile") {
-    await page.addInitScript(() =>
-      window.localStorage.setItem("viewAs", "tile"),
-    );
-  }
+  await page.addInitScript((tile) => {
+    if (tile) window.localStorage.setItem("viewAs", "tile");
+    else window.localStorage.removeItem("viewAs");
+  }, view === "tile");
 
   const [url, title] =
     list === "private"

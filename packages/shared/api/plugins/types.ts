@@ -52,9 +52,16 @@ export type TAPIPlugin = {
   createOn: Date;
   enabled: boolean;
   system: boolean;
+  personal?: boolean;
   url: string;
   cssUrl?: string;
+  cspDomains?: string;
   settings: string;
   /** "module" — load as ES module without iframe; absent/other — legacy iframe */
   runtime?: "module";
+};
+
+export type TMemberPlugin = TAPIPlugin & {
+  createByType: "DocSpaceAdmin" | "RoomAdmin" | "User" | "Guest";
+  createByIsOwner: boolean;
 };

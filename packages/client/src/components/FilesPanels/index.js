@@ -45,6 +45,7 @@ import {
 } from "@docspace/shared/enums";
 
 import { StopFillingDialog } from "@docspace/shared/dialogs/stop-filling";
+import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 
 import {
   UploadPanel,
@@ -109,14 +110,15 @@ import ShareSelector from "../ShareSelector";
 import TemplateGallery from "../TemplateGallery";
 import InfoPanelTemplateGallery from "../TemplateGallery/InfoPanel";
 import PluginSelector from "../PluginSelector";
-import AskAIConnectDialog from "../dialogs/AskAIConnectDialog";
 import AiProjectDialog from "../dialogs/AiProjectDialog";
-import GenerateSkillDialog from "../dialogs/GenerateSkillDialog";
+import AiProjectRoomsDialog from "../dialogs/AiProjectRoomsDialog";
+import EditSkillDialog from "../dialogs/EditSkillDialog";
 
 const Panels = (props) => {
   const {
     aiProjectDialogVisible,
-    generateSkillDialogVisible,
+    aiProjectRoomsDialogVisible,
+    editSkillDialogVisible,
     uploadPanelVisible,
     copyPanelVisible,
     moveToPanelVisible,
@@ -177,6 +179,7 @@ const Panels = (props) => {
     setQuotaWarningDialogVisible,
     resetQuotaItem,
     isShowWarningDialog,
+    isShowAIAgentsWarningDialog,
     roomLogoCoverDialogVisible,
     passwordEntryDialogDate,
     closeEditIndexDialogVisible,
@@ -201,7 +204,6 @@ const Panels = (props) => {
     arrRoomGroups,
     addRoomToGroupDialogVisible,
     pauseSubmissionsDialogVisible,
-    askAIConnectDialogVisible,
   } = props;
 
   const [sharePDFForm, setSharePDFForm] = useState({
@@ -276,6 +278,16 @@ const Panels = (props) => {
     };
   }, [isShowWarningDialog]);
 
+  // The same for a new agent, skill set or knowledge base: the AI agents
+  // limit, told apart from the rooms one.
+  useEffect(() => {
+    if (isShowAIAgentsWarningDialog) {
+      setQuotaWarningDialogVisible(true, "aiAgentsAlmost");
+
+      resetQuotaItem();
+    }
+  }, [isShowAIAgentsWarningDialog]);
+
   return [
     settingsPluginDialogVisible && (
       <SettingsPluginDialog
@@ -292,7 +304,9 @@ const Panels = (props) => {
     (pluginDialogVisible || !!reactPluginModalState) && (
       <PluginDialog isVisible={pluginDialogVisible} key="plugin-dialog" />
     ),
-    pluginSelectorVisible && <PluginSelector key="plugin-selector" />,
+    pluginSelectorVisible && (
+      <Portal key="plugin-selector" element={<PluginSelector />} />
+    ),
     uploadPanelVisible && <UploadPanel key="upload-panel" />,
     conversionVisible && <ConversionPanel key="conversion-panel" />,
     (moveToPanelVisible ||
@@ -479,13 +493,11 @@ const Panels = (props) => {
     pauseSubmissionsDialogVisible && (
       <PauseSubmissionsDialog key="pause-submissions-dialog" />
     ),
-    askAIConnectDialogVisible && (
-      <AskAIConnectDialog key="ask-ai-connect-dialog" />
-    ),
     aiProjectDialogVisible && <AiProjectDialog key="ai-project-dialog" />,
-    generateSkillDialogVisible && (
-      <GenerateSkillDialog key="generate-skill-dialog" />
+    aiProjectRoomsDialogVisible && (
+      <AiProjectRoomsDialog key="ai-project-rooms-dialog" />
     ),
+    editSkillDialogVisible && <EditSkillDialog key="edit-skill-dialog" />,
   ];
 };
 
@@ -559,6 +571,8 @@ export default inject(
       setIsNewUserByCurrentUser,
       isNewUserByCurrentUser,
       isNewRoomByCurrentUser,
+      isNewAIAgentByCurrentUser,
+      setIsNewAIAgentByCurrentUser,
       passwordEntryDialogDate,
       closeEditIndexDialogVisible,
 
@@ -577,7 +591,6 @@ export default inject(
       setEditRoomGroupsDialogVisible,
       addRoomToGroupDialogVisible,
       pauseSubmissionsDialogVisible,
-      askAIConnectDialogVisible,
     } = dialogsStore;
 
     const { setArrRoomGroups, arrRoomGroups } = filesStore;
@@ -595,8 +608,11 @@ export default inject(
     const { hotkeyPanelVisible, currentColorScheme } = settingsStore;
 
     const { confirmDialogIsLoading } = createEditRoomStore;
-    const { isRoomsTariffAlmostLimit, isUserTariffAlmostLimit } =
-      currentQuotaStore;
+    const {
+      isRoomsTariffAlmostLimit,
+      isUserTariffAlmostLimit,
+      isAIAgentsTariffAlmostLimit,
+    } = currentQuotaStore;
 
     const {
       settingsPluginDialogVisible,
@@ -613,6 +629,7 @@ export default inject(
     const resetQuotaItem = () => {
       if (isNewUserByCurrentUser) setIsNewUserByCurrentUser(false);
       if (isNewRoomByCurrentUser) setIsNewRoomByCurrentUser(false);
+      if (isNewAIAgentByCurrentUser) setIsNewAIAgentByCurrentUser(false);
     };
 
     const closeItems = JSON.parse(localStorage.getItem("warning-dialog")) || [];
@@ -625,9 +642,18 @@ export default inject(
         !closeItems.includes("room-quota") &&
         isNewRoomByCurrentUser;
 
+    const isShowAIAgentsWarningDialog =
+      !isAccounts &&
+      isAIAgentsTariffAlmostLimit &&
+      !closeItems.includes("ai-agent-quota") &&
+      isNewAIAgentByCurrentUser;
+
     return {
       aiProjectDialogVisible: aiProjectsStore.projectDialog !== null,
-      generateSkillDialogVisible: dialogsStore.generateSkillDialogVisible,
+      aiProjectRoomsDialogVisible: aiProjectsStore.roomsSelector !== null,
+      editSkillDialogVisible:
+        dialogsStore.editSkillFile !== null ||
+        dialogsStore.newSkillFolderId !== null,
       preparationPortalDialogVisible,
       uploadPanelVisible,
       copyPanelVisible,
@@ -691,6 +717,7 @@ export default inject(
       setQuotaWarningDialogVisible,
       resetQuotaItem,
       isShowWarningDialog,
+      isShowAIAgentsWarningDialog,
       passwordEntryDialogDate,
       closeEditIndexDialogVisible,
       conversionVisible,
@@ -715,7 +742,6 @@ export default inject(
       arrRoomGroups,
       addRoomToGroupDialogVisible,
       pauseSubmissionsDialogVisible,
-      askAIConnectDialogVisible,
     };
   },
 )(observer(Panels));

@@ -44,8 +44,11 @@ vi.mock("../cells/FilesCells", () => ({
   QuotaColumnCell: () => null,
   SharedByColumnCell: () => null,
   SizeColumnCell: () => null,
+  SkillDescriptionColumnCell: () => null,
+  SkillsCountColumnCell: () => null,
   TagsColumnCell: () => null,
   TypeColumnCell: () => null,
+  UsedByColumnCell: () => null,
 }));
 
 const t = ((key: string) => key) as unknown as TFunction;
@@ -481,6 +484,150 @@ describe("rooms and templates columns", () => {
     expect(SECTIONS.rooms.rooms).toBe(true);
     expect(SECTIONS.templates.rooms).toBe(true);
     expect(SECTIONS.files.rooms).toBeFalsy();
+  });
+});
+
+describe("AI section columns", () => {
+  const row = {} as TFilesTableItem;
+  const aiOptions = (overrides: Partial<TFilesColumnsOptions> = {}) =>
+    options({ flags: {}, showStorageInfo: true, ...overrides });
+  const testIdsOf = (section: (typeof SECTIONS)[keyof typeof SECTIONS]) =>
+    getFilesColumns(section, aiOptions()).map((column) => [
+      column.id,
+      column.title,
+      column.cellTestId?.(row, 0),
+    ]);
+
+  it("give the AI section's own lists the rooms columns without Type", () => {
+    expect(ids(aiOptions(), SECTIONS.aiRooms)).toEqual([
+      "Name",
+      "Tags",
+      "Owner",
+      "Activity",
+      "Storage",
+      "Settings",
+    ]);
+    // No Type slot either: the old header left the column out.
+    expect(
+      filesColumnsRecord(
+        SECTIONS.aiRooms,
+        { Tags: true, Owner: true, Activity: false, Storage: true },
+        aiOptions(),
+      ),
+    ).toBe("Name,Tags,Owner,false,Storage");
+  });
+
+  it("list a skill set by its skills, who uses it, its owner, change and storage", () => {
+    expect(testIdsOf(SECTIONS.skillSets)).toEqual([
+      ["Name", "Common:Label", "skill-sets-cell-name-0"],
+      ["SkillsSkillSets", "Common:Skills", "skill-sets-cell-skills-0"],
+      ["UsedBySkillSets", "Common:UsedBy", "skill-sets-cell-used-by-0"],
+      ["OwnerSkillSets", "Common:Owner", "skill-sets-cell-owner-0"],
+      [
+        "ActivitySkillSets",
+        "Common:LastModified",
+        "skill-sets-cell-activity-0",
+      ],
+      ["StorageSkillSets", "Common:Storage", "skill-sets-cell-storage-0"],
+      ["Settings", undefined, undefined],
+    ]);
+  });
+
+  it("list a knowledge base by who uses it, its owner, change and storage", () => {
+    expect(testIdsOf(SECTIONS.knowledgeBases)).toEqual([
+      ["Name", "Common:Label", "knowledge-bases-cell-name-0"],
+      [
+        "UsedByKnowledgeBases",
+        "Common:UsedBy",
+        "knowledge-bases-cell-used-by-0",
+      ],
+      ["OwnerKnowledgeBases", "Common:Owner", "knowledge-bases-cell-owner-0"],
+      [
+        "ActivityKnowledgeBases",
+        "Common:LastModified",
+        "knowledge-bases-cell-activity-0",
+      ],
+      [
+        "StorageKnowledgeBases",
+        "Common:Storage",
+        "knowledge-bases-cell-storage-0",
+      ],
+      ["Settings", undefined, undefined],
+    ]);
+    expect(SECTIONS.knowledgeBases.knowledgeStatus).toBe(true);
+  });
+
+  it("list an open skill set by description and change, named without extensions", () => {
+    expect(testIdsOf(SECTIONS.skills)).toEqual([
+      ["Name", "Common:Label", "skills-cell-name-0"],
+      [
+        "DescriptionSkill",
+        "Common:DescriptionLabel",
+        "skills-cell-description-0",
+      ],
+      ["ModifiedSkill", "Common:LastModified", "skills-cell-modified-0"],
+      ["Settings", undefined, undefined],
+    ]);
+    expect(SECTIONS.skills.withoutExtension).toBe(true);
+  });
+
+  it("list an open knowledge base by size, who added each file and when", () => {
+    expect(testIdsOf(SECTIONS.knowledgeFiles)).toEqual([
+      ["Name", "Common:Label", "knowledge-files-cell-name-0"],
+      ["SizeKnowledgeFile", "Common:Size", "knowledge-files-cell-size-0"],
+      [
+        "AuthorKnowledgeFile",
+        "Common:AddedBy",
+        "knowledge-files-cell-author-0",
+      ],
+      [
+        "CreatedKnowledgeFile",
+        "Common:Added",
+        "knowledge-files-cell-created-0",
+      ],
+      ["Settings", undefined, undefined],
+    ]);
+  });
+
+  it("sort neither by the skills count nor by who uses a set or a base", () => {
+    expect(sortable(aiOptions(), SECTIONS.skillSets)).toEqual([
+      ["Name", "AZ", true],
+      ["OwnerSkillSets", "Author", true],
+      ["ActivitySkillSets", "DateAndTime", true],
+      ["StorageSkillSets", "usedspace", true],
+    ]);
+    expect(sortable(aiOptions(), SECTIONS.skills)).toEqual([
+      ["Name", "AZ", true],
+      ["ModifiedSkill", "DateAndTime", true],
+    ]);
+    expect(sortable(aiOptions(), SECTIONS.knowledgeFiles)).toEqual([
+      ["Name", "AZ", true],
+      ["SizeKnowledgeFile", "Size", true],
+      ["AuthorKnowledgeFile", "Author", true],
+      ["CreatedKnowledgeFile", "DateAndTimeCreation", true],
+    ]);
+  });
+
+  it("name the lists' Storage after the quota, and leave it out without storage info", () => {
+    const storageTitle = (opts: TFilesColumnsOptions) =>
+      getFilesColumns(SECTIONS.skillSets, opts).find(
+        (column) => column.id === "StorageSkillSets",
+      )?.title;
+
+    expect(storageTitle(aiOptions({ isDefaultRoomsQuotaSet: true }))).toBe(
+      "Common:StorageAndQuota",
+    );
+    expect(
+      ids(aiOptions({ showStorageInfo: false }), SECTIONS.knowledgeBases),
+    ).not.toContain("StorageKnowledgeBases");
+  });
+
+  it("sort the lists through the rooms filter and the open ones through the files filter", () => {
+    expect(SECTIONS.aiRooms.rooms).toBe(true);
+    expect(SECTIONS.skillSets.rooms).toBe(true);
+    expect(SECTIONS.knowledgeBases.rooms).toBe(true);
+    expect(SECTIONS.skills.rooms).toBeFalsy();
+    expect(SECTIONS.knowledgeFiles.rooms).toBeFalsy();
   });
 });
 

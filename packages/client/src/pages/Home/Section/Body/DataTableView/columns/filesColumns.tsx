@@ -56,8 +56,11 @@ import {
   QuotaColumnCell,
   SharedByColumnCell,
   SizeColumnCell,
+  SkillDescriptionColumnCell,
+  SkillsCountColumnCell,
   TagsColumnCell,
   TypeColumnCell,
+  UsedByColumnCell,
 } from "../cells/FilesCells";
 import type {
   TFilesColumnFlags,
@@ -81,6 +84,9 @@ const CELLS: Record<TCellKind, (props: TCellProps) => React.ReactNode> = {
   accessLevel: AccessLevelColumnCell,
   tags: TagsColumnCell,
   quota: QuotaColumnCell,
+  skillsCount: SkillsCountColumnCell,
+  usedBy: UsedByColumnCell,
+  skillDescription: SkillDescriptionColumnCell,
 };
 
 // The old rows' class on the last column's cells: its text keeps 8px from the
@@ -171,7 +177,13 @@ export const getFilesColumns = (
         // The reorder arrows at the end of Name reach into the gutter.
         "index-buttons-name": isIndexEditingMode && !lastId,
       }),
-      cell: (_, { isLast }) => <NameCell isLast={isLast && quickButtons} />,
+      cell: (_, { isLast }) => (
+        <NameCell
+          isLast={isLast && quickButtons}
+          knowledgeStatus={section.knowledgeStatus}
+          withoutExtension={section.withoutExtension}
+        />
+      ),
     },
     ...sectionColumns.map((column): DataTableColumn<TFilesTableItem> => {
       const Cell = CELLS[column.cell];

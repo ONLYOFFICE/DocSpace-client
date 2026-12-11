@@ -1,26 +1,26 @@
 {
   "key_path": "GhostStateDetected",
-  "content": "Your encryption identity on this device cannot unwrap some files. Other members may have changed their keys, or your identity may be out of sync. <0>Open key management</0> to re-verify or reset.",
-  "content_en_sha1_hash": "2426eb509be2c7be2e4f1b24be18cbe8ccb2bc2f",
-  "created_at": "2026-05-24T17:27:28.915Z",
-  "updated_at": "2026-11-05T16:49:39.823Z",
+  "content": "Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open encryption settings</0> to re-verify or reset.",
+  "content_en_sha1_hash": "0e88dbf65ca3457c73bee0641ab73da08c4b041b",
+  "created_at": "2026-12-09T11:05:42.875Z",
+  "updated_at": "2026-12-09T11:07:25.553Z",
   "comment": {
-    "text": "Warning toast message appearing when encryption identity issues prevent file decryption. The `<0>` tag contains a link to the key management interface.",
+    "text": "Warning toast shown in private rooms when the user's encryption key on this device cannot decrypt some files. <0>...</0> wraps a link that opens the Encryption tab of the user's profile, where the key can be checked or reset; keep the tag around the imperative phrase and word it like Common:OpenKeysManagement.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:55:35.690Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-09T11:07:25.553Z",
+    "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/EncryptionProviderWrapper.jsx",
-      "line_number": 112,
+      "line_number": 130,
       "context": "const { t } = useTranslation([\"Common\"]);\n React.useEffect(() => {\n registerGhostStateHandler(() => {\n toastr.warning(\n <Trans\n i18nKey=\"Common:GhostStateDetected\"\n t={t}\n components={[\n <Link\n key=\"reset\"\n tag=\"a\"",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/sdk/src/app/(private)/_components/private-shell/GhostStateToastEffect.tsx",
-      "line_number": 57,
-      "context": "const { t } = useTranslation([\"Common\"]);\n React.useEffect(() => {\n registerGhostStateHandler(() => {\n toastr.warning(\n <Trans\n i18nKey=\"Common:GhostStateDetected\"\n t={t}\n components={[\n <Link\n key=\"reset\"\n tag=\"a\"",
+      "line_number": 60,
+      "context": "const { open } = useKeysManagementLink();\n React.useEffect(() => {\n registerGhostStateHandler(() => {\n toastr.warning(\n <Trans\n i18nKey=\"Common:GhostStateDetected\"\n t={t}\n components={[\n <Link\n key=\"reset\"\n tag=\"a\"",
       "module": "/packages/sdk"
     }
   ],

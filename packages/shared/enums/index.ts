@@ -208,6 +208,8 @@ export const enum RoomSearchArea {
   FormTemplates = "FormTemplates",
   /** The "AI rooms" section: Instructions rooms, Knowledge rooms and AI projects (`FolderType.AiHub`). */
   AiHub = "AiHub",
+  /** The "Private" section: the private rooms, which stay under the Rooms root (`FolderType.PrivateRooms`). */
+  PrivateRooms = "PrivateRooms",
 }
 export const enum RoomPrivacyFilter {
   None = 0,
@@ -643,6 +645,17 @@ export enum WebhookTriggers {
   RoomDeleted = 33554432,
   RoomRestored = 67108864,
   RoomCopied = 134217728,
+  AgentCreated = 2147483648,
+  AgentUpdated = 4294967296,
+  AgentDeleted = 8589934592,
+  SkillSetCreated = 68719476736,
+  SkillSetUpdated = 137438953472,
+  SkillSetDeleted = 274877906944,
+  KnowledgeBaseCreated = 549755813888,
+  KnowledgeBaseUpdated = 1099511627776,
+  KnowledgeBaseDeleted = 2199023255552,
+  SkillSetCopied = 4398046511104,
+  KnowledgeBaseCopied = 8796093022208,
   FileDownloaded = 17179869184,
   FolderDownloaded = 34359738368,
 }

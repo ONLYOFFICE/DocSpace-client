@@ -5,13 +5,6 @@ Describes the identity lifecycle as the user experiences it: creating encryption
 
 ## Requirements
 
-### Requirement: Keys management tab exists only behind the feature flag
-The system SHALL show the Keys management tab (Common:KeysManagement) in the profile and serve its routes only while private rooms are enabled by the tester opt-in flag.
-
-#### Scenario: Flag off
-- **WHEN** a user opens the profile without the flag
-- **THEN** no Keys management tab or route exists
-
 ### Requirement: Generate a new key
 The system SHALL let a user with no key generate one from the Keys management tab (Common:GenerateNewKey) or when choosing the Private room type: the user sets a passphrase, receives a recovery phrase, and the sealed envelope plus public key are registered on the server. Success is confirmed with Common:EncryptionKeyGenerated. The action SHALL NOT be offered while the user has a key, nor while the user's key list is not known because it has not loaded or failed to load.
 
@@ -32,7 +25,7 @@ The system SHALL let a user with no key generate one from the Keys management ta
 - **THEN** Common:EncryptionKeysLoadFailed is shown with Common:TryAgain, no generate or import action is offered, and no key is registered until a reload of the list answers with an empty list
 
 ### Requirement: Passphrase strength gate
-The system SHALL require a new passphrase of at least 12 characters, show a strength meter with suggestions, and SHALL refuse passphrases that match a common pattern (keyboard rows, sequences, brand names), at key creation and at a passphrase change alike.
+The system SHALL require a new passphrase of at least 12 characters, show its strength as a grade, and SHALL refuse passphrases that match a common pattern (keyboard rows, sequences, brand names), at key creation, after a recovery with the recovery phrase and at a passphrase change, naming that refusal as the error of the passphrase field in each. The strength line SHALL show the grade alone and SHALL NOT advise adding a capital letter, a digit or a punctuation character.
 
 #### Scenario: Too short
 - **WHEN** the user enters an 11-character passphrase
@@ -42,12 +35,20 @@ The system SHALL require a new passphrase of at least 12 characters, show a stre
 - **WHEN** the user enters a passphrase built from a keyboard row or the product name
 - **THEN** it is rejected as weak even if it is long enough
 
+#### Scenario: Common pattern at key creation
+- **WHEN** the user enters a passphrase of 12 or more characters built from a common pattern, such as one holding "admin", in the key setup dialog
+- **THEN** the passphrase field is marked invalid with Common:PassphraseCommonPattern as its error, and Common:ContinueButton stays disabled
+
 #### Scenario: Passphrase change
 - **WHEN** the user enters a new passphrase built from a common pattern in the passphrase change dialog
 - **THEN** the new passphrase field is marked invalid with Common:PassphraseCommonPattern as its error, and the change MUST NOT be submitted
 
+#### Scenario: Strength line shows a grade only
+- **WHEN** the user types a new passphrase without a capital letter, a digit or a punctuation character
+- **THEN** the strength line shows Common:PassphraseStrengthLabel with one grade and no advice to add a character of any kind
+
 ### Requirement: Recovery phrase is shown once and must be acknowledged
-The system SHALL display the 24-word recovery phrase after key generation with print, download (HTML recovery kit) and copy actions, and SHALL require the user to tick the acknowledgement (Common:RecoveryPhraseAcknowledge) before the dialog can be closed.
+The system SHALL display the 24-word recovery phrase after key generation as a numbered list in the order of the phrase, with download (HTML recovery kit) as a button and print and copy as links beside it, and SHALL require the user to tick the acknowledgement (Common:RecoveryPhraseAcknowledge) before the dialog can be closed. The acknowledgement SHALL be available whether or not a save action was used, and a save action SHALL NOT tick it.
 
 #### Scenario: Acknowledge before close
 - **WHEN** the recovery phrase dialog is open and the checkbox is not ticked
@@ -57,8 +58,28 @@ The system SHALL display the 24-word recovery phrase after key generation with p
 - **WHEN** the user clicks copy
 - **THEN** the phrase is copied and Common:Copied is shown
 
+#### Scenario: Words written down by hand
+- **WHEN** the recovery phrase dialog opens and the user has used none of the save actions
+- **THEN** the acknowledgement can be ticked, and ticking it makes the confirm action available
+
+#### Scenario: Save action does not acknowledge
+- **WHEN** the user prints, downloads or copies the phrase and does not tick the acknowledgement
+- **THEN** the confirm action stays unavailable and no key is registered
+
+#### Scenario: Numbered words
+- **WHEN** the recovery phrase dialog is open
+- **THEN** each of the 24 words is shown with its position from 1 to 24, read left to right whatever the direction of the interface language
+
+#### Scenario: Numbers stay out of the copy
+- **WHEN** the user clicks copy, or selects the words by hand and copies them
+- **THEN** the clipboard holds the 24 words separated by spaces and no position number
+
+#### Scenario: Recovery kit
+- **WHEN** the user prints or downloads the recovery kit
+- **THEN** the kit lists the same 24 words with the same position numbers
+
 ### Requirement: Unlock with the passphrase
-The system SHALL prompt for the passphrase (Common:EnterPassphrase) whenever an encrypted operation needs the locked identity, SHALL accept Enter as confirmation, and SHALL report a wrong passphrase with Common:InvalidPassphrase without closing the dialog.
+The system SHALL prompt for the passphrase (Common:EnterPassphrase) whenever an encrypted operation needs the locked identity, SHALL label the confirm action of that prompt Common:UnlockKey, SHALL accept Enter as confirmation, and SHALL report a wrong passphrase with Common:InvalidPassphrase without closing the dialog.
 
 #### Scenario: Enter confirms
 - **WHEN** the user types the passphrase and presses Enter
@@ -72,15 +93,31 @@ The system SHALL prompt for the passphrase (Common:EnterPassphrase) whenever an 
 - **WHEN** the user closes the dialog
 - **THEN** the pending operation is aborted and nothing is decrypted
 
+#### Scenario: Confirm action names the unlock
+- **WHEN** the unlock dialog opens
+- **THEN** its confirm action is labelled Common:UnlockKey
+
 ### Requirement: Forgot passphrase link
-The system SHALL offer a Common:ForgotPassphrase link in the unlock dialog once an unlock attempt has failed, leading to the recovery-phrase flow.
+The system SHALL offer a Common:ForgotPassphrase link in the unlock dialog from the moment the dialog opens, wherever the dialog has a recovery path to lead to, and SHALL keep it after a failed attempt. The link SHALL lead to the recovery-phrase flow and SHALL stand after the remember-device option, as "Remember this device" places it.
+
+#### Scenario: Link before any attempt
+- **WHEN** the unlock dialog opens and nothing has been typed
+- **THEN** the Forgot passphrase link is visible and opens the recovery flow
 
 #### Scenario: Link after failure
 - **WHEN** an unlock attempt failed
 - **THEN** the Forgot passphrase link is visible and opens the recovery flow
 
+#### Scenario: Link under the remember option
+- **WHEN** the unlock dialog opens with the remember-device option
+- **THEN** the Forgot passphrase link follows that option and its hint in the reading and the Tab order
+
+#### Scenario: Passphrase creation
+- **WHEN** the passphrase-creation dialog is open
+- **THEN** no Forgot passphrase link is shown
+
 ### Requirement: Remember this device
-The system SHALL offer a "remember this device" option in the unlock dialog where enabled; when ticked, later identity requests on this device SHALL be served without a prompt until the user locks or forgets the device or the remembered record exceeds its maximum age (30 days by default). The option SHALL explain that it survives auto-lock and expires.
+The system SHALL offer a "remember this device" option in the unlock dialog where enabled; when ticked, later identity requests on this device SHALL need no prompt until the user locks or forgets the device, deletes or resets the key, or the remembered record exceeds its maximum age (30 days by default). The option SHALL explain that it outlasts auto-lock and expires. It SHALL sit directly under the passphrase field, before the dialog's other links, and SHALL NOT be ticked by default.
 
 #### Scenario: Remembered
 - **WHEN** the user unlocks with the option ticked and reloads the page
@@ -90,6 +127,14 @@ The system SHALL offer a "remember this device" option in the unlock dialog wher
 - **WHEN** the user clicks Common:ForgetDeviceButton in Keys management
 - **THEN** the stored unlock is removed, Common:DeviceUnlockForgotten is shown, and the next operation prompts again
 
+#### Scenario: Passphrase changed on a remembered device
+- **WHEN** the user changes the passphrase of the key on a device that is remembered
+- **THEN** the remembered record is removed from this device, and the next encrypted operation asks for the new passphrase or a passkey
+
+#### Scenario: Passphrase changed on another device
+- **WHEN** the user changes the passphrase on one device while another device is remembered
+- **THEN** the other device keeps its remembered record until it is locked, forgotten or past its maximum age
+
 #### Scenario: Remembered record expired
 - **WHEN** a remembered device needs the identity more than 30 days after the record was written
 - **THEN** the record is discarded and the user is prompted for the passphrase (or passkey) as if the device had never been remembered
@@ -97,6 +142,14 @@ The system SHALL offer a "remember this device" option in the unlock dialog wher
 #### Scenario: Option explains the trade-off
 - **WHEN** the unlock dialog shows the remember option
 - **THEN** its hint (Common:RememberDeviceHint) states that the key stays on this device across auto-lock and expires after 30 days
+
+#### Scenario: Option placed with the passphrase field
+- **WHEN** the unlock dialog opens with the remember option
+- **THEN** the option follows the passphrase field, comes before the forgot-passphrase and passkey links in the reading and the Tab order, and is not ticked
+
+#### Scenario: Remembered until right after the unlock
+- **WHEN** the user unlocks with the option ticked from Common:UnlockKey in Keys management
+- **THEN** Common:DeviceUnlockRememberedUntil is shown on the page as soon as the key is unlocked, without a reload or leaving the page
 
 ### Requirement: Passkey unlock
 The system SHALL offer a passkey toggle (Common:PasskeyUnlockLabel) when the platform supports it or a passkey is already enrolled. Enrolling requires an unlocked identity; once enrolled, the unlock dialog SHALL try the passkey automatically on open before asking for the passphrase.
@@ -118,37 +171,57 @@ The system SHALL offer a passkey toggle (Common:PasskeyUnlockLabel) when the pla
 - **THEN** the passkey record is deleted and Common:PasskeyDisabled is shown
 
 ### Requirement: Auto-lock timeout presets
-The system SHALL let the user pick an auto-lock timeout from off, 5, 15, 30 or 60 minutes. With a non-zero timeout the identity SHALL lock after that much inactivity (mouse, keyboard, scroll, touch) and also as soon as the tab becomes hidden. On a remembered device auto-lock SHALL wipe the in-memory key and the filename cache but SHALL NOT delete the remembered record.
+The system SHALL let the user pick an auto-lock timeout of 5, 15 or 30 minutes (30 by default) and SHALL NOT offer a preset longer than the 30-minute limit of the in-memory key. The identity SHALL lock after that much inactivity (mouse, keyboard, touch, a scroll of the page or of a list in it). It SHALL NOT lock because the tab is hidden, with any preset. On a remembered device auto-lock SHALL wipe the in-memory key and the filename cache but SHALL NOT delete the remembered record.
 
 #### Scenario: Idle lock
 - **WHEN** the preset is 5 minutes and the user is inactive for 5 minutes
 - **THEN** the identity locks and the filename cache is cleared
 
 #### Scenario: Tab hidden
-- **WHEN** the preset is non-zero and the tab is hidden
-- **THEN** the identity locks immediately
+- **WHEN** the preset is 5 or 15 minutes and the tab is hidden
+- **THEN** the identity stays unlocked, and the page shows Common:KeyUnlocked when the user returns to it within the idle time
+
+#### Scenario: Tab hidden with the default preset
+- **WHEN** the preset is 30 minutes and the tab is hidden
+- **THEN** the identity stays unlocked
+
+#### Scenario: Document opened in another tab
+- **WHEN** the preset is 5 minutes and the user opens a document of a private room, which opens the editor in a new tab, and returns to the file list within 5 minutes
+- **THEN** the file list shows Common:KeyUnlocked and no locked-key block
+
+#### Scenario: Idle time runs while the tab is hidden
+- **WHEN** the preset is 5 minutes and the tab stays hidden for more than 5 minutes without activity in it
+- **THEN** the identity of that tab is locked by the idle timeout
 
 #### Scenario: Preset off
-- **WHEN** the preset is off
-- **THEN** neither inactivity nor a hidden tab locks the identity
+- **WHEN** the value stored by an earlier version is off or 60 minutes
+- **THEN** the setting shows 30 minutes and the identity locks as with that preset
+
+#### Scenario: Offered presets
+- **WHEN** the user opens the auto-lock list
+- **THEN** it offers Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, and nothing else
 
 #### Scenario: Auto-lock on a remembered device
-- **WHEN** the device is remembered and the idle timeout or a hidden tab locks the identity
+- **WHEN** the device is remembered and the idle timeout locks the identity
 - **THEN** the next encrypted operation restores the key from the device record without a prompt, and Keys management still shows the device as remembered
 
+#### Scenario: Scrolling a list counts as activity
+- **WHEN** the preset is 5 minutes and the user does nothing but scroll the file list of a room for 6 minutes
+- **THEN** the identity stays unlocked, and it locks 5 minutes after the last scroll
+
 ### Requirement: Lock now
-The system SHALL offer Common:LockNow while the identity is unlocked; it SHALL wipe the in-memory key, forget the remembered device and confirm with Common:EncryptionLocked. Besides Forget device and record expiry, Lock now is the only lock that removes the remembered record.
+The system SHALL offer Common:LockNow while the identity is unlocked; it SHALL wipe the in-memory key, forget the remembered device and confirm with Common:EncryptionLocked. Besides Forget device, a key deletion, a reset and record expiry, Lock now is the only lock that removes the remembered record.
 
 #### Scenario: Manual lock
 - **WHEN** the user clicks Lock now
 - **THEN** the identity is locked, the device is forgotten and the next operation prompts for the passphrase
 
 ### Requirement: Export a key
-The system SHALL export a registered key as a JSON file named after the key fingerprint after the user confirms the passphrase, confirming with Common:EncryptionKeyExported. The export contains the sealed envelope, never the raw private key.
+The system SHALL export a registered key as a JSON file named after the key fingerprint after the user confirms the passphrase, confirming with Common:EncryptionKeyExported. The export contains the sealed envelope, never the raw private key. The file name SHALL NOT carry a product or brand name.
 
 #### Scenario: Export
 - **WHEN** the user chooses export and enters the correct passphrase
-- **THEN** a `docspace-key-<fingerprint>.json` file is downloaded
+- **THEN** an `encryption-key-<fingerprint>.json` file is downloaded
 
 ### Requirement: Import a key
 The system SHALL import a key from a previously exported JSON file (Common:ImportKey) for a user who has no key: the user picks the file, enters its passphrase, and the key is registered for this account and unlocked, confirming with Common:EncryptionKeyImported. Over HTTP the import SHALL be refused with Common:EncryptionRequiresHttps. The action SHALL NOT be offered while the user has a key, nor while the user's key list is not known.
@@ -170,18 +243,30 @@ The system SHALL import a key from a previously exported JSON file (Common:Impor
 - **THEN** Keys management offers no import
 
 ### Requirement: Change passphrase
-The system SHALL let the user re-seal their key under a new passphrase after proving the current one, replacing the envelope in place and locking the identity, confirming with Common:PassphraseUpdated. The recovery phrase SHALL keep working.
+The system SHALL let the user re-seal their key under a new passphrase after proving the current one, replacing the envelope in place, locking the identity and removing the remembered record of this device, confirming with Common:PassphraseUpdated. The recovery phrase SHALL keep working.
 
 #### Scenario: Rotate passphrase
 - **WHEN** the user enters the current passphrase and a new acceptable one
 - **THEN** the envelope on the server is replaced and the old passphrase no longer unlocks it
 
+#### Scenario: Key list not read again after the change
+- **WHEN** the passphrase is changed and the following read of the key list fails
+- **THEN** the page that made the change unlocks with the new passphrase and refuses the old one, without a reload
+
 ### Requirement: Recover with the recovery phrase
-The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase.
+The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase. Once the key is sealed under the new passphrase the system SHALL remove the remembered record of this device, as a passphrase change does.
 
 #### Scenario: Recovery
 - **WHEN** the user enters the correct phrase and a new passphrase
 - **THEN** the identity is unlocked and sealed under the new passphrase
+
+#### Scenario: Recovery on a remembered device
+- **WHEN** the user recovers with the phrase on a device that is remembered
+- **THEN** the remembered record is removed from this device, and after the key is locked the next encrypted operation asks for the new passphrase or a passkey
+
+#### Scenario: Recovery that fails to store the key
+- **WHEN** the server refuses the key sealed under the new passphrase
+- **THEN** the remembered record is kept
 
 ### Requirement: Delete a key
 The system SHALL delete a registered key only after a warning (Common:DeleteKeyWarning) that lists the private rooms in which the user holds file access entries, all of which become unreadable without the user's only key, followed by passphrase confirmation, confirming with Common:EncryptionKeyDeleted. The confirm action SHALL wait for the list; when the rooms cannot be listed, the warning is shown without it.
@@ -199,7 +284,7 @@ The system SHALL delete a registered key only after a warning (Common:DeleteKeyW
 - **THEN** the warning states that no room is affected (Common:DeleteKeyNoAffectedRooms)
 
 ### Requirement: Reset all keys with a typed token
-The system SHALL offer Common:ResetEncryptionKeysCta to a user who lost both passphrase and recovery phrase; it SHALL require typing the localized token (Common:ResetEncryptionKeysConfirmationToken, compared trimmed and case-insensitively), then delete every envelope the server lists for the user, unused ones included, lock the identity and refresh the list.
+The system SHALL offer Common:ResetKey, in a block at the end of Keys management headed Common:ResetEncryptionKeysTitle with the warning Common:ResetEncryptionKeysHint, to a user who lost both passphrase and recovery phrase; it SHALL require typing the localized token (Common:ResetEncryptionKeysConfirmationToken, compared trimmed and case-insensitively), then read the key list from the server, delete every envelope it lists, unused ones included, lock the identity and refresh the list.
 
 #### Scenario: Token mismatch
 - **WHEN** the typed text does not match the token
@@ -209,23 +294,43 @@ The system SHALL offer Common:ResetEncryptionKeysCta to a user who lost both pas
 - **WHEN** some key deletions fail
 - **THEN** Common:ResetEncryptionKeysPartialFailure reports the count and the identity is still locked
 
+#### Scenario: Key registered after the page opened
+- **WHEN** a key was registered for the user on another device after Keys management was opened, and the user confirms a reset
+- **THEN** that key is deleted together with the keys the page showed
+
+#### Scenario: List cannot be read at confirmation
+- **WHEN** the read of the key list at the confirmation of a reset fails
+- **THEN** Common:ResetEncryptionKeysFailed is shown and no key is deleted
+
 ### Requirement: Device setup hint on entering a private room without keys
-The system SHALL show, once per browser session, an info toast (Common:EncryptionDeviceSetupHint) with a link to Keys management when the user enters a private room on a device with no configured key.
+The system SHALL show, once per browser session, an info toast (Common:EncryptionDeviceSetupHint) with a link to Keys management when a user whose account has no encryption key enters a private room. The hint SHALL wait until the user's key list is known.
 
 #### Scenario: First private room this session
-- **WHEN** a user without keys on this device opens a private room
+- **WHEN** a user without an encryption key opens a private room
 - **THEN** the hint toast appears with the link
 
 #### Scenario: Second room same session
 - **WHEN** the same user opens another private room
 - **THEN** the hint is not repeated
 
+#### Scenario: Key list not known
+- **WHEN** a user opens a private room while their key list has not loaded or failed to load
+- **THEN** no hint is shown until the list has loaded and holds no key
+
 ### Requirement: Ghost-state notification
-The system SHALL show, once per session, a toast (Common:GhostStateDetected) linking to Keys management when a download, copy or filename recovery fails because the user's key cannot unwrap the file.
+The system SHALL show, once per session and once more after the user resets their keys, a toast (Common:GhostStateDetected) linking to Keys management when a download, copy or filename recovery fails because the user's key cannot unwrap the file. It SHALL NOT show that toast for a file whose access entry names a key the user no longer holds.
 
 #### Scenario: Unreadable file
 - **WHEN** an encrypted operation finds no usable wrap for the current user
 - **THEN** the ghost-state toast appears once, later failures in the session stay silent
+
+#### Scenario: File wrapped for a previous key
+- **WHEN** filename recovery, a download or a copy meets a file whose access entry names a key that is not in the user's key list
+- **THEN** the ghost-state toast is not shown and the session's one toast is not used up
+
+#### Scenario: After a key reset
+- **WHEN** the toast was shown in the session, the user resets their keys and an encrypted operation again finds no usable wrap
+- **THEN** the toast is shown once more
 
 ### Requirement: Key-change dialog
 The system SHALL show a dialog when a peer's public key differs from its pin, naming the peer by display name, stating how long the previous key was active, listing possible causes and an out-of-band verification tip, with accept and refuse actions. Concurrent mismatches SHALL wait for the open dialog and be shown one after another; requests for the same user and key SHALL share the user's one decision. The system SHALL NOT answer a request on the user's behalf.
@@ -304,7 +409,7 @@ The system SHALL NOT close a key dialog on a click or tap on the backdrop beside
 - **THEN** the dialog closes and the pending operation is aborted, as on Cancel
 
 ### Requirement: Closing a key dialog with typed input asks for confirmation
-The system SHALL ask for confirmation (Common:UnsavedChanges) before the cross or Escape closes a passphrase-creation, passphrase-change or recovery-phrase-input dialog that holds typed input, or a recovery-phrase display whose phrase is not yet acknowledged; declining keeps the dialog open with its input, confirming discards it, whether the answer is given with a pointer or with the keyboard. The unlock prompt, the reset dialog and the key-change dialog SHALL close without a question.
+The system SHALL ask for confirmation (Common:UnsavedChanges) before the cross or Escape closes a passphrase-creation, passphrase-change or recovery-phrase-input dialog whose step holds typed input, or a recovery-phrase display whose phrase is not yet acknowledged; declining keeps the dialog open with its input, confirming discards it, whether the answer is given with a pointer or with the keyboard. The unlock prompt, the reset dialog and the key-change dialog SHALL close without a question.
 
 #### Scenario: Typed passphrase kept
 - **WHEN** the user has typed a new passphrase, presses Escape and declines the confirmation
@@ -329,6 +434,10 @@ The system SHALL ask for confirmation (Common:UnsavedChanges) before the cross o
 #### Scenario: Unlock prompt closes at once
 - **WHEN** the user has typed into the unlock prompt and presses Escape
 - **THEN** the prompt closes without a confirmation and the pending operation is aborted
+
+#### Scenario: Explanation step after going back
+- **WHEN** the user typed a passphrase in key setup, went back to the explanation step and presses the cross or Escape there
+- **THEN** the dialog closes without a question and the typed passphrase is dropped
 
 ### Requirement: Key dialogs take the focus when they open
 The system SHALL move the keyboard focus into a key dialog as it opens: to its first text field when it has one, otherwise to the dialog itself, in both the modal and the aside presentation, so the next Tab moves within the dialog and not in the page behind it.
@@ -430,19 +539,23 @@ While a key dialog's primary action is in progress the system SHALL report that 
 - **THEN** the primary action is exposed as busy and the fields are disabled
 
 ### Requirement: Keys management controls are reachable with Tab
-The system SHALL make every enabled control of the keys management page a tab stop, in the order the page displays them: the key card's change-passphrase, export and delete actions, the generate, import, recovery-phrase, delete-unused and reset actions, and the device section's auto-lock selector, passkey toggle, forget-device and lock-now actions. A disabled control SHALL NOT be a tab stop.
+The system SHALL make every enabled control of the keys management page a tab stop, in the order the page displays them: the key card's change-passphrase, export and delete actions, the unlock, delete-unused, generate, import and recovery-phrase actions, the device section's auto-lock selector, passkey toggle, forget-device and lock-now actions, and the reset action. A disabled control SHALL NOT be a tab stop.
 
 #### Scenario: Tab across the key card
 - **WHEN** a user with a key moves the focus with Tab across the key card
-- **THEN** it visits the Common:ChangePassphrase, Common:ExportKey and Common:Delete actions in that order
+- **THEN** it visits the Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction actions in that order
 
 #### Scenario: No key yet
 - **WHEN** a user without a key moves the focus with Tab from Common:GenerateNewKey
-- **THEN** the next stop is Common:ImportKey, followed by Common:UseRecoveryPhrase when it is offered
+- **THEN** the next stop is Common:ImportKey
 
 #### Scenario: Device section
 - **WHEN** the device is remembered, the identity is unlocked and the user tabs through the device section
-- **THEN** the focus visits the auto-lock selector, the passkey toggle when it is offered, Common:ForgetDeviceButton and Common:LockNow in their displayed order
+- **THEN** the focus visits the auto-lock selector, the passkey toggle when it is offered and Common:LockNow in their displayed order
+
+#### Scenario: Device section while locked
+- **WHEN** the device is remembered, the identity is locked and the user tabs through the device section
+- **THEN** the focus visits the auto-lock selector, the passkey toggle when it is offered and Common:ForgetDeviceButton in their displayed order
 
 #### Scenario: Action disabled during a deletion
 - **WHEN** a key is being deleted
@@ -460,15 +573,15 @@ The system SHALL run a keys management action when Enter or Space is pressed whi
 - **THEN** the identity is locked, Common:EncryptionLocked is shown and the page does not scroll
 
 #### Scenario: Delete from the keyboard
-- **WHEN** the Common:Delete action has the focus and the user presses Space
+- **WHEN** the Common:DeleteKeyAction action has the focus and the user presses Space
 - **THEN** the delete warning opens, and nothing is deleted before it is confirmed
 
 ### Requirement: Keys management actions are announced as named buttons
-The system SHALL expose each keys management action to assistive technology as a button with a name: the key card actions as Common:ChangePassphrase, Common:ExportKey and Common:Delete, and the import, recovery-phrase, forget-device and lock-now actions by their visible text.
+The system SHALL expose each keys management action to assistive technology as a button with a name: the key card actions as Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction, and the import, recovery-phrase, forget-device and lock-now actions by their visible text.
 
 #### Scenario: Key card actions announced
 - **WHEN** a screen reader reaches the key card's actions
-- **THEN** it announces three buttons named Common:ChangePassphrase, Common:ExportKey and Common:Delete
+- **THEN** it announces three buttons named Common:ChangePassphrase, Common:ExportKey and Common:DeleteKeyAction
 
 #### Scenario: Text actions announced
 - **WHEN** a screen reader reaches Common:LockNow
@@ -521,3 +634,885 @@ The system SHALL move the focus with Tab through a key dialog's fields, links, c
 #### Scenario: A confirmation over a key dialog holds the focus
 - **WHEN** the unsaved-changes confirmation is open over the creation dialog and the user presses Tab repeatedly
 - **THEN** the focus moves only among the confirmation's controls, reaching neither the creation dialog below it nor the page
+
+### Requirement: Backup warns about private rooms
+The system SHALL show on the backup and restore settings pages, while private rooms are available on the portal, an information bar titled Common:PrivateRoomsBackupWarningTitle with the notice Common:PrivateRoomsBackupWarning: a backup does not include the keys of private rooms, and a portal restored from it cannot open their files. The restore confirmation SHALL name that loss before the restore starts. The notice SHALL NOT be shown while private rooms are not available on the portal.
+
+#### Scenario: Backup page opened
+- **WHEN** an administrator opens the manual or automatic backup settings while private rooms are available
+- **THEN** the page shows Common:PrivateRoomsBackupWarning
+
+#### Scenario: Restore confirmed
+- **WHEN** an administrator starts a restore while private rooms are available
+- **THEN** the confirmation names the loss of the private rooms' content before the restore starts
+
+#### Scenario: Private rooms not available
+- **WHEN** an administrator opens the backup settings on a standalone portal where the E2E rooms app is off
+- **THEN** no private-rooms notice is shown
+
+### Requirement: Keys management tab follows the Private section
+The system SHALL show the Keys management tab in the profile, titled Common:KeysManagement ("Encryption"), and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
+
+#### Scenario: Section available
+- **WHEN** a user opens their profile while the Private section is available
+- **THEN** the Keys management tab is shown and `/profile/keys-management` opens it
+
+#### Scenario: App off, no key
+- **WHEN** a user without an encryption key opens their profile on a portal where the E2E rooms app is off
+- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+
+#### Scenario: App off, key held
+- **WHEN** a user who holds an encryption key opens their profile on a portal where the E2E rooms app is off
+- **THEN** the Keys management tab is shown and its actions work as with the app on
+
+#### Scenario: Guest
+- **WHEN** a guest opens their profile, with the Private section available, or with a key that an account made a guest by an earlier server still holds
+- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+
+#### Scenario: User turned into a guest
+- **WHEN** a user who held an encryption key is turned into a guest and opens their profile
+- **THEN** the account holds no key, belongs to no private room, and no Keys management tab is shown
+
+### Requirement: Key generation is withheld from guests
+The system SHALL NOT let a guest start key generation, from the profile or from private room creation, in the client or in the SDK, since the server refuses every key write of a guest.
+
+#### Scenario: Guest opens the profile
+- **WHEN** a guest opens their profile while the Private section is available
+- **THEN** no Keys management tab is shown, and key generation cannot be started
+
+#### Scenario: Guest reaches the key offer of room creation
+- **WHEN** private room creation would offer a guest to create a key
+- **THEN** the offer is not made, no key generation starts, and the creation does not go on
+
+### Requirement: A locked key is reported by a block in a private room
+The system SHALL show a block (Common:PrivateRoomLockedBarTitle, Common:PrivateRoomLockedBarText) with a lock icon and a primary unlock action (Common:UnlockKey), and without an illustration or a link of its own, above the file list of a private room, or of a folder inside one, while the user's key is configured and locked. The block SHALL NOT be shown while the room's own unlock request is pending, to a user without a key, or while the key list is not known.
+
+#### Scenario: Prompt cancelled on entry
+- **WHEN** a user with a locked key opens a private room and cancels the unlock dialog
+- **THEN** the block is shown above the file list with the unlock action
+
+#### Scenario: Unlock from the block
+- **WHEN** the user presses Common:UnlockKey and enters the passphrase
+- **THEN** the block is removed and the file names are decrypted, without a page reload
+
+#### Scenario: Unlock from the block cancelled
+- **WHEN** the user presses Common:UnlockKey and cancels the dialog
+- **THEN** the block stays
+
+#### Scenario: Key locks while the room is open
+- **WHEN** the key is locked by the idle timeout or by Common:LockNow while a private room is open
+- **THEN** the block is shown without a new prompt
+
+#### Scenario: Remembered device
+- **WHEN** a user opens a private room on a remembered device
+- **THEN** the key is unlocked without a prompt and the block is not shown at any moment
+
+#### Scenario: Entry prompt open
+- **WHEN** the unlock dialog raised on entering the room is open
+- **THEN** the block is not shown under it
+
+#### Scenario: User without a key
+- **WHEN** a user whose key list is known to hold no key, or is not known, opens a private room
+- **THEN** the block is not shown
+
+#### Scenario: Forgot passphrase from the block
+- **WHEN** the user presses Common:UnlockKey in the block
+- **THEN** the unlock dialog offers Common:ForgotPassphrase, which opens the recovery-phrase flow
+
+#### Scenario: Room without files
+- **WHEN** a user with a locked key opens a private room that holds no file and cancels the unlock dialog
+- **THEN** the block is shown and the empty view of the room is not
+
+### Requirement: Key-change dialog speaks the interface language
+The system SHALL show the dates and the duration of the key-change dialog in the interface language: the duration as a number with a unit word of that language, never with fixed Latin suffixes.
+
+#### Scenario: Duration in the interface language
+- **WHEN** the key-change dialog reports how long the known key was active
+- **THEN** Common:KeyChangedActiveFor carries a duration formatted in the interface language, such as "5 days" in English
+
+### Requirement: Key texts do not tie the key to a device
+The system SHALL describe the encryption key as the key of the user's account in the texts that prompt for the passphrase or the recovery phrase, report a missing key, or explain a changed key, and SHALL NOT say that the key is stored or configured per device.
+
+#### Scenario: Passphrase prompt
+- **WHEN** the unlock dialog shows Common:PassphraseHint
+- **THEN** the text asks for the passphrase of the key without naming a device
+
+#### Scenario: Reasons of a key change
+- **WHEN** the key-change dialog lists the legitimate reasons of a change
+- **THEN** it names a replaced key (Common:KeyChangedReasonReplaced) and a reset, which are the two actions that change a key; it names neither a recovery with the recovery phrase, which keeps the key, nor a reason that keys are stored per device
+
+### Requirement: A new passphrase needs no particular characters
+The system SHALL accept a new passphrase, at key creation, after a recovery with the recovery phrase and at a passphrase change, when it has at least 12 characters and matches no common pattern, in whatever script it is written, and SHALL NOT require a capital letter, a digit, a punctuation character or a Latin letter in it. The rules tooltip of the passphrase field SHALL name the length alone.
+
+#### Scenario: Lowercase words
+- **WHEN** the user enters a 22-character passphrase of lowercase words and spaces that matches no common pattern, and repeats it
+- **THEN** the confirm button is enabled
+
+#### Scenario: Passphrase change with lowercase words
+- **WHEN** the user enters the current passphrase and such a passphrase twice as the new one in the passphrase-change dialog
+- **THEN** the save button is enabled
+
+#### Scenario: Common pattern still refused
+- **WHEN** the user enters a passphrase of 12 or more characters built from a common pattern
+- **THEN** the confirm button stays disabled
+
+#### Scenario: Rules tooltip
+- **WHEN** the rules tooltip of the passphrase field is shown
+- **THEN** it names the minimum length of 12 and no rule on capital letters, digits or punctuation
+
+#### Scenario: Passphrase in another script
+- **WHEN** the user enters in the key setup dialog a passphrase of 12, 16 or 20 Cyrillic letters, or of 12, 16 or 20 CJK characters, that matches no common pattern, and repeats it
+- **THEN** Common:ContinueButton is enabled and no error is shown
+
+#### Scenario: New passphrase after a recovery in another script
+- **WHEN** the user enters such a passphrase twice as the new passphrase after a recovery with the recovery phrase
+- **THEN** the confirm button is enabled and no error is shown
+
+#### Scenario: Passphrase change in another script
+- **WHEN** the user enters the current passphrase and such a passphrase twice as the new one in the passphrase-change dialog
+- **THEN** the save button is enabled and no error is shown
+
+#### Scenario: Too short in another script
+- **WHEN** the user enters a passphrase of 11 Cyrillic letters or of 11 CJK characters, and repeats it
+- **THEN** the confirm button stays disabled
+
+### Requirement: A passphrase change keeps the key pair
+The system SHALL NOT generate a new key pair when the passphrase is changed or the key is recovered with the recovery phrase: only the envelope is sealed again. A copy of the key exported earlier, with the passphrase it was exported under, SHALL keep opening the user's files, so a leaked passphrase or export is not cured by a passphrase change. No action replaces the key pair of a user who keeps access to their files.
+
+#### Scenario: Old export after a passphrase change
+- **WHEN** the user exports the key, changes the passphrase, later deletes the key and imports the old export with the old passphrase
+- **THEN** the imported key opens the user's encrypted files
+
+#### Scenario: Public key unchanged
+- **WHEN** the user changes the passphrase
+- **THEN** the public key registered on the server and the Key ID shown in Keys management are the same as before
+
+### Requirement: Forget device and Lock now are offered one at a time
+The system SHALL offer Common:ForgetDeviceButton only while the identity is locked on a remembered device, and SHALL NOT offer it while the identity is unlocked: there Common:LockNow is the one action, and it locks the identity and forgets the device. The line Common:DeviceUnlockRememberedUntil SHALL be shown in both states.
+
+#### Scenario: Remembered device, identity unlocked
+- **WHEN** the user opens Keys management on a remembered device while the identity is unlocked
+- **THEN** Common:DeviceUnlockRememberedUntil and Common:LockNow are shown, and Common:ForgetDeviceButton is not
+
+#### Scenario: Remembered device, identity locked
+- **WHEN** the identity of a remembered device is locked by the idle timeout and the user opens Keys management
+- **THEN** Common:DeviceUnlockRememberedUntil and Common:ForgetDeviceButton are shown, and Common:LockNow is not
+
+#### Scenario: Lock now on a remembered device
+- **WHEN** the user clicks Common:LockNow on a remembered device
+- **THEN** the identity is locked, the remembered record is removed, and the next encrypted operation MUST NOT run without the passphrase or a passkey
+
+### Requirement: A newly picked auto-lock preset applies at once
+The system SHALL apply an auto-lock preset to the unlocked identity as soon as the user picks it, in the page where it is picked and in every other open page of the same user in this browser: the idle time SHALL be counted from that moment with the new length, without a lock and a new unlock in between.
+
+#### Scenario: Shorter preset picked while unlocked
+- **WHEN** the identity was unlocked with the 30-minute preset and the user picks 5 minutes
+- **THEN** the identity locks after 5 minutes of inactivity counted from the pick, and MUST NOT stay unlocked for the rest of the earlier 30 minutes
+
+#### Scenario: Longer preset picked while unlocked
+- **WHEN** the identity was unlocked with the 5-minute preset and the user picks 30 minutes
+- **THEN** the identity stays unlocked through 5 minutes of inactivity
+
+#### Scenario: Preset picked in another tab
+- **WHEN** two tabs hold the key unlocked with the 30-minute preset and the user picks 5 minutes in one of them
+- **THEN** the other tab shows 5 minutes, locks after 5 minutes of inactivity counted from the pick
+
+### Requirement: The unlock dialog on entry is raised once per private room
+The system SHALL raise the unlock dialog by itself once per private room that a user with a locked key enters, and SHALL NOT raise it again when the user moves between the folders of that room: after the first answer the locked-key block is the way to unlock. Entering another private room SHALL raise the dialog again.
+
+#### Scenario: Subfolder after a cancelled prompt
+- **WHEN** a user with a locked key cancels the unlock dialog on entering a private room and then opens a folder of that room
+- **THEN** no unlock dialog is raised, and the locked-key block is shown in the folder
+
+#### Scenario: Back to the root of the room
+- **WHEN** that user returns from the folder to the root of the same room
+- **THEN** no unlock dialog is raised and the block is shown
+
+#### Scenario: Another private room
+- **WHEN** that user leaves the room and opens another private room
+- **THEN** the unlock dialog is raised once for that room
+
+### Requirement: A generated passphrase fills both fields
+The system SHALL put the passphrase generated by Common:GenerateLogoButton of the passphrase-creation dialog into the passphrase field and into its confirmation. A later edit of either field SHALL be checked against the other as typed input is, and a generated passphrase SHALL pass the same strength rules as a typed one before the confirm action is enabled. A generated passphrase SHALL have 12 characters with at least one Latin capital letter, one digit and one punctuation character.
+
+#### Scenario: Generate
+- **WHEN** the user presses Common:GenerateLogoButton in the passphrase-creation dialog
+- **THEN** both fields hold the generated passphrase, the passphrase is readable in its field, and the confirm action is enabled without typing
+
+#### Scenario: Generate over typed input
+- **WHEN** the user has typed a passphrase and a different confirmation and presses Common:GenerateLogoButton
+- **THEN** both fields hold the generated passphrase and Common:PassphraseMismatch is gone
+
+#### Scenario: Edit after generating
+- **WHEN** the user changes the passphrase field after generating
+- **THEN** the confirmation is marked invalid with Common:PassphraseMismatch and the confirm action is disabled until the two match again
+
+#### Scenario: Generated characters
+- **WHEN** the user presses Common:GenerateLogoButton
+- **THEN** the generated passphrase has 12 characters and holds a Latin capital letter, a digit and a punctuation character
+
+### Requirement: A new passphrase equal to the current one is named
+The system SHALL mark the new-passphrase field of the passphrase-change dialog invalid with Common:PassphraseMustBeDifferent while it holds the same text as the current-passphrase field, without waiting for a submit, and SHALL NOT submit the change in that state.
+
+#### Scenario: Same passphrase typed
+- **WHEN** the user types the current passphrase and then the same text as the new passphrase
+- **THEN** the new-passphrase field is marked invalid, Common:PassphraseMustBeDifferent is attached to it and announced, and the save action is disabled
+
+#### Scenario: Enter with the same passphrase
+- **WHEN** the three fields hold the same acceptable passphrase and the user presses Enter
+- **THEN** nothing is submitted and the envelope on the server is not replaced
+
+#### Scenario: Passphrase corrected
+- **WHEN** the user changes the new passphrase so that it differs from the current one
+- **THEN** the field is no longer marked invalid and Common:PassphraseMustBeDifferent is gone
+
+### Requirement: The strength grade does not contradict the passphrase rules
+The system SHALL grade a new passphrase that fails the length or the common-pattern rule Common:PassphraseStrengthWeak and SHALL NOT show Common:PassphraseStrengthFair, Common:PassphraseStrengthGood or Common:PassphraseStrengthStrong for it. It SHALL NOT show Common:PassphraseStrengthWeak for a new passphrase that meets both rules. Both hold at key creation, after a recovery with the recovery phrase and at a passphrase change.
+
+#### Scenario: Long passphrase without a required character
+- **WHEN** the user enters a 22-character passphrase of lowercase words and spaces that matches no common pattern
+- **THEN** the strength line shows the grade the meter gives it, since no character class is required any more
+
+#### Scenario: Passphrase too short
+- **WHEN** the user enters an 11-character passphrase of mixed letters, digits and punctuation
+- **THEN** the strength line shows Common:PassphraseStrengthWeak
+
+#### Scenario: All rules met
+- **WHEN** the user enters a passphrase that meets every rule
+- **THEN** the strength line shows the grade the meter gives it
+
+#### Scenario: Passphrase change
+- **WHEN** the new passphrase of the passphrase-change dialog fails a rule
+- **THEN** its strength line shows Common:PassphraseStrengthWeak
+
+#### Scenario: Accepted passphrase is not weak
+- **WHEN** the user enters a passphrase of 12 characters that meets both rules but has few kinds of characters, such as 12 punctuation characters
+- **THEN** the strength line shows Common:PassphraseStrengthFair or better, and the confirm button is enabled once the passphrase is repeated
+
+#### Scenario: Accepted passphrase is not weak at a passphrase change
+- **WHEN** such a passphrase is the new passphrase of the passphrase-change dialog
+- **THEN** its strength line shows Common:PassphraseStrengthFair or better
+
+### Requirement: The strength grade counts letters of every script
+The system SHALL grade a new passphrase by the Unicode category of its characters: a letter of any script counts as a letter, an upper- or lowercase letter of a cased script as that case, a decimal digit of any script as a digit, and punctuation or a symbol of any script as punctuation. A passphrase SHALL get the grade a Latin passphrase of the same length and the same kinds of characters gets.
+
+#### Scenario: Cyrillic lowercase
+- **WHEN** the user enters a passphrase of 12, 16 or 20 lowercase Cyrillic letters that matches no common pattern
+- **THEN** the strength line shows Common:PassphraseStrengthFair, Common:PassphraseStrengthFair or Common:PassphraseStrengthGood, the grades of 12, 16 or 20 lowercase Latin letters
+
+#### Scenario: Caseless script
+- **WHEN** the user enters a passphrase of 12, 16 or 20 CJK characters
+- **THEN** the strength line shows Common:PassphraseStrengthFair, Common:PassphraseStrengthFair or Common:PassphraseStrengthGood, the grades of 12, 16 or 20 lowercase Latin letters
+
+#### Scenario: Cyrillic mixed case
+- **WHEN** the user enters a 20-character passphrase of upper- and lowercase Cyrillic letters and a digit that matches no common pattern
+- **THEN** the strength line shows Common:PassphraseStrengthStrong, the grade of the same passphrase in Latin letters
+
+#### Scenario: Punctuation of another script
+- **WHEN** the user enters 15 lowercase Latin letters followed by a guillemet that match no common pattern
+- **THEN** the strength line shows Common:PassphraseStrengthGood, the grade of the same letters followed by an exclamation mark
+
+### Requirement: The passphrase rules tooltip leaves the dialog readable
+The system SHALL show the rules a new passphrase must meet in the tooltip of the passphrase field, as the other password forms of the product do. On a wide screen the tooltip SHALL open beside the passphrase field and cover none of the texts, fields and actions of the dialog; on a narrow screen it SHALL open below the passphrase field and SHALL NOT cover the title, the hint, Common:GenerateLogoButton or the actions of the dialog.
+
+#### Scenario: Rules shown while typing
+- **WHEN** the user types in the passphrase field of the creation dialog on a wide screen
+- **THEN** the rules tooltip covers neither the title, the hint, Common:GenerateLogoButton, the passphrase field with its reveal button, the confirmation field nor the actions
+
+#### Scenario: Narrow screen
+- **WHEN** the same happens in the aside presentation on a narrow screen
+- **THEN** the tooltip opens below the passphrase field and covers neither the title, the hint, Common:GenerateLogoButton nor the actions; it may cover the confirmation field while the passphrase is typed
+
+#### Scenario: Passphrase change
+- **WHEN** the user types a new passphrase in the passphrase-change dialog
+- **THEN** its rules tooltip opens in the same way
+
+### Requirement: The recovery phrase input counts its words
+The system SHALL show under the recovery phrase input how many words it holds out of 24 (Common:RecoveryPhraseWordCount) as the user types, and SHALL report a phrase submitted with another number of words with Common:RecoveryPhraseRequired.
+
+#### Scenario: Count while typing
+- **WHEN** the user has entered 23 words
+- **THEN** the input shows 23 of 24
+
+#### Scenario: Too few words submitted
+- **WHEN** the user submits 23 words
+- **THEN** Common:RecoveryPhraseRequired is shown and the phrase is not tried
+
+#### Scenario: Extra spaces and line breaks
+- **WHEN** the words are separated by several spaces or by line breaks
+- **THEN** they are counted as the same words separated by single spaces
+
+### Requirement: A word that is no recovery word is named
+The system SHALL name, when a submitted recovery phrase of 24 words holds a word that no recovery phrase can hold, the first such word and its position (Common:RecoveryPhraseUnknownWord), and SHALL NOT try the phrase.
+
+#### Scenario: Misspelled word
+- **WHEN** the tenth of 24 submitted words is misspelled
+- **THEN** Common:RecoveryPhraseUnknownWord names that word and the position 10
+
+#### Scenario: All words valid, phrase wrong
+- **WHEN** every word can belong to a recovery phrase and the phrase does not open the key
+- **THEN** Common:InvalidRecoveryPhrase is shown
+
+### Requirement: Recovery messages use plain words
+The system SHALL word Common:InvalidRecoveryPhrase and the other messages of the recovery phrase input without the name of a word-list standard or another term of cryptography.
+
+#### Scenario: Wrong phrase
+- **WHEN** Common:InvalidRecoveryPhrase is shown
+- **THEN** the text asks to check the words and their order and names no standard
+
+### Requirement: The recovery phrase input takes no input assistance
+The system SHALL ask the browser for no spelling check, no automatic correction, no automatic capital letters and no saved suggestions in the field the recovery phrase is entered into.
+
+#### Scenario: Recovery input
+- **WHEN** the recovery phrase input is shown
+- **THEN** the field declares spelling check, automatic correction, automatic capital letters and saved suggestions off
+
+### Requirement: Technical key details are folded
+The system SHALL show the key id and the algorithm of a key in Keys management under a control named Common:Details that is closed when the page opens, and SHALL keep the creation date and the fingerprint in view. While it is open the control SHALL read Common:HideDetails. The control SHALL be operable from the keyboard and SHALL expose whether it is open.
+
+#### Scenario: Page opens
+- **WHEN** a user with a key opens Keys management
+- **THEN** the creation date and the fingerprint are shown, and the key id and the algorithm are not
+
+#### Scenario: Details opened
+- **WHEN** the user activates Common:Details with a pointer, Enter or Space
+- **THEN** the key id and the algorithm are shown, the control reads Common:HideDetails and is exposed as expanded
+
+### Requirement: The fingerprint says what it is for
+The system SHALL show next to the key fingerprint in Keys management a sentence (Common:KeyFingerprintHint) saying that a colleague may ask for it to confirm a change of the user's key.
+
+#### Scenario: Hint shown
+- **WHEN** a user with a key opens Keys management
+- **THEN** Common:KeyFingerprintHint is shown with the fingerprint and is read as its description
+
+### Requirement: Key details are readable
+The system SHALL show the labels of the key details in Keys management with a contrast of at least 4.5:1 against their background, and the icons of the key actions with at least 3:1, in the light and in the dark theme.
+
+#### Scenario: Labels in the light theme
+- **WHEN** a user with a key opens Keys management in the light theme
+- **THEN** the labels of the key details have a contrast of at least 4.5:1
+
+#### Scenario: Labels in the dark theme
+- **WHEN** the same page is open in the dark theme
+- **THEN** the labels have a contrast of at least 4.5:1
+
+#### Scenario: Action icons
+- **WHEN** the key actions are shown in either theme
+- **THEN** each icon has a contrast of at least 3:1 against the card
+
+### Requirement: Key setup is one dialog with an introduction and two steps
+The system SHALL run key generation in one dialog that opens with an introduction and goes on with two numbered steps in this order: the passphrase, the recovery phrase. The introduction SHALL carry no step number; each of the two steps SHALL show its number and that there are two (Common:KeySetupStep). The rules of passphrase creation and of the recovery phrase display SHALL apply to their steps unchanged. No key SHALL be registered before the recovery phrase step is confirmed.
+
+#### Scenario: Steps in order
+- **WHEN** a user without a key starts key generation
+- **THEN** one dialog opens on the introduction, its action leads to the passphrase step, and a valid passphrase leads to the recovery phrase step
+
+#### Scenario: Step shown
+- **WHEN** the passphrase step or the recovery phrase step is open
+- **THEN** the dialog shows the number of the step, 1 or 2, and that there are two steps
+
+#### Scenario: Introduction carries no number
+- **WHEN** the introduction is open
+- **THEN** no step number is shown
+
+#### Scenario: Nothing registered before the last step
+- **WHEN** the user leaves the dialog on the introduction or on the passphrase step
+- **THEN** no key is registered
+
+### Requirement: Key setup opens with an explanation
+The system SHALL name on the first step of key setup the encryption key, the passphrase and the recovery phrase, each with one sentence on what it is for, and SHALL say that neither phrase is stored on the server. The step SHALL NOT say that the key belongs to a browser or a device.
+
+#### Scenario: Three terms explained
+- **WHEN** the explanation step is open
+- **THEN** it shows Common:KeySetupKeyTitle, Common:KeySetupPassphraseTitle and Common:KeySetupRecoveryTitle, each with its description, and Common:KeySetupNotStored
+
+#### Scenario: Key of the account
+- **WHEN** the explanation step describes the encryption key
+- **THEN** the text names no browser and no device
+
+### Requirement: Key setup steps can be walked back
+The system SHALL offer a way back from the passphrase step to the explanation and from the recovery phrase step to the passphrase. Going back SHALL keep the typed passphrase. While the dialog stays open the recovery phrase SHALL stay the same, and its acknowledgement SHALL be cleared every time the recovery phrase step is opened.
+
+#### Scenario: Back from the recovery phrase
+- **WHEN** the user goes back from the recovery phrase step
+- **THEN** the passphrase step shows the passphrase and its confirmation as they were typed
+
+#### Scenario: Acknowledgement cleared
+- **WHEN** the user ticks the acknowledgement, goes back to the passphrase step and comes forward again
+- **THEN** the same 24 words are shown, the acknowledgement is not ticked and the confirm action is unavailable
+
+#### Scenario: Passphrase changed after going back
+- **WHEN** the user goes back, changes the passphrase, comes forward and confirms
+- **THEN** the key is registered under the changed passphrase
+
+### Requirement: Discarding key setup names what is lost
+The system SHALL say, when it asks to confirm closing key setup on the recovery phrase step, that the shown recovery phrase will not be valid (Common:KeySetupDiscardRecovery). On the explanation step the dialog SHALL close without a question.
+
+#### Scenario: Closed on the recovery phrase step
+- **WHEN** the user closes key setup while the recovery phrase is shown
+- **THEN** the confirmation carries Common:KeySetupDiscardRecovery
+
+#### Scenario: Closed on the explanation
+- **WHEN** the user closes key setup on the explanation step
+- **THEN** the dialog closes at once and no confirmation is asked
+
+### Requirement: Key state is shown in the header of a private room
+The system SHALL show in the header of a private room, and of a folder inside one, an indicator of the state of the user's key with a text, Common:KeyUnlocked or Common:KeyLocked. The state SHALL NOT be told by colour alone. When the header is too narrow for the text, the indicator SHALL show its icon only, keep the text as its accessible name and tooltip, and SHALL NOT be cut by the edge of the header. The indicator SHALL NOT be shown to a user without a key or while the key list is not known.
+
+#### Scenario: Unlocked key
+- **WHEN** a user with an unlocked key opens a private room
+- **THEN** the header shows the indicator with Common:KeyUnlocked
+
+#### Scenario: Key locks while the room is open
+- **WHEN** the key is locked by the idle timeout or by Common:LockNow while the room is open
+- **THEN** the indicator shows Common:KeyLocked without a page reload
+
+#### Scenario: Narrow header
+- **WHEN** a private room is open in a header too narrow for the text of the indicator, as with the Info panel open on a small screen
+- **THEN** the indicator shows its icon only, whole, with Common:KeyLocked or Common:KeyUnlocked as its accessible name and tooltip, and the navigation button truncates its label
+
+#### Scenario: User without a key
+- **WHEN** a user whose key list holds no key, or is not known, opens a private room
+- **THEN** no indicator is shown
+
+#### Scenario: Room that is not private
+- **WHEN** the user opens a room that is not private
+- **THEN** no indicator is shown
+
+### Requirement: Key state indicator leads to the key actions
+The system SHALL open from the indicator of an unlocked key a popover with the state, the auto-lock setting, Common:LockNow and a link to Keys management named Common:OpenKeysManagement. The auto-lock setting SHALL offer the same presets as Keys management and a pick SHALL apply at once in both places. Activating the indicator of a locked key SHALL raise the unlock dialog. The indicator SHALL be operable from the keyboard.
+
+#### Scenario: Popover of an unlocked key
+- **WHEN** the user activates the indicator while the key is unlocked
+- **THEN** a popover shows Common:KeyUnlocked, the auto-lock setting with Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, Common:LockNow and the link Common:OpenKeysManagement to Keys management
+
+#### Scenario: Preset picked in the popover
+- **WHEN** the user picks 5 minutes in the popover
+- **THEN** the preset applies at once and Keys management shows 5 minutes
+
+#### Scenario: Lock from the popover
+- **WHEN** the user presses Common:LockNow in the popover
+- **THEN** the key is locked as Lock now of Keys management does, and the indicator shows Common:KeyLocked
+
+#### Scenario: Locked key
+- **WHEN** the user activates the indicator while the key is locked
+- **THEN** the unlock dialog is raised and no popover opens
+
+#### Scenario: Keyboard
+- **WHEN** the indicator has the keyboard focus and the user presses Enter or Space
+- **THEN** it acts as on a click, and Escape closes the popover and returns the focus to the indicator
+
+### Requirement: Lock now in the popover names the remembered device
+The system SHALL say in the popover of the key state indicator, while this device is remembered, that Common:LockNow makes the device ask for the passphrase again (Common:LockNowForgetsDevice). The note SHALL NOT be shown on a device that is not remembered.
+
+#### Scenario: Remembered device
+- **WHEN** the popover opens on a remembered device
+- **THEN** Common:LockNowForgetsDevice is shown next to Common:LockNow
+
+#### Scenario: Device not remembered
+- **WHEN** the popover opens on a device that is not remembered
+- **THEN** the note is not shown
+
+### Requirement: Unlock prompt speaks about files
+The system SHALL say in the hint of the unlock dialog (Common:PassphraseHint) that the passphrase opens the encrypted files of private rooms. The hint SHALL NOT use the words "private key" and SHALL NOT name a device.
+
+#### Scenario: Hint of the unlock dialog
+- **WHEN** the unlock dialog opens
+- **THEN** Common:PassphraseHint names the encrypted files of private rooms and neither a private key nor a device
+
+### Requirement: Key fingerprint is shown in groups
+The system SHALL show the key fingerprint in Keys management as groups of eight characters separated by spaces, the same grouping the key-change dialog uses, and SHALL let the line wrap only between groups. Where the fingerprint does not fit in one line it SHALL break into lines of four groups, and into lines of two where four do not fit.
+
+#### Scenario: Grouped fingerprint
+- **WHEN** a user with a key opens Keys management
+- **THEN** the fingerprint of 64 characters is shown as eight groups of eight
+
+#### Scenario: Narrow screen
+- **WHEN** the fingerprint does not fit in one line
+- **THEN** it wraps between two groups and no group is split
+
+#### Scenario: Even lines
+- **WHEN** the fingerprint takes more than one line
+- **THEN** every line holds the same number of groups, four or two
+
+#### Scenario: Same grouping as the key-change dialog
+- **WHEN** a user compares the fingerprint of Keys management with the one a colleague sees in the key-change dialog
+- **THEN** both are written in the same groups
+
+### Requirement: File names stay as stored while the key is locked
+The system SHALL keep the file list of a private room under the locked-key block as it is without the key: each file under its name as stored. While the key is locked the page SHALL NOT hold a decrypted file name of that room, whether readable, blurred or hidden by a style.
+
+#### Scenario: List under the block
+- **WHEN** the locked-key block is shown
+- **THEN** the file list shows the names as stored and no decrypted name
+
+#### Scenario: Key locks while the names are decrypted
+- **WHEN** the key locks while the room shows decrypted names
+- **THEN** the names are replaced by the names as stored, and no decrypted name is left on the page under a blur or another style
+
+### Requirement: Key state indicator is coloured by the state
+The system SHALL draw the key state indicator as a rounded pill filled with a colour that follows the state of the key: the green of the portal while the key is unlocked, the warning colour of the theme while it is locked. The text and the icon of the indicator SHALL have the text colour of the portal's badges, in the light and in the dark theme. The icon SHALL follow the state: an open padlock while the key is unlocked, a closed one while it is locked.
+
+#### Scenario: Unlocked and locked differ
+- **WHEN** the key is locked while a private room is open
+- **THEN** the indicator changes its colour together with its text
+
+#### Scenario: Readable in both themes
+- **WHEN** the indicator is shown in either state, in the light or in the dark theme
+- **THEN** its text and its icon have the text colour of the portal's badges
+
+#### Scenario: Same icon
+- **WHEN** the state of the key changes
+- **THEN** the indicator keeps its padlock, which opens or closes together with the text
+
+### Requirement: Recovery phrase words are shown as numbered tiles
+The system SHALL show each word of the recovery phrase in a tile of its own with its number, the tiles read row by row in the order of the phrase: four in a row on a wide screen and two on a phone. No word SHALL be cut or wrapped. A selection copied by hand SHALL hold the words alone, in order, without the numbers.
+
+#### Scenario: Wide screen
+- **WHEN** the recovery phrase is shown on a wide screen
+- **THEN** the 24 words stand in six rows of four tiles, the first row holding the words 1 to 4
+
+#### Scenario: Phone
+- **WHEN** the recovery phrase is shown on a phone
+- **THEN** the words stand two in a row, the first row holding the words 1 and 2
+
+#### Scenario: Longest word
+- **WHEN** the phrase holds a word of eight letters
+- **THEN** the word is shown whole on one line of its tile
+
+#### Scenario: Copied by hand
+- **WHEN** the user selects the tiles and copies the selection
+- **THEN** the clipboard holds the 24 words in order, separated by spaces, with no number
+
+### Requirement: Recovery phrase save actions carry icons
+The system SHALL show the download action of the recovery phrase as a button with an icon before its label (Common:Download), and the print and copy actions (Common:RecoveryKitPrint, Common:CopyToClipboard) as links without an icon. Its label SHALL NOT name a file format. The actions SHALL stand in one row and wrap where their labels do not fit. The icon SHALL have the colour of its label in both themes and while the action is disabled, and SHALL NOT name the action for assistive technology.
+
+#### Scenario: Icons shown
+- **WHEN** the recovery phrase is shown
+- **THEN** the download button shows an icon and Common:Download, and the print and copy links show their labels alone
+
+#### Scenario: Long labels
+- **WHEN** the labels of the three actions do not fit in one row
+- **THEN** the actions wrap and no label is cut
+
+#### Scenario: Name of an action
+- **WHEN** assistive technology reads the download action
+- **THEN** it reads the label and nothing for the icon
+
+#### Scenario: Dark theme
+- **WHEN** the recovery phrase is shown in the dark theme
+- **THEN** the icon has the colour of the label next to it and is as readable as the label
+
+### Requirement: Key setup terms carry icons
+The system SHALL show an icon before each of the three terms of the explanation step of key setup. The icons SHALL be decoration: hidden from assistive technology, with the titles and descriptions unchanged.
+
+#### Scenario: Three icons
+- **WHEN** the explanation step is open
+- **THEN** Common:KeySetupKeyTitle, Common:KeySetupPassphraseTitle and Common:KeySetupRecoveryTitle each stand next to an icon
+
+#### Scenario: Read aloud
+- **WHEN** assistive technology reads the explanation step
+- **THEN** it reads the three titles and their descriptions and nothing for the icons
+
+### Requirement: The question that closes key setup names key setup
+The system SHALL title the confirmation asked when key setup is closed with Common:KeySetupDiscardTitle and SHALL label its confirming action Common:KeySetupDiscardConfirm. The other key dialogs SHALL keep Common:UnsavedChanges and SHALL label the confirming action Common:CloseButton.
+
+#### Scenario: Closed on the recovery phrase step
+- **WHEN** the user closes key setup while the recovery phrase is shown
+- **THEN** the confirmation is titled Common:KeySetupDiscardTitle, carries Common:KeySetupDiscardRecovery and is confirmed with Common:KeySetupDiscardConfirm
+
+#### Scenario: Closed on the passphrase step with typed input
+- **WHEN** the user closes key setup on the passphrase step after typing
+- **THEN** the confirmation is titled Common:KeySetupDiscardTitle and is confirmed with Common:KeySetupDiscardConfirm
+
+#### Scenario: Passphrase change dialog
+- **WHEN** the user closes the passphrase change dialog after typing
+- **THEN** the confirmation is titled Common:UnsavedChanges and is confirmed with Common:CloseButton
+
+### Requirement: Keys management opens with an introduction
+The system SHALL show at the top of Keys management the sentence Common:KeysManagementIntro, which says what the encryption key, the passphrase and the recovery phrase are for. The sentence SHALL be shown whether the user holds a key or not.
+
+#### Scenario: User with a key
+- **WHEN** a user who holds a key opens Keys management
+- **THEN** Common:KeysManagementIntro stands above the key
+
+#### Scenario: User without a key
+- **WHEN** a user who holds no key opens Keys management
+- **THEN** Common:KeysManagementIntro stands above the empty state
+
+### Requirement: Keys management shows whether the key is locked
+The system SHALL show beside the heading of the key in Keys management the state of the user's key with a text, Common:KeyLocked or Common:KeyUnlocked, the words of the room header. The state SHALL NOT be told by colour alone and SHALL follow a lock or an unlock without a page reload. It SHALL NOT be shown to a user without a key or while the key list is not known. The page SHALL NOT show a status of the key itself, such as Common:Active.
+
+#### Scenario: Locked key
+- **WHEN** a user whose key is locked opens Keys management
+- **THEN** the heading of the key shows Common:KeyLocked
+
+#### Scenario: Key locks while the page is open
+- **WHEN** the key is locked by the idle timeout or by Common:LockNow while the page is open
+- **THEN** the heading shows Common:KeyLocked without a page reload
+
+#### Scenario: User without a key
+- **WHEN** a user who holds no key opens Keys management
+- **THEN** no state is shown beside the heading
+
+### Requirement: Keys management offers to unlock a locked key
+While the user's key is locked, the system SHALL show under the key a primary action labelled Common:UnlockKey, which raises the unlock dialog, with the sentence Common:KeyUnlockNote beside it. Neither SHALL be shown while the key is unlocked.
+
+#### Scenario: Unlock from the page
+- **WHEN** the user presses Common:UnlockKey in Keys management and enters the passphrase
+- **THEN** the key is unlocked, the heading shows Common:KeyUnlocked, and the sentence and the action are gone
+
+#### Scenario: Unlock cancelled
+- **WHEN** the user presses Common:UnlockKey and dismisses the dialog
+- **THEN** the page stays as it was, with the action offered
+
+#### Scenario: Unlocked key
+- **WHEN** a user whose key is unlocked opens Keys management
+- **THEN** no unlock action is shown
+
+### Requirement: Recovery phrase has a block of its own in Keys management
+The system SHALL show the link Common:UseRecoveryPhrase under the heading Common:RecoveryPhraseTitle and the sentence Common:RecoveryPhraseSectionText, which says that the phrase sets a new passphrase and restores access to the existing key. The block SHALL be shown while the user has a key.
+
+#### Scenario: User with a key
+- **WHEN** a user who holds a key opens Keys management
+- **THEN** the heading, the sentence and the link of the recovery phrase stand together under the key
+
+### Requirement: Removing the key removes what this device keeps of it
+The system SHALL remove from this device the remembered record and the passkey record of a key when the user deletes that key or resets all keys, in the same action that locks the identity. A record whose key is not in the user's key list SHALL be removed once that list is known, and SHALL NOT be removed on that ground while the list is not known. A remembered record past its maximum age SHALL be removed when a page loads.
+
+#### Scenario: Key deleted on a remembered device
+- **WHEN** the user deletes their key on a device that is remembered and has a passkey enrolled
+- **THEN** the remembered record and the passkey record of that key are removed from this device, and when the same key is imported again later, no encrypted operation MUST run before its passphrase is entered
+
+#### Scenario: Reset on a remembered device
+- **WHEN** the user resets all keys on a device that is remembered and has a passkey enrolled, whether every deletion succeeds or some fail
+- **THEN** the remembered record and the passkey record are removed from this device
+
+#### Scenario: Key removed on another device
+- **WHEN** a page loads on a device that holds a remembered record or a passkey record of a key, and the user's key list, once read, does not hold that key
+- **THEN** both records of that key are removed without a prompt
+
+#### Scenario: Key list not known
+- **WHEN** the read of the user's key list fails on page load
+- **THEN** no record is removed on account of the list
+
+#### Scenario: Expired record without an unlock
+- **WHEN** a page loads more than 30 days after the remembered record was written and no encrypted operation runs
+- **THEN** the record is removed, and Keys management shows no Common:DeviceUnlockRememberedUntil line
+
+### Requirement: A lock reaches every tab of the user
+The system SHALL lock the identity in every open page of the same user in this browser, files, editor and SDK pages alike, within a second and without a reload, when Common:LockNow, Common:ForgetDeviceButton, a key deletion, a reset, a passphrase change or a logout happens in one of them. A lock by idle time or by the in-memory expiry SHALL stay with its page. An unlock SHALL NOT be shared.
+
+#### Scenario: Lock now in another tab
+- **WHEN** two tabs show a private room with the key unlocked and the user presses Common:LockNow in one of them
+- **THEN** the other tab shows Common:KeyLocked and the locked-key block without a reload, and its next encrypted operation MUST NOT run without the passphrase or a passkey
+
+#### Scenario: Key deleted in another tab
+- **WHEN** the user deletes the key in Keys management in one tab while another tab holds it unlocked
+- **THEN** the other tab locks and MUST NOT decrypt with that key afterwards
+
+#### Scenario: Reset in another tab
+- **WHEN** the user resets all keys in one tab while another tab holds the key unlocked
+- **THEN** the other tab locks
+
+#### Scenario: Passphrase changed in another tab
+- **WHEN** the user changes the passphrase in one tab while another tab holds the key unlocked
+- **THEN** the other tab locks
+
+#### Scenario: Forget device in another tab
+- **WHEN** one tab is locked on a remembered device, another tab holds the key unlocked, and the user presses Common:ForgetDeviceButton in the first
+- **THEN** the other tab locks, and its next encrypted operation asks for the passphrase or a passkey
+
+#### Scenario: Logout in another tab
+- **WHEN** the user logs out in one tab while another tab holds the key unlocked
+- **THEN** the other tab locks
+
+#### Scenario: Editor tab
+- **WHEN** an encrypted document is open in the editor in one tab and the user presses Common:LockNow in another
+- **THEN** the identity of the editor tab is locked as an idle lock in that tab would lock it
+
+#### Scenario: Idle lock stays in its tab
+- **WHEN** one tab locks after the idle time while the user works in another tab of the same user
+- **THEN** the tab the user works in stays unlocked
+
+#### Scenario: Hidden tab keeps its key
+- **WHEN** the preset is 5 minutes and the user switches from one tab with the key unlocked to another
+- **THEN** neither tab locks: the hidden tab keeps the key until its idle time passes
+
+#### Scenario: Unlock not shared
+- **WHEN** the user unlocks the key in one tab while another tab is locked
+- **THEN** the other tab stays locked until it is unlocked on its own
+
+### Requirement: Other tabs read the key list again after a key change
+The system SHALL read the user's key list again in every other open page of the user when a key is deleted, all keys are reset or the passphrase is changed in one page. Until that read has answered, the page SHALL treat its key list as not known, so its unlock dialog accepts only the passphrase of the envelope the server holds and Keys management shows the current key without a reload.
+
+#### Scenario: New passphrase in the other tab
+- **WHEN** the passphrase is changed in one tab and the user then unlocks in another tab
+- **THEN** the new passphrase unlocks, and the old passphrase is refused with Common:InvalidPassphrase
+
+#### Scenario: Key deleted while Keys management is open elsewhere
+- **WHEN** the key is deleted in one tab while Keys management is open in another
+- **THEN** the other tab shows the state without a key, with Common:GenerateNewKey, without a reload
+
+#### Scenario: Read fails in the other tab
+- **WHEN** the passphrase is changed in one tab and the read of the key list fails in another
+- **THEN** the other tab treats its key list as not known, as after a failed load, and the old passphrase MUST NOT unlock there
+
+### Requirement: The shown key state follows the key in memory
+The system SHALL show the key as locked, in the header of a private room (Common:KeyLocked), in Keys management (Common:KeyLocked with Common:UnlockKey) and by the locked-key block, whenever the key is not in memory, whatever removed it: its own expiry after 30 minutes without use, a key change on the page, or a lock in another page. No page SHALL show Common:KeyUnlocked while the key is not in memory.
+
+#### Scenario: In-memory key expires
+- **WHEN** the key is unlocked and the user works for more than 30 minutes in sections that run no encrypted operation, then opens a private room
+- **THEN** the header shows Common:KeyLocked, the room is handled as with a locked key, and no page showed Common:KeyUnlocked after the expiry
+
+#### Scenario: Passphrase change with a failed list refresh
+- **WHEN** the user changes the passphrase and the following read of the key list fails
+- **THEN** Keys management shows Common:KeyLocked and Common:UnlockKey, and Common:LockNow is not offered
+
+#### Scenario: Partial reset
+- **WHEN** a reset leaves a key on the server because some deletions failed
+- **THEN** Keys management shows that key as Common:KeyLocked and no page shows Common:KeyUnlocked
+
+### Requirement: Concurrent requests for the key share one unlock dialog
+The system SHALL show one unlock dialog when several operations ask for the locked key before the user answers, and SHALL give every waiting operation the outcome of that dialog: all continue after the unlock, all are aborted when the dialog is dismissed or the user's key becomes unavailable. No operation SHALL be left waiting after the dialog closes.
+
+#### Scenario: Two operations wait
+- **WHEN** two operations ask for the locked key before the user answers the unlock dialog, and the user unlocks
+- **THEN** one dialog was shown, and both operations continue
+
+#### Scenario: Dismissed with two operations waiting
+- **WHEN** two operations wait for the unlock dialog and the user dismisses it
+- **THEN** both operations are aborted and nothing is decrypted
+
+#### Scenario: Key removed while operations wait
+- **WHEN** operations wait for the unlock dialog and the user's key list changes to hold no key
+- **THEN** the dialog closes and every waiting operation is aborted
+
+### Requirement: Key setup is not closed while the key is registered
+The system SHALL NOT close key setup by the cross, Escape or its cancel action while the new key is being registered, and SHALL report the outcome once: the success of a registered key or the failure of one that was not registered, never a cancellation together with either.
+
+#### Scenario: Escape during registration
+- **WHEN** the user confirms the recovery phrase step and presses Escape while the key is being registered
+- **THEN** the dialog stays open as busy, and when the registration ends only Common:EncryptionKeyGenerated or the error of the registration follows
+
+#### Scenario: Private room creation during registration
+- **WHEN** key setup was opened by private room creation and the user presses Escape while the key is being registered
+- **THEN** the creation is not cancelled and goes on after the key is registered, as after a registration without Escape
+
+### Requirement: An unknown key list is not shown as no key
+The system SHALL NOT show Common:NoKey or Common:NoEncryptionKey in Keys management while the user's key list is not known. While the list loads, the page SHALL show a loading state; when the load fails, it SHALL show Common:EncryptionKeysLoadFailed with Common:TryAgain and nothing that says the user has no key.
+
+#### Scenario: List loading
+- **WHEN** Keys management opens before the key list has loaded
+- **THEN** a loading state is shown, and neither Common:NoKey nor Common:NoEncryptionKey
+
+#### Scenario: List failed
+- **WHEN** the read of the key list fails
+- **THEN** Common:EncryptionKeysLoadFailed and Common:TryAgain are shown, and neither Common:NoKey nor Common:NoEncryptionKey
+
+#### Scenario: List empty
+- **WHEN** the key list loads and holds no key
+- **THEN** Common:NoKey, Common:NoEncryptionKey and Common:GenerateNewKey are shown
+
+### Requirement: Key setup names its introduction and its steps
+The system SHALL title the introduction of key setup Common:KeySetupTitle, open it with the sentence Common:KeySetupIntro and label its action Common:KeySetupStart. It SHALL title the passphrase step Common:CreatePassphrase with the action Common:ContinueButton, and the recovery phrase step Common:KeySetupRecoveryStepTitle with the confirming action Common:GenerateNewKey.
+
+#### Scenario: Introduction
+- **WHEN** key setup opens
+- **THEN** the dialog is titled Common:KeySetupTitle, shows Common:KeySetupIntro above the three terms and offers Common:KeySetupStart
+
+#### Scenario: Last step
+- **WHEN** the recovery phrase step is open
+- **THEN** the dialog is titled Common:KeySetupRecoveryStepTitle and its confirming action reads Common:GenerateNewKey
+
+### Requirement: The passphrase step warns that the passphrase cannot be restored
+The system SHALL show on the passphrase step of key setup the sentence Common:CreatePassphraseHint and, under it, a warning block with a warning icon, the title Common:KeySetupPassphraseWarningTitle and the text Common:KeySetupPassphraseWarningText. The warning SHALL NOT be told by colour alone.
+
+#### Scenario: Passphrase step opened
+- **WHEN** the passphrase step is open
+- **THEN** the warning block stands above the passphrase field with its icon, title and text
+
+### Requirement: The length rule of a new passphrase stands under its field
+The system SHALL show under the field of a new passphrase the rule Common:PassphraseMinLengthRule, which names the 12 characters, from the moment the field is shown and before anything is typed. Once the user has typed, the rule SHALL be shown as not met while the passphrase is shorter and as met when it is long enough, by a text or an icon assistive technology reads and not by colour alone.
+
+#### Scenario: Before typing
+- **WHEN** the passphrase step of key setup opens with an empty field
+- **THEN** Common:PassphraseMinLengthRule is shown under the field
+
+#### Scenario: Too short
+- **WHEN** the user has typed five characters
+- **THEN** the rule is shown as not met and the field is marked invalid
+
+#### Scenario: Long enough
+- **WHEN** the user has typed sixteen characters that match no common pattern
+- **THEN** the rule is shown as met
+
+### Requirement: The recovery phrase step warns in a block of its own
+The system SHALL show on the recovery phrase step, between the sentence Common:RecoveryPhraseHint and the words, a warning block with a warning icon, the title Common:RecoveryPhraseWarningTitle and the text Common:RecoveryPhraseWarningText. The recovery kit SHALL keep its own warning, Common:RecoveryPhraseWarning.
+
+#### Scenario: Recovery phrase step opened
+- **WHEN** the recovery phrase step is open
+- **THEN** the warning block stands above the 24 words with its icon, title and text
+
+### Requirement: Keys management invites a user without a key to create one
+The system SHALL show to a user whose key list is known to hold no key, under the heading Common:EncryptionKeys with the Common:NoKey badge, a block with an illustration, the title Common:KeysNoKeyTitle, the sentence Common:NoEncryptionKey, the primary action Common:GenerateNewKey and the link Common:ImportKey, and under the block the note Common:KeysNoKeyInviteNote. The illustration SHALL be decoration, hidden from assistive technology.
+
+#### Scenario: User without a key
+- **WHEN** a user who holds no key opens Keys management
+- **THEN** the block shows the title, the sentence and both actions, and the note under it says that nobody can invite the user until they have a key
+
+#### Scenario: Create from the block
+- **WHEN** the user presses Common:GenerateNewKey in the block
+- **THEN** key setup opens on its introduction
+
+#### Scenario: Narrow screen
+- **WHEN** the block is shown on a phone
+- **THEN** the illustration stands above the texts and nothing is cut
+
+### Requirement: Key actions stand in the row of the creation date
+The system SHALL show the actions of a key in Keys management, change passphrase, export and delete, as icon buttons at the end of the row that shows when the key was created. The export action SHALL explain in its tooltip that it saves a copy of the key protected by the passphrase (Common:ExportKeyHint), while its name for assistive technology stays Common:ExportKey.
+
+#### Scenario: Row of the creation date
+- **WHEN** a user with a key opens Keys management
+- **THEN** the row of the creation date ends with the three actions, in the order change passphrase, export, delete
+
+#### Scenario: Export explained
+- **WHEN** the export action is hovered or takes the keyboard focus
+- **THEN** Common:ExportKeyHint is shown, and assistive technology reads the action as Common:ExportKey
+
+### Requirement: Key lock settings are grouped and explained
+The system SHALL show the settings that lock and unlock the key in Keys management under the heading Common:KeyLock with the note Common:KeyLockBrowserNote, which says that they apply to this browser only. The auto-lock selector SHALL carry the sentence Common:AutoLockHint, the passkey toggle Common:PasskeyUnlockHint and Common:LockNow the sentence Common:LockNowHint. The system SHALL NOT offer a way to switch the auto-lock off.
+
+#### Scenario: Settings of a user with a key
+- **WHEN** a user who holds a key opens Keys management
+- **THEN** the heading, the note and the three sentences are shown with their settings
+
+#### Scenario: Auto-lock cannot be switched off
+- **WHEN** the user opens the auto-lock selector
+- **THEN** it lists the presets of "Auto-lock timeout presets" and no entry that keeps the key unlocked without a limit
+
+### Requirement: Key lock settings wait for the unlock
+While the user's key is locked, the system SHALL show the auto-lock selector and the passkey toggle of Keys management disabled.
+
+#### Scenario: Locked key
+- **WHEN** a user whose key is locked opens Keys management
+- **THEN** the auto-lock selector and the passkey toggle are disabled, and they answer again once the key is unlocked
+
+#### Scenario: Unlocked key
+- **WHEN** a user whose key is unlocked opens Keys management
+- **THEN** the auto-lock selector and the passkey toggle answer
+
+### Requirement: Key status badges follow the status colours
+The system SHALL show the Common:NoKey badge and the badge of the key state Common:KeyLocked of the keys management page with the text colour of the portal's badges on the warning colour of the theme, and the badge Common:KeyUnlocked with the same text colour on the green of the portal, in the light and in the dark theme.
+
+#### Scenario: No key
+- **WHEN** a user without a key opens the keys management page
+- **THEN** the Common:NoKey badge has the text colour of the portal's badges on the warning colour of the theme
+
+#### Scenario: Key locked
+- **WHEN** a user with a locked key opens the keys management page
+- **THEN** the Common:KeyLocked badge has the text colour of the portal's badges on the warning colour of the theme
+
+#### Scenario: Key unlocked
+- **WHEN** a user with an unlocked key opens the keys management page
+- **THEN** the Common:KeyUnlocked badge has the text colour of the portal's badges on the green of the portal

@@ -45,6 +45,8 @@ import {
   updateUserCultureHandler,
   selfByTypeHandler,
   selfHandlerWithCulture,
+  selfInGroupsHandler,
+  selfUnauthorizedHandler,
   userExistsHandler,
   usersByType,
 } from "./self";
@@ -54,6 +56,9 @@ import { peopleHandler } from "./people";
 import { peopleListHandler, peopleListAccessDeniedHandler } from "./list";
 import { themeProviderHandler } from "./theme";
 import { userPhotoHandler } from "./userPhoto";
+
+export { groupsHandler, groupHandler, salesGroup } from "./groups";
+export * from "./privateRoomAccounts";
 
 export {
   usersWithRoomSharedHandler,
@@ -76,6 +81,8 @@ export {
   updateUserCultureHandler,
   selfByTypeHandler,
   selfHandlerWithCulture,
+  selfInGroupsHandler,
+  selfUnauthorizedHandler,
   themeProviderHandler,
   userPhotoHandler,
   userExistsHandler,

@@ -2,23 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
-
-ONLYOFFICE DocSpace frontend client - a document collaboration hub built with React. This is a pnpm monorepo managed with Nx containing 6 packages.
-
 ## Common Commands
 
 ```bash
-# Unit tests (shared package, Vitest)
-pnpm test
-
-# Unit tests (client package, Vitest)
-pnpm test:client               # all @docspace/client unit tests
-pnpm test:store                # only client store tests (src/store, incl. FilesStore)
-
-# Unit tests (sdk package, Vitest)
-pnpm test:sdk
-
 # Unit tests (doceditor package, Vitest; __tests__/ there is Playwright E2E)
 pnpm test:doceditor
 
@@ -43,19 +29,9 @@ cd common/tests && npx vitest run test/locales.test.js
 
 ## Architecture
 
-### State Management
-
-MobX stores in `packages/shared/store/` are injected via React context. Main stores:
-- AuthStore - Authentication state
-- UserStore - User information
-- SettingsStore - Application settings
-
 ### Build Pipeline
 
-1. `build:translations` generates i18n files
-2. Vite builds client package; Next.js builds login, doceditor, management, sdk
-3. Nx orchestrates parallel builds with caching
-4. Static file hashes (browserDetector.js, config.json) are computed on-demand via `packages/shared/utils/static-hash.ts`
+Static file hashes (browserDetector.js, config.json) are computed on-demand via `packages/shared/utils/static-hash.ts`.
 
 ### Dev Server
 
@@ -83,81 +59,33 @@ committing the manifests together with `pnpm-lock.yaml`. Both first-party
 packages sit in `minimumReleaseAgeExclude`, since they are adopted on release
 day.
 
-To try a ui-kit build **before it is published**, `pnpm run update-ui-kit`
-(newest `pnpm pack` in `../../docspace-ui-kit-react`, or a path) switches every
-app to `file:../../onlyoffice-apps-ui-kit.tgz` at the repo root, installs it
-and verifies by hash what landed. Do not do this by hand: once the specifier is
-`file:`, copying a new pack over and running `pnpm install` silently keeps the
-cached copy. The Dockerfiles copy root `*.tgz` optionally, so an image builds
-in either mode. Go back with `pnpm -r update @onlyoffice/apps-ui-kit@^<version>`
-and delete the tarball; see `.claude/rules/pnpm.md`.
-
-For local work on ui-kit itself, `pnpm run start:ui-kit-src` (root script, or
-the "Start (ui-kit src)" workspace button) points every app's dev server at a
-checkout and restores HMR, with no build, pack or install in the loop - the
-Vite client through `packages/client/config/`, the four Next apps through
-`scripts/ui-kit-dev.cjs`. It is a dev-server alias only - never a tsconfig
-path, and both `vite build` and `next build` refuse to run while it is set. In
-the client an import that escapes the checkout fails (any JS/TS import, and a
-bare `@docspace/shared` load in SCSS; sass resolves relative `@use` paths
-itself, unchecked); the Next apps have no such check. Run the apps once
-**without** the variable before publishing a ui-kit release: source mode does not
-exercise the stylesheet order, `"use client"`, the exports wildcard or the
-generated types. Details in `.claude/rules/pnpm.md`.
-
-A local tarball must be produced by `pnpm pack`, not `npm pack`: ui-kit's
-`main`, `module`, `types` and `exports` fields live under `publishConfig`, which
-only pnpm promotes to the top level when packing. An npm-packed tarball has no
-entry points at all.
-
-`@onlyoffice/ai-chat` is an **optional peer** of ui-kit that ui-kit statically
-imports from its `ai-agent/*` and `api/ai` subpaths without bundling it. The
-apps that render the AI agent (client, sdk) therefore declare it themselves,
-from npm as well — that dependency is what satisfies ui-kit's peer, so it
-cannot be dropped while those subpaths are used. `pnpm run update-ai-chat`
-switches them to a local pack from `../../onlyoffice-ai-chat` the same way
-(`update-ui-kit` also takes one that sits next to the ui-kit checkout).
-ai-chat's own optional peers (LLM SDKs, radix, codemirror, ...) must be
-declared by those same apps; their versions sit in the `catalog:` block of
-`pnpm-workspace.yaml` - see `.claude/rules/pnpm.md`.
-
-`@onlyoffice/docspace-plugin-sdk` is switched to an unpublished build the same
-way, with `pnpm run update-plugin-sdk` (a pack from `../../docspace-plugin-sdk`).
+Unpublished builds of ui-kit, ai-chat, the plugin SDK and the Embed SDK are
+switched in with the root `update-*` scripts (`update-ui-kit`,
+`update-ai-chat`, `update-plugin-sdk`, `update-sdk-js`), never by hand: once a
+specifier is `file:`, copying a new pack over and running `pnpm install`
+silently keeps the cached copy. A local ui-kit checkout is served through
+`pnpm run start:ui-kit-src` (a dev-server alias only; builds refuse to run
+while it is set). Details, including the `pnpm pack` vs `npm pack` trap and the
+ai-chat peer, in `.claude/rules/pnpm.md`.
 
 ### buildtools sibling repo
 
 `../buildtools` (ONLYOFFICE Apps Build Tools) is a **separate, optional repo**,
 not a submodule. The client clones, installs, builds and tests without it — so
-treat every path below as "only if `../buildtools` exists", and never block or
+treat every path there as "only if `../buildtools` exists", and never block or
 fail client work because it is missing. It owns the nginx routing, the
 appsettings and the build/install scripts the client runs behind, so when it
-*is* checked out, client work regularly needs changes there. It has its own
-`../buildtools/CLAUDE.md` with the full layout — the parts that matter here:
+*is* checked out, client work regularly needs changes there. Its own
+`../buildtools/CLAUDE.md` has the full layout (nginx routing in
+`config/nginx/onlyoffice.conf`, upstream ports, appsettings overlays, the CI
+Dockerfile, the frontend build entry points) and loads whenever buildtools is
+a working directory.
 
-- **`config/nginx/onlyoffice.conf`** — the routing source of truth for
-  everything the browser requests. `/` proxies to the client dev server; each
-  `/static/<kind>/` subpath (`css`, `fonts`, `locales`, `scripts`, `images`,
-  `offline`, `plugins`, `campaigns`) is served from the public root by its own
-  `location`, and login / doceditor / management / sdk / confirm / wizard are
-  mounted under their prefixes with their own `_next/static` handling. A new
-  asset kind, locale directory or app route is **not** served until it gets a
-  `location` here. The same file carries the `$cache_control` and
-  `$content_security_policy` maps, so a new asset type also needs a cache rule,
-  and a new external origin needs a CSP entry.
-- **`config/nginx/includes/onlyoffice-upstream-map.conf`** — maps every service
-  to its dev port (client 5001, login 5011, doceditor 5013, management 5015,
-  sdk 5099, storybook 6006, backend 5000/5007/…). Generated from the
-  `.template` next to it; edit the template.
-- **`config/appsettings*.json`** — what `pnpm deploy`'d SSR apps read
-  (base / `developer` / `enterprise` / `test` overlays, matching `APP_EDITION`).
-- **`install/docker/build/Dockerfile`** — builds the client in CI. It must keep
-  a bare `corepack enable` so the pinned `packageManager` decides the pnpm
-  version (see the pnpm version section below).
-- **Frontend build entry points** — `build.frontend.bat`, `build.static.sh`,
-  `install/common/packages-build.sh` (also builds the sibling `mcp` repo) and
-  `install/win/frontend-build.bat`. None of these are covered by the client's
-  pre-push gate or CI, so a flag or script change here is only caught at
-  release-build time.
+A new asset kind, locale directory or app route is **not** served until
+`config/nginx/onlyoffice.conf` gets a `location` for it, plus a `$cache_control`
+rule and, for a new external origin, a `$content_security_policy` entry. The
+frontend build entry points there are covered by no gate or CI, so a flag or
+script change is only caught at release-build time.
 
 Changes to any of this are committed **in the buildtools repo**, on its own
 branch (`master` / `develop`, `feature/*`, `bugfix/*`), never from the client
@@ -219,8 +147,8 @@ commit messages.
 
 ### Git hooks (lefthook)
 
-`lefthook.yml` runs a blocking pre-push gate — two sequential commands, any
-failure aborts the push:
+`lefthook.yml` runs a blocking pre-push gate — up to three sequential
+commands, any failure aborts the push:
 
 1. `npm --prefix ./common/tests run test:lefthook` — locale, asset, color,
    license-header and dependency checks (translation-completeness suites are
@@ -228,6 +156,12 @@ failure aborts the push:
 2. one `nx run-many -t tsc lint test --parallel=3` over the six packages —
    type checking and Biome for all of them, unit tests for shared, client
    (incl. store tests), sdk and doceditor
+3. only when the pushed commits touch `openspec/**`:
+   `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` — every
+   OpenSpec change and main spec, not only the ones you touched, so another
+   team's broken artifact blocks your push too. The CLI is not a repo
+   dependency: the first such push downloads the pinned version and needs
+   the network. Raise the pin here and in `lefthook.yml` together.
 
 `tsc`, `lint` and `test` are cached by Nx; their inputs are the named inputs
 in `nx.json`. Each reruns when its own package changed (minus E2E screenshots
@@ -251,20 +185,37 @@ not a real failure.
 
 The manual `pnpm run tsc`, `lint`, `test`, `test:client`, `test:sdk` and
 `test:doceditor` go through the same cache and replay a stored result when
-nothing changed. Nx prints only the output of failed tasks. To debug a blocked
+nothing changed. Nx prints only the output of failed tasks. `pnpm test:pre-push`
+(the "Pre-push gate" button of the Tests group) runs the whole gate without
+pushing; unlike a push it always runs the OpenSpec step.
+`pnpm test:pre-push:no-cache` (the "Pre-push gate (no cache)" button) does the
+same with the Nx cache skipped, without dropping it. To debug a blocked
 push, run the failing task on its own; `pnpm nx reset` drops the cache if a
 result looks stale. Never bypass the gate with `git push --no-verify`.
-
-The Vitest configs are `vitest.config.mts` (and the client's
-`config/plugins/jsx-in-js.mts` they import), so Vite loads them as ES modules
-without its `configLoader: 'native'` compatibility warning; use
-`import.meta.dirname` there, not `__dirname`.
 
 CI lives in Gitea Actions (`.gitea/workflows/frontend-common-tests.yaml`) but
 is **manual-dispatch only** — there is no automatic PR/push CI, so the
 pre-push gate is the only automatic check. CI additionally covers what
 lefthook skips: full locale completeness, `pnpm licenses-audit`, and all
 Playwright E2E suites.
+
+## OpenSpec
+
+`openspec/specs/<capability>/` holds the main specs of the whole web client:
+what it does on the branch today, one `spec.md` of requirements per product
+area and a `verification.md` that ties each claim to an E2E test, a unit test,
+the code or a server spec (`../server/openspec/specs`, same names where the
+domain is the same). `openspec/deviations.md` lists behaviour that looks wrong
+and is therefore kept out of the requirements. Before changing behaviour, grep
+the specs for the route, i18n key or operationId to find the governing
+requirement; planned work goes through a change (`/openspec-propose`). A fix that
+changes behaviour, or edits a test that a `verification.md` row cites, updates
+that requirement and that row in the same commit:
+`node .claude/scripts/openspec/coverage.mjs stale` lists the cited test lines
+that moved. The `openspec-maintain` skill keeps the specs true after a merge
+and reports their test coverage (`coverage.mjs counts`, `uncited`). Private rooms
+keep their own workflow (`.claude/rules/private-rooms.md`); the AI agents are
+specified by the open change `ai-chat-agents-design`.
 
 ## Internationalization (i18n)
 
@@ -297,8 +248,10 @@ the translation skills use that comment as context.
 | `.claude/rules/e2e-tests.md` | `packages/client/__tests__/**`, `packages/shared/__mocks__/**` |
 | `.claude/rules/link-preview.md` | `packages/client/index.html`, `packages/shared/utils/link-preview.ts`, `packages/shared/components/link-preview-meta/**`, `packages/login/src/app/link-preview/**` |
 | `.claude/rules/access-matrix.md` | access rules for user types and room roles, and their specs |
+| `.claude/rules/billing-access.md` | SaaS billing pages, stores and guards (payments, PaymentComplete, BillingSidebar, MainBar, paid backup, DocsConnect), and their specs |
 | `.claude/rules/dashboard-matrix.md` | `packages/client/src/pages/Dashboard/**`, `dashboard-appearance.spec.ts`, its screenshots |
-| `.claude/rules/private-rooms.md` | private-room / encryption code, `openspec/**` — OpenSpec specs and workflow for the feature |
+| `.claude/rules/openspec.md` | `openspec/**` — main specs of the product, finding the governing requirement |
+| `.claude/rules/private-rooms.md` | private-room / encryption code, `openspec/specs/private-rooms/**`, its changes — the feature's spec-first workflow |
 | `.claude/rules/pnpm.md` | `package.json`, `pnpm-workspace.yaml`, Dockerfiles, CI workflows |
 | `.claude/rules/claude-settings.md` | `.claude/settings*.json` |
 | `.claude/rules/vscode-tasks.md` | `.vscode/**`, `frontend.code-workspace` |

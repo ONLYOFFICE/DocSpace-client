@@ -3,7 +3,7 @@
   "content": "Your backup is stored in the \"Backup\" section, and you'll have 24 hours to download it after it's created.",
   "content_en_sha1_hash": "f3c9dd1f2b40e120f3c717d1424372c574e043c0",
   "created_at": "2026-08-31T18:23:33.507Z",
-  "updated_at": "2026-11-09T17:07:35.049Z",
+  "updated_at": "2026-11-17T13:13:27.302Z",
   "comment": {
     "text": "Informational text in the manual backup section that appears when temporary storage is selected, explaining the backup's location and its 24-hour expiration period.",
     "is_auto": true,

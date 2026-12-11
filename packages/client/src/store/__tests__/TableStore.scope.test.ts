@@ -61,7 +61,7 @@ const SECTIONS: { name: string; setup: TSetup; scope: TTableScope }[] = [
   {
     name: "AI agents",
     setup: { folder: { isAiSectionFolder: true } },
-    scope: "rooms",
+    scope: "aiRooms",
   },
   { name: "people", setup: { contactsTab: "people" }, scope: "people" },
   { name: "guests", setup: { contactsTab: "guests" }, scope: "guests" },
@@ -119,10 +119,14 @@ describe("TableStore scope", () => {
         columns: "templatesRoomsTableColumns_ver-3=user-1",
         widths: "templatesRoomsColumnsWidths_ver-1=user-1",
       },
-      ...Array(4).fill({
+      ...Array(3).fill({
         columns: "roomsTableColumns_ver-3=user-1",
         widths: "roomsColumnsWidths_ver-1=user-1",
       }),
+      {
+        columns: "aiRoomsTableColumns_ver-1=user-1",
+        widths: "aiRoomsColumnsWidths_ver-1=user-1",
+      },
       {
         columns: "peopleTableColumns_ver-3=user-1",
         widths: "peopleColumnsWidths_ver-1=user-1",
@@ -171,7 +175,8 @@ describe("TableStore scope", () => {
       ({ scope }, i, all) => all.findIndex((s) => s.scope === scope) === i,
     ).map(({ setup }) => createStore(setup).columnWidthsStorageName);
 
-    expect(new Set(keys).size).toBe(13);
+    expect(keys).toHaveLength(14);
+    expect(new Set(keys).size).toBe(keys.length);
   });
 
   it("prefixes every key inside the SDK frame", () => {

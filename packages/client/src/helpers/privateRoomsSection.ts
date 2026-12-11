@@ -34,10 +34,11 @@
  */
 
 import { CategoryType } from "@docspace/shared/constants";
+import { RoomSearchArea } from "@docspace/shared/enums";
 import { getCategoryType } from "@docspace/shared/utils/common";
 
-const PRIVATE_LIST = "/private";
-const PRIVATE_ARCHIVE = "/private/archived";
+const PRIVATE_LIST = "/encrypted";
+const PRIVATE_ARCHIVE = "/encrypted/archived";
 const ROOMS_LIST = "/rooms/shared";
 
 const PRIVATE_CATEGORIES: number[] = [
@@ -73,12 +74,19 @@ export const getRoomsAddressOfPrivateAddress = ({
       ? [PRIVATE_ARCHIVE, "/rooms/archived"]
       : [PRIVATE_LIST, "/rooms/shared"];
 
-  return `${to}${pathname.slice(from.length)}${search}`;
+  // The section's own area must not travel to Rooms: there it would ask
+  // for the private rooms again.
+  const roomsSearch = search.replace(
+    `searchArea=${RoomSearchArea.PrivateRooms}`,
+    `searchArea=${RoomSearchArea.Active}`,
+  );
+
+  return `${to}${pathname.slice(from.length)}${roomsSearch}`;
 };
 
 /**
  * The Private section address of a Rooms address of a room or folder: an
- * active one keeps its path under /private, an archived one opens in the
+ * active one keeps its path under /encrypted, an archived one opens in the
  * private archive with its folder.
  */
 export const getPrivateAddressOfRoomsAddress = (
@@ -111,11 +119,29 @@ export const isPrivateRoomsListRoot = (
 ) =>
   getCategoryType(location) === CategoryType.PrivateRooms && !!isRoomsFolder;
 
-/** Keys management is offered while the section is, and to every key holder. */
+/**
+ * A root of the section is shown: the Private list or its Archive, not a room
+ * or a folder inside one.
+ */
+export const isPrivateRoomsSectionRoot = (
+  location: { pathname: string },
+  isRoomsFolder: boolean | undefined,
+  isArchiveFolder: boolean | undefined,
+) =>
+  isPrivateRoomsListRoot(location, isRoomsFolder) ||
+  (getCategoryType(location) === CategoryType.PrivateArchive &&
+    !!isArchiveFolder);
+
+/**
+ * Keys management is offered while the section is, and to every key holder,
+ * but never to a guest.
+ */
+// Spec: private-rooms/key-management, "Key generation is withheld from guests"
 export const isKeysManagementAvailable = (
   isSectionAvailable: boolean,
   encryptionKeys: readonly unknown[] | null | undefined,
-) => isSectionAvailable || !!encryptionKeys?.length;
+  isGuest: boolean | undefined,
+) => !isGuest && (isSectionAvailable || !!encryptionKeys?.length);
 
 /** The Private section address an `/e2e-rooms` bookmark of the former app stands for. */
 export const getPrivateAddressOfE2eRoomsAddress = (search: string) =>

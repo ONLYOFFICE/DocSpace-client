@@ -37,7 +37,7 @@ vi.mock("@docspace/shared/api/files", async (io) => ({
 }));
 
 import { updateRoomMemberRole } from "@docspace/shared/api/rooms";
-import { ShareAccessRights } from "@docspace/shared/enums";
+import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
 import { setFileEncryptionKeys } from "@docspace/shared/api/files";
 import type { TTranslation } from "@docspace/shared/types";
 
@@ -70,7 +70,7 @@ describe("FilesActionsStore — onLeaveRoom of a private room", () => {
       invitations: [{ id: "user-1", access: ShareAccessRights.None }],
       force: false,
     });
-    expect(toastr.success).toHaveBeenCalled();
+    expect(toastr.success).toHaveBeenCalledWith("Common:YouLeftTheRoom");
   });
 
   it("Leave succeeds", async () => {
@@ -105,6 +105,30 @@ describe("FilesActionsStore — onLeaveRoom of a private room", () => {
   });
 });
 
+describe("FilesActionsStore — onLeaveRoom fails", () => {
+  const refusal = (status: number) =>
+    Object.assign(new Error(String(status)), { response: { status } });
+
+  const storeOf = (room: Record<string, unknown>) => {
+    const removeFiles = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: { selection: [room], removeFiles },
+      selectedFolderStore: { isRootFolder: true },
+    });
+    return { store, removeFiles };
+  };
+
+  it.each([403, 500])("Leave fails: a %i is passed on to the dialog", async (status) => {
+    const failure = refusal(status);
+    vi.mocked(updateRoomMemberRole).mockRejectedValue(failure);
+    const { store } = storeOf({ id: 42, private: true });
+
+    await expect(store.onLeaveRoom(t)).rejects.toBe(failure);
+
+    expect(toastr.error).not.toHaveBeenCalled();
+  });
+});
+
 describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
   let navigate: ReturnType<typeof vi.fn>;
 
@@ -116,7 +140,7 @@ describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
   });
 
   it.each([
-    ["/private/42/filter", true, "/private/filter?"],
+    ["/encrypted/42/filter", true, "/encrypted/filter?"],
     ["/rooms/shared/42/filter", false, "rooms/shared/filter?"],
   ])(
     "Leave a private room: leaving %s opens the list of its section",
@@ -136,6 +160,36 @@ describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
       expect(navigate.mock.calls[0][0].startsWith(list)).toBe(true);
     },
   );
+
+  it("Leave an agent from its page: the agents' list opens, not the rooms", async () => {
+    (window as unknown as { DocSpace: unknown }).DocSpace = {
+      navigate,
+      location: { pathname: "/ai-rooms/42/filter", search: "?folder=42" },
+    };
+    const store = createTestFilesActionsStore({
+      filesStore: { selection: [], bufferSelection: null, removeFiles: vi.fn() },
+      selectedFolderStore: {
+        id: 42,
+        roomType: RoomsType.AiProjectRoom,
+        isRootFolder: false,
+      },
+    });
+
+    const fetchPresets = vi.fn(async () => {});
+    store.aiPresetsStore = { fetchPresets } as never;
+
+    await store.onLeaveRoom(t);
+
+    // The left agent leaves the sidebar and the chat's agents menu.
+    expect(fetchPresets).toHaveBeenCalledTimes(1);
+    expect(toastr.success).toHaveBeenCalledWith("Common:YouLeftTheAgent");
+    expect(navigate).toHaveBeenCalledTimes(1);
+    const url = navigate.mock.calls[0][0] as string;
+    expect(url.startsWith("/ai-rooms/filter?")).toBe(true);
+    expect(new URLSearchParams(url.split("?")[1]).getAll("type")).toEqual([
+      String(RoomsType.AiProjectRoom),
+    ]);
+  });
 });
 
 describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
@@ -171,7 +225,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     const navigate = vi.fn();
     (window as unknown as { DocSpace: unknown }).DocSpace = {
       navigate,
-      location: { pathname: "/private/42/filter", search: "?folder=42" },
+      location: { pathname: "/encrypted/42/filter", search: "?folder=42" },
     };
     const setInRoom = vi.fn();
     const store = createTestFilesActionsStore({
@@ -191,7 +245,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     await store.onLeaveRoom(t);
 
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate.mock.calls[0][0].startsWith("/private/filter?")).toBe(true);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted/filter?")).toBe(true);
     expect(setInRoom).not.toHaveBeenCalled();
     expect(updateCurrentFolder).not.toHaveBeenCalled();
   });

@@ -1,26 +1,26 @@
 {
   "key_path": "NoEncryptionKey",
-  "content": "No encryption key configured. Generate or import a key to enable file encryption.",
-  "content_en_sha1_hash": "c2341120c09b968d51dc02a037a81ae4038395e0",
-  "created_at": "2026-05-24T17:27:33.506Z",
-  "updated_at": "2026-11-05T16:49:39.981Z",
+  "content": "The key protects files in encrypted rooms. You choose a passphrase and receive 24 recovery words.",
+  "content_en_sha1_hash": "b9ff8290fb3ec4e9136dd676b3ee0538f1802f5a",
+  "created_at": "2026-12-02T10:00:40.204Z",
+  "updated_at": "2026-12-07T07:47:33.793Z",
   "comment": {
-    "text": "Informational text or error message appearing in the keys management section when no encryption key is configured or when a key is missing.",
+    "text": "Text under the title Create your encryption key in the block shown on the Keys management tab of the profile to a user without a key, also used as an error message when an action on an encrypted file needs a key the user does not have. Two sentences: what the key is for, then what creating it involves (the user chooses a passphrase and gets 24 recovery words). Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
     "is_auto": true,
-    "updated_at": "2026-05-24T17:44:23.569Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 231,
-      "context": "label={t(\"Common:NoKey\")}\n backgroundColor={globalColors.mainOrange}\n maxWidth=\"none\"\n />\n <Text fontSize=\"13px\" color={globalColors.gray}>\n {t(\"Common:NoEncryptionKey\")}\n </Text>\n </div>\n );\n }",
+      "line_number": 376,
+      "context": "<div className={styles.noKeyBody}>\n <Text fontSize=\"16px\" fontWeight={700} lineHeight=\"22px\">\n {t(\"Common:KeysNoKeyTitle\")}\n </Text>\n <Text fontSize=\"13px\" className={styles.settingHint} as=\"p\">\n {t(\"Common:NoEncryptionKey\")}\n </Text>\n <div className={styles.noKeyActions}>{noKeyActions}</div>\n </div>\n </div>\n <PublicRoomBar",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/shared/services/encryption/error-i18n.ts",
-      "line_number": 86,
-      "context": "}\n if (error instanceof NoAccessError) {\n return t(\"Common:NoAccessToEncryptedFile\");\n }\n if (error instanceof KeyNotFoundError) {\n return t(\"Common:NoEncryptionKey\");\n }\n if (\n error instanceof AuthenticationError ||\n error instanceof DecryptionError ||\n error instanceof CryptoError",
+      "line_number": 94,
+      "context": "}\n if (error instanceof KeyReplacedError) {\n return t(\"Common:EncryptedFileKeyReplaced\");\n }\n if (error instanceof KeyNotFoundError) {\n return t(\"Common:NoEncryptionKey\");\n }\n if (error instanceof KeyCheckUnavailableError) {\n return t(\"Common:EncryptedKeyCheckFailed\");\n }\n return null;",
       "module": "/packages/shared"
     }
   ],

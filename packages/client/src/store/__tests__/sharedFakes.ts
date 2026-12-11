@@ -48,6 +48,8 @@ export const fakeTreeFoldersStore = (): FakeStore => ({
   fetchTreeFolders: vi.fn(),
   updateTreeFoldersItem: vi.fn(),
   setSelectedNode: vi.fn(),
+  syncAiHubRootProject: vi.fn(),
+  removeAiHubRootProject: vi.fn(),
   isMy: () => false,
   isRecycleBinFolder: false,
   isArchiveFolder: false,
@@ -62,6 +64,7 @@ export const fakeTreeFoldersStore = (): FakeStore => ({
 export const fakeFilesSettingsStore = (): FakeStore => ({
   getIcon: () => "icon.svg",
   extsWebEdited: [],
+  extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
   extsWebCustomFilterEditing: [],
   extsImagePreviewed: [],
   extsMediaPreviewed: [],
@@ -79,5 +82,6 @@ export const fakeSettingsStore = (): FakeStore => ({
 export const fakeUserStore = (): FakeStore => ({
   user: { id: "user-1", isAdmin: false },
   encryptionKeys: [],
+  ensureEncryptionKeys: async () => [],
 });
 

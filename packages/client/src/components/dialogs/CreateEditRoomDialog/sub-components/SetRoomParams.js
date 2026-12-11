@@ -33,11 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import SkillIcon, { getAiRoomIconKind } from "SRC_DIR/components/SkillIcon";
 import React, { useState, useMemo } from "react";
 import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 
-import { RoomsType } from "@docspace/shared/enums";
+import { RoomsType, RoomsTypePrivate } from "@docspace/shared/enums";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { isMobile, mobile } from "@docspace/shared/utils";
 
@@ -61,6 +62,7 @@ import InputParam from "SRC_DIR/components/CreateEditDialogParams/InputParam";
 import ChangeRoomOwner from "../../../ChangeRoomOwner";
 import RoomTypeDropdown from "./RoomTypeDropdown";
 import PermanentSettings from "./PermanentSettings";
+import { getDisplayedRoomType } from "./displayedRoomType";
 import ThirdPartyStorage from "./ThirdPartyStorage";
 import TemplateAccess from "./TemplateAccess/TemplateAccess";
 
@@ -80,7 +82,7 @@ const SetRoomParams = ({
   setIsWrongTitle,
   onKeyDown,
   enableThirdParty,
-  isDefaultRoomsQuotaSet,
+  isDefaultQuotaSetForRoomType,
   folderFormValidation,
   isTemplateSelected,
   disabledChangeRoomType,
@@ -95,6 +97,7 @@ const SetRoomParams = ({
   setAvatarEditorDialogVisible,
   roomLogoCoverDialogVisible,
   currentColorScheme,
+  privateRoomsHelpUrl,
   setRoomCoverDialogProps,
   roomCoverDialogProps,
   cover,
@@ -364,8 +367,23 @@ const SetRoomParams = ({
           !infoPanelSelection?.logo?.large) ||
         cover?.color;
 
+  // A skill set and a knowledge base are always drawn with their own icons:
+  // the dialog shows the icon and offers no logo to upload and no cover to
+  // pick.
+  const aiRoomIconKind = getAiRoomIconKind({
+    isRoom: true,
+    roomType: roomParams.type,
+  });
+
   const element =
-    isEdit || isTemplate || fromTemplate ? (
+    aiRoomIconKind ? (
+      <SkillIcon
+        kind={aiRoomIconKind}
+        size={isMobile() && !horizontalOrientation ? 96 : 64}
+        className="room-params-icon"
+        dataTestId="create_edit_room_icon"
+      />
+    ) : isEdit || isTemplate || fromTemplate ? (
       <ItemIcon
         id={selection?.id}
         fileExst={selection?.fileExst}
@@ -428,8 +446,6 @@ const SetRoomParams = ({
       />
     );
 
-  const tagsTitle = isTemplateSelected || isTemplate ? t("Files:RoomTagsLabel") : "";
-
   const inputTitle =
     isTemplateSelected || isTemplate
       ? `${t("Files:TemplateName")}:`
@@ -442,9 +458,14 @@ const SetRoomParams = ({
       {isEdit || disabledChangeRoomType || isTemplateSelected || isTemplate ? (
         <RoomType
           t={t}
-          roomType={roomParams.type}
+          roomType={getDisplayedRoomType(roomParams)}
           type="displayItem"
           isTemplateRoom={selection?.isTemplate || isTemplateSelected}
+          helpUrl={
+            getDisplayedRoomType(roomParams) === RoomsTypePrivate
+              ? privateRoomsHelpUrl
+              : undefined
+          }
         />
       ) : (
         <RoomTypeDropdown
@@ -462,7 +483,6 @@ const SetRoomParams = ({
           title={roomParams.title}
           isThirdparty={roomParams.isThirdparty}
           storageLocation={roomParams.storageLocation}
-          isPrivate={roomParams.isPrivate}
           isDisabled={isDisabled}
         />
       ) : null}
@@ -493,7 +513,6 @@ const SetRoomParams = ({
 
       <TagInput
         t={t}
-        title={tagsTitle}
         tagHandler={tagHandler}
         setIsScrollLocked={setIsScrollLocked}
         isDisabled={isDisabled}
@@ -545,14 +564,16 @@ const SetRoomParams = ({
         />
       ) : null}
 
-      {isDefaultRoomsQuotaSet && !roomParams.storageLocation.providerKey ? (
+      {/* A room of the AI section follows the AI Chat quota setting. */}
+      {isDefaultQuotaSetForRoomType(roomParams.type) &&
+      !roomParams.storageLocation.providerKey ? (
         <RoomQuota
           setRoomParams={setRoomParams}
           roomParams={roomParams}
           isEdit={isEdit}
           isLoading={isDisabled}
           isTemplate={isTemplate || fromTemplate}
-          isFormSpace={isFormRoom}
+          isFormSpace={roomParams.type === RoomsType.FormRoom}
         />
       ) : null}
 
@@ -607,12 +628,13 @@ export default inject(
     },
     { templateItem },
   ) => {
-    const { isDefaultRoomsQuotaSet } = currentQuotaStore;
+    const { isDefaultQuotaSetForRoomType } = currentQuotaStore;
     const {
       folderFormValidation,
       maxImageUploadSize,
       currentColorScheme,
       externalDbEnabled,
+      privateRoomsHelpUrl,
     } = settingsStore;
 
     const isRoomAdmin = authStore.isRoomAdmin;
@@ -653,7 +675,7 @@ export default inject(
     setCoverSelection(selection);
 
     return {
-      isDefaultRoomsQuotaSet,
+      isDefaultQuotaSetForRoomType,
       folderFormValidation,
       setChangeRoomOwnerIsVisible,
       maxImageUploadSize,
@@ -670,6 +692,7 @@ export default inject(
       roomCoverDialogProps,
       roomLogoCoverDialogVisible,
       currentColorScheme,
+      privateRoomsHelpUrl,
       image,
       cover,
       covers,

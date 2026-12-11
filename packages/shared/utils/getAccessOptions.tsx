@@ -103,6 +103,8 @@ export const getAccessOptions = (
 	isOwner = false,
 	isAdmin = false,
 	standalone = false,
+	/** A private room has no forms to fill: its Editor role does not name them. */
+	isPrivateRoom = false,
 ) => {
 	let options: Array<AccessOptionType | SeparatorOptionType> = [];
 
@@ -169,7 +171,9 @@ export const getAccessOptions = (
 		editor: {
 			key: "editor",
 			label: t("Common:Editor"),
-			description: t("Common:RoleEditorDescription"),
+			description: isPrivateRoom
+				? t("Common:EditorDescription")
+				: t("Common:RoleEditorDescription"),
 			access: ShareAccessRights.Editing,
 			type: EmployeeType.User,
 		},
@@ -196,9 +200,9 @@ export const getAccessOptions = (
 		},
 		projectManager: {
 			key: "projectManager",
-			label: t("Common:AIProjectManager"),
+			label: t("Common:AgentManager"),
 			description: t("Common:AIProjectManagerDescription"),
-			tooltip: t("Common:UserMaxAvailableRoleWarning"),
+			tooltip: t("Common:UserAgentMaxAvailableRoleWarning"),
 			color: globalColors.favoritesStatus,
 			access: ShareAccessRights.RoomManager,
 			type: EmployeeType.RoomAdmin,
@@ -207,8 +211,10 @@ export const getAccessOptions = (
 			key: "projectMember",
 			label: t("Common:Member"),
 			description: t("Common:AIProjectMemberDescription"),
-			access: ShareAccessRights.ReadOnly,
-			type: EmployeeType.Guest,
+			// A member is the room's Content creator: the server takes no
+			// Read in an AI project, and no guest.
+			access: ShareAccessRights.Collaborator,
+			type: EmployeeType.User,
 		},
 		viewer: {
 			key: "viewer",
@@ -314,11 +320,10 @@ export const getAccessOptions = (
 			];
 			break;
 
-		// An AI project: the manager role is paid (room admins and up), so the
-		// invite panel leaves users with Member only. Its invitation link joins
-		// as Project manager alone (see ExternalLinks).
+		// An agent is shared as Member (Content creator) only: Agent manager
+		// (Room manager, a paid role) is no longer offered.
 		case RoomsType.AiProjectRoom:
-			options = [accesses.projectManager, accesses.projectMember];
+			options = [accesses.projectMember];
 			break;
 
 		case None:

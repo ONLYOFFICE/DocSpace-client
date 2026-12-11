@@ -51,7 +51,11 @@ import {
   type WorkerFixture,
 } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The Rooms app switched off in Settings -> Apps (standalone only). The
@@ -248,6 +252,8 @@ test.describe("Rooms app off: Create room in Files (bug 84823)", () => {
       );
 
       if (off) {
+        await page.mouse.move(900, 850);
+        await expect(page.locator(".react-tooltip__show")).toHaveCount(0);
         await expectScreenshot(page, [
           "desktop",
           "rooms-app-off",

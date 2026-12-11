@@ -57,19 +57,48 @@
     }
   }
 
-  // The chat toolbar of an open AI project ends right before the header's
-  // own buttons block (the info panel toggle). The block's 20px start margin
-  // reads as an empty slot after the toolbar's last button, so in a project
-  // it is 8px. Matched by the block's own class, never by its module class
-  // name: `[class*=…]` behind a `:has()` makes the browser restyle every
-  // element with a class whenever anything in the header area changes - a
-  // scrolled list mounting rows spent most of its style time there.
-  .projectChatToolbar {
-    padding-inline-end: 0;
+  // The plain title of an agent's page for a non-member, sized as the
+  // navigation's own title. The heading takes its size from its variables.
+  .agentTitle {
+    --heading-font-size-medium: 18px;
+    --heading-weight: 700;
+    line-height: 24px;
+    min-width: 0;
+
+    @include mixins.tablet-and-below {
+      --heading-font-size-medium: 21px;
+      line-height: 28px;
+    }
+
+    @include mixins.mobile {
+      --heading-font-size-medium: 18px;
+      line-height: 24px;
+    }
   }
 
-  &:has(.projectChatToolbar) :global(.navigation-buttons-container) {
-    margin-inline-start: 8px;
+  // The title of an agent's page: its logo and name. The row shrinks with
+  // the name, which truncates.
+  .agentTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  // The initials of an agent without a picture, sized for the 24px logo.
+  .agentTitleLogo :global(.room-title) {
+    font-size: 10px;
+    line-height: 12px;
+  }
+
+  // An agent's chat toolbar in the header row. The toolbar's own side
+  // paddings are for the chat panel's header; here they doubled the row's
+  // gaps around it. Without them, and with the last button's inner padding
+  // taken out of the gap before the context button, the icons of the row
+  // stand at one step.
+  .agentChatToolbar {
+    --chat-toolbar-padding-inline: 0;
+    margin-inline-end: -8px;
   }
 
   :global(.table-container_group-menu) {
@@ -78,10 +107,10 @@
     -webkit-tap-highlight-color: #{colors.$tap-highlight};
 
     width: calc(100% + 40px);
-    height: 68px;
+    height: 60px;
 
     @include mixins.tablet-and-below {
-      height: 61px;
+      height: 53px;
       margin-block: 0;
       margin-inline: -16px 0;
       width: calc(100% + 32px);
@@ -220,6 +249,44 @@
 
 :global(#control-buttons-container) {
   container: buttons / inline-size;
+}
+
+// The key state indicator of a private room keeps its whole label: the
+// button row is as wide as its content and the room name gives way. Size
+// containment would make that width zero, and the row's one query only
+// concerns the analyze button, which a private room does not have.
+.headerContainer:has(.keyStateIndicator) :global(#control-buttons-container) {
+  container-type: normal;
+  min-width: min-content;
+}
+
+.keyStateIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  svg path {
+    fill: currentColor;
+  }
+}
+
+// The row's width does not depend on its content, so it can be a size container.
+.headerContainer:has(.keyStateIndicator) {
+  container: section-header / inline-size;
+}
+
+// Spec: private-rooms/key-management, "Key state is shown in the header of a private room"
+// shortcut: a fixed width that fits the longest label we ship (ru), raise it
+// if a longer translation of Common:KeyLocked or the share button appears.
+@container section-header (width < 700px) {
+  .keyStateIndicator :global(.button-content) > span {
+    display: none;
+  }
+
+  // The button row keeps its whole content; the navigation button gives way
+  // by a width that leaves room for the rest of the row and a room name.
+  .headerContainer:has(.keyStateIndicator) :global(.navigation_button) {
+    max-width: max(50px, calc(100cqw - 320px));
+  }
 }
 
 @container buttons (width < 300px) {

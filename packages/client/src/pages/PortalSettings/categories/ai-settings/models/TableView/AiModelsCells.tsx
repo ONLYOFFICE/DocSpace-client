@@ -44,7 +44,7 @@ import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
 import type ServicesStore from "SRC_DIR/store/ServicesStore";
 
 import { CachePriceAnchor } from "../CachePriceTooltip";
-import { ByokBadge } from "../sub-components/ByokBadge";
+import { ByokBadge } from "SRC_DIR/components/ByokBadge";
 
 import type { TModelPrice, TModelRow, TRequestToggle } from "./aiModelsTypes";
 import styles from "./ModelSettingsTable.module.scss";

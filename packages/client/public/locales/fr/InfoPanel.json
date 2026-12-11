@@ -13,9 +13,6 @@
   "FeedLocationSectionLabel": "Section «{{folderTitle}}»",
   "FeedLocationSpaceLabel": "Espace « {{folderTitle}} »",
   "FormRoomAIAnalyzeTitle": "Analyser les réponses avec l'IA",
-  "FormRoomAIModalConnect": "Connecter la base de données",
-  "FormRoomAIModalDescription": "Connectez une base de données pour analyser toutes les réponses collectées avec « Ask AI ». Vous pouvez continuer sans elle et poser des questions uniquement sur ce formulaire.",
-  "FormRoomAIModalTitle": "Obtenez de meilleures informations",
   "FormRoomAINotConnectedDescription": "Stockez les réponses sous forme de données structurées. Activez la synchronisation de la base de données dans les paramètres de l'espace pour débloquer l'analyse IA avec « Ask AI ».",
   "FormRoomAIProviderNotConnected": "Connectez un fournisseur d'IA dans les paramètres de l'espace de travail pour analyser les données de formulaire avec « Ask AI », créer des graphiques et découvrir des informations.",
   "FormRoomAIProviderNotConnectedAskAdmin": "Demandez à le <1>super-administrateur</1> de connecter et d'activer un fournisseur d'IA dans les paramètres de l'espace de travail afin d'analyser les données des formulaires avec « Ask AI », de créer des graphiques et de découvrir des informations.",
@@ -37,8 +34,10 @@
   "GoToDate": "Aller à la date",
   "GroupsEmptyScreenText": "Voir les détails des groupes ici",
   "GuestsEmptyScreenText": "Voir les détails des invités ici",
+  "HistoryEmptyForDateText": "Aucune activité à cette date",
   "HistoryEmptyScreenText": "L'historique des activités sera affiché ici",
   "HistoryThirdParty": "L'affichage de l'historique n'est pas disponible pour les salles publiques avec des espaces de stockage tiers connectés.",
+  "KnowledgeBasesEmptyScreenText": "Voir les détails de la base de connaissances ici",
   "LastUpdateInfo": "Dernière mise à jour",
   "LifetimeEnds": "Fin de la durée de vie",
   "MembersEmptyScreenText": "Voir les détails des membres ici",
@@ -47,6 +46,7 @@
   "RoomsEmptyScreenTent": "Voir les détails des salles ici",
   "SelectedGroups": "Groupes sélectionnés",
   "SelectedUsers": "Comptes sélectionnés",
+  "SkillSetsEmptyScreenText": "Voir les détails de l'ensemble de compétences ici",
   "StorageType": "Type de stockage",
   "Users": "Utilisateurs"
 }

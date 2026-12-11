@@ -34,6 +34,8 @@
  */
 
 import { describe, it, expect } from "vitest";
+import { Aes256Gcm, CipherSuite, HkdfSha256 } from "@hpke/core";
+import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 
 import {
   generateIdentityKeyPair,
@@ -41,7 +43,12 @@ import {
   unlockWithPassphrase,
   unlockWithRecoveryPhrase,
 } from "../identity";
-import { wrapDEK, unwrapDEK, inspectWrap } from "../hpke";
+import {
+  wrapDEK,
+  unwrapDEK,
+  inspectWrap,
+  wrapDekForRecoveryKey,
+} from "../hpke";
 import { writeDSE3Header, parseDSE3Header } from "../streaming-encryption";
 import { base64ToUint8Array } from "../utils";
 
@@ -192,6 +199,57 @@ describe("HPKE wrap blob wire format", () => {
     });
 
     expect(unwrapped).toEqual(dek);
+  });
+});
+
+describe("Recovery-key wrap (version 3) wire format", () => {
+  it("locks the byte layout and the base-mode info of 61 bytes", async () => {
+    const recovery = await generateIdentityKeyPair();
+    const dek = fixedBytes(0x33, 32);
+    const makerId = "0a1b2c3d-4e5f-4061-8293-a4b5c6d7e8f9";
+    const keyId = "f0e1d2c3-b4a5-4697-8879-6a5b4c3d2e1f";
+    const fileId = 0x0102030405;
+
+    const blob = base64ToUint8Array(
+      await wrapDekForRecoveryKey({
+        dek,
+        makerUserId: makerId,
+        recoveryPublicKey: recovery.publicKey,
+        recoveryKeyId: keyId,
+        fileId,
+      }),
+    );
+
+    expect(blob.byteLength).toBe(102);
+    expect(hex(blob.slice(0, 4))).toBe("48504b45");
+    expect(blob[4]).toBe(0x03);
+    expect(blob[5]).toBe(0x01);
+    expect(hex(blob.slice(38, 54))).toBe("0a1b2c3d4e5f40618293a4b5c6d7e8f9");
+
+    // The info written out by hand: label, 0x01, maker, key id, file id as u64 BE.
+    const info = new Uint8Array([
+      ...new TextEncoder().encode("docspace-dek-wrap-v3"),
+      0x01,
+      ...Array.from(blob.slice(38, 54)),
+      0xf0, 0xe1, 0xd2, 0xc3, 0xb4, 0xa5, 0x46, 0x97,
+      0x88, 0x79, 0x6a, 0x5b, 0x4c, 0x3d, 0x2e, 0x1f,
+      0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05,
+    ]);
+    expect(info.byteLength).toBe(61);
+
+    const kem = new DhkemX25519HkdfSha256();
+    const suite = new CipherSuite({
+      kem,
+      kdf: new HkdfSha256(),
+      aead: new Aes256Gcm(),
+    });
+    // No sender key: base mode, empty AAD.
+    const recipient = await suite.createRecipientContext({
+      recipientKey: await kem.deserializePrivateKey(recovery.privateKey),
+      enc: blob.slice(6, 38),
+      info,
+    });
+    expect(new Uint8Array(await recipient.open(blob.slice(54)))).toEqual(dek);
   });
 });
 

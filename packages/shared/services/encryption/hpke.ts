@@ -42,10 +42,12 @@ import {
   AES_GCM_TAG_SIZE,
   AES_KEY_SIZE_BYTES,
   HPKE_INFO_DEK_WRAP,
+  HPKE_INFO_RECOVERY_KEY_WRAP,
   MAGIC_HPKE_WRAP,
   SUITE_X25519_HKDF_AES256GCM,
   USER_ID_BYTES,
   VERSION_HPKE_WRAP,
+  VERSION_RECOVERY_KEY_WRAP,
   X25519_PUBLIC_KEY_SIZE,
   X25519_PRIVATE_KEY_SIZE,
 } from "./types";
@@ -215,11 +217,7 @@ async function wrapWith(
     recipientUserId,
   } = params;
 
-  if (dek.byteLength !== AES_KEY_SIZE_BYTES) {
-    throw new InvalidFormatError(
-      `DEK must be ${AES_KEY_SIZE_BYTES} bytes`,
-    );
-  }
+  assertDekSize(dek);
   assertNotErased(senderPrivateKey);
 
   const senderIdBytes = uuidToBytes(senderUserId);
@@ -230,13 +228,29 @@ async function wrapWith(
   const senderPub = await importPublicKeyRaw(senderPublicKey);
   const recipientPub = await importPublicKeyRaw(recipientPublicKey);
 
-  const suite = getSuite();
   // HPKE-Auth mode: senderKey provided.
-  const sender = await suite.createSenderContext({
+  return sealBlob(VERSION_HPKE_WRAP, senderIdBytes, dek, {
     senderKey: { privateKey: senderPriv, publicKey: senderPub },
     recipientPublicKey: recipientPub,
     info: info as BufferSource,
   });
+}
+
+function assertDekSize(dek: Uint8Array) {
+  if (dek.byteLength !== AES_KEY_SIZE_BYTES) {
+    throw new InvalidFormatError(
+      `DEK must be ${AES_KEY_SIZE_BYTES} bytes`,
+    );
+  }
+}
+
+async function sealBlob(
+  version: number,
+  senderIdBytes: Uint8Array,
+  dek: Uint8Array,
+  senderParams: Parameters<CipherSuite["createSenderContext"]>[0],
+): Promise<string> {
+  const sender = await getSuite().createSenderContext(senderParams);
 
   const ciphertext = new Uint8Array(
     await sender.seal(dek as BufferSource),
@@ -256,7 +270,7 @@ async function wrapWith(
 
   const blob = concatBuffers(
     MAGIC_HPKE_WRAP,
-    new Uint8Array([VERSION_HPKE_WRAP, SUITE_X25519_HKDF_AES256GCM]),
+    new Uint8Array([version, SUITE_X25519_HKDF_AES256GCM]),
     enc,
     senderIdBytes,
     ciphertext,
@@ -296,32 +310,10 @@ async function unwrapWith(
   binding: WrapBinding,
 ): Promise<Uint8Array> {
   assertNotErased(params.recipientPrivateKey);
-  const buf = base64ToUint8Array(params.wrapped);
-  if (buf.byteLength !== TOTAL_BLOB_SIZE) {
-    throw new InvalidFormatError(
-      `wrap blob has wrong size: ${buf.byteLength}, expected ${TOTAL_BLOB_SIZE}`,
-    );
-  }
-  for (let i = 0; i < MAGIC_HPKE_WRAP.length; i++) {
-    if (buf[i] !== MAGIC_HPKE_WRAP[i]) {
-      throw new InvalidFormatError("wrap blob: invalid magic");
-    }
-  }
-  const version = buf[4];
-  if (version !== VERSION_HPKE_WRAP) {
-    throw new UnsupportedVersionError(version, VERSION_HPKE_WRAP);
-  }
-  const suite = buf[5];
-  if (suite !== SUITE_X25519_HKDF_AES256GCM) {
-    throw new UnsupportedSuiteError(suite);
-  }
-
-  let cur = HEADER_SIZE;
-  const enc = buf.slice(cur, cur + ENCAPPED_KEY_SIZE);
-  cur += ENCAPPED_KEY_SIZE;
-  const senderIdInBlob = buf.slice(cur, cur + USER_ID_BYTES);
-  cur += USER_ID_BYTES;
-  const ciphertext = buf.slice(cur, cur + CIPHERTEXT_SIZE);
+  const { enc, senderIdInBlob, ciphertext } = parseBlob(
+    params.wrapped,
+    VERSION_HPKE_WRAP,
+  );
 
   const expectedSenderIdBytes = uuidToBytes(params.expectedSenderUserId);
   if (!constantTimeEqual(senderIdInBlob, expectedSenderIdBytes)) {
@@ -336,20 +328,59 @@ async function unwrapWith(
   const recipientPriv = await importPrivateKeyRaw(params.recipientPrivateKey);
   const senderPub = await importPublicKeyRaw(params.expectedSenderPublicKey);
 
-  const cipherSuite = getSuite();
-  let recipient: Awaited<
-    ReturnType<typeof cipherSuite.createRecipientContext>
-  >;
+  return openBlob(ciphertext, {
+    recipientKey: recipientPriv,
+    enc: toArrayBuffer(enc),
+    senderPublicKey: senderPub,
+    info: info as BufferSource,
+  });
+}
+
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  return bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  ) as ArrayBuffer;
+}
+
+/** Size, magic, version and suite, in this order, before any decryption. */
+function parseBlob(wrapped: string, expectedVersion: number) {
+  const buf = base64ToUint8Array(wrapped);
+  if (buf.byteLength !== TOTAL_BLOB_SIZE) {
+    throw new InvalidFormatError(
+      `wrap blob has wrong size: ${buf.byteLength}, expected ${TOTAL_BLOB_SIZE}`,
+    );
+  }
+  for (let i = 0; i < MAGIC_HPKE_WRAP.length; i++) {
+    if (buf[i] !== MAGIC_HPKE_WRAP[i]) {
+      throw new InvalidFormatError("wrap blob: invalid magic");
+    }
+  }
+  const version = buf[4];
+  if (version !== expectedVersion) {
+    throw new UnsupportedVersionError(version, expectedVersion);
+  }
+  const suite = buf[5];
+  if (suite !== SUITE_X25519_HKDF_AES256GCM) {
+    throw new UnsupportedSuiteError(suite);
+  }
+
+  let cur = HEADER_SIZE;
+  const enc = buf.slice(cur, cur + ENCAPPED_KEY_SIZE);
+  cur += ENCAPPED_KEY_SIZE;
+  const senderIdInBlob = buf.slice(cur, cur + USER_ID_BYTES);
+  cur += USER_ID_BYTES;
+  const ciphertext = buf.slice(cur, cur + CIPHERTEXT_SIZE);
+  return { enc, senderIdInBlob, ciphertext };
+}
+
+async function openBlob(
+  ciphertext: Uint8Array,
+  recipientParams: Parameters<CipherSuite["createRecipientContext"]>[0],
+): Promise<Uint8Array> {
+  let recipient: Awaited<ReturnType<CipherSuite["createRecipientContext"]>>;
   try {
-    recipient = await cipherSuite.createRecipientContext({
-      recipientKey: recipientPriv,
-      enc: enc.buffer.slice(
-        enc.byteOffset,
-        enc.byteOffset + enc.byteLength,
-      ) as ArrayBuffer,
-      senderPublicKey: senderPub,
-      info: info as BufferSource,
-    });
+    recipient = await getSuite().createRecipientContext(recipientParams);
   } catch (e) {
     throw new AuthenticationError(
       `HPKE setup failed: ${e instanceof Error ? e.message : "unknown"}`,
@@ -370,6 +401,78 @@ async function unwrapWith(
     );
   }
   return dek;
+}
+
+// Spec: encryption-core, "File key wrapped for the recovery key without a sender"
+function recoveryKeyFileBinding(fileId: number): WrapBinding {
+  if (!Number.isInteger(fileId) || fileId <= 0) {
+    throw new InvalidFormatError(
+      "fileId must be a positive integer (server-assigned)",
+    );
+  }
+  return { label: HPKE_INFO_RECOVERY_KEY_WRAP, subject: uint64BE(fileId) };
+}
+
+export type WrapDekForRecoveryKeyParams = {
+  dek: Uint8Array;
+  /** The user who makes the wrap; bound into it, yet no proof of who made it. */
+  makerUserId: string;
+  recoveryPublicKey: Uint8Array;
+  recoveryKeyId: string;
+  fileId: number;
+};
+
+/** A version 3 wrap: HPKE base mode, opened by the recovery key alone. */
+export async function wrapDekForRecoveryKey(
+  params: WrapDekForRecoveryKeyParams,
+): Promise<string> {
+  const binding = recoveryKeyFileBinding(params.fileId);
+  assertDekSize(params.dek);
+
+  const makerIdBytes = uuidToBytes(params.makerUserId);
+  const info = buildInfo(
+    makerIdBytes,
+    uuidToBytes(params.recoveryKeyId),
+    binding,
+  );
+  const recipientPub = await importPublicKeyRaw(params.recoveryPublicKey);
+
+  return sealBlob(VERSION_RECOVERY_KEY_WRAP, makerIdBytes, params.dek, {
+    recipientPublicKey: recipientPub,
+    info: info as BufferSource,
+  });
+}
+
+export type UnwrapDekWithRecoveryKeyParams = {
+  wrapped: string;
+  recoveryPrivateKey: Uint8Array;
+  recoveryKeyId: string;
+  fileId: number;
+};
+
+/** Opens a version 3 wrap; the maker's id is taken from the blob unchecked. */
+export async function unwrapDekWithRecoveryKey(
+  params: UnwrapDekWithRecoveryKeyParams,
+): Promise<Uint8Array> {
+  const binding = recoveryKeyFileBinding(params.fileId);
+  assertNotErased(params.recoveryPrivateKey);
+  const { enc, senderIdInBlob, ciphertext } = parseBlob(
+    params.wrapped,
+    VERSION_RECOVERY_KEY_WRAP,
+  );
+
+  const info = buildInfo(
+    senderIdInBlob,
+    uuidToBytes(params.recoveryKeyId),
+    binding,
+  );
+  const recipientPriv = await importPrivateKeyRaw(params.recoveryPrivateKey);
+
+  return openBlob(ciphertext, {
+    recipientKey: recipientPriv,
+    enc: toArrayBuffer(enc),
+    info: info as BufferSource,
+  });
 }
 
 export function inspectWrap(wrappedBase64: string): {

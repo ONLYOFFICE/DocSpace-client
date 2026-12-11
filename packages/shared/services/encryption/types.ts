@@ -42,6 +42,8 @@ export const MAGIC_DSE3_FILE = new Uint8Array([0x44, 0x53, 0x45, 0x33]); // "DSE
 
 export const VERSION_IDENTITY = 0x02;
 export const VERSION_HPKE_WRAP = 0x02;
+// A wrap for the recovery key of the portal, HPKE base mode; not in the editor library.
+export const VERSION_RECOVERY_KEY_WRAP = 0x03;
 export const VERSION_DSE3_FILE = 0x02;
 // Editor-facing surface of the standalone onlyoffice-crypto bundle;
 // 2.0.0 is the unstamped build handed over on 2026-07-01, 2.1.0 the stamped
@@ -81,6 +83,7 @@ export const FILE_ID_BYTES = 8;
 export const AAD_IDENTITY_PASSPHRASE_PREFIX = "docspace-identity-v2|passphrase|";
 export const AAD_IDENTITY_RECOVERY_PREFIX = "docspace-identity-v2|recovery|";
 export const HPKE_INFO_DEK_WRAP = "docspace-dek-wrap-v2";
+export const HPKE_INFO_RECOVERY_KEY_WRAP = "docspace-dek-wrap-v3";
 export const AAD_DSE3_CHUNK_PREFIX = "docspace-chunk-v2";
 export const AAD_DSE3_FILENAME_PREFIX = "docspace-filename-v2";
 

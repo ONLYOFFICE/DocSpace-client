@@ -34,10 +34,18 @@
  */
 
 import { describe, it, expect, beforeAll } from "vitest";
+import { Aes256Gcm, CipherSuite, HkdfSha256 } from "@hpke/core";
+import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 
 import { generateIdentityKeyPair } from "../identity";
 import { generateDEK } from "../file-keys";
-import { wrapDEK, unwrapDEK, inspectWrap } from "../hpke";
+import {
+  wrapDEK,
+  unwrapDEK,
+  inspectWrap,
+  wrapDekForRecoveryKey,
+  unwrapDekWithRecoveryKey,
+} from "../hpke";
 import {
   AuthenticationError,
   InvalidFormatError,
@@ -505,5 +513,209 @@ describe("Wrapping refuses an erased key", () => {
         fileId: 42,
       }),
     ).rejects.toBeInstanceOf(InvalidFormatError);
+  });
+});
+
+const RECOVERY_KEY_ID = "44444444-4444-4444-8444-444444444444";
+const OTHER_RECOVERY_KEY_ID = "55555555-5555-4555-8555-555555555555";
+
+describe("File key wrapped for the recovery key without a sender", () => {
+  let recovery: IdentityKeyPair;
+  let other: IdentityKeyPair;
+  let bob: IdentityKeyPair;
+
+  beforeAll(async () => {
+    recovery = await generateIdentityKeyPair();
+    other = await generateIdentityKeyPair();
+    bob = await generateIdentityKeyPair();
+  });
+
+  const wrapFor = (dek: Uint8Array, fileId = 42) =>
+    wrapDekForRecoveryKey({
+      dek,
+      makerUserId: ALICE_ID,
+      recoveryPublicKey: recovery.publicKey,
+      recoveryKeyId: RECOVERY_KEY_ID,
+      fileId,
+    });
+
+  const openAs = (
+    wrapped: string,
+    overrides: Partial<{
+      recoveryPrivateKey: Uint8Array;
+      recoveryKeyId: string;
+      fileId: number;
+    }> = {},
+  ) =>
+    unwrapDekWithRecoveryKey({
+      wrapped,
+      recoveryPrivateKey: recovery.privateKey,
+      recoveryKeyId: RECOVERY_KEY_ID,
+      fileId: 42,
+      ...overrides,
+    });
+
+  it("Opened with the recovery key alone", async () => {
+    const dek = generateDEK();
+    const wrapped = await wrapFor(dek);
+
+    // No key of the maker is passed: the private half of the recovery key is enough.
+    expect(await openAs(wrapped)).toEqual(dek);
+  });
+
+  it("Wrap offered for another file", async () => {
+    const wrapped = await wrapFor(generateDEK(), 42);
+    await expect(openAs(wrapped, { fileId: 43 })).rejects.toBeInstanceOf(
+      AuthenticationError,
+    );
+  });
+
+  it("Wrap offered for another recipient id", async () => {
+    const wrapped = await wrapFor(generateDEK());
+    await expect(
+      openAs(wrapped, { recoveryKeyId: OTHER_RECOVERY_KEY_ID }),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+  });
+
+  it("Another private key", async () => {
+    const wrapped = await wrapFor(generateDEK());
+    await expect(
+      openAs(wrapped, { recoveryPrivateKey: other.privateKey }),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+  });
+
+  it("Malformed blob", async () => {
+    const bytes = base64ToUint8Array(await wrapFor(generateDEK()));
+
+    await expect(
+      openAs(arrayBufferToBase64(bytes.slice(0, 101))),
+    ).rejects.toBeInstanceOf(InvalidFormatError);
+
+    const badMagic = bytes.slice();
+    badMagic[0] = 0x00;
+    await expect(
+      openAs(arrayBufferToBase64(badMagic)),
+    ).rejects.toBeInstanceOf(InvalidFormatError);
+
+    const badSuite = bytes.slice();
+    badSuite[5] = 0x02;
+    await expect(
+      openAs(arrayBufferToBase64(badSuite)),
+    ).rejects.toBeInstanceOf(UnsupportedSuiteError);
+  });
+
+  it("Version 2 blob offered as a recovery-key wrap", async () => {
+    const version2 = await wrapDEK({
+      dek: generateDEK(),
+      senderPrivateKey: bob.privateKey,
+      senderPublicKey: bob.publicKey,
+      senderUserId: BOB_ID,
+      recipientPublicKey: recovery.publicKey,
+      recipientUserId: RECOVERY_KEY_ID,
+      fileId: 42,
+    });
+    await expect(openAs(version2)).rejects.toBeInstanceOf(
+      UnsupportedVersionError,
+    );
+  });
+
+  it("Erased private key", async () => {
+    const wrapped = await wrapFor(generateDEK());
+    await expect(
+      openAs(wrapped, { recoveryPrivateKey: new Uint8Array(32) }),
+    ).rejects.toBeInstanceOf(InvalidFormatError);
+  });
+
+  it("Maker's id altered in a stored wrap", async () => {
+    const bytes = base64ToUint8Array(await wrapFor(generateDEK()));
+    bytes[6 + 32] ^= 0x01;
+    await expect(
+      openAs(arrayBufferToBase64(bytes)),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+  });
+
+  it("File id that is no file id", async () => {
+    const wrapped = await wrapFor(generateDEK());
+    for (const fileId of [0, -1, 1.5, Number.NaN]) {
+      await expect(wrapFor(generateDEK(), fileId)).rejects.toBeInstanceOf(
+        InvalidFormatError,
+      );
+      await expect(openAs(wrapped, { fileId })).rejects.toBeInstanceOf(
+        InvalidFormatError,
+      );
+    }
+  });
+});
+
+describe("The maker named in a recovery-key wrap is not proof", () => {
+  it("Wrap that names another user", async () => {
+    const recovery = await generateIdentityKeyPair();
+    const dek = generateDEK();
+    // Made by anyone who holds the file key, in the name of Carol.
+    const wrapped = await wrapDekForRecoveryKey({
+      dek,
+      makerUserId: CAROL_ID,
+      recoveryPublicKey: recovery.publicKey,
+      recoveryKeyId: RECOVERY_KEY_ID,
+      fileId: 7,
+    });
+
+    expect(inspectWrap(wrapped).senderUserId).toBe(CAROL_ID);
+    const opened = await unwrapDekWithRecoveryKey({
+      wrapped,
+      recoveryPrivateKey: recovery.privateKey,
+      recoveryKeyId: RECOVERY_KEY_ID,
+      fileId: 7,
+    });
+    // Only the file key comes back: no maker is reported, verified or not.
+    expect(opened).toBeInstanceOf(Uint8Array);
+    expect(opened).toEqual(dek);
+  });
+});
+
+// CFRG test-vectors.json, entry mode 0 / kem_id 32 / kdf_id 1 / aead_id 2.
+const CFRG_BASE_X25519_AES256 = {
+  info: "4f6465206f6e2061204772656369616e2055726e",
+  ikmE: "2cd7c601cefb3d42a62b04b7a9041494c06c7843818e0ce28a8f704ae7ab20f9",
+  skRm: "497b4502664cfea5d5af0b39934dac72242a74f8480451e1aee7d6a53320333d",
+  pkRm: "430f4b9859665145a6b1ba274024487bd66f03a2dd577d7753c68d7d7d00c00c",
+  enc: "6c93e09869df3402d7bf231bf540fadd35cd56be14f97178f0954db94b7fc256",
+  aad: "436f756e742d30",
+  pt: "4265617574792069732074727574682c20747275746820626561757479",
+  ct: "e5d84cd531cfb583096e7cfa9641bd3079cf3a91cda813c52deb5f512be9931980a41de125a925cdad859d5b7a",
+};
+
+const fromHex = (value: string) =>
+  new Uint8Array(value.match(/../g)!.map((byte) => Number.parseInt(byte, 16)));
+
+describe("Base-mode wrap of the suite pinned to the CFRG vector", () => {
+  it("kem 32 / kdf 1 / aead 2 / mode 0 seals and opens as published", async () => {
+    const v = CFRG_BASE_X25519_AES256;
+    const kem = new DhkemX25519HkdfSha256();
+    const suite = new CipherSuite({
+      kem,
+      kdf: new HkdfSha256(),
+      aead: new Aes256Gcm(),
+    });
+
+    const sender = await suite.createSenderContext({
+      recipientPublicKey: await kem.deserializePublicKey(fromHex(v.pkRm)),
+      info: fromHex(v.info),
+      ekm: await kem.deriveKeyPair(fromHex(v.ikmE)),
+    });
+    expect(new Uint8Array(sender.enc)).toEqual(fromHex(v.enc));
+    const ct = new Uint8Array(
+      await sender.seal(fromHex(v.pt), fromHex(v.aad)),
+    );
+    expect(ct).toEqual(fromHex(v.ct));
+
+    const recipient = await suite.createRecipientContext({
+      recipientKey: await kem.deserializePrivateKey(fromHex(v.skRm)),
+      enc: fromHex(v.enc),
+      info: fromHex(v.info),
+    });
+    expect(
+      new Uint8Array(await recipient.open(fromHex(v.ct), fromHex(v.aad))),
+    ).toEqual(fromHex(v.pt));
   });
 });

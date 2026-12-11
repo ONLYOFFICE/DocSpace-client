@@ -3251,6 +3251,18 @@ export const roomListHandler = (
   );
 };
 
+export const roomListSearchUnauthorizedHandler = (port: string) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_ROOMS_LIST}`,
+    ({ request }) =>
+      new URL(request.url).searchParams.get("filterValue")
+        ? Response.json(
+            { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+            { status: 401 },
+          )
+        : roomListResolver(TypeRoomList.IsDefault, undefined, request),
+  );
+
 export const emptyFormsRootHandler = (port: string) => {
   const rootId = FolderType.Forms;
 

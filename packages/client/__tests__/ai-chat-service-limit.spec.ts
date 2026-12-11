@@ -50,7 +50,13 @@ import {
   roomListHandler,
   TypeRoomList,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+// The reset time is rendered in the portal's timezone, which the mocked
+// settings leave unset, so the browser's own zone decides it.
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * A round refused by an AI spending limit, in the AI Chat panel opened from
@@ -151,10 +157,6 @@ const shootDesktop = async (page: Page, name: string) => {
 };
 
 test.describe("AI chat: spending limit reached", () => {
-  // The reset time is rendered in the portal's timezone, which the mocked
-  // settings leave unset, so the browser's own zone decides it.
-  test.use({ timezoneId: "UTC" });
-
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
       rootHandler(TEST_PORT),

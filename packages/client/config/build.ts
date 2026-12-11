@@ -94,10 +94,13 @@ export const getBuildConfig = (
       // initial load. Rolldown otherwise emits dozens of tiny shared chunks
       // (every reused @docspace/shared module → its own file) and preloads
       // them all from the entry HTML, which multiplies CloudFront requests.
-      // `codeSplitting` groups dependencies and merges small chunks so the
-      // browser fetches a handful of files instead of ~100.
+      // `codeSplitting` groups dependencies, and the last group collects the
+      // rest of the initial load, so the entry HTML preloads a handful of
+      // files instead of ~120.
       codeSplitting: {
-        // Merge any chunk below this size into a larger neighbour.
+        // A group whose captured modules add up to less than this is dropped
+        // and its modules fall back to automatic chunking. It does not merge
+        // small automatic chunks into their neighbours.
         minSize: 160_000,
         // Pull a module into its group as soon as it is referenced (1+),
         // instead of leaving lightly-shared modules as their own tiny chunks.
@@ -169,6 +172,11 @@ export const getBuildConfig = (
                 id,
               ),
             priority: 5,
+          },
+          {
+            name: "initial",
+            tags: ["$initial"],
+            priority: 1,
           },
         ],
       },

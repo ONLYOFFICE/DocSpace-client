@@ -595,16 +595,23 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["move-to"]);
     }
 
-    if (!canCopy && !isEncrypted) {
+    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me offers no copy"
+    const isLinkEntry =
+      isEncrypted && !!deps.treeFoldersStore.isSharedWithMeFolder;
+
+    if ((!canCopy && !isEncrypted) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["copy-to"]);
     }
 
     // Spec: private-rooms/file-operations, "Duplicate of an encrypted file follows the move right"
-    if (!canDuplicate && !(isEncrypted && canMove)) {
+    if ((!canDuplicate && !(isEncrypted && canMove)) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["duplicate"]);
     }
 
-    if (!canMove && !canCopy && !canDuplicate && !isEncrypted) {
+    if (
+      (!canMove && !canCopy && !canDuplicate && !isEncrypted) ||
+      (isLinkEntry && !canMove)
+    ) {
       fileOptions = removeOptions(fileOptions, ["move"]);
     }
 

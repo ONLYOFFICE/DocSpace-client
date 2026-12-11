@@ -178,16 +178,12 @@ describe("FilesStore.fetchRooms — AI Workspace empty list", () => {
   });
 });
 
-describe("FilesStore.fetchRooms — agents' tiles", () => {
+describe("FilesStore.fetchRooms — agents' cards", () => {
   afterEach(() => vi.restoreAllMocks());
 
   const fetchIn = async (rootFolderType: FolderType) => {
     const store = createTestFilesStore();
-    const aiProjectsStore = {
-      refreshTileSummaries: vi.fn(),
-      refreshTileSummary: vi.fn(),
-      forgetTileSummary: vi.fn(),
-    };
+    const aiProjectsStore = { markAgentsListRead: vi.fn() };
     store.aiProjectsStore = aiProjectsStore;
     const payload = roomsPayload([room(1)]);
     payload.current.rootFolderType = rootFolderType;
@@ -196,12 +192,12 @@ describe("FilesStore.fetchRooms — agents' tiles", () => {
     return aiProjectsStore;
   };
 
-  it("has the agents' tiles read their summaries again with the AI list", async () => {
-    expect((await fetchIn(FolderType.AiHub)).refreshTileSummaries).toHaveBeenCalledTimes(1);
+  it("has the agents' cards read the portal's chat model again with the AI list", async () => {
+    expect((await fetchIn(FolderType.AiHub)).markAgentsListRead).toHaveBeenCalledTimes(1);
   });
 
   it("leaves them alone for another list", async () => {
-    expect((await fetchIn(FolderType.Rooms)).refreshTileSummaries).not.toHaveBeenCalled();
+    expect((await fetchIn(FolderType.Rooms)).markAgentsListRead).not.toHaveBeenCalled();
   });
 });
 

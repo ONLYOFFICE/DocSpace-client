@@ -651,7 +651,7 @@ The system SHALL show on the backup and restore settings pages, while private ro
 - **THEN** no private-rooms notice is shown
 
 ### Requirement: Keys management tab follows the Private section
-The system SHALL show the Keys management tab (Common:KeysManagement) in the profile, and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
+The system SHALL show the Keys management tab in the profile, titled Common:KeysManagement ("Encryption"), and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
 
 #### Scenario: Section available
 - **WHEN** a user opens their profile while the Private section is available
@@ -1080,11 +1080,11 @@ The system SHALL show in the header of a private room, and of a folder inside on
 - **THEN** no indicator is shown
 
 ### Requirement: Key state indicator leads to the key actions
-The system SHALL open from the indicator of an unlocked key a popover with the state, the auto-lock setting, Common:LockNow and a link to Keys management. The auto-lock setting SHALL offer the same presets as Keys management and a pick SHALL apply at once in both places. Activating the indicator of a locked key SHALL raise the unlock dialog. The indicator SHALL be operable from the keyboard.
+The system SHALL open from the indicator of an unlocked key a popover with the state, the auto-lock setting, Common:LockNow and a link to Keys management named Common:OpenKeysManagement. The auto-lock setting SHALL offer the same presets as Keys management and a pick SHALL apply at once in both places. Activating the indicator of a locked key SHALL raise the unlock dialog. The indicator SHALL be operable from the keyboard.
 
 #### Scenario: Popover of an unlocked key
 - **WHEN** the user activates the indicator while the key is unlocked
-- **THEN** a popover shows Common:KeyUnlocked, the auto-lock setting with Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, Common:LockNow and a link to Keys management
+- **THEN** a popover shows Common:KeyUnlocked, the auto-lock setting with Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, Common:LockNow and the link Common:OpenKeysManagement to Keys management
 
 #### Scenario: Preset picked in the popover
 - **WHEN** the user picks 5 minutes in the popover

@@ -41,19 +41,29 @@ import {
 } from "@docspace/shared/services/encryption/identity";
 import {
   capabilitiesHandler,
+  encryptedFilesHandlers,
   privacyroomKeysHandlers,
+  privateRoomListHandler,
   roomListHandler,
   selfActivationStatusHandler,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   bootstrapEncryption,
   completeKeySetup,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Profile > Keys Management", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -70,7 +80,7 @@ test.describe("Profile > Keys Management", () => {
     await page.goto(`${baseUrl}/profile/keys-management`);
 
     const tab = page.getByTestId("keys-management_tab");
-    await expect(tab).toContainText("Keys management", { timeout: 15000 });
+    await expect(tab).toContainText("Encryption", { timeout: 15000 });
     await expect(tab.getByText("BETA", { exact: true })).toHaveCount(0);
   });
 
@@ -333,7 +343,7 @@ test.describe("Profile > Keys Management", () => {
   // phrase has a block of its own in Keys management"
   test("Locked key", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { passphrase } = await bootstrapEncryption(
+    const { passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -377,8 +387,6 @@ test.describe("Profile > Keys Management", () => {
 // to narrow screens". The passphrase dialog opens as a centred modal on a wide
 // screen and as an aside panel on a narrow one.
 test.describe("Profile > Keys Management: key dialogs on screen", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const MOBILE = { width: 390, height: 844 };
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -409,6 +417,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
   const openDeleteWarning = async (
     page: Page,
     baseUrl: string,
+    details = "None of your encrypted rooms has files encrypted for you, so no room is affected.",
   ) => {
     await page.goto(`${baseUrl}/profile/keys-management`);
     await page
@@ -420,12 +429,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     const dialog = page
       .getByRole("dialog")
       .filter({ hasText: "Delete encryption keyWarning" });
-    await expect(
-      dialog.getByText(
-        "None of your encrypted rooms has files encrypted for you, so no room is affected.",
-        { exact: true },
-      ),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(dialog.getByText(details, { exact: true })).toBeVisible({
+      timeout: 10_000,
+    });
     return dialog;
   };
 
@@ -837,11 +843,85 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
       "delete-key-warning.png",
     ]);
   });
+
+  const roomWithOwnFile = (title: string) => {
+    const roomId = 9460;
+    return [
+      privateRoomListHandler(TEST_PORT, { roomId, title }),
+      ...encryptedFilesHandlers(TEST_PORT, {
+        roomId,
+        title,
+        initialFiles: [
+          {
+            id: 8900,
+            title: "minutes.docx",
+            encrypted: true,
+            fileKeys: [
+              {
+                userId: USER_ID,
+                publicKeyId: "22222222-2222-2222-2222-222222222222",
+                privateKeyEnc: "WRAPPED_DEK_FIXTURE",
+              },
+            ],
+          },
+        ],
+      }),
+    ];
+  };
+
+  const affectedRoomsText = (title: string) =>
+    `You will no longer be able to open the files of these encrypted rooms: ${title}`;
+
+  test("Affected rooms listed: a long room name keeps the buttons inside the dialog", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const title = "Quarterly board minutes and budget review ".repeat(4).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      affectedRoomsText(title),
+    );
+
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
+  });
+
+  test("Affected rooms listed: many rooms scroll inside the dialog on the screen", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const viewport = { width: 1280, height: 700 };
+    await page.setViewportSize(viewport);
+    const title = "Quarterly board minutes and budget review ".repeat(60).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      affectedRoomsText(title),
+    );
+
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
+    expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(viewport.height);
+    await expect(
+      dialog.getByRole("button", { name: "Confirm", exact: true }),
+    ).toBeInViewport();
+  });
 });
 
 test.describe("Profile > Keys Management: keyboard only", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const PASSPHRASE = "Test-Horse-Battery-Staple-99!";
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 

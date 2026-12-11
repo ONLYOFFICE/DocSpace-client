@@ -425,7 +425,7 @@ describe("Unreadable file", () => {
     content.props.components[0].props.onClick();
 
     expect(toastr.clear).toHaveBeenCalledTimes(1);
-    expect(location.href).toBe("/profile/keys-management");
+    expect(location.href).toBe("/profile/encryption");
   });
 
   it("clears the handler on unmount", () => {

@@ -39,7 +39,7 @@ describe("filesSettings mock — GET /files/settings (mirrors FilesSettingsDtoCo
   });
 });
 
-describe("filesSettings mock — PUT /files/settings/external/private (mirrors SettingsController.PrivateRoomLinks)", () => {
+describe("filesSettings mock — PUT /files/settings/external/encrypted (mirrors SettingsController.PrivateRoomLinks)", () => {
   const put = (set: boolean) =>
     fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/${PATH_PRIVATE_ROOM_LINKS}`, {
       method: "PUT",

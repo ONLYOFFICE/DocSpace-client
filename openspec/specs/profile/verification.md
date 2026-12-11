@@ -21,12 +21,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Tabs of the profile** | | |
 | Tab list; Authorized apps with an identity server | `body/index.tsx:205-260` | CODE-ONLY |
 | Tab opened from the address; first tab for a missing portal tab | `body/__tests__/profileTabs.test.ts:47, 89, 100, 107` | UNIT-CONFIRMED |
-| Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:190, 299, 317, 369, 393` | E2E-CONFIRMED |
+| Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:194, 303, 321, 373, 397` | E2E-CONFIRMED |
 | **Tabs added by plugins** | | |
 | After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:241, 250`; `body/__tests__/profileTabs.test.ts:55` | UNIT-CONFIRMED |
 | Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:257, 264, 284`; `body/__tests__/profileTabs.test.ts:114` | UNIT-CONFIRMED |
 | **The profile block** | | |
-| Photo, name, email, password, type, language | `profile.spec.ts:66` | E2E-CONFIRMED |
+| Photo, name, email, password, type, language | `profile.spec.ts:70` | E2E-CONFIRMED |
 | Edit buttons only without SSO or LDAP; marks with tooltips; no photo editing for LDAP | `sub/main-profile/index.tsx:395-579` | CODE-ONLY |
 | **Changing one's own name, email and password** | | |
 | Name validated, saved with a toast | `dialogs/ChangeNameDialog/` | CODE-ONLY |
@@ -47,13 +47,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Menu entry; Owner gets the restriction, others the email confirmation | `packages/client/src/pages/Profile/Section/Header/useProfileHeader.tsx:118-164, 212-229` | CODE-ONLY |
 | Self-deletion on the server | `server`, "Asking to delete one's own profile" | SERVER-SPEC |
 | **Two-factor authentication on the Login tab** | | |
-| Block shown with two-factor on | `profile.spec.ts:116`; `sub/login/index.tsx:47-55` | E2E-CONFIRMED |
-| Backup codes dialog | `profile.spec.ts:138` | E2E-CONFIRMED |
-| Reset application dialog | `profile.spec.ts:164` | E2E-CONFIRMED |
+| Block shown with two-factor on | `profile.spec.ts:120`; `sub/login/index.tsx:47-55` | E2E-CONFIRMED |
+| Backup codes dialog | `profile.spec.ts:142` | E2E-CONFIRMED |
+| Reset application dialog | `profile.spec.ts:168` | E2E-CONFIRMED |
 | Reset confirmed with a toast, then the server's address | `dialogs/ResetApplicationDialog/index.js:44-54` | CODE-ONLY |
 | Backup codes on the server | `../server/openspec/specs/access-settings/spec.md`, "Backup codes" | SERVER-SPEC |
 | **Linked social accounts** | | |
-| Block shown with providers | `profile.spec.ts:97` | E2E-CONFIRMED |
+| Block shown with providers | `profile.spec.ts:101` | E2E-CONFIRMED |
 | Hidden without third-party sign-in or providers; connect, disconnect, already used | `sub/login/social-networks/index.tsx:68-172` | CODE-ONLY |
 | Linking on the server | `server`, "Linking a third-party account"; "Unlinking a third-party account" | SERVER-SPEC |
 | **Active sessions** | | |
@@ -61,16 +61,16 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
 | Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |
-| Dark theme applied | `profile.spec.ts:333` | E2E-CONFIRMED |
+| Dark theme applied | `profile.spec.ts:337` | E2E-CONFIRMED |
 | Theme on the server | `server`, "Theme of an account" | SERVER-SPEC |
 
 ## Left out of the spec
 
 | What | Why | Where |
 |---|---|---|
-| Notifications tab and the Telegram channel | Owned by `notifications` | `profile.spec.ts:190-273` |
-| File management tab and the default page setting | Owned by `files-settings` | `profile.spec.ts:299`; `sub/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
-| Authorized apps tab | Owned by `oauth2-applications` | `profile.spec.ts:369, 393` |
+| Notifications tab and the Telegram channel | Owned by `notifications` | `profile.spec.ts:194-277` |
+| File management tab and the default page setting | Owned by `files-settings` | `profile.spec.ts:303`; `sub/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
+| Authorized apps tab | Owned by `oauth2-applications` | `profile.spec.ts:373, 397` |
 | Encryption tab (keys management) | Owned by `private-rooms/key-management` | `body/__tests__/ProfileTabs.test.tsx:186-255`; `sub/keys-management/` |
-| Profile menu entries opening one tab on a middle click | Owned by `app-shell` | `profile-menu-links.spec.ts:56` |
-| The language change scenario | Its E2E is commented out | `profile.spec.ts:76-95` |
+| Profile menu entries opening one tab on a middle click | Owned by `app-shell` | `profile-menu-links.spec.ts:60` |
+| The language change scenario | Its E2E is commented out | `profile.spec.ts:80-99` |

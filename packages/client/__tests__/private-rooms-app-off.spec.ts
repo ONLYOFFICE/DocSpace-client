@@ -49,7 +49,11 @@ import {
   TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // A standalone portal (the default settings mock) whose administrator switched
 // the E2E rooms app off.
@@ -267,7 +271,7 @@ test.describe("Private rooms with the E2E rooms app off", () => {
       { timeout: 15000 },
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await expect(page).toHaveURL(
       `${baseUrl}/rooms/shared/${ROOM_ID}/filter?folder=${ROOM_ID}`,
@@ -294,13 +298,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
   test("App off, no key", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15000 })
       .toBe("/profile/login");
     await expect(page.getByTestId("main-profile")).toBeVisible();
-    await expect(page.getByTestId("keys-management_tab")).toHaveCount(0);
+    await expect(page.getByTestId("encryption_tab")).toHaveCount(0);
   });
 
   test("App off, key held", async ({ page, mockRequest, baseUrl }) => {
@@ -312,13 +316,13 @@ test.describe("Private rooms with the E2E rooms app off", () => {
     await expect(page.getByTestId("main-profile")).toBeVisible({
       timeout: 15000,
     });
-    await expect(page.getByTestId("keys-management_tab")).toBeVisible();
+    await expect(page.getByTestId("encryption_tab")).toBeVisible();
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
-    await expect(page.getByTestId("keys-management_tab")).toBeVisible({
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
       timeout: 15000,
     });
-    expect(new URL(page.url()).pathname).toBe("/profile/keys-management");
+    expect(new URL(page.url()).pathname).toBe("/profile/encryption");
   });
 });

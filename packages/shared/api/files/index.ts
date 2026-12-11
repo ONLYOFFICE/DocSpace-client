@@ -1437,7 +1437,7 @@ export async function setAccessControlSettings(
 export async function setPrivateRoomLinks(set: boolean) {
   return (await request({
     method: "put",
-    url: "/files/settings/external/private",
+    url: "/files/settings/external/encrypted",
     data: { set },
   })) as boolean;
 }

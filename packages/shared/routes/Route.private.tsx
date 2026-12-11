@@ -188,7 +188,6 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       "/portal-settings/management",
     );
     const isFileManagement = location.pathname.includes("file-management");
-    const isKeysManagement = location.pathname.includes("keys-management");
     const isManagement =
       location.pathname.includes("management") &&
       !location.pathname.includes("ad-management");
@@ -356,12 +355,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       );
     }
 
-    if (
-      isManagement &&
-      !isPortalManagement &&
-      !isFileManagement &&
-      !isKeysManagement
-    ) {
+    if (isManagement && !isPortalManagement && !isFileManagement) {
       if (isLoaded && !isAuthenticated) return <Navigate replace to="/" />;
       if ((user && !user?.isAdmin && !user?.isOwner) || limitedAccessSpace)
         return <Navigate replace to="/error/403" />;

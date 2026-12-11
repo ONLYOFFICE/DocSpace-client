@@ -36,7 +36,8 @@
 import { ShareAccessRights } from "@docspace/shared/enums";
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   rootHandler,
   selfActivationStatusHandler,
@@ -48,6 +49,9 @@ import {
   shareToUserHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { createLinksRouteHandler } from "@docspace/shared/__mocks__/handlers/share/link";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Shared with me", () => {
   test.beforeEach(async ({ mockRequest }) => {

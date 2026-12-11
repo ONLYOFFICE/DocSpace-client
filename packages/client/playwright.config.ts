@@ -35,7 +35,7 @@
 
 import { defineConfig, devices } from "@playwright/test";
 
-import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
+import { BASE_URL, getWorkers } from "@docspace/shared/__mocks__/e2e";
 
 const PORT = 5110;
 
@@ -58,7 +58,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: Number(process.env.WORKERS) || (process.env.CI ? 1 : undefined),
+  workers: getWorkers(),
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["dot"],
@@ -87,6 +87,7 @@ export default defineConfig({
   },
   snapshotPathTemplate: "{testDir}/screenshots{/projectName}/{arg}{ext}",
   expect: {
+    timeout: process.env.CI ? 10_000 : 5_000,
     toHaveScreenshot: {
       threshold: 0.16,
       // maxDiffPixelRatio: 0.02,

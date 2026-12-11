@@ -30,7 +30,9 @@ commits, and the diffstat. Base resolution order:
 
 Useful flags: `--save` (pin the resolved base for this branch), `--fetch`
 (refresh refs first — do this when the script warns the local base lags
-origin), `--repo <path>`, `--diff`, `--max-diff-lines N`.
+origin), `--repo <label>` (`.` or a submodule path; a checkout outside this
+repo, such as the plugin SDK or agent-skills, is reviewed with plain
+`git -C <path>`), `--diff`, `--max-diff-lines N`.
 
 Sanity-check the auto-detected base against the runners-up the script prints.
 If it picked something implausible, re-run with an explicit base rather than
@@ -63,6 +65,24 @@ Flag a manifest that points either package at `file:../../<name>.tgz`, or a
 root `*.tgz` added to the branch: that is the local tarball mode of
 `pnpm run update-ui-kit` / `update-ai-chat`, meant for trying an unpublished
 build, and committing it ships an artifact no registry release backs.
+
+Whatever the reason for a root `*.tgz` (the plugin SDK one is committed on
+purpose until its release is on npm), it ships what the pack holds, not what
+its source commit holds: a pack built over a stale `dist` carries another
+branch's files. When a branch swaps one, compare the two packs file by file in
+a scratch directory (stdin, so Git Bash's tar never reads `C:` as a host):
+
+```bash
+mkdir -p old new
+git show <base>:<old>.tgz | tar -xzf - -C old
+tar -xzf - -C new < <repo>/<new>.tgz
+diff -rq old/package new/package
+```
+
+Every `Only in` line and every changed file must trace back to a commit of the
+source branch made since the old pack; anything else is a merge blocker. The
+fix is a rebuild from a clean `dist` under a new name, since pnpm does not
+re-read a tarball whose name it already knows.
 
 ## Step 3 — read the changed files whole, then trace reachability
 

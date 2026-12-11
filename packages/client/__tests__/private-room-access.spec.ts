@@ -46,7 +46,11 @@ import {
   type PrivacyroomHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectElementScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9100;
 const SUBFOLDER_ID = 9150;
@@ -91,7 +95,7 @@ test.describe("Private room — entry warning toast", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -127,7 +131,7 @@ test.describe("Private room — entry warning toast", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await page.waitForResponse(
       (res) =>
@@ -183,7 +187,7 @@ test.describe("Entering a private room without keys warns", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     const toasts = page.getByTestId("toast-content");
     const loadFailed = toasts.filter({ hasText: LOAD_FAILED });
@@ -218,7 +222,7 @@ test.describe("Entering a private room without keys warns", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     const toasts = page.getByTestId("toast-content");
     const loadFailed = toasts.filter({ hasText: LOAD_FAILED });
@@ -272,7 +276,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     const passphrase = page
       .locator('input[name="passphrase"], #passphrase input')
@@ -324,7 +328,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
         );
 
         await page.goto(
-          `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+          `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
         );
         await expect(
           page.locator('input[name="passphrase"], #passphrase input').first(),
@@ -359,7 +363,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     const passphrase = page
       .locator('input[name="passphrase"], #passphrase input')
@@ -396,7 +400,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await expect(
       page.getByTestId("toast-content").filter({ hasText: TOAST_KEY_FRAGMENT }),
@@ -429,7 +433,7 @@ test.describe("A locked key is reported by a block in a private room", () => {
         createRequests.push(req.url());
     });
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(
       page.getByTestId("toast-content").filter({ hasText: TOAST_KEY_FRAGMENT }),
     ).toBeVisible({ timeout: 15000 });
@@ -495,7 +499,7 @@ test.describe("Private room — upload without a key", () => {
       }
     });
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&

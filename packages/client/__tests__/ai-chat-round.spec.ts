@@ -58,7 +58,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import type { AiChatThreadMock } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * A successful chat round and the conversations it lands in, over the

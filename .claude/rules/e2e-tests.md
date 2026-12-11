@@ -15,9 +15,12 @@ E2E tests run against a fully mocked backend:
 
 - Specs live in `packages/client/__tests__/*.spec.ts` (plugin specs under
   `__tests__/plugins/`).
-- `__tests__/fixtures/base.ts` extends the Playwright `test` with `mockRequest`
-  (MSW request interception) and `wsMock` (WebSocket mock). Import `test` from
-  there, never from `@playwright/test` directly.
+- `__tests__/fixtures/shared-page.ts` extends the Playwright `test` with
+  `mockRequest` (MSW request interception) and `wsMock` (WebSocket mock) on a
+  page shared by the tests of a spec file (see "Shared page" below). Import
+  `test` and `expect` from there, never from `@playwright/test` directly.
+  `__tests__/fixtures/base.ts` gives every test its own context; only the
+  specs the shared page cannot serve still use it.
 - API handlers are grouped by domain in `packages/shared/__mocks__/handlers/`
   (`files`, `rooms`, `people`, `settings`, `ai`, …). Add or override handlers
   there when a spec needs new API behavior.
@@ -30,6 +33,32 @@ E2E tests run against a fully mocked backend:
   An `ERR_UNKNOWN_FILE_EXTENSION ".css"` from a spec means a runner that did
   not go through that module.
 
+## Shared page
+
+Starting the app is most of the cost of a test, so a spec file runs its tests
+in one browser context and page instead of a new one per test:
+
+- `openShared` opens the context once per worker and spec file and closes it
+  when the next file starts. Its options come from `devices["Desktop Chrome"]`
+  plus the worker option `sharedContextOptions`
+  (`test.use({ sharedContextOptions: { locale, timezoneId } })`).
+- Every spec on it declares `test.describe.configure({ mode: "default" })`, so
+  the tests of the file run in order in one worker and reuse the page.
+- `freshPage` (default `true`) resets the page before each test: it closes
+  extra tabs, goes to `about:blank`, restarts the mock interceptor, clears the
+  origin storage (IndexedDB included) and cookies, applies the test's
+  `viewport` and `colorScheme` and moves the mouse to the corner. `mockRequest`
+  drops the handlers the previous test added. `hotkeys` and `billing-wallet`
+  set `freshPage: false` and keep the app loaded between tests on purpose.
+- `navigateInApp(page, path)` changes the route of a loaded app without a
+  reload; `isAppLoaded` tells whether the page is on the app.
+- The reset cannot undo `page.addInitScript`, `page.clock`, a test's own
+  `page.route` or a WebSocket mock: they stay for the rest of the file. A test
+  that needs one sets it itself, never relying on an earlier test; one that
+  sets it must not break the tests after it.
+- Specs that change the device inside a `describe` (`isMobile`, `hasTouch`,
+  a phone preset) or seed storage once for a whole flow stay on `base.ts`.
+
 ## Screenshots — Docker only
 
 Visual comparisons are only valid inside the Docker image (fonts differ on
@@ -37,7 +66,7 @@ macOS, so `toHaveScreenshot` **always fails locally — this is expected, not a
 regression**). On a local run trust only the functional assertions.
 
 - Use the `expectScreenshot` helper from `@docspace/shared/__mocks__/e2e`
-  (adds a font-rendering delay), not bare `expect(page).toHaveScreenshot`.
+  (waits for `document.fonts.ready`), not bare `expect(page).toHaveScreenshot`.
 - Update snapshots only via `pnpm test:e2e:docker:update-screenshots`
   (or `...:dev:update-screenshots`), never from a local run.
 - Those run the whole suite. `...:update-screenshots:failed` (and
@@ -68,14 +97,31 @@ Do not debug the mock — rebuild.
 sources, `__mocks__` and `public/`, and rebuilds `dist` inside the container on
 each run. Slower per run, no image rebuild — use it while iterating on a branch.
 
-## Workers — cap them locally
+## Workers — sized from the machine
 
-`playwright.config.ts` resolves workers to `Number(process.env.WORKERS) ||
-(CI ? 1 : undefined)`, so a local Docker run falls back to Playwright's default
-of 50% of the host cores (12 on a 24-core box). With a full DocSpace stack
-already running, Docker does not have the memory for that and the container dies
-with `error waiting for container: unexpected EOF` — that is an OOM, not a test
-failure:
+Every `playwright.config.ts` takes its workers from `getWorkers()`
+(`packages/shared/__mocks__/e2e/workers.ts`): `WORKERS` if set, otherwise the
+smaller of `cores / 2.5` and `free GiB - 1`. Inside Docker Node sees the
+Docker VM, so a 24-core box with 9.7 GiB given to Docker gets 7.
+
+CI sets `WORKERS=2` for every E2E job. Gitea puts several E2E jobs on one
+runner at once, and a runner tops out at 3-4 busy workers (about 45 tests a
+minute; 16 workers gave 58 a minute and some 100 timeouts). Sizing from the
+machine does not work there: the cores say nothing about the other jobs, and
+the load average right after the image build counts that build and gives 1.
+
+For the same reason every `playwright.config.ts` raises `expect.timeout` from 5
+to 10 s on CI: a runner stalls for a few seconds now and then, and whatever
+assertion is waiting at that moment fails, a different one in every run. An
+assertion with its own `timeout` keeps it.
+
+The divisors are measured on the full client suite: a worker keeps about 2.2
+cores busy and needs about 1 GiB. Past that the run gets barely faster and the
+tours start timing out (24 cores: 5 workers 26 min, 8 workers 19 min, 10
+workers 18 min with 35 failures). Free memory is read when the run starts, so
+start the DocSpace stack first, not during the run. If Docker still runs out of
+memory, the container dies with `error waiting for container: unexpected EOF` —
+that is an OOM, not a test failure; lower the count by hand:
 
 ```bash
 docker-compose run --rm -e WORKERS=3 tests-local pnpm exec playwright test
@@ -97,8 +143,18 @@ pnpm test:e2e:docker:build              # first time only
 pnpm test:e2e:docker:start              # all client E2E tests
 pnpm test:e2e:docker:start __tests__/favorites.spec.ts   # single spec
 pnpm test:e2e:docker:plugins            # plugins subset
+pnpm test:e2e:docker:changed [base]     # only specs affected since base
 pnpm test:e2e:ui                        # local headed UI mode (functional only)
 ```
+
+`test:e2e:docker:changed` (`scripts/e2e-changed.mjs`) picks the specs on the
+host with `playwright test --list --only-changed=<merge-base>` and passes them
+to `tests-local`; the container has no `.git`. The base is the argument, else
+`git config branch.<name>.reviewBase`, else `origin/develop`. Playwright follows
+the import graph of the spec files, and specs import `__tests__/` helpers and
+`packages/shared/__mocks__`, never `src/`: a product-only change selects no spec
+at all, and a change to a shared mock or helper selects nearly all of them. Use
+it for branches that edit tests; a product change still needs the full suite.
 
 A local run of the SDK suite (`cd packages/sdk && pnpm exec playwright test`)
 serves the build in `packages/sdk/.next` through `next({ dev: false })`

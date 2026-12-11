@@ -140,7 +140,7 @@ describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
   });
 
   it.each([
-    ["/private/42/filter", true, "/private/filter?"],
+    ["/encrypted/42/filter", true, "/encrypted/filter?"],
     ["/rooms/shared/42/filter", false, "rooms/shared/filter?"],
   ])(
     "Leave a private room: leaving %s opens the list of its section",
@@ -225,7 +225,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     const navigate = vi.fn();
     (window as unknown as { DocSpace: unknown }).DocSpace = {
       navigate,
-      location: { pathname: "/private/42/filter", search: "?folder=42" },
+      location: { pathname: "/encrypted/42/filter", search: "?folder=42" },
     };
     const setInRoom = vi.fn();
     const store = createTestFilesActionsStore({
@@ -245,7 +245,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     await store.onLeaveRoom(t);
 
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate.mock.calls[0][0].startsWith("/private/filter?")).toBe(true);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted/filter?")).toBe(true);
     expect(setInRoom).not.toHaveBeenCalled();
     expect(updateCurrentFolder).not.toHaveBeenCalled();
   });

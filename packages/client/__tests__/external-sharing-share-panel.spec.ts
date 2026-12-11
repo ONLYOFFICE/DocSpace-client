@@ -36,7 +36,8 @@
 import type { Page } from "@playwright/test";
 import { ShareAccessRights } from "@docspace/shared/enums";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -55,6 +56,9 @@ import {
   fileSharedUsersHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { createLinksRouteHandler } from "@docspace/shared/__mocks__/handlers/share/link";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // My Documents folder id from mock data
 const MY_DOCS_FOLDER_ID = 12764;

@@ -439,116 +439,159 @@ jobs:
             echo "✅ All tests passed."
           fi
 
-  # Playwright Client tests
-  playwright-client:
-    name: "Client e2e tests"
+  # Playwright SDK tests
+  playwright-sdk:
+    name: "SDK e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests]
-    if: always() && (needs.changes.outputs.playwright_client == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
-    timeout-minutes: 15
+    needs: [changes]
+    if: needs.changes.outputs.playwright_sdk == 'true' || needs.changes.outputs.workflow == 'true'
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           path: "."
       - name: Cleanup existing containers
-        run: docker rm -f playwright-client-${{ github.run_id }} 2>/dev/null || true
+        run: docker rm -f playwright-sdk-${{ github.run_id }} 2>/dev/null || true
+      - name: Build test image
+        run: docker compose -f packages/sdk/compose.yaml build tests-ci
+      - name: Run SDK e2e tests
+        id: run-tests
+        run: |
+          docker run \
+            --name playwright-sdk-${{ github.run_id }} \
+            -e CI=true \
+            -e WORKERS=2 \
+            -e GITHUB_WORKFLOW="${{ github.workflow }}" \
+            -e GITHUB_RUN_ID="${{ github.run_id }}" \
+            -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
+            sdk-tests \
+            pnpm exec playwright test --retries=0
+        continue-on-error: true
+      - name: Extract Playwright report
+        if: always()
+        run: |
+          mkdir -p playwright-report/sdk
+          docker cp playwright-sdk-${{ github.run_id }}:/app/playwright-report/sdk/. playwright-report/sdk/ || echo "Warning: No playwright report found"
+      - name: Cleanup containers
+        if: always()
+        run: docker rm -f playwright-sdk-${{ github.run_id }} || true
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
+        if: always()
+        with:
+          name: playwright-report-sdk
+          path: playwright-report/sdk/
+          retention-days: 7
+      - name: Fail job if tests failed
+        if: always()
+        run: |
+          if [ "${{ steps.run-tests.outcome }}" = "failure" ]; then
+            echo "❌ Playwright tests failed"
+            exit 1
+          fi
+
+  # Playwright Client tests, split into shards that run in parallel
+  playwright-client:
+    name: "Client e2e tests (shard ${{ matrix.shard }}/5)"
+    runs-on: ubuntu-latest
+    needs: [changes]
+    if: needs.changes.outputs.playwright_client == 'true' || needs.changes.outputs.workflow == 'true'
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: "."
+      - name: Cleanup existing containers
+        run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} 2>/dev/null || true
       - name: Build test image
         run: docker compose -f packages/client/compose.yaml build tests-ci
       - name: Run Client e2e tests
         id: run-tests
         run: |
           docker run \
-            --name playwright-client-${{ github.run_id }} \
+            --name playwright-client-${{ github.run_id }}-${{ matrix.shard }} \
             -e CI=true \
+            -e WORKERS=2 \
+            -e PLAYWRIGHT_BLOB_OUTPUT_DIR=/app/blob-report \
             -e GITHUB_WORKFLOW="${{ github.workflow }}" \
             -e GITHUB_RUN_ID="${{ github.run_id }}" \
             -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
             client-tests \
-            pnpm exec playwright test --workers=4 --retries=0
+            pnpm exec playwright test --retries=0 --shard=${{ matrix.shard }}/5 --reporter=blob
         continue-on-error: true
-      - name: Extract Playwright report
+      - name: Extract blob report
         if: always()
         run: |
-          mkdir -p playwright-report/client
-          docker cp playwright-client-${{ github.run_id }}:/app/playwright-report/client/. playwright-report/client/ || echo "Warning: No playwright report found"
+          mkdir -p blob-report
+          docker cp playwright-client-${{ github.run_id }}-${{ matrix.shard }}:/app/blob-report/. blob-report/ || echo "Warning: No blob report found"
       - name: Cleanup containers
         if: always()
-        run: docker rm -f playwright-client-${{ github.run_id }} || true
+        run: docker rm -f playwright-client-${{ github.run_id }}-${{ matrix.shard }} || true
+      - name: Upload blob report
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
+        if: always()
+        with:
+          name: blob-report-client-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 1
+      - name: Fail job if tests failed
+        if: always()
+        run: |
+          if [ "${{ steps.run-tests.outcome }}" = "failure" ]; then
+            echo "❌ Playwright tests failed"
+            exit 1
+          fi
+
+  # Merge the client shard reports into one HTML report
+  playwright-client-report:
+    name: "Client e2e report"
+    runs-on: ubuntu-latest
+    needs: [playwright-client]
+    if: always() && needs.playwright-client.result != 'skipped'
+    timeout-minutes: 10
+    steps:
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Download blob reports
+        uses: actions/download-artifact@v3
+        continue-on-error: true
+        with:
+          path: downloaded
+      - name: Merge reports
+        continue-on-error: true
+        run: |
+          mkdir -p all-blob-reports
+          cp downloaded/blob-report-client-*/*.zip all-blob-reports/
+          npx -y @playwright/test@1.65.2 merge-reports --reporter html ./all-blob-reports
+          test -f playwright-report/client/index.html
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/client
+          PLAYWRIGHT_HTML_OPEN: never
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-client
           path: playwright-report/client/
           retention-days: 7
-          if-no-files-found: ignore
-      - name: Fail job if tests failed
-        if: always()
-        run: |
-          if [ "${{ steps.run-tests.outcome }}" = "failure" ]; then
-            echo "❌ Playwright tests failed"
-            exit 1
-          fi
-
-  # Playwright Login tests
-  playwright-login:
-    name: "Login e2e tests"
-    runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-client]
-    if: always() && (needs.changes.outputs.playwright_login == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
-    timeout-minutes: 15
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          path: "."
-      - name: Cleanup existing containers
-        run: docker rm -f playwright-login-${{ github.run_id }} 2>/dev/null || true
-      - name: Build test image
-        run: docker compose -f packages/login/compose.yaml build tests-ci
-      - name: Run Login e2e tests
-        id: run-tests
-        run: |
-          docker run \
-            --name playwright-login-${{ github.run_id }} \
-            -e CI=true \
-            -e GITHUB_WORKFLOW="${{ github.workflow }}" \
-            -e GITHUB_RUN_ID="${{ github.run_id }}" \
-            -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
-            login-tests \
-            pnpm exec playwright test --workers=4 --retries=0
-        continue-on-error: true
-      - name: Extract Playwright report
-        if: always()
-        run: |
-          mkdir -p playwright-report/login
-          docker cp playwright-login-${{ github.run_id }}:/app/playwright-report/login/. playwright-report/login/ || echo "Warning: No playwright report found"
-      - name: Cleanup containers
-        if: always()
-        run: docker rm -f playwright-login-${{ github.run_id }} || true
-      - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report-login
-          path: playwright-report/login/
-          retention-days: 7
-          if-no-files-found: ignore
-      - name: Fail job if tests failed
-        if: always()
-        run: |
-          if [ "${{ steps.run-tests.outcome }}" = "failure" ]; then
-            echo "❌ Playwright tests failed"
-            exit 1
-          fi
 
   # Playwright Doceditor tests
   playwright-doceditor:
     name: "Doceditor e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-login]
-    if: always() && (needs.changes.outputs.playwright_doceditor == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_doceditor == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -565,11 +608,12 @@ jobs:
           docker run \
             --name playwright-doceditor-${{ github.run_id }} \
             -e CI=true \
+            -e WORKERS=2 \
             -e GITHUB_WORKFLOW="${{ github.workflow }}" \
             -e GITHUB_RUN_ID="${{ github.run_id }}" \
             -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
             doceditor-tests \
-            pnpm exec playwright test --workers=4 --retries=0
+            pnpm exec playwright test --retries=0
         continue-on-error: true
       - name: Extract Playwright report
         if: always()
@@ -580,13 +624,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-doceditor-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-doceditor
           path: playwright-report/doceditor/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -595,12 +639,12 @@ jobs:
             exit 1
           fi
 
-  # Playwright SDK tests
-  playwright-sdk:
-    name: "SDK e2e tests"
+  # Playwright Login tests
+  playwright-login:
+    name: "Login e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-doceditor]
-    if: always() && (needs.changes.outputs.playwright_sdk == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_login == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -608,37 +652,38 @@ jobs:
         with:
           path: "."
       - name: Cleanup existing containers
-        run: docker rm -f playwright-sdk-${{ github.run_id }} 2>/dev/null || true
+        run: docker rm -f playwright-login-${{ github.run_id }} 2>/dev/null || true
       - name: Build test image
-        run: docker compose -f packages/sdk/compose.yaml build tests-ci
-      - name: Run SDK e2e tests
+        run: docker compose -f packages/login/compose.yaml build tests-ci
+      - name: Run Login e2e tests
         id: run-tests
         run: |
           docker run \
-            --name playwright-sdk-${{ github.run_id }} \
+            --name playwright-login-${{ github.run_id }} \
             -e CI=true \
+            -e WORKERS=2 \
             -e GITHUB_WORKFLOW="${{ github.workflow }}" \
             -e GITHUB_RUN_ID="${{ github.run_id }}" \
             -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
-            sdk-tests \
-            pnpm exec playwright test --workers=4 --retries=0
+            login-tests \
+            pnpm exec playwright test --retries=0
         continue-on-error: true
       - name: Extract Playwright report
         if: always()
         run: |
-          mkdir -p playwright-report/sdk
-          docker cp playwright-sdk-${{ github.run_id }}:/app/playwright-report/sdk/. playwright-report/sdk/ || echo "Warning: No playwright report found"
+          mkdir -p playwright-report/login
+          docker cp playwright-login-${{ github.run_id }}:/app/playwright-report/login/. playwright-report/login/ || echo "Warning: No playwright report found"
       - name: Cleanup containers
         if: always()
-        run: docker rm -f playwright-sdk-${{ github.run_id }} || true
+        run: docker rm -f playwright-login-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
         if: always()
         with:
-          name: playwright-report-sdk
-          path: playwright-report/sdk/
+          name: playwright-report-login
+          path: playwright-report/login/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -651,8 +696,8 @@ jobs:
   playwright-management:
     name: "Management e2e tests"
     runs-on: ubuntu-latest
-    needs: [changes, static-analysis-and-tests, playwright-sdk]
-    if: always() && (needs.changes.outputs.playwright_management == 'true' || needs.changes.outputs.workflow == 'true') && needs.static-analysis-and-tests.result == 'success'
+    needs: [changes]
+    if: needs.changes.outputs.playwright_management == 'true' || needs.changes.outputs.workflow == 'true'
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -669,11 +714,12 @@ jobs:
           docker run \
             --name playwright-management-${{ github.run_id }} \
             -e CI=true \
+            -e WORKERS=2 \
             -e GITHUB_WORKFLOW="${{ github.workflow }}" \
             -e GITHUB_RUN_ID="${{ github.run_id }}" \
             -e GITHUB_RUN_NUMBER="${{ github.run_number }}" \
             management-tests \
-            pnpm exec playwright test --workers=4 --retries=0
+            pnpm exec playwright test --retries=0
         continue-on-error: true
       - name: Extract Playwright report
         if: always()
@@ -684,13 +730,13 @@ jobs:
         if: always()
         run: docker rm -f playwright-management-${{ github.run_id }} || true
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
         if: always()
         with:
           name: playwright-report-management
           path: playwright-report/management/
           retention-days: 7
-          if-no-files-found: ignore
       - name: Fail job if tests failed
         if: always()
         run: |
@@ -790,7 +836,8 @@ jobs:
           echo "Report generated successfully!"
 
       - name: Upload Test Results Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
+        continue-on-error: true
         if: always()
         with:
           name: test-results-report

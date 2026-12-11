@@ -39,7 +39,11 @@ import {
   expectScreenshot,
   type WorkerFixture,
 } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_NAME = "locale-sample";
 const PLUGIN_TESTID = `plugin_${PLUGIN_NAME}`;
@@ -83,7 +87,7 @@ const openPluginRow = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
   const plugin = page.getByTestId(PLUGIN_TESTID);
-  await expect(plugin).toBeVisible();
+  await expect(plugin).toBeVisible({ timeout: 15_000 });
 
   return plugin;
 };

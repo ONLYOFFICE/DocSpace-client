@@ -150,6 +150,22 @@ describe("AppsStore.isInstalled", () => {
   });
 });
 
+describe("AppsStore.isDecidedByList", () => {
+  it("decides every app on standalone", () => {
+    const store = createStore(true);
+
+    expect(store.isDecidedByList("ai-rooms")).toBe(true);
+    expect(store.isDecidedByList("e2e-rooms")).toBe(true);
+  });
+
+  it("decides only the E2E rooms app on a portal that is not standalone", () => {
+    const store = createStore(false);
+
+    expect(store.isDecidedByList("ai-rooms")).toBe(false);
+    expect(store.isDecidedByList("e2e-rooms")).toBe(true);
+  });
+});
+
 describe("AppsStore.isPrivateRoomsSectionAvailable in an SDK frame", () => {
   const createFramedStore = (standalone = false) => {
     const settingsStore = observable({

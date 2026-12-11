@@ -522,6 +522,16 @@ put the old wording back. Its RENAMED section names `No recovery or
 offboarding endpoints` as the old name, which the main spec no longer
 holds; whoever archives it drops that section first.
 
+## Checks before the archive
+
+- Task 5.1, 2026-12-11, branch at `69d58d2940a` plus OpenSpec edits: the
+  private-room E2E suites under Docker, images built from that tree, the
+  files settings mock without a recovery key. Client
+  (`private-room*`, `private-rooms*`, `keys-management*`,
+  `encrypted-file-ui`): 263 passed. SDK (`__tests__/e2e/private`): 54
+  passed, 7 skipped, the seven `test.fixme` cases of its specs. No spec was
+  edited and no screenshot regenerated.
+
 ## Open Questions
 
 Each is settled with the backend team or the owner of the plan before the

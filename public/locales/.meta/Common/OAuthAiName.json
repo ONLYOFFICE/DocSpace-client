@@ -1,0 +1,35 @@
+{
+  "key_path": "OAuthAiName",
+  "content": "AI",
+  "content_en_sha1_hash": "560040c54a3bfeaf24c4a4096cee1de719cd87cd",
+  "created_at": "2026-12-04T16:12:46.692Z",
+  "updated_at": "2026-12-04T16:14:21.909Z",
+  "comment": {
+    "text": "Name of the AI permission group: a row title in the access scopes table of the OAuth application form and in the Restricted permissions table of the API key dialog, next to Files & Folders, Rooms, Profile and Contacts. Short standalone noun; AI is the abbreviation of artificial intelligence, written the way the language writes it elsewhere in the product.",
+    "is_auto": true,
+    "updated_at": "2026-12-04T16:14:21.909Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/ApiKeys/utils.ts",
+      "line_number": 67,
+      "context": "case PermissionGroup.files:\n return t(\"Common:OAuthFilesName\");\n case PermissionGroup.rooms:\n return t(\"Common:OAuthRoomsName\");\n case PermissionGroup.ai:\n return t(\"Common:OAuthAiName\");\n default:\n return \"\";\n }\n };",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/shared/utils/oauth/index.ts",
+      "line_number": 186,
+      "context": "case ScopeGroup.profiles:\n return t(\"Common:OAuthProfilesName\");\n case ScopeGroup.rooms:\n return t(\"Common:OAuthRoomsName\");\n case ScopeGroup.ai:\n return t(\"Common:OAuthAiName\");\n case ScopeGroup.openid:\n return t(\"Common:OAuthOpenidName\");\n default:\n return \"\";\n }",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

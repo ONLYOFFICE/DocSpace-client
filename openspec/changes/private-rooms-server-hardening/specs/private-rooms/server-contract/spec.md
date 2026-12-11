@@ -289,29 +289,6 @@ The server SHALL answer the editor configuration of an encrypted file with the A
 
 ## MODIFIED Requirements
 
-### Requirement: File access entries write
-The server SHALL store the submitted entries of the listed users who can read the file, one entry per user and file, keeping every other user's entry, and SHALL answer the ids of the users it skipped because they cannot read the file. It SHALL do so only when the caller can read the file and create content in its parent room, which is private; otherwise it SHALL answer 403 and store nothing. Each listed user SHALL be checked on a fresh read of the file.
-
-#### Scenario: Authorised write
-- **WHEN** a room member with create rights submits entries for users who can all read the file
-- **THEN** the submitted entries are stored for those users and no id is reported as skipped
-
-#### Scenario: Non-private parent room
-- **WHEN** the file's parent room is not private
-- **THEN** the write is refused with 403
-
-#### Scenario: Listed user cannot read the file
-- **WHEN** one submitted entry names a user without read access to the file, listed before or after a member
-- **THEN** the entries of the other users are stored, that user is reported as skipped, and no entry is stored for them
-
-#### Scenario: Every listed user skipped
-- **WHEN** no submitted entry names a user who can read the file
-- **THEN** nothing is stored, every id is reported as skipped and no audit event is recorded
-
-#### Scenario: User left out of the write
-- **WHEN** a write does not list a user who already holds an entry on the file
-- **THEN** that user's entry stays as it was
-
 ### Requirement: Conversion forbidden for private rooms
 The server SHALL refuse a conversion started through the conversion check, the document converter or a document-builder script when the source file, or the folder the result is saved to, lies in a private room, SHALL never convert an encrypted file, and SHALL refuse with 403 the copy-as-with-conversion request when the source file is marked encrypted or lies in a private room, or when the destination lies in a private room.
 
@@ -373,21 +350,6 @@ The server SHALL deny the copy right on a private room, on a file inside it and 
 - **WHEN** the owner, a room manager, a content creator or an editor lists the encrypted files of an archived private room
 - **THEN** each file reports the copy right as false, as it does editing, renaming, moving and deleting
 
-### Requirement: Audit log scope for private rooms
-The server SHALL write audit events for key envelope creation, update and deletion, for every stored file access-entry write (actor, file, the recipients whose entries were stored) and for every member revocation from a private room.
-
-#### Scenario: Key events logged
-- **WHEN** a user creates, replaces or deletes a key envelope
-- **THEN** a matching audit event is recorded
-
-#### Scenario: Access entries written
-- **WHEN** a client writes a file's access entries and at least one recipient's entry is stored
-- **THEN** an audit event records the actor, the file and the stored recipients
-
-#### Scenario: Member revoked
-- **WHEN** a member's access entries are removed from a room's files
-- **THEN** an audit event records the actor, the room and the revoked user
-
 ### Requirement: Invitation e-mails carry the room title
 The server SHALL NOT include the plaintext title of a private room or of its folders in invitation e-mails or in the letters and pushes about the room and its content; it SHALL name the room with a neutral label ("Private room") and a folder of it with another ("Private folder"), next to the link that resolves the title in the portal.
 
@@ -445,15 +407,3 @@ The server SHALL refuse with 403 a room creation request that sets the private f
 #### Scenario: Public or form-filling room created as private
 - **WHEN** a room creation request sets the private flag with the public or the form-filling room type, whose rooms exist through an external link
 - **THEN** the server answers 400 and creates no room
-
-### Requirement: No administrative recovery endpoints
-The server SHALL NOT expose endpoints for administrative key recovery.
-
-#### Scenario: Recovery requested
-- **WHEN** a client calls an administrative recovery endpoint
-- **THEN** the server answers 404 because no such route exists
-
-## RENAMED Requirements
-
-- FROM: `### Requirement: No recovery or offboarding endpoints`
-- TO: `### Requirement: No administrative recovery endpoints`

@@ -543,6 +543,229 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
   });
 });
 
+describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommon.SetEncryptionInfoBatch and GetOwnEncryptionInfoBatch)", () => {
+  const KEY_ID = "44444444-4444-4444-8444-444444444444";
+  const BATCH_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/files/access`;
+  const OWN_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/files/access/own`;
+  const entry = (userId: string, wrap = `wrap-${userId}`) => ({
+    userId,
+    publicKeyId: `${userId}-pk`,
+    privateKeyEnc: wrap,
+  });
+  const recoveryEntry = async () => ({
+    userId: KEY_ID,
+    publicKeyId: KEY_ID,
+    privateKeyEnc: await wrapDekForRecoveryKey({
+      dek: new Uint8Array(32).fill(5),
+      makerUserId: ALICE_ID,
+      recoveryPublicKey: (await generateIdentityKeyPair()).publicKey,
+      recoveryKeyId: KEY_ID,
+      fileId: 50,
+    }),
+  });
+  const send = async (url: string, method: string, body: unknown) => {
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return { status: res.status, body: await res.json() };
+  };
+
+  beforeEach(() => {
+    handle.current!.setFiles([
+      { id: 50, title: "a.docx", encrypted: true, fileKeys: [] },
+      { id: 51, title: "b.docx", encrypted: true, fileKeys: [] },
+    ]);
+    movingHandle.current!.setFiles([
+      { id: 60, title: "c.docx", encrypted: true, fileKeys: [] },
+    ]);
+  });
+
+  afterEach(() => {
+    movingHandle.current!.reset();
+  });
+
+  it("Files of several rooms", async () => {
+    const { status, body } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 60, keys: [entry(ALICE_ID), entry(BOB_ID)] },
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      { fileId: 60, skippedUserIds: [], alreadyWrittenUserIds: [] },
+    ]);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([entry(ALICE_ID)]);
+    expect(movingHandle.current!.getFile(60).fileKeys).toEqual([
+      entry(ALICE_ID),
+      entry(BOB_ID),
+    ]);
+  });
+
+  it("One file refused", async () => {
+    movingHandle.current!.setCallerMayCreate(false);
+
+    const { status, body } = await send(BATCH_URL, "PUT", [
+      { fileId: 60, keys: [entry(ALICE_ID)] },
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 99999, keys: [entry(ALICE_ID)] },
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([
+      {
+        fileId: 60,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: { statusCode: 403, message: expect.any(String) },
+      },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      {
+        fileId: 99999,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: { statusCode: 403, message: expect.any(String) },
+      },
+    ]);
+    expect(movingHandle.current!.getFile(60).fileKeys).toEqual([]);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([entry(ALICE_ID)]);
+  });
+
+  it("Entry for the recovery key in a batch", async () => {
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+    const first = await recoveryEntry();
+    handle.current!.setFileKeys(50, [first]);
+
+    const { body } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID), await recoveryEntry()] },
+      { fileId: 51, keys: [{ ...(await recoveryEntry()), privateKeyEnc: "bad" }] },
+    ]);
+
+    expect(body.response).toEqual([
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [KEY_ID] },
+      {
+        fileId: 51,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: { statusCode: 400, message: expect.any(String) },
+      },
+    ]);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([
+      first,
+      entry(ALICE_ID),
+    ]);
+    expect(handle.current!.getFile(51).fileKeys).toEqual([]);
+  });
+
+  it("Too many files", async () => {
+    const items = Array.from({ length: 201 }, (_, i) => ({
+      fileId: 1000 + i,
+      keys: [],
+    }));
+    items[0] = { fileId: 50, keys: [entry(ALICE_ID)] as never[] };
+
+    expect((await send(BATCH_URL, "PUT", items)).status).toBe(400);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+  });
+
+  it("File named twice", async () => {
+    const { status } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 50, keys: [entry(BOB_ID)] },
+    ]);
+
+    expect(status).toBe(400);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+  });
+
+  it("Empty batch write", async () => {
+    const { status, body } = await send(BATCH_URL, "PUT", []);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([]);
+  });
+
+  it("Batch write on SaaS", async () => {
+    movingHandle.current!.setSaas(true);
+
+    const { status } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+    ]);
+
+    expect(status).toBe(403);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+  });
+
+  it("Own keys of several files", async () => {
+    handle.current!.setFileKeys(50, [entry(ALICE_ID, "a50"), entry(BOB_ID)]);
+    handle.current!.setFileKeys(51, [entry(ALICE_ID, "a51")]);
+    movingHandle.current!.setFileKeys(60, [entry(BOB_ID)]);
+
+    const { status, body } = await send(OWN_URL, "POST", {
+      fileIds: [50, 51, 60],
+    });
+
+    expect(status).toBe(200);
+    expect(
+      body.response.map(
+        (item: { fileId: number; fileKeys: Array<{ userId: string; privateKeyEnc: string }> }) => [
+          item.fileId,
+          item.fileKeys.map((k) => `${k.userId}:${k.privateKeyEnc}`),
+        ],
+      ),
+    ).toEqual([
+      [50, [`${ALICE_ID}:a50`]],
+      [51, [`${ALICE_ID}:a51`]],
+      [60, []],
+    ]);
+  });
+
+  it("File with an entry for the recovery key", async () => {
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+    handle.current!.setFileKeys(50, [entry(ALICE_ID), await recoveryEntry()]);
+
+    const { body } = await send(OWN_URL, "POST", { fileIds: [50] });
+
+    expect(
+      body.response[0].fileKeys.map((k: { userId: string }) => k.userId),
+    ).toEqual([ALICE_ID]);
+  });
+
+  it("File the caller cannot read", async () => {
+    handle.current!.setFileKeys(50, [entry(ALICE_ID)]);
+
+    const { body } = await send(OWN_URL, "POST", { fileIds: [99999, 50] });
+
+    expect(body.response[0]).toEqual({
+      fileId: 99999,
+      error: { statusCode: 403, message: expect.any(String) },
+    });
+    expect(body.response[1].fileKeys).toHaveLength(1);
+  });
+
+  it("File named twice in a read", async () => {
+    const { body } = await send(OWN_URL, "POST", { fileIds: [50, 51, 50] });
+
+    expect(body.response.map((item: { fileId: number }) => item.fileId)).toEqual([
+      50, 51,
+    ]);
+  });
+
+  it("Batch read on SaaS", async () => {
+    movingHandle.current!.setSaas(true);
+
+    expect((await send(OWN_URL, "POST", { fileIds: [50] })).status).toBe(403);
+  });
+
+  it("answers 400 for a read without fileIds or with an id that is no number", async () => {
+    for (const body of [{}, { fileIds: ["a"] }, { fileIds: [1.5] }]) {
+      expect((await send(OWN_URL, "POST", body)).status).toBe(400);
+    }
+  });
+});
+
 describe("encryptedFiles mock — GET /files/file/{fileId}/publickeys (mirrors SecurityController.GetEncryptionAccess)", () => {
   afterEach(() => server.resetHandlers());
 

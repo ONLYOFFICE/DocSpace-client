@@ -174,6 +174,8 @@ export type EncryptedFilesHandlerHandle = {
    * on the parent room); a key write answers 403 without it. True until set.
    */
   setCallerMayCreate: (mayCreate: boolean) => void;
+  /** A SaaS portal: the batch key routes of the port answer 403. */
+  setSaas: (isSaas: boolean) => void;
   /**
    * The bytes a new upload may take (the room's free space); a session for a
    * larger file is refused as the server refuses it. Null lifts the limit.
@@ -306,6 +308,40 @@ const viewAccessibilityOf = (fileExst: string) => {
   };
 };
 
+
+/** What a key route answers for one file: its answer, or a refusal. */
+type FileAccessOutcome<T> =
+  | { ok: true; value: T }
+  | { ok: false; status: number; message: string };
+
+type RoomFileAccess = {
+  has: (fileId: number) => boolean;
+  isSaas: () => boolean;
+  write: (
+    fileId: number,
+    keys: EncryptedFileKey[],
+  ) => FileAccessOutcome<{
+    skippedUserIds: string[];
+    alreadyWrittenUserIds: string[];
+  }>;
+  readOwn: (fileId: number) => FileAccessOutcome<Record<string, unknown>[]>;
+};
+
+// The rooms served on each port, newest first: a batch route spans the files
+// of several rooms, as the server's does.
+// shortcut: rooms of earlier handler sets stay listed, a newer one with the file wins; fine while no spec reuses ids across sets.
+const roomsByPort = new Map<string, RoomFileAccess[]>();
+const roomOfFile = (port: string, fileId: number) =>
+  (roomsByPort.get(port) ?? []).find((room) => room.has(fileId));
+const isSaasPort = (port: string) =>
+  (roomsByPort.get(port) ?? []).some((room) => room.isSaas());
+
+/** FilesControllerCommon.BatchLimit. */
+const BATCH_LIMIT = 200;
+const BATCH_REFUSAL = (parameter: string) =>
+  `Value does not fall within the expected range. (Parameter '${parameter}')`;
+const SECURITY_MESSAGE =
+  "You don't have enough permission to perform the operation";
 
 const okResponse = <T>(response: T, statusCode = 200): Response =>
   new Response(
@@ -638,6 +674,7 @@ export const encryptedFilesHandlers = (
   let ownerChangers: Set<string> | null = null;
   let recoveryKey: { id: string; state: string } | null = null;
   let callerMayCreate = true;
+  let isSaas = false;
   /** files_file_keys.create_on: set when the row is written. */
   const keyCreatedOn = (fileId: number, userId: string) => {
     const key = `${fileId}:${userId}`;
@@ -762,6 +799,9 @@ export const encryptedFilesHandlers = (
     setCallerMayCreate: (mayCreate) => {
       callerMayCreate = mayCreate;
     },
+    setSaas: (saas) => {
+      isSaas = saas;
+    },
     setFreeSpace: (bytes) => {
       freeSpace = bytes;
     },
@@ -778,6 +818,7 @@ export const encryptedFilesHandlers = (
       ownerChangers = null;
       recoveryKey = null;
       callerMayCreate = true;
+      isSaas = false;
       requests.length = 0;
       roomUserKeys = [];
       nextFileId = 1000;
@@ -792,6 +833,99 @@ export const encryptedFilesHandlers = (
   if (opts.handle) opts.handle.current = handle;
 
   const apiBase = `${BASE_URL}:${port}/${API_PREFIX}`;
+
+  const refusal = (status: number, message: string) =>
+    ({ ok: false, status, message }) as const;
+
+  /** FileStorageService.SetEncryptionInfoAsync and GetOwnFileKeysAsync for one file of this room. */
+  const access: RoomFileAccess = {
+    has: (fileId) => files.has(fileId),
+    isSaas: () => isSaas,
+    write: (fileId, body) => {
+      const f = files.get(fileId);
+      if (!f) return refusal(403, `file ${fileId} not found`);
+      if (!callerMayCreate) {
+        return refusal(
+          403,
+          "You don't have enough permission to perform the operation",
+        );
+      }
+      const activeKeyId =
+        recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
+      const forRecoveryKey = (k: EncryptedFileKey) =>
+        String(k.userId).toLowerCase() === activeKeyId;
+      const recoveryEntries = body.filter(forRecoveryKey);
+      if (
+        recoveryEntries.some(
+          (k) => !isRecoveryKeyWrapOf(k.privateKeyEnc, currentUserId),
+        )
+      ) {
+        return refusal(
+          400,
+          "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
+        );
+      }
+      const keys = body.filter((k) => !forRecoveryKey(k));
+      const refused = (k: EncryptedFileKey) => {
+        const id = String(k.userId);
+        const covered = links.get(id);
+        return covered
+          ? covered.indexOf(fileId) === -1
+          : unreadableUsers.has(id) ||
+              id.toLowerCase() === recoveryKey?.id.toLowerCase();
+      };
+      const accepted = keys.filter((k) => !refused(k));
+      const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
+      // Two entries for one user collide on the (tenant, file, user) key;
+      // the mock refuses the whole write like the failed transaction.
+      const listed = new Set<string>();
+      for (const k of accepted) {
+        const uid = String(k.userId);
+        if (listed.has(uid)) {
+          return refusal(
+            403,
+            `duplicate DbFileKeys row for user ${uid} on file ${fileId}`,
+          );
+        }
+        listed.add(uid);
+      }
+      if (accepted.length > 0) {
+        f.fileKeys = [
+          ...f.fileKeys.filter((k) => !listed.has(String(k.userId))),
+          ...accepted,
+        ];
+        listed.forEach((uid) => createdOn.delete(`${fileId}:${uid}`));
+      }
+      const alreadyWrittenUserIds: string[] = [];
+      const recoveryEntry = recoveryEntries[recoveryEntries.length - 1];
+      if (recoveryEntry) {
+        if (f.fileKeys.some(forRecoveryKey)) {
+          alreadyWrittenUserIds.push(String(recoveryEntry.userId));
+        } else {
+          f.fileKeys = [...f.fileKeys, recoveryEntry];
+        }
+      }
+      return { ok: true, value: { skippedUserIds, alreadyWrittenUserIds } };
+    },
+    readOwn: (fileId) => {
+      const f = files.get(fileId);
+      if (!f) return refusal(403, `file ${fileId} not found`);
+      return {
+        ok: true,
+        value: f.fileKeys
+          .filter((k) => String(k.userId) === currentUserId)
+          .map((k) => ({
+            userId: k.userId,
+            publicKeyId: k.publicKeyId,
+            privateKeyEnc: k.privateKeyEnc,
+            tenantId: MOCK_TENANT_ID,
+            fileId,
+            createOn: keyCreatedOn(fileId, k.userId),
+          })),
+      };
+    },
+  };
+  roomsByPort.set(port, [access, ...(roomsByPort.get(port) ?? [])]);
 
   return [
     /**
@@ -984,25 +1118,16 @@ export const encryptedFilesHandlers = (
       `${apiBase}/files/:fileId(\\d+)/access`,
       ({ params, request }) => {
         const fileId = Number(params.fileId);
-        const f = files.get(fileId);
-        if (!f && withOtherRooms) return undefined;
+        if (!files.has(fileId) && withOtherRooms) return undefined;
         requests.push({
           method: "GET",
           url: new URL(request.url).pathname,
         });
-        if (!f) return errorResponse(403, `file ${fileId} not found`);
+        const own = access.readOwn(fileId);
+        if (!own.ok) return errorResponse(own.status, own.message);
         return okResponse({
           ...(opts.callerKeys ? { userKeys: opts.callerKeys } : {}),
-          fileKeys: f.fileKeys
-            .filter((k) => String(k.userId) === currentUserId)
-            .map((k) => ({
-              userId: k.userId,
-              publicKeyId: k.publicKeyId,
-              privateKeyEnc: k.privateKeyEnc,
-              tenantId: MOCK_TENANT_ID,
-              fileId,
-              createOn: keyCreatedOn(fileId, k.userId),
-            })),
+          fileKeys: own.value,
         });
       },
     ),
@@ -1048,76 +1173,96 @@ export const encryptedFilesHandlers = (
         if (!Array.isArray(body)) {
           return errorResponse(400, "The keys must be sent as an array");
         }
-        const f = files.get(fileId);
-        if (!f) return errorResponse(403, `file ${fileId} not found`);
-        if (!callerMayCreate) {
-          return errorResponse(
-            403,
-            "You don't have enough permission to perform the operation",
-          );
-        }
-        const activeKeyId =
-          recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
-        const forRecoveryKey = (k: EncryptedFileKey) =>
-          String(k.userId).toLowerCase() === activeKeyId;
-        const recoveryEntries = (body as EncryptedFileKey[]).filter(
-          forRecoveryKey,
-        );
-        if (
-          recoveryEntries.some(
-            (k) => !isRecoveryKeyWrapOf(k.privateKeyEnc, currentUserId),
-          )
-        ) {
-          return errorResponse(
-            400,
-            "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
-          );
-        }
-        const keys = (body as EncryptedFileKey[]).filter(
-          (k) => !forRecoveryKey(k),
-        );
-        const refused = (k: EncryptedFileKey) => {
-          const id = String(k.userId);
-          const covered = links.get(id);
-          return covered
-            ? covered.indexOf(fileId) === -1
-            : unreadableUsers.has(id) ||
-                id.toLowerCase() === recoveryKey?.id.toLowerCase();
-        };
-        const accepted = keys.filter((k) => !refused(k));
-        const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
-        // Two entries for one user collide on the (tenant, file, user) key;
-        // the mock refuses the whole write like the failed transaction.
-        const listed = new Set<string>();
-        for (const k of accepted) {
-          const uid = String(k.userId);
-          if (listed.has(uid)) {
-            return errorResponse(
-              403,
-              `duplicate DbFileKeys row for user ${uid} on file ${fileId}`,
-            );
-          }
-          listed.add(uid);
-        }
-        if (accepted.length > 0) {
-          f.fileKeys = [
-            ...f.fileKeys.filter((k) => !listed.has(String(k.userId))),
-            ...accepted,
-          ];
-          listed.forEach((uid) => createdOn.delete(`${fileId}:${uid}`));
-        }
-        const alreadyWrittenUserIds: string[] = [];
-        const recoveryEntry = recoveryEntries[recoveryEntries.length - 1];
-        if (recoveryEntry) {
-          if (f.fileKeys.some(forRecoveryKey)) {
-            alreadyWrittenUserIds.push(String(recoveryEntry.userId));
-          } else {
-            f.fileKeys = [...f.fileKeys, recoveryEntry];
-          }
-        }
-        return okResponse({ skippedUserIds, alreadyWrittenUserIds });
+        const written = access.write(fileId, body as EncryptedFileKey[]);
+        return written.ok
+          ? okResponse(written.value)
+          : errorResponse(written.status, written.message);
       },
     ),
+
+    /**
+     * Mirrors FilesControllerCommon.SetEncryptionInfoBatch (HttpPut
+     * "access", ../server at c44e9b52c4): 403 on SaaS; 400 for the whole call
+     * when the body is no list, has more than 200 items, an empty item, a
+     * file named twice or a file id that is no integer; then each file goes
+     * through the write for one file, in the room that holds it, and a
+     * refused file answers its status code and message in `error` of its
+     * item with both lists empty, without failing the others.
+     */
+    http.put(`${apiBase}/files/access`, async ({ request }) => {
+      const body = (await request.json().catch(() => undefined)) as unknown;
+      requests.push({ method: "PUT", url: new URL(request.url).pathname, body });
+      if (isSaasPort(port)) return errorResponse(403, SECURITY_MESSAGE);
+      const items = Array.isArray(body)
+        ? (body as Array<{ fileId?: unknown; keys?: unknown } | null>)
+        : null;
+      const fileIds = items?.map((item) => item?.fileId);
+      if (
+        !items ||
+        items.length > BATCH_LIMIT ||
+        items.some(
+          (item) =>
+            !item ||
+            !Number.isInteger(item.fileId) ||
+            !(item.keys == null || Array.isArray(item.keys)),
+        ) ||
+        new Set(fileIds).size !== items.length
+      ) {
+        return errorResponse(400, BATCH_REFUSAL("inDto"));
+      }
+      return okResponse(
+        items.map((item) => {
+          const fileId = item!.fileId as number;
+          const written = (roomOfFile(port, fileId) ?? access).write(
+            fileId,
+            (item!.keys ?? []) as EncryptedFileKey[],
+          );
+          return written.ok
+            ? { fileId, ...written.value }
+            : {
+                fileId,
+                skippedUserIds: [],
+                alreadyWrittenUserIds: [],
+                error: { statusCode: written.status, message: written.message },
+              };
+        }),
+      );
+    }),
+
+    /**
+     * Mirrors FilesControllerCommon.GetOwnEncryptionInfoBatch (HttpPost
+     * "access/own", ../server at c44e9b52c4): 403 on SaaS; 400 when
+     * `fileIds` is missing, holds an id that is no integer or more than 200
+     * ids once repeats are counted once; then one item per id, first
+     * occurrence first, with the caller's own entries in `fileKeys`, or the
+     * refusal of that file in `error` and no `fileKeys`.
+     */
+    http.post(`${apiBase}/files/access/own`, async ({ request }) => {
+      const body = (await request.json().catch(() => undefined)) as
+        | { fileIds?: unknown }
+        | undefined;
+      requests.push({ method: "POST", url: new URL(request.url).pathname, body });
+      if (isSaasPort(port)) return errorResponse(403, SECURITY_MESSAGE);
+      const requested = body?.fileIds;
+      if (
+        !Array.isArray(requested) ||
+        requested.some((id) => !Number.isInteger(id))
+      ) {
+        return errorResponse(400, BATCH_REFUSAL("FileIds"));
+      }
+      const fileIds = Array.from(new Set(requested as number[]));
+      if (fileIds.length > BATCH_LIMIT) {
+        return errorResponse(400, BATCH_REFUSAL("FileIds"));
+      }
+      return okResponse(
+        fileIds.map((fileId) => {
+          const own = (roomOfFile(port, fileId) ?? access).readOwn(fileId);
+          return own.ok
+            ? { fileId, fileKeys: own.value }
+            : { fileId, error: { statusCode: own.status, message: own.message } };
+        }),
+      );
+    }),
 
     /**
      * Mirrors SecurityController.GetEncryptionAccess ->

@@ -1531,6 +1531,29 @@ export async function setFileEncryptionKeys(
   };
 }
 
+/** File keys of several files of numeric id in one request (setEncryptionInfoBatch), at most 200. */
+export async function setFileEncryptionKeysBatch(
+  items: Array<{
+    fileId: number;
+    keys: Array<{ userId: string; publicKeyId: string; privateKeyEnc: string }>;
+  }>,
+) {
+  return ((await request({
+    method: "put",
+    url: "files/access",
+    data: items,
+  })) ?? []) as import("./types").TFileKeysBatchWritten[];
+}
+
+/** The caller's own file keys of several files of numeric id (getOwnEncryptionInfoBatch), at most 200. */
+export async function getOwnFileEncryptionKeysBatch(fileIds: number[]) {
+  return ((await request({
+    method: "post",
+    url: "files/access/own",
+    data: { fileIds },
+  })) ?? []) as import("./types").TOwnFileKeysBatch[];
+}
+
 /**
  * A new file in the folder with the given content, in one multipart request.
  * A same-named file gets a numbered title, nothing is overwritten.

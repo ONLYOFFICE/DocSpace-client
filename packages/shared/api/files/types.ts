@@ -109,6 +109,24 @@ export type TFileKeysWritten = {
   alreadyWrittenUserIds: string[];
 };
 
+/** `FileKeysBatchErrorDto`: the refusal of one file of a batch. */
+export type TFileKeysBatchError = { statusCode: number; message: string };
+
+/** `FileKeysBatchWrittenDto`, one item of the answer of a batch write. */
+export type TFileKeysBatchWritten = TFileKeysWritten & {
+  fileId: number;
+  /** Set when the file was refused; then nothing was stored for it. */
+  error?: TFileKeysBatchError;
+};
+
+/** `OwnFileKeysBatchDto`, one item of the answer of a batch read. */
+export type TOwnFileKeysBatch = {
+  fileId: number;
+  /** Absent when the file was refused. */
+  fileKeys?: TFileEncryptionInfo["fileKeys"];
+  error?: TFileKeysBatchError;
+};
+
 export type TFileViewAccessibility = {
   CanConvert: boolean;
   CoAuhtoring: boolean;

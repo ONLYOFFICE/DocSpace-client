@@ -166,6 +166,19 @@ Without an active key the id is checked as any recipient and skipped. The
 batch item's request schema is renamed `SetEncryptionInfoBatchItemRequest`;
 its JSON is unchanged.
 
+The batch routes got their logic in `d219d14ea1` and `6459886f51`, read
+in the source at `c44e9b52c4` of the local server branch before its push.
+`SetEncryptionInfoBatch` answers 403 on SaaS, then 400 for the whole call
+when the list is missing, has more than 200 items (`BatchLimit`), an empty
+item or a file named twice; it sends each file through
+`FileStorageService.SetEncryptionInfoAsync` and turns a refusal into the
+item's `error` (`ArgumentException` 400, `SecurityException` and
+`InvalidOperationException` 403) with both lists empty, and records one
+`RecoveryKeyWrapsStored` for the call. `GetOwnEncryptionInfoBatch` answers
+403 on SaaS, then 400 without `fileIds` or with more than 200 distinct ids,
+counts a repeated id once, and gives per file the caller's rows
+(`FileStorageService.GetOwnFileKeysAsync`) or the refusal in `error`.
+
 Every requirement of the `server-contract` delta traced to its symbol:
 "The files settings carry the recovery key of the portal" to
 `FilesSettingsDto.RecoveryKey`; "The portal owner creates the recovery key

@@ -599,7 +599,7 @@ The system SHALL name the section "Encrypted rooms" and a room of it an "encrypt
 - **WHEN** the English texts of the interface are searched for "private room"
 - **THEN** none is found
 
-#### Scenario: Address unchanged
+#### Scenario: Address of the list
 - **WHEN** the user opens the section from the sidebar
 - **THEN** the list opens at `/encrypted/filter`
 

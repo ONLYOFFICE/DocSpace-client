@@ -47,27 +47,27 @@ The private layout SHALL run the shell effects: the locks of the user's other pa
 - **THEN** no device-setup hint is shown until the list has loaded and contains no key for this device
 
 ### Requirement: Forgot passphrase and device setup link out to the client
-The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's keys-management profile page on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
+The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's profile encryption page (`/profile/encryption`) on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
 
 #### Scenario: Forgot passphrase
 - **WHEN** the user clicks the forgot link in the SDK passphrase modal
-- **THEN** the client's profile keys-management page opens in a new tab, its address carrying no opt-in parameter
+- **THEN** the client's profile encryption page opens in a new tab, its address carrying no opt-in parameter
 
 #### Scenario: No keys on this device
 - **WHEN** a user without an identity on this device enters a private room in the SDK
-- **THEN** a hint pointing to the client's keys-management page is shown
+- **THEN** a hint pointing to the client's encryption page is shown
 
 #### Scenario: Client not reachable
-- **WHEN** the keys-management page cannot be opened from the frame, the browser refusing the new tab
+- **WHEN** the encryption page cannot be opened from the frame, the browser refusing the new tab
 - **THEN** the hint explains that keys are managed in the DocSpace profile (Common:EncryptionKeysManagedInProfile) instead of opening a broken link
 
 #### Scenario: Link address
 - **WHEN** the forgot link, the device-setup hint or the reset link of the ghost-state toast is opened
-- **THEN** the page opened is the keys-management page on the origin the SDK is served from
+- **THEN** the page opened is the encryption page on the origin the SDK is served from
 
 #### Scenario: Reset link of the ghost-state toast
 - **WHEN** the user clicks the reset link of the ghost-state toast
-- **THEN** the toast closes and the keys-management page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
+- **THEN** the toast closes and the encryption page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
 
 ### Requirement: Encrypted file actions shared with the generic views
 The SDK SHALL provide encrypted download, zip download, copy, move and duplicate through a shared encrypted-actions context so the generic file views use the same handlers as the private pages. A selection of one encrypted file SHALL be saved as that file, as from its own menu; only two or more encrypted files are saved as a zip.

@@ -500,6 +500,20 @@ export function inspectWrap(wrappedBase64: string): {
   };
 }
 
+/**
+ * `inspectWrap` for the openers of version 2 wraps (members, links, link
+ * secrets): a blob of another version is refused before any lookup or decryption.
+ */
+export function inspectVersion2Wrap(
+  wrappedBase64: string,
+): ReturnType<typeof inspectWrap> {
+  const inspection = inspectWrap(wrappedBase64);
+  if (inspection.version !== VERSION_HPKE_WRAP) {
+    throw new UnsupportedVersionError(inspection.version, VERSION_HPKE_WRAP);
+  }
+  return inspection;
+}
+
 function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
   if (a.byteLength !== b.byteLength) return false;
   let diff = 0;

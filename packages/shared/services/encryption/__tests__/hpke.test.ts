@@ -602,6 +602,12 @@ describe("File key wrapped for the recovery key without a sender", () => {
     await expect(
       openAs(arrayBufferToBase64(badSuite)),
     ).rejects.toBeInstanceOf(UnsupportedSuiteError);
+
+    const futureVersion = bytes.slice();
+    futureVersion[4] = 0xff;
+    await expect(
+      openAs(arrayBufferToBase64(futureVersion)),
+    ).rejects.toBeInstanceOf(UnsupportedVersionError);
   });
 
   it("Version 2 blob offered as a recovery-key wrap", async () => {

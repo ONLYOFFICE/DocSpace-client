@@ -37,7 +37,7 @@
 // stored on the server is keyed by recipient userId; the sender userId is
 // embedded in the wrap blob and resolved against roomMemberKeys at unwrap.
 
-import { unwrapDEK, wrapDEK, inspectWrap } from "./hpke";
+import { unwrapDEK, wrapDEK, inspectVersion2Wrap } from "./hpke";
 import { wipeDek } from "./file-keys";
 import {
   AuthenticationError,
@@ -128,7 +128,7 @@ export async function unwrapDekForCurrentUser(params: {
     throw new NoAccessError(currentUserId);
   }
 
-  const inspection = inspectWrap(myEntry.privateKeyEnc);
+  const inspection = inspectVersion2Wrap(myEntry.privateKeyEnc);
   const senderUserId = inspection.senderUserId;
   const tofu = getTofuStore(currentUserId);
 

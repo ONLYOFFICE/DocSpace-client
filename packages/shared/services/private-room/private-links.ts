@@ -55,7 +55,7 @@ import {
 } from "../encryption/link-key";
 import type { IdentityKeyPair } from "../encryption/types";
 import { arrayBufferToBase64 } from "../encryption/utils";
-import { inspectWrap } from "../encryption/hpke";
+import { inspectVersion2Wrap } from "../encryption/hpke";
 import { requireUnlock, SecretStorage } from "../encryption/secret-storage";
 import { verifyMemberKey } from "./member-key-verification";
 import { loadRoomMemberKeys } from "./room-member-keys";
@@ -259,7 +259,7 @@ async function openOwnSecretWrap(
   const own = await findOwnKey(identity);
   if (!own || own.id !== linkSecretWrap.publicKeyId) return null;
 
-  const maker = inspectWrap(linkSecretWrap.wrap).senderUserId;
+  const maker = inspectVersion2Wrap(linkSecretWrap.wrap).senderUserId;
   const senders = sameUser(maker, userId)
     ? [{ userId, publicKey: own.publicKey }]
     : (await readVerifiedMemberKeys(item, userId, [maker])).flatMap((member) =>

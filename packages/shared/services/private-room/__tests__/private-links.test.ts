@@ -45,6 +45,7 @@ import {
   openLinkKey,
 } from "../../encryption/link-key";
 import { generateIdentityKeyPair } from "../../encryption/identity";
+import { wrapDekForRecoveryKey } from "../../encryption/hpke";
 import { arrayBufferToBase64 } from "../../encryption/utils";
 import {
   canManagePrivateLinks,
@@ -458,6 +459,33 @@ describe("The secret of a link is wrapped for those who manage links", () => {
     await expect(
       readPrivateLinkAddress(folder, link, USER_ID),
     ).rejects.toBeInstanceOf(PrivateLinkAddressError);
+  });
+
+  it("Version 3 blob offered as the secret of a link: UnsupportedVersionError before any key lookup", async () => {
+    const { identity, link } = await make();
+    await revokePrivateItemLink(folder, link);
+    const version3 = await wrapDekForRecoveryKey({
+      dek: new Uint8Array(32).fill(7),
+      makerUserId: "22222222-2222-4222-8222-222222222222",
+      recoveryPublicKey: identity.publicKey,
+      recoveryKeyId: USER_ID,
+      fileId: 1,
+    });
+    const offered = {
+      ...link,
+      sharedTo: {
+        ...link.sharedTo,
+        linkSecretWrap: { ...link.sharedTo.linkSecretWrap!, wrap: version3 },
+      },
+    } as TFileLink;
+    getRoomEncryptionKeys.mockClear();
+    verifyMemberKey.mockClear();
+
+    await expect(
+      readPrivateLinkAddress(folder, offered, USER_ID),
+    ).rejects.toBeInstanceOf(PrivateLinkAddressError);
+    expect(getRoomEncryptionKeys).not.toHaveBeenCalled();
+    expect(verifyMemberKey).not.toHaveBeenCalled();
   });
 
   describe("with another manager in the room", () => {

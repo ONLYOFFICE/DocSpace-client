@@ -39,8 +39,14 @@ import {
   AuthenticationError,
   InvalidFormatError,
   InvalidPassphraseError,
+  UnsupportedVersionError,
 } from "../errors";
-import { unwrapDEK, wrapDEK } from "../hpke";
+import {
+  inspectWrap,
+  unwrapDEK,
+  wrapDEK,
+  wrapDekForRecoveryKey,
+} from "../hpke";
 import { generateIdentityKeyPair, unlockWithPassphrase } from "../identity";
 import {
   createLinkKey,
@@ -360,6 +366,28 @@ describe("The secret of a link is wrapped for those who manage links", () => {
     const { open } = await setup();
 
     await expect(open({ linkId: OTHER_LINK_ID })).rejects.toThrow();
+  });
+
+  it("Secret of a link", async () => {
+    const { secret, wrap, open } = await setup();
+
+    expect(inspectWrap(wrap).version).toBe(2);
+    expect(await open()).toBe(secret);
+  });
+
+  it("Version 3 blob offered as the secret of a link: UnsupportedVersionError", async () => {
+    const { manager, open } = await setup();
+    const version3 = await wrapDekForRecoveryKey({
+      dek: new Uint8Array(32).fill(7),
+      makerUserId: CREATOR_ID,
+      recoveryPublicKey: manager.publicKey,
+      recoveryKeyId: MANAGER_ID,
+      fileId: 1,
+    });
+
+    await expect(open({ wrap: version3 })).rejects.toBeInstanceOf(
+      UnsupportedVersionError,
+    );
   });
 
   it("is shorter than the server takes", async () => {

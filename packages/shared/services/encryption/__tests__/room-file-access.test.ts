@@ -46,7 +46,9 @@ import {
   NoAccessError,
   AuthenticationError,
   KeyReplacedError,
+  UnsupportedVersionError,
 } from "../errors";
+import { inspectWrap, wrapDekForRecoveryKey } from "../hpke";
 import { getTofuStore, resetTofuStores } from "../tofu-store";
 import { type IdentityKeyPair, type ServerAccessKeyDto } from "../types";
 import { arrayBufferToBase64 } from "../utils";
@@ -119,6 +121,44 @@ describe("roomFileAccess wrap → unwrap → revoke roundtrip", () => {
       fileId: FILE_ID,
     });
     expect(out).toEqual(dek);
+  });
+
+  it("Wrap for a member", async () => {
+    for (const entry of fileKeys) {
+      expect(inspectWrap(entry.privateKeyEnc).version).toBe(2);
+    }
+    expect(
+      await unwrapDekForCurrentUser({
+        fileKeys,
+        roomMemberKeys,
+        currentUserId: BOB_ID,
+        currentIdentity: bob,
+        fileId: FILE_ID,
+      }),
+    ).toEqual(dek);
+  });
+
+  it("Version 3 blob offered as a member's wrap: UnsupportedVersionError", async () => {
+    const version3 = await wrapDekForRecoveryKey({
+      dek,
+      makerUserId: ALICE_ID,
+      recoveryPublicKey: bob.publicKey,
+      recoveryKeyId: BOB_ID,
+      fileId: FILE_ID,
+    });
+    const swapped = fileKeys.map((entry) =>
+      entry.userId === BOB_ID ? { ...entry, privateKeyEnc: version3 } : entry,
+    );
+
+    await expect(
+      unwrapDekForCurrentUser({
+        fileKeys: swapped,
+        roomMemberKeys,
+        currentUserId: BOB_ID,
+        currentIdentity: bob,
+        fileId: FILE_ID,
+      }),
+    ).rejects.toBeInstanceOf(UnsupportedVersionError);
   });
 
   it("Carol unwraps with her own identity", async () => {

@@ -44,7 +44,11 @@
 import { argon2id } from "hash-wasm";
 
 import { AuthenticationError, InvalidFormatError } from "./errors";
-import { inspectWrap, unwrapKeyForContext, wrapKeyForContext } from "./hpke";
+import {
+  inspectVersion2Wrap,
+  unwrapKeyForContext,
+  wrapKeyForContext,
+} from "./hpke";
 import {
   DEFAULT_ARGON2_PARAMS,
   generateIdentityKeyPair,
@@ -313,7 +317,7 @@ export async function unwrapLinkSecret(params: {
   recipientUserId: string;
   senders: ReadonlyArray<{ userId: string; publicKey: string }>;
 }): Promise<string> {
-  const maker = inspectWrap(params.wrap).senderUserId.toLowerCase();
+  const maker = inspectVersion2Wrap(params.wrap).senderUserId.toLowerCase();
   const candidates = params.senders.filter(
     (sender) => sender.userId.toLowerCase() === maker,
   );

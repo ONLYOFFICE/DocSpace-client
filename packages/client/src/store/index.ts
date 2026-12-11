@@ -83,6 +83,7 @@ import OformsStore from "./OformsStore";
 import AccessRightsStore from "./AccessRightsStore";
 import TableStore from "./TableStore";
 import CreateEditRoomStore from "./CreateEditRoomStore";
+import KnowledgeBaseFromRoomStore from "./KnowledgeBaseFromRoomStore";
 import PublicRoomStore from "./PublicRoomStore";
 
 import WebhooksStore from "./WebhooksStore";
@@ -391,6 +392,16 @@ const createEditRoomStore = new CreateEditRoomStore(
   oformsStore,
 );
 
+const knowledgeBaseFromRoomStore = new KnowledgeBaseFromRoomStore(
+  secondaryProgressDataStore,
+  dialogsStore,
+  currentQuotaStore,
+  settingsStore,
+  userStore,
+  createEditRoomStore,
+);
+contextOptionsStore.knowledgeBaseFromRoomStore = knowledgeBaseFromRoomStore;
+
 const webhooksStore = new WebhooksStore(settingsStore);
 // ImportAccountsStore takes two arguments; the dialogsStore historically
 // passed third was silently ignored.
@@ -472,6 +483,7 @@ const store = {
 
   accessRightsStore,
   createEditRoomStore,
+  knowledgeBaseFromRoomStore,
 
   webhooksStore,
   importAccountsStore,

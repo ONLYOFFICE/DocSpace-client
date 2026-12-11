@@ -73,8 +73,9 @@ const QUOTA_PER_ROOM_TOGGLE = '[data-testid="quota_room_button"]';
 const TOAST = '[data-testid="toast-content"]';
 
 /**
- * Every AI call the page made, by path - `ai/threads/list`, … - and the AI
- * projects list, which is a `files/rooms` read of the AI hub.
+ * Every AI call the page made, by path - `ai/threads/list`, … - the AI
+ * projects list, which is a `files/rooms` read of the AI hub, and the routes
+ * of a knowledge base made from a room.
  */
 const trackAiCalls = (page: Page) => {
   const calls = new Set<string>();
@@ -88,6 +89,11 @@ const trackAiCalls = (page: Page) => {
     const path = pathname.slice(pathname.indexOf(marker) + marker.length);
 
     if (path.startsWith("ai/")) calls.add(`${request.method()} ${path}`);
+    // The status of a knowledge base made from a room is behind the same
+    // `[AiFeature]` gate.
+    if (path.startsWith("files/rooms/knowledgebase/")) {
+      calls.add(`${request.method()} ${path}`);
+    }
     if (path === "files/rooms" && searchParams.get("searchArea") === "AiHub") {
       calls.add(`${request.method()} ${path}?searchArea=AiHub`);
     }
@@ -175,5 +181,9 @@ test.describe("Portal with AI services switched on", () => {
       [...aiCalls],
       "the AI projects list was not requested with AI services on",
     ).toContain("GET files/rooms?searchArea=AiHub");
+    expect(
+      [...aiCalls],
+      "the status of a knowledge base made from a room was not read on boot",
+    ).toContain("GET files/rooms/knowledgebase/status");
   });
 });

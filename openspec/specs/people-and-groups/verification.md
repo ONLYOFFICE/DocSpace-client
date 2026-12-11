@@ -29,7 +29,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Members, with storage where shown; guests, without inviter for a Room admin; groups | `packages/client/src/pages/Home/Section/Filter/__tests__/useContacts.options.test.tsx:110, 114, 118, 127, 135` | UNIT-CONFIRMED |
 | **Filtering the lists** | | |
 | Members on SaaS and on a server installation, storage with a default quota; guests; no inviter or disabled status for a Room admin; groups | `packages/client/src/pages/Home/Section/Filter/__tests__/useContacts.options.test.tsx:145, 155, 159, 168, 176, 186` | UNIT-CONFIRMED |
-| Groups selector opens from Group → Other, picks by keyboard, Escape returns, cross clears | `people-filter-groups-selector.spec.ts:113, 142, 182, 196, 222` | E2E-CONFIRMED |
+| Groups selector opens from Group → Other, picks by keyboard, Escape returns, cross clears | `people-filter-groups-selector.spec.ts:117, 146, 186, 200, 226` | E2E-CONFIRMED |
 | Filtered lists on the server | `server`, "Filtered people lists"; "Listing and filtering groups" | SERVER-SPEC |
 | **Changing an account's type** | | |
 | Same type ignored; raising confirmed without asking the server; lowering to User or Guest asks it and runs as a reassignment; several accounts; no reassignment from Guest | `packages/client/src/store/contacts/__tests__/UsersStore.changeType.test.ts:99, 109, 127, 147, 155, 171` | UNIT-CONFIRMED |
@@ -63,7 +63,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Account fields, type selector when allowed | `packages/client/src/pages/Home/InfoPanel/Body/views/Users/index.tsx:173-310` | CODE-ONLY |
 | Group head, members count, LDAP mark | `packages/client/src/pages/Home/InfoPanel/Body/views/Groups/` | CODE-ONLY |
 | **Changing the type on a phone** | | |
-| Row stays in place; every type described; no scroll | `contacts-change-type-mobile.spec.ts:131, 155, 183, 193` | E2E-CONFIRMED |
+| Row stays in place; every type described; no scroll | `contacts-change-type-mobile.spec.ts:135, 159, 187, 197` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

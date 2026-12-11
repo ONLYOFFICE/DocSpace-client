@@ -44,7 +44,11 @@ import {
   webPluginsUpdateHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_SDK_URL = "/developer-tools/plugin-sdk";
 const INTEGRATION_PLUGINS_URL = "/portal-settings/integration/plugins";

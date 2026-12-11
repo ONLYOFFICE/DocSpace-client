@@ -18,36 +18,36 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Claim | Source | Status |
 |---|---|---|
 | **When list hotkeys act** | | |
-| Nothing under the delete confirmation; Esc closes the Shift+C menu and keeps the selection | `hk:345, 364` | E2E-CONFIRMED |
+| Nothing under the delete confirmation; Esc closes the Shift+C menu and keeps the selection | `hk:369, 388` | E2E-CONFIRMED |
 | Keys owned by the focused control; context menu detection | `hkt:69-132` | UNIT-CONFIRMED |
 | Not while loading, with a dialog, a context menu or the media viewer, or in a text field | `whk:137-148` | CODE-ONLY |
 | **Selecting with the keyboard** | | |
-| Arrows and j/k; Ctrl+A, Esc and Shift+N; caret kept after Esc; ranges from the caret; Ctrl+arrows; non-Latin layout | `hk:201, 218, 236, 252, 267, 280, 293, 312` | E2E-CONFIRMED |
-| Grid steps in tiles, after the info panel narrows it and after a resize; caret after deleting its folder | `hk:480, 499, 522, 540, 566` | E2E-CONFIRMED |
+| Arrows and j/k; Ctrl+A, Esc and Shift+N; caret kept after Esc; ranges from the caret; Ctrl+arrows; non-Latin layout | `hk:225, 242, 260, 276, 291, 304, 317, 336` | E2E-CONFIRMED |
+| Grid steps in tiles, after the info panel narrows it and after a resize; caret after deleting its folder | `hk:504, 523, 546, 564, 590` | E2E-CONFIRMED |
 | Layout-independent letters | `packages/shared/utils/getHotkeyLetter.test.ts:41` | UNIT-CONFIRMED |
 | `x`, Enter and Backspace | `whk:265-316, 370` | CODE-ONLY |
 | **Action hotkeys** | | |
-| F2 rename; V switches the view; Ctrl+/ opens the panel; Shift+D whichever key is released first | `hk:396, 405, 413, 421, 434` | E2E-CONFIRMED |
+| F2 rename; V switches the view; Ctrl+/ opens the panel; Shift+D whichever key is released first | `hk:420, 429, 437, 445, 458` | E2E-CONFIRMED |
 | Personal files of an SDK frame: j/k on a non-Latin layout; Shift+D whichever key is released first; a held Shift+F opens one New folder dialog and types nothing | `packages/sdk/__tests__/e2e/personal-files/hotkeys.spec.ts:62, 99, 110, 121` | E2E-CONFIRMED |
 | Shift+U and Shift+I open the pickers | `packages/client/src/HOCs/__tests__/withHotkeys.upload.test.tsx:115, 124, 133, 184` | UNIT-CONFIRMED |
 | Create hotkeys blocked in the flat AI source rooms, left to the Create right elsewhere | `hkt:187, 192` | UNIT-CONFIRMED |
 | Folders without actions, guests, Shift+R in Rooms and Forms, Alt+Shift+O, Ctrl+I | `whk:156-200, 408-441, 518` | CODE-ONLY |
 | **Deleting with the keyboard** | | |
-| Confirmation and Esc to cancel | `hk:379` | E2E-CONFIRMED |
+| Confirmation and Esc to cancel | `hk:403` | E2E-CONFIRMED |
 | Deleted at once when the confirmation is off | `packages/client/src/HOCs/__tests__/withHotkeys.upload.test.tsx:223, 230` | UNIT-CONFIRMED |
 | Archive in Rooms, delete in Archive, unfavorite in Favorites, nothing in Recent | `whk:444-480` | CODE-ONLY |
 | **Clipboard** | | |
-| Cut into the same folder does nothing; copy into it checks conflicts | `hk:451, 465` | E2E-CONFIRMED |
+| Cut into the same folder does nothing; copy into it checks conflicts | `hk:475, 489` | E2E-CONFIRMED |
 | Paste ignored without the right; transfer between ordinary folders | `packages/client/src/store/__tests__/HotkeyStore.clipboard.test.ts:361, 373, 394` | UNIT-CONFIRMED |
 | System files pasted are uploaded; Ctrl+Shift+C copies the rows as text | `whk:246-256, 543-555` | CODE-ONLY |
 | **Focus in the list** | | |
 | Arrows move the focus; Tab through the row and out; Shift+Tab; return to the caret; restored focus; dialog gives it back; selection kept; Tab selects a row; hotkeys on the row name; tiles; Shift+F10; group menu; click; page load; rooms | `flk:172-607` | E2E-CONFIRMED |
 | Focus taken off a row button and given to the list | `hkt:156-175` | UNIT-CONFIRMED |
 | **Reaching the page by Tab** | | |
-| Visible stops, reachability, reverse order, collapsed sections, search, filter panel, room menu, sorting, view switch, sidebar collapse, group tabs | `kn:225, 237, 275, 308, 336, 350, 369, 398, 412, 431, 441, 473` | E2E-CONFIRMED |
+| Visible stops, reachability, reverse order, collapsed sections, search, filter panel, room menu, sorting, view switch, sidebar collapse, group tabs | `kn:229, 241, 279, 312, 340, 354, 373, 402, 416, 435, 445, 477` | E2E-CONFIRMED |
 | **Contacts hotkeys** | | |
-| People: moving, Ctrl+A, Esc and Shift+N, ranges, nothing under the menu, copy with and without a selection | `chk:123, 140, 156, 168, 178, 194, 202` | E2E-CONFIRMED |
-| Groups: the same keys | `chk:229, 237, 245, 259, 271, 287` | E2E-CONFIRMED |
+| People: moving, Ctrl+A, Esc and Shift+N, ranges, nothing under the menu, copy with and without a selection | `chk:127, 144, 160, 172, 182, 198, 206` | E2E-CONFIRMED |
+| Groups: the same keys | `chk:233, 241, 249, 263, 275, 291` | E2E-CONFIRMED |
 
 ## Left out of the spec
 

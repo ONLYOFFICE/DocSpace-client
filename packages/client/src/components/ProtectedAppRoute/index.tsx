@@ -50,7 +50,7 @@ type ProtectedAppRouteProps = {
   isAppsLoaded: boolean;
   isAppsLoadFailed: boolean;
   ensureAppsLoaded: () => void;
-  canManageApps: boolean;
+  isDecidedByList: (id: string) => boolean;
   isGuest: boolean;
   children: React.ReactNode;
 };
@@ -66,7 +66,7 @@ const ProtectedAppRoute = ({
   isAppsLoaded,
   isAppsLoadFailed,
   ensureAppsLoaded,
-  canManageApps,
+  isDecidedByList,
   isGuest,
   children,
 }: ProtectedAppRouteProps) => {
@@ -76,12 +76,13 @@ const ProtectedAppRoute = ({
     ensureAppsLoaded();
   }, [ensureAppsLoaded]);
 
-  // `isInstalled` is optimistic until the list arrives, so a route that can
-  // actually be switched off (standalone) has to wait for the real answer -
-  // but not past a failed load, which would leave the section blank for good.
-  if (canManageApps && !isAppsLoaded && !isAppsLoadFailed) return null;
-
   const appIds = Array.isArray(appId) ? appId : [appId];
+
+  // `isInstalled` is optimistic until the list arrives, so a route whose app
+  // the list decides has to wait for the real answer - but not past a failed
+  // load, which would leave the section blank for good.
+  if (appIds.some(isDecidedByList) && !isAppsLoaded && !isAppsLoadFailed)
+    return null;
 
   if (isGuest && appIds.every((id) => GUEST_RESTRICTED_APPS.has(id)))
     return <Navigate to="/dashboard" replace />;
@@ -106,6 +107,6 @@ export default inject<TStore>(({ appsStore, userStore }) => ({
   isAppsLoaded: appsStore.isLoaded,
   isAppsLoadFailed: appsStore.isLoadFailed,
   ensureAppsLoaded: appsStore.ensureLoaded,
-  canManageApps: appsStore.canManageApps,
+  isDecidedByList: appsStore.isDecidedByList,
   isGuest: userStore.user?.isVisitor ?? false,
 }))(observer(ProtectedAppRoute));

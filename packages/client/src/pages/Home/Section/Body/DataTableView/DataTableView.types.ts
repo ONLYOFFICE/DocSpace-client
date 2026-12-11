@@ -78,6 +78,8 @@ export type TFilesColumnsOptions = {
   indexColumnSize: number;
   /** The rows are being reordered: no resizing, column settings or row menus. */
   isIndexEditingMode: boolean;
+  /** Reordering in a table too narrow for its columns, which draws Name alone. */
+  compact?: boolean;
   /** The portal shows storage, so the rooms lists have a Storage column. */
   showStorageInfo: boolean;
   /** Rooms have a default quota: Storage reads "Storage and quota". */

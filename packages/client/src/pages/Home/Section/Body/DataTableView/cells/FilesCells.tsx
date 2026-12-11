@@ -195,9 +195,15 @@ const NameContent = ({
   return (
     <>
       <DataTableRowCheckbox
-        className={classNames(styles.selection, {
-          [styles.indexedSelection]: row.isIndexing,
-        })}
+        // The row's click handler and the selection frame leave this class
+        // alone, as they did the old checkbox, so a click on it only ticks it.
+        className={classNames(
+          styles.selection,
+          "table-container_row-checkbox",
+          {
+            [styles.indexedSelection]: row.isIndexing,
+          },
+        )}
         icon={row.element}
         checked={row.checked}
         loading={row.inProgress}

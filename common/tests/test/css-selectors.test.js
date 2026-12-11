@@ -70,8 +70,9 @@ const excludedSegments = new Set([
 const isExcluded = (relPath) =>
   relPath.split("/").some((segment) => excludedSegments.has(segment));
 const stylePattern = /\.(scss|css)$/;
-// Any operator: `*=`, `^=`, `$=`, `~=`, `|=` or a plain `=`.
-const slowSelector = /\[\s*(?:class|style)\s*[~|^$*]?=/;
+// Any operator: `*=`, `^=`, `$=`, `~=`, `|=` or a plain `=`; or none, as in
+// `[style]` and `:not([class])`; in any case.
+const slowSelector = /\[\s*(?:class|style)\s*(?:[~|^$*]?=|\])/i;
 const toRelPath = (filePath) =>
   path.relative(BASE_DIR, filePath).split(path.sep).join("/");
 
@@ -150,7 +151,11 @@ describe("CSS selector Tests", () => {
     expect(matches('.a [class*="x"] {}')).toBe(true);
     expect(matches('.a:has([style*="display: none"]) {}')).toBe(true);
     expect(matches(".a [ class = 'x' ] {}")).toBe(true);
+    expect(matches(".a [style] {}")).toBe(true);
+    expect(matches(".a :not([class]) {}")).toBe(true);
+    expect(matches('.a [CLASS*="x"] {}')).toBe(true);
     expect(matches('.a [data-class*="x"] {}')).toBe(false);
+    expect(matches('.a [classname="x"] {}')).toBe(false);
     expect(matches(".a [data-row-focus] {}")).toBe(false);
     expect(matches('// never [class*="x"]')).toBe(false);
     expect(matches('/* nor [style*="x"] */ .a {}')).toBe(false);

@@ -374,6 +374,13 @@ describe("VDR columns", () => {
     expect(
       classes(vdrOptions({ isIndexEditingMode: true, flags: {} })).Name,
     ).toBe("table-container_file-name-cell index-buttons-name");
+    // So they do in a compact table, which draws no column after Name.
+    expect(
+      classes(vdrOptions({ isIndexEditingMode: true, compact: true })),
+    ).toEqual({
+      Index: "table-container_index-cell",
+      Name: "table-container_file-name-cell index-buttons-name",
+    });
   });
 
   it("put the order first in the visible-columns record", () => {

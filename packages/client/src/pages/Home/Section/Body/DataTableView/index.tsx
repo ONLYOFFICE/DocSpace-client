@@ -39,6 +39,7 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
@@ -127,6 +128,7 @@ type InjectedProps = {
   showStorageInfo: boolean;
   isDefaultRoomsQuotaSet: boolean;
   isArchiveFolder: boolean;
+  isIndexedFolder: boolean;
   isExternalShareRestricted: boolean;
   blockExistingLinksOnRestrict: boolean;
 };
@@ -176,6 +178,7 @@ const DataTableView = ({
   showStorageInfo,
   isDefaultRoomsQuotaSet,
   isArchiveFolder,
+  isIndexedFolder,
   isExternalShareRestricted,
   blockExistingLinksOnRestrict,
 }: InjectedProps) => {
@@ -209,6 +212,11 @@ const DataTableView = ({
     [flagsKey],
   );
 
+  // Only the reorder arrows read it, so the columns are not rebuilt when the
+  // table turns compact outside reordering.
+  const [isCompact, setIsCompact] = useState(false);
+  const compact = isIndexEditingMode && isCompact;
+
   const options: TFilesColumnsOptions = useMemo(
     () => ({
       t,
@@ -219,6 +227,7 @@ const DataTableView = ({
       showSettings,
       indexColumnSize,
       isIndexEditingMode,
+      compact,
       showStorageInfo,
       isDefaultRoomsQuotaSet,
       isArchiveFolder,
@@ -233,6 +242,7 @@ const DataTableView = ({
       showSettings,
       indexColumnSize,
       isIndexEditingMode,
+      compact,
       showStorageInfo,
       isDefaultRoomsQuotaSet,
       isArchiveFolder,
@@ -393,9 +403,12 @@ const DataTableView = ({
         columns={columns}
         rows={rows}
         getRowKey={getRowKey}
-        sort={sort}
-        onSortChange={onSortChange}
+        // An indexed folder keeps its own order wherever it is shown, a
+        // shared one included, so its header sorts nothing, as the old one.
+        sort={isIndexedFolder ? undefined : sort}
+        onSortChange={isIndexedFolder ? undefined : onSortChange}
         onColumnVisibilityChange={onColumnVisibilityChange}
+        onCompactChange={setIsCompact}
         widthStorage={widthStorage}
         renderRow={renderRow}
         virtualize={VIRTUALIZE}
@@ -486,6 +499,7 @@ export default inject<TStore>(
       showStorageInfo: currentQuotaStore.showStorageInfo,
       isDefaultRoomsQuotaSet: currentQuotaStore.isDefaultRoomsQuotaSet,
       isArchiveFolder: !!treeFoldersStore.isArchiveFolder,
+      isIndexedFolder: !!selectedFolderStore.isIndexedFolder,
       isExternalShareRestricted:
         !!filesSettingsStore.isExternalShareRestricted &&
         !!filesSettingsStore.externalShareApplyToRooms,

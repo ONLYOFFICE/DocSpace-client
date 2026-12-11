@@ -174,8 +174,11 @@ export const getFilesColumns = (
     section.cellTestId(part, index);
 
   const sectionColumns = columnsOf(section, options);
-  // Never Name, as in the old rows; in compact the column is not drawn anyway.
-  const lastId = sectionColumns.findLast((column) => flags[column.id])?.id;
+  // Never Name, as in the old rows. In compact no column after Name is drawn,
+  // so Name is last and carries the reorder arrows.
+  const lastId = options.compact
+    ? undefined
+    : sectionColumns.findLast((column) => flags[column.id])?.id;
 
   // While the rows are reordered the old header ignored drags on its handles.
   const resizable = !isIndexEditingMode;

@@ -90,7 +90,6 @@ import CatalogSkillSetsReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.skil
 import CatalogKnowledgeReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.knowledge-bases.react.svg?url";
 import ClearTrashReactSvgUrl from "PUBLIC_DIR/images/clear.trash.react.svg?url";
 import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
-import BetaBadge from "SRC_DIR/components/BetaBadgeWrapper";
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
 import {
   buildFolderUrl,
@@ -787,42 +786,24 @@ const ClientArticleSidebar = ({
 
     // Spec: private-rooms/sidebar-section, "New-items counter on the section item"
     if (roomsFolder && privateRoomsSectionAvailable) {
-      const privateNewCount = newCount(privateRoomsFolder);
-      const betaBadge = (
-        <BetaBadge
-          place="right-start"
-          title={t("Common:PrivateRoomsBetaTitle")}
-          description={t("Common:PrivateRoomsBetaDescription")}
-          dataTestId="private_rooms_beta_badge"
-        />
-      );
-
       mainItems.push({
         id: "private-rooms",
         label: t("Common:Private"),
         icon: CatalogPrivateReactSvgUrl,
-        ...nav(searchAreaUrl("/private/filter", RoomSearchArea.PrivateRooms)),
-        ...(privateRoomsFolder && privateNewCount > 0
-          ? {
-              showBadge: true,
-              badgeComponent: (
-                <>
-                  <NewFilesBadge
-                    newFilesCount={privateNewCount}
-                    folderId={panelFolderId(privateRoomsFolder)}
-                  />
-                  {betaBadge}
-                </>
-              ),
-            }
-          : { badgeComponent: betaBadge }),
+        ...nav(searchAreaUrl("/encrypted/filter", RoomSearchArea.PrivateRooms)),
+        ...(privateRoomsFolder
+          ? sectionBadge(
+              panelFolderId(privateRoomsFolder),
+              newCount(privateRoomsFolder),
+            )
+          : {}),
         children: [
           {
             id: "private-rooms-archive",
             label: t("Common:Archive"),
             icon: getCatalogIconUrlByType(FolderType.Archive),
             ...nav(
-              searchAreaUrl("/private/archived/filter", RoomSearchArea.Archive),
+              searchAreaUrl("/encrypted/archived/filter", RoomSearchArea.Archive),
             ),
           },
         ],

@@ -81,13 +81,35 @@ import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import { mayHoldEncryptionKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   getEncryptedFileWithheld,
+  getEncryptedOpenRefusal,
   PRIVATE_FOLDER_WITHHELD,
   PRIVATE_ROOM_WITHHELD,
   withheldMenuKeys,
   type TPrivateMenuIntent,
 } from "@docspace/shared/services/private-room/private-menu-rules";
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 
 type TPrivateMenuKeys = Partial<Record<TPrivateMenuIntent, readonly string[]>>;
+
+// Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+const PRIVATE_ITEM_LINK_KEYS = new Set([
+  "sharing-settings",
+  "copy-shared-link",
+  "manage-links",
+]);
+
+/** The keys withheld for an entry of a private room, but its links for who manages them. */
+const withheldForEntry = (
+  keys: string[],
+  item: { externalLinksCount?: number; rootFolderType?: FolderType },
+  portalAllowsLinks: boolean | undefined,
+) =>
+  managesPrivateItemLinks(item, portalAllowsLinks)
+    ? keys.filter((key) => !PRIVATE_ITEM_LINK_KEYS.has(key))
+    : keys;
 
 /** The file menu keys of the intents a private room withholds. */
 const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
@@ -573,16 +595,23 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["move-to"]);
     }
 
-    if (!canCopy && !isEncrypted) {
+    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me offers no copy"
+    const isLinkEntry =
+      isEncrypted && !!deps.treeFoldersStore.isSharedWithMeFolder;
+
+    if ((!canCopy && !isEncrypted) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["copy-to"]);
     }
 
     // Spec: private-rooms/file-operations, "Duplicate of an encrypted file follows the move right"
-    if (!canDuplicate && !(isEncrypted && canMove)) {
+    if ((!canDuplicate && !(isEncrypted && canMove)) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["duplicate"]);
     }
 
-    if (!canMove && !canCopy && !canDuplicate && !isEncrypted) {
+    if (
+      (!canMove && !canCopy && !canDuplicate && !isEncrypted) ||
+      (isLinkEntry && !canMove)
+    ) {
       fileOptions = removeOptions(fileOptions, ["move"]);
     }
 
@@ -654,12 +683,20 @@ export const buildContextOptions = (
       const userKeys = deps.userStore?.encryptionKeys;
       fileOptions = removeOptions(
         fileOptions,
-        withheldMenuKeys(
-          getEncryptedFileWithheld({
-            mustConvert,
-            hasKeys: mayHoldEncryptionKey(userKeys),
-          }),
-          PRIVATE_FILE_MENU_KEYS,
+        withheldForEntry(
+          withheldMenuKeys(
+            getEncryptedFileWithheld({
+              notOpenable:
+                getEncryptedOpenRefusal(
+                  item,
+                  deps.filesSettingsStore?.extsWebEncrypt,
+                ) !== null,
+              hasKeys: mayHoldEncryptionKey(userKeys),
+            }),
+            PRIVATE_FILE_MENU_KEYS,
+          ),
+          item,
+          deps.filesSettingsStore?.privateRoomLinks,
         ),
       );
 
@@ -853,6 +890,7 @@ export const buildContextOptions = (
       "save-as-template",
       "separator1",
       "duplicate-room",
+      "create-knowledge-base",
       "download",
       "download-encrypted",
       "change-room-owner",
@@ -894,9 +932,22 @@ export const buildContextOptions = (
     }
 
     if (item.private) {
+      // Spec: private-rooms/room-membership, "No public sharing for private rooms":
+      // the external link of the room stays for who manages its links.
+      const managesLinks = canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        deps.filesSettingsStore?.privateRoomLinks,
+      );
       roomOptions = removeOptions(
         roomOptions,
-        withheldMenuKeys(PRIVATE_ROOM_WITHHELD, PRIVATE_ROOM_MENU_KEYS),
+        withheldMenuKeys(
+          new Set(
+            Array.from(PRIVATE_ROOM_WITHHELD).filter(
+              (intent) => intent !== "external-link" || !managesLinks,
+            ),
+          ),
+          PRIVATE_ROOM_MENU_KEYS,
+        ),
       );
     }
 
@@ -971,6 +1022,22 @@ export const buildContextOptions = (
 
     if (!canDuplicate) {
       roomOptions = removeOptions(roomOptions, ["duplicate-room"]);
+    }
+
+    // Spec: knowledge-base-from-room, "Where the action is offered": the
+    // server decides who may make a knowledge base from the room and reports
+    // it as a right of the room. "Rooms that are never a source" are left
+    // out whatever that right says.
+    if (
+      !item.security?.CreateKnowledgeBase ||
+      item.private ||
+      item.providerKey ||
+      isArchiveFolder ||
+      item.rootFolderType !== FolderType.Rooms ||
+      isAiHubRoom ||
+      isAiProject
+    ) {
+      roomOptions = removeOptions(roomOptions, ["create-knowledge-base"]);
     }
 
     if (!canDownload) {
@@ -1190,7 +1257,11 @@ export const buildContextOptions = (
   if (isPrivacyFolder || item.private) {
     folderOptions = removeOptions(
       folderOptions,
-      withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+      withheldForEntry(
+        withheldMenuKeys(PRIVATE_FOLDER_WITHHELD, PRIVATE_FOLDER_MENU_KEYS),
+        item,
+        deps.filesSettingsStore?.privateRoomLinks,
+      ),
     );
 
     if (!canMove) {

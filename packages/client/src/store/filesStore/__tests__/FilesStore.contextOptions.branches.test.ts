@@ -201,6 +201,38 @@ const storeReadingMove = () =>
     },
   });
 
+describe("getFilesContextOptions — An encrypted file in Shared with me offers no copy", () => {
+  // The server answers no copy or move right on a file the user reached through a link.
+  const linkEntry = (): TItem =>
+    encryptedRoomFile({ Move: false, Copy: false, Duplicate: false });
+
+  it("Encrypted file in Shared with me", () => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isSharedWithMeFolder: true },
+      accessRightsStore: {
+        canMoveItems: (item: { security?: { Move?: boolean } }) =>
+          !!item.security?.Move,
+      },
+    });
+    const opts = store.getFilesContextOptions(linkEntry());
+
+    expect(opts).not.toContain("copy-to");
+    expect(opts).not.toContain("duplicate");
+    expect(opts).not.toContain("move");
+    expect(opts).toContain("download-encrypted");
+  });
+
+  it("Encrypted file in its private room", () => {
+    const store = storeReadingMove();
+    const opts = store.getFilesContextOptions(
+      encryptedRoomFile({ Move: true }),
+    );
+
+    expect(opts).toContain("copy-to");
+    expect(opts).toContain("duplicate");
+  });
+});
+
 describe("getFilesContextOptions — Duplicate of an encrypted file", () => {
   it("Duplicate offered for an encrypted file", () => {
     const store = storeReadingMove();
@@ -345,7 +377,21 @@ describe("getFilesContextOptions — encrypted file that needs conversion", () =
     expect(opts).toContain("download-encrypted");
   });
 
-  it("still offers to open an encrypted file that needs no conversion", () => {
+  it("Menu of a file of a format outside the list", () => {
+    const opts = withKeys().getFilesContextOptions({
+      ...encryptedFile(),
+      title: "Form.docxf",
+      fileExst: ".docxf",
+    } as unknown as TItem);
+
+    for (const option of openable) {
+      expect(opts).not.toContain(option);
+    }
+    expect(opts).toContain("download");
+    expect(opts).toContain("download-encrypted");
+  });
+
+  it("Format of the list", () => {
     const opts = withKeys().getFilesContextOptions(encryptedFile());
 
     expect(opts).toContain("edit");
@@ -635,5 +681,102 @@ describe("getFilesContextOptions — room-level operations of a private room", (
       expect(opts).not.toContain(option);
     }
     expect(opts).toContain("download");
+  });
+});
+
+// Spec: knowledge-base-from-room (change create-knowledge-base-from-room).
+describe("getFilesContextOptions - a knowledge base made from a room", () => {
+  const KEY = "create-knowledge-base";
+  const room = (over: Record<string, unknown> = {}) =>
+    ({
+      id: 7,
+      title: "Room",
+      roomType: RoomsType.CustomRoom,
+      rootFolderType: FolderType.Rooms,
+      private: false,
+      security: {
+        Read: true,
+        Download: true,
+        Duplicate: true,
+        EditRoom: true,
+        CreateKnowledgeBase: true,
+      },
+      viewAccessibility: {},
+      ...over,
+    }) as unknown as TItem;
+  const options = (item: TItem) => {
+    const store = createTestFilesStore();
+    store.dialogsStore = { roomGroups: [] } as never;
+    return store.getFilesContextOptions(item);
+  };
+
+  describe("Where the action is offered", () => {
+    it.each([
+      ["Custom", RoomsType.CustomRoom],
+      ["Collaboration", RoomsType.EditingRoom],
+      ["Public", RoomsType.PublicRoom],
+      ["Form filling", RoomsType.FormRoom],
+      ["Virtual Data", RoomsType.VirtualDataRoom],
+    ])("A room admin on a %s room", (_, roomType) => {
+      const opts = options(room({ roomType }));
+
+      expect(opts).toContain(KEY);
+      expect(opts.indexOf(KEY)).toBe(opts.indexOf("duplicate-room") + 1);
+    });
+
+    it("The right is absent", () => {
+      const withRight = options(room());
+      const without = options(
+        room({ security: { ...room().security, CreateKnowledgeBase: false } }),
+      );
+
+      expect(without).not.toContain(KEY);
+      expect(without).toEqual(withRight.filter((key) => key !== KEY));
+    });
+
+    it("The right is not worked out from the room when the server sends none", () => {
+      const { CreateKnowledgeBase: _, ...security } = room().security as Record<
+        string,
+        boolean
+      >;
+
+      expect(options(room({ security }))).not.toContain(KEY);
+    });
+  });
+
+  describe("Rooms that are never a source", () => {
+    it.each([
+      ["A private room", { private: true }],
+      ["A room kept in a third-party storage", { providerKey: "Box" }],
+      ["An archived room", { rootFolderType: FolderType.Archive }],
+      ["A room template", { rootFolderType: FolderType.RoomTemplates }],
+      [
+        "A knowledge base",
+        { roomType: RoomsType.KnowledgeRoom, rootFolderType: FolderType.AiHub },
+      ],
+      [
+        "A skill set",
+        {
+          roomType: RoomsType.InstructionsRoom,
+          rootFolderType: FolderType.AiHub,
+        },
+      ],
+      ["An agent", { roomType: RoomsType.AiProjectRoom }],
+    ])("%s", (_, over) => {
+      // The right is sent as true on purpose: these rooms are left out
+      // whatever the server says.
+      expect(options(room(over))).not.toContain(KEY);
+    });
+
+    it("A knowledge base keeps Duplicate", () => {
+      const opts = options(
+        room({
+          roomType: RoomsType.KnowledgeRoom,
+          rootFolderType: FolderType.AiHub,
+        }),
+      );
+
+      expect(opts).toContain("duplicate-room");
+    });
   });
 });

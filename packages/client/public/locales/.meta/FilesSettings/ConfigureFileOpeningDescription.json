@@ -3,7 +3,7 @@
   "content": "Choose how you want to open office files when handling them in a mobile browser.",
   "content_en_sha1_hash": "acc1237f86b4ea18458b6f32e001e94583240958",
   "created_at": "2026-12-01T10:23:22.131Z",
-  "updated_at": "2026-12-01T10:23:40.161Z",
+  "updated_at": "2026-12-02T16:00:45.733Z",
   "comment": {
     "text": "Description under the 'Configure file opening' heading in the File management tab of the user's own profile; addresses the user directly ('you'), since this personal setting applies only to them, unlike the admin setting for all users.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/DeepLinkSetting.tsx",
-      "line_number": 113,
+      "line_number": 134,
       "context": ">\n <Text lineHeight=\"20px\" fontWeight={600}>\n {t(\"Common:ConfigureFileOpening\")}\n </Text>\n <Text className={styles.description}>\n {t(\"FilesSettings:ConfigureFileOpeningDescription\")}\n </Text>\n <RadioButtonGroup\n className={styles.radioGroup}\n orientation=\"vertical\"\n spacing=\"8px\"",
       "module": "/packages/client"
     }

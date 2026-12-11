@@ -228,8 +228,8 @@ const SectionFilterContent = ({
 
       if (isPrivateSection)
         return getCategoryType(location) === CategoryType.PrivateArchive
-          ? "private/archived"
-          : "private";
+          ? "encrypted/archived"
+          : "encrypted";
 
       return searchArea === RoomSearchArea.Active ||
         searchArea === RoomSearchArea.Templates
@@ -1850,7 +1850,10 @@ const SectionFilterContent = ({
       onClearFilter={onClearFilter}
       getSelectedInputValue={getSelectedInputValue}
       filterHeader={t("Common:AdvancedFilter")}
-      placeholder={t("Common:Search")}
+      // Spec: private-rooms/file-operations, "The search field of a private room names its reach"
+      placeholder={
+        isPrivacyFolder ? t("Files:SearchInOpenFolder") : t("Common:Search")
+      }
       view={t("Common:View")}
       isFavoritesFolder={isFavoritesFolder}
       isPersonalRoom={isPersonalRoom}

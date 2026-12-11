@@ -3,7 +3,7 @@
   "content": "Leave the room",
   "content_en_sha1_hash": "0494f65ff12e4895fbbc91bd002080a4361c346d",
   "created_at": "2025-05-19T21:30:55.737Z",
-  "updated_at": "2026-11-27T15:01:39.730Z",
+  "updated_at": "2026-12-02T16:00:44.798Z",
   "comment": {
     "text": "This is a button label or menu item. It allows a user to exit a room they are currently in.",
     "is_auto": true,
@@ -25,13 +25,13 @@
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 990,
+      "line_number": 1010,
       "context": "? t(\"Common:LeaveTheKnowledgeBase\")\n : isSkillSet\n ? t(\"Common:LeaveTheSkillSet\")\n : isFormSpace\n ? t(\"Common:LeaveTheFormSpace\")\n : t(\"Common:LeaveTheRoom\"),\n icon: LeaveRoomSvgUrl,\n onClick: self.onLeaveRoom,\n disabled:\n isArchive || !item.inRoom || isPublicRoom || Boolean(item.external),\n },",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/sdk/src/app/(private)/_components/owner-change/PrivateChangeOwnerDialog.tsx",
-      "line_number": 187,
+      "line_number": 181,
       "context": "// Checkbox props: only pass the complete set when the current user is owner.\n // WithFlag<\"withFooterCheckbox\", ...> requires either all props or none.\n const footerCheckboxProps = ownerIsCurrentUser\n ? ({\n withFooterCheckbox: true as const,\n footerCheckboxLabel: t(\"Common:LeaveTheRoom\"),\n isChecked: true,\n } as const)\n : {};\n \n const selectorContent = excludeFailed ? (",
       "module": "/packages/sdk"
     },
@@ -43,7 +43,7 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(rooms)/_components/leave-room-dialog/index.tsx",
-      "line_number": 159,
+      "line_number": 152,
       "context": "<ModalDialog\n visible={visible}\n onClose={onClose}\n displayType={ModalDialogType.modal}\n >\n <ModalDialog.Header>{t(\"Common:LeaveTheRoom\")}</ModalDialog.Header>\n <ModalDialog.Body>\n <Text>{descriptionText}</Text>\n </ModalDialog.Body>\n <ModalDialog.Footer>\n <Button",
       "module": "/packages/sdk"
     },

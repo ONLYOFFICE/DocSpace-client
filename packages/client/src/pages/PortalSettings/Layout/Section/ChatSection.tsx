@@ -55,24 +55,24 @@ import styles from "./ChatSection.module.scss";
 type ChatSectionProps = SectionProps & {
   /** The page has the AI chat beside it. */
   withChat: boolean;
-  aiNoAccessStores: ChatNoAccessStoreProps;
+  aiNoAccessStores?: ChatNoAccessStoreProps;
 };
 
 /**
- * The settings section, with the AI chat docked beside it on the page that
- * has one, as the Files sections have it: the plugins page, where "Create
- * with AI" opens the chat to build a plugin. Fullscreen, and any open chat
- * below the desktop width, collapses the section under the chat, as it does
- * there.
+ * The Developer Tools section, with the AI chat docked beside it on the page
+ * that has one, as the Files sections have it: the Plugin SDK page, where
+ * "Create with AI" opens the chat to build a plugin. Fullscreen, and any open
+ * chat below the desktop width, collapses the section under the chat, as it
+ * does there.
  *
- * Every settings page renders this one component, and `withChat` only
+ * Every Developer Tools page renders this one component, and `withChat` only
  * switches the chat's props: a different component for the page with the
  * chat would remount the page under it whenever the chat appears or the
  * user moves between that page and its neighbours, and load it again.
  */
 const ChatSection = ({
   withChat,
-  aiNoAccessStores,
+  aiNoAccessStores = {},
   children,
   ...rest
 }: ChatSectionProps) => {

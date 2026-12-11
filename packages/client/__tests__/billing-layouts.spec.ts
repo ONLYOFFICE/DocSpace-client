@@ -38,7 +38,7 @@ import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -50,7 +50,11 @@ import {
   walletServicesHandler,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const FIRST_RENDER = { timeout: 15000 };
 
@@ -113,7 +117,7 @@ const PAGES: BillingPage[] = [
 const TRANSACTIONS = [
   {
     date: "2025-12-09T10:15:00.0000000Z",
-    description: "AI services",
+    description: "AI agents & tools",
     details: "Requests",
     sourceId: "10",
     sourceTitle: "Assistant",
@@ -157,7 +161,7 @@ const USAGE = [
     totalQuantity: 12345,
     totalAmount: 1.5,
     operationCount: 8,
-    title: "AI services",
+    title: "AI agents & tools",
     price: 0,
     subscription: false,
   },
@@ -193,7 +197,7 @@ const ACTIVE_SERVICES = [
     service: "ai-tools",
     serviceUnit: "tokens",
     subscription: false,
-    title: "AI services",
+    title: "AI agents & tools",
     limit: 0,
     used: null,
   },
@@ -265,6 +269,12 @@ const billingHandlers = () => [
   ),
   http.get(apiUrl("portal/payment/topupsettings"), () =>
     jsonResponse({ enabled: false, minBalance: 10, upToBalance: 100 }),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/total"), () =>
+    jsonResponse(null),
+  ),
+  http.get(apiUrl("portal/payment/servicelimit/global"), () =>
+    jsonResponse(null),
   ),
 ];
 

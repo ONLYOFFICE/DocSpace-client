@@ -34,7 +34,7 @@
  */
 
 // =============================================================================
-// Playwright e2e for the (private) route group (/sdk/private/*).
+// Playwright e2e for the (private) route group (/sdk/encrypted/*).
 //
 // The signed-in user holds the crypto fixture identity (./fixtures); the
 // tests encrypt their files in Node with the shared crypto services and
@@ -96,8 +96,8 @@ import {
   type TMockBoth,
 } from "./fixtures";
 
-const PRIVATE_LIST = "/sdk/private";
-const PRIVATE_ARCHIVE = "/sdk/private/archive";
+const PRIVATE_LIST = "/sdk/encrypted";
+const PRIVATE_ARCHIVE = "/sdk/encrypted/archive";
 // The host opt-in the private pages require until the feature is released.
 const OPT_IN = "?privateRooms=true";
 
@@ -373,7 +373,7 @@ const chooseTransfer = async (
  */
 const pickRoom = async (
   page: Page,
-  section: "Rooms" | "Private",
+  section: "Rooms" | "Encrypted rooms",
   roomTitle: string,
   submit: string,
   folderTitle?: string,
@@ -616,7 +616,7 @@ test.describe("(private) — rooms list & unlock", () => {
 
     const header = page.locator(".header-container");
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toBeVisible();
     await expect(page.getByText("Rooms E2E")).toHaveCount(0);
   });
@@ -640,7 +640,7 @@ test.describe("(private) — rooms list & unlock", () => {
       header.getByRole("heading", { name: "Archive", exact: true }),
     ).toBeVisible();
     await expect(
-      header.getByRole("heading", { name: "Private rooms", exact: true }),
+      header.getByRole("heading", { name: "Encrypted rooms", exact: true }),
     ).toHaveCount(0);
   });
 
@@ -1186,7 +1186,7 @@ test.describe("(private) — create / upload / download / preview", () => {
 
   // Spec: editor-integration, "SDK opens encrypted files only with the Document Server capability"
   test("Open from the SDK", async ({ page, baseUrl, port, mockBoth }) => {
-    await serveRooms(mockBoth, port);
+    await serveRooms(mockBoth, port, { files: [REPORT] });
     mockBoth(
       filesSettingsHandler(port, { docServiceEncryptionSupported: false }),
     );
@@ -1196,7 +1196,7 @@ test.describe("(private) — create / upload / download / preview", () => {
     page.on("request", (request) => {
       if (request.url().includes("/doceditor")) editorPages.push(request.url());
     });
-    await row(page, MEMO.serverTitle).dblclick();
+    await row(page, REPORT.serverTitle).dblclick();
 
     // The name click and the row double-click each refuse, so several toasts.
     await expect(
@@ -1214,7 +1214,7 @@ test.describe("(private) — create / upload / download / preview", () => {
     port,
     mockBoth,
   }) => {
-    await serveRooms(mockBoth, port);
+    await serveRooms(mockBoth, port, { files: [REPORT] });
     mockBoth(filesSettingsHandler(port, { openEditorInSameTab: true }));
     // The suite serves the SDK build only: the editor page is stood in for.
     await page.route("**/doceditor**", (route) =>
@@ -1229,11 +1229,39 @@ test.describe("(private) — create / upload / download / preview", () => {
     const editorPage = page.waitForRequest((request) =>
       request.url().includes("/doceditor"),
     );
-    await row(page, MEMO.serverTitle).dblclick();
+    await row(page, REPORT.serverTitle).dblclick();
 
     const url = new URL((await editorPage).url());
     expect(url.pathname.endsWith("/doceditor")).toBe(true);
-    expect(url.searchParams.get("fileId")).toBe(String(MEMO.id));
+    expect(url.searchParams.get("fileId")).toBe(String(REPORT.id));
+  });
+
+  // Spec: sdk-surface, "SDK opens only formats the editor opens encrypted"
+  test("Format outside the list opened", async ({
+    page,
+    baseUrl,
+    port,
+    mockBoth,
+  }) => {
+    await serveRooms(mockBoth, port);
+    mockBoth(filesSettingsHandler(port, { openEditorInSameTab: true }));
+    await openRoom(page, baseUrl);
+
+    const editorPages: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/doceditor")) editorPages.push(request.url());
+    });
+    await row(page, MEMO.serverTitle).dblclick();
+
+    await expect(
+      page
+        .getByTestId("toast-content")
+        .filter({
+          hasText: "This file format cannot be opened in an encrypted room",
+        })
+        .first(),
+    ).toBeVisible();
+    expect(editorPages).toEqual([]);
   });
 });
 
@@ -1310,7 +1338,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
   // The Rooms list holds no private room on the server, so the destination
   // room is reached through the Private entry at the picker's root.
   // Spec: private-rooms/sdk-surface, "SDK copy picker lists private rooms under a Private entry"
-  test("Copy into another private room", async ({
+  test("Copy into another encrypted room", async ({
     page,
     baseUrl,
     port,
@@ -1322,7 +1350,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await openRoom(page, baseUrl);
 
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
-    await pickRoom(page, "Private", SECOND_ROOM_TITLE, "Copy here");
+    await pickRoom(page, "Encrypted rooms", SECOND_ROOM_TITLE, "Copy here");
     await unlock(page);
 
     await expect.poll(() => secondRoom!.getFiles().length).toBe(1);
@@ -1348,7 +1376,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
     await chooseTransfer(page, row(page, MEMO.serverTitle), "copy");
     await pickRoom(
       page,
-      "Private",
+      "Encrypted rooms",
       SECOND_ROOM_TITLE,
       "Copy here",
       SECOND_ROOM_FOLDER.title,
@@ -1412,7 +1440,7 @@ test.describe("(private) — copy / move / duplicate (P1)", () => {
       if (option === "copy") {
         await picker.getByText("Apps", { exact: true }).first().click();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);
-        await item("Private").first().click();
+        await item("Encrypted rooms").first().click();
         await item(SECOND_ROOM_TITLE).click();
         await expect(item(SECOND_ROOM_FOLDER.title)).toBeVisible();
         await expect(picker.getByTestId("selector_search_input")).toHaveCount(0);
@@ -1604,8 +1632,10 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(
       page.getByRole("progressbar", { name: "Re-encrypting files" }),
     ).toBeVisible();
-    await expect(page.getByTestId("invite_panel_send_button")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
+    // The panel closes once the invitation is answered; the re-wrap goes on.
+    await expect(
+      page.getByRole("dialog", { name: "Invite", exact: true }),
+    ).toBeHidden();
     releaseKeyWrites();
     await expect
       .poll(() => keyHolders(room, MEMO.id))
@@ -1613,22 +1643,7 @@ test.describe("(private) — members / invite / owner / backfill (P1/M3)", () =>
     await expect(page.getByTestId("reencrypt-progress-bar")).toBeHidden();
     expect(members.current!.getMembers().map((m) => m.id)).toEqual([CAROL.id]);
     await expect(page.getByText("Users invited")).toBeVisible();
-    await expect(page.getByTestId("invite_panel_result_granted")).toContainText(
-      CAROL.displayName,
-    );
-    await expect(page.getByTestId("invite_panel_result_skipped")).toHaveCount(0);
-    await test.step("Result shown", async () => {
-      const result = page.getByRole("region", { name: "Invitation results" });
-      await expect(result).toBeFocused();
-      await expect(
-        result.getByRole("region", { name: "Invited", exact: true }),
-      ).toContainText(CAROL.displayName);
-    });
-
-    await page.getByTestId("invite_panel_close_button").click();
-
-    await expect(page.getByTestId("invite_panel_result")).toBeHidden();
-    await expect(page.getByTestId("invite_panel_close_button")).toBeHidden();
+    await expect(page.getByTestId("invite_panel_result")).toHaveCount(0);
   });
 
   test("Invite from the header of an open room", async ({
@@ -1916,7 +1931,7 @@ test.describe("(private) — archive", () => {
         .filter((request) => request.method === "PUT")
         .map((request) => request.body),
     ).toMatchObject([{ destFolderId: ROOMS_SECTION_ID, folderIds: [ROOM_ID] }]);
-    await expect(page).toHaveURL(/\/sdk\/private(\?|$)/);
+    await expect(page).toHaveURL(/\/sdk\/encrypted(\?|$)/);
   });
 
   // §17.2 #17
@@ -1930,8 +1945,8 @@ test.describe("(private) — archive", () => {
       await test.step(
         "route constants are defined and mutually exclusive",
         async () => {
-          expect(PRIVATE_LIST).toBe("/sdk/private");
-          expect(PRIVATE_ARCHIVE).toBe("/sdk/private/archive");
+          expect(PRIVATE_LIST).toBe("/sdk/encrypted");
+          expect(PRIVATE_ARCHIVE).toBe("/sdk/encrypted/archive");
           expect(PRIVATE_LIST).not.toBe(PRIVATE_ARCHIVE);
           expect(PRIVATE_ARCHIVE.startsWith(PRIVATE_LIST + "/")).toBe(true);
         },

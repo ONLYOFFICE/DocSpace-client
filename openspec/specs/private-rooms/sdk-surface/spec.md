@@ -47,27 +47,27 @@ The private layout SHALL run the shell effects: the locks of the user's other pa
 - **THEN** no device-setup hint is shown until the list has loaded and contains no key for this device
 
 ### Requirement: Forgot passphrase and device setup link out to the client
-The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's keys-management profile page on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
+The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's profile encryption page (`/profile/encryption`) on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
 
 #### Scenario: Forgot passphrase
 - **WHEN** the user clicks the forgot link in the SDK passphrase modal
-- **THEN** the client's profile keys-management page opens in a new tab, its address carrying no opt-in parameter
+- **THEN** the client's profile encryption page opens in a new tab, its address carrying no opt-in parameter
 
 #### Scenario: No keys on this device
 - **WHEN** a user without an identity on this device enters a private room in the SDK
-- **THEN** a hint pointing to the client's keys-management page is shown
+- **THEN** a hint pointing to the client's encryption page is shown
 
 #### Scenario: Client not reachable
-- **WHEN** the keys-management page cannot be opened from the frame, the browser refusing the new tab
+- **WHEN** the encryption page cannot be opened from the frame, the browser refusing the new tab
 - **THEN** the hint explains that keys are managed in the DocSpace profile (Common:EncryptionKeysManagedInProfile) instead of opening a broken link
 
 #### Scenario: Link address
 - **WHEN** the forgot link, the device-setup hint or the reset link of the ghost-state toast is opened
-- **THEN** the page opened is the keys-management page on the origin the SDK is served from
+- **THEN** the page opened is the encryption page on the origin the SDK is served from
 
 #### Scenario: Reset link of the ghost-state toast
 - **WHEN** the user clicks the reset link of the ghost-state toast
-- **THEN** the toast closes and the keys-management page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
+- **THEN** the toast closes and the encryption page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
 
 ### Requirement: Encrypted file actions shared with the generic views
 The SDK SHALL provide encrypted download, zip download, copy, move and duplicate through a shared encrypted-actions context so the generic file views use the same handlers as the private pages. A selection of one encrypted file SHALL be saved as that file, as from its own menu; only two or more encrypted files are saved as a zip.
@@ -81,14 +81,18 @@ The SDK SHALL provide encrypted download, zip download, copy, move and duplicate
 - **THEN** the decrypted file itself is saved under its decrypted name, and no archive is built
 
 ### Requirement: Mixed and folder downloads refused
-The SDK SHALL refuse a download that mixes encrypted and non-encrypted items with Common:PrivateRoomMixedDownloadNotSupported, and SHALL refuse any download of a folder inside a private room, alone or in a selection, with Common:PrivateRoomFolderDownloadNotSupported before any request. It SHALL NOT offer the download of a private room. Download without decryption is not affected.
+The SDK SHALL refuse a download that mixes encrypted and non-encrypted items with Common:PrivateRoomMixedDownloadNotSupported, and SHALL refuse a download of a selection that holds a folder inside a private room with Common:PrivateRoomFolderDownloadNotSupported before any request. It SHALL NOT offer the download entry for a folder inside a private room in its row menu or in the header menu, and SHALL NOT offer the download of a private room. Download without decryption is not affected.
 
 #### Scenario: Mixed selection
 - **WHEN** the selection contains encrypted and non-encrypted items
 - **THEN** an error toast with Common:PrivateRoomMixedDownloadNotSupported is shown and nothing is downloaded
 
 #### Scenario: Folder in a private room
-- **WHEN** the user downloads a folder of a private room from its menu, the header menu or a selection
+- **WHEN** the user opens the row menu of a folder of a private room, or the header menu while that folder is open
+- **THEN** no download entry is offered, and download without decryption is
+
+#### Scenario: Selection holding a folder
+- **WHEN** the user downloads a selection that holds a folder of a private room
 - **THEN** an error toast with Common:PrivateRoomFolderDownloadNotSupported is shown and no archive is requested from the server
 
 #### Scenario: Private room in the list
@@ -231,12 +235,12 @@ A folder move within one private room, into any of its folders, SHALL be execute
 The SDK private routes SHALL render the private-rooms list, room and archive pages only when the host has passed the private-rooms opt-in (the `privateRooms` property of the frame configuration); without it they SHALL render the "feature not available" view.
 
 #### Scenario: Host passes the opt-in
-- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/private`
+- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/encrypted`
 - **THEN** the private rooms list renders
 
 #### Scenario: Flag absent
 - **WHEN** the host configuration does not enable private rooms
-- **THEN** `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` render the not-available view and make no key or room requests
+- **THEN** `/sdk/encrypted`, `/sdk/encrypted/[roomId]` and `/sdk/encrypted/archive` render the not-available view and make no key or room requests
 
 ### Requirement: Translations needed by the private surface are bundled
 The SDK SHALL ship every translation key the private surface renders; no component the private pages render, whichever route group it comes from, SHALL render a raw key. Keys that belonged to other namespaces are moved into Common or their namespace is bundled.
@@ -316,6 +320,10 @@ The SDK SHALL list and open private rooms and their contents only on its private
 #### Scenario: Uploader aimed at a private folder
 - **WHEN** the uploader is opened with a private room or a folder inside one as its target
 - **THEN** the not-available view is shown, no file can be picked or dropped, and no upload session or folder is requested
+
+#### Scenario: Media viewer aimed at a private folder
+- **WHEN** the media viewer is opened with the id of a private room or of a folder inside one, on its server page or in an OAuth frame
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
 
 #### Scenario: Room selector
 - **WHEN** the room selector opens or searches its list
@@ -495,7 +503,7 @@ The SDK SHALL run the private-room flows (invite with re-wrap, owner change with
 - **THEN** the private owner-change dialog opens with the current members as candidates
 
 ### Requirement: Invite panel offers people only and reports the invitation result
-The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys, and SHALL stay open after sending with the result of each invitee (granted, pending access, or skipped with Common:EncryptedInviteNoKey or Common:EncryptedSkippedKeyMismatch) until the user closes it. When nobody was invited it SHALL keep the invite form, and it SHALL NOT repeat a skip reason in a toast.
+The SDK invite panel of a private room SHALL offer portal users only, with no Guests tab and no groups. It SHALL grant room access to the verified invitees before wrapping their file keys. When somebody was invited it SHALL close and name the skipped and refused invitees in a toast with the reason (Common:EncryptedInviteNoKey, Common:EncryptedSkippedKeyMismatch or Common:EncryptedInviteFailed); when nobody was invited it SHALL keep the invite form. It SHALL NOT show a reason twice.
 
 #### Scenario: People selector
 - **WHEN** the user opens "choose from list" in the invite panel of a private room
@@ -507,11 +515,11 @@ The SDK invite panel of a private room SHALL offer portal users only, with no Gu
 
 #### Scenario: Mixed invitation
 - **WHEN** some invitees have verified keys and others are skipped
-- **THEN** only the verified invitees are granted access, and the panel stays open listing the skipped ones with the reason
+- **THEN** only the verified invitees are granted access, the panel closes, and a toast names the skipped ones with the reason
 
 #### Scenario: Nobody invited
 - **WHEN** the only invitee of an SDK invitation into a private room has no registered encryption key
-- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the list, and neither an invite result nor a toast with the same sentence is shown
+- **THEN** the invite form stays with that user in the list, Common:EncryptedInviteNoKey names them above the list, and no toast with the same sentence is shown
 
 ### Requirement: Leaving a private room drops the role without a revocation of its own
 The SDK SHALL, when the user leaves a private room, including through an owner change with the leave option, drop the role without a revocation of its own; the server removes the leaver's wrapped keys with the role, the room's current owner excepted.
@@ -644,11 +652,11 @@ The SDK SHALL treat a key list that is not loaded, or failed to load, as one tha
 - **THEN** the dialog offers key generation as before
 
 ### Requirement: SDK invitations into a private room are sent one invitee per request
-The SDK SHALL invite into a private room as the room-membership requirements "Private-room invitations are sent one invitee per request" and "Refused invitees are named in the invite result" describe.
+The SDK SHALL invite into a private room as the room-membership requirements "Private-room invitations are sent one invitee per request" and "Refused invitees are named after the invitation" describe.
 
 #### Scenario: One invitee has never registered a key
 - **WHEN** the SDK invite panel invites A, who holds a key, and B, who never registered one, into a private room
-- **THEN** A becomes a member and receives the file keys, and the result names B with Common:EncryptedInviteNoKey
+- **THEN** A becomes a member and receives the file keys, and a toast names B with Common:EncryptedInviteNoKey
 
 ### Requirement: Pending access in the SDK members list
 The SDK SHALL show a member of a private room for whom some files could not be re-wrapped as pending access (Common:EncryptedAccessPending), with a retry action for a user who may edit the room that re-wraps the missing files, as the client does.
@@ -667,25 +675,6 @@ The SDK SHALL refuse to start private room creation when its files settings repo
 #### Scenario: Creation refused by the server
 - **WHEN** the server refuses the creation of a private room because the Document Server cannot encrypt
 - **THEN** Common:PrivateRoomDocServiceNotSupported is shown instead of the server's message
-
-### Requirement: SDK explains a refused access change in a private room
-The SDK SHALL show Common:EncryptedAccessChangeRefused when the server refuses with 403 a leave, a member's removal or a member's role change in a private room, MUST NOT show the server's own message text for it, and SHALL close its leave dialog after a refused leave, as the client does. A leave refused after an owner change SHALL close the owner-change dialog, since the transfer took place. Any other failure SHALL be shown as before, the leave dialog staying open.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the dialog closes, and no text of the server appears
-
-#### Scenario: Removal or role change refused
-- **WHEN** a manager removes a member of a private room or changes the member's role in the SDK and the server answers 403
-- **THEN** Common:EncryptedAccessChangeRefused is shown, the member stays as listed, and no text of the server appears
-
-#### Scenario: Leave fails for another reason
-- **WHEN** a member confirms leaving a private room in the SDK and the request fails without a 403
-- **THEN** the failure is shown and the dialog stays open
-
-#### Scenario: Leave after an owner change refused
-- **WHEN** the owner hands a private room over in the SDK with the leave option and the server answers 403 to the leave
-- **THEN** Common:EncryptedAccessChangeRefused is shown once, the owner-change dialog closes, the room shows its new owner, and no text of the server appears
 
 ### Requirement: SDK reads pending access from the server
 The SDK SHALL read the room's missing file keys from the server whenever its private members list loads for a user who may invite into the room or edit its members, and SHALL show the listed members as pending access, as the client does.
@@ -755,7 +744,7 @@ The SDK SHALL name a decrypted file it saves, and each entry of a decrypted arch
 - **THEN** the browser is asked to save it under the name without that character
 
 ### Requirement: Private addresses are decided before anything is listed
-The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed.
+The SDK SHALL decide whether a folder named by an address or reached by navigation lies in a private room from the room on the folder's own path, whatever the folder's own private field says, with one request that carries only the folder's id. It SHALL request the folder's contents only once the folder is known to lie outside private rooms, and SHALL send no search text before. A folder whose path cannot be read SHALL NOT be listed, save for a media viewer visitor judged by a link.
 
 #### Scenario: Folder named with a search text
 - **WHEN** a generic SDK address names a folder inside a private room and carries a search text
@@ -825,7 +814,7 @@ The SDK SHALL show Common:EncryptedFileNoAccessYet when an encrypted copy or dup
 The SDK SHALL let only pages of the portal's own origin frame its private pages, and SHALL send them with same-origin opener and resource policies. In this version the private pages SHALL NOT be offered to embedding hosts of another origin, trusted or not; such hosts get private rooms through the embedded client frame.
 
 #### Scenario: Private page framed by the portal
-- **WHEN** a page of the portal's own origin frames `/sdk/private`
+- **WHEN** a page of the portal's own origin frames `/sdk/encrypted`
 - **THEN** the private page renders in the frame
 
 #### Scenario: Private page framed by another origin
@@ -850,3 +839,112 @@ The SDK SHALL transfer a private room to a new owner as the room-membership requ
 #### Scenario: Unlock declined
 - **WHEN** the owner declines to unlock their identity for the transfer
 - **THEN** nothing is read or written, the owner stays and Common:EncryptionUnlockRequired is shown
+
+### Requirement: No external links of private items in the SDK
+The SDK SHALL NOT offer the creation, the list, the address or the revocation of an external link of a private item, the mark of active links, or the page a visitor of such a link opens. A link created in the client SHALL keep working whatever the SDK shows.
+
+#### Scenario: Manager in the SDK
+- **WHEN** the owner or a room manager opens the menus and the info panel of a private item in the SDK
+- **THEN** no link entry and no Share tab is shown
+
+#### Scenario: Address of a link opened in an embedding frame
+- **WHEN** the address of a link of a private item is opened where the SDK serves the page
+- **THEN** the visitor is sent to the portal's own page for the link
+
+### Requirement: Media viewer judges a link visitor by the room the link opens
+When the server refuses the folder path to a visitor without an account, the media viewer SHALL decide from the external link the address carries: it SHALL show the not-available view for a link that opens a private room, SHALL open the gallery for a link to a room without the private setting or to a folder or file inside a room, and SHALL report `onNoAccess` when there is no link or the room it opens cannot be read. Nothing of the folder SHALL be read before.
+
+#### Scenario: Visitor of a public room link
+- **WHEN** a visitor without an account opens the media viewer with a folder and the key of an external link to a room without the private setting
+- **THEN** the media files of the folder are listed and shown
+
+#### Scenario: Visitor of a link that opens a private room
+- **WHEN** a visitor without an account opens the media viewer with the key of an external link whose room is private
+- **THEN** the not-available view is shown, the host receives `onAppReady`, and no file of the folder is listed, read or played
+
+#### Scenario: Visitor without a link
+- **WHEN** a visitor without an account opens the media viewer with a folder and no link key
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Room of a valid link cannot be read
+- **WHEN** the link in the address of a visitor without an account is valid but the room it opens cannot be read
+- **THEN** nothing of the folder is listed and the host receives `onNoAccess`
+
+#### Scenario: Invalid or expired link
+- **WHEN** the link in the address is invalid or expired
+- **THEN** the media viewer page stays in place and the host receives `onNotFound` for an invalid link and `onNoAccess` for an expired one, without being sent to the public room error pages
+
+### Requirement: SDK opens only formats the editor opens encrypted
+The SDK SHALL open an encrypted file in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no conversion, as the client does. For another format that needs no conversion it SHALL show Common:PrivateRoomFormatNotSupported on a double click, the Enter key or any other open action, SHALL open neither the editor nor the conversion dialog, and SHALL offer no open or preview entry in the menus.
+
+#### Scenario: Format outside the list opened
+- **WHEN** the user double-clicks, or presses Enter on, an encrypted file whose format needs no conversion and is outside the list
+- **THEN** Common:PrivateRoomFormatNotSupported is shown and no editor opens
+
+#### Scenario: Menu of a file of a format outside the list
+- **WHEN** the user opens the menu of such a file
+- **THEN** no open or preview entry is shown
+
+#### Scenario: Format of the list
+- **WHEN** the user opens an encrypted file of a format of the list while the Document Server can open encrypted files
+- **THEN** the editor opens as before
+
+### Requirement: SDK offers no editing entry for an encrypted file
+The SDK SHALL NOT offer an edit entry for an encrypted file in its menus, whatever rights the file reports; it offers the preview, which opens the file in the editor. This is a limit of the SDK: the client offers the edit entry.
+
+#### Scenario: Document the user may edit
+- **WHEN** a user who may edit an encrypted text document opens its menu in the SDK
+- **THEN** the preview entry is shown and no edit entry is
+
+### Requirement: SDK marks a member without a key in the members list
+The SDK SHALL mark with Common:NoKey, in the members list of a private room, each member who is a user and for whom the room's key list holds no key, with Common:NoEncryptionKeyMarkHint as the description of the mark, as the client does. The mark SHALL be a text, not colour alone. The SDK SHALL NOT mark anybody before the key list has arrived, or when its read fails, and SHALL NOT show the mark on a row that shows pending access.
+
+#### Scenario: Member who reset the key
+- **WHEN** a member of a private room has reset the key and created no new one, and another member opens the members list in the SDK
+- **THEN** the row of that member carries Common:NoKey
+
+#### Scenario: Member with a key
+- **WHEN** the key list holds a key of a member
+- **THEN** the row carries no mark
+
+#### Scenario: Key list not read
+- **WHEN** the read of the room's key list fails or has not arrived
+- **THEN** no row is marked and no error is shown
+
+#### Scenario: Entry of a link in the key list
+- **WHEN** the key list holds an entry of an external link and no key of a member
+- **THEN** the member is marked, since the entry of a link is no key of a member
+
+### Requirement: SDK reports a copy of encrypted files as a copy
+The SDK SHALL report the end of a copy or a duplicate of encrypted files with Common:FileCopiedCount and the number of files stored, whether the copy stays in a private room or leaves it. It SHALL NOT show Common:ItemsSuccessfullyUploaded for a copy, and SHALL show no report of success when no file was stored.
+
+#### Scenario: Duplicate in a private room
+- **WHEN** the user duplicates an encrypted file in the SDK and the copy is stored
+- **THEN** Common:FileCopiedCount is shown with the count 1
+
+#### Scenario: Copy out of a private room
+- **WHEN** the user copies two encrypted files of a private room into a folder that is not private and both are stored
+- **THEN** Common:FileCopiedCount is shown with the count 2, and no text about uploaded elements is shown
+
+#### Scenario: One file of several fails
+- **WHEN** the user copies two encrypted files within a private room and one of them cannot be stored
+- **THEN** Common:FileCopiedCount is shown with the count 1 and Common:EncryptedCopyFailed names the other file
+
+#### Scenario: Nothing stored
+- **WHEN** the copy of the only file fails or the user cancels it in the name-clash dialog
+- **THEN** no report of success is shown
+
+#### Scenario: Upload from the device
+- **WHEN** the user uploads a file from the device in the SDK
+- **THEN** Common:ItemsSuccessfullyUploaded is shown as before
+
+### Requirement: Former SDK private addresses lead to the new ones for one release
+In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` to the same address under `/sdk/encrypted`, keeping the query. The redirect SHALL carry the same framing, opener and resource policies as the private pages. The release after 4.1 SHALL NOT serve it.
+
+#### Scenario: Former room address
+- **WHEN** a frame of the portal opens `/sdk/private/{roomId}?folder={id}`
+- **THEN** it is redirected to `/sdk/encrypted/{roomId}?folder={id}`
+
+#### Scenario: Former address framed by another origin
+- **WHEN** a page of another origin frames `/sdk/private`
+- **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do

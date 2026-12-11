@@ -204,11 +204,19 @@ The system SHALL retry a failed upload, from the upload panel or after a quota f
 - **THEN** no upload session is started for the retried file until the prompt is answered; if it is declined the file fails with Common:EncryptionLockedUpload, and it is never uploaded twice
 
 ### Requirement: Create new file in a private room
-The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. Creation errors SHALL be reported through localized messages.
+The system SHALL allow creating only docx, xlsx, pptx and pdf files inside a private room, each produced and encrypted on the client, and SHALL hide the create entries when the user has no encryption key. When the user's key is locked, a create action SHALL ask for the unlock in the page it started from before the name dialog, so that the editor tab opens on the user's Create and no empty tab waits for the unlock. Creation errors SHALL be reported through localized messages.
 
 #### Scenario: Create document with keys
 - **WHEN** a user with keys chooses "New document" in a private room
 - **THEN** an encrypted empty document is created and listed
+
+#### Scenario: Key locked
+- **WHEN** a user whose key is locked chooses "New document" in a private room
+- **THEN** the unlock dialog is shown in the same page before the name dialog, no tab is opened yet, and after the unlock the name dialog is shown and Create opens one editor tab
+
+#### Scenario: Unlock declined
+- **WHEN** a user whose key is locked chooses "New document" in a private room and cancels the unlock dialog
+- **THEN** no name dialog is shown, no tab is opened and no file is created
 
 #### Scenario: Unsupported extension requested
 - **WHEN** a create request for any other extension reaches the private-room creation path
@@ -498,12 +506,32 @@ The system SHALL NOT offer mark-as-favorite, convert or download-as for an encry
 - **WHEN** a file that is not encrypted and must be converted is listed, and the server reports the Convert right on it
 - **THEN** the convert badge is shown and opens the conversion dialog
 
-### Requirement: Files that need conversion cannot be opened
-The system SHALL NOT open an encrypted file whose format requires server conversion and SHALL show Common:PrivateRoomConvertNotSupported instead; view, preview and edit entries SHALL be absent for it.
+### Requirement: Only formats the editor opens encrypted are opened
+The system SHALL open an encrypted file in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no server conversion. For any other encrypted file that would open in the editor, view, preview and edit entries SHALL be absent and an open action SHALL show a message that names the cause; nothing SHALL open. Download and the media viewer are not affected.
 
 #### Scenario: Legacy format in a private room
 - **WHEN** the user double-clicks an encrypted file that must be converted before viewing
 - **THEN** Common:PrivateRoomConvertNotSupported is shown and nothing opens
+
+#### Scenario: Format outside the list that needs no conversion
+- **WHEN** the user double-clicks an encrypted file whose format needs no conversion and is not among the formats the editor opens encrypted
+- **THEN** Common:PrivateRoomFormatNotSupported is shown, and neither the editor nor the conversion dialog opens
+
+#### Scenario: Menu of a file of a format outside the list
+- **WHEN** the user opens the context menu of such a file
+- **THEN** no view, preview or edit entry is shown, and both downloads are offered
+
+#### Scenario: Format of the list
+- **WHEN** the user opens an encrypted file whose format is in the list and needs no conversion
+- **THEN** the editor opens as before
+
+#### Scenario: Open action that does not come from the list of files
+- **WHEN** an encrypted file of a format outside the list is opened from the media viewer, from a link of the file or after another action that leads to the editor
+- **THEN** the same message is shown and no editor page is opened
+
+#### Scenario: Image in a private room
+- **WHEN** the user opens an encrypted image, video or sound file
+- **THEN** the media viewer opens it as before
 
 ### Requirement: Media preview decrypts on the client
 The system SHALL fetch and decrypt an encrypted image, audio or video in the browser before showing it in the media viewer, SHALL close the viewer when the user dismisses the passphrase prompt, and SHALL report decryption failures with a localized message. An encrypted TIFF (.tif, .tiff) or HEIC (.heic, .heif) image SHALL be decoded in the browser after decryption and shown as an unencrypted one of that format is.
@@ -602,14 +630,14 @@ The system SHALL NOT offer fill-form, start-filling, filling-status, stop-fillin
 - **THEN** no form filling or gallery entry is present
 
 ### Requirement: Context-menu entries withheld for encrypted files
-The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, sharing-settings, copy-shared-link, manage-links, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
+The system SHALL NOT show the following entries for an encrypted file: link-for-room-members, copy-general-link, send-by-email, create-room, ask-ai, make-form, submit-to-gallery, docu-sign, custom-filter, update-xlsx-data, vectorization, embedding-settings, convert, download-as, mark-as-favorite, rename, edit-index, version entries and form-filling entries; it SHALL add download-encrypted.
 
 #### Scenario: Full menu of an encrypted file
 - **WHEN** the context menu of an encrypted file is built
 - **THEN** none of the listed entries is present and download-encrypted is present
 
 ### Requirement: Context-menu entries withheld for folders in private rooms
-The system SHALL NOT show sharing-settings, copy-shared-link, manage-links, link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
+The system SHALL NOT show link-for-room-members, create-room, favorites, edit-index, copy-to or duplicate for a folder inside a private room, and SHALL add download-encrypted when the folder is downloadable; the standard download decrypts the folder on the client (Decrypted folder download).
 
 #### Scenario: Folder menu in a private room
 - **WHEN** the context menu of a folder inside a private room is built
@@ -1308,3 +1336,153 @@ The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:Pr
 #### Scenario: Counted until the names are cleared
 - **WHEN** a file was counted and its access entry changes while the page stays open
 - **THEN** the file stays counted until the key is locked, the user changes or the page is loaded again
+
+### Requirement: A visitor opens an external link without an account
+The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. An image, a video or a sound file SHALL open in the portal's media viewer, decrypted in the page with the key of the link; the viewer SHALL move between the images and videos of the open folder. It SHALL NOT upload, store or send the decrypted content or the secret of the address.
+
+#### Scenario: Link to a file
+- **WHEN** a visitor opens a valid link to an encrypted file
+- **THEN** the file is shown under its decrypted name, with the icon of its format, a download of the decrypted file, the media viewer for an image, a video or a sound file and the editor for a document
+
+#### Scenario: Link to a folder or a room
+- **WHEN** a visitor opens a valid link to a folder or a private room
+- **THEN** its files and folders are listed under their decrypted names
+
+#### Scenario: Image opened through a link
+- **WHEN** a visitor opens an image of a linked folder
+- **THEN** the media viewer of the portal shows it decrypted under its real name, with the next and the previous image or video of the folder, a download of the decrypted file and a close button, and nothing of it is shown inside the list
+
+#### Scenario: File the link has no key for
+- **WHEN** a listed file has no wrap for the link yet
+- **THEN** the file is shown as not available yet and cannot be opened
+
+#### Scenario: Revoked or expired link
+- **WHEN** a visitor opens a link that was revoked or whose end date has passed
+- **THEN** the page says the link no longer works and nothing is decrypted
+
+#### Scenario: Member of the room opens a link
+- **WHEN** a signed-in member of the room opens a link of the room, of a folder or of a file in it
+- **THEN** no password is asked and the member is taken to the room, to the folder, or to the folder that holds the file, where the item opens with the member's own key
+
+#### Scenario: Decryption fails
+- **WHEN** the download or the preview of a file cannot be decrypted, or its request fails
+- **THEN** the page shows Common:PrivateLinkDecryptFailed and the file can be tried again
+
+#### Scenario: Folder left while it loads
+- **WHEN** the visitor opens another folder before the listing of the previous one arrives
+- **THEN** only the listing of the folder now open is shown
+
+### Requirement: What a visitor of an external link can do
+The system SHALL let a visitor read and download the files a link covers, and open a document in the editor for viewing. It SHALL NOT let a visitor change, upload, delete, move, rename or share anything, or see the members of the room.
+
+#### Scenario: Document opened through a link
+- **WHEN** a visitor of a link opens a text document, a spreadsheet or a presentation
+- **THEN** it opens in the editor for viewing only
+
+#### Scenario: Link for DocSpace users only
+- **WHEN** a signed-in user of the portal who is not a member opens a link made for DocSpace users only
+- **THEN** the item opens with the key of the link, and the user does not become a member of the room
+
+#### Scenario: Link for DocSpace users only opened without signing in
+- **WHEN** a visitor who is not signed in opens such a link
+- **THEN** the sign-in is asked first and nothing is decrypted before it
+
+#### Scenario: Visitor looks for other actions
+- **WHEN** a visitor opens the menu of an item reached through a link
+- **THEN** it offers no upload, delete, move, rename, share or members entry
+
+### Requirement: Link entries of private items are shown to those who manage links
+The system SHALL show sharing-settings, copy-shared-link and manage-links for an encrypted file and for a folder inside an active private room only to a member who may manage the room's links, while the portal allows external links of private rooms.
+
+#### Scenario: Manager opens the menu of an encrypted file
+- **WHEN** the owner or a room manager opens the context menu of an encrypted file
+- **THEN** the three link entries are present
+
+#### Scenario: Other member opens the menu
+- **WHEN** a member who may not manage links opens the same menu
+- **THEN** none of the three entries is present
+
+#### Scenario: Archived room or links forbidden by the portal
+- **WHEN** the room is archived, or the portal setting for external links of private rooms is off
+- **THEN** none of the three entries is present for anybody
+
+### Requirement: A failed download from the media viewer of a visitor is reported
+The system SHALL show Common:PrivateLinkDecryptFailed when a file a visitor downloads from the media viewer of a link cannot be decrypted, and SHALL NOT save a file in that case.
+
+#### Scenario: Download from the viewer cannot be decrypted
+- **WHEN** a visitor downloads an image from the media viewer and its decryption fails
+- **THEN** Common:PrivateLinkDecryptFailed is shown, no file is saved, and the viewer stays open
+
+### Requirement: A folder of a link that cannot be read keeps the way back
+The system SHALL keep Common:Back on the page of a visitor when a folder below the item of the link cannot be read, next to Common:LinkNoLongerAvailable, so that the folder above opens again.
+
+#### Scenario: Subfolder cannot be read
+- **WHEN** a visitor opens a subfolder and its listing fails
+- **THEN** Common:LinkNoLongerAvailable is shown with Common:Back, and Common:Back opens the folder above
+
+#### Scenario: Item of the link cannot be read
+- **WHEN** the listing of the folder the link points at fails
+- **THEN** Common:LinkNoLongerAvailable is shown, and no Common:Back is offered since nothing is above
+
+### Requirement: A visitor is offered the editor only for a format it opens encrypted
+The system SHALL offer a visitor of an external link the preview of a document in the editor only when the files settings list its extension among the formats the editor opens encrypted and the format requires no conversion. For any other document the page SHALL offer the download only. While the files settings are not read, the page SHALL NOT offer the editor.
+
+#### Scenario: Supported document
+- **WHEN** a visitor opens the menu of a linked file of a format of the list
+- **THEN** the preview in the editor and the download are offered
+
+#### Scenario: Document of another format
+- **WHEN** a visitor clicks a linked file whose format needs conversion or is outside the list
+- **THEN** the file is downloaded decrypted and no editor page opens
+
+#### Scenario: Settings not read
+- **WHEN** the read of the files settings fails on the visitor's page
+- **THEN** no file is offered the editor, and the download works
+
+### Requirement: The visitor's page shows dates in the time zone of the browser
+The system SHALL show the dates of the items on the page of an external link of a private item in the time zone of the visitor's browser, whatever time zone the portal is set to.
+
+#### Scenario: Portal in another time zone
+- **WHEN** a visitor whose browser is in a time zone other than the portal's opens a linked folder
+- **THEN** the date of each item is the moment of its last change in the browser's time zone
+
+### Requirement: A refused proof of a link with a password names both causes
+The system SHALL show Common:PrivateLinkWrongPasswordOrAddress when the server refuses the proof of a link that asks for a password, since the page cannot tell a wrong password from a changed address. It SHALL keep the password field so the visitor can try again, and SHALL NOT say that the password alone is wrong.
+
+#### Scenario: Wrong password
+- **WHEN** a visitor enters a wrong password for a link
+- **THEN** Common:PrivateLinkWrongPasswordOrAddress is shown under the field and the field stays
+
+#### Scenario: Address with a changed part after the hash sign
+- **WHEN** a visitor opens an address whose part after the hash sign has the right form and another value, and enters the right password
+- **THEN** the same message is shown, not Common:IncorrectPassword
+
+### Requirement: The search field of a private room names its reach
+The system SHALL show Files:SearchInOpenFolder as the placeholder of the search field while a private room or a folder inside one is open, active or archived, and Common:Search everywhere else.
+
+#### Scenario: Folder of a private room
+- **WHEN** a folder of a private room is open
+- **THEN** the search field shows Files:SearchInOpenFolder
+
+#### Scenario: Room that is not private
+- **WHEN** a room that is not private is open
+- **THEN** the search field shows Common:Search
+
+### Requirement: A copy or a duplicate of an encrypted file is not reported as an upload
+The system SHALL report the end of a copy or a duplicate of encrypted files, into the same private room or another one, with Common:FileCopiedCount, and the end of a move of encrypted files out of a private room with Common:FileMovedCount. It SHALL NOT show Common:ItemsSuccessfullyUploaded for them.
+
+#### Scenario: Duplicate
+- **WHEN** the user duplicates an encrypted file and the copy is stored
+- **THEN** Common:FileCopiedCount is shown with the count 1, and no text about uploaded elements is shown
+
+#### Scenario: Copy of several files
+- **WHEN** the user copies two encrypted files into a folder of the room and both are stored
+- **THEN** Common:FileCopiedCount is shown with the count 2
+
+#### Scenario: Files moved out of a private room
+- **WHEN** the user moves two encrypted files out of a private room and both are stored
+- **THEN** Common:FileMovedCount is shown with the count 2
+
+#### Scenario: Upload from the device
+- **WHEN** the user uploads a file from the device into a private room
+- **THEN** Common:ItemsSuccessfullyUploaded is shown as before

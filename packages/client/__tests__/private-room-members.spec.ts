@@ -54,8 +54,12 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9200;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
@@ -106,7 +110,7 @@ test.describe("Private room — members bootstrap", () => {
     mockRequest,
     baseUrl,
   }) => {
-    const { keysHandle } = await bootstrapEncryption(
+    const { keysHandle } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -127,7 +131,7 @@ test.describe("Private room — members bootstrap", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await page.waitForResponse(
       (res) =>
@@ -161,7 +165,7 @@ test.describe("Private room — pending access", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -194,7 +198,7 @@ test.describe("Private room — pending access", () => {
     accessHandle.current!.setRoomKeys(ROOM_ID, [ownKey]);
 
     // An encrypted file in the room, wrapped for the inviter only.
-    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -242,8 +246,8 @@ test.describe("Private room — pending access", () => {
       await route.fallback();
     });
 
-    await navigateInApp(page, "/private/filter");
-    const row = page.getByTestId("table-row-0");
+    await navigateInApp(page, "/encrypted/filter");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
     await page.getByTestId("option_invite-users-to-room").click();
@@ -253,7 +257,8 @@ test.describe("Private room — pending access", () => {
     await people.getByTestId("selector_submit_button").click();
     await page.getByTestId("invite_panel_send_button").click();
     await unlockIfPrompted(page, passphrase);
-    await expect(page.getByTestId("invite_panel_result_pending")).toBeVisible({
+    // The panel closes once the invitation is answered; the re-wrap goes on.
+    await expect(page.locator("#invite_panel_modal")).toBeHidden({
       timeout: 30000,
     });
     await test.step("Re-encryption ends with a file left out", async () => {
@@ -265,9 +270,8 @@ test.describe("Private room — pending access", () => {
         page
           .getByRole("alert")
           .filter({ hasText: "could not be made available" }),
-      ).toHaveCount(1);
+      ).toHaveCount(1, { timeout: 30000 });
     });
-    await page.getByTestId("invite_panel_close_button").click();
 
     await page.locator(".info-panel-toggle").click();
     await row.click();
@@ -330,7 +334,7 @@ test.describe("Private room — member removal during uploads", () => {
     baseUrl,
   }) => {
     test.slow();
-    const { keysHandle, passphrase } = await bootstrapEncryption(
+    const { keysHandle, passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -383,7 +387,7 @@ test.describe("Private room — member removal during uploads", () => {
 
     await navigateInApp(
       page,
-      `/private/${ROOM_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `/encrypted/${ROOM_ID}/filter?folder=${SUBFOLDER_ID}`,
     );
     await page.waitForResponse(
       (res) =>
@@ -402,8 +406,8 @@ test.describe("Private room — member removal during uploads", () => {
       .poll(() => filesHandle.current!.getSessions().length, { timeout: 30000 })
       .toBe(1);
 
-    await navigateInApp(page, "/private/filter");
-    const row = page.getByTestId("table-row-0");
+    await navigateInApp(page, "/encrypted/filter");
+    const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await page.locator(".info-panel-toggle").click();
     await row.click();
@@ -480,7 +484,7 @@ test.describe("Private room — member removal from the keyboard", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await page.locator(".info-panel-toggle").click();
@@ -537,117 +541,6 @@ test.describe("Private room — member removal from the keyboard", () => {
   });
 });
 
-test.describe("Private room — refused access change", () => {
-  const REFUSED = "Access not changed: the member has no encryption keys.";
-  const SERVER_SENTENCE = "The user does not have an encryption key";
-
-  test.beforeEach(({ mockRequest }) => {
-    mockRequest.use(
-      rootHandler(TEST_PORT),
-      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
-      selfActivationStatusHandler(TEST_PORT, null, false, true),
-      capabilitiesHandler(TEST_PORT, true),
-      filesSettingsHandler(TEST_PORT),
-    );
-  });
-
-  test("Removal refused", async ({ page, mockRequest, baseUrl }) => {
-    const membersHandle: { current: RoomMembersHandlerHandle | null } = {
-      current: null,
-    };
-    mockRequest.use(
-      ...roomMembersHandlers(TEST_PORT, ROOM_ID, {
-        initial: [
-          {
-            id: CAROL.id,
-            displayName: CAROL.displayName,
-            email: CAROL.email,
-            access: ShareAccessRights.Editing,
-          },
-        ],
-        withoutKeys: [CAROL.id],
-        handle: membersHandle,
-      }),
-      privateRoomListHandler(TEST_PORT, {
-        roomId: ROOM_ID,
-        ownerId: TEST_USER_ID,
-        title: "Private Test Room",
-      }),
-      ...encryptedFilesHandlers(TEST_PORT, {
-        roomId: ROOM_ID,
-        ownerId: TEST_USER_ID,
-      }),
-    );
-
-    await page.goto(`${baseUrl}/private/filter`);
-    const row = page.getByTestId("table-row-0");
-    await expect(row).toBeVisible({ timeout: 15000 });
-    await page.locator(".info-panel-toggle").click();
-    await row.click();
-    await page.getByTestId("info_members_tab").click();
-    await page
-      .getByTestId("info_panel_members_user_role_combobox")
-      .first()
-      .click();
-    await page.getByText("Remove", { exact: true }).last().click();
-    await page.getByTestId("remove_user_confirmation_dialog_ok_button").click();
-
-    await expect(page.getByText(REFUSED)).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText(SERVER_SENTENCE)).toHaveCount(0);
-    await expect(page.getByText("Access denied")).toHaveCount(0);
-    await expect(
-      page.getByTestId("info_panel_members_user_role_combobox").first(),
-    ).toBeVisible();
-    expect(
-      membersHandle.current!.getRequests().some(
-        (r) =>
-          r.method === "PUT" && JSON.stringify(r.body).includes(CAROL.id),
-      ),
-    ).toBe(true);
-  });
-
-  // The mocked user is a member of Carol's room and has no key.
-  test("Leave refused", async ({ page, mockRequest, baseUrl }) => {
-    mockRequest.use(
-      ...roomMembersHandlers(TEST_PORT, ROOM_ID, {
-        initial: [
-          { id: CAROL.id, displayName: CAROL.displayName, email: CAROL.email },
-          { id: TEST_USER_ID, access: ShareAccessRights.Editing },
-        ],
-        withoutKeys: [TEST_USER_ID],
-      }),
-      privateRoomListHandler(TEST_PORT, {
-        roomId: ROOM_ID,
-        ownerId: CAROL.id,
-        title: "Private Test Room",
-      }),
-      ...encryptedFilesHandlers(TEST_PORT, {
-        roomId: ROOM_ID,
-        ownerId: CAROL.id,
-      }),
-    );
-
-    await page.goto(`${baseUrl}/private/filter`);
-    const row = page.getByTestId("table-row-0");
-    await expect(row).toBeVisible({ timeout: 15000 });
-
-    await row.click({ button: "right" });
-    await page.getByText("Leave the room", { exact: true }).click();
-    await page.getByRole("button", { name: "OK", exact: true }).click();
-
-    await expect(page.getByText(REFUSED)).toBeVisible({ timeout: 15000 });
-    await expect(page.getByTestId("leave_room_modal_submit")).toHaveCount(0);
-    await expect(page.getByText(SERVER_SENTENCE)).toHaveCount(0);
-    await expect(page.getByTestId("table-row-0")).toContainText(
-      "Private Test Room",
-    );
-    // The shell answers a 403 with its own toast after half a second unless
-    // the caller reported the failure.
-    await page.waitForTimeout(1000);
-    await expect(page.getByText("Access denied")).toHaveCount(0);
-  });
-});
-
 test.describe("Private room — leaving", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
@@ -683,7 +576,7 @@ test.describe("Private room — leaving", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await expect(row).toContainText("Private Test Room");

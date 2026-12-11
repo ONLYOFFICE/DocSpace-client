@@ -39,9 +39,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const navigate = vi.fn();
 
 vi.mock("react-router", () => ({ useNavigate: () => navigate }));
-vi.mock("SRC_DIR/components/BetaBadgeWrapper", () => ({
-  default: () => null,
-}));
 
 import { takePrivateRoomCreateRequest } from "SRC_DIR/helpers/privateRoomCreateRequest";
 
@@ -76,7 +73,7 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(card?.buttonLabel).toBe("Common:CreatePrivateRoom");
 
     card?.onAction();
-    expect(navigate).toHaveBeenCalledWith("/private/filter");
+    expect(navigate).toHaveBeenCalledWith("/encrypted/filter");
     expect(takePrivateRoomCreateRequest()).toBe(true);
   });
 
@@ -86,7 +83,7 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(card?.buttonLabel).toBe("Common:Open");
 
     card?.onAction();
-    expect(navigate).toHaveBeenCalledWith("/private/filter");
+    expect(navigate).toHaveBeenCalledWith("/encrypted/filter");
     expect(takePrivateRoomCreateRequest()).toBe(false);
   });
 
@@ -108,12 +105,8 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(card.noTour).toBe(true);
   });
 
-  it("Card with the badge: only the card of private rooms carries one", () => {
-    const items = render();
-
-    expect(items.filter((item) => item.badge).map((item) => item.id)).toEqual([
-      "e2e-rooms",
-    ]);
+  it("shows no Beta badge on the card of private rooms", () => {
+    expect(privateCard()?.badge).toBeUndefined();
   });
 
   it("Section not available: no card", () => {

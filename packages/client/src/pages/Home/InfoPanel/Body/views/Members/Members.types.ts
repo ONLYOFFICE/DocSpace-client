@@ -97,6 +97,9 @@ export type MembersProps = {
   isPublicRoom?: boolean;
   isCustomRoom?: boolean;
 
+  setLinkParams?: DialogsStore["setLinkParams"];
+  setEditLinkPanelIsVisible?: DialogsStore["setEditLinkPanelIsVisible"];
+
   primaryLink?: PublicRoomStore["primaryLink"];
   additionalLinks?: PublicRoomStore["additionalLinks"];
   hasExternalLinks?: boolean;
@@ -140,6 +143,9 @@ export type UserProps = {
 
   index?: number;
 
+  /** The room's key list holds no key of this member. */
+  hasNoKey?: boolean;
+
   changeUserRole: (
     option: TOption,
     userId: string,
@@ -177,6 +183,7 @@ export type LinkRowProps = {
   isCustomRoom: boolean;
   setExternalLink?: PublicRoomStore["setExternalLink"];
   deleteExternalLink?: PublicRoomStore["deleteExternalLink"];
+  selfId?: string;
 };
 
 export type UseMembersProps = {

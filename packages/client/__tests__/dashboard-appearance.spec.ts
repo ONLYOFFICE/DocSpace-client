@@ -45,6 +45,7 @@ import {
   freeQuotaHandler,
   quotaHandler,
   rootHandler,
+  roomTagsHandler,
   selfActivationStatusHandler,
   selfByTypeHandler,
   settingsHandler,
@@ -53,7 +54,8 @@ import {
   type UserType,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 /**
  * What the Overview (/dashboard) looks like to everyone who can reach it.
@@ -101,7 +103,8 @@ const FIXED_NOW = new Date("2026-02-10T12:00:00.000Z");
 
 // The portal's own timezone would otherwise render the renewal date differently
 // depending on where the run happens.
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /** The page's own anchors — see Dashboard/DashboardTour/tourSteps.ts. */
 const PROFILE_CARD = '[data-tour-id="dashboard-profile"]';
@@ -648,7 +651,7 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
         (privateRoomsCard === "none" ? 0 : 1),
     );
 
-    // The card of private rooms stands after Forms, carries the Beta badge and
+    // The card of private rooms stands after Forms, carries no badge and
     // offers what its reader can do: create for whoever may create rooms, open
     // for everyone else, and the way to the apps settings while the app is off.
     const privateCard = page.locator(PRIVATE_ROOMS_CARD);
@@ -659,13 +662,13 @@ const dashboardCase = (name: string, testCase: DashboardCase) => {
           `[data-tour-id="dashboard-app-card-ai-forms"] + ${PRIVATE_ROOMS_CARD}`,
         ),
       ).toHaveCount(1);
-      await expect(privateCard.getByText("Private rooms")).toBeVisible();
-      await expect(privateCard.getByText("BETA", { exact: true })).toBeVisible();
+      await expect(privateCard.getByText("Encrypted rooms", { exact: true })).toBeVisible();
+      await expect(privateCard.getByText("BETA", { exact: true })).toHaveCount(0);
       await expect(page.locator(PRIVATE_ROOMS_BUTTON)).toHaveText(
         privateRoomsCard === "off"
           ? "Go to Settings"
           : role.canCreateRooms
-            ? "Create private room"
+            ? "Create encrypted room"
             : "Open",
       );
     }
@@ -725,6 +728,7 @@ test.describe("Dashboard card of private rooms", () => {
       selfByTypeHandler(TEST_PORT, userType),
       selfActivationStatusHandler(TEST_PORT, null, false, true),
       rootHandler(TEST_PORT),
+      roomTagsHandler(TEST_PORT),
     );
     await openDashboard(page, baseUrl, DESKTOP);
   };
@@ -736,9 +740,9 @@ test.describe("Dashboard card of private rooms", () => {
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     // The list starts its own creation, which asks for a key first.
-    await expect(page.getByRole("dialog", { name: "Create key" })).toBeVisible({
+    await expect(page.getByRole("dialog", { name: "Create encryption key" })).toBeVisible({
       timeout: 15_000,
     });
   });
@@ -754,7 +758,7 @@ test.describe("Dashboard card of private rooms", () => {
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });

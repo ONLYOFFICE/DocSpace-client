@@ -112,7 +112,7 @@ The editor SHALL pass the base64-encoded DEK, a crypto engine identifier and the
 - **THEN** the DEK is not part of the signed payload, and the Document Server accepts the configuration with the DEK beside it
 
 ### Requirement: Editor not mounted until keys are ready
-For an encrypted file, the editor SHALL NOT mount the document editor component until the key flow reports the ready state. It SHALL show a message of its own for each state the flow ends in, with an action where the step can be repeated: Common:UnlockKey after a dismissed unlock and Common:TryAgain after a failed request.
+For an encrypted file, the editor SHALL NOT mount the document editor component until the key flow reports the ready state. It SHALL show a message of its own for each state the flow ends in, with an action where the step can be repeated: Common:UnlockKey after a dismissed unlock, Common:TryAgain after a failed request and Common:GenerateNewKey for a user without a key.
 
 #### Scenario: Keys loading
 - **WHEN** the key flow is loading or unlocking
@@ -136,7 +136,7 @@ For an encrypted file, the editor SHALL NOT mount the document editor component 
 
 #### Scenario: No key
 - **WHEN** the key flow ends in the no-key state
-- **THEN** the page shows Common:EncryptionKeysNotConfigured, no button and no editor component
+- **THEN** a dialog titled Common:EncryptedFileNoKeyTitle shows Common:EncryptedFileNoKeyText with the actions Common:GenerateNewKey and Common:CloseButton, and no editor component is mounted
 
 #### Scenario: Request failed
 - **WHEN** the key flow ends in the load-failed state
@@ -342,3 +342,59 @@ The editor SHALL send the mention notification of an encrypted file to the porta
 #### Scenario: Mention in a file that is not encrypted
 - **WHEN** a user mentions someone in a comment of a file that is not encrypted
 - **THEN** the notification request carries the comment text as before
+
+### Requirement: Key setup from the editor leads back to the key flow
+The system SHALL open key setup over the page of the editor when a user without a key presses Common:GenerateNewKey in the dialog of an encrypted file, and SHALL run the key flow of the file again once the key is registered, showing the state that flow ends in. When the dialog or key setup is closed without a key, the page SHALL show Common:EncryptionKeysNotConfigured and no editor component. The dialog SHALL NOT offer Common:GenerateNewKey to a guest.
+
+#### Scenario: Key created
+- **WHEN** the user completes key setup opened from the dialog
+- **THEN** the key flow runs again without a page reload, and the page shows the editor when the flow is ready or the message of the state it ends in, such as Common:EncryptedFileNoAccessYet
+
+#### Scenario: Dialog closed
+- **WHEN** the user presses Common:CloseButton in the dialog
+- **THEN** the dialog closes, the page shows Common:EncryptionKeysNotConfigured and no editor component is mounted
+
+#### Scenario: Key setup closed before its last step
+- **WHEN** the user opens key setup from the dialog and closes it before the last step
+- **THEN** no key is registered and the page shows Common:EncryptionKeysNotConfigured
+
+#### Scenario: Guest
+- **WHEN** a guest without a key opens an encrypted file
+- **THEN** the page shows Common:EncryptionKeysNotConfigured and no action that creates a key
+
+### Requirement: A visitor of an external link is not offered the mobile app
+The system SHALL open a document reached through an external link of a private item in the browser on a phone and on a tablet, as on a desktop. It SHALL NOT show such a visitor the page that offers the mobile app, and SHALL NOT hand the document over to the app on its own, whatever the portal's setting for opening documents: the app does not open a file with the key of a link.
+
+#### Scenario: Visitor on a phone
+- **WHEN** a visitor opens a document of an external link of a private item on a phone
+- **THEN** the document opens in the editor for viewing, and no page offering the mobile app is shown
+
+#### Scenario: Portal opens documents in the app only
+- **WHEN** the portal is set to open documents in the mobile app only and a visitor opens such a document on a phone
+- **THEN** the document opens in the browser, and nothing is handed to the app
+
+#### Scenario: Member of the room on a phone
+- **WHEN** a member opens a file of a private room on a phone, not through a link
+- **THEN** the mobile app is offered as for any other document
+
+### Requirement: The address handed to the mobile app carries no part after the hash sign
+The system SHALL hand the mobile app, and the store page it falls back to, the address of the document without the part after `#`, for every document.
+
+#### Scenario: Document handed to the app
+- **WHEN** a document whose address has a part after `#` is handed to the mobile app
+- **THEN** the address given to the app, and to the store page when the app is not installed, ends before `#`
+
+### Requirement: Editor page names a format the editor does not open encrypted
+When the editor reports error -606 for an encrypted file, the page SHALL show Common:PrivateRoomFormatNotSupported as the description of the error instead of the editor's own text. The rest of the error page is as "Editor error of an encrypted file offers a reload" describes. The page SHALL NOT offer to convert the file or to save it in another format.
+
+#### Scenario: Format refused by the editor
+- **WHEN** the editor reports error -606 for an encrypted file
+- **THEN** the page shows Common:SomethingWentWrong with Common:PrivateRoomFormatNotSupported and no editor component
+
+#### Scenario: Another editor error
+- **WHEN** the editor reports another error for an encrypted file
+- **THEN** the description is the editor's own, as before
+
+#### Scenario: Plain file
+- **WHEN** the editor reports error -606 for a file that is not encrypted
+- **THEN** the editor stays mounted and the page adds nothing

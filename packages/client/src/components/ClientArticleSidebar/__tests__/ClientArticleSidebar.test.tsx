@@ -44,7 +44,7 @@ const { navigateMock, chat, route } = vi.hoisted(() => ({
   navigateMock: vi.fn(),
   // The chat panel's store, or none (a host without the AI providers).
   chat: { store: null as null | Record<string, unknown> },
-  route: { pathname: "/private/filter", search: "" },
+  route: { pathname: "/encrypted/filter", search: "" },
 }));
 
 vi.mock("react-router", () => ({
@@ -212,27 +212,14 @@ describe("ClientArticleSidebar — Private section", () => {
     expect(screen.getByTestId("nav-private-rooms-archive")).toBeInTheDocument();
   });
 
-  it("Beta badge shown", () => {
+  it("shows no Beta badge on the Private item", () => {
     renderSidebar();
 
     expect(
-      within(screen.getByTestId("nav-private-rooms")).getByTestId("beta-badge"),
-    ).toBeInTheDocument();
-    expect(
-      within(screen.getByTestId("nav-private-rooms-archive")).queryByTestId(
+      within(screen.getByTestId("nav-private-rooms")).queryByTestId(
         "beta-badge",
       ),
     ).toBeNull();
-  });
-
-  it("Badge tooltip", () => {
-    renderSidebar();
-
-    const badge = within(screen.getByTestId("nav-private-rooms")).getByTestId(
-      "beta-badge",
-    );
-    expect(badge).toHaveAttribute("data-title", "Common:PrivateRoomsBetaTitle");
-    expect(badge).toHaveTextContent("Common:PrivateRoomsBetaDescription");
   });
 });
 
@@ -264,7 +251,7 @@ describe("ClientArticleSidebar — an opened AI room on its short address", () =
     try {
       renderSidebar(aiHub, { selectedFolder });
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted/filter";
       route.search = "";
     }
     return screen.getByTestId("nav").dataset.activeId;
@@ -335,7 +322,7 @@ describe("ClientArticleSidebar — an opened AI room on its short address", () =
       );
       expect(activeId()).toBe("ai-rooms-skills");
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted/filter";
       route.search = "";
     }
   });
@@ -394,7 +381,7 @@ describe("ClientArticleSidebar — collapsed", () => {
         hasMoreThreads: true,
       });
     } finally {
-      route.pathname = "/private/filter";
+      route.pathname = "/encrypted/filter";
       route.search = "";
     }
 
@@ -560,7 +547,6 @@ describe("ClientArticleSidebar — New-items counter on the section item", () =>
 
     expect(counter).toHaveTextContent("3");
     expect(counter).toHaveAttribute("data-folder", "private");
-    expect(item.getByTestId("beta-badge")).toBeInTheDocument();
   });
 
   it("shows no counter while the Private root has nothing new", () => {
@@ -569,7 +555,6 @@ describe("ClientArticleSidebar — New-items counter on the section item", () =>
     const item = within(screen.getByTestId("nav-private-rooms"));
 
     expect(item.queryByTestId("new-files-badge")).toBeNull();
-    expect(item.getByTestId("beta-badge")).toBeInTheDocument();
   });
 
   it("shows no counter when the server lists no Private root", () => {

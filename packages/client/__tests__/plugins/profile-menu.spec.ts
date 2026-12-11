@@ -39,7 +39,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/profile-menu/plugin.js";
 const MODAL_DIALOG_PLUGIN_REQUEST_URL =
@@ -287,6 +291,7 @@ test.describe("Profile menu plugin entries on a phone", () => {
     ]);
     await page.goto(`${baseUrl}${PERSONAL_FOLDER_URL}`);
     await pluginsLoaded;
+    await expect(page.getByTestId("ai-chat-button")).toBeVisible();
 
     await page.getByTestId("avatar").first().click();
 
@@ -311,9 +316,9 @@ test.describe("Profile menu plugin entries on a phone", () => {
       ]),
     ).toEqual([
       "user-menu-hotkeys",
+      "modal-dialog-sample-about",
       "profile-menu-sample-account-info",
       "profile-menu-sample-quick-help",
-      "modal-dialog-sample-about",
       "user-menu-support",
     ]);
 

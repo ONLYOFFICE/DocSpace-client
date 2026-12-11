@@ -39,6 +39,8 @@ import React from "react";
 import type { EditorConfigBase } from "@onlyoffice/doceditor-types";
 
 import { getFileEncryptionAccess } from "@docspace/shared/api/files";
+import { getFilePublicKeys } from "@docspace/shared/api/privacy";
+import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
 import { useEncryptionOptional } from "@docspace/shared/context/encryption";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
@@ -54,11 +56,18 @@ import {
   parseDSE3Header,
 } from "@docspace/shared/services/encryption/streaming-encryption";
 import { loadFileSenderKeysSafe } from "@docspace/shared/services/private-room/room-member-keys";
+import {
+  openVisitorLink,
+  readLinkSecret,
+  readVisitorFileDek,
+} from "@docspace/shared/services/private-room/private-link-visitor";
 import type { TUser } from "@docspace/shared/api/people/types";
+import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 
 import {
   useEncryptionKeysLoad,
   useEncryptionKeysReady,
+  useLoadedEncryptionKeys,
 } from "@/components/EncryptionProviderWrapper";
 import type { IInitialConfig } from "@/types";
 
@@ -83,16 +92,24 @@ export type TFileEncryptionStatus =
   | "key-replaced"
   | "no-key"
   | "load-failed"
-  | "error";
+  | "error"
+  /** A visitor of a link that has a password: the page waits for it. */
+  | "link-password"
+  /** A non-member at an address with the key of a link but not its secret. */
+  | "link-incomplete";
 
 type TFileEncryptionState = {
   status: TFileEncryptionStatus;
   encryptionKeys?: TEditorEncryptionKeys;
+  /** The password of the link sent last did not open it. */
+  linkPasswordWrong?: boolean;
 };
 
 export type TUseFileEncryptionKeys = TFileEncryptionState & {
   /** Runs the flow again; a failed read of the user's key list is repeated first. */
   retry: () => void;
+  /** Opens a link that has a password with what its visitor typed. */
+  submitLinkPassword: (password: string) => void;
 };
 
 type TFileEncryptionAccess = Awaited<
@@ -152,6 +169,15 @@ const recoverFilenameWithDek = async (
   }
 };
 
+/** The server answers a caller who reads the file only through the link with the entry of the link. */
+const readsThroughLinkOnly = async (fileId: number, hasUser: boolean) => {
+  try {
+    return !!(await getFilePublicKeys(fileId))?.some((key) => key.isLink);
+  } catch {
+    return !hasUser;
+  }
+};
+
 const useFileEncryptionKeys = (
   config: IInitialConfig | undefined,
   user: TUser | undefined,
@@ -162,6 +188,8 @@ const useFileEncryptionKeys = (
     status: isEncrypted ? "loading" : "off",
   });
   const [attempt, setAttempt] = React.useState(0);
+  // What the visitor of a link typed; kept for this page only.
+  const linkPassword = React.useRef("");
   // Spec: private-rooms/editor-integration, "Editor fetches the file's access entries"
   const accessRequest = React.useRef<{
     key: string;
@@ -185,6 +213,7 @@ const useFileEncryptionKeys = (
   const hasEncryptionContext = !!encryption;
   const hasConfiguredKey = !!encryption?.hasConfiguredKey;
   const keysReady = useEncryptionKeysReady();
+  const loadedKeys = useLoadedEncryptionKeys();
   const { failed: keysLoadFailed, reload: reloadKeys } =
     useEncryptionKeysLoad();
 
@@ -197,7 +226,90 @@ const useFileEncryptionKeys = (
     let cancelled = false;
     let dek: Uint8Array | null = null;
 
+    // A visitor of an external link: the address carries the key of the
+    // link and, after #, its secret. The file key is opened with the key of
+    // the link, and no key of a user is asked for.
+    // Spec: private-rooms/file-operations, "What a visitor of an external link can do"
+    const acquireAsVisitor = async (share: string, secret: string) => {
+      try {
+        const numericFileId =
+          typeof fileId === "number" ? fileId : Number(fileId);
+        setState({ status: "loading" });
+
+        // The sealed key of a link comes with a proof alone, so the page of
+        // the editor opens the link again. A link with a password is asked
+        // for it first: a proof without it would count as a wrong password.
+        const linkStatus = await validatePublicRoomKey(share);
+        const needsPassword = !!linkStatus?.passwordRequired;
+        const password = linkPassword.current;
+        if (needsPassword && !password) {
+          if (!cancelled) setState({ status: "link-password" });
+          return;
+        }
+
+        const opened = await openVisitorLink(
+          share,
+          secret,
+          needsPassword ? password : undefined,
+        );
+        if (opened.state === "wrong-proof" && needsPassword) {
+          linkPassword.current = "";
+          if (!cancelled) {
+            setState({ status: "link-password", linkPasswordWrong: true });
+          }
+          return;
+        }
+        if (opened.state !== "open") {
+          if (!cancelled) setState({ status: "no-access" });
+          return;
+        }
+        const key = await readVisitorFileDek(opened.link, numericFileId);
+        if (key === "not-ready") {
+          if (!cancelled) setState({ status: "no-access" });
+          return;
+        }
+        dek = key;
+        await recoverFilenameWithDek(numericFileId, fileViewUrl, dek);
+        if (cancelled) return;
+        setState({
+          status: "ready",
+          encryptionKeys: {
+            dek: arrayBufferToBase64(dek),
+            contractVersion: EDITOR_CONTRACT_VERSION,
+          },
+        });
+      } catch (error) {
+        // The request of the error carries the proof of the link: only its status or message is logged.
+        const { response, message } = error as {
+          response?: { status?: number };
+          message?: string;
+        };
+        console.error(
+          "[ENCRYPTION] editor key of a link failed:",
+          response?.status ?? message,
+        );
+        if (!cancelled) setState({ status: "error" });
+      } finally {
+        if (dek) {
+          wipeDek(dek);
+          dek = null;
+        }
+      }
+    };
+
     const acquire = async () => {
+      const share = new URLSearchParams(window.location.search).get("share");
+      const secret = share ? readLinkSecret(window.location.hash) : null;
+      if (share && secret) {
+        await acquireAsVisitor(share, secret);
+        return;
+      }
+      // Spec: private-rooms/editor-integration, "Editor of a linked file opened without its secret names the whole link"
+      if (share && (await readsThroughLinkOnly(Number(fileId), !!userId))) {
+        if (!cancelled) setState({ status: "link-incomplete" });
+        return;
+      }
+
       try {
         const currentUserId = userId ? String(userId) : "";
         const numericFileId =
@@ -283,18 +395,15 @@ const useFileEncryptionKeys = (
         await recoverFilenameWithDek(numericFileId, fileViewUrl, dek);
         if (cancelled) return;
 
-        const serverKeyPairs = config?.editorConfig?.encryptionKeys;
-        const serverCryptoEngineId = (
-          serverKeyPairs?.find((k) => String(k.userId) === currentUserId) ??
-          serverKeyPairs?.[0]
-        )?.cryptoEngineId;
+        // Spec: private-rooms/editor-integration, "DEK handed to the editor configuration"
+        const cryptoEngineId = selectUserKey(loadedKeys)?.cryptoEngineId;
 
         const encryptionKeys: TEditorEncryptionKeys = {
           dek: arrayBufferToBase64(dek),
           contractVersion: EDITOR_CONTRACT_VERSION,
         };
-        if (typeof serverCryptoEngineId === "string") {
-          encryptionKeys.cryptoEngineId = serverCryptoEngineId;
+        if (typeof cryptoEngineId === "string") {
+          encryptionKeys.cryptoEngineId = cryptoEngineId;
         }
 
         if (cancelled) return;
@@ -338,7 +447,15 @@ const useFileEncryptionKeys = (
     setAttempt((current) => current + 1);
   }, [keysLoadFailed, reloadKeys]);
 
-  return React.useMemo(() => ({ ...state, retry }), [state, retry]);
+  const submitLinkPassword = React.useCallback((password: string) => {
+    linkPassword.current = password;
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return React.useMemo(
+    () => ({ ...state, retry, submitLinkPassword }),
+    [state, retry, submitLinkPassword],
+  );
 };
 
 export default useFileEncryptionKeys;

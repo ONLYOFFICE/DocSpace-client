@@ -44,7 +44,14 @@ import {
   webPluginsUpdateHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
+
+const PLUGIN_SDK_URL = "/developer-tools/plugin-sdk";
+const INTEGRATION_PLUGINS_URL = "/portal-settings/integration/plugins";
 
 test.describe("Plugins", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -56,24 +63,21 @@ test.describe("Plugins", () => {
     );
   });
 
-  test("should navigate to plugins page and display empty state", async ({
+  test("should show the upload and no list while no plugin is installed", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
+    await expect(page.locator('[data-testid^="plugin_test-plugin"]')).toHaveCount(
+      0,
+    );
 
-    const emptyView = page.getByTestId("empty-screen-container");
-    await expect(emptyView).toBeVisible();
-
-    await expectScreenshot(page, ["desktop", "plugins", "plugins-empty.png"]);
-
-    const emptyTitle = page.getByText(/No plugins/i);
-    await expect(emptyTitle).toBeVisible();
+    await expectScreenshot(page, ["desktop", "plugins", "plugin-sdk-empty.png"]);
   });
 
   test("should display plugins list with data", async ({
@@ -83,51 +87,47 @@ test.describe("Plugins", () => {
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT, "withData"));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
 
     const pluginsList = page.locator('[data-testid^="plugin_test-plugin"]');
     await expect(pluginsList).toHaveCount(2);
 
     const plugin1 = page.getByTestId("plugin_test-plugin-one");
     await expect(plugin1).toBeVisible();
-    await expect(
-      plugin1.getByText("Test Plugin One for e2e testing"),
-    ).toBeVisible();
+    await expect(plugin1.getByTestId("title_plugin_test-plugin-one")).toHaveText(
+      "test-plugin-one",
+    );
     await expect(plugin1.getByText("1.1.0")).toBeVisible();
+    await expect(plugin1.getByText("Workspace")).toBeVisible();
 
     const plugin3 = page.getByTestId("plugin_test-plugin-three");
     await expect(plugin3).toBeVisible();
-    await expect(
-      plugin3.getByText("Test Plugin Three for e2e testing"),
-    ).toBeVisible();
     await expect(plugin3.getByText("1.3.0")).toBeVisible();
+
+    await expectScreenshot(page, ["desktop", "plugins", "plugin-sdk-list.png"]);
   });
 
-  test("should upload .zip plugin when upload is enabled", async ({
+  test("should upload a .zip plugin when upload is enabled", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT, "withData"));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
 
     const pluginsListBefore = page.locator(
       '[data-testid^="plugin_test-plugin"]',
     );
     await expect(pluginsListBefore).toHaveCount(2);
 
-    const dropzone = page.getByTestId("upload_plugin_dropzone");
-    await expect(dropzone).toBeVisible();
-    const dropzoneInput = dropzone.getByTestId("dropzone-input");
-
     mockRequest.use(webPluginsAddHandler(TEST_PORT));
 
-    await dropzoneInput.setInputFiles({
+    await page.getByTestId("upload_plugin_input").setInputFiles({
       name: "dummy.zip",
       mimeType: "application/zip",
       buffer: Buffer.from("dummy zip data"),
@@ -149,9 +149,9 @@ test.describe("Plugins", () => {
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT, "withData"));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
 
     const plugin1 = page.getByTestId("plugin_test-plugin-one");
     await expect(plugin1).toBeVisible();
@@ -165,10 +165,12 @@ test.describe("Plugins", () => {
     mockRequest.use(webPluginsUpdateHandler(TEST_PORT));
 
     await toggleSwitch.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     await expect(toggleSwitchInput).not.toBeChecked();
 
     await toggleSwitch.click();
+    await page.getByTestId("confirm_toggle_plugin_button").click();
 
     await expect(toggleSwitchInput).toBeChecked();
   });
@@ -180,9 +182,9 @@ test.describe("Plugins", () => {
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT, "withData"));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toBeVisible();
 
     const pluginsListBefore = page.locator(
       '[data-testid^="plugin_test-plugin"]',
@@ -192,13 +194,8 @@ test.describe("Plugins", () => {
     const plugin3 = page.getByTestId("plugin_test-plugin-three");
     await expect(plugin3).toBeVisible();
 
-    const settingsButton = plugin3.getByTestId("open_settings_icon_button");
-    await expect(settingsButton).toBeVisible();
-    await settingsButton.click();
-
-    const deleteButton = page.getByTestId("settings_delete_plugin_button");
-    await expect(deleteButton).toBeVisible();
-    await deleteButton.click();
+    await plugin3.getByTestId("context-menu-button").first().click();
+    await page.getByTestId("plugin-delete").click();
 
     const confirmDeleteButton = page.getByTestId(
       "confirm_delete_plugin_button",
@@ -214,30 +211,62 @@ test.describe("Plugins", () => {
     await expect(plugin3).not.toBeVisible();
   });
 
-  test("should display plugin information correctly", async ({
+  test("should show the information about a plugin apart from its settings", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
     mockRequest.use(webPluginsHandler(TEST_PORT, "withData"));
 
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
-
-    await expect(page.locator(".settings-section_header")).toBeVisible();
+    await page.goto(`${baseUrl}${PLUGIN_SDK_URL}`);
 
     const plugin1 = page.getByTestId("plugin_test-plugin-one");
     await expect(plugin1).toBeVisible();
 
-    await expect(
-      plugin1.getByRole("heading", { name: "test-plugin-one" }),
-    ).toBeVisible();
+    await plugin1.getByTestId("context-menu-button").first().click();
 
-    const versionBadge = plugin1.getByTestId(
-      "plugin_version_test-plugin-one_badge",
+    await expect(page.getByTestId("plugin-info")).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "View source" })).toHaveCount(
+      0,
     );
-    await expect(versionBadge).toBeVisible();
-    await expect(versionBadge).toContainText("1.1.0");
+
+    await page.getByTestId("plugin-info").click();
+
+    const info = page.getByTestId("plugin-info-dialog");
+    await expect(info.getByTestId("modal-dialog")).toBeVisible();
+    await expect(info.getByTestId("plugin_info_version")).toContainText(
+      "1.1.0",
+    );
+    await expect(info.getByTestId("plugin_info_access")).toHaveText(
+      "Workspace",
+    );
+
+    await expectScreenshot(page, ["desktop", "plugins", "plugin-sdk-info.png"]);
   });
 
-});
+  test("should keep the plugin samples on the Integration tab with a link to the Plugin SDK", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(webPluginsHandler(TEST_PORT, "withSystemLocaleSample"));
 
+    await page.goto(`${baseUrl}${INTEGRATION_PLUGINS_URL}`);
+
+    await expect(
+      page.getByTestId("locale-sample_go_to_repo_button"),
+    ).toBeVisible();
+    await expect(page.getByTestId("upload_plugin_button")).toHaveCount(0);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins",
+      "integration-plugin-samples.png",
+    ]);
+
+    await page.getByTestId("plugin_sdk_page_button").click();
+
+    await expect(page).toHaveURL(new RegExp(`${PLUGIN_SDK_URL}$`));
+    await expect(page.getByTestId("plugin_locale-sample")).toBeVisible();
+  });
+});

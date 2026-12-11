@@ -252,25 +252,7 @@ describe("PrivateChangeOwnerDialog", () => {
       userId: "me",
     });
     expect(mocks.toastr.success).toHaveBeenCalledWith("Common:YouLeftTheRoom");
-    expect(mocks.push).toHaveBeenCalledWith("/private?privateRooms=true");
-  });
-
-  it("Leave after an owner change refused", async () => {
-    mocks.leaveRoom.mockRejectedValueOnce(
-      Object.assign(new Error("Server text"), { response: { status: 403 } }),
-    );
-    await open();
-
-    await submit(true);
-
-    expect(mocks.toastr.error).toHaveBeenCalledTimes(1);
-    expect(mocks.toastr.error).toHaveBeenCalledWith(
-      "Common:EncryptedAccessChangeRefused",
-    );
-    expect(mocks.toastr.success).not.toHaveBeenCalled();
-    expect(mocks.onChanged).toHaveBeenCalledWith(ROOM_ID);
-    expect(mocks.onClose).toHaveBeenCalled();
-    expect(mocks.push).not.toHaveBeenCalled();
+    expect(mocks.push).toHaveBeenCalledWith("/encrypted?privateRooms=true");
   });
 
   it("Leave after an owner change fails for another reason", async () => {

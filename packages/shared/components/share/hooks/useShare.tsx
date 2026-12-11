@@ -52,6 +52,19 @@ import { isDesktop } from "../../../utils";
 import { AnalyticsEvents, FolderType, ShareAccessRights } from "../../../enums";
 import type { TFileLink } from "../../../api/files/types";
 import { ShareLinkService } from "../../../services/share-link.service";
+import {
+  PRIVATE_ITEM_LINKS_LIMIT,
+  PRIVATE_LINK_RIGHTS,
+  createPrivateItemLink,
+  PrivateLinkNotSavedError,
+  canReadPrivateLinkAddress,
+  isPrivateLinkReady,
+  readPrivateLinkAddress,
+  refreshPrivateLinksReadiness,
+  shareLinkSecretsWithManagers,
+  editPrivateItemLink,
+  revokePrivateItemLink,
+} from "../../../services/private-room/private-links";
 import { getExternalFolderLinks, getExternalLinks } from "../../../api/files";
 
 import { TOption } from "@onlyoffice/apps-ui-kit/components/combobox";
@@ -63,6 +76,7 @@ import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import LinkRow from "../sub-components/LinkRow";
 import ShareHeader from "../sub-components/ShareHeader";
 import { CreateButton } from "../sub-components/CreateButton";
+import { RevokePrivateLinkDialog } from "../sub-components/RevokePrivateLinkDialog";
 
 import styles from "../Share.module.scss";
 import { copyShareLink, evenPrimaryLink } from "../Share.helpers";
@@ -85,6 +99,8 @@ export const useShare = ({
   isExternalShareRestricted,
   blockExistingLinksOnRestrict,
   defaultShareLinkInternal,
+  privateLinks,
+  selfId,
 }: UseShareProps) => {
   const isFolder = infoPanelSelection.isFolder;
 
@@ -95,14 +111,51 @@ export const useShare = ({
 
   const mountedRef = useRef(true);
 
-  const requestRunning = useRef(false);
+  // Counts the reads of the links: only the answer of the latest is applied.
+  const linksRequest = useRef(0);
   const isInit = useRef(!!fileLinkProps);
 
   const [isLoadedAddLinks, setIsLoadedAddLinks] = useState(true);
   // Set while the link the create row asked for is on its way: the row that
   // shows it takes the focus the create row held, which goes away with it.
   const [focusCreatedLink, setFocusCreatedLink] = useState(false);
-  const hideSharePanel = !infoPanelSelection?.canShare;
+  // An entry of a private room reports no right to share: who manages the
+  // room's links is decided by the room (`canManagePrivateLinks`).
+  const hideSharePanel = !infoPanelSelection?.canShare && !privateLinks;
+
+  const [linkToRevoke, setLinkToRevoke] = useState<TFileLink | null>(null);
+
+  const showError = (error: unknown) => {
+    console.error(error);
+    const message =
+      (error as AxiosError<{ error?: { message?: string } }>)?.response?.data
+        ?.error?.message ?? (error as { message?: string })?.message;
+    toastr.error((message ?? error) as TData);
+  };
+
+  const copyPrivateLink = async (link: TFileLink) => {
+    // Spec: private-rooms/room-membership, "A link to a folder or a room is ready when every file has its key"
+    if (!isPrivateLinkReady(link)) {
+      toastr.warning(t("Common:PrivateLinkNotReady"));
+      return;
+    }
+
+    const address = await readPrivateLinkAddress(
+      infoPanelSelection,
+      link,
+      selfId ?? "",
+    ).catch(() => {
+      toastr.error(t("Common:PrivateLinkAddressUnavailable"));
+      return null;
+    });
+    if (!address) return;
+
+    await copyShareLink(
+      infoPanelSelection,
+      { ...link, sharedTo: { ...link.sharedTo, shareLink: address } },
+      t,
+    );
+  };
 
   // The panel stays mounted as the selection changes: a link asked for the
   // item before must not take the focus in the links of the next one.
@@ -118,22 +171,53 @@ export const useShare = ({
     };
   }, []);
 
+  // Spec: private-rooms/room-membership, "The links shown belong to the selected item"
   const fetchLinks = useCallback(async () => {
-    if (requestRunning.current || hideSharePanel) return;
+    if (hideSharePanel) return;
 
-    requestRunning.current = true;
+    linksRequest.current += 1;
+    const request = linksRequest.current;
+    const isLatest = () => request === linksRequest.current;
 
     const getExternalLinksMethod = isFolder
       ? getExternalFolderLinks
       : getExternalLinks;
 
-    const res = await getExternalLinksMethod(infoPanelSelection.id);
+    let res: Awaited<ReturnType<typeof getExternalLinksMethod>>;
+    try {
+      res = await getExternalLinksMethod(infoPanelSelection.id);
+      if (privateLinks && isLatest()) {
+        await refreshPrivateLinksReadiness(infoPanelSelection, res.items);
+      }
+    } catch (error) {
+      if (isLatest()) {
+        setIsLoading(false);
+        toastr.error(error as TData);
+      }
+      return;
+    }
+    if (!isLatest()) return;
 
     setFileLinks(res.items);
     setIsLoading(false);
     isInit.current = false;
-    requestRunning.current = false;
-  }, [infoPanelSelection?.id, hideSharePanel, isFolder, setIsLoading]);
+
+    // Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"
+    if (privateLinks) {
+      void shareLinkSecretsWithManagers(
+        infoPanelSelection,
+        res.items,
+        selfId ?? "",
+      );
+    }
+  }, [
+    infoPanelSelection?.id,
+    hideSharePanel,
+    isFolder,
+    setIsLoading,
+    privateLinks,
+    selfId,
+  ]);
 
   useEffect(() => {
     if (hideSharePanel) {
@@ -161,7 +245,67 @@ export const useShare = ({
     setFileLinks([...fileLinks, ...[link]]);
   };
 
+  /**
+   * Spec: private-rooms/room-membership, "External link of a private item keeps the link model of the portal"
+   * and "A link without a password is limited to one file to view"
+   */
+  const addPrivateLink = async () => {
+    const primary = !evenPrimaryLink(fileLinks as TFileLink[]);
+
+    // A link to a folder needs a password, which the settings of the link
+    // ask for before it is made.
+    if (isFolder) {
+      setEditLinkPanelIsVisible(true);
+      setLinkParams({
+        link: { sharedTo: { primary } } as TFileLink,
+        item: infoPanelSelection,
+        privateLinkUserId: selfId,
+        updateLink: (newLink: TFileLink) => {
+          if (mountedRef.current) setFileLinks((links) => [...links, newLink]);
+        },
+      });
+      return false;
+    }
+
+    addLoaderLink();
+    const dropLoader = () =>
+      setFileLinks((links) =>
+        links.filter((link) => !("isLoaded" in link && link.isLoaded)),
+      );
+
+    try {
+      const made = await createPrivateItemLink(
+        infoPanelSelection,
+        selfId ?? "",
+        { primary },
+      );
+
+      if (!made) {
+        dropLoader();
+        return false;
+      }
+
+      setFileLinks((links) =>
+        links.map((link) =>
+          "isLoaded" in link && link.isLoaded ? made.link : link,
+        ),
+      );
+      await copyPrivateLink(made.link);
+      return true;
+    } catch (error) {
+      dropLoader();
+      if (error instanceof PrivateLinkNotSavedError) {
+        toastr.error(t("Common:PrivateLinkNotSaved"));
+      } else {
+        showError(error);
+      }
+      return false;
+    }
+  };
+
   const addGeneralLink = async () => {
+    if (privateLinks) return addPrivateLink();
+
     try {
       addLoaderLink();
 
@@ -211,6 +355,13 @@ export const useShare = ({
 
   const addAdditionalLinks = async () => {
     if (!isLoadedAddLinks) return;
+
+    if (privateLinks) {
+      setIsLoadedAddLinks(false);
+      await addPrivateLink();
+      setIsLoadedAddLinks(true);
+      return;
+    }
 
     setIsLoadedAddLinks(false);
 
@@ -277,7 +428,39 @@ export const useShare = ({
     setFileLinks(newArr);
   };
 
+  const editPrivateLink = async (link: TFileLink, changed: TFileLink) => {
+    try {
+      setLoadingLinks((val) => [...val, link.sharedTo.id]);
+      updateLink(link, await editPrivateItemLink(infoPanelSelection, changed));
+    } catch (error) {
+      setLoadingLinks((val) => val.filter((id) => id !== link.sharedTo.id));
+      showError(error);
+    }
+  };
+
+  const revokePrivateLink = async () => {
+    if (!linkToRevoke) return;
+
+    try {
+      await revokePrivateItemLink(infoPanelSelection, linkToRevoke);
+      deleteLink(linkToRevoke.sharedTo.id);
+      toastr.success(t("Common:LinkRemoved"));
+    } catch (error) {
+      showError(error);
+    } finally {
+      setLinkToRevoke(null);
+    }
+  };
+
   const changeShareOption = async (item: TOption, link: TFileLink) => {
+    if (privateLinks) {
+      await editPrivateLink(link, {
+        ...link,
+        sharedTo: { ...link.sharedTo, internal: item.internal || false },
+      });
+      return;
+    }
+
     if (link.sharedTo.isExpired) {
       link.sharedTo.expirationDate =
         addToDate(now(), 7, "days")?.toISO() ?? null;
@@ -351,6 +534,19 @@ export const useShare = ({
   };
 
   const removeLink = async (link: TFileLink, isReactivate: boolean = false) => {
+    if (privateLinks) {
+      if (!isReactivate) return setLinkToRevoke(link);
+
+      await editPrivateLink(link, {
+        ...link,
+        sharedTo: {
+          ...link.sharedTo,
+          expirationDate: addToDate(now(), 7, "days")?.toISO() ?? null,
+        },
+      });
+      return;
+    }
+
     try {
       setLoadingLinks((val) => [...val, link.sharedTo.id]);
 
@@ -398,6 +594,7 @@ export const useShare = ({
     setLinkParams({
       link,
       item: infoPanelSelection,
+      privateLinkUserId: privateLinks ? selfId : undefined,
       updateLink: (newLink: TFileLink) => {
         if (!mountedRef.current) return;
         updateLink(link, newLink);
@@ -415,6 +612,23 @@ export const useShare = ({
     link: TFileLink,
     expirationDate: DateTime | null,
   ) => {
+    if (privateLinks) {
+      // Spec: private-rooms/room-membership, "A link without a password is limited to one file to view"
+      if (!expirationDate && !link.sharedTo.passwordRequired) {
+        toastr.warning(t("Common:PrivateLinkNeedsEndDate"));
+        return;
+      }
+
+      await editPrivateLink(link, {
+        ...link,
+        sharedTo: {
+          ...link.sharedTo,
+          expirationDate: expirationDate ? toISOString(expirationDate) : null,
+        },
+      });
+      return;
+    }
+
     try {
       setLoadingLinks([...loadingLinks, link.sharedTo.id]);
 
@@ -467,10 +681,45 @@ export const useShare = ({
       return;
     }
 
+    // A link of a private item is blocked by the portal as any other is.
+    if (privateLinks) return copyPrivateLink(link);
+
     await copyShareLink(infoPanelSelection, link, t);
   };
 
+  const canCopyPrivateLink = (link: TFileLink) =>
+    canReadPrivateLinkAddress(link);
+
   const getData = (link: TFileLink): ContextMenuModel[] => {
+    // No embedding of a private item, and no address without its secret.
+    if (privateLinks) {
+      return [
+        {
+          key: "edit-link-key",
+          label: t("Common:LinkSettings"),
+          icon: SettingsReactSvgUrl,
+          onClick: () => onEditLink(link),
+        },
+        {
+          key: "copy-link-settings-key",
+          label: t("Common:CopySharedLink"),
+          icon: CopyToReactSvgUrl,
+          onClick: () => onCopyLink(link),
+          disabled: !canCopyPrivateLink(link),
+        },
+        {
+          key: "delete-link-separator",
+          isSeparator: true,
+        },
+        {
+          key: "delete-link-key",
+          label: t("Common:RevokeLink"),
+          icon: OutlineReactSvgUrl,
+          onClick: () => removeLink(link),
+        },
+      ];
+    }
+
     const isRestrictedByAdmin =
       isExternalShareRestricted && !link.sharedTo.internal;
 
@@ -533,16 +782,21 @@ export const useShare = ({
     [fileLinks],
   );
 
-  const availableShareRights = infoPanelSelection?.availableShareRights;
+  const availableShareRights = privateLinks
+    ? PRIVATE_LINK_RIGHTS
+    : infoPanelSelection?.availableShareRights;
 
-  const countCanCreateLink = Math.max(
-    0,
-    (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) +
-      (infoPanelSelection?.shareSettings?.PrimaryExternalLink ?? 0) -
-      1,
-  );
+  const countCanCreateLink = privateLinks
+    ? PRIVATE_ITEM_LINKS_LIMIT - 1
+    : Math.max(
+        0,
+        (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) +
+          (infoPanelSelection?.shareSettings?.PrimaryExternalLink ?? 0) -
+          1,
+      );
 
-  const canAddLink = (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) > 0;
+  const canAddLink =
+    privateLinks || (infoPanelSelection?.shareSettings?.ExternalLink ?? 0) > 0;
 
   const blockLinkCreation =
     isExternalShareRestricted &&
@@ -627,10 +881,19 @@ export const useShare = ({
           availableShareRights={availableShareRights}
           hideLinkTypeSelector={hideLinkTypeSelector}
           isExternalShareRestricted={isExternalShareRestricted}
+          canCopyLink={privateLinks ? canCopyPrivateLink : undefined}
         />
       )),
     ];
   };
 
-  return { getLinkElements };
+  const privateLinkDialog = privateLinks ? (
+    <RevokePrivateLinkDialog
+      visible={!!linkToRevoke}
+      onConfirm={revokePrivateLink}
+      onClose={() => setLinkToRevoke(null)}
+    />
+  ) : null;
+
+  return { getLinkElements, privateLinkDialog };
 };

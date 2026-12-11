@@ -64,7 +64,11 @@ import {
   roomTagsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The AI Chat section, drawn by Home with the Rooms machinery on the
@@ -576,6 +580,35 @@ test.describe("AI Chat section", () => {
       await expect(page.getByTestId("ai-template-verified")).toHaveCount(0);
     });
 
+    // Spec: ai-agents-list, "A card reads nothing of its own"
+    test("draws the cards from the list alone, with no read per agent", async ({
+      page,
+      baseUrl,
+    }) => {
+      const perAgentReads: string[] = [];
+      page.on("request", (request) => {
+        const url = request.url();
+        if (
+          /\/files\/rooms\/\d+\/(sources|model)(\?|$)/.test(url) ||
+          url.includes("/ai/profiles/get-by-id")
+        )
+          perAgentReads.push(url);
+      });
+      await page.goto(`${baseUrl}${AGENTS_URL}`);
+
+      const card = tileOf(page, AI_PROJECT_WITH_SOURCES.title);
+      await expect(card.getByTestId("ai-project-tile-model")).toHaveText(
+        AI_PROJECT_WITH_SOURCES.aiProject.profile!.name,
+      );
+      await expect(card.getByTestId("ai-project-tile-skills-item")).toHaveCount(2);
+      await expect(card.getByTestId("ai-project-tile-knowledge")).toContainText(
+        AI_PROJECT_WITH_SOURCES.aiProject.knowledgeRooms[0].title,
+      );
+      await expect(tileOf(page, FINANCE_AGENT.title)).toBeVisible();
+
+      expect(perAgentReads).toEqual([]);
+    });
+
     // Spec: ai-agents-list, "Agent card" (every card of the list is as high)
     test("draws the agent cards in rows that do not overlap", async ({
       page,
@@ -955,9 +988,12 @@ test.describe("AI Chat section", () => {
       );
       await page.getByTestId("leave_room_modal_submit").click();
 
-      await expect(page.getByTestId("toast-content")).toContainText(
-        "You have left the agent",
-      );
+      // The read-only notice of a Member's agent may still be on the screen.
+      await expect(
+        page
+          .getByTestId("toast-content")
+          .filter({ hasText: "You have left the agent" }),
+      ).toBeVisible();
       await expect
         .poll(() => new URL(page.url()).pathname)
         .toBe(AI_ROOMS_URL);

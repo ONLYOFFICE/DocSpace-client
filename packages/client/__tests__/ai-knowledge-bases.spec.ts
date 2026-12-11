@@ -44,7 +44,6 @@ import {
   aiConfigHandler,
   aiChatStoreHandlers,
   aiKnowledgeBasesHandlers,
-  knowledgeBaseFilesMock,
   KNOWLEDGE_BASES,
   KNOWLEDGE_BASE_FAILED_ID,
   KNOWLEDGE_BASE_INDEXED_ID,
@@ -55,13 +54,17 @@ import {
   filesSettingsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The Knowledge bases list of the AI Chat section (Knowledge rooms) and an
  * opened knowledge base (`ai-knowledge-bases`, boards 14 and 15): the
  * columns of both tables, the "Indexing" and "Error" marks a base takes from
- * its files and a file from its own state, what the Details of each say,
+ * its room and a file from its own state, what the Details of each say,
  * and "Use in chat" on a base's row.
  *
  * The stock bases (`KNOWLEDGE_BASES`): "Company policies", 48 files of
@@ -99,7 +102,7 @@ const INDEXED_BASE = titleOf(KNOWLEDGE_BASE_INDEXED_ID);
 /** The Knowledge bases entry of the sidebar: the section's list narrowed to the Knowledge rooms. */
 const openKnowledgeBases = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${AI_ROOMS_URL}`);
-  await expect(table(page)).toBeVisible();
+  await expect(table(page)).toBeVisible({ timeout: 15_000 });
   await sidebar(page).getByText("Knowledge bases", { exact: true }).click();
   for (const base of KNOWLEDGE_BASES) {
     await expect(table(page)).toContainText(base.title);
@@ -225,14 +228,19 @@ test.describe("AI Chat: Knowledge bases", () => {
       ]);
     });
 
-    // Spec: ai-knowledge-bases, "The list does not follow indexing live"
+    // Spec: ai-knowledge-bases, "The list follows indexing"
     test("Indexing finished meanwhile", async ({
       page,
       mockRequest,
+      wsMock,
       baseUrl,
     }) => {
-      const files = knowledgeBaseFilesMock();
-      mockRequest.use(...aiKnowledgeBasesHandlers(TEST_PORT, { files }));
+      const bases = KNOWLEDGE_BASES.map((base) => ({ ...base }));
+      mockRequest.use(
+        settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+        ...aiKnowledgeBasesHandlers(TEST_PORT, { bases }),
+      );
+      await wsMock.setupWebSocketMock();
 
       await openKnowledgeBases(page, baseUrl);
       const indexingRow = row(page, INDEXING_BASE);
@@ -240,19 +248,41 @@ test.describe("AI Chat: Knowledge bases", () => {
         indexingRow.getByTestId("knowledge-base-indexing-badge"),
       ).toBeVisible();
 
-      // The last file finishes indexing; the base's room does not change.
-      files[KNOWLEDGE_BASE_INDEXING_ID].forEach((file) => {
-        file.vectorizationStatus = KnowledgeFileMockStatus.Completed;
+      // The last file finishes indexing: the server announces the room.
+      const base = bases.find((room) => room.id === KNOWLEDGE_BASE_INDEXING_ID)!;
+      base.vectorizationStatus = KnowledgeFileMockStatus.Completed;
+      wsMock.emitModifyFolder({
+        cmd: "update",
+        id: base.id,
+        type: "folder",
+        data: JSON.stringify({ id: base.id }),
       });
 
-      // Opening its Details reads the base again.
-      await selectRow(indexingRow, /^knowledge-bases-cell-activity-/);
-      await openDetails(page);
-
-      await expect(property(page, "Status")).toContainText("Indexed");
       await expect(
         indexingRow.getByTestId("knowledge-base-indexing-badge"),
       ).toHaveCount(0);
+      wsMock.closeConnection();
+    });
+
+    // Spec: ai-knowledge-bases, "The list follows indexing"
+    test("A page of bases", async ({ page, baseUrl }) => {
+      const baseIds = KNOWLEDGE_BASES.map((base) => String(base.id));
+      const fileReads: string[] = [];
+      page.on("request", (request) => {
+        const { pathname } = new URL(request.url());
+        if (baseIds.some((id) => pathname.endsWith(`/files/${id}`)))
+          fileReads.push(request.url());
+      });
+
+      await openKnowledgeBases(page, baseUrl);
+      await expect(
+        row(page, FAILED_BASE).getByTestId("knowledge-base-error-badge"),
+      ).toBeVisible();
+      await expect(
+        row(page, INDEXING_BASE).getByTestId("knowledge-base-indexing-badge"),
+      ).toBeVisible();
+
+      expect(fileReads).toEqual([]);
     });
 
     // Spec: ai-knowledge-bases, "Knowledge base in the Info panel"

@@ -70,6 +70,21 @@ describe("proxy — /media-viewer", () => {
     },
   );
 
+  test("Link of a private item: the frame is redirected to the portal's own page", async () => {
+    vi.mocked(handlePublicRoomValidation).mockResolvedValueOnce({
+      portalRedirect: "/share/encrypted?key=k",
+      status: ValidationStatus.Password,
+    });
+
+    const response = await proxy(makeRequest("/public-room?key=k"));
+
+    expect(response!.status).toBe(307);
+    expect(new URL(response!.headers.get("location")!).pathname).toBe(
+      "/share/encrypted",
+    );
+    expect(response!.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
   test("still sends a link with a password to the password page", async () => {
     vi.mocked(handlePublicRoomValidation).mockResolvedValueOnce({
       redirect: "/sdk/public-room/password",
@@ -238,7 +253,7 @@ describe("proxy — private routes", () => {
   const directives = (headers: Headers) =>
     (headers.get("Content-Security-Policy") ?? "").split("; ");
 
-  test.each(["/private", "/private/123", "/private/archive"])(
+  test.each(["/encrypted", "/encrypted/123", "/encrypted/archive"])(
     "Private page served: %s carries the private-surface policy",
     async (path) => {
       const headers = await privateHeaders(path, "production");
@@ -256,7 +271,7 @@ describe("proxy — private routes", () => {
   );
 
   test("Connections in production", async () => {
-    const headers = await privateHeaders("/private", "production");
+    const headers = await privateHeaders("/encrypted", "production");
     const csp = headers.get("Content-Security-Policy") ?? "";
 
     expect(directives(headers)).toContain("connect-src 'self' https:");
@@ -267,7 +282,7 @@ describe("proxy — private routes", () => {
   });
 
   test("Connections in development", async () => {
-    const headers = await privateHeaders("/private", "development");
+    const headers = await privateHeaders("/encrypted", "development");
 
     expect(directives(headers)).toEqual(
       expect.arrayContaining([
@@ -281,19 +296,42 @@ describe("proxy — private routes", () => {
   test.each(["production", "development"])(
     "Private page framed by the portal (%s)",
     async (env) => {
-      const headers = await privateHeaders("/private/123", env);
+      const headers = await privateHeaders("/encrypted/123", env);
 
       expect(directives(headers)).toContain("frame-ancestors 'self'");
     },
   );
 
   test("Private page framed by another origin", async () => {
-    const headers = await privateHeaders("/private/archive", "production");
+    const headers = await privateHeaders("/encrypted/archive", "production");
 
     expect(
       directives(headers).filter((d) => d.startsWith("frame-ancestors")),
     ).toEqual(["frame-ancestors 'self'"]);
     expect(headers.get("Cross-Origin-Opener-Policy")).toBe("same-origin");
     expect(headers.get("Cross-Origin-Resource-Policy")).toBe("same-origin");
+  });
+});
+
+describe("Former SDK private addresses lead to the new ones for one release", () => {
+  test.each([
+    ["/private", "/encrypted"],
+    ["/private/123?folder=5", "/encrypted/123?folder=5"],
+    ["/private/archive", "/encrypted/archive"],
+  ])("Former room address: %s", async (from, to) => {
+    const response = await proxy(makeRequest(from));
+
+    expect(response!.status).toBe(307);
+    const location = new URL(response!.headers.get("location")!);
+    expect(`${location.pathname}${location.search}`).toBe(to);
+  });
+
+  test("Former address framed by another origin", async () => {
+    const { headers } = (await proxy(makeRequest("/private")))!;
+
+    expect(headers.get("Content-Security-Policy")).toContain(
+      "frame-ancestors 'self'",
+    );
+    expect(headers.get("Cross-Origin-Opener-Policy")).toBe("same-origin");
   });
 });

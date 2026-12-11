@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the composer's two menus for the sources of a chat: the "+" menu's lists of skill sets, knowledge bases and data sources, and the slash menu, which lists the skill sets with their skills. It covers a chat on the default agent, where the user picks the sources, and a chat that runs on an agent, where skill sets and knowledge bases are the agent's settings.
+Defines the composer's two menus for the sources of a chat: the "+" menu's lists of skill sets, knowledge bases and working folders, and the slash menu, which lists the skill sets with their skills. It covers a chat on the default agent, where the user picks the sources, and a chat that runs on an agent, where skill sets and knowledge bases are the agent's settings.
 
 Implementation: the ai-chat library draws the lists (its composer components and dropdown); ui-kit builds their rows and callbacks in `ai-agent/providers`; the client says through the chat store who manages the sources.
 
@@ -16,11 +16,11 @@ The composer toolbar SHALL hold the "+" menu, the model picker and Send, and not
 - **THEN** the toolbar shows "+", the model picker and Send, with no badge and no other button
 
 ### Requirement: Sources in the "+" menu
-After its file entries the "+" menu SHALL list Prompts, Skill sets (`Common:SkillSets`) and Knowledge bases in one group, Data sources in the next, then the web search switch. On desktop a source entry SHALL open its list beside the menu; on a phone the list SHALL take the menu's place, with a way back.
+After its file entries the "+" menu SHALL list Prompts, Skill sets (`Common:SkillSets`) and Knowledge bases in one group, Working folders in the next, then the web search switch. On desktop a source entry SHALL open its list beside the menu; on a phone the list SHALL take the menu's place, with a way back.
 
 #### Scenario: Desktop
-- **WHEN** a user opens "+" on desktop and points at Data sources
-- **THEN** the Data sources list opens beside the menu
+- **WHEN** a user opens "+" on desktop and points at Working folders
+- **THEN** the Working folders list opens beside the menu
 
 ### Requirement: Skill sets list
 The Skill sets entry SHALL open the same skill list as the slash menu: a "Skill sets" caption, a line saying that the assistant picks a skill itself and that a pick calls one explicitly, then every connected skill set as a group that folds and unfolds, with its skills under it. A connected skill set with no skills SHALL be listed as a group with no rows.
@@ -45,7 +45,7 @@ A click on a skill in the Skill sets list or in the slash menu SHALL add its cal
 - **THEN** its call leaves the draft, the "+" menu closes and the mark goes
 
 ### Requirement: Slash menu
-Typing "/" at the start of the draft or after a space SHALL open a menu above the composer. Its "Skill sets" caption and hint SHALL stay on top, and under them one scrolling body SHALL list the skill list with "Manage skill sets...". The knowledge bases and the data sources SHALL NOT be listed there: they are in the "+" menu.
+Typing "/" at the start of the draft or after a space SHALL open a menu above the composer. Its "Skill sets" caption and hint SHALL stay on top, and under them one scrolling body SHALL list the skill list with "Manage skill sets...". The knowledge bases and the working folders SHALL NOT be listed there: they are in the "+" menu.
 
 #### Scenario: Open the menu
 - **WHEN** a user with two skill sets, one knowledge base and one folder connected types "/"
@@ -101,29 +101,37 @@ While vectorization is off on the portal, the "+" menu SHALL NOT offer a way to 
 - **WHEN** vectorization is turned off while the chat has "Company policies" connected
 - **THEN** "+" > Knowledge bases shows that base with its remove control and no "Manage knowledge bases..." row
 
-### Requirement: Data sources list
-The Data sources entry SHALL open a list headed by a "Data sources" caption and a line saying that the assistant works with the files of the connected folders and rooms, then the folders and rooms the user connected as the chat's context, one flat row each, with no further level. A row SHALL carry the room icon for a room and the folder icon for a folder, and a "Remove <name>" control that disconnects it and keeps the list open.
+### Requirement: Working folders list
+The Working folders entry SHALL open a list headed by a "Working folders" caption and the line "The assistant can open, create, and edit files in these rooms and folders.", then the folders and rooms the user connected as the chat's context, one flat row each, with no further level. A row SHALL carry the room icon for a room and the folder icon for a folder, and a "Remove <name>" control that disconnects it and keeps the list open.
 
 #### Scenario: A room and a folder
 - **WHEN** the user connected the room "Design for Marketing" and the folder "Contracts 2026"
 - **THEN** the list shows two rows, the first with the room icon and the second with the folder icon, each with its remove control
 
-### Requirement: Location of the chat among the data sources
-The room or folder the chat is opened in, a section's own root such as Rooms included, SHALL be listed in Data sources after the connected ones, as one more row with its icon and its remove control: the chat's rounds are sent with it whatever the list holds. An agent's page SHALL add no such row.
+#### Scenario: Nothing added yet
+- **WHEN** the user has connected no folder or room and the chat has no location
+- **THEN** the list says "No rooms or folders added yet." above its "Manage working folders..." row
+
+### Requirement: Location of the chat among the working folders
+The room or folder the chat is opened in, a section's own root such as Rooms included, SHALL be listed in Working folders after the connected ones, as one more row with its icon and its remove control: the chat's rounds are sent with it whatever the list holds. An agent's page SHALL add no such row, and neither SHALL the list of the AI Chat section: it holds agents, not files, so a chat opened there has no location.
 
 #### Scenario: Chat opened from the Rooms list
 - **WHEN** the user who connected "Design for Marketing" and "Contracts 2026" opens the chat from the Rooms list
-- **THEN** Data sources lists the two of them and then "Rooms"
+- **THEN** Working folders lists the two of them and then "Rooms"
 
-### Requirement: Data sources limit
-A chat SHALL take at most 20 data sources. At the limit the "+" menu SHALL NOT offer a way to add another until one is removed.
+#### Scenario: Chat opened from the AI Chat section
+- **WHEN** the user who connected "Design for Marketing" opens the chat from the list of the AI Chat section
+- **THEN** Working folders lists "Design for Marketing" and no row of the section
+
+### Requirement: Working folders limit
+A chat SHALL take at most 20 working folders. At the limit the "+" menu SHALL NOT offer a way to add another until one is removed.
 
 #### Scenario: Twenty connected
 - **WHEN** 20 folders and rooms are connected
-- **THEN** "+" > Data sources shows them with their remove controls and no "Manage sources..." row
+- **THEN** "+" > Working folders shows them with their remove controls and no "Manage working folders..." row
 
 ### Requirement: Manage rows
-Each of the three lists of the "+" menu, and the skill list of the slash menu, SHALL end, directly under its rows, with its own row in the link colour with a gear: "Manage skill sets...", "Manage knowledge bases..." and "Manage sources...". On the default agent they SHALL open the picker of Instructions rooms, of Knowledge rooms, and of folders and rooms, with what the chat uses ticked.
+Each of the three lists of the "+" menu, and the skill list of the slash menu, SHALL end, directly under its rows, with its own row in the link colour with a gear: "Manage skill sets...", "Manage knowledge bases..." and "Manage working folders...". On the default agent they SHALL open the picker of Instructions rooms, of Knowledge rooms, and of folders and rooms, with what the chat uses ticked.
 
 #### Scenario: Manage knowledge bases
 - **WHEN** the user chooses "Manage knowledge bases..." on the default agent
@@ -141,10 +149,10 @@ On the default agent the pickers SHALL offer every Instructions room and Knowled
 - **THEN** the picker does not offer it
 
 ### Requirement: Remove controls show on demand
-The remove control of a source's row - a skill set's, a knowledge base's, a data source's - in the "+" menu and the slash menu SHALL be shown while the pointer or the keyboard is on the row or the focus is on the control, and SHALL stay shown on a touch screen.
+The remove control of a source's row - a skill set's, a knowledge base's, a working folder's - in the "+" menu and the slash menu SHALL be shown while the pointer or the keyboard is on the row or the focus is on the control, and SHALL stay shown on a touch screen.
 
 #### Scenario: Pointer on a row
-- **WHEN** the user moves the pointer onto a data source in "+" > Data sources
+- **WHEN** the user moves the pointer onto a working folder in "+" > Working folders
 - **THEN** the row shows its remove control, and the other rows show none
 
 ### Requirement: Lists of a chat on an agent
@@ -194,9 +202,9 @@ Skill set changes made in an agent's chat SHALL be saved one after another, each
 - **WHEN** the server refuses the save of a removed set
 - **THEN** an error is shown and the set is listed in the chat again
 
-### Requirement: Data sources of a chat on an agent
-In a chat that runs on an agent, Data sources SHALL stay the user's own: every member SHALL add and remove them in both menus as on the default agent, they SHALL NOT be saved to the agent, and they SHALL NOT be visible to other members.
+### Requirement: Working folders of a chat on an agent
+In a chat that runs on an agent, Working folders SHALL stay the user's own: every member SHALL add and remove them in both menus as on the default agent, they SHALL NOT be saved to the agent, and they SHALL NOT be visible to other members.
 
 #### Scenario: Member adds a folder
-- **WHEN** a Member connects a folder through "Manage sources..." in the agent's chat
+- **WHEN** a Member connects a folder through "Manage working folders..." in the agent's chat
 - **THEN** the folder is used by that Member's rounds only and the agent's settings are unchanged

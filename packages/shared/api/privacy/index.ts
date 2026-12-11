@@ -33,8 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { ShareAccessRights, ShareLinkType } from "../../enums";
 import { request } from "../client";
+import type { TFileLink } from "../files/types";
+import type { TValidateShareRoom } from "../rooms/types";
 import type {
+  TPrivateLinkRequest,
+  TPrivateLinkTarget,
   TPrivacyRoomRequest,
   TEncryptionKeyPair,
   TMemberEncryptionKey,
@@ -113,6 +118,31 @@ export async function getRoomMissingFileKeys(
   return res ?? [];
 }
 
+/**
+ * Opens an external link of a private item with the proof its page derived
+ * from the secret of the address, and from the password when the link has
+ * one (`SecurityController.ApplyExternalSharePassword`). A matching proof
+ * opens the session of the link and answers its sealed private key; a wrong
+ * one answers the status of a wrong password, and is counted as one.
+ */
+export async function openPrivateLink(
+  key: string,
+  proof: string,
+  signal?: AbortSignal,
+) {
+  return (await request({
+    method: "post",
+    url: `files/share/${key}/password`,
+    data: { proof },
+    signal,
+  })) as TValidateShareRoom;
+}
+
+/**
+ * The keys of a file. To a visitor of an external link, who is not a member
+ * of the room, the answer holds the public keys of the members and one entry
+ * of the link with `fileKeyEnc`; the link is named by the request token.
+ */
 export async function getFilePublicKeys(fileId: string | number) {
   const res = (await request({
     method: "get",
@@ -127,4 +157,52 @@ export async function deleteEncryptionKey(keyId: string): Promise<void> {
     method: "delete",
     url: `privacyroom/keys/${keyId}`,
   });
+}
+
+/**
+ * Sets, changes or revokes an external link of a private room, or of a
+ * folder or a file of one (`setRoomLink`, `setFolderPrimaryExternalLink`,
+ * `setFileExternalLink`). Such a link reads only, and its password stays in
+ * the browser: the server gets `passwordRequired` and the key material.
+ */
+const privateItemLinksUrl = (target: TPrivateLinkTarget) =>
+  "roomId" in target
+    ? `/files/rooms/${target.roomId}/links`
+    : "folderId" in target
+      ? `/files/folder/${target.folderId}/links`
+      : `/files/file/${target.fileId}/links`;
+
+/**
+ * The external links of a private room, or of a folder or a file of one, as
+ * the server holds them (`VirtualRoomsController.GetRoomLinks` with the
+ * external type, `getFolderLinks`, `getFileLinks`).
+ */
+export async function getPrivateItemLinks(target: TPrivateLinkTarget) {
+  const res = (await request({
+    method: "get",
+    url: `${privateItemLinksUrl(target)}${
+      "roomId" in target ? `?type=${ShareLinkType.External}` : ""
+    }`,
+  })) as TFileLink[] | { items: TFileLink[] };
+  return Array.isArray(res) ? res : (res?.items ?? []);
+}
+
+export async function setPrivateItemLink(
+  target: TPrivateLinkTarget,
+  link: TPrivateLinkRequest,
+) {
+  const url = privateItemLinksUrl(target);
+
+  return (await request(
+    {
+      method: "put",
+      url,
+      data: {
+        access: ShareAccessRights.ReadOnly,
+        ...("roomId" in target && { linkType: ShareLinkType.External }),
+        ...link,
+      },
+    },
+    true,
+  )) as TFileLink;
 }

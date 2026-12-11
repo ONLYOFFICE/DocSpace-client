@@ -57,7 +57,6 @@ import SettingsSetupStore from "SRC_DIR/store/SettingsSetupStore";
 import UsersStore from "SRC_DIR/store/contacts/UsersStore";
 import FilesStore from "SRC_DIR/store/FilesStore";
 import TelegramStore from "SRC_DIR/store/TelegramStore";
-import BetaBadge from "SRC_DIR/components/BetaBadgeWrapper";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 import type PluginStore from "SRC_DIR/store/PluginStore";
 import { isKeysManagementAvailable } from "SRC_DIR/helpers/privateRoomsSection";
@@ -231,16 +230,8 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     ...(showKeysManagement
       ? [
           {
-            id: "keys-management",
+            id: "encryption",
             name: t?.("Common:KeysManagement"),
-            badge: (
-              <BetaBadge
-                place="bottom"
-                title={t?.("Common:PrivateRoomsBetaTitle")}
-                description={t?.("Common:PrivateRoomsBetaDescription")}
-                dataTestId="keys_management_beta_badge"
-              />
-            ),
             content: <KeysManagement />,
             onClick: async () => {
               await getEncryptionKeysData();

@@ -33,6 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import FileActionsOwnerReactSvgUrl from "PUBLIC_DIR/images/file.actions.owner.react.svg?url";
 import HistoryReactSvgUrl from "PUBLIC_DIR/images/history.react.svg?url";
@@ -58,6 +62,7 @@ import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
 import LockedReactSvgUrl from "PUBLIC_DIR/images/icons/16/locked.react.svg?url";
 import CopyReactSvgUrl from "PUBLIC_DIR/images/icons/16/copy.react.svg?url";
 import DuplicateReactSvgUrl from "PUBLIC_DIR/images/icons/16/duplicate.react.svg?url";
+import CatalogKnowledgeBasesReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.knowledge-bases.react.svg?url";
 import FormFillRectSvgUrl from "PUBLIC_DIR/images/form.fill.rect.svg?url";
 import AccessEditReactSvgUrl from "PUBLIC_DIR/images/access.edit.react.svg?url";
 import EyeReactSvgUrl from "PUBLIC_DIR/images/eye.react.svg?url";
@@ -310,11 +315,27 @@ export const getFilesContextOptionsImpl = (
   const isKnowledgeBase = item.roomType === RoomsType.KnowledgeRoom;
   const isSkillSet = item.roomType === RoomsType.InstructionsRoom;
 
-  const hasShareLinkRights = isPublicRoom
-    ? item.security?.Read
-    : item.shared
-      ? item.security?.CopySharedLink
-      : item.security?.EditAccess;
+  // A private room reports no right to copy a link: who manages its links
+  // is told by the room itself.
+  const hasShareLinkRights = item.private
+    ? canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        self.filesSettingsStore.privateRoomLinks,
+      )
+    : isPublicRoom
+      ? item.security?.Read
+      : item.shared
+        ? item.security?.CopySharedLink
+        : item.security?.EditAccess;
+
+  // An entry of a private room reports no right to share either: who manages
+  // its links is told by the count of links the server answers to them alone.
+  const canShareItem =
+    item.canShare ||
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    );
 
   const { isFiltered } = self.filesStore;
   const { isIndexedFolder, security } = self.selectedFolderStore;
@@ -643,6 +664,14 @@ export const getFilesContextOptionsImpl = (
       disabled: !item.security?.Duplicate,
     },
     {
+      id: "option_create-knowledge-base",
+      key: "create-knowledge-base",
+      label: t("Common:CreateKnowledgeBase"),
+      icon: CatalogKnowledgeBasesReactSvgUrl,
+      onClick: () => self.onCreateKnowledgeBase(item, t),
+      disabled: !item.security?.CreateKnowledgeBase,
+    },
+    {
       id: "option_reconnect-storage",
       key: "reconnect-storage",
       label: t("Common:ReconnectStorage"),
@@ -672,7 +701,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:CopySharedLink"),
       icon: TabletLinkReactSvgUrl,
       onClick: () => self.handleCopyPrimaryLink(item, t),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_manage-links",
@@ -680,7 +709,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:SharingSettings"),
       icon: SettingsReactSvgUrl,
       onClick: () => self.onClickShare(item),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_copy-external-link",
@@ -1125,6 +1154,7 @@ export const getFilesContextOptionsImpl = (
     [
       { key: "save-as-template" },
       { key: "duplicate-room" },
+      { key: "create-knowledge-base" },
       { key: "download" },
       { key: "room-info" },
       { key: "embedding-settings" },

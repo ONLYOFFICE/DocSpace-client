@@ -1,10 +1,11 @@
 # Private rooms (beta): release notes
 
 Draft for the documentation team, written on 2026-11-03 from the main specs
-and the open changes, revised on 2026-11-06 after the backend commits of
-2026-11-04 and 2026-11-05 and the backend team's reply of 2026-11-05, and
-on 2026-11-16 after a read of the server at `6fb6dfb17a` and a check of
-the release stand. Release: `release/v4.1.0`.
+and the open changes, revised on 2026-11-06 and 2026-11-16 after reads of the
+server and checks of the release stand, and on 2026-12-04 after the external
+links of private rooms were merged on both sides and a run on the stand
+`tests.onlyoffice.io` (build 4.1.0.12665, Document Server 10.0.5.16).
+Release: `release/v4.1.0`.
 
 Handover to the documentation team: not yet recorded.
 
@@ -12,21 +13,23 @@ Handover to the documentation team: not yet recorded.
 
 - Private rooms: end-to-end encrypted rooms. Files are encrypted in the
   browser before upload, and only invited members who hold an encryption key
-  can read them.
-- A Private section in the left sidebar and a Keys management tab in the
-  user profile, both marked Beta. The Beta tooltip links to the forum and the
-  support address for bug reports.
+  can read them. The interface calls them encrypted rooms.
+- An "Encrypted rooms" section in the left sidebar and an Encryption tab
+  in the user profile. Neither carries a Beta badge since 2026-11-30
+  (`private-rooms-remove-beta-badge`); the feature is still a beta.
+- External links of a private room, of a folder and of a file of one, for
+  people without an account (see "External links").
 
 ## Who sees it
 
 - **SaaS:** every user. There is no switch during the beta.
-- **Standalone:** every user while the Private app is on. An administrator
-  switches the feature off and on with the Private app in the apps settings.
+- **Standalone:** every user while the E2E rooms app is on. An administrator
+  switches the feature off and on with that app in the apps settings.
   While it is off:
-  - the Private section, the Private app and the Private room type are gone;
+  - the section, the app and the private room type are gone;
   - existing private rooms are not listed anywhere; nothing is deleted,
     and they are back when the app is switched on again;
-  - users who already hold a key keep the Keys management tab.
+  - users who already hold a key keep the Encryption tab.
 - **Embedding:** an embedded client frame (the host library's Manager
   mode) shows private rooms only when the host sets `privateRooms` in the
   frame configuration; host library 2.2.0 passes the property to the frame,
@@ -38,7 +41,9 @@ Handover to the documentation team: not yet recorded.
 
 - **A lost key and recovery phrase mean lost files.** Nobody can decrypt the
   files without the user's key, including administrators and support. Users
-  must keep the recovery phrase shown when the key is created.
+  must keep the recovery phrase shown when the key is created. A user who
+  resets the key stays a member of the rooms but can open nothing that was
+  encrypted for the old key.
 - **External sign-in links.** On a server build before commit `3b9c527a6e`
   of 2026-11-04, saving an encryption key could remove the account's link
   to Google, SSO or another external sign-in provider
@@ -47,16 +52,37 @@ Handover to the documentation team: not yet recorded.
   Users on an older server build should set a password before they create
   a key.
 - **Backup and restore.** A portal backup does not include the file keys
-  of private rooms or the users' key records
-  (`private-rooms-server-hardening`, decision 9, found by the backend team
-  on 2026-11-05). A portal restored from a backup keeps the encrypted
-  files, but nobody can open them any more. A key exported before the
+  of private rooms, the users' key records or the key material of external
+  links (`private-rooms-server-hardening`, decision 9). A portal restored
+  from a backup keeps the encrypted files, but nobody can open them any
+  more, and its external links open nothing. A key exported before the
   backup does not bring that access back. Decided on 2026-11-06: the
   loss is accepted for now. The backup, automatic backup and restore
   settings show the warning while private rooms are available on the
-  portal, and the restore confirmation repeats it
-  (`private-rooms-server-hardening` 15.2, on the branch since 2026-11-06);
-  keeping the keys in the backup is a later option.
+  portal, and the restore confirmation repeats it; keeping the keys in the
+  backup is a later option.
+
+## External links
+
+- A member who may share creates a link to a private room, a folder or a
+  file. The address carries the key of the link after `#`; the server never
+  receives that part. Whoever has the whole address, and the password when
+  the link has one, reads everything the link covers.
+- A link gives the access to view only. A link to a room or a folder needs
+  a password. A link to one file may go without a password and then has an
+  end date, seven days by default.
+- The password of a link is not shown to anybody and cannot be changed;
+  another password takes a new link.
+- A link stops while its room is in the archive and works again after the
+  room is restored.
+- An administrator turns external links of encrypted rooms off and on for
+  the whole portal (Settings, Security, Access). While they are off no link
+  can be created and the existing ones open nothing.
+- A link may be limited to signed-in users of the portal.
+- When a manager who knew the addresses of the links leaves the room, the
+  links are not named and not revoked for the others
+  (`private-rooms-departing-manager-links`, waits for the server).
+- The SDK creates and shows no external links in this version.
 
 ## Known limitations of this version
 
@@ -79,26 +105,32 @@ From the SHALL NOT requirements of `private-rooms/encryption-core`:
 Outside the crypto core: room and folder names are not encrypted. The
 server stores and indexes them in the clear and shows them to the room's
 members; letters, pushes and the audit trail name a private room "Private
-room" to everyone else.
+room" to everyone else, in the language of the reader since the server
+commit `3a9ee0a2a4` of 2026-12-02.
 
 What a private room and its files do not offer in this version, from
 `private-rooms/file-operations` and `private-rooms/room-membership`:
 
 - An encrypted file cannot be renamed. Its name is inside the encrypted
   file, so a new name means writing the file again; decided on 2026-11-16
-  to leave it out of the beta.
+  to leave it out of the beta. A folder can be renamed.
 - No version history, no favourites, no conversion and no "download as"
-  for an encrypted file; a file that opens only after a conversion does not
-  open. The download is offered twice: decrypted, and as stored.
-- No links of any kind: no shared or public link to a private room, a
-  folder or a file of one, and no sending by e-mail.
-- Forms are not filled in a private room, and a private room is not a
-  public room or a form-filling room.
+  for an encrypted file. The download is offered twice: decrypted, and as
+  stored. A folder is downloaded as a decrypted archive built in the
+  browser; the SDK does not download folders.
+- The editors open the Office Open XML formats and PDF only: the formats
+  the Document Server marks as supported for encrypted files and opens
+  without a conversion. A text file, a CSV, an OpenDocument file and the
+  like are kept, downloaded and shared, but do not open in an editor.
+  Images, video and sound open in the media viewer.
+- Forms are not filled in a private room: a PDF form opens for editing.
+  A private room is not a public room or a form-filling room.
 - Groups and guests cannot be members. An invited person needs an
   encryption key first.
 - A folder cannot be uploaded as a tree, and a folder cannot be moved or
-  copied out of a private room. A file that leaves a private room is
-  decrypted.
+  copied out of a private room. A file copied out of a private room is
+  stored decrypted. Files are copied, not moved, between two private rooms.
+- The search covers the names of the open folder only.
 - No private room on third-party storage.
 
 AI is not available in private rooms or on encrypted files: no AI chat in
@@ -110,23 +142,19 @@ in `private-rooms-ai-integration`.
 
 ## Editors
 
-- **Blocker found on the release stand (2026-11-06, Document Server
-  10.0.3.19):** a document created in a private room opens and saves, but
-  cannot be reopened after that save while the Document Server still holds
-  its editing session (the editor reports error -82). Known as
-  `private-rooms-editor-contract` 6.2, fixed together with the Document
-  Server team; the beta must not ship with it. Seen again on 2026-11-16
-  with Document Server 10.0.3.40: a text document saved and closed did not
-  open for editing a minute later and opened for viewing; a document saved
-  on 2026-11-10 opened for editing that day.
-- **Crypto library on the stand:** the Document Server of the stand
-  (10.0.3.40 on 2026-11-16) still serves the library of build 2.0.0, while
-  the editor contract asks for 2.1.0 or newer. With it a PDF form loses its
-  form flag when it is saved in the editor and opens for commenting.
-- **Document Server build:** on SaaS the release stand ran `10.0.3.19` on
-  2026-11-06 and `10.0.3.40` on 2026-11-16, both with the crypto add-on
-  (beta gate item 0.1); the build of the standalone package is not named
-  yet. On a Document Server build without the crypto add-on,
+- **Run of 2026-12-04 on `tests.onlyoffice.io`, Document Server 10.0.5.16:**
+  a text document, a spreadsheet, a presentation and a PDF form were each
+  created in a private room, edited, saved, closed and opened again for
+  editing with the changes in place; the text document twice. Two members
+  edited one spreadsheet at the same time. A visitor of an external link
+  opened a text document for viewing. The earlier failure to reopen a saved
+  document (error -82, seen on 10.0.3.19 and 10.0.3.40) did not come back
+  in this run. The server part of `private-rooms-editor-contract` 6.2 is
+  still open, so the beta gate item 0.6 is the owner's to close.
+- **Document Server build:** the stand ran `10.0.3.19` on 2026-11-06,
+  `10.0.3.40` on 2026-11-16 and `10.0.5.16` on 2026-12-04, each with the
+  crypto add-on (beta gate item 0.1); the build of the standalone package
+  is not named yet. On a Document Server build without the crypto add-on,
   private rooms cannot be created (the server answers 403 since `b562fc3fb1`)
   and encrypted files do not open in the editor (415). The backend team's
   check of 2026-11-05: among the images on its machine only the
@@ -135,58 +163,41 @@ in `private-rooms-ai-integration`.
   published 9.x images do not. Which editions will ship it is an open
   question to the Document Server team.
 - **Spreadsheets and presentations** (gate item 0.2, `private-rooms-editor-contract`
-  4.7). On build 10.0.2.5 (run of 2026-10-30):
-  - DS-17: a second session joining a held session with pending changes can
-    still fail to open;
-  - DS-19: a presentation reopened while its session is held can show that
-    session's changes twice.
+  4.7). DS-17 (a second session joining a held session with pending changes
+  can fail to open) and DS-19 (a presentation reopened while its session is
+  held can show that session's changes twice) were seen on build 10.0.2.5
+  on 2026-10-30. The run of 2026-12-04 did not repeat those two cases.
+- **Desktop application:** the editor inside the desktop application asks
+  for the keys of a file through a route the server does not have
+  (`private-rooms-remove-dead-api-calls` 2.0, waits for the desktop
+  developer).
 
 ## Open at release time
 
-Server (`private-rooms-server-hardening`), after the backend commits of
-2026-11-04 to 2026-11-06 (`3b9c527a6e`, `bd89a24dcd`, `1259577f63`,
-`cc60512acd`, `20262fdcb5`, `b562fc3fb1`, `4162789259`) and the backend
-team's reply of 2026-11-05. Merged by then: the archived-room guards, room events, the
-invitee keys and missing-keys routes, the sign-in link fix, the link,
-template and copy refusals, the room metadata guards, the owner-change
-check, the partial key write, the audit of key writes and revocations, the
-neutral room name in letters (the role-change letter included since
-`4162789259`) and the audit trail, the neutral folder name in letters,
-the plaintext refusals
-and the title validation of uploads, the revocation of a leaving member's
-keys, the third-party refusal and the Document Server gate. Nothing more
-had landed by `6fb6dfb17a` (read on 2026-11-16). Still open:
+Server (`private-rooms-server-hardening`): every backend task is merged
+into `release/v4.1.0`, the translations of the "Private room" and "Private
+folder" labels included (4.5). Open: the manual checks on a full stand
+(10.2). Still decisions, not tasks: recovery of a lost key by an
+organisation (`private-rooms-admin-recovery`; in the beta a lost passphrase
+and recovery phrase cannot be made good by anybody), whether private rooms
+are limited by edition (decision 1), and the keys in the backup (see
+"Before users start").
 
-- tasks 8.1, 12.3, 12.8 and 16.1, each stated by the behaviour it asks in
-  the change's tasks.md;
-- the translations of the "Private room" and "Private folder" labels of
-  letters, pushes and the audit trail, which every language prints in
-  English for now (4.5);
-- recovery of a lost key by an organisation, which is a change of its own
-  (`private-rooms-admin-recovery`) and waits for decisions; in the beta a
-  lost passphrase and recovery phrase cannot be made good by anybody;
-- the availability rule, withdrawn until product decides whether private
-  rooms are limited by edition (decision 1);
-- backup and restore: the keys stay out of the backup (group 15, the
-  warning of 15.2 is on the branch), see "Before users start".
-
-Server (`private-rooms-server-followups`), handed to the backend team on
-2026-11-16 with the open items above:
-
-- tasks 1.1 to 1.4, 1.6, 1.7, 2.1, 2.2, 2.5 and 2.6, each stated by the
-  behaviour it asks in the change's tasks.md;
-- the Private section is titled in English for every language (2.3).
-
-Client follow-ups of the merged server items: none open; the owner change
-prepared through the missing-keys route (2.2), the skipped recipients of a
-key write (12.6) and the exact backfill (14.2) shipped on 2026-11-05.
+Server (`private-rooms-server-followups`): merged into `release/v4.1.0`
+with the external links (PR !778), the title of the section in the
+language of the user included (2.3). Open: the answer whether the removal
+of a member's share and of that member's file keys is applied together or
+not at all (1.8), and the client mirrors that wait for it (3.8) or are not
+written yet (3.13).
 
 Document Server and editor (`private-rooms-editor-contract`):
 
-- written sign-off of the editor contract by the Document Server team (1.6);
-- the content of the editor configuration's encryption entry (1.2, 10.6);
-- DS-17 and DS-19 above (4.7);
-- the stable document key and base while a session exists (6.2), fixed
-  together with the Document Server; the public document address and the
-  refused saves without the encrypted flag landed on 2026-11-05;
+- written sign-off of the editor contract by the Document Server team (1.6)
+  and its answers to the open questions (1.2);
+- the content of the editor configuration's encryption entry (10.6);
+- the stable document address while a session exists (6.2) and the stand
+  runs that follow it (6.6, 6.8), then the removal of the client lookup
+  (6.9);
+- the check of the capability probe on a Document Server without the
+  add-on (2.6) and of media stored encrypted inside a document (4.10);
 - which editions ship the crypto add-on (see "Editors").

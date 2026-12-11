@@ -50,7 +50,11 @@ import {
   serializeIdentity,
 } from "@docspace/shared/services/encryption/identity";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Spec: private-rooms/key-management, "A lock reaches every tab of the user",
 // "Other tabs read the key list again after a key change" and "A newly
@@ -109,7 +113,7 @@ async function openSecondTab(page: Page, handlers: RequestHandler[]) {
 const keyState = (page: Page) => page.getByTestId("key_lock_state");
 
 async function openKeysManagement(page: Page, baseUrl: string) {
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
   await expect(keyState(page)).toHaveText("Key locked", { timeout: 15_000 });
 }
 
@@ -240,6 +244,7 @@ test.describe("Keys management across tabs", () => {
     mockRequest,
     baseUrl,
   }) => {
+    test.slow();
     const { handlers } = await portalWithKey();
     mockRequest.use(...handlers);
     const second = await openSecondTab(page, handlers);
@@ -248,10 +253,14 @@ test.describe("Keys management across tabs", () => {
 
     const autoLock = (tab: Page) =>
       tab
-        .getByRole("group", { name: "Auto-lock after inactivity" })
+        .getByRole("group", { name: "Lock automatically" })
         .getByRole("button");
     await expect(autoLock(second)).toHaveText("30 minutes");
 
+    await unlock(page);
+    await expect(keyState(page)).toHaveText("Key unlocked", {
+      timeout: 15_000,
+    });
     await autoLock(page).click();
     await page.getByText("5 minutes", { exact: true }).click();
     await expect(autoLock(page)).toHaveText("5 minutes");

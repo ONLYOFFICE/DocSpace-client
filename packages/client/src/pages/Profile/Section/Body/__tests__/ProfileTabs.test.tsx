@@ -48,7 +48,7 @@ vi.mock("react-i18next", async (io) => ({
     (props: P) => <Component {...props} t={(key: string) => key} />,
 }));
 
-const router = vi.hoisted(() => ({ pathname: "/profile/keys-management" }));
+const router = vi.hoisted(() => ({ pathname: "/profile/encryption" }));
 
 vi.mock("react-router", () => ({
   useNavigate: () => vi.fn(),
@@ -182,31 +182,13 @@ const renderProfileTabs = ({
     </Provider>,
   );
 
-describe("Keys management tab carries the Beta badge", () => {
-  it("Tab label", () => {
+describe("Keys management tab", () => {
+  it("shows no Beta badge", () => {
     renderProfileTabs();
 
-    const keysTab = screen.getByTestId("tab-keys-management");
+    const keysTab = screen.getByTestId("tab-encryption");
     expect(keysTab).toHaveTextContent("Common:KeysManagement");
-    expect(within(keysTab).getByTestId("beta-badge")).toHaveTextContent(
-      "Common:PrivateRoomsBetaDescription",
-    );
-  });
-
-  it("Badge tooltip", () => {
-    renderProfileTabs();
-
-    const badge = within(screen.getByTestId("tab-keys-management")).getByTestId(
-      "beta-badge",
-    );
-    expect(badge).toHaveAttribute("data-title", "Common:PrivateRoomsBetaTitle");
-    expect(badge).toHaveTextContent("Common:PrivateRoomsBetaDescription");
-  });
-
-  it("puts the badge on no other profile tab", () => {
-    renderProfileTabs();
-
-    expect(screen.getAllByTestId("beta-badge")).toHaveLength(1);
+    expect(screen.queryByTestId("beta-badge")).toBeNull();
   });
 });
 
@@ -214,13 +196,13 @@ describe("Keys management tab follows the Private section", () => {
   it("Section available", () => {
     renderProfileTabs({ isSectionAvailable: true, encryptionKeys: [] });
 
-    expect(screen.getByTestId("tab-keys-management")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-encryption")).toBeInTheDocument();
   });
 
   it("App off, no key", () => {
     renderProfileTabs({ isSectionAvailable: false, encryptionKeys: [] });
 
-    expect(screen.queryByTestId("tab-keys-management")).toBeNull();
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
     expect(screen.getByTestId("tab-login")).toBeInTheDocument();
   });
 
@@ -230,13 +212,13 @@ describe("Keys management tab follows the Private section", () => {
       encryptionKeys: [{ id: "key-1" }],
     });
 
-    expect(screen.getByTestId("tab-keys-management")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-encryption")).toBeInTheDocument();
   });
 
   it("Guest", () => {
     renderProfileTabs({ isSectionAvailable: true, isGuest: true });
 
-    expect(screen.queryByTestId("tab-keys-management")).toBeNull();
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
     expect(screen.getByTestId("tab-login")).toBeInTheDocument();
   });
 
@@ -247,13 +229,13 @@ describe("Keys management tab follows the Private section", () => {
       isGuest: true,
     });
 
-    expect(screen.queryByTestId("tab-keys-management")).toBeNull();
+    expect(screen.queryByTestId("tab-encryption")).toBeNull();
   });
 });
 
 describe("Plugin tabs", () => {
   afterEach(() => {
-    router.pathname = "/profile/keys-management";
+    router.pathname = "/profile/encryption";
   });
 
   it("adds a plugin tab after the portal's own", () => {

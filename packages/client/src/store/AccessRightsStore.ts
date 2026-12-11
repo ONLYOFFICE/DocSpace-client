@@ -231,16 +231,36 @@ class AccessRightsStore {
     return false;
   };
 
-  canInviteUser = (user: TPeopleListItem) => {
-    const { id, isOwner } = this.userStore.user!;
+  /**
+   * Whether the current user may (re)send an invitation to a user of `role`.
+   * Mirrors UserController.ResendUserInvites on the server (Bug 85582). A
+   * user or a guest is refused there with 403 for any account but their own,
+   * before the per-account check. HasAccessInviteAsync then skips the rest
+   * without an error: an admin is invited only by the owner, a room admin
+   * only by an admin, a user or a guest by a room admin or above. The
+   * server's extra guest-relation check for room admins is not known here
+   * and stays on the server.
+   */
+  canResendInviteTo = (role: EmployeeType) => {
+    const { isOwner, isAdmin, isRoomAdmin } = this.userStore.user!;
 
-    const {
-      activationStatus,
-      status,
-      id: userId,
-      isAdmin: userIsAdmin,
-      isOwner: userIsOwner,
-    } = user;
+    if (isOwner) return role !== EmployeeType.Owner;
+    if (isAdmin)
+      return (
+        role === EmployeeType.RoomAdmin ||
+        role === EmployeeType.User ||
+        role === EmployeeType.Guest
+      );
+    if (isRoomAdmin)
+      return role === EmployeeType.User || role === EmployeeType.Guest;
+
+    return false;
+  };
+
+  canInviteUser = (user: TPeopleListItem) => {
+    const { id } = this.userStore.user!;
+
+    const { activationStatus, status, id: userId, role } = user;
 
     const needInvite =
       activationStatus === EmployeeActivationStatus.Pending &&
@@ -248,9 +268,7 @@ class AccessRightsStore {
       status !== EmployeeStatus.Active &&
       userId !== id;
 
-    if (isOwner) return needInvite;
-
-    return needInvite && !userIsAdmin && !userIsOwner;
+    return needInvite && this.canResendInviteTo(role);
   };
 
   canRemoveUser = (user: TPeopleListItem) => {

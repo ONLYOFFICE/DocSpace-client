@@ -67,6 +67,7 @@ export default inject(
     filesSettingsStore,
     selectedFolderStore,
     userStore,
+    aiProjectsStore,
   }: {
     settingsStore: TStore["settingsStore"];
     dialogsStore: TStore["dialogsStore"];
@@ -75,6 +76,7 @@ export default inject(
     filesSettingsStore: TStore["filesSettingsStore"];
     selectedFolderStore: TStore["selectedFolderStore"];
     userStore: TStore["userStore"];
+    aiProjectsStore: TStore["aiProjectsStore"];
   }) => {
     const {
       isDesktopClient: isDesktop,
@@ -102,8 +104,13 @@ export default inject(
 
     const canDisplay = getCanDisplay();
 
+    // The AI project rooms selector ("Manage skill sets / knowledge bases")
+    // opens from the info panel, which on mobile and tablet is a fixed layer
+    // painted over it, so the panel steps aside while it is open (Bug 85436).
     const anotherDialogOpen =
-      createRoomDialogVisible || invitePanelOptions.visible;
+      createRoomDialogVisible ||
+      invitePanelOptions.visible ||
+      aiProjectsStore.roomsSelector !== null;
 
     const { isScrollLocked: isInfoPanelScrollLocked } = infoPanelStore;
 

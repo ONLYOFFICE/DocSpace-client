@@ -35,7 +35,7 @@
 
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { TUser } from "@docspace/shared/api/people/types";
 import { EDITOR_CONTRACT_VERSION } from "@docspace/shared/services/encryption/types";
@@ -67,7 +67,12 @@ const { USER_ID, FILE_ID, DEK, encryptionContext, keysLoad } = vi.hoisted(() => 
       hasConfiguredKey: true,
       requireIdentity: (async () => ({ userId })) as () => Promise<unknown>,
     },
-    keysLoad: { ready: true, failed: false, reload: () => {} },
+    keysLoad: {
+      ready: true,
+      failed: false,
+      reload: () => {},
+      loaded: null as null | { cryptoEngineId?: string; date?: string }[],
+    },
   };
 });
 
@@ -94,8 +99,29 @@ vi.mock("@docspace/shared/services/private-room/room-member-keys", () => ({
   loadFileSenderKeysSafe: vi.fn(async () => []),
 }));
 
+const visitor = vi.hoisted(() => ({
+  openVisitorLink: vi.fn(),
+  readVisitorFileDek: vi.fn(),
+}));
+const validatePublicRoomKey = vi.hoisted(() => vi.fn());
+
+vi.mock("@docspace/shared/api/rooms", () => ({ validatePublicRoomKey }));
+
+const getFilePublicKeys = vi.hoisted(() => vi.fn());
+
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getFilePublicKeys,
+}));
+
+vi.mock(
+  "@docspace/shared/services/private-room/private-link-visitor",
+  async (io) => ({ ...((await io()) as Record<string, unknown>), ...visitor }),
+);
+
 vi.mock("@/components/EncryptionProviderWrapper", () => ({
   useEncryptionKeysReady: () => keysLoad.ready,
+  useLoadedEncryptionKeys: () => keysLoad.loaded,
   useEncryptionKeysLoad: () => ({
     failed: keysLoad.failed,
     reload: keysLoad.reload,
@@ -125,9 +151,12 @@ describe("useFileEncryptionKeys", () => {
 
   let Probe: React.FC = () => null;
 
-  const render = (initialConfig: IInitialConfig) => {
+  const render = (
+    initialConfig: IInitialConfig,
+    caller: TUser | null = user,
+  ) => {
     Probe = () => {
-      state = useFileEncryptionKeys(initialConfig, user);
+      state = useFileEncryptionKeys(initialConfig, caller ?? undefined);
       return null;
     };
     root = createRoot(document.createElement("div"));
@@ -169,6 +198,7 @@ describe("useFileEncryptionKeys", () => {
     keysLoad.ready = true;
     keysLoad.failed = false;
     keysLoad.reload = () => {};
+    keysLoad.loaded = null;
     vi.mocked(getFileEncryptionAccess).mockImplementation(
       async () => OWN_ENTRIES as never,
     );
@@ -183,6 +213,146 @@ describe("useFileEncryptionKeys", () => {
 
     expect(await settledAt("unlock-cancelled")).toBe("unlock-cancelled");
     expect(state?.encryptionKeys).toBeUndefined();
+  });
+
+  describe("a visitor of an external link", () => {
+    // 43 characters of the alphabet, ending as a secret ends.
+    const SECRET = `${"a".repeat(42)}A`;
+    const link = { key: "k", linkId: "l", identity: {} };
+
+    afterEach(() => {
+      window.history.replaceState({}, "", "/");
+      visitor.openVisitorLink.mockReset();
+      visitor.readVisitorFileDek.mockReset();
+      validatePublicRoomKey.mockReset();
+    });
+
+    beforeEach(() => {
+      validatePublicRoomKey.mockResolvedValue({ passwordRequired: false });
+      // The answer of a member: the member key set, no entry of the link.
+      getFilePublicKeys.mockResolvedValue([{ userId: USER_ID }]);
+    });
+
+    const LINK_ANSWER = [{ userId: USER_ID }, { userId: "l", isLink: true }];
+
+    it("Signed-in user without a key opens the file from Shared with me", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      encryptionContext.hasConfiguredKey = false;
+      render(config([]));
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+      expect(getFilePublicKeys).toHaveBeenCalledWith(FILE_ID);
+      expect(getFileEncryptionAccess).not.toHaveBeenCalled();
+    });
+
+    it("Signed-in user with a key opens the file without the secret", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      render(config([{ userId: USER_ID }]));
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Visitor without an account opens the file without the secret", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      render(config([]), null);
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Visitor without an account whose request of the file keys fails", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockRejectedValue(new Error("403"));
+      render(config([]), null);
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Signed-in user whose request of the file keys fails keeps the member flow", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockRejectedValue(new Error("network"));
+      render(config([{ userId: USER_ID }]));
+
+      expect((await settled())?.status).toBe("ready");
+    });
+
+    it("Link with a password: the editor asks for it before any proof is sent", async () => {
+      window.history.replaceState({}, "", `/doceditor?share=k#${SECRET}`);
+      validatePublicRoomKey.mockResolvedValue({ passwordRequired: true });
+      render(config([]));
+
+      expect(await settledAt("link-password")).toBe("link-password");
+      expect(visitor.openVisitorLink).not.toHaveBeenCalled();
+
+      visitor.openVisitorLink.mockResolvedValue({ state: "wrong-proof" });
+      act(() => state?.submitLinkPassword("guess"));
+      for (let i = 0; i < 20 && !state?.linkPasswordWrong; i += 1) {
+        await act(async () => {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+      }
+      expect(state?.linkPasswordWrong).toBe(true);
+      expect(visitor.openVisitorLink).toHaveBeenLastCalledWith("k", SECRET, "guess");
+
+      visitor.openVisitorLink.mockResolvedValue({ state: "open", link });
+      visitor.readVisitorFileDek.mockResolvedValue(Uint8Array.from(DEK));
+      act(() => state?.submitLinkPassword("right"));
+
+      expect((await settled())?.status).toBe("ready");
+      expect(visitor.openVisitorLink).toHaveBeenLastCalledWith("k", SECRET, "right");
+    });
+
+    it("Document opened through a link", async () => {
+      window.history.replaceState(
+        {},
+        "",
+        `/doceditor?fileid=${FILE_ID}&share=k#${SECRET}`,
+      );
+      visitor.openVisitorLink.mockResolvedValue({ state: "open", link });
+      visitor.readVisitorFileDek.mockResolvedValue(Uint8Array.from(DEK));
+      const askForOwnKey = vi.fn(async () => null);
+      encryptionContext.requireIdentity = askForOwnKey;
+      render(config([]));
+
+      expect((await settled())?.status).toBe("ready");
+      expect(visitor.openVisitorLink).toHaveBeenCalledWith("k", SECRET, undefined);
+      expect(visitor.readVisitorFileDek).toHaveBeenCalledWith(link, FILE_ID);
+      expect(state?.encryptionKeys).toEqual({
+        dek: arrayBufferToBase64(DEK),
+        contractVersion: EDITOR_CONTRACT_VERSION,
+      });
+      // The key of the link opens the file: no key of a user is asked for.
+      expect(askForOwnKey).not.toHaveBeenCalled();
+      expect(getFileEncryptionAccess).not.toHaveBeenCalled();
+    });
+
+    it("File the link has no key for", async () => {
+      window.history.replaceState({}, "", `/doceditor?share=k#${SECRET}`);
+      visitor.openVisitorLink.mockResolvedValue({ state: "open", link });
+      visitor.readVisitorFileDek.mockResolvedValue("not-ready");
+      render(config([]));
+
+      expect(await settledAt("no-access")).toBe("no-access");
+    });
+
+    it("Revoked or expired link", async () => {
+      window.history.replaceState({}, "", `/doceditor?share=k#${SECRET}`);
+      visitor.openVisitorLink.mockResolvedValue({ state: "invalid" });
+      render(config([]));
+
+      expect(await settledAt("no-access")).toBe("no-access");
+      expect(visitor.readVisitorFileDek).not.toHaveBeenCalled();
+    });
+
+    it("Member opens the file without the secret", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      render(config([{ userId: USER_ID }]));
+
+      expect((await settled())?.status).toBe("ready");
+      expect(visitor.openVisitorLink).not.toHaveBeenCalled();
+    });
   });
 
   it("User cancels unlock: stays unlocking while the key list is loading", async () => {
@@ -358,7 +528,8 @@ describe("useFileEncryptionKeys", () => {
     expect(await settledAt("error")).toBe("error");
   });
 
-  it("Configuration extended: the ready entry carries the DEK, the engine id and the contract version", async () => {
+  it("Configuration extended: the ready entry carries the DEK, the engine id of the loaded key and the contract version", async () => {
+    keysLoad.loaded = [{ cryptoEngineId: "engine-from-keys" }];
     render(config([{ userId: USER_ID, cryptoEngineId: "engine-from-server" }]));
 
     const ready = await settled();
@@ -366,12 +537,26 @@ describe("useFileEncryptionKeys", () => {
     expect(ready?.status).toBe("ready");
     expect(ready?.encryptionKeys).toEqual({
       dek: arrayBufferToBase64(DEK),
-      cryptoEngineId: "engine-from-server",
+      cryptoEngineId: "engine-from-keys",
       contractVersion: EDITOR_CONTRACT_VERSION,
     });
   });
 
-  it("Engine id taken from the server: without a server engine id the entry has none", async () => {
+  it("Configuration without key pairs", async () => {
+    keysLoad.loaded = [{ cryptoEngineId: "engine-from-keys" }];
+    render({
+      file: { id: FILE_ID, encrypted: true },
+      document: { referenceData: { roomId: "10" } },
+      editorConfig: {},
+    } as unknown as IInitialConfig);
+
+    const ready = await settled();
+
+    expect(ready?.status).toBe("ready");
+    expect(ready?.encryptionKeys?.cryptoEngineId).toBe("engine-from-keys");
+  });
+
+  it("Engine id taken from the server: without one in the loaded key the entry has none", async () => {
     render(config([{ userId: USER_ID }]));
 
     const ready = await settled();

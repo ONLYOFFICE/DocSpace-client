@@ -47,7 +47,7 @@ import {
   CachePriceAnchor,
   type TCachePriceBreakdown,
 } from "../CachePriceTooltip";
-import { ByokBadge } from "../sub-components/ByokBadge";
+import { ByokBadge } from "SRC_DIR/components/ByokBadge";
 
 import styles from "./ModelSettingsTable.module.scss";
 

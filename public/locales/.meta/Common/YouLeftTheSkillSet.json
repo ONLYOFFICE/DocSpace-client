@@ -3,7 +3,7 @@
   "content": "You have left the skill set",
   "content_en_sha1_hash": "7032de26238b9e166f6a7bc07e68d26066bf3592",
   "created_at": "2026-11-21T13:12:50.131Z",
-  "updated_at": "2026-11-21T13:13:38.992Z",
+  "updated_at": "2026-12-02T16:00:45.899Z",
   "comment": {
     "text": "Toast shown after the current user left a skill set in the AI Chat section. Short statement, no full stop. Skill set = a room of skills, Markdown instructions the AI assistant follows; never call it a room. Match the term in Common:DeleteSkillSet.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/filesActionsStore/rooms.helpers.ts",
-      "line_number": 619,
+      "line_number": 618,
       "context": ": isAgent(room)\n ? t(\"Common:YouLeftTheAgent\")\n : room.roomType === RoomsType.KnowledgeRoom\n ? t(\"Common:YouLeftTheKnowledgeBase\")\n : room.roomType === RoomsType.InstructionsRoom\n ? t(\"Common:YouLeftTheSkillSet\")\n : t(\"Common:YouLeftTheRoom\");\n \n const leave = () =>\n (\n api.rooms.updateRoomMemberRole(roomId, {",
       "module": "/packages/client"
     }

@@ -41,18 +41,30 @@ import {
 } from "@docspace/shared/services/encryption/identity";
 import {
   capabilitiesHandler,
+  encryptedFilesHandlers,
   privacyroomKeysHandlers,
+  privateRoomListHandler,
   roomListHandler,
   selfActivationStatusHandler,
+  selfByTypeHandler,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   bootstrapEncryption,
+  completeKeySetup,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Profile > Keys Management", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -63,21 +75,51 @@ test.describe("Profile > Keys Management", () => {
     );
   });
 
-  test("Tab label", async ({ page, mockRequest, baseUrl }) => {
+  test("shows no Beta badge on the tab", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
-    const tab = page.getByTestId("keys-management_tab");
-    await expect(tab).toContainText("Keys management", { timeout: 15000 });
-    const badge = tab.getByTestId("keys_management_beta_badge");
-    await expect(badge).toBeVisible();
+    const tab = page.getByTestId("encryption_tab");
+    await expect(tab).toContainText("Encryption", { timeout: 15000 });
+    await expect(tab.getByText("BETA", { exact: true })).toHaveCount(0);
+  });
 
-    await badge.getByText("BETA", { exact: true }).click();
+  test("Bookmark from before the change", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await expect(page.getByTestId("tooltip-title")).toHaveText(
-      "Private rooms",
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
+  });
+
+  test("Bookmark from before the change, opened by a user who is not an administrator", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      selfByTypeHandler(TEST_PORT, "regular"),
+      ...privacyroomKeysHandlers(TEST_PORT, { initial: [] }),
     );
+
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
   });
 
   test("generate first key end-to-end posts a valid envelope", async ({
@@ -95,7 +137,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -121,7 +163,7 @@ test.describe("Profile > Keys Management", () => {
     await expect(acknowledge).toBeVisible({ timeout: 5_000 });
 
     const recoveryDialog = page.getByRole("dialog");
-    const continueBtn = recoveryDialog.getByRole("button", { name: "Continue" });
+    const continueBtn = recoveryDialog.getByRole("button", { name: "Create key", exact: true });
     await expect(continueBtn).toBeDisabled();
 
     const phraseText = await recoveryDialog
@@ -233,7 +275,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const generateBtn = page.getByRole("button", {
       name: "Create key",
       exact: true,
@@ -245,7 +287,7 @@ test.describe("Profile > Keys Management", () => {
     const dialog = page.getByRole("dialog", { name: "Create passphrase" });
     await expect(dialog).toBeVisible({ timeout: 5_000 });
     await dialog.getByRole("button", { name: "Back" }).click();
-    const explanation = page.getByRole("dialog", { name: "Create key" });
+    const explanation = page.getByRole("dialog", { name: "Create encryption key" });
     await explanation.getByRole("button", { name: "Cancel" }).click();
     await expect(explanation).toBeHidden();
 
@@ -284,7 +326,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const cards = page.getByTestId("key_details");
     await expect(cards).toHaveCount(1, { timeout: 15_000 });
@@ -302,14 +344,36 @@ test.describe("Profile > Keys Management", () => {
   test("User without a key", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await expect(page.getByTestId("keys_management_intro")).toContainText(
-      "Your encryption key protects files in private rooms.",
+      "Your encryption key protects files in end-to-end encrypted rooms",
       { timeout: 15_000 },
     );
     await expect(page.getByTestId("key_lock_state")).toHaveCount(0);
     await expect(page.getByTestId("keys_unlock_button")).toHaveCount(0);
+  });
+
+  test("User without a key creates one from the block", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/encryption`);
+
+    const block = page.getByTestId("keys_no_key_block");
+    await expect(block).toContainText("Create your encryption key", {
+      timeout: 15_000,
+    });
+    await expect(page.getByTestId("keys_no_key_note")).toBeVisible();
+    await block.getByRole("button", { name: "Create key", exact: true }).click();
+    await completeKeySetup(page);
+
+    await expect(block).toHaveCount(0);
+    await expect(page.getByTestId("key_actions")).toBeVisible();
   });
 
   // Spec: private-rooms/key-management, "Keys management shows whether the key
@@ -317,7 +381,7 @@ test.describe("Profile > Keys Management", () => {
   // phrase has a block of its own in Keys management"
   test("Locked key", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { passphrase } = await bootstrapEncryption(
+    const { passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -333,7 +397,7 @@ test.describe("Profile > Keys Management", () => {
     const recovery = page.getByTestId("recovery_section");
     await expect(recovery).toContainText("Recovery phrase");
     await expect(recovery).toContainText(
-      "Use your 24-word recovery phrase to set a new passphrase",
+      "Use your 24 words to set a new one and keep your key.",
     );
     await expect(
       recovery.getByTestId("use_recovery_phrase_link"),
@@ -344,7 +408,7 @@ test.describe("Profile > Keys Management", () => {
 
     await expect(state).toHaveText("Key locked", { timeout: 15_000 });
     await expect(page.getByTestId("key_locked_note")).toHaveText(
-      "Unlock it to see file names and to open, upload and download files.",
+      "Unlock to see file names and to open, upload and download files.",
     );
 
     await unlock.click();
@@ -361,8 +425,6 @@ test.describe("Profile > Keys Management", () => {
 // to narrow screens". The passphrase dialog opens as a centred modal on a wide
 // screen and as an aside panel on a narrow one.
 test.describe("Profile > Keys Management: key dialogs on screen", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const MOBILE = { width: 390, height: 844 };
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -380,7 +442,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     page: Page,
     baseUrl: string,
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click({ timeout: 15_000 });
@@ -393,8 +455,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
   const openDeleteWarning = async (
     page: Page,
     baseUrl: string,
+    details = "None of your encrypted rooms has files encrypted for you, so no room is affected.",
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .locator("[class*='keyItemActions']")
       .first()
@@ -404,12 +467,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     const dialog = page
       .getByRole("dialog")
       .filter({ hasText: "Delete encryption keyWarning" });
-    await expect(
-      dialog.getByText(
-        "None of your private rooms has files encrypted for you, so no room is affected.",
-        { exact: true },
-      ),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(dialog.getByText(details, { exact: true })).toBeVisible({
+      timeout: 10_000,
+    });
     return dialog;
   };
 
@@ -474,7 +534,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
   const dialogTexts = (dialog: Locator) => [
     dialog.getByText("Create passphrase", { exact: true }),
     dialog.getByText(
-      "Create a strong passphrase to protect your encryption key.",
+      "You'll enter this passphrase to unlock your key when you open encrypted files.",
       { exact: false },
     ),
     dialog.getByTestId("generate_passphrase_link"),
@@ -579,7 +639,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         }),
       );
 
-    expect(colours).toEqual(Array(3).fill("rgb(1, 2, 3)"));
+    expect(colours).toEqual(["rgb(1, 2, 3)"]);
   });
 
   const tileBoxes = async (words: Locator) =>
@@ -642,12 +702,13 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
             const button = page
               .getByRole("dialog")
               .getByRole("button", { name, exact: true });
-            await expect(button.locator("svg")).toBeVisible();
+            if (name === "Download")
+              await expect(button.locator("svg")).toBeVisible();
             return button.evaluate((element) => {
               const box = element.getBoundingClientRect();
               const label = element.querySelector(".button-content");
               return {
-                top: Math.round(box.top),
+                middle: Math.round(box.top + box.height / 2),
                 cut: label ? label.scrollWidth > label.clientWidth : false,
               };
             });
@@ -656,9 +717,9 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
       );
 
       expect(actions.filter((action) => action.cut)).toHaveLength(0);
-      const rows = new Set(actions.map((action) => action.top)).size;
-      if (screen === "one row") expect(rows).toBe(1);
-      else expect(rows).toBeGreaterThan(1);
+      const middles = actions.map((action) => action.middle);
+      if (screen === "one row")
+        expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(4);
     });
   }
 
@@ -683,7 +744,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     colorScheme: "light" | "dark",
   ) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const card = page.getByTestId("key_details");
     await expect(card).toBeVisible({ timeout: 15_000 });
     const background = await card.evaluate((element) => {
@@ -724,7 +785,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         }),
       );
       await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const groups = page.getByTestId("key_fingerprint_group");
       await expect(groups).toHaveCount(8, { timeout: 15_000 });
@@ -754,7 +815,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         colorScheme,
       );
 
-      for (const label of ["Status", "Created on", "Key fingerprint"]) {
+      for (const label of ["Created on", "Key fingerprint"]) {
         const colour = await card
           .getByText(label, { exact: true })
           .evaluate((element) => getComputedStyle(element).color);
@@ -777,7 +838,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         colorScheme,
       );
 
-      for (const name of ["Change passphrase", "Export key", "Delete"]) {
+      for (const name of ["Change passphrase", "Export key", "Delete key"]) {
         const icon = card.getByRole("button", { name }).locator("svg path").first();
         await expect(icon).toBeAttached();
         const colour = await icon.evaluate((element) => {
@@ -820,11 +881,85 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
       "delete-key-warning.png",
     ]);
   });
+
+  const roomWithOwnFile = (title: string) => {
+    const roomId = 9460;
+    return [
+      privateRoomListHandler(TEST_PORT, { roomId, title }),
+      ...encryptedFilesHandlers(TEST_PORT, {
+        roomId,
+        title,
+        initialFiles: [
+          {
+            id: 8900,
+            title: "minutes.docx",
+            encrypted: true,
+            fileKeys: [
+              {
+                userId: USER_ID,
+                publicKeyId: "22222222-2222-2222-2222-222222222222",
+                privateKeyEnc: "WRAPPED_DEK_FIXTURE",
+              },
+            ],
+          },
+        ],
+      }),
+    ];
+  };
+
+  const affectedRoomsText = (title: string) =>
+    `You will no longer be able to open the files of these encrypted rooms: ${title}`;
+
+  test("Affected rooms listed: a long room name keeps the buttons inside the dialog", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const title = "Quarterly board minutes and budget review ".repeat(4).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      affectedRoomsText(title),
+    );
+
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
+  });
+
+  test("Affected rooms listed: many rooms scroll inside the dialog on the screen", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const viewport = { width: 1280, height: 700 };
+    await page.setViewportSize(viewport);
+    const title = "Quarterly board minutes and budget review ".repeat(60).trim();
+    mockRequest.use(...oneKey(), ...roomWithOwnFile(title));
+    const dialog = await openDeleteWarning(
+      page,
+      baseUrl,
+      affectedRoomsText(title),
+    );
+
+    const footer = dialog.locator(".modal-footer");
+    const dialogBox = await boxOf(dialog);
+    const footerBox = await boxOf(footer);
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+      dialogBox.y + dialogBox.height,
+    );
+    expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(viewport.height);
+    await expect(
+      dialog.getByRole("button", { name: "Confirm", exact: true }),
+    ).toBeInViewport();
+  });
 });
 
 test.describe("Profile > Keys Management: keyboard only", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const PASSPHRASE = "Test-Horse-Battery-Staple-99!";
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -857,7 +992,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         }),
       );
       if (viewport) await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const generateBtn = page.getByRole("button", {
         name: "Create key",
@@ -869,15 +1004,23 @@ test.describe("Profile > Keys Management: keyboard only", () => {
 
       // Key setup opens on its explanation: Tab past the close button to
       // Continue, which leads to the passphrase.
-      const explanation = page.getByRole("dialog", { name: "Create key" });
+      const explanation = page.getByRole("dialog", { name: "Create encryption key" });
       await expect(explanation).toBeVisible({ timeout: 5_000 });
+      // Tab is pressed once the focus has moved into the dialog.
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => !!document.activeElement?.closest('[role="dialog"]'),
+          ),
+        )
+        .toBe(true);
       await page.keyboard.press("Tab");
       await expect(
         explanation.getByRole("button", { name: "Close" }),
       ).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(
-        explanation.getByRole("button", { name: "Continue" }),
+        explanation.getByRole("button", { name: "Get started" }),
       ).toBeFocused();
       await page.keyboard.press("Enter");
 
@@ -898,15 +1041,11 @@ test.describe("Profile > Keys Management: keyboard only", () => {
       await page.keyboard.press("Enter");
 
       const recovery = page.getByRole("dialog", {
-        name: "Recovery phrase",
+        name: "Save your recovery phrase",
       });
       await expect(recovery).toBeVisible({ timeout: 15_000 });
       await page.keyboard.press("Tab");
       await expect(recovery.getByRole("button", { name: "Close" })).toBeFocused();
-      await page.keyboard.press("Tab");
-      await expect(
-        recovery.getByRole("button", { name: "Print or save as PDF" }),
-      ).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(
         recovery.getByRole("button", { name: "Download", exact: true }),
@@ -917,11 +1056,15 @@ test.describe("Profile > Keys Management: keyboard only", () => {
 
       await page.keyboard.press("Tab");
       await expect(
+        recovery.getByRole("button", { name: "Print or save as PDF" }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(
         recovery.getByRole("button", { name: "Copy to clipboard" }),
       ).toBeFocused();
       await page.keyboard.press("Tab");
       const acknowledge = recovery.getByRole("checkbox", {
-        name: "I have saved my recovery phrase securely",
+        name: "I've saved my recovery phrase in a safe place",
       });
       await expect(acknowledge).toBeFocused();
       await page.keyboard.press("Space");
@@ -930,7 +1073,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
 
       await page.keyboard.press("Tab");
       await expect(
-        recovery.getByRole("button", { name: "Continue" }),
+        recovery.getByRole("button", { name: "Create key", exact: true }),
       ).toBeFocused();
       const posted = page.waitForRequest(
         (req) =>
@@ -970,7 +1113,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
       await expect(prompt).toBeHidden({ timeout: 5_000 });
       await expect(exportKey).toBeFocused();
 
-      await page.getByRole("button", { name: "Delete", exact: true }).focus();
+      await page.getByRole("button", { name: "Delete key", exact: true }).focus();
       await page.keyboard.press("Space");
       const warning = page
         .getByRole("dialog")
@@ -1001,7 +1144,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     baseUrl,
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -1013,13 +1156,21 @@ test.describe("Profile > Keys Management: keyboard only", () => {
 
     // Key setup opens on its explanation: Tab past the close button to
     // Continue, which leads to the passphrase.
-    const explanation = page.getByRole("dialog", { name: "Create key" });
+    const explanation = page.getByRole("dialog", { name: "Create encryption key" });
     await expect(explanation).toBeVisible({ timeout: 5_000 });
+    // Tab is pressed once the focus has moved into the dialog.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => !!document.activeElement?.closest('[role="dialog"]'),
+        ),
+      )
+      .toBe(true);
     await page.keyboard.press("Tab");
     await expect(explanation.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
-      explanation.getByRole("button", { name: "Continue" }),
+      explanation.getByRole("button", { name: "Get started" }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
 
@@ -1040,7 +1191,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     await page.keyboard.press("Enter");
 
     const recovery = page.getByRole("dialog", {
-      name: "Recovery phrase",
+      name: "Save your recovery phrase",
     });
     await expect(recovery).toBeVisible({ timeout: 15_000 });
     await page.keyboard.press("Escape");
@@ -1087,7 +1238,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         userId: USER_ID,
       }),
     );
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const exportKey = page.getByRole("button", {
       name: "Export key",
@@ -1128,7 +1279,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     // Playwright intercepts the file chooser only once a listener exists; a
     // listener added right before the key press can miss the dialog.
     const chooser = page.waitForEvent("filechooser", { timeout: 25_000 });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",

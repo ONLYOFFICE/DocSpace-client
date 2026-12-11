@@ -105,7 +105,7 @@ describe("FilesActionsStore — onLeaveRoom of a private room", () => {
   });
 });
 
-describe("FilesActionsStore — onLeaveRoom refused by the server", () => {
+describe("FilesActionsStore — onLeaveRoom fails", () => {
   const refusal = (status: number) =>
     Object.assign(new Error(String(status)), { response: { status } });
 
@@ -118,36 +118,12 @@ describe("FilesActionsStore — onLeaveRoom refused by the server", () => {
     return { store, removeFiles };
   };
 
-  it("Leave refused", async () => {
-    vi.mocked(updateRoomMemberRole).mockRejectedValue(refusal(403));
-    const { store, removeFiles } = storeOf({ id: 42, private: true });
-
-    await expect(store.onLeaveRoom(t)).resolves.toBeUndefined();
-
-    expect(toastr.error).toHaveBeenCalledTimes(1);
-    expect(toastr.error).toHaveBeenCalledWith(
-      "Common:EncryptedAccessChangeRefused",
-    );
-    expect(removeFiles).not.toHaveBeenCalled();
-    expect(toastr.success).not.toHaveBeenCalled();
-  });
-
-  it("Leave fails for another reason", async () => {
-    const failure = refusal(500);
+  it.each([403, 500])("Leave fails: a %i is passed on to the dialog", async (status) => {
+    const failure = refusal(status);
     vi.mocked(updateRoomMemberRole).mockRejectedValue(failure);
     const { store } = storeOf({ id: 42, private: true });
 
     await expect(store.onLeaveRoom(t)).rejects.toBe(failure);
-
-    expect(toastr.error).not.toHaveBeenCalled();
-  });
-
-  it("Refusal in an ordinary room", async () => {
-    const forbidden = refusal(403);
-    vi.mocked(updateRoomMemberRole).mockRejectedValue(forbidden);
-    const { store } = storeOf({ id: 42, private: false });
-
-    await expect(store.onLeaveRoom(t)).rejects.toBe(forbidden);
 
     expect(toastr.error).not.toHaveBeenCalled();
   });
@@ -164,7 +140,7 @@ describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
   });
 
   it.each([
-    ["/private/42/filter", true, "/private/filter?"],
+    ["/encrypted/42/filter", true, "/encrypted/filter?"],
     ["/rooms/shared/42/filter", false, "rooms/shared/filter?"],
   ])(
     "Leave a private room: leaving %s opens the list of its section",
@@ -249,7 +225,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     const navigate = vi.fn();
     (window as unknown as { DocSpace: unknown }).DocSpace = {
       navigate,
-      location: { pathname: "/private/42/filter", search: "?folder=42" },
+      location: { pathname: "/encrypted/42/filter", search: "?folder=42" },
     };
     const setInRoom = vi.fn();
     const store = createTestFilesActionsStore({
@@ -269,7 +245,7 @@ describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
     await store.onLeaveRoom(t);
 
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate.mock.calls[0][0].startsWith("/private/filter?")).toBe(true);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted/filter?")).toBe(true);
     expect(setInRoom).not.toHaveBeenCalled();
     expect(updateCurrentFolder).not.toHaveBeenCalled();
   });

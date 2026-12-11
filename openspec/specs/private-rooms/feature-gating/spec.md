@@ -6,22 +6,11 @@ Decides where private (end-to-end encrypted) rooms are offered. They are a beta 
 ## Requirements
 
 ### Requirement: SDK private routes honour the host opt-in
-The system SHALL serve the embeddable SDK private-room pages under `/sdk/private*` only when the embedding host passes the private-rooms opt-in. Without the opt-in the pages render the not-available view.
+The system SHALL serve the embeddable SDK private-room pages under `/sdk/encrypted*` only when the embedding host passes the private-rooms opt-in. Without the opt-in the pages render the not-available view.
 
-#### Scenario: SDK route without the flag
-- **WHEN** a signed-in user opens `/sdk/private` and the host has not enabled private rooms
+#### Scenario: SDK route without the opt-in
+- **WHEN** a signed-in user opens `/sdk/encrypted` and the host has not enabled private rooms
 - **THEN** the not-available view renders and no private-room data is requested
-
-### Requirement: Server API is not gated by the flag
-The system SHALL NOT rely on the flag for security: the server applies its own authorisation to the private-room endpoints whether or not the flag is set (own keys only, guests refused for key writes, room membership and an own key for room access, read access for file access), and the flag MUST be treated as a discoverability control only.
-
-#### Scenario: API call without the flag
-- **WHEN** a client calls the private-room key endpoints with the flag disabled
-- **THEN** the server answers as it would with the flag enabled
-
-#### Scenario: Guest creates a key
-- **WHEN** a guest asks the server to store an encryption key, with or without the flag
-- **THEN** the server refuses the request
 
 ### Requirement: Client in an embedded frame takes the host opt-in
 While the client runs inside an embedded frame, the client SHALL offer private rooms only when the frame configuration carries the `privateRooms` property, on top of the conditions that apply outside a frame. Nothing outside the frame configuration SHALL opt a frame in. A framed list SHALL be requested only after that configuration has arrived, so it is scoped once.

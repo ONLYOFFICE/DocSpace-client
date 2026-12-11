@@ -35,12 +35,12 @@
 
 import { RoomsType } from "@onlyoffice/apps-ui-kit/enums";
 
-import { VectorizationStatus } from "../../enums";
 import { request } from "../client";
 import { isChatCapableProfile } from "./enums";
 import { getProfileAssignments, getProfileById } from "./index";
 import { getProgress } from "../files";
 import type { TOperation } from "../files/types";
+import type { TAiSummary } from "../rooms/types";
 
 /**
  * AI Projects: a project is a room of type 12 under the "AI rooms" root
@@ -55,8 +55,8 @@ import type { TOperation } from "../files/types";
  * are commented out and both are always empty. This
  * module composes the `aiProject` block the page reads from the room, its
  * sources, its model, its instructions and its suggestions. The list answers the rooms
- * without the block (`aiProject.partial`): a project is read again when it
- * is opened or picked.
+ * without the block (`aiProject.partial`), with what a card shows in
+ * `aiSummary` instead: a project is read again when it is opened or picked.
  *
  * Everything a project shares with a room (pin, mute, leave, owner change,
  * members, invitation links, history) goes through the room routes in
@@ -302,17 +302,6 @@ export type TAiProjectSkillsRoom = Omit<TAiProjectLinkedRoom, "available"> & {
   skills: TAiProjectSkill[];
 };
 
-export type TAiProjectKnowledgeFile = {
-  id: number;
-  title: string;
-  fileExst: string;
-  indexed: boolean;
-  /** `VectorizationStatus` of the file; `null` when it was never queued. */
-  vectorizationStatus?: VectorizationStatus | null;
-  /** `Vectorization`: the caller may queue the file again after a failure. */
-  security?: { Vectorization: boolean };
-};
-
 /** The sort keys of the rooms list a project takes. */
 export type TAiProjectsSortBy = "DateAndTime" | "AZ" | "DateAndTimeCreation" | "Tags" | "Author";
 
@@ -480,13 +469,6 @@ const toRoomFields = ({ title, tags, logo, quota }: TAiProjectRequest) => {
 };
 
 /* --------------------------------- Calls --------------------------------- */
-
-/** `FilterType.FilesOnly`. */
-const FILTER_FILES_ONLY = 1;
-/** Page size of the Files API; a larger `count` answers 400. */
-const FILES_PAGE_SIZE = 100;
-/** The most pages of a Knowledge room's files read in one go (5,000 files). */
-const KNOWLEDGE_FILES_MAX_PAGES = 50;
 
 /** A linked room as `GET files/rooms/{id}/sources` answers it. */
 type TSourceDto = { id: number; title: string; logo?: Partial<TAiProjectLogo> | null };
@@ -839,23 +821,16 @@ export const getAiProject = async (id: number, options?: { requireModel?: boolea
 };
 
 
-/** What a project's tile in the list says about it: its model and the names of its linked rooms. */
-export type TAiProjectSummary = {
-  /** The model's name; `null` when none is selected and the project runs on the portal default. */
-  model: string | null;
-  /** `false` when the stored model is gone or cannot chat. */
-  modelAvailable: boolean;
-  skills: string[];
-  knowledge: string[];
+/**
+ * The name of the model an agent's room names as its own (`aiSummary`):
+ * `null` when it has none and runs on the portal's chat model, `undefined`
+ * while not known (no summary, or a model whose name could not be read).
+ */
+export const getOwnModelName = (summary: TAiSummary | undefined): string | null | undefined => {
+  if (!summary) return undefined;
+  if (!summary.model) return null;
+  return summary.model.name ?? undefined;
 };
-
-/** The summary of a project already read in full. */
-export const toAiProjectSummary = ({ aiProject }: TAiProject): TAiProjectSummary => ({
-  model: aiProject.profile?.name ?? null,
-  modelAvailable: aiProject.profile?.available !== false,
-  skills: aiProject.instructionsRooms.map((room) => room.title).filter(Boolean),
-  knowledge: aiProject.knowledgeRooms.map((room) => room.title).filter(Boolean),
-});
 
 /**
  * The name of the model an agent without one of its own runs on: the profile
@@ -871,26 +846,6 @@ export const getDefaultChatModelName = async (): Promise<string | null> => {
   } catch {
     return null;
   }
-};
-
-/**
- * The summary of a project of the list, which answers the rooms without
- * their settings: its linked rooms and its model, without the room itself,
- * the instructions or the suggestions.
- */
-export const getAiProjectSummary = async (id: number): Promise<TAiProjectSummary> => {
-  const [sources, profile] = await Promise.all([
-    getSources(id),
-    // A model that cannot be read leaves the project on the portal default.
-    getModel(id).catch(() => null),
-  ]);
-  const titles = (rooms: TSourceDto[] | undefined) => (rooms ?? []).map((room) => room.title).filter(Boolean);
-  return {
-    model: profile?.name ?? null,
-    modelAvailable: profile?.available !== false,
-    skills: titles(sources.instructionsRooms),
-    knowledge: titles(sources.knowledgeRooms),
-  };
 };
 
 /**
@@ -1101,58 +1056,3 @@ export const getAiProjectSkills = async (id: number) => {
     logo: room.logo ? toLogo(room.logo) : null,
   }));
 };
-
-type TKnowledgeFileDto = {
-  id: number;
-  title: string;
-  fileExst?: string;
-  vectorizationStatus?: VectorizationStatus | null;
-  security?: { Vectorization?: boolean };
-};
-
-/** A page of a folder's files; an envelope that reports `total` reaches here as `{ total, items }`. */
-const readFilesPage = async (roomId: number, startIndex: number, count: number) => {
-  const res = await request({
-    method: "GET",
-    url: `/files/${roomId}${toParams({ filterType: FILTER_FILES_ONLY, startIndex: startIndex || undefined, count })}`,
-  });
-  const page = (
-    res && typeof res === "object" && "items" in res ? (res as { items: unknown }).items : res
-  ) as { files?: TKnowledgeFileDto[]; total?: number } | null;
-  return { files: page?.files ?? [], total: page?.total };
-};
-
-/**
- * A linked Knowledge room's files (`GET files/{roomId}`, files only) with
- * their vectorization state: the Knowledge card's expanded row and the state
- * of a knowledge base. The room is read page by page until its `total` is
- * in, up to `KNOWLEDGE_FILES_MAX_PAGES` pages.
- */
-export const getAiProjectKnowledgeFiles = async (roomId: number): Promise<TAiProjectKnowledgeFile[]> => {
-  const files: TKnowledgeFileDto[] = [];
-  for (let pageIndex = 0; pageIndex < KNOWLEDGE_FILES_MAX_PAGES; pageIndex += 1) {
-    const page = await readFilesPage(roomId, files.length, FILES_PAGE_SIZE);
-    files.push(...page.files);
-    // The last page: shorter than asked, or the total reached.
-    if (page.files.length < FILES_PAGE_SIZE || (page.total !== undefined && files.length >= page.total)) break;
-  }
-  return files.map((file) => {
-    const status = file.vectorizationStatus ?? null;
-    return {
-      id: file.id,
-      title: file.title,
-      fileExst: file.fileExst ?? file.title.slice(file.title.lastIndexOf(".")),
-      indexed: status === VectorizationStatus.Completed,
-      vectorizationStatus: status,
-      security: { Vectorization: !!file.security?.Vectorization },
-    };
-  });
-};
-
-/**
- * How many files a linked Knowledge room holds (`GET files/{roomId}`, files
- * only: one row is asked for, the answer's `total` is what is read), for the
- * number in the Knowledge card's title before the room is expanded.
- */
-export const getAiProjectKnowledgeFilesCount = async (roomId: number): Promise<number> =>
-  (await readFilesPage(roomId, 0, 1)).total ?? 0;

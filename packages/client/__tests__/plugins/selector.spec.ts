@@ -42,7 +42,11 @@ import { successSelf } from "@docspace/shared/__mocks__/handlers/people/self";
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/selector/plugin.js";
 
@@ -212,6 +216,7 @@ test.describe("Selector Plugin", () => {
       "Choose",
     );
     await expect(page.getByTestId("selector_cancel_button")).toBeVisible();
+    await expect(page.getByTestId("selector-item-0")).toBeVisible();
 
     await page.mouse.move(0, 0);
     await expectScreenshot(page, [

@@ -74,7 +74,6 @@ import type PublicRoomStore from "./PublicRoomStore";
 import type { ThirdPartyStore } from "./ThirdPartyStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
 import type { TTreeFolder } from "./TreeFoldersStore";
-import { PDF_FORM_ICON_KEY } from "SRC_DIR/helpers/fileIconKey";
 
 type TFilesApiWithForceSave = typeof api.files & {
   storeForceSave: (data: boolean) => Promise<boolean>;
@@ -221,6 +220,9 @@ class FilesSettingsStore {
 
   externalShare = true;
 
+  /** Whether the portal allows external links of private rooms and of their items. */
+  privateRoomLinks = true;
+
   defaultShareLinkInternal = false;
 
   externalShareApplyToDocuments = true;
@@ -266,6 +268,17 @@ class FilesSettingsStore {
         this.externalShareApplyToRooms = settings.externalShareApplyToRooms;
         this.blockExistingLinksOnRestrict =
           settings.blockExistingLinksOnRestrict;
+      }) as () => void,
+    );
+
+    SocketHelper?.on(
+      // The event is not in ui-kit's SocketEvents yet; it comes to the room
+      // of the portal's quota, as the event above does.
+      "s:change-private-room-links-settings" as unknown as SocketEvents,
+      ((data?: { enabled?: boolean }) => {
+        if (typeof data?.enabled === "boolean") {
+          this.privateRoomLinks = data.enabled;
+        }
       }) as () => void,
     );
 
@@ -411,6 +424,11 @@ class FilesSettingsStore {
 
   setFilesSetting = (setting: string, val: unknown) => {
     (this as unknown as Record<string, unknown>)[setting] = val;
+  };
+
+  setPrivateRoomLinks = async (set: boolean) => {
+    this.privateRoomLinks = await api.files.setPrivateRoomLinks(set);
+    return this.privateRoomLinks;
   };
 
   setAccessControlSettings = async (settings: TAccessControlSettings) => {
@@ -821,9 +839,7 @@ class FilesSettingsStore {
   ) => {
     let path = "";
 
-    const pluginIconUrl = this.getPluginFileIconUrl(
-      extension === PDF_FORM_ICON_KEY ? ".pdf" : extension,
-    );
+    const pluginIconUrl = this.getPluginFileIconUrl(extension);
 
     if (pluginIconUrl) return pluginIconUrl;
 

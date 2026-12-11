@@ -43,11 +43,15 @@ import {
   type PrivacyroomHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
-  bootstrapEncryption,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Must satisfy the rules of a new passphrase (PASSPHRASE_SETTINGS): at
 // least 12 characters and no common pattern.
@@ -69,7 +73,7 @@ test.describe("Keys management — edge cases", () => {
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -110,7 +114,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
       .getByRole("button", { name: "Create key", exact: true })
@@ -179,7 +183,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
       .getByRole("button", { name: "Create key", exact: true })
@@ -215,7 +219,7 @@ test.describe("Keys management — edge cases", () => {
 
     await acknowledge.check();
     await recoveryDialog
-      .getByRole("button", { name: "Continue", exact: true })
+      .getByRole("button", { name: "Create key", exact: true })
       .click();
 
     const errorToast = page
@@ -231,7 +235,7 @@ test.describe("Keys management — edge cases", () => {
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     // The shortest preset. The legacy key is migrated to the per-user key on
     // first read.
@@ -268,7 +272,7 @@ test.describe("Keys management — edge cases", () => {
   test("Typed passphrase kept", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click();
@@ -300,7 +304,7 @@ test.describe("Keys management — edge cases", () => {
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click();
@@ -343,7 +347,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const generateBtn = page.getByRole("button", {
       name: "Create key",
       exact: true,

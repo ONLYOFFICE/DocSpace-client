@@ -3,7 +3,7 @@
   "content": "Skill sets",
   "content_en_sha1_hash": "e9dcfc1ec8dd6fd273e0d9dd474d687a4bef2571",
   "created_at": "2026-11-18T08:36:18.687Z",
-  "updated_at": "2026-12-01T12:34:03.068Z",
+  "updated_at": "2026-12-07T07:47:33.621Z",
   "comment": {
     "text": "Title of the list of skill sets (rooms whose Markdown files are AI skills): the sidebar item under AI Chat, the list header, a field of the agent form and a row of the agent tile. Plural noun, the same term as Skill set.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/ClientArticleSidebar/index.tsx",
-      "line_number": 904,
+      "line_number": 885,
       "context": "},\n ]\n : []),\n {\n id: \"ai-rooms-skills\",\n label: t(\"Common:SkillSets\"),\n icon: CatalogSkillSetsReactSvgUrl,\n ...nav(aiHubTypeUrl(RoomsType.InstructionsRoom)),\n },\n {\n id: \"ai-rooms-knowledge\",",
       "module": "/packages/client"
     },
@@ -25,13 +25,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/AgentRoomsSelector.tsx",
-      "line_number": 141,
-      "context": "default:\n return null;\n }\n };\n \n const headerLabel = isKnowledge ? t(\"Common:AIProjectKnowledgeRooms\") : t(\"Common:SkillSets\");\n const common = {\n isMultiSelect: true,\n // Room rows come with `disableMultiSelect`; this overrules it, as the\n // \"add rooms to a group\" dialog does.\n forceIsMultiSelect: true,",
+      "line_number": 134,
+      "context": "const getRoomDisabledReason = () =>\n roomLinkRefusal(isKnowledge, vectorizationEnabled) === \"vectorizationOff\"\n ? t(\"Common:KnowledgeRoomsNeedVectorization\")\n : null;\n \n const headerLabel = isKnowledge ? t(\"Common:AIProjectKnowledgeRooms\") : t(\"Common:SkillSets\");\n const common = {\n isMultiSelect: true,\n // Room rows come with `disableMultiSelect`; this overrules it, as the\n // \"add rooms to a group\" dialog does.\n forceIsMultiSelect: true,",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/AiProjects/sub-components/dialogs/CreateEditProjectDialog.tsx",
-      "line_number": 517,
+      "line_number": 530,
       "context": "/>\n <Text className={styles.hint} fontSize=\"12px\" lineHeight=\"16px\" noSelect>\n {t(\"Common:AIProjectModelHint\")}\n </Text>\n </div>\n {roomsBlock(t(\"Common:SkillSets\"), t(\"Common:AddSkillSet\"), t(\"Common:AIProjectInstructionsHint\"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}\n {roomsBlock(t(\"Common:AIProjectKnowledgeRooms\"), t(\"Common:AddKnowledgeBase\"), t(\"Common:AIProjectKnowledgeHint\"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}\n {showQuota ? (\n <QuotaForm\n label={t(\"Common:StorageQuota\")}\n description={t(\"CreateEditRoomDialog:StorageDescriptionAgent\")}",
       "module": "/packages/client"
     },

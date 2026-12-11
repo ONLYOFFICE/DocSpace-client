@@ -1,20 +1,20 @@
 {
   "key_path": "Private",
-  "content": "Private rooms",
-  "content_en_sha1_hash": "9a2ea678656f317a4c8a199c21fa0c78c7870d16",
-  "created_at": "2026-11-13T13:23:52.459Z",
-  "updated_at": "2026-12-01T10:45:08.072Z",
+  "content": "Encrypted rooms",
+  "content_en_sha1_hash": "e0f62aa3da0f1599ee1608d0bc4ecff514edce20",
+  "created_at": "2026-12-02T10:00:48.265Z",
+  "updated_at": "2026-12-07T07:47:33.620Z",
   "comment": {
-    "text": "Name of the left sidebar section that lists end-to-end encrypted private rooms, placed after Rooms and Forms and holding an Archive sub-item. Also the header and browser-tab title of that list, the root of its breadcrumbs, the section name inside Go to {{sectionName}}, an option of the default start page setting and the title of the E2E rooms app in the apps catalog. Plural section name (private rooms as a group), not a property of one item; keep it short, the sidebar is narrow.",
+    "text": "Name of the left sidebar section that lists end-to-end encrypted rooms, placed after Rooms and Forms and holding an Archive sub-item. Also the header and browser-tab title of that list, the root of its breadcrumbs, the section name inside Go to {{sectionName}}, an option of the default start page setting and the title of the E2E rooms app in the apps catalog. Plural noun phrase (encrypted rooms as a group); keep it short, the sidebar is narrow.",
     "is_auto": true,
-    "updated_at": "2026-11-13T13:24:53.237Z",
+    "updated_at": "2026-12-02T10:04:14.108Z",
     "model": "claude-fable-5-2"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/ClientArticleSidebar/index.tsx",
-      "line_number": 802,
-      "context": "/>\n );\n \n mainItems.push({\n id: \"private-rooms\",\n label: t(\"Common:Private\"),\n icon: CatalogPrivateReactSvgUrl,\n ...nav(searchAreaUrl(\"/private/filter\", RoomSearchArea.PrivateRooms)),\n ...(privateRoomsFolder && privateNewCount > 0\n ? {\n showBadge: true,",
+      "line_number": 791,
+      "context": "// Spec: private-rooms/sidebar-section, \"New-items counter on the section item\"\n if (roomsFolder && privateRoomsSectionAvailable) {\n mainItems.push({\n id: \"private-rooms\",\n label: t(\"Common:Private\"),\n icon: CatalogPrivateReactSvgUrl,\n ...nav(searchAreaUrl(\"/private/filter\", RoomSearchArea.PrivateRooms)),\n ...(privateRoomsFolder\n ? sectionBadge(\n panelFolderId(privateRoomsFolder),",
       "module": "/packages/client"
     },
     {
@@ -49,13 +49,13 @@
     },
     {
       "file_path": "/packages/client/src/pages/Dashboard/hooks/useModuleItems.tsx",
-      "line_number": 249,
-      "context": "// Spec: private-rooms/sidebar-section, \"Dashboard shows a card of private rooms\"\n if (privateRooms !== \"none\") {\n items.push({\n id: \"e2e-rooms\",\n icon: <CatalogPrivateIcon />,\n title: t(\"Common:Private\"),\n description: t(\"Common:DashboardE2eRoomsDescription\"),\n // Spec: private-rooms/sidebar-section, \"Dashboard card of private rooms carries the Beta badge\"\n badge: (\n <BetaBadge\n place=\"bottom\"",
+      "line_number": 248,
+      "context": "// Spec: private-rooms/sidebar-section, \"Dashboard shows a card of private rooms\"\n if (privateRooms !== \"none\") {\n items.push({\n id: \"e2e-rooms\",\n icon: <CatalogPrivateIcon />,\n title: t(\"Common:Private\"),\n description: t(\"Common:DashboardE2eRoomsDescription\"),\n href: PRIVATE_ROOMS_PATH,\n // Spec: private-rooms/sidebar-section, \"Dashboard card of private rooms creates or opens\"\n ...withInstallState(\n privateRooms === \"on\",",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 792,
+      "line_number": 802,
       "context": "return selectedFolder?.rootFolderType === FolderType.RoomTemplates\n ? t(\"Common:Templates\")\n : t(\"Common:Forms\");\n \n if (isPrivateRoomsListRoot(location, isRoomsFolder))\n return t(\"Common:Private\");\n \n // The AI root is titled by the client, after what its list holds.\n if (getCategoryType(location) === CategoryType.AiHub)\n return getAiWorkspaceTitle(t, location.search);",
       "module": "/packages/client"
     },

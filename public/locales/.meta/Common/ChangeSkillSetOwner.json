@@ -3,7 +3,7 @@
   "content": "Change skill set owner",
   "content_en_sha1_hash": "9944d47ca8f72def4776330ab29783f8a343cff7",
   "created_at": "2026-11-21T13:03:20.118Z",
-  "updated_at": "2026-11-27T15:01:39.745Z",
+  "updated_at": "2026-12-02T16:00:44.960Z",
   "comment": {
     "text": "Item in the actions menu of a skill set in the AI Chat section; opens the panel where another person is made its owner. Verb, imperative or the form the language uses for menu commands. Short menu label, no full stop. Skill set = a room of skills, Markdown instructions the AI assistant follows; never call it a room. Match Common:CreateSkillSet.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
-      "line_number": 837,
+      "line_number": 857,
       "context": "label: isAgent\n ? t(\"Common:AIProjectChangeOwner\")\n : isKnowledgeBase\n ? t(\"Common:ChangeKnowledgeBaseOwner\")\n : isSkillSet\n ? t(\"Common:ChangeSkillSetOwner\")\n : isFormSpace\n ? t(\"Common:ChangeFormSpaceOwner\")\n : t(\"Common:ChangeRoomOwner\"),\n icon: ReconnectSvgUrl,\n onClick: self.onChangeRoomOwner,",
       "module": "/packages/client"
     }

@@ -107,7 +107,7 @@ import {
   getPluginSuggestionSet,
   getSuggestionSet,
 } from "SRC_DIR/helpers/aiSuggestions";
-import { isPluginsSettingsPath } from "SRC_DIR/helpers/plugins/utils";
+import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
 import { AIActivationBanner } from "SRC_DIR/pages/Home/View/AIActivationBanner";
 
 import config from "PACKAGE_FILE";
@@ -178,6 +178,7 @@ const Shell = ({ page = "home", ...rest }) => {
     setLogoText,
     standalone,
     isGuest,
+    resumeKnowledgeBaseCreation,
     isNotPaidPeriod,
     isAdmin,
     isPayer,
@@ -776,6 +777,25 @@ const Shell = ({ page = "home", ...rest }) => {
     };
   }, [isLoaded]);
 
+  // Spec: knowledge-base-from-room, "An operation found on load". Only the
+  // users who may make a knowledge base have an operation to pick up, and
+  // only where AI may be used: the route is behind `[AiFeature]`, and an
+  // unpaid portal sends no AI request at all (see `canUseAi` below).
+  useEffect(() => {
+    if (!isLoaded || !isAuthenticated || isFrame) return;
+    if (!isAdmin && !isRoomAdmin) return;
+    if (isNotPaidPeriod || !aiServicesEnabled) return;
+
+    resumeKnowledgeBaseCreation();
+  }, [
+    isLoaded,
+    isAuthenticated,
+    isAdmin,
+    isRoomAdmin,
+    isNotPaidPeriod,
+    aiServicesEnabled,
+  ]);
+
   // fix night mode for IOS firefox
   useEffect(() => {
     if (isIOS && isMobile && isFirefox) {
@@ -860,15 +880,13 @@ const Shell = ({ page = "home", ...rest }) => {
   // (Home page, section header) via context / `useIsAiChatAvailable()`. The
   // chat is offered only on file/room/document views — never on contacts,
   // profile, settings or the embedded chat view.
-  const isSettingsPage =
-    location.pathname.includes("settings") &&
-    !location.pathname.includes("settings/plugins");
+  const isSettingsPage = location.pathname.includes("settings");
 
-  // One settings page has the chat: the plugins list, whose "Create with
-  // AI" opens it beside the list to build a plugin - where the server
+  // The Plugin SDK page of Developer Tools has the chat: its "Create with
+  // AI" opens it beside the plugin list to build a plugin - where the server
   // offers the user its plugin agent, which that page asks about.
-  const isPluginsSettings =
-    aiPluginAgentAvailable && isPluginsSettingsPath(location.pathname);
+  const isPluginSdkPage =
+    aiPluginAgentAvailable && isPluginSdkPath(location.pathname);
 
   // The view and the folder are those of the Files pages and keep the value
   // of the page left for the settings (nothing there sets them), so they do
@@ -878,7 +896,7 @@ const Shell = ({ page = "home", ...rest }) => {
     aiServicesEnabled &&
     // Spec: private-rooms/sidebar-section, "No AI chat in the section"
     !isPrivateRoomsRoute(location.pathname) &&
-    (isPluginsSettings ||
+    (isPluginSdkPage ||
       (!isSettingsPage &&
         currentClientView !== "users" &&
         currentClientView !== "groups" &&
@@ -993,10 +1011,10 @@ const Shell = ({ page = "home", ...rest }) => {
   // it). An open project is no location: a project room holds no files, and
   // inside it the context is the folder picked in the project, else My
   // documents, both resolved by the AI service itself. Neither is the
-  // plugins page of the settings: the folder opened before it is not where
+  // Plugin SDK page: the folder opened before it is not where
   // the chat is, so a plugin built there is saved in My documents.
   const chatContextEntityId =
-    isInsideAiProject || isPluginsSettings ? undefined : chatScopeEntityId;
+    isInsideAiProject || isPluginSdkPage ? undefined : chatScopeEntityId;
 
   // That location by name, for the chat's data sources: the rounds are sent
   // with it whatever the sources say, so the list shows it (`contextFolder`).
@@ -1150,13 +1168,13 @@ const Shell = ({ page = "home", ...rest }) => {
           // A chat inside a project offers the project's own chips. An agent
           // picked in the panel offers its own as well, and the chips of the
           // section the panel is open in when it has none; on the plugins
-          // page of the settings those are the plugin chips.
+          // page those are the plugin chips.
           suggestions={
             isInsideAiProject
               ? (aiActiveProject?.aiProject.suggestions ?? NO_SUGGESTIONS)
               : aiActivePresetSuggestions?.length
                 ? aiActivePresetSuggestions
-                : isPluginsSettings
+                : isPluginSdkPage
                   ? pluginSuggestions
                   : aiSuggestions
           }
@@ -1181,9 +1199,9 @@ const Shell = ({ page = "home", ...rest }) => {
           // while it is open and follows the user from place to place.
           contextFolder={canUseAi ? chatLocation : null}
           attachmentLimit={
-            // Not on the plugins page of the settings: the section there is
+            // Not on the Plugin SDK page: the section there is
             // the one opened before them.
-            isFormsSection && !isPluginsSettings ? 1 : undefined
+            isFormsSection && !isPluginSdkPage ? 1 : undefined
           }
         >
           <AskAIChatBridge />
@@ -1222,6 +1240,7 @@ const ShellWrapper = inject(
     filesStore,
     appsStore,
     pluginStore,
+    knowledgeBaseFromRoomStore,
   }) => {
     const { i18n } = useTranslation();
 
@@ -1315,6 +1334,7 @@ const ShellWrapper = inject(
       language,
       isLoaded,
       isAuthenticated: authStore.isAuthenticated,
+      resumeKnowledgeBaseCreation: knowledgeBaseFromRoomStore.resume,
 
       isDesktop: isDesktopClient,
       FirebaseHelper: firebaseHelper,
@@ -1407,8 +1427,12 @@ const ShellWrapper = inject(
       // And a location whose id is not a room id (a third-party storage
       // folder carries a string id): the AI service accepts only integer
       // ids (Bug 84417), so send no location outright.
+      // And the list of the AI Chat section (the "AI rooms" root): it holds
+      // agents, not files, so it is no place for the rounds to work in and
+      // no data source - the AI service falls back to My documents.
       chatScopeEntityId:
         !chatScopeId ||
+        treeFoldersStore.isAiHubFolder ||
         isTourDemoId(chatScopeId) ||
         !/^\d+$/.test(String(chatScopeId))
           ? undefined

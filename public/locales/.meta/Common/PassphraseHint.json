@@ -1,13 +1,14 @@
 {
   "key_path": "PassphraseHint",
-  "content": "Enter your passphrase to open the encrypted files in your private rooms.",
-  "content_en_sha1_hash": "10ac991e53417b9e0bcb55c9a394763c5a8092a3",
-  "created_at": "2026-11-19T16:14:25.708Z",
-  "updated_at": "2026-11-19T16:14:54.185Z",
+  "content": "Enter your passphrase to open files in encrypted rooms.",
+  "content_en_sha1_hash": "168ed3c15b03533ddc5710f0d5b3f57fb996428c",
+  "created_at": "2026-12-02T10:00:44.049Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "",
-    "is_auto": false,
-    "updated_at": null
+    "text": "Text of the dialog that asks for the passphrase to unlock the user's encryption key, above the passphrase field. Says why it is asked: to open files in encrypted rooms. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {

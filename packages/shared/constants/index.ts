@@ -223,6 +223,7 @@ export const OPERATIONS_NAME = Object.freeze({
   backup: "backup",
   roomReencryption: "roomReencryption",
   syncDatabase: "syncDatabase",
+  createKnowledgeBase: "createKnowledgeBase",
 });
 
 export const thumbnailStatuses = {

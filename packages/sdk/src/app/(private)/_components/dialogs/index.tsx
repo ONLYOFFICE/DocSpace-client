@@ -99,7 +99,7 @@ const PrivateDialogsInner: React.FC = () => {
           room={dialogs.leaveRoom.room}
           onClose={dialogs.closeLeaveRoom}
           currentUserId={user?.id}
-          onLeftOpenRoom={() => router.push(privateRoute("/private"))}
+          onLeftOpenRoom={() => router.push(privateRoute("/encrypted"))}
           onTransferOwnership={(room) =>
             dialogs.openChangeOwner({
               roomId: Number(room.id),

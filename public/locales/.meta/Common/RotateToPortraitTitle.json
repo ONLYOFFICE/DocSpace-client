@@ -3,7 +3,7 @@
   "content": "Turn your phone upright",
   "content_en_sha1_hash": "97fef7ebbe4bb579ee1b836a4fd171eb243a62a3",
   "created_at": "2026-11-24T09:19:54.667Z",
-  "updated_at": "2026-11-24T09:21:03.404Z",
+  "updated_at": "2026-12-02T16:00:45.065Z",
   "comment": {
     "text": "Heading of the full-screen notice shown on a phone held sideways (landscape); short imperative asking the user to turn the phone to the upright (portrait) position.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/PortraitOnlyNotice/index.tsx",
-      "line_number": 94,
+      "line_number": 98,
       "context": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"2\" stroke=\"currentColor\" strokeWidth=\"2\" />\n <circle cx=\"12\" cy=\"18\" r=\"1\" fill=\"currentColor\" />\n <path d=\"M10 6L14 6\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n </svg>\n <p id=\"portrait-only-notice-title\" className={styles.title}>\n {t(\"Common:RotateToPortraitTitle\")}\n </p>\n <p className={styles.text}>{t(\"Common:RotateToPortraitText\")}</p>\n </div>\n );\n };",
       "module": "/packages/client"
     }

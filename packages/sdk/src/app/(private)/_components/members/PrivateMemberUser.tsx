@@ -51,7 +51,6 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { isAccessChangeRefused } from "@docspace/shared/services/private-room/access-refusal";
 import {
   ComboBoxSize,
   type TOption,
@@ -92,6 +91,8 @@ export type PrivateMemberUserProps = {
   isOwner: boolean;
   /** True when this row represents a group; remove flow expands group members. */
   isGroup?: boolean;
+  /** The room's key list holds no key of this member. */
+  hasNoKey?: boolean;
   /** Disable paid roles (FullAccess/RoomManager) for groups and plain users. */
   restrictPaidRoles?: boolean;
   onRemoved?: () => void;
@@ -114,6 +115,7 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
   canInvite = false,
   isOwner,
   isGroup = false,
+  hasNoKey = false,
   restrictPaidRoles = false,
   onRemoved,
   onRoleChanged,
@@ -186,12 +188,7 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
         toastr.success(t("Common:AccessRightsChanged"));
         onRoleChanged?.();
       } catch (error) {
-        // Spec: private-rooms/sdk-surface, "SDK explains a refused access change in a private room"
-        toastr.error(
-          isAccessChangeRefused(error)
-            ? t("Common:EncryptedAccessChangeRefused")
-            : getEncryptionErrorMessage(t, error),
-        );
+        toastr.error(getEncryptionErrorMessage(t, error));
       } finally {
         setIsRoleChanging(false);
       }
@@ -293,9 +290,31 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
             ) : null}
           </div>
         ) : typeLabel ? (
-          <Text className={styles.userSubtitle} truncate>
-            {`${typeLabel} | ${email ?? ""}`}
-          </Text>
+          <div className={styles.pendingAccess}>
+            <Text className={styles.userSubtitle} truncate>
+              {`${typeLabel} | ${email ?? ""}`}
+            </Text>
+            {hasNoKey ? (
+              <>
+                <Text
+                  as="span"
+                  className={styles.userSubtitle}
+                  aria-hidden="true"
+                >
+                  |
+                </Text>
+                <Text
+                  as="span"
+                  className={styles.userSubtitle}
+                  fontWeight={600}
+                  title={t("Common:NoEncryptionKeyMarkHint")}
+                  dataTestId="private_member_no_key"
+                >
+                  {t("Common:NoKey")}
+                </Text>
+              </>
+            ) : null}
+          </div>
         ) : null}
       </div>
       {showInviteIcon ? (

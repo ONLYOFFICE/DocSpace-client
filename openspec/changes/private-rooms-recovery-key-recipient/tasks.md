@@ -34,7 +34,7 @@ The Backend work is done in `../server` by the backend team under the change of 
 
 - [ ] 5.1 BLOCKED by group 4: run the private-room E2E suites of the client and the SDK under Docker with the settings mock carrying no recovery key (`cd packages/client && pnpm test:e2e:docker:start`, `cd packages/sdk && pnpm exec playwright test __tests__/e2e/private`). Verify: both pass with no edit of a spec and no regenerated screenshot; the run is recorded in design.md with the date
 - [ ] 5.2 BLOCKED by 4.1: run the client of `release/v4.1.0`, without this change, against the server branch on a stand, with and without a recovery key created through the API: upload, open, invite, create a link and re-wrap in a private room. Verify: the run recorded in design.md with the date, the builds and the outcome of each action
-- [ ] 5.3 Before this change is archived, and after `private-rooms-server-hardening` is if it is archived first: compare the main requirements "File access entries write" and "No administrative recovery endpoints" with the deltas of both changes and report every difference. Verify: the comparison recorded in design.md
+- [x] 5.3 Before this change is archived, and after `private-rooms-server-hardening` is if it is archived first: compare the main requirements "File access entries write" and "No administrative recovery endpoints" with the deltas of both changes and report every difference. Verify: the comparison recorded in design.md
 - [ ] 5.4 Run the pre-push gate (`pnpm test:pre-push`) and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: green runs recorded in design.md with the date
 
 ## Workflow follow-up

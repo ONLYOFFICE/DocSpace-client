@@ -494,6 +494,34 @@ producer needs work only if it writes file-key entries at all.
   change. No work in this stage; whether the documentation names the
   recovery-key entry is for the stage that first writes one.
 
+## Comparison with the main spec and server hardening (task 5.3)
+
+Made on 2026-12-11. In `private-rooms/server-contract`, the main
+requirements "File access entries write", "No administrative recovery
+endpoints" and "Audit log scope for private rooms" are word for word the
+MODIFIED deltas of `private-rooms-server-hardening`; that change adds
+nothing to them any more. This change differs from both:
+
+- "File access entries write": the answer also names the ids whose stored
+  entry was kept; two scenarios are added ("Write that names members and
+  links only", "Write that names the recovery key"); the five scenarios of
+  the main spec are unchanged.
+- "No administrative recovery endpoints": the text no longer forbids every
+  recovery endpoint but one that gives an administrator a user's private
+  key, a file key or another recipient's wrap, and the registration of a
+  recovery public key is named as no such endpoint; the scenario "Recovery
+  key registered" is added.
+- "Audit log scope for private rooms": the recovery key is left out of the
+  recipients of a file-key write event and gets two events of its own; the
+  scenario "Access entries written" is narrowed to users and links, and two
+  scenarios are added.
+
+So `private-rooms-server-hardening` is archived first, as decided, and
+this change after it; archived in the other order, its MODIFIED text would
+put the old wording back. Its RENAMED section names `No recovery or
+offboarding endpoints` as the old name, which the main spec no longer
+holds; whoever archives it drops that section first.
+
 ## Open Questions
 
 Each is settled with the backend team or the owner of the plan before the

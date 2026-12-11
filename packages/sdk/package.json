@@ -113,7 +113,7 @@
     "@types/adm-zip": "0.5.8",
     "@types/lodash": "4.17.10",
     "@types/luxon": "3.7.1",
-    "@types/node": "24.10.7",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.10",
     "@types/react-dom": "19.2.3",
     "@types/react-virtualized": "9.21.30",

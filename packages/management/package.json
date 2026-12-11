@@ -69,7 +69,7 @@
     "@svgr/webpack": "8.1.0",
     "@types/lodash": "4.17.10",
     "@types/nconf": "0.10.7",
-    "@types/node": "24.10.7",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.10",
     "@types/react-dom": "19.2.3",
     "cross-env": "^10.1.0",

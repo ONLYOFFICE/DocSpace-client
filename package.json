@@ -54,7 +54,7 @@
     "start:ui-kit-src": "node scripts/start-ui-kit-src.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.10.7",
+    "@types/node": "26.6.12",
     "@types/react-text-mask": "5.4.14",
     "babel-plugin-react-compiler": "^1.0.0",
     "he": "1.2.0",

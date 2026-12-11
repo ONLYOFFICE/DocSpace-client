@@ -369,18 +369,48 @@ removing the code: no data depends on it.
 
 ## Other producers of file-key wraps
 
-Result of task 1.3, to be filled in by it. One entry per producer: where it
-was looked at, whether it writes file-key entries, in which format, and
-whether work is needed, with an owner for any that is.
+Result of task 1.3, looked at on 2026-12-11 in the public repositories of
+ONLYOFFICE (shallow clones, searched for `files/{fileId}/access`,
+`privacyroom`, `HPKE`, `docspace-dek-wrap`, `OnlyofficeCrypto`,
+`wrapDEK`, `setEncryptionInfo` and `getsharingkeys`) and in this
+repository. A wrap for the recovery key is made by this client only, so a
+producer needs work only if it writes file-key entries at all.
 
-- Desktop application: not looked at yet. Starting points in this
-  repository: `packages/shared/utils/desktop.ts`,
-  `packages/doceditor/src/utils/initDesktop.ts`.
-- Mobile applications (iOS, Android): not looked at yet.
-- Document Server and its crypto library (`lib-entry.ts`): not looked at
-  yet for this purpose.
-- Other callers of the public API (plugins, embedding hosts of the SDK):
-  not looked at yet.
+- Desktop application: writes no file-key entry. Looked at in
+  `desktop-apps` (master `332c190`, develop `9383be1`) and `desktop-sdk`
+  (master `ae6cf2a`, develop `fafc5d6`): no hit. Its private-room bridge
+  is the older one: it makes a key pair of its own and hands it to the
+  page, which stores it as a user key (`setEncryptionKeys`,
+  `PUT privacyroom/keys`); for sharing it asks the page for
+  `getsharingkeys`, answered with `getEncryptionAccess`
+  (`GET privacyroom/access/{fileId}`), and keeps the document password
+  inside the document. That route has no action in
+  `PrivacyRoomControllerCommon` (`../server` at `fb6cd90664`). No work for
+  the recovery key; whether the bridge stays supported is the desktop
+  team's question, outside this change.
+- Mobile applications: not determined. No current public code: the
+  repositories `documents-app-ios` and `documents-app-android` are not
+  public, and `documents-ios` (`56f51e6`, 2022) and `mobile-projects`
+  (`9596260`, 2017) have no hit. Open until the mobile team answers
+  whether the apps upload into private rooms or write file-key entries.
+- Document Server and its crypto library: writes no file-key entry. No hit
+  in `sdkjs` (master `9d21388`, develop `75a9683`, `feature/crypto`
+  `1692eba`), `web-apps`, `server` and `DocumentServer` (master and
+  develop); `sdkjs` carries only the older desktop `cryptoMode`. In this
+  repository the editor reads its entry and never writes one
+  (`useFileEncryptionKeys.ts`), and saving keeps the file key
+  (`private-rooms-editor-contract`, contract-v1.md, 5.1). The library of
+  `lib-entry.ts` gains nothing of version 3 (task 2.3). No work.
+- Other callers of the public API: none known. No hit in
+  `docspace-plugins` (`7140941`), `docspace-plugin-sdk` (`2526b5d`),
+  `docspace-mcp` (`79900ef`) and `docspace-sdk-js` (`1f722e1`). The write
+  is documented for third parties (`set-encryption-info.md` in
+  `api.onlyoffice.com`, develop `73e35795d`) and generated into
+  `docspace-api-sdk-typescript` (`setEncryptionInfo`), without the wrap
+  format. The SDK of this repository writes entries through the shared
+  services of `packages/shared/services/private-room`, so it follows this
+  change. No work in this stage; whether the documentation names the
+  recovery-key entry is for the stage that first writes one.
 
 ## Open Questions
 

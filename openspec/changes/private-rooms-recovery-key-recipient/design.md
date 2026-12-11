@@ -347,7 +347,17 @@ What they asked for, and what was done:
 | The entry is written once and cannot be verified before a recovery | attacks | Risk recorded; open question 10 to the server team |
 | Public keys of low order | standards, attacks | The library refuses them when sealing; a scenario belongs to the stage that writes wraps |
 
-Still open: the senior developer's review, and the outside review of
+Senior developer's review, 2026-12-11, by the owner of the plan, on the
+four decisions as amended above and their consequences:
+
+| Decision | Verdict | Consequence accepted |
+|---|---|---|
+| 2, version 3 without a sender | accepted | A recovery returns a file and does not confirm who made it |
+| 3, derivation, scheme version 1 | accepted | A flaw found later is cured by changing the key on every portal, not by an update |
+| 4, creation takes no words | accepted | The same key cannot be set up on another portal; each portal has a secret of its own |
+| 5, the check compares public keys | accepted as enough for this stage | No control wrap in this stage; the check proves the words and no wrap |
+
+Task 3.1 is done with this record. Still open: the outside review of
 `private-rooms-release-gate` task 1.8. Not verified by the reviews: real
 browsers, the build of the Document Server library, the server.
 
@@ -397,9 +407,10 @@ task that depends on it; none changes the tasks that can start today.
 8. Answered by the internal review of 2026-12-11: the maker's id of a
    version 3 wrap is bound into the key schedule (decision 2). The outside
    review is asked to confirm it.
-9. Whether the server keeps a control wrap with the key record: a version 3
-   wrap of a random key, made at creation under a reserved file id, that
-   the check of a secret opens (decision 5).
+9. Answered on 2026-12-11 by the senior developer's review: no control wrap
+   in this stage. Whether a later stage keeps one with the key record (a
+   version 3 wrap of a random key, made at creation, that the check of a
+   secret opens) is decided with the stage that verifies wraps.
 10. Whether the server refuses an entry for the recovery key whose maker's
     id, bytes 38 to 53 of the blob, is not the id of the caller, and
     whether it records the write in the audit trail in this stage. The

@@ -535,6 +535,24 @@ holds; whoever archives it drops that section first.
   green (common, openspec, and tsc, lint and unit tests of the six packages
   with the Nx cache skipped), and `openspec validate --all --strict` 65 of
   65 valid.
+- Task 5.2, 2026-12-11: the client of `release/v4.1.0` at `cc88316a963`,
+  without this change, against `../server` at `c6fb771901`, run as the CE
+  `frontend-dev` profile with `files:docservice:encryption-assume-supported`
+  set, since the Document Server of the stand (10.0.0.169) has no crypto
+  library and no private room could be created otherwise; encrypted editing
+  was therefore not checked. The portal owner created the personal key in
+  that client; a second user was given a key through the API. In one room
+  before the recovery key existed and in another after the owner created it
+  through `POST privacyroom/recoveryKey`: two files uploaded (session,
+  chunk, finalisation, file-key writes answered 200) with their names
+  decrypted in the list; the image opened in the viewer from its decrypted
+  bytes; the invited user got entries on both files from the re-wrap, and
+  the missing-keys report was empty after it; a link with a password got
+  entries on both files. With the key present, the files settings carried
+  it, the page loaded as before, every file-key write named the uploader,
+  the member and the link only, and its answer carried an empty
+  `alreadyWrittenUserIds`, which that client ignores. Nothing differed from
+  the room made before the key.
 
 ## Open Questions
 

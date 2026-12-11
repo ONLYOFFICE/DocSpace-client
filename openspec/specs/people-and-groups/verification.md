@@ -23,7 +23,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Members, Groups, Guests; group view titled by the group | `packages/client/src/pages/Home/Section/Header/index.js:800-815`; `packages/client/src/routes/contacts.js:62-159` | CODE-ONLY |
 | Opening a group | `packages/client/src/store/contacts/GroupsStore.ts:600-620` | CODE-ONLY |
 | **Columns of the account lists** | | |
-| Members and guests columns; inviter and date not for a Room admin | `packages/client/src/pages/Home/Section/ContactsBody/Users/TableView/TableHeader.tsx:80-170` | CODE-ONLY |
+| Members and guests columns; inviter and date not for a Room admin | `packages/client/src/pages/Home/Section/ContactsBody/Users/DataTableView/usersColumns.tsx:86-171` | CODE-ONLY |
 | Next page asked for and appended; nothing once all are listed or while loading | `packages/client/src/store/contacts/__tests__/UsersStore.loadMore.test.ts:104, 115, 123` | UNIT-CONFIRMED |
 | **Sorting the lists** | | |
 | Members, with storage where shown; guests, without inviter for a Room admin; groups | `packages/client/src/pages/Home/Section/Filter/__tests__/useContacts.options.test.tsx:110, 114, 118, 127, 135` | UNIT-CONFIRMED |

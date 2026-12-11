@@ -18,7 +18,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Claim | Source | Status |
 |---|---|---|
 | **The profile menu** | | |
-| Billing entry for an admin, none for a member | `billing-access.spec.ts:581, 595` | E2E-CONFIRMED |
+| Billing entry for an admin, none for a member | `billing-access.spec.ts:615, 629` | E2E-CONFIRMED |
 | Entries by type, edition and installation; unpaid period | `menu:450-635` | CODE-ONLY |
 | Editors' admin panel right below Settings for an administrator of a server installation, opened in a new tab; none for a Room admin, on SaaS or without a published address | `docs-admin-panel.spec.ts:105, 137, 170, 180, 195` | E2E-CONFIRMED |
 | **Help and session entries of the profile menu** | | |

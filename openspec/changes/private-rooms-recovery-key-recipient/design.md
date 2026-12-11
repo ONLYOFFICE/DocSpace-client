@@ -454,11 +454,11 @@ producer needs work only if it writes file-key entries at all.
   `PrivacyRoomControllerCommon` (`../server` at `fb6cd90664`). No work for
   the recovery key; whether the bridge stays supported is the desktop
   team's question, outside this change.
-- Mobile applications: not determined. No current public code: the
-  repositories `documents-app-ios` and `documents-app-android` are not
-  public, and `documents-ios` (`56f51e6`, 2022) and `mobile-projects`
-  (`9596260`, 2017) have no hit. Open until the mobile team answers
-  whether the apps upload into private rooms or write file-key entries.
+- Mobile applications: write no file-key entry. Their current code is not
+  public (`documents-app-ios` and `documents-app-android` are not public
+  repositories; `documents-ios` `56f51e6` and `mobile-projects` `9596260`
+  have no hit). Answered on 2026-12-11 by the developer: the mobile
+  applications do not support private rooms. No work.
 - Document Server and its crypto library: writes no file-key entry. No hit
   in `sdkjs` (master `9d21388`, develop `75a9683`, `feature/crypto`
   `1692eba`), `web-apps`, `server` and `DocumentServer` (master and

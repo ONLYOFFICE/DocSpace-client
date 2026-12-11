@@ -476,7 +476,7 @@ describe("getInfoPanelPluginWidgets", () => {
     ).toEqual([]);
   });
 
-  it("shows none for a private room, an item inside one or an encrypted file", () => {
+  it("Info panel of a private item", () => {
     expect(widgetsFor(listItemOf(privateRoomDto()))).toEqual([]);
     expect(widgetsFor(file(), { isPrivacyFolder: true })).toEqual([]);
     expect(widgetsFor({ ...file(), encrypted: true })).toEqual([]);

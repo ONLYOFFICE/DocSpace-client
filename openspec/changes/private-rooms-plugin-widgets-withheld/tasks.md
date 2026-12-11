@@ -2,7 +2,7 @@
 
 ## 1. Plugin widgets of a private item
 
-- [ ] 1.1 In `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts`, rename the `getInfoPanelPluginWidgets` test "shows none for a private room, an item inside one or an encrypted file" to the scenario it proves, "Info panel of a private item", keeping its assertions and its line, which `openspec/specs/plugins/verification.md` cites. `private-rooms/room-membership` has no verification.md, so no row changes. Verify with `cd packages/client && pnpm exec vitest run src/helpers/info-panel` and `node .claude/scripts/openspec/coverage.mjs stale` (no plugins row listed)
+- [x] 1.1 In `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts`, rename the `getInfoPanelPluginWidgets` test "shows none for a private room, an item inside one or an encrypted file" to the scenario it proves, "Info panel of a private item", keeping its assertions and its line, which `openspec/specs/plugins/verification.md` cites. `private-rooms/room-membership` has no verification.md, so no row changes. Verify with `cd packages/client && pnpm exec vitest run src/helpers/info-panel` and `node .claude/scripts/openspec/coverage.mjs stale` (no plugins row listed)
 
 ## 2. Gate
 

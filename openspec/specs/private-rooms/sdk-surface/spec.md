@@ -235,12 +235,12 @@ A folder move within one private room, into any of its folders, SHALL be execute
 The SDK private routes SHALL render the private-rooms list, room and archive pages only when the host has passed the private-rooms opt-in (the `privateRooms` property of the frame configuration); without it they SHALL render the "feature not available" view.
 
 #### Scenario: Host passes the opt-in
-- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/private`
+- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/encrypted`
 - **THEN** the private rooms list renders
 
 #### Scenario: Flag absent
 - **WHEN** the host configuration does not enable private rooms
-- **THEN** `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` render the not-available view and make no key or room requests
+- **THEN** `/sdk/encrypted`, `/sdk/encrypted/[roomId]` and `/sdk/encrypted/archive` render the not-available view and make no key or room requests
 
 ### Requirement: Translations needed by the private surface are bundled
 The SDK SHALL ship every translation key the private surface renders; no component the private pages render, whichever route group it comes from, SHALL render a raw key. Keys that belonged to other namespaces are moved into Common or their namespace is bundled.
@@ -814,7 +814,7 @@ The SDK SHALL show Common:EncryptedFileNoAccessYet when an encrypted copy or dup
 The SDK SHALL let only pages of the portal's own origin frame its private pages, and SHALL send them with same-origin opener and resource policies. In this version the private pages SHALL NOT be offered to embedding hosts of another origin, trusted or not; such hosts get private rooms through the embedded client frame.
 
 #### Scenario: Private page framed by the portal
-- **WHEN** a page of the portal's own origin frames `/sdk/private`
+- **WHEN** a page of the portal's own origin frames `/sdk/encrypted`
 - **THEN** the private page renders in the frame
 
 #### Scenario: Private page framed by another origin
@@ -937,3 +937,14 @@ The SDK SHALL report the end of a copy or a duplicate of encrypted files with Co
 #### Scenario: Upload from the device
 - **WHEN** the user uploads a file from the device in the SDK
 - **THEN** Common:ItemsSuccessfullyUploaded is shown as before
+
+### Requirement: Former SDK private addresses lead to the new ones for one release
+In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` to the same address under `/sdk/encrypted`, keeping the query. The redirect SHALL carry the same framing, opener and resource policies as the private pages. The release after 4.1 SHALL NOT serve it.
+
+#### Scenario: Former room address
+- **WHEN** a frame of the portal opens `/sdk/private/{roomId}?folder={id}`
+- **THEN** it is redirected to `/sdk/encrypted/{roomId}?folder={id}`
+
+#### Scenario: Former address framed by another origin
+- **WHEN** a page of another origin frames `/sdk/private`
+- **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do

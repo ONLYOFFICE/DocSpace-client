@@ -68,24 +68,3 @@
 .text {
   color: var(--text-secondary);
 }
-
-// Without the quick-actions banner the table header is fixed and the table
-// pulls itself 25px up, to sit right under the filter above the list. A block
-// between the two is then covered along its bottom edge, and once the list
-// scrolls the header stays under the place the block left, with the rows
-// showing above it. Next to the block the header sticks to the top of the list
-// instead, as the section's own sticky mode does it; with the banner shown
-// these rules repeat that mode. Without it the header rests where the fixed
-// one does: 6px under the bottom of the 109px block of the section header
-// and the filter, which the table view shows on desktop widths only.
-.block ~ [data-files-list] {
-  :global(.table-container_header) {
-    position: sticky;
-    top: var(--section-filter-bottom, 103px);
-    width: 100% !important;
-  }
-
-  :global(.table-container) {
-    margin-top: 0;
-  }
-}

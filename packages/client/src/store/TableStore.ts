@@ -220,8 +220,6 @@ class TableStore {
   // declared deps above).
   declare indexingStore: IndexingStore;
 
-  roomColumnNameIsEnabled = true; // always true
-
   roomColumnTypeIsEnabled = false;
 
   roomColumnTagsIsEnabled = true;
@@ -231,8 +229,6 @@ class TableStore {
   roomColumnActivityIsEnabled = true;
 
   roomQuotaColumnIsEnable = false;
-
-  nameColumnIsEnabled = true; // always true
 
   authorColumnIsEnabled = false;
 
@@ -317,8 +313,6 @@ class TableStore {
   storageInsideGroupColumnIsEnabled = true;
 
   aiSpendingInsideGroupColumnIsEnabled = false;
-
-  indexVDRColumnIsEnabled = true; // always true
 
   authorVDRColumnIsEnabled = true;
 

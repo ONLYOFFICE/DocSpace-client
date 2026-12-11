@@ -338,6 +338,15 @@ export type TThirdParty = {
 
 export type TThirdParties = TThirdParty[];
 
+/** RecoveryKeyDto of the server. */
+export type TRecoveryKey = {
+  id: string;
+  /** X25519, 32 bytes in base64. */
+  publicKey: string;
+  /** "active" today; a state added later must not be read as active. */
+  state: string;
+};
+
 export type TFilesSettings = {
   automaticallyCleanUp: {
     gap: number;
@@ -356,6 +365,8 @@ export type TFilesSettings = {
   externalShare: boolean;
   /** Whether external links of private rooms and of their items are allowed. */
   privateRoomLinks?: boolean;
+  /** The recovery key of the portal (RecoveryKeyDto); absent while there is none. */
+  recoveryKey?: TRecoveryKey;
   externalShareSocialMedia: boolean;
   defaultShareLinkInternal: boolean;
   externalShareApplyToDocuments: boolean;

@@ -1156,6 +1156,8 @@ export const getFilesSettings = (): TFilesSettings => {
     enableThirdParty: true,
     externalShare: true,
     privateRoomLinks: true,
+    // No recoveryKey: FilesSettingsDto.RecoveryKey is null while the portal has
+    // none, and the API leaves null properties out.
     externalShareSocialMedia: true,
     defaultShareLinkInternal: false,
     externalShareApplyToDocuments: true,

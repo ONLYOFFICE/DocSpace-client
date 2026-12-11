@@ -63,3 +63,22 @@ describe("filesSettings mock — PUT /files/settings/external/encrypted (mirrors
     expect((await put(false)).status).toBe(403);
   });
 });
+
+describe("filesSettings mock — recoveryKey (mirrors FilesSettingsDto.RecoveryKey, RecoveryKeyDto)", () => {
+  it("Portal without a recovery key", async () => {
+    expect(await read()).not.toHaveProperty("recoveryKey");
+  });
+
+  it("Portal with a recovery key", async () => {
+    const recoveryKey = {
+      id: "3f6e2b1a-8c4d-4e5f-9a7b-1c2d3e4f5a6b",
+      publicKey: "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA=",
+      state: "active",
+    };
+    server.use(filesSettingsHandler(PORT, { recoveryKey }));
+
+    const settings = await read();
+    expect(settings.recoveryKey).toEqual(recoveryKey);
+    expect(settings.privateRoomLinks).toBe(true);
+  });
+});

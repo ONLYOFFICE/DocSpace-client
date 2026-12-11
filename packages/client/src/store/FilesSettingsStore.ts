@@ -44,12 +44,13 @@ import type {
   TDocServiceLocation,
   TFileLink,
   TFilesSettings,
+  TRecoveryKey,
   TThirdParties,
   TThirdPartyCapabilities,
 } from "@docspace/shared/api/files/types";
 import { DeepLinkType, FolderType, RoomsType } from "@docspace/shared/enums";
 import axios from "axios";
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, observable, runInAction } from "mobx";
 import { presentInArray } from "@docspace/shared/utils";
 import {
   iconSize24,
@@ -66,6 +67,8 @@ import {
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
+import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import { base64ToUint8Array } from "@docspace/shared/services/encryption/utils";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import i18n from "../i18n";
@@ -78,6 +81,14 @@ import type { TTreeFolder } from "./TreeFoldersStore";
 type TFilesApiWithForceSave = typeof api.files & {
   storeForceSave: (data: boolean) => Promise<boolean>;
   forceSave: (data: boolean) => Promise<boolean>;
+};
+
+const isPublicKey = (base64: string) => {
+  try {
+    return base64ToUint8Array(base64).byteLength === 32;
+  } catch {
+    return false;
+  }
 };
 
 class FilesSettingsStore {
@@ -223,6 +234,20 @@ class FilesSettingsStore {
   /** Whether the portal allows external links of private rooms and of their items. */
   privateRoomLinks = true;
 
+  /** The recovery key as the files settings give it, whatever its state. */
+  recoveryKey: TRecoveryKey | undefined = undefined;
+
+  /**
+   * The recovery key while it is active and well formed, with its fingerprint;
+   * null otherwise. Active is no statement of trust.
+   * Spec: encryption-core, "The recovery key of the portal is read from the files settings"
+   */
+  activeRecoveryKey: {
+    id: string;
+    publicKey: string;
+    fingerprint: string;
+  } | null = null;
+
   defaultShareLinkInternal = false;
 
   externalShareApplyToDocuments = true;
@@ -244,7 +269,8 @@ class FilesSettingsStore {
     authStore: AuthStore,
     settingsStore: SettingsStore,
   ) {
-    makeAutoObservable(this);
+    // By reference, so that a late fingerprint can tell its key is still the one held.
+    makeAutoObservable(this, { recoveryKey: observable.ref });
 
     this.thirdPartyStore = thirdPartyStore;
     this.treeFoldersStore = treeFoldersStore;
@@ -280,6 +306,24 @@ class FilesSettingsStore {
           this.privateRoomLinks = data.enabled;
         }
       }) as () => void,
+    );
+
+    // Only the answer to the latest read is applied, as for the mode below.
+    let latestRecoveryKeyRead = 0;
+    SocketHelper?.on(
+      // Not in ui-kit's SocketEvents; carries the key's id and state only.
+      "s:change-recovery-key" as unknown as SocketEvents,
+      () => {
+        const read = ++latestRecoveryKeyRead;
+        api.files
+          .getSettingsFiles()
+          .then((settings) => {
+            if (read === latestRecoveryKeyRead) {
+              this.setRecoveryKey(settings.recoveryKey);
+            }
+          })
+          .catch(() => {});
+      },
     );
 
     // The user changed how documents open in a mobile browser, in this tab or
@@ -365,6 +409,26 @@ class FilesSettingsStore {
       (this as unknown as Record<keyof TFilesSettings, unknown>)[key] =
         settings[key];
     });
+    this.setRecoveryKey(settings.recoveryKey);
+  };
+
+  setRecoveryKey = (key: TRecoveryKey | undefined) => {
+    this.recoveryKey = key;
+    this.activeRecoveryKey = null;
+    if (key?.state !== "active" || !isPublicKey(key.publicKey)) return;
+
+    getPublicKeyFingerprint(key.publicKey)
+      .then((fingerprint) => {
+        runInAction(() => {
+          if (this.recoveryKey !== key) return;
+          this.activeRecoveryKey = {
+            id: key.id,
+            publicKey: key.publicKey,
+            fingerprint,
+          };
+        });
+      })
+      .catch(() => {});
   };
 
   setIsErrorSettings = (isError: boolean) => {

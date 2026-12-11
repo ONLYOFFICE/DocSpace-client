@@ -45,6 +45,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | No create-room entry while Rooms is off | `src/store/filesStore/__tests__/FilesStore.contextOptions.test.ts:228`; `src/store/filesActionsStore/__tests__/FilesActionsStore.isAvailableOption.test.ts:135` | UNIT-CONFIRMED |
 | Pickers drop Rooms and Forms | `src/components/FilesSelector/__tests__/utils.test.ts:86, 92` | UNIT-CONFIRMED |
 | A plugin's files selector drops Rooms and Forms | `src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:88, 95` | UNIT-CONFIRMED |
+| Folder picker of the settings pages (Embed SDK presets, document agent) is told to drop Rooms and Forms, and follows an app switched while the page is open | `src/components/FilesSelectorInput/__tests__/FilesSelectorInput.test.tsx:85, 99` | UNIT-CONFIRMED |
 | No Create room in the file and folder menus, the selection header and the group menu while Rooms is off, offered while on | `packages/client/__tests__/rooms-app-off.spec.ts:178, 206, 234, 265` | E2E-CONFIRMED |
 | Move and Copy selector roots without Rooms while it is off, Forms kept; without Forms while Forms is off | `packages/client/__tests__/rooms-app-off.spec.ts:313, 342` | E2E-CONFIRMED |
 | Start page falls back to Home; Private falls back to Home when Rooms is off too | `src/helpers/__tests__/defaultStartPage.test.ts:154, 167, 180` | UNIT-CONFIRMED |

@@ -48,7 +48,7 @@ vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
 vi.mock("SRC_DIR/i18n", () => ({ default: { t: (key: string) => key } }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
-  toastr: { success: vi.fn(), error: vi.fn() },
+  toastr: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
 vi.mock("@docspace/shared/api", () => ({
@@ -57,6 +57,7 @@ vi.mock("@docspace/shared/api", () => ({
 
 import api from "@docspace/shared/api";
 import SocketHelper from "@onlyoffice/apps-ui-kit/utils/socket";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type {
@@ -165,6 +166,23 @@ describe("The recovery key of the portal is read from the files settings", () =>
     getSettingsFiles.mockResolvedValueOnce(settingsWith());
     announcementListener()!();
     await vi.waitFor(() => expect(store.recoveryKey).toBeUndefined());
+    expect(store.activeRecoveryKey).toBeNull();
+  });
+});
+
+describe("Nothing changes on a portal without a recovery key", () => {
+  it("Page opened without a recovery key", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith());
+    await getPublicKeyFingerprint(KEY.publicKey);
+
+    // Listening costs nothing until the server announces a key.
+    expect(getSettingsFiles).not.toHaveBeenCalled();
+    expect(SocketHelper!.emit).not.toHaveBeenCalled();
+    for (const notice of Object.values(toastr)) {
+      expect(notice).not.toHaveBeenCalled();
+    }
+    expect(store.recoveryKey).toBeUndefined();
     expect(store.activeRecoveryKey).toBeNull();
   });
 });

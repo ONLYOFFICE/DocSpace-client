@@ -86,6 +86,7 @@ vi.mock("../../../api/files", () => ({
     { id: "op-1", finished: true, error: "", progress: 100 },
   ]),
   getProgress: vi.fn().mockResolvedValue([]),
+  getSettingsFiles: vi.fn().mockResolvedValue({}),
 }));
 
 vi.mock("../../../api/privacy", () => ({
@@ -1502,5 +1503,98 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       { userId: "alice", publicKey: pk("a-new"), publicKeyId: "a-new" },
       { userId: "bob", publicKey: pk("b"), publicKeyId: "b-1" },
     ]);
+  });
+});
+
+// The requests of an upload into a private room before the recovery key existed.
+const EXPECTED_UPLOAD_REQUESTS = [
+  "startUploadSession",
+  "uploadChunkSequential",
+  "finalizeUploadSession",
+  "setFileEncryptionKeys",
+  "getRoomEncryptionKeys",
+  "getFileEncryptionAccess",
+  "setFileEncryptionKeys",
+];
+
+describe("File operations write no entry for the recovery key", () => {
+  const RECOVERY_KEY = {
+    id: "44444444-4444-4444-8444-444444444444",
+    publicKey: pk("recovery"),
+    state: "active",
+  };
+
+  const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+
+  /** Every call of the mocked API during one upload, in order, as plain data. */
+  const recordUpload = async (settings: object) => {
+    vi.clearAllMocks();
+    const filesApi = await import("../../../api/files");
+    const privacyApi = await import("../../../api/privacy");
+    vi.mocked(filesApi.getSettingsFiles).mockResolvedValue(settings as never);
+    vi.mocked(privacyApi.getRoomEncryptionKeys).mockResolvedValue([
+      { id: "key-1", userId: "user-1", publicKey: pk("own") },
+      { id: "key-2", userId: "user-2", publicKey: pk("bob") },
+    ] as never);
+
+    await orchestrateEncryptedUpload({
+      files: [makeFile("one.docx", 16)],
+      uploadIds: ["row-1"],
+      folderId: 1,
+      roomId: 10,
+      userId: "user-1",
+      publicKey: pk("own"),
+      publicKeyId: "key-1",
+      requireIdentity: async () => makeIdentity() as never,
+      uploadStore: { files: [] },
+    });
+
+    const plain = (value: unknown) =>
+      JSON.parse(
+        JSON.stringify(value, (_key, item) =>
+          item instanceof Blob
+            ? `Blob(${item.size})`
+            : typeof item === "function"
+              ? "function"
+              : typeof item === "string"
+                ? // The stored name of a file is random.
+                  item.replace(UUID, "<uuid>")
+                : item,
+        ) ?? "null",
+      );
+    return [...Object.entries(filesApi), ...Object.entries(privacyApi)]
+      .flatMap(([name, fn]) =>
+        vi.isMockFunction(fn)
+          ? fn.mock.calls.map((args, i) => ({
+              name,
+              order: fn.mock.invocationCallOrder[i],
+              args: plain(args),
+            }))
+          : [],
+      )
+      .sort((a, b) => a.order - b.order)
+      .map(({ name, args }) => [name, args]);
+  };
+
+  it("Upload on a portal with a recovery key", async () => {
+    const withKey = await recordUpload({ recoveryKey: RECOVERY_KEY });
+    const withoutKey = await recordUpload({});
+
+    expect(withKey).toEqual(withoutKey);
+    expect(JSON.stringify(withKey)).not.toContain(RECOVERY_KEY.publicKey);
+  });
+
+  it("Upload without a recovery key", async () => {
+    const calls = await recordUpload({});
+
+    expect(calls.map(([name]) => name)).toEqual(EXPECTED_UPLOAD_REQUESTS);
+    const recipients = calls
+      .filter(([name]) => name === "setFileEncryptionKeys")
+      .map(([, args]) =>
+        (args as [unknown, Array<{ userId: string }>])[1].map(
+          (entry) => entry.userId,
+        ),
+      );
+    expect(recipients).toEqual([["user-1"], ["user-2"]]);
   });
 });

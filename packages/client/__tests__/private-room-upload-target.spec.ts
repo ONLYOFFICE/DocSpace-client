@@ -72,7 +72,7 @@ const FOLDER_REFUSAL =
   /Folders cannot be uploaded to an encrypted room|FolderUploadNotSupportedInPrivateRoom/;
 const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ROOMS_URL = "/rooms/shared/filter";
-const PRIVATE_LIST_URL = "/private/filter";
+const PRIVATE_LIST_URL = "/encrypted/filter";
 /** One more than FilesSettingsStore.maxUploadFilesCount. */
 const QUEUED_FILE_COUNT = 6;
 const PLAINTEXT = "must never leave the browser";
@@ -107,7 +107,7 @@ const openPrivateRoomWithKey = async (
   page: Page,
   mockRequest: WorkerFixture,
   baseUrl: string,
-  roomUrl = `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+  roomUrl = `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
   withAppOff = false,
 ) => {
   const { keysHandle, passphrase } = await seedEncryptionKey(

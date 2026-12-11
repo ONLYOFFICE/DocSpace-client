@@ -84,7 +84,7 @@ export async function bootstrapEncryption(
     }),
   );
 
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
 
   const generateBtn = page.getByRole("button", {
     name: "Create key",
@@ -132,7 +132,7 @@ export async function seedEncryptionKey(
   );
 
   await rememberKeyOnDevice(page, baseUrl, privateKey);
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
   await expect(page.getByTestId("key_lock_state")).toHaveText("Key unlocked", {
     timeout: 15000,
   });

@@ -113,7 +113,7 @@ async function openSecondTab(page: Page, handlers: RequestHandler[]) {
 const keyState = (page: Page) => page.getByTestId("key_lock_state");
 
 async function openKeysManagement(page: Page, baseUrl: string) {
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
   await expect(keyState(page)).toHaveText("Key locked", { timeout: 15_000 });
 }
 

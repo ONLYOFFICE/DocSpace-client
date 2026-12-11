@@ -194,7 +194,7 @@ async function installLink(
 }
 
 const address = (baseUrl: string, secret: string, folder?: number) =>
-  `${baseUrl}/share/private?key=${KEY}${folder ? `&folder=${folder}` : ""}#${secret}`;
+  `${baseUrl}/share/encrypted?key=${KEY}${folder ? `&folder=${folder}` : ""}#${secret}`;
 
 const linkPage = (page: Page) => page.getByTestId("private_link_page");
 
@@ -303,7 +303,7 @@ test.describe("External links of encrypted rooms: the page of a visitor", () => 
       if (request.url().includes("/files/share/")) asked = true;
     });
 
-    await page.goto(`${baseUrl}/share/private?key=${KEY}`);
+    await page.goto(`${baseUrl}/share/encrypted?key=${KEY}`);
 
     await expect(linkPage(page).getByRole("alert")).toBeVisible();
     await expect(linkPage(page)).not.toContainText(FILE_NAME);
@@ -361,6 +361,22 @@ test.describe("External links of encrypted rooms: the page of a visitor", () => 
     expect(await refused(page)).toBe(false);
   });
 
+  test("Link handed out before the change", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { secret } = await installLink(mockRequest);
+
+    await page.goto(`${baseUrl}/share/private?key=${KEY}#${secret}`);
+
+    await expect(linkPage(page)).toContainText(FILE_NAME);
+    const landed = new URL(page.url());
+    expect(landed.pathname).toBe("/share/encrypted");
+    expect(landed.search).toBe(`?key=${KEY}`);
+    expect(landed.hash).toBe(`#${secret}`);
+  });
+
   test("Link of a private item", async ({ page, mockRequest, baseUrl }) => {
     const { secret } = await installLink(mockRequest);
 
@@ -369,7 +385,7 @@ test.describe("External links of encrypted rooms: the page of a visitor", () => 
 
     await expect(linkPage(page)).toContainText(FILE_NAME);
     const landed = new URL(page.url());
-    expect(landed.pathname).toBe("/share/private");
+    expect(landed.pathname).toBe("/share/encrypted");
     expect(landed.hash).toBe(`#${secret}`);
   });
 });
@@ -502,7 +518,7 @@ async function openOwnRoom(
     }),
   );
 
-  await page.goto(`${baseUrl}/private/${OWN_ROOM_ID}/filter?folder=${OWN_ROOM_ID}`);
+  await page.goto(`${baseUrl}/encrypted/${OWN_ROOM_ID}/filter?folder=${OWN_ROOM_ID}`);
   const row = page.getByTestId("table-row-0");
   await expect(row).toBeVisible({ timeout: 15000 });
   await dismissPassphrase(page);
@@ -661,7 +677,7 @@ test.describe("External links of encrypted rooms: the member who manages links",
     const sent = page.waitForRequest(
       (request) =>
         request.method() === "PUT" &&
-        request.url().includes("/files/settings/external/private"),
+        request.url().includes("/files/settings/external/encrypted"),
     );
 
     await page.goto(

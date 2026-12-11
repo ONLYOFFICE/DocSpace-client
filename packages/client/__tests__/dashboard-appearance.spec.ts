@@ -740,7 +740,7 @@ test.describe("Dashboard card of private rooms", () => {
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     // The list starts its own creation, which asks for a key first.
     await expect(page.getByRole("dialog", { name: "Create encryption key" })).toBeVisible({
       timeout: 15_000,
@@ -758,7 +758,7 @@ test.describe("Dashboard card of private rooms", () => {
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 15_000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });

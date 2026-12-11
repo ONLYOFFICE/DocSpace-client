@@ -116,7 +116,7 @@ test.describe("Keys management — advanced flows", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     // "Use recovery phrase" is rendered as a Link, not a Button.
     const recoveryLink = page.getByTestId("use_recovery_phrase_link");
@@ -170,7 +170,7 @@ test.describe("Keys management — advanced flows", () => {
 
   test("Common pattern at key creation", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page.getByRole("button", { name: "Create key", exact: true }).click();
     await passKeySetupExplanation(page);
 
@@ -220,7 +220,7 @@ test.describe("Keys management — advanced flows", () => {
       roomListHandler(TEST_PORT),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const actionButtons = page
       .locator("[class*='keyItemActions']")
@@ -315,7 +315,7 @@ test.describe("Keys management — advanced flows", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const deleteBtn = page
       .locator("[class*='keyItemActions']")
@@ -356,7 +356,7 @@ test.describe("Keys management — advanced flows", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const actionButtons = page
       .locator("[class*='keyItemActions']")
@@ -404,7 +404,7 @@ test.describe("Keys management — advanced flows", () => {
         userId: TEST_USER_ID,
       }),
     );
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const rotateBtn = page
       .locator("[class*='keyItemActions']")
       .first()
@@ -449,7 +449,7 @@ test.describe("Keys management — advanced flows", () => {
     );
     const keyState = page.getByTestId("key_lock_state");
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await expect(keyState).toHaveText("Key locked", { timeout: 15000 });
 
     // Unlock with the remember option: the device keeps the key.
@@ -541,7 +541,7 @@ test.describe("Keys management — advanced flows", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const rotateBtn = page
       .locator("[class*='keyItemActions']")
@@ -628,7 +628,7 @@ test.describe("Keys management — advanced flows", () => {
           res.ok(),
         { timeout: 15000 },
       );
-      await navigate(`/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+      await navigate(`/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
       await loaded;
     };
     const upload = (name: string) =>
@@ -698,7 +698,7 @@ test.describe("Keys management — advanced flows", () => {
     await unlockAndRemember();
 
     // Remembered: the idle time still locks, the device stays remembered.
-    await navigate("/profile/keys-management");
+    await navigate("/profile/encryption");
     // Unlocked, Lock now is the one action; the forget link comes with the lock.
     const remembered = page.getByTestId("device_remembered_until");
     const forgetDevice = page.getByTestId("forget_device_link");
@@ -730,7 +730,7 @@ test.describe("Keys management — advanced flows", () => {
     } = await onRememberableDevice(page, mockRequest, baseUrl);
     await unlockAndRemember();
 
-    await navigate("/profile/keys-management");
+    await navigate("/profile/encryption");
     await idleUntilLocked();
     await page.getByTestId("forget_device_link").click();
 

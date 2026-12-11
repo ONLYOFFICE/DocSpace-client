@@ -73,7 +73,7 @@ test.describe("Keys management — edge cases", () => {
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -114,7 +114,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
       .getByRole("button", { name: "Create key", exact: true })
@@ -183,7 +183,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
       .getByRole("button", { name: "Create key", exact: true })
@@ -272,7 +272,7 @@ test.describe("Keys management — edge cases", () => {
   test("Typed passphrase kept", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click();
@@ -304,7 +304,7 @@ test.describe("Keys management — edge cases", () => {
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click();
@@ -347,7 +347,7 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const generateBtn = page.getByRole("button", {
       name: "Create key",
       exact: true,

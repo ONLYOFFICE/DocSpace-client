@@ -131,7 +131,7 @@ test.describe("Private room — members bootstrap", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     await page.waitForResponse(
       (res) =>
@@ -198,7 +198,7 @@ test.describe("Private room — pending access", () => {
     accessHandle.current!.setRoomKeys(ROOM_ID, [ownKey]);
 
     // An encrypted file in the room, wrapped for the inviter only.
-    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await page.waitForResponse(
       (res) =>
         res.request().method() === "GET" &&
@@ -246,7 +246,7 @@ test.describe("Private room — pending access", () => {
       await route.fallback();
     });
 
-    await navigateInApp(page, "/private/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await row.getByTestId("context-menu-button").first().click();
@@ -387,7 +387,7 @@ test.describe("Private room — member removal during uploads", () => {
 
     await navigateInApp(
       page,
-      `/private/${ROOM_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `/encrypted/${ROOM_ID}/filter?folder=${SUBFOLDER_ID}`,
     );
     await page.waitForResponse(
       (res) =>
@@ -406,7 +406,7 @@ test.describe("Private room — member removal during uploads", () => {
       .poll(() => filesHandle.current!.getSessions().length, { timeout: 30000 })
       .toBe(1);
 
-    await navigateInApp(page, "/private/filter");
+    await navigateInApp(page, "/encrypted/filter");
     const row = page.getByTestId("table-row-0").filter({ hasText: "Private Test Room" });
     await expect(row).toBeVisible({ timeout: 15000 });
     await page.locator(".info-panel-toggle").click();
@@ -484,7 +484,7 @@ test.describe("Private room — member removal from the keyboard", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await page.locator(".info-panel-toggle").click();
@@ -576,7 +576,7 @@ test.describe("Private room — leaving", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const row = page.getByTestId("table-row-0");
     await expect(row).toBeVisible({ timeout: 15000 });
     await expect(row).toContainText("Private Test Room");

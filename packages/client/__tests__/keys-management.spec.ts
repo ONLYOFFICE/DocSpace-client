@@ -77,11 +77,28 @@ test.describe("Profile > Keys Management", () => {
   test("shows no Beta badge on the tab", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
-    const tab = page.getByTestId("keys-management_tab");
+    const tab = page.getByTestId("encryption_tab");
     await expect(tab).toContainText("Encryption", { timeout: 15000 });
     await expect(tab.getByText("BETA", { exact: true })).toHaveCount(0);
+  });
+
+  test("Bookmark from before the change", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
   });
 
   test("generate first key end-to-end posts a valid envelope", async ({
@@ -99,7 +116,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -237,7 +254,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const generateBtn = page.getByRole("button", {
       name: "Create key",
       exact: true,
@@ -288,7 +305,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const cards = page.getByTestId("key_details");
     await expect(cards).toHaveCount(1, { timeout: 15_000 });
@@ -306,7 +323,7 @@ test.describe("Profile > Keys Management", () => {
   test("User without a key", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await expect(page.getByTestId("keys_management_intro")).toContainText(
       "Your encryption key protects files in end-to-end encrypted rooms",
@@ -324,7 +341,7 @@ test.describe("Profile > Keys Management", () => {
     test.slow();
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const block = page.getByTestId("keys_no_key_block");
     await expect(block).toContainText("Create your encryption key", {
@@ -404,7 +421,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     page: Page,
     baseUrl: string,
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click({ timeout: 15_000 });
@@ -419,7 +436,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     baseUrl: string,
     details = "None of your encrypted rooms has files encrypted for you, so no room is affected.",
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .locator("[class*='keyItemActions']")
       .first()
@@ -706,7 +723,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     colorScheme: "light" | "dark",
   ) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const card = page.getByTestId("key_details");
     await expect(card).toBeVisible({ timeout: 15_000 });
     const background = await card.evaluate((element) => {
@@ -747,7 +764,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         }),
       );
       await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const groups = page.getByTestId("key_fingerprint_group");
       await expect(groups).toHaveCount(8, { timeout: 15_000 });
@@ -954,7 +971,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         }),
       );
       if (viewport) await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const generateBtn = page.getByRole("button", {
         name: "Create key",
@@ -1106,7 +1123,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     baseUrl,
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -1200,7 +1217,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         userId: USER_ID,
       }),
     );
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const exportKey = page.getByRole("button", {
       name: "Export key",
@@ -1241,7 +1258,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     // Playwright intercepts the file chooser only once a listener exists; a
     // listener added right before the key press can miss the dialog.
     const chooser = page.waitForEvent("filechooser", { timeout: 25_000 });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",

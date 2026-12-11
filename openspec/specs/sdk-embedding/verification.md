@@ -58,7 +58,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 
 | What | Why | Where |
 |---|---|---|
-| Private rooms in a frame and the private-surface policy | Owned by `private-rooms/sdk-surface` and `private-rooms/feature-gating` | `sdk/proxy.test.ts:241-290`; `useSDK/useSDK.createInPrivateRoom.test.ts`; `sdk/app/uploader/page.test.tsx`; `packages/sdk/__tests__/e2e/private/private-rooms.spec.ts`; `packages/sdk/__tests__/e2e/private/private-security.spec.ts` |
+| Private rooms in a frame and the private-surface policy | Owned by `private-rooms/sdk-surface` and `private-rooms/feature-gating` | `sdk/proxy.test.ts:242-337`; `useSDK/useSDK.createInPrivateRoom.test.ts`; `sdk/app/uploader/page.test.tsx`; `packages/sdk/__tests__/e2e/private/private-rooms.spec.ts`; `packages/sdk/__tests__/e2e/private/private-security.spec.ts` |
 | AI chat, agents and arbiter frames, and the AI chat button of a Forms frame | Owned by the change `ai-chat-agents-design` | `sdk/proxy.test.ts:114-216`; `sdk/app/(ai-agents)/`; `packages/sdk/__tests__/e2e/aiAgents.spec.tsx`; `packages/sdk/__tests__/e2e/aiArbiter.spec.tsx`; `packages/sdk/__tests__/e2e/chat.spec.tsx`; `packages/sdk/__tests__/e2e/forms.spec.tsx:60-104` |
 | Creating a form in a third-party room of a Forms frame | Follows `form-filling-workflow` and `room-types` | `packages/sdk/__tests__/e2e/forms.spec.tsx:201` |
 | The rooms, personal files and forms pages served in a frame | Follow the specs of those features | `sdk/app/(rooms)/`; `sdk/app/(personal-files)/`; `sdk/app/(forms)/` |

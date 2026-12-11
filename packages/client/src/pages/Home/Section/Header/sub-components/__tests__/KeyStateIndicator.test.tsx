@@ -258,7 +258,7 @@ describe("Key state indicator leads to the key actions", () => {
     ).toBeInTheDocument();
     expect(
       inside.getByRole("link", { name: "Common:OpenKeysManagement" }),
-    ).toHaveAttribute("href", "/profile/keys-management");
+    ).toHaveAttribute("href", "/profile/encryption");
   });
 
   it("Preset picked in the popover", async () => {

@@ -82,7 +82,7 @@ const archivedRoomUrl = (folderId: number, extra = "") =>
   `/rooms/archived/filter?folder=${folderId}${extra}`;
 
 const privateArchivedRoomUrl = (folderId: number, extra = "") =>
-  `/private/archived/filter?folder=${folderId}${extra}`;
+  `/encrypted/archived/filter?folder=${folderId}${extra}`;
 
 const apiUrl = (path: string) => `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/${path}`;
 

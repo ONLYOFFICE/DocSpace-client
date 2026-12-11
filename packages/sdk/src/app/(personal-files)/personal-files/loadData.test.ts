@@ -69,7 +69,7 @@ describe("loadPersonalFilesData with a folder of a private room", () => {
 
   it("Folder of a private room opened in personal files: with the session cookie", async () => {
     expect(await load({ folder: "7020", privateRooms: "true" })).toEqual({
-      redirectTo: "/private/7001?folder=7020&privateRooms=true",
+      redirectTo: "/encrypted/7001?folder=7020&privateRooms=true",
     });
     expect(deps.getFolder).not.toHaveBeenCalled();
   });
@@ -83,7 +83,7 @@ describe("loadPersonalFilesData with a folder of a private room", () => {
 
   it("Folder named with a search text", async () => {
     expect(await load({ folder: "7020", search: "plan" })).toEqual({
-      redirectTo: "/private/7001?folder=7020",
+      redirectTo: "/encrypted/7001?folder=7020",
     });
     expect(deps.getFolderPath).toHaveBeenCalledTimes(1);
     expect(deps.getFolderPath).toHaveBeenCalledWith("7020");

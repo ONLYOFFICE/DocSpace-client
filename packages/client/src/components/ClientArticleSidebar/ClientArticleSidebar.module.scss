@@ -126,7 +126,10 @@
   }
 }
 
-:global(li:has(> div > [data-item-id^="ai-nested-"][data-item-id$="-more"]) > div > div:first-child) {
+// The highlight before a "more" link. The :has() sits on that element and reads
+// its next sibling only: put on the li, it made every list row a virtual list
+// mounts restyle the page (4x the style recalc on the rooms list).
+:global(li > div > div:first-child:has(+ [data-item-id^="ai-nested-"][data-item-id$="-more"])) {
   display: none;
 }
 

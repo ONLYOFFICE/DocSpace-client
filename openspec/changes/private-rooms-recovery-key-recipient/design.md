@@ -167,7 +167,10 @@ batch item's request schema is renamed `SetEncryptionInfoBatchItemRequest`;
 its JSON is unchanged.
 
 The batch routes got their logic in `d219d14ea1` and `6459886f51`, read
-in the source at `c44e9b52c4` of the local server branch before its push.
+in the source at `c44e9b52c4` of the local server branch before its push;
+pushed unchanged, the branch at `c6fb771901` (2026-12-11), whose last
+commit changes the server's `tasks.md` only. The mocks and the delta of
+this change match the server at that commit.
 `SetEncryptionInfoBatch` answers 403 on SaaS, then 400 for the whole call
 when the list is missing, has more than 200 items (`BatchLimit`), an empty
 item or a file named twice; it sends each file through

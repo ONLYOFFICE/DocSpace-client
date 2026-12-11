@@ -205,8 +205,9 @@ the media it registers, and receive the portal events it listens to, such as fil
 
 A plugin SHALL be able to open dialogs and a create dialog, the base, file, room, group and user selectors, an
 embedded page that exchanges messages with the client, a floating progress of its operations, and toasts; to call the
-portal API; and to navigate the client and open the info panel. Its file selector SHALL NOT offer the AI chat section,
-whose rooms take only some file types, unless the plugin asks for it.
+portal API; and to navigate the client and open the info panel on a tab of the portal, Metadata included, or on one of
+its own. Its file selector SHALL NOT offer the AI chat section, whose rooms take only some file types, unless the
+plugin asks for it.
 
 #### Scenario: Room selector
 

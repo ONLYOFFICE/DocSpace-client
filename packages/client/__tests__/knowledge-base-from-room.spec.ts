@@ -130,6 +130,8 @@ const createdLink = (page: Page) =>
 /** An operation of the user that runs already, started somewhere else. */
 const OTHER_BASE_TITLE = "Base from another tab";
 const runningOperation = {
+  id: "job-from-another-tab",
+  sourceRoomId: ROOM_ID,
   roomId: KNOWLEDGE_BASE_INDEXED_ID,
   progress: 40,
   error: null,
@@ -390,6 +392,15 @@ test.describe("Rooms: a knowledge base made from a room", () => {
         .find((request) => request.method === "POST");
       expect(start?.url).toContain(`/files/rooms/${ROOM_ID}/knowledgebase`);
       expect(start?.body).toEqual({ title: "Contracts base" });
+      // The job is followed by its id, not through the list of all jobs.
+      const { id } = operation.current!.getJob()!;
+      expect(
+        operation
+          .current!.getRequests()
+          .some((request) =>
+            request.url.endsWith(`/files/rooms/knowledgebase/status?id=${id}`),
+          ),
+      ).toBe(true);
       expect(operation.current!.getJob()).toMatchObject({
         roomId: KNOWLEDGE_BASE_INDEXED_ID,
         progress: 100,

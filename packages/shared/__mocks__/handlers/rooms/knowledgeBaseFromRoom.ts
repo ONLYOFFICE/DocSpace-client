@@ -96,8 +96,10 @@ const summaryOf = (
   files: filesOf(summary.eligibleCount, summary.skipped),
 });
 
-/** KnowledgeBaseCreatingStatusDto. */
+/** KnowledgeBaseCreatingStatusDto: the record of one job. */
 export type KnowledgeBaseCreatingStatus = {
+  id: string;
+  sourceRoomId: number;
   roomId: number;
   progress: number;
   error: string | null;
@@ -168,8 +170,10 @@ export const KNOWLEDGE_BASE_TITLE_MAX_LENGTH = 170;
 
 export type KnowledgeBaseFromRoomHandle = {
   getRequests: () => RequestLog[];
-  /** The record of the caller's operation, as the status route would answer. */
+  /** The record of the caller's latest job, as the status route would answer. */
   getJob: () => KnowledgeBaseCreatingStatus | null;
+  /** The records of all the caller's jobs, oldest first. */
+  getJobs: () => KnowledgeBaseCreatingStatus[];
   reset: () => void;
 };
 
@@ -187,9 +191,9 @@ export type KnowledgeBaseFromRoomOptions = {
   /** The tariff limit of AI rooms the portal has reached: 402 on a start. */
   agentLimitReached?: number;
   /**
-   * The progress each status request reports while the operation runs, one
-   * value per request; after the last one the operation is over. One request
-   * at 50 percent when left out.
+   * The progress each read of a job by its id reports while the job runs,
+   * one value per read; after the last one the job is over. One read at 50
+   * percent when left out. Every job runs through these steps.
    */
   progressSteps?: number[];
   /**
@@ -202,9 +206,9 @@ export type KnowledgeBaseFromRoomOptions = {
   /** The id of the knowledge base the operation makes. */
   roomId?: number;
   /**
-   * An operation of the caller that is already running when the handlers are
-   * set up: one started in another tab or before the page was loaded again.
-   * It runs through `progressSteps` as a started one does.
+   * A job of the caller that is already running when the handlers are set
+   * up: one started in another tab or before the page was loaded again. It
+   * runs through `progressSteps` as a started one does.
    */
   running?: KnowledgeBaseCreatingStatus;
   handle?: { current: KnowledgeBaseFromRoomHandle | null };
@@ -221,10 +225,14 @@ const errorResponse = (status: number, message: string): Response =>
     { status, headers: { "Content-Type": "application/json" } },
   );
 
+/** A job of the mock: its record and the progress its next reads report. */
+type TJob = { record: KnowledgeBaseCreatingStatus; steps: number[] };
+
 /**
  * The three routes of a knowledge base made from a room
  * (KnowledgeBaseFromRoomController of ASC.Files, read at server commit
- * 519263cf02), sharing the record of one caller's operation.
+ * 47c367e93c). Each start makes a job of its own, named by an id; the jobs
+ * of one caller are kept together.
  */
 export const knowledgeBaseFromRoomHandlers = (
   port: string,
@@ -232,18 +240,26 @@ export const knowledgeBaseFromRoomHandlers = (
 ) => {
   const summary = opts.summary ?? mixedRoomSummary;
   const requests: RequestLog[] = [];
-  let job: KnowledgeBaseCreatingStatus | null = opts.running
-    ? { ...opts.running }
-    : null;
-  let steps: number[] = opts.running ? [...(opts.progressSteps ?? [50])] : [];
+  let jobs: TJob[] = opts.running
+    ? [
+        {
+          record: { ...opts.running },
+          steps: [...(opts.progressSteps ?? [50])],
+        },
+      ]
+    : [];
+  let lastId = 0;
 
   const handle: KnowledgeBaseFromRoomHandle = {
     getRequests: () => [...requests],
-    getJob: () => (job ? { ...job } : null),
+    getJob: () => {
+      const job = jobs.at(-1);
+      return job ? { ...job.record } : null;
+    },
+    getJobs: () => jobs.map((job) => ({ ...job.record })),
     reset: () => {
       requests.length = 0;
-      job = null;
-      steps = [];
+      jobs = [];
     },
   };
   if (opts.handle) opts.handle.current = handle;
@@ -281,11 +297,11 @@ export const knowledgeBaseFromRoomHandlers = (
   /**
    * Mirrors KnowledgeBaseFromRoomController.CreateKnowledgeBaseFromRoom ->
    * KnowledgeBaseFromRoomService.StartAsync, in the server's order: 400 for
-   * a blank or too long title (model validation); the caller's running
-   * operation answered as it is, with nothing started; 404 and 403 of the
-   * room; 402 at the tariff limit of AI rooms; 400 for a protected room
-   * without `confirmProtected`; 400 for a room with nothing eligible. The
-   * order is held by the contract test; do not reorder the steps.
+   * a blank or too long title (model validation); 404 and 403 of the room;
+   * 402 at the tariff limit of AI rooms; 400 for a protected room without
+   * `confirmProtected`; 400 for a room with nothing eligible. Otherwise a new
+   * job, whatever other jobs of the caller run. The order is held by the
+   * contract test; do not reorder the steps.
    */
   const start = http.post(
     `${rooms}/:roomId/knowledgebase`,
@@ -305,8 +321,6 @@ export const knowledgeBaseFromRoomHandlers = (
         return errorResponse(400, "Bad request.");
       }
 
-      if (job && !job.isCompleted) return okResponse(job);
-
       const refused = refuseRoom();
       if (refused) return refused;
 
@@ -325,47 +339,47 @@ export const knowledgeBaseFromRoomHandlers = (
         return errorResponse(400, KNOWLEDGE_BASE_ERRORS.noEligibleFiles);
       }
 
-      job = {
-        roomId: -1,
-        progress: 0,
-        error: null,
-        isCompleted: false,
-        copiedCount: 0,
-        skippedCount: 0,
+      lastId += 1;
+      const job: TJob = {
+        record: {
+          id: `knowledge-base-job-${lastId}`,
+          sourceRoomId: Number(params.roomId),
+          roomId: -1,
+          progress: 0,
+          error: null,
+          isCompleted: false,
+          copiedCount: 0,
+          skippedCount: 0,
+        },
+        steps: [...(opts.progressSteps ?? [50])],
       };
-      steps = [...(opts.progressSteps ?? [50])];
+      jobs.push(job);
 
-      return okResponse(job);
+      return okResponse(job.record);
     },
   );
 
   /**
-   * Mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseCreatingStatus:
-   * the caller's own record, kept after the operation ends, and an answer
-   * without a body when there is none. A failed operation, and one that
-   * copied nothing, ends with `roomId` -1 and the error; only a successful
-   * one reaches 100 percent.
-   *
-   * `skippedCount` is what CreateKnowledgeBaseOperation.DoJob counts: every
-   * file of the room that is not eligible, from the moment the job has read
-   * the room, plus every eligible file whose copy failed. It is 0 only for a
-   * room where each file was copied.
+   * One step of a job, taken by a read of it by its id. `skippedCount` is
+   * what CreateKnowledgeBaseOperation.DoJob counts: every file of the room
+   * that is not eligible, from the moment the job has read the room, plus
+   * every eligible file whose copy failed. It is 0 only for a room where
+   * each file was copied. A failed job, and one that copied nothing, ends
+   * with `roomId` -1 and the error; only a successful one reaches 100
+   * percent.
    */
-  const getStatus = http.get(`${rooms}/knowledgebase/status`, () => {
-    requests.push({ method: "GET", url: `${rooms}/knowledgebase/status` });
-
-    if (!job) return okResponse();
-    if (job.isCompleted) return okResponse(job);
+  const advance = (job: TJob) => {
+    if (job.record.isCompleted) return;
 
     const leftOut =
       summary.skipped.unsupportedFormat +
       summary.skipped.tooLarge +
       summary.skipped.noAccess;
 
-    const progress = steps.shift();
+    const progress = job.steps.shift();
     if (progress !== undefined) {
-      job = { ...job, progress, skippedCount: leftOut };
-      return okResponse(job);
+      job.record = { ...job.record, progress, skippedCount: leftOut };
+      return;
     }
 
     const failed = Math.min(opts.failedCopies ?? 0, summary.eligibleCount);
@@ -373,15 +387,16 @@ export const knowledgeBaseFromRoomHandlers = (
     const error =
       opts.failure ?? (copied === 0 ? KNOWLEDGE_BASE_ERRORS.nothingCopied : null);
 
-    job = error
+    job.record = error
       ? {
-          ...job,
+          ...job.record,
           roomId: -1,
           error,
           isCompleted: true,
           skippedCount: leftOut + failed,
         }
       : {
+          ...job.record,
           roomId: opts.roomId ?? 500,
           progress: 100,
           error: null,
@@ -389,8 +404,29 @@ export const knowledgeBaseFromRoomHandlers = (
           copiedCount: copied,
           skippedCount: leftOut + failed,
         };
+  };
 
-    return okResponse(job);
+  /**
+   * Mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseCreatingStatus:
+   * the caller's jobs, oldest first, kept after they end; with `id`, only
+   * that job's record. The list is empty when there is none. A read by id
+   * moves the job one step on, as the poll of a client sees it; the list
+   * read on load shows the jobs as they are.
+   */
+  const getStatus = http.get(`${rooms}/knowledgebase/status`, ({ request }) => {
+    const id = new URL(request.url).searchParams.get("id");
+    requests.push({
+      method: "GET",
+      url: `${rooms}/knowledgebase/status${id ? `?id=${id}` : ""}`,
+    });
+
+    if (!id) return okResponse(jobs.map((job) => job.record));
+
+    const job = jobs.find((item) => item.record.id === id);
+    if (!job) return okResponse([]);
+
+    advance(job);
+    return okResponse([job.record]);
   });
 
   // The status route goes first: its path would otherwise be read as a room
@@ -399,12 +435,12 @@ export const knowledgeBaseFromRoomHandlers = (
 };
 
 /**
- * The status route for a caller with no operation: an answer without a body.
- * The client reads the status once it has loaded, so every spec is served
- * this one unless it sets up its own.
+ * The status route for a caller with no job: an empty list. The client
+ * reads the status once it has loaded, so every spec is served this one
+ * unless it sets up its own.
  */
 export const knowledgeBaseNoOperationHandler = (port: string) =>
   http.get(
     `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/knowledgebase/status`,
-    () => okResponse(),
+    () => okResponse([]),
   );

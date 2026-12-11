@@ -702,8 +702,8 @@ export function getKnowledgeBaseSourceSummary(
   return request(options) as Promise<TKnowledgeBaseSourceSummary>;
 }
 
-// While the caller's operation is running the server starts nothing and
-// answers with that operation, so the result is always the one to follow.
+// Each call starts a job of its own, whatever other jobs of the caller run,
+// and answers with its record; its `id` names it to the status route.
 export function createKnowledgeBaseFromRoom(
   roomId: number,
   data: TCreateKnowledgeBaseFromRoomData,
@@ -718,15 +718,17 @@ export function createKnowledgeBaseFromRoom(
   return request(options) as Promise<TKnowledgeBaseCreatingStatus>;
 }
 
-// Resolves with nothing when the account has no record of such an operation.
-export function getKnowledgeBaseCreatingStatus() {
+// The records of the caller's jobs, oldest first; with `id`, only that job's.
+// The list is empty when there is none, or when the job's record is gone.
+export function getKnowledgeBaseCreatingStatus(id?: string) {
   const options: TReqOption & AxiosRequestConfig = {
     method: "get",
     url: `/files/rooms/knowledgebase/status`,
+    ...(id && { params: { id } }),
     skipForbidden: true,
   };
 
-  return request(options) as Promise<TKnowledgeBaseCreatingStatus | undefined>;
+  return request(options) as Promise<TKnowledgeBaseCreatingStatus[]>;
 }
 
 export function getTemplateAvailable(id: number) {

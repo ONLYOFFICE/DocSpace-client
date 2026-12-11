@@ -41,7 +41,16 @@ const getSummary = () =>
   call("GET", `${ROOMS_URL}/${ROOM_ID}/knowledgebase/summary`);
 const start = (body: Record<string, unknown> = { title: "Contracts" }) =>
   call("POST", `${ROOMS_URL}/${ROOM_ID}/knowledgebase`, body);
-const getStatus = () => call("GET", `${ROOMS_URL}/knowledgebase/status`);
+const getStatus = (id?: string) =>
+  call(
+    "GET",
+    `${ROOMS_URL}/knowledgebase/status${id ? `?id=${encodeURIComponent(id)}` : ""}`,
+  );
+/** The record of one job, read by its id: what a client's poll sees. */
+const readJob = async (id: string) => {
+  const { body } = await getStatus(id);
+  return body.response[0];
+};
 
 /** One mock server per variant of the room, closed after the test. */
 const servers: Array<{ close: () => void }> = [];
@@ -136,18 +145,20 @@ describe("knowledgeBaseFromRoom mock - GET rooms/{id}/knowledgebase/summary (mir
     await getSummary();
 
     expect(handle.getJob()).toBeNull();
-    expect((await getStatus()).body.response).toBeUndefined();
+    expect((await getStatus()).body.response).toEqual([]);
   });
 });
 
 describe("knowledgeBaseFromRoom mock - POST rooms/{id}/knowledgebase (mirrors KnowledgeBaseFromRoomService.StartAsync)", () => {
-  it("A start answers with the operation", async () => {
+  it("A start answers with the record of its job", async () => {
     const handle = serve();
 
     const { status, body } = await start();
 
     expect(status).toBe(200);
     expect(body.response).toEqual({
+      id: expect.any(String),
+      sourceRoomId: ROOM_ID,
       roomId: -1,
       progress: 0,
       error: null,
@@ -177,15 +188,17 @@ describe("knowledgeBaseFromRoom mock - POST rooms/{id}/knowledgebase (mirrors Kn
     expect((await start({ title: "a".repeat(170) })).status).toBe(200);
   });
 
-  it("A second start while the operation runs", async () => {
-    serve({ progressSteps: [35, 70] });
-    await start();
-    await getStatus();
+  it("A second start while a job runs makes a job of its own", async () => {
+    const handle = serve({ progressSteps: [35, 70] });
+    const first = (await start()).body.response;
+    await readJob(first.id);
 
     const { status, body } = await start({ title: "Another" });
 
     expect(status).toBe(200);
-    expect(body.response).toMatchObject({ progress: 35, isCompleted: false });
+    expect(body.response.id).not.toBe(first.id);
+    expect(body.response).toMatchObject({ progress: 0, isCompleted: false });
+    expect(handle.getJobs()).toHaveLength(2);
   });
 
   it("A room without the right", async () => {
@@ -257,13 +270,37 @@ describe("knowledgeBaseFromRoom mock - POST rooms/{id}/knowledgebase (mirrors Kn
 });
 
 describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors KnowledgeBaseFromRoomController.GetKnowledgeBaseCreatingStatus)", () => {
-  it("No record", async () => {
+  it("No job", async () => {
     serve();
 
     const { status, body } = await getStatus();
 
     expect(status).toBe(200);
-    expect(body.response).toBeUndefined();
+    expect(body.response).toEqual([]);
+  });
+
+  it("An id that names no job", async () => {
+    serve();
+    await start();
+
+    const { status, body } = await getStatus("not-a-job");
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([]);
+  });
+
+  it("The list names every job, oldest first, and moves none of them on", async () => {
+    serve({ progressSteps: [35] });
+    const first = (await start()).body.response;
+    const second = (await start({ title: "Another" })).body.response;
+
+    const { body } = await getStatus();
+
+    expect(body.response.map((job: { id: string }) => job.id)).toEqual([
+      first.id,
+      second.id,
+    ]);
+    expect(body.response.map((job: { progress: number }) => job.progress)).toEqual([0, 0]);
   });
 
   it("Progress and a successful end", async () => {
@@ -272,15 +309,17 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
       progressSteps: [35, 70],
       roomId: 812,
     });
-    await start();
+    const { id } = (await start()).body.response;
 
-    expect((await getStatus()).body.response).toMatchObject({
+    expect(await readJob(id)).toMatchObject({
       roomId: -1,
       progress: 35,
       isCompleted: false,
     });
-    expect((await getStatus()).body.response.progress).toBe(70);
-    expect((await getStatus()).body.response).toEqual({
+    expect((await readJob(id)).progress).toBe(70);
+    expect(await readJob(id)).toEqual({
+      id,
+      sourceRoomId: ROOM_ID,
       roomId: 812,
       progress: 100,
       error: null,
@@ -295,12 +334,14 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
   it("Files the summary leaves out are counted as skipped", async () => {
     serve({ progressSteps: [35] });
 
-    expect((await start()).body.response.skippedCount).toBe(0);
-    expect((await getStatus()).body.response).toMatchObject({
+    const { id, skippedCount } = (await start()).body.response;
+
+    expect(skippedCount).toBe(0);
+    expect(await readJob(id)).toMatchObject({
       progress: 35,
       skippedCount: 7,
     });
-    expect((await getStatus()).body.response).toMatchObject({
+    expect(await readJob(id)).toMatchObject({
       progress: 100,
       error: null,
       copiedCount: 40,
@@ -310,9 +351,9 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
 
   it("Files skipped during the copy are added to them", async () => {
     serve({ progressSteps: [], failedCopies: 2 });
-    await start();
+    const { id } = (await start()).body.response;
 
-    expect((await getStatus()).body.response).toMatchObject({
+    expect(await readJob(id)).toMatchObject({
       progress: 100,
       error: null,
       copiedCount: 38,
@@ -322,12 +363,10 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
 
   it("An operation that ends with an error", async () => {
     serve({ progressSteps: [60], failure: "Storage is not available" });
-    await start();
-    await getStatus();
+    const { id } = (await start()).body.response;
+    await readJob(id);
 
-    const { body } = await getStatus();
-
-    expect(body.response).toMatchObject({
+    expect(await readJob(id)).toMatchObject({
       roomId: -1,
       progress: 60,
       error: "Storage is not available",
@@ -337,21 +376,23 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
 
   it("No file could be copied", async () => {
     serve({ progressSteps: [], failedCopies: 40 });
-    await start();
+    const { id } = (await start()).body.response;
 
-    const { body } = await getStatus();
+    const job = await readJob(id);
 
-    expect(body.response).toMatchObject({
+    expect(job).toMatchObject({
       roomId: -1,
       error: KNOWLEDGE_BASE_ERRORS.nothingCopied,
       isCompleted: true,
       skippedCount: 47,
     });
-    expect(body.response.progress).toBeLessThan(100);
+    expect(job.progress).toBeLessThan(100);
   });
 
-  it("An operation that already runs", async () => {
+  it("A job that already runs", async () => {
     const running = {
+      id: "job-from-another-tab",
+      sourceRoomId: 3,
       roomId: 640,
       progress: 40,
       error: null,
@@ -361,20 +402,25 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
     };
     serve({ summary: allSuitableSummary, running, progressSteps: [70] });
 
-    // A start is answered with it and starts nothing.
-    expect((await start()).body.response).toEqual(running);
-    expect((await getStatus()).body.response).toMatchObject({
+    // It is listed as it is, and a read by its id moves it on.
+    expect((await getStatus()).body.response).toEqual([running]);
+    expect(await readJob(running.id)).toMatchObject({
       roomId: 640,
       progress: 70,
       isCompleted: false,
     });
-    expect((await getStatus()).body.response).toMatchObject({
+    expect(await readJob(running.id)).toMatchObject({
       progress: 100,
       isCompleted: true,
     });
+
+    // A start makes a job of its own beside it.
+    const { body } = await start();
+    expect(body.response.id).not.toBe(running.id);
+    expect((await getStatus()).body.response).toHaveLength(2);
   });
 
-  it("The default handler answers without a record", async () => {
+  it("The default handler answers with no job", async () => {
     const server = setupServer(knowledgeBaseNoOperationHandler(PORT));
     server.listen({ onUnhandledRequest: "error" });
     servers.push(server);
@@ -382,18 +428,18 @@ describe("knowledgeBaseFromRoom mock - GET rooms/knowledgebase/status (mirrors K
     const { status, body } = await getStatus();
 
     expect(status).toBe(200);
-    expect(body.response).toBeUndefined();
+    expect(body.response).toEqual([]);
   });
 
-  it("The record stays until the next start", async () => {
+  it("The record of an ended job stays beside a new start", async () => {
     serve({ progressSteps: [] });
-    await start();
-    await getStatus();
+    const first = (await start()).body.response;
 
-    expect((await getStatus()).body.response.isCompleted).toBe(true);
+    expect((await readJob(first.id)).isCompleted).toBe(true);
 
     const { body } = await start({ title: "Again" });
 
     expect(body.response).toMatchObject({ roomId: -1, isCompleted: false });
+    expect(await readJob(first.id)).toMatchObject({ isCompleted: true });
   });
 });

@@ -111,24 +111,28 @@ them answers 403 while AI features are turned off on the portal, and 401 to an a
   `createKnowledgeBaseFromRoom`) takes the body `CreateKnowledgeBaseFromRoomRequest`
   (`products/ASC.Files/Server/ApiModels/RequestDto/CreateKnowledgeBaseFromRoomRequestDto.cs`): `title` (required, not
   blank, at most 170 characters) and `confirmProtected` (optional, ignored for a room that is not protected). It
-  returns `KnowledgeBaseCreatingStatusDto`. The checks run in this order
+  returns `KnowledgeBaseCreatingStatusDto`, the record of a new job. The checks run in this order
   (`KnowledgeBaseFromRoomService.StartAsync`,
   `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseFromRoomService.cs`): 400 for a bad `title` (model validation, before
-  the action runs); while the caller's job runs, that job is returned with 200 and nothing else is checked or
-  started; 404 when the id names no room; 403 when the right is false, which covers a room that is never a source and vectorization that is
+  the action runs); 404 when the id names no room; 403 when the right is false, which covers a room that is never a source and vectorization that is
   not set up, with the general "not enough permission" message for both; 402 at the tariff limit of AI rooms; 400
-  for a protected room without `confirmProtected` true; 400 for a room with no eligible file.
+  for a protected room without `confirmProtected` true; 400 for a room with no eligible file. Otherwise it queues a new
+  job under a new id, whatever other jobs of the caller are queued or running (`KnowledgeBaseWorker.PublishAsync`).
 - `GET api/2.0/files/rooms/knowledgebase/status` (`GetKnowledgeBaseCreatingStatus`, operation
-  `getKnowledgeBaseCreatingStatus`) returns the caller's own job as `KnowledgeBaseCreatingStatusDto`
-  (`products/ASC.Files/Server/ApiModels/ResponseDto/KnowledgeBaseCreatingStatusDto.cs`): `roomId` (-1 until the
+  `getKnowledgeBaseCreatingStatus`) returns a list of the caller's own jobs, oldest first, as
+  `KnowledgeBaseCreatingStatusDto`; with the query `id`, only the record of that job
+  (`KnowledgeBaseWorker.GetRecordsAsync`, `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseWorker.cs`). A record
+  (`products/ASC.Files/Server/ApiModels/ResponseDto/KnowledgeBaseCreatingStatusDto.cs`) carries `id` (the job),
+  `sourceRoomId`, `roomId` (-1 until the
   base exists and after a failed job that deleted its room; a failed job that could not delete the room keeps its
   id), `progress` (0 to 100; 100 only after a successful job), `error` (null while
   the job runs and after a successful one), `isCompleted`, `copiedCount`, `skippedCount`. `skippedCount` holds every file of the
   room that is not eligible, from the moment the job has read the room, plus every eligible file whose copy failed
   (`CreateKnowledgeBaseOperation.DoJob`, `products/ASC.Files/Core/KnowledgeBases/CreateKnowledgeBaseOperation.cs`).
-  The body is empty when the account has no record; the record is kept for an hour after the job last published it
-  (`CreateKnowledgeBaseOperation.TimeUntilUnregisterInSeconds`) and is replaced by the account's next job
-  (`KnowledgeBaseWorker`, `products/ASC.Files/Core/KnowledgeBases/KnowledgeBaseWorker.cs`).
+  The list is empty when the account has no job, or none with this `id`. A record is kept for about 11 minutes after
+  its job ends; the record of a job whose worker stopped is gone within about as long, and a job that waits in the
+  queue for longer is missing from the list until it starts, though a read by its `id` finds it (server commits
+  `571c572dad` and `47c367e93c`).
 - The room carries `CreateKnowledgeBase` in its `security` object (`FilesSecurityActions.CreateKnowledgeBase` and
   the rule in `FilterEntryAsync`, `products/ASC.Files/Core/Core/Security/FileSecurity.cs`): true when the room is a
   Custom, Collaboration, Public, Form filling or Virtual Data Room in Rooms on the portal's own storage and not
@@ -139,8 +143,8 @@ What differs from the contract this change was planned against: a room that is n
 the right are refused with 403, not 400, and the 403 does not say whether vectorization is the reason, so the client
 decides the indexing-off text from the AI configuration (`vectorizationEnabled`), which it reads again on that
 refusal; a second
-start while the job runs is not an error but the running job; a failed job reports `roomId` -1 unless its room
-could not be deleted. The client reads `roomId` only after a job that ended without an error.
+start while a job runs starts a job of its own (the server kept one job per account and answered with it until
+`571c572dad`); a failed job reports `roomId` -1 unless its room could not be deleted. The client reads `roomId` only after a job that ended without an error.
 
 A right on the room, rather than rules recomputed in the client, follows how `Duplicate` and `CreateRoomFrom` already
 work and keeps the two repositories from disagreeing about who may do what.
@@ -183,15 +187,14 @@ on the server and not only in the browser.
   the base as a link to `/ai-rooms/{id}`. It does not navigate: the operation can take minutes, and the user may be
   anywhere by then. The message is built as the messages of the file operations are (`Trans` with a link component,
   `SecondaryProgressDataStore`).
-- One operation at a time for an account, as the server has it. The store reads the status before a start: when the
-  account's operation is still running and the server answers the start with it, the user is told that a base is
-  still being created and that operation is followed, with the name of its base read from the base when it ends. The
-  status carries no id of the job, so the two are told apart by the room: a record that had made its room and is
-  answered without one was left behind and replaced.
-- The shell reads the status once the client has loaded for a DocSpace admin or a room admin and follows a running
-  operation, so a reload or a second tab does not lose it. An operation whose status does not change for ten minutes
-  (the server's own window for a record left behind) is reported as failed, so that a dead record cannot hold the
-  progress panel for as long as the server keeps it.
+- Each start is a job of its own, followed by the id its start answered with: the store polls the status with that
+  `id` and shows the job in the operations progress under the same id. A tab refuses a second start while a job it
+  follows runs; the server would accept it, but one base at a time keeps the result messages apart.
+- The shell reads the list of jobs once the client has loaded for a DocSpace admin or a room admin and follows every
+  one still running, so a reload or a second tab does not lose it; the name of such a base is read from the base when
+  it ends. A read by id that answers without the record ends the following as failed: the server drops the record
+  of a job whose worker stopped. No limit on an unchanged progress is kept, since a queued job can wait longer than
+  any such limit.
 - New `Files` keys for the dialog, the progress label and the result (`Files:KnowledgeBaseFromRoomCreated` and
   `Files:KnowledgeBaseCreatedFilesSkipped`, both with the name of the base inside a `<1>` tag; a
   `Common` key of that wording would repeat `Webhooks:KnowledgeBaseCreated`, which the locale tests refuse); the

@@ -72,19 +72,6 @@ export const KNOWLEDGE_BASE_POLL_INTERVAL = 1000;
  */
 export const KNOWLEDGE_BASE_POLL_FAILURES_LIMIT = 3;
 
-/**
- * How long a running operation may report no change before the client stops
- * following it, in milliseconds. The server takes a record silent for that
- * long as left behind and lets the next start replace it.
- */
-export const KNOWLEDGE_BASE_SILENCE_LIMIT = 10 * 60 * 1000;
-
-/**
- * The one operation of this kind a user may run: the server keeps a single
- * record per account, so the progress panel holds a single item for it.
- */
-const OPERATION_ID = "create-knowledge-base-from-room";
-
 type TRequestError = {
   response?: { status?: number; data?: { error?: { message?: string } } };
   message?: string;
@@ -94,31 +81,45 @@ const getStatusCode = (error: unknown) =>
   (error as TRequestError)?.response?.status;
 
 /**
- * The answer of the status route when it is a record of the operation, or
- * nothing. A proxy or a route of the same prefix may answer the request with
- * a page or another body, and such an answer must not pass for an operation.
+ * The record of a job when the value is one, or nothing. A proxy or a route
+ * of the same prefix may answer the request with a page or another body, and
+ * such an answer must not pass for a job.
  */
 const asStatus = (value: unknown): TKnowledgeBaseCreatingStatus | undefined => {
   if (!value || typeof value !== "object") return undefined;
 
-  const { roomId, progress, isCompleted } =
+  const { id, roomId, progress, isCompleted } =
     value as Partial<TKnowledgeBaseCreatingStatus>;
 
-  return typeof roomId === "number" &&
+  return typeof id === "string" &&
+    id.length > 0 &&
+    typeof roomId === "number" &&
     typeof progress === "number" &&
     typeof isCompleted === "boolean"
     ? (value as TKnowledgeBaseCreatingStatus)
     : undefined;
 };
 
+/** The records of jobs in an answer of the status route; none for any other body. */
+const asStatuses = (value: unknown): TKnowledgeBaseCreatingStatus[] =>
+  Array.isArray(value)
+    ? value
+        .map(asStatus)
+        .filter((status): status is TKnowledgeBaseCreatingStatus => !!status)
+    : [];
+
 /**
  * Makes a knowledge base as a one-time copy of a room: starts the server
  * operation, follows it in the operations progress and shows its result.
+ * Each start is a job of its own on the server, followed by its id.
  * Spec: knowledge-base-from-room.
  */
 class KnowledgeBaseFromRoomStore {
-  /** True from the confirmed start until the operation ends. */
-  isRunning = false;
+  /** True from a confirmed start until the server has answered it. */
+  private isStarting = false;
+
+  /** The ids of the jobs this tab follows. */
+  private followed = new Set<string>();
 
   constructor(
     private secondaryProgressDataStore: SecondaryProgressDataStore,
@@ -153,12 +154,17 @@ class KnowledgeBaseFromRoomStore {
     });
   }
 
+  /** True from a confirmed start until every job this tab follows has ended. */
+  get isRunning() {
+    return this.isStarting || this.followed.size > 0;
+  }
+
   getSummary = (roomId: number, signal?: AbortSignal) =>
     getKnowledgeBaseSourceSummary(roomId, signal);
 
   /**
-   * Spec: "Progress of the operation", scenario "A second start": while the
-   * user's operation runs no dialog is opened for another one.
+   * Spec: "Progress of the operation", scenario "A second start": while an
+   * operation this tab follows runs, no dialog is opened for another one.
    */
   refuseWhileRunning = (t: TTranslation) => {
     if (!this.isRunning) return false;
@@ -169,8 +175,8 @@ class KnowledgeBaseFromRoomStore {
 
   /**
    * Starts the operation and resolves once the server has answered the
-   * start: true when an operation is now followed, false when the start was
-   * refused. The operation itself goes on in the background.
+   * start: true when the new job is now followed, false when the start was
+   * refused. The job itself goes on in the background.
    */
   start = async (
     room: Pick<TRoom, "id">,
@@ -180,62 +186,62 @@ class KnowledgeBaseFromRoomStore {
   ) => {
     if (this.refuseWhileRunning(t)) return false;
 
-    this.isRunning = true;
+    this.isStarting = true;
 
-    // The server answers a start with the account's running operation and
-    // starts nothing, so what the account has is read first: without it the
-    // answer of another tab's operation would pass for the one asked here.
-    const before = await this.readStatus();
-
-    let status: TKnowledgeBaseCreatingStatus;
+    let job: TKnowledgeBaseCreatingStatus | undefined;
 
     try {
-      status = await createKnowledgeBaseFromRoom(room.id, {
-        title: title.trim(),
-        ...(confirmProtected && { confirmProtected }),
-      });
+      job = asStatus(
+        await createKnowledgeBaseFromRoom(room.id, {
+          title: title.trim(),
+          ...(confirmProtected && { confirmProtected }),
+        }),
+      );
+
+      // Without its id the job cannot be followed.
+      if (!job) throw new Error(t("Common:UnexpectedError"));
     } catch (error) {
       runInAction(() => {
-        this.isRunning = false;
+        this.isStarting = false;
       });
       await this.showRefusal(error, t);
       return false;
     }
 
-    // A record that had made its room and is answered without one was left
-    // behind and replaced by this start; any other unfinished record is the
-    // operation the server answered with.
-    const isAnotherOperation =
-      !!before &&
-      !before.isCompleted &&
-      !(before.roomId > 0 && status.roomId <= 0);
+    runInAction(() => {
+      this.followed.add(job.id);
+      this.isStarting = false;
+    });
 
-    if (isAnotherOperation) {
-      toastr.info(t("Files:KnowledgeBaseIsBeingCreated"));
-      void this.follow(status, undefined, t);
-      return false;
-    }
-
-    // Not awaited: the dialog closes and the operation is followed in the
+    // Not awaited: the dialog closes and the job is followed in the
     // operations progress.
-    void this.follow(status, title.trim(), t);
+    void this.follow(job, title.trim(), t);
 
     return true;
   };
 
   /**
-   * Spec: "An operation found on load". Picks up the account's running
-   * operation after the page was loaded again or opened in another tab.
+   * Spec: "An operation found on load". Picks up every running job of the
+   * account after the page was loaded again or opened in another tab.
    */
   resume = async () => {
-    if (this.isRunning) return;
+    let jobs: TKnowledgeBaseCreatingStatus[];
 
-    const status = await this.readStatus();
+    try {
+      jobs = asStatuses(await getKnowledgeBaseCreatingStatus());
+    } catch {
+      return;
+    }
 
-    if (!status || status.isCompleted || this.isRunning) return;
+    // A job this tab follows already is not followed twice.
+    const running = jobs.filter(
+      (job) => !job.isCompleted && !this.followed.has(job.id),
+    );
+
+    if (!running.length) return;
 
     runInAction(() => {
-      this.isRunning = true;
+      running.forEach((job) => this.followed.add(job.id));
     });
 
     try {
@@ -244,16 +250,9 @@ class KnowledgeBaseFromRoomStore {
       // The keys are shown as they are when the texts cannot be loaded.
     }
 
-    await this.follow(status, undefined, i18n.t.bind(i18n) as TTranslation);
-  };
+    const t = i18n.t.bind(i18n) as TTranslation;
 
-  /** The account's record, or nothing when there is none or it cannot be read. */
-  private readStatus = async () => {
-    try {
-      return asStatus(await getKnowledgeBaseCreatingStatus());
-    } catch {
-      return undefined;
-    }
+    await Promise.all(running.map((job) => this.follow(job, undefined, t)));
   };
 
   /**
@@ -292,8 +291,8 @@ class KnowledgeBaseFromRoomStore {
   };
 
   /**
-   * Follows the operation to its end. `title` is left out for an operation
-   * this tab did not start; the name of its base is then read from the base.
+   * Follows one job to its end by its id. `title` is left out for a job this
+   * tab did not start; the name of its base is then read from the base.
    */
   private follow = async (
     started: TKnowledgeBaseCreatingStatus,
@@ -303,7 +302,7 @@ class KnowledgeBaseFromRoomStore {
     const { setSecondaryProgressBarData } = this.secondaryProgressDataStore;
     const item = {
       operation: OPERATIONS_NAME.createKnowledgeBase,
-      operationId: OPERATION_ID,
+      operationId: started.id,
       label: t("Files:CreatingKnowledgeBase"),
     };
     const fail = (message: string, percent: number) => {
@@ -327,7 +326,6 @@ class KnowledgeBaseFromRoomStore {
     });
 
     let failedReads = 0;
-    let silentReads = 0;
 
     try {
       while (!status.isCompleted) {
@@ -336,7 +334,9 @@ class KnowledgeBaseFromRoomStore {
         let next: TKnowledgeBaseCreatingStatus | undefined;
 
         try {
-          next = asStatus(await getKnowledgeBaseCreatingStatus());
+          next = asStatuses(
+            await getKnowledgeBaseCreatingStatus(started.id),
+          ).find((job) => job.id === started.id);
           failedReads = 0;
         } catch (error) {
           failedReads += 1;
@@ -344,24 +344,11 @@ class KnowledgeBaseFromRoomStore {
           continue;
         }
 
-        // The record outlives the operation by an hour, so an answer without
-        // one means the operation was lost on the server.
+        // The record outlives the job by minutes, and a job whose worker
+        // stopped loses it, so a read without it means the job was lost.
         if (!next) throw new Error(t("Common:UnexpectedError"));
 
-        const isSilent =
-          !next.isCompleted &&
-          next.progress === status.progress &&
-          next.roomId === status.roomId;
-
-        silentReads = isSilent ? silentReads + 1 : 0;
         status = next;
-
-        if (
-          silentReads * KNOWLEDGE_BASE_POLL_INTERVAL >=
-          KNOWLEDGE_BASE_SILENCE_LIMIT
-        ) {
-          throw new Error(t("Common:UnexpectedError"));
-        }
 
         if (!status.isCompleted) {
           setSecondaryProgressBarData({ ...item, percent: status.progress });
@@ -377,7 +364,7 @@ class KnowledgeBaseFromRoomStore {
       return;
     } finally {
       runInAction(() => {
-        this.isRunning = false;
+        this.followed.delete(started.id);
       });
     }
 

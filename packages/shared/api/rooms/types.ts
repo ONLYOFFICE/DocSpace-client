@@ -120,11 +120,14 @@ export type TCreateKnowledgeBaseFromRoomData = {
   confirmProtected?: boolean;
 };
 
-// Server: KnowledgeBaseCreatingStatusDto. `roomId` is -1 until the base
+// Server: KnowledgeBaseCreatingStatusDto, the record of one job. Each start
+// makes a job of its own, named by `id`. `roomId` is -1 until the base
 // exists and after a failed operation that deleted it; `error` is null when
 // there is none. `skippedCount` holds the files of the room that were left
 // out as not eligible and the files whose copy failed.
 export type TKnowledgeBaseCreatingStatus = {
+  id: string;
+  sourceRoomId: number;
   roomId: number;
   progress: number;
   error: string | null;

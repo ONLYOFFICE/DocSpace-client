@@ -167,7 +167,7 @@ the confirm button MUST stay disabled until it is ticked. The creation request S
 
 Confirming SHALL start the server operation, close the dialog and show the operation in the operations progress with
 its percentage until it ends. The client SHALL read the progress from the status of the operation and SHALL NOT start
-a second operation of this kind for the same user while one is running.
+a second operation of this kind while one it follows is running.
 
 #### Scenario: Running
 
@@ -179,29 +179,27 @@ a second operation of this kind for the same user while one is running.
 - **WHEN** the user chooses the action again while their operation is still running
 - **THEN** the client does not start another one and tells the user that the knowledge base is still being created
 
-### Requirement: An operation started somewhere else
+### Requirement: Each start is its own operation
 
-The server keeps one operation of this kind for an account and answers a start with the running one, starting nothing.
-The client SHALL read the status before a start. When the account's operation is still running and the server answers
-the start with it, the client SHALL tell the user that a knowledge base is still being created, SHALL follow that
-operation, and SHALL NOT report the base asked for as created.
+The server makes a job of its own for each start, whatever other jobs of the account run, and names it by an id. The
+client SHALL follow the job the start answered with by that id and SHALL NOT take the record of another job for it.
 
-#### Scenario: An operation started in another tab
+#### Scenario: Another job of the account runs
 
-- **WHEN** the user confirms the dialog for the room "Contracts" while their operation started in another tab is still running
-- **THEN** the client says that a knowledge base is still being created, the operations progress shows that operation, and its result names the base that operation made
+- **WHEN** the user confirms the dialog for the room "Contracts" while a job they started in another tab still runs
+- **THEN** the operations progress shows the job of "Contracts", and its result names the base asked for
 
-#### Scenario: A record left behind
+#### Scenario: An answer that is not the record of a job
 
-- **WHEN** the status read before the start shows an unfinished operation that had made its room, and the server answers the start with an operation that has no room yet
-- **THEN** the client follows the answer as the operation asked for
+- **WHEN** the start is answered with a body that has no id of a job
+- **THEN** an error is shown and no progress is followed
 
 ### Requirement: An operation found on load
 
-When the client has loaded for a DocSpace admin or a room admin on a paid portal with AI services on, it SHALL read the status of the account's operation
-and, when one is still running, SHALL show it in the operations progress and follow it to its end as an operation
-started in this tab. An operation that has already ended SHALL NOT be reported again. An answer that is not a record
-of the operation SHALL be taken as no operation.
+When the client has loaded for a DocSpace admin or a room admin on a paid portal with AI services on, it SHALL read the
+list of the account's jobs and SHALL show every one still running in the operations progress and follow it to its end
+as one started in this tab. A job that has ended SHALL NOT be reported again. An answer that is not a list of job
+records SHALL be taken as no job.
 
 #### Scenario: The page is loaded again
 
@@ -218,19 +216,24 @@ of the operation SHALL be taken as no operation.
 - **WHEN** the client loads on a portal with AI services off, or on an unpaid portal
 - **THEN** the status is not read
 
-#### Scenario: An answer that is not a record
+#### Scenario: Two jobs running
 
-- **WHEN** the status request is answered with a page or another body that is not the record of an operation
+- **WHEN** the user reloads the page while two of their jobs run
+- **THEN** the operations progress shows both, and the result of each is shown when it ends
+
+#### Scenario: An answer that is not a list of records
+
+- **WHEN** the status request is answered with a page, a single record or another body that is not a list of job records
 - **THEN** nothing is shown, and a start is not refused because of it
 
-### Requirement: An operation that went silent
+### Requirement: A lost operation
 
-The client SHALL stop following an operation whose status has not changed for ten minutes and SHALL report it as
-failed. The server takes such a record as left behind and lets the next start replace it.
+The server keeps the record of a job for minutes after it ends and drops the record of a job whose worker stopped. A
+read of the job by its id that answers without its record SHALL end the following of it as failed.
 
-#### Scenario: No change for ten minutes
+#### Scenario: The record of the job is gone
 
-- **WHEN** the status of a running operation stays the same for ten minutes
+- **WHEN** a read of a running job by its id answers with no record
 - **THEN** the operations progress shows an error and the user can start again
 
 ### Requirement: A lost answer about the progress

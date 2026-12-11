@@ -51,6 +51,16 @@ stay green. Every ticked task is one commit (`openspec/config.yaml`, "Commits").
 - [x] 9.2 Translate the new `Files:KnowledgeBaseFromRoom*` keys into the languages other than English and Russian, with their translator comments. Verify: `cd common/tests && npx vitest run test/locales.test.js` passes, completeness included.
 - [x] 9.3 Update the screenshots of the dialog in the E2E container. Verify: `pnpm test:e2e:docker:start __tests__/knowledge-base-from-room.spec.ts` passes.
 
+## 10. A job of its own for each start
+
+The server moved to several jobs per account at `571c572dad`: each start answers with a new job named by `id`, and the
+status route lists the caller's jobs, or reads one with `?id=`. The single record that 8.1 and 8.2 were built on is
+gone, so what they added for it goes too.
+
+- [x] 10.1 Read the record of a job with `id` and `sourceRoomId`, follow the started job by its id and show it in the operations progress under that id; drop the read before a start and the limit on an unchanged progress. Verify: `cd packages/client && pnpm exec vitest run src/store/__tests__/KnowledgeBaseFromRoomStore.test.ts` passes.
+- [x] 10.2 On load, follow every running job of the list. Verify: the store tests of "An operation found on load" pass with the same command.
+- [x] 10.3 Mock the jobs list and the read by id, and update the contract test and the E2E spec. Verify: `cd packages/shared && pnpm exec vitest run __mocks__/handlers/rooms` passes, and `cd packages/client && pnpm exec playwright test __tests__/knowledge-base-from-room.spec.ts` passes its functional checks.
+
 ## Workflow follow-up
 
 - The server work is the change `create-knowledge-base-from-room` in `../server`, proposed and applied there under

@@ -508,4 +508,19 @@ describe("getInfoPanelPluginWidgets", () => {
     expect(onTab(InfoPanelView.infoHistory)).toEqual(["everywhere"]);
     expect(onTab("info_plugin-meetings")).toEqual(["own-tab", "everywhere"]);
   });
+
+  it("takes tabs that are not a list for no tabs instead of breaking the panel", () => {
+    expect(
+      getInfoPanelPluginWidgets({
+        selection: file(),
+        view: InfoPanelView.infoHistory,
+        isTrash: false,
+        isPrivacyFolder: false,
+        enablePlugins: true,
+        infoPanelWidgetItemsList: [
+          widget("one-tab", { tabs: "info_details" as unknown as string[] }),
+        ],
+      }).map(({ key }) => key),
+    ).toEqual(["one-tab"]);
+  });
 });

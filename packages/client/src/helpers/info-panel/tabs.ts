@@ -190,7 +190,7 @@ export function getInfoPanelPluginWidgets({
 
   return infoPanelWidgetItemsList.filter(
     (item) =>
-      (!item.value.tabs ||
+      (!Array.isArray(item.value.tabs) ||
         item.value.tabs.some((tab) => toInfoPanelView(tab) === view)) &&
       matchesPluginInfoPanelSelection(item.value, selection),
   );

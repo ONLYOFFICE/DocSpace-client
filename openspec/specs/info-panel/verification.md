@@ -19,14 +19,14 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Files, Rooms, Forms and Accounts; not on a plugin page | `store:443-479` | CODE-ONLY |
 | Header `Common:Info` with a close button | `InfoPanel/Header/headerGeneral.tsx:102-162` | CODE-ONLY |
 | **Tabs of a room** | | |
-| Members (`Common:Contacts`), History, Details, Metadata if supported, plugin tabs | `tabs:160-305`; `InfoPanel/Header/headerGeneral.tsx:122-147`; `tabs.test:58` | UNIT-CONFIRMED |
+| Members (`Common:Contacts`), History, Details, Metadata if supported, plugin tabs | `tabs:292-356`; `InfoPanel/Header/headerGeneral.tsx:122-147`; `tabs.test:65` | UNIT-CONFIRMED |
 | Room template: `Common:Accesses` and Details | `tabs:132-141`; `headerGeneral.tsx:124-126` | CODE-ONLY |
 | Room from Recent handled as a list item | `tabs:160-168` | CODE-ONLY |
-| Plugin tabs filtered by rights, ids and room types | `tabs.test:273-321` | UNIT-CONFIRMED |
+| Plugin tabs filtered by rights, ids and room types | `tabs.test:280-328` | UNIT-CONFIRMED |
 | **Tabs of a file or folder** | | |
-| Share only with `canShare`; never for private/encrypted items, items in a private room or in the AI section | `tabs:178-192`; `tabs.test:184, 217, 77` | UNIT-CONFIRMED |
-| Shareable document: Share, History, Details, Metadata | `tabs.test:77-105` (a file of My documents has Metadata) | UNIT-CONFIRMED |
-| Encrypted file: no Share, no plugin tab | `tabs.test:184, 345` | UNIT-CONFIRMED |
+| Share only with `canShare`; never for private/encrypted items, items in a private room or in the AI section | `tabs:315-334`; `tabs.test:191, 224, 84` | UNIT-CONFIRMED |
+| Shareable document: Share, History, Details, Metadata | `tabs.test:84-112` (a file of My documents has Metadata) | UNIT-CONFIRMED |
+| Encrypted file: no Share, no plugin tab | `tabs.test:191, 352` | UNIT-CONFIRMED |
 | **Selections without tabs** | | |
 | No tabs for Trash, several items, a section root, an expired external link, a locked shared room | `headerGeneral.tsx:75-95`; `tabs:128-130`; `InfoPanel/Body/bodyGeneral.tsx:114-121` | CODE-ONLY |
 | **The tab the panel opens on** | | |

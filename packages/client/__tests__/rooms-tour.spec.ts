@@ -45,8 +45,12 @@ import {
   TypeRoomList,
 } from "@docspace/shared/__mocks__/handlers";
 import { ShareAccessRights } from "@docspace/shared/enums";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip, walkTour } from "./helpers/tour";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // packages/client/src/store/RoomsTourStore.ts
 const TOUR_KEY = "rooms_tour_pending";
@@ -99,7 +103,7 @@ const startTour = async (page: Page, baseUrl: string) => {
   await armTour(page, TOUR_KEY);
   await page.goto(`${baseUrl}${ROOMS_URL}`);
 
-  await expect(tourTooltip(page)).toBeVisible();
+  await expect(tourTooltip(page)).toBeVisible({ timeout: 15_000 });
 };
 
 /** Walks forward with the keyboard until the step titled `title` is up. */

@@ -67,12 +67,17 @@ import {
 } from "@docspace/shared/__mocks__/e2e";
 import { http } from "msw";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip } from "./helpers/tour";
 import {
   bootstrapEncryption,
   completeKeySetup,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9500;
 /** The pending flag of the Rooms tour, packages/client/src/store/RoomsTourStore.ts */
@@ -113,7 +118,7 @@ test.describe("Private section — addresses", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
     await expect(roomRow(page)).toBeVisible({ timeout: 15000 });
@@ -180,7 +185,7 @@ test.describe("Private section — sidebar", () => {
   });
 
   test("shows no Beta badge on the Private item", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     const item = navItem(page, "private-rooms").locator("xpath=ancestor::li[1]");
     await expect(item).toBeVisible({ timeout: 15000 });
@@ -216,19 +221,19 @@ test.describe("Private section — sidebar", () => {
 
     await expect
       .poll(() => new URL(page.url()).pathname)
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     await expect(navItem(page, "private-rooms")).toHaveClass(isActive);
   });
 
   test("Archive address", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
 
     await expect(navItem(page, "private-rooms-archive")).toHaveClass(isActive);
     await expect(navItem(page, "private-rooms-archive")).toBeVisible();
   });
 
   test("Section expanded", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
     await expect(navItem(page, "private-rooms-archive")).toBeVisible();
 
     expect(await subItemIds(page, "private-rooms")).toEqual([
@@ -435,25 +440,25 @@ test.describe("Private section — rooms open inside it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe(`/private/${ROOM_ID}/filter`);
+      .toBe(`/encrypted/${ROOM_ID}/filter`);
   });
 
   test("Room clicked in the section", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await roomLink(page).click();
 
     await expect
       .poll(() => new URL(page.url()).pathname)
-      .toBe(`/private/${ROOM_ID}/filter`);
+      .toBe(`/encrypted/${ROOM_ID}/filter`);
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
   });
 
   test("Row link opened in a new tab", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const href = await roomLink(page).getAttribute("href");
     expect(href).toMatch(
-      new RegExp(`/private/${ROOM_ID}/filter\\?folder=${ROOM_ID}$`),
+      new RegExp(`/encrypted/${ROOM_ID}/filter\\?folder=${ROOM_ID}$`),
     );
 
     await page.goto(href!);
@@ -468,7 +473,7 @@ test.describe("Private section — rooms open inside it", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
@@ -479,7 +484,7 @@ test.describe("Private section — rooms open inside it", () => {
     await page.goto(`${baseUrl}/rooms/shared/filter?folder=${ROOM_ID}`);
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
@@ -498,7 +503,7 @@ test.describe("Private section — rooms open inside it", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/archived/filter?folder=${ARCHIVED_ROOM_ID}`,
+      `${baseUrl}/encrypted/archived/filter?folder=${ARCHIVED_ROOM_ID}`,
       { timeout: 15000 },
     );
     await expect(fileRow(page, ARCHIVED_FILE_TITLE)).toBeVisible({
@@ -507,7 +512,7 @@ test.describe("Private section — rooms open inside it", () => {
   });
 
   test("Archived room address", async ({ page, baseUrl }) => {
-    const address = `${baseUrl}/private/archived/filter?folder=${ARCHIVED_ROOM_ID}`;
+    const address = `${baseUrl}/encrypted/archived/filter?folder=${ARCHIVED_ROOM_ID}`;
 
     await page.goto(address);
 
@@ -519,7 +524,7 @@ test.describe("Private section — rooms open inside it", () => {
   });
 
   test("Open location from a feed", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await navigateInApp(
@@ -529,7 +534,7 @@ test.describe("Private section — rooms open inside it", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `${baseUrl}/encrypted/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
       { timeout: 15000 },
     );
     await expect(navItem(page, "private-rooms")).toHaveClass(isActive);
@@ -544,7 +549,7 @@ test.describe("Private section — rooms open inside it", () => {
     );
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `${baseUrl}/encrypted/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
       { timeout: 15000 },
     );
     await expect(fileRow(page, SUBFOLDER_FILE.title)).toBeVisible({
@@ -553,7 +558,7 @@ test.describe("Private section — rooms open inside it", () => {
   });
 
   test("Section list header", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(
@@ -566,7 +571,7 @@ test.describe("Private section — rooms open inside it", () => {
 
   // Spec: private-rooms/sidebar-section, "Private list says that its files are encrypted"
   test("Private list", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(page.getByTestId("private_section_note")).toHaveText(
@@ -575,7 +580,7 @@ test.describe("Private section — rooms open inside it", () => {
   });
 
   test("Inside a room", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(page.getByTestId("private_section_note")).toBeVisible({
       timeout: 15000,
     });
@@ -588,7 +593,7 @@ test.describe("Private section — rooms open inside it", () => {
 
   test("Narrow window", async ({ page, baseUrl }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await expect(
       page.getByRole("heading", { name: "Encrypted rooms", exact: true }),
@@ -597,7 +602,7 @@ test.describe("Private section — rooms open inside it", () => {
   });
 
   test("Browser tab title", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(page).toHaveTitle(/^Encrypted rooms - /);
@@ -605,7 +610,7 @@ test.describe("Private section — rooms open inside it", () => {
 
   test("Folder inside a private room", async ({ page, baseUrl }) => {
     await page.goto(
-      `${baseUrl}/private/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `${baseUrl}/encrypted/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
     );
     await expect(fileRow(page, SUBFOLDER_FILE.title)).toBeVisible({
       timeout: 15000,
@@ -619,7 +624,7 @@ test.describe("Private section — rooms open inside it", () => {
 
   test("Breadcrumb root in a private room", async ({ page, baseUrl }) => {
     await page.goto(
-      `${baseUrl}/private/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
+      `${baseUrl}/encrypted/${SUBFOLDER_ID}/filter?folder=${SUBFOLDER_ID}`,
     );
     await expect(fileRow(page, SUBFOLDER_FILE.title)).toBeVisible({
       timeout: 15000,
@@ -638,7 +643,7 @@ test.describe("Private section — rooms open inside it", () => {
     );
 
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
-    expect(new URL(page.url()).pathname).toBe(`/private/${ROOM_ID}/filter`);
+    expect(new URL(page.url()).pathname).toBe(`/encrypted/${ROOM_ID}/filter`);
     await expect(keysMissing(page)).toHaveCount(1);
     await page.waitForTimeout(1000);
     await expect(keysMissing(page)).toHaveCount(1);
@@ -655,7 +660,7 @@ test.describe("Private section — rooms open inside it", () => {
         { id: 9601, title: ORDINARY_FILE_TITLE },
       ),
     );
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     const addresses: string[] = [];
@@ -671,7 +676,7 @@ test.describe("Private section — rooms open inside it", () => {
     expect(new URL(page.url()).pathname).toBe(
       `/rooms/shared/${ORDINARY_ROOM_ID}/filter`,
     );
-    expect(addresses.filter((address) => address.includes("/private/"))).toEqual(
+    expect(addresses.filter((address) => address.includes("/encrypted/"))).toEqual(
       [],
     );
   });
@@ -693,7 +698,7 @@ test.describe("Private section — rooms open inside it", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     const privateRoomRow = fileRow(page, ROOM_TITLE);
     await expect(privateRoomRow.getByTestId("badge")).toBeVisible({
       timeout: 15000,
@@ -723,12 +728,12 @@ test.describe("Private section — rooms open inside it", () => {
     await openNewFileLocation(page, "plan");
 
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
-    expect(pathOf(page)).toBe(`/private/${ROOM_ID}/filter`);
+    expect(pathOf(page)).toBe(`/encrypted/${ROOM_ID}/filter`);
   });
 
   test("Hand-edited address", async ({ page, baseUrl }) => {
     await page.goto(
-      `${baseUrl}/private/${ORDINARY_ROOM_ID}/filter?folder=${ORDINARY_ROOM_ID}`,
+      `${baseUrl}/encrypted/${ORDINARY_ROOM_ID}/filter?folder=${ORDINARY_ROOM_ID}`,
     );
 
     await expect(page).toHaveURL(
@@ -745,10 +750,21 @@ test.describe("Private section — rooms open inside it", () => {
     page,
     baseUrl,
   }) => {
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter`);
 
     await expect(page).toHaveURL(
-      `${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
+      { timeout: 15000 },
+    );
+    await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
+    await expect(navItem(page, "private-rooms")).toHaveClass(isActive);
+  });
+
+  test("Former room address from a letter", async ({ page, baseUrl }) => {
+    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+
+    await expect(page).toHaveURL(
+      `${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`,
       { timeout: 15000 },
     );
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
@@ -823,12 +839,12 @@ test.describe("Private section — ways out stay in it", () => {
   });
 
   const openRoom = async (page: Page, baseUrl: string) => {
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
   };
 
   test("Back from a private room", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await roomLink(page).click();
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
 
@@ -836,7 +852,7 @@ test.describe("Private section — ways out stay in it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 
   test("Leave a private room", async ({ page, mockRequest, baseUrl }) => {
@@ -852,7 +868,7 @@ test.describe("Private section — ways out stay in it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 
   test("Access to the open private room lost: removed from the room", async ({
@@ -872,7 +888,7 @@ test.describe("Private section — ways out stay in it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     wsMock.closeConnection();
   });
 
@@ -884,12 +900,12 @@ test.describe("Private section — ways out stay in it", () => {
     mockRequest.use(roomCannotBeOpened(403));
 
     await page.goto(
-      `${baseUrl}/private/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
+      `${baseUrl}/encrypted/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
     );
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 
   test("Removed from an archived private room", async ({
@@ -899,7 +915,7 @@ test.describe("Private section — ways out stay in it", () => {
   }) => {
     await wsMock.setupWebSocketMock();
     await page.goto(
-      `${baseUrl}/private/archived/filter?folder=${ARCHIVED_ROOM_ID}`,
+      `${baseUrl}/encrypted/archived/filter?folder=${ARCHIVED_ROOM_ID}`,
     );
     await expect(fileRow(page, ARCHIVED_FILE_TITLE)).toBeVisible({
       timeout: 15000,
@@ -921,7 +937,7 @@ test.describe("Private section — ways out stay in it", () => {
         },
         { timeout: 15000 },
       )
-      .toEqual(["/private/archived/filter", null]);
+      .toEqual(["/encrypted/archived/filter", null]);
     wsMock.closeConnection();
   });
 
@@ -929,7 +945,7 @@ test.describe("Private section — ways out stay in it", () => {
     mockRequest.use(roomCannotBeOpened(404));
 
     await page.goto(
-      `${baseUrl}/private/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
+      `${baseUrl}/encrypted/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
     );
 
     const view = page.getByTestId("empty-view");
@@ -941,7 +957,7 @@ test.describe("Private section — ways out stay in it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 
   test("No-access view offers no room types", async ({
@@ -950,12 +966,12 @@ test.describe("Private section — ways out stay in it", () => {
     baseUrl,
   }) => {
     mockRequest.use(roomCannotBeOpened(403));
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await navigateInApp(
       page,
-      `/private/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
+      `/encrypted/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
     );
     await expect(page.getByTestId("empty-view")).toContainText(
       "You will be redirected to the Encrypted rooms section automatically in 5 seconds.",
@@ -984,7 +1000,7 @@ test.describe("Private section — ways out stay in it", () => {
     mockRequest.use(roomCannotBeOpened(404));
 
     await page.goto(
-      `${baseUrl}/private/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
+      `${baseUrl}/encrypted/${GONE_ROOM_ID}/filter?folder=${GONE_ROOM_ID}`,
     );
     await expect(page.getByTestId("empty-view")).toBeVisible({
       timeout: 15000,
@@ -992,7 +1008,7 @@ test.describe("Private section — ways out stay in it", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 });
 
@@ -1020,7 +1036,7 @@ test.describe("Private section — info panel", () => {
   };
 
   test("Nothing selected on the list", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.locator(".info-panel-toggle").click();
@@ -1072,7 +1088,7 @@ test.describe("Private section — info panel", () => {
         ],
       }),
     );
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await backToListAfterAFileShown(page, ROOM_TITLE, FILE_TITLE);
 
@@ -1107,7 +1123,7 @@ test.describe("Private section — info panel", () => {
   });
 
   test("Private room selected", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.getByTestId("table-row-0").click();
@@ -1124,7 +1140,7 @@ test.describe("Private section — info panel", () => {
     page,
     baseUrl,
   }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.locator(".info-panel-toggle").click();
@@ -1193,7 +1209,7 @@ test.describe("Private section — filter", () => {
   };
 
   test("Filter opened in the section", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.getByTestId("filter_icon_button").click();
@@ -1207,7 +1223,7 @@ test.describe("Private section — filter", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     expect(new URL(page.url()).searchParams.get("tags")).toContain("Finance");
   });
 
@@ -1215,7 +1231,7 @@ test.describe("Private section — filter", () => {
     page,
     baseUrl,
   }) => {
-    await page.goto(`${baseUrl}/private/archived/filter?searchArea=Active`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter?searchArea=Active`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.getByTestId("filter_icon_button").click();
@@ -1223,7 +1239,7 @@ test.describe("Private section — filter", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/archived/filter");
+      .toBe("/encrypted/archived/filter");
   });
 });
 
@@ -1244,7 +1260,7 @@ test.describe("Private section — room groups", () => {
     page,
     baseUrl,
   }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page
@@ -1259,7 +1275,7 @@ test.describe("Private section — room groups", () => {
   });
 
   test("Groups of the section only", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     // The mocked portal has groups in every section: group-4 is the Private one.
@@ -1272,7 +1288,7 @@ test.describe("Private section — room groups", () => {
   });
 
   test("Room-group controls in the archive", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
     await expect(page.getByTestId("table-body")).toBeVisible({
       timeout: 15000,
     });
@@ -1329,7 +1345,7 @@ test.describe("Private section — AI chat and tour", () => {
     await page.goto(`${baseUrl}/rooms/shared/filter`);
     await expect(aiChatButton(page)).toBeVisible({ timeout: 15000 });
 
-    for (const list of ["/private/filter", "/private/archived/filter"]) {
+    for (const list of ["/encrypted/filter", "/encrypted/archived/filter"]) {
       await page.goto(`${baseUrl}${list}`);
       await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
       await expect(aiChatButton(page)).toHaveCount(0);
@@ -1337,9 +1353,9 @@ test.describe("Private section — AI chat and tour", () => {
   });
 
   test("Pending Rooms tour", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await armTour(page, ROOMS_TOUR_KEY);
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.waitForTimeout(5000);
@@ -1415,7 +1431,7 @@ test.describe("Private section — empty states", () => {
   const emptyView = (page: Page) => page.getByTestId("empty-view");
 
   test("Room admin without private rooms", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
     await expect(emptyView(page)).toContainText("No encrypted rooms here yet");
@@ -1439,7 +1455,7 @@ test.describe("Private section — empty states", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
     await expect(emptyView(page)).toContainText("No encrypted rooms here yet");
@@ -1461,7 +1477,7 @@ test.describe("Private section — empty states", () => {
       ...privacyroomKeysHandlers(TEST_PORT, { initial: [], handle: keys }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
     await expect(emptyView(page)).toContainText(
@@ -1484,7 +1500,7 @@ test.describe("Private section — empty states", () => {
   test("Empty Private archive", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(emptyArchiveHandler());
 
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
 
     await expect(emptyView(page)).toBeVisible({ timeout: 15000 });
     await expect(emptyView(page).locator('a[href*="/rooms/"]')).toHaveCount(0);
@@ -1496,7 +1512,7 @@ test.describe("Private section — empty states", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
   });
 });
 
@@ -1618,13 +1634,13 @@ test.describe("Private section — archive and restore", () => {
     const archive = privateRoomArchive(true);
     mockRequest.use(...archive.handlers);
 
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
     const archivedRow = await roomContextMenu(page);
     await page.getByTestId("option_unarchive-room").click();
     await page.getByTestId("restore_room_dialog_submit").click();
 
     await expect(archivedRow).toHaveCount(0, { timeout: 15000 });
-    expect(pathOf(page)).toBe("/private/archived/filter");
+    expect(pathOf(page)).toBe("/encrypted/archived/filter");
     expect(archive.archiveRequests.length).toBeGreaterThan(0);
     for (const params of archive.archiveRequests) {
       expect(params.get("searchArea")).toBe("Archive");
@@ -1646,7 +1662,7 @@ test.describe("Private section — archive and restore", () => {
     );
     await wsMock.setupWebSocketMock();
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect
       .poll(() => wsMock.isWebSocketConnected(), { timeout: 15000 })
       .toBe(true);
@@ -1668,7 +1684,7 @@ test.describe("Private section — archive and restore", () => {
     await navItem(page, "private-rooms-archive").click();
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/archived/filter");
+      .toBe("/encrypted/archived/filter");
     await expect(fileRow(page, ARCHIVABLE_ROOM_TITLE)).toBeVisible({
       timeout: 15000,
     });
@@ -1684,7 +1700,7 @@ test.describe("Private section — archive and restore", () => {
   test("Restore a private room", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privateRoomArchive(true).handlers);
 
-    await page.goto(`${baseUrl}/private/archived/filter`);
+    await page.goto(`${baseUrl}/encrypted/archived/filter`);
     const archivedRow = await roomContextMenu(page);
     await page.getByTestId("option_unarchive-room").click();
     await page.getByTestId("restore_room_dialog_submit").click();
@@ -1693,7 +1709,7 @@ test.describe("Private section — archive and restore", () => {
     await navItem(page, "private-rooms").click();
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     await expect(fileRow(page, ARCHIVABLE_ROOM_TITLE)).toBeVisible({
       timeout: 15000,
     });
@@ -1785,7 +1801,7 @@ test.describe("Private section — creation", () => {
   });
 
   test("Room admin creates from the section", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.getByTestId("main-button").first().click();
@@ -1794,7 +1810,7 @@ test.describe("Private section — creation", () => {
   });
 
   test("Hotkey in the section", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await page.keyboard.press("Shift+R");
@@ -1803,7 +1819,7 @@ test.describe("Private section — creation", () => {
   });
 
   test("Banner on a non-empty Private list", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     for (const tile of [
@@ -1817,7 +1833,7 @@ test.describe("Private section — creation", () => {
   });
 
   test("Create button in the Private list", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(page.getByTestId("main-button").first()).toContainText(
@@ -1832,7 +1848,7 @@ test.describe("Private section — creation", () => {
   }) => {
     mockRequest.use(roomListHandler(TEST_PORT, TypeRoomList.IsDefault));
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await page.getByTestId("empty-view").locator("#create-room").click();
 
     await expectPrivateTypeLocked(page);
@@ -1869,7 +1885,7 @@ test.describe("Private section — creation", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
     await page.getByTestId("main-button").first().click();
     await expectPrivateTypeLocked(page);
@@ -1896,7 +1912,7 @@ test.describe("Private section — creation", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe(`/private/${NEW_ROOM_ID}/filter`);
+      .toBe(`/encrypted/${NEW_ROOM_ID}/filter`);
     await expect(navItem(page, "private-rooms")).toHaveClass(isActive);
     const visitedPaths = await page.evaluate(
       () => (window as unknown as { visitedPaths: string[] }).visitedPaths,
@@ -1917,7 +1933,7 @@ test.describe("Private section — creation", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(page.getByTestId("empty-view")).toBeVisible({
       timeout: 15000,
     });
@@ -1952,7 +1968,7 @@ test.describe("Private section — key prompt", () => {
     page.getByRole("dialog", { name: "Create encryption key" });
 
   const openCreateFromSection = async (page: Page, baseUrl: string) => {
-    await page.goto(`${baseUrl}/private/filter`);
+    await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
     await page.getByTestId("main-button").first().click();
     await expect(keyPrompt(page)).toBeVisible({ timeout: 15000 });
@@ -2038,7 +2054,7 @@ test.describe("Private section — E2E rooms bookmarks", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/filter");
+      .toBe("/encrypted/filter");
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
     await expect(page.locator("iframe")).toHaveCount(0);
   });
@@ -2048,7 +2064,7 @@ test.describe("Private section — E2E rooms bookmarks", () => {
 
     await expect
       .poll(() => pathOf(page), { timeout: 15000 })
-      .toBe("/private/archived/filter");
+      .toBe("/encrypted/archived/filter");
     await expect(navItem(page, "private-rooms-archive")).toHaveClass(isActive);
   });
 });
@@ -2088,8 +2104,8 @@ test.describe("Private section — key state indicator", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await bootstrapEncryption(page, mockRequest, baseUrl);
-    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, FILE_TITLE)).toBeVisible({ timeout: 15000 });
     return passphrase;
   };
@@ -2149,7 +2165,7 @@ test.describe("Private section — key state indicator", () => {
     baseUrl,
   }) => {
     test.slow();
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
     await navigateInApp(
       page,
@@ -2262,7 +2278,7 @@ test.describe("Private section — key state indicator", () => {
     await expect(popover).toHaveCount(0);
     await expect(indicator(page)).toBeFocused();
 
-    await navigateInApp(page, "/profile/keys-management");
+    await navigateInApp(page, "/profile/encryption");
     await expect(page.getByTestId("auto_lock_timeout_combobox")).toContainText(
       "5 minutes",
       { timeout: 15000 },
@@ -2295,7 +2311,7 @@ test.describe("Private section — locked-key block", () => {
   });
 
   test("Room without files", async ({ page, baseUrl }) => {
-    await page.goto(`${baseUrl}/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await page.goto(`${baseUrl}/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
 
     const prompt = page.getByRole("dialog").filter({ hasText: "Enter passphrase" });
     await expect(prompt).toBeVisible({ timeout: 15000 });
@@ -2354,8 +2370,8 @@ test.describe("Private section — a new file with a locked key", () => {
     mockRequest: Parameters<typeof bootstrapEncryption>[1],
     baseUrl: string,
   ) => {
-    const { passphrase } = await bootstrapEncryption(page, mockRequest, baseUrl);
-    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    const { passphrase } = await seedEncryptionKey(page, mockRequest, baseUrl);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,
     });
@@ -2417,8 +2433,8 @@ test.describe("Private section — a new file with a locked key", () => {
 
   test("Default name of a new file", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    await bootstrapEncryption(page, mockRequest, baseUrl);
-    await navigateInApp(page, `/private/${ROOM_ID}/filter?folder=${ROOM_ID}`);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
+    await navigateInApp(page, `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`);
     await expect(fileRow(page, "New document")).toBeVisible({
       timeout: 15000,
     });

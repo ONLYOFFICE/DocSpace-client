@@ -230,7 +230,7 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     ...(showKeysManagement
       ? [
           {
-            id: "keys-management",
+            id: "encryption",
             name: t?.("Common:KeysManagement"),
             content: <KeysManagement />,
             onClick: async () => {

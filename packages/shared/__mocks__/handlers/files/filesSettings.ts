@@ -1216,7 +1216,7 @@ export const filesSettingsUnauthorizedHandler = (port: string) =>
     ),
   );
 
-export const PATH_PRIVATE_ROOM_LINKS = "files/settings/external/private";
+export const PATH_PRIVATE_ROOM_LINKS = "files/settings/external/encrypted";
 
 /**
  * SettingsController.PrivateRoomLinks ->

@@ -105,7 +105,7 @@ describe("DeviceSetupHintEffect", () => {
     act(() => hint.props.components[0].props.onClick());
 
     expect(open).toHaveBeenCalledWith(
-      `${window.location.origin}/profile/keys-management`,
+      `${window.location.origin}/profile/encryption`,
       "_blank",
     );
     open.mockRestore();

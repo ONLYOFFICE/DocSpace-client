@@ -57,7 +57,7 @@ vi.mock("react-i18next", () => ({
   Trans: () => null,
 }));
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/private/10" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/encrypted/10" }));
 
 vi.mock("@docspace/shared/api/files", () => ({
   getFileInfo: mocks.getFileInfo,

@@ -166,7 +166,7 @@ const PrivateChangeOwnerDialog: React.FC<PrivateChangeOwnerDialogProps> = ({
 
       onChanged?.(roomId);
       onClose();
-      if (leftOpenRoom) router.push(privateRoute("/private"));
+      if (leftOpenRoom) router.push(privateRoute("/encrypted"));
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       toastr.error(msg);

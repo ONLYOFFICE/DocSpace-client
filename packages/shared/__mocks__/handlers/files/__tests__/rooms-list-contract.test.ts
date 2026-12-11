@@ -284,7 +284,7 @@ describe("Private section (mirrors VirtualRoomsCommonController.GetRoomsSectionI
   });
 
   const getSection = () =>
-    fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/files/@private`);
+    fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/files/@encrypted`);
 
   it("Section route lists only private rooms", async () => {
     server.use(privateSectionHandler(PORT, rooms));

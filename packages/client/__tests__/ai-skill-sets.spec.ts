@@ -53,7 +53,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import type { SkillSetMock } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The Skill sets of the AI Chat section (`ai-skill-sets`): the list of the

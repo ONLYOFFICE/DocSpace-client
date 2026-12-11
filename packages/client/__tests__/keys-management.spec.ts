@@ -46,16 +46,25 @@ import {
   privateRoomListHandler,
   roomListHandler,
   selfActivationStatusHandler,
+  selfByTypeHandler,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   bootstrapEncryption,
   completeKeySetup,
   passKeySetupExplanation,
+  seedEncryptionKey,
 } from "./fixtures/encryption-helpers";
+
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Profile > Keys Management", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -69,11 +78,48 @@ test.describe("Profile > Keys Management", () => {
   test("shows no Beta badge on the tab", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
-    const tab = page.getByTestId("keys-management_tab");
+    const tab = page.getByTestId("encryption_tab");
     await expect(tab).toContainText("Encryption", { timeout: 15000 });
     await expect(tab.getByText("BETA", { exact: true })).toHaveCount(0);
+  });
+
+  test("Bookmark from before the change", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
+  });
+
+  test("Bookmark from before the change, opened by a user who is not an administrator", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      selfByTypeHandler(TEST_PORT, "regular"),
+      ...privacyroomKeysHandlers(TEST_PORT, { initial: [] }),
+    );
+
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
   });
 
   test("generate first key end-to-end posts a valid envelope", async ({
@@ -91,7 +137,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -229,7 +275,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const generateBtn = page.getByRole("button", {
       name: "Create key",
       exact: true,
@@ -280,7 +326,7 @@ test.describe("Profile > Keys Management", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const cards = page.getByTestId("key_details");
     await expect(cards).toHaveCount(1, { timeout: 15_000 });
@@ -298,7 +344,7 @@ test.describe("Profile > Keys Management", () => {
   test("User without a key", async ({ page, mockRequest, baseUrl }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await expect(page.getByTestId("keys_management_intro")).toContainText(
       "Your encryption key protects files in end-to-end encrypted rooms",
@@ -316,7 +362,7 @@ test.describe("Profile > Keys Management", () => {
     test.slow();
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const block = page.getByTestId("keys_no_key_block");
     await expect(block).toContainText("Create your encryption key", {
@@ -335,7 +381,7 @@ test.describe("Profile > Keys Management", () => {
   // phrase has a block of its own in Keys management"
   test("Locked key", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
-    const { passphrase } = await bootstrapEncryption(
+    const { passphrase } = await seedEncryptionKey(
       page,
       mockRequest,
       baseUrl,
@@ -379,8 +425,6 @@ test.describe("Profile > Keys Management", () => {
 // to narrow screens". The passphrase dialog opens as a centred modal on a wide
 // screen and as an aside panel on a narrow one.
 test.describe("Profile > Keys Management: key dialogs on screen", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const MOBILE = { width: 390, height: 844 };
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -398,7 +442,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     page: Page,
     baseUrl: string,
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .getByRole("button", { name: "Create key", exact: true })
       .click({ timeout: 15_000 });
@@ -413,7 +457,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     baseUrl: string,
     details = "None of your encrypted rooms has files encrypted for you, so no room is affected.",
   ) => {
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     await page
       .locator("[class*='keyItemActions']")
       .first()
@@ -700,7 +744,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     colorScheme: "light" | "dark",
   ) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
     const card = page.getByTestId("key_details");
     await expect(card).toBeVisible({ timeout: 15_000 });
     const background = await card.evaluate((element) => {
@@ -741,7 +785,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
         }),
       );
       await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const groups = page.getByTestId("key_fingerprint_group");
       await expect(groups).toHaveCount(8, { timeout: 15_000 });
@@ -916,8 +960,6 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
 });
 
 test.describe("Profile > Keys Management: keyboard only", () => {
-  test.use({ locale: "en-US", timezoneId: "UTC" });
-
   const PASSPHRASE = "Test-Horse-Battery-Staple-99!";
   const USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 
@@ -950,7 +992,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         }),
       );
       if (viewport) await page.setViewportSize(viewport);
-      await page.goto(`${baseUrl}/profile/keys-management`);
+      await page.goto(`${baseUrl}/profile/encryption`);
 
       const generateBtn = page.getByRole("button", {
         name: "Create key",
@@ -1102,7 +1144,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     baseUrl,
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",
@@ -1196,7 +1238,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
         userId: USER_ID,
       }),
     );
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const exportKey = page.getByRole("button", {
       name: "Export key",
@@ -1237,7 +1279,7 @@ test.describe("Profile > Keys Management: keyboard only", () => {
     // Playwright intercepts the file chooser only once a listener exists; a
     // listener added right before the key press can miss the dialog.
     const chooser = page.waitForEvent("filechooser", { timeout: 25_000 });
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
       name: "Create key",

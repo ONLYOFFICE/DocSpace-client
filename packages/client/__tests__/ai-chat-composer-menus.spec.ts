@@ -69,7 +69,11 @@ import {
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 import { http, HttpResponse } from "msw";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The composer's menus for the sources of a chat (`ai-chat-source-menus`):

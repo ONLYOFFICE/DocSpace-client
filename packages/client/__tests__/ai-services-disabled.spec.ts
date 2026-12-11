@@ -45,7 +45,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { API_PREFIX, type WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * What the portal-wide AI switch (Settings -> Customization -> AI services)

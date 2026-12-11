@@ -51,7 +51,7 @@ describe("private rooms opt-in", () => {
   });
 
   it("Browser-local flag ignored", async () => {
-    window.history.pushState({}, "", "/profile/keys-management?privateRooms=true");
+    window.history.pushState({}, "", "/profile/encryption?privateRooms=true");
     vi.resetModules();
 
     const privateRooms = await import("./privateRooms");

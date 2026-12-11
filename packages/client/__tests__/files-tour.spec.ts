@@ -44,8 +44,12 @@ import {
   folderHandler,
   TypeFolder,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip, walkTour } from "./helpers/tour";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // packages/client/src/store/FilesTourStore.ts
 const TOUR_KEY = "files_tour_pending";

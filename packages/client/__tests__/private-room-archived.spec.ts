@@ -57,8 +57,12 @@ import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { http } from "msw";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ROOM_ID = 9480;
 const SUBFOLDER_ID = 9481;
@@ -78,7 +82,7 @@ const archivedRoomUrl = (folderId: number, extra = "") =>
   `/rooms/archived/filter?folder=${folderId}${extra}`;
 
 const privateArchivedRoomUrl = (folderId: number, extra = "") =>
-  `/private/archived/filter?folder=${folderId}${extra}`;
+  `/encrypted/archived/filter?folder=${folderId}${extra}`;
 
 const apiUrl = (path: string) => `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/${path}`;
 
@@ -97,7 +101,7 @@ const serveArchivedPrivateRoom = async (
   mockRequest: WorkerFixture,
   baseUrl: string,
 ): Promise<TArchivedRoom> => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,

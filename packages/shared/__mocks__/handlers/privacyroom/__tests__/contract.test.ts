@@ -53,6 +53,10 @@ import {
   type PrivacyroomAccessHandlerHandle,
 } from "../index";
 import { BASE_URL, API_PREFIX } from "../../../e2e/utils";
+import {
+  encryptedFilesHandlers,
+  type EncryptedFilesHandlerHandle,
+} from "../../files/encryptedFiles";
 
 const PORT = "3100";
 const CALLER = "u1";
@@ -70,9 +74,30 @@ const accessHandle: { current: PrivacyroomAccessHandlerHandle | null } = {
   current: null,
 };
 
+const filesHandle: { current: EncryptedFilesHandlerHandle | null } = {
+  current: null,
+};
+const FILES_ROOM_ID = 70;
+const BOB = "b0b0b0b0-0000-4000-8000-000000000000";
+const memberKey = (userId: string) => ({
+  id: `key-${userId}`,
+  userId,
+  publicKey: `pk-${userId}`,
+  privateKeyEnc: `enc-${userId}`,
+  date: "2026-12-11T00:00:00.000Z",
+  cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
+});
+
 const server = setupServer(
   ...privacyroomKeysHandlers(PORT, { userId: CALLER, handle: keysHandle }),
   ...privacyroomAccessHandlers(PORT, { userId: CALLER, handle: accessHandle }),
+  ...encryptedFilesHandlers(PORT, {
+    roomId: FILES_ROOM_ID,
+    ownerId: CALLER,
+    currentUserId: CALLER,
+    roomUserKeys: [memberKey(CALLER), memberKey(BOB)],
+    handle: filesHandle,
+  }),
 );
 
 beforeAll(() => {
@@ -84,6 +109,7 @@ afterAll(() => server.close());
 beforeEach(() => {
   keysHandle.current?.reset();
   accessHandle.current?.reset();
+  filesHandle.current?.reset();
 });
 
 type KeyBody = { id?: string; publicKey?: string; privateKeyEnc?: string };
@@ -398,5 +424,62 @@ describe("privacyroom mock - GET /privacyroom/{roomId}/access/candidates (GetRoo
 
   it("answers 400 for a malformed user id", async () => {
     expect((await ask(7, "not-a-guid")).status).toBe(400);
+  });
+});
+
+// The recovery key holds file-key entries but is no share subject, so the
+// server lists it nowhere: GetKeyPairForRoomAsync and GetKeyPairAsync(fileId)
+// read the shares of the room, and GetMissingFileKeysAsync takes its subjects
+// from them, the room's creator and its working links (EncryptionKeyPairDto.cs
+// at 18dce7ddf5).
+describe("privacyroom mock - the recovery key is never listed", () => {
+  const RECOVERY_KEY_ID = "44444444-4444-4444-8444-444444444444";
+  const recoveryEntry = {
+    userId: RECOVERY_KEY_ID,
+    publicKeyId: RECOVERY_KEY_ID,
+    privateKeyEnc: "version-3-wrap",
+  };
+  const entryOf = (userId: string) => ({
+    userId,
+    publicKeyId: `key-${userId}`,
+    privateKeyEnc: `wrap-${userId}`,
+  });
+  const api = `${BASE_URL}:${PORT}/${API_PREFIX}`;
+  const userIdsOf = async (url: string) => {
+    const body = (await (await fetch(url)).json()) as Envelope;
+    return body.response!.map((entry) => String(entry.userId));
+  };
+
+  it("Keys of a room on a portal with a recovery key", async () => {
+    accessHandle.current!.setRoomKeys(7, [memberKey(CALLER)]);
+    accessHandle.current!.setRoomLinks(7, [{ id: "link-1", publicKey: "pk-link" }]);
+    expect(await userIdsOf(ACCESS_URL(7))).toEqual([CALLER, "link-1"]);
+
+    filesHandle.current!.setFiles([{ id: 701, title: "a.docx", encrypted: true }]);
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setFileKeys(701, [
+      entryOf(CALLER),
+      entryOf(BOB),
+      recoveryEntry,
+    ]);
+    expect(await userIdsOf(`${api}/files/file/701/publickeys`)).toEqual([
+      CALLER,
+      BOB,
+    ]);
+  });
+
+  it("Missing keys with an uncovered file", async () => {
+    filesHandle.current!.setFiles([
+      { id: 701, title: "uncovered.docx", encrypted: true },
+      { id: 702, title: "covered.docx", encrypted: true },
+    ]);
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setFileKeys(701, [entryOf(CALLER), entryOf(BOB)]);
+    filesHandle.current!.setFileKeys(702, [entryOf(CALLER), recoveryEntry]);
+
+    const body = (await (
+      await fetch(`${api}/privacyroom/${FILES_ROOM_ID}/access/missing`)
+    ).json()) as { response: Array<{ userId: string; fileIds: number[] }> };
+    expect(body.response).toEqual([{ userId: BOB, fileIds: [702] }]);
   });
 });

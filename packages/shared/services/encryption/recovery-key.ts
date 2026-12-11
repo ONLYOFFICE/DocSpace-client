@@ -40,9 +40,10 @@ import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 import { expand, extract } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
+import { getPublicKeyFingerprint } from "./identity";
 import { generateRecoveryMnemonic, mnemonicToEntropy } from "./recovery";
 import { InvalidRecoverySecretError } from "./recovery-key-errors";
-import { utf8 } from "./utils";
+import { base64ToUint8Array, utf8 } from "./utils";
 
 /** Scheme version 1, named in its label; a new scheme means a new key. */
 const RECOVERY_KEY_INFO = "docspace-recovery-key-v1";
@@ -52,7 +53,7 @@ const RECOVERY_KEY_INFO = "docspace-recovery-key-v1";
  * the HKDF output and the private key are zeroed whatever the outcome.
  * Spec: encryption-core, "The recovery key pair is derived from the secret alone"
  */
-export async function deriveRecoveryPublicKey(
+async function deriveRecoveryPublicKey(
   words: string,
 ): Promise<Uint8Array> {
   const entropy = await mnemonicToEntropy(words);
@@ -90,4 +91,42 @@ export async function createRecoveryKey(): Promise<{
 }> {
   const words = await generateRecoveryMnemonic();
   return { words, publicKey: await deriveRecoveryPublicKey(words) };
+}
+
+/** The recovery key the portal publishes, as the files settings give it. */
+export type PublishedRecoveryKey = { id: string; publicKey: string };
+
+export type RecoverySecretCheck =
+  | { result: "match" | "otherKey"; keyId: string; fingerprint: string }
+  | { result: "invalidWords" | "noKey" };
+
+/**
+ * Checks typed words against the published recovery key by comparing public
+ * keys. Sends nothing; a match proves the words, not any wrap.
+ * Spec: encryption-core, "The recovery secret can be checked against the published key"
+ */
+export async function checkRecoverySecret(
+  words: string,
+  published: PublishedRecoveryKey | null | undefined,
+): Promise<RecoverySecretCheck> {
+  if (!published) return { result: "noKey" };
+
+  let derived: Uint8Array;
+  try {
+    derived = await deriveRecoveryPublicKey(words);
+  } catch (error) {
+    if (error instanceof InvalidRecoverySecretError) {
+      return { result: "invalidWords" };
+    }
+    throw error;
+  }
+  const expected = base64ToUint8Array(published.publicKey);
+  const same =
+    derived.length === expected.length &&
+    derived.every((byte, i) => byte === expected[i]);
+  return {
+    result: same ? "match" : "otherKey",
+    keyId: published.id,
+    fingerprint: await getPublicKeyFingerprint(published.publicKey),
+  };
 }

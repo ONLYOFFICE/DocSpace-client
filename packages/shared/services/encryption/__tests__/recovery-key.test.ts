@@ -36,15 +36,20 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
+import { IDBFactory } from "fake-indexeddb";
+
 import * as recoveryKey from "../recovery-key";
-import { createRecoveryKey, deriveRecoveryPublicKey } from "../recovery-key";
-import { InvalidRecoverySecretError } from "../recovery-key-errors";
+import { checkRecoverySecret, createRecoveryKey } from "../recovery-key";
 import { mnemonicToEntropy, validateMnemonic } from "../recovery";
+import { persistDeviceUnlock } from "../device-unlock-store";
+import { generateIdentityKeyPair, getPublicKeyFingerprint } from "../identity";
+import { SecretStorage } from "../secret-storage";
+import { arrayBufferToBase64 } from "../utils";
 
 // Entropy the next generation draws; null draws real random bytes.
 const nextEntropy = vi.hoisted(() => ({ value: null as Uint8Array | null }));
@@ -79,8 +84,82 @@ const KNOWN_WORDS = BIP39_24_WORDS[1][1];
 const KNOWN_PUBLIC_KEY =
   "71b695224c645ca02105db6fb8d1e382b2fc0c12763c0909366045f432e5e314";
 
+const KEY_ID = "44444444-4444-4444-8444-444444444444";
+const KNOWN_KEY = {
+  id: KEY_ID,
+  publicKey: arrayBufferToBase64(fromHex(KNOWN_PUBLIC_KEY)),
+};
+const USER_ID = "11111111-1111-4111-8111-111111111111";
+
+const NO_SECRETS = (() => {
+  const words = KNOWN_WORDS.split(" ");
+  return [
+    [...words.slice(0, 23), "zoo"].join(" "), // checksum fails
+    [...words.slice(0, 23), "docspace"].join(" "), // not in the word list
+    words.slice(0, 12).join(" "), // 12 words
+    "",
+  ];
+})();
+
+const putRecord = (database: string, store: string, value: object) =>
+  new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open(database, 1);
+    open.onupgradeneeded = () =>
+      open.result.createObjectStore(store, { keyPath: "userId" });
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction(store, "readwrite");
+      tx.objectStore(store).put(value);
+      tx.oncomplete = () => {
+        open.result.close();
+        resolve();
+      };
+      tx.onerror = () => reject(tx.error);
+    };
+  });
+
+/** Every IndexedDB record and both web storages, as one comparable text. */
+const snapshotStorage = async () => {
+  const show = (value: unknown): string =>
+    JSON.stringify(value, (_key, item) =>
+      item instanceof ArrayBuffer || ArrayBuffer.isView(item)
+        ? toHex(new Uint8Array(item instanceof ArrayBuffer ? item : item.buffer))
+        : typeof CryptoKey !== "undefined" && item instanceof CryptoKey
+          ? "[CryptoKey]"
+          : item,
+    );
+  const parts: string[] = [];
+  for (const { name } of await indexedDB.databases()) {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open(name!);
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    for (const store of Array.from(db.objectStoreNames)) {
+      const all = await new Promise<unknown[]>((resolve, reject) => {
+        const req = db.transaction(store).objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      parts.push(`${name}/${store}: ${show(all)}`);
+    }
+    db.close();
+  }
+  for (const storage of [localStorage, sessionStorage]) {
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i)!;
+      parts.push(`${key}=${storage.getItem(key)}`);
+    }
+  }
+  return ` ${parts.join(" ")} `;
+};
+
 beforeEach(() => {
   nextEntropy.value = null;
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe("Each step pinned to its standard", () => {
@@ -154,10 +233,10 @@ describe("The recovery secret is 24 generated words", () => {
     expect(made.words).not.toBe(KNOWN_WORDS);
     expect(toHex(made.publicKey)).not.toBe(KNOWN_PUBLIC_KEY);
 
-    // The only export that takes words gives a public key and sends nothing.
+    // The only export that takes words is the check, which sends nothing.
     expect(Object.keys(recoveryKey).sort()).toEqual([
+      "checkRecoverySecret",
       "createRecoveryKey",
-      "deriveRecoveryPublicKey",
     ]);
   });
 });
@@ -165,35 +244,208 @@ describe("The recovery secret is 24 generated words", () => {
 describe("The recovery key pair is derived from the secret alone", () => {
   it("Same words", async () => {
     const typed = `  ${KNOWN_WORDS.toUpperCase().replace(/ /g, " \n\t ")}  `;
-    expect(await deriveRecoveryPublicKey(typed)).toEqual(
-      await deriveRecoveryPublicKey(KNOWN_WORDS),
-    );
+    expect((await checkRecoverySecret(typed, KNOWN_KEY)).result).toBe("match");
   });
 
   it("Known answer", async () => {
-    expect(toHex(await deriveRecoveryPublicKey(KNOWN_WORDS))).toBe(
-      KNOWN_PUBLIC_KEY,
+    expect((await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY)).result).toBe(
+      "match",
     );
   });
 
   it("Different words", async () => {
     const other = BIP39_24_WORDS[2][1];
-    expect(toHex(await deriveRecoveryPublicKey(other))).not.toBe(
-      KNOWN_PUBLIC_KEY,
+    expect((await checkRecoverySecret(other, KNOWN_KEY)).result).toBe(
+      "otherKey",
     );
   });
 
   it("Words that are no secret", async () => {
-    const words = KNOWN_WORDS.split(" ");
-    const wrongChecksum = [...words.slice(0, 23), "zoo"].join(" ");
-    const unknownWord = [...words.slice(0, 23), "docspace"].join(" ");
-    const tooShort = words.slice(0, 12).join(" ");
-
-    for (const input of [wrongChecksum, unknownWord, tooShort, ""]) {
-      await expect(deriveRecoveryPublicKey(input)).rejects.toBeInstanceOf(
-        InvalidRecoverySecretError,
+    const derive = vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair");
+    for (const input of NO_SECRETS) {
+      expect((await checkRecoverySecret(input, KNOWN_KEY)).result).toBe(
+        "invalidWords",
       );
     }
+    expect(derive).not.toHaveBeenCalled();
+  });
+});
+
+describe("The recovery secret can be checked against the published key", () => {
+  it("Secret of the published key", async () => {
+    expect(await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY)).toEqual({
+      result: "match",
+      keyId: KEY_ID,
+      fingerprint: await getPublicKeyFingerprint(KNOWN_KEY.publicKey),
+    });
+  });
+
+  it("Valid secret of another key", async () => {
+    const { words } = await createRecoveryKey();
+    expect(await checkRecoverySecret(words, KNOWN_KEY)).toEqual({
+      result: "otherKey",
+      keyId: KEY_ID,
+      fingerprint: await getPublicKeyFingerprint(KNOWN_KEY.publicKey),
+    });
+  });
+
+  it("Words that are no secret", async () => {
+    const derive = vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair");
+    for (const input of NO_SECRETS) {
+      expect(await checkRecoverySecret(input, KNOWN_KEY)).toEqual({
+        result: "invalidWords",
+      });
+    }
+    expect(derive).not.toHaveBeenCalled();
+  });
+
+  it("No published key", async () => {
+    for (const published of [null, undefined]) {
+      expect(await checkRecoverySecret(KNOWN_WORDS, published)).toEqual({
+        result: "noKey",
+      });
+    }
+  });
+});
+
+describe("The recovery private key lives for one operation", () => {
+  /** Keeps every key pair the library derives, to look at it afterwards. */
+  const keepDerivedPairs = () => {
+    const pairs: CryptoKeyPair[] = [];
+    const original = DhkemX25519HkdfSha256.prototype.deriveKeyPair;
+    vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair").mockImplementation(
+      async function (this: DhkemX25519HkdfSha256, ikm) {
+        const pair = await original.call(this, ikm);
+        pairs.push(pair);
+        return pair;
+      },
+    );
+    return pairs;
+  };
+  const scalarOf = (pair: CryptoKeyPair) =>
+    (pair.privateKey as unknown as { key: Uint8Array }).key;
+
+  it("Operation ends", async () => {
+    const pairs = keepDerivedPairs();
+
+    await createRecoveryKey();
+    await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
+    await expect(
+      checkRecoverySecret(KNOWN_WORDS, { id: KEY_ID, publicKey: "%%%" }),
+    ).rejects.toThrow();
+
+    expect(pairs).toHaveLength(3);
+    for (const pair of pairs) {
+      expect(scalarOf(pair).every((byte) => byte === 0)).toBe(true);
+    }
+    // Nothing kept: without the words there is no key.
+    expect((await checkRecoverySecret("", KNOWN_KEY)).result).toBe(
+      "invalidWords",
+    );
+  });
+
+  it("Error raised", async () => {
+    // What the words of the known answer derive, step by step.
+    const entropy = BIP39_24_WORDS[1][0];
+    const ikm = hkdf(
+      sha256,
+      fromHex(entropy),
+      new Uint8Array(0),
+      new TextEncoder().encode("docspace-recovery-key-v1"),
+      32,
+    );
+    const kem = new DhkemX25519HkdfSha256();
+    const scalar = new Uint8Array(
+      await kem.serializePrivateKey((await kem.deriveKeyPair(ikm)).privateKey),
+    );
+    const secrets = [
+      ...KNOWN_WORDS.split(" "),
+      entropy,
+      toHex(ikm),
+      toHex(scalar),
+      arrayBufferToBase64(scalar),
+      arrayBufferToBase64(ikm),
+    ];
+
+    const errors: unknown[] = [];
+    await checkRecoverySecret(KNOWN_WORDS, { id: KEY_ID, publicKey: "%%%" }).catch(
+      (error) => errors.push(error),
+    );
+    vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair").mockRejectedValue(
+      new Error("derivation failed"),
+    );
+    await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY).catch((error) =>
+      errors.push(error),
+    );
+    await createRecoveryKey().catch((error) => errors.push(error));
+
+    expect(errors).toHaveLength(3);
+    for (const error of errors) {
+      const text = `${(error as Error).message}\n${(error as Error).stack ?? ""}`;
+      for (const secret of secrets) {
+        expect(text.toLowerCase()).not.toContain(secret.toLowerCase());
+      }
+    }
+  });
+
+  it("Browser storage after an operation", async () => {
+    vi.stubGlobal("indexedDB", new IDBFactory());
+    const personal = await generateIdentityKeyPair();
+    const personalKey = arrayBufferToBase64(personal.publicKey);
+    expect(await persistDeviceUnlock(USER_ID, personalKey, personal)).toBe(true);
+    await putRecord("docspace-passkey-unlock", "passkey_unlock", {
+      userId: USER_ID,
+      publicKey: personalKey,
+      credentialId: "credential",
+    });
+    localStorage.setItem("kept", "value");
+    sessionStorage.setItem("kept", "value");
+    const before = await snapshotStorage();
+    expect(before).toContain(`docspace-device-unlock/device_unlock: [{"userId":"${USER_ID}"`);
+    expect(before).toContain(`docspace-passkey-unlock/passkey_unlock: [{"userId":"${USER_ID}"`);
+
+    const made = await createRecoveryKey();
+    await checkRecoverySecret(made.words, {
+      id: KEY_ID,
+      publicKey: arrayBufferToBase64(made.publicKey),
+    });
+    await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
+
+    const after = await snapshotStorage();
+    expect(after).toEqual(before);
+    for (const word of [...made.words.split(" "), toHex(made.publicKey)]) {
+      expect(after).not.toContain(` ${word} `);
+    }
+    vi.unstubAllGlobals();
+  });
+
+  it("Page reloaded", async () => {
+    await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
+    vi.resetModules();
+    const reloaded = await import("../recovery-key");
+
+    expect((await reloaded.checkRecoverySecret("", KNOWN_KEY)).result).toBe(
+      "invalidWords",
+    );
+    expect(
+      (await reloaded.checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY)).result,
+    ).toBe("match");
+  });
+
+  it("Personal key locked or unlocked", async () => {
+    const personal = await generateIdentityKeyPair();
+    SecretStorage.cacheUnlocked(USER_ID, personal);
+
+    const whileLocking = checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
+    SecretStorage.lock();
+    expect((await whileLocking).result).toBe("match");
+    expect(SecretStorage.getCached(USER_ID)).toBeNull();
+
+    const whileUnlocking = checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
+    SecretStorage.cacheUnlocked(USER_ID, personal);
+    expect((await whileUnlocking).result).toBe("match");
+    expect(SecretStorage.getCached(USER_ID)).toEqual(personal);
+    SecretStorage.lock();
   });
 });
 
@@ -206,7 +458,12 @@ describe("The recovery key module stays apart from the personal key stores", () 
     const imports = Array.from(source.matchAll(/from\s+"([^"]+)"/g), (m) => m[1]);
 
     expect(imports.length).toBeGreaterThan(0);
-    for (const banned of ["secret-storage", "device-unlock-store", "passkey-unlock"]) {
+    for (const banned of [
+      "secret-storage",
+      "device-unlock-store",
+      "passkey-unlock",
+      "/api",
+    ]) {
       expect(imports.filter((path) => path.includes(banned))).toEqual([]);
     }
   });

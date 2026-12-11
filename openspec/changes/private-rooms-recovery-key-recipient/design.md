@@ -531,6 +531,10 @@ holds; whoever archives it drops that section first.
   `encrypted-file-ui`): 263 passed. SDK (`__tests__/e2e/private`): 54
   passed, 7 skipped, the seven `test.fixme` cases of its specs. No spec was
   edited and no screenshot regenerated.
+- Task 5.4, 2026-12-11, branch at `adf3f772085`: `pnpm test:pre-push:no-cache`
+  green (common, openspec, and tsc, lint and unit tests of the six packages
+  with the Nx cache skipped), and `openspec validate --all --strict` 65 of
+  65 valid.
 
 ## Open Questions
 

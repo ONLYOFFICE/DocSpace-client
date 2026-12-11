@@ -40,6 +40,23 @@ import type { RequestLog } from "../privacyroom";
 import { LATIN_NUMBERING_SYSTEM } from "../../../utils/latin-digits";
 import { getFilesSettings } from "./filesSettings";
 
+/** RecoveryKeyManager.IsWrapOf: a version 3 wrap of 102 bytes made by `makerId`. */
+const isRecoveryKeyWrapOf = (value: string, makerId: string) => {
+  let bytes: string;
+  try {
+    bytes = atob(value);
+  } catch {
+    return false;
+  }
+  if (bytes.length !== 102 || btoa(bytes) !== value || bytes.charCodeAt(4) !== 3) {
+    return false;
+  }
+  const maker = Array.from(bytes.slice(38, 54), (c) =>
+    c.charCodeAt(0).toString(16).padStart(2, "0"),
+  ).join("");
+  return maker === makerId.replace(/-/g, "").toLowerCase();
+};
+
 export type EncryptedFileKey = {
   userId: string;
   publicKeyId: string;
@@ -147,6 +164,16 @@ export type EncryptedFilesHandlerHandle = {
   revokeFileKeys: (userIds: string[]) => void;
   /** Answers as another signed-in user until `reset`. */
   setCurrentUserId: (userId: string) => void;
+  /**
+   * The recovery key of the portal (RecoveryKeyManager.GetAsync); null when
+   * it has none. A key write treats an entry for its id by its own rules.
+   */
+  setRecoveryKey: (key: { id: string; state: string } | null) => void;
+  /**
+   * Whether the caller may create in the room (FileSecurity.CanCreateAsync
+   * on the parent room); a key write answers 403 without it. True until set.
+   */
+  setCallerMayCreate: (mayCreate: boolean) => void;
   /**
    * The bytes a new upload may take (the room's free space); a session for a
    * larger file is refused as the server refuses it. Null lifts the limit.
@@ -609,6 +636,8 @@ export const encryptedFilesHandlers = (
   const links = new Map<string, number[]>();
   let accessManagers: Set<string> | null = null;
   let ownerChangers: Set<string> | null = null;
+  let recoveryKey: { id: string; state: string } | null = null;
+  let callerMayCreate = true;
   /** files_file_keys.create_on: set when the row is written. */
   const keyCreatedOn = (fileId: number, userId: string) => {
     const key = `${fileId}:${userId}`;
@@ -727,6 +756,12 @@ export const encryptedFilesHandlers = (
     setCurrentUserId: (userId) => {
       currentUserId = userId;
     },
+    setRecoveryKey: (key) => {
+      recoveryKey = key;
+    },
+    setCallerMayCreate: (mayCreate) => {
+      callerMayCreate = mayCreate;
+    },
     setFreeSpace: (bytes) => {
       freeSpace = bytes;
     },
@@ -741,6 +776,8 @@ export const encryptedFilesHandlers = (
       links.clear();
       accessManagers = null;
       ownerChangers = null;
+      recoveryKey = null;
+      callerMayCreate = true;
       requests.length = 0;
       roomUserKeys = [];
       nextFileId = 1000;
@@ -984,8 +1021,18 @@ export const encryptedFilesHandlers = (
      * the file is a recipient too, under its id
      * (FileStorageService.GetCoveringLinksAsync); a link that does not cover
      * it is skipped as a user who cannot read is. A missing file is an
-     * InvalidOperationException, so 403. The caller's own read, private-room
-     * and create-right checks are not modelled here.
+     * InvalidOperationException, so 403. The caller's own read and
+     * private-room checks are not modelled here; the create right is
+     * (`setCallerMayCreate`, 403).
+     *
+     * An entry for the active recovery key (`setRecoveryKey`) is decided
+     * apart (../server at 40671cb406): every such entry must be canonical
+     * base64 of 102 bytes with version byte 3 and the caller's id at bytes 38
+     * to 53 (RecoveryKeyManager.IsWrapOf), or the whole request answers 400
+     * before anything is stored; the last one is then inserted only when the
+     * file has none (FileDao.AddFileKeyIfAbsentAsync), and otherwise its id
+     * is answered in `alreadyWrittenUserIds`. The id of a key that is not
+     * active is a recipient who cannot read the file, so skipped.
      */
     http.put(
       `${apiBase}/files/:fileId(\\d+)/access`,
@@ -1001,15 +1048,41 @@ export const encryptedFilesHandlers = (
         if (!Array.isArray(body)) {
           return errorResponse(400, "The keys must be sent as an array");
         }
-        const keys = body as EncryptedFileKey[];
         const f = files.get(fileId);
         if (!f) return errorResponse(403, `file ${fileId} not found`);
+        if (!callerMayCreate) {
+          return errorResponse(
+            403,
+            "You don't have enough permission to perform the operation",
+          );
+        }
+        const activeKeyId =
+          recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
+        const forRecoveryKey = (k: EncryptedFileKey) =>
+          String(k.userId).toLowerCase() === activeKeyId;
+        const recoveryEntries = (body as EncryptedFileKey[]).filter(
+          forRecoveryKey,
+        );
+        if (
+          recoveryEntries.some(
+            (k) => !isRecoveryKeyWrapOf(k.privateKeyEnc, currentUserId),
+          )
+        ) {
+          return errorResponse(
+            400,
+            "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
+          );
+        }
+        const keys = (body as EncryptedFileKey[]).filter(
+          (k) => !forRecoveryKey(k),
+        );
         const refused = (k: EncryptedFileKey) => {
           const id = String(k.userId);
           const covered = links.get(id);
           return covered
             ? covered.indexOf(fileId) === -1
-            : unreadableUsers.has(id);
+            : unreadableUsers.has(id) ||
+                id.toLowerCase() === recoveryKey?.id.toLowerCase();
         };
         const accepted = keys.filter((k) => !refused(k));
         const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
@@ -1033,7 +1106,16 @@ export const encryptedFilesHandlers = (
           ];
           listed.forEach((uid) => createdOn.delete(`${fileId}:${uid}`));
         }
-        return okResponse({ skippedUserIds });
+        const alreadyWrittenUserIds: string[] = [];
+        const recoveryEntry = recoveryEntries[recoveryEntries.length - 1];
+        if (recoveryEntry) {
+          if (f.fileKeys.some(forRecoveryKey)) {
+            alreadyWrittenUserIds.push(String(recoveryEntry.userId));
+          } else {
+            f.fileKeys = [...f.fileKeys, recoveryEntry];
+          }
+        }
+        return okResponse({ skippedUserIds, alreadyWrittenUserIds });
       },
     ),
 

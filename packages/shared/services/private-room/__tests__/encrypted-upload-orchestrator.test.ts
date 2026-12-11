@@ -1361,8 +1361,8 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       { id: "b-1", userId: "bob", publicKey: pk("b"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
     ] as never);
     vi.mocked(setFileEncryptionKeys)
-      .mockResolvedValueOnce({ skippedUserIds: [] })
-      .mockResolvedValueOnce({ skippedUserIds: ["bob"] });
+      .mockResolvedValueOnce({ skippedUserIds: [], alreadyWrittenUserIds: [] })
+      .mockResolvedValueOnce({ skippedUserIds: ["bob"], alreadyWrittenUserIds: [] });
 
     const { results } = await upload();
 

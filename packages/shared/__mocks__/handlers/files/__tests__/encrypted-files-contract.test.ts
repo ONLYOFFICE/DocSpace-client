@@ -56,6 +56,8 @@ import {
 } from "../encryptedFiles";
 import { privateRoomListHandler } from "../privateRoomList";
 import { BASE_URL, API_PREFIX } from "../../../e2e/utils";
+import { wrapDEK, wrapDekForRecoveryKey } from "../../../../services/encryption/hpke";
+import { generateIdentityKeyPair } from "../../../../services/encryption/identity";
 
 const PORT = "3200";
 const ROOM_ID = 9100;
@@ -241,7 +243,10 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
     });
 
     expect(res.status).toBe(200);
-    expect((await res.json()).response).toEqual({ skippedUserIds: [] });
+    expect((await res.json()).response).toEqual({
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+    });
     expect(handle.current!.getFile(2).fileKeys).toEqual(newKeys);
   });
 
@@ -271,6 +276,7 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
       expect(res.status).toBe(200);
       expect((await res.json()).response).toEqual({
         skippedUserIds: [STRANGER_ID],
+        alreadyWrittenUserIds: [],
       });
       expect(handle.current!.getFile(6).fileKeys).toEqual([
         { userId: ALICE_ID, publicKeyId: `${ALICE_ID}-pk`, privateKeyEnc: "wrap" },
@@ -303,6 +309,7 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
     expect(res.status).toBe(200);
     expect((await res.json()).response).toEqual({
       skippedUserIds: [STRANGER_ID],
+      alreadyWrittenUserIds: [],
     });
     expect(handle.current!.getFile(7).fileKeys).toEqual([
       { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "a" },
@@ -360,6 +367,179 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
 
     expect(res.status).toBe(400);
     expect(handle.current!.getFile(3).fileKeys).toEqual([]);
+  });
+});
+
+describe("encryptedFiles mock — the entry of the recovery key (mirrors FileStorageService.SetEncryptionInfoAsync, RecoveryKeyManager.IsWrapOf)", () => {
+  const KEY_ID = "44444444-4444-4444-8444-444444444444";
+  const member = (userId: string, wrap = `wrap-${userId}`) => ({
+    userId,
+    publicKeyId: `${userId}-pk`,
+    privateKeyEnc: wrap,
+  });
+  const recoveryEntry = (privateKeyEnc: string) => ({
+    userId: KEY_ID,
+    publicKeyId: KEY_ID,
+    privateKeyEnc,
+  });
+  /** A version 3 wrap for the recovery key, made in the name of `makerUserId`. */
+  const version3 = async (makerUserId = ALICE_ID) =>
+    wrapDekForRecoveryKey({
+      dek: new Uint8Array(32).fill(9),
+      makerUserId,
+      recoveryPublicKey: (await generateIdentityKeyPair()).publicKey,
+      recoveryKeyId: KEY_ID,
+      fileId: 40,
+    });
+  const put = async (keys: unknown[]) => {
+    const res = await fetch(FILE_ACCESS_URL(40), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(keys),
+    });
+    return { status: res.status, body: await res.json() };
+  };
+  const stored = () => handle.current!.getFile(40).fileKeys;
+
+  beforeEach(() => {
+    handle.current!.setFiles([
+      { id: 40, title: "r.docx", encrypted: true, fileKeys: [] },
+    ]);
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+  });
+
+  it("First entry for the recovery key", async () => {
+    const wrap = await version3();
+    const { status, body } = await put([
+      member(ALICE_ID),
+      member(BOB_ID),
+      recoveryEntry(wrap),
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+    });
+    expect(stored()).toEqual([
+      member(ALICE_ID),
+      member(BOB_ID),
+      recoveryEntry(wrap),
+    ]);
+  });
+
+  it("Entry already stored", async () => {
+    const first = await version3();
+    await put([recoveryEntry(first)]);
+
+    const { status, body } = await put([
+      member(BOB_ID, "new-bob"),
+      recoveryEntry(await version3()),
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [KEY_ID],
+    });
+    expect(stored()).toEqual([recoveryEntry(first), member(BOB_ID, "new-bob")]);
+  });
+
+  it("Two writes at once", async () => {
+    const answers = await Promise.all([
+      put([recoveryEntry(await version3())]),
+      put([recoveryEntry(await version3())]),
+    ]);
+
+    expect(answers.map((a) => a.status)).toEqual([200, 200]);
+    expect(
+      answers.map((a) => a.body.response.alreadyWrittenUserIds).flat(),
+    ).toEqual([KEY_ID]);
+    expect(stored().filter((k) => k.userId === KEY_ID)).toHaveLength(1);
+  });
+
+  it("Value that is no version 3 wrap", async () => {
+    const recipient = await generateIdentityKeyPair();
+    const version2 = await wrapDEK({
+      dek: new Uint8Array(32).fill(9),
+      senderPrivateKey: recipient.privateKey,
+      senderPublicKey: recipient.publicKey,
+      senderUserId: ALICE_ID,
+      recipientPublicKey: recipient.publicKey,
+      recipientUserId: KEY_ID,
+      fileId: 40,
+    });
+    const short = btoa(atob(await version3()).slice(0, 101));
+
+    for (const value of [version2, short, "not base64!"]) {
+      const { status } = await put([member(ALICE_ID), recoveryEntry(value)]);
+      expect(status).toBe(400);
+    }
+    expect(stored()).toEqual([]);
+  });
+
+  it("Wrap that names another maker", async () => {
+    const { status } = await put([
+      member(ALICE_ID),
+      recoveryEntry(await version3(BOB_ID)),
+    ]);
+
+    expect(status).toBe(400);
+    expect(stored()).toEqual([]);
+  });
+
+  it("No active recovery key", async () => {
+    const wrap = await version3();
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "disabling" });
+    const notActive = await put([member(ALICE_ID), recoveryEntry(wrap)]);
+
+    handle.current!.setRecoveryKey(null);
+    // Without a key the id names nobody, a recipient who cannot read the file.
+    handle.current!.setUnreadableUsers([KEY_ID]);
+    const none = await put([member(BOB_ID), recoveryEntry(wrap)]);
+
+    for (const { status, body } of [notActive, none]) {
+      expect(status).toBe(200);
+      expect(body.response).toEqual({
+        skippedUserIds: [KEY_ID],
+        alreadyWrittenUserIds: [],
+      });
+    }
+    expect(stored()).toEqual([member(ALICE_ID), member(BOB_ID)]);
+  });
+
+  it("Caller without create rights", async () => {
+    handle.current!.setCallerMayCreate(false);
+
+    const { status } = await put([recoveryEntry(await version3())]);
+
+    expect(status).toBe(403);
+    expect(stored()).toEqual([]);
+  });
+
+  it("Write that names members and links only", async () => {
+    handle.current!.setFileKeys(40, [member(ALICE_ID, "old")]);
+
+    const { body } = await put([member(ALICE_ID, "new")]);
+
+    expect(body.response.alreadyWrittenUserIds).toEqual([]);
+    expect(stored()).toEqual([member(ALICE_ID, "new")]);
+  });
+
+  it("Write that names the recovery key", async () => {
+    const first = await version3();
+    handle.current!.setFileKeys(40, [
+      member(ALICE_ID, "old"),
+      recoveryEntry(first),
+    ]);
+
+    const { body } = await put([
+      member(ALICE_ID, "new"),
+      recoveryEntry(await version3()),
+    ]);
+
+    expect(body.response.alreadyWrittenUserIds).toEqual([KEY_ID]);
+    expect(stored()).toEqual([recoveryEntry(first), member(ALICE_ID, "new")]);
   });
 });
 

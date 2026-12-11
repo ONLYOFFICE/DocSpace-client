@@ -150,6 +150,22 @@ that reads the settings again on the announcement can get the old answer
 from such an instance. Stage 1 makes no wrap on the strength of the key, so
 this matters first to the stage that does.
 
+The write for the recovery key landed at `40671cb406` (`ad333da3a1`,
+`3321804f7e`, `36b6362c57`), read in the source:
+`FileStorageService.SetEncryptionInfoAsync` keeps its checks of the caller
+(file, read, private room, create right), then takes out the entries for
+the active recovery key; each must pass `RecoveryKeyManager.IsWrapOf`
+(canonical base64 of 102 bytes, byte 4 equal to 3, the caller's id at bytes
+38 to 53 in the byte order of the UUID's text form), or the whole request
+answers 400 before anything is stored. The members' entries are stored as
+before, with `FileKeysSet` naming them only; the last entry for the key is
+then inserted through `FileDao.AddFileKeyIfAbsentAsync`, and a duplicate
+row puts the key's id in `alreadyWrittenUserIds`. A stored entry records
+`RecoveryKeyWrapsStored` once (`FilesController<T>.SetEncryptionInfoAsync`).
+Without an active key the id is checked as any recipient and skipped. The
+batch item's request schema is renamed `SetEncryptionInfoBatchItemRequest`;
+its JSON is unchanged.
+
 Every requirement of the `server-contract` delta traced to its symbol:
 "The files settings carry the recovery key of the portal" to
 `FilesSettingsDto.RecoveryKey`; "The portal owner creates the recovery key

@@ -1525,7 +1525,10 @@ export async function setFileEncryptionKeys(
     data: keys,
   })) as Partial<TFileKeysWritten> | undefined;
 
-  return { skippedUserIds: res?.skippedUserIds ?? [] };
+  return {
+    skippedUserIds: res?.skippedUserIds ?? [],
+    alreadyWrittenUserIds: res?.alreadyWrittenUserIds ?? [],
+  };
 }
 
 /**

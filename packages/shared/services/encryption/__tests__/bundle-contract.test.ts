@@ -135,7 +135,98 @@ const REQUIRED_EXPORTS = [
   "KeyNotFoundError",
 ] as const;
 
+// Every export of the library as built; a new export of any kind fails the
+// case below until this list is changed on purpose.
+const RECORDED_EXPORTS = [
+  "AES_KEY_SIZE_BYTES",
+  "ARGON2ID_DEFAULT_M_KIB",
+  "ARGON2ID_DEFAULT_P",
+  "ARGON2ID_DEFAULT_T",
+  "AuthenticationError",
+  "BUILD_COMMIT",
+  "CHUNKED_ENCRYPTION_THRESHOLD",
+  "CryptoError",
+  "DEFAULT_ARGON2_PARAMS",
+  "DSE3_CHUNK_PLAINTEXT_SIZE",
+  "DSE3_FILE_NONCE_SIZE",
+  "DSE3_FIXED_HEADER_SIZE",
+  "DSE3_FLAG_HAS_ENCRYPTED_NAME",
+  "DSE3_FLAG_IS_FORM",
+  "DecryptionError",
+  "EDITOR_CONTRACT_VERSION",
+  "ENCRYPTION_CONSTANTS",
+  "EncryptedCreateError",
+  "InvalidFormatError",
+  "InvalidPassphraseError",
+  "InvalidRecoveryPhraseError",
+  "KeyCheckUnavailableError",
+  "KeyNotFoundError",
+  "KeyReplacedError",
+  "LIBRARY_VERSION",
+  "NoAccessError",
+  "SUITE_X25519_HKDF_AES256GCM",
+  "UnsupportedSuiteError",
+  "UnsupportedVersionError",
+  "VERSION_DSE3_FILE",
+  "VERSION_HPKE_WRAP",
+  "VERSION_IDENTITY",
+  "WebCryptoUnavailableError",
+  "X25519_PRIVATE_KEY_SIZE",
+  "X25519_PUBLIC_KEY_SIZE",
+  "arrayBufferToBase64",
+  "backupPrivateKey",
+  "base64ToArrayBuffer",
+  "base64ToUint8Array",
+  "bytesToUuid",
+  "changePassphrase",
+  "decryptFile",
+  "decryptFileName",
+  "decryptPrivateKey",
+  "encryptFile",
+  "encryptFileName",
+  "encryptPrivateKey",
+  "estimateEncryptedSize",
+  "exportIdentityToBlob",
+  "exportKeyToFile",
+  "exportPublicKey",
+  "generateDEK",
+  "generateIdentityKeyPair",
+  "generateKeyPair",
+  "generateRecoveryMnemonic",
+  "getPublicKeyFingerprint",
+  "importIdentityFromFile",
+  "importKeyFromFile",
+  "importPublicKey",
+  "inspectWrap",
+  "isDSE3Format",
+  "normalizeMnemonic",
+  "parseDSE3Header",
+  "reEncryptPrivateKey",
+  "readEnvelopePublicKey",
+  "restorePrivateKey",
+  "serializeIdentity",
+  "serializeKeyPair",
+  "shouldUseChunkedEncryption",
+  "splitMnemonicForDisplay",
+  "unlockWithPassphrase",
+  "unlockWithRecoveryPhrase",
+  "unwrapDEK",
+  "uuidToBytes",
+  "validateMnemonic",
+  "wipeDek",
+  "wrapDEK",
+];
+
 describe("onlyoffice-crypto bundle contract", () => {
+  it("Library exports inspected", () => {
+    const exported = Object.keys(bundle).sort();
+    expect(exported).toEqual([...RECORDED_EXPORTS].sort());
+    expect(exported.filter((name) => /recovery.?key|v3/i.test(name))).toEqual(
+      [],
+    );
+    expect(bundle.VERSION_HPKE_WRAP).toBe(2);
+  });
+
   it("exports every symbol the editor integration relies on", () => {
     for (const name of REQUIRED_EXPORTS) {
       expect(

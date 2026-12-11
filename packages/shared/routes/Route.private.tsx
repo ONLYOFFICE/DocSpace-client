@@ -188,6 +188,10 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       "/portal-settings/management",
     );
     const isFileManagement = location.pathname.includes("file-management");
+    // shortcut: the former encryption tab address, redirected in 4.1; drop it with that redirect.
+    const isFormerEncryptionTab = location.pathname.includes(
+      "/profile/keys-management",
+    );
     const isManagement =
       location.pathname.includes("management") &&
       !location.pathname.includes("ad-management");
@@ -355,7 +359,12 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       );
     }
 
-    if (isManagement && !isPortalManagement && !isFileManagement) {
+    if (
+      isManagement &&
+      !isPortalManagement &&
+      !isFileManagement &&
+      !isFormerEncryptionTab
+    ) {
       if (isLoaded && !isAuthenticated) return <Navigate replace to="/" />;
       if ((user && !user?.isAdmin && !user?.isOwner) || limitedAccessSpace)
         return <Navigate replace to="/error/403" />;

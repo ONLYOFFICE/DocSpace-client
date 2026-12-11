@@ -46,6 +46,7 @@ import {
   privateRoomListHandler,
   roomListHandler,
   selfActivationStatusHandler,
+  selfByTypeHandler,
   settingsHandler,
   type PrivacyroomHandlerHandle,
   TypeSettings,
@@ -90,6 +91,26 @@ test.describe("Profile > Keys Management", () => {
     baseUrl,
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
+
+    await expect(page.getByTestId("encryption_tab")).toBeVisible({
+      timeout: 15000,
+    });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe("/profile/encryption");
+    expect(url.search).toBe("?from=bookmark");
+  });
+
+  test("Bookmark from before the change, opened by a user who is not an administrator", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      selfByTypeHandler(TEST_PORT, "regular"),
+      ...privacyroomKeysHandlers(TEST_PORT, { initial: [] }),
+    );
 
     await page.goto(`${baseUrl}/profile/keys-management?from=bookmark`);
 

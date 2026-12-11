@@ -48,6 +48,12 @@
   min-width: 0;
 }
 
+// The "(Me)" after a cut name does not shrink: without the room the header
+// cell keeps before its resize handle, it runs into the next column's text.
+.authorCell {
+  padding-inline-end: 16px;
+}
+
 .pluginLogo {
   width: 32px;
   height: 32px;

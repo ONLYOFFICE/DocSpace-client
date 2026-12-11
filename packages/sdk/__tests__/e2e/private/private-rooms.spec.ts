@@ -504,7 +504,7 @@ test.describe("(private) — rooms list & unlock", () => {
     // A press on an empty spot of the list drops the selection, so the panel
     // shows the room.
     const dropped = await page.evaluate(() => {
-      const body = document.querySelector("[role='grid']")?.closest(".scroll-body");
+      const body = document.querySelector("[role='table']")?.closest(".scroll-body");
       body?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
       return !!body;
     });

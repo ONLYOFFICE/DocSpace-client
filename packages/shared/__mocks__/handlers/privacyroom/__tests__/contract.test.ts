@@ -49,8 +49,10 @@ import { setupServer } from "../../../e2e/msw-compat";
 import {
   privacyroomKeysHandlers,
   privacyroomAccessHandlers,
+  recoveryKeyHandlers,
   type PrivacyroomHandlerHandle,
   type PrivacyroomAccessHandlerHandle,
+  type RecoveryKeyHandlerHandle,
 } from "../index";
 import { BASE_URL, API_PREFIX } from "../../../e2e/utils";
 import {
@@ -88,8 +90,13 @@ const memberKey = (userId: string) => ({
   cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
 });
 
+const recoveryHandle: { current: RecoveryKeyHandlerHandle | null } = {
+  current: null,
+};
+
 const server = setupServer(
   ...privacyroomKeysHandlers(PORT, { userId: CALLER, handle: keysHandle }),
+  ...recoveryKeyHandlers(PORT, { handle: recoveryHandle }),
   ...privacyroomAccessHandlers(PORT, { userId: CALLER, handle: accessHandle }),
   ...encryptedFilesHandlers(PORT, {
     roomId: FILES_ROOM_ID,
@@ -110,6 +117,8 @@ beforeEach(() => {
   keysHandle.current?.reset();
   accessHandle.current?.reset();
   filesHandle.current?.reset();
+  recoveryHandle.current?.reset();
+  server.resetHandlers();
 });
 
 type KeyBody = { id?: string; publicKey?: string; privateKeyEnc?: string };
@@ -481,5 +490,83 @@ describe("privacyroom mock - the recovery key is never listed", () => {
       await fetch(`${api}/privacyroom/${FILES_ROOM_ID}/access/missing`)
     ).json()) as { response: Array<{ userId: string; fileIds: number[] }> };
     expect(body.response).toEqual([{ userId: BOB, fileIds: [702] }]);
+  });
+});
+
+describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)", () => {
+  const URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const PUBLIC_KEY = btoa("k".repeat(32));
+  const create = async (body: unknown) => {
+    const res = await fetch(URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: Record<string, unknown>;
+        error?: { message: string };
+        statusCode: number;
+      },
+    };
+  };
+
+  it("Owner creates the key", async () => {
+    const { status, body } = await create({ publicKey: PUBLIC_KEY });
+
+    expect(status).toBe(201);
+    expect(body.statusCode).toBe(201);
+    expect(body.response).toEqual({
+      id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      publicKey: PUBLIC_KEY,
+      state: "active",
+    });
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(body.response);
+  });
+
+  it("Recovery key registered", async () => {
+    const { body } = await create({ publicKey: PUBLIC_KEY });
+
+    // The id, the public key and the state; no private key, file key or wrap.
+    expect(Object.keys(body.response!).sort()).toEqual([
+      "id",
+      "publicKey",
+      "state",
+    ]);
+  });
+
+  it("Key already exists", async () => {
+    const first = (await create({ publicKey: PUBLIC_KEY })).body.response;
+    const second = await create({ publicKey: btoa("x".repeat(32)) });
+
+    expect(second.status).toBe(409);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+  });
+
+  it("Not the owner", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isOwner: false }));
+
+    expect((await create({ publicKey: PUBLIC_KEY })).status).toBe(403);
+  });
+
+  it("SaaS", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
+
+    expect((await create({ publicKey: PUBLIC_KEY })).status).toBe(403);
+  });
+
+  it("Public key of another length", async () => {
+    for (const publicKey of [
+      btoa("k".repeat(31)),
+      btoa("k".repeat(33)),
+      `${PUBLIC_KEY} `,
+      "not base64!",
+      "",
+      undefined,
+    ]) {
+      expect((await create({ publicKey })).status).toBe(400);
+    }
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
   });
 });

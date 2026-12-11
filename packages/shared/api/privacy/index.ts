@@ -35,7 +35,7 @@
 
 import { ShareAccessRights, ShareLinkType } from "../../enums";
 import { request } from "../client";
-import type { TFileLink } from "../files/types";
+import type { TFileLink, TRecoveryKey } from "../files/types";
 import type { TValidateShareRoom } from "../rooms/types";
 import type {
   TPrivateLinkRequest,
@@ -65,6 +65,15 @@ export async function updateEncryptionKeys(data: TPrivacyRoomRequest) {
   })) as TEncryptionKeyPair[];
 
   return res ?? [];
+}
+
+/** Registers the public half of the portal's recovery key (createRecoveryKey). */
+export async function createRecoveryKey(publicKey: string) {
+  return (await request({
+    method: "post",
+    url: "privacyroom/recoveryKey",
+    data: { publicKey },
+  })) as TRecoveryKey;
 }
 
 export async function getEncryptionKeys() {

@@ -136,6 +136,20 @@ shapes are on the branch; their logic is not: the server's tasks of groups
 | Batch read | `FilesControllerCommon.GetOwnEncryptionInfoBatch`, `POST api/2.0/files/access/own`, body `GetOwnEncryptionInfoBatchRequestDto { FileIds: List<int> }`, answer `OwnFileKeysBatchDto { FileId, FileKeys?, Error? }`, `FileKeys` in the shape of `FileKeysDto`; a file named twice gets one item; documented 400 as the write. Today: 403 when not self-hosted, else `[]` |
 | Refusal of an item | `FileKeysBatchErrorDto { StatusCode: int, Message: string }` (`products/ASC.Files/Server/ApiModels/ResponseDto/FileKeysBatchDto.cs`) |
 
+The logic of the creation and of the settings field landed at
+`1863179365` (`406da17c0d`, `a29f4f6308`, `8a34f55644`), read in the
+source: `RecoveryKeyManager.CreateAsync` answers 403 on SaaS and to anybody
+but the portal owner, then 400 unless `publicKey` is canonical base64 of
+exactly 32 bytes (`IsCanonicalBase64Of`), then 409 while the portal has a
+key, under a lock; it issues a random id that no user, group, share, link
+or file-key row holds, records `RecoveryKeyCreated` and sends
+`s:change-recovery-key`. `FilesSettingsDtoConverter` reports the key to a
+signed-in caller only. Another instance of the files service may serve the
+settings without a new key for up to 5 minutes, its settings cache; a page
+that reads the settings again on the announcement can get the old answer
+from such an instance. Stage 1 makes no wrap on the strength of the key, so
+this matters first to the stage that does.
+
 Every requirement of the `server-contract` delta traced to its symbol:
 "The files settings carry the recovery key of the portal" to
 `FilesSettingsDto.RecoveryKey`; "The portal owner creates the recovery key

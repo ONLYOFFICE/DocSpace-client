@@ -52,6 +52,7 @@ import { http } from "msw";
 
 import { BASE_URL, API_PREFIX } from "../../e2e/utils";
 import type { TEncryptionKeyPair } from "../../../api/privacy/types";
+import type { TRecoveryKey } from "../../../api/files/types";
 
 /** The server's default `EncryptionKeyDto.CryptoEngineId`. */
 const DEFAULT_CRYPTO_ENGINE_ID = "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}";
@@ -467,6 +468,94 @@ export const privacyroomAccessHandlers = (
         return okResponse(answer);
       },
     ),
+  ];
+};
+
+export type RecoveryKeyHandlerHandle = {
+  /** The key the mock server holds; give it to `filesSettingsHandler` for the settings. */
+  getRecoveryKey: () => TRecoveryKey | null;
+  getRequests: () => RequestLog[];
+  reset: () => void;
+};
+
+export type RecoveryKeyHandlersOptions = {
+  /** The caller owns the portal; true when left out. */
+  isOwner?: boolean;
+  /** A SaaS portal, where the key does not exist. */
+  isSaas?: boolean;
+  /** A key the portal already has. */
+  existing?: TRecoveryKey;
+  handle?: { current: RecoveryKeyHandlerHandle | null };
+};
+
+/** RecoveryKeyManager.IsCanonicalBase64Of: exactly 32 bytes, encoded back to the same text. */
+const isCanonicalPublicKey = (value: unknown) => {
+  if (typeof value !== "string" || value === "") return false;
+  try {
+    const bytes = atob(value);
+    return bytes.length === 32 && btoa(bytes) === value;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Mirrors PrivacyRoomControllerCommon.CreateRecoveryKey ->
+ * RecoveryKeyManager.CreateAsync (HttpPost "recoveryKey", operationId
+ * createRecoveryKey, ../server at 1863179365): in the server's order, 403 on
+ * SaaS and for anybody but the portal owner, 400 for a public key that is not
+ * canonical base64 of 32 bytes (ArgumentException), 409 while the portal has a
+ * key; otherwise 201 with RecoveryKeyDto { id, publicKey, state: "active" }
+ * and an id the server issues.
+ */
+export const recoveryKeyHandlers = (
+  port: string,
+  opts: RecoveryKeyHandlersOptions = {},
+) => {
+  let key: TRecoveryKey | null = opts.existing ?? null;
+  const requests: RequestLog[] = [];
+  if (opts.handle) {
+    opts.handle.current = {
+      getRecoveryKey: () => key,
+      getRequests: () => [...requests],
+      reset: () => {
+        key = opts.existing ?? null;
+        requests.length = 0;
+      },
+    };
+  }
+
+  const url = `${BASE_URL}:${port}/${API_PREFIX}/privacyroom/recoveryKey`;
+
+  return [
+    http.post(url, async ({ request }) => {
+      const text = await request.text();
+      const body = (text ? JSON.parse(text) : null) as {
+        publicKey?: unknown;
+      } | null;
+      requests.push({ method: "POST", url, body });
+      if (opts.isSaas || opts.isOwner === false) {
+        return errorResponse(
+          403,
+          "You don't have enough permission to perform the operation",
+        );
+      }
+      if (!isCanonicalPublicKey(body?.publicKey)) {
+        return errorResponse(
+          400,
+          "Value does not fall within the expected range. (Parameter 'publicKey')",
+        );
+      }
+      if (key) {
+        return errorResponse(409, "The portal already has a recovery key");
+      }
+      key = {
+        id: crypto.randomUUID(),
+        publicKey: body!.publicKey as string,
+        state: "active",
+      };
+      return okResponse(key, 201);
+    }),
   ];
 };
 

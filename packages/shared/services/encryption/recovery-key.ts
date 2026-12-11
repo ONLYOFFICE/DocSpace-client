@@ -40,10 +40,11 @@ import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 import { expand, extract } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
+import { createRecoveryKey as registerRecoveryKey } from "../../api/privacy";
 import { getPublicKeyFingerprint } from "./identity";
 import { generateRecoveryMnemonic, mnemonicToEntropy } from "./recovery";
 import { InvalidRecoverySecretError } from "./recovery-key-errors";
-import { base64ToUint8Array, utf8 } from "./utils";
+import { arrayBufferToBase64, base64ToUint8Array, utf8 } from "./utils";
 
 /** Scheme version 1, named in its label; a new scheme means a new key. */
 const RECOVERY_KEY_INFO = "docspace-recovery-key-v1";
@@ -81,16 +82,21 @@ async function deriveRecoveryPublicKey(
 }
 
 /**
- * Creates a recovery key: new words and the public key they derive. Takes no
- * words: a key is never made from words a caller supplies.
- * Spec: encryption-core, "The recovery secret is 24 generated words"
+ * Creates the recovery key of the portal: new words, and only the public key
+ * they derive sent to the server. Returns the words, the id the server issued
+ * and the fingerprint once. Takes no words: a key is never made from words a
+ * caller supplies.
+ * Spec: encryption-core, "Only the public half of the recovery key leaves the browser"
  */
 export async function createRecoveryKey(): Promise<{
   words: string;
-  publicKey: Uint8Array;
+  id: string;
+  fingerprint: string;
 }> {
   const words = await generateRecoveryMnemonic();
-  return { words, publicKey: await deriveRecoveryPublicKey(words) };
+  const publicKey = arrayBufferToBase64(await deriveRecoveryPublicKey(words));
+  const { id } = await registerRecoveryKey(publicKey);
+  return { words, id, fingerprint: await getPublicKeyFingerprint(publicKey) };
 }
 
 /** The recovery key the portal publishes, as the files settings give it. */

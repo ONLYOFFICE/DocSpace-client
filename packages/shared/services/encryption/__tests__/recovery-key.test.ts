@@ -49,7 +49,22 @@ import { mnemonicToEntropy, validateMnemonic } from "../recovery";
 import { persistDeviceUnlock } from "../device-unlock-store";
 import { generateIdentityKeyPair, getPublicKeyFingerprint } from "../identity";
 import { SecretStorage } from "../secret-storage";
-import { arrayBufferToBase64 } from "../utils";
+import { arrayBufferToBase64, base64ToUint8Array } from "../utils";
+
+// The creation request: answers 201 with the key, as createRecoveryKey does.
+const registerRecoveryKey = vi.hoisted(() =>
+  vi.fn(async (publicKey: string) => ({
+    id: "66666666-6666-4666-8666-666666666666",
+    publicKey,
+    state: "active",
+  })),
+);
+vi.mock("../../../api/privacy", () => ({
+  createRecoveryKey: registerRecoveryKey,
+}));
+/** The public key the last creation sent, as raw bytes. */
+const sentPublicKey = () =>
+  base64ToUint8Array(registerRecoveryKey.mock.calls.at(-1)![0]);
 
 // Entropy the next generation draws; null draws real random bytes.
 const nextEntropy = vi.hoisted(() => ({ value: null as Uint8Array | null }));
@@ -231,13 +246,58 @@ describe("The recovery secret is 24 generated words", () => {
       createRecoveryKey as unknown as (words: string) => ReturnType<typeof createRecoveryKey>
     )(KNOWN_WORDS);
     expect(made.words).not.toBe(KNOWN_WORDS);
-    expect(toHex(made.publicKey)).not.toBe(KNOWN_PUBLIC_KEY);
+    expect(toHex(sentPublicKey())).not.toBe(KNOWN_PUBLIC_KEY);
 
     // The only export that takes words is the check, which sends nothing.
     expect(Object.keys(recoveryKey).sort()).toEqual([
       "checkRecoverySecret",
       "createRecoveryKey",
     ]);
+  });
+});
+
+describe("Only the public half of the recovery key leaves the browser", () => {
+  it("Key registered", async () => {
+    const made = await createRecoveryKey();
+
+    expect(registerRecoveryKey).toHaveBeenCalledTimes(1);
+    // One argument: the public key, 32 bytes in base64; nothing else is sent.
+    expect(registerRecoveryKey.mock.calls[0]).toHaveLength(1);
+    const sent = registerRecoveryKey.mock.calls[0][0];
+    expect(base64ToUint8Array(sent)).toHaveLength(32);
+    expect(made).toEqual({
+      words: expect.any(String),
+      id: "66666666-6666-4666-8666-666666666666",
+      fingerprint: await getPublicKeyFingerprint(sent),
+    });
+    expect(
+      (await checkRecoverySecret(made.words, { id: made.id, publicKey: sent }))
+        .result,
+    ).toBe("match");
+  });
+
+  it("Registration refused", async () => {
+    const refusal = Object.assign(new Error("The portal already has a recovery key"), {
+      response: { status: 409 },
+    });
+    registerRecoveryKey.mockRejectedValueOnce(refusal);
+    const pairs: CryptoKeyPair[] = [];
+    const original = DhkemX25519HkdfSha256.prototype.deriveKeyPair;
+    vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair").mockImplementation(
+      async function (this: DhkemX25519HkdfSha256, ikm) {
+        const pair = await original.call(this, ikm);
+        pairs.push(pair);
+        return pair;
+      },
+    );
+
+    await expect(createRecoveryKey()).rejects.toBe(refusal);
+    expect(pairs).toHaveLength(1);
+    expect(
+      (pairs[0].privateKey as unknown as { key: Uint8Array }).key.every(
+        (byte) => byte === 0,
+      ),
+    ).toBe(true);
   });
 });
 
@@ -405,15 +465,16 @@ describe("The recovery private key lives for one operation", () => {
     expect(before).toContain(`docspace-passkey-unlock/passkey_unlock: [{"userId":"${USER_ID}"`);
 
     const made = await createRecoveryKey();
+    const madeKey = sentPublicKey();
     await checkRecoverySecret(made.words, {
       id: KEY_ID,
-      publicKey: arrayBufferToBase64(made.publicKey),
+      publicKey: arrayBufferToBase64(madeKey),
     });
     await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
 
     const after = await snapshotStorage();
     expect(after).toEqual(before);
-    for (const word of [...made.words.split(" "), toHex(made.publicKey)]) {
+    for (const word of [...made.words.split(" "), toHex(madeKey)]) {
       expect(after).not.toContain(` ${word} `);
     }
     vi.unstubAllGlobals();
@@ -462,9 +523,12 @@ describe("The recovery key module stays apart from the personal key stores", () 
       "secret-storage",
       "device-unlock-store",
       "passkey-unlock",
-      "/api",
     ]) {
       expect(imports.filter((path) => path.includes(banned))).toEqual([]);
     }
+    // The creation request is the only one the module can send.
+    expect(imports.filter((path) => path.includes("/api"))).toEqual([
+      "../../api/privacy",
+    ]);
   });
 });

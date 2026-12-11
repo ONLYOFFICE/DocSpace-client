@@ -6,7 +6,7 @@
 
 ## 2. Gate
 
-- [ ] 2.1 Run `OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. No product code, locale or E2E changes, so no other suite is run. Verify: every item passes
+- [x] 2.1 Run `OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. No product code, locale or E2E changes, so no other suite is run. Verify: every item passes
 
 ## Workflow follow-up
 

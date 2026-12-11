@@ -104,6 +104,7 @@ import type {
   IArticleWidgetItemClient,
   IProfileTabItemClient,
   IProfileFieldItemClient,
+  IInfoPanelWidgetItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -227,6 +228,8 @@ class PluginStore {
 
   profileFieldItems: Map<string, IProfileFieldItemClient> = new Map();
 
+  infoPanelWidgetItems: Map<string, IInfoPanelWidgetItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -340,6 +343,7 @@ class PluginStore {
       articleWidgetItems: observable.shallow,
       profileTabItems: observable.shallow,
       profileFieldItems: observable.shallow,
+      infoPanelWidgetItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -724,6 +728,7 @@ class PluginStore {
       updateArticleWidgetItem: this.updateArticleWidgetItem,
       updateProfileTabItems: this.updateProfileTabItems,
       updateProfileFieldItems: this.updateProfileFieldItems,
+      updateInfoPanelWidgetItems: this.updateInfoPanelWidgetItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -1411,6 +1416,10 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ProfileField)) {
       this.updateProfileFieldItems(name);
     }
+
+    if (scopes.includes(PluginScopes.InfoPanelWidget)) {
+      this.updateInfoPanelWidgetItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1463,6 +1472,14 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.ProfileField)) {
       this.deactivateProfileFieldItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.InfoPanelWidget)) {
+      this.removeMissingItems(
+        this.infoPanelWidgetItems,
+        plugin.name,
+        new Set(),
+      );
     }
   };
 
@@ -2551,19 +2568,28 @@ class PluginStore {
   };
 
   updateProfileTabItems = (name: string) => {
-    this.syncProfileItems(this.profileTabItems, name, (plugin) =>
+    this.syncAccessFilteredItems(this.profileTabItems, name, (plugin) =>
       plugin.getProfileTabItems?.(),
     );
   };
 
   updateProfileFieldItems = (name: string) => {
-    this.syncProfileItems(this.profileFieldItems, name, (plugin) =>
+    this.syncAccessFilteredItems(this.profileFieldItems, name, (plugin) =>
       plugin.getProfileFieldItems?.(),
     );
   };
 
-  private syncProfileItems = <
-    T extends IProfileTabItemClient | IProfileFieldItemClient,
+  updateInfoPanelWidgetItems = (name: string) => {
+    this.syncAccessFilteredItems(this.infoPanelWidgetItems, name, (plugin) =>
+      plugin.getInfoPanelWidgetItems?.(),
+    );
+  };
+
+  private syncAccessFilteredItems = <
+    T extends
+      | IProfileTabItemClient
+      | IProfileFieldItemClient
+      | IInfoPanelWidgetItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -2902,6 +2928,7 @@ class PluginStore {
         updateArticleWidgetItem: redraw(Actions.updateArticleWidgetItem),
         updateProfileTabItems: redraw(Actions.updateProfileTabItems),
         updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
+        updateInfoPanelWidgetItems: redraw(Actions.updateInfoPanelWidgetItems),
       },
       api: pluginApi,
       settings: {
@@ -3059,6 +3086,10 @@ class PluginStore {
 
   get profileFieldItemsList() {
     return listByPluginName(this.profileFieldItems);
+  }
+
+  get infoPanelWidgetItemsList() {
+    return listByPluginName(this.infoPanelWidgetItems);
   }
 }
 

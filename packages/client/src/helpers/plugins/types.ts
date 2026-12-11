@@ -58,6 +58,7 @@ import type {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  IInfoPanelWidgetItem,
   ISettings,
   IMessage,
   IPostMessage,
@@ -77,6 +78,7 @@ import type {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  IInfoPanelWidgetPlugin,
   IPlugin,
   IApiPlugin,
   ISettingsPlugin,
@@ -230,6 +232,10 @@ export interface IProfileFieldItemClient extends IProfileFieldItem {
   pluginName: string;
 }
 
+export interface IInfoPanelWidgetItemClient extends IInfoPanelWidgetItem {
+  pluginName: string;
+}
+
 export interface IMediaViewerClient extends IMediaViewer {
   pluginName: string;
 }
@@ -315,7 +321,8 @@ export type TPlugin = {
   Partial<IDashboardWidgetPlugin> &
   Partial<IArticleWidgetPlugin> &
   Partial<IProfileTabPlugin> &
-  Partial<IProfileFieldPlugin>;
+  Partial<IProfileFieldPlugin> &
+  Partial<IInfoPanelWidgetPlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -347,6 +354,7 @@ export interface TMessageActionsParams {
   updateArticleWidgetItem?: PluginStore["updateArticleWidgetItem"];
   updateProfileTabItems?: PluginStore["updateProfileTabItems"];
   updateProfileFieldItems?: PluginStore["updateProfileFieldItems"];
+  updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
   closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];

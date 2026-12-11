@@ -62,6 +62,7 @@ enum PluginScopes {
   ArticleWidget = "ArticleWidget",
   ProfileTab = "ProfileTab",
   ProfileField = "ProfileField",
+  InfoPanelWidget = "InfoPanelWidget",
 }
 
 export {

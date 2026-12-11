@@ -119,6 +119,42 @@ All new addresses start with `api/2.0/files/` or `api/2.0/privacyroom/`,
 which the nginx of `../buildtools` already routes to the files service, so
 that repository is not touched.
 
+### Server as it landed (task 4.1)
+
+`../server` at `18dce7ddf5` (2026-12-11), read through CodeGraph and in the
+source of the commits `eaf8b499a3`, `8e982f1eb7` and `62f1713e05`. The
+shapes are on the branch; their logic is not: the server's tasks of groups
+2 to 4 fill them in.
+
+| Subject | In code |
+|---|---|
+| Key in the files settings | `FilesSettingsDto.RecoveryKey`, type `RecoveryKeyDto { Id: Guid, PublicKey: string, State: RecoveryKeyState }` (`products/ASC.Files/Server/ApiModels/ResponseDto/RecoveryKeyDto.cs`). `RecoveryKeyState` serialises as the string `"active"`, its only value. No date field. Never set yet; the API omits null properties (`DynamicIgnoreResolver`, `WhenWritingNull`), so the field is absent |
+| Creation | `PrivacyRoomControllerCommon.CreateRecoveryKey`, `POST api/2.0/privacyroom/recoveryKey` (camelCase, not the draft's `recovery-key`), body `CreateRecoveryKeyRequestDto { PublicKey }`, 201 with `RecoveryKeyDto`; documented 400 (missing, not canonical base64, not 32 bytes), 403 (not the owner, not self-hosted), 409 (key exists). Today: 403 when not self-hosted, else 201 with `Guid.Empty` and nothing stored |
+| Announcement | `QuotaSocketManager.ChangeRecoveryKeyAsync(id, state)` posts `change-recovery-key`; `common/ASC.Socket.IO/app/hubs/files.js` emits `s:change-recovery-key` with `{ id, state }` to the room `{tenant}-quota`, the room of `s:change-private-room-links-settings`. Not called yet |
+| Answer of the write | `FileKeysWrittenDto.AlreadyWrittenUserIds: List<Guid>`, next to `SkippedUserIds`; `FilesController<T>.SetEncryptionInfoAsync` answers `[]` for it |
+| Batch write | `FilesControllerCommon.SetEncryptionInfoBatch`, `PUT api/2.0/files/access`, body `List<SetEncryptionInfoBatchItemRequestDto { FileId: int, Keys }>`, answer `FileKeysBatchWrittenDto { FileId, SkippedUserIds, AlreadyWrittenUserIds, Error? }`; documented 400 over 200 items, a file named twice or a non-numeric id, `[]` for `[]`. Today: 403 when not self-hosted, else `[]` |
+| Batch read | `FilesControllerCommon.GetOwnEncryptionInfoBatch`, `POST api/2.0/files/access/own`, body `GetOwnEncryptionInfoBatchRequestDto { FileIds: List<int> }`, answer `OwnFileKeysBatchDto { FileId, FileKeys?, Error? }`, `FileKeys` in the shape of `FileKeysDto`; a file named twice gets one item; documented 400 as the write. Today: 403 when not self-hosted, else `[]` |
+| Refusal of an item | `FileKeysBatchErrorDto { StatusCode: int, Message: string }` (`products/ASC.Files/Server/ApiModels/ResponseDto/FileKeysBatchDto.cs`) |
+
+Every requirement of the `server-contract` delta traced to its symbol:
+"The files settings carry the recovery key of the portal" to
+`FilesSettingsDto.RecoveryKey`; "The portal owner creates the recovery key
+from its public half" and "Recovery key registered" to
+`PrivacyRoomControllerCommon.CreateRecoveryKey`; "A change of the recovery
+key is announced to open pages" to `QuotaSocketManager.ChangeRecoveryKeyAsync`;
+"The entry of the recovery key is written once per file" and "File access
+entries write" to `FilesController<T>.SetEncryptionInfoAsync` with
+`FileKeysWrittenDto.AlreadyWrittenUserIds`; "File keys of several files are
+written in one request" to `FilesControllerCommon.SetEncryptionInfoBatch`;
+"The caller's own file keys of several files are read in one request" to
+`FilesControllerCommon.GetOwnEncryptionInfoBatch`; "The recovery key is not
+listed among the recipients of a room or a file" to the unchanged
+`PrivacyRoomControllerCommon` room actions and
+`SecurityController<T>.GetEncryptionAccess` (`file/{fileId}/publickeys`). Where the code is a shape without logic, the behaviour
+of the requirement is the server's decision of the same date
+(`../server/openspec/changes/private-rooms-recovery-key-recipient/design.md`,
+decisions 4, 5, 8 and 9) until its logic lands.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -417,23 +453,32 @@ producer needs work only if it writes file-key entries at all.
 Each is settled with the backend team or the owner of the plan before the
 task that depends on it; none changes the tasks that can start today.
 
-1. The names `recoveryKey`, `recovery-key`, `alreadyWrittenUserIds` and
-   `s:change-recovery-key`.
-2. What the server does with an entry for the recovery key that is not a
-   version 3 wrap: refuse the whole request or leave that entry out. The
-   delta says only that no such entry is stored.
-3. Whether every user gets `disableAt`, or the state only. Stage 1 does not
-   use it.
-4. The limit of files in a batch and the shape of the refusal of one file in
-   the batch answer.
-5. Whether the files settings answer of a visitor of an external link, which
-   the same action serves, leaves the recovery key out, as the delta asks.
-6. Which audit event, if any, a stored entry for the recovery key writes in
-   stage 1. If it differs from the event of a member's entry, the main
-   requirement "Audit log scope for private rooms" needs a MODIFIED delta
-   here; task 4.1 decides it from the code.
-7. Whether the announcement of a change reaches the pages over the same
-   socket room as the links setting does.
+1. Answered on 2026-12-11 from the code: `recoveryKey`,
+   `alreadyWrittenUserIds` and `s:change-recovery-key` as drafted; the
+   route is `privacyroom/recoveryKey`, camelCase as the server's routes are.
+2. Answered on 2026-12-11 by the server's decision 8: an entry for the
+   recovery key that is not a version 3 wrap of 102 bytes, or whose maker's
+   id is not the caller's, refuses the whole request with 400; in a batch,
+   the file's item gets `error` 400. Logic not landed yet.
+3. Answered on 2026-12-11 from the code: `state` only, no date field, in
+   stage 1.
+4. Answered on 2026-12-11 from the code: 200 files; the refusal of an item
+   is `error` with `statusCode` and `message`; an empty list answers an
+   empty list; a file named twice refuses a write and gives one item in a
+   read.
+5. Answered on 2026-12-11 by the server's decision 4 and the documentation
+   of `FilesSettingsDto.RecoveryKey`: a visitor of an external link who has
+   not signed in gets no field. Logic not landed yet.
+6. Answered on 2026-12-11 by the server's decision 9: the creation of the
+   key records `RecoveryKeyCreated`, and a request that stores the entry of
+   the recovery key for at least one file records one
+   `RecoveryKeyWrapsStored` with the number of files, outside the history of
+   the file; the recovery key is left out of the recipients of
+   `FileKeysSet`, which a request that stores nothing else does not send.
+   Not in code yet. The `server-contract` delta modifies "Audit log scope for
+   private rooms" accordingly.
+7. Answered on 2026-12-11 from the code: the announcement goes to the room
+   `{tenant}-quota`, the room of the links setting.
 8. Answered by the internal review of 2026-12-11: the maker's id of a
    version 3 wrap is bound into the key schedule (decision 2). The outside
    review is asked to confirm it.

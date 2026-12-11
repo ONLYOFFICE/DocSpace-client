@@ -22,7 +22,7 @@ The server SHALL include in the answer of the files settings request the recover
 - **THEN** the answer has no recovery key field
 
 ### Requirement: The portal owner creates the recovery key from its public half
-The server SHALL create the recovery key of a self-hosted portal on a request of its owner that carries a 32-byte X25519 public key, SHALL assign the key an id that names no user, group, link or stored file-key entry, and SHALL answer 201 with the key as the files settings carry it. It SHALL accept no private key and no secret. It SHALL answer 409 while the portal has a recovery key, 403 to anybody but the owner and on SaaS, and 400 for a public key of another length.
+The server SHALL create the recovery key of a self-hosted portal from a 32-byte X25519 public key sent by the portal owner, SHALL assign it an id that names no user, group, link or stored file-key entry, and SHALL answer 201 with the key as the files settings carry it. It SHALL take no private key and no secret, and SHALL create nothing on any other request.
 
 #### Scenario: Owner creates the key
 - **WHEN** the owner of a self-hosted portal without a recovery key sends a 32-byte public key
@@ -41,7 +41,7 @@ The server SHALL create the recovery key of a self-hosted portal on a request of
 - **THEN** the server answers 403
 
 #### Scenario: Public key of another length
-- **WHEN** the public key does not decode to 32 bytes
+- **WHEN** the public key is missing, is not canonical base64 or does not decode to 32 bytes
 - **THEN** the server answers 400 and creates nothing
 
 ### Requirement: A change of the recovery key is announced to open pages
@@ -53,7 +53,7 @@ The server SHALL announce the creation of the recovery key and every change of i
 - **AND** it reads the files settings again to get the public key
 
 ### Requirement: The entry of the recovery key is written once per file
-The server SHALL store a file-key entry whose recipient is the id of the active recovery key only when the file has none for that id, and SHALL leave a stored one unchanged without failing the request or the entries of the other recipients. It SHALL accept such an entry only as a 102-byte wrap of version 3 and refuse any other value. While the portal has no active recovery key, an entry for that id SHALL be skipped as an entry for an unknown recipient is.
+The server SHALL store the file-key entry of the active recovery key only when the file has none, and SHALL keep a stored one without failing the request or the entries of the other recipients. It SHALL accept that entry only as a version 3 wrap whose maker's id is the caller's. While the portal has no active recovery key, an entry for that id SHALL be skipped as one for an unknown recipient.
 
 #### Scenario: First entry for the recovery key
 - **WHEN** a room member with create rights writes entries for the members and one for the active recovery key of a file that has none
@@ -69,7 +69,11 @@ The server SHALL store a file-key entry whose recipient is the id of the active 
 
 #### Scenario: Value that is no version 3 wrap
 - **WHEN** the entry for the recovery key holds a version 2 wrap or a value that is not 102 bytes
-- **THEN** the server refuses it and stores no entry for the recovery key
+- **THEN** the server answers 400 and stores no entry, for the recovery key or for anybody else
+
+#### Scenario: Wrap that names another maker
+- **WHEN** the entry for the recovery key is a version 3 wrap whose maker's id is not the id of the caller
+- **THEN** the server answers 400 and stores no entry
 
 #### Scenario: No active recovery key
 - **WHEN** a write names the id of a recovery key that does not exist or is not active
@@ -80,7 +84,7 @@ The server SHALL store a file-key entry whose recipient is the id of the active 
 - **THEN** the server answers 403 and stores nothing
 
 ### Requirement: File keys of several files are written in one request
-The server SHALL take the file-key entries of several files with numeric ids in one request and apply to each file the checks and the rules of the write for one file. It SHALL answer 200 with one item per file that holds the skipped ids, the ids of entries already stored, or the reason this file was refused; a refused file SHALL NOT fail the others. A request over the limit of files SHALL be refused whole.
+The server SHALL take the file-key entries of several files with numeric ids in one request on a self-hosted portal, apply to each file the checks and the rules of the write for one file, and answer one item per file in the order sent: the skipped ids and the ids already stored, or the status code and the message of the refusal of that file. A refused file SHALL NOT fail the others.
 
 #### Scenario: Files of several rooms
 - **WHEN** a member writes entries for files of two private rooms in which the member can create
@@ -98,8 +102,20 @@ The server SHALL take the file-key entries of several files with numeric ids in 
 - **WHEN** the request names more files than the limit
 - **THEN** the server answers 400 and stores nothing
 
+#### Scenario: File named twice
+- **WHEN** the request names one file in two items
+- **THEN** the server answers 400 and stores nothing
+
+#### Scenario: Empty batch write
+- **WHEN** the request names no file
+- **THEN** the server answers 200 with an empty list
+
+#### Scenario: Batch write on SaaS
+- **WHEN** the request is sent on a SaaS portal
+- **THEN** the server answers 403 and stores nothing
+
 ### Requirement: The caller's own file keys of several files are read in one request
-The server SHALL answer a request that names several files with numeric ids with one item per file the caller can read, holding the wrapped file keys stored for the caller in the shape of the read for one file. It SHALL NOT return a wrap stored for another recipient, the recovery key included.
+The server SHALL answer a request on a self-hosted portal that names several files with numeric ids with one item per file: the wrapped file keys stored for the caller in the shape of the read for one file, or the refusal of a file the caller cannot read. It SHALL NOT return a wrap stored for another recipient, the recovery key included.
 
 #### Scenario: Own keys of several files
 - **WHEN** a member requests the keys of three files the member can read
@@ -108,6 +124,18 @@ The server SHALL answer a request that names several files with numeric ids with
 #### Scenario: File with an entry for the recovery key
 - **WHEN** one of the files has an entry for the recovery key
 - **THEN** that entry is not in the answer
+
+#### Scenario: File the caller cannot read
+- **WHEN** one of the files is unreadable to the caller
+- **THEN** its item carries the refusal and no keys, and the items of the other files hold their keys
+
+#### Scenario: File named twice in a read
+- **WHEN** the request names one file twice
+- **THEN** the answer has one item for it
+
+#### Scenario: Batch read on SaaS
+- **WHEN** the request is sent on a SaaS portal
+- **THEN** the server answers 403
 
 ### Requirement: The recovery key is not listed among the recipients of a room or a file
 The server SHALL NOT list the recovery key in the answer of the room member public keys, of the public keys of a file, or of the missing file keys of a room. Those answers SHALL keep their shape and their content, with or without a recovery key on the portal.
@@ -163,3 +191,26 @@ The server SHALL store the submitted entries of the listed users who can read th
 #### Scenario: Write that names the recovery key
 - **WHEN** a write carries an entry for the id of the recovery key
 - **THEN** that entry follows "The entry of the recovery key is written once per file" and the entries of the users are stored as before
+
+### Requirement: Audit log scope for private rooms
+The server SHALL write audit events for key envelope creation, update and deletion, for every stored file access-entry write (actor, file, the recipients whose entries were stored, the recovery key left out) and for every member revocation from a private room. It SHALL write one event when the recovery key is created, and one event per request that stored the entry of the recovery key for at least one file, with the actor and the number of files, outside the history of the file.
+
+#### Scenario: Key events logged
+- **WHEN** a user creates, replaces or deletes a key envelope
+- **THEN** a matching audit event is recorded
+
+#### Scenario: Access entries written
+- **WHEN** a client writes a file's access entries and the entry of at least one user or link is stored
+- **THEN** an audit event records the actor, the file and the stored recipients, and the recovery key is not among them
+
+#### Scenario: Member revoked
+- **WHEN** a member's access entries are removed from a room's files
+- **THEN** an audit event records the actor, the room and the revoked user
+
+#### Scenario: Recovery key created
+- **WHEN** the portal owner creates the recovery key
+- **THEN** an audit event records the creation and its actor
+
+#### Scenario: Entries of the recovery key stored
+- **WHEN** one request stores the entry of the recovery key for several files and nothing else
+- **THEN** one audit event records the actor and the number of files, no event of a file-key write is recorded, and the history of the files gains nothing

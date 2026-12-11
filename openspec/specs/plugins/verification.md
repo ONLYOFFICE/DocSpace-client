@@ -86,8 +86,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |
 | Card rows, filters, phone | `profile-field.spec.ts:116, 155, 171` | E2E-CONFIRMED |
-| **Info panel tabs** | | |
+| **Info panel tabs and widgets** | | |
 | Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
+| Widgets by item and file type, none where plugin tabs are not (several items, Trash, room template, agent, private item) | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:456, 464, 470, 479` | UNIT-CONFIRMED |
+| Widgets that name tabs shown only on those, a portal tab by its name and a plugin tab by its key | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:485` | UNIT-CONFIRMED |
+| Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
+| Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
+| Under the title, filtered by the open tab, scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3091-3093` | CODE-ONLY |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |

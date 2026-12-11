@@ -169,14 +169,27 @@ the Login tab.
 - **WHEN** a user opens the address of a plugin's profile tab
 - **THEN** the tab opens once the plugins have loaded
 
-### Requirement: Info panel tabs
+### Requirement: Info panel tabs and widgets
 
-A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen.
+A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen,
+and widgets under the title of such an item that scroll with its content, one under another by plugin name, on every
+tab or only on the tabs a widget names. A widget SHALL NOT be shown where plugin tabs are not: for several items, in
+the Trash, for a room template, an agent or a private item.
 
 #### Scenario: Image tab
 
 - **WHEN** a user opens the info panel of a document
 - **THEN** a plugin tab meant for images is not shown
+
+#### Scenario: Widget for rooms
+
+- **WHEN** a user opens the info panel of a room and then of a file
+- **THEN** a plugin widget meant for rooms is shown under the room's title and not for the file
+
+#### Scenario: Widget for some tabs
+
+- **WHEN** a user switches from the Details tab to the History tab of an item whose plugin widget names only Details
+- **THEN** the widget is shown on Details and not on History
 
 ### Requirement: Files and events a plugin handles
 

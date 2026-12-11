@@ -45,7 +45,8 @@ the file to change so the backend team can pick them up; nothing here is
 - Offboarding is specified for the B2B launch: a deactivation removes the
   user's file keys and is refused for the owner of a private room (task
   8.1, rewritten on 2026-11-16). Administrative (organisational) recovery
-  left this change that day for `private-rooms-admin-recovery`; SCIM is no
+  left this change that day; since 2026-12-11 it is stage 3 of the recovery
+  key of `private-rooms-recovery-key-recipient`. SCIM is no
   trigger, since `../server` has none.
 - The existing upload-session abort route is documented and used by the
   client when an encrypted upload is cancelled.
@@ -178,8 +179,9 @@ None.
    required for the B2B launch only.
 3. Recovery model for admin recovery: recovery-admin public key wrapping the
    user's private key (stashed design) versus key escrow. The spec assumes
-   the former. Moved on 2026-11-16 to `private-rooms-admin-recovery`, which
-   carries this decision and the ones it left open.
+   the former. Moved out of this change on 2026-11-16; since 2026-12-11 the
+   recovery key of `private-rooms-recovery-key-recipient` replaces this model, its stage 3
+   being the recovery.
 4. Revocation primitive (decided by the server on 2026-11-05): the server
    removes a user's wrapped file keys itself when the user leaves a private
    room, is removed from it, has the access cleared or has their personal

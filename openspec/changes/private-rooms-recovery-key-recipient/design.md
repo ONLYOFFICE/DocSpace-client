@@ -523,3 +523,9 @@ task that depends on it; none changes the tasks that can start today.
     before a recovery, so who wrote it must be on record.
 11. Whether the server refuses a public key equal to a former recovery key
     of the portal; it belongs to the stage that changes the key.
+12. Answered on 2026-12-11 by the owner (task 1.2): in the release gate,
+    stage 3 of the recovery key, the recovery itself, stands for the
+    administrative recovery of the removed change. `private-rooms-release-gate`
+    (proposal, criterion 4; task 1.7), `private-rooms-beta-release`
+    (release notes) and `private-rooms-server-hardening` (proposal, design,
+    tasks 8.1 and 8.2) name it so.

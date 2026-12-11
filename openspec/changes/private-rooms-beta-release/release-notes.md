@@ -178,7 +178,8 @@ Server (`private-rooms-server-hardening`): every backend task is merged
 into `release/v4.1.0`, the translations of the "Private room" and "Private
 folder" labels included (4.5). Open: the manual checks on a full stand
 (10.2). Still decisions, not tasks: recovery of a lost key by an
-organisation (`private-rooms-admin-recovery`; in the beta a lost passphrase
+organisation (stage 3 of the recovery key of
+`private-rooms-recovery-key-recipient`; in the beta a lost passphrase
 and recovery phrase cannot be made good by anybody), whether private rooms
 are limited by edition (decision 1), and the keys in the backup (see
 "Before users start").

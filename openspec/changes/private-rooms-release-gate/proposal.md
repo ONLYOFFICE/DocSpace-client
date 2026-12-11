@@ -60,7 +60,8 @@ The change MUST NOT be applied until all of the following hold:
      and the portal setting of prerequisite 8 is the availability control
      of this change);
    - if the launch scope is B2B: recovery and offboarding as well; since
-     2026-11-16 the recovery is `private-rooms-admin-recovery`, archived.
+     2026-12-11 (owner's decision) the recovery is stage 3 of the
+     recovery key that `private-rooms-recovery-key-recipient` opens, archived.
 5. External penetration test performed on the crypto core and the private
    room flows, with the summary published (stashed task #69). Where the
    release carries the recovery key of `private-rooms-recovery-key-recipient`,

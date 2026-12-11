@@ -706,7 +706,8 @@ The owner handed the open Backend tasks of this change to the backend team
 on 2026-11-16, in the same document as those of
 `private-rooms-server-followups`: tasks 4.5 (for the translators), 8.1,
 12.3, 12.8 and 16.1. The recovery administrator
-(`private-rooms-admin-recovery`) and the tasks of
+(since 2026-12-11 stage 3 of the recovery key of
+`private-rooms-recovery-key-recipient`) and the tasks of
 `private-rooms-editor-contract` were left out of it: the first waits for
 the decisions of the owner, the others for the Document Server team.
 `../server` was at `6fb6dfb17a` that day and held none of them. No reply
@@ -1045,9 +1046,9 @@ is recorded yet.
     is not deactivated before the room has an owner with keys.
     Alternative: remove the user from the private rooms as well. Rejected:
     a deactivation is often temporary, and the file keys are what gives
-    access. The recovery administrator of decision 5 left this change for
-    `private-rooms-admin-recovery` the same day, with its open question on
-    a quorum.
+    access. The recovery administrator of decision 5 left this change the same
+    day, with its open question on a quorum; since 2026-12-11 it is stage 3
+    of the recovery key of `private-rooms-recovery-key-recipient`.
 
 ## Risks / Trade-offs
 

@@ -56,6 +56,10 @@ wrapped for the key.
   page size of the report and the pauses, made before the pass is built.
 - Draft English texts for the notice, the two dialogs, the block and the
   Keys management block (design.md, "Draft texts").
+- The texts that say who can open the files of a private room get a second
+  wording that also names the holder of the organization's recovery key,
+  shown only on a portal with an active recovery key, in the client and in
+  the SDK; without a key every text stays byte for byte as it is.
 - A portal without a recovery key behaves as it does today: no new request,
   dialog or text. The editor and the page of a link visitor show nothing
   new and run no pass, with or without a key.
@@ -70,10 +74,10 @@ Out of scope, each owned by a later stage or by another repository:
   change of a key that already has wraps, and the check of stored wraps
   (stages 3 and 4). The service functions of this change have no caller in
   the interface until that page exists.
-- Legal review, translations and the rewording of the texts that exist
-  today for a portal with a recovery key (the stage of texts). They are a
-  condition of release; this change adds English drafts of the new texts
-  only.
+- Legal review and translations (the stage of texts). They are a condition
+  of release; this change adds English drafts only. The texts about the
+  user's own passphrase, recovery phrase and replaced key keep their one
+  wording until the stage that brings recovery.
 - The items of the server's first task group that change no shape the
   client reads. They are specified in the server's change of the same name.
 - The recovery key on SaaS, and any change in the desktop and mobile
@@ -128,6 +132,12 @@ None.
   files, the dialog and the block of a changed recovery key, and the block
   of Keys management. UI area: the Keys management tab of the profile and
   the file list of a private room; planned i18n keys `Common:RecoveryKey*`.
+- `private-rooms/room-membership` and `private-rooms/sidebar-section`: the
+  requirements that name a text about who can open the files, each with a
+  scenario for a portal with a recovery key. i18n keys
+  `Common:PrivateRoomPanelDescription`, `Common:PrivateRoomsListEmptyDescription`,
+  `Common:DashboardE2eRoomsDescription`, `Common:PrivateRoomsSectionNote`,
+  `Common:EncryptedRoomsNoKeyDescription`.
 - `private-rooms/sdk-surface`: the SDK follows the same trust without any
   interface and covers the open room only. UI area: the private route group of the SDK.
 - `private-rooms/server-contract`: the behaviour asked of the server.
@@ -174,6 +184,16 @@ the client, the requests of the pass for the open room:
   what the client of today sends gets the answers of today. The added
   refusals concern entries and public keys that client does not send.
 
+- `room-membership`, "Private badge in permanent settings";
+  `sdk-surface`, "Private room dialog explains the room";
+  `sidebar-section`, "Section empty state", "Apps catalog titles the E2E
+  rooms app Private", "Dashboard shows a card of private rooms", "Private
+  list says that its files are encrypted" and "An empty section invites a
+  user without a key to create one" (modified, a scenario pair added to
+  each): on a portal with a recovery key every user of the client and of
+  the SDK reads the second wording of the text in the same place; on a
+  portal without one the text is the former one.
+
 The editor and the page of a link visitor are not affected. No row of
 `openspec/deviations.md` is touched.
 
@@ -199,7 +219,9 @@ The editor and the page of a link visitor are not affected. No row of
   management tab. `packages/sdk`: the encryption shell of the private route
   group, with no new text.
 - `public/locales/en/Common.json` with its `.meta` comments: the new keys
-  of design.md. No existing key changes its text.
+  of design.md, the second wordings among them. No existing key changes
+  its text. The call sites of the seven reworded texts in
+  `packages/client`, `packages/sdk` and `packages/shared`.
 - New E2E specs for a portal with a recovery key; no edit of an existing
   spec or screenshot.
 - `packages/doceditor`, `packages/login` and `packages/management`: nothing

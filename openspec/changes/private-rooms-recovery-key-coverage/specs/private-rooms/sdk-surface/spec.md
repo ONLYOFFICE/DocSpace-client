@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: SDK shows nothing about the recovery key
-The SDK SHALL NOT show a notice, a dialog, a block or any text about the recovery key of the portal, with or without a key on the portal, and SHALL NOT offer a way to answer a question about it: the first-sight notice, the decision about existing files and the acceptance of a changed key belong to the client.
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the first-sight notice, the decision about existing files and the acceptance of a changed key belong to the client. The one text it changes is the wording of the texts it already shows about who can open the files, on a portal with a recovery key.
 
 #### Scenario: First sight in the SDK
 - **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
@@ -12,6 +12,10 @@ The SDK SHALL NOT show a notice, a dialog, a block or any text about the recover
 #### Scenario: Changed key met in the SDK
 - **WHEN** the recovery key differs from the user's pin and no record settles it
 - **THEN** the SDK shows no dialog and no block
+
+#### Scenario: Existing text in the SDK with a recovery key
+- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureBody or Common:PrivateRoomPanelDescription on a portal whose page settings carry an active recovery key
+- **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
 
 #### Scenario: SDK on a portal without a recovery key
 - **WHEN** the private pages of the SDK are opened on a portal without a recovery key
@@ -54,3 +58,20 @@ The SDK SHALL run the pass over existing files for the private room that is open
 #### Scenario: Client tab runs the pass
 - **WHEN** a tab of the client holds the lock of the pass
 - **THEN** the SDK sends no request of the pass
+
+## MODIFIED Requirements
+
+### Requirement: Private room dialog explains the room
+The SDK SHALL show Common:PrivateRoomPanelDescription under Common:PrivateRoomTitle in the private block of its create and edit room dialog, the text the client shows there. It SHALL NOT show a help link in that block.
+
+#### Scenario: Creating a private room
+- **WHEN** the SDK's create dialog of a private room is open
+- **THEN** the private block shows Common:PrivateRoomTitle and Common:PrivateRoomPanelDescription and no link
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:PrivateRoomPanelDescriptionWithRecoveryKey is shown in the place of Common:PrivateRoomPanelDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:PrivateRoomPanelDescription is shown, word for word as before this change

@@ -104,6 +104,20 @@ Read through CodeGraph on 2026-12-12, branch
   the user's own fingerprint. The blocks above the file list of a private
   room are `PrivateRoomLockedBlock.tsx` and `PrivateRoomReplacedKeyNotice.tsx`
   of `packages/client/src/pages/Home/Section/Body`.
+- The texts that say who can open or read the files of a private room,
+  found in `public/locales/en/Common.json` and at their call sites:
+  `EncryptedRoomsNoKeyDescription` (`EmptyEncryptedRoomsNoKey.tsx`),
+  `PrivateRoomDescription` (`EmptyViewContainer.helpers.tsx`, the section
+  header `pages/Home/Section/Header/index.js`, and the SDK's
+  `private-room-header/index.tsx`), `PrivateRoomsListEmptyDescription`
+  (`EmptyViewContainer.utils.tsx` and the shared
+  `empty-views/empty-private-rooms-list`), `PrivateRoomsSectionNote`
+  (`PrivateSectionNote.tsx`), `DashboardE2eRoomsDescription`
+  (`helpers/apps-catalog.tsx` and `pages/Dashboard/hooks/useModuleItems.tsx`),
+  `PrivateRoomPanelDescription` (the shared `room-type/RoomType.utils.ts`
+  and the SDK's `create-edit-room-dialog/index.tsx`) and
+  `PrivateRoomDisclosureBody` (the SDK's `private-shell/DisclosureBanner.tsx`).
+  Each is one literal `t()` call.
 - Private rooms are listed with `RoomSearchArea.PrivateRooms`
   (`packages/shared/enums/index.ts`) through `getRooms` of
   `packages/shared/api/rooms/index.ts`; a room carries `security.Create`
@@ -271,7 +285,7 @@ not touched.
    | none | names the settings key | trusted, pinned (`acceptKey`), decision of the record |
    | none | names another key | changed |
    | equals settings | names the settings key | trusted, decision of the record |
-   | equals settings | none, does not open, or names another key | trusted for new files; the decision counts as not given and the notice as not shown; the record is written anew |
+   | equals settings | none, does not open, or names another key | trusted for new files; the decision and the notice mark the device remembers count; the record is written anew from them |
    | differs | names the settings key and was written after the pin's `lastSeenAt` | trusted, pinned (`acceptKey`), decision of the record, no dialog |
    | differs | anything else | changed |
    | cannot be read or stored | any | unavailable: nothing is wrapped |
@@ -286,12 +300,17 @@ not touched.
    and runs no pass until a record written by the client settles the
    change (the sixth row).
 
-   The pin compares public keys in constant time (`keysEqual`), the record
-   also the id. After the user's own key is replaced
+   The device remembers, next to its pin, the decision about existing
+   files and the notice mark of the last record it opened or wrote: two
+   optional fields of the pin record under the constant name, which
+   `normalizeRecord` and the writers of `tofu-store.ts` have to keep. They
+   are read only when no record opens; an opened record always wins and
+   refreshes them. The pin compares public keys in constant time
+   (`keysEqual`), the record also the id. After the user's own key is replaced
    (`applyNewIdentity` keeps the pin store) the record no longer opens:
-   the recovery key stays trusted by the device's pin, the notice is shown
-   once more and the decision about existing files is asked again;
-   accepted.
+   the recovery key stays trusted by the device's pin, with the decision
+   and the notice mark the device remembers, and a new record is written
+   from them under the new key of the user.
 5. **The record: content and sealing.** The clear record is 59 bytes:
    byte 0 the record version `0x01`; byte 1 the decision about existing
    files, `0x00` not given, `0x01` allowed, `0x02` declined; byte 2 the
@@ -326,16 +345,21 @@ not touched.
    `GET privacyroom/recoveryKey/pin` and written with `PUT` only by the
    trust hook, so only with a key in the settings and an unlocked personal
    key, although the server serves the routes on any self-hosted portal.
-6. **The decision about existing files is the user's and carries over to
-   a changed key** (decided by the owner of the plan on 2026-12-12). It is
-   given once. When the user accepts a changed key in the change dialog,
-   the record for the new key is written with the decision the last opened
-   record held: a user who allowed is not asked again and the pass goes on
-   with the new key, a user who declined stays declined, and a user who
-   gave no decision is asked as before. The change dialog therefore says,
-   to a user who allowed, that trusting the new key also prepares the files
-   created earlier for recovery with it. When no record opened, the
-   decision counts as not given.
+6. **The decision about existing files is the user's, carries over to a
+   changed key, and is remembered by the device** (decided by the owner of
+   the plan on 2026-12-12). It is given once. When the user accepts a
+   changed key in the change dialog, the record for the new key is written
+   with the decision of the opened record or, when no record opens at that
+   moment, with the decision this device remembers next to its pin: a user
+   who allowed is not asked again and the pass goes on with the new key, a
+   user who declined stays declined. Only a device that holds no decision
+   at all, a new device on which no record opens, asks the question. The
+   change dialog therefore says, to a user who allowed, that trusting the
+   new key also prepares the files created earlier for recovery with it.
+   Accepted limit: a decision changed on another device reaches a device
+   only through the record, so a device on which no record opens acts on
+   the decision it remembers, which may be the earlier one, until a record
+   opens.
 7. **One hook decides, one client component shows, outside the encryption
    context.** A hook `useRecoveryKeyTrust` in `packages/shared` takes the
    published key and the user id and runs the decision of the table when
@@ -461,13 +485,32 @@ not touched.
     mock or type is written. The items of the server's first group that
     change no shape the client reads are specified in the server's change
     only.
+18. **Texts about who can open the files get a second wording, chosen by
+    the key in the settings.** Each text of "Client as it is" that says who
+    can open or read the files keeps its key and its value, and gets a
+    second key named after it with the ending `WithRecoveryKey`. Each call
+    site becomes two literal calls, `hasKey ? t("Common:…WithRecoveryKey") :
+    t("Common:…")`, with no computed key name. `hasKey` is the presence of
+    an active recovery key in the files settings the page already holds:
+    `FilesSettingsStore.activeRecoveryKey` in the client, the settings of
+    the rendered page in the SDK, a property in the shared components
+    (`RoomType.utils.ts`, `empty-private-rooms-list`). It does not wait for
+    trust or for an unlock: the wording describes the portal, not the
+    device. A call site whose page holds no files settings keeps the former
+    text and gets no request. The SDK shows the second wording wherever it
+    shows the first; this is the one text change it has. The texts about
+    the user's own passphrase, recovery phrase and replaced key
+    (`KeySetupNotStored`, `RecoveryKitWhatText`, `ResetEncryptionKeysHint`,
+    `ResetEncryptionKeysWarning`, `EncryptedFileKeyReplaced`,
+    `PrivateRoomReplacedKeyBar*`) keep their one wording in this stage and
+    are looked at again with the stage that brings recovery.
 
 ## Draft texts
 
 English drafts for `public/locales/en/Common.json`; all are new keys, and no
 existing key changes. The owner of the plan approved writing the drafts
 now; legal review and translations stay a condition of release and belong
-to the stage of texts. The SDK shows none of them. No text names a
+to the stage of texts. The SDK shows none of the keys of the first table. No text names a
 brand or a product; `{{sectionName}}` is given the value of
 `Common:KeysManagement`.
 
@@ -493,6 +536,19 @@ brand or a product; `{{sectionName}}` is given the value of
 | `RecoveryKeyBlockText` | Your organization can recover files of encrypted rooms with this key. Compare its fingerprint with the one your administrator gave you outside this site. |
 | `RecoveryKeyCoverageAllowed` | Existing files: recovery allowed |
 | `RecoveryKeyCoverageNotAllowed` | Existing files: recovery not allowed |
+
+Second wordings of existing texts (decision 18), shown only with an active
+recovery key in the files settings; the existing key and its value stay.
+
+| New key | Shown in the place of | Draft |
+|---|---|---|
+| `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | `EncryptedRoomsNoKeyDescription` | Files in encrypted rooms are encrypted on your device. You and the room members can open them, and so can whoever holds the recovery key of your organization. |
+| `PrivateRoomDisclosureBodyWithRecoveryKey` | `PrivateRoomDisclosureBody` | Encryption runs entirely in your browser. Files are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
+| `DashboardE2eRoomsDescriptionWithRecoveryKey` | `DashboardE2eRoomsDescription` | Encrypted rooms. Files are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
+| `PrivateRoomDescriptionWithRecoveryKey` | `PrivateRoomDescription` | Encrypted: room members and the holder of your organization's recovery key can read the files |
+| `PrivateRoomPanelDescriptionWithRecoveryKey` | `PrivateRoomPanelDescription` | A room for confidential files: files are encrypted on your device. Room members can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
+| `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | `PrivateRoomsListEmptyDescription` | Files in encrypted rooms are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
+| `PrivateRoomsSectionNoteWithRecoveryKey` | `PrivateRoomsSectionNote` | Files here are encrypted on your device: room members and the holder of your organization's recovery key can read them. |
 
 The change dialog reuses `Common:KeyChangedKnownFingerprint`,
 `Common:KeyChangedNewFingerprint`, `Common:KeyChangedFirstSeen`,
@@ -550,10 +606,12 @@ group 6 starts.
 - [The server lands other names or shapes than the draft] → The delta
   avoids the names; group 2 starts by reading the branch through CodeGraph
   and revises the delta, design.md and tasks.md first.
-- [The existing texts were written for a portal without a recovery key] →
-  Their rewording for a portal with one, the legal review and the
-  translations are a condition of release owned by the stage of texts;
-  until then a recovery key is created on test stands and in beta only.
+- [The second wordings are drafts] → Legal review and translations are a
+  condition of release owned by the stage of texts; until then a recovery
+  key is created on test stands and in beta only.
+- [A device acts on a decision the user has since changed elsewhere] →
+  Only while no record opens on it; an opened record always wins
+  (decision 6).
 - [A user who works only through the SDK is never asked] → Decided by the
   owner of the plan: new files are covered there silently; existing files,
   and any file after a change of the key, wait until that user opens the

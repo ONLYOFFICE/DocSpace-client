@@ -117,6 +117,29 @@ The system SHALL show in Keys management, on a portal with an active recovery ke
 - **WHEN** the portal has no active recovery key
 - **THEN** the block is absent
 
+### Requirement: Texts about who can open the files have a wording for a portal with a recovery key
+The system SHALL show, wherever it shows a text that says who can open or read the files of a private room, a second wording that also names the holder of the organization's recovery key, while the files settings the page holds carry an active recovery key, and the former text otherwise. Each text SHALL have a key of its own for the second wording, chosen by a literal call and never by a computed key name. No request SHALL be made to learn whether the portal has a key.
+
+#### Scenario: Room description with a recovery key
+- **WHEN** the tooltip of a private room's title is shown on a portal with an active recovery key
+- **THEN** it reads Common:PrivateRoomDescriptionWithRecoveryKey in the place of Common:PrivateRoomDescription
+
+#### Scenario: Disclosure with a recovery key
+- **WHEN** the disclosure of the private surface is shown on a portal with an active recovery key
+- **THEN** its body reads Common:PrivateRoomDisclosureBodyWithRecoveryKey in the place of Common:PrivateRoomDisclosureBody
+
+#### Scenario: Each affected text
+- **WHEN** one of Common:EncryptedRoomsNoKeyDescription, Common:DashboardE2eRoomsDescription, Common:PrivateRoomPanelDescription, Common:PrivateRoomsListEmptyDescription or Common:PrivateRoomsSectionNote would be shown on a portal with an active recovery key
+- **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
+
+#### Scenario: Without a recovery key
+- **WHEN** the files settings carry no active recovery key, or the page holds no files settings
+- **THEN** every one of these texts is the former one, byte for byte, and no request is made for the settings
+
+#### Scenario: Key appears while the page is open
+- **WHEN** the portal announces a recovery key to an open page of the client
+- **THEN** the texts follow the key the page holds after it read the settings again
+
 ### Requirement: Recovery-key texts name no brand and change nothing without a key
 The system SHALL pass every brand and product name into the texts about the recovery key as a variable, and SHALL NOT change any text shown on a portal without a recovery key.
 

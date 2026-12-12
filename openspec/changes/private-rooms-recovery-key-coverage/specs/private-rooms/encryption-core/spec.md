@@ -114,7 +114,7 @@ The system SHALL keep the pin as a record sealed to the user's own key and store
 
 #### Scenario: Record that does not open
 - **WHEN** the record is absent, malformed or does not open with the user's key
-- **THEN** a device without a pin behaves as at first sight, a device whose pin equals the key of the settings keeps trusting it, and on both the decision about existing files is asked anew
+- **THEN** a device without a pin behaves as at first sight, and a device whose pin equals the key of the settings keeps trusting it with the decision it remembers
 
 #### Scenario: Record older than the device's pin
 - **WHEN** the device holds a pin of another key and the record naming the key of the settings was written before the device last saw its pinned key
@@ -144,7 +144,7 @@ The system SHALL NOT write an entry for a recovery key that differs from the use
 - **THEN** the new key is pinned and trusted without a dialog
 
 ### Requirement: Existing files are covered only after one confirmation
-The system SHALL NOT write an entry for the recovery key to a file that existed before, unless the user confirmed once that the organization may open the files made earlier. The decision, allowed or declined, SHALL be kept in the record and SHALL apply on every device of the user. It SHALL carry over to a changed key the user accepts: the user is not asked again.
+The system SHALL NOT write an entry for the recovery key to a file that existed before, unless the user confirmed once that the organization may open the files made earlier. The decision SHALL be kept in the record, for every device of the user, and next to the device's pin. It SHALL carry over to a changed key the user accepts. Where no record opens, the decision the device remembers SHALL count, and only a device that remembers none SHALL ask.
 
 #### Scenario: Not asked yet
 - **WHEN** the recovery key is trusted and the user gave no decision
@@ -165,6 +165,18 @@ The system SHALL NOT write an entry for the recovery key to a file that existed 
 #### Scenario: Changed key accepted after declining
 - **WHEN** a user who declined accepts a changed recovery key
 - **THEN** the decision stays declined and no existing file is covered
+
+#### Scenario: Changed key accepted with no record
+- **WHEN** a user accepts a changed recovery key on a device that remembers the decision allowed, and no record opens at that moment
+- **THEN** the decision allowed is carried to the new key and written into the new record, and no question is raised
+
+#### Scenario: Device that remembers no decision
+- **WHEN** no record opens on a device that holds no decision
+- **THEN** new files get the entry, no existing file does, and the user is asked
+
+#### Scenario: Decision changed on another device while no record opens
+- **WHEN** the user changed the decision on another device and this device can open no record
+- **THEN** this device acts on the decision it remembers, until a record opens
 
 #### Scenario: Changed key not accepted yet
 - **WHEN** a user who allowed existing files has not accepted a changed recovery key

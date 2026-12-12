@@ -118,7 +118,7 @@ The system SHALL show in Keys management, on a portal with an active recovery ke
 - **THEN** the block is absent
 
 ### Requirement: Texts about who can open the files have a wording for a portal with a recovery key
-The system SHALL show, wherever it shows a text that says who can open or read the files of a private room, a second wording that also names the holder of the organization's recovery key, while the files settings the page holds carry an active recovery key, and the former text otherwise. Each text SHALL have a key of its own for the second wording, chosen by a literal call and never by a computed key name. No request SHALL be made to learn whether the portal has a key.
+The system SHALL show every text that names the type of encryption of private rooms or says who can read their files in a second wording while the files settings the page holds carry an active recovery key: it calls the files encrypted on the device, not end-to-end encrypted, and says that the organization's recovery key can open them. Otherwise it SHALL show the former text. Each second wording SHALL have its own key, chosen by a literal call, with no request to learn of the key.
 
 #### Scenario: Room description with a recovery key
 - **WHEN** the tooltip of a private room's title is shown on a portal with an active recovery key
@@ -129,8 +129,20 @@ The system SHALL show, wherever it shows a text that says who can open or read t
 - **THEN** its body reads Common:PrivateRoomDisclosureBodyWithRecoveryKey in the place of Common:PrivateRoomDisclosureBody
 
 #### Scenario: Each affected text
-- **WHEN** one of Common:EncryptedRoomsNoKeyDescription, Common:DashboardE2eRoomsDescription, Common:PrivateRoomPanelDescription, Common:PrivateRoomsListEmptyDescription or Common:PrivateRoomsSectionNote would be shown on a portal with an active recovery key
+- **WHEN** one of Common:EncryptedRoomsNoKeyDescription, Common:DashboardE2eRoomsDescription, Common:PrivateRoomPanelDescription, Common:PrivateRoomsListEmptyDescription, Common:PrivateRoomsSectionNote, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomEmptyTitle, Common:KeySetupIntro or Common:KeysManagementIntro would be shown on a portal with an active recovery key
 - **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
+
+#### Scenario: Empty private room with a recovery key
+- **WHEN** an empty private room is shown on a portal with an active recovery key
+- **THEN** its title reads Common:PrivateRoomEmptyTitleWithRecoveryKey in the place of Common:PrivateRoomEmptyTitle
+
+#### Scenario: Second wording read
+- **WHEN** any second wording is shown
+- **THEN** it does not call the rooms or the files end-to-end encrypted, and it names the recovery key of the organization
+
+#### Scenario: Link visitor
+- **WHEN** one of these texts is shown to a visitor of an external link, whose files settings carry no recovery key
+- **THEN** the former text is shown
 
 #### Scenario: Without a recovery key
 - **WHEN** the files settings carry no active recovery key, or the page holds no files settings
@@ -146,3 +158,43 @@ The system SHALL pass every brand and product name into the texts about the reco
 #### Scenario: Texts on a portal without a recovery key
 - **WHEN** the pages of the Private section and Keys management are rendered on a portal without a recovery key
 - **THEN** every text is the one rendered before this change
+
+## MODIFIED Requirements
+
+### Requirement: Keys management opens with an introduction
+The system SHALL show at the top of Keys management the sentence Common:KeysManagementIntro, which says what the encryption key, the passphrase and the recovery phrase are for. The sentence SHALL be shown whether the user holds a key or not.
+
+#### Scenario: User with a key
+- **WHEN** a user who holds a key opens Keys management
+- **THEN** Common:KeysManagementIntro stands above the key
+
+#### Scenario: User without a key
+- **WHEN** a user who holds no key opens Keys management
+- **THEN** Common:KeysManagementIntro stands above the empty state
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:KeysManagementIntroWithRecoveryKey is shown in the place of Common:KeysManagementIntro
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:KeysManagementIntro is shown, word for word as before this change
+
+### Requirement: Key setup names its introduction and its steps
+The system SHALL title the introduction of key setup Common:KeySetupTitle, open it with the sentence Common:KeySetupIntro and label its action Common:KeySetupStart. It SHALL title the passphrase step Common:CreatePassphrase with the action Common:ContinueButton, and the recovery phrase step Common:KeySetupRecoveryStepTitle with the confirming action Common:GenerateNewKey.
+
+#### Scenario: Introduction
+- **WHEN** key setup opens
+- **THEN** the dialog is titled Common:KeySetupTitle, shows Common:KeySetupIntro above the three terms and offers Common:KeySetupStart
+
+#### Scenario: Last step
+- **WHEN** the recovery phrase step is open
+- **THEN** the dialog is titled Common:KeySetupRecoveryStepTitle and its confirming action reads Common:GenerateNewKey
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:KeySetupIntroWithRecoveryKey is shown in the place of Common:KeySetupIntro
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:KeySetupIntro is shown, word for word as before this change

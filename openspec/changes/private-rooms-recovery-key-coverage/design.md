@@ -117,7 +117,16 @@ Read through CodeGraph on 2026-12-12, branch
   `PrivateRoomPanelDescription` (the shared `room-type/RoomType.utils.ts`
   and the SDK's `create-edit-room-dialog/index.tsx`) and
   `PrivateRoomDisclosureBody` (the SDK's `private-shell/DisclosureBanner.tsx`).
-  Each is one literal `t()` call.
+  Each is one literal `t()` call. Four more texts name the type of
+  encryption without saying who reads the files: `PrivateRoomDisclosureTitle`
+  (the same `DisclosureBanner.tsx`), `PrivateRoomEmptyTitle`
+  (`EmptyContainer/EmptyPrivateRoomView.tsx` and the shared
+  `empty-views/empty-private-room/index.tsx`), `KeySetupIntro`
+  (`packages/shared/dialogs/key-generation/KeySetupDialog.tsx`) and
+  `KeysManagementIntro` (`KeysManagement.tsx`). A search of the English
+  locales of every package for "end-to-end" and "E2E" in values, made on
+  2026-12-12, finds these texts in `public/locales/en/Common.json` and none
+  in the locale folders of the packages.
 - Private rooms are listed with `RoomSearchArea.PrivateRooms`
   (`packages/shared/enums/index.ts`) through `getRooms` of
   `packages/shared/api/rooms/index.ts`; a room carries `security.Create`
@@ -485,25 +494,36 @@ not touched.
     mock or type is written. The items of the server's first group that
     change no shape the client reads are specified in the server's change
     only.
-18. **Texts about who can open the files get a second wording, chosen by
-    the key in the settings.** Each text of "Client as it is" that says who
-    can open or read the files keeps its key and its value, and gets a
-    second key named after it with the ending `WithRecoveryKey`. Each call
-    site becomes two literal calls, `hasKey ? t("Common:…WithRecoveryKey") :
-    t("Common:…")`, with no computed key name. `hasKey` is the presence of
-    an active recovery key in the files settings the page already holds:
+18. **The type of encryption is described in two ways, chosen by the key
+    in the settings** (decided by the owner of the plan on 2026-12-12).
+    The recovery key is a setting of the portal, so every text that names
+    the type of encryption of private rooms or says who can read their
+    files has two wordings. Without an active recovery key the text is the
+    one of today, byte for byte. With one, the second wording uses one
+    phrase for the type everywhere, "encrypted on your device", does not
+    call the rooms or the files end-to-end encrypted, and says that the
+    recovery key of the organization can open the files. The final wording
+    belongs to the legal review. The eleven texts of "Client as it is" each
+    keep their key and value and get a second key named after it with the
+    ending `WithRecoveryKey`. Each call site becomes two literal calls,
+    `hasKey ? t("Common:…WithRecoveryKey") : t("Common:…")`, with no
+    computed key name. `hasKey` is the presence of an active recovery key
+    in the files settings the page already holds:
     `FilesSettingsStore.activeRecoveryKey` in the client, the settings of
     the rendered page in the SDK, a property in the shared components
-    (`RoomType.utils.ts`, `empty-private-rooms-list`). It does not wait for
-    trust or for an unlock: the wording describes the portal, not the
-    device. A call site whose page holds no files settings keeps the former
-    text and gets no request. The SDK shows the second wording wherever it
-    shows the first; this is the one text change it has. The texts about
-    the user's own passphrase, recovery phrase and replaced key
-    (`KeySetupNotStored`, `RecoveryKitWhatText`, `ResetEncryptionKeysHint`,
+    (`RoomType.utils.ts`, `empty-private-rooms-list`, `empty-private-room`,
+    `KeySetupDialog.tsx`). It does not wait for trust or for an unlock: the
+    wording describes the portal, not the device. A call site whose page
+    holds no files settings keeps the former text and gets no request; so
+    does the page of a link visitor, whose files settings carry no
+    recovery key. The SDK shows the second wording wherever it shows the
+    first; this is the one text change it has. The texts about the user's
+    own passphrase, recovery phrase and replaced key (`KeySetupNotStored`,
+    `RecoveryKitWhatText`, `ResetEncryptionKeysHint`,
     `ResetEncryptionKeysWarning`, `EncryptedFileKeyReplaced`,
-    `PrivateRoomReplacedKeyBar*`) keep their one wording in this stage and
-    are looked at again with the stage that brings recovery.
+    `PrivateRoomReplacedKeyBar*`) name neither the type nor the readers and
+    keep their one wording in this stage; they are looked at again with the
+    stage that brings recovery.
 
 ## Draft texts
 
@@ -539,16 +559,22 @@ brand or a product; `{{sectionName}}` is given the value of
 
 Second wordings of existing texts (decision 18), shown only with an active
 recovery key in the files settings; the existing key and its value stay.
+The phrase for the type of encryption is "encrypted on your device" in
+every draft.
 
 | New key | Shown in the place of | Draft |
 |---|---|---|
 | `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | `EncryptedRoomsNoKeyDescription` | Files in encrypted rooms are encrypted on your device. You and the room members can open them, and so can whoever holds the recovery key of your organization. |
-| `PrivateRoomDisclosureBodyWithRecoveryKey` | `PrivateRoomDisclosureBody` | Encryption runs entirely in your browser. Files are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
+| `PrivateRoomDisclosureBodyWithRecoveryKey` | `PrivateRoomDisclosureBody` | Files are encrypted on your device, in your browser. They are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
 | `DashboardE2eRoomsDescriptionWithRecoveryKey` | `DashboardE2eRoomsDescription` | Encrypted rooms. Files are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
-| `PrivateRoomDescriptionWithRecoveryKey` | `PrivateRoomDescription` | Encrypted: room members and the holder of your organization's recovery key can read the files |
-| `PrivateRoomPanelDescriptionWithRecoveryKey` | `PrivateRoomPanelDescription` | A room for confidential files: files are encrypted on your device. Room members can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
+| `PrivateRoomDescriptionWithRecoveryKey` | `PrivateRoomDescription` | Encrypted on your device: room members and the holder of your organization's recovery key can read the files |
+| `PrivateRoomPanelDescriptionWithRecoveryKey` | `PrivateRoomPanelDescription` | A room for confidential files, encrypted on your device. Room members can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
 | `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | `PrivateRoomsListEmptyDescription` | Files in encrypted rooms are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
 | `PrivateRoomsSectionNoteWithRecoveryKey` | `PrivateRoomsSectionNote` | Files here are encrypted on your device: room members and the holder of your organization's recovery key can read them. |
+| `PrivateRoomDisclosureTitleWithRecoveryKey` | `PrivateRoomDisclosureTitle` | Encrypted on your device, with an organization recovery key |
+| `PrivateRoomEmptyTitleWithRecoveryKey` | `PrivateRoomEmptyTitle` | Files in this room are encrypted on your device; your organization holds a recovery key |
+| `KeySetupIntroWithRecoveryKey` | `KeySetupIntro` | Files in encrypted rooms are encrypted on your device: your key encrypts them, and the server stores them only encrypted. The recovery key of your organization can open them too. Setting it up takes two steps. |
+| `KeysManagementIntroWithRecoveryKey` | `KeysManagementIntro` | Your encryption key protects files in encrypted rooms: they are encrypted on your device, and the server stores them only encrypted. The recovery key of your organization can open them too. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
 
 The change dialog reuses `Common:KeyChangedKnownFingerprint`,
 `Common:KeyChangedNewFingerprint`, `Common:KeyChangedFirstSeen`,

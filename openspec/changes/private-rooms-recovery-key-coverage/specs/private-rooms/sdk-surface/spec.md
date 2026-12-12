@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: SDK shows nothing about the recovery key
-The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the first-sight notice, the decision about existing files and the acceptance of a changed key belong to the client. The one text it changes is the wording of the texts it already shows about who can open the files, on a portal with a recovery key.
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the first-sight notice, the decision about existing files and the acceptance of a changed key belong to the client. The one text it changes is the wording of the texts it already shows about the type of encryption and about who can read the files, on a portal with a recovery key.
 
 #### Scenario: First sight in the SDK
 - **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
@@ -14,7 +14,7 @@ The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of t
 - **THEN** the SDK shows no dialog and no block
 
 #### Scenario: Existing text in the SDK with a recovery key
-- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureBody or Common:PrivateRoomPanelDescription on a portal whose page settings carry an active recovery key
+- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomDisclosureBody, Common:PrivateRoomPanelDescription or another text that names the type of encryption of private rooms, on a portal whose page settings carry an active recovery key
 - **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
 
 #### Scenario: SDK on a portal without a recovery key

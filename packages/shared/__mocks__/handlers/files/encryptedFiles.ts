@@ -177,6 +177,12 @@ export type EncryptedFilesHandlerHandle = {
   /** A SaaS portal: the batch key routes of the port answer 403. */
   setSaas: (isSaas: boolean) => void;
   /**
+   * Files whose keys the storage fails to store, after every check passed:
+   * the item of a batch carries `error` 500, the write for one file answers
+   * 500, and nothing is stored for them.
+   */
+  setStoreFailure: (fileIds: number[]) => void;
+  /**
    * The bytes a new upload may take (the room's free space); a session for a
    * larger file is refused as the server refuses it. Null lifts the limit.
    */
@@ -347,6 +353,10 @@ const SECURITY_MESSAGE =
   "You don't have enough permission to perform the operation";
 /** CustomExceptionHandler and ApiRefusal.Of for a SecurityException. */
 const ACCESS_DENIED_MESSAGE = "Access denied";
+/** FilesControllerCommon.BatchItemKeysLimit: the most entries one item of a batch write takes. */
+const BATCH_ITEM_KEYS_LIMIT = 500;
+/** FilesControllerCommon.ItemFailedMessage: a failure of the storage, told from a refusal. */
+const ITEM_FAILED_MESSAGE = "The file keys could not be stored. Try again later.";
 /** FilesCommonResource.ErrorMessage_FileNotFound, sent as an InvalidOperationException. */
 const FILE_NOT_FOUND_MESSAGE = "The required file was not found";
 
@@ -676,6 +686,7 @@ export const encryptedFilesHandlers = (
   const createdOn = new Map<string, string>();
   const outsidePrivateRoom = new Set<number>();
   const unreadableUsers = new Set<string>();
+  const storeFails = new Set<number>();
   const links = new Map<string, number[]>();
   let accessManagers: Set<string> | null = null;
   let ownerChangers: Set<string> | null = null;
@@ -778,6 +789,10 @@ export const encryptedFilesHandlers = (
       unreadableUsers.clear();
       for (const id of userIds) unreadableUsers.add(String(id));
     },
+    setStoreFailure: (fileIds) => {
+      storeFails.clear();
+      for (const id of fileIds) storeFails.add(id);
+    },
     setLinks: (list) => {
       links.clear();
       for (const link of list) links.set(link.id, link.fileIds.slice());
@@ -820,6 +835,7 @@ export const encryptedFilesHandlers = (
       createdOn.clear();
       outsidePrivateRoom.clear();
       unreadableUsers.clear();
+      storeFails.clear();
       links.clear();
       accessManagers = null;
       ownerChangers = null;
@@ -869,6 +885,17 @@ export const encryptedFilesHandlers = (
           "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
         );
       }
+      // The key has no key pair of its own: its entry names the key itself.
+      if (
+        recoveryEntries.some(
+          (k) => String(k.publicKeyId).toLowerCase() !== activeKeyId,
+        )
+      ) {
+        return refusal(
+          400,
+          "Value does not fall within the expected range. (Parameter 'publicKeyId')",
+        );
+      }
       const keys = body.filter((k) => !forRecoveryKey(k));
       const refused = (k: EncryptedFileKey) => {
         const id = String(k.userId);
@@ -893,6 +920,7 @@ export const encryptedFilesHandlers = (
         }
         listed.add(uid);
       }
+      if (storeFails.has(fileId)) return refusal(500, ITEM_FAILED_MESSAGE);
       if (accepted.length > 0) {
         f.fileKeys = [
           ...f.fileKeys.filter((k) => !listed.has(String(k.userId))),
@@ -1162,10 +1190,14 @@ export const encryptedFilesHandlers = (
      * apart (../server at 40671cb406): every such entry must be canonical
      * base64 of 102 bytes with version byte 3 and the caller's id at bytes 38
      * to 53 (RecoveryKeyManager.IsWrapOf), or the whole request answers 400
-     * before anything is stored; the last one is then inserted only when the
-     * file has none (FileDao.AddFileKeyIfAbsentAsync), and otherwise its id
-     * is answered in `alreadyWrittenUserIds`. The id of a key that is not
-     * active is a recipient who cannot read the file, so skipped.
+     * before anything is stored, and so does one whose `publicKeyId` is not
+     * the id of the key (../server at 91b6a28590); the last one is then
+     * inserted only when the file has none (FileDao.AddFileKeyIfAbsentAsync),
+     * and otherwise its id is answered in `alreadyWrittenUserIds`. The id of
+     * a key that is not active is a recipient who cannot read the file, so
+     * skipped. A failure of the storage (`setStoreFailure`) answers 500; the
+     * server sends the text of its exception there, the mock the text of the
+     * batch item.
      */
     http.put(
       `${apiBase}/files/:fileId(\\d+)/access`,
@@ -1194,12 +1226,14 @@ export const encryptedFilesHandlers = (
      * (DemandStandalone, a SecurityException); 400 for the whole call when the
      * body is no list, has more than 200 items, an empty item, a file named
      * twice or a file id that is no integer; an item without `fileId` names
-     * file 0 and is refused as a missing file; then each file goes
-     * through the write for one file, in the room that holds it, and a
-     * refused file answers in `error` of its item, with both lists empty,
-     * the status code and text the write for one file answers
-     * (ApiRefusal.Of: "Access denied" for a missing right), without failing
-     * the others.
+     * file 0 and is refused as a missing file; an item with more than 500
+     * entries (BatchItemKeysLimit) is refused with 400 in its `error`; then
+     * each file goes through the write for one file, in the room that holds
+     * it, and a refused file answers in `error` of its item, with both lists
+     * empty, the status code and text the write for one file answers
+     * (ApiRefusal.Of: "Access denied" for a missing right), and a failure of
+     * the storage with 500 and ItemFailedMessage, without failing the
+     * others.
      */
     http.put(`${apiBase}/files/access`, async ({ request }) => {
       const body = (await request.json().catch(() => undefined)) as unknown;
@@ -1228,10 +1262,11 @@ export const encryptedFilesHandlers = (
       return okResponse(
         items.map((item) => {
           const fileId = fileIdOf(item!) as number;
-          const written = (roomOfFile(port, fileId) ?? access).write(
-            fileId,
-            (item!.keys ?? []) as EncryptedFileKey[],
-          );
+          const keys = (item!.keys ?? []) as EncryptedFileKey[];
+          const written =
+            keys.length > BATCH_ITEM_KEYS_LIMIT
+              ? refusal(400, BATCH_REFUSAL("keys"))
+              : (roomOfFile(port, fileId) ?? access).write(fileId, keys);
           return written.ok
             ? { fileId, ...written.value }
             : {

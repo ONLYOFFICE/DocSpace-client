@@ -703,6 +703,92 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     ).toBe(400);
   });
 
+  it("Key id that is not the recovery key's (FileStorageService.SetEncryptionInfoAsync, ArgumentException)", async () => {
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+    const refused = {
+      statusCode: 400,
+      message:
+        "Value does not fall within the expected range. (Parameter 'publicKeyId')",
+    };
+
+    const { body } = await send(BATCH_URL, "PUT", [
+      {
+        fileId: 50,
+        keys: [entry(ALICE_ID), { ...(await recoveryEntry()), publicKeyId: "other" }],
+      },
+      { fileId: 51, keys: [{ ...(await recoveryEntry()), publicKeyId: undefined }] },
+    ]);
+    const single = await send(FILE_ACCESS_URL(50), "PUT", [
+      { ...(await recoveryEntry()), publicKeyId: ALICE_ID },
+    ]);
+
+    expect(body.response.map((item: { error?: unknown }) => item.error)).toEqual([
+      refused,
+      refused,
+    ]);
+    expect(single.status).toBe(400);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+    expect(handle.current!.getFile(51).fileKeys).toEqual([]);
+  });
+
+  it("Too many entries for one file (FilesControllerCommon.BatchItemKeysLimit)", async () => {
+    const keys = (count: number) =>
+      Array.from({ length: count }, (_, i) =>
+        entry(`00000000-0000-4000-8000-${String(i).padStart(12, "0")}`),
+      );
+
+    const { status, body } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: keys(501) },
+      { fileId: 51, keys: keys(500) },
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response[0]).toEqual({
+      fileId: 50,
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+      error: {
+        statusCode: 400,
+        message:
+          "Value does not fall within the expected range. (Parameter 'keys')",
+      },
+    });
+    expect(body.response[1]).toEqual({
+      fileId: 51,
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+    });
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+    expect(handle.current!.getFile(51).fileKeys).toHaveLength(500);
+  });
+
+  it("Storage fails for one file (FilesControllerCommon.ItemFailedMessage)", async () => {
+    handle.current!.setStoreFailure([50]);
+
+    const { status, body } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 51, keys: [entry(ALICE_ID)] },
+    ]);
+    const single = await send(FILE_ACCESS_URL(50), "PUT", [entry(ALICE_ID)]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([
+      {
+        fileId: 50,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: {
+          statusCode: 500,
+          message: "The file keys could not be stored. Try again later.",
+        },
+      },
+      { fileId: 51, skippedUserIds: [], alreadyWrittenUserIds: [] },
+    ]);
+    expect(single.status).toBe(500);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+    expect(handle.current!.getFile(51).fileKeys).toEqual([entry(ALICE_ID)]);
+  });
+
   it("Too many files (FilesControllerCommon.SetEncryptionInfoBatch, ArgumentException)", async () => {
     const items = Array.from({ length: 201 }, (_, i) => ({
       fileId: 1000 + i,

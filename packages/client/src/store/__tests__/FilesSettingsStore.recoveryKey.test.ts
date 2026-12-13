@@ -34,6 +34,7 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
+import { autorun } from "mobx";
 
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -167,6 +168,29 @@ describe("The recovery key of the portal is read from the files settings", () =>
     announcementListener()!();
     await vi.waitFor(() => expect(store.recoveryKey).toBeUndefined());
     expect(store.activeRecoveryKey).toBeNull();
+  });
+
+  it("Settings read again with the same key", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    await vi.waitFor(() => expect(store.activeRecoveryKey?.id).toBe(KEY.id));
+
+    // Every value the active key takes from here on.
+    const seen: Array<string | null> = [];
+    const stop = autorun(() => {
+      seen.push(store.activeRecoveryKey?.id ?? null);
+    });
+    // The same key, as a new object of a new answer.
+    getSettingsFiles.mockResolvedValueOnce(settingsWith({ ...KEY }));
+    announcementListener()!();
+    await vi.waitFor(() => expect(getSettingsFiles).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(store.recoveryKey).not.toBe(KEY));
+    store.setFilesSettings(settingsWith({ ...KEY }));
+    await getPublicKeyFingerprint(KEY.publicKey);
+    stop();
+
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((id) => id === KEY.id)).toBe(true);
   });
 });
 

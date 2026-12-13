@@ -414,8 +414,14 @@ class FilesSettingsStore {
 
   setRecoveryKey = (key: TRecoveryKey | undefined) => {
     this.recoveryKey = key;
-    this.activeRecoveryKey = null;
-    if (key?.state !== "active" || !isPublicKey(key.publicKey)) return;
+    if (key?.state !== "active" || !isPublicKey(key.publicKey)) {
+      this.activeRecoveryKey = null;
+      return;
+    }
+    // The same key read again stays active throughout; another one replaces
+    // it once its fingerprint is ready.
+    const held = this.activeRecoveryKey;
+    if (held?.id === key.id && held.publicKey === key.publicKey) return;
 
     getPublicKeyFingerprint(key.publicKey)
       .then((fingerprint) => {

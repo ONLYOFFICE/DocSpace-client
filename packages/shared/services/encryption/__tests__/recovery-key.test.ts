@@ -44,7 +44,17 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { IDBFactory } from "fake-indexeddb";
 
 import * as recoveryKey from "../recovery-key";
-import { checkRecoverySecret, createRecoveryKey } from "../recovery-key";
+import {
+  checkRecoverySecret,
+  confirmRecoveryWords,
+  generateRecoveryKey,
+  registerRecoveryKey,
+  type RecoveryKeyDraft,
+} from "../recovery-key";
+import {
+  PortalHasAnotherRecoveryKeyError,
+  RecoveryKeyNotConfirmedError,
+} from "../recovery-key-errors";
 import { mnemonicToEntropy, validateMnemonic } from "../recovery";
 import { persistDeviceUnlock } from "../device-unlock-store";
 import { generateIdentityKeyPair, getPublicKeyFingerprint } from "../identity";
@@ -52,7 +62,7 @@ import { SecretStorage } from "../secret-storage";
 import { arrayBufferToBase64, base64ToUint8Array } from "../utils";
 
 // The creation request: answers 201 with the key, as createRecoveryKey does.
-const registerRecoveryKey = vi.hoisted(() =>
+const sendRecoveryKey = vi.hoisted(() =>
   vi.fn(async (publicKey: string) => ({
     id: "66666666-6666-4666-8666-666666666666",
     publicKey,
@@ -60,11 +70,25 @@ const registerRecoveryKey = vi.hoisted(() =>
   })),
 );
 vi.mock("../../../api/privacy", () => ({
-  createRecoveryKey: registerRecoveryKey,
+  createRecoveryKey: sendRecoveryKey,
 }));
+// The files settings read to settle a lost answer.
+const getSettingsFiles = vi.hoisted(() => vi.fn());
+vi.mock("../../../api/files", () => ({ getSettingsFiles }));
 /** The public key the last creation sent, as raw bytes. */
 const sentPublicKey = () =>
-  base64ToUint8Array(registerRecoveryKey.mock.calls.at(-1)![0]);
+  base64ToUint8Array(sendRecoveryKey.mock.calls.at(-1)![0]);
+
+/** The words of `draft` at its positions, as an owner would type them back. */
+const wordsAsked = (draft: RecoveryKeyDraft) =>
+  draft.positions.map((position) => draft.words.split(" ")[position]);
+
+/** The three steps, with the words typed back right. */
+const createKey = async () => {
+  const draft = await generateRecoveryKey();
+  confirmRecoveryWords(draft, wordsAsked(draft));
+  return { draft, ...(await registerRecoveryKey(draft)) };
+};
 
 // Entropy the next generation draws; null draws real random bytes.
 const nextEntropy = vi.hoisted(() => ({ value: null as Uint8Array | null }));
@@ -183,7 +207,7 @@ describe("Each step pinned to its standard", () => {
       expect(toHex((await mnemonicToEntropy(words))!)).toBe(entropy);
 
       nextEntropy.value = fromHex(entropy);
-      expect((await createRecoveryKey()).words).toBe(words);
+      expect((await generateRecoveryKey()).words).toBe(words);
     }
   });
 
@@ -229,8 +253,8 @@ describe("Each step pinned to its standard", () => {
 
 describe("The recovery secret is 24 generated words", () => {
   it("Secret generated", async () => {
-    const first = await createRecoveryKey();
-    const second = await createRecoveryKey();
+    const first = await generateRecoveryKey();
+    const second = await generateRecoveryKey();
 
     for (const { words } of [first, second]) {
       expect(words.split(" ")).toHaveLength(24);
@@ -240,47 +264,224 @@ describe("The recovery secret is 24 generated words", () => {
   });
 
   it("Words offered for a new key", async () => {
-    // Creation takes no input; words passed anyway are not used.
-    expect(createRecoveryKey.length).toBe(0);
+    // Generation takes no input; words passed anyway are not used.
+    expect(generateRecoveryKey.length).toBe(0);
     const made = await (
-      createRecoveryKey as unknown as (words: string) => ReturnType<typeof createRecoveryKey>
+      generateRecoveryKey as unknown as (words: string) => ReturnType<typeof generateRecoveryKey>
     )(KNOWN_WORDS);
     expect(made.words).not.toBe(KNOWN_WORDS);
-    expect(toHex(sentPublicKey())).not.toBe(KNOWN_PUBLIC_KEY);
+
+    // Registration takes only a key the generation step issued.
+    const forged = Object.freeze({
+      words: KNOWN_WORDS,
+      fingerprint: "",
+      positions: [0, 1, 2, 3],
+    });
+    confirmRecoveryWords(forged, KNOWN_WORDS.split(" ").slice(0, 4));
+    await expect(registerRecoveryKey(forged)).rejects.toBeInstanceOf(
+      RecoveryKeyNotConfirmedError,
+    );
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
 
     // The only export that takes words is the check, which sends nothing.
     expect(Object.keys(recoveryKey).sort()).toEqual([
       "checkRecoverySecret",
-      "createRecoveryKey",
+      "confirmRecoveryWords",
+      "generateRecoveryKey",
+      "registerRecoveryKey",
     ]);
+  });
+});
+
+describe("A recovery key is registered only after its words are confirmed", () => {
+  it("Words generated", async () => {
+    const draft = await generateRecoveryKey();
+
+    expect(draft.words.split(" ")).toHaveLength(24);
+    expect(draft.positions).toHaveLength(4);
+    expect(draft.fingerprint).toMatch(/^[0-9A-F]{64}$/);
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
+    expect(getSettingsFiles).not.toHaveBeenCalled();
+  });
+
+  it("Words typed back wrongly", async () => {
+    const draft = await generateRecoveryKey();
+    const typed = wordsAsked(draft);
+    typed[2] = typed[2] === "zoo" ? "abandon" : "zoo";
+
+    expect(confirmRecoveryWords(draft, typed)).toBe(false);
+    expect(confirmRecoveryWords(draft, wordsAsked(draft).slice(0, 3))).toBe(false);
+    await expect(registerRecoveryKey(draft)).rejects.toBeInstanceOf(
+      RecoveryKeyNotConfirmedError,
+    );
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
+  });
+
+  it("Registration before confirmation", async () => {
+    const draft = await generateRecoveryKey();
+
+    await expect(registerRecoveryKey(draft)).rejects.toBeInstanceOf(
+      RecoveryKeyNotConfirmedError,
+    );
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
+  });
+
+  it("Key the generation step did not issue", async () => {
+    const draft = await generateRecoveryKey();
+    confirmRecoveryWords(draft, wordsAsked(draft));
+    const copy = Object.freeze({ ...draft });
+
+    expect(confirmRecoveryWords(copy, wordsAsked(draft))).toBe(false);
+    await expect(registerRecoveryKey(copy)).rejects.toBeInstanceOf(
+      RecoveryKeyNotConfirmedError,
+    );
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
+  });
+
+  it("Words confirmed", async () => {
+    const draft = await generateRecoveryKey();
+    // Typed in another case and with spaces around: the words are normalised.
+    expect(
+      confirmRecoveryWords(
+        draft,
+        wordsAsked(draft).map((word) => ` ${word.toUpperCase()} `),
+      ),
+    ).toBe(true);
+
+    const registered = await registerRecoveryKey(draft);
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+    expect(sendRecoveryKey.mock.calls[0]).toHaveLength(1);
+    expect(base64ToUint8Array(sendRecoveryKey.mock.calls[0][0])).toHaveLength(32);
+    expect(registered).toEqual({
+      id: "66666666-6666-4666-8666-666666666666",
+      fingerprint: draft.fingerprint,
+    });
+  });
+});
+
+describe("A registration whose answer is lost is settled from the files settings", () => {
+  /** A request that ended without an HTTP status. */
+  const lostAnswer = () =>
+    Object.assign(new Error("Network Error"), { response: undefined });
+  const settingsWith = (recoveryKey?: { id: string; publicKey: string }) =>
+    recoveryKey ? { recoveryKey: { ...recoveryKey, state: "active" } } : {};
+
+  it("Settings carry the same public key", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(lostAnswer());
+    getSettingsFiles.mockImplementationOnce(async () =>
+      settingsWith({
+        id: "77777777-7777-4777-8777-777777777777",
+        publicKey: sendRecoveryKey.mock.calls[0][0],
+      }),
+    );
+
+    const { id } = await createKey();
+    expect(id).toBe("77777777-7777-4777-8777-777777777777");
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+
+  it("Settings carry no key", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(lostAnswer());
+    getSettingsFiles.mockResolvedValueOnce(settingsWith());
+
+    const { draft, id } = await createKey();
+    expect(id).toBe("66666666-6666-4666-8666-666666666666");
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(2);
+    // The same public key again: the words shown stay the secret of the key.
+    expect(sendRecoveryKey.mock.calls[1][0]).toBe(sendRecoveryKey.mock.calls[0][0]);
+    expect(
+      (
+        await checkRecoverySecret(draft.words, {
+          id,
+          publicKey: sendRecoveryKey.mock.calls[1][0],
+        })
+      ).result,
+    ).toBe("match");
+  });
+
+  it("Settings carry another key", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(lostAnswer());
+    getSettingsFiles.mockResolvedValueOnce(
+      settingsWith({
+        id: "88888888-8888-4888-8888-888888888888",
+        publicKey: KNOWN_KEY.publicKey,
+      }),
+    );
+
+    const draft = await generateRecoveryKey();
+    confirmRecoveryWords(draft, wordsAsked(draft));
+    await expect(registerRecoveryKey(draft)).rejects.toBeInstanceOf(
+      PortalHasAnotherRecoveryKeyError,
+    );
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+
+  it("a repeated request answered 409 is settled from the settings read with pauses", async () => {
+    vi.useFakeTimers();
+    try {
+      const conflict = Object.assign(new Error("Conflict"), {
+        response: { status: 409 },
+      });
+      sendRecoveryKey
+        .mockRejectedValueOnce(lostAnswer())
+        .mockRejectedValueOnce(conflict);
+      const readAt: number[] = [];
+      let start = 0;
+      getSettingsFiles.mockImplementation(async () => {
+        readAt.push(Date.now() - start);
+        // Another instance shows the key from the fourth read on.
+        return readAt.length >= 4
+          ? settingsWith({
+              id: "99999999-9999-4999-8999-999999999999",
+              publicKey: sendRecoveryKey.mock.calls[0][0],
+            })
+          : settingsWith();
+      });
+      const draft = await generateRecoveryKey();
+      confirmRecoveryWords(draft, wordsAsked(draft));
+      start = Date.now();
+
+      const registering = registerRecoveryKey(draft);
+      await vi.advanceTimersByTimeAsync(60000);
+
+      expect((await registering).id).toBe("99999999-9999-4999-8999-999999999999");
+      // One read after the lost answer, then the reads after the 409.
+      expect(readAt).toEqual([0, 0, 2000, 5000]);
+      expect(sendRecoveryKey).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+      getSettingsFiles.mockReset();
+    }
   });
 });
 
 describe("Only the public half of the recovery key leaves the browser", () => {
   it("Key registered", async () => {
-    const made = await createRecoveryKey();
+    const made = await createKey();
 
-    expect(registerRecoveryKey).toHaveBeenCalledTimes(1);
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
     // One argument: the public key, 32 bytes in base64; nothing else is sent.
-    expect(registerRecoveryKey.mock.calls[0]).toHaveLength(1);
-    const sent = registerRecoveryKey.mock.calls[0][0];
+    expect(sendRecoveryKey.mock.calls[0]).toHaveLength(1);
+    const sent = sendRecoveryKey.mock.calls[0][0];
     expect(base64ToUint8Array(sent)).toHaveLength(32);
-    expect(made).toEqual({
-      words: expect.any(String),
-      id: "66666666-6666-4666-8666-666666666666",
-      fingerprint: await getPublicKeyFingerprint(sent),
-    });
+    expect(made.id).toBe("66666666-6666-4666-8666-666666666666");
+    expect(made.fingerprint).toBe(await getPublicKeyFingerprint(sent));
     expect(
-      (await checkRecoverySecret(made.words, { id: made.id, publicKey: sent }))
-        .result,
+      (
+        await checkRecoverySecret(made.draft.words, {
+          id: made.id,
+          publicKey: sent,
+        })
+      ).result,
     ).toBe("match");
   });
 
   it("Registration refused", async () => {
-    const refusal = Object.assign(new Error("The portal already has a recovery key"), {
-      response: { status: 409 },
-    });
-    registerRecoveryKey.mockRejectedValueOnce(refusal);
+    const refusal = Object.assign(
+      new Error("The portal already has a recovery key"),
+      { response: { status: 409 } },
+    );
+    sendRecoveryKey.mockRejectedValueOnce(refusal);
     const pairs: CryptoKeyPair[] = [];
     const original = DhkemX25519HkdfSha256.prototype.deriveKeyPair;
     vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair").mockImplementation(
@@ -291,7 +492,9 @@ describe("Only the public half of the recovery key leaves the browser", () => {
       },
     );
 
-    await expect(createRecoveryKey()).rejects.toBe(refusal);
+    await expect(createKey()).rejects.toBe(refusal);
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+    expect(getSettingsFiles).not.toHaveBeenCalled();
     expect(pairs).toHaveLength(1);
     expect(
       (pairs[0].privateKey as unknown as { key: Uint8Array }).key.every(
@@ -341,7 +544,7 @@ describe("The recovery secret can be checked against the published key", () => {
   });
 
   it("Valid secret of another key", async () => {
-    const { words } = await createRecoveryKey();
+    const { words } = await generateRecoveryKey();
     expect(await checkRecoverySecret(words, KNOWN_KEY)).toEqual({
       result: "otherKey",
       keyId: KEY_ID,
@@ -388,7 +591,7 @@ describe("The recovery private key lives for one operation", () => {
   it("Operation ends", async () => {
     const pairs = keepDerivedPairs();
 
-    await createRecoveryKey();
+    await generateRecoveryKey();
     await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY);
     await expect(
       checkRecoverySecret(KNOWN_WORDS, { id: KEY_ID, publicKey: "%%%" }),
@@ -437,7 +640,7 @@ describe("The recovery private key lives for one operation", () => {
     await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY).catch((error) =>
       errors.push(error),
     );
-    await createRecoveryKey().catch((error) => errors.push(error));
+    await generateRecoveryKey().catch((error: unknown) => errors.push(error));
 
     expect(errors).toHaveLength(3);
     for (const error of errors) {
@@ -464,7 +667,7 @@ describe("The recovery private key lives for one operation", () => {
     expect(before).toContain(`docspace-device-unlock/device_unlock: [{"userId":"${USER_ID}"`);
     expect(before).toContain(`docspace-passkey-unlock/passkey_unlock: [{"userId":"${USER_ID}"`);
 
-    const made = await createRecoveryKey();
+    const made = (await createKey()).draft;
     const madeKey = sentPublicKey();
     await checkRecoverySecret(made.words, {
       id: KEY_ID,
@@ -528,6 +731,7 @@ describe("The recovery key module stays apart from the personal key stores", () 
     }
     // The creation request is the only one the module can send.
     expect(imports.filter((path) => path.includes("/api"))).toEqual([
+      "../../api/files",
       "../../api/privacy",
     ]);
   });

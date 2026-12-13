@@ -45,3 +45,19 @@ export class InvalidRecoverySecretError extends CryptoError {
     this.name = "InvalidRecoverySecretError";
   }
 }
+
+/** Registration asked for a key the generation step did not issue, or whose words were not confirmed. */
+export class RecoveryKeyNotConfirmedError extends CryptoError {
+  constructor() {
+    super("Recovery key not issued or not confirmed", "RECOVERY_KEY_NOT_CONFIRMED");
+    this.name = "RecoveryKeyNotConfirmedError";
+  }
+}
+
+/** The portal holds a recovery key other than the one just generated. */
+export class PortalHasAnotherRecoveryKeyError extends CryptoError {
+  constructor() {
+    super("The portal has another recovery key", "PORTAL_HAS_ANOTHER_RECOVERY_KEY");
+    this.name = "PortalHasAnotherRecoveryKeyError";
+  }
+}

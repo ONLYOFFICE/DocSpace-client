@@ -90,6 +90,37 @@ const createKey = async () => {
   return { draft, ...(await registerRecoveryKey(draft)) };
 };
 
+// The buffers the derivation gets from the word list and from HKDF, kept to
+// look at after it ends.
+const derivationBuffers = vi.hoisted(() => [] as Array<[string, Uint8Array]>);
+vi.mock("../recovery", async (io) => {
+  const actual = (await io()) as typeof import("../recovery");
+  return {
+    ...actual,
+    mnemonicToEntropy: async (words: string) => {
+      const entropy = await actual.mnemonicToEntropy(words);
+      if (entropy) derivationBuffers.push(["entropy", entropy]);
+      return entropy;
+    },
+  };
+});
+vi.mock("@noble/hashes/hkdf.js", async (io) => {
+  const actual = (await io()) as typeof import("@noble/hashes/hkdf.js");
+  return {
+    ...actual,
+    extract: (...args: Parameters<typeof actual.extract>) => {
+      const prk = actual.extract(...args);
+      derivationBuffers.push(["pseudorandom key", prk]);
+      return prk;
+    },
+    expand: (...args: Parameters<typeof actual.expand>) => {
+      const okm = actual.expand(...args);
+      derivationBuffers.push(["expansion", okm]);
+      return okm;
+    },
+  };
+});
+
 // Entropy the next generation draws; null draws real random bytes.
 const nextEntropy = vi.hoisted(() => ({ value: null as Uint8Array | null }));
 vi.mock("../utils", async (io) => {
@@ -605,6 +636,30 @@ describe("The recovery private key lives for one operation", () => {
     expect((await checkRecoverySecret("", KNOWN_KEY)).result).toBe(
       "invalidWords",
     );
+  });
+
+  it("Operation ends: the buffers of the derivation are zeroed", async () => {
+    const zeroed = () =>
+      derivationBuffers.map(([name, bytes]) => [name, bytes.every((b) => b === 0)]);
+
+    derivationBuffers.length = 0;
+    expect((await checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY)).result).toBe("match");
+    expect(zeroed()).toEqual([
+      ["entropy", true],
+      ["pseudorandom key", true],
+      ["expansion", true],
+    ]);
+
+    derivationBuffers.length = 0;
+    vi.spyOn(DhkemX25519HkdfSha256.prototype, "deriveKeyPair").mockRejectedValue(
+      new Error("derivation failed"),
+    );
+    await expect(checkRecoverySecret(KNOWN_WORDS, KNOWN_KEY)).rejects.toThrow();
+    expect(zeroed()).toEqual([
+      ["entropy", true],
+      ["pseudorandom key", true],
+      ["expansion", true],
+    ]);
   });
 
   it("Error raised", async () => {

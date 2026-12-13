@@ -52,9 +52,31 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
-vi.mock("@docspace/shared/api", () => ({
-  default: { files: { getSettingsFiles: vi.fn() } },
-}));
+// Every call the store makes to any API function, as [name, arguments].
+const apiCalls = vi.hoisted(() => [] as Array<[string, unknown[]]>);
+const getSettingsFilesMock = vi.hoisted(() => vi.fn());
+vi.mock("@docspace/shared/api", () => {
+  const getSettingsFiles = getSettingsFilesMock;
+  const area = (name: string) =>
+    new Proxy({} as Record<string, unknown>, {
+      get: (_, fn: string) =>
+        name === "files" && fn === "getSettingsFiles"
+          ? (...args: unknown[]) => {
+              apiCalls.push([`${name}.${fn}`, args]);
+              return getSettingsFiles(...args);
+            }
+          : (...args: unknown[]) => {
+              apiCalls.push([`${name}.${fn}`, args]);
+              return Promise.resolve(undefined);
+            },
+    });
+  const files = area("files");
+  return {
+    default: new Proxy({} as Record<string, unknown>, {
+      get: (_, name: string) => (name === "files" ? files : area(name)),
+    }),
+  };
+});
 
 import api from "@docspace/shared/api";
 import SocketHelper from "@onlyoffice/apps-ui-kit/utils/socket";
@@ -73,7 +95,9 @@ import type PublicRoomStore from "../PublicRoomStore";
 import type { ThirdPartyStore } from "../ThirdPartyStore";
 import type TreeFoldersStore from "../TreeFoldersStore";
 
-const getSettingsFiles = vi.mocked(api.files.getSettingsFiles);
+const getSettingsFiles = vi.mocked(
+  getSettingsFilesMock as unknown as typeof api.files.getSettingsFiles,
+);
 
 const createStore = () =>
   new FilesSettingsStore(
@@ -282,13 +306,19 @@ describe("An announced recovery key the settings do not show yet is read again",
 
 describe("Nothing changes on a portal without a recovery key", () => {
   it("Page opened without a recovery key", async () => {
+    apiCalls.length = 0;
     const store = createStore();
     store.setFilesSettings(settingsWith());
     await getPublicKeyFingerprint(KEY.publicKey);
 
+    // Every request the page made, of the API and of the socket.
+    const requests = [
+      ...apiCalls,
+      ...vi.mocked(SocketHelper!.emit).mock.calls.map((args) => ["emit", args]),
+    ];
     // Listening costs nothing until the server announces a key.
-    expect(getSettingsFiles).not.toHaveBeenCalled();
-    expect(SocketHelper!.emit).not.toHaveBeenCalled();
+    expect(requests).toEqual([]);
+    expect(JSON.stringify(requests).toLowerCase()).not.toContain("recovery");
     for (const notice of Object.values(toastr)) {
       expect(notice).not.toHaveBeenCalled();
     }

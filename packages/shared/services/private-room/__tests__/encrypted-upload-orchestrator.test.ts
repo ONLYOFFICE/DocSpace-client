@@ -1506,15 +1506,23 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
   });
 });
 
-// The requests of an upload into a private room before the recovery key existed.
+// The requests of an upload into a private room before the recovery key
+// existed, with their arguments: the session, the chunk, the finalisation,
+// the uploader's own entry, the room keys, the file's entries, the members'.
 const EXPECTED_UPLOAD_REQUESTS = [
-  "startUploadSession",
-  "uploadChunkSequential",
-  "finalizeUploadSession",
-  "setFileEncryptionKeys",
-  "getRoomEncryptionKeys",
-  "getFileEncryptionAccess",
-  "setFileEncryptionKeys",
+  ["startUploadSession", [1, "<stored name>.docx", 64, "", true, null, true]],
+  ["uploadChunkSequential", [1, "session-1", {}]],
+  ["finalizeUploadSession", [1, "session-1"]],
+  [
+    "setFileEncryptionKeys",
+    [42, [{ userId: "user-1", publicKeyId: "key-1", privateKeyEnc: "enc-data" }]],
+  ],
+  ["getRoomEncryptionKeys", [10]],
+  ["getFileEncryptionAccess", [42]],
+  [
+    "setFileEncryptionKeys",
+    [42, [{ userId: "user-2", publicKeyId: "key-2", privateKeyEnc: "enc-data" }]],
+  ],
 ];
 
 describe("File operations write no entry for the recovery key", () => {
@@ -1524,7 +1532,15 @@ describe("File operations write no entry for the recovery key", () => {
     state: "active",
   };
 
-  const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+  // The stored name of an uploaded file is random; nothing else is rewritten.
+  const STORED_NAME = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.\w+)$/i;
+
+  /** Fails when any recorded request carries the id or the public key of the recovery key. */
+  const expectNoRecoveryKey = (calls: unknown) => {
+    const text = JSON.stringify(calls).toLowerCase();
+    expect(text).not.toContain(RECOVERY_KEY.id);
+    expect(text).not.toContain(RECOVERY_KEY.publicKey.toLowerCase());
+  };
 
   /** Every call of the mocked API during one upload, in order, as plain data. */
   const recordUpload = async (settings: object) => {
@@ -1557,8 +1573,7 @@ describe("File operations write no entry for the recovery key", () => {
             : typeof item === "function"
               ? "function"
               : typeof item === "string"
-                ? // The stored name of a file is random.
-                  item.replace(UUID, "<uuid>")
+                ? item.replace(STORED_NAME, "<stored name>$1")
                 : item,
         ) ?? "null",
       );
@@ -1581,20 +1596,14 @@ describe("File operations write no entry for the recovery key", () => {
     const withoutKey = await recordUpload({});
 
     expect(withKey).toEqual(withoutKey);
-    expect(JSON.stringify(withKey)).not.toContain(RECOVERY_KEY.publicKey);
+    expect(withKey).toEqual(EXPECTED_UPLOAD_REQUESTS);
+    expectNoRecoveryKey(withKey);
   });
 
   it("Upload without a recovery key", async () => {
     const calls = await recordUpload({});
 
-    expect(calls.map(([name]) => name)).toEqual(EXPECTED_UPLOAD_REQUESTS);
-    const recipients = calls
-      .filter(([name]) => name === "setFileEncryptionKeys")
-      .map(([, args]) =>
-        (args as [unknown, Array<{ userId: string }>])[1].map(
-          (entry) => entry.userId,
-        ),
-      );
-    expect(recipients).toEqual([["user-1"], ["user-2"]]);
+    expect(calls).toEqual(EXPECTED_UPLOAD_REQUESTS);
+    expectNoRecoveryKey(calls);
   });
 });

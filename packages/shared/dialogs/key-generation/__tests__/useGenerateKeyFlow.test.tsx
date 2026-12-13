@@ -101,6 +101,7 @@ import {
   serializeIdentity,
 } from "@docspace/shared/services/encryption/identity";
 import { generateRecoveryMnemonic } from "@docspace/shared/services/encryption/recovery";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import { applyNewIdentity } from "@docspace/shared/services/encryption/apply-new-identity";
 import { setEncryptionKeys } from "@docspace/shared/api/privacy";
 
@@ -707,5 +708,41 @@ describe("Key setup dialog", () => {
       await user.keyboard("{Escape}");
       expect(props.onCancel).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: key setup", () => {
+  const introWith = async (hasRecoveryKey: boolean) => {
+    const { KeySetupDialog } = await vi.importActual<
+      typeof import("../KeySetupDialog")
+    >("../KeySetupDialog");
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <KeySetupDialog
+          step="explanation"
+          mnemonic="word"
+          isLoading={false}
+          onContinue={vi.fn()}
+          onPassphraseSubmit={vi.fn()}
+          onRecoveryConfirm={vi.fn()}
+          onBack={vi.fn()}
+          onCancel={vi.fn()}
+        />
+      </HasRecoveryKeyContext.Provider>,
+    );
+  };
+
+  it("Without a recovery key the text is the former one", async () => {
+    await introWith(false);
+
+    expect(screen.getByText("Common:KeySetupIntro")).toBeVisible();
+    expect(screen.queryByText("Common:KeySetupIntroWithRecoveryKey")).toBeNull();
+  });
+
+  it("With a recovery key the text is the new one", async () => {
+    await introWith(true);
+
+    expect(screen.getByText("Common:KeySetupIntroWithRecoveryKey")).toBeVisible();
+    expect(screen.queryByText("Common:KeySetupIntro")).toBeNull();
   });
 });

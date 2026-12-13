@@ -42,6 +42,7 @@ import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { Events } from "@docspace/shared/enums";
 import { EmptyView } from "@docspace/shared/components/empty-view";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 import type { EmptyViewOptionsType } from "@docspace/shared/components/empty-view";
 import type { Nullable } from "@docspace/shared/types";
 import type { TRoomSecurity } from "@docspace/shared/api/rooms/types";
@@ -82,6 +83,7 @@ const EmptyPrivateRoomView = ({
 }: EmptyPrivateRoomViewProps) => {
   const { t } = useTranslation(["EmptyView", "Common", "Translations"]);
   const { isBase } = useTheme();
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const items = [
     { text: t("Common:PrivateRoomEmptyBenefitE2EE"), Icon: EncryptionIcon },
@@ -212,7 +214,11 @@ const EmptyPrivateRoomView = ({
   return (
     <EmptyView
       icon={isBase ? <EmptyPrivateRoomLightIcon /> : <EmptyPrivateRoomDarkIcon />}
-      title={t("Common:PrivateRoomEmptyTitle")}
+      title={
+        hasRecoveryKey
+          ? t("Common:PrivateRoomEmptyTitleWithRecoveryKey")
+          : t("Common:PrivateRoomEmptyTitle")
+      }
       description={null}
       extraContent={benefits}
       options={options}

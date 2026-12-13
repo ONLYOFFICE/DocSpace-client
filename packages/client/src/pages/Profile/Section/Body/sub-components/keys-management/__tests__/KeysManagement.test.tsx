@@ -110,6 +110,8 @@ import {
   removePasskeyUnlock,
 } from "@docspace/shared/services/encryption/passkey-unlock";
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 import KeysManagement from "../KeysManagement";
 
 const KEY = {
@@ -658,5 +660,30 @@ describe("KeysManagement before the key list is known", () => {
     ).toBeNull();
     expect(screen.queryByRole("button", { name: "Common:ImportKey" })).toBeNull();
     expect(screen.queryByText("Common:EncryptionKeysLoadFailed")).toBeNull();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: Keys management", () => {
+  const introWith = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Provider
+          userStore={{
+            encryptionKeys: [KEY],
+            setUserEncryptionKeys: vi.fn(),
+            user: { id: "user-1", email: "user@example.com" },
+          }}
+        >
+          <KeysManagement />
+        </Provider>
+      </HasRecoveryKeyContext.Provider>,
+    ).getByTestId("keys_management_intro").textContent;
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(introWith(false)).toBe("Common:KeysManagementIntro");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(introWith(true)).toBe("Common:KeysManagementIntroWithRecoveryKey");
   });
 });

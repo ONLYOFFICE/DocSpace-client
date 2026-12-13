@@ -45,6 +45,7 @@
 
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import EncryptedRoomIconUrl from "PUBLIC_DIR/images/icons/16/security.private.react.svg?url";
 
@@ -59,9 +60,14 @@ type PrivateRoomHeaderProps = Omit<HeaderProps, "current" | "titleIcon" | "title
 const PrivateRoomHeader: React.FC<PrivateRoomHeaderProps> = (props) => {
   const { t } = useTranslation(["Common"]);
   const isEncrypted = props.current?.private === true;
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const titleIcon = isEncrypted ? EncryptedRoomIconUrl : "";
-  const titleIconTooltip = isEncrypted ? t("Common:PrivateRoomDescription") : "";
+  const titleIconTooltip = !isEncrypted
+    ? ""
+    : hasRecoveryKey
+      ? t("Common:PrivateRoomDescriptionWithRecoveryKey")
+      : t("Common:PrivateRoomDescription");
 
   return (
     <Header

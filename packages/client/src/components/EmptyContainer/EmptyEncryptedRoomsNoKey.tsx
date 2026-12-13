@@ -40,6 +40,7 @@ import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { EmptyView } from "@docspace/shared/components/empty-view";
 import { useGenerateKeyFlow } from "@docspace/shared/dialogs/key-generation";
 import { getEncryptionKeys } from "@docspace/shared/api/privacy";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 
 import styles from "./EmptyPrivateRoomView.module.scss";
@@ -79,6 +80,7 @@ const EmptyEncryptedRoomsNoKey = ({
 }: EmptyEncryptedRoomsNoKeyProps) => {
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const refreshKeysFromServer = useCallback(async () => {
     try {
@@ -110,7 +112,9 @@ const EmptyEncryptedRoomsNoKey = ({
           title={t("Common:EncryptedRoomsNoKeyTitle")}
           description={
             <span className={styles.noKeyDescription}>
-              {t("Common:EncryptedRoomsNoKeyDescription")}
+              {hasRecoveryKey
+                ? t("Common:EncryptedRoomsNoKeyDescriptionWithRecoveryKey")
+                : t("Common:EncryptedRoomsNoKeyDescription")}
               <span className={styles.noKeyStart}>
                 {t("Common:EncryptedRoomsNoKeyStart")}
               </span>

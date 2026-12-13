@@ -57,6 +57,7 @@ import {
   usePasskeyUnlock,
 } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -286,7 +287,8 @@ const PassphraseUnlockAdapter = inject(({ userStore }) => ({
 
 // Read encryptionKeys in render (observer), not the inject mapper, so userKeys
 // tracks the async keys load — otherwise it stays a stale null.
-const EncryptionProviderWrapper = observer(({ userStore, children }) => {
+const EncryptionProviderWrapper = observer(
+  ({ userStore, filesSettingsStore, children }) => {
   const keys = userStore?.encryptionKeys;
   const ownerId = userStore?.user?.id;
   const ownerIdStr = ownerId ? String(ownerId) : undefined;
@@ -322,11 +324,16 @@ const EncryptionProviderWrapper = observer(({ userStore, children }) => {
       <RoomUnlockEffect />
       <DeviceSetupHintEffect />
       <GhostStateToastEffect />
-      {children}
+      <HasRecoveryKeyContext.Provider
+        value={!!filesSettingsStore?.activeRecoveryKey}
+      >
+        {children}
+      </HasRecoveryKeyContext.Provider>
     </EncryptionProvider>
   );
 });
 
-export default inject(({ userStore }) => ({ userStore }))(
-  EncryptionProviderWrapper,
-);
+export default inject(({ userStore, filesSettingsStore }) => ({
+  userStore,
+  filesSettingsStore,
+}))(EncryptionProviderWrapper);

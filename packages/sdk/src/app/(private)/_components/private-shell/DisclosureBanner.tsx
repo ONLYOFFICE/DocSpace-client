@@ -38,6 +38,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import { useEncryptionIdentityStore } from "../../_store/EncryptionIdentityStore";
 
@@ -47,6 +48,7 @@ const STORAGE_PREFIX = "private-disclosure-dismissed:";
 
 const DisclosureBannerInner: React.FC = () => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const identityStore = useEncryptionIdentityStore();
   const userId = identityStore.userKeys?.userId ?? identityStore.ownerId;
 
@@ -79,9 +81,15 @@ const DisclosureBannerInner: React.FC = () => {
   return (
     <div className={styles.banner} role="status" data-test-id="private-disclosure-banner">
       <div className={styles.content}>
-        <p className={styles.title}>{t("Common:PrivateRoomDisclosureTitle")}</p>
+        <p className={styles.title}>
+          {hasRecoveryKey
+            ? t("Common:PrivateRoomDisclosureTitleWithRecoveryKey")
+            : t("Common:PrivateRoomDisclosureTitle")}
+        </p>
         <p className={styles.body}>
-          {t("Common:PrivateRoomDisclosureBody")}
+          {hasRecoveryKey
+            ? t("Common:PrivateRoomDisclosureBodyWithRecoveryKey")
+            : t("Common:PrivateRoomDisclosureBody")}
         </p>
       </div>
       <button

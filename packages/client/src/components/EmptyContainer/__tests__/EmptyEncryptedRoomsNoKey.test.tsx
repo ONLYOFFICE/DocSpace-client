@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 const mocks = vi.hoisted(() => ({
   generate: { request: vi.fn(), isPending: false, modals: null },
 }));
@@ -59,5 +61,31 @@ describe("An empty section invites a user without a key to create one", () => {
     ["Rooms section", { isPrivateRoomsRoot: false }, false],
   ])("%s", (_name, over, expected) => {
     expect(shown(over)).toBe(expected);
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the section for a user without a key", () => {
+  const renderView = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <EmptyEncryptedRoomsNoKey userId="user-1" />
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    renderView(false);
+
+    expect(
+      screen.getByText(/Common:EncryptedRoomsNoKeyDescription$/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/WithRecoveryKey/)).toBeNull();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    renderView(true);
+
+    expect(
+      screen.getByText(/Common:EncryptedRoomsNoKeyDescriptionWithRecoveryKey/),
+    ).toBeInTheDocument();
   });
 });

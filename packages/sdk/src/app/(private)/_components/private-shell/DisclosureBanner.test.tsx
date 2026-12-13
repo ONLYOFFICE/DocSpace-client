@@ -55,6 +55,8 @@ vi.mock("../../_store/EncryptionIdentityStore", () => ({
   useEncryptionIdentityStore: () => env.identity,
 }));
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 import DisclosureBanner from "./DisclosureBanner";
 
 const banner = (container: HTMLElement) =>
@@ -153,5 +155,48 @@ describe("Shell side effects: banner shown once", () => {
       act(() => dismissButton(container)?.click()),
     ).not.toThrow();
     expect(banner(container)).toBeNull();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the disclosure of the SDK", () => {
+  let root: Root | null = null;
+
+  const textWith = (hasRecoveryKey: boolean) => {
+    const container = document.createElement("div");
+    root = createRoot(container);
+    act(() =>
+      root?.render(
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          <DisclosureBanner />
+        </HasRecoveryKeyContext.Provider>,
+      ),
+    );
+    return Array.from(container.querySelectorAll("p")).map(
+      (p) => p.textContent,
+    );
+  };
+
+  beforeEach(() => {
+    localStorage.clear();
+    env.identity.userKeys = { userId: "user-1" };
+  });
+
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+  });
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(textWith(false)).toEqual([
+      "Common:PrivateRoomDisclosureTitle",
+      "Common:PrivateRoomDisclosureBody",
+    ]);
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(textWith(true)).toEqual([
+      "Common:PrivateRoomDisclosureTitleWithRecoveryKey",
+      "Common:PrivateRoomDisclosureBodyWithRecoveryKey",
+    ]);
   });
 });

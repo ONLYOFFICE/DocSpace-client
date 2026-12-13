@@ -37,6 +37,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { CategoryType } from "@docspace/shared/constants";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 
 import { isPrivateRoomsSectionRoot } from "SRC_DIR/helpers/privateRoomsSection";
 
@@ -85,5 +86,22 @@ describe("isPrivateRoomsSectionRoot", () => {
       isPrivateRoomsSectionRoot(at("/rooms/shared/filter"), true, false),
     ).toBe(false);
     expect(CategoryType.PrivateRooms).toBeDefined();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the note of the Private list", () => {
+  const noteWith = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <PrivateSectionNote isSectionRoot />
+      </HasRecoveryKeyContext.Provider>,
+    ).getByTestId("private_section_note").textContent;
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(noteWith(false)).toBe("Common:PrivateRoomsSectionNote");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(noteWith(true)).toBe("Common:PrivateRoomsSectionNoteWithRecoveryKey");
   });
 });

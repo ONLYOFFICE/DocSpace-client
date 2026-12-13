@@ -38,6 +38,7 @@ import { Provider } from "mobx-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Events } from "@docspace/shared/enums";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 
 const device = vi.hoisted(() => ({ isMobile: false }));
 
@@ -222,5 +223,37 @@ describe("Mobile tap on PDF tile", () => {
 
     expect(events.listener).toHaveBeenCalledTimes(1);
     expect(toastr.info).not.toHaveBeenCalled();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the empty private room", () => {
+  const renderRoot = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Provider
+          selectedFolderStore={{ security: { Create: true } }}
+          uploadDataStore={{ shouldEncryptCurrentUpload: () => true }}
+        >
+          <EmptyPrivateRoomView />
+        </Provider>
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    renderRoot(false);
+
+    expect(screen.getByText("Common:PrivateRoomEmptyTitle")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Common:PrivateRoomEmptyTitleWithRecoveryKey"),
+    ).toBeNull();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    renderRoot(true);
+
+    expect(
+      screen.getByText("Common:PrivateRoomEmptyTitleWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:PrivateRoomEmptyTitle")).toBeNull();
   });
 });

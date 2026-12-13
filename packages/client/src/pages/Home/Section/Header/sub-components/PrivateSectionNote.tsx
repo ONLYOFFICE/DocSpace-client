@@ -37,6 +37,7 @@ import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 import SecurityPrivateIcon from "PUBLIC_DIR/images/icons/12/security.private.react.svg";
 
 import styles from "./PrivateSectionNote.module.scss";
@@ -56,6 +57,7 @@ const PrivateSectionNote = ({
   className,
 }: PrivateSectionNoteProps) => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
 
   if (!isSectionRoot) return null;
 
@@ -66,7 +68,9 @@ const PrivateSectionNote = ({
     >
       <SecurityPrivateIcon className={styles.mark} aria-hidden="true" />
       <Text as="span" className={styles.text} truncate>
-        {t("Common:PrivateRoomsSectionNote")}
+        {hasRecoveryKey
+          ? t("Common:PrivateRoomsSectionNoteWithRecoveryKey")
+          : t("Common:PrivateRoomsSectionNote")}
       </Text>
     </span>
   );

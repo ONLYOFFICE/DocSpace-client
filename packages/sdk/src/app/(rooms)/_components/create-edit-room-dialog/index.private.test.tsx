@@ -122,6 +122,8 @@ vi.mock("@/app/(docspace)/_store/DialogsStore", async (io) => ({
   useDialogsStore: () => ({ getCovers: vi.fn(), covers: [] }),
 }));
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 import CreateEditRoomDialog from ".";
 
 describe("CreateEditRoomDialog of a private room", () => {
@@ -130,12 +132,15 @@ describe("CreateEditRoomDialog of a private room", () => {
 
   const render = async (
     props: Partial<React.ComponentProps<typeof CreateEditRoomDialog>>,
+    hasRecoveryKey = false,
   ) => {
     container = document.createElement("div");
     root = createRoot(container);
     await act(async () => {
       root?.render(
-        <CreateEditRoomDialog visible onClose={vi.fn()} {...props} />,
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          <CreateEditRoomDialog visible onClose={vi.fn()} {...props} />
+        </HasRecoveryKeyContext.Provider>,
       );
     });
   };
@@ -232,6 +237,23 @@ describe("CreateEditRoomDialog of a private room", () => {
     await render({ isPrivate: true });
 
     expect(container.textContent).toContain("Common:PrivateRoomTitle");
+  });
+
+  it("Without a recovery key the text is the former one", async () => {
+    await render({ isPrivate: true });
+
+    expect(container.textContent).toContain(
+      "Common:PrivateRoomPanelDescription",
+    );
+    expect(container.textContent).not.toContain("WithRecoveryKey");
+  });
+
+  it("With a recovery key the text is the new one", async () => {
+    await render({ isPrivate: true }, true);
+
+    expect(container.textContent).toContain(
+      "Common:PrivateRoomPanelDescriptionWithRecoveryKey",
+    );
   });
 
   it("Creating a private room", async () => {

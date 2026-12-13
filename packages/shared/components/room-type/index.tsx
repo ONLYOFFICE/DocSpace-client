@@ -35,6 +35,8 @@
 
 import type { KeyboardEventHandler, MouseEventHandler } from "react";
 import { useTranslation } from "react-i18next";
+
+import { useHasRecoveryKey } from "../../context/recovery-key";
 import { ReactSVG } from "react-svg";
 import classNames from "classnames";
 
@@ -76,6 +78,7 @@ const RoomType = ({
   helpUrl,
 }: RoomTypeProps) => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
 
   // The fixed type at the top of the form of a skill set or a knowledge
   // base is named as the AI Chat section names it, not as a room type.
@@ -97,6 +100,7 @@ const RoomType = ({
           roomType,
           isTemplate,
           isFormSection,
+          hasRecoveryKey,
         ),
   };
 

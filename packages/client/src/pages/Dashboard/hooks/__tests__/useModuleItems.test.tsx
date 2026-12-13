@@ -40,6 +40,7 @@ const navigate = vi.fn();
 
 vi.mock("react-router", () => ({ useNavigate: () => navigate }));
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import { takePrivateRoomCreateRequest } from "SRC_DIR/helpers/privateRoomCreateRequest";
 
 import { useModuleItems, type UseModuleItemsProps } from "../useModuleItems";
@@ -127,5 +128,26 @@ describe("useModuleItems: the card of private rooms", () => {
     expect(
       privateCard({ privateRooms: "off", canEnableApps: false }),
     ).toBeUndefined();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the dashboard card", () => {
+  const descriptionWith = (hasRecoveryKey: boolean) =>
+    renderHook(() => useModuleItems(baseProps), {
+      wrapper: ({ children }) => (
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          {children}
+        </HasRecoveryKeyContext.Provider>
+      ),
+    }).result.current.find((item) => item.id === "e2e-rooms")?.description;
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(descriptionWith(false)).toBe("Common:DashboardE2eRoomsDescription");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(descriptionWith(true)).toBe(
+      "Common:DashboardE2eRoomsDescriptionWithRecoveryKey",
+    );
   });
 });

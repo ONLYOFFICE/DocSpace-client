@@ -47,6 +47,7 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import { meetsPassphraseRules } from "@docspace/shared/services/encryption/passphrase-strength";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
 import { useKeyDialogCloseGuard } from "../key-dialog-close-guard";
@@ -94,6 +95,7 @@ export const KeySetupDialog = ({
   onCancel,
 }: KeySetupDialogProps) => {
   const { t, ready } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const titleId = useId();
 
   const [passphrase, setPassphrase] = useState("");
@@ -212,7 +214,11 @@ export const KeySetupDialog = ({
                 className={styles.explanation}
                 data-testid="key_setup_explanation"
               >
-                <Text fontSize="13px">{t("Common:KeySetupIntro")}</Text>
+                <Text fontSize="13px">
+                  {hasRecoveryKey
+                    ? t("Common:KeySetupIntroWithRecoveryKey")
+                    : t("Common:KeySetupIntro")}
+                </Text>
                 <dl className={styles.terms}>
                   {(
                     [

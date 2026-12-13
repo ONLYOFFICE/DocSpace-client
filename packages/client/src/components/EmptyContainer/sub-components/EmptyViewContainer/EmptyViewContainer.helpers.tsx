@@ -113,6 +113,7 @@ export const getDescription = (
   isFormsScope: boolean = false,
   filterFolderType: Nullable<number[]> = null,
   isPrivateScope: boolean = false,
+  hasRecoveryKey: boolean = false,
 ): React.ReactNode => {
   const isNotAdmin = isUser(access);
 
@@ -126,6 +127,7 @@ export const getDescription = (
       isFormsScope,
       filterFolderType,
       isPrivateScope,
+      hasRecoveryKey,
     );
 
   if (isFolder)
@@ -229,6 +231,7 @@ export const getOptions = (
   isPrivateScope: boolean = false,
   isCreateMarkdownAvailable: boolean = false,
   isCreateSkillAvailable: boolean = false,
+  hasRecoveryKey: boolean = false,
 ): EmptyViewOptionsType => {
   const isFormFiller = access === ShareAccessRights.FormFilling;
   const isCollaborator = access === ShareAccessRights.Collaborator;
@@ -573,7 +576,9 @@ export const getOptions = (
               {
                 ...createRoom,
                 title: t("Common:CreatePrivateRoom"),
-                description: t("Common:PrivateRoomDescription"),
+                description: hasRecoveryKey
+                  ? t("Common:PrivateRoomDescriptionWithRecoveryKey")
+                  : t("Common:PrivateRoomDescription"),
               },
             ]
           : [],

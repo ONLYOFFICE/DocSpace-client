@@ -55,6 +55,7 @@ import FilesFilter from "@docspace/shared/api/files/filter";
 import type { TTranslation } from "@docspace/shared/types";
 import { CategoryType } from "@docspace/shared/constants";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
@@ -107,6 +108,7 @@ export const useEmptyView = (
       : isFormsSectionScope(filterFolderType);
 
   const isPrivateScope = isPrivateRoomsRoute(pathname);
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const emptyViewOptions = useMemo(() => {
     const description = getDescription(
@@ -124,6 +126,7 @@ export const useEmptyView = (
       isFormsScope,
       filterFolderType,
       isPrivateScope,
+      hasRecoveryKey,
     );
     const title = getTitle(
       type,
@@ -169,6 +172,7 @@ export const useEmptyView = (
     isFormsScope,
     filterFolderType,
     isPrivateScope,
+    hasRecoveryKey,
   ]);
 
   return emptyViewOptions;
@@ -225,6 +229,7 @@ export const useOptions = (
 ) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const getTrashSection = () => {
     if (pathname.includes("/forms/trash")) return "forms";
@@ -544,6 +549,7 @@ export const useOptions = (
         isPrivateRoomsRoute(pathname),
         isCreateMarkdownAvailable,
         isCreateSkillAvailable,
+        hasRecoveryKey,
       ),
     [
       type,
@@ -586,6 +592,7 @@ export const useOptions = (
       isCreateMarkdownAvailable,
       isCreateSkillAvailable,
       pathname,
+      hasRecoveryKey,
     ],
   );
 

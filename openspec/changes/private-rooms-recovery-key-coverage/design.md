@@ -523,11 +523,15 @@ not touched.
     ending `WithRecoveryKey`. Each call site becomes two literal calls,
     `hasKey ? t("Common:…WithRecoveryKey") : t("Common:…")`, with no
     computed key name. `hasKey` is the presence of an active recovery key
-    in the files settings the page already holds:
-    `FilesSettingsStore.activeRecoveryKey` in the client, the settings of
-    the rendered page in the SDK, a property in the shared components
-    (`RoomType.utils.ts`, `empty-private-rooms-list`, `empty-private-room`,
-    `KeySetupDialog.tsx`). It does not wait for trust or for an unlock: the
+    in the files settings the page already holds, given to every call site
+    by one context of the shared package
+    (`packages/shared/context/recovery-key`, false where no provider is
+    mounted): the client provides `FilesSettingsStore.activeRecoveryKey` in
+    `EncryptionProviderWrapper.jsx`, the SDK the settings of the rendered
+    page in `EncryptionShell.tsx`, and the shared components (`RoomType`,
+    `empty-private-rooms-list`, `empty-private-room`, `KeySetupDialog.tsx`)
+    read it, so no property is passed through their callers; the editor
+    mounts no provider. It does not wait for trust or for an unlock: the
     wording describes the portal, not the device. A call site whose page
     holds no files settings keeps the former text and gets no request; so
     does the page of a link visitor, whose files settings carry no
@@ -595,6 +599,11 @@ The block above the file list takes its title from
 namespace with one value. Each key is added by the task that first renders
 it, with its translator comment, since the locale tests also refuse a key
 no code calls.
+
+The eleven second wordings were added on 2026-12-13 (task 3.3). The
+locale tests pass for them except `NotTranslatedOnBaseLanguages` and
+`NotTranslatedOnAllLanguages`, which the pre-push gate skips: the
+translations belong to the stage of texts.
 
 The change dialog reuses `Common:KeyChangedKnownFingerprint`,
 `Common:KeyChangedNewFingerprint`, `Common:KeyChangedFirstSeen`,

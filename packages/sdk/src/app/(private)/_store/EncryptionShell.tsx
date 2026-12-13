@@ -45,6 +45,9 @@ import {
 import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
+import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
 
 import { useEncryptionIdentityStore } from "./EncryptionIdentityStore";
 import { useKeysManagementLink } from "../_hooks/useKeysManagementLink";
@@ -87,6 +90,8 @@ type EncryptionShellProps = { children: React.ReactNode };
 const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
   const identityStore = useEncryptionIdentityStore();
   const userKeys = identityStore.userKeys;
+  const hasRecoveryKey =
+    useFilesSettingsStore()?.filesSettings?.recoveryKey?.state === "active";
 
   useDeviceRecordPruning(identityStore.ownerId, identityStore.keys);
 
@@ -110,8 +115,10 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
       <FilenameRecoveryEffect />
       <BackfillEncryptedRoomEffect />
       <PostUnlockGateResetEffect />
-      <DisclosureBanner />
-      {children}
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <DisclosureBanner />
+        {children}
+      </HasRecoveryKeyContext.Provider>
     </EncryptionProvider>
   );
 };

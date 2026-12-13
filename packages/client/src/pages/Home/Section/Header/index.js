@@ -106,10 +106,12 @@ import { useContactsHeader } from "./useContacts";
 import { getWarningText } from "../getWarningText";
 import { AnalyzeResponsesButton } from "./sub-components/AnalyzeResponses";
 import { showsNavigationButton } from "./navigationButton";
+import { privateRoomTooltip } from "./privateRoomTooltip";
 import KeyStateIndicator from "./sub-components/KeyStateIndicator";
 import PrivateSectionNote from "./sub-components/PrivateSectionNote";
 import { ChatToolbar } from "@onlyoffice/apps-ui-kit/ai-agent/chat-toolbar";
 import { getNewRoomLabel } from "SRC_DIR/helpers/newRoomLabel";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 import { getAgentRights } from "SRC_DIR/helpers/agentRights";
 import { ProjectLogo } from "SRC_DIR/pages/AiProjects/sub-components/list/ProjectLogo";
 
@@ -266,6 +268,8 @@ const SectionHeaderContent = (props) => {
   // the crumb to /rooms/shared/... and switch the section to Rooms.
   const isFormsRoute = location.pathname.startsWith("/forms");
   const currentGroupName = currentGroup?.name;
+
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const { getContactsMenuItems, onContactsChange } = useContactsHeader({
     setUsersSelected,
@@ -646,7 +650,7 @@ const SectionHeaderContent = (props) => {
   const titleIconTooltip = React.useMemo(() => {
     if (sharedType) return t("Files:RecentlyOpenedTooltip");
 
-    if (isEncryptedRoom) return t("Common:PrivateRoomDescription");
+    if (isEncryptedRoom) return privateRoomTooltip(t, hasRecoveryKey);
 
     if (lifetime)
       return `${t("Common:RoomFilesLifetime", {
@@ -661,7 +665,7 @@ const SectionHeaderContent = (props) => {
       }`;
 
     return null;
-  }, [sharedType, isEncryptedRoom, lifetime, t]);
+  }, [sharedType, isEncryptedRoom, hasRecoveryKey, lifetime, t]);
 
   const onLogoClick = React.useCallback(() => {
     if (isFrame) return;

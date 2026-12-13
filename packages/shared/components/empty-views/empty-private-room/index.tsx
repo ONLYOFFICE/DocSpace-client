@@ -38,6 +38,8 @@ import { useTranslation } from "react-i18next";
 
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
+import { useHasRecoveryKey } from "../../../context/recovery-key";
+
 import EmptyPrivateRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
 import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 import DefaultFolderLightIcon from "PUBLIC_DIR/images/emptyview/empty.default.folder.light.svg";
@@ -79,6 +81,7 @@ export const EmptyPrivateRoomView: React.FC<EmptyPrivateRoomViewProps> = ({
   // namespace, so there's a single source of truth across both consumers.
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const items = [
     { text: t("Common:PrivateRoomEmptyBenefitE2EE"), Icon: EncryptionIcon },
@@ -110,7 +113,9 @@ export const EmptyPrivateRoomView: React.FC<EmptyPrivateRoomViewProps> = ({
       <h3 className={styles.title}>
         {isFolder
           ? t("Common:EmptyScreenFolder")
-          : t("Common:PrivateRoomEmptyTitle")}
+          : hasRecoveryKey
+            ? t("Common:PrivateRoomEmptyTitleWithRecoveryKey")
+            : t("Common:PrivateRoomEmptyTitle")}
       </h3>
       {isFolder ? null : (
         <ul className={styles.list}>

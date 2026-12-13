@@ -97,6 +97,7 @@ export const getRoomTypeDescriptionTranslation = (
   roomType: RoomsType = 1,
   isTemplate: boolean = false,
   isFormSection: boolean = false,
+  hasRecoveryKey: boolean = false,
 ) => {
   if (isFormSection)
     return isTemplate
@@ -119,7 +120,9 @@ export const getRoomTypeDescriptionTranslation = (
     case RoomsType.FormRoom:
       return t("Common:FormFilingRoomInfo");
     case RoomsTypePrivate:
-      return t("Common:PrivateRoomPanelDescription");
+      return hasRecoveryKey
+        ? t("Common:PrivateRoomPanelDescriptionWithRecoveryKey")
+        : t("Common:PrivateRoomPanelDescription");
     case RoomsType.InstructionsRoom:
       return t("Common:InstructionsRoomDescription");
     case RoomsType.KnowledgeRoom:

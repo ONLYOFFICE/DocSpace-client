@@ -39,6 +39,8 @@ import { useTranslation } from "react-i18next";
 import { EmptyView } from "../../empty-view";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
+import { useHasRecoveryKey } from "../../../context/recovery-key";
+
 import EmptyPrivateRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
 import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 
@@ -51,6 +53,7 @@ import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.
 export const EmptyPrivateRoomsList: React.FC = () => {
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const icon = isBase ? (
     <EmptyPrivateRoomLightIcon />
@@ -62,7 +65,11 @@ export const EmptyPrivateRoomsList: React.FC = () => {
     <EmptyView
       icon={icon}
       title={t("Common:PrivateRoomsListEmptyTitle")}
-      description={t("Common:PrivateRoomsListEmptyDescription")}
+      description={
+        hasRecoveryKey
+          ? t("Common:PrivateRoomsListEmptyDescriptionWithRecoveryKey")
+          : t("Common:PrivateRoomsListEmptyDescription")
+      }
       options={[]}
     />
   );

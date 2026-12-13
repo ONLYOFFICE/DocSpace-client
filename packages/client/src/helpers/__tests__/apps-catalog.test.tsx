@@ -40,6 +40,8 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 import { useAppsCatalog } from "../apps-catalog";
 
 describe("useAppsCatalog", () => {
@@ -52,6 +54,27 @@ describe("useAppsCatalog", () => {
         description: "Common:DashboardE2eRoomsDescription",
         alwaysOn: false,
       }),
+    );
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the apps catalog", () => {
+  const descriptionWith = (hasRecoveryKey: boolean) =>
+    renderHook(() => useAppsCatalog(), {
+      wrapper: ({ children }) => (
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          {children}
+        </HasRecoveryKeyContext.Provider>
+      ),
+    }).result.current.find((app) => app.id === "e2e-rooms")?.description;
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(descriptionWith(false)).toBe("Common:DashboardE2eRoomsDescription");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(descriptionWith(true)).toBe(
+      "Common:DashboardE2eRoomsDescriptionWithRecoveryKey",
     );
   });
 });

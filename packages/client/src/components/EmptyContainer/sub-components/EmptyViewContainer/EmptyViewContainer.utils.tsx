@@ -308,6 +308,7 @@ export const getRootDescription = (
   isFormsScope: boolean = false,
   filterFolderType: Nullable<number[]> = null,
   isPrivateScope: boolean = false,
+  hasRecoveryKey: boolean = false,
 ) => {
   return match([rootFolderType, access])
     .with([P._, P.when(() => isPublicRoom)], () => (
@@ -319,7 +320,9 @@ export const getRootDescription = (
     ))
     .with([FolderType.Rooms, P.when(() => isPrivateScope)], () =>
       access === ShareAccessRights.None
-        ? t("Common:PrivateRoomsListEmptyDescription")
+        ? hasRecoveryKey
+          ? t("Common:PrivateRoomsListEmptyDescriptionWithRecoveryKey")
+          : t("Common:PrivateRoomsListEmptyDescription")
         : t("EmptyView:EmptyRootPrivateRoomsUserDescription"),
     )
     .with([FolderType.Rooms, ShareAccessRights.None], () =>

@@ -37,6 +37,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { HasRecoveryKeyContext } from "../../../context/recovery-key";
 import { EmptyPrivateRoomView } from "./index";
 
 // Spec: private-rooms/file-operations, "Empty folder inside a private room shows a folder empty view"
@@ -102,5 +103,29 @@ describe("EmptyPrivateRoomView (shared)", () => {
 
     expect(screen.getByText("Common:EmptyScreenFolder")).toBeInTheDocument();
     expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the empty private room (shared)", () => {
+  const renderRoot = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <EmptyPrivateRoomView />
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    renderRoot(false);
+
+    expect(screen.getByText("Common:PrivateRoomEmptyTitle")).toBeInTheDocument();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    renderRoot(true);
+
+    expect(
+      screen.getByText("Common:PrivateRoomEmptyTitleWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:PrivateRoomEmptyTitle")).toBeNull();
   });
 });

@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
 import { RoomsType, RoomsTypePrivate } from "../../enums";
+import { HasRecoveryKeyContext } from "../../context/recovery-key";
 import RoomType from "./index";
 import styles from "./RoomType.module.scss";
 
@@ -337,5 +338,37 @@ describe("RoomType", () => {
       const element = screen.getByTestId("room-type-list-item");
       expect(element).toHaveAttribute("data-selected-id", selectedId);
     });
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the private room type", () => {
+  const descriptionWith = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <RoomType
+          type="displayItem"
+          roomType={RoomsTypePrivate}
+          onClick={vi.fn()}
+          isOpen={false}
+          selectedId=""
+        />
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    descriptionWith(false);
+
+    expect(
+      screen.getByText("Common:PrivateRoomPanelDescription"),
+    ).toBeInTheDocument();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    descriptionWith(true);
+
+    expect(
+      screen.getByText("Common:PrivateRoomPanelDescriptionWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:PrivateRoomPanelDescription")).toBeNull();
   });
 });

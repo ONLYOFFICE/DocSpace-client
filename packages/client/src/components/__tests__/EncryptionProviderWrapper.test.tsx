@@ -85,6 +85,7 @@ import {
 } from "@docspace/shared/services/encryption/ghost-state-notifier";
 
 import { roomUnlockRequest } from "SRC_DIR/helpers/roomUnlockRequest";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 
 const wrapperModule = await import("../EncryptionProviderWrapper");
 const EncryptionProviderWrapper =
@@ -435,5 +436,36 @@ describe("Unreadable file", () => {
     reportPotentialGhostState(new NoAccessError());
 
     expect(toastr.warning).not.toHaveBeenCalled();
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the flag the client gives its pages", () => {
+  const flagWith = (activeRecoveryKey: unknown) => {
+    render(
+      <Provider
+        userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
+        filesSettingsStore={{ activeRecoveryKey }}
+      >
+        <EncryptionProviderWrapper>
+          <span />
+        </EncryptionProviderWrapper>
+      </Provider>,
+    );
+    const children = encryption.providerProps?.children as React.ReactElement[];
+    const provider = children.find(
+      (child) => child?.type === HasRecoveryKeyContext.Provider,
+    ) as React.ReactElement<{ value: boolean }>;
+    return provider.props.value;
+  };
+
+  it("Link visitor", () => {
+    // A visitor's files settings carry no recovery key.
+    expect(flagWith(null)).toBe(false);
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(
+      flagWith({ id: "rk", publicKey: "pub", fingerprint: "ab" }),
+    ).toBe(true);
   });
 });

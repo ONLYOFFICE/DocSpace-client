@@ -183,3 +183,66 @@ describe("Empty state of the Private section", () => {
     expect(titles).not.toContain("Common:CreatePrivateRoom");
   });
 });
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the empty Private section", () => {
+  const withKey = (hasRecoveryKey: boolean) => ({
+    description: getDescription(
+      RoomsType.CustomRoom,
+      t,
+      CAN_CREATE as never,
+      false,
+      null,
+      null,
+      false,
+      true,
+      FolderType.Rooms,
+      false,
+      null,
+      false,
+      null,
+      true,
+      hasRecoveryKey,
+    ),
+    option: optionsOf(
+      getOptions(
+        RoomsType.CustomRoom,
+        null,
+        t,
+        CAN_CREATE as never,
+        false,
+        null,
+        null,
+        false,
+        true,
+        FolderType.Rooms,
+        actions,
+        "",
+        false,
+        false,
+        "personal",
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        hasRecoveryKey,
+      ),
+    )[0].description,
+  });
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(withKey(false)).toEqual({
+      description: "Common:PrivateRoomsListEmptyDescription",
+      option: "Common:PrivateRoomDescription",
+    });
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(withKey(true)).toEqual({
+      description: "Common:PrivateRoomsListEmptyDescriptionWithRecoveryKey",
+      option: "Common:PrivateRoomDescriptionWithRecoveryKey",
+    });
+  });
+});

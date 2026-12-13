@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { autorun } from "mobx";
 
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
@@ -191,6 +191,92 @@ describe("The recovery key of the portal is read from the files settings", () =>
 
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((id) => id === KEY.id)).toBe(true);
+  });
+});
+
+describe("An announced recovery key the settings do not show yet is read again", () => {
+  /** The times, since the announcement, at which the settings were read. */
+  let readAt: number[] = [];
+  const readTimes = (start: number) => readAt.map((at) => at - start);
+  /** Answers each read with the key `answer` gives, noting when it came. */
+  const answerReads = (answer: () => TRecoveryKey | undefined) => {
+    readAt = [];
+    getSettingsFiles.mockImplementation(async () => {
+      readAt.push(Date.now());
+      return settingsWith(answer());
+    });
+  };
+  const announce = (id: string) =>
+    (announcementListener() as unknown as (data: object) => void)({
+      id,
+      state: "active",
+    });
+  const EVERY_READ_AT = [
+    0, 2000, 5000, 10000, 40000, 70000, 100000, 130000, 160000, 190000,
+    220000, 250000, 280000,
+  ];
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    getSettingsFiles.mockReset();
+  });
+
+  it("Id appears on a later read", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    const start = Date.now();
+    answerReads(() => (Date.now() - start >= 5000 ? OTHER_KEY : KEY));
+
+    announce(OTHER_KEY.id);
+    await vi.advanceTimersByTimeAsync(400000);
+
+    expect(readTimes(start)).toEqual([0, 2000, 5000]);
+    expect(store.recoveryKey).toEqual(OTHER_KEY);
+    await vi.waitFor(() =>
+      expect(store.activeRecoveryKey?.id).toBe(OTHER_KEY.id),
+    );
+  });
+
+  it("Id never appears", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    const start = Date.now();
+    answerReads(() => KEY);
+
+    announce(OTHER_KEY.id);
+    await vi.advanceTimersByTimeAsync(600000);
+
+    expect(readTimes(start)).toEqual(EVERY_READ_AT);
+    expect(store.recoveryKey).toEqual(KEY);
+  });
+
+  it("Newer announcement", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    const start = Date.now();
+    const THIRD = { ...OTHER_KEY, id: "7c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f" };
+    answerReads(() => (Date.now() - start >= 13000 ? THIRD : KEY));
+
+    announce(OTHER_KEY.id);
+    await vi.advanceTimersByTimeAsync(3000);
+    announce(THIRD.id);
+    await vi.advanceTimersByTimeAsync(400000);
+
+    // The reads for the first id stop at the second announcement; those of
+    // the second run on its own schedule until its id shows.
+    expect(readTimes(start)).toEqual([0, 2000, 3000, 5000, 8000, 13000]);
+    expect(store.recoveryKey).toEqual(THIRD);
+  });
+
+  it("reads nothing on a portal without a key and without an announcement", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith());
+    await vi.advanceTimersByTimeAsync(600000);
+
+    expect(getSettingsFiles).not.toHaveBeenCalled();
   });
 });
 

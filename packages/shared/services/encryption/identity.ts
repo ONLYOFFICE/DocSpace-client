@@ -138,7 +138,7 @@ async function deriveKek(
   });
 }
 
-async function aesGcmEncrypt(
+export async function aesGcmEncrypt(
   key: Uint8Array,
   iv: Uint8Array,
   plaintext: Uint8Array,
@@ -165,7 +165,7 @@ async function aesGcmEncrypt(
   return new Uint8Array(ct);
 }
 
-async function aesGcmDecrypt(
+export async function aesGcmDecrypt(
   key: Uint8Array,
   iv: Uint8Array,
   ciphertext: Uint8Array,

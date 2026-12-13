@@ -49,6 +49,7 @@ import {
   confirmRecoveryWords,
   generateRecoveryKey,
   registerRecoveryKey,
+  replaceRecoveryKey,
   type RecoveryKeyDraft,
 } from "../recovery-key";
 import {
@@ -69,8 +70,17 @@ const sendRecoveryKey = vi.hoisted(() =>
     state: "active",
   })),
 );
+// The replacement request: answers 200 with a new id, as replaceRecoveryKey does.
+const sendReplacement = vi.hoisted(() =>
+  vi.fn(async (publicKey: string) => ({
+    id: "88888888-8888-4888-8888-888888888888",
+    publicKey,
+    state: "active",
+  })),
+);
 vi.mock("../../../api/privacy", () => ({
   createRecoveryKey: sendRecoveryKey,
+  replaceRecoveryKey: sendReplacement,
 }));
 // The files settings read to settle a lost answer.
 const getSettingsFiles = vi.hoisted(() => vi.fn());
@@ -320,6 +330,7 @@ describe("The recovery secret is 24 generated words", () => {
       "confirmRecoveryWords",
       "generateRecoveryKey",
       "registerRecoveryKey",
+      "replaceRecoveryKey",
     ]);
   });
 });
@@ -387,6 +398,68 @@ describe("A recovery key is registered only after its words are confirmed", () =
       id: "66666666-6666-4666-8666-666666666666",
       fingerprint: draft.fingerprint,
     });
+  });
+});
+
+describe("A recovery key without wraps is replaced through the same steps", () => {
+  const confirmed = async () => {
+    const draft = await generateRecoveryKey();
+    confirmRecoveryWords(draft, wordsAsked(draft));
+    return draft;
+  };
+
+  it("Key replaced", async () => {
+    const draft = await confirmed();
+
+    const replaced = await replaceRecoveryKey(draft);
+
+    expect(replaced).toEqual({
+      id: "88888888-8888-4888-8888-888888888888",
+      fingerprint: draft.fingerprint,
+    });
+    expect(sendReplacement).toHaveBeenCalledTimes(1);
+    expect(sendReplacement.mock.calls[0]).toHaveLength(1);
+    expect(base64ToUint8Array(sendReplacement.mock.calls[0][0])).toHaveLength(32);
+    expect(sendRecoveryKey).not.toHaveBeenCalled();
+  });
+
+  it("Files already wrapped for the key", async () => {
+    const refusal = Object.assign(
+      new Error("A file has a wrap for the recovery key"),
+      { response: { status: 409 } },
+    );
+    sendReplacement.mockRejectedValueOnce(refusal);
+
+    await expect(replaceRecoveryKey(await confirmed())).rejects.toBe(refusal);
+    expect(sendReplacement).toHaveBeenCalledTimes(1);
+  });
+
+  it("Answer to a replacement lost", async () => {
+    const draft = await confirmed();
+    sendReplacement.mockRejectedValueOnce(
+      Object.assign(new Error("Network Error"), { response: undefined }),
+    );
+
+    const replaced = await replaceRecoveryKey(draft);
+
+    expect(replaced.id).toBe("88888888-8888-4888-8888-888888888888");
+    expect(sendReplacement).toHaveBeenCalledTimes(2);
+    expect(sendReplacement.mock.calls[1][0]).toBe(
+      sendReplacement.mock.calls[0][0],
+    );
+    expect(getSettingsFiles).not.toHaveBeenCalled();
+  });
+
+  it("Replacement before confirmation", async () => {
+    const draft = await generateRecoveryKey();
+
+    await expect(replaceRecoveryKey(draft)).rejects.toBeInstanceOf(
+      RecoveryKeyNotConfirmedError,
+    );
+    await expect(
+      replaceRecoveryKey({ ...draft } as RecoveryKeyDraft),
+    ).rejects.toBeInstanceOf(RecoveryKeyNotConfirmedError);
+    expect(sendReplacement).not.toHaveBeenCalled();
   });
 });
 

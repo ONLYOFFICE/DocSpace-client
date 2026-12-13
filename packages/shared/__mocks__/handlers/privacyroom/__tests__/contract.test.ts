@@ -615,3 +615,107 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
     expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
   });
 });
+
+describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / RecoveryKeyManager.ReplaceAsync)", () => {
+  const URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const FIRST = btoa("k".repeat(32));
+  const SECOND = btoa("x".repeat(32));
+  const send = async (method: "POST" | "PUT", body: unknown) => {
+    const res = await fetch(URL, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: { id: string; publicKey: string; state: string };
+        error?: { message: string };
+      },
+    };
+  };
+  const created = async () => (await send("POST", { publicKey: FIRST })).body.response!;
+
+  it("Key without wraps replaced", async () => {
+    const first = await created();
+
+    const { status, body } = await send("PUT", { publicKey: SECOND });
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      publicKey: SECOND,
+      state: "active",
+    });
+    expect(body.response!.id).not.toBe(first.id);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(body.response);
+  });
+
+  it("Key with wraps (CustomHttpException 409)", async () => {
+    const first = await created();
+    recoveryHandle.current!.setKeyHasWraps(true);
+
+    const { status, body } = await send("PUT", { publicKey: SECOND });
+
+    expect(status).toBe(409);
+    expect(body.error?.message).toBe("A file has a wrap for the recovery key");
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+  });
+
+  it("No key to replace (ItemNotFoundException)", async () => {
+    const { status, body } = await send("PUT", { publicKey: SECOND });
+
+    expect(status).toBe(404);
+    expect(body.error?.message).toBe("The portal has no recovery key");
+  });
+
+  it("Replacement by somebody else or on SaaS (SecurityException)", async () => {
+    for (const opts of [{ isOwner: false }, { isSaas: true }]) {
+      server.resetHandlers();
+      server.use(...recoveryKeyHandlers(PORT, opts));
+
+      const { status, body } = await send("PUT", { publicKey: SECOND });
+
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("Access denied");
+    }
+  });
+
+  it("Public key refused (RecoveryKeyManager.DemandOwnerAndUsableKey)", async () => {
+    const first = await created();
+
+    for (const publicKey of [btoa("\0".repeat(32)), btoa("k".repeat(31)), undefined]) {
+      const { status, body } = await send("PUT", { publicKey });
+      expect(status).toBe(400);
+      expect(body.error?.message).toBe(
+        "Value does not fall within the expected range. (Parameter 'publicKey')",
+      );
+    }
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+  });
+
+  it("The public key the portal already has", async () => {
+    const first = await created();
+    recoveryHandle.current!.setKeyHasWraps(true);
+
+    const { status, body } = await send("PUT", { publicKey: FIRST });
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual(first);
+    expect(recoveryHandle.current!.getAnnouncements()).toEqual([
+      { id: first.id, state: "active" },
+    ]);
+  });
+
+  it("Key replaced", async () => {
+    const first = await created();
+
+    const replaced = (await send("PUT", { publicKey: SECOND })).body.response!;
+
+    // The id and the state only, never the public key.
+    expect(recoveryHandle.current!.getAnnouncements()).toEqual([
+      { id: first.id, state: "active" },
+      { id: replaced.id, state: "active" },
+    ]);
+  });
+});

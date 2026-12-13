@@ -475,6 +475,10 @@ export type RecoveryKeyHandlerHandle = {
   /** The key the mock server holds; give it to `filesSettingsHandler` for the settings. */
   getRecoveryKey: () => TRecoveryKey | null;
   getRequests: () => RequestLog[];
+  /** What `s:change-recovery-key` carried, in order: the id and the state only. */
+  getAnnouncements: () => Array<{ id: string; state: string }>;
+  /** Whether a file holds a wrap for the current key; a replacement answers 409 while it does. */
+  setKeyHasWraps: (hasWraps: boolean) => void;
   reset: () => void;
 };
 
@@ -539,26 +543,40 @@ export const recoveryKeyHandlers = (
   opts: RecoveryKeyHandlersOptions = {},
 ) => {
   let key: TRecoveryKey | null = opts.existing ?? null;
+  let keyHasWraps = false;
   const requests: RequestLog[] = [];
+  const announcements: Array<{ id: string; state: string }> = [];
   if (opts.handle) {
     opts.handle.current = {
       getRecoveryKey: () => key,
-      getRequests: () => [...requests],
+      getRequests: () => requests.slice(),
+      getAnnouncements: () => announcements.slice(),
+      setKeyHasWraps: (hasWraps) => {
+        keyHasWraps = hasWraps;
+      },
       reset: () => {
         key = opts.existing ?? null;
+        keyHasWraps = false;
         requests.length = 0;
+        announcements.length = 0;
       },
     };
   }
+  const readBody = async (request: Request) => {
+    const text = await request.text();
+    return (text ? JSON.parse(text) : null) as { publicKey?: unknown } | null;
+  };
+  const issue = (publicKey: string) => {
+    key = { id: crypto.randomUUID(), publicKey, state: "active" };
+    announcements.push({ id: key.id, state: key.state });
+    return key;
+  };
 
   const url = `${BASE_URL}:${port}/${API_PREFIX}/privacyroom/recoveryKey`;
 
   return [
     http.post(url, async ({ request }) => {
-      const text = await request.text();
-      const body = (text ? JSON.parse(text) : null) as {
-        publicKey?: unknown;
-      } | null;
+      const body = await readBody(request);
       requests.push({ method: "POST", url, body });
       if (opts.isSaas || opts.isOwner === false) {
         return errorResponse(403, "Access denied");
@@ -572,12 +590,38 @@ export const recoveryKeyHandlers = (
       if (key) {
         return errorResponse(409, "The portal already has a recovery key");
       }
-      key = {
-        id: crypto.randomUUID(),
-        publicKey: body!.publicKey as string,
-        state: "active",
-      };
-      return okResponse(key, 201);
+      return okResponse(issue(body!.publicKey as string), 201);
+    }),
+
+    /**
+     * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
+     * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
+     * replaceRecoveryKey, ../server at cf28c71830): in the server's order,
+     * 403 "Access denied" on SaaS and for anybody but the portal owner, 400
+     * as at creation, 404 without a key, 200 with the current key and no
+     * announcement for the public key the portal has, 409 while a file holds
+     * a wrap for the current key (`setKeyHasWraps`); otherwise 200 with a new
+     * id, announced. The server also deletes the wraps under the former id;
+     * the files mock keeps its own key (`setRecoveryKey`).
+     */
+    http.put(url, async ({ request }) => {
+      const body = await readBody(request);
+      requests.push({ method: "PUT", url, body });
+      if (opts.isSaas || opts.isOwner === false) {
+        return errorResponse(403, "Access denied");
+      }
+      if (!isCanonicalPublicKey(body?.publicKey)) {
+        return errorResponse(
+          400,
+          "Value does not fall within the expected range. (Parameter 'publicKey')",
+        );
+      }
+      if (!key) return errorResponse(404, "The portal has no recovery key");
+      if (key.publicKey === body!.publicKey) return okResponse(key);
+      if (keyHasWraps) {
+        return errorResponse(409, "A file has a wrap for the recovery key");
+      }
+      return okResponse(issue(body!.publicKey as string));
     }),
   ];
 };

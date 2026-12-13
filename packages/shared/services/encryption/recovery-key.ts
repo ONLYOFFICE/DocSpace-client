@@ -41,7 +41,10 @@ import { expand, extract } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
 import { getSettingsFiles } from "../../api/files";
-import { createRecoveryKey as sendRecoveryKey } from "../../api/privacy";
+import {
+  createRecoveryKey as sendRecoveryKey,
+  replaceRecoveryKey as sendReplacement,
+} from "../../api/privacy";
 import { getPublicKeyFingerprint } from "./identity";
 import {
   generateRecoveryMnemonic,
@@ -219,6 +222,31 @@ export async function registerRecoveryKey(
       lost = error;
       const id = await idInSettings(publicKey);
       if (id) return { id, fingerprint: draft.fingerprint };
+    }
+  }
+  throw lost;
+}
+
+/**
+ * Replaces the published key, which no file is wrapped for yet, with a key
+ * the module issued and whose words were confirmed. An answer that never
+ * arrives is followed by the same request: the server answers a public key
+ * the portal already has with that key, whichever call stored it.
+ */
+export async function replaceRecoveryKey(
+  draft: RecoveryKeyDraft,
+): Promise<{ id: string; fingerprint: string }> {
+  const entry = issued.get(draft);
+  if (!entry?.confirmed) throw new RecoveryKeyNotConfirmedError();
+
+  let lost: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const { id } = await sendReplacement(entry.publicKey);
+      return { id, fingerprint: draft.fingerprint };
+    } catch (error) {
+      if (statusOf(error) !== undefined) throw error;
+      lost = error;
     }
   }
   throw lost;

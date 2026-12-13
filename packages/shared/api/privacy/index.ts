@@ -76,6 +76,15 @@ export async function createRecoveryKey(publicKey: string) {
   })) as TRecoveryKey;
 }
 
+/** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */
+export async function replaceRecoveryKey(publicKey: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey",
+    data: { publicKey },
+  })) as TRecoveryKey;
+}
+
 export async function getEncryptionKeys() {
   const res = (await request({
     method: "get",

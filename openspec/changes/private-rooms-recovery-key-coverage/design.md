@@ -20,6 +20,13 @@ team works under the same change name on the branch
 Read through CodeGraph on 2026-12-12, branch
 `feature/private-rooms-organization-key` at `3e19ba2c9aa`.
 
+On 2026-12-13 `release/v4.1.0` at `cc88316a963` was merged into the
+branch (task 1.1). It brings the AI scope of OAuth and API keys: three
+English keys added to `Common.json`, a value added to an enum of
+`packages/shared/enums/index.ts`, and OAuth utilities. None of the files
+it touches holds a statement below except those two: `RoomSearchArea.PrivateRooms`
+and the eleven texts named below were read again and are unchanged.
+
 - The recovery key is created by `createRecoveryKey` of
   `packages/shared/services/encryption/recovery-key.ts`: one call that
   generates the words, derives the public key (`deriveRecoveryPublicKey`,

@@ -76,7 +76,7 @@ The system SHALL show a dialog (Common:RecoveryKeyChangedTitle) when the recover
 - **THEN** the recovery-key dialog waits for the user's answer to the open one
 
 ### Requirement: A recovery-key change that waits is reported by a block in a private room
-The system SHALL show a block (Common:RecoveryKeyChangedBarTitle, Common:RecoveryKeyChangedBarText) with an action (Common:RecoveryKeyReview) that opens the recovery-key change dialog, above the file list of a private room, or of a folder inside one, while a changed recovery key waits for the user. The block SHALL NOT be shown while the personal key is locked, to a user without a key, or on a portal without a recovery key.
+The system SHALL show a block (Common:RecoveryKeyChangedTitle, Common:RecoveryKeyChangedBarText) with an action (Common:RecoveryKeyReview) that opens the recovery-key change dialog, above the file list of a private room, or of a folder inside one, while a changed recovery key waits for the user. The block SHALL NOT be shown while the personal key is locked, to a user without a key, or on a portal without a recovery key.
 
 #### Scenario: Change waits
 - **WHEN** a user who did not trust a changed recovery key opens a private room

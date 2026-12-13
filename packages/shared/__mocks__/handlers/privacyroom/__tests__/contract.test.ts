@@ -536,27 +536,68 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
     ]);
   });
 
-  it("Key already exists", async () => {
+  it("Key already exists (RecoveryKeyManager.StoreAsync, CustomHttpException 409)", async () => {
     const first = (await create({ publicKey: PUBLIC_KEY })).body.response;
     const second = await create({ publicKey: btoa("x".repeat(32)) });
 
     expect(second.status).toBe(409);
+    expect(second.body.error?.message).toBe(
+      "The portal already has a recovery key",
+    );
     expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
   });
 
-  it("Not the owner", async () => {
+  it("Not the owner (RecoveryKeyManager.CreateAsync, SecurityException)", async () => {
     server.use(...recoveryKeyHandlers(PORT, { isOwner: false }));
 
-    expect((await create({ publicKey: PUBLIC_KEY })).status).toBe(403);
+    const { status, body } = await create({ publicKey: PUBLIC_KEY });
+
+    expect(status).toBe(403);
+    expect(body.error?.message).toBe("Access denied");
   });
 
-  it("SaaS", async () => {
+  it("SaaS (RecoveryKeyManager.CreateAsync, SecurityException)", async () => {
     server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
 
-    expect((await create({ publicKey: PUBLIC_KEY })).status).toBe(403);
+    const { status, body } = await create({ publicKey: PUBLIC_KEY });
+
+    expect(status).toBe(403);
+    expect(body.error?.message).toBe("Access denied");
   });
 
-  it("Public key of another length", async () => {
+  it("Public key the exchange refuses (RecoveryKeyManager.GivesUsableExchange)", async () => {
+    const fromHex = (hex: string) =>
+      btoa(
+        String.fromCharCode.apply(
+          null,
+          Array.from({ length: 32 }, (_, i) =>
+            parseInt(hex.slice(i * 2, i * 2 + 2), 16),
+          ),
+        ),
+      );
+    const order8 =
+      "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800";
+    for (const publicKey of [
+      btoa("\0".repeat(32)),
+      fromHex(order8),
+      // The top bit is ignored, as X25519 does.
+      fromHex(`${order8.slice(0, 62)}80`),
+      fromHex(`ec${"ff".repeat(30)}7f`),
+      fromHex(`ee${"ff".repeat(30)}ff`),
+    ]) {
+      const { status, body } = await create({ publicKey });
+      expect(status).toBe(400);
+      expect(body.error?.message).toBe(
+        "Value does not fall within the expected range. (Parameter 'publicKey')",
+      );
+    }
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+    expect(
+      (await create({ publicKey: fromHex(`ef${"ff".repeat(30)}7f`) })).status,
+    ).toBe(201);
+  });
+
+  it("Public key of another length (RecoveryKeyManager.IsCanonicalBase64Of)", async () => {
     for (const publicKey of [
       btoa("k".repeat(31)),
       btoa("k".repeat(33)),
@@ -565,7 +606,11 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
       "",
       undefined,
     ]) {
-      expect((await create({ publicKey })).status).toBe(400);
+      const { status, body } = await create({ publicKey });
+      expect(status).toBe(400);
+      expect(body.error?.message).toBe(
+        "Value does not fall within the expected range. (Parameter 'publicKey')",
+      );
     }
     expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
   });

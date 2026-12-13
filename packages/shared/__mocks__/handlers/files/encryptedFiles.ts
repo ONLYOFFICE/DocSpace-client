@@ -315,6 +315,7 @@ type FileAccessOutcome<T> =
   | { ok: false; status: number; message: string };
 
 type RoomFileAccess = {
+  roomId: number;
   has: (fileId: number) => boolean;
   isSaas: () => boolean;
   write: (
@@ -328,8 +329,9 @@ type RoomFileAccess = {
 };
 
 // The rooms served on each port, newest first: a batch route spans the files
-// of several rooms, as the server's does.
-// shortcut: rooms of earlier handler sets stay listed, a newer one with the file wins; fine while no spec reuses ids across sets.
+// of several rooms, as the server's does, and never the rooms of another port.
+// A newer handler set of a room replaces the older one.
+// shortcut: other rooms of earlier handler sets on the port stay listed; fine while no spec reuses a file id in another room.
 const roomsByPort = new Map<string, RoomFileAccess[]>();
 const roomOfFile = (port: string, fileId: number) =>
   (roomsByPort.get(port) ?? []).find((room) => room.has(fileId));
@@ -340,8 +342,11 @@ const isSaasPort = (port: string) =>
 const BATCH_LIMIT = 200;
 const BATCH_REFUSAL = (parameter: string) =>
   `Value does not fall within the expected range. (Parameter '${parameter}')`;
+/** FilesCommonResource.ErrorMessage_SecurityException, sent as an InvalidOperationException. */
 const SECURITY_MESSAGE =
   "You don't have enough permission to perform the operation";
+/** CustomExceptionHandler and ApiRefusal.Of for a SecurityException. */
+const ACCESS_DENIED_MESSAGE = "Access denied";
 /** FilesCommonResource.ErrorMessage_FileNotFound, sent as an InvalidOperationException. */
 const FILE_NOT_FOUND_MESSAGE = "The required file was not found";
 
@@ -841,12 +846,14 @@ export const encryptedFilesHandlers = (
 
   /** FileStorageService.SetEncryptionInfoAsync and GetOwnFileKeysAsync for one file of this room. */
   const access: RoomFileAccess = {
+    roomId,
     has: (fileId) => files.has(fileId),
     isSaas: () => isSaas,
     write: (fileId, body) => {
       const f = files.get(fileId);
       if (!f) return refusal(403, FILE_NOT_FOUND_MESSAGE);
-      if (!callerMayCreate) return refusal(403, "Access denied");
+      if (!isPrivate) return refusal(403, SECURITY_MESSAGE);
+      if (!callerMayCreate) return refusal(403, ACCESS_DENIED_MESSAGE);
       const activeKeyId =
         recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
       const forRecoveryKey = (k: EncryptedFileKey) =>
@@ -922,7 +929,10 @@ export const encryptedFilesHandlers = (
       };
     },
   };
-  roomsByPort.set(port, [access, ...(roomsByPort.get(port) ?? [])]);
+  roomsByPort.set(port, [
+    access,
+    ...(roomsByPort.get(port) ?? []).filter((room) => room.roomId !== roomId),
+  ]);
 
   return [
     /**
@@ -1143,9 +1153,10 @@ export const encryptedFilesHandlers = (
      * the file is a recipient too, under its id
      * (FileStorageService.GetCoveringLinksAsync); a link that does not cover
      * it is skipped as a user who cannot read is. A missing file is an
-     * InvalidOperationException, so 403. The caller's own read and
-     * private-room checks are not modelled here; the create right is
-     * (`setCallerMayCreate`, 403).
+     * InvalidOperationException, so 403, and so is a room that is not private,
+     * with the text of ErrorMessage_SecurityException. The caller's own read
+     * check is not modelled here; the create right is (`setCallerMayCreate`,
+     * a SecurityException, 403 "Access denied").
      *
      * An entry for the active recovery key (`setRecoveryKey`) is decided
      * apart (../server at 40671cb406): every such entry must be canonical
@@ -1179,9 +1190,11 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesControllerCommon.SetEncryptionInfoBatch (HttpPut
-     * "access", ../server at 33150ac112): 403 on SaaS; 400 for the whole call
-     * when the body is no list, has more than 200 items, an empty item, a
-     * file named twice or a file id that is no integer; then each file goes
+     * "access", ../server at fd6d3371a8): 403 "Access denied" on SaaS
+     * (DemandStandalone, a SecurityException); 400 for the whole call when the
+     * body is no list, has more than 200 items, an empty item, a file named
+     * twice or a file id that is no integer; an item without `fileId` names
+     * file 0 and is refused as a missing file; then each file goes
      * through the write for one file, in the room that holds it, and a
      * refused file answers in `error` of its item, with both lists empty,
      * the status code and text the write for one file answers
@@ -1191,18 +1204,21 @@ export const encryptedFilesHandlers = (
     http.put(`${apiBase}/files/access`, async ({ request }) => {
       const body = (await request.json().catch(() => undefined)) as unknown;
       requests.push({ method: "PUT", url: new URL(request.url).pathname, body });
-      if (isSaasPort(port)) return errorResponse(403, SECURITY_MESSAGE);
+      if (isSaasPort(port)) return errorResponse(403, ACCESS_DENIED_MESSAGE);
       const items = Array.isArray(body)
         ? (body as Array<{ fileId?: unknown; keys?: unknown } | null>)
         : null;
-      const fileIds = items?.map((item) => item?.fileId);
+      // An item without `fileId` binds to file 0, which no portal holds.
+      const fileIdOf = (item: { fileId?: unknown }) =>
+        item.fileId === undefined ? 0 : item.fileId;
+      const fileIds = items?.map((item) => item && fileIdOf(item));
       if (
         !items ||
         items.length > BATCH_LIMIT ||
         items.some(
           (item) =>
             !item ||
-            !Number.isInteger(item.fileId) ||
+            !Number.isInteger(fileIdOf(item)) ||
             !(item.keys == null || Array.isArray(item.keys)),
         ) ||
         new Set(fileIds).size !== items.length
@@ -1211,7 +1227,7 @@ export const encryptedFilesHandlers = (
       }
       return okResponse(
         items.map((item) => {
-          const fileId = item!.fileId as number;
+          const fileId = fileIdOf(item!) as number;
           const written = (roomOfFile(port, fileId) ?? access).write(
             fileId,
             (item!.keys ?? []) as EncryptedFileKey[],
@@ -1230,7 +1246,7 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesControllerCommon.GetOwnEncryptionInfoBatch (HttpPost
-     * "access/own", ../server at 33150ac112): 403 on SaaS; 400 when
+     * "access/own", ../server at fd6d3371a8): 403 "Access denied" on SaaS; 400 when
      * `fileIds` is missing, holds an id that is no integer or more than 200
      * ids once repeats are counted once; then one item per id, first
      * occurrence first, with the caller's own entries in `fileKeys`, or the
@@ -1241,7 +1257,7 @@ export const encryptedFilesHandlers = (
         | { fileIds?: unknown }
         | undefined;
       requests.push({ method: "POST", url: new URL(request.url).pathname, body });
-      if (isSaasPort(port)) return errorResponse(403, SECURITY_MESSAGE);
+      if (isSaasPort(port)) return errorResponse(403, ACCESS_DENIED_MESSAGE);
       const requested = body?.fileIds;
       if (
         !Array.isArray(requested) ||

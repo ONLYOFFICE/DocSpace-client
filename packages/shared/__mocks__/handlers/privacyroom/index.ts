@@ -488,24 +488,50 @@ export type RecoveryKeyHandlersOptions = {
   handle?: { current: RecoveryKeyHandlerHandle | null };
 };
 
-/** RecoveryKeyManager.IsCanonicalBase64Of: exactly 32 bytes, encoded back to the same text. */
+/**
+ * RecoveryKeyManager._smallOrderPoints as 32 little-endian bytes, the top bit
+ * cleared: 0, 1, p - 1, the two points of order 8, and p and p + 1, which
+ * reduce to 0 and 1.
+ */
+const SMALL_ORDER_POINTS = [
+  "0000000000000000000000000000000000000000000000000000000000000000",
+  "0100000000000000000000000000000000000000000000000000000000000000",
+  "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800",
+  "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157",
+  "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+];
+
+/**
+ * RecoveryKeyManager.IsCanonicalBase64Of and GivesUsableExchange: exactly 32
+ * bytes, encoded back to the same text, and no point of small order.
+ */
 const isCanonicalPublicKey = (value: unknown) => {
   if (typeof value !== "string" || value === "") return false;
+  let bytes: string;
   try {
-    const bytes = atob(value);
-    return bytes.length === 32 && btoa(bytes) === value;
+    bytes = atob(value);
   } catch {
     return false;
   }
+  if (bytes.length !== 32 || btoa(bytes) !== value) return false;
+  let hex = "";
+  for (let i = 0; i < 32; i += 1) {
+    const byte = bytes.charCodeAt(i) & (i === 31 ? 0x7f : 0xff);
+    hex += (byte < 16 ? "0" : "") + byte.toString(16);
+  }
+  return SMALL_ORDER_POINTS.indexOf(hex) === -1;
 };
 
 /**
  * Mirrors PrivacyRoomControllerCommon.CreateRecoveryKey ->
  * RecoveryKeyManager.CreateAsync (HttpPost "recoveryKey", operationId
- * createRecoveryKey, ../server at 1863179365): in the server's order, 403 on
- * SaaS and for anybody but the portal owner, 400 for a public key that is not
- * canonical base64 of 32 bytes (ArgumentException), 409 while the portal has a
- * key; otherwise 201 with RecoveryKeyDto { id, publicKey, state: "active" }
+ * createRecoveryKey, ../server at fd6d3371a8): in the server's order, 403
+ * "Access denied" on SaaS and for anybody but the portal owner (a
+ * SecurityException), 400 for a public key that is not canonical base64 of 32
+ * bytes or is a point of small order (ArgumentException), 409 while the portal
+ * has a key (CustomHttpException); otherwise 201 with RecoveryKeyDto { id, publicKey, state: "active" }
  * and an id the server issues.
  */
 export const recoveryKeyHandlers = (
@@ -535,10 +561,7 @@ export const recoveryKeyHandlers = (
       } | null;
       requests.push({ method: "POST", url, body });
       if (opts.isSaas || opts.isOwner === false) {
-        return errorResponse(
-          403,
-          "You don't have enough permission to perform the operation",
-        );
+        return errorResponse(403, "Access denied");
       }
       if (!isCanonicalPublicKey(body?.publicKey)) {
         return errorResponse(

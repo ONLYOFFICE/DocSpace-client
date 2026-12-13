@@ -649,7 +649,11 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: 51,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
-        error: { statusCode: 400, message: expect.any(String) },
+        error: {
+          statusCode: 400,
+          message:
+            "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
+        },
       },
     ]);
     expect(handle.current!.getFile(50).fileKeys).toEqual([
@@ -659,24 +663,72 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     expect(handle.current!.getFile(51).fileKeys).toEqual([]);
   });
 
-  it("Too many files", async () => {
+  it("File of a room that is not private (FileStorageService.SetEncryptionInfoAsync, InvalidOperationException)", async () => {
+    const { body } = await send(BATCH_URL, "PUT", [
+      { fileId: ORDINARY_FILE_ID, keys: [entry(ALICE_ID)] },
+    ]);
+
+    expect(body.response).toEqual([
+      {
+        fileId: ORDINARY_FILE_ID,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: {
+          statusCode: 403,
+          message: "You don't have enough permission to perform the operation",
+        },
+      },
+    ]);
+  });
+
+  it("Item without a file id", async () => {
+    const { status, body } = await send(BATCH_URL, "PUT", [
+      { keys: [entry(ALICE_ID)] },
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([
+      {
+        fileId: 0,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: { statusCode: 403, message: "The required file was not found" },
+      },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
+    ]);
+    // Two of them name file 0 twice.
+    expect(
+      (await send(BATCH_URL, "PUT", [{ keys: [] }, { keys: [] }])).status,
+    ).toBe(400);
+  });
+
+  it("Too many files (FilesControllerCommon.SetEncryptionInfoBatch, ArgumentException)", async () => {
     const items = Array.from({ length: 201 }, (_, i) => ({
       fileId: 1000 + i,
       keys: [],
     }));
     items[0] = { fileId: 50, keys: [entry(ALICE_ID)] as never[] };
 
-    expect((await send(BATCH_URL, "PUT", items)).status).toBe(400);
+    const { status, body } = await send(BATCH_URL, "PUT", items);
+
+    expect(status).toBe(400);
+    expect(body.error.message).toBe(
+      "Value does not fall within the expected range. (Parameter 'inDto')",
+    );
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
   });
 
   it("File named twice", async () => {
-    const { status } = await send(BATCH_URL, "PUT", [
+    const { status, body } = await send(BATCH_URL, "PUT", [
       { fileId: 50, keys: [entry(ALICE_ID)] },
       { fileId: 50, keys: [entry(BOB_ID)] },
     ]);
 
     expect(status).toBe(400);
+    expect(body.error.message).toBe(
+      "Value does not fall within the expected range. (Parameter 'inDto')",
+    );
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
   });
 
@@ -687,14 +739,15 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     expect(body.response).toEqual([]);
   });
 
-  it("Batch write on SaaS", async () => {
+  it("Batch write on SaaS (FilesControllerCommon.DemandStandalone, SecurityException)", async () => {
     movingHandle.current!.setSaas(true);
 
-    const { status } = await send(BATCH_URL, "PUT", [
+    const { status, body } = await send(BATCH_URL, "PUT", [
       { fileId: 50, keys: [entry(ALICE_ID)] },
     ]);
 
     expect(status).toBe(403);
+    expect(body.error.message).toBe("Access denied");
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
   });
 
@@ -753,16 +806,75 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     ]);
   });
 
-  it("Batch read on SaaS", async () => {
+  it("Batch read on SaaS (FilesControllerCommon.DemandStandalone, SecurityException)", async () => {
     movingHandle.current!.setSaas(true);
 
-    expect((await send(OWN_URL, "POST", { fileIds: [50] })).status).toBe(403);
+    const { status, body } = await send(OWN_URL, "POST", { fileIds: [50] });
+
+    expect(status).toBe(403);
+    expect(body.error.message).toBe("Access denied");
   });
 
   it("answers 400 for a read without fileIds or with an id that is no number", async () => {
     for (const body of [{}, { fileIds: ["a"] }, { fileIds: [1.5] }]) {
       expect((await send(OWN_URL, "POST", body)).status).toBe(400);
     }
+    expect((await send(OWN_URL, "POST", {})).body.error.message).toBe(
+      "Value does not fall within the expected range. (Parameter 'FileIds')",
+    );
+  });
+
+  describe("Rooms of another port", () => {
+    const OTHER_PORT = "3201";
+    const otherHandle: { current: EncryptedFilesHandlerHandle | null } = {
+      current: null,
+    };
+    const url = (port: string) =>
+      `${BASE_URL}:${port}/${API_PREFIX}/files/access`;
+
+    beforeEach(() => {
+      server.use(
+        ...encryptedFilesHandlers(OTHER_PORT, {
+          roomId: 9700,
+          ownerId: ALICE_ID,
+          currentUserId: ALICE_ID,
+          initialFiles: [
+            { id: 70, title: "d.docx", encrypted: true, fileKeys: [] },
+          ],
+          handle: otherHandle,
+        }),
+      );
+    });
+
+    afterEach(() => server.resetHandlers());
+
+    it("Rooms of one port are unknown to the other", async () => {
+      const notFound = (fileId: number) => ({
+        fileId,
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        error: { statusCode: 403, message: "The required file was not found" },
+      });
+
+      expect(
+        (await send(url(OTHER_PORT), "PUT", [{ fileId: 60, keys: [] }])).body
+          .response,
+      ).toEqual([notFound(60)]);
+      expect(
+        (await send(url(PORT), "PUT", [{ fileId: 70, keys: [] }])).body
+          .response,
+      ).toEqual([notFound(70)]);
+
+      movingHandle.current!.setSaas(true);
+      expect(
+        (await send(url(OTHER_PORT), "PUT", [
+          { fileId: 70, keys: [entry(ALICE_ID)] },
+        ])).body.response,
+      ).toEqual([{ fileId: 70, skippedUserIds: [], alreadyWrittenUserIds: [] }]);
+      expect(otherHandle.current!.getFile(70).fileKeys).toEqual([
+        entry(ALICE_ID),
+      ]);
+    });
   });
 });
 

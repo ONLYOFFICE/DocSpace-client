@@ -178,6 +178,14 @@ name yet.
 - What stage 1 recorded about the files settings, the creation, the write
   for the recovery key and the announcement still holds (the archived
   design, "Server as it landed").
+- Read again at `fd6d3371a8` (2026-12-13) for task 1.7: a
+  `SecurityException` is answered 403 "Access denied" by
+  `CustomExceptionHandler` and by `ApiRefusal.Of`, an
+  `InvalidOperationException` 403 with its own text; an item of
+  `PUT files/access` without `fileId` binds to file 0 and is refused as a
+  missing file; `RecoveryKeyManager.CreateAsync` also answers 400 for a
+  point of small order (`GivesUsableExchange`), the creation row of the
+  table below.
 
 ### Contract asked of the server (planned, not in code)
 

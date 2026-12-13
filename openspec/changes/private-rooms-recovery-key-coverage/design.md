@@ -207,6 +207,36 @@ All new addresses start with `api/2.0/privacyroom/`, which the nginx of
 `../buildtools` already routes to the files service, so that repository is
 not touched.
 
+### Server as it landed
+
+`../server`, branch `feature/private-rooms-organization-key` at
+`43395e2a3b` (2026-12-13), read through CodeGraph and `git show` of that
+commit. The rules of the server's first group came with `cdf4981231`,
+`effbaee0ae`, `fd6d3371a8`, `91b6a28590`, `11f5ccb578`, `4266380df5` and
+`53e0639deb`; the shapes of the five routes with `5798989b18`, the audit
+action with `3ed9260ba5`. The five routes have their shapes only: off SaaS
+each answers the empty result of its shape and stores nothing.
+
+| Requirement of the `server-contract` delta | Server symbol |
+|---|---|
+| The portal owner replaces a recovery key that has no wraps | `PrivacyRoomControllerCommon.ReplaceRecoveryKey` (`PUT privacyroom/recoveryKey`, operationId `replaceRecoveryKey`), body `ReplaceRecoveryKeyRequestDto { publicKey }`, answer `RecoveryKeyDto`; audit action `RecoveryKeyReplaced` (5177), not yet written. Shape only |
+| Files of a room without an entry for the recovery key are reported | `PrivacyRoomControllerCommon.GetRoomRecoveryKeyMissingFiles` (`GET privacyroom/{roomId}/recoveryKey/missing`, `getRoomRecoveryKeyMissingFiles`), `GetRoomRecoveryKeyMissingFilesRequestDto { afterFileId ≥ 0, count 1–1000, default 1000 }`, answer `RecoveryKeyMissingFilesDto { fileIds, hasMore }`. Shape only |
+| The coverage of the portal is summarised for its owner | `PrivacyRoomControllerCommon.GetRecoveryKeyCoverage` (`GET privacyroom/recoveryKey/coverage`, `getRecoveryKeyCoverage`), `GetRecoveryKeyCoverageRequestDto { startIndex ≥ 0, count 1–100, default 100 }`, answer `RecoveryKeyCoverageDto { totalFiles, uncoveredFiles, rooms }` with `RecoveryKeyCoverageRoomDto { roomId, title, totalFiles, uncoveredFiles, archived, ownerId, ownerRemoved }`. Shape only |
+| A user's pin record of the recovery key is stored as an opaque value | `PrivacyRoomControllerCommon.GetRecoveryKeyPin` and `SetRecoveryKeyPin` (`GET` and `PUT privacyroom/recoveryKey/pin`, `getRecoveryKeyPin`, `setRecoveryKeyPin`), body `SetRecoveryKeyPinRequestDto { value }`, answer `RecoveryKeyPinDto { value }`, the field left out when none is stored. Shape only |
+| The portal owner creates the recovery key from its public half | `RecoveryKeyManager.CreateAsync`: 403, then 400 unless `IsCanonicalBase64Of` 32 bytes and `GivesUsableExchange` (u = 0, 1, p − 1 and the two points of order 8, the top bit ignored, reduced modulo p), then 409 from `StoreAsync`, then 201 |
+| A change of the recovery key is announced to open pages | `QuotaSocketManager.ChangeRecoveryKeyAsync`, called from `RecoveryKeyManager.CreateAsync`; the replacement does not call it yet |
+| The entry of the recovery key is written once per file | `FileStorageService.SetEncryptionInfoAsync` with the key from `RecoveryKeyManager.ReadAsync` (stored, not cached): `IsWrapOf` else `ArgumentException("privateKeyEnc")`, `publicKeyId` equal to the key's id else `ArgumentException("publicKeyId")`, then `FileDao.AddFileKeyIfAbsentAsync` |
+| File keys of several files are written in one request | `FilesControllerCommon.SetEncryptionInfoBatch`: `BatchLimit` 200 files, `BatchItemKeysLimit` 500 entries per item (`ArgumentException("keys")`, the item's `error` 400), a failure that `ApiRefusal.Of` does not recognise is the item's `error` 500 with `ItemFailedMessage`; `RecoveryKeyManager.RecordWrapsStored` takes the ids of the files |
+
+Beyond the draft: the report answers 400 for a room that is not private or
+for a folder inside a room, 404 for an unknown room, and lists only
+encrypted files; the summary answers 404 without a recovery key; the pin
+write answers 400 for a value that is missing, empty, not canonical base64
+or longer than 1024 bytes and keeps the stored one. A query parameter out
+of range or not a number is refused by the model validation of ASP.NET
+with 400 whose body carries a problem object (`title`, `status`, `errors`
+by parameter) instead of `error.message`; the mocks repeat that shape.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -688,11 +718,14 @@ nothing else reads.
 Each is settled with the backend team or the owner of the plan before the
 task that depends on it.
 
-1. The names of the draft: `recoveryKey/missing`, `recoveryKey/coverage`,
-   `recoveryKey/pin`, `RecoveryKeyReplaced`, `fileIds`, `hasMore`,
-   `uncoveredFiles`, `title`. Task 2.1 records what landed.
-2. The limit of entries per file in a batch, and where the audit record
-   holds the list of files.
+1. The names of the draft: answered by `5798989b18` and `3ed9260ba5`,
+   which keep them all and add the operationIds `replaceRecoveryKey`,
+   `getRoomRecoveryKeyMissingFiles`, `getRecoveryKeyCoverage`,
+   `getRecoveryKeyPin` and `setRecoveryKeyPin` ("Server as it landed").
+2. The limit of entries per file in a batch: answered by `11f5ccb578`,
+   500 (`BatchItemKeysLimit`), the item's `error` 400 above it; the audit
+   record `RecoveryKeyWrapsStored` holds the ids of the files as the third
+   value of its description (`4266380df5`).
 3. Whether the portal owner types the password again to create or replace
    the key; the draft proposes the stage of the settings page.
 4. A change of the portal owner hands over no words; it belongs to the

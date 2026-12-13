@@ -64,6 +64,14 @@ The server SHALL report, to a member who may create in an active private room of
 - **WHEN** the request is sent on a SaaS portal
 - **THEN** the server answers 403
 
+#### Scenario: Room that is not private
+- **WHEN** the id names a room that is not private, or a folder inside a room
+- **THEN** the server answers 400
+
+#### Scenario: Unknown room
+- **WHEN** the id names no room
+- **THEN** the server answers 404
+
 ### Requirement: The coverage of the portal is summarised for its owner
 The server SHALL answer the owner of a self-hosted portal with the number of encrypted files of private rooms and the number of those without an entry for the active recovery key, for the portal and, page by page, for each room that has such files, with the room's id and title, whether it is archived, the id of its owner and whether that owner was removed. It SHALL NOT return a file id, a key or a wrap.
 
@@ -79,6 +87,10 @@ The server SHALL answer the owner of a self-hosted portal with the number of enc
 - **WHEN** anybody but the portal owner asks, or the request is sent on a SaaS portal
 - **THEN** the server answers 403
 
+#### Scenario: Summary without a recovery key
+- **WHEN** the owner asks on a portal without a recovery key
+- **THEN** the server answers 404
+
 ### Requirement: A user's pin record of the recovery key is stored as an opaque value
 The server SHALL store for a signed-in user of a self-hosted portal one value the user's browser sends, as base64 of at most 1024 bytes, and SHALL return it to that user only, whether or not the portal has a recovery key and whether or not the private rooms application is on. It SHALL NOT interpret the value, SHALL answer an empty object when none is stored, and SHALL remove it with the user's settings when the user is removed.
 
@@ -91,8 +103,8 @@ The server SHALL store for a signed-in user of a self-hosted portal one value th
 - **THEN** the server answers 200 with an empty object
 
 #### Scenario: Value too long or not base64
-- **WHEN** the value is not base64 or decodes to more than 1024 bytes
-- **THEN** the server answers 400 and stores nothing
+- **WHEN** the value is missing, empty, not canonical base64 or decodes to more than 1024 bytes
+- **THEN** the server answers 400 and keeps the value stored before
 
 #### Scenario: Another user's value
 - **WHEN** a second user reads after the first one wrote a value

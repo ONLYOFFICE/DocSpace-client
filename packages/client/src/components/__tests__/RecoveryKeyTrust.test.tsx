@@ -1,6 +1,7 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
-import { render, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const server = vi.hoisted(() => ({ value: undefined as string | undefined }));
@@ -26,8 +27,13 @@ vi.mock("@docspace/shared/context/encryption", () => ({
 }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: { fingerprint?: string }) =>
-      options?.fingerprint ? `${key} ${options.fingerprint}` : key,
+    ready: true,
+    t: (key: string, options?: { fingerprint?: string; sectionName?: string }) =>
+      options?.fingerprint
+        ? `${key} ${options.fingerprint}`
+        : options?.sectionName
+          ? `${key} ${options.sectionName}`
+          : key,
   }),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -149,5 +155,98 @@ describe("First sight of the recovery key is announced once", () => {
     await waitFor(async () =>
       expect((await recordOnServer())?.noticeShown).toBe(true),
     );
+  });
+});
+
+describe("Coverage of existing files is asked in one dialog", () => {
+  const renderIn = (isPrivateSection: boolean) =>
+    render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={KEY}
+        userId={USER_ID}
+        isPrivateSection={isPrivateSection}
+      />,
+    );
+  const dialog = () =>
+    screen.queryByRole("dialog", { name: "Common:RecoveryKeyCoverageTitle" });
+  // A trusted key with no decision: the notice was shown on another device.
+  const trustedWithoutDecision = () => writeRecord(true);
+
+  it("Asked in the Private section", async () => {
+    await trustedWithoutDecision();
+    renderIn(true);
+
+    await waitFor(() => expect(dialog()).not.toBeNull());
+    expect(screen.getByTestId("recovery_key_fingerprint")).toHaveTextContent(
+      "01234567 89abcdef 01234567 89abcdef",
+    );
+    expect(screen.getByText("Common:RecoveryKeyCoverageVerifyHint")).toBeVisible();
+  });
+
+  it("Allowed", async () => {
+    await trustedWithoutDecision();
+    const view = renderIn(true);
+    await waitFor(() => expect(dialog()).not.toBeNull());
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Common:RecoveryKeyCoverageAccept" }),
+    );
+
+    await waitFor(async () =>
+      expect((await recordOnServer())?.decision).toBe("allowed"),
+    );
+    await waitFor(() => expect(dialog()).toBeNull());
+    view.unmount();
+    resetRecoveryKeyTrust();
+    renderIn(true);
+    await waitFor(async () =>
+      expect((await recordOnServer())?.decision).toBe("allowed"),
+    );
+    expect(dialog()).toBeNull();
+  });
+
+  it("Declined", async () => {
+    await trustedWithoutDecision();
+    renderIn(true);
+    await waitFor(() => expect(dialog()).not.toBeNull());
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Common:RecoveryKeyCoverageDecline" }),
+    );
+
+    await waitFor(async () =>
+      expect((await recordOnServer())?.decision).toBe("declined"),
+    );
+    expect(notices()).toContain(
+      "Common:RecoveryKeyCoverageDeclinedHint Common:KeysManagement",
+    );
+    await waitFor(() => expect(dialog()).toBeNull());
+  });
+
+  it("Closed without an answer", async () => {
+    await trustedWithoutDecision();
+    const view = renderIn(true);
+    await waitFor(() => expect(dialog()).not.toBeNull());
+
+    await userEvent.keyboard("{Escape}");
+
+    await waitFor(() => expect(dialog()).toBeNull());
+    expect((await recordOnServer())?.decision).toBe("none");
+    view.rerender(
+      <RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} isPrivateSection />,
+    );
+    expect(dialog()).toBeNull();
+  });
+
+  it("Outside the Private section", async () => {
+    await trustedWithoutDecision();
+    renderIn(false);
+
+    await waitFor(async () =>
+      expect(
+        await getTofuStore(USER_ID).readRecordOf(RECOVERY_KEY_PIN_NAME),
+      ).not.toBeNull(),
+    );
+    expect(dialog()).toBeNull();
   });
 });

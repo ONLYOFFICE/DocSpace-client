@@ -41,6 +41,7 @@ import {
   markRecoveryKeyNoticeShown,
   resetRecoveryKeyTrust,
   resolveRecoveryKeyTrust,
+  setRecoveryKeyDecision,
 } from "../services/encryption/recovery-key-trust";
 
 /**
@@ -89,5 +90,15 @@ export function useRecoveryKeyTrust(
     setState(getRecoveryKeyTrustState());
   }, [userId]);
 
-  return { state, markNoticeShown };
+  const setDecision = useCallback(
+    async (decision: "allowed" | "declined") => {
+      const keyPair = identityRef.current();
+      if (!userId || !keyPair) return;
+      await setRecoveryKeyDecision({ userId, keyPair }, decision);
+      setState(getRecoveryKeyTrustState());
+    },
+    [userId],
+  );
+
+  return { state, markNoticeShown, setDecision };
 }

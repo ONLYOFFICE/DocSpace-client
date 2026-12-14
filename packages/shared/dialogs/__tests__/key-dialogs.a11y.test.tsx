@@ -7,6 +7,7 @@ import { KeyChangeDialog } from "../key-change-dialog";
 import { RecoveryPhraseDisplayModal } from "../key-generation/RecoveryPhraseDisplayModal";
 import { RecoveryPhraseInputModal } from "../key-recovery/RecoveryPhraseInputModal";
 import { PassphraseModal } from "../passphrase-modal/PassphraseModal";
+import { RecoveryKeyCoverageDialog } from "../recovery-key-coverage";
 
 // Spec: private-rooms/key-management, "Key dialogs are accessible and adapt
 // to narrow screens".
@@ -61,6 +62,19 @@ const dialogs = [
         knownLastSeenAt={2000}
         onAccept={vi.fn()}
         onRefuse={vi.fn()}
+      />
+    ),
+  },
+  {
+    name: "recovery key coverage",
+    title: "Common:RecoveryKeyCoverageTitle",
+    element: () => (
+      <RecoveryKeyCoverageDialog
+        visible
+        fingerprint="0123456789abcdef"
+        onAllow={vi.fn()}
+        onDecline={vi.fn()}
+        onClose={vi.fn()}
       />
     ),
   },

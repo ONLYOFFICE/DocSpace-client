@@ -33,30 +33,35 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
 import { formatFingerprint } from "@docspace/shared/services/encryption/fingerprint";
+import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
+import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   userId?: string;
+  /** A page of the Private section is open: its list, its archive or a private room. */
+  isPrivateSection?: boolean;
 };
 
 /**
- * Trust of the recovery key in the client: the first-sight notice now; the
- * dialogs of later tasks hang here too.
+ * Trust of the recovery key in the client: the first-sight notice and the
+ * coverage dialog; the change dialog of a later task hangs here too.
  * Spec: private-rooms/key-management, "First sight of the recovery key is announced once"
  */
 export const RecoveryKeyTrust = ({
   activeRecoveryKey,
   userId,
+  isPrivateSection,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
-  const { state, markNoticeShown } = useRecoveryKeyTrust(
+  const { state, markNoticeShown, setDecision } = useRecoveryKeyTrust(
     activeRecoveryKey?.id,
     activeRecoveryKey?.publicKey,
     userId,
@@ -73,10 +78,50 @@ export const RecoveryKeyTrust = ({
     void markNoticeShown();
   }, [state.showNotice, fingerprint, markNoticeShown, t]);
 
-  return null;
+  // Spec: private-rooms/key-management, "Coverage of existing files is asked in one dialog"
+  const askedRef = useRef(false);
+  const [asking, setAsking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    if (!state.askDecision || !isPrivateSection || askedRef.current) return;
+    askedRef.current = true;
+    setAsking(true);
+  }, [state.askDecision, isPrivateSection]);
+
+  const answer = async (decision: "allowed" | "declined") => {
+    setSaving(true);
+    await setDecision(decision);
+    setSaving(false);
+    setAsking(false);
+    if (decision === "declined") {
+      toastr.info(
+        t("Common:RecoveryKeyCoverageDeclinedHint", {
+          sectionName: t("Common:KeysManagement"),
+        }),
+      );
+    }
+  };
+
+  return asking && fingerprint ? (
+    <RecoveryKeyCoverageDialog
+      visible
+      fingerprint={fingerprint}
+      isLoading={saving}
+      onAllow={() => answer("allowed")}
+      onDecline={() => answer("declined")}
+      onClose={() => setAsking(false)}
+    />
+  ) : null;
 };
 
-export default inject<TStore>(({ filesSettingsStore, userStore }) => ({
-  activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
-  userId: userStore.user?.id ? String(userStore.user.id) : undefined,
-}))(observer(RecoveryKeyTrust));
+export default inject<TStore>(
+  ({ filesSettingsStore, userStore, treeFoldersStore, selectedFolderStore }) => ({
+    activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
+    userId: userStore.user?.id ? String(userStore.user.id) : undefined,
+    // The section's address, read again whenever the open folder changes.
+    isPrivateSection:
+      !!treeFoldersStore?.isPrivacyFolder ||
+      (selectedFolderStore?.id !== undefined &&
+        isPrivateRoomsRoute(window.location.pathname)),
+  }),
+)(observer(RecoveryKeyTrust));

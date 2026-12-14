@@ -3,7 +3,7 @@ FROM mcr.microsoft.com/playwright:v1.58.1-noble
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
-# Playwright image ships with Node 22; upgrade to 24 as required by the project
+# Playwright image ships with Node 22; upgrade to 26 as required by the project
 RUN apt-get update && \
     apt-get install -y curl \
         fonts-noto-cjk \
@@ -16,7 +16,7 @@ RUN apt-get update && \
         fonts-open-sans \
         fonts-liberation \
         fontconfig && \
-    curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*

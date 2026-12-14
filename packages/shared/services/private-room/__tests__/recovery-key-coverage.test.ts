@@ -25,6 +25,13 @@ const env = vi.hoisted(() => ({
   roomKeys: vi.fn(),
   fileKeys: vi.fn(),
   getCached: vi.fn(),
+  rooms: vi.fn(),
+  requireUnlock: vi.fn(),
+  suspendAutoLock: vi.fn(),
+  state: { recordRead: true, decision: "allowed" } as {
+    recordRead: boolean;
+    decision: string;
+  },
 }));
 
 vi.mock("../../../api/privacy", () => ({
@@ -45,17 +52,28 @@ vi.mock("../../../api/files", () => ({
     return env.write(...args);
   },
 }));
+vi.mock("../../../api/rooms", () => ({
+  getRooms: (...args: unknown[]) => {
+    env.log.push("rooms");
+    return env.rooms(...args);
+  },
+}));
 vi.mock("../../encryption/secret-storage", () => ({
   SecretStorage: { getCached: (userId: string) => env.getCached(userId) },
+  requireUnlock: env.requireUnlock,
+  suspendAutoLock: env.suspendAutoLock,
 }));
 vi.mock("../../encryption/recovery-key-trust", () => ({
   getTrustedRecoveryKey: () => env.trusted,
+  getRecoveryKeyTrustState: () => env.state,
 }));
 
 import {
   COVERAGE_BATCH_SIZE,
   coverRoomForRecoveryKey,
+  runRecoveryKeyPass,
 } from "../recovery-key-coverage";
+import { RoomSearchArea } from "../../../enums";
 
 const ALICE = "11111111-1111-4111-8111-111111111111";
 const ROOM_ID = 100;
@@ -258,5 +276,199 @@ describe("The pass does not rewrite entries issued by the organization", () => {
       expect(item.keys[0].publicKeyId).toBe(KEY.id);
       expect(new Uint8Array(base64ToArrayBuffer(item.keys[0].privateKeyEnc))[4]).toBe(3);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The loop over rooms
+// ---------------------------------------------------------------------------
+
+/** Rooms of the Private section, each with the files the report names. */
+const roomsWith = (
+  missing: Record<number, number[]>,
+  canCreate: Record<number, boolean> = {},
+) => {
+  const left = new Map(
+    Object.entries(missing).map(([room, ids]) => [Number(room), ids.slice()]),
+  );
+  env.rooms.mockImplementation(async () => ({
+    folders: Array.from(left.keys()).map((id) => ({
+      id,
+      security: { Create: canCreate[id] ?? true },
+    })),
+    total: left.size,
+  }));
+  env.report.mockImplementation(async (room: number, after: number, count: number) => {
+    const rest = (left.get(room) ?? []).filter((id) => id > after);
+    return { fileIds: rest.slice(0, count), hasMore: rest.length > count };
+  });
+  env.write.mockImplementation(async (items: Array<{ fileId: number }>) =>
+    items.map((item) => {
+      left.forEach((ids, room) =>
+        left.set(
+          room,
+          ids.filter((id) => id !== item.fileId),
+        ),
+      );
+      return { fileId: item.fileId, skippedUserIds: [], alreadyWrittenUserIds: [] };
+    }),
+  );
+  return left;
+};
+
+/** The rooms the report was asked about, in order. */
+const reportedRooms = () => env.report.mock.calls.map(([room]) => room);
+
+/** A lock shared by the tabs of the origin, as `navigator.locks` gives it. */
+const fakeLocks = () => {
+  const held = new Set<string>();
+  return {
+    request: async (
+      name: string,
+      _options: { ifAvailable: boolean },
+      callback: (lock: { name: string } | null) => Promise<unknown>,
+    ) => {
+      if (held.has(name)) return callback(null);
+      held.add(name);
+      try {
+        return await callback({ name });
+      } finally {
+        held.delete(name);
+      }
+    },
+  };
+};
+const setLocks = (locks: unknown) =>
+  Object.defineProperty(navigator, "locks", { value: locks, configurable: true });
+
+describe("The loop over rooms", () => {
+  beforeEach(() => {
+    env.rooms.mockReset();
+    env.requireUnlock.mockReset();
+    env.suspendAutoLock.mockReset();
+    env.state = { recordRead: true, decision: "allowed" };
+    setLocks(fakeLocks());
+  });
+
+  afterEach(() => {
+    setLocks(undefined);
+  });
+
+  describe("The pass takes the personal key anew for every batch", () => {
+    it("Key locked during the pass", async () => {
+      roomsWith({ 10: [1], 20: [2] });
+      env.getCached.mockReturnValueOnce(alice).mockReturnValue(null);
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("locked");
+
+      // No further batch: the second room is reported but not read.
+      expect(writtenIds()).toEqual([[1]]);
+      expect(env.readOwn).toHaveBeenCalledTimes(1);
+      expect(env.requireUnlock).not.toHaveBeenCalled();
+    });
+
+    it("Auto-lock during a long pass", async () => {
+      roomsWith({ 10: [1], 20: [2] });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(env.suspendAutoLock).not.toHaveBeenCalled();
+      expect(env.requireUnlock).not.toHaveBeenCalled();
+    });
+
+    it("Key unlocked again", async () => {
+      roomsWith({ 10: [1, 2] });
+      env.getCached.mockReturnValueOnce(null);
+      expect(await runRecoveryKeyPass(ALICE)).toBe("locked");
+
+      env.getCached.mockReturnValue(alice);
+      env.report.mockClear();
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(env.report.mock.calls[0]).toEqual([10, 0, 1000]);
+      expect(writtenIds()).toEqual([[1, 2]]);
+    });
+  });
+
+  describe("One tab runs the pass at a time", () => {
+    it("Two tabs unlocked", async () => {
+      roomsWith({ 10: [1] });
+
+      const outcomes = await Promise.all([
+        runRecoveryKeyPass(ALICE),
+        runRecoveryKeyPass(ALICE),
+      ]);
+
+      expect(outcomes.sort()).toEqual(["busy", "done"]);
+      expect(env.rooms).toHaveBeenCalledTimes(1);
+      expect(reportedRooms()).toEqual([10]);
+    });
+
+    it("Tab with the lock closed", async () => {
+      roomsWith({ 10: [1] });
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+      expect(env.rooms).toHaveBeenCalledTimes(2);
+    });
+
+    it("Browser without a lock shared by tabs", async () => {
+      setLocks(undefined);
+      roomsWith({ 10: [1] });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("no-lock");
+      expect(env.log).toEqual([]);
+    });
+  });
+
+  describe("Existing files are covered by a pass in the background", () => {
+    it("Rooms covered without being opened", async () => {
+      const left = roomsWith({ 10: [1, 2], 20: [3] });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(Array.from(left.values())).toEqual([[], []]);
+      // The list of rooms, the reports, the reads and the writes: no room is opened.
+      expect(Array.from(new Set(env.log)).sort()).toEqual([
+        "read",
+        "report",
+        "rooms",
+        "write",
+      ]);
+    });
+
+    it.each([["none"], ["declined"]])(
+      "Decision missing or declined: %s",
+      async (decision) => {
+        env.state = { recordRead: true, decision };
+        roomsWith({ 10: [1] });
+
+        expect(await runRecoveryKeyPass(ALICE)).toBe("not-allowed");
+        expect(env.log).toEqual([]);
+      },
+    );
+
+    it("Room where the user cannot create", async () => {
+      roomsWith({ 10: [1], 30: [5] }, { 30: false });
+
+      await runRecoveryKeyPass(ALICE);
+
+      expect(reportedRooms()).toEqual([10]);
+      expect(env.roomKeys.mock.calls).toEqual([[10]]);
+      expect(writtenIds()).toEqual([[1]]);
+    });
+
+    it("Archived room", async () => {
+      roomsWith({ 10: [1] });
+
+      await runRecoveryKeyPass(ALICE);
+
+      // Only the Private section is listed; it holds no archived room.
+      for (const [filter] of env.rooms.mock.calls) {
+        expect((filter as { searchArea: string }).searchArea).toBe(
+          RoomSearchArea.PrivateRooms,
+        );
+      }
+    });
   });
 });

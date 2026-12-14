@@ -39,6 +39,9 @@ import {
 } from "../../api/files";
 import type { TOwnFileKeysBatch } from "../../api/files/types";
 import { getRoomRecoveryKeyMissingFiles } from "../../api/privacy";
+import { getRooms } from "../../api/rooms";
+import RoomsFilter from "../../api/rooms/filter";
+import { RoomSearchArea } from "../../enums";
 import { wipeDek } from "../encryption/file-keys";
 import { wrapDekForRecoveryKey } from "../encryption/hpke";
 import {
@@ -46,6 +49,7 @@ import {
   unwrapDekForCurrentUser,
 } from "../encryption/room-file-access";
 import {
+  getRecoveryKeyTrustState,
   getTrustedRecoveryKey,
   type SeenRecoveryKey,
 } from "../encryption/recovery-key-trust";
@@ -192,4 +196,88 @@ export async function coverRoomForRecoveryKey(
   // A file the server could not store is sent once more, then waits.
   await inBatches(notStored, true);
   return result;
+}
+
+/** The lock that lets one tab of the user run the pass; the SDK shares it. */
+export const COVERAGE_LOCK_PREFIX = "docspace-recovery-coverage-";
+const ROOMS_PAGE_SIZE = 100;
+
+export type PassProgress = {
+  roomsDone: number;
+  roomsTotal: number;
+  /** Files covered so far in this run. */
+  covered: number;
+};
+
+export type PassOutcome =
+  | "done"
+  /** No trusted key, no record read, or existing files not allowed. */
+  | "not-allowed"
+  /** Another tab of the user runs the pass. */
+  | "busy"
+  /** The browser has no lock shared by tabs: no pass runs. */
+  | "no-lock"
+  | "locked"
+  | "key-changed";
+
+/**
+ * The rooms of the Private section the user may create in. The section lists
+ * no archived room, and a room without the create right is never named.
+ */
+async function listRoomsToCover(): Promise<number[]> {
+  const ids: number[] = [];
+  for (let page = 0; ; page += 1) {
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.PrivateRooms);
+    filter.page = page;
+    filter.pageCount = ROOMS_PAGE_SIZE;
+    const data = await getRooms(filter);
+    for (const room of data.folders) {
+      if (room.security?.Create) ids.push(room.id);
+    }
+    const loaded = page * ROOMS_PAGE_SIZE + data.folders.length;
+    if (data.folders.length === 0 || loaded >= data.total) break;
+  }
+  return ids;
+}
+
+/**
+ * The pass over the user's private rooms, in one tab at a time. It runs only
+ * with a trusted key, a record read and existing files allowed; it takes the
+ * personal key from its cache for every batch and never asks to unlock or
+ * holds the auto-lock, so a lock stops it at the boundary of a batch.
+ * Spec: private-rooms/encryption-core, "One tab runs the pass at a time"
+ */
+export async function runRecoveryKeyPass(
+  userId: string,
+  onProgress?: (progress: PassProgress) => void,
+): Promise<PassOutcome> {
+  const key = getTrustedRecoveryKey();
+  const state = getRecoveryKeyTrustState();
+  if (!key || !state.recordRead || state.decision !== "allowed") {
+    return "not-allowed";
+  }
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  if (!locks) return "no-lock";
+
+  return locks.request(
+    COVERAGE_LOCK_PREFIX + userId,
+    { ifAvailable: true },
+    async (lock): Promise<PassOutcome> => {
+      if (!lock) return "busy";
+      const rooms = await listRoomsToCover();
+      let covered = 0;
+      for (let i = 0; i < rooms.length; i += 1) {
+        let result: RoomCoverage | null = null;
+        try {
+          result = await coverRoomForRecoveryKey(rooms[i], key, userId);
+        } catch {
+          // A room that cannot be read waits for the next run.
+        }
+        covered += result?.covered ?? 0;
+        onProgress?.({ roomsDone: i + 1, roomsTotal: rooms.length, covered });
+        if (result?.stopped) return result.stopped;
+      }
+      return "done";
+    },
+  );
 }

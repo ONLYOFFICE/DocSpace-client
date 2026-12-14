@@ -162,7 +162,7 @@ test.describe("Info panel widget plugin scope", () => {
       },
     );
 
-    await openTab(page, "info_details");
+    await openTab(page, "info_history");
     await expect(status).toBeVisible();
 
     await page.keyboard.press("Escape");

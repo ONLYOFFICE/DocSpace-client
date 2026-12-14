@@ -267,6 +267,17 @@ The system SHALL, once the recovery key is active and pinned, existing files are
 - **WHEN** the recovery key of the settings stops being the pinned one while the pass runs
 - **THEN** the pass stops before the next write
 
+### Requirement: The client shows a pass that writes as an operation
+The system SHALL show, in the client, a run of the pass that writes entries in the panel of operations with the text Common:ReEncryptingFiles, as the re-wrap for invited members is shown, and SHALL show nothing for a run with nothing to write.
+
+#### Scenario: Pass with files to write
+- **WHEN** a run of the pass writes its first batch
+- **THEN** the panel of operations shows Common:ReEncryptingFiles with the share of the rooms done, until the run ends
+
+#### Scenario: Nothing to write
+- **WHEN** the reports of every room name no file
+- **THEN** no operation is shown
+
 ### Requirement: The pass takes the personal key anew for every batch
 The system SHALL read the unlocked personal key from its cache for each batch of the pass and SHALL NOT keep it between batches, suspend the auto-lock or ask the user to unlock. A lock SHALL stop the pass at the boundary of a batch.
 

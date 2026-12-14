@@ -476,10 +476,10 @@ by parameter) instead of `error.message`; the mocks repeat that shape.
     refused with 500 is sent once more after the room is done, and after
     that waits for the next run; the id of the recovery key among the
     entries already stored counts as covered. The page cursor always moves
-    on, so a file that cannot be covered does not hold the room. Until the
-    load measurement: pages and batches of 200 files, the requests of a
-    room one after another, no pause; the measurement of group 5 replaces
-    these numbers before the pass is written. The member backfill, its
+    on, so a file that cannot be covered does not hold the room. As
+    measured (see "Measured"): report pages of 1 000 ids, each read and
+    written in batches of 200 files, the requests of a room one after
+    another, no pause between batches. The member backfill, its
     `EditRoom` gate and its file-by-file requests are not touched: on a
     portal with a key it behaves as on one without.
 11. **Where the pass starts.** In the client, the trust hook starts
@@ -494,7 +494,14 @@ by parameter) instead of `error.message`; the mocks repeat that shape.
     room is not archived and the record says the user allowed existing
     files in the client; the SDK's archive pages start none. The gate is the create right, wider than
     the `EditRoom` of the member backfill, and applies only with a trusted
-    key.
+    key. The client shows a run that writes in the panel of operations it
+    already has, as the re-wrap for invited members does
+    (`OPERATIONS_NAME.roomReencryption`, `Common:ReEncryptingFiles`,
+    `setSecondaryProgressBarData`), from its first write, with the share
+    of listed rooms done as the percent; a run with nothing to write shows
+    nothing. No bound, no button and no new text: a long run is visible
+    and stops at a lock or when the tab closes. The SDK shows nothing
+    (decision 9).
 12. **One tab, by a Web Lock.** The loop runs inside
     `navigator.locks.request("docspace-recovery-coverage-" + userId, { ifAvailable: true }, …)`.
     A tab that gets no lock does nothing; where `navigator.locks` is
@@ -684,6 +691,57 @@ the mocks and prints them; it is skipped unless `MEASURE` is set
 --silent=false` in `packages/shared`). The numbers of that run come from
 Node and the mocks and decide nothing; on the stand the same functions get
 the real requests of `packages/shared/api` in each browser.
+
+## Measured
+
+Run on 2026-12-14 with the server team on the stand of the server's task
+7.2: a local Aspire stand of the server branch at `15dfe773d3`, portal
+`perf12140906`, private rooms of 1 000, 20 000 and 100 000 files with
+subfolders and 47 rooms of 20 files, the owner and three users holding
+entries for the large rooms. One Windows machine ran the stand and the
+client. The client functions of the pass (`unwrapDekForCurrentUser`,
+`wrapDekForRecoveryKey`, `measureStall`) were bundled for production and
+run by Playwright 1.58 in each browser; the requests went from Node with
+the same shapes, since the stand names the portal by the `Origin` header,
+which a browser does not let a page set. The entries on the stand are
+placeholders, so the unwrap was timed on the browser's own entries and the
+written wraps carry random file keys. The room keys answered 403 on the
+stand (its rooms are marked private in the database) and are left out.
+
+Measures 1 and 4, 200 files, one own entry opened and one version 3 wrap
+made per file, median of three rounds after a warm-up:
+
+| Browser | Open | Wrap | Longest stall |
+|---|---|---|---|
+| Chromium 145 | 0.62 s | 0.35 s | 8 ms |
+| Chromium 145, CPU slowed 4 times | 3.3 s | 1.9 s | 38 ms |
+| Firefox 141 | 1.04 s | 0.64 s | 26 ms |
+| WebKit 26, Playwright build for Windows | 27.5 s | 21.1 s | 20 ms |
+
+The WebKit build for Windows has no X25519 of its own and runs the
+JavaScript fallback of the HPKE library; Safari on macOS was not measured.
+The page answers in every browser while a batch is wrapped.
+
+Measure 2, one page of 200 files as the owner, warm, in rooms of 1 000,
+20 000 and 100 000 files: the report 17-60 ms, 92-103 ms and 520-780 ms
+(the first request of a room up to 0.4 s and 4 s), the same with a page of
+1 000 ids; `POST files/access/own` 50-73 ms; `PUT files/access` 1.8-2.4 s;
+the page without the work in the browser about 2.4 s, 2.4 s and 2.6-3.2 s.
+No item was refused.
+
+Measure 3: four callers at once, one page each in different ranges, took
+5.8 s in the room of 100 000 files and 5.5 s in the room of 20 000, the
+write 3.3-3.6 s for each; all 27 rooms with uncovered files of the owner
+one after another, 480 files written, took 7.8 s.
+
+Chosen with the server team (its task 7.4) and the developer: batches of
+200 files, as the server allows; report pages of 1 000 ids, since the
+report costs the same for 200 and 1 000 and a room of 100 000 files then
+spends about 2 s less per 1 000 files; no pause between batches; the limit
+of 500 entries per file of the server stays. The pass needs no start by a
+button: the client shows a run that writes in its existing panel of
+operations (decision 11). A room of 100 000 files takes about 30 minutes
+in Chromium.
 
 ## Risks / Trade-offs
 

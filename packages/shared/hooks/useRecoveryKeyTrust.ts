@@ -37,12 +37,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useEncryption } from "../context/encryption";
 import {
+  acceptChangedRecoveryKey,
   getRecoveryKeyTrustState,
   markRecoveryKeyNoticeShown,
+  refuseChangedRecoveryKey,
   resetRecoveryKeyTrust,
   resolveRecoveryKeyTrust,
   setRecoveryKeyDecision,
+  subscribeRecoveryKeyTrust,
 } from "../services/encryption/recovery-key-trust";
+
+/** The trust state of the page, for a part of it that only shows it. */
+export function useRecoveryKeyTrustState() {
+  const [state, setState] = useState(getRecoveryKeyTrustState);
+  useEffect(() => subscribeRecoveryKeyTrust(setState), []);
+  return state;
+}
 
 /**
  * Decides the trust of the recovery key of the page's settings while the
@@ -60,6 +70,7 @@ export function useRecoveryKeyTrust(
   const identityRef = useRef(getIdentity);
   identityRef.current = getIdentity;
   const [state, setState] = useState(getRecoveryKeyTrustState);
+  useEffect(() => subscribeRecoveryKeyTrust(setState), []);
 
   // Another user on the page starts from nothing.
   useEffect(() => {
@@ -100,5 +111,15 @@ export function useRecoveryKeyTrust(
     [userId],
   );
 
-  return { state, markNoticeShown, setDecision };
+  const acceptChange = useCallback(async () => {
+    const keyPair = identityRef.current();
+    if (!userId || !keyPair) return;
+    await acceptChangedRecoveryKey({ userId, keyPair });
+  }, [userId]);
+
+  const refuseChange = useCallback(() => {
+    refuseChangedRecoveryKey();
+  }, []);
+
+  return { state, markNoticeShown, setDecision, acceptChange, refuseChange };
 }

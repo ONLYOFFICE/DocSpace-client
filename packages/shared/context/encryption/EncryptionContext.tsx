@@ -100,6 +100,8 @@ export type EncryptionContextValue = {
    */
   keysLoaded: boolean;
   isUnlocking: boolean;
+  /** The key-change dialog of a peer is waiting for the user's answer. */
+  isKeyChangePending?: boolean;
   unlockError: string | null;
   /**
    * Active envelope's public key (base64). Exposed so callers can flag the
@@ -632,6 +634,7 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
       resolveKeyMismatch,
       clearError,
       suspendAutoLock,
+      isKeyChangePending: keyChangeRequest !== null,
     }),
     [
       isUnlocked,
@@ -649,6 +652,7 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
       resolveKeyMismatch,
       clearError,
       suspendAutoLock,
+      keyChangeRequest,
     ],
   );
 

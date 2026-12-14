@@ -1,12 +1,13 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const server = vi.hoisted(() => ({ value: undefined as string | undefined }));
 const encryption = vi.hoisted(() => ({
   isUnlocked: true,
+  isKeyChangePending: false,
   identity: null as unknown,
 }));
 
@@ -22,12 +23,14 @@ vi.mock("@docspace/shared/api/privacy", () => ({
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => ({
     isUnlocked: encryption.isUnlocked,
+    isKeyChangePending: encryption.isKeyChangePending,
     getIdentity: getIdentity,
   }),
 }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     ready: true,
+    i18n: { language: "en" },
     t: (key: string, options?: { fingerprint?: string; sectionName?: string }) =>
       options?.fingerprint
         ? `${key} ${options.fingerprint}`
@@ -36,6 +39,9 @@ vi.mock("react-i18next", () => ({
           : key,
   }),
 }));
+// The dialog names no user: nothing of the people API is called.
+const people = vi.hoisted(() => ({ getUserById: vi.fn(), getUser: vi.fn() }));
+vi.mock("@docspace/shared/api/people", () => people);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { info: vi.fn(), error: vi.fn(), success: vi.fn(), warning: vi.fn() },
 }));
@@ -47,7 +53,9 @@ import {
   sealRecoveryKeyPin,
 } from "@docspace/shared/services/encryption/recovery-key-pin";
 import {
+  getRecoveryKeyTrustState as getTrustState,
   RECOVERY_KEY_PIN_NAME,
+  requestRecoveryKeyReview,
   resetRecoveryKeyTrust,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import {
@@ -97,6 +105,7 @@ afterEach(() => {
   resetTofuStores();
   server.value = undefined;
   encryption.isUnlocked = true;
+  encryption.isKeyChangePending = false;
 });
 
 describe("First sight of the recovery key is announced once", () => {
@@ -248,5 +257,128 @@ describe("Coverage of existing files is asked in one dialog", () => {
       ).not.toBeNull(),
     );
     expect(dialog()).toBeNull();
+  });
+});
+
+describe("Recovery-key change dialog", () => {
+  const NEW_KEY = {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(9)),
+    fingerprint: "fedcba9876543210fedcba9876543210",
+  };
+  const changeDialog = () =>
+    screen.queryByRole("dialog", { name: "Common:RecoveryKeyChangedTitle" });
+  /** The device pinned KEY and the user's record names it with `decision`. */
+  const pinnedBefore = async (decision: "none" | "allowed" | "declined") => {
+    await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: KEY.id,
+      decision,
+      noticeShown: true,
+    });
+    server.value = await sealRecoveryKeyPin(
+      {
+        decision,
+        noticeShown: true,
+        writtenAt: Date.now() - 60_000,
+        keyId: KEY.id,
+        publicKey: KEY.publicKey,
+      },
+      owner(),
+    );
+  };
+  const renderChanged = () =>
+    render(
+      <RecoveryKeyTrust activeRecoveryKey={NEW_KEY} userId={USER_ID} isPrivateSection />,
+    );
+
+  it("User who allowed existing files", async () => {
+    await pinnedBefore("allowed");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    expect(screen.getByText("Common:RecoveryKeyChangedCoversExisting")).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedAccept" }));
+
+    await waitFor(() => expect(changeDialog()).toBeNull());
+    expect((await recordOnServer())?.decision).toBe("allowed");
+    expect(
+      screen.queryByRole("dialog", { name: "Common:RecoveryKeyCoverageTitle" }),
+    ).toBeNull();
+  });
+
+  it("User who did not allow existing files", async () => {
+    await pinnedBefore("declined");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    expect(screen.queryByText("Common:RecoveryKeyChangedCoversExisting")).toBeNull();
+  });
+
+  it("Former key known to the device", async () => {
+    await pinnedBefore("none");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    expect(screen.getByTestId("recovery_key_known_dates")).toHaveTextContent(
+      "Common:KeyChangedFirstSeen",
+    );
+  });
+
+  it("Changed key met", async () => {
+    await pinnedBefore("none");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    expect(screen.getByText("Common:KeyChangedKnownFingerprint")).toBeVisible();
+    expect(screen.getByText("Common:KeyChangedNewFingerprint")).toBeVisible();
+    expect(people.getUserById).not.toHaveBeenCalled();
+    expect(people.getUser).not.toHaveBeenCalled();
+  });
+
+  it("Trusted", async () => {
+    await pinnedBefore("none");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedAccept" }));
+
+    await waitFor(() => expect(changeDialog()).toBeNull());
+    expect(getTrustState().outcome).toBe("trusted");
+    expect((await recordOnServer())?.keyId).toBe(NEW_KEY.id);
+  });
+
+  it("Not trusted", async () => {
+    await pinnedBefore("none");
+    const view = renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedRefuse" }));
+
+    await waitFor(() => expect(changeDialog()).toBeNull());
+    expect(getTrustState().outcome).toBe("changed");
+    view.rerender(
+      <RecoveryKeyTrust activeRecoveryKey={NEW_KEY} userId={USER_ID} isPrivateSection />,
+    );
+    expect(changeDialog()).toBeNull();
+
+    // The block above the file list asks for it again.
+    act(() => requestRecoveryKeyReview());
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+  });
+
+  it("Peer dialog open", async () => {
+    await pinnedBefore("none");
+    encryption.isKeyChangePending = true;
+    const view = renderChanged();
+    await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
+    expect(changeDialog()).toBeNull();
+
+    encryption.isKeyChangePending = false;
+    view.rerender(
+      <RecoveryKeyTrust activeRecoveryKey={NEW_KEY} userId={USER_ID} isPrivateSection />,
+    );
+
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
   });
 });

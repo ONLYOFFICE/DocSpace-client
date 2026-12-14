@@ -3,7 +3,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { KeyChangeDialog } from "../key-change-dialog";
+import { KeyChangeDialog, RecoveryKeyChangeDialog } from "../key-change-dialog";
 import { RecoveryPhraseDisplayModal } from "../key-generation/RecoveryPhraseDisplayModal";
 import { RecoveryPhraseInputModal } from "../key-recovery/RecoveryPhraseInputModal";
 import { PassphraseModal } from "../passphrase-modal/PassphraseModal";
@@ -60,6 +60,20 @@ const dialogs = [
         newPublicKey={KEY}
         knownFirstSeenAt={1000}
         knownLastSeenAt={2000}
+        onAccept={vi.fn()}
+        onRefuse={vi.fn()}
+      />
+    ),
+  },
+  {
+    name: "recovery key change",
+    title: "Common:RecoveryKeyChangedTitle",
+    element: () => (
+      <RecoveryKeyChangeDialog
+        visible
+        knownPublicKey={KEY}
+        newPublicKey={KEY}
+        coversExisting
         onAccept={vi.fn()}
         onRefuse={vi.fn()}
       />

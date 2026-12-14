@@ -137,6 +137,8 @@ export type RecoveryKeyTrustState = {
   showNotice: boolean;
   askDecision: boolean;
   raiseChangeDialog: boolean;
+  /** For a changed key: the key known before, with its dates when the device pinned it. */
+  formerKey: { publicKey: string; firstSeenAt?: number; lastSeenAt?: number } | null;
 };
 
 const EMPTY: RecoveryKeyTrustState = {
@@ -148,9 +150,40 @@ const EMPTY: RecoveryKeyTrustState = {
   showNotice: false,
   askDecision: false,
   raiseChangeDialog: false,
+  formerKey: null,
 };
 
 let state: RecoveryKeyTrustState = EMPTY;
+const listeners = new Set<(next: RecoveryKeyTrustState) => void>();
+const reviewListeners = new Set<() => void>();
+
+/** Sets the state of the page and tells every subscriber. */
+function publish(next: RecoveryKeyTrustState) {
+  state = next;
+  Array.from(listeners).forEach((listener) => listener(next));
+}
+
+/** Calls `listener` with every new state; returns the unsubscribe. */
+export function subscribeRecoveryKeyTrust(
+  listener: (next: RecoveryKeyTrustState) => void,
+) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/** The block above the file list asks for the change dialog. */
+export function requestRecoveryKeyReview() {
+  Array.from(reviewListeners).forEach((listener) => listener());
+}
+
+export function onRecoveryKeyReview(listener: () => void) {
+  reviewListeners.add(listener);
+  return () => {
+    reviewListeners.delete(listener);
+  };
+}
 // The record opened for a changed key, kept for its acceptance.
 let openedForChange: RecoveryKeyPin | null = null;
 // A change refused stays refused for the page.
@@ -170,7 +203,7 @@ export function getRecoveryKeyTrustState(): RecoveryKeyTrustState {
 /** Forgets the state of the page, as a reload does. */
 export function resetRecoveryKeyTrust(): void {
   latest += 1;
-  state = EMPTY;
+  publish(EMPTY);
   openedForChange = null;
   refusedKeyId = null;
 }
@@ -232,6 +265,7 @@ function settle(
   noticeShown: boolean,
   recordRead: boolean,
   silent: boolean,
+  formerKey: RecoveryKeyTrustState["formerKey"] = null,
 ): RecoveryKeyTrustState {
   const trusted = outcome === "trusted";
   return {
@@ -244,6 +278,7 @@ function settle(
     askDecision: !silent && trusted && recordRead && decision === "none",
     raiseChangeDialog:
       !silent && outcome === "changed" && key !== null && key.id !== refusedKeyId,
+    formerKey,
   };
 }
 
@@ -261,7 +296,7 @@ export async function resolveRecoveryKeyTrust(
   const run = latest;
   const [result, opened] = await decide(key, owner, silent);
   if (run === latest) {
-    state = result;
+    publish(result);
     openedForChange = result.outcome === "changed" ? opened : null;
   }
   return state;
@@ -287,8 +322,22 @@ async function decide(
   const opened = record === "unreadable" ? null : record;
 
   if (decided.outcome === "changed") {
+    const pinned = pin === null ? null : stored?.keys.find((k) => k.publicKey === pin.publicKey);
+    const formerKey = pinned
+      ? { publicKey: pinned.publicKey, firstSeenAt: pinned.firstSeenAt, lastSeenAt: pinned.lastSeenAt }
+      : opened
+        ? { publicKey: opened.publicKey }
+        : null;
     return [
-      settle("changed", key, device?.decision ?? "none", true, record !== "unreadable", silent),
+      settle(
+        "changed",
+        key,
+        opened?.decision ?? device?.decision ?? "none",
+        true,
+        record !== "unreadable",
+        silent,
+        formerKey,
+      ),
       opened,
     ];
   }
@@ -335,7 +384,7 @@ async function decide(
 export async function markRecoveryKeyNoticeShown(owner: PinOwner) {
   if (state.outcome !== "trusted" || !state.key) return;
   await remember(owner, state.key, state.decision, true);
-  state = settle("trusted", state.key, state.decision, true, state.recordRead, false);
+  publish(settle("trusted", state.key, state.decision, true, state.recordRead, false));
 }
 
 /** The user's decision about the files made before. */
@@ -345,7 +394,7 @@ export async function setRecoveryKeyDecision(
 ) {
   if (state.outcome !== "trusted" || !state.key) return;
   await remember(owner, state.key, decision, state.noticeShown);
-  state = settle("trusted", state.key, decision, state.noticeShown, state.recordRead, false);
+  publish(settle("trusted", state.key, decision, state.noticeShown, state.recordRead, false));
 }
 
 /** The user trusts the changed key: it is pinned, and the decision carries over. */
@@ -353,13 +402,13 @@ export async function acceptChangedRecoveryKey(owner: PinOwner) {
   if (state.outcome !== "changed" || !state.key) return state;
   const key = state.key;
   if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
-    state = settle("unavailable", key, "none", false, false, false);
+    publish(settle("unavailable", key, "none", false, false, false));
     return state;
   }
   const decision = openedForChange?.decision ?? state.decision;
   openedForChange = null;
   await remember(owner, key, decision, true);
-  state = settle("trusted", key, decision, true, true, false);
+  publish(settle("trusted", key, decision, true, true, false));
   return state;
 }
 
@@ -367,6 +416,8 @@ export async function acceptChangedRecoveryKey(owner: PinOwner) {
 export function refuseChangedRecoveryKey() {
   if (state.outcome !== "changed" || !state.key) return state;
   refusedKeyId = state.key.id;
-  state = settle("changed", state.key, state.decision, true, state.recordRead, false);
+  publish(
+    settle("changed", state.key, state.decision, true, state.recordRead, false, state.formerKey),
+  );
   return state;
 }

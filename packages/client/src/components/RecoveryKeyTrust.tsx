@@ -41,6 +41,9 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
 import { formatFingerprint } from "@docspace/shared/services/encryption/fingerprint";
 import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
+import { RecoveryKeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
+import { useEncryption } from "@docspace/shared/context/encryption";
+import { onRecoveryKeyReview } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 
 type RecoveryKeyTrustProps = {
@@ -51,8 +54,8 @@ type RecoveryKeyTrustProps = {
 };
 
 /**
- * Trust of the recovery key in the client: the first-sight notice and the
- * coverage dialog; the change dialog of a later task hangs here too.
+ * Trust of the recovery key in the client: the first-sight notice, the
+ * coverage dialog and the change dialog.
  * Spec: private-rooms/key-management, "First sight of the recovery key is announced once"
  */
 export const RecoveryKeyTrust = ({
@@ -61,11 +64,9 @@ export const RecoveryKeyTrust = ({
   isPrivateSection,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
-  const { state, markNoticeShown, setDecision } = useRecoveryKeyTrust(
-    activeRecoveryKey?.id,
-    activeRecoveryKey?.publicKey,
-    userId,
-  );
+  const { isKeyChangePending } = useEncryption();
+  const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
+    useRecoveryKeyTrust(activeRecoveryKey?.id, activeRecoveryKey?.publicKey, userId);
   const fingerprint = activeRecoveryKey?.fingerprint;
 
   useEffect(() => {
@@ -101,6 +102,47 @@ export const RecoveryKeyTrust = ({
       );
     }
   };
+
+  // Spec: private-rooms/key-management, "Recovery-key change dialog"
+  const changeShownFor = useRef<string | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const changedKeyId = state.raiseChangeDialog ? state.key?.id : undefined;
+  useEffect(() => {
+    // A peer's key-change dialog is answered first.
+    if (!changedKeyId || !isPrivateSection || isKeyChangePending) return;
+    if (changeShownFor.current === changedKeyId) return;
+    changeShownFor.current = changedKeyId;
+    setReviewing(true);
+  }, [changedKeyId, isPrivateSection, isKeyChangePending]);
+  // The block above the file list asks for the dialog again.
+  useEffect(() => onRecoveryKeyReview(() => setReviewing(true)), []);
+
+  const settleChange = async (trusted: boolean) => {
+    if (trusted) {
+      setSaving(true);
+      await acceptChange();
+      setSaving(false);
+    } else {
+      refuseChange();
+    }
+    setReviewing(false);
+  };
+
+  if (reviewing && state.outcome === "changed" && state.key) {
+    return (
+      <RecoveryKeyChangeDialog
+        visible
+        knownPublicKey={state.formerKey?.publicKey ?? null}
+        knownFirstSeenAt={state.formerKey?.firstSeenAt}
+        knownLastSeenAt={state.formerKey?.lastSeenAt}
+        newPublicKey={state.key.publicKey}
+        coversExisting={state.decision === "allowed"}
+        isLoading={saving}
+        onAccept={() => settleChange(true)}
+        onRefuse={() => settleChange(false)}
+      />
+    );
+  }
 
   return asking && fingerprint ? (
     <RecoveryKeyCoverageDialog

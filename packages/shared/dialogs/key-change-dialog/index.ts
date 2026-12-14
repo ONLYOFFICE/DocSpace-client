@@ -35,3 +35,5 @@
 
 export { default as KeyChangeDialog } from "./KeyChangeDialog";
 export type { KeyChangeDialogProps } from "./KeyChangeDialog.types";
+export { default as RecoveryKeyChangeDialog } from "./RecoveryKeyChangeDialog";
+export type { RecoveryKeyChangeDialogProps } from "./RecoveryKeyChangeDialog";

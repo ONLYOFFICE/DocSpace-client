@@ -599,7 +599,7 @@ brand or a product; `{{sectionName}}` is given the value of
 | `RecoveryKeyChangedCoversExisting` | You allowed recovery of your existing files earlier. If you trust the new key, the files created before today will be prepared for recovery with it as well. |
 | `RecoveryKeyChangedVerify` | Compare the new fingerprint with the one your administrator gave you outside this site before you trust it. |
 | `RecoveryKeyChangedBarText` | The recovery key of your organization has changed. New files are not prepared for recovery until you review the change. |
-| `RecoveryKeyReview` | Review |
+| `RecoveryKeyReview` | Review key |
 | `RecoveryKeyBlockTitle` | Organization recovery key |
 | `RecoveryKeyBlockText` | Your organization can recover files of encrypted rooms with this key. Compare its fingerprint with the one your administrator gave you outside this site. |
 | `RecoveryKeyCoverageAllowed` | Existing files: recovery allowed |
@@ -623,6 +623,10 @@ every draft.
 | `PrivateRoomEmptyTitleWithRecoveryKey` | `PrivateRoomEmptyTitle` | Files in this room are encrypted on your device; your organization holds a recovery key |
 | `KeySetupIntroWithRecoveryKey` | `KeySetupIntro` | Files in encrypted rooms are encrypted on your device: your key encrypts them, and the server stores them only encrypted. The recovery key of your organization can open them too. Setting it up takes two steps. |
 | `KeysManagementIntroWithRecoveryKey` | `KeysManagementIntro` | Your encryption key protects files in encrypted rooms: they are encrypted on your device, and the server stores them only encrypted. The recovery key of your organization can open them too. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
+
+`RecoveryKeyReview` reads "Review key", not "Review": the locale tests
+refuse a second key with the value of `Common:Review`, the name of an
+access right.
 
 The block above the file list takes its title from
 `RecoveryKeyChangedTitle`: the locale tests refuse two keys of one

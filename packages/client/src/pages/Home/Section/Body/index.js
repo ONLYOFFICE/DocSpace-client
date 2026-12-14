@@ -58,6 +58,7 @@ import FilesTileContainer from "./TilesView/FilesTileContainer";
 import ClientSearchProgress from "./ClientSearchProgress";
 import KnowledgeVectorizationBar from "./KnowledgeVectorizationBar";
 import PrivateRoomLockedBlock from "./PrivateRoomLockedBlock";
+import PrivateRoomRecoveryKeyBlock from "./PrivateRoomRecoveryKeyBlock";
 import PrivateRoomReplacedKeyNotice from "./PrivateRoomReplacedKeyNotice";
 import { NoAccessContainerType } from "../../../../components/EmptyContainer/NoAccessContainer";
 import EmptyContainer from "../../../../components/EmptyContainer";
@@ -542,6 +543,7 @@ const SectionBodyContent = (props) => {
       <>
         <KnowledgeVectorizationBar />
         {/* Spec: private-rooms/key-management, "A locked key is reported by a block in a private room" */}
+        <PrivateRoomRecoveryKeyBlock />
         <PrivateRoomLockedBlock
           fallback={<EmptyContainer isEmptyPage={isEmptyPage} />}
         />
@@ -555,6 +557,7 @@ const SectionBodyContent = (props) => {
     <>
       <KnowledgeVectorizationBar />
       <PrivateRoomLockedBlock />
+      <PrivateRoomRecoveryKeyBlock />
       <PrivateRoomReplacedKeyNotice />
       <ClientSearchProgress />
       {/* Where the list is for useRowFocus in every layout: the mobile one

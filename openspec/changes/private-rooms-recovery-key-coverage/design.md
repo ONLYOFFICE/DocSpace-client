@@ -787,6 +787,40 @@ __mocks__/handlers dialogs` in shared, 1 897 cases passed and 1 skipped (the
 load measurement, run only with `MEASURE`); the unit suite of the client,
 3 789 passed and 41 skipped; the unit suite of the SDK, 686 passed.
 
+## Released client against the server branch
+
+Run on 2026-12-14 on the developer's local stand: the server branch at
+`095a38daae`, the Document Server `4testing-documentserver-de:10.0.5.14`
+whose crypto library (2.2.0) is served, portal `localhost`, whose recovery
+key was created through the API in stage 1 and is active. The released
+client is `release/v4.1.0` at `cc88316a963`, the commit merged into this
+branch (the release has since moved to Node.js 26), served from a worktree
+on the port the stand proxies; the client of this branch at `775d14d0d8f`
+was served there in turn. The portal had no state without a recovery key
+left: that half was run in stage 1 on the same stand (its task 5.2) and is
+not repeated. The owner's personal key was reset and created again in the
+released client.
+
+1. Released client, new private room: two files uploaded, names decrypted
+   in the list, each with the owner's entry and none for the recovery key
+   (the report of the room named both); the image opened in the viewer;
+   the second user invited, after which no member missed a file key; a
+   link with a password created, after which no member or link missed one.
+2. Client of this branch, the same browser after the released client: the
+   first-sight notice with the fingerprint, the block of Keys management
+   with the fingerprint, then "recovery not allowed" and Review key;
+   allowed from there, the pass covered the room without it being opened
+   (its report empty, the coverage summary naming only the two rooms of
+   stage 1, whose own entries no longer open after the reset of the key);
+   a file uploaded got the entry for the recovery key, and the member and
+   the link still got theirs.
+3. Released client again, on the covered files: the three names decrypted,
+   the image opened in the viewer from its decrypted bytes, and a second
+   link with a password created; afterwards no member or link missed a
+   key and the entries of the recovery key were all still there.
+
+Nothing failed and no answer of the server differed from the first run.
+
 ## Pre-push gate and validation
 
 Run on 2026-12-14 on the branch at `61ac79883b5`: `pnpm test:pre-push:no-cache`,

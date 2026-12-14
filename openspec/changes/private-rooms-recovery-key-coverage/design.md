@@ -787,6 +787,49 @@ __mocks__/handlers dialogs` in shared, 1 897 cases passed and 1 skipped (the
 load measurement, run only with `MEASURE`); the unit suite of the client,
 3 789 passed and 41 skipped; the unit suite of the SDK, 686 passed.
 
+## Comparison before the archive
+
+Made on 2026-12-14 against `openspec/specs/private-rooms` at `06d1d92bc91`
+and the fourteen other open changes, by requirement name.
+
+Every requirement this change modifies exists in the main specs under the
+same name, and every one keeps all the scenarios it has there: the
+modifications only add scenarios, and change the text of seven of them.
+
+| Capability | Requirement | This change | Other open changes |
+|---|---|---|---|
+| encryption-core | The recovery key of the portal is read from the files settings | text, + "Settings read again with the same key" | none |
+| encryption-core | Only the public half of the recovery key leaves the browser | text, + "Pin record" | none |
+| encryption-core | Nothing changes on a portal without a recovery key | + two scenarios | none |
+| encryption-core | No cross-device pin sync and no key transparency | text, + "Recovery key accepted on one device" | none |
+| encryption-core | File operations write no entry for the recovery key | removed, split into two added requirements | none |
+| key-management | Keys management opens with an introduction; Key setup names its introduction and its steps | + two scenarios each | none |
+| room-membership | Private badge in permanent settings | + two scenarios | none |
+| sdk-surface | Private room dialog explains the room | + two scenarios | none |
+| server-contract | The portal owner creates the recovery key from its public half; A change of the recovery key is announced to open pages; The entry of the recovery key is written once per file; File keys of several files are written in one request | text, + one or two scenarios each | none |
+| sidebar-section | Section empty state; Dashboard shows a card of private rooms; Private list says that its files are encrypted; An empty section invites a user without a key to create one | + two scenarios each | none |
+| sidebar-section | Apps catalog titles the E2E rooms app Private | + two scenarios | `private-rooms-beta-release` |
+
+Differences found:
+
+1. `private-rooms-beta-release` ADDS "Apps catalog titles the E2E rooms
+   app Private", which the main specs already hold with the same text, and
+   REMOVES three requirements ("Section availability", "Section addresses
+   fall back to Rooms when the section is not available", "Apps catalog
+   uses the section label") the main specs no longer hold: its delta was
+   synced already. Archived after this change, its ADDED requirement meets
+   the one this change modified and the archive refuses it; it does not
+   drop the two scenarios of this change. That change needs its delta
+   brought to the main specs before its own archive; nothing is needed here.
+2. "The entry of the recovery key is written once per file" says that an
+   entry for the id of the recovery key is skipped while the portal has no
+   active key, but names no scenario for the case the server settled at
+   hand-over (`095a38daae`): a write under a key replaced since it was
+   read stores nothing and names the former id among the skipped. The
+   behaviour falls under the text (the former id is no active key) and
+   the mocks and the pass follow it (task 2.6); a scenario for it can be
+   added before the archive if the developer wants it named.
+
 ## Risks / Trade-offs
 
 - [A recovery key not belonging to the organization is presented at the

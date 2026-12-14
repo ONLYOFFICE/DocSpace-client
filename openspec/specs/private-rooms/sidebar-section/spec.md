@@ -369,6 +369,14 @@ The system SHALL show the section empty state when the unfiltered list is empty 
 - **WHEN** a room admin opens an empty Rooms list
 - **THEN** the illustration, the texts and the options of the Rooms empty state are shown as before
 
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:PrivateRoomsListEmptyDescriptionWithRecoveryKey is shown in the place of Common:PrivateRoomsListEmptyDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:PrivateRoomsListEmptyDescription is shown, word for word as before this change
+
 ### Requirement: Private archive empty state stays in the section
 The system SHALL NOT offer a way to the Rooms section in the empty state of Private → Archive. An option to go back, when offered, SHALL open the Private list.
 
@@ -476,6 +484,14 @@ The system SHALL title the E2E rooms app Common:Private in the apps catalog, the
 - **WHEN** an administrator of a standalone portal opens the apps settings
 - **THEN** the E2E rooms app is listed as Common:Private with its description, and can be switched off and on
 
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:DashboardE2eRoomsDescriptionWithRecoveryKey is shown in the place of Common:DashboardE2eRoomsDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:DashboardE2eRoomsDescription is shown, word for word as before this change
+
 ### Requirement: New-items counter on the section item
 The system SHALL show on the Private item the new-items count of the Private root, open that root's new-items panel from it and offer mark-all-as-read there, as the Rooms item does for the Rooms root. An item opened from that panel SHALL open under the Private section.
 
@@ -543,6 +559,14 @@ The system SHALL show among the apps of the dashboard a card of private rooms to
 - **THEN** the card is shown as disabled and its button, Common:GoToSettings, leads to the apps settings
 - **AND** a user who cannot switch apps on is shown no card
 
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:DashboardE2eRoomsDescriptionWithRecoveryKey is shown in the place of Common:DashboardE2eRoomsDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:DashboardE2eRoomsDescription is shown, word for word as before this change
+
 ### Requirement: Dashboard card of private rooms creates or opens
 The button of the card SHALL read Common:CreatePrivateRoom for a user who may create rooms, open the Private list and start the creation of a private room there as the create button of the section does. For a user without that right it SHALL read Common:Open and open the Private list. The dashboard SHALL NOT open the create-room dialog itself.
 
@@ -572,6 +596,14 @@ The system SHALL show in the header of the Private list the line Common:PrivateR
 #### Scenario: Narrow window
 - **WHEN** the header has no room for the whole line
 - **THEN** the line is cut with an ellipsis or dropped, and the title and the header actions stay whole
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:PrivateRoomsSectionNoteWithRecoveryKey is shown in the place of Common:PrivateRoomsSectionNote
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:PrivateRoomsSectionNote is shown, word for word as before this change
 
 ### Requirement: The folder tree follows a switch of the E2E rooms app
 The system SHALL read the folder tree again when the E2E rooms app is switched on or off while the page is open, because the server lists the Private root among the root folders only while the app is on. The Private item SHALL then show the new-items count of the Private root without a reload.
@@ -629,6 +661,14 @@ The system SHALL show, when the unfiltered section list is empty and the user's 
 #### Scenario: Guest
 - **WHEN** a guest opens an empty list of the section
 - **THEN** this empty state is not shown and no action creates a key
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:EncryptedRoomsNoKeyDescriptionWithRecoveryKey is shown in the place of Common:EncryptedRoomsNoKeyDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:EncryptedRoomsNoKeyDescription is shown, word for word as before this change
 
 ### Requirement: Former section addresses lead to the section for one release
 In version 4.1 the system SHALL replace an address under `/private` with the same address under `/encrypted`, keeping the rest of the path, the query and the fragment, and SHALL then decide it like any section address. The release after 4.1 SHALL NOT serve these replacements.

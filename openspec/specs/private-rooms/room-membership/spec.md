@@ -103,6 +103,14 @@ The system SHALL show one "private room" block with Common:PrivateRoomTitle and 
 - **WHEN** the help-center resources carry no entry `privaterooms`, or no help-center domain
 - **THEN** the block shows no link
 
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:PrivateRoomPanelDescriptionWithRecoveryKey is shown in the place of Common:PrivateRoomPanelDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:PrivateRoomPanelDescription is shown, word for word as before this change
+
 ### Requirement: Invite panel hides external links for private rooms
 The system SHALL NOT render the shared-links block in the invite panel of a private room.
 

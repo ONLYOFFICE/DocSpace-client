@@ -37,6 +37,7 @@ import React from "react";
 import type { EditorView } from "@uiw/react-codemirror";
 import { useTranslation } from "react-i18next";
 
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Label } from "@onlyoffice/apps-ui-kit/components/label";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Textarea } from "@onlyoffice/apps-ui-kit/components/textarea";
@@ -47,6 +48,7 @@ import {
 import { toSkillCommand, toSkillName } from "@docspace/shared/utils/skillFile";
 
 import InputParam from "SRC_DIR/components/CreateEditDialogParams/InputParam";
+import ExpandIcon from "PUBLIC_DIR/images/icons/17/expand.svg";
 
 import MarkdownToolbar from "./MarkdownToolbar";
 import { getMarkdownEdit, type TMarkdownAction } from "./markdown";
@@ -70,6 +72,10 @@ type SkillFormProps = {
   /** The skill is still being read: its text cannot be changed yet. */
   isLoading?: boolean;
   isSaving?: boolean;
+  /** The instructions alone fill the dialog: the other fields are hidden, not dropped, so the editor keeps its history. */
+  isExpanded?: boolean;
+  /** Opens the instructions over the whole dialog. */
+  onExpand?: () => void;
 };
 
 /**
@@ -77,7 +83,8 @@ type SkillFormProps = {
  * the command it gives, the description with what it is for, and the
  * instructions in a Markdown editor under its toolbar. It fills the body of
  * the dialog it is shown in, and the instructions take the height the other
- * fields leave.
+ * fields leave. Expanded, the instructions alone fill the dialog; the
+ * dialog names them in its header and closes them with its footer.
  */
 const SkillForm = ({
   name,
@@ -89,9 +96,22 @@ const SkillForm = ({
   onBodyChange,
   isLoading = false,
   isSaving = false,
+  isExpanded = false,
+  onExpand,
 }: SkillFormProps) => {
   const { t } = useTranslation(["Common"]);
   const editorRef = React.useRef<EditorView | null>(null);
+
+  // Expanded or collapsed, the text stays where the user was writing; on
+  // the first render the name field keeps the focus it takes.
+  const isFirstRenderRef = React.useRef(true);
+  React.useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+    editorRef.current?.focus();
+  }, [isExpanded]);
 
   const skillName = toSkillName(name);
   const isValidName = skillName !== "";
@@ -109,7 +129,9 @@ const SkillForm = ({
   };
 
   return (
-    <div className={styles.body}>
+    <div
+      className={isExpanded ? `${styles.body} ${styles.bodyExpanded}` : styles.body}
+    >
       <div className={`${styles.field} ${styles.nameField}`}>
         <InputParam
           id="edit-skill-name"
@@ -157,11 +179,12 @@ const SkillForm = ({
         </Text>
       </div>
       <div className={`${styles.field} ${styles.fieldFill}`}>
-        <Label text={t("Common:SkillInstructions")} />
+        {isExpanded ? null : <Label text={t("Common:SkillInstructions")} />}
         <div className={styles.instructions}>
           <MarkdownToolbar
             isDisabled={isLoading || isSaving}
             onAction={onFormat}
+            withNote={!isExpanded}
           />
           {isLoading ? null : (
             <React.Suspense fallback={null}>
@@ -178,6 +201,17 @@ const SkillForm = ({
                 }}
               />
             </React.Suspense>
+          )}
+          {isExpanded || isLoading || !onExpand ? null : (
+            <IconButton
+              className={styles.expandButton}
+              iconNode={<ExpandIcon />}
+              size={17}
+              isClickable
+              isStroke
+              onClick={onExpand}
+              dataTestId="edit-skill-expand"
+            />
           )}
         </div>
       </div>

@@ -70,6 +70,40 @@
   }
 }
 
+// The instructions over the whole dialog: the header names them and the
+// skill, the collapse button stands where the cross was, and the footer
+// sets the Markdown note against Done.
+.dialogExpanded {
+  :global(.modal-footer) {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @include mixins.mobile {
+    :global(.modal-footer) > * {
+      flex: none;
+    }
+  }
+}
+
+.headerNote {
+  margin-inline-start: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.collapseButton {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+// Expanded, the instructions are all the form shows: the other fields stay
+// mounted, out of sight, so nothing typed in them is lost.
+.bodyExpanded > .field:not(.fieldFill) {
+  display: none;
+}
+
 // The form takes the dialog's whole body, in the modal of a new, an edited
 // or a generated skill, so the instructions get the height the other
 // fields leave and scroll inside their editor. The dialog body is the
@@ -130,15 +164,24 @@
 
 // The toolbar and the editor under it are one bordered box.
 .instructions {
+  position: relative;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   min-width: 0;
 
-  > div:last-child {
+  > .editorFill {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }
+}
+
+// Expands the instructions over the dialog, from the editor's lower corner.
+.expandButton {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 16px;
+  z-index: 1;
 }
 
 .toolbar {

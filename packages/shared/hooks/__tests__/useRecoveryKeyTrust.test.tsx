@@ -1,0 +1,166 @@
+// (c) Copyright Ascensio System SIA 2009-2026
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+const socket = vi.hoisted(() => {
+  const listeners = new Map<string, Set<() => void>>();
+  return {
+    listeners,
+    emit: (event: string) => {
+      Array.from(listeners.get(event) ?? []).forEach((listener) => listener());
+    },
+  };
+});
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", () => ({
+  default: {
+    on: (event: string, listener: () => void) => {
+      if (!socket.listeners.has(event)) socket.listeners.set(event, new Set());
+      socket.listeners.get(event)!.add(listener);
+    },
+    off: (event: string, listener: () => void) => {
+      socket.listeners.get(event)?.delete(listener);
+    },
+  },
+  SocketEvents: {},
+}));
+
+const env = vi.hoisted(() => ({ isUnlocked: true, keyPair: null as unknown }));
+vi.mock("../../context/encryption", () => ({
+  useEncryption: () => ({
+    isUnlocked: env.isUnlocked,
+    getIdentity: () => (env.isUnlocked ? env.keyPair : null),
+  }),
+}));
+
+const server = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const api = vi.hoisted(() => ({
+  getRecoveryKeyPin: vi.fn(async () =>
+    server.value === undefined ? {} : { value: server.value },
+  ),
+  setRecoveryKeyPin: vi.fn(async (value: string) => {
+    server.value = value;
+    return { value };
+  }),
+}));
+vi.mock("../../api/privacy", () => api);
+
+import { generateIdentityKeyPair } from "../../services/encryption/identity";
+import { sealRecoveryKeyPin } from "../../services/encryption/recovery-key-pin";
+import {
+  RECOVERY_KEY_PIN_NAME,
+  resetRecoveryKeyTrust,
+} from "../../services/encryption/recovery-key-trust";
+import {
+  getTofuStore,
+  resetTofuStores,
+} from "../../services/encryption/tofu-store";
+import type { IdentityKeyPair } from "../../services/encryption/types";
+import { arrayBufferToBase64 } from "../../services/encryption/utils";
+import { useRecoveryKeyTrust } from "../useRecoveryKeyTrust";
+
+const PIN_STORED = "s:change-recovery-key-pin";
+const USER_ID = "11111111-1111-4111-8111-111111111111";
+const keyOf = (id: string, byte: number) => ({
+  id,
+  publicKey: arrayBufferToBase64(new Uint8Array(32).fill(byte)),
+});
+const KEY_A = keyOf("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", 1);
+const KEY_B = keyOf("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", 2);
+
+/** Another tab or device stores the user's record. */
+const storedElsewhere = async (
+  key: typeof KEY_A,
+  decision: "none" | "allowed" | "declined",
+  writtenAt = Date.now() + 60_000,
+) => {
+  server.value = await sealRecoveryKeyPin(
+    { decision, noticeShown: true, writtenAt, keyId: key.id, publicKey: key.publicKey },
+    { userId: USER_ID, keyPair: env.keyPair as IdentityKeyPair },
+  );
+};
+
+const renderTrust = (key: typeof KEY_A | null = KEY_A) =>
+  renderHook(() => useRecoveryKeyTrust(key?.id, key?.publicKey, USER_ID));
+
+const announce = () =>
+  act(async () => {
+    socket.emit(PIN_STORED);
+  });
+
+beforeAll(async () => {
+  env.keyPair = await generateIdentityKeyPair();
+});
+
+afterEach(() => {
+  resetRecoveryKeyTrust();
+  resetTofuStores();
+  server.value = undefined;
+  env.isUnlocked = true;
+  api.getRecoveryKeyPin.mockClear();
+  api.setRecoveryKeyPin.mockClear();
+});
+
+describe("A record stored elsewhere is read again", () => {
+  it("Decision made in another tab or on another device", async () => {
+    await storedElsewhere(KEY_A, "none", Date.now() - 60_000);
+    const view = renderTrust();
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));
+    expect(view.result.current.state.decision).toBe("none");
+
+    await storedElsewhere(KEY_A, "allowed");
+    await announce();
+
+    await waitFor(() =>
+      expect(view.result.current.state.decision).toBe("allowed"),
+    );
+  });
+
+  it("Change trusted elsewhere", async () => {
+    await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey);
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: KEY_A.id,
+      decision: "allowed",
+      noticeShown: true,
+    });
+    await storedElsewhere(KEY_A, "allowed", Date.now() - 60_000);
+    const view = renderTrust(KEY_B);
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("changed"));
+
+    await storedElsewhere(KEY_B, "allowed");
+    await announce();
+
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));
+    expect(view.result.current.state.key?.id).toBe(KEY_B.id);
+  });
+
+  it("Announcement while locked or without a key", async () => {
+    env.isUnlocked = false;
+    renderTrust();
+    renderTrust(null);
+
+    await announce();
+
+    expect(api.getRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(api.setRecoveryKeyPin).not.toHaveBeenCalled();
+  });
+
+  it("Own write announced back", async () => {
+    const view = renderTrust();
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));
+    await act(async () => {
+      await view.result.current.setDecision("allowed");
+    });
+    const reads = api.getRecoveryKeyPin.mock.calls.length;
+    const writes = api.setRecoveryKeyPin.mock.calls.length;
+
+    await announce();
+
+    await waitFor(() =>
+      expect(api.getRecoveryKeyPin.mock.calls.length).toBe(reads + 1),
+    );
+    expect(api.setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+    expect(view.result.current.state.decision).toBe("allowed");
+  });
+});

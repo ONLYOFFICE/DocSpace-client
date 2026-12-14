@@ -34,6 +34,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import { useEncryption } from "../context/encryption";
 import {
@@ -78,6 +79,19 @@ export function useRecoveryKeyTrust(
     setState(getRecoveryKeyTrustState());
   }, [userId]);
 
+  // The user's record was stored, by this page or elsewhere: decide again.
+  // Not in ui-kit's SocketEvents; it carries nothing.
+  // Spec: private-rooms/encryption-core, "A record stored elsewhere is read again"
+  const [announced, setAnnounced] = useState(0);
+  useEffect(() => {
+    const event = "s:change-recovery-key-pin" as unknown as SocketEvents;
+    const onStored = () => setAnnounced((count) => count + 1);
+    SocketHelper?.on(event, onStored);
+    return () => {
+      SocketHelper?.off(event, onStored);
+    };
+  }, []);
+
   useEffect(() => {
     const keyPair = isUnlocked ? identityRef.current() : null;
     if (!keyId || !publicKey || !userId || !keyPair) return undefined;
@@ -92,7 +106,7 @@ export function useRecoveryKeyTrust(
     return () => {
       cancelled = true;
     };
-  }, [keyId, publicKey, userId, isUnlocked, silent]);
+  }, [keyId, publicKey, userId, isUnlocked, silent, announced]);
 
   const markNoticeShown = useCallback(async () => {
     const keyPair = identityRef.current();

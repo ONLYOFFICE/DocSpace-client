@@ -239,12 +239,18 @@ async function remember(
   key: SeenRecoveryKey,
   decision: RecoveryKeyDecision,
   noticeShown: boolean,
+  /** The record already says all this: only the device is told. */
+  recordAgrees = false,
 ): Promise<boolean> {
   const stored = await pinStore(owner).setExtras(RECOVERY_KEY_PIN_NAME, {
     keyId: key.id,
     decision,
     noticeShown,
   });
+  // A stored record is announced to every page of the user, this one too:
+  // writing an unchanged one would have them answer each other.
+  // Spec: private-rooms/encryption-core, "A record stored elsewhere is read again"
+  if (recordAgrees) return stored;
   try {
     await setRecoveryKeyPin(
       await sealRecoveryKeyPin(
@@ -372,8 +378,17 @@ async function decide(
         ? !!device?.noticeShown
         : false;
   const recordRead = record !== "unreadable";
+  const recordAgrees =
+    !!opened &&
+    opened.keyId.toLowerCase() === key.id.toLowerCase() &&
+    opened.publicKey === key.publicKey &&
+    opened.decision === decision &&
+    opened.noticeShown === noticeShown;
   // A record that could not be read is not overwritten: a newer one may stand.
-  if (recordRead && !(await remember(owner, key, decision, noticeShown))) {
+  if (
+    recordRead &&
+    !(await remember(owner, key, decision, noticeShown, recordAgrees))
+  ) {
     return only(settle("unavailable", key, "none", false, false, silent));
   }
   // A key pinned at first sight is trusted from then on.

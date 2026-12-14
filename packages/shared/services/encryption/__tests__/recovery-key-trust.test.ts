@@ -489,3 +489,43 @@ describe("An announced recovery key the settings do not show yet is read again",
     expect(getTrustedRecoveryKey()).toEqual(KEY_B);
   });
 });
+
+describe("A record stored elsewhere is read again", () => {
+  it("Own write announced back", async () => {
+    await resolveFor(KEY_A);
+    const writes = setRecoveryKeyPin.mock.calls.length;
+    expect(writes).toBeGreaterThan(0);
+
+    // The announcement of that write: the record says the same, nothing is written.
+    await resolveFor(KEY_A);
+
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+    expect(getTrustedRecoveryKey()).toEqual(KEY_A);
+  });
+
+  it("Decision made in another tab or on another device", async () => {
+    await resolveFor(KEY_A);
+    expect(getRecoveryKeyTrustState().decision).toBe("none");
+    await writeRecord(KEY_A, { decision: "allowed", writtenAt: Date.now() + 1000 });
+    const writes = setRecoveryKeyPin.mock.calls.length;
+
+    await resolveFor(KEY_A);
+
+    expect(getRecoveryKeyTrustState().decision).toBe("allowed");
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+  });
+
+  it("Change trusted elsewhere", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await writeRecord(KEY_A, { decision: "allowed", writtenAt: Date.now() - 60_000 });
+    await resolveFor(KEY_B);
+    expect(getRecoveryKeyTrustState().outcome).toBe("changed");
+
+    // The user trusted KEY_B on another device.
+    await writeRecord(KEY_B, { decision: "allowed", writtenAt: Date.now() + 60_000 });
+    await resolveFor(KEY_B);
+
+    expect(getRecoveryKeyTrustState().outcome).toBe("trusted");
+    expect(getTrustedRecoveryKey()).toEqual(KEY_B);
+  });
+});

@@ -48,7 +48,7 @@ server decides it; cited from `../server/openspec/specs`).
 | Section lists shared entries | `shared-with-me.spec.ts:66-80` | E2E-CONFIRMED |
 | Empty view | `shared-with-me.spec.ts:82-105` | E2E-CONFIRMED |
 | `Common:SharedBy` column shown and hideable | `shared-with-me.spec.ts:233-272` | E2E-CONFIRMED |
-| `Common:AccessLevel` column shown and hideable | `shared-with-me.spec.ts:274-315` | E2E-CONFIRMED |
+| `Common:AccessLevel` column shown and hideable | `shared-with-me.spec.ts:276-317` | E2E-CONFIRMED |
 | **Removing an entry from Shared with me** | | |
 | Context menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:107-163`; `menu:1044-1058`; `packages/client/src/components/dialogs/DeleteDialog/index.js:157, 209-210, 293` | E2E-CONFIRMED |
 | Header menu: confirm, entry removed, empty view | `shared-with-me.spec.ts:165-231` | E2E-CONFIRMED |

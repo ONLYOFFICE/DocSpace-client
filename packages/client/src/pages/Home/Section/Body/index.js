@@ -64,7 +64,8 @@ import { NoAccessContainerType } from "../../../../components/EmptyContainer/NoA
 import EmptyContainer from "../../../../components/EmptyContainer";
 import EmptyRoomGroupContainer from "../../../../components/EmptyContainer/EmptyRoomGroupContainer";
 import withLoader from "../../../../HOCs/withLoader";
-import TableView from "./TableView/TableContainer";
+import DataTableView from "./DataTableView";
+import { FILES_DATA_TABLE_LIST_CLASS } from "./DataTableView/listClass";
 import withHotkeys from "../../../../HOCs/withHotkeys";
 import { useRowFocus } from "../../Hooks/useRowFocus";
 import NoAccessContainer from "../../../../components/EmptyContainer/NoAccessContainer";
@@ -81,7 +82,7 @@ let isDragActive = false;
 
 const fileViews = {
   tile: FilesTileContainer,
-  table: TableView,
+  table: DataTableView,
   row: FilesRowContainer,
 };
 
@@ -159,6 +160,8 @@ const SectionBodyContent = (props) => {
 
   const attachFilesToChat = useAttachHostFilesToChat();
 
+  const isDataTable = viewAs === "table";
+
   useEffect(() => {
     return () => window?.getSelection()?.removeAllRanges();
   }, []);
@@ -174,7 +177,8 @@ const SectionBodyContent = (props) => {
   }, [currentDeviceType]);
 
   useEffect(() => {
-    if (scrollToItem) {
+    // The DataTable view scrolls to the item by its index itself.
+    if (scrollToItem && !isDataTable) {
       const { type, id } = scrollToItem;
 
       const targetElement = document.getElementById(`${type}_${id}`);
@@ -274,8 +278,11 @@ const SectionBodyContent = (props) => {
     const indexSeparatorNode = document.createElement("div");
     indexSeparatorNode.classList.add("indexing-separator");
 
+    // The list the rows are positioned in, where the reorder line goes.
     const parent = document.querySelector(
-      ".ReactVirtualized__Grid__innerScrollContainer",
+      isDataTable
+        ? `.${FILES_DATA_TABLE_LIST_CLASS}`
+        : ".ReactVirtualized__Grid__innerScrollContainer",
     );
 
     if (styles) {

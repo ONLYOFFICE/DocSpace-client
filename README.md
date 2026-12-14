@@ -248,7 +248,7 @@ wildcard or the generated types. Details in `.claude/rules/pnpm.md`.
 
 | Tool | Version | Verification Command |
 |------|---------|---------------------|
-| [Node.js](https://nodejs.org/) | >= 24 | `node --version` |
+| [Node.js](https://nodejs.org/) | >= 26 | `node --version` |
 | [pnpm](https://pnpm.io/) | >= 10.28.0 | `pnpm --version` |
 | [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 | `dotnet --version` |
 | [Docker](https://www.docker.com/) | >= 28.5.0 | `docker --version` |

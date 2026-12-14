@@ -16,21 +16,27 @@ vi.mock("mobx-react", () => ({
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/modal-dialog", () => {
   const Part = ({ children }: { children: React.ReactNode }) => <div>{children}</div>;
+  const Header = ({ children }: { children: React.ReactNode }) => <div data-testid="header">{children}</div>;
   const ModalDialog = ({
     children,
     onSubmit,
     displayType,
+    isCloseable = true,
+    headerComponent,
   }: {
     children: React.ReactNode;
     onSubmit: (e: React.FormEvent) => void;
     displayType: string;
+    isCloseable?: boolean;
+    headerComponent?: React.ReactNode;
   }) => (
-    <form data-testid="form" data-display-type={displayType} onSubmit={onSubmit}>
+    <form data-testid="form" data-display-type={displayType} data-closeable={String(isCloseable)} onSubmit={onSubmit}>
+      {headerComponent}
       {children}
     </form>
   );
   return {
-    ModalDialog: Object.assign(ModalDialog, { Header: Part, Body: Part, Footer: Part }),
+    ModalDialog: Object.assign(ModalDialog, { Header, Body: Part, Footer: Part }),
     ModalDialogType: { aside: "aside", modal: "modal" },
   };
 });
@@ -199,5 +205,54 @@ describe("EditSkillDialog", () => {
     render(<EditSkillDialog file={file} onClose={onClose} refreshFiles={refreshFiles} />);
     expect(await screen.findByTestId("edit-skill-error")).toBeTruthy();
     expect(screen.queryByTestId("edit-skill-name")).toBeNull();
+  });
+
+  describe("expanded instructions", () => {
+    it("fills the dialog with the instructions, named in the header, and Done brings the form back", async () => {
+      const editor = await open();
+      fireEvent.change(editor, { target: { value: "# Steps\n\n- Read it all" } });
+      fireEvent.click(screen.getByTestId("edit-skill-expand"));
+
+      expect(screen.getByTestId("header").textContent).toBe("Common:SkillInstructionsClause check");
+      expect(screen.getByTestId("form").dataset.closeable).toBe("false");
+      expect(screen.getByTestId("edit-skill-collapse")).toBeTruthy();
+      expect(screen.queryByTestId("edit-skill-expand")).toBeNull();
+      expect(screen.queryByTestId("edit-skill-save")).toBeNull();
+      expect(screen.getByTestId("edit-skill-markdown-note").textContent).toBe("Common:MarkdownSupported");
+      // The same editor, with what was typed in it.
+      expect((screen.getByTestId("editor") as HTMLTextAreaElement).value).toBe("# Steps\n\n- Read it all");
+
+      fireEvent.click(screen.getByTestId("edit-skill-done"));
+      expect(screen.getByTestId("header").textContent).toBe("Common:EditSkill");
+      expect(screen.getByTestId("form").dataset.closeable).toBe("true");
+      expect(screen.getByTestId("edit-skill-save")).toBeTruthy();
+      expect((screen.getByTestId("edit-skill-name") as HTMLInputElement).value).toBe("Clause check");
+      expect((screen.getByTestId("editor") as HTMLTextAreaElement).value).toBe("# Steps\n\n- Read it all");
+    });
+
+    it("collapses from the header button", async () => {
+      await open();
+      fireEvent.click(screen.getByTestId("edit-skill-expand"));
+      fireEvent.click(screen.getByTestId("edit-skill-collapse"));
+      expect(screen.getByTestId("edit-skill-save")).toBeTruthy();
+      expect(screen.queryByTestId("edit-skill-collapse")).toBeNull();
+    });
+
+    it("collapses on Escape without closing the dialog", async () => {
+      await open();
+      fireEvent.click(screen.getByTestId("edit-skill-expand"));
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(screen.getByTestId("edit-skill-save")).toBeTruthy();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("leaves an Escape the editor took to it", async () => {
+      await open();
+      fireEvent.click(screen.getByTestId("edit-skill-expand"));
+      const event = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
+      event.preventDefault();
+      window.dispatchEvent(event);
+      expect(screen.queryByTestId("edit-skill-save")).toBeNull();
+    });
   });
 });

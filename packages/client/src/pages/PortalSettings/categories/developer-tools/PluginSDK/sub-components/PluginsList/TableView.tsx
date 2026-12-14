@@ -33,19 +33,28 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "react-i18next";
 import classNames from "classnames";
 
 import {
-  TableBody,
-  TableContainer,
-} from "@onlyoffice/apps-ui-kit/components/table";
+  DataTable,
+  createLocalStorageWidths,
+  type DataTableRowState,
+  type DataTableSort,
+} from "@onlyoffice/apps-ui-kit/components/data-table";
+
+import sectionTableStyles from "SRC_DIR/components/DataTable/DataTable.module.scss";
+import { useStickyHeaderTop } from "SRC_DIR/components/DataTable/useStickyHeaderTop";
+import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 
 import type { PluginsViewProps } from "../../PluginSDK.types";
-import TableHeader from "./TableHeader";
-import TableRow from "./TableRow";
+import { getContextOptions } from "./getContextOptions";
+import { getPluginsColumns } from "./pluginsColumns";
 import {
+  getPluginRowTestId,
+  HIDEABLE_COLUMNS,
   readHiddenColumns,
   saveHiddenColumns,
   type THideableColumn,
@@ -54,88 +63,106 @@ import {
 import styles from "./PluginsList.module.scss";
 
 const TABLE_VERSION = "3";
-const COLUMNS_SIZE = `pluginsColumnsSize_ver-${TABLE_VERSION}`;
-const INFO_PANEL_COLUMNS_SIZE = `infoPanelPluginsColumnsSize_ver-${TABLE_VERSION}`;
 const HIDDEN_COLUMNS = `pluginsHiddenColumns_ver-${TABLE_VERSION}`;
+const COLUMN_WIDTHS = "pluginsColumnsWidths_ver-1";
 
-const emptyAsyncCallback = async () => {};
+const getRowKey = (row: TPluginRow) => row.key;
 
+const isHideable = (id: string): id is THideableColumn =>
+  (HIDEABLE_COLUMNS as readonly string[]).includes(id);
+
+/** The plugins of the portal and its members on the ui-kit DataTable. */
 const TableView = ({
   rows,
-  sectionWidth,
   currentUserId,
   isFileDragOver,
   sort,
   onSort,
-  ...props
+  language,
+  rights,
+  ...actions
 }: PluginsViewProps & {
-  sectionWidth: number;
   sort: TPluginsSort;
   onSort: (sortBy: string) => void;
 }) => {
-  const tableRef = useRef<HTMLDivElement>(null);
-  const [hideColumns, setHideColumns] = useState(false);
+  const { t } = useTranslation(["WebPlugins", "Common"]);
 
-  const columnStorageName = `${COLUMNS_SIZE}=${currentUserId}`;
-  const columnInfoPanelStorageName = `${INFO_PANEL_COLUMNS_SIZE}=${currentUserId}`;
   const hiddenColumnsStorageName = `${HIDDEN_COLUMNS}=${currentUserId}`;
 
   const [hiddenColumns, setHiddenColumns] = useState(() =>
     readHiddenColumns(hiddenColumnsStorageName),
   );
 
-  const onColumnChange = (key: string) => {
-    const column = key as THideableColumn;
-    const next = hiddenColumns.includes(column)
-      ? hiddenColumns.filter((hidden) => hidden !== column)
-      : [...hiddenColumns, column];
+  const onColumnVisibilityChange = useCallback(
+    (id: string, visible: boolean) => {
+      if (!isHideable(id)) return;
 
-    saveHiddenColumns(hiddenColumnsStorageName, next);
-    setHiddenColumns(next);
-  };
+      const next = visible
+        ? hiddenColumns.filter((hidden) => hidden !== id)
+        : [...hiddenColumns, id];
+
+      saveHiddenColumns(hiddenColumnsStorageName, next);
+      setHiddenColumns(next);
+    },
+    [hiddenColumns, hiddenColumnsStorageName],
+  );
+
+  const { isSwitching, onToggle } = actions;
+
+  const columns = useMemo(
+    () =>
+      getPluginsColumns({
+        t,
+        language,
+        rights,
+        isSwitching,
+        onToggle,
+        currentUserId,
+        hiddenColumns,
+      }),
+    [t, language, rights, isSwitching, onToggle, currentUserId, hiddenColumns],
+  );
+
+  const tableSort: DataTableSort = useMemo(
+    () => ({ key: sort.sortBy, desc: sort.descending }),
+    [sort],
+  );
+
+  const widthStorage = useMemo(
+    () => createLocalStorageWidths(`${COLUMN_WIDTHS}=${currentUserId}`),
+    [currentUserId],
+  );
+
+  const getRowProps = useCallback(
+    (row: TPluginRow): DataTableRowState => ({
+      testId: getPluginRowTestId(row),
+      contextMenu: {
+        options: getContextOptions(t, row, rights, actions),
+      },
+    }),
+    [t, rights, actions],
+  );
+
+  const tableRef = useRef<HTMLDivElement>(null);
+  useStickyHeaderTop(tableRef, { belowPinned: true });
 
   return (
-    <TableContainer
-      className={classNames(styles.tableWrapper, {
+    <DataTable<TPluginRow>
+      ref={tableRef}
+      ariaLabel={t("Common:Plugins")}
+      columns={columns}
+      rows={rows}
+      getRowKey={getRowKey}
+      getRowProps={getRowProps}
+      sort={tableSort}
+      onSortChange={onSort}
+      onColumnVisibilityChange={onColumnVisibilityChange}
+      widthStorage={widthStorage}
+      virtualize
+      className={classNames(sectionTableStyles.settingsTable, {
         [styles.fileDragOver]: isFileDragOver,
       })}
-      forwardedRef={tableRef as React.RefObject<HTMLDivElement>}
-      useReactWindow
-    >
-      <TableHeader
-        tableRef={tableRef}
-        sectionWidth={sectionWidth}
-        columnStorageName={columnStorageName}
-        columnInfoPanelStorageName={columnInfoPanelStorageName}
-        setHideColumns={setHideColumns}
-        hiddenColumns={hiddenColumns}
-        onColumnChange={onColumnChange}
-        sort={sort}
-        onSort={onSort}
-      />
-      <TableBody
-        itemHeight={49}
-        useReactWindow
-        infoPanelVisible={false}
-        columnStorageName={columnStorageName}
-        columnInfoPanelStorageName={columnInfoPanelStorageName}
-        filesLength={rows.length}
-        itemCount={rows.length}
-        hasMoreFiles={false}
-        fetchMoreFiles={emptyAsyncCallback}
-      >
-        {rows.map((row) => (
-          <TableRow
-            key={row.key}
-            row={row}
-            hideColumns={hideColumns}
-            hiddenColumns={hiddenColumns}
-            isMe={!row.system && row.createBy?.id === currentUserId}
-            {...props}
-          />
-        ))}
-      </TableBody>
-    </TableContainer>
+    />
   );
 };
 

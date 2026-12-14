@@ -44,7 +44,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Arrows move the focus; Tab through the row and out; Shift+Tab; return to the caret; restored focus; dialog gives it back; selection kept; Tab selects a row; hotkeys on the row name; tiles; Shift+F10; group menu; click; page load; rooms | `flk:172-607` | E2E-CONFIRMED |
 | Focus taken off a row button and given to the list | `hkt:156-175` | UNIT-CONFIRMED |
 | **Reaching the page by Tab** | | |
-| Visible stops, reachability, reverse order, collapsed sections, search, filter panel, room menu, sorting, view switch, sidebar collapse, group tabs | `kn:229, 241, 279, 312, 340, 354, 373, 402, 416, 435, 445, 477` | E2E-CONFIRMED |
+| Visible stops, reachability, reverse order, collapsed sections, search, filter panel, room menu, sorting, view switch, sidebar collapse, group tabs | `kn:238, 250, 288, 321, 349, 363, 382, 411, 428, 447, 457, 489` | E2E-CONFIRMED |
 | **Contacts hotkeys** | | |
 | People: moving, Ctrl+A, Esc and Shift+N, ranges, nothing under the menu, copy with and without a selection | `chk:127, 144, 160, 172, 182, 198, 206` | E2E-CONFIRMED |
 | Groups: the same keys | `chk:233, 241, 249, 263, 275, 291` | E2E-CONFIRMED |

@@ -1054,8 +1054,6 @@
 
   --files-section-table-view-exst-color: #{$gray};
   --files-section-table-view-row-border-color: #{$gray-light-mid};
-  --files-section-table-view-row-border-color-transition: #{$light-gray-hover};
-  --files-section-table-view-row-background-active: #{$light-gray-hover};
   --files-section-table-view-row-background-group: #{$gray-light-mid};
   --files-section-table-view-row-color: #{$black};
   --files-section-table-view-row-share-hover-color: #{$light-icons};
@@ -1099,8 +1097,6 @@
 
   --files-section-table-view-exst-color: #{$gray};
   --files-section-table-view-row-border-color: #{$gray-dark-strong};
-  --files-section-table-view-row-border-color-transition: #{$gray-dark-strong};
-  --files-section-table-view-row-background-active: #{$light-dark-gray-hover};
   --files-section-table-view-row-background-group: #{$gray-dark-mid};
   --files-section-table-view-row-color: #{$white};
   --files-section-table-view-row-share-hover-color: #{$white};
@@ -1954,30 +1950,7 @@
 }
 
 .light {
-  --table-cell-border: 1px solid #{$gray-light-mid};
-
-  --table-header-text-color: #{$gray};
-  --table-header-text-hover-color: #{$light-gray-dark};
-  --table-header-border-bottom: 1px solid #{$gray-light-mid};
-  --table-header-border-image-source: linear-gradient(to right,
-    #{$white} 21px,
-    #{$gray-light-mid} 21px,
-    #{$gray-light-mid} calc(100% - 20px),
-    #{$white} calc(100% - 20px));
-  --table-header-lengthen-border-image-source: linear-gradient(to right,
-    #{$gray-light-mid},
-    #{$gray-light-mid});
-  --table-header-border-hover-image-source: linear-gradient(to right,
-    #{$white} 0px,
-    #{$gray-light-mid} 0px,
-    #{$gray-light-mid} 100%,
-    #{$white} 100%);
-
-  --table-container-border-right: 2px solid #{$gray-strong};
-  --table-container-border-hover-color: #{$light-gray-dark};
   --table-container-indexing-separator: #{$light-blue-main};
-
-  --table-settings-icon-disable-color: #{$gray-strong};
 
   --table-group-menu-border-bottom: 1px solid transparent;
   --table-group-menu-border-right: 1px solid #{$gray-strong};
@@ -1986,30 +1959,7 @@
 }
 
 .dark {
-  --table-cell-border: 1px solid #{$gray-dark-strong};
-
-  --table-header-text-color: #{$gray-dark};
-  --table-header-text-hover-color: #{$white};
-  --table-header-border-bottom: 1px solid #{$gray-dark-strong};
-  --table-header-border-image-source: linear-gradient(to right,
-    #{$black} 21px,
-    #{$gray-dark-strong} 21px,
-    #{$gray-dark-strong} calc(100% - 20px),
-    #{$black} calc(100% - 20px));
-  --table-header-lengthen-border-image-source: linear-gradient(to right,
-    #{$gray-dark-strong},
-    #{$gray-dark-strong});
-  --table-header-border-hover-image-source: linear-gradient(to right,
-    #{$black} 0px,
-    #{$gray-dark-strong} 0px,
-    #{$gray-dark-strong} 100%,
-    #{$black} 100%);
-
-  --table-container-border-right: 2px solid #{$gray-dark-strong};
-  --table-container-border-hover-color: #{$gray-dark-strong};
   --table-container-indexing-separator: #{$white};
-
-  --table-settings-icon-disable-color: #{$gray-dark-strong};
 
   --table-group-menu-border-bottom: 1px solid #{$gray-dark-strong};
   --table-group-menu-border-right: 1px solid #{$gray-dark-strong};
@@ -2577,7 +2527,6 @@
   --webhooks-border: 1px solid #{$gray-light-mid};
   --webhooks-background: #{$gray-light};
   --webhooks-history-row-bg: #{$light-gray-hover};
-  --webhooks-table-cell-bg: #{$light-gray-hover};
   --webhooks-filter-border: 1px solid #{$gray-strong};
   --webhooks-span-bg: #{$light-blue-main};
   --oauth-preview-border: 1px solid #{$gray-light-mid};
@@ -2600,7 +2549,6 @@
   --migration-workspace-hover: #{$light-blue-main};
   --migration-file-input-icon-color: #{$gray};
   --migration-table-header-text: #{$gray};
-  --migration-table-row-hover: #{$light-gray-hover};
   --migration-table-row-text-color: #{$gray};
   --migration-import-section-text-color: #{$gray};
   --migration-import-item-bg: #{$gray-light};
@@ -2626,7 +2574,6 @@
   --webhooks-border: 1px solid #{$gray-dark-mid};
   --webhooks-background: #{$dark-gray-light};
   --webhooks-history-row-bg: #{$light-dark-gray-hover};
-  --webhooks-table-cell-bg: #{$light-gray-hover};
   --webhooks-filter-border: 1px solid #{$gray-dark-strong};
   --webhooks-span-bg: #{$light-blue-main};
   --oauth-preview-border: 1px solid #{$gray-dark-mid};
@@ -2649,7 +2596,6 @@
   --migration-workspace-hover: #{$light-blue-main};
   --migration-file-input-icon-color: #{$gray-dark-text};
   --migration-table-header-text: #{$gray-dark};
-  --migration-table-row-hover: #{$light-dark-gray-hover};
   --migration-table-row-text-color: #{$gray-dark};
   --migration-import-section-text-color: #{$gray-dark};
   --migration-import-item-bg: #{$dark-gray-light};

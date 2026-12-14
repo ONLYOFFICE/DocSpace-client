@@ -57,7 +57,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Hidden without third-party sign-in or providers; connect, disconnect, already used | `sub/login/social-networks/index.tsx:68-172` | CODE-ONLY |
 | Linking on the server | `server`, "Linking a third-party account"; "Unlinking a third-party account" | SERVER-SPEC |
 | **Active sessions** | | |
-| Current session marked, others closable | `sub/login/active-session/SessionsTable/TableView/SessionsTableRow.js:59-125` | CODE-ONLY |
+| Current session marked, others closable | `sub/login/active-session/SessionsTable/TableView/sessionsColumns.tsx:62-99` | CODE-ONLY |
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
 | Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |

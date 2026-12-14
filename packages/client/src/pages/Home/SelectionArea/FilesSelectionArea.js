@@ -38,6 +38,8 @@ import { isMobile } from "react-device-detect";
 import { observer, inject } from "mobx-react";
 import { SelectionArea as SelectionAreaComponent } from "@onlyoffice/apps-ui-kit/components/selection-area";
 
+import { FILES_DATA_TABLE_LIST_CLASS } from "../Section/Body/DataTableView/listClass";
+
 const getCountOfMissingFilesTiles = (itemsLength, countTilesInRow) => {
   const division = itemsLength % countTilesInRow;
   return division ? countTilesInRow - division : 0;
@@ -103,7 +105,11 @@ const SelectionArea = (props) => {
     <SelectionAreaComponent
       containerClass="section-scroll"
       scrollClass="section-scroll"
-      itemsContainerClass="ReactVirtualized__Grid__innerScrollContainer"
+      itemsContainerClass={
+        viewAs === "table"
+          ? FILES_DATA_TABLE_LIST_CLASS
+          : "ReactVirtualized__Grid__innerScrollContainer"
+      }
       selectableClass={selectableClass}
       itemClass="files-item"
       onMove={onMove}
@@ -127,7 +133,8 @@ export default inject(
     const { selectionAreaIsEnabled, setWithContentSelection, countTilesInRow } =
       hotkeyStore;
 
-    const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
+    const isRooms =
+      isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
 
     return {
       dragging,

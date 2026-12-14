@@ -173,8 +173,8 @@ the Login tab.
 
 A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen,
 and widgets under the title of such an item that scroll with its content, one under another by plugin name, on every
-tab or only on the tabs a widget names. A widget SHALL NOT be shown where plugin tabs are not: for several items, in
-the Trash, for a room template, an agent or a private item.
+tab of the portal or only on the portal tabs a widget names, and on no plugin tab. A widget SHALL NOT be shown where
+plugin tabs are not: for several items, in the Trash, for a room template, an agent or a private item.
 
 #### Scenario: Image tab
 
@@ -190,6 +190,11 @@ the Trash, for a room template, an agent or a private item.
 
 - **WHEN** a user switches from the Details tab to the History tab of an item whose plugin widget names only Details
 - **THEN** the widget is shown on Details and not on History
+
+#### Scenario: Widget on a plugin tab
+
+- **WHEN** a user switches from the Details tab to a plugin tab of an item a plugin widget is meant for
+- **THEN** the widget is shown on Details and not on the plugin tab, whichever plugin the tab and the widget come from
 
 ### Requirement: Files and events a plugin handles
 

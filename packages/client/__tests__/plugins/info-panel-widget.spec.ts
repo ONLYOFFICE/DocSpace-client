@@ -53,6 +53,7 @@ const DOCX_TITLE = "ONLYOFFICE Document Sample.docx";
 type TFakeWidgetPlugin = {
   name: string;
   item?: { filesType?: string[]; tabs?: string[] };
+  withTab?: boolean;
 };
 
 const fakePluginSource = (plugin: TFakeWidgetPlugin) => `
@@ -72,9 +73,21 @@ const ReviewStatus = () => {
   });
 };
 
+const ReviewTab = () =>
+  jsx("div", {
+    id: config.name + "-tab",
+    children: jsx(Text, { children: "Review comments" }),
+  });
+
 const widgets = new Map([
   [config.name + "-status", { key: config.name + "-status", component: ReviewStatus, ...config.item }],
 ]);
+
+const tabs = new Map(
+  config.withTab
+    ? [[config.name + "-tab", { key: config.name + "-tab", subMenu: { name: "Review" }, component: ReviewTab }]]
+    : [],
+);
 
 export default {
   status: "active",
@@ -86,11 +99,17 @@ export default {
   addInfoPanelWidgetItem: (item) => widgets.set(item.key, item),
   getInfoPanelWidgetItems: () => widgets,
   updateInfoPanelWidgetItem: (item) => widgets.set(item.key, item),
+  infoPanelItems: tabs,
+  addInfoPanelItem: (item) => tabs.set(item.key, item),
+  getInfoPanelItems: () => tabs,
+  updateInfoPanelItem: (item) => tabs.set(item.key, item),
 };
 `;
 
-const fakePluginHandlers = (plugins: TFakeWidgetPlugin[]) =>
-  fakePlugins(plugins, "InfoPanelWidget", fakePluginSource);
+const fakePluginHandlers = (
+  plugins: TFakeWidgetPlugin[],
+  scopes = "InfoPanelWidget",
+) => fakePlugins(plugins, scopes, fakePluginSource);
 
 const widget = (page: Page, name: string) => page.locator(`#${name}-status`);
 
@@ -189,6 +208,28 @@ test.describe("Info panel widget plugin scope", () => {
     await expect(widget(page, "review")).toBeVisible();
 
     await openTab(page, "info_history");
+    await expect(widget(page, "review")).toHaveCount(0);
+  });
+
+  test("Widget on a plugin tab", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    const plugins = [{ name: "review", withTab: true }];
+    mockRequest.use(
+      ...fakePluginHandlers(plugins, "InfoPanel,InfoPanelWidget"),
+    );
+
+    await openWithPlugins(page, `${baseUrl}${PERSONAL_FOLDER_URL}`, plugins);
+    await selectRow(page, ROW_DOCX);
+    await openInfoPanel(page);
+
+    await openTab(page, "info_details");
+    await expect(widget(page, "review")).toBeVisible();
+
+    await openTab(page, "info_plugin-review-tab");
+    await expect(page.locator("#review-tab")).toBeVisible();
     await expect(widget(page, "review")).toHaveCount(0);
   });
 });

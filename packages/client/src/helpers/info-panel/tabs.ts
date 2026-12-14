@@ -141,19 +141,13 @@ export function matchesPluginInfoPanelSelection(
   return !isFileSelection && filters.filesType.includes(PluginFileType.folder);
 }
 
-const pluginNamedPortalTabs: string[] = [
+const widgetTabs: string[] = [
   InfoPanelView.infoMembers,
   InfoPanelView.infoHistory,
   InfoPanelView.infoDetails,
   InfoPanelView.infoShare,
   InfoPanelView.infoMetadata,
 ];
-
-/** A tab as a plugin names it: a portal tab, else the key of a plugin tab. */
-const toInfoPanelView = (tab: string): InfoPanelViewType =>
-  pluginNamedPortalTabs.includes(tab)
-    ? (tab as InfoPanelView)
-    : `info_plugin-${tab}`;
 
 export type TGetInfoPanelPluginWidgetsParams = {
   selection: TSelection;
@@ -178,6 +172,8 @@ export function getInfoPanelPluginWidgets({
   if (!enablePlugins || !selection || Array.isArray(selection) || isTrash)
     return [];
 
+  if (!widgetTabs.includes(view)) return [];
+
   if (isRoomTemplate(selection) || isAgent(selection)) return [];
 
   // Spec: private-rooms/room-membership, "AI and plugin actions withheld"
@@ -186,7 +182,7 @@ export function getInfoPanelPluginWidgets({
   return infoPanelWidgetItemsList.filter(
     (item) =>
       (!Array.isArray(item.value.tabs) ||
-        item.value.tabs.some((tab) => toInfoPanelView(tab) === view)) &&
+        item.value.tabs.includes(view)) &&
       matchesPluginInfoPanelSelection(item.value, selection),
   );
 }

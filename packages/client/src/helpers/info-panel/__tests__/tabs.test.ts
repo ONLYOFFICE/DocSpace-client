@@ -482,7 +482,7 @@ describe("getInfoPanelPluginWidgets", () => {
     expect(widgetsFor({ ...file(), encrypted: true })).toEqual([]);
   });
 
-  it("shows a widget that lists tabs only on those, a plugin tab named by its key", () => {
+  it("shows a widget that lists tabs only on those, and none on a plugin tab, even one named by its key", () => {
     const onTab = (view: InfoPanelViewType) =>
       getInfoPanelPluginWidgets({
         selection: room(RoomsType.CustomRoom),
@@ -506,7 +506,7 @@ describe("getInfoPanelPluginWidgets", () => {
       "everywhere",
     ]);
     expect(onTab(InfoPanelView.infoHistory)).toEqual(["everywhere"]);
-    expect(onTab("info_plugin-meetings")).toEqual(["own-tab", "everywhere"]);
+    expect(onTab("info_plugin-meetings")).toEqual([]);
   });
 
   it("takes tabs that are not a list for no tabs instead of breaking the panel", () => {

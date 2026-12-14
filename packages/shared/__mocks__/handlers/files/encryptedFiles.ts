@@ -320,8 +320,21 @@ type FileAccessOutcome<T> =
   | { ok: true; value: T }
   | { ok: false; status: number; message: string };
 
+/** One room of the coverage summary (RecoveryKeyRoomCoverage). */
+export type RoomCoverage = {
+  roomId: number;
+  title: string;
+  totalFiles: number;
+  uncoveredFiles: number;
+  archived: boolean;
+  ownerId: string;
+  ownerRemoved: boolean;
+};
+
 type RoomFileAccess = {
   roomId: number;
+  /** The encrypted files of a private room and those without an entry for `keyId`; null for any other room. */
+  coverage: (keyId: string) => RoomCoverage | null;
   has: (fileId: number) => boolean;
   isSaas: () => boolean;
   write: (
@@ -341,6 +354,19 @@ type RoomFileAccess = {
 const roomsByPort = new Map<string, RoomFileAccess[]>();
 const roomOfFile = (port: string, fileId: number) =>
   (roomsByPort.get(port) ?? []).find((room) => room.has(fileId));
+/**
+ * FileDao.GetPrivateRoomsCoverageAsync over the rooms served on a port: the
+ * totals of every private room and its rooms, ascending by id.
+ */
+export const coverageOfPort = (port: string, keyId: string) => {
+  const rooms = (roomsByPort.get(port) ?? [])
+    .map((room) => room.coverage(keyId))
+    .filter((room): room is RoomCoverage => room !== null)
+    .sort((a, b) => a.roomId - b.roomId);
+  const sum = (field: "totalFiles" | "uncoveredFiles") =>
+    rooms.reduce((total, room) => total + room[field], 0);
+  return { totalFiles: sum("totalFiles"), uncoveredFiles: sum("uncoveredFiles"), rooms };
+};
 const isSaasPort = (port: string) =>
   (roomsByPort.get(port) ?? []).some((room) => room.isSaas());
 
@@ -357,6 +383,53 @@ const ACCESS_DENIED_MESSAGE = "Access denied";
 const BATCH_ITEM_KEYS_LIMIT = 500;
 /** FilesControllerCommon.ItemFailedMessage: a failure of the storage, told from a refusal. */
 const ITEM_FAILED_MESSAGE = "The file keys could not be stored. Try again later.";
+/**
+ * A 400 of the model validation of ASP.NET: SuccessApiResponse wraps the
+ * ValidationProblemDetails as `response` and joins its messages, each with
+ * the parameter it is about, into `error.message`.
+ */
+export const validationProblem = (errors: Record<string, string[]>) =>
+  new Response(
+    JSON.stringify({
+      response: {
+        type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        title: "One or more validation errors occurred.",
+        status: 400,
+        errors,
+      },
+      status: 1,
+      statusCode: 400,
+      error: {
+        message: Object.keys(errors)
+          .map((name) =>
+            errors[name].map((text) => `${text} (Parameter '${name}')`).join(" "),
+          )
+          .join(" "),
+      },
+    }),
+    { status: 400, headers: { "Content-Type": "application/json" } },
+  );
+
+/** One int query parameter of a request DTO: its value, or the message the model validation gives. */
+export const rangedQuery = (
+  url: URL,
+  name: string,
+  property: string,
+  min: number,
+  max: number,
+  fallback: number,
+): { value: number } | { error: string } => {
+  const raw = url.searchParams.get(name);
+  if (raw === null) return { value: fallback };
+  if (!/^-?\d+$/.test(raw)) {
+    return { error: `The value '${raw}' is not valid for ${property}.` };
+  }
+  const value = Number(raw);
+  return value < min || value > max
+    ? { error: `The field ${property} must be between ${min} and ${max}.` }
+    : { value };
+};
+
 /** FilesCommonResource.ErrorMessage_FileNotFound, sent as an InvalidOperationException. */
 const FILE_NOT_FOUND_MESSAGE = "The required file was not found";
 
@@ -863,6 +936,23 @@ export const encryptedFilesHandlers = (
   /** FileStorageService.SetEncryptionInfoAsync and GetOwnFileKeysAsync for one file of this room. */
   const access: RoomFileAccess = {
     roomId,
+    coverage: (keyId) => {
+      if (!isPrivate) return null;
+      const encrypted = Array.from(files.values()).filter((f) => f.encrypted);
+      const id = keyId.toLowerCase();
+      return {
+        roomId,
+        title: roomTitle,
+        totalFiles: encrypted.length,
+        uncoveredFiles: encrypted.filter(
+          (f) => !f.fileKeys.some((k) => String(k.userId).toLowerCase() === id),
+        ).length,
+        archived,
+        ownerId,
+        // shortcut: the mock keeps no directory of users, so an owner is never removed; add one when a spec needs it.
+        ownerRemoved: false,
+      };
+    },
     has: (fileId) => files.has(fileId),
     isSaas: () => isSaas,
     write: (fileId, body) => {
@@ -1353,6 +1443,71 @@ export const encryptedFilesHandlers = (
               return rest;
             }),
         );
+      },
+    ),
+
+    /**
+     * Mirrors PrivacyRoomControllerCommon.GetRoomRecoveryKeyMissingFiles ->
+     * EncryptionKeyPairDtoHelper.GetRecoveryKeyMissingFilesAsync (HttpGet
+     * "{roomId:int}/recoveryKey/missing", ../server at 657f81d38e): `afterFileId`
+     * from 0 and `count` from 1 to 1000 (1000 when left out), else 400 from the
+     * model validation; then 403 on SaaS, 404 for an unknown room, 403 when the
+     * caller cannot read it, 400 for a room that is not private or a folder
+     * inside it, 403 without the right to add content (a viewer, an archived
+     * room), 200 with an empty page without an active recovery key; else the
+     * encrypted files of the room holding an entry of the caller and none of
+     * the key, ascending after `afterFileId`, at most `count`, and `hasMore`.
+     * The mock keeps no tree: every file of the room is at some depth of it,
+     * and every file is its current version.
+     */
+    http.get(
+      `${apiBase}/privacyroom/:roomId(\\d+)/recoveryKey/missing`,
+      ({ params, request }) => {
+        const askedId = Number(params.roomId);
+        const known = askedId === roomId || holdsFolder(askedId);
+        if (!known && withOtherRooms) return undefined;
+        const url = new URL(request.url);
+        requests.push({ method: "GET", url: url.pathname + url.search });
+        const after = rangedQuery(url, "afterFileId", "AfterFileId", 0, 2147483647, 0);
+        const count = rangedQuery(url, "count", "Count", 1, 1000, 1000);
+        const invalid: Record<string, string[]> = {};
+        if ("error" in after) invalid.afterFileId = [after.error];
+        if ("error" in count) invalid.count = [count.error];
+        if (Object.keys(invalid).length > 0) return validationProblem(invalid);
+        if (isSaas) return errorResponse(403, ACCESS_DENIED_MESSAGE);
+        if (!known) return errorResponse(404, FILE_NOT_FOUND_MESSAGE);
+        const readers = [ownerId, ...roomUserKeys.map((k) => String(k.userId))];
+        if (readers.indexOf(currentUserId) === -1) {
+          return errorResponse(403, ACCESS_DENIED_MESSAGE);
+        }
+        if (!isPrivate || askedId !== roomId) {
+          return errorResponse(400, "This action is only available in an encrypted room");
+        }
+        if (archived || !callerMayCreate) {
+          return errorResponse(403, ACCESS_DENIED_MESSAGE);
+        }
+        const keyId =
+          recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
+        const holds = (f: EncryptedFileRecord, userId: string) =>
+          f.fileKeys.some((k) => String(k.userId).toLowerCase() === userId);
+        const fileIds =
+          keyId === null
+            ? []
+            : Array.from(files.values())
+                .filter(
+                  (f) =>
+                    f.encrypted &&
+                    f.id > (after as { value: number }).value &&
+                    holds(f, currentUserId.toLowerCase()) &&
+                    !holds(f, keyId),
+                )
+                .map((f) => f.id)
+                .sort((a, b) => a - b);
+        const size = (count as { value: number }).value;
+        return okResponse({
+          fileIds: fileIds.slice(0, size),
+          hasMore: fileIds.length > size,
+        });
       },
     ),
 

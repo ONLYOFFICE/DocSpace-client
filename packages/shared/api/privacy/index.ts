@@ -45,6 +45,8 @@ import type {
   TMemberEncryptionKey,
   TRoomCandidateKey,
   TRoomMissingFileKeys,
+  TRecoveryKeyMissingFiles,
+  TRecoveryKeyCoverage,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -74,6 +76,31 @@ export async function createRecoveryKey(publicKey: string) {
     url: "privacyroom/recoveryKey",
     data: { publicKey },
   })) as TRecoveryKey;
+}
+
+/**
+ * One page of the files of a private room that hold the caller's entry and
+ * none for the recovery key (getRoomRecoveryKeyMissingFiles).
+ */
+export async function getRoomRecoveryKeyMissingFiles(
+  roomId: number,
+  afterFileId: number,
+  count: number,
+) {
+  return (await request({
+    method: "get",
+    url: `privacyroom/${roomId}/recoveryKey/missing`,
+    params: { afterFileId, count },
+  })) as TRecoveryKeyMissingFiles;
+}
+
+/** The coverage of the portal by its recovery key, for its owner (getRecoveryKeyCoverage). */
+export async function getRecoveryKeyCoverage(startIndex: number, count: number) {
+  return (await request({
+    method: "get",
+    url: "privacyroom/recoveryKey/coverage",
+    params: { startIndex, count },
+  })) as TRecoveryKeyCoverage;
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

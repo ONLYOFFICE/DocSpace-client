@@ -53,6 +53,11 @@ import { http } from "msw";
 import { BASE_URL, API_PREFIX } from "../../e2e/utils";
 import type { TEncryptionKeyPair } from "../../../api/privacy/types";
 import type { TRecoveryKey } from "../../../api/files/types";
+import {
+  coverageOfPort,
+  rangedQuery,
+  validationProblem,
+} from "../files/encryptedFiles";
 
 /** The server's default `EncryptionKeyDto.CryptoEngineId`. */
 const DEFAULT_CRYPTO_ENGINE_ID = "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}";
@@ -604,6 +609,40 @@ export const recoveryKeyHandlers = (
      * id, announced. The server also deletes the wraps under the former id;
      * the files mock keeps its own key (`setRecoveryKey`).
      */
+    /**
+     * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyCoverage ->
+     * RecoveryKeyManager.GetCoverageAsync (HttpGet "recoveryKey/coverage",
+     * operationId getRecoveryKeyCoverage, ../server at 1dfb74a5c6):
+     * `startIndex` from 0 and `count` from 1 to 100 (100 when left out), else
+     * 400 from the model validation; then 403 "Access denied" on SaaS and for
+     * anybody but the portal owner, 404 without a key; otherwise the totals of
+     * every private room served on the port (encryptedFilesHandlers), archived
+     * ones included, and the page of rooms with uncovered files, ascending by id.
+     */
+    http.get(`${url}/coverage`, ({ request }) => {
+      const query = new URL(request.url);
+      requests.push({ method: "GET", url: query.pathname + query.search });
+      const start = rangedQuery(query, "startIndex", "StartIndex", 0, 2147483647, 0);
+      const count = rangedQuery(query, "count", "Count", 1, 100, 100);
+      const invalid: Record<string, string[]> = {};
+      if ("error" in start) invalid.startIndex = [start.error];
+      if ("error" in count) invalid.count = [count.error];
+      if (Object.keys(invalid).length > 0) return validationProblem(invalid);
+      if (opts.isSaas || opts.isOwner === false) {
+        return errorResponse(403, "Access denied");
+      }
+      if (!key) return errorResponse(404, "The portal has no recovery key");
+      const { totalFiles, uncoveredFiles, rooms } = coverageOfPort(port, key.id);
+      const from = (start as { value: number }).value;
+      return okResponse({
+        totalFiles,
+        uncoveredFiles,
+        rooms: rooms
+          .filter((room) => room.uncoveredFiles > 0)
+          .slice(from, from + (count as { value: number }).value),
+      });
+    }),
+
     http.put(url, async ({ request }) => {
       const body = await readBody(request);
       requests.push({ method: "PUT", url, body });

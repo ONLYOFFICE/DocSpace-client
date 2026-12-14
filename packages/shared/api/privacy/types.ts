@@ -113,3 +113,31 @@ export type TRoomMissingFileKeys = {
   fileIds: number[];
   isLink?: boolean;
 };
+
+/** One page of a room's files without an entry for the recovery key (RecoveryKeyMissingFilesDto). */
+export type TRecoveryKeyMissingFiles = {
+  /** Ascending; ask for the next page after the last one while `hasMore`. */
+  fileIds: number[];
+  hasMore: boolean;
+};
+
+/** One room of the coverage summary with files the recovery key cannot open (RecoveryKeyCoverageRoomDto). */
+export type TRecoveryKeyCoverageRoom = {
+  roomId: number;
+  title: string;
+  totalFiles: number;
+  uncoveredFiles: number;
+  archived: boolean;
+  ownerId: string;
+  /** The account of the room's owner no longer exists. */
+  ownerRemoved: boolean;
+};
+
+/** The coverage of the portal by its recovery key (RecoveryKeyCoverageDto). */
+export type TRecoveryKeyCoverage = {
+  /** Over every private room, whatever the page. */
+  totalFiles: number;
+  uncoveredFiles: number;
+  /** Only rooms with uncovered files, ascending by id. */
+  rooms: TRecoveryKeyCoverageRoom[];
+};

@@ -719,3 +719,351 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
     ]);
   });
 });
+
+describe("privacyroom mock - GET /privacyroom/{roomId}/recoveryKey/missing (GetRoomRecoveryKeyMissingFiles / EncryptionKeyPairDtoHelper.GetRecoveryKeyMissingFilesAsync)", () => {
+  const KEY_ID = "44444444-4444-4444-8444-444444444444";
+  const api = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom`;
+  const entryOf = (userId: string) => ({
+    userId,
+    publicKeyId: userId === KEY_ID ? KEY_ID : `key-${userId}`,
+    privateKeyEnc: `wrap-${userId}`,
+  });
+  const report = async (roomId: number, query = "") => {
+    const res = await fetch(`${api}/${roomId}/recoveryKey/missing${query}`);
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: { fileIds?: number[]; hasMore?: boolean } & Record<string, unknown>;
+        error?: { message: string };
+      },
+    };
+  };
+  const otherRoom = (opts: Partial<Parameters<typeof encryptedFilesHandlers>[1]>) =>
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 80,
+        ownerId: CALLER,
+        currentUserId: CALLER,
+        roomUserKeys: [memberKey(CALLER)],
+        ...opts,
+      }),
+    );
+
+  beforeEach(() => {
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+    filesHandle.current!.setFiles([
+      { id: 703, title: "c.docx", encrypted: true },
+      { id: 701, title: "a.docx", encrypted: true },
+      { id: 702, title: "b.docx", encrypted: true },
+      { id: 704, title: "plain.docx", encrypted: false },
+      { id: 705, title: "bob.docx", encrypted: true },
+    ]);
+    for (const id of [701, 702, 703]) {
+      filesHandle.current!.setFileKeys(id, [entryOf(CALLER), entryOf(BOB)]);
+    }
+    filesHandle.current!.setFileKeys(705, [entryOf(BOB)]);
+  });
+
+  it("Uncovered file the caller holds a key for", async () => {
+    expect((await report(FILES_ROOM_ID)).body.response).toEqual({
+      fileIds: [701, 702, 703],
+      hasMore: false,
+    });
+
+    filesHandle.current!.setFileKeys(702, [entryOf(CALLER), entryOf(KEY_ID)]);
+    expect((await report(FILES_ROOM_ID)).body.response!.fileIds).toEqual([
+      701, 703,
+    ]);
+  });
+
+  it("File the caller holds no key for", async () => {
+    expect((await report(FILES_ROOM_ID)).body.response!.fileIds).not.toContain(
+      705,
+    );
+  });
+
+  it("Next page", async () => {
+    const first = (await report(FILES_ROOM_ID, "?count=2")).body.response;
+    expect(first).toEqual({ fileIds: [701, 702], hasMore: true });
+
+    // A file of the first page covered meanwhile leaves nothing out.
+    filesHandle.current!.setFileKeys(701, [entryOf(CALLER), entryOf(KEY_ID)]);
+    expect(
+      (await report(FILES_ROOM_ID, "?afterFileId=702&count=2")).body.response,
+    ).toEqual({ fileIds: [703], hasMore: false });
+  });
+
+  it("Page size over the limit (GetRoomRecoveryKeyMissingFilesRequestDto, model validation)", async () => {
+    const { status, body } = await report(FILES_ROOM_ID, "?count=1001");
+
+    expect(status).toBe(400);
+    expect(body.response).toMatchObject({
+      title: "One or more validation errors occurred.",
+      status: 400,
+      errors: { count: ["The field Count must be between 1 and 1000."] },
+    });
+    expect(body.error?.message).toBe(
+      "The field Count must be between 1 and 1000. (Parameter 'count')",
+    );
+  });
+
+  it("answers a query parameter out of range or not a number with the problem object of the model validation", async () => {
+    const { status, body } = await report(
+      FILES_ROOM_ID,
+      "?afterFileId=-1&count=abc",
+    );
+
+    expect(status).toBe(400);
+    expect(body.response?.errors).toEqual({
+      afterFileId: ["The field AfterFileId must be between 0 and 2147483647."],
+      count: ["The value 'abc' is not valid for Count."],
+    });
+  });
+
+  it("Viewer or outsider (SecurityException)", async () => {
+    filesHandle.current!.setCallerMayCreate(false);
+    const viewer = await report(FILES_ROOM_ID);
+
+    otherRoom({ ownerId: BOB, roomUserKeys: [memberKey(BOB)] });
+    const outsider = await report(80);
+
+    for (const { status, body } of [viewer, outsider]) {
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("Access denied");
+    }
+  });
+
+  it("Archived room (CanCreateAsync)", async () => {
+    otherRoom({ archived: true });
+
+    const { status } = await report(80);
+
+    expect(status).toBe(403);
+  });
+
+  it("No active key", async () => {
+    filesHandle.current!.setRecoveryKey(null);
+
+    expect(await report(FILES_ROOM_ID)).toEqual({
+      status: 200,
+      body: expect.objectContaining({
+        response: { fileIds: [], hasMore: false },
+      }),
+    });
+  });
+
+  it("Report on SaaS (SecurityException)", async () => {
+    filesHandle.current!.setSaas(true);
+
+    const { status, body } = await report(FILES_ROOM_ID);
+
+    expect(status).toBe(403);
+    expect(body.error?.message).toBe("Access denied");
+  });
+
+  it("Room that is not private (ErrorMessage_PrivateRoomOnly)", async () => {
+    otherRoom({ isPrivate: false });
+    const notPrivate = await report(80);
+
+    server.resetHandlers();
+    otherRoom({ folders: [{ id: 81, title: "Drafts" }] });
+    const folder = await report(81);
+
+    for (const { status, body } of [notPrivate, folder]) {
+      expect(status).toBe(400);
+      expect(body.error?.message).toBe(
+        "This action is only available in an encrypted room",
+      );
+    }
+  });
+
+  it("Unknown room (FileNotFoundException)", async () => {
+    const { status, body } = await report(99);
+
+    expect(status).toBe(404);
+    expect(body.error?.message).toBe("The required file was not found");
+    // The model validation and the SaaS check come first, as on the server.
+    expect((await report(99, "?count=0")).status).toBe(400);
+    filesHandle.current!.setSaas(true);
+    expect((await report(99)).status).toBe(403);
+  });
+
+  it("answers the report of missing member keys as before with a recovery key present", async () => {
+    filesHandle.current!.setFileKeys(701, [entryOf(CALLER), entryOf(KEY_ID)]);
+
+    const body = (await (
+      await fetch(`${api}/${FILES_ROOM_ID}/access/missing`)
+    ).json()) as { response: Array<{ userId: string; fileIds: number[] }> };
+
+    // The recovery key is no member: never listed, and its entry covers no one.
+    expect(body.response).toEqual([
+      { userId: CALLER, fileIds: [705] },
+      { userId: BOB, fileIds: [701] },
+    ]);
+  });
+});
+
+describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryKeyCoverage / RecoveryKeyManager.GetCoverageAsync)", () => {
+  const api = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const summary = async (query = "") => {
+    const res = await fetch(`${api}/coverage${query}`);
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: {
+          totalFiles: number;
+          uncoveredFiles: number;
+          rooms: Array<Record<string, unknown>>;
+          errors?: Record<string, string[]>;
+        };
+        error?: { message: string };
+      },
+    };
+  };
+  let keyId = "";
+  const entryOf = (userId: string) => ({
+    userId,
+    publicKeyId: userId === keyId ? keyId : `key-${userId}`,
+    privateKeyEnc: `wrap-${userId}`,
+  });
+
+  beforeEach(async () => {
+    const created = await fetch(api, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+    });
+    keyId = ((await created.json()) as { response: { id: string } }).response.id;
+    filesHandle.current!.setFiles([
+      { id: 701, title: "a.docx", encrypted: true },
+      { id: 702, title: "b.docx", encrypted: true },
+      { id: 703, title: "plain.docx", encrypted: false },
+    ]);
+    filesHandle.current!.setFileKeys(701, [entryOf(CALLER), entryOf(keyId)]);
+    filesHandle.current!.setFileKeys(702, [entryOf(CALLER)]);
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 60,
+        title: "Archived room",
+        ownerId: BOB,
+        archived: true,
+        initialFiles: [
+          { id: 601, title: "c.docx", encrypted: true, fileKeys: [entryOf(BOB)] },
+          { id: 602, title: "d.docx", encrypted: true, fileKeys: [] },
+        ],
+        withOtherRooms: true,
+      }),
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 90,
+        title: "Ordinary room",
+        isPrivate: false,
+        initialFiles: [{ id: 901, title: "e.docx", encrypted: true, fileKeys: [] }],
+        withOtherRooms: true,
+      }),
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 50,
+        title: "Covered room",
+        initialFiles: [
+          { id: 501, title: "f.docx", encrypted: true, fileKeys: [entryOf(keyId)] },
+        ],
+        withOtherRooms: true,
+      }),
+    );
+  });
+
+  it("Portal with uncovered files", async () => {
+    const { status, body } = await summary();
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      totalFiles: 5,
+      uncoveredFiles: 3,
+      rooms: [
+        {
+          roomId: 60,
+          title: "Archived room",
+          totalFiles: 2,
+          uncoveredFiles: 2,
+          archived: true,
+          ownerId: BOB,
+          ownerRemoved: false,
+        },
+        {
+          roomId: FILES_ROOM_ID,
+          title: "Private Room",
+          totalFiles: 2,
+          uncoveredFiles: 1,
+          archived: false,
+          ownerId: CALLER,
+          ownerRemoved: false,
+        },
+      ],
+    });
+    // The totals do not depend on the page.
+    expect((await summary("?startIndex=1&count=1")).body.response).toEqual({
+      ...body.response,
+      rooms: [body.response!.rooms[1]],
+    });
+  });
+
+  it("After a pass", async () => {
+    // Every file a member holds a key for gets the entry of the recovery key;
+    // 602 has no holder.
+    filesHandle.current!.setFileKeys(702, [entryOf(CALLER), entryOf(keyId)]);
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 60,
+        title: "Archived room",
+        ownerId: BOB,
+        archived: true,
+        initialFiles: [
+          {
+            id: 601,
+            title: "c.docx",
+            encrypted: true,
+            fileKeys: [entryOf(BOB), entryOf(keyId)],
+          },
+          { id: 602, title: "d.docx", encrypted: true, fileKeys: [] },
+        ],
+        withOtherRooms: true,
+      }),
+    );
+
+    const { body } = await summary();
+
+    expect(body.response?.uncoveredFiles).toBe(1);
+    expect(body.response?.rooms).toEqual([
+      expect.objectContaining({ roomId: 60, totalFiles: 2, uncoveredFiles: 1 }),
+    ]);
+  });
+
+  it("Summary for somebody else or on SaaS (SecurityException)", async () => {
+    for (const opts of [{ isOwner: false }, { isSaas: true }]) {
+      server.use(...recoveryKeyHandlers(PORT, opts));
+
+      const { status, body } = await summary();
+
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("Access denied");
+    }
+  });
+
+  it("Summary without a recovery key (ItemNotFoundException)", async () => {
+    recoveryHandle.current!.reset();
+
+    const { status, body } = await summary();
+
+    expect(status).toBe(404);
+    expect(body.error?.message).toBe("The portal has no recovery key");
+  });
+
+  it("answers a page out of range with the problem object of the model validation", async () => {
+    const { status, body } = await summary("?count=101");
+
+    expect(status).toBe(400);
+    expect(body.response?.errors).toEqual({
+      count: ["The field Count must be between 1 and 100."],
+    });
+  });
+});

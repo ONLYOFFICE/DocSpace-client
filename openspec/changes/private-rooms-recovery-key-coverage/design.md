@@ -778,6 +778,15 @@ SDK's private suite: 54 of its 61 cases passed and the 7 marked `fixme` were
 skipped, with the 3 new cases passed beside them. No existing spec was
 edited and no screenshot was regenerated.
 
+## Type check and unit suites
+
+Run on 2026-12-14 on the branch at `759094533ec`: `pnpm exec tsc --noEmit`
+in shared, client, sdk, doceditor, login and management, all without an
+error; `pnpm exec vitest run services/encryption services/private-room
+__mocks__/handlers dialogs` in shared, 1 897 cases passed and 1 skipped (the
+load measurement, run only with `MEASURE`); the unit suite of the client,
+3 789 passed and 41 skipped; the unit suite of the SDK, 686 passed.
+
 ## Risks / Trade-offs
 
 - [A recovery key not belonging to the organization is presented at the

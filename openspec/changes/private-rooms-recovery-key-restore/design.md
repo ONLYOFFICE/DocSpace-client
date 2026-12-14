@@ -1,0 +1,700 @@
+# Design
+
+## Context
+
+See proposal.md for the motivation and the scope. No stashed design document
+covers a recovery key of the portal; the decisions of stages 1 and 2 are in
+`openspec/changes/archive/2026-12-12-private-rooms-recovery-key-recipient/design.md`
+and
+`openspec/changes/archive/2026-12-14-private-rooms-recovery-key-coverage/design.md`
+and are not repeated here. Where this file says "stage 2, decision N" it
+means the second of them.
+
+The plan, the stage page and the draft of the stage-3a contract are kept
+outside the repository by the owner of the plan. Stage 3a covers the
+client tasks on the settings page of the key, the recovery of one user in
+the browser and the files the organization issued, after a first group
+that follows the hand-over check of stage 2. The server team works under
+the same change name on the branch `feature/private-rooms-organization-key`
+of `../server`.
+
+### Client as it is
+
+Read through CodeGraph on 2026-12-14, branch
+`feature/private-rooms-organization-key` at `b7891ed2797`, which holds the
+merge of `release/v4.1.0` made after the archive of stage 2. Task 1.1 reads
+the statements below again after the merge of a fresh release branch.
+
+- Trust is `packages/shared/services/encryption/recovery-key-trust.ts`.
+  `decideRecoveryKeyTrust(key, pin, record)` is the table of stage 2,
+  decision 4, and answers `TrustDecision { outcome, pinAction, from }`.
+  `resolveRecoveryKeyTrust` runs `decide`, which reads the device's pin
+  (`TofuStore.readRecordOf(RECOVERY_KEY_PIN_NAME)`, turned into a
+  `DevicePin` by `devicePinOf`), reads the record (`readRecord`, through
+  `getRecoveryKeyPin` of `packages/shared/api/privacy`), and stores what it
+  decided with `remember`, which calls `TofuStore.setExtras` and
+  `setRecoveryKeyPin`. The state of the page is `RecoveryKeyTrustState`,
+  published by `publish`; `getTrustedRecoveryKey()` answers the key only in
+  the `trusted` outcome. A counter (`latest`) lets only the last call of
+  `resolveRecoveryKeyTrust` publish. `markRecoveryKeyNoticeShown`,
+  `setRecoveryKeyDecision`, `acceptChangedRecoveryKey` and
+  `refuseChangedRecoveryKey` publish on their own.
+- The record is `packages/shared/services/encryption/recovery-key-pin.ts`:
+  `encodePinRecord` and `decodePinRecord` for the 59 clear bytes of version
+  1 (`RECORD_VERSION`, `PIN_RECORD_SIZE`), `sealRecoveryKeyPin` and
+  `openRecoveryKeyPin` for the 189 bytes of the value (`PIN_VALUE_SIZE`),
+  sealed under the label `PIN_LABEL`. `openRecoveryKeyPin` answers null for
+  a value of any other length.
+- What the device remembers next to its pin is `TofuRecordExtras` of
+  `tofu-store.ts`: `keyId`, `decision`, `noticeShown`. `normalizeRecord`
+  and every writer of the store keep it.
+- The hook is `useRecoveryKeyTrust` of `packages/shared/hooks/useRecoveryKeyTrust.ts`:
+  it resets the state when the user changes, decides when the key id, the
+  public key, the user id, the unlocked state or the count of
+  `s:change-recovery-key-pin` announcements change, and does nothing in
+  that effect while one of them is missing.
+- The client's component is `RecoveryKeyTrust`
+  (`packages/client/src/components/RecoveryKeyTrust.tsx`), mounted by
+  `packages/client/src/components/EncryptionProviderWrapper.jsx`. It shows
+  the notice, raises `RecoveryKeyCoverageDialog` and
+  `RecoveryKeyChangeDialog`, and starts `runRecoveryKeyPass`. The page of a
+  link visitor is told from the others by `isPrivateLinkPage` of
+  `packages/shared/utils/privateLinkPage.ts`.
+- The pass is `packages/shared/services/private-room/recovery-key-coverage.ts`:
+  `runRecoveryKeyPass` checks the state once, takes the Web Lock and calls
+  `coverRoomForRecoveryKey` per room. That function reads report pages with
+  `getRoomRecoveryKeyMissingFiles` and moves its cursor to the last id of a
+  page; `coverBatch` takes the personal key (`SecretStorage.getCached`),
+  reads own entries (`getOwnFileEncryptionKeysBatch`), opens them
+  (`openOwnEntry`), compares the trusted key with the one it started with
+  (`sameKey`, by `===` on the id) and writes (`setFileEncryptionKeysBatch`),
+  reading `skippedUserIds` of each item.
+- `FilesSettingsStore.setRecoveryKey`
+  (`packages/client/src/store/FilesSettingsStore.ts`) publishes
+  `activeRecoveryKey` once the fingerprint of a key is computed
+  (`getPublicKeyFingerprint`) and keeps the held key when the incoming one
+  has its id and public key. `FilesSettingsStore.getFilesSettings` is
+  called from the profile and from the Security category of the portal
+  settings (`access-portal/accessControl.tsx`), so the portal settings can
+  hold the files settings.
+- `unwrapDekForCurrentUser`
+  (`packages/shared/services/encryption/room-file-access.ts`) finds the
+  caller's entry, reads the sender id with `inspectVersion2Wrap`, reads the
+  sender's pins (`TofuStore.readKeys`), builds its candidates from the pins
+  and from the keys the caller passed for that sender id, and releases the
+  file key once `TofuStore.checkKey` stored or matched the candidate that
+  opened it. It has twelve callers outside the tests: `acquire` of
+  `packages/doceditor/src/hooks/useFileEncryptionKeys.ts` (the editor),
+  `readVisitorFileDek` and `readVisitorFileName` of
+  `private-link-visitor.ts` (the link visitor), `decryptFile` of
+  `packages/shared/components/media-viewer/MediaViewer.tsx`,
+  `decryptEncryptedItemToFile` of `encrypted-copy.ts`,
+  `decryptDownloadedFile` of `encrypted-download.ts`, `recoverOneUncached`
+  of `encrypted-filename-recovery.ts`, `recoverDekForReimport` of
+  `encrypted-upload.ts`, `wrapFilesForMembers`,
+  `backfillEncryptedFilesForRoomMembers` and `wrapFilesForLink` of
+  `room-encryption.ts`, and `openOwnEntry` of `recovery-key-coverage.ts`.
+  It returns the file key and nothing else. `room-file-access.ts` is not
+  among the modules of `lib-entry.ts`, the library built for the Document
+  Server.
+- `wrapDekForRecipients` (same file) wraps a file key with `wrapDEK` for
+  each recipient under a sender pair and a sender id the caller gives, and
+  leaves out a recipient whose wrap throws. `IdentityKeyPair` (`types.ts`)
+  is two byte arrays.
+- `recovery-key.ts` exports `generateRecoveryKey`, `confirmRecoveryWords`,
+  `registerRecoveryKey`, `replaceRecoveryKey` and `checkRecoverySecret`;
+  their callers are unit tests. `deriveRecoveryPublicKey` is private to the
+  module, returns the public key and zeroes the rest. No function gives the
+  private half. `unwrapDekWithRecoveryKey` of `hpke.ts` opens a version 3
+  wrap with a private key passed as bytes.
+- The Security category is
+  `packages/client/src/pages/PortalSettings/categories/security/index.js`
+  (`SecurityWrapper`, three tabs: `access-portal`, `login-history`,
+  `audit-trail`); its routes are in `packages/client/src/routes/portalSettings.js`,
+  which already holds a component that renders by `settingsStore.standalone`
+  (`PaymentsRedirect`); its node of the settings tree is
+  `portal-settings_catalog-security` in
+  `packages/client/src/pages/PortalSettings/utils/settingsTree.js`.
+- The context menu of a user in the accounts list is built by
+  `UsersStore.getUserContextOptions`
+  (`packages/client/src/store/contacts/UsersStore.ts`, the names of the
+  options by the caller's `isOwner` and `isAdmin`) and
+  `ContactsContextOptionsStore.getUserContextOptions`
+  (`packages/client/src/store/contacts/ContactsContextOptionsStore.ts`, one
+  `case` per name).
+- Whether the private rooms section is offered is
+  `FilesStore.isPrivateRoomsSectionAvailable`
+  (`packages/client/src/store/FilesStore.ts`).
+- The second wordings of stage 2 are chosen by `useHasRecoveryKey` of
+  `packages/shared/context/recovery-key`, false where no provider is
+  mounted; the editor mounts none. `KeySetupDialog.tsx`
+  (`packages/shared/dialogs/key-generation`) shows
+  `Common:KeySetupIntroWithRecoveryKey` or `Common:KeySetupIntro` and, in
+  the same dialog, `Common:KeySetupNotStored`.
+- The texts that say access cannot be restored, found in
+  `public/locales/en/Common.json` and at their call sites by a text search
+  on 2026-12-14: `KeySetupNotStored` and `KeySetupPassphraseWarningText`
+  (`KeySetupDialog.tsx`); `RecoveryKitWhatText`, `RecoveryPhraseHint`,
+  `RecoveryPhraseWarning` and `RecoveryPhraseWarningText`
+  (`key-generation/RecoveryPhraseContent.tsx`); `ResetEncryptionKeysHint`
+  and `UnusedEncryptionKeysNotice` (`keys-management/KeysManagement.tsx`,
+  the second also `flows/useDeleteUnusedKeysFlow.tsx`);
+  `ResetEncryptionKeysWarning` (`modals/ResetKeysConfirmDialog.tsx`);
+  `DeleteKeyAffectedRooms` and `DeleteKeyWarning`
+  (`flows/useDeleteKeyFlow.tsx`); `EncryptedFileKeyReplaced`
+  (`packages/shared/services/encryption/error-i18n.ts` and the client's
+  `filesActionsStore/copyMove.helpers.ts` and `download.helpers.ts`);
+  `EncryptedFileKeyReplacedHint` (`packages/doceditor/src/components/Editor.tsx`
+  only); `PrivateRoomReplacedKeyBarTitle` and the plural
+  `PrivateRoomReplacedKeyBarText`
+  (`pages/Home/Section/Body/PrivateRoomReplacedKeyNotice.tsx`);
+  `GhostStateDetected` (the client's `EncryptionProviderWrapper.jsx` and
+  the SDK's `private-shell/GhostStateToastEffect.tsx`). The locale folders
+  of the packages hold none.
+- Mocks: `recoveryKeyHandlers` of
+  `packages/shared/__mocks__/handlers/privacyroom/index.ts` with its
+  contract tests in `__tests__/contract.test.ts`.
+
+### Server as it is
+
+`../server`, branch `feature/private-rooms-organization-key` at `f34f968a85`
+(2026-12-14), read through CodeGraph that day. The branch holds stages 1
+and 2 and nothing of stage 3a; `../server/openspec/changes` holds no change
+of this name yet.
+
+- The classes whose names carry `RecoveryKey` are those of stages 1 and 2
+  (`RecoveryKeyManager`, `RecoveryKeySettings`, `RecoveryKeyPinSettings`,
+  the DTOs of the report, the summary and the pin, and their tests). No
+  class, action or DTO names a recovery administrator or a route under
+  `recoveryKey/users`.
+- A symbol search for a confirmation of the password before an action
+  (`PasswordConfirm`, `RecentPassword`, `ConfirmPassword`, `VerifyPassword`)
+  finds nothing. `PasswordHash` is a property of request DTOs such as
+  those of the sign-in (`AuthRequestsDto.cs`), the wizard and a member
+  (`MemberRequestDto.cs`); no DTO of the privacy room controller has one
+  yet.
+- What stage 2 recorded still holds (the archived design, "Server as it
+  landed").
+
+### Contract asked of the server (planned, not in code)
+
+Taken from the draft of 2026-12-14 and the answers of the server team and
+the owner of the plan of the same day. Names and statuses are the draft's;
+the `server-contract` delta states the behaviour without the names, so a
+renaming does not touch it. Task 2.1 replaces this table with "Server as
+it landed".
+
+| Subject | Asked |
+|---|---|
+| Recovery administrator flag | a boolean inside `recoveryKey` of the files settings, true for the portal owner and the listed DocSpace administrators |
+| List of recovery administrators | `GET api/2.0/privacyroom/recoveryKey/admins` for the portal owner and the administrators of the list; `PUT` with the whole list for the portal owner; only DocSpace administrators can be named; the portal owner always belongs and is not stored; 404 while the portal has no active key |
+| Password | `POST` and `PUT privacyroom/recoveryKey` take the hash of the owner's password in the body next to `publicKey`; a wrong password and an account without a password are two refusals the client can tell apart |
+| Rooms of a user | `GET privacyroom/recoveryKey/users/{userId}/rooms`: the private rooms of the user with their titles, the number of files that need access and the number of those the organization has an entry for |
+| Files of a room | `GET privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/files?afterFileId=&count=`: ids of the files that need access and have an entry of the organization |
+| Wraps | `POST privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/wraps` with `{ fileIds }`, at most 200, answered per file; an entry is given only for a file that still needs access |
+| Keys of a user | `GET privacyroom/recoveryKey/users/{userId}/keys`: the public keys of the user with their ids |
+| Write | `PUT privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/access` with one element `{ fileId, publicKeyId, privateKeyEnc }` per file, at most 200, `publicKeyId` one of the user's current key ids, answered per element; 409 for a file that needs no access, so a repeated batch changes nothing |
+| Write of file keys by a member | a member without the right to add content writes no entry, the own one included; the answers of the write of one file and of the batch write gain `refusedUserIds`, the recipients whose stored entry the caller may not replace |
+
+Every route of a recovery administrator answers 403 on SaaS, with the
+private rooms application off, without an active key, and to a caller who
+is no recovery administrator. No socket event tells a user that access
+was returned. All addresses start with `api/2.0/privacyroom/`, which the
+nginx of `../buildtools` already routes to the files service, so that
+repository is not touched.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- A file key issued by the organization opens only with the recovery key
+  the user's device trusts, and never with a key the server lists.
+- The private half of the recovery key exists for one recovery of one
+  user, in one place, and nowhere a personal key is kept.
+- One record format that says how a key came to be trusted, so that a
+  device is not moved to another key without the user.
+- A portal without a recovery key, version 2 wraps of members, link
+  secrets and the Document Server library as they are.
+- Client code that names a server shape is written only against the
+  server's code.
+
+**Non-Goals:**
+
+- Switching the key off, the coverage summary screen, the reminder.
+- Rewriting the issued entries a user never opens. An issued entry is
+  replaced when the user opens the file; the others stay issued and keep
+  opening by the pin. Rewriting them all belongs to the stage that
+  replaces a key with wraps (stage 4), and no report of issued entries is
+  asked of the server.
+- A check of the wraps members wrote for the recovery key (stage 3b).
+- Final wording, legal review and translations of the texts.
+- Choosing the storage, the route names or the error shapes for the
+  backend team.
+
+## Decisions
+
+1. **Pin record version 2.** The clear record grows from 59 to 61 bytes:
+
+   | Bytes | Field |
+   |---|---|
+   | 0 | record version, `0x02` |
+   | 1 | decision about existing files: `0x00` not given, `0x01` allowed, `0x02` declined |
+   | 2 | mark of the first-sight notice: `0x00` not shown, `0x01` shown |
+   | 3 | origin of trust: `0x01` seen for the first time, `0x02` confirmed by the user with the fingerprint shown |
+   | 4 | reserved, written `0x00`, not read |
+   | 5 to 12 | time of writing, milliseconds since the epoch, unsigned big-endian |
+   | 13 to 28 | id of the recovery key, in the order of the UUID's text form |
+   | 29 to 60 | public key |
+
+   The sealing does not change (stage 2, decision 5: a fresh key wrapped to
+   the user with `wrapKeyForContext` under `PIN_LABEL`, the record under
+   AES-256-GCM with the blob as additional data), so the value is 191
+   bytes, 256 characters of base64, inside the 1024 bytes the server takes
+   (`SetRecoveryKeyPinRequestDto`, stage 2). `openRecoveryKeyPin` takes a
+   value of 189 or 191 bytes and `decodePinRecord` the matching version; a
+   record of version 1 is read with the origin "seen for the first time".
+   Every write is version 2. An origin byte other than the two values, or
+   a length that does not match the version, is "no record".
+   `RecoveryKeyPin` gains `origin: "first-seen" | "confirmed"`. Version 1
+   was written only by builds of this branch, which was never merged into a
+   release; a page of such a build reads a version 2 value as no record
+   and writes its own, which a page of this change reads as "seen for the
+   first time".
+
+   The device remembers two more things in `TofuRecordExtras`, next to
+   `keyId`, `decision` and `noticeShown`: `origin`, and `recordWrittenAt`,
+   the time of writing of the last record this device opened and took, or
+   sealed itself, whether or not the server stored it. A record whose time
+   is lower than `recordWrittenAt` is stale and counts as no record. A pin
+   made before this change has no `recordWrittenAt`; the last sight of its
+   pinned key (`lastSeenAt`) stands in, which is the rule of stage 2. A
+   record is sealed with the later of the clock and `recordWrittenAt` plus
+   one millisecond, so a device's own writes never go back in time.
+   Alternative: a counter in the record. Rejected: two devices would write
+   the same number, and the time is already there.
+2. **The trust decision for version 2.** `decideRecoveryKeyTrust` takes the
+   key of the settings, the device's pin with what the device remembers,
+   and the opened record, already reduced to "none" when it is stale.
+   "Settings" is the active key of the files settings; ids are compared
+   without regard to case, public keys in constant time (`keysEqual`).
+
+   | Device's pin | Record | Outcome |
+   |---|---|---|
+   | any | any, while the settings carry no active key or the personal key is locked | none: the state of the page is emptied, nothing is wrapped, the pass stops |
+   | cannot be read or stored | any | unavailable: nothing is wrapped |
+   | none | none, stale or does not open | first sight: pin, write the record with the origin "seen for the first time" |
+   | none | names the settings key, either origin | trusted, pinned, decision and origin of the record |
+   | none | names another key | changed |
+   | equals settings | names the settings key | trusted, decision of the record; the device remembers its time and origin |
+   | equals settings | none, stale or does not open | trusted for new files; the decision, the notice mark and the origin the device remembers count; the record is written anew from them |
+   | equals settings | fresh and names another key | the settings are read again once; nothing is written; if they still carry the pinned key, trusted as in the row above, without the write |
+   | differs | fresh, names the settings key, origin "confirmed" | trusted, pinned, decision of the record, no dialog |
+   | differs | anything else, a record with the origin "seen for the first time" among it | changed |
+   | any | the read failed | a pin equal to settings is trusted for new files; no first sight is declared; no pass |
+
+   The origin written: "seen for the first time" at first sight, in the
+   client and in the SDK; "confirmed" when the user trusts a key in the
+   change dialog or in the dialog of decision 6; the remembered or opened
+   origin when only the decision or the notice mark changes. The eighth
+   row needs a way to ask for a new read of the settings: the trust module
+   gets a listener list (`onRecoveryKeySettingsStale`, as
+   `onRecoveryKeyReview` is today) that the client's component answers by
+   calling the files settings store; the SDK has no such read (its page is
+   rendered with the settings) and treats the row as trusted without the
+   write. The same listener is called when a write names the id of the key
+   among `skippedUserIds` (the upload orchestrator and the pass).
+   The table is the same in the client and in the SDK; what differs is the
+   interface, as in stage 2.
+3. **Trust ends with its conditions.** The effect of `useRecoveryKeyTrust`
+   that decides also empties the state (`resetRecoveryKeyTrust`) when the
+   key id or the public key is gone or the personal key is locked, so
+   `getTrustedRecoveryKey()` answers null from that moment: the upload
+   writes no entry and the pass stops before its next write.
+   `FilesSettingsStore.setRecoveryKey` drops `activeRecoveryKey` as soon as
+   the incoming key differs from the held one and publishes the new key
+   only with its fingerprint; when the fingerprint cannot be computed the
+   portal counts as having no active key. The actions of the user
+   (`markRecoveryKeyNoticeShown`, `setRecoveryKeyDecision`,
+   `acceptChangedRecoveryKey`, `refuseChangedRecoveryKey`) advance the
+   counter `latest`, so a decision that started before them does not
+   publish after them. One helper compares ids without regard to case and
+   replaces every `===` on a key id in the trust module, the pass and the
+   upload orchestrator.
+4. **The pass asks again before every batch.** `coverBatch` reads the state
+   of the page before it reads own entries: no trusted key equal to the
+   one it started with, a record not read or a decision other than
+   "allowed" ends the run. A write refused as a whole ends the run. A
+   report page whose last id is not greater than the cursor, or that is
+   empty, ends the room. The numbers of stage 2 stand (pages of 1 000 ids,
+   batches of 200 files).
+5. **The check for an issued file key is one place.** In
+   `unwrapDekForCurrentUser`, right after the sender id is read, the id is
+   compared with the ids of the organization's key known to the page: the
+   `keyId` the device remembers next to its pin
+   (`readRecordOf(RECOVERY_KEY_PIN_NAME)`), and the id of the key of the
+   files settings the page holds, which the trust state has in the client
+   and the SDK and which the editor gives through one setter
+   (`noteRecoveryKeyOfSettings(id)`, called where
+   `packages/doceditor/src/hooks/useFilesSettings.ts` has the settings; it
+   requests nothing and pins nothing). When the sender is the
+   organization, the function leaves its usual path: the candidates are
+   the public keys of the device's pin under the constant name, the latest
+   first, and nothing else. The keys the caller passed for that id are not
+   looked at, no pin is made under that id, and the handler of a peer's
+   key change is not called. A wrap that opens with none of them throws
+   `OrganizationKeyNotTrustedError`, a subclass of `AuthenticationError`,
+   so every caller treats it as it treats a wrap that does not open today
+   and no caller needs a new text. The check lives in a new module
+   `packages/shared/services/encryption/recovery-key-sender.ts` that
+   `room-file-access.ts` imports; neither is part of `lib-entry.ts`, so the
+   library built for the Document Server keeps its bytes (task 7.3 shows
+   it).
+6. **A device without a pin.** When the sender is the organization and the
+   device holds no pin, the function asks a resolver registered by the
+   page (`registerOrganizationKeyResolver`, the shape of
+   `registerKeyMismatchHandler`, but a list of its own: stage 2, decision
+   7, keeps the peer path apart). Only the client's `RecoveryKeyTrust`
+   component registers one. It first waits for a running trust decision
+   and looks at its outcome: a record of the user that opens and names the
+   key of the settings pins it (second row of "none" in the table). If the
+   device still has no pin, and the id of the sender is the id of the
+   active key of the settings, it raises a dialog with the fingerprint of
+   that key; "Trust" pins the key, writes the record with the origin
+   "confirmed" and lets the file open; anything else throws
+   `OrganizationKeyNotTrustedError`. One question per page and key: the
+   callers that arrive meanwhile wait for the same answer, and a refusal
+   stands for the page. Where no resolver is registered (the editor, the
+   page of a link visitor, the SDK) the absence of a pin is the refusal.
+7. **The own entry is rewritten by a rewriter the client runs.** The
+   function stays a function that returns a key. When it opened a wrap of
+   the organization it tells the module of decision 5 the id of the file
+   (`noteIssuedFile(fileId)`), which keeps ids only while a rewriter is
+   registered and drops them otherwise. The rewriter is a new module
+   `packages/shared/services/private-room/recovery-key-rewrite.ts`,
+   registered by the client's `RecoveryKeyTrust` component and by nothing
+   in the editor, on the page of a link visitor or in the SDK. It collects
+   ids for two seconds or up to 200, then: the personal key from
+   `SecretStorage.getCached`, and a stop without it; the own entries with
+   `getOwnFileEncryptionKeysBatch`; each opened again through
+   `unwrapDekForCurrentUser` (the organization's path, no room keys);
+   wrapped for the user's own key with `wrapDekForRecipients`, the user as
+   sender and as recipient, as an upload writes its own entry
+   (`wrapDekForSelfAndRoom`); the file key wiped; one
+   `setFileEncryptionKeysBatch`. An item the server refuses is left and
+   not sent again on this page: the file keeps opening by the pin. That is
+   the ordinary outcome for a member without the right to add content,
+   whom the server lets write no entry at all; it is no error, nothing is
+   shown, and such a file is not counted in the notice. A list of names
+   recovered at once (`recoverOneUncached`) thus costs two requests per
+   200 files, not two per file. The pass does not touch issued entries: it
+   writes entries for the recovery key only, as in stage 2.
+8. **The message needs no mark and no event.** No socket event tells a
+   user that access was returned; the client learns it when a file opens
+   with an issued entry. When the rewriter has been idle for five
+   seconds after at least one stored entry, the client shows one toast,
+   `Common:OrganizationAccessRestoredNotice`, with the number of entries it
+   stored since the last toast. An entry is rewritten once, on one device,
+   and is the user's own afterwards, so no file is announced twice and a
+   later recovery is announced again; a mark in the record could not tell
+   a second recovery from the first. The record of version 2 therefore
+   carries no such mark, and byte 4 stays reserved for a use like it.
+   Accepted: a run cut short announces its part, and the next run the rest.
+9. **The tab "Organization key".** A fourth tab of `SecurityWrapper`, id
+   `organization-key`, route `security/organization-key`, node
+   `portal-settings_catalog-organization-key` of the settings tree. One
+   predicate decides all three places: a self-hosted portal
+   (`settingsStore.standalone`), the private rooms application on
+   (`FilesStore.isPrivateRoomsSectionAvailable`), and the caller either the
+   portal owner or a DocSpace administrator while the files settings carry
+   an active key. The route renders through a component like
+   `PaymentsRedirect` that sends everybody else to `security/access-portal`.
+   The portal owner sees the tab before a key exists, since the key is
+   created there: the one new element of a portal without a key (proposal,
+   decision 2). Opening the tab reads the files settings
+   (`FilesSettingsStore.getFilesSettings`, as `accessControl.tsx` does) and,
+   only with an active key, the list of administrators, which the server
+   answers 404 without one: the section of the administrators is not
+   rendered and not requested before a key exists.
+   - Without a key, the owner: a description and "Create key". The three
+     steps are one panel that holds one `RecoveryKeyDraft` in a ref from
+     `generateRecoveryKey` to `registerRecoveryKey` and drops it after the
+     answer: the words shown with the fingerprint; the four words of
+     `draft.positions` typed back (`confirmRecoveryWords`); the password of
+     the owner, then `registerRecoveryKey`. A reload before the third step
+     loses the words, and the first step says so.
+   - With a key: the fingerprint in the groups Keys management uses, the
+     list of recovery administrators, "Check the secret" (the 24 words
+     typed into a dialog and given to `checkRecoverySecret`, which sends
+     nothing; the four results as texts) and, for the owner, "Replace key",
+     the same three steps ending in `replaceRecoveryKey`. A 409 is shown as
+     "files are already prepared for recovery with this key"; the button is
+     not hidden beforehand, since only the server knows.
+   - The list: the portal owner first and not removable; the owner adds
+     DocSpace administrators through the people selector the settings
+     already use and removes them; a recovery administrator sees the list
+     read-only and no "Replace key".
+   - The password (decided by the owner of the plan on 2026-12-14): the
+     owner types the password of the account in the third step. The panel
+     hashes it with `createPasswordHash` of `packages/shared/utils/common.tsx`
+     and the hash settings of the portal, as `onSubmit` of
+     `packages/login/src/components/LoginForm/index.tsx` does, and gives
+     the hash to `registerRecoveryKey(draft, passwordHash)` or
+     `replaceRecoveryKey(draft, passwordHash)`, which send it in the body
+     next to `publicKey`. No new hashing. A wrong password and an account
+     without a password (an owner who signs in only through SSO or LDAP)
+     are two refusals with two texts; the second tells the owner to set a
+     password in the profile first. Both are refusals with a status, never
+     a lost answer, and leave the panel on the third step with the same
+     draft and words, so another password can be tried. After a lost
+     answer the functions repeat the call with the same hash, as they
+     repeat it today, inside the one call that holds it; the hash lives in
+     that call and in the panel's state for the third step, is dropped
+     with the draft, and is written nowhere.
+10. **The private half lives in a session of one recovery.** A new module
+    `packages/shared/services/encryption/recovery-session.ts`, under the
+    import ban of `recovery-key.ts` (no `secret-storage`, no
+    `device-unlock-store`, no passkey module) and outside `lib-entry.ts`.
+    `openRecoverySession(words, published)` derives the pair as
+    `deriveRecoveryPublicKey` does, compares the public key with the
+    published one in the way `checkRecoverySecret` does, and throws
+    `InvalidRecoverySecretError` or an error of its own class when they
+    differ; nothing is kept then. The session is an object whose closure
+    holds the 32 bytes; it exposes `keyId`, `isOpen`, `onClose`,
+    `issue({ fileId, wrapped, recipients })` and `close()`, and no way to
+    read the key. `issue` opens the version 3 wrap with
+    `unwrapDekWithRecoveryKey`, wraps the file key for the recipients with
+    `wrapDekForRecipients`, the organization's pair as the sender and the
+    id of the key as the sender id, wipes the file key, and throws when
+    the result has fewer entries than recipients, since that function
+    leaves a failed recipient out. `close()` zeroes the bytes and makes
+    every later `issue` throw; it is called at the end of the recovery, by
+    "Stop", on `pagehide`, and when the dialog unmounts. No function takes
+    words to make a key: the session checks words against the key the
+    portal already has (stage 1, decision 4, stands). The words
+    authenticate the published key by themselves, so the session needs no
+    pin and no personal key of the administrator. Alternative: return the
+    private bytes to the caller for the length of a callback. Rejected: a
+    caller could keep them.
+11. **Recovery of one user** is
+    `packages/shared/services/private-room/recovery-key-restore.ts`, with
+    the loop of the pass: per room of the user that has files to return,
+    pages of the files route, and per page batches of at most 200 files:
+    one request for the organization's wraps of that room, `session.issue`
+    per file for one current key of the user, one write for that room. The
+    server keeps one entry per user and file, so the recovery wraps for
+    one key: the first of the user's current keys the keys route names,
+    whose id goes into `publicKeyId`. An element answered 409 (the file
+    needs no access any more) counts as returned, so a batch sent twice
+    after a lost answer is harmless. The
+    cursor always moves on; an element the server refuses is counted and
+    left; a refusal of a whole request, a closed session or "Stop" ends
+    the run. Nothing is stored in the browser: the counts of the rooms
+    route are the progress and the state, so a run after an interruption
+    asks for the words again and goes on with what is left. The sizes of
+    the page and the batch are fixed in task 2.1 from the server's limits.
+12. **The recovery dialog and its entry.** A new option `restore-access` in
+    `UsersStore.getUserContextOptions` and its `case` in
+    `ContactsContextOptionsStore.getUserContextOptions`, for an active user
+    who is not the caller, only when the files settings carry an active
+    key whose flag in the settings says the caller is a recovery
+    administrator (`TRecoveryKey` gains the boolean in task 2.2). The
+    accounts list makes no request to learn it. The dialog is a client component under
+
+    `packages/client/src/components/dialogs`: step 1 the user's keys with
+    their fingerprints and an advice to compare them; step 2 the 24 words,
+    with the input of the personal recovery phrase reused for the count
+    and the unknown word; step 3 the rooms with their counts, the progress,
+    a block "The organization key is in memory on this page" shown while
+    `session.isOpen`, and "Stop". Closing the dialog closes the session.
+    The end names the files returned and the files that could not be.
+13. **The SDK and the editor.** Both open an issued file by the device's
+    pin (decision 5). The SDK's silent trust hook still pins by a record
+    of the user (decision 2), so a user who trusted the key in the client
+    opens such files in the SDK. Neither registers a resolver or a
+    rewriter, shows a dialog or a message, or writes an entry. The page of
+    a link visitor reads with a link row, which the organization never
+    issues; the check is the same code and finds no pin.
+14. **The trust component is absent from the page of a link visitor by its
+    route.** `EncryptionProviderWrapper.jsx` does not mount
+    `RecoveryKeyTrust` when `isPrivateLinkPage(window.location.pathname)`;
+    the unit test renders the wrapper on that address with an active key
+    in the store and an unlocked key and finds no pin request, no report
+    and no notice.
+15. **Second wordings.** The rule of stage 2, decision 18: a new key named
+    after the existing one with the ending `WithRecoveryKey`, two literal
+    `t()` calls chosen by `useHasRecoveryKey()`, no computed key name, the
+    brand and the product through variables. A call site outside React
+    takes the same boolean as an argument: `error-i18n.ts` gets an optional
+    parameter that its React callers fill from the context, and the two
+    store helpers read `filesSettingsStore.activeRecoveryKey`. The plural
+    `PrivateRoomReplacedKeyBarText` gets
+    `PrivateRoomReplacedKeyBarTextWithRecoveryKey_one` and `_other`.
+    `EncryptedFileKeyReplacedHint` is shown by the editor only, which
+    mounts no provider; it keeps its one wording in this stage (proposal,
+    decision 3). The SDK shows the second wording of
+    `GhostStateDetected` where it shows the first, as it does for the
+    texts of stage 2. A second wording promises nothing: it says that an
+    administrator may be able to return access to files prepared for
+    recovery, and where to ask.
+16. **Nothing changes without a recovery key, and how it is checked.**
+    Every new request, dialog and text hangs on the active key of the
+    files settings, except the owner's tab. The check of decision 5 makes
+    no request; without a pin and without a key in the settings it
+    compares the sender id with nothing and the function goes its usual
+    way. Unit cases record the requests of the accounts list, of the
+    Security category and of an opened file without a key; the existing
+    E2E suites run once in the closing group with the settings mock
+    unchanged. Task 4.5 runs the existing spec of the Security category
+    with the new one and stops for the developer if a screenshot of it
+    differs.
+17. **The server-contract delta states the behaviour asked**, as in stage
+    2 (its decision 17). Task 2.1 revises the delta to what landed before
+    any mock or type is written.
+
+## Draft texts
+
+English drafts for `public/locales/en/Common.json`; all are new keys, and no
+existing key changes. Legal review and translations stay a condition of
+release. No text names a brand or a product except through
+`{{organizationName}}` and `{{productName}}`, as `RecoveryKitWhatText`
+does today. Each key is added by the task that first renders it, with its
+translator comment, since the locale tests refuse a key no code calls.
+
+New texts:
+
+| Key | Draft |
+|---|---|
+| `OrganizationKeyTab` | Organization key |
+| `OrganizationKeyDescription` | With an organization key, recovery administrators can return access to files of encrypted rooms to a user who lost their encryption key. Whoever holds the 24 words of this key can open those files. |
+| `OrganizationKeyCreate` | Create key |
+| `OrganizationKeyWordsTitle` | Write down the 24 words |
+| `OrganizationKeyWordsText` | These words are the organization key. They are shown only now and are not stored anywhere. If you reload or close this page before the last step, a new key has to be created. |
+| `OrganizationKeyConfirmTitle` | Confirm the words |
+| `OrganizationKeyConfirmText` | Type words {{positions}} of your list. |
+| `OrganizationKeyPasswordTitle` | Confirm with your password |
+| `OrganizationKeyPasswordText` | Enter the password of your account to register the key. |
+| `OrganizationKeyPasswordWrong` | The password is not correct. Your words are kept: try again. |
+| `OrganizationKeyPasswordMissing` | Your account has no password, because you sign in through your organization. Set a password in your profile first, then create the key again. |
+| `OrganizationKeyRegister` | Register key |
+| `OrganizationKeyCreated` | The organization key is registered. |
+| `OrganizationKeyAdminsTitle` | Recovery administrators |
+| `OrganizationKeyAdminsText` | They can start a recovery for a user. Every recovery needs the 24 words and is written to the audit trail. The list does not replace the words: keep them with people you trust. |
+| `OrganizationKeyAdminsOwner` | Always a recovery administrator |
+| `OrganizationKeyCheckSecret` | Check the secret |
+| `OrganizationKeyCheckSecretText` | Enter the 24 words to check that they belong to this key. Nothing is sent to the server. |
+| `OrganizationKeyCheckMatch` | These words belong to the organization key. |
+| `OrganizationKeyCheckOtherKey` | These words belong to another key. |
+| `OrganizationKeyReplace` | Replace key |
+| `OrganizationKeyReplaceText` | A key can be replaced while no file is prepared for recovery with it. Every user will be asked to review the new key. |
+| `OrganizationKeyReplaceRefused` | Files are already prepared for recovery with this key, so it cannot be replaced. |
+| `RestoreAccess` | Restore access |
+| `RestoreAccessDescription` | Return access to the files of encrypted rooms to {{userName}}, who has set up a new encryption key. |
+| `RestoreAccessKeysText` | The files will be encrypted for these keys of the user. If you can, compare a fingerprint with the one the user sees in their profile. |
+| `RestoreAccessWordsText` | Enter the 24 words of the organization key. They stay on this page until the recovery ends or you stop it. |
+| `RestoreAccessWrongWords` | These words do not belong to the organization key of this portal. |
+| `RestoreAccessKeyInMemory` | The organization key is in memory on this page. |
+| `RestoreAccessStop` | Stop |
+| `RestoreAccessProgress` | Files returned: {{done}} of {{total}} |
+| `RestoreAccessDone` | Access returned to {{count}} files. |
+| `RestoreAccessLeft` | {{count}} files could not be returned. |
+| `RestoreAccessNothing` | This user has no files to return. |
+| `OrganizationFileTrustTitle` | Trust the organization key? |
+| `OrganizationFileTrustText` | Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site. |
+| `OrganizationFileTrustAccept` | Trust key |
+| `OrganizationAccessRestoredNotice` | Your organization returned your access to {{count}} files. |
+
+`OrganizationFileTrustTitle` reuses `Common:RecoveryKeyFingerprint` for the
+label of the fingerprint and `Common:KeyChangedRefuse` for the second
+button. Counted texts get their plural forms in the task that adds them.
+
+Second wordings (decision 15), shown only with an active recovery key in
+the files settings; the existing key and its value stay:
+
+| New key | Shown in the place of | Draft |
+|---|---|---|
+| `KeySetupNotStoredWithRecoveryKey` | `KeySetupNotStored` | Neither your passphrase nor your recovery phrase is stored on the server, and nobody can restore them for you. If you lose both, an administrator may be able to return your access to files with the recovery key of your organization. |
+| `KeySetupPassphraseWarningTextWithRecoveryKey` | `KeySetupPassphraseWarningText` | We can't restore your passphrase. Without it, you'll need your recovery phrase or the help of an administrator of your organization. |
+| `RecoveryKitWhatTextWithRecoveryKey` | `RecoveryKitWhatText` | This {{wordCount}}-word phrase restores access to your encrypted files if you forget your passphrase. {{organizationName}} {{productName}} cannot recover it for you. Without it, only an administrator of your organization may be able to return your access, with the recovery key of the organization. |
+| `RecoveryPhraseHintWithRecoveryKey` | `RecoveryPhraseHint` | If you forget your passphrase, these 24 words get you back into your encrypted files on your own. Write them down in order, or download them, and keep them somewhere safe and offline. Without them you depend on an administrator of your organization. |
+| `RecoveryPhraseWarningWithRecoveryKey` | `RecoveryPhraseWarning` | Anyone with this phrase can decrypt your files. Never share it. We cannot recover it for you; without it, ask an administrator of your organization to return your access. |
+| `RecoveryPhraseWarningTextWithRecoveryKey` | `RecoveryPhraseWarningText` | Never share it. We can't recover it for you; without it, ask an administrator of your organization to return your access. |
+| `ResetEncryptionKeysHintWithRecoveryKey` | `ResetEncryptionKeysHint` | Use this only if you've lost both your passphrase and your recovery phrase. You'll lose access to all files encrypted with this key, on all devices, until an administrator of your organization returns it. |
+| `ResetEncryptionKeysWarningWithRecoveryKey` | `ResetEncryptionKeysWarning` | This removes every encryption key registered to your account. You will lose access to all existing encrypted files. Room owners can share files with your new key again, and an administrator may be able to return access to files prepared for recovery with the recovery key of your organization. This action affects every device you are signed in on, not just this one. |
+| `DeleteKeyAffectedRoomsWithRecoveryKey` | `DeleteKeyAffectedRooms` | You will no longer be able to open the files of these encrypted rooms unless an administrator of your organization returns your access: {{rooms}} |
+| `DeleteKeyWarningWithRecoveryKey` | `DeleteKeyWarning` | Warning: Deleting this encryption key will make files encrypted with this key inaccessible to you until an administrator of your organization returns your access. Are you sure you want to continue? |
+| `UnusedEncryptionKeysNoticeWithRecoveryKey` | `UnusedEncryptionKeysNotice` | {{count}} more encryption key(s) are stored for your account but not used. Files shared only with them cannot be opened; an administrator of your organization may be able to return your access to them. |
+| `EncryptedFileKeyReplacedWithRecoveryKey` | `EncryptedFileKeyReplaced` | This file was encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to it. |
+| `PrivateRoomReplacedKeyBarTitleWithRecoveryKey` | `PrivateRoomReplacedKeyBarTitle` | Some files need your access returned |
+| `PrivateRoomReplacedKeyBarTextWithRecoveryKey_one` | `PrivateRoomReplacedKeyBarText_one` | {{count}} file here was encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to it. |
+| `PrivateRoomReplacedKeyBarTextWithRecoveryKey_other` | `PrivateRoomReplacedKeyBarText_other` | {{count}} files here were encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to them. |
+| `GhostStateDetectedWithRecoveryKey` | `GhostStateDetected` | Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open encryption settings</0> to re-verify, or ask an administrator of your organization to return your access. |
+
+`KeySetupIntroWithRecoveryKey` (stage 2) ends its description with "The
+recovery key of your organization can open them too", and
+`KeySetupNotStoredWithRecoveryKey` stands under it in the same dialog: it
+keeps the statement that the phrases are not stored and adds what the
+recovery key means for a user who loses both, so the two no longer read as
+"the organization can open the files" next to "nobody can restore
+anything". `EncryptedFileKeyReplacedHint` keeps its one wording (decision
+15).
+
+## Risks / Trade-offs
+
+- [The clocks of two devices disagree] → A record that looks older than
+  the one a device remembers is not taken; the device writes its own state
+  anew, and the user may be asked the question about existing files once
+  more. A question, never a silent trust.
+- [The recovery issues what a stored wrap holds] → The check of stored
+  wraps belongs to stage 3b; a wrap that does not open is counted among
+  the files not returned.
+- [The fingerprints of the user's keys are compared only if the
+  administrator chooses to] → Decided by the owner of the plan; the dialog
+  advises it.
+- [The organization's key itself is the sender of the issued wraps] →
+  Recorded for the outside review; no separate issuing key in this stage.
+- [The words are in the page for the length of a recovery] → One user per
+  session, a visible state, "Stop", `pagehide`, and no storage; copies
+  inside the browser engine are out of reach, as for every key.
+- [An issued entry the user never opens, or may not replace, stays
+  issued] → It opens by the pin all the same; rewriting them all belongs
+  to stage 4.
+- [A recipient the caller may not replace is named in `refusedUserIds`] →
+  The existing readers of the write answer treat it as a skipped
+  recipient; no interface is added for it in this stage.
+- [The message counts in parts when a run is cut short] → Accepted
+  (decision 8).
+- [The tab on a portal without a key] → Shown to the portal owner only;
+  task 4.5 checks the existing screenshots.
+- [The server lands other names or shapes than the draft] → The delta
+  avoids the names; group 2 starts by reading the branch through CodeGraph
+  and revises the delta, design.md and tasks.md first.
+
+## Migration Plan
+
+Nothing is migrated. No stored file, key or member wrap changes. A pin
+record of version 1 is read as it is and replaced by a version 2 record at
+the next write. Rolling back the client leaves issued entries on the
+server, which a page of stage 2 treats as entries of an unknown sender and
+does not open, and version 2 records, which it reads as no record.
+
+## Open Questions
+
+Each is settled with the backend team or the owner of the plan before the
+task that depends on it.
+
+1. The names and statuses of the routes, of the flag in the files
+   settings, of the two refusals of the password and of `refusedUserIds`:
+   read from the server's code in task 2.1.
+2. The limits of the files route and the order of the user's keys the
+   keys route gives; task 2.1 fixes the sizes of decision 11 from them.
+3. Whether the SDK shows the second wording of `GhostStateDetected`
+   (decision 15 says yes, by the rule of stage 2), and whether the editor
+   gets one for `EncryptedFileKeyReplacedHint` (decision 15 says no).
+
+Answered on 2026-12-14 and built into this change: no report of issued
+entries, so the pass rewrites none (Non-Goals); the password travels as
+its hash in the body (decision 9); the caller learns of being a recovery
+administrator from the files settings (decision 12); the wraps and the
+write are per room, one entry per file (decision 11); a member without the
+right to add content writes no entry (decision 7); no socket event about
+returned access (decision 8).

@@ -1,0 +1,30 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: SDK shows nothing about the recovery key
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's pin only and SHALL NOT replace the issued entry. Its one text change is the second wording of texts it already shows.
+
+#### Scenario: First sight in the SDK
+- **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
+- **THEN** the key is pinned with no notice, and the record says that the notice was not shown and that the key was seen for the first time
+
+#### Scenario: Changed key met in the SDK
+- **WHEN** the recovery key differs from the user's pin and no record of a confirmed key settles it
+- **THEN** the SDK shows no dialog and no block
+
+#### Scenario: Existing text in the SDK with a recovery key
+- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomDisclosureBody, Common:PrivateRoomPanelDescription, Common:GhostStateDetected or another text that has a second wording, on a portal whose page settings carry an active recovery key
+- **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
+
+#### Scenario: SDK on a portal without a recovery key
+- **WHEN** the private pages of the SDK are opened on a portal without a recovery key
+- **THEN** the requests, dialogs and texts are those before this change
+
+#### Scenario: Issued file on a pinned device
+- **WHEN** the SDK reads a file whose entry was issued with the recovery key the device pinned
+- **THEN** the file opens, no entry is written for the user, and no notice about returned access is shown
+
+#### Scenario: Issued file on a device without a pin
+- **WHEN** the SDK reads such a file on a device that holds no pin of the recovery key and whose user has no record that names the key
+- **THEN** the file does not open and no dialog about the recovery key is shown

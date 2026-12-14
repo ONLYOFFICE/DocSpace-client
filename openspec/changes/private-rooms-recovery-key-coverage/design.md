@@ -787,6 +787,14 @@ __mocks__/handlers dialogs` in shared, 1 897 cases passed and 1 skipped (the
 load measurement, run only with `MEASURE`); the unit suite of the client,
 3 789 passed and 41 skipped; the unit suite of the SDK, 686 passed.
 
+## Pre-push gate and validation
+
+Run on 2026-12-14 on the branch at `61ac79883b5`: `pnpm test:pre-push:no-cache`,
+the whole gate with the Nx cache skipped, passed in every step (the common
+tests in 10 s, OpenSpec in 5 s, type check, Biome and the unit suites of
+the six packages in 7 min 20 s); `npx -y @fission-ai/openspec@2.3.0
+validate --all --strict` passed for all 65 items.
+
 ## Comparison before the archive
 
 Made on 2026-12-14 against `openspec/specs/private-rooms` at `06d1d92bc91`

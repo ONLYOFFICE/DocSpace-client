@@ -94,6 +94,8 @@ type PrivateRoomFilesPageProps = {
   isPrivate?: boolean;
   /** Whether the user may edit the room on the open folder's path. */
   canEditRoom?: boolean;
+  /** Whether the user may create in the room on the open folder's path. */
+  canCreateInRoom?: boolean;
 };
 
 const PrivateRoomFilesPage: React.FC<PrivateRoomFilesPageProps> = ({
@@ -107,6 +109,7 @@ const PrivateRoomFilesPage: React.FC<PrivateRoomFilesPageProps> = ({
   isArchive = false,
   isPrivate = false,
   canEditRoom = false,
+  canCreateInRoom = false,
 }) => {
   const router = useRouter();
   const privateRoute = usePrivateRoute();
@@ -142,9 +145,15 @@ const PrivateRoomFilesPage: React.FC<PrivateRoomFilesPageProps> = ({
   });
 
   React.useEffect(() => {
-    filesStore.setRoomContext(roomId, isPrivate, canEditRoom);
+    filesStore.setRoomContext(
+      roomId,
+      isPrivate,
+      canEditRoom,
+      canCreateInRoom,
+      isArchive,
+    );
     return () => filesStore.reset();
-  }, [filesStore, roomId, isPrivate, canEditRoom]);
+  }, [filesStore, roomId, isPrivate, canEditRoom, canCreateInRoom, isArchive]);
 
   const warnedRoomRef = React.useRef<string | null>(null);
   React.useEffect(() => {

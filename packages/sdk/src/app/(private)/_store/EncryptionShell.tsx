@@ -57,6 +57,7 @@ import DeviceSetupHintEffect from "../_components/private-shell/DeviceSetupHintE
 import AbortOnLockEffect from "../_components/private-shell/AbortOnLockEffect";
 import FilenameRecoveryEffect from "../_components/private-shell/FilenameRecoveryEffect";
 import BackfillEncryptedRoomEffect from "../_components/private-shell/BackfillEncryptedRoomEffect";
+import RecoveryKeyCoverageEffect from "../_components/private-shell/RecoveryKeyCoverageEffect";
 import PostUnlockGateResetEffect from "../_components/private-shell/PostUnlockGateResetEffect";
 import { DisclosureBanner } from "../_components/private-shell/DisclosureBanner";
 
@@ -130,6 +131,7 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
       <AbortOnLockEffect />
       <FilenameRecoveryEffect />
       <BackfillEncryptedRoomEffect />
+      <RecoveryKeyCoverageEffect />
       <PostUnlockGateResetEffect />
       <RecoveryKeyTrustEffect />
       <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>

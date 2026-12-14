@@ -256,6 +256,8 @@ async function listRoomsToCover(): Promise<number[]> {
 export async function runRecoveryKeyPass(
   userId: string,
   onProgress?: (progress: PassProgress) => void,
+  /** The rooms to cover, as the SDK gives its open room; else the Private section. */
+  roomIds?: number[],
 ): Promise<PassOutcome> {
   const key = getTrustedRecoveryKey();
   const state = getRecoveryKeyTrustState();
@@ -270,7 +272,7 @@ export async function runRecoveryKeyPass(
     { ifAvailable: true },
     async (lock): Promise<PassOutcome> => {
       if (!lock) return "busy";
-      const rooms = await listRoomsToCover();
+      const rooms = roomIds ?? (await listRoomsToCover());
       let covered = 0;
       for (let i = 0; i < rooms.length; i += 1) {
         let result: RoomCoverage | null = null;

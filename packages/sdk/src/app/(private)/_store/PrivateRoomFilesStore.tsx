@@ -51,6 +51,9 @@ export class PrivateRoomFilesStore {
   roomId: string | number | null = null;
   isPrivateRoomFolder = false;
   canEditRoom = false;
+  /** The user may create in the room: the pass over existing files needs it. */
+  canCreateInRoom = false;
+  isArchive = false;
 
   _backfilledRooms = new Set<string | number>();
 
@@ -62,16 +65,22 @@ export class PrivateRoomFilesStore {
     roomId: string | number | null,
     isPrivate: boolean,
     canEditRoom = false,
+    canCreateInRoom = false,
+    isArchive = false,
   ) => {
     this.roomId = roomId;
     this.isPrivateRoomFolder = isPrivate;
     this.canEditRoom = canEditRoom;
+    this.canCreateInRoom = canCreateInRoom;
+    this.isArchive = isArchive;
   };
 
   reset = () => {
     this.roomId = null;
     this.isPrivateRoomFolder = false;
     this.canEditRoom = false;
+    this.canCreateInRoom = false;
+    this.isArchive = false;
   };
 
   maybeBackfillEncryptedRoom = async (

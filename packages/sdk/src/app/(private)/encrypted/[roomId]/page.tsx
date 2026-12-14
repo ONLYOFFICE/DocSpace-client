@@ -160,6 +160,7 @@ export default async function PrivateRoomFiles({
       isArchive={!!target.isArchived}
       isPrivate={target.isPrivate}
       canEditRoom={room?.security?.EditRoom === true}
+      canCreateInRoom={room?.security?.Create === true}
     />
   );
 }

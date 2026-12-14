@@ -166,12 +166,7 @@ export type TGetInfoPanelPluginWidgetsParams = {
   infoPanelWidgetItemsList: TPluginWidget[];
 };
 
-/**
- * The plugin widgets the info panel shows under the title of the selection:
- * those its filters name, on the open tab when they list tabs, wherever the
- * selection could have plugin tabs (one item, not in the Trash, not a room
- * template, an agent or a private item).
- */
+/** The plugin widgets the info panel shows under the title of the selection. */
 export function getInfoPanelPluginWidgets({
   selection,
   view,

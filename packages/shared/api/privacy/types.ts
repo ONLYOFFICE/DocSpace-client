@@ -141,3 +141,6 @@ export type TRecoveryKeyCoverage = {
   /** Only rooms with uncovered files, ascending by id. */
   rooms: TRecoveryKeyCoverageRoom[];
 };
+
+/** The caller's pin record of the recovery key (RecoveryKeyPinDto); no `value` when none is stored. */
+export type TRecoveryKeyPin = { value?: string };

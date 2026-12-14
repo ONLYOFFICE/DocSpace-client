@@ -1067,3 +1067,100 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
     });
   });
 });
+
+describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecoveryKeyPin, SetRecoveryKeyPin / RecoveryKeyManager.GetPinAsync, SetPinAsync)", () => {
+  const URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey/pin`;
+  const VALUE = btoa("p".repeat(189));
+  const read = async () => {
+    const res = await fetch(URL);
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: { value?: string };
+        error?: { message: string };
+      },
+    };
+  };
+  const write = async (body: unknown) => {
+    const res = await fetch(URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: { value?: string };
+        error?: { message: string };
+      },
+    };
+  };
+
+  it("Value written and read", async () => {
+    expect(await write({ value: VALUE })).toEqual({
+      status: 200,
+      body: expect.objectContaining({ response: { value: VALUE } }),
+    });
+    expect((await read()).body.response).toEqual({ value: VALUE });
+  });
+
+  it("Nothing stored", async () => {
+    const { status, body } = await read();
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({});
+  });
+
+  it("Value too long or not base64 (TryDecodeCanonicalBase64)", async () => {
+    await write({ value: VALUE });
+
+    for (const body of [
+      {},
+      { value: "" },
+      { value: "not base64!" },
+      { value: ` ${VALUE}` },
+      { value: btoa("p".repeat(1025)) },
+    ]) {
+      const refused = await write(body);
+      expect(refused.status).toBe(400);
+      expect(refused.body.error?.message).toBe(
+        "Value does not fall within the expected range. (Parameter 'value')",
+      );
+    }
+    expect((await read()).body.response).toEqual({ value: VALUE });
+    expect((await write({ value: btoa("p".repeat(1024)) })).status).toBe(200);
+  });
+
+  it("Another user's value", async () => {
+    await write({ value: VALUE });
+    recoveryHandle.current!.setCaller(BOB);
+
+    expect((await read()).body.response).toEqual({});
+    expect(recoveryHandle.current!.getPins()).toEqual({ user: VALUE });
+  });
+
+  it("Link visitor", async () => {
+    recoveryHandle.current!.setCaller(null);
+
+    expect((await read()).status).toBe(401);
+    expect((await write({ value: VALUE })).status).toBe(401);
+    expect(recoveryHandle.current!.getPins()).toEqual({});
+  });
+
+  it("Pin record on SaaS (SecurityException)", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
+
+    for (const { status, body } of [await read(), await write({ value: VALUE })]) {
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("Access denied");
+    }
+  });
+
+  it("Portal without a recovery key", async () => {
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+
+    await write({ value: VALUE });
+
+    expect((await read()).body.response).toEqual({ value: VALUE });
+  });
+});

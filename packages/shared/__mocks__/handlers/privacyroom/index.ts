@@ -484,6 +484,10 @@ export type RecoveryKeyHandlerHandle = {
   getAnnouncements: () => Array<{ id: string; state: string }>;
   /** Whether a file holds a wrap for the current key; a replacement answers 409 while it does. */
   setKeyHasWraps: (hasWraps: boolean) => void;
+  /** The signed-in caller; null for a link visitor without a session. */
+  setCaller: (userId: string | null) => void;
+  /** The pin records stored, by user. */
+  getPins: () => Record<string, string>;
   reset: () => void;
 };
 
@@ -494,6 +498,8 @@ export type RecoveryKeyHandlersOptions = {
   isSaas?: boolean;
   /** A key the portal already has. */
   existing?: TRecoveryKey;
+  /** The signed-in caller, whose pin record the pin routes keep; "user" when left out. */
+  userId?: string;
   handle?: { current: RecoveryKeyHandlerHandle | null };
 };
 
@@ -516,15 +522,26 @@ const SMALL_ORDER_POINTS = [
  * RecoveryKeyManager.IsCanonicalBase64Of and GivesUsableExchange: exactly 32
  * bytes, encoded back to the same text, and no point of small order.
  */
-const isCanonicalPublicKey = (value: unknown) => {
-  if (typeof value !== "string" || value === "") return false;
+/** RecoveryKeyManager.TryDecodeCanonicalBase64: the bytes of a value that encodes back to itself, else null. */
+const canonicalBytes = (value: unknown, min: number, max: number) => {
+  if (typeof value !== "string" || value === "") return null;
   let bytes: string;
   try {
     bytes = atob(value);
   } catch {
-    return false;
+    return null;
   }
-  if (bytes.length !== 32 || btoa(bytes) !== value) return false;
+  return bytes.length >= min && bytes.length <= max && btoa(bytes) === value
+    ? bytes
+    : null;
+};
+
+/** RecoveryKeyManager.PinMaxSize. */
+const PIN_MAX_SIZE = 1024;
+
+const isCanonicalPublicKey = (value: unknown) => {
+  const bytes = canonicalBytes(value, 32, 32);
+  if (bytes === null) return false;
   let hex = "";
   for (let i = 0; i < 32; i += 1) {
     const byte = bytes.charCodeAt(i) & (i === 31 ? 0x7f : 0xff);
@@ -549,6 +566,8 @@ export const recoveryKeyHandlers = (
 ) => {
   let key: TRecoveryKey | null = opts.existing ?? null;
   let keyHasWraps = false;
+  let caller: string | null = opts.userId ?? "user";
+  const pins = new Map<string, string>();
   const requests: RequestLog[] = [];
   const announcements: Array<{ id: string; state: string }> = [];
   if (opts.handle) {
@@ -559,9 +578,21 @@ export const recoveryKeyHandlers = (
       setKeyHasWraps: (hasWraps) => {
         keyHasWraps = hasWraps;
       },
+      setCaller: (userId) => {
+        caller = userId;
+      },
+      getPins: () => {
+        const stored: Record<string, string> = {};
+        pins.forEach((value, userId) => {
+          stored[userId] = value;
+        });
+        return stored;
+      },
       reset: () => {
         key = opts.existing ?? null;
         keyHasWraps = false;
+        caller = opts.userId ?? "user";
+        pins.clear();
         requests.length = 0;
         announcements.length = 0;
       },
@@ -641,6 +672,39 @@ export const recoveryKeyHandlers = (
           .filter((room) => room.uncoveredFiles > 0)
           .slice(from, from + (count as { value: number }).value),
       });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyPin and
+     * SetRecoveryKeyPin -> RecoveryKeyManager.GetPinAsync and SetPinAsync
+     * (HttpGet and HttpPut "recoveryKey/pin", ../server at 80073465ed): 401
+     * without a session, 403 "Access denied" on SaaS; the write takes `value`
+     * as canonical base64 of 1 to 1024 bytes, else 400 and the stored one
+     * stays; the read answers the caller's own value, or an object without it.
+     * No recovery key and no private rooms app are needed. One value per
+     * signed-in user of the port.
+     */
+    http.get(`${url}/pin`, () => {
+      requests.push({ method: "GET", url: `${url}/pin` });
+      if (caller === null) return errorResponse(401, "Unauthorized");
+      if (opts.isSaas) return errorResponse(403, "Access denied");
+      const value = pins.get(caller);
+      return okResponse(value === undefined ? {} : { value });
+    }),
+
+    http.put(`${url}/pin`, async ({ request }) => {
+      const body = (await readBody(request)) as { value?: unknown } | null;
+      requests.push({ method: "PUT", url: `${url}/pin`, body });
+      if (caller === null) return errorResponse(401, "Unauthorized");
+      if (opts.isSaas) return errorResponse(403, "Access denied");
+      if (canonicalBytes(body?.value, 1, PIN_MAX_SIZE) === null) {
+        return errorResponse(
+          400,
+          "Value does not fall within the expected range. (Parameter 'value')",
+        );
+      }
+      pins.set(caller, body!.value as string);
+      return okResponse({ value: body!.value });
     }),
 
     http.put(url, async ({ request }) => {

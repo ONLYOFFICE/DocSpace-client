@@ -47,6 +47,7 @@ import type {
   TRoomMissingFileKeys,
   TRecoveryKeyMissingFiles,
   TRecoveryKeyCoverage,
+  TRecoveryKeyPin,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -101,6 +102,23 @@ export async function getRecoveryKeyCoverage(startIndex: number, count: number) 
     url: "privacyroom/recoveryKey/coverage",
     params: { startIndex, count },
   })) as TRecoveryKeyCoverage;
+}
+
+/** The caller's pin record of the recovery key, sealed to the caller (getRecoveryKeyPin). */
+export async function getRecoveryKeyPin() {
+  return ((await request({
+    method: "get",
+    url: "privacyroom/recoveryKey/pin",
+  })) ?? {}) as TRecoveryKeyPin;
+}
+
+/** Stores the caller's pin record, base64 of at most 1024 bytes (setRecoveryKeyPin). */
+export async function setRecoveryKeyPin(value: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/pin",
+    data: { value },
+  })) as TRecoveryKeyPin;
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

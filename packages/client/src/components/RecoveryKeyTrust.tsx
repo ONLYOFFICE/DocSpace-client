@@ -43,7 +43,10 @@ import { formatFingerprint } from "@docspace/shared/services/encryption/fingerpr
 import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
 import { RecoveryKeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useEncryption } from "@docspace/shared/context/encryption";
-import { onRecoveryKeyReview } from "@docspace/shared/services/encryption/recovery-key-trust";
+import {
+  getRecoveryKeyTrustState,
+  onRecoveryKeyReview,
+} from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 
 type RecoveryKeyTrustProps = {
@@ -114,8 +117,17 @@ export const RecoveryKeyTrust = ({
     changeShownFor.current = changedKeyId;
     setReviewing(true);
   }, [changedKeyId, isPrivateSection, isKeyChangePending]);
-  // The block above the file list asks for the dialog again.
-  useEffect(() => onRecoveryKeyReview(() => setReviewing(true)), []);
+  // The block above the file list and Keys management ask for the dialog
+  // again: the change dialog while a change waits, else the coverage dialog.
+  useEffect(
+    () =>
+      onRecoveryKeyReview(() => {
+        const { outcome } = getRecoveryKeyTrustState();
+        if (outcome === "changed") setReviewing(true);
+        else if (outcome === "trusted") setAsking(true);
+      }),
+    [],
+  );
 
   const settleChange = async (trusted: boolean) => {
     if (trusted) {

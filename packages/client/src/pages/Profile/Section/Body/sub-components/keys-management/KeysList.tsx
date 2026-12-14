@@ -56,22 +56,12 @@ import NoKeyLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light
 import NoKeyDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
-import { splitFingerprint } from "@docspace/shared/services/encryption/fingerprint";
 import { activateAsButton } from "@docspace/shared/dialogs/key-dialog-keys";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 
+import { FingerprintGroups } from "./FingerprintGroups";
 import styles from "./KeysManagement.module.scss";
-
-// Lines of four groups, each of two halves, so a narrow screen breaks a
-// line between its halves and never elsewhere.
-const fingerprintLines = (groups: string[]) => {
-  const halves: string[][] = [];
-  for (let i = 0; i < groups.length; i += 2) halves.push(groups.slice(i, i + 2));
-  const lines: string[][][] = [];
-  for (let i = 0; i < halves.length; i += 2) lines.push(halves.slice(i, i + 2));
-  return lines;
-};
 
 type KeyItemProps = {
   keyData: TEncryptionKeyPair;
@@ -203,44 +193,7 @@ const KeyItem: React.FC<KeyItemProps> = ({
               data-testid="key_fingerprint"
             >
               {fingerprint ? (
-                // A selection copies the groups on one line, whatever the layout.
-                <span
-                  onCopy={(event) => {
-                    event.clipboardData.setData(
-                      "text/plain",
-                      splitFingerprint(fingerprint).join(" "),
-                    );
-                    event.preventDefault();
-                  }}
-                >
-                  {fingerprintLines(splitFingerprint(fingerprint)).map(
-                    (line, lineIndex) => (
-                      <React.Fragment key={lineIndex}>
-                        {lineIndex > 0 ? " " : null}
-                        <span className={styles.fingerprintLine}>
-                          {line.map((half, halfIndex) => (
-                            <React.Fragment key={halfIndex}>
-                              {halfIndex > 0 ? " " : null}
-                              <span className={styles.fingerprintHalf}>
-                                {half.map((group, index) => (
-                                  <React.Fragment key={`${index}-${group}`}>
-                                    {index > 0 ? " " : null}
-                                    <span
-                                      className={styles.fingerprintGroup}
-                                      data-testid="key_fingerprint_group"
-                                    >
-                                      {group}
-                                    </span>
-                                  </React.Fragment>
-                                ))}
-                              </span>
-                            </React.Fragment>
-                          ))}
-                        </span>
-                      </React.Fragment>
-                    ),
-                  )}
-                </span>
+                <FingerprintGroups fingerprint={fingerprint} />
               ) : (
                 "..."
               )}

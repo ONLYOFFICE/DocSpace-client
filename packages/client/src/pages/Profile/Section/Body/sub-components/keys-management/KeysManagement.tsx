@@ -68,6 +68,7 @@ import { getEncryptionKeys } from "@docspace/shared/api/privacy";
 
 import { AutoLockSetting } from "SRC_DIR/components/AutoLockSetting/AutoLockSetting";
 import { KeysList } from "./KeysList";
+import RecoveryKeyBlock from "./RecoveryKeyBlock";
 import { useGenerateKeyFlow } from "@docspace/shared/dialogs/key-generation";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { useImportKeyFlow } from "./flows/useImportKeyFlow";
@@ -426,6 +427,7 @@ const KeysManagement = ({
           </Link>
         </div>
       ) : null}
+      <RecoveryKeyBlock />
       {hasKeys ? (
         // Spec: private-rooms/key-management, "Key lock settings are grouped and explained"
         <div className={styles.deviceSection} data-testid="key_lock_section">

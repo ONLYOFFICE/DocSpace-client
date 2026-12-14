@@ -687,3 +687,26 @@ describe("Texts about who can open the files have a wording for a portal with a 
     expect(introWith(true)).toBe("Common:KeysManagementIntroWithRecoveryKey");
   });
 });
+
+describe("Recovery-key texts name no brand and change nothing without a key", () => {
+  it("Texts on a portal without a recovery key", () => {
+    const { container } = render(
+      <Provider
+        userStore={{
+          encryptionKeys: [KEY],
+          setUserEncryptionKeys: vi.fn(),
+          user: { id: "user-1", email: "user@example.com" },
+        }}
+        filesSettingsStore={{ activeRecoveryKey: null }}
+      >
+        <KeysManagement />
+      </Provider>,
+    );
+
+    expect(screen.getByTestId("keys_management_intro")).toHaveTextContent(
+      "Common:KeysManagementIntro",
+    );
+    expect(screen.queryByTestId("recovery_key_block")).toBeNull();
+    expect(container.textContent).not.toMatch(/RecoveryKey/);
+  });
+});

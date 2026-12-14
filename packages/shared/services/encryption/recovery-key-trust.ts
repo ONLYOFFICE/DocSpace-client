@@ -173,7 +173,7 @@ export function subscribeRecoveryKeyTrust(
   };
 }
 
-/** The block above the file list asks for the change dialog. */
+/** A block of the page asks for the dialog that matches the state again. */
 export function requestRecoveryKeyReview() {
   Array.from(reviewListeners).forEach((listener) => listener());
 }

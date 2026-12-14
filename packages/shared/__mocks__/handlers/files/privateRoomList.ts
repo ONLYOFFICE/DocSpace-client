@@ -66,6 +66,12 @@ export type PrivateRoomListOptions = {
   newItems?: number;
   /** Leaves the first private room out, for an area with no private rooms. */
   withoutPrivateRoom?: boolean;
+  /**
+   * Whether the caller may create in the private rooms (`security.Create`, as
+   * FileSecurity gives it to an editor and not to a viewer). True unless said
+   * otherwise.
+   */
+  canCreate?: boolean;
 };
 
 const okResponse = <T>(response: T): Response =>
@@ -81,7 +87,7 @@ const privateRoomBodies = (opts: PrivateRoomListOptions) => {
   // UseChat on a private room before the section rules (bd89a24dcd).
   const securityOf = (isPrivate: boolean) => ({
     Read: true,
-    Create: true,
+    Create: isPrivate ? (opts.canCreate ?? true) : true,
     Delete: true,
     EditRoom: true,
     Rename: true,

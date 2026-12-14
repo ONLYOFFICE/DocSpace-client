@@ -114,6 +114,19 @@ const SEEDED_KEY = {
   cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
 };
 
+/** The seeded member and its key pair, for a spec that seals data to it. */
+export const seededIdentity = () => {
+  const bytes = (base64: string) =>
+    Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+  return {
+    userId: SEEDED_KEY.userId,
+    keyPair: {
+      publicKey: bytes(SEEDED_KEY.publicKey),
+      privateKey: bytes(SEEDED_KEY.privateKey),
+    },
+  };
+};
+
 export async function seedEncryptionKey(
   page: Page,
   mockRequest: WorkerFixture,

@@ -52,7 +52,7 @@ The Backend work is done in `../server` by the backend team under the change of 
 
 ## 7. Integration and closing
 
-- [ ] 7.1 BLOCKED by groups 3, 4 and 6: run the existing private-room E2E suites of the client and the SDK under Docker with the settings mock carrying no recovery key. Verify: both pass with no edit of an existing spec and no regenerated screenshot; the run recorded in design.md with the date and the counts
+- [x] 7.1 BLOCKED by groups 3, 4 and 6: run the existing private-room E2E suites of the client and the SDK under Docker with the settings mock carrying no recovery key. Verify: both pass with no edit of an existing spec and no regenerated screenshot; the run recorded in design.md with the date and the counts
 - [ ] 7.2 BLOCKED by 2.1: run the client of `release/v4.1.0`, without this change, against the server branch on a stand, with and without a recovery key created through the API: upload, open, invite, create a link and re-wrap in a private room; then the client of this branch in a second browser on the same rooms, and the released client again on the files the branch client covered. Verify: the run recorded in design.md with the date, the builds and the outcome of each action
 - [ ] 7.3 Type check and tests: `pnpm exec tsc` in shared, client, sdk, doceditor, login and management; `cd packages/shared && pnpm exec vitest run services/encryption services/private-room __mocks__/handlers dialogs`; the client and sdk unit suites. Verify: all green, recorded in design.md with the date
 - [ ] 7.4 Before this change is archived: compare the main requirements this change modifies or removes with its deltas and with the deltas of every open change that names them, and report each difference. Verify: the comparison recorded in design.md

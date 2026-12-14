@@ -743,6 +743,20 @@ button: the client shows a run that writes in its existing panel of
 operations (decision 11). A room of 100 000 files takes about 30 minutes
 in Chromium.
 
+## Existing suites without a recovery key
+
+Run on 2026-12-14 under Docker, with images rebuilt from the branch at
+`37bc3b82f77` (groups 3, 4 and 6 in place), the settings mock carrying no
+recovery key as by default (`filesSettings.ts`). The client's whole suite:
+1 645 cases, 1 635 passed, 4 skipped, 4 failed under the load of the run
+(`files-list-keyboard`, `metadata-ai`, `top-row-fit`, none of them about
+private rooms) and passed when run again with `--last-failed`. Its 17
+private-room files (`private-room-*`, `private-rooms-*`, `keys-management*`,
+`encrypted-file-ui`, `key-flow-edge-cases`) hold 270 cases, all passed. The
+SDK's private suite: 54 of its 61 cases passed and the 7 marked `fixme` were
+skipped, with the 3 new cases passed beside them. No existing spec was
+edited and no screenshot was regenerated.
+
 ## Risks / Trade-offs
 
 - [A recovery key not belonging to the organization is presented at the

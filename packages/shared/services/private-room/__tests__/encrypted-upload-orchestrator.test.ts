@@ -64,6 +64,7 @@ import {
   unregisterKeyMismatchHandler,
 } from "../../encryption/tofu-store";
 import { pendingAccessStore } from "../pending-access";
+import { base64ToArrayBuffer, uuidToBytes } from "../../encryption/utils";
 
 // A member key must be a well-formed 32-byte public key to be wrapped for.
 const pk = (name: string) => btoa(name.padEnd(32, "."));
@@ -91,6 +92,14 @@ vi.mock("../../../api/files", () => ({
 
 vi.mock("../../../api/privacy", () => ({
   getRoomEncryptionKeys: vi.fn().mockResolvedValue([]),
+}));
+
+// The recovery key the browser trusts; none unless a case sets one.
+const trust = vi.hoisted(() => ({
+  key: null as { id: string; publicKey: string } | null,
+}));
+vi.mock("../../encryption/recovery-key-trust", () => ({
+  getTrustedRecoveryKey: () => trust.key,
 }));
 
 vi.mock("../../encryption/file-keys", () => ({
@@ -1525,7 +1534,7 @@ const EXPECTED_UPLOAD_REQUESTS = [
   ],
 ];
 
-describe("File operations write no entry for the recovery key", () => {
+describe("The recovery key on upload", () => {
   const RECOVERY_KEY = {
     id: "44444444-4444-4444-8444-444444444444",
     publicKey: pk("recovery"),
@@ -1543,13 +1552,13 @@ describe("File operations write no entry for the recovery key", () => {
   };
 
   /** Every call of the mocked API during one upload, in order, as plain data. */
-  const recordUpload = async (settings: object) => {
+  const recordUpload = async (settings: object, uploader = "user-1") => {
     vi.clearAllMocks();
     const filesApi = await import("../../../api/files");
     const privacyApi = await import("../../../api/privacy");
     vi.mocked(filesApi.getSettingsFiles).mockResolvedValue(settings as never);
     vi.mocked(privacyApi.getRoomEncryptionKeys).mockResolvedValue([
-      { id: "key-1", userId: "user-1", publicKey: pk("own") },
+      { id: "key-1", userId: uploader, publicKey: pk("own") },
       { id: "key-2", userId: "user-2", publicKey: pk("bob") },
     ] as never);
 
@@ -1558,7 +1567,7 @@ describe("File operations write no entry for the recovery key", () => {
       uploadIds: ["row-1"],
       folderId: 1,
       roomId: 10,
-      userId: "user-1",
+      userId: uploader,
       publicKey: pk("own"),
       publicKeyId: "key-1",
       requireIdentity: async () => makeIdentity() as never,
@@ -1591,19 +1600,131 @@ describe("File operations write no entry for the recovery key", () => {
       .map(({ name, args }) => [name, args]);
   };
 
-  it("Upload on a portal with a recovery key", async () => {
-    const withKey = await recordUpload({ recoveryKey: RECOVERY_KEY });
-    const withoutKey = await recordUpload({});
-
-    expect(withKey).toEqual(withoutKey);
-    expect(withKey).toEqual(EXPECTED_UPLOAD_REQUESTS);
-    expectNoRecoveryKey(withKey);
+  afterEach(() => {
+    trust.key = null;
   });
 
-  it("Upload without a recovery key", async () => {
-    const calls = await recordUpload({});
+  describe("Upload, creation and copy write an entry for the trusted recovery key", () => {
+    // A wrap of version 3 names its maker, a user id.
+    const UPLOADER = "11111111-1111-4111-8111-111111111111";
+    const isRecoveryWrite = ([name, args]: unknown[]) =>
+      name === "setFileEncryptionKeys" &&
+      JSON.stringify(args).includes(RECOVERY_KEY.id);
+    /** The requests of the upload, the uploader's id written as in task 1.5. */
+    const asWithoutKey = (calls: unknown[]) =>
+      JSON.parse(JSON.stringify(calls).split(UPLOADER).join("user-1"));
+    const trustKey = (publicKey = RECOVERY_KEY.publicKey) => {
+      trust.key = { id: RECOVERY_KEY.id, publicKey };
+    };
+    const results = async () =>
+      (await import("../../../api/files")).setFileEncryptionKeys;
 
-    expect(calls).toEqual(EXPECTED_UPLOAD_REQUESTS);
-    expectNoRecoveryKey(calls);
+    it("Upload with a trusted recovery key", async () => {
+      trustKey();
+      const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
+
+      const writes = calls.filter(isRecoveryWrite);
+      expect(writes).toHaveLength(1);
+      // A request of its own, right after the uploader's own entry.
+      expect(calls.indexOf(writes[0])).toBe(4);
+      const [, [fileId, entries]] = writes[0] as [
+        string,
+        [number, Array<{ userId: string; publicKeyId: string; privateKeyEnc: string }>],
+      ];
+      expect(fileId).toBe(42);
+      expect(entries).toHaveLength(1);
+      expect(entries[0].userId).toBe(RECOVERY_KEY.id);
+      expect(entries[0].publicKeyId).toBe(RECOVERY_KEY.id);
+      const wrap = new Uint8Array(base64ToArrayBuffer(entries[0].privateKeyEnc));
+      expect(wrap[4]).toBe(3);
+      expect(Array.from(wrap.slice(38, 54))).toEqual(
+        Array.from(uuidToBytes(UPLOADER)),
+      );
+      expect(asWithoutKey(calls.filter((call) => call !== writes[0]))).toEqual(
+        EXPECTED_UPLOAD_REQUESTS,
+      );
+    });
+
+    it.each([
+      ["skipped", { skippedUserIds: [RECOVERY_KEY.id], alreadyWrittenUserIds: [] }],
+      ["already stored", { skippedUserIds: [], alreadyWrittenUserIds: [RECOVERY_KEY.id] }],
+    ])("Entry skipped or already stored: %s", async (_name, answer) => {
+      trustKey();
+      vi.mocked(await results()).mockImplementation(async (_id, keys) =>
+        keys.some((key) => key.userId === RECOVERY_KEY.id)
+          ? answer
+          : { skippedUserIds: [], alreadyWrittenUserIds: [] },
+      );
+      const filesApi = await import("../../../api/files");
+      vi.mocked(filesApi.getSettingsFiles).mockResolvedValue({} as never);
+
+      const { results: rows, skippedMembers } = await orchestrateEncryptedUpload({
+        files: [makeFile("one.docx", 16)],
+        folderId: 1,
+        roomId: 10,
+        identity: makeIdentity() as never,
+        userId: UPLOADER,
+        publicKey: pk("own"),
+        publicKeyId: "key-1",
+      });
+
+      expect(rows[0].ok).toBe(true);
+      expect(rows[0].shareFailed).toBeUndefined();
+      expect(skippedMembers).toEqual([]);
+      vi.mocked(await results()).mockReset();
+      vi.mocked(await results()).mockResolvedValue(undefined as never);
+    });
+
+    it("Entry refused", async () => {
+      trustKey();
+      vi.mocked(await results()).mockImplementation(async (_id, keys) => {
+        if (keys.some((key) => key.userId === RECOVERY_KEY.id)) {
+          throw new Error("400");
+        }
+        return { skippedUserIds: [], alreadyWrittenUserIds: [] };
+      });
+
+      const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
+
+      // Sent once, refused, and the upload goes on as without the key.
+      expect(calls.filter(isRecoveryWrite)).toHaveLength(1);
+      expect(
+        asWithoutKey(calls.filter((call) => !isRecoveryWrite(call))),
+      ).toEqual(EXPECTED_UPLOAD_REQUESTS);
+      expect(calls.some(([name]) => name === "deleteFile")).toBe(false);
+      vi.mocked(await results()).mockReset();
+      vi.mocked(await results()).mockResolvedValue(undefined as never);
+    });
+
+    it("Key not trusted", async () => {
+      // The settings carry a key the browser does not trust: not pinned, or
+      // a change of it waits for the user.
+      trust.key = null;
+      const withKey = await recordUpload({ recoveryKey: RECOVERY_KEY });
+      const withoutKey = await recordUpload({});
+
+      expect(withKey).toEqual(withoutKey);
+      expect(withKey).toEqual(EXPECTED_UPLOAD_REQUESTS);
+      expectNoRecoveryKey(withKey);
+    });
+
+    it("Public key the wrap refuses", async () => {
+      // A point of small order: the key exchange refuses it.
+      trustKey(btoa("\0".repeat(32)));
+
+      const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
+
+      expect(calls.filter(isRecoveryWrite)).toEqual([]);
+      expect(asWithoutKey(calls)).toEqual(EXPECTED_UPLOAD_REQUESTS);
+    });
+  });
+
+  describe("Nothing changes on a portal without a recovery key", () => {
+    it("Upload without a recovery key", async () => {
+      const calls = await recordUpload({});
+
+      expect(calls).toEqual(EXPECTED_UPLOAD_REQUESTS);
+      expectNoRecoveryKey(calls);
+    });
   });
 });

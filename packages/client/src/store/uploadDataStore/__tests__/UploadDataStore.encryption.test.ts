@@ -117,6 +117,14 @@ vi.mock(
   },
 );
 
+// The recovery key the browser trusts; none unless a case sets one.
+const trust = vi.hoisted(() => ({
+  key: null as { id: string; publicKey: string } | null,
+}));
+vi.mock("@docspace/shared/services/encryption/recovery-key-trust", () => ({
+  getTrustedRecoveryKey: () => trust.key,
+}));
+
 const t = ((key: string) => key) as unknown as TTranslation;
 
 const userWithKeys = () => ({
@@ -1365,5 +1373,77 @@ describe("UploadDataStore — copy into another private room", () => {
     ]);
     expect(store.files[0].skippedMembers).toBeUndefined();
     expect(toastr.warning).not.toHaveBeenCalled();
+  });
+
+  // Spec: private-rooms/encryption-core, "Upload, creation and copy write an entry for the trusted recovery key"
+  it("Creation and copy: a copied file", async () => {
+    // A wrap of version 3 names its maker, a user id.
+    const COPIER = "11111111-1111-4111-8111-111111111111";
+    const RECOVERY_KEY_ID = "44444444-4444-4444-8444-444444444444";
+    const { store } = createTestUploadDataStore({
+      userStore: {
+        user: { id: COPIER, isAdmin: false },
+        encryptionKeys: [{ id: "key-1", publicKey: "pub-b64" }],
+      },
+    });
+    vi.mocked(requireUnlock).mockResolvedValue({ publicKey: "id-pub" } as never);
+    vi.mocked(sniffDse3Upload).mockResolvedValue(null);
+    vi.mocked(prepareEncryptedUpload).mockImplementation(
+      async (config) =>
+        ({
+          data: new Blob([new Uint8Array(config.file.size + 100)]),
+          encrypted: true,
+          dek: new Uint8Array(32).fill(1),
+          uploadFileName: makeOpaqueUploadName(config.file.name),
+          originalFileType: "application/octet-stream",
+          originalFileSize: config.file.size,
+          originalFileName: config.file.name,
+        }) as never,
+    );
+    serveEncryptedUpload(555, DEST_ROOM_ID);
+    vi.mocked(getRoomEncryptionKeys).mockResolvedValue([
+      memberKey(COPIER, "pub-b64"),
+    ] as never);
+    replaceAction(store, "refreshFiles");
+    replaceAction(store, "finishUploadFiles");
+    const handleUploadConflicts = vi.fn();
+    store.handleUploadConflicts = handleUploadConflicts as never;
+    trust.key = {
+      id: RECOVERY_KEY_ID,
+      publicKey: btoa("recovery".padEnd(32, ".")),
+    };
+
+    try {
+      store.startUpload(
+        [
+          tagFileForCopy(makeBrowserFile("plan.docx", 100), DEST_ROOM_ID, {
+            roomType: RoomsType.CustomRoom,
+            isPrivate: true,
+          }),
+        ],
+        makePrivateUploadTarget({
+          folderId: DEST_ROOM_ID,
+          encryptionRoomId: DEST_ROOM_ID,
+        }),
+        t,
+      );
+      store.handleFilesUpload(handleUploadConflicts.mock.calls[0][2], t);
+      await vi.waitFor(() =>
+        expect(filesApi.setFileEncryptionKeys).toHaveBeenCalledTimes(2),
+      );
+    } finally {
+      trust.key = null;
+    }
+
+    // The copier's own entry, then one entry for the recovery key alone.
+    expect(
+      vi
+        .mocked(filesApi.setFileEncryptionKeys)
+        .mock.calls.map(([fileId, keys]) => [fileId, keys.map((k) => k.userId)]),
+    ).toEqual([
+      [555, [COPIER]],
+      [555, [RECOVERY_KEY_ID]],
+    ]);
+    expect(store.files[0].error).toBeFalsy();
   });
 });

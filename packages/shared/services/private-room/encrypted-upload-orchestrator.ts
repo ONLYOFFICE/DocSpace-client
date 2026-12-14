@@ -57,6 +57,9 @@ import {
 } from "../encryption/filename-cache";
 import { decryptFileFromBlob, wipeDek } from "../encryption/file-keys";
 import { wrapDekForRecipients } from "../encryption/room-file-access";
+import { wrapDekForRecoveryKey } from "../encryption/hpke";
+import { getTrustedRecoveryKey } from "../encryption/recovery-key-trust";
+import { base64ToArrayBuffer } from "../encryption/utils";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
 import { CryptoError } from "../encryption/errors";
 import type { DSE3Header, IdentityKeyPair } from "../encryption/types";
@@ -590,6 +593,36 @@ async function removeStoredUpload(fileId: number | string): Promise<boolean> {
   }
 }
 
+/**
+ * Writes the entry of the trusted recovery key in a request of its own, so
+ * that its refusal cannot refuse the uploader's entry. Made once, with no
+ * retry; any failure is silent, since the file stays in the server's report
+ * and the pass writes the entry later.
+ * Spec: private-rooms/encryption-core, "Upload, creation and copy write an entry for the trusted recovery key"
+ */
+async function writeRecoveryKeyEntry(
+  fileId: number | string,
+  dek: Uint8Array,
+  userId: string,
+): Promise<void> {
+  const recoveryKey = getTrustedRecoveryKey();
+  if (!recoveryKey) return;
+  try {
+    const privateKeyEnc = await wrapDekForRecoveryKey({
+      dek,
+      makerUserId: userId,
+      recoveryPublicKey: new Uint8Array(base64ToArrayBuffer(recoveryKey.publicKey)),
+      recoveryKeyId: recoveryKey.id,
+      fileId: Number(fileId),
+    });
+    await setFileEncryptionKeys(fileId, [
+      { userId: recoveryKey.id, publicKeyId: recoveryKey.id, privateKeyEnc },
+    ]);
+  } catch {
+    // The pass covers the file later.
+  }
+}
+
 async function wrapDekForSelfAndRoom(args: {
   fileId: number | string;
   dek: Uint8Array;
@@ -641,6 +674,8 @@ async function wrapDekForSelfAndRoom(args: {
       ? new EncryptedUploadNotKeptError(ownEntryError)
       : new EncryptedWrapError(ownEntryError);
   }
+
+  await writeRecoveryKeyEntry(fileId, dek, userId);
 
   const fanOutToRoom = async (): Promise<TRoomShare> => {
     let readMembers: string[] = [];

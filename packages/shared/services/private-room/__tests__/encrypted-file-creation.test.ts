@@ -71,6 +71,39 @@ vi.mock("../encrypted-upload-orchestrator", () => ({
   })),
 }));
 
+// The requests a real upload of a created file makes; only the case of the
+// recovery key runs the real orchestrator.
+const writes = vi.hoisted(() => [] as Array<[unknown, Array<{ userId: string }>]>);
+vi.mock("../../../api/files", () => ({
+  startUploadSession: vi.fn(async () => ({ id: "session-1" })),
+  uploadChunkSequential: vi.fn(async () => ({ data: { id: 42 } })),
+  uploadChunkParallel: vi.fn(async () => ({ id: 0 })),
+  finalizeUploadSession: vi.fn(async () => undefined),
+  abortUploadSession: vi.fn(async () => undefined),
+  getFileEncryptionAccess: vi.fn(async () => ({ fileKeys: [] })),
+  setFileEncryptionKeys: vi.fn(
+    async (fileId: unknown, keys: Array<{ userId: string }>) => {
+      writes.push([fileId, keys]);
+      return { skippedUserIds: [], alreadyWrittenUserIds: [] };
+    },
+  ),
+  deleteFile: vi.fn(),
+  getProgress: vi.fn(),
+  getSettingsFiles: vi.fn(async () => ({})),
+}));
+vi.mock("../../../api/privacy", () => ({
+  getRoomEncryptionKeys: vi.fn(async () => []),
+}));
+vi.mock("../encrypted-name-clash", async (io) =>
+  Object.assign({}, await io(), { listDecryptedFileNames: vi.fn(async () => []) }),
+);
+const trust = vi.hoisted(() => ({
+  key: null as { id: string; publicKey: string } | null,
+}));
+vi.mock("../../encryption/recovery-key-trust", () => ({
+  getTrustedRecoveryKey: () => trust.key,
+}));
+
 function makeIdentity() {
   return {
     privateKey: {} as CryptoKey,
@@ -214,5 +247,39 @@ describe("createEncryptedFile", () => {
 
     expect(onProgress).toHaveBeenNthCalledWith(1, 50);
     expect(onProgress).toHaveBeenNthCalledWith(2, 100);
+  });
+});
+
+describe("Upload, creation and copy write an entry for the trusted recovery key", () => {
+  it("Creation and copy: a created file", async () => {
+    const actual = await vi.importActual<
+      typeof import("../encrypted-upload-orchestrator")
+    >("../encrypted-upload-orchestrator");
+    vi.mocked(orchestrateEncryptedUpload).mockImplementationOnce(
+      actual.orchestrateEncryptedUpload,
+    );
+    const { generateIdentityKeyPair } = await import("../../encryption/identity");
+    const { arrayBufferToBase64 } = await import("../../encryption/utils");
+    const identity = await generateIdentityKeyPair();
+    const RECOVERY_KEY_ID = "44444444-4444-4444-8444-444444444444";
+    trust.key = { id: RECOVERY_KEY_ID, publicKey: btoa("recovery".padEnd(32, ".")) };
+    writes.length = 0;
+
+    try {
+      await createEncryptedFile({
+        ...baseArgs(),
+        identity,
+        userId: "11111111-1111-4111-8111-111111111111",
+        publicKey: arrayBufferToBase64(identity.publicKey.buffer as ArrayBuffer),
+      });
+    } finally {
+      trust.key = null;
+    }
+
+    // The creator's own entry, then one entry for the recovery key alone.
+    expect(writes.map(([fileId, keys]) => [fileId, keys.map((k) => k.userId)])).toEqual([
+      [42, ["11111111-1111-4111-8111-111111111111"]],
+      [42, [RECOVERY_KEY_ID]],
+    ]);
   });
 });

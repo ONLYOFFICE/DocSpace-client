@@ -664,6 +664,23 @@ recorded in this file under "Measured" with the date and the builds, and
 decisions 10 and 11 and the tasks of group 6 are revised to it before
 group 6 starts.
 
+Stand, agreed with the server team on 2026-12-14 (coordination page): the
+minimum of the plan, private rooms of 1 000, 20 000 and 100 000 files with
+subfolders, 50 private rooms of one user, and several users at once.
+
+The client part is `packages/shared/services/private-room/__bench__`, which
+no product code imports. `recovery-key-pass.ts` takes the four requests of
+a page as a transport and gives the four measures: one page from the
+report to the write, with the time of each request and of opening and
+wrapping in the browser (measures 1 and 2), several runs at once
+(measure 3), and the longest time no timer could run while a page was
+wrapped (measure 4). `recovery-key-pass.measure.test.ts` runs them against
+the mocks and prints them; it is skipped unless `MEASURE` is set
+(`MEASURE=1 pnpm exec vitest run services/private-room/__bench__
+--silent=false` in `packages/shared`). The numbers of that run come from
+Node and the mocks and decide nothing; on the stand the same functions get
+the real requests of `packages/shared/api` in each browser.
+
 ## Risks / Trade-offs
 
 - [A recovery key not belonging to the organization is presented at the

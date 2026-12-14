@@ -39,7 +39,7 @@ The Backend work is done in `../server` by the backend team under the change of 
 
 ## 5. Load measurement (before the pass)
 
-- [ ] 5.1 BLOCKED by 2.3: write the client part of the measurement (design.md, "Load measurement") as a script or a bench outside the product bundle, and agree the sizes of the stand with the server team before the run. Verify: the script runs against the mocks and prints the four measures; the agreed sizes recorded in design.md
+- [x] 5.1 BLOCKED by 2.3: write the client part of the measurement (design.md, "Load measurement") as a script or a bench outside the product bundle, and agree the sizes of the stand with the server team before the run. Verify: the script runs against the mocks and prints the four measures; the agreed sizes recorded in design.md
 - [ ] 5.2 BLOCKED by 5.1, with the server team on one stand and a production build: run the measurement. Verify: design.md, "Measured", holds the date, the builds, the numbers per browser and room size, and the chosen batch size, page size, pauses, limit of entries per file and the threshold for a start by a button; design decisions 10 and 11, the `encryption-core` delta and tasks 6.1 to 6.4 revised to them; `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-coverage --strict`
 
 ## 6. Pass over existing files (blocked until the measurement)

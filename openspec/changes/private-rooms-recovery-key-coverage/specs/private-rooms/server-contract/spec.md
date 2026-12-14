@@ -194,6 +194,10 @@ The server SHALL store the file-key entry of the active recovery key only when t
 - **WHEN** a write names the id of a recovery key that does not exist or is not active
 - **THEN** that id is reported as skipped and the other entries are stored
 
+#### Scenario: Key replaced since it was read
+- **WHEN** the recovery key is replaced between the read of the files settings and a write of an entry for it
+- **THEN** no entry is stored under the former id, that id is reported as skipped and the other entries are stored; a replacement that comes after the entry was stored is refused with 409
+
 #### Scenario: Caller without create rights
 - **WHEN** a viewer of the room writes an entry for the recovery key
 - **THEN** the server answers 403 and stores nothing

@@ -827,8 +827,9 @@ Differences found:
    hand-over (`095a38daae`): a write under a key replaced since it was
    read stores nothing and names the former id among the skipped. The
    behaviour falls under the text (the former id is no active key) and
-   the mocks and the pass follow it (task 2.6); a scenario for it can be
-   added before the archive if the developer wants it named.
+   the mocks and the pass follow it (task 2.6). At the developer's word the
+   scenario "Key replaced since it was read" now names it; the contract
+   case "Key replaced during the write" of the files mock covers it.
 
 ## Risks / Trade-offs
 

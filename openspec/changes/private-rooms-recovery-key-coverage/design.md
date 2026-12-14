@@ -445,7 +445,15 @@ client path tells apart from another failure.
    above the file list is a client component next to
    `PrivateRoomLockedBlock.tsx`; the block of Keys management is added to
    `KeysManagement.tsx` and reads the fingerprint from the store, so it
-   needs no unlock.
+   needs no unlock. The hook also listens for `s:change-recovery-key-pin`,
+   which the server sends to the user's own connections after each stored
+   record (`RecoveryKeyManager.SetPinAsync` at `095a38daae`): with a key
+   and an unlocked personal key it decides again, reading the record, so a
+   decision or an accepted change made in another tab or on another device
+   applies at once rather than at the next unlock. Since a page's own write
+   comes back as the same announcement, the record is written only when it
+   would differ from the one read (key, decision, notice mark); otherwise
+   two open pages would answer each other's writes without end.
 8. **The entry for the recovery key is a request of its own after the
    uploader's own entry.** In `wrapDekForSelfAndRoom`, once `writeOwnEntry`
    succeeded and while the file key is still in memory, the orchestrator

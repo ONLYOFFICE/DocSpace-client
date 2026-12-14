@@ -124,6 +124,25 @@ The system SHALL keep the pin as a record sealed to the user's own key and store
 - **WHEN** the request for the record fails
 - **THEN** a key equal to the device's pin stays trusted for new files, no first sight is declared, and the pass over existing files does not start
 
+### Requirement: A record stored elsewhere is read again
+The system SHALL, when the server announces that the user's record of the recovery key was stored, read the record again and decide the trust of the key anew, while the page holds a recovery key and the personal key is unlocked. It SHALL write the record only when what it would write differs from the record it read.
+
+#### Scenario: Decision made in another tab or on another device
+- **WHEN** the user allows existing files elsewhere while this page is open and unlocked
+- **THEN** this page reads the record again, applies the decision, and the pass over existing files may start from it
+
+#### Scenario: Change trusted elsewhere
+- **WHEN** the user trusts a changed recovery key elsewhere while this page waits for the same change
+- **THEN** this page reads the record again and trusts the new key without its dialog
+
+#### Scenario: Announcement while locked or without a key
+- **WHEN** the announcement comes while the personal key is locked or the page holds no recovery key
+- **THEN** no request is made
+
+#### Scenario: Own write announced back
+- **WHEN** the page's own write of the record is announced to it
+- **THEN** it reads the record once more and writes nothing
+
 ### Requirement: A changed recovery key is used only after the user confirms it
 The system SHALL NOT write an entry for a recovery key that differs from the user's pin, on upload, creation, copy or in the pass, until the user accepted the change. An accepted key SHALL replace the pin and the record, and a change accepted on one device SHALL be honoured on another through the record. A refused change SHALL stay refused for the page.
 

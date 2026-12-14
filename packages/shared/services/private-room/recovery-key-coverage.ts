@@ -120,6 +120,8 @@ export async function coverRoomForRecoveryKey(
   roomId: number,
   key: SeenRecoveryKey,
   userId: string,
+  /** Called after each write with the files it covered. */
+  onCovered?: (count: number) => void,
 ): Promise<RoomCoverage> {
   const result: RoomCoverage = { covered: 0, refused: 0, failed: 0 };
   const { list: roomKeys } = await loadRoomMemberKeys(roomId);
@@ -164,11 +166,15 @@ export async function coverRoomForRecoveryKey(
     }
     if (items.length === 0) return true;
     const written = await setFileEncryptionKeysBatch(items);
+    const coveredBefore = result.covered;
     for (const item of written) {
       if (!item.error) result.covered += 1;
       else if (item.error.statusCode < 500) result.refused += 1;
       else if (lastTry) result.failed += 1;
       else notStored.push(item.fileId);
+    }
+    if (result.covered > coveredBefore) {
+      onCovered?.(result.covered - coveredBefore);
     }
     return true;
   };
@@ -269,11 +275,13 @@ export async function runRecoveryKeyPass(
       for (let i = 0; i < rooms.length; i += 1) {
         let result: RoomCoverage | null = null;
         try {
-          result = await coverRoomForRecoveryKey(rooms[i], key, userId);
+          result = await coverRoomForRecoveryKey(rooms[i], key, userId, (count) => {
+            covered += count;
+            onProgress?.({ roomsDone: i, roomsTotal: rooms.length, covered });
+          });
         } catch {
           // A room that cannot be read waits for the next run.
         }
-        covered += result?.covered ?? 0;
         onProgress?.({ roomsDone: i + 1, roomsTotal: rooms.length, covered });
         if (result?.stopped) return result.stopped;
       }

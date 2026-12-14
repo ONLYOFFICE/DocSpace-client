@@ -36,6 +36,7 @@
 import { useEffect, useRef, useState } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
+import uniqueid from "lodash/uniqueId";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
@@ -48,12 +49,21 @@ import {
   onRecoveryKeyReview,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
+import { OPERATIONS_NAME } from "@docspace/shared/constants";
+import { runRecoveryKeyPass } from "@docspace/shared/services/private-room/recovery-key-coverage";
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   userId?: string;
   /** A page of the Private section is open: its list, its archive or a private room. */
   isPrivateSection?: boolean;
+  /** The panel of operations, as the re-wrap for invited members uses it. */
+  setSecondaryProgressBarData?: (data: {
+    operation: string;
+    operationId: string;
+    percent: number;
+    completed?: boolean;
+  }) => void;
 };
 
 /**
@@ -65,9 +75,10 @@ export const RecoveryKeyTrust = ({
   activeRecoveryKey,
   userId,
   isPrivateSection,
+  setSecondaryProgressBarData,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isKeyChangePending } = useEncryption();
+  const { isKeyChangePending, isUnlocked } = useEncryption();
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(activeRecoveryKey?.id, activeRecoveryKey?.publicKey, userId);
   const fingerprint = activeRecoveryKey?.fingerprint;
@@ -140,6 +151,47 @@ export const RecoveryKeyTrust = ({
     setReviewing(false);
   };
 
+  // The pass over existing files: once per unlock and key, when the user
+  // allows, and again for a changed key the user trusted.
+  // Spec: private-rooms/encryption-core, "The client shows a pass that writes as an operation"
+  const passFor = useRef<string | null>(null);
+  const passKeyId =
+    isUnlocked &&
+    state.outcome === "trusted" &&
+    state.recordRead &&
+    state.decision === "allowed"
+      ? state.key?.id
+      : undefined;
+  useEffect(() => {
+    if (!isUnlocked) passFor.current = null;
+    if (!passKeyId || !userId || passFor.current === passKeyId) return;
+    passFor.current = passKeyId;
+    const operation = OPERATIONS_NAME.roomReencryption;
+    const operationId = uniqueid("operation_");
+    let shown = false;
+    void runRecoveryKeyPass(userId, ({ roomsDone, roomsTotal, covered }) => {
+      if (covered === 0) return;
+      shown = true;
+      setSecondaryProgressBarData?.({
+        operation,
+        operationId,
+        percent: Math.floor((roomsDone / roomsTotal) * 100),
+      });
+    })
+      // A run that failed waits for the next unlock; the server keeps the state.
+      .catch(() => undefined)
+      .finally(() => {
+        if (shown) {
+          setSecondaryProgressBarData?.({
+            operation,
+            operationId,
+            percent: 100,
+            completed: true,
+          });
+        }
+      });
+  }, [isUnlocked, passKeyId, userId, setSecondaryProgressBarData]);
+
   if (reviewing && state.outcome === "changed" && state.key) {
     return (
       <RecoveryKeyChangeDialog
@@ -169,8 +221,16 @@ export const RecoveryKeyTrust = ({
 };
 
 export default inject<TStore>(
-  ({ filesSettingsStore, userStore, treeFoldersStore, selectedFolderStore }) => ({
+  ({
+    filesSettingsStore,
+    userStore,
+    treeFoldersStore,
+    selectedFolderStore,
+    uploadDataStore,
+  }) => ({
     activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
+    setSecondaryProgressBarData:
+      uploadDataStore?.secondaryProgressDataStore?.setSecondaryProgressBarData,
     userId: userStore.user?.id ? String(userStore.user.id) : undefined,
     // The section's address, read again whenever the open folder changes.
     isPrivateSection:

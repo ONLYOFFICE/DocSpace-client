@@ -39,6 +39,13 @@ vi.mock("react-i18next", () => ({
           : key,
   }),
 }));
+// The pass itself is under test in shared; here only when it starts.
+const pass = vi.hoisted(() => ({
+  run: vi.fn(async (_userId: string, _onProgress?: unknown) => "done"),
+}));
+vi.mock("@docspace/shared/services/private-room/recovery-key-coverage", () => ({
+  runRecoveryKeyPass: pass.run,
+}));
 // The dialog names no user: nothing of the people API is called.
 const people = vi.hoisted(() => ({ getUserById: vi.fn(), getUser: vi.fn() }));
 vi.mock("@docspace/shared/api/people", () => people);
@@ -380,5 +387,179 @@ describe("Recovery-key change dialog", () => {
     );
 
     await waitFor(() => expect(changeDialog()).not.toBeNull());
+  });
+});
+
+describe("The pass over existing files starts from the trust of the client", () => {
+  const NEW_KEY = {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(9)),
+    fingerprint: "fedcba9876543210fedcba9876543210",
+  };
+  /** The device pinned KEY and the user's record names it with `decision`. */
+  const recorded = async (decision: "none" | "allowed" | "declined") => {
+    await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: KEY.id,
+      decision,
+      noticeShown: true,
+    });
+    server.value = await sealRecoveryKeyPin(
+      {
+        decision,
+        noticeShown: true,
+        writtenAt: Date.now() - 60_000,
+        keyId: KEY.id,
+        publicKey: KEY.publicKey,
+      },
+      owner(),
+    );
+  };
+  const progress = vi.fn();
+  const trust = (key = KEY, privateSection = false) => (
+    <RecoveryKeyTrust
+      activeRecoveryKey={key}
+      userId={USER_ID}
+      isPrivateSection={privateSection}
+      setSecondaryProgressBarData={progress}
+    />
+  );
+  const pause = (ms: number) =>
+    act(async () => {
+      await new Promise((done) => setTimeout(done, ms));
+    });
+
+  afterEach(() => {
+    pass.run.mockClear();
+    pass.run.mockImplementation(async () => "done");
+    progress.mockClear();
+  });
+
+  it("starts once per unlock", async () => {
+    await recorded("allowed");
+    const view = render(trust());
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+    expect(pass.run.mock.calls[0][0]).toBe(USER_ID);
+
+    view.rerender(trust());
+    encryption.isUnlocked = false;
+    view.rerender(trust());
+    encryption.isUnlocked = true;
+    view.rerender(trust());
+
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(2));
+  });
+
+  it("starts when the user allows", async () => {
+    await writeRecord(true);
+    render(trust(KEY, true));
+    await screen.findByRole("dialog", { name: "Common:RecoveryKeyCoverageTitle" });
+    expect(pass.run).not.toHaveBeenCalled();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Common:RecoveryKeyCoverageAccept" }),
+    );
+
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+  });
+
+  it("starts again with the new key a user who allowed trusts", async () => {
+    await recorded("allowed");
+    render(trust(NEW_KEY, true));
+    await screen.findByRole("dialog", { name: "Common:RecoveryKeyChangedTitle" });
+    expect(pass.run).not.toHaveBeenCalled();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Common:KeyChangedAccept" }),
+    );
+
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+    expect(getTrustState().key?.id).toBe(NEW_KEY.id);
+  });
+
+  it("never starts on a portal without a recovery key", async () => {
+    render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={null}
+        userId={USER_ID}
+        setSecondaryProgressBarData={progress}
+      />,
+    );
+    await pause(50);
+    expect(pass.run).not.toHaveBeenCalled();
+  });
+
+  it("never starts with a locked key", async () => {
+    await recorded("allowed");
+    encryption.isUnlocked = false;
+    render(trust());
+    await pause(50);
+    expect(pass.run).not.toHaveBeenCalled();
+  });
+
+  it.each([["none"], ["declined"]] as const)(
+    "never starts without the decision: %s",
+    async (decision) => {
+      await recorded(decision);
+      render(trust());
+      await waitFor(() => expect(getTrustState().recordRead).toBe(true));
+      await pause(20);
+      expect(pass.run).not.toHaveBeenCalled();
+    },
+  );
+
+  it("never starts while a change waits", async () => {
+    await recorded("allowed");
+    render(trust(NEW_KEY));
+    await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
+    await pause(20);
+    expect(pass.run).not.toHaveBeenCalled();
+  });
+
+  describe("The client shows a pass that writes as an operation", () => {
+    it("Pass with files to write", async () => {
+      pass.run.mockImplementation(async (_userId, onProgress) => {
+        const report = onProgress as (p: object) => void;
+        report({ roomsDone: 0, roomsTotal: 2, covered: 200 });
+        report({ roomsDone: 1, roomsTotal: 2, covered: 250 });
+        return "done";
+      });
+      await recorded("allowed");
+      render(trust());
+
+      await waitFor(() => expect(progress).toHaveBeenCalledTimes(3));
+      const calls = progress.mock.calls.map(
+        ([data]) =>
+          data as {
+            operation: string;
+            operationId: string;
+            percent: number;
+            completed?: boolean;
+          },
+      );
+      expect(calls.map((c) => [c.operation, c.percent, !!c.completed])).toEqual([
+        ["roomReencryption", 0, false],
+        ["roomReencryption", 50, false],
+        ["roomReencryption", 100, true],
+      ]);
+      expect(new Set(calls.map((c) => c.operationId)).size).toBe(1);
+    });
+
+    it("Nothing to write", async () => {
+      pass.run.mockImplementation(async (_userId, onProgress) => {
+        (onProgress as (p: object) => void)({
+          roomsDone: 2,
+          roomsTotal: 2,
+          covered: 0,
+        });
+        return "done";
+      });
+      await recorded("allowed");
+      render(trust());
+
+      await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+      await pause(20);
+      expect(progress).not.toHaveBeenCalled();
+    });
   });
 });

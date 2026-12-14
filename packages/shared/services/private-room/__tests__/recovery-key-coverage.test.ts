@@ -102,6 +102,18 @@ const ownEntry = async (fileId: number) => {
   return entry;
 };
 
+/** Only the first file of each batch holds an own entry: fewer ciphers to run. */
+const ownEntryPerBatch = () =>
+  env.readOwn.mockImplementation(async (fileIds: number[]) =>
+    Promise.all(
+      fileIds.map(async (fileId) =>
+        fileId % COVERAGE_BATCH_SIZE === 1
+          ? { fileId, fileKeys: await ownEntry(fileId) }
+          : { fileId },
+      ),
+    ),
+  );
+
 /** The report names `ids`, in pages from the cursor it is given. */
 const reportNames = (ids: number[]) =>
   env.report.mockImplementation(async (_room, after: number, count: number) => {
@@ -220,6 +232,7 @@ describe("Existing files are covered by a pass in the background", () => {
   it("Interrupted pass", async () => {
     const ids = Array.from({ length: 2 * COVERAGE_BATCH_SIZE }, (_, i) => i + 1);
     reportNames(ids);
+    ownEntryPerBatch();
     env.getCached.mockReturnValueOnce(alice).mockReturnValue(null);
     const stored = JSON.stringify(Object.entries(localStorage));
 
@@ -233,7 +246,7 @@ describe("Existing files are covered by a pass in the background", () => {
     await run();
     expect(env.report.mock.calls[0]).toEqual([ROOM_ID, 0, 1000]);
     expect(JSON.stringify(Object.entries(localStorage))).toBe(stored);
-  }, 30_000);
+  });
 
   it("Recovery key changes during the pass", async () => {
     reportNames([1, 2]);
@@ -246,6 +259,7 @@ describe("Existing files are covered by a pass in the background", () => {
   it("requests of a batch: one read and one write; a page of 1 000 ids makes five batches", async () => {
     const ids = Array.from({ length: 1000 }, (_, i) => i + 1);
     reportNames(ids);
+    ownEntryPerBatch();
 
     await run();
 
@@ -257,8 +271,11 @@ describe("Existing files are covered by a pass in the background", () => {
       "read", "write",
       "read", "write",
     ]);
-    expect(writtenIds().map((batch) => batch.length)).toEqual([200, 200, 200, 200, 200]);
-  }, 60_000);
+    expect(
+      env.readOwn.mock.calls.map(([fileIds]) => (fileIds as number[]).length),
+    ).toEqual([200, 200, 200, 200, 200]);
+    expect(writtenIds()).toEqual([[1], [201], [401], [601], [801]]);
+  });
 });
 
 describe("The pass does not rewrite entries issued by the organization", () => {
@@ -410,6 +427,20 @@ describe("The loop over rooms", () => {
 
       expect(await runRecoveryKeyPass(ALICE)).toBe("done");
       expect(env.rooms).toHaveBeenCalledTimes(2);
+    });
+
+    it("reports the files covered after each write and each room", async () => {
+      roomsWith({ 10: [1, 2], 20: [3] });
+      const progress = vi.fn();
+
+      await runRecoveryKeyPass(ALICE, progress);
+
+      expect(progress.mock.calls.map(([p]) => p)).toEqual([
+        { roomsDone: 0, roomsTotal: 2, covered: 2 },
+        { roomsDone: 1, roomsTotal: 2, covered: 2 },
+        { roomsDone: 1, roomsTotal: 2, covered: 3 },
+        { roomsDone: 2, roomsTotal: 2, covered: 3 },
+      ]);
     });
 
     it("Browser without a lock shared by tabs", async () => {

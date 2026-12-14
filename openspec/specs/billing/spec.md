@@ -65,6 +65,17 @@ their email otherwise. When the payer has left, the owner SHALL be offered the p
 - **WHEN** an administrator who is not the payer opens the tariff plan
 - **THEN** the warning is shown and the plan button is disabled
 
+### Requirement: Handing billing over
+
+On the payment method page the owner and the payer SHALL read that billing is handed over by changing the customer
+email in the provider's portal to the email of another full admin, and that the wallet, the card and the plan stay;
+other administrators SHALL get neither that line nor the link to the portal.
+
+#### Scenario: Payer on the payment method page
+
+- **WHEN** the payer opens the payment method page
+- **THEN** their card is marked as their own, with a link to the provider's portal and the line on handing billing over
+
 ### Requirement: Unlinked or expired card
 
 When the linked card is unlinked or expired, the payer SHALL be offered to link a new one, from the tariff plan and

@@ -115,6 +115,9 @@ const SkillForm = ({
 
   const skillName = toSkillName(name);
   const isValidName = skillName !== "";
+  // The expand button sits in the editor's corner; expanded, the dialog's
+  // header collapses the editor instead.
+  const withExpand = !isExpanded && !isLoading && !!onExpand;
 
   const onFormat = (action: TMarkdownAction) => {
     const view = editorRef.current;
@@ -194,7 +197,11 @@ const SkillForm = ({
                 onChange={onBodyChange}
                 minHeight="0"
                 height="100%"
-                className={styles.editorFill}
+                className={
+                  withExpand
+                    ? `${styles.editorFill} ${styles.editorWithExpand}`
+                    : styles.editorFill
+                }
                 withLineNumbers={false}
                 onCreateEditor={(view) => {
                   editorRef.current = view;
@@ -202,7 +209,7 @@ const SkillForm = ({
               />
             </React.Suspense>
           )}
-          {isExpanded || isLoading || !onExpand ? null : (
+          {withExpand ? (
             <IconButton
               className={styles.expandButton}
               iconNode={<ExpandIcon />}
@@ -212,7 +219,7 @@ const SkillForm = ({
               onClick={onExpand}
               dataTestId="edit-skill-expand"
             />
-          )}
+          ) : null}
         </div>
       </div>
     </div>

@@ -1,0 +1,93 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { useEncryption } from "../context/encryption";
+import {
+  getRecoveryKeyTrustState,
+  markRecoveryKeyNoticeShown,
+  resetRecoveryKeyTrust,
+  resolveRecoveryKeyTrust,
+} from "../services/encryption/recovery-key-trust";
+
+/**
+ * Decides the trust of the recovery key of the page's settings while the
+ * personal key is unlocked, and keeps the trust module's state for the page.
+ * The client shows what the state asks for; the SDK passes `silent`.
+ */
+export function useRecoveryKeyTrust(
+  keyId: string | undefined,
+  publicKey: string | undefined,
+  userId: string | undefined,
+  silent = false,
+) {
+  const { isUnlocked, getIdentity } = useEncryption();
+  // Read when needed: a new function each render must not decide again.
+  const identityRef = useRef(getIdentity);
+  identityRef.current = getIdentity;
+  const [state, setState] = useState(getRecoveryKeyTrustState);
+
+  // Another user on the page starts from nothing.
+  useEffect(() => {
+    resetRecoveryKeyTrust();
+    setState(getRecoveryKeyTrustState());
+  }, [userId]);
+
+  useEffect(() => {
+    const keyPair = isUnlocked ? identityRef.current() : null;
+    if (!keyId || !publicKey || !userId || !keyPair) return undefined;
+    let cancelled = false;
+    void resolveRecoveryKeyTrust(
+      { id: keyId, publicKey },
+      { userId, keyPair },
+      silent,
+    ).then((next) => {
+      if (!cancelled) setState(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [keyId, publicKey, userId, isUnlocked, silent]);
+
+  const markNoticeShown = useCallback(async () => {
+    const keyPair = identityRef.current();
+    if (!userId || !keyPair) return;
+    await markRecoveryKeyNoticeShown({ userId, keyPair });
+    setState(getRecoveryKeyTrustState());
+  }, [userId]);
+
+  return { state, markNoticeShown };
+}

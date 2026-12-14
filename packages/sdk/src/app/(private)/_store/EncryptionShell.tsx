@@ -46,6 +46,7 @@ import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
 
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
 
@@ -85,6 +86,21 @@ export const PassphraseDialogAdapter: React.FC<PassphraseDialogProps> = ({
   );
 };
 
+// Spec: private-rooms/sdk-surface, "SDK shows nothing about the recovery key"
+/** Trust of the recovery key in the SDK: decided as in the client, shown nowhere. */
+export const RecoveryKeyTrustEffect = observer(() => {
+  const identityStore = useEncryptionIdentityStore();
+  const recoveryKey = useFilesSettingsStore()?.filesSettings?.recoveryKey;
+  const active = recoveryKey?.state === "active" ? recoveryKey : undefined;
+  useRecoveryKeyTrust(
+    active?.id,
+    active?.publicKey,
+    identityStore.ownerId ?? undefined,
+    true,
+  );
+  return null;
+});
+
 type EncryptionShellProps = { children: React.ReactNode };
 
 const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
@@ -115,6 +131,7 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
       <FilenameRecoveryEffect />
       <BackfillEncryptedRoomEffect />
       <PostUnlockGateResetEffect />
+      <RecoveryKeyTrustEffect />
       <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
         <DisclosureBanner />
         {children}

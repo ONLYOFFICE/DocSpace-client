@@ -2156,6 +2156,7 @@
   "ReconnectStorage": "Reconnect storage",
   "RecoverDescribeYourProblemPlaceholder": "Describe your problem",
   "RecoverTitle": "Access recovery",
+  "RecoveryKeyFirstSeenNotice": "Your organization uses a recovery key for encrypted rooms. Files you add from now on can also be opened by whoever holds that key. Key fingerprint: {{fingerprint}}",
   "RecoveryFileNotSelected": "Recovery error. Recovery file not selected.",
   "RecoveryKitFooter": "Generated on your device. It was never sent to {{organizationName}} {{productName}} servers.",
   "RecoveryKitHowText": "On any device, open the encryption key settings, choose “{{action}}”, and enter these {{wordCount}} words in order.",

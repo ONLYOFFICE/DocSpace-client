@@ -70,6 +70,8 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 }));
 vi.mock("@docspace/shared/api/privacy", () => ({
   getEncryptionKeys: vi.fn(),
+  getRecoveryKeyPin: vi.fn(),
+  setRecoveryKeyPin: vi.fn(),
 }));
 vi.mock("@docspace/shared/hooks/useDeviceRecordPruning", () => ({
   useDeviceRecordPruning: vi.fn(),
@@ -467,5 +469,37 @@ describe("Texts about who can open the files have a wording for a portal with a 
     expect(
       flagWith({ id: "rk", publicKey: "pub", fingerprint: "ab" }),
     ).toBe(true);
+  });
+});
+
+describe("First sight of the recovery key is announced once: the wrapper on a portal without a recovery key", () => {
+  it("renders nothing about the recovery key and requests nothing", async () => {
+    const { getRecoveryKeyPin, setRecoveryKeyPin } = await import(
+      "@docspace/shared/api/privacy"
+    );
+    render(
+      <Provider
+        userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
+        filesSettingsStore={{ activeRecoveryKey: null }}
+      >
+        <EncryptionProviderWrapper />
+      </Provider>,
+    );
+    const children = encryption.providerProps?.children as React.ReactNode;
+
+    const { container } = render(
+      <Provider
+        userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
+        filesSettingsStore={{ activeRecoveryKey: null }}
+        selectedFolderStore={PRIVATE_FOLDER}
+      >
+        {children}
+      </Provider>,
+    );
+    await act(async () => {});
+
+    expect(container).toBeEmptyDOMElement();
+    expect(getRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
   });
 });

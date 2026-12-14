@@ -44,6 +44,7 @@ const frame = vi.hoisted(() => ({
   src: "https://portal.example.com" as string | undefined,
   forgot: null as null | (() => void),
   pruning: vi.fn(),
+  keyPair: null as unknown,
   identity: {
     ownerId: "user-1" as string | null,
     keys: null as Array<{ publicKey: string }> | null,
@@ -60,6 +61,25 @@ vi.mock("@docspace/shared/hooks/useDeviceRecordPruning", () => ({
 // The provider and its shell effects are not under test here.
 vi.mock("@docspace/shared/context/encryption", () => ({
   EncryptionProvider: vi.fn(() => null),
+  useEncryption: () => ({
+    isUnlocked: true,
+    getIdentity: () => frame.keyPair,
+  }),
+}));
+
+const pinServer = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const pinRequests = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn() }));
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRecoveryKeyPin: vi.fn(async () => {
+    pinRequests.read();
+    return pinServer.value === undefined ? {} : { value: pinServer.value };
+  }),
+  setRecoveryKeyPin: vi.fn(async (value: string) => {
+    pinRequests.write();
+    pinServer.value = value;
+    return { value };
+  }),
 }));
 
 vi.mock("./EncryptionIdentityStore", () => ({
@@ -94,7 +114,25 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { EncryptionProvider } from "@docspace/shared/context/encryption";
 
-import { EncryptionShell, PassphraseDialogAdapter } from "./EncryptionShell";
+import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
+import { openRecoveryKeyPin } from "@docspace/shared/services/encryption/recovery-key-pin";
+import {
+  RECOVERY_KEY_PIN_NAME,
+  resetRecoveryKeyTrust,
+} from "@docspace/shared/services/encryption/recovery-key-trust";
+import {
+  getTofuStore,
+  resetTofuStores,
+} from "@docspace/shared/services/encryption/tofu-store";
+import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
+
+import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
+
+import {
+  EncryptionShell,
+  PassphraseDialogAdapter,
+  RecoveryKeyTrustEffect,
+} from "./EncryptionShell";
 
 describe("EncryptionShell passphrase dialog", () => {
   let root: Root | null = null;
@@ -209,5 +247,91 @@ describe("Other tabs read the key list again after a key change", () => {
     act(() => props.onKeysChanged());
 
     expect(order).toEqual(["set:unknown", "read"]);
+  });
+});
+
+describe("SDK shows nothing about the recovery key", () => {
+  const KEY_A = {
+    id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(1)),
+    state: "active",
+  };
+  const KEY_B = {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(2)),
+    state: "active",
+  };
+  let root: Root | null = null;
+  let container: HTMLElement;
+
+  const renderWith = async (recoveryKey?: typeof KEY_A) => {
+    container = document.createElement("div");
+    root = createRoot(container);
+    const store = { filesSettings: recoveryKey ? { recoveryKey } : {} };
+    await act(async () => {
+      root?.render(
+        <FilesSettingsStoreContext.Provider value={store as never}>
+          <RecoveryKeyTrustEffect />
+        </FilesSettingsStoreContext.Provider>,
+      );
+    });
+    // Let the decision settle: pin store, record and its sealing.
+    for (let i = 0; i < 20; i++) {
+      await act(async () => {
+        await new Promise((done) => setTimeout(done, 5));
+      });
+    }
+  };
+
+  beforeEach(async () => {
+    frame.keyPair ??= await generateIdentityKeyPair();
+    frame.identity.ownerId = "11111111-1111-4111-8111-111111111111";
+  });
+
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+    resetRecoveryKeyTrust();
+    resetTofuStores();
+    pinServer.value = undefined;
+    pinRequests.read.mockClear();
+    pinRequests.write.mockClear();
+    vi.mocked(toastr.info).mockClear();
+  });
+
+  it("First sight in the SDK", async () => {
+    await renderWith(KEY_A);
+
+    expect(container.innerHTML).toBe("");
+    expect(toastr.info).not.toHaveBeenCalled();
+    const record = await openRecoveryKeyPin(pinServer.value!, {
+      userId: frame.identity.ownerId!,
+      keyPair: frame.keyPair as never,
+    });
+    expect(record).toMatchObject({ keyId: KEY_A.id, noticeShown: false });
+    expect(
+      await getTofuStore(frame.identity.ownerId!).readRecordOf(RECOVERY_KEY_PIN_NAME),
+    ).not.toBeNull();
+  });
+
+  it("Changed key met in the SDK", async () => {
+    await getTofuStore(frame.identity.ownerId!).checkKey(
+      RECOVERY_KEY_PIN_NAME,
+      KEY_A.publicKey,
+    );
+
+    await renderWith(KEY_B);
+
+    expect(container.innerHTML).toBe("");
+    expect(toastr.info).not.toHaveBeenCalled();
+    expect(pinRequests.write).not.toHaveBeenCalled();
+  });
+
+  it("SDK on a portal without a recovery key", async () => {
+    await renderWith();
+
+    expect(container.innerHTML).toBe("");
+    expect(pinRequests.read).not.toHaveBeenCalled();
+    expect(pinRequests.write).not.toHaveBeenCalled();
   });
 });

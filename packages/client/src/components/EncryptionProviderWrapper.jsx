@@ -58,6 +58,7 @@ import {
 } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import RecoveryKeyTrust from "./RecoveryKeyTrust";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -324,6 +325,7 @@ const EncryptionProviderWrapper = observer(
       <RoomUnlockEffect />
       <DeviceSetupHintEffect />
       <GhostStateToastEffect />
+      <RecoveryKeyTrust />
       <HasRecoveryKeyContext.Provider
         value={!!filesSettingsStore?.activeRecoveryKey}
       >

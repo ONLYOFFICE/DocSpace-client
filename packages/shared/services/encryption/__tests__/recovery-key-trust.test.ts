@@ -468,3 +468,24 @@ describe("The pin store keeps what the device remembers", () => {
   });
 });
 
+
+describe("An announced recovery key the settings do not show yet is read again", () => {
+  it("keeps the decision on the latest key when an earlier one finishes later", async () => {
+    let release: () => void = () => {};
+    getRecoveryKeyPin.mockImplementationOnce(
+      () =>
+        new Promise((done) => {
+          release = () => done({});
+        }),
+    );
+
+    const earlier = resolveFor(KEY_A);
+    await new Promise((done) => setTimeout(done, 0));
+    await resolveFor(KEY_B);
+    release();
+    await earlier;
+
+    expect(getRecoveryKeyTrustState().key).toEqual(KEY_B);
+    expect(getTrustedRecoveryKey()).toEqual(KEY_B);
+  });
+});

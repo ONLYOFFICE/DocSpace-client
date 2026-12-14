@@ -311,3 +311,20 @@ describe("Pin store on IndexedDB", () => {
     });
   });
 });
+
+describe("TofuStore extras of the recovery key pin in IndexedDB", () => {
+  useFreshIndexedDb();
+
+  it("keeps the extras with the keys and every key with the extras", async () => {
+    const store = getTofuStore("me");
+    await store.checkKey(PEER, KEY_A);
+
+    expect(await store.setExtras(PEER, { keyId: "k", decision: "allowed" })).toBe(true);
+    await store.acceptKey(PEER, KEY_B);
+
+    const record = await store.readRecordOf(PEER);
+    expect(record?.extras).toEqual({ keyId: "k", decision: "allowed" });
+    expect(record?.keys.map((k) => k.publicKey)).toEqual([KEY_A, KEY_B]);
+    expect(await store.setExtras("nobody", { noticeShown: true })).toBe(false);
+  });
+});

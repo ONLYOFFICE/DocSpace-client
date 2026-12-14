@@ -48,9 +48,21 @@ export type TofuKeyEntry = {
   source: TofuKeySource;
 };
 
+/**
+ * What a device remembers next to its pin of the portal's recovery key: the
+ * id of the key and the last decision and notice mark it opened or wrote.
+ */
+export type TofuRecordExtras = {
+  keyId?: string;
+  decision?: "none" | "allowed" | "declined";
+  noticeShown?: boolean;
+};
+
 export type TofuRecord = {
   userId: string;
   keys: TofuKeyEntry[];
+  /** Kept by every writer of the record; only the pin of the recovery key has them. */
+  extras?: TofuRecordExtras;
 };
 
 type LegacyTofuRecordV1 = {
@@ -501,6 +513,44 @@ export class TofuStore {
           );
         };
         tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  /** The whole record: null without one, undefined when it cannot be read. */
+  async readRecordOf(userId: string): Promise<TofuRecord | null | undefined> {
+    const record = await this.readRecord(userId);
+    return record === UNREADABLE ? undefined : record;
+  }
+
+  /** Replaces the extras of a stored record; false when there is none or the write failed. */
+  async setExtras(userId: string, extras: TofuRecordExtras): Promise<boolean> {
+    const db = await this.openDB();
+    if (db === NOT_OPEN) return false;
+    if (!db) {
+      const memory = this.getMemoryStore();
+      const existing = normalizeRecord(memory.get(userId));
+      if (existing) memory.set(userId, { ...existing, extras });
+      return !!existing;
+    }
+    // One readwrite transaction, so a key another tab adds meanwhile stays.
+    return new Promise<boolean>((resolve) => {
+      let found = false;
+      try {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get(userId);
+        req.onsuccess = () => {
+          const existing = normalizeRecord(req.result);
+          if (!existing) return;
+          found = true;
+          store.put({ ...existing, extras });
+        };
+        tx.oncomplete = () => resolve(found);
         tx.onerror = () => resolve(false);
         tx.onabort = () => resolve(false);
       } catch {

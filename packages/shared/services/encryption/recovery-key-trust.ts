@@ -1,0 +1,348 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+// Spec: encryption-core, "The recovery key is pinned per user under a constant name".
+
+import { getRecoveryKeyPin, setRecoveryKeyPin } from "../../api/privacy";
+import {
+  openRecoveryKeyPin,
+  type PinOwner,
+  type RecoveryKeyDecision,
+  type RecoveryKeyPin,
+  sealRecoveryKeyPin,
+} from "./recovery-key-pin";
+import { getTofuStore, keysEqual, type TofuRecord } from "./tofu-store";
+
+/** The name of the pin in the peer-pin store: no UUID, so never a user's id. */
+export const RECOVERY_KEY_PIN_NAME = "portal-recovery-key";
+
+export type RecoveryKeyTrustOutcome =
+  | "none"
+  | "first-sight"
+  | "trusted"
+  | "changed"
+  | "unavailable";
+
+/** The active recovery key of the files settings. */
+export type SeenRecoveryKey = { id: string; publicKey: string };
+
+/** The device's pin: null without one, "unreadable" when the store fails. */
+export type DevicePin =
+  | { publicKey: string; keyId?: string; lastSeenAt: number }
+  | null
+  | "unreadable";
+
+/** The opened record: null when there is none or it does not open, "unreadable" when the read failed. */
+export type OpenedRecord = RecoveryKeyPin | null | "unreadable";
+
+export type TrustDecision = {
+  outcome: RecoveryKeyTrustOutcome;
+  /** What to do with the pin: make it, accept the key, or mark it seen. */
+  pinAction: "first-seen" | "accept" | "seen" | null;
+  /** Where the decision about existing files and the notice mark come from. */
+  from: "record" | "device" | "none";
+};
+
+const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>
+  pin !== null &&
+  pin !== "unreadable" &&
+  keysEqual(pin.publicKey, key.publicKey) &&
+  (pin.keyId === undefined || pin.keyId === key.id);
+
+const recordNames = (record: OpenedRecord, key: SeenRecoveryKey) =>
+  record !== null &&
+  record !== "unreadable" &&
+  record.keyId === key.id &&
+  keysEqual(record.publicKey, key.publicKey);
+
+/** The table of design decision 4: the published key, the device's pin and the opened record. */
+export function decideRecoveryKeyTrust(
+  key: SeenRecoveryKey | null,
+  pin: DevicePin,
+  record: OpenedRecord,
+): TrustDecision {
+  const none = (outcome: RecoveryKeyTrustOutcome): TrustDecision => ({
+    outcome,
+    pinAction: null,
+    from: "none",
+  });
+  if (!key) return none("none");
+  if (pin === "unreadable") return none("unavailable");
+  if (record === "unreadable") {
+    return pinMatches(pin, key)
+      ? { outcome: "trusted", pinAction: "seen", from: "device" }
+      : none("unavailable");
+  }
+  if (pin === null) {
+    if (record === null) {
+      return { outcome: "first-sight", pinAction: "first-seen", from: "none" };
+    }
+    return recordNames(record, key)
+      ? { outcome: "trusted", pinAction: "accept", from: "record" }
+      : none("changed");
+  }
+  if (pinMatches(pin, key)) {
+    return {
+      outcome: "trusted",
+      pinAction: "seen",
+      from: recordNames(record, key) ? "record" : "device",
+    };
+  }
+  return recordNames(record, key) &&
+    (record as RecoveryKeyPin).writtenAt > pin.lastSeenAt
+    ? { outcome: "trusted", pinAction: "accept", from: "record" }
+    : none("changed");
+}
+
+export type RecoveryKeyTrustState = {
+  outcome: RecoveryKeyTrustOutcome;
+  key: SeenRecoveryKey | null;
+  decision: RecoveryKeyDecision;
+  noticeShown: boolean;
+  /** The record could be read: without it no pass starts. */
+  recordRead: boolean;
+  /** What the interface should do; all false in the silent mode of the SDK. */
+  showNotice: boolean;
+  askDecision: boolean;
+  raiseChangeDialog: boolean;
+};
+
+const EMPTY: RecoveryKeyTrustState = {
+  outcome: "none",
+  key: null,
+  decision: "none",
+  noticeShown: false,
+  recordRead: false,
+  showNotice: false,
+  askDecision: false,
+  raiseChangeDialog: false,
+};
+
+let state: RecoveryKeyTrustState = EMPTY;
+// The record opened for a changed key, kept for its acceptance.
+let openedForChange: RecoveryKeyPin | null = null;
+// A change refused stays refused for the page.
+let refusedKeyId: string | null = null;
+
+/** The key upload and the pass may wrap for: only a trusted one. */
+export function getTrustedRecoveryKey(): SeenRecoveryKey | null {
+  return state.outcome === "trusted" ? state.key : null;
+}
+
+export function getRecoveryKeyTrustState(): RecoveryKeyTrustState {
+  return state;
+}
+
+/** Forgets the state of the page, as a reload does. */
+export function resetRecoveryKeyTrust(): void {
+  state = EMPTY;
+  openedForChange = null;
+  refusedKeyId = null;
+}
+
+const pinStore = (owner: PinOwner) => getTofuStore(owner.userId);
+
+const devicePinOf = (record: TofuRecord | null | undefined): DevicePin => {
+  if (record === undefined) return "unreadable";
+  if (record === null) return null;
+  let latest = record.keys[0];
+  for (const entry of record.keys) {
+    if (entry.lastSeenAt >= latest.lastSeenAt) latest = entry;
+  }
+  return {
+    publicKey: latest.publicKey,
+    keyId: record.extras?.keyId,
+    lastSeenAt: latest.lastSeenAt,
+  };
+};
+
+async function readRecord(owner: PinOwner): Promise<OpenedRecord> {
+  try {
+    const { value } = await getRecoveryKeyPin();
+    return value ? await openRecoveryKeyPin(value, owner) : null;
+  } catch {
+    return "unreadable";
+  }
+}
+
+/** Seals and stores the record and what the device remembers; false when either fails. */
+async function remember(
+  owner: PinOwner,
+  key: SeenRecoveryKey,
+  decision: RecoveryKeyDecision,
+  noticeShown: boolean,
+): Promise<boolean> {
+  const stored = await pinStore(owner).setExtras(RECOVERY_KEY_PIN_NAME, {
+    keyId: key.id,
+    decision,
+    noticeShown,
+  });
+  try {
+    await setRecoveryKeyPin(
+      await sealRecoveryKeyPin(
+        { decision, noticeShown, writtenAt: Date.now(), keyId: key.id, publicKey: key.publicKey },
+        owner,
+      ),
+    );
+  } catch {
+    // The record is written again the next time the key is seen.
+  }
+  return stored;
+}
+
+function settle(
+  outcome: RecoveryKeyTrustOutcome,
+  key: SeenRecoveryKey | null,
+  decision: RecoveryKeyDecision,
+  noticeShown: boolean,
+  recordRead: boolean,
+  silent: boolean,
+): RecoveryKeyTrustState {
+  const trusted = outcome === "trusted";
+  state = {
+    outcome,
+    key,
+    decision,
+    noticeShown,
+    recordRead,
+    showNotice: !silent && trusted && !noticeShown,
+    askDecision: !silent && trusted && recordRead && decision === "none",
+    raiseChangeDialog:
+      !silent && outcome === "changed" && key !== null && key.id !== refusedKeyId,
+  };
+  return state;
+}
+
+/**
+ * Decides the trust of the recovery key of the settings and makes the pin
+ * and the record agree with it. Nothing is requested without a key or
+ * without the unlocked personal key (`owner` null). The SDK passes `silent`.
+ */
+export async function resolveRecoveryKeyTrust(
+  key: SeenRecoveryKey | null,
+  owner: PinOwner | null,
+  silent = false,
+): Promise<RecoveryKeyTrustState> {
+  if (!key || !owner) return settle("none", null, "none", false, false, silent);
+
+  const stored = await pinStore(owner).readRecordOf(RECOVERY_KEY_PIN_NAME);
+  const pin = devicePinOf(stored);
+  if (pin === "unreadable") {
+    return settle("unavailable", key, "none", false, false, silent);
+  }
+  const record = await readRecord(owner);
+  const decided = decideRecoveryKeyTrust(key, pin, record);
+  const device = stored?.extras;
+  const opened = record === "unreadable" ? null : record;
+
+  if (decided.outcome === "changed") {
+    openedForChange = opened;
+    return settle("changed", key, device?.decision ?? "none", true, record !== "unreadable", silent);
+  }
+  if (decided.outcome !== "trusted" && decided.outcome !== "first-sight") {
+    return settle(decided.outcome, key, "none", false, false, silent);
+  }
+
+  const tofu = pinStore(owner);
+  if (decided.pinAction === "first-seen") {
+    const result = await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    if (result.kind !== "first-seen" && result.kind !== "match") {
+      return settle("unavailable", key, "none", false, false, silent);
+    }
+  } else if (decided.pinAction === "accept") {
+    if (!(await tofu.acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
+      return settle("unavailable", key, "none", false, false, silent);
+    }
+  } else {
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+  }
+
+  const decision =
+    decided.from === "record"
+      ? opened!.decision
+      : decided.from === "device"
+        ? (device?.decision ?? "none")
+        : "none";
+  const noticeShown =
+    decided.from === "record"
+      ? opened!.noticeShown
+      : decided.from === "device"
+        ? !!device?.noticeShown
+        : false;
+  const recordRead = record !== "unreadable";
+  // A record that could not be read is not overwritten: a newer one may stand.
+  if (recordRead && !(await remember(owner, key, decision, noticeShown))) {
+    return settle("unavailable", key, "none", false, false, silent);
+  }
+  // A key pinned at first sight is trusted from then on.
+  return settle("trusted", key, decision, noticeShown, recordRead, silent);
+}
+
+/** The client showed the first-sight notice. */
+export async function markRecoveryKeyNoticeShown(owner: PinOwner) {
+  if (state.outcome !== "trusted" || !state.key) return;
+  await remember(owner, state.key, state.decision, true);
+  settle("trusted", state.key, state.decision, true, state.recordRead, false);
+}
+
+/** The user's decision about the files made before. */
+export async function setRecoveryKeyDecision(
+  owner: PinOwner,
+  decision: Exclude<RecoveryKeyDecision, "none">,
+) {
+  if (state.outcome !== "trusted" || !state.key) return;
+  await remember(owner, state.key, decision, state.noticeShown);
+  settle("trusted", state.key, decision, state.noticeShown, state.recordRead, false);
+}
+
+/** The user trusts the changed key: it is pinned, and the decision carries over. */
+export async function acceptChangedRecoveryKey(owner: PinOwner) {
+  if (state.outcome !== "changed" || !state.key) return state;
+  const key = state.key;
+  if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
+    return settle("unavailable", key, "none", false, false, false);
+  }
+  const decision = openedForChange?.decision ?? state.decision;
+  openedForChange = null;
+  await remember(owner, key, decision, true);
+  return settle("trusted", key, decision, true, true, false);
+}
+
+/** The user refuses the changed key: nothing is written, and the page does not ask again. */
+export function refuseChangedRecoveryKey() {
+  if (state.outcome !== "changed" || !state.key) return state;
+  refusedKeyId = state.key.id;
+  return settle("changed", state.key, state.decision, true, state.recordRead, false);
+}

@@ -1,0 +1,470 @@
+// (c) Copyright Ascensio System SIA 2009-2026
+// SPDX-License-Identifier: AGPL-3.0-only
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+const server = vi.hoisted(() => ({ value: undefined as string | undefined, fails: false }));
+const getRecoveryKeyPin = vi.hoisted(() =>
+  vi.fn(async () => {
+    if (server.fails) throw new Error("Network Error");
+    return server.value === undefined ? {} : { value: server.value };
+  }),
+);
+const setRecoveryKeyPin = vi.hoisted(() =>
+  vi.fn(async (value: string) => {
+    server.value = value;
+    return { value };
+  }),
+);
+vi.mock("../../../api/privacy", () => ({ getRecoveryKeyPin, setRecoveryKeyPin }));
+
+import { generateIdentityKeyPair } from "../identity";
+import {
+  openRecoveryKeyPin,
+  type PinOwner,
+  type RecoveryKeyPin,
+  sealRecoveryKeyPin,
+} from "../recovery-key-pin";
+import {
+  acceptChangedRecoveryKey,
+  decideRecoveryKeyTrust,
+  getRecoveryKeyTrustState,
+  getTrustedRecoveryKey,
+  markRecoveryKeyNoticeShown,
+  RECOVERY_KEY_PIN_NAME,
+  refuseChangedRecoveryKey,
+  resetRecoveryKeyTrust,
+  resolveRecoveryKeyTrust,
+  type SeenRecoveryKey,
+  setRecoveryKeyDecision,
+} from "../recovery-key-trust";
+import { getTofuStore, resetTofuStores, TofuStore } from "../tofu-store";
+import { arrayBufferToBase64 } from "../utils";
+
+const USER_ID = "11111111-1111-4111-8111-111111111111";
+const keyOf = (id: string, byte: number): SeenRecoveryKey => ({
+  id,
+  publicKey: arrayBufferToBase64(new Uint8Array(32).fill(byte)),
+});
+const KEY_A = keyOf("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", 1);
+const KEY_B = keyOf("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", 2);
+
+let owner: PinOwner;
+const store = () => getTofuStore(USER_ID);
+
+/** The record as the server holds it, opened. */
+const recordOnServer = async () =>
+  server.value === undefined ? null : openRecoveryKeyPin(server.value, owner);
+
+/** A record sealed by the user, as another device of theirs wrote it. */
+const writeRecord = async (key: SeenRecoveryKey, over: Partial<RecoveryKeyPin> = {}) => {
+  server.value = await sealRecoveryKeyPin(
+    {
+      decision: "none",
+      noticeShown: true,
+      writtenAt: Date.now(),
+      keyId: key.id,
+      publicKey: key.publicKey,
+      ...over,
+    },
+    owner,
+  );
+};
+
+/** A pin this device made earlier, with what it remembers next to it. */
+const pinOnDevice = async (
+  key: SeenRecoveryKey,
+  extras: { decision?: "none" | "allowed" | "declined"; noticeShown?: boolean } = {},
+) => {
+  await store().checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+  await store().setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, ...extras });
+};
+
+const resolveFor = (key: SeenRecoveryKey | null, silent = false) =>
+  resolveRecoveryKeyTrust(key, owner, silent);
+
+beforeAll(async () => {
+  owner = { userId: USER_ID, keyPair: await generateIdentityKeyPair() };
+});
+
+afterEach(() => {
+  resetRecoveryKeyTrust();
+  resetTofuStores();
+  server.value = undefined;
+  server.fails = false;
+  vi.restoreAllMocks();
+});
+
+describe("The table of the trust decision", () => {
+  const pinA = { publicKey: KEY_A.publicKey, keyId: KEY_A.id, lastSeenAt: 1000 };
+  const recordOf = (key: SeenRecoveryKey, writtenAt = 2000): RecoveryKeyPin => ({
+    decision: "allowed",
+    noticeShown: true,
+    writtenAt,
+    keyId: key.id,
+    publicKey: key.publicKey,
+  });
+
+  it.each([
+    ["no pin, no record: first sight", null, null, KEY_A, "first-sight", "first-seen"],
+    ["no pin, record of the settings key: trusted", null, recordOf(KEY_A), KEY_A, "trusted", "accept"],
+    ["no pin, record of another key: changed", null, recordOf(KEY_B), KEY_A, "changed", null],
+    ["pin equals, record of the settings key: trusted", pinA, recordOf(KEY_A), KEY_A, "trusted", "seen"],
+    ["pin equals, record of another key: trusted from the device", pinA, recordOf(KEY_B), KEY_A, "trusted", "seen"],
+    ["pin differs, later record of the settings key: trusted", pinA, recordOf(KEY_B, 2000), KEY_B, "trusted", "accept"],
+    ["pin differs, earlier record: changed", pinA, recordOf(KEY_B, 500), KEY_B, "changed", null],
+    ["pin unreadable: unavailable", "unreadable", recordOf(KEY_A), KEY_A, "unavailable", null],
+    ["record read failed, pin equals: trusted for new files", pinA, "unreadable", KEY_A, "trusted", "seen"],
+  ] as const)("%s", (_name, pin, record, key, outcome, pinAction) => {
+    expect(decideRecoveryKeyTrust(key, pin as never, record as never)).toMatchObject({
+      outcome,
+      pinAction,
+    });
+  });
+
+  it("no key in the settings: none", () => {
+    expect(decideRecoveryKeyTrust(null, null, null).outcome).toBe("none");
+  });
+});
+
+describe("The recovery key is pinned per user under a constant name", () => {
+  it("First sight", async () => {
+    const state = await resolveFor(KEY_A);
+
+    expect(state.outcome).toBe("trusted");
+    expect(getTrustedRecoveryKey()).toEqual(KEY_A);
+    const pinned = await store().readRecordOf(RECOVERY_KEY_PIN_NAME);
+    expect(pinned?.keys.map((k) => k.publicKey)).toEqual([KEY_A.publicKey]);
+    expect(pinned?.extras?.keyId).toBe(KEY_A.id);
+    // Never under the id of the key.
+    expect(await store().readRecordOf(KEY_A.id)).toBeNull();
+  });
+
+  it("Same key seen again", async () => {
+    await pinOnDevice(KEY_A, { decision: "none", noticeShown: true });
+    await writeRecord(KEY_A);
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state).toMatchObject({
+      outcome: "trusted",
+      showNotice: false,
+      raiseChangeDialog: false,
+    });
+  });
+
+  it("New id on the same portal", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    await writeRecord(KEY_A);
+    const sameKeyNewId = { ...KEY_A, id: KEY_B.id };
+
+    const state = await resolveFor(sameKeyNewId);
+
+    expect(state.outcome).toBe("changed");
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.keyId).toBe(
+      KEY_A.id,
+    );
+  });
+
+  it("Pin store cannot be read", async () => {
+    vi.spyOn(TofuStore.prototype, "readRecordOf").mockResolvedValue(undefined);
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state.outcome).toBe("unavailable");
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+  });
+
+  it("Personal key locked", async () => {
+    const state = await resolveRecoveryKeyTrust(KEY_A, null);
+
+    expect(state.outcome).toBe("none");
+    expect(getRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(await store().readRecordOf(RECOVERY_KEY_PIN_NAME)).toBeNull();
+  });
+});
+
+describe("The pin of the recovery key is recorded for the user's other devices", () => {
+  it("Record written at first sight", async () => {
+    await resolveFor(KEY_A);
+
+    expect(await recordOnServer()).toMatchObject({
+      keyId: KEY_A.id,
+      publicKey: KEY_A.publicKey,
+      decision: "none",
+      noticeShown: false,
+    });
+    expect(getRecoveryKeyTrustState().showNotice).toBe(true);
+
+    await markRecoveryKeyNoticeShown(owner);
+    expect((await recordOnServer())?.noticeShown).toBe(true);
+  });
+
+  it("Second device", async () => {
+    await writeRecord(KEY_A, { decision: "allowed", noticeShown: true });
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state).toMatchObject({
+      outcome: "trusted",
+      decision: "allowed",
+      showNotice: false,
+      raiseChangeDialog: false,
+    });
+    expect(
+      (await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.keys[0].source,
+    ).toBe("accepted");
+  });
+
+  it("Record names another key", async () => {
+    await writeRecord(KEY_B);
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state.outcome).toBe("changed");
+    expect(state.raiseChangeDialog).toBe(true);
+    expect(await store().readRecordOf(RECOVERY_KEY_PIN_NAME)).toBeNull();
+  });
+
+  it("Record that does not open", async () => {
+    server.value = "not a sealed record";
+    const firstSight = await resolveFor(KEY_A);
+    expect(firstSight.outcome).toBe("trusted");
+    expect(firstSight.showNotice).toBe(true);
+
+    resetRecoveryKeyTrust();
+    server.value = "not a sealed record";
+    await store().setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: KEY_A.id,
+      decision: "declined",
+      noticeShown: true,
+    });
+    const pinned = await resolveFor(KEY_A);
+    expect(pinned).toMatchObject({ outcome: "trusted", decision: "declined" });
+    expect((await recordOnServer())?.decision).toBe("declined");
+  });
+
+  it("Record older than the device's pin", async () => {
+    await writeRecord(KEY_B, { writtenAt: Date.now() - 60_000 });
+    await pinOnDevice(KEY_A, { noticeShown: true });
+
+    const state = await resolveFor(KEY_B);
+
+    expect(state.outcome).toBe("changed");
+    expect(
+      (await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.keys.map((k) => k.publicKey),
+    ).toEqual([KEY_A.publicKey]);
+  });
+
+  it("Record cannot be read", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    server.fails = true;
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state).toMatchObject({
+      outcome: "trusted",
+      recordRead: false,
+      askDecision: false,
+      showNotice: false,
+    });
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+
+    // Without a pin, no first sight is declared.
+    resetRecoveryKeyTrust();
+    resetTofuStores();
+    expect((await resolveFor(KEY_A)).outcome).toBe("unavailable");
+  });
+});
+
+describe("A changed recovery key is used only after the user confirms it", () => {
+  const changed = async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await writeRecord(KEY_A, { decision: "allowed" });
+    return resolveFor(KEY_B);
+  };
+
+  it("Upload while a change waits", async () => {
+    await changed();
+
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
+  it("Change accepted", async () => {
+    await changed();
+
+    await acceptChangedRecoveryKey(owner);
+
+    expect(getTrustedRecoveryKey()).toEqual(KEY_B);
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id });
+    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.keyId).toBe(
+      KEY_B.id,
+    );
+  });
+
+  it("Change refused", async () => {
+    await changed();
+    const before = server.value;
+
+    const state = refuseChangedRecoveryKey();
+
+    expect(state.raiseChangeDialog).toBe(false);
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(server.value).toBe(before);
+    // The page does not ask again.
+    expect((await resolveFor(KEY_B)).raiseChangeDialog).toBe(false);
+  });
+
+  it("Accepted on another device", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    await writeRecord(KEY_B, { writtenAt: Date.now() + 1000 });
+
+    const state = await resolveFor(KEY_B);
+
+    expect(state.outcome).toBe("trusted");
+    expect(state.raiseChangeDialog).toBe(false);
+    expect(getTrustedRecoveryKey()).toEqual(KEY_B);
+  });
+});
+
+describe("Existing files are covered only after one confirmation", () => {
+  it("Not asked yet", async () => {
+    const state = await resolveFor(KEY_A);
+
+    expect(state.decision).toBe("none");
+    expect(state.askDecision).toBe(true);
+    expect(getTrustedRecoveryKey()).toEqual(KEY_A);
+  });
+
+  it("Allowed", async () => {
+    await resolveFor(KEY_A);
+
+    await setRecoveryKeyDecision(owner, "allowed");
+
+    expect((await recordOnServer())?.decision).toBe("allowed");
+    expect(getRecoveryKeyTrustState().decision).toBe("allowed");
+  });
+
+  it("Declined", async () => {
+    await resolveFor(KEY_A);
+
+    await setRecoveryKeyDecision(owner, "declined");
+
+    expect((await recordOnServer())?.decision).toBe("declined");
+    resetRecoveryKeyTrust();
+    expect((await resolveFor(KEY_A)).askDecision).toBe(false);
+  });
+
+  it("Changed key accepted after allowing", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await writeRecord(KEY_A, { decision: "allowed" });
+    await resolveFor(KEY_B);
+
+    const state = await acceptChangedRecoveryKey(owner);
+
+    expect(state).toMatchObject({ decision: "allowed", askDecision: false });
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, decision: "allowed" });
+  });
+
+  it("Changed key accepted after declining", async () => {
+    await pinOnDevice(KEY_A, { decision: "declined", noticeShown: true });
+    await writeRecord(KEY_A, { decision: "declined" });
+    await resolveFor(KEY_B);
+
+    const state = await acceptChangedRecoveryKey(owner);
+
+    expect(state.decision).toBe("declined");
+    expect((await recordOnServer())?.decision).toBe("declined");
+  });
+
+  it("Changed key accepted with no record", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await resolveFor(KEY_B);
+
+    const state = await acceptChangedRecoveryKey(owner);
+
+    expect(state).toMatchObject({ decision: "allowed", askDecision: false });
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, decision: "allowed" });
+  });
+
+  it("Device that remembers no decision", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    server.value = "not a sealed record";
+
+    const state = await resolveFor(KEY_A);
+
+    expect(state).toMatchObject({ decision: "none", askDecision: true });
+    expect(getTrustedRecoveryKey()).toEqual(KEY_A);
+  });
+
+  it("Decision changed on another device while no record opens", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    // Another device declined, but its record does not open here.
+    server.value = "not a sealed record";
+
+    expect((await resolveFor(KEY_A)).decision).toBe("allowed");
+  });
+
+  it("Changed key not accepted yet", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await writeRecord(KEY_A, { decision: "allowed" });
+
+    await resolveFor(KEY_B);
+
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+});
+
+describe("SDK shows nothing about the recovery key", () => {
+  it("First sight in the SDK", async () => {
+    const state = await resolveFor(KEY_A, true);
+
+    expect(state).toMatchObject({
+      outcome: "trusted",
+      showNotice: false,
+      askDecision: false,
+      raiseChangeDialog: false,
+    });
+    expect((await recordOnServer())?.noticeShown).toBe(false);
+  });
+
+  it("Changed key met in the SDK", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    await writeRecord(KEY_A);
+
+    const state = await resolveFor(KEY_B, true);
+
+    expect(state.outcome).toBe("changed");
+    expect(state.raiseChangeDialog).toBe(false);
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+});
+
+describe("Nothing changes on a portal without a recovery key", () => {
+  it("makes no request without a key in the settings or with a locked personal key", async () => {
+    await resolveFor(null);
+    await resolveRecoveryKeyTrust(KEY_A, null);
+
+    expect(getRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+});
+
+describe("The pin store keeps what the device remembers", () => {
+  it("keeps the decision and the notice mark through a reading and a writing of the pin", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+
+    await store().checkKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey);
+    await store().acceptKey(RECOVERY_KEY_PIN_NAME, KEY_B.publicKey);
+    await store().getKeys(RECOVERY_KEY_PIN_NAME);
+
+    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras).toEqual({
+      keyId: KEY_A.id,
+      decision: "allowed",
+      noticeShown: true,
+    });
+  });
+});
+

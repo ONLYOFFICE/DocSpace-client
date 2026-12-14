@@ -428,6 +428,23 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
     ]);
   });
 
+  it("Key replaced during the write (RecoveryKeyManager.StoreWrapIfCurrentAsync)", async () => {
+    const wrap = await version3();
+    handle.current!.setRecoveryKey({
+      id: "55555555-5555-4555-8555-555555555555",
+      state: "active",
+    });
+
+    const { status, body } = await put([member(ALICE_ID), recoveryEntry(wrap)]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      skippedUserIds: [KEY_ID],
+      alreadyWrittenUserIds: [],
+    });
+    expect(stored()).toEqual([member(ALICE_ID)]);
+  });
+
   it("Entry already stored", async () => {
     const first = await version3();
     await put([recoveryEntry(first)]);

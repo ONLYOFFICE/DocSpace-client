@@ -488,6 +488,8 @@ export type RecoveryKeyHandlerHandle = {
   setCaller: (userId: string | null) => void;
   /** The pin records stored, by user. */
   getPins: () => Record<string, string>;
+  /** The users `s:change-recovery-key-pin` reached, one per stored pin record, in order. */
+  getPinAnnouncements: () => string[];
   reset: () => void;
 };
 
@@ -568,6 +570,7 @@ export const recoveryKeyHandlers = (
   let keyHasWraps = false;
   let caller: string | null = opts.userId ?? "user";
   const pins = new Map<string, string>();
+  const pinAnnouncements: string[] = [];
   const requests: RequestLog[] = [];
   const announcements: Array<{ id: string; state: string }> = [];
   if (opts.handle) {
@@ -581,6 +584,7 @@ export const recoveryKeyHandlers = (
       setCaller: (userId) => {
         caller = userId;
       },
+      getPinAnnouncements: () => pinAnnouncements.slice(),
       getPins: () => {
         const stored: Record<string, string> = {};
         pins.forEach((value, userId) => {
@@ -593,6 +597,7 @@ export const recoveryKeyHandlers = (
         keyHasWraps = false;
         caller = opts.userId ?? "user";
         pins.clear();
+        pinAnnouncements.length = 0;
         requests.length = 0;
         announcements.length = 0;
       },
@@ -637,8 +642,10 @@ export const recoveryKeyHandlers = (
      * as at creation, 404 without a key, 200 with the current key and no
      * announcement for the public key the portal has, 409 while a file holds
      * a wrap for the current key (`setKeyHasWraps`); otherwise 200 with a new
-     * id, announced. The server also deletes the wraps under the former id;
-     * the files mock keeps its own key (`setRecoveryKey`).
+     * id, announced. The check and the save hold the lock under which a wrap
+     * is stored (../server at 095a38daae), so no wrap is left under the
+     * former id and nothing is deleted; the files mock keeps its own key
+     * (`setRecoveryKey`) and skips a write under a former one.
      */
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyCoverage ->
@@ -677,12 +684,15 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyPin and
      * SetRecoveryKeyPin -> RecoveryKeyManager.GetPinAsync and SetPinAsync
-     * (HttpGet and HttpPut "recoveryKey/pin", ../server at 80073465ed): 401
+     * (HttpGet and HttpPut "recoveryKey/pin", ../server at 095a38daae): 401
      * without a session, 403 "Access denied" on SaaS; the write takes `value`
      * as canonical base64 of 1 to 1024 bytes, else 400 and the stored one
-     * stays; the read answers the caller's own value, or an object without it.
-     * No recovery key and no private rooms app are needed. One value per
-     * signed-in user of the port.
+     * stays; a stored value is announced to the caller's own connections
+     * (`s:change-recovery-key-pin`, kept in `getPinAnnouncements`), a refused
+     * one is not; the read answers the caller's own value, or an object
+     * without it. No recovery key and no private rooms app are needed. One
+     * value per signed-in user of the port. A store that fails to save
+     * answers 500 on the server; the mock does not model it.
      */
     http.get(`${url}/pin`, () => {
       requests.push({ method: "GET", url: `${url}/pin` });
@@ -704,6 +714,7 @@ export const recoveryKeyHandlers = (
         );
       }
       pins.set(caller, body!.value as string);
+      pinAnnouncements.push(caller);
       return okResponse({ value: body!.value });
     }),
 

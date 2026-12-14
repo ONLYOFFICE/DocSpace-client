@@ -764,6 +764,10 @@ export const encryptedFilesHandlers = (
   let accessManagers: Set<string> | null = null;
   let ownerChangers: Set<string> | null = null;
   let recoveryKey: { id: string; state: string } | null = null;
+  // The ids a replacement left behind: a write under one of them stores
+  // nothing for it and names it among the skipped (the wrap is stored under
+  // the lock of the replacement, RecoveryKeyManager.StoreWrapIfCurrentAsync).
+  const formerRecoveryKeyIds = new Set<string>();
   let callerMayCreate = true;
   let isSaas = false;
   /** files_file_keys.create_on: set when the row is written. */
@@ -889,6 +893,9 @@ export const encryptedFilesHandlers = (
       currentUserId = userId;
     },
     setRecoveryKey: (key) => {
+      if (recoveryKey && recoveryKey.id.toLowerCase() !== key?.id.toLowerCase()) {
+        formerRecoveryKeyIds.add(recoveryKey.id.toLowerCase());
+      }
       recoveryKey = key;
     },
     setCallerMayCreate: (mayCreate) => {
@@ -913,6 +920,7 @@ export const encryptedFilesHandlers = (
       accessManagers = null;
       ownerChangers = null;
       recoveryKey = null;
+      formerRecoveryKeyIds.clear();
       callerMayCreate = true;
       isSaas = false;
       requests.length = 0;
@@ -993,7 +1001,8 @@ export const encryptedFilesHandlers = (
         return covered
           ? covered.indexOf(fileId) === -1
           : unreadableUsers.has(id) ||
-              id.toLowerCase() === recoveryKey?.id.toLowerCase();
+              id.toLowerCase() === recoveryKey?.id.toLowerCase() ||
+              formerRecoveryKeyIds.has(id.toLowerCase());
       };
       const accepted = keys.filter((k) => !refused(k));
       const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
@@ -1285,9 +1294,14 @@ export const encryptedFilesHandlers = (
      * inserted only when the file has none (FileDao.AddFileKeyIfAbsentAsync),
      * and otherwise its id is answered in `alreadyWrittenUserIds`. The id of
      * a key that is not active is a recipient who cannot read the file, so
-     * skipped. A failure of the storage (`setStoreFailure`) answers 500; the
-     * server sends the text of its exception there, the mock the text of the
-     * batch item.
+     * skipped, and so is the id of a key replaced since (`setRecoveryKey` to
+     * another): the wrap is stored under the lock of the replacement only
+     * while its key is the active one (RecoveryKeyManager
+     * .StoreWrapIfCurrentAsync, ../server at 095a38daae). A failure of the
+     * storage, in the checks or the write (`setStoreFailure`), answers 500;
+     * the server sends the text of its exception there, the mock the text of
+     * the batch item. A lock of the key that cannot be taken answers 503 with
+     * Retry-After on the server; the mock does not model it.
      */
     http.put(
       `${apiBase}/files/:fileId(\\d+)/access`,

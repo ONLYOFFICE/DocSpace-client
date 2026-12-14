@@ -168,6 +168,11 @@ export async function coverRoomForRecoveryKey(
     const written = await setFileEncryptionKeysBatch(items);
     const coveredBefore = result.covered;
     for (const item of written) {
+      // A key replaced during the write is named among the skipped: not covered.
+      const skipped = (item.skippedUserIds ?? []).some(
+        (id) => String(id).toLowerCase() === key.id.toLowerCase(),
+      );
+      if (skipped) continue;
       if (!item.error) result.covered += 1;
       else if (item.error.statusCode < 500) result.refused += 1;
       else if (lastTry) result.failed += 1;

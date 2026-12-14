@@ -1147,6 +1147,14 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
     expect(recoveryHandle.current!.getPins()).toEqual({});
   });
 
+  it("Stored record announced to the caller (QuotaSocketManager.ChangeRecoveryKeyPinAsync)", async () => {
+    await write({ value: VALUE });
+    await write({ value: "not base64" });
+
+    // One announcement, for the stored value; the refused write sends none.
+    expect(recoveryHandle.current!.getPinAnnouncements()).toHaveLength(1);
+  });
+
   it("Pin record on SaaS (SecurityException)", async () => {
     server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
 

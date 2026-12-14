@@ -237,6 +237,19 @@ of range or not a number is refused by the model validation of ASP.NET
 with 400 whose body carries a problem object (`title`, `status`, `errors`
 by parameter) instead of `error.message`; the mocks repeat that shape.
 
+At hand-over the server branch is at `095a38daae` (2026-12-14). Since the
+reading above: a wrap for the recovery key is stored under the lock of the
+replacement (`RecoveryKeyManager.StoreWrapIfCurrentAsync`), so a write
+under a key replaced since stores nothing and names its former id among
+the skipped, and a replacement deletes nothing; a stored pin record is
+announced to the caller's own connections as `s:change-recovery-key-pin`,
+with no payload, and a refused one is not; a failure of the store in the
+checks or the write of file keys answers 500 (`FileKeysStoreException`),
+a lock that cannot be taken 503 with `Retry-After`, and a pin record that
+cannot be saved 500. The mocks repeat the skip under a former id and the
+announcement; they do not model the 503 and the failed pin save, which no
+client path tells apart from another failure.
+
 ## Goals / Non-Goals
 
 **Goals:**

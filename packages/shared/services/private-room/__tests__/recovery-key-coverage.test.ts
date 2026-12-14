@@ -195,6 +195,13 @@ describe("Existing files are covered by a pass in the background", () => {
     expect(writtenIds()).toEqual([[1, 2, 3], [2]]);
   });
 
+  it("Key replaced during the write", async () => {
+    reportNames([1]);
+    writeAnswers(() => ({ skippedUserIds: [KEY.id] }));
+
+    expect(await run()).toEqual({ covered: 0, refused: 0, failed: 0 });
+  });
+
   it("Entry already stored", async () => {
     reportNames([1]);
     writeAnswers(() => ({ alreadyWrittenUserIds: [KEY.id] }));

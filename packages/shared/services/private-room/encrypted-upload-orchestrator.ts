@@ -754,9 +754,10 @@ async function wrapDekForSelfAndRoom(args: {
         ...newKeys,
       ];
       const written = await setFileEncryptionKeys(fileId, allKeys);
+      // Only a member this write named can be one the server skipped.
       const unreadableFor = (written?.skippedUserIds ?? [])
         .map(String)
-        .filter((id) => !links.some((link) => link.userId === id));
+        .filter((id) => verified.some((member) => member.userId === id));
       return {
         skipped,
         ...notWrapped,

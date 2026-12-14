@@ -92,6 +92,15 @@ vi.mock("../../../api/privacy", () => ({
     getRoomMissingFileKeysMock(...args),
 }));
 
+// A recovery key the browser trusts, as on a portal that has one.
+const RECOVERY_KEY_ID = "55555555-5555-4555-8555-555555555555";
+vi.mock("../../encryption/recovery-key-trust", () => ({
+  getTrustedRecoveryKey: () => ({
+    id: RECOVERY_KEY_ID,
+    publicKey: btoa("recovery".padEnd(32, ".")),
+  }),
+}));
+
 vi.mock("../../../api/files/filter", () => {
   class FilesFilter {
     page = 1;
@@ -1740,5 +1749,105 @@ describe("Peer keys that could not be checked or used, in the room flows", () =>
     ]);
     await backfill();
     expect(usersWrappedFor()).toContain(BOB);
+  });
+});
+
+describe("Invitation, link creation and member re-wrap write no entry for the recovery key", () => {
+  let alice: IdentityKeyPair;
+  let bob: IdentityKeyPair;
+  let aliceOwnWrap: ServerAccessKeyDto[];
+  const caller = () => ({ currentUserId: ALICE, identity: alice });
+  /** The user ids of every file-key write. */
+  const writtenFor = () =>
+    setFileEncryptionKeysMock.mock.calls.map(([, keys]) =>
+      (keys as ServerAccessKeyDto[]).map((k) => String(k.userId)),
+    );
+
+  beforeEach(async () => {
+    alice = await generateIdentityKeyPair();
+    bob = await generateIdentityKeyPair();
+    aliceOwnWrap = await wrapDekForRecipients({
+      dek: generateDEK(),
+      senderIdentity: alice,
+      senderUserId: ALICE,
+      recipients: [{ userId: ALICE, publicKey: pubB64(alice) }],
+      fileId: FILE_ID,
+    });
+    getFolderMock.mockReset();
+    getFolderMock.mockResolvedValue({ files: singleFile(FILE_ID), folders: [] });
+    getFileEncryptionAccessMock.mockReset();
+    getFileEncryptionAccessMock.mockResolvedValue({
+      fileKeys: aliceOwnWrap,
+      userKeys: [],
+    });
+    setFileEncryptionKeysMock.mockReset();
+    setFileEncryptionKeysMock.mockResolvedValue({});
+    getRoomEncryptionKeysMock.mockReset();
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    getFilePublicKeysMock.mockReset();
+    getFilePublicKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+    ]);
+    getRoomMissingFileKeysMock.mockReset();
+    getRoomMissingFileKeysMock.mockResolvedValue([
+      { userId: BOB, fileIds: [FILE_ID] },
+    ]);
+    resetMockIDB();
+    resetTofuStores();
+    vi.stubGlobal("indexedDB", mockIDB);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("Member invited", async () => {
+    await addMembersToEncryptedRoom(ROOM_ID, [{ id: BOB }], caller());
+    // The re-wrap of members that follows an invitation.
+    await backfillEncryptedFilesForRoomMembers(ROOM_ID, caller());
+
+    expect(writtenFor()).toEqual([
+      [ALICE, BOB],
+      [ALICE, BOB],
+    ]);
+  });
+
+  it("Link created", async () => {
+    const LINK_ID = "66666666-6666-4666-8666-666666666666";
+    const link = await generateIdentityKeyPair();
+
+    await wrapFilesForLink(
+      { id: FILE_ID, isFile: true },
+      { id: LINK_ID, publicKey: pubB64(link) },
+      caller(),
+    );
+
+    expect(writtenFor()).toEqual([[ALICE, LINK_ID]]);
+  });
+
+  it("Id of the recovery key in an answer", async () => {
+    setFileEncryptionKeysMock.mockResolvedValue({
+      skippedUserIds: [RECOVERY_KEY_ID],
+    });
+
+    const invited = await addMembersToEncryptedRoom(
+      ROOM_ID,
+      [{ id: BOB }],
+      caller(),
+    );
+    const rewrapped = await backfillEncryptedFilesForRoomMembers(
+      ROOM_ID,
+      caller(),
+    );
+
+    // Not a member: nothing is recorded as missing for it, nobody skipped.
+    for (const result of [invited, rewrapped]) {
+      expect(result.missingFileIdsByMember).toEqual({});
+      expect(result.skippedMembers).toEqual([]);
+    }
   });
 });

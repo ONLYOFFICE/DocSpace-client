@@ -1728,3 +1728,45 @@ describe("The recovery key on upload", () => {
     });
   });
 });
+
+describe("Invitation, link creation and member re-wrap write no entry for the recovery key", () => {
+  const RECOVERY_KEY_ID = "44444444-4444-4444-8444-444444444444";
+
+  afterEach(async () => {
+    trust.key = null;
+    const { setFileEncryptionKeys } = await import("../../../api/files");
+    vi.mocked(setFileEncryptionKeys).mockReset();
+    vi.mocked(setFileEncryptionKeys).mockResolvedValue(undefined as never);
+  });
+
+  it("Id of the recovery key in an answer", async () => {
+    vi.clearAllMocks();
+    resetTofuStores();
+    trust.key = { id: RECOVERY_KEY_ID, publicKey: pk("recovery") };
+    const filesApi = await import("../../../api/files");
+    const privacyApi = await import("../../../api/privacy");
+    vi.mocked(privacyApi.getRoomEncryptionKeys).mockResolvedValueOnce([
+      { id: "b-1", userId: "bob", publicKey: pk("b"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
+    ] as never);
+    // The write for the members names the recovery key among the skipped.
+    vi.mocked(filesApi.setFileEncryptionKeys).mockResolvedValue({
+      skippedUserIds: [RECOVERY_KEY_ID],
+      alreadyWrittenUserIds: [],
+    } as never);
+
+    const { results, skippedMembers } = await orchestrateEncryptedUpload({
+      files: [makeFile("doc.docx", 16)],
+      folderId: 1,
+      roomId: 10,
+      identity: makeIdentity() as never,
+      userId: "user-1",
+      publicKey: "pk-own",
+      publicKeyId: "key-1",
+    });
+
+    expect(results[0].ok).toBe(true);
+    expect(results[0].shareFailed).toBeUndefined();
+    expect(skippedMembers).toEqual([]);
+    expect(pendingAccessStore.get(10, RECOVERY_KEY_ID)).toBeUndefined();
+  });
+});

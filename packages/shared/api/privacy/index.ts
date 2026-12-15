@@ -48,6 +48,7 @@ import type {
   TRecoveryKeyMissingFiles,
   TRecoveryKeyCoverage,
   TRecoveryKeyPin,
+  TRecoveryKeyAdmins,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -119,6 +120,23 @@ export async function setRecoveryKeyPin(value: string) {
     url: "privacyroom/recoveryKey/pin",
     data: { value },
   })) as TRecoveryKeyPin;
+}
+
+/** The portal owner and the listed recovery administrators (GetRecoveryKeyAdmins). */
+export async function getRecoveryKeyAdmins() {
+  return (await request({
+    method: "get",
+    url: "privacyroom/recoveryKey/admins",
+  })) as TRecoveryKeyAdmins;
+}
+
+/** Replaces the list of recovery administrators, owner only (SetRecoveryKeyAdmins). */
+export async function setRecoveryKeyAdmins(userIds: string[]) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/admins",
+    data: { userIds },
+  })) as TRecoveryKeyAdmins;
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

@@ -365,6 +365,8 @@ export type TRecoveryKey = {
   publicKey: string;
   /** "active" today; a state added later must not be read as active. */
   state: string;
+  /** True for the portal owner and a listed DocSpace admin; absent for anybody else. */
+  isRecoveryAdmin?: boolean;
 };
 
 export type TFilesSettings = {

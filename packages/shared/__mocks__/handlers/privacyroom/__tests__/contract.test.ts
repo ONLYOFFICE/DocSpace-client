@@ -1172,3 +1172,154 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
     expect((await read()).body.response).toEqual({ value: VALUE });
   });
 });
+
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at bc77e10062)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const URL = `${KEY_URL}/admins`;
+  const OWNER = "user";
+  const ADMIN = "a0a0a0a0-0000-4000-8000-000000000001";
+  const OTHER_ADMIN = "a0a0a0a0-0000-4000-8000-000000000002";
+  const USER = "c0c0c0c0-0000-4000-8000-000000000003";
+  type AdminsBody = {
+    response?: { ownerId: string; userIds: string[] };
+    error?: { message: string };
+  };
+  const read = async () => {
+    const res = await fetch(URL);
+    return { status: res.status, body: (await res.json()) as AdminsBody };
+  };
+  const write = async (userIds: unknown) => {
+    const res = await fetch(URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userIds }),
+    });
+    return { status: res.status, body: (await res.json()) as AdminsBody };
+  };
+  const withKey = async () => {
+    await fetch(KEY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+    });
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    recoveryHandle.current!.setDocSpaceAdmin(OTHER_ADMIN, true);
+  };
+
+  it("Owner writes the list", async () => {
+    await withKey();
+
+    const written = await write([ADMIN, ADMIN]);
+
+    expect(written.status).toBe(200);
+    // A repeated id is stored once; the owner is named apart.
+    expect(written.body.response).toEqual({ ownerId: OWNER, userIds: [ADMIN] });
+    expect((await read()).body.response).toEqual({ ownerId: OWNER, userIds: [ADMIN] });
+  });
+
+  it("Somebody who is no DocSpace administrator named", async () => {
+    await withKey();
+    await write([ADMIN]);
+
+    for (const userIds of [[USER], [ADMIN, "not-a-guid"], undefined]) {
+      expect((await write(userIds)).status).toBe(400);
+    }
+    const tooMany = Array.from({ length: 101 }, () => ADMIN);
+    expect((await write(tooMany)).status).toBe(400);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
+  });
+
+  it("Written by somebody else", async () => {
+    await withKey();
+    await write([ADMIN]);
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    const { status, body } = await write([ADMIN, OTHER_ADMIN]);
+
+    expect(status).toBe(403);
+    expect(body.error?.message).toBe("Access denied");
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
+    // A listed administrator reads the list.
+    expect((await read()).status).toBe(200);
+  });
+
+  it("Read by an administrator outside the list", async () => {
+    await withKey();
+    await write([ADMIN]);
+    recoveryHandle.current!.setCaller(OTHER_ADMIN);
+
+    expect((await read()).status).toBe(403);
+  });
+
+  it("Administrator demoted or disabled", async () => {
+    await withKey();
+    await write([ADMIN]);
+
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, false);
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    // Dropped from the list; promoted again, not one until listed again.
+    expect((await read()).status).toBe(403);
+    recoveryHandle.current!.setCaller(OWNER);
+    expect((await read()).body.response?.userIds).toEqual([]);
+  });
+
+  it("SaaS portal", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
+
+    for (const { status, body } of [await read(), await write([ADMIN])]) {
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("Access denied");
+    }
+  });
+
+  it("No active key", async () => {
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+
+    expect((await read()).status).toBe(404);
+    expect((await write([ADMIN])).status).toBe(404);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([]);
+  });
+});
+
+describe("privacyroom mock - the flag of the caller in the files settings (RecoveryKeyDto.IsRecoveryAdmin, ../server at bc77e10062)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const ADMIN = "a0a0a0a0-0000-4000-8000-000000000001";
+  const withListedAdmin = async () => {
+    await fetch(KEY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+    });
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    await fetch(`${KEY_URL}/admins`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userIds: [ADMIN] }),
+    });
+  };
+
+  it("Portal owner", async () => {
+    await withListedAdmin();
+
+    expect(recoveryHandle.current!.getSettingsRecoveryKey()?.isRecoveryAdmin).toBe(true);
+  });
+
+  it("Listed administrator", async () => {
+    await withListedAdmin();
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    expect(recoveryHandle.current!.getSettingsRecoveryKey()?.isRecoveryAdmin).toBe(true);
+  });
+
+  it("Anybody else", async () => {
+    await withListedAdmin();
+    recoveryHandle.current!.setCaller("c0c0c0c0-0000-4000-8000-000000000003");
+
+    const key = recoveryHandle.current!.getSettingsRecoveryKey();
+
+    expect(key?.state).toBe("active");
+    expect(key).not.toHaveProperty("isRecoveryAdmin");
+  });
+});

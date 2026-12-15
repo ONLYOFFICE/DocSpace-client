@@ -144,3 +144,11 @@ export type TRecoveryKeyCoverage = {
 
 /** The caller's pin record of the recovery key (RecoveryKeyPinDto); no `value` when none is stored. */
 export type TRecoveryKeyPin = { value?: string };
+
+/** RecoveryKeyAdminsDto: who may give users access back with the recovery key. */
+export type TRecoveryKeyAdmins = {
+  /** Always a recovery administrator; never part of `userIds`. */
+  ownerId: string;
+  /** The DocSpace admins the portal owner listed who are recovery administrators now. */
+  userIds: string[];
+};

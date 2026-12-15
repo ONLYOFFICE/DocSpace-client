@@ -490,6 +490,12 @@ export type RecoveryKeyHandlerHandle = {
   getPins: () => Record<string, string>;
   /** The users `s:change-recovery-key-pin` reached, one per stored pin record, in order. */
   getPinAnnouncements: () => string[];
+  /** The key as the files settings give it to the caller, with the caller's flag. */
+  getSettingsRecoveryKey: () => TRecoveryKey | null;
+  /** The listed recovery administrators, the owner left out. */
+  getRecoveryAdmins: () => string[];
+  /** Makes a user a DocSpace admin or not; one who stops being one leaves the list. */
+  setDocSpaceAdmin: (userId: string, isAdmin: boolean) => void;
   reset: () => void;
 };
 
@@ -502,8 +508,16 @@ export type RecoveryKeyHandlersOptions = {
   existing?: TRecoveryKey;
   /** The signed-in caller, whose pin record the pin routes keep; "user" when left out. */
   userId?: string;
+  /** The portal owner; the first caller when left out, and nobody when `isOwner` is false. */
+  ownerId?: string;
+  /** The active DocSpace admins of the portal, the owner left out. */
+  docSpaceAdmins?: string[];
+  /** The recovery administrators the owner listed before. */
+  recoveryAdmins?: string[];
   handle?: { current: RecoveryKeyHandlerHandle | null };
 };
+
+const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * RecoveryKeyManager._smallOrderPoints as 32 little-endian bytes, the top bit
@@ -573,6 +587,26 @@ export const recoveryKeyHandlers = (
   const pinAnnouncements: string[] = [];
   const requests: RequestLog[] = [];
   const announcements: Array<{ id: string; state: string }> = [];
+  const ownerId =
+    opts.isOwner === false ? null : (opts.ownerId ?? opts.userId ?? "user");
+  const docSpaceAdmins = new Set<string>();
+  const recoveryAdmins: string[] = [];
+  const resetAdmins = () => {
+    docSpaceAdmins.clear();
+    for (const id of opts.docSpaceAdmins ?? []) docSpaceAdmins.add(id.toLowerCase());
+    recoveryAdmins.length = 0;
+    for (const id of opts.recoveryAdmins ?? []) recoveryAdmins.push(id.toLowerCase());
+  };
+  resetAdmins();
+  const isPortalOwner = () =>
+    caller !== null && ownerId !== null && caller.toLowerCase() === ownerId.toLowerCase();
+  const isRecoveryAdmin = () =>
+    isPortalOwner() ||
+    (caller !== null && recoveryAdmins.indexOf(caller.toLowerCase()) !== -1);
+  const adminsDto = () => ({
+    ownerId: ownerId ?? EMPTY_GUID,
+    userIds: recoveryAdmins.slice(),
+  });
   if (opts.handle) {
     opts.handle.current = {
       getRecoveryKey: () => key,
@@ -585,6 +619,19 @@ export const recoveryKeyHandlers = (
         caller = userId;
       },
       getPinAnnouncements: () => pinAnnouncements.slice(),
+      getSettingsRecoveryKey: () =>
+        key && (isRecoveryAdmin() ? { ...key, isRecoveryAdmin: true } : { ...key }),
+      getRecoveryAdmins: () => recoveryAdmins.slice(),
+      setDocSpaceAdmin: (userId, isAdmin) => {
+        const id = userId.toLowerCase();
+        if (isAdmin) {
+          docSpaceAdmins.add(id);
+          return;
+        }
+        docSpaceAdmins.delete(id);
+        const at = recoveryAdmins.indexOf(id);
+        if (at !== -1) recoveryAdmins.splice(at, 1);
+      },
       getPins: () => {
         const stored: Record<string, string> = {};
         pins.forEach((value, userId) => {
@@ -600,6 +647,7 @@ export const recoveryKeyHandlers = (
         pinAnnouncements.length = 0;
         requests.length = 0;
         announcements.length = 0;
+        resetAdmins();
       },
     };
   }
@@ -716,6 +764,66 @@ export const recoveryKeyHandlers = (
       pins.set(caller, body!.value as string);
       pinAnnouncements.push(caller);
       return okResponse({ value: body!.value });
+    }),
+
+    /**
+     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryKeyAdmins
+     * (HttpGet "recoveryKey/admins", ../server at bc77e10062, where the action
+     * checks only RecoveryKeyManager.DemandStandalone so far): 403 on SaaS and
+     * for anybody but the portal owner and the listed, 404 without an active
+     * key; otherwise RecoveryKeyAdminsDto { ownerId, userIds }. The order of
+     * the last two is the mock's until the server's checks land.
+     */
+    http.get(`${url}/admins`, () => {
+      requests.push({ method: "GET", url: `${url}/admins` });
+      if (opts.isSaas || !isRecoveryAdmin()) {
+        return errorResponse(403, "Access denied");
+      }
+      if (key?.state !== "active") {
+        return errorResponse(404, "The portal has no recovery key");
+      }
+      return okResponse(adminsDto());
+    }),
+
+    /**
+     * Mirrors the doc comments of PrivacyRoomController.SetRecoveryKeyAdmins
+     * (HttpPut "recoveryKey/admins", SetRecoveryKeyAdminsRequestDto.MaxCount,
+     * ../server at bc77e10062): 403 on SaaS and for anybody but the portal
+     * owner, 404 without an active key, 400 and the list kept for a missing
+     * `userIds`, more than 100 ids, an id that is not a GUID or one that is no
+     * active DocSpace admin; otherwise the list is replaced, a repeated id and
+     * the owner left out, and answered as by the read. The messages are the
+     * mock's.
+     */
+    http.put(`${url}/admins`, async ({ request }) => {
+      const body = (await readBody(request)) as { userIds?: unknown } | null;
+      requests.push({ method: "PUT", url: `${url}/admins`, body });
+      if (opts.isSaas || !isPortalOwner()) {
+        return errorResponse(403, "Access denied");
+      }
+      if (key?.state !== "active") {
+        return errorResponse(404, "The portal has no recovery key");
+      }
+      const ids = body?.userIds;
+      if (
+        !Array.isArray(ids) ||
+        ids.length > 100 ||
+        ids.some((id) => typeof id !== "string" || !GUID.test(id))
+      ) {
+        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'userIds')");
+      }
+      const next: string[] = [];
+      for (const raw of ids as string[]) {
+        const id = raw.toLowerCase();
+        if (ownerId !== null && id === ownerId.toLowerCase()) continue;
+        if (!docSpaceAdmins.has(id)) {
+          return errorResponse(400, "Value does not fall within the expected range. (Parameter 'userIds')");
+        }
+        if (next.indexOf(id) === -1) next.push(id);
+      }
+      recoveryAdmins.length = 0;
+      recoveryAdmins.push(...next);
+      return okResponse(adminsDto());
     }),
 
     http.put(url, async ({ request }) => {

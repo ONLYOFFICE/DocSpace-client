@@ -321,6 +321,14 @@ export const settingsTree = [
         tKey: "AuditTrailNav",
         isCategory: true,
       },
+      {
+        id: "portal-settings_catalog-organization-key",
+        key: "1-4",
+        icon: "",
+        link: "organization-key",
+        tKey: "Common:OrganizationKeyTab",
+        isCategory: true,
+      },
     ],
   },
   {

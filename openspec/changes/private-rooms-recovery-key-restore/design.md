@@ -604,7 +604,7 @@ New texts:
 |---|---|
 | `OrganizationKeyTab` | Organization key |
 | `OrganizationKeyDescription` | With an organization key, recovery administrators can return access to files of encrypted rooms to a user who lost their encryption key. Whoever holds the 24 words of this key can open those files. |
-| `OrganizationKeyCreate` | Create key |
+| `OrganizationKeyCreate` | Create organization key |
 | `OrganizationKeyWordsTitle` | Write down the 24 words |
 | `OrganizationKeyWordsText` | These words are the organization key. They are shown only now and are not stored anywhere. If you reload or close this page before the last step, a new key has to be created. |
 | `OrganizationKeyConfirmTitle` | Confirm the words |

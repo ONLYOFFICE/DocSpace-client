@@ -53,6 +53,8 @@ import LoginHistory from "./login-history";
 import AuditTrail from "./audit-trail";
 import { resetSessionStorage } from "../../utils";
 import useSecurity from "./useSecurity";
+import OrganizationKey from "./organization-key";
+import { useOrganizationKeyTab } from "./organization-key/useOrganizationKeyTab";
 
 const SecurityWrapper = (props) => {
   const {
@@ -110,6 +112,16 @@ const SecurityWrapper = (props) => {
       },
     },
   ];
+
+  const { isAvailable: isOrganizationKeyTabAvailable } =
+    useOrganizationKeyTab();
+  if (isOrganizationKeyTabAvailable)
+    data.push({
+      id: "organization-key",
+      name: t("Common:OrganizationKeyTab"),
+      content: <OrganizationKey />,
+      onClick: clearAbortControllerArr,
+    });
 
   useEffect(() => {
     const path = location.pathname;

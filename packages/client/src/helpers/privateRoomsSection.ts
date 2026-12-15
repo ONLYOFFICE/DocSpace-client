@@ -143,6 +143,22 @@ export const isKeysManagementAvailable = (
   isGuest: boolean | undefined,
 ) => !isGuest && (isSectionAvailable || !!encryptionKeys?.length);
 
+// Spec: private-rooms/key-management, "Portal settings hold a tab for the organization key on a self-hosted portal"
+export const isOrganizationKeyTabAvailable = ({
+  standalone,
+  isSectionAvailable,
+  isOwner,
+  isAdmin,
+  hasRecoveryKey,
+}: {
+  standalone: boolean;
+  isSectionAvailable: boolean;
+  isOwner: boolean;
+  isAdmin: boolean;
+  hasRecoveryKey: boolean;
+}) =>
+  standalone && isSectionAvailable && (isOwner || (isAdmin && hasRecoveryKey));
+
 /** The Private section address an `/e2e-rooms` bookmark of the former app stands for. */
 export const getPrivateAddressOfE2eRoomsAddress = (search: string) =>
   new URLSearchParams(search).get("section") === "archive"

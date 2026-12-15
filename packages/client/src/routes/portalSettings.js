@@ -44,6 +44,7 @@ import { generalRoutes } from "./general";
 
 import ProtectedAppRoute from "../components/ProtectedAppRoute";
 import { ViewComponent } from "../pages/PortalSettings/View";
+import { OrganizationKeyRoute } from "../pages/PortalSettings/categories/security/organization-key/OrganizationKeyRoute";
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 import { getPluginSectionRoute } from "SRC_DIR/helpers/plugins/navigation";
 
@@ -275,6 +276,10 @@ const PortalSettingsRoutes = {
     {
       path: "security/audit-trail",
       element: <ViewComponent />,
+    },
+    {
+      path: "security/organization-key",
+      element: <OrganizationKeyRoute />,
     },
     {
       path: "security/access-portal/tfa",

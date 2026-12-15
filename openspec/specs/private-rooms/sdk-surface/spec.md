@@ -47,27 +47,27 @@ The private layout SHALL run the shell effects: the locks of the user's other pa
 - **THEN** no device-setup hint is shown until the list has loaded and contains no key for this device
 
 ### Requirement: Forgot passphrase and device setup link out to the client
-The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's keys-management profile page on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
+The SDK SHALL NOT offer key recovery or key management itself, and SHALL offer key generation only where creating a private room needs a key; the forgot-passphrase link, the device-setup hint and the reset link of the ghost-state toast SHALL open the client's profile encryption page (`/profile/encryption`) on the origin the SDK is served from, in a new tab, and SHALL explain in place when that page cannot be opened.
 
 #### Scenario: Forgot passphrase
 - **WHEN** the user clicks the forgot link in the SDK passphrase modal
-- **THEN** the client's profile keys-management page opens in a new tab, its address carrying no opt-in parameter
+- **THEN** the client's profile encryption page opens in a new tab, its address carrying no opt-in parameter
 
 #### Scenario: No keys on this device
 - **WHEN** a user without an identity on this device enters a private room in the SDK
-- **THEN** a hint pointing to the client's keys-management page is shown
+- **THEN** a hint pointing to the client's encryption page is shown
 
 #### Scenario: Client not reachable
-- **WHEN** the keys-management page cannot be opened from the frame, the browser refusing the new tab
+- **WHEN** the encryption page cannot be opened from the frame, the browser refusing the new tab
 - **THEN** the hint explains that keys are managed in the DocSpace profile (Common:EncryptionKeysManagedInProfile) instead of opening a broken link
 
 #### Scenario: Link address
 - **WHEN** the forgot link, the device-setup hint or the reset link of the ghost-state toast is opened
-- **THEN** the page opened is the keys-management page on the origin the SDK is served from
+- **THEN** the page opened is the encryption page on the origin the SDK is served from
 
 #### Scenario: Reset link of the ghost-state toast
 - **WHEN** the user clicks the reset link of the ghost-state toast
-- **THEN** the toast closes and the keys-management page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
+- **THEN** the toast closes and the encryption page opens in a new tab, or Common:EncryptionKeysManagedInProfile is shown when it cannot be opened
 
 ### Requirement: Encrypted file actions shared with the generic views
 The SDK SHALL provide encrypted download, zip download, copy, move and duplicate through a shared encrypted-actions context so the generic file views use the same handlers as the private pages. A selection of one encrypted file SHALL be saved as that file, as from its own menu; only two or more encrypted files are saved as a zip.
@@ -235,12 +235,12 @@ A folder move within one private room, into any of its folders, SHALL be execute
 The SDK private routes SHALL render the private-rooms list, room and archive pages only when the host has passed the private-rooms opt-in (the `privateRooms` property of the frame configuration); without it they SHALL render the "feature not available" view.
 
 #### Scenario: Host passes the opt-in
-- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/private`
+- **WHEN** the host configuration enables private rooms and a signed-in user opens `/sdk/encrypted`
 - **THEN** the private rooms list renders
 
 #### Scenario: Flag absent
 - **WHEN** the host configuration does not enable private rooms
-- **THEN** `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` render the not-available view and make no key or room requests
+- **THEN** `/sdk/encrypted`, `/sdk/encrypted/[roomId]` and `/sdk/encrypted/archive` render the not-available view and make no key or room requests
 
 ### Requirement: Translations needed by the private surface are bundled
 The SDK SHALL ship every translation key the private surface renders; no component the private pages render, whichever route group it comes from, SHALL render a raw key. Keys that belonged to other namespaces are moved into Common or their namespace is bundled.
@@ -814,7 +814,7 @@ The SDK SHALL show Common:EncryptedFileNoAccessYet when an encrypted copy or dup
 The SDK SHALL let only pages of the portal's own origin frame its private pages, and SHALL send them with same-origin opener and resource policies. In this version the private pages SHALL NOT be offered to embedding hosts of another origin, trusted or not; such hosts get private rooms through the embedded client frame.
 
 #### Scenario: Private page framed by the portal
-- **WHEN** a page of the portal's own origin frames `/sdk/private`
+- **WHEN** a page of the portal's own origin frames `/sdk/encrypted`
 - **THEN** the private page renders in the frame
 
 #### Scenario: Private page framed by another origin
@@ -937,3 +937,14 @@ The SDK SHALL report the end of a copy or a duplicate of encrypted files with Co
 #### Scenario: Upload from the device
 - **WHEN** the user uploads a file from the device in the SDK
 - **THEN** Common:ItemsSuccessfullyUploaded is shown as before
+
+### Requirement: Former SDK private addresses lead to the new ones for one release
+In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` and `/sdk/private/archive` to the same address under `/sdk/encrypted`, keeping the query. The redirect SHALL carry the same framing, opener and resource policies as the private pages. The release after 4.1 SHALL NOT serve it.
+
+#### Scenario: Former room address
+- **WHEN** a frame of the portal opens `/sdk/private/{roomId}?folder={id}`
+- **THEN** it is redirected to `/sdk/encrypted/{roomId}?folder={id}`
+
+#### Scenario: Former address framed by another origin
+- **WHEN** a page of another origin frames `/sdk/private`
+- **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do

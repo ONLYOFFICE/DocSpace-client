@@ -143,6 +143,7 @@ import {
   askAIImpl,
 } from "./contextOptionsStore/actions.helpers";
 import type DialogsStore from "./DialogsStore";
+import type KnowledgeBaseFromRoomStore from "./KnowledgeBaseFromRoomStore";
 import type MediaViewerDataStore from "./MediaViewerDataStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
 import type UploadDataStore from "./UploadDataStore";
@@ -205,6 +206,10 @@ class ContextOptionsStore {
   indexingStore: IndexingStore;
 
   clientLoadingStore: ClientLoadingStore;
+
+  // Attached after construction in store/index.ts: that store is built from
+  // stores created later than this one.
+  knowledgeBaseFromRoomStore?: KnowledgeBaseFromRoomStore;
 
   linksIsLoading = false;
 
@@ -686,6 +691,17 @@ class ContextOptionsStore {
   // Kept as a delegating member — external consumers (Section Header) call it.
   onClickEditRoom = (item: TContextItem) => onClickEditRoomHelper(item);
 
+  // Spec: knowledge-base-from-room, "Summary before the start": the action
+  // only opens the dialog; nothing is created before the user confirms there.
+  onCreateKnowledgeBase = (item: TContextItem, t: TTranslation) => {
+    if (this.knowledgeBaseFromRoomStore?.refuseWhileRunning(t)) return;
+
+    this.dialogsStore.setCreateKnowledgeBaseFromRoomDialog(
+      true,
+      item as unknown as TRoom,
+    );
+  };
+
   onSaveAsTemplate = (item: TContextItem) => {
     const event: TStoreCustomEvent = new CustomEvent(Events.SAVE_AS_TEMPLATE, {
       detail: {
@@ -1131,15 +1147,12 @@ class ContextOptionsStore {
     this.dialogsStore.setSelectFileKnowledgeRoomDialogVisible(true);
   };
 
-  onShowGenerateSkillDialog = () => {
-    this.dialogsStore.setGenerateSkillDialogVisible(true);
+  // The request is performed by SkillSetChatBridge, which holds the chat
+  // stores: the chat opens with a skill asked for in its composer.
+  onCreateSkillWithAI = () => {
+    this.filesActionsStore.aiPresetsStore?.requestCreateSkill();
   };
 
-  /**
-   * "Create skill with AI" is offered while the AI can write one: AI services
-   * are on and AI is set up on the portal (unknown counts as set up until the
-   * chat profiles are read, as for the AI rooms).
-   */
   /**
    * A Markdown file can be created: the Markdown plugin, which opens it for
    * editing, is enabled.
@@ -1156,10 +1169,23 @@ class ContextOptionsStore {
     return !!this.settingsStore.aiServicesEnabled;
   }
 
+  /**
+   * A skill can be written with AI where the chat that writes it works: the
+   * AI services are on and set up (unknown counts as set up until the chat
+   * profiles are read, as for the AI rooms), and the user may use the chat,
+   * as Shell's `canUseAi` says - a signed-in user who is no guest, on a
+   * portal whose paid period has not run out. Elsewhere the item would open
+   * nothing.
+   */
   get isCreateSkillWithAIAvailable() {
+    const { user } = this.userStore;
+
     return (
-      this.settingsStore.aiServicesEnabled &&
-      this.settingsStore.aiReady !== false
+      !!this.settingsStore.aiServicesEnabled &&
+      this.settingsStore.aiReady !== false &&
+      !!user &&
+      !user.isVisitor &&
+      !this.currentTariffStatusStore.isNotPaidPeriod
     );
   }
 

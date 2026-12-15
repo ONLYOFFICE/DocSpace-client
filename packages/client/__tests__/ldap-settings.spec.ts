@@ -36,13 +36,17 @@
 import { http } from "msw";
 import type { Page } from "@playwright/test";
 import { LDAPCertificateProblem } from "@docspace/shared/enums";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { quotaSuccess } from "@docspace/shared/__mocks__/handlers/portal/quota";
 import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e/utils";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const URL = "/portal-settings/integration/ldap";
 const LDAP_PATH = `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/settings/ldap`;

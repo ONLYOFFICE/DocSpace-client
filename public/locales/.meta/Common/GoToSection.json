@@ -3,7 +3,7 @@
   "content": "Go to {{sectionName}}",
   "content_en_sha1_hash": "c1337f981bf1d4a2b8b5f06ade64c7b13617b7ef",
   "created_at": "2025-05-19T21:30:55.713Z",
-  "updated_at": "2026-12-02T16:00:44.846Z",
+  "updated_at": "2026-12-07T07:47:33.625Z",
   "comment": {
     "text": "This is a button label or link text that directs the user to a specific section of the application. `{{sectionName}}` will be replaced by the name of the target section (e.g., \"AI Agents\", \"My Documents\").",
     "is_auto": true,
@@ -31,7 +31,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx",
-      "line_number": 169,
+      "line_number": 179,
       "context": "}}\n />\n </Text>\n <Button\n className={styles.pluginSdkButton}\n label={t(\"Common:GoToSection\", { sectionName: t(\"PluginSDK\") })}\n size={ButtonSize.small}\n primary\n onClick={() => navigate(PLUGIN_SDK_PATH)}\n testId=\"plugin_sdk_page_button\"\n />",
       "module": "/packages/client"
     },

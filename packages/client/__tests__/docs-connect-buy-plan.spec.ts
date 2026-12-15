@@ -51,10 +51,12 @@ import type {
   DocsConnectPreset,
   DocsConnectHandlersOptions,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const DOCS_CONNECT_ROUTE = "/developer-tools/docs-connect";
 const FROZEN_NOW_MS = new Date(DOCS_CONNECT_FROZEN_NOW).getTime();

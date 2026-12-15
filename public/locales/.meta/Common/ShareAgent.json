@@ -3,7 +3,7 @@
   "content": "Share agent",
   "content_en_sha1_hash": "7bdf7d08e7f85d395c9ffb3a8a55c6697e89f775",
   "created_at": "2026-11-27T15:01:21.525Z",
-  "updated_at": "2026-12-02T16:00:44.453Z",
+  "updated_at": "2026-12-07T07:47:33.613Z",
   "comment": {
     "text": "",
     "is_auto": false,
@@ -18,7 +18,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/Section/Header/index.js",
-      "line_number": 955,
+      "line_number": 956,
       "context": "? getAgentRights(selectedFolder)\n : null;\n const showShareAgent = !!agentRights?.share;\n \n const navigationButtonLabel = showShareAgent\n ? t(\"Common:ShareAgent\")\n : showNavigationButton\n ? isFormRoomRoot\n ? t(\"Files:ShareSpace\")\n : t(\"Files:ShareRoom\")\n : null;",
       "module": "/packages/client"
     },

@@ -325,6 +325,11 @@
             "tooltip": "🛠️ Start the \"update e2e screenshots (client)\" task"
           },
           {
+            "label": "Client E2E update screenshots — failed only",
+            "task": "Test | Test e2e docker update-screenshots failed (client)",
+            "tooltip": "🛠️ Re-run only the tests that failed last time and update their screenshots (client)"
+          },
+          {
             "label": "Client E2E dev docker",
             "task": "Test | Test e2e docker dev (client)",
             "tooltip": "🛠️ Start the \"dev e2e tests in docker (rebuild from sources)\" task"
@@ -333,6 +338,11 @@
             "label": "Client E2E dev update screenshots",
             "task": "Test | Test e2e docker dev update-screenshots (client)",
             "tooltip": "🛠️ Start the \"dev update e2e screenshots (client)\" task"
+          },
+          {
+            "label": "Client E2E dev update screenshots — failed only",
+            "task": "Test | Test e2e docker dev update-screenshots failed (client)",
+            "tooltip": "🛠️ Rebuild from sources, then re-run only the tests that failed last time and update their screenshots (client)"
           },
           {
             "label": "Client E2E run UI — plugins only",
@@ -390,6 +400,11 @@
             "tooltip": "🛠️ Start the \"update e2e screenshots (login)\" task"
           },
           {
+            "label": "Login E2E update screenshots — failed only",
+            "task": "Test | Test e2e docker update-screenshots failed (login)",
+            "tooltip": "🛠️ Re-run only the tests that failed last time and update their screenshots (login)"
+          },
+          {
             "label": "Login E2E dev docker",
             "task": "Test | Test e2e docker dev (login)",
             "tooltip": "🛠️ Start the \"dev e2e tests in docker (rebuild from sources)\" task"
@@ -398,6 +413,11 @@
             "label": "Login E2E dev update screenshots",
             "task": "Test | Test e2e docker dev update-screenshots (login)",
             "tooltip": "🛠️ Start the \"dev update e2e screenshots (login)\" task"
+          },
+          {
+            "label": "Login E2E dev update screenshots — failed only",
+            "task": "Test | Test e2e docker dev update-screenshots failed (login)",
+            "tooltip": "🛠️ Rebuild from sources, then re-run only the tests that failed last time and update their screenshots (login)"
           },
           {
             "label": "Login E2E clear docker",
@@ -430,6 +450,11 @@
             "tooltip": "🛠️ Start the \"update e2e screenshots (SDK)\" task"
           },
           {
+            "label": "SDK E2E update screenshots — failed only",
+            "task": "Test | Test e2e docker update-screenshots failed (SDK)",
+            "tooltip": "🛠️ Re-run only the tests that failed last time and update their screenshots (SDK)"
+          },
+          {
             "label": "SDK E2E dev docker",
             "task": "Test | Test e2e docker dev (SDK)",
             "tooltip": "🛠️ Start the \"dev e2e tests in docker (rebuild from sources)\" task"
@@ -438,6 +463,11 @@
             "label": "SDK E2E dev update screenshots",
             "task": "Test | Test e2e docker dev update-screenshots (SDK)",
             "tooltip": "🛠️ Start the \"dev update e2e screenshots (SDK)\" task"
+          },
+          {
+            "label": "SDK E2E dev update screenshots — failed only",
+            "task": "Test | Test e2e docker dev update-screenshots failed (SDK)",
+            "tooltip": "🛠️ Rebuild from sources, then re-run only the tests that failed last time and update their screenshots (SDK)"
           },
           {
             "label": "SDK E2E clear docker",
@@ -470,6 +500,11 @@
             "tooltip": "🛠️ Start the \"update e2e screenshots (management)\" task"
           },
           {
+            "label": "Management E2E update screenshots — failed only",
+            "task": "Test | Test e2e docker update-screenshots failed (management)",
+            "tooltip": "🛠️ Re-run only the tests that failed last time and update their screenshots (management)"
+          },
+          {
             "label": "Management E2E dev docker",
             "task": "Test | Test e2e docker dev (management)",
             "tooltip": "🛠️ Start the \"dev e2e tests in docker (rebuild from sources)\" task"
@@ -478,6 +513,11 @@
             "label": "Management E2E dev update screenshots",
             "task": "Test | Test e2e docker dev update-screenshots (management)",
             "tooltip": "🛠️ Start the \"dev update e2e screenshots (management)\" task"
+          },
+          {
+            "label": "Management E2E dev update screenshots — failed only",
+            "task": "Test | Test e2e docker dev update-screenshots failed (management)",
+            "tooltip": "🛠️ Rebuild from sources, then re-run only the tests that failed last time and update their screenshots (management)"
           },
           {
             "label": "Management E2E clear docker",
@@ -510,6 +550,11 @@
             "tooltip": "🛠️ Start the \"update e2e screenshots (editor)\" task"
           },
           {
+            "label": "Editor E2E update screenshots — failed only",
+            "task": "Test | Test e2e docker update-screenshots failed (editor)",
+            "tooltip": "🛠️ Re-run only the tests that failed last time and update their screenshots (editor)"
+          },
+          {
             "label": "Editor E2E dev docker",
             "task": "Test | Test e2e docker dev (editor)",
             "tooltip": "🛠️ Start the \"dev e2e tests in docker (rebuild from sources)\" task"
@@ -518,6 +563,11 @@
             "label": "Editor E2E dev update screenshots",
             "task": "Test | Test e2e docker dev update-screenshots (editor)",
             "tooltip": "🛠️ Start the \"dev update e2e screenshots (editor)\" task"
+          },
+          {
+            "label": "Editor E2E dev update screenshots — failed only",
+            "task": "Test | Test e2e docker dev update-screenshots failed (editor)",
+            "tooltip": "🛠️ Rebuild from sources, then re-run only the tests that failed last time and update their screenshots (editor)"
           },
           {
             "label": "Editor E2E clear docker",

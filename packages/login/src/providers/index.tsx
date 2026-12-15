@@ -90,18 +90,20 @@ export const Providers = ({
   );
   const searchParams = useSearchParams();
   const confirmType = searchParams?.get("type");
+  const pathName = usePathname();
 
   let shouldRedirect = true;
   // The links that bring a deactivated or a blocked portal back must open
-  // their confirmation page instead of the unavailable one.
+  // their confirmation page, or the invalid link page they end on, instead of
+  // the unavailable one.
   if (
     redirectURL === "/unavailable" &&
-    (confirmType === "PortalContinue" || confirmType === "PortalUnblock")
+    (confirmType === "PortalContinue" ||
+      confirmType === "PortalUnblock" ||
+      pathName === "/error/link-invalid")
   ) {
     shouldRedirect = false;
   }
-
-  const pathName = usePathname();
 
   const [desktopTheme, setDesktopTheme] = React.useState<ThemeKeys>();
 

@@ -119,7 +119,7 @@ describe("GhostStateToastEffect", () => {
 
     expect(toastr.clear).toHaveBeenCalled();
     expect(open).toHaveBeenCalledWith(
-      `${window.location.origin}/profile/keys-management`,
+      `${window.location.origin}/profile/encryption`,
       "_blank",
     );
     expect(toastr.info).not.toHaveBeenCalled();

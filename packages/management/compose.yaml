@@ -14,6 +14,9 @@ services:
       - ./__tests__:/app/packages/management/__tests__
       - ./playwright.config.ts:/app/packages/management/playwright.config.ts
       - ../../playwright-report/management:/app/playwright-report/management
+      # Keeps test-results/.last-run.json past the container, so a later
+      # --last-failed run (the *:failed scripts) knows what failed.
+      - ./test-results:/app/packages/management/test-results
   # Dev mode: mount source code so you can iterate without rebuilding the image.
   # Rebuilds dist inside the container on each run.
   tests-dev:
@@ -50,3 +53,6 @@ services:
       - ./playwright.config.ts:/app/packages/management/playwright.config.ts
       # Reports output
       - ../../playwright-report/management:/app/playwright-report/management
+      # Keeps test-results/.last-run.json past the container, so a later
+      # --last-failed run (the *:failed scripts) knows what failed.
+      - ./test-results:/app/packages/management/test-results

@@ -55,6 +55,7 @@ import type { SdkFolderType } from "@onlyoffice/apps-ui-kit/selectors/Files/File
 import PluginStore from "SRC_DIR/store/PluginStore";
 import FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
+import { getRoomSectionTreeFolders } from "SRC_DIR/components/FilesSelector/utils";
 
 type Props = {
   pluginSelectorProps: TFilesSelector;
@@ -66,6 +67,8 @@ type InjectedProps = {
   getIcon: FilesSettingsStore["getIcon"];
   rootFolderType: SelectedFolderStore["rootFolderType"];
   disabledCreatePublicRoom: boolean;
+  withRoomsTreeFolder: boolean;
+  withFormsTreeFolder: boolean;
 };
 
 const PluginFilesSelector = ({
@@ -74,6 +77,8 @@ const PluginFilesSelector = ({
   getIcon,
   rootFolderType,
   disabledCreatePublicRoom,
+  withRoomsTreeFolder,
+  withFormsTreeFolder,
   pluginName,
 }: Props) => {
   const { t } = useTranslation(["Common"]);
@@ -94,6 +99,7 @@ const PluginFilesSelector = ({
     cancelButtonLabel,
     submitButtonLabel,
     isRoomsOnly,
+    withAIChat,
     isMultiSelect,
     filterParam,
   } = selectorProps;
@@ -160,9 +166,7 @@ const PluginFilesSelector = ({
       selectedItemType,
       isRoot,
       selectedItemSecurity: selectedItemSecurity as
-        | FilesSecurity
-        | Security
-        | undefined,
+        FilesSecurity | Security | undefined,
       selectedFileInfo,
     });
 
@@ -226,6 +230,9 @@ const PluginFilesSelector = ({
       withFooterInput={!!withFooterInput}
       disabledItems={[]}
       isRoomsOnly={!!isRoomsOnly}
+      withAIRoomsTreeFolder={!!withAIChat}
+      withRoomsTreeFolder={withRoomsTreeFolder}
+      withFormsTreeFolder={withFormsTreeFolder}
       isThirdParty={false}
       currentFolderId={currentFolderId ?? ""}
       footerCheckboxLabel={footerCheckboxLabel ?? ""}
@@ -252,15 +259,18 @@ const PluginFilesSelector = ({
   );
 };
 
-export default inject<TStore>(({ filesSettingsStore, selectedFolderStore }) => {
-  const { getIcon, isExternalShareRestricted, externalShareApplyToRooms } =
-    filesSettingsStore;
-  const { rootFolderType } = selectedFolderStore;
+export default inject<TStore>(
+  ({ filesSettingsStore, selectedFolderStore, appsStore }) => {
+    const { getIcon, isExternalShareRestricted, externalShareApplyToRooms } =
+      filesSettingsStore;
+    const { rootFolderType } = selectedFolderStore;
 
-  return {
-    getIcon,
-    rootFolderType,
-    disabledCreatePublicRoom:
-      isExternalShareRestricted && externalShareApplyToRooms,
-  };
-})(observer(PluginFilesSelector));
+    return {
+      getIcon,
+      rootFolderType,
+      disabledCreatePublicRoom:
+        isExternalShareRestricted && externalShareApplyToRooms,
+      ...getRoomSectionTreeFolders(appsStore.isInstalled, {}),
+    };
+  },
+)(observer(PluginFilesSelector));

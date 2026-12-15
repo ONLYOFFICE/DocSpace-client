@@ -33,6 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
+
+import { isSignedOut } from "@/api/people";
 import {
   getFilesSettings,
   getFolder,
@@ -83,6 +86,8 @@ export default async function Page({
   if (rawParams.auth === "oauth") {
     return <FilesSelectorOAuth baseConfig={baseConfig} />;
   }
+
+  if (await isSignedOut()) return <FrameAccessDenied />;
 
   const clientProps = await loadFilesSelectorProps(ssrDeps, baseConfig);
   if ("privateTarget" in clientProps) return <PrivateTargetNotAvailable />;

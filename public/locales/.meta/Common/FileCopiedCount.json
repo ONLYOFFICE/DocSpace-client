@@ -3,7 +3,7 @@
   "content": "Files copied ({{count}}).",
   "content_en_sha1_hash": "a934606c440fb99de1855571a1ee37bacb4a0754",
   "created_at": "2025-05-19T21:30:54.794Z",
-  "updated_at": "2026-08-17T17:23:21.762Z",
+  "updated_at": "2026-12-07T07:47:33.722Z",
   "comment": {
     "text": "This is a toast message indicating that multiple files have been copied. The `{{count}}` variable represents the number of files.",
     "is_auto": true,
@@ -24,9 +24,33 @@
       "module": "/packages/client"
     },
     {
+      "file_path": "/packages/client/src/store/uploadDataStore/finish.helpers.tsx",
+      "line_number": 160,
+      "context": "const isMove = isCopy && contexts.every((context) => context?.moveSource);\n toastr.success(\n isMove\n ? t(\"Common:FileMovedCount\", { count })\n : isCopy\n ? t(\"Common:FileCopiedCount\", { count })\n : t(\"Common:ItemsSuccessfullyUploaded\", { count }),\n );\n return;\n }",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/sdk/src/app/(docspace)/_components/info-panel/views/History/useFeedTranslation.tsx",
       "line_number": 131,
       "context": "return t(\"Common:FileCopiedTo\", {\n folderTitle: (feed.data as TFeedData).parentTitle,\n });\n }\n if (hasRelatedItems)\n return t(\"Common:FileCopiedCount\", {\n count,\n });\n return t(\"Common:FilesCopiedNotify\");\n case FeedActionKeys.FileDeleted:\n if (hasRelatedItems)",
+      "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(personal-files)/_hooks/useDocsActions.ts",
+      "line_number": 415,
+      "context": "(i) => i.status === \"uploaded\",\n ).length;\n // Spec: private-rooms/sdk-surface, \"SDK reports a copy of encrypted files as a copy\"\n toastr.success(\n isCopy\n ? t(\"Common:FileCopiedCount\", { count: successCount })\n : t(\"Common:ItemsSuccessfullyUploaded\", { count: successCount }),\n );\n router.refresh();\n }\n },",
+      "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(private)/_hooks/useEncryptedCopyMove.ts",
+      "line_number": 149,
+      "context": "folderId,\n roomId,\n });\n if (controller.signal.aborted) return;\n // Spec: private-rooms/sdk-surface, \"SDK reports a copy of encrypted files as a copy\"\n if (result.ok) toastr.success(t(\"Common:FileCopiedCount\", { count: 1 }));\n } catch (error) {\n if (controller.signal.aborted) return;\n // Typed crypto errors carry precise diagnostic messages; untyped errors\n // (network, ACL, unexpected) surface the operation-level failure key.\n toastr.error(",
+      "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(private)/_hooks/useEncryptedCopyMove.ts",
+      "line_number": 149,
+      "context": "folderId,\n roomId,\n });\n if (controller.signal.aborted) return;\n // Spec: private-rooms/sdk-surface, \"SDK reports a copy of encrypted files as a copy\"\n if (result.ok) toastr.success(t(\"Common:FileCopiedCount\", { count: 1 }));\n } catch (error) {\n if (controller.signal.aborted) return;\n // Typed crypto errors carry precise diagnostic messages; untyped errors\n // (network, ACL, unexpected) surface the operation-level failure key.\n toastr.error(",
       "module": "/packages/sdk"
     }
   ],

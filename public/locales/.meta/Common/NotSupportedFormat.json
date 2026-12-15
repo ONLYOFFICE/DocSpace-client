@@ -3,7 +3,7 @@
   "content": "Sorry, this file format isn't supported",
   "content_en_sha1_hash": "44faa0a5086202b59ef30646e8573a659f5c5bc0",
   "created_at": "2025-05-19T21:30:46.955Z",
-  "updated_at": "2026-12-02T16:00:45.635Z",
+  "updated_at": "2026-12-07T07:47:33.772Z",
   "comment": {
     "text": "This is an error toast message displayed when a user attempts to upload a file with an unsupported format.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx",
-      "line_number": 173,
+      "line_number": 185,
       "context": "const onDropFiles = useEventCallback((files: File[]) => {\n const archive = files.find((file) => /\\.zip$/i.test(file.name));\n \n if (archive) onPickFile(archive);\n else if (files.length) toastr.error(t(\"Common:NotSupportedFormat\"));\n });\n \n const onFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {\n const file = e.target.files?.[0];",
       "module": "/packages/client"
     },

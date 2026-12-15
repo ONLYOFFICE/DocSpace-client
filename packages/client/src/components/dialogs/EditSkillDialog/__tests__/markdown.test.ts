@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getMarkdownEdit, type TMarkdownAction } from "../markdown";
+import { getMarkdownEdit, withoutLeadingTitle, type TMarkdownAction } from "../markdown";
 
 const apply = (text: string, from: number, to: number, action: TMarkdownAction) => {
   const edit = getMarkdownEdit(text, from, to, action);
@@ -68,5 +68,29 @@ describe("getMarkdownEdit", () => {
     expect(apply("- one\n- two", 0, 11, "numbered").result).toBe("1. one\n2. two");
     expect(apply("- one\n- two", 0, 11, "bulleted").result).toBe("one\ntwo");
     expect(apply("# Title", 3, 3, "heading").result).toBe("Title");
+  });
+});
+
+describe("withoutLeadingTitle", () => {
+  it("drops the level-one heading the text opens with and the blank lines after it", () => {
+    expect(withoutLeadingTitle("# Sales report\n\nDrafts the report.\n\n## Steps")).toBe(
+      "Drafts the report.\n\n## Steps",
+    );
+    expect(withoutLeadingTitle("\n\n# Sales report #\r\n\r\nText")).toBe("Text");
+  });
+
+  it("keeps a text that opens with anything else", () => {
+    for (const text of [
+      "Drafts the report.\n\n# Later heading",
+      "## Steps\n\n1. Collect",
+      "#tag is no heading",
+      "```\n# a comment in code\n```",
+    ]) {
+      expect(withoutLeadingTitle(text)).toBe(text);
+    }
+  });
+
+  it("keeps a text that is nothing but its heading", () => {
+    expect(withoutLeadingTitle("# Sales report\n")).toBe("# Sales report\n");
   });
 });

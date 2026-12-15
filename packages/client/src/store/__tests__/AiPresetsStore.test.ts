@@ -481,6 +481,15 @@ describe("AiPresetsStore", () => {
     expect(store.consumeUseInChat()).toBeNull();
   });
 
+  it("records Create skill with AI once", () => {
+    const store = new AiPresetsStore();
+    expect(store.consumeCreateSkill()).toBe(false);
+    store.requestCreateSkill();
+    expect(store.pendingCreateSkill).toBe(true);
+    expect(store.consumeCreateSkill()).toBe(true);
+    expect(store.consumeCreateSkill()).toBe(false);
+  });
+
   it("makes the skill sets used in chat its context rooms until an agent is picked", () => {
     const store = new AiPresetsStore();
     expect(store.chatContextRooms).toBeNull();

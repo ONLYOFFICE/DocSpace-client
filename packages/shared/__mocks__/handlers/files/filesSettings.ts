@@ -1208,7 +1208,15 @@ export const filesSettingsHandler = (
   });
 };
 
-export const PATH_PRIVATE_ROOM_LINKS = "files/settings/external/private";
+export const filesSettingsUnauthorizedHandler = (port: string) =>
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH}`, () =>
+    Response.json(
+      { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+      { status: 401 },
+    ),
+  );
+
+export const PATH_PRIVATE_ROOM_LINKS = "files/settings/external/encrypted";
 
 /**
  * SettingsController.PrivateRoomLinks ->

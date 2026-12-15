@@ -45,6 +45,7 @@ import type {
   RoomsType,
   ShareAccessRights,
   ValidationStatus,
+  VectorizationStatus,
 } from "../../enums";
 import type {
   TAvailableShareRights,
@@ -80,6 +81,59 @@ export type TRoomSecurity = {
   Download: boolean;
   CopySharedLink: boolean;
   UseChat: boolean;
+  CreateKnowledgeBase: boolean;
+};
+
+// Server: KnowledgeBaseSkipReason, sent as its name. `None` is a file the
+// knowledge base takes; the others are the first reason that leaves it out.
+export type TKnowledgeBaseSkipReason =
+  | "None"
+  | "NoAccess"
+  | "UnsupportedFormat"
+  | "TooLarge";
+
+// Server: KnowledgeBaseSourceFileDto.
+export type TKnowledgeBaseSourceFile = {
+  id: number;
+  title: string;
+  reason: TKnowledgeBaseSkipReason;
+};
+
+// Server: KnowledgeBaseSourceSummaryDto. Every file of the room is counted
+// once: either as eligible or under the first reason that leaves it out
+// (access, then format, then size). `files` names each counted file.
+export type TKnowledgeBaseSourceSummary = {
+  eligibleCount: number;
+  eligibleSize: number;
+  skipped: {
+    unsupportedFormat: number;
+    tooLarge: number;
+    noAccess: number;
+  };
+  protected: boolean;
+  files: TKnowledgeBaseSourceFile[];
+};
+
+// Server: CreateKnowledgeBaseFromRoomRequest.
+export type TCreateKnowledgeBaseFromRoomData = {
+  title: string;
+  confirmProtected?: boolean;
+};
+
+// Server: KnowledgeBaseCreatingStatusDto, the record of one job. Each start
+// makes a job of its own, named by `id`. `roomId` is -1 until the base
+// exists and after a failed operation that deleted it; `error` is null when
+// there is none. `skippedCount` holds the files of the room that were left
+// out as not eligible and the files whose copy failed.
+export type TKnowledgeBaseCreatingStatus = {
+  id: string;
+  sourceRoomId: number;
+  roomId: number;
+  progress: number;
+  error: string | null;
+  isCompleted: boolean;
+  copiedCount: number;
+  skippedCount: number;
 };
 
 export type TRoomLifetime = {
@@ -101,6 +155,20 @@ export type TWatermark = {
   isImage?: boolean;
 };
 
+/** A room an agent links, as its `aiSummary` names it. */
+export type TAiSummaryRoom = { id: number; title: string };
+
+/**
+ * What an agent is made of, as its room answers it: its own chat model,
+ * `null` when it has none or its profile is gone (`name` is `null` when the
+ * models could not be read), and its linked rooms by title.
+ */
+export type TAiSummary = {
+  model: { profileId: string; name: string | null } | null;
+  skillSets: TAiSummaryRoom[];
+  knowledgeBases: TAiSummaryRoom[];
+};
+
 export type TRoom = {
   parentId: number;
   filesCount: number;
@@ -110,6 +178,14 @@ export type TRoom = {
    * not. Only a skill set and a knowledge base carry it.
    */
   linkedProjectsCount?: number;
+  /** Only an agent carries it. */
+  aiSummary?: TAiSummary;
+  /**
+   * How far the files of a knowledge base are indexed: `Failed` when one
+   * could not be, else `InProgress` while one is, else `Completed`; `null`
+   * when no file is queued. Only a knowledge base carries it.
+   */
+  vectorizationStatus?: VectorizationStatus | null;
   new: number;
   mute: boolean;
   tags: string[];
@@ -420,6 +496,12 @@ export enum FeedActionKeys {
   RoomGroupRemove = "RoomGroupRemove",
   AgentCreated = "AgentCreated",
   AgentRenamed = "AgentRenamed",
+  SkillSetCreated = "SkillSetCreated",
+  SkillSetRenamed = "SkillSetRenamed",
+  KnowledgeBaseCreated = "KnowledgeBaseCreated",
+  KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
+  SkillSetCopied = "SkillSetCopied",
+  KnowledgeBaseCopied = "KnowledgeBaseCopied",
 }
 
 export type CapitalizedFeedAction = Capitalize<FeedAction>;

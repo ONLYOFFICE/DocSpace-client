@@ -84,22 +84,40 @@ const roomLogo = (color: string) => ({
   cover: null,
 });
 
+/**
+ * A Knowledge room as the list answers it, with the indexing state of its
+ * files (`FolderDto.VectorizationStatus`): failed over in progress over
+ * completed, `null` with no file queued.
+ */
+export type KnowledgeBaseMock = AiHubRoomMock & {
+  vectorizationStatus: KnowledgeFileMockStatusValue | null;
+};
+
+const baseStatus = (seeds: KnowledgeFileSeed[]): KnowledgeFileMockStatusValue | null => {
+  if (!seeds.length) return null;
+  if (seeds.some((seed) => seed.status === KnowledgeFileMockStatus.Failed))
+    return KnowledgeFileMockStatus.Failed;
+  if (seeds.some((seed) => seed.status === KnowledgeFileMockStatus.InProgress))
+    return KnowledgeFileMockStatus.InProgress;
+  return KnowledgeFileMockStatus.Completed;
+};
+
 const knowledgeBase = (
   id: number,
   title: string,
   color: string,
   updated: string,
-  filesCount: number,
   linkedProjectsCount = 0,
-): AiHubRoomMock => ({
+): KnowledgeBaseMock => ({
   ...knowledgeRoomTemplate(),
   id,
   title,
   logo: roomLogo(color),
   created: "2026-10-01T10:00:00.0000000+00:00",
   updated,
-  filesCount,
+  filesCount: SEEDS[id].length,
   linkedProjectsCount,
+  vectorizationStatus: baseStatus(SEEDS[id]),
 });
 
 /** One file failed and two are still being indexed: the base carries "Error". */
@@ -151,13 +169,12 @@ export const KNOWLEDGE_BASE_AGENTS: Record<number, AiRoomProjectMock[]> = {
  * documentation" (one file being indexed) and "Company glossary" (all
  * indexed).
  */
-export const KNOWLEDGE_BASES: AiHubRoomMock[] = [
+export const KNOWLEDGE_BASES: KnowledgeBaseMock[] = [
   knowledgeBase(
     KNOWLEDGE_BASE_FAILED_ID,
     "Company policies",
     "5CC5D4",
     "2026-11-17T10:00:00.0000000+00:00",
-    SEEDS[KNOWLEDGE_BASE_FAILED_ID].length,
     KNOWLEDGE_BASE_AGENTS[KNOWLEDGE_BASE_FAILED_ID].length,
   ),
   knowledgeBase(
@@ -165,14 +182,12 @@ export const KNOWLEDGE_BASES: AiHubRoomMock[] = [
     "Product documentation",
     "8570FF",
     "2026-11-16T10:00:00.0000000+00:00",
-    SEEDS[KNOWLEDGE_BASE_INDEXING_ID].length,
   ),
   knowledgeBase(
     KNOWLEDGE_BASE_INDEXED_ID,
     "Company glossary",
     "FF6680",
     "2026-11-15T10:00:00.0000000+00:00",
-    SEEDS[KNOWLEDGE_BASE_INDEXED_ID].length,
   ),
 ];
 
@@ -332,6 +347,20 @@ export const knowledgeBaseFolderHandler = (
   );
 
 /**
+ * `GET files/folder/:id` for a knowledge base: the room as the client reads
+ * it again on its `update-folder`. Any other folder is left to the other
+ * handlers.
+ */
+export const knowledgeBaseInfoHandler = (
+  port: string,
+  bases: AiHubRoomMock[] = KNOWLEDGE_BASES,
+) =>
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/folder/:id`, ({ params }) => {
+    const base = bases.find((room) => String(room.id) === params.id);
+    return base ? HttpResponse.json({ response: { ...base, isRoom: true } }) : undefined;
+  });
+
+/**
  * The "AI rooms" section with the stock knowledge bases as its Knowledge
  * rooms and their files; the agents are the stock projects. The base
  * handler comes first, so a base opens with its files rather than empty.
@@ -352,6 +381,7 @@ export const aiKnowledgeBasesHandlers = (
   } = {},
 ) => [
   knowledgeBaseFolderHandler(port, bases, files),
+  knowledgeBaseInfoHandler(port, bases),
   aiRoomProjectsHandler(port, agents),
   ...aiSectionsHandlers(port, projects, bases),
 ];

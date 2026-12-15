@@ -71,7 +71,7 @@ An Agent manager SHALL be offered: the chat, Agent info, Edit agent, Rename, Sha
 - **THEN** it has Share agent and leave, and neither Edit agent, Delete agent nor change owner
 
 ### Requirement: What a Member is offered
-A Member SHALL be offered: the chat, Agent info (`Common:AgentInfo`), the agent's skill sets and knowledge bases to read, their own data sources to add and remove, pin, notifications and leave. A Member SHALL NOT be offered Edit agent, Rename, Share agent, Delete agent, change owner, role changes, removals, any "Manage ..." row of the agent's skill sets and knowledge bases, or the model picker of the agent's chat.
+A Member SHALL be offered: the chat, Agent info (`Common:AgentInfo`), the agent's skill sets and knowledge bases to read, their own working folders to add and remove, pin, notifications and leave. A Member SHALL NOT be offered Edit agent, Rename, Share agent, Delete agent, change owner, role changes, removals, any "Manage ..." row of the agent's skill sets and knowledge bases, or the model picker of the agent's chat.
 
 #### Scenario: Member in the agent's chat
 - **WHEN** a Member opens the agent's page

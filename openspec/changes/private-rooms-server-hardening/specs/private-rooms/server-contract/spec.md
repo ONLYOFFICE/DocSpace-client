@@ -220,10 +220,6 @@ The server SHALL remove a user's file keys from every encrypted file of a privat
 - **WHEN** a member leaves a private room
 - **THEN** the leaver's keys are gone from every encrypted file of the room
 
-#### Scenario: Key removal fails after the share is written
-- **WHEN** a member's share of a private room is removed and the removal of their file keys then fails
-- **THEN** the server leaves no state in which the member has lost the room while their keys stay on the files: the share removal and the key removal are applied together or not at all
-
 #### Scenario: Owner keeps the keys
 - **WHEN** the owner clears the room's access, sets their own share to none or has it removed by a manager
 - **THEN** the owner keeps their keys and stays the owner
@@ -248,7 +244,7 @@ The server SHALL refuse with 403 a portal administrator who is not a member clea
 - **THEN** the members lose their keys on every encrypted file of the room and the owner keeps theirs
 
 ### Requirement: Private rooms need a Document Server that encrypts
-The server SHALL refuse with 403, after the key check, the creation of a private room or a private AI agent, and with 415 the editor configuration of an encrypted file of a private room, while the connected Document Server does not serve the crypto library the browser decrypts with.
+The server SHALL refuse with 403, after the key check, the creation of a private room, and with 415 the editor configuration of an encrypted file of a private room, while the connected Document Server does not serve the crypto library the browser decrypts with.
 
 #### Scenario: Room created without the library
 - **WHEN** a user with encryption keys creates a private room and the Document Server does not serve the crypto library

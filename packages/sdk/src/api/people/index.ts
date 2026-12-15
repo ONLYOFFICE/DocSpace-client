@@ -40,30 +40,41 @@ import { createRequest } from "@docspace/shared/utils/next-ssr-helper";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { logger } from "@/../logger.mjs";
 
-export const getSelf = cache(async (): Promise<TUser | undefined> => {
-  logger.debug("Start GET /people/@self");
+const loadSelf = cache(
+  async (): Promise<{ user?: TUser; signedOut: boolean }> => {
+    logger.debug("Start GET /people/@self");
 
-  try {
-    const cookieStore = await cookies();
-    const authToken = cookieStore.get("asc_auth_key");
+    try {
+      const cookieStore = await cookies();
+      const authToken = cookieStore.get("asc_auth_key");
 
-    if (!authToken) return;
+      if (!authToken) return { signedOut: true };
 
-    const [req] = await createRequest([`/people/@self`], [["", ""]], "GET");
-    const res = await fetch(req, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-    });
+      const [req] = await createRequest([`/people/@self`], [["", ""]], "GET");
+      const res = await fetch(req, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
 
-    if (res.status === 401 || !res.ok) {
-      logger.error(`GET /people/@self failed: ${res.status}`);
-      return;
+      if (!res.ok) {
+        logger.error(`GET /people/@self failed: ${res.status}`);
+        return { signedOut: res.status === 401 };
+      }
+
+      const self = await res.json();
+
+      return { user: self.response, signedOut: false };
+    } catch (error) {
+      logger.error(`Error in getSelf: ${error}`);
+      return { signedOut: false };
     }
+  },
+);
 
-    const self = await res.json();
+export const getSelf = cache(
+  async (): Promise<TUser | undefined> => (await loadSelf()).user,
+);
 
-    return self.response;
-  } catch (error) {
-    logger.error(`Error in getSelf: ${error}`);
-  }
-});
+export const isSignedOut = cache(
+  async (): Promise<boolean> => (await loadSelf()).signedOut,
+);

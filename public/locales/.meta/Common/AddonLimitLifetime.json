@@ -1,0 +1,21 @@
+{
+  "key_path": "AddonLimitLifetime",
+  "content": "Lifetime spending limit.",
+  "content_en_sha1_hash": "d00a4da7ee329fe12a619c398bf437c2ba079a7e",
+  "created_at": "2026-12-07T07:45:42.150Z",
+  "updated_at": "2026-12-07T07:45:42.150Z",
+  "comment": {
+    "text": "Caption under the AI spending usage bar in the Active add-ons block on the billing Overview page. Shown instead of 'Resets {{date}}.' when the workspace AI spending limit never resets (lifetime period). Full sentence with a period.",
+    "is_auto": false,
+    "updated_at": "2026-12-07T08:00:00.000Z"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

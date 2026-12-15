@@ -3,7 +3,7 @@
   "content": "Enable",
   "content_en_sha1_hash": "20063ad9053289cecaa20ae630ed2dd758282a07",
   "created_at": "2025-05-19T21:30:44.923Z",
-  "updated_at": "2026-12-02T16:00:44.580Z",
+  "updated_at": "2026-12-07T07:47:33.656Z",
   "comment": {
     "text": "This is a button label. It appears in various contexts, such as enabling a backup service, changing a user's status, or activating an ad management setting.",
     "is_auto": true,
@@ -51,6 +51,12 @@
       "file_path": "/packages/client/src/pages/PortalSettings/categories/integration/ThirdPartyServicesSettings/sub-components/ExternalDbModal/ExternalDbModal.tsx",
       "line_number": 232,
       "context": "</ModalDialog.Body>\n <ModalDialog.Footer>\n <Button\n primary\n scale\n label={t(\"Common:Enable\")}\n type=\"submit\"\n isDisabled={!isValid || externalLoading || connected === false}\n isLoading={externalLoading}\n />\n <Button",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/security/access-portal/privateRoomLinksSwitch.tsx",
+      "line_number": 97,
+      "context": "</div>\n <ToggleButton\n isChecked={privateRoomLinks}\n isDisabled={isSaving}\n onChange={onChange}\n label={t(\"Common:Enable\")}\n dataTestId=\"private_room_links_toggle\"\n />\n </div>\n );\n };",
       "module": "/packages/client"
     },
     {

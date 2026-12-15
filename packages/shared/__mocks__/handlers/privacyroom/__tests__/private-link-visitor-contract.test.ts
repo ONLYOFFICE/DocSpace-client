@@ -228,3 +228,20 @@ describe("privateLinkVisitor mock - A visitor of a link gets the content as stor
     expect((await keys(COVERED, null)).status).toBe(403);
   });
 });
+
+describe("privateLinkVisitor mock - A member of the room gets the member key set", () => {
+  it("Member sends the token of the link", async () => {
+    handle.current!.setRoomMember(true);
+
+    const { status, body } = await keys(COVERED);
+
+    expect(status).toBe(200);
+    expect(body).toEqual([{ id: "key-1", userId: "u-1", publicKey: "pk-1" }]);
+  });
+
+  it("Member before any proof of the link", async () => {
+    handle.current!.setRoomMember(true);
+
+    expect((await keys(COVERED, null)).status).toBe(200);
+  });
+});

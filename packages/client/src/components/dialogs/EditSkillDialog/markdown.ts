@@ -182,3 +182,19 @@ export const getMarkdownEdit = (
     head: start + insert.length,
   };
 };
+
+// A level-one heading on the first line that has text, with the blank lines
+// after it; an ATX heading may close with a run of "#".
+const LEADING_TITLE = /^\s*#[ \t]+[^\n]*(?:\n(?:[ \t]*\r?\n)*)?/;
+
+/**
+ * The instructions without the level-one heading they open with. The view of
+ * a skill names it in the dialog's header, and a skill conventionally opens
+ * with a heading that names it again, so the name read twice, one under the
+ * other. Only the view drops it: the file and the edit form keep the text.
+ * A text that is nothing but the heading is kept, so the view is not empty.
+ */
+export const withoutLeadingTitle = (text: string): string => {
+  const rest = text.replace(LEADING_TITLE, "");
+  return rest.trim() ? rest : text;
+};

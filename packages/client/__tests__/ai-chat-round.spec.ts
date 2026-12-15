@@ -58,7 +58,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import type { AiChatThreadMock } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * A successful chat round and the conversations it lands in, over the
@@ -291,5 +295,59 @@ test.describe("AI chat: a round and the history", () => {
     expect(log.send).toHaveLength(1);
     expect(log.send[0].threadId).toBe(PIPELINE.threadId);
     expect(log.send[0].entityId).toBe(String(AGENT.id));
+  });
+
+  test("a long history under a top bar scrolls inside its column, not the whole page", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    const viewport = { width: 1280, height: 601 };
+    const longHistory: AiChatThreadMock[] = Array.from(
+      { length: 30 },
+      (_, i) => ({
+        threadId: aiChatThreadId(100 + i),
+        title: `Conversation ${i + 1}`,
+        lastEditDate: AT - i * 60_000,
+      }),
+    );
+    mockRequest.use(
+      roomListHandler(TEST_PORT, TypeRoomList.ContextMenu),
+      ...aiSectionsHandlers(TEST_PORT, [...AI_PROJECTS]),
+      ...aiChatThreadsHandlers(TEST_PORT, { threads: longHistory }),
+    );
+    await page.setViewportSize(viewport);
+
+    await page.goto(`${baseUrl}${ROOMS_URL}`);
+    await page.locator("nav").getByText("AI Chat", { exact: true }).click();
+    await historyButton(page).click();
+    await expect(chatList(page)).toContainText("Conversation 30");
+
+    await page.addStyleTag({ content: "#main-bar { min-height: 80px; }" });
+
+    await expect
+      .poll(() =>
+        page
+          .locator(".main-container")
+          .evaluate((el) => Math.round(el.getBoundingClientRect().bottom)),
+      )
+      .toBeLessThanOrEqual(viewport.height);
+
+    const pageScroller = page.locator(
+      "#customScrollBar > .ScrollbarsCustom-Wrapper > [data-testid=scroller]",
+    );
+    const pageScroll = await pageScroller.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+    }));
+    expect(pageScroll.scrollHeight).toBeLessThanOrEqual(pageScroll.clientHeight);
+
+    const listScroll = await chatList(page).evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      bottom: Math.round(el.getBoundingClientRect().bottom),
+    }));
+    expect(listScroll.scrollHeight).toBeGreaterThan(listScroll.clientHeight);
+    expect(listScroll.bottom).toBeLessThanOrEqual(viewport.height);
   });
 });

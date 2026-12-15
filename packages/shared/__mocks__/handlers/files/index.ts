@@ -35,6 +35,7 @@
 
 import {
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
   privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
@@ -57,10 +58,12 @@ import {
   emptyFormsRootHandler,
   roomListHandler,
   roomListResolver,
+  roomListSearchUnauthorizedHandler,
   createRoomHandler,
 } from "./roomList";
 import {
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
@@ -167,13 +170,16 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
   privateRoomLinksHandler,
   showQuickActionsHandler,
   changeDeleteConfirmHandler,
   validatePublicRoomKeyHandler,
   emptyFormsRootHandler,
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
   roomLinkSetHandler,
   roomFilePrimaryLinkHandler,

@@ -30,23 +30,23 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | From the portal's `allowInvitingGuests`; no guests and no invitation link in a private room or an AI project | `panel/sub-components/InviteInput.js:120-125, 796-797`; `panel/index.js:930-931` | CODE-ONLY |
 | Who may invite guests | `../server/openspec/specs/invitations/spec.md`, "Room invitation by email" | SERVER-SPEC |
 | **Invitation link of a room** | | |
-| Create | `rooms-invite.spec.ts:63-106` | E2E-CONFIRMED |
-| Delete | `rooms-invite.spec.ts:108-152`; `panel/sub-components/ExternalLinks.js:112-118` | E2E-CONFIRMED |
-| Update | `rooms-invite.spec.ts:154-236` | E2E-CONFIRMED |
+| Create | `rooms-invite.spec.ts:67-110` | E2E-CONFIRMED |
+| Delete | `rooms-invite.spec.ts:112-156`; `panel/sub-components/ExternalLinks.js:112-118` | E2E-CONFIRMED |
+| Update | `rooms-invite.spec.ts:158-240` | E2E-CONFIRMED |
 | Free roles only | `panel/sub-components/ExternalLinks.js:152-166` | CODE-ONLY |
 | **Invitation link of the portal** | | |
-| Create, delete, update in Accounts | `invite.spec.ts:63, 99, 135` | E2E-CONFIRMED |
+| Create, delete, update in Accounts | `invite.spec.ts:67, 103, 139` | E2E-CONFIRMED |
 | **Expired or full invitation links** | | |
-| Room link: expired, users limit | `rooms-invite.spec.ts:238, 285`; `panel/sub-components/ExternalLinks.js:99-329` | E2E-CONFIRMED |
-| Portal link: expired, users limit | `invite.spec.ts:195, 232` | E2E-CONFIRMED |
+| Room link: expired, users limit | `rooms-invite.spec.ts:242, 289`; `panel/sub-components/ExternalLinks.js:99-329` | E2E-CONFIRMED |
+| Portal link: expired, users limit | `invite.spec.ts:199, 236` | E2E-CONFIRMED |
 | Copy refused for an expired or unavailable link | `panel/index.js:753-779` | CODE-ONLY |
 | **Paid limits when inviting** | | |
-| Administrator limit warning, upgrade label whole in every culture | `invite-quota-warning-dialog.spec.ts:141` | E2E-CONFIRMED |
+| Administrator limit warning, upgrade label whole in every culture | `invite-quota-warning-dialog.spec.ts:145` | E2E-CONFIRMED |
 | Paid roles locked at the user limit | `panel/sub-components/ExternalLinks.js:236-237` | CODE-ONLY |
 | Quota rules | `../server/openspec/specs/invitations/spec.md`, "Paid-user limit when inviting" | SERVER-SPEC |
 | **Joining through an invitation link** | | |
 | Email step, sign-in, registration (standalone and SaaS) | `linkInvite.spec.ts:79-160, 184, 249, 284` | E2E-CONFIRMED |
-| Errors, quota, expired | `linkInvite.spec.ts:165, 219, 325, 348, 381, 397` | E2E-CONFIRMED |
+| Errors, quota, expired | `linkInvite.spec.ts:165, 219, 325, 348, 381, 400` | E2E-CONFIRMED |
 | **Accepting an email invitation** | | |
 | Render, success, error in both variants | `empInvite.spec.ts:68-191` | E2E-CONFIRMED |
 | **Sharing a guest with another manager** | | |

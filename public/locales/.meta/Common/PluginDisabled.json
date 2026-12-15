@@ -3,7 +3,7 @@
   "content": "Plugin disabled",
   "content_en_sha1_hash": "8e970c1c58b98cecd2d9a7629625b1d70321a419",
   "created_at": "2025-05-19T21:30:47.380Z",
-  "updated_at": "2026-12-02T16:00:45.914Z",
+  "updated_at": "2026-12-07T07:47:33.802Z",
   "comment": {
     "text": "This is a toast message that appears when a user successfully disables a plugin.",
     "is_auto": true,
@@ -13,13 +13,13 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/PluginStore.ts",
-      "line_number": 1039,
+      "line_number": 1042,
       "context": ");\n });\n \n if (t)\n toastr.success(\n enabled ? t(\"Common:PluginEnabled\") : t(\"Common:PluginDisabled\"),\n );\n } catch (e) {\n toastr.error(e as TData);\n \n await this.fetchUsersPlugins(false);",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/store/PluginStore.ts",
-      "line_number": 1039,
+      "line_number": 1042,
       "context": ");\n });\n \n if (t)\n toastr.success(\n enabled ? t(\"Common:PluginEnabled\") : t(\"Common:PluginDisabled\"),\n );\n } catch (e) {\n toastr.error(e as TData);\n \n await this.fetchUsersPlugins(false);",
       "module": "/packages/client"
     }

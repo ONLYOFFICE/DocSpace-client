@@ -96,7 +96,7 @@ describe("media-viewer page in an OAuth frame", () => {
 
     expect(render().type).toBe(PrivateTargetNotAvailable);
 
-    vi.mocked(getPrivateRoomAddress).mockResolvedValue("/private/19");
+    vi.mocked(getPrivateRoomAddress).mockResolvedValue("/encrypted/19");
 
     await expect(state.load?.()).resolves.toEqual({ privateTarget: true });
     expect(getPrivateRoomAddress).toHaveBeenCalledWith({ id: "12" }, {});

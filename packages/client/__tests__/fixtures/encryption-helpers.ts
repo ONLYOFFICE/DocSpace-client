@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Locator, Page } from "@playwright/test";
+import type { Locator, Page, Route } from "@playwright/test";
 import {
   privacyroomKeysHandlers,
   type PrivacyroomHandlerHandle,
@@ -84,7 +84,7 @@ export async function bootstrapEncryption(
     }),
   );
 
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
 
   const generateBtn = page.getByRole("button", {
     name: "Create key",
@@ -101,6 +101,147 @@ export async function bootstrapEncryption(
     .toBe(1);
 
   return { keysHandle: handleRef.current!, passphrase };
+}
+
+const SEEDED_KEY = {
+  id: "5c1f3d2e-8a4b-4f6c-9d7e-1a2b3c4d5e6f",
+  userId: "66faa6e4-f133-11ea-b126-00ffeec8b4ef",
+  publicKey: "U0QJl2A2x4+AZlCzt6mk43VZGClO7RS1FtiRNbsW7hY=",
+  privateKeyEnc:
+    "RFNFSwIBAFNECZdgNsePgGZQs7eppON1WRgpTu0UtRbYkTW7Fu4WAQMEAAEAAAZOS2z22uwWiwcbsvSYBAvxz00qMZ4FNaNQ7NyqZEudPXrA6pC/wYdkbs9Dg+KAdqW6apT8SNvelBzQmrfpoMtq5Ia5+wiBGEUsJCM=",
+  privateKey: "3iHooCNmxyU4jjHdCABcxCTnfplXrNSMCeFEfhbqvi0=",
+  date: "2026-10-22T14:28:00.000Z",
+  cryptoEngineId: "{DC522726-5E0E-43E5-AA02-8EA156BECBC5}",
+};
+
+export async function seedEncryptionKey(
+  page: Page,
+  mockRequest: WorkerFixture,
+  baseUrl: string,
+): Promise<BootstrapResult> {
+  const handleRef: { current: PrivacyroomHandlerHandle | null } = {
+    current: null,
+  };
+  const { privateKey, ...stored } = SEEDED_KEY;
+
+  mockRequest.use(
+    ...privacyroomKeysHandlers(TEST_PORT, {
+      initial: [stored],
+      handle: handleRef,
+    }),
+  );
+
+  await rememberKeyOnDevice(page, baseUrl, privateKey);
+  await page.goto(`${baseUrl}/profile/encryption`);
+  await expect(page.getByTestId("key_lock_state")).toHaveText("Key unlocked", {
+    timeout: 15000,
+  });
+  await page.evaluate(
+    (userId) =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("docspace-device-unlock", 1);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction("device_unlock", "readwrite");
+          tx.objectStore("device_unlock").delete(userId);
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        request.onerror = () => reject(request.error);
+      }),
+    SEEDED_KEY.userId,
+  );
+
+  return { keysHandle: handleRef.current!, passphrase: DEFAULT_PASSPHRASE };
+}
+
+async function rememberKeyOnDevice(
+  page: Page,
+  baseUrl: string,
+  privateKey: string,
+) {
+  const seedUrl = `${baseUrl}/__seed-encryption-key`;
+  const serveBlank = (route: Route) =>
+    route.fulfill({ contentType: "text/html", body: "<html></html>" });
+  await page.route(seedUrl, serveBlank);
+  await page.goto(seedUrl);
+  await page.unroute(seedUrl, serveBlank);
+
+  await page.evaluate(
+    async ({ userId, publicKey, privateKey }) => {
+      const bytes = (base64: string) =>
+        Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+      const publicKeyBytes = bytes(publicKey);
+      const prefix = new TextEncoder().encode("dse-device-unlock-v1");
+      const aad = new Uint8Array(prefix.length + publicKeyBytes.length);
+      aad.set(prefix);
+      aad.set(publicKeyBytes, prefix.length);
+
+      const wrappingKey = await crypto.subtle.generateKey(
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"],
+      );
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ciphertext = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv, additionalData: aad },
+        wrappingKey,
+        bytes(privateKey),
+      );
+
+      const put = async (
+        name: string,
+        version: number,
+        storeName: string,
+        record: object,
+      ) => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const request = indexedDB.open(name, version);
+          request.onupgradeneeded = () =>
+            request.result.createObjectStore(storeName, { keyPath: "userId" });
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      };
+
+      const now = Date.now();
+      await put("docspace-device-unlock", 1, "device_unlock", {
+        userId,
+        publicKey,
+        wrappingKey,
+        iv: iv.buffer,
+        ciphertext,
+        updatedAt: now,
+      });
+      await put(`docspace-tofu-${userId}`, 2, "known_keys", {
+        userId,
+        keys: [
+          {
+            publicKey,
+            firstSeenAt: now,
+            lastSeenAt: now,
+            verifiedAt: null,
+            source: "accepted",
+          },
+        ],
+      });
+    },
+    {
+      userId: SEEDED_KEY.userId,
+      publicKey: SEEDED_KEY.publicKey,
+      privateKey,
+    },
+  );
 }
 
 /** Walks an open key setup from its explanation to the created key. */

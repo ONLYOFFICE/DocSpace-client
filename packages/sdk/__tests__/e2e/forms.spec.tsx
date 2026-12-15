@@ -131,6 +131,9 @@ test.describe("SDK forms mode — frame methods and custom actions", () => {
     config: object = {},
   ) => {
     await seedAuthCookie(page, baseUrl);
+    await page.addInitScript(() =>
+      window.localStorage.setItem("forms_tour_completed", "true"),
+    );
     return openInSdkHost(page, baseUrl, framePath, {
       mode: "forms",
       id: String(formsRoomId),
@@ -208,6 +211,9 @@ test.describe("SDK forms mode — third-party room", () => {
       thirdPartyCreateFileHandler(port, thirdPartyRoomId),
     );
     await seedAuthCookie(page, baseUrl);
+    await page.addInitScript(() =>
+      window.localStorage.setItem("forms_tour_completed", "true"),
+    );
 
     await page.goto(
       `${baseUrl}${path}?theme=Base&locale=en&roomId=${thirdPartyRoomId}`,

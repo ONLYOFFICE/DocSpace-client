@@ -53,6 +53,16 @@ const Scripts = () => {
         {`
           console.log("It's SDK INIT");
           (function () {
+            var pathname = window.location.pathname;
+            if (
+              pathname.indexOf("/sdk/room-selector") === 0 ||
+              pathname.indexOf("/sdk/file-selector") === 0
+            ) {
+              window.ClientConfig = window.ClientConfig || {};
+              window.ClientConfig.isFrame = true;
+            }
+          })();
+          (function () {
             var url = "/static/scripts/config.json?hash=${configHash}";
             var backoffs = [0, 300, 900];
             var hasTimeout = typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function";

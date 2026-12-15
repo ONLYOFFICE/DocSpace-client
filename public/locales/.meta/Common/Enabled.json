@@ -3,7 +3,7 @@
   "content": "Enabled",
   "content_en_sha1_hash": "df174a3f2faa31814e06540acda7af8825403fac",
   "created_at": "2026-08-31T18:23:04.311Z",
-  "updated_at": "2026-11-27T15:01:39.796Z",
+  "updated_at": "2026-12-07T07:47:33.713Z",
   "comment": {
     "text": "A label for an option in a selection list used to activate specific portal settings.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/access-portal/adminMessage.js",
-      "line_number": 202,
+      "line_number": 213,
       "context": "value: \"disabled\",\n dataTestId: \"administrator_message_disabled\",\n },\n {\n id: \"admin-message-enable\",\n label: t(\"Common:Enabled\"),\n value: \"enable\",\n dataTestId: \"administrator_message_enabled\",\n },\n ]}\n selected={type}",
       "module": "/packages/client"
     },

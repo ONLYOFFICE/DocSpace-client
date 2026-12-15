@@ -1,0 +1,21 @@
+{
+  "key_path": "AddonPerUserLimitWeek",
+  "content": "Limit per user: {{amount}} per week. Spending per user is in <1>Contacts</1>.",
+  "content_en_sha1_hash": "584531fb4f7bdd139d602ed09d54d3fbf8958aaa",
+  "created_at": "2026-12-07T07:45:42.353Z",
+  "updated_at": "2026-12-07T07:45:42.353Z",
+  "comment": {
+    "text": "Caption in the Active add-ons block on the billing Overview page describing the per-user AI spending limit that resets weekly. {{amount}} is a formatted money amount (e.g. $5.00). <1>Contacts</1> is a link that opens the Contacts section, where spending of each user is shown.",
+    "is_auto": false,
+    "updated_at": "2026-12-07T08:00:00.000Z"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

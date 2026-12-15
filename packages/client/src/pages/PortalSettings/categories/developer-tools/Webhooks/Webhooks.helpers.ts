@@ -100,6 +100,28 @@ export const getTriggerTranslate = (trigger: number, t: TTranslation) => {
       return t("FormStopped");
     case WebhookTriggers.FormSubmit:
       return t("FormSubmit");
+    case WebhookTriggers.AgentCreated:
+      return t("AgentCreated");
+    case WebhookTriggers.AgentUpdated:
+      return t("AgentUpdated");
+    case WebhookTriggers.AgentDeleted:
+      return t("AgentDeleted");
+    case WebhookTriggers.SkillSetCreated:
+      return t("SkillSetCreated");
+    case WebhookTriggers.SkillSetUpdated:
+      return t("SkillSetUpdated");
+    case WebhookTriggers.SkillSetDeleted:
+      return t("SkillSetDeleted");
+    case WebhookTriggers.SkillSetCopied:
+      return t("SkillSetCopied");
+    case WebhookTriggers.KnowledgeBaseCreated:
+      return t("KnowledgeBaseCreated");
+    case WebhookTriggers.KnowledgeBaseUpdated:
+      return t("KnowledgeBaseUpdated");
+    case WebhookTriggers.KnowledgeBaseDeleted:
+      return t("KnowledgeBaseDeleted");
+    case WebhookTriggers.KnowledgeBaseCopied:
+      return t("KnowledgeBaseCopied");
     case WebhookTriggers.FileDownloaded:
       return t("FileDownloaded");
     case WebhookTriggers.FolderDownloaded:

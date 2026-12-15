@@ -3,7 +3,7 @@
   "content": "Until you have a key, nobody can invite you to an encrypted room.",
   "content_en_sha1_hash": "e5612ae9d558da8c6ad6cc0f42394ea38df5dc25",
   "created_at": "2026-12-02T10:00:30.720Z",
-  "updated_at": "2026-12-02T10:04:14.108Z",
+  "updated_at": "2026-12-07T07:47:33.793Z",
   "comment": {
     "text": "Note in a grey bar under the create-key block on the Keys management tab of the profile, shown to a user without an encryption key: other people cannot add them to an encrypted room before they create a key. Encrypted rooms are rooms with end-to-end encryption; use the same term as the section name.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 376,
+      "line_number": 385,
       "context": "</div>\n <PublicRoomBar\n barIsVisible\n hideHeader\n headerText=\"\"\n bodyText={t(\"Common:KeysNoKeyInviteNote\")}\n dataTestId=\"keys_no_key_note\"\n style={NOTE_STYLE}\n />\n </div>\n );",
       "module": "/packages/client"
     }

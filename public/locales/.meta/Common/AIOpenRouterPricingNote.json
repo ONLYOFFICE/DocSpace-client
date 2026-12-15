@@ -1,22 +1,16 @@
 {
   "key_path": "AIOpenRouterPricingNote",
-  "content": "<1>OpenRouter pricing</1>, plus a {{percent}}% service fee",
-  "content_en_sha1_hash": "b49d23c77176204c0f791ec7683d02ed302f63d8",
-  "created_at": "2026-09-08T08:43:25.587Z",
-  "updated_at": "2026-10-02T12:15:32.460Z",
+  "content": "<1>OpenRouter pricing</1>, plus an {{percent}}% service fee",
+  "content_en_sha1_hash": "aefeeeb261dbcd0f299a842d4c6d37175f3f0426",
+  "created_at": "2026-12-07T11:14:01.812Z",
+  "updated_at": "2026-12-07T11:15:58.377Z",
   "comment": {
-    "text": "A list item in the AI agent benefits list detailing the cost structure. The `<1>` tag wraps a clickable link, and `{{percent}}` is a numeric value for the service fee.",
+    "text": "Item of the list of what paid AI costs, on the AI chat activation screen and in the banner of the AI settings page. The text inside <1></1> is a link to the model prices on the OpenRouter site; OpenRouter is a service name and stays untranslated. {{percent}} is a number, the portal's service fee added on top of those prices. Short line next to an icon, no full stop.",
     "is_auto": true,
-    "updated_at": "2026-09-08T08:45:45.821Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-07T11:15:58.377Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
-    {
-      "file_path": "@onlyoffice/apps-ui-kit/ai-agent/new-chat/components/chat-ai-benefits/index.tsx",
-      "line_number": 83,
-      "context": "{serviceFeePercent != null ? (\n <li className={styles.item}>\n <PriceIcon className={styles.icon} />\n <Text as=\"span\" fontSize=\"12px\" fontWeight=\"600\" lineHeight=\"16px\">\n <CommonTrans\n i18nKey=\"AIOpenRouterPricingNote\"\n values={{ percent: serviceFeePercent }}\n components={{\n 1: (\n <Link\n fontSize=\"12px\"",
-      "module": "@onlyoffice/apps-ui-kit"
-    },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/ai-settings/sub-components/AIFeaturesBanner.js",
       "line_number": 247,

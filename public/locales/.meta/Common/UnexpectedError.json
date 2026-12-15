@@ -3,7 +3,7 @@
   "content": "An unexpected error occurred. Try again later or contact support.",
   "content_en_sha1_hash": "25ad5a8afd50db67da636bee026c36dbe54b15d6",
   "created_at": "2025-05-19T21:30:49.388Z",
-  "updated_at": "2026-12-02T16:00:45.144Z",
+  "updated_at": "2026-12-07T07:47:33.608Z",
   "comment": {
     "text": "This is an error message that appears as a toast notification when an unexpected issue occurs, for example, when trying to update a tariff plan or link a payment card.",
     "is_auto": true,
@@ -181,7 +181,7 @@
     },
     {
       "file_path": "/packages/client/src/store/LdapFormStore.ts",
-      "line_number": 745,
+      "line_number": 746,
       "context": ") {\n status = {\n completed: true,\n percents: 100,\n certificateConfirmRequest: null,\n error: t(\"Common:UnexpectedError\"),\n };\n }\n \n this.setProgress(status);",
       "module": "/packages/client"
     },

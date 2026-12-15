@@ -295,6 +295,19 @@ export const roomPrimaryLinkHandler = (
     () => HttpResponse.json({ response: makeRoomLink(internal) }),
   );
 
+export const roomPrimaryLinkUnauthorizedHandler = (
+  port: string,
+  roomId: number | string,
+) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}/link`,
+    () =>
+      HttpResponse.json(
+        { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+        { status: 401 },
+      ),
+  );
+
 export const roomLinksHandler = (
   port: string,
   roomId: number | string,

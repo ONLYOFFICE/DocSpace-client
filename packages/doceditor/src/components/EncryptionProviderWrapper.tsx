@@ -104,7 +104,7 @@ const PassphraseUnlockAdapter = ({
       return;
     }
     onCancel();
-    window.location.href = "/profile/keys-management";
+    window.location.href = "/profile/encryption";
   };
 
   if (isRecovering) return recover.modals;

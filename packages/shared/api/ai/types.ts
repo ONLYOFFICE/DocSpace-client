@@ -288,31 +288,9 @@ export type TMetadataAIError = Error & {
   providerMessage?: string;
 };
 
-/** Limits of `POST ai/skills/generate`, as the skill frontmatter allows them. */
+/** Limits of a skill's name and description in the Edit skill form. */
 export const SKILL_TITLE_MAX_LENGTH = 64;
 export const SKILL_DESCRIPTION_MAX_LENGTH = 2000;
-
-export type TGenerateSkillRequest = {
-  /** The Instructions room the skill is written for. */
-  destId: number | string;
-  /**
-   * The skill's title; its kebab-case form becomes the skill's name. Left
-   * out, the AI titles the skill itself.
-   */
-  title?: string;
-  /** What the skill should do, in the user's words. */
-  description: string;
-};
-
-/** The generated skill, not saved yet: the user reviews it first. */
-export type TGenerateSkillResult = {
-  /** The skill's title: the one sent, or the one the AI chose. */
-  title?: string;
-  /** The skill's name; the file is saved as `<name>.md`. */
-  name: string;
-  /** The whole Markdown file, frontmatter included. */
-  content: string;
-};
 
 export type TCreateSkillRequest = {
   /** The Instructions room the skill is created in. */
@@ -328,11 +306,6 @@ export type TCreateSkillResult = {
   title: string;
 };
 
-export type TGenerateSkillError = Error & {
-  status?: number;
-  code?: string;
-  providerMessage?: string;
-};
 
 
 export type TByokModel = {

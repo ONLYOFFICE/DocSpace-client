@@ -3,7 +3,7 @@
   "content": "Disabled",
   "content_en_sha1_hash": "f4f4473df8cb59f0a369aebee3d1509adc0151c6",
   "created_at": "2025-05-19T21:30:44.535Z",
-  "updated_at": "2026-11-27T15:01:39.758Z",
+  "updated_at": "2026-12-07T07:47:33.689Z",
   "comment": {
     "text": "This label indicates that a user account, a setting, or a feature is inactive or turned off. It appears in various contexts, such as user lists, radio button options, or status indicators.",
     "is_auto": true,
@@ -19,8 +19,8 @@
     },
     {
       "file_path": "/packages/client/src/components/panels/InvitePanel/sub-components/InviteInput.js",
-      "line_number": 443,
-      "context": "<Text\n className={classNames(styles.searchItemText, {\n [styles.isInfo]: true,\n })}\n >\n {t(\"Common:Disabled\")}\n </Text>\n ) : null}\n </DropDownItem>\n );\n };",
+      "line_number": 444,
+      "context": "<Text\n className={classNames(styles.searchItemText, {\n [styles.isInfo]: true,\n })}\n >\n {t(\"Common:Disabled\")}\n </Text>\n ) : null}\n {!isGroup && missingKeyIds?.has(String(id)) ? (\n <Text\n className={classNames(styles.searchItemText, {",
       "module": "/packages/client"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/access-portal/adminMessage.js",
-      "line_number": 196,
+      "line_number": 207,
       "context": "spacing=\"8px\"\n dataTestId=\"administrator_message_radio_button_group\"\n options={[\n {\n id: \"admin-message-disabled\",\n label: t(\"Common:Disabled\"),\n value: \"disabled\",\n dataTestId: \"administrator_message_disabled\",\n },\n {\n id: \"admin-message-enable\",",
       "module": "/packages/client"
     },

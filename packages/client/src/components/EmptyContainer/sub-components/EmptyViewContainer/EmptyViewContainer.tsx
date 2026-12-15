@@ -149,6 +149,7 @@ const InjectedEmptyViewContainer = inject<
     settingsStore,
     authStore,
     filesStore,
+    aiPresetsStore,
   }): InjectedEmptyViewContainerProps => {
     const { isWarningRoomsDialog, isWarningAIAgentsDialog } =
       currentQuotaStore;
@@ -176,7 +177,6 @@ const InjectedEmptyViewContainer = inject<
     const {
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
       setQuotaWarningDialogVisible,
       setTemplateAccessSettingsVisible,
     } = dialogsStore;
@@ -221,7 +221,7 @@ const InjectedEmptyViewContainer = inject<
       onCreateAndCopySharedLink,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
+      requestCreateSkill: aiPresetsStore.requestCreateSkill,
       setQuotaWarningDialogVisible,
       setTemplateAccessSettingsVisible,
       isVisitor: userStore?.user?.isVisitor,

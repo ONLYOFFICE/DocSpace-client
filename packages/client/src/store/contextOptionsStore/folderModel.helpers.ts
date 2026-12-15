@@ -394,13 +394,13 @@ export const getFolderModelImpl = (
       onClick: () => onUploadAction("file"),
     };
     // An Instructions room can also have a skill written for it: the AI
-    // service turns a name and a description into the Markdown file.
+    // chat opens to talk the skill through and saves it into the room.
     const createSkillWithAI: TContextOption = {
       id: "personal_create-skill-with-ai",
       key: "create-skill-with-ai",
       label: t("Common:CreateSkillWithAI"),
       icon: AIReactSvgUrl,
-      onClick: () => self.onShowGenerateSkillDialog(),
+      onClick: () => self.onCreateSkillWithAI(),
     };
     // A new skill is created from the skill template by the AI service,
     // whether or not the Markdown plugin is there to open it. Writing one

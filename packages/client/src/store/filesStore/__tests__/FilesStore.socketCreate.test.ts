@@ -246,7 +246,7 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
     roomCreatedHere = false,
   ) => {
     window.history.pushState({}, "", pathname);
-    const isPrivateList = pathname.startsWith("/private");
+    const isPrivateList = pathname.startsWith("/encrypted");
     const setFoldersCount = vi.fn();
     const counts = { foldersCount: 0, setFoldersCount };
     const store = createTestFilesStore({
@@ -302,7 +302,7 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
 
   it("Own room created", async () => {
     const { setFoldersCount } = await roomArrival(
-      "/private/filter",
+      "/encrypted/filter",
       true,
       "user-1",
       true,
@@ -316,17 +316,126 @@ describe("FilesStore.wsModifyFolderCreate — Private section", () => {
   });
 
   it("Invited to a private room: inserted into the Private list", async () => {
-    expect(await roomArrives("/private/filter", true)).toEqual([100]);
+    expect(await roomArrives("/encrypted/filter", true)).toEqual([100]);
   });
 
   it("Ordinary room created in another tab: not inserted into the Private list", async () => {
-    expect(await roomArrives("/private/filter", false, "user-1")).toEqual([]);
+    expect(await roomArrives("/encrypted/filter", false, "user-1")).toEqual([]);
   });
 
   it("Ordinary room created in another tab: inserted into the Rooms list", async () => {
     expect(await roomArrives("/rooms/shared/filter", false, "user-1")).toEqual([
       100,
     ]);
+  });
+});
+
+describe("FilesStore.wsModifyFolderCreate — lists of the AI Chat section", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const AI_ROOT_ID = 12;
+
+  // The Agents, the Skill sets and the Knowledge bases are the root of the
+  // section narrowed to a room type: a room of any of them reports that root
+  // as its parent.
+  const roomArrival = async (
+    listType: RoomsType | null,
+    roomType: RoomsType,
+  ) => {
+    const setFoldersCount = vi.fn();
+    const syncAiHubRootProject = vi.fn();
+    const store = createTestFilesStore({
+      selectedFolderStore: {
+        id: AI_ROOT_ID,
+        rootFolderType: FolderType.AiHub,
+        foldersCount: 0,
+        setFoldersCount,
+      },
+      treeFoldersStore: { isFormsFolder: false, syncAiHubRootProject },
+    });
+    store.roomsFilter.type = listType === null ? null : [String(listType)];
+    const room = {
+      id: 100,
+      title: "Room",
+      roomType,
+      parentId: AI_ROOT_ID,
+      createdBy: { id: "other-user" },
+    };
+    vi.spyOn(api.files, "getFolderInfo").mockResolvedValue(room as never);
+
+    await store.wsModifyFolderCreate({
+      type: "folder",
+      id: room.id,
+      data: JSON.stringify(room),
+    } as never);
+
+    return {
+      ids: store.folders.map((f) => f.id),
+      total: store.filter.total,
+      setFoldersCount,
+      syncAiHubRootProject,
+    };
+  };
+
+  const LISTS = [
+    ["Agents", RoomsType.AiProjectRoom],
+    ["Skill sets", RoomsType.InstructionsRoom],
+    ["Knowledge bases", RoomsType.KnowledgeRoom],
+  ] as const;
+
+  LISTS.forEach(([listName, listType]) => {
+    LISTS.forEach(([roomListName, roomType]) => {
+      const own = listType === roomType;
+
+      it(`${listName}: a room of the ${roomListName} is ${own ? "listed and counted" : "left out and not counted"}`, async () => {
+        const { ids, total, setFoldersCount } = await roomArrival(
+          listType,
+          roomType,
+        );
+
+        if (own) {
+          expect(ids).toEqual([100]);
+          expect(total).toBe(1);
+          expect(setFoldersCount).toHaveBeenCalledWith(1);
+        } else {
+          expect(ids).toEqual([]);
+          expect(total).toBe(0);
+          expect(setFoldersCount).not.toHaveBeenCalled();
+        }
+      });
+    });
+  });
+
+  it("a list without a type takes an agent, as the address without one lists the agents", async () => {
+    expect((await roomArrival(null, RoomsType.AiProjectRoom)).ids).toEqual([
+      100,
+    ]);
+  });
+
+  it("a list without a type leaves a skill set out", async () => {
+    expect((await roomArrival(null, RoomsType.InstructionsRoom)).ids).toEqual(
+      [],
+    );
+  });
+
+  it("a new agent reaches the sidebar's Agents, whatever list is open", async () => {
+    const { syncAiHubRootProject } = await roomArrival(
+      RoomsType.InstructionsRoom,
+      RoomsType.AiProjectRoom,
+    );
+
+    expect(syncAiHubRootProject).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 100, title: "Room", pinned: false }),
+    );
+  });
+
+  it("a new skill set does not touch the sidebar's Agents", async () => {
+    const { syncAiHubRootProject } = await roomArrival(
+      RoomsType.InstructionsRoom,
+      RoomsType.InstructionsRoom,
+    );
+
+    expect(syncAiHubRootProject).not.toHaveBeenCalled();
   });
 });
 

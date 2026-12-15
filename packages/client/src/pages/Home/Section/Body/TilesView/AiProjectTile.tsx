@@ -43,6 +43,9 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 
+import { getOwnModelName } from "@docspace/shared/api/ai/projects";
+import type { TAiSummary, TAiSummaryRoom } from "@docspace/shared/api/rooms/types";
+
 import { useStore } from "SRC_DIR/store/useStore";
 
 import ChatReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.ai-chat-bubble.react.svg?url";
@@ -58,7 +61,7 @@ const DASH = "\u2014";
 const SHOWN_SOURCES = 2;
 
 /** The linked rooms of a kind a card names, and how many more it counts as "+N". */
-const getShownSources = (names: string[] = []) => ({
+const getShownSources = (names: string[]) => ({
   shown: names.slice(0, SHOWN_SOURCES),
   rest: Math.max(0, names.length - SHOWN_SOURCES),
 });
@@ -84,23 +87,24 @@ const CONTROLS =
  * An AI project (an agent) in the tile view, laid out as a room template's
  * tile: the logo and the name above, and below them its category (its first
  * tag, when it has one), what the project is made of - its model, its skill
- * sets and its knowledge bases - and its owner. The list answers the rooms
- * without those settings, so the tile reads its own summary once and shows a
- * dash until it lands.
+ * sets and its knowledge bases - and its owner, as its room's `aiSummary`
+ * names them.
  */
 const AiProjectTile = ({ item, children, badges, thumbnailClick, openUser, ...rest }: AiProjectTileProps) => {
   const { t } = useTranslation(["Common"]);
   const aiProjectsStore = useStore("aiProjectsStore");
   const checkboxContainerRef = useRef<HTMLDivElement>(null);
 
-  const id = Number(item.id);
-  const summary = aiProjectsStore.tileSummaries[id];
-  const { fetchTileSummary, tileSummariesRead } = aiProjectsStore;
+  const { aiSummary } = item as { aiSummary?: TAiSummary };
+  const ownModel = getOwnModelName(aiSummary);
+  const { fetchDefaultModel, agentsListRead } = aiProjectsStore;
 
-  // Read again each time the list is.
+  // An agent without a model of its own runs on the portal's chat model,
+  // read again each time the list is.
+  const runsOnDefault = ownModel === null;
   useEffect(() => {
-    void fetchTileSummary(id);
-  }, [fetchTileSummary, id, tileSummariesRead]);
+    if (runsOnDefault) void fetchDefaultModel();
+  }, [fetchDefaultModel, runsOnDefault, agentsListRead]);
 
   const onRoomClick = useCallback(
     (e: React.MouseEvent) => {
@@ -117,8 +121,7 @@ const AiProjectTile = ({ item, children, badges, thumbnailClick, openUser, ...re
 
   const [content] = React.Children.toArray(children);
 
-  // An agent without a model of its own runs on the portal's chat model.
-  const model = (summary && (summary.model ?? aiProjectsStore.defaultModelName)) || DASH;
+  const model = (ownModel === null ? aiProjectsStore.defaultModelName : ownModel) || DASH;
 
   const { createdBy, tags, inRoom, title } = item as {
     createdBy?: { displayName?: string };
@@ -146,8 +149,9 @@ const AiProjectTile = ({ item, children, badges, thumbnailClick, openUser, ...re
 
   // The linked rooms of a kind on one line after the kind's icon: the first
   // two, then how many more. A kind with none shows a dash.
-  const sources = (key: string, icon: string, names: string[] | undefined) => {
-    if (!names?.length) return text(key, DASH);
+  const sources = (key: string, icon: string, rooms: TAiSummaryRoom[] | undefined) => {
+    const names = (rooms ?? []).map((room) => room.title);
+    if (!names.length) return text(key, DASH);
     const { shown, rest } = getShownSources(names);
     return (
       <div
@@ -177,11 +181,11 @@ const AiProjectTile = ({ item, children, badges, thumbnailClick, openUser, ...re
   const rows = [
     ...(category ? [{ key: "category", label: t("Common:Category"), value: text("category", category) }] : []),
     { key: "model", label: t("Common:AIAgentModel"), value: text("model", model) },
-    { key: "skills", label: t("Common:SkillSets"), value: sources("skills", SkillSetReactSvgUrl, summary?.skills) },
+    { key: "skills", label: t("Common:SkillSets"), value: sources("skills", SkillSetReactSvgUrl, aiSummary?.skillSets) },
     {
       key: "knowledge",
       label: t("Common:AIProjectKnowledgeRooms"),
-      value: sources("knowledge", KnowledgeReactSvgUrl, summary?.knowledge),
+      value: sources("knowledge", KnowledgeReactSvgUrl, aiSummary?.knowledgeBases),
     },
   ];
 

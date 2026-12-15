@@ -257,8 +257,8 @@ describe("Key state indicator leads to the key actions", () => {
       inside.getByRole("button", { name: "Common:LockNow" }),
     ).toBeInTheDocument();
     expect(
-      inside.getByRole("link", { name: "Common:KeysManagement" }),
-    ).toHaveAttribute("href", "/profile/keys-management");
+      inside.getByRole("link", { name: "Common:OpenKeysManagement" }),
+    ).toHaveAttribute("href", "/profile/encryption");
   });
 
   it("Preset picked in the popover", async () => {

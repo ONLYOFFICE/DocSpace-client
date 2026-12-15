@@ -39,6 +39,7 @@ import React from "react";
 import type { EditorConfigBase } from "@onlyoffice/doceditor-types";
 
 import { getFileEncryptionAccess } from "@docspace/shared/api/files";
+import { getFilePublicKeys } from "@docspace/shared/api/privacy";
 import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
 import { useEncryptionOptional } from "@docspace/shared/context/encryption";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
@@ -93,7 +94,9 @@ export type TFileEncryptionStatus =
   | "load-failed"
   | "error"
   /** A visitor of a link that has a password: the page waits for it. */
-  | "link-password";
+  | "link-password"
+  /** A non-member at an address with the key of a link but not its secret. */
+  | "link-incomplete";
 
 type TFileEncryptionState = {
   status: TFileEncryptionStatus;
@@ -163,6 +166,15 @@ const recoverFilenameWithDek = async (
   } catch (error) {
     // A missing display name must not block opening the editor.
     console.error("[ENCRYPTION] filename recovery failed:", error);
+  }
+};
+
+/** The server answers a caller who reads the file only through the link with the entry of the link. */
+const readsThroughLinkOnly = async (fileId: number, hasUser: boolean) => {
+  try {
+    return !!(await getFilePublicKeys(fileId))?.some((key) => key.isLink);
+  } catch {
+    return !hasUser;
   }
 };
 
@@ -290,6 +302,11 @@ const useFileEncryptionKeys = (
       const secret = share ? readLinkSecret(window.location.hash) : null;
       if (share && secret) {
         await acquireAsVisitor(share, secret);
+        return;
+      }
+      // Spec: private-rooms/editor-integration, "Editor of a linked file opened without its secret names the whole link"
+      if (share && (await readsThroughLinkOnly(Number(fileId), !!userId))) {
+        if (!cancelled) setState({ status: "link-incomplete" });
         return;
       }
 

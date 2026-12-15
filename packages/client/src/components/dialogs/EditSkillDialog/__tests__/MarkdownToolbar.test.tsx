@@ -11,7 +11,7 @@ vi.mock("SRC_DIR/components/CreateEditDialogParams/InputParam", () => ({
   default: ({ value }: { value: string }) => <input readOnly value={value} />,
 }));
 // The instructions editor, a plain CodeMirror view the toolbar acts on.
-vi.mock("../../GenerateSkillDialog/SkillEditor", async () => {
+vi.mock("../SkillEditor", async () => {
   const { EditorState } = await import("@codemirror/state");
   const { EditorView: View } = await import("@codemirror/view");
   const SkillEditor = ({

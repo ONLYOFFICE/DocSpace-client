@@ -72,7 +72,7 @@ const TEST_USER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ALICE_ID = "11111111-1111-1111-1111-111111111111";
 const ROOM_URL = `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`;
 const FIRST_SIGHT = /Your organization uses a recovery key for encrypted rooms/;
-const RESTORED = /Your organization returned your access to \d+ files?\./;
+const RESTORED = /Your organization returned your access to files: \d+/;
 const FILE_IDS = [9621, 9622, 9623];
 const STRANGER_FILE_ID = 9629;
 
@@ -276,7 +276,7 @@ test.describe("Files the organization returned to a member", () => {
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);
     expect(writes(portal)).toHaveLength(1);
     await expect(
-      page.getByText("Your organization returned your access to 3 files."),
+      page.getByText("Your organization returned your access to files: 3"),
     ).toBeVisible({ timeout: 15000 });
 
     await page.reload();

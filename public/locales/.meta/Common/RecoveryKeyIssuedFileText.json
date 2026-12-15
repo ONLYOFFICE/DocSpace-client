@@ -1,20 +1,20 @@
 {
-  "key_path": "OrganizationFileTrustTitle",
-  "content": "Trust the organization key?",
-  "content_en_sha1_hash": "2a5537f6eb01d2be00941c5098b75d047452985d",
-  "created_at": "2026-12-15T12:25:11.230Z",
-  "updated_at": "2026-12-15T12:27:05.343Z",
+  "key_path": "RecoveryKeyIssuedFileText",
+  "content": "Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site.",
+  "content_en_sha1_hash": "b78a12dc45a090eb1aea567b90c170e95fbf3ea9",
+  "created_at": "2026-12-15T13:28:12.206Z",
+  "updated_at": "2026-12-15T13:28:54.831Z",
   "comment": {
-    "text": "Title of the dialog shown in the encrypted rooms section when a file whose access the organization's administrator returned is opened on a device that has not seen the organization's recovery key yet. A question: should this device trust that key.",
+    "text": "Body text of the same dialog, above the fingerprint of the organization's recovery key. Says that access to files was returned with that key and asks the user to compare the fingerprint with the one the administrator gave them through another channel, not on this website.",
     "is_auto": true,
-    "updated_at": "2026-12-15T12:27:05.343Z",
+    "updated_at": "2026-12-15T13:28:54.831Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/organization-file-trust/OrganizationFileTrustDialog.tsx",
-      "line_number": 82,
-      "context": "aria-labelledby={titleId}\n isLoading={!ready}\n autoMaxHeight\n >\n <ModalDialog.Header>\n <span id={titleId}>{t(\"Common:OrganizationFileTrustTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:OrganizationFileTrustText\")}</Text>",
+      "line_number": 87,
+      "context": "<span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileText\")}</Text>\n <div>\n <Text fontSize=\"12px\" className={styles.label}>\n {t(\"Common:RecoveryKeyFingerprint\")}\n </Text>\n <Text className={styles.fingerprint} dataTestId=\"recovery_key_fingerprint\">",
       "module": "/packages/shared"
     }
   ],

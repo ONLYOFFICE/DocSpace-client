@@ -95,7 +95,7 @@ const dialogs = [
   },
   {
     name: "organization file trust",
-    title: "Common:OrganizationFileTrustTitle",
+    title: "Common:RecoveryKeyIssuedFileTitle",
     element: () => (
       <OrganizationFileTrustDialog
         visible

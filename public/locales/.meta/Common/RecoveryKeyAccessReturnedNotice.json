@@ -1,21 +1,21 @@
 {
-  "key_path": "OrganizationFileTrustText",
-  "content": "Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site.",
-  "content_en_sha1_hash": "b78a12dc45a090eb1aea567b90c170e95fbf3ea9",
-  "created_at": "2026-12-15T12:25:11.195Z",
-  "updated_at": "2026-12-15T12:27:05.343Z",
+  "key_path": "RecoveryKeyAccessReturnedNotice",
+  "content": "Your organization returned your access to files: {{count}}",
+  "content_en_sha1_hash": "3e2b498985b5856a31e4475da3c3127b5b2a794c",
+  "created_at": "2026-12-15T13:28:12.153Z",
+  "updated_at": "2026-12-15T13:28:54.831Z",
   "comment": {
-    "text": "Body text of the same dialog, above the fingerprint of the organization's recovery key. Says that access to files was returned with that key and asks the user to compare the fingerprint with the one the administrator gave them through another channel, not on this website.",
+    "text": "Toast shown once in encrypted rooms after files whose access an administrator returned with the organization's recovery key were opened and saved under the user's own key. {{count}} is the number of such files and stands after the colon, so the noun needs no agreement with it.",
     "is_auto": true,
-    "updated_at": "2026-12-15T12:27:05.343Z",
+    "updated_at": "2026-12-15T13:28:54.831Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
-      "file_path": "/packages/shared/dialogs/organization-file-trust/OrganizationFileTrustDialog.tsx",
-      "line_number": 87,
-      "context": "<span id={titleId}>{t(\"Common:OrganizationFileTrustTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:OrganizationFileTrustText\")}</Text>\n <div>\n <Text fontSize=\"12px\" className={styles.label}>\n {t(\"Common:RecoveryKeyFingerprint\")}\n </Text>\n <Text className={styles.fingerprint} dataTestId=\"recovery_key_fingerprint\">",
-      "module": "/packages/shared"
+      "file_path": "/packages/client/src/components/RecoveryKeyTrust.tsx",
+      "line_number": 193,
+      "context": "return own?.userId && own.publicKey && own.publicKeyId\n ? { userId: own.userId, publicKey: own.publicKey, publicKeyId: own.publicKeyId }\n : null;\n },\n onRestored: (count) =>\n toastr.info(t(\"Common:RecoveryKeyAccessReturnedNotice\", { count })),\n });\n }, [hasRecoveryKey, t]);\n \n const settleIssued = (trusted: boolean) => {\n issued?.(trusted);",
+      "module": "/packages/client"
     }
   ],
   "languages": {

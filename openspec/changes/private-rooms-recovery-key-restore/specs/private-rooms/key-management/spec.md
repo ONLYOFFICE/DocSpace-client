@@ -169,14 +169,14 @@ The system SHALL show, for as long as the page holds the private half of the org
 - **THEN** the words are asked for again and the progress starts from the files still to return
 
 ### Requirement: An issued file on a device without a pin is settled in one dialog
-The system SHALL raise the dialog Common:OrganizationFileTrustTitle in the client when a file key issued by the organization is read on a device that holds no pin of the recovery key and no record of the user settles it, with the fingerprint of the key of the settings, Common:OrganizationFileTrustText and the actions to trust or not. It SHALL NOT answer on the user's behalf.
+The system SHALL raise the dialog Common:RecoveryKeyIssuedFileTitle in the client when a file key issued by the organization is read on a device that holds no pin of the recovery key and no record of the user settles it, with the fingerprint of the key of the settings, Common:RecoveryKeyIssuedFileText and the actions to trust or not. It SHALL NOT answer on the user's behalf.
 
 #### Scenario: Shown once
 - **WHEN** a list with several issued files is opened on such a device
 - **THEN** one dialog is shown
 
 #### Scenario: Trusted
-- **WHEN** the user presses Common:OrganizationFileTrustAccept
+- **WHEN** the user presses Common:RecoveryKeyIssuedFileAccept
 - **THEN** the dialog closes and the files open
 
 #### Scenario: Not trusted
@@ -188,7 +188,7 @@ The system SHALL raise the dialog Common:OrganizationFileTrustTitle in the clien
 - **THEN** this dialog waits for it
 
 ### Requirement: Returned access is announced once
-The system SHALL show in the client one notice (Common:OrganizationAccessRestoredNotice) with the number of files, after it replaced entries issued by the organization by the user's own. A file SHALL NOT be counted in a second notice, on this device or on another. The client learns of returned access when a file opens with an issued entry: it SHALL NOT wait for an announcement of the server and SHALL NOT ask for one.
+The system SHALL show in the client one notice (Common:RecoveryKeyAccessReturnedNotice) with the number of files, after it replaced entries issued by the organization by the user's own. A file SHALL NOT be counted in a second notice, on this device or on another. The client learns of returned access when a file opens with an issued entry: it SHALL NOT wait for an announcement of the server and SHALL NOT ask for one.
 
 #### Scenario: Files returned and opened
 - **WHEN** the user opens a room whose files were returned and their entries were replaced

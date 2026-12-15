@@ -424,7 +424,7 @@ concerned. Tasks 2.3 and 2.5 wait for the server's groups 3 and 1.
    user that access was returned; the client learns it when a file opens
    with an issued entry. When the rewriter has been idle for five
    seconds after at least one stored entry, the client shows one toast,
-   `Common:OrganizationAccessRestoredNotice`, with the number of entries it
+   `Common:RecoveryKeyAccessReturnedNotice`, with the number of entries it
    stored since the last toast. An entry is rewritten once, on one device,
    and is the user's own afterwards, so no file is announced twice and a
    later recovery is announced again; a mark in the record could not tell
@@ -634,12 +634,12 @@ New texts:
 | `RestoreAccessDone` | Access returned to {{count}} files. |
 | `RestoreAccessLeft` | {{count}} files could not be returned. |
 | `RestoreAccessNothing` | This user has no files to return. |
-| `OrganizationFileTrustTitle` | Trust the organization key? |
-| `OrganizationFileTrustText` | Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site. |
-| `OrganizationFileTrustAccept` | Trust key |
-| `OrganizationAccessRestoredNotice` | Your organization returned your access to {{count}} files. |
+| `RecoveryKeyIssuedFileTitle` | Trust the organization key? |
+| `RecoveryKeyIssuedFileText` | Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site. |
+| `RecoveryKeyIssuedFileAccept` | Trust key |
+| `RecoveryKeyAccessReturnedNotice` | Your organization returned your access to files: {{count}} |
 
-`OrganizationFileTrustTitle` reuses `Common:RecoveryKeyFingerprint` for the
+`RecoveryKeyIssuedFileTitle` reuses `Common:RecoveryKeyFingerprint` for the
 label of the fingerprint and `Common:KeyChangedRefuse` for the second
 button. Counted texts get their plural forms in the task that adds them.
 

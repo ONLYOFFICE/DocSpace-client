@@ -25,8 +25,8 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     renderDialog();
 
     expect(
-      screen.getByRole("dialog", { name: "Common:OrganizationFileTrustTitle" }),
-    ).toHaveTextContent("Common:OrganizationFileTrustText");
+      screen.getByRole("dialog", { name: "Common:RecoveryKeyIssuedFileTitle" }),
+    ).toHaveTextContent("Common:RecoveryKeyIssuedFileText");
     expect(screen.getByTestId("recovery_key_fingerprint")).toHaveTextContent(
       "01234567 89abcdef 01234567 89abcdef",
     );
@@ -35,7 +35,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
   it("Trusted", async () => {
     const { onAccept, onRefuse } = renderDialog();
 
-    await userEvent.click(screen.getByRole("button", { name: "Common:OrganizationFileTrustAccept" }));
+    await userEvent.click(screen.getByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }));
 
     expect(onAccept).toHaveBeenCalledTimes(1);
     expect(onRefuse).not.toHaveBeenCalled();

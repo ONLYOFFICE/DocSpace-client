@@ -1,20 +1,20 @@
 {
-  "key_path": "OrganizationFileTrustAccept",
-  "content": "Trust key",
-  "content_en_sha1_hash": "c056bbbf6d300db5d7af5ea6a9294a00b74e68ba",
-  "created_at": "2026-12-15T12:25:11.161Z",
-  "updated_at": "2026-12-15T12:27:05.343Z",
+  "key_path": "RecoveryKeyIssuedFileTitle",
+  "content": "Trust the organization key?",
+  "content_en_sha1_hash": "2a5537f6eb01d2be00941c5098b75d047452985d",
+  "created_at": "2026-12-15T13:28:12.233Z",
+  "updated_at": "2026-12-15T13:28:54.831Z",
   "comment": {
-    "text": "Primary button of the same dialog that trusts the organization's recovery key and opens the files. Short imperative on a narrow button; the other button reads Don't trust.",
+    "text": "Title of the dialog shown in the encrypted rooms section when a file whose access the organization's administrator returned is opened on a device that has not seen the organization's recovery key yet. A question: should this device trust that key.",
     "is_auto": true,
-    "updated_at": "2026-12-15T12:27:05.343Z",
+    "updated_at": "2026-12-15T13:28:54.831Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/organization-file-trust/OrganizationFileTrustDialog.tsx",
-      "line_number": 112,
-      "context": "<Button\n scale\n primary\n onClick={onAccept}\n size={ButtonSize.normal}\n label={t(\"Common:OrganizationFileTrustAccept\")}\n isLoading={isLoading}\n />\n </ModalDialog.Footer>\n </ModalDialog>\n );",
+      "line_number": 82,
+      "context": "aria-labelledby={titleId}\n isLoading={!ready}\n autoMaxHeight\n >\n <ModalDialog.Header>\n <span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileText\")}</Text>",
       "module": "/packages/shared"
     }
   ],

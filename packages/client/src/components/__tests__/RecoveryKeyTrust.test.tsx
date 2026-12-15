@@ -643,7 +643,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     return view;
   };
   const dialogs = () =>
-    screen.queryAllByRole("dialog", { name: "Common:OrganizationFileTrustTitle" });
+    screen.queryAllByRole("dialog", { name: "Common:RecoveryKeyIssuedFileTitle" });
   const pinned = async () =>
     ((await getTofuStore(USER_ID).readKeys(RECOVERY_KEY_PIN_NAME)) ?? []).map((k) => k.publicKey);
 
@@ -656,7 +656,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     expect(screen.getByTestId("recovery_key_fingerprint")).toHaveTextContent(
       "01234567 89abcdef 01234567 89abcdef",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Common:OrganizationFileTrustAccept" }));
+    await userEvent.click(screen.getByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }));
     expect(await Promise.all(answers)).toEqual([true, true, true]);
   });
 
@@ -665,7 +665,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
 
     const answer = resolveOrganizationKey(KEY.id);
     await userEvent.click(
-      await screen.findByRole("button", { name: "Common:OrganizationFileTrustAccept" }),
+      await screen.findByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }),
     );
 
     expect(await answer).toBe(true);
@@ -715,7 +715,7 @@ describe("Returned access is announced once", () => {
   const restored = (count: number) =>
     act(() => rewriter.register.mock.lastCall![0].onRestored(count));
   const accessNotices = () =>
-    notices().filter((text) => String(text).startsWith("Common:OrganizationAccessRestoredNotice"));
+    notices().filter((text) => String(text).startsWith("Common:RecoveryKeyAccessReturnedNotice"));
 
   it("Files returned and opened", async () => {
     renderWithRewriter();
@@ -724,7 +724,7 @@ describe("Returned access is announced once", () => {
 
     restored(3);
 
-    expect(accessNotices()).toEqual(["Common:OrganizationAccessRestoredNotice_other 3"]);
+    expect(accessNotices()).toEqual(["Common:RecoveryKeyAccessReturnedNotice 3"]);
   });
 
   it("Page opened again", async () => {
@@ -746,8 +746,8 @@ describe("Returned access is announced once", () => {
     restored(1);
 
     expect(accessNotices()).toEqual([
-      "Common:OrganizationAccessRestoredNotice_other 3",
-      "Common:OrganizationAccessRestoredNotice_one 1",
+      "Common:RecoveryKeyAccessReturnedNotice 3",
+      "Common:RecoveryKeyAccessReturnedNotice 1",
     ]);
   });
 

@@ -190,11 +190,7 @@ export const RecoveryKeyTrust = ({
           : null;
       },
       onRestored: (count) =>
-        toastr.info(
-          count === 1
-            ? t("Common:OrganizationAccessRestoredNotice_one", { count })
-            : t("Common:OrganizationAccessRestoredNotice_other", { count }),
-        ),
+        toastr.info(t("Common:RecoveryKeyAccessReturnedNotice", { count })),
     });
   }, [hasRecoveryKey, t]);
 

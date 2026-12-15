@@ -79,12 +79,12 @@ const OrganizationFileTrustDialog = ({
       autoMaxHeight
     >
       <ModalDialog.Header>
-        <span id={titleId}>{t("Common:OrganizationFileTrustTitle")}</span>
+        <span id={titleId}>{t("Common:RecoveryKeyIssuedFileTitle")}</span>
       </ModalDialog.Header>
 
       <ModalDialog.Body>
         <div className={styles.container}>
-          <Text>{t("Common:OrganizationFileTrustText")}</Text>
+          <Text>{t("Common:RecoveryKeyIssuedFileText")}</Text>
           <div>
             <Text fontSize="12px" className={styles.label}>
               {t("Common:RecoveryKeyFingerprint")}
@@ -109,7 +109,7 @@ const OrganizationFileTrustDialog = ({
           primary
           onClick={onAccept}
           size={ButtonSize.normal}
-          label={t("Common:OrganizationFileTrustAccept")}
+          label={t("Common:RecoveryKeyIssuedFileAccept")}
           isLoading={isLoading}
         />
       </ModalDialog.Footer>

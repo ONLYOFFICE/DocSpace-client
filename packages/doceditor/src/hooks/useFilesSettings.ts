@@ -38,6 +38,7 @@ import React from "react";
 import { getSettingsFiles } from "@docspace/shared/api/files";
 import { TFilesSettings } from "@docspace/shared/api/files/types";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
+import { noteRecoveryKeyOfSettings } from "@docspace/shared/services/encryption/recovery-key-sender";
 
 const useFilesSettings = () => {
   const [settings, setSettings] = React.useState<TFilesSettings>(
@@ -49,6 +50,10 @@ const useFilesSettings = () => {
       const res = await getSettingsFiles();
 
       setSettings(res);
+      // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
+      noteRecoveryKeyOfSettings(
+        res?.recoveryKey?.state === "active" ? res.recoveryKey.id : null,
+      );
     };
 
     initSettings().catch(console.error);

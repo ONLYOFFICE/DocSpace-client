@@ -15,6 +15,7 @@ import type { TUser } from "@docspace/shared/api/people/types";
 
 const env = vi.hoisted(() => ({
   requests: [] as { method: string; url: string }[],
+  settingsKey: null as { id: string; publicKey: string; state: string } | null,
   trustHook: vi.fn(),
   trustStateHook: vi.fn(),
 }));
@@ -23,6 +24,7 @@ const env = vi.hoisted(() => ({
 vi.mock("@docspace/shared/api/client", () => ({
   request: vi.fn(async (options: { method: string; url: string }) => {
     env.requests.push({ method: options.method, url: options.url });
+    if (options.url === "/files/settings") return { recoveryKey: env.settingsKey };
     return options.url === "privacyroom/keys"
       ? [
           {
@@ -61,7 +63,29 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-import { getTrustedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key-trust";
+import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
+import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
+import {
+  unwrapDekForCurrentUser,
+  wrapDekForRecipients,
+} from "@docspace/shared/services/encryption/room-file-access";
+import {
+  noteRecoveryKeyOfSettings,
+  OrganizationKeyNotTrustedError,
+} from "@docspace/shared/services/encryption/recovery-key-sender";
+import {
+  getTrustedRecoveryKey,
+  RECOVERY_KEY_PIN_NAME,
+} from "@docspace/shared/services/encryption/recovery-key-trust";
+import {
+  getTofuStore,
+  resetTofuStores,
+  TofuStore,
+} from "@docspace/shared/services/encryption/tofu-store";
+import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
+import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
+
+import useFilesSettings from "../../hooks/useFilesSettings";
 
 import EncryptionProviderWrapper from "../EncryptionProviderWrapper";
 
@@ -97,12 +121,84 @@ describe("The editor and the link visitor page take no part in recovery-key trus
     act(() => root.unmount());
     host.remove();
 
-    // The settings the editor reads may carry a changed recovery key: no
-    // part of the editor reads it, pins it, asks about it or wraps for it.
     const readers = editorSources(resolve(__dirname, "../.."))
       .filter((path) =>
         /recoveryKey|RecoveryKey|recovery-key/.test(readFileSync(path, "utf8")),
-      );
-    expect(readers).toEqual([]);
+      )
+      .map((path) => path.replace(/\\/g, "/").split("/src/")[1]);
+    expect(readers).toEqual(["hooks/useFilesSettings.ts"]);
+    expect(
+      readFileSync(resolve(__dirname, "../../hooks/useFilesSettings.ts"), "utf8"),
+    ).not.toMatch(/recovery-key-trust|checkKey|acceptKey|wrap/);
+  });
+});
+
+describe("Issued file keys in the editor", () => {
+  const USER = "11111111-1111-4111-8111-111111111111";
+  const KEY_ID = "0e0e0e0e-0000-4000-8000-000000000001";
+  const FILE_ID = 7;
+  const pub = (pair: IdentityKeyPair) => arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
+
+  const openInEditor = async (pinned: boolean) => {
+    const user = await generateIdentityKeyPair();
+    const recovery = await generateIdentityKeyPair();
+    const dek = generateDEK();
+    resetTofuStores();
+    env.requests.length = 0;
+    env.settingsKey = { id: KEY_ID, publicKey: pub(recovery), state: "active" };
+    if (pinned) {
+      await getTofuStore(USER).checkKey(RECOVERY_KEY_PIN_NAME, pub(recovery));
+      await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID });
+    }
+    const Settings = () => {
+      useFilesSettings();
+      return null;
+    };
+    const host = document.createElement("div");
+    const root = createRoot(host);
+    await act(async () => root.render(<Settings />));
+    const fileKeys = await wrapDekForRecipients({
+      dek,
+      senderIdentity: recovery,
+      senderUserId: KEY_ID,
+      recipients: [{ userId: USER, publicKey: pub(user) }],
+      fileId: FILE_ID,
+    });
+    const writes = ["checkKey", "acceptKey", "setExtras"].map((name) =>
+      vi.spyOn(TofuStore.prototype, name as "checkKey"),
+    );
+    const read = unwrapDekForCurrentUser({
+      fileKeys,
+      roomMemberKeys: [{ userId: KEY_ID, publicKey: pub(recovery) }],
+      currentUserId: USER,
+      currentIdentity: user,
+      fileId: FILE_ID,
+    });
+    return { dek, read, writes, cleanup: () => act(() => root.unmount()) };
+  };
+
+  it("Issued file in the editor on a pinned device", async () => {
+    const { dek, read, writes, cleanup } = await openInEditor(true);
+
+    expect(await read).toEqual(dek);
+    expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    expect(env.trustHook).not.toHaveBeenCalled();
+    cleanup();
+    vi.restoreAllMocks();
+    noteRecoveryKeyOfSettings(null);
+  });
+
+  it("Issued file in the editor on a device without a pin", async () => {
+    const { read, writes, cleanup } = await openInEditor(false);
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    expect(await getTofuStore(USER).readRecordOf(KEY_ID)).toBeNull();
+    expect(env.trustHook).not.toHaveBeenCalled();
+    cleanup();
+    vi.restoreAllMocks();
+    noteRecoveryKeyOfSettings(null);
   });
 });

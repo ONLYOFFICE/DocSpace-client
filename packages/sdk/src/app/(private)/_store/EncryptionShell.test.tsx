@@ -115,7 +115,9 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { EncryptionProvider } from "@docspace/shared/context/encryption";
 
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
+import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { openRecoveryKeyPin } from "@docspace/shared/services/encryption/recovery-key-pin";
+import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
 import {
   RECOVERY_KEY_PIN_NAME,
   resetRecoveryKeyTrust,
@@ -123,7 +125,13 @@ import {
 import {
   getTofuStore,
   resetTofuStores,
+  TofuStore,
 } from "@docspace/shared/services/encryption/tofu-store";
+import {
+  unwrapDekForCurrentUser,
+  wrapDekForRecipients,
+} from "@docspace/shared/services/encryption/room-file-access";
+import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 
 import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
@@ -325,6 +333,77 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(container.innerHTML).toBe("");
     expect(toastr.info).not.toHaveBeenCalled();
     expect(pinRequests.write).not.toHaveBeenCalled();
+  });
+
+  const openIssued = async (recovery: IdentityKeyPair, keyId: string) => {
+    const pub = (pair: IdentityKeyPair) =>
+      arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
+    const user = frame.keyPair as IdentityKeyPair;
+    const dek = generateDEK();
+    const fileKeys = await wrapDekForRecipients({
+      dek,
+      senderIdentity: recovery,
+      senderUserId: keyId,
+      recipients: [{ userId: frame.identity.ownerId!, publicKey: pub(user) }],
+      fileId: 7,
+    });
+    pinRequests.read.mockClear();
+    pinRequests.write.mockClear();
+    const writes = ["checkKey", "acceptKey", "setExtras"].map((name) =>
+      vi.spyOn(TofuStore.prototype, name as "checkKey"),
+    );
+    const read = unwrapDekForCurrentUser({
+      fileKeys,
+      roomMemberKeys: [{ userId: keyId, publicKey: pub(recovery) }],
+      currentUserId: frame.identity.ownerId!,
+      currentIdentity: user,
+      fileId: 7,
+    });
+    return { dek, read, writes };
+  };
+
+  const issuedKey = async () => {
+    const recovery = await generateIdentityKeyPair();
+    return {
+      recovery,
+      key: {
+        id: KEY_A.id,
+        publicKey: arrayBufferToBase64(recovery.publicKey.buffer as ArrayBuffer),
+        state: "active",
+      },
+    };
+  };
+
+  it("Issued file on a pinned device", async () => {
+    const { recovery, key } = await issuedKey();
+    await renderWith(key);
+
+    const { dek, read, writes } = await openIssued(recovery, key.id);
+
+    expect(await read).toEqual(dek);
+    expect(container.innerHTML).toBe("");
+    expect(pinRequests.read).not.toHaveBeenCalled();
+    expect(pinRequests.write).not.toHaveBeenCalled();
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it("Issued file on a device without a pin", async () => {
+    const { recovery, key } = await issuedKey();
+    await getTofuStore(frame.identity.ownerId!).checkKey(
+      RECOVERY_KEY_PIN_NAME,
+      KEY_B.publicKey,
+    );
+    await renderWith(key);
+
+    const { read, writes } = await openIssued(recovery, key.id);
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(container.innerHTML).toBe("");
+    expect(toastr.info).not.toHaveBeenCalled();
+    expect(pinRequests.write).not.toHaveBeenCalled();
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
   });
 
   it("SDK on a portal without a recovery key", async () => {

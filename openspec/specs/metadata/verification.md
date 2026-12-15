@@ -25,7 +25,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | **Metadata templates page** | | |
 | Create, rename, delete after confirmation, show a hidden template again | `mt:88, 184, 241, 263` | E2E-CONFIRMED |
-| Columns of the list | `tpl/sub-components/TableView/TableHeader.tsx` | CODE-ONLY |
+| Columns of the list | `tpl/sub-components/TableView/metadataTemplatesColumns.tsx` | CODE-ONLY |
 | Templates are managed by a DocSpace admin only | `server`, "Creating a metadata template"; "Updating a metadata template"; "Deleting a metadata template"; `../server/products/ASC.Files/Core/Core/Metadata/MetadataService.cs` (`DemandTemplateManagementAsync`) | SERVER-SPEC |
 | **Editing a template** | | |
 | Taken field name, repeated option | `mt:151` | E2E-CONFIRMED |

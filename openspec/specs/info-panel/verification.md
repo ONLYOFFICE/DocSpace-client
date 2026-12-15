@@ -51,11 +51,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Click keeps the width, double click restores 400 | `info-panel-resize.spec.ts:263-279` | E2E-CONFIRMED |
 | Narrows to fit a smaller window without saving, widens back; list keeps 416 | `info-panel-resize.spec.ts:281-299` | E2E-CONFIRMED |
 | Name column keeps 210 pixels | `info-panel-resize.spec.ts:327-354` | E2E-CONFIRMED |
-| Finger on the edge | `info-panel-resize.spec.ts:397-407, 434-456` | E2E-CONFIRMED |
-| No edge below the desktop layout | `info-panel-resize.spec.ts:409-427` | E2E-CONFIRMED |
+| Finger on the edge | `info-panel-resize.spec.ts:395-405, 432-454` | E2E-CONFIRMED |
+| No edge below the desktop layout | `info-panel-resize.spec.ts:407-425` | E2E-CONFIRMED |
 | **Floating launchers beside the panel** | | |
 | Live chat launcher moves clear of the panel | `info-panel-resize.spec.ts:301-325` | E2E-CONFIRMED |
-| And of the docked AI chat, returning when it closes | `info-panel-resize.spec.ts:356-388` | E2E-CONFIRMED |
+| And of the docked AI chat, returning when it closes | `info-panel-resize.spec.ts:354-386` | E2E-CONFIRMED |
 | **Details of a room** | | |
 | Owner, storage type, type, content, dates, last editor, tags (also empty when the user may add one), storage | `Details.utils:249-274` | CODE-ONLY |
 | Upload counted once when the socket event comes first | `info-panel-room-details.spec.ts:154-248` | E2E-CONFIRMED |

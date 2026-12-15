@@ -59,6 +59,8 @@ import type {
   IProfileTabItem,
   IProfileFieldItem,
   IInfoPanelWidgetItem,
+  IThemeItem,
+  ISettingsTabItem,
   ISettings,
   IMessage,
   IPostMessage,
@@ -79,6 +81,8 @@ import type {
   IProfileTabPlugin,
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
+  IThemePlugin,
+  ISettingsTabPlugin,
   IPlugin,
   IApiPlugin,
   ISettingsPlugin,
@@ -228,11 +232,20 @@ export interface IProfileTabItemClient extends IProfileTabItem {
   pluginName: string;
 }
 
+export interface IThemeItemClient extends IThemeItem {
+  pluginName: string;
+  variant: string;
+}
+
 export interface IProfileFieldItemClient extends IProfileFieldItem {
   pluginName: string;
 }
 
 export interface IInfoPanelWidgetItemClient extends IInfoPanelWidgetItem {
+  pluginName: string;
+}
+
+export interface ISettingsTabItemClient extends ISettingsTabItem {
   pluginName: string;
 }
 
@@ -269,6 +282,12 @@ export type TPluginError =
   | { kind: "unregistered"; pluginName: string }
   | { kind: "http"; status: number; url: string }
   | { kind: "no-default-export" }
+  | {
+      kind: "unresolved-imports";
+      sdkRoot?: string;
+      missing: string[];
+      provided: string[];
+    }
   | { kind: "thrown"; message: string };
 
 export type TPlugin = {
@@ -322,7 +341,9 @@ export type TPlugin = {
   Partial<IArticleWidgetPlugin> &
   Partial<IProfileTabPlugin> &
   Partial<IProfileFieldPlugin> &
-  Partial<IInfoPanelWidgetPlugin>;
+  Partial<IInfoPanelWidgetPlugin> &
+  Partial<IThemePlugin> &
+  Partial<ISettingsTabPlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -355,6 +376,7 @@ export interface TMessageActionsParams {
   updateProfileTabItems?: PluginStore["updateProfileTabItems"];
   updateProfileFieldItems?: PluginStore["updateProfileFieldItems"];
   updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
+  updateSettingsTabItems?: PluginStore["updateSettingsTabItems"];
   closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];

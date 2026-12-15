@@ -39,6 +39,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | One re-read per burst; delete without a request; other subscription ignored; filter; failed re-read keeps the list; details re-read | `socket:145, 163, 187, 195, 205, 218, 233, 248, 261, 321, 430, 483, 639` | UNIT-CONFIRMED |
 | **API keys** | | |
 | List, create with permissions and lifetime, shown once, toggle, edit, delete, expired and deactivated marks | `dt/ApiKeys/index.tsx`; `dt/ApiKeys/sub-components/CreateApiKeyDialog/index.tsx`; `dt/ApiKeys/sub-components/useContextOptions.ts:44-66`; `dt/ApiKeys/sub-components/ApiKeysLifetimeIcon/index.tsx` | CODE-ONLY |
+| Restricted permissions: the AI group next to files, rooms, profiles and accounts, checked for an edited key that holds it, offered to a User | `dt/ApiKeys/__tests__/utils.test.ts` (`getFilteredOptions`, `getCategoryTranslation`) | UNIT-CONFIRMED |
 | API keys on the server | `server`, "Creating an API key"; "Permission catalogue of API keys"; "Listing API keys"; "Updating an API key"; "Deleting an API key"; "Expiry of an API key" | SERVER-SPEC |
 
 ## Left out of the spec

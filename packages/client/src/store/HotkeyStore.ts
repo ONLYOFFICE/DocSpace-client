@@ -54,7 +54,6 @@ import {
   isKeyOwnedByFocus,
 } from "SRC_DIR/helpers/hotkeys";
 import { getFilesItemClassName } from "SRC_DIR/helpers/filesItemClassName";
-import { TABLE_HEADER_HEIGHT } from "@onlyoffice/apps-ui-kit/components/table/Table.constants";
 
 import type FilesSettingsStore from "./FilesSettingsStore";
 import type IndexingStore from "./IndexingStore";
@@ -68,6 +67,9 @@ import type {
   TPrivateTransferRunOptions,
 } from "./filesActionsStore/copyMove.helpers";
 import type { TUploadTarget } from "./uploadDataStore/helpers";
+
+// The DataTable header: its 39px row and the line under it.
+const TABLE_HEADER_HEIGHT = 40;
 
 type TFilesItem = {
   id: number | string;

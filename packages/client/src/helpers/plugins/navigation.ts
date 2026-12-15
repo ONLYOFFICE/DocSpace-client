@@ -41,7 +41,13 @@ const SECTION_BASE_PATH: Record<Section, string> = {
   [Section.Files]: "",
   [Section.Accounts]: "/accounts",
   [Section.Settings]: "/portal-settings",
+  [Section.DeveloperTools]: "/developer-tools",
 };
+
+export const appearsInSection = (
+  appears: Section[] | undefined,
+  section: Section,
+) => (appears ? appears.includes(section) : section !== Section.DeveloperTools);
 
 const getSectionBasePath = (section: Section) =>
   `${SECTION_BASE_PATH[section]}/${PLUGIN_SECTION_SEGMENT}`;

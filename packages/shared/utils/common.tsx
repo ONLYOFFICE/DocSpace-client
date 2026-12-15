@@ -38,6 +38,7 @@ import find from "lodash/find";
 import { findWindows } from "windows-iana";
 import { getCultureLabel } from "../constants/cultures";
 import { isPrivateLinkPage } from "./privateLinkPage";
+import { stripPluginPath } from "./plugin-path";
 import {
   parseToDateTime,
   startOf,
@@ -260,7 +261,7 @@ export const getShowText = () => {
 };
 
 export const isManagement = () => {
-  return window.location.pathname.includes("management");
+  return stripPluginPath(window.location.pathname).includes("management");
 };
 
 export function updateTempContent(isAuth = false) {

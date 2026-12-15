@@ -33,35 +33,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { PLUGIN_WAIT_MS } from "SRC_DIR/helpers/plugins/utils";
-
-export const PLUGIN_TAB_PREFIX = "p/";
-
-/** How long a plugin tab address waits for its plugin before it counts as missing. */
-export const PLUGIN_TAB_WAIT_MS = PLUGIN_WAIT_MS;
+import { PLUGIN_TAB_PREFIX, decodePath } from "SRC_DIR/helpers/plugins/tabs";
 
 export type TProfileTabState =
   | { kind: "tab"; id: string }
   | { kind: "pending" }
   | { kind: "missing" };
 
-export const getPluginTabId = (key: string) => `${PLUGIN_TAB_PREFIX}${key}`;
-
-export const getProfileTabPath = (tabId: string) =>
-  tabId.startsWith(PLUGIN_TAB_PREFIX)
-    ? getPluginTabId(encodeURIComponent(tabId.slice(PLUGIN_TAB_PREFIX.length)))
-    : tabId;
-
 export const getProfileBasePath = (pathname: string) =>
   pathname.replace(/\/profile(\/.*)?$/, "/profile");
-
-const decodePath = (path: string) => {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path;
-  }
-};
 
 export const getProfileTabId = (pathname: string) =>
   decodePath(pathname.replace(/^.*?\/profile\/?/, "").replace(/\/$/, ""));

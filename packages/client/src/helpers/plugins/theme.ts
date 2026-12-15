@@ -155,6 +155,8 @@ export const pickPalette = (
   );
 };
 
+const MAX_PLUGIN_THEME_LENGTH = 255;
+
 export const toThemeItems = (
   pluginName: string,
   items: Map<string, TThemeItem>,
@@ -164,13 +166,17 @@ export const toThemeItems = (
 
   items.forEach((item) => {
     if (
-      !item?.key ||
-      !item.label ||
+      typeof item?.key !== "string" ||
+      !item.key.trim() ||
+      typeof item.label !== "string" ||
+      !item.label.trim() ||
       !Object.values(PluginThemeBase).includes(item.base)
     )
       return;
 
     const variant = getThemeVariant(pluginName, item.key);
+
+    if (variant.length > MAX_PLUGIN_THEME_LENGTH) return;
 
     result.set(variant, {
       key: item.key,

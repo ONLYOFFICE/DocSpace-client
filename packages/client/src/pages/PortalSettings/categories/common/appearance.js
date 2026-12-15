@@ -853,7 +853,11 @@ const Appearance = (props) => {
           items={arrayItems}
           type={TabsTypes.Secondary}
           onSelect={(e) => setSelectedItemId(e.id)}
-          selectedItemId={selectedItemId}
+          selectedItemId={
+            arrayItems.some((item) => item.id === selectedItemId)
+              ? selectedItemId
+              : arrayItems[0].id
+          }
           isLoading={!tReady}
           scaled
         />

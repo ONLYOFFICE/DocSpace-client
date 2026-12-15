@@ -89,6 +89,9 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
     : undefined;
 
   const themeChange = async (newTheme: ThemeKeys, newPluginTheme?: string) => {
+    const previousTheme = currentTheme;
+    const previousPluginTheme = currentPluginTheme;
+
     showLoader();
 
     try {
@@ -102,6 +105,8 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
 
       await changeTheme?.(newTheme, newPluginTheme);
     } catch (error) {
+      setCurrentTheme(previousTheme);
+      setCurrentPluginTheme(previousPluginTheme);
       console.error(error);
       toastr.error(error as string);
     } finally {
@@ -230,7 +235,7 @@ const InterfaceTheme = (props: InterfaceThemeProps) => {
             })),
           ]}
           onClick={onChangeTheme}
-          selected={activePluginTheme || theme}
+          selected={activePluginTheme || currentTheme}
           spacing="12px"
           isDisabled={false}
         />

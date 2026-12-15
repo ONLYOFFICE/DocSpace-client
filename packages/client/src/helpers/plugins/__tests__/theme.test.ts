@@ -110,6 +110,33 @@ describe("toThemeItems", () => {
           { key: "nolabel", label: "", base: PluginThemeBase.dark, palette: {} },
         ],
         [
+          "blanklabel",
+          {
+            key: "blanklabel",
+            label: "   ",
+            base: PluginThemeBase.dark,
+            palette: {},
+          },
+        ],
+        [
+          "blankkey",
+          {
+            key: "   ",
+            label: "Blank key",
+            base: PluginThemeBase.dark,
+            palette: {},
+          },
+        ],
+        [
+          "toolong",
+          {
+            key: "a".repeat(245),
+            label: "Too long",
+            base: PluginThemeBase.dark,
+            palette: {},
+          },
+        ],
+        [
           "nobase",
           {
             key: "nobase",

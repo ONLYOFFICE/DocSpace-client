@@ -106,6 +106,7 @@ import type {
   IProfileTabItemClient,
   IProfileFieldItemClient,
   IThemeItemClient,
+  ISettingsTabItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -232,6 +233,8 @@ class PluginStore {
 
   themeItems: Map<string, IThemeItemClient> = new Map();
 
+  settingsTabItems: Map<string, ISettingsTabItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -349,6 +352,7 @@ class PluginStore {
       profileTabItems: observable.shallow,
       profileFieldItems: observable.shallow,
       themeItems: observable.shallow,
+      settingsTabItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -733,6 +737,7 @@ class PluginStore {
       updateArticleWidgetItem: this.updateArticleWidgetItem,
       updateProfileTabItems: this.updateProfileTabItems,
       updateProfileFieldItems: this.updateProfileFieldItems,
+      updateSettingsTabItems: this.updateSettingsTabItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -1431,6 +1436,10 @@ class PluginStore {
     if (scopes.includes(PluginScopes.Theme)) {
       this.updateThemeItems(name);
     }
+
+    if (scopes.includes(PluginScopes.SettingsTab)) {
+      this.updateSettingsTabItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1487,6 +1496,10 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.Theme)) {
       this.deactivateThemeItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.SettingsTab)) {
+      this.removeMissingItems(this.settingsTabItems, plugin.name, new Set());
     }
   };
 
@@ -2609,8 +2622,17 @@ class PluginStore {
     });
   };
 
+  updateSettingsTabItems = (name: string) => {
+    this.syncProfileItems(this.settingsTabItems, name, (plugin) =>
+      plugin.personal ? undefined : plugin.getSettingsTabItems?.(),
+    );
+  };
+
   private syncProfileItems = <
-    T extends IProfileTabItemClient | IProfileFieldItemClient,
+    T extends
+      | IProfileTabItemClient
+      | IProfileFieldItemClient
+      | ISettingsTabItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -2955,6 +2977,7 @@ class PluginStore {
         updateArticleWidgetItem: redraw(Actions.updateArticleWidgetItem),
         updateProfileTabItems: redraw(Actions.updateProfileTabItems),
         updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
+        updateSettingsTabItems: redraw(Actions.updateSettingsTabItems),
       },
       api: pluginApi,
       settings: {
@@ -3122,6 +3145,10 @@ class PluginStore {
     return this.themeItemsList.filter(({ value }) =>
       this.plugins.some((p) => p.name === value.pluginName && !p.personal),
     );
+  }
+
+  get settingsTabItemsList() {
+    return listByPluginName(this.settingsTabItems);
   }
 }
 

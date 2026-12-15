@@ -87,6 +87,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |
 | Card rows, filters, phone | `profile-field.spec.ts:116, 155, 171` | E2E-CONFIRMED |
+| **Portal settings tabs** | | |
+| Tab after the section's own, by address, filling the section; a key named like a portal tab; unknown tab to the first tab; own section and filters | `settings-tab.spec.ts:94, 138, 157, 170` | E2E-CONFIRMED |
+| Section kept, filtered tabs left out, none for a personal plugin | `store/PluginStore.profileItems.test.ts:220, 253` | UNIT-CONFIRMED |
+| The key changes no access rule; a member gets the 401 page; addresses matched without the key | `packages/shared/routes/Route.private.pluginTab.test.tsx:78, 85, 91, 95, 99`; `packages/shared/utils/plugin-path.test.ts:41, 51` | UNIT-CONFIRMED |
 | **Info panel tabs** | | |
 | Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
 | **Files and events a plugin handles** | | |

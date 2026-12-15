@@ -62,6 +62,7 @@ import {
 } from "../../../utils";
 import LoaderSectionHeader from "../loaderSectionHeader";
 import { getBrandName } from "@docspace/shared/constants/brands";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 import classNames from "classnames";
 
@@ -113,7 +114,7 @@ const SectionHeaderContent = (props) => {
   });
 
   const getArrayOfParams = useCallback(() => {
-    const path = location.pathname;
+    const path = stripPluginPath(location.pathname);
     const arrayPath = path.split("/");
     const arrayOfParams = arrayPath.filter((param) => {
       return param && param !== "filter" && param !== "portal-settings";

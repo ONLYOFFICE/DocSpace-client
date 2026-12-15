@@ -251,6 +251,37 @@ describe("Recovery-key wrap (version 3) wire format", () => {
     });
     expect(new Uint8Array(await recipient.open(blob.slice(54)))).toEqual(dek);
   });
+
+  it("a fixed sample made by wrapDekForRecoveryKey opens", async () => {
+    const sample =
+      "SFBLRQMBeLmQoT+1A2q3COhPoTycYFotsjeey+2tWYCtssODNisKGyw9Tl9AYYKTpLXG1+j54GOCNEgXE4U1S6ebreUPwbLlUQsUef68apRURusTjbAmUZZ2ow/clh47oqCxsqcT";
+    const blob = base64ToUint8Array(sample);
+    expect(sample).toHaveLength(136);
+    expect(hex(blob.slice(38, 54))).toBe("0a1b2c3d4e5f40618293a4b5c6d7e8f9");
+
+    const kem = new DhkemX25519HkdfSha256();
+    const pair = await kem.deriveKeyPair(fixedBytes(0x11, 32).buffer as ArrayBuffer);
+    const suite = new CipherSuite({
+      kem,
+      kdf: new HkdfSha256(),
+      aead: new Aes256Gcm(),
+    });
+    const recipient = await suite.createRecipientContext({
+      recipientKey: pair.privateKey,
+      enc: blob.slice(6, 38),
+      info: new Uint8Array([
+        ...new TextEncoder().encode("docspace-dek-wrap-v3"),
+        0x01,
+        ...Array.from(blob.slice(38, 54)),
+        0xf0, 0xe1, 0xd2, 0xc3, 0xb4, 0xa5, 0x46, 0x97,
+        0x88, 0x79, 0x6a, 0x5b, 0x4c, 0x3d, 0x2e, 0x1f,
+        0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05,
+      ]),
+    });
+    expect(new Uint8Array(await recipient.open(blob.slice(54)))).toEqual(
+      fixedBytes(0x33, 32),
+    );
+  });
 });
 
 describe("Identity envelope wire format", () => {

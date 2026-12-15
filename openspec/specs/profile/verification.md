@@ -60,9 +60,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Current session marked, others closable | `sub/login/active-session/SessionsTable/TableView/sessionsColumns.tsx:62-99` | CODE-ONLY |
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
-| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |
+| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:89-192` | CODE-ONLY |
 | Dark theme applied | `profile.spec.ts:337` | E2E-CONFIRMED |
-| Theme on the server | `server`, "Theme of an account" | SERVER-SPEC |
+| Plugin theme offered with a preview, saved with its base | `plugins/theme.spec.ts:160, 194` | E2E-CONFIRMED |
+| Light, dark or system clears the plugin theme | `sub/interface-theme/index.tsx:112-124` | CODE-ONLY |
+| The account keeps its plugin theme when its profile, language or type is saved | `packages/client/src/store/contacts/__tests__/TargetUserStore.theme.test.ts:81, 93`; `packages/client/src/store/contacts/__tests__/UsersStore.theme.test.ts:100` | UNIT-CONFIRMED |
+| Theme on the server | `server`, "Theme of an account"; "Plugin theme of an account" | SERVER-SPEC |
 
 ## Left out of the spec
 

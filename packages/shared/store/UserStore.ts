@@ -137,18 +137,21 @@ class UserStore {
     this.setIsLoading(false);
   };
 
-  changeTheme = async (key: ThemeKeys) => {
+  changeTheme = async (key: ThemeKeys, pluginTheme?: string) => {
     this.setIsLoading(true);
 
-    const { theme } = await api.people.changeTheme(key);
+    const res = await api.people.changeTheme(key, pluginTheme);
 
     runInAction(() => {
-      if (this.user) this.user.theme = theme;
+      if (!this.user) return;
+
+      this.user.theme = res.theme;
+      this.user.pluginTheme = res.pluginTheme;
     });
 
     this.setIsLoading(false);
 
-    return theme;
+    return res.theme;
   };
 
   getEncryptionKeys = async () => {

@@ -178,32 +178,61 @@ of this name yet.
 - What stage 2 recorded still holds (the archived design, "Server as it
   landed").
 
-### Contract asked of the server (planned, not in code)
+### Server as it landed
 
-Taken from the draft of 2026-12-14 and the answers of the server team and
-the owner of the plan of the same day. Names and statuses are the draft's;
-the `server-contract` delta states the behaviour without the names, so a
-renaming does not touch it. Task 2.1 replaces this table with "Server as
-it landed".
+`../server`, branch `feature/private-rooms-organization-key`, read on
+2026-12-15 at `6ad664a197` from the source of the commits after
+`f34f968a85`: `3a4b4c748d` (the server's change), `bc77e10062` (the
+shapes), `ef6a2a504f` (a fix of stage 2) and two commits of documents.
+`bc77e10062` brings the routes, the request and response types and the
+audit actions; every new action checks the installation and answers the
+empty value of its shape. The statuses below are those its doc comments
+and `SwaggerResponse` attributes name; the checks behind them land with
+the server's groups 3 to 5, and the mocks are checked against them then.
 
-| Subject | Asked |
+| Subject | In code |
 |---|---|
-| Recovery administrator flag | a boolean inside `recoveryKey` of the files settings, true for the portal owner and the listed DocSpace administrators |
-| List of recovery administrators | `GET api/2.0/privacyroom/recoveryKey/admins` for the portal owner and the administrators of the list; `PUT` with the whole list for the portal owner; only DocSpace administrators can be named; the portal owner always belongs and is not stored; 404 while the portal has no active key |
-| Password | `POST` and `PUT privacyroom/recoveryKey` take the hash of the owner's password in the body next to `publicKey`; a wrong password and an account without a password are two refusals the client can tell apart |
-| Rooms of a user | `GET privacyroom/recoveryKey/users/{userId}/rooms`: the private rooms of the user with their titles, the number of files that need access and the number of those the organization has an entry for |
-| Files of a room | `GET privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/files?afterFileId=&count=`: ids of the files that need access and have an entry of the organization |
-| Wraps | `POST privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/wraps` with `{ fileIds }`, at most 200, answered per file; an entry is given only for a file that still needs access |
-| Keys of a user | `GET privacyroom/recoveryKey/users/{userId}/keys`: the public keys of the user with their ids |
-| Write | `PUT privacyroom/recoveryKey/users/{userId}/rooms/{roomId}/access` with one element `{ fileId, publicKeyId, privateKeyEnc }` per file, at most 200, `publicKeyId` one of the user's current key ids, answered per element; 409 for a file that needs no access, so a repeated batch changes nothing |
-| Write of file keys by a member | a member without the right to add content writes no entry, the own one included; the answers of the write of one file and of the batch write gain `refusedUserIds`, the recipients whose stored entry the caller may not replace |
+| Recovery administrator flag | `RecoveryKeyDto.IsRecoveryAdmin` (`isRecoveryAdmin`), `bool?`: true for the portal owner and a listed DocSpace admin, absent for anybody else |
+| List of recovery administrators | `GET privacyroom/recoveryKey/admins` and `PUT` with `SetRecoveryKeyAdminsRequestDto { userIds }`, both answering `RecoveryKeyAdminsDto { ownerId, userIds }`; `userIds` never holds the owner, holds 0 to 100 ids, a repeated id is stored once. `GET`: 403 to anybody but the owner and the listed, 404 without an active key. `PUT`: owner only (403), 400 for more than 100 ids, a non-GUID or an id that is no active DocSpace admin, 404 without an active key. A listed user who is demoted, disabled or deleted is dropped from the list and has to be added again. A change is recorded as `RecoveryKeyAdminsChanged` (5178) and the clients of the owner and of each user added or removed are notified |
+| Password | `CreateRecoveryKeyRequestDto.PasswordHash` and `ReplaceRecoveryKeyRequestDto.PasswordHash` (`passwordHash`), hashed as for `POST authentication`. Not checked yet: the two refusals and their statuses come with the server's group 3 |
+| Rooms of a user | `GET privacyroom/recoveryKey/users/{userId}/rooms?startIndex=&count=`, `count` 1 to 100 (default 100), answering `RecoveryRoomsDto { rooms: [{ roomId, title, filesToRecover, recoverableFiles }] }` in ascending `roomId`, only rooms with files to recover; archived rooms and rooms the user cannot read are left out. 400 for a range, 404 with the app off, without an active key or for a user who is not active |
+| Files of a room | `GET .../rooms/{roomId}/files?afterFileId=&count=`, `count` 1 to 1000 (default 1000), answering `RecoveryFilesDto { fileIds, hasMore }` in ascending order. 400 for a room that is not private or a range, 403 for an archived room or one the user cannot read, 404 for an unknown room and as for the rooms |
+| Wraps | `POST .../rooms/{roomId}/wraps` with `{ fileIds }`, at most 200, answering `[{ fileId, privateKeyEnc }]` only for files that still need access and have a wrap; any other id is left out, a repeated id counts once. No refusal per file: the user's right to read is checked for the room (403). Recorded as `RecoveryKeyWrapsIssued` (5179), in no history of a file or a room |
+| Keys of a user | `GET .../users/{userId}/keys`, answering `[{ id, publicKey }]` of the pairs the user holds now, an empty list for a user without one; the order is not stated |
+| Write | `PUT .../rooms/{roomId}/access` with `[{ fileId, publicKeyId, privateKeyEnc }]`, 0 to 200 items, a file named once; answering `[{ fileId, error? }]` in the order sent, `error` being `FileKeysBatchErrorDto { statusCode, message }`: 404 for a file that is no encrypted file of the room, 409 for a file that needs no access, 400 for a key id the user does not hold now or an empty or too long `privateKeyEnc`, 500 for a failed store. 400 for the whole body when it cannot be read, has more than 200 items or names a file twice; the room checks as for the files. Recorded as `RecoveryKeyAccessRestored` (5180) |
+| Write of file keys by a member | not in code yet: no `refusedUserIds` in the answers of the file-key writes; it comes with the server's group 1 |
 
-Every route of a recovery administrator answers 403 on SaaS, with the
-private rooms application off, without an active key, and to a caller who
-is no recovery administrator. No socket event tells a user that access
-was returned. All addresses start with `api/2.0/privacyroom/`, which the
-nginx of `../buildtools` already routes to the files service, so that
-repository is not touched.
+Every route of a recovery administrator answers 403 to every caller on an
+installation that is not self-hosted (`RecoveryKeyManager.DemandStandalone`)
+and to a caller who is not a recovery administrator; the routes under
+`recoveryKey/users` answer 404 with the private rooms application off or
+without an active key. Being a member of the room is not needed. No
+socket event tells a user that access was returned. All addresses start
+with `api/2.0/privacyroom/`, which the nginx of `../buildtools` already
+routes to the files service, so that repository is not touched.
+
+Each requirement of the `server-contract` delta and the server symbol it
+is checked against (`PrivacyRoomController` unless named):
+
+| Requirement | Symbol |
+|---|---|
+| The portal owner keeps a list of recovery administrators | `GetRecoveryKeyAdmins`, `SetRecoveryKeyAdmins`, `SetRecoveryKeyAdminsRequestDto`, `RecoveryKeyAdminsDto` |
+| The files settings say whether the caller is a recovery administrator | `RecoveryKeyDto.IsRecoveryAdmin` |
+| Creating and replacing the recovery key needs the owner's password | `CreateRecoveryKeyRequestDto.PasswordHash`, `ReplaceRecoveryKeyRequestDto.PasswordHash`; the refusals are not in code yet |
+| A recovery administrator reads what a user needs returned | `GetRecoveryRooms`, `GetRecoveryFiles`, `GetRecoveryUserKeys`, `RecoveryRoomsDto`, `RecoveryFilesDto`, `RecoveryUserKeyDto` |
+| A recovery administrator is given the organization's entries of a user's files | `GetRecoveryWraps`, `GetRecoveryWrapsRequestDto`, `RecoveryWrapDto`, `MessageAction.RecoveryKeyWrapsIssued` |
+| A recovery administrator stores file keys for a user | `SetRecoveryAccess`, `SetRecoveryAccessRequestDto`, `RecoveryAccessWrittenDto`, `FileKeysBatchErrorDto`, `MessageAction.RecoveryKeyAccessRestored` |
+| Routes of a recovery administrator are refused to everybody else | `RecoveryKeyManager.DemandStandalone` and the 403 and 404 of the seven actions |
+| A file-key write names the recipients whose entry the caller may not replace | not in code yet |
+| No administrative recovery endpoints | the seven actions above; no other action gives a wrap |
+
+Where the code differs from the draft of 2026-12-14, the delta follows the
+code: the flag is absent rather than false; a demoted administrator is
+dropped from the list; the wraps and the write check the user's right to
+read for the room, and the wraps leave out the ids they do not answer; the
+routes answer 404, not 403, with the application off or without a key; a
+change of the list of administrators is announced to the clients
+concerned. Tasks 2.3 and 2.5 wait for the server's groups 3 and 1.
 
 ## Goals / Non-Goals
 
@@ -492,8 +521,12 @@ repository is not touched.
     left; a refusal of a whole request, a closed session or "Stop" ends
     the run. Nothing is stored in the browser: the counts of the rooms
     route are the progress and the state, so a run after an interruption
-    asks for the words again and goes on with what is left. The sizes of
-    the page and the batch are fixed in task 2.1 from the server's limits.
+    asks for the words again and goes on with what is left. The rooms
+    route is read in pages of 100 and the files route in pages of 1000,
+    the server's limits, and a batch holds 200 files. A file the wraps
+    leave out is counted as not returned. The keys route states no order;
+    any current key serves, since a file needs access only while the user
+    holds no entry for a current key.
 12. **The recovery dialog and its entry.** A new option `restore-access` in
     `UsersStore.getUserContextOptions` and its `case` in
     `ContactsContextOptionsStore.getUserContextOptions`, for an active user
@@ -684,11 +717,12 @@ does not open, and version 2 records, which it reads as no record.
 Each is settled with the backend team or the owner of the plan before the
 task that depends on it.
 
-1. The names and statuses of the routes, of the flag in the files
-   settings, of the two refusals of the password and of `refusedUserIds`:
-   read from the server's code in task 2.1.
-2. The limits of the files route and the order of the user's keys the
-   keys route gives; task 2.1 fixes the sizes of decision 11 from them.
+1. The statuses of the two refusals of the password and the shape of
+   `refusedUserIds`: not in the server's code on 2026-12-15; read when its
+   groups 3 and 1 land (tasks 2.3 and 2.5). The other names and statuses
+   are recorded in "Server as it landed".
+2. Answered in task 2.1: the limits are in "Server as it landed" and fix
+   the sizes of decision 11; the keys route states no order.
 3. Whether the SDK shows the second wording of `GhostStateDetected`
    (decision 15 says yes, by the rule of stage 2), and whether the editor
    gets one for `EncryptedFileKeyReplacedHint` (decision 15 says no).

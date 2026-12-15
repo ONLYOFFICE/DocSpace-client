@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: The portal owner keeps a list of recovery administrators
-The server SHALL keep for a self-hosted portal with an active recovery key a list of recovery administrators that only the portal owner changes and that only DocSpace administrators can be named in. The portal owner SHALL always be one without being stored. A person who stops being a DocSpace administrator, is disabled or is removed SHALL stop being one at once. The list SHALL be read by the portal owner and by the administrators it names.
+The server SHALL keep for a self-hosted portal with an active recovery key a list of recovery administrators that only the portal owner changes and that only DocSpace administrators can be named in. The portal owner SHALL always be one without being stored. A person who stops being a DocSpace administrator, is disabled or is removed SHALL stop being one at once and SHALL be dropped from the list. The list SHALL be read by the portal owner and by the administrators it names.
 
 #### Scenario: Owner writes the list
 - **WHEN** the portal owner sends the whole list with DocSpace administrators only
@@ -23,7 +23,7 @@ The server SHALL keep for a self-hosted portal with an active recovery key a lis
 
 #### Scenario: Administrator demoted or disabled
 - **WHEN** a listed administrator is demoted or disabled and then calls a route of a recovery administrator
-- **THEN** the server answers 403 without the list having been edited
+- **THEN** the server answers 403, and promoted again the person is no recovery administrator until the portal owner lists them again
 
 #### Scenario: SaaS portal
 - **WHEN** the list is read or written on a SaaS portal
@@ -34,7 +34,7 @@ The server SHALL keep for a self-hosted portal with an active recovery key a lis
 - **THEN** the server answers 404
 
 ### Requirement: The files settings say whether the caller is a recovery administrator
-The server SHALL carry, inside the recovery key of the files settings, a boolean that is true for the portal owner and for a DocSpace administrator of the list of recovery administrators, and false for everybody else.
+The server SHALL carry, inside the recovery key of the files settings, a boolean that is true for the portal owner and for a DocSpace administrator of the list of recovery administrators, and SHALL leave it out for everybody else.
 
 #### Scenario: Portal owner
 - **WHEN** the portal owner reads the files settings of a portal with a recovery key
@@ -46,7 +46,7 @@ The server SHALL carry, inside the recovery key of the files settings, a boolean
 
 #### Scenario: Anybody else
 - **WHEN** an administrator outside the list, a room administrator, a user or a guest reads them
-- **THEN** the boolean is false
+- **THEN** the boolean is absent
 
 ### Requirement: Creating and replacing the recovery key needs the owner's password
 The server SHALL create or replace the recovery key of a portal only when the request carries, next to the public key, the hash of the password of the portal owner's account as the sign-in sends it, and the hash is the account's. It SHALL refuse a wrong password and an account that has no password with two answers a client can tell apart, and SHALL store nothing in either case.
@@ -64,11 +64,11 @@ The server SHALL create or replace the recovery key of a portal only when the re
 - **THEN** the server refuses the request with an answer of its own, and the stored key is as it was
 
 ### Requirement: A recovery administrator reads what a user needs returned
-The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no file-key entry made for a key of the user's current set.
+The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user that have files that need access, with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no file-key entry made for a key of the user's current set.
 
 #### Scenario: Rooms of a user
 - **WHEN** a recovery administrator asks for the rooms of a user who replaced the personal key
-- **THEN** every private room the user is an active member of is named with its two counts
+- **THEN** every room the user can read that is not archived and has files that need access is named with its two counts
 
 #### Scenario: Files of a room
 - **WHEN** a recovery administrator asks for the files of one of those rooms after an id
@@ -83,19 +83,19 @@ The server SHALL give a recovery administrator, for a user of the portal: the pr
 - **THEN** the server refuses the request for its files
 
 ### Requirement: A recovery administrator is given the organization's entries of a user's files
-The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one room named in a request, at most 200 files, answered per file, only for files the named user may read and that still need access, and SHALL record each such request in the audit trail with the administrator, the user and the files. It SHALL NOT give an entry stored for any other recipient.
+The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one room named in a request, at most 200 files, only when the named user may read the room, and only for files that still need access; any other file named SHALL be left out of the answer, and SHALL record each such request in the audit trail with the administrator, the user and the files. It SHALL NOT give an entry stored for any other recipient.
 
 #### Scenario: Entries given
 - **WHEN** a recovery administrator names files of a room the user may read and that need access
 - **THEN** the server answers the entry of the recovery key of each file that has one
 
-#### Scenario: File the user may not read
-- **WHEN** a named file is not the user's to read
-- **THEN** the answer for that file carries a refusal and no entry, and the other files are answered
+#### Scenario: Room the user may not read
+- **WHEN** the room is archived or not the user's to read
+- **THEN** the server refuses the request and gives no entry
 
 #### Scenario: File that needs no access
-- **WHEN** a named file already has an entry of the user for a current key
-- **THEN** no entry of that file is given
+- **WHEN** a named file already has an entry of the user for a current key, or is no encrypted file of the room
+- **THEN** that file is left out of the answer, and the other files are answered
 
 #### Scenario: Too many files
 - **WHEN** the request names more than 200 files
@@ -106,7 +106,7 @@ The server SHALL give a recovery administrator the entries stored for the recove
 - **THEN** the audit trail holds one event for the request, and the history of the room and of the files holds none
 
 ### Requirement: A recovery administrator stores file keys for a user
-The server SHALL store the file-key entries a recovery administrator sends for a user and one room, one entry per file and at most 200 per request, each for a file the user may read and under a key id of the user's current set, and SHALL answer per element. It SHALL answer 409 for a file that needs no access. It SHALL record each request in the audit trail, SHALL NOT raise the event of a member writing file keys and SHALL announce nothing to the user.
+The server SHALL store the file-key entries a recovery administrator sends for a user and one room, one entry per file and at most 200 per request, each for an encrypted file of a room the user may read and under a key id of the user's current set, and SHALL answer per element. It SHALL answer 409 for a file that needs no access. It SHALL record each request in the audit trail, SHALL NOT raise the event of a member writing file keys and SHALL announce nothing to the user.
 
 #### Scenario: Entries stored
 - **WHEN** a recovery administrator sends entries for files of the user under a current key id of the user
@@ -116,9 +116,9 @@ The server SHALL store the file-key entries a recovery administrator sends for a
 - **WHEN** an element names a key id the user does not hold now
 - **THEN** that element is refused and the others are stored
 
-#### Scenario: File the user may not read
-- **WHEN** an element names a file the user has no right to read
-- **THEN** that element is refused
+#### Scenario: File outside the room
+- **WHEN** an element names a file that is no encrypted file of the room, among others
+- **THEN** that element is refused and the others are stored
 
 #### Scenario: File that needs no access
 - **WHEN** an element names a file the user already holds an entry for under a current key, as in a batch sent twice

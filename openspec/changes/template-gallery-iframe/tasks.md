@@ -82,7 +82,7 @@
   side as SERVER-SPEC `../server/openspec/specs/file-operations` "Creating a blank file by title",
   `FileStorageService.cs` [CreateNewFileAsync]); verify with
   `node .claude/scripts/openspec/coverage.mjs stale` reporting no stale rows for this capability.
-- [ ] 6.2 Drop "the template gallery panel (`template-gallery`)" from the Purpose of `openspec/specs/info-panel/spec.md`
+- [x] 6.2 Drop "the template gallery panel (`template-gallery`)" from the Purpose of `openspec/specs/info-panel/spec.md`
   and the "Submitting a form to the template gallery" row of `openspec/specs/form-filling-workflow/verification.md`;
   verify with `pnpm test:openspec`.
 

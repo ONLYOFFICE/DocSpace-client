@@ -37,7 +37,7 @@
   `CreateEditRoomStore.createFormFromTemplate`; update `ContextOptionsStore.actions3/5/7.test.ts`,
   `testHarness.ts`, `CreateEvent.test.tsx` and `CreateEditRoomStore.formTemplate.test.ts`; verify with
   `cd packages/client && pnpm exec vitest run src/store/contextOptionsStore src/components/GlobalEvents src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts`.
-- [ ] 3.2 Keep the entry points (`onShowTemplateGallery` from the main button, the create menu, `useQuickActions`
+- [x] 3.2 Keep the entry points (`onShowTemplateGallery` from the main button, the create menu, `useQuickActions`
   and the Forms empty screen) and hide them when `formGallery.domain` is empty; update `useQuickActions.test.tsx`;
   verify with `cd packages/client && pnpm exec vitest run src/pages/Home/Hooks`.
 

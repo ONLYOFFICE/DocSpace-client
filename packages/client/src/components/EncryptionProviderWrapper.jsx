@@ -58,6 +58,7 @@ import {
 } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import { isPrivateLinkPage } from "@docspace/shared/utils/privateLinkPage";
 import RecoveryKeyTrust from "./RecoveryKeyTrust";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
@@ -325,7 +326,8 @@ const EncryptionProviderWrapper = observer(
       <RoomUnlockEffect />
       <DeviceSetupHintEffect />
       <GhostStateToastEffect />
-      <RecoveryKeyTrust />
+      {/* Spec: private-rooms/encryption-core, "The editor and the link visitor page take no part in recovery-key trust" */}
+      {isPrivateLinkPage(window.location.pathname) ? null : <RecoveryKeyTrust />}
       <HasRecoveryKeyContext.Provider
         value={!!filesSettingsStore?.activeRecoveryKey}
       >

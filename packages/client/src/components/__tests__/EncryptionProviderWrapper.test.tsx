@@ -88,6 +88,7 @@ import {
 
 import { roomUnlockRequest } from "SRC_DIR/helpers/roomUnlockRequest";
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import { resetRecoveryKeyTrust } from "@docspace/shared/services/encryption/recovery-key-trust";
 
 const wrapperModule = await import("../EncryptionProviderWrapper");
 const EncryptionProviderWrapper =
@@ -501,5 +502,66 @@ describe("First sight of the recovery key is announced once: the wrapper on a po
     expect(container).toBeEmptyDOMElement();
     expect(getRecoveryKeyPin).not.toHaveBeenCalled();
     expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+  });
+});
+
+describe("The editor and the link visitor page take no part in recovery-key trust", () => {
+  const ACTIVE_KEY = {
+    id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    publicKey: btoa("recovery".padEnd(32, ".")),
+    fingerprint: "0123456789abcdef0123456789abcdef",
+  };
+  const unlocked = encryption as typeof encryption & { getIdentity?: () => unknown };
+
+  /** The wrapper and what it mounts, rendered at `path` with an active key and an unlocked personal key. */
+  const renderAt = async (path: string) => {
+    window.history.pushState({}, "", path);
+    const stores = {
+      userStore: { encryptionKeys: [KEY], user: { id: "11111111-1111-4111-8111-111111111111" } },
+      filesSettingsStore: { activeRecoveryKey: ACTIVE_KEY },
+    };
+    render(
+      <Provider {...stores}>
+        <EncryptionProviderWrapper />
+      </Provider>,
+    );
+    const children = encryption.providerProps?.children as React.ReactNode;
+    render(<Provider {...stores}>{children}</Provider>);
+    await act(async () => {});
+  };
+
+  beforeEach(() => {
+    unlocked.isUnlocked = true;
+    unlocked.getIdentity = () => ({
+      publicKey: new Uint8Array(32),
+      privateKey: new Uint8Array(32),
+    });
+  });
+
+  afterEach(() => {
+    window.history.pushState({}, "", "/");
+    unlocked.isUnlocked = false;
+    delete unlocked.getIdentity;
+    resetRecoveryKeyTrust();
+  });
+
+  it("Link visitor signed in with an unlocked key", async () => {
+    const { getRecoveryKeyPin, setRecoveryKeyPin } = await import(
+      "@docspace/shared/api/privacy"
+    );
+
+    await renderAt("/share/encrypted");
+
+    expect(getRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(toastr.info).not.toHaveBeenCalled();
+  });
+
+  it("asks for the pin record on any other page of the same user", async () => {
+    const { getRecoveryKeyPin } = await import("@docspace/shared/api/privacy");
+
+    await renderAt("/rooms/shared");
+
+    await vi.waitFor(() => expect(getRecoveryKeyPin).toHaveBeenCalled());
   });
 });

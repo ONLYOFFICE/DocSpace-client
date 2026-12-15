@@ -728,6 +728,17 @@ the next write. Rolling back the client leaves issued entries on the
 server, which a page of stage 2 treats as entries of an unknown sender and
 does not open, and version 2 records, which it reads as no record.
 
+The library built for the Document Server keeps its bytes (task 7.3,
+2026-12-15): `pnpm run build:crypto` at `b7891ed2797`, the commit before
+this change, and at `0804aa89a8f` gives files that are equal byte for byte
+once the commit stamp is the same and the source paths in the module
+comments are written the same way (the base was built in a worktree that
+reached the packages through a link). `LIBRARY_VERSION` stays `2.2.1`. The
+file of the head is 226 325 bytes, SHA-256
+`d931c68f3a9d4fa40c799f239130d37374c89f8b66f85a661794288a0b84fc9b` with
+the stamp `0804aa89a8f2`; both files with the stamp written as `STAMP` hash
+to `b89652ba28266bb36a2ab20dee1ae42c96cf712f1ffd2d68be4b556563dc53c3`.
+
 ## Open Questions
 
 Each is settled with the backend team or the owner of the plan before the

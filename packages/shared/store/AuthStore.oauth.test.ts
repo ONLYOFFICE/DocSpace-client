@@ -192,5 +192,14 @@ describe("AuthStore in an OAuth frame", () => {
 
       expect(sessionStorage.getItem("sessionUserId")).toBeNull();
     });
+
+    it("forgets the plugin theme of the user who logged out", async () => {
+      vi.mocked(isOAuthFrame).mockReturnValue(false);
+      localStorage.setItem("pluginTheme", '{"variant":"a:b","css":""}');
+
+      await createStore().logout(false);
+
+      expect(localStorage.getItem("pluginTheme")).toBeNull();
+    });
   });
 });

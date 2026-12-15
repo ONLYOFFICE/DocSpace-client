@@ -74,9 +74,10 @@ const storedElsewhere = async (
   key: typeof KEY_A,
   decision: "none" | "allowed" | "declined",
   writtenAt = Date.now() + 60_000,
+  origin: "first-seen" | "confirmed" = "first-seen",
 ) => {
   server.value = await sealRecoveryKeyPin(
-    { decision, noticeShown: true, writtenAt, keyId: key.id, publicKey: key.publicKey },
+    { decision, noticeShown: true, origin, writtenAt, keyId: key.id, publicKey: key.publicKey },
     { userId: USER_ID, keyPair: env.keyPair as IdentityKeyPair },
   );
 };
@@ -128,7 +129,7 @@ describe("A record stored elsewhere is read again", () => {
     const view = renderTrust(KEY_B);
     await waitFor(() => expect(view.result.current.state.outcome).toBe("changed"));
 
-    await storedElsewhere(KEY_B, "allowed");
+    await storedElsewhere(KEY_B, "allowed", Date.now() + 60_000, "confirmed");
     await announce();
 
     await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));

@@ -50,12 +50,16 @@ export type TofuKeyEntry = {
 
 /**
  * What a device remembers next to its pin of the portal's recovery key: the
- * id of the key and the last decision and notice mark it opened or wrote.
+ * id of the key, the last decision, notice mark and origin of trust it opened
+ * or wrote, and the time of writing of that record.
  */
 export type TofuRecordExtras = {
   keyId?: string;
   decision?: "none" | "allowed" | "declined";
   noticeShown?: boolean;
+  origin?: "first-seen" | "confirmed";
+  /** Milliseconds since the epoch; a record written earlier is stale. */
+  recordWrittenAt?: number;
 };
 
 export type TofuRecord = {

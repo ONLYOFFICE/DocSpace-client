@@ -40,6 +40,7 @@ import {
   openRecoveryKeyPin,
   type PinOwner,
   type RecoveryKeyDecision,
+  type RecoveryKeyOrigin,
   type RecoveryKeyPin,
   sealRecoveryKeyPin,
 } from "./recovery-key-pin";
@@ -60,7 +61,13 @@ export type SeenRecoveryKey = { id: string; publicKey: string };
 
 /** The device's pin: null without one, "unreadable" when the store fails. */
 export type DevicePin =
-  | { publicKey: string; keyId?: string; lastSeenAt: number }
+  | {
+      publicKey: string;
+      keyId?: string;
+      lastSeenAt: number;
+      /** The time of the last record the device opened and took or wrote. */
+      recordWrittenAt?: number;
+    }
   | null
   | "unreadable";
 
@@ -73,21 +80,38 @@ export type TrustDecision = {
   pinAction: "first-seen" | "accept" | "seen" | null;
   /** Where the decision about existing files and the notice mark come from. */
   from: "record" | "device" | "none";
+  /** A fresh record names another key than the pinned one of the settings: read the settings again, write nothing. */
+  rereadSettings?: boolean;
 };
+
+/** Key ids are compared without regard to case. */
+export const sameKeyId = (a?: string | null, b?: string | null) =>
+  !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
 const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>
   pin !== null &&
   pin !== "unreadable" &&
   keysEqual(pin.publicKey, key.publicKey) &&
-  (pin.keyId === undefined || pin.keyId === key.id);
+  (pin.keyId === undefined || sameKeyId(pin.keyId, key.id));
 
 const recordNames = (record: OpenedRecord, key: SeenRecoveryKey) =>
   record !== null &&
   record !== "unreadable" &&
-  record.keyId === key.id &&
+  sameKeyId(record.keyId, key.id) &&
   keysEqual(record.publicKey, key.publicKey);
 
-/** The table of design decision 4: the published key, the device's pin and the opened record. */
+/**
+ * The record, or null when it was written before the last record the device
+ * knows; a pin that remembers no such time uses the last sight of its key.
+ */
+// Spec: encryption-core, "A pin record older than the last one the device knows is ignored"
+export function freshRecord(pin: DevicePin, record: OpenedRecord): OpenedRecord {
+  if (record === null || record === "unreadable") return record;
+  if (pin === null || pin === "unreadable") return record;
+  return record.writtenAt < (pin.recordWrittenAt ?? pin.lastSeenAt) ? null : record;
+}
+
+/** The table of design decision 2: the published key, the device's pin and the opened record. */
 export function decideRecoveryKeyTrust(
   key: SeenRecoveryKey | null,
   pin: DevicePin,
@@ -113,15 +137,17 @@ export function decideRecoveryKeyTrust(
       ? { outcome: "trusted", pinAction: "accept", from: "record" }
       : none("changed");
   }
+  const fresh = freshRecord(pin, record);
   if (pinMatches(pin, key)) {
-    return {
-      outcome: "trusted",
-      pinAction: "seen",
-      from: recordNames(record, key) ? "record" : "device",
-    };
+    if (recordNames(fresh, key)) {
+      return { outcome: "trusted", pinAction: "seen", from: "record" };
+    }
+    return fresh === null
+      ? { outcome: "trusted", pinAction: "seen", from: "device" }
+      : { outcome: "trusted", pinAction: "seen", from: "device", rereadSettings: true };
   }
-  return recordNames(record, key) &&
-    (record as RecoveryKeyPin).writtenAt > pin.lastSeenAt
+  // A device pinned to another key follows only a change the user confirmed.
+  return recordNames(fresh, key) && (fresh as RecoveryKeyPin).origin === "confirmed"
     ? { outcome: "trusted", pinAction: "accept", from: "record" }
     : none("changed");
 }
@@ -156,6 +182,7 @@ const EMPTY: RecoveryKeyTrustState = {
 let state: RecoveryKeyTrustState = EMPTY;
 const listeners = new Set<(next: RecoveryKeyTrustState) => void>();
 const reviewListeners = new Set<() => void>();
+const settingsStaleListeners = new Set<() => void>();
 
 /** Sets the state of the page and tells every subscriber. */
 function publish(next: RecoveryKeyTrustState) {
@@ -183,6 +210,18 @@ export function onRecoveryKeyReview(listener: () => void) {
   return () => {
     reviewListeners.delete(listener);
   };
+}
+
+/** The files settings may carry another recovery key than the page holds: the page reads them again. */
+export function onRecoveryKeySettingsStale(listener: () => void) {
+  settingsStaleListeners.add(listener);
+  return () => {
+    settingsStaleListeners.delete(listener);
+  };
+}
+
+function announceSettingsStale() {
+  Array.from(settingsStaleListeners).forEach((listener) => listener());
 }
 // The record opened for a changed key, kept for its acceptance.
 let openedForChange: RecoveryKeyPin | null = null;
@@ -221,6 +260,7 @@ const devicePinOf = (record: TofuRecord | null | undefined): DevicePin => {
     publicKey: latest.publicKey,
     keyId: record.extras?.keyId,
     lastSeenAt: latest.lastSeenAt,
+    recordWrittenAt: record.extras?.recordWrittenAt,
   };
 };
 
@@ -233,28 +273,49 @@ async function readRecord(owner: PinOwner): Promise<OpenedRecord> {
   }
 }
 
-/** Seals and stores the record and what the device remembers; false when either fails. */
+/** Seals and stores the record and what the device remembers; false when the device's write fails. */
 async function remember(
   owner: PinOwner,
   key: SeenRecoveryKey,
   decision: RecoveryKeyDecision,
   noticeShown: boolean,
-  /** The record already says all this: only the device is told. */
-  recordAgrees = false,
+  options: {
+    /** Without it, the origin the device remembers. */
+    origin?: RecoveryKeyOrigin;
+    /** The record already says all this: only the device is told. */
+    taken?: RecoveryKeyPin;
+  } = {},
 ): Promise<boolean> {
-  const stored = await pinStore(owner).setExtras(RECOVERY_KEY_PIN_NAME, {
-    keyId: key.id,
-    decision,
-    noticeShown,
-  });
+  const tofu = pinStore(owner);
+  const known = (await tofu.readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras;
+  const origin =
+    options.taken?.origin ?? options.origin ?? known?.origin ?? "first-seen";
+  const lastWrittenAt = known?.recordWrittenAt ?? 0;
   // A stored record is announced to every page of the user, this one too:
   // writing an unchanged one would have them answer each other.
   // Spec: private-rooms/encryption-core, "A record stored elsewhere is read again"
-  if (recordAgrees) return stored;
+  if (options.taken) {
+    return tofu.setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: key.id,
+      decision,
+      noticeShown,
+      origin,
+      recordWrittenAt: Math.max(options.taken.writtenAt, lastWrittenAt),
+    });
+  }
+  // The device's own writes never go back in time, whatever its clock says.
+  const writtenAt = Math.max(Date.now(), lastWrittenAt + 1);
+  const stored = await tofu.setExtras(RECOVERY_KEY_PIN_NAME, {
+    keyId: key.id,
+    decision,
+    noticeShown,
+    origin,
+    recordWrittenAt: writtenAt,
+  });
   try {
     await setRecoveryKeyPin(
       await sealRecoveryKeyPin(
-        { decision, noticeShown, writtenAt: Date.now(), keyId: key.id, publicKey: key.publicKey },
+        { decision, noticeShown, origin, writtenAt, keyId: key.id, publicKey: key.publicKey },
         owner,
       ),
     );
@@ -300,10 +361,12 @@ export async function resolveRecoveryKeyTrust(
 ): Promise<RecoveryKeyTrustState> {
   latest += 1;
   const run = latest;
-  const [result, opened] = await decide(key, owner, silent);
+  const [result, opened, rereadSettings] = await decide(key, owner, silent);
   if (run === latest) {
     publish(result);
     openedForChange = result.outcome === "changed" ? opened : null;
+    // Spec: encryption-core, "A newer record that names another key is answered by reading the settings again"
+    if (rereadSettings) announceSettingsStale();
   }
   return state;
 }
@@ -313,8 +376,12 @@ async function decide(
   key: SeenRecoveryKey | null,
   owner: PinOwner | null,
   silent: boolean,
-): Promise<[RecoveryKeyTrustState, RecoveryKeyPin | null]> {
-  const only = (s: RecoveryKeyTrustState): [RecoveryKeyTrustState, null] => [s, null];
+): Promise<[RecoveryKeyTrustState, RecoveryKeyPin | null, boolean]> {
+  const only = (s: RecoveryKeyTrustState): [RecoveryKeyTrustState, null, false] => [
+    s,
+    null,
+    false,
+  ];
   if (!key || !owner) return only(settle("none", null, "none", false, false, silent));
 
   const stored = await pinStore(owner).readRecordOf(RECOVERY_KEY_PIN_NAME);
@@ -325,7 +392,8 @@ async function decide(
   const record = await readRecord(owner);
   const decided = decideRecoveryKeyTrust(key, pin, record);
   const device = stored?.extras;
-  const opened = record === "unreadable" ? null : record;
+  const fresh = freshRecord(pin, record);
+  const opened = fresh === "unreadable" ? null : fresh;
 
   if (decided.outcome === "changed") {
     const pinned = pin === null ? null : stored?.keys.find((k) => k.publicKey === pin.publicKey);
@@ -345,6 +413,7 @@ async function decide(
         formerKey,
       ),
       opened,
+      false,
     ];
   }
   if (decided.outcome !== "trusted" && decided.outcome !== "first-sight") {
@@ -378,21 +447,22 @@ async function decide(
         ? !!device?.noticeShown
         : false;
   const recordRead = record !== "unreadable";
-  const recordAgrees =
-    !!opened &&
-    opened.keyId.toLowerCase() === key.id.toLowerCase() &&
-    opened.publicKey === key.publicKey &&
-    opened.decision === decision &&
-    opened.noticeShown === noticeShown;
+  const trusted = settle("trusted", key, decision, noticeShown, recordRead, silent);
+  // The record names another key: the settings are read again and nothing is written.
+  if (decided.rereadSettings) return [trusted, null, true];
+  const taken = decided.from === "record" ? opened! : undefined;
   // A record that could not be read is not overwritten: a newer one may stand.
   if (
     recordRead &&
-    !(await remember(owner, key, decision, noticeShown, recordAgrees))
+    !(await remember(owner, key, decision, noticeShown, {
+      taken,
+      origin: decided.from === "none" ? "first-seen" : undefined,
+    }))
   ) {
     return only(settle("unavailable", key, "none", false, false, silent));
   }
   // A key pinned at first sight is trusted from then on.
-  return only(settle("trusted", key, decision, noticeShown, recordRead, silent));
+  return only(trusted);
 }
 
 /** The client showed the first-sight notice. */
@@ -422,7 +492,7 @@ export async function acceptChangedRecoveryKey(owner: PinOwner) {
   }
   const decision = openedForChange?.decision ?? state.decision;
   openedForChange = null;
-  await remember(owner, key, decision, true);
+  await remember(owner, key, decision, true, { origin: "confirmed" });
   publish(settle("trusted", key, decision, true, true, false));
   return state;
 }

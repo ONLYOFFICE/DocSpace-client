@@ -41,7 +41,7 @@ import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 
 import styles from "./main.module.scss";
 
-type CardProps = {
+export type CardProps = {
   title: string;
   description: string;
   url: string;
@@ -51,6 +51,8 @@ type CardProps = {
   isBlank?: boolean;
   ctaUrl?: string;
   className?: string;
+  dataTestId?: string;
+  onClick?: () => void;
 };
 
 const Card = ({
@@ -63,30 +65,32 @@ const Card = ({
   isBlank = false,
   ctaUrl,
   className,
+  dataTestId,
+  onClick,
 }: CardProps) => {
   const navigate = useNavigate();
 
-  const handleCardClick = () => {
-    if (isBlank) {
-      window.open(url, "_blank");
-    } else {
-      navigate(url);
-    }
-  };
-
-  const handleLinkClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const target = ctaUrl ?? url;
-    if (isBlank) {
+  const open = (target: string) => {
+    if (onClick) {
+      onClick();
+    } else if (isBlank) {
       window.open(target, "_blank");
     } else {
       navigate(target);
     }
   };
 
+  const handleCardClick = () => open(url);
+
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    open(ctaUrl ?? url);
+  };
+
   return (
     <div
       className={className ? `${styles.card} ${className}` : styles.card}
+      data-testid={dataTestId}
       onClick={handleCardClick}
       style={{ cursor: "pointer" }}
     >

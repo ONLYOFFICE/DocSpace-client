@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useEffect, useMemo, useCallback } from "react";
+import { useEffect, useMemo, useCallback } from "react";
 import type { Operation } from "@onlyoffice/apps-ui-kit/components/operations-progress-button/OperationsProgressButton.types";
 import type { IFloatingOperationsButtonClient } from "SRC_DIR/helpers/plugins/types";
 import type PluginStore from "SRC_DIR/store/PluginStore";
@@ -41,6 +41,7 @@ import type PluginStore from "SRC_DIR/store/PluginStore";
 interface UsePluginOperationsParams {
   pluginFloatingOperationsArray: IFloatingOperationsButtonClient[];
   removePluginFloatingOperations: PluginStore["removePluginFloatingOperations"];
+  markFloatingOperationsLoaded: PluginStore["markFloatingOperationsLoaded"];
   dispatchMessage: PluginStore["dispatchMessage"];
   getPluginIconUrl: PluginStore["getPluginIconUrl"];
 }
@@ -50,7 +51,7 @@ interface UsePluginOperationsReturn {
   pluginOperationsAlert?: boolean;
   pluginShowCancelButton?: boolean;
   handlePluginCancelOperation: () => void;
-  handlePluginClearOperation: (operationId: string) => void;
+  handlePluginClearOperation: (operationId?: string) => void;
 }
 
 export const usePluginOperations = ({
@@ -58,9 +59,8 @@ export const usePluginOperations = ({
   dispatchMessage,
   getPluginIconUrl,
   removePluginFloatingOperations,
+  markFloatingOperationsLoaded,
 }: UsePluginOperationsParams): UsePluginOperationsReturn => {
-  const loadedPluginsRef = React.useRef<Set<string>>(new Set());
-
   const prefix = (pluginName: string) => `${pluginName}-`;
 
   const pluginOperations = useMemo(() => {
@@ -108,7 +108,6 @@ export const usePluginOperations = ({
         pluginFloatingOperationsArray.forEach((pluginProps) => {
           removePluginFloatingOperations(pluginProps.id);
         });
-        loadedPluginsRef.current = new Set();
         return;
       }
 
@@ -145,10 +144,8 @@ export const usePluginOperations = ({
     pluginFloatingOperationsArray.forEach((pluginProps) => {
       const { pluginName, id } = pluginProps;
 
-      const operationsKey = `${prefix(pluginName)}${id}`;
-
-      if (loadedPluginsRef.current.has(operationsKey)) return;
       if (!pluginProps.onLoad) return;
+      if (!markFloatingOperationsLoaded(id)) return;
 
       const dispatchMessageAction: Parameters<typeof pluginProps.onLoad>[0] = (
         message,
@@ -164,16 +161,9 @@ export const usePluginOperations = ({
         dispatchMessage({ message, pluginName });
       };
 
-      loadedPluginsRef.current.add(operationsKey);
       loadPluginOperations();
     });
-
-    loadedPluginsRef.current = new Set(
-      pluginFloatingOperationsArray.map(
-        ({ pluginName, id }) => `${prefix(pluginName)}${id}`,
-      ),
-    );
-  }, [pluginKeys, dispatchMessage]);
+  }, [pluginKeys, dispatchMessage, markFloatingOperationsLoaded]);
 
   const pluginOperationsCompleted = useMemo(() => {
     if (pluginFloatingOperationsArray.length === 0) return undefined;

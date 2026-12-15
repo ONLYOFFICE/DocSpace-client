@@ -158,11 +158,11 @@ const ClientContent = (props) => {
   // }, [isLoading]);
 
   const isAccountsArticle =
-    location.pathname.includes("/accounts") ||
+    location.pathname.startsWith("/accounts") ||
     (location.pathname.includes("/profile") &&
       location.state?.fromUrl?.includes("/accounts"));
   const isDeveloperToolsArticle =
-    location.pathname.includes("/developer-tools");
+    location.pathname.startsWith("/developer-tools");
   const isBillingArticle = location.pathname.startsWith("/billing");
   // The SDK frame pages. Only the bare `/ai-rooms` is one: its nested paths
   // are the "AI rooms" section of Home.

@@ -63,6 +63,7 @@ import type { CSSProperties } from "react";
 
 import { AnalyticsEvents } from "@docspace/shared/enums";
 import type { TUser } from "@docspace/shared/api/people/types";
+import { hasDevToolsAccess } from "@docspace/shared/utils/devToolsAccess";
 
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 
@@ -149,6 +150,7 @@ export const getPluginCardSection = (
     | Pick<TUser, "isOwner" | "isAdmin" | "isVisitor" | "isCollaborator">
     | null
     | undefined,
+  limitedAccessDevToolsForUsers?: boolean,
 ): Section | undefined => {
   const isAdmin = !!user?.isOwner || !!user?.isAdmin;
   const canOpen: Record<Section, boolean> = {
@@ -156,6 +158,10 @@ export const getPluginCardSection = (
     [Section.Accounts]:
       isAdmin || (!!user && !user.isVisitor && !user.isCollaborator),
     [Section.Settings]: isAdmin,
+    [Section.DeveloperTools]: hasDevToolsAccess(
+      user,
+      limitedAccessDevToolsForUsers,
+    ),
   };
 
   return (appears ?? [Section.Files]).find((section) => canOpen[section]);

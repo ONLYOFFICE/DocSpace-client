@@ -153,7 +153,7 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
     await expect(page.locator(MEMBER_ROWS)).toHaveCount(3);
 
     const nameHeader = page
-      .getByTestId("table-header")
+      .getByTestId("data-table-header")
       .getByText("Name", { exact: true });
 
     await nameHeader.click();
@@ -196,9 +196,9 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
     await expect(weather.getByText("2.1.0")).toBeVisible();
     await expect(description).toHaveCount(0);
 
-    await page.getByTestId("table-settings-button").click();
-    await page.getByTestId("table_settings_Description").click();
-    await page.getByTestId("table_settings_Version").click();
+    await page.getByTestId("data-table-settings-button").click();
+    await page.getByTestId("data-table-settings-Description").click();
+    await page.getByTestId("data-table-settings-Version").click();
 
     await expect(description).toBeVisible();
     await expect(weather.getByText("2.1.0")).toHaveCount(0);

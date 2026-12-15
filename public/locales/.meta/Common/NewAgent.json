@@ -3,7 +3,7 @@
   "content": "New agent",
   "content_en_sha1_hash": "d200d92a331aabd52dfb0d7911c95be2fdd35eab",
   "created_at": "2025-10-27T16:14:17.785Z",
-  "updated_at": "2026-12-01T11:28:30.856Z",
+  "updated_at": "2026-12-07T11:41:01.333Z",
   "comment": {
     "text": "This is a button label or an item in a dropdown list. It allows users to create a new AI agent.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
-      "line_number": 209,
+      "line_number": 227,
       "context": "export const getAiWorkspaceCreateLabel = (\n t: (key: string) => string,\n search: string,\n ): string =>\n getAiWorkspaceListType(search) === RoomsType.AiProjectRoom\n ? t(\"Common:NewAgent\")\n : t(\"Common:New\");\n \n export type TAiWorkspaceCreatePayload =\n | { startRoomType: RoomsType }\n | { isAiProjectCreate: true };",
       "module": "/packages/client"
     },

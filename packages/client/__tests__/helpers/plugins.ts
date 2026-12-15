@@ -44,7 +44,7 @@ import {
 
 import { TEST_PORT } from "../fixtures/base";
 
-type TFakePlugin = { name: string; enabled?: boolean };
+type TFakePlugin = { name: string; enabled?: boolean; personal?: boolean };
 
 const fakePluginManifest = (
   plugin: TFakePlugin,
@@ -59,6 +59,7 @@ const fakePluginManifest = (
   image: "icon.svg",
   url: `/plugins/${plugin.name}/plugin.js`,
   enabled: plugin.enabled ?? true,
+  personal: plugin.personal ?? false,
   settings: "",
 });
 

@@ -659,8 +659,8 @@ export function getSelectorUserList() {
   });
 }
 
-export async function changeTheme(key: ThemeKeys) {
-  const data = { Theme: key };
+export async function changeTheme(key: ThemeKeys, pluginTheme?: string) {
+  const data = { Theme: key, PluginTheme: pluginTheme };
 
   const res = (await request({
     method: "put",

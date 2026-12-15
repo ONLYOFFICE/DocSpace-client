@@ -112,7 +112,6 @@ const getUnresolvedImportsText = (
     : "";
 
   const options = {
-    count: missing.length,
     packages: quote(missing),
     provided: quote(provided),
   };

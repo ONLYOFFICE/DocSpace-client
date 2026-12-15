@@ -184,7 +184,6 @@ describe("getPluginErrorText", () => {
     expect(calls).toHaveBeenCalledWith(
       "WebPlugins:PluginImportsNotProvided_one",
       {
-        count: 1,
         packages: '"lodash-es"',
         provided: '"react", "@onlyoffice/apps-ui-kit"',
       },
@@ -202,7 +201,10 @@ describe("getPluginErrorText", () => {
 
     expect(calls).toHaveBeenCalledWith(
       "WebPlugins:PluginImportsNotProvided_other",
-      expect.objectContaining({ count: 2, packages: '"lodash-es", "zod"' }),
+      {
+        packages: '"lodash-es", "zod"',
+        provided: '"react", "@onlyoffice/apps-ui-kit"',
+      },
     );
   });
 

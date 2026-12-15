@@ -54,6 +54,8 @@ import {
   autoTopUpButton,
   balanceHandler,
   jsonResponse,
+  OPEN_DEPOSITS_PATH,
+  openDepositsHandler,
   topUpButton,
   useSaasBilling,
 } from "./helpers/billing";
@@ -919,5 +921,207 @@ test.describe("Billing wallet", () => {
     await page.getByTestId("wallet_view_usage_link").click();
 
     await page.waitForURL("**/billing/usage**");
+  });
+});
+
+test.describe("Billing wallet: top-ups still processing", () => {
+  const CARD_SINGLE =
+    "Credits will be added to your wallet once the payment is complete. Wait for it, or top up again only if you need more credits.";
+  const CARD_SEVERAL =
+    "Credits will be added to your wallet once the payments are complete. Wait for them, or top up again only if you need more credits.";
+  const BANK_SINGLE = `Bank transfers may take several business days. ${CARD_SINGLE}`;
+  const BANK_SEVERAL = `Bank transfers may take several business days. ${CARD_SEVERAL}`;
+  const BANK_WARNING =
+    "Bank transfers may take several business days to process. Credits will be added to your Wallet only after the funds arrive.";
+
+  const notice = (page: Page) => page.getByTestId("top_up_processing_notice");
+
+  const openTopUp = async (page: Page, baseUrl: string) => {
+    await openWallet(page, baseUrl);
+    await topUpButton(page).click();
+    await expect(page.getByTestId("top_up_amount_input").first()).toBeVisible();
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      autoTopUpSettings(),
+      operationsHandler([]),
+      upcomingHandler(),
+      usageHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("one processing top-up is named with its amount and date", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(openDepositsHandler([{ status: "Processing", amount: 50 }]));
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your $50 top-up from December 8 is still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SINGLE);
+
+    await expectScreenshot(page, ["desktop", "wallet", "top-up-pending-one.png"]);
+  });
+
+  test("several processing top-ups are named by their total", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "Processing", amount: 50 },
+        { status: "Processing", amount: 70.5 },
+        { status: "Processing", amount: 29.5 },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $150 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SEVERAL);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "wallet",
+      "top-up-pending-several.png",
+    ]);
+  });
+
+  test("each currency is totalled on its own and a top-up needing action is left out", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "ActionRequired", amount: 40 },
+        { status: "Processing", amount: 100 },
+        { status: "Processing", amount: 20, currency: "EUR" },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $100 and €20 in total are still processing",
+    );
+  });
+
+  test("a top-up without a readable date is named like several", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([{ status: "Processing", amount: 50, created: "" }]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $50 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SEVERAL);
+  });
+
+  test("isDelayedPaymentMethod merges the bank transfer warning into the notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      isDelayedPaymentMethod: true,
+    });
+    mockRequest.use(openDepositsHandler([{ status: "Processing", amount: 50 }]));
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your $50 top-up from December 8 is still processing",
+    );
+    await expect(notice(page)).toContainText(BANK_SINGLE);
+    await expect(page.getByText(BANK_WARNING)).toHaveCount(0);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "wallet",
+      "top-up-pending-delayed.png",
+    ]);
+  });
+
+  test("isDelayedPaymentMethod with several top-ups speaks of the payments", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      isDelayedPaymentMethod: true,
+    });
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "Processing", amount: 50 },
+        { status: "Processing", amount: 100 },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $150 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(BANK_SEVERAL);
+    await expect(page.getByText(BANK_WARNING)).toHaveCount(0);
+  });
+
+  test("a top-up that only needs action shows no notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([{ status: "ActionRequired", amount: 50 }]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("first_topup_continue_to_stripe")).toBeVisible();
+    await expect(notice(page)).toHaveCount(0);
+  });
+
+  test("a failed check lets the top-up go on without a notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.get(
+        apiUrl(OPEN_DEPOSITS_PATH),
+        () => new Response(null, { status: 402 }),
+      ),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    const amount = page.getByTestId("top_up_amount_input").first();
+    await amount.fill("25");
+
+    await expect(
+      page.getByTestId("first_topup_continue_to_stripe"),
+    ).toBeEnabled();
+    await expect(notice(page)).toHaveCount(0);
   });
 });

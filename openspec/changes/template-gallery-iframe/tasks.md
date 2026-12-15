@@ -7,7 +7,7 @@
   `docx|xlsx|pptx|pdf`, a non-empty `name`, title = `name` without `.<ext>`; everything else dropped), with a unit
   test covering a foreign origin, a foreign source, a missing `id`/`ext`, an unknown type and a valid pick; verify
   with `cd packages/client && pnpm exec vitest run src/components/TemplateGallery`.
-- [ ] 1.2 Slim `OformsStore` to visibility, the folder it was opened from, `createRoomFromTemplate`,
+- [x] 1.2 Slim `OformsStore` to visibility, the folder it was opened from, `createRoomFromTemplate`,
   `isFormsOnlyGallery`, the picked template `{id, title, ext}` and `formTemplateForNewRoom` (design decision 3);
   drop the list, filter, taxonomy, locale and submit state; rewrite `src/store/__tests__/OformsStore.test.ts` for
   what is left (forms-only flag, closing clears `createRoomFromTemplate`); verify with

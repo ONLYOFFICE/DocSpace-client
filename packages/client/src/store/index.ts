@@ -221,7 +221,7 @@ const mediaViewerDataStore = new MediaViewerDataStore(
   pluginStore,
 );
 
-const oformsStore = new OformsStore(settingsStore, userStore, treeFoldersStore);
+const oformsStore = new OformsStore(settingsStore, treeFoldersStore);
 
 const secondaryProgressDataStore = new SecondaryProgressDataStore(
   treeFoldersStore,

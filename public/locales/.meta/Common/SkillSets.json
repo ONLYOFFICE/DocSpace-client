@@ -3,7 +3,7 @@
   "content": "Skill sets",
   "content_en_sha1_hash": "e9dcfc1ec8dd6fd273e0d9dd474d687a4bef2571",
   "created_at": "2026-11-18T08:36:18.687Z",
-  "updated_at": "2026-12-07T07:47:33.621Z",
+  "updated_at": "2026-12-07T11:41:01.360Z",
   "comment": {
     "text": "Title of the list of skill sets (rooms whose Markdown files are AI skills): the sidebar item under AI Chat, the list header, a field of the agent form and a row of the agent tile. Plural noun, the same term as Skill set.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
-      "line_number": 88,
+      "line_number": 106,
       "context": "t: (key: string) => string,\n type: RoomsType | null,\n ): string => {\n switch (type) {\n case RoomsType.InstructionsRoom:\n return t(\"Common:SkillSets\");\n case RoomsType.KnowledgeRoom:\n return t(\"Common:AIProjectKnowledgeRooms\");\n default:\n return t(\"Common:Agents\");\n }",
       "module": "/packages/client"
     },

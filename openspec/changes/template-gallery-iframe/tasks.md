@@ -96,7 +96,7 @@
 
 ## 8. Integration
 
-- [ ] 8.1 Run the pre-push gate without pushing (`pnpm test:pre-push`) and verify it is green.
+- [x] 8.1 Run the pre-push gate without pushing (`pnpm test:pre-push`) and verify it is green.
 - [x] 8.2 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` and verify it passes.
 
 ## Workflow follow-up

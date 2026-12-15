@@ -112,7 +112,7 @@
 - [x] 9.3 Drop `option_submit-to-gallery` from `encrypted-file-ui.spec.ts`, which no code builds any more.
 - [x] 9.4 Delete the theme tokens only the removed gallery UI used from `packages/shared/styles/theme.scss`; verify
   that `git grep` finds no `var(--<token>` left for any of them.
-- [ ] 9.5 Refresh the `.meta` comments that still describe the removed gallery code with the `translate-comments`
+- [x] 9.5 Refresh the `.meta` comments that still describe the removed gallery code with the `translate-comments`
   skill.
 - [ ] 9.6 Translate `FormGallery:OnlyPdfFormTemplates` into every language with the `translate-key` skill and verify
   with `cd common/tests && npx vitest run test/locales.test.js`.

@@ -3,7 +3,7 @@
   "content": "Show File Actions",
   "content_en_sha1_hash": "5f4d732bf49f42d2b52ab6682a11f986c01135a6",
   "created_at": "2026-02-18T14:56:21.929Z",
-  "updated_at": "2026-11-27T15:01:39.797Z",
+  "updated_at": "2026-12-15T13:23:19.483Z",
   "comment": {
     "text": "This is a tooltip for a button that opens a context menu with actions for a file or folder.",
     "is_auto": true,
@@ -30,16 +30,22 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Gallery/ItemTitle.tsx",
-      "line_number": 133,
-      "context": "dataTestId=\"info_panel_gallery_context_menu\"\n />\n <ContextMenuButton\n id=\"info-options\"\n className=\"expandButton\"\n title={t(\"Common:TitleShowActions\")}\n onClick={onClickContextMenu}\n getData={onGetContextOptions}\n directionX=\"right\"\n displayType={ContextMenuButtonDisplayType.toggle}\n testId=\"info_panel_gallery_context_menu_button\"",
+      "file_path": "/packages/client/src/pages/Home/Section/Body/DataTableView/row/FilesDataTableRow.tsx",
+      "line_number": 316,
+      "context": "onOpen: fileContextClick,\n onClose: onHideContextMenu,\n badgeUrl,\n title: item.isFolder\n ? t(\"Common:TitleShowFolderActions\")\n : t(\"Common:TitleShowActions\"),\n },\n [\n isIndexEditingMode,\n item.contextOptions,\n item.isFolder,",
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/Home/Section/Body/TableView/TableRow.js",
-      "line_number": 313,
-      "context": "showHotkeyBorder={showHotkeyBorder}\n displayFileExtension={displayFileExtension}\n title={\n item.isFolder\n ? t(\"Common:TitleShowFolderActions\")\n : t(\"Common:TitleShowActions\")\n }\n isRoom={item.isRoom}\n isHighlight={isHighlight}\n hideColumns={hideColumns}\n badgeUrl={badgeUrl}",
-      "module": "/packages/client"
+      "file_path": "/packages/sdk/src/app/(ai-agents)/_components/alias-files-list/table-view/sub-components/TableViewRow.tsx",
+      "line_number": 246,
+      "context": "filesSelectionStore.setSelection([]);\n filesSelectionStore.setBufferSelection(item);\n },\n title: item.isFolder\n ? t(\"Common:TitleShowFolderActions\")\n : t(\"Common:TitleShowActions\"),\n };\n \n return (\n <FilesRowContext value={rowValue}>\n <DataTableRow",
+      "module": "/packages/sdk"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(docspace)/(files)/_components/table-view/sub-components/TableViewRow.tsx",
+      "line_number": 394,
+      "context": "filesSelectionStore.setSelection([]);\n filesSelectionStore.setBufferSelection(item);\n },\n title: item.isFolder\n ? t(\"Common:TitleShowFolderActions\")\n : t(\"Common:TitleShowActions\"),\n };\n \n const onDragOver = (\n isDragActive: boolean,\n _e: React.DragEvent<HTMLElement>,",
+      "module": "/packages/sdk"
     }
   ],
   "languages": {

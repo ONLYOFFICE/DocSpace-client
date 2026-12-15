@@ -263,6 +263,12 @@ export type TPluginError =
   | { kind: "unregistered"; pluginName: string }
   | { kind: "http"; status: number; url: string }
   | { kind: "no-default-export" }
+  | {
+      kind: "unresolved-imports";
+      sdkRoot?: string;
+      missing: string[];
+      provided: string[];
+    }
   | { kind: "thrown"; message: string };
 
 export type TPlugin = {

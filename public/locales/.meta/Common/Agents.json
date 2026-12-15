@@ -3,7 +3,7 @@
   "content": "Agents",
   "content_en_sha1_hash": "64acf7e2a7590f731f683acd7aa2c04794d8cfee",
   "created_at": "2026-11-18T08:35:04.148Z",
-  "updated_at": "2026-12-02T16:00:44.510Z",
+  "updated_at": "2026-12-07T11:41:01.359Z",
   "comment": {
     "text": "Title of the AI agents list: the sidebar item under AI Chat, the list header, and the group label above the agents in the AI chat's agent picker menu. Plural noun, a short label.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
-      "line_number": 92,
+      "line_number": 110,
       "context": "case RoomsType.InstructionsRoom:\n return t(\"Common:SkillSets\");\n case RoomsType.KnowledgeRoom:\n return t(\"Common:AIProjectKnowledgeRooms\");\n default:\n return t(\"Common:Agents\");\n }\n };\n \n /**\n * What the Info panel says while nothing of the list is selected: that the",
       "module": "/packages/client"
     }

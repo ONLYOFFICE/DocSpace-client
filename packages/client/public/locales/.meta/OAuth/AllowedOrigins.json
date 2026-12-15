@@ -3,7 +3,7 @@
   "content": "Allowed origins",
   "content_en_sha1_hash": "fe1d6712594c177e32843258d1f35382f602ab1a",
   "created_at": "2025-05-19T21:30:53.781Z",
-  "updated_at": "2026-12-02T16:00:45.626Z",
+  "updated_at": "2026-12-07T11:41:02.143Z",
   "comment": {
     "text": "This is a label for an input field where users specify the URLs from which OAuth requests are permitted. It appears in the developer tools settings for OAuth client configuration.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 239,
+      "line_number": 237,
       "context": "\"plugin_info_homepage_value\",\n )\n : null}\n {domains?.length\n ? property(\n t(\"OAuth:AllowedOrigins\"),\n <div className={styles.infoList}>\n {domains.map((domain) => (\n <Text\n key={domain}\n fontSize=\"13px\"",
       "module": "/packages/client"
     }

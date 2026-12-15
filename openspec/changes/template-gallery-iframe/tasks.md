@@ -43,7 +43,7 @@
 
 ## 4. Remove the old gallery UI
 
-- [ ] 4.1 Delete the TemplateGallery Filter, Tiles, TilesContainer, InfiniteGrid, InfoPanel, hooks and utils with
+- [x] 4.1 Delete the TemplateGallery Filter, Tiles, TilesContainer, InfiniteGrid, InfoPanel, hooks and utils with
   their tests, the info panel Gallery view and the `isGallery` branches of its Header and Body (keep
   `NoGalleryItem` for room templates), `getFormGalleryContextOptions`, `onShowOformTemplateInfo`,
   `onSuggestOformChanges`, the `oformsFilter` injection of `Article/MainButton` and the `gallerySelected` branch of

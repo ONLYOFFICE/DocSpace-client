@@ -45,7 +45,6 @@ import type {
 import type { TTranslation } from "@docspace/shared/types";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
-import type { TOformFile } from "@docspace/shared/api/oforms/types";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type {
   CurrentQuotasStore,
@@ -79,7 +78,6 @@ import {
 import {
   openShareTab,
   setInfoPanelMobileHidden,
-  showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
 import {
   getAiWorkspaceCreatePayload,
@@ -106,7 +104,6 @@ import {
   getGroupContextOptionsImpl,
 } from "./contextOptionsStore/groupContextOptions.helpers";
 import {
-  getFormGalleryContextOptionsImpl,
   getRoomsRootContextOptionsImpl,
   getContextOptionsPlusFormRoomImpl,
   getFolderModelImpl,
@@ -917,17 +914,6 @@ class ContextOptionsStore {
   // silently ignored — the optional parameter keeps those calls type-correct
   // without changing runtime behavior.
   onCreateTemplate = async (_navigate?: unknown)=> onCreateTemplateImpl(this, _navigate);
-
-  onShowOformTemplateInfo = (item: TOformFile) => {
-    showInfoPanel();
-    this.oformsStore.setGallerySelected(item);
-  };
-
-  getFormGalleryContextOptions = (
-    item: TOformFile | null,
-    t: TTranslation,
-    navigate?: unknown,
-  ): ContextMenuModel[]=> getFormGalleryContextOptionsImpl(this, item, t, navigate);
 
   getRoomsRootContextOptions = (
     item: TContextItem,

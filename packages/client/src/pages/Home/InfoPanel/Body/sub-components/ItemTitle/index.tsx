@@ -42,7 +42,6 @@ import RoomsItemHeader from "./RoomsItemTitle";
 type ItemTitleProps = {
   infoPanelSelection?: TSelection;
   isNoItem?: boolean;
-  isGallery?: boolean;
   isContacts?: boolean;
   isPlugin?: boolean;
   isPluginHeaderVisible?: boolean;
@@ -62,7 +61,6 @@ const ItemTitle = ({
 
   isNoItem,
 
-  isGallery,
   isContacts,
 
   isRoomMembersPanel,
@@ -74,7 +72,7 @@ const ItemTitle = ({
 
   if (isPlugin && !isPluginHeaderVisible) return null;
 
-  if (isNoItem || isContacts || isGallery) return null;
+  if (isNoItem || isContacts) return null;
 
   if (isRoomMembersPanel)
     return (

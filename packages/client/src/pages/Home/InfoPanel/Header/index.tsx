@@ -37,36 +37,24 @@ import { inject, observer } from "mobx-react";
 
 import { canManagePrivateLinks as canManagePrivateLinksOf } from "@docspace/shared/services/private-room/private-links";
 
-import InfoPanelHeaderTemplateGallery from "./headerTemplateGallery";
 import InfoPanelHeaderGeneral from "./headerGeneral";
 import { InfoPanelHeaderContentProps } from "./Header.types";
 
 const InfoPanelHeaderContent = ({
-  isGallery,
-  onClose,
-  ...restProps
+  selection,
+  roomsView,
+  fileView,
+  setView,
+  setIsVisible,
+  getIsTrash,
+  infoPanelItemsList,
+  enablePlugins,
+  isRecentFolder,
+  isPrivacyFolder,
+  canManagePrivateLinks,
+  aiChatProjectId,
+  isAiTemplate,
 }: InfoPanelHeaderContentProps) => {
-  if (isGallery)
-    return (
-      <InfoPanelHeaderTemplateGallery onClose={onClose} isVisible={isGallery} />
-    );
-
-  const {
-    selection,
-    roomsView,
-    fileView,
-    setView,
-    setIsVisible,
-    getIsTrash,
-    infoPanelItemsList,
-    enablePlugins,
-    isRecentFolder,
-    isPrivacyFolder,
-    canManagePrivateLinks,
-    aiChatProjectId,
-    isAiTemplate,
-  } = restProps as Exclude<InfoPanelHeaderContentProps, { isGallery: true }>;
-
   return (
     <InfoPanelHeaderGeneral
       selection={selection}

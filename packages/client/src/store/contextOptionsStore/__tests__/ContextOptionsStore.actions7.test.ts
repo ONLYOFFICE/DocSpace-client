@@ -40,8 +40,6 @@ vi.mock("SRC_DIR/helpers/info-panel", async (io) => ({
   showInfoPanel: vi.fn(),
 }));
 
-import { showInfoPanel } from "SRC_DIR/helpers/info-panel";
-
 import { createTestContextOptionsStore, t } from "./testHarness";
 
 const item = (over: Record<string, unknown> = {}) =>
@@ -84,15 +82,5 @@ describe("ContextOptionsStore — action handler delegation (batch 10)", () => {
     });
     store.onClickSubmitToFormGallery(item({ title: "Form.pdf" }));
     expect(setSubmitToGalleryDialogVisible).toHaveBeenCalledWith(true);
-  });
-
-  it("onShowOformTemplateInfo -> showInfoPanel + oformsStore.setGallerySelected", () => {
-    const setGallerySelected = vi.fn();
-    const store = createTestContextOptionsStore({
-      oformsStore: { setGallerySelected },
-    });
-    store.onShowOformTemplateInfo(item() as never);
-    expect(showInfoPanel).toHaveBeenCalledTimes(1);
-    expect(setGallerySelected).toHaveBeenCalledTimes(1);
   });
 });

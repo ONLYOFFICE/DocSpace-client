@@ -1,50 +1,54 @@
 # template-gallery — verification
 
-> Written 2026-11-26 on `feature/openspec-client-specs` (base `release/v4.1.0` at `f588b7668dd`). No test was run
-> for this file: an E2E or unit citation means the cited test asserts the claim, not that it passed on this commit.
-> The gallery talks to the external templates CMS, not to the DocSpace API, so Purpose names no operationIds.
+> Rewritten 2026-12-15 on `feature/template-gallery-iframe` (base `release/v4.1.0` at `59e1e5491e9`) for the change
+> `template-gallery-iframe`, whose requirements reach `spec.md` when it is archived. The E2E rows were run locally
+> (functional, no screenshots); the unit rows ran green on that branch.
+> The catalog is an external page in a frame; its address and the availability check come from the portal server.
 
 Every requirement and scenario of `spec.md`, with where it is shown. Paths are relative to the repository root;
-client E2E paths omit `packages/client/__tests__/`. Shorthands: `tgf` = `template-gallery-filter.spec.ts`, `tgh` =
-`template-gallery-hotkeys.spec.ts`, `os` = `packages/client/src/store/__tests__/OformsStore.test.ts`, `oapi` =
-`packages/shared/api/oforms/index.test.ts`, `tg/` = `packages/client/src/components/TemplateGallery/`.
+client E2E paths omit `packages/client/__tests__/`. Shorthands: `tg` = `template-gallery.spec.ts`,
+`tgu` = `packages/client/src/components/TemplateGallery/__tests__/TemplateGallery.test.tsx`,
+`cf` = `packages/client/src/components/TemplateGallery/hooks/__tests__/useCatalogFrame.test.tsx`,
+`cm` = `packages/client/src/components/TemplateGallery/utils/__tests__/catalogMessage.test.ts`,
+`cos` = `packages/client/src/store/contextOptionsStore/__tests__/`.
 
-Status: **E2E-CONFIRMED** (a Playwright test asserts it, partly by screenshot), **UNIT-CONFIRMED** (a Vitest test
-asserts it), **CODE-ONLY** (read from the code, no test).
+Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a Vitest test asserts it),
+**CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (a server fact read in the server source).
 
 ## Requirement rows
 
 | Claim | Source | Status |
 |---|---|---|
 | **Opening the gallery** | | |
-| Opening from the store actions; the Forms section flag | `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions3.test.ts:190, 209` | UNIT-CONFIRMED |
-| Tabs by file type, PDF only without tabs from the Forms section, tab switch resets the filter | `tg/index.tsx:57-135, 222-272` | CODE-ONLY |
-| Taxonomy reloaded for the new type on reset; filter panel closed on a tab switch | `os:493, 551` | UNIT-CONFIRMED |
-| **Filtering templates** | | |
-| Purpose and categories as chips; Clear all keeps the search; language switch keeps the categories the language has | `tgf:108, 139, 164` | E2E-CONFIRMED |
-| Groups by purpose, alphabetical; categories without templates hidden; add and remove; purpose switch drops the other purpose's categories; gallery language; Clear all | `os:367, 374, 382, 407, 417, 441, 512, 563, 579` | UNIT-CONFIRMED |
-| Filter request params and per-extension counts | `oapi:53, 87, 94, 186, 200` | UNIT-CONFIRMED |
-| Clear all only with two or more chips | `tg/Filter/SelectedFilters/index.tsx:155` | CODE-ONLY |
-| **Template details** | | |
-| Details panel with description, properties and the suggest link | `packages/client/src/pages/Home/InfoPanel/Body/views/Gallery/index.tsx:68-150`; `tg/Tiles/index.tsx:68-74` | CODE-ONLY |
+| The catalog of the gallery address in the user's language | `tg:124`; `tgu:118` | E2E-CONFIRMED |
+| Opened from the main button and the create menu; the Forms section and form room flags | `cos/ContextOptionsStore.actions3.test.ts:190, 208`; `packages/client/src/store/__tests__/OformsStore.test.ts:24, 28` | UNIT-CONFIRMED |
+| Scenario: Forms section | `tg:198`; `tgu:124` | E2E-CONFIRMED |
+| Scenario: No gallery configured | `packages/client/src/pages/Home/Hooks/__tests__/useQuickActions.test.tsx:150` | UNIT-CONFIRMED |
 | **Creating from a template** | | |
-| Enter in the Forms section opens the space dialog without creating | `tgh:127` | E2E-CONFIRMED |
-| A file of the template's type named and opened in the editor | `packages/client/src/store/contextOptionsStore/actions.helpers.tsx:644-680` | CODE-ONLY |
-| **Keyboard in the gallery** | | |
-| Files list hotkeys blocked; Esc in the submit dialog closes only it | `tgh:88, 107` | E2E-CONFIRMED |
-| Esc closes the filter panel first; click outside closes it; arrows leave the tiles alone with the panel open | `tgf:205, 220, 230` | E2E-CONFIRMED |
-| Focused tab or button keeps its keys; tiles walked otherwise | `tg/hooks/__tests__/useTemplateGalleryHotkeys.test.tsx:58, 75` | UNIT-CONFIRMED |
-| Enter, `i`, Home and End | `tg/hooks/useTemplateGalleryHotkeys.ts:196-236` | CODE-ONLY |
-| **Loading and errors** | | |
-| Dimming, superseded answers dropped, paging rules | `os:621, 639, 660, 677, 703, 722, 747, 765, 785` | UNIT-CONFIRMED |
-| Error screen for an unexpected status and the previous contract; network failure told apart | `os:797, 807, 827`; `oapi:164` | UNIT-CONFIRMED |
-| Error descriptions | `tg/index.tsx:314-321` | CODE-ONLY |
-| **Submitting to the gallery** | | |
-| Not for a guest; file chosen, sent and the upload page opened; failure toast | `packages/client/src/store/AccessRightsStore.ts:121-128`; `packages/client/src/components/dialogs/SubmitToFormGallery/index.js:100-135, 173` | CODE-ONLY |
+| Scenario: Template in a folder — name dialog, then the editor with the catalog id | `tg:137`; `tgu:130`; `cos/ContextOptionsStore.actions5.test.ts:61` | E2E-CONFIRMED |
+| Scenario: Template in the Forms section — the form space dialog, nothing created | `tg:206`; `tgu:143`; `cos/ContextOptionsStore.actions5.test.ts:77` | E2E-CONFIRMED |
+| The form is created in the new room from the catalog id | `packages/client/src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts:77` | UNIT-CONFIRMED |
+| The server copies the template from the gallery by its id | `../server/openspec/specs/file-operations/spec.md`, "Creating a blank file by title"; `products/ASC.Files/Core/Core/FileStorageService.cs` [CreateNewFileAsync] | SERVER-SPEC |
+| **PDF templates only for forms** | | |
+| Scenario: Spreadsheet in the Forms section | `tg:217`; `tgu:152` | E2E-CONFIRMED |
+| **Keys around the catalog** | | |
+| Scenario: Esc outside the catalog | `tg:176`; `tgu:163` | E2E-CONFIRMED |
+| Scenario: Esc inside the catalog — keys pressed in a cross-origin frame never reach the client's listener; a pending pick keeps Esc for its dialog | `tgu:173`; `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |
+| The files list hotkeys stay blocked behind the gallery by its backdrop | `packages/shared/utils/checkDialogsOpen.ts` | CODE-ONLY |
+| **Catalog availability** | | |
+| Scenario: Gallery the server cannot reach | `tg:232`; `cf:98` | E2E-CONFIRMED |
+| Scenario: Catalog that does not load | `tg:253`; `cf:124` | E2E-CONFIRMED |
+| A failed check loads the catalog; ready cancels the timeout | `cf:107, 135` | UNIT-CONFIRMED |
+| The check answers whether the gallery's list answers the server | `products/ASC.Files/Server/Api/TemplateGalleryController.cs` [GetTemplateGalleryAvailable] | SERVER-SPEC |
+| **Messages of the catalog** | | |
+| Scenario: Message from another origin | `tg:162`; `cf:166`; `cm:105, 115` | E2E-CONFIRMED |
+| Unknown types and incomplete picks are dropped | `cm:125` and the table of `cm` after it | UNIT-CONFIRMED |
+| **Theme of the catalog** | | |
+| Scenario: Dark theme — the catalog page draws itself and gets no theme from the client; a screenshot of the test's stub frame would not show the real catalog | `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |
 
 ## Left out of the spec
 
 | What | Why | Where |
 |---|---|---|
-| Differences from the mockup: the language label, Clear all from two chips, category names in the CMS language | Kept by design; the spec describes the current behaviour and none is a deviation | — |
-| The submit entry of a file's context menu | Shown by the file's security; the menu belongs to `file-operations` | `packages/client/src/store/filesStore/contextOptions.helpers.ts:280` |
+| The catalog's own search, tabs, filters and template card | Belong to the templates site, not the client | `oforms.onlyoffice.com` |
+| DocSpace opened inside ONLYOFFICE Desktop | Unverified whether the catalog opens a pick natively there; checked before release | `openspec/changes/template-gallery-iframe/design.md`, Risks |

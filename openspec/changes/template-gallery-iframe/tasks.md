@@ -76,7 +76,7 @@
 
 ## 6. Specs
 
-- [ ] 6.1 Rewrite the rows of `openspec/specs/template-gallery/verification.md` for every modified, added and
+- [x] 6.1 Rewrite the rows of `openspec/specs/template-gallery/verification.md` for every modified, added and
   removed requirement of this change, citing the tests of groups 1–5 (`Theme of the catalog` as CODE-ONLY: a
   screenshot cannot see inside a cross-origin frame's palette with certainty; `Creating from a template` server
   side as SERVER-SPEC `../server/openspec/specs/file-operations` "Creating a blank file by title",

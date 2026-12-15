@@ -152,3 +152,38 @@ export type TRecoveryKeyAdmins = {
   /** The DocSpace admins the portal owner listed who are recovery administrators now. */
   userIds: string[];
 };
+
+/** RecoveryRoomDto: a private room of a user with files whose access has to be restored. */
+export type TRecoveryRoom = {
+  roomId: number;
+  title: string;
+  /** Encrypted files the user holds no entry for under a current key. */
+  filesToRecover: number;
+  /** Those of them with an entry of the recovery key. */
+  recoverableFiles: number;
+};
+
+/** RecoveryRoomsDto: one page, ascending by `roomId`. */
+export type TRecoveryRooms = { rooms: TRecoveryRoom[] };
+
+/** RecoveryFilesDto: one page of file ids, ascending. */
+export type TRecoveryFiles = { fileIds: number[]; hasMore: boolean };
+
+/** RecoveryWrapDto: the entry of the recovery key of one file. */
+export type TRecoveryWrap = { fileId: number; privateKeyEnc: string };
+
+/** RecoveryUserKeyDto: a key pair the user holds now, without its private half. */
+export type TRecoveryUserKey = { id: string; publicKey: string };
+
+/** SetRecoveryAccessItemRequest: the user's entry of one file. */
+export type TRecoveryAccessItem = {
+  fileId: number;
+  publicKeyId: string;
+  privateKeyEnc: string;
+};
+
+/** RecoveryAccessWrittenDto: `error` is set only when the entry was not stored. */
+export type TRecoveryAccessWritten = {
+  fileId: number;
+  error?: { statusCode: number; message: string };
+};

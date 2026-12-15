@@ -331,8 +331,30 @@ export type RoomCoverage = {
   ownerRemoved: boolean;
 };
 
-type RoomFileAccess = {
+/** What one room holds for the recovery of a user, as the recovery routes read it. */
+export type RoomRecovery = {
   roomId: number;
+  title: string;
+  isPrivate: boolean;
+  archived: boolean;
+  /** The user may read the room. */
+  readable: boolean;
+  /**
+   * The encrypted files the user holds no entry for under a current key,
+   * ascending by id, each with the entry of the recovery key or null.
+   */
+  files: Array<{ fileId: number; wrap: string | null }>;
+};
+
+export type RoomFileAccess = {
+  roomId: number;
+  /** The room as the recovery routes read it for `userId`, whose current key ids are `keyIds`. */
+  recovery: (userId: string, keyIds: string[], recoveryKeyId: string) => RoomRecovery;
+  /** Stores a user's entry of one file in place of theirs; "not-found" for no encrypted file of the room. */
+  storeForUser: (
+    fileId: number,
+    key: EncryptedFileKey,
+  ) => "stored" | "not-found" | "failed";
   /** The encrypted files of a private room and those without an entry for `keyId`; null for any other room. */
   coverage: (keyId: string) => RoomCoverage | null;
   has: (fileId: number) => boolean;
@@ -367,6 +389,9 @@ export const coverageOfPort = (port: string, keyId: string) => {
     rooms.reduce((total, room) => total + room[field], 0);
   return { totalFiles: sum("totalFiles"), uncoveredFiles: sum("uncoveredFiles"), rooms };
 };
+/** The rooms served on a port, ascending by id. */
+export const roomsOfPort = (port: string) =>
+  (roomsByPort.get(port) ?? []).slice().sort((a, b) => a.roomId - b.roomId);
 const isSaasPort = (port: string) =>
   (roomsByPort.get(port) ?? []).some((room) => room.isSaas());
 
@@ -944,6 +969,42 @@ export const encryptedFilesHandlers = (
   /** FileStorageService.SetEncryptionInfoAsync and GetOwnFileKeysAsync for one file of this room. */
   const access: RoomFileAccess = {
     roomId,
+    recovery: (userId, keyIds, recoveryKeyId) => {
+      const user = userId.toLowerCase();
+      const current = keyIds.map((id) => id.toLowerCase());
+      const keyOf = recoveryKeyId.toLowerCase();
+      const ownsCurrent = (k: EncryptedFileKey) =>
+        String(k.userId).toLowerCase() === user &&
+        current.indexOf(String(k.publicKeyId).toLowerCase()) !== -1;
+      return {
+        roomId,
+        title: roomTitle,
+        isPrivate,
+        archived,
+        readable: !unreadableUsers.has(userId),
+        files: Array.from(files.values())
+          .filter((f) => f.encrypted && !f.fileKeys.some(ownsCurrent))
+          .sort((a, b) => a.id - b.id)
+          .map((f) => ({
+            fileId: f.id,
+            wrap:
+              f.fileKeys.find((k) => String(k.userId).toLowerCase() === keyOf)
+                ?.privateKeyEnc ?? null,
+          })),
+      };
+    },
+    storeForUser: (fileId, key) => {
+      const f = files.get(fileId);
+      if (!f || !f.encrypted) return "not-found";
+      if (storeFails.has(fileId)) return "failed";
+      const user = String(key.userId).toLowerCase();
+      f.fileKeys = [
+        ...f.fileKeys.filter((k) => String(k.userId).toLowerCase() !== user),
+        key,
+      ];
+      createdOn.delete(`${fileId}:${key.userId}`);
+      return "stored";
+    },
     coverage: (keyId) => {
       if (!isPrivate) return null;
       const encrypted = Array.from(files.values()).filter((f) => f.encrypted);

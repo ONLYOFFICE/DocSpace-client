@@ -49,6 +49,12 @@ import type {
   TRecoveryKeyCoverage,
   TRecoveryKeyPin,
   TRecoveryKeyAdmins,
+  TRecoveryRooms,
+  TRecoveryFiles,
+  TRecoveryWrap,
+  TRecoveryUserKey,
+  TRecoveryAccessItem,
+  TRecoveryAccessWritten,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -137,6 +143,73 @@ export async function setRecoveryKeyAdmins(userIds: string[]) {
     url: "privacyroom/recoveryKey/admins",
     data: { userIds },
   })) as TRecoveryKeyAdmins;
+}
+
+const recoveryUserUrl = (userId: string) =>
+  `privacyroom/recoveryKey/users/${encodeURIComponent(userId)}`;
+
+/** One page of a user's private rooms with files to recover (GetRecoveryRooms). */
+export async function getRecoveryRooms(
+  userId: string,
+  startIndex: number,
+  count: number,
+) {
+  return (await request({
+    method: "get",
+    url: `${recoveryUserUrl(userId)}/rooms`,
+    params: { startIndex, count },
+  })) as TRecoveryRooms;
+}
+
+/** One page of the files of a room that have an entry of the recovery key (GetRecoveryFiles). */
+export async function getRecoveryFiles(
+  userId: string,
+  roomId: number,
+  afterFileId: number,
+  count: number,
+) {
+  return (await request({
+    method: "get",
+    url: `${recoveryUserUrl(userId)}/rooms/${roomId}/files`,
+    params: { afterFileId, count },
+  })) as TRecoveryFiles;
+}
+
+/** The entries of the recovery key of at most 200 files of one room (GetRecoveryWraps). */
+export async function getRecoveryWraps(
+  userId: string,
+  roomId: number,
+  fileIds: number[],
+) {
+  const res = (await request({
+    method: "post",
+    url: `${recoveryUserUrl(userId)}/rooms/${roomId}/wraps`,
+    data: { fileIds },
+  })) as TRecoveryWrap[];
+  return res ?? [];
+}
+
+/** The key pairs a user holds now, without their private halves (GetRecoveryUserKeys). */
+export async function getRecoveryUserKeys(userId: string) {
+  const res = (await request({
+    method: "get",
+    url: `${recoveryUserUrl(userId)}/keys`,
+  })) as TRecoveryUserKey[];
+  return res ?? [];
+}
+
+/** Stores at most 200 entries of a user's files of one room, answered per file (SetRecoveryAccess). */
+export async function setRecoveryAccess(
+  userId: string,
+  roomId: number,
+  items: TRecoveryAccessItem[],
+) {
+  const res = (await request({
+    method: "put",
+    url: `${recoveryUserUrl(userId)}/rooms/${roomId}/access`,
+    data: items,
+  })) as TRecoveryAccessWritten[];
+  return res ?? [];
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

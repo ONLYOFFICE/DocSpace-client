@@ -1323,3 +1323,308 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
     expect(key).not.toHaveProperty("isRecoveryAdmin");
   });
 });
+
+describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFiles, GetRecoveryWraps, GetRecoveryUserKeys, SetRecoveryAccess, ../server at bc77e10062)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const USER_URL = `${KEY_URL}/users/${BOB}`;
+  const ROOM_URL = `${USER_URL}/rooms/${FILES_ROOM_ID}`;
+  const OLD_KEY = "0e0e0e0e-0000-4000-8000-000000000001";
+  const NEW_KEY = "0e0e0e0e-0000-4000-8000-000000000002";
+  const LINK = "1e1e1e1e-0000-4000-8000-000000000003";
+  type Body<T> = { response?: T; error?: { message: string } };
+  const call = async <T,>(url: string, method = "GET", body?: unknown) => {
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: res.status, body: (await res.json()) as Body<T> };
+  };
+  const entry = (userId: string, publicKeyId: string, privateKeyEnc: string) => ({
+    userId,
+    publicKeyId,
+    privateKeyEnc,
+  });
+  let keyId = "";
+  const withUser = async () => {
+    const created = await call<{ id: string }>(KEY_URL, "POST", {
+      publicKey: btoa("k".repeat(32)),
+    });
+    keyId = created.body.response!.id;
+    const ofKey = (wrap: string) => entry(keyId, keyId, wrap);
+    filesHandle.current!.setFiles([
+      // Needs access and has the organization's entry, beside those of others.
+      {
+        id: 1,
+        title: "a.docx",
+        fileKeys: [
+          entry(CALLER, `key-${CALLER}`, "enc-caller"),
+          entry(BOB, OLD_KEY, "enc-old"),
+          entry(LINK, LINK, "enc-link"),
+          ofKey("wrap-1"),
+        ],
+      },
+      // Needs access, no entry of the organization.
+      { id: 2, title: "b.docx", fileKeys: [] },
+      // The user holds an entry under a current key.
+      { id: 3, title: "c.docx", fileKeys: [entry(BOB, NEW_KEY, "enc-3")] },
+      { id: 4, title: "d.docx", fileKeys: [entry(BOB, NEW_KEY, "enc-4"), ofKey("wrap-4")] },
+      // Needs access and has the organization's entry.
+      { id: 5, title: "e.docx", fileKeys: [ofKey("wrap-5")] },
+    ]);
+    recoveryHandle.current!.setUserKeys(BOB, [{ id: NEW_KEY, publicKey: "pk-new" }]);
+  };
+  const ofFile = (fileId: number) =>
+    filesHandle.current!.getFile(fileId).fileKeys.filter((k) => k.userId === BOB);
+
+  it("Rooms of a user", async () => {
+    await withUser();
+
+    const { status, body } = await call<{ rooms: Array<{ roomId: number }> }>(
+      `${USER_URL}/rooms`,
+    );
+
+    // Rooms of earlier cases stay served on the port; this one is named once.
+    expect(status).toBe(200);
+    expect(body.response!.rooms.filter((r) => r.roomId === FILES_ROOM_ID)).toEqual([
+      { roomId: FILES_ROOM_ID, title: "Private Room", filesToRecover: 3, recoverableFiles: 2 },
+    ]);
+    expect((await call(`${USER_URL}/rooms?count=101`)).status).toBe(400);
+  });
+
+  it("Files of a room", async () => {
+    await withUser();
+
+    const first = await call(`${ROOM_URL}/files?count=1`);
+    const next = await call(`${ROOM_URL}/files?afterFileId=1`);
+
+    expect(first.body.response).toEqual({ fileIds: [1], hasMore: true });
+    expect(next.body.response).toEqual({ fileIds: [5], hasMore: false });
+    expect((await call(`${ROOM_URL}/files?count=1001`)).status).toBe(400);
+    expect((await call(`${USER_URL}/rooms/9999/files`)).status).toBe(404);
+  });
+
+  it("Keys of a user", async () => {
+    await withUser();
+
+    const { body } = await call(`${USER_URL}/keys`);
+
+    expect(body.response).toEqual([{ id: NEW_KEY, publicKey: "pk-new" }]);
+  });
+
+  it("Archived room", async () => {
+    await withUser();
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 71,
+        archived: true,
+        initialFiles: [{ id: 71001, title: "f.docx", fileKeys: [entry(keyId, keyId, "wrap")] }],
+      }),
+    );
+
+    expect((await call(`${USER_URL}/rooms/71/files`)).status).toBe(403);
+    expect((await call(`${USER_URL}/rooms/71/wraps`, "POST", { fileIds: [71001] })).status).toBe(403);
+    const rooms = await call<{ rooms: Array<{ roomId: number }> }>(`${USER_URL}/rooms`);
+    expect(rooms.body.response!.rooms.map((r) => r.roomId)).not.toContain(71);
+  });
+
+  it("Entries given", async () => {
+    await withUser();
+
+    const { status, body } = await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [1, 2, 5] });
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([
+      { fileId: 1, privateKeyEnc: "wrap-1" },
+      { fileId: 5, privateKeyEnc: "wrap-5" },
+    ]);
+  });
+
+  it("Room the user may not read", async () => {
+    await withUser();
+    filesHandle.current!.setUnreadableUsers([BOB]);
+
+    const { status, body } = await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [1] });
+
+    expect(status).toBe(403);
+    expect(body.response).toBeUndefined();
+  });
+
+  it("File that needs no access", async () => {
+    await withUser();
+
+    const { body } = await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [4, 1, 1, 999] });
+
+    // File 4 is left out, file 1 is answered once, an unknown id is left out.
+    expect(body.response).toEqual([{ fileId: 1, privateKeyEnc: "wrap-1" }]);
+  });
+
+  it("Too many files", async () => {
+    await withUser();
+
+    const ids = Array.from({ length: 201 }, (_, i) => i + 1);
+
+    expect((await call(`${ROOM_URL}/wraps`, "POST", { fileIds: ids })).status).toBe(400);
+    expect((await call(`${ROOM_URL}/wraps`, "POST", { fileIds: ["1"] })).status).toBe(400);
+    expect(recoveryHandle.current!.getAudit()).toEqual([]);
+  });
+
+  it("Audit", async () => {
+    await withUser();
+
+    await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [1] });
+    await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [2] });
+
+    // One event for the request that gave an entry, none for the one that gave none.
+    expect(recoveryHandle.current!.getAudit()).toEqual([
+      { action: "RecoveryKeyWrapsIssued", userId: BOB, roomId: FILES_ROOM_ID, fileIds: [1] },
+    ]);
+  });
+
+  it("Entries stored", async () => {
+    await withUser();
+
+    const { status, body } = await call(`${ROOM_URL}/access`, "PUT", [
+      { fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "enc-new" },
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual([{ fileId: 1 }]);
+    expect(ofFile(1)).toEqual([entry(BOB, NEW_KEY, "enc-new")]);
+    expect(recoveryHandle.current!.getAudit()).toEqual([
+      { action: "RecoveryKeyAccessRestored", userId: BOB, roomId: FILES_ROOM_ID, fileIds: [1] },
+    ]);
+    const rooms = await call<{ rooms: Array<{ roomId: number; filesToRecover: number }> }>(
+      `${USER_URL}/rooms`,
+    );
+    expect(
+      rooms.body.response!.rooms.find((r) => r.roomId === FILES_ROOM_ID)?.filesToRecover,
+    ).toBe(2);
+  });
+
+  it("Key id outside the user's set", async () => {
+    await withUser();
+
+    const { body } = await call<Array<{ fileId: number; error?: { statusCode: number } }>>(
+      `${ROOM_URL}/access`,
+      "PUT",
+      [
+        { fileId: 1, publicKeyId: OLD_KEY, privateKeyEnc: "enc-new" },
+        { fileId: 2, publicKeyId: NEW_KEY, privateKeyEnc: "enc-2" },
+      ],
+    );
+
+    expect(body.response!.map((item) => item.error?.statusCode)).toEqual([400, undefined]);
+    expect(ofFile(1)).toEqual([entry(BOB, OLD_KEY, "enc-old")]);
+    expect(ofFile(2)).toEqual([entry(BOB, NEW_KEY, "enc-2")]);
+
+    filesHandle.current!.setStoreFailure([5]);
+    const more = await call<Array<{ fileId: number; error?: { statusCode: number } }>>(
+      `${ROOM_URL}/access`,
+      "PUT",
+      [
+        { fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "" },
+        { fileId: 5, publicKeyId: NEW_KEY, privateKeyEnc: "enc-5" },
+      ],
+    );
+    expect(more.body.response!.map((item) => item.error?.statusCode)).toEqual([400, 500]);
+    expect(ofFile(5)).toEqual([]);
+  });
+
+  it("File outside the room", async () => {
+    await withUser();
+
+    const { body } = await call<Array<{ fileId: number; error?: { statusCode: number } }>>(
+      `${ROOM_URL}/access`,
+      "PUT",
+      [
+        { fileId: 999, publicKeyId: NEW_KEY, privateKeyEnc: "enc" },
+        { fileId: 5, publicKeyId: NEW_KEY, privateKeyEnc: "enc-5" },
+      ],
+    );
+
+    expect(body.response!.map((item) => item.error?.statusCode)).toEqual([404, undefined]);
+    expect(ofFile(5)).toEqual([entry(BOB, NEW_KEY, "enc-5")]);
+    // A body that names a file twice stores nothing.
+    const twice = await call(`${ROOM_URL}/access`, "PUT", [
+      { fileId: 2, publicKeyId: NEW_KEY, privateKeyEnc: "enc-2" },
+      { fileId: 2, publicKeyId: NEW_KEY, privateKeyEnc: "enc-2" },
+    ]);
+    expect(twice.status).toBe(400);
+    expect(ofFile(2)).toEqual([]);
+  });
+
+  it("File that needs no access (write)", async () => {
+    await withUser();
+
+    const { body } = await call<Array<{ fileId: number; error?: { statusCode: number } }>>(
+      `${ROOM_URL}/access`,
+      "PUT",
+      [{ fileId: 3, publicKeyId: NEW_KEY, privateKeyEnc: "enc-again" }],
+    );
+
+    expect(body.response![0].error?.statusCode).toBe(409);
+    expect(ofFile(3)).toEqual([entry(BOB, NEW_KEY, "enc-3")]);
+  });
+
+  it("No announcement", async () => {
+    await withUser();
+    const before = recoveryHandle.current!.getAnnouncements().length;
+
+    await call(`${ROOM_URL}/access`, "PUT", [
+      { fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "enc-new" },
+    ]);
+
+    expect(recoveryHandle.current!.getAnnouncements()).toHaveLength(before);
+    expect(recoveryHandle.current!.getPinAnnouncements()).toEqual([]);
+  });
+
+  const everyRoute = () => [
+    call(`${USER_URL}/rooms`),
+    call(`${ROOM_URL}/files`),
+    call(`${ROOM_URL}/wraps`, "POST", { fileIds: [1] }),
+    call(`${USER_URL}/keys`),
+    call(`${ROOM_URL}/access`, "PUT", [{ fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "x" }]),
+  ];
+
+  it("DocSpace administrator outside the list", async () => {
+    await withUser();
+    const admin = "a0a0a0a0-0000-4000-8000-000000000001";
+    recoveryHandle.current!.setDocSpaceAdmin(admin, true);
+    recoveryHandle.current!.setCaller(admin);
+
+    for (const { status } of await Promise.all(everyRoute())) expect(status).toBe(403);
+    expect(ofFile(1)).toEqual([entry(BOB, OLD_KEY, "enc-old")]);
+  });
+
+  it("Member of the room", async () => {
+    await withUser();
+    recoveryHandle.current!.setCaller(CALLER);
+
+    for (const { status } of await Promise.all(everyRoute())) expect(status).toBe(403);
+  });
+
+  it("No recovery key", async () => {
+    for (const { status, body } of await Promise.all(everyRoute())) {
+      expect(status).toBe(404);
+      expect(body.response).toBeUndefined();
+    }
+    await withUser();
+    recoveryHandle.current!.setPrivateRoomsApp(false);
+    for (const { status } of await Promise.all(everyRoute())) expect(status).toBe(404);
+    recoveryHandle.current!.setPrivateRoomsApp(true);
+    recoveryHandle.current!.setInactiveUsers([BOB]);
+    for (const { status } of await Promise.all(everyRoute())) expect(status).toBe(404);
+  });
+
+  it("Entries of the recovery key", async () => {
+    await withUser();
+
+    const { body } = await call<Array<Record<string, unknown>>>(`${ROOM_URL}/wraps`, "POST", {
+      fileIds: [1],
+    });
+
+    // Only the organization's entry: not the caller's, the user's or the link's.
+    expect(body.response).toEqual([{ fileId: 1, privateKeyEnc: "wrap-1" }]);
+  });
+});

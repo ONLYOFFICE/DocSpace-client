@@ -281,7 +281,7 @@ overrides:
   ajv: '>=8.18.0'
   fast-xml-parser: '>=5.7.0'
   minimatch: ^10.2.1
-  serialize-javascript: '>=7.0.3'
+  serialize-javascript: ^7.1.3
   immutable: '>=5.1.5'
   '@svgr/plugin-svgo>svgo': ~3.3.3
   postcss-svgo>svgo: '>=4.0.1'
@@ -297,7 +297,7 @@ overrides:
   nanoid@^3: ^3.3.18
   protobufjs: '>=8.6.0'
   follow-redirects@^1: ^1.16.3
-  ws: '>=8.21.0'
+  ws@^8: ^8.23.0
   tmp: '>=0.2.6'
   '@grpc/grpc-js': ~1.9.16
   form-data: '>=4.0.6'
@@ -305,10 +305,14 @@ overrides:
   fast-uri@^3: ^3.1.9
   '@babel/core': '>=7.29.6 <8'
   sharp: 0.35.5
-  react-router: 8.3.0
+  react-router: 8.5.1
   smol-toml: ^1.7.1
   fflate: ^0.8.3
   compression: ^1.8.2
+  cross-spawn@^6: ^6.0.8
+  cross-spawn@^7: ^7.1.1
+  terser@^5: ^5.51.3
+  websocket-driver: ^0.8.3
 
 importers:
 
@@ -345,8 +349,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       terser:
-        specifier: 5.46.0
-        version: 5.46.0
+        specifier: ^5.51.3
+        version: 5.51.4
       ts-node:
         specifier: 10.9.2
         version: 10.9.2(@types/node@26.6.12)(typescript@5.9.3)
@@ -388,10 +392,10 @@ importers:
         version: 3.5.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
       '@onlyoffice/ai-chat':
         specifier: file:../../onlyoffice-ai-chat-1.1.0-release.2.tgz
-        version: file:onlyoffice-ai-chat-1.1.0-release.2.tgz(3a241aa1a834bc61dbec034c7bf38b9b)
+        version: file:onlyoffice-ai-chat-1.1.0-release.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       '@onlyoffice/doceditor-types':
         specifier: ^10.0.1
         version: 10.0.1
@@ -520,7 +524,7 @@ importers:
         version: 9.2.2(mobx@6.16.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       openai:
         specifier: 'catalog:'
-        version: 5.23.2(ws@8.22.0)(zod@4.6.7)
+        version: 5.23.2(ws@8.23.2)(zod@4.6.7)
       prop-types:
         specifier: 15.8.1
         version: 15.8.1
@@ -555,8 +559,8 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.2.10)(react@19.2.8)(supports-color@8.1.1)
       react-router:
-        specifier: 8.3.0
-        version: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 8.5.1
+        version: 8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-shiki:
         specifier: 'catalog:'
         version: 0.8.0(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@8.1.1)
@@ -686,7 +690,7 @@ importers:
         version: 1.0.9
       '@vitejs/plugin-react':
         specifier: ^6.2.1
-        version: 6.2.1(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 6.2.1(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
       '@vitest/ui':
         specifier: 4.1.12
         version: 4.1.12(@vitest/coverage-v8@4.1.12)(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vitest@4.1.12)
@@ -719,13 +723,13 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^8.3.8
-        version: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+        version: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
       vite-plugin-svgr:
         specifier: ^4.5.0
-        version: 4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
 
   packages/doceditor:
     dependencies:
@@ -737,7 +741,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       '@onlyoffice/doceditor-types':
         specifier: ^10.0.1
         version: 10.0.1
@@ -858,7 +862,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
 
   packages/login:
     dependencies:
@@ -870,7 +874,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -902,8 +906,8 @@ importers:
         specifier: 15.7.4
         version: 15.7.4(i18next@25.10.10(typescript@5.9.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.9.3)
       react-router:
-        specifier: 8.3.0
-        version: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 8.5.1
+        version: 8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-toastify:
         specifier: 10.0.6
         version: 10.0.6(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -991,7 +995,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       axios:
         specifier: '>=1.15.2'
         version: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -1157,10 +1161,10 @@ importers:
         version: 3.5.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
       '@onlyoffice/ai-chat':
         specifier: file:../../onlyoffice-ai-chat-1.1.0-release.2.tgz
-        version: file:onlyoffice-ai-chat-1.1.0-release.2.tgz(3a241aa1a834bc61dbec034c7bf38b9b)
+        version: file:onlyoffice-ai-chat-1.1.0-release.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       '@radix-ui/react-dialog':
         specifier: 'catalog:'
         version: 1.3.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1253,7 +1257,7 @@ importers:
         version: 16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.58.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.79.6)
       openai:
         specifier: 'catalog:'
-        version: 5.23.2(ws@8.22.0)(zod@4.6.7)
+        version: 5.23.2(ws@8.23.2)(zod@4.6.7)
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -1276,8 +1280,8 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.2.10)(react@19.2.8)(supports-color@8.1.1)
       react-router:
-        specifier: 8.3.0
-        version: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 8.5.1
+        version: 8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-shiki:
         specifier: 'catalog:'
         version: 0.8.0(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@8.1.1)
@@ -1407,7 +1411,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
 
   packages/shared:
     dependencies:
@@ -1431,7 +1435,7 @@ importers:
         version: 2.4.0
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)
+        version: file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)
       '@react-spring/web':
         specifier: 9.7.5
         version: 9.7.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1514,8 +1518,8 @@ importers:
         specifier: 15.7.4
         version: 15.7.4(i18next@25.10.10(typescript@5.9.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.9.3)
       react-router:
-        specifier: 8.3.0
-        version: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 8.5.1
+        version: 8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-svg:
         specifier: 16.4.2
         version: 16.4.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1548,7 +1552,7 @@ importers:
         version: 3.1.0
       vite-plugin-svgr:
         specifier: ^4.5.0
-        version: 4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
       windows-iana:
         specifier: 5.1.0
         version: 5.1.0
@@ -1594,7 +1598,7 @@ importers:
         version: 1.58.1
       '@storybook/addon-docs':
         specifier: 10.2.8
-        version: 10.2.8(@types/react@19.2.10)(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))
+        version: 10.2.8(@types/react@19.2.10)(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))
       '@storybook/react':
         specifier: ^10.6.5
         version: 10.6.5(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(supports-color@8.1.1)(typescript@5.9.3)
@@ -1699,7 +1703,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
 
 packages:
 
@@ -3728,7 +3732,7 @@ packages:
       react-dom: 19.2.8
       react-i18next: ^15.7.3
       react-markdown: ^10.1.0
-      react-router: 8.3.0
+      react-router: 8.5.1
       react-syntax-highlighter: ^16.1.1
       rehype-katex: ^7.0.1
       rehype-raw: ^7.0.0
@@ -4868,6 +4872,9 @@ packages:
     peerDependencies:
       react: 19.2.8
       react-dom: 19.2.8
+
+  '@remix-run/route-pattern@0.22.1':
+    resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -6320,12 +6327,12 @@ packages:
   cross-fetch@3.1.8:
     resolution: {integrity: sha512-cvA+JwZoU0Xq+h6WkMvAUqPEYy92Obet6UdKLfW60qn99ftItKjB5T+BkyWOFWe2pUyfQ+IJHmpOTznqk1M6Kg==}
 
-  cross-spawn@6.0.6:
-    resolution: {integrity: sha512-VqCUuhcd1iB+dsv8gxPttb5iZh/D0iubSP21g36KXdEuf6I5JiioesUVjpCdHV9MZRUfVFlvwtIUyPfxo5trtw==}
+  cross-spawn@6.0.10:
+    resolution: {integrity: sha512-mnRI2snHxN8nPvnqtsrVOngbIkcUnyary9aVcA7+tlvMDPRMo0Uo5zqrQl6AvuIdzlbiXGyOTvQ+meGTYaTi4A==}
     engines: {node: '>=4.8'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crypto-js@4.2.0:
@@ -8245,7 +8252,7 @@ packages:
     resolution: {integrity: sha512-MQBzmTulj+MM5O8SKEk/gL8a7s5mktS9zUtAkU257WjvobGc9nKcBuVwjyEEcb9SI8a8Y2G/mzn3vm9n1Jlleg==}
     hasBin: true
     peerDependencies:
-      ws: '>=8.21.0'
+      ws: ^8.23.0
       zod: ^3.23.8
     peerDependenciesMeta:
       ws:
@@ -8800,13 +8807,19 @@ packages:
       '@types/react':
         optional: true
 
-  react-router@8.3.0:
-    resolution: {integrity: sha512-qyPMvW83jGIct3yiieisxdk9M745anqhpIMKN5m1t6yBMfgVPpt77aHOqs5fUlEJRMCGffg9BaQLH9oPVOL7xQ==}
+  react-router@8.5.1:
+    resolution: {integrity: sha512-5u1eQ46QjuXjNfEnLwzrnou1Bm5dquO3xjVYkkMYCudtkicD2AQHtx+fvXzPATtPJx8TW6DR1x1TDRqsfHyZBw==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
+      '@types/react': 19.2.10
+      '@types/react-dom': 19.2.3
       react: 19.2.8
       react-dom: 19.2.8
     peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
       react-dom:
         optional: true
 
@@ -9162,8 +9175,8 @@ packages:
     resolution: {integrity: sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ==}
     engines: {node: '>= 18'}
 
-  serialize-javascript@7.1.2:
-    resolution: {integrity: sha512-GL2BWwVa6JydKO6l/ljVgjAZF4QJ3S7dWDWi53s5GZT8PJzD2fNxi67HANQGKAqPrwEpL5ba7gUBGi0Ls/sEoQ==}
+  serialize-javascript@7.1.5:
+    resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
   serve-handler@6.1.6:
@@ -9498,13 +9511,8 @@ packages:
       uglify-js:
         optional: true
 
-  terser@5.46.0:
-    resolution: {integrity: sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==}
-    engines: {node: '>=10'}
-    hasBin: true
-
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -9833,7 +9841,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: ^5.51.3
       tsx: ^4.8.1
       yaml: ^2.8.3
     peerDependenciesMeta:
@@ -9958,13 +9966,13 @@ packages:
       webpack-cli:
         optional: true
 
-  websocket-driver@0.7.5:
-    resolution: {integrity: sha512-ZL2+3c7kMBdIRCMz6l8jQMHyGVxj+UL+xVk74Ombiciboca8rHa15L86B19E5oh1pL9Ii/uj54gtsIrZGMo6zA==}
-    engines: {node: '>=0.8.0'}
+  websocket-driver@0.8.3:
+    resolution: {integrity: sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==}
+    engines: {node: '>=0.10.0'}
 
-  websocket-extensions@0.1.4:
-    resolution: {integrity: sha512-OqedPIGOfsDlo31UNwYbCFMSaO9m9G/0faIHj5/dZFDMFqPTcx6UwqyOy3COEaEOg/9VsGIpdqn62W5KhoKSpg==}
-    engines: {node: '>=0.8.0'}
+  websocket-extensions@0.3.0:
+    resolution: {integrity: sha512-BPYQfFy0QTIibncavBZWTnHn1SpJzq1f+2u6qPN6SnoaTwKNV5U/PKhgddcmGdPZuPnXXw41AYi0u8BqOkbEbA==}
+    engines: {node: '>=0.10.0'}
 
   whatwg-mimetype@4.0.0:
     resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
@@ -10050,8 +10058,20 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.22.0:
-    resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+  ws@7.5.15:
+    resolution: {integrity: sha512-BJnqpJuX9+Jc4vWQXoqKT7rjr5k5kc6PfFjtc8MeMgZGRaEBVcMwOpXqh5JIfSnm27PDlllxHggyUvB8CSMM1g==}
+    engines: {node: '>=8.3.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: ^5.0.2
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -11930,7 +11950,7 @@ snapshots:
       google-auth-library: 10.9.1(supports-color@8.1.1)
       p-retry: 4.6.2
       protobufjs: 8.8.0
-      ws: 8.22.0
+      ws: 8.23.2
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@4.6.7)
     transitivePeerDependencies:
@@ -12201,7 +12221,7 @@ snapshots:
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@4.6.7)
       '@opentelemetry/semantic-conventions': 1.45.0
-      ws: 8.22.0
+      ws: 8.23.2
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
@@ -12219,7 +12239,7 @@ snapshots:
       ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       express: 5.3.0(supports-color@8.1.1)
@@ -12362,7 +12382,7 @@ snapshots:
   '@nx/nx-win32-x64-msvc@23.2.1':
     optional: true
 
-  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.2.tgz(3a241aa1a834bc61dbec034c7bf38b9b)':
+  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)':
     dependencies:
       '@assistant-ui/react': 0.15.38(@opentelemetry/api@1.10.0)(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
       assistant-stream: 0.3.59
@@ -12390,7 +12410,7 @@ snapshots:
       framer-motion: 12.43.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       i18next: 25.10.10(typescript@5.9.3)
       katex: 0.17.0
-      openai: 5.23.2(ws@8.22.0)(zod@4.6.7)
+      openai: 5.23.2(ws@8.23.2)(zod@4.6.7)
       react-i18next: 15.7.4(i18next@25.10.10(typescript@5.9.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.9.3)
       react-markdown: 10.1.0(@types/react@19.2.10)(react@19.2.8)(supports-color@8.1.1)
       react-shiki: 0.8.0(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@8.1.1)
@@ -12402,7 +12422,7 @@ snapshots:
       tailwind-merge: 3.7.1
       zustand: 5.1.0(@types/react@19.2.10)(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
 
-  '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz(eba477e36e3dc83dfb38668e1cfd9525)':
+  '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz(1353b59f786e43e9b8e5091acdbb3917)':
     dependencies:
       '@floating-ui/dom': 1.6.13
       '@onlyoffice/docspace-api-sdk': 3.7.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -12441,7 +12461,7 @@ snapshots:
       xss: 1.0.15
       zoom-level: 2.5.0
     optionalDependencies:
-      '@onlyoffice/ai-chat': file:onlyoffice-ai-chat-1.1.0-release.2.tgz(3a241aa1a834bc61dbec034c7bf38b9b)
+      '@onlyoffice/ai-chat': file:onlyoffice-ai-chat-1.1.0-release.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/doceditor-types': 10.0.1
       '@onlyoffice/document-editor-react': 2.3.0(@onlyoffice/doceditor-types@10.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@react-spring/web': 9.7.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -12453,7 +12473,7 @@ snapshots:
       mobx: 6.16.1
       mobx-react: 9.2.2(mobx@6.16.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-markdown: 10.1.0(@types/react@19.2.10)(react@19.2.8)(supports-color@8.1.1)
-      react-router: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react-router: 8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-syntax-highlighter: 16.1.2(react@19.2.8)
       rehype-katex: 7.0.1
       rehype-raw: 7.0.0
@@ -13484,6 +13504,8 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@remix-run/route-pattern@0.22.1': {}
+
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
 
@@ -13767,10 +13789,10 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-docs@10.2.8(@types/react@19.2.10)(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))':
+  '@storybook/addon-docs@10.2.8(@types/react@19.2.10)(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.2.10)(react@19.2.8)
-      '@storybook/csf-plugin': 10.2.8(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))
+      '@storybook/csf-plugin': 10.2.8(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))
       '@storybook/icons': 2.1.0(react@19.2.8)
       '@storybook/react-dom-shim': 10.2.8(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))
       react: 19.2.8
@@ -13784,13 +13806,13 @@ snapshots:
       - vite
       - webpack
 
-  '@storybook/csf-plugin@10.2.8(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))':
+  '@storybook/csf-plugin@10.2.8(esbuild@0.28.2)(storybook@10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))(webpack@5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0))':
     dependencies:
       storybook: 10.6.5(@types/react@19.2.10)(prettier@3.9.10)(react@19.2.8)
       unplugin: 2.3.11
     optionalDependencies:
       esbuild: 0.28.2
-      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
       webpack: 5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0)
 
   '@storybook/global@5.0.0': {}
@@ -14278,10 +14300,10 @@ snapshots:
       '@use-gesture/core': 10.3.1
       react: 19.2.8
 
-  '@vitejs/plugin-react@6.2.1(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.2.1(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
     optionalDependencies:
       babel-plugin-react-compiler: 1.0.0
 
@@ -14297,7 +14319,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@vitest/ui'
       - msw
@@ -14319,14 +14341,14 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))':
+  '@vitest/mocker@4.1.12(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
       msw: 2.15.0(@types/node@26.6.12)(typescript@5.9.3)
-      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/pretty-format@3.2.4':
     dependencies:
@@ -14363,7 +14385,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@vitest/coverage-v8'
       - msw
@@ -15002,13 +15024,13 @@ snapshots:
   cross-env@10.1.0:
     dependencies:
       '@epic-web/invariant': 1.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
 
   cross-fetch@3.1.8:
     dependencies:
       node-fetch: 3.3.2
 
-  cross-spawn@6.0.6:
+  cross-spawn@6.0.10:
     dependencies:
       nice-try: 1.0.5
       path-key: 2.0.1
@@ -15016,7 +15038,7 @@ snapshots:
       shebang-command: 1.2.0
       which: 1.3.1
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -15039,7 +15061,7 @@ snapshots:
       jest-worker: 30.5.1
       postcss: 8.5.28
       schema-utils: 4.5.0
-      serialize-javascript: 7.1.2
+      serialize-javascript: 7.1.5
       webpack: 5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0)
     optionalDependencies:
       csso: 5.0.5
@@ -15380,7 +15402,7 @@ snapshots:
       '@socket.io/component-emitter': 3.1.2
       debug: 4.4.3(supports-color@8.1.1)
       engine.io-parser: 5.2.3
-      ws: 8.22.0
+      ws: 8.23.2
       xmlhttprequest-ssl: 2.1.2
     transitivePeerDependencies:
       - bufferutil
@@ -15498,7 +15520,7 @@ snapshots:
 
   execa@1.0.0:
     dependencies:
-      cross-spawn: 6.0.6
+      cross-spawn: 6.0.10
       get-stream: 4.1.0
       is-stream: 1.1.0
       npm-run-path: 2.0.2
@@ -15508,7 +15530,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -15605,7 +15627,7 @@ snapshots:
 
   faye-websocket@0.11.4:
     dependencies:
-      websocket-driver: 0.7.5
+      websocket-driver: 0.8.3
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -16272,7 +16294,7 @@ snapshots:
       webidl-conversions: 8.0.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 15.1.0
-      ws: 8.22.0
+      ws: 8.23.2
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -16975,7 +16997,7 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.5.0
-      terser: 5.51.2
+      terser: 5.51.4
       webpack: 5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0)
     optionalDependencies:
       cssnano: 7.1.9(postcss@8.5.28)
@@ -17344,9 +17366,9 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  openai@5.23.2(ws@8.22.0)(zod@4.6.7):
+  openai@5.23.2(ws@8.23.2)(zod@4.6.7):
     optionalDependencies:
-      ws: 8.22.0
+      ws: 8.23.2
       zod: 4.6.7
 
   opener@1.5.2: {}
@@ -17992,11 +18014,14 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.10
 
-  react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+  react-router@8.5.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
+      '@remix-run/route-pattern': 0.22.1
       cookie-es: 3.1.1
       react: 19.2.8
     optionalDependencies:
+      '@types/react': 19.2.10
+      '@types/react-dom': 19.2.3(@types/react@19.2.10)
       react-dom: 19.2.8(react@19.2.8)
 
   react-shiki@0.8.0(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@8.1.1):
@@ -18420,7 +18445,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  serialize-javascript@7.1.2: {}
+  serialize-javascript@7.1.5: {}
 
   serve-handler@6.1.6:
     dependencies:
@@ -18648,7 +18673,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.5
       use-sync-external-store: 1.7.0(react@19.2.8)
-      ws: 8.22.0
+      ws: 8.23.2
     optionalDependencies:
       '@types/react': 19.2.10
       prettier: 3.9.10
@@ -18820,20 +18845,13 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.5.0
-      serialize-javascript: 7.1.2
-      terser: 5.46.0
+      serialize-javascript: 7.1.5
+      terser: 5.51.4
       webpack: 5.111.1(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.12))(svgo@4.1.0)
     optionalDependencies:
       esbuild: 0.28.2
 
-  terser@5.46.0:
-    dependencies:
-      '@jridgewell/source-map': 0.3.11
-      acorn: 8.18.0
-      commander: 2.20.3
-      source-map-support: 0.5.21
-
-  terser@5.51.2:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.18.0
@@ -19117,18 +19135,18 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite-plugin-svgr@4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)):
+  vite-plugin-svgr@4.5.0(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.4.0
       '@svgr/core': 8.1.0(supports-color@8.1.1)(typescript@5.9.3)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
-      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - rollup
       - supports-color
       - typescript
 
-  vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1):
+  vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -19140,13 +19158,13 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       sass: 1.79.6
-      terser: 5.46.0
+      terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)):
+  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@27.4.0(@noble/hashes@2.4.0)(supports-color@8.1.1))(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@26.6.12)(typescript@5.9.3))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -19163,7 +19181,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.46.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.79.6)(terser@5.51.4)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
@@ -19212,7 +19230,7 @@ snapshots:
       opener: 1.5.2
       picocolors: 1.1.1
       sirv: 2.0.4
-      ws: 8.22.0
+      ws: 7.5.15
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -19258,13 +19276,13 @@ snapshots:
       - svgo
       - uglify-js
 
-  websocket-driver@0.7.5:
+  websocket-driver@0.8.3:
     dependencies:
       http-parser-js: 0.5.10
       safe-buffer: 5.2.1
-      websocket-extensions: 0.1.4
+      websocket-extensions: 0.3.0
 
-  websocket-extensions@0.1.4: {}
+  websocket-extensions@0.3.0: {}
 
   whatwg-mimetype@4.0.0: {}
 
@@ -19371,7 +19389,9 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.22.0: {}
+  ws@7.5.15: {}
+
+  ws@8.23.2: {}
 
   wsl-utils@0.1.0:
     dependencies:

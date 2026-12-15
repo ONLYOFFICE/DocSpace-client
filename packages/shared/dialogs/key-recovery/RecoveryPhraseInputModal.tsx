@@ -74,11 +74,21 @@ type RecoveryPhraseInputModalProps = {
   onCancel: () => void;
   error?: string | null;
   isLoading?: boolean;
+  title?: string;
+  hint?: string;
 };
 
 export const RecoveryPhraseInputModal: React.FC<
   RecoveryPhraseInputModalProps
-> = ({ visible, onSubmit, onCancel, error: externalError, isLoading = false }) => {
+> = ({
+  visible,
+  onSubmit,
+  onCancel,
+  error: externalError,
+  isLoading = false,
+  title,
+  hint,
+}) => {
   const { t, ready } = useTranslation(["Common"]);
   const titleId = useId();
   const hintId = useId();
@@ -174,14 +184,14 @@ export const RecoveryPhraseInputModal: React.FC<
         autoMaxHeight
       >
         <ModalDialog.Header>
-          <span id={titleId}>{t("Common:RecoverTitle")}</span>
+          <span id={titleId}>{title ?? t("Common:RecoverTitle")}</span>
         </ModalDialog.Header>
 
         <ModalDialog.Body>
           <div className={styles.container}>
             <div id={hintId}>
               <Text className={styles.description}>
-                {t("Common:RecoveryPhraseInputHint")}
+                {hint ?? t("Common:RecoveryPhraseInputHint")}
               </Text>
             </div>
 

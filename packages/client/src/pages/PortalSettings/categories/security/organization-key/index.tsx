@@ -44,11 +44,13 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
+import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore, userStore } = useStores();
-  const fingerprint = filesSettingsStore.activeRecoveryKey?.fingerprint;
+  const { activeRecoveryKey } = filesSettingsStore;
+  const fingerprint = activeRecoveryKey?.fingerprint;
   const isRecoveryAdmin = !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
   const isOwner = !!userStore.user?.isOwner;
 
@@ -77,8 +79,11 @@ const OrganizationKey = () => {
           scale={false}
         />
       ) : null}
-      {fingerprint && (isOwner || isRecoveryAdmin) ? (
-        <OrganizationKeyAdmins canEdit={isOwner} />
+      {activeRecoveryKey && (isOwner || isRecoveryAdmin) ? (
+        <>
+          <OrganizationKeyCheck published={activeRecoveryKey} />
+          <OrganizationKeyAdmins canEdit={isOwner} />
+        </>
       ) : null}
     </div>
   );

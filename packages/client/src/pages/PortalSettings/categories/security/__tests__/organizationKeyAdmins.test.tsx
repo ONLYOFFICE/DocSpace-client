@@ -94,7 +94,9 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     const list = await screen.findByTestId("organization_key_admins");
     expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
     expect(within(list).queryByRole("button")).toBeNull();
-    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Common:OrganizationKeyCheckSecret",
+    ]);
   });
 
   it("Administrator outside the list", () => {

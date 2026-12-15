@@ -186,3 +186,93 @@ describe("UsersStore - account menu by status", () => {
     ).not.toContain("reassign-data");
   });
 });
+
+const optionsWithFilesSettings = (
+  viewer: TViewer,
+  filesSettingsStore: unknown,
+  isMySelf = false,
+) => {
+  const userStore = { user: { id: "me", ...viewer } };
+  const store = new UsersStore(
+    ...([
+      {},
+      userStore,
+      {},
+      {},
+      new AccessRightsStore(
+        {} as unknown as ConstructorParameters<typeof AccessRightsStore>[0],
+        {} as unknown as ConstructorParameters<typeof AccessRightsStore>[1],
+        userStore as unknown as ConstructorParameters<
+          typeof AccessRightsStore
+        >[2],
+      ),
+      {},
+      {},
+      {},
+      { filesSettingsStore },
+      {},
+      {},
+    ] as unknown as TStoreArgs),
+  );
+
+  return (
+    store.getUserContextOptions(
+      isMySelf,
+      false,
+      false,
+      false,
+      "active",
+      EmployeeType.User,
+      EmployeeStatus.Active,
+      false,
+    ) ?? []
+  );
+};
+
+const withKey = (isRecoveryAdmin: boolean) => ({
+  activeRecoveryKey: { id: "rk", publicKey: "pub", fingerprint: "a1b2" },
+  recoveryKey: { id: "rk", state: "active", publicKey: "pub", isRecoveryAdmin },
+});
+
+describe("A recovery administrator starts a recovery from the accounts list", () => {
+  it("Recovery administrator", () => {
+    expect(optionsWithFilesSettings(admin, withKey(true))).toContain(
+      "restore-access",
+    );
+    expect(optionsWithFilesSettings(admin, withKey(true), true)).not.toContain(
+      "restore-access",
+    );
+  });
+
+  it("Administrator outside the list", () => {
+    expect(optionsWithFilesSettings(admin, withKey(false))).not.toContain(
+      "restore-access",
+    );
+  });
+
+  it("No request", () => {
+    const open = vi.spyOn(XMLHttpRequest.prototype, "open");
+    const fetch = vi.spyOn(globalThis, "fetch");
+
+    optionsWithFilesSettings(owner, withKey(true));
+    optionsWithFilesSettings(admin, { activeRecoveryKey: null });
+
+    expect(open).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+    open.mockRestore();
+    fetch.mockRestore();
+  });
+});
+
+describe("Nothing changes on a portal without a recovery key", () => {
+  it("Accounts list without a recovery key", () => {
+    for (const viewer of [owner, admin]) {
+      expect(
+        optionsWithFilesSettings(viewer, {
+          activeRecoveryKey: null,
+          recoveryKey: undefined,
+        }),
+      ).toEqual(optionsFor(viewer, {}));
+    }
+  });
+});

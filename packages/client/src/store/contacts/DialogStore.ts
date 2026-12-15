@@ -62,6 +62,8 @@ class DialogStore {
 
   removeGuestDialogVisible = false;
 
+  restoreAccessDialogVisible = false;
+
   constructor() {
     makeAutoObservable(this);
   }
@@ -116,6 +118,10 @@ class DialogStore {
     this.removeGuestDialogVisible = visible;
   };
 
+  setRestoreAccessDialogVisible = (visible: boolean) => {
+    this.restoreAccessDialogVisible = visible;
+  };
+
   closeDialogs = () => {
     this.setDialogData({});
 
@@ -128,6 +134,7 @@ class DialogStore {
     this.setChangeEmailVisible(false);
     this.setDeleteGroupDialogVisible(false);
     this.setRemoveGuestDialogVisible(false);
+    this.setRestoreAccessDialogVisible(false);
   };
 }
 

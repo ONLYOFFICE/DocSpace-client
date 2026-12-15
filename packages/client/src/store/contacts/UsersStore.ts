@@ -711,6 +711,14 @@ class UsersStore {
     this.setUsers(updatedUsers);
   };
 
+  get isRecoveryAdmin() {
+    const filesSettings = this.filesStore?.filesSettingsStore;
+    return (
+      !!filesSettings?.activeRecoveryKey &&
+      !!filesSettings.recoveryKey?.isRecoveryAdmin
+    );
+  }
+
   getUserContextOptions = (
     isMySelf: boolean,
     isUserSSO: boolean,
@@ -787,6 +795,12 @@ class UsersStore {
           options.push("change-type");
           options.push("separator-2");
           options.push("remove-guest");
+        }
+
+        // Spec: private-rooms/key-management, "A recovery administrator starts a recovery from the accounts list"
+        if (!isMySelf && this.isRecoveryAdmin) {
+          options.push("separator-4");
+          options.push("restore-access");
         }
 
         break;

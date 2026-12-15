@@ -179,6 +179,8 @@ class ContactsConextOptionsStore {
           return { key: option, isSeparator: true };
         case "separator-3":
           return { key: option, isSeparator: true };
+        case "separator-4":
+          return { key: option, isSeparator: true };
 
         case "profile":
           return {
@@ -290,6 +292,14 @@ class ContactsConextOptionsStore {
                 label: t("LblInviteAgain"),
                 onClick: () => onInviteAgainClick(item, t),
               };
+        case "restore-access":
+          return {
+            id: "option_restore-access",
+            key: option,
+            icon: RestoreAuthReactSvgUrl,
+            label: t("Common:RestoreAccess"),
+            onClick: () => this.toggleRestoreAccessDialog(item),
+          };
         case "reset-auth":
           return {
             id: "option_reset-auth",
@@ -568,6 +578,13 @@ class ContactsConextOptionsStore {
     const { setChangeNameVisible } = this.targetUserStore;
 
     setChangeNameVisible(true);
+  };
+
+  toggleRestoreAccessDialog = (item: TItem) => {
+    const { setDialogData, setRestoreAccessDialogVisible } = this.dialogStore;
+
+    setDialogData(item);
+    setRestoreAccessDialogVisible(true);
   };
 
   toggleChangeEmailDialog = (item: TItem) => {

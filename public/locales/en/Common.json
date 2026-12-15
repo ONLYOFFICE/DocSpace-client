@@ -2284,6 +2284,7 @@
   "ResetKnowledgeDescription": "This action will remove the configured API key and disable document indexing for the knowledge base. Adding new documents to the knowledge base and working with them will be unavailable until a new key is provided.",
   "ResetSettings": "Reset settings",
   "Restore": "Restore",
+  "RestoreAccess": "Restore access",
   "RestoreAll": "Restore all",
   "RestoreAllRooms": "Are you sure you want to restore all rooms?",
   "RestoreBackup": "Restore",

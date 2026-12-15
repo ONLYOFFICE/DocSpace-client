@@ -240,7 +240,9 @@ the check of the owner and before the check of the key; since
 `1ac148115b` a replacement is refused only while a file the summary counts
 holds a wrap for the current key, and the wraps left under the current id
 are deleted with the replacement. The client reads no summary, so neither
-changes its behaviour.
+changes its behaviour. Since `f236aae45a` the key set of a room names each
+link once, as the mock already does, so the client's merge of member and
+link entries names no recipient twice.
 
 ## Goals / Non-Goals
 

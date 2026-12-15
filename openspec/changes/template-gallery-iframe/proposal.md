@@ -14,7 +14,8 @@ over an emulated API that no longer has an owner, and every catalog feature has 
 - **BREAKING** The Template gallery dialog SHALL show the catalog page of the templates site in an iframe instead of
   the client's own tabs, search, filter panel and tiles. Its address is the gallery address the portal settings
   already give (`formGallery.domain`); the page language is the portal culture (`?locale=`), and opened from the
-  Forms section it opens on the PDF tab (`?type=pdf`).
+  Forms section it opens on the PDF tab (`?type=pdf`). The client names itself as the frame's host
+  (`?host=docspace`), so a portal opened inside ONLYOFFICE Desktop gets the pick as a message, not as a Desktop tab.
 - Picking a template in the frame (`openTemplate` message with the template's catalog `id` and `ext`) SHALL go
   through the existing create flow: the name dialog and `createFile` with `formId` in a folder, or the form space
   dialog from the Forms section, which creates the form only after the room exists.
@@ -78,8 +79,9 @@ the entry gone the requirement still holds and is left to the private-rooms work
 - A template of another type picked in the frame opened from the Forms section, where only PDF forms can be used
   (the frame keeps all type tabs; `?type=pdf` only opens on the PDF tab). The design proposes a toast with a new key;
   the wording is the owner's call.
-- The frame's own theme parameter and a host flag that keeps Desktop's native opening off when DocSpace itself runs
-  inside Desktop are out of this change; asking the templates team for them is the owner's call.
+- The frame's own theme parameter is out of this change; asking the templates team for it is the owner's call. The
+  host flag is in: Desktop's source (`desktop-sdk` `ae6cf2a`) gives every frame `AscDesktopEditor.openTemplate`
+  without checking the frame, so without it a portal inside Desktop would open a Desktop tab and create nothing.
 
 ## Out of scope
 

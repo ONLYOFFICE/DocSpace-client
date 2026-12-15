@@ -132,6 +132,7 @@ test.describe("Template gallery in a folder", () => {
     expect(src.origin).toBe(TEMPLATE_CATALOG_ORIGIN);
     expect(src.searchParams.get("locale")).toMatch(/^en/);
     expect(src.searchParams.get("type")).toBeNull();
+    expect(src.searchParams.get("host")).toBe("docspace");
   });
 
   test("Template in a folder", async ({ page, baseUrl }) => {

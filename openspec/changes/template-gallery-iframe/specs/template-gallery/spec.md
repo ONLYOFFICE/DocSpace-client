@@ -23,7 +23,8 @@ the catalog on its PDF templates. Without a gallery address in the portal settin
 
 Choosing a template in the catalog SHALL ask for the name of a new file of its type in the folder the gallery was
 opened from and then open it in the editor. Opened from the Forms section, it SHALL open the dialog of a form space
-built around the template and create nothing before it is confirmed.
+built around the template and create nothing before it is confirmed. The same SHALL hold when the portal runs inside
+ONLYOFFICE Desktop: the template SHALL NOT open in a Desktop tab of its own.
 
 #### Scenario: Template in a folder
 
@@ -34,6 +35,11 @@ built around the template and create nothing before it is confirmed.
 
 - **WHEN** a user picks a PDF template in the gallery opened from the Forms section
 - **THEN** the form space dialog opens and no file is created
+
+#### Scenario: Portal inside ONLYOFFICE Desktop
+
+- **WHEN** a user of the portal opened in ONLYOFFICE Desktop picks a template in the gallery opened in a folder
+- **THEN** the name dialog opens and no Desktop tab opens with the template
 
 ## ADDED Requirements
 

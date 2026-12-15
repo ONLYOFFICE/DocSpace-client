@@ -72,6 +72,7 @@ export const getCatalogUrl = (
 
   url.searchParams.set("locale", locale);
   if (isFormsOnly) url.searchParams.set("type", "pdf");
+  url.searchParams.set("host", "docspace");
 
   return url.toString();
 };

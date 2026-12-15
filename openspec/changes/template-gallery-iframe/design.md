@@ -54,8 +54,7 @@ longer ships that library build, so this design does not follow them.
 - Everything the old gallery UI alone needed is deleted, not left dormant.
 
 **Non-Goals:**
-- A dark catalog, Esc from inside the frame, or keeping Desktop's native opening off when DocSpace runs inside
-  Desktop: each needs the catalog page to change.
+- A dark catalog or Esc from inside the frame: each needs the catalog page to change.
 - Any server or Document Server change.
 
 ## Decisions
@@ -69,6 +68,12 @@ configuration) would break test stands and installations without a gallery; a ne
 would need a server change for no gain. The script embed of the stashes is gone from the catalog's build.
 
 The language is the client's i18n language (the user's interface language), passed as is; the frame normalises it.
+
+Every `src` also carries `&host=docspace`. Desktop's CEF injects `AscDesktopEditor` into every frame, the catalog
+inside a portal tab included, and its `openTemplate` is open to any frame (`desktop-sdk` `ae6cf2a`:
+`client_renderer_wrapper.cpp` `OnContextCreated`, `plugin_permissions.h`, `cefview.cpp` `open_template`). The
+catalog would then open the template as a Desktop tab and post nothing. With the patch to the catalog, a named host
+turns its Desktop mode off, so the pick comes as a message in Desktop as in a browser.
 
 ### 2. A small message contract, checked twice
 
@@ -127,9 +132,9 @@ before a navigation). `getTemplateGalleryAvailable` and `createFile` stay in `pa
 - [The catalog patch is not merged] → the frame shows the catalog but every pick is dropped. Mitigation: the
   change does not ship before the site sends `id` and `ext`; the E2E stub frame sends them, so the client side is
   tested independently.
-- [DocSpace inside ONLYOFFICE Desktop] → if Desktop injects `AscDesktopEditor` into the nested frame, the catalog
-  opens the template natively in a Desktop tab and posts nothing. Unverified; check on a Desktop build before
-  release and ask the templates team for a host flag if it happens.
+- [DocSpace inside ONLYOFFICE Desktop] → Desktop injects `AscDesktopEditor` into the nested frame (read in its
+  source, not run). Mitigation: `&host=docspace` and the catalog patch that honours it; check on a Desktop build
+  before release.
 - [CSP not updated on an installation] → the frame is blocked, no `ready` arrives and the network error screen
   shows after 15 s. Mitigation: the buildtools change ships with the release; the error screen at least names the
   failure.
@@ -138,7 +143,8 @@ before a navigation). `getTemplateGalleryAvailable` and `createFile` stay in `pa
 
 ## Migration Plan
 
-1. Merge the catalog patch (`id`, `ext` in `openTemplate`) on the templates site and deploy it.
+1. Merge the catalog patch (`id`, `ext` in `openTemplate`; no Desktop mode under `?host=`) on the templates site
+   and deploy it.
 2. buildtools: add `"frame": ["templates.onlyoffice.com"]` to `csp.oform` (and the test stand host where it
    differs).
 3. Ship the client. Rollback: revert the client change; the server and the catalog stay compatible with the old

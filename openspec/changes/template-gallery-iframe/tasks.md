@@ -29,6 +29,10 @@
 - [x] 2.4 Add `FormGallery:OnlyPdfFormTemplates` to the `en` locale only, run the `translate-comments` skill for its
   `.meta` comment (ask before translating it into other languages), and verify with
   `cd common/tests && npx vitest run test/locales.test.js`.
+- [x] 2.5 Add `&host=docspace` to every catalog `src` (design decision 1, DocSpace inside Desktop) and add `host`
+  handling to the local catalog patch (`index.html` sets no Desktop mode under `?host=`, `bridge.ts` opens natively
+  only in Desktop mode); verify with the URL assertions of `TemplateGallery.test.tsx` and of
+  `template-gallery.spec.ts` "Opening the gallery".
 
 ## 3. Create flow on the new pick
 
@@ -101,8 +105,8 @@
 
 ## Workflow follow-up
 
-- Deliver the catalog patch (`id`, `ext` in `openTemplate`) to the templates team; the client does not ship before
-  it is deployed.
+- Deliver the catalog patch (`id`, `ext` in `openTemplate`; no Desktop mode under `?host=`) to the templates team;
+  the client does not ship before it is deployed.
 - On a portal that serves the CSP header (Docker or a stand) with the buildtools branch, check that
   `templates.onlyoffice.com` is under `frame-src` and the gallery frame loads.
 - Check DocSpace opened inside ONLYOFFICE Desktop: a pick must create the file in the portal, not open a Desktop tab.

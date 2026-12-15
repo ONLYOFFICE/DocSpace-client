@@ -118,13 +118,19 @@ describe("TemplateGallery", () => {
   it("shows the catalog of the gallery address in the user's language", async () => {
     await renderGallery();
 
-    expect(getFrame()).toHaveAttribute("src", `${DOMAIN}/?locale=de`);
+    expect(getFrame()).toHaveAttribute(
+      "src",
+      `${DOMAIN}/?locale=de&host=docspace`,
+    );
   });
 
   it("Forms section", async () => {
     await renderGallery({ isFormRoomRoot: true });
 
-    expect(getFrame()).toHaveAttribute("src", `${DOMAIN}/?locale=de&type=pdf`);
+    expect(getFrame()).toHaveAttribute(
+      "src",
+      `${DOMAIN}/?locale=de&type=pdf&host=docspace`,
+    );
   });
 
   it("Template in a folder", async () => {

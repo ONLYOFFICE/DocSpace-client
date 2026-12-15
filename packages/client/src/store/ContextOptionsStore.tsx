@@ -1130,9 +1130,6 @@ class ContextOptionsStore {
 
     this.oformsStore.setCreateRoomFromTemplate(fromFormsRoot);
     this.oformsStore.setTemplateGalleryVisible(true);
-    // the original .js passed a possibly-null selected folder
-    // id through unchecked — the non-null assertion keeps that behavior.
-    this.oformsStore.setOformFromFolderId(this.selectedFolderStore.id!);
   };
 
   // TODO: add privacy room check for files

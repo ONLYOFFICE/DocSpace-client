@@ -32,7 +32,7 @@
 
 ## 3. Create flow on the new pick
 
-- [ ] 3.1 Read `{id, title, ext}` in `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl` (`actions.helpers.tsx`),
+- [x] 3.1 Read `{id, title, ext}` in `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl` (`actions.helpers.tsx`),
   `CreateEvent.js` (`createFile(..., formId)` and the `/doceditor/create?formId=` URL) and
   `CreateEditRoomStore.createFormFromTemplate`; update `ContextOptionsStore.actions3/5/7.test.ts`,
   `testHarness.ts`, `CreateEvent.test.tsx` and `CreateEditRoomStore.formTemplate.test.ts`; verify with

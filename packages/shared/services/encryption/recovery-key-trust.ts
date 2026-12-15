@@ -223,6 +223,20 @@ export function onRecoveryKeySettingsStale(listener: () => void) {
 function announceSettingsStale() {
   Array.from(settingsStaleListeners).forEach((listener) => listener());
 }
+
+/**
+ * A file-key write named the recovery key among the recipients it skipped:
+ * the settings may carry another key, so the page reads them again.
+ */
+// Spec: encryption-core, "A replaced recovery key stops being active at once"
+export function noteRecoveryKeySkipped(
+  skippedUserIds: ReadonlyArray<string | number> | undefined,
+  keyId: string,
+): boolean {
+  const skipped = (skippedUserIds ?? []).some((id) => sameKeyId(String(id), keyId));
+  if (skipped) announceSettingsStale();
+  return skipped;
+}
 // The record opened for a changed key, kept for its acceptance.
 let openedForChange: RecoveryKeyPin | null = null;
 // A change refused stays refused for the page.
@@ -354,7 +368,7 @@ function settle(
     showNotice: !silent && trusted && !noticeShown,
     askDecision: !silent && trusted && recordRead && decision === "none",
     raiseChangeDialog:
-      !silent && outcome === "changed" && key !== null && key.id !== refusedKeyId,
+      !silent && outcome === "changed" && key !== null && !sameKeyId(key.id, refusedKeyId),
     formerKey,
   };
 }

@@ -48,6 +48,12 @@ vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
 
 vi.mock("SRC_DIR/i18n", () => ({ default: { t: (key: string) => key } }));
 
+// The real fingerprint, which a case can make fail once.
+vi.mock("@docspace/shared/services/encryption/identity", async (io) => {
+  const actual = (await io()) as typeof import("@docspace/shared/services/encryption/identity");
+  return { ...actual, getPublicKeyFingerprint: vi.fn(actual.getPublicKeyFingerprint) };
+});
+
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
@@ -324,5 +330,45 @@ describe("Nothing changes on a portal without a recovery key", () => {
     }
     expect(store.recoveryKey).toBeUndefined();
     expect(store.activeRecoveryKey).toBeNull();
+  });
+});
+
+describe("A replaced recovery key stops being active at once", () => {
+  it("Fingerprint of the new key not computed", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    await vi.waitFor(() => expect(store.activeRecoveryKey?.id).toBe(KEY.id));
+
+    vi.mocked(getPublicKeyFingerprint).mockRejectedValueOnce(new Error("no digest"));
+    store.setFilesSettings(settingsWith(OTHER_KEY));
+
+    expect(store.activeRecoveryKey).toBeNull();
+    await new Promise((done) => setTimeout(done, 0));
+    expect(store.activeRecoveryKey).toBeNull();
+  });
+
+  it("keeps the same key active when its id comes in another case", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    await vi.waitFor(() => expect(store.activeRecoveryKey?.id).toBe(KEY.id));
+    const seen: unknown[] = [];
+    const stop = autorun(() => seen.push(store.activeRecoveryKey));
+
+    store.setFilesSettings(settingsWith({ ...KEY, id: KEY.id.toUpperCase() }));
+
+    stop();
+    expect(seen.every((key) => key !== null)).toBe(true);
+  });
+
+  it("reads the recovery key of the settings again on request", async () => {
+    const store = createStore();
+    getSettingsFiles.mockResolvedValueOnce(settingsWith(OTHER_KEY));
+
+    await store.refreshRecoveryKey();
+
+    expect(store.recoveryKey).toEqual(OTHER_KEY);
+    getSettingsFiles.mockRejectedValueOnce(new Error("Network Error"));
+    await expect(store.refreshRecoveryKey()).resolves.toBeUndefined();
+    expect(store.recoveryKey).toEqual(OTHER_KEY);
   });
 });

@@ -64,6 +64,7 @@ import {
   unregisterKeyMismatchHandler,
 } from "../../encryption/tofu-store";
 import { pendingAccessStore } from "../pending-access";
+import { onRecoveryKeySettingsStale } from "../../encryption/recovery-key-trust";
 import { base64ToArrayBuffer, uuidToBytes } from "../../encryption/utils";
 
 // A member key must be a well-formed 32-byte public key to be wrapped for.
@@ -98,7 +99,8 @@ vi.mock("../../../api/privacy", () => ({
 const trust = vi.hoisted(() => ({
   key: null as { id: string; publicKey: string } | null,
 }));
-vi.mock("../../encryption/recovery-key-trust", () => ({
+vi.mock("../../encryption/recovery-key-trust", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   getTrustedRecoveryKey: () => trust.key,
 }));
 
@@ -1716,6 +1718,57 @@ describe("The recovery key on upload", () => {
 
       expect(calls.filter(isRecoveryWrite)).toEqual([]);
       expect(asWithoutKey(calls)).toEqual(EXPECTED_UPLOAD_REQUESTS);
+    });
+  });
+
+  describe("A replaced recovery key stops being active at once", () => {
+    const UPLOADER = "11111111-1111-4111-8111-111111111111";
+    const uploadAnswered = async (skippedUserIds: string[]) => {
+      trust.key = { id: RECOVERY_KEY.id, publicKey: RECOVERY_KEY.publicKey };
+      const filesApi = await import("../../../api/files");
+      vi.mocked(filesApi.getSettingsFiles).mockResolvedValue({} as never);
+      vi.mocked(filesApi.setFileEncryptionKeys).mockImplementation(async (_id, keys) =>
+        keys.some((key) => key.userId === RECOVERY_KEY.id)
+          ? { skippedUserIds, alreadyWrittenUserIds: [] }
+          : { skippedUserIds: [], alreadyWrittenUserIds: [] },
+      );
+      const reads = vi.fn();
+      const stop = onRecoveryKeySettingsStale(reads);
+      try {
+        const { results: rows } = await orchestrateEncryptedUpload({
+          files: [makeFile("one.docx", 16)],
+          folderId: 1,
+          roomId: 10,
+          identity: makeIdentity() as never,
+          userId: UPLOADER,
+          publicKey: pk("own"),
+          publicKeyId: "key-1",
+        });
+        return { rows, reads };
+      } finally {
+        stop();
+        vi.mocked(filesApi.setFileEncryptionKeys).mockReset();
+        vi.mocked(filesApi.setFileEncryptionKeys).mockResolvedValue(undefined as never);
+      }
+    };
+
+    it("Key id among the skipped", async () => {
+      const { rows, reads } = await uploadAnswered([RECOVERY_KEY.id]);
+
+      expect(rows[0].ok).toBe(true);
+      expect(reads).toHaveBeenCalledTimes(1);
+    });
+
+    it("Id in another case", async () => {
+      const { reads } = await uploadAnswered([RECOVERY_KEY.id.toUpperCase()]);
+
+      expect(reads).toHaveBeenCalledTimes(1);
+    });
+
+    it("reads nothing again when the key is not among the skipped", async () => {
+      const { reads } = await uploadAnswered(["55555555-5555-4555-8555-555555555555"]);
+
+      expect(reads).not.toHaveBeenCalled();
     });
   });
 

@@ -47,6 +47,7 @@ import { useEncryption } from "@docspace/shared/context/encryption";
 import {
   getRecoveryKeyTrustState,
   onRecoveryKeyReview,
+  onRecoveryKeySettingsStale,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
@@ -55,6 +56,8 @@ import { runRecoveryKeyPass } from "@docspace/shared/services/private-room/recov
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   userId?: string;
+  /** Reads the recovery key of the files settings again. */
+  refreshRecoveryKey?: () => Promise<void>;
   /** A page of the Private section is open: its list, its archive or a private room. */
   isPrivateSection?: boolean;
   /** The panel of operations, as the re-wrap for invited members uses it. */
@@ -74,6 +77,7 @@ type RecoveryKeyTrustProps = {
 export const RecoveryKeyTrust = ({
   activeRecoveryKey,
   userId,
+  refreshRecoveryKey,
   isPrivateSection,
   setSecondaryProgressBarData,
 }: RecoveryKeyTrustProps) => {
@@ -82,6 +86,12 @@ export const RecoveryKeyTrust = ({
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(activeRecoveryKey?.id, activeRecoveryKey?.publicKey, userId);
   const fingerprint = activeRecoveryKey?.fingerprint;
+
+  // Spec: private-rooms/encryption-core, "A replaced recovery key stops being active at once"
+  useEffect(
+    () => onRecoveryKeySettingsStale(() => void refreshRecoveryKey?.()),
+    [refreshRecoveryKey],
+  );
 
   useEffect(() => {
     if (!state.showNotice || !fingerprint) return;
@@ -229,6 +239,7 @@ export default inject<TStore>(
     uploadDataStore,
   }) => ({
     activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
+    refreshRecoveryKey: filesSettingsStore.refreshRecoveryKey,
     setSecondaryProgressBarData:
       uploadDataStore?.secondaryProgressDataStore?.setSecondaryProgressBarData,
     userId: userStore.user?.id ? String(userStore.user.id) : undefined,

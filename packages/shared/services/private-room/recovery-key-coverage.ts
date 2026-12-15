@@ -51,6 +51,8 @@ import {
 import {
   getRecoveryKeyTrustState,
   getTrustedRecoveryKey,
+  noteRecoveryKeySkipped,
+  sameKeyId,
   type SeenRecoveryKey,
 } from "../encryption/recovery-key-trust";
 import { SecretStorage } from "../encryption/secret-storage";
@@ -78,7 +80,7 @@ export type RoomCoverage = {
 const refuseKeyChange = async () => "refuse" as const;
 
 const sameKey = (a: SeenRecoveryKey | null, b: SeenRecoveryKey) =>
-  !!a && a.id === b.id && a.publicKey === b.publicKey;
+  !!a && sameKeyId(a.id, b.id) && a.publicKey === b.publicKey;
 
 /** Opens the caller's own entry of a file, or gives null and leaves the file. */
 async function openOwnEntry(
@@ -169,10 +171,7 @@ export async function coverRoomForRecoveryKey(
     const coveredBefore = result.covered;
     for (const item of written) {
       // A key replaced during the write is named among the skipped: not covered.
-      const skipped = (item.skippedUserIds ?? []).some(
-        (id) => String(id).toLowerCase() === key.id.toLowerCase(),
-      );
-      if (skipped) continue;
+      if (noteRecoveryKeySkipped(item.skippedUserIds, key.id)) continue;
       if (!item.error) result.covered += 1;
       else if (item.error.statusCode < 500) result.refused += 1;
       else if (lastTry) result.failed += 1;

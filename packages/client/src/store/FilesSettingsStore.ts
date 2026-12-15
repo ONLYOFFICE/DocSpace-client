@@ -450,10 +450,17 @@ class FilesSettingsStore {
       this.activeRecoveryKey = null;
       return;
     }
-    // The same key read again stays active throughout; another one replaces
-    // it once its fingerprint is ready.
+    // The same key read again stays active throughout; another one is active
+    // only once its fingerprint is ready, and the former one no longer is.
+    // Spec: encryption-core, "A replaced recovery key stops being active at once"
     const held = this.activeRecoveryKey;
-    if (held?.id === key.id && held.publicKey === key.publicKey) return;
+    if (
+      held?.id.toLowerCase() === key.id.toLowerCase() &&
+      held.publicKey === key.publicKey
+    ) {
+      return;
+    }
+    this.activeRecoveryKey = null;
 
     getPublicKeyFingerprint(key.publicKey)
       .then((fingerprint) => {
@@ -468,6 +475,13 @@ class FilesSettingsStore {
       })
       .catch(() => {});
   };
+
+  /** Reads the recovery key of the files settings again; a failed read changes nothing. */
+  refreshRecoveryKey = () =>
+    api.files
+      .getSettingsFiles()
+      .then((settings) => this.setRecoveryKey(settings.recoveryKey))
+      .catch(() => {});
 
   setIsErrorSettings = (isError: boolean) => {
     this.isErrorSettings = isError;

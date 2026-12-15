@@ -58,7 +58,10 @@ import {
 import { decryptFileFromBlob, wipeDek } from "../encryption/file-keys";
 import { wrapDekForRecipients } from "../encryption/room-file-access";
 import { wrapDekForRecoveryKey } from "../encryption/hpke";
-import { getTrustedRecoveryKey } from "../encryption/recovery-key-trust";
+import {
+  getTrustedRecoveryKey,
+  noteRecoveryKeySkipped,
+} from "../encryption/recovery-key-trust";
 import { base64ToArrayBuffer } from "../encryption/utils";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
 import { CryptoError } from "../encryption/errors";
@@ -615,9 +618,10 @@ async function writeRecoveryKeyEntry(
       recoveryKeyId: recoveryKey.id,
       fileId: Number(fileId),
     });
-    await setFileEncryptionKeys(fileId, [
+    const written = await setFileEncryptionKeys(fileId, [
       { userId: recoveryKey.id, publicKeyId: recoveryKey.id, privateKeyEnc },
     ]);
+    noteRecoveryKeySkipped(written?.skippedUserIds, recoveryKey.id);
   } catch {
     // The pass covers the file later.
   }

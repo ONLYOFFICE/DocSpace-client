@@ -63,7 +63,8 @@ vi.mock("../../encryption/secret-storage", () => ({
   requireUnlock: env.requireUnlock,
   suspendAutoLock: env.suspendAutoLock,
 }));
-vi.mock("../../encryption/recovery-key-trust", () => ({
+vi.mock("../../encryption/recovery-key-trust", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   getTrustedRecoveryKey: () => env.trusted,
   getRecoveryKeyTrustState: () => env.state,
 }));

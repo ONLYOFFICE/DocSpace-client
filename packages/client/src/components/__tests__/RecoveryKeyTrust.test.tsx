@@ -61,6 +61,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-key-pin";
 import {
   getRecoveryKeyTrustState as getTrustState,
+  noteRecoveryKeySkipped,
   RECOVERY_KEY_PIN_NAME,
   requestRecoveryKeyReview,
   resetRecoveryKeyTrust,
@@ -332,6 +333,27 @@ describe("Recovery-key change dialog", () => {
     );
   });
 
+  it("New key only seen elsewhere", async () => {
+    await pinnedBefore("allowed");
+    // The SDK or another device pinned the new key at first sight and wrote its record.
+    server.value = await sealRecoveryKeyPin(
+      {
+        decision: "allowed",
+        noticeShown: true,
+        origin: "first-seen",
+        writtenAt: Date.now() + 60_000,
+        keyId: NEW_KEY.id,
+        publicKey: NEW_KEY.publicKey,
+      },
+      owner(),
+    );
+
+    renderChanged();
+
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+    expect(getTrustState().outcome).toBe("changed");
+  });
+
   it("Changed key met", async () => {
     await pinnedBefore("none");
     renderChanged();
@@ -561,5 +583,25 @@ describe("The pass over existing files starts from the trust of the client", () 
       await pause(20);
       expect(progress).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe("A replaced recovery key stops being active at once", () => {
+  it("answers a request to read the settings again with a read of the files settings", async () => {
+    const refreshRecoveryKey = vi.fn(async () => {});
+    const view = render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={KEY}
+        userId={USER_ID}
+        refreshRecoveryKey={refreshRecoveryKey}
+      />,
+    );
+
+    noteRecoveryKeySkipped([KEY.id.toUpperCase()], KEY.id);
+    expect(refreshRecoveryKey).toHaveBeenCalledTimes(1);
+
+    view.unmount();
+    noteRecoveryKeySkipped([KEY.id], KEY.id);
+    expect(refreshRecoveryKey).toHaveBeenCalledTimes(1);
   });
 });

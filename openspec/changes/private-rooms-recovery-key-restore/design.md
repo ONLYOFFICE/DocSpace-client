@@ -234,6 +234,14 @@ routes answer 404, not 403, with the application off or without a key; a
 change of the list of administrators is announced to the clients
 concerned. Tasks 2.3 and 2.5 wait for the server's groups 3 and 1.
 
+Two later fixes are in the mocks: since `94dd12bff4` the coverage summary
+answers the owner 404 while the private rooms application is off, after
+the check of the owner and before the check of the key; since
+`1ac148115b` a replacement is refused only while a file the summary counts
+holds a wrap for the current key, and the wraps left under the current id
+are deleted with the replacement. The client reads no summary, so neither
+changes its behaviour.
+
 ## Goals / Non-Goals
 
 **Goals:**

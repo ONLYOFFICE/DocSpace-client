@@ -1049,6 +1049,16 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
     }
   });
 
+  it("Summary while the app is off (ItemNotFoundException after the owner check)", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isAppOff: true }));
+    const { status, body } = await summary();
+    expect(status).toBe(404);
+    expect(body.error?.message).toBe("The end-to-end encrypted rooms app is turned off");
+
+    server.use(...recoveryKeyHandlers(PORT, { isAppOff: true, isOwner: false }));
+    expect((await summary()).status).toBe(403);
+  });
+
   it("Summary without a recovery key (ItemNotFoundException)", async () => {
     recoveryHandle.current!.reset();
 

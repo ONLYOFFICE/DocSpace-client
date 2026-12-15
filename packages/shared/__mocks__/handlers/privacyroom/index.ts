@@ -513,6 +513,8 @@ export type RecoveryKeyHandlersOptions = {
   isOwner?: boolean;
   /** A SaaS portal, where the key does not exist. */
   isSaas?: boolean;
+  /** The end-to-end encrypted rooms app is turned off. */
+  isAppOff?: boolean;
   /** A key the portal already has. */
   existing?: TRecoveryKey;
   /** The signed-in caller, whose pin record the pin routes keep; "user" when left out. */
@@ -757,23 +759,24 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
      * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
-     * replaceRecoveryKey, ../server at cf28c71830): in the server's order,
+     * replaceRecoveryKey, ../server at 1ac148115b): in the server's order,
      * 403 "Access denied" on SaaS and for anybody but the portal owner, 400
      * as at creation, 404 without a key, 200 with the current key and no
-     * announcement for the public key the portal has, 409 while a file holds
-     * a wrap for the current key (`setKeyHasWraps`); otherwise 200 with a new
-     * id, announced. The check and the save hold the lock under which a wrap
-     * is stored (../server at 095a38daae), so no wrap is left under the
-     * former id and nothing is deleted; the files mock keeps its own key
-     * (`setRecoveryKey`) and skips a write under a former one.
+     * announcement for the public key the portal has, 409 while a file the
+     * coverage summary counts holds a wrap for the current key
+     * (`setKeyHasWraps`); otherwise the wraps left under the current id are
+     * deleted and 200 answers a new id, announced. The check, the deletion and
+     * the save hold the lock under which a wrap is stored, so no wrap stays
+     * under the former id; the files mock keeps its own key (`setRecoveryKey`)
+     * and skips a write under a former one.
      */
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyCoverage ->
      * RecoveryKeyManager.GetCoverageAsync (HttpGet "recoveryKey/coverage",
-     * operationId getRecoveryKeyCoverage, ../server at 1dfb74a5c6):
+     * operationId getRecoveryKeyCoverage, ../server at 94dd12bff4):
      * `startIndex` from 0 and `count` from 1 to 100 (100 when left out), else
      * 400 from the model validation; then 403 "Access denied" on SaaS and for
-     * anybody but the portal owner, 404 without a key; otherwise the totals of
+     * anybody but the portal owner, 404 while the app is off, 404 without a key; otherwise the totals of
      * every private room served on the port (encryptedFilesHandlers), archived
      * ones included, and the page of rooms with uncovered files, ascending by id.
      */
@@ -788,6 +791,9 @@ export const recoveryKeyHandlers = (
       if (Object.keys(invalid).length > 0) return validationProblem(invalid);
       if (opts.isSaas || opts.isOwner === false) {
         return errorResponse(403, "Access denied");
+      }
+      if (opts.isAppOff) {
+        return errorResponse(404, "The end-to-end encrypted rooms app is turned off");
       }
       if (!key) return errorResponse(404, "The portal has no recovery key");
       const { totalFiles, uncoveredFiles, rooms } = coverageOfPort(port, key.id);

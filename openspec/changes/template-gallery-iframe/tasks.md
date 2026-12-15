@@ -110,7 +110,7 @@
   `cd packages/client && pnpm exec vitest run src/components/TemplateGallery`.
 - [x] 9.2 Describe the folder of a pick as the current one at the pick in design decision 3 and task 1.2.
 - [x] 9.3 Drop `option_submit-to-gallery` from `encrypted-file-ui.spec.ts`, which no code builds any more.
-- [ ] 9.4 Delete the theme tokens only the removed gallery UI used from `packages/shared/styles/theme.scss`; verify
+- [x] 9.4 Delete the theme tokens only the removed gallery UI used from `packages/shared/styles/theme.scss`; verify
   that `git grep` finds no `var(--<token>` left for any of them.
 - [ ] 9.5 Refresh the `.meta` comments that still describe the removed gallery code with the `translate-comments`
   skill.

@@ -39,6 +39,7 @@ import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket
 import { useEncryption } from "../context/encryption";
 import {
   acceptChangedRecoveryKey,
+  endRecoveryKeyTrust,
   getRecoveryKeyTrustState,
   markRecoveryKeyNoticeShown,
   refuseChangedRecoveryKey,
@@ -94,7 +95,12 @@ export function useRecoveryKeyTrust(
 
   useEffect(() => {
     const keyPair = isUnlocked ? identityRef.current() : null;
-    if (!keyId || !publicKey || !userId || !keyPair) return undefined;
+    if (!keyId || !publicKey || !userId || !keyPair) {
+      // No key, or a locked personal key: nothing is trusted from now on.
+      endRecoveryKeyTrust();
+      setState(getRecoveryKeyTrustState());
+      return undefined;
+    }
     let cancelled = false;
     void resolveRecoveryKeyTrust(
       { id: keyId, publicKey },

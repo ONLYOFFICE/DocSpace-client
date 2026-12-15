@@ -49,6 +49,7 @@ vi.mock("../../api/privacy", () => api);
 import { generateIdentityKeyPair } from "../../services/encryption/identity";
 import { sealRecoveryKeyPin } from "../../services/encryption/recovery-key-pin";
 import {
+  getTrustedRecoveryKey,
   RECOVERY_KEY_PIN_NAME,
   resetRecoveryKeyTrust,
 } from "../../services/encryption/recovery-key-trust";
@@ -163,5 +164,68 @@ describe("A record stored elsewhere is read again", () => {
     );
     expect(api.setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
     expect(view.result.current.state.decision).toBe("allowed");
+  });
+});
+
+describe("Trust in the recovery key ends with its conditions", () => {
+  type Props = { keyId?: string; publicKey?: string };
+  const renderWith = (key: Props) =>
+    renderHook(
+      ({ keyId, publicKey }: Props) => useRecoveryKeyTrust(keyId, publicKey, USER_ID),
+      { initialProps: key },
+    );
+  const trustedA = async () => {
+    const view = renderWith({ keyId: KEY_A.id, publicKey: KEY_A.publicKey });
+    await waitFor(() => expect(getTrustedRecoveryKey()).toEqual(KEY_A));
+    return view;
+  };
+
+  it("Key removed from the settings", async () => {
+    const view = await trustedA();
+
+    view.rerender({});
+
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("none"));
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
+  it("Key no longer active", async () => {
+    const view = await trustedA();
+    const reads = api.getRecoveryKeyPin.mock.calls.length;
+
+    // The settings carry the id of a key that is not active: no public key reaches the page.
+    view.rerender({ keyId: KEY_A.id });
+
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("none"));
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(api.getRecoveryKeyPin).toHaveBeenCalledTimes(reads);
+  });
+
+  it("Personal key locked during the pass", async () => {
+    const view = await trustedA();
+    const reads = api.getRecoveryKeyPin.mock.calls.length;
+    const writes = api.setRecoveryKeyPin.mock.calls.length;
+
+    env.isUnlocked = false;
+    view.rerender({ keyId: KEY_A.id, publicKey: KEY_A.publicKey });
+
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("none"));
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(api.getRecoveryKeyPin).toHaveBeenCalledTimes(reads);
+    expect(api.setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+  });
+
+  it("Personal key unlocked again", async () => {
+    const view = await trustedA();
+    env.isUnlocked = false;
+    view.rerender({ keyId: KEY_A.id, publicKey: KEY_A.publicKey });
+    await waitFor(() => expect(getTrustedRecoveryKey()).toBeNull());
+    const reads = api.getRecoveryKeyPin.mock.calls.length;
+
+    env.isUnlocked = true;
+    view.rerender({ keyId: KEY_A.id, publicKey: KEY_A.publicKey });
+
+    await waitFor(() => expect(getTrustedRecoveryKey()).toEqual(KEY_A));
+    expect(api.getRecoveryKeyPin.mock.calls.length).toBeGreaterThan(reads);
   });
 });

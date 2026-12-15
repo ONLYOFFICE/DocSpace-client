@@ -241,10 +241,20 @@ export function getRecoveryKeyTrustState(): RecoveryKeyTrustState {
 
 /** Forgets the state of the page, as a reload does. */
 export function resetRecoveryKeyTrust(): void {
-  latest += 1;
-  publish(EMPTY);
-  openedForChange = null;
+  endRecoveryKeyTrust();
   refusedKeyId = null;
+}
+
+/**
+ * Ends trust on the page: the key left the settings, stopped being active or
+ * the personal key locked. A decision still running is dropped; a refused
+ * change stays refused for the page.
+ */
+// Spec: encryption-core, "Trust in the recovery key ends with its conditions"
+export function endRecoveryKeyTrust(): void {
+  latest += 1;
+  if (state !== EMPTY) publish(EMPTY);
+  openedForChange = null;
 }
 
 const pinStore = (owner: PinOwner) => getTofuStore(owner.userId);
@@ -361,7 +371,7 @@ export async function resolveRecoveryKeyTrust(
 ): Promise<RecoveryKeyTrustState> {
   latest += 1;
   const run = latest;
-  const [result, opened, rereadSettings] = await decide(key, owner, silent);
+  const [result, opened, rereadSettings] = await decide(key, owner, silent, () => run !== latest);
   if (run === latest) {
     publish(result);
     openedForChange = result.outcome === "changed" ? opened : null;
@@ -376,6 +386,9 @@ async function decide(
   key: SeenRecoveryKey | null,
   owner: PinOwner | null,
   silent: boolean,
+  /** A later decision or an action of the user came after this one: it writes nothing. */
+  // Spec: encryption-core, "An earlier trust decision does not replace a later state"
+  superseded: () => boolean,
 ): Promise<[RecoveryKeyTrustState, RecoveryKeyPin | null, boolean]> {
   const only = (s: RecoveryKeyTrustState): [RecoveryKeyTrustState, null, false] => [
     s,
@@ -390,6 +403,7 @@ async function decide(
     return only(settle("unavailable", key, "none", false, false, silent));
   }
   const record = await readRecord(owner);
+  if (superseded()) return only(EMPTY);
   const decided = decideRecoveryKeyTrust(key, pin, record);
   const device = stored?.extras;
   const fresh = freshRecord(pin, record);
@@ -451,6 +465,7 @@ async function decide(
   // The record names another key: the settings are read again and nothing is written.
   if (decided.rereadSettings) return [trusted, null, true];
   const taken = decided.from === "record" ? opened! : undefined;
+  if (superseded()) return only(EMPTY);
   // A record that could not be read is not overwritten: a newer one may stand.
   if (
     recordRead &&
@@ -468,6 +483,7 @@ async function decide(
 /** The client showed the first-sight notice. */
 export async function markRecoveryKeyNoticeShown(owner: PinOwner) {
   if (state.outcome !== "trusted" || !state.key) return;
+  latest += 1;
   await remember(owner, state.key, state.decision, true);
   publish(settle("trusted", state.key, state.decision, true, state.recordRead, false));
 }
@@ -478,6 +494,7 @@ export async function setRecoveryKeyDecision(
   decision: Exclude<RecoveryKeyDecision, "none">,
 ) {
   if (state.outcome !== "trusted" || !state.key) return;
+  latest += 1;
   await remember(owner, state.key, decision, state.noticeShown);
   publish(settle("trusted", state.key, decision, state.noticeShown, state.recordRead, false));
 }
@@ -485,6 +502,7 @@ export async function setRecoveryKeyDecision(
 /** The user trusts the changed key: it is pinned, and the decision carries over. */
 export async function acceptChangedRecoveryKey(owner: PinOwner) {
   if (state.outcome !== "changed" || !state.key) return state;
+  latest += 1;
   const key = state.key;
   if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
     publish(settle("unavailable", key, "none", false, false, false));
@@ -500,6 +518,7 @@ export async function acceptChangedRecoveryKey(owner: PinOwner) {
 /** The user refuses the changed key: nothing is written, and the page does not ask again. */
 export function refuseChangedRecoveryKey() {
   if (state.outcome !== "changed" || !state.key) return state;
+  latest += 1;
   refusedKeyId = state.key.id;
   publish(
     settle("changed", state.key, state.decision, true, state.recordRead, false, state.formerKey),

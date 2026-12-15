@@ -735,3 +735,54 @@ describe("A newer record that names another key is answered by reading the setti
     expect(server.value).toBe(before);
   });
 });
+
+describe("An earlier trust decision does not replace a later state", () => {
+  /** Holds the next read of the record, with the value it had when it started, until `release` is called. */
+  const holdNextRead = () => {
+    let release: () => void = () => {};
+    getRecoveryKeyPin.mockImplementationOnce(() => {
+      const value = server.value;
+      return new Promise((done) => {
+        release = () => done(value === undefined ? {} : { value });
+      });
+    });
+    return () => release();
+  };
+  const tick = () => new Promise((done) => setTimeout(done, 0));
+
+  it("Change refused while a read is running", async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await resolveFor(KEY_B);
+    expect(getRecoveryKeyTrustState().raiseChangeDialog).toBe(true);
+
+    const release = holdNextRead();
+    const earlier = resolveFor(KEY_B);
+    await tick();
+    refuseChangedRecoveryKey();
+    release();
+    await earlier;
+
+    expect(getRecoveryKeyTrustState().raiseChangeDialog).toBe(false);
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
+  it("Decision given while a read is running", async () => {
+    await resolveFor(KEY_A);
+    await writeRecord(KEY_A, { decision: "allowed", writtenAt: Date.now() + 60_000 });
+
+    const release = holdNextRead();
+    const earlier = resolveFor(KEY_A);
+    await tick();
+    await setRecoveryKeyDecision(owner, "declined");
+    const writes = setRecoveryKeyPin.mock.calls.length;
+    release();
+    await earlier;
+
+    expect(getRecoveryKeyTrustState()).toMatchObject({
+      decision: "declined",
+      askDecision: false,
+    });
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+    expect((await recordOnServer())?.decision).toBe("declined");
+  });
+});

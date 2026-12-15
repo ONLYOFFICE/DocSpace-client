@@ -675,6 +675,12 @@ recovery key means for a user who loses both, so the two no longer read as
 anything". `EncryptedFileKeyReplacedHint` keeps its one wording (decision
 15).
 
+Locale check of group 6, 2026-12-15 (`npx vitest run
+test/locales.test.js` in `common/tests`): 46 passed, 2 failed, and the two
+are `NotTranslatedOnBaseLanguages` and `NotTranslatedOnAllLanguages`, the
+completeness suites the pre-push gate skips; the fifteen new keys wait for
+translation.
+
 ## Risks / Trade-offs
 
 - [The clocks of two devices disagree] → A record that looks older than
@@ -725,9 +731,9 @@ task that depends on it.
    are recorded in "Server as it landed".
 2. Answered in task 2.1: the limits are in "Server as it landed" and fix
    the sizes of decision 11; the keys route states no order.
-3. Whether the SDK shows the second wording of `GhostStateDetected`
-   (decision 15 says yes, by the rule of stage 2), and whether the editor
-   gets one for `EncryptedFileKeyReplacedHint` (decision 15 says no).
+3. Answered in task 6.1, as decision 15 says: the SDK shows the second
+   wording of `GhostStateDetected`, and the editor keeps one wording of
+   `EncryptedFileKeyReplacedHint`.
 
 Answered on 2026-12-14 and built into this change: no report of issued
 entries, so the pass rewrites none (Non-Goals); the password travels as

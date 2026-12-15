@@ -125,6 +125,22 @@ describe("messageActions", () => {
     });
   });
 
+  it("opens the Metadata tab by its name and a plugin tab by its key", async () => {
+    const { setView } = await import("SRC_DIR/helpers/info-panel");
+
+    dispatch(
+      { actions: [PluginActions.openInfoPanel], infoPanelTab: "info_metadata" },
+      params,
+    );
+    expect(setView).toHaveBeenLastCalledWith("info_metadata");
+
+    dispatch(
+      { actions: [PluginActions.openInfoPanel], infoPanelTab: "meetings" },
+      params,
+    );
+    expect(setView).toHaveBeenLastCalledWith("info_plugin-meetings");
+  });
+
   it("runs every action of a message, in the order they were sent", () => {
     dispatch(
       {

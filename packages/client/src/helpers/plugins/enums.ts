@@ -64,6 +64,7 @@ enum PluginScopes {
   ArticleWidget = "ArticleWidget",
   ProfileTab = "ProfileTab",
   ProfileField = "ProfileField",
+  InfoPanelWidget = "InfoPanelWidget",
   Theme = "Theme",
   SettingsTab = "SettingsTab",
 }

@@ -340,19 +340,19 @@ The system SHALL keep archiving, quota, tags, logo and cover for a private room 
 - **THEN** the room returns to the Private section list
 
 ### Requirement: AI and plugin actions withheld
-The system SHALL NOT offer AI actions or plugin actions for a private room, its folders or its files, neither in the context menu nor as plugin tabs of the info panel.
+The system SHALL NOT offer AI actions or plugin actions for a private room, its folders or its files, neither in the context menu nor as plugin tabs or plugin widgets of the info panel.
 
 #### Scenario: Context menu in a private room
 - **WHEN** any item inside a private room is right-clicked
 - **THEN** ask-ai and plugin entries are absent
 
 #### Scenario: Info panel of a private item
-- **WHEN** a plugin that adds an info-panel tab is enabled and the info panel shows a private room, a folder inside one or an encrypted file
-- **THEN** the plugin tab MUST NOT be shown
+- **WHEN** a plugin that adds an info-panel tab or an info-panel widget is enabled and the info panel shows a private room, a folder inside one or an encrypted file
+- **THEN** neither the plugin tab nor the plugin widget MUST be shown
 
 #### Scenario: Info panel of an item outside private rooms
 - **WHEN** the same plugin is enabled and the info panel shows a room, folder or file outside private rooms that meets the plugin's own conditions
-- **THEN** the plugin tab is shown
+- **THEN** the plugin tab and the plugin widget are shown
 
 ### Requirement: Backfill re-wraps every member
 The system SHALL let a room manager run a backfill sweep, once per room and page session and after each invitation, that reads from the server which current members lack an entry on which encrypted files of the room and wraps exactly those files for those members, with a verified key and other than the manager. When that read fails the sweep SHALL fall back to re-wrapping every encrypted file for every such member.

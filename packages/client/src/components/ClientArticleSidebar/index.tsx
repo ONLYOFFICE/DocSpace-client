@@ -790,7 +790,7 @@ const ClientArticleSidebar = ({
         id: "private-rooms",
         label: t("Common:Private"),
         icon: CatalogPrivateReactSvgUrl,
-        ...nav(searchAreaUrl("/private/filter", RoomSearchArea.PrivateRooms)),
+        ...nav(searchAreaUrl("/encrypted/filter", RoomSearchArea.PrivateRooms)),
         ...(privateRoomsFolder
           ? sectionBadge(
               panelFolderId(privateRoomsFolder),
@@ -803,7 +803,7 @@ const ClientArticleSidebar = ({
             label: t("Common:Archive"),
             icon: getCatalogIconUrlByType(FolderType.Archive),
             ...nav(
-              searchAreaUrl("/private/archived/filter", RoomSearchArea.Archive),
+              searchAreaUrl("/encrypted/archived/filter", RoomSearchArea.Archive),
             ),
           },
         ],

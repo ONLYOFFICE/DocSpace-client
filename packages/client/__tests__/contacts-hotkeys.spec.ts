@@ -44,7 +44,11 @@ import {
   peopleHandler,
   selfActivationStatusHandler,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const CONTACTS_URL = "/accounts/people/filter";
 const GROUPS_URL = "/accounts/groups/filter";

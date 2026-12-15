@@ -251,7 +251,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Host enables private rooms in a frame: the rooms request waits for the frame configuration", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     let settle = () => {};
     store.appsStore = {
@@ -278,10 +278,10 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it.each([
-    ["/private/filter", null, RoomSearchArea.PrivateRooms],
-    ["/private/12/filter", null, RoomSearchArea.PrivateRooms],
+    ["/encrypted/filter", null, RoomSearchArea.PrivateRooms],
+    ["/encrypted/12/filter", null, RoomSearchArea.PrivateRooms],
     [
-      "/private/archived/filter",
+      "/encrypted/archived/filter",
       RoomPrivacyFilter.Private,
       RoomSearchArea.Archive,
     ],
@@ -385,7 +385,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Address carries another privacy value: the URL privacyFilter and searchArea are overridden, roomsFilter is not mutated", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     const getRooms = vi
       .spyOn(api.rooms, "getRooms")
@@ -406,7 +406,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Next page: the next-page request keeps the scope", async () => {
-    openAddress("/private/archived/filter");
+    openAddress("/encrypted/archived/filter");
     const store = storeOnRoomsList(true);
     store.folders = [room(1)] as never;
     store.roomsFilter.total = 10;
@@ -425,7 +425,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
   });
 
   it("Refill after archiving: the refill after rooms leave the list keeps the scope", async () => {
-    openAddress("/private/filter");
+    openAddress("/encrypted/filter");
     const store = storeOnRoomsList(true);
     store.folders = [room(1), room(2), room(3)] as never;
     store.roomsFilter.total = 200;
@@ -488,7 +488,7 @@ describe("FilesStore rooms requests — Private section scope", () => {
     expect(sentFilter(getRooms, 1).privacyFilter).toBeNull();
   });
 
-  it.each(["/private/filter", "/rooms/shared/12/filter"])(
+  it.each(["/encrypted/filter", "/rooms/shared/12/filter"])(
     "leaves %s alone when the section availability flips",
     async (pathname) => {
       openAddress(pathname);

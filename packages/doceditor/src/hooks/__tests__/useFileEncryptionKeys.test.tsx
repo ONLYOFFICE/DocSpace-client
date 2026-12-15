@@ -107,6 +107,13 @@ const validatePublicRoomKey = vi.hoisted(() => vi.fn());
 
 vi.mock("@docspace/shared/api/rooms", () => ({ validatePublicRoomKey }));
 
+const getFilePublicKeys = vi.hoisted(() => vi.fn());
+
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getFilePublicKeys,
+}));
+
 vi.mock(
   "@docspace/shared/services/private-room/private-link-visitor",
   async (io) => ({ ...((await io()) as Record<string, unknown>), ...visitor }),
@@ -144,9 +151,12 @@ describe("useFileEncryptionKeys", () => {
 
   let Probe: React.FC = () => null;
 
-  const render = (initialConfig: IInitialConfig) => {
+  const render = (
+    initialConfig: IInitialConfig,
+    caller: TUser | null = user,
+  ) => {
     Probe = () => {
-      state = useFileEncryptionKeys(initialConfig, user);
+      state = useFileEncryptionKeys(initialConfig, caller ?? undefined);
       return null;
     };
     root = createRoot(document.createElement("div"));
@@ -219,6 +229,53 @@ describe("useFileEncryptionKeys", () => {
 
     beforeEach(() => {
       validatePublicRoomKey.mockResolvedValue({ passwordRequired: false });
+      // The answer of a member: the member key set, no entry of the link.
+      getFilePublicKeys.mockResolvedValue([{ userId: USER_ID }]);
+    });
+
+    const LINK_ANSWER = [{ userId: USER_ID }, { userId: "l", isLink: true }];
+
+    it("Signed-in user without a key opens the file from Shared with me", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      encryptionContext.hasConfiguredKey = false;
+      render(config([]));
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+      expect(getFilePublicKeys).toHaveBeenCalledWith(FILE_ID);
+      expect(getFileEncryptionAccess).not.toHaveBeenCalled();
+    });
+
+    it("Signed-in user with a key opens the file without the secret", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      render(config([{ userId: USER_ID }]));
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Visitor without an account opens the file without the secret", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockResolvedValue(LINK_ANSWER);
+      render(config([]), null);
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Visitor without an account whose request of the file keys fails", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockRejectedValue(new Error("403"));
+      render(config([]), null);
+
+      expect(await settledAt("link-incomplete")).toBe("link-incomplete");
+    });
+
+    it("Signed-in user whose request of the file keys fails keeps the member flow", async () => {
+      window.history.replaceState({}, "", "/doceditor?share=k");
+      getFilePublicKeys.mockRejectedValue(new Error("network"));
+      render(config([{ userId: USER_ID }]));
+
+      expect((await settled())?.status).toBe("ready");
     });
 
     it("Link with a password: the editor asks for it before any proof is sent", async () => {
@@ -289,7 +346,7 @@ describe("useFileEncryptionKeys", () => {
       expect(visitor.readVisitorFileDek).not.toHaveBeenCalled();
     });
 
-    it("leaves a member who opens a shared address without the secret to their own key", async () => {
+    it("Member opens the file without the secret", async () => {
       window.history.replaceState({}, "", "/doceditor?share=k");
       render(config([{ userId: USER_ID }]));
 

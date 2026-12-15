@@ -183,6 +183,7 @@ const fullSecurity: TRoomSecurity = {
   Download: true,
   CopySharedLink: true,
   UseChat: true,
+  CreateKnowledgeBase: false,
 };
 
 /**

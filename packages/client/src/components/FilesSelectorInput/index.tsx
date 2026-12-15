@@ -50,7 +50,7 @@ export default inject<
   TStore,
   ExternalFilesSelectorInputWrapperProps,
   InjectedFilesSelectorInputWrapperProps
->(({ filesSelectorInput, settingsStore, filesSettingsStore, dialogsStore }) => {
+>(({ filesSelectorInput, settingsStore, filesSettingsStore, dialogsStore, appsStore }) => {
   const { basePath, newPath, setNewPath, setBasePath, toDefault, isErrorPath } =
     filesSelectorInput;
 
@@ -66,6 +66,8 @@ export default inject<
   const filesSelectorSettings = {
     getIcon,
     filesSettings: filesSettings as unknown as FilesSettingsDto,
+    withRoomsTreeFolder: appsStore.isInstalled("ai-rooms"),
+    withFormsTreeFolder: appsStore.isInstalled("ai-forms"),
   };
 
   return {

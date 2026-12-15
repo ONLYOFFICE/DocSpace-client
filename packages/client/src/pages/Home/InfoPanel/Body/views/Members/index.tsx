@@ -152,7 +152,8 @@ const Members = ({
     return () => {
       cancelled = true;
     };
-  }, [privateRoomId]);
+    // A member invited or removed while the list is open changes the count.
+  }, [privateRoomId, total]);
   const [, setLinksReadiness] = React.useState(0);
 
   // Spec: private-rooms/encryption-core, "The secret of a link is wrapped for those who manage links"

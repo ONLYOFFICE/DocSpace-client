@@ -46,7 +46,8 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 /**
  * The "Choose your upgrade path" dialog a standalone Community portal offers
@@ -70,7 +71,8 @@ const DASHBOARD_URL = "/dashboard";
 // clock is pinned to keep the portal on the plan the case is about.
 const FIXED_NOW = new Date("2026-02-10T12:00:00.000Z");
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const SITE = "https://www.onlyoffice.com/ru";
 

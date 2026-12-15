@@ -43,8 +43,12 @@ import {
   selfByTypeHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip, walkTour } from "./helpers/tour";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // The Overview's integrations card is a Docs Connect surface, so it renders in
 // SaaS only and its tour step is dropped on a standalone portal - which

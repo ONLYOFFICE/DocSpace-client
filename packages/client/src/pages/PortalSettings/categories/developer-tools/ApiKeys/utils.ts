@@ -47,6 +47,7 @@ export enum PermissionGroup {
   accounts = "accounts",
   files = "files",
   rooms = "rooms",
+  ai = "ai",
 }
 
 export const getCategoryTranslation = (
@@ -62,6 +63,8 @@ export const getCategoryTranslation = (
       return t("Common:OAuthFilesName");
     case PermissionGroup.rooms:
       return t("Common:OAuthRoomsName");
+    case PermissionGroup.ai:
+      return t("Common:OAuthAiName");
     default:
       return "";
   }
@@ -100,6 +103,10 @@ export const getFilteredOptions = (
       if (!options.rooms) options.rooms = defaultObj;
       if (isRead) options.rooms.isRead = obj;
       else options.rooms.isWrite = { ...obj, isDisabled: isUser };
+    } else if (permission.startsWith("ai:")) {
+      if (!options.ai) options.ai = defaultObj;
+      if (isRead) options.ai.isRead = obj;
+      else options.ai.isWrite = obj;
     }
   });
 
@@ -135,7 +142,7 @@ export const getPermissionsOptionTranslation = (
 };
 
 export const sortPermissions = (list: React.ReactNode[]) => {
-  const keyOrder = ["files", "rooms", "profile", "accounts"];
+  const keyOrder = ["files", "rooms", "ai", "profile", "accounts"];
 
   return list.sort((a, b) => {
     const aKey = (a as React.ReactElement).key ?? "";

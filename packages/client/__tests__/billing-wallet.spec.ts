@@ -42,7 +42,12 @@ import {
   settingAuthWithSocket,
   PATH as SETTINGS_PATH,
 } from "@docspace/shared/__mocks__/handlers/settings/settings";
-import { expect, test } from "./fixtures/base";
+import {
+  expect,
+  isAppLoaded,
+  navigateInApp,
+  test,
+} from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -53,7 +58,8 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({ freshPage: false, sharedContextOptions: { locale: "en-US", timezoneId: "UTC" } });
+test.describe.configure({ mode: "default" });
 
 const TOP_UP_SETTINGS_PATH = "portal/payment/topupsettings";
 const OPERATIONS_PATH = "portal/payment/customer/operations";
@@ -178,8 +184,23 @@ const providerError = () =>
     { status: 500, headers: { "Content-Type": "application/json" } },
   );
 
-const openWallet = async (page: Page, baseUrl: string, query = "") => {
-  await page.goto(`${baseUrl}/billing/wallet${query}`);
+const openWallet = async (
+  page: Page,
+  baseUrl: string,
+  query = "",
+  reload = false,
+) => {
+  if (!reload && isAppLoaded(page, baseUrl)) {
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("toast-content")).toHaveCount(0, {
+      timeout: 15000,
+    });
+    await navigateInApp(page, "/billing/usage");
+    await expect(page.getByText("Available credits")).toHaveCount(0);
+    await navigateInApp(page, `/billing/wallet${query}`);
+  } else {
+    await page.goto(`${baseUrl}/billing/wallet${query}`);
+  }
 
   await expect(page.getByText("Available credits")).toBeVisible();
 };
@@ -677,7 +698,7 @@ test.describe("Billing wallet", () => {
     page,
     baseUrl,
   }) => {
-    await openWallet(page, baseUrl);
+    await openWallet(page, baseUrl, "", true);
 
     await autoTopUpButton(page).click();
 
@@ -852,7 +873,7 @@ test.describe("Billing wallet", () => {
     );
     await wsMock.setupWebSocketMock();
 
-    await openWallet(page, baseUrl);
+    await openWallet(page, baseUrl, "", true);
 
     // The amount is rendered as separate tokens, so the container is matched as a whole.
     await expect(page.getByText("$50.00", { exact: true })).toBeVisible();

@@ -253,6 +253,8 @@ class PluginStore {
     IFloatingOperationsButtonClient
   > = new Map();
 
+  loadedFloatingOperations = new Set<string>();
+
   pluginDialogProps: null | IModalDialogClient = null;
 
   pluginSelectorProps: null | TSelectorProps = null;
@@ -340,6 +342,7 @@ class PluginStore {
 
     makeAutoObservable<this, "pluginLoads">(this, {
       pluginLoads: false,
+      loadedFloatingOperations: false,
       reactPluginModalState: observable.ref,
       reactSettingsSaveButtonState: observable.ref,
       articleWidgetItems: observable.shallow,
@@ -823,6 +826,13 @@ class PluginStore {
 
   removePluginFloatingOperations = (id: string) => {
     this.pluginFloatingOperationsButtons.delete(id);
+    this.loadedFloatingOperations.delete(id);
+  };
+
+  markFloatingOperationsLoaded = (id: string) => {
+    if (this.loadedFloatingOperations.has(id)) return false;
+    this.loadedFloatingOperations.add(id);
+    return true;
   };
 
   setPluginMediaViewerVisible = (value: boolean) => {
@@ -2486,6 +2496,11 @@ class PluginStore {
           ...value.dashboardCard,
           description:
             value.dashboardCard.description ?? plugin.descriptionLocale,
+        },
+        developerToolsCard: value.developerToolsCard && {
+          ...value.developerToolsCard,
+          description:
+            value.developerToolsCard.description ?? plugin.descriptionLocale,
         },
       });
     }

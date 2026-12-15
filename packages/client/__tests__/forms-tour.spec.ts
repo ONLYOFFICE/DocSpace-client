@@ -44,8 +44,12 @@ import {
   selfByTypeHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { ShareAccessRights } from "@docspace/shared/enums";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip, walkTour } from "./helpers/tour";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // packages/client/src/store/FormsTourStore.ts
 const TOUR_KEY = "forms_tour_pending";

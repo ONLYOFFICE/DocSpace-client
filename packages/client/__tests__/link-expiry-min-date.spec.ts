@@ -50,7 +50,11 @@ import {
   getEmptyInvitationLink,
 } from "@docspace/shared/__mocks__/handlers";
 import { getInvitationLink } from "@docspace/shared/__mocks__/handlers/files/roomInvite";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // A link's expiry may be today but never in the past. The calendar disables a
 // day before the day minDate falls on, so the pickers pass minDate = now: today

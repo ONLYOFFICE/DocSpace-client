@@ -39,7 +39,7 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { test } from "./fixtures/base";
+import { expect, test } from "./fixtures/base";
 import { getUrlWithQueryParams } from "./helpers/getUrlWithQueryParams";
 
 const URL = "/login/confirm/EmailChange";
@@ -71,6 +71,11 @@ const URL_WITH_PARAMS = getUrlWithQueryParams(URL, QUERY_PARAMS);
 
 test("email change without auth", async ({ page, baseUrl }) => {
   await page.goto(`${baseUrl}${URL_WITH_PARAMS}`);
+
+  await page.waitForURL(`${baseUrl}/login?emailChange=true`, {
+    waitUntil: "load",
+  });
+  await expect(page.getByTestId("login_button")).toBeVisible();
 
   await expectScreenshot(page,[
     "desktop",

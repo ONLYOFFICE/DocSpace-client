@@ -211,10 +211,10 @@ The server SHALL report on a file of an active private room, to the room's owner
 - **THEN** the room reports CanUseAi as false
 
 ### Requirement: The E2E rooms app gates private rooms
-The server SHALL serve private rooms only while the E2E rooms app of the portal is on. While it is off, `GET files/@private` answers 404, the root folders request leaves the Private root out, no rooms listing holds a private room, the creation of one is refused with 403, and a request that names a private room, a folder or a file of it by id is refused. The routes of the caller's own encryption key pair SHALL NOT depend on the app. Switching the app off SHALL NOT delete anything.
+The server SHALL serve private rooms only while the E2E rooms app of the portal is on. While it is off, `GET files/@encrypted` answers 404, the root folders request leaves the Private root out, no rooms listing holds a private room, the creation of one is refused with 403, and a request that names a private room, a folder or a file of it by id is refused. The routes of the caller's own encryption key pair SHALL NOT depend on the app. Switching the app off SHALL NOT delete anything.
 
 #### Scenario: App off, section requested
-- **WHEN** the E2E rooms app is off and a client requests `GET files/@private`
+- **WHEN** the E2E rooms app is off and a client requests `GET files/@encrypted`
 - **THEN** the server answers 404
 
 #### Scenario: App off, root folders

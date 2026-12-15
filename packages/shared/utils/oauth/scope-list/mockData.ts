@@ -58,6 +58,16 @@ export const mockScopes: TScope[] = [
     type: ScopeType.write,
   },
   {
+    name: "ai:read",
+    group: ScopeGroup.ai,
+    type: ScopeType.read,
+  },
+  {
+    name: "ai:write",
+    group: ScopeGroup.ai,
+    type: ScopeType.write,
+  },
+  {
     name: "claudeai",
     group: ScopeGroup.rooms,
     type: ScopeType.write,

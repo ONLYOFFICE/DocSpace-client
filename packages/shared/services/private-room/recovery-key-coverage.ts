@@ -73,7 +73,7 @@ export type RoomCoverage = {
   /** Files the server could not store, even when sent once more. */
   failed: number;
   /** Why the run stopped before the end of the room. */
-  stopped?: "locked" | "key-changed";
+  stopped?: "locked" | "key-changed" | "not-allowed" | "write-refused";
 };
 
 // The pass asks nothing: a changed key of a member leaves the file as it is.
@@ -130,8 +130,24 @@ export async function coverRoomForRecoveryKey(
   const recoveryPublicKey = new Uint8Array(base64ToArrayBuffer(key.publicKey));
   const notStored: number[] = [];
 
+  /** The key is still the trusted one, the record was read and existing files are allowed. */
+  // Spec: private-rooms/encryption-core, "The pass asks for the decision before every batch"
+  const stillAllowed = () => {
+    if (!sameKey(getTrustedRecoveryKey(), key)) {
+      result.stopped = "key-changed";
+      return false;
+    }
+    const { recordRead, decision } = getRecoveryKeyTrustState();
+    if (!recordRead || decision !== "allowed") {
+      result.stopped = "not-allowed";
+      return false;
+    }
+    return true;
+  };
+
   /** One read and one write; false when the run must stop. */
   const coverBatch = async (fileIds: number[], lastTry: boolean) => {
+    if (!stillAllowed()) return false;
     // Spec: private-rooms/encryption-core, "The pass takes the personal key anew for every batch"
     const identity = SecretStorage.getCached(userId);
     if (!identity) {
@@ -162,12 +178,16 @@ export async function coverRoomForRecoveryKey(
         wipeDek(dek);
       }
     }
-    if (!sameKey(getTrustedRecoveryKey(), key)) {
-      result.stopped = "key-changed";
+    if (!stillAllowed()) return false;
+    if (items.length === 0) return true;
+    let written: Awaited<ReturnType<typeof setFileEncryptionKeysBatch>>;
+    try {
+      written = await setFileEncryptionKeysBatch(items);
+    } catch {
+      // A write refused as a whole ends the run.
+      result.stopped = "write-refused";
       return false;
     }
-    if (items.length === 0) return true;
-    const written = await setFileEncryptionKeysBatch(items);
     const coveredBefore = result.covered;
     for (const item of written) {
       // A key replaced during the write is named among the skipped: not covered.
@@ -199,9 +219,12 @@ export async function coverRoomForRecoveryKey(
       afterFileId,
       COVERAGE_PAGE_SIZE,
     );
+    const last = page.fileIds[page.fileIds.length - 1];
+    // A page that does not move on ends the room.
+    if (last === undefined || last <= afterFileId) break;
     if (!(await inBatches(page.fileIds, false))) return result;
-    if (!page.hasMore || page.fileIds.length === 0) break;
-    afterFileId = page.fileIds[page.fileIds.length - 1];
+    if (!page.hasMore) break;
+    afterFileId = last;
   }
   // A file the server could not store is sent once more, then waits.
   await inBatches(notStored, true);
@@ -228,7 +251,11 @@ export type PassOutcome =
   /** The browser has no lock shared by tabs: no pass runs. */
   | "no-lock"
   | "locked"
-  | "key-changed";
+  | "key-changed"
+  /** The decision about existing files was withdrawn or the record is no longer read. */
+  | "not-allowed"
+  /** The server refused a batch write as a whole. */
+  | "write-refused";
 
 /**
  * The rooms of the Private section the user may create in. The section lists

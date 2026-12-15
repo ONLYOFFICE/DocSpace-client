@@ -415,6 +415,54 @@ describe("The loop over rooms", () => {
     });
   });
 
+  describe("The pass asks for the decision before every batch", () => {
+    const twoBatches = () =>
+      Array.from({ length: COVERAGE_BATCH_SIZE + 1 }, (_, i) => i + 1);
+
+    it("Decision withdrawn during the pass", async () => {
+      roomsWith({ 10: twoBatches(), 20: [5000] });
+      ownEntryPerBatch();
+      // The record is read again during the first write: existing files are declined now.
+      env.write.mockImplementationOnce(async (items: Array<{ fileId: number }>) => {
+        env.state = { recordRead: true, decision: "declined" };
+        return items.map((item) => ({
+          fileId: item.fileId,
+          skippedUserIds: [],
+          alreadyWrittenUserIds: [],
+        }));
+      });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("not-allowed");
+
+      expect(env.write).toHaveBeenCalledTimes(1);
+      expect(env.readOwn).toHaveBeenCalledTimes(1);
+    });
+
+    it("Write refused", async () => {
+      roomsWith({ 10: twoBatches(), 20: [5000] });
+      ownEntryPerBatch();
+      env.write.mockRejectedValueOnce(new Error("403"));
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("write-refused");
+
+      expect(env.log.slice(env.log.indexOf("write") + 1)).toEqual([]);
+    });
+
+    it("Report that does not move on", async () => {
+      roomsWith({ 10: [1], 20: [7] });
+      const report = env.report.getMockImplementation()!;
+      // Room 10 answers every page with the same id, as if the cursor were not read.
+      env.report.mockImplementation(async (room: number, after: number, count: number) =>
+        room === 10 ? { fileIds: [1], hasMore: true } : report(room, after, count),
+      );
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(env.report.mock.calls.filter(([room]) => room === 10)).toHaveLength(2);
+      expect(writtenIds()).toEqual([[1], [7]]);
+    });
+  });
+
   describe("One tab runs the pass at a time", () => {
     it("Two tabs unlocked", async () => {
       roomsWith({ 10: [1] });

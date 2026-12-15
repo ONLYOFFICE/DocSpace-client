@@ -45,6 +45,7 @@ vi.mock("@docspace/shared/api/privacy", () => ({
 }));
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import { unlockWithPassphrase } from "@docspace/shared/services/encryption/identity";
 import { deleteEncryptionKey } from "@docspace/shared/api/privacy";
 
@@ -141,6 +142,31 @@ describe("useDeleteUnusedKeysFlow", () => {
     expect(forgetKey).toHaveBeenCalledTimes(1);
     expect(toastr.error).toHaveBeenCalledWith(
       "Common:UnusedEncryptionKeysPartialFailure",
+    );
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: Unused keys", () => {
+  const messageWith = (hasRecoveryKey: boolean) => {
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Harness
+          encryptionKeys={[leftovers[0], selected, leftovers[1]]}
+          refreshKeysFromServer={vi.fn()}
+        />
+      </HasRecoveryKeyContext.Provider>,
+    );
+    act(() => latest.request());
+    return captured.confirmation?.message;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(messageWith(false)).toBe("Common:UnusedEncryptionKeysNotice");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(messageWith(true)).toBe(
+      "Common:UnusedEncryptionKeysNoticeWithRecoveryKey",
     );
   });
 });

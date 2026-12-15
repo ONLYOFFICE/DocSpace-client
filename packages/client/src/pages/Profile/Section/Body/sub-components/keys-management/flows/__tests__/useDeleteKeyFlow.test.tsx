@@ -84,6 +84,7 @@ vi.mock("react-i18next", () => ({
 }));
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import { unlockWithPassphrase } from "@docspace/shared/services/encryption/identity";
 import { InvalidPassphraseError } from "@docspace/shared/services/encryption/errors";
 import { deleteEncryptionKey } from "@docspace/shared/api/privacy";
@@ -352,5 +353,38 @@ describe("useDeleteKeyFlow", () => {
       expect(signal.aborted).toBe(true);
       expect(captured.confirmation).toBeNull();
     });
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: Delete key", () => {
+  const textsWith = async (hasRecoveryKey: boolean) => {
+    vi.mocked(findRoomsWithOwnAccess).mockResolvedValueOnce([
+      { id: 1, title: "Alpha" },
+    ] as never);
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Harness userId="user-1" refreshKeysFromServer={vi.fn()} />
+      </HasRecoveryKeyContext.Provider>,
+    );
+    await act(async () => latest.request(sampleKey));
+    return [
+      captured.confirmation?.message,
+      (captured.confirmation?.details as { props: { children: string } })
+        .props.children,
+    ];
+  };
+
+  it("Without a recovery key the text is the former one", async () => {
+    expect(await textsWith(false)).toEqual([
+      "Common:DeleteKeyWarning",
+      `Common:DeleteKeyAffectedRooms ${JSON.stringify({ rooms: "Alpha" })}`,
+    ]);
+  });
+
+  it("With a recovery key the text is the new one", async () => {
+    expect(await textsWith(true)).toEqual([
+      "Common:DeleteKeyWarningWithRecoveryKey",
+      `Common:DeleteKeyAffectedRoomsWithRecoveryKey ${JSON.stringify({ rooms: "Alpha" })}`,
+    ]);
   });
 });

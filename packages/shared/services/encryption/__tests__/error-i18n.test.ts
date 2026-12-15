@@ -33,8 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { render } from "@testing-library/react";
 import type { TFunction } from "i18next";
+import { createElement } from "react";
 import { describe, expect, it } from "vitest";
+
+import { HasRecoveryKeyProvider } from "../../../context/recovery-key";
 
 import {
   getEncryptionErrorMessage,
@@ -94,5 +98,27 @@ describe("getSpecificEncryptionErrorMessage", () => {
     expect(getEncryptionErrorMessage(t, new DecryptionError("tag"))).toBe(
       "Common:EncryptionError",
     );
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: encryption errors", () => {
+  const textWith = (hasRecoveryKey: boolean) => {
+    const view = render(
+      createElement(HasRecoveryKeyProvider, { value: hasRecoveryKey }),
+    );
+    const text = getSpecificEncryptionErrorMessage(t, new KeyReplacedError());
+    view.unmount();
+    return text;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(textWith(false)).toBe("Common:EncryptedFileKeyReplaced");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(textWith(true)).toBe("Common:EncryptedFileKeyReplacedWithRecoveryKey");
+    expect(
+      getSpecificEncryptionErrorMessage(t, new KeyReplacedError()),
+    ).toBe("Common:EncryptedFileKeyReplaced");
   });
 });

@@ -372,9 +372,13 @@ const KeysManagement = ({
       {deleteUnused.unusedCount > 0 ? (
         <div className={styles.resetSection} data-testid="unused_keys_notice">
           <span className={styles.resetHint}>
-            {t("Common:UnusedEncryptionKeysNotice", {
-              count: deleteUnused.unusedCount,
-            })}
+            {hasRecoveryKey
+              ? t("Common:UnusedEncryptionKeysNoticeWithRecoveryKey", {
+                  count: deleteUnused.unusedCount,
+                })
+              : t("Common:UnusedEncryptionKeysNotice", {
+                  count: deleteUnused.unusedCount,
+                })}
           </span>
           <Button
             className={styles.resetButton}
@@ -531,7 +535,11 @@ const KeysManagement = ({
           <KeyWarningBar
             danger
             title={t("Common:ResetEncryptionKeysTitle")}
-            text={t("Common:ResetEncryptionKeysHint")}
+            text={
+              hasRecoveryKey
+                ? t("Common:ResetEncryptionKeysHintWithRecoveryKey")
+                : t("Common:ResetEncryptionKeysHint")
+            }
             action={
               <Button
                 size={ButtonSize.small}

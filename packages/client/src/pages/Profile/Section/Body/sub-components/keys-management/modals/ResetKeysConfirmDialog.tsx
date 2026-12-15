@@ -35,6 +35,7 @@
 
 import React, { useEffect, useMemo, useState, useId } from "react";
 import { useTranslation } from "react-i18next";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import {
   ModalDialog,
@@ -64,6 +65,7 @@ export const ResetKeysConfirmDialog: React.FC<ResetKeysConfirmDialogProps> = ({
   isPending,
 }) => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const titleId = useId();
   const expectedToken = t("Common:ResetEncryptionKeysConfirmationToken");
   const [typed, setTyped] = useState("");
@@ -102,7 +104,9 @@ export const ResetKeysConfirmDialog: React.FC<ResetKeysConfirmDialogProps> = ({
         >
           <div id="reset-keys-warning" role="alert">
             <Text fontSize="13px" noSelect>
-              {t("Common:ResetEncryptionKeysWarning")}
+              {hasRecoveryKey
+                ? t("Common:ResetEncryptionKeysWarningWithRecoveryKey")
+                : t("Common:ResetEncryptionKeysWarning")}
             </Text>
           </div>
           <div id="reset-keys-confirmation">

@@ -37,6 +37,8 @@
 import React, { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
@@ -76,6 +78,7 @@ export const RecoveryPhraseContent = ({
   accountLabel,
 }: RecoveryPhraseContentProps) => {
   const { t, i18n } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
 
   const words = useMemo(() => mnemonic.trim().split(/\s+/), [mnemonic]);
   const wordCount = words.length;
@@ -106,10 +109,15 @@ export const RecoveryPhraseContent = ({
         accountLabel: t("Common:Account"),
         phraseLabel: t("Common:RecoveryKitPhraseLabel"),
         whatTitle: t("Common:RecoveryKitWhatTitle"),
-        whatText: t("Common:RecoveryKitWhatText", {
-          organizationName: getBrandName("OrganizationName"), productName,
-          wordCount,
-        }),
+        whatText: hasRecoveryKey
+          ? t("Common:RecoveryKitWhatTextWithRecoveryKey", {
+              organizationName: getBrandName("OrganizationName"), productName,
+              wordCount,
+            })
+          : t("Common:RecoveryKitWhatText", {
+              organizationName: getBrandName("OrganizationName"), productName,
+              wordCount,
+            }),
         howTitle: t("Common:RecoveryKitHowTitle"),
         howText: t("Common:RecoveryKitHowText", {
           action: t("Common:UseRecoveryPhrase"),
@@ -117,11 +125,13 @@ export const RecoveryPhraseContent = ({
         }),
         storageTitle: t("Common:RecoveryKitStorageTitle"),
         storageText: t("Common:RecoveryKitStorageText"),
-        warning: t("Common:RecoveryPhraseWarning"),
+        warning: hasRecoveryKey
+          ? t("Common:RecoveryPhraseWarningWithRecoveryKey")
+          : t("Common:RecoveryPhraseWarning"),
         footer: t("Common:RecoveryKitFooter", { organizationName: getBrandName("OrganizationName"), productName }),
       },
     });
-  }, [words, wordCount, accountLabel, i18n, t]);
+  }, [words, wordCount, accountLabel, i18n, t, hasRecoveryKey]);
 
   const handlePrintKit = useCallback(() => {
     printRecoveryKit(buildKitHtml());
@@ -144,11 +154,19 @@ export const RecoveryPhraseContent = ({
 
   return (
     <div className={styles.container}>
-      <Text className={styles.description}>{t("Common:RecoveryPhraseHint")}</Text>
+      <Text className={styles.description}>
+        {hasRecoveryKey
+          ? t("Common:RecoveryPhraseHintWithRecoveryKey")
+          : t("Common:RecoveryPhraseHint")}
+      </Text>
 
       <KeyWarningBar
         title={t("Common:RecoveryPhraseWarningTitle")}
-        text={t("Common:RecoveryPhraseWarningText")}
+        text={
+          hasRecoveryKey
+            ? t("Common:RecoveryPhraseWarningTextWithRecoveryKey")
+            : t("Common:RecoveryPhraseWarningText")
+        }
         dataTestId="recovery_phrase_warning"
       />
 

@@ -37,6 +37,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 import { ResetKeysConfirmDialog } from "../ResetKeysConfirmDialog";
 
 type DialogProps = React.ComponentProps<typeof ResetKeysConfirmDialog>;
@@ -84,5 +86,27 @@ describe("ResetKeysConfirmDialog", () => {
     await user.keyboard("{Enter}");
 
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: Reset dialog", () => {
+  const renderWith = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <ResetKeysConfirmDialog visible onConfirm={vi.fn()} onCancel={vi.fn()} />
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    renderWith(false);
+    expect(screen.getByText("Common:ResetEncryptionKeysWarning")).toBeInTheDocument();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    renderWith(true);
+    expect(
+      screen.getByText("Common:ResetEncryptionKeysWarningWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:ResetEncryptionKeysWarning")).toBeNull();
   });
 });

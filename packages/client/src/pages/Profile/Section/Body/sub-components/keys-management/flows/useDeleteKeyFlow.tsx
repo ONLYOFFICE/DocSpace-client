@@ -41,6 +41,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
@@ -88,6 +89,7 @@ export function useDeleteKeyFlow({
   onForgotPassphrase,
 }: Deps): DeleteKeyFlow {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<TEncryptionKeyPair | null>(null);
   const [verifying, setVerifying] = useState<TEncryptionKeyPair | null>(null);
@@ -140,11 +142,12 @@ export function useDeleteKeyFlow({
 
   let affectedRoomsText: string | null = null;
   if (affectedRooms.status === "done") {
-    affectedRoomsText = affectedRooms.rooms.length
-      ? t("Common:DeleteKeyAffectedRooms", {
-          rooms: affectedRooms.rooms.map((room) => room.title).join(", "),
-        })
-      : t("Common:DeleteKeyNoAffectedRooms");
+    const rooms = affectedRooms.rooms.map((room) => room.title).join(", ");
+    affectedRoomsText = !affectedRooms.rooms.length
+      ? t("Common:DeleteKeyNoAffectedRooms")
+      : hasRecoveryKey
+        ? t("Common:DeleteKeyAffectedRoomsWithRecoveryKey", { rooms })
+        : t("Common:DeleteKeyAffectedRooms", { rooms });
   }
 
   const onPassphraseSubmit = useCallback(
@@ -192,7 +195,11 @@ export function useDeleteKeyFlow({
         <ConfirmationModal
           visible
           title={t("Common:DeleteKey")}
-          message={t("Common:DeleteKeyWarning")}
+          message={
+            hasRecoveryKey
+              ? t("Common:DeleteKeyWarningWithRecoveryKey")
+              : t("Common:DeleteKeyWarning")
+          }
           details={
             affectedRoomsText ? (
               <Text fontSize="13px" fontWeight={600}>

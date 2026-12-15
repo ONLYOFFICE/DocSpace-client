@@ -37,6 +37,8 @@ import { render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+
 const encryption = vi.hoisted(() => ({ isUnlocked: true }));
 
 vi.mock("@docspace/shared/context/encryption", () => ({
@@ -100,5 +102,37 @@ describe("A private room names the files wrapped for a key the user no longer ho
     renderNotice(6, false);
 
     expect(screen.queryByTestId(NOTICE)).toBeNull();
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: Replaced key notice", () => {
+  const renderWith = (hasRecoveryKey: boolean) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Provider
+          filesStore={{ replacedKeyFilesCount: 6 }}
+          treeFoldersStore={{ isPrivacyFolder: true }}
+        >
+          <PrivateRoomReplacedKeyNotice />
+        </Provider>
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  it("Without a recovery key the text is the former one", () => {
+    renderWith(false);
+    const notice = screen.getByRole("region", {
+      name: "Common:PrivateRoomReplacedKeyBarTitle",
+    });
+    expect(notice).toHaveTextContent("Common:PrivateRoomReplacedKeyBarText_other");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    renderWith(true);
+    const notice = screen.getByRole("region", {
+      name: "Common:PrivateRoomReplacedKeyBarTitleWithRecoveryKey",
+    });
+    expect(notice).toHaveTextContent(
+      "Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey",
+    );
   });
 });

@@ -33,7 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { render } from "@testing-library/react";
 import type { TFunction } from "i18next";
+import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../room-encryption", async (io) => ({
@@ -76,9 +78,11 @@ import {
   rewrapPendingAccessOfMember,
   sendPrivateRoomInvitations,
   notInvitedReasons,
+  reencryptFailureText,
   skippedMemberNotices,
   verifyInvitees,
 } from "../room-member-flows";
+import { HasRecoveryKeyProvider } from "../../../context/recovery-key";
 import { pendingAccessStore } from "../pending-access";
 
 declare global {
@@ -1154,5 +1158,28 @@ describe("getNewOwnerKeyRefusal", () => {
     await expect(
       getNewOwnerKeyRefusal(t, ROOM_ID, { id: "u-ann" }, "u-me"),
     ).resolves.toBeNull();
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: re-wrap of files for a replaced key", () => {
+  const textWith = (hasRecoveryKey: boolean) => {
+    const view = render(
+      createElement(HasRecoveryKeyProvider, { value: hasRecoveryKey }),
+    );
+    const text = reencryptFailureText(t, [1, 2], [1, 2]);
+    view.unmount();
+    return text;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(textWith(false)).toBe(
+      `Common:PrivateRoomReplacedKeyBarText_other ${JSON.stringify({ count: 2 })}`,
+    );
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(textWith(true)).toBe(
+      `Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey ${JSON.stringify({ count: 2 })}`,
+    );
   });
 });

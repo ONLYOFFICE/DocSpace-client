@@ -421,7 +421,11 @@ self: FilesActionStore,file: TActionItem
     } else {
       // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
       if (result.keyReplaced) {
-        toastr.error(i18n.t("Common:EncryptedFileKeyReplaced"));
+        toastr.error(
+          self.filesSettingsStore.activeRecoveryKey
+            ? i18n.t("Common:EncryptedFileKeyReplacedWithRecoveryKey")
+            : i18n.t("Common:EncryptedFileKeyReplaced"),
+        );
       } else {
         if (result.error) {
           console.error("[ENCRYPTION] downloadEncryptedFile:", result.error);
@@ -647,9 +651,11 @@ const downloadDecryptedZipImpl = async (
       if (replacedKeyFailures === failures.length) {
         const count = failures.length;
         toastr.error(
-          count === 1
-            ? i18n.t("Common:PrivateRoomReplacedKeyBarText_one", { count })
-            : i18n.t("Common:PrivateRoomReplacedKeyBarText_other", { count }),
+          self.filesSettingsStore.activeRecoveryKey
+            ? i18n.t("Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey", { count })
+            : count === 1
+              ? i18n.t("Common:PrivateRoomReplacedKeyBarText_one", { count })
+              : i18n.t("Common:PrivateRoomReplacedKeyBarText_other", { count }),
         );
       } else {
         toastr.error(i18n.t("Files:DecryptAllFailed"));

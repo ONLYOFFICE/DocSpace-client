@@ -33,7 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { createContext, useContext } from "react";
+import {
+  createContext,
+  createElement,
+  type ReactNode,
+  useContext,
+  useEffect,
+} from "react";
 
 // Spec: private-rooms/key-management, "Texts about who can open the files have a wording for a portal with a recovery key".
 /**
@@ -44,3 +50,24 @@ import { createContext, useContext } from "react";
 export const HasRecoveryKeyContext = createContext(false);
 
 export const useHasRecoveryKey = () => useContext(HasRecoveryKeyContext);
+
+let active = false;
+
+export const hasActiveRecoveryKey = () => active;
+
+export const HasRecoveryKeyProvider = ({
+  value,
+  children,
+}: {
+  value: boolean;
+  children?: ReactNode;
+}) => {
+  active = value;
+  useEffect(
+    () => () => {
+      active = false;
+    },
+    [],
+  );
+  return createElement(HasRecoveryKeyContext.Provider, { value }, children);
+};

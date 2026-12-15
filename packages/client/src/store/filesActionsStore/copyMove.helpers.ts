@@ -409,7 +409,11 @@ self: FilesActionStore,
 
   // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
   if (items.length === 1 && keyReplaced) {
-    toastr.error(i18n.t("Common:EncryptedFileKeyReplaced"));
+    toastr.error(
+      self.filesSettingsStore.activeRecoveryKey
+        ? i18n.t("Common:EncryptedFileKeyReplacedWithRecoveryKey")
+        : i18n.t("Common:EncryptedFileKeyReplaced"),
+    );
     return;
   }
 

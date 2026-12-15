@@ -43,6 +43,7 @@ import {
   getRoomMissingFileKeys,
 } from "../../api/privacy";
 import { getRoomMembers, setRoomSecurity } from "../../api/rooms";
+import { hasActiveRecoveryKey } from "../../context/recovery-key";
 import { MembersSubjectType } from "../../enums";
 import { readAllPages } from "../../utils/readAllPages";
 import type { IdentityKeyPair } from "../encryption/types";
@@ -258,6 +259,9 @@ export const reencryptFailureText = (
   const count = failed.length;
   const replaced = new Set(keyReplacedFileIds);
   if (count > 0 && failed.every((id) => replaced.has(id))) {
+    if (hasActiveRecoveryKey()) {
+      return t("Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey", { count });
+    }
     return count === 1
       ? t("Common:PrivateRoomReplacedKeyBarText_one", { count })
       : t("Common:PrivateRoomReplacedKeyBarText_other", { count });

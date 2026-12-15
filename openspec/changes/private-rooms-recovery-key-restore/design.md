@@ -560,11 +560,13 @@ concerned. Tasks 2.3 and 2.5 wait for the server's groups 3 and 1.
     after the existing one with the ending `WithRecoveryKey`, two literal
     `t()` calls chosen by `useHasRecoveryKey()`, no computed key name, the
     brand and the product through variables. A call site outside React
-    takes the same boolean as an argument: `error-i18n.ts` gets an optional
-    parameter that its React callers fill from the context, and the two
-    store helpers read `filesSettingsStore.activeRecoveryKey`. The plural
-    `PrivateRoomReplacedKeyBarText` gets
-    `PrivateRoomReplacedKeyBarTextWithRecoveryKey_one` and `_other`.
+    reads `hasActiveRecoveryKey()` of the same module, which the provider
+    sets while it is mounted (`error-i18n.ts`, `room-member-flows.ts`), and
+    the two store helpers read `filesSettingsStore.activeRecoveryKey`. The
+    provider wraps `EncryptionProvider` in the client and the SDK. The plural
+    `PrivateRoomReplacedKeyBarText` gets one second key,
+    `PrivateRoomReplacedKeyBarTextWithRecoveryKey`, with the number after a
+    colon, so no call site picks a plural form.
     `EncryptedFileKeyReplacedHint` is shown by the editor only, which
     mounts no provider; it keeps its one wording in this stage (proposal,
     decision 3). The SDK shows the second wording of
@@ -641,7 +643,7 @@ New texts:
 
 `RecoveryKeyIssuedFileTitle` reuses `Common:RecoveryKeyFingerprint` for the
 label of the fingerprint and `Common:KeyChangedRefuse` for the second
-button. Counted texts get their plural forms in the task that adds them.
+button. A counted text puts the number after a colon, in one key.
 
 Second wordings (decision 15), shown only with an active recovery key in
 the files settings; the existing key and its value stay:
@@ -660,9 +662,8 @@ the files settings; the existing key and its value stay:
 | `DeleteKeyWarningWithRecoveryKey` | `DeleteKeyWarning` | Warning: Deleting this encryption key will make files encrypted with this key inaccessible to you until an administrator of your organization returns your access. Are you sure you want to continue? |
 | `UnusedEncryptionKeysNoticeWithRecoveryKey` | `UnusedEncryptionKeysNotice` | {{count}} more encryption key(s) are stored for your account but not used. Files shared only with them cannot be opened; an administrator of your organization may be able to return your access to them. |
 | `EncryptedFileKeyReplacedWithRecoveryKey` | `EncryptedFileKeyReplaced` | This file was encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to it. |
-| `PrivateRoomReplacedKeyBarTitleWithRecoveryKey` | `PrivateRoomReplacedKeyBarTitle` | Some files need your access returned |
-| `PrivateRoomReplacedKeyBarTextWithRecoveryKey_one` | `PrivateRoomReplacedKeyBarText_one` | {{count}} file here was encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to it. |
-| `PrivateRoomReplacedKeyBarTextWithRecoveryKey_other` | `PrivateRoomReplacedKeyBarText_other` | {{count}} files here were encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to them. |
+| `PrivateRoomReplacedKeyBarTitleWithRecoveryKey` | `PrivateRoomReplacedKeyBarTitle` | Some files need an administrator to return your access |
+| `PrivateRoomReplacedKeyBarTextWithRecoveryKey` | `PrivateRoomReplacedKeyBarText_one`, `_other` | Files here encrypted for an encryption key you no longer have: {{count}}. Ask an administrator of your organization to return your access to them. |
 | `GhostStateDetectedWithRecoveryKey` | `GhostStateDetected` | Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open encryption settings</0> to re-verify, or ask an administrator of your organization to return your access. |
 
 `KeySetupIntroWithRecoveryKey` (stage 2) ends its description with "The

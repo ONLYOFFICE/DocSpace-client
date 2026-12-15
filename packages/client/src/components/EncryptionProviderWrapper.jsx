@@ -57,7 +57,10 @@ import {
   usePasskeyUnlock,
 } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  HasRecoveryKeyProvider,
+  useHasRecoveryKey,
+} from "@docspace/shared/context/recovery-key";
 import { isPrivateLinkPage } from "@docspace/shared/utils/privateLinkPage";
 import RecoveryKeyTrust from "./RecoveryKeyTrust";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
@@ -126,32 +129,42 @@ export const RoomUnlockEffect = inject(
 
 export const GhostStateToastEffect = () => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   React.useEffect(() => {
     registerGhostStateHandler(() => {
-      toastr.warning(
-        <Trans
-          i18nKey="Common:GhostStateDetected"
-          t={t}
-          components={[
-            <Link
-              key="reset"
-              tag="a"
-              isHovered
-              color="accent"
-              onClick={() => {
-                toastr.clear();
-                window.location.href = "/profile/encryption";
-              }}
-            />,
-          ]}
+      const components = [
+        <Link
+          key="reset"
+          tag="a"
+          isHovered
+          color="accent"
+          onClick={() => {
+            toastr.clear();
+            window.location.href = "/profile/encryption";
+          }}
         />,
+      ];
+      toastr.warning(
+        hasRecoveryKey ? (
+          <Trans
+            i18nKey="Common:GhostStateDetectedWithRecoveryKey"
+            t={t}
+            components={components}
+          />
+        ) : (
+          <Trans
+            i18nKey="Common:GhostStateDetected"
+            t={t}
+            components={components}
+          />
+        ),
         null,
         60000,
         true,
       );
     });
     return () => clearGhostStateHandler();
-  }, [t]);
+  }, [t, hasRecoveryKey]);
   return null;
 };
 
@@ -315,25 +328,23 @@ const EncryptionProviderWrapper = observer(
       : null;
 
   return (
-    <EncryptionProvider
-      userKeys={userKeys}
-      keysLoaded={Array.isArray(keys)}
-      PassphraseDialog={PassphraseUnlockAdapter}
-      KeyChangeDialog={KeyChangeDialog}
-      onKeysChanged={handleKeysChanged}
-    >
-      <FilenameRecoveryEffect />
-      <RoomUnlockEffect />
-      <DeviceSetupHintEffect />
-      <GhostStateToastEffect />
-      {/* Spec: private-rooms/encryption-core, "The editor and the link visitor page take no part in recovery-key trust" */}
-      {isPrivateLinkPage(window.location.pathname) ? null : <RecoveryKeyTrust />}
-      <HasRecoveryKeyContext.Provider
-        value={!!filesSettingsStore?.activeRecoveryKey}
+    <HasRecoveryKeyProvider value={!!filesSettingsStore?.activeRecoveryKey}>
+      <EncryptionProvider
+        userKeys={userKeys}
+        keysLoaded={Array.isArray(keys)}
+        PassphraseDialog={PassphraseUnlockAdapter}
+        KeyChangeDialog={KeyChangeDialog}
+        onKeysChanged={handleKeysChanged}
       >
+        <FilenameRecoveryEffect />
+        <RoomUnlockEffect />
+        <DeviceSetupHintEffect />
+        <GhostStateToastEffect />
+        {/* Spec: private-rooms/encryption-core, "The editor and the link visitor page take no part in recovery-key trust" */}
+        {isPrivateLinkPage(window.location.pathname) ? null : <RecoveryKeyTrust />}
         {children}
-      </HasRecoveryKeyContext.Provider>
-    </EncryptionProvider>
+      </EncryptionProvider>
+    </HasRecoveryKeyProvider>
   );
 });
 

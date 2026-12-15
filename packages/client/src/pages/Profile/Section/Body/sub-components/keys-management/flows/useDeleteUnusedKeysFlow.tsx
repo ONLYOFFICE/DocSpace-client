@@ -35,6 +35,7 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
@@ -73,6 +74,7 @@ export function useDeleteUnusedKeysFlow({
   onForgotPassphrase,
 }: Deps): DeleteUnusedKeysFlow {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const [confirming, setConfirming] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [passphraseError, setPassphraseError] = useState<string | null>(null);
@@ -151,9 +153,13 @@ export function useDeleteUnusedKeysFlow({
         <ConfirmationModal
           visible
           title={t("Common:UnusedEncryptionKeysTitle")}
-          message={t("Common:UnusedEncryptionKeysNotice", {
-            count: unused.length,
-          })}
+          message={
+            hasRecoveryKey
+              ? t("Common:UnusedEncryptionKeysNoticeWithRecoveryKey", {
+                  count: unused.length,
+                })
+              : t("Common:UnusedEncryptionKeysNotice", { count: unused.length })
+          }
           onConfirm={onConfirm}
           onCancel={() => setConfirming(false)}
         />

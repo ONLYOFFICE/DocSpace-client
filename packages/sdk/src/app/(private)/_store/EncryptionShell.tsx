@@ -45,7 +45,7 @@ import {
 import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
 
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
@@ -119,26 +119,26 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
   }, [identityStore]);
 
   return (
-    <EncryptionProvider
-      userKeys={userKeys}
-      keysLoaded={identityStore.keys !== null}
-      PassphraseDialog={PassphraseDialogAdapter}
-      KeyChangeDialog={KeyChangeDialog}
-      onKeysChanged={handleKeysChanged}
-    >
-      <GhostStateToastEffect />
-      <DeviceSetupHintEffect />
-      <AbortOnLockEffect />
-      <FilenameRecoveryEffect />
-      <BackfillEncryptedRoomEffect />
-      <RecoveryKeyCoverageEffect />
-      <PostUnlockGateResetEffect />
-      <RecoveryKeyTrustEffect />
-      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+    <HasRecoveryKeyProvider value={hasRecoveryKey}>
+      <EncryptionProvider
+        userKeys={userKeys}
+        keysLoaded={identityStore.keys !== null}
+        PassphraseDialog={PassphraseDialogAdapter}
+        KeyChangeDialog={KeyChangeDialog}
+        onKeysChanged={handleKeysChanged}
+      >
+        <GhostStateToastEffect />
+        <DeviceSetupHintEffect />
+        <AbortOnLockEffect />
+        <FilenameRecoveryEffect />
+        <BackfillEncryptedRoomEffect />
+        <RecoveryKeyCoverageEffect />
+        <PostUnlockGateResetEffect />
+        <RecoveryKeyTrustEffect />
         <DisclosureBanner />
         {children}
-      </HasRecoveryKeyContext.Provider>
-    </EncryptionProvider>
+      </EncryptionProvider>
+    </HasRecoveryKeyProvider>
   );
 };
 

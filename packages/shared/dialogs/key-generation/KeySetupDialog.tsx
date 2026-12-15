@@ -260,7 +260,9 @@ export const KeySetupDialog = ({
                   ))}
                 </dl>
                 <Text fontSize="13px" className={styles.notStored}>
-                  {t("Common:KeySetupNotStored")}
+                  {hasRecoveryKey
+                    ? t("Common:KeySetupNotStoredWithRecoveryKey")
+                    : t("Common:KeySetupNotStored")}
                 </Text>
               </div>
             ) : null}
@@ -272,7 +274,11 @@ export const KeySetupDialog = ({
                 </Text>
                 <KeyWarningBar
                   title={t("Common:KeySetupPassphraseWarningTitle")}
-                  text={t("Common:KeySetupPassphraseWarningText")}
+                  text={
+                    hasRecoveryKey
+                      ? t("Common:KeySetupPassphraseWarningTextWithRecoveryKey")
+                      : t("Common:KeySetupPassphraseWarningText")
+                  }
                   dataTestId="key_setup_passphrase_warning"
                 />
               </>

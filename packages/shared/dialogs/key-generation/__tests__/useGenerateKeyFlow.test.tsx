@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { act, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import enCommon from "PUBLIC_DIR/locales/en/Common.json";
 import userEvent from "@testing-library/user-event";
 import { useEffect } from "react";
@@ -744,5 +744,55 @@ describe("Texts about who can open the files have a wording for a portal with a 
 
     expect(screen.getByText("Common:KeySetupIntroWithRecoveryKey")).toBeVisible();
     expect(screen.queryByText("Common:KeySetupIntro")).toBeNull();
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: key setup", () => {
+  const setupWith = async (
+    hasRecoveryKey: boolean,
+    step: "explanation" | "passphrase",
+  ) => {
+    const { KeySetupDialog } = await vi.importActual<
+      typeof import("../KeySetupDialog")
+    >("../KeySetupDialog");
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <KeySetupDialog
+          step={step}
+          mnemonic="word"
+          isLoading={false}
+          onContinue={vi.fn()}
+          onPassphraseSubmit={vi.fn()}
+          onRecoveryConfirm={vi.fn()}
+          onBack={vi.fn()}
+          onCancel={vi.fn()}
+        />
+      </HasRecoveryKeyContext.Provider>,
+    );
+  };
+
+  it("Without a recovery key the text is the former one", async () => {
+    await setupWith(false, "explanation");
+    expect(screen.getByText("Common:KeySetupNotStored")).toBeVisible();
+    cleanup();
+    await setupWith(false, "passphrase");
+    expect(screen.getByText("Common:KeySetupPassphraseWarningText")).toBeVisible();
+  });
+
+  it("With a recovery key the text is the new one", async () => {
+    await setupWith(true, "explanation");
+    expect(screen.queryByText("Common:KeySetupNotStored")).toBeNull();
+    cleanup();
+    await setupWith(true, "passphrase");
+    expect(
+      screen.getByText("Common:KeySetupPassphraseWarningTextWithRecoveryKey"),
+    ).toBeVisible();
+    expect(screen.queryByText("Common:KeySetupPassphraseWarningText")).toBeNull();
+  });
+
+  it("Key setup read as a whole", async () => {
+    await setupWith(true, "explanation");
+    expect(screen.getByText("Common:KeySetupIntroWithRecoveryKey")).toBeVisible();
+    expect(screen.getByText("Common:KeySetupNotStoredWithRecoveryKey")).toBeVisible();
   });
 });

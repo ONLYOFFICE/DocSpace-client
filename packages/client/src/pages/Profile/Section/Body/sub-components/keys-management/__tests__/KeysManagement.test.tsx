@@ -688,6 +688,45 @@ describe("Texts about who can open the files have a wording for a portal with a 
   });
 });
 
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: Keys management", () => {
+  const textsWith = (hasRecoveryKey: boolean) => {
+    mocks.reset.available = true;
+    mocks.deleteUnused.unusedCount = 2;
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Provider
+          userStore={{
+            encryptionKeys: [KEY],
+            setUserEncryptionKeys: vi.fn(),
+            user: { id: "user-1", email: "user@example.com" },
+          }}
+        >
+          <KeysManagement />
+        </Provider>
+      </HasRecoveryKeyContext.Provider>,
+    );
+    mocks.reset.available = false;
+    mocks.deleteUnused.unusedCount = 0;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    textsWith(false);
+    expect(screen.getByText("Common:UnusedEncryptionKeysNotice")).toBeInTheDocument();
+    expect(screen.getByText("Common:ResetEncryptionKeysHint")).toBeInTheDocument();
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    textsWith(true);
+    expect(
+      screen.getByText("Common:UnusedEncryptionKeysNoticeWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Common:ResetEncryptionKeysHintWithRecoveryKey"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:ResetEncryptionKeysHint")).toBeNull();
+  });
+});
+
 describe("Recovery-key texts name no brand and change nothing without a key", () => {
   it("Texts on a portal without a recovery key", () => {
     const { container } = render(

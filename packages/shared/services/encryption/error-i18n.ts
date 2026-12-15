@@ -49,6 +49,7 @@ import {
   UnsupportedVersionError,
   WebCryptoUnavailableError,
 } from "./errors";
+import { hasActiveRecoveryKey } from "../../context/recovery-key";
 
 /**
  * The message of an encryption error that has a message of its own, or null
@@ -88,7 +89,9 @@ export function getSpecificEncryptionErrorMessage(
     return t("Common:EncryptedFileNoAccessYet");
   }
   if (error instanceof KeyReplacedError) {
-    return t("Common:EncryptedFileKeyReplaced");
+    return hasActiveRecoveryKey()
+      ? t("Common:EncryptedFileKeyReplacedWithRecoveryKey")
+      : t("Common:EncryptedFileKeyReplaced");
   }
   if (error instanceof KeyNotFoundError) {
     return t("Common:NoEncryptionKey");

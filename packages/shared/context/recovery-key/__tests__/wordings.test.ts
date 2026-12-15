@@ -7,8 +7,28 @@ import enCommon from "PUBLIC_DIR/locales/en/Common.json";
 const common = enCommon as Record<string, string>;
 const SUFFIX = "WithRecoveryKey";
 
+const ACCESS_TEXTS = [
+  "KeySetupNotStored",
+  "KeySetupPassphraseWarningText",
+  "RecoveryKitWhatText",
+  "RecoveryPhraseHint",
+  "RecoveryPhraseWarning",
+  "RecoveryPhraseWarningText",
+  "ResetEncryptionKeysHint",
+  "ResetEncryptionKeysWarning",
+  "DeleteKeyAffectedRooms",
+  "DeleteKeyWarning",
+  "UnusedEncryptionKeysNotice",
+  "EncryptedFileKeyReplaced",
+  "PrivateRoomReplacedKeyBarTitle",
+  "PrivateRoomReplacedKeyBarText",
+  "GhostStateDetected",
+].map((key) => key + SUFFIX);
+
 describe("Texts about who can open the files have a wording for a portal with a recovery key", () => {
-  const second = Object.keys(common).filter((key) => key.endsWith(SUFFIX));
+  const second = Object.keys(common).filter(
+    (key) => key.endsWith(SUFFIX) && !ACCESS_TEXTS.includes(key),
+  );
 
   it("Second wording read", () => {
     expect(second).toHaveLength(11);
@@ -16,6 +36,16 @@ describe("Texts about who can open the files have a wording for a portal with a 
       expect(common[key.slice(0, -SUFFIX.length)], key).toBeDefined();
       expect(common[key].toLowerCase(), key).not.toContain("end-to-end");
       expect(common[key], key).toContain("recovery key");
+    }
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key", () => {
+  it("Each affected text", () => {
+    for (const key of ACCESS_TEXTS) {
+      expect(common[key], key).toBeDefined();
+      expect(common[key], key).toContain("administrator");
+      expect(common[key], key).not.toMatch(/onlyoffice|docspace/i);
     }
   });
 });

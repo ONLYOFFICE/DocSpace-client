@@ -39,6 +39,7 @@ import { useTranslation } from "react-i18next";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { useEncryption } from "@docspace/shared/context/encryption";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 
 import styles from "./PrivateRoomLockedBlock.module.scss";
 
@@ -55,6 +56,7 @@ const PrivateRoomReplacedKeyNotice = ({
   count,
 }: PrivateRoomReplacedKeyNoticeProps) => {
   const { t } = useTranslation(["Common"]);
+  const hasRecoveryKey = useHasRecoveryKey();
   const titleId = useId();
   const { isUnlocked } = useEncryption();
 
@@ -68,12 +70,16 @@ const PrivateRoomReplacedKeyNotice = ({
     >
       <div className={styles.body}>
         <Text as="h2" id={titleId} fontSize="16px" fontWeight={700}>
-          {t("Common:PrivateRoomReplacedKeyBarTitle")}
+          {hasRecoveryKey
+            ? t("Common:PrivateRoomReplacedKeyBarTitleWithRecoveryKey")
+            : t("Common:PrivateRoomReplacedKeyBarTitle")}
         </Text>
         <Text fontSize="13px" className={styles.text}>
-          {count === 1
-            ? t("Common:PrivateRoomReplacedKeyBarText_one", { count })
-            : t("Common:PrivateRoomReplacedKeyBarText_other", { count })}
+          {hasRecoveryKey
+            ? t("Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey", { count })
+            : count === 1
+              ? t("Common:PrivateRoomReplacedKeyBarText_one", { count })
+              : t("Common:PrivateRoomReplacedKeyBarText_other", { count })}
         </Text>
       </div>
     </section>

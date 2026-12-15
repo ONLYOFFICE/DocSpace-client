@@ -87,7 +87,10 @@ import {
 } from "@docspace/shared/services/encryption/ghost-state-notifier";
 
 import { roomUnlockRequest } from "SRC_DIR/helpers/roomUnlockRequest";
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  HasRecoveryKeyContext,
+  hasActiveRecoveryKey,
+} from "@docspace/shared/context/recovery-key";
 import { resetRecoveryKeyTrust } from "@docspace/shared/services/encryption/recovery-key-trust";
 
 const wrapperModule = await import("../EncryptionProviderWrapper");
@@ -442,6 +445,35 @@ describe("Unreadable file", () => {
   });
 });
 
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: ghost-state toast", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    resetGhostStateGate();
+  });
+
+  const keyWith = (hasRecoveryKey: boolean) => {
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <GhostStateToastEffect />
+      </HasRecoveryKeyContext.Provider>,
+    );
+    reportPotentialGhostState(new NoAccessError());
+    return (
+      vi.mocked(toastr.warning).mock.calls[0][0] as React.ReactElement<{
+        i18nKey: string;
+      }>
+    ).props.i18nKey;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(keyWith(false)).toBe("Common:GhostStateDetected");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(keyWith(true)).toBe("Common:GhostStateDetectedWithRecoveryKey");
+  });
+});
+
 describe("Texts about who can open the files have a wording for a portal with a recovery key: the flag the client gives its pages", () => {
   const flagWith = (activeRecoveryKey: unknown) => {
     render(
@@ -454,11 +486,7 @@ describe("Texts about who can open the files have a wording for a portal with a 
         </EncryptionProviderWrapper>
       </Provider>,
     );
-    const children = encryption.providerProps?.children as React.ReactElement[];
-    const provider = children.find(
-      (child) => child?.type === HasRecoveryKeyContext.Provider,
-    ) as React.ReactElement<{ value: boolean }>;
-    return provider.props.value;
+    return hasActiveRecoveryKey();
   };
 
   it("Link visitor", () => {

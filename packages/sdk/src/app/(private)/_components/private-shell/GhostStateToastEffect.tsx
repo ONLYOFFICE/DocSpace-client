@@ -45,6 +45,7 @@ import {
   registerGhostStateHandler,
   clearGhostStateHandler,
 } from "@docspace/shared/services/encryption/ghost-state-notifier";
+import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
@@ -53,32 +54,42 @@ import { useKeysManagementLink } from "../../_hooks/useKeysManagementLink";
 const GhostStateToastEffect: React.FC = () => {
   const { t } = useTranslation(["Common"]);
   const { open } = useKeysManagementLink();
+  const hasRecoveryKey = useHasRecoveryKey();
   React.useEffect(() => {
     registerGhostStateHandler(() => {
-      toastr.warning(
-        <Trans
-          i18nKey="Common:GhostStateDetected"
-          t={t}
-          components={[
-            <Link
-              key="reset"
-              tag="a"
-              isHovered
-              color="accent"
-              onClick={() => {
-                toastr.clear();
-                open();
-              }}
-            />,
-          ]}
+      const components = [
+        <Link
+          key="reset"
+          tag="a"
+          isHovered
+          color="accent"
+          onClick={() => {
+            toastr.clear();
+            open();
+          }}
         />,
+      ];
+      toastr.warning(
+        hasRecoveryKey ? (
+          <Trans
+            i18nKey="Common:GhostStateDetectedWithRecoveryKey"
+            t={t}
+            components={components}
+          />
+        ) : (
+          <Trans
+            i18nKey="Common:GhostStateDetected"
+            t={t}
+            components={components}
+          />
+        ),
         null,
         60000,
         true,
       );
     });
     return () => clearGhostStateHandler();
-  }, [t, open]);
+  }, [t, open, hasRecoveryKey]);
   return null;
 };
 

@@ -67,6 +67,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 }));
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 
 import GhostStateToastEffect from "./GhostStateToastEffect";
 
@@ -133,5 +134,34 @@ describe("GhostStateToastEffect", () => {
     expect(toastr.info).toHaveBeenCalledWith(
       "Common:EncryptionKeysManagedInProfile",
     );
+  });
+});
+
+describe("Texts that say access cannot be restored have a wording for a portal with a recovery key: SDK ghost-state toast", () => {
+  const keyWith = (hasRecoveryKey: boolean) => {
+    vi.clearAllMocks();
+    const root = createRoot(document.createElement("div"));
+    act(() =>
+      root.render(
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          <GhostStateToastEffect />
+        </HasRecoveryKeyContext.Provider>,
+      ),
+    );
+    act(() => env.handler?.());
+    act(() => root.unmount());
+    return (
+      vi.mocked(toastr.warning).mock.calls[0][0] as React.ReactElement<{
+        i18nKey: string;
+      }>
+    ).props.i18nKey;
+  };
+
+  it("Without a recovery key the text is the former one", () => {
+    expect(keyWith(false)).toBe("Common:GhostStateDetected");
+  });
+
+  it("With a recovery key the text is the new one", () => {
+    expect(keyWith(true)).toBe("Common:GhostStateDetectedWithRecoveryKey");
   });
 });

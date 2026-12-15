@@ -146,9 +146,11 @@ const AISettings = ({
   const location = useLocation();
   const { t, ready } = useTranslation(["Common", "Settings"]);
 
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.AI);
+
   React.useEffect(() => {
-    if (ready) setDocumentTitle(t("Settings:AISettings"));
-  }, [ready, t]);
+    if (ready && !pluginTabs.tabId) setDocumentTitle(t("Settings:AISettings"));
+  }, [ready, t, pluginTabs.tabId]);
 
   const initKnowledge = React.useCallback(async () => {
     await fetchKnowledge?.();
@@ -161,8 +163,6 @@ const AISettings = ({
   // tabs render functional components that need an AI profile. On SaaS the
   // non-AI-Models tabs render informational/pricing cards, so they stay open.
   const gateNonAiModelsTabs = standalone && !hasProfiles;
-
-  const pluginTabs = usePluginSettingsTabs(SettingsSection.AI);
 
   const [currentTabId, setCurrentTabId] = React.useState<string>(
     () => pluginTabs.tabId ?? detectTabFromPath(location.pathname),

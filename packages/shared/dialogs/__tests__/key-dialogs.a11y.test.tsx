@@ -7,6 +7,7 @@ import { KeyChangeDialog, RecoveryKeyChangeDialog } from "../key-change-dialog";
 import { RecoveryPhraseDisplayModal } from "../key-generation/RecoveryPhraseDisplayModal";
 import { RecoveryPhraseInputModal } from "../key-recovery/RecoveryPhraseInputModal";
 import { PassphraseModal } from "../passphrase-modal/PassphraseModal";
+import { OrganizationFileTrustDialog } from "../organization-file-trust";
 import { RecoveryKeyCoverageDialog } from "../recovery-key-coverage";
 
 // Spec: private-rooms/key-management, "Key dialogs are accessible and adapt
@@ -89,6 +90,18 @@ const dialogs = [
         onAllow={vi.fn()}
         onDecline={vi.fn()}
         onClose={vi.fn()}
+      />
+    ),
+  },
+  {
+    name: "organization file trust",
+    title: "Common:OrganizationFileTrustTitle",
+    element: () => (
+      <OrganizationFileTrustDialog
+        visible
+        fingerprint="0123456789abcdef"
+        onAccept={vi.fn()}
+        onRefuse={vi.fn()}
       />
     ),
   },

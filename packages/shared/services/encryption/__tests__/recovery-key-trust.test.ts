@@ -37,6 +37,7 @@ import {
   resolveRecoveryKeyTrust,
   type SeenRecoveryKey,
   setRecoveryKeyDecision,
+  trustIssuedRecoveryKey,
 } from "../recovery-key-trust";
 import {
   getTofuStore,
@@ -784,5 +785,87 @@ describe("An earlier trust decision does not replace a later state", () => {
     });
     expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
     expect((await recordOnServer())?.decision).toBe("declined");
+  });
+});
+
+describe("A device without a pin takes an issued file key by the user's record or a confirmation", () => {
+  const deferred = () => {
+    let release!: (trusted: boolean) => void;
+    const promise = new Promise<boolean>((resolve) => {
+      release = resolve;
+    });
+    return { promise, release };
+  };
+  const pinned = async () =>
+    ((await store().readKeys(RECOVERY_KEY_PIN_NAME)) ?? []).map((k) => k.publicKey);
+
+  it("Own record names the key", async () => {
+    await writeRecord(KEY_A);
+    const confirm = vi.fn(async () => true);
+
+    const deciding = resolveFor(KEY_A);
+    const trusted = await trustIssuedRecoveryKey(owner, KEY_A.id, confirm);
+    await deciding;
+
+    expect(trusted).toBe(true);
+    expect(confirm).not.toHaveBeenCalled();
+    expect(await pinned()).toEqual([KEY_A.publicKey]);
+  });
+
+  it("No record", async () => {
+    server.fails = true;
+    await resolveFor(KEY_A);
+    const asked = deferred();
+    const confirm = vi.fn(() => asked.promise);
+    let settled = false;
+
+    const answer = trustIssuedRecoveryKey(owner, KEY_A.id, confirm).then((trusted) => {
+      settled = true;
+      return trusted;
+    });
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalledWith(KEY_A));
+
+    expect(settled).toBe(false);
+    expect(await pinned()).toEqual([]);
+    asked.release(false);
+    expect(await answer).toBe(false);
+  });
+
+  it("Confirmed", async () => {
+    await writeRecord(KEY_B);
+    expect((await resolveFor(KEY_A)).outcome).toBe("changed");
+
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, async () => true)).toBe(true);
+
+    expect(await pinned()).toEqual([KEY_A.publicKey]);
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_A.id, origin: "confirmed" });
+    expect(getRecoveryKeyTrustState().outcome).toBe("trusted");
+  });
+
+  it("Not confirmed", async () => {
+    await writeRecord(KEY_B);
+    await resolveFor(KEY_A);
+    const confirm = vi.fn(async () => false);
+
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, confirm)).toBe(false);
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id.toUpperCase(), confirm)).toBe(false);
+
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(await pinned()).toEqual([]);
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id });
+  });
+
+  it("Several files at once", async () => {
+    server.fails = true;
+    await resolveFor(KEY_A);
+    const asked = deferred();
+    const confirm = vi.fn(() => asked.promise);
+
+    const answers = [1, 2, 3].map(() => trustIssuedRecoveryKey(owner, KEY_A.id, confirm));
+    asked.release(true);
+
+    expect(await Promise.all(answers)).toEqual([true, true, true]);
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(await pinned()).toEqual([KEY_A.publicKey]);
   });
 });

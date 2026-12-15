@@ -43,11 +43,14 @@ import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust"
 import { formatFingerprint } from "@docspace/shared/services/encryption/fingerprint";
 import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
 import { RecoveryKeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
+import { OrganizationFileTrustDialog } from "@docspace/shared/dialogs/organization-file-trust";
 import { useEncryption } from "@docspace/shared/context/encryption";
 import {
   getRecoveryKeyTrustState,
   onRecoveryKeyReview,
   onRecoveryKeySettingsStale,
+  registerOrganizationKeyResolver,
+  trustIssuedRecoveryKey,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
@@ -82,7 +85,7 @@ export const RecoveryKeyTrust = ({
   setSecondaryProgressBarData,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isKeyChangePending, isUnlocked } = useEncryption();
+  const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(activeRecoveryKey?.id, activeRecoveryKey?.publicKey, userId);
   const fingerprint = activeRecoveryKey?.fingerprint;
@@ -150,6 +153,27 @@ export const RecoveryKeyTrust = ({
     [],
   );
 
+  // Spec: private-rooms/key-management, "An issued file on a device without a pin is settled in one dialog"
+  const identityRef = useRef(getIdentity);
+  identityRef.current = getIdentity;
+  const [issued, setIssued] = useState<((trusted: boolean) => void) | null>(null);
+  useEffect(() => {
+    if (!userId) return undefined;
+    return registerOrganizationKeyResolver(async (keyId) => {
+      const keyPair = identityRef.current();
+      if (!keyPair) return false;
+      return trustIssuedRecoveryKey(
+        { userId, keyPair },
+        keyId,
+        () => new Promise<boolean>((resolve) => setIssued(() => resolve)),
+      );
+    });
+  }, [userId]);
+  const settleIssued = (trusted: boolean) => {
+    issued?.(trusted);
+    setIssued(null);
+  };
+
   const settleChange = async (trusted: boolean) => {
     if (trusted) {
       setSaving(true);
@@ -201,6 +225,17 @@ export const RecoveryKeyTrust = ({
         }
       });
   }, [isUnlocked, passKeyId, userId, setSecondaryProgressBarData]);
+
+  if (issued && fingerprint && !reviewing && !isKeyChangePending) {
+    return (
+      <OrganizationFileTrustDialog
+        visible
+        fingerprint={fingerprint}
+        onAccept={() => settleIssued(true)}
+        onRefuse={() => settleIssued(false)}
+      />
+    );
+  }
 
   if (reviewing && state.outcome === "changed" && state.key) {
     return (

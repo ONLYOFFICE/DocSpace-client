@@ -37,10 +37,16 @@ import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
 import {
   getRecoveryKeyTrustState,
   RECOVERY_KEY_PIN_NAME,
+  resolveOrganizationKey,
 } from "./recovery-key-trust";
-import type { TofuStore } from "./tofu-store";
+import type { TofuKeyEntry, TofuStore } from "./tofu-store";
 
-/** A file key issued by the organization that no pinned recovery key opens. */
+const latestFirst = (pins: TofuKeyEntry[]) =>
+  pins
+    .slice()
+    .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
+    .map((pin) => pin.publicKey);
+
 export class OrganizationKeyNotTrustedError extends AuthenticationError {
   constructor() {
     super("issued by a recovery key the device does not trust");
@@ -50,15 +56,10 @@ export class OrganizationKeyNotTrustedError extends AuthenticationError {
 
 let settingsKeyId: string | null = null;
 
-/** The id of the recovery key of the files settings where no trust state holds it (the editor). */
 export function noteRecoveryKeyOfSettings(id: string | null) {
   settingsKeyId = id;
 }
 
-/**
- * The public keys the device pinned for the recovery key, the latest first,
- * when `senderId` is the id of the organization's key; null for a peer.
- */
 // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
 export async function organizationKeysOf(
   store: TofuStore,
@@ -73,8 +74,7 @@ export async function organizationKeysOf(
     settingsKeyId,
   ];
   if (!known.some((id) => id?.toLowerCase() === sender)) return null;
-  return (record?.keys ?? [])
-    .slice()
-    .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
-    .map((pin) => pin.publicKey);
+  const pinned = latestFirst(record?.keys ?? []);
+  if (pinned.length > 0 || !(await resolveOrganizationKey(senderId))) return pinned;
+  return latestFirst((await store.readKeys(RECOVERY_KEY_PIN_NAME)) ?? []);
 }

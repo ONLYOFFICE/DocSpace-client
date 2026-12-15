@@ -243,6 +243,53 @@ let openedForChange: RecoveryKeyPin | null = null;
 let refusedKeyId: string | null = null;
 // Only the latest decision sets the state: an earlier one still running is dropped.
 let latest = 0;
+let running: Promise<unknown> = Promise.resolve();
+const issuedAnswers = new Map<string, Promise<boolean>>();
+
+export type OrganizationKeyResolver = (keyId: string) => Promise<boolean>;
+const organizationKeyResolvers = new Set<OrganizationKeyResolver>();
+
+export function registerOrganizationKeyResolver(resolver: OrganizationKeyResolver) {
+  organizationKeyResolvers.add(resolver);
+  return () => {
+    organizationKeyResolvers.delete(resolver);
+  };
+}
+
+export async function resolveOrganizationKey(keyId: string): Promise<boolean> {
+  const resolver = Array.from(organizationKeyResolvers).pop();
+  if (!resolver) return false;
+  try {
+    return await resolver(keyId);
+  } catch {
+    return false;
+  }
+}
+
+// Spec: encryption-core, "A device without a pin takes an issued file key by the user's record or a confirmation"
+export function trustIssuedRecoveryKey(
+  owner: PinOwner,
+  keyId: string,
+  confirm: (key: SeenRecoveryKey) => Promise<boolean>,
+): Promise<boolean> {
+  const id = keyId.toLowerCase();
+  const asked = issuedAnswers.get(id);
+  if (asked) return asked;
+  const answer = (async () => {
+    await running;
+    if ((await pinStore(owner).readKeys(RECOVERY_KEY_PIN_NAME))?.length) return true;
+    const key = state.key;
+    if (!key || !sameKeyId(key.id, keyId) || !(await confirm(key))) return false;
+    latest += 1;
+    if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) return false;
+    openedForChange = null;
+    await remember(owner, key, state.decision, true, { origin: "confirmed" });
+    publish(settle("trusted", key, state.decision, true, state.recordRead, false));
+    return true;
+  })();
+  issuedAnswers.set(id, answer);
+  return answer;
+}
 
 /** The key upload and the pass may wrap for: only a trusted one. */
 export function getTrustedRecoveryKey(): SeenRecoveryKey | null {
@@ -257,6 +304,7 @@ export function getRecoveryKeyTrustState(): RecoveryKeyTrustState {
 export function resetRecoveryKeyTrust(): void {
   endRecoveryKeyTrust();
   refusedKeyId = null;
+  issuedAnswers.clear();
 }
 
 /**
@@ -385,7 +433,9 @@ export async function resolveRecoveryKeyTrust(
 ): Promise<RecoveryKeyTrustState> {
   latest += 1;
   const run = latest;
-  const [result, opened, rereadSettings] = await decide(key, owner, silent, () => run !== latest);
+  const pending = decide(key, owner, silent, () => run !== latest);
+  running = pending.catch(() => undefined);
+  const [result, opened, rereadSettings] = await pending;
   if (run === latest) {
     publish(result);
     openedForChange = result.outcome === "changed" ? opened : null;

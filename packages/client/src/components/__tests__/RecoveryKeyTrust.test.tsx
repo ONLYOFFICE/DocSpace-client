@@ -65,6 +65,7 @@ import {
   RECOVERY_KEY_PIN_NAME,
   requestRecoveryKeyReview,
   resetRecoveryKeyTrust,
+  resolveOrganizationKey,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import {
   getTofuStore,
@@ -603,5 +604,79 @@ describe("A replaced recovery key stops being active at once", () => {
     view.unmount();
     noteRecoveryKeySkipped([KEY.id], KEY.id);
     expect(refreshRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("An issued file on a device without a pin is settled in one dialog", () => {
+  const OTHER = {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(9)),
+  };
+  const withoutPin = async () => {
+    server.value = await sealRecoveryKeyPin(
+      { decision: "none", noticeShown: true, writtenAt: Date.now() + 1000, keyId: OTHER.id, publicKey: OTHER.publicKey },
+      owner(),
+    );
+    const view = renderTrust();
+    await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
+    return view;
+  };
+  const dialogs = () =>
+    screen.queryAllByRole("dialog", { name: "Common:OrganizationFileTrustTitle" });
+  const pinned = async () =>
+    ((await getTofuStore(USER_ID).readKeys(RECOVERY_KEY_PIN_NAME)) ?? []).map((k) => k.publicKey);
+
+  it("Shown once", async () => {
+    await withoutPin();
+
+    const answers = [1, 2, 3].map(() => resolveOrganizationKey(KEY.id));
+
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+    expect(screen.getByTestId("recovery_key_fingerprint")).toHaveTextContent(
+      "01234567 89abcdef 01234567 89abcdef",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Common:OrganizationFileTrustAccept" }));
+    expect(await Promise.all(answers)).toEqual([true, true, true]);
+  });
+
+  it("Trusted", async () => {
+    await withoutPin();
+
+    const answer = resolveOrganizationKey(KEY.id);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Common:OrganizationFileTrustAccept" }),
+    );
+
+    expect(await answer).toBe(true);
+    await waitFor(() => expect(dialogs()).toHaveLength(0));
+    expect(await pinned()).toEqual([KEY.publicKey]);
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY.id, origin: "confirmed" });
+  });
+
+  it("Not trusted", async () => {
+    await withoutPin();
+
+    const answer = resolveOrganizationKey(KEY.id);
+    await userEvent.click(await screen.findByRole("button", { name: "Common:KeyChangedRefuse" }));
+
+    expect(await answer).toBe(false);
+    expect(await resolveOrganizationKey(KEY.id)).toBe(false);
+    expect(dialogs()).toHaveLength(0);
+    expect(await pinned()).toEqual([]);
+  });
+
+  it("Over another dialog", async () => {
+    encryption.isKeyChangePending = true;
+    const view = await withoutPin();
+
+    void resolveOrganizationKey(KEY.id);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(dialogs()).toHaveLength(0);
+
+    encryption.isKeyChangePending = false;
+    view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
   });
 });

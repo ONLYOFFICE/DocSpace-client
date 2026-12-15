@@ -98,8 +98,8 @@ catalog:
 
 # Advisories accepted on purpose, so `pnpm audit` stays meaningful. Each id
 # must also be explained next to its override below - keep the two in step.
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     # @grpc/grpc-js held on 1.9.x by @firebase/firestore, see overrides
     - GHSA-m9gg-hp2v-232j
     - GHSA-f596-whhp-79r4

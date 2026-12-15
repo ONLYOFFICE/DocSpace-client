@@ -200,7 +200,11 @@ const recoveryEntries = () =>
     .map((k) => [k.userId, k.publicKeyId]);
 
 /** The device pinned KEY_A; the user's record names `key`. */
-const pinnedA = async (recordFor: typeof KEY_A, writtenAt: number) => {
+const pinnedA = async (
+  recordFor: typeof KEY_A,
+  writtenAt: number,
+  origin: "first-seen" | "confirmed" = "first-seen",
+) => {
   await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey);
   await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
     keyId: KEY_A.id,
@@ -211,6 +215,7 @@ const pinnedA = async (recordFor: typeof KEY_A, writtenAt: number) => {
     {
       decision: "none",
       noticeShown: true,
+      origin,
       writtenAt,
       keyId: recordFor.id,
       publicKey: recordFor.publicKey,
@@ -256,7 +261,7 @@ describe("SDK writes the entry for a trusted recovery key without an interface",
 
   it("Change accepted in the client", async () => {
     // The client accepted KEY_B: its record names it, newer than the pin.
-    await pinnedA(KEY_B, Date.now() + 60_000);
+    await pinnedA(KEY_B, Date.now() + 60_000, "confirmed");
     await renderSdk(KEY_B);
     expect(getRecoveryKeyTrustState().outcome).toBe("trusted");
 

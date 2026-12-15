@@ -70,7 +70,7 @@
   Forms-section spreadsheet pick (toast), a message from another origin (ignored), an availability `false` (error
   screen), no `ready` (network error screen) and Esc outside the frame; verify with
   `cd packages/client && pnpm exec playwright test __tests__/template-gallery.spec.ts` in Docker.
-- [ ] 5.2 Delete `forms-template-gallery.spec.ts`, `template-gallery-filter.spec.ts` and
+- [x] 5.2 Delete `forms-template-gallery.spec.ts`, `template-gallery-filter.spec.ts` and
   `template-gallery-hotkeys.spec.ts` with their screenshots, and verify `pnpm test:e2e:docker:start` lists none of
   them.
 

@@ -82,7 +82,14 @@ export const useCatalogFrame = ({
         () => true,
       )
       .then((available) => {
-        if (isActive) setStatus(available ? "loading" : "unavailable");
+        if (!isActive) return;
+        setStatus((current) =>
+          current === "checking"
+            ? available
+              ? "loading"
+              : "unavailable"
+            : current,
+        );
       });
 
     return () => {
@@ -90,8 +97,10 @@ export const useCatalogFrame = ({
     };
   }, [origin]);
 
+  const isPending = status === "checking" || status === "loading";
+
   useEffect(() => {
-    if (status !== "loading") return;
+    if (!isPending) return;
 
     const timer = window.setTimeout(
       () => setStatus("networkError"),
@@ -99,7 +108,7 @@ export const useCatalogFrame = ({
     );
 
     return () => window.clearTimeout(timer);
-  }, [status]);
+  }, [isPending]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {

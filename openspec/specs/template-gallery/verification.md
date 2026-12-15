@@ -39,11 +39,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | The files list hotkeys stay blocked behind the gallery by its backdrop | `packages/shared/utils/checkDialogsOpen.ts` | CODE-ONLY |
 | **Catalog availability** | | |
 | Scenario: Gallery the server cannot reach | `tg:233`; `cf:98` | E2E-CONFIRMED |
-| Scenario: Catalog that does not load | `tg:254`; `cf:124` | E2E-CONFIRMED |
-| A failed check loads the catalog; ready cancels the timeout | `cf:107, 135` | UNIT-CONFIRMED |
+| Scenario: Catalog that does not load — counted from the opening, a check that never answers included | `tg:254`; `cf:124, 135` | E2E-CONFIRMED |
+| A failed check loads the catalog; ready cancels the timeout | `cf:107, 157` | UNIT-CONFIRMED |
 | The check answers whether the gallery's list answers the server | `products/ASC.Files/Server/Api/TemplateGalleryController.cs` [GetTemplateGalleryAvailable] | SERVER-SPEC |
 | **Messages of the catalog** | | |
-| Scenario: Message from another origin | `tg:163`; `cf:166`; `cm:105, 115` | E2E-CONFIRMED |
+| Scenario: Message from another origin | `tg:163`; `cf:188`; `cm:105, 115` | E2E-CONFIRMED |
 | Unknown types and incomplete picks are dropped | `cm:125` and the table of `cm` after it | UNIT-CONFIRMED |
 | **Theme of the catalog** | | |
 | Scenario: Dark theme — the catalog page draws itself and gets no theme from the client; a screenshot of the test's stub frame would not show the real catalog | `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |

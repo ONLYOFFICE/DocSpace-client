@@ -132,6 +132,28 @@ describe("useCatalogFrame", () => {
     expect(result.current).toBe("networkError");
   });
 
+  it("counts the timeout from the opening, the availability check included", async () => {
+    let answer: (available: boolean) => void = () => {};
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(
+      new Promise<boolean>((resolve) => {
+        answer = resolve;
+      }),
+    );
+
+    const { result } = renderFrame();
+
+    act(() => {
+      vi.advanceTimersByTime(CATALOG_READY_TIMEOUT);
+    });
+
+    expect(result.current).toBe("networkError");
+
+    answer(true);
+    await flush();
+
+    expect(result.current).toBe("networkError");
+  });
+
   it("is ready when the catalog reports it, and the timeout no longer fires", async () => {
     const { result } = renderFrame();
     await flush();

@@ -89,9 +89,10 @@ them is dropped as well, so the client cannot create a wrong file before the sit
 
 ### 3. The pick reuses the existing flow through a slimmed store
 
-`OformsStore` keeps only the state the flow and the dialog need: visibility, the folder the gallery was opened
-from, `createRoomFromTemplate`, the picked template as `{id, title, ext}` (replacing `TOformFile`), and
-`formTemplateForNewRoom`. `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl`, `CreateEvent` and
+`OformsStore` keeps only the state the flow and the dialog need: visibility, `createRoomFromTemplate`, the picked
+template as `{id, title, ext}` (replacing `TOformFile`), and `formTemplateForNewRoom`. The folder is the current
+one at the pick (`selectedFolderStore.id`), as the base already did: it stored `oformFromFolderId` but never read
+it, and the modal gallery leaves no way to change the folder while it is open. `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl`, `CreateEvent` and
 `CreateEditRoomStore.createFormFromTemplate` keep their logic and read the new shape. As today, the form space flow
 closes the gallery and the name dialog opens over it; while a pick is pending, Esc belongs to that dialog.
 
@@ -108,7 +109,8 @@ the gallery open. Asking the catalog to hide the other tabs is out of scope (Non
 
 Each opening calls `getTemplateGalleryAvailable` (an explicit `false` → `ErrorView` with
 `FormGallery:ErrorViewDescription`; no answer or a failed call → go on, as today) and only then mounts the frame.
-A frame that posts no `ready` within 15 seconds is replaced by `ErrorView` with
+A gallery whose frame has posted no `ready` 15 seconds after the opening — the availability check included, so a
+check that never answers ends there too — is replaced by `ErrorView` with
 `FormGallery:ErrorViewDescriptionNetworkError`: a cross-origin frame fires `load` even for an error page, so `load`
 proves nothing. 15 s leaves room for a slow first load of the catalog (one locale JSON plus the bundle).
 

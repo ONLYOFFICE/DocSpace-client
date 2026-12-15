@@ -399,8 +399,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1
       '@onlyoffice/docspace-sdk-js':
-        specifier: file:../../onlyoffice-docspace-sdk-js-2.3.0-20261120.tgz
-        version: file:onlyoffice-docspace-sdk-js-2.3.0-20261120.tgz
+        specifier: file:../../onlyoffice-docspace-sdk-js-2.3.0-20261215.tgz
+        version: file:onlyoffice-docspace-sdk-js-2.3.0-20261215.tgz
       '@onlyoffice/document-editor-react':
         specifier: 2.3.0
         version: 2.3.0(@onlyoffice/doceditor-types@10.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -3797,9 +3797,9 @@ packages:
       react:
         optional: true
 
-  '@onlyoffice/docspace-sdk-js@file:onlyoffice-docspace-sdk-js-2.3.0-20261120.tgz':
-    resolution: {integrity: sha512-2OkyxGDtrj/SVN3jOnK9gxUvJArDUsxmOOVM4+++k6SavdWumeiKpHPup2hMajCCW8UAOkBHSo60QsoXjR+ObA==, tarball: file:onlyoffice-docspace-sdk-js-2.3.0-20261120.tgz}
-    version: 2.3.0-20261120
+  '@onlyoffice/docspace-sdk-js@file:onlyoffice-docspace-sdk-js-2.3.0-20261215.tgz':
+    resolution: {integrity: sha512-yae+GnaKwLdzkTkiw7iygGVY0zxk5SKkIaXuKRU22D9PC2g2PNx2Ge9doGhBwlUQ5ioswbaplg3LO+nVoFQhEg==, tarball: file:onlyoffice-docspace-sdk-js-2.3.0-20261215.tgz}
+    version: 2.3.0-20261215
     engines: {node: '>=18'}
 
   '@onlyoffice/document-editor-react@2.3.0':
@@ -12504,7 +12504,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@onlyoffice/docspace-sdk-js@file:onlyoffice-docspace-sdk-js-2.3.0-20261120.tgz': {}
+  '@onlyoffice/docspace-sdk-js@file:onlyoffice-docspace-sdk-js-2.3.0-20261215.tgz': {}
 
   '@onlyoffice/document-editor-react@2.3.0(@onlyoffice/doceditor-types@10.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:

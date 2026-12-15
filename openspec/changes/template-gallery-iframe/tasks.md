@@ -57,7 +57,7 @@
 - [x] 4.3 Delete `packages/shared/api/oforms` (with `index.test.ts`) and `packages/shared/__mocks__/handlers/oforms`,
   unregister them from `packages/shared/api/index.ts` and the handlers index; keep `getTemplateGalleryAvailable`
   and `createFile`; verify with `cd packages/shared && pnpm exec vitest run api`.
-- [ ] 4.4 Find the locale keys only the deleted code used (`FormGallery:*` but `ErrorViewHeader`,
+- [x] 4.4 Find the locale keys only the deleted code used (`FormGallery:*` but `ErrorViewHeader`,
   `ErrorViewDescription`, `ErrorViewDescriptionNetworkError`, `OnlyPdfFormTemplates`; `Common:SubmitToTemplateGallery`;
   others the grep finds) and delete each from every language and its `.meta`; verify with
   `cd common/tests && npx vitest run test/locales.test.js` and the lefthook suites (`npm --prefix ./common/tests run test:lefthook`).

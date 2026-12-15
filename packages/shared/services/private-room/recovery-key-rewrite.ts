@@ -46,7 +46,8 @@ import {
 import { SecretStorage } from "../encryption/secret-storage";
 import type { ServerAccessKeyDto } from "../encryption/types";
 
-export const REWRITE_BATCH_SIZE = 200;
+const REWRITE_BATCH_SIZE = 200;
+export const REWRITE_LOCK_PREFIX = "docspace-issued-rewrite-";
 export const REWRITE_DELAY_MS = 2000;
 export const NOTICE_IDLE_MS = 5000;
 
@@ -70,8 +71,18 @@ export function registerIssuedEntryRewriter(params: {
   const rewrite = async (fileIds: number[]) => {
     if (stopped) return;
     const key = ownKey();
-    const identity = key && SecretStorage.getCached(key.userId);
-    if (!key || !identity) return;
+    if (!key) return;
+    const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+    if (!locks) return rewriteOwned(key, fileIds);
+    // Spec: private-rooms/key-management, "Returned access is announced once"
+    await locks.request(REWRITE_LOCK_PREFIX + key.userId, () =>
+      rewriteOwned(key, fileIds),
+    );
+  };
+
+  const rewriteOwned = async (key: OwnKey, fileIds: number[]) => {
+    const identity = SecretStorage.getCached(key.userId);
+    if (!identity) return;
     const own = await getOwnFileEncryptionKeysBatch(fileIds);
     const items: { fileId: number; keys: ServerAccessKeyDto[] }[] = [];
     for (const file of own) {

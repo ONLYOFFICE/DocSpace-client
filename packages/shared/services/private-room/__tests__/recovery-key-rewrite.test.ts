@@ -35,6 +35,7 @@ vi.mock("../../encryption/secret-storage", () => ({
 import {
   NOTICE_IDLE_MS,
   REWRITE_DELAY_MS,
+  REWRITE_LOCK_PREFIX,
   registerIssuedEntryRewriter,
 } from "../recovery-key-rewrite";
 
@@ -211,6 +212,32 @@ describe("An opened issued entry is replaced by the user's own entry", () => {
 
     expect(env.readOwn.mock.calls).toEqual([[[7]]]);
     expect(writtenIds()).toEqual([[7]]);
+  });
+
+  it("Entry already replaced in another tab", async () => {
+    await issue(7);
+    const ownEntry = await wrapDekForRecipients({
+      dek: issued.get(7)!.dek,
+      senderIdentity: user,
+      senderUserId: USER,
+      recipients: [{ userId: USER, publicKey: pub(user), publicKeyId: OWN_KEY_ID }],
+      fileId: 7,
+    });
+    env.readOwn.mockImplementation(async (fileIds: number[]) =>
+      fileIds.map((fileId) => ({ fileId, fileKeys: ownEntry })),
+    );
+    const request = vi.fn((_name: string, run: () => Promise<void>) => run());
+    vi.stubGlobal("navigator", { ...navigator, locks: { request } });
+    register();
+
+    await open(7);
+    await settle(REWRITE_DELAY_MS);
+    await vi.waitFor(() => expect(env.readOwn).toHaveBeenCalled());
+    await settle(NOTICE_IDLE_MS);
+
+    expect(request.mock.calls[0][0]).toBe(REWRITE_LOCK_PREFIX + USER);
+    expect(env.write).not.toHaveBeenCalled();
+    expect(onRestored).not.toHaveBeenCalled();
   });
 
   it("Ids opened while no rewriter is registered are dropped", async () => {

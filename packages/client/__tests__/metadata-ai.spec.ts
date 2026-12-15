@@ -55,7 +55,13 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+// The reset time is rendered in the portal's timezone, which the mocked
+// settings leave unset, so the browser's own zone decides it.
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const MY_DOCUMENTS_URL = "/rooms/personal/filter?folder=12764";
 const DOCX_ROW = "table-row-3";
@@ -357,10 +363,6 @@ test.describe("Metadata AI", () => {
   });
 
   test.describe("spending limit reached", () => {
-    // The reset time is rendered in the portal's timezone, which the mocked
-    // settings leave unset, so the browser's own zone decides it.
-    test.use({ timezoneId: "UTC" });
-
     /** The mocked reset instant the standard way, for an en-US account in UTC. */
     const RESET_AT_SHOWN = "10/23/2026 11:59 PM";
 

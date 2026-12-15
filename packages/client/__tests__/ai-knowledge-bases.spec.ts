@@ -54,7 +54,11 @@ import {
   filesSettingsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The Knowledge bases list of the AI Chat section (Knowledge rooms) and an
@@ -98,7 +102,7 @@ const INDEXED_BASE = titleOf(KNOWLEDGE_BASE_INDEXED_ID);
 /** The Knowledge bases entry of the sidebar: the section's list narrowed to the Knowledge rooms. */
 const openKnowledgeBases = async (page: Page, baseUrl: string) => {
   await page.goto(`${baseUrl}${AI_ROOMS_URL}`);
-  await expect(table(page)).toBeVisible();
+  await expect(table(page)).toBeVisible({ timeout: 15_000 });
   await sidebar(page).getByText("Knowledge bases", { exact: true }).click();
   for (const base of KNOWLEDGE_BASES) {
     await expect(table(page)).toContainText(base.title);

@@ -64,9 +64,17 @@ class ProfilePlugin {
 
   profileFieldItems = new Map<string, Record<string, unknown>>();
 
+  settingsTabItems = new Map<string, Record<string, unknown>>();
+
   enabled = true;
 
+  personal = false;
+
   constructor(public name: string) {}
+
+  getSettingsTabItems() {
+    return this.settingsTabItems;
+  }
 
   getProfileTabItems() {
     return this.profileTabItems;
@@ -205,5 +213,56 @@ describe("PluginStore profile tabs and fields", () => {
     store.updateProfileFieldItems(plugin.name);
 
     expect(store.profileFieldItemsList.map(({ key }) => key)).toEqual(["kept"]);
+  });
+});
+
+describe("PluginStore settings tabs", () => {
+  it("keeps each tab's section and leaves out the tabs a filter excludes", () => {
+    const plugin = new ProfilePlugin("dlp");
+    plugin.settingsTabItems.set("dlp-rules", {
+      key: "dlp-rules",
+      label: "DLP",
+      section: "Security",
+      component: Tab,
+    });
+    plugin.settingsTabItems.set("phones", {
+      key: "phones",
+      label: "Phones",
+      section: "Integration",
+      component: Tab,
+      devices: ["mobile"],
+    });
+    const store = createStore([plugin]);
+
+    store.updateSettingsTabItems(plugin.name);
+
+    expect(store.settingsTabItemsList).toEqual([
+      {
+        key: "dlp-rules",
+        value: {
+          key: "dlp-rules",
+          label: "DLP",
+          section: "Security",
+          component: Tab,
+          pluginName: "dlp",
+        },
+      },
+    ]);
+  });
+
+  it("adds no settings tab for a personal plugin", () => {
+    const plugin = new ProfilePlugin("mine");
+    plugin.personal = true;
+    plugin.settingsTabItems.set("own", {
+      key: "own",
+      label: "Own",
+      section: "Security",
+      component: Tab,
+    });
+    const store = createStore([plugin]);
+
+    store.updateSettingsTabItems(plugin.name);
+
+    expect(store.settingsTabItemsList).toEqual([]);
   });
 });

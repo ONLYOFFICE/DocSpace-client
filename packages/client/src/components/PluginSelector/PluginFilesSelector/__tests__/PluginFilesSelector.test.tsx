@@ -36,6 +36,10 @@
 import { render } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  FilterType,
+  type TFilesSelector,
+} from "@onlyoffice/docspace-plugin-sdk";
 
 import PluginFilesSelector from "../PluginFilesSelector";
 
@@ -50,7 +54,10 @@ vi.mock("@onlyoffice/apps-ui-kit/selectors/Files", () => ({
   },
 }));
 
-const renderSelector = (installed: string[]) =>
+const renderSelector = (
+  installed: string[],
+  extra: Partial<TFilesSelector> = {},
+) =>
   render(
     <Provider
       filesSettingsStore={{
@@ -65,6 +72,7 @@ const renderSelector = (installed: string[]) =>
         pluginSelectorProps={{
           submitButtonLabel: "Save here",
           getIsDisabled: () => false,
+          ...extra,
         }}
         dispatchMessage={() => Promise.resolve()}
         pluginName="email-viewer"
@@ -89,5 +97,19 @@ describe("PluginFilesSelector sections", () => {
 
     expect(selectorProps.current.withRoomsTreeFolder).toBe(true);
     expect(selectorProps.current.withFormsTreeFolder).toBe(true);
+  });
+
+  it("leaves out the AI chat section unless the plugin asks for it", () => {
+    renderSelector(["ai-rooms", "ai-forms"], {
+      filterParam: FilterType.DocumentsOnly,
+    });
+
+    expect(selectorProps.current.withAIRoomsTreeFolder).toBe(false);
+  });
+
+  it("lists the AI chat section when the plugin asks for it", () => {
+    renderSelector(["ai-rooms", "ai-forms"], { withAIChat: true });
+
+    expect(selectorProps.current.withAIRoomsTreeFolder).toBe(true);
   });
 });

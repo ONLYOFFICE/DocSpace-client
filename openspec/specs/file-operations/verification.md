@@ -57,11 +57,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Duplicating** | | |
 | Duplicate runs and loops the operation | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:188` | UNIT-CONFIRMED |
 | **Moving to the Trash** | | |
-| Dialog text: Trash, 30 days, "Don't ask again" | `delete-dialog.spec.ts:140-162` | E2E-CONFIRMED |
-| Hint points to My profile → File management | `delete-dialog.spec.ts:164-180` | E2E-CONFIRMED |
-| Without the box: asks again, nothing written | `delete-dialog.spec.ts:182-195` | E2E-CONFIRMED |
-| Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:197-211` | E2E-CONFIRMED |
-| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:213-231`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
+| Dialog text: Trash, 30 days, "Don't ask again" | `delete-dialog.spec.ts:144-166` | E2E-CONFIRMED |
+| Hint points to My profile → File management | `delete-dialog.spec.ts:168-184` | E2E-CONFIRMED |
+| Without the box: asks again, nothing written | `delete-dialog.spec.ts:186-199` | E2E-CONFIRMED |
+| Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:201-215` | E2E-CONFIRMED |
+| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:217-235`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
 | Item moved to the Trash | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:227, 234` | UNIT-CONFIRMED |
 | **Deleting for good** | | |
 | Permanent wording, item named, plural for several; Trash wording kept where it applies | `packages/client/src/components/dialogs/DeleteDialog/__tests__/DeleteDialog.helper.test.tsx:72-113` | UNIT-CONFIRMED |

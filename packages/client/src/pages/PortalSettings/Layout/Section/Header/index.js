@@ -43,7 +43,7 @@ import { useNavigate, useLocation } from "react-router";
 import { withTranslation } from "react-i18next";
 import { Heading } from "@onlyoffice/apps-ui-kit/components/heading";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
-import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table";
+import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table-group-menu";
 import { DropDownItem } from "@docspace/shared/components/drop-down-item";
 import { isMobile } from "@docspace/shared/utils";
 import withLoading from "SRC_DIR/HOCs/withLoading";
@@ -62,6 +62,7 @@ import {
 } from "../../../utils";
 import LoaderSectionHeader from "../loaderSectionHeader";
 import { getBrandName } from "@docspace/shared/constants/brands";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 import classNames from "classnames";
 
@@ -113,7 +114,7 @@ const SectionHeaderContent = (props) => {
   });
 
   const getArrayOfParams = useCallback(() => {
-    const path = location.pathname;
+    const path = stripPluginPath(location.pathname);
     const arrayPath = path.split("/");
     const arrayOfParams = arrayPath.filter((param) => {
       return param && param !== "filter" && param !== "portal-settings";

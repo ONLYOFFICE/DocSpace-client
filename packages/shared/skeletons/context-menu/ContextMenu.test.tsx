@@ -39,8 +39,8 @@ import { screen, render } from "@testing-library/react";
 
 import { ContextMenuSkeleton } from ".";
 
-vi.mock("../../utils", () => ({
-  ...vi.importActual("../../utils"),
+vi.mock("../../utils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../utils")>()),
   isDesktop: vi.fn(),
 }));
 

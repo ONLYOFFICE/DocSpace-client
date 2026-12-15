@@ -37,9 +37,11 @@ import { describe, it, expect } from "vitest";
 
 import {
   getPluginTabId,
+  getPluginTabPath,
+} from "SRC_DIR/helpers/plugins/tabs";
+import {
   getProfileBasePath,
   getProfileTabId,
-  getProfileTabPath,
   resolveProfileTab,
 } from "../profileTabs";
 
@@ -54,8 +56,8 @@ describe("getProfileTabId", () => {
 
   it("keeps a plugin tab named like a portal tab apart from it", () => {
     expect(
-      getProfileTabId("/portal-settings/profile/p/keys-management"),
-    ).not.toBe("keys-management");
+      getProfileTabId("/portal-settings/profile/p/encryption"),
+    ).not.toBe("encryption");
     expect(getProfileTabId("/profile/p/my-login-sync")).not.toBe("login");
   });
 
@@ -68,20 +70,20 @@ describe("getProfileTabId", () => {
   });
 });
 
-describe("getProfileTabPath", () => {
+describe("getPluginTabPath", () => {
   it("encodes a plugin tab's key, so the address reads back as the same tab", () => {
     ["crm/sync", "a?b", "a#b", "100%", "calendar-sync"].forEach((key) => {
       const tabId = getPluginTabId(key);
 
-      expect(getProfileTabId(`/profile/${getProfileTabPath(tabId)}`)).toBe(
+      expect(getProfileTabId(`/profile/${getPluginTabPath(tabId)}`)).toBe(
         tabId,
       );
     });
-    expect(getProfileTabPath(getPluginTabId("crm/sync"))).toBe("p/crm%2Fsync");
+    expect(getPluginTabPath(getPluginTabId("crm/sync"))).toBe("p/crm%2Fsync");
   });
 
   it("leaves a portal tab as it is", () => {
-    expect(getProfileTabPath("keys-management")).toBe("keys-management");
+    expect(getPluginTabPath("encryption")).toBe("encryption");
   });
 });
 

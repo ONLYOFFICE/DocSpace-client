@@ -127,19 +127,23 @@ const ApiKeys = (props: ApiKeysProps) => {
     changeApiKeyStatus(id, params)
       .then((res) => {
         if (res) {
-          const items = apiKeys.slice();
-          const index = items.findIndex((x) => x.id === id);
-          if (index > -1) {
+          // A new object for the changed key, so whatever compares rows by
+          // reference sees the change.
+          const items = apiKeys.map((item) => {
+            if (item.id !== id) return item;
+
+            const changed = { ...item };
             if (params.isActive !== undefined) {
-              items[index].isActive = params.isActive;
+              changed.isActive = params.isActive;
             }
             if (params.name) {
-              items[index].name = params.name;
+              changed.name = params.name;
             }
             if (params.permissions?.length) {
-              items[index].permissions = params.permissions;
+              changed.permissions = params.permissions;
             }
-          }
+            return changed;
+          });
 
           setApiKeys(items);
           toastr.success(t("Settings:SecretKeyEdited"));

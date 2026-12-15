@@ -71,7 +71,7 @@ The system SHALL navigate into a newly created private room immediately after cr
 
 #### Scenario: Creation succeeds
 - **WHEN** a private room is created successfully
-- **THEN** the current view becomes the root folder of the new room at `/private/{roomId}/filter`, with the Private item highlighted
+- **THEN** the current view becomes the root folder of the new room at `/encrypted/{roomId}/filter`, with the Private item highlighted
 
 ### Requirement: Room type and privacy are immutable
 The system SHALL NOT allow the room type or the private flag to be changed after creation; the edit dialog SHALL show the type selector disabled and SHALL NOT send the private flag on update.

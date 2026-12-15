@@ -46,7 +46,7 @@ import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   GRACE_NOW,
   PAID_NOW,
@@ -58,7 +58,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 // The store takes the quota with wallet: true, additional: false as the main tariff; nextQuantity schedules a change.
 const walletTariffHandler = (nextQuantity?: number) =>

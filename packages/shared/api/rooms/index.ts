@@ -45,6 +45,7 @@ import {
   ShareAccessRights,
   ShareLinkType,
 } from "../../enums";
+import type { TReqOption } from "../../utils/axiosClient";
 import { request } from "../client";
 import type { TFileLink } from "../files/types";
 import {
@@ -54,7 +55,10 @@ import {
 } from "../../utils/common";
 import RoomsFilter from "./filter";
 import {
+  TCreateKnowledgeBaseFromRoomData,
   TGetRooms,
+  TKnowledgeBaseCreatingStatus,
+  TKnowledgeBaseSourceSummary,
   TExportRoomIndexTask,
   TPublicRoomPassword,
   TValidateShareRoom,
@@ -682,6 +686,49 @@ export function getCreateRoomFromTemplateProgress() {
   };
 
   return request(options);
+}
+
+export function getKnowledgeBaseSourceSummary(
+  roomId: number,
+  signal?: AbortSignal,
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/${roomId}/knowledgebase/summary`,
+    signal,
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseSourceSummary>;
+}
+
+// Each call starts a job of its own, whatever other jobs of the caller run,
+// and answers with its record; its `id` names it to the status route.
+export function createKnowledgeBaseFromRoom(
+  roomId: number,
+  data: TCreateKnowledgeBaseFromRoomData,
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/knowledgebase`,
+    data,
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseCreatingStatus>;
+}
+
+// The records of the caller's jobs, oldest first; with `id`, only that job's.
+// The list is empty when there is none, or when the job's record is gone.
+export function getKnowledgeBaseCreatingStatus(id?: string) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/knowledgebase/status`,
+    ...(id && { params: { id } }),
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeBaseCreatingStatus[]>;
 }
 
 export function getTemplateAvailable(id: number) {

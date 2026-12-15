@@ -43,10 +43,12 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import type { BrowserContext } from "@playwright/test";
 import type { DocsConnectPreset } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const ADDONS_ROUTE = "/billing/addons";
 const SERVICE_ROUTE = "/billing/addons/docs-connect";

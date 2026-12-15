@@ -42,6 +42,7 @@ import { combineUrl } from "../utils/combineUrl";
 import { isOAuthFrame } from "../utils/oauthToken";
 import { isPortalNotFoundRedirectClaimed } from "../utils/portalNotFound";
 import { keepPageForLogin } from "../utils/referenceUrl";
+import { stripPluginPath } from "../utils/plugin-path";
 import {
   hasDevToolsAccess,
   canOpenDocsConnect,
@@ -134,7 +135,9 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       sessionStorage.setItem("sessionUserId", user.id);
     }
 
-    const isAccountsPage = location.pathname.includes("/accounts");
+    const pathname = stripPluginPath(location.pathname);
+
+    const isAccountsPage = pathname.includes("/accounts");
 
     const isPortalUrl =
       location.pathname === "/preparation-portal" ||
@@ -177,28 +180,29 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       location.pathname ===
       "/portal-settings/customization/general/portal-renaming";
 
-    const isOAuthPage = location.pathname.includes("/developer-tools/oauth");
-    const isAuthorizedAppsPage = location.pathname.includes("authorized-apps");
+    const isOAuthPage = pathname.includes("/developer-tools/oauth");
+    const isAuthorizedAppsPage = pathname.includes("authorized-apps");
 
-    const isBrandingPage = location.pathname.includes(
+    const isBrandingPage = pathname.includes(
       "portal-settings/customization/branding",
     );
 
-    const isPortalManagement = location.pathname.includes(
+    const isPortalManagement = pathname.includes(
       "/portal-settings/management",
     );
-    const isFileManagement = location.pathname.includes("file-management");
-    const isKeysManagement = location.pathname.includes("keys-management");
+    const isFileManagement = pathname.includes("file-management");
+    // shortcut: the former encryption tab address, redirected in 4.1; drop it with that redirect.
+    const isFormerEncryptionTab = pathname.includes("/profile/keys-management");
     const isManagement =
-      location.pathname.includes("management") &&
-      !location.pathname.includes("ad-management");
+      pathname.includes("management") &&
+      !pathname.includes("ad-management");
     const isPaymentPageUnavailable =
-      location.pathname.includes("payments") && isCommunity;
+      pathname.includes("payments") && isCommunity;
     const isBonusPageUnavailable =
-      location.pathname.includes("bonus") && !isCommunity;
+      pathname.includes("bonus") && !isCommunity;
 
-    const isDeveloperToolsPage = location.pathname.includes("/developer-tools");
-    const isDocsConnectPage = location.pathname.includes(
+    const isDeveloperToolsPage = pathname.includes("/developer-tools");
+    const isDocsConnectPage = pathname.includes(
       "/developer-tools/docs-connect",
     );
 
@@ -311,7 +315,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       !isInvoicesUrl &&
       !isBackupUrl &&
       !isPortalDeletionUrl &&
-      !location.pathname.includes("wallet")
+      !pathname.includes("wallet")
     ) {
       return (
         <Navigate
@@ -360,7 +364,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       isManagement &&
       !isPortalManagement &&
       !isFileManagement &&
-      !isKeysManagement
+      !isFormerEncryptionTab
     ) {
       if (isLoaded && !isAuthenticated) return <Navigate replace to="/" />;
       if ((user && !user?.isAdmin && !user?.isOwner) || limitedAccessSpace)

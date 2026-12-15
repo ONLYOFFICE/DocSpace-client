@@ -41,7 +41,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
   true;
 
 const mocks = vi.hoisted(() => ({
-  pathname: "/private/7001",
+  pathname: "/encrypted/7001",
   router: { push: vi.fn(), replace: vi.fn() },
   navigation: {
     updateNavigationItems: () => {},
@@ -143,7 +143,7 @@ describe("useFolderActions", () => {
   };
 
   it("Open location from the history: the address carries no search text in a private room", async () => {
-    mocks.pathname = "/private/7001";
+    mocks.pathname = "/encrypted/7001";
 
     const url = await openLocation("Quarterly report");
 
@@ -173,7 +173,7 @@ describe("useFolderActions", () => {
     expect(pushState).not.toHaveBeenCalled();
     expect(mocks.router.push).not.toHaveBeenCalled();
     expect(mocks.router.replace).toHaveBeenCalledWith(
-      "/private/7001?privateRooms=true&folder=7002",
+      "/encrypted/7001?privateRooms=true&folder=7002",
     );
   });
 
@@ -187,7 +187,7 @@ describe("useFolderActions", () => {
     expect(mocks.getFolderPath).toHaveBeenCalledWith(7002);
     expect(pushState).not.toHaveBeenCalled();
     expect(mocks.router.replace).toHaveBeenCalledWith(
-      "/private/7001?privateRooms=true&folder=7002",
+      "/encrypted/7001?privateRooms=true&folder=7002",
     );
   });
 
@@ -201,7 +201,7 @@ describe("useFolderActions", () => {
     await act(async () => actions.openFolder(7002, "Drafts"));
 
     expect(mocks.router.replace).toHaveBeenCalledWith(
-      "/private/7001?sortBy=Title&privateRooms=true&folder=7002",
+      "/encrypted/7001?sortBy=Title&privateRooms=true&folder=7002",
     );
   });
 

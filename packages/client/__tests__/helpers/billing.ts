@@ -81,6 +81,36 @@ export const balanceHandler = (amount = 50) =>
     jsonResponse({ subAccounts: [{ currency: "USD", amount }] }),
   );
 
+export const OPEN_DEPOSITS_PATH = "portal/payment/deposit/open";
+
+type OpenDeposit = {
+  status: "Processing" | "ActionRequired";
+  amount: number;
+  currency?: string;
+  created?: string;
+};
+
+// Earlier top-ups the payment provider has not finished; none by default.
+export const openDepositsHandler = (deposits: OpenDeposit[] = []) =>
+  http.get(apiUrl(OPEN_DEPOSITS_PATH), () =>
+    jsonResponse({
+      status: deposits.some(({ status }) => status === "ActionRequired")
+        ? "ActionRequired"
+        : deposits.length
+          ? "Processing"
+          : "None",
+      deposits: deposits.map(({ currency = "USD", ...deposit }, index) => ({
+        id: `in_${index + 1}`,
+        currency,
+        chargedAmount: deposit.amount,
+        chargedCurrency: currency,
+        created: "2025-12-08T12:00:00Z",
+        url: "https://pay.example.com/i",
+        ...deposit,
+      })),
+    }),
+  );
+
 export type UserKind = "owner" | "admin" | "roomAdmin" | "regular";
 
 export type PayerKind = "self-owner" | "foreign" | "left" | "none";
@@ -185,6 +215,7 @@ export const useSaasBilling = (
       ? freeQuotaHandler(TEST_PORT)
       : quotaHandler(TEST_PORT, false, false, false, true, year),
     balanceHandler(),
+    openDepositsHandler(),
   );
 };
 

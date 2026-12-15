@@ -56,7 +56,7 @@ import { AutoLockSetting } from "SRC_DIR/components/AutoLockSetting/AutoLockSett
 
 import styles from "./KeyStatePopover.module.scss";
 
-const KEYS_MANAGEMENT_PATH = "/profile/keys-management";
+const KEYS_MANAGEMENT_PATH = "/profile/encryption";
 
 type KeyStatePopoverProps = {
   /** The indicator the popover opens from. */

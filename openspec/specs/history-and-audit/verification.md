@@ -27,12 +27,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Re-read on the server's history event | `hist/hooks/useSocket.ts` | CODE-ONLY |
 | Endpoints, paging and who may read | `server`, "Entry history endpoints and the shape of an entry", "Who may read an entry history" | SERVER-SPEC |
 | **Day filter of a room's history** | | |
-| Third-party room without the toolbar; toolbar on the History tab only | `rh:196, 232` | E2E-CONFIRMED |
-| Requested up to the day; creation day allowed; cleared day brings all back; cleared on reopening; scroll to top; no future days | `rh:249, 285, 321, 349, 381, 410` | E2E-CONFIRMED |
+| Third-party room without the toolbar; toolbar on the History tab only | `rh:198, 234` | E2E-CONFIRMED |
+| Requested up to the day; creation day allowed; cleared day brings all back; cleared on reopening; scroll to top; no future days | `rh:251, 287, 323, 351, 383, 412` | E2E-CONFIRMED |
 | Date filter on the server | `server`, "Entry history paging and date filter" | SERVER-SPEC |
 | **Exporting a room's history** | | |
-| Date range fields only for the range scope; range sent; file opened; link when the popup is blocked; polling; server error shown | `rh:428, 471, 511, 551, 593, 636` | E2E-CONFIRMED |
-| Hidden when the room security forbids it, kept when it allows it | `rh:662, 681` | E2E-CONFIRMED |
+| Date range fields only for the range scope; range sent; file opened; link when the popup is blocked; polling; server error shown | `rh:430, 473, 513, 553, 595, 638` | E2E-CONFIRMED |
+| Hidden when the room security forbids it, kept when it allows it | `rh:664, 683` | E2E-CONFIRMED |
 | Busy button while the report is built | `hist/Toolbar/sub-components/ExportMenu/__tests__/ExportMenu.test.tsx:54, 63` | UNIT-CONFIRMED |
 | Who may export on the server | `server`, "Who may export a folder history", "Folder history report" | SERVER-SPEC |
 | **Login history and audit trail pages** | | |

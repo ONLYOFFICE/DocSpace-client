@@ -31,7 +31,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Starting filling in a Form filling room** | | |
 | Start from the list calls the start action | `ctxTests/ContextOptionsStore.actions8.test.ts:96` | UNIT-CONFIRMED |
 | Public link dialog after the start | `helpers:438-451`; `packages/client/src/components/dialogs/CreatedPDFFormDialog/CreatedPDFFormDialog.tsx` | CODE-ONLY |
-| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:237`; `doc/__tests__/form-field-changes.spec.ts:470, 497` | UNIT-CONFIRMED |
+| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:237`; `doc/__tests__/form-field-changes.spec.ts:478, 505` | UNIT-CONFIRMED |
 | Editor: co-editors disconnected, back to Forms | `events:1142-1152` | CODE-ONLY |
 | **Starting filling by recipients** | | |
 | Opens the editor; message on a phone | `helpers:419-436` | CODE-ONLY |
@@ -50,7 +50,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Options by `StartFilling`, `ResetFilling`, `StopFilling`, `FillingStatus`; edit before the start; make form | `packages/client/src/store/filesStore/contextOptions.helpers.ts:475-517, 588-589` | CODE-ONLY |
 | Filling status and draft badges | `packages/shared/components/badges/Badges.test.tsx:157, 172` | UNIT-CONFIRMED |
 | **Only PDF forms in a Form filling room** | | |
-| Room under the Rooms address and its subfolder | `quick-actions.spec.ts:237, 255` | E2E-CONFIRMED |
+| Room under the Rooms address and its subfolder | `quick-actions.spec.ts:241, 259` | E2E-CONFIRMED |
 | **After a form is submitted** | | |
 | Submit leads to the completed form page | `events:1083-1123` | CODE-ONLY |
 | Completed form, empty state, no fill result | `doc/__tests__/completed-form.spec.ts:45, 66, 88` | E2E-CONFIRMED |
@@ -61,9 +61,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Texts and actions by turn and state; empty state without access | `doc/src/components/completed-form/CompletedVDRForm.tsx:84-317`; `doc/src/app/(root)/start-filling/page.tsx` | CODE-ONLY |
 | **Report of renamed form fields** | | |
 | Not tracked outside the original form or in Community Edition editors | `doc/__tests__/form-field-changes.spec.ts:140`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:144` | E2E-CONFIRMED |
-| Each rename once; undone rename; fields without id or sharing a key | `doc/__tests__/form-field-changes.spec.ts:194, 381, 410, 446`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:179, 259, 271, 384-447` | E2E-CONFIRMED |
-| Retry with a growing wait; refused ends the session | `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:463-560`; `doc/__tests__/form-field-changes.spec.ts:524` | UNIT-CONFIRMED |
-| Sent as the editor is left | `doc/__tests__/form-field-changes.spec.ts:235, 266, 293`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:591` | E2E-CONFIRMED |
+| Each rename once; undone rename; fields without id or sharing a key | `doc/__tests__/form-field-changes.spec.ts:194, 389, 418, 454`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:179, 259, 271, 384-447` | E2E-CONFIRMED |
+| Retry with a growing wait; refused ends the session | `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:463-560`; `doc/__tests__/form-field-changes.spec.ts:532` | UNIT-CONFIRMED |
+| Sent as the editor is left | `doc/__tests__/form-field-changes.spec.ts:235, 266, 301`; `doc/src/hooks/__tests__/useFormFieldChanges.test.tsx:591` | E2E-CONFIRMED |
 | Report on the server | `server`, "Renamed form fields report" | SERVER-SPEC |
 
 ## Left out of the spec

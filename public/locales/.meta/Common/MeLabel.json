@@ -3,7 +3,7 @@
   "content": "Me",
   "content_en_sha1_hash": "94563ec383e29aa3743abd9b337b2e084fb199fb",
   "created_at": "2025-05-19T21:30:46.429Z",
-  "updated_at": "2026-12-07T07:47:33.605Z",
+  "updated_at": "2026-12-07T11:41:01.354Z",
   "comment": {
     "text": "This label appears next to a user's name to indicate that the user is the current user. It is displayed in parentheses.",
     "is_auto": true,
@@ -127,7 +127,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/cells.tsx",
-      "line_number": 96,
+      "line_number": 99,
       "context": "{isMe ? (\n <Text\n className={classNames(styles.secondaryText, styles.meLabel)}\n fontWeight={600}\n >\n ({t(\"Common:MeLabel\")})\n </Text>\n ) : null}\n </>\n );\n };",
       "module": "/packages/client"
     },

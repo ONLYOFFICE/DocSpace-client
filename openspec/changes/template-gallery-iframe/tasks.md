@@ -54,7 +54,7 @@
   `filesStore/contextOptions.helpers.ts`; update `FilesStore.contextOptions.test.ts` and its snapshot with
   `cd packages/client && pnpm exec vitest run src/store/filesStore -u`, checking in `git diff` that only the
   `submit-to-gallery` entry left it.
-- [ ] 4.3 Delete `packages/shared/api/oforms` (with `index.test.ts`) and `packages/shared/__mocks__/handlers/oforms`,
+- [x] 4.3 Delete `packages/shared/api/oforms` (with `index.test.ts`) and `packages/shared/__mocks__/handlers/oforms`,
   unregister them from `packages/shared/api/index.ts` and the handlers index; keep `getTemplateGalleryAvailable`
   and `createFile`; verify with `cd packages/shared && pnpm exec vitest run api`.
 - [ ] 4.4 Find the locale keys only the deleted code used (`FormGallery:*` but `ErrorViewHeader`,

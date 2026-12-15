@@ -44,10 +44,16 @@ import {
   type RecoveryKeyPin,
   sealRecoveryKeyPin,
 } from "./recovery-key-pin";
+import { bindTrustStateKeyId, RECOVERY_KEY_PIN_NAME } from "./recovery-key-sender";
 import { getTofuStore, keysEqual, type TofuRecord } from "./tofu-store";
 
 /** The name of the pin in the peer-pin store: no UUID, so never a user's id. */
-export const RECOVERY_KEY_PIN_NAME = "portal-recovery-key";
+export {
+  type OrganizationKeyResolver,
+  RECOVERY_KEY_PIN_NAME,
+  registerOrganizationKeyResolver,
+  resolveOrganizationKey,
+} from "./recovery-key-sender";
 
 export type RecoveryKeyTrustOutcome =
   | "none"
@@ -180,6 +186,7 @@ const EMPTY: RecoveryKeyTrustState = {
 };
 
 let state: RecoveryKeyTrustState = EMPTY;
+bindTrustStateKeyId(() => state.key?.id);
 const listeners = new Set<(next: RecoveryKeyTrustState) => void>();
 const reviewListeners = new Set<() => void>();
 const settingsStaleListeners = new Set<() => void>();
@@ -245,26 +252,6 @@ let refusedKeyId: string | null = null;
 let latest = 0;
 let running: Promise<unknown> = Promise.resolve();
 const issuedAnswers = new Map<string, Promise<boolean>>();
-
-export type OrganizationKeyResolver = (keyId: string) => Promise<boolean>;
-const organizationKeyResolvers = new Set<OrganizationKeyResolver>();
-
-export function registerOrganizationKeyResolver(resolver: OrganizationKeyResolver) {
-  organizationKeyResolvers.add(resolver);
-  return () => {
-    organizationKeyResolvers.delete(resolver);
-  };
-}
-
-export async function resolveOrganizationKey(keyId: string): Promise<boolean> {
-  const resolver = Array.from(organizationKeyResolvers).pop();
-  if (!resolver) return false;
-  try {
-    return await resolver(keyId);
-  } catch {
-    return false;
-  }
-}
 
 // Spec: encryption-core, "A device without a pin takes an issued file key by the user's record or a confirmation"
 export function trustIssuedRecoveryKey(

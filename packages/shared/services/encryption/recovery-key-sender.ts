@@ -34,11 +34,6 @@
  */
 
 import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
-import {
-  getRecoveryKeyTrustState,
-  RECOVERY_KEY_PIN_NAME,
-  resolveOrganizationKey,
-} from "./recovery-key-trust";
 import type { TofuKeyEntry, TofuStore } from "./tofu-store";
 
 const latestFirst = (pins: TofuKeyEntry[]) =>
@@ -52,6 +47,34 @@ export class OrganizationKeyNotTrustedError extends AuthenticationError {
     super("issued by a recovery key the device does not trust");
     this.name = "OrganizationKeyNotTrustedError";
   }
+}
+
+export const RECOVERY_KEY_PIN_NAME = "portal-recovery-key";
+
+export type OrganizationKeyResolver = (keyId: string) => Promise<boolean>;
+const organizationKeyResolvers = new Set<OrganizationKeyResolver>();
+
+export function registerOrganizationKeyResolver(resolver: OrganizationKeyResolver) {
+  organizationKeyResolvers.add(resolver);
+  return () => {
+    organizationKeyResolvers.delete(resolver);
+  };
+}
+
+export async function resolveOrganizationKey(keyId: string): Promise<boolean> {
+  const resolver = Array.from(organizationKeyResolvers).pop();
+  if (!resolver) return false;
+  try {
+    return await resolver(keyId);
+  } catch {
+    return false;
+  }
+}
+
+let trustStateKeyId: () => string | undefined = () => undefined;
+
+export function bindTrustStateKeyId(read: () => string | undefined) {
+  trustStateKeyId = read;
 }
 
 let settingsKeyId: string | null = null;
@@ -82,7 +105,7 @@ export async function organizationKeysOf(
   const sender = senderId.toLowerCase();
   const known = [
     record?.extras?.keyId,
-    getRecoveryKeyTrustState().key?.id,
+    trustStateKeyId(),
     settingsKeyId,
   ];
   if (!known.some((id) => id?.toLowerCase() === sender)) return null;

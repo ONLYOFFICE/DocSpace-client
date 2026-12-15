@@ -118,15 +118,6 @@ class AccessRightsStore {
     return security?.Move;
   };
 
-  canSubmitToFormGallery = () => {
-    // `user` is `TUser | null`; the original .js dereferenced it
-    // unconditionally (would throw if null), so `!` preserves that runtime.
-    // Same applies to every `.user!` below.
-    const { isVisitor } = this.userStore.user!;
-
-    return !isVisitor;
-  };
-
   canChangeUserType = (user: TPeopleListItem) => {
     const { id, isCollaborator, isRoomAdmin, isOwner } = this.userStore.user!;
     if (isCollaborator || isRoomAdmin) return false;

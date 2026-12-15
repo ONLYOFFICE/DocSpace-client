@@ -71,16 +71,4 @@ describe("ContextOptionsStore — action handler delegation (batch 10)", () => {
     await store.onOpenFolder(item({ external: false, isFolder: true }), t);
     expect(openLocationAction).toHaveBeenCalledTimes(1);
   });
-
-  it("onClickSubmitToFormGallery -> dialogsStore.setSubmitToGalleryDialogVisible(true)", () => {
-    const setSubmitToGalleryDialogVisible = vi.fn();
-    const store = createTestContextOptionsStore({
-      dialogsStore: {
-        setSubmitToGalleryDialogVisible,
-        setFormItem: vi.fn(),
-      },
-    });
-    store.onClickSubmitToFormGallery(item({ title: "Form.pdf" }));
-    expect(setSubmitToGalleryDialogVisible).toHaveBeenCalledWith(true);
-  });
 });

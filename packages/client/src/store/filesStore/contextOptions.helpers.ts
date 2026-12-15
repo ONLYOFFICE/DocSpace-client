@@ -125,7 +125,6 @@ const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
   ai: ["ask-ai", "separator6", "vectorization", "embedding-settings"],
   forms: [
     "make-form",
-    "submit-to-gallery",
     "separator-SubmitToGallery",
     "fill-form",
     "filling-status",
@@ -352,7 +351,6 @@ export const buildContextOptions = (
       "filling-status",
       "start-filling",
       "reset-and-start-filling",
-      "submit-to-gallery",
       "separator-SubmitToGallery",
       "link-for-room-members",
       "sharing-settings",
@@ -619,10 +617,7 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["make-form"]);
 
     if (!canSubmitToFormGallery || isOldForm) {
-      fileOptions = removeOptions(fileOptions, [
-        "submit-to-gallery",
-        "separator-SubmitToGallery",
-      ]);
+      fileOptions = removeOptions(fileOptions, ["separator-SubmitToGallery"]);
     }
 
     if (item.rootFolderType === FolderType.Archive) {

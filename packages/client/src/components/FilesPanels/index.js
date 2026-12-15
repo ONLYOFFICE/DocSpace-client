@@ -67,7 +67,6 @@ import {
   ConvertDialog,
   InviteQuotaWarningDialog,
   CreateRoomConfirmDialog,
-  SubmitToFormGallery,
   EditGroupMembersDialog,
   ChangeQuotaDialog,
   DeleteLinkDialog,
@@ -154,7 +153,6 @@ const Panels = (props) => {
     inviteQuotaWarningDialogVisible,
     preparationPortalDialogVisible,
     restoreRoomDialogVisible,
-    submitToGalleryDialogVisible,
     editGroupMembersDialogVisible,
     changeQuotaDialogVisible,
     editLinkPanelIsVisible,
@@ -397,9 +395,6 @@ const Panels = (props) => {
     preparationPortalDialogVisible && (
       <PreparationPortalDialog key="preparation-portal-dialog" />
     ),
-    submitToGalleryDialogVisible && (
-      <SubmitToFormGallery key="submit-to-form-gallery-dialog" />
-    ),
     editGroupMembersDialogVisible && (
       <EditGroupMembersDialog key="edit-group-members-dialog" />
     ),
@@ -550,7 +545,6 @@ export default inject(
       invitePanelOptions,
       inviteQuotaWarningDialogVisible,
       changeQuotaDialogVisible,
-      submitToGalleryDialogVisible,
       editGroupMembersDialogVisible,
       editLinkPanelIsVisible,
       deleteLinkDialogVisible,
@@ -695,7 +689,6 @@ export default inject(
       inviteQuotaWarningDialogVisible,
       confirmDialogIsLoading,
       restoreRoomDialogVisible,
-      submitToGalleryDialogVisible,
       editGroupMembersDialogVisible,
       changeQuotaDialogVisible,
       editLinkPanelIsVisible,

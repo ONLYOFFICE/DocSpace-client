@@ -306,17 +306,6 @@ class ContextOptionsStore {
 
   onClickMakeForm = (item: TContextItem, t: TTranslation)=> onClickMakeFormImpl(this, item, t);
 
-  onClickSubmitToFormGallery = (item: TContextItem) => {
-    if (item && !item.exst) {
-      const splitTitle = item.title.split(".");
-      item.title = splitTitle.slice(0, -1).join(".");
-      item.exst = splitTitle.length !== 1 ? `.${splitTitle.at(-1)}` : null;
-    }
-
-    this.dialogsStore.setFormItem(item);
-    this.dialogsStore.setSubmitToGalleryDialogVisible(true);
-  };
-
   onOpenLocation = (item: TContextItem) => {
     this.filesActionsStore.checkAndOpenLocationAction(item);
   };

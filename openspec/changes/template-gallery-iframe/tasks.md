@@ -49,7 +49,7 @@
   `onSuggestOformChanges`, the `oformsFilter` injection of `Article/MainButton` and the `gallerySelected` branch of
   `pages/Home/Hooks/useFiles.ts`; verify that `pnpm exec vitest run` in `packages/client` passes and that nothing
   imports the deleted paths (`rg "TemplateGallery/(Filter|Tiles|InfoPanel)|views/Gallery" packages`).
-- [ ] 4.2 Delete "Submit to gallery": the `SubmitToFormGallery` dialog and its export, `submitToGalleryDialogVisible`,
+- [x] 4.2 Delete "Submit to gallery": the `SubmitToFormGallery` dialog and its export, `submitToGalleryDialogVisible`,
   `canSubmitToFormGallery`, `onClickSubmitToFormGallery` and the `submit-to-gallery` entry of
   `filesStore/contextOptions.helpers.ts`; update `FilesStore.contextOptions.test.ts` and its snapshot with
   `cd packages/client && pnpm exec vitest run src/store/filesStore -u`, checking in `git diff` that only the

@@ -1,0 +1,145 @@
+# Design
+
+## Context
+
+See proposal.md for why. What shapes the approach:
+
+- **The catalog page.** `oforms.onlyoffice.com` (branch `master`, released) builds one static app for
+  templates.onlyoffice.com and for ONLYOFFICE Desktop's start page. Framed by a host other than Desktop it shows
+  the catalog alone, with no site header, footer, analytics or cookie banner (`index.html` sets neither
+  `data-desktop` nor `data-standalone`). It reads `?locale=` (normalised: `pt-BR` → `pt`, an unknown language →
+  `en`, `src/locale.ts`) and `?type=docx|xlsx|pptx|pdf`, which opens that tab without hiding the others. It posts
+  `{type:"ready"}` once mounted and, for a picked template, `{type:"openTemplate", url, name}` with
+  `targetOrigin "*"` (`src/bridge.ts`). Inbound `theme`/`locale` messages are accepted only from `HOST_ORIGINS`
+  (`null,file://,onlyoffice://plugin`), so a portal cannot drive them.
+- **The catalog id.** The catalog is synced from a DocSpace room (`scripts/sync-docspace.mjs`); a template's `id`
+  is that room file's id. The site's Lambda (`server/lambda.ts`, `server/strapi.ts`) answers
+  `/dashboard/v2/api/oforms?filters[id][$eq]=<id>&locale=*` from the same catalogs, in the Strapi v5 shape.
+- **The server needs no change.** `createFile` (`POST api/2.0/files/{folderId}/file`,
+  `products/ASC.Files/Server/ApiModels/RequestDto/CreateFileRequestDto.cs`) with a nonzero `formId` reaches
+  `FileStorageService.CreateNewFileAsync` (`products/ASC.Files/Core/Core/FileStorageService.cs`), which calls
+  `OFormRequestManager.Get(formId, ext)`; its `DownloadAsync`
+  (`products/ASC.Files/Core/Services/OFormService/OFormRequestManager.cs`) asks
+  `{files:oform:domain}/{files:oform:path}?filters[id][$eq]={id}&locale=*&…` and downloads the file the answer
+  names. Server spec: `../server/openspec/specs/file-operations`, "Creating a blank file by title". The same
+  method refuses the Forms section root as a parent, which is why a pick there goes through a form space.
+- **The address is already in the client.** `GET api/2.0/settings` fills `formGallery` from `files:oform`
+  (`web/ASC.Web.Api/Api/Settings/SettingsController.cs`, mapped by `FormGalleryDto`
+  `web/ASC.Web.Api/ApiModels/ResponseDto/FormGalleryDto.cs` from `OFormSettings`), and every field is empty on an
+  installation without a gallery; the client already hides the gallery then (`templateGalleryAvailable`). The
+  release configuration (`../buildtools/config/appsettings.json`) has `domain` `https://templates.onlyoffice.com`
+  and `path` `/dashboard/v2/api/oforms/` — the catalog page and the Lambda on one host.
+- **Availability.** `GET api/2.0/files/templateGallery/available`
+  (`products/ASC.Files/Server/Api/TemplateGalleryController.cs`, `GetTemplateGalleryAvailable` →
+  `OFormRequestManager.IsAvailableAsync`) answers whether the gallery's list answers the server; `false` without a
+  configured gallery.
+- **CSP.** `CspSettingsHelper.CreateHeaderAsync` (`products/ASC.Files/Core/Helpers/CspSettingsHelper.cs`) adds
+  the `csp:oform` section of the configuration whenever `files:oform:domain` is set; `CspOptions` has a `Frame`
+  list. Today `csp.oform` has `img` and `connect` only, so a frame of the gallery address is blocked.
+- **The create flow already exists** and keys on a selected template: `onCreateTemplateImpl` dispatches the
+  `CREATE` event whose `CreateEvent` calls `createFile(parentId, title, undefined, formId)` (or opens
+  `/doceditor/create?…&formId=`), and `onCreateRoomFromTemplateImpl` hands `{id, title, extension}` to
+  `CreateEditRoomStore.createFormFromTemplate`, which creates the form after the room exists.
+
+Server facts above were read at `../server` `release/v4.1.0` commit `6496f1d536` (2026-12-15).
+
+No stashed design document covers this. Two client stashes of 2026-08-20 (`embed 1`, `embed tgz`) mounted an
+earlier catalog build as a script into a shadow root (`window.OformsEmbed.render`, a vendored tgz); the catalog no
+longer ships that library build, so this design does not follow them.
+
+## Goals / Non-Goals
+
+**Goals:**
+- The gallery dialog hosts the catalog frame and turns its pick into the existing file or form space flow.
+- Everything the old gallery UI alone needed is deleted, not left dormant.
+
+**Non-Goals:**
+- A dark catalog, Esc from inside the frame, or keeping Desktop's native opening off when DocSpace runs inside
+  Desktop: each needs the catalog page to change.
+- Any server or Document Server change.
+
+## Decisions
+
+### 1. An iframe of `formGallery.domain`, not a new setting and not a script embed
+
+The frame's `src` is `formGallery.domain` with `?locale=<i18n language>` and, where the gallery serves forms,
+`&type=pdf`. The same host already answers the server's template downloads, test stands configure their own, and
+an empty value already switches the gallery off. A hard-coded address (what Desktop does: it has no server
+configuration) would break test stands and installations without a gallery; a new `files:oform:embed` setting
+would need a server change for no gain. The script embed of the stashes is gone from the catalog's build.
+
+The language is the client's i18n language (the user's interface language), passed as is; the frame normalises it.
+
+### 2. A small message contract, checked twice
+
+The listener accepts a message only when `event.origin` equals the origin of `formGallery.domain` **and**
+`event.source` is the frame's `contentWindow`. Of the accepted ones it handles:
+- `ready` — the catalog is up; clears the load timeout.
+- `openTemplate` with a positive integer `id`, an `ext` of `docx|xlsx|pptx|pdf` and a non-empty `name`; the title
+  is `name` without its trailing `.<ext>`.
+
+Anything else is dropped. `id` and `ext` come from the patch to the catalog's `src/bridge.ts`; a message without
+them is dropped as well, so the client cannot create a wrong file before the site sends them. Parsing the id out of
+`url` (`files/<locale>/<ext>/<id>.<ext>`) was rejected: it is the bucket layout, not a contract.
+
+### 3. The pick reuses the existing flow through a slimmed store
+
+`OformsStore` keeps only the state the flow and the dialog need: visibility, the folder the gallery was opened
+from, `createRoomFromTemplate`, the picked template as `{id, title, ext}` (replacing `TOformFile`), and
+`formTemplateForNewRoom`. `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl`, `CreateEvent` and
+`CreateEditRoomStore.createFormFromTemplate` keep their logic and read the new shape. The gallery closes before the
+name dialog or the form space dialog opens, as today.
+
+Alternative: create the file directly from the frame message. Rejected: it would skip the name dialog, the editor
+opening rules (form rooms, new tab) and the analytics the `CREATE` path already handles.
+
+### 4. PDF-only where the gallery serves forms
+
+`isFormsOnlyGallery` (Forms section root or a form room) adds `&type=pdf`. Since the frame keeps its other tabs, an
+`openTemplate` with another `ext` there shows a toast with the new key `FormGallery:OnlyPdfFormTemplates` and keeps
+the gallery open. Asking the catalog to hide the other tabs is out of scope (Non-Goals).
+
+### 5. Availability check first, then a ready timeout
+
+Each opening calls `getTemplateGalleryAvailable` (an explicit `false` → `ErrorView` with
+`FormGallery:ErrorViewDescription`; no answer or a failed call → go on, as today) and only then mounts the frame.
+A frame that posts no `ready` within 15 seconds is replaced by `ErrorView` with
+`FormGallery:ErrorViewDescriptionNetworkError`: a cross-origin frame fires `load` even for an error page, so `load`
+proves nothing. 15 s leaves room for a slow first load of the catalog (one locale JSON plus the bundle).
+
+### 6. Keys and theme
+
+The dialog keeps blocking the files-list hotkeys while it is open, and its own `keydown` handler closes it on Esc —
+which only sees keys pressed outside the frame. The dialog chrome (header, close button, backdrop, error screen)
+follows the portal theme; the frame stays light. Both are stated as requirements so they are visible limits.
+
+### 7. What is deleted
+
+`TemplateGallery` Filter, Tiles, TilesContainer, InfiniteGrid, InfoPanel, hooks and utils; the info panel's
+Gallery view and its header/body branches (`NoGalleryItem` stays — room templates use it); `SubmitToFormGallery`
+with its dialog state, access check and context-menu entry; `packages/shared/api/oforms` and its MSW handlers;
+`getFormGalleryContextOptions`, `onShowOformTemplateInfo`, `onSuggestOformChanges`, the unused `oformsFilter`
+injection of the main button and the `gallerySelected` branch of `useFiles` (the frame never sets a selection
+before a navigation). `getTemplateGalleryAvailable` and `createFile` stay in `packages/shared/api/files`.
+
+## Risks / Trade-offs
+
+- [The catalog patch is not merged] → the frame shows the catalog but every pick is dropped. Mitigation: the
+  change does not ship before the site sends `id` and `ext`; the E2E stub frame sends them, so the client side is
+  tested independently.
+- [DocSpace inside ONLYOFFICE Desktop] → if Desktop injects `AscDesktopEditor` into the nested frame, the catalog
+  opens the template natively in a Desktop tab and posts nothing. Unverified; check on a Desktop build before
+  release and ask the templates team for a host flag if it happens.
+- [CSP not updated on an installation] → the frame is blocked, no `ready` arrives and the network error screen
+  shows after 15 s. Mitigation: the buildtools change ships with the release; the error screen at least names the
+  failure.
+- [Catalog languages] → nine languages; other users see the English catalog with the frame's language button.
+- [Loss of in-portal filtering by purpose/category for the Forms section] → the frame's own filters cover it.
+
+## Migration Plan
+
+1. Merge the catalog patch (`id`, `ext` in `openTemplate`) on the templates site and deploy it.
+2. buildtools: add `"frame": ["templates.onlyoffice.com"]` to `csp.oform` (and the test stand host where it
+   differs).
+3. Ship the client. Rollback: revert the client change; the server and the catalog stay compatible with the old
+   gallery, which only reads the emulated API.

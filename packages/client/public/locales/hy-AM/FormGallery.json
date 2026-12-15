@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Խնդրում ենք փորձել մի փոքր ուշ։",
   "ErrorViewDescriptionNetworkError": "Կարծես թե ինտերնետ կապ չկա",
-  "ErrorViewHeader": "Պատկերասրահն այժմ ժամանակավորապես անհասանելի է"
+  "ErrorViewHeader": "Պատկերասրահն այժմ ժամանակավորապես անհասանելի է",
+  "OnlyPdfFormTemplates": "Այստեղ կարող են օգտագործվել միայն PDF ձևաթղթերի նմուշներ"
 }

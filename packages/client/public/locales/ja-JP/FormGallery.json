@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "後で再試行してください",
   "ErrorViewDescriptionNetworkError": "インターネット接続が見当たらないようです。",
-  "ErrorViewHeader": "ギャラリーは現在利用できません。"
+  "ErrorViewHeader": "ギャラリーは現在利用できません。",
+  "OnlyPdfFormTemplates": "ここではPDFフォームのテンプレートのみ使用できます"
 }

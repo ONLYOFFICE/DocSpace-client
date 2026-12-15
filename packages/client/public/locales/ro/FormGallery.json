@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Încercați din nou mai târziu.",
   "ErrorViewDescriptionNetworkError": "Se pare că nu aveți conexiune la Internet.",
-  "ErrorViewHeader": "Galeria este temporar indisponibilă"
+  "ErrorViewHeader": "Galeria este temporar indisponibilă",
+  "OnlyPdfFormTemplates": "Aici pot fi folosite doar șabloane de formulare PDF"
 }

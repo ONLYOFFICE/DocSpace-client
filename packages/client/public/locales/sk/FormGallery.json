@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Prosím, skúste to znova neskôr",
   "ErrorViewDescriptionNetworkError": "Zdá sa, že nie je k dispozícii pripojenie na internet.",
-  "ErrorViewHeader": "Galéria je dočasne nedostupná."
+  "ErrorViewHeader": "Galéria je dočasne nedostupná.",
+  "OnlyPdfFormTemplates": "Tu je možné použiť iba šablóny formulárov PDF"
 }

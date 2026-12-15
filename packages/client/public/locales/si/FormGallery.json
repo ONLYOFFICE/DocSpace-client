@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "නැවත උත්සාහ කරන්න",
   "ErrorViewDescriptionNetworkError": "අන්තර්ජාල සම්බන්ධතාවයක් නැති බව පෙනේ.",
-  "ErrorViewHeader": "ගැලරිය තාවකාලිකව ලබා ගත නොහැක"
+  "ErrorViewHeader": "ගැලරිය තාවකාලිකව ලබා ගත නොහැක",
+  "OnlyPdfFormTemplates": "මෙහි භාවිතා කළ හැක්කේ PDF පෝරම සැකිලි පමණි"
 }

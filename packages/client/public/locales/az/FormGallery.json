@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Zəhmət olmasa, bir az sonra yenə cəhd edin",
   "ErrorViewDescriptionNetworkError": "Görünür ki, internet bağlantısı yoxdur",
-  "ErrorViewHeader": "Qalereya müvəqqəti olaraq əlçatmazdır"
+  "ErrorViewHeader": "Qalereya müvəqqəti olaraq əlçatmazdır",
+  "OnlyPdfFormTemplates": "Burada yalnız PDF form şablonlarından istifadə etmək olar"
 }

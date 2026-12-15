@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "请稍后再试",
   "ErrorViewDescriptionNetworkError": "当前无法连接网络",
-  "ErrorViewHeader": "图库暂时不可用"
+  "ErrorViewHeader": "图库暂时不可用",
+  "OnlyPdfFormTemplates": "此处只能使用 PDF 表单模板"
 }

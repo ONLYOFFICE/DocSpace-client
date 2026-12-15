@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "المحاولة مرة أخرى لاحقاً",
   "ErrorViewDescriptionNetworkError": "يبدو أنه لا يوجد اتصال بالإنترنت",
-  "ErrorViewHeader": "عارض الصور غير متاح مؤقتًا."
+  "ErrorViewHeader": "عارض الصور غير متاح مؤقتًا.",
+  "OnlyPdfFormTemplates": "يمكن استخدام قوالب نماذج PDF فقط هنا"
 }

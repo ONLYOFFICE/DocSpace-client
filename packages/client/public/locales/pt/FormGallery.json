@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Por favor, tente novamente mais tarde",
   "ErrorViewDescriptionNetworkError": "Parece que não há conexão com a Internet",
-  "ErrorViewHeader": "Galeria temporariamente indisponível"
+  "ErrorViewHeader": "Galeria temporariamente indisponível",
+  "OnlyPdfFormTemplates": "Aqui só podem ser utilizados modelos de formulários PDF"
 }

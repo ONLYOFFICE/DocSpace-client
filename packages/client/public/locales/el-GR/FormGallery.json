@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Προσπαθήστε ξανά αργότερα",
   "ErrorViewDescriptionNetworkError": "Φαίνεται ότι δεν υπάρχει σύνδεση στο διαδίκτυο",
-  "ErrorViewHeader": "Η γκαλερί είναι προσωρινά μη διαθέσιμη"
+  "ErrorViewHeader": "Η γκαλερί είναι προσωρινά μη διαθέσιμη",
+  "OnlyPdfFormTemplates": "Εδώ μπορούν να χρησιμοποιηθούν μόνο πρότυπα φορμών PDF"
 }

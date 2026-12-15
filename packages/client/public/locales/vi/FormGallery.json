@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Xin vui lòng thử lại sau",
   "ErrorViewDescriptionNetworkError": "Có vẻ như không có kết nối Internet",
-  "ErrorViewHeader": "Thư viện ảnh hiện đang tạm thời không khả dụng"
+  "ErrorViewHeader": "Thư viện ảnh hiện đang tạm thời không khả dụng",
+  "OnlyPdfFormTemplates": "Chỉ có thể sử dụng mẫu biểu mẫu PDF tại đây"
 }

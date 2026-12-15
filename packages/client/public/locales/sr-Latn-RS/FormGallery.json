@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Molimo vas pokušajte ponovo kasnije",
   "ErrorViewDescriptionNetworkError": "Izgleda da nema internet konekcije",
-  "ErrorViewHeader": "Galerija je trenutno nedostupna."
+  "ErrorViewHeader": "Galerija je trenutno nedostupna.",
+  "OnlyPdfFormTemplates": "Ovde se mogu koristiti samo šabloni PDF obrazaca"
 }

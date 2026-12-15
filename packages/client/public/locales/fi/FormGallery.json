@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Ole hyvä ja yritä myöhemmin uudelleen",
   "ErrorViewDescriptionNetworkError": "Näyttää siltä, ettei Internet-yhteyttä ole",
-  "ErrorViewHeader": "Galleria on toistaiseksi poissa käytöstä."
+  "ErrorViewHeader": "Galleria on toistaiseksi poissa käytöstä.",
+  "OnlyPdfFormTemplates": "Täällä voi käyttää vain PDF-lomakepohjia"
 }

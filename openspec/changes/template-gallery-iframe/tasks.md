@@ -114,7 +114,7 @@
   that `git grep` finds no `var(--<token>` left for any of them.
 - [x] 9.5 Refresh the `.meta` comments that still describe the removed gallery code with the `translate-comments`
   skill.
-- [ ] 9.6 Translate `FormGallery:OnlyPdfFormTemplates` into every language with the `translate-key` skill and verify
+- [x] 9.6 Translate `FormGallery:OnlyPdfFormTemplates` into every language with the `translate-key` skill and verify
   with `cd common/tests && npx vitest run test/locales.test.js`.
 
 ## Workflow follow-up

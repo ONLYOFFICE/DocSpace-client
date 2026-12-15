@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Ju lutem provojeni përsëri më vonë",
   "ErrorViewDescriptionNetworkError": "Shkruan se nuk ka lidhje me internet.",
-  "ErrorViewHeader": "Galeria është përkohësisht e padisponueshme"
+  "ErrorViewHeader": "Galeria është përkohësisht e padisponueshme",
+  "OnlyPdfFormTemplates": "Këtu mund të përdoren vetëm modele formularësh PDF"
 }

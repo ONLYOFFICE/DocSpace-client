@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Probeer het later opnieuw",
   "ErrorViewDescriptionNetworkError": "Het lijkt erop dat er geen internetverbinding is.",
-  "ErrorViewHeader": "Galerij is tijdelijk niet beschikbaar"
+  "ErrorViewHeader": "Galerij is tijdelijk niet beschikbaar",
+  "OnlyPdfFormTemplates": "Hier kunnen alleen PDF-formuliersjablonen worden gebruikt"
 }

@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Lütfen daha sonra tekrar deneyin",
   "ErrorViewDescriptionNetworkError": "Görünüşe göre internet bağlantısı yok",
-  "ErrorViewHeader": "Galeri geçici olarak kullanılamıyor"
+  "ErrorViewHeader": "Galeri geçici olarak kullanılamıyor",
+  "OnlyPdfFormTemplates": "Burada yalnızca PDF form şablonları kullanılabilir"
 }

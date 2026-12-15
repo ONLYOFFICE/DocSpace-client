@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Повторіть спробу пізніше",
   "ErrorViewDescriptionNetworkError": "Здається, немає підключення до Інтернету",
-  "ErrorViewHeader": "Галерея тимчасово недоступна"
+  "ErrorViewHeader": "Галерея тимчасово недоступна",
+  "OnlyPdfFormTemplates": "Тут можна використовувати лише шаблони PDF-форм"
 }

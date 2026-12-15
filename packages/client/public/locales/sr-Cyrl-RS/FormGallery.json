@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "Молимо вас покушајте поново касније",
   "ErrorViewDescriptionNetworkError": "Изгледа да нема интернет везе",
-  "ErrorViewHeader": "Галерија је привремено недоступна"
+  "ErrorViewHeader": "Галерија је привремено недоступна",
+  "OnlyPdfFormTemplates": "Овде се могу користити само шаблони ПДФ образаца"
 }

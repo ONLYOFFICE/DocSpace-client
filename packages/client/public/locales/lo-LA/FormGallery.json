@@ -1,5 +1,6 @@
 {
   "ErrorViewDescription": "ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ",
   "ErrorViewDescriptionNetworkError": "ເບິ່ງຄືວ່າບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ",
-  "ErrorViewHeader": "ຄັງຮູບພາບບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ"
+  "ErrorViewHeader": "ຄັງຮູບພາບບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ",
+  "OnlyPdfFormTemplates": "ສາມາດໃຊ້ໄດ້ພຽງແຕ່ແມ່ແບບແບບຟອມ PDF ຢູ່ບ່ອນນີ້"
 }

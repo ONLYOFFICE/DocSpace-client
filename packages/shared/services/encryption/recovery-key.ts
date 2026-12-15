@@ -36,10 +36,6 @@
 // Must not import the secret storage, the device unlock store or the passkey
 // module: nothing of the recovery key may reach them.
 
-import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
-import { expand, extract } from "@noble/hashes/hkdf.js";
-import { sha256 } from "@noble/hashes/sha2.js";
-
 import { getSettingsFiles } from "../../api/files";
 import {
   createRecoveryKey as sendRecoveryKey,
@@ -48,7 +44,6 @@ import {
 import { getPublicKeyFingerprint } from "./identity";
 import {
   generateRecoveryMnemonic,
-  mnemonicToEntropy,
   normalizeMnemonic,
 } from "./recovery";
 import {
@@ -56,47 +51,13 @@ import {
   PortalHasAnotherRecoveryKeyError,
   RecoveryKeyNotConfirmedError,
 } from "./recovery-key-errors";
+import { deriveRecoveryPublicKey } from "./recovery-session";
 import {
   arrayBufferToBase64,
   base64ToUint8Array,
   getRandomBytes,
-  utf8,
 } from "./utils";
 
-/** Scheme version 1, named in its label; a new scheme means a new key. */
-const RECOVERY_KEY_INFO = "docspace-recovery-key-v1";
-
-/**
- * The public key the words derive. The words are checked first; the entropy,
- * the HKDF output and the private key are zeroed whatever the outcome.
- * Spec: encryption-core, "The recovery key pair is derived from the secret alone"
- */
-async function deriveRecoveryPublicKey(
-  words: string,
-): Promise<Uint8Array> {
-  const entropy = await mnemonicToEntropy(words);
-  if (!entropy) throw new InvalidRecoverySecretError();
-
-  let prk: Uint8Array | null = null;
-  let ikm: Uint8Array | null = null;
-  let privateKey: CryptoKey | null = null;
-  try {
-    // HKDF in its two steps, so that the pseudorandom key can be zeroed too.
-    prk = extract(sha256, entropy, new Uint8Array(0));
-    ikm = expand(sha256, prk, utf8(RECOVERY_KEY_INFO), 32);
-    const kem = new DhkemX25519HkdfSha256();
-    const pair = await kem.deriveKeyPair(ikm);
-    privateKey = pair.privateKey;
-    return new Uint8Array(await kem.serializePublicKey(pair.publicKey));
-  } finally {
-    entropy.fill(0);
-    prk?.fill(0);
-    ikm?.fill(0);
-    // The library keeps the raw scalar in `key`; a native CryptoKey is out of reach.
-    const raw = (privateKey as { key?: unknown } | null)?.key;
-    if (raw instanceof Uint8Array) raw.fill(0);
-  }
-}
 
 /** A recovery key made by `generateRecoveryKey`, before it is registered. */
 export type RecoveryKeyDraft = Readonly<{

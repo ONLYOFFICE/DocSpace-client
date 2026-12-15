@@ -163,7 +163,7 @@ export const usePluginOperations = ({
 
       loadPluginOperations();
     });
-  }, [pluginKeys, dispatchMessage]);
+  }, [pluginKeys, dispatchMessage, markFloatingOperationsLoaded]);
 
   const pluginOperationsCompleted = useMemo(() => {
     if (pluginFloatingOperationsArray.length === 0) return undefined;

@@ -2,7 +2,7 @@
 
 ## 1. Message contract and store
 
-- [ ] 1.1 Add a catalog-message parser next to the gallery (origin of `formGallery.domain` and the frame's
+- [x] 1.1 Add a catalog-message parser next to the gallery (origin of `formGallery.domain` and the frame's
   `contentWindow` both required; `ready`; `openTemplate` with a positive integer `id`, `ext` in
   `docx|xlsx|pptx|pdf`, a non-empty `name`, title = `name` without `.<ext>`; everything else dropped), with a unit
   test covering a foreign origin, a foreign source, a missing `id`/`ext`, an unknown type and a valid pick; verify

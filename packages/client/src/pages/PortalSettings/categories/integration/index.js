@@ -35,7 +35,7 @@
 
 import { useEffect, useState } from "react";
 import { Tabs } from "@onlyoffice/apps-ui-kit/components/tabs";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
@@ -71,6 +71,7 @@ const IntegrationWrapper = (props) => {
     clearAbortControllerArr,
   } = props;
   const navigate = useNavigate();
+  const location = useLocation();
 
   const defaultProps = createDefaultHookSettingsProps({
     setup,
@@ -152,7 +153,7 @@ const IntegrationWrapper = (props) => {
   data.push(...pluginTabs.tabs);
 
   const getCurrentTabId = () => {
-    const path = window.location.pathname;
+    const path = location.pathname;
     return pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
   };
 

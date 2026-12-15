@@ -75,6 +75,7 @@ import EditGroupMembersDialog from "./EditGroupMembersDialog";
 import DeleteGroupDialog from "./DeleteGroupDialog";
 import RoomLogoCoverDialog from "./RoomLogoCoverDialog";
 import RemoveGuestDialog from "./RemoveGuest";
+import RestoreAccessDialog from "./RestoreAccessDialog";
 import DeleteVersionDialog from "./DeleteVersionDialog";
 import CancelOperationDialog from "./CancelOperationDialog";
 import ReducedRightsDialog from "./ReducedRightsDialog";
@@ -128,6 +129,7 @@ export {
   DeleteGroupDialog,
   RoomLogoCoverDialog,
   RemoveGuestDialog,
+  RestoreAccessDialog,
   DeleteVersionDialog,
   CancelOperationDialog,
   ReducedRightsDialog,

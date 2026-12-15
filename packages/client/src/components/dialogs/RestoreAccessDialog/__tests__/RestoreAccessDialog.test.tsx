@@ -1,0 +1,218 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@docspace/shared/api/privacy", () => ({
+  getRecoveryUserKeys: vi.fn(),
+  getRecoveryRooms: vi.fn(),
+}));
+vi.mock("@docspace/shared/services/encryption/identity", () => ({
+  getPublicKeyFingerprint: async (key: string) => key.padEnd(64, "0"),
+}));
+vi.mock("@docspace/shared/services/encryption/recovery-session", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  openRecoverySession: vi.fn(),
+}));
+vi.mock("@docspace/shared/services/private-room/recovery-key-restore", () => ({
+  restoreUserAccess: vi.fn(),
+}));
+vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
+  RecoveryPhraseInputModal: ({
+    visible,
+    error,
+    onSubmit,
+  }: {
+    visible: boolean;
+    error?: string | null;
+    onSubmit: (words: string) => void;
+  }) =>
+    visible ? (
+      <div data-testid="words_input">
+        {error}
+        <button type="button" onClick={() => onSubmit("typed words")}>
+          submit words
+        </button>
+      </div>
+    ) : null,
+}));
+
+import { getRecoveryRooms, getRecoveryUserKeys } from "@docspace/shared/api/privacy";
+import {
+  openRecoverySession,
+  RecoverySessionKeyMismatchError,
+  type RecoverySession,
+} from "@docspace/shared/services/encryption/recovery-session";
+import {
+  restoreUserAccess,
+  type RestoreRoomProgress,
+} from "@docspace/shared/services/private-room/recovery-key-restore";
+
+import RestoreAccessDialog from "..";
+
+const published = { id: "rk", publicKey: "pub" };
+const user = { id: "u1", displayName: "Jane" };
+const room = (returned: number, notReturned = 0): RestoreRoomProgress => ({
+  roomId: 1,
+  title: "Room",
+  filesToRecover: 3,
+  recoverableFiles: 3,
+  returned,
+  notReturned,
+});
+
+const fakeSession = () => {
+  let open = true;
+  const listeners: Array<() => void> = [];
+  const session = {
+    keyId: "rk",
+    get isOpen() {
+      return open;
+    },
+    onClose: (listener: () => void) => {
+      listeners.push(listener);
+      return () => undefined;
+    },
+    issue: vi.fn(),
+    close: vi.fn(() => {
+      if (!open) return;
+      open = false;
+      for (const listener of listeners) listener();
+    }),
+  };
+  return session as unknown as RecoverySession & { close: ReturnType<typeof vi.fn> };
+};
+
+let session: ReturnType<typeof fakeSession>;
+let finish: () => void;
+let progress: (rooms: RestoreRoomProgress[]) => void;
+
+beforeEach(() => {
+  vi.mocked(getRecoveryUserKeys).mockResolvedValue([{ id: "k1", publicKey: "abcd" }]);
+  vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [room(0)] });
+  session = fakeSession();
+  vi.mocked(openRecoverySession).mockResolvedValue(session);
+  vi.mocked(restoreUserAccess).mockImplementation(
+    ({ onProgress }) =>
+      new Promise((resolve) => {
+        progress = (rooms) => onProgress?.(rooms);
+        finish = () => resolve([]);
+      }),
+  );
+});
+
+afterEach(() => vi.clearAllMocks());
+
+const renderDialog = () =>
+  render(
+    <RestoreAccessDialog visible onClose={vi.fn()} user={user} published={published} />,
+  );
+
+const startRecovery = async () => {
+  const actor = userEvent.setup();
+  const view = renderDialog();
+  await actor.click(await screen.findByTestId("restore_access_continue"));
+  await actor.click(screen.getByRole("button", { name: "submit words" }));
+  await screen.findByTestId("restore_access_key_in_memory");
+  return { actor, view };
+};
+
+describe("The recovery dialog shows the user's keys before the words", () => {
+  it("User with a new key", async () => {
+    renderDialog();
+
+    expect(await screen.findByTestId("restore_access_key")).toHaveTextContent("abcd");
+    expect(screen.getByText("Common:RestoreAccessKeysText")).toBeInTheDocument();
+  });
+
+  it("Nothing to return", async () => {
+    vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [] });
+    renderDialog();
+
+    expect(await screen.findByText("Common:RestoreAccessNothing")).toBeInTheDocument();
+    expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
+  });
+});
+
+describe("The words of the organization key are typed once per recovery", () => {
+  it("Words of the key", async () => {
+    await startRecovery();
+
+    expect(openRecoverySession).toHaveBeenCalledWith("typed words", published);
+    expect(restoreUserAccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        session,
+        userId: "u1",
+        userKey: expect.objectContaining({ id: "k1" }),
+      }),
+    );
+    expect(screen.queryByTestId("words_input")).not.toBeInTheDocument();
+  });
+
+  it("Words of another key", async () => {
+    vi.mocked(openRecoverySession).mockRejectedValue(
+      new RecoverySessionKeyMismatchError(),
+    );
+    const actor = userEvent.setup();
+    renderDialog();
+    await actor.click(await screen.findByTestId("restore_access_continue"));
+    await actor.click(screen.getByRole("button", { name: "submit words" }));
+
+    expect(await screen.findByTestId("words_input")).toHaveTextContent(
+      "Common:RestoreAccessWrongWords",
+    );
+    expect(restoreUserAccess).not.toHaveBeenCalled();
+  });
+});
+
+describe("A running recovery shows that the key is in memory and can be stopped", () => {
+  it("Recovery running", async () => {
+    await startRecovery();
+    act(() => progress([room(1)]));
+
+    expect(screen.getByTestId("restore_access_progress")).toHaveTextContent(
+      "Common:RestoreAccessProgress",
+    );
+    expect(screen.getByTestId("restore_access_stop")).toBeInTheDocument();
+  });
+
+  it("Stopped", async () => {
+    const { actor } = await startRecovery();
+
+    await actor.click(screen.getByTestId("restore_access_stop"));
+
+    expect(session.close).toHaveBeenCalled();
+    expect(screen.queryByTestId("restore_access_key_in_memory")).not.toBeInTheDocument();
+  });
+
+  it("Ended", async () => {
+    await startRecovery();
+    act(() => progress([room(2, 1)]));
+    await act(async () => finish());
+
+    expect(screen.queryByTestId("restore_access_key_in_memory")).not.toBeInTheDocument();
+    expect(screen.getByText(/Common:RestoreAccessDone/)).toHaveTextContent(
+      "Common:RestoreAccessLeft",
+    );
+    expect(session.isOpen).toBe(false);
+  });
+
+  it("Started again", async () => {
+    const first = await startRecovery();
+    first.view.unmount();
+    vi.mocked(openRecoverySession).mockClear();
+    session = fakeSession();
+    vi.mocked(openRecoverySession).mockResolvedValue(session);
+
+    await startRecovery();
+
+    expect(openRecoverySession).toHaveBeenCalledTimes(1);
+  });
+
+  it("Closing the dialog closes the session", async () => {
+    const { view } = await startRecovery();
+
+    view.unmount();
+
+    expect(session.close).toHaveBeenCalled();
+  });
+});

@@ -631,7 +631,7 @@ New texts:
 | `RestoreAccessWordsText` | Enter the 24 words of the organization key. They stay on this page until the recovery ends or you stop it. |
 | `RestoreAccessWrongWords` | These words do not belong to the organization key of this portal. |
 | `RestoreAccessKeyInMemory` | The organization key is in memory on this page. |
-| `RestoreAccessStop` | Stop |
+| `RestoreAccessStop` | Stop recovery |
 | `RestoreAccessProgress` | Files returned: {{done}} of {{total}} |
 | `RestoreAccessDone` | Access returned to {{count}} files. |
 | `RestoreAccessLeft` | {{count}} files could not be returned. |

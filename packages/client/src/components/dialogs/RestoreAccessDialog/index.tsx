@@ -1,0 +1,239 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import {
+  getRecoveryRooms,
+  getRecoveryUserKeys,
+} from "@docspace/shared/api/privacy";
+import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
+import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import {
+  openRecoverySession,
+  RecoverySessionKeyMismatchError,
+  type RecoverySession,
+} from "@docspace/shared/services/encryption/recovery-session";
+import {
+  restoreUserAccess,
+  type RestoreRoomProgress,
+} from "@docspace/shared/services/private-room/recovery-key-restore";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import {
+  ModalDialog,
+  ModalDialogType,
+} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
+import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
+
+type UserKey = { id: string; publicKey: string; fingerprint: string };
+
+const RestoreAccessDialog = ({
+  visible,
+  onClose,
+  user,
+  published,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  user: { id: string; displayName: string };
+  published: PublishedRecoveryKey;
+}) => {
+  const { t } = useTranslation(["Common"]);
+  const [keys, setKeys] = useState<UserKey[] | null>(null);
+  const [hasFiles, setHasFiles] = useState(false);
+  const [step, setStep] = useState<"keys" | "words" | "run">("keys");
+  const [wordsError, setWordsError] = useState<string | null>(null);
+  const [rooms, setRooms] = useState<RestoreRoomProgress[]>([]);
+  const [inMemory, setInMemory] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const session = useRef<RecoverySession | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    Promise.all([getRecoveryUserKeys(user.id), getRecoveryRooms(user.id, 0, 1)])
+      .then(async ([userKeys, page]) => {
+        const withFingerprints = await Promise.all(
+          userKeys.map(async (key) => ({
+            ...key,
+            fingerprint: await getPublicKeyFingerprint(key.publicKey),
+          })),
+        );
+        if (!live) return;
+        setKeys(withFingerprints);
+        setHasFiles(page.rooms.length > 0);
+      })
+      .catch((error) => {
+        if (live) toastr.error(error);
+      });
+    return () => {
+      live = false;
+      session.current?.close();
+    };
+  }, [user.id]);
+
+  const onWords = async (words: string) => {
+    let opened: RecoverySession;
+    try {
+      opened = await openRecoverySession(words, published);
+    } catch (error) {
+      setWordsError(
+        error instanceof RecoverySessionKeyMismatchError
+          ? t("Common:RestoreAccessWrongWords")
+          : t("Common:InvalidRecoveryPhrase"),
+      );
+      return;
+    }
+    session.current = opened;
+    setInMemory(true);
+    opened.onClose(() => setInMemory(false));
+    setStep("run");
+    try {
+      await restoreUserAccess({
+        session: opened,
+        userId: user.id,
+        userKey: keys![0],
+        onProgress: setRooms,
+      });
+    } catch (error) {
+      toastr.error(error as string);
+    } finally {
+      opened.close();
+      setEnded(true);
+    }
+  };
+
+  if (step === "words")
+    return (
+      <RecoveryPhraseInputModal
+        visible={visible}
+        title={t("Common:RestoreAccess")}
+        hint={t("Common:RestoreAccessWordsText")}
+        error={wordsError}
+        onSubmit={onWords}
+        onCancel={onClose}
+      />
+    );
+
+  const canStart = !!keys?.length && hasFiles;
+  const total = rooms.reduce((sum, room) => sum + room.recoverableFiles, 0);
+  const returned = rooms.reduce((sum, room) => sum + room.returned, 0);
+  const left = rooms.reduce((sum, room) => sum + room.notReturned, 0);
+
+  return (
+    <ModalDialog
+      visible={visible}
+      onClose={onClose}
+      displayType={ModalDialogType.modal}
+      autoMaxHeight
+    >
+      <ModalDialog.Header>{t("Common:RestoreAccess")}</ModalDialog.Header>
+      <ModalDialog.Body>
+        {step === "keys" && keys ? (
+          canStart ? (
+            <>
+              <Text as="p">
+                {t("Common:RestoreAccessDescription", {
+                  userName: user.displayName,
+                })}
+              </Text>
+              <Text as="p">{t("Common:RestoreAccessKeysText")}</Text>
+              {keys.map((key) => (
+                <Text as="p" key={key.id} dataTestId="restore_access_key">
+                  <FingerprintGroups fingerprint={key.fingerprint} />
+                </Text>
+              ))}
+            </>
+          ) : (
+            <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
+          )
+        ) : null}
+        {step === "run" ? (
+          <>
+            <Text as="p" dataTestId="restore_access_progress">
+              {t("Common:RestoreAccessProgress", { done: returned, total })}
+            </Text>
+            {inMemory ? (
+              <Text as="p" role="status" dataTestId="restore_access_key_in_memory">
+                {t("Common:RestoreAccessKeyInMemory")}
+              </Text>
+            ) : null}
+            {ended ? (
+              <Text as="p" role="status">
+                {t("Common:RestoreAccessDone", { count: returned })}
+                {left > 0 ? ` ${t("Common:RestoreAccessLeft", { count: left })}` : null}
+              </Text>
+            ) : null}
+          </>
+        ) : null}
+      </ModalDialog.Body>
+      <ModalDialog.Footer>
+        {step === "keys" && canStart ? (
+          <Button
+            label={t("Common:ContinueButton")}
+            size={ButtonSize.normal}
+            scale
+            primary
+            testId="restore_access_continue"
+            onClick={() => setStep("words")}
+          />
+        ) : null}
+        {inMemory ? (
+          <Button
+            label={t("Common:RestoreAccessStop")}
+            size={ButtonSize.normal}
+            scale
+            testId="restore_access_stop"
+            onClick={() => session.current?.close()}
+          />
+        ) : (
+          <Button
+            label={t("Common:CloseButton")}
+            size={ButtonSize.normal}
+            scale
+            testId="restore_access_close"
+            onClick={onClose}
+          />
+        )}
+      </ModalDialog.Footer>
+    </ModalDialog>
+  );
+};
+
+export default RestoreAccessDialog;

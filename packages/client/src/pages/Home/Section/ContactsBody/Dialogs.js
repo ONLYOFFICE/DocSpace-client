@@ -51,6 +51,7 @@ import {
   DataReassignmentDialog,
   DeleteGroupDialog,
   RemoveGuestDialog,
+  RestoreAccessDialog,
 } from "SRC_DIR/components/dialogs";
 
 const Dialogs = ({
@@ -77,6 +78,8 @@ const Dialogs = ({
   dataReassignmentDialogVisible,
   deleteGroupDialogVisible,
   removeGuestDialogVisible,
+  restoreAccessDialogVisible,
+  activeRecoveryKey,
 }) => {
   return (
     <>
@@ -165,11 +168,20 @@ const Dialogs = ({
           onClose={closeDialogs}
         />
       ) : null}
+
+      {restoreAccessDialogVisible && activeRecoveryKey ? (
+        <RestoreAccessDialog
+          visible={restoreAccessDialogVisible}
+          onClose={closeDialogs}
+          user={data}
+          published={activeRecoveryKey}
+        />
+      ) : null}
     </>
   );
 };
 
-export default inject(({ peopleStore, userStore }) => {
+export default inject(({ peopleStore, userStore, filesSettingsStore }) => {
   const {
     changeOwner,
     deleteSelfProfile,
@@ -187,6 +199,7 @@ export default inject(({ peopleStore, userStore }) => {
     deleteGroupDialogVisible,
 
     removeGuestDialogVisible,
+    restoreAccessDialogVisible,
   } = peopleStore.dialogStore;
 
   const { user: profile } = userStore;
@@ -224,5 +237,7 @@ export default inject(({ peopleStore, userStore }) => {
     dataReassignmentDialogVisible,
     deleteGroupDialogVisible,
     removeGuestDialogVisible,
+    restoreAccessDialogVisible,
+    activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
   };
 })(observer(Dialogs));

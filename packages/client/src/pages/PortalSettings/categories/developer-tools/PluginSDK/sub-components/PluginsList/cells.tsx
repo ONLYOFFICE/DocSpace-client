@@ -34,7 +34,7 @@
  */
 
 import classNames from "classnames";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { isMobile } from "react-device-detect";
 import { useTranslation } from "react-i18next";
 
@@ -114,31 +114,47 @@ const NoteIcon = ({
   text: string;
   testId: string;
 }) => {
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   const tooltipId = useId();
 
   return (
     <>
-      <div className={className} data-tooltip-id={tooltipId} data-testid={testId}>
+      <div
+        className={className}
+        tabIndex={0}
+        data-tooltip-id={tooltipId}
+        aria-describedby={isTooltipOpen ? tooltipId : undefined}
+        data-testid={testId}
+        onFocus={() => setIsTooltipOpen(true)}
+        onBlur={() => setIsTooltipOpen(false)}
+        onMouseEnter={() => setIsTooltipOpen(true)}
+        onMouseLeave={() => setIsTooltipOpen(false)}
+        onClick={isMobile ? () => setIsTooltipOpen((open) => !open) : undefined}
+      >
         <PluginIncompatibleSvg />
       </div>
-      <Tooltip
-        id={tooltipId}
-        place="bottom"
-        maxWidth="302px"
-        openOnClick={isMobile}
-        getContent={() => (
-          <div>
-            {title ? (
-              <Text fontSize="12px" lineHeight="16px" fontWeight={600}>
-                {title}
+      {isTooltipOpen ? (
+        <Tooltip
+          id={tooltipId}
+          isOpen
+          setIsOpen={setIsTooltipOpen}
+          place="bottom"
+          maxWidth="302px"
+          openOnClick={isMobile}
+          getContent={() => (
+            <div>
+              {title ? (
+                <Text fontSize="12px" lineHeight="16px" fontWeight={600}>
+                  {title}
+                </Text>
+              ) : null}
+              <Text fontSize="12px" lineHeight="16px">
+                {text}
               </Text>
-            ) : null}
-            <Text fontSize="12px" lineHeight="16px">
-              {text}
-            </Text>
-          </div>
-        )}
-      />
+            </div>
+          )}
+        />
+      ) : null}
     </>
   );
 };

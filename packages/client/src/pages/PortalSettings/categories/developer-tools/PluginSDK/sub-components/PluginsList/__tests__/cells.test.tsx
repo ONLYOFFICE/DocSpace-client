@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -58,13 +58,20 @@ const row = (overrides: Partial<TPluginRow>) =>
   }) as unknown as TPluginRow;
 
 const expectTooltipOf = (testId: string, ...texts: string[]) => {
-  const tooltip = screen.getByTestId("note-tooltip");
+  const icon = screen.getByTestId(testId);
 
-  expect(screen.getByTestId(testId)).toHaveAttribute(
-    "data-tooltip-id",
-    tooltip.id,
-  );
+  expect(icon).toHaveAttribute("tabindex", "0");
+  expect(screen.queryByTestId("note-tooltip")).toBeNull();
+  expect(icon).not.toHaveAttribute("aria-describedby");
+
+  fireEvent.mouseEnter(icon);
+  const tooltip = screen.getByTestId("note-tooltip");
+  expect(icon).toHaveAttribute("data-tooltip-id", tooltip.id);
+  expect(icon).toHaveAttribute("aria-describedby", tooltip.id);
   for (const text of texts) expect(tooltip).toHaveTextContent(text);
+
+  fireEvent.mouseLeave(icon);
+  expect(screen.queryByTestId("note-tooltip")).toBeNull();
 };
 
 describe("plugin row notes", () => {
@@ -76,6 +83,22 @@ describe("plugin row notes", () => {
       "WebPlugins:PluginNotLoaded",
       "WebPlugins:PersonalPluginNotLoaded",
     );
+  });
+
+  it("shows and hides the note tooltip on keyboard focus and blur", () => {
+    render(<RowNote row={row({ isNotLoaded: true })} />);
+
+    const icon = screen.getByTestId("plugin_not_loaded_weather_icon");
+
+    fireEvent.focus(icon);
+    const tooltip = screen.getByTestId("note-tooltip");
+    expect(icon).toHaveAttribute("aria-describedby", tooltip.id);
+    expect(tooltip).toHaveTextContent("WebPlugins:PluginNotLoaded");
+    expect(tooltip).toHaveTextContent("WebPlugins:PersonalPluginNotLoaded");
+
+    fireEvent.blur(icon);
+    expect(screen.queryByTestId("note-tooltip")).toBeNull();
+    expect(icon).not.toHaveAttribute("aria-describedby");
   });
 
   it("heads the reason of a failed load with the failure", () => {

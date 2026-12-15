@@ -724,7 +724,7 @@ describe("Returned access is announced once", () => {
 
     restored(3);
 
-    expect(accessNotices()).toEqual(["Common:OrganizationAccessRestoredNotice 3"]);
+    expect(accessNotices()).toEqual(["Common:OrganizationAccessRestoredNotice_other 3"]);
   });
 
   it("Page opened again", async () => {
@@ -743,11 +743,11 @@ describe("Returned access is announced once", () => {
     renderWithRewriter();
 
     restored(3);
-    restored(2);
+    restored(1);
 
     expect(accessNotices()).toEqual([
-      "Common:OrganizationAccessRestoredNotice 3",
-      "Common:OrganizationAccessRestoredNotice 2",
+      "Common:OrganizationAccessRestoredNotice_other 3",
+      "Common:OrganizationAccessRestoredNotice_one 1",
     ]);
   });
 

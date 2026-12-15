@@ -386,6 +386,9 @@ test("link invite quota failed", async ({
 }) => {
   serverRequestInterceptor.use(confirmHandler(port, ErrorConfirm.QuotaFailed));
   await page.goto(`${baseUrl}${URL_WITH_PARAMS}`);
+  await page.waitForURL(`${baseUrl}/login/error/link-quota`, {
+    waitUntil: "load",
+  });
 
   await expectScreenshot(page,[
     "desktop",
@@ -402,6 +405,9 @@ test("link invite expired", async ({
 }) => {
   serverRequestInterceptor.use(confirmHandler(port, ErrorConfirm.Expired));
   await page.goto(`${baseUrl}${URL_WITH_PARAMS}`);
+  await page.waitForURL(`${baseUrl}/login/error/link-expired`, {
+    waitUntil: "load",
+  });
 
   await expectScreenshot(page,[
     "desktop",

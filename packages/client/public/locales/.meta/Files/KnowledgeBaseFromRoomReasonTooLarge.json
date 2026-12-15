@@ -1,0 +1,35 @@
+{
+  "key_path": "KnowledgeBaseFromRoomReasonTooLarge",
+  "content": "File too large",
+  "content_en_sha1_hash": "a0704a4eaa055ab08e3766911e446737f4f2a445",
+  "created_at": "2026-12-10T09:18:15.107Z",
+  "updated_at": "2026-12-10T09:18:20.148Z",
+  "comment": {
+    "text": "Short reason shown under a file name in the 'Will not be copied' list: the file exceeds the size limit for a knowledge base. Short phrase, no period.",
+    "is_auto": true,
+    "updated_at": "2026-12-10T09:18:31.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/CreateKnowledgeBaseFromRoomDialog/index.tsx",
+      "line_number": 110,
+      "context": "const getReasonText = (reason: TKnowledgeBaseSkipReason, t: TTranslation) => {\n switch (reason) {\n case \"NoAccess\":\n return t(\"Files:KnowledgeBaseFromRoomReasonNoAccess\");\n case \"TooLarge\":\n return t(\"Files:KnowledgeBaseFromRoomReasonTooLarge\");\n case \"UnsupportedFormat\":\n return t(\"Files:KnowledgeBaseFromRoomReasonFormat\");\n default:\n return undefined;\n }",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

@@ -275,8 +275,27 @@ export const AI_PROJECT_WITH_SOURCES = AI_PROJECTS[0];
 /** The project without a linked room: its source cards are hidden. */
 export const AI_PROJECT_WITHOUT_SOURCES = AI_PROJECTS[2];
 
-/** A project as `files/rooms` answers it: the room, without the `aiProject` block. */
-const projectRoom = ({ aiProject: _aiProject, ...room }: AiProjectMock) => room;
+/** The linked rooms of a kind as `aiSummary` names them: by title, case ignored, then by id. */
+const summaryRooms = (rooms: { id: number; title: string }[]) =>
+  rooms
+    .map(({ id, title }) => ({ id, title }))
+    .sort((a, b) => {
+      const [left, right] = [a.title.toLowerCase(), b.title.toLowerCase()];
+      return left < right ? -1 : left > right ? 1 : a.id - b.id;
+    });
+
+/**
+ * A project as `files/rooms` answers it: the room, without the `aiProject`
+ * block, with what its card shows in `aiSummary` (FolderDto.AiSummary).
+ */
+const projectRoom = ({ aiProject, ...room }: AiProjectMock) => ({
+  ...room,
+  aiSummary: {
+    model: aiProject.profile ? { profileId: aiProject.profile.id, name: aiProject.profile.name } : null,
+    skillSets: summaryRooms(aiProject.instructionsRooms),
+    knowledgeBases: summaryRooms(aiProject.knowledgeRooms),
+  },
+});
 
 /**
  * The projects of the list as the "AI rooms" root of `files/@root` lists

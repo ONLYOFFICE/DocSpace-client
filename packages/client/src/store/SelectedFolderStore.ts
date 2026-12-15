@@ -49,6 +49,7 @@ import {
   FolderType,
   RoomsType,
   ShareAccessRights,
+  VectorizationStatus,
 } from "@docspace/shared/enums";
 import type {
   NonFunctionProperties,
@@ -65,6 +66,7 @@ import {
   TShareSettings,
 } from "@docspace/shared/api/files/types";
 import {
+  TAiSummary,
   TRoom,
   TRoomLifetime,
   TRoomSecurity,
@@ -235,6 +237,10 @@ class SelectedFolderStore {
 
   originalFormId: Nullable<number> = null;
 
+  vectorizationStatus: VectorizationStatus | null = null;
+
+  aiSummary: TAiSummary | undefined;
+
   constructor(protected settingsStore: SettingsStore) {
     makeAutoObservable(this);
   }
@@ -318,6 +324,8 @@ class SelectedFolderStore {
       sendFormToExternalDB: this.sendFormToExternalDB,
       saveFormAsXLSX: this.saveFormAsXLSX,
       originalFormId: this.originalFormId,
+      vectorizationStatus: this.vectorizationStatus,
+      aiSummary: this.aiSummary,
     };
   };
 
@@ -386,6 +394,8 @@ class SelectedFolderStore {
     this.sendFormToExternalDB = false;
     this.saveFormAsXLSX = false;
     this.originalFormId = null;
+    this.vectorizationStatus = null;
+    this.aiSummary = undefined;
   };
 
   setFilesCount = (filesCount: number) => {

@@ -63,7 +63,11 @@ import type {
   UserType,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The chat panel opened outside an agent's page: the agent menu in its

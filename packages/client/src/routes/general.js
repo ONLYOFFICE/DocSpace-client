@@ -39,9 +39,12 @@ import componentLoader from "@docspace/shared/utils/component-loader";
 import { ViewComponent } from "SRC_DIR/pages/Home/View";
 import PrivateRouteWrapper from "SRC_DIR/components/PrivateRouteWrapper";
 import KeysManagementRoute from "SRC_DIR/components/KeysManagementRoute";
+import FormerAddressRedirect from "SRC_DIR/components/PrivateRoomsSectionRoute/FormerAddressRedirect";
 import { getProfileTabId } from "SRC_DIR/pages/Profile/Section/Body/profileTabs";
+import { Section } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginSectionRoute } from "SRC_DIR/helpers/plugins/navigation";
 
-// Every profile tab renders the same element tree, the keys-management guard
+// Every profile tab renders the same element tree, the encryption tab guard
 // included (unguarded for the other tabs): with one tab wrapped differently,
 // moving to it would mount the whole profile page again.
 export const profileClientRoutes = [
@@ -85,6 +88,15 @@ export const profileClientRoutes = [
   },
   {
     path: "profile/keys-management",
+    element: (
+      <FormerAddressRedirect
+        from="/profile/keys-management"
+        to="/profile/encryption"
+      />
+    ),
+  },
+  {
+    path: "profile/encryption",
     element: (
       <PrivateRouteWrapper>
         <KeysManagementRoute>
@@ -325,6 +337,11 @@ export const generalClientRoutes = [
               ),
           ),
       },
+      {
+        path: getPluginSectionRoute(Section.DeveloperTools),
+        lazy: () =>
+          componentLoader(() => import("SRC_DIR/components/PluginSection")),
+      },
     ],
   },
   {
@@ -462,7 +479,7 @@ const ProfileTab = () => {
   const Page = ProfilePage;
 
   return (
-    <KeysManagementRoute guarded={getProfileTabId(pathname) === "keys-management"}>
+    <KeysManagementRoute guarded={getProfileTabId(pathname) === "encryption"}>
       <Page />
     </KeysManagementRoute>
   );
@@ -502,7 +519,7 @@ const generalRoutes = [
         lazy: loadProfileTab,
       },
       {
-        path: "keys-management",
+        path: "encryption",
         lazy: loadProfileTab,
       },
       {

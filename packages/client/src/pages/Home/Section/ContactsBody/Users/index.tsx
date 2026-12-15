@@ -41,7 +41,7 @@ import PeopleStore from "SRC_DIR/store/contacts/PeopleStore";
 import { TContactsViewAs } from "SRC_DIR/helpers/contacts";
 
 import RowView from "./RowView";
-import TableView from "./TableView";
+import DataTableView from "./DataTableView";
 
 type UsersProps = {
   contactsViewAs?: TContactsViewAs;
@@ -52,7 +52,7 @@ const Users = ({ contactsViewAs }: UsersProps) => {
     <Consumer>
       {(context) =>
         contactsViewAs === "table" ? (
-          <TableView sectionWidth={context.sectionWidth} />
+          <DataTableView />
         ) : (
           <RowView sectionWidth={context.sectionWidth} />
         )

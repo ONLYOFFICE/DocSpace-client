@@ -47,13 +47,18 @@ import { FrameStub } from "./FrameStub";
 
 import styles from "./FrameStub.module.scss";
 
-export const FrameAccessDenied = () => {
+export const FrameAccessDenied = ({
+  isAppReadySent = false,
+}: {
+  isAppReadySent?: boolean;
+}) => {
   const { t } = useTranslation(["Common"]);
 
   useEffect(() => {
-    frameCallEvent({ event: "onAppReady", data: { frameId: getFrameId() } });
+    if (!isAppReadySent)
+      frameCallEvent({ event: "onAppReady", data: { frameId: getFrameId() } });
     frameCallEvent({ event: "onNoAccess" });
-  }, []);
+  }, [isAppReadySent]);
 
   return (
     <FrameStub

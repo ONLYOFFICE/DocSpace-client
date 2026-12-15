@@ -38,7 +38,7 @@ import { http } from "msw";
 import { expectElementScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -48,10 +48,11 @@ import {
 } from "./helpers/billing";
 
 test.use({
-  locale: "en-US",
-  timezoneId: "UTC",
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
   viewport: { width: 1440, height: 1400 },
+  freshPage: true,
 });
+test.describe.configure({ mode: "default" });
 
 const OVERVIEW_ROUTE = "/billing/overview";
 const FIRST_RENDER = { timeout: 15000 };

@@ -39,8 +39,12 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { PAID_NOW } from "./helpers/billing";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Branding is a paid feature: the Community (opensource) edition has no
 // license at all, so it must not show the Branding tab, and a direct link to

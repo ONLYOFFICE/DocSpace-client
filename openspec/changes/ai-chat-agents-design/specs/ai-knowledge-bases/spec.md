@@ -4,7 +4,7 @@
 
 Defines the Knowledge bases list (Knowledge rooms) and an opened knowledge base: their columns, the indexing state of a base and of its files, and what the Info panel tells about each: boards 14 "Knowledge bases" and 15 "Knowledge base open".
 
-Implementation: in the client the table columns of the two lists (`TableStore`, `TableHeader`, `KnowledgeBasesRowData`, `KnowledgeFilesRowData`), `KnowledgeBasesStore` for the state of a base, `KnowledgeBaseStatusBadge`, the Details view with its `UsedByAgents`; in shared the file badges and `FailedVectorizationBadge`.
+Implementation: in the client the table columns of the two lists (`TableStore`, `TableHeader`, `KnowledgeBasesRowData`, `KnowledgeFilesRowData`), the room's `vectorizationStatus` for the state of a base, `KnowledgeBaseStatusBadge`, the Details view with its `UsedByAgents`; in shared the file badges and `FailedVectorizationBadge`.
 
 ## ADDED Requirements
 
@@ -16,7 +16,7 @@ In the table view the Knowledge bases list SHALL show, in this order, Name, Used
 - **THEN** the columns read Name, Used by, Owner and Last modified, with no Type, Tags or Storage column, and "Company policies", used by two agents, shows "2 agents" under Used by
 
 ### Requirement: Indexing state of a knowledge base
-In the table a knowledge base SHALL carry, after its name, "Indexing" (`Common:Indexing`) while any of its files is being indexed and none has failed, and "Error" (`Common:Error`) when any of its files failed, with a hint that some files could not be indexed and that opening the base shows which (`Common:KnowledgeBaseIndexingFailedInfo`). A base whose files are all indexed, or that holds none, SHALL carry no mark.
+In the table, row and tile views a knowledge base SHALL carry, after its name, "Indexing" (`Common:Indexing`) while any of its files is being indexed and none has failed, and "Error" (`Common:Error`) when any of its files failed, with a hint that some files could not be indexed and that opening the base shows which (`Common:KnowledgeBaseIndexingFailedInfo`). A base whose files are all indexed, or that holds none, SHALL carry no mark.
 
 #### Scenario: One file failed
 - **WHEN** one of the 48 files of "Company policies" failed to index while two are still being indexed
@@ -26,12 +26,16 @@ In the table a knowledge base SHALL carry, after its name, "Indexing" (`Common:I
 - **WHEN** every file of "Company glossary" is indexed
 - **THEN** its row carries no mark
 
-### Requirement: The list does not follow indexing live
-The state of a knowledge base SHALL be read from its files when its row is shown, and again when its number of files changes or its Details are opened. The list SHALL NOT follow indexing live, and a state that cannot be read SHALL show no mark.
+### Requirement: The list follows indexing
+The state of a knowledge base SHALL be the one its entry in the rooms list carries (`vectorizationStatus`), with no request per base, and SHALL change without a reload when the server announces the room (`update-folder`) as its files are queued for indexing and as a file's indexing ends. A base whose entry carries no state SHALL show no mark.
 
 #### Scenario: Indexing finished meanwhile
 - **WHEN** the last file of "Product documentation" finishes indexing while the list is open
-- **THEN** the row keeps "Indexing" until the base's Details are opened or a file is added or removed
+- **THEN** its row loses "Indexing" without a reload
+
+#### Scenario: A page of bases
+- **WHEN** the Knowledge bases list shows 20 bases
+- **THEN** no request reads the files of a base to tell its state
 
 ### Requirement: Knowledge base in the Info panel
 The Details tab of a knowledge base SHALL show its owner, its content as the number of its files ("Files: N"), its Status (`Common:Status`): "Indexing", "Error" or "Indexed" (`Common:Indexed`), its modification date, who modified it last, its creation date, its tags and its storage, and SHALL show no room type. Status SHALL be left out while it is not known and for a base with no files.

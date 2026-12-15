@@ -43,12 +43,11 @@ import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { LANGUAGE } from "@docspace/shared/constants";
-import { RoomsType } from "@docspace/shared/enums";
+import { RoomsType, type VectorizationStatus } from "@docspace/shared/enums";
 
 import { getUsedByText } from "SRC_DIR/helpers/usedByAgents";
 import { useStore } from "SRC_DIR/store/useStore";
 import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
-import { useKnowledgeBaseStatus } from "SRC_DIR/components/KnowledgeBaseStatusBadge/useKnowledgeBaseStatus";
 
 // The frame of the agent tile: the same halves, paddings and rows, as high
 // as the rows a skill set or a knowledge base tells.
@@ -61,6 +60,7 @@ type TSourceRoom = {
   roomType?: RoomsType;
   filesCount?: number;
   linkedProjectsCount?: number;
+  vectorizationStatus?: VectorizationStatus | null;
   updated?: string;
   createdBy?: { displayName?: string };
 };
@@ -104,9 +104,7 @@ const AiSourceRoomTile = ({
 
   const room = item as unknown as TSourceRoom;
   const isKnowledgeBase = room.roomType === RoomsType.KnowledgeRoom;
-  const status = useKnowledgeBaseStatus(
-    isKnowledgeBase ? { id: room.id, filesCount: room.filesCount } : null,
-  );
+  const status = isKnowledgeBase ? (room.vectorizationStatus ?? null) : null;
 
   const onRoomClick = useCallback(
     (e: React.MouseEvent) => {

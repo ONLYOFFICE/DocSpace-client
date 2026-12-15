@@ -34,7 +34,8 @@
  */
 
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -45,6 +46,9 @@ import {
   roomGroupsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { ShareAccessRights } from "@docspace/shared/enums";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 type TabStop = {
   name: string;
@@ -65,7 +69,11 @@ const describeFocus = (page: Page) =>
 
     const rect = el.getBoundingClientRect();
     let visible = rect.width > 0 && rect.height > 0;
-    for (let node: Element | null = el; node && visible; node = node.parentElement) {
+    for (
+      let node: Element | null = el;
+      node && visible;
+      node = node.parentElement
+    ) {
       const style = getComputedStyle(node);
       if (
         style.display === "none" ||
@@ -94,7 +102,11 @@ const describeFocus = (page: Page) =>
             parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth),
           );
     const clipped = new Set<string>();
-    for (let node = el.parentElement; node && reach > 0; node = node.parentElement) {
+    for (
+      let node = el.parentElement;
+      node && reach > 0;
+      node = node.parentElement
+    ) {
       const s = getComputedStyle(node);
       if (s.overflowX === "visible" && s.overflowY === "visible") continue;
       const box = node.getBoundingClientRect();
@@ -118,8 +130,9 @@ const describeFocus = (page: Page) =>
         outer = outer.parentElement?.closest(".files-item")
       )
         row = outer;
-      return [...(row?.querySelectorAll(".table-container_cell") ?? [])].some(
-        (cell) => getComputedStyle(cell).borderTopColor === accent,
+      // The DataTable row draws its lines on a ::before strip behind the cells.
+      return [...(row?.querySelectorAll(".table-container_row") ?? [])].some(
+        (line) => getComputedStyle(line, "::before").borderTopColor === accent,
       );
     };
 
@@ -250,8 +263,8 @@ test.describe("Keyboard navigation: rooms", () => {
       "text-input",
       "filter_icon_button",
       "filter_sort_combobox",
-      "column-Name",
-      "table-settings-button",
+      "data-table-sort-Name",
+      "data-table-settings-button",
       "dev-tools-bar",
       "profile_user_icon_button",
     ]) {
@@ -398,7 +411,10 @@ test.describe("Keyboard navigation: rooms", () => {
   test("a column is sorted from the keyboard", async ({ page, baseUrl }) => {
     await openRooms(page, baseUrl);
 
-    const header = await tabTo(page, (s) => s.name.startsWith('div "Name'));
+    const header = await tabTo(
+      page,
+      (s) => s.testId === "data-table-sort-Name",
+    );
     expect(header.ring).toBe(true);
 
     const request = page.waitForRequest((r) =>

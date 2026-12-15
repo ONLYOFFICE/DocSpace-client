@@ -44,6 +44,7 @@ import type {
 
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
 import {
+  appearsInSection,
   getPluginSectionPath,
   isPluginSectionPathActive,
 } from "SRC_DIR/helpers/plugins/navigation";
@@ -80,8 +81,8 @@ export const usePluginNavGroup = ({
   return useMemo(() => {
     if (!section || !items?.length) return EMPTY_RESULT;
 
-    const sectionItems = items.filter(
-      ({ value }) => !value.appears || value.appears.includes(section),
+    const sectionItems = items.filter(({ value }) =>
+      appearsInSection(value.appears, section),
     );
 
     if (sectionItems.length === 0) return EMPTY_RESULT;

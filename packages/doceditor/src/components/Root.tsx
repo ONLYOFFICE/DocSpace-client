@@ -190,7 +190,7 @@ const Root = ({
     folderType: config?.file?.rootFolderType,
   });
 
-  useSessionLifetime(user);
+  const isSessionEnded = useSessionLifetime(user, isSDK);
 
   const {
     changeLinkTypeDialogVisible,
@@ -353,6 +353,8 @@ const Root = ({
   }, [fileInfo?.rootFolderType, user?.isVisitor]);
 
   if (isSdkNoAccess) return <FrameAccessDenied />;
+
+  if (isSessionEnded) return <FrameAccessDenied isAppReadySent />;
 
   return isShowDeepLink ? (
     <DeepLink

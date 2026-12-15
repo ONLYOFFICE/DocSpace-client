@@ -71,7 +71,7 @@ The system SHALL navigate into a newly created private room immediately after cr
 
 #### Scenario: Creation succeeds
 - **WHEN** a private room is created successfully
-- **THEN** the current view becomes the root folder of the new room at `/private/{roomId}/filter`, with the Private item highlighted
+- **THEN** the current view becomes the root folder of the new room at `/encrypted/{roomId}/filter`, with the Private item highlighted
 
 ### Requirement: Room type and privacy are immutable
 The system SHALL NOT allow the room type or the private flag to be changed after creation; the edit dialog SHALL show the type selector disabled and SHALL NOT send the private flag on update.
@@ -987,6 +987,10 @@ The system SHALL mark with Common:NoKey, in the members list of a private room, 
 #### Scenario: Room that is not private
 - **WHEN** the members list of a room that is not private is shown
 - **THEN** no mark is shown and no key list is read
+
+#### Scenario: Member invited while the list is open
+- **WHEN** a member who holds a key is invited into the private room while its members list is open
+- **THEN** the key list is read again and the row of the new member carries no mark
 
 ### Requirement: The header button of a private room follows the portal's setting of links
 The system SHALL NOT show the header button that copies the link of a room (Files:ShareRoom) for a private room while the portal setting for external links of private rooms is off, and SHALL follow a change of the setting without a reload.

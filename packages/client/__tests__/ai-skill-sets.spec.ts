@@ -53,7 +53,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import type { SkillSetMock } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The Skill sets of the AI Chat section (`ai-skill-sets`): the list of the
@@ -203,20 +207,20 @@ test.describe("AI Chat: Skill sets", () => {
       await openSkillSets(page, baseUrl);
 
       // Name, Skills, Used by, Owner and Last modified, in that order.
-      await expect(header(page).getByTestId("column-Name")).toContainText(
+      await expect(header(page).getByTestId("data-table-header-Name")).toContainText(
         "Name",
       );
       await expect(
-        header(page).getByTestId("column-SkillsSkillSets"),
+        header(page).getByTestId("data-table-header-SkillsSkillSets"),
       ).toContainText("Skills");
       await expect(
-        header(page).getByTestId("column-UsedBySkillSets"),
+        header(page).getByTestId("data-table-header-UsedBySkillSets"),
       ).toContainText("Used by");
       await expect(
-        header(page).getByTestId("column-OwnerSkillSets"),
+        header(page).getByTestId("data-table-header-OwnerSkillSets"),
       ).toContainText("Owner");
       await expect(
-        header(page).getByTestId("column-ActivitySkillSets"),
+        header(page).getByTestId("data-table-header-ActivitySkillSets"),
       ).toContainText("Last modified");
       await expect(header(page)).toHaveText(
         /Name[\s\S]*Skills[\s\S]*Used by[\s\S]*Owner[\s\S]*Last modified/,
@@ -270,7 +274,7 @@ test.describe("AI Chat: Skill sets", () => {
           new URL(request.url()).searchParams.get("sortBy") === "Author",
       );
       await header(page)
-        .getByTestId("column-OwnerSkillSets")
+        .getByTestId("data-table-header-OwnerSkillSets")
         .getByText("Owner", { exact: true })
         .click();
       const request = await sorted;
@@ -370,12 +374,12 @@ test.describe("AI Chat: Skill sets", () => {
 
       // Name, Description and Last modified; the type column keeps the
       // file type and there is no Command column.
-      await expect(header(page).getByTestId("column-Name")).toBeVisible();
+      await expect(header(page).getByTestId("data-table-header-Name")).toBeVisible();
       await expect(
-        header(page).getByTestId("column-DescriptionSkill"),
+        header(page).getByTestId("data-table-header-DescriptionSkill"),
       ).toContainText("Description");
       await expect(
-        header(page).getByTestId("column-ModifiedSkill"),
+        header(page).getByTestId("data-table-header-ModifiedSkill"),
       ).toContainText("Last modified");
       await expect(header(page)).not.toContainText("Command");
 

@@ -144,3 +144,10 @@ None.
    spreadsheets or presentations may not open in the editor. Gate items 0.1
    and 0.2 stay open and feed the release notes (task 5.1); they no longer
    hold back tasks 3.1 to 3.3.
+7. **The profile tab is titled Encryption** (2026-12-09, proposed during
+   the internal testing of the beta). Only the visible title changes: the
+   i18n key ids, the `/profile/keys-management` address, the component names
+   and the requirement names of `private-rooms/key-management` stay, so the
+   specs keep calling the page "Keys management" and name its title through
+   Common:KeysManagement. Keeping the address spares a redirect for
+   bookmarks and for SDK builds that already link to it.

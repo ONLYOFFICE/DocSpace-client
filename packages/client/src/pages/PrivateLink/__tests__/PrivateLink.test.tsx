@@ -142,7 +142,7 @@ beforeEach(() => {
 
 describe("A visitor opens an external link without an account", () => {
   it("Address without the secret", async () => {
-    renderAt("/share/private?key=k");
+    renderAt("/share/encrypted?key=k");
 
     expect(
       await screen.findByText("Common:PrivateLinkIncompleteHeader"),
@@ -151,7 +151,7 @@ describe("A visitor opens an external link without an account", () => {
   });
 
   it("Secret cut short", async () => {
-    renderAt(`/share/private?key=k#${SECRET.slice(0, 30)}`);
+    renderAt(`/share/encrypted?key=k#${SECRET.slice(0, 30)}`);
 
     expect(
       await screen.findByText("Common:PrivateLinkIncompleteHeader"),
@@ -164,7 +164,7 @@ describe("A visitor opens an external link without an account", () => {
       success: true,
       file: new File(["x"], "Report.docx"),
     });
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     expect(await screen.findByText("Report.docx")).toBeInTheDocument();
     expect(visitor.openVisitorLink).toHaveBeenCalledWith("k", SECRET, undefined);
@@ -178,7 +178,7 @@ describe("A visitor opens an external link without an account", () => {
 
   it("Document opened through a link", async () => {
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Report.docx"));
 
@@ -199,7 +199,7 @@ describe("A visitor opens an external link without an account", () => {
     const before = w.timezone;
     w.timezone = portalZone;
     getFileInfo.mockResolvedValue({ id: 21, title: "stored", viewUrl: "/v", updated });
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await screen.findByText("Report.docx");
     // The page formats in the language of the test's i18n, which is not set.
@@ -211,7 +211,7 @@ describe("A visitor opens an external link without an account", () => {
   });
 
   it("Supported document", async () => {
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Report.docx"));
 
@@ -225,7 +225,7 @@ describe("A visitor opens an external link without an account", () => {
       success: true,
       file: new File(["x"], "Report.odt"),
     });
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Report.odt"));
 
@@ -242,7 +242,7 @@ describe("A visitor opens an external link without an account", () => {
       success: true,
       file: new File(["x"], "Report.docx"),
     });
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Report.docx"));
 
@@ -255,7 +255,7 @@ describe("A visitor opens an external link without an account", () => {
   it("Wrong password", async () => {
     validatePublicRoomKey.mockResolvedValue(status({ passwordRequired: true }));
     visitor.openVisitorLink.mockResolvedValue({ state: "wrong-proof" });
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.type(
       await screen.findByPlaceholderText("Common:Password"),
@@ -277,7 +277,7 @@ describe("A visitor opens an external link without an account", () => {
     validatePublicRoomKey.mockResolvedValue(
       status({ status: ValidationStatus.Invalid }),
     );
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     expect(
       await screen.findByText("Common:LinkNoLongerAvailable"),
@@ -287,7 +287,7 @@ describe("A visitor opens an external link without an account", () => {
 
   it("File the link has no key for", async () => {
     visitor.readVisitorFileName.mockResolvedValue("not-ready");
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     expect(
       (await screen.findAllByText("Common:PrivateLinkFileNotReady")).length,
@@ -305,7 +305,7 @@ describe("A visitor opens an external link without an account", () => {
       folders: [{ id: 8, title: "Drafts" }],
       files: [{ id: 21, title: "stored", viewUrl: "/v" }],
     });
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
 
     expect(await screen.findByText("Drafts")).toBeInTheDocument();
     expect(await screen.findByText("Report.docx")).toBeInTheDocument();
@@ -336,7 +336,7 @@ describe("A visitor opens an external link without an account", () => {
       success: true,
       file: new File(["x"], "Photo.png"),
     });
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Photo.png"));
 
@@ -363,7 +363,7 @@ describe("A visitor opens an external link without an account", () => {
 
   it("Decryption fails", async () => {
     visitor.decryptVisitorFile.mockRejectedValue(new Error("Network Error"));
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     await userEvent.click(
       await screen.findByTestId("private_link_download_21"),
@@ -393,7 +393,7 @@ describe("A visitor opens an external link without an account", () => {
     getFolder.mockResolvedValue({ folders: [], files: [image] });
     visitor.readVisitorFileName.mockResolvedValue("Photo.png");
     visitor.decryptVisitorFile.mockRejectedValue(new Error("Network Error"));
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
     await userEvent.click(await screen.findByText("Photo.png"));
     await screen.findByTestId("media_viewer");
 
@@ -418,7 +418,7 @@ describe("A visitor opens an external link without an account", () => {
     getFolder.mockImplementation((id: number) =>
       id === 8 ? Promise.reject(new Error("Network Error")) : Promise.resolve(root),
     );
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Drafts"));
 
@@ -438,7 +438,7 @@ describe("A visitor opens an external link without an account", () => {
       status: status({ status: ValidationStatus.Ok, type: 1, id: "5" }),
     });
     getFolder.mockRejectedValue(new Error("Network Error"));
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
 
     expect(
       await screen.findByText("Common:LinkNoLongerAvailable"),
@@ -461,7 +461,7 @@ describe("A visitor opens an external link without an account", () => {
           })
         : Promise.resolve(root),
     );
-    renderAt(`/share/private?key=k&folder=7#${SECRET}`);
+    renderAt(`/share/encrypted?key=k&folder=7#${SECRET}`);
 
     await userEvent.click(await screen.findByText("Drafts"));
     await userEvent.click(await screen.findByTestId("private_link_back"));
@@ -478,7 +478,7 @@ describe("A visitor opens an external link without an account", () => {
     validatePublicRoomKey.mockResolvedValue(
       status({ status: ValidationStatus.ExternalAccessDenied }),
     );
-    renderAt(`/share/private?key=k#${SECRET}`);
+    renderAt(`/share/encrypted?key=k#${SECRET}`);
 
     expect(
       await screen.findByRole("button", { name: "Common:LoginButton" }),
@@ -496,15 +496,15 @@ describe("A visitor opens an external link without an account", () => {
     });
 
     it.each([
-      ["of the room", { type: 1, id: "18" }, "", "/private/18/filter?folder=18"],
-      ["of a folder opened at a subfolder", { type: 1, id: "18" }, "&folder=7", "/private/7/filter?folder=7"],
-      ["of a file", { type: 2, id: "21" }, "", "/private/9/filter?folder=9"],
+      ["of the room", { type: 1, id: "18" }, "", "/encrypted/18/filter?folder=18"],
+      ["of a folder opened at a subfolder", { type: 1, id: "18" }, "&folder=7", "/encrypted/7/filter?folder=7"],
+      ["of a file", { type: 2, id: "21" }, "", "/encrypted/9/filter?folder=9"],
     ])("Link %s", async (_name, over, query, target) => {
       validatePublicRoomKey.mockResolvedValue(
         status({ ...over, isRoomMember: true, passwordRequired: true }),
       );
       getFileInfo.mockResolvedValue({ id: 21, folderId: 9 });
-      renderAt(`/share/private?key=k${query}#${SECRET}`);
+      renderAt(`/share/encrypted?key=k${query}#${SECRET}`);
 
       await waitFor(() => expect(replace).toHaveBeenCalledWith(target));
       expect(replace.mock.calls[0][0]).not.toContain(SECRET);

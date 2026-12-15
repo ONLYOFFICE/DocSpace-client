@@ -481,9 +481,9 @@ class DetailsHelper {
       : undefined;
 
   /**
-   * The model the agent runs on: its own, from its settings or as its tile
-   * read it, else the portal's chat model. `undefined` while its own is not
-   * read yet, or when it has none and the portal has none either.
+   * The model the agent runs on: its own, from its settings or as its room's
+   * summary names it, else the portal's chat model. `undefined` while its own
+   * is not read yet, or when it has none and the portal has none either.
    */
   getAgentModelName = (): string | undefined => {
     const settings = this.getAiProjectSettings();

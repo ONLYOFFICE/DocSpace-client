@@ -45,7 +45,9 @@ import { EDITOR_ID } from "@docspace/shared/constants";
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 const RETRY_SECONDS = 30;
 
-const useSessionLifetime = (user?: TUser) => {
+const useSessionLifetime = (user?: TUser, isSDK?: boolean) => {
+  const [isSessionEnded, setIsSessionEnded] = React.useState(false);
+
   // The editor is often a tab of its own, which the client's PrivateRoute
   // never ran in. A document left by a session that ends without a user to
   // name (the cookie is gone, the editor is reloaded) is then reopened only
@@ -62,6 +64,11 @@ const useSessionLifetime = (user?: TUser) => {
     let disposed = false;
 
     const kick = () => {
+      if (isSDK) {
+        setIsSessionEnded(true);
+        return;
+      }
+
       const { pathname, search, origin } = window.location;
       const loginUrl = window.ClientConfig?.proxy?.url || origin;
 
@@ -111,7 +118,9 @@ const useSessionLifetime = (user?: TUser) => {
       disposed = true;
       if (timerId !== undefined) window.clearTimeout(timerId);
     };
-  }, [user?.id, user?.authCookieLifetime]);
+  }, [user?.id, user?.authCookieLifetime, isSDK]);
+
+  return isSessionEnded;
 };
 
 export default useSessionLifetime;

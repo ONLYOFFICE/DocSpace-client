@@ -40,8 +40,8 @@ test asserts it), **CODE-ONLY** (read from the code, no test), **MATRIX-ONLY** (
 | **Repeating invitations** | | |
 | Resend icon for `EditAccess`; `resendEmailInvitations`; success toast | `Members/sub-components/User.tsx:105-135` | CODE-ONLY |
 | **Room menus follow the role in the room** | | |
-| Room owner, Room manager and Content creator menus per room type | `rooms-context-menu.spec.ts:664-1270` | E2E-CONFIRMED |
-| DocSpace admin: Room manager, Content creator, not in the room | `rooms-context-menu.spec.ts:48-662` | E2E-CONFIRMED |
+| Room owner, Room manager and Content creator menus per room type | `rooms-context-menu.spec.ts:668-1274` | E2E-CONFIRMED |
+| DocSpace admin: Room manager, Content creator, not in the room | `rooms-context-menu.spec.ts:52-666` | E2E-CONFIRMED |
 | Room actions per role in the product | `matrix`, "The room" | MATRIX-ONLY |
 | **Actions follow the server's rights, not the role name** | | |
 | Invite and management actions gated by `security.EditAccess` | `matrix`, "Who may invite into a room"; `Members/sub-components/User.tsx:107-108`; `Members/index.tsx:173-178` | CODE-ONLY |

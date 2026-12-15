@@ -61,7 +61,7 @@ describe("publicPreviewLoader", () => {
 
     const response = (await load("/share/preview/9?share=k")) as Response;
 
-    expect(response.headers.get("Location")).toBe("/share/private?key=k");
+    expect(response.headers.get("Location")).toBe("/share/encrypted?key=k");
   });
 
   it("leaves an ordinary link with a password to its own form", async () => {

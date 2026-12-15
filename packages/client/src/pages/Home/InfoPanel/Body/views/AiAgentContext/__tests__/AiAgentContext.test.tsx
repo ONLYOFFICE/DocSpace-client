@@ -247,7 +247,7 @@ describe("AiAgentContext", () => {
     expect(skills.textContent).toBe("Common:SkillSetschat:SkillSetsHint");
   });
 
-  describe("Data sources", () => {
+  describe("Working folders", () => {
     const folder = (id: string, name: string, kind?: string) => ({
       cloud: "docspace",
       room: { id, name, ...(kind ? { kind } : {}) },
@@ -274,7 +274,7 @@ describe("AiAgentContext", () => {
       expect(chat.deselectFolderContext).toHaveBeenCalledWith("docspace", "21");
     });
 
-    it("offer \"Manage sources...\" to a member who cannot edit the agent, until the limit", async () => {
+    it("offer \"Manage working folders...\" to a member who cannot edit the agent, until the limit", async () => {
       api.getAiProject.mockResolvedValue(project(false));
       store.activePreset = { id: "7" };
       chat.addDataSource = vi.fn();
@@ -290,11 +290,19 @@ describe("AiAgentContext", () => {
       expect(screen.queryByTestId("ai-agent-context-manage-data-sources")).toBeNull();
     });
 
-    it("show the caption and the line only when the chat has none", async () => {
+    it("say that none is added yet when the chat has none", async () => {
       store.activePreset = { id: "7" };
       render(<AiAgentContext id={7} />);
       const section = await screen.findByTestId("ai-agent-context-data-sources");
-      expect(section.textContent).toBe("chat:DataSourceschat:DataSourcesHint");
+      expect(section.textContent).toBe("chat:DataSourceschat:DataSourcesHintchat:DataSourcesEmpty");
+    });
+
+    it("say nothing about an empty list once a folder is connected", async () => {
+      store.activePreset = { id: "7" };
+      chat.folders = [folder("20", "Contracts")];
+      render(<AiAgentContext id={7} />);
+      await screen.findByTestId("ai-agent-context-data-sources");
+      expect(screen.queryByTestId("ai-agent-context-data-sources-empty")).toBeNull();
     });
   });
 

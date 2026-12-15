@@ -2,18 +2,12 @@ import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { RoomsType } from "@docspace/shared/enums";
+import { RoomsType, VectorizationStatus } from "@docspace/shared/enums";
 
-const knowledgeBasesStore = vi.hoisted(() => ({
-  states: {} as Record<string, { total: number; inProgress: number; failed: number }>,
-  get: vi.fn(),
-  fetch: vi.fn(),
-}));
 const settingsStore = vi.hoisted(() => ({ culture: "en", theme: { isBase: true } }));
 
 vi.mock("SRC_DIR/store/useStore", () => ({
-  useStore: (name: string) =>
-    name === "knowledgeBasesStore" ? knowledgeBasesStore : settingsStore,
+  useStore: () => settingsStore,
 }));
 
 vi.mock("react-i18next", () => ({
@@ -70,7 +64,6 @@ const value = (key: string) => screen.queryByTestId(`ai-source-room-tile-${key}`
 describe("AiSourceRoomTile", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    knowledgeBasesStore.get.mockReturnValue(null);
   });
 
   it("tells a skill set's skills, the agents that use it, owner and last modification, as its table row does", () => {
@@ -83,8 +76,6 @@ describe("AiSourceRoomTile", () => {
     expect(screen.getByText("Alexey Bannov")).toBeInTheDocument();
     expect(screen.getByText("Common:LastModified")).toBeInTheDocument();
     expect(value("modified")).toBeTruthy();
-    // A skill set has no indexing state to read.
-    expect(knowledgeBasesStore.fetch).not.toHaveBeenCalled();
   });
 
   it("tells a knowledge base's agents, owner and last modification, without a skills count", () => {
@@ -93,12 +84,11 @@ describe("AiSourceRoomTile", () => {
     // A room the list gives no number is used by none: a dash.
     expect(value("used-by")).toBe("—");
     expect(screen.getByText("Alexey Bannov")).toBeInTheDocument();
-    expect(knowledgeBasesStore.fetch).toHaveBeenCalledWith({ id: 7, filesCount: 3 });
+    expect(screen.queryByTestId("knowledge-base-indexing-badge")).toBeNull();
   });
 
-  it("marks a knowledge base whose files are being indexed beside its name", () => {
-    knowledgeBasesStore.get.mockReturnValue({ total: 2, inProgress: 1, failed: 0 });
-    renderTile({ roomType: RoomsType.KnowledgeRoom });
+  it("marks a knowledge base whose files are being indexed beside its name, as its room tells it", () => {
+    renderTile({ roomType: RoomsType.KnowledgeRoom, vectorizationStatus: VectorizationStatus.InProgress });
     expect(screen.getByTestId("knowledge-base-indexing-badge")).toBeInTheDocument();
   });
 

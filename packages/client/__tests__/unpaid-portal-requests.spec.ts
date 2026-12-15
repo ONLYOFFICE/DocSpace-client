@@ -56,9 +56,11 @@ import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e";
 import { TariffState } from "@docspace/shared/enums";
 import type { Page } from "@playwright/test";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const apiUrl = (path: string) =>
   `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/${path}`;

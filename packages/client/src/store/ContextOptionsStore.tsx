@@ -143,6 +143,7 @@ import {
   askAIImpl,
 } from "./contextOptionsStore/actions.helpers";
 import type DialogsStore from "./DialogsStore";
+import type KnowledgeBaseFromRoomStore from "./KnowledgeBaseFromRoomStore";
 import type MediaViewerDataStore from "./MediaViewerDataStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
 import type UploadDataStore from "./UploadDataStore";
@@ -205,6 +206,10 @@ class ContextOptionsStore {
   indexingStore: IndexingStore;
 
   clientLoadingStore: ClientLoadingStore;
+
+  // Attached after construction in store/index.ts: that store is built from
+  // stores created later than this one.
+  knowledgeBaseFromRoomStore?: KnowledgeBaseFromRoomStore;
 
   linksIsLoading = false;
 
@@ -685,6 +690,17 @@ class ContextOptionsStore {
 
   // Kept as a delegating member — external consumers (Section Header) call it.
   onClickEditRoom = (item: TContextItem) => onClickEditRoomHelper(item);
+
+  // Spec: knowledge-base-from-room, "Summary before the start": the action
+  // only opens the dialog; nothing is created before the user confirms there.
+  onCreateKnowledgeBase = (item: TContextItem, t: TTranslation) => {
+    if (this.knowledgeBaseFromRoomStore?.refuseWhileRunning(t)) return;
+
+    this.dialogsStore.setCreateKnowledgeBaseFromRoomDialog(
+      true,
+      item as unknown as TRoom,
+    );
+  };
 
   onSaveAsTemplate = (item: TContextItem) => {
     const event: TStoreCustomEvent = new CustomEvent(Events.SAVE_AS_TEMPLATE, {

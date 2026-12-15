@@ -184,12 +184,12 @@ describe("FilesStore.redirectToParent — Removed from an archived private room"
   };
 
   it.each([
-    ["its active-form address", "/private/12/filter"],
-    ["its archive address", "/private/archived/filter"],
+    ["its active-form address", "/encrypted/12/filter"],
+    ["its archive address", "/encrypted/archived/filter"],
   ])("opens Private → Archive from %s", (_, pathname) => {
     const url = removedFromArchivedRoomAt(pathname, `?folder=${ROOM_ID}`);
 
-    expect(url.startsWith("/private/archived/filter?")).toBe(true);
+    expect(url.startsWith("/encrypted/archived/filter?")).toBe(true);
     expect(url).toContain("searchArea=Archive");
   });
 

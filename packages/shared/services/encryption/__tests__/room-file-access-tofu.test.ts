@@ -59,8 +59,16 @@ import {
   unregisterKeyMismatchHandler,
   type KeyMismatchResolver,
 } from "../tofu-store";
-import { AuthenticationError, KeyCheckUnavailableError } from "../errors";
-import { unwrapDEK } from "../hpke";
+import {
+  AuthenticationError,
+  KeyCheckUnavailableError,
+} from "../errors";
+import { inspectVersion2Wrap, unwrapDEK } from "../hpke";
+import {
+  noteRecoveryKeyOfSettings,
+  OrganizationKeyNotTrustedError,
+} from "../recovery-key-sender";
+import { RECOVERY_KEY_PIN_NAME } from "../recovery-key-trust";
 import { wipeDek } from "../file-keys";
 import type { IdentityKeyPair, ServerAccessKeyDto } from "../types";
 import { arrayBufferToBase64 } from "../utils";
@@ -623,5 +631,164 @@ describe("unwrapDekForCurrentUser — TOFU verification on sender public key", (
         (await getTofuStore(BOB_ID).getKeys(ALICE_ID)).map((k) => k.publicKey),
       ).toEqual([pubB64(alice)]);
     });
+  });
+});
+
+describe("A file key issued by the organization opens only with the pinned recovery key", () => {
+  const RECOVERY_ID = "0e0e0e0e-0000-4000-8000-000000000001";
+  const NEW_RECOVERY_ID = "0e0e0e0e-0000-4000-8000-000000000002";
+  let bob: IdentityKeyPair;
+  let recovery: IdentityKeyPair;
+  let dek: Uint8Array;
+
+  const issue = async (by: IdentityKeyPair, senderId = RECOVERY_ID) =>
+    wrapDekForRecipients({
+      dek,
+      senderIdentity: by,
+      senderUserId: senderId,
+      recipients: [{ userId: BOB_ID, publicKey: pubB64(bob) }],
+      fileId: FILE_ID,
+    });
+  const pinRecovery = async (key: IdentityKeyPair, keyId = RECOVERY_ID) => {
+    const store = getTofuStore(BOB_ID);
+    await store.checkKey(RECOVERY_KEY_PIN_NAME, pubB64(key));
+    await store.setExtras(RECOVERY_KEY_PIN_NAME, { keyId });
+  };
+  const open = (fileKeys: ServerAccessKeyDto[], roomMemberKeys: RoomMemberPublicKey[] = []) =>
+    unwrapDekForCurrentUser({
+      fileKeys,
+      roomMemberKeys,
+      currentUserId: BOB_ID,
+      currentIdentity: bob,
+      fileId: FILE_ID,
+    });
+
+  beforeEach(async () => {
+    bob = await generateIdentityKeyPair();
+    recovery = await generateIdentityKeyPair();
+    dek = generateDEK();
+    resetMockIDB();
+    resetTofuStores();
+    unregisterKeyMismatchHandler();
+    vi.stubGlobal("indexedDB", mockIDB);
+  });
+
+  afterEach(() => {
+    noteRecoveryKeyOfSettings(null);
+    vi.unstubAllGlobals();
+  });
+
+  it("Wrap of the pinned key", async () => {
+    await pinRecovery(recovery);
+
+    expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
+  it("Key listed under the same id", async () => {
+    const listed = await generateIdentityKeyPair();
+    const fileKeys = await issue(listed);
+    const roomMemberKeys = [{ userId: RECOVERY_ID, publicKey: pubB64(listed) }];
+    const resolver = vi.fn<KeyMismatchResolver>(async () => "accept");
+    registerKeyMismatchHandler(resolver);
+
+    // The device pins the recovery key; then a device that knows the id from the settings only.
+    await pinRecovery(recovery);
+    await expect(open(fileKeys, roomMemberKeys)).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+    resetMockIDB();
+    resetTofuStores();
+    noteRecoveryKeyOfSettings(RECOVERY_ID);
+    await expect(open(fileKeys, roomMemberKeys)).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+
+    expect(await getTofuStore(BOB_ID).readRecordOf(RECOVERY_ID)).toBeNull();
+    expect(resolver).not.toHaveBeenCalled();
+    const tried = vi
+      .mocked(unwrapDEK)
+      .mock.calls.map(([p]) => arrayBufferToBase64(p.expectedSenderPublicKey.buffer as ArrayBuffer));
+    expect(tried).not.toContain(pubB64(listed));
+  });
+
+  it("Wrap of a key that is not pinned", async () => {
+    await pinRecovery(recovery);
+    const other = await generateIdentityKeyPair();
+
+    await expect(open(await issue(other))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+  });
+
+  it("Recovery key changed and not confirmed", async () => {
+    await pinRecovery(recovery);
+    const replaced = await generateIdentityKeyPair();
+    noteRecoveryKeyOfSettings(NEW_RECOVERY_ID);
+    const fileKeys = await issue(replaced, NEW_RECOVERY_ID);
+
+    await expect(open(fileKeys)).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+
+    // Confirmed: the changed key is pinned under the same name.
+    await getTofuStore(BOB_ID).acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(replaced));
+    expect(await open(fileKeys)).toEqual(dek);
+  });
+
+  it("Every reader", async () => {
+    await pinRecovery(recovery);
+    const listed = await generateIdentityKeyPair();
+    const onKeyChange = vi.fn<KeyMismatchResolver>(async () => "accept");
+
+    // Whatever a reader passes, the check comes first.
+    await expect(
+      unwrapDekForCurrentUser({
+        fileKeys: await issue(listed),
+        roomMemberKeys: [{ userId: RECOVERY_ID, publicKey: pubB64(listed) }],
+        userKeys: [{ id: "k" }],
+        currentUserId: BOB_ID,
+        currentIdentity: bob,
+        fileId: FILE_ID,
+        onKeyChange,
+      }),
+    ).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(onKeyChange).not.toHaveBeenCalled();
+  });
+
+  it("Issued wrap inspected", async () => {
+    const [entry] = await issue(recovery);
+
+    const inspection = inspectVersion2Wrap(entry.privateKeyEnc);
+
+    expect(atob(entry.privateKeyEnc)).toHaveLength(102);
+    expect(inspection.senderUserId).toBe(RECOVERY_ID);
+  });
+
+  it("File opened without a recovery key", async () => {
+    const alice = await generateIdentityKeyPair();
+    const fileKeys = await wrapDekForRecipients({
+      dek,
+      senderIdentity: alice,
+      senderUserId: ALICE_ID,
+      recipients: [{ userId: BOB_ID, publicKey: pubB64(bob) }],
+      fileId: FILE_ID,
+    });
+    const calls: string[] = [];
+    for (const name of ["readKeys", "checkKey", "acceptKey", "setExtras", "readRecordOf"] as const) {
+      const original = TofuStore.prototype[name] as (...args: unknown[]) => unknown;
+      vi.spyOn(TofuStore.prototype, name).mockImplementation(function (this: TofuStore, ...args: unknown[]) {
+        calls.push(`${name}:${String(args[0])}`);
+        return original.apply(this, args) as never;
+      });
+    }
+
+    const out = await open(fileKeys, [{ userId: ALICE_ID, publicKey: pubB64(alice) }]);
+
+    expect(out).toEqual(dek);
+    // The calls before this change, plus one read of the device's recovery pin.
+    expect(calls).toEqual([
+      `readRecordOf:${RECOVERY_KEY_PIN_NAME}`,
+      `readKeys:${ALICE_ID}`,
+      `checkKey:${ALICE_ID}`,
+    ]);
+    vi.restoreAllMocks();
   });
 });

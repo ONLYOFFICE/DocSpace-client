@@ -46,6 +46,10 @@ import {
   NoAccessError,
 } from "./errors";
 import {
+  OrganizationKeyNotTrustedError,
+  organizationKeysOf,
+} from "./recovery-key-sender";
+import {
   getKeyMismatchHandler,
   getTofuStore,
   keysEqual,
@@ -131,6 +135,25 @@ export async function unwrapDekForCurrentUser(params: {
   const inspection = inspectVersion2Wrap(myEntry.privateKeyEnc);
   const senderUserId = inspection.senderUserId;
   const tofu = getTofuStore(currentUserId);
+
+  const organizationKeys = await organizationKeysOf(tofu, senderUserId);
+  if (organizationKeys) {
+    for (const publicKey of organizationKeys) {
+      try {
+        return await unwrapDEK({
+          wrapped: myEntry.privateKeyEnc,
+          recipientPrivateKey: currentIdentity.privateKey,
+          recipientUserId: currentUserId,
+          expectedSenderPublicKey: decodeBase64(publicKey),
+          expectedSenderUserId: senderUserId,
+          fileId,
+        });
+      } catch {
+        // The next pinned key, if any.
+      }
+    }
+    throw new OrganizationKeyNotTrustedError();
+  }
 
   // Spec: private-rooms/encryption-core, "Key mismatch on unwrap is refused unless a resolver accepts it"
   const pins = await tofu.readKeys(senderUserId);

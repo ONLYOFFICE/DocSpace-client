@@ -94,7 +94,8 @@ vi.mock("../../../api/privacy", () => ({
 
 // A recovery key the browser trusts, as on a portal that has one.
 const RECOVERY_KEY_ID = "55555555-5555-4555-8555-555555555555";
-vi.mock("../../encryption/recovery-key-trust", () => ({
+vi.mock("../../encryption/recovery-key-trust", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   getTrustedRecoveryKey: () => ({
     id: RECOVERY_KEY_ID,
     publicKey: btoa("recovery".padEnd(32, ".")),

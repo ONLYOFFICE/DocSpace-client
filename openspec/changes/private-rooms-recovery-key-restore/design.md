@@ -379,7 +379,8 @@ concerned. Tasks 2.3 and 2.5 wait for the server's groups 3 and 1.
    `packages/shared/services/encryption/recovery-key-sender.ts` that
    `room-file-access.ts` imports; neither is part of `lib-entry.ts`, so the
    library built for the Document Server keeps its bytes (task 7.3 shows
-   it).
+   it). The read of the device's record is the one call
+   of the pin store a peer's file gains; it is local and requests nothing.
 6. **A device without a pin.** When the sender is the organization and the
    device holds no pin, the function asks a resolver registered by the
    page (`registerOrganizationKeyResolver`, the shape of

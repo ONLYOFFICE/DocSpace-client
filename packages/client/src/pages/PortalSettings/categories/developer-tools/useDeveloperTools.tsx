@@ -47,7 +47,7 @@ import WebhooksStore from "SRC_DIR/store/WebhooksStore";
 import OAuthStore from "SRC_DIR/store/OAuthStore";
 
 export const getDeveloperToolsSection = (pathname: string) => {
-  const match = pathname.match(/\/developer-tools\/([^/]+)/);
+  const match = pathname.match(/^\/developer-tools\/([^/]+)/);
   return match ? match[1] : "";
 };
 

@@ -15,15 +15,15 @@
 
 ## 2. Gallery dialog with the catalog frame
 
-- [ ] 2.1 Rewrite `components/TemplateGallery/index.tsx` around an iframe of `formGallery.domain` with
+- [x] 2.1 Rewrite `components/TemplateGallery/index.tsx` around an iframe of `formGallery.domain` with
   `?locale=<i18n language>` and `&type=pdf` when `isFormsOnlyGallery` (design decisions 1 and 4), keeping the
   header, close button, backdrop, mobile layout and the files-list hotkey block; Esc closes it from outside the
   frame; verify with a unit test of the built URL and of Esc in
   `packages/client/src/components/TemplateGallery/__tests__/`.
-- [ ] 2.2 Run `getTemplateGalleryAvailable` before mounting the frame and keep `ErrorView`: explicit `false` →
+- [x] 2.2 Run `getTemplateGalleryAvailable` before mounting the frame and keep `ErrorView`: explicit `false` →
   `FormGallery:ErrorViewDescription`; no `ready` within 15 s → `FormGallery:ErrorViewDescriptionNetworkError`
   (design decision 5); verify with fake-timer unit tests for both screens and for `ready` cancelling the timeout.
-- [ ] 2.3 Wire the parsed `openTemplate` to the store pick and `onCreateTemplate`; in a forms-only gallery a
+- [x] 2.3 Wire the parsed `openTemplate` to the store pick and `onCreateTemplate`; in a forms-only gallery a
   non-PDF `ext` shows a toast with the new key `FormGallery:OnlyPdfFormTemplates` and keeps the gallery open;
   verify with unit tests for a folder pick, a Forms-section PDF pick and a Forms-section spreadsheet pick.
 - [ ] 2.4 Add `FormGallery:OnlyPdfFormTemplates` to the `en` locale only, run the `translate-comments` skill for its

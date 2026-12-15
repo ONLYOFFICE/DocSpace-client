@@ -63,6 +63,19 @@ export const getCatalogOrigin = (domain: string) => {
   }
 };
 
+export const getCatalogUrl = (
+  domain: string,
+  locale: string,
+  isFormsOnly: boolean,
+) => {
+  const url = new URL(domain);
+
+  url.searchParams.set("locale", locale);
+  if (isFormsOnly) url.searchParams.set("type", "pdf");
+
+  return url.toString();
+};
+
 const parseTemplate = (
   data: Record<string, unknown>,
 ): TCatalogTemplate | null => {

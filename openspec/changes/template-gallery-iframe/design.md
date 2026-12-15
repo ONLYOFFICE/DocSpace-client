@@ -87,8 +87,8 @@ them is dropped as well, so the client cannot create a wrong file before the sit
 `OformsStore` keeps only the state the flow and the dialog need: visibility, the folder the gallery was opened
 from, `createRoomFromTemplate`, the picked template as `{id, title, ext}` (replacing `TOformFile`), and
 `formTemplateForNewRoom`. `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl`, `CreateEvent` and
-`CreateEditRoomStore.createFormFromTemplate` keep their logic and read the new shape. The gallery closes before the
-name dialog or the form space dialog opens, as today.
+`CreateEditRoomStore.createFormFromTemplate` keep their logic and read the new shape. As today, the form space flow
+closes the gallery and the name dialog opens over it; while a pick is pending, Esc belongs to that dialog.
 
 Alternative: create the file directly from the frame message. Rejected: it would skip the name dialog, the editor
 opening rules (form rooms, new tab) and the analytics the `CREATE` path already handles.

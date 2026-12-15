@@ -22,8 +22,10 @@ of `../server`.
 
 Read through CodeGraph on 2026-12-14, branch
 `feature/private-rooms-organization-key` at `b7891ed2797`, which holds the
-merge of `release/v4.1.0` made after the archive of stage 2. Task 1.1 reads
-the statements below again after the merge of a fresh release branch.
+merge of `release/v4.1.0` made after the archive of stage 2. Task 1.1
+merged `release/v4.1.0` at `f1b8f7ccc55` on 2026-12-15 (merge commit
+`c47f77d5f3c`); the merge changed none of the files the statements below
+name, so they stand as read.
 
 - Trust is `packages/shared/services/encryption/recovery-key-trust.ts`.
   `decideRecoveryKeyTrust(key, pin, record)` is the table of stage 2,

@@ -3698,11 +3698,11 @@ packages:
         optional: true
 
   '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz':
-    resolution: {integrity: sha512-ltsz368d9GTF2q2156ZBJ/ZUMPQ9XNiB2QZYQG0esb4OxIjxvDTQfiI+xOaczrVvaVUMkoVwGz2DztON+BLgag==, tarball: file:onlyoffice-apps-ui-kit.tgz}
+    resolution: {integrity: sha512-E2j1NVTej7NlMex8awWf+m9rVkQRL2PywrrLymITw/jAasN/D2RQustU9FXhsxUkl7gD0c2wtnCXD6XhQbIW9A==, tarball: file:onlyoffice-apps-ui-kit.tgz}
     version: 4.1.0
     engines: {node: '>=22'}
     peerDependencies:
-      '@onlyoffice/ai-chat': '>=1.0.2-progress.75'
+      '@onlyoffice/ai-chat': '>=1.1.0-release.1'
       '@onlyoffice/doceditor-types': '>=9.3.1'
       '@onlyoffice/document-editor-react': 2.3.0
       '@react-spring/web': 9.7.5
@@ -5311,6 +5311,15 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  '@tanstack/react-virtual@3.14.16':
+    resolution: {integrity: sha512-l7muFr3BozVei4DUizxqzqznyWO2bspAn5urGsllfSiw4SL86HreMniFTSXIfDX+Zpc7jHcO02NKYTg4hJtvlg==}
+    peerDependencies:
+      react: 19.2.8
+      react-dom: 19.2.8
+
+  '@tanstack/virtual-core@3.19.1':
+    resolution: {integrity: sha512-l2WWYlRblIesvv/iEs/5OIVQvr8EML3Wh4pxmdROlDrd5L9/J8Vk26MfTCOp2kA6CM5Ve0SDkPX5uupyrfA2AA==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -12387,6 +12396,7 @@ snapshots:
     dependencies:
       '@floating-ui/dom': 1.6.13
       '@onlyoffice/docspace-api-sdk': 3.7.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@tanstack/react-virtual': 3.14.16(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       classnames: 2.5.1
       cnbuilder: 3.1.0
       copy-to-clipboard: 3.3.3
@@ -13921,6 +13931,14 @@ snapshots:
       react: 19.2.8
     optionalDependencies:
       '@types/react': 19.2.10
+
+  '@tanstack/react-virtual@3.14.16(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@tanstack/virtual-core': 3.19.1
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@tanstack/virtual-core@3.19.1': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:

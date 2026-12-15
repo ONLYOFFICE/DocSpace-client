@@ -37,6 +37,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { AvatarRole } from "@onlyoffice/apps-ui-kit/components/avatar";
 
+import type { TTranslation } from "@docspace/shared/types";
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 
 vi.mock("@docspace/shared/constants/brands", () => ({
@@ -47,6 +48,7 @@ const {
   getAuthorAvatarRole,
   getAuthorName,
   getPluginImageUrl,
+  getPluginRowNote,
   readHiddenColumns,
   saveHiddenColumns,
   getHomePageUrl,
@@ -229,5 +231,71 @@ describe("getPluginImageUrl", () => {
 
   it("asks nothing of a member's plugin, whose files only its owner may read", () => {
     expect(getPluginImageUrl({ ...icon, owner: "member" } as TPluginRow)).toBeNull();
+  });
+});
+
+describe("getPluginRowNote", () => {
+  const t = ((key: string, params?: Record<string, unknown>) =>
+    params ? `${key} ${JSON.stringify(params)}` : key) as unknown as TTranslation;
+
+  const shadowedBy = {
+    name: "weather",
+    nameLocale: "Weather",
+    version: "2.0.0",
+    enabled: true,
+  } as TPluginRow["shadowedBy"];
+
+  it("returns null when the row has no errors, shadow or pending reload", () => {
+    expect(getPluginRowNote(t, { isNotLoaded: false })).toBeNull();
+  });
+
+  it("prioritizes loadError > initError > shadowedBy > isNotLoaded", () => {
+    const loadError = { kind: "no-default-export" } as const;
+    const initError = { kind: "thrown", message: "boom" } as const;
+
+    expect(
+      getPluginRowNote(t, {
+        plugin: { loadError, initError } as TPluginRow["plugin"],
+        shadowedBy,
+        isNotLoaded: true,
+      }),
+    ).toEqual({
+      kind: "load",
+      title: "WebPlugins:PluginLoadFailed",
+      text: "WebPlugins:PluginNoDefaultExport",
+    });
+
+    expect(
+      getPluginRowNote(t, {
+        plugin: { initError } as TPluginRow["plugin"],
+        shadowedBy,
+        isNotLoaded: true,
+      }),
+    ).toEqual({
+      kind: "init",
+      title: "WebPlugins:PluginInitFailed",
+      text: "boom",
+    });
+
+    expect(
+      getPluginRowNote(t, {
+        shadowedBy,
+        isNotLoaded: true,
+      }),
+    ).toEqual({
+      kind: "shadowed",
+      title: "WebPlugins:PluginNotInUse",
+      text: 'WebPlugins:PersonalPluginShadowed {"pluginName":"Weather","version":"2.0.0"}',
+    });
+
+    expect(
+      getPluginRowNote(t, {
+        isNotLoaded: true,
+      }),
+    ).toEqual({
+      kind: "notLoaded",
+      title: "WebPlugins:PluginNotLoaded",
+      text: "WebPlugins:PersonalPluginNotLoaded",
+    });
   });
 });

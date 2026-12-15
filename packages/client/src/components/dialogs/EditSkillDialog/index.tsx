@@ -39,6 +39,7 @@ import { useTranslation } from "react-i18next";
 
 import { ModalDialog, ModalDialogType } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { insertFile, updateFile, updateFileStream } from "@docspace/shared/api/files";
@@ -49,6 +50,8 @@ import {
   SKILL_EXTENSION,
   toSkillName,
 } from "@docspace/shared/utils/skillFile";
+
+import CollapseIcon from "PUBLIC_DIR/images/icons/17/collapse.svg";
 
 import SkillForm from "./SkillForm";
 
@@ -120,6 +123,9 @@ const EditSkillDialog = ({
   );
   // The name is not called wrong before the user has changed it.
   const [isNameChanged, setIsNameChanged] = React.useState(false);
+  // The instructions over the whole dialog: its header names them, and Done
+  // in its footer brings the form back.
+  const [isExpanded, setIsExpanded] = React.useState(false);
   // The frontmatter the dialog does not edit (`license`, `allowed-tools`,
   // ...): written back as the file had it.
   const extraRef = React.useRef<string | undefined>(undefined);
@@ -145,6 +151,19 @@ const EditSkillDialog = ({
       cancelled = true;
     };
   }, [file]);
+
+  // Expanded, Escape brings the form back instead of closing the dialog;
+  // a key the editor took (its search panel) is left to it.
+  React.useEffect(() => {
+    if (!isExpanded) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      setIsExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isExpanded]);
 
   if (!file && !isNew) return null;
 
@@ -231,17 +250,43 @@ const EditSkillDialog = ({
       visible
       displayType={ModalDialogType.modal}
       autoMaxHeight
-      className={styles.dialog}
+      className={isExpanded ? `${styles.dialog} ${styles.dialogExpanded}` : styles.dialog}
       withForm
       onSubmit={(e) => {
         e.preventDefault();
         void onSave();
       }}
       onClose={onClose}
-      isCloseable={!isSaving}
+      // Expanded, the cross gives way to the collapse button, and neither
+      // Escape nor the backdrop closes the dialog with the form out of sight.
+      isCloseable={!isSaving && !isExpanded}
+      headerComponent={
+        isExpanded ? (
+          <IconButton
+            className={styles.collapseButton}
+            iconNode={<CollapseIcon />}
+            size={17}
+            isClickable
+            isStroke
+            onClick={() => setIsExpanded(false)}
+            dataTestId="edit-skill-collapse"
+          />
+        ) : undefined
+      }
       dataTestId="edit-skill-dialog"
     >
-      <ModalDialog.Header>{isNew ? t("Common:NewSkill") : t("Common:EditSkill")}</ModalDialog.Header>
+      <ModalDialog.Header>
+        {isExpanded ? (
+          <>
+            {t("Common:SkillInstructions")}
+            <span className={styles.headerNote}>{name.trim()}</span>
+          </>
+        ) : isNew ? (
+          t("Common:NewSkill")
+        ) : (
+          t("Common:EditSkill")
+        )}
+      </ModalDialog.Header>
       <ModalDialog.Body>
         {isFailed ? (
           <Text className={styles.message} data-testid="edit-skill-error">
@@ -261,27 +306,49 @@ const EditSkillDialog = ({
             onBodyChange={setBody}
             isLoading={isLoading}
             isSaving={isSaving}
+            isExpanded={isExpanded}
+            onExpand={() => setIsExpanded(true)}
           />
         )}
       </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <Button
-          label={t("Common:SaveButton")}
-          size={ButtonSize.normal}
-          primary
-          type="submit"
-          isLoading={isSaving}
-          isDisabled={!canSave}
-          testId="edit-skill-save"
-        />
-        <Button
-          label={t("Common:CancelButton")}
-          size={ButtonSize.normal}
-          onClick={onClose}
-          isDisabled={isSaving}
-          testId="edit-skill-cancel"
-        />
-      </ModalDialog.Footer>
+      {isExpanded ? (
+        <ModalDialog.Footer>
+          <Text
+            fontSize="12px"
+            lineHeight="16px"
+            className={styles.hint}
+            data-testid="edit-skill-markdown-note"
+          >
+            {t("Common:MarkdownSupported")}
+          </Text>
+          <Button
+            label={t("Common:Done")}
+            size={ButtonSize.normal}
+            primary
+            onClick={() => setIsExpanded(false)}
+            testId="edit-skill-done"
+          />
+        </ModalDialog.Footer>
+      ) : (
+        <ModalDialog.Footer>
+          <Button
+            label={t("Common:SaveButton")}
+            size={ButtonSize.normal}
+            primary
+            type="submit"
+            isLoading={isSaving}
+            isDisabled={!canSave}
+            testId="edit-skill-save"
+          />
+          <Button
+            label={t("Common:CancelButton")}
+            size={ButtonSize.normal}
+            onClick={onClose}
+            isDisabled={isSaving}
+            testId="edit-skill-cancel"
+          />
+        </ModalDialog.Footer>
+      )}
     </ModalDialog>
   );
 };

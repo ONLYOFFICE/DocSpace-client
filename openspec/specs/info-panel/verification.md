@@ -45,22 +45,22 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Title replaced on a new selection after an extension changed its markup | `info-panel-title-selection.spec.ts:218-256` | E2E-CONFIRMED |
 | **Room logo in the panel** | | |
 | Logo editable only with `EditRoom` | `InfoPanel/Body/sub-components/ItemTitle/RoomsItemTitle.tsx:239-287` | CODE-ONLY |
-| Rejected save: error shown, list kept | `info-panel-room-details.spec.ts:322-364` | E2E-CONFIRMED |
+| Rejected save: error shown, list kept | `info-panel-room-details.spec.ts:326-368` | E2E-CONFIRMED |
 | **Panel width on a desktop** | | |
 | 400 to 800 pixels, kept across reloads, cap | `info-panel-resize.spec.ts:241-261`; `packages/client/src/helpers/info-panel/width.ts:42-51` | E2E-CONFIRMED |
 | Click keeps the width, double click restores 400 | `info-panel-resize.spec.ts:263-279` | E2E-CONFIRMED |
 | Narrows to fit a smaller window without saving, widens back; list keeps 416 | `info-panel-resize.spec.ts:281-299` | E2E-CONFIRMED |
 | Name column keeps 210 pixels | `info-panel-resize.spec.ts:327-354` | E2E-CONFIRMED |
-| Finger on the edge | `info-panel-resize.spec.ts:397-407, 434-456` | E2E-CONFIRMED |
-| No edge below the desktop layout | `info-panel-resize.spec.ts:409-427` | E2E-CONFIRMED |
+| Finger on the edge | `info-panel-resize.spec.ts:395-405, 432-454` | E2E-CONFIRMED |
+| No edge below the desktop layout | `info-panel-resize.spec.ts:407-425` | E2E-CONFIRMED |
 | **Floating launchers beside the panel** | | |
 | Live chat launcher moves clear of the panel | `info-panel-resize.spec.ts:301-325` | E2E-CONFIRMED |
-| And of the docked AI chat, returning when it closes | `info-panel-resize.spec.ts:356-388` | E2E-CONFIRMED |
+| And of the docked AI chat, returning when it closes | `info-panel-resize.spec.ts:354-386` | E2E-CONFIRMED |
 | **Details of a room** | | |
 | Owner, storage type, type, content, dates, last editor, tags (also empty when the user may add one), storage | `Details.utils:249-274` | CODE-ONLY |
-| Upload counted once when the socket event comes first | `info-panel-room-details.spec.ts:150-244` | E2E-CONFIRMED |
-| Counts taken from the server after a socket event | `info-panel-room-details.spec.ts:246-287` | E2E-CONFIRMED |
-| Room without a security object renders | `info-panel-room-details.spec.ts:118-148` | E2E-CONFIRMED |
+| Upload counted once when the socket event comes first | `info-panel-room-details.spec.ts:154-248` | E2E-CONFIRMED |
+| Counts taken from the server after a socket event | `info-panel-room-details.spec.ts:250-291` | E2E-CONFIRMED |
+| Room without a security object renders | `info-panel-room-details.spec.ts:122-152` | E2E-CONFIRMED |
 | **Details of a file or folder** | | |
 | Folder and file property lists | `Details.utils:275-319` | CODE-ONLY |
 | Shared item: who shared it, access level | `Details.utils:289-290, 312-313` | CODE-ONLY |

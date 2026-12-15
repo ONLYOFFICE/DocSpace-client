@@ -35,13 +35,17 @@
 
 import { http } from "msw";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { tfaAppSettingsHandler } from "@docspace/shared/__mocks__/handlers/settings/tfaAppSettings";
 import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e/utils";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const URL = "/portal-settings/security/access-portal";
 const SETTINGS_PATH = `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/settings`;

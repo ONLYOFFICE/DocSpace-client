@@ -161,6 +161,9 @@ export const getScopeTKeyDescription = (
     case ScopeGroup.rooms:
       if (type === ScopeType.read) return t("Common:OAuthRoomsReadDescription");
       return t("Common:OAuthRoomsWriteDescription");
+    case ScopeGroup.ai:
+      if (type === ScopeType.read) return t("Common:OAuthAiReadDescription");
+      return t("Common:OAuthAiWriteDescription");
     case ScopeGroup.openid:
       return t("Common:OAuthOpenidOpenidDescription");
     default:
@@ -179,6 +182,8 @@ export const getScopeTKeyName = (group: ScopeGroup, t: TTranslation) => {
       return t("Common:OAuthProfilesName");
     case ScopeGroup.rooms:
       return t("Common:OAuthRoomsName");
+    case ScopeGroup.ai:
+      return t("Common:OAuthAiName");
     case ScopeGroup.openid:
       return t("Common:OAuthOpenidName");
     default:

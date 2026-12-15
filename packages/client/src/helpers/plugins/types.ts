@@ -58,6 +58,7 @@ import type {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  IThemeItem,
   ISettingsTabItem,
   ISettings,
   IMessage,
@@ -78,6 +79,7 @@ import type {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  IThemePlugin,
   ISettingsTabPlugin,
   IPlugin,
   IApiPlugin,
@@ -228,6 +230,11 @@ export interface IProfileTabItemClient extends IProfileTabItem {
   pluginName: string;
 }
 
+export interface IThemeItemClient extends IThemeItem {
+  pluginName: string;
+  variant: string;
+}
+
 export interface IProfileFieldItemClient extends IProfileFieldItem {
   pluginName: string;
 }
@@ -269,6 +276,12 @@ export type TPluginError =
   | { kind: "unregistered"; pluginName: string }
   | { kind: "http"; status: number; url: string }
   | { kind: "no-default-export" }
+  | {
+      kind: "unresolved-imports";
+      sdkRoot?: string;
+      missing: string[];
+      provided: string[];
+    }
   | { kind: "thrown"; message: string };
 
 export type TPlugin = {
@@ -322,6 +335,7 @@ export type TPlugin = {
   Partial<IArticleWidgetPlugin> &
   Partial<IProfileTabPlugin> &
   Partial<IProfileFieldPlugin> &
+  Partial<IThemePlugin> &
   Partial<ISettingsTabPlugin>;
 
 export interface TMessageActionsParams {

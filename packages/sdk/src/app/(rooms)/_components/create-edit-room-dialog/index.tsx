@@ -514,7 +514,7 @@ const CreateEditRoomDialog = ({
                         isHovered
                         color="accent"
                         onClick={() =>
-                          window.open("/profile/keys-management", "_blank")
+                          window.open("/profile/encryption", "_blank")
                         }
                       >
                         {t("Common:OpenKeysManagement")}

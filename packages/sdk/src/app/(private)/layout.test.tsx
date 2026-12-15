@@ -42,7 +42,7 @@ vi.mock("next/headers", () => ({
   headers: async () =>
     new Headers({
       "x-sdk-config-filter": request.filter,
-      "x-pathname": "/private",
+      "x-pathname": "/encrypted",
     }),
 }));
 

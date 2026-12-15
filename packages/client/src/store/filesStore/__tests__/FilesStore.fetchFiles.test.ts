@@ -196,7 +196,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
 
     await store.fetchFiles(5);
 
-    expect(navigate).toHaveBeenCalledWith("/private/5/filter?folder=5", {
+    expect(navigate).toHaveBeenCalledWith("/encrypted/5/filter?folder=5", {
       replace: true,
       state: { highlightFileId: 70, privateRoomsSectionDecided: true },
     });
@@ -217,14 +217,14 @@ describe("FilesStore.fetchFiles — Private section address", () => {
     await store.fetchFiles(5);
 
     expect(navigate).toHaveBeenCalledWith(
-      "/private/5/filter?folder=5",
+      "/encrypted/5/filter?folder=5",
       expect.objectContaining({ replace: true }),
     );
     expect(store.files).toEqual([]);
   });
 
   const openSubfolder = async (roomSecurity: Record<string, boolean>) => {
-    openAddress("/private/5/filter", "?folder=6", {
+    openAddress("/encrypted/5/filter", "?folder=6", {
       privateRoomsSectionDecided: true,
     });
     const store = sectionStore();
@@ -278,13 +278,13 @@ describe("FilesStore.fetchFiles — Private section address", () => {
     await store.fetchFiles(5);
 
     expect(navigate).toHaveBeenCalledWith(
-      "/private/5/filter?folder=5",
+      "/encrypted/5/filter?folder=5",
       expect.objectContaining({ replace: true }),
     );
   });
 
   it("shows the room once its address was decided", async () => {
-    openAddress("/private/5/filter", "?folder=5", {
+    openAddress("/encrypted/5/filter", "?folder=5", {
       privateRoomsSectionDecided: true,
     });
     const store = sectionStore();
@@ -300,7 +300,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
   });
 
   it("Key list could not be loaded", async () => {
-    openAddress("/private/5/filter", "?folder=5", {
+    openAddress("/encrypted/5/filter", "?folder=5", {
       privateRoomsSectionDecided: true,
     });
     const ensureEncryptionKeys = vi.fn(async () => null);
@@ -321,7 +321,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
   });
 
   it("moves an ordinary room opened under /private to Rooms", async () => {
-    openAddress("/private/5/filter", "?folder=5");
+    openAddress("/encrypted/5/filter", "?folder=5");
     const store = sectionStore();
     vi.spyOn(api.files, "getFolder").mockResolvedValue(
       roomContents(false) as never,
@@ -337,7 +337,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
   });
 
   it("reads the room of a folder once to decide its section", async () => {
-    openAddress("/private/6/filter", "?folder=6");
+    openAddress("/encrypted/6/filter", "?folder=6");
     const store = sectionStore();
     vi.spyOn(api.files, "getFolder").mockResolvedValue(
       roomContents(true, true) as never,
@@ -408,7 +408,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
   });
 
   it("Superseded load: a cancelled fetch whose successor took the controller", async () => {
-    openAddress("/private/5/filter", "?folder=5", { highlightFileId: 70 });
+    openAddress("/encrypted/5/filter", "?folder=5", { highlightFileId: 70 });
     const clientLoadingStore = sectionLoading();
     const store = sectionStore(true, { clientLoadingStore });
     vi.spyOn(api.files, "getFolder").mockImplementation(async () => {
@@ -429,7 +429,7 @@ describe("FilesStore.fetchFiles — Private section address", () => {
   });
 
   it("Cancelled without a successor", async () => {
-    openAddress("/private/5/filter", "?folder=5");
+    openAddress("/encrypted/5/filter", "?folder=5");
     const clientLoadingStore = sectionLoading();
     const store = sectionStore(true, { clientLoadingStore });
     vi.spyOn(api.files, "getFolder").mockImplementation(async () => {

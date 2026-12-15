@@ -50,10 +50,12 @@ import {
 import type { BrowserContext, Page } from "@playwright/test";
 import type { DocsConnectPreset } from "@docspace/shared/__mocks__/handlers";
 import { selfByTypeHandler } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Docs Connect is sold and hosted by us, so it exists in SaaS only: the route
 // guard sends a standalone portal to /error/403 (`hasDocsConnectAccess`). Every

@@ -3,7 +3,7 @@
   "content": "No need to enter settings",
   "content_en_sha1_hash": "80108142d370b94a1e63c31ec4747e9d9cef7c95",
   "created_at": "2026-08-13T22:46:35.599Z",
-  "updated_at": "2026-12-02T16:00:45.641Z",
+  "updated_at": "2026-12-07T11:41:02.166Z",
   "comment": {
     "text": "Status label in the plugin information dialog that appears when a plugin is active, indicating that no configuration is required.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 84,
-      "context": "if (note?.kind === \"init\") return t(\"PluginInitFailed\");\n if (note) return note.text;\n if (!row.plugin) return null;\n \n return row.plugin.status === PluginStatus.active\n ? t(\"NotNeedSettings\")\n : t(\"NeedSettings\");\n };\n \n const status = getStatus();\n const failure = note?.kind === \"load\" || note?.kind === \"init\" ? note.text : null;",
+      "line_number": 82,
+      "context": "const getStatus = () => {\n if (note) return note.title;\n if (!row.plugin) return null;\n \n return row.plugin.status === PluginStatus.active\n ? t(\"NotNeedSettings\")\n : t(\"NeedSettings\");\n };\n \n const status = getStatus();\n const reason = note?.text ?? null;",
       "module": "/packages/client"
     }
   ],

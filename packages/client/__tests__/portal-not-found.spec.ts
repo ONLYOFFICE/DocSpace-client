@@ -38,7 +38,11 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // A tab left open on the portal keeps its auth cookie after the portal is
 // deleted, because logout answers 404 like everything else. Refreshing it used

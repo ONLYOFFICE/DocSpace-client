@@ -56,8 +56,8 @@ describe("getProfileTabId", () => {
 
   it("keeps a plugin tab named like a portal tab apart from it", () => {
     expect(
-      getProfileTabId("/portal-settings/profile/p/keys-management"),
-    ).not.toBe("keys-management");
+      getProfileTabId("/portal-settings/profile/p/encryption"),
+    ).not.toBe("encryption");
     expect(getProfileTabId("/profile/p/my-login-sync")).not.toBe("login");
   });
 
@@ -83,7 +83,7 @@ describe("getPluginTabPath", () => {
   });
 
   it("leaves a portal tab as it is", () => {
-    expect(getPluginTabPath("keys-management")).toBe("keys-management");
+    expect(getPluginTabPath("encryption")).toBe("encryption");
   });
 });
 

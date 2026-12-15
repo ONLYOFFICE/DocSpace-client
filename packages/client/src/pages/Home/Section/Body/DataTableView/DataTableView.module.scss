@@ -1,0 +1,183 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+.table {
+  // The line Body draws where a row dragged while reordering will land. Body
+  // makes it 100vw wide, which the old list clipped; here it spans the rows
+  // and the section's gutters, as the old one showed, without overflowing.
+  :global(.indexing-separator) {
+    inset-inline: -20px;
+    width: auto !important;
+    background-color: var(--table-container-indexing-separator);
+  }
+}
+
+// The drag-and-drop wrapper of a row adds no box of its own.
+.dragAndDrop {
+  display: contents;
+}
+
+// The table draws the row's states; what is left is the content of a Files
+// row, as the old `StyledTable.module.scss` laid it out.
+.filesRow {
+  // Reordering a data room tints every row, a row under the pointer more; a
+  // moved row keeps the tint, past the table like a selected one.
+  &.isIndexEditingMode {
+    --data-table-row-background: var(
+      --files-section-table-view-row-index-update
+    );
+    --data-table-row-selected-background: var(
+      --files-section-table-view-row-index-update
+    );
+
+    &:hover {
+      --data-table-row-background: var(
+        --files-section-table-view-row-index-active
+      );
+      --data-table-row-selected-background: var(
+        --files-section-table-view-row-index-active
+      );
+    }
+  }
+
+  // While something is dragged, a folder's strip starts 20px into the
+  // gutter, not 24px, unless it is the one under the pointer, as the old
+  // rows' did.
+  &.isDragging:not(:hover) {
+    --data-table-row-bleed-start: 20px;
+  }
+
+  // A row the keyboard focused as a whole (useRowFocus): its first cell holds
+  // the focus, and the row's lines take the accent colour in place of a ring
+  // round that one cell. Raised like the caret, so no neighbour covers them.
+  &:has([data-row-focus]:focus-visible) {
+    z-index: 1;
+
+    &::before {
+      border-color: var(--accent-main);
+    }
+  }
+
+  [data-row-focus]:focus-visible {
+    outline: none;
+  }
+
+  // Selected rows are what a press here starts dragging.
+  &.canDrag :global(.table-container_cell) {
+    cursor:
+      url("/static/images/cursor.palm.react.svg") 8 0,
+      auto;
+  }
+
+  &.inProgress :global(.context-menu-container) {
+    pointer-events: none;
+  }
+
+  :global(.item-file-name) {
+    padding-block: 14px;
+    padding-inline: 0 8px;
+  }
+
+  :global(.item-file-name-index) {
+    text-decoration: none;
+  }
+
+  :global(.item-file-exst) {
+    color: var(--files-section-table-view-exst-color);
+  }
+
+  :global(.edit) svg:not(:root) {
+    width: 12px;
+    height: 12px;
+  }
+
+  :global(.no-extra-space) p {
+    margin-inline-end: 8px !important;
+  }
+
+  :global(.icon-with-index-column) {
+    width: 28px;
+    justify-content: flex-start;
+  }
+
+  // The arrows that move a row reach past their cell to the section's
+  // gutter; on a row under the pointer or a moved one, further still. The
+  // old cells were content-box, so the padding adds to the width.
+  :global(.index-buttons),
+  :global(.index-buttons-name) {
+    box-sizing: content-box;
+    width: calc(100% + 24px);
+  }
+
+  :global(.index-buttons) {
+    justify-content: space-between;
+  }
+
+  &.isIndexUpdated,
+  &.isIndexing:hover {
+    :global(.index-buttons),
+    :global(.index-buttons-name) {
+      padding-inline-end: 20px;
+    }
+
+    :global(.index-buttons-name) {
+      [dir="rtl"] & {
+        width: calc(100% + 44px) !important;
+        padding-inline-end: unset;
+
+        :global(.index-arrows-container) {
+          padding-inline-end: 20px;
+        }
+      }
+    }
+  }
+}
+
+// The icon that turns into the row's checkbox, then the name 8px on, as the
+// old 40px element wrapper placed it.
+.selection {
+  margin-inline-end: 8px;
+}
+
+// After the order column the icon sits at the start of a narrower square,
+// and the checkbox 4px in, as the old ones did.
+.indexedSelection {
+  width: 28px;
+  justify-items: start;
+
+  label {
+    margin-inline-start: 4px;
+  }
+}

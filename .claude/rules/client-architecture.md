@@ -70,6 +70,15 @@ ui-kit's `styles/mixins/_direction.scss`; never hand-write `[dir="rtl"]`
 overrides. In SCSS, only `@onlyoffice/apps-ui-kit` and `@docspace/shared` prefixes
 resolve in `@use` (custom Sass importer).
 
+## Test ids — snake_case
+
+A `dataTestId` prop or `data-testid` attribute is snake_case:
+`profile_deep_link_choice`, `developer_tools_card_plugin_${key}`. A part that
+comes from data (a plugin key, an id) is appended as it is. The kebab-case ids
+still in the code are legacy: never copy their style into new code, and rename
+one only together with every E2E spec and unit test that queries it. No test
+checks the format.
+
 ## Where components come from
 
 UI primitives (Button, Text, toast, …) are in `@onlyoffice/apps-ui-kit/components`

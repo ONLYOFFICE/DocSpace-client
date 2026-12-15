@@ -42,7 +42,7 @@
  *
  * Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
  */
-export const PRIVATE_LINK_PAGE_PATH = "/share/private";
+export const PRIVATE_LINK_PAGE_PATH = "/share/encrypted";
 
 /**
  * Whether the path is the page of a visitor, with or without a closing
@@ -52,8 +52,9 @@ export const PRIVATE_LINK_PAGE_PATH = "/share/private";
  *
  * Spec: private-rooms/encryption-core, "The page of a visitor is one page with and without a closing slash"
  */
+// shortcut: `private` is the former path, redirected in 4.1; drop it with that redirect.
 export const isPrivateLinkPage = (pathname: string): boolean =>
-  /\/share\/private\/?$/.test(pathname);
+  /\/share\/(encrypted|private)\/?$/.test(pathname);
 
 export const getPrivateLinkPagePath = (
   key: string,

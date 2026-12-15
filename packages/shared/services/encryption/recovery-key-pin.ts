@@ -53,11 +53,16 @@ import {
 /** What the user said about the files made before the key: not asked yet, allowed, declined. */
 export type RecoveryKeyDecision = "none" | "allowed" | "declined";
 
+/** How the key came to be trusted: seen for the first time, or confirmed by the user with its fingerprint shown. */
+export type RecoveryKeyOrigin = "first-seen" | "confirmed";
+
 /** The recovery key a user trusts, as the user's own pin record holds it. */
 export type RecoveryKeyPin = {
   decision: RecoveryKeyDecision;
   /** The first-sight notice was shown for this key. */
   noticeShown: boolean;
+  /** A record of version 1 carries none and is read as "first-seen". */
+  origin: RecoveryKeyOrigin;
   /** Milliseconds since the epoch. */
   writtenAt: number;
   keyId: string;
@@ -65,22 +70,33 @@ export type RecoveryKeyPin = {
   publicKey: string;
 };
 
+/** A record to seal; without an origin it is sealed as "first-seen", the reading of a record of version 1. */
+export type RecoveryKeyPinInput = Omit<RecoveryKeyPin, "origin"> & {
+  origin?: RecoveryKeyOrigin;
+};
+
 /** The user who seals and opens their own record. */
 export type PinOwner = { userId: string; keyPair: IdentityKeyPair };
 
-const RECORD_VERSION = 0x01;
+const RECORD_VERSION = 0x02;
 const PIN_LABEL = "docspace-recovery-pin-v1";
 const DECISIONS: RecoveryKeyDecision[] = ["none", "allowed", "declined"];
+// Byte 0x00 is no origin: a record carrying it counts as no record.
+const ORIGINS: (RecoveryKeyOrigin | undefined)[] = [undefined, "first-seen", "confirmed"];
 const PUBLIC_KEY_SIZE = 32;
 const PIN_KEY_SIZE = 32;
 
-export const PIN_RECORD_SIZE = 59;
+export const PIN_RECORD_SIZE = 61;
+const PIN_RECORD_V1_SIZE = 59;
 const BLOB_SIZE = 102;
-export const PIN_VALUE_SIZE =
-  BLOB_SIZE + AES_GCM_IV_SIZE + PIN_RECORD_SIZE + AES_GCM_TAG_SIZE;
+const SEAL_OVERHEAD = BLOB_SIZE + AES_GCM_IV_SIZE + AES_GCM_TAG_SIZE;
+export const PIN_VALUE_SIZE = SEAL_OVERHEAD + PIN_RECORD_SIZE;
 
-/** The 59 clear bytes: version, decision, notice mark, time, key id, public key. */
-export function encodePinRecord(pin: RecoveryKeyPin): Uint8Array {
+/**
+ * The 61 clear bytes of version 2: version, decision, notice mark, origin,
+ * a reserved zero byte, time, key id, public key.
+ */
+export function encodePinRecord(pin: RecoveryKeyPinInput): Uint8Array {
   const publicKey = base64ToUint8Array(pin.publicKey);
   if (publicKey.byteLength !== PUBLIC_KEY_SIZE) {
     throw new RangeError("The public key of the recovery key must be 32 bytes");
@@ -90,6 +106,8 @@ export function encodePinRecord(pin: RecoveryKeyPin): Uint8Array {
       RECORD_VERSION,
       DECISIONS.indexOf(pin.decision),
       pin.noticeShown ? 0x01 : 0x00,
+      ORIGINS.indexOf(pin.origin ?? "first-seen"),
+      0x00,
     ]),
     uint64BE(pin.writtenAt),
     uuidToBytes(pin.keyId),
@@ -97,19 +115,22 @@ export function encodePinRecord(pin: RecoveryKeyPin): Uint8Array {
   );
 }
 
-/** The record of {@link encodePinRecord}, or null for any other bytes. */
+/** A record of version 2, or of version 1 read as "first-seen"; null for any other bytes. */
 export function decodePinRecord(record: Uint8Array): RecoveryKeyPin | null {
-  if (record.byteLength !== PIN_RECORD_SIZE || record[0] !== RECORD_VERSION) {
-    return null;
-  }
+  const v1 = record.byteLength === PIN_RECORD_V1_SIZE && record[0] === 0x01;
+  const v2 = record.byteLength === PIN_RECORD_SIZE && record[0] === RECORD_VERSION;
+  if (!v1 && !v2) return null;
   const decision = DECISIONS[record[1]];
-  if (!decision || record[2] > 0x01) return null;
+  const origin = v1 ? "first-seen" : ORIGINS[record[3]];
+  if (!decision || !origin || record[2] > 0x01) return null;
+  const at = v1 ? 3 : 5;
   return {
     decision,
     noticeShown: record[2] === 0x01,
-    writtenAt: readUint32BE(record, 3) * 0x1_0000_0000 + readUint32BE(record, 7),
-    keyId: bytesToUuid(record.slice(11, 27)),
-    publicKey: arrayBufferToBase64(record.slice(27, PIN_RECORD_SIZE)),
+    origin,
+    writtenAt: readUint32BE(record, at) * 0x1_0000_0000 + readUint32BE(record, at + 4),
+    keyId: bytesToUuid(record.slice(at + 8, at + 24)),
+    publicKey: arrayBufferToBase64(record.slice(at + 24, at + 56)),
   };
 }
 
@@ -118,13 +139,20 @@ const pinContext = (userId: string) => ({ label: PIN_LABEL, id: userId });
 /**
  * Seals the record to the user's own key: a fresh key wrapped to the user as a
  * version 2 blob, and the record encrypted under it with the blob as
- * additional data. Base64 of 189 bytes.
+ * additional data. Base64 of 191 bytes.
  */
-export async function sealRecoveryKeyPin(
-  pin: RecoveryKeyPin,
+export function sealRecoveryKeyPin(
+  pin: RecoveryKeyPinInput,
   owner: PinOwner,
 ): Promise<string> {
-  const record = encodePinRecord(pin);
+  return sealPinRecordBytes(encodePinRecord(pin), owner);
+}
+
+/** Seals clear record bytes as they are; the tests seal records of the earlier format with it. */
+export async function sealPinRecordBytes(
+  record: Uint8Array,
+  owner: PinOwner,
+): Promise<string> {
   const pinKey = getRandomBytes(PIN_KEY_SIZE);
   try {
     const blob = await wrapKeyForContext({
@@ -153,7 +181,12 @@ export async function openRecoveryKeyPin(
   let pinKey: Uint8Array | null = null;
   try {
     const bytes = base64ToUint8Array(value);
-    if (bytes.byteLength !== PIN_VALUE_SIZE) return null;
+    if (
+      bytes.byteLength !== PIN_VALUE_SIZE &&
+      bytes.byteLength !== SEAL_OVERHEAD + PIN_RECORD_V1_SIZE
+    ) {
+      return null;
+    }
     const blobBytes = bytes.slice(0, BLOB_SIZE);
     pinKey = await unwrapKeyForContext({
       wrapped: arrayBufferToBase64(blobBytes),

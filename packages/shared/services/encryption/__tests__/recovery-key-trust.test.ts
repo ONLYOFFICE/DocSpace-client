@@ -99,6 +99,7 @@ describe("The table of the trust decision", () => {
   const recordOf = (key: SeenRecoveryKey, writtenAt = 2000): RecoveryKeyPin => ({
     decision: "allowed",
     noticeShown: true,
+    origin: "first-seen",
     writtenAt,
     keyId: key.id,
     publicKey: key.publicKey,

@@ -64,7 +64,7 @@
 
 ## 5. E2E
 
-- [ ] 5.1 Add `packages/client/__tests__/template-gallery.spec.ts`: settings mock with a `formGallery.domain`, a
+- [x] 5.1 Add `packages/client/__tests__/template-gallery.spec.ts`: settings mock with a `formGallery.domain`, a
   `page.route` stub page at that address that posts `ready` and `openTemplate`, and cases for a folder pick (name
   dialog, `createFile` with `formId`), a Forms-section PDF pick (form space dialog, no file created), a
   Forms-section spreadsheet pick (toast), a message from another origin (ignored), an availability `false` (error

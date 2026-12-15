@@ -55,6 +55,18 @@ export class OrganizationKeyNotTrustedError extends AuthenticationError {
 }
 
 let settingsKeyId: string | null = null;
+let issuedListener: ((fileId: number) => void) | null = null;
+
+export function onIssuedFileOpened(listener: (fileId: number) => void) {
+  issuedListener = listener;
+  return () => {
+    if (issuedListener === listener) issuedListener = null;
+  };
+}
+
+export function noteIssuedFile(fileId: number) {
+  issuedListener?.(fileId);
+}
 
 export function noteRecoveryKeyOfSettings(id: string | null) {
   settingsKeyId = id;

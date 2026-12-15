@@ -46,6 +46,7 @@ import {
   NoAccessError,
 } from "./errors";
 import {
+  noteIssuedFile,
   OrganizationKeyNotTrustedError,
   organizationKeysOf,
 } from "./recovery-key-sender";
@@ -139,8 +140,9 @@ export async function unwrapDekForCurrentUser(params: {
   const organizationKeys = await organizationKeysOf(tofu, senderUserId);
   if (organizationKeys) {
     for (const publicKey of organizationKeys) {
+      let dek: Uint8Array;
       try {
-        return await unwrapDEK({
+        dek = await unwrapDEK({
           wrapped: myEntry.privateKeyEnc,
           recipientPrivateKey: currentIdentity.privateKey,
           recipientUserId: currentUserId,
@@ -149,8 +151,10 @@ export async function unwrapDekForCurrentUser(params: {
           fileId,
         });
       } catch {
-        // The next pinned key, if any.
+        continue;
       }
+      noteIssuedFile(fileId);
+      return dek;
     }
     throw new OrganizationKeyNotTrustedError();
   }

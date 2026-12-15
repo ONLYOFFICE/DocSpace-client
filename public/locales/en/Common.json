@@ -1872,6 +1872,8 @@
   "OrConnectDocs": "<1>or connect {{docsName}}</1> to your existing platform",
   "orContinueWith": "or continue with",
   "OrderSummary": "Order Summary",
+  "OrganizationAccessRestoredNotice_one": "Your organization returned your access to {{count}} file.",
+  "OrganizationAccessRestoredNotice_other": "Your organization returned your access to {{count}} files.",
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationFileTrustAccept": "Trust key",
   "OrganizationFileTrustText": "Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site.",

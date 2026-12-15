@@ -55,6 +55,7 @@ import {
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
 import { runRecoveryKeyPass } from "@docspace/shared/services/private-room/recovery-key-coverage";
+import { registerIssuedEntryRewriter } from "@docspace/shared/services/private-room/recovery-key-rewrite";
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
@@ -64,6 +65,11 @@ type RecoveryKeyTrustProps = {
   /** A page of the Private section is open: its list, its archive or a private room. */
   isPrivateSection?: boolean;
   /** The panel of operations, as the re-wrap for invited members uses it. */
+  getUserEncryptionKeys?: () => {
+    publicKey: string | null;
+    userId: string | null;
+    publicKeyId: string | null;
+  };
   setSecondaryProgressBarData?: (data: {
     operation: string;
     operationId: string;
@@ -82,6 +88,7 @@ export const RecoveryKeyTrust = ({
   userId,
   refreshRecoveryKey,
   isPrivateSection,
+  getUserEncryptionKeys,
   setSecondaryProgressBarData,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
@@ -169,6 +176,24 @@ export const RecoveryKeyTrust = ({
       );
     });
   }, [userId]);
+  // Spec: private-rooms/key-management, "Returned access is announced once"
+  const ownKeysRef = useRef(getUserEncryptionKeys);
+  ownKeysRef.current = getUserEncryptionKeys;
+  const hasRecoveryKey = !!activeRecoveryKey;
+  useEffect(() => {
+    if (!hasRecoveryKey) return undefined;
+    return registerIssuedEntryRewriter({
+      ownKey: () => {
+        const own = ownKeysRef.current?.();
+        return own?.userId && own.publicKey && own.publicKeyId
+          ? { userId: own.userId, publicKey: own.publicKey, publicKeyId: own.publicKeyId }
+          : null;
+      },
+      onRestored: (count) =>
+        toastr.info(t("Common:OrganizationAccessRestoredNotice", { count })),
+    });
+  }, [hasRecoveryKey, t]);
+
   const settleIssued = (trusted: boolean) => {
     issued?.(trusted);
     setIssued(null);
@@ -277,6 +302,7 @@ export default inject<TStore>(
     refreshRecoveryKey: filesSettingsStore.refreshRecoveryKey,
     setSecondaryProgressBarData:
       uploadDataStore?.secondaryProgressDataStore?.setSecondaryProgressBarData,
+    getUserEncryptionKeys: uploadDataStore?.getUserEncryptionKeys,
     userId: userStore.user?.id ? String(userStore.user.id) : undefined,
     // The section's address, read again whenever the open folder changes.
     isPrivateSection:

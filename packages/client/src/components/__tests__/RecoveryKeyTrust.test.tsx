@@ -31,8 +31,13 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     ready: true,
     i18n: { language: "en" },
-    t: (key: string, options?: { fingerprint?: string; sectionName?: string }) =>
-      options?.fingerprint
+    t: (
+      key: string,
+      options?: { fingerprint?: string; sectionName?: string; count?: number },
+    ) =>
+      options?.count !== undefined
+        ? `${key} ${options.count}`
+        : options?.fingerprint
         ? `${key} ${options.fingerprint}`
         : options?.sectionName
           ? `${key} ${options.sectionName}`
@@ -45,6 +50,22 @@ const pass = vi.hoisted(() => ({
 }));
 vi.mock("@docspace/shared/services/private-room/recovery-key-coverage", () => ({
   runRecoveryKeyPass: pass.run,
+}));
+const rewriter = vi.hoisted(() => ({
+  register: vi.fn(
+    (_params: {
+      ownKey: () => unknown;
+      onRestored: (count: number) => void;
+    }) => vi.fn(),
+  ),
+}));
+vi.mock("@docspace/shared/services/private-room/recovery-key-rewrite", () => ({
+  registerIssuedEntryRewriter: rewriter.register,
+}));
+const socket = vi.hoisted(() => ({ on: vi.fn(), off: vi.fn(), emit: vi.fn() }));
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  default: socket,
 }));
 // The dialog names no user: nothing of the people API is called.
 const people = vi.hoisted(() => ({ getUserById: vi.fn(), getUser: vi.fn() }));
@@ -678,5 +699,78 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     encryption.isKeyChangePending = false;
     view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
     await waitFor(() => expect(dialogs()).toHaveLength(1));
+  });
+});
+
+describe("Returned access is announced once", () => {
+  const OWN = { userId: USER_ID, publicKey: "own-public", publicKeyId: "own-key-id" };
+  const renderWithRewriter = () =>
+    render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={KEY}
+        userId={USER_ID}
+        getUserEncryptionKeys={() => OWN}
+      />,
+    );
+  const restored = (count: number) =>
+    act(() => rewriter.register.mock.lastCall![0].onRestored(count));
+  const accessNotices = () =>
+    notices().filter((text) => String(text).startsWith("Common:OrganizationAccessRestoredNotice"));
+
+  it("Files returned and opened", async () => {
+    renderWithRewriter();
+    await waitFor(() => expect(rewriter.register).toHaveBeenCalledTimes(1));
+    expect(rewriter.register.mock.lastCall![0].ownKey()).toEqual(OWN);
+
+    restored(3);
+
+    expect(accessNotices()).toEqual(["Common:OrganizationAccessRestoredNotice 3"]);
+  });
+
+  it("Page opened again", async () => {
+    const first = renderWithRewriter();
+    restored(3);
+    first.unmount();
+    vi.mocked(toastr.info).mockClear();
+
+    renderWithRewriter();
+    await waitFor(() => expect(rewriter.register).toHaveBeenCalledTimes(2));
+
+    expect(accessNotices()).toEqual([]);
+  });
+
+  it("Second recovery", async () => {
+    renderWithRewriter();
+
+    restored(3);
+    restored(2);
+
+    expect(accessNotices()).toEqual([
+      "Common:OrganizationAccessRestoredNotice 3",
+      "Common:OrganizationAccessRestoredNotice 2",
+    ]);
+  });
+
+  it("Entries that could not be replaced", async () => {
+    renderWithRewriter();
+    await waitFor(() => expect(rewriter.register).toHaveBeenCalled());
+
+    expect(accessNotices()).toEqual([]);
+  });
+
+  it("Recovery ends while the user's page is open", async () => {
+    renderWithRewriter();
+    await waitFor(() => expect(rewriter.register).toHaveBeenCalled());
+
+    expect(socket.on.mock.calls.map(([event]) => event)).toEqual([
+      "s:change-recovery-key-pin",
+    ]);
+    expect(accessNotices()).toEqual([]);
+  });
+
+  it("registers no rewriter on a portal without a recovery key", () => {
+    render(<RecoveryKeyTrust activeRecoveryKey={null} userId={USER_ID} />);
+
+    expect(rewriter.register).not.toHaveBeenCalled();
   });
 });

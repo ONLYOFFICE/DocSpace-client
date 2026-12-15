@@ -26,7 +26,7 @@
 - [x] 2.3 Wire the parsed `openTemplate` to the store pick and `onCreateTemplate`; in a forms-only gallery a
   non-PDF `ext` shows a toast with the new key `FormGallery:OnlyPdfFormTemplates` and keeps the gallery open;
   verify with unit tests for a folder pick, a Forms-section PDF pick and a Forms-section spreadsheet pick.
-- [ ] 2.4 Add `FormGallery:OnlyPdfFormTemplates` to the `en` locale only, run the `translate-comments` skill for its
+- [x] 2.4 Add `FormGallery:OnlyPdfFormTemplates` to the `en` locale only, run the `translate-comments` skill for its
   `.meta` comment (ask before translating it into other languages), and verify with
   `cd common/tests && npx vitest run test/locales.test.js`.
 

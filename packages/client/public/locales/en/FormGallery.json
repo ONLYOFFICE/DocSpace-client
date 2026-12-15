@@ -4,6 +4,7 @@
   "ErrorViewDescription": "Please try again later",
   "ErrorViewDescriptionNetworkError": "It seems there is no Internet connection",
   "ErrorViewHeader": "Gallery is temporarily unavailable",
+  "OnlyPdfFormTemplates": "Only PDF form templates can be used here",
   "Purpose": "Purpose",
   "SelectTemplate": "Select Template",
   "SubmitToGalleryDialogMainInfo": "Submit your template to the public gallery to let others use it in their work. Once the template passes moderation, you will be notified and rewarded for your contribution.",

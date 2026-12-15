@@ -1,0 +1,314 @@
+// (c) Copyright Ascensio System SIA 2009-2026
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { IDBFactory } from "fake-indexeddb";
+
+import { persistDeviceUnlock } from "../../encryption/device-unlock-store";
+import { generateDEK } from "../../encryption/file-keys";
+import { wrapDekForRecoveryKey } from "../../encryption/hpke";
+import { generateIdentityKeyPair } from "../../encryption/identity";
+import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
+import { openRecoverySession } from "../../encryption/recovery-session";
+import { unwrapDekForCurrentUser } from "../../encryption/room-file-access";
+import { getTofuStore, resetTofuStores } from "../../encryption/tofu-store";
+import type { IdentityKeyPair } from "../../encryption/types";
+import { arrayBufferToBase64 } from "../../encryption/utils";
+import { mockIDB, resetMockIDB } from "./_helpers/mock-idb";
+
+const server = vi.hoisted(() => ({
+  rooms: new Map<number, Map<number, string>>(),
+  stored: new Map<number, string>(),
+  answer409: false,
+  requests: [] as string[],
+}));
+
+vi.mock("../../../api/privacy", () => ({
+  getRecoveryRooms: async (_userId: string, startIndex: number, count: number) => {
+    server.requests.push("rooms");
+    const rooms = Array.from(server.rooms)
+      .filter(([, files]) => files.size > 0)
+      .map(([roomId, files]) => ({
+        roomId,
+        title: `Room ${roomId}`,
+        filesToRecover: files.size,
+        recoverableFiles: files.size,
+      }));
+    return { rooms: rooms.slice(startIndex, startIndex + count) };
+  },
+  getRecoveryFiles: async (
+    _userId: string,
+    roomId: number,
+    afterFileId: number,
+    count: number,
+  ) => {
+    server.requests.push(`files ${roomId} ${afterFileId}`);
+    const ids = Array.from(server.rooms.get(roomId)!.keys())
+      .filter((id) => id > afterFileId)
+      .sort((a, b) => a - b);
+    return { fileIds: ids.slice(0, count), hasMore: ids.length > count };
+  },
+  getRecoveryWraps: async (_userId: string, roomId: number, fileIds: number[]) => {
+    server.requests.push(`wraps ${roomId} ${fileIds.length}`);
+    const files = server.rooms.get(roomId)!;
+    return fileIds
+      .filter((id) => files.has(id))
+      .map((fileId) => ({ fileId, privateKeyEnc: files.get(fileId)! }));
+  },
+  setRecoveryAccess: async (
+    _userId: string,
+    roomId: number,
+    items: { fileId: number; privateKeyEnc: string }[],
+  ) => {
+    server.requests.push(`access ${roomId} ${items.length}`);
+    return items.map((item) => {
+      if (server.answer409)
+        return { fileId: item.fileId, error: { statusCode: 409, message: "" } };
+      server.rooms.get(roomId)!.delete(item.fileId);
+      server.stored.set(item.fileId, item.privateKeyEnc);
+      return { fileId: item.fileId };
+    });
+  },
+}));
+
+import { restoreUserAccess } from "../recovery-key-restore";
+
+// The 0x7f entry of trezor/python-mnemonic vectors.json; design.md of stage 1, decision 3, records its public key.
+const KEY_WORDS =
+  "legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth title";
+const PUBLIC_KEY = arrayBufferToBase64(
+  new Uint8Array(
+    "71b695224c645ca02105db6fb8d1e382b2fc0c12763c0909366045f432e5e314"
+      .match(/../g)!
+      .map((byte) => Number.parseInt(byte, 16)),
+  ),
+);
+const KEY_ID = "44444444-4444-4444-8444-444444444444";
+const PUBLISHED = { id: KEY_ID, publicKey: PUBLIC_KEY };
+const USER_ID = "11111111-1111-4111-8111-111111111111";
+const USER_KEY_ID = "77777777-7777-4777-8777-777777777777";
+const pub = (pair: IdentityKeyPair) => arrayBufferToBase64(pair.publicKey);
+
+let user: IdentityKeyPair;
+const deks = new Map<number, Uint8Array>();
+
+const addFiles = async (roomId: number, fileIds: number[], makerUserId = USER_ID) => {
+  const files = server.rooms.get(roomId) ?? new Map<number, string>();
+  server.rooms.set(roomId, files);
+  for (const fileId of fileIds) {
+    const dek = generateDEK();
+    deks.set(fileId, dek.slice());
+    files.set(
+      fileId,
+      await wrapDekForRecoveryKey({
+        dek,
+        makerUserId,
+        recoveryPublicKey: new Uint8Array(
+          Buffer.from(PUBLIC_KEY, "base64"),
+        ),
+        recoveryKeyId: KEY_ID,
+        fileId,
+      }),
+    );
+  }
+};
+
+const restore = async (userKey = { id: USER_KEY_ID, publicKey: pub(user) }) => {
+  const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+  const rooms = await restoreUserAccess({ session, userId: USER_ID, userKey });
+  session.close();
+  return rooms;
+};
+
+const range = (from: number, count: number) =>
+  Array.from({ length: count }, (_, i) => from + i);
+
+beforeEach(async () => {
+  user = await generateIdentityKeyPair();
+  server.rooms.clear();
+  server.stored.clear();
+  server.answer409 = false;
+  server.requests.length = 0;
+  deks.clear();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("Access is returned to a user from the organization's entries", () => {
+  it("Files returned", async () => {
+    resetMockIDB();
+    vi.stubGlobal("indexedDB", mockIDB);
+    resetTofuStores();
+    await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, PUBLIC_KEY);
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID });
+    await addFiles(1, range(1, 201));
+    await addFiles(2, [500]);
+
+    const rooms = await restore();
+
+    expect(rooms.map(({ roomId, returned, notReturned }) => [roomId, returned, notReturned])).toEqual([
+      [1, 201, 0],
+      [2, 1, 0],
+    ]);
+    expect(server.requests).toEqual([
+      "rooms",
+      "files 1 0",
+      "wraps 1 200",
+      "access 1 200",
+      "wraps 1 1",
+      "access 1 1",
+      "files 2 0",
+      "wraps 2 1",
+      "access 2 1",
+    ]);
+    for (const fileId of [1, 201, 500]) {
+      const dek = await unwrapDekForCurrentUser({
+        fileKeys: [
+          { userId: USER_ID, publicKeyId: USER_KEY_ID, privateKeyEnc: server.stored.get(fileId)! },
+        ],
+        roomMemberKeys: [],
+        currentUserId: USER_ID,
+        currentIdentity: user,
+        fileId,
+      });
+      expect(dek).toEqual(deks.get(fileId));
+    }
+  });
+
+  it("File of an author who replaced the key", async () => {
+    await addFiles(1, [1], "22222222-2222-4222-8222-222222222222");
+
+    const [room] = await restore();
+
+    expect([room.returned, room.notReturned]).toEqual([1, 0]);
+    expect(server.stored.has(1)).toBe(true);
+  });
+
+  it("Interrupted recovery", async () => {
+    await addFiles(1, range(1, 250));
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    let batches = 0;
+    await restoreUserAccess({
+      session,
+      userId: USER_ID,
+      userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+      onProgress: () => {
+        batches += 1;
+        if (batches === 2) session.close();
+      },
+    });
+    expect(server.stored.size).toBe(200);
+    server.requests.length = 0;
+
+    const [room] = await restore();
+
+    expect([room.filesToRecover, room.returned]).toEqual([50, 50]);
+    expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 50", "access 1 50"]);
+  });
+
+  it("Entry that does not open", async () => {
+    await addFiles(1, [1, 2, 3]);
+    server.rooms.get(1)!.set(2, server.rooms.get(1)!.get(1)!);
+
+    const [room] = await restore();
+
+    expect([room.returned, room.notReturned]).toEqual([2, 1]);
+    expect(Array.from(server.stored.keys())).toEqual([1, 3]);
+  });
+
+  it("Wrap for the user's key fails", async () => {
+    await addFiles(1, [1, 2]);
+
+    const [room] = await restore({ id: USER_KEY_ID, publicKey: "AAAA" });
+
+    expect([room.returned, room.notReturned]).toEqual([0, 2]);
+    expect(server.requests.some((request) => request.startsWith("access"))).toBe(false);
+  });
+
+  it("Batch sent twice", async () => {
+    await addFiles(1, [1, 2]);
+    server.answer409 = true;
+
+    const [room] = await restore();
+
+    expect([room.returned, room.notReturned]).toEqual([2, 0]);
+  });
+
+  it("Nothing kept in the browser", async () => {
+    vi.stubGlobal("indexedDB", new IDBFactory());
+    const admin = await generateIdentityKeyPair();
+    expect(await persistDeviceUnlock(USER_ID, pub(admin), admin)).toBe(true);
+    await new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open("docspace-passkey-unlock", 1);
+      open.onupgradeneeded = () =>
+        open.result.createObjectStore("passkey_unlock", { keyPath: "userId" });
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const tx = open.result.transaction("passkey_unlock", "readwrite");
+        tx.objectStore("passkey_unlock").put({ userId: USER_ID, credentialId: "credential" });
+        tx.oncomplete = () => (open.result.close(), resolve());
+      };
+    });
+    await addFiles(1, [1, 2]);
+    const before = await snapshotStorage();
+    expect(before).toContain("docspace-device-unlock/");
+    expect(before).toContain("docspace-passkey-unlock/");
+
+    await restore();
+
+    const after = await snapshotStorage();
+    expect(after).toEqual(before);
+    for (const word of KEY_WORDS.split(" ")) expect(after).not.toContain(` ${word} `);
+  });
+});
+
+describe("A running recovery can be stopped", () => {
+  it("Stop makes no further request", async () => {
+    await addFiles(1, range(1, 250));
+    await addFiles(2, [500]);
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    let calls = 0;
+
+    await restoreUserAccess({
+      session,
+      userId: USER_ID,
+      userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+      onProgress: () => {
+        calls += 1;
+        if (calls === 2) session.close();
+      },
+    });
+
+    expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 200", "access 1 200"]);
+  });
+});
+
+const snapshotStorage = async () => {
+  const parts: string[] = [];
+  for (const { name } of await indexedDB.databases()) {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open(name!);
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    for (const store of Array.from(db.objectStoreNames)) {
+      const all = await new Promise<unknown[]>((resolve, reject) => {
+        const req = db.transaction(store).objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      parts.push(`${name}/${store}: ${JSON.stringify(all)}`);
+    }
+    db.close();
+  }
+  for (const storage of [localStorage, sessionStorage]) {
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i)!;
+      parts.push(`${key}=${storage.getItem(key)}`);
+    }
+  }
+  return ` ${parts.join(" ")} `;
+};

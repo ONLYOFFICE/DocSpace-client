@@ -43,11 +43,13 @@ import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-compon
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
+import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore, userStore } = useStores();
   const fingerprint = filesSettingsStore.activeRecoveryKey?.fingerprint;
+  const isRecoveryAdmin = !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
   const isOwner = !!userStore.user?.isOwner;
 
   return (
@@ -74,6 +76,9 @@ const OrganizationKey = () => {
           testId="organization_key_create"
           scale={false}
         />
+      ) : null}
+      {fingerprint && (isOwner || isRecoveryAdmin) ? (
+        <OrganizationKeyAdmins canEdit={isOwner} />
       ) : null}
     </div>
   );

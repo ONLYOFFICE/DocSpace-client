@@ -10,3 +10,28 @@
   letter-spacing: 0.5px;
   user-select: all;
 }
+
+.admins {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adminList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.adminNote {
+  color: var(--text-secondary);
+}

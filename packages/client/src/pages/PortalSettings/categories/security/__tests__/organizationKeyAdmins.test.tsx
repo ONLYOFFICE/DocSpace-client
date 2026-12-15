@@ -1,0 +1,114 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Provider } from "mobx-react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@docspace/shared/api/privacy", () => ({
+  getRecoveryKeyAdmins: vi.fn(),
+  setRecoveryKeyAdmins: vi.fn(),
+}));
+vi.mock("@docspace/shared/api/people", () => ({
+  getUserById: vi.fn(async (id: string) => ({ id, displayName: `Name of ${id}` })),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
+  Portal: ({ element }: { element: React.ReactNode }) => element,
+}));
+vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
+  default: ({ onSubmit }: { onSubmit: (items: { id: string }[]) => void }) => (
+    <button type="button" onClick={() => onSubmit([{ id: "admin-2" }])}>
+      pick admin-2
+    </button>
+  ),
+}));
+
+import {
+  getRecoveryKeyAdmins,
+  setRecoveryKeyAdmins,
+} from "@docspace/shared/api/privacy";
+
+import OrganizationKey from "../organization-key";
+
+const renderTab = ({
+  isOwner,
+  recoveryKey = true,
+  isRecoveryAdmin = false,
+}: {
+  isOwner: boolean;
+  recoveryKey?: boolean;
+  isRecoveryAdmin?: boolean;
+}) =>
+  render(
+    <Provider
+      userStore={{ user: { id: isOwner ? "owner" : "admin-1", isOwner, isAdmin: true } }}
+      filesSettingsStore={{
+        recoveryKey: recoveryKey ? { isRecoveryAdmin } : undefined,
+        activeRecoveryKey: recoveryKey
+          ? { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" }
+          : null,
+      }}
+    >
+      <OrganizationKey />
+    </Provider>,
+  );
+
+beforeEach(() => {
+  vi.mocked(getRecoveryKeyAdmins).mockResolvedValue({
+    ownerId: "owner",
+    userIds: ["admin-1"],
+  });
+});
+
+describe("The tab shows the fingerprint and the recovery administrators", () => {
+  it("Owner adds an administrator", async () => {
+    const user = userEvent.setup();
+    vi.mocked(setRecoveryKeyAdmins).mockResolvedValue({
+      ownerId: "owner",
+      userIds: ["admin-1", "admin-2"],
+    });
+    renderTab({ isOwner: true });
+
+    await user.click(await screen.findByRole("button", { name: "Common:AddButton" }));
+    await user.click(screen.getByRole("button", { name: "pick admin-2" }));
+
+    expect(setRecoveryKeyAdmins).toHaveBeenCalledWith(["admin-1", "admin-2"]);
+    expect(await screen.findByText("Name of admin-2")).toBeInTheDocument();
+  });
+
+  it("Owner cannot be removed", async () => {
+    renderTab({ isOwner: true });
+
+    const owner = await screen.findByTestId("organization_key_admin_owner");
+    await waitFor(() => expect(owner).toHaveTextContent("Name of owner"));
+    expect(owner).toHaveTextContent("Common:OrganizationKeyAdminsOwner");
+    expect(within(owner).queryByRole("button")).toBeNull();
+    expect(
+      within(screen.getByTestId("organization_key_admin")).getByRole("button", {
+        name: "Common:Remove",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("Recovery administrator", async () => {
+    renderTab({ isOwner: false, isRecoveryAdmin: true });
+
+    const list = await screen.findByTestId("organization_key_admins");
+    expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
+    expect(within(list).queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("Administrator outside the list", () => {
+    renderTab({ isOwner: false });
+
+    expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
+    expect(screen.queryByTestId("organization_key_admins")).toBeNull();
+    expect(getRecoveryKeyAdmins).not.toHaveBeenCalled();
+  });
+
+  it("Before a key exists", () => {
+    renderTab({ isOwner: true, recoveryKey: false });
+
+    expect(screen.queryByTestId("organization_key_admins")).toBeNull();
+    expect(getRecoveryKeyAdmins).not.toHaveBeenCalled();
+  });
+});

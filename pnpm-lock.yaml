@@ -305,7 +305,6 @@ overrides:
   fast-uri@^3: ^3.1.9
   '@babel/core': '>=7.29.6 <8'
   sharp: 0.35.5
-  react-router: 8.5.1
   smol-toml: ^1.7.1
   fflate: ^0.8.3
   compression: ^1.8.2
@@ -3712,7 +3711,7 @@ packages:
         optional: true
 
   '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz':
-    resolution: {integrity: sha512-E2j1NVTej7NlMex8awWf+m9rVkQRL2PywrrLymITw/jAasN/D2RQustU9FXhsxUkl7gD0c2wtnCXD6XhQbIW9A==, tarball: file:onlyoffice-apps-ui-kit.tgz}
+    resolution: {integrity: sha512-sucK5MQqoOZnNkxgNj1LfHl8SJh7wo9U/cj3857mVsv/+9a2Ayikh+V/iwOeKpCskupNN7SJ0jRf2nzysVgNAw==, tarball: file:onlyoffice-apps-ui-kit.tgz}
     version: 4.1.0
     engines: {node: '>=22'}
     peerDependencies:

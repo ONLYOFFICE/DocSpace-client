@@ -302,8 +302,8 @@ plan with its previous size.
 ### Requirement: Usage and invoices
 
 Usage SHALL break the spend down by service for a chosen period, by service or by month, order a report for it, and
-lead from each row to the page it is billed from. Invoices SHALL list the completed top-ups of the last four weeks
-with their type and a View invoice link opening the provider's page in a new tab, filterable by type.
+lead from each row to the page it is billed from. Invoices SHALL list the completed top-ups of the last six
+months with their type and a View invoice link opening the provider's page in a new tab, filterable by type.
 
 #### Scenario: Period without spend
 

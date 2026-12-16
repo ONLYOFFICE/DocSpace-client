@@ -1034,7 +1034,8 @@ export const recoveryKeyHandlers = (
      * [RecoveryWrapDto { fileId, privateKeyEnc }] ascending by id, for the
      * named files that need recovery and have an entry of the recovery key,
      * any other id left out. A request that gives one is kept in `getAudit`
-     * as RecoveryKeyWrapsIssued.
+     * as RecoveryKeyWrapsIssued with the ids given (RecordRecovery, ../server
+     * at ff460a46cc).
      */
     http.post(`${usersUrl}/rooms/:roomId/wraps`, async ({ request, params }) => {
       const body = (await readBody(request)) as { fileIds?: unknown } | null;
@@ -1106,7 +1107,8 @@ export const recoveryKeyHandlers = (
      * empty or too long `privateKeyEnc`, 500 for a store that failed
      * (`setStoreFailure` of the files mock); the other items are stored as the
      * user's entries. A request that stores one is kept in `getAudit` as
-     * RecoveryKeyAccessRestored; no socket event is sent. The messages are
+     * RecoveryKeyAccessRestored with the ids stored (RecordRecovery, ../server
+     * at ff460a46cc); no socket event is sent. The messages are
      * the mock's.
      */
     http.put(`${usersUrl}/rooms/:roomId/access`, async ({ request, params }) => {

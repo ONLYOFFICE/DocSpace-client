@@ -1469,7 +1469,7 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
   });
 });
 
-describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFiles, GetRecoveryWraps, GetRecoveryUserKeys, SetRecoveryAccess, ../server at bc77e10062)", () => {
+describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFiles, GetRecoveryWraps, GetRecoveryUserKeys, SetRecoveryAccess, ../server at 2117c805ce to ae9cd6ceab)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const USER_URL = `${KEY_URL}/users/${BOB}`;
   const ROOM_URL = `${USER_URL}/rooms/${FILES_ROOM_ID}`;
@@ -1578,7 +1578,7 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
   it("Entries given", async () => {
     await withUser();
 
-    const { status, body } = await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [1, 2, 5] });
+    const { status, body } = await call(`${ROOM_URL}/wraps`, "POST", { fileIds: [5, 2, 1] });
 
     expect(status).toBe(200);
     expect(body.response).toEqual([
@@ -1614,6 +1614,35 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
     expect((await call(`${ROOM_URL}/wraps`, "POST", { fileIds: ids })).status).toBe(400);
     expect((await call(`${ROOM_URL}/wraps`, "POST", { fileIds: ["1"] })).status).toBe(400);
     expect(recoveryHandle.current!.getAudit()).toEqual([]);
+  });
+
+  it("An id named twice counts once (RecoveryKeyManager.MaxWraps, ../server at 90c9163a0a)", async () => {
+    await withUser();
+
+    const { status } = await call(`${ROOM_URL}/wraps`, "POST", {
+      fileIds: Array.from({ length: 201 }, () => 1),
+    });
+
+    expect(status).toBe(200);
+  });
+
+  it("The room is checked before the body (GetRecoveryWrapsAsync at 90c9163a0a, SetRecoveryAccessAsync at ae9cd6ceab)", async () => {
+    await withUser();
+    const absent = `${USER_URL}/rooms/9999`;
+    const ids = Array.from({ length: 201 }, (_, i) => i + 1);
+
+    expect((await call(`${absent}/wraps`, "POST", { fileIds: ids })).status).toBe(404);
+    expect((await call(`${absent}/wraps`, "POST", {})).status).toBe(404);
+    expect(
+      (await call(`${absent}/access`, "PUT", [
+        { fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "x" },
+        { fileId: 1, publicKeyId: NEW_KEY, privateKeyEnc: "x" },
+      ])).status,
+    ).toBe(404);
+    expect((await call(`${absent}/wraps`, "POST", { fileIds: ["1"] })).status).toBe(400);
+    expect(
+      (await call(`${absent}/access`, "PUT", [{ fileId: 1, publicKeyId: "not-a-guid" }])).status,
+    ).toBe(400);
   });
 
   it("Audit", async () => {

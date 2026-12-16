@@ -731,11 +731,12 @@ export const recoveryKeyHandlers = (
   const url = `${BASE_URL}:${port}/${API_PREFIX}/privacyroom/recoveryKey`;
 
   /**
-   * The checks the routes under `recoveryKey/users` share, in the mock's
-   * order: 403 on SaaS and for a caller who is no recovery administrator,
-   * then 404 with the private rooms app off, without an active key and for a
-   * user who is not active (the doc comments of the five actions,
-   * ../server at bc77e10062). Null when they pass.
+   * RecoveryKeyManager.DemandRecoveryAsync (../server at 2117c805ce), the
+   * checks the routes under `recoveryKey/users` share: 403 on SaaS and for a
+   * caller who is no recovery administrator, then 404 with the private rooms
+   * app off, without an active key and for a user who is not active. A user
+   * the portal does not know is 404 on the server; the mock knows no such
+   * user. Null when they pass.
    */
   const usersRefusal = (userId: string) => {
     if (opts.isSaas || !isRecoveryAdmin()) {
@@ -753,7 +754,8 @@ export const recoveryKeyHandlers = (
   const keyIdsOf = (userId: string) =>
     (userKeys.get(userId.toLowerCase()) ?? []).map((pair) => pair.id);
   /**
-   * The room checks of GetRecoveryFiles, which the wraps and the write share:
+   * The room checks of DemandRecoveryAsync with a room, which the files, the
+   * wraps and the write share:
    * 404 for a room the port does not serve, 400 for one that is not private,
    * 403 for an archived room or one the user cannot read.
    */
@@ -955,9 +957,10 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryRooms
-     * (HttpGet "recoveryKey/users/{userId}/rooms", GetRecoveryRoomsRequestDto,
-     * ../server at bc77e10062): `startIndex` from 0 and `count` from 1 to 100
+     * Mirrors PrivacyRoomController.GetRecoveryRooms ->
+     * RecoveryKeyManager.GetRecoveryRoomsAsync (HttpGet
+     * "recoveryKey/users/{userId}/rooms", GetRecoveryRoomsRequestDto,
+     * ../server at b68c4fda6b): `startIndex` from 0 and `count` from 1 to 100
      * (100 when left out), else 400 from the model validation; then the
      * shared checks; otherwise RecoveryRoomsDto { rooms } of the private
      * rooms on the port that are not archived, the user can read and have
@@ -991,9 +994,10 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryFiles
-     * (HttpGet "recoveryKey/users/{userId}/rooms/{roomId}/files",
-     * GetRecoveryFilesRequestDto, ../server at bc77e10062): `afterFileId`
+     * Mirrors PrivacyRoomController.GetRecoveryFiles ->
+     * RecoveryKeyManager.GetRecoveryFilesAsync (HttpGet
+     * "recoveryKey/users/{userId}/rooms/{roomId}/files",
+     * GetRecoveryFilesRequestDto, ../server at b68c4fda6b): `afterFileId`
      * from 0 and `count` from 1 to 1000 (1000 when left out), else 400 from
      * the model validation; then the shared checks and the room checks;
      * otherwise RecoveryFilesDto { fileIds, hasMore } of the files to recover
@@ -1021,38 +1025,39 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryWraps
-     * (HttpPost "recoveryKey/users/{userId}/rooms/{roomId}/wraps",
-     * GetRecoveryWrapsRequestDto.MaxCount, ../server at bc77e10062): the
-     * shared checks, 400 for a missing `fileIds`, more than 200 ids or an id
-     * that is not a number, then the room checks; otherwise
-     * [RecoveryWrapDto { fileId, privateKeyEnc }] for the named files that
-     * need recovery and have an entry of the recovery key, an id named twice
-     * once, any other id left out. Only the entry of the recovery key is
-     * given. A request that gives one is kept in `getAudit` as
-     * RecoveryKeyWrapsIssued. The order of the body check is the mock's.
+     * Mirrors PrivacyRoomController.GetRecoveryWraps ->
+     * RecoveryKeyManager.GetRecoveryWrapsAsync (HttpPost
+     * "recoveryKey/users/{userId}/rooms/{roomId}/wraps", ../server at
+     * 90c9163a0a): 400 from the model binding for an id that is not a number;
+     * then the shared checks and the room checks; then 400 for a missing
+     * `fileIds` or more than MaxWraps (200) different ids; otherwise
+     * [RecoveryWrapDto { fileId, privateKeyEnc }] ascending by id, for the
+     * named files that need recovery and have an entry of the recovery key,
+     * any other id left out. A request that gives one is kept in `getAudit`
+     * as RecoveryKeyWrapsIssued.
      */
     http.post(`${usersUrl}/rooms/:roomId/wraps`, async ({ request, params }) => {
       const body = (await readBody(request)) as { fileIds?: unknown } | null;
       requests.push({ method: "POST", url: new URL(request.url).pathname, body });
+      const ids = body?.fileIds;
+      if (
+        Array.isArray(ids) &&
+        ids.some((id) => typeof id !== "number" || !Number.isInteger(id))
+      ) {
+        return validationProblem({ fileIds: ["The value is not valid."] });
+      }
       const userId = String(params.userId);
       const refused = usersRefusal(userId);
       if (refused) return refused;
-      const ids = body?.fileIds;
-      if (
-        !Array.isArray(ids) ||
-        ids.length > 200 ||
-        ids.some((id) => typeof id !== "number" || !Number.isInteger(id))
-      ) {
-        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
-      }
       const roomId = Number(params.roomId);
       const found = roomOf(userId, roomId);
       if (found.refusal) return found.refusal;
-      const named = Array.from(new Set(ids as number[]));
-      const wraps = named
-        .map((fileId) => found.recovery.files.find((f) => f.fileId === fileId))
-        .filter((f): f is { fileId: number; wrap: string } => !!f && f.wrap !== null)
+      const named = Array.isArray(ids) ? Array.from(new Set(ids as number[])) : null;
+      if (!named || named.length > 200) {
+        return errorResponse(400, "At most 200 files are taken in one call");
+      }
+      const wraps = found.recovery.files
+        .filter((f): f is { fileId: number; wrap: string } => f.wrap !== null && named.indexOf(f.fileId) !== -1)
         .map((f) => ({ fileId: f.fileId, privateKeyEnc: f.wrap }));
       if (wraps.length > 0) {
         audit.push({
@@ -1066,11 +1071,12 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryUserKeys
-     * (HttpGet "recoveryKey/users/{userId}/keys", ../server at bc77e10062):
-     * the shared checks; otherwise [RecoveryUserKeyDto { id, publicKey }] of
-     * the pairs the user holds now, an empty list for none. The server states
-     * no order; the mock keeps the order they were given in.
+     * Mirrors PrivacyRoomController.GetRecoveryUserKeys ->
+     * RecoveryKeyManager.GetRecoveryUserKeysAsync (HttpGet
+     * "recoveryKey/users/{userId}/keys", ../server at 90c9163a0a): the shared
+     * checks; otherwise [RecoveryUserKeyDto { id, publicKey }] of the pairs
+     * the user holds now, in the order they are stored, an empty list for
+     * none.
      */
     http.get(`${usersUrl}/keys`, ({ request, params }) => {
       requests.push({ method: "GET", url: new URL(request.url).pathname });
@@ -1086,44 +1092,60 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.SetRecoveryAccess
-     * (HttpPut "recoveryKey/users/{userId}/rooms/{roomId}/access",
-     * SetRecoveryAccessRequestDto.MaxCount, ../server at bc77e10062): the
-     * shared checks, 400 and nothing stored for a body that is no list, more
-     * than 200 items, a `fileId` that is not a number or one named twice,
-     * then the room checks; otherwise [RecoveryAccessWrittenDto { fileId,
+     * Mirrors PrivacyRoomController.SetRecoveryAccess ->
+     * RecoveryKeyManager.SetRecoveryAccessAsync (HttpPut
+     * "recoveryKey/users/{userId}/rooms/{roomId}/access", ../server at
+     * ae9cd6ceab): 400 from the model binding for a body that is no list, a
+     * `fileId` that is not a number or a `publicKeyId` that is not a GUID;
+     * then the shared checks and the room checks; then 400 and nothing stored
+     * for no list, more than RecoveryWriteRule.MaxItems (200) items, an empty
+     * item or a file named twice; otherwise [RecoveryAccessWrittenDto { fileId,
      * error? }] in the order sent, `error` { statusCode, message } being 404
      * for no encrypted file of the room, 409 for a file that needs no
      * recovery, 400 for a `publicKeyId` the user does not hold now or an
      * empty or too long `privateKeyEnc`, 500 for a store that failed
      * (`setStoreFailure` of the files mock); the other items are stored as the
      * user's entries. A request that stores one is kept in `getAudit` as
-     * RecoveryKeyAccessRestored; no socket event is sent. The order of the
-     * body check and the messages are the mock's.
+     * RecoveryKeyAccessRestored; no socket event is sent. The messages are
+     * the mock's.
      */
     http.put(`${usersUrl}/rooms/:roomId/access`, async ({ request, params }) => {
       const body = (await readBody(request)) as unknown;
       requests.push({ method: "PUT", url: new URL(request.url).pathname, body });
-      const userId = String(params.userId);
-      const refused = usersRefusal(userId);
-      if (refused) return refused;
       const items = body as Array<{
         fileId?: unknown;
         publicKeyId?: unknown;
         privateKeyEnc?: unknown;
-      }>;
-      const fileIds = Array.isArray(items) ? items.map((item) => item?.fileId) : [];
+      } | null> | null;
+      if (
+        (items !== null && !Array.isArray(items)) ||
+        (Array.isArray(items) &&
+          items.some(
+            (item) =>
+              item != null &&
+              ((item.fileId !== undefined &&
+                (typeof item.fileId !== "number" || !Number.isInteger(item.fileId))) ||
+                (item.publicKeyId != null &&
+                  (typeof item.publicKeyId !== "string" || !GUID.test(item.publicKeyId)))),
+          ))
+      ) {
+        return validationProblem({ items: ["The value is not valid."] });
+      }
+      const userId = String(params.userId);
+      const refused = usersRefusal(userId);
+      if (refused) return refused;
+      const roomId = Number(params.roomId);
+      const found = roomOf(userId, roomId);
+      if (found.refusal) return found.refusal;
+      const fileIds = Array.isArray(items) ? items.map((item) => item?.fileId ?? (item ? 0 : null)) : [];
       if (
         !Array.isArray(items) ||
         items.length > 200 ||
-        fileIds.some((id) => typeof id !== "number" || !Number.isInteger(id)) ||
+        fileIds.some((id) => id === null) ||
         new Set(fileIds).size !== fileIds.length
       ) {
         return errorResponse(400, "Value does not fall within the expected range. (Parameter 'items')");
       }
-      const roomId = Number(params.roomId);
-      const found = roomOf(userId, roomId);
-      if (found.refusal) return found.refusal;
       const current = keyIdsOf(userId).map((id) => id.toLowerCase());
       const itemError = (statusCode: number, message: string) => ({
         error: { statusCode, message },
@@ -1133,8 +1155,9 @@ export const recoveryKeyHandlers = (
         .recovery(userId, [], key!.id)
         .files.map((f) => f.fileId);
       const stored: number[] = [];
-      const answer = items.map((item) => {
-        const fileId = item.fileId as number;
+      const answer = items.map((raw) => {
+        const item = raw!;
+        const fileId = (item.fileId as number | undefined) ?? 0;
         const needs = found.recovery.files.some((f) => f.fileId === fileId);
         const publicKeyId = typeof item.publicKeyId === "string" ? item.publicKeyId : "";
         const privateKeyEnc = typeof item.privateKeyEnc === "string" ? item.privateKeyEnc : "";

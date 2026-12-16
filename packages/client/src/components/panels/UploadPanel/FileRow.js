@@ -64,7 +64,6 @@ class FileRow extends Component {
 		super(props);
 
 		this.state = {
-			showPasswordInput: false,
 			password: "",
 			passwordValid: true,
 			showFinalProgress: false,
@@ -98,14 +97,10 @@ class FileRow extends Component {
 	}
 
 	onTextClick = () => {
-		const { showPasswordInput } = this.state;
-		const { updateRowsHeight, index } = this.props;
+		const { togglePasswordInput, showPasswordInput, item } = this.props;
 
-		const newState = !showPasswordInput;
-
-		this.setState({ showPasswordInput: newState }, () => {
-			updateRowsHeight && updateRowsHeight(index, newState);
-		});
+		togglePasswordInput &&
+			togglePasswordInput(item.uniqueId, !showPasswordInput);
 	};
 
 	onRetryClick = () => {
@@ -203,7 +198,8 @@ class FileRow extends Component {
 			theme,
 		} = this.props;
 
-		const { showPasswordInput, password, passwordValid } = this.state;
+		const { showPasswordInput } = this.props;
+		const { password, passwordValid } = this.state;
 
 		const fileExtension = ext ? (
 			<Text as="span" fontWeight="600" className="file-exst">

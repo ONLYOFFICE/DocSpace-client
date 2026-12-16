@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useLayoutEffect } from "react";
 import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
 import AutoSizer from "react-virtualized-auto-sizer";
 import { VariableSizeList as List } from "react-window";
@@ -53,49 +53,45 @@ const VirtualScroll = (props) => (
 	/>
 );
 
-const getItemKey = (index, data) => data[index].uniqueId;
+const getItemKey = (index, data) => data.items[index].uniqueId;
 
 const FileList = ({ uploadDataFiles, uploaded }) => {
-	const [rowSizes, setRowSizes] = useState({});
+	const [passwordRows, setPasswordRows] = useState({});
 	const listRef = useRef(null);
-	const itemsRef = useRef([]);
 
 	const { items, failedKey } = failedFirst(uploadDataFiles, uploaded);
-	itemsRef.current = items;
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (listRef.current) {
 			listRef.current.resetAfterIndex(0);
 		}
 	}, [failedKey]);
 
-	const onUpdateHeight = (i, showInput) => {
-		const updatedHeight = showInput ? rowIncreasedHeight : rowHeight;
-
+	const togglePasswordInput = useCallback((uniqueId, showInput) => {
 		if (listRef.current) {
-			listRef.current.resetAfterIndex(i, false);
+			listRef.current.resetAfterIndex(0, false);
 		}
 
-		const updatedValues = {
-			[itemsRef.current[i].uniqueId]: updatedHeight,
-		};
-
-		setRowSizes((prevState) => ({
+		setPasswordRows((prevState) => ({
 			...prevState,
-			...updatedValues,
+			[uniqueId]: showInput,
 		}));
-	};
+	}, []);
 
 	const getSize = (i) => {
-		return rowSizes[items[i].uniqueId] ?? rowHeight;
+		return passwordRows[items[i].uniqueId] ? rowIncreasedHeight : rowHeight;
 	};
 
 	const renderRow = useCallback(({ data, index, style }) => {
-		const item = data[index];
+		const item = data.items[index];
 
 		return (
 			<div style={style}>
-				<FileRow item={item} updateRowsHeight={onUpdateHeight} index={index} />
+				<FileRow
+					item={item}
+					showPasswordInput={!!data.passwordRows[item.uniqueId]}
+					togglePasswordInput={data.togglePasswordInput}
+				/>
 			</div>
 		);
 	}, []);
@@ -109,7 +105,7 @@ const FileList = ({ uploadDataFiles, uploaded }) => {
 				width={width}
 				itemSize={getSize}
 				itemCount={items.length}
-				itemData={items}
+				itemData={{ items, passwordRows, togglePasswordInput }}
 				itemKey={getItemKey}
 				outerElementType={VirtualScroll}
 			>

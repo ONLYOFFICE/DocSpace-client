@@ -154,7 +154,12 @@ class DocsConnectStore {
 
   depositBaseCredits: number = 0;
 
-  isTopUpUnconfirmed: boolean = false;
+  /**
+   * The balance that shows a top-up nobody confirmed has arrived; null when
+   * there is no such top-up. A balance below it does not prove that the payment
+   * failed: it can still arrive.
+   */
+  unconfirmedTopUpCredits: Nullable<number> = null;
 
   isPortalConnectionAvailable: boolean = false;
 
@@ -177,7 +182,7 @@ class DocsConnectStore {
     makeAutoObservable(this, {
       statisticsRefreshController: false,
       instanceCheck: false,
-      isTopUpUnconfirmed: false,
+      unconfirmedTopUpCredits: false,
     });
   }
 
@@ -202,7 +207,7 @@ class DocsConnectStore {
       const info = await getDocsConnectInfo();
       runInAction(() => {
         this.info = info;
-        if (info) this.settleDepositedTopUp(info);
+        if (info) this.settleTopUps(info.wallet?.availableCredits);
         // The page's own request answers the question too, so a card rendered
         // next to it never has to ask again.
         this.hasInstance = info != null;
@@ -333,19 +338,25 @@ class DocsConnectStore {
       const wallet = info.wallet ?? this.info?.wallet ?? null;
 
       this.info = { ...info, wallet };
-      this.settleDepositedTopUp(this.info);
+      this.settleTopUps(wallet?.availableCredits);
     });
   };
 
-  private settleDepositedTopUp = (info: TDocsConnectInfo) => {
-    const credits = info.wallet?.availableCredits;
+  private settleTopUps = (credits?: number) => {
+    if (credits == null) return;
 
     if (
       this.depositedTopUp > 0 &&
-      credits != null &&
       credits + 0.005 >= this.depositBaseCredits + this.depositedTopUp
     ) {
       this.depositedTopUp = 0;
+    }
+
+    if (
+      this.unconfirmedTopUpCredits !== null &&
+      credits + 0.005 >= this.unconfirmedTopUpCredits
+    ) {
+      this.unconfirmedTopUpCredits = null;
     }
   };
 
@@ -369,7 +380,7 @@ class DocsConnectStore {
 
     // After a payment nobody confirmed the wallet is read again before the next
     // charge, and nothing is charged until that read succeeds.
-    if ((topUp ?? 0) > 0 && this.isTopUpUnconfirmed) {
+    if ((topUp ?? 0) > 0 && this.unconfirmedTopUpCredits !== null) {
       const credits = await readWalletCredits();
       if (credits === null) throw new TopUpError("unconfirmed");
 
@@ -385,12 +396,14 @@ class DocsConnectStore {
     try {
       await topUpWallet(amount, this.info?.wallet?.currency ?? "USD");
     } catch (error) {
-      if (isUnconfirmedTopUp(error)) this.isTopUpUnconfirmed = true;
+      if (isUnconfirmedTopUp(error))
+        this.unconfirmedTopUpCredits =
+          baseCredits + this.depositedTopUp + amount;
 
       throw error;
     }
 
-    this.isTopUpUnconfirmed = false;
+    this.unconfirmedTopUpCredits = null;
     runInAction(() => {
       if (this.depositedTopUp === 0) this.depositBaseCredits = baseCredits;
       this.depositedTopUp += amount;

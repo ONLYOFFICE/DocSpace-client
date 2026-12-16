@@ -400,6 +400,76 @@ describe("DocsConnectStore.switchToDevPack", () => {
     expect(mockedSwitchToDevPack).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["the refreshed plan", true],
+    ["the read before a retry", false],
+  ])("does not read the balance for a later top-up once %s shows an unconfirmed one", async (_, isRefreshed) => {
+    const store = createStore(makeInfo());
+
+    mockedSaveDeposite.mockImplementationOnce(async (amount: number) => {
+      walletBalance += amount;
+      throw Object.assign(new Error("Billing failed"), {
+        response: { status: 402 },
+      });
+    });
+    if (!isRefreshed) {
+      mockedGetInfo.mockRejectedValueOnce(new Error("Refresh failed"));
+      mockedGetBalance.mockResolvedValueOnce({
+        subAccounts: [{ currency: "USD", amount: START_BALANCE + TOP_UP }],
+      });
+    }
+    mockedSwitchToDevPack.mockResolvedValue(
+      makeInfo({ devPackEnabled: true, availableCredits: 0 }),
+    );
+
+    const attempt = () =>
+      store.switchToDevPack({
+        quantity: USERS,
+        topUp: panelTopUp(store, DEV_PACK_CHARGE),
+      });
+
+    await expect(attempt()).rejects.toThrow("Common:TopUpUnconfirmed");
+    await attempt();
+    expect(mockedSaveDeposite).toHaveBeenCalledTimes(1);
+
+    mockedGetBalance.mockClear();
+    await attempt();
+
+    expect(mockedGetBalance).not.toHaveBeenCalled();
+    expect(mockedSaveDeposite).toHaveBeenCalledTimes(2);
+    expect(mockedSaveDeposite).toHaveBeenLastCalledWith(DEV_PACK_CHARGE, "USD");
+  });
+
+  it("still reads the balance after a decline that follows an unconfirmed top-up", async () => {
+    const store = createStore(makeInfo());
+
+    mockedGetInfo.mockRejectedValue(new Error("Refresh failed"));
+    mockedSaveDeposite
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockResolvedValueOnce(false);
+    // The unconfirmed payment arrives only after the second one is declined.
+    mockedGetBalance
+      .mockResolvedValueOnce({
+        subAccounts: [{ currency: "USD", amount: START_BALANCE }],
+      })
+      .mockResolvedValueOnce({
+        subAccounts: [{ currency: "USD", amount: START_BALANCE + TOP_UP }],
+      });
+    mockedSwitchToDevPack.mockResolvedValueOnce(
+      makeInfo({ devPackEnabled: true }),
+    );
+
+    const attempt = () =>
+      store.switchToDevPack({ quantity: USERS, topUp: TOP_UP });
+
+    await expect(attempt()).rejects.toThrow("Common:TopUpUnconfirmed");
+    await expect(attempt()).rejects.toThrow("Common:TopUpDeclined");
+    await attempt();
+
+    expect(mockedSaveDeposite).toHaveBeenCalledTimes(2);
+    expect(mockedSwitchToDevPack).toHaveBeenCalledTimes(1);
+  });
+
   it("charges again after an unconfirmed top-up that never reached the balance", async () => {
     const store = createStore(makeInfo());
 

@@ -283,7 +283,9 @@ const ManualBackup = ({
 
   // After a payment nobody confirmed the balance on the page cannot be trusted:
   // it keeps the old value when its refresh fails. So the wallet is read again
-  // before the next charge, and nothing is charged until that read succeeds.
+  // before the next charge, and nothing is charged until that read succeeds. A
+  // balance still too low does not prove that the payment failed: it can arrive
+  // later, so a decline of the next one keeps the mark.
   const getMissingAmount = async () => {
     if (!isTopUpUnconfirmedRef.current) return topUpAmount;
 
@@ -299,7 +301,13 @@ const ManualBackup = ({
       return false;
     }
 
-    if (!isTopUpBeforeCopy) return true;
+    if (!isTopUpBeforeCopy) {
+      // The balance was too low when the mark was set, so the money has arrived.
+      if (backupServicePrice && walletBalance >= backupServicePrice)
+        isTopUpUnconfirmedRef.current = false;
+
+      return true;
+    }
 
     setIsToppingUp(true);
 

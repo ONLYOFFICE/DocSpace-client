@@ -554,6 +554,66 @@ describe("ManualBackup", () => {
       expect(portalApi.startBackup).toHaveBeenCalledTimes(1);
     });
 
+    it("does not read the balance for a later top-up once an unconfirmed payment has arrived", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValueOnce(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        )
+        .mockResolvedValue(true);
+      const getWalletBalance = vi
+        .spyOn(portalApi, "getWalletBalance")
+        .mockResolvedValue(0);
+
+      const { rerender } = render(<ManualBackup {...paidProps} />);
+
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      rerender(<ManualBackup {...paidProps} walletBalance={10.5} />);
+      await userEvent.click(screen.getByText("Common:Create"));
+
+      rerender(<ManualBackup {...paidProps} walletBalance={0.5} />);
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      expect(getWalletBalance).not.toHaveBeenCalled();
+      expect(saveDeposite).toHaveBeenCalledTimes(2);
+      expect(saveDeposite).toHaveBeenLastCalledWith(10, "EUR");
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(2);
+    });
+
+    it("still reads the balance after a decline that follows an unconfirmed payment", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValueOnce(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        )
+        .mockResolvedValueOnce(false);
+      // The unconfirmed payment arrives only after the second one is declined.
+      vi.spyOn(portalApi, "getWalletBalance")
+        .mockResolvedValueOnce({
+          subAccounts: [{ currency: "EUR", amount: 2.5 }],
+        })
+        .mockResolvedValueOnce({
+          subAccounts: [{ currency: "EUR", amount: 10.5 }],
+        });
+
+      render(<ManualBackup {...paidProps} />);
+
+      const click = () =>
+        userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      await click();
+      await click();
+      await click();
+
+      expect(saveDeposite).toHaveBeenCalledTimes(2);
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(1);
+    });
+
     it("charges nothing after an unconfirmed payment until the balance is read", async () => {
       const saveDeposite = vi
         .spyOn(portalApi, "saveDeposite")

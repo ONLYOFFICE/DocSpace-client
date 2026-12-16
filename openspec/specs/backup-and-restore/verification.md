@@ -27,12 +27,12 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Manual backup** | | |
 | Destinations, temporary storage and download, Documents, connected account, storage | `manual:201, 248, 270, 286, 295, 304, 317, 335, 353` | UNIT-CONFIRMED |
 | Locked while running; disabled page; error | `manual:373, 393, 429` | UNIT-CONFIRMED |
-| Cancel a running backup | `bk/manual-backup/index.tsx:540-549` | CODE-ONLY |
-| Progress over the socket | `manual:715` | UNIT-CONFIRMED |
+| Cancel a running backup | `bk/manual-backup/index.tsx:548-557` | CODE-ONLY |
+| Progress over the socket | `manual:775` | UNIT-CONFIRMED |
 | Starting and cancelling on the server | `server`, "Starting a manual backup"; "Failed and cancelled backups" | SERVER-SPEC |
 | **Paying for a backup** | | |
-| Top up then copy; no copy on a refusal, on a decline or on a payment nobody confirmed, after which nothing is charged until the balance is read; button locked until the balance is refreshed; copy despite a failed balance refresh | `manual:460, 488, 505, 518, 557, 594, 633`; `packages/shared/utils/topUpWallet.test.ts` | UNIT-CONFIRMED |
-| Plain button with enough balance, for a non-payer, without a card; non-payer blocked; payer not blocked; delayed payment | `manual:655, 661, 667, 679, 690, 696` | UNIT-CONFIRMED |
+| Top up then copy; no copy on a refusal, on a decline or on a payment nobody confirmed, after which nothing is charged until the balance is read, a decline in between included, and which is forgotten once it has arrived; button locked until the balance is refreshed; copy despite a failed balance refresh | `manual:460, 488, 505, 518, 557, 586, 617, 654, 693`; `packages/shared/utils/topUpWallet.test.ts` | UNIT-CONFIRMED |
+| Plain button with enough balance, for a non-payer, without a card; non-payer blocked; payer not blocked; delayed payment | `manual:715, 721, 727, 739, 750, 756` | UNIT-CONFIRMED |
 | Free allowance and paid service on the server | `server`, "Free monthly allowance and the paid backup service" | SERVER-SPEC |
 | **Automatic backup** | | |
 | Toggle, destinations, save creates, off deletes, cancel restores; error | `auto:225, 236, 245, 256, 269, 276, 291, 300` | UNIT-CONFIRMED |

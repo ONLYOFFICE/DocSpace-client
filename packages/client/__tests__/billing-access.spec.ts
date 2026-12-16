@@ -328,12 +328,14 @@ test.describe("Payment method page payer identity", () => {
 
     await page.goto(`${baseUrl}/billing/payment-method`);
 
-    await expect(
-      page.getByText("we recommend assigning a new Payer"),
-    ).toBeVisible();
-    await expect(
-      page.getByTestId("stripe_customer_portal_link"),
-    ).toBeVisible();
+    await expect(page.getByText("No contact with the email")).toBeVisible();
+    await expect(page.getByTestId("payer_not_found_description")).toContainText(
+      "keep working",
+    );
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toBeVisible();
+    await expect(page.getByTestId("stripe_customer_refresh_data")).toHaveCount(
+      0,
+    );
 
     await expectScreenshot(page, [
       "desktop",
@@ -352,12 +354,10 @@ test.describe("Payment method page payer identity", () => {
 
     await page.goto(`${baseUrl}/billing/payment-method`);
 
-    await expect(
-      page.getByText("contacting the workspace owner to assign a new Payer"),
-    ).toBeVisible();
-    await expect(page.getByTestId("stripe_customer_portal_link")).toHaveCount(
-      0,
+    await expect(page.getByTestId("payer_not_found_description")).toContainText(
+      "contacting the workspace owner",
     );
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toHaveCount(0);
 
     await expectScreenshot(page, [
       "desktop",

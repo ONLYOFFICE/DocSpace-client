@@ -113,7 +113,7 @@
 
 .detailsGrid {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
   gap: 12px 24px;
   align-items: baseline;
   max-width: 100%;

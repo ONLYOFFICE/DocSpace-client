@@ -52,3 +52,13 @@
     pointer-events: auto;
   }
 }
+
+// The globe of a website's tile, in the middle of the area where a file
+// shows its thumbnail.
+.websitePreview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

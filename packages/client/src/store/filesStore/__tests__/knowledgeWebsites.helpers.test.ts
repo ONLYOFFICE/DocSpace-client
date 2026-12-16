@@ -21,6 +21,15 @@ describe("getWebsiteTitle", () => {
     );
     expect(getWebsiteTitle("HTTP://example.com/")).toBe("example.com");
   });
+
+  it("keeps the slash that closes a path, so two websites never read the same", () => {
+    expect(getWebsiteTitle("https://example.com/docs/")).toBe(
+      "example.com/docs/",
+    );
+    expect(getWebsiteTitle("https://example.com/docs")).toBe(
+      "example.com/docs",
+    );
+  });
 });
 
 describe("normalizeWebsiteUrl", () => {
@@ -29,7 +38,14 @@ describe("normalizeWebsiteUrl", () => {
       "https://example.com/help",
     );
     expect(normalizeWebsiteUrl("http://example.com")).toBe(
-      "http://example.com",
+      "http://example.com/",
+    );
+  });
+
+  it("gives one page typed in two ways the same address", () => {
+    expect(normalizeWebsiteUrl("Example.COM")).toBe("https://example.com/");
+    expect(normalizeWebsiteUrl("https://example.com/")).toBe(
+      "https://example.com/",
     );
   });
 

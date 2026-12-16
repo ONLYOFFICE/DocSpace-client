@@ -65,9 +65,14 @@ export const isWebsiteItem = (
   item?: { isWebsite?: boolean } | null,
 ): boolean => !!item?.isWebsite;
 
-/** The address as the list shows it: without its scheme and a closing slash. */
+/**
+ * The address as the list shows it: without its scheme. The slash that closes
+ * a bare host goes too; the one that closes a path stays, as the server holds
+ * "example.com/docs" and "example.com/docs/" as two websites and their rows
+ * must not read the same.
+ */
 export const getWebsiteTitle = (url: string) =>
-  url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+  url.replace(/^https?:\/\//i, "").replace(/^([^/?#]+)\/$/, "$1");
 
 /** The server's limit on the length of an address. */
 export const MAX_WEBSITE_URL_LENGTH = 2048;
@@ -76,6 +81,10 @@ export const MAX_WEBSITE_URL_LENGTH = 2048;
  * The address as the server takes it: an absolute http or https URL with a
  * host, at most 2048 characters. An address typed without its scheme gets
  * https. `null` when it is none of that.
+ *
+ * The address is sent in the form the URL parser gives it, so that one page
+ * typed in two ways ("Example.com" and "example.com/") is one website to the
+ * server, which compares addresses as text and answers 409 to the second.
  */
 export const normalizeWebsiteUrl = (value: string): string | null => {
   const trimmed = value.trim();
@@ -85,13 +94,13 @@ export const normalizeWebsiteUrl = (value: string): string | null => {
     ? trimmed
     : `https://${trimmed}`;
 
-  if (address.length > MAX_WEBSITE_URL_LENGTH) return null;
-
   try {
-    const { protocol, hostname } = new URL(address);
+    const { protocol, hostname, href } = new URL(address);
     const isHttp = protocol === "http:" || protocol === "https:";
 
-    return isHttp && hostname ? address : null;
+    if (!isHttp || !hostname) return null;
+
+    return href.length > MAX_WEBSITE_URL_LENGTH ? null : href;
   } catch {
     return null;
   }

@@ -145,6 +145,7 @@ const AddKnowledgeWebsiteDialog = () => {
           <Text>{t("Common:AddPublicWebsiteDescription")}</Text>
           <FieldContainer
             isVertical
+            labelVisible
             labelText={t("Common:Address")}
             className={styles.field}
             hasError={!!error}

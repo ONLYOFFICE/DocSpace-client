@@ -82,14 +82,21 @@ the Dev Pack SHALL be priced by the server.
 ### Requirement: Paying for a plan safely
 
 A retried purchase SHALL top up the wallet only by what is still missing and not again while a deposit is on its way;
-a failed top-up SHALL change no plan; a method that settles later SHALL close the panel at once; a canceled checkout
-SHALL keep the panel open; a declined purchase, cancellation or Dev Pack switch SHALL be reported in the user's
-language.
+a top-up that fails, is declined or cannot be confirmed SHALL change no plan; a method that settles later SHALL close
+the panel at once; a canceled checkout SHALL keep the panel open; a declined purchase, cancellation or Dev Pack switch
+SHALL be reported in the user's language.
 
 #### Scenario: Retry after a failed switch
 
 - **WHEN** the Dev Pack switch fails after the top-up and the administrator retries
 - **THEN** the wallet is not topped up a second time
+
+#### Scenario: Payment that cannot be confirmed
+
+- **WHEN** the server cannot tell whether the top-up payment went through
+- **THEN** the plan stays as it was, the administrator is asked to check the balance and the balance is read again
+- **AND** a retry reads the balance first, charges nothing while it cannot be read, and then tops up only what is
+  missing
 
 ### Requirement: Settings of the instance
 

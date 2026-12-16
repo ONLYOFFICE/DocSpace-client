@@ -35,7 +35,7 @@
 
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import classNames from "classnames";
 import { TFunction } from "i18next";
@@ -44,7 +44,7 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
 import { RadioButton } from "@onlyoffice/apps-ui-kit/components/radio-button";
-import { saveDeposite, startBackup } from "../../../api/portal";
+import { startBackup } from "../../../api/portal";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { BackupStorageLocalKey, BackupStorageType } from "../../../enums";
 import StatusMessage from "@onlyoffice/apps-ui-kit/components/status-message";
@@ -57,6 +57,13 @@ import OperationsProgressButton from "@onlyoffice/apps-ui-kit/components/operati
 import DataBackupLoader from "../../../skeletons/backup/DataBackup";
 import { getBackupProgressInfo, getErrorInfo } from "../../../utils/common";
 import { getFromLocalStorage } from "../../../utils";
+import {
+  isUnconfirmedTopUp,
+  localizeTopUpError,
+  readWalletCredits,
+  TopUpError,
+  topUpWallet,
+} from "../../../utils/topUpWallet";
 import { useDidMount } from "../../../hooks/useDidMount";
 
 import { ThirdPartyModule } from "./sub-components/ThirdPartyModule";
@@ -218,6 +225,7 @@ const ManualBackup = ({
   const [showCancelOperation, setShowCancelOperation] = useState(false);
   const [isCancelOperation, setIsCancelOperation] = useState(false);
   const [isToppingUp, setIsToppingUp] = useState(false);
+  const isTopUpUnconfirmedRef = useRef(false);
 
   const isChargeableBackup = isBackupPaid && isFreeBackupsLimitReached;
   const isBalanceInsufficient =
@@ -265,6 +273,26 @@ const ManualBackup = ({
 
   const copyButtonLabel = getCopyButtonLabel();
 
+  const refreshWalletBalance = async () => {
+    try {
+      await fetchWalletBalance?.(true);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  // After a payment nobody confirmed the balance on the page cannot be trusted:
+  // it keeps the old value when its refresh fails. So the wallet is read again
+  // before the next charge, and nothing is charged until that read succeeds.
+  const getMissingAmount = async () => {
+    if (!isTopUpUnconfirmedRef.current) return topUpAmount;
+
+    const credits = await readWalletCredits();
+    if (credits === null) throw new TopUpError("unconfirmed");
+
+    return Math.ceil((backupServicePrice ?? 0) - credits);
+  };
+
   const topUpIfNeeded = async () => {
     if (isDelayedPaymentTopUp || isTopUpDialogBeforeCopy) {
       onOpenTopUpDialog?.();
@@ -276,21 +304,25 @@ const ManualBackup = ({
     setIsToppingUp(true);
 
     try {
-      await saveDeposite(topUpAmount, walletCodeCurrency || "USD");
+      const amount = await getMissingAmount();
+      if (amount > 0) await topUpWallet(amount, walletCodeCurrency || "USD");
+
+      isTopUpUnconfirmedRef.current = false;
+      // The button stays locked until the balance is refreshed: with the old one
+      // it would offer the same top-up again.
+      await refreshWalletBalance();
+
+      return true;
     } catch (error) {
-      toastr.error(error as Error);
+      if (isUnconfirmedTopUp(error)) isTopUpUnconfirmedRef.current = true;
+
+      toastr.error(localizeTopUpError(error, t) as Error);
+      await refreshWalletBalance();
+
       return false;
     } finally {
       setIsToppingUp(false);
     }
-
-    try {
-      await fetchWalletBalance?.(true);
-    } catch (error) {
-      console.error(error);
-    }
-
-    return true;
   };
 
   const isCheckedTemporaryStorage = storageType === TEMPORARY_STORAGE;

@@ -42,7 +42,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Price of a deactivated plan follows its previous Dev Pack | `page/__tests__/utils.price.test.ts:66-117` | UNIT-CONFIRMED |
 | Dev Pack on the server | `server`, "Moving to Docs Connect Dev Pack" | SERVER-SPEC |
 | **Paying for a plan safely** | | |
-| Top-up once on retries, only the missing part, none while a deposit is pending; no plan change after a failed top-up; delayed payment; canceled checkout; translated declines | `packages/client/src/store/__tests__/DocsConnectStore.buyPlan.test.ts:204-525` | UNIT-CONFIRMED |
+| Top-up once on retries, only the missing part, none while a deposit is pending; no plan change after a declined top-up or one nobody confirmed, after which nothing is charged until the balance is read; delayed payment; canceled checkout; translated declines | `packages/client/src/store/__tests__/DocsConnectStore.buyPlan.test.ts:205-639` | UNIT-CONFIRMED |
 | **Settings of the instance** | | |
 | Deep link, save, empty secret, cancel, IP rule with failed deletion rolled back, secret copied, demo code | `dcs:122, 136, 171, 183, 195, 245, 258` | E2E-CONFIRMED |
 | JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |

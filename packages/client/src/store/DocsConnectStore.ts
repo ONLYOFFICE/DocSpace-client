@@ -58,7 +58,6 @@ import type {
   TDocsConnectConnection,
   TDocsConnectDeclinedAction,
 } from "@docspace/shared/api/docs-connect";
-import { saveDeposite } from "@docspace/shared/api/portal";
 import {
   changeDocumentServiceLocation,
   getDocumentServiceLocation,
@@ -79,6 +78,13 @@ import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTariffStatusStore";
 import { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import { Nullable, TTranslation } from "@docspace/shared/types";
+import {
+  isUnconfirmedTopUp,
+  localizeTopUpError,
+  readWalletCredits,
+  TopUpError,
+  topUpWallet,
+} from "@docspace/shared/utils/topUpWallet";
 
 import { isDocsConnectPaid } from "SRC_DIR/pages/PortalSettings/categories/developer-tools/DocsConnect/utils";
 
@@ -105,7 +111,7 @@ const getDeclinedMessage = (action: TDocsConnectDeclinedAction) => {
 const localizeDeclinedError = (error: unknown) =>
   error instanceof DocsConnectDeclinedError
     ? new Error(getDeclinedMessage(error.action))
-    : error;
+    : localizeTopUpError(error, i18n.t);
 
 class DocsConnectStore {
   settingsStore: Nullable<SettingsStore> = null;
@@ -148,6 +154,8 @@ class DocsConnectStore {
 
   depositBaseCredits: number = 0;
 
+  isTopUpUnconfirmed: boolean = false;
+
   isPortalConnectionAvailable: boolean = false;
 
   isStatisticsRefreshing: boolean = false;
@@ -169,6 +177,7 @@ class DocsConnectStore {
     makeAutoObservable(this, {
       statisticsRefreshController: false,
       instanceCheck: false,
+      isTopUpUnconfirmed: false,
     });
   }
 
@@ -319,8 +328,12 @@ class DocsConnectStore {
     if (!info) return;
 
     runInAction(() => {
-      this.info = info;
-      this.settleDepositedTopUp(info);
+      // A failed read of the balance comes back empty: the last known one stays,
+      // or the panel would offer to top up the whole price, in USD.
+      const wallet = info.wallet ?? this.info?.wallet ?? null;
+
+      this.info = { ...info, wallet };
+      this.settleDepositedTopUp(this.info);
     });
   };
 
@@ -336,18 +349,48 @@ class DocsConnectStore {
     }
   };
 
+  private showCredits = (availableCredits: number) => {
+    if (!this.info?.wallet) return;
+
+    this.setInfo({
+      ...this.info,
+      wallet: { ...this.info.wallet, availableCredits },
+    });
+  };
+
   private refreshInfo = () =>
     getDocsConnectInfo(true)
       .then(this.setInfo)
       .catch(() => {});
 
   private topUpWallet = async (topUp?: number) => {
-    const amount = Math.round(((topUp ?? 0) - this.depositedTopUp) * 100) / 100;
+    const shownCredits = this.info?.wallet?.availableCredits ?? 0;
+    let baseCredits = shownCredits;
+
+    // After a payment nobody confirmed the wallet is read again before the next
+    // charge, and nothing is charged until that read succeeds.
+    if ((topUp ?? 0) > 0 && this.isTopUpUnconfirmed) {
+      const credits = await readWalletCredits();
+      if (credits === null) throw new TopUpError("unconfirmed");
+
+      baseCredits = credits;
+      this.showCredits(credits);
+    }
+
+    const arrived = baseCredits - shownCredits;
+    const amount =
+      Math.round(((topUp ?? 0) - this.depositedTopUp - arrived) * 100) / 100;
     if (amount <= 0) return;
 
-    const baseCredits = this.info?.wallet?.availableCredits ?? 0;
+    try {
+      await topUpWallet(amount, this.info?.wallet?.currency ?? "USD");
+    } catch (error) {
+      if (isUnconfirmedTopUp(error)) this.isTopUpUnconfirmed = true;
 
-    await saveDeposite(amount, this.info?.wallet?.currency ?? "USD");
+      throw error;
+    }
+
+    this.isTopUpUnconfirmed = false;
     runInAction(() => {
       if (this.depositedTopUp === 0) this.depositBaseCredits = baseCredits;
       this.depositedTopUp += amount;

@@ -37,7 +37,24 @@
 // broken anywhere, as it has no spaces to wrap at.
 .title {
   :global(.info-panel_header-text) {
+    // At most two lines, as the title of a file: a long address is cut with
+    // an ellipsis and read whole under Address.
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    min-width: 0;
+    max-height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 22px;
     word-break: break-all;
+
+    // The text sits in a span of its own that carries its direction. As a
+    // block it would be one tall line, which the clamp never cuts.
+    > span {
+      display: inline;
+    }
   }
 }
 

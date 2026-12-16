@@ -105,7 +105,7 @@
     "react-i18next": "15.7.4",
     "react-joyride": "^3.2.0",
     "react-markdown": "^10.1.0",
-    "react-router": "8.3.0",
+    "react-router": "8.5.1",
     "react-shiki": "catalog:",
     "react-smartbanner": "5.1.4",
     "react-string-format": "0.1.4",
@@ -134,7 +134,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",
-    "@onlyoffice/docspace-plugin-sdk": "file:../../onlyoffice-docspace-plugin-sdk-3.1.0-20261215.4.tgz",
+    "@onlyoffice/docspace-plugin-sdk": "file:../../onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz",
     "@playwright/test": "1.58.1",
     "@testing-library/jest-dom": "6.6.4",
     "@testing-library/react": "16.3.0",

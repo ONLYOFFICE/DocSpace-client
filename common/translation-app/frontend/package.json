@@ -37,7 +37,7 @@
     "postcss": "^8.5.23",
     "follow-redirects": "^1.16.2",
     "form-data": "^4.0.6",
-    "ws": "^8.21.0",
+    "ws": "^8.23.0",
     "sharp": "^0.35.5",
     "brace-expansion": "^2.1.7",
     "socket.io-parser": "^4.2.7",

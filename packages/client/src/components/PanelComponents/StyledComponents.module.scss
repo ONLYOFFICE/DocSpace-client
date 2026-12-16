@@ -190,7 +190,7 @@
     min-height: 48px;
   }
 
-  &[data-show-password] {
+  &.showPassword {
     :global(.styled-element),
     :global(.row_content) {
       margin-top: -36px;
@@ -201,11 +201,11 @@
     }
   }
 
-  &[data-media-active] :global(.upload-panel_file-row-link) {
+  &.mediaActive :global(.upload-panel_file-row-link) {
     cursor: pointer;
   }
 
-  &[data-error] :global(.upload-panel-file-error_text) {
+  &.isError :global(.upload-panel-file-error_text) {
     color: var(--files-panels-upload-color);
   }
 }

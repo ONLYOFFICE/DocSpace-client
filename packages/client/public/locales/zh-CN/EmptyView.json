@@ -45,6 +45,7 @@
   "InviteNewUsers": "邀请新用户",
   "InviteRootRoomDescription": "发送邀请以添加新成员到工作区",
   "InviteUsersOptionDescription": "添加成员，以便在房间中协作。",
+  "KnowledgeBaseAddWebsiteDescription": "添加公开网页的地址，供 AI 聊天打开",
   "KnowledgeBaseEmptyDescription": "添加助手应从中查找答案的文件。",
   "KnowledgeBaseEmptyTitle": "此处暂无文件",
   "KnowledgeBaseEmptyUserDescription": "此知识库的管理员添加的文件将显示在此处。",

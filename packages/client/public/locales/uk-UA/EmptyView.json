@@ -45,6 +45,7 @@
   "InviteNewUsers": "Запросити нових користувачів",
   "InviteRootRoomDescription": "Надішліть запрошення, щоб додати нових учасників до робочого простору",
   "InviteUsersOptionDescription": "Додайте учасників для спільної роботи в кімнаті",
+  "KnowledgeBaseAddWebsiteDescription": "Додайте адресу публічної веб-сторінки, яку зможуть відкривати чати AI",
   "KnowledgeBaseEmptyDescription": "Додайте файли, у яких асистент має шукати відповіді.",
   "KnowledgeBaseEmptyTitle": "Тут поки немає файлів",
   "KnowledgeBaseEmptyUserDescription": "Тут з'являться файли, додані адміністраторами цієї бази знань.",

@@ -45,6 +45,7 @@
   "InviteNewUsers": "Pozovite nove korisnike",
   "InviteRootRoomDescription": "Pošaljite poziv za dodavanje novih članova u radni prostor",
   "InviteUsersOptionDescription": "Dodaj članove za zajednički rad u prostoriji",
+  "KnowledgeBaseAddWebsiteDescription": "Dodaj adresu javne veb stranice koju AI ćatovi mogu da otvore",
   "KnowledgeBaseEmptyDescription": "Dodajte datoteke u kojima asistent treba da traži odgovore.",
   "KnowledgeBaseEmptyTitle": "Ovde još nema datoteka",
   "KnowledgeBaseEmptyUserDescription": "Datoteke koje dodaju administratori ove baze znanja pojaviće se ovde.",

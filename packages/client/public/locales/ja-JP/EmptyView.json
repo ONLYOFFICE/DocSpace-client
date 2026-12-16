@@ -45,6 +45,7 @@
   "InviteNewUsers": "新規ユーザーの招待する",
   "InviteRootRoomDescription": "ワークスペースに新しいメンバーを追加するための招待状を送信する",
   "InviteUsersOptionDescription": "ルームでの共同作業のためにメンバーを追加してください。",
+  "KnowledgeBaseAddWebsiteDescription": "AIチャットが開ける公開ウェブページのアドレスを追加",
   "KnowledgeBaseEmptyDescription": "アシスタントが回答を探すファイルを追加してください。",
   "KnowledgeBaseEmptyTitle": "ここにはまだファイルがありません",
   "KnowledgeBaseEmptyUserDescription": "このナレッジベースの管理者が追加したファイルは、ここに表示されます。",

@@ -1,0 +1,41 @@
+{
+  "key_path": "AddPublicWebsite",
+  "content": "Add public website",
+  "content_en_sha1_hash": "08abfbc2077937109605226106459c1adcc44ece",
+  "created_at": "2026-12-16T09:07:57.616Z",
+  "updated_at": "2026-12-16T09:10:08.737Z",
+  "comment": {
+    "text": "Menu item of the Add button inside a knowledge base (an AI Knowledge room), also the title of the dialog it opens and of the matching quick action on the empty knowledge base screen. It adds the address of a public web page that AI chats can then open. Imperative verb phrase, short label; public means reachable by anyone on the internet, not shared.",
+    "is_auto": true,
+    "updated_at": "2026-12-16T09:10:08.737Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/components/dialogs/AddKnowledgeWebsiteDialog/index.tsx",
+      "line_number": 142,
+      "context": "visible\n onClose={onClose}\n displayType={ModalDialogType.modal}\n dataTestId=\"add_knowledge_website_dialog\"\n >\n <ModalDialog.Header>{t(\"Common:AddPublicWebsite\")}</ModalDialog.Header>\n <ModalDialog.Body>\n <div className={styles.content}>\n <Text>{t(\"Common:AddPublicWebsiteDescription\")}</Text>\n <FieldContainer\n isVertical",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/EmptyViewContainer.helpers.tsx",
+      "line_number": 491,
+      "context": "};\n \n // A knowledge base also takes public websites: an address the AI chats\n // that use the base can open.\n const addKnowledgeWebsite: EmptyViewItemType = {\n title: t(\"Common:AddPublicWebsite\"),\n description: t(\"EmptyView:KnowledgeBaseAddWebsiteDescription\"),\n icon: <SharedIcon />,\n key: \"add-knowledge-website\",\n disabled: !security?.Create,\n onClick: () => actions.addKnowledgeWebsite(),",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/store/contextOptionsStore/folderModel.helpers.ts",
+      "line_number": 402,
+      "context": "// A knowledge base also takes public websites: an address the AI chats\n // that use the base can open. It comes first, as the mockup has it.\n const addPublicWebsite: TContextOption = {\n id: \"personal_add-public-website\",\n key: \"add-public-website\",\n label: t(\"Common:AddPublicWebsite\"),\n icon: UniverseReactSvgUrl,\n onClick: () => self.onShowAddKnowledgeWebsiteDialog(),\n };\n // An Instructions room can also have a skill written for it: the AI\n // chat opens to talk the skill through and saves it into the room.",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

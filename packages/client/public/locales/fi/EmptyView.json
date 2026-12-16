@@ -45,6 +45,7 @@
   "InviteNewUsers": "Kutsu uusia käyttäjiä",
   "InviteRootRoomDescription": "Lähetä kutsu lisätäksesi uusia jäseniä työtilaan",
   "InviteUsersOptionDescription": "Lisää jäseniä tekemään yhteistyötä huoneessa",
+  "KnowledgeBaseAddWebsiteDescription": "Lisää julkisen verkkosivun osoite, jonka AI-keskustelut voivat avata",
   "KnowledgeBaseEmptyDescription": "Lisää tiedostot, joista avustajan tulee etsiä vastauksia.",
   "KnowledgeBaseEmptyTitle": "Täällä ei ole vielä tiedostoja",
   "KnowledgeBaseEmptyUserDescription": "Tämän tietokannan järjestelmänvalvojien lisäämät tiedostot näkyvät täällä.",

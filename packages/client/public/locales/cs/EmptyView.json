@@ -45,6 +45,7 @@
   "InviteNewUsers": "Pozvání nových uživatelů",
   "InviteRootRoomDescription": "Odeslání pozvánky k přidání nových členů do pracovního prostoru",
   "InviteUsersOptionDescription": "Přidání členů pro společnou práci v místnosti",
+  "KnowledgeBaseAddWebsiteDescription": "Přidejte adresu veřejné webové stránky, kterou mohou AI chaty otevřít",
   "KnowledgeBaseEmptyDescription": "Přidejte soubory, ve kterých má asistent hledat odpovědi.",
   "KnowledgeBaseEmptyTitle": "Zatím zde nejsou žádné soubory",
   "KnowledgeBaseEmptyUserDescription": "Zde se zobrazí soubory přidané administrátory této znalostní báze.",

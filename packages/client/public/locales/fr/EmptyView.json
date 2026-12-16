@@ -45,6 +45,7 @@
   "InviteNewUsers": "Inviter de nouveaux utilisateurs",
   "InviteRootRoomDescription": "Envoyez une invitation pour ajouter de nouveaux membres à l'espace de travail",
   "InviteUsersOptionDescription": "Ajoutez des membres pour collaborer dans la salle",
+  "KnowledgeBaseAddWebsiteDescription": "Ajoutez l'adresse d'une page Web publique que les chats IA pourront ouvrir",
   "KnowledgeBaseEmptyDescription": "Ajoutez les fichiers dans lesquels l'assistant doit chercher des réponses.",
   "KnowledgeBaseEmptyTitle": "Aucun fichier ici pour le moment",
   "KnowledgeBaseEmptyUserDescription": "Les fichiers ajoutés par les administrateurs de cette base de connaissances apparaîtront ici.",

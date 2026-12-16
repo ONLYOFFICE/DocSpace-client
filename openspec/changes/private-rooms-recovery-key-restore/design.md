@@ -194,7 +194,7 @@ the server's groups 3 to 5, and the mocks are checked against them then.
 |---|---|
 | Recovery administrator flag | `RecoveryKeyDto.IsRecoveryAdmin` (`isRecoveryAdmin`), `bool?`: true for the portal owner and a listed DocSpace admin, absent for anybody else |
 | List of recovery administrators | `GET privacyroom/recoveryKey/admins` and `PUT` with `SetRecoveryKeyAdminsRequestDto { userIds }`, both answering `RecoveryKeyAdminsDto { ownerId, userIds }`; `userIds` never holds the owner, holds 0 to 100 ids, a repeated id is stored once. `GET`: 403 to anybody but the owner and the listed, 404 without an active key. `PUT`: owner only (403), 400 for more than 100 ids, a non-GUID or an id that is no active DocSpace admin, 404 without an active key. A listed user who is demoted, disabled or deleted is dropped from the list and has to be added again. A change is recorded as `RecoveryKeyAdminsChanged` (5178) and the clients of the owner and of each user added or removed are notified |
-| Password | `CreateRecoveryKeyRequestDto.PasswordHash` and `ReplaceRecoveryKeyRequestDto.PasswordHash` (`passwordHash`), hashed as for `POST authentication`. Not checked yet. The server's design (`9d0f00b346`, decision 14) names 400 for a missing or empty hash and 403 for a wrong password and for too many attempts; there is no refusal for an account without a password, since every account holds one. The mock follows when the check is in code (server task 3.2) |
+| Password | `CreateRecoveryKeyRequestDto.PasswordHash` and `ReplaceRecoveryKeyRequestDto.PasswordHash` (`passwordHash`), hashed as for `POST authentication`, checked since `bba0618c8a` by `RecoveryKeyManager.DemandOwnerWithPasswordAsync` after the owner and the public key, before the store is read: 400 `ArgumentException` for a missing or empty hash, 403 "The password is wrong" for another hash and, with the same answer, while the attempts of the sign-in are blocked (`BruteForceLoginManager.AttemptAsync`). No refusal for an account without a password: every account holds one |
 | Rooms of a user | `GET privacyroom/recoveryKey/users/{userId}/rooms?startIndex=&count=`, `count` 1 to 100 (default 100), answering `RecoveryRoomsDto { rooms: [{ roomId, title, filesToRecover, recoverableFiles }] }` in ascending `roomId`, only rooms with files to recover; archived rooms and rooms the user cannot read are left out. 400 for a range, 404 with the app off, without an active key or for a user who is not active |
 | Files of a room | `GET .../rooms/{roomId}/files?afterFileId=&count=`, `count` 1 to 1000 (default 1000), answering `RecoveryFilesDto { fileIds, hasMore }` in ascending order. 400 for a room that is not private or a range, 403 for an archived room or one the user cannot read, 404 for an unknown room and as for the rooms |
 | Wraps | `POST .../rooms/{roomId}/wraps` with `{ fileIds }`, at most 200, answering `[{ fileId, privateKeyEnc }]` only for files that still need access and have a wrap; any other id is left out, a repeated id counts once. No refusal per file: the user's right to read is checked for the room (403). Recorded as `RecoveryKeyWrapsIssued` (5179), in no history of a file or a room |
@@ -218,7 +218,7 @@ is checked against (`PrivacyRoomController` unless named):
 |---|---|
 | The portal owner keeps a list of recovery administrators | `GetRecoveryKeyAdmins`, `SetRecoveryKeyAdmins`, `SetRecoveryKeyAdminsRequestDto`, `RecoveryKeyAdminsDto` |
 | The files settings say whether the caller is a recovery administrator | `RecoveryKeyDto.IsRecoveryAdmin` |
-| Creating and replacing the recovery key needs the owner's password | `CreateRecoveryKeyRequestDto.PasswordHash`, `ReplaceRecoveryKeyRequestDto.PasswordHash`; the refusals are not in code yet |
+| Creating and replacing the recovery key needs the owner's password | `CreateRecoveryKeyRequestDto.PasswordHash`, `ReplaceRecoveryKeyRequestDto.PasswordHash`, `RecoveryKeyManager.DemandOwnerWithPasswordAsync` |
 | A recovery administrator reads what a user needs returned | `GetRecoveryRooms`, `GetRecoveryFiles`, `GetRecoveryUserKeys`, `RecoveryRoomsDto`, `RecoveryFilesDto`, `RecoveryUserKeyDto` |
 | A recovery administrator is given the organization's entries of a user's files | `GetRecoveryWraps`, `GetRecoveryWrapsRequestDto`, `RecoveryWrapDto`, `MessageAction.RecoveryKeyWrapsIssued` |
 | A recovery administrator stores file keys for a user | `SetRecoveryAccess`, `SetRecoveryAccessRequestDto`, `RecoveryAccessWrittenDto`, `FileKeysBatchErrorDto`, `MessageAction.RecoveryKeyAccessRestored` |
@@ -749,9 +749,8 @@ to `b89652ba28266bb36a2ab20dee1ae42c96cf712f1ffd2d68be4b556563dc53c3`.
 Each is settled with the backend team or the owner of the plan before the
 task that depends on it.
 
-1. The refusals of the password: one for a wrong password, none for an
-   account without one (server `9d0f00b346`); their statuses are read from
-   the code when the check lands (task 2.3). Answered for
+1. Answered in task 2.3: one refusal of the password, 403, which a
+   blocked owner gets as well (`bba0618c8a`); 400 for a missing hash. Answered for
    `refusedUserIds` in task 2.5 (`4c4aff677c`). The other names and statuses
    are recorded in "Server as it landed".
 2. Answered in task 2.1: the limits are in "Server as it landed" and fix

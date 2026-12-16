@@ -50,6 +50,7 @@ import {
   InvalidRecoverySecretError,
   PortalHasAnotherRecoveryKeyError,
   RecoveryKeyNotConfirmedError,
+  RecoveryKeyPasswordRefusedError,
 } from "./recovery-key-errors";
 import { deriveRecoveryPublicKey } from "./recovery-session";
 import {
@@ -128,6 +129,10 @@ export function confirmRecoveryWords(
 const statusOf = (error: unknown) =>
   (error as { response?: { status?: number } } | null)?.response?.status;
 
+// The panel is the owner's on a self-hosted portal, so a 403 there is the password.
+const refusedAs = (error: unknown) =>
+  statusOf(error) === 403 ? new RecoveryKeyPasswordRefusedError() : error;
+
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // When a read finds no key yet: 2, 5 and 10 seconds after the first, then
@@ -153,6 +158,7 @@ async function idInSettings(publicKey: string): Promise<string | null> {
  */
 export async function registerRecoveryKey(
   draft: RecoveryKeyDraft,
+  passwordHash: string,
 ): Promise<{ id: string; fingerprint: string }> {
   const entry = issued.get(draft);
   if (!entry?.confirmed) throw new RecoveryKeyNotConfirmedError();
@@ -161,7 +167,7 @@ export async function registerRecoveryKey(
   let lost: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const { id } = await sendRecoveryKey(publicKey);
+      const { id } = await sendRecoveryKey(publicKey, passwordHash);
       return { id, fingerprint: draft.fingerprint };
     } catch (error) {
       const status = statusOf(error);
@@ -179,7 +185,7 @@ export async function registerRecoveryKey(
           await pause(Math.max(0, startedAt + at - Date.now()));
         }
       }
-      if (status !== undefined) throw error;
+      if (status !== undefined) throw refusedAs(error);
       lost = error;
       const id = await idInSettings(publicKey);
       if (id) return { id, fingerprint: draft.fingerprint };
@@ -196,6 +202,7 @@ export async function registerRecoveryKey(
  */
 export async function replaceRecoveryKey(
   draft: RecoveryKeyDraft,
+  passwordHash: string,
 ): Promise<{ id: string; fingerprint: string }> {
   const entry = issued.get(draft);
   if (!entry?.confirmed) throw new RecoveryKeyNotConfirmedError();
@@ -203,10 +210,10 @@ export async function replaceRecoveryKey(
   let lost: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const { id } = await sendReplacement(entry.publicKey);
+      const { id } = await sendReplacement(entry.publicKey, passwordHash);
       return { id, fingerprint: draft.fingerprint };
     } catch (error) {
-      if (statusOf(error) !== undefined) throw error;
+      if (statusOf(error) !== undefined) throw refusedAs(error);
       lost = error;
     }
   }

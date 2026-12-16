@@ -77,12 +77,15 @@ export async function updateEncryptionKeys(data: TPrivacyRoomRequest) {
   return res ?? [];
 }
 
-/** Registers the public half of the portal's recovery key (createRecoveryKey). */
-export async function createRecoveryKey(publicKey: string) {
+/**
+ * Registers the public half of the portal's recovery key (createRecoveryKey).
+ * `passwordHash` is the owner's password hashed as for the sign-in.
+ */
+export async function createRecoveryKey(publicKey: string, passwordHash: string) {
   return (await request({
     method: "post",
     url: "privacyroom/recoveryKey",
-    data: { publicKey },
+    data: { publicKey, passwordHash },
   })) as TRecoveryKey;
 }
 
@@ -213,11 +216,11 @@ export async function setRecoveryAccess(
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */
-export async function replaceRecoveryKey(publicKey: string) {
+export async function replaceRecoveryKey(publicKey: string, passwordHash: string) {
   return (await request({
     method: "put",
     url: "privacyroom/recoveryKey",
-    data: { publicKey },
+    data: { publicKey, passwordHash },
   })) as TRecoveryKey;
 }
 

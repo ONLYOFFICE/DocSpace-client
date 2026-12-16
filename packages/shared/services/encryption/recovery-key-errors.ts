@@ -54,6 +54,14 @@ export class RecoveryKeyNotConfirmedError extends CryptoError {
   }
 }
 
+/** The server refused the owner's password, or its attempts are blocked. */
+export class RecoveryKeyPasswordRefusedError extends CryptoError {
+  constructor() {
+    super("The owner's password was refused", "RECOVERY_KEY_PASSWORD_REFUSED");
+    this.name = "RecoveryKeyPasswordRefusedError";
+  }
+}
+
 /** The portal holds a recovery key other than the one just generated. */
 export class PortalHasAnotherRecoveryKeyError extends CryptoError {
   constructor() {

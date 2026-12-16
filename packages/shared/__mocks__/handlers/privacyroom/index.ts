@@ -525,8 +525,12 @@ export type RecoveryKeyHandlersOptions = {
   docSpaceAdmins?: string[];
   /** The recovery administrators the owner listed before. */
   recoveryAdmins?: string[];
+  /** The owner's password hashed as for the sign-in; `RECOVERY_KEY_OWNER_PASSWORD_HASH` when left out. */
+  ownerPasswordHash?: string;
   handle?: { current: RecoveryKeyHandlerHandle | null };
 };
+
+export const RECOVERY_KEY_OWNER_PASSWORD_HASH = "owner-password-hash";
 
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -580,10 +584,13 @@ const isCanonicalPublicKey = (value: unknown) => {
 /**
  * Mirrors PrivacyRoomControllerCommon.CreateRecoveryKey ->
  * RecoveryKeyManager.CreateAsync (HttpPost "recoveryKey", operationId
- * createRecoveryKey, ../server at fd6d3371a8): in the server's order, 403
+ * createRecoveryKey, ../server at bba0618c8a): in the server's order, 403
  * "Access denied" on SaaS and for anybody but the portal owner (a
  * SecurityException), 400 for a public key that is not canonical base64 of 32
- * bytes or is a point of small order (ArgumentException), 409 while the portal
+ * bytes or is a point of small order (ArgumentException), 400 for a missing or
+ * empty `passwordHash`, 403 "The password is wrong" for another hash than the
+ * owner's (DemandOwnerWithPasswordAsync; the attempt limit of the sign-in,
+ * which answers the same, is not mirrored), 409 while the portal
  * has a key (CustomHttpException); otherwise 201 with RecoveryKeyDto { id, publicKey, state: "active" }
  * and an id the server issues.
  */
@@ -686,7 +693,22 @@ export const recoveryKeyHandlers = (
   }
   const readBody = async (request: Request) => {
     const text = await request.text();
-    return (text ? JSON.parse(text) : null) as { publicKey?: unknown } | null;
+    return (text ? JSON.parse(text) : null) as {
+      publicKey?: unknown;
+      passwordHash?: unknown;
+    } | null;
+  };
+  const passwordRefusal = (body: { passwordHash?: unknown } | null) => {
+    if (typeof body?.passwordHash !== "string" || !body.passwordHash) {
+      return errorResponse(
+        400,
+        "Value does not fall within the expected range. (Parameter 'passwordHash')",
+      );
+    }
+    if (body.passwordHash !== (opts.ownerPasswordHash ?? RECOVERY_KEY_OWNER_PASSWORD_HASH)) {
+      return errorResponse(403, "The password is wrong");
+    }
+    return null;
   };
   const issue = (publicKey: string) => {
     key = { id: crypto.randomUUID(), publicKey, state: "active" };
@@ -750,6 +772,8 @@ export const recoveryKeyHandlers = (
           "Value does not fall within the expected range. (Parameter 'publicKey')",
         );
       }
+      const refusedPassword = passwordRefusal(body);
+      if (refusedPassword) return refusedPassword;
       if (key) {
         return errorResponse(409, "The portal already has a recovery key");
       }
@@ -759,9 +783,9 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
      * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
-     * replaceRecoveryKey, ../server at 1ac148115b): in the server's order,
+     * replaceRecoveryKey, ../server at bba0618c8a): in the server's order,
      * 403 "Access denied" on SaaS and for anybody but the portal owner, 400
-     * as at creation, 404 without a key, 200 with the current key and no
+     * and 403 for the key and the password as at creation, 404 without a key, 200 with the current key and no
      * announcement for the public key the portal has, 409 while a file the
      * coverage summary counts holds a wrap for the current key
      * (`setKeyHasWraps`); otherwise the wraps left under the current id are
@@ -1133,6 +1157,8 @@ export const recoveryKeyHandlers = (
           "Value does not fall within the expected range. (Parameter 'publicKey')",
         );
       }
+      const refusedPassword = passwordRefusal(body);
+      if (refusedPassword) return refusedPassword;
       if (!key) return errorResponse(404, "The portal has no recovery key");
       if (key.publicKey === body!.publicKey) return okResponse(key);
       if (keyHasWraps) {

@@ -50,6 +50,7 @@ import {
   privacyroomKeysHandlers,
   privacyroomAccessHandlers,
   recoveryKeyHandlers,
+  RECOVERY_KEY_OWNER_PASSWORD_HASH,
   type PrivacyroomHandlerHandle,
   type PrivacyroomAccessHandlerHandle,
   type RecoveryKeyHandlerHandle,
@@ -137,6 +138,13 @@ const send = async (method: "POST" | "PUT", body: KeyBody) => {
   });
   return { status: res.status, body: (await res.json()) as Envelope };
 };
+
+// Every creation and replacement carries the owner's password, as the
+// server's PrivacyRoomTestBase adds it, unless the case names its own.
+const withPassword = (body: unknown) =>
+  body && typeof body === "object" && !("passwordHash" in body)
+    ? { ...body, passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH }
+    : body;
 
 const getKeys = async () => (await (await fetch(KEYS_URL)).json()) as Envelope;
 
@@ -500,7 +508,7 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
     const res = await fetch(URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(withPassword(body)),
     });
     return {
       status: res.status,
@@ -624,7 +632,7 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
     const res = await fetch(URL, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(withPassword(body)),
     });
     return {
       status: res.status,
@@ -717,6 +725,72 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
       { id: first.id, state: "active" },
       { id: replaced.id, state: "active" },
     ]);
+  });
+});
+
+describe("privacyroom mock - the owner's password at the creation and the replacement (RecoveryKeyManager.DemandOwnerWithPasswordAsync, ../server at bba0618c8a)", () => {
+  const URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const FIRST = btoa("k".repeat(32));
+  const SECOND = btoa("x".repeat(32));
+  const send = async (method: "POST" | "PUT", body: unknown) => {
+    const res = await fetch(URL, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: { id: string; publicKey: string; state: string };
+        error?: { message: string };
+      },
+    };
+  };
+
+  it("Password correct", async () => {
+    const created = await send("POST", {
+      publicKey: FIRST,
+      passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH,
+    });
+    const replaced = await send("PUT", {
+      publicKey: SECOND,
+      passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH,
+    });
+
+    expect(created.status).toBe(201);
+    expect(replaced.status).toBe(200);
+    expect(recoveryHandle.current!.getRecoveryKey()?.publicKey).toBe(SECOND);
+  });
+
+  it("Password missing or wrong", async () => {
+    for (const method of ["POST", "PUT"] as const) {
+      for (const passwordHash of [undefined, ""]) {
+        const { status, body } = await send(method, { publicKey: FIRST, passwordHash });
+        expect(status).toBe(400);
+        expect(body.error?.message).toBe(
+          "Value does not fall within the expected range. (Parameter 'passwordHash')",
+        );
+      }
+      const { status, body } = await send(method, {
+        publicKey: FIRST,
+        passwordHash: "another-hash",
+      });
+      expect(status).toBe(403);
+      expect(body.error?.message).toBe("The password is wrong");
+    }
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+    expect(recoveryHandle.current!.getAnnouncements()).toEqual([]);
+  });
+
+  it("The password is checked after the key and before the store", async () => {
+    const first = (
+      await send("POST", { publicKey: FIRST, passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH })
+    ).body.response!;
+
+    expect((await send("POST", { publicKey: SECOND, passwordHash: "x" })).status).toBe(403);
+    expect((await send("PUT", { publicKey: FIRST, passwordHash: "x" })).status).toBe(403);
+    expect((await send("PUT", { publicKey: "", passwordHash: "x" })).status).toBe(400);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
   });
 });
 
@@ -932,7 +1006,7 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
     const created = await fetch(api, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
     });
     keyId = ((await created.json()) as { response: { id: string } }).response.id;
     filesHandle.current!.setFiles([
@@ -1210,7 +1284,7 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     await fetch(KEY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
     });
     recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
     recoveryHandle.current!.setDocSpaceAdmin(OTHER_ADMIN, true);
@@ -1300,7 +1374,7 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
     await fetch(KEY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ publicKey: btoa("k".repeat(32)) }),
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
     });
     recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
     await fetch(`${KEY_URL}/admins`, {
@@ -1357,9 +1431,11 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
   });
   let keyId = "";
   const withUser = async () => {
-    const created = await call<{ id: string }>(KEY_URL, "POST", {
-      publicKey: btoa("k".repeat(32)),
-    });
+    const created = await call<{ id: string }>(
+      KEY_URL,
+      "POST",
+      withPassword({ publicKey: btoa("k".repeat(32)) }),
+    );
     keyId = created.body.response!.id;
     const ofKey = (wrap: string) => entry(keyId, keyId, wrap);
     filesHandle.current!.setFiles([

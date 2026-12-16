@@ -632,7 +632,7 @@ New texts:
 | `OrganizationKeyCheckSecretText` | Enter the 24 words to check that they belong to this key. Nothing is sent to the server. |
 | `OrganizationKeyCheckMatch` | These words belong to the organization key. |
 | `OrganizationKeyCheckOtherKey` | These words belong to another key. |
-| `OrganizationKeyReplace` | Replace key |
+| `OrganizationKeyReplace` | Replace organization key |
 | `OrganizationKeyReplaceText` | A key can be replaced while no file is prepared for recovery with it. Every user will be asked to review the new key. |
 | `OrganizationKeyReplaceRefused` | Files are already prepared for recovery with this key, so it cannot be replaced. |
 | `RestoreAccess` | Restore access |

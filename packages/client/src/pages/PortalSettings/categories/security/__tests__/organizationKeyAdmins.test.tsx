@@ -114,3 +114,21 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(getRecoveryKeyAdmins).not.toHaveBeenCalled();
   });
 });
+
+describe("The tab offers no way to switch the key off", () => {
+  it("Tab with an active key", async () => {
+    renderTab({ isOwner: true });
+
+    await screen.findByTestId("organization_key_admin");
+    expect(
+      Array.from(
+        new Set(screen.getAllByRole("button").map((button) => button.textContent)),
+      ).sort(),
+    ).toEqual([
+      "Common:AddButton",
+      "Common:OrganizationKeyCheckSecret",
+      "Common:OrganizationKeyReplace",
+      "Common:Remove",
+    ]);
+  });
+});

@@ -34,6 +34,7 @@
  */
 
 import { observer } from "mobx-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
@@ -45,6 +46,7 @@ import { useStores } from "SRC_DIR/store/useStore";
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
+import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
@@ -53,6 +55,7 @@ const OrganizationKey = () => {
   const fingerprint = activeRecoveryKey?.fingerprint;
   const isRecoveryAdmin = !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
   const isOwner = !!userStore.user?.isOwner;
+  const [panel, setPanel] = useState<"create" | "replace" | null>(null);
 
   return (
     <div className={styles.container} data-testid="organization_key_tab">
@@ -77,6 +80,7 @@ const OrganizationKey = () => {
           label={t("Common:OrganizationKeyCreate")}
           testId="organization_key_create"
           scale={false}
+          onClick={() => setPanel("create")}
         />
       ) : null}
       {activeRecoveryKey && (isOwner || isRecoveryAdmin) ? (
@@ -84,6 +88,21 @@ const OrganizationKey = () => {
           <OrganizationKeyCheck published={activeRecoveryKey} />
           <OrganizationKeyAdmins canEdit={isOwner} />
         </>
+      ) : null}
+      {activeRecoveryKey && isOwner ? (
+        <div>
+          <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
+          <Button
+            size={ButtonSize.small}
+            label={t("Common:OrganizationKeyReplace")}
+            testId="organization_key_replace"
+            scale={false}
+            onClick={() => setPanel("replace")}
+          />
+        </div>
+      ) : null}
+      {panel ? (
+        <OrganizationKeyCreatePanel mode={panel} onClose={() => setPanel(null)} />
       ) : null}
     </div>
   );

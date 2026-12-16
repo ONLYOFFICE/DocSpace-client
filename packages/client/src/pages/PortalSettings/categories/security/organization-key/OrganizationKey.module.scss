@@ -35,3 +35,11 @@
 .adminNote {
   color: var(--text-secondary);
 }
+
+.words {
+  margin: 0;
+  padding-inline-start: 24px;
+  columns: 3;
+  font-family: "Roboto Mono", monospace;
+  user-select: all;
+}

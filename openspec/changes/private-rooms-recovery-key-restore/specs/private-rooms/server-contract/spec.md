@@ -49,7 +49,7 @@ The server SHALL carry, inside the recovery key of the files settings, a boolean
 - **THEN** the boolean is absent
 
 ### Requirement: Creating and replacing the recovery key needs the owner's password
-The server SHALL create or replace the recovery key of a portal only when the request carries, next to the public key, the hash of the password of the portal owner's account as the sign-in sends it, and the hash is the account's. It SHALL refuse a wrong password and an account that has no password with two answers a client can tell apart, and SHALL store nothing in either case.
+The server SHALL create or replace the recovery key of a portal only when the request carries, next to the public key, the hash of the password of the portal owner's account as the sign-in sends it, and the hash is the account's. It SHALL refuse a missing hash with one answer and a wrong password, also of an owner who signs in through SSO or LDAP and has set no password of the portal, with another, and SHALL store nothing in either case.
 
 #### Scenario: Password correct
 - **WHEN** the portal owner creates or replaces the key with the hash of the account's password
@@ -58,10 +58,6 @@ The server SHALL create or replace the recovery key of a portal only when the re
 #### Scenario: Password missing or wrong
 - **WHEN** the request comes without a password hash or with a wrong one
 - **THEN** the server refuses it and the stored key is as it was
-
-#### Scenario: Account without a password
-- **WHEN** the owner's account has no password, since the owner signs in through SSO or LDAP only
-- **THEN** the server refuses the request with an answer of its own, and the stored key is as it was
 
 ### Requirement: A recovery administrator reads what a user needs returned
 The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user that have files that need access, with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no file-key entry made for a key of the user's current set.

@@ -39,8 +39,7 @@ issued by the organization.
 - A tab "Organization key" in the Security category of the portal settings,
   on a self-hosted portal only: the creation of the key in three steps with
   the password of the owner's account, sent as the hash the sign-in form
-  builds, with one text for a wrong password and one for an account that
-  has none, the fingerprint, the list of recovery
+  builds, with one text for a refused password, the fingerprint, the list of recovery
   administrators, the check of the secret, and the replacement of a key no
   file is wrapped for.
 - Recovery of one user in the browser of a recovery administrator, started

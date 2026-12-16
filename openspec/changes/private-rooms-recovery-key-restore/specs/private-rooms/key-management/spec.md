@@ -36,10 +36,6 @@ The system SHALL let only the portal owner create the recovery key, in three ste
 - **WHEN** the server refuses the password as wrong
 - **THEN** no key is registered, Common:OrganizationKeyPasswordWrong is shown at the field, and the same words can be registered with another password
 
-#### Scenario: Account without a password
-- **WHEN** the server answers that the owner's account has no password
-- **THEN** no key is registered, and Common:OrganizationKeyPasswordMissing tells the owner to set a password in the profile first
-
 #### Scenario: Page reloaded before the last step
 - **WHEN** the page is reloaded before the registration
 - **THEN** no key is registered and the creation starts with new words
@@ -91,7 +87,7 @@ The system SHALL offer the action Common:OrganizationKeyCheckSecret to the porta
 - **THEN** no request is sent
 
 ### Requirement: A key without wraps is replaced from the tab
-The system SHALL offer the action Common:OrganizationKeyReplace to the portal owner only, with the same three steps as the creation, the password and its two refusals. When the server refuses the replacement because files are prepared for recovery with the key, it SHALL show Common:OrganizationKeyReplaceRefused and keep the key.
+The system SHALL offer the action Common:OrganizationKeyReplace to the portal owner only, with the same three steps as the creation and the same refusal of the password. When the server refuses the replacement because files are prepared for recovery with the key, it SHALL show Common:OrganizationKeyReplaceRefused and keep the key.
 
 #### Scenario: Replaced
 - **WHEN** the owner passes the three steps while no file has an entry for the key

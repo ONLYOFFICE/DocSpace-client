@@ -57,6 +57,8 @@ import {
 	FileActions,
 } from "SRC_DIR/components/PanelComponents";
 
+import { isFailedRow } from "./failedFirst";
+
 class FileRow extends Component {
 	constructor(props) {
 		super(props);
@@ -287,8 +289,7 @@ class FileRow extends Component {
 
 					{item.fileId && !item.error && !this.state.showFinalProgress ? (
 						<FileActions item={item} />
-					) : (item.error || (!item.fileId && uploaded)) &&
-						!this.state.showFinalProgress ? (
+					) : isFailedRow(item, uploaded) && !this.state.showFinalProgress ? (
 						<ErrorFile
 							t={t}
 							item={item}

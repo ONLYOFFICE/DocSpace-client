@@ -108,7 +108,13 @@ session finished despite the cancel SHALL be shown as uploaded.
 A file that fails SHALL be marked failed while the rest continue. One error SHALL be toasted as is; several SHALL be
 summed up in one toast; a quota error SHALL win with the uploaded and total counts; a password-protected file SHALL get
 its own warning. Retry SHALL re-upload a failed file, or only finalize again when its parts were all stored, and a quota
-retry SHALL re-upload exactly the files that failed for quota.
+retry SHALL re-upload exactly the files that failed for quota. The upload panel SHALL list failed files first.
+
+#### Scenario: Failed files on top
+
+- **WHEN** some files of a large upload fail
+- **THEN** the upload panel lists them first, both they and the other files in upload order, and a retried file goes
+  back to its place
 
 #### Scenario: Only finalize failed
 

@@ -43,6 +43,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 161, 210, 248` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:456, 557` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
+| Upload panel lists failed files first, upload order kept in both groups, a retried file back in place | `packages/client/src/components/panels/UploadPanel/__tests__/failedFirst.test.js:58, 85, 95` | UNIT-CONFIRMED |
 | **Conversion offered on upload** | | |
 | Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 191, 217` | UNIT-CONFIRMED |
 | Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:355-562`; `upload/UploadDataStore.retry.test.ts:367, 623` | UNIT-CONFIRMED |

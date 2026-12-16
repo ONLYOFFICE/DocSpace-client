@@ -1745,16 +1745,20 @@ class FilesStore {
     return this.selection.length > 0;
   }
 
+  // The websites of a knowledge base are rows of the list as well, and
+  // "select all" takes them, so they count here.
   get isHeaderIndeterminate() {
-    const items = [...this.files, ...this.folders];
+    const itemsCount =
+      this.files.length + this.folders.length + this.websites.length;
     return this.isHeaderVisible && this.selection.length
-      ? this.selection.length < items.length
+      ? this.selection.length < itemsCount
       : false;
   }
 
   get isHeaderChecked() {
-    const items = [...this.files, ...this.folders];
-    return this.isHeaderVisible && this.selection.length === items.length;
+    const itemsCount =
+      this.files.length + this.folders.length + this.websites.length;
+    return this.isHeaderVisible && this.selection.length === itemsCount;
   }
 
   get hasCommonFolder() {

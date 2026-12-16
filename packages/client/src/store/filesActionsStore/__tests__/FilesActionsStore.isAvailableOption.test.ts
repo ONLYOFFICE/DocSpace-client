@@ -196,4 +196,21 @@ describe("FilesActionsStore.isAvailableOption — characterization", () => {
       createTestFilesActionsStore().isAvailableOption("nonsense-option"),
     ).toBe(false);
   });
+
+  it("copy / download: a website in the selection is skipped, not counted against it", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+    const file = sec({ Copy: true, Download: true });
+
+    const mixed = createTestFilesActionsStore({
+      filesStore: { hasSelection: true, selection: [website, file] },
+    });
+    expect(mixed.isAvailableOption("copy")).toBe(true);
+    expect(mixed.isAvailableOption("download")).toBe(true);
+
+    const websitesOnly = createTestFilesActionsStore({
+      filesStore: { hasSelection: true, selection: [website] },
+    });
+    expect(websitesOnly.isAvailableOption("copy")).toBe(false);
+    expect(websitesOnly.isAvailableOption("download")).toBe(false);
+  });
 });

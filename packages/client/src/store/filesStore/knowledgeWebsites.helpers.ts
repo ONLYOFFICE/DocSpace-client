@@ -66,6 +66,18 @@ export const isWebsiteItem = (
 ): boolean => !!item?.isWebsite;
 
 /**
+ * A selection without its websites. Download, copy and move work on files and
+ * folders by id; a website's row id is neither, so every place that turns a
+ * selection into ids for those operations goes through this first.
+ */
+export const withoutWebsites = <T extends { isWebsite?: boolean }>(
+  items: T[],
+): T[] =>
+  items.some((item) => isWebsiteItem(item))
+    ? items.filter((item) => !isWebsiteItem(item))
+    : items;
+
+/**
  * The address as the list shows it: without its scheme. The slash that closes
  * a bare host goes too; the one that closes a path stays, as the server holds
  * "example.com/docs" and "example.com/docs/" as two websites and their rows

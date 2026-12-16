@@ -5,6 +5,7 @@ import {
   getWebsiteItemId,
   getWebsiteTitle,
   normalizeWebsiteUrl,
+  withoutWebsites,
 } from "../knowledgeWebsites.helpers";
 
 const website = (id: number, url: string, creatorId = "user-1") => ({
@@ -123,5 +124,22 @@ describe("buildWebsiteItems", () => {
       "separator0",
       "show-info",
     ]);
+  });
+});
+
+describe("withoutWebsites", () => {
+  it("drops the website rows and keeps the rest in order", () => {
+    type TRow = { id: number | string; isFolder?: boolean; isWebsite?: boolean };
+    const file: TRow = { id: 1 };
+    const folder: TRow = { id: 2, isFolder: true };
+    const site: TRow = { id: "website-3", isWebsite: true };
+
+    expect(withoutWebsites([site, file, folder])).toEqual([file, folder]);
+  });
+
+  it("returns the same array when it holds no website", () => {
+    const items: { id: number; isWebsite?: boolean }[] = [{ id: 1 }, { id: 2 }];
+
+    expect(withoutWebsites(items)).toBe(items);
   });
 });

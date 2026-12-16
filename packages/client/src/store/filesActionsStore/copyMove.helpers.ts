@@ -66,6 +66,7 @@ import type {
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import i18n from "../../i18n";
 import { resolveOwnKeysForAction } from "SRC_DIR/helpers/ownKeyListNotice";
+import { withoutWebsites } from "../filesStore/knowledgeWebsites.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type DialogsStore from "../DialogsStore";
 import type { TUploadTarget } from "../uploadDataStore/helpers";
@@ -752,7 +753,7 @@ self: FilesActionStore,
     ? [bufferSelection]
     : self.filesStore.selection;
 
-  selection = selection.filter(
+  selection = withoutWebsites(selection).filter(
     (el) => !el.isFolder || el.id !== destFolderId,
   );
 

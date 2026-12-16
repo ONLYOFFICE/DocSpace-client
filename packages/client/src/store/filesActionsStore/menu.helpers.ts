@@ -39,6 +39,7 @@ import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { TTranslation } from "@docspace/shared/types";
 import FilesHeaderOptionStore from "../FilesHeaderOptionStore";
+import { withoutWebsites } from "../filesStore/knowledgeWebsites.helpers";
 import { convertToArray } from "./helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TItemsCollection } from "../FilesActionsStore";
@@ -57,11 +58,18 @@ self: FilesActionStore,option: string
   } = self.filesStore;
 
   const { rootFolderType } = self.selectedFolderStore;
-  const canDownload = selection.every((s) => s.security?.Download);
+  // A website of a knowledge base is neither downloaded nor copied: those
+  // two actions skip it, so they are judged by the rest of the selection, as
+  // the menu of a right click does.
+  const transferable = withoutWebsites(selection);
+  const hasTransferable = transferable.length > 0 || selection.length === 0;
+  const canDownload =
+    hasTransferable && transferable.every((s) => s.security?.Download);
 
   switch (option) {
     case "copy": {
-      const canCopy = selection.every((s) => s.security?.Copy);
+      const canCopy =
+        hasTransferable && transferable.every((s) => s.security?.Copy);
 
       return hasSelection && canCopy;
     }

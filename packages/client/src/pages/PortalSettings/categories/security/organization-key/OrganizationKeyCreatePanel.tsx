@@ -144,6 +144,7 @@ export const OrganizationKeyCreatePanel = ({
       visible
       onClose={onClose}
       displayType={ModalDialogType.modal}
+      autoMaxHeight
       dataTestId="organization_key_create_panel"
     >
       <ModalDialog.Header>
@@ -162,7 +163,11 @@ export const OrganizationKeyCreatePanel = ({
               ))}
             </ol>
             {current ? (
-              <Text fontSize="13px" className={styles.fingerprint}>
+              <Text
+                fontSize="13px"
+                className={styles.fingerprint}
+                dataTestId="organization_key_draft_fingerprint"
+              >
                 <FingerprintGroups fingerprint={current.fingerprint} />
               </Text>
             ) : null}

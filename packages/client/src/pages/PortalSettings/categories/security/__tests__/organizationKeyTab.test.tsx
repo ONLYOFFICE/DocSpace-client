@@ -32,15 +32,20 @@ type Portal = {
   appOn?: boolean;
   isOwner?: boolean;
   recoveryKey?: boolean;
+  settingsIsLoaded?: boolean;
+  keyPending?: boolean;
 };
 
 const ensureLoaded = vi.fn();
+const getFilesSettings = vi.fn();
 
 const storesOf = ({
   standalone = true,
   appOn = true,
   isOwner = false,
   recoveryKey = false,
+  settingsIsLoaded = true,
+  keyPending = false,
 }: Portal) => ({
   settingsStore: {
     standalone,
@@ -55,7 +60,9 @@ const storesOf = ({
   },
   userStore: { user: { isOwner, isAdmin: true } },
   filesSettingsStore: {
-    settingsIsLoaded: true,
+    settingsIsLoaded,
+    isRecoveryKeyPending: keyPending,
+    getFilesSettings,
     activeRecoveryKey: recoveryKey
       ? { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" }
       : null,
@@ -96,6 +103,7 @@ const tab = () => screen.queryByText("Common:OrganizationKeyTab");
 
 beforeEach(() => {
   ensureLoaded.mockClear();
+  getFilesSettings.mockClear();
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -161,6 +169,18 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
   it("Administrator with a key", () => {
     openTabAddress({ recoveryKey: true });
     expect(screen.getByTestId("settings_view")).toBeInTheDocument();
+    expect(getFilesSettings).not.toHaveBeenCalled();
+  });
+
+  it("The tab address opened first loads the files settings before it decides", () => {
+    openTabAddress({ recoveryKey: false, settingsIsLoaded: false });
+    expect(getFilesSettings).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("access_portal_tab")).toBeNull();
+    expect(screen.queryByTestId("settings_view")).toBeNull();
+
+    openTabAddress({ keyPending: true });
+    expect(screen.queryByTestId("access_portal_tab")).toBeNull();
+    expect(screen.queryByTestId("settings_view")).toBeNull();
   });
 });
 

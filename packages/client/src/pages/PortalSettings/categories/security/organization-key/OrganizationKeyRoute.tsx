@@ -34,7 +34,10 @@
  */
 
 import { observer } from "mobx-react";
+import { useEffect } from "react";
 import { Navigate } from "react-router";
+
+import { useStores } from "SRC_DIR/store/useStore";
 
 import { ViewComponent } from "../../../View";
 import { useOrganizationKeyTab } from "./useOrganizationKeyTab";
@@ -43,8 +46,16 @@ const View = ViewComponent as unknown as React.ComponentType;
 
 export const OrganizationKeyRoute = observer(() => {
   const { isPending, isAvailable } = useOrganizationKeyTab();
+  const { settingsStore, filesSettingsStore } = useStores();
+  const isWaitingForSettings =
+    settingsStore.standalone && !filesSettingsStore.settingsIsLoaded;
 
-  if (isPending) return null;
+  useEffect(() => {
+    if (isWaitingForSettings) filesSettingsStore.getFilesSettings();
+  }, [isWaitingForSettings, filesSettingsStore]);
+
+  if (isPending || isWaitingForSettings || filesSettingsStore.isRecoveryKeyPending)
+    return null;
   if (isAvailable) return <View />;
   return <Navigate to="/portal-settings/security/access-portal" replace />;
 });

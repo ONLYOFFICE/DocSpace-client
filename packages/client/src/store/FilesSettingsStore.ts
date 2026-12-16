@@ -476,6 +476,16 @@ class FilesSettingsStore {
       .catch(() => {});
   };
 
+  /** An active key whose fingerprint is not ready yet. */
+  get isRecoveryKeyPending() {
+    const key = this.recoveryKey;
+    return (
+      key?.state === "active" &&
+      isPublicKey(key.publicKey) &&
+      !this.activeRecoveryKey
+    );
+  }
+
   /** Reads the recovery key of the files settings again; a failed read changes nothing. */
   refreshRecoveryKey = () =>
     api.files

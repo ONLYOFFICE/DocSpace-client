@@ -5,6 +5,11 @@
   max-width: 700px;
 }
 
+.container > button,
+.admins > button {
+  align-self: flex-start;
+}
+
 .fingerprint {
   font-family: "Roboto Mono", monospace;
   letter-spacing: 0.5px;

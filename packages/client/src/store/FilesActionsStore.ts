@@ -50,6 +50,7 @@ import {
   VectorizationStatus,
 } from "@docspace/shared/enums";
 import { makeAutoObservable } from "mobx";
+import { isWebsiteItem } from "./filesStore/knowledgeWebsites.helpers";
 import RoomsFilter from "@docspace/shared/api/rooms/filter";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
@@ -221,6 +222,10 @@ export type TItemSecurity = Partial<TFileSecurity & TFolderSecurity & TRoomSecur
 export type TActionItem = {
   id: number;
   title: string;
+  /** A website of a knowledge base, with the server's id and its address. */
+  isWebsite?: boolean;
+  websiteId?: number;
+  url?: string;
   security?: TItemSecurity;
   viewAccessibility?: TFileViewAccessibility;
   fileExst?: string;
@@ -351,6 +356,7 @@ type TFilesStore = {
   setSelected: (selected: string, clearBuffer?: boolean) => void;
   setSelection: (selection: TActionItem[]) => void;
   setBufferSelection: (bufferSelection: Nullable<TActionItem>) => void;
+  removeWebsites: (websiteIds: number[]) => void;
   setHotkeyCaret: (caret: Nullable<TActionItem>) => void;
   setHotkeyCaretStart: (caretStart: Nullable<TActionItem>) => void;
   setEnabledHotkeys: (enabledHotkeys: boolean) => void;
@@ -473,8 +479,21 @@ class FilesActionStore {
   get isDeleteConfirmationForced() {
     return (
       this.filesSettingsStore.confirmDelete ||
-      this.treeFoldersStore.isPrivacyFolder
+      this.treeFoldersStore.isPrivacyFolder ||
+      this.hasWebsiteToDelete
     );
+  }
+
+  /**
+   * The items a delete would take hold a website of a knowledge base. A
+   * website has no Trash, so its deletion is always confirmed.
+   */
+  get hasWebsiteToDelete() {
+    const { selection, bufferSelection } = this.filesStore;
+
+    return selection.length > 0
+      ? selection.some((item) => isWebsiteItem(item))
+      : isWebsiteItem(bufferSelection);
   }
 
   constructor(

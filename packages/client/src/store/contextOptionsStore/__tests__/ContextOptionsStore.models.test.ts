@@ -99,9 +99,10 @@ describe("ContextOptionsStore.getFolderModel — characterization", () => {
 describe("ContextOptionsStore.getFolderModel — Knowledge room", () => {
   const knowledgeRoom = { security: { Create: true }, roomType: RoomsType.KnowledgeRoom };
 
-  it("offers the workspace and device uploads, in the empty view's order", () => {
+  it("offers a public website, then the workspace and device uploads, in the empty view's order", () => {
     const store = createTestContextOptionsStore({ selectedFolderStore: knowledgeRoom });
     expect(menuShape(store.getFolderModel(t) as unknown[])).toEqual([
+      { key: "add-public-website", label: "Common:AddPublicWebsite" },
       { key: "upload-from-storage", label: "EmptyView:UploadFromPortalTitle" },
       { key: "upload-from-device", label: "EmptyView:UploadDeviceOptionTitle" },
     ]);

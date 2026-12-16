@@ -56,6 +56,7 @@ import Groups from "./views/Groups";
 
 import FilesView from "./views/FilesView";
 import AiTemplate from "./views/AiTemplate";
+import Website, { type TWebsiteSelection } from "./views/Website";
 
 import commonStyles from "./helpers/Common.module.scss";
 
@@ -180,6 +181,10 @@ const InfoPanelBodyGeneral = ({
 
     if (isSeveralItems || Array.isArray(selection))
       return <SeveralItems selectedItems={selection} />;
+
+    // A website of a knowledge base: its properties alone, without tabs.
+    if (selection && "isWebsite" in selection && selection.isWebsite)
+      return <Website selection={selection as unknown as TWebsiteSelection} />;
 
     if (isNoItem || !selection) {
       const lockedSharedRoomProps = isLockedSharedRoom

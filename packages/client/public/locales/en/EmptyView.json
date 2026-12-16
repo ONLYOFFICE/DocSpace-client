@@ -45,6 +45,7 @@
   "InviteNewUsers": "Invite new users",
   "InviteRootRoomDescription": "Send an invitation to add new members to the workspace",
   "InviteUsersOptionDescription": "Add members to work together in the room",
+  "KnowledgeBaseAddWebsiteDescription": "Add the address of a public web page for AI chats to open",
   "KnowledgeBaseEmptyDescription": "Add the files the assistant should look for answers in.",
   "KnowledgeBaseEmptyTitle": "No files here yet",
   "KnowledgeBaseEmptyUserDescription": "Files added by the admins of this knowledge base will appear here.",

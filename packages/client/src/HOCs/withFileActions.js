@@ -552,7 +552,10 @@ export default function withFileActions(WrappedFileItem) {
       const isDisabledDropItem = item.security?.Create === false;
 
       const draggable =
-        !isRecycleBinFolder && selectedItem && !isDisabledDropItem;
+        !isRecycleBinFolder &&
+        selectedItem &&
+        !isDisabledDropItem &&
+        !item.isWebsite;
 
       const isFolder = selectedItem ? false : !!item.isFolder;
 
@@ -592,7 +595,8 @@ export default function withFileActions(WrappedFileItem) {
           operation !== OPERATIONS_NAME.copy;
       }
 
-      const dragIsDisabled = isItemDragDisabled({
+      // A website of a knowledge base is no file: it is never moved.
+      const dragIsDisabled = !!item.isWebsite || isItemDragDisabled({
         isRecycleBinFolder,
         isRoomsFolder,
         isArchiveFolder,

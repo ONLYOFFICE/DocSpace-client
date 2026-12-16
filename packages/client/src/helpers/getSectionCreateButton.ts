@@ -61,7 +61,7 @@ export type GetSectionCreateButtonParams = {
   search?: string;
   isFormsSection: boolean;
   isFormsFolder: boolean;
-  /** An open knowledge base (a Knowledge room): its button adds files. */
+  /** An open knowledge base (a Knowledge room): its button adds files and websites. */
   isKnowledgeBase?: boolean;
 
   selectedFolderId?: number | string;
@@ -168,8 +168,9 @@ export const getSectionCreateButton = ({
   return {
     showMainButton: true,
     mainButtonProps: {
-      // A knowledge base only takes files: from the storage or the device.
-      text: isKnowledgeBase ? t("Common:AddFiles") : t("Common:New"),
+      // A knowledge base takes what exists already: files from the storage
+      // or the device, and public websites.
+      text: isKnowledgeBase ? t("Common:AddButton") : t("Common:New"),
       isDropdown: true,
       model,
     },

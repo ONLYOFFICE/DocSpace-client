@@ -100,7 +100,11 @@ import {
 } from "@docspace/shared/utils/filterConstants";
 
 import type { Nullable, TViewAs } from "@docspace/shared/types";
-import type { TFile, TFolder } from "@docspace/shared/api/files/types";
+import type {
+  TFile,
+  TFolder,
+  TKnowledgeWebsite,
+} from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TPathParts } from "@docspace/shared/types";
 import type { VectorizationStatus } from "@docspace/shared/enums";
@@ -149,6 +153,11 @@ import type {
   TRemovedRoomsTypes,
 } from "./filesStore/types";
 import { buildFilesListItems } from "./filesStore/filesList.helpers";
+import {
+  buildWebsiteItems,
+  getWebsiteItemId,
+  wsModifyKnowledgeWebsiteImpl,
+} from "./filesStore/knowledgeWebsites.helpers";
 import { buildContextOptions } from "./filesStore/contextOptions.helpers";
 import {
   isFileChecked,
@@ -308,6 +317,9 @@ class FilesStore {
   files: TFile[] = EMPTY_ARRAY;
 
   folders: (TFolder | TRoom)[] = EMPTY_ARRAY;
+
+  /** The websites of the open knowledge base, listed before its files. */
+  websites: TKnowledgeWebsite[] = EMPTY_ARRAY;
 
   _selection: TItem[] = [];
 
@@ -614,6 +626,20 @@ class FilesStore {
       this.updateFileLiveEditingBy(foundIndex, editingBy);
     });
 
+    // The websites of a knowledge base have an event of their own: a website
+    // is neither a file nor a folder, and its id may repeat one of theirs.
+    // The event is not in the ui-kit SocketEvents enum (ui-kit is a separate
+    // repository), hence the erased casts.
+    SocketHelper?.on(
+      "s:modify-knowledge-website" as unknown as SocketEvents,
+      ((opt?: {
+        cmd?: "create" | "delete";
+        id?: number;
+        roomId?: number;
+        data?: string | null;
+      }) => wsModifyKnowledgeWebsiteImpl(this, opt)) as never,
+    );
+
     SocketHelper?.on(SocketEvents.ModifyRoom, (option) => {
       // the ui-kit TOptSocket.cmd union does not include
       // "create-form" (ui-kit is a separate repository); the erased cast
@@ -894,6 +920,7 @@ class FilesStore {
   clearFiles = () => {
     this.setFolders(EMPTY_ARRAY);
     this.setFiles(EMPTY_ARRAY);
+    this.setWebsites(EMPTY_ARRAY);
 
     this.selectedFolderStore.setSelectedFolder(null);
   };
@@ -1117,6 +1144,79 @@ class FilesStore {
 
     this.createThumbnails();
   };
+
+  setWebsites = (websites: TKnowledgeWebsite[]) => {
+    if (websites.length === 0 && this.websites.length === 0) return;
+
+    this.websites = websites;
+  };
+
+  /**
+   * A website added to the open knowledge base, by this client or reported
+   * by the socket: it goes first, as the newest does, and counts in the total.
+   */
+  addWebsite = (website: TKnowledgeWebsite) => {
+    if (this.websites.some((w) => w.id === website.id)) return;
+
+    const newFilter = this.filter.clone();
+    newFilter.total += 1;
+
+    this.websites = [website, ...this.websites];
+    this.setFilter(newFilter);
+    this.setIsEmptyPage(false);
+  };
+
+  /** Fills in who added a website the socket reported with the id alone. */
+  updateWebsite = (website: TKnowledgeWebsite) => {
+    this.websites = this.websites.map((w) =>
+      w.id === website.id ? { ...w, ...website } : w,
+    );
+  };
+
+  /** Websites deleted from the open knowledge base, by this client or another. */
+  removeWebsites = (websiteIds: number[]) => {
+    const removed = this.websites.filter((w) => websiteIds.includes(w.id));
+    if (removed.length === 0) return;
+
+    const itemIds = removed.map((w) => getWebsiteItemId(w.id));
+
+    const newFilter = this.filter.clone();
+    newFilter.total = Math.max(newFilter.total - removed.length, 0);
+
+    this.websites = this.websites.filter((w) => !websiteIds.includes(w.id));
+    this.setFilter(newFilter);
+
+    if (this.selection.some((item) => itemIds.includes(item.id as string))) {
+      this.setSelection(
+        this.selection.filter((item) => !itemIds.includes(item.id as string)),
+      );
+    }
+
+    if (
+      this.bufferSelection &&
+      itemIds.includes(this.bufferSelection.id as string)
+    ) {
+      this.setBufferSelection(null);
+    }
+
+    if (
+      !this.isFiltered &&
+      this.websites.length + this.files.length + this.folders.length === 0
+    ) {
+      this.setIsEmptyPage(true);
+    }
+  };
+
+  /** The rows of the websites, as `filesList` shows them before the files. */
+  get websiteItems(): TItem[] {
+    if (this.websites.length === 0) return EMPTY_ARRAY;
+
+    return buildWebsiteItems(this.websites, {
+      roomId: this.selectedFolderStore.id,
+      userId: this.userStore.user?.id,
+      canEditRoom: !!this.selectedFolderStore.security?.EditRoom,
+    });
+  }
 
   setFolders = (folders: (TFolder | TRoom)[]) => {
     if (folders.length === 0 && this.folders.length === 0) return;
@@ -1779,11 +1879,15 @@ class FilesStore {
 
     const items = [...newFolders, ...this.files];
 
-    if (items.length > 0 && this.isEmptyPage) {
+    if (items.length + this.websites.length > 0 && this.isEmptyPage) {
       this.setIsEmptyPage(false);
     }
 
-    return applyClientSearchImpl(this, this.getFilesListItems(items));
+    // The websites of a knowledge base come first, as the server pages them.
+    return applyClientSearchImpl(this, [
+      ...this.websiteItems,
+      ...this.getFilesListItems(items),
+    ]);
   }
 
   // Progress of decrypted-name recovery for the loaded folder, used by the
@@ -2089,7 +2193,7 @@ class FilesStore {
     }
 
     const filesList = [...this.files, ...this.folders];
-    return filesList.length <= 0;
+    return filesList.length + this.websites.length <= 0;
   }
 
   get hasNew() {

@@ -62,6 +62,60 @@ export const getDialogContent = (
 ) => {
   if (!selection) return null;
 
+  // The websites of a knowledge base have no Trash: they are deleted for
+  // good. Alone, the note speaks of them; among files, it speaks of the
+  // files as it always does and adds what happens to the websites.
+  const websites = selection.filter((item) => item?.isWebsite);
+
+  if (websites.length > 0 && websites.length === selection.length) {
+    return (
+      <>
+        {websites.length === 1 ? (
+          <Trans
+            t={t}
+            i18nKey="DeleteWebsiteConfirm"
+            ns="Common"
+            values={{ name: websites[0]?.title }}
+            components={{ 1: <strong /> }}
+          />
+        ) : (
+          <Trans
+            t={t}
+            i18nKey="DeleteWebsites"
+            ns="Common"
+            values={{ count: websites.length }}
+            components={{ 1: <strong /> }}
+          />
+        )}{" "}
+        {t("Common:WantToContinue")}
+      </>
+    );
+  }
+
+  if (websites.length > 0) {
+    return (
+      <>
+        {getDialogContent(
+          t,
+          selection.filter((item) => !item?.isWebsite),
+          isTemplate,
+          isRoomDelete,
+          isRecycleBinFolder,
+          isPersonalRoom,
+          isRoom,
+          isTemplatesFolder,
+          isSharedWithMeFolderRoot,
+          unsubscribe,
+          isPrivacyFolder,
+          isFormSpace,
+          isAgentDelete,
+          aiRoomKind,
+        )}{" "}
+        {t("Common:WebsitesDeletedPermanently")}
+      </>
+    );
+  }
+
   const isFolder = selection[0]?.isFolder || !!selection[0]?.parentId;
   const isSingle = selection.length === 1;
   const isThirdParty = selection[0]?.providerKey;

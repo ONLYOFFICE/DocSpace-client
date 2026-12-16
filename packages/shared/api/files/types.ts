@@ -277,9 +277,23 @@ export type TFolder = {
 
 export type TGetFolderPath = TFolder[];
 
+// Server: KnowledgeWebsiteDto. A public web page added to a knowledge base
+// (a Knowledge room): the address only, with who added it and when.
+export type TKnowledgeWebsite = {
+  id: number;
+  url: string;
+  createdBy?: TCreatedBy;
+  created?: string;
+};
+
 export type TGetFolder = {
   files: TFile[];
   folders: TFolder[];
+  /**
+   * The websites of the page, present only when the folder is a knowledge
+   * base: they come before its files, and `count` and `total` include them.
+   */
+  websites?: TKnowledgeWebsite[];
   current: TFolder;
   pathParts: TPathParts[];
   startIndex: number;

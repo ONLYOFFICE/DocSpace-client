@@ -50,6 +50,7 @@ import ActionsUploadReactSvgUrl from "PUBLIC_DIR/images/actions.upload.react.svg
 import PluginMoreReactSvgUrl from "PUBLIC_DIR/images/plugin.more.react.svg?url";
 import TemplateGalleryReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.template.react.svg?url";
 import AIReactSvgUrl from "PUBLIC_DIR/images/icons/16/AI.svg?url";
+import UniverseReactSvgUrl from "PUBLIC_DIR/images/universe.react.svg?url";
 import { isMobile, isTablet } from "react-device-detect";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 import type { TTranslation } from "@docspace/shared/types";
@@ -369,8 +370,8 @@ export const getFolderModelImpl = (
   // folders and no folder upload. An Instructions room takes Markdown
   // skills: uploaded, or created with their frontmatter while the Markdown
   // plugin is enabled (the server refuses a skill without it); a Knowledge
-  // room uploads files to index, never edited, and not at all while
-  // vectorization is off.
+  // room uploads files to index, never edited, and adds public websites;
+  // neither while vectorization is off.
   if (
     roomType === RoomsType.InstructionsRoom ||
     roomType === RoomsType.KnowledgeRoom
@@ -392,6 +393,15 @@ export const getFolderModelImpl = (
       label: t("EmptyView:UploadDeviceOptionTitle"),
       icon: ActionsUploadReactSvgUrl,
       onClick: () => onUploadAction("file"),
+    };
+    // A knowledge base also takes public websites: an address the AI chats
+    // that use the base can open. It comes first, as the mockup has it.
+    const addPublicWebsite: TContextOption = {
+      id: "personal_add-public-website",
+      key: "add-public-website",
+      label: t("Common:AddPublicWebsite"),
+      icon: UniverseReactSvgUrl,
+      onClick: () => self.onShowAddKnowledgeWebsiteDialog(),
     };
     // An Instructions room can also have a skill written for it: the AI
     // chat opens to talk the skill through and saves it into the room.
@@ -424,7 +434,7 @@ export const getFolderModelImpl = (
     const sourceRoomOptions: TContextOption[] =
       roomType === RoomsType.KnowledgeRoom
         ? vectorizationEnabled
-          ? [uploadFromStorage, uploadFromDevice]
+          ? [addPublicWebsite, uploadFromStorage, uploadFromDevice]
           : []
         : skillSetOptions;
 

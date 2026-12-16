@@ -41,12 +41,13 @@ import { RoomsType } from "@docspace/shared/enums";
 
 import styles from "./SkillIcon.module.scss";
 
-export type TSkillIconKind = "set" | "skill" | "knowledge";
+export type TSkillIconKind = "set" | "skill" | "knowledge" | "website";
 
 type SkillIconProps = {
   /**
    * A skill set (the book on a tinted square), one skill of a set (the
-   * scroll) or a knowledge base (the page on a tinted square).
+   * scroll), a knowledge base (the page on a tinted square) or a website of
+   * a knowledge base (the globe on a tinted square).
    */
   kind: TSkillIconKind;
   /** The side of the icon's box, in pixels. */
@@ -113,10 +114,20 @@ const KNOWLEDGE_PATHS = (
   </>
 );
 
+// A globe: its outline, the equator and one meridian.
+const WEBSITE_PATHS = (
+  <>
+    <circle cx="8" cy="8" r="6" />
+    <path d="M2 8h12" />
+    <path d="M8 2c1.7 1.6 2.6 3.7 2.6 6S9.7 12.4 8 14c-1.7-1.6-2.6-3.7-2.6-6S6.3 3.6 8 2Z" />
+  </>
+);
+
 const PATHS: Record<TSkillIconKind, React.ReactNode> = {
   set: SET_PATHS,
   skill: SKILL_PATHS,
   knowledge: KNOWLEDGE_PATHS,
+  website: WEBSITE_PATHS,
 };
 
 /**

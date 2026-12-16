@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildWebsiteItems,
+  getWebsiteItemId,
+  getWebsiteTitle,
+  normalizeWebsiteUrl,
+} from "../knowledgeWebsites.helpers";
+
+const website = (id: number, url: string, creatorId = "user-1") => ({
+  id,
+  url,
+  created: "2026-12-08T11:20:00.0000000+03:00",
+  createdBy: { id: creatorId, displayName: "Alexey Bannov" } as never,
+});
+
+describe("getWebsiteTitle", () => {
+  it("drops the scheme and a closing slash", () => {
+    expect(getWebsiteTitle("https://example.com/pricing")).toBe(
+      "example.com/pricing",
+    );
+    expect(getWebsiteTitle("HTTP://example.com/")).toBe("example.com");
+  });
+});
+
+describe("normalizeWebsiteUrl", () => {
+  it("keeps an http or https address and trims it", () => {
+    expect(normalizeWebsiteUrl("  https://example.com/help ")).toBe(
+      "https://example.com/help",
+    );
+    expect(normalizeWebsiteUrl("http://example.com")).toBe(
+      "http://example.com",
+    );
+  });
+
+  it("gives an address typed without a scheme https", () => {
+    expect(normalizeWebsiteUrl("example.com/pricing")).toBe(
+      "https://example.com/pricing",
+    );
+  });
+
+  it("refuses an empty value, another scheme and what is no address", () => {
+    expect(normalizeWebsiteUrl("   ")).toBeNull();
+    expect(normalizeWebsiteUrl("ftp://example.com")).toBeNull();
+    expect(normalizeWebsiteUrl("https://")).toBeNull();
+    expect(normalizeWebsiteUrl("exa mple")).toBeNull();
+  });
+
+  it("refuses an address longer than 2048 characters", () => {
+    const base = "https://example.com/";
+    expect(normalizeWebsiteUrl(base + "a".repeat(2048 - base.length))).not.toBeNull();
+    expect(normalizeWebsiteUrl(base + "a".repeat(2049 - base.length))).toBeNull();
+  });
+});
+
+describe("buildWebsiteItems", () => {
+  it("gives a website a row id no file has and keeps the server's id", () => {
+    const [item] = buildWebsiteItems([website(42, "https://example.com/help")], {
+      roomId: 17001,
+      userId: "user-2",
+      canEditRoom: false,
+    });
+
+    expect(item.id).toBe(getWebsiteItemId(42));
+    expect(typeof item.id).toBe("string");
+    expect(item.websiteId).toBe(42);
+    expect(item.isWebsite).toBe(true);
+    expect(item.isFolder).toBe(false);
+    expect(item.title).toBe("example.com/help");
+    expect(item.url).toBe("https://example.com/help");
+  });
+
+  it("lets who added a website delete it", () => {
+    const [item] = buildWebsiteItems([website(1, "https://a.example")], {
+      roomId: 1,
+      userId: "user-1",
+      canEditRoom: false,
+    });
+
+    expect(item.security?.Delete).toBe(true);
+    expect(item.contextOptions).toContain("delete");
+  });
+
+  it("lets who manages the knowledge base delete any website", () => {
+    const [item] = buildWebsiteItems([website(1, "https://a.example")], {
+      roomId: 1,
+      userId: "user-2",
+      canEditRoom: true,
+    });
+
+    expect(item.security?.Delete).toBe(true);
+  });
+
+  it("offers no delete to anybody else, and none of a file's rights", () => {
+    const [item] = buildWebsiteItems([website(1, "https://a.example")], {
+      roomId: 1,
+      userId: "user-2",
+      canEditRoom: false,
+    });
+
+    expect(item.security?.Delete).toBe(false);
+    expect(item.security?.Download).toBeUndefined();
+    expect(item.security?.Copy).toBeUndefined();
+    expect(item.contextOptions).toEqual([
+      "open-website",
+      "copy-website-address",
+      "separator0",
+      "show-info",
+    ]);
+  });
+});

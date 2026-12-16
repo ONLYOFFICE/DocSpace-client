@@ -71,6 +71,9 @@ export type TContextItemSecurity = Partial<
 export type TContextItem = {
   id: number;
   title: string;
+  /** A website of a knowledge base, with its address. */
+  isWebsite?: boolean;
+  url?: string;
   access?: ShareAccessRights;
   security?: TContextItemSecurity;
   viewAccessibility?: TFileViewAccessibility;

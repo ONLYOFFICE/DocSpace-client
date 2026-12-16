@@ -311,11 +311,17 @@ export function fetchFilesImpl(
       let newTotal = data.total;
 
       // fixed row loader if total and items length is different
-      const itemsLength = data.folders.length + data.files.length;
+      // A knowledge base pages its websites before its files, in one list.
+      const websites = data.websites ?? EMPTY_ARRAY;
+      const itemsLength =
+        data.folders.length + data.files.length + websites.length;
       if (itemsLength < filterData.pageCount) {
         newTotal =
           filterData.page > 0
-            ? itemsLength + self.files.length + self.folders.length
+            ? itemsLength +
+              self.files.length +
+              self.folders.length +
+              self.websites.length
             : itemsLength;
       }
 
@@ -524,7 +530,8 @@ export function fetchFilesImpl(
           // type,
         });
 
-        const isEmptyList = [...data.folders, ...data.files].length === 0;
+        const isEmptyList =
+          data.folders.length + data.files.length + websites.length === 0;
 
         if (filter && isEmptyList) {
           const { authorType, roomId, search } = filter;
@@ -553,6 +560,7 @@ export function fetchFilesImpl(
         self.setFiles(
           isPrivacyFolder && !isDesktop() ? EMPTY_ARRAY : data.files,
         );
+        self.setWebsites(websites);
       });
 
       const pendingSearch = self.pendingClientSearch;
@@ -870,6 +878,7 @@ export function fetchRoomsImpl(
 
           self.setFolders(data.folders);
           self.setFiles(EMPTY_ARRAY);
+          self.setWebsites(EMPTY_ARRAY);
         });
 
         // The agents' cards read the portal's chat model again with the list.
@@ -1049,9 +1058,19 @@ export async function fetchMoreFilesImpl(self: FilesStore) {
     (x, index, self) => index === self.findIndex((i) => i.id === x.id),
   );
 
+  const moreWebsites =
+    ("websites" in newFilesData && newFilesData.websites) || EMPTY_ARRAY;
+  const newWebsites =
+    moreWebsites.length > 0
+      ? [...self.websites, ...moreWebsites].filter(
+          (x, index, self) => index === self.findIndex((i) => i.id === x.id),
+        )
+      : self.websites;
+
   runInAction(() => {
     self.setFiles(newFiles);
     self.setFolders(newFolders);
+    self.setWebsites(newWebsites);
     self.setFilesIsLoading(false);
   });
 }

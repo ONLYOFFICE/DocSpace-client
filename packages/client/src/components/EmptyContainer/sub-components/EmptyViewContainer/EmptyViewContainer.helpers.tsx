@@ -485,6 +485,17 @@ export const getOptions = (
     onClick: () => actions.uploadFromDocspaceKnowledgeRoom(),
   };
 
+  // A knowledge base also takes public websites: an address the AI chats
+  // that use the base can open.
+  const addKnowledgeWebsite: EmptyViewItemType = {
+    title: t("Common:AddPublicWebsite"),
+    description: t("EmptyView:KnowledgeBaseAddWebsiteDescription"),
+    icon: <SharedIcon />,
+    key: "add-knowledge-website",
+    disabled: !security?.Create,
+    onClick: () => actions.addKnowledgeWebsite(),
+  };
+
   const uploadMarkdownFromStorage: EmptyViewItemType = {
     ...uploadKnowledgeFromStorage,
     description: t("EmptyView:SkillSetUploadStorageDescription"),
@@ -765,9 +776,14 @@ export const getOptions = (
         return isCollaborator ? [] : [inviteToKnowledgeBase];
 
       if (isCollaborator)
-        return [uploadKnowledgeFromStorage, uploadKnowledgeFromDevice];
+        return [
+          addKnowledgeWebsite,
+          uploadKnowledgeFromStorage,
+          uploadKnowledgeFromDevice,
+        ];
 
       return [
+        addKnowledgeWebsite,
         uploadKnowledgeFromStorage,
         uploadKnowledgeFromDevice,
         inviteToKnowledgeBase,

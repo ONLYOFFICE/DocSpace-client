@@ -47,7 +47,7 @@ import {
 } from "../../enums";
 import type { TReqOption } from "../../utils/axiosClient";
 import { request } from "../client";
-import type { TFileLink } from "../files/types";
+import type { TFileLink, TKnowledgeWebsite } from "../files/types";
 import {
   checkFilterInstance,
   decodeDisplayName,
@@ -729,6 +729,33 @@ export function getKnowledgeBaseCreatingStatus(id?: string) {
   };
 
   return request(options) as Promise<TKnowledgeBaseCreatingStatus[]>;
+}
+
+// Adds the address of a public web page to a knowledge base (a Knowledge
+// room). 400 for an address that is not an absolute http(s) URL, 409 when the
+// knowledge base already holds it.
+export function addKnowledgeWebsite(roomId: number | string, url: string) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/websites`,
+    data: { url },
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeWebsite>;
+}
+
+export function deleteKnowledgeWebsite(
+  roomId: number | string,
+  websiteId: number,
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "delete",
+    url: `/files/rooms/${roomId}/websites/${websiteId}`,
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<void>;
 }
 
 export function getTemplateAvailable(id: number) {

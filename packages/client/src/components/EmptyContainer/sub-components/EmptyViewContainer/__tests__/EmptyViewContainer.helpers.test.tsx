@@ -128,6 +128,7 @@ describe("an empty skill set and an empty knowledge base", () => {
   it("words the quick actions of a knowledge base for a knowledge base", () => {
     const options = optionsOf(RoomsType.KnowledgeRoom, ShareAccessRights.None);
     expect(options.map((option) => option.description)).toEqual([
+      "EmptyView:KnowledgeBaseAddWebsiteDescription",
       "EmptyView:KnowledgeBaseUploadStorageDescription",
       "EmptyView:KnowledgeBaseUploadDeviceDescription",
       "EmptyView:KnowledgeBaseInviteDescription",

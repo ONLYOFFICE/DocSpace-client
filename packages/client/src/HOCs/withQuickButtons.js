@@ -287,7 +287,8 @@ export default function withQuickButtons(WrappedComponent) {
       const expiredDate =
         item.expired && roomLifetime ? this.getItemExpiredDate() : null;
 
-      const quickButtonsComponent = (
+      // A website of a knowledge base has none of a file's quick actions.
+      const quickButtonsComponent = item.isWebsite ? null : (
         <QuickButtons
           t={t}
           theme={theme}

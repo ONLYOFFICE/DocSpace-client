@@ -31,12 +31,12 @@ describe("getSectionCreateButton", () => {
     expect(mainButtonProps?.model).toBe(model);
   });
 
-  it("reads Add files in a knowledge base, with the same upload menu", () => {
+  it("reads Add in a knowledge base, with the same menu", () => {
     const { showMainButton, mainButtonProps } = getSectionCreateButton(
       params({ isKnowledgeBase: true }),
     );
     expect(showMainButton).toBe(true);
-    expect(mainButtonProps?.text).toBe("Common:AddFiles");
+    expect(mainButtonProps?.text).toBe("Common:AddButton");
     expect(mainButtonProps?.isDropdown).toBe(true);
     expect(mainButtonProps?.model).toBe(model);
   });

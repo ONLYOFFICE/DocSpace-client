@@ -40,7 +40,12 @@ import styles from "./CellStyles.module.scss";
 
 const SizeCell = ({ item, sideColor }) => {
   const { fileExst, contentLength } = item;
-  const date = fileExst || contentLength ? contentLength : "";
+  // A website of a knowledge base has no size.
+  const date = item.isWebsite
+    ? "—"
+    : fileExst || contentLength
+      ? contentLength
+      : "";
 
   return (
     <Text

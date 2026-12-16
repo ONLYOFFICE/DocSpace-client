@@ -91,6 +91,7 @@ export interface InjectedEmptyViewContainerProps
       TStore["dialogsStore"],
       | "setSelectFileFormRoomDialogVisible"
       | "setSelectFileKnowledgeRoomDialogVisible"
+      | "setAddKnowledgeWebsiteDialogVisible"
       | "setQuotaWarningDialogVisible"
       | "setTemplateAccessSettingsVisible"
     >,
@@ -161,6 +162,8 @@ export type OptionActions = {
     openRoot?: boolean,
   ) => void;
   uploadFromDocspaceKnowledgeRoom: VoidFunction;
+  /** Opens the dialog that adds a public website to the knowledge base. */
+  addKnowledgeWebsite: VoidFunction;
   createSkillWithAI: VoidFunction;
   onUploadAction: (type: UploadType) => void;
   createAndCopySharedLink: VoidFunction;

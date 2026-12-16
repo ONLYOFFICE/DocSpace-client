@@ -263,7 +263,8 @@ export default function withBadges(WrappedComponent) {
         access === ShareAccessRights.FullAccess ||
         access === ShareAccessRights.None; // TODO: fix access type for owner (now - None)
 
-      const badgesComponent = (
+      // A website of a knowledge base carries no badges.
+      const badgesComponent = item.isWebsite ? null : (
         <Badges
           t={t}
           themeIsBase={theme?.isBase}

@@ -201,6 +201,7 @@ export const useOptions = (
     setQuotaWarningDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
+    setAddKnowledgeWebsiteDialogVisible,
     requestCreateSkill,
     inviteUser: inviteRootUser,
     setTemplateAccessSettingsVisible,
@@ -448,6 +449,10 @@ export const useOptions = (
     setSelectFileKnowledgeRoomDialogVisible?.(true);
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
+  const addKnowledgeWebsite = useCallback(() => {
+    setAddKnowledgeWebsiteDialogVisible?.(true);
+  }, [setAddKnowledgeWebsiteDialogVisible]);
+
   const createSkillWithAI = useCallback(() => {
     requestCreateSkill?.();
   }, [requestCreateSkill]);
@@ -512,6 +517,7 @@ export const useOptions = (
           onCreate,
           uploadFromDocspace,
           uploadFromDocspaceKnowledgeRoom,
+          addKnowledgeWebsite,
           createSkillWithAI,
           onUploadAction,
           createAndCopySharedLink,
@@ -560,6 +566,7 @@ export const useOptions = (
       onOpenAccessSettings,
       uploadFromDocspace,
       uploadFromDocspaceKnowledgeRoom,
+      addKnowledgeWebsite,
       createSkillWithAI,
       onUploadAction,
       createAndCopySharedLink,

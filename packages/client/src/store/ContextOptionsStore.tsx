@@ -36,6 +36,8 @@
 import SettingsReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.settings.react.svg?url";
 import InvitationLinkReactSvgUrl from "PUBLIC_DIR/images/invitation.link.react.svg?url";
 import { makeAutoObservable } from "mobx";
+import { isWebsiteItem } from "./filesStore/knowledgeWebsites.helpers";
+import { getWebsiteContextOptionsImpl } from "./contextOptionsStore/websiteContextOptions.helpers";
 import copy from "copy-to-clipboard";
 import { isMobile } from "react-device-detect";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -1011,7 +1013,22 @@ class ContextOptionsStore {
     isInfoPanel?: boolean,
     isHeader?: boolean,
   ): ContextMenuModel[] =>
-    getFilesContextOptionsImpl(this, item, t, isInfoPanel, isHeader);
+    // A website of a knowledge base is no file: it has a menu of its own.
+    isWebsiteItem(item)
+      ? getWebsiteContextOptionsImpl(this, item, t, isInfoPanel)
+      : getFilesContextOptionsImpl(this, item, t, isInfoPanel, isHeader);
+
+  /**
+   * Deleting a website cannot be undone (it has no Trash), so it is always
+   * confirmed: the delete dialog asks about the selected websites.
+   */
+  onClickDeleteWebsite = (item: TContextItem) => {
+    const { selection, setBufferSelection } = this.filesStore;
+
+    if (!selection.some((s) => s.id === item.id)) setBufferSelection(item);
+
+    this.dialogsStore.setDeleteDialogVisible(true);
+  };
 
   getGroupContextOptions = (t: TTranslation): ContextMenuModel[]=> getGroupContextOptionsImpl(this, t);
 
@@ -1145,6 +1162,10 @@ class ContextOptionsStore {
 
   onShowKnowledgeRoomSelectFileDialog = () => {
     this.dialogsStore.setSelectFileKnowledgeRoomDialogVisible(true);
+  };
+
+  onShowAddKnowledgeWebsiteDialog = () => {
+    this.dialogsStore.setAddKnowledgeWebsiteDialogVisible(true);
   };
 
   // The request is performed by SkillSetChatBridge, which holds the chat

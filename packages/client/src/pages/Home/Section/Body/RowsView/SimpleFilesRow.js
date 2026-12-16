@@ -139,6 +139,7 @@ const SimpleFilesRow = React.memo((props) => {
       badgeUrl={badgeUrl}
       encrypted={item.encrypted}
       badgeIconColor={badgeIconColor}
+      isWebsite={item.isWebsite}
     />
   );
 

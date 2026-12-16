@@ -40,6 +40,7 @@ import {
   removeFiles,
   deleteVersionFile,
 } from "@docspace/shared/api/files";
+import { deleteKnowledgeWebsite } from "@docspace/shared/api/rooms";
 import { AnalyticsEvents, FileOperationStatus } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { TIMEOUT } from "SRC_DIR/helpers/filesConstants";
@@ -56,6 +57,8 @@ import {
 import { OPERATIONS_NAME, CategoryType } from "@docspace/shared/constants";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
 import type { TOperation } from "@docspace/shared/api/files/types";
+import i18n from "../../i18n";
+import { isWebsiteItem } from "../filesStore/knowledgeWebsites.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type {
   TActionItem,
@@ -84,6 +87,43 @@ self: FilesActionStore,operationId: string, operationName: TOperationName
   });
 };
 
+
+/**
+ * Deletes websites of the open knowledge base. Each is a call of its own;
+ * the ones the server refused stay in the list and are reported.
+ */
+export const deleteWebsitesImpl = async (
+  self: FilesActionStore,
+  websites: TActionItem[],
+) => {
+  const roomId = self.selectedFolderStore.id;
+  if (roomId === null || roomId === undefined) return;
+
+  const ids = websites
+    .map((item) => item.websiteId)
+    .filter((id): id is number => typeof id === "number");
+  if (ids.length === 0) return;
+
+  const results = await Promise.allSettled(
+    ids.map((id) => deleteKnowledgeWebsite(roomId, id)),
+  );
+
+  const deleted = ids.filter((_, i) => results[i].status === "fulfilled");
+  const failed = results.find(
+    (r): r is PromiseRejectedResult => r.status === "rejected",
+  );
+
+  if (deleted.length > 0) {
+    self.filesStore.removeWebsites(deleted);
+    toastr.success(
+      deleted.length > 1
+        ? i18n.t("Common:WebsitesRemoved")
+        : i18n.t("Common:WebsiteRemoved"),
+    );
+  }
+
+  if (failed) toastr.error(failed.reason);
+};
 
 export const deleteActionImpl = async (
 self: FilesActionStore,
@@ -114,6 +154,15 @@ self: FilesActionStore,
         : []);
 
   selection = selection.filter((item) => item?.security?.Delete);
+
+  // The websites of a knowledge base are no files: they are deleted through
+  // a call of their own, at once and for good, and never reach the file
+  // operation below.
+  const websites = selection.filter((item) => isWebsiteItem(item));
+  if (websites.length > 0) {
+    selection = selection.filter((item) => !isWebsiteItem(item));
+    await deleteWebsitesImpl(self, websites);
+  }
 
   //  const isThirdPartyFile = selection.some((f) => f.providerKey);
 

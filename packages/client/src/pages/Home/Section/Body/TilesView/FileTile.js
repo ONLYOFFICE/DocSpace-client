@@ -176,6 +176,7 @@ const FileTile = (props) => {
       badgeUrl={badgeUrl}
       encrypted={item.encrypted}
       badgeIconColor={badgeIconColor}
+      isWebsite={item.isWebsite}
     />
   );
 

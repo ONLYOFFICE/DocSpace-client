@@ -264,6 +264,9 @@ class DialogsStore {
 
   selectFileKnowledgeRoomDialogVisible = false;
 
+  /** The dialog that adds a public website to the open knowledge base. */
+  addKnowledgeWebsiteDialogVisible = false;
+
   /** The skill file the "Edit skill" dialog is open on. */
   editSkillFile: Nullable<TFile> = null;
 
@@ -1060,6 +1063,10 @@ class DialogsStore {
   /** The workspace picker that copies files into the current Knowledge room. */
   setSelectFileKnowledgeRoomDialogVisible = (visible: boolean) => {
     this.selectFileKnowledgeRoomDialogVisible = visible;
+  };
+
+  setAddKnowledgeWebsiteDialogVisible = (visible: boolean) => {
+    this.addKnowledgeWebsiteDialogVisible = visible;
   };
 
   /** Opens the skill dialog empty, to create a skill in the skill set. */

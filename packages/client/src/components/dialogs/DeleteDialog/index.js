@@ -107,11 +107,18 @@ const DeleteDialogComponent = (props) => {
       ? "skillSet"
       : null;
 
+  // The websites of a knowledge base among what is deleted: they have no
+  // Trash, so their deletion is always confirmed.
+  const websitesCount = selection.filter((item) => item?.isWebsite).length;
+  const isWebsitesOnly =
+    websitesCount > 0 && websitesCount === selection.length;
+
   // Only a plain move to Trash is gated by the "confirm delete" profile setting;
   // every other case (permanent, third-party, private room, rooms, templates,
   // unsubscribe) always asks, so "Don't ask again" would be a lie there.
   const canSkipConfirmation =
     !!confirmDelete &&
+    websitesCount === 0 &&
     !isTemplate &&
     !isRoomDelete &&
     !unsubscribe &&
@@ -246,6 +253,8 @@ const DeleteDialogComponent = (props) => {
       return t("Common:DeletePermanently");
     }
 
+    if (isWebsitesOnly) return t("Common:Delete");
+
     if (isRecycleBinFolder) return t("Common:DeleteForeverButton");
 
     if (isPrivacyFolder || selection[0]?.providerKey)
@@ -283,6 +292,12 @@ const DeleteDialogComponent = (props) => {
       if (selection.length > 1) return t("Common:DeleteRoomsTitle");
       if (isFormSpace) return t("Common:DeleteFormSpaceTitle");
       return t("Common:DeleteRoomTitle");
+    }
+
+    if (isWebsitesOnly) {
+      return websitesCount > 1
+        ? t("Common:DeleteWebsitesTitle")
+        : t("Common:DeleteWebsiteTitle");
     }
 
     if (isRecycleBinFolder) return t("Common:DeleteForeverTitle");

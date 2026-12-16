@@ -82,6 +82,8 @@ import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { SECTION_ROOT_FOLDER_TYPES } from "./helpers";
+import { isWebsiteItem } from "../filesStore/knowledgeWebsites.helpers";
+import { openWebsite } from "../contextOptionsStore/websiteContextOptions.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type {
   TActionItem,
@@ -534,6 +536,13 @@ self: FilesActionStore,
   e?: Parameters<typeof openingNewTab>[1],
 
 )=> {
+  // A website of a knowledge base opens as what it is: its address, in a tab
+  // of its own.
+  if (isWebsiteItem(item)) {
+    openWebsite(item.url);
+    return;
+  }
+
   if (
     item.external &&
     (item.isLinkExpired || (await self.isExpiredLinkAsync(item, true)))

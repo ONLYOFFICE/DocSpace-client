@@ -83,6 +83,8 @@ type ItemIconProps = {
 	roomType?: RoomsType | number | null;
 	/** The open folder is a skill set: its Markdown files are skills. */
 	isSkillSetOpen?: boolean;
+	/** A website of a knowledge base: the globe, the same for every one. */
+	isWebsite?: boolean;
 };
 
 const ItemIcon = ({
@@ -111,6 +113,7 @@ const ItemIcon = ({
 	mayHoldKey,
 	roomType,
 	isSkillSetOpen,
+	isWebsite,
 }: ItemIconProps) => {
 	const { t } = useTranslation(["Common"]);
 
@@ -118,6 +121,7 @@ const ItemIcon = ({
 	// the same for every one: no room colour or initials, no Markdown file
 	// icon.
 	const skillKind =
+		(isWebsite ? "website" : null) ??
 		getAiRoomIconKind({ isRoom, roomType }) ??
 		(!isRoom && isSkillSetOpen && fileExst?.toLowerCase() === SKILL_EXTENSION
 			? "skill"
@@ -127,7 +131,7 @@ const ItemIcon = ({
 		return (
 			<div
 				className={classNames(styles.iconWrapper, {
-					[styles.isRoom]: skillKind !== "skill",
+					[styles.isRoom]: skillKind !== "skill" && skillKind !== "website",
 				})}
 			>
 				<SkillIcon

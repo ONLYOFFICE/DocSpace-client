@@ -869,12 +869,13 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.GetRecoveryKeyAdmins
-     * (HttpGet "recoveryKey/admins", ../server at bc77e10062, where the action
-     * checks only RecoveryKeyManager.DemandStandalone so far): 403 on SaaS and
-     * for anybody but the portal owner and the listed, 404 without an active
-     * key; otherwise RecoveryKeyAdminsDto { ownerId, userIds }. The order of
-     * the last two is the mock's until the server's checks land.
+     * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyAdmins ->
+     * RecoveryKeyManager.GetAdminsAsync (HttpGet "recoveryKey/admins",
+     * ../server at 942309e0e2): 403 on SaaS and for anybody but the portal
+     * owner and the listed, then 404 without an active key; otherwise
+     * RecoveryKeyAdminsDto { ownerId, userIds }. A listed administrator who
+     * is demoted is dropped from the stored list, which the server's task 4.3
+     * adds; 942309e0e2 only leaves such an id out of the answer.
      */
     http.get(`${url}/admins`, () => {
       requests.push({ method: "GET", url: `${url}/admins` });
@@ -888,39 +889,41 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors the doc comments of PrivacyRoomController.SetRecoveryKeyAdmins
-     * (HttpPut "recoveryKey/admins", SetRecoveryKeyAdminsRequestDto.MaxCount,
-     * ../server at bc77e10062): 403 on SaaS and for anybody but the portal
-     * owner, 404 without an active key, 400 and the list kept for a missing
-     * `userIds`, more than 100 ids, an id that is not a GUID or one that is no
-     * active DocSpace admin; otherwise the list is replaced, a repeated id and
-     * the owner left out, and answered as by the read. The messages are the
-     * mock's.
+     * Mirrors PrivacyRoomControllerCommon.SetRecoveryKeyAdmins ->
+     * RecoveryKeyManager.SetAdminsAsync (HttpPut "recoveryKey/admins",
+     * ../server at 942309e0e2), in the server's order: 400 for an id that is
+     * not a GUID (the model binding of [ApiController], before the action),
+     * 403 on SaaS and for anybody but the portal owner, 400 for a missing
+     * `userIds` or more than 100 ids as sent (RecoveryAdmins.Normalize), 404
+     * without an active key, 400 for an id that is no active DocSpace admin;
+     * otherwise the list is replaced, a repeated id and the owner left out,
+     * and answered as by the read. The list is kept on every refusal. The
+     * messages are the mock's.
      */
     http.put(`${url}/admins`, async ({ request }) => {
       const body = (await readBody(request)) as { userIds?: unknown } | null;
       requests.push({ method: "PUT", url: `${url}/admins`, body });
+      const ids = body?.userIds;
+      const refusedIds = () =>
+        errorResponse(400, "Value does not fall within the expected range. (Parameter 'userIds')");
+      if (
+        ids != null &&
+        (!Array.isArray(ids) || ids.some((id) => typeof id !== "string" || !GUID.test(id)))
+      ) {
+        return refusedIds();
+      }
       if (opts.isSaas || !isPortalOwner()) {
         return errorResponse(403, "Access denied");
       }
+      if (!Array.isArray(ids) || ids.length > 100) return refusedIds();
       if (key?.state !== "active") {
         return errorResponse(404, "The portal has no recovery key");
-      }
-      const ids = body?.userIds;
-      if (
-        !Array.isArray(ids) ||
-        ids.length > 100 ||
-        ids.some((id) => typeof id !== "string" || !GUID.test(id))
-      ) {
-        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'userIds')");
       }
       const next: string[] = [];
       for (const raw of ids as string[]) {
         const id = raw.toLowerCase();
         if (ownerId !== null && id === ownerId.toLowerCase()) continue;
-        if (!docSpaceAdmins.has(id)) {
-          return errorResponse(400, "Value does not fall within the expected range. (Parameter 'userIds')");
-        }
+        if (!docSpaceAdmins.has(id)) return refusedIds();
         if (next.indexOf(id) === -1) next.push(id);
       }
       recoveryAdmins.length = 0;

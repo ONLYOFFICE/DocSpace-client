@@ -1257,7 +1257,7 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
   });
 });
 
-describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at bc77e10062)", () => {
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const URL = `${KEY_URL}/admins`;
   const OWNER = "user";
@@ -1364,6 +1364,19 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     expect((await read()).status).toBe(404);
     expect((await write([ADMIN])).status).toBe(404);
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([]);
+  });
+
+  it("Order of the refusals (model binding, RecoveryKeyManager.SetAdminsAsync, RecoveryAdmins.Normalize)", async () => {
+    const tooMany = Array.from({ length: 101 }, () => ADMIN);
+    // Without a key: the shape of the list is refused before the key is read.
+    expect((await write(tooMany)).status).toBe(400);
+    expect((await write(undefined)).status).toBe(400);
+    expect((await write([USER])).status).toBe(404);
+
+    // Somebody else: an id that is no GUID is refused before the caller is.
+    recoveryHandle.current!.setCaller(ADMIN);
+    expect((await write(["not-a-guid"])).status).toBe(400);
+    expect((await write(tooMany)).status).toBe(403);
   });
 });
 

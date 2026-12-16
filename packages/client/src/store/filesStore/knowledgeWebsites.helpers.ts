@@ -167,6 +167,23 @@ type TKnowledgeWebsiteEvent = {
 };
 
 /**
+ * The websites another member added, whose rows wait for that member's name:
+ * the event names who added a website by id alone, and a row is not shown
+ * without the name its "Added by" cell reads. An id leaves the set when its
+ * row is added, or when the website is deleted before that.
+ */
+const pendingWebsites = new WeakMap<FilesStore, Set<number>>();
+
+const getPendingWebsites = (self: FilesStore) => {
+  let pending = pendingWebsites.get(self);
+  if (!pending) {
+    pending = new Set<number>();
+    pendingWebsites.set(self, pending);
+  }
+  return pending;
+};
+
+/**
  * `s:modify-knowledge-website`: a website was added to a knowledge base or
  * deleted from it. Only the open knowledge base is concerned; the websites
  * this client added or deleted itself are already in place.
@@ -176,16 +193,24 @@ export function wsModifyKnowledgeWebsiteImpl(
   opt?: TKnowledgeWebsiteEvent,
 ) {
   if (!opt || opt.id === undefined) return;
+
+  const websiteId = opt.id;
+  const pending = getPendingWebsites(self);
+
+  // Deleted before its row was added: the row is not added at all.
+  if (opt.cmd === "delete") pending.delete(websiteId);
+
   if (String(opt.roomId) !== String(self.selectedFolderStore.id)) return;
   if (self.clientLoadingStore.isLoading) return;
 
   if (opt.cmd === "delete") {
-    self.removeWebsites([opt.id]);
+    self.removeWebsites([websiteId]);
     return;
   }
 
   if (opt.cmd !== "create" || !opt.data) return;
-  if (self.websites.some((w) => w.id === opt.id)) return;
+  if (pending.has(websiteId)) return;
+  if (self.websites.some((w) => w.id === websiteId)) return;
 
   let website: TKnowledgeWebsite;
   try {
@@ -200,35 +225,45 @@ export function wsModifyKnowledgeWebsiteImpl(
   const creatorId = website.createdBy?.id;
   const me = self.userStore.user;
 
-  if (creatorId && me?.id === creatorId) {
-    website.createdBy = {
-      ...website.createdBy,
-      displayName: me.displayName,
-      avatarSmall: me.avatarSmall,
-      hasAvatar: me.hasAvatar,
-      profileUrl: me.profileUrl,
-    } as TCreatedBy;
+  if (!creatorId || me?.id === creatorId) {
+    if (creatorId && me) {
+      website.createdBy = {
+        ...website.createdBy,
+        displayName: me.displayName,
+        avatarSmall: me.avatarSmall,
+        hasAvatar: me.hasAvatar,
+        profileUrl: me.profileUrl,
+      } as TCreatedBy;
+    }
+
+    self.addWebsite(website);
+    return;
   }
 
-  self.addWebsite(website);
-
-  if (!creatorId || website.createdBy?.displayName) return;
+  // Another member's website: the row is added once the name is known, or
+  // without it when the member cannot be read.
+  const roomId = opt.roomId;
+  pending.add(websiteId);
 
   getUserById(creatorId, undefined, { skipForbidden: true })
+    .then((user) => user ?? null)
+    .catch(() => null)
     .then((user) => {
-      if (!user) return;
+      if (!pending.delete(websiteId)) return;
+      if (String(roomId) !== String(self.selectedFolderStore.id)) return;
+      if (self.isFiltered) return;
+      if (self.websites.some((w) => w.id === websiteId)) return;
 
-      self.updateWebsite({
+      self.addWebsite({
         ...website,
         createdBy: {
           ...website.createdBy,
           id: creatorId,
-          displayName: user.displayName,
-          avatarSmall: user.avatarSmall,
-          hasAvatar: user.hasAvatar,
-          profileUrl: user.profileUrl,
+          displayName: user?.displayName ?? "",
+          avatarSmall: user?.avatarSmall,
+          hasAvatar: user?.hasAvatar ?? false,
+          profileUrl: user?.profileUrl,
         } as TCreatedBy,
       });
-    })
-    .catch(() => {});
+    });
 }

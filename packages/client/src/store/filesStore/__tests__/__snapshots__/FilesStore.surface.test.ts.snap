@@ -245,7 +245,6 @@ exports[`FilesStore — public surface > exposes a stable set of public members 
   "updateRoomPin",
   "updateSelection",
   "updateSelectionStatus",
-  "updateWebsite",
   "userAccess",
   "userStore",
   "viewAs",

@@ -156,6 +156,7 @@ import { buildFilesListItems } from "./filesStore/filesList.helpers";
 import {
   buildWebsiteItems,
   getWebsiteItemId,
+  withoutWebsites,
   wsModifyKnowledgeWebsiteImpl,
 } from "./filesStore/knowledgeWebsites.helpers";
 import { buildContextOptions } from "./filesStore/contextOptions.helpers";
@@ -1166,13 +1167,6 @@ class FilesStore {
     this.setIsEmptyPage(false);
   };
 
-  /** Fills in who added a website the socket reported with the id alone. */
-  updateWebsite = (website: TKnowledgeWebsite) => {
-    this.websites = this.websites.map((w) =>
-      w.id === website.id ? { ...w, ...website } : w,
-    );
-  };
-
   /** Websites deleted from the open knowledge base, by this client or another. */
   removeWebsites = (websiteIds: number[]) => {
     const removed = this.websites.filter((w) => websiteIds.includes(w.id));
@@ -1992,7 +1986,9 @@ class FilesStore {
         ? [this.bufferSelection]
         : EMPTY_ARRAY;
 
-    selection = JSON.parse(JSON.stringify(selection));
+    // A website of a knowledge base is not downloaded: it has no place in
+    // the groups of "Download as", where it would pass for a folder.
+    selection = JSON.parse(JSON.stringify(withoutWebsites(selection)));
 
     selection.forEach((item) => {
       item.checked = true;

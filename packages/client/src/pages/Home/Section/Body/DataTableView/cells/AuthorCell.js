@@ -48,12 +48,12 @@ import styles from "./CellStyles.module.scss";
 const AuthorCell = ({ fileOwner, sideColor, item }) => {
   const { t } = useTranslation();
 
-  const { avatarSmall, hasAvatar, isAnonim } = item.createdBy;
+  const { avatarSmall, hasAvatar, isAnonim } = item.createdBy ?? {};
 
   const avatarSource = hasAvatar ? avatarSmall : DefaultUserPhotoSize32PngUrl;
 
   const name = React.useMemo(
-    () => (isAnonim ? t("Common:Anonymous") : decode(fileOwner)),
+    () => (isAnonim ? t("Common:Anonymous") : decode(fileOwner ?? "")),
     [fileOwner, isAnonim],
   );
 

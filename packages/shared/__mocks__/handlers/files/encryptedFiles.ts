@@ -365,6 +365,7 @@ export type RoomFileAccess = {
   ) => FileAccessOutcome<{
     skippedUserIds: string[];
     alreadyWrittenUserIds: string[];
+    refusedUserIds: string[];
   }>;
   readOwn: (fileId: number) => FileAccessOutcome<Record<string, unknown>[]>;
 };
@@ -1029,6 +1030,13 @@ export const encryptedFilesHandlers = (
       if (!f) return refusal(403, FILE_NOT_FOUND_MESSAGE);
       if (!isPrivate) return refusal(403, SECURITY_MESSAGE);
       if (!callerMayCreate) return refusal(403, ACCESS_DENIED_MESSAGE);
+      const named = body.map((k) => String(k.userId));
+      if (new Set(named).size !== named.length) {
+        return refusal(
+          400,
+          "Value does not fall within the expected range. (Parameter 'keys')",
+        );
+      }
       const activeKeyId =
         recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
       const forRecoveryKey = (k: EncryptedFileKey) =>
@@ -1065,21 +1073,27 @@ export const encryptedFilesHandlers = (
               id.toLowerCase() === recoveryKey?.id.toLowerCase() ||
               formerRecoveryKeyIds.has(id.toLowerCase());
       };
-      const accepted = keys.filter((k) => !refused(k));
       const skippedUserIds = keys.filter(refused).map((k) => String(k.userId));
-      // Two entries for one user collide on the (tenant, file, user) key;
-      // the mock refuses the whole write like the failed transaction.
-      const listed = new Set<string>();
-      for (const k of accepted) {
+      const managesRoom = accessManagers
+        ? accessManagers.has(currentUserId)
+        : currentUserId === ownerId ||
+          roomUserKeys.some((k) => String(k.userId) === currentUserId);
+      const refusedUserIds: string[] = [];
+      const accepted = keys.filter((k) => {
+        if (refused(k)) return false;
         const uid = String(k.userId);
-        if (listed.has(uid)) {
-          return refusal(
-            403,
-            `duplicate DbFileKeys row for user ${uid} on file ${fileId}`,
-          );
-        }
-        listed.add(uid);
-      }
+        const stored = f.fileKeys.find((s) => String(s.userId) === uid);
+        if (!stored || uid === currentUserId || managesRoom) return true;
+        const currentKeyIds = links.has(uid)
+          ? [uid]
+          : roomUserKeys.filter((r) => String(r.userId) === uid).map((r) => r.id);
+        const mayReplace = !currentKeyIds.some(
+          (id) => id.toLowerCase() === String(stored.publicKeyId).toLowerCase(),
+        );
+        if (!mayReplace) refusedUserIds.push(uid);
+        return mayReplace;
+      });
+      const listed = new Set(accepted.map((k) => String(k.userId)));
       if (storeFails.has(fileId)) return refusal(500, ITEM_FAILED_MESSAGE);
       if (accepted.length > 0) {
         f.fileKeys = [
@@ -1097,7 +1111,10 @@ export const encryptedFilesHandlers = (
           f.fileKeys = [...f.fileKeys, recoveryEntry];
         }
       }
-      return { ok: true, value: { skippedUserIds, alreadyWrittenUserIds } };
+      return {
+        ok: true,
+        value: { skippedUserIds, alreadyWrittenUserIds, refusedUserIds },
+      };
     },
     readOwn: (fileId) => {
       const f = files.get(fileId);
@@ -1344,7 +1361,18 @@ export const encryptedFilesHandlers = (
      * InvalidOperationException, so 403, and so is a room that is not private,
      * with the text of ErrorMessage_SecurityException. The caller's own read
      * check is not modelled here; the create right is (`setCallerMayCreate`,
-     * a SecurityException, 403 "Access denied").
+     * a SecurityException, 403 "Access denied"). A recipient named twice,
+     * the recovery key included, answers 400 for the whole call before
+     * anything is checked further (../server at 6874dfdb7f). An entry over
+     * another recipient's stored entry is stored only as FileKeyReplaceRule
+     * allows (../server at 4c4aff677c): for the caller's own entry, for a
+     * caller who manages the room (`setRoomAccessManagers`; until set, the
+     * owner and every user in `roomUserKeys`), or when the stored entry names
+     * a key id the recipient no longer holds (the ids of `roomUserKeys`, a
+     * link's own id); otherwise the recipient is answered in
+     * `refusedUserIds` and the other entries are stored. A first entry
+     * inserted meanwhile by another write is refused on the server too; the
+     * mock does not model it.
      *
      * An entry for the active recovery key (`setRecoveryKey`) is decided
      * apart (../server at 40671cb406): every such entry must be canonical
@@ -1438,6 +1466,7 @@ export const encryptedFilesHandlers = (
                 fileId,
                 skippedUserIds: [],
                 alreadyWrittenUserIds: [],
+                refusedUserIds: [],
                 error: { statusCode: written.status, message: written.message },
               };
         }),

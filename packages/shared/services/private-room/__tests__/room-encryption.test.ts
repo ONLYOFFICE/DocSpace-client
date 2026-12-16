@@ -679,6 +679,48 @@ describe("addMembersToEncryptedRoom", () => {
     expect(result.missingFileIdsByMember).toEqual({ [BOB]: [FILE_ID] });
   });
 
+  const inviteBobAndCarol = async (answer: unknown) => {
+    getFolderMock.mockResolvedValue({ files: singleFile(FILE_ID), folders: [] });
+    getFileEncryptionAccessMock.mockResolvedValue({
+      fileKeys: aliceOwnWrap,
+      userKeys: [],
+    });
+    getRoomEncryptionKeysMock.mockResolvedValue([
+      { userId: ALICE, publicKey: pubB64(alice) },
+      { userId: BOB, publicKey: pubB64(bob) },
+      { userId: CAROL, publicKey: pubB64(carol) },
+    ]);
+    setFileEncryptionKeysMock.mockResolvedValue(answer);
+    return addMembersToEncryptedRoom(
+      ROOM_ID,
+      [
+        { id: BOB, displayName: "Bob" },
+        { id: CAROL, displayName: "Carol" },
+      ],
+      { currentUserId: ALICE, identity: alice },
+    );
+  };
+
+  it("Invitation with a refused recipient", async () => {
+    const result = await inviteBobAndCarol({
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+      refusedUserIds: [BOB],
+    });
+
+    expect(result.fileResults).toEqual([{ fileId: FILE_ID, success: true }]);
+    expect(result.skippedMembers).toEqual([]);
+    expect(result.missingFileIdsByMember).toEqual({});
+    expect(setFileEncryptionKeysMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("Answer without the list", async () => {
+    const result = await inviteBobAndCarol({ skippedUserIds: [BOB] });
+
+    expect(result.fileResults).toEqual([{ fileId: FILE_ID, success: true }]);
+    expect(result.missingFileIdsByMember).toEqual({ [BOB]: [FILE_ID] });
+  });
+
   it("sweeps the FIRST page (page=0), not skipping past small rooms (regression)", async () => {
     getFolderMock.mockImplementation(
       async (_roomId: number, filter: { page: number }) => {

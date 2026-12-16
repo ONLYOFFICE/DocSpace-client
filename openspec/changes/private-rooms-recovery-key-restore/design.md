@@ -200,7 +200,7 @@ the server's groups 3 to 5, and the mocks are checked against them then.
 | Wraps | `POST .../rooms/{roomId}/wraps` with `{ fileIds }`, at most 200, answering `[{ fileId, privateKeyEnc }]` only for files that still need access and have a wrap; any other id is left out, a repeated id counts once. No refusal per file: the user's right to read is checked for the room (403). Recorded as `RecoveryKeyWrapsIssued` (5179), in no history of a file or a room |
 | Keys of a user | `GET .../users/{userId}/keys`, answering `[{ id, publicKey }]` of the pairs the user holds now, an empty list for a user without one; the order is not stated |
 | Write | `PUT .../rooms/{roomId}/access` with `[{ fileId, publicKeyId, privateKeyEnc }]`, 0 to 200 items, a file named once; answering `[{ fileId, error? }]` in the order sent, `error` being `FileKeysBatchErrorDto { statusCode, message }`: 404 for a file that is no encrypted file of the room, 409 for a file that needs no access, 400 for a key id the user does not hold now or an empty or too long `privateKeyEnc`, 500 for a failed store. 400 for the whole body when it cannot be read, has more than 200 items or names a file twice; the room checks as for the files. Recorded as `RecoveryKeyAccessRestored` (5180) |
-| Write of file keys by a member | not in code yet: no `refusedUserIds` in the answers of the file-key writes; it comes with the server's group 1 |
+| Write of file keys by a member | since `4c4aff677c`: `refusedUserIds` in `FileKeysWrittenDto` and in each `FileKeysBatchWrittenDto`, empty when nothing was refused; an entry over another recipient's stored entry is stored only as `FileKeyReplaceRule.MayReplace` allows (the caller's own entry, a caller who may change the room's access, or a stored key id the recipient no longer holds), a first entry inserted meanwhile is refused too, and the recovery key is decided before the rule and never refused; since `6874dfdb7f` a recipient named twice answers 400 for the whole call |
 
 Every route of a recovery administrator answers 403 to every caller on an
 installation that is not self-hosted (`RecoveryKeyManager.DemandStandalone`)
@@ -223,7 +223,7 @@ is checked against (`PrivacyRoomController` unless named):
 | A recovery administrator is given the organization's entries of a user's files | `GetRecoveryWraps`, `GetRecoveryWrapsRequestDto`, `RecoveryWrapDto`, `MessageAction.RecoveryKeyWrapsIssued` |
 | A recovery administrator stores file keys for a user | `SetRecoveryAccess`, `SetRecoveryAccessRequestDto`, `RecoveryAccessWrittenDto`, `FileKeysBatchErrorDto`, `MessageAction.RecoveryKeyAccessRestored` |
 | Routes of a recovery administrator are refused to everybody else | `RecoveryKeyManager.DemandStandalone` and the 403 and 404 of the seven actions |
-| A file-key write names the recipients whose entry the caller may not replace | not in code yet |
+| A file-key write names the recipients whose entry the caller may not replace | `FileStorageService.StoreAcceptedFileKeysAsync`, `FileKeyReplaceRule.MayReplace`, `FileKeysWrittenDto.RefusedUserIds`, `FileKeysBatchWrittenDto.RefusedUserIds` (`4c4aff677c`) |
 | No administrative recovery endpoints | the seven actions above; no other action gives a wrap |
 
 Where the code differs from the draft of 2026-12-14, the delta follows the
@@ -712,8 +712,11 @@ translation.
   issued] → It opens by the pin all the same; rewriting them all belongs
   to stage 4.
 - [A recipient the caller may not replace is named in `refusedUserIds`] →
-  The existing readers of the write answer treat it as a skipped
-  recipient; no interface is added for it in this stage.
+  The recipient already holds an entry the server keeps, so the readers
+  of the write answer leave it out: it is neither counted as left without
+  access nor written again, and no interface is added for it. Treating it
+  as skipped, as first planned, would have listed a member who can read
+  the file among those waiting for access.
 - [The message counts in parts when a run is cut short] → Accepted
   (decision 8).
 - [The tab on a portal without a key] → Shown to the portal owner only;
@@ -746,9 +749,9 @@ to `b89652ba28266bb36a2ab20dee1ae42c96cf712f1ffd2d68be4b556563dc53c3`.
 Each is settled with the backend team or the owner of the plan before the
 task that depends on it.
 
-1. The statuses of the two refusals of the password and the shape of
-   `refusedUserIds`: not in the server's code on 2026-12-15; read when its
-   groups 3 and 1 land (tasks 2.3 and 2.5). The other names and statuses
+1. The statuses of the two refusals of the password: not in the server's
+   code on 2026-12-16; read when its group 3 lands (task 2.3). Answered for
+   `refusedUserIds` in task 2.5 (`4c4aff677c`). The other names and statuses
    are recorded in "Server as it landed".
 2. Answered in task 2.1: the limits are in "Server as it landed" and fix
    the sizes of decision 11; the keys route states no order.

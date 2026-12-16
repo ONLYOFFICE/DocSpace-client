@@ -1528,6 +1528,7 @@ export async function setFileEncryptionKeys(
   return {
     skippedUserIds: res?.skippedUserIds ?? [],
     alreadyWrittenUserIds: res?.alreadyWrittenUserIds ?? [],
+    refusedUserIds: res?.refusedUserIds ?? [],
   };
 }
 

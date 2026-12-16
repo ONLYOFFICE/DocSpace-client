@@ -246,6 +246,7 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
     expect((await res.json()).response).toEqual({
       skippedUserIds: [],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
     });
     expect(handle.current!.getFile(2).fileKeys).toEqual(newKeys);
   });
@@ -277,6 +278,7 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
       expect((await res.json()).response).toEqual({
         skippedUserIds: [STRANGER_ID],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
       });
       expect(handle.current!.getFile(6).fileKeys).toEqual([
         { userId: ALICE_ID, publicKeyId: `${ALICE_ID}-pk`, privateKeyEnc: "wrap" },
@@ -310,6 +312,7 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
     expect((await res.json()).response).toEqual({
       skippedUserIds: [STRANGER_ID],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
     });
     expect(handle.current!.getFile(7).fileKeys).toEqual([
       { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "a" },
@@ -370,6 +373,112 @@ describe("encryptedFiles mock — PUT /files/{fileId}/access (mirrors FilesContr
   });
 });
 
+describe("encryptedFiles mock — the replacement of a stored entry (mirrors FileStorageService.StoreAcceptedFileKeysAsync, FileKeyReplaceRule.MayReplace)", () => {
+  const entry = (userId: string, publicKeyId: string, privateKeyEnc: string) => ({
+    userId,
+    publicKeyId,
+    privateKeyEnc,
+  });
+  const memberKey = (userId: string, id: string) => ({
+    id,
+    userId,
+    publicKey: `${id}-public`,
+    privateKeyEnc: "",
+    date: "2026-12-16T00:00:00Z",
+    cryptoEngineId: "",
+  });
+  const put = async (keys: unknown[]) => {
+    const res = await fetch(FILE_ACCESS_URL(12), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(keys),
+    });
+    return { status: res.status, body: await res.json() };
+  };
+
+  beforeEach(() => {
+    handle.current!.setFiles([
+      {
+        id: 12,
+        title: "s.docx",
+        encrypted: true,
+        fileKeys: [
+          entry(ALICE_ID, "alice-pk", "alice-old"),
+          entry(BOB_ID, "bob-pk", "bob-old"),
+        ],
+      },
+    ]);
+    handle.current!.setRoomUserKeys([
+      memberKey(ALICE_ID, "alice-pk"),
+      memberKey(BOB_ID, "bob-pk"),
+    ]);
+    handle.current!.setRoomAccessManagers([ALICE_ID]);
+    handle.current!.setCurrentUserId(BOB_ID);
+  });
+
+  it("Own entry replaced (FileKeyReplaceRule.MayReplace, the caller's own entry)", async () => {
+    const { status, body } = await put([entry(BOB_ID, "bob-pk", "bob-new")]);
+
+    expect(status).toBe(200);
+    expect(body.response.refusedUserIds).toEqual([]);
+    expect(handle.current!.getFile(12).fileKeys).toContainEqual(
+      entry(BOB_ID, "bob-pk", "bob-new"),
+    );
+  });
+
+  it("Member without the right to add content (FileStorageService.SetEncryptionInfoAsync, CanCreateAsync)", async () => {
+    handle.current!.setCallerMayCreate(false);
+
+    const { status } = await put([entry(BOB_ID, "bob-pk", "bob-new")]);
+
+    expect(status).toBe(403);
+    expect(handle.current!.getFile(12).fileKeys).toContainEqual(
+      entry(BOB_ID, "bob-pk", "bob-old"),
+    );
+  });
+
+  it("Another member's entry (FileKeyReplaceRule.MayReplace, a key the recipient still holds)", async () => {
+    const { status, body } = await put([
+      entry(ALICE_ID, "alice-pk", "alice-new"),
+      entry(BOB_ID, "bob-pk", "bob-new"),
+    ]);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({
+      skippedUserIds: [],
+      alreadyWrittenUserIds: [],
+      refusedUserIds: [ALICE_ID],
+    });
+    expect(handle.current!.getFile(12).fileKeys).toEqual([
+      entry(ALICE_ID, "alice-pk", "alice-old"),
+      entry(BOB_ID, "bob-pk", "bob-new"),
+    ]);
+
+    handle.current!.setRoomUserKeys([
+      memberKey(ALICE_ID, "alice-pk-2"),
+      memberKey(BOB_ID, "bob-pk"),
+    ]);
+    const former = await put([entry(ALICE_ID, "alice-pk-2", "alice-new")]);
+    expect(former.body.response.refusedUserIds).toEqual([]);
+
+    handle.current!.setCurrentUserId(ALICE_ID);
+    const managed = await put([entry(BOB_ID, "bob-pk", "bob-by-manager")]);
+    expect(managed.body.response.refusedUserIds).toEqual([]);
+  });
+
+  it("Recipient named twice (FileStorageService.SetEncryptionInfoAsync, ArgumentException)", async () => {
+    const { status } = await put([
+      entry(BOB_ID, "bob-pk", "one"),
+      entry(BOB_ID, "bob-pk", "two"),
+    ]);
+
+    expect(status).toBe(400);
+    expect(handle.current!.getFile(12).fileKeys).toContainEqual(
+      entry(BOB_ID, "bob-pk", "bob-old"),
+    );
+  });
+});
+
 describe("encryptedFiles mock — the entry of the recovery key (mirrors FileStorageService.SetEncryptionInfoAsync, RecoveryKeyManager.IsWrapOf)", () => {
   const KEY_ID = "44444444-4444-4444-8444-444444444444";
   const member = (userId: string, wrap = `wrap-${userId}`) => ({
@@ -420,6 +529,7 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
     expect(body.response).toEqual({
       skippedUserIds: [],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
     });
     expect(stored()).toEqual([
       member(ALICE_ID),
@@ -441,6 +551,7 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
     expect(body.response).toEqual({
       skippedUserIds: [KEY_ID],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
     });
     expect(stored()).toEqual([member(ALICE_ID)]);
   });
@@ -458,6 +569,7 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
     expect(body.response).toEqual({
       skippedUserIds: [],
       alreadyWrittenUserIds: [KEY_ID],
+      refusedUserIds: [],
     });
     expect(stored()).toEqual([recoveryEntry(first), member(BOB_ID, "new-bob")]);
   });
@@ -520,6 +632,7 @@ describe("encryptedFiles mock — the entry of the recovery key (mirrors FileSto
       expect(body.response).toEqual({
         skippedUserIds: [KEY_ID],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
       });
     }
     expect(stored()).toEqual([member(ALICE_ID), member(BOB_ID)]);
@@ -611,8 +724,8 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
 
     expect(status).toBe(200);
     expect(body.response).toEqual([
-      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
-      { fileId: 60, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
+      { fileId: 60, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
     ]);
     expect(handle.current!.getFile(50).fileKeys).toEqual([entry(ALICE_ID)]);
     expect(movingHandle.current!.getFile(60).fileKeys).toEqual([
@@ -636,13 +749,15 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: 60,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: { statusCode: 403, message: "Access denied" },
       },
-      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
       {
         fileId: 99999,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: { statusCode: 403, message: "The required file was not found" },
       },
     ]);
@@ -661,11 +776,12 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     ]);
 
     expect(body.response).toEqual([
-      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [KEY_ID] },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [KEY_ID], refusedUserIds: [] },
       {
         fileId: 51,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: {
           statusCode: 400,
           message:
@@ -690,6 +806,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: ORDINARY_FILE_ID,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: {
           statusCode: 403,
           message: "You don't have enough permission to perform the operation",
@@ -710,9 +827,10 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: 0,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: { statusCode: 403, message: "The required file was not found" },
       },
-      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      { fileId: 50, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
     ]);
     // Two of them name file 0 twice.
     expect(
@@ -764,6 +882,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
       fileId: 50,
       skippedUserIds: [],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
       error: {
         statusCode: 400,
         message:
@@ -774,6 +893,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
       fileId: 51,
       skippedUserIds: [],
       alreadyWrittenUserIds: [],
+      refusedUserIds: [],
     });
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
     expect(handle.current!.getFile(51).fileKeys).toHaveLength(500);
@@ -794,12 +914,13 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId: 50,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: {
           statusCode: 500,
           message: "The file keys could not be stored. Try again later.",
         },
       },
-      { fileId: 51, skippedUserIds: [], alreadyWrittenUserIds: [] },
+      { fileId: 51, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
     ]);
     expect(single.status).toBe(500);
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
@@ -956,6 +1077,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         fileId,
         skippedUserIds: [],
         alreadyWrittenUserIds: [],
+        refusedUserIds: [],
         error: { statusCode: 403, message: "The required file was not found" },
       });
 
@@ -973,7 +1095,7 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
         (await send(url(OTHER_PORT), "PUT", [
           { fileId: 70, keys: [entry(ALICE_ID)] },
         ])).body.response,
-      ).toEqual([{ fileId: 70, skippedUserIds: [], alreadyWrittenUserIds: [] }]);
+      ).toEqual([{ fileId: 70, skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] }]);
       expect(otherHandle.current!.getFile(70).fileKeys).toEqual([
         entry(ALICE_ID),
       ]);

@@ -107,6 +107,8 @@ export type TFileKeysWritten = {
   skippedUserIds: string[];
   /** The recovery key, when its entry was kept as stored; written once per file. */
   alreadyWrittenUserIds: string[];
+  /** The listed recipients whose stored entry the caller may not replace; their entry stays as it was. */
+  refusedUserIds?: string[];
 };
 
 /** `FileKeysBatchErrorDto`: the refusal of one file of a batch. */

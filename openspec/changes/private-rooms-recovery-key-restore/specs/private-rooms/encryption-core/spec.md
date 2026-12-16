@@ -188,8 +188,8 @@ The system SHALL, in the client, after it opened entries issued by the organizat
 - **WHEN** a file with an issued entry is never opened by the user
 - **THEN** no request names it, the pass included, and the entry stays issued
 
-### Requirement: A recipient whose entry the caller may not replace is treated as skipped
-The system SHALL treat a recipient the server names as refused in the answer of a file-key write, of one file or of a batch, as it treats a skipped recipient: the upload, the invitation, the link creation and the re-wrap SHALL complete for the other recipients, SHALL NOT report a failure for it and SHALL NOT send that recipient's entry again in the same operation. No interface SHALL be shown for it.
+### Requirement: A recipient whose entry the caller may not replace keeps it
+The system SHALL treat a recipient the server names as refused in the answer of a file-key write, of one file or of a batch, as a recipient that already holds its entry: the upload, the invitation, the link creation and the re-wrap SHALL complete for the other recipients, SHALL NOT count that recipient as left without access, SHALL NOT report a failure for it and SHALL NOT send that recipient's entry again in the same operation. No interface SHALL be shown for it.
 
 #### Scenario: Upload with a refused recipient
 - **WHEN** the write of an upload answers with one member among the refused recipients

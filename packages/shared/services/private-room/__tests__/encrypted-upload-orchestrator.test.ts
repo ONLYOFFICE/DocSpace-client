@@ -1284,6 +1284,30 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
     expect(pendingAccessStore.get(10, OTHER)).toBeUndefined();
   });
 
+  it("Upload with a refused recipient", async () => {
+    const { getRoomEncryptionKeys } = await import("../../../api/privacy");
+    const { setFileEncryptionKeys } = await import("../../../api/files");
+    vi.mocked(getRoomEncryptionKeys).mockResolvedValueOnce([
+      { id: "a-1", userId: "alice", publicKey: pk("a"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
+      { id: "b-1", userId: "bob", publicKey: pk("b"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
+    ] as never);
+    vi.mocked(setFileEncryptionKeys)
+      .mockResolvedValueOnce(undefined as never)
+      .mockResolvedValueOnce({
+        skippedUserIds: [],
+        alreadyWrittenUserIds: [],
+        refusedUserIds: ["bob"],
+      });
+
+    const { results } = await upload();
+
+    expect(results[0].ok).toBe(true);
+    expect(results[0].shareFailed).toBeFalsy();
+    expect(results[0].skippedMembers ?? []).toEqual([]);
+    expect(pendingAccessStore.get(10, "bob")).toBeUndefined();
+    expect(setFileEncryptionKeys).toHaveBeenCalledTimes(2);
+  });
+
   it("Sharing with the members fails", async () => {
     const { getRoomEncryptionKeys } = await import("../../../api/privacy");
     const { setFileEncryptionKeys } = await import("../../../api/files");

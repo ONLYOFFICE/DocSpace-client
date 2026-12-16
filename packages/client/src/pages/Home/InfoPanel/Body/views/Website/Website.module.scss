@@ -33,25 +33,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// The title keeps the two lines the shared title allows: an address is
-// broken anywhere, as it has no spaces to wrap at.
+// The title is one line: an address has no spaces to wrap at, so it shows
+// what fits and ends with an ellipsis. The whole of it is under Address.
 .title {
   :global(.info-panel_header-text) {
-    // At most two lines, as the title of a file: a long address is cut with
-    // an ellipsis and read whole under Address.
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    display: block;
     min-width: 0;
-    max-height: 44px;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
     line-height: 22px;
-    word-break: break-all;
 
     // The text sits in a span of its own that carries its direction. As a
-    // block it would be one tall line, which the clamp never cuts.
+    // block it would hide the ellipsis of the line around it.
     > span {
       display: inline;
     }

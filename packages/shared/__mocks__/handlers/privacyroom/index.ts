@@ -725,6 +725,8 @@ export const recoveryKeyHandlers = (
     announcements.push({ id: key.id, state: key.state });
     return key;
   };
+  // Only the owner creates or replaces the key, so its answers carry the flag (../server at 81c4e22428).
+  const ownersAnswer = (k: TRecoveryKey) => ({ ...k, isRecoveryAdmin: true });
 
   const url = `${BASE_URL}:${port}/${API_PREFIX}/privacyroom/recoveryKey`;
 
@@ -787,7 +789,7 @@ export const recoveryKeyHandlers = (
       if (key) {
         return errorResponse(409, "The portal already has a recovery key");
       }
-      return okResponse(issue(body!.publicKey as string), 201);
+      return okResponse(ownersAnswer(issue(body!.publicKey as string)), 201);
     }),
 
     /**
@@ -1184,11 +1186,11 @@ export const recoveryKeyHandlers = (
       const refusedPassword = passwordRefusal(body);
       if (refusedPassword) return refusedPassword;
       if (!key) return errorResponse(404, "The portal has no recovery key");
-      if (key.publicKey === body!.publicKey) return okResponse(key);
+      if (key.publicKey === body!.publicKey) return okResponse(ownersAnswer(key));
       if (keyHasWraps) {
         return errorResponse(409, "A file has a wrap for the recovery key");
       }
-      return okResponse(issue(body!.publicKey as string));
+      return okResponse(ownersAnswer(issue(body!.publicKey as string)));
     }),
   ];
 };

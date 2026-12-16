@@ -139,6 +139,11 @@ const send = async (method: "POST" | "PUT", body: KeyBody) => {
   return { status: res.status, body: (await res.json()) as Envelope };
 };
 
+/** The key as the mock stores it: the answers of the owner's calls add the flag. */
+const stored = (answer: unknown) => {
+  const { isRecoveryAdmin: _flag, ...key } = answer as Record<string, unknown>;
+  return key;
+};
 // Every creation and replacement carries the owner's password, as the
 // server's PrivacyRoomTestBase adds it, unless the case names its own.
 const withPassword = (body: unknown) =>
@@ -529,16 +534,18 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
       id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       publicKey: PUBLIC_KEY,
       state: "active",
+      isRecoveryAdmin: true,
     });
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(body.response);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(body.response));
   });
 
   it("Recovery key registered", async () => {
     const { body } = await create({ publicKey: PUBLIC_KEY });
 
-    // The id, the public key and the state; no private key, file key or wrap.
+    // The id, the public key, the state and the owner's flag; no private key, file key or wrap.
     expect(Object.keys(body.response!).sort()).toEqual([
       "id",
+      "isRecoveryAdmin",
       "publicKey",
       "state",
     ]);
@@ -552,7 +559,7 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
     expect(second.body.error?.message).toBe(
       "The portal already has a recovery key",
     );
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
   });
 
   it("Not the owner (RecoveryKeyManager.CreateAsync, SecurityException)", async () => {
@@ -654,9 +661,10 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
       id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       publicKey: SECOND,
       state: "active",
+      isRecoveryAdmin: true,
     });
     expect(body.response!.id).not.toBe(first.id);
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(body.response);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(body.response));
   });
 
   it("Key with wraps (CustomHttpException 409)", async () => {
@@ -667,7 +675,7 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
 
     expect(status).toBe(409);
     expect(body.error?.message).toBe("A file has a wrap for the recovery key");
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
   });
 
   it("No key to replace (ItemNotFoundException)", async () => {
@@ -699,7 +707,7 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
         "Value does not fall within the expected range. (Parameter 'publicKey')",
       );
     }
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
   });
 
   it("The public key the portal already has", async () => {
@@ -790,7 +798,7 @@ describe("privacyroom mock - the owner's password at the creation and the replac
     expect((await send("POST", { publicKey: SECOND, passwordHash: "x" })).status).toBe(403);
     expect((await send("PUT", { publicKey: FIRST, passwordHash: "x" })).status).toBe(403);
     expect((await send("PUT", { publicKey: "", passwordHash: "x" })).status).toBe(400);
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(first);
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
   });
 });
 
@@ -1403,7 +1411,7 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
   });
 });
 
-describe("privacyroom mock - the flag of the caller in the files settings (RecoveryKeyDto.IsRecoveryAdmin, ../server at bc77e10062)", () => {
+describe("privacyroom mock - the flag of the caller in the files settings (RecoveryKeyDto.IsRecoveryAdmin, ../server at bc77e10062, 81c4e22428)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ADMIN = "a0a0a0a0-0000-4000-8000-000000000001";
   const withListedAdmin = async () => {
@@ -1419,6 +1427,23 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
       body: JSON.stringify({ userIds: [ADMIN] }),
     });
   };
+
+  it("Answers of the creation and the replacement (PrivacyRoomController.CreateRecoveryKey, ReplaceRecoveryKey)", async () => {
+    const send = async (method: string, publicKey: string) =>
+      (
+        (await (
+          await fetch(KEY_URL, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(withPassword({ publicKey })),
+          })
+        ).json()) as { response: { isRecoveryAdmin?: boolean } }
+      ).response;
+
+    expect((await send("POST", btoa("k".repeat(32)))).isRecoveryAdmin).toBe(true);
+    expect((await send("PUT", btoa("k".repeat(32)))).isRecoveryAdmin).toBe(true);
+    expect((await send("PUT", btoa("m".repeat(32)))).isRecoveryAdmin).toBe(true);
+  });
 
   it("Portal owner", async () => {
     await withListedAdmin();

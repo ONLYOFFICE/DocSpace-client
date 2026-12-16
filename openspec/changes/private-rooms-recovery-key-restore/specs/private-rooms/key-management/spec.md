@@ -71,6 +71,14 @@ The system SHALL show, only on a portal with an active recovery key, the fingerp
 - **WHEN** the owner opens the tab on a portal without a recovery key
 - **THEN** no section of administrators is shown and the list is not requested
 
+#### Scenario: A change of the list is announced
+- **WHEN** `s:change-recovery-key-admins` arrives while the tab is open
+- **THEN** the files settings and the shown list are read again, without a reload of the page
+
+#### Scenario: Removed while the tab is open
+- **WHEN** the owner removes a recovery administrator whose tab is open
+- **THEN** that tab stops showing the list without a reload and shows no error
+
 ### Requirement: The secret can be checked in the tab
 The system SHALL offer the action Common:OrganizationKeyCheckSecret to the portal owner and to recovery administrators: the 24 words typed into a dialog are compared with the published key in the browser, and the result is shown as Common:OrganizationKeyCheckMatch, Common:OrganizationKeyCheckOtherKey or the message of the recovery phrase input for words that are no phrase. The check SHALL send nothing and keep nothing.
 

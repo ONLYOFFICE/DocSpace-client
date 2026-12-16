@@ -21,6 +21,10 @@ The server SHALL keep for a self-hosted portal with an active recovery key a lis
 - **WHEN** a DocSpace administrator who is not in the list reads it
 - **THEN** the server answers 403
 
+#### Scenario: A change of the list is announced
+- **WHEN** the portal owner writes a list that differs from the stored one
+- **THEN** the server sends `s:change-recovery-key-admins`, without a value, to the portal owner and to each user the list gained or lost, and the same list written again sends nothing
+
 #### Scenario: Administrator demoted or disabled
 - **WHEN** a listed administrator is demoted or disabled and then calls a route of a recovery administrator
 - **THEN** the server answers 403, and promoted again the person is no recovery administrator until the portal owner lists them again

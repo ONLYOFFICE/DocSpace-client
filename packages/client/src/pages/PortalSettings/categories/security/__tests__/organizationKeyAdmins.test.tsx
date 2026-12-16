@@ -10,6 +10,19 @@ vi.mock("@docspace/shared/api/privacy", () => ({
 vi.mock("@docspace/shared/api/people", () => ({
   getUserById: vi.fn(async (id: string) => ({ id, displayName: `Name of ${id}` })),
 }));
+const socket = vi.hoisted(() => ({
+  on: vi.fn(),
+  off: vi.fn(),
+  emit: vi.fn(),
+  socketSubscribers: new Set(),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  default: socket,
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
+  toastr: { error: vi.fn(), success: vi.fn() },
+}));
 vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
   Portal: ({ element }: { element: React.ReactNode }) => element,
 }));
@@ -26,7 +39,14 @@ import {
   setRecoveryKeyAdmins,
 } from "@docspace/shared/api/privacy";
 
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
 import OrganizationKey from "../organization-key";
+
+const announce = () =>
+  socket.on.mock.calls
+    .filter(([name]) => String(name) === "s:change-recovery-key-admins")
+    .forEach(([, listener]) => (listener as () => void)());
 
 const renderTab = ({
   isOwner,
@@ -105,6 +125,31 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
     expect(screen.queryByTestId("organization_key_admins")).toBeNull();
     expect(getRecoveryKeyAdmins).not.toHaveBeenCalled();
+  });
+
+  it("A change of the list is announced", async () => {
+    renderTab({ isOwner: false, isRecoveryAdmin: true });
+    await screen.findByText("Name of admin-1");
+    vi.mocked(getRecoveryKeyAdmins).mockResolvedValueOnce({
+      ownerId: "owner",
+      userIds: ["admin-1", "admin-2"],
+    });
+
+    announce();
+
+    expect(await screen.findByText("Name of admin-2")).toBeInTheDocument();
+    expect(getRecoveryKeyAdmins).toHaveBeenCalledTimes(2);
+  });
+
+  it("Removed while the tab is open", async () => {
+    renderTab({ isOwner: false, isRecoveryAdmin: true });
+    await screen.findByText("Name of admin-1");
+    vi.mocked(getRecoveryKeyAdmins).mockRejectedValueOnce(new Error("403"));
+
+    announce();
+
+    await waitFor(() => expect(getRecoveryKeyAdmins).toHaveBeenCalledTimes(2));
+    expect(toastr.error).not.toHaveBeenCalled();
   });
 
   it("Before a key exists", () => {

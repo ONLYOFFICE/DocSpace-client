@@ -372,3 +372,23 @@ describe("A replaced recovery key stops being active at once", () => {
     expect(store.recoveryKey).toEqual(OTHER_KEY);
   });
 });
+
+describe("The tab shows the fingerprint and the recovery administrators", () => {
+  it("A change of the list is announced", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    getSettingsFiles.mockResolvedValueOnce(
+      settingsWith({ ...KEY, isRecoveryAdmin: true }),
+    );
+
+    const listener = vi
+      .mocked(SocketHelper!.on)
+      .mock.calls.find(([name]) => String(name) === "s:change-recovery-key-admins")?.[1] as
+      | (() => void)
+      | undefined;
+    listener?.();
+
+    await vi.waitFor(() => expect(store.recoveryKey?.isRecoveryAdmin).toBe(true));
+    expect(getSettingsFiles).toHaveBeenCalledTimes(1);
+  });
+});

@@ -51,6 +51,7 @@ import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector"
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
+import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
 
 import styles from "./OrganizationKey.module.scss";
@@ -74,6 +75,18 @@ export const OrganizationKeyAdmins = ({ canEdit }: { canEdit: boolean }) => {
 
   useEffect(() => {
     getRecoveryKeyAdmins().then(show).catch(toastr.error);
+  }, [show]);
+
+  // Spec: private-rooms/key-management, "Removed while the tab is open"
+  useEffect(() => {
+    const event = "s:change-recovery-key-admins" as unknown as SocketEvents;
+    const reread = () => {
+      getRecoveryKeyAdmins().then(show).catch(() => {});
+    };
+    SocketHelper?.on(event, reread);
+    return () => {
+      SocketHelper?.off(event, reread);
+    };
   }, [show]);
 
   const save = (userIds: string[]) =>

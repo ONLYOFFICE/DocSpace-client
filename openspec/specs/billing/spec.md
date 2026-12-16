@@ -76,6 +76,18 @@ other administrators SHALL get neither that line nor the link to the portal.
 - **WHEN** the payer opens the payment method page
 - **THEN** their card is marked as their own, with a link to the provider's portal and the line on handing billing over
 
+### Requirement: Payer email that matches no contact
+
+When the customer email in the provider's portal belongs to no contact of the portal, the payment method page SHALL name that
+email, say that the plan, the wallet and the add-ons keep working, and tell the owner to change the email to the
+email of a full admin, with the link to the portal; other administrators SHALL be told that billing and the add-ons keep
+working and to contact the owner to assign a new payer, without it.
+
+#### Scenario: Owner sees the unmatched email
+
+- **WHEN** the owner opens the payment method page and the customer email matches no contact
+- **THEN** the card names the email, says billing keeps working and links to the provider's portal
+
 ### Requirement: Unlinked or expired card
 
 When the linked card is unlinked or expired, the payer SHALL be offered to link a new one, from the tariff plan and

@@ -55,7 +55,11 @@ export const useOrganizationKeyTab = () => {
 
   const isPending =
     (isCandidate && !appsStore.isLoaded && !appsStore.isLoadFailed) ||
-    (standalone && !isOwner && isAdmin && !filesSettingsStore.settingsIsLoaded);
+    (standalone &&
+      !isOwner &&
+      isAdmin &&
+      !filesSettingsStore.settingsIsLoaded &&
+      !filesSettingsStore.isErrorSettings);
 
   const isAvailable =
     !isPending &&

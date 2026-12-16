@@ -34,6 +34,7 @@ type Portal = {
   recoveryKey?: boolean;
   settingsIsLoaded?: boolean;
   keyPending?: boolean;
+  settingsError?: boolean;
 };
 
 const ensureLoaded = vi.fn();
@@ -46,6 +47,7 @@ const storesOf = ({
   recoveryKey = false,
   settingsIsLoaded = true,
   keyPending = false,
+  settingsError = false,
 }: Portal) => ({
   settingsStore: {
     standalone,
@@ -61,6 +63,7 @@ const storesOf = ({
   userStore: { user: { isOwner, isAdmin: true } },
   filesSettingsStore: {
     settingsIsLoaded,
+    isErrorSettings: settingsError,
     isRecoveryKeyPending: keyPending,
     getFilesSettings,
     activeRecoveryKey: recoveryKey
@@ -181,6 +184,11 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
     openTabAddress({ keyPending: true });
     expect(screen.queryByTestId("access_portal_tab")).toBeNull();
     expect(screen.queryByTestId("settings_view")).toBeNull();
+  });
+
+  it("The files settings failed to load", () => {
+    openTabAddress({ settingsIsLoaded: false, settingsError: true });
+    expect(screen.getByTestId("access_portal_tab")).toBeInTheDocument();
   });
 });
 

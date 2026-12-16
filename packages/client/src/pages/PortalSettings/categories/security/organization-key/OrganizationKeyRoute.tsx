@@ -48,7 +48,9 @@ export const OrganizationKeyRoute = observer(() => {
   const { isPending, isAvailable } = useOrganizationKeyTab();
   const { settingsStore, filesSettingsStore } = useStores();
   const isWaitingForSettings =
-    settingsStore.standalone && !filesSettingsStore.settingsIsLoaded;
+    settingsStore.standalone &&
+    !filesSettingsStore.settingsIsLoaded &&
+    !filesSettingsStore.isErrorSettings;
 
   useEffect(() => {
     if (isWaitingForSettings) filesSettingsStore.getFilesSettings();

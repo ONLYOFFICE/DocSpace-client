@@ -899,6 +899,23 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     expect(handle.current!.getFile(51).fileKeys).toHaveLength(500);
   });
 
+  it("Length of a file key (FileStorageService.MaxFileKeyLength, ../server at 069c29735e)", async () => {
+    const refused = {
+      statusCode: 400,
+      message: "Value does not fall within the expected range. (Parameter 'privateKeyEnc')",
+    };
+
+    for (const wrap of ["", "k".repeat(4097)]) {
+      const single = await send(FILE_ACCESS_URL(50), "PUT", [entry(ALICE_ID, wrap)]);
+      expect(single.status).toBe(400);
+      const { body } = await send(BATCH_URL, "PUT", [{ fileId: 50, keys: [entry(ALICE_ID, wrap)] }]);
+      expect(body.response[0].error).toEqual(refused);
+    }
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+
+    expect((await send(FILE_ACCESS_URL(50), "PUT", [entry(ALICE_ID, "k".repeat(4096))])).status).toBe(200);
+  });
+
   it("Storage fails for one file (FilesControllerCommon.ItemFailedMessage)", async () => {
     handle.current!.setStoreFailure([50]);
 

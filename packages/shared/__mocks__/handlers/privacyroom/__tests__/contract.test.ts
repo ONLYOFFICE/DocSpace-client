@@ -1257,7 +1257,7 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
   });
 });
 
-describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2)", () => {
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const URL = `${KEY_URL}/admins`;
   const OWNER = "user";
@@ -1337,16 +1337,39 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
 
   it("Administrator demoted or disabled", async () => {
     await withKey();
-    await write([ADMIN]);
+    await write([ADMIN, OTHER_ADMIN]);
 
+    // Demoted: no right at once, dropped from the stored list at the next read (RecoveryKeyManager.GetAdminsAsync).
     recoveryHandle.current!.setDocSpaceAdmin(ADMIN, false);
-    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
     recoveryHandle.current!.setCaller(ADMIN);
-
-    // Dropped from the list; promoted again, not one until listed again.
     expect((await read()).status).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN, OTHER_ADMIN]);
     recoveryHandle.current!.setCaller(OWNER);
+    expect((await read()).body.response?.userIds).toEqual([OTHER_ADMIN]);
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    expect((await read()).body.response?.userIds).toEqual([OTHER_ADMIN]);
+
+    // Disabled: dropped at once (RecoveryKeyManager.DropAdminAsync), and enabled again not listed.
+    recoveryHandle.current!.setInactiveUsers([OTHER_ADMIN]);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([]);
+    recoveryHandle.current!.setInactiveUsers([]);
     expect((await read()).body.response?.userIds).toEqual([]);
+    // Neither change announces anything.
+    expect(recoveryHandle.current!.getAdminAnnouncements()).toHaveLength(1);
+  });
+
+  it("A change of the list is announced (RecoveryKeyManager.SetAdminsAsync, AnnounceAdminsAsync)", async () => {
+    await withKey();
+
+    await write([ADMIN]);
+    await write([ADMIN]);
+    await write([OTHER_ADMIN]);
+    await write([USER]);
+
+    expect(recoveryHandle.current!.getAdminAnnouncements()).toEqual([
+      [OWNER, ADMIN],
+      [OWNER, OTHER_ADMIN, ADMIN],
+    ]);
   });
 
   it("SaaS portal", async () => {

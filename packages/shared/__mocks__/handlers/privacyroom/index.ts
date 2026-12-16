@@ -495,11 +495,13 @@ export type RecoveryKeyHandlerHandle = {
   getSettingsRecoveryKey: () => TRecoveryKey | null;
   /** The listed recovery administrators, the owner left out. */
   getRecoveryAdmins: () => string[];
-  /** Makes a user a DocSpace admin or not; one who stops being one leaves the list. */
+  /** Makes a user a DocSpace admin or not; a demoted one stays stored until the list is read again. */
   setDocSpaceAdmin: (userId: string, isAdmin: boolean) => void;
+  /** The users each change of the list announced `s:change-recovery-key-admins` to, in order. */
+  getAdminAnnouncements: () => string[][];
   /** The key pairs a user holds now; a user the mock was given no pairs for holds none. */
   setUserKeys: (userId: string, keys: Array<{ id: string; publicKey: string }>) => void;
-  /** Users who are not active (disabled or deleted); the recovery routes answer 404 for them. */
+  /** Users who are not active (disabled or deleted); the recovery routes answer 404 for them, and they leave the list of recovery administrators. */
   setInactiveUsers: (userIds: string[]) => void;
   /** The private rooms app; on until set. */
   setPrivateRoomsApp: (on: boolean) => void;
@@ -628,12 +630,16 @@ export const recoveryKeyHandlers = (
   };
   const isPortalOwner = () =>
     caller !== null && ownerId !== null && caller.toLowerCase() === ownerId.toLowerCase();
+  const adminAnnouncements: string[][] = [];
+  // RecoveryKeyManager.ActiveAdminsAsync and RecoveryAdmins.Current (../server at 7977c80764).
+  const isActiveAdmin = (id: string) => docSpaceAdmins.has(id) && !inactiveUsers.has(id);
+  const currentAdmins = () => recoveryAdmins.filter(isActiveAdmin);
   const isRecoveryAdmin = () =>
     isPortalOwner() ||
-    (caller !== null && recoveryAdmins.indexOf(caller.toLowerCase()) !== -1);
+    (caller !== null && currentAdmins().indexOf(caller.toLowerCase()) !== -1);
   const adminsDto = () => ({
     ownerId: ownerId ?? EMPTY_GUID,
-    userIds: recoveryAdmins.slice(),
+    userIds: currentAdmins(),
   });
   if (opts.handle) {
     opts.handle.current = {
@@ -657,15 +663,18 @@ export const recoveryKeyHandlers = (
           return;
         }
         docSpaceAdmins.delete(id);
-        const at = recoveryAdmins.indexOf(id);
-        if (at !== -1) recoveryAdmins.splice(at, 1);
       },
+      getAdminAnnouncements: () => adminAnnouncements.map((ids) => ids.slice()),
       setUserKeys: (userId, keys) => {
         userKeys.set(userId.toLowerCase(), keys.slice());
       },
       setInactiveUsers: (userIds) => {
         inactiveUsers.clear();
         for (const id of userIds) inactiveUsers.add(id.toLowerCase());
+        // PrivateRoomAccountHelper -> RecoveryKeyManager.DropAdminAsync (../server at 7977c80764).
+        const kept = recoveryAdmins.filter((id) => !inactiveUsers.has(id));
+        recoveryAdmins.length = 0;
+        recoveryAdmins.push(...kept);
       },
       setPrivateRoomsApp: (on) => {
         privateRoomsApp = on;
@@ -688,6 +697,7 @@ export const recoveryKeyHandlers = (
         announcements.length = 0;
         resetAdmins();
         resetUsers();
+        adminAnnouncements.length = 0;
       },
     };
   }
@@ -873,9 +883,9 @@ export const recoveryKeyHandlers = (
      * RecoveryKeyManager.GetAdminsAsync (HttpGet "recoveryKey/admins",
      * ../server at 942309e0e2): 403 on SaaS and for anybody but the portal
      * owner and the listed, then 404 without an active key; otherwise
-     * RecoveryKeyAdminsDto { ownerId, userIds }. A listed administrator who
-     * is demoted is dropped from the stored list, which the server's task 4.3
-     * adds; 942309e0e2 only leaves such an id out of the answer.
+     * RecoveryKeyAdminsDto { ownerId, userIds } of the listed who are active
+     * DocSpace admins, and since 7977c80764 the stored list is cut down to
+     * them, so a demoted administrator promoted again is not listed.
      */
     http.get(`${url}/admins`, () => {
       requests.push({ method: "GET", url: `${url}/admins` });
@@ -885,6 +895,9 @@ export const recoveryKeyHandlers = (
       if (key?.state !== "active") {
         return errorResponse(404, "The portal has no recovery key");
       }
+      const current = currentAdmins();
+      recoveryAdmins.length = 0;
+      recoveryAdmins.push(...current);
       return okResponse(adminsDto());
     }),
 
@@ -897,7 +910,10 @@ export const recoveryKeyHandlers = (
      * `userIds` or more than 100 ids as sent (RecoveryAdmins.Normalize), 404
      * without an active key, 400 for an id that is no active DocSpace admin;
      * otherwise the list is replaced, a repeated id and the owner left out,
-     * and answered as by the read. The list is kept on every refusal. The
+     * and answered as by the read. The list is kept on every refusal. A list
+     * that differs from the stored one as a set announces
+     * `s:change-recovery-key-admins` to the owner and to each id gained or
+     * lost (../server at 9b9177d862); the same list sends nothing. The
      * messages are the mock's.
      */
     http.put(`${url}/admins`, async ({ request }) => {
@@ -923,11 +939,16 @@ export const recoveryKeyHandlers = (
       for (const raw of ids as string[]) {
         const id = raw.toLowerCase();
         if (ownerId !== null && id === ownerId.toLowerCase()) continue;
-        if (!docSpaceAdmins.has(id)) return refusedIds();
+        if (!isActiveAdmin(id)) return refusedIds();
         if (next.indexOf(id) === -1) next.push(id);
       }
+      const gained = next.filter((id) => recoveryAdmins.indexOf(id) === -1);
+      const lost = recoveryAdmins.filter((id) => next.indexOf(id) === -1);
       recoveryAdmins.length = 0;
       recoveryAdmins.push(...next);
+      if (gained.length > 0 || lost.length > 0) {
+        adminAnnouncements.push([(ownerId ?? EMPTY_GUID).toLowerCase(), ...gained, ...lost]);
+      }
       return okResponse(adminsDto());
     }),
 

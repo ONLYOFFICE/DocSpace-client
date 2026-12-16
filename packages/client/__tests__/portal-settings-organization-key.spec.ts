@@ -242,4 +242,59 @@ test.describe("Organization key tab", () => {
       { mask: [fingerprint(page)] },
     );
   });
+
+  test("Removed while the tab is open", async ({
+    page,
+    mockRequest,
+    baseUrl,
+    wsMock,
+  }) => {
+    const handle: { current: RecoveryKeyHandlerHandle | null } = {
+      current: null,
+    };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+      http.get(`${API}/people/@self`, () =>
+        Response.json({ response: { ...adminOnlyUser, id: ADMIN_ID } }),
+      ),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        existing: (await newRecoveryKey()) as never,
+        userId: ADMIN_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID, ALICE_ID],
+        recoveryAdmins: [ADMIN_ID, ALICE_ID],
+        handle,
+      }),
+    );
+    await wsMock.setupWebSocketMock();
+
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(page.getByTestId("organization_key_admin")).toHaveCount(2);
+
+    // The owner removes the administrator in another browser.
+    handle.current!.setCaller(OWNER_ID);
+    await page.evaluate(
+      ({ url, ids }) =>
+        fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userIds: ids }),
+        }).then(() => undefined),
+      { url: `${API}/privacyroom/recoveryKey/admins`, ids: [ALICE_ID] },
+    );
+    handle.current!.setCaller(ADMIN_ID);
+    expect(handle.current!.getAdminAnnouncements()).toEqual([
+      [OWNER_ID, ADMIN_ID],
+    ]);
+
+    wsMock.emitSocketEvent("s:change-recovery-key-admins");
+
+    await expect(page.getByTestId("organization_key_admins")).toHaveCount(0);
+    await expect(fingerprint(page)).toBeVisible();
+    await expect(page.getByRole("alert")).toHaveCount(0);
+
+    wsMock.closeConnection();
+  });
 });

@@ -396,6 +396,8 @@ export const roomsOfPort = (port: string) =>
 const isSaasPort = (port: string) =>
   (roomsByPort.get(port) ?? []).some((room) => room.isSaas());
 
+/** FileStorageService.MaxFileKeyLength. */
+const MAX_FILE_KEY_LENGTH = 4096;
 /** FilesControllerCommon.BatchLimit. */
 const BATCH_LIMIT = 200;
 const BATCH_REFUSAL = (parameter: string) =>
@@ -1036,6 +1038,17 @@ export const encryptedFilesHandlers = (
           400,
           "Value does not fall within the expected range. (Parameter 'keys')",
         );
+      }
+      // FileStorageService.MaxFileKeyLength (../server at 069c29735e).
+      if (
+        body.some(
+          (k) =>
+            typeof k.privateKeyEnc !== "string" ||
+            k.privateKeyEnc.length === 0 ||
+            k.privateKeyEnc.length > MAX_FILE_KEY_LENGTH,
+        )
+      ) {
+        return refusal(400, BATCH_REFUSAL("privateKeyEnc"));
       }
       const activeKeyId =
         recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;

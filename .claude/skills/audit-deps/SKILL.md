@@ -69,7 +69,7 @@ The script already sorts findings into these buckets:
   overrides file. Leave it alone unless the reasoning there no longer holds,
   and it does not count toward the exit code. A new advisory you decide not to
   fix gets the same treatment: write its GHSA id and the reason next to the
-  overrides, and add the id to `auditConfig.ignoreGhsas` in
+  overrides, and add the id to `audit.ignore` in
   `pnpm-workspace.yaml` so a plain `pnpm audit` agrees.
 - `also pulled in by:` names parents that bring their own copy. A manifest
   bump leaves those alone; add a bounded override and name the parent in its

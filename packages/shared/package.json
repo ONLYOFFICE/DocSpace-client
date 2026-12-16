@@ -56,7 +56,7 @@
     "react-google-recaptcha": "3.1.0",
     "react-hook-form": "^7.91.0",
     "react-i18next": "15.7.4",
-    "react-router": "8.3.0",
+    "react-router": "8.5.1",
     "react-svg": "16.4.2",
     "react-tooltip": "5.28.0",
     "react-virtualized": "^9.22.6",

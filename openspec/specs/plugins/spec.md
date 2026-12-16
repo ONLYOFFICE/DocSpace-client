@@ -192,14 +192,32 @@ personal plugin SHALL add no settings tab.
 - **WHEN** a user who is neither the owner nor an administrator opens a plugin tab address of a settings section
 - **THEN** the client shows the 401 page
 
-### Requirement: Info panel tabs
+### Requirement: Info panel tabs and widgets
 
-A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen.
+A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen,
+and widgets under the title of such an item that scroll with its content, one under another by plugin name, on every
+tab of the portal or only on the portal tabs a widget names, and on no plugin tab. A widget SHALL NOT be shown where
+plugin tabs are not: for several items, in the Trash, for a room template, an agent or a private item.
 
 #### Scenario: Image tab
 
 - **WHEN** a user opens the info panel of a document
 - **THEN** a plugin tab meant for images is not shown
+
+#### Scenario: Widget for rooms
+
+- **WHEN** a user opens the info panel of a room and then of a file
+- **THEN** a plugin widget meant for rooms is shown under the room's title and not for the file
+
+#### Scenario: Widget for some tabs
+
+- **WHEN** a user switches from the Details tab to the History tab of an item whose plugin widget names only Details
+- **THEN** the widget is shown on Details and not on History
+
+#### Scenario: Widget on a plugin tab
+
+- **WHEN** a user switches from the Details tab to a plugin tab of an item a plugin widget is meant for
+- **THEN** the widget is shown on Details and not on the plugin tab, whichever plugin the tab and the widget come from
 
 ### Requirement: Files and events a plugin handles
 
@@ -213,10 +231,10 @@ the media it registers, and receive the portal events it listens to, such as fil
 
 ### Requirement: What a plugin can show
 
-A plugin SHALL be able to open dialogs and a create dialog, the base, file, room, group and user selectors, an
-embedded page that exchanges messages with the client, a floating progress of its operations in Files, Settings and
-Developer Tools, and toasts; to call the portal API; and to navigate the client and open the info panel. Its file
-selector SHALL NOT offer the AI chat section, whose rooms take only some file types, unless the plugin asks for it.
+A plugin SHALL be able to open dialogs, a create dialog, base, file, room, group and user selectors, an embedded page
+exchanging messages with the client, a floating progress of its operations in Files, Settings and Developer Tools, and
+toasts; to call the portal API; and to navigate and open the info panel on a portal tab (Metadata included) or one of
+its own. Its file selector SHALL NOT offer the AI chat section unless the plugin asks for it.
 
 #### Scenario: Room selector
 

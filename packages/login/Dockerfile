@@ -13,7 +13,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install PNPM
-RUN npm install -g pnpm@12.21.0
+RUN npm install -g pnpm@12.29.0
 
 WORKDIR /app
 

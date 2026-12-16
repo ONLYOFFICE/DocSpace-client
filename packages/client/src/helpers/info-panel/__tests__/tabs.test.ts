@@ -36,6 +36,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FilesSecurity,
+  FilesType,
   RoomsType as PluginRoomsType,
   Security,
 } from "@onlyoffice/docspace-plugin-sdk";
@@ -45,12 +46,18 @@ import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import {
   canManageAgentMembers,
   getAvailableInfoPanelTabs,
+  getInfoPanelPluginWidgets,
+  matchesPluginInfoPanelSelection,
 } from "SRC_DIR/helpers/info-panel/tabs";
-import type { IInfoPanelItemClient } from "SRC_DIR/helpers/plugins/types";
+import type {
+  IInfoPanelItemClient,
+  IInfoPanelWidgetItemClient,
+} from "SRC_DIR/helpers/plugins/types";
 import {
   listItemOf,
   privateRoomDto,
 } from "SRC_DIR/store/filesStore/__tests__/listItem.fixture";
+import type { InfoPanelViewType } from "SRC_DIR/store/InfoPanelStore";
 
 import { InfoPanelView } from "../index";
 
@@ -390,5 +397,130 @@ describe("getAvailableInfoPanelTabs: plugin tabs and private rooms", () => {
     ["file", () => file()],
   ])("Info panel of an item outside private rooms (%s)", (_, item) => {
     expect(tabsFor(item(), {})).toContain(TAB);
+  });
+});
+
+describe("matchesPluginInfoPanelSelection", () => {
+  it("checks a file's extension only for an entry meant for files", () => {
+    const docx = file();
+
+    expect(
+      matchesPluginInfoPanelSelection(
+        { filesType: [FilesType.file], filesExsts: [".docx"] },
+        docx,
+      ),
+    ).toBe(true);
+    expect(
+      matchesPluginInfoPanelSelection(
+        { filesType: [FilesType.file], filesExsts: [".pdf"] },
+        docx,
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps an entry meant for rooms off files and folders", () => {
+    const forRooms = { filesType: [FilesType.room] };
+
+    expect(matchesPluginInfoPanelSelection(forRooms, room(RoomsType.CustomRoom))).toBe(
+      true,
+    );
+    expect(matchesPluginInfoPanelSelection(forRooms, file())).toBe(false);
+  });
+});
+
+describe("getInfoPanelPluginWidgets", () => {
+  const widget = (
+    key: string,
+    value: Partial<IInfoPanelWidgetItemClient> = {},
+  ) => ({
+    key,
+    value: { key, component: () => null, pluginName: "meetings", ...value },
+  });
+
+  const widgetsFor = (
+    selection: unknown,
+    { isTrash = false, isPrivacyFolder = false, enablePlugins = true } = {},
+  ) =>
+    getInfoPanelPluginWidgets({
+      selection: selection as TFile,
+      view: InfoPanelView.infoDetails,
+      isTrash,
+      isPrivacyFolder,
+      enablePlugins,
+      infoPanelWidgetItemsList: [
+        widget("meeting-now", { filesType: [FilesType.room] }),
+        widget("everywhere"),
+      ],
+    }).map(({ key }) => key);
+
+  it("shows the widgets whose filters name the selection", () => {
+    expect(widgetsFor(room(RoomsType.CustomRoom))).toEqual([
+      "meeting-now",
+      "everywhere",
+    ]);
+    expect(widgetsFor(file())).toEqual(["everywhere"]);
+  });
+
+  it("shows none with plugins off, in the Trash or for several items", () => {
+    expect(widgetsFor(file(), { enablePlugins: false })).toEqual([]);
+    expect(widgetsFor(file(), { isTrash: true })).toEqual([]);
+    expect(widgetsFor([file(), file()])).toEqual([]);
+  });
+
+  it("shows none for a room template or an agent, which have no plugin tabs either", () => {
+    expect(
+      widgetsFor({ ...room(RoomsType.CustomRoom), rootFolderType: FolderType.RoomTemplates }),
+    ).toEqual([]);
+    expect(
+      widgetsFor({ id: 7, isAIProject: true, rootFolderType: FolderType.AiHub }),
+    ).toEqual([]);
+  });
+
+  it("Info panel of a private item", () => {
+    expect(widgetsFor(listItemOf(privateRoomDto()))).toEqual([]);
+    expect(widgetsFor(file(), { isPrivacyFolder: true })).toEqual([]);
+    expect(widgetsFor({ ...file(), encrypted: true })).toEqual([]);
+  });
+
+  it("shows a widget that lists tabs only on those, and none on a plugin tab, even one named by its key", () => {
+    const onTab = (view: InfoPanelViewType) =>
+      getInfoPanelPluginWidgets({
+        selection: room(RoomsType.CustomRoom),
+        view,
+        isTrash: false,
+        isPrivacyFolder: false,
+        enablePlugins: true,
+        infoPanelWidgetItemsList: [
+          widget("details-only", { tabs: ["info_details", "info_metadata"] }),
+          widget("own-tab", { tabs: ["meetings"] }),
+          widget("everywhere"),
+        ],
+      }).map(({ key }) => key);
+
+    expect(onTab(InfoPanelView.infoDetails)).toEqual([
+      "details-only",
+      "everywhere",
+    ]);
+    expect(onTab(InfoPanelView.infoMetadata)).toEqual([
+      "details-only",
+      "everywhere",
+    ]);
+    expect(onTab(InfoPanelView.infoHistory)).toEqual(["everywhere"]);
+    expect(onTab("info_plugin-meetings")).toEqual([]);
+  });
+
+  it("takes tabs that are not a list for no tabs instead of breaking the panel", () => {
+    expect(
+      getInfoPanelPluginWidgets({
+        selection: file(),
+        view: InfoPanelView.infoHistory,
+        isTrash: false,
+        isPrivacyFolder: false,
+        enablePlugins: true,
+        infoPanelWidgetItemsList: [
+          widget("one-tab", { tabs: "info_details" as unknown as string[] }),
+        ],
+      }).map(({ key }) => key),
+    ).toEqual(["one-tab"]);
   });
 });

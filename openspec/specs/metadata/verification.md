@@ -35,7 +35,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | A partial write is reported and the list reloaded; the last field is never left alone to delete | `tpl/__tests__/utils.test.ts:207, 244, 261` | UNIT-CONFIRMED |
 | **Entries that have metadata** | | |
 | Portal entries only: no third-party, Trash, private, encrypted, AI agent entries or section roots | `shared:163, 172, 186, 208` | UNIT-CONFIRMED |
-| No Metadata tab in the AI section | `packages/client/src/helpers/info-panel/tabs.ts:195-204` | CODE-ONLY |
+| No Metadata tab in the AI section | `packages/client/src/helpers/info-panel/tabs.ts:329-337` | CODE-ONLY |
 | **Who edits metadata** | | |
 | Edit right per entry kind | `view/__tests__/utils.test.ts:145` | UNIT-CONFIRMED |
 | Read-only tab without actions | `view/index.tsx:112-173` | CODE-ONLY |

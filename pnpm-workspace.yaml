@@ -98,13 +98,22 @@ catalog:
 
 # Advisories accepted on purpose, so `pnpm audit` stays meaningful. Each id
 # must also be explained next to its override below - keep the two in step.
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     # @grpc/grpc-js held on 1.9.x by @firebase/firestore, see overrides
     - GHSA-m9gg-hp2v-232j
     - GHSA-f596-whhp-79r4
     # minimatch held on 10.x by nx, see overrides
     - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4
+    # css-what 8.1.0 is ESM-only; svgo/css-select in @svgr/webpack are CJS (build-time SVGs only)
+    - GHSA-4x64-245j-54h4
+    - GHSA-2xp8-p559-r942
+    - GHSA-9j36-46c5-8qff
+    # i18next 26.x is a major upgrade deferred from release/v4.1.0; static locale JSON only
+    - GHSA-6jcc-5g8w-32mx
+    # katex <0.18.2 (0.x major bump; remark-math/rehype-katex require ^0.16; same exception as ui-kit)
+    - GHSA-238p-pmpm-9mq7
 
 overrides:
   pnpm: ">=10.33.0"
@@ -130,13 +139,14 @@ overrides:
   ajv: ">=8.18.0"
   fast-xml-parser: ">=5.7.0"
   # Bounded to 10.x on purpose; GHSA-g3hv-75wg-m249 (moderate, DoS via
-  # globparts amplification) is patched only in 11.0.1. nx (24.0.6 included)
-  # pins minimatch 10.2.5 and calls minimatch.makeRe, which 11 removed, so
-  # forcing 11 breaks project-pattern matching in `nx run-many`. Every pattern
-  # matched here comes from our own configs, never from user input. Revisit
-  # when nx moves to minimatch 11.
+  # globparts amplification) and GHSA-c859-jr93-m5j4 (moderate, minimatch.escape)
+  # are patched only in 11.x. nx (24.0.6 included) pins minimatch 10.2.5 and
+  # calls minimatch.makeRe, which 11 removed, so forcing 11 breaks
+  # project-pattern matching in `nx run-many`. Every pattern matched here comes
+  # from our own configs, never from user input. Revisit when nx moves to
+  # minimatch 11.
   minimatch: "^10.2.1"
-  serialize-javascript: ">=7.0.3"
+  serialize-javascript: "^7.1.3"
   immutable: ">=5.1.5"
   "@svgr/plugin-svgo>svgo": "~3.3.3"
   "postcss-svgo>svgo": ">=4.0.1"
@@ -165,7 +175,9 @@ overrides:
   # failed with "decodeComponent is not a function". query-string 9 is ESM and
   # could take it, but that is a two-major upgrade of a parser used across
   # client and shared, and 9.x still declares ^0.4.1 itself. Revisit together.
-  ws: ">=8.21.0"
+  # @google/genai, @mistralai/mistralai, openai and engine.io-client accept ws ^8;
+  # 8.23.0 fixes GHSA-37g9-w4hg-h9qr
+  "ws@^8": "^8.23.0"
   tmp: ">=0.2.6"
   # @firebase/firestore (firebase 11.2.0 and 12.x) pins grpc-js ~1.9.0, and
   # 1.9.x has no fix for GHSA-m9gg-hp2v-232j (patched only in >=1.13.6).
@@ -189,9 +201,6 @@ overrides:
   # link-preview image and pins this same version - keep the two in step, an
   # open range here would silently replace that manifest's exact pin.
   sharp: "0.35.5"
-  # Guards against ui-kit drift until its peer range matches; every manifest
-  # now pins 8.3.0 directly, so this can be dropped afterwards
-  react-router: "8.3.0"
   # nx (23.2.1 included) pins smol-toml 1.6.1 exactly; drop once nx lifts it
   smol-toml: "^1.7.1"
   # @vitest/ui still asks for fflate ^0.8.2; pins the patched 0.8.x
@@ -202,3 +211,21 @@ overrides:
   # Deliberately NOT overridden: braces (GHSA-vfj7-8cjw-p6xm) has no patched
   # release. It arrives only via shx > shelljs > fast-glob > micromatch, a
   # build-script path that expands our own fixed glob patterns.
+  # execa via shx>shelljs pins cross-spawn ^6; @modelcontextprotocol/sdk,
+  # cross-env and execa pin ^7. Keep 6.x and 7.x bounded separately.
+  "cross-spawn@^6": "^6.0.8"
+  "cross-spawn@^7": "^7.1.1"
+  # terser-webpack-plugin, vite and minimizer-webpack-plugin accept terser ^5;
+  # 5.51.3 fixes GHSA-6jpm-p5cq-9q44
+  "terser@^5": "^5.51.3"
+  # firebase > @firebase/database > faye-websocket pins websocket-driver >=0.5.1
+  # (resolving 0.7.5); 0.8.3 is CJS-compatible and fixes 8 high/critical CVEs.
+  websocket-driver: "^0.8.3"
+  # Deliberately NOT overridden: css-what (GHSA-4x64-245j-54h4,
+  # GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, moderate) is patched only in
+  # 8.1.0, which is ESM-only ("type": "module"), while @svgr/webpack > svgo >
+  # css-select load it via CJS require. Build-time SVG optimization on our own
+  # static icons only.
+  # Deliberately NOT bumped on release/v4.1.0: i18next (GHSA-6jcc-5g8w-32mx,
+  # moderate, deepExtend prototype traversal) is patched only in major 26.3.4;
+  # all six apps and ui-kit use 25.10.10 with static bundled locale JSON only.

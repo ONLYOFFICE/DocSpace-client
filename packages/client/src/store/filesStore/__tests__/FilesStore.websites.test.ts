@@ -33,14 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect, vi } from "vitest";
 
-vi.mock("@docspace/shared/api/people", async (io) => ({
+vi.mock("@docspace/shared/api/rooms", async (io) => ({
   ...((await io()) as Record<string, unknown>),
-  getUserById: vi.fn(),
+  getKnowledgeWebsites: vi.fn(),
 }));
 
-import { getUserById } from "@docspace/shared/api/people";
+import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
 
 import { createTestFilesStore } from "./testHarness";
 import { wsModifyKnowledgeWebsiteImpl } from "../knowledgeWebsites.helpers";
@@ -48,109 +48,105 @@ import type { TItem } from "../types";
 
 const ROOM_ID = 1; // the harness opens folder 1
 
-const createEvent = (id: number, creatorId: string) => ({
-  cmd: "create" as const,
+// As the server sends it: the ids alone.
+const event = (cmd: "create" | "delete", id: number, roomId = ROOM_ID) => ({
+  cmd,
   id,
-  roomId: ROOM_ID,
-  // As the server sends it: who added the website comes as an id alone.
-  data: JSON.stringify({
-    id,
-    url: `https://example.com/${id}`,
-    created: "2026-12-16T10:00:00.0000000Z",
-    createdBy: { id: creatorId },
-  }),
+  roomId,
 });
 
-const setup = () =>
-  createTestFilesStore({
-    userStore: { user: { id: "me", displayName: "Me", hasAvatar: false } },
-  });
+const website = (id: number) => ({
+  id,
+  url: `https://example.com/${id}`,
+  created: "2026-12-16T10:00:00.0000000Z",
+  createdBy: { id: "other", displayName: "Other member", hasAvatar: false },
+});
 
-const flush = async () => {
-  await Promise.resolve();
-  await Promise.resolve();
-  await Promise.resolve();
+const mockWebsites = (...ids: number[]) =>
+  vi.mocked(getKnowledgeWebsites).mockResolvedValue(ids.map(website) as never);
+
+/** Leaves the read pending until the returned function is called. */
+const holdWebsites = (...ids: number[]) => {
+  let resolve: (websites: unknown) => void = () => {};
+  vi.mocked(getKnowledgeWebsites).mockReturnValue(
+    new Promise((r) => {
+      resolve = r;
+    }) as never,
+  );
+  return () => resolve(ids.map(website));
 };
 
 describe("wsModifyKnowledgeWebsiteImpl", () => {
-  it("adds the row of this user's own website at once, with the name", () => {
-    const store = setup();
-
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "me"));
-
-    expect(store.websites).toHaveLength(1);
-    expect(store.websites[0].createdBy?.displayName).toBe("Me");
-    expect(getUserById).not.toHaveBeenCalled();
+  beforeEach(() => {
+    vi.mocked(getKnowledgeWebsites).mockReset();
   });
 
-  it("adds the row of another member's website only once the name is known", async () => {
-    let resolveUser: (user: unknown) => void = () => {};
-    vi.mocked(getUserById).mockReturnValue(
-      new Promise((resolve) => {
-        resolveUser = resolve;
-      }) as never,
-    );
-    const store = setup();
+  it("reads an added website by its id and adds its row with who added it", async () => {
+    mockWebsites(8, 7);
+    const store = createTestFilesStore();
 
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "other"));
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
 
-    // No row without the name the "Added by" cell reads.
-    expect(store.websites).toHaveLength(0);
-
-    resolveUser({ id: "other", displayName: "Other member", hasAvatar: false });
-    await flush();
-
-    expect(store.websites).toHaveLength(1);
-    expect(store.websites[0].createdBy?.displayName).toBe("Other member");
+    expect(getKnowledgeWebsites).toHaveBeenCalledWith(ROOM_ID);
+    expect(store.websites.map((w) => w.id)).toEqual([7]);
     expect(store.filesList[0].createdBy?.displayName).toBe("Other member");
   });
 
-  it("adds the row with an empty name when the member cannot be read", async () => {
-    vi.mocked(getUserById).mockRejectedValue(new Error("forbidden"));
-    const store = setup();
+  it("adds no row when the websites cannot be read or no longer hold it", async () => {
+    const store = createTestFilesStore();
 
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "other"));
-    await flush();
+    vi.mocked(getKnowledgeWebsites).mockRejectedValue(new Error("forbidden"));
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
+    mockWebsites(8);
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
 
-    expect(store.websites).toHaveLength(1);
-    expect(store.websites[0].createdBy?.displayName).toBe("");
+    expect(getKnowledgeWebsites).toHaveBeenCalledTimes(2);
+    expect(store.websites).toHaveLength(0);
   });
 
-  it("adds no row for a website deleted while the name was being read", async () => {
-    let resolveUser: (user: unknown) => void = () => {};
-    vi.mocked(getUserById).mockReturnValue(
-      new Promise((resolve) => {
-        resolveUser = resolve;
-      }) as never,
-    );
-    const store = setup();
+  it("adds no row for a website deleted while it was being read", async () => {
+    const release = holdWebsites(7);
+    const store = createTestFilesStore();
 
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "other"));
-    wsModifyKnowledgeWebsiteImpl(store, {
-      cmd: "delete",
-      id: 7,
-      roomId: ROOM_ID,
-    });
-
-    resolveUser({ id: "other", displayName: "Other member" });
-    await flush();
+    const added = wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 7));
+    release();
+    await added;
 
     expect(store.websites).toHaveLength(0);
   });
 
-  it("reads the member once for an event that comes twice", async () => {
-    vi.mocked(getUserById).mockResolvedValue({
-      id: "other",
-      displayName: "Other member",
-    } as never);
-    const store = setup();
+  it("reads once for an event that comes twice", async () => {
+    const release = holdWebsites(7);
+    const store = createTestFilesStore();
 
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "other"));
-    wsModifyKnowledgeWebsiteImpl(store, createEvent(7, "other"));
-    await flush();
+    const first = wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
+    const second = wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
+    release();
+    await Promise.all([first, second]);
 
-    expect(getUserById).toHaveBeenCalledTimes(1);
+    expect(getKnowledgeWebsites).toHaveBeenCalledTimes(1);
     expect(store.websites).toHaveLength(1);
+  });
+
+  it("reads nothing for another room or for a website already listed", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([website(7)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 8, 999));
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 7));
+
+    expect(getKnowledgeWebsites).not.toHaveBeenCalled();
+    expect(store.websites).toHaveLength(1);
+  });
+
+  it("removes the row of a deleted website", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([website(7), website(8)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 7));
+
+    expect(store.websites.map((w) => w.id)).toEqual([8]);
   });
 });
 

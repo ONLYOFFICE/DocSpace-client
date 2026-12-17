@@ -346,6 +346,8 @@ export interface TFeedData {
   oldIndex?: number;
   newIndex?: number;
   viewUrl?: string;
+  /** The address of a knowledge base website, kept also once it is deleted. */
+  url?: string;
   version?: number;
   lifeTime?: {
     value: number;
@@ -426,6 +428,8 @@ export enum FeedTarget {
   RoomExternalLink = "roomExternalLink",
   User = "user",
   Group = "group",
+  /** A website of a knowledge base. */
+  Website = "website",
 }
 
 export enum FeedActionKeys {
@@ -502,6 +506,8 @@ export enum FeedActionKeys {
   KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
   SkillSetCopied = "SkillSetCopied",
   KnowledgeBaseCopied = "KnowledgeBaseCopied",
+  KnowledgeWebsiteAdded = "KnowledgeWebsiteAdded",
+  KnowledgeWebsiteDeleted = "KnowledgeWebsiteDeleted",
 }
 
 export type CapitalizedFeedAction = Capitalize<FeedAction>;

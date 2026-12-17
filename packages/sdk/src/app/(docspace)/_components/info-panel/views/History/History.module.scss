@@ -113,6 +113,18 @@
   }
 }
 
+.historyBlockWebsiteList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.historyBlockWebsite {
+  max-width: 100%;
+}
+
 .historyBlockFilesList {
   display: flex;
   flex-direction: column;

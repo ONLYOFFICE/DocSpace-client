@@ -72,6 +72,7 @@ import {
   AvatarRole,
   AvatarSize,
 } from "@onlyoffice/apps-ui-kit/components/avatar";
+import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import {
@@ -253,6 +254,34 @@ const HistoryBlock = ({
             </Text>
           </span>
         </span>
+        {feedInfo?.targetType === "website" ? (
+          <div
+            className={styles.historyBlockWebsiteList}
+            data-testid="history_website_list"
+          >
+            {[feed, ...feed.related].map((item, index) => {
+              const { url } = item.data as TFeedData;
+
+              return (
+                <Link
+                  key={item.id}
+                  className={styles.historyBlockWebsite}
+                  href={url}
+                  target={LinkTarget.blank}
+                  rel="noopener noreferrer"
+                  title={url}
+                  fontSize="13px"
+                  fontWeight={600}
+                  isHovered
+                  isTextOverflow
+                  dataTestId={`history_website_${index}`}
+                >
+                  {url}
+                </Link>
+              );
+            })}
+          </div>
+        ) : null}
         {isFileOrFolder && itemTitle ? (
           <div className={styles.historyBlockFilesList}>
             <div className={styles.historyBlockFile}>

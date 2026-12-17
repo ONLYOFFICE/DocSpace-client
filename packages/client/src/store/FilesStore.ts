@@ -157,6 +157,7 @@ import {
   buildWebsiteItems,
   getWebsiteItemId,
   withoutWebsites,
+  type TKnowledgeWebsiteEvent,
   wsModifyKnowledgeWebsiteImpl,
 } from "./filesStore/knowledgeWebsites.helpers";
 import { buildContextOptions } from "./filesStore/contextOptions.helpers";
@@ -633,12 +634,8 @@ class FilesStore {
     // repository), hence the erased casts.
     SocketHelper?.on(
       "s:modify-knowledge-website" as unknown as SocketEvents,
-      ((opt?: {
-        cmd?: "create" | "delete";
-        id?: number;
-        roomId?: number;
-        data?: string | null;
-      }) => wsModifyKnowledgeWebsiteImpl(this, opt)) as never,
+      ((opt?: TKnowledgeWebsiteEvent) =>
+        wsModifyKnowledgeWebsiteImpl(this, opt)) as never,
     );
 
     SocketHelper?.on(SocketEvents.ModifyRoom, (option) => {
@@ -1209,6 +1206,7 @@ class FilesStore {
       roomId: this.selectedFolderStore.id,
       userId: this.userStore.user?.id,
       canEditRoom: !!this.selectedFolderStore.security?.EditRoom,
+      canCreate: !!this.selectedFolderStore.security?.Create,
     });
   }
 

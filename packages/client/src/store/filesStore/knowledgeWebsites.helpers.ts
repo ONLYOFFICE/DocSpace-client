@@ -33,9 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { getUserById } from "@docspace/shared/api/people";
+import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
 import type { TKnowledgeWebsite } from "@docspace/shared/api/files/types";
-import type { TCreatedBy } from "@docspace/shared/types";
 
 import type { default as FilesStore } from "../FilesStore";
 import type { TItem } from "./types";
@@ -91,7 +90,7 @@ export const MAX_WEBSITE_URL_LENGTH = 2048;
 
 /**
  * The address as the server takes it: an absolute http or https URL with a
- * host, at most 2048 characters. An address typed without its scheme gets
+ * host and without a user name, at most 2048 characters. An address typed without its scheme gets
  * https. `null` when it is none of that.
  *
  * The address is sent in the form the URL parser gives it, so that one page
@@ -107,10 +106,10 @@ export const normalizeWebsiteUrl = (value: string): string | null => {
     : `https://${trimmed}`;
 
   try {
-    const { protocol, hostname, href } = new URL(address);
+    const { protocol, hostname, username, password, href } = new URL(address);
     const isHttp = protocol === "http:" || protocol === "https:";
 
-    if (!isHttp || !hostname) return null;
+    if (!isHttp || !hostname || username || password) return null;
 
     return href.length > MAX_WEBSITE_URL_LENGTH ? null : href;
   } catch {
@@ -124,20 +123,23 @@ export type BuildWebsiteItemsDeps = {
   userId?: string;
   /** The caller manages the knowledge base, so may delete any website of it. */
   canEditRoom: boolean;
+  /** The caller may add to the knowledge base, so may delete what they added. */
+  canCreate: boolean;
 };
 
 /**
- * The list rows of the websites. A website is deleted by who added it and by
- * who manages the knowledge base; nothing else a file allows applies to it,
+ * The list rows of the websites. A website is deleted by who manages the
+ * knowledge base, and by who added it while they may still add to it; nothing else a file allows applies to it,
  * so every other right stays off and the bulk actions skip it.
  */
 export const buildWebsiteItems = (
   websites: TKnowledgeWebsite[],
-  { roomId, userId, canEditRoom }: BuildWebsiteItemsDeps,
+  { roomId, userId, canEditRoom, canCreate }: BuildWebsiteItemsDeps,
 ): TItem[] =>
   websites.map((website) => {
     const canDelete =
-      canEditRoom || (!!userId && website.createdBy?.id === userId);
+      canEditRoom ||
+      (canCreate && !!userId && website.createdBy?.id === userId);
 
     return {
       id: getWebsiteItemId(website.id),
@@ -158,19 +160,16 @@ export const buildWebsiteItems = (
     } as TItem;
   });
 
-type TKnowledgeWebsiteEvent = {
+export type TKnowledgeWebsiteEvent = {
   cmd?: "create" | "delete";
   id?: number;
   roomId?: number;
-  /** The website as JSON for "create"; who added it comes as an id alone. */
-  data?: string | null;
 };
 
 /**
- * The websites another member added, whose rows wait for that member's name:
- * the event names who added a website by id alone, and a row is not shown
- * without the name its "Added by" cell reads. An id leaves the set when its
- * row is added, or when the website is deleted before that.
+ * The added websites that are being read: the event names a website by id
+ * alone. An id leaves the set when its website is read, or when the website is
+ * deleted before that.
  */
 const pendingWebsites = new WeakMap<FilesStore, Set<number>>();
 
@@ -188,82 +187,41 @@ const getPendingWebsites = (self: FilesStore) => {
  * deleted from it. Only the open knowledge base is concerned; the websites
  * this client added or deleted itself are already in place.
  */
-export function wsModifyKnowledgeWebsiteImpl(
+export async function wsModifyKnowledgeWebsiteImpl(
   self: FilesStore,
   opt?: TKnowledgeWebsiteEvent,
 ) {
-  if (!opt || opt.id === undefined) return;
+  if (!opt || opt.id === undefined || opt.roomId === undefined) return;
 
-  const websiteId = opt.id;
+  const { id: websiteId, roomId } = opt;
   const pending = getPendingWebsites(self);
 
   // Deleted before its row was added: the row is not added at all.
   if (opt.cmd === "delete") pending.delete(websiteId);
 
-  if (String(opt.roomId) !== String(self.selectedFolderStore.id)) return;
-  if (self.clientLoadingStore.isLoading) return;
+  const isOpen = () => String(roomId) === String(self.selectedFolderStore.id);
+  const isListed = () => self.websites.some((w) => w.id === websiteId);
+
+  if (!isOpen() || self.clientLoadingStore.isLoading) return;
 
   if (opt.cmd === "delete") {
     self.removeWebsites([websiteId]);
     return;
   }
 
-  if (opt.cmd !== "create" || !opt.data) return;
-  if (pending.has(websiteId)) return;
-  if (self.websites.some((w) => w.id === websiteId)) return;
-
-  let website: TKnowledgeWebsite;
-  try {
-    website = JSON.parse(opt.data) as TKnowledgeWebsite;
-  } catch {
-    return;
-  }
-
   // A filtered list shows what the server matched: it is not guessed here.
-  if (self.isFiltered) return;
+  if (opt.cmd !== "create" || self.isFiltered) return;
+  if (pending.has(websiteId) || isListed()) return;
 
-  const creatorId = website.createdBy?.id;
-  const me = self.userStore.user;
-
-  if (!creatorId || me?.id === creatorId) {
-    if (creatorId && me) {
-      website.createdBy = {
-        ...website.createdBy,
-        displayName: me.displayName,
-        avatarSmall: me.avatarSmall,
-        hasAvatar: me.hasAvatar,
-        profileUrl: me.profileUrl,
-      } as TCreatedBy;
-    }
-
-    self.addWebsite(website);
-    return;
-  }
-
-  // Another member's website: the row is added once the name is known, or
-  // without it when the member cannot be read.
-  const roomId = opt.roomId;
   pending.add(websiteId);
 
-  getUserById(creatorId, undefined, { skipForbidden: true })
-    .then((user) => user ?? null)
-    .catch(() => null)
-    .then((user) => {
-      if (!pending.delete(websiteId)) return;
-      if (String(roomId) !== String(self.selectedFolderStore.id)) return;
-      if (self.isFiltered) return;
-      if (self.websites.some((w) => w.id === websiteId)) return;
+  // The newest websites come first, so the added one is on the first page.
+  // When they cannot be read, the row waits for the next load of the list.
+  const websites = await getKnowledgeWebsites(roomId).catch(() => []);
 
-      self.addWebsite({
-        ...website,
-        createdBy: {
-          ...website.createdBy,
-          id: creatorId,
-          displayName: user?.displayName ?? "",
-          avatarSmall: user?.avatarSmall,
-          hasAvatar: user?.hasAvatar ?? false,
-          profileUrl: user?.profileUrl,
-        } as TCreatedBy,
-      });
-    });
+  if (!pending.delete(websiteId)) return;
+  if (!isOpen() || self.isFiltered || isListed()) return;
+
+  const website = websites.find((w) => w.id === websiteId);
+  if (website) self.addWebsite(website);
 }

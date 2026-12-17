@@ -1,0 +1,35 @@
+{
+  "key_path": "HistoryWebsitesDeleted",
+  "content": "Websites deleted ({{count}}).",
+  "content_en_sha1_hash": "e8b855c1da8775e4cb84c1ff344df54897691878",
+  "created_at": "2026-12-17T12:00:00.000Z",
+  "updated_at": "2026-12-17T12:00:00.000Z",
+  "comment": {
+    "text": "Title of an entry in the History tab of the Info panel of a knowledge base (an AI Chat room whose files and public websites AI agents use), shown when one member deleted several public websites within a minute. {{count}} is their number, in parentheses. The entry lists the website addresses under the title. Past-tense statement with a closing period, not a button.",
+    "is_auto": true,
+    "updated_at": "2026-12-17T12:00:00.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/History/hooks/useFeedTranslation.tsx",
+      "line_number": 501,
+      "context": ": t(\"Common:HistoryWebsiteAdded\");\ncase FeedActionKeys.KnowledgeWebsiteDeleted:\nreturn hasRelatedItems\n? t(\"Common:HistoryWebsitesDeleted\", { count })\n: t(\"Common:HistoryWebsiteDeleted\");\ncase FeedActionKeys.RoomArchived:",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/sdk/src/app/(docspace)/_components/info-panel/views/History/useFeedTranslation.tsx",
+      "line_number": 342,
+      "context": ": t(\"Common:HistoryWebsiteAdded\");\ncase FeedActionKeys.KnowledgeWebsiteDeleted:\nreturn hasRelatedItems\n? t(\"Common:HistoryWebsitesDeleted\", { count })\n: t(\"Common:HistoryWebsiteDeleted\");\ncase FeedActionKeys.RoomArchived:",
+      "module": "/packages/sdk"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

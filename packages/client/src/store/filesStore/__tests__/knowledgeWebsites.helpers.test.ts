@@ -63,6 +63,15 @@ describe("normalizeWebsiteUrl", () => {
     expect(normalizeWebsiteUrl("exa mple")).toBeNull();
   });
 
+  it("refuses an address with a user name", () => {
+    expect(normalizeWebsiteUrl("https://user@example.com")).toBeNull();
+    expect(normalizeWebsiteUrl("https://user:pass@example.com")).toBeNull();
+    expect(normalizeWebsiteUrl("user@example.com")).toBeNull();
+    expect(normalizeWebsiteUrl("https://example.com/@user")).toBe(
+      "https://example.com/@user",
+    );
+  });
+
   it("refuses an address longer than 2048 characters", () => {
     const base = "https://example.com/";
     expect(normalizeWebsiteUrl(base + "a".repeat(2048 - base.length))).not.toBeNull();
@@ -76,6 +85,7 @@ describe("buildWebsiteItems", () => {
       roomId: 17001,
       userId: "user-2",
       canEditRoom: false,
+      canCreate: true,
     });
 
     expect(item.id).toBe(getWebsiteItemId(42));
@@ -92,10 +102,23 @@ describe("buildWebsiteItems", () => {
       roomId: 1,
       userId: "user-1",
       canEditRoom: false,
+      canCreate: true,
     });
 
     expect(item.security?.Delete).toBe(true);
     expect(item.contextOptions).toContain("delete");
+  });
+
+  it("offers no delete to who added a website and may no longer add", () => {
+    const [item] = buildWebsiteItems([website(1, "https://a.example")], {
+      roomId: 1,
+      userId: "user-1",
+      canEditRoom: false,
+      canCreate: false,
+    });
+
+    expect(item.security?.Delete).toBe(false);
+    expect(item.contextOptions).not.toContain("delete");
   });
 
   it("lets who manages the knowledge base delete any website", () => {
@@ -103,6 +126,7 @@ describe("buildWebsiteItems", () => {
       roomId: 1,
       userId: "user-2",
       canEditRoom: true,
+      canCreate: false,
     });
 
     expect(item.security?.Delete).toBe(true);
@@ -113,6 +137,7 @@ describe("buildWebsiteItems", () => {
       roomId: 1,
       userId: "user-2",
       canEditRoom: false,
+      canCreate: true,
     });
 
     expect(item.security?.Delete).toBe(false);

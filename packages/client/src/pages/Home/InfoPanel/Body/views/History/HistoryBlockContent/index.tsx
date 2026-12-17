@@ -48,6 +48,7 @@ import HistoryItemList from "./ItemList";
 import HistoryGroupList from "./GroupList";
 import HistoryUserGroupRoleChange from "./UserGroupRoleChange";
 import HistoryRoomTagList from "./RoomTagList";
+import HistoryWebsiteList from "./WebsiteList";
 import { getFeedInfo } from "../FeedInfo";
 
 type HistoryBlockContentProps = {
@@ -102,6 +103,10 @@ const HistoryBlockContent = ({
           feed={feed as TFeedAction<TFeedData>}
           actionType={actionType}
         />
+      ) : null}
+
+      {targetType === "website" ? (
+        <HistoryWebsiteList feed={feed as TFeedAction<TFeedData>} />
       ) : null}
     </div>
   );

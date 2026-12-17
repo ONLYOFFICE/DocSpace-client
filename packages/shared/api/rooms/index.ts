@@ -731,6 +731,18 @@ export function getKnowledgeBaseCreatingStatus(id?: string) {
   return request(options) as Promise<TKnowledgeBaseCreatingStatus[]>;
 }
 
+// The newest websites of a knowledge base (a Knowledge room), the last added
+// first, up to the 100 the server gives on one page.
+export function getKnowledgeWebsites(roomId: number | string) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/${roomId}/websites`,
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeWebsite[]>;
+}
+
 // Adds the address of a public web page to a knowledge base (a Knowledge
 // room). 400 for an address that is not an absolute http(s) URL, 409 when the
 // knowledge base already holds it.

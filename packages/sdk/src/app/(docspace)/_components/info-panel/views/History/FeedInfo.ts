@@ -283,6 +283,16 @@ export const feedInfo = [
     actionType: FeedAction.Copy,
   },
   {
+    key: FeedActionKeys.KnowledgeWebsiteAdded,
+    targetType: FeedTarget.Website,
+    actionType: FeedAction.Create,
+  },
+  {
+    key: FeedActionKeys.KnowledgeWebsiteDeleted,
+    targetType: FeedTarget.Website,
+    actionType: FeedAction.Delete,
+  },
+  {
     key: FeedActionKeys.RoomWatermarkSet,
     targetType: FeedTarget.Room,
     actionType: FeedAction.Create,

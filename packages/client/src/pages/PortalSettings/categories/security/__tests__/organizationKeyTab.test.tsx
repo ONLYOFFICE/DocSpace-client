@@ -12,6 +12,9 @@ vi.mock("react-i18next", () => ({
 vi.mock("../access-portal", () => ({ default: () => <div>access portal</div> }));
 vi.mock("../login-history", () => ({ default: () => null }));
 vi.mock("../audit-trail", () => ({ default: () => null }));
+vi.mock("../../../utils/usePluginSettingsTabs", () => ({
+  usePluginSettingsTabs: () => ({ tabs: [], tabId: undefined, fallback: null }),
+}));
 vi.mock("../useSecurity", () => ({
   default: () => ({
     getAccessPortalData: vi.fn(),

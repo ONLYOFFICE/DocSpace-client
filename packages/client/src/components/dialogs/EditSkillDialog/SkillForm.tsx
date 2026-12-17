@@ -173,6 +173,7 @@ const SkillForm = ({
         <Textarea
           id="edit-skill-description"
           value={description}
+          placeholder={t("Common:SkillTemplateDescription")}
           onChange={(e) => onDescriptionChange(e.target.value)}
           maxLength={SKILL_DESCRIPTION_MAX_LENGTH}
           heightTextArea="72px"

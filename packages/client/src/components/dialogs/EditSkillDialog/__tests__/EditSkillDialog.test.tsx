@@ -5,7 +5,10 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 const api = vi.hoisted(() => ({ insertFile: vi.fn(), updateFile: vi.fn(), updateFileStream: vi.fn() }));
 const toastr = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
+const projects = vi.hoisted(() => ({ getAiProjectSkills: vi.fn() }));
+
 vi.mock("@docspace/shared/api/files", () => api);
+vi.mock("@docspace/shared/api/ai/projects", () => projects);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -83,6 +86,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   api.updateFileStream.mockResolvedValue({});
   api.updateFile.mockResolvedValue({});
+  projects.getAiProjectSkills.mockResolvedValue([]);
   vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, text: async () => text })));
 });
 
@@ -179,6 +183,58 @@ describe("EditSkillDialog", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  const skillSet = (skills: { id: string; name: string }[]) => [{ id: 12, title: "Set", logo: null, skills }];
+
+  // The dialog opens on the same name every time: saved as it is, the second
+  // skill was refused by the Files service for its name.
+  it("numbers the command of a new skill whose name a skill of the set carries", async () => {
+    projects.getAiProjectSkills.mockResolvedValue(
+      skillSet([
+        { id: "1", name: "risk-review" },
+        { id: "2", name: "risk-review-2" },
+      ]),
+    );
+    api.insertFile.mockResolvedValue({ id: 9 });
+    render(<EditSkillDialog folderId={12} onClose={onClose} refreshFiles={refreshFiles} />);
+    await screen.findByTestId("editor");
+    fireEvent.change(screen.getByTestId("edit-skill-name"), { target: { value: "Risk review" } });
+    fireEvent.change(screen.getByTestId("edit-skill-description"), { target: { value: "Flags risks" } });
+    await waitFor(() => expect(screen.getByTestId("edit-skill-command").textContent).toContain("/risk-review-3"));
+    expect(projects.getAiProjectSkills).toHaveBeenCalledWith(12);
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(await readText(api.insertFile.mock.calls[0][2] as Blob)).toContain('name: "risk-review-3"');
+  });
+
+  it("does not take the edited skill's own name for a taken one", async () => {
+    projects.getAiProjectSkills.mockResolvedValue(skillSet([{ id: "7", name: "clause-check" }]));
+    render(
+      <EditSkillDialog file={{ ...(file as object), folderId: 12 } as never} onClose={onClose} refreshFiles={refreshFiles} />,
+    );
+    await screen.findByTestId("editor");
+    fireEvent.change(screen.getByTestId("edit-skill-name"), { target: { value: "Clause  check" } });
+    await waitFor(() => expect(projects.getAiProjectSkills).toHaveBeenCalledWith(12));
+    expect(screen.getByTestId("edit-skill-command").textContent).toContain("/clause-check");
+    expect(screen.getByTestId("edit-skill-command").textContent).not.toContain("clause-check-2");
+  });
+
+  // A file written by hand: the Files service reads `pdf-tools`, and a name
+  // it would refuse must not be written back.
+  it("saves a skill whose file carries a name the Files service would refuse under its title's name", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, text: async () => "---\nname: PDF Tools\ndescription: Works with PDF\n---\n\n# Steps\n" })),
+    );
+    render(
+      <EditSkillDialog file={{ id: 8, title: "Pdf helper.md", viewUrl: "/view/8" } as never} onClose={onClose} refreshFiles={refreshFiles} />,
+    );
+    await screen.findByTestId("editor");
+    expect(screen.getByTestId("edit-skill-command").textContent).toContain("/pdf-helper");
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(await sentText()).toContain('name: "pdf-helper"');
+  });
+
   it("opens empty for New skill and creates the file in the skill set on Save", async () => {
     api.insertFile.mockResolvedValue({ id: 9 });
     render(<EditSkillDialog folderId={12} onClose={onClose} refreshFiles={refreshFiles} />);
@@ -186,7 +242,10 @@ describe("EditSkillDialog", () => {
     expect(fetch).not.toHaveBeenCalled();
     // The form opens filled in: a name, a description and the skill layout.
     expect((screen.getByTestId("edit-skill-name") as HTMLInputElement).value).toBe("Common:NewSkill");
-    expect((screen.getByTestId("edit-skill-description") as HTMLTextAreaElement).value).toBe("Common:SkillTemplateDescription");
+    // The description is a hint, not text: typed into, it is not saved along.
+    const description = screen.getByTestId("edit-skill-description") as HTMLTextAreaElement;
+    expect(description.value).toBe("");
+    expect(description.placeholder).toBe("Common:SkillTemplateDescription");
     expect((editor as HTMLTextAreaElement).value).toBe("Common:SkillTemplateInstructions");
     fireEvent.change(screen.getByTestId("edit-skill-name"), { target: { value: "Risk review" } });
     fireEvent.change(screen.getByTestId("edit-skill-description"), { target: { value: "Flags risks" } });

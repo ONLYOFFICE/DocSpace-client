@@ -842,7 +842,56 @@ Editor (task 7.4, first part):
   `OrganizationKeyNotTrustedError` and showed its generic error page. The
   record was put back afterwards.
 
-Not run yet: the released client (`release/v4.1.0`) against the server
-branch, as the stand serves the client of this branch, and every step on a
-portal without a recovery key, as no route removes a key and the stand has
-one portal.
+Second run on 2026-12-17, on a portal made anew for it: the client of this
+branch at `8dd66605c49` and the client of `release/v4.1.0` at
+`9a8c2d9d4fc` (dev servers of a second worktree), switched between the
+steps on the same stand; the server and the Document Server as above. One
+private room, the owner, the user Bob as Viewer and, from step 4, a third
+user.
+
+1. Branch client, no recovery key on the portal: the owner made a
+   personal key and a room; the room and the profile showed no text or
+   dialog of the recovery key, and no page sent a request to a
+   `recoveryKey` route. A document was
+   made, typed, saved and opened again in the editor (task 7.4, third
+   part).
+2. Released client, no recovery key: Bob made a key; the owner uploaded
+   two files, invited Bob and made an external link; Bob saw the names and
+   opened a document in the viewer. After Bob reset his key, a new upload
+   was wrapped for his new key once the owner trusted it; the two older
+   files were not wrapped again, as `privacyroom/{roomId}/access/missing`
+   counts any entry of the member, whatever its key (the same in
+   `release/v4.1.0`; the server changes that route in stage 3b).
+3. Branch client: the owner made the recovery key in the settings page
+   (four words and the password); the owner and Bob saw the notice and the
+   question for the existing files with the same fingerprint and allowed
+   it (`PUT privacyroom/recoveryKey/pin`). Bob saw the name of the file
+   uploaded after his reset, and the notice that an administrator has to
+   return access to the three files of his deleted key.
+4. Released client, with the recovery key: Bob saw the room as before,
+   with the old notice and no request to a `recoveryKey` route. The owner
+   uploaded a file, made a link on it, and invited a third user, who first
+   made a personal key in this client; the invitation wrote entries for
+   all five files. All answers were 200 or 201. The file uploaded here had
+   no entry for the recovery key (coverage 5 files, 1 uncovered), and the
+   writes of this client left the recovery entries of the others in place.
+5. Branch client: the owner opened the room and the pass wrote the
+   missing recovery entry (`privacyroom/{roomId}/recoveryKey/missing`,
+   then `PUT files/access`); the room left the coverage list. Bob deleted
+   his key (the dialog named the administrator who returns access) and
+   made a new one: five files waited for an administrator. The owner ran
+   Restore access: "Files returned: 5 of 5", the file of step 4 included;
+   no storage of the origin held a word afterwards.
+6. Released client on the returned files: Bob unlocked and the five names
+   stayed undecrypted, with `Common:GhostStateDetected`. The returned
+   entries name the recovery key as their sender, which this client does
+   not know (see "Migration Plan"). On the branch client the same files
+   opened by the pin and the rewriter sent its requests
+   (`files/access/own`, `PUT files/access`, both 200), yet the entries
+   still named the recovery key as their sender afterwards, and the
+   released client still did not open them. Bob is a Viewer; the answer
+   of that write was not read, so whether the server refused the items
+   (decision 7) is not confirmed by this run.
+
+Not run: the released client on a returned entry that the branch client
+rewrote for a member who may write entries.

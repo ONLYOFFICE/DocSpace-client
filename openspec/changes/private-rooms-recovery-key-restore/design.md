@@ -787,3 +787,17 @@ scenarios of the main text and adds its own.
 | SDK shows nothing about the recovery key | Adds the trust of an issued file to what belongs to the client, and the second wordings to every text that has one (`Common:GhostStateDetected` among them), instead of the texts that name the type of encryption. Intended: group 6 |
 | No administrative recovery endpoints | "Stored for another recipient" became "stored for a user or a link", and a recovery administrator is given the entries of the recovery key; "Recovery requested" no longer says no such route exists. Intended: the routes of group 5 |
 
+## Full private-room runs (task 7.1)
+
+Run on 2026-12-17 at `b6c7910d71e`, with the settings mock carrying no
+recovery key, no spec edited and no screenshot regenerated:
+
+- client, `tests-dev` under Docker, every spec matching `private-room` and
+  `organization-key`: 218 of 220 passed in 9.7 minutes; the two that failed,
+  "Link handed out before the change" and "Link of a private item" of
+  `private-room-external-links.spec.ts`, passed with the file alone (16 of
+  16). The branch does not touch the page of a link visitor;
+- SDK, `tests-local` on an image built from this commit,
+  `__tests__/e2e/private`: 57 passed, 7 skipped by the specs themselves.
+  `tests-dev` of the SDK runs out of the Node heap while it builds Next.js
+  in the container on this machine, so the image was used instead.

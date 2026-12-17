@@ -51,6 +51,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Focus, arrows, Space/Enter, Enter after scrolling, Escape returns focus | `room-grouping.spec.ts:1151-1257` | E2E-CONFIRMED |
 | **Pinning rooms** | | |
 | Pin only unpinned, unpin only pinned | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:15, 50` | UNIT-CONFIRMED |
+| **New-room mark** | | |
+| New label shown for `newRoom: true`, none for `false` | `packages/shared/components/badges/Badges.test.tsx:202, 217` | UNIT-CONFIRMED |
+| Label goes with the socket update of the room (`update` refetches it through `getFolderInfo`) | `packages/client/src/store/filesStore/socket.helpers.ts:359-365, 373-425` | CODE-ONLY |
+| Who gets the mark and what ends it | `../server/openspec/specs/room-types/spec.md`, "New-room mark" | SERVER-SPEC |
 | **Archiving and restoring rooms** | | |
 | Archive dialog; restore dialog; quota warning on restore | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:63, 79, 92`; `packages/client/src/components/dialogs/ArchiveDialog/index.js:84-102` | UNIT-CONFIRMED |
 | **Deleting rooms** | | |

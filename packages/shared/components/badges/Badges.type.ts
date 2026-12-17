@@ -55,6 +55,7 @@ type ItemData = {
   isEditing?: boolean;
   isRoom?: boolean;
   pinned?: boolean;
+  newRoom?: boolean;
   isFolder: boolean;
   mute: boolean;
   rootFolderId: number;

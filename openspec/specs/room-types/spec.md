@@ -156,6 +156,21 @@ Pin SHALL pin only the selected rooms not yet pinned, and Unpin SHALL unpin only
 - **WHEN** a user pins three rooms of which one is already pinned
 - **THEN** only the two others are pinned
 
+### Requirement: New-room mark
+
+A room the server returns with `newRoom` set SHALL carry a New label (`Common:New`) next to its other badges in the row,
+table and tile views; the label SHALL go once a socket update brings the room back without the mark.
+
+#### Scenario: Room the user was added to
+
+- **WHEN** the Rooms list returns a room with `newRoom: true`
+- **THEN** the room shows the New label
+
+#### Scenario: Room already opened
+
+- **WHEN** the room comes back with `newRoom: false`
+- **THEN** the room shows no New label
+
 ### Requirement: Archiving and restoring rooms
 
 Moving rooms to the Archive SHALL ask for confirmation (`Common:ArchiveRoom` or `Common:ArchiveRooms`); restoring them,

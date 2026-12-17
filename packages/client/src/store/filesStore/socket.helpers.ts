@@ -256,8 +256,19 @@ export async function wsModifyFolderCreateImpl(
     if (countsHere && !isRoom) countIt();
     let droppedByScope = false;
 
+    const highlightNewRoom = (id: number | string) => {
+      const room = self.folders.find((x) => x.id == id);
+      if (room && "newRoom" in room && room.newRoom)
+        self.setHighlightFile({ highlightFileId: id, isFileHasExst: true });
+    };
+
     try {
       const foundIndex = self.folders.findIndex((x) => x.id == opt?.id);
+
+      if (foundIndex > -1 && folder?.roomType) {
+        await self.refreshFolder(folder.id, true);
+        highlightNewRoom(folder.id);
+      }
 
       if (foundIndex > -1 || !folder) return;
 
@@ -312,6 +323,8 @@ export async function wsModifyFolderCreateImpl(
         self.setFilter(newFilter);
         self.setFolders(newFolders);
       });
+
+      highlightNewRoom(folderInfo.id);
     } finally {
       if (countsHere && isRoom && !droppedByScope) countIt();
     }
@@ -370,7 +383,7 @@ export function refreshFolderImpl(
   id: number | string,
   skipRedirect = false,
 ) {
-  api.files
+  return api.files
     .getFolderInfo(id, skipRedirect)
     .then((response) => {
       const folderInfo = {

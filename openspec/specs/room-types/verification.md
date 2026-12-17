@@ -53,7 +53,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Pin only unpinned, unpin only pinned | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:15, 50` | UNIT-CONFIRMED |
 | **New-room mark** | | |
 | New label shown for `newRoom: true`, none for `false` | `packages/shared/components/badges/Badges.test.tsx:202, 217` | UNIT-CONFIRMED |
-| Label goes with the socket update of the room (`update` refetches it through `getFolderInfo`) | `packages/client/src/store/filesStore/socket.helpers.ts:359-365, 373-425` | CODE-ONLY |
+| Label goes with the socket update of the room (`update` refetches it through `getFolderInfo`) | `packages/client/src/store/filesStore/socket.helpers.ts:372-378, 381-438` | CODE-ONLY |
+| Create event for a listed room reads it again; a listed folder is left alone | `packages/client/src/store/filesStore/__tests__/FilesStore.socketCreate.test.ts:147, 203` | UNIT-CONFIRMED |
+| A room arriving with the mark flashes once, one without it does not | `packages/client/src/store/filesStore/__tests__/FilesStore.socketCreate.test.ts:147, 169, 186` | UNIT-CONFIRMED |
+| The flash shows in the row and table views; the room tile of ui-kit has no `isHighlight` | `packages/client/src/pages/Home/Section/Body/RowsView/FilesRowContainer.js:86-90`; `packages/client/src/pages/Home/Section/Body/DataTableView/index.tsx:346` | CODE-ONLY |
 | Who gets the mark and what ends it | `../server/openspec/specs/room-types/spec.md`, "New-room mark" | SERVER-SPEC |
 | **Archiving and restoring rooms** | | |
 | Archive dialog; restore dialog; quota warning on restore | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.rooms.test.ts:63, 79, 92`; `packages/client/src/components/dialogs/ArchiveDialog/index.js:84-102` | UNIT-CONFIRMED |

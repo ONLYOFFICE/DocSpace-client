@@ -159,12 +159,24 @@ Pin SHALL pin only the selected rooms not yet pinned, and Unpin SHALL unpin only
 ### Requirement: New-room mark
 
 A room the server returns with `newRoom` set SHALL carry a New label (`Common:New`) next to its other badges in the row,
-table and tile views; the label SHALL go once a socket update brings the room back without the mark.
+table and tile views; the label SHALL go once a socket update brings the room back without the mark. An invitation to a
+room the list already holds SHALL read the room again, so an administrator gets the label too. A room that arrives this
+way with the mark SHALL flash once, as an uploaded file does.
 
 #### Scenario: Room the user was added to
 
 - **WHEN** the Rooms list returns a room with `newRoom: true`
 - **THEN** the room shows the New label
+
+#### Scenario: Administrator added to a room they already list
+
+- **WHEN** a create event comes for a room already in the list
+- **THEN** the room is read again and shows the New label without a reload
+
+#### Scenario: Invitation arrives while the list is open
+
+- **WHEN** a create event brings a room with `newRoom: true`
+- **THEN** its row flashes once; a room without the mark does not
 
 #### Scenario: Room already opened
 

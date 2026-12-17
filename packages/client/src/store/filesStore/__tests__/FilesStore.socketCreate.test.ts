@@ -133,6 +133,89 @@ describe("FilesStore.wsModifyFolderCreate — rooms the user cannot read", () =>
   });
 });
 
+describe("FilesStore.wsModifyFolderCreate — a listed room the user is added to", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const room = {
+    id: 20,
+    title: "Reports",
+    roomType: RoomsType.EditingRoom,
+    parentId: 8,
+    createdBy: { id: "other-user" },
+  };
+
+  it("Invitation to a room an administrator already lists", async () => {
+    const store = createTestFilesStore({
+      selectedFolderStore: { id: 8, navigationPath: [], pathParts: [] },
+    });
+    store.getFilesContextOptions = (() => []) as never;
+    store.folders = [{ ...room, newRoom: false } as TItem] as never;
+    const getFolderInfo = vi
+      .spyOn(api.files, "getFolderInfo")
+      .mockResolvedValue({ ...room, newRoom: true } as never);
+
+    await store.wsModifyFolderCreate({
+      type: "folder",
+      id: room.id,
+      data: JSON.stringify(room),
+    } as never);
+
+    expect(getFolderInfo).toHaveBeenCalledWith(room.id, true);
+    expect(store.folders).toHaveLength(1);
+    expect(store.folders[0].newRoom).toBe(true);
+    expect(store.highlightFile).toEqual({ id: room.id, isExst: true });
+  });
+
+  it("Invitation to a room the list does not hold yet", async () => {
+    const store = createTestFilesStore({ selectedFolderStore: { id: 8 } });
+    vi.spyOn(api.files, "getFolderInfo").mockResolvedValue({
+      ...room,
+      newRoom: true,
+    } as never);
+
+    await store.wsModifyFolderCreate({
+      type: "folder",
+      id: room.id,
+      data: JSON.stringify(room),
+    } as never);
+
+    expect(store.folders.map((x) => x.id)).toEqual([room.id]);
+    expect(store.highlightFile).toEqual({ id: room.id, isExst: true });
+  });
+
+  it("Room created without the mark", async () => {
+    const store = createTestFilesStore({ selectedFolderStore: { id: 8 } });
+    vi.spyOn(api.files, "getFolderInfo").mockResolvedValue({
+      ...room,
+      newRoom: false,
+    } as never);
+
+    await store.wsModifyFolderCreate({
+      type: "folder",
+      id: room.id,
+      data: JSON.stringify(room),
+    } as never);
+
+    expect(store.folders.map((x) => x.id)).toEqual([room.id]);
+    expect(store.highlightFile).toEqual({});
+  });
+
+  it("Folder already listed", async () => {
+    const store = createTestFilesStore({ selectedFolderStore: { id: 8 } });
+    const folder = { id: 21, title: "Drafts", parentId: 8 };
+    store.folders = [folder as TItem] as never;
+    const getFolderInfo = vi.spyOn(api.files, "getFolderInfo");
+
+    await store.wsModifyFolderCreate({
+      type: "folder",
+      id: folder.id,
+      data: JSON.stringify(folder),
+    } as never);
+
+    expect(getFolderInfo).not.toHaveBeenCalled();
+  });
+});
+
 describe("FilesStore.wsModifyFolderCreate — form rooms", () => {
   afterEach(() => vi.restoreAllMocks());
 

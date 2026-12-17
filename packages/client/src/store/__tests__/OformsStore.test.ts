@@ -57,14 +57,14 @@ describe("OformsStore", () => {
 
   it("holds the picked template and the one for a new room", () => {
     const store = createStore();
-    const template: TCatalogTemplate = { id: 7, title: "Invoice", ext: "pdf" };
+    const template: TCatalogTemplate = { url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Invoice", ext: "pdf" };
 
     store.setGallerySelected(template);
-    store.setFormTemplateForNewRoom({ id: 7, title: "Invoice", extension: "pdf" });
+    store.setFormTemplateForNewRoom({ url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Invoice", extension: "pdf" });
 
     expect(store.gallerySelected).toEqual(template);
     expect(store.formTemplateForNewRoom).toEqual({
-      id: 7,
+      url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf",
       title: "Invoice",
       extension: "pdf",
     });

@@ -117,10 +117,24 @@
 - [x] 9.6 Translate `FormGallery:OnlyPdfFormTemplates` into every language with the `translate-key` skill and verify
   with `cd common/tests && npx vitest run test/locales.test.js`.
 
+## 10. The file address in place of the catalog id
+
+- [x] 10.1 Read `openTemplate` as `url` and `name` (the format from the file name of the address, an `ext` the
+  message also carries checked against it) and keep the pick as `{url, title, ext}`; verify with
+  `cd packages/client && pnpm exec vitest run src/components/TemplateGallery`.
+- [x] 10.2 Send `formUrl` in place of `formId`: `createFile` in `packages/shared/api/files`, `FilesStore.createFile`,
+  `CreateEvent.js` (`createFile` and the `/doceditor/create?formUrl=` address), the doceditor `create` page and its
+  `createFile`, `CreateEditRoomStore.createFormFromTemplate`, and the `createFile` method of the frame SDK
+  (`useSDK.js`, `useDocsFrameBridge.ts`); verify with
+  `cd packages/client && pnpm exec vitest run src/store/__tests__/OformsStore.test.ts src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions5.test.ts src/components/GlobalEvents`
+  and `cd packages/client && pnpm exec playwright test __tests__/template-gallery.spec.ts`.
+
 ## Workflow follow-up
 
-- Deliver the catalog patch (`id`, `ext` in `openTemplate`; no Desktop mode under `?host=`) to the templates team;
-  the client does not ship before it is deployed.
+- Deliver the catalog patch (no Desktop mode under `?host=`) to the templates team; the `id` and `ext` of the first
+  patch are no longer needed.
+- Ship with the server change `template-gallery-file-url` and the buildtools `files:oform:trustedUrl`; rename the
+  `formId` argument of `createFile` in the Embed SDK (`docspace-sdk-js`) and its documentation to `formUrl`.
 - On a portal that serves the CSP header (Docker or a stand) with the buildtools branch, check that
   `templates.onlyoffice.com` is under `frame-src` and the gallery frame loads.
 - Check DocSpace opened inside ONLYOFFICE Desktop: a pick must create the file in the portal, not open a Desktop tab.

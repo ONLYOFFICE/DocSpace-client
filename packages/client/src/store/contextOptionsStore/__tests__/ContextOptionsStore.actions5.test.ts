@@ -62,7 +62,7 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
     const dispatchEvent = vi.spyOn(window, "dispatchEvent");
     const store = createTestContextOptionsStore({
       oformsStore: {
-        gallerySelected: { id: 7, title: "Form", ext: "docx" },
+        gallerySelected: { url: "https://static-oforms.onlyoffice.com/files/en/docx/7.docx", title: "Form", ext: "docx" },
       },
     });
     store.onCreateTemplate();
@@ -86,7 +86,7 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
         setFormTemplateForNewRoom,
         setGallerySelected,
         createRoomFromTemplate: true,
-        gallerySelected: { id: 7, title: "Form", ext: "pdf" },
+        gallerySelected: { url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Form", ext: "pdf" },
       },
     });
 
@@ -97,7 +97,7 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
 
     // The pick is recorded for CreateEditRoomStore to create inside the room.
     expect(setFormTemplateForNewRoom).toHaveBeenCalledWith({
-      id: 7,
+      url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf",
       title: "Form",
       extension: "pdf",
     });

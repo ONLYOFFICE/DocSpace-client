@@ -95,6 +95,9 @@ const renderGallery = async ({ isFormRoomRoot = false } = {}) => {
 
 const getFrame = () => screen.getByTestId("template_gallery_frame");
 
+const fileUrl = (ext: string) =>
+  `https://static-oforms.onlyoffice.com/files/en/${ext}/42.${ext}`;
+
 const pick = (name: string, ext: string) => {
   const frame = getFrame();
   if (!(frame instanceof HTMLIFrameElement)) throw new Error("no frame");
@@ -104,7 +107,7 @@ const pick = (name: string, ext: string) => {
       new MessageEvent("message", {
         origin: DOMAIN,
         source: frame.contentWindow,
-        data: { type: "openTemplate", url: "", name, id: 42, ext },
+        data: { type: "openTemplate", url: fileUrl(ext), name },
       }),
     );
   });
@@ -139,7 +142,7 @@ describe("TemplateGallery", () => {
     pick("Invoice.docx", "docx");
 
     expect(oformsStore.gallerySelected).toEqual({
-      id: 42,
+      url: fileUrl("docx"),
       title: "Invoice",
       ext: "docx",
     });

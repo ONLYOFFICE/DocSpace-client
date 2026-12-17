@@ -38,7 +38,7 @@ export const CATALOG_EXTENSIONS = ["docx", "xlsx", "pptx", "pdf"] as const;
 export type TCatalogExtension = (typeof CATALOG_EXTENSIONS)[number];
 
 export type TCatalogTemplate = {
-  id: number;
+  url: string;
   title: string;
   ext: TCatalogExtension;
 };
@@ -77,20 +77,42 @@ export const getCatalogUrl = (
   return url.toString();
 };
 
+const parseFileUrl = (value: unknown) => {
+  if (typeof value !== "string") return null;
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+  } catch {
+    return null;
+  }
+};
+
+const getPathExtension = (url: URL) => {
+  const fileName = url.pathname.split("/").pop() ?? "";
+  const dot = fileName.lastIndexOf(".");
+
+  return dot > 0 ? fileName.slice(dot + 1).toLowerCase() : "";
+};
+
 const parseTemplate = (
   data: Record<string, unknown>,
 ): TCatalogTemplate | null => {
-  const { id, ext, name } = data;
+  const { url, ext, name } = data;
 
-  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) return null;
-  if (!isCatalogExtension(ext) || typeof name !== "string") return null;
+  const fileUrl = parseFileUrl(url);
+  if (!fileUrl || typeof name !== "string") return null;
 
-  const suffix = `.${ext}`;
+  const pathExt = getPathExtension(fileUrl);
+  if (!isCatalogExtension(pathExt)) return null;
+  if (ext !== undefined && ext !== pathExt) return null;
+
+  const suffix = `.${pathExt}`;
   const title = (
     name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
   ).trim();
 
-  return title ? { id, title, ext } : null;
+  return title ? { url: fileUrl.toString(), title, ext: pathExt } : null;
 };
 
 export const parseCatalogMessage = (

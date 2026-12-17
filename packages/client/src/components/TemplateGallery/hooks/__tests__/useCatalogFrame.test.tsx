@@ -178,11 +178,13 @@ describe("useCatalogFrame", () => {
       type: "openTemplate",
       url: `${ORIGIN}/files/en/pdf/42.pdf`,
       name: "Lease.pdf",
-      id: 42,
-      ext: "pdf",
     });
 
-    expect(onPick).toHaveBeenCalledWith({ id: 42, title: "Lease", ext: "pdf" });
+    expect(onPick).toHaveBeenCalledWith({
+      url: `${ORIGIN}/files/en/pdf/42.pdf`,
+      title: "Lease",
+      ext: "pdf",
+    });
   });
 
   it("Message from another origin", async () => {
@@ -191,7 +193,11 @@ describe("useCatalogFrame", () => {
     await flush();
 
     post(
-      { type: "openTemplate", name: "Lease.pdf", id: 42, ext: "pdf" },
+      {
+        type: "openTemplate",
+        url: `${ORIGIN}/files/en/pdf/42.pdf`,
+        name: "Lease.pdf",
+      },
       "https://evil.example",
     );
 

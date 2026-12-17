@@ -12,36 +12,36 @@ See proposal.md for why. What shapes the approach:
   `{type:"ready"}` once mounted and, for a picked template, `{type:"openTemplate", url, name}` with
   `targetOrigin "*"` (`src/bridge.ts`). Inbound `theme`/`locale` messages are accepted only from `HOST_ORIGINS`
   (`null,file://,onlyoffice://plugin`), so a portal cannot drive them.
-- **The catalog id.** The catalog is synced from a DocSpace room (`scripts/sync-docspace.mjs`); a template's `id`
-  is that room file's id. The site's Lambda (`server/lambda.ts`, `server/strapi.ts`) answers
-  `/dashboard/v2/api/oforms?filters[id][$eq]=<id>&locale=*` from the same catalogs, in the Strapi v5 shape.
-- **The server needs no change.** `createFile` (`POST api/2.0/files/{folderId}/file`,
-  `products/ASC.Files/Server/ApiModels/RequestDto/CreateFileRequestDto.cs`) with a nonzero `formId` reaches
-  `FileStorageService.CreateNewFileAsync` (`products/ASC.Files/Core/Core/FileStorageService.cs`), which calls
-  `OFormRequestManager.Get(formId, ext)`; its `DownloadAsync`
-  (`products/ASC.Files/Core/Services/OFormService/OFormRequestManager.cs`) asks
-  `{files:oform:domain}/{files:oform:path}?filters[id][$eq]={id}&locale=*&…` and downloads the file the answer
-  names. Server spec: `../server/openspec/specs/file-operations`, "Creating a blank file by title". The same
-  method refuses the Forms section root as a parent, which is why a pick there goes through a form space.
+- **The file address.** The `url` of `openTemplate` is the template file on the catalog's file host,
+  `https://static-oforms.onlyoffice.com/files/<locale>/<ext>/<id>.<ext>?v=<n>.<ext>`; the templates team asked
+  DocSpace to download the file from there instead of calling the catalog's API by an id.
+- **The server takes the address** (server change `template-gallery-file-url`). `createFile`
+  (`POST api/2.0/files/{folderId}/file`, `products/ASC.Files/Server/ApiModels/RequestDto/CreateFileRequestDto.cs`)
+  with a `formUrl` reaches `FileStorageService.CreateNewFileAsync`
+  (`products/ASC.Files/Core/Core/FileStorageService.cs`), which calls `OFormRequestManager.Get(formUrl, ext)`
+  (`products/ASC.Files/Core/Services/OFormService/OFormRequestManager.cs`): it downloads the file only when the
+  address lies under `files:oform:trustedUrl` and its path ends with the title's extension, and answers 400
+  otherwise; `formId` is ignored. The same method refuses the Forms section root as a parent, which is why a pick
+  there goes through a form space.
 - **The address is already in the client.** `GET api/2.0/settings` fills `formGallery` from `files:oform`
   (`web/ASC.Web.Api/Api/Settings/SettingsController.cs`, mapped by `FormGalleryDto`
   `web/ASC.Web.Api/ApiModels/ResponseDto/FormGalleryDto.cs` from `OFormSettings`), and every field is empty on an
   installation without a gallery; the client already hides the gallery then (`templateGalleryAvailable`). The
   release configuration (`../buildtools/config/appsettings.json`) has `domain` `https://templates.onlyoffice.com`
-  and `path` `/dashboard/v2/api/oforms/` — the catalog page and the Lambda on one host.
+  (the catalog page) and `trustedUrl` `https://static-oforms.onlyoffice.com/files/` (its files).
 - **Availability.** `GET api/2.0/files/templateGallery/available`
   (`products/ASC.Files/Server/Api/TemplateGalleryController.cs`, `GetTemplateGalleryAvailable` →
-  `OFormRequestManager.IsAvailableAsync`) answers whether the gallery's list answers the server; `false` without a
-  configured gallery.
+  `OFormRequestManager.IsAvailableAsync`) answers whether the catalog page answers the server; `false` without a
+  configured gallery or trusted address.
 - **CSP.** `CspSettingsHelper.CreateHeaderAsync` (`products/ASC.Files/Core/Helpers/CspSettingsHelper.cs`) adds
   the `csp:oform` section of the configuration whenever `files:oform:domain` is set; `CspOptions` has a `Frame`
   list. Today `csp.oform` has `img` and `connect` only, so a frame of the gallery address is blocked.
 - **The create flow already exists** and keys on a selected template: `onCreateTemplateImpl` dispatches the
-  `CREATE` event whose `CreateEvent` calls `createFile(parentId, title, undefined, formId)` (or opens
-  `/doceditor/create?…&formId=`), and `onCreateRoomFromTemplateImpl` hands `{id, title, extension}` to
+  `CREATE` event whose `CreateEvent` calls `createFile(parentId, title, undefined, formUrl)` (or opens
+  `/doceditor/create?…&formUrl=`), and `onCreateRoomFromTemplateImpl` hands `{url, title, extension}` to
   `CreateEditRoomStore.createFormFromTemplate`, which creates the form after the room exists.
 
-Server facts above were read at `../server` `release/v4.1.0` commit `6496f1d536` (2026-12-15).
+Server facts above were read at `../server` `feature/template-gallery-iframe` commit `f46b6d058f` (2026-12-17).
 
 No stashed design document covers this. Two client stashes of 2026-08-20 (`embed 1`, `embed tgz`) mounted an
 earlier catalog build as a script into a shadow root (`window.OformsEmbed.render`, a vendored tgz); the catalog no
@@ -80,17 +80,19 @@ turns its Desktop mode off, so the pick comes as a message in Desktop as in a br
 The listener accepts a message only when `event.origin` equals the origin of `formGallery.domain` **and**
 `event.source` is the frame's `contentWindow`. Of the accepted ones it handles:
 - `ready` — the catalog is up; clears the load timeout.
-- `openTemplate` with a positive integer `id`, an `ext` of `docx|xlsx|pptx|pdf` and a non-empty `name`; the title
-  is `name` without its trailing `.<ext>`.
+- `openTemplate` with a `url` that is an absolute http or https address whose path ends with `.docx`, `.xlsx`,
+  `.pptx` or `.pdf`, and a non-empty `name`; the format is that extension, and the title is `name` without its
+  trailing `.<ext>`. An `ext` the message also carries must equal it.
 
-Anything else is dropped. `id` and `ext` come from the patch to the catalog's `src/bridge.ts`; a message without
-them is dropped as well, so the client cannot create a wrong file before the site sends them. Parsing the id out of
-`url` (`files/<locale>/<ext>/<id>.<ext>`) was rejected: it is the bucket layout, not a contract.
+Anything else is dropped. The format is read from the file name of the address, not from the folders of its path
+(`files/<locale>/<ext>/…`), which are the bucket layout, not a contract; the server checks the same extension
+against the title. Whether the address is one it may download is the server's decision (400 outside the trusted
+address), so the client does not repeat that host.
 
 ### 3. The pick reuses the existing flow through a slimmed store
 
 `OformsStore` keeps only the state the flow and the dialog need: visibility, `createRoomFromTemplate`, the picked
-template as `{id, title, ext}` (replacing `TOformFile`), and `formTemplateForNewRoom`. The folder is the current
+template as `{url, title, ext}` (replacing `TOformFile`), and `formTemplateForNewRoom`. The folder is the current
 one at the pick (`selectedFolderStore.id`), as the base already did: it stored `oformFromFolderId` but never read
 it, and the modal gallery leaves no way to change the folder while it is open. `onCreateTemplateImpl`, `onCreateRoomFromTemplateImpl`, `CreateEvent` and
 `CreateEditRoomStore.createFormFromTemplate` keep their logic and read the new shape. As today, the form space flow
@@ -131,9 +133,9 @@ before a navigation). `getTemplateGalleryAvailable` and `createFile` stay in `pa
 
 ## Risks / Trade-offs
 
-- [The catalog patch is not merged] → the frame shows the catalog but every pick is dropped. Mitigation: the
-  change does not ship before the site sends `id` and `ext`; the E2E stub frame sends them, so the client side is
-  tested independently.
+- [The server change is not merged] → a pick reaches `createFile` with a `formUrl` an older server ignores, and the
+  user gets a blank file named like the template. Mitigation: the client ships with the server change
+  `template-gallery-file-url` and the buildtools `trustedUrl`.
 - [DocSpace inside ONLYOFFICE Desktop] → Desktop injects `AscDesktopEditor` into the nested frame (read in its
   source, not run). Mitigation: `&host=docspace` and the catalog patch that honours it; check on a Desktop build
   before release.
@@ -145,9 +147,9 @@ before a navigation). `getTemplateGalleryAvailable` and `createFile` stay in `pa
 
 ## Migration Plan
 
-1. Merge the catalog patch (`id`, `ext` in `openTemplate`; no Desktop mode under `?host=`) on the templates site
-   and deploy it.
+1. Merge the catalog patch (no Desktop mode under `?host=`) on the templates site and deploy it.
 2. buildtools: add `"frame": ["templates.onlyoffice.com"]` to `csp.oform` (and the test stand host where it
-   differs).
-3. Ship the client. Rollback: revert the client change; the server and the catalog stay compatible with the old
-   gallery, which only reads the emulated API.
+   differs), and replace `files:oform:path` with `files:oform:trustedUrl`.
+3. Ship the client with the server change `template-gallery-file-url`. Rollback: revert the client, server and
+   buildtools changes together; the old gallery needs the catalog's API, which answers as long as the templates
+   team keeps it.

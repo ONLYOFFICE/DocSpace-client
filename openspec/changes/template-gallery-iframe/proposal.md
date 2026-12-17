@@ -16,8 +16,8 @@ over an emulated API that no longer has an owner, and every catalog feature has 
   already give (`formGallery.domain`); the page language is the portal culture (`?locale=`), and opened from the
   Forms section it opens on the PDF tab (`?type=pdf`). The client names itself as the frame's host
   (`?host=docspace`), so a portal opened inside ONLYOFFICE Desktop gets the pick as a message, not as a Desktop tab.
-- Picking a template in the frame (`openTemplate` message with the template's catalog `id` and `ext`) SHALL go
-  through the existing create flow: the name dialog and `createFile` with `formId` in a folder, or the form space
+- Picking a template in the frame (`openTemplate` message with the template file's `url` and `name`) SHALL go
+  through the existing create flow: the name dialog and `createFile` with `formUrl` in a folder, or the form space
   dialog from the Forms section, which creates the form only after the room exists.
 - **BREAKING** The client's own search and filter by language, purpose and category are removed; the frame has its
   own search, type tabs, purpose and category filters and catalog language switch.
@@ -40,7 +40,7 @@ None.
 ### Modified Capabilities
 
 - `template-gallery`: found by the UI area (TemplateGallery component, `Common:TemplateGallery`,
-  `Common:SubmitToTemplateGallery`, `FormGallery:*`) and the operations `createFile` (`formId`) and
+  `Common:SubmitToTemplateGallery`, `FormGallery:*`) and the operations `createFile` (`formUrl`) and
   `GET templateGallery/available`. Opening and creating from a template change; filtering, template details,
   submitting, the keyboard and the loading requirements are removed; the keys around the catalog, its
   availability, its messages, its theme and the PDF-only rule for forms get requirements of their own.
@@ -85,12 +85,11 @@ the entry gone the requirement still holds and is left to the private-rooms work
 
 ## Out of scope
 
-- The templates site (`oforms.onlyoffice.com`). The `openTemplate` message carries `id` and `ext` only with a patch
-  to its `src/bridge.ts` prepared outside this repository; how it reaches that team (patch or pull request) is the
-  owner's call. The change cannot ship before the site sends both fields.
-- The server: no change. `createFile` with a nonzero `formId` already copies the template from the configured
-  gallery (`../server/openspec/specs/file-operations`, "Creating a blank file by title"), and the site's Lambda
-  answers that request by the catalog id the frame sends.
+- The templates site (`oforms.onlyoffice.com`). Its `openTemplate` message already carries `url` and `name`; the
+  only patch it needs, prepared outside this repository, keeps Desktop mode off under `?host=`.
+- The server, changed by the server change `template-gallery-file-url`, which must ship with this one: `createFile`
+  takes `formUrl` in place of `formId` and downloads it only under the trusted template address of the
+  configuration (`files:oform:trustedUrl`), and `formId` is ignored.
 - The Document Server.
 
 ## Impact

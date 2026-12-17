@@ -769,9 +769,9 @@ const onCreateRoomFromTemplateImpl = (self: ContextOptionsStore) => {
 
   if (!gallerySelected) return;
 
-  const { id, title, ext: extension } = gallerySelected;
+  const { url, title, ext: extension } = gallerySelected;
 
-  setFormTemplateForNewRoom({ id, title, extension });
+  setFormTemplateForNewRoom({ url, title, extension });
 
   // Consume the selection: it has been handed to the room flow, and leaving it
   // set would let a stray create fall through to the file-creation branch below

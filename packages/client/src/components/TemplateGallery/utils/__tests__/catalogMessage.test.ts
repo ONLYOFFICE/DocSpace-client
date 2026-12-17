@@ -38,6 +38,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getCatalogOrigin, parseCatalogMessage } from "../catalogMessage";
 
 const ORIGIN = "https://templates.onlyoffice.com";
+const FILE_URL =
+  "https://static-oforms.onlyoffice.com/files/en/docx/123.docx?v=1.docx";
 
 let frame: Window;
 let otherFrame: Window;
@@ -52,10 +54,8 @@ const createFrameWindow = () => {
 
 const pick = (data: Record<string, unknown>) => ({
   type: "openTemplate",
-  url: "https://static-oforms.onlyoffice.com/files/en/docx/123.docx?v=1",
+  url: FILE_URL,
   name: "Invoice.docx",
-  id: 123,
-  ext: "docx",
   ...data,
 });
 
@@ -79,7 +79,7 @@ describe("getCatalogOrigin", () => {
 });
 
 describe("parseCatalogMessage", () => {
-  it("reads a template pick", () => {
+  it("reads a template pick, the format from the path of its file", () => {
     expect(
       parseCatalogMessage(
         { origin: ORIGIN, source: frame, data: pick({}) },
@@ -88,7 +88,24 @@ describe("parseCatalogMessage", () => {
       ),
     ).toEqual({
       type: "openTemplate",
-      template: { id: 123, title: "Invoice", ext: "docx" },
+      template: { url: FILE_URL, title: "Invoice", ext: "docx" },
+    });
+  });
+
+  it("reads a pick that also names its id and a matching ext", () => {
+    expect(
+      parseCatalogMessage(
+        {
+          origin: ORIGIN,
+          source: frame,
+          data: pick({ id: 123, ext: "docx" }),
+        },
+        ORIGIN,
+        frame,
+      ),
+    ).toEqual({
+      type: "openTemplate",
+      template: { url: FILE_URL, title: "Invoice", ext: "docx" },
     });
   });
 
@@ -130,12 +147,18 @@ describe("parseCatalogMessage", () => {
   });
 
   it.each([
-    ["no id", { id: undefined }],
-    ["a string id", { id: "123" }],
-    ["a zero id", { id: 0 }],
-    ["a fractional id", { id: 1.5 }],
-    ["no ext", { ext: undefined }],
-    ["an unknown ext", { ext: "docxf" }],
+    ["no url", { url: undefined }],
+    ["a url that is not absolute", { url: "/files/en/docx/123.docx" }],
+    ["a url of another scheme", { url: "ftp://files.example/123.docx" }],
+    [
+      "a url without an extension",
+      { url: "https://static-oforms.onlyoffice.com/files/en/docx/123" },
+    ],
+    [
+      "a url of an unknown format",
+      { url: "https://static-oforms.onlyoffice.com/files/en/docxf/1.docxf" },
+    ],
+    ["an ext other than the url's", { ext: "pdf" }],
     ["no name", { name: undefined }],
     ["a name of the extension only", { name: ".docx" }],
   ])("ignores a pick with %s", (_, data) => {
@@ -171,14 +194,21 @@ describe("parseCatalogMessage", () => {
         {
           origin: ORIGIN,
           source: frame,
-          data: pick({ name: "Lease agreement", ext: "pdf" }),
+          data: pick({
+            name: "Lease agreement",
+            url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf",
+          }),
         },
         ORIGIN,
         frame,
       ),
     ).toEqual({
       type: "openTemplate",
-      template: { id: 123, title: "Lease agreement", ext: "pdf" },
+      template: {
+        url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf",
+        title: "Lease agreement",
+        ext: "pdf",
+      },
     });
   });
 });

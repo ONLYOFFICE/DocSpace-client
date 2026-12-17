@@ -50,7 +50,7 @@ type TSearchParams = {
   parentId: string;
   fileTitle: string;
   templateId?: string;
-  formId?: string;
+  formUrl?: string;
   id?: string;
   share?: string;
   password?: string;
@@ -85,7 +85,7 @@ async function Page(props: { searchParams: Promise<TSearchParams> }) {
     fromFile,
     templateId,
 
-    formId,
+    formUrl,
     action,
     toForm,
     share,
@@ -141,7 +141,7 @@ async function Page(props: { searchParams: Promise<TSearchParams> }) {
           password,
           toForm,
         )
-      : await createFile(parentId, fileTitle, templateId, formId);
+      : await createFile(parentId, fileTitle, templateId, formUrl);
 
   if (!res) {
     logger.error(

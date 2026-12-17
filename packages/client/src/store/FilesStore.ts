@@ -1510,9 +1510,9 @@ class FilesStore {
     folderId: number | string,
     title: string,
     templateId?: number,
-    formId?: number,
+    formUrl?: string,
   ) => {
-    return api.files.createFile(folderId, title, templateId, formId);
+    return api.files.createFile(folderId, title, templateId, formUrl);
   };
 
   setRoomCreated = (roomCreated: boolean) => {

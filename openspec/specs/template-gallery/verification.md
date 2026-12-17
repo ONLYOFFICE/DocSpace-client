@@ -20,31 +20,31 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Claim | Source | Status |
 |---|---|---|
 | **Opening the gallery** | | |
-| The catalog of the gallery address in the user's language | `tg:124`; `tgu:118` | E2E-CONFIRMED |
+| The catalog of the gallery address in the user's language | `tg:125`; `tgu:121` | E2E-CONFIRMED |
 | Opened from the main button and the create menu; the Forms section and form room flags | `cos/ContextOptionsStore.actions3.test.ts:190, 208`; `packages/client/src/store/__tests__/OformsStore.test.ts:24, 28` | UNIT-CONFIRMED |
-| Scenario: Forms section | `tg:199`; `tgu:127` | E2E-CONFIRMED |
+| Scenario: Forms section | `tg:202`; `tgu:130` | E2E-CONFIRMED |
 | Scenario: No gallery configured | `packages/client/src/pages/Home/Hooks/__tests__/useQuickActions.test.tsx:150` | UNIT-CONFIRMED |
 | **Creating from a template** | | |
-| Scenario: Template in a folder — name dialog, then the editor with the catalog id | `tg:138`; `tgu:136`; `cos/ContextOptionsStore.actions5.test.ts:61` | E2E-CONFIRMED |
-| Scenario: Template in the Forms section — the form space dialog, nothing created | `tg:207`; `tgu:149`; `cos/ContextOptionsStore.actions5.test.ts:77` | E2E-CONFIRMED |
-| Scenario: Portal inside ONLYOFFICE Desktop — the client names itself the catalog's host (`host=docspace`) | `tg:124`; `tgu:118` | E2E-CONFIRMED |
+| Scenario: Template in a folder — name dialog, then the editor with the file address of the pick | `tg:139`; `tgu:139`; `cos/ContextOptionsStore.actions5.test.ts:61` | E2E-CONFIRMED |
+| Scenario: Template in the Forms section — the form space dialog, nothing created | `tg:210`; `tgu:152`; `cos/ContextOptionsStore.actions5.test.ts:77` | E2E-CONFIRMED |
+| Scenario: Portal inside ONLYOFFICE Desktop — the client names itself the catalog's host (`host=docspace`) | `tg:125`; `tgu:121` | E2E-CONFIRMED |
 | Desktop gives every frame `AscDesktopEditor.openTemplate`; under `?host=` the catalog sets no Desktop mode and posts the pick | `desktop-sdk` `ae6cf2a` `ChromiumBasedEditors/lib/src/cefwrapper/client_renderer_wrapper.cpp` [OnContextCreated], `ChromiumBasedEditors/lib/src/cefview.cpp` [open_template]; the catalog patch (`index.html`, `src/bridge.ts`) | CODE-ONLY |
-| The form is created in the new room from the catalog id | `packages/client/src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts:77` | UNIT-CONFIRMED |
-| The server copies the template from the gallery by its id | `../server/openspec/specs/file-operations/spec.md`, "Creating a blank file by title"; `products/ASC.Files/Core/Core/FileStorageService.cs` [CreateNewFileAsync] | SERVER-SPEC |
+| The form is created in the new room from the file address of the pick | `packages/client/src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts:77` | UNIT-CONFIRMED |
+| The server copies the template file at `formUrl`, under its trusted template address | `../server/openspec/changes/template-gallery-file-url/specs/file-operations/spec.md`, "Creating a blank file by title"; `products/ASC.Files/Core/Core/FileStorageService.cs` [CreateNewFileAsync] | SERVER-SPEC |
 | **PDF templates only for forms** | | |
-| Scenario: Spreadsheet in the Forms section | `tg:218`; `tgu:158` | E2E-CONFIRMED |
+| Scenario: Spreadsheet in the Forms section | `tg:221`; `tgu:161` | E2E-CONFIRMED |
 | **Keys around the catalog** | | |
-| Scenario: Esc outside the catalog | `tg:177`; `tgu:169` | E2E-CONFIRMED |
-| Scenario: Esc inside the catalog — keys pressed in a cross-origin frame never reach the client's listener; a pending pick keeps Esc for its dialog | `tgu:179`; `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |
+| Scenario: Esc outside the catalog | `tg:180`; `tgu:172` | E2E-CONFIRMED |
+| Scenario: Esc inside the catalog — keys pressed in a cross-origin frame never reach the client's listener; a pending pick keeps Esc for its dialog | `tgu:182`; `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |
 | The files list hotkeys stay blocked behind the gallery by its backdrop | `packages/shared/utils/checkDialogsOpen.ts` | CODE-ONLY |
 | **Catalog availability** | | |
-| Scenario: Gallery the server cannot reach | `tg:233`; `cf:98` | E2E-CONFIRMED |
-| Scenario: Catalog that does not load — counted from the opening, a check that never answers included | `tg:254`; `cf:124, 135` | E2E-CONFIRMED |
+| Scenario: Gallery the server cannot reach | `tg:236`; `cf:98` | E2E-CONFIRMED |
+| Scenario: Catalog that does not load — counted from the opening, a check that never answers included | `tg:257`; `cf:124, 135` | E2E-CONFIRMED |
 | A failed check loads the catalog; ready cancels the timeout | `cf:107, 157` | UNIT-CONFIRMED |
 | The check answers whether the gallery's list answers the server | `products/ASC.Files/Server/Api/TemplateGalleryController.cs` [GetTemplateGalleryAvailable] | SERVER-SPEC |
 | **Messages of the catalog** | | |
-| Scenario: Message from another origin | `tg:163`; `cf:188`; `cm:105, 115` | E2E-CONFIRMED |
-| Unknown types and incomplete picks are dropped | `cm:125` and the table of `cm` after it | UNIT-CONFIRMED |
+| Scenario: Message from another origin | `tg:164`; `cf:190`; `cm:122, 132` | E2E-CONFIRMED |
+| Unknown types and incomplete picks are dropped | `cm:142` and the table of `cm` after it | UNIT-CONFIRMED |
 | **Theme of the catalog** | | |
 | Scenario: Dark theme — the catalog page draws itself and gets no theme from the client; a screenshot of the test's stub frame would not show the real catalog | `packages/client/src/components/TemplateGallery/index.tsx` | CODE-ONLY |
 

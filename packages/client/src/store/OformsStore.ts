@@ -56,7 +56,7 @@ class OformsStore {
   createRoomFromTemplate = false;
 
   formTemplateForNewRoom: {
-    id: number;
+    url: string;
     title: string;
     extension: string;
   } | null = null;

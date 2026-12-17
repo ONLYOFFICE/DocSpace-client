@@ -78,14 +78,15 @@ const catalogFrame = async (page: Page): Promise<Frame> => {
   return frame;
 };
 
-const pick = async (page: Page, name: string, ext: string, id = 42) => {
+const fileUrl = (ext: string) =>
+  `https://static-oforms.onlyoffice.com/files/en/${ext}/42.${ext}?v=4.${ext}`;
+
+const pick = async (page: Page, name: string, ext: string) => {
   const frame = await catalogFrame(page);
   await frame.evaluate((data) => window.parent.postMessage(data, "*"), {
     type: "openTemplate",
-    url: "",
+    url: fileUrl(ext),
     name,
-    id,
-    ext,
   });
 };
 
@@ -156,7 +157,7 @@ test.describe("Template gallery in a folder", () => {
       page.getByTestId("new_document_save_button").click(),
     ]);
     const params = new URL(request.url()).searchParams;
-    expect(params.get("formId")).toBe("42");
+    expect(params.get("formUrl")).toBe(fileUrl("docx"));
     expect(params.get("fileTitle")).toBe("Invoice.docx");
   });
 
@@ -164,11 +165,13 @@ test.describe("Template gallery in a folder", () => {
     await openFromFolder(page, baseUrl);
     await expect(frameElement(page)).toBeVisible();
 
-    await page.evaluate(() =>
-      window.postMessage(
-        { type: "openTemplate", url: "", name: "Invoice.docx", id: 42, ext: "docx" },
-        "*",
-      ),
+    await page.evaluate(
+      (url) =>
+        window.postMessage(
+          { type: "openTemplate", url, name: "Invoice.docx" },
+          "*",
+        ),
+      fileUrl("docx"),
     );
 
     await expect(page.getByTestId("new_document_text_input")).toHaveCount(0);

@@ -23,15 +23,15 @@ After its file entries the "+" menu SHALL list Prompts, Skill sets (`Common:Skil
 - **THEN** the Working folders list opens beside the menu
 
 ### Requirement: Skill sets list
-The Skill sets entry SHALL open the same skill list as the slash menu: a "Skill sets" caption, a line saying that the assistant picks a skill itself and that a pick calls one explicitly, then every connected skill set as a group that folds and unfolds, with its skills under it. A connected skill set with no skills SHALL be listed as a group with no rows.
+The Skill sets entry SHALL open the same skill list as the slash menu: a "Skill sets" caption, a line saying that the assistant picks a skill itself and that a pick calls one explicitly, then every connected skill set as a group that folds and unfolds, with its skills under it. A skill set whose skills catalog lists no skill SHALL NOT stay connected and SHALL NOT be listed.
 
 #### Scenario: Two sets
 - **WHEN** the chat has the skill sets "Document assistant" and "Sales assistant" connected and the user opens "+" > Skill sets
 - **THEN** both are listed as groups under the caption and the hint, each with its skills under it
 
 #### Scenario: Set without skills
-- **WHEN** a connected skill set holds no skill
-- **THEN** it is listed as a group with no rows
+- **WHEN** the chat has "Document assistant" and a set that holds no skill connected, and the user opens "+" > Skill sets
+- **THEN** only "Document assistant" is listed, and the empty set is no longer connected
 
 ### Requirement: Calling a skill from a list
 A click on a skill in the Skill sets list or in the slash menu SHALL add its call to the draft; a click on a skill the draft already calls SHALL take that call out. A click on a skill in "+" > Skill sets SHALL close the "+" menu. A called skill SHALL be marked as called (`aria-checked`) in both lists, with no tick drawn in either; of several skills with one name only the picked one SHALL be marked. No "Added" label SHALL be used.

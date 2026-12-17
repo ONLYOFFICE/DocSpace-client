@@ -120,6 +120,7 @@ export const seededIdentity = () => {
     Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
   return {
     userId: SEEDED_KEY.userId,
+    keyId: SEEDED_KEY.id,
     keyPair: {
       publicKey: bytes(SEEDED_KEY.publicKey),
       privateKey: bytes(SEEDED_KEY.privateKey),

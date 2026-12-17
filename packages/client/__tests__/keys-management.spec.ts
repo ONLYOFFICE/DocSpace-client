@@ -947,6 +947,7 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     );
 
     const footer = dialog.locator(".modal-footer");
+    const body = dialog.locator(".modal-body");
     const dialogBox = await boxOf(dialog);
     const footerBox = await boxOf(footer);
     expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
@@ -956,6 +957,20 @@ test.describe("Profile > Keys Management: key dialogs on screen", () => {
     await expect(
       dialog.getByRole("button", { name: "Confirm", exact: true }),
     ).toBeInViewport();
+    await expect
+      .poll(() => body.evaluate((el) => el.scrollHeight > el.clientHeight))
+      .toBe(true);
+
+    // Tab reaches the overflowing body and PageDown scrolls it from the keyboard.
+    for (let step = 0; step < 6; step += 1) {
+      if (await body.evaluate((el) => document.activeElement === el)) break;
+      await page.keyboard.press("Tab");
+    }
+    await expect(body).toBeFocused();
+    await page.keyboard.press("PageDown");
+    await expect
+      .poll(() => body.evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(0);
   });
 });
 

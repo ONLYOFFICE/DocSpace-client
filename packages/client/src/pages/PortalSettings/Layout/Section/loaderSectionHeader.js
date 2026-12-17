@@ -36,6 +36,7 @@
 import { useEffect, useState } from "react";
 import { RectangleSkeleton } from "@docspace/shared/skeletons";
 import { isTablet } from "@docspace/shared/utils";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 import styles from "./loaderSectionHeader.module.scss";
 
@@ -45,7 +46,8 @@ const LoaderSectionHeader = () => {
   const height = isTabletView ? "28" : "24";
   const width = isTabletView ? "163" : "140";
 
-  const levelSettings = window.location.pathname.split("/").length - 1;
+  const levelSettings =
+    stripPluginPath(window.location.pathname).split("/").length - 1;
 
   const checkInnerWidth = () => {
     setIsTabletView(isTablet());

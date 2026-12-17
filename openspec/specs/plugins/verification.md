@@ -87,8 +87,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |
 | Card rows, filters, phone | `profile-field.spec.ts:116, 155, 171` | E2E-CONFIRMED |
-| **Info panel tabs** | | |
+| **Portal settings tabs** | | |
+| Tab after the section's own, by address, filling the section; a key named like a portal tab; unknown tab to the first tab; own section and filters | `settings-tab.spec.ts:94, 138, 157, 170` | E2E-CONFIRMED |
+| Section kept, filtered tabs left out, none for a personal plugin | `store/PluginStore.profileItems.test.ts:220, 253` | UNIT-CONFIRMED |
+| The key changes no access rule; a member gets the 401 page; addresses matched without the key | `packages/shared/routes/Route.private.pluginTab.test.tsx:78, 85, 91, 95, 99`; `packages/shared/utils/plugin-path.test.ts:41, 51` | UNIT-CONFIRMED |
+| **Info panel tabs and widgets** | | |
 | Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
+| Widgets by item and file type, none where plugin tabs are not (several items, Trash, room template, agent, private item) | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:456, 464, 470, 479` | UNIT-CONFIRMED |
+| Widgets that name tabs shown only on those; none on a plugin tab, even one a widget names by its key | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:485` | UNIT-CONFIRMED |
+| Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
+| Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
+| Under the item's title on every portal tab with the selection as its current file, none for an item it does not name; one that names tabs only on those; none on a plugin tab | `info-panel-widget.spec.ts:149, 195, 214` | E2E-CONFIRMED |
+| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3091-3093` | CODE-ONLY |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |
@@ -100,6 +110,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
+| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |
@@ -110,6 +121,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:247` | E2E-CONFIRMED |
 | Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:82` | UNIT-CONFIRMED |
 | Documentation link; the repository opens in a new tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx:121, 167` | CODE-ONLY |
+| **Plugin themes** | | |
+| Chosen plugin theme drawn over its base in the theme's colours | `theme.spec.ts:160, 194` | E2E-CONFIRMED |
+| Palette by role: unknown roles and values that are not colours dropped; invalid theme not offered | `helpers/theme.test.ts:68, 74, 88, 95` | UNIT-CONFIRMED |
+| Every colour of a role the base paints repainted, component variables included; roles without a colour keep the base | `helpers/theme.test.ts:145, 156, 162, 169, 210, 238, 255`; `packages/client/src/components/ThemeProviderWrapper/__tests__/usePluginTheme.test.ts:74, 85, 94, 106, 121` | UNIT-CONFIRMED |
+| Colours of the theme object | `helpers/theme.test.ts:175, 282, 289`; `packages/shared/store/SettingsStore.themePaint.test.ts:59, 74` | UNIT-CONFIRMED |
+| Accent kept | `helpers/theme.test.ts:210, 309` | UNIT-CONFIRMED |
+| Palette from the plugin settings; status update reads the themes again | `store/PluginStore.initSettings.test.ts:235, 245, 259` | UNIT-CONFIRMED |
+| No plugin theme in an Embed SDK frame | `helpers/theme.test.ts:409` | UNIT-CONFIRMED |
+| **Plugin theme while plugins load** | | |
+| Cached colours while the account or the plugins load; the base once the list has loaded without the theme | `helpers/theme.test.ts:327, 338, 351, 364, 373, 381, 392, 400` | UNIT-CONFIRMED |
+| Plugin gone | `theme.spec.ts:271` | E2E-CONFIRMED |
+| Sign out deletes the cached colours | `packages/shared/store/AuthStore.oauth.test.ts:196` | UNIT-CONFIRMED |
 
 ## Left out of the spec
 

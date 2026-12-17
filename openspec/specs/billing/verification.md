@@ -37,12 +37,14 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Every page on phone and tablet, and in the dark theme | `billing-layouts.spec.ts:301, 337` | E2E-CONFIRMED |
 | **Only the payer manages the card and the plan** | | |
 | Non-payer warned with disabled top-up and plan button; owner non-payer alike; Learn more to the payment method page | `access:121, 142, 158, 172, 187` | E2E-CONFIRMED |
-| Payer acts without a warning; a known payer named, the email as plain text; departed payer: provider portal for the owner only | `access:206, 227, 248, 321, 345` | E2E-CONFIRMED |
+| Payer acts without a warning; a known payer named, the email as plain text; departed payer: provider portal for the owner only | `access:206, 227, 248, 321, 347` | E2E-CONFIRMED |
 | Tariff plan by payer, owner and admin, with and without a payer | `payments.spec.ts:443-742` | E2E-CONFIRMED |
 | The payer named while a portal user, by a mailto link otherwise | `access:248, 555`; `wallet-low-balance.spec.ts:180, 208` | E2E-CONFIRMED |
 | Who the payer is | `server`, "Who is the payer" | SERVER-SPEC |
 | **Handing billing over** | | |
 | The payer and the owner read how billing is handed over, with the link to the provider's portal; an admin gets neither | `access:248, 274, 303` | E2E-CONFIRMED |
+| **Payer email that matches no contact** | | |
+| The unmatched email named, billing keeps working; the owner gets the portal link, an admin is told to ask the owner | `access:321, 347` | E2E-CONFIRMED |
 | **Unlinked or expired card** | | |
 | The payer offered a new card from the tariff plan and the payment method page; non-payer pointed at the payer, no relink | `access:523, 555, 587, 604, 630` | E2E-CONFIRMED |
 | **Overview** | | |
@@ -111,7 +113,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:110, 135, 151, 168, 189, 209, 228` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
 | Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
-| Top-ups of four weeks, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
+| Top-ups of six months, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
 | Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 571, 599, 625, 651, 674, 690, 705` | E2E-CONFIRMED |

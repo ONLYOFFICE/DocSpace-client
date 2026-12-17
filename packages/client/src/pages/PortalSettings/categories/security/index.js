@@ -46,7 +46,11 @@ import MobileSecurityLoader from "./sub-components/loaders/mobile-security-loade
 import AccessLoader from "./sub-components/loaders/access-loader";
 import SecurityLoader from "./sub-components/loaders/security-loader";
 
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
+
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 import AccessPortal from "./access-portal";
 import LoginHistory from "./login-history";
@@ -83,6 +87,8 @@ const SecurityWrapper = (props) => {
   const { getAccessPortalData, getLoginHistoryData, getAuditTrailData } =
     useSecurity(defaultProps.security);
 
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.Security);
+
   const data = [
     {
       id: "access-portal",
@@ -111,6 +117,7 @@ const SecurityWrapper = (props) => {
         await getAuditTrailData();
       },
     },
+    ...pluginTabs.tabs,
   ];
 
   const { isAvailable: isOrganizationKeyTabAvailable } =
@@ -125,8 +132,9 @@ const SecurityWrapper = (props) => {
 
   useEffect(() => {
     const path = location.pathname;
-    const currentTab = data.find((item) => path.includes(item.id));
-    if (currentTab && data.length) setCurrentTabId(currentTab.id);
+    const currentTab =
+      pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
+    if (currentTab) setCurrentTabId(currentTab);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -141,11 +149,13 @@ const SecurityWrapper = (props) => {
       combineUrl(
         window.ClientConfig?.proxy?.url,
         config.homepage,
-        `/portal-settings/security/${e.id}`,
+        `/portal-settings/security/${getPluginTabPath(e.id)}`,
       ),
     );
     setCurrentTabId(e.id);
   };
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   if ((showPortalSettingsLoader && data.length) || !tReady)
     return currentTabId === data[0].id ? (

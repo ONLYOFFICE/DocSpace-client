@@ -315,6 +315,7 @@ export const KeysList: React.FC<KeysListProps> = ({
             label={t("Common:NoKey")}
             backgroundColor={getKeyStatusBadgeBackground("noKey", isBase)}
             maxWidth="none"
+            noHover
           />
         </div>
         <div className={styles.noKeyBlock} data-testid="keys_no_key_block">
@@ -360,6 +361,7 @@ export const KeysList: React.FC<KeysListProps> = ({
               }
               backgroundColor={getKeyStatusBadgeBackground(keyState, isBase)}
               maxWidth="none"
+              noHover
             />
           </span>
         ) : null}

@@ -24,7 +24,7 @@ RUN apt-get update && \
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Install PNPM
-RUN npm install -g pnpm@12.21.0
+RUN npm install -g pnpm@12.29.0
 
 WORKDIR /app
 

@@ -141,6 +141,10 @@ const PortalSettingsRoutes = {
       element: <ViewComponent />,
     },
     {
+      path: "customization/p/:key",
+      element: <ViewComponent />,
+    },
+    {
       path: "customization/branding/brand-name",
       async lazy() {
         const { BrandName } = await componentLoader(
@@ -280,6 +284,10 @@ const PortalSettingsRoutes = {
     {
       path: "security/organization-key",
       element: <OrganizationKeyRoute />,
+    },
+    {
+      path: "security/p/:key",
+      element: <ViewComponent />,
     },
     {
       path: "security/access-portal/tfa",
@@ -464,6 +472,14 @@ const PortalSettingsRoutes = {
       ),
     },
     {
+      path: "ai-settings/p/:key",
+      element: (
+        <ProtectedAISettingsRoute>
+          <ViewComponent />
+        </ProtectedAISettingsRoute>
+      ),
+    },
+    {
       path: "apps",
       element: (
         <ProtectedAppsSettingsRoute>
@@ -501,6 +517,10 @@ const PortalSettingsRoutes = {
     },
     {
       path: "integration/smtp-settings",
+      element: <ViewComponent />,
+    },
+    {
+      path: "integration/p/:key",
       element: <ViewComponent />,
     },
     {
@@ -626,6 +646,10 @@ const PortalSettingsRoutes = {
     },
     {
       path: "backup/auto-backup",
+      element: <ViewComponent />,
+    },
+    {
+      path: "backup/p/:key",
       element: <ViewComponent />,
     },
     {

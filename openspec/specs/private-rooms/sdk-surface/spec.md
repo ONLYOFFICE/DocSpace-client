@@ -958,23 +958,31 @@ In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` an
 - **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do
 
 ### Requirement: SDK shows nothing about the recovery key
-The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the first-sight notice, the decision about existing files and the acceptance of a changed key belong to the client. The one text it changes is the wording of the texts it already shows about the type of encryption and about who can read the files, on a portal with a recovery key.
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's pin only and SHALL NOT replace the issued entry. Its one text change is the second wording of texts it already shows.
 
 #### Scenario: First sight in the SDK
 - **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
-- **THEN** the key is pinned with no notice, and the record says that the notice was not shown
+- **THEN** the key is pinned with no notice, and the record says that the notice was not shown and that the key was seen for the first time
 
 #### Scenario: Changed key met in the SDK
-- **WHEN** the recovery key differs from the user's pin and no record settles it
+- **WHEN** the recovery key differs from the user's pin and no record of a confirmed key settles it
 - **THEN** the SDK shows no dialog and no block
 
 #### Scenario: Existing text in the SDK with a recovery key
-- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomDisclosureBody, Common:PrivateRoomPanelDescription or another text that names the type of encryption of private rooms, on a portal whose page settings carry an active recovery key
+- **WHEN** the SDK shows Common:PrivateRoomDescription, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomDisclosureBody, Common:PrivateRoomPanelDescription, Common:GhostStateDetected or another text that has a second wording, on a portal whose page settings carry an active recovery key
 - **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
 
 #### Scenario: SDK on a portal without a recovery key
 - **WHEN** the private pages of the SDK are opened on a portal without a recovery key
 - **THEN** the requests, dialogs and texts are those before this change
+
+#### Scenario: Issued file on a pinned device
+- **WHEN** the SDK reads a file whose entry was issued with the recovery key the device pinned
+- **THEN** the file opens, no entry is written for the user, and no notice about returned access is shown
+
+#### Scenario: Issued file on a device without a pin
+- **WHEN** the SDK reads such a file on a device that holds no pin of the recovery key and whose user has no record that names the key
+- **THEN** the file does not open and no dialog about the recovery key is shown
 
 ### Requirement: SDK writes the entry for a trusted recovery key without an interface
 The SDK SHALL take the recovery key from the files settings its private pages are rendered with, SHALL decide trust on the same pin and the same record as the client, and SHALL add the entry for a trusted recovery key on upload, creation and copy. While a changed key waits for the user it SHALL write no entry for that key, until the user accepted the change in the client.

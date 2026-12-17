@@ -780,7 +780,7 @@ scenarios of the main text and adds its own.
 |---|---|
 | The pin of the recovery key is recorded for the user's other devices | The record adds the origin of the trust; "Record older than the device's pin" compares with the last record the device knows instead of the time it last saw its pinned key. Intended: decision of the origin and of the newest record |
 | A changed recovery key is used only after the user confirms it | A record settles a change on another device only with the origin confirmed and when it is not older than the last record the device knows, instead of being written after the device last saw its key. Intended, as above |
-| The recovery private key lives for one operation | Adds "one recovery of one user is one operation". Narrower than the main text: "every buffer of key material it created or got from the crypto library" became "it made", and "erasing is best effort" was dropped. Not intended by any decision; to settle before the archive |
+| The recovery private key lives for one operation | Adds "one recovery of one user is one operation". The delta first narrowed "every buffer of key material it created or got from the crypto library" to "it made" and dropped "erasing is best effort"; both were put back, since the session zeroes the bytes the library returns (`recovery-session.ts`) |
 | The editor and the link visitor page take no part in recovery-key trust | Adds that both do not replace an issued entry and open it by the device's pin only. Intended |
 | Nothing changes on a portal without a recovery key | Adds the one exception, the tab of the organization key for the owner of a self-hosted portal. Intended |
 | Recovery-key change dialog | Settled by a record of a confirmed key only. Intended, as for the record |

@@ -321,7 +321,7 @@ The system SHALL NOT write an entry for a recovery key that differs from the use
 - **THEN** no entry is written for that key until the user confirmed the change on this device
 
 ### Requirement: The recovery private key lives for one operation
-The system SHALL hold no reference to the private half of a recovery key or to its words once the operation that asked for them has ended, and SHALL zero every buffer of key material it made, on success and on failure. One recovery of one user is one operation. Neither SHALL enter the cache of the personal key, a remembered-device record, a passkey record, any storage of the browser, the text of an error or a log. Copies inside the browser engine are out of reach.
+The system SHALL hold no reference to the private half of a recovery key or to its words once the operation that asked for them has ended, and SHALL zero every buffer of key material it created or got from the crypto library, on success or failure. One recovery of one user is one operation. Neither SHALL enter the personal key cache, a remembered-device record, a passkey record, browser storage, an error text or a log. Erasing is best effort: copies inside the browser engine are out of reach.
 
 #### Scenario: Operation ends
 - **WHEN** an operation that derived the recovery key ends, with a result or with an error

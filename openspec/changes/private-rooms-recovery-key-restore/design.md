@@ -767,3 +767,23 @@ administrator from the files settings (decision 12); the wraps and the
 write are per room, one entry per file (decision 11); a member without the
 right to add content writes no entry (decision 7); no socket event about
 returned access (decision 8).
+
+## Comparison with the main requirements (task 7.5)
+
+Compared on 2026-12-17: the eight requirements this change modifies, with
+the text of `openspec/specs/private-rooms/` at this commit. The change
+removes no requirement, and no other open change names any of the eight.
+No scenario of the main text is dropped; every MODIFIED block keeps the
+scenarios of the main text and adds its own.
+
+| Requirement | Difference against the main text |
+|---|---|
+| The pin of the recovery key is recorded for the user's other devices | The record adds the origin of the trust; "Record older than the device's pin" compares with the last record the device knows instead of the time it last saw its pinned key. Intended: decision of the origin and of the newest record |
+| A changed recovery key is used only after the user confirms it | A record settles a change on another device only with the origin confirmed and when it is not older than the last record the device knows, instead of being written after the device last saw its key. Intended, as above |
+| The recovery private key lives for one operation | Adds "one recovery of one user is one operation". Narrower than the main text: "every buffer of key material it created or got from the crypto library" became "it made", and "erasing is best effort" was dropped. Not intended by any decision; to settle before the archive |
+| The editor and the link visitor page take no part in recovery-key trust | Adds that both do not replace an issued entry and open it by the device's pin only. Intended |
+| Nothing changes on a portal without a recovery key | Adds the one exception, the tab of the organization key for the owner of a self-hosted portal. Intended |
+| Recovery-key change dialog | Settled by a record of a confirmed key only. Intended, as for the record |
+| SDK shows nothing about the recovery key | Adds the trust of an issued file to what belongs to the client, and the second wordings to every text that has one (`Common:GhostStateDetected` among them), instead of the texts that name the type of encryption. Intended: group 6 |
+| No administrative recovery endpoints | "Stored for another recipient" became "stored for a user or a link", and a recovery administrator is given the entries of the recovery key; "Recovery requested" no longer says no such route exists. Intended: the routes of group 5 |
+

@@ -54,6 +54,7 @@ import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
 import { toCurrentFile } from "SRC_DIR/helpers/plugins/react/utils";
 
 import ItemTitle from "../../sub-components/ItemTitle";
+import PluginWidgets from "../../sub-components/PluginWidgets";
 import commonStyles from "../../helpers/Common.module.scss";
 
 import Details from "../Details";
@@ -476,6 +477,7 @@ const FilesView = ({
         {...pluginProps}
         {...roomMembersProps}
       />
+      <PluginWidgets selection={selection} view={currentView} />
       <LoaderWrapper
         isLoading={isLoadingSuspense}
         testId="info_panel_files_view_content"

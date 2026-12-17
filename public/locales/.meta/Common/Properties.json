@@ -25,7 +25,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 147,
+      "line_number": 145,
       "context": "</section>\n ) : null}\n \n <section className={styles.infoSection}>\n <Heading level={HeadingLevel.h3} fontSize=\"16px\" isBold>\n {t(\"Common:Properties\")}\n </Heading>\n <div className={styles.infoProperties}>\n {property(\n t(\"Common:ByAuthor\"),\n getAuthorName(row),",
       "module": "/packages/client"
     },

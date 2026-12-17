@@ -37,7 +37,7 @@ import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import { useNavigate, useLocation, Navigate } from "react-router";
 import { TFunction } from "i18next";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { ProfileViewLoader } from "@docspace/shared/skeletons/profile";
 import { Tabs, TTabItem } from "@onlyoffice/apps-ui-kit/components/tabs";
@@ -70,11 +70,13 @@ import AuthorizedApps from "./sub-components/authorized-apps";
 import KeysManagement from "./sub-components/keys-management";
 import useProfileBody from "./useProfileBody";
 import {
-  PLUGIN_TAB_WAIT_MS,
   getPluginTabId,
+  getPluginTabPath,
+  usePluginTabWaitOver,
+} from "SRC_DIR/helpers/plugins/tabs";
+import {
   getProfileBasePath,
   getProfileTabId,
-  getProfileTabPath,
   resolveProfileTab,
 } from "./profileTabs";
 import styles from "./body.module.scss";
@@ -141,20 +143,7 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
   const location = useLocation();
   const tabsRef = useRef<HTMLDivElement>(null);
 
-  // A plugin whose loading never settles keeps the plugins pending for good,
-  // so the wait for a plugin tab that has not registered is bounded.
-  const [isPluginWaitOver, setIsPluginWaitOver] = useState(false);
-
-  useEffect(() => {
-    if (!arePluginsPending) return;
-
-    const timer = setTimeout(
-      () => setIsPluginWaitOver(true),
-      PLUGIN_TAB_WAIT_MS,
-    );
-
-    return () => clearTimeout(timer);
-  }, [arePluginsPending]);
+  const isPluginWaitOver = usePluginTabWaitOver(arePluginsPending);
 
   const checkEmailChangeParam = () => {
     const search = window.location.search;
@@ -282,7 +271,7 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
   );
 
   const onSelect = (e: TTabItem) => {
-    navigate(`${profilePath}/${getProfileTabPath(e.id)}`, {
+    navigate(`${profilePath}/${getPluginTabPath(e.id)}`, {
       state: { disableScrollToTop: true, fromUrl: location?.state?.fromUrl },
     });
 

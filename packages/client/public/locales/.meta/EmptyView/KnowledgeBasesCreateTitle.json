@@ -3,7 +3,7 @@
   "content": "New knowledge base",
   "content_en_sha1_hash": "1759fb219479484a8ad11517cb82cedffb5a35ab",
   "created_at": "2026-11-21T12:43:39.547Z",
-  "updated_at": "2026-11-21T12:44:04.019Z",
+  "updated_at": "2026-12-07T11:41:01.726Z",
   "comment": {
     "text": "Title of the create option on the empty screen of the Knowledge bases list in the AI Chat section, shown above a one-line description; clicking it opens the form that creates a knowledge base. Short label, adjective + noun, no verb, no full stop. Knowledge base = a room of files the assistant searches; the adjective agrees with it. Match Common:CreateKnowledgeBase.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/helpers/aiWorkspace.ts",
-      "line_number": 148,
+      "line_number": 166,
       "context": "return {\n title: t(\"EmptyView:KnowledgeBasesEmptyTitle\"),\n description: t(\"EmptyView:KnowledgeBasesEmptyDescription\"),\n userTitle: t(\"EmptyView:KnowledgeBasesEmptyUserTitle\"),\n userDescription: t(\"EmptyView:KnowledgeBasesEmptyUserDescription\"),\n createTitle: t(\"EmptyView:KnowledgeBasesCreateTitle\"),\n createDescription: t(\"EmptyView:KnowledgeBasesCreateDescription\"),\n };\n default:\n return {\n title: t(\"EmptyView:AgentsEmptyTitle\"),",
       "module": "/packages/client"
     }

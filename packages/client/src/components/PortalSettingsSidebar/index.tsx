@@ -77,6 +77,7 @@ import {
 } from "SRC_DIR/pages/PortalSettings/utils";
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
 import { Section } from "SRC_DIR/helpers/plugins/enums";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 type PortalSettingsSidebarProps = {
   isNotPaidPeriod: boolean;
@@ -164,7 +165,7 @@ const PortalSettingsSidebar = ({
   };
 
   const activeId = React.useMemo(() => {
-    const { pathname } = location;
+    const pathname = stripPluginPath(location.pathname);
     if (pathname.includes("customization")) return "0";
     if (pathname.includes("security")) return "1";
     if (pathname.includes("restore")) return "3";

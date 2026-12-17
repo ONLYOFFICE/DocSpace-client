@@ -84,6 +84,8 @@ export const messageActions = ({
   updateArticleWidgetItem,
   updateProfileTabItems,
   updateProfileFieldItems,
+  updateInfoPanelWidgetItems,
+  updateSettingsTabItems,
   updateFileItems,
   updateCreateDialogProps,
   updatePlugin,
@@ -282,6 +284,14 @@ export const messageActions = ({
         updateProfileFieldItems?.(pluginName);
 
         break;
+      case PluginActions.updateInfoPanelWidgetItems:
+        updateInfoPanelWidgetItems?.(pluginName);
+
+        break;
+      case PluginActions.updateSettingsTabItems:
+        updateSettingsTabItems?.(pluginName);
+
+        break;
       case PluginActions.updateFileItems:
         updateFileItems?.(pluginName);
 
@@ -344,6 +354,7 @@ export const messageActions = ({
             break;
           case InfoPanelView.infoDetails:
           case InfoPanelView.infoHistory:
+          case InfoPanelView.infoMetadata:
             setView(message.infoPanelTab);
             break;
           default:

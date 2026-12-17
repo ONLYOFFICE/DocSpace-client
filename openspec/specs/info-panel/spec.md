@@ -9,9 +9,9 @@ tab of files, folders and rooms.
 
 Server counterpart: none; the panel shows what the item lists already carry. The contents of the other tabs belong
 to their own capabilities: Share (`shared-links`, `file-sharing`), the room's members (`room-role-permissions`,
-`invitations`), History (`history-and-audit`), Metadata (`metadata`), plugin tabs (`plugins`), the Accounts views
-(`people-and-groups`). The tabs and views of AI agents, knowledge
-bases and skill sets are specified by the change `ai-chat-agents-design`; private rooms by
+`invitations`), History (`history-and-audit`), Metadata (`metadata`), plugin tabs and widgets (`plugins`), the
+Accounts views (`people-and-groups`). The tabs and views of AI agents, knowledge bases and skill sets are specified by
+the change `ai-chat-agents-design`; private rooms by
 `private-rooms/room-membership`.
 
 Implementation: `packages/client/src/pages/Home/InfoPanel` (Header, Body, views/Details), the tab rules in

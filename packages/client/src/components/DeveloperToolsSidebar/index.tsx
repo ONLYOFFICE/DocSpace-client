@@ -70,6 +70,7 @@ import { getCatalogIconUrlByType } from "@docspace/shared/utils/catalogIconHelpe
 import { canOpenDocsConnect } from "@docspace/shared/utils/devToolsAccess";
 
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
+import { Section } from "SRC_DIR/helpers/plugins/enums";
 
 type DeveloperToolsSidebarProps = {
   identityServerEnabled: boolean;
@@ -171,7 +172,12 @@ const DeveloperToolsSidebar = ({
   }, [t, navigate, visibleItems]);
 
   return (
-    <AppsSidebar groups={groups} activeId={activeId} variant="secondary" />
+    <AppsSidebar
+      groups={groups}
+      activeId={activeId}
+      variant="secondary"
+      pluginSection={Section.DeveloperTools}
+    />
   );
 };
 

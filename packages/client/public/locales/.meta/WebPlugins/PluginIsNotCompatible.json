@@ -3,7 +3,7 @@
   "content": "The plugin SDK version doesn’t match the {{organizationName}} {{productName}} version. Please update to a compatible version.",
   "content_en_sha1_hash": "5db0c3cddcf79db6e5fd973b5b0020934208a0f2",
   "created_at": "2026-08-13T22:44:28.592Z",
-  "updated_at": "2026-12-02T16:00:45.634Z",
+  "updated_at": "2026-12-07T11:41:02.164Z",
   "comment": {
     "text": "Error toast and tooltip message appearing when the plugin SDK version is incompatible with the current product version. Includes {{organizationName}} and {{productName}} variables.",
     "is_auto": true,
@@ -19,8 +19,8 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/cells.tsx",
-      "line_number": 134,
-      "context": "return (\n <div\n className={styles.note}\n data-tooltip-id=\"system-tooltip\"\n data-tooltip-content={t(\"PluginIsNotCompatible\", {\n organizationName: getBrandName(\"OrganizationName\"),\n productName: getBrandName(\"ProductName\"),\n })}\n data-tooltip-place=\"bottom\"\n data-testid={`plugin_incompatible_${row.name}_icon`}",
+      "line_number": 173,
+      "context": "if (row.compatible) return null;\n \n return (\n <NoteIcon\n className={styles.note}\n text={t(\"PluginIsNotCompatible\", {\n organizationName: getBrandName(\"OrganizationName\"),\n productName: getBrandName(\"ProductName\"),\n })}\n testId={`plugin_incompatible_${row.name}_icon`}\n />",
       "module": "/packages/client"
     }
   ],

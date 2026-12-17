@@ -49,7 +49,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 133,
+      "line_number": 131,
       "context": "/>\n \n {row.description ? (\n <section className={styles.infoSection}>\n <Heading level={HeadingLevel.h3} fontSize=\"16px\" isBold>\n {t(\"Common:DescriptionLabel\")}\n </Heading>\n <Text\n fontSize=\"13px\"\n lineHeight=\"20px\"\n dataTestId=\"plugin_info_description\"",
       "module": "/packages/client"
     },

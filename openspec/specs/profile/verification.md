@@ -20,11 +20,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | **Tabs of the profile** | | |
 | Tab list; Authorized apps with an identity server | `body/index.tsx:205-260` | CODE-ONLY |
-| Tab opened from the address; first tab for a missing portal tab | `body/__tests__/profileTabs.test.ts:47, 89, 100, 107` | UNIT-CONFIRMED |
+| Tab opened from the address; first tab for a missing portal tab | `body/__tests__/profileTabs.test.ts:49, 91, 102, 109` | UNIT-CONFIRMED |
 | Interface theme, file management, notifications and authorized apps tabs open | `profile.spec.ts:194, 303, 321, 373, 397` | E2E-CONFIRMED |
 | **Tabs added by plugins** | | |
-| After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:241, 250`; `body/__tests__/profileTabs.test.ts:55` | UNIT-CONFIRMED |
-| Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:257, 264, 284`; `body/__tests__/profileTabs.test.ts:114` | UNIT-CONFIRMED |
+| After the portal's tabs, kept apart from a same-named portal tab | `body/__tests__/ProfileTabs.test.tsx:241, 250`; `body/__tests__/profileTabs.test.ts:57` | UNIT-CONFIRMED |
+| Skeleton while loading, bounded wait, unknown plugin tab to Login | `body/__tests__/ProfileTabs.test.tsx:257, 264, 284`; `body/__tests__/profileTabs.test.ts:116` | UNIT-CONFIRMED |
 | **The profile block** | | |
 | Photo, name, email, password, type, language | `profile.spec.ts:70` | E2E-CONFIRMED |
 | Edit buttons only without SSO or LDAP; marks with tooltips; no photo editing for LDAP | `sub/main-profile/index.tsx:395-579` | CODE-ONLY |
@@ -60,9 +60,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Current session marked, others closable | `sub/login/active-session/SessionsTable/TableView/sessionsColumns.tsx:62-99` | CODE-ONLY |
 | Close one, close all but this, close all with a password change | `sub/login/active-session/index.js:81-124`; `dialogs/LogoutAllSessionDialog/index.js:50-93` | CODE-ONLY |
 | **Interface theme** | | |
-| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:80-166` | CODE-ONLY |
+| Light, dark, system; desktop label in the desktop app; saved at once | `sub/interface-theme/index.tsx:89-192` | CODE-ONLY |
 | Dark theme applied | `profile.spec.ts:337` | E2E-CONFIRMED |
-| Theme on the server | `server`, "Theme of an account" | SERVER-SPEC |
+| Plugin theme offered with a preview, saved with its base | `plugins/theme.spec.ts:160, 194` | E2E-CONFIRMED |
+| Light, dark or system clears the plugin theme | `sub/interface-theme/index.tsx:112-124` | CODE-ONLY |
+| The account keeps its plugin theme when its profile, language or type is saved | `packages/client/src/store/contacts/__tests__/TargetUserStore.theme.test.ts:81, 93`; `packages/client/src/store/contacts/__tests__/UsersStore.theme.test.ts:100` | UNIT-CONFIRMED |
+| Theme on the server | `server`, "Theme of an account"; "Plugin theme of an account" | SERVER-SPEC |
 
 ## Left out of the spec
 

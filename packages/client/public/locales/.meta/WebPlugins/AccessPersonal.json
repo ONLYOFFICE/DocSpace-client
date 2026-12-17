@@ -3,7 +3,7 @@
   "content": "Personal",
   "content_en_sha1_hash": "40f07323796692b042288d1472a4fbaa735ffec7",
   "created_at": "2026-12-01T13:53:56.959Z",
-  "updated_at": "2026-12-07T07:47:33.774Z",
+  "updated_at": "2026-12-07T11:41:02.167Z",
   "comment": {
     "text": "Short value for who can use a plugin, on the Plugin SDK page of Developer Tools: a radio option label in the Upload plugin dialog and the value of the Access column and of the plugin information dialog. Adjective meaning the plugin is for the uploading user only; the pair of AccessWorkspace.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 159,
+      "line_number": 157,
       "context": ")}\n {property(\n t(\"PluginAccess\"),\n row.owner === \"workspace\"\n ? t(\"AccessWorkspace\")\n : t(\"AccessPersonal\"),\n \"plugin_info_access\",\n )}\n {row.scopes.length\n ? property(\n t(\"PluginScopes\"),",
       "module": "/packages/client"
     },

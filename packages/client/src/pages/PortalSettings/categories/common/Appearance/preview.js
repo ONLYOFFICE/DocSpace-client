@@ -45,6 +45,7 @@ import classnames from "classnames";
 import { isMobile, isTablet } from "@docspace/shared/utils";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { useInterfaceDirection } from "@onlyoffice/apps-ui-kit/context/InterfaceDirectionContext";
+import { paintPreviewVars } from "SRC_DIR/helpers/plugins/theme";
 import previewStyles from "./StyledPreview.module.scss";
 
 const buildPreviewVars = (themePreview, colorPreview, isViewTablet) => {
@@ -99,6 +100,7 @@ const Preview = (props) => {
     withTileActions = true,
     floatingButtonClass,
     colorCheckImg,
+    palette,
   } = props;
   const { isRTL } = useInterfaceDirection();
   const [colorPreview, setColorPreview] = useState(previewAccent);
@@ -132,7 +134,12 @@ const Preview = (props) => {
   return isSmallWindow || isMobile() ? (
     <div
       className={previewStyles.styledMobilePreview}
-      style={buildPreviewVars(themePreview, colorPreview)}
+      style={paintPreviewVars(
+        (accent) => buildPreviewVars(themePreview, accent),
+        themePreview,
+        colorPreview,
+        palette,
+      )}
     >
       <div className="preview_mobile-header">
         <RectangleSkeleton
@@ -251,7 +258,12 @@ const Preview = (props) => {
         [previewStyles.withBorder]: withBorder,
         [previewStyles.rtl]: isRTL,
       })}
-      style={buildPreviewVars(themePreview, colorPreview, isViewTablet)}
+      style={paintPreviewVars(
+        (accent) => buildPreviewVars(themePreview, accent, isViewTablet),
+        themePreview,
+        colorPreview,
+        palette,
+      )}
     >
       <div className="menu border-color">
         {!isViewTablet ? (

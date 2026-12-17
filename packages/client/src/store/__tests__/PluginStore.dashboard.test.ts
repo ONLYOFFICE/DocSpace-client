@@ -135,6 +135,21 @@ describe("PluginStore Home page card", () => {
 
     expect(cards).toEqual([{ description: "Pipeline" }, undefined]);
   });
+
+  it("takes the plugin description for a Developer Tools card that has none", () => {
+    const store = createStore([
+      plugin("crm", {
+        navigation: [
+          { key: "deals", label: "Deals", icon: "deals.svg", developerToolsCard: {} },
+          { key: "logs", label: "Logs", icon: "logs.svg", developerToolsCard: { description: "Requests" } },
+        ],
+      }),
+    ]);
+
+    const cards = store.articleNavigationItemsList?.map(({ value }) => value.developerToolsCard);
+
+    expect(cards).toEqual([{ description: "crm description" }, { description: "Requests" }]);
+  });
 });
 
 describe("PluginStore Home page widgets", () => {

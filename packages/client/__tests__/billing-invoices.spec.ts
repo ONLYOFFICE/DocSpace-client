@@ -153,7 +153,7 @@ test.describe("Billing invoices", () => {
     await page.clock.setSystemTime(PAID_NOW);
   });
 
-  test("lists the completed top-ups of the last four weeks with their type and invoice", async ({
+  test("lists the completed top-ups of the last six months with their type and invoice", async ({
     page,
     baseUrl,
     mockRequest,
@@ -174,12 +174,12 @@ test.describe("Billing invoices", () => {
     await expect(page.getByText("Automatic", { exact: true })).toHaveCount(1);
     await expect(invoiceLinks(page)).toHaveCount(3);
 
-    // The default filter: every completed top-up of the last four weeks.
+    // The default filter: every completed top-up of the last six months.
     await expect(initiatorCombobox(page)).toContainText("All top-ups");
     await expect(clearFilter(page)).toHaveCount(0);
     await expect.poll(() => queries.length).toBe(1);
     expect(queries[0].get("status")).toBe("Completed");
-    expect(queries[0].get("startDate")).toBe("2025-11-12T00:00:00");
+    expect(queries[0].get("startDate")).toBe("2025-06-10T00:00:00");
     expect(queries[0].get("endDate")).toBe("2025-12-10T23:59:59");
     expect(queries[0].get("initiator")).toBeNull();
     expect(queries[0].get("offset")).toBe("0");

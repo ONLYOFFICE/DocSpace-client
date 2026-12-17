@@ -2,6 +2,7 @@
 
 
 .main {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -47,7 +48,9 @@
 }
 
 .featured {
-    grid-column: span 2;
+    @container (min-width: 516px) {
+        grid-column: span 2;
+    }
 
     @include mixins.mobile {
         grid-column: auto;
@@ -68,7 +71,14 @@
     align-items: center;
     justify-content: center;
 
-    svg path {
+    svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+    }
+
+    svg path,
+    svg circle {
         fill: currentColor;
     }
 }

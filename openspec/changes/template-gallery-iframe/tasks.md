@@ -136,6 +136,9 @@
 - Ship with the server change `template-gallery-file-url` and the buildtools `files:oform:trustedUrl`; rename the
   `formId` argument of `createFile` in the Embed SDK (`docspace-sdk-js`) and its documentation to `formUrl`.
 - On a portal that serves the CSP header (Docker or a stand) with the buildtools branch, check that
-  `templates.onlyoffice.com` is under `frame-src` and the gallery frame loads.
+  `templates.onlyoffice.com` is under `frame-src` and the gallery frame loads. Checked without nginx on a local
+  portal (2026-12-17): `GET api/2.0/security/csp` lists the host under `frame-src`; that directive, applied to the
+  page, lets the frame load and post `ready`, and without the host the frame is blocked and the network error screen
+  shows. The header nginx sends is still to be seen.
 - Check DocSpace opened inside ONLYOFFICE Desktop: a pick must create the file in the portal, not open a Desktop tab.
 - Archive the change after review; the archive replaces the template-gallery requirements in the main spec.

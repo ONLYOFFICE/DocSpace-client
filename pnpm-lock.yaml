@@ -3711,7 +3711,7 @@ packages:
         optional: true
 
   '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz':
-    resolution: {integrity: sha512-xKdzDxyrbq3I7FwCUcP9sBeUwaKz4ktW5uqya5DzNZu3s3Zo8dxZE+XuZI8V+i+gH17zohinw+Ph7uOVeaAFhw==, tarball: file:onlyoffice-apps-ui-kit.tgz}
+    resolution: {integrity: sha512-bltZwa9KOyavt4dY/PIC0N9J6X/k80v4iPpCOJTthQCnv9jK6LpZTBgqtlkeVsMq5t9pYIeEnf3gtb06BxwsaA==, tarball: file:onlyoffice-apps-ui-kit.tgz}
     version: 4.1.0
     engines: {node: '>=22'}
     peerDependencies:

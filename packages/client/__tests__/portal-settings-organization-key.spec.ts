@@ -286,7 +286,7 @@ test.describe("Organization key tab", () => {
     );
     handle.current!.setCaller(ADMIN_ID);
     expect(handle.current!.getAdminAnnouncements()).toEqual([
-      [OWNER_ID, ADMIN_ID],
+      [OWNER_ID, ALICE_ID, ADMIN_ID],
     ]);
 
     wsMock.emitSocketEvent("s:change-recovery-key-admins");

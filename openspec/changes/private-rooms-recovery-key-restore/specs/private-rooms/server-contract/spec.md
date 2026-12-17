@@ -23,7 +23,11 @@ The server SHALL keep for a self-hosted portal with an active recovery key a lis
 
 #### Scenario: A change of the list is announced
 - **WHEN** the portal owner writes a list that differs from the stored one
-- **THEN** the server sends `s:change-recovery-key-admins`, without a value, to the portal owner and to each user the list gained or lost, and the same list written again sends nothing
+- **THEN** the server sends `s:change-recovery-key-admins`, without a value, to the portal owner and to every user of the new and of the former list, and the same list written again sends nothing
+
+#### Scenario: A list cut down is announced
+- **WHEN** the stored list loses an administrator who was disabled, or one who was demoted when the list is next read
+- **THEN** the server sends `s:change-recovery-key-admins` to the portal owner and to every user of the former list
 
 #### Scenario: Administrator demoted or disabled
 - **WHEN** a listed administrator is demoted or disabled and then calls a route of a recovery administrator

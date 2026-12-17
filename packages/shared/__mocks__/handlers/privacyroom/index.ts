@@ -631,6 +631,11 @@ export const recoveryKeyHandlers = (
   const isPortalOwner = () =>
     caller !== null && ownerId !== null && caller.toLowerCase() === ownerId.toLowerCase();
   const adminAnnouncements: string[][] = [];
+  // RecoveryKeyManager.AnnounceAdminsAsync (../server at 644128ad00): the owner and the former list, each id once.
+  const announceAdmins = (ids: string[]) => {
+    const all = [(ownerId ?? EMPTY_GUID).toLowerCase(), ...ids];
+    adminAnnouncements.push(all.filter((id, i) => all.indexOf(id) === i));
+  };
   // RecoveryKeyManager.ActiveAdminsAsync and RecoveryAdmins.Current (../server at 7977c80764).
   const isActiveAdmin = (id: string) => docSpaceAdmins.has(id) && !inactiveUsers.has(id);
   const currentAdmins = () => recoveryAdmins.filter(isActiveAdmin);
@@ -671,10 +676,12 @@ export const recoveryKeyHandlers = (
       setInactiveUsers: (userIds) => {
         inactiveUsers.clear();
         for (const id of userIds) inactiveUsers.add(id.toLowerCase());
-        // PrivateRoomAccountHelper -> RecoveryKeyManager.DropAdminAsync (../server at 7977c80764).
-        const kept = recoveryAdmins.filter((id) => !inactiveUsers.has(id));
+        // PrivateRoomAccountHelper -> RecoveryKeyManager.DropAdminAsync (../server at 644128ad00).
+        const former = recoveryAdmins.slice();
+        const kept = former.filter((id) => !inactiveUsers.has(id));
         recoveryAdmins.length = 0;
         recoveryAdmins.push(...kept);
+        if (kept.length !== former.length) announceAdmins(former);
       },
       setPrivateRoomsApp: (on) => {
         privateRoomsApp = on;
@@ -889,7 +896,9 @@ export const recoveryKeyHandlers = (
      * owner and the listed, then 404 without an active key; otherwise
      * RecoveryKeyAdminsDto { ownerId, userIds } of the listed who are active
      * DocSpace admins, and since 7977c80764 the stored list is cut down to
-     * them, so a demoted administrator promoted again is not listed.
+     * them, so a demoted administrator promoted again is not listed; a
+     * list cut down so announces `s:change-recovery-key-admins` to the owner
+     * and the former list (PruneAdminsAsync, ../server at 644128ad00).
      */
     http.get(`${url}/admins`, () => {
       requests.push({ method: "GET", url: `${url}/admins` });
@@ -900,8 +909,12 @@ export const recoveryKeyHandlers = (
         return errorResponse(404, "The portal has no recovery key");
       }
       const current = currentAdmins();
-      recoveryAdmins.length = 0;
-      recoveryAdmins.push(...current);
+      if (current.length !== recoveryAdmins.length) {
+        const former = recoveryAdmins.slice();
+        recoveryAdmins.length = 0;
+        recoveryAdmins.push(...current);
+        announceAdmins(former);
+      }
       return okResponse(adminsDto());
     }),
 
@@ -916,8 +929,8 @@ export const recoveryKeyHandlers = (
      * otherwise the list is replaced, a repeated id and the owner left out,
      * and answered as by the read. The list is kept on every refusal. A list
      * that differs from the stored one as a set announces
-     * `s:change-recovery-key-admins` to the owner and to each id gained or
-     * lost (../server at 9b9177d862); the same list sends nothing. The
+     * `s:change-recovery-key-admins` to the owner, the new and the former
+     * list (../server at 644128ad00); the same list sends nothing. The
      * messages are the mock's.
      */
     http.put(`${url}/admins`, async ({ request }) => {
@@ -946,13 +959,12 @@ export const recoveryKeyHandlers = (
         if (!isActiveAdmin(id)) return refusedIds();
         if (next.indexOf(id) === -1) next.push(id);
       }
-      const gained = next.filter((id) => recoveryAdmins.indexOf(id) === -1);
-      const lost = recoveryAdmins.filter((id) => next.indexOf(id) === -1);
+      const former = recoveryAdmins.slice();
+      const changed =
+        next.some((id) => former.indexOf(id) === -1) || former.some((id) => next.indexOf(id) === -1);
       recoveryAdmins.length = 0;
       recoveryAdmins.push(...next);
-      if (gained.length > 0 || lost.length > 0) {
-        adminAnnouncements.push([(ownerId ?? EMPTY_GUID).toLowerCase(), ...gained, ...lost]);
-      }
+      if (changed) announceAdmins([...next, ...former]);
       return okResponse(adminsDto());
     }),
 

@@ -1265,7 +1265,7 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
   });
 });
 
-describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862)", () => {
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862, 644128ad00)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const URL = `${KEY_URL}/admins`;
   const OWNER = "user";
@@ -1362,11 +1362,15 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([]);
     recoveryHandle.current!.setInactiveUsers([]);
     expect((await read()).body.response?.userIds).toEqual([]);
-    // Neither change announces anything.
-    expect(recoveryHandle.current!.getAdminAnnouncements()).toHaveLength(1);
+    // Each cut is announced to the owner and the former list (PruneAdminsAsync, DropAdminAsync, ../server at 644128ad00).
+    expect(recoveryHandle.current!.getAdminAnnouncements()).toEqual([
+      [OWNER, ADMIN, OTHER_ADMIN],
+      [OWNER, ADMIN, OTHER_ADMIN],
+      [OWNER, OTHER_ADMIN],
+    ]);
   });
 
-  it("A change of the list is announced (RecoveryKeyManager.SetAdminsAsync, AnnounceAdminsAsync)", async () => {
+  it("A change of the list is announced (RecoveryKeyManager.SetAdminsAsync, AnnounceAdminsAsync, ../server at 644128ad00)", async () => {
     await withKey();
 
     await write([ADMIN]);

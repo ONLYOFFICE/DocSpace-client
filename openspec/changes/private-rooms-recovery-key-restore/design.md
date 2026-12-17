@@ -801,3 +801,48 @@ recovery key, no spec edited and no screenshot regenerated:
   `__tests__/e2e/private`: 57 passed, 7 skipped by the specs themselves.
   `tests-dev` of the SDK runs out of the Node heap while it builds Next.js
   in the container on this machine, so the image was used instead.
+
+## Stand runs (tasks 7.2 and 7.4)
+
+Run on 2026-12-17 on the joint stand: the client of this branch at
+`4f70ba01002` (dev servers), the server at `644128ad00`, Document Server
+10.0.5.14 with the encryption library. One portal, with an active recovery
+key made in the settings page for this run; the owner and one user, each
+with a personal key.
+
+Recovery of one user, files of a text kind:
+
+- the owner made a private room and uploaded two files; the coverage
+  answered 3 files, 0 uncovered; the owner invited the user as Viewer, and
+  `privacyroom/{roomId}/access/missing` answered an empty list;
+- the user unlocked, saw the names, the notice of the first sight and the
+  question for the existing files, and allowed it; the decrypted download
+  had the length of the plain text;
+- the user reset the key and made a new one; the room showed the names
+  undecrypted and the notice that an administrator has to return access;
+- the owner ran Restore access from the list of members, compared the
+  fingerprint and typed the 24 words: "Files returned: 2 of 2". No storage
+  of the origin (local, session, IndexedDB) held a word afterwards;
+- the user unlocked with the new key and saw both names; the notice was
+  gone.
+
+Editor (task 7.4, first part):
+
+- the owner created a document in the room, typed a line and saved it;
+  the coverage stayed full (5 of 5);
+- the user, made Editor, reset the key again and was recovered: "Files
+  returned: 3 of 3";
+- the user opened the document straight in the editor on the device that
+  holds the pin: the owner's line was there, the editor showed nothing about
+  the recovery key; a second line was typed and saved ("All changes saved"),
+  and the document opened again with both lines. The editor sent no write
+  to the server, only reads of `privacyroom/keys`;
+- with the pin record of the recovery key removed from the device store,
+  the same document did not open: the editor refused the issued entry with
+  `OrganizationKeyNotTrustedError` and showed its generic error page. The
+  record was put back afterwards.
+
+Not run yet: the released client (`release/v4.1.0`) against the server
+branch, as the stand serves the client of this branch, and every step on a
+portal without a recovery key, as no route removes a key and the stand has
+one portal.

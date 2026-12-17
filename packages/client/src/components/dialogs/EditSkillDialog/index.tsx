@@ -129,6 +129,10 @@ const EditSkillDialog = ({
   // The frontmatter the dialog does not edit (`license`, `allowed-tools`,
   // ...): written back as the file had it.
   const extraRef = React.useRef<string | undefined>(undefined);
+  // The name the file calls its skill by. A file brought from elsewhere can
+  // carry one its title does not spell (`SKILL.md` named `pdf-tools`), and
+  // the chat calls the skill by it: it is kept until the user renames the skill.
+  const [savedName, setSavedName] = React.useState("");
 
   React.useEffect(() => {
     if (!file) return undefined;
@@ -138,6 +142,7 @@ const EditSkillDialog = ({
         if (cancelled) return;
         const skill = parseSkillFile(text);
         extraRef.current = skill.extra;
+        setSavedName(skill.name);
         setDescription(skill.description);
         setBody(skill.body);
         setIsLoading(false);
@@ -216,7 +221,8 @@ const EditSkillDialog = ({
       </ModalDialog>
     );
 
-  const skillName = toSkillName(name);
+  const isRenamed = !file || name.trim() !== titleOf(file);
+  const skillName = isRenamed ? toSkillName(name) : savedName || toSkillName(name);
   const isValidName = skillName !== "";
   const canSave = !isLoading && !isFailed && isValidName && description.trim() !== "" && !isSaving;
 
@@ -295,6 +301,7 @@ const EditSkillDialog = ({
         ) : (
           <SkillForm
             name={name}
+            skillName={skillName}
             onNameChange={(value) => {
               setName(value);
               setIsNameChanged(true);

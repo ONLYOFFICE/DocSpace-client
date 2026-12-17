@@ -117,6 +117,40 @@ describe("EditSkillDialog", () => {
     expect(forgetSkill).toHaveBeenCalledWith(7);
   });
 
+  it("keeps the name the file gives its skill when its title spells another", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, text: async () => '---\nname: pdf-tools\ndescription: Works with PDF\n---\n\n# Steps\n' })),
+    );
+    render(
+      <EditSkillDialog file={{ id: 8, title: "SKILL.md", viewUrl: "/view/8" } as never} onClose={onClose} refreshFiles={refreshFiles} />,
+    );
+    const editor = await screen.findByTestId("editor");
+    expect(screen.getByTestId("edit-skill-command").textContent).toContain("/pdf-tools");
+    fireEvent.change(editor, { target: { value: "# New steps" } });
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(await sentText()).toContain('name: "pdf-tools"');
+    expect(api.updateFile).not.toHaveBeenCalled();
+  });
+
+  it("names the skill by its new title once the user renames it", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, text: async () => '---\nname: pdf-tools\ndescription: Works with PDF\n---\n\n# Steps\n' })),
+    );
+    render(
+      <EditSkillDialog file={{ id: 8, title: "SKILL.md", viewUrl: "/view/8" } as never} onClose={onClose} refreshFiles={refreshFiles} />,
+    );
+    await screen.findByTestId("editor");
+    fireEvent.change(screen.getByTestId("edit-skill-name"), { target: { value: "PDF review" } });
+    expect(screen.getByTestId("edit-skill-command").textContent).toContain("/pdf-review");
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(await sentText()).toContain('name: "pdf-review"');
+    expect(api.updateFile).toHaveBeenCalledWith(8, "PDF review.md");
+  });
+
   it("renames the file and the command with the name", async () => {
     await open();
     fireEvent.change(screen.getByTestId("edit-skill-name"), { target: { value: "Risk review" } });

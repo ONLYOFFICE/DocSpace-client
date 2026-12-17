@@ -38,6 +38,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { getAiProjectSkills } from "@docspace/shared/api/ai/projects";
 import { getFolder } from "@docspace/shared/api/files";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import type { TFile } from "@docspace/shared/api/files/types";
@@ -76,6 +77,8 @@ const isSkillTitle = (title: string) =>
  * The skills of a skill set selected in the list: each by its icon, its name
  * and the command that calls it in the chat. They are the Markdown files of the
  * room, read when the set is selected and again when their number changes.
+ * The command is the name the file gives its skill, as the room's catalogue
+ * lists it; without the catalogue (AI is off) the title spells it.
  * A click on a skill opens its instructions to read.
  */
 export const SkillSetInfo = ({ selection, onOpenSkill }: SkillSetInfoProps) => {
@@ -90,11 +93,27 @@ export const SkillSetInfo = ({ selection, onOpenSkill }: SkillSetInfoProps) => {
   const filesCount = isSkillSet ? room.filesCount : null;
 
   const [skills, setSkills] = React.useState<TFile[]>([]);
+  // The skills' names by file id, as the catalogue of the room gives them.
+  const [names, setNames] = React.useState<Record<string, string>>({});
 
   React.useEffect(() => {
     setSkills([]);
+    setNames({});
     if (id === null) return undefined;
     let cancelled = false;
+    getAiProjectSkills(id)
+      .then((rooms) => {
+        if (cancelled) return;
+        setNames(
+          Object.fromEntries(
+            rooms.flatMap((item) =>
+              item.skills.map((skill) => [String(skill.id), skill.name]),
+            ),
+          ),
+        );
+      })
+      // Without the catalogue the titles name the skills.
+      .catch(() => undefined);
     getFolder(id, FilesFilter.getDefault({ pageCount: SKILLS_LIMIT }))
       .then(({ files }) => {
         if (cancelled) return;
@@ -136,7 +155,9 @@ export const SkillSetInfo = ({ selection, onOpenSkill }: SkillSetInfoProps) => {
                 lineHeight="16px"
                 className={styles.command}
               >
-                {toSkillCommand(getSkillNameByTitle(skill.title))}
+                {toSkillCommand(
+                  names[String(skill.id)] || getSkillNameByTitle(skill.title),
+                )}
               </Text>
             </button>
           </li>

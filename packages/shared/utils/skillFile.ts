@@ -61,7 +61,8 @@ export type TSkillFile = {
   extra?: string;
 };
 
-const NAME_CHAR = /[\p{L}\p{N}]/u;
+// The characters `SkillFrontmatter.NameRegex` of the Files service takes.
+const NAME_CHAR = /[\p{Ll}\p{Lo}\p{Nd}]/u;
 
 /** Lower-cased, every run of other characters folded into one hyphen, as the AI service names a skill. */
 export const toSkillName = (title: string): string => {

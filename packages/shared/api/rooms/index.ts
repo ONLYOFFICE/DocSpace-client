@@ -733,14 +733,20 @@ export function getKnowledgeBaseCreatingStatus(id?: string) {
 
 // The newest websites of a knowledge base (a Knowledge room), the last added
 // first, up to the 100 the server gives on one page.
-export function getKnowledgeWebsites(roomId: number | string) {
+export async function getKnowledgeWebsites(roomId: number | string) {
   const options: TReqOption & AxiosRequestConfig = {
     method: "get",
     url: `/files/rooms/${roomId}/websites`,
     skipForbidden: true,
   };
 
-  return request(options) as Promise<TKnowledgeWebsite[]>;
+  // The answer carries a total, so the client gives it as a page of items.
+  const { items } = (await request(options)) as {
+    total: number;
+    items: TKnowledgeWebsite[];
+  };
+
+  return items;
 }
 
 // Adds the address of a public web page to a knowledge base (a Knowledge

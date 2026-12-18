@@ -60,6 +60,7 @@ import { getFilesSettings } from "../../files/filesSettings";
 import { BASE_URL, API_PREFIX } from "../../../e2e/utils";
 import {
   encryptedFilesHandlers,
+  roomsOfPort,
   type EncryptedFilesHandlerHandle,
 } from "../../files/encryptedFiles";
 
@@ -2091,4 +2092,323 @@ describe("privacyroom mock - the key and the list by a recovery administrator, w
     expect(await writeList([ADMIN, OUTSIDER], recoveryPasswordHashOf(ADMIN))).toBe(200);
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN, OUTSIDER]);
   });
+});
+
+describe("privacyroom mock - the private rooms of the portal for a recovery administrator (GetRecoveryKeyRooms, AddRecoveryRoomMember, SetRecoveryRoomOwner, shapes at ../server 640ec3d804; the logic by the server delta until its group 5)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const ROOMS_URL = `${KEY_URL}/rooms`;
+  const CAROL = "c4c4c4c4-0000-4000-8000-000000000001";
+  const DAVE = "d4d4d4d4-0000-4000-8000-000000000002";
+  const OUTSIDER = "a0a0a0a0-0000-4000-8000-000000000009";
+  const RECOVERY_ID = () => recoveryHandle.current!.getRecoveryKey()!.id;
+  type Room = Record<string, unknown> & { roomId: number };
+  type Page = { total: number; hasMore: boolean; verifiedOn?: string; rooms: Room[] };
+  const listRooms = async (query = "", headers: Record<string, string> = {}) => {
+    const res = await fetch(`${ROOMS_URL}${query}`, { headers });
+    return {
+      status: res.status,
+      body: (await res.json()) as { response?: Page; error?: { message: string; type?: string } },
+    };
+  };
+  const put = async (path: string, body: unknown, headers: Record<string, string> = {}) => {
+    const res = await fetch(`${ROOMS_URL}/${FILES_ROOM_ID}/${path}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as {
+        response?: Record<string, unknown>;
+        error?: { message: string; type?: string };
+      },
+    };
+  };
+  const addMember = (userId: string, access = 11, headers?: Record<string, string>) =>
+    put("members", { userId, access }, headers);
+  const assignOwner = (userId: string, headers?: Record<string, string>) =>
+    put("owner", { userId }, headers);
+  const thisRoom = async () =>
+    (await listRooms()).body.response!.rooms.find((r) => r.roomId === FILES_ROOM_ID)!;
+  const members = () =>
+    roomsOfPort(PORT)
+      .find((r) => r.roomId === FILES_ROOM_ID)!
+      .members()
+      .map((m) => m.userId);
+
+  beforeEach(async () => {
+    await fetch(KEY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
+    });
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setFiles([
+      { id: 721, title: "a.docx", encrypted: true },
+      { id: 722, title: "b.docx", encrypted: true },
+    ]);
+    filesHandle.current!.setFileKeys(721, [
+      { userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "w" },
+      { userId: RECOVERY_ID(), publicKeyId: RECOVERY_ID(), privateKeyEnc: "r" },
+    ]);
+    filesHandle.current!.setFileKeys(722, [
+      { userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "w" },
+    ]);
+    recoveryHandle.current!.setUserKeys(CAROL, [{ id: "carol-1", publicKey: "pk-carol" }]);
+    recoveryHandle.current!.setUserKeys(BOB, [{ id: `key-${BOB}`, publicKey: `pk-${BOB}` }]);
+  });
+
+  it("Room of an acting owner", async () => {
+    expect(await thisRoom()).toEqual({
+      roomId: FILES_ROOM_ID,
+      title: "Private Room",
+      ownerId: CALLER,
+      ownerDisabled: false,
+      ownerRemoved: false,
+      archived: false,
+      totalFiles: 2,
+      uncoveredFiles: 1,
+    });
+  });
+
+  it("Recovery administrator and the rooms list", async () => {
+    // The exception of the requirement: the room with its owner, marks and counts, and no file, member or entry.
+    expect(Object.keys(await thisRoom()).sort()).toEqual(
+      ["archived", "ownerDisabled", "ownerId", "ownerRemoved", "roomId", "title", "totalFiles", "uncoveredFiles"],
+    );
+  });
+
+  it("Room whose owner was removed", async () => {
+    recoveryHandle.current!.setInactiveUsers([CALLER]);
+    expect((await thisRoom()).ownerDisabled).toBe(true);
+    recoveryHandle.current!.setInactiveUsers([]);
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    expect((await thisRoom()).ownerRemoved).toBe(true);
+  });
+
+  it("Archived room", async () => {
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 90,
+        ownerId: CALLER,
+        currentUserId: CALLER,
+        archived: true,
+        initialFiles: [{ id: 901, title: "old.docx", encrypted: true }],
+      }),
+    );
+
+    const listed = (await listRooms()).body.response!.rooms.find((r) => r.roomId === 90);
+
+    expect(listed?.archived).toBe(true);
+    const res = await fetch(`${ROOMS_URL}/90/members`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: CAROL, access: 11 }),
+    });
+    expect(res.status).toBe(403);
+  });
+
+  it("Pages read one after another", async () => {
+    const seen: number[] = [];
+    let after = 0;
+    for (;;) {
+      const page = (await listRooms(`?afterRoomId=${after}&count=1`)).body.response!;
+      seen.push(...page.rooms.map((r) => r.roomId));
+      if (!page.hasMore) break;
+      after = page.rooms.at(-1)!.roomId;
+    }
+    expect(seen).toEqual(Array.from(new Set(seen)).sort((a, b) => a - b));
+    expect(seen).toContain(FILES_ROOM_ID);
+    expect((await listRooms("?count=0")).status).toBe(400);
+    expect((await listRooms("?count=101")).status).toBe(400);
+  });
+
+  it("Top of the answer", async () => {
+    const first = (await listRooms("?count=1")).body.response!;
+    expect(first).not.toHaveProperty("verifiedOn");
+    expect(first.total).toBe(roomsOfPort(PORT).filter((r) => r.coverage(RECOVERY_ID())).length);
+
+    recoveryHandle.current!.setVerifiedOn("2026-12-18T10:15:00.0000000Z");
+    const second = (await listRooms(`?afterRoomId=${first.rooms[0].roomId}`)).body.response!;
+    expect(second.verifiedOn).toBe("2026-12-18T10:15:00.0000000Z");
+    expect(second.total).toBe(first.total);
+  });
+
+  it("Member added to a room with an acting owner", async () => {
+    const { status, body } = await addMember(CAROL, 11);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({ roomId: FILES_ROOM_ID, userId: CAROL, access: 11 });
+    expect(members()).toContain(CAROL);
+    expect(recoveryHandle.current!.getRoomHistory()).toEqual([
+      { roomId: FILES_ROOM_ID, action: "RoomUserAddedByOrganization", userId: CAROL, by: "user" },
+    ]);
+    expect(recoveryHandle.current!.getEmails().map((e) => e.to)).toEqual([CALLER]);
+    expect(recoveryHandle.current!.getAudit().map((e) => e.action)).toEqual(["RoomUserAddedByOrganization"]);
+  });
+
+  it("Files of the added member", async () => {
+    await addMember(CAROL, 11);
+
+    const res = await fetch(`${KEY_URL}/users/${CAROL}/rooms`);
+    const rooms = ((await res.json()) as { response: { rooms: Array<{ roomId: number; recoverableFiles: number }> } }).response.rooms;
+
+    expect(rooms.find((r) => r.roomId === FILES_ROOM_ID)?.recoverableFiles).toBe(1);
+    expect(
+      filesHandle.current!.getFiles().some((f) => f.fileKeys.some((k) => String(k.userId) === CAROL)),
+    ).toBe(false);
+  });
+
+  it("Guest, group or user without a personal key", async () => {
+    recoveryHandle.current!.setUserKeys(DAVE, [{ id: "dave-1", publicKey: "pk-dave" }]);
+    recoveryHandle.current!.setGuests([DAVE]);
+    expect((await addMember(DAVE)).status).toBe(422);
+    recoveryHandle.current!.setGuests([]);
+    recoveryHandle.current!.setGroups([DAVE]);
+    expect((await addMember(DAVE)).status).toBe(400);
+    recoveryHandle.current!.setGroups([]);
+    recoveryHandle.current!.setInactiveUsers([DAVE]);
+    expect((await addMember(DAVE)).status).toBe(400);
+    recoveryHandle.current!.setInactiveUsers([]);
+    expect((await addMember(OUTSIDER)).status).toBe(403);
+    expect(members()).not.toContain(DAVE);
+    expect(members()).not.toContain(OUTSIDER);
+  });
+
+  it("Role of the owner", async () => {
+    // ReadWrite, the full access of the owner, is no role the room offers to an added member.
+    expect((await addMember(CAROL, 1)).status).toBe(400);
+    expect(members()).not.toContain(CAROL);
+  });
+
+  it("Letter to the owner", async () => {
+    await addMember(CAROL, 11);
+
+    const [email] = recoveryHandle.current!.getEmails();
+    expect(email.roomLink).toContain(String(FILES_ROOM_ID));
+    expect(email.roomLink).not.toContain("Private Room");
+    // The mock keeps no notification settings: the letter goes whatever they are.
+  });
+
+  it("Owner adds a member through this route", async () => {
+    // The caller, the portal owner, is the acting owner of the room.
+    roomsOfPort(PORT).find((r) => r.roomId === FILES_ROOM_ID)!.setOwner("user");
+
+    expect((await addMember(CAROL, 11)).status).toBe(200);
+    expect(recoveryHandle.current!.getEmails()).toEqual([]);
+    expect(recoveryHandle.current!.getRoomHistory()).toHaveLength(1);
+  });
+
+  it("Person who is a member already", async () => {
+    expect((await addMember(BOB)).status).toBe(409);
+    expect(members().filter((id) => id === BOB)).toHaveLength(1);
+  });
+
+  it("Refusals told apart", async () => {
+    recoveryHandle.current!.setUserKeys(DAVE, [{ id: "dave-1", publicKey: "pk-dave" }]);
+    recoveryHandle.current!.setGuests([DAVE]);
+    const guest = await addMember(DAVE);
+    const noKey = await addMember(OUTSIDER);
+    const member = await addMember(BOB);
+
+    expect([guest.status, noKey.status, member.status]).toEqual([422, 403, 409]);
+    expect(noKey.body.error?.type).toBe("ASC.Web.Studio.Core.EncryptionKeyNotSetException");
+    expect((await listRooms()).status).toBe(200);
+  });
+
+  it("Owner assigned", async () => {
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    filesHandle.current!.setFileKeys(721, [
+      { userId: BOB, publicKeyId: `key-${BOB}`, privateKeyEnc: "b" },
+      { userId: RECOVERY_ID(), publicKeyId: RECOVERY_ID(), privateKeyEnc: "r" },
+    ]);
+    recoveryHandle.current!.setDocSpaceAdmin(BOB, true);
+
+    const { status, body } = await assignOwner(BOB);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({ roomId: FILES_ROOM_ID, ownerId: BOB });
+    expect((await thisRoom()).ownerId).toBe(BOB);
+    expect(recoveryHandle.current!.getRoomHistory().map((e) => e.action)).toEqual(["RecoveryKeyRoomOwnerAssigned"]);
+  });
+
+  it("Acting owner", async () => {
+    expect((await assignOwner(BOB)).status).toBe(422);
+    expect((await thisRoom()).ownerId).toBe(CALLER);
+  });
+
+  it("Candidate who is no member", async () => {
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+
+    expect((await assignOwner(CAROL)).status).toBe(400);
+    expect((await thisRoom()).ownerId).toBe(CALLER);
+  });
+
+  it("Candidate without the file keys", async () => {
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    recoveryHandle.current!.setDocSpaceAdmin(BOB, true);
+
+    expect((await assignOwner(BOB)).status).toBe(409);
+    expect((await thisRoom()).ownerId).toBe(CALLER);
+  });
+
+  it("Member without a personal key", async () => {
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    recoveryHandle.current!.setUserKeys(BOB, []);
+
+    const { status, body } = await assignOwner(BOB);
+
+    expect(status).toBe(403);
+    expect(body.error?.type).toBe("ASC.Web.Studio.Core.EncryptionKeyNotSetException");
+    expect((await thisRoom()).ownerId).toBe(CALLER);
+  });
+
+  it("No list of members", () => {
+    // No route of a recovery administrator reads the members of a room (PrivacyRoomController at 640ec3d804).
+    const reads = recoveryKeyHandlers(PORT)
+      .map((handler) => handler.info as { method: unknown; path: unknown })
+      .filter((info) => info.method === "GET")
+      .map((info) => String(info.path));
+
+    expect(reads.filter((path) => /\/rooms\/[^/]+\/(members|owner)$/.test(path))).toEqual([]);
+  });
+
+  it("Routes of the rooms and of the check", async () => {
+    recoveryHandle.current!.setDocSpaceAdmin(OUTSIDER, true);
+    recoveryHandle.current!.setCaller(OUTSIDER);
+
+    expect((await listRooms()).status).toBe(403);
+    expect((await addMember(CAROL)).status).toBe(403);
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    expect((await assignOwner(BOB)).status).toBe(403);
+    expect(members()).not.toContain(CAROL);
+    expect((await thisRoomAsOwner()).ownerId).toBe(CALLER);
+  });
+
+  it("API key or token", async () => {
+    const token = { Authorization: "Bearer token" };
+    // A browser session sends its cookie value in the same header and passes.
+    expect((await listRooms("", { Authorization: "asc-auth-cookie-value" })).status).toBe(200);
+
+    expect((await listRooms("", token)).status).toBe(403);
+    expect((await addMember(CAROL, 11, token)).status).toBe(403);
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    expect((await assignOwner(BOB, token)).status).toBe(403);
+    expect(members()).not.toContain(CAROL);
+    expect(recoveryHandle.current!.getRoomHistory()).toEqual([]);
+  });
+
+  it("answers 403 on SaaS before anything else", async () => {
+    server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
+
+    expect((await listRooms()).status).toBe(403);
+    expect((await addMember(CAROL)).status).toBe(403);
+    expect((await listRooms("?count=0")).status).toBe(400);
+    server.resetHandlers();
+  });
+
+  const thisRoomAsOwner = async () => {
+    recoveryHandle.current!.setCaller("user");
+    return thisRoom();
+  };
 });

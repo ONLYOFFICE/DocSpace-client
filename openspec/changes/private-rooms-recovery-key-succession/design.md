@@ -326,6 +326,32 @@ The names, statuses and limits above agree with the delta; it needs no
 revision. The `verifiedOn` of the coverage summary is an addition the
 client does not read in this stage.
 
+What the mocks of group 2 model, and what not (tasks 2.2 to 2.4):
+
+- A request with an API key or an OAuth token is told from a browser
+  session by its `Authorization` header: the client sends `Bearer <token>`
+  there in an OAuth frame (`isOAuthFrame`, `axiosClient`), and the value of
+  the `asc_auth_key` cookie otherwise. The mock of the routes of the rooms
+  refuses a `Bearer` value with 403.
+- Portal settings open inside an OAuth frame: no route guard leaves them
+  out there, and every request of such a frame carries a `Bearer` token. On
+  the server branch the routes of the organization key refuse it (the
+  documented 403 of each route, the check with server group 3), so in such
+  a frame the tab would only meet refusals. Design decision 16 and task 4.1
+  leave the tab, its route, its node and `restore-access` out of an OAuth
+  frame; a frame of the SDK without OAuth sends the session and is served.
+- The history of a room and the email to its acting owner are recorded by
+  the mock (`getRoomHistory`, `getEmails`), the email naming the room by a
+  link; the mock keeps no notification settings, so the letter goes
+  whatever they are.
+- The roles a private room offers an added user are one fixed set
+  (RoomManager, ContentCreator, Editing, Read) for every type of user until
+  server group 5 names them; ReadWrite stands for the role of the owner.
+- The general rooms list of the mocks has no model of membership, so
+  "Recovery administrator and the rooms list" is checked on the list of
+  the recovery administrator: it names rooms with owners, marks and counts
+  and no file, member or entry.
+
 ## Goals / Non-Goals
 
 **Goals:**

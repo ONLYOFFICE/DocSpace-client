@@ -187,3 +187,37 @@ export type TRecoveryAccessWritten = {
   fileId: number;
   error?: { statusCode: number; message: string };
 };
+
+/** One private room of the portal as a recovery administrator lists it (RecoveryKeyRoomDto). */
+export type TRecoveryKeyRoom = {
+  roomId: number;
+  title: string;
+  ownerId: string;
+  ownerDisabled: boolean;
+  ownerRemoved: boolean;
+  archived: boolean;
+  /** The encrypted files of the room. */
+  totalFiles: number;
+  /** Those of them without an entry for the recovery key. */
+  uncoveredFiles: number;
+};
+
+/** One page of the private rooms of the portal (RecoveryKeyRoomsDto). */
+export type TRecoveryKeyRooms = {
+  /** The private rooms of the portal. */
+  total: number;
+  hasMore: boolean;
+  /** When the last full check of the entries finished; absent while none did. */
+  verifiedOn?: string;
+  rooms: TRecoveryKeyRoom[];
+};
+
+/** A member the organization added to a private room (RecoveryRoomMemberDto). */
+export type TRecoveryRoomMember = {
+  roomId: number;
+  userId: string;
+  access: ShareAccessRights;
+};
+
+/** The owner the organization assigned to a private room (RecoveryRoomOwnerDto). */
+export type TRecoveryRoomOwner = { roomId: number; ownerId: string };

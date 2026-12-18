@@ -55,6 +55,9 @@ import type {
   TRecoveryUserKey,
   TRecoveryAccessItem,
   TRecoveryAccessWritten,
+  TRecoveryKeyRooms,
+  TRecoveryRoomMember,
+  TRecoveryRoomOwner,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -217,6 +220,37 @@ export async function setRecoveryAccess(
     data: items,
   })) as TRecoveryAccessWritten[];
   return res ?? [];
+}
+
+/** One page of the private rooms of the portal, after `afterRoomId` (getRecoveryKeyRooms). */
+export async function getRecoveryKeyRooms(afterRoomId = 0, count?: number) {
+  return (await request({
+    method: "get",
+    url: "privacyroom/recoveryKey/rooms",
+    params: count === undefined ? { afterRoomId } : { afterRoomId, count },
+  })) as TRecoveryKeyRooms;
+}
+
+/** Adds a user to a private room on behalf of the organization (addRecoveryRoomMember). */
+export async function addRecoveryRoomMember(
+  roomId: number,
+  userId: string,
+  access: ShareAccessRights,
+) {
+  return (await request({
+    method: "put",
+    url: `privacyroom/recoveryKey/rooms/${roomId}/members`,
+    data: { userId, access },
+  })) as TRecoveryRoomMember;
+}
+
+/** Makes a member the owner of a private room whose owner is gone (setRecoveryRoomOwner). */
+export async function setRecoveryRoomOwner(roomId: number, userId: string) {
+  return (await request({
+    method: "put",
+    url: `privacyroom/recoveryKey/rooms/${roomId}/owner`,
+    data: { userId },
+  })) as TRecoveryRoomOwner;
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

@@ -358,6 +358,16 @@ export type RoomFileAccess = {
   /** The encrypted files of a private room and those without an entry for `keyId`; null for any other room. */
   coverage: (keyId: string) => RoomCoverage | null;
   has: (fileId: number) => boolean;
+  /** The owner and the users of `roomUserKeys`, each once, with the role given at an addition (null when none was). */
+  members: () => Array<{ userId: string; access: number | null }>;
+  /** Adds a user with a role and the key pairs they hold, as an addition by the organization does. */
+  addMember: (
+    userId: string,
+    access: number,
+    pairs: Array<{ id: string; publicKey: string }>,
+  ) => void;
+  /** Makes a user the owner of the room. */
+  setOwner: (userId: string) => void;
   isSaas: () => boolean;
   write: (
     fileId: number,
@@ -787,6 +797,8 @@ export const encryptedFilesHandlers = (
   const createdOn = new Map<string, string>();
   const outsidePrivateRoom = new Set<number>();
   const unreadableUsers = new Set<string>();
+  // The roles given by an addition through the recovery routes.
+  const roles = new Map<string, number>();
   const storeFails = new Set<number>();
   const links = new Map<string, number[]>();
   let accessManagers: Set<string> | null = null;
@@ -943,6 +955,7 @@ export const encryptedFilesHandlers = (
       createdOn.clear();
       outsidePrivateRoom.clear();
       unreadableUsers.clear();
+      roles.clear();
       storeFails.clear();
       links.clear();
       accessManagers = null;
@@ -1026,6 +1039,29 @@ export const encryptedFilesHandlers = (
       };
     },
     has: (fileId) => files.has(fileId),
+    members: () => {
+      const ids = [ownerId, ...roomUserKeys.map((k) => String(k.userId))];
+      return ids
+        .filter((id, i) => ids.findIndex((other) => other.toLowerCase() === id.toLowerCase()) === i)
+        .map((userId) => ({ userId, access: roles.get(userId.toLowerCase()) ?? null }));
+    },
+    addMember: (userId, role, pairs) => {
+      roles.set(userId.toLowerCase(), role);
+      roomUserKeys = [
+        ...roomUserKeys,
+        ...pairs.map((pair) => ({
+          id: pair.id,
+          userId,
+          publicKey: pair.publicKey,
+          privateKeyEnc: "",
+          date: new Date(0).toISOString(),
+          cryptoEngineId: "",
+        })),
+      ];
+    },
+    setOwner: (userId) => {
+      ownerId = userId;
+    },
     isSaas: () => isSaas,
     write: (fileId, body) => {
       const f = files.get(fileId);

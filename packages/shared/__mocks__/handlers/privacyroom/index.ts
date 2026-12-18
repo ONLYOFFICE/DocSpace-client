@@ -58,6 +58,7 @@ import {
   rangedQuery,
   roomsOfPort,
   validationProblem,
+  type RoomCoverage,
 } from "../files/encryptedFiles";
 
 /** The server's default `EncryptionKeyDto.CryptoEngineId`. */
@@ -82,11 +83,18 @@ const okResponse = <T>(response: T | null, statusCode = 200): Response =>
   );
 
 /** ErrorApiResponse, with the status ResponseWrapper maps the exception to. */
-const errorResponse = (statusCode: number, message: string): Response =>
-  new Response(JSON.stringify({ error: { message }, status: 1, statusCode }), {
-    status: statusCode,
-    headers: { "Content-Type": "application/json" },
-  });
+const errorResponse = (statusCode: number, message: string, type?: string): Response =>
+  new Response(
+    JSON.stringify({
+      error: type === undefined ? { message } : { message, type },
+      status: 1,
+      statusCode,
+    }),
+    {
+      status: statusCode,
+      headers: { "Content-Type": "application/json" },
+    },
+  );
 
 export type RequestLog = {
   method: "GET" | "POST" | "PUT" | "DELETE";
@@ -510,6 +518,18 @@ export type RecoveryKeyHandlerHandle = {
    * active DocSpace admin while the portal has no key, else undefined.
    */
   getSettingsRecoveryAdmin: () => true | undefined;
+  /** Users whose account was removed; they are not active either. */
+  setRemovedUsers: (userIds: string[]) => void;
+  /** Users of the guest type. */
+  setGuests: (userIds: string[]) => void;
+  /** Ids that name groups, not users. */
+  setGroups: (ids: string[]) => void;
+  /** The time of the last finished check the list of the rooms carries; absent while null. */
+  setVerifiedOn: (at: string | null) => void;
+  /** The entries the recovery routes wrote into the history of the rooms, in order. */
+  getRoomHistory: () => Array<{ roomId: number; action: string; userId: string; by: string }>;
+  /** The emails the recovery routes sent, in order, each naming the room by its link. */
+  getEmails: () => Array<{ to: string; roomId: number; roomLink: string }>;
   /** Blocks or unblocks the password attempts of a user. */
   setPasswordBlocked: (userId: string, blocked: boolean) => void;
   /** The audit events of the recovery routes, in order. */
@@ -657,6 +677,22 @@ export const recoveryKeyHandlers = (
     isPortalOwner() ||
     (caller !== null && currentAdmins().indexOf(caller.toLowerCase()) !== -1);
   const blockedPasswords = new Set<string>();
+  const removedUsers = new Set<string>();
+  const guests = new Set<string>();
+  const groups = new Set<string>();
+  let verifiedOn: string | null = null;
+  const roomHistory: Array<{ roomId: number; action: string; userId: string; by: string }> = [];
+  const emails: Array<{ to: string; roomId: number; roomLink: string }> = [];
+  const resetSuccession = () => {
+    removedUsers.clear();
+    guests.clear();
+    groups.clear();
+    verifiedOn = null;
+    roomHistory.length = 0;
+    emails.length = 0;
+  };
+  const isActiveUser = (id: string) =>
+    !inactiveUsers.has(id.toLowerCase()) && !removedUsers.has(id.toLowerCase());
   const passwordHashOf = (userId: string) => {
     const id = userId.toLowerCase();
     if (ownerId !== null && id === ownerId.toLowerCase()) {
@@ -711,6 +747,23 @@ export const recoveryKeyHandlers = (
       },
       getSettingsRecoveryAdmin: () =>
         !key && !isPortalOwner() && isRecoveryAdmin() ? true : undefined,
+      setRemovedUsers: (userIds) => {
+        removedUsers.clear();
+        for (const id of userIds) removedUsers.add(id.toLowerCase());
+      },
+      setGuests: (userIds) => {
+        guests.clear();
+        for (const id of userIds) guests.add(id.toLowerCase());
+      },
+      setGroups: (ids) => {
+        groups.clear();
+        for (const id of ids) groups.add(id.toLowerCase());
+      },
+      setVerifiedOn: (at) => {
+        verifiedOn = at;
+      },
+      getRoomHistory: () => roomHistory.map((entry) => ({ ...entry })),
+      getEmails: () => emails.map((email) => ({ ...email })),
       setPasswordBlocked: (userId, blocked) => {
         if (blocked) blockedPasswords.add(userId.toLowerCase());
         else blockedPasswords.delete(userId.toLowerCase());
@@ -734,6 +787,7 @@ export const recoveryKeyHandlers = (
         resetAdmins();
         resetUsers();
         blockedPasswords.clear();
+        resetSuccession();
         adminAnnouncements.length = 0;
       },
     };
@@ -816,7 +870,189 @@ export const recoveryKeyHandlers = (
   };
   const usersUrl = `${url}/users/:userId`;
 
+  /**
+   * The checks the routes of the rooms share (shape at ../server 640ec3d804;
+   * the logic by the server delta private-rooms-recovery-key-succession, "Routes
+   * of a recovery administrator are refused to everybody else", until the
+   * server's group 5 lands): the installation first, 403 on SaaS; 403 for a
+   * caller who is no recovery administrator; 403 for a request whose
+   * `Authorization` is a `Bearer` value, which is how an API key or an OAuth
+   * token comes (the client of an OAuth frame sends one, axiosClient), while a
+   * browser session sends its `asc_auth_key` cookie value there; 404 with the
+   * app off or without an active key. Null when they pass.
+   */
+  const successionRefusal = (request: Request) => {
+    if (opts.isSaas) return errorResponse(403, "Access denied");
+    if (!isRecoveryAdmin()) return errorResponse(403, "Access denied");
+    if (/^Bearer\s/i.test(request.headers.get("authorization") ?? "")) {
+      return errorResponse(403, "A browser session is required");
+    }
+    if (!privateRoomsApp) return errorResponse(404, "The private rooms app is off");
+    if (key?.state !== "active") return errorResponse(404, "The portal has no recovery key");
+    return null;
+  };
+  /** 404 for a room the port does not serve, 400 for one that is not private, 403 for an archived one. */
+  const successionRoom = (roomId: number) => {
+    const room = roomsOfPort(port).find((r) => r.roomId === roomId);
+    const coverage = room?.coverage(key!.id);
+    if (!room) return { refusal: errorResponse(404, "The room is not found") };
+    if (!coverage) return { refusal: errorResponse(400, "The room is not a private room") };
+    if (coverage.archived) return { refusal: errorResponse(403, "The room is archived") };
+    return { room, coverage };
+  };
+  const roomLinkOf = (roomId: number) => `${BASE_URL}:${port}/rooms/shared/filter?folder=${roomId}`;
+  /** The roles a private room offers (ContentCreator, Editing, Read, RoomManager); shortcut: one set for every type of user until the server's group 5 names them. */
+  const OFFERED_ROLES = [2, 9, 10, 11];
+  const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
+
+  const successionRoomHandlers = () => [
+    /**
+     * Mirrors PrivacyRoomController.GetRecoveryKeyRooms (HttpGet
+     * "recoveryKey/rooms", RecoveryKeyRoomsDto, shape at ../server
+     * 640ec3d804; the logic by the server delta, "A recovery administrator
+     * lists the private rooms of the portal"): `afterRoomId` from 0 and
+     * `count` from 1 to 100 (100 when left out), else 400 before anything;
+     * then the shared checks; otherwise the private rooms on the port after
+     * `afterRoomId`, ascending by id, with `total` of every private room,
+     * `hasMore` and `verifiedOn` once at the top. No member, file or entry.
+     */
+    http.get(`${url}/rooms`, ({ request }) => {
+      const query = new URL(request.url).searchParams;
+      requests.push({ method: "GET", url: `${url}/rooms?${query}` });
+      const after = query.has("afterRoomId") ? Number(query.get("afterRoomId")) : 0;
+      const count = query.has("count") ? Number(query.get("count")) : 100;
+      if (!Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 100) {
+        return errorResponse(400, "The value is out of range");
+      }
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const all = roomsOfPort(port)
+        .map((room) => room.coverage(key!.id))
+        .filter((room): room is RoomCoverage => room !== null)
+        .sort((a, b) => a.roomId - b.roomId);
+      const next = all.filter((room) => room.roomId > after);
+      return okResponse({
+        total: all.length,
+        hasMore: next.length > count,
+        ...(verifiedOn ? { verifiedOn } : {}),
+        rooms: next.slice(0, count).map((room) => ({
+          roomId: room.roomId,
+          title: room.title,
+          ownerId: room.ownerId,
+          ownerDisabled: inactiveUsers.has(room.ownerId.toLowerCase()),
+          ownerRemoved: removedUsers.has(room.ownerId.toLowerCase()),
+          archived: room.archived,
+          totalFiles: room.totalFiles,
+          uncoveredFiles: room.uncoveredFiles,
+        })),
+      });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.AddRecoveryRoomMember (HttpPut
+     * "recoveryKey/rooms/{roomId}/members", RecoveryRoomMemberDto, shape at
+     * ../server 640ec3d804; the logic by the server delta, "A recovery
+     * administrator adds a member to a private room", the statuses as the
+     * route documents them): the shared checks; the room (404, 400, 403
+     * archived); 400 for an id that names no active user or names a group;
+     * 422 for a guest; 403 for a user without a personal key, with the type
+     * of a missing key; 409 for the owner or a member; 400 for a role the
+     * room does not offer, the owner's among them. Otherwise the user is a
+     * member with the role and the pairs they hold, the history of the room
+     * gets an entry, the acting owner gets an email naming the room by its
+     * link unless the caller is that owner, and the audit trail an event. No
+     * file key is given.
+     */
+    http.put(`${url}/rooms/:roomId(\\d+)/members`, async ({ request, params }) => {
+      const roomId = Number(params.roomId);
+      const body = (await request.json().catch(() => null)) as
+        | { userId?: unknown; access?: unknown }
+        | null;
+      requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/members`, body });
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const found = successionRoom(roomId);
+      if (found.refusal) return found.refusal;
+      const { room, coverage } = found;
+      const userId = typeof body?.userId === "string" ? body.userId : "";
+      if (!GUID.test(userId) || groups.has(userId.toLowerCase()) || !isActiveUser(userId)) {
+        return errorResponse(400, "The user is not an active user");
+      }
+      if (guests.has(userId.toLowerCase())) return errorResponse(422, "A guest cannot be added");
+      const pairs = userKeys.get(userId.toLowerCase()) ?? [];
+      if (pairs.length === 0) {
+        return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
+      }
+      if (room.members().some((m) => m.userId.toLowerCase() === userId.toLowerCase())) {
+        return errorResponse(409, "The user is a member of the room already");
+      }
+      const access = Number(body?.access);
+      if (OFFERED_ROLES.indexOf(access) === -1) {
+        return errorResponse(400, "The room does not offer this role");
+      }
+      room.addMember(userId, access, pairs);
+      roomHistory.push({ roomId, action: "RoomUserAddedByOrganization", userId, by: caller ?? "" });
+      if (isActiveUser(coverage.ownerId) && coverage.ownerId.toLowerCase() !== (caller ?? "").toLowerCase()) {
+        emails.push({ to: coverage.ownerId, roomId, roomLink: roomLinkOf(roomId) });
+      }
+      audit.push({ action: "RoomUserAddedByOrganization", userId, roomId, fileIds: [] });
+      return okResponse({ roomId, userId, access });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.SetRecoveryRoomOwner (HttpPut
+     * "recoveryKey/rooms/{roomId}/owner", RecoveryRoomOwnerDto, shape at
+     * ../server 640ec3d804; the logic by the server delta, "A recovery
+     * administrator assigns an owner to a private room whose owner is gone",
+     * the statuses as the route documents them): the shared checks; the room
+     * (404, 400, 403 archived); 422 while the account of the owner is active;
+     * 400 for a user with no role in the room or no active account; 403 for a
+     * member without a personal key, with the type of a missing key, and for
+     * one who is neither a room admin (RoomManager) nor a DocSpace admin; 409
+     * when the member lacks the entry, under a pair they hold now, of a file
+     * that has an entry for the recovery key. Otherwise the member owns the
+     * room, and the history and the audit trail get an entry.
+     */
+    http.put(`${url}/rooms/:roomId(\\d+)/owner`, async ({ request, params }) => {
+      const roomId = Number(params.roomId);
+      const body = (await request.json().catch(() => null)) as { userId?: unknown } | null;
+      requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/owner`, body });
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const found = successionRoom(roomId);
+      if (found.refusal) return found.refusal;
+      const { room, coverage } = found;
+      if (isActiveUser(coverage.ownerId)) {
+        return errorResponse(422, "The owner of the room is active");
+      }
+      const userId = typeof body?.userId === "string" ? body.userId : "";
+      const member = room
+        .members()
+        .find((m) => m.userId.toLowerCase() === userId.toLowerCase());
+      if (!member || !isActiveUser(userId)) {
+        return errorResponse(400, "The user has no role in the room");
+      }
+      if (keyIdsOf(userId).length === 0) {
+        return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
+      }
+      if (member.access !== 9 && !docSpaceAdmins.has(userId.toLowerCase())) {
+        return errorResponse(403, "Access denied");
+      }
+      const lacking = room
+        .recovery(userId, keyIdsOf(userId), key!.id)
+        .files.filter((file) => file.wrap !== null);
+      if (lacking.length > 0) {
+        return errorResponse(409, "The user lacks the keys of files of the room");
+      }
+      room.setOwner(userId);
+      roomHistory.push({ roomId, action: "RecoveryKeyRoomOwnerAssigned", userId, by: caller ?? "" });
+      audit.push({ action: "RecoveryKeyRoomOwnerAssigned", userId, roomId, fileIds: [] });
+      return okResponse({ roomId, ownerId: userId });
+    }),
+  ];
+
   return [
+    ...successionRoomHandlers(),
     http.post(url, async ({ request }) => {
       const body = await readBody(request);
       requests.push({ method: "POST", url, body });

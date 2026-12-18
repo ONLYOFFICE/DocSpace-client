@@ -150,14 +150,23 @@ export const isOrganizationKeyTabAvailable = ({
   isOwner,
   isAdmin,
   hasRecoveryKey,
+  isRecoveryAdmin,
+  isOAuthFrame,
 }: {
   standalone: boolean;
   isSectionAvailable: boolean;
   isOwner: boolean;
   isAdmin: boolean;
   hasRecoveryKey: boolean;
+  /** The files settings name the caller a recovery administrator. */
+  isRecoveryAdmin: boolean;
+  // Spec: private-rooms/key-management, "Nothing of the organization key is offered in an OAuth frame"
+  isOAuthFrame: boolean;
 }) =>
-  standalone && isSectionAvailable && (isOwner || (isAdmin && hasRecoveryKey));
+  !isOAuthFrame &&
+  standalone &&
+  isSectionAvailable &&
+  (isOwner || isRecoveryAdmin || (isAdmin && hasRecoveryKey));
 
 /** The Private section address an `/e2e-rooms` bookmark of the former app stands for. */
 export const getPrivateAddressOfE2eRoomsAddress = (search: string) =>

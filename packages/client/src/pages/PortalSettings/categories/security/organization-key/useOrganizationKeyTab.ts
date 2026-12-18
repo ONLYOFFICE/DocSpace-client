@@ -35,6 +35,8 @@
 
 import { useEffect } from "react";
 
+import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
+
 import { isOrganizationKeyTabAvailable } from "SRC_DIR/helpers/privateRoomsSection";
 import { useStores } from "SRC_DIR/store/useStore";
 
@@ -45,9 +47,17 @@ export const useOrganizationKeyTab = () => {
   const isOwner = !!userStore.user?.isOwner;
   const isAdmin = !!userStore.user?.isAdmin;
   const hasRecoveryKey = !!filesSettingsStore.activeRecoveryKey;
+  // The mark sits in the key when there is one, at the top of the settings otherwise.
+  const isRecoveryAdmin =
+    !!filesSettingsStore.isRecoveryAdmin ||
+    !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
+  const inOAuthFrame = isOAuthFrame();
 
   // Spec: private-rooms/encryption-core, "Nothing changes on a portal without a recovery key"
-  const isCandidate = standalone && (isOwner || (isAdmin && hasRecoveryKey));
+  const isCandidate =
+    !inOAuthFrame &&
+    standalone &&
+    (isOwner || isRecoveryAdmin || (isAdmin && hasRecoveryKey));
 
   useEffect(() => {
     if (isCandidate) appsStore.ensureLoaded();
@@ -55,7 +65,8 @@ export const useOrganizationKeyTab = () => {
 
   const isPending =
     (isCandidate && !appsStore.isLoaded && !appsStore.isLoadFailed) ||
-    (standalone &&
+    (!inOAuthFrame &&
+      standalone &&
       !isOwner &&
       isAdmin &&
       !filesSettingsStore.settingsIsLoaded &&
@@ -70,6 +81,8 @@ export const useOrganizationKeyTab = () => {
       isOwner,
       isAdmin,
       hasRecoveryKey,
+      isRecoveryAdmin,
+      isOAuthFrame: inOAuthFrame,
     });
 
   return { isPending, isAvailable };

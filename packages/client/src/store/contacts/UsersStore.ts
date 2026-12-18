@@ -37,6 +37,7 @@ import { makeAutoObservable, runInAction } from "mobx";
 
 import api from "@docspace/shared/api";
 import Filter from "@docspace/shared/api/people/filter";
+import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { TUser } from "@docspace/shared/api/people/types";
 import { TThirdPartyProvider } from "@docspace/shared/api/settings/types";
 import { EmployeeFullDto } from "@onlyoffice/apps-ui-kit/types";
@@ -716,7 +717,9 @@ class UsersStore {
 
   get isRecoveryAdmin() {
     const filesSettings = this.filesStore?.filesSettingsStore;
+    // Spec: private-rooms/key-management, "Nothing of the organization key is offered in an OAuth frame"
     return (
+      !isOAuthFrame() &&
       !!filesSettings?.activeRecoveryKey &&
       !!filesSettings.recoveryKey?.isRecoveryAdmin
     );

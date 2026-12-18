@@ -44,6 +44,11 @@ vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (importOriginal) => ({
     socketSubscribers: new Set<string>(),
   },
 }));
+const frame = vi.hoisted(() => ({ oauth: false }));
+vi.mock("@docspace/shared/utils/oauthToken", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  isOAuthFrame: () => frame.oauth,
+}));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
@@ -274,5 +279,28 @@ describe("Nothing changes on a portal without a recovery key", () => {
         }),
       ).toEqual(optionsFor(viewer, {}));
     }
+  });
+});
+
+describe("Nothing of the organization key is offered in an OAuth frame", () => {
+  it("Accounts list in an OAuth frame", () => {
+    frame.oauth = true;
+    const open = vi.spyOn(XMLHttpRequest.prototype, "open");
+    const fetch = vi.spyOn(globalThis, "fetch");
+
+    expect(optionsWithFilesSettings(admin, withKey(true))).not.toContain(
+      "restore-access",
+    );
+    expect(open).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+    frame.oauth = false;
+    open.mockRestore();
+    fetch.mockRestore();
+  });
+
+  it("Outside a frame", () => {
+    expect(optionsWithFilesSettings(admin, withKey(true))).toContain(
+      "restore-access",
+    );
   });
 });

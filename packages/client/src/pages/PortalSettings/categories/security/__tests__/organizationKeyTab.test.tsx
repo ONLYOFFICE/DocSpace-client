@@ -1,8 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const frame = vi.hoisted(() => ({ oauth: false }));
+vi.mock("@docspace/shared/utils/oauthToken", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  isOAuthFrame: () => frame.oauth,
+}));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
   withTranslation: () => (Component: React.ComponentType<Record<string, unknown>>) => (props: object) => (
@@ -38,6 +44,7 @@ type Portal = {
   settingsIsLoaded?: boolean;
   keyPending?: boolean;
   settingsError?: boolean;
+  isRecoveryAdmin?: boolean;
 };
 
 const ensureLoaded = vi.fn();
@@ -51,6 +58,7 @@ const storesOf = ({
   settingsIsLoaded = true,
   keyPending = false,
   settingsError = false,
+  isRecoveryAdmin,
 }: Portal) => ({
   settingsStore: {
     standalone,
@@ -69,6 +77,7 @@ const storesOf = ({
     isErrorSettings: settingsError,
     isRecoveryKeyPending: keyPending,
     getFilesSettings,
+    isRecoveryAdmin,
     activeRecoveryKey: recoveryKey
       ? { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" }
       : null,
@@ -108,6 +117,7 @@ const openTabAddress = (portal: Portal) =>
 const tab = () => screen.queryByText("Common:OrganizationKeyTab");
 
 beforeEach(() => {
+  frame.oauth = false;
   ensureLoaded.mockClear();
   getFilesSettings.mockClear();
   vi.stubGlobal(
@@ -204,5 +214,89 @@ describe("Nothing changes on a portal without a recovery key", () => {
       "AuditTrailNav",
     ]);
     expect(ensureLoaded).not.toHaveBeenCalled();
+  });
+});
+
+const recordRequests = () => {
+  const open = vi.spyOn(XMLHttpRequest.prototype, "open");
+  const fetch = vi.spyOn(globalThis, "fetch");
+  return () => {
+    const sent = open.mock.calls.length + fetch.mock.calls.length;
+    open.mockRestore();
+    fetch.mockRestore();
+    return sent;
+  };
+};
+
+describe("Portal settings hold a tab for the organization key on a self-hosted portal: recovery administrators", () => {
+  it("Appointed administrator without a key", () => {
+    renderSecurity({ isRecoveryAdmin: true });
+    expect(tab()).toBeInTheDocument();
+
+    openTabAddress({ isRecoveryAdmin: true });
+    expect(screen.getByTestId("settings_view")).toBeInTheDocument();
+  });
+
+  it("The mark at the top of the settings shows the tab, and the admins event removes it", () => {
+    const stores = storesOf({ isRecoveryAdmin: true });
+    stores.filesSettingsStore = observable(stores.filesSettingsStore);
+    render(
+      <Provider {...stores}>
+        <MemoryRouter initialEntries={["/portal-settings/security/access-portal"]}>
+          <SecurityWrapper />
+        </MemoryRouter>
+      </Provider>,
+    );
+    expect(tab()).toBeInTheDocument();
+
+    // The handler of s:change-recovery-key-admins reads the settings again.
+    act(() => {
+      runInAction(() => {
+        stores.filesSettingsStore.isRecoveryAdmin = undefined;
+      });
+    });
+
+    expect(tab()).toBeNull();
+  });
+});
+
+describe("Nothing of the organization key is offered in an OAuth frame", () => {
+  it("Tab in an OAuth frame", () => {
+    frame.oauth = true;
+    const sent = recordRequests();
+
+    renderSecurity({ isOwner: true, recoveryKey: true, isRecoveryAdmin: true });
+    expect(tab()).toBeNull();
+    openTabAddress({ isOwner: true, recoveryKey: true });
+    expect(screen.getByTestId("access_portal_tab")).toBeInTheDocument();
+
+    expect(ensureLoaded).not.toHaveBeenCalled();
+    expect(sent()).toBe(0);
+  });
+
+  it("Outside a frame", () => {
+    renderSecurity({ isOwner: true });
+    expect(tab()).toBeInTheDocument();
+    openTabAddress({ isRecoveryAdmin: true });
+    expect(screen.getByTestId("settings_view")).toBeInTheDocument();
+  });
+});
+
+describe("Nothing changes on a portal without a recovery key: the list", () => {
+  it("Nobody appointed", () => {
+    const sent = recordRequests();
+
+    renderSecurity({});
+    openTabAddress({});
+
+    expect(screen.getAllByRole("tab").map((item) => item.textContent)).toEqual([
+      "PortalAccess",
+      "LoginHistoryTitle",
+      "AuditTrailNav",
+    ]);
+    expect(screen.getByTestId("access_portal_tab")).toBeInTheDocument();
+    expect(ensureLoaded).not.toHaveBeenCalled();
+    expect(getFilesSettings).not.toHaveBeenCalled();
+    expect(sent()).toBe(0);
   });
 });

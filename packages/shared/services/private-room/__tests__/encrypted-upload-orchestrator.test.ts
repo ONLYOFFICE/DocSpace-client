@@ -1431,8 +1431,8 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       { id: "b-1", userId: "bob", publicKey: pk("b"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
     ] as never);
     vi.mocked(setFileEncryptionKeys)
-      .mockResolvedValueOnce({ skippedUserIds: [], alreadyWrittenUserIds: [] })
-      .mockResolvedValueOnce({ skippedUserIds: ["bob"], alreadyWrittenUserIds: [] });
+      .mockResolvedValueOnce({ skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] })
+      .mockResolvedValueOnce({ skippedUserIds: ["bob"], alreadyWrittenUserIds: [], refusedUserIds: [] });
 
     const { results } = await upload();
 
@@ -1707,14 +1707,14 @@ describe("The recovery key on upload", () => {
     });
 
     it.each([
-      ["skipped", { skippedUserIds: [RECOVERY_KEY.id], alreadyWrittenUserIds: [] }],
-      ["already stored", { skippedUserIds: [], alreadyWrittenUserIds: [RECOVERY_KEY.id] }],
+      ["skipped", { skippedUserIds: [RECOVERY_KEY.id], alreadyWrittenUserIds: [], refusedUserIds: [] }],
+      ["already stored", { skippedUserIds: [], alreadyWrittenUserIds: [RECOVERY_KEY.id], refusedUserIds: [] }],
     ])("Entry skipped or already stored: %s", async (_name, answer) => {
       trustKey();
       vi.mocked(await results()).mockImplementation(async (_id, keys) =>
         keys.some((key) => key.userId === RECOVERY_KEY.id)
           ? answer
-          : { skippedUserIds: [], alreadyWrittenUserIds: [] },
+          : { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
       );
       const filesApi = await import("../../../api/files");
       vi.mocked(filesApi.getSettingsFiles).mockResolvedValue({} as never);
@@ -1742,7 +1742,7 @@ describe("The recovery key on upload", () => {
         if (keys.some((key) => key.userId === RECOVERY_KEY.id)) {
           throw new Error("400");
         }
-        return { skippedUserIds: [], alreadyWrittenUserIds: [] };
+        return { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] };
       });
 
       const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
@@ -1788,8 +1788,8 @@ describe("The recovery key on upload", () => {
       vi.mocked(filesApi.getSettingsFiles).mockResolvedValue({} as never);
       vi.mocked(filesApi.setFileEncryptionKeys).mockImplementation(async (_id, keys) =>
         keys.some((key) => key.userId === RECOVERY_KEY.id)
-          ? { skippedUserIds, alreadyWrittenUserIds: [] }
-          : { skippedUserIds: [], alreadyWrittenUserIds: [] },
+          ? { skippedUserIds, alreadyWrittenUserIds: [], refusedUserIds: [] }
+          : { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] },
       );
       const reads = vi.fn();
       const stop = onRecoveryKeySettingsStale(reads);

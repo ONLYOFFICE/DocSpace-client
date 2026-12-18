@@ -44,6 +44,7 @@ import {
   deriveLinkProof,
   generateLinkSecret,
 } from "../../encryption/link-key";
+import { onIssuedFileOpened } from "../../encryption/recovery-key-sender";
 import {
   decryptVisitorFile,
   openVisitorLink,
@@ -58,6 +59,14 @@ const downloadAndDecryptFile = vi.hoisted(() => vi.fn());
 
 vi.mock("../../../api/privacy", () => ({ openPrivateLink, getFilePublicKeys }));
 vi.mock("../encrypted-download", () => ({ downloadAndDecryptFile }));
+const fileWrites = vi.hoisted(() => ({
+  setFileEncryptionKeys: vi.fn(),
+  setFileEncryptionKeysBatch: vi.fn(),
+}));
+vi.mock("../../../api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  ...fileWrites,
+}));
 vi.mock("hash-wasm", async (io) => {
   const actual = (await io()) as typeof import("hash-wasm");
   return { ...actual, argon2id: vi.fn(actual.argon2id) };
@@ -236,5 +245,30 @@ describe("a file reached through a link", () => {
         ],
       }),
     );
+  });
+});
+
+describe("The editor and the link visitor page take no part in recovery-key trust", () => {
+  it("Link visitor reads an issued file", async () => {
+    const link = {
+      key: KEY,
+      linkId: LINK_ID,
+      identity: { publicKey: new Uint8Array(32), privateKey: new Uint8Array(32) },
+    } as TVisitorLink;
+    const file = { id: 21, title: "stored.bin", viewUrl: "/view/21" };
+    const opened = vi.fn();
+    const stop = onIssuedFileOpened(opened);
+    getFilePublicKeys.mockResolvedValue([
+      { id: LINK_ID, userId: LINK_ID, publicKey: "pk-l", isLink: true, fileKeyEnc: "wrap" },
+    ]);
+    downloadAndDecryptFile.mockResolvedValue({ success: true });
+
+    await decryptVisitorFile(link, file);
+    await readVisitorFileName(link, file).catch(() => undefined);
+    stop();
+
+    expect(fileWrites.setFileEncryptionKeys).not.toHaveBeenCalled();
+    expect(fileWrites.setFileEncryptionKeysBatch).not.toHaveBeenCalled();
+    expect(opened).not.toHaveBeenCalled();
   });
 });

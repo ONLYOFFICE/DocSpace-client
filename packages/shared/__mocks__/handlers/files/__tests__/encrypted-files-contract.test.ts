@@ -734,6 +734,20 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     ]);
   });
 
+  it("Every item names its refused recipients (FileKeysWrittenDto.RefusedUserIds, required)", async () => {
+    movingHandle.current!.setCallerMayCreate(false);
+
+    const { body } = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 60, keys: [entry(ALICE_ID)] },
+      { fileId: 99999, keys: [entry(ALICE_ID)] },
+    ]);
+
+    for (const item of body.response as Array<{ refusedUserIds?: unknown }>) {
+      expect(Array.isArray(item.refusedUserIds)).toBe(true);
+    }
+  });
+
   it("One file refused", async () => {
     movingHandle.current!.setCallerMayCreate(false);
 

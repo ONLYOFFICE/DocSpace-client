@@ -182,6 +182,15 @@ describe("The recovery private key lives for one operation", () => {
     session.close();
   });
 
+  it("Personal key cache", () => {
+    for (const module of ["secret-storage", "device-unlock-store", "passkey-unlock"]) {
+      const source = readFileSync(resolve(__dirname, `../${module}.ts`), "utf8");
+      const imports = Array.from(source.matchAll(/from\s+"([^"]+)"/g), (m) => m[1]);
+
+      expect(imports.filter((path) => path.includes("recovery-session"))).toEqual([]);
+    }
+  });
+
   it("imports none of the secret storage, the device unlock store and the passkey module", () => {
     const source = readFileSync(resolve(__dirname, "../recovery-session.ts"), "utf8");
     const imports = Array.from(source.matchAll(/from\s+"([^"]+)"/g), (m) => m[1]);

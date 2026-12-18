@@ -34,7 +34,7 @@
  */
 
 import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
-import type { TofuKeyEntry, TofuStore } from "./tofu-store";
+import type { TofuKeyEntry, TofuRecord, TofuStore } from "./tofu-store";
 
 const latestFirst = (pins: TofuKeyEntry[]) =>
   pins
@@ -109,7 +109,11 @@ export async function organizationKeysOf(
     settingsKeyId,
   ];
   if (!known.some((id) => id?.toLowerCase() === sender)) return null;
-  const pinned = latestFirst(record?.keys ?? []);
+  const confirmedKeys = (pin: TofuRecord | null | undefined) =>
+    pin?.extras?.origin === "confirmed" && pin.extras.keyId?.toLowerCase() === sender
+      ? latestFirst(pin.keys)
+      : [];
+  const pinned = confirmedKeys(record);
   if (pinned.length > 0 || !(await resolveOrganizationKey(senderId))) return pinned;
-  return latestFirst((await store.readKeys(RECOVERY_KEY_PIN_NAME)) ?? []);
+  return confirmedKeys(await store.readRecordOf(RECOVERY_KEY_PIN_NAME));
 }

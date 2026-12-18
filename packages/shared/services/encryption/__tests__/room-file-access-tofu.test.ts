@@ -67,8 +67,9 @@ import { inspectVersion2Wrap, unwrapDEK } from "../hpke";
 import {
   noteRecoveryKeyOfSettings,
   OrganizationKeyNotTrustedError,
+  registerOrganizationKeyResolver,
 } from "../recovery-key-sender";
-import { RECOVERY_KEY_PIN_NAME } from "../recovery-key-trust";
+import { decideRecoveryKeyTrust, RECOVERY_KEY_PIN_NAME } from "../recovery-key-trust";
 import { wipeDek } from "../file-keys";
 import type { IdentityKeyPair, ServerAccessKeyDto } from "../types";
 import { arrayBufferToBase64 } from "../utils";
@@ -649,10 +650,14 @@ describe("A file key issued by the organization opens only with the pinned recov
       recipients: [{ userId: BOB_ID, publicKey: pubB64(bob) }],
       fileId: FILE_ID,
     });
-  const pinRecovery = async (key: IdentityKeyPair, keyId = RECOVERY_ID) => {
+  const pinRecovery = async (
+    key: IdentityKeyPair,
+    keyId = RECOVERY_ID,
+    origin: "first-seen" | "confirmed" | null = "confirmed",
+  ) => {
     const store = getTofuStore(BOB_ID);
     await store.checkKey(RECOVERY_KEY_PIN_NAME, pubB64(key));
-    await store.setExtras(RECOVERY_KEY_PIN_NAME, { keyId });
+    await store.setExtras(RECOVERY_KEY_PIN_NAME, origin ? { keyId, origin } : { keyId });
   };
   const open = (fileKeys: ServerAccessKeyDto[], roomMemberKeys: RoomMemberPublicKey[] = []) =>
     unwrapDekForCurrentUser({
@@ -673,7 +678,10 @@ describe("A file key issued by the organization opens only with the pinned recov
     vi.stubGlobal("indexedDB", mockIDB);
   });
 
+  let unregisterResolver = () => {};
   afterEach(() => {
+    unregisterResolver();
+    unregisterResolver = () => {};
     noteRecoveryKeyOfSettings(null);
     vi.unstubAllGlobals();
   });
@@ -682,6 +690,53 @@ describe("A file key issued by the organization opens only with the pinned recov
     await pinRecovery(recovery);
 
     expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
+  it("Pin seen for the first time", async () => {
+    await pinRecovery(recovery, RECOVERY_ID, "first-seen");
+
+    await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+  });
+
+  it("Pin made before this change", async () => {
+    await pinRecovery(recovery, RECOVERY_ID, null);
+    const resolver = vi.fn(async () => false);
+    unregisterResolver = registerOrganizationKeyResolver(resolver);
+
+    await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+    expect(resolver).toHaveBeenCalledWith(RECOVERY_ID);
+  });
+
+  it("Pin confirmed by the resolver opens the file", async () => {
+    await pinRecovery(recovery, RECOVERY_ID, "first-seen");
+    unregisterResolver = registerOrganizationKeyResolver(async () => {
+      await getTofuStore(BOB_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+        keyId: RECOVERY_ID,
+        origin: "confirmed",
+      });
+      return true;
+    });
+
+    expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
+  it("New file on a device that only saw the key", async () => {
+    await pinRecovery(recovery, RECOVERY_ID, "first-seen");
+    const stored = await getTofuStore(BOB_ID).readRecordOf(RECOVERY_KEY_PIN_NAME);
+    const [pin] = stored?.keys ?? [];
+
+    const decision = decideRecoveryKeyTrust(
+      { id: RECOVERY_ID, publicKey: pubB64(recovery) },
+      { publicKey: pin.publicKey, keyId: stored?.extras?.keyId, lastSeenAt: pin.lastSeenAt },
+      null,
+    );
+
+    expect(stored?.extras?.origin).toBe("first-seen");
+    expect(decision.outcome).toBe("trusted");
   });
 
   it("Key listed under the same id", async () => {
@@ -730,6 +785,10 @@ describe("A file key issued by the organization opens only with the pinned recov
 
     // Confirmed: the changed key is pinned under the same name.
     await getTofuStore(BOB_ID).acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(replaced));
+    await getTofuStore(BOB_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: NEW_RECOVERY_ID,
+      origin: "confirmed",
+    });
     expect(await open(fileKeys)).toEqual(dek);
   });
 

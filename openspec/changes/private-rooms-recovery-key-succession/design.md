@@ -28,6 +28,11 @@ merge of `release/v4.1.0` made before the archive of stage 3a. Task 1.1
 merges `release/v4.1.0` again and reads the statements below anew where the
 merge touched their files.
 
+Task 1.1 merged `release/v4.1.0` at `0822fd1cc48` in `c0a1d1ed86a`
+(2026-12-17). The merge brought the ui-kit package, `pnpm-lock.yaml` and two
+billing keys of `Common.json`; it touched no file this section names, so the
+statements below stand as read.
+
 - The check for an issued file key is `organizationKeysOf` of
   `packages/shared/services/encryption/recovery-key-sender.ts`, called by
   `unwrapDekForCurrentUser` (`room-file-access.ts`) right after the sender

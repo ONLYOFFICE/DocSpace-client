@@ -213,4 +213,28 @@ describe("FilesActionsStore.isAvailableOption — characterization", () => {
     expect(websitesOnly.isAvailableOption("copy")).toBe(false);
     expect(websitesOnly.isAvailableOption("download")).toBe(false);
   });
+
+  it("moveTo: a website in the selection is skipped, not counted against it", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+    const file = sec({ Move: true });
+
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website, file] },
+      }).isAvailableOption("moveTo"),
+    ).toBe(true);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website] },
+      }).isAvailableOption("moveTo"),
+    ).toBe(false);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: {
+          hasSelection: true,
+          selection: [website, sec({ Move: false })],
+        },
+      }).isAvailableOption("moveTo"),
+    ).toBe(false);
+  });
 });

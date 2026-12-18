@@ -58,9 +58,9 @@ self: FilesActionStore,option: string
   } = self.filesStore;
 
   const { rootFolderType } = self.selectedFolderStore;
-  // A website of a knowledge base is neither downloaded nor copied: those
-  // two actions skip it, so they are judged by the rest of the selection, as
-  // the menu of a right click does.
+  // A website of a knowledge base is neither downloaded, copied nor moved:
+  // those actions skip it, so they are judged by the rest of the selection,
+  // as the menu of a right click does.
   const transferable = withoutWebsites(selection);
   const hasTransferable = transferable.length > 0 || selection.length === 0;
   const canDownload =
@@ -79,7 +79,8 @@ self: FilesActionStore,option: string
     case "downloadAs":
       return canDownload && canConvertSelected;
     case "moveTo": {
-      const canMove = selection.every((s) => s.security?.Move);
+      const canMove =
+        hasTransferable && transferable.every((s) => s.security?.Move);
 
       return (
         hasSelection &&

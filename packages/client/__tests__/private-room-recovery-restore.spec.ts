@@ -231,7 +231,11 @@ const startRecovery = async (page: Page) => {
   await page.getByTestId("option_restore-access").click();
   const dialog = restoreDialog(page);
   await expect(dialog.getByTestId("restore_access_key")).toHaveCount(1, { timeout: 15000 });
-  await dialog.getByTestId("restore_access_continue").click();
+  const next = dialog.getByTestId("restore_access_continue");
+  await expect(next).toBeDisabled();
+  await dialog.getByTestId("restore_access_fingerprint_compared").click();
+  await expect(next).toBeEnabled();
+  await next.click();
   await page.locator("#recoveryPhraseInput").fill(KEY_WORDS);
   await restoreDialog(page).getByRole("button", { name: "Continue" }).click();
   return restoreDialog(page);
@@ -317,6 +321,10 @@ test.describe("Recovery of one user", () => {
       (url) => (window as unknown as { DocSpace: { navigate: (to: string) => void } }).DocSpace.navigate(url),
       ROOM_URL,
     );
+    // The member's device has not confirmed the recovery key yet.
+    const trust = page.getByRole("dialog", { name: "Trust the organization key?" });
+    await expect(trust).toBeVisible({ timeout: 20000 });
+    await trust.getByRole("button", { name: "Trust key" }).click();
     for (const id of [9641, 9642]) {
       await expect(page.getByRole("row", { name: new RegExp(`^file-${id}\\.txt `) })).toBeVisible({
         timeout: 20000,

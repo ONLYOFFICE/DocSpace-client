@@ -250,6 +250,24 @@ const title = (page: Page, id: number) =>
 const trustDialog = (page: Page) =>
   page.getByRole("dialog", { name: "Trust the organization key?" });
 
+const reloadAndUnlock = async (page: Page) => {
+  await page.reload();
+  const field = page
+    .getByRole("dialog", { name: "Enter passphrase" })
+    .getByLabel("Passphrase", { exact: true });
+  await expect(field).toBeVisible({ timeout: 15000 });
+  await field.fill("Test-Horse-Battery-Staple-99!");
+  await field.press("Enter");
+};
+
+/** The dialog comes before an issued file opens on a device without a confirmed pin. */
+const trustIssued = async (page: Page) => {
+  const dialog = trustDialog(page);
+  await expect(dialog).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole("row", { name: /^file-\d+\.txt / })).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Trust key" }).click();
+};
+
 test.describe("Files the organization returned to a member", () => {
   test.beforeEach(({ mockRequest }) => {
     mockRequest.use(
@@ -261,7 +279,7 @@ test.describe("Files the organization returned to a member", () => {
     );
   });
 
-  test("Issued files on a pinned device open, are replaced in one write and announced once", async ({
+  test("Issued files open after the dialog of a device that only saw the key, are replaced in one write and announced once", async ({
     page,
     mockRequest,
     baseUrl,
@@ -271,6 +289,7 @@ test.describe("Files the organization returned to a member", () => {
     await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
 
     await openRoom(page);
+    await trustIssued(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
 
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);
@@ -279,37 +298,48 @@ test.describe("Files the organization returned to a member", () => {
       page.getByText("Your organization returned your access to files: 3"),
     ).toBeVisible({ timeout: 15000 });
 
-    await page.reload();
-    const field = page
-      .getByRole("dialog", { name: "Enter passphrase" })
-      .getByLabel("Passphrase", { exact: true });
-    await expect(field).toBeVisible({ timeout: 15000 });
-    await field.fill("Test-Horse-Battery-Staple-99!");
-    await field.press("Enter");
+    await reloadAndUnlock(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(8000);
+    await expect(trustDialog(page)).toHaveCount(0);
     await expect(page.getByText(RESTORED)).toHaveCount(0);
     expect(writes(portal)).toHaveLength(1);
   });
 
-  test("A device without a pin: trusted", async ({ page, mockRequest, baseUrl }) => {
+  test("A device that only saw the key: not trusted", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    const portal = await servePortal(page, mockRequest, baseUrl);
+    await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
+
+    await openRoom(page);
+    const dialog = trustDialog(page);
+    await expect(dialog).toBeVisible({ timeout: 20000 });
+    await dialog.getByRole("button", { name: "Don't trust" }).click();
+
+    await expect(trustDialog(page)).toHaveCount(0);
+    await page.waitForTimeout(3000);
+    for (const id of FILE_IDS) await expect(title(page, id)).toHaveCount(0);
+    expect(writes(portal)).toEqual([]);
+  });
+
+  test("A changed key: trusted in the change dialog", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     const portal = await servePortal(page, mockRequest, baseUrl, { pinnedElsewhere: true });
 
     await openRoom(page);
     const changeDialog = page.getByRole("dialog", { name: "Recovery key changed" });
     await expect(changeDialog).toBeVisible({ timeout: 20000 });
-    await changeDialog.getByRole("button", { name: "Don't trust" }).click();
-    const dialog = trustDialog(page);
-    await expect(dialog).toBeVisible({ timeout: 15000 });
-    await dialog.getByRole("button", { name: "Trust key" }).click();
+    await changeDialog.getByRole("button", { name: "Trust new key" }).click();
+    await expect(changeDialog).toHaveCount(0);
 
+    // Files read while the key was changed open on the next read.
+    await reloadAndUnlock(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
     await expect(trustDialog(page)).toHaveCount(0);
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);
   });
 
-  test("A device without a pin: not trusted", async ({ page, mockRequest, baseUrl }) => {
+  test("A changed key: not trusted in the change dialog", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     const portal = await servePortal(page, mockRequest, baseUrl, { pinnedElsewhere: true });
 
@@ -317,12 +347,9 @@ test.describe("Files the organization returned to a member", () => {
     const changeDialog = page.getByRole("dialog", { name: "Recovery key changed" });
     await expect(changeDialog).toBeVisible({ timeout: 20000 });
     await changeDialog.getByRole("button", { name: "Don't trust" }).click();
-    const dialog = trustDialog(page);
-    await expect(dialog).toBeVisible({ timeout: 15000 });
-    await dialog.getByRole("button", { name: "Don't trust" }).click();
 
-    await expect(trustDialog(page)).toHaveCount(0);
     await page.waitForTimeout(3000);
+    await expect(trustDialog(page)).toHaveCount(0);
     for (const id of FILE_IDS) await expect(title(page, id)).toHaveCount(0);
     expect(writes(portal)).toEqual([]);
   });
@@ -337,6 +364,7 @@ test.describe("Files the organization returned to a member", () => {
     await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
 
     await openRoom(page);
+    await trustIssued(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
 
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);
@@ -353,6 +381,7 @@ test.describe("Files the organization returned to a member", () => {
     await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
 
     await openRoom(page);
+    await trustIssued(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
 
     await expect.poll(() => writes(portal).length, { timeout: 20000 }).toBe(1);

@@ -58,6 +58,7 @@ import {
   rangedQuery,
   roomsOfPort,
   validationProblem,
+  recoveryWrapMakerOf,
   type RoomCoverage,
 } from "../files/encryptedFiles";
 
@@ -904,6 +905,12 @@ export const recoveryKeyHandlers = (
   /** The roles a private room offers (ContentCreator, Editing, Read, RoomManager); shortcut: one set for every type of user until the server's group 5 names them. */
   const OFFERED_ROLES = [2, 9, 10, 11];
   const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
+  /** The different ids of a list of integers, first occurrence first; null for no list, a non-integer or more than `limit`. */
+  const fileIdsOf = (value: unknown, limit: number) => {
+    if (!Array.isArray(value) || value.some((id) => !Number.isInteger(id))) return null;
+    const ids = Array.from(new Set(value as number[]));
+    return ids.length > limit ? null : ids;
+  };
 
   const successionRoomHandlers = () => [
     /**
@@ -1048,6 +1055,134 @@ export const recoveryKeyHandlers = (
       roomHistory.push({ roomId, action: "RecoveryKeyRoomOwnerAssigned", userId, by: caller ?? "" });
       audit.push({ action: "RecoveryKeyRoomOwnerAssigned", userId, roomId, fileIds: [] });
       return okResponse({ roomId, ownerId: userId });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.GetRecoveryKeyRoomWraps (HttpGet
+     * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyRoomWrapsDto, shape at
+     * ../server 640ec3d804; the logic by the server delta, "A recovery
+     * administrator reads the entries of the recovery key of a room", until
+     * the server's group 6): `afterFileId` from 0 and `count` from 1 to 200
+     * (200 when left out), else 400 before anything; the shared checks and
+     * the room; then the entries stored for the recovery key only, ascending
+     * by file id, after `afterFileId`, each with `makerId`, the user id at
+     * bytes 38 to 53 of the wrap (EMPTY_GUID for a value that is no version
+     * 3 wrap). Nothing goes to the audit trail.
+     */
+    http.get(`${url}/rooms/:roomId(\\d+)/wraps`, ({ request, params }) => {
+      const roomId = Number(params.roomId);
+      const query = new URL(request.url).searchParams;
+      requests.push({ method: "GET", url: `${url}/rooms/${roomId}/wraps?${query}` });
+      const after = query.has("afterFileId") ? Number(query.get("afterFileId")) : 0;
+      const count = query.has("count") ? Number(query.get("count")) : 200;
+      if (!Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 200) {
+        return errorResponse(400, "The value is out of range");
+      }
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const found = successionRoom(roomId);
+      if (found.refusal) return found.refusal;
+      const next = found.room.recoveryEntries(key!.id).filter((entry) => entry.fileId > after);
+      return okResponse({
+        wraps: next.slice(0, count).map((entry) => ({
+          ...entry,
+          makerId: recoveryWrapMakerOf(entry.privateKeyEnc) ?? EMPTY_GUID,
+        })),
+        hasMore: next.length > count,
+      });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.GetRecoveryKeyFileHeaders (HttpPost
+     * "recoveryKey/rooms/{roomId}/headers", shape at ../server 640ec3d804;
+     * the logic by the server delta, "A recovery administrator reads the
+     * header bytes of files that have an entry", until the server's group 6):
+     * the shared checks and the room; 400 when `fileIds` is missing, holds an
+     * id that is no integer or more than 50 different ids; then one item per
+     * named file of the room that has an entry for the recovery key, first
+     * occurrence first, with the first 4096 bytes of its content as base64,
+     * any other id left out, and one audit event with the room and those
+     * files. A failure of the storage (500) is not modelled.
+     */
+    http.post(`${url}/rooms/:roomId(\\d+)/headers`, async ({ request, params }) => {
+      const roomId = Number(params.roomId);
+      const body = (await request.json().catch(() => null)) as { fileIds?: unknown } | null;
+      requests.push({ method: "POST", url: `${url}/rooms/${roomId}/headers`, body });
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const found = successionRoom(roomId);
+      if (found.refusal) return found.refusal;
+      const ids = fileIdsOf(body?.fileIds, 50);
+      if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
+      const withEntry = new Set(found.room.recoveryEntries(key!.id).map((entry) => entry.fileId));
+      const given = ids.filter((id) => withEntry.has(id));
+      if (given.length > 0) {
+        audit.push({ action: "RecoveryKeyHeadersRead", userId: caller ?? "", roomId, fileIds: given });
+      }
+      return okResponse(
+        given.map((fileId) => ({
+          fileId,
+          header: btoa(String.fromCharCode(...Array.from(found.room.headerOf(fileId) ?? []))),
+        })),
+      );
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.DeleteRecoveryKeyWraps (HttpDelete
+     * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyWrapsDeletedDto, shape at
+     * ../server 640ec3d804; the logic by the server delta, "A recovery
+     * administrator deletes entries of the recovery key", until the server's
+     * group 6): the shared checks and the room, whose refusals carry no
+     * error type; 400 when `fileIds` is missing, holds an id that is no
+     * integer or more than 200 different ids (RecoveryKeyManager.MaxWraps),
+     * and for a missing or empty `passwordHash`; 403 for blocked attempts and
+     * for another hash than the caller's own, each with its own message (the
+     * error types come with the server's group 3); otherwise the entries of
+     * the recovery key of the named files are deleted, nobody else's, the
+     * files that lost one are answered, and one audit event is written.
+     */
+    http.delete(`${url}/rooms/:roomId(\\d+)/wraps`, async ({ request, params }) => {
+      const roomId = Number(params.roomId);
+      const body = (await request.json().catch(() => null)) as
+        | { fileIds?: unknown; passwordHash?: unknown }
+        | null;
+      requests.push({ method: "DELETE", url: `${url}/rooms/${roomId}/wraps`, body });
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      const found = successionRoom(roomId);
+      if (found.refusal) return found.refusal;
+      const ids = fileIdsOf(body?.fileIds, 200);
+      if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
+      const refusedPassword = passwordRefusal(body);
+      if (refusedPassword) return refusedPassword;
+      const deleted = ids.filter((fileId) => found.room.deleteRecoveryEntry(fileId, key!.id));
+      audit.push({ action: "RecoveryKeyWrapsDeleted", userId: caller ?? "", roomId, fileIds: deleted });
+      return okResponse({ fileIds: deleted });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.SetRecoveryKeyVerified (HttpPut
+     * "recoveryKey/verified", RecoveryKeyVerifiedDto, shape at ../server
+     * 640ec3d804; the logic by the server delta, "The time of a finished check
+     * is stored for the portal", until the server's group 6): the shared
+     * checks; 400 without `id`; 409 for an id that is not the current key's;
+     * otherwise the time in UTC is stored, the list of the rooms carries it,
+     * and one audit event is written.
+     */
+    http.put(`${url}/verified`, async ({ request }) => {
+      const body = (await request.json().catch(() => null)) as { id?: unknown } | null;
+      requests.push({ method: "PUT", url: `${url}/verified`, body });
+      const refused = successionRefusal(request);
+      if (refused) return refused;
+      if (typeof body?.id !== "string" || !GUID.test(body.id)) {
+        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'id')");
+      }
+      if (body.id.toLowerCase() !== key!.id.toLowerCase()) {
+        return errorResponse(409, "The key is not the current recovery key");
+      }
+      verifiedOn = new Date().toISOString();
+      audit.push({ action: "RecoveryKeyVerified", userId: caller ?? "", roomId: 0, fileIds: [] });
+      return okResponse({ id: key!.id, verifiedOn });
     }),
   ];
 

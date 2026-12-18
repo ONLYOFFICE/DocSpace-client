@@ -2412,3 +2412,223 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     return thisRoom();
   };
 });
+
+describe("privacyroom mock - the check of the entries of the recovery key (GetRecoveryKeyRoomWraps, GetRecoveryKeyFileHeaders, DeleteRecoveryKeyWraps, SetRecoveryKeyVerified, shapes at ../server 640ec3d804; the logic by the server delta until its group 6)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const ROOM_URL = `${KEY_URL}/rooms/${FILES_ROOM_ID}`;
+  const MAKER = "a1b2c3d4-0000-4000-8000-00000000abcd";
+  const KEY_ID = () => recoveryHandle.current!.getRecoveryKey()!.id;
+  /** A version 3 wrap of 102 bytes made by `maker`, as IsWrapOf reads it. */
+  const wrapBy = (maker: string, seed: number) => {
+    const bytes = new Uint8Array(102).fill(seed);
+    bytes[4] = 3;
+    const hex = maker.replace(/-/g, "");
+    for (let i = 0; i < 16; i += 1) bytes[38 + i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    return btoa(String.fromCharCode(...Array.from(bytes)));
+  };
+  const call = async (method: string, path: string, body?: unknown) => {
+    const res = await fetch(`${path}`, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as { response?: unknown; error?: { message: string; type?: string } },
+    };
+  };
+  const wraps = (query = "") => call("GET", `${ROOM_URL}/wraps${query}`);
+  const headers = (fileIds: unknown) => call("POST", `${ROOM_URL}/headers`, { fileIds });
+  const deleteWraps = (fileIds: unknown, passwordHash?: string) =>
+    call("DELETE", `${ROOM_URL}/wraps`, passwordHash === undefined ? { fileIds } : { fileIds, passwordHash });
+  const verified = (id?: string) => call("PUT", `${KEY_URL}/verified`, id === undefined ? {} : { id });
+  const entryOf = (fileId: number) =>
+    filesHandle.current!.getFiles().find((f) => f.id === fileId)!.fileKeys.map((k) => String(k.userId));
+  const uncovered = async () =>
+    (
+      (await call("GET", `${KEY_URL}/rooms`)).body.response as {
+        rooms: Array<{ roomId: number; uncoveredFiles: number }>;
+      }
+    ).rooms.find((r) => r.roomId === FILES_ROOM_ID)!.uncoveredFiles;
+
+  beforeEach(async () => {
+    await fetch(KEY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
+    });
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setFiles([
+      { id: 733, title: "c.docx", encrypted: true, bytes: new Uint8Array(10000).fill(7) },
+      { id: 731, title: "a.docx", encrypted: true, bytes: new Uint8Array(100).fill(1) },
+      { id: 732, title: "b.docx", encrypted: true, bytes: new Uint8Array(100).fill(2) },
+    ]);
+    for (const id of [731, 732, 733]) {
+      filesHandle.current!.setFileKeys(id, [
+        { userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "member" },
+        ...(id === 732 ? [] : [{ userId: KEY_ID(), publicKeyId: KEY_ID(), privateKeyEnc: wrapBy(MAKER, id % 256) }]),
+      ]);
+    }
+  });
+
+  it("Page of entries", async () => {
+    const first = (await wraps("?count=1")).body.response as {
+      wraps: Array<{ fileId: number; privateKeyEnc: string; makerId: string }>;
+      hasMore: boolean;
+    };
+    expect(first.wraps).toEqual([{ fileId: 731, privateKeyEnc: wrapBy(MAKER, 731 % 256), makerId: MAKER }]);
+    expect(first.hasMore).toBe(true);
+
+    const next = (await wraps("?afterFileId=731")).body.response as { wraps: Array<{ fileId: number }>; hasMore: boolean };
+    expect(next.wraps.map((w) => w.fileId)).toEqual([733]);
+    expect(next.hasMore).toBe(false);
+    expect((await wraps("?count=201")).status).toBe(400);
+  });
+
+  it("Room without entries", async () => {
+    for (const id of [731, 733]) {
+      filesHandle.current!.setFileKeys(id, [{ userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "member" }]);
+    }
+
+    expect((await wraps()).body.response).toEqual({ wraps: [], hasMore: false });
+  });
+
+  it("Audit of the entries read", async () => {
+    await wraps();
+
+    expect(recoveryHandle.current!.getAudit()).toEqual([]);
+  });
+
+  it("Entries of the recovery key", async () => {
+    const answer = (await wraps()).body.response as { wraps: Array<{ privateKeyEnc: string }> };
+
+    expect(answer.wraps.map((w) => w.privateKeyEnc)).not.toContain("member");
+  });
+
+  it("File with an entry", async () => {
+    const answer = (await headers([731])).body.response as Array<{ fileId: number; header: string }>;
+
+    expect(answer).toEqual([{ fileId: 731, header: btoa(String.fromCharCode(...Array.from(new Uint8Array(100).fill(1)))) }]);
+  });
+
+  it("More files than the limit", async () => {
+    const many = Array.from({ length: 51 }, (_, i) => 731 + i);
+
+    const { status } = await headers(many);
+
+    expect(status).toBe(400);
+    expect(recoveryHandle.current!.getAudit()).toEqual([]);
+    expect((await headers([...many.slice(0, 50), 731])).status).toBe(200);
+  });
+
+  it("File without an entry", async () => {
+    const answer = (await headers([732, 999, 731, 731])).body.response as Array<{ fileId: number }>;
+
+    expect(answer.map((h) => h.fileId)).toEqual([731]);
+  });
+
+  it("Audit of the header bytes", async () => {
+    await headers([731, 732, 733]);
+
+    expect(recoveryHandle.current!.getAudit()).toEqual([
+      { action: "RecoveryKeyHeadersRead", userId: "user", roomId: FILES_ROOM_ID, fileIds: [731, 733] },
+    ]);
+  });
+
+  it("Content of a file", async () => {
+    const answer = (await headers([733])).body.response as Array<{ header: string }>;
+
+    expect(atob(answer[0].header)).toHaveLength(4096);
+    expect((await headers([732])).body.response).toEqual([]);
+  });
+
+  it("Entries deleted", async () => {
+    const before = await uncovered();
+
+    const { status, body } = await deleteWraps([731, 732], RECOVERY_KEY_OWNER_PASSWORD_HASH);
+
+    expect(status).toBe(200);
+    expect(body.response).toEqual({ fileIds: [731] });
+    expect(entryOf(731)).toEqual([CALLER]);
+    expect(await uncovered()).toBe(before + 1);
+    expect(recoveryHandle.current!.getAudit().map((e) => e.action)).toEqual(["RecoveryKeyWrapsDeleted"]);
+  });
+
+  it("Password missing or wrong", async () => {
+    expect((await deleteWraps([731])).status).toBe(400);
+    expect((await deleteWraps([731], "")).status).toBe(400);
+    expect((await deleteWraps([731], "wrong")).status).toBe(403);
+
+    for (const id of [731, 733]) expect(entryOf(id)).toContain(KEY_ID());
+  });
+
+  it("Refusals told apart", async () => {
+    const wrong = await deleteWraps([731], "wrong");
+    recoveryHandle.current!.setPasswordBlocked("user", true);
+    const blocked = await deleteWraps([731], RECOVERY_KEY_OWNER_PASSWORD_HASH);
+    recoveryHandle.current!.setPasswordBlocked("user", false);
+    const room = await call("DELETE", `${KEY_URL}/rooms/12345/wraps`, {
+      fileIds: [731],
+      passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH,
+    });
+
+    expect([wrong.status, blocked.status]).toEqual([403, 403]);
+    expect(wrong.body.error?.message).not.toBe(blocked.body.error?.message);
+    expect(room.status).toBe(404);
+    expect(room.body.error?.type).toBeUndefined();
+    expect(entryOf(731)).toContain(KEY_ID());
+  });
+
+  it("More files than the limit of the deletion", async () => {
+    const many = Array.from({ length: 201 }, (_, i) => 731 + i);
+
+    expect((await deleteWraps(many, RECOVERY_KEY_OWNER_PASSWORD_HASH)).status).toBe(400);
+    expect(entryOf(731)).toContain(KEY_ID());
+  });
+
+  it("Entries of members", async () => {
+    filesHandle.current!.setFileKeys(731, [
+      { userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "member" },
+      { userId: "link-1", publicKeyId: "link-1", privateKeyEnc: "link" },
+      { userId: KEY_ID(), publicKeyId: KEY_ID(), privateKeyEnc: wrapBy(MAKER, 1) },
+    ]);
+
+    await deleteWraps([731], RECOVERY_KEY_OWNER_PASSWORD_HASH);
+
+    expect(entryOf(731)).toEqual([CALLER, "link-1"]);
+  });
+
+  it("Time recorded", async () => {
+    const { status, body } = await verified(KEY_ID());
+
+    const answer = body.response as { id: string; verifiedOn: string };
+    expect(status).toBe(200);
+    expect(answer.id).toBe(KEY_ID());
+    expect(answer.verifiedOn).toMatch(/Z$/);
+    expect(((await call("GET", `${KEY_URL}/rooms`)).body.response as { verifiedOn?: string }).verifiedOn).toBe(
+      answer.verifiedOn,
+    );
+  });
+
+  it("Key that is not current", async () => {
+    expect((await verified("0e0e0e0e-0000-4000-8000-000000000001")).status).toBe(409);
+    expect((await verified()).status).toBe(400);
+    expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+  });
+
+  it("Never checked", async () => {
+    expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+  });
+
+  it("Routes of the check refused to everybody else", async () => {
+    const OUTSIDER = "a0a0a0a0-0000-4000-8000-000000000009";
+    recoveryHandle.current!.setDocSpaceAdmin(OUTSIDER, true);
+    recoveryHandle.current!.setCaller(OUTSIDER);
+
+    expect((await wraps()).status).toBe(403);
+    expect((await headers([731])).status).toBe(403);
+    expect((await deleteWraps([731], recoveryPasswordHashOf(OUTSIDER))).status).toBe(403);
+    expect((await verified(KEY_ID())).status).toBe(403);
+    expect(entryOf(731)).toContain(KEY_ID());
+  });
+});

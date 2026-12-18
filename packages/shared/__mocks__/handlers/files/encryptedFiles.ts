@@ -57,6 +57,21 @@ const isRecoveryKeyWrapOf = (value: string, makerId: string) => {
   return maker === makerId.replace(/-/g, "").toLowerCase();
 };
 
+/** The user id at bytes 38 to 53 of a version 3 wrap, as IsWrapOf reads it; null for any other value. */
+export const recoveryWrapMakerOf = (value: string) => {
+  let bytes: string;
+  try {
+    bytes = atob(value);
+  } catch {
+    return null;
+  }
+  if (bytes.length !== 102 || btoa(bytes) !== value || bytes.charCodeAt(4) !== 3) return null;
+  const hex = Array.from(bytes.slice(38, 54), (c) =>
+    c.charCodeAt(0).toString(16).padStart(2, "0"),
+  ).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+};
+
 export type EncryptedFileKey = {
   userId: string;
   publicKeyId: string;
@@ -368,6 +383,12 @@ export type RoomFileAccess = {
   ) => void;
   /** Makes a user the owner of the room. */
   setOwner: (userId: string) => void;
+  /** The entries stored for the recovery key `keyId`, ascending by file id. */
+  recoveryEntries: (keyId: string) => Array<{ fileId: number; privateKeyEnc: string }>;
+  /** The first 4096 bytes of the stored content of a file of the room, or null for none. */
+  headerOf: (fileId: number) => Uint8Array | null;
+  /** Deletes the entry of the recovery key `keyId` of one file; false when it had none. */
+  deleteRecoveryEntry: (fileId: number, keyId: string) => boolean;
   isSaas: () => boolean;
   write: (
     fileId: number,
@@ -1061,6 +1082,28 @@ export const encryptedFilesHandlers = (
     },
     setOwner: (userId) => {
       ownerId = userId;
+    },
+    recoveryEntries: (keyId) => {
+      const id = keyId.toLowerCase();
+      return Array.from(files.values())
+        .filter((f) => f.encrypted)
+        .sort((a, b) => a.id - b.id)
+        .flatMap((f) =>
+          f.fileKeys
+            .filter((k) => String(k.userId).toLowerCase() === id)
+            .map((k) => ({ fileId: f.id, privateKeyEnc: k.privateKeyEnc })),
+        );
+    },
+    headerOf: (fileId) => {
+      const f = files.get(fileId);
+      return f ? (f.bytes ?? new Uint8Array(0)).slice(0, 4096) : null;
+    },
+    deleteRecoveryEntry: (fileId, keyId) => {
+      const f = files.get(fileId);
+      const id = keyId.toLowerCase();
+      if (!f || !f.fileKeys.some((k) => String(k.userId).toLowerCase() === id)) return false;
+      f.fileKeys = f.fileKeys.filter((k) => String(k.userId).toLowerCase() !== id);
+      return true;
     },
     isSaas: () => isSaas,
     write: (fileId, body) => {

@@ -221,3 +221,18 @@ export type TRecoveryRoomMember = {
 
 /** The owner the organization assigned to a private room (RecoveryRoomOwnerDto). */
 export type TRecoveryRoomOwner = { roomId: number; ownerId: string };
+
+/** One entry of the recovery key of a file of a room, with the user whose app made it (RecoveryKeyRoomWrapDto). */
+export type TRecoveryKeyRoomWrap = { fileId: number; privateKeyEnc: string; makerId: string };
+
+/** One page of the entries of the recovery key of a room (RecoveryKeyRoomWrapsDto). */
+export type TRecoveryKeyRoomWraps = { wraps: TRecoveryKeyRoomWrap[]; hasMore: boolean };
+
+/** The first 4096 bytes of a file, as base64 (RecoveryKeyFileHeaderDto). */
+export type TRecoveryKeyFileHeader = { fileId: number; header: string };
+
+/** The files whose entry of the recovery key was deleted (RecoveryKeyWrapsDeletedDto). */
+export type TRecoveryKeyWrapsDeleted = { fileIds: number[] };
+
+/** The time of a finished check stored for a key (RecoveryKeyVerifiedDto). */
+export type TRecoveryKeyVerified = { id: string; verifiedOn: string };

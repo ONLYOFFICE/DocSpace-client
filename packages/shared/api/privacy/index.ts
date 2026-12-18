@@ -58,6 +58,10 @@ import type {
   TRecoveryKeyRooms,
   TRecoveryRoomMember,
   TRecoveryRoomOwner,
+  TRecoveryKeyRoomWraps,
+  TRecoveryKeyFileHeader,
+  TRecoveryKeyWrapsDeleted,
+  TRecoveryKeyVerified,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -251,6 +255,48 @@ export async function setRecoveryRoomOwner(roomId: number, userId: string) {
     url: `privacyroom/recoveryKey/rooms/${roomId}/owner`,
     data: { userId },
   })) as TRecoveryRoomOwner;
+}
+
+const recoveryRoomUrl = (roomId: number) => `privacyroom/recoveryKey/rooms/${roomId}`;
+
+/** One page of the entries of the recovery key of a room, after `afterFileId` (getRecoveryKeyRoomWraps). */
+export async function getRecoveryKeyRoomWraps(roomId: number, afterFileId = 0, count?: number) {
+  return (await request({
+    method: "get",
+    url: `${recoveryRoomUrl(roomId)}/wraps`,
+    params: count === undefined ? { afterFileId } : { afterFileId, count },
+  })) as TRecoveryKeyRoomWraps;
+}
+
+/** The first 4096 bytes of at most 50 files of a room that have an entry (getRecoveryKeyFileHeaders). */
+export async function getRecoveryKeyFileHeaders(roomId: number, fileIds: number[]) {
+  return ((await request({
+    method: "post",
+    url: `${recoveryRoomUrl(roomId)}/headers`,
+    data: { fileIds },
+  })) ?? []) as TRecoveryKeyFileHeader[];
+}
+
+/** Deletes the entries of the recovery key of at most 200 files of a room, with the caller's password hash (deleteRecoveryKeyWraps). */
+export async function deleteRecoveryKeyWraps(
+  roomId: number,
+  fileIds: number[],
+  passwordHash: string,
+) {
+  return (await request({
+    method: "delete",
+    url: `${recoveryRoomUrl(roomId)}/wraps`,
+    data: { fileIds, passwordHash },
+  })) as TRecoveryKeyWrapsDeleted;
+}
+
+/** Stores the time of a finished check of the key `keyId` (setRecoveryKeyVerified). */
+export async function setRecoveryKeyVerified(keyId: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/verified",
+    data: { id: keyId },
+  })) as TRecoveryKeyVerified;
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

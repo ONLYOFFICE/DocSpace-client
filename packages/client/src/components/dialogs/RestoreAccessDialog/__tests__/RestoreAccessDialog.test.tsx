@@ -102,26 +102,74 @@ beforeEach(() => {
 
 afterEach(() => vi.clearAllMocks());
 
-const renderDialog = () =>
+const renderDialog = (visible = true) =>
   render(
-    <RestoreAccessDialog visible onClose={vi.fn()} user={user} published={published} />,
+    <RestoreAccessDialog visible={visible} onClose={vi.fn()} user={user} published={published} />,
   );
+
+const compared = () =>
+  screen.getByRole("checkbox", { name: "Common:RestoreAccessFingerprintCompared" });
+
+const tickAndContinue = async (actor: ReturnType<typeof userEvent.setup>) => {
+  await screen.findByTestId("restore_access_key");
+  await actor.click(compared());
+  await actor.click(screen.getByTestId("restore_access_continue"));
+};
 
 const startRecovery = async () => {
   const actor = userEvent.setup();
   const view = renderDialog();
-  await actor.click(await screen.findByTestId("restore_access_continue"));
+  await tickAndContinue(actor);
   await actor.click(screen.getByRole("button", { name: "submit words" }));
   await screen.findByTestId("restore_access_key_in_memory");
   return { actor, view };
 };
 
-describe("The recovery dialog shows the user's keys before the words", () => {
+describe("The recovery dialog shows the fingerprint of the user's active key before the words", () => {
   it("User with a new key", async () => {
     renderDialog();
 
     expect(await screen.findByTestId("restore_access_key")).toHaveTextContent("abcd");
-    expect(screen.getByText("Common:RestoreAccessKeysText")).toBeInTheDocument();
+    expect(screen.getByText("Common:RestoreAccessKeyText")).toBeInTheDocument();
+  });
+
+  it("Box not ticked", async () => {
+    const actor = userEvent.setup();
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+
+    expect(compared()).not.toBeChecked();
+    expect(screen.getByTestId("restore_access_continue")).toBeDisabled();
+    await actor.click(screen.getByTestId("restore_access_continue"));
+
+    expect(screen.queryByTestId("words_input")).not.toBeInTheDocument();
+    expect(openRecoverySession).not.toHaveBeenCalled();
+  });
+
+  it("Box ticked", async () => {
+    const actor = userEvent.setup();
+    renderDialog();
+
+    await tickAndContinue(actor);
+
+    expect(await screen.findByTestId("words_input")).toBeInTheDocument();
+  });
+
+  it("Box unticked when the dialog is opened again", async () => {
+    const actor = userEvent.setup();
+    const view = renderDialog();
+    await screen.findByTestId("restore_access_key");
+    await actor.click(compared());
+
+    view.rerender(
+      <RestoreAccessDialog visible={false} onClose={vi.fn()} user={user} published={published} />,
+    );
+    view.rerender(
+      <RestoreAccessDialog visible onClose={vi.fn()} user={user} published={published} />,
+    );
+
+    expect(compared()).not.toBeChecked();
+    expect(screen.getByTestId("restore_access_continue")).toBeDisabled();
   });
 
   it("Nothing to return", async () => {
@@ -154,7 +202,7 @@ describe("The words of the organization key are typed once per recovery", () => 
     );
     const actor = userEvent.setup();
     renderDialog();
-    await actor.click(await screen.findByTestId("restore_access_continue"));
+    await tickAndContinue(actor);
     await actor.click(screen.getByRole("button", { name: "submit words" }));
 
     expect(await screen.findByTestId("words_input")).toHaveTextContent(

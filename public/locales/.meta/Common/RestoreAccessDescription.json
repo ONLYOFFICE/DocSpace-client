@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/components/dialogs/RestoreAccessDialog/index.tsx",
       "line_number": 172,
-      "context": "<ModalDialog.Body>\n {step === \"keys\" && keys ? (\n canStart ? (\n <>\n <Text as=\"p\">\n {t(\"Common:RestoreAccessDescription\", {\n userName: user.displayName,\n })}\n </Text>\n <Text as=\"p\">{t(\"Common:RestoreAccessKeysText\")}</Text>\n {keys.map((key) => (",
+      "context": "<ModalDialog.Body>\n {step === \"keys\" && keys ? (\n canStart ? (\n <>\n <Text as=\"p\">\n {t(\"Common:RestoreAccessDescription\", {\n userName: user.displayName,\n })}\n </Text>\n <Text as=\"p\">{t(\"Common:RestoreAccessKeyText\")}</Text>\n {keys.map((key) => (",
       "module": "/packages/client"
     }
   ],

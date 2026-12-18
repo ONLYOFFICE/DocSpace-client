@@ -53,6 +53,7 @@ import {
   type RestoreRoomProgress,
 } from "@docspace/shared/services/private-room/recovery-key-restore";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import {
   ModalDialog,
   ModalDialogType,
@@ -83,7 +84,12 @@ const RestoreAccessDialog = ({
   const [rooms, setRooms] = useState<RestoreRoomProgress[]>([]);
   const [inMemory, setInMemory] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [compared, setCompared] = useState(false);
   const session = useRef<RecoverySession | null>(null);
+
+  useEffect(() => {
+    if (visible) setCompared(false);
+  }, [visible]);
 
   useEffect(() => {
     let live = true;
@@ -173,12 +179,18 @@ const RestoreAccessDialog = ({
                   userName: user.displayName,
                 })}
               </Text>
-              <Text as="p">{t("Common:RestoreAccessKeysText")}</Text>
+              <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
               {keys.map((key) => (
                 <Text as="p" key={key.id} dataTestId="restore_access_key">
                   <FingerprintGroups fingerprint={key.fingerprint} />
                 </Text>
               ))}
+              <Checkbox
+                isChecked={compared}
+                onChange={() => setCompared((checked) => !checked)}
+                label={t("Common:RestoreAccessFingerprintCompared")}
+                dataTestId="restore_access_fingerprint_compared"
+              />
             </>
           ) : (
             <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
@@ -211,6 +223,7 @@ const RestoreAccessDialog = ({
             scale
             primary
             testId="restore_access_continue"
+            isDisabled={!compared}
             onClick={() => setStep("words")}
           />
         ) : null}

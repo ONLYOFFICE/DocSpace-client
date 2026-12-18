@@ -43,6 +43,7 @@ import {
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   openRecoverySession,
   RecoverySessionKeyMismatchError,
@@ -95,14 +96,12 @@ const RestoreAccessDialog = ({
     let live = true;
     Promise.all([getRecoveryUserKeys(user.id), getRecoveryRooms(user.id, 0, 1)])
       .then(async ([userKeys, page]) => {
-        const withFingerprints = await Promise.all(
-          userKeys.map(async (key) => ({
-            ...key,
-            fingerprint: await getPublicKeyFingerprint(key.publicKey),
-          })),
-        );
+        const active = selectUserKey(userKeys);
+        const withFingerprint = active
+          ? [{ ...active, fingerprint: await getPublicKeyFingerprint(active.publicKey) }]
+          : [];
         if (!live) return;
-        setKeys(withFingerprints);
+        setKeys(withFingerprint);
         setHasFiles(page.rooms.length > 0);
       })
       .catch((error) => {

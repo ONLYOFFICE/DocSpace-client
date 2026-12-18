@@ -47,6 +47,9 @@ import {
   type RestoreRoomProgress,
 } from "@docspace/shared/services/private-room/recovery-key-restore";
 
+import { getUserEncryptionKeysImpl } from "SRC_DIR/store/uploadDataStore/selectors.helpers";
+import type UploadDataStore from "SRC_DIR/store/UploadDataStore";
+
 import RestoreAccessDialog from "..";
 
 const published = { id: "rk", publicKey: "pub" };
@@ -131,6 +134,29 @@ describe("The recovery dialog shows the fingerprint of the user's active key bef
 
     expect(await screen.findByTestId("restore_access_key")).toHaveTextContent("abcd");
     expect(screen.getByText("Common:RestoreAccessKeyText")).toBeInTheDocument();
+  });
+
+  it("User with several keys", async () => {
+    const pairs = [
+      { id: "k-new", publicKey: "1111", date: "2026-06-01T00:00:00Z" },
+      { id: "k-old", publicKey: "2222", date: "2026-01-01T00:00:00Z" },
+    ];
+    vi.mocked(getRecoveryUserKeys).mockResolvedValue(pairs);
+    const actor = userEvent.setup();
+    renderDialog();
+
+    expect(await screen.findAllByTestId("restore_access_key")).toHaveLength(1);
+    expect(screen.getByTestId("restore_access_key")).toHaveTextContent("1111");
+    await tickAndContinue(actor);
+    await actor.click(screen.getByRole("button", { name: "submit words" }));
+
+    expect(restoreUserAccess).toHaveBeenCalledWith(
+      expect.objectContaining({ userKey: expect.objectContaining({ id: "k-new" }) }),
+    );
+    const own = getUserEncryptionKeysImpl({
+      userStore: { encryptionKeys: pairs, user: { id: "u1" } },
+    } as unknown as UploadDataStore);
+    expect(own.publicKeyId).toBe("k-new");
   });
 
   it("Box not ticked", async () => {

@@ -10,6 +10,7 @@ import { generateDEK } from "../../encryption/file-keys";
 import { wrapDekForRecoveryKey } from "../../encryption/hpke";
 import { generateIdentityKeyPair } from "../../encryption/identity";
 import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
+import { selectUserKey } from "../../encryption/select-user-key";
 import { openRecoverySession } from "../../encryption/recovery-session";
 import { unwrapDekForCurrentUser } from "../../encryption/room-file-access";
 import { getTofuStore, resetTofuStores } from "../../encryption/tofu-store";
@@ -176,6 +177,28 @@ describe("Access is returned to a user from the organization's entries", () => {
       });
       expect(dek).toEqual(deks.get(fileId));
     }
+  });
+
+  it("User with several keys", async () => {
+    const old = await generateIdentityKeyPair();
+    const pairs = [
+      { id: USER_KEY_ID, publicKey: pub(user), date: "2026-06-01T00:00:00Z" },
+      { id: "88888888-8888-4888-8888-888888888888", publicKey: pub(old), date: "2026-01-01T00:00:00Z" },
+    ];
+    await addFiles(1, [1]);
+
+    await restore(selectUserKey(pairs)!);
+
+    const opens = (identity: IdentityKeyPair, publicKeyId: string) =>
+      unwrapDekForCurrentUser({
+        fileKeys: [{ userId: USER_ID, publicKeyId, privateKeyEnc: server.stored.get(1)! }],
+        roomMemberKeys: [],
+        currentUserId: USER_ID,
+        currentIdentity: identity,
+        fileId: 1,
+      });
+    expect(await opens(user, USER_KEY_ID)).toEqual(deks.get(1));
+    expect(await opens(old, pairs[1].id).catch(() => null)).not.toEqual(deks.get(1));
   });
 
   it("File of an author who replaced the key", async () => {

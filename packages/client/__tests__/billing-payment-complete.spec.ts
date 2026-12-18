@@ -549,7 +549,7 @@ test.describe("Payment complete page", () => {
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
 
     await page.goto(`${baseUrl}${completeUrl()}`);
 
@@ -557,8 +557,11 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByText(
-        "Your card was saved successfully. Please try topping up your wallet again.",
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Try again in Wallet");
@@ -573,7 +576,7 @@ test.describe("Payment complete page", () => {
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
     const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
 
     await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
@@ -582,8 +585,11 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByText(
-        "Your card was saved successfully. Please try topping up your wallet again.",
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Try again in Wallet");
@@ -627,7 +633,7 @@ test.describe("Payment complete page", () => {
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
 
     await page.goto(
       `${baseUrl}${completeUrl({ amount: "100", service: "docs-connect", users: "50", add: "50", price: "100" })}`,
@@ -637,7 +643,12 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
-      page.getByText("You can retry from Docs Connect."),
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
+      ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Try again in Wallet");
 
@@ -789,5 +800,77 @@ test.describe("Payment complete page", () => {
     await backToBillingButton(page).click();
 
     await page.waitForURL("**/billing/overview");
+  });
+});
+
+test.describe("Payment complete page: a top-up that fails", () => {
+  const CARD_SAVED = "Your payment method was saved successfully.";
+  const DECLINED =
+    "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  test.beforeEach(async ({ mockRequest }) => {
+    useSaasBilling(mockRequest);
+    mockRequest.use(serviceStateHandler(), updateWalletHandler());
+  });
+
+  test("a declined top-up fails the payment and says so on the card", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)),
+    );
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
+
+    await expect(page.getByText("Payment failed", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(page.getByText(CARD_SAVED, { exact: true })).toBeVisible();
+    await expect(page.getByText(DECLINED)).toBeVisible();
+    await expect(page.getByTestId("toast-content")).toHaveCount(0);
+    await expect(errorButton(page)).toHaveText("Try again in Wallet");
+    expect(changes).toHaveLength(0);
+
+    await expectScreenshot(page, shot("top-up-declined.png"));
+
+    await errorButton(page).click();
+
+    await page.waitForURL("**/billing/addons/backup");
+  });
+
+  test("a top-up nobody confirmed asks to check the wallet before activating", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), billingFailed));
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
+
+    await expect(page.getByText("Warning", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(page.getByText(UNCONFIRMED)).toBeVisible();
+    await expect(errorButton(page)).toHaveText("Go to Wallet");
+    expect(changes).toHaveLength(0);
+
+    await expectScreenshot(page, shot("top-up-unconfirmed.png"));
+
+    await errorButton(page).click();
+
+    await page.waitForURL("**/billing/wallet");
   });
 });

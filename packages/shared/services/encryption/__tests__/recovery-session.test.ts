@@ -15,6 +15,12 @@ vi.spyOn(DhkemX25519HkdfSha256.prototype, "serializePrivateKey").mockImplementat
   },
 );
 
+vi.mock("../file-keys", async (io) => {
+  const actual = (await io()) as typeof import("../file-keys");
+  return { ...actual, wipeDek: vi.fn(actual.wipeDek) };
+});
+
+import { encryptFile, generateDEK, wipeDek } from "../file-keys";
 import { generateIdentityKeyPair } from "../identity";
 import { unwrapDEK, wrapDekForRecoveryKey } from "../hpke";
 import {
@@ -59,6 +65,17 @@ const recipient = async () => {
 };
 
 const isZero = (bytes: Uint8Array) => bytes.every((byte) => byte === 0);
+
+const HEADER_BYTES = 4096;
+/** The first bytes of a file the library encrypted, as the server gives them. */
+const headerOf = async (dek: Uint8Array, fileName?: string) => {
+  const { encryptedBlob } = await encryptFile(new Uint8Array(64).fill(1), {
+    dek: dek.slice(),
+    fileName,
+  });
+  return new Uint8Array(await encryptedBlob.slice(0, HEADER_BYTES).arrayBuffer());
+};
+
 
 describe("The private half of the recovery key is held by one recovery session", () => {
   it("Words of another key", async () => {
@@ -177,7 +194,7 @@ describe("The recovery private key lives for one operation", () => {
 
     expect(values.some((value) => value instanceof Uint8Array)).toBe(false);
     expect(Object.keys(session).sort()).toEqual(
-      ["close", "isOpen", "issue", "keyId", "onClose"].sort(),
+      ["check", "close", "isOpen", "issue", "keyId", "onClose"].sort(),
     );
     session.close();
   });
@@ -199,5 +216,161 @@ describe("The recovery private key lives for one operation", () => {
     for (const banned of ["secret-storage", "device-unlock-store", "passkey"]) {
       expect(imports.filter((path) => path.includes(banned))).toEqual([]);
     }
+  });
+});
+
+describe("Stored entries of the recovery key are checked against the files", () => {
+  const wipedKeys = () =>
+    vi.mocked(wipeDek).mock.calls.map(([key]) => key as Uint8Array);
+
+  it("Entry made with the key", async () => {
+    const dek = generateDEK();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header: await headerOf(dek, "report.docx"),
+    });
+
+    expect(result).toBe("good");
+    session.close();
+  });
+
+  it("Entry with another file key", async () => {
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(generateDEK()),
+      header: await headerOf(generateDEK(), "report.docx"),
+    });
+
+    expect(result).toBe("bad");
+    session.close();
+  });
+
+  it("Entry that does not open", async () => {
+    const dek = generateDEK();
+    const other = await generateIdentityKeyPair();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const wrapped = await wrapDekForRecoveryKey({
+      dek,
+      makerUserId: MAKER_ID,
+      recoveryPublicKey: other.publicKey,
+      recoveryKeyId: KEY_ID,
+      fileId: FILE_ID,
+    });
+
+    expect(
+      await session.check({ fileId: FILE_ID, wrapped, header: await headerOf(dek, "a.docx") }),
+    ).toBe("bad");
+    expect(
+      await session.check({
+        fileId: FILE_ID + 1,
+        wrapped: await wrappedFor(dek),
+        header: await headerOf(dek, "a.docx"),
+      }),
+    ).toBe("bad");
+    session.close();
+  });
+
+  it("Header without a name", async () => {
+    const dek = generateDEK();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header: await headerOf(dek),
+    });
+
+    expect(result).toBe("unchecked");
+    session.close();
+  });
+
+  it("Name that does not fit", async () => {
+    const dek = generateDEK();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const header = await headerOf(dek, `${"n".repeat(4100)}.docx`);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header,
+    });
+
+    expect(header.byteLength).toBe(HEADER_BYTES);
+    expect(result).toBe("unchecked");
+    session.close();
+  });
+
+  it("Bytes that are no header", async () => {
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(generateDEK()),
+      header: new Uint8Array(HEADER_BYTES).fill(9),
+    });
+
+    expect(result).toBe("unchecked");
+    session.close();
+  });
+
+  it("Nothing kept of the files", async () => {
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const good = generateDEK();
+    vi.mocked(wipeDek).mockClear();
+
+    const outcomes = [
+      await session.check({
+        fileId: FILE_ID,
+        wrapped: await wrappedFor(good),
+        header: await headerOf(good, "kept.docx"),
+      }),
+      await session.check({
+        fileId: FILE_ID,
+        wrapped: await wrappedFor(generateDEK()),
+        header: await headerOf(generateDEK(), "kept.docx"),
+      }),
+    ];
+
+    expect(outcomes).toEqual(["good", "bad"]);
+    const wiped = wipedKeys().filter((key) => key.byteLength === 32);
+    expect(wiped.length).toBeGreaterThanOrEqual(2);
+    for (const key of wiped) expect(isZero(key)).toBe(true);
+    session.close();
+  });
+});
+
+describe("The private half of the recovery key is held by one recovery session: the check", () => {
+  it("Entry checked", async () => {
+    const dek = generateDEK();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const result = await session.check({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header: await headerOf(dek, "secret name.docx"),
+    });
+
+    expect(["good", "bad", "unchecked"]).toContain(result);
+    expect(JSON.stringify(result)).not.toContain("secret");
+    session.close();
+  });
+
+  it("throws after the session is closed", async () => {
+    const dek = generateDEK();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    session.close();
+
+    await expect(
+      session.check({
+        fileId: FILE_ID,
+        wrapped: await wrappedFor(dek),
+        header: await headerOf(dek, "a.docx"),
+      }),
+    ).rejects.toBeInstanceOf(RecoverySessionError);
   });
 });

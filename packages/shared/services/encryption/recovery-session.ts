@@ -40,7 +40,7 @@ import { DhkemX25519HkdfSha256 } from "@hpke/dhkem-x25519";
 import { expand, extract } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
-import { CryptoError } from "./errors";
+import { CryptoError, DecryptionError } from "./errors";
 import { wipeDek } from "./file-keys";
 import { unwrapDekWithRecoveryKey } from "./hpke";
 import { mnemonicToEntropy } from "./recovery";
@@ -50,7 +50,8 @@ import {
   type RoomMemberPublicKey,
   wrapDekForRecipients,
 } from "./room-file-access";
-import type { IdentityKeyPair, ServerAccessKeyDto } from "./types";
+import { decryptFileNameRaw, parseDSE3Header } from "./streaming-encryption";
+import type { DSE3Header, IdentityKeyPair, ServerAccessKeyDto } from "./types";
 import { base64ToUint8Array, utf8 } from "./utils";
 
 /** Scheme version 1, named in its label; a new scheme means a new key. */
@@ -125,6 +126,12 @@ export type RecoverySession = {
     wrapped: string;
     recipients: RoomMemberPublicKey[];
   }) => Promise<ServerAccessKeyDto[]>;
+  /** Whether a stored entry opens the name in its file's header; the holder learns nothing else. */
+  check: (params: {
+    fileId: number;
+    wrapped: string;
+    header: Uint8Array;
+  }) => Promise<"good" | "bad" | "unchecked">;
   close: () => void;
 };
 
@@ -188,6 +195,36 @@ export async function openRecoverySession(
         if (entries.length < recipients.length)
           throw new RecoverySessionError("A recipient was not given the file key");
         return entries;
+      } finally {
+        wipeDek(dek);
+      }
+    },
+    // Spec: encryption-core, "Stored entries of the recovery key are checked against the files"
+    check: async ({ fileId, wrapped, header }) => {
+      if (!open) throw new RecoverySessionError("The recovery session is closed");
+      let parsed: DSE3Header;
+      try {
+        parsed = parseDSE3Header(header);
+      } catch {
+        return "unchecked";
+      }
+      if (!parsed.encryptedName) return "unchecked";
+      let dek: Uint8Array;
+      try {
+        dek = await unwrapDekWithRecoveryKey({
+          fileId,
+          wrapped,
+          recoveryKeyId: published.id,
+          recoveryPrivateKey: privateKey,
+        });
+      } catch {
+        return "bad";
+      }
+      try {
+        await decryptFileNameRaw(parsed.encryptedName, dek, parsed.fileNonce);
+        return "good";
+      } catch (error) {
+        return error instanceof DecryptionError ? "bad" : "unchecked";
       } finally {
         wipeDek(dek);
       }

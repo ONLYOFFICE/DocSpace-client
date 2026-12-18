@@ -244,12 +244,87 @@ in task 2.1, and the mocks wait for that.
 
 ### Server as it landed
 
-Nothing of stage 3b has landed. Task 2.1 fills this section from the
-source of the commits after `acee12ff3a`: what landed with the commit ids,
-every name, status and limit the draft left open, and the table that ties
-each requirement of the `server-contract` delta to a server symbol. The
-mocks and the contract tests are written from this section and the code it
-names, never from the draft.
+Read by task 2.1 on 2026-12-18 from `../server` at `640ec3d804` (the
+shapes, server task 2.1), on top of `558cbbf2bc` and `356f2ebb62` (server
+tasks 1.1 and 1.2) and the merge of `release/v4.1.0` (`b59110883f`). The
+source was read at that commit (`git show`), since the server checkout held
+uncommitted work of the server team; the CodeGraph index of `../server` was
+read as it stood, its sync being locked by the server session.
+
+At this commit the new routes hold no logic: each answers 403 on an
+installation that is not self-hosted (`RecoveryKeyManager.DemandStandalone`)
+and an empty answer of its shape otherwise, and a query value out of range
+is refused with 400 by the request validation first. The XML docs and the
+Swagger responses state the behaviour; the server groups that bring it are
+named per route below. The mocks of group 2 follow those docs and the
+server's delta until the server's log entry of that group.
+
+Routes, all under `api/2.0`, with the action of `PrivacyRoomController`
+(the operationId) unless named otherwise:
+
+| Route | Action | Request | Answer | Statuses documented | Logic in |
+|---|---|---|---|---|---|
+| `DELETE files/{fileId}/access/own` | `FilesController.DeleteOwnEncryptionInfo` | the route | 204, no body | 400 not an encrypted file of a private room; 403 no read right, archived room, not self-hosted; 404 | server group 4 |
+| `GET privacyroom/recoveryKey/rooms` | `GetRecoveryKeyRooms` | `afterRoomId` (0..), `count` (1..100, default 100) | `RecoveryKeyRoomsDto`: `total`, `hasMore`, `verifiedOn` (absent until a check), `rooms[]` of `roomId`, `title`, `ownerId`, `ownerDisabled`, `ownerRemoved`, `archived`, `totalFiles`, `uncoveredFiles` | 400; 403 not a recovery administrator, no browser session, not self-hosted; 404 app off or no active key | server group 5 |
+| `PUT privacyroom/recoveryKey/rooms/{roomId}/members` | `AddRecoveryRoomMember` | `{ userId, access }` (`FileShare`) | `RecoveryRoomMemberDto`: `roomId`, `userId`, `access` | 400 body, no active user, a group, a role the room does not offer, not private; 403 caller, no personal key, archived; 404; 409 owner or member already; 422 guest | server group 5 |
+| `PUT privacyroom/recoveryKey/rooms/{roomId}/owner` | `SetRecoveryRoomOwner` | `{ userId }` | `RecoveryRoomOwnerDto`: `roomId`, `ownerId` | 400 body, no role in the room or no active account, not private; 403 caller, not a room admin or DocSpace admin with a personal key, archived; 404; 409 lacks a key of a file with a wrap; 422 the current owner is active | server group 5 |
+| `GET privacyroom/recoveryKey/rooms/{roomId}/wraps` | `GetRecoveryKeyRoomWraps` | `afterFileId` (0..), `count` (1..200, default 200) | `RecoveryKeyRoomWrapsDto`: `wraps[]` of `fileId`, `privateKeyEnc`, `makerId`; `hasMore` | 400; 403 caller, archived; 404 | server group 6 |
+| `POST privacyroom/recoveryKey/rooms/{roomId}/headers` | `GetRecoveryKeyFileHeaders` | `{ fileIds }`, at most 50 different ids | array of `RecoveryKeyFileHeaderDto`: `fileId`, `header` (base64) | 400 missing, over 50, not private; 403 caller, archived; 404; 500 storage did not answer | server group 6 |
+| `DELETE privacyroom/recoveryKey/rooms/{roomId}/wraps` | `DeleteRecoveryKeyWraps` | body `{ fileIds, passwordHash }`, at most 200 (`RecoveryKeyManager.MaxWraps`) | `RecoveryKeyWrapsDeletedDto`: `fileIds` | 400 missing ids, over 200, empty `passwordHash`, not private; 403 caller, wrong password, blocked attempts, archived; 404 | server group 6 |
+| `PUT privacyroom/recoveryKey/verified` | `SetRecoveryKeyVerified` | `{ id }`, an empty body allowed and refused with 400 | `RecoveryKeyVerifiedDto`: `id`, `verifiedOn` | 400 no `id`; 403 caller, no browser session; 404; 409 not the current key | server group 6 |
+
+Fields added to existing shapes at the same commit, none of them set yet:
+`passwordHash` in the body of `PUT privacyroom/recoveryKey/admins`
+(`SetRecoveryKeyAdmins`, server group 3); `isRecoveryAdmin`, a nullable
+boolean at the top level of `FilesSettingsDto`, present only while the
+portal has no key and only for a listed administrator (server group 3);
+`verifiedOn` in `RecoveryKeyCoverageDto`, the owner's coverage summary,
+besides the list of the rooms (server group 6). Five audit actions were
+added (`RoomUserAddedByOrganization` 5181, `RecoveryKeyRoomOwnerAssigned`
+5182, `RecoveryKeyHeadersRead` 5183, `RecoveryKeyWrapsDeleted` 5184,
+`RecoveryKeyVerified` 5185); nothing records them yet.
+
+Not at this commit, against "Server as asked":
+
+- `date` of each pair in `GET privacyroom/recoveryKey/users/{userId}/keys`:
+  `RecoveryUserKeyDto` still holds `id` and `publicKey` only. Server task
+  1.9 brings it; client task 2.6 waits for that task, not for 2.1.
+- The `error.type` of a refused password and of blocked attempts: the
+  documented status is 403, the types come with server group 3. Tasks 2.3
+  and 2.5 name them from that code.
+- The refusal of an API key or a token on the routes of a recovery
+  administrator is documented on each route ("did not sign in with a
+  browser session"); the check comes with server group 3.
+- The change of `EncryptionKeyPairDtoHelper.GetMissingFileKeysAsync` to
+  current pairs: server group 4.
+
+Each requirement of the `server-contract` delta and the server symbol it
+is traced to:
+
+| Requirement | Server symbol |
+|---|---|
+| No administrative recovery endpoints | `GetRecoveryKeyFileHeaders` (first bytes only), `GetRecoveryKeyRoomWraps`; no route serves the content of a file |
+| Private rooms of others are not listed to administrators | `GetRecoveryKeyRooms`, `RecoveryKeyRoomDto` (no member, file or entry) |
+| The recovery key is created from its public half by the owner or a recovery administrator | `CreateRecoveryKey`, `RecoveryKeyManager.CreateAsync` |
+| A recovery key that has no wraps is replaced by the owner or a recovery administrator | `ReplaceRecoveryKey`, `RecoveryKeyManager.ReplaceAsync` |
+| The portal keeps a list of recovery administrators | `GetRecoveryKeyAdmins`, `SetRecoveryKeyAdmins`, `RecoveryKeyManager.SetAdminsAsync` |
+| The files settings say whether the caller is a recovery administrator | `FilesSettingsDto.IsRecoveryAdmin`, `RecoveryKeyManager.IsRecoveryAdminAsync` |
+| The recovery key and the list are changed with the caller's password | `RecoveryRequestDto.PasswordHash`, `DeleteRecoveryKeyWrapsRequest.PasswordHash` |
+| Routes of a recovery administrator are refused to everybody else | `RecoveryKeyManager.DemandStandalone` and the 403 of each route above |
+| An entry for a key pair the user no longer holds counts as a missing file key | `EncryptionKeyPairDtoHelper.GetMissingFileKeysAsync` |
+| A user removes the own file-key entry | `FilesController.DeleteOwnEncryptionInfo` |
+| The keys of a user tell which pair is the active one | `GetRecoveryUserKeys`, `RecoveryUserKeyDto` (`date` with server task 1.9) |
+| A recovery administrator lists the private rooms of the portal | `GetRecoveryKeyRooms`, `RecoveryKeyRoomsDto` |
+| A recovery administrator adds a member to a private room | `AddRecoveryRoomMember`, `RecoveryRoomMemberDto` |
+| A recovery administrator assigns an owner to a private room whose owner is gone | `SetRecoveryRoomOwner`, `RecoveryRoomOwnerDto` |
+| A recovery administrator reads the entries of the recovery key of a room | `GetRecoveryKeyRoomWraps`, `RecoveryKeyRoomWrapDto` |
+| A recovery administrator reads the header bytes of files that have an entry | `GetRecoveryKeyFileHeaders`, `RecoveryKeyFileHeaderDto` |
+| A recovery administrator deletes entries of the recovery key | `DeleteRecoveryKeyWraps`, `RecoveryKeyWrapsDeletedDto` |
+| The time of a finished check is stored for the portal | `SetRecoveryKeyVerified`, `RecoveryKeyVerifiedDto`, `RecoveryKeyRoomsDto.VerifiedOn` |
+
+The names, statuses and limits above agree with the delta; it needs no
+revision. The `verifiedOn` of the coverage summary is an addition the
+client does not read in this stage.
 
 ## Goals / Non-Goals
 

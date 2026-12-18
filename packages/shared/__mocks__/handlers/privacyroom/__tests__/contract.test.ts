@@ -1673,6 +1673,19 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
     expect(body.response).toEqual([{ id: NEW_KEY, publicKey: "pk-new" }]);
   });
 
+  it("User with two pairs (The keys of a user tell which pair is the active one; RecoveryUserKeyDto.Date, ../server at 44c9c3538e)", async () => {
+    await withUser();
+    const pairs = [
+      { id: OLD_KEY, publicKey: "pk-old", date: "2026-01-01T10:00:00.0000000Z" },
+      { id: NEW_KEY, publicKey: "pk-new", date: "2026-06-01T10:00:00.0000000Z" },
+    ];
+    recoveryHandle.current!.setUserKeys(BOB, pairs);
+
+    const { body } = await call(`${USER_URL}/keys`);
+
+    expect(body.response).toEqual(pairs);
+  });
+
   it("Archived room", async () => {
     await withUser();
     server.use(

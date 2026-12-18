@@ -87,7 +87,7 @@ let finish: () => void;
 let progress: (rooms: RestoreRoomProgress[]) => void;
 
 beforeEach(() => {
-  vi.mocked(getRecoveryUserKeys).mockResolvedValue([{ id: "k1", publicKey: "abcd" }]);
+  vi.mocked(getRecoveryUserKeys).mockResolvedValue([{ id: "k1", publicKey: "abcd", date: "2026-01-01T00:00:00Z" }]);
   vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [room(0)] });
   session = fakeSession();
   vi.mocked(openRecoverySession).mockResolvedValue(session);

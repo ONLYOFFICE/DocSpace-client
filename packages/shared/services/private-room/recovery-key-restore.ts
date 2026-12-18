@@ -59,7 +59,7 @@ export type RestoreRoomProgress = TRecoveryRoom & {
 export async function restoreUserAccess(params: {
   session: RecoverySession;
   userId: string;
-  userKey: TRecoveryUserKey;
+  userKey: Pick<TRecoveryUserKey, "id" | "publicKey">;
   onProgress?: (rooms: RestoreRoomProgress[]) => void;
 }): Promise<RestoreRoomProgress[]> {
   const { session, userId, userKey, onProgress } = params;

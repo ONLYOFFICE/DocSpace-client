@@ -172,8 +172,8 @@ export type TRecoveryFiles = { fileIds: number[]; hasMore: boolean };
 /** RecoveryWrapDto: the entry of the recovery key of one file. */
 export type TRecoveryWrap = { fileId: number; privateKeyEnc: string };
 
-/** RecoveryUserKeyDto: a key pair the user holds now, without its private half. */
-export type TRecoveryUserKey = { id: string; publicKey: string };
+/** RecoveryUserKeyDto: a key pair the user holds now, without its private half; `date` is the one the user's own list gives the pair. */
+export type TRecoveryUserKey = { id: string; publicKey: string; date: string };
 
 /** SetRecoveryAccessItemRequest: the user's entry of one file. */
 export type TRecoveryAccessItem = {

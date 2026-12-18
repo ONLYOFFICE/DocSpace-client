@@ -508,8 +508,8 @@ export type RecoveryKeyHandlerHandle = {
   setDocSpaceAdmin: (userId: string, isAdmin: boolean) => void;
   /** The users each change of the list announced `s:change-recovery-key-admins` to, in order. */
   getAdminAnnouncements: () => string[][];
-  /** The key pairs a user holds now; a user the mock was given no pairs for holds none. */
-  setUserKeys: (userId: string, keys: Array<{ id: string; publicKey: string }>) => void;
+  /** The key pairs a user holds now, each with the date the user's own list gives it; a user the mock was given no pairs for holds none. */
+  setUserKeys: (userId: string, keys: Array<{ id: string; publicKey: string; date?: string }>) => void;
   /** Users who are not active (disabled or deleted); the recovery routes answer 404 for them, and they leave the list of recovery administrators. */
   setInactiveUsers: (userIds: string[]) => void;
   /** The private rooms app; on until set. */
@@ -653,7 +653,7 @@ export const recoveryKeyHandlers = (
     for (const id of opts.recoveryAdmins ?? []) recoveryAdmins.push(id.toLowerCase());
   };
   resetAdmins();
-  const userKeys = new Map<string, Array<{ id: string; publicKey: string }>>();
+  const userKeys = new Map<string, Array<{ id: string; publicKey: string; date?: string }>>();
   const inactiveUsers = new Set<string>();
   let privateRoomsApp = true;
   const audit: Array<{ action: string; userId: string; roomId: number; fileIds: number[] }> = [];
@@ -1499,10 +1499,11 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.GetRecoveryUserKeys ->
      * RecoveryKeyManager.GetRecoveryUserKeysAsync (HttpGet
-     * "recoveryKey/users/{userId}/keys", ../server at 90c9163a0a): the shared
-     * checks; otherwise [RecoveryUserKeyDto { id, publicKey }] of the pairs
-     * the user holds now, in the order they are stored, an empty list for
-     * none.
+     * "recoveryKey/users/{userId}/keys", ../server at 44c9c3538e): the shared
+     * checks; otherwise [RecoveryUserKeyDto { id, publicKey, date }] of the
+     * pairs the user holds now, in the order they are stored, an empty list
+     * for none; `date` is the one GetUserKeys reports for the pair, here the
+     * date the pair was seeded with.
      */
     http.get(`${usersUrl}/keys`, ({ request, params }) => {
       requests.push({ method: "GET", url: new URL(request.url).pathname });
@@ -1513,6 +1514,7 @@ export const recoveryKeyHandlers = (
         (userKeys.get(userId.toLowerCase()) ?? []).map((pair) => ({
           id: pair.id,
           publicKey: pair.publicKey,
+          date: pair.date,
         })),
       );
     }),

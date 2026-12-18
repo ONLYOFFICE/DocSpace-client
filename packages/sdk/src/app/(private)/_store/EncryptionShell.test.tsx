@@ -119,6 +119,7 @@ import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { openRecoveryKeyPin } from "@docspace/shared/services/encryption/recovery-key-pin";
 import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
 import {
+  getTrustedRecoveryKey,
   RECOVERY_KEY_PIN_NAME,
   resetRecoveryKeyTrust,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
@@ -376,6 +377,9 @@ describe("SDK shows nothing about the recovery key", () => {
 
   it("Issued file on a pinned device", async () => {
     const { recovery, key } = await issuedKey();
+    const tofu = getTofuStore(frame.identity.ownerId!);
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
     await renderWith(key);
 
     const { dek, read, writes } = await openIssued(recovery, key.id);
@@ -402,6 +406,23 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(container.innerHTML).toBe("");
     expect(toastr.info).not.toHaveBeenCalled();
     expect(pinRequests.write).not.toHaveBeenCalled();
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it("Issued file on a device that only saw the key", async () => {
+    const { recovery, key } = await issuedKey();
+    await renderWith(key);
+
+    const { read, writes } = await openIssued(recovery, key.id);
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(container.innerHTML).toBe("");
+    expect(getTrustedRecoveryKey()).toMatchObject({ id: key.id });
+    expect(
+      (await getTofuStore(frame.identity.ownerId!).readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras
+        ?.origin,
+    ).toBe("first-seen");
     for (const write of writes) expect(write).not.toHaveBeenCalled();
     vi.restoreAllMocks();
   });

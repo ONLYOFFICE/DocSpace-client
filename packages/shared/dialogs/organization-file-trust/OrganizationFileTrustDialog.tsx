@@ -84,7 +84,7 @@ const OrganizationFileTrustDialog = ({
 
       <ModalDialog.Body>
         <div className={styles.container}>
-          <Text>{t("Common:RecoveryKeyIssuedFileText")}</Text>
+          <Text>{t("Common:RecoveryKeyIssuedFileConfirmText")}</Text>
           <div>
             <Text fontSize="12px" className={styles.label}>
               {t("Common:RecoveryKeyFingerprint")}

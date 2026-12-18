@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/shared/dialogs/organization-file-trust/OrganizationFileTrustDialog.tsx",
       "line_number": 82,
-      "context": "aria-labelledby={titleId}\n isLoading={!ready}\n autoMaxHeight\n >\n <ModalDialog.Header>\n <span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileText\")}</Text>",
+      "context": "aria-labelledby={titleId}\n isLoading={!ready}\n autoMaxHeight\n >\n <ModalDialog.Header>\n <span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileConfirmText\")}</Text>",
       "module": "/packages/shared"
     }
   ],

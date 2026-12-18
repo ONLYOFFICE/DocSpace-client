@@ -139,7 +139,7 @@ describe("Issued file keys in the editor", () => {
   const FILE_ID = 7;
   const pub = (pair: IdentityKeyPair) => arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
 
-  const openInEditor = async (pinned: boolean) => {
+  const openInEditor = async (pinned: "confirmed" | "first-seen" | null) => {
     const user = await generateIdentityKeyPair();
     const recovery = await generateIdentityKeyPair();
     const dek = generateDEK();
@@ -148,7 +148,7 @@ describe("Issued file keys in the editor", () => {
     env.settingsKey = { id: KEY_ID, publicKey: pub(recovery), state: "active" };
     if (pinned) {
       await getTofuStore(USER).checkKey(RECOVERY_KEY_PIN_NAME, pub(recovery));
-      await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID });
+      await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID, origin: pinned });
     }
     const Settings = () => {
       useFilesSettings();
@@ -178,7 +178,7 @@ describe("Issued file keys in the editor", () => {
   };
 
   it("Issued file in the editor on a pinned device", async () => {
-    const { dek, read, writes, cleanup } = await openInEditor(true);
+    const { dek, read, writes, cleanup } = await openInEditor("confirmed");
 
     expect(await read).toEqual(dek);
     expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
@@ -190,12 +190,24 @@ describe("Issued file keys in the editor", () => {
   });
 
   it("Issued file in the editor on a device without a pin", async () => {
-    const { read, writes, cleanup } = await openInEditor(false);
+    const { read, writes, cleanup } = await openInEditor(null);
 
     await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
     expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
     for (const write of writes) expect(write).not.toHaveBeenCalled();
     expect(await getTofuStore(USER).readRecordOf(KEY_ID)).toBeNull();
+    expect(env.trustHook).not.toHaveBeenCalled();
+    cleanup();
+    vi.restoreAllMocks();
+    noteRecoveryKeyOfSettings(null);
+  });
+
+  it("Issued file in the editor on a device that only saw the key", async () => {
+    const { read, writes, cleanup } = await openInEditor("first-seen");
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
     expect(env.trustHook).not.toHaveBeenCalled();
     cleanup();
     vi.restoreAllMocks();

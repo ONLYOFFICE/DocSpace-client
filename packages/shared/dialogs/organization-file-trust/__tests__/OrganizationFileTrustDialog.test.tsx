@@ -20,13 +20,13 @@ const renderDialog = () => {
   return { onAccept, onRefuse };
 };
 
-describe("An issued file on a device without a pin is settled in one dialog", () => {
+describe("An issued file on a device without a confirmed pin is settled in one dialog", () => {
   it("Shown once", () => {
     renderDialog();
 
     expect(
       screen.getByRole("dialog", { name: "Common:RecoveryKeyIssuedFileTitle" }),
-    ).toHaveTextContent("Common:RecoveryKeyIssuedFileText");
+    ).toHaveTextContent("Common:RecoveryKeyIssuedFileConfirmText");
     expect(screen.getByTestId("recovery_key_fingerprint")).toHaveTextContent(
       "01234567 89abcdef 01234567 89abcdef",
     );

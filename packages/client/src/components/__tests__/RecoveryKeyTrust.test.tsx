@@ -628,12 +628,17 @@ describe("A replaced recovery key stops being active at once", () => {
   });
 });
 
-describe("An issued file on a device without a pin is settled in one dialog", () => {
+describe("An issued file on a device without a confirmed pin is settled in one dialog", () => {
   const OTHER = {
     id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
     publicKey: arrayBufferToBase64(new Uint8Array(32).fill(9)),
   };
   const withoutPin = async () => {
+    const view = renderTrust();
+    await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
+    return view;
+  };
+  const withChangedKey = async () => {
     server.value = await sealRecoveryKeyPin(
       { decision: "none", noticeShown: true, writtenAt: Date.now() + 1000, keyId: OTHER.id, publicKey: OTHER.publicKey },
       owner(),
@@ -642,6 +647,8 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
     return view;
   };
+  const origin = async () =>
+    (await getTofuStore(USER_ID).readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.origin;
   const dialogs = () =>
     screen.queryAllByRole("dialog", { name: "Common:RecoveryKeyIssuedFileTitle" });
   const pinned = async () =>
@@ -671,6 +678,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     expect(await answer).toBe(true);
     await waitFor(() => expect(dialogs()).toHaveLength(0));
     expect(await pinned()).toEqual([KEY.publicKey]);
+    expect(await origin()).toBe("confirmed");
     expect(await recordOnServer()).toMatchObject({ keyId: KEY.id, origin: "confirmed" });
   });
 
@@ -683,7 +691,7 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     expect(await answer).toBe(false);
     expect(await resolveOrganizationKey(KEY.id)).toBe(false);
     expect(dialogs()).toHaveLength(0);
-    expect(await pinned()).toEqual([]);
+    expect(await origin()).toBe("first-seen");
   });
 
   it("Over another dialog", async () => {
@@ -699,6 +707,29 @@ describe("An issued file on a device without a pin is settled in one dialog", ()
     encryption.isKeyChangePending = false;
     view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
     await waitFor(() => expect(dialogs()).toHaveLength(1));
+  });
+
+  it("Device that saw the key before", async () => {
+    await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: KEY.id,
+      origin: "first-seen",
+      noticeShown: true,
+    });
+    await withoutPin();
+
+    void resolveOrganizationKey(KEY.id);
+
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+  });
+
+  it("Changed key", async () => {
+    await withChangedKey();
+
+    expect(await resolveOrganizationKey(KEY.id)).toBe(false);
+
+    expect(dialogs()).toHaveLength(0);
+    expect(getTrustState().raiseChangeDialog).toBe(true);
   });
 });
 

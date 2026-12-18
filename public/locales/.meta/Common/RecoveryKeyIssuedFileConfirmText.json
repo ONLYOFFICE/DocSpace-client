@@ -1,20 +1,20 @@
 {
-  "key_path": "RecoveryKeyIssuedFileText",
-  "content": "Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site.",
-  "content_en_sha1_hash": "b78a12dc45a090eb1aea567b90c170e95fbf3ea9",
-  "created_at": "2026-12-15T13:28:12.206Z",
-  "updated_at": "2026-12-15T13:28:54.831Z",
+  "key_path": "RecoveryKeyIssuedFileConfirmText",
+  "content": "Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site.",
+  "content_en_sha1_hash": "ca44788300974f44a843d3fb32170c8297bea165",
+  "created_at": "2026-12-18T10:11:42.000Z",
+  "updated_at": "2026-12-18T10:11:42.000Z",
   "comment": {
-    "text": "Body text of the same dialog, above the fingerprint of the organization's recovery key. Says that access to files was returned with that key and asks the user to compare the fingerprint with the one the administrator gave them through another channel, not on this website.",
-    "is_auto": true,
-    "updated_at": "2026-12-15T13:28:54.831Z",
+    "text": "Body text of the dialog that asks the user to trust the organization's recovery key before a file whose access the organization returned can open, shown above the key's fingerprint. Says that access to files was returned with that key and that the user has not confirmed the key on this device yet, and asks them to compare the fingerprint with the one the administrator gave them through another channel, not on this website.",
+    "is_auto": false,
+    "updated_at": "2026-12-18T10:11:42.000Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/shared/dialogs/organization-file-trust/OrganizationFileTrustDialog.tsx",
       "line_number": 87,
-      "context": "<span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileText\")}</Text>\n <div>\n <Text fontSize=\"12px\" className={styles.label}>\n {t(\"Common:RecoveryKeyFingerprint\")}\n </Text>\n <Text className={styles.fingerprint} dataTestId=\"recovery_key_fingerprint\">",
+      "context": "<span id={titleId}>{t(\"Common:RecoveryKeyIssuedFileTitle\")}</span>\n </ModalDialog.Header>\n \n <ModalDialog.Body>\n <div className={styles.container}>\n <Text>{t(\"Common:RecoveryKeyIssuedFileConfirmText\")}</Text>\n <div>\n <Text fontSize=\"12px\" className={styles.label}>\n {t(\"Common:RecoveryKeyFingerprint\")}\n </Text>\n <Text className={styles.fingerprint} dataTestId=\"recovery_key_fingerprint\">",
       "module": "/packages/shared"
     }
   ],

@@ -2208,7 +2208,7 @@
   "RecoveryKeyFirstSeenNotice": "Your organization uses a recovery key for encrypted rooms. Files you add from now on can also be opened by whoever holds that key. Key fingerprint: {{fingerprint}}",
   "RecoveryKeyAccessReturnedNotice": "Your organization returned your access to files: {{count}}",
   "RecoveryKeyIssuedFileAccept": "Trust key",
-  "RecoveryKeyIssuedFileText": "Your organization returned access to files for you with its recovery key. This device has not seen that key before. Compare the fingerprint with the one your administrator gave you outside this site.",
+  "RecoveryKeyIssuedFileConfirmText": "Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site.",
   "RecoveryKeyIssuedFileTitle": "Trust the organization key?",
   "RecoveryFileNotSelected": "Recovery error. Recovery file not selected.",
   "RecoveryKitFooter": "Generated on your device. It was never sent to {{organizationName}} {{productName}} servers.",

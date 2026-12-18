@@ -32,6 +32,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Starting and cancelling on the server | `server`, "Starting a manual backup"; "Failed and cancelled backups" | SERVER-SPEC |
 | **Paying for a backup** | | |
 | Top up then copy; no copy on a refusal, on a decline or on a payment nobody confirmed, after which nothing is charged until the balance is read, a decline in between included, and which is forgotten once it has arrived; button locked until the balance is refreshed; copy despite a failed balance refresh | `manual:460, 488, 505, 518, 557, 586, 617, 654, 693`; `packages/shared/utils/topUpWallet.test.ts` | UNIT-CONFIRMED |
+| A decline and a payment nobody confirmed each stop the copy with their own notice on the page | `packages/client/__tests__/backup-top-up.spec.ts:114, 135` | E2E-CONFIRMED |
 | Plain button with enough balance, for a non-payer, without a card; non-payer blocked; payer not blocked; delayed payment | `manual:715, 721, 727, 739, 750, 756` | UNIT-CONFIRMED |
 | Free allowance and paid service on the server | `server`, "Free monthly allowance and the paid backup service" | SERVER-SPEC |
 | **Automatic backup** | | |

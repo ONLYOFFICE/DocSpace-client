@@ -43,6 +43,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Dev Pack on the server | `server`, "Moving to Docs Connect Dev Pack" | SERVER-SPEC |
 | **Paying for a plan safely** | | |
 | Top-up once on retries, only the missing part, none while a deposit is pending; no plan change after a declined top-up or one nobody confirmed, after which nothing is charged until the balance is read, a decline in between included, and which is forgotten once it has arrived; delayed payment; canceled checkout; translated declines | `packages/client/src/store/__tests__/DocsConnectStore.buyPlan.test.ts:205-709` | UNIT-CONFIRMED |
+| A declined top-up and one nobody confirmed each keep the plan and the panel, with their own notice | `packages/client/__tests__/billing-docs-connect-plan.spec.ts:408, 431` | E2E-CONFIRMED |
 | **Settings of the instance** | | |
 | Deep link, save, empty secret, cancel, IP rule with failed deletion rolled back, secret copied, demo code | `dcs:122, 136, 171, 183, 195, 245, 258` | E2E-CONFIRMED |
 | JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |

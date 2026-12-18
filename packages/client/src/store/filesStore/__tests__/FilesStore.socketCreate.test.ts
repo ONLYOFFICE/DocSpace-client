@@ -162,7 +162,7 @@ describe("FilesStore.wsModifyFolderCreate — a listed room the user is added to
 
     expect(getFolderInfo).toHaveBeenCalledWith(room.id, true);
     expect(store.folders).toHaveLength(1);
-    expect(store.folders[0].newRoom).toBe(true);
+    expect(store.folders[0]).toMatchObject({ newRoom: true });
     expect(store.highlightFile).toEqual({ id: room.id, isExst: true });
   });
 

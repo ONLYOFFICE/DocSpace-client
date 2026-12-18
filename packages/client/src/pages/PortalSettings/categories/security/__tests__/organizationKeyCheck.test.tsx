@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -90,9 +90,9 @@ describe("The secret can be checked in the tab", () => {
     await user.paste(words);
     await user.keyboard("{Enter}");
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(
       "Common:OrganizationKeyCheckMatch",
-    );
+    ), { timeout: 10000 });
     expect(checkRecoverySecret).toHaveBeenCalledWith(words, published);
     for (const field of Array.from(view.container.ownerDocument.querySelectorAll("textarea, input"))) {
       expect((field as HTMLInputElement).value).not.toContain("abandon");

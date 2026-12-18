@@ -100,7 +100,8 @@ describe("unresolved imports", () => {
       missing: ["lodash-es"],
       provided: expect.arrayContaining(["react", "@onlyoffice/apps-ui-kit"]),
     });
-  });
+    // The first import of the shim loads the whole kit, which takes over 30 s under the pre-push load.
+  }, 120_000);
 });
 
 describe("toPluginError", () => {

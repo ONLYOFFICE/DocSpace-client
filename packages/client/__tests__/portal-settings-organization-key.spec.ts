@@ -48,6 +48,7 @@ import {
 } from "@docspace/shared/__mocks__/e2e";
 import { adminOnlyUser } from "@docspace/shared/__mocks__/handlers/people/self";
 import { filesSettingsResolver } from "@docspace/shared/__mocks__/handlers/files/filesSettings";
+import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { http } from "msw";
@@ -62,21 +63,32 @@ const URL = "/portal-settings/security/organization-key";
 const OWNER_ID = "66faa6e4-f133-11ea-b126-00ffeec8b4ef";
 const ADMIN_ID = "22222222-2222-2222-2222-222222222222";
 const ALICE_ID = "11111111-1111-1111-1111-111111111111";
+const BOB_ID = "33333333-3333-3333-3333-333333333333";
+const CAROL_ID = "44444444-4444-4444-4444-444444444444";
+const DAN_ID = "55555555-5555-5555-5555-555555555555";
 const NAMES: Record<string, string> = {
   [OWNER_ID]: "Administrator",
   [ADMIN_ID]: "Admin User",
   [ALICE_ID]: "Alice Moore",
+  [BOB_ID]: "Bob Stone",
+  [CAROL_ID]: "Carol King",
+  [DAN_ID]: "Dan Wood",
 };
-const PASSWORD = "owner-password";
 // The hash settings of the settings mock, as createPasswordHash uses them.
-const PASSWORD_HASH = pbkdf2Sync(
-  PASSWORD,
-  "4d9abe238e2f7b14a30a4565d62214a795a15abb798ed61118a69820d6a6146c",
-  100000,
-  32,
-  "sha256",
-).toString("hex");
+const hashOf = (password: string) =>
+  pbkdf2Sync(
+    password,
+    "4d9abe238e2f7b14a30a4565d62214a795a15abb798ed61118a69820d6a6146c",
+    100000,
+    32,
+    "sha256",
+  ).toString("hex");
+const PASSWORD = "owner-password";
+const PASSWORD_HASH = hashOf(PASSWORD);
+const ADMIN_PASSWORD = "admin-password";
 const API = `${BASE_URL}:${TEST_PORT}/${API_PREFIX}`;
+
+type Handle = { current: RecoveryKeyHandlerHandle | null };
 
 const peopleHandler = () =>
   http.get(`${API}/people/:userId`, ({ params }) => {
@@ -87,11 +99,40 @@ const peopleHandler = () =>
     });
   });
 
-const filesSettings = (handle: { current: RecoveryKeyHandlerHandle | null }) =>
+/** The DocSpace administrators the selector of the list offers. */
+const adminsHandler = (ids: string[]) =>
+  http.get(`${API}/people/filter`, () =>
+    Response.json({
+      response: ids.map((id) => ({
+        id,
+        displayName: NAMES[id],
+        email: `${NAMES[id].split(" ")[0].toLowerCase()}@example.com`,
+        avatar: "",
+        hasAvatar: false,
+        isOwner: false,
+        isAdmin: true,
+        isVisitor: false,
+        isCollaborator: false,
+        isRoomAdmin: false,
+        userType: EmployeeType.Admin,
+        status: EmployeeStatus.Active,
+      })),
+      total: ids.length,
+      count: ids.length,
+    }),
+  );
+
+const filesSettings = (handle: Handle) =>
   http.get(`${API}/files/settings`, () =>
     filesSettingsResolver({
       recoveryKey: handle.current?.getSettingsRecoveryKey() ?? null,
+      isRecoveryAdmin: handle.current?.getSettingsRecoveryAdmin(),
     } as never),
+  );
+
+const asAdmin = () =>
+  http.get(`${API}/people/@self`, () =>
+    Response.json({ response: { ...adminOnlyUser, id: ADMIN_ID } }),
   );
 
 const newRecoveryKey = async () => {
@@ -106,15 +147,145 @@ const newRecoveryKey = async () => {
 const fingerprint = (page: Page) =>
   page.getByTestId("organization_key_fingerprint");
 
+/** Passes the three steps of the panel; returns the words shown. */
+const passPanel = async (
+  page: Page,
+  password: string,
+  wordsScreenshot?: string,
+) => {
+  const panel = page.getByTestId("organization_key_create_panel");
+  const wordItems = panel.getByTestId("organization_key_words").locator("li");
+  await expect(wordItems).toHaveCount(24);
+  const words = await wordItems.allInnerTexts();
+  if (wordsScreenshot) {
+    await expectScreenshot(page, ["desktop", "organization-key", wordsScreenshot], {
+      mask: [
+        panel.getByTestId("organization_key_words"),
+        panel.getByTestId("organization_key_draft_fingerprint"),
+      ],
+    });
+  }
+
+  await panel.getByTestId("organization_key_words_next").click();
+  const confirmInputs = panel.locator(
+    '[data-testid^="organization_key_confirm_word_"]',
+  );
+  await expect(confirmInputs.first()).toBeVisible();
+  for (const input of await confirmInputs.all()) {
+    const testId = (await input.getAttribute("data-testid")) ?? "";
+    const position = Number(testId.split("_").pop());
+    await input.fill(words[position - 1].trim());
+  }
+  await panel.getByTestId("organization_key_confirm_next").click();
+
+  await panel.getByTestId("organization_key_password").fill(password);
+  await panel.getByTestId("organization_key_register").click();
+  await expect(panel).toBeHidden();
+  return words;
+};
+
+/** Answers the password dialog of a change of the list. */
+const confirmListChange = async (page: Page, password: string) => {
+  const dialog = page.getByTestId("organization_key_admins_password_dialog");
+  await dialog.getByTestId("organization_key_admins_password").fill(password);
+  await dialog.getByTestId("organization_key_admins_password_save").click();
+  await expect(page.getByTestId("organization_key_admins_password")).toHaveCount(0);
+};
+
+const addFromSelector = async (page: Page, name: string) => {
+  await page.getByTestId("organization_key_admins_add").click();
+  await page.locator('[data-testid^="selector-item-"]').filter({ hasText: name }).click();
+  await page.getByTestId("selector_submit_button").click();
+};
+
 test.describe("Organization key tab", () => {
-  test("The owner creates the key, changes the list and checks the secret", async ({
+  test("The owner appoints an administrator on a portal without a key", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
-    const handle: { current: RecoveryKeyHandlerHandle | null } = {
-      current: null,
-    };
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      adminsHandler([ADMIN_ID, ALICE_ID]),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        userId: OWNER_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID, ALICE_ID],
+        recoveryAdmins: [],
+        ownerPasswordHash: PASSWORD_HASH,
+        handle,
+      }),
+    );
+
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(page.getByTestId("organization_key_admins_before_key")).toBeVisible();
+    await expect(fingerprint(page)).toHaveCount(0);
+
+    await addFromSelector(page, NAMES[ADMIN_ID]);
+    await expectScreenshot(page, ["desktop", "organization-key", "list-password.png"]);
+    await confirmListChange(page, PASSWORD);
+
+    await expect(page.getByTestId("organization_key_admin")).toContainText(NAMES[ADMIN_ID]);
+    expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID]);
+    await expectScreenshot(page, ["desktop", "organization-key", "owner-before-key.png"]);
+  });
+
+  test("The appointed administrator creates the key, adds a colleague and replaces the key", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      asAdmin(),
+      adminsHandler([ALICE_ID]),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        userId: ADMIN_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID, ALICE_ID],
+        recoveryAdmins: [ADMIN_ID],
+        passwordHashes: { [ADMIN_ID]: hashOf(ADMIN_PASSWORD) },
+        handle,
+      }),
+    );
+
+    await page.goto(`${baseUrl}${URL}`);
+    await page.getByTestId("organization_key_create").click();
+    await passPanel(page, ADMIN_PASSWORD, "words.png");
+    await expect(page.getByText("The organization key is registered.")).toBeVisible();
+    await expect(fingerprint(page)).toBeVisible();
+    const created = handle.current?.getRecoveryKey();
+    expect(created).not.toBeNull();
+
+    await addFromSelector(page, NAMES[ALICE_ID]);
+    await confirmListChange(page, ADMIN_PASSWORD);
+    await expect(page.getByTestId("organization_key_admin")).toHaveCount(2);
+    expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID, ALICE_ID]);
+
+    await page.getByTestId("organization_key_replace").click();
+    await passPanel(page, ADMIN_PASSWORD);
+    await expect.poll(() => handle.current?.getRecoveryKey()?.id).not.toBe(created?.id);
+    await expect(fingerprint(page)).toBeVisible();
+
+    await expectScreenshot(
+      page,
+      ["desktop", "organization-key", "recovery-admin.png"],
+      { mask: [fingerprint(page)] },
+    );
+  });
+
+  test("The owner checks the secret and removes an administrator with the password", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const handle: Handle = { current: null };
     mockRequest.use(
       settingsHandler(TEST_PORT, TypeSettings.Authenticated),
       peopleHandler(),
@@ -131,37 +302,8 @@ test.describe("Organization key tab", () => {
 
     await page.goto(`${baseUrl}${URL}`);
     await page.getByTestId("organization_key_create").click();
-
-    const panel = page.getByTestId("organization_key_create_panel");
-    const wordItems = panel.getByTestId("organization_key_words").locator("li");
-    await expect(wordItems).toHaveCount(24);
-    const words = await wordItems.allInnerTexts();
-    await expectScreenshot(page, ["desktop", "organization-key", "words.png"], {
-      mask: [
-        panel.getByTestId("organization_key_words"),
-        panel.getByTestId("organization_key_draft_fingerprint"),
-      ],
-    });
-
-    await panel.getByTestId("organization_key_words_next").click();
-    const confirmInputs = panel.locator(
-      '[data-testid^="organization_key_confirm_word_"]',
-    );
-    await expect(confirmInputs.first()).toBeVisible();
-    for (const input of await confirmInputs.all()) {
-      const testId = (await input.getAttribute("data-testid")) ?? "";
-      const position = Number(testId.split("_").pop());
-      await input.fill(words[position - 1].trim());
-    }
-    await panel.getByTestId("organization_key_confirm_next").click();
-
-    await panel.getByTestId("organization_key_password").fill(PASSWORD);
-    await panel.getByTestId("organization_key_register").click();
-
-    await expect(page.getByText("The organization key is registered.")).toBeVisible();
-    await expect(panel).toBeHidden();
+    const words = await passPanel(page, PASSWORD);
     await expect(fingerprint(page)).toBeVisible();
-    expect(handle.current?.getRecoveryKey()).not.toBeNull();
 
     const admins = page.getByTestId("organization_key_admin");
     await expect(admins).toHaveCount(2);
@@ -169,6 +311,7 @@ test.describe("Organization key tab", () => {
       .filter({ hasText: NAMES[ALICE_ID] })
       .getByRole("button", { name: "Remove" })
       .click();
+    await confirmListChange(page, PASSWORD);
     await expect(admins).toHaveCount(1);
     expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID]);
 
@@ -182,6 +325,73 @@ test.describe("Organization key tab", () => {
     await expectScreenshot(page, ["desktop", "organization-key", "owner.png"], {
       mask: [fingerprint(page)],
     });
+  });
+
+  test("The fifth person cannot be added", async ({ page, mockRequest, baseUrl }) => {
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        existing: (await newRecoveryKey()) as never,
+        userId: OWNER_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID, ALICE_ID, BOB_ID, CAROL_ID, DAN_ID],
+        recoveryAdmins: [ADMIN_ID, ALICE_ID, BOB_ID, CAROL_ID],
+        ownerPasswordHash: PASSWORD_HASH,
+        handle,
+      }),
+    );
+
+    await page.goto(`${baseUrl}${URL}`);
+
+    await expect(page.getByTestId("organization_key_admin")).toHaveCount(4);
+    await expect(page.getByTestId("organization_key_admins_add")).toBeDisabled();
+    await expect(page.getByTestId("organization_key_admins_limit")).toHaveText(
+      "The list holds up to 4 people besides the owner. Remove somebody to add another person.",
+    );
+    await expectScreenshot(page, ["desktop", "organization-key", "limit.png"], {
+      mask: [fingerprint(page)],
+    });
+  });
+
+  test("An administrator outside the list sees no tab without a key and no action with one", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const handle: Handle = { current: null };
+    const options = {
+      userId: ADMIN_ID,
+      ownerId: OWNER_ID,
+      docSpaceAdmins: [ADMIN_ID],
+      recoveryAdmins: [],
+      handle,
+    };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      asAdmin(),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, options),
+    );
+
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(page).toHaveURL(/\/portal-settings\/security\/access-portal/);
+    await expect(page.getByTestId("organization_key_tab")).toHaveCount(0);
+
+    mockRequest.use(
+      ...recoveryKeyHandlers(TEST_PORT, {
+        ...options,
+        existing: (await newRecoveryKey()) as never,
+      }),
+    );
+    await page.goto(`${baseUrl}${URL}`);
+
+    await expect(fingerprint(page)).toBeVisible();
+    await expect(page.getByTestId("organization_key_admins")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_tab").getByRole("button")).toHaveCount(0);
   });
 
   test("The tab is absent on SaaS and its address leads to the first tab", async ({
@@ -199,64 +409,16 @@ test.describe("Organization key tab", () => {
     await expect(page.getByTestId("organization_key_tab")).toHaveCount(0);
   });
 
-  test("A recovery administrator sees the fingerprint and the list with no controls", async ({
-    page,
-    mockRequest,
-    baseUrl,
-  }) => {
-    const handle: { current: RecoveryKeyHandlerHandle | null } = {
-      current: null,
-    };
-    mockRequest.use(
-      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
-      http.get(`${API}/people/@self`, () =>
-        Response.json({ response: { ...adminOnlyUser, id: ADMIN_ID } }),
-      ),
-      peopleHandler(),
-      filesSettings(handle),
-      ...recoveryKeyHandlers(TEST_PORT, {
-        existing: (await newRecoveryKey()) as never,
-        userId: ADMIN_ID,
-        ownerId: OWNER_ID,
-        docSpaceAdmins: [ADMIN_ID],
-        recoveryAdmins: [ADMIN_ID],
-        handle,
-      }),
-    );
-
-    await page.goto(`${baseUrl}${URL}`);
-
-    await expect(fingerprint(page)).toBeVisible();
-    await expect(page.getByTestId("organization_key_admin")).toHaveText(
-      NAMES[ADMIN_ID],
-    );
-    await expect(page.getByTestId("organization_key_check_secret")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Remove" })).toHaveCount(0);
-    await expect(page.getByTestId("organization_key_admins_add")).toHaveCount(0);
-    await expect(page.getByTestId("organization_key_replace")).toHaveCount(0);
-    await expect(page.getByTestId("organization_key_create")).toHaveCount(0);
-
-    await expectScreenshot(
-      page,
-      ["desktop", "organization-key", "recovery-admin.png"],
-      { mask: [fingerprint(page)] },
-    );
-  });
-
   test("Removed while the tab is open", async ({
     page,
     mockRequest,
     baseUrl,
     wsMock,
   }) => {
-    const handle: { current: RecoveryKeyHandlerHandle | null } = {
-      current: null,
-    };
+    const handle: Handle = { current: null };
     mockRequest.use(
       settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
-      http.get(`${API}/people/@self`, () =>
-        Response.json({ response: { ...adminOnlyUser, id: ADMIN_ID } }),
-      ),
+      asAdmin(),
       peopleHandler(),
       filesSettings(handle),
       ...recoveryKeyHandlers(TEST_PORT, {
@@ -265,6 +427,7 @@ test.describe("Organization key tab", () => {
         ownerId: OWNER_ID,
         docSpaceAdmins: [ADMIN_ID, ALICE_ID],
         recoveryAdmins: [ADMIN_ID, ALICE_ID],
+        ownerPasswordHash: PASSWORD_HASH,
         handle,
       }),
     );
@@ -276,13 +439,17 @@ test.describe("Organization key tab", () => {
     // The owner removes the administrator in another browser.
     handle.current!.setCaller(OWNER_ID);
     await page.evaluate(
-      ({ url, ids }) =>
+      ({ url, ids, passwordHash }) =>
         fetch(url, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ userIds: ids }),
+          body: JSON.stringify({ userIds: ids, passwordHash }),
         }).then(() => undefined),
-      { url: `${API}/privacyroom/recoveryKey/admins`, ids: [ALICE_ID] },
+      {
+        url: `${API}/privacyroom/recoveryKey/admins`,
+        ids: [ALICE_ID],
+        passwordHash: PASSWORD_HASH,
+      },
     );
     handle.current!.setCaller(ADMIN_ID);
     expect(handle.current!.getAdminAnnouncements()).toEqual([

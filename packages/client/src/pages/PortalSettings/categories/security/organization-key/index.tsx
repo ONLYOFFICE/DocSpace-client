@@ -53,8 +53,13 @@ const OrganizationKey = () => {
   const { filesSettingsStore, userStore } = useStores();
   const { activeRecoveryKey } = filesSettingsStore;
   const fingerprint = activeRecoveryKey?.fingerprint;
-  const isRecoveryAdmin = !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
+  // The mark sits in the key when there is one, at the top of the settings otherwise.
+  const isRecoveryAdmin =
+    !!filesSettingsStore.isRecoveryAdmin ||
+    !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
   const isOwner = !!userStore.user?.isOwner;
+  // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
+  const canManage = isOwner || isRecoveryAdmin;
   const [panel, setPanel] = useState<"create" | "replace" | null>(null);
 
   return (
@@ -73,7 +78,7 @@ const OrganizationKey = () => {
             <FingerprintGroups fingerprint={fingerprint} />
           </Text>
         </div>
-      ) : isOwner ? (
+      ) : canManage ? (
         <Button
           primary
           size={ButtonSize.small}
@@ -83,13 +88,13 @@ const OrganizationKey = () => {
           onClick={() => setPanel("create")}
         />
       ) : null}
-      {activeRecoveryKey && (isOwner || isRecoveryAdmin) ? (
+      {activeRecoveryKey && canManage ? (
         <>
           <OrganizationKeyCheck published={activeRecoveryKey} />
           <OrganizationKeyAdmins canEdit={isOwner} />
         </>
       ) : null}
-      {activeRecoveryKey && isOwner ? (
+      {activeRecoveryKey && canManage ? (
         <div>
           <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
           <Button

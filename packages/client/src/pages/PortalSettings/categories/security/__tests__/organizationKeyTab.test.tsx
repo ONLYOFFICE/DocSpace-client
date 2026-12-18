@@ -300,3 +300,73 @@ describe("Nothing changes on a portal without a recovery key: the list", () => {
     expect(sent()).toBe(0);
   });
 });
+
+const renderTab = (portal: Portal) =>
+  render(
+    <Provider {...storesOf(portal)}>
+      <OrganizationKey />
+    </Provider>,
+  );
+const buttonNames = () =>
+  screen.queryAllByRole("button").map((button) => button.textContent);
+
+describe("The organization key is created in three steps with the caller's password: who may", () => {
+  it("Key created by a recovery administrator", () => {
+    renderTab({ isRecoveryAdmin: true });
+
+    expect(
+      screen.getByRole("button", { name: "Common:OrganizationKeyCreate" }),
+    ).toBeInTheDocument();
+  });
+
+  it("Administrator outside the list", () => {
+    renderTab({});
+    expect(
+      screen.queryByRole("button", { name: "Common:OrganizationKeyCreate" }),
+    ).toBeNull();
+    expect(screen.getByText("Common:OrganizationKeyDescription")).toBeInTheDocument();
+  });
+
+  it("Administrator outside the list with a key", () => {
+    renderTab({ recoveryKey: true });
+
+    expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
+    expect(buttonNames()).toEqual([]);
+  });
+});
+
+describe("A key without wraps is replaced from the tab: who may", () => {
+  it("Replaced", () => {
+    const stores = storesOf({ recoveryKey: true });
+    stores.filesSettingsStore = {
+      ...stores.filesSettingsStore,
+      recoveryKey: { id: "rk", state: "active", publicKey: "pub", isRecoveryAdmin: true },
+    } as typeof stores.filesSettingsStore;
+    render(
+      <Provider {...stores}>
+        <OrganizationKey />
+      </Provider>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Common:OrganizationKeyReplace" }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("The tab offers no way to switch the key off", () => {
+  it("Tab with an active key", () => {
+    renderTab({ isOwner: true, recoveryKey: true });
+
+    expect(buttonNames()).not.toContain("Common:OrganizationKeyCreate");
+    for (const name of buttonNames()) {
+      expect(name).toMatch(/OrganizationKey(CheckSecret|Replace|Admins)/);
+    }
+    expect(buttonNames()).toEqual(
+      expect.arrayContaining([
+        "Common:OrganizationKeyCheckSecret",
+        "Common:OrganizationKeyReplace",
+      ]),
+    );
+  });
+});

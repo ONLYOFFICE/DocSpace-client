@@ -256,3 +256,24 @@ describe("A key without wraps is replaced from the tab", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 });
+
+describe("The organization key is created in three steps with the caller's password", () => {
+  it("Key created by a recovery administrator", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockResolvedValue({ id: "rk", fingerprint: "f" });
+    const { onClose } = renderPanel();
+
+    await toPasswordStep(user);
+    await typePassword(user, "password-of-the-administrator");
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(createPasswordHash).toHaveBeenCalledWith(
+      "password-of-the-administrator",
+      hashSettings,
+    );
+    expect(vi.mocked(registerRecoveryKey).mock.calls[0][1]).toBe(
+      "hash-of-password-of-the-administrator",
+    );
+    expect(toastr.success).toHaveBeenCalledWith("Common:OrganizationKeyCreated");
+  });
+});

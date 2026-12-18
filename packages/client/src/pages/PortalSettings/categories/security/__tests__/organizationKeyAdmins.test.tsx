@@ -115,7 +115,7 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
     expect(within(list).queryByRole("button")).toBeNull();
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
-      "Common:OrganizationKeyCheckSecret",
+      "Common:OrganizationKeyCheckSecret", "Common:OrganizationKeyReplace",
     ]);
   });
 

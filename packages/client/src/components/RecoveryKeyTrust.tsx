@@ -65,7 +65,7 @@ type RecoveryKeyTrustProps = {
   /** A page of the Private section is open: its list, its archive or a private room. */
   isPrivateSection?: boolean;
   /** The panel of operations, as the re-wrap for invited members uses it. */
-  getUserEncryptionKeys?: () => {
+  getUserEncryptionKeys?: (unlocked?: Uint8Array) => {
     publicKey: string | null;
     userId: string | null;
     publicKeyId: string | null;
@@ -183,8 +183,8 @@ export const RecoveryKeyTrust = ({
   useEffect(() => {
     if (!hasRecoveryKey) return undefined;
     return registerIssuedEntryRewriter({
-      ownKey: () => {
-        const own = ownKeysRef.current?.();
+      ownKey: (identity) => {
+        const own = ownKeysRef.current?.(identity?.publicKey);
         return own?.userId && own.publicKey && own.publicKeyId
           ? { userId: own.userId, publicKey: own.publicKey, publicKeyId: own.publicKeyId }
           : null;

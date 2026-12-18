@@ -174,6 +174,9 @@ function makeFile(
   return new File([new Uint8Array(bytes).fill(0x42)], name, { type });
 }
 
+/** The public half of makeIdentity(), as the user's key list encodes it. */
+const OWN_KEY = btoa(String.fromCharCode(...new Uint8Array(32)));
+
 function makeIdentity() {
   // Minimal identity-like object — wrapDekForRecipients is mocked so the
   // actual key material does not matter.
@@ -210,7 +213,7 @@ describe("orchestrateEncryptedUpload — setItemLabel (encrypting phase)", () =>
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "base64pubkey==",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       uploadStore: {
         files: [],
@@ -245,7 +248,7 @@ describe("orchestrateEncryptedUpload — setItemLabel (encrypting phase)", () =>
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "base64pubkey==",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       uploadStore: {
         files: [],
@@ -272,7 +275,7 @@ describe("orchestrateEncryptedUpload — setItemLabel (encrypting phase)", () =>
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "base64pubkey==",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       // No uploadStore — orchestrator must be headless-safe.
     });
@@ -290,7 +293,7 @@ describe("orchestrateEncryptedUpload — setItemLabel (encrypting phase)", () =>
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "base64pubkey==",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 
@@ -313,7 +316,7 @@ describe("orchestrateEncryptedUpload — setItemLabel (encrypting phase)", () =>
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "base64pubkey==",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       uploadStore: {
         files: [],
@@ -386,7 +389,7 @@ describe("orchestrateEncryptedUpload - batch gate", () => {
     const { startUploadSession } = await import("../../../api/files");
 
     const { result, markRefused } = gatedUpload({
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       requireIdentity: async () => null,
     });
 
@@ -408,7 +411,7 @@ describe("orchestrateEncryptedUpload - batch gate", () => {
       folderId: 1,
       roomId: 10,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       requireIdentity: async () => makeIdentity() as never,
       uploadStore: { files: [], reportProgress },
@@ -436,7 +439,7 @@ describe("orchestrateEncryptedUpload - batch gate", () => {
 });
 
 describe("orchestrateEncryptedUpload - batch rules", () => {
-  const KEYS = { userId: "user-1", publicKey: "pk-own", publicKeyId: "key-1" };
+  const KEYS = { userId: "user-1", publicKey: OWN_KEY, publicKeyId: "key-1" };
   const t = ((key: string) => key) as never;
 
   beforeEach(() => {
@@ -770,7 +773,7 @@ describe("uploadEncryptedFile", () => {
         roomId: 10,
         identity: makeIdentity() as never,
         userId: "user-1",
-        publicKey: "pk-own",
+        publicKey: OWN_KEY,
         publicKeyId: "key-1",
         uploadStore: { files: [], reportProgress },
       },
@@ -789,7 +792,7 @@ describe("uploadEncryptedFile for a caller with its own queue", () => {
     roomId: 10,
     identity: makeIdentity() as never,
     userId: "user-1",
-    publicKey: "pk-own",
+    publicKey: OWN_KEY,
     publicKeyId: "key-1",
   };
 
@@ -998,6 +1001,38 @@ describe("uploadEncryptedFile for a caller with its own queue", () => {
       expect(result).toMatchObject({ ok: true, fileId: 42 });
     });
 
+    it("Unlocked pair not in the list", async () => {
+      const api = await import("../../../api/files");
+      const access = await import("../../encryption/room-file-access");
+
+      const result = await uploadEncryptedFile(
+        makeFile("doc.docx", 16),
+        { ...ARGS, publicKey: btoa(String.fromCharCode(...new Uint8Array(32).fill(7))) },
+        "row-1",
+      );
+
+      expect(access.wrapDekForRecipients).not.toHaveBeenCalled();
+      expect(api.setFileEncryptionKeys).not.toHaveBeenCalled();
+      expect(api.deleteFile).toHaveBeenCalledWith(42, false, true);
+      expect(result).toMatchObject({ ok: false, failedAt: "wrap" });
+      expect(result.error).toBeInstanceOf(EncryptedUploadNotKeptError);
+    });
+
+    it("List names another pair first", async () => {
+      const access = await import("../../encryption/room-file-access");
+
+      const result = await uploadEncryptedFile(
+        makeFile("doc.docx", 16),
+        { ...ARGS, publicKeyId: "key-unlocked" },
+        "row-1",
+      );
+
+      expect(result).toMatchObject({ ok: true, fileId: 42 });
+      expect(vi.mocked(access.wrapDekForRecipients).mock.calls[0][0].recipients).toEqual([
+        { userId: "user-1", publicKey: OWN_KEY, publicKeyId: "key-unlocked" },
+      ]);
+    });
+
     it("Deletion fails", async () => {
       const api = await refuseWrites(3);
       vi.mocked(api.deleteFile).mockResolvedValueOnce([
@@ -1037,7 +1072,7 @@ describe("Cancelling an encrypted upload", () => {
     roomId: 10,
     identity: makeIdentity() as never,
     userId: "user-1",
-    publicKey: "pk-own",
+    publicKey: OWN_KEY,
     publicKeyId: "key-1",
   };
   const BOB = {
@@ -1226,7 +1261,7 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 
@@ -1455,7 +1490,7 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 
@@ -1483,7 +1518,7 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 
@@ -1517,7 +1552,7 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       "../../encryption/room-file-access"
     );
     vi.mocked(getRoomEncryptionKeys).mockResolvedValueOnce([
-      { id: "key-1", userId: "user-1", publicKey: "pk-own", privateKeyEnc: "", date: "2026-01-01T00:00:00" },
+      { id: "key-1", userId: "user-1", publicKey: OWN_KEY, privateKeyEnc: "", date: "2026-01-01T00:00:00" },
       { id: "a-old", userId: "alice", publicKey: pk("a-old"), privateKeyEnc: "", date: "2026-01-01T00:00:00" },
       { id: "a-new", userId: "alice", publicKey: pk("a-new"), privateKeyEnc: "", date: "2026-10-01T00:00:00" },
       { id: "b-1", userId: "bob", publicKey: pk("b"), privateKeyEnc: "", date: "2026-03-01T00:00:00" },
@@ -1529,7 +1564,7 @@ describe("orchestrateEncryptedUpload - room fan-out", () => {
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 
@@ -1584,7 +1619,7 @@ describe("The recovery key on upload", () => {
     const privacyApi = await import("../../../api/privacy");
     vi.mocked(filesApi.getSettingsFiles).mockResolvedValue(settings as never);
     vi.mocked(privacyApi.getRoomEncryptionKeys).mockResolvedValue([
-      { id: "key-1", userId: uploader, publicKey: pk("own") },
+      { id: "key-1", userId: uploader, publicKey: OWN_KEY },
       { id: "key-2", userId: "user-2", publicKey: pk("bob") },
     ] as never);
 
@@ -1594,7 +1629,7 @@ describe("The recovery key on upload", () => {
       folderId: 1,
       roomId: 10,
       userId: uploader,
-      publicKey: pk("own"),
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
       requireIdentity: async () => makeIdentity() as never,
       uploadStore: { files: [] },
@@ -1690,7 +1725,7 @@ describe("The recovery key on upload", () => {
         roomId: 10,
         identity: makeIdentity() as never,
         userId: UPLOADER,
-        publicKey: pk("own"),
+        publicKey: OWN_KEY,
         publicKeyId: "key-1",
       });
 
@@ -1765,7 +1800,7 @@ describe("The recovery key on upload", () => {
           roomId: 10,
           identity: makeIdentity() as never,
           userId: UPLOADER,
-          publicKey: pk("own"),
+          publicKey: OWN_KEY,
           publicKeyId: "key-1",
         });
         return { rows, reads };
@@ -1837,7 +1872,7 @@ describe("Invitation, link creation and member re-wrap write no entry for the re
       roomId: 10,
       identity: makeIdentity() as never,
       userId: "user-1",
-      publicKey: "pk-own",
+      publicKey: OWN_KEY,
       publicKeyId: "key-1",
     });
 

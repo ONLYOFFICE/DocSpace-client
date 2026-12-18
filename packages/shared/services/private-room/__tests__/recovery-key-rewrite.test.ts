@@ -100,7 +100,10 @@ beforeEach(async () => {
   resetTofuStores();
   issued.clear();
   await getTofuStore(USER).checkKey(RECOVERY_KEY_PIN_NAME, pub(recovery));
-  await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID });
+  await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, {
+    keyId: KEY_ID,
+    origin: "confirmed",
+  });
   env.getCached.mockImplementation(() => user);
   env.readOwn.mockImplementation(async (fileIds: number[]) =>
     fileIds.map((fileId) => ({ fileId, fileKeys: issued.get(fileId)?.keys })),
@@ -240,6 +243,39 @@ describe("An opened issued entry is replaced by the user's own entry", () => {
     expect(onRestored).not.toHaveBeenCalled();
   });
 
+  it("Same file opened in two tabs", async () => {
+    await issue(7);
+    // One lock for both tabs, as the browser grants it to one at a time.
+    let held: Promise<unknown> = Promise.resolve();
+    const request = vi.fn((_name: string, run: () => Promise<void>) => {
+      const next = held.then(run);
+      held = next.catch(() => undefined);
+      return next;
+    });
+    vi.stubGlobal("navigator", { ...navigator, locks: { request } });
+    env.write.mockImplementation(async (items: Array<{ fileId: number; keys: ServerAccessKeyDto[] }>) =>
+      items.map((item) => {
+        issued.get(item.fileId)!.keys = item.keys;
+        return { fileId: item.fileId, skippedUserIds: [], alreadyWrittenUserIds: [] };
+      }),
+    );
+    const first = registerIssuedEntryRewriter({
+      ownKey: () => ({ userId: USER, publicKey: pub(user), publicKeyId: OWN_KEY_ID }),
+      onRestored,
+    });
+    await open(7);
+    register();
+    await open(7);
+
+    await settle(REWRITE_DELAY_MS);
+    await vi.waitFor(() => expect(env.readOwn).toHaveBeenCalledTimes(2));
+    await settle(NOTICE_IDLE_MS);
+    first();
+
+    expect(env.write).toHaveBeenCalledTimes(1);
+    expect(onRestored.mock.calls.reduce((sum, [count]) => sum + count, 0)).toBe(1);
+  });
+
   it("Ids opened while no rewriter is registered are dropped", async () => {
     await issue(7);
     await open(7);
@@ -250,5 +286,51 @@ describe("An opened issued entry is replaced by the user's own entry", () => {
 
     expect(env.readOwn).not.toHaveBeenCalled();
     expect(env.write).not.toHaveBeenCalled();
+  });
+});
+
+describe("The user's own entry is wrapped for the unlocked personal key", () => {
+  it("List names another pair first", async () => {
+    const other = await generateIdentityKeyPair();
+    unregister = registerIssuedEntryRewriter({
+      ownKey: (identity) =>
+        identity
+          ? { userId: USER, publicKey: pub(identity), publicKeyId: "unlocked-pair" }
+          : { userId: USER, publicKey: pub(other), publicKeyId: "first-pair" },
+      onRestored,
+    });
+    await issue(7);
+
+    await open(7);
+    await settle(REWRITE_DELAY_MS);
+    await vi.waitFor(() => expect(env.write).toHaveBeenCalled());
+
+    const [[items]] = env.write.mock.calls as [[Array<{ keys: ServerAccessKeyDto[] }>]];
+    expect(items[0].keys).toEqual([
+      expect.objectContaining({ userId: USER, publicKeyId: "unlocked-pair" }),
+    ]);
+    const dek = await unwrapDekForCurrentUser({
+      fileKeys: items[0].keys,
+      roomMemberKeys: [{ userId: USER, publicKey: pub(user) }],
+      currentUserId: USER,
+      currentIdentity: user,
+      fileId: 7,
+    });
+    expect(dek).toEqual(issued.get(7)!.dek);
+  });
+
+  it("Unlocked pair not in the list", async () => {
+    const other = await generateIdentityKeyPair();
+    unregister = registerIssuedEntryRewriter({
+      ownKey: () => ({ userId: USER, publicKey: pub(other), publicKeyId: "first-pair" }),
+      onRestored,
+    });
+    await issue(7);
+
+    await open(7);
+    await settle(REWRITE_DELAY_MS + NOTICE_IDLE_MS);
+
+    expect(env.write).not.toHaveBeenCalled();
+    expect(onRestored).not.toHaveBeenCalled();
   });
 });

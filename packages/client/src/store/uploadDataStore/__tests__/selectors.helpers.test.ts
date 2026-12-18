@@ -231,6 +231,41 @@ describe("getUserEncryptionKeysImpl", () => {
       publicKeyId: "key-new",
     });
   });
+
+  it("List names another pair first: the pair of the unlocked key", () => {
+    const unlocked = new Uint8Array(32).fill(3);
+    const unlockedB64 = btoa(String.fromCharCode(...unlocked));
+    const { store } = createTestUploadDataStore({
+      userStore: {
+        encryptionKeys: [
+          { id: "key-new", publicKey: btoa(String.fromCharCode(...new Uint8Array(32).fill(1))), date: "2026-10-01T00:00:00" },
+          { id: "key-unlocked", publicKey: unlockedB64, date: "2026-01-01T00:00:00" },
+        ],
+      },
+    });
+
+    expect(getUserEncryptionKeysImpl(store, unlocked)).toEqual({
+      publicKey: unlockedB64,
+      userId: "user-1",
+      publicKeyId: "key-unlocked",
+    });
+  });
+
+  it("Unlocked pair not in the list: no key", () => {
+    const { store } = createTestUploadDataStore({
+      userStore: {
+        encryptionKeys: [
+          { id: "key-1", publicKey: btoa(String.fromCharCode(...new Uint8Array(32).fill(1))) },
+        ],
+      },
+    });
+
+    expect(getUserEncryptionKeysImpl(store, new Uint8Array(32).fill(3))).toEqual({
+      publicKey: null,
+      userId: null,
+      publicKeyId: null,
+    });
+  });
 });
 
 describe("shouldEncryptCurrentUploadImpl", () => {

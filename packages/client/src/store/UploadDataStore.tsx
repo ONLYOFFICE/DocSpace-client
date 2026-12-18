@@ -362,7 +362,8 @@ class UploadDataStore {
     return run;
   };
 
-  getUserEncryptionKeys = () => getUserEncryptionKeysImpl(this);
+  getUserEncryptionKeys = (unlocked?: Uint8Array) =>
+    getUserEncryptionKeysImpl(this, unlocked);
 
   /**
    * Whether the user's key list is not known and a new read of it fails. A

@@ -957,7 +957,7 @@ async function uploadEncryptedItem(
 ) {
   const item = self.files[indexOfFile];
   const { uniqueId, file, toFolderId } = item;
-  const { publicKey, userId, publicKeyId } = self.getUserEncryptionKeys();
+  const { userId } = self.getUserEncryptionKeys();
   // After any await the row may be gone (a new drop after "cancel all"), or
   // stand at another index; the result goes to the row of this uniqueId only.
   const rowIndex = () => indexOfRow(self, uniqueId);
@@ -985,6 +985,8 @@ async function uploadEncryptedItem(
   runInAction(() => {
     row().encrypted = true;
   });
+  // Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+  const { publicKey, publicKeyId } = self.getUserEncryptionKeys(identity.publicKey);
 
   const { chunkUploadSize, uploadThreadCount } = self.filesSettingsStore;
   const controller = new AbortController();

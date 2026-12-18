@@ -143,7 +143,7 @@ describe("Access is returned to a user from the organization's entries", () => {
     vi.stubGlobal("indexedDB", mockIDB);
     resetTofuStores();
     await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, PUBLIC_KEY);
-    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID });
+    await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID, origin: "confirmed" });
     await addFiles(1, range(1, 201));
     await addFiles(2, [500]);
 

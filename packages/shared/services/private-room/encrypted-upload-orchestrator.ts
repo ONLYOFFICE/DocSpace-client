@@ -62,7 +62,8 @@ import {
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
 } from "../encryption/recovery-key-trust";
-import { base64ToArrayBuffer } from "../encryption/utils";
+import { keysEqual } from "../encryption/tofu-store";
+import { arrayBufferToBase64, base64ToArrayBuffer } from "../encryption/utils";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
 import { CryptoError } from "../encryption/errors";
 import type { DSE3Header, IdentityKeyPair } from "../encryption/types";
@@ -658,11 +659,16 @@ async function wrapDekForSelfAndRoom(args: {
   let ownEntryWritten = false;
   let ownEntryError: unknown;
   try {
+    // Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+    const unlocked = arrayBufferToBase64(identity.publicKey);
+    if (!publicKeyId || !keysEqual(publicKey, unlocked)) {
+      throw new Error("the key list names no pair with the unlocked key");
+    }
     const ownWraps = await wrapDekForRecipients({
       dek,
       senderIdentity: identity,
       senderUserId: userId,
-      recipients: [{ userId, publicKey, publicKeyId }],
+      recipients: [{ userId, publicKey: unlocked, publicKeyId }],
       fileId: fileIdNumeric,
     });
     if (ownWraps.length === 0) {

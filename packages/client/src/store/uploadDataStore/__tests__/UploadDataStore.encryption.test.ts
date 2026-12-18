@@ -125,11 +125,15 @@ vi.mock("@docspace/shared/services/encryption/recovery-key-trust", () => ({
   getTrustedRecoveryKey: () => trust.key,
 }));
 
+/** The unlocked identity and its public half as the key list encodes it. */
+const IDENTITY = { publicKey: new Uint8Array(32).fill(5) };
+const OWN_KEY = "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU=";
+
 const t = ((key: string) => key) as unknown as TTranslation;
 
 const userWithKeys = () => ({
   user: { id: "user-1", isAdmin: false },
-  encryptionKeys: [{ id: "key-1", publicKey: "pub-b64" }],
+  encryptionKeys: [{ id: "key-1", publicKey: OWN_KEY }],
 });
 
 const replaceAction = (store: UploadDataStore, key: string) => {
@@ -154,8 +158,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   installWindowGlobals();
 });
-
-const IDENTITY = { publicKey: "id-pub" };
 
 /** Lets an encrypted upload through: session, parts and a finalize that answers the stored file. */
 const serveEncryptedUpload = (fileId = 555, folderId: number = 7) => {
@@ -1317,7 +1319,7 @@ describe("UploadDataStore — copy into another private room", () => {
 
   it("Destination member without a key", async () => {
     const { store } = createTestUploadDataStore({ userStore: userWithKeys() });
-    vi.mocked(requireUnlock).mockResolvedValue({ publicKey: "id-pub" } as never);
+    vi.mocked(requireUnlock).mockResolvedValue(IDENTITY as never);
     vi.mocked(sniffDse3Upload).mockResolvedValue(null);
     vi.mocked(prepareEncryptedUpload).mockImplementation(
       async (config) =>
@@ -1333,7 +1335,7 @@ describe("UploadDataStore — copy into another private room", () => {
     );
     serveEncryptedUpload(555, DEST_ROOM_ID);
     vi.mocked(getRoomEncryptionKeys).mockResolvedValue([
-      memberKey("user-1", "pub-b64"),
+      memberKey("user-1", OWN_KEY),
       memberKey("bob", "pk-bob"),
       memberKey("carol", ""),
     ] as never);
@@ -1383,10 +1385,10 @@ describe("UploadDataStore — copy into another private room", () => {
     const { store } = createTestUploadDataStore({
       userStore: {
         user: { id: COPIER, isAdmin: false },
-        encryptionKeys: [{ id: "key-1", publicKey: "pub-b64" }],
+        encryptionKeys: [{ id: "key-1", publicKey: OWN_KEY }],
       },
     });
-    vi.mocked(requireUnlock).mockResolvedValue({ publicKey: "id-pub" } as never);
+    vi.mocked(requireUnlock).mockResolvedValue(IDENTITY as never);
     vi.mocked(sniffDse3Upload).mockResolvedValue(null);
     vi.mocked(prepareEncryptedUpload).mockImplementation(
       async (config) =>
@@ -1402,7 +1404,7 @@ describe("UploadDataStore — copy into another private room", () => {
     );
     serveEncryptedUpload(555, DEST_ROOM_ID);
     vi.mocked(getRoomEncryptionKeys).mockResolvedValue([
-      memberKey(COPIER, "pub-b64"),
+      memberKey(COPIER, OWN_KEY),
     ] as never);
     replaceAction(store, "refreshFiles");
     replaceAction(store, "finishUploadFiles");

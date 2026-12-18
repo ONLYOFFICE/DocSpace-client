@@ -39,6 +39,8 @@ import {
   willEncryptUploadItem,
 } from "@docspace/shared/services/private-room/encrypted-upload";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
+import { keysEqual } from "@docspace/shared/services/encryption/tofu-store";
+import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { countActiveUploadsForRoom } from "@docspace/shared/utils/uploadErrors";
 
 import type { TUploadFile } from "./helpers";
@@ -103,7 +105,11 @@ export function getUploadedFileImpl(
   return deps.files.filter((f) => f.uniqueId === id);
 }
 
-export function getUserEncryptionKeysImpl(self: UploadDataStore): {
+/** The user's active key pair; with the unlocked public key, the pair of the list that holds it. */
+export function getUserEncryptionKeysImpl(
+  self: UploadDataStore,
+  unlocked?: Uint8Array,
+): {
   publicKey: string | null;
   userId: string | null;
   publicKeyId: string | null;
@@ -116,7 +122,9 @@ export function getUserEncryptionKeysImpl(self: UploadDataStore): {
   }
 
   const userIdStr = String(userId);
-  const activeKey = selectUserKey(keys);
+  const activeKey = unlocked
+    ? keys.find((key) => keysEqual(key.publicKey, arrayBufferToBase64(unlocked)))
+    : selectUserKey(keys);
   if (!activeKey) {
     return { publicKey: null, userId: null, publicKeyId: null };
   }

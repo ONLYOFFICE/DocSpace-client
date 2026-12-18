@@ -38,13 +38,16 @@ import {
   setFileEncryptionKeysBatch,
 } from "../../api/files";
 import { wipeDek } from "../encryption/file-keys";
+import { inspectVersion2Wrap } from "../encryption/hpke";
 import { onIssuedFileOpened } from "../encryption/recovery-key-sender";
 import {
   unwrapDekForCurrentUser,
   wrapDekForRecipients,
 } from "../encryption/room-file-access";
 import { SecretStorage } from "../encryption/secret-storage";
-import type { ServerAccessKeyDto } from "../encryption/types";
+import { keysEqual } from "../encryption/tofu-store";
+import type { IdentityKeyPair, ServerAccessKeyDto } from "../encryption/types";
+import { arrayBufferToBase64 } from "../encryption/utils";
 
 const REWRITE_BATCH_SIZE = 200;
 export const REWRITE_LOCK_PREFIX = "docspace-issued-rewrite-";
@@ -53,9 +56,18 @@ export const NOTICE_IDLE_MS = 5000;
 
 export type OwnKey = { userId: string; publicKey: string; publicKeyId: string };
 
+const isOwnEntry = (entry: ServerAccessKeyDto, userId: string) => {
+  try {
+    return inspectVersion2Wrap(entry.privateKeyEnc).senderUserId.toLowerCase() === userId.toLowerCase();
+  } catch {
+    return false;
+  }
+};
+
 // Spec: private-rooms/encryption-core, "An opened issued entry is replaced by the user's own entry"
 export function registerIssuedEntryRewriter(params: {
-  ownKey: () => OwnKey | null;
+  /** The user's own key; with the unlocked identity, the pair of the list that holds its public half. */
+  ownKey: (identity?: IdentityKeyPair) => OwnKey | null;
   onRestored: (count: number) => void;
 }): () => void {
   const { ownKey, onRestored } = params;
@@ -80,13 +92,22 @@ export function registerIssuedEntryRewriter(params: {
     );
   };
 
-  const rewriteOwned = async (key: OwnKey, fileIds: number[]) => {
-    const identity = SecretStorage.getCached(key.userId);
+  const rewriteOwned = async ({ userId }: OwnKey, fileIds: number[]) => {
+    const identity = SecretStorage.getCached(userId);
     if (!identity) return;
+    // Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+    const key = ownKey(identity);
+    const unlocked = arrayBufferToBase64(identity.publicKey);
+    if (!key || key.userId !== userId || !keysEqual(key.publicKey, unlocked)) return;
     const own = await getOwnFileEncryptionKeysBatch(fileIds);
     const items: { fileId: number; keys: ServerAccessKeyDto[] }[] = [];
     for (const file of own) {
       if (!file.fileKeys?.length) continue;
+      const entry = file.fileKeys.find((k) => String(k.userId) === userId);
+      if (entry && isOwnEntry(entry, userId)) {
+        done.add(file.fileId);
+        continue;
+      }
       let dek: Uint8Array;
       try {
         dek = await unwrapDekForCurrentUser({
@@ -104,7 +125,7 @@ export function registerIssuedEntryRewriter(params: {
           dek,
           senderIdentity: identity,
           senderUserId: key.userId,
-          recipients: [key],
+          recipients: [{ ...key, publicKey: unlocked }],
           fileId: file.fileId,
         });
         if (keys.length > 0) items.push({ fileId: file.fileId, keys });

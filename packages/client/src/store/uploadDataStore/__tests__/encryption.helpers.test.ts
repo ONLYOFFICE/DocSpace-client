@@ -104,7 +104,7 @@ vi.mock(
 );
 
 const keyed = {
-  userStore: { encryptionKeys: [{ id: "key-1", publicKey: "pk-base64-1" }] },
+  userStore: { encryptionKeys: [{ id: "key-1", publicKey: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=" }] },
 };
 
 beforeEach(() => {
@@ -252,7 +252,7 @@ describe("UploadDataStore.queueMemberFanOut", () => {
           roomId: 7,
           identity,
           userId: "user-1",
-          publicKey: "pk-base64-1",
+          publicKey: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
           publicKeyId: "key-1",
           memberKeyRefusals: store.memberKeyRefusals,
           serializeFanOut: store.queueMemberFanOut,

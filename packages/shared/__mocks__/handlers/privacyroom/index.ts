@@ -505,6 +505,13 @@ export type RecoveryKeyHandlerHandle = {
   setInactiveUsers: (userIds: string[]) => void;
   /** The private rooms app; on until set. */
   setPrivateRoomsApp: (on: boolean) => void;
+  /**
+   * The top-level `isRecoveryAdmin` of the files settings: true for a listed
+   * active DocSpace admin while the portal has no key, else undefined.
+   */
+  getSettingsRecoveryAdmin: () => true | undefined;
+  /** Blocks or unblocks the password attempts of a user. */
+  setPasswordBlocked: (userId: string, blocked: boolean) => void;
   /** The audit events of the recovery routes, in order. */
   getAudit: () => Array<{ action: string; userId: string; roomId: number; fileIds: number[] }>;
   reset: () => void;
@@ -529,10 +536,16 @@ export type RecoveryKeyHandlersOptions = {
   recoveryAdmins?: string[];
   /** The owner's password hashed as for the sign-in; `RECOVERY_KEY_OWNER_PASSWORD_HASH` when left out. */
   ownerPasswordHash?: string;
+  /** The password hash of any other user, `recoveryPasswordHashOf(userId)` when left out. */
+  passwordHashes?: Record<string, string>;
   handle?: { current: RecoveryKeyHandlerHandle | null };
 };
 
 export const RECOVERY_KEY_OWNER_PASSWORD_HASH = "owner-password-hash";
+/** The password hash of a user who is not the owner, unless `passwordHashes` names another. */
+export const recoveryPasswordHashOf = (userId: string) => `password-hash-${userId.toLowerCase()}`;
+/** The most recovery administrators the list holds besides the owner. */
+export const RECOVERY_ADMINS_LIMIT = 4;
 
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -587,12 +600,13 @@ const isCanonicalPublicKey = (value: unknown) => {
  * Mirrors PrivacyRoomControllerCommon.CreateRecoveryKey ->
  * RecoveryKeyManager.CreateAsync (HttpPost "recoveryKey", operationId
  * createRecoveryKey, ../server at bba0618c8a): in the server's order, 403
- * "Access denied" on SaaS and for anybody but the portal owner (a
- * SecurityException), 400 for a public key that is not canonical base64 of 32
+ * "Access denied" on SaaS and for anybody but the portal owner and, by the
+ * server delta private-rooms-recovery-key-succession until its group 3
+ * lands, a listed recovery administrator (a SecurityException), 400 for a public key that is not canonical base64 of 32
  * bytes or is a point of small order (ArgumentException), 400 for a missing or
- * empty `passwordHash`, 403 "The password is wrong" for another hash than the
- * owner's (DemandOwnerWithPasswordAsync; the attempt limit of the sign-in,
- * which answers the same, is not mirrored), 409 while the portal
+ * empty `passwordHash`, 403 for blocked attempts and 403 "The password is
+ * wrong" for another hash than the caller's own (`ownerPasswordHash`,
+ * `passwordHashes`, `setPasswordBlocked`), 409 while the portal
  * has a key (CustomHttpException); otherwise 201 with RecoveryKeyDto { id, publicKey, state: "active" }
  * and an id the server issues.
  */
@@ -642,6 +656,15 @@ export const recoveryKeyHandlers = (
   const isRecoveryAdmin = () =>
     isPortalOwner() ||
     (caller !== null && currentAdmins().indexOf(caller.toLowerCase()) !== -1);
+  const blockedPasswords = new Set<string>();
+  const passwordHashOf = (userId: string) => {
+    const id = userId.toLowerCase();
+    if (ownerId !== null && id === ownerId.toLowerCase()) {
+      return opts.ownerPasswordHash ?? RECOVERY_KEY_OWNER_PASSWORD_HASH;
+    }
+    const named = Object.keys(opts.passwordHashes ?? {}).find((k) => k.toLowerCase() === id);
+    return named ? opts.passwordHashes![named] : recoveryPasswordHashOf(id);
+  };
   const adminsDto = () => ({
     ownerId: ownerId ?? EMPTY_GUID,
     userIds: currentAdmins(),
@@ -686,6 +709,12 @@ export const recoveryKeyHandlers = (
       setPrivateRoomsApp: (on) => {
         privateRoomsApp = on;
       },
+      getSettingsRecoveryAdmin: () =>
+        !key && !isPortalOwner() && isRecoveryAdmin() ? true : undefined,
+      setPasswordBlocked: (userId, blocked) => {
+        if (blocked) blockedPasswords.add(userId.toLowerCase());
+        else blockedPasswords.delete(userId.toLowerCase());
+      },
       getAudit: () => audit.map((event) => ({ ...event, fileIds: event.fileIds.slice() })),
       getPins: () => {
         const stored: Record<string, string> = {};
@@ -704,6 +733,7 @@ export const recoveryKeyHandlers = (
         announcements.length = 0;
         resetAdmins();
         resetUsers();
+        blockedPasswords.clear();
         adminAnnouncements.length = 0;
       },
     };
@@ -715,6 +745,9 @@ export const recoveryKeyHandlers = (
       passwordHash?: unknown;
     } | null;
   };
+  // The caller's own password (server delta, "The recovery key and the list are changed with the
+  // caller's password"); the error types of the two 403 come with the server's group 3, the
+  // messages are the mock's.
   const passwordRefusal = (body: { passwordHash?: unknown } | null) => {
     if (typeof body?.passwordHash !== "string" || !body.passwordHash) {
       return errorResponse(
@@ -722,7 +755,10 @@ export const recoveryKeyHandlers = (
         "Value does not fall within the expected range. (Parameter 'passwordHash')",
       );
     }
-    if (body.passwordHash !== (opts.ownerPasswordHash ?? RECOVERY_KEY_OWNER_PASSWORD_HASH)) {
+    if (caller !== null && blockedPasswords.has(caller.toLowerCase())) {
+      return errorResponse(403, "Too many wrong password attempts");
+    }
+    if (caller === null || body.passwordHash !== passwordHashOf(caller)) {
       return errorResponse(403, "The password is wrong");
     }
     return null;
@@ -784,7 +820,7 @@ export const recoveryKeyHandlers = (
     http.post(url, async ({ request }) => {
       const body = await readBody(request);
       requests.push({ method: "POST", url, body });
-      if (opts.isSaas || opts.isOwner === false) {
+      if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
       }
       if (!isCanonicalPublicKey(body?.publicKey)) {
@@ -805,7 +841,7 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
      * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
      * replaceRecoveryKey, ../server at bba0618c8a): in the server's order,
-     * 403 "Access denied" on SaaS and for anybody but the portal owner, 400
+     * 403 "Access denied" on SaaS and for anybody but the portal owner and a listed administrator, 400
      * and 403 for the key and the password as at creation, 404 without a key, 200 with the current key and no
      * announcement for the public key the portal has, 409 while a file the
      * coverage summary counts holds a wrap for the current key
@@ -893,7 +929,9 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyAdmins ->
      * RecoveryKeyManager.GetAdminsAsync (HttpGet "recoveryKey/admins",
      * ../server at 942309e0e2): 403 on SaaS and for anybody but the portal
-     * owner and the listed, then 404 without an active key; otherwise
+     * owner and the listed; otherwise, with or without a key (server delta
+     * private-rooms-recovery-key-succession, "The portal keeps a list of
+     * recovery administrators", until the server's group 3 lands),
      * RecoveryKeyAdminsDto { ownerId, userIds } of the listed who are active
      * DocSpace admins, and since 7977c80764 the stored list is cut down to
      * them, so a demoted administrator promoted again is not listed; a
@@ -904,9 +942,6 @@ export const recoveryKeyHandlers = (
       requests.push({ method: "GET", url: `${url}/admins` });
       if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
-      }
-      if (key?.state !== "active") {
-        return errorResponse(404, "The portal has no recovery key");
       }
       const current = currentAdmins();
       if (current.length !== recoveryAdmins.length) {
@@ -921,11 +956,18 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.SetRecoveryKeyAdmins ->
      * RecoveryKeyManager.SetAdminsAsync (HttpPut "recoveryKey/admins",
-     * ../server at 942309e0e2), in the server's order: 400 for an id that is
+     * ../server at 942309e0e2; `passwordHash` in the request since
+     * 640ec3d804), in the server's order: 400 for an id that is
      * not a GUID (the model binding of [ApiController], before the action),
-     * 403 on SaaS and for anybody but the portal owner, 400 for a missing
-     * `userIds` or more than 100 ids as sent (RecoveryAdmins.Normalize), 404
-     * without an active key, 400 for an id that is no active DocSpace admin;
+     * 403 on SaaS and for anybody but the portal owner and the listed, 400
+     * for a missing `userIds` or more than 100 ids as sent
+     * (RecoveryAdmins.Normalize), 400 for an id that is no active DocSpace
+     * admin. Until the server's group 3 lands the rest follows the server
+     * delta private-rooms-recovery-key-succession ("The portal keeps a list
+     * of recovery administrators", "The recovery key and the list are
+     * changed with the caller's password"): with or without a key, 400 for
+     * more than four people besides the owner, then the caller's own
+     * password as at the creation;
      * otherwise the list is replaced, a repeated id and the owner left out,
      * and answered as by the read. The list is kept on every refusal. A list
      * that differs from the stored one as a set announces
@@ -934,7 +976,7 @@ export const recoveryKeyHandlers = (
      * messages are the mock's.
      */
     http.put(`${url}/admins`, async ({ request }) => {
-      const body = (await readBody(request)) as { userIds?: unknown } | null;
+      const body = (await readBody(request)) as { userIds?: unknown; passwordHash?: unknown } | null;
       requests.push({ method: "PUT", url: `${url}/admins`, body });
       const ids = body?.userIds;
       const refusedIds = () =>
@@ -945,13 +987,10 @@ export const recoveryKeyHandlers = (
       ) {
         return refusedIds();
       }
-      if (opts.isSaas || !isPortalOwner()) {
+      if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
       }
       if (!Array.isArray(ids) || ids.length > 100) return refusedIds();
-      if (key?.state !== "active") {
-        return errorResponse(404, "The portal has no recovery key");
-      }
       const next: string[] = [];
       for (const raw of ids as string[]) {
         const id = raw.toLowerCase();
@@ -959,6 +998,9 @@ export const recoveryKeyHandlers = (
         if (!isActiveAdmin(id)) return refusedIds();
         if (next.indexOf(id) === -1) next.push(id);
       }
+      if (next.length > RECOVERY_ADMINS_LIMIT) return refusedIds();
+      const refusedPassword = passwordRefusal(body);
+      if (refusedPassword) return refusedPassword;
       const former = recoveryAdmins.slice();
       const changed =
         next.some((id) => former.indexOf(id) === -1) || former.some((id) => next.indexOf(id) === -1);
@@ -1211,7 +1253,7 @@ export const recoveryKeyHandlers = (
     http.put(url, async ({ request }) => {
       const body = await readBody(request);
       requests.push({ method: "PUT", url, body });
-      if (opts.isSaas || opts.isOwner === false) {
+      if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
       }
       if (!isCanonicalPublicKey(body?.publicKey)) {

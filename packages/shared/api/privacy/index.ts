@@ -139,12 +139,16 @@ export async function getRecoveryKeyAdmins() {
   })) as TRecoveryKeyAdmins;
 }
 
-/** Replaces the list of recovery administrators, owner only (SetRecoveryKeyAdmins). */
-export async function setRecoveryKeyAdmins(userIds: string[]) {
+/**
+ * Replaces the list of recovery administrators (SetRecoveryKeyAdmins), by the
+ * owner or a listed administrator, with the hash of the caller's own password
+ * as the sign-in sends it.
+ */
+export async function setRecoveryKeyAdmins(userIds: string[], passwordHash?: string) {
   return (await request({
     method: "put",
     url: "privacyroom/recoveryKey/admins",
-    data: { userIds },
+    data: passwordHash === undefined ? { userIds } : { userIds, passwordHash },
   })) as TRecoveryKeyAdmins;
 }
 

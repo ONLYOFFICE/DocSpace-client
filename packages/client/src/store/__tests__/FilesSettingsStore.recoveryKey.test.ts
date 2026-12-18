@@ -392,3 +392,46 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(getSettingsFiles).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("The files settings say whether the caller is a recovery administrator", () => {
+  const listenerOf = (event: string) =>
+    vi
+      .mocked(SocketHelper!.on)
+      .mock.calls.find(([name]) => String(name) === event)?.[1] as unknown as (
+      data?: object,
+    ) => void;
+  const marked = { privateRoomLinks: true, isRecoveryAdmin: true } as TFilesSettings;
+
+  it("Listed administrator without a recovery key", () => {
+    const store = createStore();
+    store.setFilesSettings(marked);
+
+    expect(store.isRecoveryAdmin).toBe(true);
+    expect(store.recoveryKey).toBeUndefined();
+  });
+
+  it("sets the mark from the read the key event makes, on a portal without a key", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith());
+    getSettingsFiles.mockResolvedValueOnce(marked);
+
+    listenerOf("s:change-recovery-key")({});
+
+    await vi.waitFor(() => expect(store.isRecoveryAdmin).toBe(true));
+    expect(store.recoveryKey).toBeUndefined();
+  });
+
+  it("sets the mark from the read the list event makes, and drops it with the key", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith());
+    getSettingsFiles.mockResolvedValueOnce(marked);
+
+    listenerOf("s:change-recovery-key-admins")();
+    await vi.waitFor(() => expect(store.isRecoveryAdmin).toBe(true));
+
+    getSettingsFiles.mockResolvedValueOnce(settingsWith({ ...KEY, isRecoveryAdmin: true }));
+    listenerOf("s:change-recovery-key-admins")();
+    await vi.waitFor(() => expect(store.recoveryKey?.isRecoveryAdmin).toBe(true));
+    expect(store.isRecoveryAdmin).toBeUndefined();
+  });
+});

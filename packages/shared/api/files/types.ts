@@ -391,6 +391,12 @@ export type TFilesSettings = {
   privateRoomLinks?: boolean;
   /** The recovery key of the portal (RecoveryKeyDto); absent while there is none. */
   recoveryKey?: TRecoveryKey;
+  /**
+   * True for a listed recovery administrator while the portal has no recovery
+   * key (FilesSettingsDto.IsRecoveryAdmin); absent otherwise, the owner
+   * included. With a key the mark is `recoveryKey.isRecoveryAdmin`.
+   */
+  isRecoveryAdmin?: boolean;
   externalShareSocialMedia: boolean;
   defaultShareLinkInternal: boolean;
   externalShareApplyToDocuments: boolean;

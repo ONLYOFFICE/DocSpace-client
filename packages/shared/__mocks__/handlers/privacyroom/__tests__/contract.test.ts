@@ -51,10 +51,12 @@ import {
   privacyroomAccessHandlers,
   recoveryKeyHandlers,
   RECOVERY_KEY_OWNER_PASSWORD_HASH,
+  recoveryPasswordHashOf,
   type PrivacyroomHandlerHandle,
   type PrivacyroomAccessHandlerHandle,
   type RecoveryKeyHandlerHandle,
 } from "../index";
+import { getFilesSettings } from "../../files/filesSettings";
 import { BASE_URL, API_PREFIX } from "../../../e2e/utils";
 import {
   encryptedFilesHandlers,
@@ -1265,7 +1267,7 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
   });
 });
 
-describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862, 644128ad00)", () => {
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862, 644128ad00, 640ec3d804; the rest by the server delta, The portal keeps a list of recovery administrators)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const URL = `${KEY_URL}/admins`;
   const OWNER = "user";
@@ -1280,11 +1282,11 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     const res = await fetch(URL);
     return { status: res.status, body: (await res.json()) as AdminsBody };
   };
-  const write = async (userIds: unknown) => {
+  const write = async (userIds: unknown, passwordHash = RECOVERY_KEY_OWNER_PASSWORD_HASH) => {
     const res = await fetch(URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userIds }),
+      body: JSON.stringify({ userIds, passwordHash }),
     });
     return { status: res.status, body: (await res.json()) as AdminsBody };
   };
@@ -1321,18 +1323,32 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
   });
 
-  it("Written by somebody else", async () => {
+  it("Listed administrator writes the list", async () => {
     await withKey();
     await write([ADMIN]);
     recoveryHandle.current!.setCaller(ADMIN);
 
-    const { status, body } = await write([ADMIN, OTHER_ADMIN]);
+    expect((await write([OTHER_ADMIN], recoveryPasswordHashOf(ADMIN))).status).toBe(200);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([OTHER_ADMIN]);
+
+    recoveryHandle.current!.setCaller(OWNER);
+    await write([ADMIN]);
+    recoveryHandle.current!.setCaller(ADMIN);
+    expect((await write([ADMIN, OTHER_ADMIN], recoveryPasswordHashOf(ADMIN))).status).toBe(200);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN, OTHER_ADMIN]);
+    expect((await read()).status).toBe(200);
+  });
+
+  it("Written by somebody else", async () => {
+    await withKey();
+    await write([ADMIN]);
+    recoveryHandle.current!.setCaller(OTHER_ADMIN);
+
+    const { status, body } = await write([ADMIN, OTHER_ADMIN], recoveryPasswordHashOf(OTHER_ADMIN));
 
     expect(status).toBe(403);
     expect(body.error?.message).toBe("Access denied");
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
-    // A listed administrator reads the list.
-    expect((await read()).status).toBe(200);
   });
 
   it("Read by an administrator outside the list", async () => {
@@ -1396,17 +1412,63 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
   it("No active key", async () => {
     recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
 
-    expect((await read()).status).toBe(404);
-    expect((await write([ADMIN])).status).toBe(404);
-    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([]);
+    expect((await write([ADMIN])).status).toBe(200);
+    expect((await read()).body.response).toEqual({ ownerId: OWNER, userIds: [ADMIN] });
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+  });
+
+  it("A list cut down is announced", async () => {
+    await withKey();
+    await write([ADMIN, OTHER_ADMIN]);
+
+    recoveryHandle.current!.setInactiveUsers([ADMIN]);
+
+    expect(recoveryHandle.current!.getAdminAnnouncements().at(-1)).toEqual([
+      OWNER,
+      ADMIN,
+      OTHER_ADMIN,
+    ]);
+  });
+
+  it("Fifth person", async () => {
+    const five = Array.from(
+      { length: 5 },
+      (_, i) => `f0f0f0f0-0000-4000-8000-00000000000${i}`,
+    );
+    for (const id of five) recoveryHandle.current!.setDocSpaceAdmin(id, true);
+    await write(five.slice(0, 2));
+
+    expect((await write(five)).status).toBe(400);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual(five.slice(0, 2));
+    // A repeated id is counted once.
+    expect((await write([...five.slice(0, 4), five[0]])).status).toBe(200);
+  });
+
+  it("Longer list stored earlier", async () => {
+    const six = Array.from(
+      { length: 6 },
+      (_, i) => `e0e0e0e0-0000-4000-8000-00000000000${i}`,
+    );
+    server.use(
+      ...recoveryKeyHandlers(PORT, {
+        docSpaceAdmins: six,
+        recoveryAdmins: six,
+      }),
+    );
+
+    expect((await read()).body.response?.userIds).toEqual(six);
+    expect((await write(six.slice(0, 5))).status).toBe(400);
+    expect((await read()).body.response?.userIds).toEqual(six);
+    expect((await write(six.slice(0, 4))).status).toBe(200);
+    expect((await read()).body.response?.userIds).toEqual(six.slice(0, 4));
   });
 
   it("Order of the refusals (model binding, RecoveryKeyManager.SetAdminsAsync, RecoveryAdmins.Normalize)", async () => {
     const tooMany = Array.from({ length: 101 }, () => ADMIN);
-    // Without a key: the shape of the list is refused before the key is read.
+    // Without a key: the list is refused as with one.
     expect((await write(tooMany)).status).toBe(400);
     expect((await write(undefined)).status).toBe(400);
-    expect((await write([USER])).status).toBe(404);
+    expect((await write([USER])).status).toBe(400);
 
     // Somebody else: an id that is no GUID is refused before the caller is.
     recoveryHandle.current!.setCaller(ADMIN);
@@ -1428,9 +1490,56 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
     await fetch(`${KEY_URL}/admins`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userIds: [ADMIN] }),
+      body: JSON.stringify({ userIds: [ADMIN], passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH }),
     });
   };
+  const listAdminWithoutKey = async () => {
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    await fetch(`${KEY_URL}/admins`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userIds: [ADMIN], passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH }),
+    });
+  };
+
+  it("Listed administrator without a recovery key (FilesSettingsDto.IsRecoveryAdmin, 640ec3d804; set by the server delta)", async () => {
+    await listAdminWithoutKey();
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    expect(recoveryHandle.current!.getSettingsRecoveryAdmin()).toBe(true);
+    expect(recoveryHandle.current!.getSettingsRecoveryKey()).toBeNull();
+  });
+
+  it("Portal owner without a recovery key", async () => {
+    await listAdminWithoutKey();
+
+    expect(recoveryHandle.current!.getSettingsRecoveryAdmin()).toBeUndefined();
+  });
+
+  it("Anybody else without a recovery key", async () => {
+    await listAdminWithoutKey();
+    recoveryHandle.current!.setDocSpaceAdmin("a0a0a0a0-0000-4000-8000-000000000002", true);
+    recoveryHandle.current!.setCaller("a0a0a0a0-0000-4000-8000-000000000002");
+
+    expect(recoveryHandle.current!.getSettingsRecoveryAdmin()).toBeUndefined();
+    // The default settings mock carries neither the key nor the mark.
+    const settings = getFilesSettings();
+    expect(settings).not.toHaveProperty("recoveryKey");
+    expect(settings).not.toHaveProperty("isRecoveryAdmin");
+  });
+
+  it("Mark dropped with a key", async () => {
+    await listAdminWithoutKey();
+    await fetch(KEY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(withPassword({ publicKey: btoa("k".repeat(32)) })),
+    });
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    expect(recoveryHandle.current!.getSettingsRecoveryAdmin()).toBeUndefined();
+    expect(recoveryHandle.current!.getSettingsRecoveryKey()?.isRecoveryAdmin).toBe(true);
+  });
 
   it("Answers of the creation and the replacement (PrivacyRoomController.CreateRecoveryKey, ReplaceRecoveryKey)", async () => {
     const send = async (method: string, publicKey: string) =>
@@ -1870,5 +1979,116 @@ describe("privacyroom mock - GET /privacyroom/{roomId}/access/missing for a repl
 
     expect(answer).toHaveLength(1);
     expect(Object.keys(answer[0]).sort()).toEqual(["fileIds", "userId"]);
+  });
+});
+
+describe("privacyroom mock - the key and the list by a recovery administrator, with the caller's own password (CreateRecoveryKey, ReplaceRecoveryKey, SetRecoveryKeyAdmins, 640ec3d804; by the server delta until its group 3)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const ADMIN = "a0a0a0a0-0000-4000-8000-000000000001";
+  const OUTSIDER = "a0a0a0a0-0000-4000-8000-000000000002";
+  const KEY_A = btoa("k".repeat(32));
+  const KEY_B = btoa("m".repeat(32));
+  const sendKey = async (method: "POST" | "PUT", publicKey: string, passwordHash?: string) => {
+    const res = await fetch(KEY_URL, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(passwordHash === undefined ? { publicKey } : { publicKey, passwordHash }),
+    });
+    return {
+      status: res.status,
+      body: (await res.json()) as { response?: { id: string; isRecoveryAdmin?: boolean }; error?: { message: string } },
+    };
+  };
+  const writeList = async (userIds: string[], passwordHash?: string) =>
+    (
+      await fetch(`${KEY_URL}/admins`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(passwordHash === undefined ? { userIds } : { userIds, passwordHash }),
+      })
+    ).status;
+
+  beforeEach(async () => {
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    recoveryHandle.current!.setDocSpaceAdmin(OUTSIDER, true);
+    await writeList([ADMIN], RECOVERY_KEY_OWNER_PASSWORD_HASH);
+    recoveryHandle.current!.setCaller(ADMIN);
+  });
+
+  it("Recovery administrator creates the key", async () => {
+    const { status, body } = await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN));
+
+    expect(status).toBe(201);
+    expect(body.response?.isRecoveryAdmin).toBe(true);
+    expect(recoveryHandle.current!.getRecoveryKey()?.publicKey).toBe(KEY_A);
+  });
+
+  it("Not the owner", async () => {
+    recoveryHandle.current!.setCaller(OUTSIDER);
+
+    expect((await sendKey("POST", KEY_A, recoveryPasswordHashOf(OUTSIDER))).status).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+  });
+
+  it("Key without wraps replaced", async () => {
+    const created = await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN));
+
+    const replaced = await sendKey("PUT", KEY_B, recoveryPasswordHashOf(ADMIN));
+
+    expect(replaced.status).toBe(200);
+    expect(replaced.body.response?.id).not.toBe(created.body.response?.id);
+    expect(recoveryHandle.current!.getRecoveryKey()?.publicKey).toBe(KEY_B);
+  });
+
+  it("Replacement by somebody else or on SaaS", async () => {
+    await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN));
+    recoveryHandle.current!.setCaller(OUTSIDER);
+
+    expect((await sendKey("PUT", KEY_B, recoveryPasswordHashOf(OUTSIDER))).status).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryKey()?.publicKey).toBe(KEY_A);
+  });
+
+  it("Password correct", async () => {
+    expect((await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN))).status).toBe(201);
+    expect((await sendKey("PUT", KEY_B, recoveryPasswordHashOf(ADMIN))).status).toBe(200);
+  });
+
+  it("Password missing or wrong", async () => {
+    expect((await sendKey("POST", KEY_A)).status).toBe(400);
+    expect((await sendKey("POST", KEY_A, "wrong")).status).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+
+    await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN));
+    expect((await sendKey("PUT", KEY_B, "wrong")).status).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryKey()?.publicKey).toBe(KEY_A);
+  });
+
+  it("Password of another account", async () => {
+    const { status, body } = await sendKey("POST", KEY_A, RECOVERY_KEY_OWNER_PASSWORD_HASH);
+
+    expect(status).toBe(403);
+    expect(body.error?.message).toBe("The password is wrong");
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+  });
+
+  it("Attempts blocked", async () => {
+    recoveryHandle.current!.setPasswordBlocked(ADMIN, true);
+
+    const { status, body } = await sendKey("POST", KEY_A, recoveryPasswordHashOf(ADMIN));
+
+    expect(status).toBe(403);
+    expect(body.error?.message).not.toBe("The password is wrong");
+    expect(recoveryHandle.current!.getRecoveryKey()).toBeNull();
+    expect(await writeList([ADMIN, OUTSIDER], recoveryPasswordHashOf(ADMIN))).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
+  });
+
+  it("List changed", async () => {
+    expect(await writeList([ADMIN, OUTSIDER])).toBe(400);
+    expect(await writeList([ADMIN, OUTSIDER], "wrong")).toBe(403);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
+
+    expect(await writeList([ADMIN, OUTSIDER], recoveryPasswordHashOf(ADMIN))).toBe(200);
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN, OUTSIDER]);
   });
 });

@@ -247,6 +247,9 @@ class FilesSettingsStore {
   /** The recovery key as the files settings give it, whatever its state. */
   recoveryKey: TRecoveryKey | undefined = undefined;
 
+  /** The mark of a listed recovery administrator on a portal without a key. */
+  isRecoveryAdmin: boolean | undefined = undefined;
+
   /**
    * The recovery key while it is active and well formed, with its fingerprint;
    * null otherwise. Active is no statement of trust.
@@ -338,7 +341,7 @@ class FilesSettingsStore {
             .getSettingsFiles()
             .then((settings) => {
               if (announcement !== latestAnnouncement) return false;
-              this.setRecoveryKey(settings.recoveryKey);
+              this.setRecoveryKeyOf(settings);
               return settings.recoveryKey?.id?.toLowerCase() === announcedId;
             })
             .catch(() => false)
@@ -449,6 +452,12 @@ class FilesSettingsStore {
       (this as unknown as Record<keyof TFilesSettings, unknown>)[key] =
         settings[key];
     });
+    this.setRecoveryKeyOf(settings);
+  };
+
+  /** The recovery key and the caller's mark, from one read of the files settings. */
+  setRecoveryKeyOf = (settings: TFilesSettings) => {
+    this.isRecoveryAdmin = settings.isRecoveryAdmin === true ? true : undefined;
     this.setRecoveryKey(settings.recoveryKey);
   };
 
@@ -498,7 +507,7 @@ class FilesSettingsStore {
   refreshRecoveryKey = () =>
     api.files
       .getSettingsFiles()
-      .then((settings) => this.setRecoveryKey(settings.recoveryKey))
+      .then((settings) => this.setRecoveryKeyOf(settings))
       .catch(() => {});
 
   setIsErrorSettings = (isError: boolean) => {

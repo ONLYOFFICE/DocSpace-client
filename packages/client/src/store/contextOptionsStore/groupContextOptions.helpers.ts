@@ -57,7 +57,7 @@ import type { TTranslation } from "@docspace/shared/types";
 import { onShowEditingToast } from "./helpers";
 import type { TContextOption } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
-import { withoutWebsites } from "../filesStore/knowledgeWebsites.helpers";
+import { canActOnNonWebsites } from "../filesStore/knowledgeWebsites.helpers";
 
 export const getGroupContextOptionsImpl = (
 self: ContextOptionsStore,t: TTranslation
@@ -229,10 +229,9 @@ self: ContextOptionsStore,t: TTranslation
 
   // A website of a knowledge base is never moved: the move skips it, so it
   // does not block the move of the rest of the selection.
-  const movable = withoutWebsites(selection);
-  const canMove =
-    (movable.length > 0 || selection.length === 0) &&
-    movable.every((k) => k.contextOptions.includes("move-to"));
+  const canMove = canActOnNonWebsites(selection, (k) =>
+    k.contextOptions.includes("move-to"),
+  );
 
   const copyItems = selection.filter((k) =>
     k.contextOptions.includes("copy-to"),

@@ -6,6 +6,7 @@ import {
   getWebsiteTitle,
   normalizeWebsiteUrl,
   withoutWebsites,
+  canActOnNonWebsites,
 } from "../knowledgeWebsites.helpers";
 
 const website = (id: number, url: string, creatorId = "user-1") => ({
@@ -166,5 +167,23 @@ describe("withoutWebsites", () => {
     const items: { id: number; isWebsite?: boolean }[] = [{ id: 1 }, { id: 2 }];
 
     expect(withoutWebsites(items)).toBe(items);
+  });
+});
+
+describe("canActOnNonWebsites", () => {
+  type T = { id: number; isWebsite?: boolean; ok?: boolean };
+  const site: T = { id: 9, isWebsite: true };
+  const ok: T = { id: 1, ok: true };
+  const denied: T = { id: 2, ok: false };
+  const check = (items: T[]) => canActOnNonWebsites(items, (i) => i.ok);
+
+  it("judges the selection by the items that are not websites", () => {
+    expect(check([site, ok])).toBe(true);
+    expect(check([site, ok, denied])).toBe(false);
+  });
+
+  it("refuses a selection of websites only, leaves an empty one to the caller", () => {
+    expect(check([site])).toBe(false);
+    expect(check([])).toBe(true);
   });
 });

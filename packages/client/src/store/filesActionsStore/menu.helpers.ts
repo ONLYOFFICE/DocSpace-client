@@ -39,7 +39,7 @@ import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { TTranslation } from "@docspace/shared/types";
 import FilesHeaderOptionStore from "../FilesHeaderOptionStore";
-import { withoutWebsites } from "../filesStore/knowledgeWebsites.helpers";
+import { canActOnNonWebsites } from "../filesStore/knowledgeWebsites.helpers";
 import { convertToArray } from "./helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TItemsCollection } from "../FilesActionsStore";
@@ -61,15 +61,14 @@ self: FilesActionStore,option: string
   // A website of a knowledge base is neither downloaded, copied nor moved:
   // those actions skip it, so they are judged by the rest of the selection,
   // as the menu of a right click does.
-  const transferable = withoutWebsites(selection);
-  const hasTransferable = transferable.length > 0 || selection.length === 0;
-  const canDownload =
-    hasTransferable && transferable.every((s) => s.security?.Download);
+  const canDownload = canActOnNonWebsites(
+    selection,
+    (s) => s.security?.Download,
+  );
 
   switch (option) {
     case "copy": {
-      const canCopy =
-        hasTransferable && transferable.every((s) => s.security?.Copy);
+      const canCopy = canActOnNonWebsites(selection, (s) => s.security?.Copy);
 
       return hasSelection && canCopy;
     }
@@ -79,8 +78,7 @@ self: FilesActionStore,option: string
     case "downloadAs":
       return canDownload && canConvertSelected;
     case "moveTo": {
-      const canMove =
-        hasTransferable && transferable.every((s) => s.security?.Move);
+      const canMove = canActOnNonWebsites(selection, (s) => s.security?.Move);
 
       return (
         hasSelection &&

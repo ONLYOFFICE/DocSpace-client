@@ -77,6 +77,23 @@ export const withoutWebsites = <T extends { isWebsite?: boolean }>(
     : items;
 
 /**
+ * Whether an action that skips websites (download, copy, move) may run on a
+ * selection: every item but the websites must allow it. A selection of
+ * websites only has nothing to act on; an empty one is judged as before, by
+ * the callers' own selection checks.
+ */
+export const canActOnNonWebsites = <T extends { isWebsite?: boolean }>(
+  selection: T[],
+  predicate: (item: T) => unknown,
+): boolean => {
+  const rest = withoutWebsites(selection);
+
+  if (rest.length === 0 && selection.length > 0) return false;
+
+  return rest.every((item) => !!predicate(item));
+};
+
+/**
  * The address as the list shows it: without its scheme. The slash that closes
  * a bare host goes too; the one that closes a path stays, as the server holds
  * "example.com/docs" and "example.com/docs/" as two websites and their rows

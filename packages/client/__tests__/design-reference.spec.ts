@@ -702,7 +702,10 @@ test("106 People: a room admin's profile", async ({ page, baseUrl }) => {
   await page.goto(`${baseUrl}${PEOPLE_URL}`);
   const row = personRow(page, "Noah Foster");
   await expect(row).toBeVisible();
-  await row.click();
+  // The DataTable selects a person from the row's checkbox, not from a click
+  // in the middle of the row.
+  await row.locator('[data-testid*="_checkbox_cell_"]').click();
+  await expect(row).toHaveAttribute("aria-selected", "true");
   const panel = page.locator(".info-panel-scroll");
   if (!(await panel.isVisible().catch(() => false)))
     await page.locator(".info-panel-toggle").click();

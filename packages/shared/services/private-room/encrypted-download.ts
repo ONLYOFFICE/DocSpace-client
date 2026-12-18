@@ -42,6 +42,7 @@ import { reportPotentialGhostState } from "../encryption/ghost-state-notifier";
 import type { RoomMemberPublicKey } from "../encryption/room-file-access";
 import type { IdentityKeyPair, ServerAccessKeyDto } from "../encryption/types";
 import { addSuffix, fileNameKey, toSafeFileName } from "./safe-file-name";
+import { reportKeyIdOf } from "./own-entry-removal";
 
 export type DecryptConfig = {
   encryptedData: ArrayBuffer | Blob;
@@ -77,6 +78,7 @@ export async function decryptDownloadedFile(
       currentUserId: config.userId,
       currentIdentity: config.identity,
       fileId: config.fileId,
+      reportKeyId: reportKeyIdOf(config.userId),
     });
 
     const { data: decryptedBlob, fileName: decryptedName } =

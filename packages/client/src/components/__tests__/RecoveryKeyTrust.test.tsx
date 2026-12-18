@@ -20,6 +20,10 @@ vi.mock("@docspace/shared/api/privacy", () => ({
     return { value };
   }),
 }));
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  deleteOwnFileEncryptionKey: vi.fn(async () => undefined),
+}));
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => ({
     isUnlocked: encryption.isUnlocked,
@@ -75,6 +79,12 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 }));
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
+import { noteUnopenableOwnEntry } from "@docspace/shared/services/encryption/recovery-key-sender";
+import {
+  OWN_ENTRY_REMOVAL_DELAY_MS,
+  reportKeyIdOf,
+} from "@docspace/shared/services/private-room/own-entry-removal";
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
 import {
   openRecoveryKeyPin,
@@ -803,5 +813,42 @@ describe("Returned access is announced once", () => {
     render(<RecoveryKeyTrust activeRecoveryKey={null} userId={USER_ID} />);
 
     expect(rewriter.register).not.toHaveBeenCalled();
+  });
+});
+
+describe("An own entry for the current key that does not open is removed", () => {
+  const OWN = { userId: USER_ID, publicKey: "own-public", publicKeyId: "own-key-id" };
+
+  it("Removal registered with a recovery key", async () => {
+    const ownKeys = vi.fn(() => OWN);
+    const view = render(
+      <RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} getUserEncryptionKeys={ownKeys} />,
+    );
+
+    await waitFor(() => expect(reportKeyIdOf(USER_ID)).toBe("own-key-id"));
+    expect(ownKeys).toHaveBeenLastCalledWith(keyPair.publicKey);
+    view.unmount();
+    expect(reportKeyIdOf(USER_ID)).toBeUndefined();
+  });
+});
+
+describe("Nothing changes on a portal without a recovery key", () => {
+  it("Own entry that does not open without a recovery key", async () => {
+    render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={null}
+        userId={USER_ID}
+        getUserEncryptionKeys={() => ({
+          userId: USER_ID,
+          publicKey: "own-public",
+          publicKeyId: "own-key-id",
+        })}
+      />,
+    );
+
+    expect(reportKeyIdOf(USER_ID)).toBeUndefined();
+    noteUnopenableOwnEntry(5);
+    await new Promise((done) => setTimeout(done, OWN_ENTRY_REMOVAL_DELAY_MS + 100));
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
   });
 });

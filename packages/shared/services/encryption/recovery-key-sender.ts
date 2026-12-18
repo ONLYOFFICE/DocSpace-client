@@ -91,6 +91,20 @@ export function noteIssuedFile(fileId: number) {
   issuedListener?.(fileId);
 }
 
+let unopenableListener: ((fileId: number) => void) | null = null;
+
+export function onUnopenableOwnEntry(listener: (fileId: number) => void) {
+  unopenableListener = listener;
+  return () => {
+    if (unopenableListener === listener) unopenableListener = null;
+  };
+}
+
+// Spec: private-rooms/encryption-core, "An own entry for the current key that does not open is removed"
+export function noteUnopenableOwnEntry(fileId: number) {
+  unopenableListener?.(fileId);
+}
+
 export function noteRecoveryKeyOfSettings(id: string | null) {
   settingsKeyId = id;
 }

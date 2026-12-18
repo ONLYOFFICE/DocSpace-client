@@ -53,6 +53,7 @@ import {
 } from "../encryption/streaming-encryption";
 import type { IdentityKeyPair } from "../encryption/types";
 import { loadRoomMemberKeysSafe } from "./room-member-keys";
+import { reportKeyIdOf } from "./own-entry-removal";
 
 export type RecoveryCandidate = {
   id: number;
@@ -131,6 +132,7 @@ async function recoverOneUncached(
       currentUserId: userId,
       currentIdentity: identity,
       fileId: file.id,
+      reportKeyId: reportKeyIdOf(userId),
     });
     const name = await decryptFileNameRaw(
       header.encryptedName,

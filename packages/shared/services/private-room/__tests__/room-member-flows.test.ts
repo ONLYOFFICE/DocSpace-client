@@ -978,6 +978,16 @@ describe("loadPendingAccess", () => {
     expect(pendingAccessStore.get(ROOM_ID, "u-ann")).toBeUndefined();
   });
 
+  it("Own entry removed: the report lists the file", async () => {
+    vi.mocked(getRoomMissingFileKeys).mockResolvedValue([
+      { userId: "u-bob", fileIds: [5] },
+    ]);
+
+    await loadPendingAccess(ROOM_ID);
+
+    expect(pendingAccessStore.get(ROOM_ID, "u-bob")?.missingFileIds).toEqual([5]);
+  });
+
   it("Link entry among the keys of a room", async () => {
     vi.mocked(getRoomMissingFileKeys).mockResolvedValue([
       { userId: "u-bob", fileIds: [1] },

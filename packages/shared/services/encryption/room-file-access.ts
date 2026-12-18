@@ -47,6 +47,7 @@ import {
 } from "./errors";
 import {
   noteIssuedFile,
+  noteUnopenableOwnEntry,
   OrganizationKeyNotTrustedError,
   organizationKeysOf,
 } from "./recovery-key-sender";
@@ -107,6 +108,8 @@ export async function unwrapDekForCurrentUser(params: {
   fileId: number;
   onKeyChange?: KeyMismatchResolver;
   senderDisplayName?: string;
+  /** The id of the unlocked key pair: with it, an own entry for that pair that opens with no sender key is reported. */
+  reportKeyId?: string;
 }): Promise<Uint8Array> {
   const {
     fileKeys,
@@ -117,6 +120,7 @@ export async function unwrapDekForCurrentUser(params: {
     fileId,
     onKeyChange,
     senderDisplayName,
+    reportKeyId,
   } = params;
 
   if (!Number.isFinite(fileId) || fileId <= 0) {
@@ -132,6 +136,10 @@ export async function unwrapDekForCurrentUser(params: {
   if (!myEntry) {
     throw new NoAccessError(currentUserId);
   }
+
+  const reportsOwnEntry =
+    !!reportKeyId &&
+    myEntry.publicKeyId?.toLowerCase() === reportKeyId.toLowerCase();
 
   const inspection = inspectVersion2Wrap(myEntry.privateKeyEnc);
   const senderUserId = inspection.senderUserId;
@@ -156,6 +164,7 @@ export async function unwrapDekForCurrentUser(params: {
       noteIssuedFile(fileId);
       return dek;
     }
+    if (reportsOwnEntry && organizationKeys.length > 0) noteUnopenableOwnEntry(fileId);
     throw new OrganizationKeyNotTrustedError();
   }
 
@@ -251,6 +260,8 @@ export async function unwrapDekForCurrentUser(params: {
     }
     return dek;
   }
+
+  if (reportsOwnEntry && candidates.length > 0) noteUnopenableOwnEntry(fileId);
 
   // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
   if (namesKeyOutsideList({ userKeys, fileKeys }, currentUserId)) {

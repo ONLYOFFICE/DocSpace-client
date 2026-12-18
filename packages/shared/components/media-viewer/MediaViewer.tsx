@@ -52,6 +52,7 @@ import { loadRoomMemberKeysSafe } from "../../services/private-room/room-member-
 import { combineUrl } from "../../utils/combineUrl";
 
 import type { MediaViewerProps } from "./MediaViewer.types";
+import { reportKeyIdOf } from "../../services/private-room/own-entry-removal";
 
 const getPdfViewerScriptUrl = async () => {
   const { docServiceUrl } = await getDocumentServiceLocation();
@@ -96,6 +97,7 @@ const MediaViewer = ({ userId, ...props }: MediaViewerProps) => {
         currentUserId: String(userId),
         currentIdentity: identity,
         fileId,
+        reportKeyId: reportKeyIdOf(String(userId)),
       });
       if (signal.aborted) return null;
 

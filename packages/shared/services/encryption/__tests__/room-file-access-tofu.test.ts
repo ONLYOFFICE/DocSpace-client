@@ -39,6 +39,10 @@ vi.mock("../hpke", async (io) => {
   const actual = (await io()) as typeof import("../hpke");
   return { ...actual, unwrapDEK: vi.fn(actual.unwrapDEK) };
 });
+vi.mock("../recovery-key-sender", async (io) => {
+  const actual = (await io()) as typeof import("../recovery-key-sender");
+  return { ...actual, noteUnopenableOwnEntry: vi.fn() };
+});
 vi.mock("../file-keys", async (io) => {
   const actual = (await io()) as typeof import("../file-keys");
   return { ...actual, wipeDek: vi.fn(actual.wipeDek) };
@@ -62,10 +66,12 @@ import {
 import {
   AuthenticationError,
   KeyCheckUnavailableError,
+  KeyReplacedError,
 } from "../errors";
 import { inspectVersion2Wrap, unwrapDEK } from "../hpke";
 import {
   noteRecoveryKeyOfSettings,
+  noteUnopenableOwnEntry,
   OrganizationKeyNotTrustedError,
   registerOrganizationKeyResolver,
 } from "../recovery-key-sender";
@@ -849,5 +855,152 @@ describe("A file key issued by the organization opens only with the pinned recov
       `checkKey:${ALICE_ID}`,
     ]);
     vi.restoreAllMocks();
+  });
+});
+
+describe("An own entry for the current key that does not open is removed", () => {
+  const RECOVERY_ID = "0e0e0e0e-0000-4000-8000-000000000003";
+  const OWN_KEY_ID = "77777777-7777-4777-8777-777777777777";
+  const OLD_KEY_ID = "66666666-6666-4666-8666-666666666666";
+  let alice: IdentityKeyPair;
+  let bob: IdentityKeyPair;
+  let forger: IdentityKeyPair;
+  let recovery: IdentityKeyPair;
+
+  const entry = (by: IdentityKeyPair, senderId = ALICE_ID, publicKeyId = OWN_KEY_ID) =>
+    wrapDekForRecipients({
+      dek: generateDEK(),
+      senderIdentity: by,
+      senderUserId: senderId,
+      recipients: [{ userId: BOB_ID, publicKey: pubB64(bob), publicKeyId }],
+      fileId: FILE_ID,
+    });
+  const read = (
+    fileKeys: ServerAccessKeyDto[],
+    roomMemberKeys: RoomMemberPublicKey[],
+    reportKeyId: string | null = OWN_KEY_ID,
+  ) =>
+    unwrapDekForCurrentUser({
+      fileKeys,
+      roomMemberKeys,
+      userKeys: [{ id: OWN_KEY_ID }],
+      currentUserId: BOB_ID,
+      currentIdentity: bob,
+      fileId: FILE_ID,
+      reportKeyId: reportKeyId ?? undefined,
+    });
+  const pinRecovery = async (origin: "first-seen" | "confirmed") => {
+    const store = getTofuStore(BOB_ID);
+    await store.checkKey(RECOVERY_KEY_PIN_NAME, pubB64(recovery));
+    await store.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: RECOVERY_ID, origin });
+  };
+
+  beforeEach(async () => {
+    alice = await generateIdentityKeyPair();
+    bob = await generateIdentityKeyPair();
+    forger = await generateIdentityKeyPair();
+    recovery = await generateIdentityKeyPair();
+    resetMockIDB();
+    resetTofuStores();
+    unregisterKeyMismatchHandler();
+    vi.stubGlobal("indexedDB", mockIDB);
+    vi.mocked(noteUnopenableOwnEntry).mockClear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    unregisterKeyMismatchHandler();
+  });
+
+  it("Entry that opens with no sender key", async () => {
+    await expect(
+      read(await entry(forger), [{ userId: ALICE_ID, publicKey: pubB64(alice) }]),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledTimes(1);
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledWith(FILE_ID);
+  });
+
+  it("Entry that opens with no sender key: the id compared without regard to case", async () => {
+    await expect(
+      read(
+        await entry(forger),
+        [{ userId: ALICE_ID, publicKey: pubB64(alice) }],
+        OWN_KEY_ID.toUpperCase(),
+      ),
+    ).rejects.toThrow();
+
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledWith(FILE_ID);
+  });
+
+  it("Sender's key change not accepted", async () => {
+    await getTofuStore(BOB_ID).checkKey(ALICE_ID, pubB64(alice));
+    const changed = await generateIdentityKeyPair();
+    registerKeyMismatchHandler(async () => "refuse");
+
+    await expect(
+      read(await entry(changed), [{ userId: ALICE_ID, publicKey: pubB64(changed) }]),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("Entry for a key the user no longer holds", async () => {
+    await expect(
+      read(await entry(forger, ALICE_ID, OLD_KEY_ID), [
+        { userId: ALICE_ID, publicKey: pubB64(alice) },
+      ]),
+    ).rejects.toBeInstanceOf(KeyReplacedError);
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("Issued entry and an unconfirmed pin", async () => {
+    await pinRecovery("first-seen");
+
+    await expect(read(await entry(recovery, RECOVERY_ID), [])).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("Pin store cannot be read", async () => {
+    vi.spyOn(TofuStore.prototype, "readKeys").mockResolvedValue(null);
+
+    await expect(
+      read(await entry(forger), [{ userId: ALICE_ID, publicKey: pubB64(alice) }]),
+    ).rejects.toBeInstanceOf(KeyCheckUnavailableError);
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("No key of the sender to try", async () => {
+    await expect(read(await entry(forger), [])).rejects.toBeInstanceOf(AuthenticationError);
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("Issued entry and a confirmed pin", async () => {
+    await pinRecovery("confirmed");
+
+    await expect(read(await entry(forger, RECOVERY_ID), [])).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledTimes(1);
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledWith(FILE_ID);
+  });
+
+  it("Editor, link visitor and SDK: a read without the id reports nothing", async () => {
+    await pinRecovery("confirmed");
+
+    await expect(
+      read(await entry(forger), [{ userId: ALICE_ID, publicKey: pubB64(alice) }], null),
+    ).rejects.toThrow();
+    await expect(read(await entry(forger, RECOVERY_ID), [], null)).rejects.toThrow();
+
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
   });
 });

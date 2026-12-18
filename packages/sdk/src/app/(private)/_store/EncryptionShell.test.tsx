@@ -69,6 +69,10 @@ vi.mock("@docspace/shared/context/encryption", () => ({
 
 const pinServer = vi.hoisted(() => ({ value: undefined as string | undefined }));
 const pinRequests = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn() }));
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  deleteOwnFileEncryptionKey: vi.fn(async () => undefined),
+}));
 vi.mock("@docspace/shared/api/privacy", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   getRecoveryKeyPin: vi.fn(async () => {
@@ -134,6 +138,12 @@ import {
 } from "@docspace/shared/services/encryption/room-file-access";
 import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
+import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
+import { noteUnopenableOwnEntry } from "@docspace/shared/services/encryption/recovery-key-sender";
+import {
+  OWN_ENTRY_REMOVAL_DELAY_MS,
+  reportKeyIdOf,
+} from "@docspace/shared/services/private-room/own-entry-removal";
 
 import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
 
@@ -359,6 +369,7 @@ describe("SDK shows nothing about the recovery key", () => {
       currentUserId: frame.identity.ownerId!,
       currentIdentity: user,
       fileId: 7,
+      reportKeyId: reportKeyIdOf(frame.identity.ownerId!),
     });
     return { dek, read, writes };
   };
@@ -424,6 +435,23 @@ describe("SDK shows nothing about the recovery key", () => {
         ?.origin,
     ).toBe("first-seen");
     for (const write of writes) expect(write).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it("Own entry that does not open in the SDK", async () => {
+    const { key } = await issuedKey();
+    const tofu = getTofuStore(frame.identity.ownerId!);
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
+    await renderWith(key);
+    expect(reportKeyIdOf(frame.identity.ownerId!)).toBeUndefined();
+
+    const { read } = await openIssued(await generateIdentityKeyPair(), key.id);
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    noteUnopenableOwnEntry(7);
+    await new Promise((done) => setTimeout(done, OWN_ENTRY_REMOVAL_DELAY_MS + 100));
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
     vi.restoreAllMocks();
   });
 

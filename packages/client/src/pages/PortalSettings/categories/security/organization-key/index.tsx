@@ -47,6 +47,7 @@ import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
+import { OrganizationKeyRooms } from "./OrganizationKeyRooms";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
@@ -104,6 +105,7 @@ const OrganizationKey = () => {
           />
         </div>
       ) : null}
+      {activeRecoveryKey && canManage ? <OrganizationKeyRooms /> : null}
       {panel ? (
         <OrganizationKeyCreatePanel mode={panel} onClose={() => setPanel(null)} />
       ) : null}

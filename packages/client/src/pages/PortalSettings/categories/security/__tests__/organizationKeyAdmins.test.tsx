@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryKeyAdmins: vi.fn(),
   setRecoveryKeyAdmins: vi.fn(),
+  getRecoveryKeyRooms: vi.fn(async () => ({ total: 0, hasMore: false, rooms: [] })),
 }));
 vi.mock("@docspace/shared/api/people", () => ({
   getUserById: vi.fn(async (id: string) => ({ id, displayName: `Name of ${id}` })),

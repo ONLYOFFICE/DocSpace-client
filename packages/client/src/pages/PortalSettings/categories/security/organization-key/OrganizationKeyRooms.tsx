@@ -1,0 +1,133 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { getUserById } from "@docspace/shared/api/people";
+import type { TUser } from "@docspace/shared/api/people/types";
+import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
+import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
+import styles from "./OrganizationKey.module.scss";
+
+// Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
+export const OrganizationKeyRooms = () => {
+  const { t } = useTranslation(["Common"]);
+  const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [names, setNames] = useState<Record<string, string>>({});
+
+  const load = useCallback(async (afterRoomId: number) => {
+    setIsLoading(true);
+    try {
+      const page = await getRecoveryKeyRooms(afterRoomId);
+      setRooms((shown) => [...(afterRoomId && shown ? shown : []), ...page.rooms]);
+      setHasMore(page.hasMore);
+      const ownerIds = Array.from(new Set(page.rooms.map((room) => room.ownerId)));
+      ownerIds.forEach((id) => {
+        // A removed owner has no profile to read: the row keeps its mark.
+        getUserById(id)
+          .then((user: TUser) =>
+            setNames((known) => ({ ...known, [id]: user.displayName })),
+          )
+          .catch(() => {});
+      });
+    } catch (error) {
+      toastr.error(error as Error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load(0);
+  }, [load]);
+
+  if (!rooms) return null;
+
+  return (
+    <div className={styles.admins} data-testid="organization_key_rooms">
+      <Text fontSize="16px" fontWeight={700}>
+        {t("Common:OrganizationKeyRoomsTitle")}
+      </Text>
+      <Text as="p">{t("Common:OrganizationKeyRoomsText")}</Text>
+      {rooms.length === 0 ? (
+        <Text as="p" dataTestId="organization_key_rooms_empty">
+          {t("Common:OrganizationKeyRoomsEmpty")}
+        </Text>
+      ) : (
+        <ul className={styles.adminList}>
+          {rooms.map((room) => (
+            <li key={room.roomId} data-testid="organization_key_room">
+              <Text fontWeight={600}>{room.title}</Text>
+              <Text className={styles.adminNote}>{names[room.ownerId] ?? ""}</Text>
+              {room.ownerDisabled || room.ownerRemoved ? (
+                <Text className={styles.adminNote} dataTestId="organization_key_room_owner_gone">
+                  {t("Common:OrganizationKeyRoomOwnerGone")}
+                </Text>
+              ) : null}
+              {room.archived ? (
+                <Text className={styles.adminNote} dataTestId="organization_key_room_archived">
+                  {t("Common:OrganizationKeyRoomArchived")}
+                </Text>
+              ) : null}
+              <Text className={styles.adminNote} dataTestId="organization_key_room_files">
+                {t("Common:OrganizationKeyRoomFiles", {
+                  covered: room.totalFiles - room.uncoveredFiles,
+                  total: room.totalFiles,
+                })}
+              </Text>
+            </li>
+          ))}
+        </ul>
+      )}
+      {hasMore ? (
+        <Button
+          size={ButtonSize.small}
+          label={t("Common:ShowMore")}
+          scale={false}
+          isLoading={isLoading}
+          testId="organization_key_rooms_more"
+          onClick={() => load(rooms[rooms.length - 1].roomId)}
+        />
+      ) : null}
+    </div>
+  );
+};

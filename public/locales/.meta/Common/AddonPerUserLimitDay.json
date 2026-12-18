@@ -1,0 +1,21 @@
+{
+  "key_path": "AddonPerUserLimitDay",
+  "content": "Limit per user: {{amount}} per day. Spending per user is in <1>Contacts</1>.",
+  "content_en_sha1_hash": "5883dc907fc5e6eb2cf15703d76c9e8f4f573e6f",
+  "created_at": "2026-12-07T07:45:42.192Z",
+  "updated_at": "2026-12-07T07:45:42.192Z",
+  "comment": {
+    "text": "Caption in the Active add-ons block on the billing Overview page describing the per-user AI spending limit that resets daily. {{amount}} is a formatted money amount (e.g. $5.00). <1>Contacts</1> is a link that opens the Contacts section, where spending of each user is shown.",
+    "is_auto": false,
+    "updated_at": "2026-12-07T08:00:00.000Z"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

@@ -433,6 +433,14 @@ export const selfHandlerWithCulture = (port: string, culture: string) => {
   });
 };
 
+export const selfUnauthorizedHandler = (port: string) =>
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH}`, () =>
+    Response.json(
+      { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+      { status: 401 },
+    ),
+  );
+
 export const userExistsHandler = (
   port: string,
   isUserExist = false,

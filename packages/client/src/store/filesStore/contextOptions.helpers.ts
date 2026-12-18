@@ -595,16 +595,23 @@ export const buildContextOptions = (
       fileOptions = removeOptions(fileOptions, ["move-to"]);
     }
 
-    if (!canCopy && !isEncrypted) {
+    // Spec: private-rooms/file-operations, "An encrypted file in Shared with me offers no copy"
+    const isLinkEntry =
+      isEncrypted && !!deps.treeFoldersStore.isSharedWithMeFolder;
+
+    if ((!canCopy && !isEncrypted) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["copy-to"]);
     }
 
     // Spec: private-rooms/file-operations, "Duplicate of an encrypted file follows the move right"
-    if (!canDuplicate && !(isEncrypted && canMove)) {
+    if ((!canDuplicate && !(isEncrypted && canMove)) || isLinkEntry) {
       fileOptions = removeOptions(fileOptions, ["duplicate"]);
     }
 
-    if (!canMove && !canCopy && !canDuplicate && !isEncrypted) {
+    if (
+      (!canMove && !canCopy && !canDuplicate && !isEncrypted) ||
+      (isLinkEntry && !canMove)
+    ) {
       fileOptions = removeOptions(fileOptions, ["move"]);
     }
 
@@ -883,6 +890,7 @@ export const buildContextOptions = (
       "save-as-template",
       "separator1",
       "duplicate-room",
+      "create-knowledge-base",
       "download",
       "download-encrypted",
       "change-room-owner",
@@ -1014,6 +1022,22 @@ export const buildContextOptions = (
 
     if (!canDuplicate) {
       roomOptions = removeOptions(roomOptions, ["duplicate-room"]);
+    }
+
+    // Spec: knowledge-base-from-room, "Where the action is offered": the
+    // server decides who may make a knowledge base from the room and reports
+    // it as a right of the room. "Rooms that are never a source" are left
+    // out whatever that right says.
+    if (
+      !item.security?.CreateKnowledgeBase ||
+      item.private ||
+      item.providerKey ||
+      isArchiveFolder ||
+      item.rootFolderType !== FolderType.Rooms ||
+      isAiHubRoom ||
+      isAiProject
+    ) {
+      roomOptions = removeOptions(roomOptions, ["create-knowledge-base"]);
     }
 
     if (!canDownload) {

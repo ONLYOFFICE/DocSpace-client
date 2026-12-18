@@ -88,6 +88,18 @@ export async function proxy(request: NextRequest) {
     );
   }
 
+  // The error pages a confirmation link ends on keep the culture of the link:
+  // an invitation is sent in the language of its recipient, who has no
+  // language cookie yet. The root layout reads it from this header.
+  if (request.nextUrl.pathname.startsWith("/error")) {
+    const culture = request.nextUrl.searchParams.get("culture");
+
+    if (culture) requestHeaders.set("x-error-culture", culture);
+    else requestHeaders.delete("x-error-culture");
+
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
   const isAuth = !!request.cookies.get("asc_auth_key")?.value;
 
   const isOAuth = request.nextUrl.searchParams.get("type") === "oauth2";
@@ -180,5 +192,6 @@ export const config = {
     "/consent",
     "/login",
     "/confirm/:path*",
+    "/error/:path*",
   ],
 };

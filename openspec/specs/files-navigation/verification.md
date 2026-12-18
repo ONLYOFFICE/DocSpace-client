@@ -53,12 +53,12 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Removed template returns to the templates listing | `packages/client/src/store/filesStore/__tests__/FilesStore.socketCreate.test.ts:336-370` | UNIT-CONFIRMED |
 | Own access changed reloads the folder | `packages/client/src/store/filesStore/__tests__/FilesStore.socketHandlers.test.ts:171, 194` | UNIT-CONFIRMED |
 | **Losing access inside a room** | | |
-| Refused request: room kept, one toast | `rooms-forbidden.spec.ts:148-184` | E2E-CONFIRMED |
-| Lowered type: reload bar, stays in the room; bar dismissible | `rooms-forbidden.spec.ts:206, 257, 314, 344` | E2E-CONFIRMED |
-| Raised or unchanged type: no bar | `rooms-forbidden.spec.ts:275, 367` | E2E-CONFIRMED |
-| Rights re-read inside a subfolder | `rooms-forbidden.spec.ts:444, 478` | E2E-CONFIRMED |
+| Refused request: room kept, one toast | `rooms-forbidden.spec.ts:153-189` | E2E-CONFIRMED |
+| Lowered type: reload bar, stays in the room; bar dismissible | `rooms-forbidden.spec.ts:211, 262, 319, 349` | E2E-CONFIRMED |
+| Raised or unchanged type: no bar | `rooms-forbidden.spec.ts:280, 372` | E2E-CONFIRMED |
+| Rights re-read inside a subfolder | `rooms-forbidden.spec.ts:449, 483` | E2E-CONFIRMED |
 | **Empty views** | | |
-| Empty view per section; Shared with me, Recent and Favorites | `shared-with-me.spec.ts:78`; `recent.spec.ts:57`; `favorites.spec.ts:79` | E2E-CONFIRMED |
+| Empty view per section; Shared with me, Recent and Favorites | `shared-with-me.spec.ts:82`; `recent.spec.ts:61`; `favorites.spec.ts:83` | E2E-CONFIRMED |
 | No-results view after a filter or search | `packages/client/src/components/EmptyContainer` | CODE-ONLY |
 
 ## Left out of the spec

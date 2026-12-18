@@ -3,7 +3,7 @@
   "content": "Details",
   "content_en_sha1_hash": "dc3decbb93847518f1a049dcf49d0d7c6560bcc6",
   "created_at": "2026-06-25T11:54:48.214Z",
-  "updated_at": "2026-12-02T16:00:45.514Z",
+  "updated_at": "2026-12-07T07:47:33.751Z",
   "comment": {
     "text": "Column header in the upcoming payments table and a button label for accessing further information; use as a noun.",
     "is_auto": true,
@@ -31,7 +31,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 258,
+      "line_number": 268,
       "context": "tabIndex={isDeleting ? -1 : undefined}\n aria-expanded={detailsOpen}\n aria-controls={detailsId}\n dataTestId=\"key_details_toggle\"\n >\n {detailsOpen ? t(\"Common:HideDetails\") : t(\"Common:Details\")}\n </Link>\n </div>\n <div\n id={detailsId}\n className={styles.detailsMore}",
       "module": "/packages/client"
     }

@@ -55,9 +55,9 @@ describe("InfoPanelStore — rooms routes", () => {
   });
 
   it.each([
-    "/private/filter",
-    "/private/12/filter",
-    "/private/archived/filter",
+    "/encrypted/filter",
+    "/encrypted/12/filter",
+    "/encrypted/archived/filter",
     "/rooms/shared/filter",
     "/rooms/archived/filter",
   ])("shows the rooms view on %s", (pathname) => {

@@ -11,7 +11,7 @@
       Spec: private-rooms/encryption-core, "The page of a visitor keeps the secret of a link to the address"
     -->
     <script>
-      if (/\/share\/private\/?$/.test(window.location.pathname)) {
+      if (/\/share\/(encrypted|private)\/?$/.test(window.location.pathname)) {
         var privateLinkPolicy = document.createElement("meta");
         privateLinkPolicy.httpEquiv = "Content-Security-Policy";
         privateLinkPolicy.content =

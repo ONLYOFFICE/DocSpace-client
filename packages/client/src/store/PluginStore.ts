@@ -37,6 +37,7 @@ import { makeAutoObservable, observable, runInAction } from "mobx";
 
 import { getAiPluginAgentAvailable } from "@docspace/shared/api/ai/pluginAgent";
 import cloneDeep from "lodash/cloneDeep";
+import isEqual from "lodash/isEqual";
 
 import type React from "react";
 import type {
@@ -104,6 +105,9 @@ import type {
   IArticleWidgetItemClient,
   IProfileTabItemClient,
   IProfileFieldItemClient,
+  IInfoPanelWidgetItemClient,
+  IThemeItemClient,
+  ISettingsTabItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -130,6 +134,7 @@ import {
   type TSettingsDialogRequest,
 } from "../helpers/plugins/personal";
 import { getLocalizedText } from "../helpers/plugins/locale";
+import { toThemeItems } from "../helpers/plugins/theme";
 import {
   isSupersededPluginItem,
   MARKDOWN_EXTENSION,
@@ -227,6 +232,12 @@ class PluginStore {
 
   profileFieldItems: Map<string, IProfileFieldItemClient> = new Map();
 
+  infoPanelWidgetItems: Map<string, IInfoPanelWidgetItemClient> = new Map();
+
+  themeItems: Map<string, IThemeItemClient> = new Map();
+
+  settingsTabItems: Map<string, ISettingsTabItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -247,6 +258,8 @@ class PluginStore {
     string,
     IFloatingOperationsButtonClient
   > = new Map();
+
+  loadedFloatingOperations = new Set<string>();
 
   pluginDialogProps: null | IModalDialogClient = null;
 
@@ -335,11 +348,15 @@ class PluginStore {
 
     makeAutoObservable<this, "pluginLoads">(this, {
       pluginLoads: false,
+      loadedFloatingOperations: false,
       reactPluginModalState: observable.ref,
       reactSettingsSaveButtonState: observable.ref,
       articleWidgetItems: observable.shallow,
       profileTabItems: observable.shallow,
       profileFieldItems: observable.shallow,
+      infoPanelWidgetItems: observable.shallow,
+      themeItems: observable.shallow,
+      settingsTabItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -724,6 +741,8 @@ class PluginStore {
       updateArticleWidgetItem: this.updateArticleWidgetItem,
       updateProfileTabItems: this.updateProfileTabItems,
       updateProfileFieldItems: this.updateProfileFieldItems,
+      updateInfoPanelWidgetItems: this.updateInfoPanelWidgetItems,
+      updateSettingsTabItems: this.updateSettingsTabItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -817,6 +836,13 @@ class PluginStore {
 
   removePluginFloatingOperations = (id: string) => {
     this.pluginFloatingOperationsButtons.delete(id);
+    this.loadedFloatingOperations.delete(id);
+  };
+
+  markFloatingOperationsLoaded = (id: string) => {
+    if (this.loadedFloatingOperations.has(id)) return false;
+    this.loadedFloatingOperations.add(id);
+    return true;
   };
 
   setPluginMediaViewerVisible = (value: boolean) => {
@@ -1411,6 +1437,18 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ProfileField)) {
       this.updateProfileFieldItems(name);
     }
+
+    if (scopes.includes(PluginScopes.InfoPanelWidget)) {
+      this.updateInfoPanelWidgetItems(name);
+    }
+
+    if (scopes.includes(PluginScopes.Theme)) {
+      this.updateThemeItems(name);
+    }
+
+    if (scopes.includes(PluginScopes.SettingsTab)) {
+      this.updateSettingsTabItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1463,6 +1501,22 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.ProfileField)) {
       this.deactivateProfileFieldItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.InfoPanelWidget)) {
+      this.removeMissingItems(
+        this.infoPanelWidgetItems,
+        plugin.name,
+        new Set(),
+      );
+    }
+
+    if (scopes.includes(PluginScopes.Theme)) {
+      this.deactivateThemeItems(plugin);
+    }
+
+    if (scopes.includes(PluginScopes.SettingsTab)) {
+      this.removeMissingItems(this.settingsTabItems, plugin.name, new Set());
     }
   };
 
@@ -2473,6 +2527,11 @@ class PluginStore {
           description:
             value.dashboardCard.description ?? plugin.descriptionLocale,
         },
+        developerToolsCard: value.developerToolsCard && {
+          ...value.developerToolsCard,
+          description:
+            value.developerToolsCard.description ?? plugin.descriptionLocale,
+        },
       });
     }
 
@@ -2551,19 +2610,53 @@ class PluginStore {
   };
 
   updateProfileTabItems = (name: string) => {
-    this.syncProfileItems(this.profileTabItems, name, (plugin) =>
+    this.syncAccessFilteredItems(this.profileTabItems, name, (plugin) =>
       plugin.getProfileTabItems?.(),
     );
   };
 
   updateProfileFieldItems = (name: string) => {
-    this.syncProfileItems(this.profileFieldItems, name, (plugin) =>
+    this.syncAccessFilteredItems(this.profileFieldItems, name, (plugin) =>
       plugin.getProfileFieldItems?.(),
     );
   };
 
-  private syncProfileItems = <
-    T extends IProfileTabItemClient | IProfileFieldItemClient,
+  updateInfoPanelWidgetItems = (name: string) => {
+    this.syncAccessFilteredItems(this.infoPanelWidgetItems, name, (plugin) =>
+      plugin.getInfoPanelWidgetItems?.(),
+    );
+  };
+
+  updateThemeItems = (name: string) => {
+    const plugin = this.plugins.find((p) => p.name === name);
+
+    if (!plugin || !plugin.enabled) return;
+
+    const items = plugin.getThemeItems?.();
+
+    if (!items) return;
+
+    const actualItems = toThemeItems(name, items);
+
+    this.removeMissingItems(this.themeItems, name, new Set(actualItems.keys()));
+
+    actualItems.forEach((value, key) => {
+      if (!isEqual(this.themeItems.get(key), value)) this.themeItems.set(key, value);
+    });
+  };
+
+  updateSettingsTabItems = (name: string) => {
+    this.syncAccessFilteredItems(this.settingsTabItems, name, (plugin) =>
+      plugin.personal ? undefined : plugin.getSettingsTabItems?.(),
+    );
+  };
+
+  private syncAccessFilteredItems = <
+    T extends
+      | IProfileTabItemClient
+      | IProfileFieldItemClient
+      | IInfoPanelWidgetItemClient
+      | ISettingsTabItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -2614,6 +2707,12 @@ class PluginStore {
     if (!plugin) return;
 
     this.removeMissingItems(this.profileFieldItems, plugin.name, new Set());
+  };
+
+  deactivateThemeItems = (plugin: TPlugin) => {
+    if (!plugin) return;
+
+    this.removeMissingItems(this.themeItems, plugin.name, new Set());
   };
 
   deactivateArticleNavigationItems = (plugin: TPlugin) => {
@@ -2902,6 +3001,8 @@ class PluginStore {
         updateArticleWidgetItem: redraw(Actions.updateArticleWidgetItem),
         updateProfileTabItems: redraw(Actions.updateProfileTabItems),
         updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
+        updateInfoPanelWidgetItems: redraw(Actions.updateInfoPanelWidgetItems),
+        updateSettingsTabItems: redraw(Actions.updateSettingsTabItems),
       },
       api: pluginApi,
       settings: {
@@ -3059,6 +3160,24 @@ class PluginStore {
 
   get profileFieldItemsList() {
     return listByPluginName(this.profileFieldItems);
+  }
+
+  get infoPanelWidgetItemsList() {
+    return listByPluginName(this.infoPanelWidgetItems);
+  }
+
+  get themeItemsList() {
+    return listByPluginName(this.themeItems);
+  }
+
+  get portalThemeItemsList() {
+    return this.themeItemsList.filter(({ value }) =>
+      this.plugins.some((p) => p.name === value.pluginName && !p.personal),
+    );
+  }
+
+  get settingsTabItemsList() {
+    return listByPluginName(this.settingsTabItems);
   }
 }
 

@@ -47,6 +47,7 @@ import api from "@docspace/shared/api";
 import type { RoomMember, TGetRoomMembers } from "@docspace/shared/api/rooms/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { EmployeeActivationStatus } from "@docspace/shared/enums";
+import { getRoomEncryptionKeys } from "@docspace/shared/api/privacy";
 import { loadPendingAccess } from "@docspace/shared/services/private-room/room-member-flows";
 import {
   getUserType,
@@ -93,6 +94,8 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
   const [total, setTotal] = React.useState(0);
   const [isLoading, setIsLoading] = React.useState(true);
   const [isLoadingMore, setIsLoadingMore] = React.useState(false);
+  // The users the room's key list holds a key of; null while it is not read.
+  const [keyHolders, setKeyHolders] = React.useState<Set<string> | null>(null);
   // Bumped after an internal mutation (e.g. role change) to trigger a reload.
   const [internalRefreshKey, setInternalRefreshKey] = React.useState(0);
 
@@ -122,6 +125,17 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
     setIsLoading(true);
     // Spec: private-rooms/sdk-surface, "Pending access in the SDK members list"
     if (canInvite || canEditMembers) loadPendingAccess(roomId);
+    // Spec: private-rooms/sdk-surface, "SDK marks a member without a key in the members list"
+    getRoomEncryptionKeys(roomId)
+      .then((keys) => {
+        if (controller.signal.aborted) return;
+        setKeyHolders(
+          new Set(keys.filter((k) => !k.isLink).map((k) => k.userId)),
+        );
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setKeyHolders(null);
+      });
     fetchMembers(0, controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return;
@@ -229,6 +243,9 @@ const PrivateMembersView: React.FC<PrivateMembersViewProps> = ({
           canInvite={canInvite}
           isOwner={member.isOwner}
           isGroup={isGroup}
+          hasNoKey={
+            keyHolders !== null && !isGroup && !keyHolders.has(user.id)
+          }
           restrictPaidRoles={restrictPaidRoles}
           onRemoved={() => handleMemberRemoved(user.id)}
           onRoleChanged={handleRoleChanged}

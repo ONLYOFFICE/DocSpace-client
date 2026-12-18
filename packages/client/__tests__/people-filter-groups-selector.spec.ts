@@ -47,7 +47,11 @@ import {
   selfActivationStatusHandler,
 } from "@docspace/shared/__mocks__/handlers";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * Group -> "Other" in the People filter opens ui-kit's GroupsSelector through

@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-const KEYS_MANAGEMENT_PATH = "/profile/keys-management";
+const KEYS_MANAGEMENT_PATH = "/profile/encryption";
 
 /**
  * The client's keys-management page on the portal, by default the origin

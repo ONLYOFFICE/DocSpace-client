@@ -61,6 +61,7 @@ export {
 export { createNextTestServer } from "./testServer";
 export { PlaywrightWebSocketMock } from "./playwrightWebSocketMock";
 export { expectElementScreenshot, expectScreenshot } from "./screenshots";
+export { getWorkers } from "./workers";
 
 export * from "./utils";
 

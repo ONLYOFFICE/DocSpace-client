@@ -4,7 +4,7 @@
 
 Defines the Skill sets list (Instructions rooms) and what an opened skill set shows about its skills, how a skill is read and how it is edited: boards 11 "Skill sets", 12 "Skill set open" and 13 "Edit skill". A skill is a Markdown file with a frontmatter (`name`, `description`) followed by its instructions.
 
-Implementation: `packages/shared/utils/skillFile.ts`; in the client the table columns of the two lists (`TableStore`, `TableHeader`, `SkillSetsRowData`, `SkillsRowData`), `SkillsStore` for the skill files read, the Details view with its `SkillSetInfo` and `UsedByAgents`, `getAiRoomProjects` in `packages/shared/api/ai/projects.ts`, the files context options, `components/dialogs/EditSkillDialog` with its Markdown toolbar and `components/dialogs/GenerateSkillDialog`.
+Implementation: `packages/shared/utils/skillFile.ts`; in the client the table columns of the two lists (`TableStore`, `TableHeader`, `SkillSetsRowData`, `SkillsRowData`), `SkillsStore` for the skill files read, the Details view with its `SkillSetInfo` and `UsedByAgents`, `getAiRoomProjects` in `packages/shared/api/ai/projects.ts`, the files context options, `components/dialogs/EditSkillDialog` with its Markdown toolbar, its editor in `SkillEditor.tsx` beside it, and `components/SkillSetChatBridge` for "Use in chat" and "Create skill with AI".
 
 ## ADDED Requirements
 
@@ -106,7 +106,7 @@ The Details tab of a skill SHALL show its description first, when the file gives
 - **THEN** the dialog shows the Edit skill form on the same skill
 
 ### Requirement: Formatted instructions
-The dialog of "View instructions" SHALL show the instructions laid out as formatted text: the Markdown rendered with its headings, lists, tables and code, not shown as its source and not in an editor.
+The dialog of "View instructions" SHALL show the instructions laid out as formatted text: the Markdown rendered with its headings, lists, tables and code, not shown as its source and not in an editor. A level-one heading the instructions open with SHALL be left out of the view, as the dialog's header names the skill; the file keeps it.
 
 #### Scenario: Heading and list
 - **WHEN** a user opens the instructions of a skill whose text has "## Steps" and a numbered list under it
@@ -128,10 +128,10 @@ A click on a skill in the list of its set and Preview (`Common:Preview`) in the 
 - **THEN** its instructions are shown read-only in the dialog and the document editor is not opened
 
 ### Requirement: The skill dialog
-The instructions of a skill, the New skill and Edit skill forms and "Create skill with AI" SHALL open as one modal dialog in the middle of the window, not as a side panel. On a desktop it SHALL be 720px wide, and narrower only when the window is; with the instructions or a skill's form in it, it SHALL be as tall as the window allows, the instructions taking the height the other fields leave. Its buttons SHALL keep their own width.
+The instructions of a skill and the New skill and Edit skill forms SHALL open as one modal dialog in the middle of the window, not as a side panel. On a desktop it SHALL be 720px wide, and narrower only when the window is; with the instructions or a skill's form in it, it SHALL be as tall as the window allows, the instructions taking the height the other fields leave. Its buttons SHALL keep their own width.
 
 #### Scenario: Width of the dialog
-- **WHEN** a user opens a skill's instructions, its Edit skill form or "Create skill with AI" in a window 1440px wide
+- **WHEN** a user opens a skill's instructions or its Edit skill form in a window 1440px wide
 - **THEN** the dialog is 720px wide
 
 ### Requirement: Edit skill
@@ -146,18 +146,38 @@ A skill's menu SHALL offer "Edit skill" (`Common:EditSkill`) to those who may ed
 - **THEN** no "Edit skill" is offered
 
 ### Requirement: Create skill with AI
-Where AI is available, the create menu of a skill set SHALL offer "Create skill with AI" (`Common:CreateSkillWithAI`). It SHALL ask for a Name, which opens as "New skill", and a Description of what the skill should do, and SHALL end in "Generate skill" (`Common:GenerateSkill`) and Cancel, with nothing to save yet. "Generate skill" SHALL be disabled until the skill is described.
-
-#### Scenario: Request for a skill
-- **WHEN** a user chooses "Create skill with AI" in the create menu of a skill set
-- **THEN** the dialog opens on the name "New skill" and an empty description, with "Generate skill" disabled and no Save
-
-### Requirement: Generated skill
-The generated skill SHALL be shown in the fields of the Edit skill form, named by the AI when the name was left as it opened, with Save in place of "Generate skill" and a way back to the request. Nothing SHALL be stored before Save.
+Where AI is available, the create menu of a skill set SHALL offer "Create skill with AI" (`Common:CreateSkillWithAI`). It SHALL open no dialog: the AI chat SHALL open beside the list of the skill set, in a new conversation on the default agent with nothing connected, its composer holding a request for a skill (`Common:CreateSkillWithAIPrompt`) that the user may change before sending.
 
 #### Scenario: Create skill with AI
-- **WHEN** a user describes a skill, leaves the name "New skill" and chooses "Generate skill"
-- **THEN** the dialog shows the generated skill's name, command, description and instructions, with Save
+- **WHEN** a user chooses "Create skill with AI" in the create menu of a skill set
+- **THEN** no dialog opens, the chat opens beside the list and its composer reads "I want to create a skill for this skill set. Ask me what it should do, then create it."
+
+#### Scenario: Not offered where the chat does not work
+- **WHEN** the user is a guest, or the paid period of the portal has run out, or AI is not set up
+- **THEN** the create menu of a skill set does not offer "Create skill with AI"
+
+### Requirement: Skill written in the chat
+The skill SHALL be written in that conversation and saved into the skill set by the chat's `create_skill` tool, which the AI service offers only in a skill set the user may create files in and which asks the user for approval. Nothing SHALL be stored before that call, and the tool SHALL write into no room of another kind.
+
+#### Scenario: Skill saved by the chat
+- **WHEN** the chat's model calls `create_skill` in a conversation opened in a skill set the user may create files in
+- **THEN** the skill appears in the list of that skill set as a new file
+
+#### Scenario: No skill outside a skill set
+- **WHEN** the chat is open in a room that is not a skill set
+- **THEN** the chat has no `create_skill` tool and creates no skill there
+
+#### Scenario: No skill from a chat of an agent
+- **WHEN** the chat runs on an agent (an AI project) whose first picked context folder is a skill set
+- **THEN** the chat has no `create_skill` tool, as that skill set is not the room the user has open
+
+#### Scenario: Approved after moving to another skill set
+- **WHEN** the model asks to create a skill in one skill set and the user approves the call after opening another skill set
+- **THEN** the skill is saved into the skill set the user is in when approving, under the user's rights there
+
+#### Scenario: Name already taken
+- **WHEN** the model calls `create_skill` with a title that gives the name of a skill the skill set already holds
+- **THEN** no file is created and the model is told that the skill exists
 
 ### Requirement: Markdown toolbar
 The toolbar over the instructions SHALL offer Bold, Italic, Heading, Bulleted list, Numbered list, Code and Link, in that order, each named on hover, and SHALL carry the note "Markdown supported" (`Common:MarkdownSupported`). Using a button SHALL keep the focus in the editor. The toolbar SHALL be disabled while the skill loads or saves.

@@ -38,10 +38,14 @@ import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page, Request } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { PAID_NOW, apiUrl, jsonResponse, useSaasBilling } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const USAGE_PATH = "portal/payment/customer/usage";
 const MONTHLY_PATH = "portal/payment/customer/usage/monthly";

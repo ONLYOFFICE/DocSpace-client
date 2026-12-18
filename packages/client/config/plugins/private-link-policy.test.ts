@@ -42,7 +42,7 @@ describe("the policy of the page of a link of a private item", () => {
   });
 
   it("Script from another origin", () => {
-    const [meta] = run("/share/private");
+    const [meta] = run("/share/encrypted");
 
     expect(meta.httpEquiv).toBe("Content-Security-Policy");
     const sources = meta
@@ -56,12 +56,18 @@ describe("the policy of the page of a link of a private item", () => {
   it("is given to that page alone", () => {
     expect(run("/rooms/share")).toEqual([]);
     expect(run("/share/preview/9")).toEqual([]);
+    expect(run("/share/encrypted/")).toHaveLength(1);
     expect(run("/share/private/")).toHaveLength(1);
   });
 
   it.each([
+    "/share/encrypted",
+    "/share/encrypted/",
+    "/share/encrypted-rooms",
+    "/share/encrypted/7",
     "/share/private",
     "/share/private/",
+    "/Share/Private",
     "/share/private-rooms",
     "/share/private/7",
     "/share/preview/9",

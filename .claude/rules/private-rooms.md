@@ -45,20 +45,20 @@ planned change is a change folder:
   SHALL NOT, so do not "fix" one without a change that modifies the spec.
 - `openspec/changes/<change>/` — proposal, delta specs, design, tasks for
   work that is not on the branch yet. `openspec list` shows them.
-- `openspec/config.yaml` — project context and artifact rules the `/opsx:*`
+- `openspec/config.yaml` — project context and artifact rules the `/openspec-*`
   commands apply.
 
 Workflow:
 
 1. Before touching code under the paths above, read the owning spec and run
    `openspec list` to see whether a change already covers the work.
-2. New work starts with `/opsx:propose <name>` (planning only), is
-   implemented with `/opsx:apply`, and ends with `/opsx:archive`, which
+2. New work starts with `/openspec-propose <name>` (planning only), is
+   implemented with `/openspec-apply-change`, and ends with `/openspec-archive-change`, which
    merges the delta into the main spec. Do not edit main specs by hand to
    describe behaviour that is not on the branch yet.
 3. A bug fix that changes observable behaviour still goes through a change,
    even a small one; a pure refactor sets `skip_specs: true`.
-4. `npx -y @fission-ai/openspec@latest validate --all --strict` must pass
+4. `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` must pass
    before a push that touches `openspec/`. The pre-push gate runs it for such
    a push with the version pinned in `lefthook.yml` (see CLAUDE.md, "Git
    hooks"); run it yourself before committing a task so the push does not

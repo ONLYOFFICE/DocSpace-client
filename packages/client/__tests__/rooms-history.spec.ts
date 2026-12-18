@@ -53,7 +53,8 @@ import {
   type FolderHistoryReportHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 // Public Room id from the roomList mock (getRoomList index 0, roomType 6)
 const ROOM_ID = 33;
@@ -166,7 +167,8 @@ async function exportHistory(page: Page) {
   await expect(exportPopup).toBeHidden();
 }
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Rooms — info panel history", () => {
   test.beforeEach(({ mockRequest }) => {
@@ -564,11 +566,11 @@ test.describe("Rooms — info panel history", () => {
         }),
       );
 
-      await page.addInitScript(() => {
+      await openHistoryPanel(page, baseUrl);
+
+      await page.evaluate(() => {
         window.open = () => null;
       });
-
-      await openHistoryPanel(page, baseUrl);
 
       await exportHistory(page);
 

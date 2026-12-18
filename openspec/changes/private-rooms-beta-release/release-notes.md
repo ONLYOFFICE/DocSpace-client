@@ -14,7 +14,7 @@ Handover to the documentation team: not yet recorded.
 - Private rooms: end-to-end encrypted rooms. Files are encrypted in the
   browser before upload, and only invited members who hold an encryption key
   can read them. The interface calls them encrypted rooms.
-- An "Encrypted rooms" section in the left sidebar and a Keys management tab
+- An "Encrypted rooms" section in the left sidebar and an Encryption tab
   in the user profile. Neither carries a Beta badge since 2026-11-30
   (`private-rooms-remove-beta-badge`); the feature is still a beta.
 - External links of a private room, of a folder and of a file of one, for
@@ -29,7 +29,7 @@ Handover to the documentation team: not yet recorded.
   - the section, the app and the private room type are gone;
   - existing private rooms are not listed anywhere; nothing is deleted,
     and they are back when the app is switched on again;
-  - users who already hold a key keep the Keys management tab.
+  - users who already hold a key keep the Encryption tab.
 - **Embedding:** an embedded client frame (the host library's Manager
   mode) shows private rooms only when the host sets `privateRooms` in the
   frame configuration; host library 2.2.0 passes the property to the frame,

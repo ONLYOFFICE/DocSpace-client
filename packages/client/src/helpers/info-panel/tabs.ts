@@ -44,16 +44,148 @@ import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 
 import { PluginFileType } from "SRC_DIR/helpers/plugins/enums";
-import type { IInfoPanelItemClient } from "SRC_DIR/helpers/plugins/types";
+import type {
+  IInfoPanelItemClient,
+  IInfoPanelWidgetItemClient,
+} from "SRC_DIR/helpers/plugins/types";
 import { pluginRoomTypes } from "SRC_DIR/helpers/plugins/react/utils";
 import type { InfoPanelViewType } from "SRC_DIR/store/InfoPanelStore";
 import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 import { InfoPanelView } from "./index";
 
-type TSelection = TRoom | TFolder | TFile | null | (TRoom | TFolder | TFile)[];
+type TItem = TRoom | TFolder | TFile;
+
+type TSelection = TItem | null | TItem[];
 
 type TPluginItem = { key: string; value: IInfoPanelItemClient };
+
+type TPluginWidget = { key: string; value: IInfoPanelWidgetItemClient };
+
+type TPluginInfoPanelFilters = Pick<
+  IInfoPanelItemClient,
+  "filesType" | "filesExsts" | "roomType" | "itemSecurity" | "itemId"
+>;
+
+const isRoomTemplate = (selection: TItem) =>
+  "rootFolderType" in selection &&
+  selection.rootFolderType === FolderType.RoomTemplates;
+
+const isPrivateSelection = (selection: TItem) =>
+  ("private" in selection && selection.private === true) ||
+  ("encrypted" in selection && selection.encrypted === true);
+
+/**
+ * Whether a plugin's info panel entry, a tab or a widget, is meant for this
+ * file, folder or room: by the rights, ids, room types and file types it lists.
+ */
+export function matchesPluginInfoPanelSelection(
+  filters: TPluginInfoPanelFilters,
+  selection: TItem,
+): boolean {
+  const security = selection.security as
+    | Partial<Record<string, boolean>>
+    | undefined;
+
+  if (
+    filters.itemSecurity &&
+    !filters.itemSecurity.every((key) => security?.[key])
+  )
+    return false;
+
+  // A plugin may list a numeric id as a string.
+  if (
+    filters.itemId &&
+    !filters.itemId.some((id) => String(id) === String(selection.id))
+  )
+    return false;
+
+  if (isRoomUtil(selection)) {
+    const roomType = pluginRoomTypes[selection.roomType];
+
+    if (filters.roomType && !(roomType && filters.roomType.includes(roomType)))
+      return false;
+
+    return !filters.filesType || filters.filesType.includes(PluginFileType.room);
+  }
+
+  if (!filters.filesType) return true;
+
+  const isFileSelection = isFileUtil(selection);
+
+  const viewAccessibility =
+    isFileSelection && "viewAccessibility" in selection
+      ? selection.viewAccessibility
+      : null;
+
+  const isImage =
+    !!viewAccessibility &&
+    !viewAccessibility.MediaView &&
+    viewAccessibility.ImageView;
+
+  const isVideo =
+    !!viewAccessibility &&
+    viewAccessibility.MediaView &&
+    !viewAccessibility.ImageView;
+
+  if (isImage && filters.filesType.includes(PluginFileType.image)) return true;
+
+  if (isVideo && filters.filesType.includes(PluginFileType.video)) return true;
+
+  if (isFileSelection && filters.filesType.includes(PluginFileType.file)) {
+    const fileExst = "fileExst" in selection ? (selection.fileExst ?? "") : "";
+
+    return !filters.filesExsts || filters.filesExsts.includes(fileExst);
+  }
+
+  return !isFileSelection && filters.filesType.includes(PluginFileType.folder);
+}
+
+const widgetTabs: string[] = [
+  InfoPanelView.infoMembers,
+  InfoPanelView.infoHistory,
+  InfoPanelView.infoDetails,
+  InfoPanelView.infoShare,
+  InfoPanelView.infoMetadata,
+];
+
+export type TGetInfoPanelPluginWidgetsParams = {
+  selection: TSelection;
+  /** The tab open in the panel. */
+  view: InfoPanelViewType;
+  isTrash: boolean;
+  /** TreeFoldersStore.isPrivacyFolder: the open folder is in a private room. */
+  isPrivacyFolder: boolean;
+  enablePlugins: boolean;
+  infoPanelWidgetItemsList: TPluginWidget[];
+};
+
+/** The plugin widgets the info panel shows under the title of the selection. */
+export function getInfoPanelPluginWidgets({
+  selection,
+  view,
+  isTrash,
+  isPrivacyFolder,
+  enablePlugins,
+  infoPanelWidgetItemsList,
+}: TGetInfoPanelPluginWidgetsParams): TPluginWidget[] {
+  if (!enablePlugins || !selection || Array.isArray(selection) || isTrash)
+    return [];
+
+  if (!widgetTabs.includes(view)) return [];
+
+  if (isRoomTemplate(selection) || isAgent(selection)) return [];
+
+  // Spec: private-rooms/room-membership, "AI and plugin actions withheld"
+  if (isPrivateSelection(selection) || isPrivacyFolder) return [];
+
+  return infoPanelWidgetItemsList.filter(
+    (item) =>
+      (!Array.isArray(item.value.tabs) ||
+        item.value.tabs.includes(view)) &&
+      matchesPluginInfoPanelSelection(item.value, selection),
+  );
+}
 
 export type TGetAvailableInfoPanelTabsParams = {
   selection: TSelection;
@@ -135,11 +267,7 @@ export function getAvailableInfoPanelTabs({
 
   if (isTrash) return detailsOnly;
 
-  const isTemplate =
-    "rootFolderType" in selection &&
-    selection.rootFolderType === FolderType.RoomTemplates;
-
-  if (isTemplate) {
+  if (isRoomTemplate(selection)) {
     return {
       tabs: [InfoPanelView.infoMembers, InfoPanelView.infoDetails],
       useRoomsView: true,
@@ -175,9 +303,7 @@ export function getAvailableInfoPanelTabs({
 
   const tabs: InfoPanelViewType[] = [];
 
-  const isPrivateItem =
-    ("private" in selection && selection.private === true) ||
-    ("encrypted" in selection && selection.encrypted === true);
+  const isPrivateItem = isPrivateSelection(selection);
 
   if (useRoomsView) {
     tabs.push(InfoPanelView.infoMembers);
@@ -213,101 +339,10 @@ export function getAvailableInfoPanelTabs({
   // Spec: private-rooms/room-membership, "AI and plugin actions withheld"
   const pluginsWithheld = isPrivateItem || isPrivacyFolder;
 
-  if (enablePlugins && infoPanelItemsList.length > 0 && !pluginsWithheld) {
-    const isRoomSelection = isRoomUtil(selection);
-    const isFileSelection = isFileUtil(selection);
-
-    const fileExst = "fileExst" in selection ? (selection.fileExst ?? "") : "";
-
-    const viewAccessibility =
-      isFileSelection && "viewAccessibility" in selection
-        ? selection.viewAccessibility
-        : null;
-
-    const isImage =
-      !!viewAccessibility &&
-      !viewAccessibility.MediaView &&
-      viewAccessibility.ImageView;
-
-    const isVideo =
-      !!viewAccessibility &&
-      viewAccessibility.MediaView &&
-      !viewAccessibility.ImageView;
-
-    const security = selection.security as
-      | Partial<Record<string, boolean>>
-      | undefined;
-
-    const roomType = isRoomSelection
-      ? pluginRoomTypes[selection.roomType]
-      : undefined;
-
+  if (enablePlugins && !pluginsWithheld) {
     for (const item of infoPanelItemsList) {
-      if (
-        item.value.itemSecurity &&
-        !item.value.itemSecurity.every((key) => security?.[key])
-      ) {
-        continue;
-      }
-
-      // A plugin may list a numeric id as a string.
-      if (
-        item.value.itemId &&
-        !item.value.itemId.some((id) => String(id) === String(selection.id))
-      ) {
-        continue;
-      }
-
-      if (
-        isRoomSelection &&
-        item.value.roomType &&
-        !(roomType && item.value.roomType.includes(roomType))
-      ) {
-        continue;
-      }
-
-      if (!item.value.filesType) {
+      if (matchesPluginInfoPanelSelection(item.value, selection))
         tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (isRoomSelection) {
-        if (item.value.filesType.includes(PluginFileType.room)) {
-          tabs.push(`info_plugin-${item.key}`);
-        }
-        continue;
-      }
-
-      if (isImage && item.value.filesType.includes(PluginFileType.image)) {
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (isVideo && item.value.filesType.includes(PluginFileType.video)) {
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (
-        isFileSelection &&
-        item.value.filesType.includes(PluginFileType.file)
-      ) {
-        if (
-          item.value.filesExsts &&
-          !item.value.filesExsts.includes(fileExst)
-        ) {
-          continue;
-        }
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (
-        !isFileSelection &&
-        item.value.filesType.includes(PluginFileType.folder)
-      ) {
-        tabs.push(`info_plugin-${item.key}`);
-      }
     }
   }
 

@@ -42,6 +42,7 @@ import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import ConfirmWrapper from "SRC_DIR/components/ConfirmWrapper";
 
 import config from "PACKAGE_FILE";
+import { PEOPLE_ROUTE } from "SRC_DIR/helpers/contacts/constants";
 
 import { PAYMENT_ROUTES } from "../../utils";
 
@@ -63,9 +64,12 @@ const OverviewPage = () => {
     };
   }, []);
 
+  const onOpenContacts = () => navigateToRoute(`/${PEOPLE_ROUTE}`);
+
   return (
     <ConfirmWrapper height="100%" hideBackground>
       <BillingOverview
+        onOpenContacts={onOpenContacts}
         onEditPlan={() => navigateToRoute(PAYMENT_ROUTES.portalPayments)}
         onViewUsage={() => navigateToRoute("/billing/usage")}
         onManageAddons={() => navigateToRoute(PAYMENT_ROUTES.services)}

@@ -137,7 +137,7 @@ export const GhostStateToastEffect = () => {
               color="accent"
               onClick={() => {
                 toastr.clear();
-                window.location.href = "/profile/keys-management";
+                window.location.href = "/profile/encryption";
               }}
             />,
           ]}
@@ -163,7 +163,7 @@ const showDeviceSetupHint = (t) => {
       color="accent"
       onClick={() => {
         toastr.clear();
-        window.location.href = "/profile/keys-management";
+        window.location.href = "/profile/encryption";
       }}
     />
   );
@@ -261,7 +261,7 @@ const PassphraseUnlockAdapter = inject(({ userStore }) => ({
           return;
         }
         onCancel();
-        window.location.href = "/profile/keys-management";
+        window.location.href = "/profile/encryption";
       };
 
       if (isRecovering) return recover.modals;

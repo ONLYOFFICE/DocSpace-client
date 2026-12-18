@@ -79,7 +79,6 @@ import FilesStore from "./FilesStore";
 import PeopleStore from "./contacts/PeopleStore";
 import TreeFoldersStore from "./TreeFoldersStore";
 import { isPluginPage } from "SRC_DIR/helpers/plugins/utils";
-import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import DocumentBuilderReportStore, {
   ReportType,
@@ -361,10 +360,9 @@ class InfoPanelStore {
         size,
       );
 
-    return this.filesSettingsStore.getIcon(
-      size,
-      getFileIconKey(item) || ".file",
-    );
+    const fileExst = "fileExst" in item && item.fileExst;
+
+    return this.filesSettingsStore.getIcon(size, fileExst || ".file");
   };
 
   get infoPanelSelection(): TSelection {

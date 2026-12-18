@@ -157,7 +157,7 @@ commands, any failure aborts the push:
    type checking and Biome for all of them, unit tests for shared, client
    (incl. store tests), sdk and doceditor
 3. only when the pushed commits touch `openspec/**`:
-   `npx -y @fission-ai/openspec@1.17.0 validate --all --strict` — every
+   `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` — every
    OpenSpec change and main spec, not only the ones you touched, so another
    team's broken artifact blocks your push too. The CLI is not a repo
    dependency: the first such push downloads the pinned version and needs
@@ -208,7 +208,7 @@ the code or a server spec (`../server/openspec/specs`, same names where the
 domain is the same). `openspec/deviations.md` lists behaviour that looks wrong
 and is therefore kept out of the requirements. Before changing behaviour, grep
 the specs for the route, i18n key or operationId to find the governing
-requirement; planned work goes through a change (`/opsx:propose`). A fix that
+requirement; planned work goes through a change (`/openspec-propose`). A fix that
 changes behaviour, or edits a test that a `verification.md` row cites, updates
 that requirement and that row in the same commit:
 `node .claude/scripts/openspec/coverage.mjs stale` lists the cited test lines
@@ -240,6 +240,7 @@ the translation skills use that comment as context.
 |------|---------------------|
 | `.claude/rules/client-architecture.md` | `packages/client/src/**`, `packages/shared/**` |
 | `.claude/rules/source-checks.md` | `packages/**`, `public/images/**` |
+| `.claude/rules/css-selectors.md` | `**/*.scss`, `**/*.css` — selectors that restyle the whole page |
 | `.claude/rules/generated-artifacts.md` | `public/locales/.constants/**`, `**/biome-plugins/**`, `**/package.json` |
 | `.claude/rules/unit-tests.md` | `**/*.test.*`, `**/__tests__/**` (unit), vitest configs |
 | `.claude/rules/i18n.md` | `public/locales/**`, `common/tests/**` |

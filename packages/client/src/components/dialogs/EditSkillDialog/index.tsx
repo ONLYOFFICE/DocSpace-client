@@ -39,16 +39,22 @@ import { useTranslation } from "react-i18next";
 
 import { ModalDialog, ModalDialogType } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { insertFile, updateFile, updateFileStream } from "@docspace/shared/api/files";
 import type { TFile } from "@docspace/shared/api/files/types";
+import { getAiProjectSkills } from "@docspace/shared/api/ai/projects";
 import {
   buildSkillFile,
+  freeSkillName,
+  isValidSkillName,
   parseSkillFile,
   SKILL_EXTENSION,
   toSkillName,
 } from "@docspace/shared/utils/skillFile";
+
+import CollapseIcon from "PUBLIC_DIR/images/icons/17/collapse.svg";
 
 import SkillForm from "./SkillForm";
 
@@ -107,22 +113,55 @@ const EditSkillDialog = ({
   const [isSaving, setIsSaving] = React.useState(false);
   // "Edit" in the instructions view turns the same dialog into the form.
   const [isViewing, setIsViewing] = React.useState(readOnly);
-  // A new skill opens filled in: a name to change, what a description is
-  // for, and the instructions laid out the way a skill is written.
+  // A new skill opens with a name to change and the instructions laid out
+  // the way a skill is written. Its description is left empty, with a hint
+  // of what to write: text put there would be saved as it is.
   const [name, setName] = React.useState(() =>
     file ? titleOf(file) : isNew ? t("Common:NewSkill") : "",
   );
-  const [description, setDescription] = React.useState(() =>
-    isNew ? t("Common:SkillTemplateDescription") : "",
-  );
+  const [description, setDescription] = React.useState("");
   const [body, setBody] = React.useState(() =>
     isNew ? t("Common:SkillTemplateInstructions") : "",
   );
   // The name is not called wrong before the user has changed it.
   const [isNameChanged, setIsNameChanged] = React.useState(false);
+  // The instructions over the whole dialog: its header names them, and Done
+  // in its footer brings the form back.
+  const [isExpanded, setIsExpanded] = React.useState(false);
   // The frontmatter the dialog does not edit (`license`, `allowed-tools`,
   // ...): written back as the file had it.
   const extraRef = React.useRef<string | undefined>(undefined);
+  // The name the file calls its skill by. A file brought from elsewhere can
+  // carry one its title does not spell (`SKILL.md` named `pdf-tools`), and
+  // the chat calls the skill by it: it is kept until the user renames the skill.
+  const [savedName, setSavedName] = React.useState("");
+  // The names the other skills of the set carry. The Files service refuses
+  // a second skill of one name, so a name taken there gets a number
+  // (`new-skill-2`) and the command shown is the one the save will give.
+  const [takenNames, setTakenNames] = React.useState<string[]>([]);
+  const setId = file ? file.folderId : folderId;
+  const fileId = file?.id;
+
+  React.useEffect(() => {
+    if (setId === null || setId === undefined) return undefined;
+    let cancelled = false;
+    getAiProjectSkills(Number(setId))
+      .then((rooms) => {
+        if (cancelled) return;
+        setTakenNames(
+          rooms
+            .flatMap((room) => room.skills)
+            .filter((skill) => fileId === undefined || String(skill.id) !== String(fileId))
+            .map((skill) => skill.name),
+        );
+      })
+      // Unread, no name is known to be taken: the Files service still
+      // refuses one that is, and says so.
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [setId, fileId]);
 
   React.useEffect(() => {
     if (!file) return undefined;
@@ -132,6 +171,7 @@ const EditSkillDialog = ({
         if (cancelled) return;
         const skill = parseSkillFile(text);
         extraRef.current = skill.extra;
+        setSavedName(skill.name);
         setDescription(skill.description);
         setBody(skill.body);
         setIsLoading(false);
@@ -145,6 +185,19 @@ const EditSkillDialog = ({
       cancelled = true;
     };
   }, [file]);
+
+  // Expanded, Escape brings the form back instead of closing the dialog;
+  // a key the editor took (its search panel) is left to it.
+  React.useEffect(() => {
+    if (!isExpanded) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      setIsExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isExpanded]);
 
   if (!file && !isNew) return null;
 
@@ -197,7 +250,11 @@ const EditSkillDialog = ({
       </ModalDialog>
     );
 
-  const skillName = toSkillName(name);
+  const isRenamed = !file || name.trim() !== titleOf(file);
+  // A name the Files service would refuse (a file written by hand) is not
+  // kept: the save would fail until the skill is renamed.
+  const keptName = !isRenamed && isValidSkillName(savedName) ? savedName : "";
+  const skillName = keptName || freeSkillName(toSkillName(name), takenNames);
   const isValidName = skillName !== "";
   const canSave = !isLoading && !isFailed && isValidName && description.trim() !== "" && !isSaving;
 
@@ -231,17 +288,43 @@ const EditSkillDialog = ({
       visible
       displayType={ModalDialogType.modal}
       autoMaxHeight
-      className={styles.dialog}
+      className={isExpanded ? `${styles.dialog} ${styles.dialogExpanded}` : styles.dialog}
       withForm
       onSubmit={(e) => {
         e.preventDefault();
         void onSave();
       }}
       onClose={onClose}
-      isCloseable={!isSaving}
+      // Expanded, the cross gives way to the collapse button, and neither
+      // Escape nor the backdrop closes the dialog with the form out of sight.
+      isCloseable={!isSaving && !isExpanded}
+      headerComponent={
+        isExpanded ? (
+          <IconButton
+            className={styles.collapseButton}
+            iconNode={<CollapseIcon />}
+            size={17}
+            isClickable
+            isStroke
+            onClick={() => setIsExpanded(false)}
+            dataTestId="edit-skill-collapse"
+          />
+        ) : undefined
+      }
       dataTestId="edit-skill-dialog"
     >
-      <ModalDialog.Header>{isNew ? t("Common:NewSkill") : t("Common:EditSkill")}</ModalDialog.Header>
+      <ModalDialog.Header>
+        {isExpanded ? (
+          <>
+            {t("Common:SkillInstructions")}
+            <span className={styles.headerNote}>{name.trim()}</span>
+          </>
+        ) : isNew ? (
+          t("Common:NewSkill")
+        ) : (
+          t("Common:EditSkill")
+        )}
+      </ModalDialog.Header>
       <ModalDialog.Body>
         {isFailed ? (
           <Text className={styles.message} data-testid="edit-skill-error">
@@ -250,6 +333,7 @@ const EditSkillDialog = ({
         ) : (
           <SkillForm
             name={name}
+            skillName={skillName}
             onNameChange={(value) => {
               setName(value);
               setIsNameChanged(true);
@@ -261,27 +345,49 @@ const EditSkillDialog = ({
             onBodyChange={setBody}
             isLoading={isLoading}
             isSaving={isSaving}
+            isExpanded={isExpanded}
+            onExpand={() => setIsExpanded(true)}
           />
         )}
       </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <Button
-          label={t("Common:SaveButton")}
-          size={ButtonSize.normal}
-          primary
-          type="submit"
-          isLoading={isSaving}
-          isDisabled={!canSave}
-          testId="edit-skill-save"
-        />
-        <Button
-          label={t("Common:CancelButton")}
-          size={ButtonSize.normal}
-          onClick={onClose}
-          isDisabled={isSaving}
-          testId="edit-skill-cancel"
-        />
-      </ModalDialog.Footer>
+      {isExpanded ? (
+        <ModalDialog.Footer>
+          <Text
+            fontSize="12px"
+            lineHeight="16px"
+            className={styles.hint}
+            data-testid="edit-skill-markdown-note"
+          >
+            {t("Common:MarkdownSupported")}
+          </Text>
+          <Button
+            label={t("Common:Done")}
+            size={ButtonSize.normal}
+            primary
+            onClick={() => setIsExpanded(false)}
+            testId="edit-skill-done"
+          />
+        </ModalDialog.Footer>
+      ) : (
+        <ModalDialog.Footer>
+          <Button
+            label={t("Common:SaveButton")}
+            size={ButtonSize.normal}
+            primary
+            type="submit"
+            isLoading={isSaving}
+            isDisabled={!canSave}
+            testId="edit-skill-save"
+          />
+          <Button
+            label={t("Common:CancelButton")}
+            size={ButtonSize.normal}
+            onClick={onClose}
+            isDisabled={isSaving}
+            testId="edit-skill-cancel"
+          />
+        </ModalDialog.Footer>
+      )}
     </ModalDialog>
   );
 };

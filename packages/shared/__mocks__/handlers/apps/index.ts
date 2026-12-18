@@ -119,7 +119,7 @@ export const privateRoomsAppOffHandlers = (
   const denied = () => refusal(403, "Access denied");
 
   return [
-    http.get(apiUrl(port, "files/@private"), notFound("folder")),
+    http.get(apiUrl(port, "files/@encrypted"), notFound("folder")),
     http.get(apiUrl(port, `files/${roomId}`), notFound("folder")),
     http.get(apiUrl(port, `files/folder/${roomId}`), notFound("folder")),
     ...fileIds.flatMap((id) => [

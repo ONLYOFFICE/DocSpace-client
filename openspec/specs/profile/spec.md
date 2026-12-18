@@ -16,7 +16,7 @@ Operations called: `getSelfProfile`, `updateMember`, `sendEmailChangeInstruction
 `logOutAllExceptThisConnection`, `logOutAllActiveConnectionsChangePassword`, `changePortalTheme`.
 
 Out of scope: the Notifications tab (`notifications`); the File management tab (`files-settings`); the Authorized apps
-tab (`oauth2-applications`); the Keys management tab (`private-rooms/key-management`); editing other accounts
+tab (`oauth2-applications`); the Encryption tab (`private-rooms/key-management`); editing other accounts
 (`people-and-groups`); the pages behind the emailed links, such as confirming an email change or a deletion
 (`authentication`); the profile menu's other entries (`app-shell`).
 
@@ -28,7 +28,7 @@ profile dialogs, the active sessions store.
 ### Requirement: Tabs of the profile
 
 The profile SHALL offer the tabs Login, Notifications, File management, Interface theme and, where the portal has an
-identity server, Authorized apps, plus Keys management where private rooms allow it, followed by the tabs plugins add.
+identity server, Authorized apps, plus Encryption (the keys management page) where private rooms allow it, followed by the tabs plugins add.
 The address SHALL name the open tab, and a portal tab the user does not have SHALL open the first tab.
 
 #### Scenario: Open by address
@@ -162,9 +162,16 @@ this one, or, with `Profile:ChangePasswordAfterLoggingOut` ticked, all of them f
 ### Requirement: Interface theme
 
 The Interface theme tab SHALL offer the light, the dark and the system theme, the last one labelled as the desktop
-theme in the desktop app, and SHALL apply and save the choice at once.
+theme in the desktop app, and the themes of the plugins offered to the user, each with a preview of its colours, and
+SHALL apply and save the choice at once. Choosing a plugin theme SHALL save its base theme together with the plugin
+theme; choosing light, dark or system SHALL clear the plugin theme.
 
 #### Scenario: Dark theme
 
 - **WHEN** the user chooses the dark theme
 - **THEN** the interface switches to it and the choice is saved for the account
+
+#### Scenario: Plugin theme
+
+- **WHEN** the user chooses a plugin theme drawn over the dark theme
+- **THEN** the interface switches to it, and the account keeps the dark theme with that plugin theme

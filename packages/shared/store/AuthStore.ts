@@ -66,7 +66,11 @@ import {
   AI_TOOLS_BYOK,
 } from "@onlyoffice/apps-ui-kit/billing/constants";
 import { TenantStatus } from "../enums";
-import { COOKIE_EXPIRATION_YEAR, LANGUAGE } from "../constants";
+import {
+  COOKIE_EXPIRATION_YEAR,
+  LANGUAGE,
+  PLUGIN_THEME_STORAGE_KEY,
+} from "../constants";
 import { Nullable, TI18n } from "../types";
 import { UserStore } from "./UserStore";
 
@@ -576,6 +580,7 @@ class AuthStore {
     // who logged out, and keep it from whoever logs in next.
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("sessionUserId");
+      localStorage.removeItem(PLUGIN_THEME_STORAGE_KEY);
     }
 
     // Clear encryption state: MobX store + in-memory unlocked-identity cache

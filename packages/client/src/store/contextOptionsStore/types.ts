@@ -36,6 +36,7 @@
 import type { TFileLink } from "@docspace/shared/api/files/types";
 import type { TTranslation } from "@docspace/shared/types";
 
+import type AiPresetsStore from "../AiPresetsStore";
 import type UploadDataStore from "../UploadDataStore";
 import type { TContextItem, TContextItemSecurity } from "./helpers";
 
@@ -101,6 +102,8 @@ export type TFilesStore = {
 
 export type TFilesActionsStore = {
   uploadDataStore: UploadDataStore;
+  /** Set after construction (store/index.ts), as FilesActionsStore declares it. */
+  aiPresetsStore?: Pick<AiPresetsStore, "requestCreateSkill">;
   isGroupMenuBlocked: boolean;
   isDeleteConfirmationForced: boolean;
   emptyTrashInProgress: boolean;

@@ -103,6 +103,7 @@ export type TUser = {
   profileUrl: string;
   hasAvatar: boolean;
   theme?: ThemeKeys;
+  pluginTheme?: string | null;
   mobilePhone?: string;
   cultureName?: string;
   groups?: TUserGroup[];
@@ -128,6 +129,7 @@ export type TGetUserList = {
 
 export type TChangeTheme = {
   theme: ThemeKeys;
+  pluginTheme?: string | null;
 };
 
 export type TUserExistsResponse = {

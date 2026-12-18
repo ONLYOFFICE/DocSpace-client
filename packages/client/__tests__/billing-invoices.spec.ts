@@ -38,7 +38,7 @@ import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -46,7 +46,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const DEPOSITS_PATH = "portal/payment/customer/deposits";
 
@@ -149,7 +153,7 @@ test.describe("Billing invoices", () => {
     await page.clock.setSystemTime(PAID_NOW);
   });
 
-  test("lists the completed top-ups of the last four weeks with their type and invoice", async ({
+  test("lists the completed top-ups of the last six months with their type and invoice", async ({
     page,
     baseUrl,
     mockRequest,
@@ -170,12 +174,12 @@ test.describe("Billing invoices", () => {
     await expect(page.getByText("Automatic", { exact: true })).toHaveCount(1);
     await expect(invoiceLinks(page)).toHaveCount(3);
 
-    // The default filter: every completed top-up of the last four weeks.
+    // The default filter: every completed top-up of the last six months.
     await expect(initiatorCombobox(page)).toContainText("All top-ups");
     await expect(clearFilter(page)).toHaveCount(0);
     await expect.poll(() => queries.length).toBe(1);
     expect(queries[0].get("status")).toBe("Completed");
-    expect(queries[0].get("startDate")).toBe("2025-11-12T00:00:00");
+    expect(queries[0].get("startDate")).toBe("2025-06-10T00:00:00");
     expect(queries[0].get("endDate")).toBe("2025-12-10T23:59:59");
     expect(queries[0].get("initiator")).toBeNull();
     expect(queries[0].get("offset")).toBe("0");

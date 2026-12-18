@@ -55,8 +55,12 @@ import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-
 import { isDSE3Format } from "@docspace/shared/services/encryption/streaming-encryption";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import { seedEncryptionKey } from "./fixtures/encryption-helpers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const SOURCE_ROOM_ID = 9520;
 const SOURCE_ROOM_TITLE = "Source Private Room";
@@ -132,7 +136,7 @@ const serveTwoPrivateRooms = async (
     destHoldsFolder = false,
   } = {},
 ): Promise<TRooms> => {
-  const { keysHandle, passphrase } = await bootstrapEncryption(
+  const { keysHandle, passphrase } = await seedEncryptionKey(
     page,
     mockRequest,
     baseUrl,
@@ -259,7 +263,7 @@ const openRoomInApp = async (page: Page, roomId: number, url: string) => {
 };
 
 const activeRoomUrl = (roomId: number) =>
-  `/private/${roomId}/filter?folder=${roomId}`;
+  `/encrypted/${roomId}/filter?folder=${roomId}`;
 
 /** The list shows titles without their extension. */
 const row = (page: Page, title: string) =>
@@ -566,7 +570,7 @@ test.describe("Private room — copy into another encrypted room", () => {
     await openRoomInApp(
       page,
       SOURCE_ROOM_ID,
-      `/private/archived/filter?folder=${SOURCE_ROOM_ID}`,
+      `/encrypted/archived/filter?folder=${SOURCE_ROOM_ID}`,
     );
     await expect(row(page, PLAN.name)).toBeVisible({ timeout: 15000 });
 

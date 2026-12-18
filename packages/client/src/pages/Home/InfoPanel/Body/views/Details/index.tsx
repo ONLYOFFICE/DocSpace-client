@@ -51,6 +51,7 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { getRoomBadgeUrl } from "@docspace/shared/utils/getRoomBadgeUrl";
 import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import { TRoom, TRoomLifetime } from "@docspace/shared/api/rooms/types";
+import { getOwnModelName } from "@docspace/shared/api/ai/projects";
 import { TFile, TFolder } from "@docspace/shared/api/files/types";
 import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
@@ -68,14 +69,9 @@ import {
   type TSkillFolder,
 } from "@docspace/shared/utils/skillFile";
 import type SkillsStore from "SRC_DIR/store/SkillsStore";
-import type KnowledgeBasesStore from "SRC_DIR/store/KnowledgeBasesStore";
 import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
 import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
-import {
-  getKnowledgeBaseStatus,
-  KNOWLEDGE_BASE_REREAD_MS,
-} from "SRC_DIR/store/KnowledgeBasesStore";
 
 import { FormInfo } from "./sub-components/FormInfo";
 import SkillIcon, { getAiRoomIconKind } from "SRC_DIR/components/SkillIcon";
@@ -122,11 +118,6 @@ type DetailsProps = {
   fetchSkill?: SkillsStore["fetch"];
   setEditSkillFile?: DialogsStore["setEditSkillFile"];
 
-  getKnowledgeBase?: KnowledgeBasesStore["get"];
-  fetchKnowledgeBase?: KnowledgeBasesStore["fetch"];
-
-  agentSummaries?: AiProjectsStore["tileSummaries"];
-  fetchAgentSummary?: AiProjectsStore["fetchTileSummary"];
   agentDefaultModelName?: AiProjectsStore["defaultModelName"];
   fetchAgentDefaultModel?: AiProjectsStore["fetchDefaultModel"];
 };
@@ -151,10 +142,6 @@ const Details = ({
   getSkill,
   fetchSkill,
   setEditSkillFile,
-  getKnowledgeBase,
-  fetchKnowledgeBase,
-  agentSummaries,
-  fetchAgentSummary,
   agentDefaultModelName,
   fetchAgentDefaultModel,
 }: DetailsProps) => {
@@ -191,78 +178,22 @@ const Details = ({
     if (skillFile && !hasSkill) fetchSkill?.(skillFile);
   }, [skillFile, fetchSkill, hasSkill]);
 
-  // How far a knowledge base is indexed is in its files: they are read
-  // again each time the base is selected, since indexing ends on its own.
-  const knowledgeBaseId =
+  const knowledgeStatus =
     "isRoom" in selection &&
     selection.isRoom &&
     selection.roomType === RoomsType.KnowledgeRoom
-      ? selection.id
+      ? ("vectorizationStatus" in selection
+          ? (selection.vectorizationStatus ?? null)
+          : null)
       : null;
-  const knowledgeBaseFilesCount =
-    knowledgeBaseId !== null && "filesCount" in selection
-      ? selection.filesCount
-      : undefined;
-  const knowledgeStatus =
-    knowledgeBaseId !== null
-      ? getKnowledgeBaseStatus(
-          getKnowledgeBase?.({
-            id: knowledgeBaseId,
-            filesCount: knowledgeBaseFilesCount,
-          }) ?? null,
-        )
-      : null;
-
-  useEffect(() => {
-    if (knowledgeBaseId !== null)
-      fetchKnowledgeBase?.(
-        { id: knowledgeBaseId, filesCount: knowledgeBaseFilesCount },
-        true,
-      );
-  }, [knowledgeBaseId, knowledgeBaseFilesCount, fetchKnowledgeBase]);
-
-  // ... and while they are being indexed, again every little while.
-  const isIndexingBase = knowledgeStatus === VectorizationStatus.InProgress;
-  useEffect(() => {
-    if (knowledgeBaseId === null || !isIndexingBase) return undefined;
-    const timer = setInterval(
-      () =>
-        fetchKnowledgeBase?.(
-          { id: knowledgeBaseId, filesCount: knowledgeBaseFilesCount },
-          true,
-        ),
-      KNOWLEDGE_BASE_REREAD_MS,
-    );
-    return () => clearInterval(timer);
-  }, [
-    knowledgeBaseId,
-    knowledgeBaseFilesCount,
-    isIndexingBase,
-    fetchKnowledgeBase,
-  ]);
 
   // An agent of the Files list, or the one whose page is open, comes
-  // without its settings in full: its model is what its tile reads. One
-  // without a model of its own runs on the portal's chat model.
+  // without its settings in full: its model is what its room's summary
+  // names. One without a model of its own runs on the portal's chat model.
   const isAIProject = isAgent(selection);
-  const agentSettings =
-    isAIProject && "aiProject" in selection
-      ? (selection.aiProject as
-          | { partial?: true; modelUnread?: true }
-          | undefined)
-      : undefined;
-  const agentSummaryId =
-    isAIProject &&
-    (!agentSettings || agentSettings.partial || agentSettings.modelUnread)
-      ? Number(selection.id)
-      : null;
-  const agentSummary =
-    agentSummaryId !== null ? agentSummaries?.[agentSummaryId] : undefined;
-  const agentModelName = agentSummary ? agentSummary.model : undefined;
-
-  useEffect(() => {
-    if (agentSummaryId !== null) void fetchAgentSummary?.(agentSummaryId);
-  }, [agentSummaryId, fetchAgentSummary]);
+  const agentModelName = isAIProject
+    ? getOwnModelName("aiSummary" in selection ? selection.aiSummary : undefined)
+    : undefined;
 
   useEffect(() => {
     if (isAIProject) void fetchAgentDefaultModel?.();
@@ -565,7 +496,6 @@ export default inject(
     avatarEditorDialogStore,
     selectedFolderStore,
     skillsStore,
-    knowledgeBasesStore,
     aiProjectsStore,
   }: TStore) => {
     const { getInfoPanelItemIcon, openUser, infoPanelRoomSelection } =
@@ -591,10 +521,6 @@ export default inject(
         title: selectedFolderStore.title,
       },
       getSkill: skillsStore.get,
-      getKnowledgeBase: knowledgeBasesStore.get,
-      fetchKnowledgeBase: knowledgeBasesStore.fetch,
-      agentSummaries: aiProjectsStore.tileSummaries,
-      fetchAgentSummary: aiProjectsStore.fetchTileSummary,
       agentDefaultModelName: aiProjectsStore.defaultModelName,
       fetchAgentDefaultModel: aiProjectsStore.fetchDefaultModel,
       fetchSkill: skillsStore.fetch,

@@ -19,7 +19,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Claim | Source | Status |
 |---|---|---|
 | **Storage management page** | | |
-| Page loads its data, creation date and the room quota switch shown | `packages/client/__tests__/ai-services-disabled.spec.ts:119` | E2E-CONFIRMED |
+| Page loads its data, creation date and the room quota switch shown | `packages/client/__tests__/ai-services-disabled.spec.ts:129` | E2E-CONFIRMED |
 | Active users, region on SaaS, used and total storage, sections diagram | `sm/index.js:79-90`; `sm/MainInfo.js:56-64`; `sm/StorageSpaceUsed.js:121-168`; `sm/sub-components/Diagram.js` | CODE-ONLY |
 | Recalculation started when never done, busy while the server runs it, page reloaded when it ends, error shown | `packages/client/src/store/__tests__/StorageManagement.test.ts:141, 163, 179` | UNIT-CONFIRMED |
 | Recalculate button busy and started by hand | `sm/sub-components/RecalculateButton.js:59-98` | CODE-ONLY |
@@ -47,7 +47,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Group actions; the quota dialog | `packages/client/src/store/contacts/HeaderMenuStore.ts:212-236`; `packages/client/src/components/dialogs/ChangeQuotaDialog/index.js:74-83` | CODE-ONLY |
 | Custom quota on the server | `server`, "Custom quota of an account" | SERVER-SPEC |
 | **Storage column of the Rooms list** | | |
-| Column, sort, quota filter | `packages/client/src/pages/Home/Section/Body/TableView/sub-components/RoomsRowData.js:216`; `packages/client/src/pages/Home/Section/Filter/index.js:1454-1456, 1635` | CODE-ONLY |
+| Column, sort, quota filter | `packages/client/src/pages/Home/Section/Body/DataTableView/columns/sections.ts:175-186`; `packages/client/src/pages/Home/Section/Filter/index.js:1454-1456, 1635` | CODE-ONLY |
 | **Limit bars** | | |
 | Who sees which bar, one at a time, closed for good | `bar/Bar.js:145-219, 264-345, 400-525` | CODE-ONLY |
 | Admin links to the tariff page or Storage management; others asked to contact an administrator | `bar/Bar.js:221-244`; `bar/QuotasBar.js:65-230` | CODE-ONLY |

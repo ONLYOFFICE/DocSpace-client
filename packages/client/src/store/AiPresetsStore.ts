@@ -274,6 +274,12 @@ class AiPresetsStore {
   pendingUseInChatKnowledge = false;
 
   /**
+   * "Create skill with AI" was chosen in a skill set and waits for
+   * SkillSetChatBridge to open the chat for it; `false` once it is open.
+   */
+  pendingCreateSkill = false;
+
+  /**
    * The skill sets "Use in chat" connected to the default agent's chat.
    * They are the chat's context rooms while no agent is picked (Shell's
    * `contextRoom`), so the chat keeps them when it mounts, until an agent is
@@ -449,6 +455,23 @@ class AiPresetsStore {
     this.pendingUseInChatDraft = null;
     this.pendingUseInChatKnowledge = false;
     return room ? { room, draft, knowledge } : null;
+  };
+
+  /**
+   * "Create skill with AI" in a skill set: the chat opens beside the room's
+   * list in a new conversation on the default agent, its composer already
+   * asking for a skill (see SkillSetChatBridge). The chat's model asks what
+   * the skill is for and saves it into the room with its `create_skill`
+   * tool, which the server offers in a skill set the user may create in.
+   */
+  requestCreateSkill = () => {
+    this.pendingCreateSkill = true;
+  };
+
+  consumeCreateSkill = (): boolean => {
+    const pending = this.pendingCreateSkill;
+    this.pendingCreateSkill = false;
+    return pending;
   };
 
   setChatSkillRooms = (rooms: AiChatPresetRoom[] | null) => {

@@ -39,23 +39,32 @@ import { getPrivateLinkPagePath, isPrivateLinkPage } from "./privateLinkPage";
 
 describe("Link of a private item", () => {
   it("is sent to the page of a visitor with its key", () => {
-    expect(getPrivateLinkPagePath("a/b+c")).toBe("/share/private?key=a%2Fb%2Bc");
+    expect(getPrivateLinkPagePath("a/b+c")).toBe("/share/encrypted?key=a%2Fb%2Bc");
   });
 
   it("keeps the folder the link names", () => {
-    expect(getPrivateLinkPagePath("k", 7)).toBe("/share/private?key=k&folder=7");
-    expect(getPrivateLinkPagePath("k", null)).toBe("/share/private?key=k");
+    expect(getPrivateLinkPagePath("k", 7)).toBe("/share/encrypted?key=k&folder=7");
+    expect(getPrivateLinkPagePath("k", null)).toBe("/share/encrypted?key=k");
   });
 });
 
 describe("The page of a visitor is one page with and without a closing slash", () => {
   it("Address with a closing slash", () => {
+    expect(isPrivateLinkPage("/share/encrypted")).toBe(true);
+    expect(isPrivateLinkPage("/share/encrypted/")).toBe(true);
+  });
+
+  it("Former address in another letter case", () => {
     expect(isPrivateLinkPage("/share/private")).toBe(true);
     expect(isPrivateLinkPage("/share/private/")).toBe(true);
+    expect(isPrivateLinkPage("/Share/Private")).toBe(false);
+    expect(isPrivateLinkPage("/share/Encrypted")).toBe(false);
   });
 
   it("Another path that begins the same", () => {
     expect(isPrivateLinkPage("/share/private-rooms")).toBe(false);
+    expect(isPrivateLinkPage("/share/encrypted-rooms")).toBe(false);
+    expect(isPrivateLinkPage("/share/encrypted/7")).toBe(false);
     expect(isPrivateLinkPage("/share/private/7")).toBe(false);
     expect(isPrivateLinkPage("/share/preview/9")).toBe(false);
   });

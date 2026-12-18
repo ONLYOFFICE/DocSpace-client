@@ -122,7 +122,7 @@ describe("FilesActionsStore — a private room opened from the list", () => {
       window as unknown as { DocSpace: { navigate: ReturnType<typeof vi.fn> } }
     ).DocSpace.navigate;
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate.mock.calls[0][0]).toMatch(/^\/private\/14\/filter\?/);
+    expect(navigate.mock.calls[0][0]).toMatch(/^\/encrypted\/14\/filter\?/);
   });
 });
 

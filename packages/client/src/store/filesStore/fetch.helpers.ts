@@ -872,9 +872,9 @@ export function fetchRoomsImpl(
           self.setFiles(EMPTY_ARRAY);
         });
 
-        // The agents' tiles read their summaries again with the list.
+        // The agents' cards read the portal's chat model again with the list.
         if (self.categoryType === CategoryType.AiHub)
-          self.aiProjectsStore?.refreshTileSummaries();
+          self.aiProjectsStore?.markAgentsListRead();
 
         // Spec: private-rooms/sidebar-section, "Info panel in the section".
         const isListShown =

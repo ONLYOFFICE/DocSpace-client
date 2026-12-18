@@ -5,7 +5,7 @@
 Defines how the web client manages web plugins on the Plugin SDK page of Developer Tools: the workspace plugins, the
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
-the main button, the sidebar, the profile, the info panel and the Home page, the files and events it handles, the
+the main button, the sidebar, the profile, the portal settings, the info panel and the Home page, the files and events it handles, the
 dialogs and selectors it opens, and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
@@ -151,7 +151,8 @@ a More submenu of the main button.
 A plugin SHALL add buttons and navigation items to the sidebars of the sections it names, open its page from an item
 or by its address, mark the open item, and SHALL NOT be reachable from a section it does not appear in or by an
 unknown item. Its widget SHALL sit above the navigation, one per sidebar by plugin name, and in a collapsed sidebar
-open from its icon.
+open from its icon. An item or widget that names no section SHALL appear in Files, Accounts and Settings, not in
+Developer Tools.
 
 #### Scenario: Unknown item
 
@@ -169,14 +170,54 @@ the Login tab.
 - **WHEN** a user opens the address of a plugin's profile tab
 - **THEN** the tab opens once the plugins have loaded
 
-### Requirement: Info panel tabs
+### Requirement: Portal settings tabs
 
-A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen.
+A plugin SHALL add tabs to the Customization, Security, Backup, Integration and AI sections of the portal settings,
+after the section's own tabs, each opening at its own address once plugins load; an address of a tab no plugin owns
+SHALL open the section's first tab. A tab's key SHALL NOT change the section's header, tab or access rules, and a
+personal plugin SHALL add no settings tab.
+
+#### Scenario: Key named like a portal tab
+
+- **WHEN** a user opens the address of a plugin's Security tab whose key holds the name of a portal tab
+- **THEN** the plugin's tab opens under the Security header
+
+#### Scenario: Unknown settings tab
+
+- **WHEN** a user opens a plugin tab address of Backup that no plugin owns
+- **THEN** the client opens the first tab of Backup
+
+#### Scenario: Member without settings access
+
+- **WHEN** a user who is neither the owner nor an administrator opens a plugin tab address of a settings section
+- **THEN** the client shows the 401 page
+
+### Requirement: Info panel tabs and widgets
+
+A plugin SHALL add info panel tabs for the items and file types it names, showing its content when the tab is chosen,
+and widgets under the title of such an item that scroll with its content, one under another by plugin name, on every
+tab of the portal or only on the portal tabs a widget names, and on no plugin tab. A widget SHALL NOT be shown where
+plugin tabs are not: for several items, in the Trash, for a room template, an agent or a private item.
 
 #### Scenario: Image tab
 
 - **WHEN** a user opens the info panel of a document
 - **THEN** a plugin tab meant for images is not shown
+
+#### Scenario: Widget for rooms
+
+- **WHEN** a user opens the info panel of a room and then of a file
+- **THEN** a plugin widget meant for rooms is shown under the room's title and not for the file
+
+#### Scenario: Widget for some tabs
+
+- **WHEN** a user switches from the Details tab to the History tab of an item whose plugin widget names only Details
+- **THEN** the widget is shown on Details and not on History
+
+#### Scenario: Widget on a plugin tab
+
+- **WHEN** a user switches from the Details tab to a plugin tab of an item a plugin widget is meant for
+- **THEN** the widget is shown on Details and not on the plugin tab, whichever plugin the tab and the widget come from
 
 ### Requirement: Files and events a plugin handles
 
@@ -190,14 +231,20 @@ the media it registers, and receive the portal events it listens to, such as fil
 
 ### Requirement: What a plugin can show
 
-A plugin SHALL be able to open dialogs and a create dialog, the base, file, room, group and user selectors, an
-embedded page that exchanges messages with the client, a floating progress of its operations, and toasts; to call the
-portal API; and to navigate the client and open the info panel.
+A plugin SHALL be able to open dialogs, a create dialog, base, file, room, group and user selectors, an embedded page
+exchanging messages with the client, a floating progress of its operations in Files, Settings and Developer Tools, and
+toasts; to call the portal API; and to navigate and open the info panel on a portal tab (Metadata included) or one of
+its own. Its file selector SHALL NOT offer the AI chat section unless the plugin asks for it.
 
 #### Scenario: Room selector
 
 - **WHEN** a plugin opens the room selector and the user picks a room and submits
 - **THEN** the plugin receives the room and the selector closes
+
+#### Scenario: AI chat in the file selector
+
+- **WHEN** a plugin opens the file selector without asking for the AI chat
+- **THEN** the AI chat section is not offered
 
 ### Requirement: Entries on the Home page
 
@@ -210,6 +257,17 @@ SHALL add nothing.
 - **WHEN** an administrator switches a plugin off
 - **THEN** its card and widget leave the Home page
 
+### Requirement: Entries in Developer Tools
+
+A plugin's navigation item that names Developer Tools SHALL appear in its sidebar after the portal's own tools, and
+with a Developer Tools card SHALL join the overview after the portal's own cards and open its page or run its own
+action; an item that does not name Developer Tools SHALL get no card there.
+
+#### Scenario: Card of an item outside Developer Tools
+
+- **WHEN** a plugin's navigation item has a Developer Tools card but names only Files
+- **THEN** the Developer Tools overview shows no card for it
+
 ### Requirement: Plugin samples on the Integration tab
 
 The Plugins tab of Integration SHALL link to the Plugin SDK page and to the SDK documentation, offer no upload, and
@@ -220,3 +278,73 @@ offered only for a sample whose homepage is an http or https address and open it
 
 - **WHEN** a user presses Go to repo on a sample plugin
 - **THEN** the sample's repository opens in a new tab
+
+### Requirement: Plugin themes
+
+A plugin with the `Theme` scope SHALL add interface themes, each drawn over the light or the dark theme with a
+palette of colours by role: while the plugin is offered to the user, the portal SHALL paint everything its base
+paints with the colour of a role with the palette's colour for it, except in a frame of the Embed SDK. Roles with no
+colour value SHALL keep the base; the accent SHALL stay with the colour scheme of Appearance.
+
+#### Scenario: Chosen plugin theme
+
+- **WHEN** a user whose account has the plugin theme `sepia-theme:sepia` opens the portal and the plugin offers it
+- **THEN** the portal shows the base theme with the theme's colours
+
+#### Scenario: Component colours
+
+- **WHEN** a ui-kit component declares its own colour variable with a palette colour of the base, such as the
+  sidebar of the dark theme
+- **THEN** the component shows the palette's colour for that role
+
+#### Scenario: Palette from the plugin settings
+
+- **WHEN** a plugin builds its theme palette from its settings and the portal gives it new settings through
+  `setAdminPluginSettingsValue`
+- **THEN** the portal reads the plugin's themes again and draws the chosen theme with the new palette, without a new
+  upload of the plugin
+
+#### Scenario: Status update
+
+- **WHEN** a plugin with the `Theme` scope returns `Actions.updateStatus`
+- **THEN** the portal reads its themes again
+
+#### Scenario: Colours of the theme object
+
+- **WHEN** a component takes a colour from the portal's theme object, such as the date column of the room list
+- **THEN** it shows the palette's colour for the role of that colour in the base
+
+#### Scenario: Embed SDK frame
+
+- **WHEN** a user whose account has a plugin theme opens the portal in a frame of the Embed SDK
+- **THEN** the frame shows the theme its host asks for, without the plugin theme
+
+#### Scenario: Accent
+
+- **WHEN** a plugin theme is drawn
+- **THEN** the accent stays the one of the portal's colour scheme
+
+#### Scenario: Invalid theme
+
+- **WHEN** a plugin theme has no key, no label or a base other than light and dark
+- **THEN** the portal does not offer it
+
+### Requirement: Plugin theme while plugins load
+
+While the account, the settings or the plugin list load, the portal SHALL draw the last applied colours of the chosen
+plugin theme; once the list has loaded without the theme, it SHALL draw the base theme.
+
+#### Scenario: Reload
+
+- **WHEN** a user with a plugin theme reloads the portal
+- **THEN** the theme's colours are drawn before the plugins have loaded
+
+#### Scenario: Sign out
+
+- **WHEN** a user with a plugin theme signs out
+- **THEN** the cached colours are deleted, so the next account on the browser does not get them while it loads
+
+#### Scenario: Plugin gone
+
+- **WHEN** the plugin of the chosen theme is turned off or removed
+- **THEN** the portal shows the base theme once the plugin list has loaded

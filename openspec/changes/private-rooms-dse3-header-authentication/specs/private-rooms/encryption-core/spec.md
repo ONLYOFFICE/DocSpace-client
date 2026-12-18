@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: DSE3 chunked file format
-The system SHALL store every encrypted file as a DSE3 container of version 2 or 3: a header (magic, version, suite, flags, chunk plaintext size, chunk count, 16-byte file nonce, optional encrypted name) followed by 1 MiB plaintext chunks, each encrypted with AES-256-GCM under a fresh random 12-byte IV and carrying its tag. The system SHALL read both versions, SHALL write version 2 until the Document Server contract names a release whose library reads version 3, and SHALL write version 3 from then on.
+The system SHALL store every encrypted file as a DSE3 container of version 2 or 3: a header (magic, version, suite, flags, chunk plaintext size, chunk count, 16-byte file nonce, optional encrypted name) followed by 1 MiB plaintext chunks, each encrypted with AES-256-GCM under a fresh random 12-byte IV and carrying its tag.
 
 #### Scenario: Chunk size
 - **WHEN** a 3 MiB file is encrypted
@@ -12,22 +12,6 @@ The system SHALL store every encrypted file as a DSE3 container of version 2 or 
 #### Scenario: Chunk IVs are unique
 - **WHEN** any two chunks of any files are compared
 - **THEN** their IVs differ, because each IV comes from the browser's cryptographic random source
-
-#### Scenario: New upload before the Document Server reads version 3
-- **WHEN** a file is encrypted for upload while no Document Server release that reads version 3 is named
-- **THEN** the header version byte is 2 and the Document Server's library of 2026-07-01 still opens the file
-
-#### Scenario: New upload once the Document Server reads version 3
-- **WHEN** a file is encrypted for upload after the portal switched to version 3
-- **THEN** the header version byte is 3
-
-#### Scenario: Version-2 container still opens
-- **WHEN** a container written before the change is downloaded
-- **THEN** it decrypts with the version-2 rules and its name is recovered
-
-#### Scenario: Unknown version
-- **WHEN** a container declares a version other than 2 or 3
-- **THEN** it is rejected before any decryption
 
 ### Requirement: Chunk authentication binds position and length
 The system SHALL bind the file nonce, total chunk count, chunk index and last-chunk flag into each chunk's associated data and, for version-3 containers, also the flags byte, the chunk plaintext size and the name length. The system SHALL reject a container whose chunks were reordered, replayed, removed, truncated or extended, or whose version-3 header fields were altered.
@@ -85,3 +69,24 @@ The system SHALL set the IS_FORM header flag when the plaintext is detected as a
 #### Scenario: Form flag cleared on a version-3 container
 - **WHEN** the IS_FORM flag is cleared on a stored version-3 container
 - **THEN** the server may list the file as a plain PDF, but the client refuses to decrypt it and reports an authentication error
+
+## ADDED Requirements
+
+### Requirement: DSE3 container version read and written
+The system SHALL read DSE3 containers of version 2 and of version 3, SHALL write version 2 until the Document Server contract names a release whose library reads version 3, and SHALL write version 3 from then on.
+
+#### Scenario: New upload before the Document Server reads version 3
+- **WHEN** a file is encrypted for upload while no Document Server release that reads version 3 is named
+- **THEN** the header version byte is 2 and the Document Server's library of 2026-07-01 still opens the file
+
+#### Scenario: New upload once the Document Server reads version 3
+- **WHEN** a file is encrypted for upload after the portal switched to version 3
+- **THEN** the header version byte is 3
+
+#### Scenario: Version-2 container still opens
+- **WHEN** a container written before the change is downloaded
+- **THEN** it decrypts with the version-2 rules and its name is recovered
+
+#### Scenario: Unknown version
+- **WHEN** a container declares a version other than 2 or 3
+- **THEN** it is rejected before any decryption

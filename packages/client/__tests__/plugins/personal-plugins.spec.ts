@@ -52,7 +52,11 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_SDK_URL = "/developer-tools/plugin-sdk";
 
@@ -149,7 +153,7 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
     await expect(page.locator(MEMBER_ROWS)).toHaveCount(3);
 
     const nameHeader = page
-      .getByTestId("table-header")
+      .getByTestId("data-table-header")
       .getByText("Name", { exact: true });
 
     await nameHeader.click();
@@ -192,9 +196,9 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
     await expect(weather.getByText("2.1.0")).toBeVisible();
     await expect(description).toHaveCount(0);
 
-    await page.getByTestId("table-settings-button").click();
-    await page.getByTestId("table_settings_Description").click();
-    await page.getByTestId("table_settings_Version").click();
+    await page.getByTestId("data-table-settings-button").click();
+    await page.getByTestId("data-table-settings-Description").click();
+    await page.getByTestId("data-table-settings-Version").click();
 
     await expect(description).toBeVisible();
     await expect(weather.getByText("2.1.0")).toHaveCount(0);

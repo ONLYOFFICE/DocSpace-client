@@ -87,17 +87,17 @@ const INTENTIONAL_DIFFERENCES: IntentionalDifference[] = [
       "Crypto path on mobile requires a manual smoke-test (stays pending).",
   },
   {
-    title: "Full key lifecycle (import/recover/rotate/reset/auto-lock) requires host-app /profile/keys-management",
+    title: "Full key lifecycle (import/recover/rotate/reset/auto-lock) requires host-app /profile/encryption",
     reference:
       "packages/client/src/pages/Profile/Section/Body/sub-components/keys-management",
     decidedOn: "2026-06-05",
     rationale:
       "The SDK is NOT self-sufficient for the full encryption key lifecycle. " +
       "Key import, recovery, rotation, and reset are intentionally kept in the " +
-      "host application at /profile/keys-management.  " +
+      "host application at /profile/encryption.  " +
       "Available WITHOUT the host app: key generation during room creation and " +
       "passphrase unlock via PassphraseModal.  " +
-      "Three SDK components navigate to /profile/keys-management via " +
+      "Three SDK components navigate to /profile/encryption via " +
       "window.open(_blank): GhostStateToastEffect.tsx:67 (ghost-state toast link), " +
       "DeviceSetupHintEffect.tsx:78 (device-setup hint link), and " +
       "EncryptionShell.tsx:68 (forgot-passphrase link in PassphraseModal).  " +

@@ -67,8 +67,15 @@ dashboard; an address shared by Rooms and Forms SHALL stay open while either is 
 
 ### Requirement: Before the list of applications arrives
 
-On a server installation an address of a switchable application SHALL wait for the list before it opens or leaves;
-the sidebar SHALL show the sections meanwhile. If the list fails to load, every application SHALL count as on.
+An address of an application the list decides SHALL wait for the list before it opens or leaves: every switchable
+application on a server installation, and the E2E rooms application on every installation. The sidebar SHALL show the
+sections meanwhile. If the list fails to load, every application SHALL count as on.
+
+#### Scenario: E2E rooms address on a portal that is not standalone
+
+- **WHEN** a user opens `/e2e-rooms` on a portal that is not standalone while the list marks the E2E rooms application
+  off
+- **THEN** the address waits for the list and the client navigates to the dashboard
 
 #### Scenario: List fails to load
 

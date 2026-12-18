@@ -37,6 +37,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getUser } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 
 import type { TError } from "@/types";
@@ -63,8 +64,14 @@ const EditorFor = ({ user }: { user: TUser }) => {
 };
 
 // The editor rendered on the server with no session: the cookie is gone.
-const SignedOutEditor = ({ error }: { error: TError }) => {
-  useError({ error });
+const SignedOutEditor = ({
+  error,
+  isSDK,
+}: {
+  error: TError;
+  isSDK?: boolean;
+}) => {
+  useError({ error, isSDK });
   return null;
 };
 
@@ -126,6 +133,48 @@ describe("the editor tab sent to the login page", () => {
     mount(<SignedOutEditor error={unauthorized} />);
 
     expect(sessionStorage.getItem("referenceUrl")).toBe(window.location.href);
+    expect(sessionStorage.getItem("loggedOutUserId")).toBeNull();
+  });
+
+  it("leaves an editor in an SDK frame where it is", () => {
+    mount(<SignedOutEditor error={unauthorized} isSDK />);
+
+    expect(open).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("referenceUrl")).toBeNull();
+  });
+});
+
+describe("the session running out in an SDK frame", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    unmount();
+    vi.useRealTimers();
+  });
+
+  it("reports the end instead of leaving for the login page", async () => {
+    vi.mocked(getUser).mockResolvedValue(undefined as unknown as TUser);
+    let isSessionEnded = false;
+
+    const SdkEditor = () => {
+      isSessionEnded = useSessionLifetime(
+        { id: owner.id, authCookieLifetime: 1 } as TUser,
+        true,
+      );
+      return null;
+    };
+
+    mount(<SdkEditor />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+
+    expect(isSessionEnded).toBe(true);
+    expect(sessionStorage.getItem("referenceUrl")).toBeNull();
     expect(sessionStorage.getItem("loggedOutUserId")).toBeNull();
   });
 });

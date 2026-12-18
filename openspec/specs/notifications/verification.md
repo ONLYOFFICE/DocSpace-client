@@ -22,11 +22,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Claim | Source | Status |
 |---|---|---|
 | **Notification channels** | | |
-| The tab with its channels; Telegram configured but not linked; linked with the username (screenshots) | `pr:190, 216, 273` | E2E-CONFIRMED |
+| The tab with its channels; Telegram configured but not linked; linked with the username (screenshots) | `pr:194, 220, 277` | E2E-CONFIRMED |
 | Not configured: settings link for an admin, `Notifications:AdminSetupRequired` for others; invalid address marked | `notif/sub-components/Channel.tsx:80-163` | CODE-ONLY |
 | Channels of the installation | `server`, "Delivery channels of the installation" | SERVER-SPEC |
 | **Linking Telegram** | | |
-| Connect dialog | `pr:242` | E2E-CONFIRMED |
+| Connect dialog | `pr:246` | E2E-CONFIRMED |
 | Link reported by the server event; disconnect after confirmation with its toast | `notif/NotificationsChannels.tsx:88-115`; `packages/client/src/components/dialogs/DisconnectAccountDialog/index.tsx` | CODE-ONLY |
 | The link on the server | `server`, "Telegram link of a profile" | SERVER-SPEC |
 | **Notification kinds** | | |
@@ -34,7 +34,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Kinds on the server | `server`, "Notification kinds a member can switch" | SERVER-SPEC |
 | **Muting a room** | | |
 | The menu entry runs the mute action; the room's mute flag follows | `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions.test.ts:193`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.actions.test.ts:53` | UNIT-CONFIRMED |
-| No mute entries for an admin who is not a member of an AI agent: the agent is not listed and its page is refused | `ai-projects-access.spec.ts:612` | E2E-CONFIRMED |
+| No mute entries for an admin who is not a member of an AI agent: the agent is not listed and its page is refused | `ai-projects-access.spec.ts:616` | E2E-CONFIRMED |
 | Offered by the room's security outside a public room; counter adjusted; toasts; muted badge unmutes | `packages/client/src/store/contextOptionsStore/folderModel.helpers.ts:133-153`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:143-188`; `packages/client/src/HOCs/withBadges.js:117-128` | CODE-ONLY |
 | Muted list on the server | `server`, "Muting single rooms" | SERVER-SPEC |
 | **New files badge** | | |

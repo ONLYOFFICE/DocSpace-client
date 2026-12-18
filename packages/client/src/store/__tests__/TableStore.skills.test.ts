@@ -30,8 +30,10 @@ describe("TableStore: skill sets", () => {
     expect(skillSets.isSkillSetsList).toBe(true);
     expect(agents.isSkillSetsList).toBe(false);
     expect(skillSets.tableStorageName).toContain("skillSetsTableColumns");
-    expect(skillSets.columnStorageName).toContain("skillSetsColumnsSize");
+    expect(skillSets.columnWidthsStorageName).toContain("skillSetsColumnsWidths");
+    expect(skillSets.tableScope).toBe("skillSets");
     expect(agents.tableStorageName).toContain("aiRoomsTableColumns");
+    expect(agents.columnWidthsStorageName).toContain("aiRoomsColumnsWidths");
   });
 
   it("lists an open skill set by its own columns", () => {
@@ -40,7 +42,7 @@ describe("TableStore: skill sets", () => {
     expect(open.isSkillSet).toBe(true);
     expect(open.isSkillSetsList).toBe(false);
     expect(open.tableStorageName).toContain("skillsTableColumns");
-    expect(open.columnInfoPanelStorageName).toContain("skillsColumnsSizeInfoPanel");
+    expect(open.columnWidthsStorageName).toContain("skillsColumnsWidths");
     expect(other.isSkillSet).toBe(false);
     expect(other.tableStorageName).toContain("filesTableColumns");
   });
@@ -60,7 +62,7 @@ describe("TableStore: skill sets", () => {
     expect(list.isKnowledgeBasesList).toBe(true);
     expect(list.isSkillSetsList).toBe(false);
     expect(list.tableStorageName).toContain("knowledgeBasesTableColumns");
-    expect(list.columnStorageName).toContain("knowledgeBasesColumnsSize");
+    expect(list.columnWidthsStorageName).toContain("knowledgeBasesColumnsWidths");
     list.setColumnEnable("OwnerKnowledgeBases");
     expect(list.ownerKnowledgeBasesColumnIsEnabled).toBe(false);
 
@@ -69,7 +71,7 @@ describe("TableStore: skill sets", () => {
     expect(open.isKnowledgeBasesList).toBe(false);
     expect(open.isSkillSet).toBe(false);
     expect(open.tableStorageName).toContain("knowledgeFilesTableColumns");
-    expect(open.columnInfoPanelStorageName).toContain("knowledgeFilesColumnsSizeInfoPanel");
+    expect(open.columnWidthsStorageName).toContain("knowledgeFilesColumnsWidths");
     open.setColumnEnable("SizeKnowledgeFile");
     expect(open.sizeKnowledgeFileColumnIsEnabled).toBe(false);
     expect(open.createdKnowledgeFileColumnIsEnabled).toBe(true);

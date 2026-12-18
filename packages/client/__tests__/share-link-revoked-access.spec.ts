@@ -35,7 +35,8 @@
 
 import type { Page } from "@playwright/test";
 import { ShareAccessRights } from "@docspace/shared/enums";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -51,6 +52,9 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { createLinksRouteHandler } from "@docspace/shared/__mocks__/handlers/share/link";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const SCREENSHOT_DIR = "share-link-revoked-access";
 

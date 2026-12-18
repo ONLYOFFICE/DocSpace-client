@@ -48,11 +48,16 @@ export const usePluginModuleItems = (): ModuleItem[] => {
   const { articleNavigationItemsList, dispatchMessage } =
     useStore("pluginStore");
   const { user } = useStore("userStore");
+  const { limitedAccessDevToolsForUsers } = useStore("settingsStore");
 
   return (articleNavigationItemsList ?? []).flatMap(({ key, value }) => {
     const { dashboardCard, label, icon, appears, pluginName } = value;
 
-    const section = getPluginCardSection(appears, user);
+    const section = getPluginCardSection(
+      appears,
+      user,
+      limitedAccessDevToolsForUsers,
+    );
 
     if (!dashboardCard || !section) return [];
 

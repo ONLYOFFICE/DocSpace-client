@@ -125,6 +125,7 @@ export const getPluginImageUrl = (
 
 export type TPluginRowNote = {
   kind: "load" | "init" | "shadowed" | "notLoaded";
+  title: string;
   text: string;
 };
 
@@ -135,16 +136,32 @@ export const getPluginRowNote = (
   const { loadError, initError } = row.plugin ?? {};
 
   if (loadError)
-    return { kind: "load", text: getPluginErrorText(t, loadError) };
+    return {
+      kind: "load",
+      title: t("WebPlugins:PluginLoadFailed"),
+      text: getPluginErrorText(t, loadError),
+    };
 
   if (initError)
-    return { kind: "init", text: getPluginErrorText(t, initError) };
+    return {
+      kind: "init",
+      title: t("WebPlugins:PluginInitFailed"),
+      text: getPluginErrorText(t, initError),
+    };
 
   if (row.shadowedBy)
-    return { kind: "shadowed", text: getShadowedNote(t, row.shadowedBy) };
+    return {
+      kind: "shadowed",
+      title: t("WebPlugins:PluginNotInUse"),
+      text: getShadowedNote(t, row.shadowedBy),
+    };
 
   if (row.isNotLoaded)
-    return { kind: "notLoaded", text: t("WebPlugins:PersonalPluginNotLoaded") };
+    return {
+      kind: "notLoaded",
+      title: t("WebPlugins:PluginNotLoaded"),
+      text: t("WebPlugins:PersonalPluginNotLoaded"),
+    };
 
   return null;
 };

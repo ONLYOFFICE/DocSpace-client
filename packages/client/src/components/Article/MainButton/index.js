@@ -107,7 +107,7 @@ const ArticleMainButtonContent = (props) => {
     selectFileFormRoomDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
-    setGenerateSkillDialogVisible,
+    requestCreateSkill,
     isCreateSkillWithAIAvailable,
     isCreateSkillAvailable,
     isCreateMarkdownAvailable,
@@ -302,9 +302,9 @@ const ArticleMainButtonContent = (props) => {
     setSelectFileKnowledgeRoomDialogVisible(true);
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
-  const onShowGenerateSkillDialog = React.useCallback(() => {
-    setGenerateSkillDialogVisible(true);
-  }, [setGenerateSkillDialogVisible]);
+  const onCreateSkillWithAI = React.useCallback(() => {
+    requestCreateSkill();
+  }, [requestCreateSkill]);
 
   const onUploadFolderClick = React.useCallback(() => {
     inputFolderElement.current.click();
@@ -614,7 +614,7 @@ const ArticleMainButtonContent = (props) => {
         className: "main-button_drop-down",
         icon: AIReactSvgUrl,
         label: t("Common:CreateSkillWithAI"),
-        onClick: onShowGenerateSkillDialog,
+        onClick: onCreateSkillWithAI,
         key: "create-skill-with-ai",
       };
       const sourceUploadActions =
@@ -726,7 +726,7 @@ const ArticleMainButtonContent = (props) => {
     onShowSelectFileDialog,
     onShowFormRoomSelectFileDialog,
     onShowKnowledgeRoomSelectFileDialog,
-    onShowGenerateSkillDialog,
+    onCreateSkillWithAI,
     isCreateSkillWithAIAvailable,
     isCreateSkillAvailable,
     isCreateMarkdownAvailable,
@@ -920,6 +920,7 @@ export default inject(
     peopleStore,
     filesSettingsStore,
     contextOptionsStore,
+    aiPresetsStore,
   }) => {
     const { showArticleLoader } = clientLoadingStore;
     const {
@@ -944,7 +945,6 @@ export default inject(
       selectFileFormRoomDialogVisible,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
     } = dialogsStore;
 
     const {
@@ -1043,7 +1043,7 @@ export default inject(
       selectFileFormRoomDialogVisible,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
-      setGenerateSkillDialogVisible,
+      requestCreateSkill: aiPresetsStore.requestCreateSkill,
       isCreateSkillWithAIAvailable:
         contextOptionsStore.isCreateSkillWithAIAvailable,
       isCreateSkillAvailable: contextOptionsStore.isCreateSkillAvailable,

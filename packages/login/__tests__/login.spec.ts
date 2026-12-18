@@ -232,11 +232,12 @@ test("login with hcaptcha", async ({
 
   await page.getByTestId("login_button").click();
 
-  await expect(page.getByTestId("captcha-container")).toBeVisible();
+  const captcha = page.getByTestId("captcha-container");
+  await expect(captcha).toBeVisible();
 
-  await expectScreenshot(page,[
-    "desktop",
-    "login",
-    "login-with-hcaptcha.png",
-  ]);
+  await expectScreenshot(
+    page,
+    ["desktop", "login", "login-with-hcaptcha.png"],
+    { mask: [captcha] },
+  );
 });

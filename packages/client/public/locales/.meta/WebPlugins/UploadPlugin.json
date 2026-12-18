@@ -3,7 +3,7 @@
   "content": "Upload plugin",
   "content_en_sha1_hash": "06438ab19b8e320309ca535bddfe45c0dc3aa622",
   "created_at": "2026-12-01T13:53:57.601Z",
-  "updated_at": "2026-12-02T16:00:45.640Z",
+  "updated_at": "2026-12-07T07:47:33.773Z",
   "comment": {
     "text": "Label of the button that opens the file picker for a plugin ZIP package on the Plugin SDK page, and the title of the Upload plugin dialog. Verb phrase, imperative; keep it short.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx",
-      "line_number": 453,
+      "line_number": 473,
       "context": "}}\n />\n </Text>\n ) : (\n <Button\n label={t(\"UploadPlugin\")}\n size={ButtonSize.small}\n primary\n onClick={pickFile}\n testId=\"upload_plugin_button\"\n />",
       "module": "/packages/client"
     },

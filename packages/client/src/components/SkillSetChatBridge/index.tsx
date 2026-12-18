@@ -35,6 +35,7 @@
 
 import React from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "react-i18next";
 
 import {
   useAiChatStore,
@@ -50,13 +51,24 @@ import { useStore } from "SRC_DIR/store/useStore";
  * nothing else. A set also becomes the chat's context room (Shell's
  * `contextRoom`), so the chat keeps it connected when it mounts.
  *
+ * It also fulfils "Create skill with AI" of a skill set, recorded by
+ * `aiPresetsStore.requestCreateSkill`, the way "Create with AI" of the
+ * Plugin SDK page works: the chat opens beside the room's list in a new
+ * conversation on the default agent whose composer already asks for a
+ * skill. The chat's model then asks what the skill is to do and saves it
+ * into the room with its `create_skill` tool, which the server offers in a
+ * skill set the user may create files in; the file reaches the list through
+ * the socket.
+ *
  * The chat stores are reachable only inside `AiAgentProviders`, which a
- * MobX store cannot call into, so the row records the request and this
- * component, mounted once inside them, performs it.
+ * MobX store cannot call into, so the row or the menu records the request
+ * and this component, mounted once inside them, performs it.
  */
 const SkillSetChatBridgeComponent = () => {
   const aiPresetsStore = useStore("aiPresetsStore");
   const pending = aiPresetsStore.pendingUseInChat;
+  const pendingCreateSkill = aiPresetsStore.pendingCreateSkill;
+  const { t } = useTranslation(["Common"]);
 
   const aiChatStore = useAiChatStore();
   const setCurrentPage = useAiChatStores().useRouter((s) => s.setCurrentPage);
@@ -84,6 +96,35 @@ const SkillSetChatBridgeComponent = () => {
     // The chat may have been left on its history or settings.
     setCurrentPage("chat");
   }, [pending, aiPresetsStore, aiChatStore, setCurrentPage]);
+
+  React.useEffect(() => {
+    if (!pendingCreateSkill) return;
+    // Read-and-clear, so the same request is not performed twice.
+    if (!aiPresetsStore.consumeCreateSkill()) return;
+
+    // The default agent with nothing connected, as "Use in chat" resets it:
+    // the room the skill goes into is the one the chat is beside.
+    aiPresetsStore.cancelApply();
+    aiPresetsStore.setActivePreset(null);
+    aiPresetsStore.setChatSkillRooms(null);
+    // `openPreset` lays the panel out anew at its default width. Here it
+    // opens beside a list the user is working in, so the width they gave
+    // the panel is theirs to keep.
+    const { panelWidth } = aiChatStore;
+    aiChatStore.openPreset({
+      profileId: null,
+      profileName: null,
+      contextRooms: [],
+      knowledgeRooms: [],
+      draft: t("Common:CreateSkillWithAIPrompt"),
+    });
+    aiChatStore.setPanelWidth(panelWidth);
+    // Beside the list, whatever size the chat was left at: the new skill
+    // appears there.
+    aiChatStore.setFullscreen(false);
+    // The chat may have been left on its history or settings.
+    setCurrentPage("chat");
+  }, [pendingCreateSkill, aiPresetsStore, aiChatStore, setCurrentPage, t]);
 
   return null;
 };

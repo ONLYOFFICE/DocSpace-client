@@ -38,7 +38,11 @@ import {
   TypeSettings,
   filesSettingsHandler,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Emulates the "white screen after background throttling / lost
 // connection" bug for the Vite-built client app: dropped bundle requests

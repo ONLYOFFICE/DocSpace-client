@@ -147,8 +147,7 @@ export const expectScreenshot = async (
   name: string | string[],
   options?: PageAssertionsToHaveScreenshotOptions,
 ) => {
-  // Add delay to ensure fonts are fully rendered on slower machines
-  await page.waitForTimeout(500);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expectAlignedList(page);
   await expect(page).toHaveScreenshot(name, options);
 };
@@ -163,7 +162,8 @@ export const expectElementScreenshot = async (
   name: string | string[],
   options?: Omit<PageAssertionsToHaveScreenshotOptions, "clip" | "fullPage">,
 ) => {
-  // Add delay to ensure fonts are fully rendered on slower machines
-  await locator.page().waitForTimeout(500);
+  await locator
+    .page()
+    .evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(locator).toHaveScreenshot(name, options);
 };

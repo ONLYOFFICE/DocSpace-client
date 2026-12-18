@@ -51,7 +51,7 @@ const useFilesSettings = () => {
       setSettings(res);
     };
 
-    initSettings();
+    initSettings().catch(console.error);
   }, []);
 
   return {

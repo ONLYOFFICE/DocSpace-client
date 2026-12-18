@@ -76,7 +76,6 @@ const PluginsList = ({ rows, ...props }: PluginsListProps) => {
       {(context) =>
         viewAs === "table" ? (
           <TableView
-            sectionWidth={context.sectionWidth!}
             isFileDragOver={!!context.isFileDragOver}
             rows={sortedRows}
             currentUserId={user?.id}

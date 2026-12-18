@@ -3,7 +3,7 @@
   "content": "Key locked",
   "content_en_sha1_hash": "38059810ce22318a4481cc79942c0bc0c9d6fd43",
   "created_at": "2026-11-17T11:37:53.232Z",
-  "updated_at": "2026-12-02T16:00:45.457Z",
+  "updated_at": "2026-12-07T07:47:33.739Z",
   "comment": {
     "text": "Label of the small button in the header of a private room, next to the room menu, showing that the user's encryption key is locked on this device; pressing it asks for the passphrase. A short state label (adjective or participle), not a command.",
     "is_auto": true,
@@ -19,8 +19,8 @@
     },
     {
       "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
-      "line_number": 396,
-      "context": "{keyState ? (\n <span data-testid=\"key_lock_state\">\n <Badge\n label={\n keyState === \"locked\"\n ? t(\"Common:KeyLocked\")\n : t(\"Common:KeyUnlocked\")\n }\n backgroundColor={KEY_STATUS_BADGE_COLORS[keyState].background}\n color={KEY_STATUS_BADGE_COLORS[keyState].text}\n maxWidth=\"none\"",
+      "line_number": 405,
+      "context": "{keyState ? (\n <span data-testid=\"key_lock_state\">\n <Badge\n label={\n keyState === \"locked\"\n ? t(\"Common:KeyLocked\")\n : t(\"Common:KeyUnlocked\")\n }\n backgroundColor={getKeyStatusBadgeBackground(keyState, isBase)}\n maxWidth=\"none\"\n />",
       "module": "/packages/client"
     }
   ],

@@ -35,6 +35,7 @@
 
 import { suspendPortalHandler } from "./suspend";
 import { continuePortalHandler } from "./continue";
+import { unblockPortalHandler } from "./unblock";
 import { deletePortalHandler } from "./delete";
 import { restoreProgressHandler } from "./restoreProgress";
 import { tariffHandler, TARIFF_DUE_DATE_EXPIRED } from "./tariff";
@@ -52,6 +53,7 @@ import { portalInfoHandler, portalUsersCountHandler } from "./portalInfo";
 export {
   suspendPortalHandler,
   continuePortalHandler,
+  unblockPortalHandler,
   deletePortalHandler,
   restoreProgressHandler,
   tariffHandler,
@@ -74,6 +76,7 @@ export {
 export const portalHandlers = (port: string) => [
   suspendPortalHandler(port),
   continuePortalHandler(port),
+  unblockPortalHandler(port),
   deletePortalHandler(port),
   restoreProgressHandler(port),
   tariffHandler(port),

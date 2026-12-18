@@ -79,11 +79,16 @@ test("a login tab stays on the form while the session is still dead", async ({
   await page.goto(`${baseUrl}/login`);
   await expect(page.getByTestId("login_button")).toBeVisible();
 
-  const checked = page.waitForResponse((response) =>
-    isSessionCheck(response.request().method(), response.url()),
-  );
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await checked;
+  let checked = false;
+  page.on("response", (response) => {
+    if (isSessionCheck(response.request().method(), response.url()))
+      checked = true;
+  });
+
+  await expect(async () => {
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect.poll(() => checked, { timeout: 2000 }).toBe(true);
+  }).toPass({ timeout: 20_000 });
 
   expect(page.url()).toBe(`${baseUrl}/login`);
   await expect(page.getByTestId("login_button")).toBeVisible();

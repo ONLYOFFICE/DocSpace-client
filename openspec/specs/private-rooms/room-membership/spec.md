@@ -71,7 +71,7 @@ The system SHALL navigate into a newly created private room immediately after cr
 
 #### Scenario: Creation succeeds
 - **WHEN** a private room is created successfully
-- **THEN** the current view becomes the root folder of the new room at `/private/{roomId}/filter`, with the Private item highlighted
+- **THEN** the current view becomes the root folder of the new room at `/encrypted/{roomId}/filter`, with the Private item highlighted
 
 ### Requirement: Room type and privacy are immutable
 The system SHALL NOT allow the room type or the private flag to be changed after creation; the edit dialog SHALL show the type selector disabled and SHALL NOT send the private flag on update.
@@ -340,19 +340,19 @@ The system SHALL keep archiving, quota, tags, logo and cover for a private room 
 - **THEN** the room returns to the Private section list
 
 ### Requirement: AI and plugin actions withheld
-The system SHALL NOT offer AI actions or plugin actions for a private room, its folders or its files, neither in the context menu nor as plugin tabs of the info panel.
+The system SHALL NOT offer AI actions or plugin actions for a private room, its folders or its files, neither in the context menu nor as plugin tabs or plugin widgets of the info panel.
 
 #### Scenario: Context menu in a private room
 - **WHEN** any item inside a private room is right-clicked
 - **THEN** ask-ai and plugin entries are absent
 
 #### Scenario: Info panel of a private item
-- **WHEN** a plugin that adds an info-panel tab is enabled and the info panel shows a private room, a folder inside one or an encrypted file
-- **THEN** the plugin tab MUST NOT be shown
+- **WHEN** a plugin that adds an info-panel tab or an info-panel widget is enabled and the info panel shows a private room, a folder inside one or an encrypted file
+- **THEN** neither the plugin tab nor the plugin widget MUST be shown
 
 #### Scenario: Info panel of an item outside private rooms
 - **WHEN** the same plugin is enabled and the info panel shows a room, folder or file outside private rooms that meets the plugin's own conditions
-- **THEN** the plugin tab is shown
+- **THEN** the plugin tab and the plugin widget are shown
 
 ### Requirement: Backfill re-wraps every member
 The system SHALL let a room manager run a backfill sweep, once per room and page session and after each invitation, that reads from the server which current members lack an entry on which encrypted files of the room and wraps exactly those files for those members, with a verified key and other than the manager. When that read fails the sweep SHALL fall back to re-wrapping every encrypted file for every such member.
@@ -515,17 +515,6 @@ The system SHALL NOT make a group or a guest a member of a private room in this 
 #### Scenario: Guest tries to store a key
 - **WHEN** a guest submits an encryption key pair
 - **THEN** the server refuses it with 403 and stores nothing
-
-### Requirement: Leave dialog closes after a refused leave of a private room
-The system SHALL close the leave dialog when the server refuses with 403 the leave of a private room, since confirming again cannot succeed. After any other failure of a leave the dialog SHALL stay open, with its buttons enabled, so the user can try again.
-
-#### Scenario: Leave refused
-- **WHEN** a member confirms leaving a private room and the server answers 403
-- **THEN** the dialog closes
-
-#### Scenario: Leave fails for another reason
-- **WHEN** a member confirms leaving a room and the request fails without a 403
-- **THEN** the failure is shown and the dialog stays open with its buttons enabled
 
 ### Requirement: Pending access is read from the server
 The system SHALL read the room's missing file keys from the server whenever the members list of a private room loads for a user who may change its access, and SHALL show the listed members as pending access (Common:EncryptedAccessPending) for the listed files and no other member of the room, so the state survives a reload and reaches other devices. What this device records between two loads SHALL hold until the next one.
@@ -968,3 +957,78 @@ The system SHALL tell the administrator, when a reassignment of a user's data en
 #### Scenario: Every private room moved
 - **WHEN** the reassignment ends and its progress names no room, with an empty list or with none
 - **THEN** the message of success is shown as before
+
+### Requirement: A failed leave keeps the leave dialog open
+The system SHALL show the failure and keep the leave dialog open, with its buttons enabled, when the leave of a room fails, whatever the status of the answer, so the user can try again or cancel.
+
+#### Scenario: Leave fails
+- **WHEN** a member confirms leaving a private room and the request fails
+- **THEN** the failure is shown and the dialog stays open with its buttons enabled
+
+#### Scenario: Leave succeeds
+- **WHEN** a member confirms leaving a private room and the request succeeds
+- **THEN** the dialog closes
+
+### Requirement: A member without a key is marked in the members list
+The system SHALL mark with Common:NoKey, in the members list of a private room, each member who is a user and for whom the room's key list holds no key, with Common:NoEncryptionKeyMarkHint as the description of the mark. The mark SHALL be a text, not colour alone. The system SHALL NOT mark anybody before the key list has arrived, or when its read fails, and SHALL NOT mark a group or a link.
+
+#### Scenario: Member who reset the key
+- **WHEN** a member of a private room has reset the key and created no new one, and another member opens the members list
+- **THEN** the row of that member carries Common:NoKey
+
+#### Scenario: Member with a key
+- **WHEN** the key list holds a key of a member
+- **THEN** the row carries no mark
+
+#### Scenario: Key list not read
+- **WHEN** the read of the room's key list fails or has not arrived
+- **THEN** no row is marked and no error is shown
+
+#### Scenario: Room that is not private
+- **WHEN** the members list of a room that is not private is shown
+- **THEN** no mark is shown and no key list is read
+
+#### Scenario: Member invited while the list is open
+- **WHEN** a member who holds a key is invited into the private room while its members list is open
+- **THEN** the key list is read again and the row of the new member carries no mark
+
+### Requirement: The header button of a private room follows the portal's setting of links
+The system SHALL NOT show the header button that copies the link of a room (Files:ShareRoom) for a private room while the portal setting for external links of private rooms is off, and SHALL follow a change of the setting without a reload.
+
+#### Scenario: Portal forbids the links
+- **WHEN** the owner opens a private room that has a link while the portal setting is off
+- **THEN** the header shows no Files:ShareRoom button
+
+#### Scenario: Portal allows the links
+- **WHEN** the setting is on and the owner opens a private room that has a link
+- **THEN** the button is shown and copies the link as before
+
+#### Scenario: Setting turned off while the room is open
+- **WHEN** an administrator turns the setting off while the room is open
+- **THEN** the button disappears without a reload
+
+### Requirement: The password switch of a link that must have a password is disabled
+The system SHALL show the password switch of the link panel turned on and disabled for a new link of a private room or of a folder inside one, which cannot be made without a password, and SHALL NOT draw it as a control that answers a click.
+
+#### Scenario: New link of a private room
+- **WHEN** a room manager opens the panel of a new link of a private room
+- **THEN** the password switch is on and disabled, and a click on it changes nothing
+
+#### Scenario: New link of an encrypted file
+- **WHEN** a room manager opens the panel of a new link of an encrypted file
+- **THEN** the password switch can be turned on and off
+
+### Requirement: The search list of the invite panel marks a person without a key
+The system SHALL show Common:NoKey next to a person who has no registered encryption key in the list the search field of the invite panel of a private room opens, decided by the same route as the mark of the people list. It SHALL show no mark before the answer arrives or when the request fails, and the person SHALL stay selectable.
+
+#### Scenario: Person without a key found
+- **WHEN** the inviter types a name in the search field of the invite panel of a private room and a person without a key is listed
+- **THEN** the row of that person carries Common:NoKey
+
+#### Scenario: Request fails
+- **WHEN** the request for the keys of the listed people fails
+- **THEN** no row is marked and a person can still be selected
+
+#### Scenario: Room that is not private
+- **WHEN** the search list opens for a room that is not private
+- **THEN** no mark is shown and no key is read

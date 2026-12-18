@@ -46,6 +46,8 @@ import styles from "./EditSkillDialog.module.scss";
 type MarkdownToolbarProps = {
   isDisabled: boolean;
   onAction: (action: TMarkdownAction) => void;
+  /** The "Markdown supported" note at the end; the expanded editor shows it in its footer instead. */
+  withNote?: boolean;
 };
 
 const icon = (children: React.ReactNode) => (
@@ -88,7 +90,11 @@ const ICONS: Record<TMarkdownAction, React.ReactNode> = {
 };
 
 /** The formatting buttons over a skill's instructions, and the note that they are Markdown. */
-const MarkdownToolbar = ({ isDisabled, onAction }: MarkdownToolbarProps) => {
+const MarkdownToolbar = ({
+  isDisabled,
+  onAction,
+  withNote = true,
+}: MarkdownToolbarProps) => {
   const { t } = useTranslation(["Common"]);
 
   const actions: { action: TMarkdownAction; label: string }[] = [
@@ -119,9 +125,11 @@ const MarkdownToolbar = ({ isDisabled, onAction }: MarkdownToolbarProps) => {
           {ICONS[action]}
         </button>
       ))}
-      <Text fontSize="11px" lineHeight="16px" className={styles.toolbarNote}>
-        {t("Common:MarkdownSupported")}
-      </Text>
+      {withNote ? (
+        <Text fontSize="11px" lineHeight="16px" className={styles.toolbarNote}>
+          {t("Common:MarkdownSupported")}
+        </Text>
+      ) : null}
     </div>
   );
 };

@@ -78,6 +78,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       onClose={onCancel}
       displayType={ModalDialogType.modal}
       zIndex={zIndex}
+      autoMaxHeight
     >
       <ModalDialog.Header>{title}</ModalDialog.Header>
       <ModalDialog.Body>

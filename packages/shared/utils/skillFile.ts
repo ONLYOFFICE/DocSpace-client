@@ -61,7 +61,8 @@ export type TSkillFile = {
   extra?: string;
 };
 
-const NAME_CHAR = /[\p{L}\p{N}]/u;
+// The characters `SkillFrontmatter.NameRegex` of the Files service takes.
+const NAME_CHAR = /[\p{Ll}\p{Lo}\p{Nd}]/u;
 
 /** Lower-cased, every run of other characters folded into one hyphen, as the AI service names a skill. */
 export const toSkillName = (title: string): string => {
@@ -73,6 +74,28 @@ export const toSkillName = (title: string): string => {
     name += next;
   }
   return name.replace(/-+$/, "");
+};
+
+// `SkillFrontmatter.NameRegex` of the Files service.
+const VALID_NAME = /^[\p{Ll}\p{Lo}\p{Nd}]+(?:-[\p{Ll}\p{Lo}\p{Nd}]+)*$/u;
+
+/** Whether the Files service takes the name: letters, digits and single hyphens between them, within the limit. */
+export const isValidSkillName = (name: string): boolean =>
+  name.length <= SKILL_NAME_MAX_LENGTH && VALID_NAME.test(name);
+
+/**
+ * A name no skill of the set carries: `name` itself, else `name-2`, `name-3`
+ * and so on, the name cut so the number fits. The Files service refuses a
+ * second skill of one name in a set, and the AI service numbers a taken
+ * name the same way when it creates a skill.
+ */
+export const freeSkillName = (name: string, taken: readonly string[]): string => {
+  if (!name || !taken.includes(name)) return name;
+  for (let n = 2; ; n += 1) {
+    const suffix = `-${n}`;
+    const candidate = name.slice(0, SKILL_NAME_MAX_LENGTH - suffix.length).replace(/-+$/, "") + suffix;
+    if (!taken.includes(candidate)) return candidate;
+  }
 };
 
 /** The name a skill file is called by when its frontmatter is not at hand: its title without the extension. */
@@ -135,6 +158,19 @@ const unquote = (value: string): string => {
   return trimmed;
 };
 
+/**
+ * A value without the YAML comment after it: `pdf-tools # the command`. In a
+ * plain value a `#` after a space starts a comment; after a quoted value
+ * anything that follows the closing quote is one.
+ */
+const stripComment = (value: string): string => {
+  const trimmed = value.trim();
+  const quoted = /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*')\s+#.*$/.exec(trimmed);
+  if (quoted) return quoted[1];
+  if (trimmed.startsWith('"') || trimmed.startsWith("'")) return trimmed;
+  return trimmed.replace(/(^|\s+)#.*$/, "");
+};
+
 /** A key at the start of a frontmatter line: `name:`, `allowed-tools:`. */
 const KEY_LINE = /^([A-Za-z_][\w-]*)[ \t]*:(.*)$/;
 
@@ -164,8 +200,11 @@ const readValue = (inline: string, continuation: string[]): string => {
       .trim();
   }
   if (block) return lines.filter(Boolean).join(" ").trim();
-  if (!lines.some(Boolean)) return unquote(head);
-  return unquote([head, ...lines].filter(Boolean).join(" "));
+  if (!lines.some(Boolean)) return unquote(stripComment(head));
+  // A quoted value may run over the lines with a `#` inside: left as it is.
+  const isQuoted = head.startsWith('"') || head.startsWith("'");
+  const parts = isQuoted ? [head, ...lines] : [head, ...lines].map(stripComment);
+  return unquote(parts.filter(Boolean).join(" "));
 };
 
 /**

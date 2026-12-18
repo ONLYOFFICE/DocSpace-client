@@ -51,6 +51,7 @@ import ErrorBoundary from "../components/ErrorBoundaryWrapper";
 import ProtectedAppRoute from "../components/ProtectedAppRoute";
 import PrivateRoomsSectionRoute from "../components/PrivateRoomsSectionRoute";
 import E2eRoomsRedirect from "../components/PrivateRoomsSectionRoute/E2eRoomsRedirect";
+import FormerAddressRedirect from "../components/PrivateRoomsSectionRoute/FormerAddressRedirect";
 import AiRoomsRoute from "../components/AiRoomsRoute";
 
 import { profileClientRoutes, generalClientRoutes } from "./general";
@@ -406,7 +407,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private",
+            path: "encrypted",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -416,7 +417,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/filter",
+            path: "encrypted/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -426,7 +427,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/archived",
+            path: "encrypted/archived",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -436,7 +437,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/archived/filter",
+            path: "encrypted/archived/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -446,7 +447,7 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/:room",
+            path: "encrypted/:room",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
@@ -456,13 +457,20 @@ const ClientRoutes = [
             ),
           },
           {
-            path: "private/:room/filter",
+            path: "encrypted/:room/filter",
             element: (
               <PrivateRoute>
                 <PrivateRoomsSectionRoute>
                   <ViewComponent />
                 </PrivateRoomsSectionRoute>
               </PrivateRoute>
+            ),
+          },
+          {
+            // Spec: private-rooms/sidebar-section, "Former section addresses lead to the section for one release"
+            path: "private/*",
+            element: (
+              <FormerAddressRedirect from="/private" to="/encrypted" />
             ),
           },
           // The AI sections, gated by the portal's AI switch rather than by an
@@ -820,7 +828,7 @@ const ClientRoutes = [
   },
   {
     // Spec: private-rooms/file-operations, "A visitor opens an external link without an account"
-    path: "/share/private",
+    path: "/share/encrypted",
     caseSensitive: true,
     async lazy() {
       const { PrivateLinkPage } = await componentLoader(
@@ -837,6 +845,14 @@ const ClientRoutes = [
 
       return { Component };
     },
+  },
+  {
+    // Spec: private-rooms/encryption-core, "The former address of the visitor's page leads to it for one release"
+    path: "/share/private",
+    caseSensitive: true,
+    element: (
+      <FormerAddressRedirect from="/share/private" to="/share/encrypted" />
+    ),
   },
   {
     path: "/rooms/share",

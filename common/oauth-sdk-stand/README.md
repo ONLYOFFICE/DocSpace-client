@@ -14,7 +14,7 @@ Bearer token alone.
 
 ## Requirements
 
-- Node.js >= 24
+- Node.js >= 26
 - The portal running locally via `pnpm start` (the `sdk` app is required for
   personal / forms / selectors and is not part of `start:lite`)
 - Portal and stand both reachable on the `localhost` host (see step 4 below —

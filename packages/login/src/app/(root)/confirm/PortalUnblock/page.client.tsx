@@ -54,11 +54,6 @@ const UnblockPortalForm = () => {
 
   const [isUnblocking, setIsUnblocking] = useState(false);
   const [isUnblocked, setIsUnblocked] = useState(false);
-  const [linkError, setLinkError] = useState<Error | null>(null);
-
-  // Thrown from render, so that a link the server refuses ends on the same
-  // page as one ConfirmRoute finds invalid up front.
-  if (linkError) throw linkError;
 
   const onUnblockClick = async () => {
     if (isUnblocking) return;
@@ -78,8 +73,9 @@ const UnblockPortalForm = () => {
 
       // 401: the link was mailed for an earlier block, or the portal is no
       // longer blocked - unblocked from another tab or by support meanwhile.
+      // It ends on the same page as a link the confirm layout finds invalid.
       if (status === 401) {
-        setLinkError(new Error(t("Common:InvalidLink")));
+        window.location.href = "/login/error/link-invalid";
         return;
       }
 

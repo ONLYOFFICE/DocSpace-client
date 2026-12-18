@@ -201,7 +201,7 @@ export const useOptions = (
     setQuotaWarningDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
-    setGenerateSkillDialogVisible,
+    requestCreateSkill,
     inviteUser: inviteRootUser,
     setTemplateAccessSettingsVisible,
 
@@ -449,8 +449,8 @@ export const useOptions = (
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
   const createSkillWithAI = useCallback(() => {
-    setGenerateSkillDialogVisible?.(true);
-  }, [setGenerateSkillDialogVisible]);
+    requestCreateSkill?.();
+  }, [requestCreateSkill]);
 
   const onCreate = useCallback(
     (extension: ExtensionType, withoutDialog?: boolean) => {

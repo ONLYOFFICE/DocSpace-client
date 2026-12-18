@@ -178,7 +178,9 @@ const nextConfig = {
       );
     }
 
-    config.devtool = isProduction ? "source-map" : false; // TODO: replace to "eval-cheap-module-source-map" if you want to debug in a browser;
+    const isE2E = !!process.env.E2E_TEST;
+
+    config.devtool = isProduction && !isE2E ? "source-map" : false; // TODO: replace to "eval-cheap-module-source-map" if you want to debug in a browser;
 
     if (isProduction) {
       config.optimization = {
@@ -223,7 +225,7 @@ const nextConfig = {
             },
           },
         },
-        minimize: true,
+        minimize: !isE2E,
         minimizer: [
           new CssMinimizerPlugin({
             minimizerOptions: {

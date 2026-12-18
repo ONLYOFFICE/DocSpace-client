@@ -40,7 +40,8 @@ import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   createPortalInvitationLink,
   deletePortalInvitationLink,
@@ -49,6 +50,9 @@ import {
   updatePortalInvitationLink,
 } from "@docspace/shared/__mocks__/handlers/files/invite";
 import { EmployeeType } from "@docspace/shared/enums";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Invite", () => {
   test.beforeEach(({ mockRequest }) => {

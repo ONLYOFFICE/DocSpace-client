@@ -3,7 +3,7 @@
   "content": "The recovery phrase is incorrect. Check the words and their order.",
   "content_en_sha1_hash": "1dcecc7c9b93530f8163825376c07b5c7d877c25",
   "created_at": "2026-11-17T08:59:52.310Z",
-  "updated_at": "2026-11-27T15:01:40.032Z",
+  "updated_at": "2026-12-07T07:47:33.843Z",
   "comment": {
     "text": "Error under the recovery phrase field of the Recover key dialog when every typed word is a recovery word but the 24 words together are not a valid phrase or do not open the user's key; it asks the user to check the words and the order they are in. Do not name any word-list standard or other cryptographic term.",
     "is_auto": true,
@@ -25,7 +25,7 @@
     },
     {
       "file_path": "/packages/shared/dialogs/key-recovery/useRecoverKeyFlow.tsx",
-      "line_number": 136,
+      "line_number": 137,
       "context": "if (e instanceof InvalidRecoveryPhraseError) continue;\n throw e;\n }\n }\n if (!unlocked) {\n setError(t(\"Common:InvalidRecoveryPhrase\"));\n return;\n }\n setKeyPair(unlocked.kp);\n setTargetKeyId(unlocked.id);\n setMnemonic(input);",
       "module": "/packages/shared"
     },

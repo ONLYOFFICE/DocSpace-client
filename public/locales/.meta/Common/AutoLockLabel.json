@@ -3,7 +3,7 @@
   "content": "Lock automatically",
   "content_en_sha1_hash": "2e930b859672b5812ba12bd2c2ff6767cc16819a",
   "created_at": "2026-12-02T09:59:58.269Z",
-  "updated_at": "2026-12-02T16:00:44.487Z",
+  "updated_at": "2026-12-07T07:47:33.617Z",
   "comment": {
     "text": "Label of the first setting in the Key lock group of the Keys management tab of the profile, beside a list of 5, 15 and 30 minutes: the encryption key locks by itself after that time without activity. Short label, verb phrase, no period.",
     "is_auto": true,
@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/components/AutoLockSetting/AutoLockSetting.tsx",
       "line_number": 105,
-      "context": "return (\n <div className={styles.container} role=\"group\" aria-labelledby={labelId}>\n <div className={styles.label}>\n <Text id={labelId} fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:AutoLockLabel\")}\n </Text>\n </div>\n {hint}\n <ComboBox\n className={styles.select}",
+      "context": "return (\n <div className={styles.container} role=\"group\" aria-labelledby={labelId}>\n <div className={styles.label}>\n <Text id={labelId} fontSize=\"13px\" fontWeight={600} lineHeight=\"20px\">\n {t(\"Common:AutoLockLabel\")}\n </Text>\n </div>\n {hint}\n <ComboBox\n className={styles.select}",
       "module": "/packages/client"
     }
   ],

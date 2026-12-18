@@ -667,7 +667,7 @@ const REVEAL_CLASS = "tour-reveal-hidden-control";
 
 /**
  * Spotlight a control a row only shows while the pointer is over it — ui-kit's
- * table row keeps the "share" button at `display: none` outside `:hover`, and
+ * DataTable keeps the "share" button at `display: none` outside `:hover`, and
  * `:hover` cannot be simulated from script. The step marks the control instead,
  * and the paired CSS rule reveals it for as long as the step is up.
  */

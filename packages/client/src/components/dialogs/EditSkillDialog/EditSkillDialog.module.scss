@@ -70,6 +70,40 @@
   }
 }
 
+// The instructions over the whole dialog: the header names them and the
+// skill, the collapse button stands where the cross was, and the footer
+// sets the Markdown note against Done.
+.dialogExpanded {
+  :global(.modal-footer) {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @include mixins.mobile {
+    :global(.modal-footer) > * {
+      flex: none;
+    }
+  }
+}
+
+.headerNote {
+  margin-inline-start: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.collapseButton {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+// Expanded, the instructions are all the form shows: the other fields stay
+// mounted, out of sight, so nothing typed in them is lost.
+.bodyExpanded > .field:not(.fieldFill) {
+  display: none;
+}
+
 // The form takes the dialog's whole body, in the modal of a new, an edited
 // or a generated skill, so the instructions get the height the other
 // fields leave and scroll inside their editor. The dialog body is the
@@ -84,15 +118,16 @@
   gap: 16px;
   box-sizing: border-box;
   padding-block: 20px 16px;
-  overflow-y: auto;
+  overflow: hidden auto;
 }
 
 // The editor's box and the editor in it fill the field, never lower than
-// 300px; the text scrolls in the editor, and a dialog too short for that
-// scrolls as a whole.
+// 160px; the text scrolls in the editor, which gives up its height before
+// the dialog scrolls as a whole - only one too short for that floor does,
+// so a laptop-high window never shows a second scrollbar.
 .editorFill {
   flex: 1 1 0;
-  min-height: 300px;
+  min-height: 160px;
 
   > div {
     height: 100%;
@@ -108,7 +143,8 @@
 }
 
 // The instructions: all the height that is left, never less than the
-// editor's own minimum under its label and toolbar.
+// editor's floor under its label and toolbar - a box that shrank past it
+// would leave the editor hanging out under it.
 .fieldFill {
   flex: 1 1 0;
 }
@@ -130,15 +166,31 @@
 
 // The toolbar and the editor under it are one bordered box.
 .instructions {
+  position: relative;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   min-width: 0;
 
-  > div:last-child {
+  > .editorFill {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }
+}
+
+// Expands the instructions over the dialog, from the editor's lower corner.
+.expandButton {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 16px;
+  z-index: 1;
+}
+
+// The text wraps short of the expand button's column, so the button never
+// covers a line. CodeMirror's own theme sets the content's padding, hence
+// the editor's class in the selector.
+.editorWithExpand :global(.cm-editor .cm-content) {
+  padding-inline-end: 40px;
 }
 
 .toolbar {

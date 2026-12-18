@@ -97,6 +97,9 @@ class TargetUserStore {
     if (!res.theme && this.userStore?.user?.theme)
       res.theme = this.userStore.user.theme;
 
+    if (!res.pluginTheme && this.userStore?.user?.pluginTheme)
+      res.pluginTheme = this.userStore.user.pluginTheme;
+
     this.userStore?.setUser(res);
 
     return Promise.resolve(res);
@@ -119,6 +122,9 @@ class TargetUserStore {
 
     if (!res.theme && this.userStore?.user?.theme)
       res.theme = this.userStore.user.theme;
+
+    if (!res.pluginTheme && this.userStore?.user?.pluginTheme)
+      res.pluginTheme = this.userStore.user.pluginTheme;
 
     if (!res.hasPersonalFolder && this.userStore?.user?.hasPersonalFolder)
       res.hasPersonalFolder = this.userStore.user.hasPersonalFolder;

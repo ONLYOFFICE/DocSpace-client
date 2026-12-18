@@ -566,9 +566,9 @@ describe("FilesActionsStore - the section does not decide transfers", () => {
 
   afterEach(() => window.history.pushState({}, "", "/"));
 
-  it("Private room opened under Rooms: files dragged out are decrypted as under /private", () => {
+  it("Private room opened under Rooms: files dragged out are decrypted as under /encrypted", () => {
     const underRooms = dragOutUnder("/rooms/shared/50/filter");
-    const underPrivate = dragOutUnder("/private/50/filter");
+    const underPrivate = dragOutUnder("/encrypted/50/filter");
 
     expect(underRooms).toEqual([
       [[file], 5, expect.objectContaining({ deleteSourceOnSuccess: true })],

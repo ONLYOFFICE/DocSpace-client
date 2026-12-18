@@ -254,11 +254,19 @@ The system SHALL let the user re-seal their key under a new passphrase after pro
 - **THEN** the page that made the change unlocks with the new passphrase and refuses the old one, without a reload
 
 ### Requirement: Recover with the recovery phrase
-The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase.
+The system SHALL let the user restore access on this device by entering the 24-word phrase (Common:UseRecoveryPhrase) and then set a new passphrase; success is confirmed with Common:RecoveryPhraseRestored. A wrong phrase SHALL report Common:InvalidRecoveryPhrase. Once the key is sealed under the new passphrase the system SHALL remove the remembered record of this device, as a passphrase change does.
 
 #### Scenario: Recovery
 - **WHEN** the user enters the correct phrase and a new passphrase
 - **THEN** the identity is unlocked and sealed under the new passphrase
+
+#### Scenario: Recovery on a remembered device
+- **WHEN** the user recovers with the phrase on a device that is remembered
+- **THEN** the remembered record is removed from this device, and after the key is locked the next encrypted operation asks for the new passphrase or a passkey
+
+#### Scenario: Recovery that fails to store the key
+- **WHEN** the server refuses the key sealed under the new passphrase
+- **THEN** the remembered record is kept
 
 ### Requirement: Delete a key
 The system SHALL delete a registered key only after a warning (Common:DeleteKeyWarning) that lists the private rooms in which the user holds file access entries, all of which become unreadable without the user's only key, followed by passphrase confirmation, confirming with Common:EncryptionKeyDeleted. The confirm action SHALL wait for the list; when the rooms cannot be listed, the warning is shown without it.
@@ -643,15 +651,15 @@ The system SHALL show on the backup and restore settings pages, while private ro
 - **THEN** no private-rooms notice is shown
 
 ### Requirement: Keys management tab follows the Private section
-The system SHALL show the Keys management tab (Common:KeysManagement) in the profile, and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
+The system SHALL show the Keys management tab in the profile, titled Common:KeysManagement ("Encryption"), and serve its routes, while the Private section is available or while the user holds an encryption key, and never to a guest. A user who holds a key SHALL keep the tab while the E2E rooms app is off, so they can still unlock, export, change and reset their key.
 
 #### Scenario: Section available
 - **WHEN** a user opens their profile while the Private section is available
-- **THEN** the Keys management tab is shown and `/profile/keys-management` opens it
+- **THEN** the Keys management tab is shown and `/profile/encryption` opens it
 
 #### Scenario: App off, no key
 - **WHEN** a user without an encryption key opens their profile on a portal where the E2E rooms app is off
-- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+- **THEN** no Keys management tab is shown and `/profile/encryption` does not resolve to the page
 
 #### Scenario: App off, key held
 - **WHEN** a user who holds an encryption key opens their profile on a portal where the E2E rooms app is off
@@ -659,7 +667,7 @@ The system SHALL show the Keys management tab (Common:KeysManagement) in the pro
 
 #### Scenario: Guest
 - **WHEN** a guest opens their profile, with the Private section available, or with a key that an account made a guest by an earlier server still holds
-- **THEN** no Keys management tab is shown and `/profile/keys-management` does not resolve to the page
+- **THEN** no Keys management tab is shown and `/profile/encryption` does not resolve to the page
 
 #### Scenario: User turned into a guest
 - **WHEN** a user who held an encryption key is turned into a guest and opens their profile
@@ -1072,11 +1080,11 @@ The system SHALL show in the header of a private room, and of a folder inside on
 - **THEN** no indicator is shown
 
 ### Requirement: Key state indicator leads to the key actions
-The system SHALL open from the indicator of an unlocked key a popover with the state, the auto-lock setting, Common:LockNow and a link to Keys management. The auto-lock setting SHALL offer the same presets as Keys management and a pick SHALL apply at once in both places. Activating the indicator of a locked key SHALL raise the unlock dialog. The indicator SHALL be operable from the keyboard.
+The system SHALL open from the indicator of an unlocked key a popover with the state, the auto-lock setting, Common:LockNow and a link to Keys management named Common:OpenKeysManagement. The auto-lock setting SHALL offer the same presets as Keys management and a pick SHALL apply at once in both places. Activating the indicator of a locked key SHALL raise the unlock dialog. The indicator SHALL be operable from the keyboard.
 
 #### Scenario: Popover of an unlocked key
 - **WHEN** the user activates the indicator while the key is unlocked
-- **THEN** a popover shows Common:KeyUnlocked, the auto-lock setting with Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, Common:LockNow and a link to Keys management
+- **THEN** a popover shows Common:KeyUnlocked, the auto-lock setting with Common:AutoLock5m, Common:AutoLock15m and Common:AutoLock30m, Common:LockNow and the link Common:OpenKeysManagement to Keys management
 
 #### Scenario: Preset picked in the popover
 - **WHEN** the user picks 5 minutes in the popover
@@ -1508,3 +1516,14 @@ The system SHALL show the Common:NoKey badge and the badge of the key state Comm
 #### Scenario: Key unlocked
 - **WHEN** a user with an unlocked key opens the keys management page
 - **THEN** the Common:KeyUnlocked badge has the text colour of the portal's badges on the green of the portal
+
+### Requirement: The former address of the encryption tab leads to it for one release
+In version 4.1 the system SHALL replace `/profile/keys-management` with `/profile/encryption`, keeping the query and the part after `#`, and SHALL then decide it like the tab's own address. The release after 4.1 SHALL NOT serve this replacement.
+
+#### Scenario: Bookmark from before the change
+- **WHEN** a user who sees the Keys management tab opens `/profile/keys-management`
+- **THEN** the address is replaced with `/profile/encryption` and the tab opens
+
+#### Scenario: Former address without the tab
+- **WHEN** a guest opens `/profile/keys-management`
+- **THEN** the address is replaced with `/profile/encryption`, which does not resolve to the page

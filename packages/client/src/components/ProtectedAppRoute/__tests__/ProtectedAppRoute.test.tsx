@@ -67,7 +67,7 @@ const renderRoute = (props: Partial<Props> = {}) =>
       isAppsLoaded
       isAppsLoadFailed={false}
       ensureAppsLoaded={vi.fn()}
-      canManageApps
+      isDecidedByList={() => true}
       isGuest={false}
       isPrivateRoomsSectionAvailable={false}
       isFrameOptInSettled
@@ -97,9 +97,20 @@ describe("ProtectedAppRoute", () => {
   });
 
   it("does not wait for the list in SaaS", () => {
-    renderRoute({ isAppsLoaded: false, canManageApps: false });
+    renderRoute({ isAppsLoaded: false, isDecidedByList: () => false });
 
     expect(screen.getByTestId("section")).toBeInTheDocument();
+  });
+
+  it("waits for the list in SaaS for the E2E rooms app", () => {
+    renderRoute({
+      appId: "e2e-rooms",
+      isAppsLoaded: false,
+      isDecidedByList: (id: string) => id === "e2e-rooms",
+    });
+
+    expect(screen.queryByTestId("section")).toBeNull();
+    expect(screen.queryByTestId("redirect")).toBeNull();
   });
 
   it("redirects to the dashboard when the app is switched off", () => {

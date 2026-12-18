@@ -44,6 +44,7 @@ import {
   TABLE_PEOPLE_COLUMNS,
 } from "SRC_DIR/helpers/constants";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
+import { removeOldColumnSizes } from "SRC_DIR/components/DataTable/removeOldColumnSizes";
 
 import type PeopleStore from "./contacts/PeopleStore";
 import type IndexingStore from "./IndexingStore";
@@ -75,52 +76,129 @@ const TABLE_AI_ROOMS_COLUMNS = `aiRoomsTableColumns_ver-${TableVersions.AiRooms}
 // The Skill sets list: the rooms of one type by the number of their skills,
 // without tags. Kept apart from the other lists of the AI section.
 const TABLE_SKILL_SETS_COLUMNS = `skillSetsTableColumns_ver-${TableVersions.SkillSets}`;
-const COLUMNS_SKILL_SETS_SIZE = `skillSetsColumnsSize_ver-${TableVersions.SkillSets}`;
-const COLUMNS_SKILL_SETS_SIZE_INFO_PANEL = `skillSetsColumnsSizeInfoPanel_ver-${TableVersions.SkillSets}`;
 // The Knowledge bases list: the rooms of one type, without type or tags.
 const TABLE_KNOWLEDGE_BASES_COLUMNS = `knowledgeBasesTableColumns_ver-${TableVersions.KnowledgeBases}`;
-const COLUMNS_KNOWLEDGE_BASES_SIZE = `knowledgeBasesColumnsSize_ver-${TableVersions.KnowledgeBases}`;
-const COLUMNS_KNOWLEDGE_BASES_SIZE_INFO_PANEL = `knowledgeBasesColumnsSizeInfoPanel_ver-${TableVersions.KnowledgeBases}`;
 // An open knowledge base lists its files by size, who added them and when.
 const TABLE_KNOWLEDGE_FILES_COLUMNS = `knowledgeFilesTableColumns_ver-${TableVersions.KnowledgeFiles}`;
-const COLUMNS_KNOWLEDGE_FILES_SIZE = `knowledgeFilesColumnsSize_ver-${TableVersions.KnowledgeFiles}`;
-const COLUMNS_KNOWLEDGE_FILES_SIZE_INFO_PANEL = `knowledgeFilesColumnsSizeInfoPanel_ver-${TableVersions.KnowledgeFiles}`;
 // An open skill set lists skills, not files: its own columns and sizes.
 const TABLE_SKILLS_COLUMNS = `skillsTableColumns_ver-${TableVersions.Skills}`;
 const TABLE_SHARED_WITH_ME_COLUMNS = `sharedWithMeTableColumns_ver-${TableVersions.SharedWithMe}`;
 const TABLE_IN_SHARED_FOLDER_COLUMNS = `inSharedFolderTableColumns_ver-${TableVersions.InSharedFolder}`;
 
-const COLUMNS_SIZE = `filesColumnsSize_ver-${TableVersions.Files}`;
-const COLUMNS_ROOMS_SIZE = `roomsColumnsSize_ver-${TableVersions.Rooms}`;
-const COLUMNS_TRASH_SIZE = `trashColumnsSize_ver-${TableVersions.Trash}`;
-const COLUMNS_RECENT_SIZE = `recentColumnsSize_ver-${TableVersions.Recent}`;
-const COLUMNS_FAVORITES_SIZE = `favoritesColumnsSize_ver-${TableVersions.Favorites}`;
-const COLUMNS_VDR_INDEXING_SIZE = `vdrIndexingColumnsSize_ver-${TableVersions.Rooms}`;
-const COLUMNS_PEOPLE_SIZE = `peopleColumnsSize_ver-${TableVersions.People}`;
-const COLUMNS_GUESTS_SIZE = `guestsColumnsSize_ver-${TableVersions.Guests}`;
-const COLUMNS_GROUPS_SIZE = `groupsColumnsSize_ver-${TableVersions.Groups}`;
-const COLUMNS_INSIDE_GROUPS_SIZE = `insideGroupColumnsSize_ver-${TableVersions.InsideGroup}`;
-const COLUMNS_TEMPLATES_ROOM_SIZE = `templatesRoomsColumnsSize_ver-${TableVersions.Rooms}`;
-const COLUMNS_AI_ROOMS_SIZE = `aiRoomsColumnsSize_ver-${TableVersions.AiRooms}`;
-const COLUMNS_SKILLS_SIZE = `skillsColumnsSize_ver-${TableVersions.Skills}`;
-const COLUMNS_SHARED_WITH_ME_SIZE = `sharedWithMeColumnsSize_ver-${TableVersions.SharedWithMe}`;
-const COLUMNS_IN_SHARED_FOLDER_SIZE = `inSharedFolderColumnsSize_ver-${TableVersions.InSharedFolder}`;
+// Column widths of the ui-kit DataTable: shares of the table, one record per
+// section and no separate info-panel record. The record carries its own format
+// version, so this one only changes if the key itself has to.
+const COLUMN_WIDTHS_VERSION = "1";
 
-const COLUMNS_SIZE_INFO_PANEL = `filesColumnsSizeInfoPanel_ver-${TableVersions.Files}`;
-const COLUMNS_ROOMS_SIZE_INFO_PANEL = `roomsColumnsSizeInfoPanel_ver-${TableVersions.Rooms}`;
-const COLUMNS_TRASH_SIZE_INFO_PANEL = `trashColumnsSizeInfoPanel_ver-${TableVersions.Trash}`;
-const COLUMNS_RECENT_SIZE_INFO_PANEL = `recentColumnsSizeInfoPanel_ver-${TableVersions.Recent}`;
-const COLUMNS_FAVORITES_SIZE_INFO_PANEL = `favoritesColumnsSizeInfoPanel_ver-${TableVersions.Favorites}`;
-const COLUMNS_VDR_INDEXING_SIZE_INFO_PANEL = `vdrIndexingColumnsSizeInfoPanel_ver-${TableVersions.Rooms}`;
-const COLUMNS_PEOPLE_INFO_PANEL_SIZE = `infoPanelPeopleColumnsSize_ver-${TableVersions.People}`;
-const COLUMNS_GUESTS_INFO_PANEL_SIZE = `infoPanelGuestsColumnsSize_ver-${TableVersions.Guests}`;
-const COLUMNS_GROUPS_INFO_PANEL_SIZE = `infoPanelGuestsColumnsSize_ver-${TableVersions.Groups}`;
-const COLUMNS_INSIDE_GROUPS_INFO_PANEL_SIZE = `infoPanelInsideGroupPeopleColumnsSize_ver-${TableVersions.InsideGroup}`;
-const COLUMNS_TEMPLATES_ROOM_SIZE_INFO_PANEL = `templatesRoomsColumnsSizeInfoPanel_ver-${TableVersions.Rooms}`;
-const COLUMNS_AI_ROOMS_SIZE_INFO_PANEL = `aiRoomsColumnsSizeInfoPanel_ver-${TableVersions.AiRooms}`;
-const COLUMNS_SKILLS_SIZE_INFO_PANEL = `skillsColumnsSizeInfoPanel_ver-${TableVersions.Skills}`;
-const COLUMNS_SHARED_WITH_ME_INFO_PANEL_SIZE = `infoPanelSharedWithMeColumnsSize_ver-${TableVersions.SharedWithMe}`;
-const COLUMNS_IN_SHARED_FOLDER_INFO_PANEL_SIZE = `infoPanelInSharedColumnsSize_ver-${TableVersions.InSharedFolder}`;
+/**
+ * The table a section draws. Every storage key of a section is derived from
+ * this one value, so the columns a table shows and the widths it reads can
+ * never come from two different sections.
+ */
+export type TTableScope =
+  | "templates"
+  | "knowledgeBases"
+  | "skillSets"
+  | "aiRooms"
+  | "rooms"
+  | "people"
+  | "guests"
+  | "groups"
+  | "insideGroup"
+  | "trash"
+  | "recent"
+  | "favorites"
+  | "sharedWithMe"
+  | "inSharedFolder"
+  | "knowledgeFiles"
+  | "skills"
+  | "vdrIndexing"
+  | "files";
+
+type TTableStorageKeys = {
+  /** Visible columns, comma-separated. */
+  columns: string;
+  /** Column widths of the DataTable. */
+  widths: string;
+};
+
+const widthsKey = (section: string) =>
+  `${section}ColumnsWidths_ver-${COLUMN_WIDTHS_VERSION}`;
+
+const TABLE_STORAGE_KEYS: Record<TTableScope, TTableStorageKeys> = {
+  templates: {
+    columns: TABLE_TEMPLATES_ROOM_COLUMNS,
+    widths: widthsKey("templatesRooms"),
+  },
+  knowledgeBases: {
+    columns: TABLE_KNOWLEDGE_BASES_COLUMNS,
+    widths: widthsKey("knowledgeBases"),
+  },
+  skillSets: {
+    columns: TABLE_SKILL_SETS_COLUMNS,
+    widths: widthsKey("skillSets"),
+  },
+  aiRooms: {
+    columns: TABLE_AI_ROOMS_COLUMNS,
+    widths: widthsKey("aiRooms"),
+  },
+  rooms: {
+    columns: TABLE_ROOMS_COLUMNS,
+    widths: widthsKey("rooms"),
+  },
+  people: {
+    columns: TABLE_PEOPLE_COLUMNS,
+    widths: widthsKey("people"),
+  },
+  guests: {
+    columns: TABLE_GUESTS_COLUMNS,
+    widths: widthsKey("guests"),
+  },
+  groups: {
+    columns: TABLE_GROUPS_COLUMNS,
+    widths: widthsKey("groups"),
+  },
+  insideGroup: {
+    columns: TABLE_INSIDE_GROUP_COLUMNS,
+    widths: widthsKey("insideGroup"),
+  },
+  trash: {
+    columns: TABLE_TRASH_COLUMNS,
+    widths: widthsKey("trash"),
+  },
+  recent: {
+    columns: TABLE_RECENT_COLUMNS,
+    widths: widthsKey("recent"),
+  },
+  favorites: {
+    columns: TABLE_FAVORITES_COLUMNS,
+    widths: widthsKey("favorites"),
+  },
+  sharedWithMe: {
+    columns: TABLE_SHARED_WITH_ME_COLUMNS,
+    widths: widthsKey("sharedWithMe"),
+  },
+  inSharedFolder: {
+    columns: TABLE_IN_SHARED_FOLDER_COLUMNS,
+    widths: widthsKey("inSharedFolder"),
+  },
+  knowledgeFiles: {
+    columns: TABLE_KNOWLEDGE_FILES_COLUMNS,
+    widths: widthsKey("knowledgeFiles"),
+  },
+  skills: {
+    columns: TABLE_SKILLS_COLUMNS,
+    widths: widthsKey("skills"),
+  },
+  vdrIndexing: {
+    columns: TABLE_VDR_INDEXING_COLUMNS,
+    widths: widthsKey("vdrIndexing"),
+  },
+  files: {
+    columns: TABLE_COLUMNS,
+    widths: widthsKey("files"),
+  },
+};
 
 class TableStore {
   authStore: AuthStore;
@@ -142,8 +220,6 @@ class TableStore {
   // declared deps above).
   declare indexingStore: IndexingStore;
 
-  roomColumnNameIsEnabled = true; // always true
-
   roomColumnTypeIsEnabled = false;
 
   roomColumnTagsIsEnabled = true;
@@ -153,8 +229,6 @@ class TableStore {
   roomColumnActivityIsEnabled = true;
 
   roomQuotaColumnIsEnable = false;
-
-  nameColumnIsEnabled = true; // always true
 
   authorColumnIsEnabled = false;
 
@@ -240,8 +314,6 @@ class TableStore {
 
   aiSpendingInsideGroupColumnIsEnabled = false;
 
-  indexVDRColumnIsEnabled = true; // always true
-
   authorVDRColumnIsEnabled = true;
 
   modifiedVDRColumnIsEnabled = true;
@@ -317,6 +389,8 @@ class TableStore {
     this.indexingStore = indexingStore;
     this.selectedFolderStore = selectedFolderStore;
     this.peopleStore = peopleStore;
+
+    removeOldColumnSizes();
   }
 
   setRoomColumnType = (enable: boolean) => {
@@ -618,7 +692,6 @@ class TableStore {
   };
 
   setColumnsEnable = (frameTableColumns: string | null) => {
-    const { contactsTab } = this.peopleStore.usersStore;
     const storageColumns = getPersistedString(this.tableStorageName);
     const splitColumns = storageColumns
       ? storageColumns.split(",")
@@ -626,39 +699,12 @@ class TableStore {
         ? frameTableColumns.split(",")
         : null;
 
-    if (splitColumns) {
-      const {
-        isRoomsFolder,
-        isArchiveFolder,
-        isTrashFolder,
-        isTemplatesFolder,
-        isPersonalReadOnly,
-        isRecentFolder,
-        isFavoritesFolder,
-        isSharedWithMeFolder,
-        isInSharedFolder,
-        isFormsFolder,
-        isAiSectionFolder,
-      } = this.treeFoldersStore;
+    if (!splitColumns) return;
 
-      const contactsView = getContactsView();
+    const scope = this.tableScope;
 
-      const isContactsPeople = !contactsTab
-        ? contactsView === "people"
-        : contactsTab === "people";
-      const isContactsGuests = !contactsTab
-        ? contactsView === "guests"
-        : contactsTab === "guests";
-      const isContactsGroups = !contactsTab
-        ? contactsView === "groups"
-        : contactsTab === "groups";
-      const isContactsInsideGroup = !contactsTab
-        ? contactsView === "inside_group"
-        : contactsTab === "inside_group";
-
-      const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
-
-      if (isTemplatesFolder) {
+    switch (scope) {
+      case "templates":
         this.setTypeTemplatesColumn(splitColumns.includes("TypeTemplates"));
         this.setTemplateRoomColumnTags(splitColumns.includes("TagsTemplates"));
         this.setOwnerTemplatesColumn(splitColumns.includes("OwnerTemplates"));
@@ -668,15 +714,14 @@ class TableStore {
         this.setTemplateRoomColumnQuota(
           splitColumns.includes("StorageTemplates"),
         );
-
         return;
-      }
 
-      if (isSharedWithMeFolder || isInSharedFolder) {
+      case "sharedWithMe":
+      case "inSharedFolder": {
         const isPublicPage = this.treeFoldersStore.publicRoomStore.isPublicRoom;
 
         this.setSharedByShareWithMeColumn(
-          !isInSharedFolder &&
+          scope === "sharedWithMe" &&
             !isPublicPage &&
             splitColumns.includes("SharedByShareWithMe"),
         );
@@ -692,11 +737,10 @@ class TableStore {
         );
         this.setSizeShareWithMeColumn(splitColumns.includes("SizeShareWithMe"));
         this.setTypeShareWithMeColumn(splitColumns.includes("TypeShareWithMe"));
-
         return;
       }
 
-      if (this.isSkillSetsList) {
+      case "skillSets":
         this.setSkillsSkillSetsColumn(splitColumns.includes("SkillsSkillSets"));
         this.setUsedBySkillSetsColumn(splitColumns.includes("UsedBySkillSets"));
         this.setOwnerSkillSetsColumn(splitColumns.includes("OwnerSkillSets"));
@@ -707,9 +751,8 @@ class TableStore {
           splitColumns.includes("StorageSkillSets"),
         );
         return;
-      }
 
-      if (this.isKnowledgeBasesList) {
+      case "knowledgeBases":
         this.setUsedByKnowledgeBasesColumn(
           splitColumns.includes("UsedByKnowledgeBases"),
         );
@@ -723,41 +766,36 @@ class TableStore {
           splitColumns.includes("StorageKnowledgeBases"),
         );
         return;
-      }
 
-      if (isRooms) {
+      case "rooms":
+      case "aiRooms":
         this.setRoomColumnType(splitColumns.includes("Type"));
         this.setRoomColumnTags(splitColumns.includes("Tags"));
         this.setRoomColumnOwner(splitColumns.includes("Owner"));
         this.setRoomColumnActivity(splitColumns.includes("Activity"));
         this.setRoomColumnQuota(splitColumns.includes("Storage"));
         return;
-      }
 
-      if (isContactsGroups) {
+      case "groups":
         this.setGroupsColumnPeople(splitColumns.includes("People"));
         this.setGroupsColumnManager(splitColumns.includes("Head of Group"));
         return;
-      }
 
-      if (isContactsPeople) {
+      case "people":
         this.setPeopleColumnType(splitColumns.includes("Type"));
         this.setPeopleColumnEmail(splitColumns.includes("Mail"));
         this.setPeopleColumnGroup(splitColumns.includes("Department"));
         this.setPeopleColumnStorage(splitColumns.includes("Storage"));
         this.setPeopleColumnAiSpending(splitColumns.includes("AISpending"));
         return;
-      }
 
-      if (isContactsGuests) {
+      case "guests":
         this.setGuestsColumnEmail(splitColumns.includes("Mail"));
         this.setGuestsColumnInviter(splitColumns.includes("Inviter"));
         this.setGuestsColumnInvitedDate(splitColumns.includes("InvitedDate"));
-
         return;
-      }
 
-      if (isContactsInsideGroup) {
+      case "insideGroup":
         this.setInsideGroupColumnType(splitColumns.includes("Type"));
         this.setInsideGroupColumnEmail(splitColumns.includes("Mail"));
         this.setInsideGroupColumnGroup(splitColumns.includes("Department"));
@@ -766,9 +804,8 @@ class TableStore {
           splitColumns.includes("AISpending"),
         );
         return;
-      }
 
-      if (isTrashFolder) {
+      case "trash":
         this.setLocationColumn(splitColumns.includes("Location"));
         this.setAuthorTrashColumn(splitColumns.includes("AuthorTrash"));
         this.setCreatedTrashColumn(splitColumns.includes("CreatedTrash"));
@@ -776,9 +813,8 @@ class TableStore {
         this.setSizeTrashColumn(splitColumns.includes("SizeTrash"));
         this.setTypeTrashColumn(splitColumns.includes("TypeTrash"));
         return;
-      }
 
-      if (isRecentFolder) {
+      case "recent":
         this.setLocationRecentColumn(splitColumns.includes("LocationRecent"));
         this.setAuthorRecentColumn(splitColumns.includes("AuthorRecent"));
         this.setLastOpenedRecentColumn(
@@ -787,9 +823,8 @@ class TableStore {
         this.setSizeRecentColumn(splitColumns.includes("SizeRecent"));
         this.setTypeRecentColumn(splitColumns.includes("TypeRecent"));
         return;
-      }
 
-      if (isFavoritesFolder) {
+      case "favorites":
         this.setLocationFavoritesColumn(
           splitColumns.includes("LocationFavorites"),
         );
@@ -800,9 +835,8 @@ class TableStore {
         this.setSizeFavoritesColumn(splitColumns.includes("SizeFavorites"));
         this.setTypeFavoritesColumn(splitColumns.includes("TypeFavorites"));
         return;
-      }
 
-      if (this.isKnowledgeBase) {
+      case "knowledgeFiles":
         this.setSizeKnowledgeFileColumn(
           splitColumns.includes("SizeKnowledgeFile"),
         );
@@ -813,50 +847,41 @@ class TableStore {
           splitColumns.includes("CreatedKnowledgeFile"),
         );
         return;
-      }
 
-      if (this.isSkillSet) {
+      case "skills":
         this.setDescriptionSkillColumn(
           splitColumns.includes("DescriptionSkill"),
         );
         this.setModifiedSkillColumn(splitColumns.includes("ModifiedSkill"));
         return;
-      }
 
-      if (this.selectedFolderStore.isIndexedFolder) {
-        this.setAuthorVDRColumn(splitColumns.includes("AuthorIndexing"));
-        this.setCreatedVDRColumn(splitColumns.includes("CreatedIndexing"));
-        this.setModifiedVDRColumn(splitColumns.includes("ModifiedIndexing"));
-        this.setSizeVDRColumn(splitColumns.includes("SizeIndexing"));
-        this.setTypeVDRColumn(splitColumns.includes("TypeIndexing"));
-      }
-
-      this.setModifiedColumn(splitColumns.includes("Modified"));
-      this.setAuthorColumn(splitColumns.includes("Author"));
-      this.setCreatedColumn(splitColumns.includes("Created"));
-      if (isPersonalReadOnly)
-        this.setErasureColumn(splitColumns.includes("Erasure"));
-      this.setSizeColumn(splitColumns.includes("Size"));
-      this.setTypeColumn(splitColumns.includes("Type"));
+      default:
     }
+
+    // A VDR folder sets its own columns and then the documents ones as well.
+    if (scope === "vdrIndexing") {
+      this.setAuthorVDRColumn(splitColumns.includes("AuthorIndexing"));
+      this.setCreatedVDRColumn(splitColumns.includes("CreatedIndexing"));
+      this.setModifiedVDRColumn(splitColumns.includes("ModifiedIndexing"));
+      this.setSizeVDRColumn(splitColumns.includes("SizeIndexing"));
+      this.setTypeVDRColumn(splitColumns.includes("TypeIndexing"));
+    }
+
+    this.setModifiedColumn(splitColumns.includes("Modified"));
+    this.setAuthorColumn(splitColumns.includes("Author"));
+    this.setCreatedColumn(splitColumns.includes("Created"));
+    if (this.treeFoldersStore.isPersonalReadOnly)
+      this.setErasureColumn(splitColumns.includes("Erasure"));
+    this.setSizeColumn(splitColumns.includes("Size"));
+    this.setTypeColumn(splitColumns.includes("Type"));
   };
 
   setColumnEnable = (key: string) => {
-    const { isRoomsFolder, isArchiveFolder, isFormsFolder, isAiSectionFolder } =
-      this.treeFoldersStore;
+    const scope = this.tableScope;
 
-    const { contactsTab } = this.peopleStore.usersStore;
-
-    const contactsView = getContactsView();
-
-    const isContactsPeople = !contactsTab
-      ? contactsView === "people"
-      : contactsTab === "people";
-    const isContactsInsideGroup = !contactsTab
-      ? contactsView === "inside_group"
-      : contactsTab === "inside_group";
-
-    const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
+    const isRooms = scope === "rooms" || scope === "aiRooms";
+    const isContactsPeople = scope === "people";
+    const isContactsInsideGroup = scope === "insideGroup";
 
     switch (key) {
       case "SkillsSkillSets":
@@ -1121,6 +1146,7 @@ class TableStore {
 
       case "Head of Group":
         this.setGroupsColumnManager(!this.managerGroupsColumnIsEnabled);
+        return;
 
       default:
     }
@@ -1157,251 +1183,67 @@ class TableStore {
     return defaultColumns;
   };
 
+  /**
+   * The section whose table is on screen. One order of checks for every key:
+   * it is the order the visible-columns key always used, and the one the
+   * Files header and rows pick their columns by (shared before VDR). The size
+   * keys used to check in another order, so a stale contacts tab or a shared
+   * folder with indexing read the columns of one section and the sizes of
+   * another.
+   */
+  get tableScope(): TTableScope {
+    const {
+      isRoomsFolder,
+      isArchiveFolder,
+      isTrashFolder,
+      isRecentFolder,
+      isTemplatesFolder,
+      isFavoritesFolder,
+      isSharedWithMeFolder,
+      isInSharedFolder,
+      isFormsFolder,
+      isAiSectionFolder,
+    } = this.treeFoldersStore;
+
+    const contactsView =
+      this.peopleStore.usersStore.contactsTab || getContactsView();
+
+    if (isTemplatesFolder) return "templates";
+    if (this.isKnowledgeBasesList) return "knowledgeBases";
+    if (this.isSkillSetsList) return "skillSets";
+    if (isAiSectionFolder) return "aiRooms";
+    if (isRoomsFolder || isArchiveFolder || isFormsFolder) return "rooms";
+    if (contactsView === "people") return "people";
+    if (contactsView === "guests") return "guests";
+    if (contactsView === "groups") return "groups";
+    if (contactsView === "inside_group") return "insideGroup";
+    if (isTrashFolder) return "trash";
+    if (isRecentFolder) return "recent";
+    if (isFavoritesFolder) return "favorites";
+    if (isSharedWithMeFolder) return "sharedWithMe";
+    if (isInSharedFolder) return "inSharedFolder";
+    if (this.isKnowledgeBase) return "knowledgeFiles";
+    if (this.isSkillSet) return "skills";
+    if (this.selectedFolderStore.isIndexedFolder) return "vdrIndexing";
+    return "files";
+  }
+
+  getStorageName = (kind: keyof TTableStorageKeys) => {
+    const userId = this.userStore.user?.id ?? GUEST_ID;
+    const name = `${TABLE_STORAGE_KEYS[this.tableScope][kind]}=${userId}`;
+
+    return this.settingsStore.isFrame ? `SDK_${name}` : name;
+  };
+
   // Column names
   get tableStorageName() {
-    const {
-      isRoomsFolder,
-      isArchiveFolder,
-      isTrashFolder,
-      isRecentFolder,
-      isTemplatesFolder,
-      isFavoritesFolder,
-      isSharedWithMeFolder,
-      isInSharedFolder,
-      isFormsFolder,
-      isAiSectionFolder,
-    } = this.treeFoldersStore;
-
-    const { contactsTab } = this.peopleStore.usersStore;
-    const { isIndexedFolder } = this.selectedFolderStore;
-
-    const contactsView = getContactsView();
-
-    const isContactsPeople = !contactsTab
-      ? contactsView === "people"
-      : contactsTab === "people";
-    const isContactsGuests = !contactsTab
-      ? contactsView === "guests"
-      : contactsTab === "guests";
-    const isContactsGroups = !contactsTab
-      ? contactsView === "groups"
-      : contactsTab === "groups";
-    const isContactsInsideGroup = !contactsTab
-      ? contactsView === "inside_group"
-      : contactsTab === "inside_group";
-
-    const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
-    const userId = this.userStore.user?.id ?? GUEST_ID;
-    const isFrame = this.settingsStore.isFrame;
-    const isDocumentsFolder = !isRooms;
-
-    let tableStorageName: string;
-
-    if (isTemplatesFolder)
-      tableStorageName = `${TABLE_TEMPLATES_ROOM_COLUMNS}=${userId}`;
-    else if (this.isKnowledgeBasesList)
-      tableStorageName = `${TABLE_KNOWLEDGE_BASES_COLUMNS}=${userId}`;
-    else if (this.isSkillSetsList)
-      tableStorageName = `${TABLE_SKILL_SETS_COLUMNS}=${userId}`;
-    else if (isAiSectionFolder)
-      tableStorageName = `${TABLE_AI_ROOMS_COLUMNS}=${userId}`;
-    else if (isRooms) tableStorageName = `${TABLE_ROOMS_COLUMNS}=${userId}`;
-    else if (isContactsPeople)
-      tableStorageName = `${TABLE_PEOPLE_COLUMNS}=${userId}`;
-    else if (isContactsGuests)
-      tableStorageName = `${TABLE_GUESTS_COLUMNS}=${userId}`;
-    else if (isContactsGroups)
-      tableStorageName = `${TABLE_GROUPS_COLUMNS}=${userId}`;
-    else if (isContactsInsideGroup)
-      tableStorageName = `${TABLE_INSIDE_GROUP_COLUMNS}=${userId}`;
-    else if (isTrashFolder)
-      tableStorageName = `${TABLE_TRASH_COLUMNS}=${userId}`;
-    else if (isRecentFolder)
-      tableStorageName = `${TABLE_RECENT_COLUMNS}=${userId}`;
-    else if (isFavoritesFolder)
-      tableStorageName = `${TABLE_FAVORITES_COLUMNS}=${userId}`;
-    else if (isSharedWithMeFolder)
-      tableStorageName = `${TABLE_SHARED_WITH_ME_COLUMNS}=${userId}`;
-    else if (isInSharedFolder)
-      tableStorageName = `${TABLE_IN_SHARED_FOLDER_COLUMNS}=${userId}`;
-    else if (this.isKnowledgeBase)
-      tableStorageName = `${TABLE_KNOWLEDGE_FILES_COLUMNS}=${userId}`;
-    else if (this.isSkillSet)
-      tableStorageName = `${TABLE_SKILLS_COLUMNS}=${userId}`;
-    else if (isIndexedFolder)
-      tableStorageName = `${TABLE_VDR_INDEXING_COLUMNS}=${userId}`;
-    else if (isDocumentsFolder) tableStorageName = `${TABLE_COLUMNS}=${userId}`;
-    else tableStorageName = "";
-
-    return isFrame && tableStorageName
-      ? `SDK_${tableStorageName}`
-      : tableStorageName;
+    return this.getStorageName("columns");
   }
 
-  // Table column sizes
-  get columnStorageName() {
-    const {
-      isRoomsFolder,
-      isArchiveFolder,
-      isTrashFolder,
-      isRecentFolder,
-      isTemplatesFolder,
-      isFavoritesFolder,
-      isSharedWithMeFolder,
-      isInSharedFolder,
-      isFormsFolder,
-      isAiSectionFolder,
-    } = this.treeFoldersStore;
-
-    const { contactsTab } = this.peopleStore.usersStore;
-    const { isIndexedFolder } = this.selectedFolderStore;
-
-    const contactsView = getContactsView();
-
-    const isContactsPeople = !contactsTab
-      ? contactsView === "people"
-      : contactsTab === "people";
-    const isContactsGuests = !contactsTab
-      ? contactsView === "guests"
-      : contactsTab === "guests";
-    const isContactsGroups = !contactsTab
-      ? contactsView === "groups"
-      : contactsTab === "groups";
-    const isContactsInsideGroup = !contactsTab
-      ? contactsView === "inside_group"
-      : contactsTab === "inside_group";
-
-    const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
-    const userId = this.userStore.user?.id ?? GUEST_ID;
-    const isFrame = this.settingsStore.isFrame;
-    const isDocumentsFolder = !isRooms;
-
-    let columnStorageName: string;
-
-    if (isTemplatesFolder)
-      columnStorageName = `${COLUMNS_TEMPLATES_ROOM_SIZE}=${userId}`;
-    else if (this.isKnowledgeBasesList)
-      columnStorageName = `${COLUMNS_KNOWLEDGE_BASES_SIZE}=${userId}`;
-    else if (this.isSkillSetsList)
-      columnStorageName = `${COLUMNS_SKILL_SETS_SIZE}=${userId}`;
-    else if (isAiSectionFolder)
-      columnStorageName = `${COLUMNS_AI_ROOMS_SIZE}=${userId}`;
-    else if (isRooms) columnStorageName = `${COLUMNS_ROOMS_SIZE}=${userId}`;
-    else if (isTrashFolder)
-      columnStorageName = `${COLUMNS_TRASH_SIZE}=${userId}`;
-    else if (isRecentFolder)
-      columnStorageName = `${COLUMNS_RECENT_SIZE}=${userId}`;
-    else if (isFavoritesFolder)
-      columnStorageName = `${COLUMNS_FAVORITES_SIZE}=${userId}`;
-    else if (this.isKnowledgeBase)
-      columnStorageName = `${COLUMNS_KNOWLEDGE_FILES_SIZE}=${userId}`;
-    else if (this.isSkillSet)
-      columnStorageName = `${COLUMNS_SKILLS_SIZE}=${userId}`;
-    else if (isIndexedFolder)
-      columnStorageName = `${COLUMNS_VDR_INDEXING_SIZE}=${userId}`;
-    else if (isContactsPeople)
-      columnStorageName = `${COLUMNS_PEOPLE_SIZE}=${userId}`;
-    else if (isContactsGuests)
-      columnStorageName = `${COLUMNS_GUESTS_SIZE}=${userId}`;
-    else if (isContactsInsideGroup)
-      columnStorageName = `${COLUMNS_INSIDE_GROUPS_SIZE}=${userId}`;
-    else if (isContactsGroups)
-      columnStorageName = `${COLUMNS_GROUPS_SIZE}=${userId}`;
-    else if (isSharedWithMeFolder)
-      columnStorageName = `${COLUMNS_SHARED_WITH_ME_SIZE}=${userId}`;
-    else if (isInSharedFolder)
-      columnStorageName = `${COLUMNS_IN_SHARED_FOLDER_SIZE}=${userId}`;
-    else if (isDocumentsFolder) columnStorageName = `${COLUMNS_SIZE}=${userId}`;
-    else columnStorageName = "";
-
-    return isFrame && columnStorageName
-      ? `SDK_${columnStorageName}`
-      : columnStorageName;
-  }
-
-  // Column names for info-panel
-  get columnInfoPanelStorageName() {
-    const {
-      isRoomsFolder,
-      isArchiveFolder,
-      isTrashFolder,
-      isRecentFolder,
-      isTemplatesFolder,
-      isFavoritesFolder,
-      isSharedWithMeFolder,
-      isInSharedFolder,
-      isFormsFolder,
-      isAiSectionFolder,
-    } = this.treeFoldersStore;
-
-    const { isIndexedFolder } = this.selectedFolderStore;
-    const { contactsTab } = this.peopleStore.usersStore;
-
-    const contactsView = getContactsView();
-
-    const isContactsPeople = !contactsTab
-      ? contactsView === "people"
-      : contactsTab === "people";
-    const isContactsGuests = !contactsTab
-      ? contactsView === "guests"
-      : contactsTab === "guests";
-    const isContactsGroups = !contactsTab
-      ? contactsView === "groups"
-      : contactsTab === "groups";
-    const isContactsInsideGroup = !contactsTab
-      ? contactsView === "inside_group"
-      : contactsTab === "inside_group";
-
-    const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder || isAiSectionFolder;
-    const userId = this.userStore.user?.id ?? GUEST_ID;
-    const isFrame = this.settingsStore.isFrame;
-    const isDocumentsFolder = !isRooms;
-
-    let columnInfoPanelStorageName: string;
-
-    if (isTemplatesFolder)
-      columnInfoPanelStorageName = `${COLUMNS_TEMPLATES_ROOM_SIZE_INFO_PANEL}=${userId}`;
-    else if (this.isKnowledgeBasesList)
-      columnInfoPanelStorageName = `${COLUMNS_KNOWLEDGE_BASES_SIZE_INFO_PANEL}=${userId}`;
-    else if (this.isSkillSetsList)
-      columnInfoPanelStorageName = `${COLUMNS_SKILL_SETS_SIZE_INFO_PANEL}=${userId}`;
-    else if (isAiSectionFolder)
-      columnInfoPanelStorageName = `${COLUMNS_AI_ROOMS_SIZE_INFO_PANEL}=${userId}`;
-    else if (isRooms)
-      columnInfoPanelStorageName = `${COLUMNS_ROOMS_SIZE_INFO_PANEL}=${userId}`;
-    else if (isTrashFolder)
-      columnInfoPanelStorageName = `${COLUMNS_TRASH_SIZE_INFO_PANEL}=${userId}`;
-    else if (isRecentFolder)
-      columnInfoPanelStorageName = `${COLUMNS_RECENT_SIZE_INFO_PANEL}=${userId}`;
-    else if (isFavoritesFolder)
-      columnInfoPanelStorageName = `${COLUMNS_FAVORITES_SIZE_INFO_PANEL}=${userId}`;
-    else if (this.isKnowledgeBase)
-      columnInfoPanelStorageName = `${COLUMNS_KNOWLEDGE_FILES_SIZE_INFO_PANEL}=${userId}`;
-    else if (this.isSkillSet)
-      columnInfoPanelStorageName = `${COLUMNS_SKILLS_SIZE_INFO_PANEL}=${userId}`;
-    else if (isIndexedFolder)
-      columnInfoPanelStorageName = `${COLUMNS_VDR_INDEXING_SIZE_INFO_PANEL}=${userId}`;
-    else if (isContactsPeople)
-      columnInfoPanelStorageName = `${COLUMNS_PEOPLE_INFO_PANEL_SIZE}=${userId}`;
-    else if (isContactsGuests)
-      columnInfoPanelStorageName = `${COLUMNS_GUESTS_INFO_PANEL_SIZE}=${userId}`;
-    else if (isContactsInsideGroup)
-      columnInfoPanelStorageName = `${COLUMNS_INSIDE_GROUPS_INFO_PANEL_SIZE}=${userId}`;
-    else if (isContactsGroups)
-      columnInfoPanelStorageName = `${COLUMNS_GROUPS_INFO_PANEL_SIZE}=${userId}`;
-    else if (isSharedWithMeFolder)
-      columnInfoPanelStorageName = `${COLUMNS_SHARED_WITH_ME_INFO_PANEL_SIZE}=${userId}`;
-    else if (isInSharedFolder)
-      columnInfoPanelStorageName = `${COLUMNS_IN_SHARED_FOLDER_INFO_PANEL_SIZE}=${userId}`;
-    else if (isDocumentsFolder)
-      columnInfoPanelStorageName = `${COLUMNS_SIZE_INFO_PANEL}=${userId}`;
-    else columnInfoPanelStorageName = "";
-
-    return isFrame && columnInfoPanelStorageName
-      ? `SDK_${columnInfoPanelStorageName}`
-      : columnInfoPanelStorageName;
+  // Column widths of the DataTable, the same with the info panel open or not
+  get columnWidthsStorageName() {
+    return this.getStorageName("widths");
   }
 }
 
 export default TableStore;
-

@@ -36,7 +36,7 @@
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   GRACE_NOW,
   PAID_NOW,
@@ -47,7 +47,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 test.describe("Billing route guard", () => {
   test("a member is sent to 401 from the tariff page", async ({
@@ -241,7 +245,7 @@ test.describe("Payer view", () => {
 });
 
 test.describe("Payment method page payer identity", () => {
-  test("a known payer is shown by name with a mailto link", async ({
+  test("a known payer is shown by name with the email as plain text", async ({
     page,
     baseUrl,
     mockRequest,
@@ -253,14 +257,65 @@ test.describe("Payment method page payer identity", () => {
 
     await expect(page.getByText("Test Payer")).toBeVisible();
 
-    const emailLink = page.getByTestId("payer_email_link");
-    await expect(emailLink).toHaveAttribute("href", "mailto:test@gmail.com");
+    const email = page.getByTestId("payer_email_link");
+    await expect(email).toHaveText("test@gmail.com");
+    await expect(email).not.toHaveAttribute("href", /.*/);
+    await expect(page.getByTestId("payer_me_label")).toHaveCount(0);
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toHaveCount(0);
+    await expect(page.getByTestId("payer_hand_over_hint")).toHaveCount(0);
 
     await expectScreenshot(page, [
       "desktop",
       "billing-access",
       "payment-method-known-payer.png",
     ]);
+  });
+
+  test("the payer reads where billing is handed over", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/payment-method`);
+
+    await expect(page.getByTestId("payer_me_label")).toHaveText("(Me)");
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toHaveText(
+      "Change in Stripe",
+    );
+    await expect(page.getByTestId("payer_hand_over_hint")).toContainText(
+      "change the customer email in Stripe",
+    );
+    await expect(page.getByTestId("go_to_stripe_button")).toHaveText(
+      "Manage in Stripe",
+    );
+    await expect(page.getByTestId("payer_info_help_button")).toHaveCount(0);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "billing-access",
+      "payment-method-payer.png",
+    ]);
+  });
+
+  test("an owner who is not the payer can hand billing over too", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "foreign" });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/payment-method`);
+
+    await expect(page.getByTestId("payer_email_link")).toHaveText(
+      "another@test.com",
+    );
+    await expect(page.getByTestId("payer_me_label")).toHaveCount(0);
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toBeVisible();
+    await expect(page.getByTestId("payer_hand_over_hint")).toBeVisible();
   });
 
   test("a departed payer offers the owner the Stripe portal", async ({
@@ -273,12 +328,14 @@ test.describe("Payment method page payer identity", () => {
 
     await page.goto(`${baseUrl}/billing/payment-method`);
 
-    await expect(
-      page.getByText("we recommend assigning a new Payer"),
-    ).toBeVisible();
-    await expect(
-      page.getByTestId("stripe_customer_portal_link"),
-    ).toBeVisible();
+    await expect(page.getByText("No contact with the email")).toBeVisible();
+    await expect(page.getByTestId("payer_not_found_description")).toContainText(
+      "keep working",
+    );
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toBeVisible();
+    await expect(page.getByTestId("stripe_customer_refresh_data")).toHaveCount(
+      0,
+    );
 
     await expectScreenshot(page, [
       "desktop",
@@ -297,12 +354,10 @@ test.describe("Payment method page payer identity", () => {
 
     await page.goto(`${baseUrl}/billing/payment-method`);
 
-    await expect(
-      page.getByText("contacting the workspace owner to assign a new Payer"),
-    ).toBeVisible();
-    await expect(page.getByTestId("stripe_customer_portal_link")).toHaveCount(
-      0,
+    await expect(page.getByTestId("payer_not_found_description")).toContainText(
+      "contacting the workspace owner",
     );
+    await expect(page.getByTestId("payer_change_in_stripe_link")).toHaveCount(0);
 
     await expectScreenshot(page, [
       "desktop",

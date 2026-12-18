@@ -228,8 +228,8 @@ describe("AxiosClient 403 handling", () => {
   it.each([
     "/rooms/shared/12/filter",
     "/rooms/archived/filter",
-    "/private/12/filter",
-    "/private/archived/filter",
+    "/encrypted/12/filter",
+    "/encrypted/archived/filter",
   ])(
     "reports a 403 on %s and stays on the page",
     async (pathname) => {

@@ -63,12 +63,17 @@ import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getDate, isExpired } from "../share/Share.helpers";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
+import { DATA_TABLE_ROW_ACTIONS_CLASS } from "@onlyoffice/apps-ui-kit/components/data-table";
 import { isRoom } from "../../utils/typeGuards";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 
 import type { QuickButtonsProps } from "./QuickButtons.types";
 import styles from "./QuickButtons.module.scss";
 import { FailedVectorizationBadge } from "../failed-vectorization-badge";
+
+// A share button the item has no link for yet shows only on a DataTable row
+// under the pointer, selected or acted on; other views ignore the class.
+const ROW_ACTIONS_CLASS = DATA_TABLE_ROW_ACTIONS_CLASS;
 
 export const QuickButtons = memo((props: QuickButtonsProps) => {
   const {
@@ -333,6 +338,7 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
               iconName={LinkReactSvgUrl}
               className={classNames("badge copy-link icons-group", {
                 "create-share-link": !item.shared && !showShareIcon,
+                [ROW_ACTIONS_CLASS]: !item.shared && !showShareIcon,
                 "link-shared": item.shared || showShareIcon,
               })}
               size={sizeQuickButton}
@@ -348,6 +354,7 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
               iconName={ShareSvgUrl}
               className={classNames("badge copy-link icons-group", {
                 "create-share-link": !item.sharedForUser && !item.shared,
+                [ROW_ACTIONS_CLASS]: !item.sharedForUser && !item.shared,
                 "link-shared": item.sharedForUser || item.shared,
               })}
               size={sizeQuickButton}

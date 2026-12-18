@@ -38,7 +38,8 @@ import type { Locator, Page } from "@playwright/test";
 import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
 import { myDocumentsResolver } from "@docspace/shared/__mocks__/handlers/files/documents";
 import { roomTagsHandler } from "@docspace/shared/__mocks__/handlers/rooms/tags";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -52,6 +53,9 @@ import {
   roomGroupsHandler,
   roomGroupByIdHandler,
 } from "@docspace/shared/__mocks__/handlers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const FOLDER_ID = 12764;
 const PERSONAL_FOLDER_URL = `/rooms/personal/filter?folder=${FOLDER_ID}`;

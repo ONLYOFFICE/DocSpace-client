@@ -43,17 +43,20 @@ const AI_HUB_ROOT_ID = 777500;
  * The skills behind the composer's Skill sets, for the chat's lists ("+" >
  * Skill sets and the slash menu).
  *
- * A skill set is an Instructions room. Two reads reach it:
+ * A skill set is an Instructions room. Three reads reach it:
  *
  * - `GET ai/context/get-room-skills?cloud&roomId` - ASC.AI.Chat's skills of
  *   one connected room (`contextController.getRoomSkills`), read by the chat
  *   library's clouds store when the room is connected; a raw array of
  *   `{ id, name, description }`, 400 without a `roomId`, and an empty list
  *   for a room the Files API does not list as an Instructions room;
- * - `GET files/rooms/:id/ai?filterType=1` - the Files API's skills folder of
- *   the room (its own root), which ui-kit reads to tell whether a connected
- *   room still holds a skill (`AiApi.getRoomSkillsFolder`): a room it finds
- *   none in is disconnected from the chat.
+ * - `GET files/rooms/:id/skills` - the Files API's skills catalog of the room
+ *   (`AiSkillsDto`), which ui-kit reads to tell whether a room holds a skill
+ *   (`AiApi.hasRoomSkills`): a room whose catalog lists none is not
+ *   connected to the chat, and a connected one is let go;
+ * - `GET files/rooms/:id/ai?filterType=1` - the Files API's listing of the
+ *   room's root, which ui-kit reads for the ids it follows the room by
+ *   (`AiApi.getRoomSkillsFolder`).
  *
  * A skill's `name` is what the draft calls ("/contract-review"); the lists
  * show it as "Contract review".
@@ -72,10 +75,8 @@ export type AiChatRoomSkillsLog = { roomId: string; cloud?: string }[];
 /**
  * The skills of the given Instructions rooms, by room id.
  *
- * A room listed with no skills is still a skill set: its folder holds a
- * Markdown file (a README the AI service does not read as a skill), so the
- * chat keeps it connected and lists it as an empty group. Rooms not listed
- * are left to the other handlers.
+ * A room listed with no skills is a skill set whose catalog is empty: the
+ * chat does not connect it. Rooms not listed are left to the other handlers.
  */
 export const aiChatRoomSkillsHandlers = (
   port: string,
@@ -94,6 +95,22 @@ export const aiChatRoomSkillsHandlers = (
       }
       log?.push({ roomId, cloud: params.get("cloud") ?? undefined });
       return HttpResponse.json(known(roomId) ? skillsByRoom[roomId] : []);
+    }),
+
+    http.get(`${base}/files/rooms/:id/skills`, ({ params }) => {
+      if (!known(params.id)) return undefined;
+      return HttpResponse.json({
+        response: {
+          rooms: [
+            {
+              id: Number(params.id),
+              title: String(params.id),
+              logo: null,
+              skills: skillsByRoom[String(params.id)],
+            },
+          ],
+        },
+      });
     }),
 
     http.get(`${base}/files/rooms/:id/ai`, ({ params }) => {

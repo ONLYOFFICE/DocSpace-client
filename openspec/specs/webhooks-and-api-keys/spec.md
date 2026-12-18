@@ -98,7 +98,7 @@ SHALL be ignored, and a failed re-read SHALL keep what is shown.
 
 API keys SHALL list the keys with state, creator, last use and expiry: all of the portal's to the Owner and DocSpace
 admins, their own to others. A new key SHALL take a name, all permissions, read only or restricted permissions — read
-or write for files, rooms, profiles and accounts — and an optional lifetime in days; it SHALL be shown once to copy. A
+or write for files, rooms, AI, profiles and accounts — and an optional lifetime in days; it SHALL be shown once to copy. A
 key SHALL be switched on or off from the list, edited, or deleted after a confirmation; an expired or deactivated key
 SHALL be marked.
 

@@ -41,7 +41,10 @@ import type { IBox } from "@onlyoffice/docspace-plugin-sdk";
 
 import WrappedComponent from "SRC_DIR/helpers/plugins/WrappedComponent";
 import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
-import { getPluginSectionByPath } from "SRC_DIR/helpers/plugins/navigation";
+import {
+  appearsInSection,
+  getPluginSectionByPath,
+} from "SRC_DIR/helpers/plugins/navigation";
 import type { IArticleNavigationItemClient } from "SRC_DIR/helpers/plugins/types";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
@@ -145,7 +148,7 @@ const PluginSection = ({
   const item = itemKey ? articleNavigationItems?.get(itemKey) : undefined;
 
   const isAllowed =
-    !!item && !!section && (!item.appears || item.appears.includes(section));
+    !!item && !!section && appearsInSection(item.appears, section);
 
   if (!isAllowed) return <Navigate to="/" replace />;
 

@@ -3,7 +3,7 @@
   "content": "Encrypted files cannot be opened in this editor.",
   "content_en_sha1_hash": "e971576ed9aabf632a9cd8aa044ede6b06961a31",
   "created_at": "2026-11-05T14:16:02.730Z",
-  "updated_at": "2026-12-02T16:00:45.910Z",
+  "updated_at": "2026-12-07T07:47:33.811Z",
   "comment": {
     "text": "Info toast in the file list of the client and of the SDK private page, and the message shown in place of the editor, when an encrypted file of a private room is opened while the connected Document Server cannot edit encrypted files; also the toast of the editor's file picker when an encrypted file is chosen to insert into a document. A full sentence; \"this editor\" means the Document Server the portal is connected to.",
     "is_auto": true,
@@ -13,13 +13,13 @@
   "usage": [
     {
       "file_path": "/packages/client/src/store/filesStore/actions.helpers.ts",
-      "line_number": 150,
-      "context": "self.filesSettingsStore;\n const item = self.files.find((f) => f.id === id);\n \n // Spec: private-rooms/editor-integration, \"Document Server capability check before opening\"\n if (item?.encrypted && !isEncryptedEditingAvailable) {\n toastr.info(i18n.t(\"Common:PrivateRoomEditorNotSupported\"));\n return;\n }\n \n const share = shareKey || self.publicRoomStore.publicRoomKey;",
+      "line_number": 151,
+      "context": "self.filesSettingsStore;\n const item = self.files.find((f) => f.id === id);\n \n // Spec: private-rooms/editor-integration, \"Document Server capability check before opening\"\n if (item?.encrypted && !isEncryptedEditingAvailable) {\n toastr.info(i18n.t(\"Common:PrivateRoomEditorNotSupported\"));\n return;\n }\n \n // Spec: private-rooms/file-operations, \"Only formats the editor opens encrypted are opened\"\n const openRefusal = item?.encrypted",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/doceditor/src/components/Editor.tsx",
-      "line_number": 669,
+      "line_number": 676,
       "context": "const EditorNotSupported = ({ config }: Pick<EditorProps, \"config\">) => {\n const { t } = useTranslation([\"Common\"]);\n return (\n <EditorMessage config={config}>\n {t(\"Common:PrivateRoomEditorNotSupported\")}\n </EditorMessage>\n );\n };\n \n // Spec: editor-integration, \"Document Server capability check before opening\"",
       "module": "/packages/doceditor"
     },
@@ -31,8 +31,8 @@
     },
     {
       "file_path": "/packages/sdk/src/app/(personal-files)/_components/docs-layout/open-encrypted.ts",
-      "line_number": 84,
-      "context": "if (file.encrypted && file.viewAccessibility?.MustConvert) {\n info(t(\"Common:PrivateRoomConvertNotSupported\"));\n return;\n }\n if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {\n info(t(\"Common:PrivateRoomEditorNotSupported\"));\n return;\n }\n if (!preview && file.viewAccessibility?.MustConvert) {\n requestConvert(file);\n return;",
+      "line_number": 97,
+      "context": ") {\n info(t(\"Common:PrivateRoomFormatNotSupported\"));\n return;\n }\n if (refusesEncryptedOpen(isPrivate, file, filesSettings)) {\n info(t(\"Common:PrivateRoomEditorNotSupported\"));\n return;\n }\n if (!preview && file.viewAccessibility?.MustConvert) {\n requestConvert(file);\n return;",
       "module": "/packages/sdk"
     }
   ],

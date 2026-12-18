@@ -5,6 +5,8 @@ import {
   buildSkillFile,
   getSkillNameByTitle,
   isSkillFile,
+  freeSkillName,
+  isValidSkillName,
   parseSkillFile,
   toSkillCommand,
   toSkillName,
@@ -49,6 +51,33 @@ describe("skill files", () => {
       description: "To German",
       body: "Do it",
     });
+  });
+
+  // The Files service reads the frontmatter as YAML, where this is a comment.
+  it("leaves out a comment after a value, and keeps a # that is part of it", () => {
+    const read = (frontmatter: string) => parseSkillFile(`---\n${frontmatter}\n---\nDo it`);
+    expect(read("name: pdf-tools # the command\ndescription: Works with PDF").name).toBe("pdf-tools");
+    expect(read('name: "pdf-tools" # the command\ndescription: x').name).toBe("pdf-tools");
+    expect(read("name: x\ndescription: Reviews C# code").description).toBe("Reviews C# code");
+    expect(read('name: x\ndescription: "Fix # first"').description).toBe("Fix # first");
+    expect(read("name: x\ndescription: Reads the file # internal note\n  and sums it up").description).toBe(
+      "Reads the file and sums it up",
+    );
+  });
+
+  it("knows the names the Files service takes", () => {
+    expect(isValidSkillName("pdf-tools")).toBe(true);
+    expect(isValidSkillName("отчёт-q3")).toBe(true);
+    for (const name of ["", "PDF", "pdf--tools", "-pdf", "pdf-", "pdf tools", "pdf-tools # x", "a".repeat(65)])
+      expect(isValidSkillName(name)).toBe(false);
+  });
+
+  it("numbers a name a skill of the set already carries", () => {
+    expect(freeSkillName("new-skill", ["other"])).toBe("new-skill");
+    expect(freeSkillName("new-skill", ["new-skill", "new-skill-2"])).toBe("new-skill-3");
+    const long = `${"a".repeat(61)}-bc`;
+    expect(freeSkillName(long, [long])).toBe(`${"a".repeat(61)}-2`);
+    expect(freeSkillName("", [""])).toBe("");
   });
 
   it("keeps the indentation a line of a literal description adds to the block's", () => {

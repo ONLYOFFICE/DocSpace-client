@@ -40,16 +40,16 @@ import { getKeysManagementUrl } from "./keys-management-link";
 describe("keys-management link", () => {
   it("Forgot passphrase", () => {
     expect(getKeysManagementUrl("https://portal.example.com")).toBe(
-      "https://portal.example.com/profile/keys-management",
+      "https://portal.example.com/profile/encryption",
     );
     expect(getKeysManagementUrl("https://portal.example.com/some/path/")).toBe(
-      "https://portal.example.com/profile/keys-management",
+      "https://portal.example.com/profile/encryption",
     );
   });
 
   it("Link address", () => {
     expect(getKeysManagementUrl()).toBe(
-      `${window.location.origin}/profile/keys-management`,
+      `${window.location.origin}/profile/encryption`,
     );
   });
 

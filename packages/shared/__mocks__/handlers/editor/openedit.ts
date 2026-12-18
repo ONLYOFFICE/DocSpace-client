@@ -344,14 +344,27 @@ export const openEditFormHandler = (
   });
 };
 
-// openedit failing the ways the editor cannot read: an ASP.NET problem
-// details body (not OK, JSON, no `error`), or a proxy's HTML 502 page.
+// openedit failing: the server's own access-denied answer, or the ways the
+// editor cannot read - an ASP.NET problem details body (not OK, JSON, no
+// `error`), or a proxy's HTML 502 page.
 export const openEditFailedHandler = (
   port: string,
-  kind: "problem-details" | "bad-gateway",
+  kind: "problem-details" | "bad-gateway" | "access-denied",
 ) => {
   return http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH_OPEN_EDIT}`, () =>
-    kind === "problem-details"
+    kind === "access-denied"
+      ? new Response(
+          JSON.stringify({
+            error: {
+              message: "Access denied",
+              type: "System.Security.SecurityException",
+            },
+            status: 1,
+            statusCode: 403,
+          }),
+          { status: 403, headers: { "content-type": "application/json" } },
+        )
+      : kind === "problem-details"
       ? new Response(
           JSON.stringify({
             type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",

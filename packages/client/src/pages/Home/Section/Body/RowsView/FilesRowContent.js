@@ -50,7 +50,6 @@ import withContent from "../../../../../HOCs/withContent";
 
 import { useStore } from "SRC_DIR/store/useStore";
 import KnowledgeBaseStatusBadge from "SRC_DIR/components/KnowledgeBaseStatusBadge";
-import { useKnowledgeBaseStatus } from "SRC_DIR/components/KnowledgeBaseStatusBadge/useKnowledgeBaseStatus";
 
 import { getAiRowInfo, getAiRowKind } from "./aiRowInfo";
 
@@ -118,9 +117,8 @@ const FilesRowContent = ({
       });
   }, [skillsStore, isSkill, hasSkill, item.id, item.version, item.viewUrl]);
 
-  const knowledgeStatus = useKnowledgeBaseStatus(
-    aiRowKind === "knowledgeBase" ? item : null,
-  );
+  const knowledgeStatus =
+    aiRowKind === "knowledgeBase" ? (item.vectorizationStatus ?? null) : null;
 
   const aiRowInfo = aiRowKind
     ? getAiRowInfo(aiRowKind, {
@@ -198,6 +196,23 @@ const FilesRowContent = ({
     linkProps = createPluginFileHandlers(item, linkProps);
   }
 
+  const aiRowTexts = aiRowInfo
+    ? aiRowInfo.map((value, index) => (
+        <Text
+          key={`ai-row-info-${index}`}
+          containerMinWidth="120px"
+          containerWidth="15%"
+          fontSize="12px"
+          fontWeight={400}
+          className="row_update-text"
+          title={value}
+          truncate
+        >
+          {value}
+        </Text>
+      ))
+    : [];
+
   return (
     <SimpleFilesRowContent
       sectionWidth={sectionWidth}
@@ -205,73 +220,62 @@ const FilesRowContent = ({
       isFile={fileExst || contentLength}
       sideColor={theme.filesSection.rowView.sideColor}
     >
-      <Link
-        className="row-content-link"
-        containerWidth="55%"
-        type="page"
-        title={title}
-        fontWeight="600"
-        fontSize="15px"
-        target="_blank"
-        {...linkProps}
-        isTextOverflow
-        dir="auto"
-        truncate
-      >
-        {titleWithoutExt}
-        {displayFileExtension ? (
-          <span className="item-file-exst">{fileExst}</span>
-        ) : null}
-      </Link>
-      <div className="badges">
-        {knowledgeStatus !== null ? (
-          <KnowledgeBaseStatusBadge
-            status={knowledgeStatus}
-            themeIsBase={theme.isBase}
-          />
-        ) : null}
-        {badgesComponent}
-        {!isRoom && !isRooms ? quickButtons : null}
-      </div>
-
-      {isIndexing ? (
-        <Text
-          containerMinWidth="200px"
-          containerWidth="15%"
-          fontSize="12px"
-          fontWeight={400}
-          className="row_update-text"
+      {[
+        <Link
+          key="title"
+          className="row-content-link"
+          containerWidth="55%"
+          type="page"
+          title={title}
+          fontWeight="600"
+          fontSize="15px"
+          target="_blank"
+          {...linkProps}
+          isTextOverflow
+          dir="auto"
+          truncate
         >
-          {`${t("Files:Index")} ${order}`}
-        </Text>
-      ) : null}
-      {aiRowInfo
-        ? aiRowInfo.map((value, index) => (
-            <Text
-              key={`ai-row-info-${index}`}
-              containerMinWidth="120px"
-              containerWidth="15%"
-              fontSize="12px"
-              fontWeight={400}
-              className="row_update-text"
-              title={value}
-              truncate
-            >
-              {value}
-            </Text>
-          ))
-        : null}
-      {!aiRowInfo && mainInfo ? (
-        <Text
-          containerMinWidth="200px"
-          containerWidth="15%"
-          fontSize="12px"
-          fontWeight={400}
-          className="row_update-text"
-        >
-          {mainInfo}
-        </Text>
-      ) : null}
+          {titleWithoutExt}
+          {displayFileExtension ? (
+            <span className="item-file-exst">{fileExst}</span>
+          ) : null}
+        </Link>,
+        <div key="badges" className="badges">
+          {knowledgeStatus !== null ? (
+            <KnowledgeBaseStatusBadge
+              status={knowledgeStatus}
+              themeIsBase={theme.isBase}
+            />
+          ) : null}
+          {badgesComponent}
+          {!isRoom && !isRooms ? quickButtons : null}
+        </div>,
+        isIndexing ? (
+          <Text
+            key="index"
+            containerMinWidth="200px"
+            containerWidth="15%"
+            fontSize="12px"
+            fontWeight={400}
+            className="row_update-text"
+          >
+            {`${t("Files:Index")} ${order}`}
+          </Text>
+        ) : null,
+        ...aiRowTexts,
+        !aiRowInfo && mainInfo ? (
+          <Text
+            key="main-info"
+            containerMinWidth="200px"
+            containerWidth="15%"
+            fontSize="12px"
+            fontWeight={400}
+            className="row_update-text"
+          >
+            {mainInfo}
+          </Text>
+        ) : null,
+      ]}
     </SimpleFilesRowContent>
   );
 };

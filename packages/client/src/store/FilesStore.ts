@@ -81,7 +81,6 @@ import {
 import debounce from "lodash.debounce";
 import Queue from "queue-promise";
 import { mappingActiveItems } from "SRC_DIR/helpers/filesUtils";
-import { getFileIconKey } from "SRC_DIR/helpers/fileIconKey";
 import { isTooLargeToConvert } from "SRC_DIR/helpers/convertSizeLimit";
 import {
   getUserFilter,
@@ -415,12 +414,8 @@ class FilesStore {
   arrRoomGroups: unknown[] = [];
 
   // Attached post-construction in store/index.ts, not observable: the
-  // agents' tiles read their summaries again with the list, and when an
-  // agent's room is updated or deleted.
-  declare aiProjectsStore?: Pick<
-    AiProjectsStore,
-    "refreshTileSummaries" | "refreshTileSummary" | "forgetTileSummary"
-  >;
+  // agents' cards read the portal's chat model again with the list.
+  declare aiProjectsStore?: Pick<AiProjectsStore, "markAgentsListRead">;
 
   // created by a constructor assignment before
   // makeAutoObservable in the old JS (never a class field) — `declare`
@@ -1639,7 +1634,7 @@ class FilesStore {
     if (this.selection.length === 1) {
       return getIcon(
         32,
-        getFileIconKey(this.selection[0]),
+        this.selection[0].fileExst,
         this.selection[0].providerKey,
       );
     }

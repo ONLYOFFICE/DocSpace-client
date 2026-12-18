@@ -227,7 +227,7 @@ const useProfileBody = ({
 
       if (tabId === "file-management") actions.push(getFileManagementData());
 
-      if (tabId === "keys-management") actions.push(getEncryptionKeysData());
+      if (tabId === "encryption") actions.push(getEncryptionKeysData());
 
       if (tabId === "authorized-apps") actions.push(getConsentList());
 

@@ -35,7 +35,7 @@
 
 "use client";
 
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import FilesSelector from "@onlyoffice/apps-ui-kit/selectors/Files";
@@ -47,6 +47,7 @@ import {
   FileType,
 } from "@docspace/shared/enums";
 import { getFileLink } from "@docspace/shared/api/files";
+import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
 import type { TRoom, TRoomSecurity } from "@docspace/shared/api/rooms/types";
 import type { TBreadCrumb } from "@onlyoffice/apps-ui-kit/components/selector";
 import type { Nullable } from "@docspace/shared/types";
@@ -69,6 +70,7 @@ import { getSelectFormatTranslation } from "@docspace/shared/utils";
 import { useDocumentTitle } from "@docspace/shared/hooks/useDocumentTitle";
 
 import { useSDKConfig } from "@/providers/SDKConfigProvider";
+import { isUnauthorizedError } from "@/app/media-viewer/_utils";
 
 const IS_TEST = process.env.NEXT_PUBLIC_E2E_TEST;
 
@@ -124,6 +126,7 @@ export default function FilesSelectorClient({
   const { t } = useTranslation(["Common"]);
 
   const isInit = useRef(false);
+  const [isSignedOut, setIsSignedOut] = useState(false);
 
   useDocumentTitle("FileSelector");
 
@@ -178,8 +181,17 @@ export default function FilesSelectorClient({
           : null;
 
       if (selectedFileInfo?.inPublic) {
-        const { sharedTo } = await getFileLink(selectedFileInfo.id as number);
-        const { id, title, requestToken, primary } = sharedTo;
+        let link: Awaited<ReturnType<typeof getFileLink>>;
+
+        try {
+          link = await getFileLink(selectedFileInfo.id as number);
+        } catch (error) {
+          if (!isUnauthorizedError(error)) throw error;
+          setIsSignedOut(true);
+          return;
+        }
+
+        const { id, title, requestToken, primary } = link.sharedTo;
         enrichedData.requestTokens = [{ id, primary, title, requestToken }];
       }
 
@@ -323,6 +335,8 @@ export default function FilesSelectorClient({
     ...roomTypeProps,
     ...selectorProps,
   };
+
+  if (isSignedOut) return <FrameAccessDenied isAppReadySent />;
 
   return (
     <FilesSelector

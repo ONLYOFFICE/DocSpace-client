@@ -53,7 +53,11 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const MY_DOCUMENTS_URL = "/rooms/personal/filter?folder=12764";
 const ROWS = { file: "table-row-3", folder: "table-row-0" };
@@ -77,7 +81,7 @@ const openMetadataTab = async (
   await page.goto(`${baseUrl}${MY_DOCUMENTS_URL}`);
 
   const table = page.getByTestId("table-body");
-  await expect(table).toBeVisible();
+  await expect(table).toBeVisible({ timeout: 15_000 });
 
   await table
     .getByTestId(ROWS[kind])

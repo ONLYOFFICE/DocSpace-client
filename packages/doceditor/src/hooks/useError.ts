@@ -44,11 +44,12 @@ import { TError } from "@/types";
 interface UseErrorProps {
   error?: TError;
   editorUrl?: string;
+  isSDK?: boolean;
 }
 
-const useError = ({ error, editorUrl }: UseErrorProps) => {
+const useError = ({ error, editorUrl, isSDK }: UseErrorProps) => {
   React.useEffect(() => {
-    if (error?.message === "unauthorized") {
+    if (error?.message === "unauthorized" && !isSDK) {
       keepPageForLogin();
 
       window.open(
@@ -69,7 +70,7 @@ const useError = ({ error, editorUrl }: UseErrorProps) => {
         "_self",
       );
     }
-  }, [error]);
+  }, [error, isSDK]);
 
   React.useEffect(() => {
     if (error?.status === 402) {

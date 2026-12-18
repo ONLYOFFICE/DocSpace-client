@@ -41,7 +41,8 @@ import {
   TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 import {
   createInvitationLink,
@@ -50,6 +51,9 @@ import {
   deleteInvitationLink,
   updateInvitationLink,
 } from "@docspace/shared/__mocks__/handlers/files/roomInvite";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Room invite", () => {
   test.beforeEach(({ mockRequest }) => {

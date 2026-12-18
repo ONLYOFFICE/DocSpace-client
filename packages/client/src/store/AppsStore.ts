@@ -201,6 +201,9 @@ class AppsStore {
     return this.settingsStore.standalone;
   }
 
+  isDecidedByList = (id: string): boolean =>
+    this.canManageApps || id === PRIVATE_ROOMS_APP_ID;
+
   // Whether the app is on offer - in the sidebar, on the dashboard and at its
   // URL. Optimistic until the list arrives, since every app ships enabled by
   // default: the sidebar must not flash the whole catalog under "Not installed"
@@ -211,7 +214,7 @@ class AppsStore {
     if (!this.isLoaded) return true;
     // The server closes private rooms by the state of their app on every
     // installation, so that one app is read outside standalone too.
-    if (!this.canManageApps && id !== PRIVATE_ROOMS_APP_ID) return true;
+    if (!this.isDecidedByList(id)) return true;
     return this.isEnabled(id);
   };
 

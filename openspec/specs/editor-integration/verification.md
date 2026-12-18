@@ -58,7 +58,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Storage quota in the editor** | | |
 | Room, user, portal; on opening or during editing | `src/components/Bar/index.tsx:55-127` | CODE-ONLY |
 | **Session expiry** | | |
-| Document kept for the user it was open for, or for anyone in a tab that never showed a user | `src/hooks/__tests__/referenceUrl.test.tsx:102, 110, 125` | UNIT-CONFIRMED |
+| Document kept for the user it was open for, or for anyone in a tab that never showed a user | `src/hooks/__tests__/referenceUrl.test.tsx:109, 117, 132` | UNIT-CONFIRMED |
 | Session checked by its lifetime, editor closed, sign-in | `src/hooks/useSessionLifetime.ts` | CODE-ONLY |
 | **The mobile app offer** | | |
 | Offer rendered on phone and tablet | `deeplink.spec.ts:46` | E2E-CONFIRMED |

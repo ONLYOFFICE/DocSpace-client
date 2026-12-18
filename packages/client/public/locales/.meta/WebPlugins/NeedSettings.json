@@ -3,7 +3,7 @@
   "content": "Need enter settings",
   "content_en_sha1_hash": "7c8461e2e83ab971323d60705984dfd56a9fc031",
   "created_at": "2025-05-19T21:30:49.912Z",
-  "updated_at": "2026-12-02T16:00:45.641Z",
+  "updated_at": "2026-12-07T11:41:02.166Z",
   "comment": {
     "text": "This is a status label indicating that a plugin requires configuration. It appears in the plugin's information dialog.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginInfoDialog.tsx",
-      "line_number": 85,
-      "context": "if (note) return note.text;\n if (!row.plugin) return null;\n \n return row.plugin.status === PluginStatus.active\n ? t(\"NotNeedSettings\")\n : t(\"NeedSettings\");\n };\n \n const status = getStatus();\n const failure = note?.kind === \"load\" || note?.kind === \"init\" ? note.text : null;\n const homePage = getHomePageUrl(row.homePage);",
+      "line_number": 83,
+      "context": "if (note) return note.title;\n if (!row.plugin) return null;\n \n return row.plugin.status === PluginStatus.active\n ? t(\"NotNeedSettings\")\n : t(\"NeedSettings\");\n };\n \n const status = getStatus();\n const reason = note?.text ?? null;\n const homePage = getHomePageUrl(row.homePage);",
       "module": "/packages/client"
     }
   ],

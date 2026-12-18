@@ -3,7 +3,7 @@
   "content": "Use the Plugin SDK to add new functionality, connect third-party services, or improve the existing experience. Sample plugins come with source code on {{github}}.",
   "content_en_sha1_hash": "63a2f487fe72df505e94493b8c48d77431a8b61c",
   "created_at": "2026-12-01T13:53:57.536Z",
-  "updated_at": "2026-12-02T16:00:45.639Z",
+  "updated_at": "2026-12-07T07:47:33.773Z",
   "comment": {
     "text": "Description at the top of the Plugin SDK page in Developer Tools for a user who can neither upload nor enable plugins, so it names no action. {{github}} is the brand name GitHub, where the sample plugins' source code is published.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx",
-      "line_number": 394,
+      "line_number": 414,
       "context": "? isAdmin\n ? t(\"PluginSDKAdminDescription\", { github })\n : t(\"PluginSDKUserDescription\", { github })\n : isAdmin && enablePlugins\n ? t(\"PluginSDKListDescription\", { github })\n : t(\"PluginSDKNoUploadDescription\", { github })}\n </Text>\n <Text\n className={styles.secondaryText}\n fontSize=\"13px\"\n lineHeight=\"20px\"",
       "module": "/packages/client"
     }

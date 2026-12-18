@@ -28,7 +28,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Page closed where renaming is not allowed | `route:375-380` | CODE-ONLY |
 | Name rules on the server | `server`, "Rules a portal name has to pass"; "Renaming a portal" | SERVER-SPEC |
 | **Asking for deactivation or deletion** | | |
-| Deletion page reachable for the Owner of an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:233` | E2E-CONFIRMED |
+| Deletion page reachable for the Owner of an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:235` | E2E-CONFIRMED |
 | Owner only; email sent; disabled until the email is confirmed; dialog with a subscription | `route:238-247`; `deleteData/portalDeletion.js`; `deleteData/portalDeactivation.js` | CODE-ONLY |
 | Owner only on the server | `../server/openspec/specs/user-type-permissions/spec.md`, "Portal settings" | SERVER-SPEC |
 | **Changing the portal owner** | | |
@@ -52,6 +52,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 
 | What | Why | Where |
 |---|---|---|
-| The unpaid portal: tariff page for admins, unavailable page for members | Owned by `billing` | `packages/client/__tests__/unpaid-portal-requests.spec.ts:194-246` |
+| The unpaid portal: tariff page for admins, unavailable page for members | Owned by `billing` | `packages/client/__tests__/unpaid-portal-requests.spec.ts:196-248` |
 | Wrong portal name and unreachable portal | Owned by `app-shell` | `packages/login/__tests__/portalNotFound.spec.ts`; `packages/client/__tests__/portal-not-found.spec.ts` |
 | Starting a restore | Owned by `backup-and-restore` | `packages/client/src/components/dialogs/PreparationPortalDialog/` |

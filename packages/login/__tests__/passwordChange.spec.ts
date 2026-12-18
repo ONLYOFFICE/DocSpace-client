@@ -36,7 +36,7 @@
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import { getUrlWithQueryParams } from "./helpers/getUrlWithQueryParams";
-import { test } from "./fixtures/base";
+import { expect, test } from "./fixtures/base";
 import {
   confirmHandler,
   ErrorConfirm,
@@ -121,6 +121,8 @@ test("password change error invalid", async ({
   serverRequestInterceptor.use(confirmHandler(port, ErrorConfirm.Invalid));
 
   await page.goto(`${baseUrl}${URL_WITH_PARAMS}`);
+
+  await expect(page).toHaveURL(/\/login\/error\/link-invalid$/);
 
   await expectScreenshot(page,[
     "desktop",

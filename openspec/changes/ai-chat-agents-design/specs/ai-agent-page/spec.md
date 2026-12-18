@@ -96,7 +96,7 @@ Leave agent SHALL ask for confirmation with the warning of `ai-agent-access` "Le
 - **THEN** the Agents list opens without that agent, and the conversations the Member had with it are not listed anywhere
 
 ### Requirement: No sources column on the page
-The page SHALL NOT show a column or a strip of sources beside the chat. The agent's skill sets, knowledge bases and the user's data sources SHALL be shown in the Info panel's Context tab and in the composer's "+" menu.
+The page SHALL NOT show a column or a strip of sources beside the chat. The agent's skill sets, knowledge bases and the user's working folders SHALL be shown in the Info panel's Context tab and in the composer's "+" menu.
 
 #### Scenario: Desktop
 - **WHEN** a Member opens an agent's page on desktop with the Info panel closed

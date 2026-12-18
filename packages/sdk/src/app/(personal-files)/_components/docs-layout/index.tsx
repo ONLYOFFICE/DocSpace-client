@@ -388,6 +388,13 @@ const DocsLayoutCore = observer(
       confirmRename,
     } = useRenameActions();
 
+    const { defaultUploadFilesToFolder } = docsActions;
+    const uploadDecryptedCopies = React.useCallback(
+      (files: File[], folderId: number | string) =>
+        defaultUploadFilesToFolder(files, folderId, true),
+      [defaultUploadFilesToFolder],
+    );
+
     const {
       selectorDialogVisible,
       selectorMode,
@@ -414,7 +421,7 @@ const DocsLayoutCore = observer(
       closeConflictDialog,
       confirmConflict,
     } = useFileOperations({
-      uploadDecryptedFiles: docsActions.defaultUploadFilesToFolder,
+      uploadDecryptedFiles: uploadDecryptedCopies,
     });
 
     const {

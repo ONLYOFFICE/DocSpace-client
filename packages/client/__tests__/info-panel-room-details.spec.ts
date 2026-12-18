@@ -52,7 +52,11 @@ import {
   fileSharedUsersHandler,
   roomContentHandler,
 } from "@docspace/shared/__mocks__/handlers";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Public Room id from the roomList mock (getRoomList index 0, roomType 6)
 const ROOM_ID = 33;

@@ -38,7 +38,8 @@ import type { Locator, Page } from "@playwright/test";
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e/utils";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
@@ -54,6 +55,9 @@ import {
   updateRoomGroupIconHandler,
   roomListResolver,
 } from "@docspace/shared/__mocks__/handlers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Rooms of the default list that get a file lifetime: a short title and the
 // one whose title is far wider than the selector.
@@ -743,6 +747,7 @@ test.describe("Room grouping", () => {
       // Room selector should open
       const roomSelector = page.getByTestId("room_selector");
       await expect(roomSelector).toBeVisible();
+      await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
       // Screenshot: Room selector panel for creating a new group
       await expectScreenshot(page, [
@@ -796,6 +801,7 @@ test.describe("Room grouping", () => {
 
       if (await submitButton.isVisible()) {
         await expect(submitButton).toBeDisabled();
+        await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
         // Screenshot: Room selector with disabled Select button
         await expectScreenshot(page, [
@@ -1003,6 +1009,7 @@ test.describe("Room grouping", () => {
       // Room selector should open for editing group rooms
       const roomSelector = page.getByTestId("room_selector");
       await expect(roomSelector).toBeVisible();
+      await expect(roomSelector.getByTestId("selector-item-0")).toBeVisible();
 
       // Screenshot: Room list panel for editing group rooms
       await expectScreenshot(page, [

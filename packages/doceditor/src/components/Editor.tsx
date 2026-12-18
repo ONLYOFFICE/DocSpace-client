@@ -43,12 +43,19 @@ import { DocumentEditor, type IConfig } from "@onlyoffice/apps-ui-kit/document-e
 
 import { ThemeKeys } from "@docspace/shared/enums";
 import { getEditorTheme } from "@docspace/shared/utils";
+import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { EDITOR_ID } from "@docspace/shared/constants";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
 import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import ErrorContainer from "@onlyoffice/apps-ui-kit/components/error-container/ErrorContainer";
+import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
+import { FormWrapper } from "@onlyoffice/apps-ui-kit/components/form-wrapper";
+import { Loader, LoaderTypes } from "@onlyoffice/apps-ui-kit/components/loader";
 import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
+import PortalLogo from "@onlyoffice/apps-ui-kit/components/portal-logo/PortalLogo";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
 
 import UserAvatarBaseSvgUrl from "PUBLIC_DIR/images/avatar.editor.base.svg?url";
@@ -81,16 +88,25 @@ import Bar from "./Bar";
 
 type TCustomization = NonNullable<IConfig["editorConfig"]>["customization"];
 
-/** A message under the bar, in place of the editor. */
+type TKeyFlowText =
+  | "Common:PrivateRoomLockedBarTitle"
+  | "Common:EncryptedFileUnlockToOpen"
+  | "Common:EncryptedFileNoAccessYet"
+  | "Common:EncryptedFileCannotOpenHeader"
+  | "Common:EncryptedFileKeyReplacedHint"
+  | "Common:EncryptionKeyMissingHeader"
+  | "Common:EncryptionKeyMissingHint"
+  | "Common:EncryptionKeysLoadFailedHeader"
+  | "Common:EncryptionKeysLoadFailedHint"
+  | "Common:PrivateLinkOpenWholeHeader"
+  | "Common:PrivateLinkOpenWholeHint"
+  | "Common:SomethingWentWrong";
+
+/** A page under the bar, in place of the editor. */
 type TKeyFlowEnd = {
-  /** i18n key of the message. */
-  message:
-    | "Common:EncryptedFileUnlockToOpen"
-    | "Common:EncryptedFileNoAccessYet"
-    | "Common:EncryptedFileKeyReplaced"
-    | "Common:EncryptionKeysNotConfigured"
-    | "Common:EncryptionKeysLoadFailed"
-    | "Common:SomethingWentWrong";
+  /** i18n keys of the header and of the hint under it. */
+  header: TKeyFlowText;
+  hint?: TKeyFlowText;
   /** i18n key of the button that repeats the step, where it can be repeated. */
   action?: "Common:UnlockKey" | "Common:TryAgain";
 };
@@ -98,17 +114,29 @@ type TKeyFlowEnd = {
 // Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready"
 const KEY_FLOW_ENDS: Partial<Record<TFileEncryptionStatus, TKeyFlowEnd>> = {
   "unlock-cancelled": {
-    message: "Common:EncryptedFileUnlockToOpen",
+    header: "Common:PrivateRoomLockedBarTitle",
+    hint: "Common:EncryptedFileUnlockToOpen",
     action: "Common:UnlockKey",
   },
-  "no-access": { message: "Common:EncryptedFileNoAccessYet" },
-  "key-replaced": { message: "Common:EncryptedFileKeyReplaced" },
-  "no-key": { message: "Common:EncryptionKeysNotConfigured" },
+  "no-access": { header: "Common:EncryptedFileNoAccessYet" },
+  "key-replaced": {
+    header: "Common:EncryptedFileCannotOpenHeader",
+    hint: "Common:EncryptedFileKeyReplacedHint",
+  },
+  "no-key": {
+    header: "Common:EncryptionKeyMissingHeader",
+    hint: "Common:EncryptionKeyMissingHint",
+  },
   "load-failed": {
-    message: "Common:EncryptionKeysLoadFailed",
+    header: "Common:EncryptionKeysLoadFailedHeader",
+    hint: "Common:EncryptionKeysLoadFailedHint",
     action: "Common:TryAgain",
   },
-  error: { message: "Common:SomethingWentWrong" },
+  error: { header: "Common:SomethingWentWrong" },
+  "link-incomplete": {
+    header: "Common:PrivateLinkOpenWholeHeader",
+    hint: "Common:PrivateLinkOpenWholeHint",
+  },
 };
 
 /**
@@ -127,47 +155,69 @@ const LinkPasswordForm = ({
   const [password, setPassword] = React.useState("");
 
   return (
-    <form
-      data-testid="link-password-form"
-      style={{ display: "flex", flexDirection: "column", gap: "16px" }}
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (password) onSubmit(password);
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "32px",
       }}
     >
-      <div>{t("Common:PasswordRequired")}</div>
-      <PasswordInput
-        simpleView
-        id="link-password"
-        inputName="password"
-        placeholder={t("Common:Password")}
-        inputValue={password}
-        hasError={isWrong}
-        size={InputSize.large}
-        scale
-        autoComplete="off"
-        onChange={(event) => setPassword(event.target.value)}
-      />
-      {isWrong ? (
-        <div data-testid="link-password-wrong" role="alert">
-          {t("Common:PrivateLinkWrongPasswordOrAddress")}
-        </div>
-      ) : null}
-      <Button
-        primary
-        type="submit"
-        size={ButtonSize.medium}
-        label={t("Common:ContinueButton")}
-        testId="link-password-submit"
-      />
-    </form>
+      <PortalLogo />
+      <FormWrapper>
+        <form
+          data-testid="link-password-form"
+          style={{ display: "flex", flexDirection: "column", gap: "16px" }}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (password) onSubmit(password);
+          }}
+        >
+          <Text fontSize="16px" fontWeight="600">
+            {t("Common:PasswordRequired")}
+          </Text>
+          <FieldContainer
+            isVertical
+            labelVisible={false}
+            hasError={isWrong}
+            errorMessage={t("Common:PrivateLinkWrongPasswordOrAddress")}
+          >
+            <PasswordInput
+              simpleView
+              id="link-password"
+              inputName="password"
+              placeholder={t("Common:Password")}
+              inputValue={password}
+              hasError={isWrong}
+              size={InputSize.large}
+              scale
+              autoComplete="off"
+              isDisableTooltip
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </FieldContainer>
+          <Button
+            primary
+            type="submit"
+            size={ButtonSize.medium}
+            label={t("Common:ContinueButton")}
+            testId="link-password-submit"
+          />
+        </form>
+      </FormWrapper>
+    </div>
   );
 };
 
 const EditorMessage = ({
   config,
   children,
-}: Pick<EditorProps, "config"> & { children: React.ReactNode }) => (
+  isFullPage,
+}: Pick<EditorProps, "config"> & {
+  children: React.ReactNode;
+  /** The child fills the screen itself, as the error container of the kit does. */
+  isFullPage?: boolean;
+}) => (
   <div
     style={{
       display: "flex",
@@ -187,15 +237,19 @@ const EditorMessage = ({
       <Bar quotaExceededScope={config?.quotaExceededScope} />
     </div>
     <div
-      style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        padding: "24px",
-      }}
+      style={
+        isFullPage
+          ? { flex: 1, minHeight: 0 }
+          : {
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              padding: "24px",
+            }
+      }
     >
       {children}
     </div>
@@ -551,18 +605,30 @@ const EditorBody = ({
     encryption.status !== "ready";
 
   // The keys are spelled out so the locale scanner finds them.
-  const keyFlowMessage = (end: TKeyFlowEnd) => {
-    switch (end.message) {
+  const keyFlowText = (key: TKeyFlowText) => {
+    switch (key) {
+      case "Common:PrivateRoomLockedBarTitle":
+        return t("Common:PrivateRoomLockedBarTitle");
       case "Common:EncryptedFileUnlockToOpen":
         return t("Common:EncryptedFileUnlockToOpen");
       case "Common:EncryptedFileNoAccessYet":
         return t("Common:EncryptedFileNoAccessYet");
-      case "Common:EncryptedFileKeyReplaced":
-        return t("Common:EncryptedFileKeyReplaced");
-      case "Common:EncryptionKeysNotConfigured":
-        return t("Common:EncryptionKeysNotConfigured");
-      case "Common:EncryptionKeysLoadFailed":
-        return t("Common:EncryptionKeysLoadFailed");
+      case "Common:EncryptedFileCannotOpenHeader":
+        return t("Common:EncryptedFileCannotOpenHeader");
+      case "Common:EncryptedFileKeyReplacedHint":
+        return t("Common:EncryptedFileKeyReplacedHint");
+      case "Common:EncryptionKeyMissingHeader":
+        return t("Common:EncryptionKeyMissingHeader");
+      case "Common:EncryptionKeyMissingHint":
+        return t("Common:EncryptionKeyMissingHint");
+      case "Common:EncryptionKeysLoadFailedHeader":
+        return t("Common:EncryptionKeysLoadFailedHeader");
+      case "Common:EncryptionKeysLoadFailedHint":
+        return t("Common:EncryptionKeysLoadFailedHint");
+      case "Common:PrivateLinkOpenWholeHeader":
+        return t("Common:PrivateLinkOpenWholeHeader");
+      case "Common:PrivateLinkOpenWholeHint":
+        return t("Common:PrivateLinkOpenWholeHint");
       default:
         return t("Common:SomethingWentWrong");
     }
@@ -573,8 +639,10 @@ const EditorBody = ({
       ? t("Common:UnlockKey")
       : t("Common:TryAgain");
 
-  const renderMessage = (message: React.ReactNode) => (
-    <EditorMessage config={config}>{message}</EditorMessage>
+  const renderMessage = (message: React.ReactNode, isFullPage?: boolean) => (
+    <EditorMessage config={config} isFullPage={isFullPage}>
+      {message}
+    </EditorMessage>
   );
 
   if (isEncryptionGating && encryption.status === "link-password") {
@@ -589,27 +657,48 @@ const EditorBody = ({
 
   if (isEncryptionGating) {
     const end = KEY_FLOW_ENDS[encryption.status];
-    if (!end) return renderMessage(t("Common:LoadingProcessing"));
+    if (!end) {
+      return renderMessage(<Loader type={LoaderTypes.track} size="48px" />);
+    }
 
+    // Spec: private-rooms/editor-integration, "Pages in place of an encrypted file share the look of the visitor's page"
     return renderMessage(
-      <>
-        <div data-testid="encryption-key-message">{keyFlowMessage(end)}</div>
+      <ErrorContainer
+        headerText={keyFlowText(end.header)}
+        bodyText={end.hint ? keyFlowText(end.hint) : undefined}
+        hideLogo
+      >
         {/* Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready" */}
         {encryption.status === "no-key" && user && !user.isVisitor ? (
           <NoKeyDialog accountLabel={user.email} />
         ) : null}
         {end.action ? (
-          <div style={{ marginTop: "16px" }}>
-            <Button
-              primary
-              size={ButtonSize.medium}
-              label={keyFlowAction(end.action)}
-              onClick={encryption.retry}
-              testId="encryption-key-retry"
-            />
-          </div>
+          <Button
+            primary
+            size={ButtonSize.medium}
+            label={keyFlowAction(end.action)}
+            onClick={encryption.retry}
+            testId="encryption-key-retry"
+          />
         ) : null}
-      </>,
+        {/* Spec: private-rooms/editor-integration, "The page of a linked file opened without its secret leads to Documents" */}
+        {encryption.status === "link-incomplete" && user && !user.isVisitor ? (
+          <Button
+            primary
+            size={ButtonSize.medium}
+            label={t("Common:GoToSection", {
+              sectionName: t("Common:Files"),
+            })}
+            onClick={() =>
+              window.location.assign(
+                combineUrl(window.ClientConfig?.proxy?.url, "/rooms/personal"),
+              )
+            }
+            testId="go-to-documents"
+          />
+        ) : null}
+      </ErrorContainer>,
+      true,
     );
   }
 

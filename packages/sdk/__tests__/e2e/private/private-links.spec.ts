@@ -79,7 +79,7 @@ test.describe("No external links of private items in the SDK", () => {
     // The page of the portal, with the part after # carried over, and not
     // the password form of an ordinary link.
     await expect(page).toHaveURL(
-      `${baseUrl}/share/private?key=${LINK_KEY}&folder=${FOLDER_ID}#${secret}`,
+      `${baseUrl}/share/encrypted?key=${LINK_KEY}&folder=${FOLDER_ID}#${secret}`,
     );
     expect(new URL(page.url()).pathname).not.toContain("public-room");
   });

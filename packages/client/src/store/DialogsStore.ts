@@ -264,8 +264,6 @@ class DialogsStore {
 
   selectFileKnowledgeRoomDialogVisible = false;
 
-  generateSkillDialogVisible = false;
-
   /** The skill file the "Edit skill" dialog is open on. */
   editSkillFile: Nullable<TFile> = null;
 
@@ -392,6 +390,12 @@ class DialogsStore {
   };
 
   createRoomTemplateDialogVisible = false;
+
+  // The room a knowledge base is being made from, while its dialog is open.
+  createKnowledgeBaseFromRoomDialog: {
+    visible: boolean;
+    room: Nullable<TRoom>;
+  } = { visible: false, room: null };
 
   templateAccessSettingsVisible = false;
 
@@ -1058,11 +1062,6 @@ class DialogsStore {
     this.selectFileKnowledgeRoomDialogVisible = visible;
   };
 
-  /** The panel that writes a skill with AI into the current Instructions room. */
-  setGenerateSkillDialogVisible = (visible: boolean) => {
-    this.generateSkillDialogVisible = visible;
-  };
-
   /** Opens the skill dialog empty, to create a skill in the skill set. */
   setNewSkillFolderId = (folderId: Nullable<number | string>) => {
     this.newSkillFolderId = folderId;
@@ -1283,6 +1282,16 @@ class DialogsStore {
     this.fillPDFDialogData = {
       visible,
       data,
+    };
+  };
+
+  setCreateKnowledgeBaseFromRoomDialog = (
+    visible: boolean,
+    room: Nullable<TRoom> = null,
+  ) => {
+    this.createKnowledgeBaseFromRoomDialog = {
+      visible,
+      room: visible ? room : null,
     };
   };
 

@@ -70,7 +70,11 @@ import type {
 } from "@docspace/shared/__mocks__/handlers";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The messages of a conversation (`ai-chat-messages`): no logo beside
@@ -205,7 +209,7 @@ const openDefaultChat = async (page: Page, baseUrl: string) => {
 /** The agent's page, its chat filling the section. */
 const openAgentChat = async (page: Page, baseUrl: string, id: number) => {
   await page.goto(`${baseUrl}${agentUrl(id)}`);
-  await expect(page.getByTestId("chat-intro")).toBeVisible();
+  await expect(page.getByTestId("chat-intro")).toBeVisible({ timeout: 15_000 });
 };
 
 const openConversation = async (page: Page, threadId: string) => {

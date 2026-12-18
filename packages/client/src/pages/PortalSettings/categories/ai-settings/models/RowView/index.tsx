@@ -52,7 +52,7 @@ import {
   CachePriceTooltip,
   type TCachePriceBreakdown,
 } from "../CachePriceTooltip";
-import { ByokBadge } from "../sub-components/ByokBadge";
+import { ByokBadge } from "SRC_DIR/components/ByokBadge";
 import { isByokModel } from "../utils";
 import ModelsDescription from "../ModelsDescription";
 

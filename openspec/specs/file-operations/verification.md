@@ -30,7 +30,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Uploading files and folders** | | |
 | Session in parts, finalize once, slot freed and next file chained | `upload/UploadDataStore.chunks.test.ts:94, 141, 212, 780` | UNIT-CONFIRMED |
 | At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1072` | UNIT-CONFIRMED |
-| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 255` | UNIT-CONFIRMED |
+| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 304` | UNIT-CONFIRMED |
 | Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
 | `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
@@ -39,7 +39,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545` | UNIT-CONFIRMED |
 | **Upload errors and retry** | | |
 | A failed file does not stop the rest; aggregate toast | `upload/UploadDataStore.chunks.test.ts:913, 990` | UNIT-CONFIRMED |
-| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:287, 316, 343, 355` | UNIT-CONFIRMED |
+| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:336, 365, 392, 404` | UNIT-CONFIRMED |
 | Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 161, 210, 248` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:456, 557` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
@@ -57,11 +57,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Duplicating** | | |
 | Duplicate runs and loops the operation | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:188` | UNIT-CONFIRMED |
 | **Moving to the Trash** | | |
-| Dialog text: Trash, 30 days, "Don't ask again" | `delete-dialog.spec.ts:140-162` | E2E-CONFIRMED |
-| Hint points to My profile → File management | `delete-dialog.spec.ts:164-180` | E2E-CONFIRMED |
-| Without the box: asks again, nothing written | `delete-dialog.spec.ts:182-195` | E2E-CONFIRMED |
-| Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:197-211` | E2E-CONFIRMED |
-| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:213-231`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
+| Dialog text: Trash, 30 days, "Don't ask again" | `delete-dialog.spec.ts:144-166` | E2E-CONFIRMED |
+| Hint points to My profile → File management | `delete-dialog.spec.ts:168-184` | E2E-CONFIRMED |
+| Without the box: asks again, nothing written | `delete-dialog.spec.ts:186-199` | E2E-CONFIRMED |
+| Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:201-215` | E2E-CONFIRMED |
+| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:217-235`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
 | Item moved to the Trash | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:227, 234` | UNIT-CONFIRMED |
 | **Deleting for good** | | |
 | Permanent wording, item named, plural for several; Trash wording kept where it applies | `packages/client/src/components/dialogs/DeleteDialog/__tests__/DeleteDialog.helper.test.tsx:72-113` | UNIT-CONFIRMED |

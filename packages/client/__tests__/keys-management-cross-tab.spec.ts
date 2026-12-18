@@ -50,7 +50,11 @@ import {
   serializeIdentity,
 } from "@docspace/shared/services/encryption/identity";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // Spec: private-rooms/key-management, "A lock reaches every tab of the user",
 // "Other tabs read the key list again after a key change" and "A newly
@@ -109,7 +113,7 @@ async function openSecondTab(page: Page, handlers: RequestHandler[]) {
 const keyState = (page: Page) => page.getByTestId("key_lock_state");
 
 async function openKeysManagement(page: Page, baseUrl: string) {
-  await page.goto(`${baseUrl}/profile/keys-management`);
+  await page.goto(`${baseUrl}/profile/encryption`);
   await expect(keyState(page)).toHaveText("Key locked", { timeout: 15_000 });
 }
 

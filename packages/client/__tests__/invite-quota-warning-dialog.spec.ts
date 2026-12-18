@@ -51,7 +51,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { quotaSuccess } from "@docspace/shared/__mocks__/handlers/portal/quota";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 /**
  * The warning a paid portal shows when an admin is invited past the plan's

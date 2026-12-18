@@ -175,7 +175,7 @@ export type TItem = {
   isFavorite?: boolean;
   isTemplate?: boolean;
   isAvailable?: boolean;
-  vectorizationStatus?: VectorizationStatus;
+  vectorizationStatus?: VectorizationStatus | null;
   activeEditors?: Record<string, string>;
   editingBy?: Record<string, string>;
   fileEntryType?: number;

@@ -65,6 +65,29 @@ their email otherwise. When the payer has left, the owner SHALL be offered the p
 - **WHEN** an administrator who is not the payer opens the tariff plan
 - **THEN** the warning is shown and the plan button is disabled
 
+### Requirement: Handing billing over
+
+On the payment method page the owner and the payer SHALL read that billing is handed over by changing the customer
+email in the provider's portal to the email of another full admin, and that the wallet, the card and the plan stay;
+other administrators SHALL get neither that line nor the link to the portal.
+
+#### Scenario: Payer on the payment method page
+
+- **WHEN** the payer opens the payment method page
+- **THEN** their card is marked as their own, with a link to the provider's portal and the line on handing billing over
+
+### Requirement: Payer email that matches no contact
+
+When the customer email in the provider's portal belongs to no contact of the portal, the payment method page SHALL name that
+email, say that the plan, the wallet and the add-ons keep working, and tell the owner to change the email to the
+email of a full admin, with the link to the portal; other administrators SHALL be told that billing and the add-ons keep
+working and to contact the owner to assign a new payer, without it.
+
+#### Scenario: Owner sees the unmatched email
+
+- **WHEN** the owner opens the payment method page and the customer email matches no contact
+- **THEN** the card names the email, says billing keeps working and links to the provider's portal
+
 ### Requirement: Unlinked or expired card
 
 When the linked card is unlinked or expired, the payer SHALL be offered to link a new one, from the tariff plan and
@@ -86,6 +109,36 @@ method; in the grace period it SHALL ask to top up and renew; an unlinked card S
 
 - **WHEN** an administrator who is not the payer opens Overview
 - **THEN** the same cards are shown without the wallet actions
+
+### Requirement: Active add-ons
+
+The add-ons card SHALL count the active add-ons and group them into subscriptions and pay as you go, each against
+its limit or `Common:NoLimit`. Without a spending limit each AI service SHALL show its own spend. A portal limit
+SHALL merge the AI services into one row: spent against the limit, a per-service legend and the reset date or
+`Common:AddonLimitLifetime`; a disabled limit SHALL NOT count. A per-user limit SHALL be explained with a link to
+Contacts; the portal limit SHALL win over it.
+
+#### Scenario: Portal limit
+
+- **WHEN** a portal spending limit is enabled
+- **THEN** AI agents & tools and AI search are one row with the spent amount against the limit and each service's share
+- **AND** a per-user limit is not mentioned
+
+#### Scenario: Per-user limit
+
+- **WHEN** only a per-user spending limit is set
+- **THEN** the AI row explains the limit and its period (`Common:AddonPerUserLimitMonth`) and its link opens Contacts
+
+### Requirement: Active services
+
+The add-ons card SHALL take the portal's active services as one entry per wallet service in force, under one of
+six names today: disk storage, backups, AI tools, AI search, Docs Connect and its dev pack; the Docs Connect trial
+is reported as Docs Connect. There SHALL be no separate BYOK entry: BYOK spend is merged into AI tools.
+
+#### Scenario: Four services in force
+
+- **WHEN** a portal has disk storage in its tariff and backups, AI tools and AI search switched on
+- **THEN** the card counts four add-ons, one per service
 
 ### Requirement: Tariff plan
 
@@ -249,8 +302,8 @@ plan with its previous size.
 ### Requirement: Usage and invoices
 
 Usage SHALL break the spend down by service for a chosen period, by service or by month, order a report for it, and
-lead from each row to the page it is billed from. Invoices SHALL list the completed top-ups of the last four weeks
-with their type and a View invoice link opening the provider's page in a new tab, filterable by type.
+lead from each row to the page it is billed from. Invoices SHALL list the completed top-ups of the last six
+months with their type and a View invoice link opening the provider's page in a new tab, filterable by type.
 
 #### Scenario: Period without spend
 

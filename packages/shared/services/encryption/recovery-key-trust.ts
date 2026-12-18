@@ -253,7 +253,7 @@ let latest = 0;
 let running: Promise<unknown> = Promise.resolve();
 const issuedAnswers = new Map<string, Promise<boolean>>();
 
-// Spec: encryption-core, "A device without a pin takes an issued file key by the user's record or a confirmation"
+// Spec: encryption-core, "An issued file key waits for a confirmed pin of the recovery key"
 export function trustIssuedRecoveryKey(
   owner: PinOwner,
   keyId: string,
@@ -264,14 +264,23 @@ export function trustIssuedRecoveryKey(
   if (asked) return asked;
   const answer = (async () => {
     await running;
-    if ((await pinStore(owner).readKeys(RECOVERY_KEY_PIN_NAME))?.length) return true;
+    const stored = await pinStore(owner).readRecordOf(RECOVERY_KEY_PIN_NAME);
+    if (stored === undefined) return false;
+    const pinned = (stored?.keys.length ?? 0) > 0;
+    if (pinned && stored?.extras?.origin === "confirmed" && sameKeyId(stored.extras.keyId, keyId)) {
+      return true;
+    }
+    // Spec: encryption-core, "The dialog for an issued file accepts no changed recovery key"
     const key = state.key;
-    if (!key || !sameKeyId(key.id, keyId) || !(await confirm(key))) return false;
+    if (state.outcome !== "trusted" || !key || !sameKeyId(key.id, keyId)) return false;
+    if (sameKeyId(refusedKeyId, keyId) || !(await confirm(key))) return false;
     latest += 1;
     if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) return false;
     openedForChange = null;
-    await remember(owner, key, state.decision, true, { origin: "confirmed" });
-    publish(settle("trusted", key, state.decision, true, state.recordRead, false));
+    const decision = pinned ? state.decision : "none";
+    const noticeShown = pinned ? state.noticeShown : true;
+    await remember(owner, key, decision, noticeShown, { origin: "confirmed" });
+    publish(settle("trusted", key, decision, noticeShown, state.recordRead, false));
     return true;
   })();
   issuedAnswers.set(id, answer);
@@ -347,8 +356,13 @@ async function remember(
 ): Promise<boolean> {
   const tofu = pinStore(owner);
   const known = (await tofu.readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras;
-  const origin =
-    options.taken?.origin ?? options.origin ?? known?.origin ?? "first-seen";
+  // A record seen for the first time never lowers a confirmed pin of the same key.
+  const confirmedHere = known?.origin === "confirmed" && sameKeyId(known.keyId, key.id);
+  const origin = options.taken
+    ? confirmedHere
+      ? "confirmed"
+      : options.taken.origin
+    : (options.origin ?? known?.origin ?? "first-seen");
   const lastWrittenAt = known?.recordWrittenAt ?? 0;
   // A stored record is announced to every page of the user, this one too:
   // writing an unchanged one would have them answer each other.

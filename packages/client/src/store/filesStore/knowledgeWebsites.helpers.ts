@@ -60,16 +60,17 @@ export const WEBSITE_CONTEXT_OPTIONS = [
 export const getWebsiteItemId = (websiteId: number) =>
   `${WEBSITE_ITEM_ID_PREFIX}${websiteId}`;
 
-export const isWebsiteItem = (
-  item?: { isWebsite?: boolean } | null,
-): boolean => !!item?.isWebsite;
+// Any list item is accepted: the file types of the stores do not declare
+// isWebsite, only the rows built by buildWebsiteItems carry it.
+export const isWebsiteItem = (item?: object | null): boolean =>
+  !!(item as { isWebsite?: boolean } | null | undefined)?.isWebsite;
 
 /**
  * A selection without its websites. Download, copy and move work on files and
  * folders by id; a website's row id is neither, so every place that turns a
  * selection into ids for those operations goes through this first.
  */
-export const withoutWebsites = <T extends { isWebsite?: boolean }>(
+export const withoutWebsites = <T extends object>(
   items: T[],
 ): T[] =>
   items.some((item) => isWebsiteItem(item))
@@ -82,7 +83,7 @@ export const withoutWebsites = <T extends { isWebsite?: boolean }>(
  * websites only has nothing to act on; an empty one is judged as before, by
  * the callers' own selection checks.
  */
-export const canActOnNonWebsites = <T extends { isWebsite?: boolean }>(
+export const canActOnNonWebsites = <T extends object>(
   selection: T[],
   predicate: (item: T) => unknown,
 ): boolean => {

@@ -155,6 +155,8 @@ import type {
 import { buildFilesListItems } from "./filesStore/filesList.helpers";
 import {
   buildWebsiteItems,
+  fetchShiftedItems,
+  getWebsiteInsertIndex,
   getWebsiteItemId,
   withoutWebsites,
   type TKnowledgeWebsiteEvent,
@@ -1151,7 +1153,9 @@ class FilesStore {
 
   /**
    * A website added to the open knowledge base, by this client or reported
-   * by the socket: it goes first, as the newest does, and counts in the total.
+   * by the socket: it takes its place in the list's order and counts in the
+   * total. When that place is past the loaded websites and more of them are
+   * still to come, the row is left to the page that holds it.
    */
   addWebsite = (website: TKnowledgeWebsite) => {
     if (this.websites.some((w) => w.id === website.id)) return;
@@ -1159,7 +1163,25 @@ class FilesStore {
     const newFilter = this.filter.clone();
     newFilter.total += 1;
 
-    this.websites = [website, ...this.websites];
+    const index = getWebsiteInsertIndex(
+      this.websites,
+      website,
+      this.filter.sortBy,
+      this.filter.sortOrder,
+    );
+    // The websites come before the files: once a file or a folder is loaded,
+    // every website is.
+    const allWebsitesLoaded =
+      this.files.length + this.folders.length > 0 ||
+      this.websites.length >= this.filter.total;
+
+    if (index < this.websites.length || allWebsitesLoaded) {
+      this.websites = [
+        ...this.websites.slice(0, index),
+        website,
+        ...this.websites.slice(index),
+      ];
+    }
     this.setFilter(newFilter);
     this.setIsEmptyPage(false);
   };
@@ -1190,11 +1212,18 @@ class FilesStore {
       this.setBufferSelection(null);
     }
 
-    if (
-      !this.isFiltered &&
-      this.websites.length + this.files.length + this.folders.length === 0
-    ) {
+    const loaded =
+      this.websites.length + this.files.length + this.folders.length;
+
+    if (!this.isFiltered && loaded === 0) {
       this.setIsEmptyPage(true);
+    }
+
+    // The server shifted the rest of the list up: the items that moved into
+    // the loaded range would be skipped by the next page, so they are read
+    // now, as removing files does.
+    if (newFilter.total > loaded) {
+      fetchShiftedItems(this, loaded, removed.length);
     }
   };
 

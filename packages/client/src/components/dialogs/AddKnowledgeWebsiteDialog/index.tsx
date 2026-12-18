@@ -55,7 +55,7 @@ import { addKnowledgeWebsite } from "@docspace/shared/api/rooms";
 import { useStore } from "SRC_DIR/store/useStore";
 import {
   MAX_WEBSITE_URL_LENGTH,
-  normalizeWebsiteUrl,
+  parseWebsiteUrl,
 } from "SRC_DIR/store/filesStore/knowledgeWebsites.helpers";
 
 import styles from "./AddKnowledgeWebsiteDialog.module.scss";
@@ -63,7 +63,7 @@ import styles from "./AddKnowledgeWebsiteDialog.module.scss";
 // The scheme an address starts with: no text to translate.
 const URL_PLACEHOLDER = "https://";
 
-type TError = "invalid" | "exists" | null;
+type TError = "invalid" | "tooLong" | "exists" | null;
 
 /**
  * Adds a public website to the open knowledge base: one address, which the
@@ -97,19 +97,25 @@ const AddKnowledgeWebsiteDialog = () => {
   const onAdd = async () => {
     if (isSaving || roomId === null || roomId === undefined) return;
 
-    const url = normalizeWebsiteUrl(value);
-    if (!url) {
-      setError("invalid");
+    const parsed = parseWebsiteUrl(value);
+    if ("error" in parsed) {
+      setError(parsed.error);
       return;
     }
+    const { url } = parsed;
 
     setIsSaving(true);
 
     try {
       const website = await addKnowledgeWebsite(roomId, url);
 
-      // The list is still the knowledge base the website went to.
-      if (String(selectedFolderStore.id) === String(roomId)) {
+      // The list is still the knowledge base the website went to, and shows
+      // all of it: a filtered list shows what the server matched, so the
+      // website is not guessed into it, as the socket does not either.
+      if (
+        String(selectedFolderStore.id) === String(roomId) &&
+        !filesStore.isFiltered
+      ) {
         filesStore.addWebsite(website);
       }
 
@@ -152,7 +158,11 @@ const AddKnowledgeWebsiteDialog = () => {
             errorMessage={
               error === "exists"
                 ? t("Common:WebsiteAlreadyAdded")
-                : t("Common:InvalidLink")
+                : error === "tooLong"
+                  ? t("Common:WebsiteUrlTooLong", {
+                      maxLength: MAX_WEBSITE_URL_LENGTH,
+                    })
+                  : t("Common:InvalidLink")
             }
             dataTestId="add_knowledge_website_field"
           >

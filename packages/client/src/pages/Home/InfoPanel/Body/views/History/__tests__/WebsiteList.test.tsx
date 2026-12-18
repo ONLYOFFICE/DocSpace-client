@@ -51,4 +51,26 @@ describe("History — websites of a knowledge base", () => {
 
     expect(screen.getAllByText(/^https:/)).toHaveLength(5);
   });
+
+  it("shows a Punycode host in Unicode and keeps the stored address in the link", () => {
+    render(
+      <Provider infoPanelStore={{ historyWithFileList: false }}>
+        <HistoryBlockContent
+          feed={
+            {
+              ...entry(1, FeedActionKeys.KnowledgeWebsiteAdded),
+              data: { id: 101, url: "https://xn--e1afmkfd.xn--p1ai/" },
+              related: [],
+            } as never
+          }
+        />
+      </Provider>,
+    );
+
+    const link = screen.getByText("https://пример.рф/");
+    expect(link.closest("a")).toHaveAttribute(
+      "href",
+      "https://xn--e1afmkfd.xn--p1ai/",
+    );
+  });
 });

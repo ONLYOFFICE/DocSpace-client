@@ -5,6 +5,7 @@ import {
   getWebsiteItemId,
   getWebsiteTitle,
   normalizeWebsiteUrl,
+  parseWebsiteUrl,
   withoutWebsites,
   canActOnNonWebsites,
 } from "../knowledgeWebsites.helpers";
@@ -31,6 +32,19 @@ describe("getWebsiteTitle", () => {
     expect(getWebsiteTitle("https://example.com/docs")).toBe(
       "example.com/docs",
     );
+  });
+});
+
+describe("parseWebsiteUrl", () => {
+  it("tells an address made too long by the parser from an invalid one", () => {
+    // Within the input's limit as typed, longer once percent-encoded.
+    const typed = `example.com/${"я".repeat(1000)}`;
+    expect(typed.length).toBeLessThanOrEqual(2048);
+    expect(parseWebsiteUrl(typed)).toEqual({ error: "tooLong" });
+    expect(parseWebsiteUrl("exa mple")).toEqual({ error: "invalid" });
+    expect(parseWebsiteUrl("example.com")).toEqual({
+      url: "https://example.com/",
+    });
   });
 });
 

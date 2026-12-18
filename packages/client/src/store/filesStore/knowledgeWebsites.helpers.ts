@@ -33,7 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { runInAction } from "mobx";
+
+import api from "@docspace/shared/api";
 import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { SortByFieldName } from "@docspace/shared/enums";
+import { getWebsiteDisplayUrl } from "@docspace/shared/utils/website-url";
 import type { TKnowledgeWebsite } from "@docspace/shared/api/files/types";
 
 import type { default as FilesStore } from "../FilesStore";
@@ -98,26 +104,33 @@ export const canActOnNonWebsites = <T extends object>(
  * The address as the list shows it: without its scheme. The slash that closes
  * a bare host goes too; the one that closes a path stays, as the server holds
  * "example.com/docs" and "example.com/docs/" as two websites and their rows
- * must not read the same.
+ * must not read the same. A host stored in Punycode reads in Unicode.
  */
 export const getWebsiteTitle = (url: string) =>
-  url.replace(/^https?:\/\//i, "").replace(/^([^/?#]+)\/$/, "$1");
+  getWebsiteDisplayUrl(url)
+    .replace(/^https?:\/\//i, "")
+    .replace(/^([^/?#]+)\/$/, "$1");
 
 /** The server's limit on the length of an address. */
 export const MAX_WEBSITE_URL_LENGTH = 2048;
 
 /**
  * The address as the server takes it: an absolute http or https URL with a
- * host and without a user name, at most 2048 characters. An address typed without its scheme gets
- * https. `null` when it is none of that.
+ * host and without a user name, at most 2048 characters. An address typed
+ * without its scheme gets https. Otherwise the reason it is none of that:
+ * `tooLong` when only its length is wrong — the parser may lengthen what was
+ * typed (the scheme, percent-encoding, Punycode), so a typed address within
+ * the input's limit can still be too long — and `invalid` for the rest.
  *
  * The address is sent in the form the URL parser gives it, so that one page
  * typed in two ways ("Example.com" and "example.com/") is one website to the
  * server, which compares addresses as text and answers 409 to the second.
  */
-export const normalizeWebsiteUrl = (value: string): string | null => {
+export const parseWebsiteUrl = (
+  value: string,
+): { url: string } | { error: "invalid" | "tooLong" } => {
   const trimmed = value.trim();
-  if (!trimmed) return null;
+  if (!trimmed) return { error: "invalid" };
 
   const address = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
     ? trimmed
@@ -127,12 +140,56 @@ export const normalizeWebsiteUrl = (value: string): string | null => {
     const { protocol, hostname, username, password, href } = new URL(address);
     const isHttp = protocol === "http:" || protocol === "https:";
 
-    if (!isHttp || !hostname || username || password) return null;
+    if (!isHttp || !hostname || username || password) {
+      return { error: "invalid" };
+    }
 
-    return href.length > MAX_WEBSITE_URL_LENGTH ? null : href;
+    return href.length > MAX_WEBSITE_URL_LENGTH
+      ? { error: "tooLong" }
+      : { url: href };
   } catch {
-    return null;
+    return { error: "invalid" };
   }
+};
+
+/** The address as the server takes it, or `null`: see {@link parseWebsiteUrl}. */
+export const normalizeWebsiteUrl = (value: string): string | null => {
+  const parsed = parseWebsiteUrl(value);
+  return "url" in parsed ? parsed.url : null;
+};
+
+/**
+ * Where a website goes among the loaded ones, in the order the server pages
+ * them (`KnowledgeWebsiteQueries`): by address for Name, by the id of who
+ * added it for Author, by creation for every other field, each with the id
+ * as the tie-break. A field the server does not sort websites by falls back
+ * to creation, so the newest website is first only while the order is
+ * descending.
+ */
+export const getWebsiteInsertIndex = (
+  websites: TKnowledgeWebsite[],
+  website: TKnowledgeWebsite,
+  sortBy?: string | null,
+  sortOrder?: string | null,
+): number => {
+  const sign = sortOrder === "ascending" ? 1 : -1;
+  const keyOf = (w: TKnowledgeWebsite): string | number =>
+    sortBy === SortByFieldName.Name
+      ? w.url.toLowerCase()
+      : sortBy === SortByFieldName.Author
+        ? (w.createdBy?.id ?? "").toLowerCase()
+        : // Creation: ids grow with it, and the id breaks ties anyway.
+          (w.created ? Date.parse(w.created) : 0) || 0;
+
+  const compare = (a: TKnowledgeWebsite, b: TKnowledgeWebsite) => {
+    const ka = keyOf(a);
+    const kb = keyOf(b);
+    if (ka !== kb) return (ka < kb ? -1 : 1) * sign;
+    return (a.id - b.id) * sign;
+  };
+
+  const index = websites.findIndex((w) => compare(website, w) < 0);
+  return index === -1 ? websites.length : index;
 };
 
 export type BuildWebsiteItemsDeps = {
@@ -242,4 +299,45 @@ export async function wsModifyKnowledgeWebsiteImpl(
 
   const website = websites.find((w) => w.id === websiteId);
   if (website) self.addWebsite(website);
+}
+
+/**
+ * Reads `count` items from `startIndex` of the open folder and appends them
+ * to the list: after websites are deleted, the server moves the rest of the
+ * list up, and the items that moved into the loaded range would be skipped
+ * by the next page.
+ */
+export function fetchShiftedItems(
+  self: FilesStore,
+  startIndex: number,
+  count: number,
+) {
+  const folderId = self.selectedFolderStore.id;
+  if (folderId === null || folderId === undefined) return;
+
+  const requestFilter = self.filter.clone();
+  requestFilter.startIndex = startIndex;
+  requestFilter.pageCount = count;
+
+  const unique = <T extends { id: unknown }>(items: T[]) =>
+    items.filter(
+      (x, index, all) => index === all.findIndex((i) => i.id === x.id),
+    );
+
+  return api.files
+    .getFolder(folderId, requestFilter)
+    .then((res) => {
+      if (self.selectedFolderStore.id !== folderId) return;
+
+      const filter = self.filter.clone();
+      filter.total = res.total;
+
+      runInAction(() => {
+        self.setFilter(filter);
+        self.setWebsites(unique([...self.websites, ...(res.websites ?? [])]));
+        self.setFolders(unique([...self.folders, ...res.folders]));
+        self.setFiles(unique([...self.files, ...res.files]));
+      });
+    })
+    .catch((err) => toastr.error(err));
 }

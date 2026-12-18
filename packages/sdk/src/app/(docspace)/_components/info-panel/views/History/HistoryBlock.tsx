@@ -72,7 +72,6 @@ import {
   AvatarRole,
   AvatarSize,
 } from "@onlyoffice/apps-ui-kit/components/avatar";
-import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import {
@@ -92,6 +91,7 @@ import type {
   RoomMember,
 } from "@docspace/shared/api/rooms/types";
 import { FeedActionKeys } from "@docspace/shared/api/rooms/types";
+import { HistoryWebsiteList } from "@docspace/shared/components/history-website-list";
 import type { TUser } from "@docspace/shared/api/people/types";
 
 import AtReactSvgUrl from "PUBLIC_DIR/images/@.react.svg?url";
@@ -255,32 +255,12 @@ const HistoryBlock = ({
           </span>
         </span>
         {feedInfo?.targetType === "website" ? (
-          <div
-            className={styles.historyBlockWebsiteList}
-            data-testid="history_website_list"
-          >
-            {[feed, ...feed.related].map((item, index) => {
-              const { url } = item.data as TFeedData;
-
-              return (
-                <Link
-                  key={item.id}
-                  className={styles.historyBlockWebsite}
-                  href={url}
-                  target={LinkTarget.blank}
-                  rel="noopener noreferrer"
-                  title={url}
-                  fontSize="13px"
-                  fontWeight={600}
-                  isHovered
-                  isTextOverflow
-                  dataTestId={`history_website_${index}`}
-                >
-                  {url}
-                </Link>
-              );
-            })}
-          </div>
+          <HistoryWebsiteList
+            urls={[feed, ...feed.related].map(({ id, data }) => ({
+              id,
+              url: (data as TFeedData).url ?? "",
+            }))}
+          />
         ) : null}
         {isFileOrFolder && itemTitle ? (
           <div className={styles.historyBlockFilesList}>

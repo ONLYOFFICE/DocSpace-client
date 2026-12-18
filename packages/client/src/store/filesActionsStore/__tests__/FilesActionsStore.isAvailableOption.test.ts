@@ -214,6 +214,24 @@ describe("FilesActionsStore.isAvailableOption — characterization", () => {
     expect(websitesOnly.isAvailableOption("download")).toBe(false);
   });
 
+  it("showInfo: a website has an info panel, so websites alone show Info", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website] },
+      }).isAvailableOption("showInfo"),
+    ).toBe(true);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: {
+          hasSelection: true,
+          selection: [website, sec({ Download: false })],
+        },
+      }).isAvailableOption("showInfo"),
+    ).toBe(false);
+  });
+
   it("moveTo: a website in the selection is skipped, not counted against it", () => {
     const website = { isWebsite: true, security: { Read: true, Delete: true } };
     const file = sec({ Move: true });

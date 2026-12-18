@@ -33,13 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { beforeEach, describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 
 vi.mock("@docspace/shared/api/rooms", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   getKnowledgeWebsites: vi.fn(),
 }));
 
+import api from "@docspace/shared/api";
 import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
 
 import { createTestFilesStore } from "./testHarness";
@@ -180,5 +181,106 @@ describe("FilesStore.sortedFiles with a website in the selection", () => {
 
     expect(all.map((item) => item.id)).toEqual([10]);
     expect(groups.other).toHaveLength(0);
+  });
+});
+
+describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const file = (id: number) => ({ id, title: `f${id}`, fileExst: ".docx" });
+
+  it("reads the items the server moved up into the loaded range", async () => {
+    const store = createTestFilesStore();
+    // 5 websites and 150 files, the first 100 of them loaded.
+    store.setWebsites([1, 2, 3, 4, 5].map(website) as never);
+    store.setFiles(Array.from({ length: 95 }, (_, i) => file(100 + i)) as never);
+    const filter = store.filter.clone();
+    filter.total = 155;
+    filter.pageCount = 100;
+    store.setFilter(filter);
+
+    const getFolder = vi.spyOn(api.files, "getFolder").mockResolvedValue({
+      files: [file(195)],
+      folders: [],
+      websites: [],
+      total: 154,
+    } as never);
+
+    store.removeWebsites([3]);
+    await vi.waitFor(() => expect(store.files).toHaveLength(96));
+
+    const [, requestFilter] = getFolder.mock.calls[0];
+    // 4 websites and 95 files are loaded: the one item after them.
+    expect(requestFilter.startIndex).toBe(99);
+    expect(requestFilter.pageCount).toBe(1);
+    expect(store.files.at(-1)?.id).toBe(195);
+    expect(store.filter.total).toBe(154);
+    // The filter the list pages by keeps its own page size.
+    expect(store.filter.pageCount).toBe(100);
+  });
+
+  it("reads nothing when the list is loaded to its end", () => {
+    const store = createTestFilesStore();
+    store.setWebsites([1, 2].map(website) as never);
+    const filter = store.filter.clone();
+    filter.total = 2;
+    store.setFilter(filter);
+    const getFolder = vi.spyOn(api.files, "getFolder");
+
+    store.removeWebsites([1]);
+
+    expect(getFolder).not.toHaveBeenCalled();
+    expect(store.filter.total).toBe(1);
+  });
+});
+
+describe("FilesStore.addWebsite", () => {
+  const at = (id: number, url: string) => ({
+    ...website(id),
+    url,
+  });
+
+  it("puts the website in its place by address under Name ascending", () => {
+    const store = createTestFilesStore();
+    const filter = store.filter.clone();
+    filter.sortBy = "AZ";
+    filter.sortOrder = "ascending";
+    filter.total = 2;
+    store.setFilter(filter);
+    store.setWebsites([at(1, "https://a.com/"), at(2, "https://c.com/")] as never);
+
+    store.addWebsite(at(3, "https://b.com/") as never);
+
+    expect(store.websites.map((w) => w.id)).toEqual([1, 3, 2]);
+    expect(store.filter.total).toBe(3);
+  });
+
+  it("puts the newest website first while the order is descending by date", () => {
+    const store = createTestFilesStore();
+    const filter = store.filter.clone();
+    filter.sortBy = "DateAndTime";
+    filter.sortOrder = "descending";
+    filter.total = 2;
+    store.setFilter(filter);
+    store.setWebsites([website(2), website(1)] as never);
+
+    store.addWebsite(website(3) as never);
+
+    expect(store.websites.map((w) => w.id)).toEqual([3, 2, 1]);
+  });
+
+  it("leaves a website that goes past the loaded ones to its page", () => {
+    const store = createTestFilesStore();
+    const filter = store.filter.clone();
+    filter.sortBy = "DateAndTime";
+    filter.sortOrder = "ascending";
+    filter.total = 10; // more websites to come, no file loaded yet
+    store.setFilter(filter);
+    store.setWebsites([website(1), website(2)] as never);
+
+    store.addWebsite(website(3) as never);
+
+    expect(store.websites.map((w) => w.id)).toEqual([1, 2]);
+    expect(store.filter.total).toBe(11);
   });
 });

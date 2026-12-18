@@ -111,7 +111,9 @@ export const getDialogContent = (
           isAgentDelete,
           aiRoomKind,
         )}{" "}
-        {t("Common:WebsitesDeletedPermanently")}
+        {websites.length === 1
+          ? t("Common:WebsiteDeletedPermanently")
+          : t("Common:WebsitesDeletedPermanently")}
       </>
     );
   }

@@ -39,7 +39,10 @@ import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { TTranslation } from "@docspace/shared/types";
 import FilesHeaderOptionStore from "../FilesHeaderOptionStore";
-import { canActOnNonWebsites } from "../filesStore/knowledgeWebsites.helpers";
+import {
+  canActOnNonWebsites,
+  withoutWebsites,
+} from "../filesStore/knowledgeWebsites.helpers";
 import { convertToArray } from "./helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TItemsCollection } from "../FilesActionsStore";
@@ -72,7 +75,15 @@ self: FilesActionStore,option: string
 
       return hasSelection && canCopy;
     }
-    case "showInfo":
+    case "showInfo": {
+      // A website has an info panel of its own, so a selection of websites
+      // only shows Info; the rest of a selection is judged as before.
+      const canShowInfo = withoutWebsites(selection).every(
+        (s) => s.security?.Download,
+      );
+
+      return hasSelection && canShowInfo;
+    }
     case "download":
       return hasSelection && canDownload;
     case "downloadAs":

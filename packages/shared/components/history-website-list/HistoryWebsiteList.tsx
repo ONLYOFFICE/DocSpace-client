@@ -35,78 +35,75 @@
 
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import classNames from "classnames";
-import type { TFunction } from "i18next";
 
 import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
-import type { TFeedAction, TFeedData } from "@docspace/shared/api/rooms/types";
 
-import styles from "../History.module.scss";
+import { getWebsiteDisplayUrl } from "../../utils/website-url";
 
-const EXPANSION_THRESHOLD = 3;
+import styles from "./HistoryWebsiteList.module.scss";
 
-type HistoryWebsiteListProps = {
-  feed: TFeedAction<TFeedData>;
+/** Addresses shown before the list folds into "and N more". */
+export const WEBSITE_LIST_EXPANSION_THRESHOLD = 3;
+
+export type HistoryWebsiteListProps = {
+  /** The addresses of the entry, the entry's own first. */
+  urls: { id: string | number; url: string }[];
 };
 
 /**
  * The addresses of the websites that were added to a knowledge base or deleted
- * from it. An entry may hold several: the server joins those of one minute.
+ * from it, in a history entry of the web client and of the SDK alike. An entry
+ * may hold several (the server joins those of one minute): past three, the
+ * list folds into "and N more".
  */
-const HistoryWebsiteList = ({ feed }: HistoryWebsiteListProps) => {
-  const { t } = useTranslation(["InfoPanel"]);
+export const HistoryWebsiteList = ({ urls }: HistoryWebsiteListProps) => {
+  const { t } = useTranslation(["Common"]);
 
-  const websites = [feed, ...feed.related];
   const [isExpanded, setIsExpanded] = useState(
-    websites.length <= EXPANSION_THRESHOLD,
+    urls.length <= WEBSITE_LIST_EXPANSION_THRESHOLD,
   );
 
   const visible = isExpanded
-    ? websites
-    : websites.slice(0, EXPANSION_THRESHOLD);
+    ? urls
+    : urls.slice(0, WEBSITE_LIST_EXPANSION_THRESHOLD);
 
   return (
-    <div
-      className={styles.historyBlockWebsiteList}
-      data-testid="history_website_list"
-    >
-      {visible.map(({ id, data }, index) => (
+    <div className={styles.list} data-testid="history_website_list">
+      {visible.map(({ id, url }, index) => (
         <Link
           key={id}
-          className={styles.historyBlockWebsite}
-          href={data.url}
+          className={styles.website}
+          href={url}
           target={LinkTarget.blank}
           rel="noopener noreferrer"
-          title={data.url}
+          title={url}
           fontSize="13px"
           fontWeight={600}
           isHovered
           isTextOverflow
           dataTestId={`history_website_${index}`}
         >
-          {data.url}
+          {getWebsiteDisplayUrl(url)}
         </Link>
       ))}
       {!isExpanded ? (
-        <div
-          className={classNames(
-            styles.historyBlockExpandLink,
-            styles.filesListExpandLink,
-          )}
+        <button
+          type="button"
+          className={styles.expandLink}
           onClick={() => setIsExpanded(true)}
           data-testid="history_expand_more"
         >
           <Trans
-            t={t as TFunction}
-            ns="InfoPanel"
-            i18nKey="AndMoreLabel"
-            values={{ count: websites.length - EXPANSION_THRESHOLD }}
+            t={t}
+            ns="Common"
+            i18nKey="AndMore"
+            values={{
+              count: urls.length - WEBSITE_LIST_EXPANSION_THRESHOLD,
+            }}
             components={{ 1: <strong key="count-more" /> }}
           />
-        </div>
+        </button>
       ) : null}
     </div>
   );
 };
-
-export default HistoryWebsiteList;

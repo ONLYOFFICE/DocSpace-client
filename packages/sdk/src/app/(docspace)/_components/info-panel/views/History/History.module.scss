@@ -113,24 +113,6 @@
   }
 }
 
-.historyBlockWebsiteList {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 0;
-}
-
-// An address can be 2048 characters long: it keeps to one line, and the whole
-// of it is in the link's title.
-.historyBlockWebsiteList .historyBlockWebsite {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .historyBlockFilesList {
   display: flex;
   flex-direction: column;

@@ -399,8 +399,11 @@ names, never from the draft.
    keys are not changed: the file is listed there by the server from then
    on.
 9. **Words of the check of the secret.** `RecoveryPhraseInputModal`
-   empties its phrase when it has submitted it, not only when it next
-   becomes visible; `OrganizationKeyCheck` keeps the result text only.
+   empties its phrase whenever it is hidden, not only when it next
+   becomes visible, so the words leave with the check, which hides it on
+   submission; a dialog that stays open after a refused submission keeps
+   them for another try. `OrganizationKeyCheck` keeps the result text
+   only.
    Covered with it, as tests only: the page of a link visitor writes no
    entry through the rewriter and removes none; the modules
    `secret-storage`, `device-unlock-store` and the passkey module import

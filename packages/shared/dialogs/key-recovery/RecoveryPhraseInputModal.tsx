@@ -98,11 +98,10 @@ export const RecoveryPhraseInputModal: React.FC<
   const [localError, setLocalError] = useState("");
   const [isValidating, setIsValidating] = useState(false);
 
+  // Spec: private-rooms/key-management, "The secret can be checked in the tab"
   useEffect(() => {
-    if (visible) {
-      setPhrase("");
-      setLocalError("");
-    }
+    setPhrase("");
+    setLocalError("");
   }, [visible]);
 
   const error = externalError || localError;

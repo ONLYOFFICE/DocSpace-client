@@ -1,24 +1,27 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@docspace/shared/services/encryption/recovery-key", () => ({
   checkRecoverySecret: vi.fn(),
 }));
-vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
-  RecoveryPhraseInputModal: ({
-    visible,
-    onSubmit,
-  }: {
-    visible: boolean;
-    onSubmit: (words: string) => void;
-  }) =>
-    visible ? (
-      <button type="button" onClick={() => onSubmit("typed words")}>
-        submit words
-      </button>
-    ) : null,
-}));
+const realModal = vi.hoisted(() => ({ on: false }));
+vi.mock("@docspace/shared/dialogs/key-recovery", async (io) => {
+  const actual = (await io()) as typeof import("@docspace/shared/dialogs/key-recovery");
+  return {
+    RecoveryPhraseInputModal: (
+      props: ComponentProps<typeof actual.RecoveryPhraseInputModal>,
+    ) =>
+      realModal.on ? (
+        <actual.RecoveryPhraseInputModal {...props} />
+      ) : props.visible ? (
+        <button type="button" onClick={() => props.onSubmit("typed words")}>
+          submit words
+        </button>
+      ) : null,
+  };
+});
 
 import { checkRecoverySecret } from "@docspace/shared/services/encryption/recovery-key";
 
@@ -41,7 +44,10 @@ const checkWith = async (result: "match" | "otherKey") => {
   return screen.findByRole("status");
 };
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  realModal.on = false;
+  vi.restoreAllMocks();
+});
 
 describe("The secret can be checked in the tab", () => {
   it("Words of the key", async () => {
@@ -65,5 +71,32 @@ describe("The secret can be checked in the tab", () => {
 
     expect(open).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("Words after the check", async () => {
+    realModal.on = true;
+    const words = `${"abandon ".repeat(23)}art`;
+    const user = userEvent.setup();
+    vi.mocked(checkRecoverySecret).mockResolvedValue({
+      result: "match",
+      keyId: "rk",
+      fingerprint: "a1b2",
+    });
+    const view = render(<OrganizationKeyCheck published={published} />);
+    await user.click(
+      screen.getByRole("button", { name: "Common:OrganizationKeyCheckSecret" }),
+    );
+    await user.click(screen.getByRole("textbox"));
+    await user.paste(words);
+    await user.keyboard("{Enter}");
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Common:OrganizationKeyCheckMatch",
+    );
+    expect(checkRecoverySecret).toHaveBeenCalledWith(words, published);
+    for (const field of Array.from(view.container.ownerDocument.querySelectorAll("textarea, input"))) {
+      expect((field as HTMLInputElement).value).not.toContain("abandon");
+    }
+    expect(view.container.ownerDocument.body.innerHTML).not.toContain("abandon");
   });
 });

@@ -89,11 +89,9 @@ const OrganizationKey = () => {
         />
       ) : null}
       {activeRecoveryKey && canManage ? (
-        <>
-          <OrganizationKeyCheck published={activeRecoveryKey} />
-          <OrganizationKeyAdmins canEdit={isOwner} />
-        </>
+        <OrganizationKeyCheck published={activeRecoveryKey} />
       ) : null}
+      {canManage ? <OrganizationKeyAdmins hasKey={!!activeRecoveryKey} /> : null}
       {activeRecoveryKey && canManage ? (
         <div>
           <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>

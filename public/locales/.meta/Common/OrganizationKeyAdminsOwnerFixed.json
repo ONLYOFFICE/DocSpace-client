@@ -1,20 +1,20 @@
 {
-  "key_path": "OrganizationKeyAdminsText",
-  "content": "They can start a recovery for a user. Every recovery needs the 24 words and is written to the audit trail. The list does not replace the words: keep them with people you trust.",
-  "content_en_sha1_hash": "4a2f2b0843cb049803d6c1f9d6de308dc891546d",
-  "created_at": "2026-12-15T14:27:15.052Z",
-  "updated_at": "2026-12-15T14:27:57.708Z",
+  "key_path": "OrganizationKeyAdminsOwnerFixed",
+  "content": "Portal owner. Always a recovery administrator and cannot be removed.",
+  "content_en_sha1_hash": "794ba1e0d3c2b5552791754dcdd64800490e34ad",
+  "created_at": "2026-12-18T13:59:53.000Z",
+  "updated_at": "2026-12-18T13:59:53.000Z",
   "comment": {
-    "text": "Explanation under the Recovery administrators heading on the Organization key tab: these people can start returning a user's access to encrypted files, each recovery needs the 24 words of the organization key and is logged, and the list does not replace keeping the words with trusted people.",
+    "text": "Note next to the portal owner's name in the list of recovery administrators: the owner is always in the list and has no remove button.",
     "is_auto": true,
-    "updated_at": "2026-12-15T14:27:57.708Z",
+    "updated_at": "2026-12-18T13:59:53.000Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyAdmins.tsx",
-      "line_number": 101,
-      "context": "return (\n <div className={styles.admins} data-testid=\"organization_key_admins\">\n <Text fontSize=\"16px\" fontWeight={700}>\n {t(\"Common:OrganizationKeyAdminsTitle\")}\n </Text>\n <Text as=\"p\">{t(\"Common:OrganizationKeyAdminsText\")}</Text>\n <ul className={styles.adminList}>\n <li data-testid=\"organization_key_admin_owner\">\n <Text>{names[admins.ownerId] ?? \"\"}</Text>\n <Text className={styles.adminNote}>\n {t(\"Common:OrganizationKeyAdminsOwner\")}",
+      "line_number": 247,
+      "context": ")}\n <ul className={styles.adminList}>\n <li data-testid=\"organization_key_admin_owner\">\n <Text>{names[admins.ownerId] ?? \"\"}</Text>\n <Text className={styles.adminNote}>\n {t(\"Common:OrganizationKeyAdminsOwnerFixed\")}\n </Text>\n </li>\n {admins.userIds.map((id) => (\n <li key={id} data-testid=\"organization_key_admin\">\n <Text>{names[id] ?? \"\"}</Text>",
       "module": "/packages/client"
     }
   ],

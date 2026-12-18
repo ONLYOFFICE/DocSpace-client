@@ -818,6 +818,18 @@ on 2026-12-17 and are in "Server as asked"; task 2.1 records the exact
 names, statuses and limits from the code. The decisions of the owner of
 the plan are listed in the proposal, "Decided by the owner of the plan".
 
+## Results of the closing tasks
+
+- Task 6.4, 2026-12-18: `portal-settings-organization-key-check.spec.ts`
+  passes under Docker (tests-dev), three tests, screenshots `check-result`,
+  `check-delete` and `check-interrupted`; the screenshots `owner`,
+  `recovery-admin` and `limit` of `portal-settings-organization-key.spec.ts`
+  were regenerated for the section of the rooms task 5.1 added, nothing else
+  in them moved. `test/locales.test.js`: 46 of 48 pass; the two that fail
+  are the completeness checks NotTranslatedOnBaseLanguages and
+  NotTranslatedOnAllLanguages, for the new keys of the stage, which the
+  pre-push gate skips.
+
 ## Stand runs
 
 The joint run of the closing group is recorded here step by step (tasks

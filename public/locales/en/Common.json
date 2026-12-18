@@ -1896,7 +1896,6 @@
   "OrganizationKeyRoomOwnerGone": "Owner disabled or removed",
   "OrganizationKeyRoomsEmpty": "This portal has no encrypted rooms.",
   "OrganizationKeyRoomsText": "Every encrypted room of this portal. You can add a member to a room and hand them the keys of its files prepared for recovery. The acting owner of the room gets an email about it, unless that is you, and the room history gets an entry.",
-  "OrganizationKeyRoomsTitle": "Encrypted rooms",
   "OrganizationKeyWordsTitle": "Write down the 24 words",
   "OrganizationKeyWordsText": "These words are the organization key. They are shown only now and are not stored anywhere. If you reload or close this page before the last step, a new key has to be created.",
   "OrganizationKeyConfirmTitle": "Confirm the words",

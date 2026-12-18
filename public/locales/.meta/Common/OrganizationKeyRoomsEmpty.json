@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyRooms.tsx",
       "line_number": 93,
-      "context": "{t(\"Common:OrganizationKeyRoomsTitle\")}\n</Text>\n<Text as=\"p\">{t(\"Common:OrganizationKeyRoomsText\")}</Text>\n{rooms.length === 0 ? (\n<Text as=\"p\" dataTestId=\"organization_key_rooms_empty\">\n{t(\"Common:OrganizationKeyRoomsEmpty\")}\n</Text>\n) : (\n<ul className={styles.adminList}>\n{rooms.map((room) => (\n<li key={room.roomId} data-testid=\"organization_key_room\">",
+      "context": "{t(\"Common:Private\")}\n</Text>\n<Text as=\"p\">{t(\"Common:OrganizationKeyRoomsText\")}</Text>\n{rooms.length === 0 ? (\n<Text as=\"p\" dataTestId=\"organization_key_rooms_empty\">\n{t(\"Common:OrganizationKeyRoomsEmpty\")}\n</Text>\n) : (\n<ul className={styles.adminList}>\n{rooms.map((room) => (\n<li key={room.roomId} data-testid=\"organization_key_room\">",
       "module": "/packages/client"
     }
   ],

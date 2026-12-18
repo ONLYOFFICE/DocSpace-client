@@ -85,7 +85,7 @@ export const OrganizationKeyRooms = () => {
   return (
     <div className={styles.admins} data-testid="organization_key_rooms">
       <Text fontSize="16px" fontWeight={700}>
-        {t("Common:OrganizationKeyRoomsTitle")}
+        {t("Common:Private")}
       </Text>
       <Text as="p">{t("Common:OrganizationKeyRoomsText")}</Text>
       {rooms.length === 0 ? (

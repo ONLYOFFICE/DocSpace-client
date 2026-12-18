@@ -715,7 +715,7 @@ New texts:
 | `OrganizationKeyPasswordBlocked` | Too many attempts with a wrong password. Nothing was changed. Try again later. |
 | `OrganizationKeyAdminsPasswordText` | Enter the password of your account to change the list of recovery administrators. |
 | `OrganizationKeyPasswordRefused` | The password was not accepted, and nothing was changed. If you sign in through your organization, set a password in your profile first. |
-| `OrganizationKeyRoomsTitle` | Encrypted rooms |
+| `Private` (existing) | Encrypted rooms |
 | `OrganizationKeyRoomsText` | Every encrypted room of this portal. You can add a member to a room and hand them the keys of its files prepared for recovery. The acting owner of the room gets an email about it, unless that is you, and the room history gets an entry. |
 | `OrganizationKeyRoomsEmpty` | This portal has no encrypted rooms. |
 | `OrganizationKeyRoomOwnerGone` | Owner disabled or removed |

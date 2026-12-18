@@ -253,7 +253,7 @@ The system SHALL offer no way to add a person while the list holds four people b
 - **THEN** all six are shown, the action to add is unavailable, and removing is offered
 
 ### Requirement: The tab lists the private rooms of the portal to recovery administrators
-The system SHALL show to the portal owner and to recovery administrators of a portal with an active recovery key a section Common:OrganizationKeyRoomsTitle that lists the private rooms of the portal in pages: the name, the owner, the marks Common:OrganizationKeyRoomOwnerGone and Common:OrganizationKeyRoomArchived, and the count Common:OrganizationKeyRoomFiles. It SHALL be neither shown nor requested for anybody else or without an active key.
+The system SHALL show to the portal owner and to recovery administrators of a portal with an active recovery key a section Common:Private that lists the private rooms of the portal in pages: the name, the owner, the marks Common:OrganizationKeyRoomOwnerGone and Common:OrganizationKeyRoomArchived, and the count Common:OrganizationKeyRoomFiles. It SHALL be neither shown nor requested for anybody else or without an active key.
 
 #### Scenario: Recovery administrator with a key
 - **WHEN** a recovery administrator opens the tab on a portal with an active key

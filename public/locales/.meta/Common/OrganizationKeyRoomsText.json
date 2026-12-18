@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyRooms.tsx",
       "line_number": 90,
-      "context": "return (\n<div className={styles.admins} data-testid=\"organization_key_rooms\">\n<Text fontSize=\"16px\" fontWeight={700}>\n{t(\"Common:OrganizationKeyRoomsTitle\")}\n</Text>\n<Text as=\"p\">{t(\"Common:OrganizationKeyRoomsText\")}</Text>\n{rooms.length === 0 ? (\n<Text as=\"p\" dataTestId=\"organization_key_rooms_empty\">\n{t(\"Common:OrganizationKeyRoomsEmpty\")}\n</Text>\n) : (",
+      "context": "return (\n<div className={styles.admins} data-testid=\"organization_key_rooms\">\n<Text fontSize=\"16px\" fontWeight={700}>\n{t(\"Common:Private\")}\n</Text>\n<Text as=\"p\">{t(\"Common:OrganizationKeyRoomsText\")}</Text>\n{rooms.length === 0 ? (\n<Text as=\"p\" dataTestId=\"organization_key_rooms_empty\">\n{t(\"Common:OrganizationKeyRoomsEmpty\")}\n</Text>\n) : (",
       "module": "/packages/client"
     }
   ],

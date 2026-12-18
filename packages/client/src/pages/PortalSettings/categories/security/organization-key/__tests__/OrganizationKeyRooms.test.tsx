@@ -133,7 +133,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
     const second = await rowOf("Room 2");
     expect(await within(second).findByText("Name of user-2")).toBeInTheDocument();
     expect(within(second).getByText("Common:OrganizationKeyRoomArchived")).toBeInTheDocument();
-    expect(screen.getByText("Common:OrganizationKeyRoomsTitle")).toBeInTheDocument();
+    expect(screen.getByText("Common:Private")).toBeInTheDocument();
     expect(getRecoveryKeyRooms).toHaveBeenCalledWith(0);
   });
 

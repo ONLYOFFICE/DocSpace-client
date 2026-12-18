@@ -295,6 +295,12 @@ test.describe("Recovery of one user", () => {
       rooms: [{ roomId: ROOM_ID, files: [[9641, AUTHOR_ID], [9642, OUTSIDER_ID]] }],
     });
     mockRequest.use(privateRoomListHandler(TEST_PORT, { roomId: ROOM_ID, title: `Room ${ROOM_ID}`, ownerId: AUTHOR_ID }));
+    // The member holds two pairs: the files come back for the newer one, which the member's own client unlocks.
+    const older = arrayBufferToBase64(crypto.getRandomValues(new Uint8Array(32)).buffer);
+    portal.recovery.setUserKeys(USER_ID, [
+      { id: "77777777-7777-4777-8777-777777777777", publicKey: older, date: "2026-01-01T00:00:00.000Z" },
+      { ...memberKey(), date: "2026-06-01T00:00:00.000Z" },
+    ]);
 
     await page.goto(`${baseUrl}/accounts/people/filter`);
     await openMenu(page);

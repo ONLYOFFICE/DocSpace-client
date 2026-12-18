@@ -1358,6 +1358,38 @@ export const encryptedFilesHandlers = (
     ),
 
     /**
+     * Mirrors FilesController.DeleteOwnEncryptionInfo (HttpDelete
+     * "{fileId:int}/access/own", shape at ../server 640ec3d804). The route
+     * holds no logic at that commit; until the server's group 4 lands the
+     * handler follows the requirement "A user removes the own file-key
+     * entry" of the server's delta private-rooms-recovery-key-succession and
+     * the statuses the route documents: 403 on SaaS, 404 for a missing file,
+     * 403 for a caller who cannot read it (`setUnreadableUsers`) or an
+     * archived room, 400 for a room that is not private or a file stored in
+     * the clear; otherwise every entry of the caller is removed, nobody
+     * else's and not the entry of the recovery key, and 204 is answered.
+     */
+    http.delete(
+      `${apiBase}/files/:fileId(\\d+)/access/own`,
+      ({ params, request }) => {
+        const fileId = Number(params.fileId);
+        if (!files.has(fileId) && withOtherRooms) return undefined;
+        requests.push({ method: "DELETE", url: new URL(request.url).pathname });
+        if (isSaas) return errorResponse(403, ACCESS_DENIED_MESSAGE);
+        const f = files.get(fileId);
+        if (!f) return errorResponse(404, FILE_NOT_FOUND_MESSAGE);
+        if (unreadableUsers.has(currentUserId) || archived) {
+          return errorResponse(403, ACCESS_DENIED_MESSAGE);
+        }
+        if (!isPrivate || !f.encrypted || outsidePrivateRoom.has(fileId)) {
+          return errorResponse(400, "This action is only available in a private room");
+        }
+        f.fileKeys = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
+        return new Response(null, { status: 204 });
+      },
+    ),
+
+    /**
      * Mirrors FilesController.SetEncryptionInfoAsync ->
      * FileStorageService.SetEncryptionInfoAsync -> FileDao.SetFileKey
      * (HttpPut "{fileId}/access"). The body binds to
@@ -1634,7 +1666,13 @@ export const encryptedFilesHandlers = (
      * "{roomId:int}/access/missing", `userIds` repeated once per user): one
      * RoomMissingFileKeysDto per named user, or per direct member and the
      * creator when none is named, who lacks a key on an encrypted file of the
-     * room, with those file ids; a user with every key is absent and a file
+     * room, with those file ids. An entry of a member written for a key pair
+     * the member no longer holds (its `publicKeyId` is none of the member's
+     * ids in `roomUserKeys`) counts as missing, as the requirement "An entry
+     * for a key pair the user no longer holds counts as a missing file key"
+     * of the server's delta private-rooms-recovery-key-succession states
+     * until the server's group 4 lands; a member with no pair listed and the
+     * entries of links are counted as before; a user with every key is absent and a file
      * stored in the clear is never reported. A working link is checked with
      * the members when nobody is named, and can be named: its entry carries
      * `isLink` and only the files the link covers. 403 when the caller cannot read
@@ -1683,12 +1721,20 @@ export const encryptedFilesHandlers = (
           [];
         for (const userId of Array.from(new Set(subjects.map(String)))) {
           const covered = links.get(userId);
+          const pairs = roomUserKeys
+            .filter((k) => String(k.userId).toLowerCase() === userId.toLowerCase())
+            .map((k) => String(k.id));
           const fileIds = encrypted
             .filter(
               (f) =>
                 (!covered || covered.indexOf(f.id) !== -1) &&
                 !f.fileKeys.some(
-                  (k) => String(k.userId).toLowerCase() === userId.toLowerCase(),
+                  (k) =>
+                    String(k.userId).toLowerCase() === userId.toLowerCase() &&
+                    (covered ||
+                      pairs.length === 0 ||
+                      !k.publicKeyId ||
+                      pairs.indexOf(String(k.publicKeyId)) !== -1),
                 ),
             )
             .map((f) => f.id);

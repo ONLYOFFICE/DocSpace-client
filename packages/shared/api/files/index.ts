@@ -1532,6 +1532,11 @@ export async function setFileEncryptionKeys(
   };
 }
 
+/** Removes every file-key entry of the caller from one file (deleteOwnEncryptionInfo); nobody else's. */
+export async function deleteOwnFileEncryptionKey(fileId: number) {
+  await request({ method: "delete", url: `files/${fileId}/access/own` });
+}
+
 /** File keys of several files of numeric id in one request (setEncryptionInfoBatch), at most 200. */
 export async function setFileEncryptionKeysBatch(
   items: Array<{

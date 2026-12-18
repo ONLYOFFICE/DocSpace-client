@@ -1297,7 +1297,7 @@ describe("encryptedFiles mock — GET /privacyroom/{roomId}/access/missing (mirr
         title: "one.txt",
         encrypted: true,
         fileKeys: [
-          { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "a" },
+          { userId: ALICE_ID, publicKeyId: `${ALICE_ID}-key`, privateKeyEnc: "a" },
         ],
       },
       {
@@ -1305,8 +1305,8 @@ describe("encryptedFiles mock — GET /privacyroom/{roomId}/access/missing (mirr
         title: "two.txt",
         encrypted: true,
         fileKeys: [
-          { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "a" },
-          { userId: BOB_ID, publicKeyId: "bob-pk", privateKeyEnc: "b" },
+          { userId: ALICE_ID, publicKeyId: `${ALICE_ID}-key`, privateKeyEnc: "a" },
+          { userId: BOB_ID, publicKeyId: `${BOB_ID}-key`, privateKeyEnc: "b" },
         ],
       },
       { id: 23, title: "plain.txt", encrypted: false, fileKeys: [] },
@@ -1350,7 +1350,7 @@ describe("encryptedFiles mock — GET /privacyroom/{roomId}/access/missing (mirr
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify([
-        { userId: BOB_ID, publicKeyId: "bob-pk", privateKeyEnc: "b" },
+        { userId: BOB_ID, publicKeyId: `${BOB_ID}-key`, privateKeyEnc: "b" },
       ]),
     });
 
@@ -2889,5 +2889,89 @@ describe("encryptedFiles mock — GET /files/file/{fileId} (mirrors FilesControl
   it("answers 404 for an unknown file", async () => {
     const res = await fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/files/file/9999`);
     expect(res.status).toBe(404);
+  });
+});
+
+describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo; refusals by the server delta, A user removes the own file-key entry)", () => {
+  const KEY_ID = "44444444-4444-4444-8444-444444444444";
+  const removeOwn = (fileId: number) =>
+    fetch(`${FILE_ACCESS_URL(fileId)}/own`, { method: "DELETE" });
+  const keysOf = (h: EncryptedFilesHandlerHandle, fileId: number) =>
+    h.getFiles().find((f) => f.id === fileId)!.fileKeys.map((k) => String(k.userId));
+  const missing = async () =>
+    (
+      (await (
+        await fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/${ROOM_ID}/access/missing`)
+      ).json()) as { response: { userId: string; fileIds: number[] }[] }
+    ).response;
+
+  beforeEach(() => {
+    handle.current!.setRoomUserKeys([
+      { id: "alice-pk", userId: ALICE_ID, publicKey: "PK-ALICE", privateKeyEnc: "", date: "2026-01-01T00:00:00.000Z", cryptoEngineId: "" },
+      { id: "bob-pk", userId: BOB_ID, publicKey: "PK-BOB", privateKeyEnc: "", date: "2026-01-01T00:00:00.000Z", cryptoEngineId: "" },
+    ]);
+    handle.current!.setRecoveryKey({ id: KEY_ID, state: "active" });
+    handle.current!.setFiles([
+      {
+        id: 1,
+        title: "doc.txt",
+        encrypted: true,
+        fileKeys: [
+          { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "wrapA" },
+          { userId: BOB_ID, publicKeyId: "bob-pk", privateKeyEnc: "wrapB" },
+          { userId: KEY_ID, publicKeyId: KEY_ID, privateKeyEnc: "wrapR" },
+        ],
+      },
+    ]);
+  });
+
+  it("Own entry removed", async () => {
+    expect(await missing()).toEqual([]);
+
+    const res = await removeOwn(1);
+
+    expect(res.status).toBe(204);
+    expect(keysOf(handle.current!, 1)).not.toContain(ALICE_ID);
+    expect(await missing()).toEqual([{ userId: ALICE_ID, fileIds: [1] }]);
+  });
+
+  it("Entry of another user", async () => {
+    await removeOwn(1);
+
+    expect(keysOf(handle.current!, 1)).toContain(BOB_ID);
+  });
+
+  it("Room the caller cannot read", async () => {
+    handle.current!.setUnreadableUsers([ALICE_ID]);
+    expect((await removeOwn(1)).status).toBe(403);
+    handle.current!.setUnreadableUsers([]);
+
+    const archived: { current: EncryptedFilesHandlerHandle | null } = { current: null };
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 9700,
+        ownerId: ALICE_ID,
+        currentUserId: ALICE_ID,
+        archived: true,
+        withOtherRooms: true,
+        initialFiles: [
+          { id: 9701, title: "old.txt", encrypted: true, fileKeys: [{ userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "wrapA" }] },
+        ],
+        handle: archived,
+      }),
+    );
+    expect((await removeOwn(9701)).status).toBe(403);
+    expect(keysOf(archived.current!, 9701)).toContain(ALICE_ID);
+    server.resetHandlers();
+
+    expect((await removeOwn(ORDINARY_FILE_ID)).status).toBe(400);
+    expect((await removeOwn(999)).status).toBe(404);
+    expect(keysOf(handle.current!, 1)).toContain(ALICE_ID);
+  });
+
+  it("Entry of the recovery key", async () => {
+    await removeOwn(1);
+
+    expect(keysOf(handle.current!, 1)).toEqual([BOB_ID, KEY_ID]);
   });
 });

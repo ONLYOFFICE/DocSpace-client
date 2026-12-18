@@ -1808,3 +1808,67 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
     expect(body.response).toEqual([{ fileId: 1, privateKeyEnc: "wrap-1" }]);
   });
 });
+
+describe("privacyroom mock - GET /privacyroom/{roomId}/access/missing for a replaced key pair (EncryptionKeyPairDtoHelper.GetMissingFileKeysAsync; by the server delta, An entry for a key pair the user no longer holds counts as a missing file key)", () => {
+  const missing = async () =>
+    (
+      (await (
+        await fetch(`${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/${FILES_ROOM_ID}/access/missing`)
+      ).json()) as { response: { userId: string; fileIds: number[] }[] }
+    ).response;
+  const entry = (userId: string, publicKeyId: string) => ({
+    userId,
+    publicKeyId,
+    privateKeyEnc: `wrap-${publicKeyId}`,
+  });
+
+  beforeEach(() => {
+    filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+    filesHandle.current!.setFiles([
+      { id: 711, title: "a.docx", encrypted: true },
+      { id: 712, title: "b.docx", encrypted: true },
+    ]);
+    for (const id of [711, 712]) {
+      filesHandle.current!.setFileKeys(id, [
+        entry(CALLER, `key-${CALLER}`),
+        entry(BOB, `key-${BOB}`),
+      ]);
+    }
+  });
+
+  it("Member replaced the key", async () => {
+    filesHandle.current!.setRoomUserKeys([
+      memberKey(CALLER),
+      { ...memberKey(BOB), id: "key-bob-new", publicKey: "pk-bob-new" },
+    ]);
+
+    expect(await missing()).toEqual([{ userId: BOB, fileIds: [711, 712] }]);
+  });
+
+  it("Entries written again", async () => {
+    filesHandle.current!.setRoomUserKeys([
+      memberKey(CALLER),
+      { ...memberKey(BOB), id: "key-bob-new", publicKey: "pk-bob-new" },
+    ]);
+    for (const id of [711, 712]) {
+      filesHandle.current!.setFileKeys(id, [
+        entry(CALLER, `key-${CALLER}`),
+        entry(BOB, "key-bob-new"),
+      ]);
+    }
+
+    expect(await missing()).toEqual([]);
+  });
+
+  it("Released client", async () => {
+    filesHandle.current!.setRoomUserKeys([
+      memberKey(CALLER),
+      { ...memberKey(BOB), id: "key-bob-new", publicKey: "pk-bob-new" },
+    ]);
+
+    const answer = await missing();
+
+    expect(answer).toHaveLength(1);
+    expect(Object.keys(answer[0]).sort()).toEqual(["fileIds", "userId"]);
+  });
+});

@@ -1,0 +1,474 @@
+// (c) Copyright Ascensio System SIA 2009-2026
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import type {
+  TRecoveryKeyRoom,
+  TRecoveryKeyRoomWrap,
+} from "../../../api/privacy/types";
+
+type Outcome = "good" | "bad" | "unchecked" | "missing";
+type FakeRoom = { room: TRecoveryKeyRoom; files: { fileId: number; outcome: Outcome }[] };
+
+const server = vi.hoisted(() => ({
+  rooms: [] as FakeRoom[],
+  roomsPage: 100,
+  wrapsPage: 1000,
+  refuseWraps: new Set<number>(),
+  refuseHeaders: new Set<number>(),
+  verifiedStatus: 200,
+  deleteStatus: new Map<number, number>(),
+  deleted: [] as { roomId: number; fileIds: number[]; passwordHash: string }[],
+}));
+
+const refusal = (status: number) =>
+  Object.assign(new Error(String(status)), { response: { status } });
+
+vi.mock("../../../api/privacy", () => ({
+  getRecoveryKeyRooms: vi.fn(async (afterRoomId = 0) => {
+    const after = server.rooms
+      .map((item) => item.room)
+      .filter((room) => room.roomId > afterRoomId)
+      .sort((a, b) => a.roomId - b.roomId);
+    const rooms = after.slice(0, server.roomsPage);
+    return { total: server.rooms.length, hasMore: after.length > rooms.length, rooms };
+  }),
+  getRecoveryKeyRoomWraps: vi.fn(async (roomId: number, afterFileId = 0) => {
+    if (server.refuseWraps.has(roomId)) throw refusal(403);
+    const files = server.rooms
+      .find((item) => item.room.roomId === roomId)!
+      .files.filter((file) => file.fileId > afterFileId);
+    const page = files.slice(0, server.wrapsPage);
+    const wraps: TRecoveryKeyRoomWrap[] = page.map((file) => ({
+      fileId: file.fileId,
+      privateKeyEnc: `wrap-${file.fileId}`,
+      makerId: `maker-${file.fileId}`,
+    }));
+    return { wraps, hasMore: files.length > page.length };
+  }),
+  getRecoveryKeyFileHeaders: vi.fn(async (roomId: number, fileIds: number[]) => {
+    if (server.refuseHeaders.has(roomId)) throw refusal(403);
+    const files = server.rooms.find((item) => item.room.roomId === roomId)!.files;
+    return fileIds
+      .map((fileId) => files.find((file) => file.fileId === fileId)!)
+      .filter((file) => file.outcome !== "missing")
+      .map((file) => ({ fileId: file.fileId, header: btoa(file.outcome) }));
+  }),
+  setRecoveryKeyVerified: vi.fn(async (id: string) => {
+    if (server.verifiedStatus !== 200) throw refusal(server.verifiedStatus);
+    return { id, verifiedOn: "2026-12-18T12:00:00Z" };
+  }),
+  deleteRecoveryKeyWraps: vi.fn(
+    async (roomId: number, fileIds: number[], passwordHash: string) => {
+      const status = server.deleteStatus.get(roomId);
+      if (status) throw refusal(status);
+      server.deleted.push({ roomId, fileIds, passwordHash });
+      return { fileIds };
+    },
+  ),
+}));
+
+import {
+  deleteRecoveryKeyWraps,
+  getRecoveryKeyFileHeaders,
+  getRecoveryKeyRoomWraps,
+  setRecoveryKeyVerified,
+} from "../../../api/privacy";
+import { onRecoveryKeySettingsStale } from "../../encryption/recovery-key-trust";
+import type { RecoverySession } from "../../encryption/recovery-session";
+import {
+  DELETE_BATCH,
+  HEADERS_BATCH,
+  type VerifyBadEntry,
+  deleteBadRecoveryWraps,
+  verifyPositionName,
+  verifyRecoveryWraps,
+} from "../recovery-key-verify";
+
+const USER_ID = "user-1";
+const KEY_ID = "rk-1";
+const POSITION = verifyPositionName(USER_ID);
+
+const room = (roomId: number, extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryKeyRoom => ({
+  roomId,
+  title: `Room ${roomId}`,
+  ownerId: "owner",
+  ownerDisabled: false,
+  ownerRemoved: false,
+  archived: false,
+  totalFiles: 0,
+  uncoveredFiles: 0,
+  ...extra,
+});
+
+const files = (from: number, outcomes: Outcome[]) =>
+  outcomes.map((outcome, i) => ({ fileId: from + i, outcome }));
+
+const fakeSession = (keyId = KEY_ID) => {
+  let open = true;
+  const session = {
+    keyId,
+    get isOpen() {
+      return open;
+    },
+    onClose: () => () => {},
+    issue: vi.fn(),
+    check: vi.fn(async ({ header }: { header: Uint8Array }) =>
+      new TextDecoder().decode(header) as "good" | "bad" | "unchecked",
+    ),
+    close: () => {
+      open = false;
+    },
+  };
+  return session as typeof session & RecoverySession;
+};
+
+const namesIn = (storage: Storage) =>
+  Array.from({ length: storage.length }, (_, i) => storage.key(i)!);
+
+const requestedRooms = () =>
+  [
+    ...vi.mocked(getRecoveryKeyRoomWraps).mock.calls.map(([roomId]) => roomId),
+    ...vi.mocked(getRecoveryKeyFileHeaders).mock.calls.map(([roomId]) => roomId),
+  ];
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  localStorage.clear();
+  server.rooms = [];
+  server.roomsPage = 100;
+  server.wrapsPage = 1000;
+  server.refuseWraps = new Set();
+  server.refuseHeaders = new Set();
+  server.verifiedStatus = 200;
+  server.deleteStatus = new Map();
+  server.deleted = [];
+});
+
+describe("The check deletes nothing on its own", () => {
+  it("Check ended with bad entries", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good", "bad", "unchecked", "bad"]) },
+      { room: room(2), files: files(20, ["bad"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(result.bad).toEqual([
+      { roomId: 1, fileId: 11, makerId: "maker-11" },
+      { roomId: 1, fileId: 13, makerId: "maker-13" },
+      { roomId: 2, fileId: 20, makerId: "maker-20" },
+    ]);
+    expect(result).toMatchObject({ good: 1, unchecked: 1, complete: true });
+    expect(deleteRecoveryKeyWraps).not.toHaveBeenCalled();
+  });
+
+  it("Deletion confirmed", async () => {
+    const bad: VerifyBadEntry[] = [
+      { roomId: 2, fileId: 21, makerId: "m" },
+      { roomId: 1, fileId: 11, makerId: "m" },
+      { roomId: 1, fileId: 12, makerId: "m" },
+    ];
+
+    const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
+
+    expect(result).toEqual({ deleted: 3, passwordRefused: false });
+    expect(server.deleted).toEqual([
+      { roomId: 1, fileIds: [11, 12], passwordHash: "hash" },
+      { roomId: 2, fileIds: [21], passwordHash: "hash" },
+    ]);
+  });
+
+  it("Deletion not confirmed", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["bad", "bad"]) }];
+
+    await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(deleteRecoveryKeyWraps).not.toHaveBeenCalled();
+    expect(server.deleted).toEqual([]);
+  });
+
+  it("Password refused", async () => {
+    server.deleteStatus.set(1, 403);
+    const bad: VerifyBadEntry[] = [
+      { roomId: 1, fileId: 11, makerId: "m" },
+      { roomId: 2, fileId: 21, makerId: "m" },
+    ];
+
+    const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
+
+    expect(result).toEqual({ deleted: 0, passwordRefused: true });
+    expect(deleteRecoveryKeyWraps).toHaveBeenCalledTimes(1);
+    expect(server.deleted).toEqual([]);
+  });
+
+  it("Room refused in a deletion", async () => {
+    server.deleteStatus.set(1, 404);
+    const bad: VerifyBadEntry[] = [
+      { roomId: 1, fileId: 11, makerId: "m" },
+      { roomId: 2, fileId: 21, makerId: "m" },
+      { roomId: 2, fileId: 22, makerId: "m" },
+    ];
+
+    const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
+
+    expect(result).toEqual({ deleted: 2, passwordRefused: false });
+    expect(server.deleted).toEqual([{ roomId: 2, fileIds: [21, 22], passwordHash: "hash" }]);
+  });
+
+  it("deletes 450 entries of one room in three requests", async () => {
+    const bad = Array.from({ length: 450 }, (_, i) => ({ roomId: 1, fileId: i + 1, makerId: "m" }));
+
+    const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
+
+    expect(result.deleted).toBe(450);
+    expect(server.deleted.map((call) => call.fileIds.length)).toEqual([DELETE_BATCH, DELETE_BATCH, 50]);
+  });
+
+  it("never puts a good or an unchecked entry into a deletion", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good", "bad", "unchecked", "missing", "bad"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    await deleteBadRecoveryWraps({ bad: result.bad, passwordHash: "hash" });
+
+    expect(server.deleted.flatMap((call) => call.fileIds)).toEqual([11, 14]);
+    expect(result.unchecked).toBe(2);
+  });
+
+  it("sends no deletion without a hash and keeps the hash nowhere after the last answer", async () => {
+    const bad = [{ roomId: 1, fileId: 11, makerId: "m" }];
+
+    expect(await deleteBadRecoveryWraps({ bad, passwordHash: "" })).toEqual({
+      deleted: 0,
+      passwordRefused: false,
+    });
+    expect(deleteRecoveryKeyWraps).not.toHaveBeenCalled();
+
+    await deleteBadRecoveryWraps({ bad, passwordHash: "hash-zq-7" });
+    const stored = [localStorage, sessionStorage].flatMap((storage) =>
+      namesIn(storage).map((name) => storage.getItem(name)),
+    );
+    expect(stored.join("")).not.toContain("hash-zq-7");
+    const module = await import("../recovery-key-verify");
+    expect(JSON.stringify(Object.values(module).filter((value) => typeof value !== "function"))).not.toContain("hash-zq-7");
+  });
+});
+
+describe("The time of the check is written only after a full pass", () => {
+  it("Full pass", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(setRecoveryKeyVerified).toHaveBeenCalledTimes(1);
+    expect(setRecoveryKeyVerified).toHaveBeenCalledWith(KEY_ID);
+    expect(result.verifiedOn).toBe("2026-12-18T12:00:00Z");
+  });
+
+  it("Stopped check", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    const session = fakeSession();
+    session.check.mockImplementationOnce(async () => {
+      session.close();
+      return "good";
+    });
+
+    const result = await verifyRecoveryWraps({ session, userId: USER_ID });
+
+    expect(result.complete).toBe(false);
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
+    expect(requestedRooms()).not.toContain(2);
+  });
+
+  it("Archived room", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2, { archived: true }), files: files(20, ["good"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(requestedRooms()).not.toContain(2);
+    expect(result.complete).toBe(true);
+    expect(setRecoveryKeyVerified).toHaveBeenCalledTimes(1);
+  });
+
+  it("Room refused", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["bad"]) },
+      { room: room(3), files: files(30, ["bad"]) },
+    ];
+    server.refuseWraps.add(1);
+    server.refuseHeaders.add(2);
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(result.bad).toEqual([{ roomId: 3, fileId: 30, makerId: "maker-30" }]);
+    expect(result.complete).toBe(false);
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
+  });
+
+  it("Recovery key replaced during the check", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good"]) }];
+    server.verifiedStatus = 409;
+    const stale = vi.fn();
+    const off = onRecoveryKeySettingsStale(stale);
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    off();
+
+    expect(result.verifiedOn).toBeUndefined();
+    expect(stale).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for the headers of at most 50 files per call", async () => {
+    server.rooms = [
+      { room: room(1), files: files(1, Array.from({ length: 120 }, () => "good" as const)) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(vi.mocked(getRecoveryKeyFileHeaders).mock.calls.map(([, ids]) => ids.length)).toEqual([
+      HEADERS_BATCH,
+      HEADERS_BATCH,
+      20,
+    ]);
+    expect(result.good).toBe(120);
+  });
+
+  it("sends no further request after a stop", async () => {
+    server.wrapsPage = 2;
+    server.rooms = [
+      { room: room(1), files: files(10, ["good", "good", "good", "good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    const session = fakeSession();
+    session.check.mockImplementationOnce(async () => {
+      session.close();
+      return "good";
+    });
+
+    await verifyRecoveryWraps({ session, userId: USER_ID });
+
+    expect(getRecoveryKeyRoomWraps).toHaveBeenCalledTimes(1);
+    expect(getRecoveryKeyFileHeaders).toHaveBeenCalledTimes(1);
+    expect(session.check).toHaveBeenCalledTimes(1);
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
+  });
+});
+
+describe("An interrupted check goes on from where it stopped", () => {
+  it("Page reloaded during a check", async () => {
+    server.wrapsPage = 2;
+    server.rooms = [
+      { room: room(1), files: files(10, ["bad"]) },
+      { room: room(2), files: files(20, ["good", "bad", "good", "good"]) },
+      { room: room(3), files: files(30, ["good"]) },
+    ];
+    const first = fakeSession();
+    let checks = 0;
+    first.check.mockImplementation(async ({ header }) => {
+      checks += 1;
+      // The page goes away during the second page of room 2.
+      if (checks === 4) first.close();
+      return new TextDecoder().decode(header) as "good" | "bad";
+    });
+    await verifyRecoveryWraps({ session: first, userId: USER_ID });
+    vi.clearAllMocks();
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(requestedRooms()).not.toContain(1);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([2, 21]);
+    expect(result.bad).toEqual([
+      { roomId: 1, fileId: 10, makerId: "maker-10" },
+      { roomId: 2, fileId: 21, makerId: "maker-21" },
+    ]);
+    expect(result).toMatchObject({ good: 4, complete: true });
+    expect(localStorage.getItem(POSITION)).toBeNull();
+  });
+
+  it("Saved room no longer listed", async () => {
+    localStorage.setItem(
+      POSITION,
+      JSON.stringify({ keyId: KEY_ID, roomId: 2, afterFileId: 21, good: 1, unchecked: 0, bad: [], incomplete: false }),
+    );
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(3), files: files(30, ["good"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(requestedRooms()).not.toContain(1);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls).toEqual([[3, 0]]);
+    expect(result.good).toBe(2);
+  });
+
+  it("Recovery key replaced meanwhile", async () => {
+    localStorage.setItem(
+      POSITION,
+      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 21, good: 9, unchecked: 0, bad: [], incomplete: true }),
+    );
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0]);
+    expect(result).toMatchObject({ good: 2, complete: true });
+  });
+
+  it("What the position holds", async () => {
+    server.wrapsPage = 1;
+    server.rooms = [{ room: room(1), files: files(10, ["bad", "good"]) }];
+    const seen: { names: string[]; value: string | null }[] = [];
+
+    await verifyRecoveryWraps({
+      session: fakeSession(),
+      userId: USER_ID,
+      onProgress: () =>
+        seen.push({ names: namesIn(localStorage), value: localStorage.getItem(POSITION) }),
+    });
+
+    expect(seen[0].names).toEqual([POSITION]);
+    expect(JSON.parse(seen[0].value!)).toEqual({
+      keyId: KEY_ID,
+      roomId: 1,
+      afterFileId: 10,
+      good: 0,
+      unchecked: 0,
+      bad: [{ roomId: 1, fileId: 10, makerId: "maker-10" }],
+      incomplete: false,
+    });
+    expect(seen.map((item) => item.value).join("")).not.toContain("wrap-");
+    expect(namesIn(localStorage)).toEqual([]);
+  });
+
+  it("keeps the position when the page goes away on the last page", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good"]) }];
+    const session = fakeSession();
+    session.check.mockImplementationOnce(async () => {
+      session.close();
+      return "good";
+    });
+
+    const result = await verifyRecoveryWraps({ session, userId: USER_ID });
+
+    expect(result.complete).toBe(false);
+    expect(localStorage.getItem(POSITION)).not.toBeNull();
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
+  });
+});

@@ -227,7 +227,7 @@ export function onRecoveryKeySettingsStale(listener: () => void) {
   };
 }
 
-function announceSettingsStale() {
+export function announceSettingsStale() {
   Array.from(settingsStaleListeners).forEach((listener) => listener());
 }
 

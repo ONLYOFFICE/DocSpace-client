@@ -61,6 +61,8 @@ const SkillEditor = React.lazy(() => import("./SkillEditor"));
 type SkillFormProps = {
   /** The skill's name: the file's title, which gives the command. */
   name: string;
+  /** The name the chat calls the skill by; the one the title spells when the dialog names none. */
+  skillName?: string;
   onNameChange: (name: string) => void;
   /** A wrong name is called so only once the user has changed it. */
   isNameChanged?: boolean;
@@ -88,6 +90,7 @@ type SkillFormProps = {
  */
 const SkillForm = ({
   name,
+  skillName: givenSkillName,
   onNameChange,
   isNameChanged = true,
   description,
@@ -113,7 +116,7 @@ const SkillForm = ({
     editorRef.current?.focus();
   }, [isExpanded]);
 
-  const skillName = toSkillName(name);
+  const skillName = givenSkillName ?? toSkillName(name);
   const isValidName = skillName !== "";
   // The expand button sits in the editor's corner; expanded, the dialog's
   // header collapses the editor instead.
@@ -170,6 +173,7 @@ const SkillForm = ({
         <Textarea
           id="edit-skill-description"
           value={description}
+          placeholder={t("Common:SkillTemplateDescription")}
           onChange={(e) => onDescriptionChange(e.target.value)}
           maxLength={SKILL_DESCRIPTION_MAX_LENGTH}
           heightTextArea="72px"

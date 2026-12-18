@@ -101,6 +101,25 @@ describe("aiChatRoomSkillsHandlers (mirrors ASC.AI.Chat's room skills)", () => {
     ]);
   });
 
+  // ui-kit reads this to tell whether a room holds a skill.
+  it("serves the skills catalog of a listed room, empty for a set without skills", async () => {
+    server.use(...aiChatRoomSkillsHandlers(PORT, SKILLS));
+
+    const catalog = async (roomId: string) =>
+      (
+        (await (await api(`files/rooms/${roomId}/skills`)).json()) as {
+          response: { rooms: { id: number; skills: { name: string }[] }[] };
+        }
+      ).response.rooms;
+
+    const [listed] = await catalog("778101");
+    expect(listed.id).toBe(778101);
+    expect(listed.skills.map((skill) => skill.name)).toEqual(
+      SKILLS["778101"].map((skill) => skill.name),
+    );
+    expect((await catalog("778103"))[0].skills).toEqual([]);
+  });
+
   it("serves the skills folder of a listed room with a Markdown file, an empty set included", async () => {
     server.use(...aiChatRoomSkillsHandlers(PORT, SKILLS));
 

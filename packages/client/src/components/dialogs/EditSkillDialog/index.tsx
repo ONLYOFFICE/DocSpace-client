@@ -44,8 +44,11 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { insertFile, updateFile, updateFileStream } from "@docspace/shared/api/files";
 import type { TFile } from "@docspace/shared/api/files/types";
+import { getAiProjectSkills } from "@docspace/shared/api/ai/projects";
 import {
   buildSkillFile,
+  freeSkillName,
+  isValidSkillName,
   parseSkillFile,
   SKILL_EXTENSION,
   toSkillName,
@@ -110,14 +113,13 @@ const EditSkillDialog = ({
   const [isSaving, setIsSaving] = React.useState(false);
   // "Edit" in the instructions view turns the same dialog into the form.
   const [isViewing, setIsViewing] = React.useState(readOnly);
-  // A new skill opens filled in: a name to change, what a description is
-  // for, and the instructions laid out the way a skill is written.
+  // A new skill opens with a name to change and the instructions laid out
+  // the way a skill is written. Its description is left empty, with a hint
+  // of what to write: text put there would be saved as it is.
   const [name, setName] = React.useState(() =>
     file ? titleOf(file) : isNew ? t("Common:NewSkill") : "",
   );
-  const [description, setDescription] = React.useState(() =>
-    isNew ? t("Common:SkillTemplateDescription") : "",
-  );
+  const [description, setDescription] = React.useState("");
   const [body, setBody] = React.useState(() =>
     isNew ? t("Common:SkillTemplateInstructions") : "",
   );
@@ -129,6 +131,37 @@ const EditSkillDialog = ({
   // The frontmatter the dialog does not edit (`license`, `allowed-tools`,
   // ...): written back as the file had it.
   const extraRef = React.useRef<string | undefined>(undefined);
+  // The name the file calls its skill by. A file brought from elsewhere can
+  // carry one its title does not spell (`SKILL.md` named `pdf-tools`), and
+  // the chat calls the skill by it: it is kept until the user renames the skill.
+  const [savedName, setSavedName] = React.useState("");
+  // The names the other skills of the set carry. The Files service refuses
+  // a second skill of one name, so a name taken there gets a number
+  // (`new-skill-2`) and the command shown is the one the save will give.
+  const [takenNames, setTakenNames] = React.useState<string[]>([]);
+  const setId = file ? file.folderId : folderId;
+  const fileId = file?.id;
+
+  React.useEffect(() => {
+    if (setId === null || setId === undefined) return undefined;
+    let cancelled = false;
+    getAiProjectSkills(Number(setId))
+      .then((rooms) => {
+        if (cancelled) return;
+        setTakenNames(
+          rooms
+            .flatMap((room) => room.skills)
+            .filter((skill) => fileId === undefined || String(skill.id) !== String(fileId))
+            .map((skill) => skill.name),
+        );
+      })
+      // Unread, no name is known to be taken: the Files service still
+      // refuses one that is, and says so.
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [setId, fileId]);
 
   React.useEffect(() => {
     if (!file) return undefined;
@@ -138,6 +171,7 @@ const EditSkillDialog = ({
         if (cancelled) return;
         const skill = parseSkillFile(text);
         extraRef.current = skill.extra;
+        setSavedName(skill.name);
         setDescription(skill.description);
         setBody(skill.body);
         setIsLoading(false);
@@ -216,7 +250,11 @@ const EditSkillDialog = ({
       </ModalDialog>
     );
 
-  const skillName = toSkillName(name);
+  const isRenamed = !file || name.trim() !== titleOf(file);
+  // A name the Files service would refuse (a file written by hand) is not
+  // kept: the save would fail until the skill is renamed.
+  const keptName = !isRenamed && isValidSkillName(savedName) ? savedName : "";
+  const skillName = keptName || freeSkillName(toSkillName(name), takenNames);
   const isValidName = skillName !== "";
   const canSave = !isLoading && !isFailed && isValidName && description.trim() !== "" && !isSaving;
 
@@ -295,6 +333,7 @@ const EditSkillDialog = ({
         ) : (
           <SkillForm
             name={name}
+            skillName={skillName}
             onNameChange={(value) => {
               setName(value);
               setIsNameChanged(true);

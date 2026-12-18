@@ -45,6 +45,7 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import styles from "./OrganizationKey.module.scss";
+import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
 export const OrganizationKeyRooms = () => {
@@ -53,6 +54,7 @@ export const OrganizationKeyRooms = () => {
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
+  const [verifiedOn, setVerifiedOn] = useState<string | undefined>();
 
   const load = useCallback(async (afterRoomId: number) => {
     setIsLoading(true);
@@ -60,6 +62,7 @@ export const OrganizationKeyRooms = () => {
       const page = await getRecoveryKeyRooms(afterRoomId);
       setRooms((shown) => [...(afterRoomId && shown ? shown : []), ...page.rooms]);
       setHasMore(page.hasMore);
+      setVerifiedOn(page.verifiedOn);
       const ownerIds = Array.from(new Set(page.rooms.map((room) => room.ownerId)));
       ownerIds.forEach((id) => {
         // A removed owner has no profile to read: the row keeps its mark.
@@ -127,6 +130,9 @@ export const OrganizationKeyRooms = () => {
           testId="organization_key_rooms_more"
           onClick={() => load(rooms[rooms.length - 1].roomId)}
         />
+      ) : null}
+      {rooms.length > 0 ? (
+        <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={() => load(0)} />
       ) : null}
     </div>
   );

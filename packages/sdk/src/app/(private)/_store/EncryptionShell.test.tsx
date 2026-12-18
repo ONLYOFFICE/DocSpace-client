@@ -33,6 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -461,5 +464,31 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(container.innerHTML).toBe("");
     expect(pinRequests.read).not.toHaveBeenCalled();
     expect(pinRequests.write).not.toHaveBeenCalled();
+  });
+
+  it("Portal settings of the organization key", () => {
+    const sources = join(process.cwd(), "src");
+    const files = (readdirSync(sources, { recursive: true }) as string[]).filter(
+      (name) => /\.(ts|tsx)$/.test(name) && !/\.(test|stories)\./.test(name),
+    );
+    const requests = [
+      "getRecoveryKeyAdmins",
+      "setRecoveryKeyAdmins",
+      "getRecoveryKeyRooms",
+      "addRecoveryRoomMember",
+      "setRecoveryRoomOwner",
+      "getRecoveryKeyRoomWraps",
+      "getRecoveryKeyFileHeaders",
+      "deleteRecoveryKeyWraps",
+      "setRecoveryKeyVerified",
+      "recovery-key-verify",
+    ];
+
+    expect(files.length).toBeGreaterThan(50);
+    const found = files.flatMap((name) => {
+      const text = readFileSync(join(sources, name), "utf-8");
+      return requests.filter((request) => text.includes(request)).map((request) => `${name}: ${request}`);
+    });
+    expect(found).toEqual([]);
   });
 });

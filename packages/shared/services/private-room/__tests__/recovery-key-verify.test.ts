@@ -284,7 +284,7 @@ describe("The time of the check is written only after a full pass", () => {
 
     const result = await verifyRecoveryWraps({ session, userId: USER_ID });
 
-    expect(result.complete).toBe(false);
+    expect(result).toMatchObject({ complete: false, stopped: true });
     expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
     expect(requestedRooms()).not.toContain(2);
   });
@@ -314,7 +314,7 @@ describe("The time of the check is written only after a full pass", () => {
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(result.bad).toEqual([{ roomId: 3, fileId: 30, makerId: "maker-30" }]);
-    expect(result.complete).toBe(false);
+    expect(result).toMatchObject({ complete: false, stopped: false });
     expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
   });
 
@@ -467,7 +467,7 @@ describe("An interrupted check goes on from where it stopped", () => {
 
     const result = await verifyRecoveryWraps({ session, userId: USER_ID });
 
-    expect(result.complete).toBe(false);
+    expect(result).toMatchObject({ complete: false, stopped: true });
     expect(localStorage.getItem(POSITION)).not.toBeNull();
     expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
   });

@@ -63,6 +63,8 @@ export type VerifyProgress = VerifyCounts & { roomsDone: number; roomsTotal: num
 export type VerifyResult = VerifyCounts & {
   /** Every private room that is not archived was read to its end. */
   complete: boolean;
+  /** The session closed before the last room: the position stays for the next run. */
+  stopped: boolean;
   /** The time the server recorded for this check; absent unless it recorded one. */
   verifiedOn?: string;
 };
@@ -122,7 +124,7 @@ export async function verifyRecoveryWraps(params: {
   let roomsDone = 0;
   const report = () =>
     onProgress?.({ ...counts, bad: [...counts.bad], roomsDone, roomsTotal: rooms.length });
-  const stopped = (): VerifyResult => ({ ...counts, complete: false });
+  const stopped = (): VerifyResult => ({ ...counts, complete: false, stopped: true });
 
   for (const room of rooms) {
     if (!session.isOpen) return stopped();
@@ -201,7 +203,7 @@ export async function verifyRecoveryWraps(params: {
 
   if (!session.isOpen) return stopped();
   localStorage.removeItem(name);
-  const result: VerifyResult = { ...counts, complete: !incomplete };
+  const result: VerifyResult = { ...counts, complete: !incomplete, stopped: false };
   if (!result.complete) return result;
 
   // Spec: private-rooms/encryption-core, "The time of the check is written only after a full pass"

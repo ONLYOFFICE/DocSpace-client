@@ -1803,6 +1803,9 @@ class PluginStore {
             settings: plugin.settings,
           }),
         );
+
+        if (!plugin.enabled && !this.restartingPlugins.has(name))
+          await this.deactivatePlugin(name);
       } else {
         await this.runPluginInit(plugin, plugin.settings || null, false);
       }

@@ -102,11 +102,17 @@ refused change SHALL leave what the server has.
 The client SHALL load a plugin's code only while the plugin is on. A plugin that is off SHALL be listed from the
 portal's record and run none of its code, whether it is listed when the portal loads or uploaded switched off;
 switching it on SHALL load its code then, and a load failure found at that moment SHALL mark it as a broken plugin.
+A plugin switched off again while its code loads SHALL stay off once the load ends.
 
 #### Scenario: Plugin listed off
 
 - **WHEN** the portal loads with a plugin that is off
 - **THEN** the plugin is listed, and none of its code is loaded until it is switched on
+
+#### Scenario: Switched off while its code loads
+
+- **WHEN** a plugin that is off is switched on and switched off again before its code has loaded
+- **THEN** the plugin stays off once its code has loaded, and adds nothing to the client
 
 ### Requirement: Broken plugins
 

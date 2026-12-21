@@ -86,7 +86,7 @@ const apiPlugin = (overrides: Partial<TAPIPlugin> = {}): TAPIPlugin =>
     ...overrides,
   }) as unknown as TAPIPlugin;
 
-const createStore = () => {
+const createStore = ({ deferLoad = false } = {}) => {
   const store = new PluginStore(
     {
       culture: "en",
@@ -99,6 +99,7 @@ const createStore = () => {
   );
 
   const scripts: string[] = [];
+  let finishLoad = () => {};
   const script: {
     src?: string;
     onload?: () => void;
@@ -114,19 +115,24 @@ const createStore = () => {
           appendChild: () => {
             scripts.push(script.src ?? "");
 
-            const iWindow = store.pluginFrame?.contentWindow as unknown as {
-              Plugins: Record<string, SamplePlugin>;
-            };
-            iWindow.Plugins[PLUGIN] = new SamplePlugin();
+            const load = () => {
+              const iWindow = store.pluginFrame?.contentWindow as unknown as {
+                Plugins: Record<string, SamplePlugin>;
+              };
+              iWindow.Plugins[PLUGIN] = new SamplePlugin();
 
-            script.onload?.();
+              script.onload?.();
+            };
+
+            if (deferLoad) finishLoad = load;
+            else load();
           },
         },
       },
     } as unknown as HTMLIFrameElement;
   });
 
-  return { store, scripts };
+  return { store, scripts, finishLoad: () => finishLoad() };
 };
 
 const fetchNotFound = () =>
@@ -221,6 +227,41 @@ describe("PluginStore plugin that is off", () => {
     await store.activatePlugin(PLUGIN);
 
     expect(scripts).toEqual([PLUGIN_URL]);
+    expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
+  });
+
+  it("keeps a plugin off when it is switched off while its script loads", async () => {
+    const { store, finishLoad } = createStore({ deferLoad: true });
+    vi.mocked(api.plugins.getPlugins).mockResolvedValueOnce([apiPlugin()]);
+
+    await store.updatePlugins();
+
+    const activation = store.activatePlugin(PLUGIN);
+    await store.deactivatePlugin(PLUGIN);
+
+    finishLoad();
+    await activation;
+
+    expect(store.plugins).toHaveLength(1);
+    expect(store.plugins[0].enabled).toBe(false);
+    expect(store.contextMenuItems.has(ITEM_KEY)).toBe(false);
+  });
+
+  it("keeps a plugin on when it is switched off and back on while its script loads", async () => {
+    const { store, scripts, finishLoad } = createStore({ deferLoad: true });
+    vi.mocked(api.plugins.getPlugins).mockResolvedValueOnce([apiPlugin()]);
+
+    await store.updatePlugins();
+
+    const activation = store.activatePlugin(PLUGIN);
+    await store.deactivatePlugin(PLUGIN);
+    await store.activatePlugin(PLUGIN);
+
+    finishLoad();
+    await activation;
+
+    expect(scripts).toEqual([PLUGIN_URL]);
+    expect(store.plugins[0].enabled).toBe(true);
     expect(store.contextMenuItems.has(ITEM_KEY)).toBe(true);
   });
 

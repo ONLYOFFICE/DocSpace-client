@@ -1075,6 +1075,15 @@ the plan are listed in the proposal, "Decided by the owner of the plan".
 
 ## Results of the closing tasks
 
+- Task 7.1, 2026-12-22: the whole client E2E suite ran under Docker
+  (tests-dev), the private-room specs included: 355 passed, 3 skipped, 1
+  failed. The failure was `plugins/settings-tab.spec.ts`: the organization
+  key tab came after the plugin tabs of the security settings; the plugin
+  tabs now come last, the spec passes, and its screenshot `settings-tab`
+  was regenerated because the owner of the mocked portal sees the
+  organization key tab in the tab bar. No other spec or screenshot outside
+  the recovery key changed. SDK, `__tests__/e2e/private` under Docker
+  (tests-dev): 57 passed, 7 skipped.
 - Task 9.5, 2026-12-21: the six spec files of the recovery key
   (`portal-settings-organization-key`, `-rooms`, `-check`,
   `private-room-recovery-key`, `private-room-recovery-restore`,

@@ -55,7 +55,7 @@ vi.mock("@docspace/shared/api", () => ({
 
 vi.mock(
   "@docspace/shared/services/private-room/room-member-flows",
-  () => ({ loadPendingAccess: mocks.loadPendingAccess }),
+  () => ({ loadPendingAccess: mocks.loadPendingAccess, watchRoomFileKeys: () => () => {} }),
 );
 
 import { useMembers } from "../useMembers";

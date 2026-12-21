@@ -46,7 +46,10 @@ import {
   ShareAccessRights,
 } from "@docspace/shared/enums";
 import api from "@docspace/shared/api";
-import { loadPendingAccess } from "@docspace/shared/services/private-room/room-member-flows";
+import {
+  loadPendingAccess,
+  watchRoomFileKeys,
+} from "@docspace/shared/services/private-room/room-member-flows";
 import { showsArchivedPrivateRoomLinks } from "@docspace/shared/services/private-room/private-links";
 import { Nullable } from "@docspace/shared/types";
 import { TOption } from "@onlyoffice/apps-ui-kit/components/combobox";
@@ -347,6 +350,13 @@ export const useMembers = ({
     setSearchValue(value);
     setIsMembersPanelUpdating(true);
   };
+
+  const watchedRoomId =
+    room?.private && room.security?.EditAccess ? Number(room.id) : null;
+  React.useEffect(() => {
+    if (watchedRoomId === null) return;
+    return watchRoomFileKeys(watchedRoomId);
+  }, [watchedRoomId]);
 
   React.useEffect(() => {
     if (isMembersPanelUpdating) {

@@ -55,6 +55,10 @@ vi.mock("../../../api/rooms", () => ({
   setRoomSecurity: vi.fn(),
   getRoomMembers: vi.fn(),
 }));
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  default: { on: vi.fn(), off: vi.fn(), emit: vi.fn(), socketSubscribers: new Set() },
+}));
 
 import {
   getRoomCandidateKeys,
@@ -71,6 +75,7 @@ import {
 import {
   getNewOwnerKeyRefusal,
   loadPendingAccess,
+  watchRoomFileKeys,
   countMissingFilesOfRefusedOwnerChange,
   prepareNewOwner,
   retryPendingAccess,
@@ -84,6 +89,7 @@ import {
 } from "../room-member-flows";
 import { HasRecoveryKeyProvider } from "../../../context/recovery-key";
 import { pendingAccessStore } from "../pending-access";
+import SocketHelper from "@onlyoffice/apps-ui-kit/utils/socket";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -1191,5 +1197,46 @@ describe("Texts that say access cannot be restored have a wording for a portal w
     expect(textWith(true)).toBe(
       `Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey ${JSON.stringify({ count: 2 })}`,
     );
+  });
+});
+
+describe("File keys of the room changed elsewhere", () => {
+  const announce = (data: unknown) => {
+    const handler = vi
+      .mocked(SocketHelper!.on)
+      .mock.calls.find(([event]) => String(event) === "s:change-room-file-keys")![1] as (d: unknown) => void;
+    handler(data);
+  };
+  const withKey = (hasRecoveryKey: boolean) =>
+    render(createElement(HasRecoveryKeyProvider, { value: hasRecoveryKey }));
+
+  afterEach(() => {
+    pendingAccessStore.clear(ROOM_ID, "u-bob");
+  });
+
+  it("With a recovery key the pending markers are read again", async () => {
+    vi.mocked(getRoomMissingFileKeys).mockResolvedValue([{ userId: "u-bob", fileIds: [3] }]);
+    const view = withKey(true);
+    const stop = watchRoomFileKeys(ROOM_ID);
+
+    announce({ id: ROOM_ID + 1 });
+    expect(getRoomMissingFileKeys).not.toHaveBeenCalled();
+    announce({ id: ROOM_ID });
+
+    await vi.waitFor(() => expect(pendingAccessStore.get(ROOM_ID, "u-bob")?.missingFileIds).toEqual([3]));
+    stop();
+    expect(SocketHelper!.off).toHaveBeenCalledWith("s:change-room-file-keys", expect.any(Function));
+    view.unmount();
+  });
+
+  it("Without a recovery key nothing is read", () => {
+    const view = withKey(false);
+    const stop = watchRoomFileKeys(ROOM_ID);
+
+    announce({ id: ROOM_ID });
+
+    expect(getRoomMissingFileKeys).not.toHaveBeenCalled();
+    stop();
+    view.unmount();
   });
 });

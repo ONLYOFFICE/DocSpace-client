@@ -441,8 +441,15 @@ hand-over check and of its re-check), read on 2026-12-21 by task 7.8:
 - Two socket events: `s:change-recovery-key-coverage`, without a payload,
   to the portal owner and each recovery administrator when wraps are stored
   or deleted; `s:change-room-file-keys`, with the room id, to the room when
-  file keys of its files are stored or deleted. The client does not listen
-  to them yet; task 7.9 does.
+  file keys of its files are stored or deleted. Task 7.9 listens to them:
+  the list of rooms of the organization key tab is read again through the
+  last room shown, and the members panel of a private room, for a member
+  who may change its access, reads the missing file keys again, only while
+  the page holds an active recovery key (`hasActiveRecoveryKey`), so a
+  portal without one sends no new request. The client receives the room
+  event only while it is subscribed to the room, inside it; the private
+  section of the SDK subscribes to no room and keeps reading the markers
+  when its members list loads.
 - Not modelled by the mocks: `PUT files/access` failing every item with 500
   when the shared read of the files fails (the mock fails single items),
   409 of the `GET` routes of a user for a key set that cannot be read, and

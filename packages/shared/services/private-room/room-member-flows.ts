@@ -60,6 +60,7 @@ import {
 } from "./room-encryption";
 import { selectMemberKeys } from "./room-member-keys";
 import { pendingAccessStore } from "./pending-access";
+import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 /**
  * Reads the room's missing file keys from the server and marks the listed
@@ -85,6 +86,24 @@ export async function loadPendingAccess(roomId: number): Promise<void> {
       })),
     sinceLocalWrites,
   );
+}
+
+/**
+ * Reads the pending access of `roomId` again whenever the server announces
+ * that the file keys of that room changed. Returns the unsubscribe.
+ * Spec: private-rooms/room-membership, "File keys of the room changed elsewhere"
+ */
+export function watchRoomFileKeys(roomId: number): () => void {
+  // Not in ui-kit's SocketEvents; carries the id of the room.
+  const event = "s:change-room-file-keys" as unknown as SocketEvents;
+  const onChanged = ((data?: { id?: number | string }) => {
+    if (!hasActiveRecoveryKey() || Number(data?.id) !== roomId) return;
+    loadPendingAccess(roomId);
+  }) as () => void;
+  SocketHelper?.on(event, onChanged);
+  return () => {
+    SocketHelper?.off(event, onChanged);
+  };
 }
 
 /** A message a membership flow asks its caller to show. */

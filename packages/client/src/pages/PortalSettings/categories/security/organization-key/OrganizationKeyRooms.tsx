@@ -44,6 +44,7 @@ import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import { useStores } from "SRC_DIR/store/useStore";
 
@@ -105,7 +106,22 @@ export const OrganizationKeyRooms = observer(() => {
     void load(0);
   }, [load]);
 
-  const reloadShown = () => load(0, rooms?.[rooms.length - 1]?.roomId ?? 0);
+  const lastShown = useRef(0);
+  lastShown.current = rooms?.[rooms.length - 1]?.roomId ?? 0;
+  const reloadShown = useCallback(() => load(0, lastShown.current), [load]);
+
+  // Spec: private-rooms/key-management, "Entries stored or deleted while the tab is open"
+  useEffect(() => {
+    // Not in ui-kit's SocketEvents; it carries nothing.
+    const event = "s:change-recovery-key-coverage" as unknown as SocketEvents;
+    const reread = () => {
+      void reloadShown();
+    };
+    SocketHelper?.on(event, reread);
+    return () => {
+      SocketHelper?.off(event, reread);
+    };
+  }, [reloadShown]);
 
   if (!rooms) return null;
 

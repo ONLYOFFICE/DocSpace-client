@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -75,6 +75,8 @@ import {
   getRecoveryKeyRooms,
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+
+import SocketHelper from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import OrganizationKey from "..";
 
@@ -264,6 +266,24 @@ describe("Pages of the rooms", () => {
     );
     expect(screen.getAllByTestId("organization_key_room")).toHaveLength(3);
     expect(vi.mocked(getRecoveryKeyRooms).mock.calls.slice(2)).toEqual([[0], [9]]);
+  });
+
+  it("Entries stored or deleted while the tab is open", async () => {
+    vi.mocked(getRecoveryKeyRooms)
+      .mockResolvedValueOnce({ total: 1, hasMore: false, rooms: [room(4, { totalFiles: 2, uncoveredFiles: 2 })] })
+      .mockResolvedValueOnce({ total: 1, hasMore: false, rooms: [room(4, { totalFiles: 2 })] });
+    renderTab();
+    await rowOf("Room 4");
+    const announce = vi
+      .mocked(SocketHelper!.on)
+      .mock.calls.find(([event]) => String(event) === "s:change-recovery-key-coverage")![1] as () => void;
+
+    act(() => announce());
+
+    await waitFor(() =>
+      expect(screen.getByTestId("organization_key_room_files")).toHaveTextContent('"covered":2'),
+    );
+    expect(vi.mocked(getRecoveryKeyRooms).mock.calls).toEqual([[0], [0]]);
   });
 
   it("A page read before a reload is not shown after it", async () => {

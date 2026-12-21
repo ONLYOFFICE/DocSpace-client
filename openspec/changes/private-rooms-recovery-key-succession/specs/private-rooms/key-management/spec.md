@@ -287,6 +287,10 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **WHEN** the administrator closes a dialog of a room after more pages were shown
 - **THEN** the rooms shown before stay shown with their counts read again, and a page asked for before is not added after them
 
+#### Scenario: Entries stored or deleted while the tab is open
+- **WHEN** the server announces that entries for the recovery key were stored or deleted
+- **THEN** the rooms shown are read again with their counts, as after a dialog of a room
+
 ### Requirement: A recovery administrator adds a member to a private room from the tab
 The system SHALL offer on each room that is not archived the action Common:OrganizationKeyRoomAddMember: a person chosen among the active users who are no guests, a role the room offers the type of that person, and a confirmation whose text Common:OrganizationKeyRoomAddMemberText says that the acting owner of the room gets an email and that the history of the room gets an entry. A refusal of the server SHALL be shown and SHALL add nobody.
 

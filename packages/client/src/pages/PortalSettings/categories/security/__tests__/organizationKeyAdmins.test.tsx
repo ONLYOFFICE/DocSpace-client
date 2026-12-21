@@ -3,6 +3,35 @@ import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// The menu's items as plain buttons, built as the menu opens; the help tooltips draw nothing.
+vi.mock("@onlyoffice/apps-ui-kit/components/context-menu-button", () => ({
+  ContextMenuButton: ({
+    getData,
+    testId,
+    isDisabled,
+  }: {
+    getData: () => { key: string; label: string; dataTestId?: string; onClick?: () => void }[];
+    testId?: string;
+    isDisabled?: boolean;
+  }) =>
+    isDisabled ? null : (
+      <div data-testid={testId}>
+        {getData().map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            data-testid={item.dataTestId}
+            onClick={item.onClick}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    ),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/help-button", () => ({
+  HelpButton: () => null,
+}));
 vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryKeyAdmins: vi.fn(),
   setRecoveryKeyAdmins: vi.fn(),
@@ -154,9 +183,9 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
       "Common:OrganizationKeyCheckSecret",
+      "Common:OrganizationKeyReplace",
       "Common:Remove",
       "Common:AddButton",
-      "Common:OrganizationKeyReplace",
     ]);
   });
 

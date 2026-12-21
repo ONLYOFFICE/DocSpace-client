@@ -310,6 +310,10 @@ The system SHALL offer on each room that is not archived the action Common:Organ
 - **WHEN** the server refuses the person because they hold no personal key
 - **THEN** Common:OrganizationKeyRoomAddMemberRefused is shown and nobody is added
 
+#### Scenario: The owner of the room is not offered
+- **WHEN** the administrator chooses the person to add
+- **THEN** the owner of the room is not among the people offered
+
 #### Scenario: Archived room
 - **WHEN** a room is archived
 - **THEN** the action is not offered, and Common:OrganizationKeyRoomArchivedRefused says why

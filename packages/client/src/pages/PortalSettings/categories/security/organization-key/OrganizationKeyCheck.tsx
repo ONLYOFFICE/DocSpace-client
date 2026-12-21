@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
@@ -44,10 +44,15 @@ import {
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
+import styles from "./OrganizationKey.module.scss";
+
+/** The check of the secret, with the other actions on the key beside its button. */
 export const OrganizationKeyCheck = ({
   published,
+  children,
 }: {
   published: PublishedRecoveryKey;
+  children?: ReactNode;
 }) => {
   const { t } = useTranslation(["Common"]);
   const [isOpen, setIsOpen] = useState(false);
@@ -67,17 +72,20 @@ export const OrganizationKeyCheck = ({
   };
 
   return (
-    <div>
-      <Button
-        size={ButtonSize.small}
-        label={t("Common:OrganizationKeyCheckSecret")}
-        scale={false}
-        testId="organization_key_check_secret"
-        onClick={() => {
-          setResult(null);
-          setIsOpen(true);
-        }}
-      />
+    <>
+      <div className={styles.actions}>
+        <Button
+          size={ButtonSize.small}
+          label={t("Common:OrganizationKeyCheckSecret")}
+          scale={false}
+          testId="organization_key_check_secret"
+          onClick={() => {
+            setResult(null);
+            setIsOpen(true);
+          }}
+        />
+        {children}
+      </div>
       {result ? (
         <Text as="p" role="status" dataTestId="organization_key_check_result">
           {result}
@@ -90,6 +98,6 @@ export const OrganizationKeyCheck = ({
         onSubmit={onSubmit}
         onCancel={() => setIsOpen(false)}
       />
-    </div>
+    </>
   );
 };

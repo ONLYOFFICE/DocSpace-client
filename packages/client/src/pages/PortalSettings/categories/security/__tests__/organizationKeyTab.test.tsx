@@ -5,6 +5,35 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const frame = vi.hoisted(() => ({ oauth: false }));
+// The menu's items as plain buttons, built as the menu opens; the help tooltips draw nothing.
+vi.mock("@onlyoffice/apps-ui-kit/components/context-menu-button", () => ({
+  ContextMenuButton: ({
+    getData,
+    testId,
+    isDisabled,
+  }: {
+    getData: () => { key: string; label: string; dataTestId?: string; onClick?: () => void }[];
+    testId?: string;
+    isDisabled?: boolean;
+  }) =>
+    isDisabled ? null : (
+      <div data-testid={testId}>
+        {getData().map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            data-testid={item.dataTestId}
+            onClick={item.onClick}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    ),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/help-button", () => ({
+  HelpButton: () => null,
+}));
 vi.mock("@docspace/shared/utils/oauthToken", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   isOAuthFrame: () => frame.oauth,

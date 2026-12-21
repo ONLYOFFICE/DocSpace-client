@@ -77,13 +77,20 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
   Portal: ({ element }: { element: React.ReactNode }) => element,
 }));
+const offered = vi.hoisted(() => ({ excludeItems: undefined as string[] | undefined }));
 vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
   default: ({
     onSubmit,
+    excludeItems,
   }: {
     onSubmit: (items: Array<{ id: string; label: string; isCollaborator?: boolean }>) => void;
+    excludeItems?: string[];
   }) => (
     <>
+      {(() => {
+        offered.excludeItems = excludeItems;
+        return null;
+      })()}
       <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
         pick Bob
       </button>
@@ -235,6 +242,12 @@ describe("A recovery administrator adds a member to a private room from the tab"
     expect(
       screen.getByText(/Common:OrganizationKeyRoomHandOutText/),
     ).toHaveTextContent('"userName":"Bob","roomTitle":"Room 7"');
+  });
+
+  it("The owner of the room is not offered", () => {
+    renderDialog();
+
+    expect(offered.excludeItems).toEqual([room.ownerId]);
   });
 
   it("Roles for a user", async () => {

@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -46,13 +47,19 @@ import type { TRecoveryKeyAdmins } from "@docspace/shared/api/privacy/types";
 import { EmployeeType } from "@docspace/shared/enums";
 import { passwordRefusalOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { ContextMenuButton } from "@onlyoffice/apps-ui-kit/components/context-menu-button";
+import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import styles from "./OrganizationKey.module.scss";
-import { ActivePeopleSelector, CallerPasswordDialog } from "./OrganizationKeyCommon";
+import {
+  ActivePeopleSelector,
+  CallerPasswordDialog,
+  PersonCell,
+} from "./OrganizationKeyCommon";
 
 const ADMINS = [EmployeeType.Admin];
 
@@ -62,7 +69,7 @@ export const RECOVERY_ADMINS_LIMIT = 4;
 export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   const { t } = useTranslation(["Common"]);
   const [admins, setAdmins] = useState<TRecoveryKeyAdmins | null>(null);
-  const [names, setNames] = useState<Record<string, string>>({});
+  const [users, setUsers] = useState<Record<string, TUser>>({});
   const [isSelectorVisible, setIsSelectorVisible] = useState(false);
   const [change, setChange] = useState<string[] | null>(null);
   const [isOverLimit, setIsOverLimit] = useState(false);
@@ -71,10 +78,10 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
     setAdmins(list);
     Promise.all(
       [list.ownerId, ...list.userIds].map((id) =>
-        getUserById(id).then((user: TUser) => [id, user.displayName] as const),
+        getUserById(id).then((user: TUser) => [id, user] as const),
       ),
     )
-      .then((pairs) => setNames(Object.fromEntries(pairs)))
+      .then((pairs) => setUsers(Object.fromEntries(pairs)))
       .catch(() => {});
   }, []);
 
@@ -115,35 +122,57 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   };
 
   return (
-    <div className={styles.admins} data-testid="organization_key_admins">
-      <Text fontSize="16px" fontWeight={700}>
-        {t("Common:OrganizationKeyAdminsTitle")}
-      </Text>
-      <Text as="p">{t("Common:OrganizationKeyAdminsRightsText")}</Text>
+    <section className={styles.section} data-testid="organization_key_admins">
+      <div className={styles.heading}>
+        <Text fontSize="16px" fontWeight={700}>
+          {t("Common:OrganizationKeyAdminsTitle")}
+        </Text>
+        <HelpButton
+          id="organization_key_admins_help"
+          tooltipContent={
+            <Text fontSize="12px">{t("Common:OrganizationKeyAdminsRightsText")}</Text>
+          }
+        />
+      </div>
       {hasKey ? null : (
-        <Text as="p" dataTestId="organization_key_admins_before_key">
+        <Text className={styles.description} dataTestId="organization_key_admins_before_key">
           {t("Common:OrganizationKeyAdminsBeforeKey")}
         </Text>
       )}
-      <ul className={styles.adminList}>
-        <li data-testid="organization_key_admin_owner">
-          <Text>{names[admins.ownerId] ?? ""}</Text>
-          <Text className={styles.adminNote}>
-            {t("Common:OrganizationKeyAdminsOwnerFixed")}
-          </Text>
-        </li>
+      <div className={styles.list}>
+        <div
+          className={classNames(styles.row, styles.adminRow)}
+          data-testid="organization_key_admin_owner"
+        >
+          <PersonCell
+            user={users[admins.ownerId]}
+            isLoading
+            note={t("Common:OrganizationKeyAdminsOwnerFixed")}
+          />
+        </div>
         {admins.userIds.map((id) => (
-          <li key={id} data-testid="organization_key_admin">
-            <Text>{names[id] ?? ""}</Text>
-            <Button
-              size={ButtonSize.extraSmall}
-              label={t("Common:Remove")}
-              scale={false}
-              onClick={() => ask(admins.userIds.filter((item) => item !== id))}
+          <div
+            key={id}
+            className={classNames(styles.row, styles.adminRow)}
+            data-testid="organization_key_admin"
+          >
+            <PersonCell user={users[id]} isLoading />
+            <ContextMenuButton
+              directionX="right"
+              directionY="both"
+              testId="organization_key_admin_menu"
+              getData={() => [
+                {
+                  key: "remove",
+                  label: t("Common:Remove"),
+                  dataTestId: "organization_key_admin_remove",
+                  onClick: () => ask(admins.userIds.filter((item) => item !== id)),
+                },
+              ]}
             />
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
       <Button
         size={ButtonSize.small}
         label={t("Common:AddButton")}
@@ -153,7 +182,7 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
         onClick={() => setIsSelectorVisible(true)}
       />
       {isFull || isOverLimit ? (
-        <Text className={styles.adminNote} dataTestId="organization_key_admins_limit">
+        <Text className={styles.description} dataTestId="organization_key_admins_limit">
           {t("Common:OrganizationKeyAdminsLimitReached", {
             count: RECOVERY_ADMINS_LIMIT,
           })}
@@ -198,6 +227,6 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
           onClose={() => setChange(null)}
         />
       ) : null}
-    </div>
+    </section>
   );
 };

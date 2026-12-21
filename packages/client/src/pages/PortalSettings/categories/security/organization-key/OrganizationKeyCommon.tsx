@@ -37,8 +37,10 @@ import { useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import Filter from "@docspace/shared/api/people/filter";
+import type { TUser } from "@docspace/shared/api/people/types";
 import { EmployeeStatus, type EmployeeType } from "@docspace/shared/enums";
 import { createPasswordHash } from "@docspace/shared/utils/common";
+import { Avatar, AvatarRole, AvatarSize } from "@onlyoffice/apps-ui-kit/components/avatar";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import {
@@ -46,15 +48,56 @@ import {
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import { RectangleSkeleton } from "@onlyoffice/apps-ui-kit/components/rectangle";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
 import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
 
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
+
+/** A person on the tab: avatar, name and a secondary line; a placeholder while the profile loads. */
+export const PersonCell = ({
+  user,
+  note,
+  isLoading,
+}: {
+  user?: Pick<TUser, "displayName" | "hasAvatar" | "avatarSmall">;
+  note?: ReactNode;
+  isLoading?: boolean;
+}) => {
+  const name = user ? Encoder.htmlDecode(user.displayName) : "";
+  return (
+    <div className={styles.person}>
+      {user ? (
+        <Avatar
+          size={AvatarSize.min}
+          role={AvatarRole.none}
+          userName={name}
+          source={user.hasAvatar ? user.avatarSmall : undefined}
+        />
+      ) : null}
+      <div className={styles.personText}>
+        {user ? (
+          <Text fontSize="14px" fontWeight={600} truncate title={name}>
+            {name}
+          </Text>
+        ) : isLoading ? (
+          <RectangleSkeleton width="120px" height="16px" />
+        ) : null}
+        {note ? (
+          <Text fontSize="12px" className={styles.secondary}>
+            {note}
+          </Text>
+        ) : null}
+      </div>
+    </div>
+  );
+};
 
 /** The people selector of the tab: active users of the given types. */
 export const ActivePeopleSelector = ({

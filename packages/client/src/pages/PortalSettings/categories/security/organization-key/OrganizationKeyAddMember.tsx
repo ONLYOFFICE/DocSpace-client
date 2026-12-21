@@ -69,15 +69,18 @@ export const PersonSelector = ({
   onChosen,
   onClose,
   types = NO_GUESTS,
+  excludeItems,
 }: {
   title: string;
   onChosen: (person: TPerson) => void;
   onClose: () => void;
   types?: EmployeeType[];
+  excludeItems?: string[];
 }) => (
   <ActivePeopleSelector
     title={title}
     types={types}
+    excludeItems={excludeItems}
     onClose={onClose}
     onSubmit={(items: TSelectorItem[]) =>
       onChosen({
@@ -130,6 +133,8 @@ export const AddMemberDialog = ({
         title={t("Common:OrganizationKeyRoomAddMember")}
         onChosen={setPerson}
         onClose={onClose}
+        // Spec: private-rooms/key-management, "The owner of the room is not offered"
+        excludeItems={[room.ownerId]}
       />
     );
 

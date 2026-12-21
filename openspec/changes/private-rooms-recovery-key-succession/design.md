@@ -915,29 +915,38 @@ Paths are under `packages/client/src/` unless they start with `packages/`.
 
 ### Organization key tab (task 9.2)
 
-1. **Key.** Description `OrganizationKeyDescription`, the fingerprint, then
+1. **Key.** No heading, as the first block of a settings page has none:
+   the description `OrganizationKeyDescription`, the fingerprint, then
    "Check the secret" and "Replace organization key" side by side (small,
-   secondary). The rule of replacement moves into the tooltip of the
-   heading; the button and its refusal stay as they are. Without a key: the description and one
-   primary "Create organization key".
+   secondary), with the rule of replacement in a `HelpButton` tooltip beside
+   them; the button and its refusal stay as they are. Without a key: the
+   description and one primary "Create organization key".
 2. **Recovery administrators.** Heading with a tooltip carrying the rights
-   (`OrganizationKeyAdminsRightsText`, 381 characters today, moves there); a
-   one-line description. The list is rows of person cards: the portal owner
-   first with the badge "Portal owner" and no menu, each other administrator
-   with a menu holding "Remove". "Add" (small) under the list; when the list
-   is full the button is disabled and the limit is its tooltip.
-3. **Encrypted rooms.** `DataTable` on desktop and `RowContainer` on mobile,
-   switched by `viewAs`, as `ApiKeys/sub-components/` does. Columns: room
-   (icon, title, badge "Archived"), owner (person cell, badge when disabled
-   or removed), files prepared ("12 of 12"), last check of the room. The row
-   menu holds "Add a member" and "Assign an owner"; an action the room does
-   not allow is left out of the menu, and the reason shown today in its
-   place ("Members cannot be added") becomes a badge of the row. "Show more" stays a small button under the table. The
-   description is one line; the note about the email to the owner moves to
-   the add-member dialog, where it already is.
-4. **Check of the prepared files.** A section of its own after the rooms:
-   heading, "Last full check: date", the badge "Interrupted" when the last
-   check stopped, and the button "Check prepared files" (small).
+   (`OrganizationKeyAdminsRightsText`, 381 characters, moves there). The
+   list is rows of person cells: the portal owner first, with
+   `OrganizationKeyAdminsOwnerFixed` as the secondary line and no menu, each
+   other administrator with a "⋯" menu holding "Remove". "Add" (small)
+   under the list; the limit note stays under it.
+3. **Encrypted rooms.** Rows of their own with a top and bottom border, as
+   `CertificatesTable` and `ByokKeyCard` draw theirs, not `DataTable`: the
+   section sits in the middle of a page, pages with "Show more", and a
+   keyboard reaches every row menu, which `Rows` does not give. Columns:
+   room (title with the badges "Archived" and "Owner disabled or removed",
+   and for an archived room `OrganizationKeyRoomArchivedRefused` under the
+   title), owner (person cell), files prepared ("12 of 12"), menu. Below
+   600px the owner and the count move under the title. The row menu holds
+   "Add a member" and "Assign an owner"; a room that allows neither shows
+   the menu button disabled. The server gives no time of check per room, so
+   there is no such column. "Show more" stays a small button under the rows.
+4. **Check of the prepared files.** Under the rows of the same section, on
+   one line: the button "Check prepared files" (small), "Last full check:
+   date" and, when the last check stopped, its note in the warning colour.
+
+The people picker of "Add a member" leaves out the owner of the room. The
+picker of "Assign an owner" cannot leave out the people who are no members:
+a recovery administrator has no access to the room and so cannot read its
+members; the refusal of the server and its "Add a member" action stay the
+path for them.
 
 The scss of the tab keeps only what the patterns above do not give: the
 fingerprint, the person card. `.adminList` stops serving the rooms.

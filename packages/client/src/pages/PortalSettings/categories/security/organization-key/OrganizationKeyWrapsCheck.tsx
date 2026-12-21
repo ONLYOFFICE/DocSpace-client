@@ -312,28 +312,34 @@ export const OrganizationKeyWrapsCheck = observer(({
   const interrupted = !isOpen && hasVerifyPosition(userId, published.id);
 
   return (
-    <div className={styles.container} data-testid="organization_key_wraps">
+    <div className={styles.actions} data-testid="organization_key_wraps">
+      <Button
+        size={ButtonSize.small}
+        label={t("Common:OrganizationKeyCheckWraps")}
+        scale={false}
+        testId="organization_key_wraps_check"
+        onClick={() => setIsOpen(true)}
+      />
       {lastVerified ? (
-        <Text as="p" dataTestId="organization_key_wraps_verified">
+        <Text
+          fontSize="12px"
+          className={styles.secondary}
+          dataTestId="organization_key_wraps_verified"
+        >
           {t("Common:OrganizationKeyCheckWrapsVerified", {
             date: getCorrectDate(i18n.language, lastVerified),
           })}
         </Text>
       ) : null}
       {interrupted ? (
-        <Text as="p" dataTestId="organization_key_wraps_interrupted">
+        <Text
+          fontSize="12px"
+          className={styles.warning}
+          dataTestId="organization_key_wraps_interrupted"
+        >
           {t("Common:OrganizationKeyCheckWrapsInterrupted")}
         </Text>
       ) : null}
-      <div>
-        <Button
-          size={ButtonSize.small}
-          label={t("Common:OrganizationKeyCheckWraps")}
-          scale={false}
-          testId="organization_key_wraps_check"
-          onClick={() => setIsOpen(true)}
-        />
-      </div>
       {isOpen ? (
         <WrapsCheckDialog
           published={published}

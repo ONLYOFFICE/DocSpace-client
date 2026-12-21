@@ -38,8 +38,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
+import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
 import { useStores } from "SRC_DIR/store/useStore";
 
@@ -62,46 +64,54 @@ const OrganizationKey = () => {
   const [panel, setPanel] = useState<"create" | "replace" | null>(null);
 
   return (
-    <div className={styles.container} data-testid="organization_key_tab">
-      <Text as="p">{t("Common:OrganizationKeyDescription")}</Text>
-      {fingerprint ? (
-        <div>
-          <Text fontSize="13px" lineHeight="20px">
-            {t("Common:RecoveryKeyFingerprint")}
-          </Text>
-          <Text
-            fontSize="13px"
-            className={styles.fingerprint}
-            dataTestId="organization_key_fingerprint"
-          >
-            <FingerprintGroups fingerprint={fingerprint} />
-          </Text>
-        </div>
-      ) : canManage ? (
-        <Button
-          primary
-          size={ButtonSize.small}
-          label={t("Common:OrganizationKeyCreate")}
-          testId="organization_key_create"
-          scale={false}
-          onClick={() => setPanel("create")}
-        />
-      ) : null}
-      {activeRecoveryKey && canManage ? (
-        <OrganizationKeyCheck published={activeRecoveryKey} />
-      ) : null}
-      {canManage ? <OrganizationKeyAdmins hasKey={!!activeRecoveryKey} /> : null}
-      {activeRecoveryKey && canManage ? (
-        <div>
-          <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
+    <div className={styles.tab} data-testid="organization_key_tab">
+      <section className={styles.section}>
+        <Text className={styles.description} lineHeight="20px">
+          {t("Common:OrganizationKeyDescription")}
+        </Text>
+        {fingerprint ? (
+          <div>
+            <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
+              {t("Common:RecoveryKeyFingerprint")}
+            </Text>
+            <Text className={styles.fingerprint} dataTestId="organization_key_fingerprint">
+              <FingerprintGroups fingerprint={fingerprint} />
+            </Text>
+          </div>
+        ) : null}
+        {!fingerprint && canManage ? (
           <Button
+            primary
             size={ButtonSize.small}
-            label={t("Common:OrganizationKeyReplace")}
-            testId="organization_key_replace"
+            label={t("Common:OrganizationKeyCreate")}
+            testId="organization_key_create"
             scale={false}
-            onClick={() => setPanel("replace")}
+            onClick={() => setPanel("create")}
           />
-        </div>
+        ) : null}
+        {activeRecoveryKey && canManage ? (
+          <OrganizationKeyCheck published={activeRecoveryKey}>
+            <Button
+              size={ButtonSize.small}
+              label={t("Common:OrganizationKeyReplace")}
+              testId="organization_key_replace"
+              scale={false}
+              onClick={() => setPanel("replace")}
+            />
+            <HelpButton
+              id="organization_key_replace_help"
+              tooltipContent={
+                <Text fontSize="12px">{t("Common:OrganizationKeyReplaceText")}</Text>
+              }
+            />
+          </OrganizationKeyCheck>
+        ) : null}
+      </section>
+      {canManage ? (
+        <>
+          <StyledSettingsSeparator />
+          <OrganizationKeyAdmins hasKey={!!activeRecoveryKey} />
+        </>
       ) : null}
       {activeRecoveryKey && canManage ? <OrganizationKeyRooms /> : null}
       {panel ? (

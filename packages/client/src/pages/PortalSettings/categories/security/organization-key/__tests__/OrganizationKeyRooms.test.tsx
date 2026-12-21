@@ -38,6 +38,35 @@ import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// The menu's items as plain buttons, built as the menu opens; the help tooltips draw nothing.
+vi.mock("@onlyoffice/apps-ui-kit/components/context-menu-button", () => ({
+  ContextMenuButton: ({
+    getData,
+    testId,
+    isDisabled,
+  }: {
+    getData: () => { key: string; label: string; dataTestId?: string; onClick?: () => void }[];
+    testId?: string;
+    isDisabled?: boolean;
+  }) =>
+    isDisabled ? null : (
+      <div data-testid={testId}>
+        {getData().map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            data-testid={item.dataTestId}
+            onClick={item.onClick}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    ),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/help-button", () => ({
+  HelpButton: () => null,
+}));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string, options?: object) =>

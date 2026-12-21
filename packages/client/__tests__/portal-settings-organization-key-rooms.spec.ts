@@ -308,7 +308,8 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await expect(page.getByTestId("organization_key_room")).toHaveCount(2, { timeout: 15000 });
     const before = await storages(page);
 
-    await rowOf(page, ROOM_A).getByTestId("organization_key_room_add").click();
+    await rowOf(page, ROOM_A).getByTestId("organization_key_room_menu").click();
+    await page.getByTestId("organization_key_room_add").click();
     await choose(page, "Bob Brown");
     const confirmation = page.getByRole("dialog").filter({ hasText: "Add a member" });
     await expect(page.getByTestId("organization_key_room_add_text")).toContainText(
@@ -375,9 +376,13 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await page.goto(`${baseUrl}${URL}`);
     const row = rowOf(page, ROOM_B);
     await expect(row.getByTestId("organization_key_room_owner_gone")).toBeVisible({ timeout: 15000 });
-    await expect(rowOf(page, ROOM_A).getByTestId("organization_key_room_assign_owner")).toHaveCount(0);
+    await rowOf(page, ROOM_A).getByTestId("organization_key_room_menu").click();
+    await expect(page.getByTestId("organization_key_room_add")).toBeVisible();
+    await expect(page.getByTestId("organization_key_room_assign_owner")).toHaveCount(0);
+    await page.keyboard.press("Escape");
 
-    await row.getByTestId("organization_key_room_assign_owner").click();
+    await row.getByTestId("organization_key_room_menu").click();
+    await page.getByTestId("organization_key_room_assign_owner").click();
     await choose(page, "Bob Brown");
     await expect(page.getByTestId("organization_key_room_owner_text")).toContainText(
       `Bob Brown will become the owner of the room Room ${ROOM_B}.`,

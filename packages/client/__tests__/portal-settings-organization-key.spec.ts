@@ -309,8 +309,9 @@ test.describe("Organization key tab", () => {
     await expect(admins).toHaveCount(2);
     await admins
       .filter({ hasText: NAMES[ALICE_ID] })
-      .getByRole("button", { name: "Remove" })
+      .getByTestId("organization_key_admin_menu")
       .click();
+    await page.getByTestId("organization_key_admin_remove").click();
     await confirmListChange(page, PASSWORD);
     await expect(admins).toHaveCount(1);
     expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID]);

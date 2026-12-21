@@ -41,17 +41,34 @@ import { getUserById } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { ContextMenuButton } from "@onlyoffice/apps-ui-kit/components/context-menu-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
+import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
 import { useStores } from "SRC_DIR/store/useStore";
 
 import { AddMemberDialog } from "./OrganizationKeyAddMember";
 import { AssignOwnerDialog } from "./OrganizationKeyAssignOwner";
 import styles from "./OrganizationKey.module.scss";
+import { PersonCell } from "./OrganizationKeyCommon";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
+
+const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
+  <Badge
+    label={label}
+    dataTestId={testId}
+    isMutedBadge
+    isVersionBadge
+    noHover
+    fontSize="9px"
+    fontWeight={700}
+    maxWidth="200px"
+  />
+);
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
 export const OrganizationKeyRooms = observer(() => {
@@ -63,7 +80,7 @@ export const OrganizationKeyRooms = observer(() => {
   const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [names, setNames] = useState<Record<string, string>>({});
+  const [owners, setOwners] = useState<Record<string, TUser>>({});
   const [verifiedOn, setVerifiedOn] = useState<string | undefined>();
 
   // A reload makes every answer read before it stale, a page of "Show more" included.
@@ -90,9 +107,7 @@ export const OrganizationKeyRooms = observer(() => {
       ownerIds.forEach((id) => {
         // A removed owner has no profile to read: the row keeps its mark.
         getUserById(id)
-          .then((user: TUser) =>
-            setNames((known) => ({ ...known, [id]: user.displayName })),
-          )
+          .then((user: TUser) => setOwners((known) => ({ ...known, [id]: user })))
           .catch(() => {});
       });
     } catch (error) {
@@ -126,76 +141,111 @@ export const OrganizationKeyRooms = observer(() => {
   if (!rooms) return null;
 
   return (
-    <div className={styles.admins} data-testid="organization_key_rooms">
-      <Text fontSize="16px" fontWeight={700}>
-        {t("Common:Private")}
-      </Text>
-      <Text as="p">{t("Common:OrganizationKeyRoomsText")}</Text>
-      {rooms.length === 0 ? (
-        <Text as="p" dataTestId="organization_key_rooms_empty">
-          {t("Common:OrganizationKeyRoomsEmpty")}
+    <>
+      <StyledSettingsSeparator />
+      <section className={styles.section} data-testid="organization_key_rooms">
+        <Text fontSize="16px" fontWeight={700}>
+          {t("Common:Private")}
         </Text>
-      ) : (
-        <ul className={styles.adminList}>
-          {rooms.map((room) => (
-            <li key={room.roomId} data-testid="organization_key_room">
-              <Text fontWeight={600}>{room.title}</Text>
-              <Text className={styles.adminNote}>{names[room.ownerId] ?? ""}</Text>
-              {room.ownerDisabled || room.ownerRemoved ? (
-                <Text className={styles.adminNote} dataTestId="organization_key_room_owner_gone">
-                  {t("Common:OrganizationKeyRoomOwnerGone")}
-                </Text>
-              ) : null}
-              {room.archived ? (
-                <Text className={styles.adminNote} dataTestId="organization_key_room_archived">
-                  {t("Common:OrganizationKeyRoomArchived")}
-                </Text>
-              ) : null}
-              <Text className={styles.adminNote} dataTestId="organization_key_room_files">
-                {t("Common:OrganizationKeyRoomFiles", {
-                  covered: room.totalFiles - room.uncoveredFiles,
-                  total: room.totalFiles,
-                })}
-              </Text>
-              {room.archived ? (
-                <Text className={styles.adminNote} dataTestId="organization_key_room_add_archived">
-                  {t("Common:OrganizationKeyRoomArchivedRefused")}
-                </Text>
-              ) : (
-                <Button
-                  size={ButtonSize.extraSmall}
-                  label={t("Common:OrganizationKeyRoomAddMember")}
-                  scale={false}
-                  testId="organization_key_room_add"
-                  onClick={() => setAddTo(room)}
-                />
-              )}
-              {room.ownerDisabled || room.ownerRemoved ? (
-                <Button
-                  size={ButtonSize.extraSmall}
-                  label={t("Common:OrganizationKeyRoomAssignOwner")}
-                  scale={false}
-                  testId="organization_key_room_assign_owner"
-                  onClick={() => setOwnerOf(room)}
-                />
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
-      {hasMore ? (
-        <Button
-          size={ButtonSize.small}
-          label={t("Common:ShowMore")}
-          scale={false}
-          isLoading={isLoading}
-          testId="organization_key_rooms_more"
-          onClick={() => load(rooms[rooms.length - 1].roomId)}
-        />
-      ) : null}
-      {rooms.length > 0 ? (
-        <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={reloadShown} />
-      ) : null}
+        <Text className={styles.description}>{t("Common:OrganizationKeyRoomsText")}</Text>
+        {rooms.length === 0 ? (
+          <Text className={styles.description} dataTestId="organization_key_rooms_empty">
+            {t("Common:OrganizationKeyRoomsEmpty")}
+          </Text>
+        ) : (
+          <div className={styles.list}>
+            {rooms.map((room) => {
+              const ownerGone = room.ownerDisabled || room.ownerRemoved;
+              const actions = [
+                ...(room.archived
+                  ? []
+                  : [
+                      {
+                        key: "add",
+                        label: t("Common:OrganizationKeyRoomAddMember"),
+                        dataTestId: "organization_key_room_add",
+                        onClick: () => setAddTo(room),
+                      },
+                    ]),
+                ...(ownerGone
+                  ? [
+                      {
+                        key: "owner",
+                        label: t("Common:OrganizationKeyRoomAssignOwner"),
+                        dataTestId: "organization_key_room_assign_owner",
+                        onClick: () => setOwnerOf(room),
+                      },
+                    ]
+                  : []),
+              ];
+              return (
+                <div key={room.roomId} className={styles.row} data-testid="organization_key_room">
+                  <div className={styles.roomTitle}>
+                    <div className={styles.badges}>
+                      <Text fontSize="14px" fontWeight={600} truncate title={room.title}>
+                        {room.title}
+                      </Text>
+                      {room.archived ? (
+                        <StatusBadge
+                          label={t("Common:OrganizationKeyRoomArchived")}
+                          testId="organization_key_room_archived"
+                        />
+                      ) : null}
+                      {ownerGone ? (
+                        <StatusBadge
+                          label={t("Common:OrganizationKeyRoomOwnerGone")}
+                          testId="organization_key_room_owner_gone"
+                        />
+                      ) : null}
+                    </div>
+                    {room.archived ? (
+                      <Text
+                        fontSize="12px"
+                        className={styles.secondary}
+                        dataTestId="organization_key_room_add_archived"
+                      >
+                        {t("Common:OrganizationKeyRoomArchivedRefused")}
+                      </Text>
+                    ) : null}
+                  </div>
+                  {/* A removed owner has no profile to read: the cell stays empty. */}
+                  <PersonCell user={owners[room.ownerId]} />
+                  <Text
+                    fontSize="12px"
+                    className={styles.secondary}
+                    dataTestId="organization_key_room_files"
+                  >
+                    {t("Common:OrganizationKeyRoomFiles", {
+                      covered: room.totalFiles - room.uncoveredFiles,
+                      total: room.totalFiles,
+                    })}
+                  </Text>
+                  <ContextMenuButton
+                    directionX="right"
+                    directionY="both"
+                    testId="organization_key_room_menu"
+                    isDisabled={actions.length === 0}
+                    getData={() => actions}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {hasMore ? (
+          <Button
+            size={ButtonSize.small}
+            label={t("Common:ShowMore")}
+            scale={false}
+            isLoading={isLoading}
+            testId="organization_key_rooms_more"
+            onClick={() => load(rooms[rooms.length - 1].roomId)}
+          />
+        ) : null}
+        {rooms.length > 0 ? (
+          <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={reloadShown} />
+        ) : null}
+      </section>
       {addTo && published ? (
         <AddMemberDialog
           room={addTo}
@@ -216,6 +266,6 @@ export const OrganizationKeyRooms = observer(() => {
           }}
         />
       ) : null}
-    </div>
+    </>
   );
 });

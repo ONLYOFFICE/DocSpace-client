@@ -144,6 +144,13 @@
   it with 400; verify with `useSDK.createInPrivateRoom.test.ts` "hands the gallery address and an older SDK's form id
   to the server".
 
+## 12. The gallery in the empty view of a form room
+
+- [x] 12.1 Offer `Common:FromTemplateGallery` with the new key `EmptyView:FormFromGalleryOptionDescription` (`en`
+  only) in the empty view of a form room and of its folders, after the uploads, when a gallery address is set; it
+  opens the gallery for the current folder; verify with
+  `cd packages/client && pnpm exec vitest run src/components/EmptyContainer`.
+
 ## Workflow follow-up
 
 - Deliver the catalog patch (no Desktop mode under `?host=`) to the templates team; the `id` and `ext` of the first

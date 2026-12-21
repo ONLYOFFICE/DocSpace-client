@@ -31,6 +31,9 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Desktop gives every frame `AscDesktopEditor.openTemplate`; under `?host=` the catalog sets no Desktop mode and posts the pick | `desktop-sdk` `ae6cf2a` `ChromiumBasedEditors/lib/src/cefwrapper/client_renderer_wrapper.cpp` [OnContextCreated], `ChromiumBasedEditors/lib/src/cefview.cpp` [open_template]; the catalog patch (`index.html`, `src/bridge.ts`) | CODE-ONLY |
 | The form is created in the new room from the file address of the pick | `packages/client/src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts:77` | UNIT-CONFIRMED |
 | The server copies the template file at `formUrl`, under its trusted template address | `../server/openspec/specs/file-operations/spec.md`, "Creating a blank file by title"; `products/ASC.Files/Core/Core/FileStorageService.cs` [CreateNewFileAsync] | SERVER-SPEC |
+| **Gallery in an empty form room** | | |
+| Scenario: Empty form room — after the uploads in the room and in its folders, opening the gallery for that folder | `packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/__tests__/EmptyViewContainer.helpers.test.tsx:185`; `cos/ContextOptionsStore.actions3.test.ts:190`; `packages/client/src/store/__tests__/OformsStore.test.ts:24` | UNIT-CONFIRMED |
+| Scenario: No gallery configured in a form room | `packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/__tests__/EmptyViewContainer.helpers.test.tsx:204` | UNIT-CONFIRMED |
 | **PDF templates only for forms** | | |
 | Scenario: Spreadsheet in the Forms section | `tg:221`; `tgu:178` | E2E-CONFIRMED |
 | **Keys around the catalog** | | |

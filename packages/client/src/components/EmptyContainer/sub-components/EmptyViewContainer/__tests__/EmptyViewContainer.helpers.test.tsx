@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import {
+  FolderType,
+  RoomsType,
+  ShareAccessRights,
+} from "@docspace/shared/enums";
 
 import {
   getDescription,
@@ -145,5 +149,61 @@ describe("an empty skill set and an empty knowledge base", () => {
     expect(keys[1]).toBe("create-markdown");
     expect(keys.at(-1)).toBe("invite-users");
     expect(keys).toHaveLength(5);
+  });
+});
+
+describe("the template gallery in an empty form space", () => {
+  const onOpenFormGallery = vi.fn();
+
+  const formOptions = (isFolder: boolean, isTemplateGalleryAvailable: boolean) =>
+    getOptions(
+      RoomsType.FormRoom,
+      { Create: true, EditAccess: true },
+      t,
+      ShareAccessRights.None,
+      isFolder,
+      null,
+      isFolder ? FolderType.FormRoom : null,
+      false,
+      false,
+      null,
+      new Proxy(
+        {},
+        {
+          get: (_, key) =>
+            key === "onOpenFormGallery" ? onOpenFormGallery : vi.fn(),
+        },
+      ) as never,
+      "",
+      false,
+      false,
+      "personal",
+      false,
+      isTemplateGalleryAvailable,
+    ) as { key: string; description: string; onClick: VoidFunction }[];
+
+  it.each([
+    ["the space", false],
+    ["a folder of the space", true],
+  ])("offers it in %s, after the uploads", (_, isFolder) => {
+    const options = formOptions(isFolder, true);
+    const keys = options.map((option) => option.key);
+    const gallery = options.find(
+      (option) => option.key === "create-form-from-gallery",
+    );
+
+    expect(keys.indexOf("create-form-from-gallery")).toBe(2);
+    expect(gallery?.description).toBe(
+      "EmptyView:FormFromGalleryOptionDescription",
+    );
+
+    gallery?.onClick();
+    expect(onOpenFormGallery).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves it out without a gallery address", () => {
+    const keys = formOptions(false, false).map((option) => option.key);
+
+    expect(keys).not.toContain("create-form-from-gallery");
   });
 });

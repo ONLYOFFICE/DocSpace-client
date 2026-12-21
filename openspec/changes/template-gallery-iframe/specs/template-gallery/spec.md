@@ -76,6 +76,23 @@ that has not reported it is ready within 15 seconds SHALL be replaced by the err
 - **WHEN** the catalog has not reported it is ready 15 seconds after the gallery opened
 - **THEN** the error screen with `FormGallery:ErrorViewDescriptionNetworkError` is shown
 
+### Requirement: Gallery in an empty form room
+
+The empty view of a form room and of a folder inside it SHALL offer `Common:FromTemplateGallery` to those who may
+add forms there, after the two uploads, when the portal settings give a gallery address. It SHALL open the gallery
+for that folder, so that a picked PDF template is created there.
+
+#### Scenario: Empty form room
+
+- **WHEN** a room administrator opens an empty form room on a portal with a gallery address
+- **THEN** the empty view offers `Common:FromTemplateGallery` after the uploads, and choosing it opens the gallery
+  on its PDF templates
+
+#### Scenario: No gallery configured in a form room
+
+- **WHEN** the portal settings give an empty gallery address
+- **THEN** the empty view of a form room does not offer `Common:FromTemplateGallery`
+
 ### Requirement: PDF templates only for forms
 
 Where the gallery serves forms, opened from the Forms section or inside a form room, a picked template that is not a

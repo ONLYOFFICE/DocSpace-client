@@ -1075,6 +1075,14 @@ the plan are listed in the proposal, "Decided by the owner of the plan".
 
 ## Results of the closing tasks
 
+- Task 7.5, 2026-12-21: the deltas of this change were compared with the
+  main specs of `openspec/specs/private-rooms` and with the deltas of every
+  open change. All 8 renamed and 26 modified requirements of the five
+  capabilities (encryption-core, key-management, room-membership,
+  sdk-surface, server-contract) name a requirement the main spec holds
+  under that name; none of the 29 added requirements exists there already;
+  no other open change modifies, renames, removes or adds a requirement of
+  the same name. No difference to report.
 - Task 6.4, 2026-12-18: `portal-settings-organization-key-check.spec.ts`
   passes under Docker (tests-dev), three tests, screenshots `check-result`,
   `check-delete` and `check-interrupted`; the screenshots `owner`,

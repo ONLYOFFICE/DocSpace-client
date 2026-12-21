@@ -331,8 +331,10 @@ What the mocks of group 2 model, and what not (tasks 2.2 to 2.4):
 - A request with an API key or an OAuth token is told from a browser
   session by its `Authorization` header: the client sends `Bearer <token>`
   there in an OAuth frame (`isOAuthFrame`, `axiosClient`), and the value of
-  the `asc_auth_key` cookie otherwise. The mock of the routes of the rooms
-  refuses a `Bearer` value with 403.
+  the `asc_auth_key` cookie otherwise. Since task 7.6 the mock refuses a
+  `Bearer` value with 403 and an empty body on every route under
+  `recoveryKey` but `pin`, before any other check, as `SessionOnlyAttribute`
+  does.
 - Portal settings open inside an OAuth frame: no route guard leaves them
   out there, and every request of such a frame carries a `Bearer` token. On
   the server branch the routes of the organization key refuse it (the
@@ -344,9 +346,10 @@ What the mocks of group 2 model, and what not (tasks 2.2 to 2.4):
   the mock (`getRoomHistory`, `getEmails`), the email naming the room by a
   link; the mock keeps no notification settings, so the letter goes
   whatever they are.
-- The roles a private room offers an added user are one fixed set
-  (RoomManager, ContentCreator, Editing, Read) for every type of user until
-  server group 5 names them; ReadWrite stands for the role of the owner.
+- The roles a private room offers an added user are those of an editing
+  room (RoomManager, ContentCreator, Editing, Read), without RoomManager for
+  a user of the user type (task 7.6); ReadWrite stands for the role of the
+  owner. The mock does not model other room types.
 - The general rooms list of the mocks has no model of membership, so
   "Recovery administrator and the rooms list" is checked on the list of
   the recovery administrator: it names rooms with owners, marks and counts
@@ -406,6 +409,20 @@ Server group 6 as it landed so far, read on 2026-12-21 at `571a4e579c`
   records `RecoveryKeyVerified` and answers `id` and `verifiedOn`.
   `verifiedOn` is now filled in the coverage summary and the rooms list;
   a replaced key has none.
+
+The mocks brought to the code by task 7.6, against the server at
+`5092441adc` (its hand-over section, "Refusals of each route, in their
+order"): the order of the refusals of the addition of a member (the role
+before the membership, the personal key last) and of the assignment of an
+owner (403 without a type for a guest or a user of the user type, before
+the personal key; RoomChangeOwner in the history); the list of recovery
+administrators taking up to four ids once repeats and the owner are left
+out, with the check of active DocSpace admins after the password; the own
+entry refused with 400 outside a private room before the read access; the
+header bytes and the deleted files ascending by id, no audit event for a
+deletion of nothing; the empty id of a key refused; `verifiedOn` in the
+coverage summary and cleared by a new key. The missing file keys keep a
+shortcut: a member with no pair listed is counted by any entry.
 
 ## Goals / Non-Goals
 

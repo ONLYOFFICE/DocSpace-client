@@ -1270,7 +1270,7 @@ describe("privacyroom mock - GET and PUT /privacyroom/recoveryKey/pin (GetRecove
   });
 });
 
-describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862, 644128ad00, 640ec3d804; the rest by the server delta, The portal keeps a list of recovery administrators)", () => {
+describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecoveryKeyAdmins, ../server at 942309e0e2, 7977c80764, 9b9177d862, 644128ad00, 640ec3d804, 9c171683f4, d7a0a5623f)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const URL = `${KEY_URL}/admins`;
   const OWNER = "user";
@@ -1321,8 +1321,9 @@ describe("privacyroom mock - recoveryKey/admins (GetRecoveryKeyAdmins, SetRecove
     for (const userIds of [[USER], [ADMIN, "not-a-guid"], undefined]) {
       expect((await write(userIds)).status).toBe(400);
     }
-    const tooMany = Array.from({ length: 101 }, () => ADMIN);
-    expect((await write(tooMany)).status).toBe(400);
+    // RecoveryAdmins.Normalize counts the ids once a repeat is left out (../server at 9c171683f4).
+    const repeated = Array.from({ length: 101 }, () => ADMIN);
+    expect((await write(repeated)).status).toBe(200);
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
   });
 
@@ -1505,7 +1506,7 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
     });
   };
 
-  it("Listed administrator without a recovery key (FilesSettingsDto.IsRecoveryAdmin, 640ec3d804; set by the server delta)", async () => {
+  it("Listed administrator without a recovery key (FilesSettingsDto.IsRecoveryAdmin, ../server at 7ce12ae468)", async () => {
     await listAdminWithoutKey();
     recoveryHandle.current!.setCaller(ADMIN);
 
@@ -1934,7 +1935,7 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
   });
 });
 
-describe("privacyroom mock - GET /privacyroom/{roomId}/access/missing for a replaced key pair (EncryptionKeyPairDtoHelper.GetMissingFileKeysAsync; by the server delta, An entry for a key pair the user no longer holds counts as a missing file key)", () => {
+describe("privacyroom mock - GET /privacyroom/{roomId}/access/missing for a replaced key pair (EncryptionKeyPairDtoHelper.GetMissingFileKeysAsync -> FileDao.GetFilesWithoutCurrentKeyAsync, ../server at 1a58540efe)", () => {
   const missing = async () =>
     (
       (await (
@@ -1998,7 +1999,7 @@ describe("privacyroom mock - GET /privacyroom/{roomId}/access/missing for a repl
   });
 });
 
-describe("privacyroom mock - the key and the list by a recovery administrator, with the caller's own password (CreateRecoveryKey, ReplaceRecoveryKey, SetRecoveryKeyAdmins, 640ec3d804; by the server delta until its group 3)", () => {
+describe("privacyroom mock - the key and the list by a recovery administrator, with the caller's own password (CreateRecoveryKey, ReplaceRecoveryKey, SetRecoveryKeyAdmins, ../server at 7c8d86f53c, d7a0a5623f)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ADMIN = "a0a0a0a0-0000-4000-8000-000000000001";
   const OUTSIDER = "a0a0a0a0-0000-4000-8000-000000000002";
@@ -2129,7 +2130,7 @@ describe("privacyroom mock - the key and the list by a recovery administrator, w
   });
 });
 
-describe("privacyroom mock - the private rooms of the portal for a recovery administrator (GetRecoveryKeyRooms, AddRecoveryRoomMember, SetRecoveryRoomOwner, shapes at ../server 640ec3d804; the logic by the server delta until its group 5)", () => {
+describe("privacyroom mock - the private rooms of the portal for a recovery administrator (GetRecoveryKeyRooms, FileStorageService.AddRecoveryRoomMemberAsync and AssignRecoveryRoomOwnerAsync, ../server at f94846cde3, 68a111ee83, 7334b44752, b56a3b5e8a)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ROOMS_URL = `${KEY_URL}/rooms`;
   const CAROL = "c4c4c4c4-0000-4000-8000-000000000001";
@@ -2140,9 +2141,10 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
   type Page = { total: number; hasMore: boolean; verifiedOn?: string; rooms: Room[] };
   const listRooms = async (query = "", headers: Record<string, string> = {}) => {
     const res = await fetch(`${ROOMS_URL}${query}`, { headers });
+    const text = await res.text();
     return {
       status: res.status,
-      body: (await res.json()) as { response?: Page; error?: { message: string; type?: string } },
+      body: (text ? JSON.parse(text) : {}) as { response?: Page; error?: { message: string; type?: string } },
     };
   };
   const put = async (path: string, body: unknown, headers: Record<string, string> = {}) => {
@@ -2151,9 +2153,10 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify(body),
     });
+    const text = await res.text();
     return {
       status: res.status,
-      body: (await res.json()) as {
+      body: (text ? JSON.parse(text) : {}) as {
         response?: Record<string, unknown>;
         error?: { message: string; type?: string };
       },
@@ -2310,6 +2313,21 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect(members()).not.toContain(OUTSIDER);
   });
 
+  it("Role the type of the user is not offered", async () => {
+    recoveryHandle.current!.setUsers([CAROL]);
+
+    expect((await addMember(CAROL, 9)).status).toBe(400);
+    expect(members()).not.toContain(CAROL);
+    expect((await addMember(CAROL, 11)).status).toBe(200);
+  });
+
+  it("Refusals of the addition in the server's order", async () => {
+    // AddRecoveryRoomMemberAsync: the role before the membership, the membership before the personal key.
+    expect((await addMember(BOB, 1)).status).toBe(400);
+    recoveryHandle.current!.setUserKeys(BOB, []);
+    expect((await addMember(BOB)).status).toBe(409);
+  });
+
   it("Role of the owner", async () => {
     // ReadWrite, the full access of the owner, is no role the room offers to an added member.
     expect((await addMember(CAROL, 1)).status).toBe(400);
@@ -2364,7 +2382,8 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect(status).toBe(200);
     expect(body.response).toEqual({ roomId: FILES_ROOM_ID, ownerId: BOB });
     expect((await thisRoom()).ownerId).toBe(BOB);
-    expect(recoveryHandle.current!.getRoomHistory().map((e) => e.action)).toEqual(["RecoveryKeyRoomOwnerAssigned"]);
+    expect(recoveryHandle.current!.getRoomHistory().map((e) => e.action)).toEqual(["RoomChangeOwner"]);
+    expect(recoveryHandle.current!.getAudit().map((e) => e.action)).toEqual(["RecoveryKeyRoomOwnerAssigned"]);
   });
 
   it("Acting owner", async () => {
@@ -2398,6 +2417,22 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect((await thisRoom()).ownerId).toBe(CALLER);
   });
 
+  it("Candidate who is a guest or of the user type", async () => {
+    recoveryHandle.current!.setRemovedUsers([CALLER]);
+    recoveryHandle.current!.setUsers([BOB]);
+    recoveryHandle.current!.setUserKeys(BOB, []);
+
+    const user = await assignOwner(BOB);
+
+    // AssignRecoveryRoomOwnerAsync: the type of the user before the personal key, whatever the role in the room.
+    expect(user.status).toBe(403);
+    expect(user.body.error?.type).toBeUndefined();
+    recoveryHandle.current!.setUsers([]);
+    recoveryHandle.current!.setGuests([BOB]);
+    expect((await assignOwner(BOB)).status).toBe(403);
+    expect((await thisRoomAsOwner()).ownerId).toBe(CALLER);
+  });
+
   it("No list of members", () => {
     // No route of a recovery administrator reads the members of a room (PrivacyRoomController at 640ec3d804).
     const reads = recoveryKeyHandlers(PORT)
@@ -2425,7 +2460,10 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     // A browser session sends its cookie value in the same header and passes.
     expect((await listRooms("", { Authorization: "asc-auth-cookie-value" })).status).toBe(200);
 
-    expect((await listRooms("", token)).status).toBe(403);
+    const refused = await listRooms("?count=0", token);
+    // SessionOnlyAttribute: before the model validation, with an empty body.
+    expect(refused.status).toBe(403);
+    expect(refused.body).toEqual({});
     expect((await addMember(CAROL, 11, token)).status).toBe(403);
     recoveryHandle.current!.setRemovedUsers([CALLER]);
     expect((await assignOwner(BOB, token)).status).toBe(403);
@@ -2448,7 +2486,7 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
   };
 });
 
-describe("privacyroom mock - the check of the entries of the recovery key (GetRecoveryKeyRoomWraps, GetRecoveryKeyFileHeaders, DeleteRecoveryKeyWraps, SetRecoveryKeyVerified, shapes at ../server 640ec3d804; the logic by the server delta until its group 6)", () => {
+describe("privacyroom mock - the check of the entries of the recovery key (RecoveryKeyManager.GetRoomWrapsAsync, GetRoomHeadersAsync, DeleteRoomWrapsAsync, SetVerifiedAsync, ../server at 9671a42ea6, 854ac14299, 80684e659d, 571a4e579c)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ROOM_URL = `${KEY_URL}/rooms/${FILES_ROOM_ID}`;
   const MAKER = "a1b2c3d4-0000-4000-8000-00000000abcd";
@@ -2556,6 +2594,12 @@ describe("privacyroom mock - the check of the entries of the recovery key (GetRe
     expect((await headers([...many.slice(0, 50), 731])).status).toBe(200);
   });
 
+  it("Header bytes ascending by file", async () => {
+    const answer = (await headers([733, 731])).body.response as Array<{ fileId: number }>;
+
+    expect(answer.map((h) => h.fileId)).toEqual([731, 733]);
+  });
+
   it("File without an entry", async () => {
     const answer = (await headers([732, 999, 731, 731])).body.response as Array<{ fileId: number }>;
 
@@ -2619,6 +2663,13 @@ describe("privacyroom mock - the check of the entries of the recovery key (GetRe
     ]);
   });
 
+  it("Deletion of no entry", async () => {
+    const { body } = await deleteWraps([732], RECOVERY_KEY_OWNER_PASSWORD_HASH);
+
+    expect(body.response).toEqual({ fileIds: [] });
+    expect(recoveryHandle.current!.getAudit()).toEqual([]);
+  });
+
   it("More files than the limit of the deletion", async () => {
     const many = Array.from({ length: 201 }, (_, i) => 731 + i);
 
@@ -2654,6 +2705,22 @@ describe("privacyroom mock - the check of the entries of the recovery key (GetRe
     expect((await verified("0e0e0e0e-0000-4000-8000-000000000001")).status).toBe(409);
     expect((await verified()).status).toBe(400);
     expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+  });
+
+  it("Empty id of a key", async () => {
+    expect((await verified("00000000-0000-0000-0000-000000000000")).status).toBe(400);
+  });
+
+  it("Time of the check in the coverage summary and after a replacement", async () => {
+    const answer = (await verified(KEY_ID())).body.response as { verifiedOn: string };
+    expect(((await call("GET", `${KEY_URL}/coverage`)).body.response as { verifiedOn?: string }).verifiedOn).toBe(
+      answer.verifiedOn,
+    );
+
+    await call("PUT", KEY_URL, withPassword({ publicKey: btoa("n".repeat(32)) }));
+
+    expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+    expect((await call("GET", `${KEY_URL}/coverage`)).body.response).not.toHaveProperty("verifiedOn");
   });
 
   it("Never checked", async () => {

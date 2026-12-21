@@ -1438,14 +1438,11 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesController.DeleteOwnEncryptionInfo (HttpDelete
-     * "{fileId:int}/access/own", shape at ../server 640ec3d804). The route
-     * holds no logic at that commit; until the server's group 4 lands the
-     * handler follows the requirement "A user removes the own file-key
-     * entry" of the server's delta private-rooms-recovery-key-succession and
-     * the statuses the route documents: 403 on SaaS, 404 for a missing file,
-     * 403 for a caller who cannot read it (`setUnreadableUsers`) or an
-     * archived room, 400 for a room that is not private or a file stored in
-     * the clear; otherwise every entry of the caller is removed, nobody
+     * "{fileId:int}/access/own" -> FileStorageService.DeleteOwnFileKeyAsync,
+     * ../server at 456fcff7b1), in the server's order: 403 on SaaS, 404 for a
+     * missing file, 400 for a file stored in the clear or outside a private
+     * room, 403 for an archived room or a caller who cannot read the file
+     * (`setUnreadableUsers`); otherwise every entry of the caller is removed, nobody
      * else's and not the entry of the recovery key, and 204 is answered.
      */
     http.delete(
@@ -1457,11 +1454,11 @@ export const encryptedFilesHandlers = (
         if (isSaas) return errorResponse(403, ACCESS_DENIED_MESSAGE);
         const f = files.get(fileId);
         if (!f) return errorResponse(404, FILE_NOT_FOUND_MESSAGE);
-        if (unreadableUsers.has(currentUserId) || archived) {
-          return errorResponse(403, ACCESS_DENIED_MESSAGE);
-        }
         if (!isPrivate || !f.encrypted || outsidePrivateRoom.has(fileId)) {
           return errorResponse(400, "This action is only available in a private room");
+        }
+        if (unreadableUsers.has(currentUserId) || archived) {
+          return errorResponse(403, ACCESS_DENIED_MESSAGE);
         }
         f.fileKeys = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
         return new Response(null, { status: 204 });
@@ -1747,11 +1744,12 @@ export const encryptedFilesHandlers = (
      * creator when none is named, who lacks a key on an encrypted file of the
      * room, with those file ids. An entry of a member written for a key pair
      * the member no longer holds (its `publicKeyId` is none of the member's
-     * ids in `roomUserKeys`) counts as missing, as the requirement "An entry
-     * for a key pair the user no longer holds counts as a missing file key"
-     * of the server's delta private-rooms-recovery-key-succession states
-     * until the server's group 4 lands; a member with no pair listed and the
-     * entries of links are counted as before; a user with every key is absent and a file
+     * ids in `roomUserKeys`) counts as missing
+     * (GetFilesWithoutCurrentKeyAsync with CurrentKeyIds, ../server at
+     * 1a58540efe). shortcut: a member with no pair listed is counted by any
+     * entry, as the server counts a user whose key set cannot be read; the
+     * server counts every file missing for a user with no key set, model that
+     * when a test needs it. The entries of links are counted as before; a user with every key is absent and a file
      * stored in the clear is never reported. A working link is checked with
      * the members when nobody is named, and can be named: its entry carries
      * `isLink` and only the files the link covers. 403 when the caller cannot read

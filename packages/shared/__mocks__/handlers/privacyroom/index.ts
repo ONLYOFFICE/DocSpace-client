@@ -523,6 +523,8 @@ export type RecoveryKeyHandlerHandle = {
   setRemovedUsers: (userIds: string[]) => void;
   /** Users of the guest type. */
   setGuests: (userIds: string[]) => void;
+  /** Users of the user type (EmployeeType.User); every other known user is a room admin or a DocSpace admin. */
+  setUsers: (userIds: string[]) => void;
   /** Ids that name groups, not users. */
   setGroups: (ids: string[]) => void;
   /** The time of the last finished check the list of the rooms carries; absent while null. */
@@ -624,10 +626,10 @@ const isCanonicalPublicKey = (value: unknown) => {
 /**
  * Mirrors PrivacyRoomControllerCommon.CreateRecoveryKey ->
  * RecoveryKeyManager.CreateAsync (HttpPost "recoveryKey", operationId
- * createRecoveryKey, ../server at bba0618c8a): in the server's order, 403
- * "Access denied" on SaaS and for anybody but the portal owner and, by the
- * server delta private-rooms-recovery-key-succession until its group 3
- * lands, a listed recovery administrator (a SecurityException), 400 for a public key that is not canonical base64 of 32
+ * createRecoveryKey, ../server at bba0618c8a and 7c8d86f53c): in the server's
+ * order, 403 "Access denied" on SaaS and for anybody but the portal owner and
+ * an active administrator on the stored list (DemandManagerAsync, a
+ * SecurityException), 400 for a public key that is not canonical base64 of 32
  * bytes or is a point of small order (ArgumentException), 400 for a missing or
  * empty `passwordHash`, 403 for blocked attempts and 403 "The password is
  * wrong" for another hash than the caller's own (`ownerPasswordHash`,
@@ -684,6 +686,7 @@ export const recoveryKeyHandlers = (
   const blockedPasswords = new Set<string>();
   const removedUsers = new Set<string>();
   const guests = new Set<string>();
+  const plainUsers = new Set<string>();
   const groups = new Set<string>();
   let verifiedOn: string | null = null;
   const roomHistory: Array<{ roomId: number; action: string; userId: string; by: string }> = [];
@@ -691,6 +694,7 @@ export const recoveryKeyHandlers = (
   const resetSuccession = () => {
     removedUsers.clear();
     guests.clear();
+    plainUsers.clear();
     groups.clear();
     verifiedOn = null;
     roomHistory.length = 0;
@@ -760,6 +764,10 @@ export const recoveryKeyHandlers = (
         guests.clear();
         for (const id of userIds) guests.add(id.toLowerCase());
       },
+      setUsers: (userIds) => {
+        plainUsers.clear();
+        for (const id of userIds) plainUsers.add(id.toLowerCase());
+      },
       setGroups: (ids) => {
         groups.clear();
         for (const id of ids) groups.add(id.toLowerCase());
@@ -804,8 +812,8 @@ export const recoveryKeyHandlers = (
       passwordHash?: unknown;
     } | null;
   };
-  // The caller's own password (RecoveryKeyManager.DemandPasswordAsync, ../server at 7c8d86f53c and
-  // d7a0a5623f; the deletion of entries by the server delta until its group 6): blocked attempts
+  // The caller's own password (RecoveryKeyManager.DemandPasswordAsync, ../server at 7c8d86f53c,
+  // d7a0a5623f and 80684e659d): blocked attempts
   // first, then a wrong hash, each a 403 with its own error type; the messages are the server's.
   const passwordRefusal = (body: { passwordHash?: unknown } | null) => {
     if (typeof body?.passwordHash !== "string" || !body.passwordHash) {
@@ -824,6 +832,8 @@ export const recoveryKeyHandlers = (
   };
   const issue = (publicKey: string) => {
     key = { id: crypto.randomUUID(), publicKey, state: "active" };
+    // RecoveryKeyManager.SaveNewAsync (../server at 571a4e579c): a new key has no time of a check.
+    verifiedOn = null;
     announcements.push({ id: key.id, state: key.state });
     return key;
   };
@@ -876,22 +886,30 @@ export const recoveryKeyHandlers = (
   const usersUrl = `${url}/users/:userId`;
 
   /**
-   * The checks the routes of the rooms share (shape at ../server 640ec3d804;
-   * the logic by the server delta private-rooms-recovery-key-succession, "Routes
-   * of a recovery administrator are refused to everybody else", until the
-   * server's group 5 lands): the installation first, 403 on SaaS; 403 for a
-   * caller who is no recovery administrator; 403 for a request whose
+   * SessionOnlyAttribute (../server at 1f5a560598, an authorization filter on
+   * every route under `recoveryKey` but `pin`): a request whose
    * `Authorization` is a `Bearer` value, which is how an API key or an OAuth
-   * token comes (the client of an OAuth frame sends one, axiosClient), while a
-   * browser session sends its `asc_auth_key` cookie value there; 404 with the
-   * app off or without an active key. Null when they pass.
+   * token comes (the client of an OAuth frame sends one, axiosClient), gets
+   * 403 with an empty body before the model binding and every other check,
+   * while a browser session sends its `asc_auth_key` cookie value there and
+   * passes on. A request without a sign-in (401) is not modelled here.
    */
-  const successionRefusal = (request: Request) => {
+  const sessionOnly = ({ request }: { request: Request }) =>
+    /^Bearer\s/i.test(request.headers.get("authorization") ?? "") &&
+    !new URL(request.url).pathname.endsWith("/recoveryKey/pin")
+      ? new Response(null, { status: 403 })
+      : undefined;
+
+  /**
+   * RecoveryKeyManager.DemandRecoveryKeyAsync (../server at 571a4e579c), the
+   * key checks of the routes of the rooms and of the check: 403 on SaaS, 403
+   * for a caller who is neither the owner nor an active administrator on the
+   * stored list, 404 with the app off, 404 without an active key. Null when
+   * they pass.
+   */
+  const successionRefusal = () => {
     if (opts.isSaas) return errorResponse(403, "Access denied");
     if (!isRecoveryAdmin()) return errorResponse(403, "Access denied");
-    if (/^Bearer\s/i.test(request.headers.get("authorization") ?? "")) {
-      return errorResponse(403, "A browser session is required");
-    }
     if (!privateRoomsApp) return errorResponse(404, "The private rooms app is off");
     if (key?.state !== "active") return errorResponse(404, "The portal has no recovery key");
     return null;
@@ -906,8 +924,13 @@ export const recoveryKeyHandlers = (
     return { room, coverage };
   };
   const roomLinkOf = (roomId: number) => `${BASE_URL}:${port}/rooms/shared/filter?folder=${roomId}`;
-  /** The roles a private room offers (ContentCreator, Editing, Read, RoomManager); shortcut: one set for every type of user until the server's group 5 names them. */
-  const OFFERED_ROLES = [2, 9, 10, 11];
+  /**
+   * The roles an editing room offers a user (FileSecurity.AvailableRoomAccesses: Read, RoomManager, Editing,
+   * ContentCreator), less RoomManager for the user type (AvailableUserAccesses).
+   * shortcut: every private room of the mock is an editing room; model the room type when a test needs another.
+   */
+  const offeredRoles = (userId: string) =>
+    plainUsers.has(userId.toLowerCase()) ? [2, 10, 11] : [2, 9, 10, 11];
   const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
   /** The different ids of a list of integers, first occurrence first; null for no list, a non-integer or more than `limit`. */
   const fileIdsOf = (value: unknown, limit: number) => {
@@ -919,11 +942,11 @@ export const recoveryKeyHandlers = (
   const successionRoomHandlers = () => [
     /**
      * Mirrors PrivacyRoomController.GetRecoveryKeyRooms (HttpGet
-     * "recoveryKey/rooms", RecoveryKeyRoomsDto, shape at ../server
-     * 640ec3d804; the logic by the server delta, "A recovery administrator
-     * lists the private rooms of the portal"): `afterRoomId` from 0 and
-     * `count` from 1 to 100 (100 when left out), else 400 before anything;
-     * then the shared checks; otherwise the private rooms on the port after
+     * "recoveryKey/rooms", RecoveryKeyRoomsDto ->
+     * RecoveryKeyManager.GetRecoveryKeyRoomsAsync, ../server at f94846cde3
+     * and 571a4e579c): `afterRoomId` from 0 and `count` from 1 to 100 (100
+     * when left out), else 400 from the model validation; then the key
+     * checks; otherwise the private rooms on the port after
      * `afterRoomId`, ascending by id, with `total` of every private room,
      * `hasMore` and `verifiedOn` once at the top. No member, file or entry.
      */
@@ -935,7 +958,7 @@ export const recoveryKeyHandlers = (
       if (!Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 100) {
         return errorResponse(400, "The value is out of range");
       }
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const all = roomsOfPort(port)
         .map((room) => room.coverage(key!.id))
@@ -962,13 +985,13 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.AddRecoveryRoomMember (HttpPut
      * "recoveryKey/rooms/{roomId}/members", RecoveryRoomMemberDto, shape at
-     * ../server 640ec3d804; the logic by the server delta, "A recovery
-     * administrator adds a member to a private room", the statuses as the
-     * route documents them): the shared checks; the room (404, 400, 403
-     * archived); 400 for an id that names no active user or names a group;
-     * 422 for a guest; 403 for a user without a personal key, with the type
-     * of a missing key; 409 for the owner or a member; 400 for a role the
-     * room does not offer, the owner's among them. Otherwise the user is a
+     * FileStorageService.AddRecoveryRoomMemberAsync, ../server at 68a111ee83
+     * and 7334b44752), in the server's order: the key checks; the room (404,
+     * 400, 403 archived); 400 for an id that names no active user or names a
+     * group; 422 for a guest; 400 for a role the room does not offer the
+     * user's type, the owner's among them; 409 for the owner or a member;
+     * 403 for a user without a personal key, with the type of a missing key
+     * (refused by the write of the role). Otherwise the user is a
      * member with the role and the pairs they hold, the history of the room
      * gets an entry, the acting owner gets an email naming the room by its
      * link unless the caller is that owner, and the audit trail an event. No
@@ -980,7 +1003,7 @@ export const recoveryKeyHandlers = (
         | { userId?: unknown; access?: unknown }
         | null;
       requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/members`, body });
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId);
       if (found.refusal) return found.refusal;
@@ -990,16 +1013,19 @@ export const recoveryKeyHandlers = (
         return errorResponse(400, "The user is not an active user");
       }
       if (guests.has(userId.toLowerCase())) return errorResponse(422, "A guest cannot be added");
+      const access = Number(body?.access);
+      if (offeredRoles(userId).indexOf(access) === -1) {
+        return errorResponse(400, "The room does not offer this role");
+      }
+      if (
+        coverage.ownerId.toLowerCase() === userId.toLowerCase() ||
+        room.members().some((m) => m.userId.toLowerCase() === userId.toLowerCase())
+      ) {
+        return errorResponse(409, "The user is the owner of the room or already has a role in it");
+      }
       const pairs = userKeys.get(userId.toLowerCase()) ?? [];
       if (pairs.length === 0) {
         return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
-      }
-      if (room.members().some((m) => m.userId.toLowerCase() === userId.toLowerCase())) {
-        return errorResponse(409, "The user is a member of the room already");
-      }
-      const access = Number(body?.access);
-      if (OFFERED_ROLES.indexOf(access) === -1) {
-        return errorResponse(400, "The room does not offer this role");
       }
       room.addMember(userId, access, pairs);
       roomHistory.push({ roomId, action: "RoomUserAddedByOrganization", userId, by: caller ?? "" });
@@ -1013,22 +1039,23 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.SetRecoveryRoomOwner (HttpPut
      * "recoveryKey/rooms/{roomId}/owner", RecoveryRoomOwnerDto, shape at
-     * ../server 640ec3d804; the logic by the server delta, "A recovery
-     * administrator assigns an owner to a private room whose owner is gone",
-     * the statuses as the route documents them): the shared checks; the room
-     * (404, 400, 403 archived); 422 while the account of the owner is active;
-     * 400 for a user with no role in the room or no active account; 403 for a
-     * member without a personal key, with the type of a missing key, and for
-     * one who is neither a room admin (RoomManager) nor a DocSpace admin; 409
-     * when the member lacks the entry, under a pair they hold now, of a file
-     * that has an entry for the recovery key. Otherwise the member owns the
-     * room, and the history and the audit trail get an entry.
+     * FileStorageService.AssignRecoveryRoomOwnerAsync, ../server at
+     * b56a3b5e8a), in the server's order: the key checks; the room (404, 400,
+     * 403 archived); 422 while the account of the owner is active; 400 for a
+     * user with no role in the room or no active account; 403 without an
+     * error type for a guest or a user of the user type (`setGuests`,
+     * `setUsers`), whatever their role in the room; 403 with the type of a
+     * missing key for a member without a personal key; 409 when the member
+     * lacks the entry, under a pair they hold now, of a file that has an
+     * entry for the recovery key. Otherwise the member owns the room, the
+     * history gets RoomChangeOwner (ChangeOwnerAsync) and the audit trail
+     * RecoveryKeyRoomOwnerAssigned.
      */
     http.put(`${url}/rooms/:roomId(\\d+)/owner`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
       const body = (await request.json().catch(() => null)) as { userId?: unknown } | null;
       requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/owner`, body });
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId);
       if (found.refusal) return found.refusal;
@@ -1043,11 +1070,11 @@ export const recoveryKeyHandlers = (
       if (!member || !isActiveUser(userId)) {
         return errorResponse(400, "The user has no role in the room");
       }
+      if (guests.has(userId.toLowerCase()) || plainUsers.has(userId.toLowerCase())) {
+        return errorResponse(403, "The owner cannot be changed");
+      }
       if (keyIdsOf(userId).length === 0) {
         return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
-      }
-      if (member.access !== 9 && !docSpaceAdmins.has(userId.toLowerCase())) {
-        return errorResponse(403, "Access denied");
       }
       const lacking = room
         .recovery(userId, keyIdsOf(userId), key!.id)
@@ -1056,7 +1083,7 @@ export const recoveryKeyHandlers = (
         return errorResponse(409, "The user lacks the keys of files of the room");
       }
       room.setOwner(userId);
-      roomHistory.push({ roomId, action: "RecoveryKeyRoomOwnerAssigned", userId, by: caller ?? "" });
+      roomHistory.push({ roomId, action: "RoomChangeOwner", userId, by: caller ?? "" });
       audit.push({ action: "RecoveryKeyRoomOwnerAssigned", userId, roomId, fileIds: [] });
       return okResponse({ roomId, ownerId: userId });
     }),
@@ -1064,11 +1091,10 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.GetRecoveryKeyRoomWraps (HttpGet
      * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyRoomWrapsDto, shape at
-     * ../server 640ec3d804; the logic by the server delta, "A recovery
-     * administrator reads the entries of the recovery key of a room", until
-     * the server's group 6): `afterFileId` from 0 and `count` from 1 to 200
-     * (200 when left out), else 400 before anything; the shared checks and
-     * the room; then the entries stored for the recovery key only, ascending
+     * RecoveryKeyManager.GetRoomWrapsAsync, ../server at 9671a42ea6):
+     * `afterFileId` from 0 and `count` from 1 to 200 (200 when left out,
+     * GetRecoveryKeyRoomWrapsRequestDto.MaxCount), else 400 from the model
+     * validation; the key checks and the room; then the entries stored for the recovery key only, ascending
      * by file id, after `afterFileId`, each with `makerId`, the user id at
      * bytes 38 to 53 of the wrap (EMPTY_GUID for a value that is no version
      * 3 wrap). Nothing goes to the audit trail.
@@ -1082,7 +1108,7 @@ export const recoveryKeyHandlers = (
       if (!Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 200) {
         return errorResponse(400, "The value is out of range");
       }
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId);
       if (found.refusal) return found.refusal;
@@ -1098,13 +1124,13 @@ export const recoveryKeyHandlers = (
 
     /**
      * Mirrors PrivacyRoomController.GetRecoveryKeyFileHeaders (HttpPost
-     * "recoveryKey/rooms/{roomId}/headers", shape at ../server 640ec3d804;
-     * the logic by the server delta, "A recovery administrator reads the
-     * header bytes of files that have an entry", until the server's group 6):
-     * the shared checks and the room; 400 when `fileIds` is missing, holds an
-     * id that is no integer or more than 50 different ids; then one item per
-     * named file of the room that has an entry for the recovery key, first
-     * occurrence first, with the first 4096 bytes of its content as base64,
+     * "recoveryKey/rooms/{roomId}/headers" ->
+     * RecoveryKeyManager.GetRoomHeadersAsync, ../server at 854ac14299): the
+     * key checks and the room; 400 when `fileIds` is missing, holds an id
+     * that is no integer or more than 50 different ids (MaxHeaders); then one
+     * item per named file of the room that has an entry for the recovery key,
+     * ascending by file id, with the first 4096 bytes (HeaderSize) of its
+     * content as base64, a shorter file whole,
      * any other id left out, and one audit event with the room and those
      * files. A failure of the storage (500) is not modelled.
      */
@@ -1112,14 +1138,14 @@ export const recoveryKeyHandlers = (
       const roomId = Number(params.roomId);
       const body = (await request.json().catch(() => null)) as { fileIds?: unknown } | null;
       requests.push({ method: "POST", url: `${url}/rooms/${roomId}/headers`, body });
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId);
       if (found.refusal) return found.refusal;
       const ids = fileIdsOf(body?.fileIds, 50);
       if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
       const withEntry = new Set(found.room.recoveryEntries(key!.id).map((entry) => entry.fileId));
-      const given = ids.filter((id) => withEntry.has(id));
+      const given = ids.filter((id) => withEntry.has(id)).sort((a, b) => a - b);
       if (given.length > 0) {
         audit.push({ action: "RecoveryKeyHeadersRead", userId: caller ?? "", roomId, fileIds: given });
       }
@@ -1134,16 +1160,16 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.DeleteRecoveryKeyWraps (HttpDelete
      * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyWrapsDeletedDto, shape at
-     * ../server 640ec3d804; the logic by the server delta, "A recovery
-     * administrator deletes entries of the recovery key", until the server's
-     * group 6): the shared checks and the room, whose refusals carry no
-     * error type; 400 when `fileIds` is missing, holds an id that is no
+     * RecoveryKeyManager.DeleteRoomWrapsAsync, ../server at 80684e659d), in
+     * the server's order: the key checks and the room, whose refusals carry
+     * no error type; 400 when `fileIds` is missing, holds an id that is no
      * integer or more than 200 different ids (RecoveryKeyManager.MaxWraps),
      * and for a missing or empty `passwordHash`; 403 for blocked attempts and
      * for another hash than the caller's own, each with its own error type;
      * otherwise the entries of
      * the recovery key of the named files are deleted, nobody else's, the
-     * files that lost one are answered, and one audit event is written.
+     * files that lost one are answered ascending by id, and one audit event
+     * is written when any did.
      */
     http.delete(`${url}/rooms/:roomId(\\d+)/wraps`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
@@ -1151,7 +1177,7 @@ export const recoveryKeyHandlers = (
         | { fileIds?: unknown; passwordHash?: unknown }
         | null;
       requests.push({ method: "DELETE", url: `${url}/rooms/${roomId}/wraps`, body });
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId);
       if (found.refusal) return found.refusal;
@@ -1159,26 +1185,30 @@ export const recoveryKeyHandlers = (
       if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
       const refusedPassword = passwordRefusal(body);
       if (refusedPassword) return refusedPassword;
-      const deleted = ids.filter((fileId) => found.room.deleteRecoveryEntry(fileId, key!.id));
-      audit.push({ action: "RecoveryKeyWrapsDeleted", userId: caller ?? "", roomId, fileIds: deleted });
+      const deleted = ids
+        .filter((fileId) => found.room.deleteRecoveryEntry(fileId, key!.id))
+        .sort((a, b) => a - b);
+      if (deleted.length > 0) {
+        audit.push({ action: "RecoveryKeyWrapsDeleted", userId: caller ?? "", roomId, fileIds: deleted });
+      }
       return okResponse({ fileIds: deleted });
     }),
 
     /**
      * Mirrors PrivacyRoomController.SetRecoveryKeyVerified (HttpPut
-     * "recoveryKey/verified", RecoveryKeyVerifiedDto, shape at ../server
-     * 640ec3d804; the logic by the server delta, "The time of a finished check
-     * is stored for the portal", until the server's group 6): the shared
-     * checks; 400 without `id`; 409 for an id that is not the current key's;
-     * otherwise the time in UTC is stored, the list of the rooms carries it,
-     * and one audit event is written.
+     * "recoveryKey/verified", RecoveryKeyVerifiedDto ->
+     * RecoveryKeyManager.SetVerifiedAsync, ../server at 571a4e579c): the key
+     * checks; 400 without `id` or for the empty id; 409 for an id that is not
+     * the current key's; otherwise the time in UTC is stored with the key,
+     * the list of the rooms and the coverage summary carry it until the key
+     * is replaced, and one audit event is written.
      */
     http.put(`${url}/verified`, async ({ request }) => {
       const body = (await request.json().catch(() => null)) as { id?: unknown } | null;
       requests.push({ method: "PUT", url: `${url}/verified`, body });
-      const refused = successionRefusal(request);
+      const refused = successionRefusal();
       if (refused) return refused;
-      if (typeof body?.id !== "string" || !GUID.test(body.id)) {
+      if (typeof body?.id !== "string" || !GUID.test(body.id) || body.id === EMPTY_GUID) {
         return errorResponse(400, "Value does not fall within the expected range. (Parameter 'id')");
       }
       if (body.id.toLowerCase() !== key!.id.toLowerCase()) {
@@ -1191,6 +1221,8 @@ export const recoveryKeyHandlers = (
   ];
 
   return [
+    http.all(url, sessionOnly),
+    http.all(`${url}/*`, sessionOnly),
     ...successionRoomHandlers(),
     http.post(url, async ({ request }) => {
       const body = await readBody(request);
@@ -1257,6 +1289,7 @@ export const recoveryKeyHandlers = (
       return okResponse({
         totalFiles,
         uncoveredFiles,
+        ...(verifiedOn ? { verifiedOn } : {}),
         rooms: rooms
           .filter((room) => room.uncoveredFiles > 0)
           .slice(from, from + (count as { value: number }).value),
@@ -1303,10 +1336,8 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyAdmins ->
      * RecoveryKeyManager.GetAdminsAsync (HttpGet "recoveryKey/admins",
-     * ../server at 942309e0e2): 403 on SaaS and for anybody but the portal
-     * owner and the listed; otherwise, with or without a key (server delta
-     * private-rooms-recovery-key-succession, "The portal keeps a list of
-     * recovery administrators", until the server's group 3 lands),
+     * ../server at 942309e0e2 and d7a0a5623f): 403 on SaaS and for anybody
+     * but the portal owner and the listed; otherwise, with or without a key,
      * RecoveryKeyAdminsDto { ownerId, userIds } of the listed who are active
      * DocSpace admins, and since 7977c80764 the stored list is cut down to
      * them, so a demoted administrator promoted again is not listed; a
@@ -1334,16 +1365,13 @@ export const recoveryKeyHandlers = (
      * ../server at 942309e0e2; `passwordHash` in the request since
      * 640ec3d804), in the server's order: 400 for an id that is
      * not a GUID (the model binding of [ApiController], before the action),
-     * 403 on SaaS and for anybody but the portal owner and the listed, 400
-     * for a missing `userIds` or more than 100 ids as sent
-     * (RecoveryAdmins.Normalize), 400 for an id that is no active DocSpace
-     * admin. Until the server's group 3 lands the rest follows the server
-     * delta private-rooms-recovery-key-succession ("The portal keeps a list
-     * of recovery administrators", "The recovery key and the list are
-     * changed with the caller's password"): with or without a key, 400 for
-     * more than four people besides the owner, then the caller's own
-     * password as at the creation;
-     * otherwise the list is replaced, a repeated id and the owner left out,
+     * 403 on SaaS and for anybody but the portal owner and the listed
+     * (DemandManagerAsync); 400 for a missing `userIds` or one that keeps
+     * more than four ids once repeats and the owner are left out
+     * (RecoveryAdmins.Normalize, ../server at 9c171683f4); the caller's own
+     * password as at the creation (d7a0a5623f); then, under the lock, 400
+     * for an id that is no active DocSpace admin. No key is needed.
+     * Otherwise the list is replaced, a repeated id and the owner left out,
      * and answered as by the read. The list is kept on every refusal. A list
      * that differs from the stored one as a set announces
      * `s:change-recovery-key-admins` to the owner, the new and the former
@@ -1365,17 +1393,17 @@ export const recoveryKeyHandlers = (
       if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
       }
-      if (!Array.isArray(ids) || ids.length > 100) return refusedIds();
+      if (!Array.isArray(ids)) return refusedIds();
       const next: string[] = [];
       for (const raw of ids as string[]) {
         const id = raw.toLowerCase();
         if (ownerId !== null && id === ownerId.toLowerCase()) continue;
-        if (!isActiveAdmin(id)) return refusedIds();
         if (next.indexOf(id) === -1) next.push(id);
       }
       if (next.length > RECOVERY_ADMINS_LIMIT) return refusedIds();
       const refusedPassword = passwordRefusal(body);
       if (refusedPassword) return refusedPassword;
+      if (!next.every(isActiveAdmin)) return refusedIds();
       const former = recoveryAdmins.slice();
       const changed =
         next.some((id) => former.indexOf(id) === -1) || former.some((id) => next.indexOf(id) === -1);

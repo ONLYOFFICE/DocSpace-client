@@ -2892,7 +2892,7 @@ describe("encryptedFiles mock — GET /files/file/{fileId} (mirrors FilesControl
   });
 });
 
-describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo; refusals by the server delta, A user removes the own file-key entry)", () => {
+describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at 456fcff7b1)", () => {
   const KEY_ID = "44444444-4444-4444-8444-444444444444";
   const removeOwn = (fileId: number) =>
     fetch(`${FILE_ACCESS_URL(fileId)}/own`, { method: "DELETE" });
@@ -2967,6 +2967,13 @@ describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors Fil
     expect((await removeOwn(ORDINARY_FILE_ID)).status).toBe(400);
     expect((await removeOwn(999)).status).toBe(404);
     expect(keysOf(handle.current!, 1)).toContain(ALICE_ID);
+  });
+
+  it("File outside a private room refused before the read access", async () => {
+    handle.current!.setUnreadableUsers([ALICE_ID]);
+
+    expect((await removeOwn(ORDINARY_FILE_ID)).status).toBe(400);
+    expect((await removeOwn(1)).status).toBe(403);
   });
 
   it("Entry of the recovery key", async () => {

@@ -84,7 +84,7 @@ export const RecoveryKeyBlock = ({ fingerprint }: RecoveryKeyBlockProps) => {
       <Text
         fontSize="13px"
         className={`${styles.monoValue} ${styles.fingerprintValue}`}
-        data-testid="recovery_key_block_fingerprint"
+        dataTestId="recovery_key_block_fingerprint"
       >
         <FingerprintGroups fingerprint={fingerprint} />
       </Text>

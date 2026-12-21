@@ -104,4 +104,16 @@ describe("Texts about who can open the files have a wording for a portal with a 
   it("With a recovery key the text is the new one", () => {
     expect(noteWith(true)).toBe("Common:PrivateRoomsSectionNoteWithRecoveryKey");
   });
+
+  it("With a recovery key the whole note is its tooltip, without one there is none", () => {
+    const titleWith = (hasRecoveryKey: boolean) =>
+      render(
+        <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+          <PrivateSectionNote isSectionRoot />
+        </HasRecoveryKeyContext.Provider>,
+      ).container.querySelector("[title]")?.getAttribute("title") ?? null;
+
+    expect(titleWith(true)).toBe("Common:PrivateRoomsSectionNoteWithRecoveryKey");
+    expect(titleWith(false)).toBeNull();
+  });
 });

@@ -88,6 +88,7 @@
       }
 
       :global(.date) {
+        flex-shrink: 0;
         white-space: nowrap;
         display: inline-block;
         align-self: flex-start;

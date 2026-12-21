@@ -61,16 +61,19 @@ const PrivateSectionNote = ({
 
   if (!isSectionRoot) return null;
 
+  const note = hasRecoveryKey
+    ? t("Common:PrivateRoomsSectionNoteWithRecoveryKey")
+    : t("Common:PrivateRoomsSectionNote");
+
   return (
     <span
       className={classNames(styles.note, className)}
       data-testid="private_section_note"
     >
       <SecurityPrivateIcon className={styles.mark} aria-hidden="true" />
-      <Text as="span" className={styles.text} truncate>
-        {hasRecoveryKey
-          ? t("Common:PrivateRoomsSectionNoteWithRecoveryKey")
-          : t("Common:PrivateRoomsSectionNote")}
+      {/* The header cuts a long note: the whole of it stays on hover. */}
+      <Text as="span" className={styles.text} truncate title={hasRecoveryKey ? note : undefined}>
+        {note}
       </Text>
     </span>
   );

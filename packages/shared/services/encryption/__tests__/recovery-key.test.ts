@@ -55,6 +55,7 @@ import {
 import {
   PortalHasAnotherRecoveryKeyError,
   RecoveryKeyNotConfirmedError,
+  RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "../recovery-key-errors";
 import { mnemonicToEntropy, validateMnemonic } from "../recovery";
@@ -465,8 +466,11 @@ describe("A recovery key without wraps is replaced through the same steps", () =
 });
 
 describe("Creating and replacing the recovery key needs the owner's password", () => {
-  const refused = () =>
-    Object.assign(new Error("The password is wrong"), { response: { status: 403 } });
+  const answer = (type?: string) =>
+    Object.assign(new Error("Forbidden"), {
+      response: { status: 403, data: { error: { type } } },
+    });
+  const refused = () => answer("ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException");
   const confirmedKeepingEntry = async () => {
     const set = vi.spyOn(WeakMap.prototype, "set");
     const draft = await generateRecoveryKey();
@@ -494,6 +498,27 @@ describe("Creating and replacing the recovery key needs the owner's password", (
       await call(draft, PASSWORD_HASH);
       expect(send).toHaveBeenCalledTimes(2);
       expect(send.mock.calls[1][1]).toBe(PASSWORD_HASH);
+    });
+
+    it(`Attempts blocked at the creation or the replacement (${name})`, async () => {
+      const { draft } = await confirmedKeepingEntry();
+      send.mockRejectedValueOnce(
+        answer("ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException"),
+      );
+
+      await expect(call(draft, PASSWORD_HASH)).rejects.toBeInstanceOf(
+        RecoveryKeyPasswordBlockedError,
+      );
+    });
+
+    it(`A refusal without a password type is not a wrong password (${name})`, async () => {
+      const { draft } = await confirmedKeepingEntry();
+      send.mockRejectedValueOnce(answer());
+
+      const error = await call(draft, PASSWORD_HASH).catch((e: unknown) => e);
+
+      expect(error).not.toBeInstanceOf(RecoveryKeyPasswordRefusedError);
+      expect(error).not.toBeInstanceOf(RecoveryKeyPasswordBlockedError);
     });
 
     it(`Answer lost, the same password sent again (${name})`, async () => {

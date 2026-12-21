@@ -56,7 +56,10 @@ import {
   registerRecoveryKey,
   replaceRecoveryKey,
 } from "@docspace/shared/services/encryption/recovery-key";
-import { RecoveryKeyPasswordRefusedError } from "@docspace/shared/services/encryption/recovery-key-errors";
+import {
+  RecoveryKeyPasswordBlockedError,
+  RecoveryKeyPasswordRefusedError,
+} from "@docspace/shared/services/encryption/recovery-key-errors";
 import { createPasswordHash } from "@docspace/shared/utils/common";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
@@ -163,6 +166,23 @@ describe("The organization key is created in three steps with the owner's passwo
     // The same draft, and so the same words, with another password.
     expect(second[0]).toBe(first[0]);
     expect(second[1]).toBe("hash-of-right");
+  });
+
+  it("Attempts blocked at the creation or the replacement", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockRejectedValueOnce(
+      new RecoveryKeyPasswordBlockedError(),
+    );
+    const { onClose } = renderPanel();
+    await toPasswordStep(user);
+
+    await typePassword(user, "pw");
+
+    expect(
+      await screen.findByText("Common:OrganizationKeyPasswordBlocked"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Common:OrganizationKeyPasswordWrong")).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("Page reloaded before the last step", async () => {

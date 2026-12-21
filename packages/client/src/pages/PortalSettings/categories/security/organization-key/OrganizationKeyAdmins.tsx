@@ -45,7 +45,7 @@ import {
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyAdmins } from "@docspace/shared/api/privacy/types";
 import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
-import { passwordRefusalOf } from "@docspace/shared/services/private-room/recovery-key-verify";
+import { passwordRefusalOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";

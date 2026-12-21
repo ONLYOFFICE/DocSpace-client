@@ -49,7 +49,9 @@ import {
 import {
   InvalidRecoverySecretError,
   PortalHasAnotherRecoveryKeyError,
+  passwordRefusalOf,
   RecoveryKeyNotConfirmedError,
+  RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "./recovery-key-errors";
 import { deriveRecoveryPublicKey } from "./recovery-session";
@@ -129,9 +131,12 @@ export function confirmRecoveryWords(
 const statusOf = (error: unknown) =>
   (error as { response?: { status?: number } } | null)?.response?.status;
 
-// The panel is the owner's on a self-hosted portal, so a 403 there is the password.
-const refusedAs = (error: unknown) =>
-  statusOf(error) === 403 ? new RecoveryKeyPasswordRefusedError() : error;
+const refusedAs = (error: unknown) => {
+  const refusal = passwordRefusalOf(error);
+  if (refusal === "blocked") return new RecoveryKeyPasswordBlockedError();
+  if (refusal === "refused") return new RecoveryKeyPasswordRefusedError();
+  return error;
+};
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

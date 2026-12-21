@@ -44,7 +44,10 @@ import {
   replaceRecoveryKey,
   type RecoveryKeyDraft,
 } from "@docspace/shared/services/encryption/recovery-key";
-import { RecoveryKeyPasswordRefusedError } from "@docspace/shared/services/encryption/recovery-key-errors";
+import {
+  RecoveryKeyPasswordBlockedError,
+  RecoveryKeyPasswordRefusedError,
+} from "@docspace/shared/services/encryption/recovery-key-errors";
 import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
@@ -82,7 +85,8 @@ export const OrganizationKeyCreatePanel = ({
   const [typed, setTyped] = useState<string[]>([]);
   const [typedWrong, setTypedWrong] = useState(false);
   const [password, setPassword] = useState("");
-  const [passwordRefused, setPasswordRefused] = useState(false);
+  const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
+  const passwordRefused = refusal !== null;
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -114,7 +118,7 @@ export const OrganizationKeyCreatePanel = ({
   const onRegister = async () => {
     if (!current || !password) return;
     setIsLoading(true);
-    setPasswordRefused(false);
+    setRefusal(null);
     try {
       const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
       setPassword("");
@@ -126,8 +130,10 @@ export const OrganizationKeyCreatePanel = ({
       toastr.success(t("Common:OrganizationKeyCreated"));
       onClose();
     } catch (error) {
-      if (error instanceof RecoveryKeyPasswordRefusedError) {
-        setPasswordRefused(true);
+      if (error instanceof RecoveryKeyPasswordBlockedError) {
+        setRefusal("blocked");
+      } else if (error instanceof RecoveryKeyPasswordRefusedError) {
+        setRefusal("refused");
       } else if (mode === "replace" && statusOf(error) === 409) {
         toastr.error(t("Common:OrganizationKeyReplaceRefused"));
         onClose();
@@ -211,7 +217,11 @@ export const OrganizationKeyCreatePanel = ({
               labelText={t("Common:Password")}
               isVertical
               hasError={passwordRefused}
-              errorMessage={t("Common:OrganizationKeyPasswordWrong")}
+              errorMessage={
+                refusal === "blocked"
+                  ? t("Common:OrganizationKeyPasswordBlocked")
+                  : t("Common:OrganizationKeyPasswordWrong")
+              }
             >
               <TextInput
                 type={InputType.password}

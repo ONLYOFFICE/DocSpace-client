@@ -54,13 +54,33 @@ export class RecoveryKeyNotConfirmedError extends CryptoError {
   }
 }
 
-/** The server refused the owner's password, or its attempts are blocked. */
+/** The server refused the caller's password as wrong. */
 export class RecoveryKeyPasswordRefusedError extends CryptoError {
   constructor() {
-    super("The owner's password was refused", "RECOVERY_KEY_PASSWORD_REFUSED");
+    super("The caller's password was refused", "RECOVERY_KEY_PASSWORD_REFUSED");
     this.name = "RecoveryKeyPasswordRefusedError";
   }
 }
+
+/** The server blocks further attempts of the caller's password. */
+export class RecoveryKeyPasswordBlockedError extends CryptoError {
+  constructor() {
+    super("The attempts of the caller's password are blocked", "RECOVERY_KEY_PASSWORD_BLOCKED");
+    this.name = "RecoveryKeyPasswordBlockedError";
+  }
+}
+
+/** Which refusal of the caller's password an error is, by its `error.type` (RecoveryKeyManager.DemandPasswordAsync). */
+export const passwordRefusalOf = (error: unknown): "refused" | "blocked" | null => {
+  const answer = (
+    error as { response?: { status?: number; data?: { error?: { type?: string } } } } | null
+  )?.response;
+  if (answer?.status !== 403) return null;
+  const type = answer.data?.error?.type;
+  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException") return "refused";
+  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException") return "blocked";
+  return null;
+};
 
 /** The portal holds a recovery key other than the one just generated. */
 export class PortalHasAnotherRecoveryKeyError extends CryptoError {

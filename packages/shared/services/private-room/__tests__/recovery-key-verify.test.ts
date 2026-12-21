@@ -495,6 +495,19 @@ describe("An interrupted check goes on from where it stopped", () => {
     expect(namesIn(localStorage)).toEqual([]);
   });
 
+  it("goes on when the position cannot be kept", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good", "bad"]) }];
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    setItem.mockRestore();
+
+    expect(result).toMatchObject({ good: 1, complete: true, stopped: false });
+    expect(result.bad).toHaveLength(1);
+  });
+
   it("keeps the position when the page goes away on the last page", async () => {
     server.rooms = [{ room: room(1), files: files(10, ["good"]) }];
     const session = fakeSession();

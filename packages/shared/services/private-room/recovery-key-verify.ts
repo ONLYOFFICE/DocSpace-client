@@ -42,6 +42,7 @@ import {
 } from "../../api/privacy";
 import type { TRecoveryKeyRoom } from "../../api/privacy/types";
 import type { RecoverySession } from "../encryption/recovery-session";
+import { passwordRefusalOf } from "../encryption/recovery-key-errors";
 import { announceSettingsStale } from "../encryption/recovery-key-trust";
 import { base64ToUint8Array } from "../encryption/utils";
 
@@ -194,7 +195,11 @@ export async function verifyRecoveryWraps(params: {
         afterFileId,
         incomplete,
       };
-      localStorage.setItem(name, JSON.stringify(position));
+      try {
+        localStorage.setItem(name, JSON.stringify(position));
+      } catch {
+        // A position that cannot be kept only means the next check starts over.
+      }
       report();
     }
     roomsDone += 1;
@@ -223,18 +228,6 @@ export type DeleteBadResult = {
   passwordRefused: boolean;
   /** The server blocks the attempts of the caller's password: the deletion stopped there. */
   passwordBlocked: boolean;
-};
-
-/** Which refusal of the caller's password an error is, by its `error.type` (RecoveryKeyManager.DemandPasswordAsync). */
-export const passwordRefusalOf = (error: unknown): "refused" | "blocked" | null => {
-  const answer = (
-    error as { response?: { status?: number; data?: { error?: { type?: string } } } } | null
-  )?.response;
-  if (answer?.status !== 403) return null;
-  const type = answer.data?.error?.type;
-  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException") return "refused";
-  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException") return "blocked";
-  return null;
 };
 
 // Spec: private-rooms/encryption-core, "The check deletes nothing on its own"

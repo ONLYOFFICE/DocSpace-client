@@ -42,7 +42,7 @@ import {
 } from "../../api/privacy";
 import type { TRecoveryKeyRoom } from "../../api/privacy/types";
 import type { RecoverySession } from "../encryption/recovery-session";
-import { passwordRefusalOf } from "../encryption/recovery-key-errors";
+import { answerOf, passwordRefusalOf } from "../encryption/recovery-key-errors";
 import { announceSettingsStale } from "../encryption/recovery-key-trust";
 import { base64ToUint8Array } from "../encryption/utils";
 
@@ -80,19 +80,26 @@ type VerifyPosition = VerifyCounts & {
 
 export const verifyPositionName = (userId: string) => `recovery-key-verify-${userId}`;
 
-const statusOf = (error: unknown) =>
-  (error as { response?: { status?: number } } | null)?.response?.status;
 
-const readPosition = (name: string, keyId: string): VerifyPosition | null => {
+const peekPosition = (name: string, keyId: string): VerifyPosition | null => {
   try {
     const value = JSON.parse(localStorage.getItem(name) ?? "null") as VerifyPosition | null;
-    if (value && value.keyId === keyId) return value;
+    return value && value.keyId === keyId ? value : null;
   } catch {
-    // An unreadable position is dropped like one of another key.
+    return null;
   }
-  localStorage.removeItem(name);
-  return null;
 };
+
+// An unreadable position is dropped like one of another key.
+const readPosition = (name: string, keyId: string) => {
+  const position = peekPosition(name, keyId);
+  if (!position) localStorage.removeItem(name);
+  return position;
+};
+
+/** Whether an interrupted check of the key `keyId` left its position on this device. */
+export const hasVerifyPosition = (userId: string, keyId: string) =>
+  peekPosition(verifyPositionName(userId), keyId) !== null;
 
 const listRooms = async () => {
   const rooms: TRecoveryKeyRoom[] = [];
@@ -123,8 +130,7 @@ export async function verifyRecoveryWraps(params: {
 
   const rooms = (await listRooms()).sort((a, b) => a.roomId - b.roomId);
   let roomsDone = 0;
-  const report = () =>
-    onProgress?.({ ...counts, bad: [...counts.bad], roomsDone, roomsTotal: rooms.length });
+  const report = () => onProgress?.({ ...counts, roomsDone, roomsTotal: rooms.length });
   const stopped = (): VerifyResult => ({ ...counts, complete: false, stopped: true });
 
   for (const room of rooms) {
@@ -149,20 +155,18 @@ export async function verifyRecoveryWraps(params: {
         incomplete = true;
         break;
       }
-      const headers = new Map<number, string>();
-      let refused = false;
-      for (let i = 0; i < page.wraps.length && !refused; i += HEADERS_BATCH) {
-        if (!session.isOpen) return stopped();
-        const fileIds = page.wraps.slice(i, i + HEADERS_BATCH).map((wrap) => wrap.fileId);
-        try {
-          for (const item of await getRecoveryKeyFileHeaders(room.roomId, fileIds)) {
-            headers.set(item.fileId, item.header);
-          }
-        } catch {
-          refused = true;
-        }
+      if (!session.isOpen) return stopped();
+      const batches: number[][] = [];
+      for (let i = 0; i < page.wraps.length; i += HEADERS_BATCH) {
+        batches.push(page.wraps.slice(i, i + HEADERS_BATCH).map((wrap) => wrap.fileId));
       }
-      if (refused) {
+      const headers = new Map<number, string>();
+      try {
+        const answers = await Promise.all(
+          batches.map((fileIds) => getRecoveryKeyFileHeaders(room.roomId, fileIds)),
+        );
+        for (const item of answers.flat()) headers.set(item.fileId, item.header);
+      } catch {
         incomplete = true;
         break;
       }
@@ -215,7 +219,7 @@ export async function verifyRecoveryWraps(params: {
   try {
     result.verifiedOn = (await setRecoveryKeyVerified(session.keyId)).verifiedOn;
   } catch (error) {
-    if (statusOf(error) === 409) announceSettingsStale();
+    if (answerOf(error)?.status === 409) announceSettingsStale();
   }
   return result;
 }
@@ -242,7 +246,9 @@ export async function deleteBadRecoveryWraps(params: {
 
   const byRoom = new Map<number, number[]>();
   for (const entry of bad) {
-    byRoom.set(entry.roomId, [...(byRoom.get(entry.roomId) ?? []), entry.fileId]);
+    const fileIds = byRoom.get(entry.roomId);
+    if (fileIds) fileIds.push(entry.fileId);
+    else byRoom.set(entry.roomId, [entry.fileId]);
   }
   let deleted = 0;
   const sent = new Set<number>();

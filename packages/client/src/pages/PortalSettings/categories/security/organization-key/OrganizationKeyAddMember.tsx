@@ -36,11 +36,11 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import Filter from "@docspace/shared/api/people/filter";
 import { addRecoveryRoomMember } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
-import { EmployeeStatus, EmployeeType, RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import { EmployeeType, RoomsType, ShareAccessRights } from "@docspace/shared/enums";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { getAccessOptions, type AccessOptionType } from "@docspace/shared/utils/getAccessOptions";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ComboBox } from "@onlyoffice/apps-ui-kit/components/combobox";
@@ -48,26 +48,18 @@ import {
   ModalDialog,
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
-import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
-import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
 
 import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog";
+
+import { ActivePeopleSelector } from "./OrganizationKeyCommon";
 
 export const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
 
 /** `isUser`: of the user type, neither an admin nor a room admin (getUserType of the selector). */
 export type TPerson = { id: string; displayName: string; isUser?: boolean };
-
-export const answerOf = (error: unknown) =>
-  (
-    error as {
-      response?: { status?: number; data?: { error?: { type?: string } } };
-    } | null
-  )?.response;
 
 const NO_GUESTS = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
 
@@ -82,43 +74,25 @@ export const PersonSelector = ({
   onChosen: (person: TPerson) => void;
   onClose: () => void;
   types?: EmployeeType[];
-}) => {
-  const filter = useMemo(() => {
-    const value = new Filter();
-    value.role = types;
-    value.employeeStatus = EmployeeStatus.Active;
-    return value;
-  }, [types]);
-
-  return (
-    <Portal
-      element={
-        <PeopleSelector
-          useAside
-          onClose={onClose}
-          onSubmit={(items: TSelectorItem[]) =>
-            onChosen({
-              id: String(items[0].id),
-              displayName: String(items[0].label),
-              isUser:
-                "isCollaborator" in items[0] &&
-                items[0].isCollaborator &&
-                !items[0].isOwner &&
-                !items[0].isAdmin &&
-                !items[0].isRoomAdmin,
-            })
-          }
-          submitButtonLabel=""
-          disableSubmitButton={false}
-          disableDisabledUsers
-          filter={filter as unknown as PeopleFilter}
-          withHeader
-          headerProps={{ headerLabel: title, onCloseClick: onClose }}
-        />
-      }
-    />
-  );
-};
+}) => (
+  <ActivePeopleSelector
+    title={title}
+    types={types}
+    onClose={onClose}
+    onSubmit={(items: TSelectorItem[]) =>
+      onChosen({
+        id: String(items[0].id),
+        displayName: String(items[0].label),
+        isUser:
+          "isCollaborator" in items[0] &&
+          items[0].isCollaborator &&
+          !items[0].isOwner &&
+          !items[0].isAdmin &&
+          !items[0].isRoomAdmin,
+      })
+    }
+  />
+);
 
 // Spec: private-rooms/key-management, "A recovery administrator adds a member to a private room from the tab"
 export const AddMemberDialog = ({

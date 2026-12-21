@@ -40,6 +40,12 @@ import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { isOrganizationKeyTabAvailable } from "SRC_DIR/helpers/privateRoomsSection";
 import { useStores } from "SRC_DIR/store/useStore";
 
+// The mark sits in the key when there is one, at the top of the settings otherwise.
+export const isRecoveryAdminOf = (filesSettingsStore: {
+  isRecoveryAdmin?: boolean;
+  recoveryKey?: { isRecoveryAdmin?: boolean } | null;
+}) => !!filesSettingsStore.isRecoveryAdmin || !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
+
 export const useOrganizationKeyTab = () => {
   const { settingsStore, appsStore, userStore, filesSettingsStore } =
     useStores();
@@ -47,10 +53,7 @@ export const useOrganizationKeyTab = () => {
   const isOwner = !!userStore.user?.isOwner;
   const isAdmin = !!userStore.user?.isAdmin;
   const hasRecoveryKey = !!filesSettingsStore.activeRecoveryKey;
-  // The mark sits in the key when there is one, at the top of the settings otherwise.
-  const isRecoveryAdmin =
-    !!filesSettingsStore.isRecoveryAdmin ||
-    !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
+  const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
   const inOAuthFrame = isOAuthFrame();
 
   // Spec: private-rooms/encryption-core, "Nothing changes on a portal without a recovery key"

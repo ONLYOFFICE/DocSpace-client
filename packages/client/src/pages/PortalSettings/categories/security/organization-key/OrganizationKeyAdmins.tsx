@@ -33,10 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import Filter from "@docspace/shared/api/people/filter";
 import { getUserById } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 import {
@@ -44,136 +43,21 @@ import {
   setRecoveryKeyAdmins,
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyAdmins } from "@docspace/shared/api/privacy/types";
-import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
+import { EmployeeType } from "@docspace/shared/enums";
 import { passwordRefusalOf } from "@docspace/shared/services/encryption/recovery-key-errors";
-import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
-import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
-import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
-
-import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
+import { ActivePeopleSelector, CallerPasswordDialog } from "./OrganizationKeyCommon";
+
+const ADMINS = [EmployeeType.Admin];
 
 /** People the list holds besides the owner. */
 export const RECOVERY_ADMINS_LIMIT = 4;
-
-// Spec: private-rooms/key-management, "The list of recovery administrators is changed with the caller's password"
-const AdminsPasswordDialog = ({
-  userIds,
-  onSaved,
-  onClose,
-}: {
-  userIds: string[];
-  onSaved: (list: TRecoveryKeyAdmins) => void;
-  onClose: () => void;
-}) => {
-  const { t } = useTranslation(["Common"]);
-  const { settingsStore } = useStores();
-  const [password, setPassword] = useState("");
-  const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const titleId = useId();
-  const refused = refusal !== null;
-
-  const onSubmit = async () => {
-    if (!password || isLoading) return;
-    setIsLoading(true);
-    setRefusal(null);
-    const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
-    setPassword("");
-    try {
-      onSaved(await setRecoveryKeyAdmins(userIds, passwordHash));
-    } catch (error) {
-      const refusedAs = passwordRefusalOf(error);
-      if (refusedAs) {
-        setRefusal(refusedAs);
-      } else {
-        toastr.error(error as Error);
-        onClose();
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  return (
-    <ModalDialog
-      visible
-      onClose={onClose}
-      displayType={ModalDialogType.modal}
-      autoMaxHeight
-      aria-labelledby={titleId}
-      dataTestId="organization_key_admins_password_dialog"
-    >
-      <ModalDialog.Header>
-        <span id={titleId}>{t("Common:OrganizationKeyAdminsPasswordTitle")}</span>
-      </ModalDialog.Header>
-      <ModalDialog.Body>
-        <div className={styles.container}>
-          <Text as="p">{t("Common:OrganizationKeyAdminsPasswordText")}</Text>
-          <FieldContainer
-            labelVisible
-            labelText={t("Common:Password")}
-            labelFor="organizationKeyAdminsPassword"
-            isVertical
-            hasError={refused}
-            errorMessage={
-              refusal === "blocked"
-                ? t("Common:OrganizationKeyPasswordBlocked")
-                : t("Common:OrganizationKeyPasswordRefused")
-            }
-          >
-            <TextInput
-              id="organizationKeyAdminsPassword"
-              type={InputType.password}
-              value={password}
-              hasError={refused}
-              isDisabled={isLoading}
-              isAutoFocussed
-              testId="organization_key_admins_password"
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void onSubmit();
-                }
-              }}
-            />
-          </FieldContainer>
-        </div>
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <Button
-          primary
-          size={ButtonSize.normal}
-          label={t("Common:SaveButton")}
-          isDisabled={!password}
-          isLoading={isLoading}
-          testId="organization_key_admins_password_save"
-          onClick={onSubmit}
-        />
-        <Button
-          size={ButtonSize.normal}
-          label={t("Common:CancelButton")}
-          testId="organization_key_admins_password_cancel"
-          onClick={onClose}
-        />
-      </ModalDialog.Footer>
-    </ModalDialog>
-  );
-};
 
 export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   const { t } = useTranslation(["Common"]);
@@ -209,13 +93,6 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
       SocketHelper?.off(event, reread);
     };
   }, [show]);
-
-  const filter = useMemo(() => {
-    const value = new Filter();
-    value.role = [EmployeeType.Admin];
-    value.employeeStatus = EmployeeStatus.Active;
-    return value;
-  }, []);
 
   if (!admins) return null;
 
@@ -283,33 +160,40 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
         </Text>
       ) : null}
       {isSelectorVisible ? (
-        <Portal
-          element={
-            <PeopleSelector
-              useAside
-              isMultiSelect
-              onClose={() => setIsSelectorVisible(false)}
-              onSubmit={onAdd}
-              submitButtonLabel=""
-              disableSubmitButton={false}
-              disableDisabledUsers
-              excludeItems={[admins.ownerId, ...admins.userIds]}
-              filter={filter as unknown as PeopleFilter}
-              withHeader
-              headerProps={{
-                headerLabel: t("Common:OrganizationKeyAdminsTitle"),
-                onCloseClick: () => setIsSelectorVisible(false),
-              }}
-            />
-          }
+        <ActivePeopleSelector
+          title={t("Common:OrganizationKeyAdminsTitle")}
+          types={ADMINS}
+          isMultiSelect
+          excludeItems={[admins.ownerId, ...admins.userIds]}
+          onSubmit={onAdd}
+          onClose={() => setIsSelectorVisible(false)}
         />
       ) : null}
       {change ? (
-        <AdminsPasswordDialog
-          userIds={change}
-          onSaved={(list) => {
-            setChange(null);
-            show(list);
+        // Spec: private-rooms/key-management, "The list of recovery administrators is changed with the caller's password"
+        <CallerPasswordDialog
+          title={t("Common:OrganizationKeyAdminsPasswordTitle")}
+          text={t("Common:OrganizationKeyAdminsPasswordText")}
+          label={t("Common:Password")}
+          submitLabel={t("Common:SaveButton")}
+          testIds={{
+            dialog: "organization_key_admins_password_dialog",
+            field: "organization_key_admins_password",
+            submit: "organization_key_admins_password_save",
+            cancel: "organization_key_admins_password_cancel",
+          }}
+          onSubmit={async (passwordHash) => {
+            try {
+              const list = await setRecoveryKeyAdmins(change, passwordHash);
+              setChange(null);
+              show(list);
+            } catch (error) {
+              const refusal = passwordRefusalOf(error);
+              if (refusal) return refusal;
+              toastr.error(error as Error);
+              setChange(null);
+            }
+            return null;
           }}
           onClose={() => setChange(null)}
         />

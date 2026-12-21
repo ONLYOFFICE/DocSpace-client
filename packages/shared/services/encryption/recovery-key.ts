@@ -49,6 +49,7 @@ import {
 import {
   InvalidRecoverySecretError,
   PortalHasAnotherRecoveryKeyError,
+  answerOf,
   passwordRefusalOf,
   RecoveryKeyNotConfirmedError,
   RecoveryKeyPasswordBlockedError,
@@ -128,8 +129,7 @@ export function confirmRecoveryWords(
   return entry.confirmed;
 }
 
-const statusOf = (error: unknown) =>
-  (error as { response?: { status?: number } } | null)?.response?.status;
+const statusOf = (error: unknown) => answerOf(error)?.status;
 
 const refusedAs = (error: unknown) => {
   const refusal = passwordRefusalOf(error);

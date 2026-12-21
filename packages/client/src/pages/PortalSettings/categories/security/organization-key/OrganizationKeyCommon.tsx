@@ -1,0 +1,211 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useId, useMemo, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+
+import Filter from "@docspace/shared/api/people/filter";
+import { EmployeeStatus, type EmployeeType } from "@docspace/shared/enums";
+import { createPasswordHash } from "@docspace/shared/utils/common";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
+import {
+  ModalDialog,
+  ModalDialogType,
+} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
+import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
+import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
+
+import { useStores } from "SRC_DIR/store/useStore";
+
+import styles from "./OrganizationKey.module.scss";
+
+/** The people selector of the tab: active users of the given types. */
+export const ActivePeopleSelector = ({
+  title,
+  types,
+  onSubmit,
+  onClose,
+  isMultiSelect,
+  excludeItems,
+}: {
+  title: string;
+  types: EmployeeType[];
+  onSubmit: (items: TSelectorItem[]) => void;
+  onClose: () => void;
+  isMultiSelect?: boolean;
+  excludeItems?: string[];
+}) => {
+  const filter = useMemo(() => {
+    const value = new Filter();
+    value.role = types;
+    value.employeeStatus = EmployeeStatus.Active;
+    return value;
+  }, [types]);
+
+  return (
+    <Portal
+      element={
+        <PeopleSelector
+          useAside
+          isMultiSelect={isMultiSelect}
+          onClose={onClose}
+          onSubmit={onSubmit}
+          submitButtonLabel=""
+          disableSubmitButton={false}
+          disableDisabledUsers
+          excludeItems={excludeItems}
+          filter={filter as unknown as PeopleFilter}
+          withHeader
+          headerProps={{ headerLabel: title, onCloseClick: onClose }}
+        />
+      }
+    />
+  );
+};
+
+export type TPasswordRefusal = "refused" | "blocked" | null;
+
+/** A dialog that takes the password of the caller's own account and sends it hashed as the sign-in form does. */
+export const CallerPasswordDialog = ({
+  title,
+  text,
+  label,
+  submitLabel,
+  testIds,
+  onSubmit,
+  onClose,
+}: {
+  title: string;
+  text: ReactNode;
+  label: string;
+  submitLabel: string;
+  testIds: { dialog: string; field: string; submit: string; cancel: string };
+  /** Sends the hash; answers the refusal of the password, or null when the caller is done with it. */
+  onSubmit: (passwordHash: string) => Promise<TPasswordRefusal>;
+  onClose: () => void;
+}) => {
+  const { t } = useTranslation(["Common"]);
+  const { settingsStore } = useStores();
+  const [password, setPassword] = useState("");
+  const [refusal, setRefusal] = useState<TPasswordRefusal>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const titleId = useId();
+  const fieldId = useId();
+  const refused = refusal !== null;
+
+  const submit = async () => {
+    if (!password || isLoading) return;
+    setIsLoading(true);
+    setRefusal(null);
+    const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
+    setPassword("");
+    try {
+      setRefusal(await onSubmit(passwordHash));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <ModalDialog
+      visible
+      onClose={onClose}
+      displayType={ModalDialogType.modal}
+      autoMaxHeight
+      aria-labelledby={titleId}
+      dataTestId={testIds.dialog}
+    >
+      <ModalDialog.Header>
+        <span id={titleId}>{title}</span>
+      </ModalDialog.Header>
+      <ModalDialog.Body>
+        <div className={styles.container}>
+          <Text as="p">{text}</Text>
+          <FieldContainer
+            labelVisible
+            labelText={label}
+            labelFor={fieldId}
+            isVertical
+            hasError={refused}
+            errorMessage={
+              refusal === "blocked"
+                ? t("Common:OrganizationKeyPasswordBlocked")
+                : t("Common:OrganizationKeyPasswordRefused")
+            }
+          >
+            <TextInput
+              id={fieldId}
+              type={InputType.password}
+              value={password}
+              hasError={refused}
+              isDisabled={isLoading}
+              isAutoFocussed
+              testId={testIds.field}
+              onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void submit();
+                }
+              }}
+            />
+          </FieldContainer>
+        </div>
+      </ModalDialog.Body>
+      <ModalDialog.Footer>
+        <Button
+          primary
+          size={ButtonSize.normal}
+          label={submitLabel}
+          isDisabled={!password}
+          isLoading={isLoading}
+          testId={testIds.submit}
+          onClick={submit}
+        />
+        <Button
+          size={ButtonSize.normal}
+          label={t("Common:CancelButton")}
+          testId={testIds.cancel}
+          onClick={onClose}
+        />
+      </ModalDialog.Footer>
+    </ModalDialog>
+  );
+};

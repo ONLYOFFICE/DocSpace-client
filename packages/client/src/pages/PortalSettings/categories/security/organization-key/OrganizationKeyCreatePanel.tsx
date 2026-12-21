@@ -45,6 +45,7 @@ import {
   type RecoveryKeyDraft,
 } from "@docspace/shared/services/encryption/recovery-key";
 import {
+  answerOf,
   RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "@docspace/shared/services/encryption/recovery-key-errors";
@@ -65,9 +66,6 @@ import { useStores } from "SRC_DIR/store/useStore";
 import styles from "./OrganizationKey.module.scss";
 
 type Step = "words" | "confirm" | "password";
-
-const statusOf = (error: unknown) =>
-  (error as { response?: { status?: number } } | null)?.response?.status;
 
 // Spec: private-rooms/key-management, "The organization key is created in three steps with the owner's password"
 export const OrganizationKeyCreatePanel = ({
@@ -134,7 +132,7 @@ export const OrganizationKeyCreatePanel = ({
         setRefusal("blocked");
       } else if (error instanceof RecoveryKeyPasswordRefusedError) {
         setRefusal("refused");
-      } else if (mode === "replace" && statusOf(error) === 409) {
+      } else if (mode === "replace" && answerOf(error)?.status === 409) {
         toastr.error(t("Common:OrganizationKeyReplaceRefused"));
         onClose();
       } else {

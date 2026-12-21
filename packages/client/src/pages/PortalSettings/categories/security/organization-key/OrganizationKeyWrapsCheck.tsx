@@ -34,7 +34,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getUserById } from "@docspace/shared/api/people";
@@ -48,36 +48,25 @@ import {
 } from "@docspace/shared/services/encryption/recovery-session";
 import {
   deleteBadRecoveryWraps,
-  verifyPositionName,
+  hasVerifyPosition,
   verifyRecoveryWraps,
   type VerifyBadEntry,
   type VerifyProgress,
   type VerifyResult,
 } from "@docspace/shared/services/private-room/recovery-key-verify";
-import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import {
   ModalDialog,
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
-
-const hasPositionFor = (userId: string, keyId: string) => {
-  try {
-    const saved = JSON.parse(localStorage.getItem(verifyPositionName(userId)) ?? "null");
-    return saved?.keyId === keyId;
-  } catch {
-    return false;
-  }
-};
+import { CallerPasswordDialog } from "./OrganizationKeyCommon";
 
 // Spec: private-rooms/key-management, "Bad entries are deleted from the tab only after a separate confirmation"
 const DeleteBadDialog = ({
@@ -90,92 +79,28 @@ const DeleteBadDialog = ({
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
-  const { settingsStore } = useStores();
-  const [password, setPassword] = useState("");
-  const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const titleId = useId();
-  const refused = refusal !== null;
-
-  const onSubmit = async () => {
-    if (!password || isLoading) return;
-    setIsLoading(true);
-    setRefusal(null);
-    const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
-    setPassword("");
-    const result = await deleteBadRecoveryWraps({ bad, passwordHash });
-    setIsLoading(false);
-    if (result.passwordBlocked) setRefusal("blocked");
-    else if (result.passwordRefused) setRefusal("refused");
-    else onDeleted(result.deleted, result.left);
-  };
 
   return (
-    <ModalDialog
-      visible
+    <CallerPasswordDialog
+      title={t("Common:OrganizationKeyCheckWrapsDelete")}
+      text={t("Common:OrganizationKeyCheckWrapsDeleteText", { count: bad.length })}
+      label={t("Common:OrganizationKeyCheckWrapsDeletePassword")}
+      submitLabel={t("Common:Delete")}
+      testIds={{
+        dialog: "organization_key_wraps_delete_dialog",
+        field: "organization_key_wraps_delete_password",
+        submit: "organization_key_wraps_delete_confirm",
+        cancel: "organization_key_wraps_delete_cancel",
+      }}
+      onSubmit={async (passwordHash) => {
+        const result = await deleteBadRecoveryWraps({ bad, passwordHash });
+        if (result.passwordBlocked) return "blocked";
+        if (result.passwordRefused) return "refused";
+        onDeleted(result.deleted, result.left);
+        return null;
+      }}
       onClose={onClose}
-      displayType={ModalDialogType.modal}
-      autoMaxHeight
-      aria-labelledby={titleId}
-      dataTestId="organization_key_wraps_delete_dialog"
-    >
-      <ModalDialog.Header>
-        <span id={titleId}>{t("Common:OrganizationKeyCheckWrapsDelete")}</span>
-      </ModalDialog.Header>
-      <ModalDialog.Body>
-        <div className={styles.container}>
-          <Text as="p">
-            {t("Common:OrganizationKeyCheckWrapsDeleteText", { count: bad.length })}
-          </Text>
-          <FieldContainer
-            labelVisible
-            labelText={t("Common:OrganizationKeyCheckWrapsDeletePassword")}
-            labelFor="organizationKeyWrapsDeletePassword"
-            isVertical
-            hasError={refused}
-            errorMessage={
-              refusal === "blocked"
-                ? t("Common:OrganizationKeyPasswordBlocked")
-                : t("Common:OrganizationKeyPasswordRefused")
-            }
-          >
-            <TextInput
-              id="organizationKeyWrapsDeletePassword"
-              type={InputType.password}
-              value={password}
-              hasError={refused}
-              isDisabled={isLoading}
-              isAutoFocussed
-              testId="organization_key_wraps_delete_password"
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void onSubmit();
-                }
-              }}
-            />
-          </FieldContainer>
-        </div>
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <Button
-          primary
-          size={ButtonSize.normal}
-          label={t("Common:Delete")}
-          isDisabled={!password}
-          isLoading={isLoading}
-          testId="organization_key_wraps_delete_confirm"
-          onClick={onSubmit}
-        />
-        <Button
-          size={ButtonSize.normal}
-          label={t("Common:CancelButton")}
-          testId="organization_key_wraps_delete_cancel"
-          onClick={onClose}
-        />
-      </ModalDialog.Footer>
-    </ModalDialog>
+    />
   );
 };
 
@@ -384,7 +309,7 @@ export const OrganizationKeyWrapsCheck = observer(({
   useEffect(() => setLastVerified(verifiedOn), [verifiedOn]);
 
   if (!published || !userId) return null;
-  const interrupted = !isOpen && hasPositionFor(userId, published.id);
+  const interrupted = !isOpen && hasVerifyPosition(userId, published.id);
 
   return (
     <div className={styles.container} data-testid="organization_key_wraps">

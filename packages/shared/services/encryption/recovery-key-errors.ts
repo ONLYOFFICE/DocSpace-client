@@ -70,11 +70,14 @@ export class RecoveryKeyPasswordBlockedError extends CryptoError {
   }
 }
 
+/** The server's answer an error of a request carries: its status and its `error.type`. */
+export const answerOf = (error: unknown) =>
+  (error as { response?: { status?: number; data?: { error?: { type?: string } } } } | null)
+    ?.response;
+
 /** Which refusal of the caller's password an error is, by its `error.type` (RecoveryKeyManager.DemandPasswordAsync). */
 export const passwordRefusalOf = (error: unknown): "refused" | "blocked" | null => {
-  const answer = (
-    error as { response?: { status?: number; data?: { error?: { type?: string } } } } | null
-  )?.response;
+  const answer = answerOf(error);
   if (answer?.status !== 403) return null;
   const type = answer.data?.error?.type;
   if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException") return "refused";

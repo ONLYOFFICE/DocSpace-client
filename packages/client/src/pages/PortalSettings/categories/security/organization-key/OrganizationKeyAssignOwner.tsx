@@ -40,6 +40,7 @@ import { setRecoveryRoomOwner } from "@docspace/shared/api/privacy";
 import { EmployeeType } from "@docspace/shared/enums";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import {
   ModalDialog,
@@ -50,7 +51,6 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import {
   AddMemberDialog,
-  answerOf,
   NO_KEY_TYPE,
   PersonSelector,
   type TPerson,

@@ -48,16 +48,14 @@ import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 import { OrganizationKeyRooms } from "./OrganizationKeyRooms";
+import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore, userStore } = useStores();
   const { activeRecoveryKey } = filesSettingsStore;
   const fingerprint = activeRecoveryKey?.fingerprint;
-  // The mark sits in the key when there is one, at the top of the settings otherwise.
-  const isRecoveryAdmin =
-    !!filesSettingsStore.isRecoveryAdmin ||
-    !!filesSettingsStore.recoveryKey?.isRecoveryAdmin;
+  const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
   const isOwner = !!userStore.user?.isOwner;
   // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
   const canManage = isOwner || isRecoveryAdmin;

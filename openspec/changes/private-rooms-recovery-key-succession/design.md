@@ -424,6 +424,31 @@ deletion of nothing; the empty id of a key refused; `verifiedOn` in the
 coverage summary and cleared by a new key. The missing file keys keep a
 shortcut: a member with no pair listed is counted by any entry.
 
+Server commits `a522610f57` and `89f4eabb58` (the findings of the server's
+hand-over check and of its re-check), read on 2026-12-21 by task 7.8:
+
+- `DeleteOwnFileKeyAsync` refuses in the order 404 for a missing file, 403
+  for a caller who cannot read it, 400 outside a private room, 403 for an
+  archived room. The mock follows; its contract case "A file the caller
+  cannot read" replaces the earlier order.
+- `AssignRecoveryRoomOwnerAsync` reads the room with
+  `DemandRecoveryRoomAsync(allowArchived: true)`: an archived room whose
+  owner is gone gets an owner and stays archived. Both deltas, the mock and
+  the tab follow ("Archived room whose owner is gone"); the other routes of
+  a room still refuse an archived one with 403.
+- `POST files/access/own` (`GetOwnFileKeysOfFilesAsync`) answers 403 in the
+  item of a missing file, as the mock already did.
+- Two socket events: `s:change-recovery-key-coverage`, without a payload,
+  to the portal owner and each recovery administrator when wraps are stored
+  or deleted; `s:change-room-file-keys`, with the room id, to the room when
+  file keys of its files are stored or deleted. The client does not listen
+  to them yet; task 7.9 does.
+- Not modelled by the mocks: `PUT files/access` failing every item with 500
+  when the shared read of the files fails (the mock fails single items),
+  409 of the `GET` routes of a user for a key set that cannot be read, and
+  the header bytes leaving out a file whose stored content is gone. No
+  client code tells these cases apart from the ones the mocks serve.
+
 ## Goals / Non-Goals
 
 **Goals:**

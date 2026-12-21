@@ -253,7 +253,6 @@ describe("A recovery administrator assigns an owner to a room whose owner is gon
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
       page([
         room({ roomId: 1, ownerId: "alice", ownerRemoved: false }),
-        room({ roomId: 2, title: "Room 2", archived: true }),
         room({ roomId: 3, title: "Room 3", ownerRemoved: false, ownerDisabled: true }),
       ]),
     );
@@ -261,8 +260,18 @@ describe("A recovery administrator assigns an owner to a room whose owner is gon
 
     const rows = await screen.findAllByTestId("organization_key_room");
     expect(within(rows[0]).queryByTestId("organization_key_room_assign_owner")).toBeNull();
-    expect(within(rows[1]).queryByTestId("organization_key_room_assign_owner")).toBeNull();
-    expect(within(rows[2]).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
+    expect(within(rows[1]).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
+  });
+
+  it("Archived room whose owner is gone", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+      page([room({ roomId: 2, title: "Room 2", archived: true })]),
+    );
+    renderTab();
+
+    const row = await screen.findByTestId("organization_key_room");
+    expect(within(row).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
+    expect(within(row).queryByTestId("organization_key_room_add")).toBeNull();
   });
 
   it("Person without the keys", async () => {

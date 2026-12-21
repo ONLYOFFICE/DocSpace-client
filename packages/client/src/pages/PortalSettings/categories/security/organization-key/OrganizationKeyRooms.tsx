@@ -154,7 +154,7 @@ export const OrganizationKeyRooms = observer(() => {
                   onClick={() => setAddTo(room)}
                 />
               )}
-              {!room.archived && (room.ownerDisabled || room.ownerRemoved) ? (
+              {room.ownerDisabled || room.ownerRemoved ? (
                 <Button
                   size={ButtonSize.extraSmall}
                   label={t("Common:OrganizationKeyRoomAssignOwner")}

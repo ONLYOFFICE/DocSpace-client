@@ -914,13 +914,16 @@ export const recoveryKeyHandlers = (
     if (key?.state !== "active") return errorResponse(404, "The portal has no recovery key");
     return null;
   };
-  /** 404 for a room the port does not serve, 400 for one that is not private, 403 for an archived one. */
-  const successionRoom = (roomId: number) => {
+  /**
+   * 404 for a room the port does not serve, 400 for one that is not private, 403 for an archived one unless
+   * `allowArchived` (RecoveryKeyManager.DemandRecoveryRoomAsync, ../server at a522610f57).
+   */
+  const successionRoom = (roomId: number, allowArchived = false) => {
     const room = roomsOfPort(port).find((r) => r.roomId === roomId);
     const coverage = room?.coverage(key!.id);
     if (!room) return { refusal: errorResponse(404, "The room is not found") };
     if (!coverage) return { refusal: errorResponse(400, "The room is not a private room") };
-    if (coverage.archived) return { refusal: errorResponse(403, "The room is archived") };
+    if (coverage.archived && !allowArchived) return { refusal: errorResponse(403, "The room is archived") };
     return { room, coverage };
   };
   const roomLinkOf = (roomId: number) => `${BASE_URL}:${port}/rooms/shared/filter?folder=${roomId}`;
@@ -1040,8 +1043,8 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomController.SetRecoveryRoomOwner (HttpPut
      * "recoveryKey/rooms/{roomId}/owner", RecoveryRoomOwnerDto, shape at
      * FileStorageService.AssignRecoveryRoomOwnerAsync, ../server at
-     * b56a3b5e8a), in the server's order: the key checks; the room (404, 400,
-     * 403 archived); 422 while the account of the owner is active; 400 for a
+     * a522610f57), in the server's order: the key checks; the room (404,
+     * 400; an archived room is served); 422 while the account of the owner is active; 400 for a
      * user with no role in the room or no active account; 403 without an
      * error type for a guest or a user of the user type (`setGuests`,
      * `setUsers`), whatever their role in the room; 403 with the type of a
@@ -1057,7 +1060,7 @@ export const recoveryKeyHandlers = (
       requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/owner`, body });
       const refused = successionRefusal();
       if (refused) return refused;
-      const found = successionRoom(roomId);
+      const found = successionRoom(roomId, true);
       if (found.refusal) return found.refusal;
       const { room, coverage } = found;
       if (isActiveUser(coverage.ownerId)) {

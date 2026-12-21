@@ -2892,7 +2892,7 @@ describe("encryptedFiles mock — GET /files/file/{fileId} (mirrors FilesControl
   });
 });
 
-describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at 456fcff7b1)", () => {
+describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at a522610f57)", () => {
   const KEY_ID = "44444444-4444-4444-8444-444444444444";
   const removeOwn = (fileId: number) =>
     fetch(`${FILE_ACCESS_URL(fileId)}/own`, { method: "DELETE" });
@@ -2969,11 +2969,27 @@ describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors Fil
     expect(keysOf(handle.current!, 1)).toContain(ALICE_ID);
   });
 
-  it("File outside a private room refused before the read access", async () => {
+  it("A file the caller cannot read", async () => {
+    const ordinary: { current: EncryptedFilesHandlerHandle | null } = { current: null };
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 9800,
+        ownerId: BOB_ID,
+        currentUserId: ALICE_ID,
+        isPrivate: false,
+        withOtherRooms: true,
+        initialFiles: [{ id: 9801, title: "plain.txt", encrypted: false }],
+        handle: ordinary,
+      }),
+    );
+    ordinary.current!.setUnreadableUsers([ALICE_ID]);
     handle.current!.setUnreadableUsers([ALICE_ID]);
 
-    expect((await removeOwn(ORDINARY_FILE_ID)).status).toBe(400);
+    // DeleteOwnFileKeyAsync: the read access before the check of a private room.
+    expect((await removeOwn(9801)).status).toBe(403);
     expect((await removeOwn(1)).status).toBe(403);
+    expect(keysOf(handle.current!, 1)).toContain(ALICE_ID);
+    server.resetHandlers();
   });
 
   it("Entry of the recovery key", async () => {

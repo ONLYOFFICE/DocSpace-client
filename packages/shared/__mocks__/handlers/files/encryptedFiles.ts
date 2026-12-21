@@ -1439,11 +1439,12 @@ export const encryptedFilesHandlers = (
     /**
      * Mirrors FilesController.DeleteOwnEncryptionInfo (HttpDelete
      * "{fileId:int}/access/own" -> FileStorageService.DeleteOwnFileKeyAsync,
-     * ../server at 456fcff7b1), in the server's order: 403 on SaaS, 404 for a
-     * missing file, 400 for a file stored in the clear or outside a private
-     * room, 403 for an archived room or a caller who cannot read the file
-     * (`setUnreadableUsers`); otherwise every entry of the caller is removed, nobody
-     * else's and not the entry of the recovery key, and 204 is answered.
+     * ../server at a522610f57), in the server's order: 403 on SaaS, 404 for a
+     * missing file, 403 for a caller who cannot read the file
+     * (`setUnreadableUsers`), 400 for a file stored in the clear or outside a
+     * private room, 403 for an archived room; otherwise every entry of the
+     * caller is removed, nobody else's and not the entry of the recovery key,
+     * and 204 is answered.
      */
     http.delete(
       `${apiBase}/files/:fileId(\\d+)/access/own`,
@@ -1454,12 +1455,11 @@ export const encryptedFilesHandlers = (
         if (isSaas) return errorResponse(403, ACCESS_DENIED_MESSAGE);
         const f = files.get(fileId);
         if (!f) return errorResponse(404, FILE_NOT_FOUND_MESSAGE);
+        if (unreadableUsers.has(currentUserId)) return errorResponse(403, ACCESS_DENIED_MESSAGE);
         if (!isPrivate || !f.encrypted || outsidePrivateRoom.has(fileId)) {
           return errorResponse(400, "This action is only available in a private room");
         }
-        if (unreadableUsers.has(currentUserId) || archived) {
-          return errorResponse(403, ACCESS_DENIED_MESSAGE);
-        }
+        if (archived) return errorResponse(403, ACCESS_DENIED_MESSAGE);
         f.fileKeys = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
         return new Response(null, { status: 204 });
       },

@@ -2130,7 +2130,7 @@ describe("privacyroom mock - the key and the list by a recovery administrator, w
   });
 });
 
-describe("privacyroom mock - the private rooms of the portal for a recovery administrator (GetRecoveryKeyRooms, FileStorageService.AddRecoveryRoomMemberAsync and AssignRecoveryRoomOwnerAsync, ../server at f94846cde3, 68a111ee83, 7334b44752, b56a3b5e8a)", () => {
+describe("privacyroom mock - the private rooms of the portal for a recovery administrator (GetRecoveryKeyRooms, FileStorageService.AddRecoveryRoomMemberAsync and AssignRecoveryRoomOwnerAsync, ../server at f94846cde3, 68a111ee83, 7334b44752, b56a3b5e8a, a522610f57)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ROOMS_URL = `${KEY_URL}/rooms`;
   const CAROL = "c4c4c4c4-0000-4000-8000-000000000001";
@@ -2384,6 +2384,35 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect((await thisRoom()).ownerId).toBe(BOB);
     expect(recoveryHandle.current!.getRoomHistory().map((e) => e.action)).toEqual(["RoomChangeOwner"]);
     expect(recoveryHandle.current!.getAudit().map((e) => e.action)).toEqual(["RecoveryKeyRoomOwnerAssigned"]);
+  });
+
+  it("Archived room whose owner is gone", async () => {
+    const archived: { current: EncryptedFilesHandlerHandle | null } = { current: null };
+    server.use(
+      ...encryptedFilesHandlers(PORT, {
+        roomId: 90,
+        ownerId: DAVE,
+        currentUserId: CALLER,
+        archived: true,
+        initialFiles: [{ id: 901, title: "old.docx", encrypted: true }],
+        handle: archived,
+      }),
+    );
+    archived.current!.setRoomUserKeys([memberKey(DAVE), memberKey(BOB)]);
+    archived.current!.setRecoveryKey({ id: RECOVERY_ID(), state: "active" });
+    recoveryHandle.current!.setRemovedUsers([DAVE]);
+    recoveryHandle.current!.setDocSpaceAdmin(BOB, true);
+
+    // DemandRecoveryRoomAsync(allowArchived: true) in AssignRecoveryRoomOwnerAsync.
+    const res = await fetch(`${ROOMS_URL}/90/owner`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: BOB }),
+    });
+
+    expect(res.status).toBe(200);
+    const listed = (await listRooms()).body.response!.rooms.find((r) => r.roomId === 90);
+    expect(listed).toMatchObject({ ownerId: BOB, archived: true });
   });
 
   it("Acting owner", async () => {

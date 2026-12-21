@@ -473,6 +473,24 @@ describe("<Badges />", () => {
 			).not.toBeInTheDocument();
 		});
 
+		it("draws the indexing state of a website of a knowledge base, which has no extension", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="table"
+					item={{
+						...defaultItem,
+						fileExst: "",
+						isWebsite: true,
+						vectorizationStatus: VectorizationStatus.Failed,
+					}}
+				/>,
+			);
+			expect(screen.getByTestId("failed-vectorization-badge")).toHaveTextContent(
+				"Common:Error",
+			);
+		});
+
 		it("draws no \"Error\" pill in the tile view", () => {
 			render(
 				<Badges

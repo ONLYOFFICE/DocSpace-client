@@ -159,6 +159,7 @@ import {
   getWebsiteInsertIndex,
   getWebsiteItemId,
   withoutWebsites,
+  withVectorizationStatus,
   type TKnowledgeWebsiteEvent,
   wsModifyKnowledgeWebsiteImpl,
 } from "./filesStore/knowledgeWebsites.helpers";
@@ -1184,6 +1185,25 @@ class FilesStore {
     }
     this.setFilter(newFilter);
     this.setIsEmptyPage(false);
+  };
+
+  /** The indexing of a website of the open knowledge base started or ended. */
+  updateWebsiteVectorizationStatus = (
+    websiteId: number,
+    status: VectorizationStatus,
+  ) => {
+    const index = this.websites.findIndex((w) => w.id === websiteId);
+    if (index < 0) return;
+
+    this.websites = this.websites.map((website, i) =>
+      i === index
+        ? withVectorizationStatus(
+            website,
+            status,
+            !!this.selectedFolderStore.security?.Create,
+          )
+        : website,
+    );
   };
 
   /** Websites deleted from the open knowledge base, by this client or another. */

@@ -42,6 +42,7 @@ vi.mock("@docspace/shared/api/rooms", async (io) => ({
 
 import api from "@docspace/shared/api";
 import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
+import { VectorizationStatus } from "@docspace/shared/enums";
 
 import { createTestFilesStore } from "./testHarness";
 import { wsModifyKnowledgeWebsiteImpl } from "../knowledgeWebsites.helpers";
@@ -148,6 +149,41 @@ describe("wsModifyKnowledgeWebsiteImpl", () => {
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 7));
 
     expect(store.websites.map((w) => w.id)).toEqual([8]);
+  });
+
+  it("shows the end of an indexing on the row, and indexing again after a failure", async () => {
+    const store = createTestFilesStore({
+      selectedFolderStore: { security: { Create: true } },
+    });
+    store.setWebsites([website(7), website(8)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      cmd: "update",
+      id: 7,
+      roomId: ROOM_ID,
+      vectorizationStatus: VectorizationStatus.Failed,
+    });
+
+    const [failed, other] = store.websiteItems;
+    expect(failed.vectorizationStatus).toBe(VectorizationStatus.Failed);
+    expect(failed.security?.Vectorization).toBe(true);
+    expect(failed.contextOptions).toContain("vectorization");
+    expect(other.vectorizationStatus).toBeUndefined();
+    expect(getKnowledgeWebsites).not.toHaveBeenCalled();
+  });
+
+  it("changes no row for another room", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([website(7)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      cmd: "update",
+      id: 7,
+      roomId: 999,
+      vectorizationStatus: VectorizationStatus.Failed,
+    });
+
+    expect(store.websites[0].vectorizationStatus).toBeUndefined();
   });
 });
 

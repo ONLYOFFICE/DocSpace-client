@@ -2909,6 +2909,8 @@
   "Website": "Sivusto",
   "WebsiteAdded": "Sivusto on lisätty tietämyskantaan",
   "WebsiteAlreadyAdded": "Tämä sivusto on jo tietämyskannassa",
+  "WebsitePreparationForAIFailedInfo": "Sivustoa ei pystytty valmistelemaan tekoälylle — suorita valmistelu uudelleen.",
+  "WebsitePreparingForAIInfo": "Analysoimme ja käsittelemme tätä sivustoa, jotta tekoäly voi käyttää sitä osana tietopohjaa. Kun valmistelu on valmis, sivusto on käytettävissä hakuun ja muihin tekoälypohjaisiin ominaisuuksiin.",
   "WebsiteRemoved": "Sivusto on poistettu",
   "WebsiteDeletedPermanently": "Valittu sivusto poistetaan pysyvästi.",
   "WebsitesDeletedPermanently": "Valitut sivustot poistetaan pysyvästi.",

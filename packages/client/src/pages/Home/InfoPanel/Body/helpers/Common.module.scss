@@ -367,3 +367,12 @@
     }
   }
 }
+
+// A file or a website of a knowledge base that could not be indexed.
+.indexingError {
+  margin-top: 24px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--toast-error-bg);
+  color: var(--toastr-title-error-color);
+}

@@ -2909,6 +2909,8 @@
   "Website": "Faqe interneti",
   "WebsiteAdded": "Faqja e internetit u shtua në bazën e njohurive",
   "WebsiteAlreadyAdded": "Kjo faqe interneti është tashmë në bazën e njohurive",
+  "WebsitePreparationForAIFailedInfo": "Nuk munda ta përgatisja faqen e internetit për IA — ekzekuto përsëri përgatitjen.",
+  "WebsitePreparingForAIInfo": "Po e analizojmë dhe përpunojmë këtë faqe interneti në mënyrë që të mund të përdoret nga IA si pjesë e bazës së njohurive. Pasi të përfundojë përgatitja, faqja e internetit do të jetë e disponueshme për kërkim dhe funksione të tjera të mundësuara nga IA.",
   "WebsiteRemoved": "Faqja e internetit u fshi",
   "WebsiteDeletedPermanently": "Faqja e internetit e zgjedhur do të fshihet përgjithmonë.",
   "WebsitesDeletedPermanently": "Faqet e internetit të zgjedhura do të fshihen përgjithmonë.",

@@ -389,6 +389,10 @@ type TFilesStore = {
     fileId: number | string,
     status: VectorizationStatus,
   ) => void;
+  updateWebsiteVectorizationStatus: (
+    websiteId: number,
+    status: VectorizationStatus,
+  ) => void;
   getFolderInfo: (id: number | string) => Promise<unknown>;
   getFileInfo: (id: number | string) => Promise<unknown>;
   getPrimaryLink: (
@@ -914,8 +918,7 @@ class FilesActionStore {
 
   runOperations = (operations: string[] = [])=> runOperationsImpl(this, operations);
 
-  retryVectorization = async (files: TActionItem[])=> retryVectorizationImpl(this, files);
-}
+  retryVectorization = async (files: TActionItem[])=> retryVectorizationImpl(this, files);}
 
 export default FilesActionStore;
 

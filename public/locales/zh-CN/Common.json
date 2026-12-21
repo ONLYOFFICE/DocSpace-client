@@ -2909,6 +2909,8 @@
   "Website": "网站",
   "WebsiteAdded": "网站已添加到知识库",
   "WebsiteAlreadyAdded": "该网站已在知识库中",
+  "WebsitePreparationForAIFailedInfo": "无法为 AI 准备网站 — 请重新运行准备过程。",
+  "WebsitePreparingForAIInfo": "我们正在分析和处理此网站，以便 AI 可以将其用作知识库的一部分。准备完成后，网站将可用于搜索和其他 AI 功能。",
   "WebsiteRemoved": "网站已删除",
   "WebsiteDeletedPermanently": "所选网站将被永久删除。",
   "WebsitesDeletedPermanently": "所选网站将被永久删除。",

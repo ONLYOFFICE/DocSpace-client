@@ -2909,6 +2909,8 @@
   "Website": "Website",
   "WebsiteAdded": "O website foi adicionado à base de conhecimento",
   "WebsiteAlreadyAdded": "Este website já está na base de conhecimento",
+  "WebsitePreparationForAIFailedInfo": "Não foi possível preparar o website para IA — execute a preparação novamente.",
+  "WebsitePreparingForAIInfo": "Estamos analisando e processando este website para que possa ser usado por IA como parte da base de conhecimento. Uma vez que a preparação esteja completa, o website estará disponível para pesquisa e outros recursos alimentados por IA.",
   "WebsiteRemoved": "O website foi apagado",
   "WebsiteDeletedPermanently": "O website selecionado será apagado permanentemente.",
   "WebsitesDeletedPermanently": "Os websites selecionados serão apagados permanentemente.",

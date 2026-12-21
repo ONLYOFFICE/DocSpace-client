@@ -2909,6 +2909,8 @@
   "Website": "İnternet Sitesi",
   "WebsiteAdded": "İnternet sitesi bilgi tabanına eklendi",
   "WebsiteAlreadyAdded": "Bu internet sitesi zaten bilgi tabanında",
+  "WebsitePreparationForAIFailedInfo": "İnternet sitesi yapay zeka için hazırlanamadı — hazırlığı tekrar çalıştırın.",
+  "WebsitePreparingForAIInfo": "Bu internet sitesini, yapay zeka tarafından bilgi tabanı içinde kullanılabilmesi için analiz ediyor ve işliyoruz. Hazırlık tamamlandığında, internet sitesi arama ve diğer yapay zeka destekli özellikler için kullanılabilir hale gelecektir.",
   "WebsiteRemoved": "İnternet sitesi silindi",
   "WebsiteDeletedPermanently": "Seçilen internet sitesi kalıcı olarak silinecektir.",
   "WebsitesDeletedPermanently": "Seçilen internet siteleri kalıcı olarak silinecektir.",

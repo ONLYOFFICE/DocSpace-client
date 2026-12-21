@@ -2909,6 +2909,8 @@
   "Website": "웹사이트",
   "WebsiteAdded": "웹사이트가 지식 기반에 추가되었습니다",
   "WebsiteAlreadyAdded": "이 웹사이트는 이미 지식 기반에 있습니다",
+  "WebsitePreparationForAIFailedInfo": "AI용 웹사이트를 준비하지 못했습니다 — 준비를 다시 실행하세요.",
+  "WebsitePreparingForAIInfo": "이 웹사이트는 AI가 지식 기반의 일부로 사용할 수 있도록 분석 및 처리되고 있습니다. 준비가 완료되면 이 웹사이트는 검색 및 기타 AI 기반 기능에 사용 가능하게 됩니다.",
   "WebsiteRemoved": "웹사이트가 삭제되었습니다",
   "WebsiteDeletedPermanently": "선택한 웹사이트가 영구적으로 삭제됩니다.",
   "WebsitesDeletedPermanently": "선택한 웹사이트가 영구적으로 삭제됩니다.",

@@ -2909,6 +2909,8 @@
   "Website": "Spletna stran",
   "WebsiteAdded": "Spletna stran je bila dodana v zbirko znanja",
   "WebsiteAlreadyAdded": "Ta spletna stran je že v zbirki znanja",
+  "WebsitePreparationForAIFailedInfo": "Spletne strani ni bilo mogoče pripraviti za umetno inteligenco — znova zaženite pripravo.",
+  "WebsitePreparingForAIInfo": "Analiziramo in obdelujemo to spletno stran, da bi jo lahko uporabila umetna inteligenca kot del baze znanja. Ko bo priprava končana, bo spletna stran na voljo za iskanje in druge funkcije, ki jih poganja umetna inteligenca.",
   "WebsiteRemoved": "Spletna stran je bila izbrisana",
   "WebsiteDeletedPermanently": "Izbrana spletna stran bo trajno izbrisana.",
   "WebsitesDeletedPermanently": "Izbrane spletne strani bodo trajno izbrisane.",

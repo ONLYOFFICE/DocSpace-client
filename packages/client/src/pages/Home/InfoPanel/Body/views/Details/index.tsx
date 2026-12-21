@@ -417,7 +417,7 @@ const Details = ({
           as="div"
           fontSize="13px"
           lineHeight="20px"
-          className={styles.indexingError}
+          className={commonStyles.indexingError}
           dataTestId="info_panel_details_indexing_error"
         >
           {t("Common:PreparationForAIFailedInfo")}

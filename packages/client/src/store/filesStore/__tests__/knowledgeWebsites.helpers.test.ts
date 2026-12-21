@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { VectorizationStatus } from "@docspace/shared/enums";
+
 import {
   buildWebsiteItems,
   getWebsiteItemId,
@@ -7,6 +9,7 @@ import {
   normalizeWebsiteUrl,
   parseWebsiteUrl,
   withoutWebsites,
+  withVectorizationStatus,
   canActOnNonWebsites,
 } from "../knowledgeWebsites.helpers";
 
@@ -164,6 +167,68 @@ describe("buildWebsiteItems", () => {
       "separator0",
       "show-info",
     ]);
+  });
+
+  it("carries the indexing state and offers indexing again when the server allows it", () => {
+    const [failed, indexed] = buildWebsiteItems(
+      [
+        {
+          ...website(1, "https://a.example"),
+          vectorizationStatus: VectorizationStatus.Failed,
+          security: { Vectorization: true },
+        },
+        {
+          ...website(2, "https://b.example"),
+          vectorizationStatus: VectorizationStatus.Completed,
+          security: { Vectorization: false },
+        },
+      ],
+      { roomId: 1, userId: "user-2", canEditRoom: false, canCreate: true },
+    );
+
+    expect(failed.vectorizationStatus).toBe(VectorizationStatus.Failed);
+    expect(failed.security?.Vectorization).toBe(true);
+    expect(failed.contextOptions).toEqual([
+      "open-website",
+      "copy-website-address",
+      "vectorization",
+      "separator0",
+      "show-info",
+    ]);
+    expect(indexed.security?.Vectorization).toBe(false);
+    expect(indexed.contextOptions).not.toContain("vectorization");
+  });
+});
+
+describe("withVectorizationStatus", () => {
+  const added = {
+    ...website(1, "https://a.example"),
+    vectorizationStatus: VectorizationStatus.InProgress,
+    security: { Vectorization: true },
+  };
+
+  it("allows indexing again after a failure to who may add to the knowledge base", () => {
+    expect(
+      withVectorizationStatus(added, VectorizationStatus.Failed, true),
+    ).toMatchObject({
+      vectorizationStatus: VectorizationStatus.Failed,
+      security: { Vectorization: true },
+    });
+    expect(
+      withVectorizationStatus(added, VectorizationStatus.Failed, false)
+        .security?.Vectorization,
+    ).toBe(false);
+  });
+
+  it("allows no indexing again while the website is indexed or indexing", () => {
+    for (const status of [
+      VectorizationStatus.InProgress,
+      VectorizationStatus.Completed,
+    ]) {
+      expect(
+        withVectorizationStatus(added, status, true).security?.Vectorization,
+      ).toBe(false);
+    }
   });
 });
 

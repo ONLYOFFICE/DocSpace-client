@@ -38,6 +38,7 @@ import copy from "copy-to-clipboard";
 import CopyReactSvgUrl from "PUBLIC_DIR/images/icons/16/copy.react.svg?url";
 import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
 import InfoOutlineReactSvgUrl from "PUBLIC_DIR/images/info.outline.react.svg?url";
+import RefreshReactSvgUrl from "PUBLIC_DIR/images/icons/16/refresh.react.svg?url";
 import UniverseReactSvgUrl from "PUBLIC_DIR/images/universe.react.svg?url";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -56,10 +57,11 @@ export const openWebsite = (url?: string) => {
 };
 
 /**
- * The menu of a website of a knowledge base: open it, copy its address, show
- * its info and delete it. Nothing else a file offers applies to a website.
- * Deleting is offered to who added it and to who manages the knowledge base,
- * as the row's `contextOptions` say.
+ * The menu of a website of a knowledge base: open it, copy its address, index
+ * it again, show its info and delete it. Nothing else a file offers applies to
+ * a website. Indexing again is offered while the website may be indexed again,
+ * deleting to who added it and to who manages the knowledge base, as the
+ * row's `contextOptions` say.
  */
 export const getWebsiteContextOptionsImpl = (
   self: ContextOptionsStore,
@@ -91,6 +93,14 @@ export const getWebsiteContextOptionsImpl = (
           copy(item.url);
           toastr.success(t("Common:LinkCopySuccess"));
         },
+        disabled: false,
+      },
+      {
+        id: "option_vectorization",
+        key: "vectorization",
+        label: t("Common:Vectorization"),
+        icon: RefreshReactSvgUrl,
+        onClick: () => self.filesActionsStore.retryVectorization([item]),
         disabled: false,
       },
     ],

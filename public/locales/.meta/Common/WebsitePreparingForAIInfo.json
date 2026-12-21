@@ -1,0 +1,29 @@
+{
+  "key_path": "WebsitePreparingForAIInfo",
+  "content": "We’re analyzing and processing this website so that it can be used by AI as part of the knowledge base. Once preparation is complete, the website will be available for search and other AI-powered features.",
+  "content_en_sha1_hash": "abc4282b7ef97109b99b3da16e93b923c2f11f1f",
+  "created_at": "2026-12-21T12:00:00.000Z",
+  "updated_at": "2026-12-21T12:00:00.000Z",
+  "comment": {
+    "text": "Explanation in the tooltip of the gray Indexing badge next to the name of a public website added to a knowledge base, while its page is being prepared (indexed) for AI. Appears under the heading Preparing for AI. Website-specific counterpart of PreparingForAIInfo, which is about a file. Full sentences with closing periods.",
+    "is_auto": true,
+    "updated_at": "2026-12-21T12:00:00.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/components/badges/index.tsx",
+      "line_number": 310,
+      "context": "<Text fontWeight={600} fontSize=\"12px\" lineHeight=\"16px\">\n{t(\"Common:PreparingForAI\")}\n</Text>\n<Text fontSize=\"12px\" lineHeight=\"16px\">\n{isWebsite\n? t(\"Common:WebsitePreparingForAIInfo\")\n: t(\"Common:PreparingForAIInfo\")}\n</Text>\n</div>\n);\n};",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

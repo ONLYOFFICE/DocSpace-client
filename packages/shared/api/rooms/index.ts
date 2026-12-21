@@ -776,6 +776,22 @@ export function deleteKnowledgeWebsite(
   return request(options) as Promise<void>;
 }
 
+// Queues the indexing of websites of a knowledge base again: those whose
+// indexing failed or stopped; the server skips the others. 1 to 100 ids.
+export function retryKnowledgeWebsitesVectorization(
+  roomId: number | string,
+  websiteIds: number[],
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/websites/vectorization`,
+    data: { websiteIds },
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeWebsite[]>;
+}
+
 export function getTemplateAvailable(id: number) {
   const options = {
     method: "get",

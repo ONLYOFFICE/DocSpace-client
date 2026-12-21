@@ -2909,6 +2909,8 @@
   "Website": "Webová stránka",
   "WebsiteAdded": "Webová stránka byla přidána do znalostní báze",
   "WebsiteAlreadyAdded": "Tato webová stránka již ve znalostní bázi je",
+  "WebsitePreparationForAIFailedInfo": "Nepodařilo se připravit webovou stránku pro AI — spusťte přípravu znovu.",
+  "WebsitePreparingForAIInfo": "Analyzujeme a zpracováváme tuto webovou stránku, aby ji bylo možné využít pro AI jako součást znalostní báze. Po dokončení přípravy bude webová stránka dostupná pro vyhledávání a další funkce poháněné umělou inteligencí.",
   "WebsiteRemoved": "Webová stránka byla smazána",
   "WebsiteDeletedPermanently": "Vybraná webová stránka bude trvale smazána.",
   "WebsitesDeletedPermanently": "Vybrané webové stránky budou trvale smazány.",

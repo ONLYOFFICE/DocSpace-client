@@ -51,6 +51,7 @@ import type {
   FolderType,
   RoomsType,
   ShareAccessRights,
+  VectorizationStatus,
 } from "../../enums";
 import type { TUser } from "../people/types";
 import type { TRoom } from "../rooms/types";
@@ -278,12 +279,16 @@ export type TFolder = {
 export type TGetFolderPath = TFolder[];
 
 // Server: KnowledgeWebsiteDto. A public web page added to a knowledge base
-// (a Knowledge room): the address only, with who added it and when.
+// (a Knowledge room): the address, with who added it and when, and how far
+// the indexing of its page has got. `security.Vectorization` is true when
+// retryKnowledgeWebsitesVectorization would index it again for the caller.
 export type TKnowledgeWebsite = {
   id: number;
   url: string;
   createdBy?: TCreatedBy;
   created?: string;
+  vectorizationStatus?: VectorizationStatus;
+  security?: { Vectorization?: boolean };
 };
 
 export type TGetFolder = {

@@ -11,6 +11,10 @@ vi.mock("@docspace/shared/api/files", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   lockFile: vi.fn(async () => ({ id: 1, locked: true })),
 }));
+vi.mock("@docspace/shared/api/rooms", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  retryKnowledgeWebsitesVectorization: vi.fn(async () => ({})),
+}));
 vi.mock("@docspace/shared/api/settings", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   muteRoomNotification: vi.fn(async () => ({})),
@@ -18,7 +22,8 @@ vi.mock("@docspace/shared/api/settings", async (io) => ({
 
 import { setPinAction, changeCustomFilter } from "../helpers";
 import api from "@docspace/shared/api";
-import { RoomsType } from "@docspace/shared/enums";
+import { retryKnowledgeWebsitesVectorization } from "@docspace/shared/api/rooms";
+import { RoomsType, VectorizationStatus } from "@docspace/shared/enums";
 import { createTestFilesActionsStore, t } from "./testHarness";
 // After the harness on purpose: the harness mocks the toast module.
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -110,6 +115,70 @@ describe("FilesActionsStore — actions (batch 4)", () => {
     });
     await store.retryVectorization([{ id: 1, security: {} }] as never);
     expect(updateFileVectorizationStatus).not.toHaveBeenCalled();
+  });
+
+  it("retryVectorization indexes the files and the websites of a selection, each by its own call", async () => {
+    const retry = vi
+      .spyOn(api.ai, "retryVectorization")
+      .mockResolvedValue(undefined as never);
+    const updateFileVectorizationStatus = vi.fn();
+    const updateWebsiteVectorizationStatus = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: {
+        updateFileVectorizationStatus,
+        updateWebsiteVectorizationStatus,
+      },
+      selectedFolderStore: { id: 17 },
+    });
+    await store.retryVectorization([
+      { id: 1, security: { Vectorization: true } },
+      { id: "website-2", websiteId: 2, isWebsite: true, security: { Vectorization: true } },
+      { id: "website-3", websiteId: 3, isWebsite: true, security: { Vectorization: false } },
+    ] as never);
+    expect(retry).toHaveBeenCalledWith([1]);
+    expect(retryKnowledgeWebsitesVectorization).toHaveBeenCalledWith(17, [2]);
+    expect(updateWebsiteVectorizationStatus).toHaveBeenCalledWith(
+      2,
+      VectorizationStatus.InProgress,
+    );
+    expect(updateFileVectorizationStatus).toHaveBeenCalledWith(
+      1,
+      VectorizationStatus.InProgress,
+    );
+    retry.mockRestore();
+  });
+
+  it("retryVectorization marks the websites failed again when the server refuses", async () => {
+    vi.mocked(retryKnowledgeWebsitesVectorization).mockRejectedValueOnce(
+      "not found",
+    );
+    const updateWebsiteVectorizationStatus = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: { updateWebsiteVectorizationStatus },
+      selectedFolderStore: { id: 17 },
+    });
+    await store.retryVectorization([
+      { id: "website-2", websiteId: 2, isWebsite: true, security: { Vectorization: true } },
+    ] as never);
+    expect(updateWebsiteVectorizationStatus).toHaveBeenLastCalledWith(
+      2,
+      VectorizationStatus.Failed,
+    );
+    expect(toastr.error).toHaveBeenCalledWith("not found");
+  });
+
+  it("retryVectorization asks nothing for websites only that may not be indexed again", async () => {
+    const retry = vi.spyOn(api.ai, "retryVectorization");
+    const store = createTestFilesActionsStore({
+      filesStore: { updateWebsiteVectorizationStatus: vi.fn() },
+      selectedFolderStore: { id: 17 },
+    });
+    await store.retryVectorization([
+      { id: "website-2", websiteId: 2, isWebsite: true, security: {} },
+    ] as never);
+    expect(retryKnowledgeWebsitesVectorization).not.toHaveBeenCalled();
+    expect(retry).not.toHaveBeenCalled();
+    retry.mockRestore();
   });
 
   it("onMarkAsRead drives the read progress bar", () => {

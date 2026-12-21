@@ -74,6 +74,8 @@ type ItemData = {
   startFilling?: boolean;
   isFillingPreparing?: boolean;
   encrypted?: boolean;
+  /** A website of a knowledge base: it has a file's badges of its indexing only. */
+  isWebsite?: boolean;
 };
 
 export type BadgesProps = {

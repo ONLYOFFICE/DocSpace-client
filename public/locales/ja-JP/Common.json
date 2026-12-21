@@ -2909,6 +2909,8 @@
   "Website": "ウェブサイト",
   "WebsiteAdded": "ウェブサイトがナレッジベースに追加されました",
   "WebsiteAlreadyAdded": "このウェブサイトは既にナレッジベースにあります",
+  "WebsitePreparationForAIFailedInfo": "AI用のウェブサイトを準備できませんでした。準備を再度実行してください。",
+  "WebsitePreparingForAIInfo": "このウェブサイトは、知識ベースの一部としてAIが利用できるよう分析・処理中です。準備が完了次第、検索やその他のAI機能で利用可能になります。",
   "WebsiteRemoved": "ウェブサイトが削除されました",
   "WebsiteDeletedPermanently": "選択したウェブサイトは永久に削除されます。",
   "WebsitesDeletedPermanently": "選択したウェブサイトは永久に削除されます。",

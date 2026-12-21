@@ -38,7 +38,7 @@ import { runInAction } from "mobx";
 import api from "@docspace/shared/api";
 import { getKnowledgeWebsites } from "@docspace/shared/api/rooms";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { SortByFieldName } from "@docspace/shared/enums";
+import { SortByFieldName, VectorizationStatus } from "@docspace/shared/enums";
 import { getWebsiteDisplayUrl } from "@docspace/shared/utils/website-url";
 import type { TKnowledgeWebsite } from "@docspace/shared/api/files/types";
 
@@ -53,10 +53,14 @@ import type { TItem } from "./types";
  */
 const WEBSITE_ITEM_ID_PREFIX = "website-";
 
-/** The keys of a website's menu, in order; "delete" only for who may delete it. */
+/**
+ * The keys of a website's menu, in order; "vectorization" only while the
+ * website may be indexed again, "delete" only for who may delete it.
+ */
 export const WEBSITE_CONTEXT_OPTIONS = [
   "open-website",
   "copy-website-address",
+  "vectorization",
   "separator0",
   "show-info",
   "separator1",
@@ -216,6 +220,8 @@ export const buildWebsiteItems = (
       canEditRoom ||
       (canCreate && !!userId && website.createdBy?.id === userId);
 
+    const canIndexAgain = !!website.security?.Vectorization;
+
     return {
       id: getWebsiteItemId(website.id),
       websiteId: website.id,
@@ -228,17 +234,42 @@ export const buildWebsiteItems = (
       isFolder: false,
       fileExst: "",
       folderId: typeof roomId === "number" ? roomId : undefined,
-      security: { Read: true, Delete: canDelete },
+      vectorizationStatus: website.vectorizationStatus,
+      security: { Read: true, Delete: canDelete, Vectorization: canIndexAgain },
       contextOptions: WEBSITE_CONTEXT_OPTIONS.filter(
-        (option) => canDelete || (option !== "delete" && option !== "separator1"),
+        (option) =>
+          (canIndexAgain || option !== "vectorization") &&
+          (canDelete || (option !== "delete" && option !== "separator1")),
       ),
     } as TItem;
   });
 
+/**
+ * A website with the indexing state the server reports: an event carries the
+ * state alone, so whether it may be indexed again is judged here as the
+ * server does, by who may add to the knowledge base and a failed indexing.
+ * An indexing that is reported running is held by a task.
+ */
+export const withVectorizationStatus = (
+  website: TKnowledgeWebsite,
+  vectorizationStatus: VectorizationStatus,
+  canCreate: boolean,
+): TKnowledgeWebsite => ({
+  ...website,
+  vectorizationStatus,
+  security: {
+    ...website.security,
+    Vectorization:
+      canCreate && vectorizationStatus === VectorizationStatus.Failed,
+  },
+});
+
 export type TKnowledgeWebsiteEvent = {
-  cmd?: "create" | "delete";
+  cmd?: "create" | "delete" | "update";
   id?: number;
   roomId?: number;
+  /** With `update`: the indexing of the website ended or started again. */
+  vectorizationStatus?: VectorizationStatus;
 };
 
 /**
@@ -258,9 +289,10 @@ const getPendingWebsites = (self: FilesStore) => {
 };
 
 /**
- * `s:modify-knowledge-website`: a website was added to a knowledge base or
- * deleted from it. Only the open knowledge base is concerned; the websites
- * this client added or deleted itself are already in place.
+ * `s:modify-knowledge-website`: a website was added to a knowledge base,
+ * deleted from it, or its indexing ended or started again. Only the open
+ * knowledge base is concerned; the websites this client added or deleted
+ * itself are already in place.
  */
 export async function wsModifyKnowledgeWebsiteImpl(
   self: FilesStore,
@@ -281,6 +313,15 @@ export async function wsModifyKnowledgeWebsiteImpl(
 
   if (opt.cmd === "delete") {
     self.removeWebsites([websiteId]);
+    return;
+  }
+
+  if (opt.cmd === "update") {
+    if (opt.vectorizationStatus !== undefined)
+      self.updateWebsiteVectorizationStatus(
+        websiteId,
+        opt.vectorizationStatus,
+      );
     return;
   }
 

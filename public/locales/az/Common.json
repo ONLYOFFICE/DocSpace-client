@@ -2909,6 +2909,8 @@
   "Website": "Veb-sayt",
   "WebsiteAdded": "Veb-sayt bilik bazasına əlavə edildi",
   "WebsiteAlreadyAdded": "Bu veb-sayt artıq bilik bazasındadır",
+  "WebsitePreparationForAIFailedInfo": "Veb-saytı süni intellekt üçün hazırlamaq mümkün olmadı — hazırlığı yenidən başladın.",
+  "WebsitePreparingForAIInfo": "Bu veb-saytı süni intellekt tərəfindən məlumat bazasının bir hissəsi kimi istifadə edilə bilməsi üçün təhlil edir və emal edirik. Hazırlıq başa çatdıqdan sonra veb-sayt axtarış və digər süni intellektlə təmin edilmiş funksiyalar üçün mövcud olacaq.",
   "WebsiteRemoved": "Veb-sayt silindi",
   "WebsiteDeletedPermanently": "Seçilmiş veb-sayt daimi şəkildə silinəcəkdir.",
   "WebsitesDeletedPermanently": "Seçilmiş veb-saytlar daimi şəkildə silinəcəkdir.",

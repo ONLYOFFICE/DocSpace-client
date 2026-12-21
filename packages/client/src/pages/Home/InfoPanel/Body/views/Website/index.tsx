@@ -43,6 +43,7 @@ import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { LANGUAGE } from "@docspace/shared/constants";
+import { VectorizationStatus } from "@docspace/shared/enums";
 import type { TCreatedBy } from "@docspace/shared/types";
 
 import { useStore } from "SRC_DIR/store/useStore";
@@ -63,6 +64,7 @@ export type TWebsiteSelection = {
   url: string;
   created?: string;
   createdBy?: TCreatedBy;
+  vectorizationStatus?: VectorizationStatus;
 };
 
 type WebsiteProps = {
@@ -81,7 +83,7 @@ const Website = ({ selection }: WebsiteProps) => {
   const infoPanelStore = useStore("infoPanelStore");
 
   const locale = getCookie(LANGUAGE) || settingsStore.culture;
-  const { createdBy, created, url, title } = selection;
+  const { createdBy, created, url, title, vectorizationStatus } = selection;
 
   const authorName = createdBy?.displayName
     ? decode(createdBy.displayName)
@@ -117,6 +119,18 @@ const Website = ({ selection }: WebsiteProps) => {
           dataTestId="info_panel_website_icon"
         />
       </div>
+
+      {vectorizationStatus === VectorizationStatus.Failed ? (
+        <Text
+          as="div"
+          fontSize="13px"
+          lineHeight="20px"
+          className={commonStyles.indexingError}
+          dataTestId="info_panel_website_indexing_error"
+        >
+          {t("Common:WebsitePreparationForAIFailedInfo")}
+        </Text>
+      ) : null}
 
       <div className={commonStyles.subtitle}>
         <Text fontWeight="600" fontSize="14px">

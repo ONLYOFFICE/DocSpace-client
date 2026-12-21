@@ -2909,6 +2909,8 @@
   "Website": "Webseite",
   "WebsiteAdded": "Die Webseite wurde zur Wissensdatenbank hinzugefügt",
   "WebsiteAlreadyAdded": "Diese Webseite befindet sich bereits in der Wissensdatenbank",
+  "WebsitePreparationForAIFailedInfo": "Die Webseite konnte nicht für die KI vorbereitet werden – bitte führen Sie die Vorbereitung erneut aus.",
+  "WebsitePreparingForAIInfo": "Wir analysieren und verarbeiten diese Webseite, damit sie von der KI als Teil der Wissensdatenbank genutzt werden kann. Nach Abschluss der Aufbereitung steht die Webseite für die Suche und weitere KI-gestützte Funktionen zur Verfügung.",
   "WebsiteRemoved": "Die Webseite wurde gelöscht",
   "WebsiteDeletedPermanently": "Die ausgewählte Webseite wird dauerhaft gelöscht.",
   "WebsitesDeletedPermanently": "Die ausgewählten Webseiten werden dauerhaft gelöscht.",

@@ -2909,6 +2909,8 @@
   "Website": "Website",
   "WebsiteAdded": "De website is toegevoegd aan de kennisbank",
   "WebsiteAlreadyAdded": "Deze website staat al in de kennisbank",
+  "WebsitePreparationForAIFailedInfo": "Kon de website niet voorbereiden voor AI — voer de voorbereiding opnieuw uit.",
+  "WebsitePreparingForAIInfo": "We analyseren en verwerken deze website zodat deze door AI gebruikt kan worden als onderdeel van de kennisbank. Zodra de voorbereiding voltooid is, is de website beschikbaar voor zoekopdrachten en andere AI-gestuurde functies.",
   "WebsiteRemoved": "De website is verwijderd",
   "WebsiteDeletedPermanently": "De geselecteerde website wordt permanent verwijderd.",
   "WebsitesDeletedPermanently": "De geselecteerde websites worden permanent verwijderd.",

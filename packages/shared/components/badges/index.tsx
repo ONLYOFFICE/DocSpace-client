@@ -164,6 +164,7 @@ const Badges = ({
     isFavorite,
     startFilling,
     encrypted,
+    isWebsite,
   } = item;
 
   const isTile = viewAs === "tile";
@@ -305,7 +306,9 @@ const Badges = ({
           {t("Common:PreparingForAI")}
         </Text>
         <Text fontSize="12px" lineHeight="16px">
-          {t("Common:PreparingForAIInfo")}
+          {isWebsite
+            ? t("Common:WebsitePreparingForAIInfo")
+            : t("Common:PreparingForAIInfo")}
         </Text>
       </div>
     );
@@ -329,7 +332,7 @@ const Badges = ({
     if (onClickLock) onClickLock();
   };
 
-  return fileExst ? (
+  return fileExst || isWebsite ? (
     <div
       data-testid="badges"
       className={classNames(
@@ -559,6 +562,11 @@ const Badges = ({
             "badge-version badge-version-current tablet-badge icons-group",
           )}
           label={t("Common:Error")}
+          info={
+            isWebsite
+              ? t("Common:WebsitePreparationForAIFailedInfo")
+              : undefined
+          }
           themeIsBase={themeIsBase}
           onRetryVectorization={onRetryVectorization}
           withRetryVectorization={hasRetryVectorizationAccess}

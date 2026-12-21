@@ -2909,6 +2909,8 @@
   "Website": "Vebsajt",
   "WebsiteAdded": "Vebsajt je dodat u bazu znanja",
   "WebsiteAlreadyAdded": "Ovaj vebsajt je već u bazi znanja",
+  "WebsitePreparationForAIFailedInfo": "Nije moguće pripremiti vebsajt za AI – ponovo pokrenite pripremu.",
+  "WebsitePreparingForAIInfo": "Analiziramo i obrađujemo ovaj vebsajt kako bi ga veštačka inteligencija mogla koristiti kao deo baze znanja. Kada priprema bude završena, vebsajt će biti dostupan za pretragu i druge funkcije zasnovane na AI.",
   "WebsiteRemoved": "Vebsajt je obrisan",
   "WebsiteDeletedPermanently": "Izabrani vebsajt će biti trajno obrisan.",
   "WebsitesDeletedPermanently": "Izabrani vebsajtovi će biti trajno obrisani.",

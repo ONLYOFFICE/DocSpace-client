@@ -64,6 +64,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Read again for a member's change elsewhere and after a reconnect, not for its own; no listening for a member | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:298, 324, 355` | UNIT-CONFIRMED |
 | A refused switch or deletion leaves the server's state; a row another administrator deleted leaves | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1791, 1808, 1823` | UNIT-CONFIRMED |
 | The members' plugins on the server | `server change`, "Personal plugins of members for an administrator"; "Freshness of the plugins of members" | SERVER-SPEC |
+| **Code of a plugin that is off** | | |
+| Listed without its script or bundle, at load and after an upload switched off; loaded once switched on, a failure then marked; a loaded plugin not loaded again on switching off and on | `store/PluginStore.disabledLoad.test.ts:152, 168, 187, 200, 219, 268` | UNIT-CONFIRMED |
+| Switched off while its code loads: stays off and adds nothing; switched back on meanwhile: on | `store/PluginStore.disabledLoad.test.ts:233, 250` | UNIT-CONFIRMED |
 | **Broken plugins** | | |
 | Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:83, 103, 117, 138, 168` | E2E-CONFIRMED |
 | Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:87, 103, 113, 131` | E2E-CONFIRMED |

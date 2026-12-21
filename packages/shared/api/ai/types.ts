@@ -292,20 +292,6 @@ export type TMetadataAIError = Error & {
 export const SKILL_TITLE_MAX_LENGTH = 64;
 export const SKILL_DESCRIPTION_MAX_LENGTH = 2000;
 
-export type TCreateSkillRequest = {
-  /** The Instructions room the skill is created in. */
-  destId: number | string;
-  /** The file's title without the extension; the skill's name is derived from it. */
-  title: string;
-};
-
-/** The skill file created from the template. */
-export type TCreateSkillResult = {
-  id: string;
-  /** The title the file was saved under, extension included. */
-  title: string;
-};
-
 
 
 export type TByokModel = {

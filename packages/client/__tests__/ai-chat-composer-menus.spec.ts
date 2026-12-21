@@ -411,7 +411,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Skill sets list"
-  test("Set without skills: a connected set that holds no skill is listed as a group with no rows", async ({
+  test("Set without skills: a set whose catalog lists no skill is let go and is not listed", async ({
     page,
     baseUrl,
     mockRequest,
@@ -424,11 +424,9 @@ test.describe("AI chat composer: the default agent", () => {
     await openDefaultChat(page, baseUrl);
     const list = await openPlusList(page, "skills");
 
-    await expect(setRow(list, EMPTY_SET.name)).toBeVisible();
+    await expect(setRow(list, DOCUMENT_ASSISTANT.name)).toBeVisible();
     await expect(skills(list)).toHaveCount(3);
-    await expect(
-      setGroup(list, EMPTY_SET.name).getByTestId("composer-skills-menu-item"),
-    ).toHaveCount(0);
+    await expect(setRow(list, EMPTY_SET.name)).toHaveCount(0);
   });
 
   // Spec: ai-chat-source-menus, "Calling a skill from a list"

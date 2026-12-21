@@ -196,10 +196,11 @@ export default function withQuickButtons(WrappedComponent) {
         canUseAiChat,
         openFolder,
         vectorizationEnabled,
+        getSkill,
       } = this.props;
       if (!canUseAiChat || isArchiveFolder) return null;
       return (
-        getUseInChatSkillSet(item, openFolder) ??
+        getUseInChatSkillSet(item, openFolder, getSkill?.(item)?.name) ??
         getUseInChatKnowledgeBase(item, vectorizationEnabled)
       );
     };
@@ -349,6 +350,7 @@ export default function withQuickButtons(WrappedComponent) {
       selectedFolderStore,
       filesSettingsStore,
       aiPresetsStore,
+      skillsStore,
       userStore,
       currentTariffStatusStore,
     }) => {
@@ -430,6 +432,9 @@ export default function withQuickButtons(WrappedComponent) {
           parentRoomType: selectedFolderStore.parentRoomType,
         },
         requestUseInChat: aiPresetsStore.requestUseInChat,
+        // What a skill's file says of itself, read by its row: its name is
+        // the command "Use in chat" puts in the composer.
+        getSkill: skillsStore.get,
         // Knowledge bases are put to use only while vectorization is on.
         vectorizationEnabled:
           settingsStore.aiConfig?.vectorizationEnabled !== false,

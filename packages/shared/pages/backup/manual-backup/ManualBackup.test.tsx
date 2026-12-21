@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { fireEvent, screen, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { BackupStorageType, DeviceType, FolderType } from "../../../enums";
 import { ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import * as portalApi from "../../../api/portal";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import * as socketModule from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import ManualBackup from "./index";
@@ -13,7 +14,8 @@ import { selectedStorages, mockThirdPartyAccounts } from "../mockData";
 
 vi.mock("../../../api/portal", () => ({
   startBackup: vi.fn().mockResolvedValue(undefined),
-  saveDeposite: vi.fn().mockResolvedValue("ok"),
+  saveDeposite: vi.fn().mockResolvedValue(true),
+  getWalletBalance: vi.fn(),
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -458,7 +460,7 @@ describe("ManualBackup", () => {
     it("tops up the wallet and then creates the copy", async () => {
       const saveDeposite = vi
         .spyOn(portalApi, "saveDeposite")
-        .mockResolvedValue("ok");
+        .mockResolvedValue(true);
       const fetchWalletBalance = vi.fn().mockResolvedValue(10);
 
       render(
@@ -483,23 +485,215 @@ describe("ManualBackup", () => {
       );
     });
 
-    it("does not create the copy when the top-up fails", async () => {
+    it("does not create the copy when the top-up is refused before the charge", async () => {
+      const refusal = Object.assign(new Error("Payment method is not set"), {
+        response: { status: 403 },
+      });
       const saveDeposite = vi
         .spyOn(portalApi, "saveDeposite")
-        .mockRejectedValue(new Error("card declined"));
+        .mockRejectedValue(refusal);
 
       render(<ManualBackup {...paidProps} />);
 
       await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
 
       expect(saveDeposite).toHaveBeenCalled();
+      expect(toastr.error).toHaveBeenCalledWith(refusal);
       expect(portalApi.startBackup).not.toHaveBeenCalled();
+    });
+
+    it("does not create the copy when the top-up is declined", async () => {
+      vi.spyOn(portalApi, "saveDeposite").mockResolvedValue(false);
+
+      render(<ManualBackup {...paidProps} />);
+
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      expect(toastr.error).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "Common:TopUpDeclined" }),
+      );
+      expect(portalApi.startBackup).not.toHaveBeenCalled();
+    });
+
+    it("does not top up again when an unconfirmed payment turns out to be on the balance", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValue(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        );
+
+      const Page = () => {
+        const [walletBalance, setWalletBalance] = useState(2.5);
+
+        return (
+          <ManualBackup
+            {...paidProps}
+            walletBalance={walletBalance}
+            fetchWalletBalance={async () => {
+              setWalletBalance(10.5);
+              return 10.5;
+            }}
+          />
+        );
+      };
+
+      render(<Page />);
+
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      expect(toastr.error).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "Common:TopUpUnconfirmed" }),
+      );
+      expect(portalApi.startBackup).not.toHaveBeenCalled();
+
+      await userEvent.click(await screen.findByText("Common:Create"));
+
+      expect(saveDeposite).toHaveBeenCalledTimes(1);
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not read the balance for a later top-up once an unconfirmed payment has arrived", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValueOnce(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        )
+        .mockResolvedValue(true);
+      const getWalletBalance = vi
+        .spyOn(portalApi, "getWalletBalance")
+        .mockResolvedValue(0);
+
+      const { rerender } = render(<ManualBackup {...paidProps} />);
+
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      rerender(<ManualBackup {...paidProps} walletBalance={10.5} />);
+      await userEvent.click(screen.getByText("Common:Create"));
+
+      rerender(<ManualBackup {...paidProps} walletBalance={0.5} />);
+      await userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      expect(getWalletBalance).not.toHaveBeenCalled();
+      expect(saveDeposite).toHaveBeenCalledTimes(2);
+      expect(saveDeposite).toHaveBeenLastCalledWith(10, "EUR");
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(2);
+    });
+
+    it("still reads the balance after a decline that follows an unconfirmed payment", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValueOnce(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        )
+        .mockResolvedValueOnce(false);
+      // The unconfirmed payment arrives only after the second one is declined.
+      vi.spyOn(portalApi, "getWalletBalance")
+        .mockResolvedValueOnce({
+          subAccounts: [{ currency: "EUR", amount: 2.5 }],
+        })
+        .mockResolvedValueOnce({
+          subAccounts: [{ currency: "EUR", amount: 10.5 }],
+        });
+
+      render(<ManualBackup {...paidProps} />);
+
+      const click = () =>
+        userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      await click();
+      await click();
+      await click();
+
+      expect(saveDeposite).toHaveBeenCalledTimes(2);
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(1);
+    });
+
+    it("charges nothing after an unconfirmed payment until the balance is read", async () => {
+      const saveDeposite = vi
+        .spyOn(portalApi, "saveDeposite")
+        .mockRejectedValue(
+          Object.assign(new Error("Billing failed"), {
+            response: { status: 402 },
+          }),
+        );
+      // A failed read of the balance comes back empty.
+      const getWalletBalance = vi
+        .spyOn(portalApi, "getWalletBalance")
+        .mockResolvedValueOnce(0)
+        .mockRejectedValueOnce(new Error("Network Error"))
+        .mockResolvedValueOnce({
+          subAccounts: [{ currency: "EUR", amount: 10.5 }],
+        });
+
+      render(<ManualBackup {...paidProps} />);
+
+      const click = () =>
+        userEvent.click(screen.getByText("Common:TopUpAndMakeCopy"));
+
+      await click();
+      expect(getWalletBalance).not.toHaveBeenCalled();
+
+      await click();
+      await click();
+
+      expect(saveDeposite).toHaveBeenCalledTimes(1);
+      expect(portalApi.startBackup).not.toHaveBeenCalled();
+
+      await click();
+
+      expect(saveDeposite).toHaveBeenCalledTimes(1);
+      expect(portalApi.startBackup).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ["accepted", true],
+      ["declined", false],
+    ])("keeps the button locked until the balance is refreshed, payment %s", async (_, answer) => {
+      vi.spyOn(portalApi, "saveDeposite").mockResolvedValue(answer);
+
+      let finishRefresh = (_balance: number) => {};
+      const fetchWalletBalance = vi.fn(
+        () =>
+          new Promise<number>((resolve) => {
+            finishRefresh = resolve;
+          }),
+      );
+
+      render(
+        <ManualBackup
+          {...paidProps}
+          fetchWalletBalance={fetchWalletBalance}
+        />,
+      );
+
+      const button = screen
+        .getByText("Common:TopUpAndMakeCopy")
+        .closest("button");
+
+      await userEvent.click(button!);
+
+      expect(fetchWalletBalance).toHaveBeenCalledTimes(1);
+      expect(button).toHaveAttribute("aria-busy", "true");
+
+      await userEvent.click(button!);
+      expect(portalApi.saveDeposite).toHaveBeenCalledTimes(1);
+
+      finishRefresh(2.5);
+      await vi.waitFor(() =>
+        expect(button).not.toHaveAttribute("aria-busy", "true"),
+      );
     });
 
     it("still creates the copy when the balance refresh fails after a top-up", async () => {
       const saveDeposite = vi
         .spyOn(portalApi, "saveDeposite")
-        .mockResolvedValue("ok");
+        .mockResolvedValue(true);
       const fetchWalletBalance = vi
         .fn()
         .mockRejectedValue(new Error("Internal error"));

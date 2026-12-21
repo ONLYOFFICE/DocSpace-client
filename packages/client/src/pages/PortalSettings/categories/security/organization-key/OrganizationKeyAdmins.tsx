@@ -45,6 +45,7 @@ import {
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyAdmins } from "@docspace/shared/api/privacy/types";
 import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
+import { passwordRefusalOf } from "@docspace/shared/services/private-room/recovery-key-verify";
 import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
@@ -68,9 +69,6 @@ import styles from "./OrganizationKey.module.scss";
 /** People the list holds besides the owner. */
 export const RECOVERY_ADMINS_LIMIT = 4;
 
-const statusOf = (error: unknown) =>
-  (error as { response?: { status?: number } } | null)?.response?.status;
-
 // Spec: private-rooms/key-management, "The list of recovery administrators is changed with the caller's password"
 const AdminsPasswordDialog = ({
   userIds,
@@ -84,21 +82,23 @@ const AdminsPasswordDialog = ({
   const { t } = useTranslation(["Common"]);
   const { settingsStore } = useStores();
   const [password, setPassword] = useState("");
-  const [refused, setRefused] = useState(false);
+  const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const titleId = useId();
+  const refused = refusal !== null;
 
   const onSubmit = async () => {
     if (!password || isLoading) return;
     setIsLoading(true);
-    setRefused(false);
+    setRefusal(null);
     const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
     setPassword("");
     try {
       onSaved(await setRecoveryKeyAdmins(userIds, passwordHash));
     } catch (error) {
-      if (statusOf(error) === 403) {
-        setRefused(true);
+      const refusedAs = passwordRefusalOf(error);
+      if (refusedAs) {
+        setRefusal(refusedAs);
       } else {
         toastr.error(error as Error);
         onClose();
@@ -129,7 +129,11 @@ const AdminsPasswordDialog = ({
             labelFor="organizationKeyAdminsPassword"
             isVertical
             hasError={refused}
-            errorMessage={t("Common:OrganizationKeyPasswordRefused")}
+            errorMessage={
+              refusal === "blocked"
+                ? t("Common:OrganizationKeyPasswordBlocked")
+                : t("Common:OrganizationKeyPasswordRefused")
+            }
           >
             <TextInput
               id="organizationKeyAdminsPassword"

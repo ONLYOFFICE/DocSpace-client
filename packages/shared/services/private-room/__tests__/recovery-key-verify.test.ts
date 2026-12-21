@@ -18,12 +18,17 @@ const server = vi.hoisted(() => ({
   refuseWraps: new Set<number>(),
   refuseHeaders: new Set<number>(),
   verifiedStatus: 200,
-  deleteStatus: new Map<number, number>(),
+  deleteStatus: new Map<number, { status: number; type?: string }>(),
   deleted: [] as { roomId: number; fileIds: number[]; passwordHash: string }[],
 }));
 
-const refusal = (status: number) =>
-  Object.assign(new Error(String(status)), { response: { status } });
+const PASSWORD_REFUSED_TYPE = "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException";
+const PASSWORD_BLOCKED_TYPE = "ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException";
+
+const refusal = (status: number, type?: string) =>
+  Object.assign(new Error(String(status)), {
+    response: { status, data: type ? { error: { type } } : undefined },
+  });
 
 vi.mock("../../../api/privacy", () => ({
   getRecoveryKeyRooms: vi.fn(async (afterRoomId = 0) => {
@@ -61,8 +66,8 @@ vi.mock("../../../api/privacy", () => ({
   }),
   deleteRecoveryKeyWraps: vi.fn(
     async (roomId: number, fileIds: number[], passwordHash: string) => {
-      const status = server.deleteStatus.get(roomId);
-      if (status) throw refusal(status);
+      const answer = server.deleteStatus.get(roomId);
+      if (answer) throw refusal(answer.status, answer.type);
       server.deleted.push({ roomId, fileIds, passwordHash });
       return { fileIds };
     },
@@ -173,7 +178,7 @@ describe("The check deletes nothing on its own", () => {
 
     const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
 
-    expect(result).toEqual({ deleted: 3, passwordRefused: false });
+    expect(result).toEqual({ deleted: 3, passwordRefused: false, passwordBlocked: false });
     expect(server.deleted).toEqual([
       { roomId: 1, fileIds: [11, 12], passwordHash: "hash" },
       { roomId: 2, fileIds: [21], passwordHash: "hash" },
@@ -189,8 +194,8 @@ describe("The check deletes nothing on its own", () => {
     expect(server.deleted).toEqual([]);
   });
 
-  it("Password refused", async () => {
-    server.deleteStatus.set(1, 403);
+  it("Password refused (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordRefusedException)", async () => {
+    server.deleteStatus.set(1, { status: 403, type: PASSWORD_REFUSED_TYPE });
     const bad: VerifyBadEntry[] = [
       { roomId: 1, fileId: 11, makerId: "m" },
       { roomId: 2, fileId: 21, makerId: "m" },
@@ -198,13 +203,27 @@ describe("The check deletes nothing on its own", () => {
 
     const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
 
-    expect(result).toEqual({ deleted: 0, passwordRefused: true });
+    expect(result).toEqual({ deleted: 0, passwordRefused: true, passwordBlocked: false });
     expect(deleteRecoveryKeyWraps).toHaveBeenCalledTimes(1);
     expect(server.deleted).toEqual([]);
   });
 
-  it("Room refused in a deletion", async () => {
-    server.deleteStatus.set(1, 404);
+  it("Attempts blocked (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordBlockedException)", async () => {
+    server.deleteStatus.set(1, { status: 403, type: PASSWORD_BLOCKED_TYPE });
+    const bad: VerifyBadEntry[] = [
+      { roomId: 1, fileId: 11, makerId: "m" },
+      { roomId: 2, fileId: 21, makerId: "m" },
+    ];
+
+    const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
+
+    expect(result).toEqual({ deleted: 0, passwordRefused: false, passwordBlocked: true });
+    expect(deleteRecoveryKeyWraps).toHaveBeenCalledTimes(1);
+    expect(server.deleted).toEqual([]);
+  });
+
+  it("Room refused in a deletion (a 403 without a password type)", async () => {
+    server.deleteStatus.set(1, { status: 403 });
     const bad: VerifyBadEntry[] = [
       { roomId: 1, fileId: 11, makerId: "m" },
       { roomId: 2, fileId: 21, makerId: "m" },
@@ -213,7 +232,7 @@ describe("The check deletes nothing on its own", () => {
 
     const result = await deleteBadRecoveryWraps({ bad, passwordHash: "hash" });
 
-    expect(result).toEqual({ deleted: 2, passwordRefused: false });
+    expect(result).toEqual({ deleted: 2, passwordRefused: false, passwordBlocked: false });
     expect(server.deleted).toEqual([{ roomId: 2, fileIds: [21, 22], passwordHash: "hash" }]);
   });
 
@@ -244,6 +263,7 @@ describe("The check deletes nothing on its own", () => {
     expect(await deleteBadRecoveryWraps({ bad, passwordHash: "" })).toEqual({
       deleted: 0,
       passwordRefused: false,
+      passwordBlocked: false,
     });
     expect(deleteRecoveryKeyWraps).not.toHaveBeenCalled();
 

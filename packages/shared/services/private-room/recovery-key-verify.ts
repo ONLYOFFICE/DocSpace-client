@@ -219,6 +219,20 @@ export type DeleteBadResult = {
   deleted: number;
   /** The server refused the password: the deletion stopped there. */
   passwordRefused: boolean;
+  /** The server blocks the attempts of the caller's password: the deletion stopped there. */
+  passwordBlocked: boolean;
+};
+
+/** Which refusal of the caller's password an error is, by its `error.type` (RecoveryKeyManager.DemandPasswordAsync). */
+export const passwordRefusalOf = (error: unknown): "refused" | "blocked" | null => {
+  const answer = (
+    error as { response?: { status?: number; data?: { error?: { type?: string } } } } | null
+  )?.response;
+  if (answer?.status !== 403) return null;
+  const type = answer.data?.error?.type;
+  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException") return "refused";
+  if (type === "ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException") return "blocked";
+  return null;
 };
 
 // Spec: private-rooms/encryption-core, "The check deletes nothing on its own"
@@ -227,7 +241,7 @@ export async function deleteBadRecoveryWraps(params: {
   passwordHash: string;
 }): Promise<DeleteBadResult> {
   const { bad, passwordHash } = params;
-  if (!passwordHash) return { deleted: 0, passwordRefused: false };
+  if (!passwordHash) return { deleted: 0, passwordRefused: false, passwordBlocked: false };
 
   const byRoom = new Map<number, number[]>();
   for (const entry of bad) {
@@ -244,11 +258,14 @@ export async function deleteBadRecoveryWraps(params: {
         );
         deleted += answer.fileIds.length;
       } catch (error) {
-        // shortcut: every 403 is read as a refused password until the server names the error types of the password.
-        if (statusOf(error) === 403) return { deleted, passwordRefused: true };
+        const refusal = passwordRefusalOf(error);
+        if (refusal) {
+          return { deleted, passwordRefused: refusal === "refused", passwordBlocked: refusal === "blocked" };
+        }
+        // Any other refusal is the room's: the next room goes on.
         break;
       }
     }
   }
-  return { deleted, passwordRefused: false };
+  return { deleted, passwordRefused: false, passwordBlocked: false };
 }

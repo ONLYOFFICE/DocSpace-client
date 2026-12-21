@@ -50,6 +50,8 @@ import {
   privacyroomKeysHandlers,
   privacyroomAccessHandlers,
   recoveryKeyHandlers,
+  PASSWORD_BLOCKED_TYPE,
+  PASSWORD_REFUSED_TYPE,
   RECOVERY_KEY_OWNER_PASSWORD_HASH,
   recoveryPasswordHashOf,
   type PrivacyroomHandlerHandle,
@@ -2097,6 +2099,26 @@ describe("privacyroom mock - the key and the list by a recovery administrator, w
     expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
   });
 
+  it("Attempts blocked and a wrong password carry their types (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordBlockedException, RecoveryKeyPasswordRefusedException, ../server at 7c8d86f53c, d7a0a5623f)", async () => {
+    const list = (passwordHash: string) =>
+      fetch(`${KEY_URL}/admins`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userIds: [ADMIN, OUTSIDER], passwordHash }),
+      }).then(async (res) => ({
+        status: res.status,
+        type: ((await res.json()) as { error?: { type?: string } }).error?.type,
+      }));
+
+    const wrong = await list("wrong");
+    recoveryHandle.current!.setPasswordBlocked(ADMIN, true);
+    const blocked = await list(recoveryPasswordHashOf(ADMIN));
+
+    expect(wrong).toEqual({ status: 403, type: PASSWORD_REFUSED_TYPE });
+    expect(blocked).toEqual({ status: 403, type: PASSWORD_BLOCKED_TYPE });
+    expect(recoveryHandle.current!.getRecoveryAdmins()).toEqual([ADMIN]);
+  });
+
   it("List changed", async () => {
     expect(await writeList([ADMIN, OUTSIDER])).toBe(400);
     expect(await writeList([ADMIN, OUTSIDER], "wrong")).toBe(403);
@@ -2590,6 +2612,11 @@ describe("privacyroom mock - the check of the entries of the recovery key (GetRe
     expect(room.status).toBe(404);
     expect(room.body.error?.type).toBeUndefined();
     expect(entryOf(731)).toContain(KEY_ID());
+    // The types of the password as RecoveryKeyManager.DemandPasswordAsync names them (../server at 7c8d86f53c).
+    expect([wrong.body.error?.type, blocked.body.error?.type]).toEqual([
+      PASSWORD_REFUSED_TYPE,
+      PASSWORD_BLOCKED_TYPE,
+    ]);
   });
 
   it("More files than the limit of the deletion", async () => {

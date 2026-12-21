@@ -88,8 +88,10 @@ const renderTab = ({
 
 const stored = (userIds: string[]) =>
   vi.mocked(getRecoveryKeyAdmins).mockResolvedValue({ ownerId: "owner", userIds });
-const refused = () =>
-  Object.assign(new Error("403"), { response: { status: 403 } });
+const passwordAnswer = (type: string) =>
+  Object.assign(new Error("403"), { response: { status: 403, data: { error: { type } } } });
+const refused = () => passwordAnswer("ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException");
+const blocked = () => passwordAnswer("ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException");
 
 const passwordDialog = () =>
   screen.findByRole("dialog", { name: "Common:OrganizationKeyAdminsPasswordTitle" });
@@ -240,7 +242,7 @@ describe("The list of recovery administrators is changed with the caller's passw
     await waitFor(() => expect(screen.queryByText("Name of admin-3")).toBeNull());
   });
 
-  it("Wrong password", async () => {
+  it("Wrong password (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordRefusedException)", async () => {
     const user = userEvent.setup();
     vi.mocked(setRecoveryKeyAdmins).mockRejectedValue(refused());
     renderTab({ isOwner: true });
@@ -255,6 +257,22 @@ describe("The list of recovery administrators is changed with the caller's passw
     ).toBeInTheDocument();
     expect(screen.queryByText("Name of admin-2")).toBeNull();
     expect(screen.getAllByTestId("organization_key_admin")).toHaveLength(1);
+  });
+
+  it("Attempts blocked (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordBlockedException)", async () => {
+    const user = userEvent.setup();
+    vi.mocked(setRecoveryKeyAdmins).mockRejectedValue(blocked());
+    renderTab({ isOwner: true });
+
+    await addPeople(user, ["admin-2"]);
+    await confirmWith(user, "right");
+
+    const field = screen.getByLabelText("Common:Password");
+    await waitFor(() => expect(field).toHaveAttribute("aria-invalid", "true"));
+    const dialog = await passwordDialog();
+    expect(within(dialog).getByText("Common:OrganizationKeyPasswordBlocked")).toBeInTheDocument();
+    expect(within(dialog).queryByText("Common:OrganizationKeyPasswordRefused")).toBeNull();
+    expect(screen.queryByText("Name of admin-2")).toBeNull();
   });
 
   it("Dialog closed", async () => {

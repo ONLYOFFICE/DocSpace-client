@@ -92,19 +92,21 @@ const DeleteBadDialog = ({
   const { t } = useTranslation(["Common"]);
   const { settingsStore } = useStores();
   const [password, setPassword] = useState("");
-  const [refused, setRefused] = useState(false);
+  const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const titleId = useId();
+  const refused = refusal !== null;
 
   const onSubmit = async () => {
     if (!password || isLoading) return;
     setIsLoading(true);
-    setRefused(false);
+    setRefusal(null);
     const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
     setPassword("");
     const result = await deleteBadRecoveryWraps({ bad, passwordHash });
     setIsLoading(false);
-    if (result.passwordRefused) setRefused(true);
+    if (result.passwordBlocked) setRefusal("blocked");
+    else if (result.passwordRefused) setRefusal("refused");
     else onDeleted(result.deleted);
   };
 
@@ -131,7 +133,11 @@ const DeleteBadDialog = ({
             labelFor="organizationKeyWrapsDeletePassword"
             isVertical
             hasError={refused}
-            errorMessage={t("Common:OrganizationKeyPasswordRefused")}
+            errorMessage={
+              refusal === "blocked"
+                ? t("Common:OrganizationKeyPasswordBlocked")
+                : t("Common:OrganizationKeyPasswordRefused")
+            }
           >
             <TextInput
               id="organizationKeyWrapsDeletePassword"

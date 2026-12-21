@@ -1904,6 +1904,7 @@
   "OrganizationKeyCheckWrapsUnchecked": "Files that could not be checked: {{count}}",
   "OrganizationKeyCheckWrapsVerified": "Last full check: {{date}}",
   "OrganizationKeyCreate": "Create organization key",
+  "OrganizationKeyPasswordBlocked": "Too many attempts with a wrong password. Nothing was changed; try again later.",
   "OrganizationKeyPasswordRefused": "The password was not accepted, and nothing was changed. If you sign in through your organization, set a password in your profile first.",
   "OrganizationKeyRoomAddMember": "Add a member",
   "OrganizationKeyRoomAddMemberRefused": "{{userName}} has not set up an encryption key and cannot be added.",

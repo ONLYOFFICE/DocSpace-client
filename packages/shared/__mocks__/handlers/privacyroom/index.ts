@@ -563,6 +563,10 @@ export type RecoveryKeyHandlersOptions = {
 };
 
 export const RECOVERY_KEY_OWNER_PASSWORD_HASH = "owner-password-hash";
+/** The `error.type` of a wrong password (RecoveryKeyPasswordRefusedException). */
+export const PASSWORD_REFUSED_TYPE = "ASC.Files.Core.Helpers.RecoveryKeyPasswordRefusedException";
+/** The `error.type` of blocked password attempts (RecoveryKeyPasswordBlockedException). */
+export const PASSWORD_BLOCKED_TYPE = "ASC.Files.Core.Helpers.RecoveryKeyPasswordBlockedException";
 /** The password hash of a user who is not the owner, unless `passwordHashes` names another. */
 export const recoveryPasswordHashOf = (userId: string) => `password-hash-${userId.toLowerCase()}`;
 /** The most recovery administrators the list holds besides the owner. */
@@ -800,9 +804,9 @@ export const recoveryKeyHandlers = (
       passwordHash?: unknown;
     } | null;
   };
-  // The caller's own password (server delta, "The recovery key and the list are changed with the
-  // caller's password"); the error types of the two 403 come with the server's group 3, the
-  // messages are the mock's.
+  // The caller's own password (RecoveryKeyManager.DemandPasswordAsync, ../server at 7c8d86f53c and
+  // d7a0a5623f; the deletion of entries by the server delta until its group 6): blocked attempts
+  // first, then a wrong hash, each a 403 with its own error type; the messages are the server's.
   const passwordRefusal = (body: { passwordHash?: unknown } | null) => {
     if (typeof body?.passwordHash !== "string" || !body.passwordHash) {
       return errorResponse(
@@ -811,10 +815,10 @@ export const recoveryKeyHandlers = (
       );
     }
     if (caller !== null && blockedPasswords.has(caller.toLowerCase())) {
-      return errorResponse(403, "Too many wrong password attempts");
+      return errorResponse(403, "Too many attempts with a wrong password", PASSWORD_BLOCKED_TYPE);
     }
     if (caller === null || body.passwordHash !== passwordHashOf(caller)) {
-      return errorResponse(403, "The password is wrong");
+      return errorResponse(403, "The password is wrong", PASSWORD_REFUSED_TYPE);
     }
     return null;
   };
@@ -1136,8 +1140,8 @@ export const recoveryKeyHandlers = (
      * error type; 400 when `fileIds` is missing, holds an id that is no
      * integer or more than 200 different ids (RecoveryKeyManager.MaxWraps),
      * and for a missing or empty `passwordHash`; 403 for blocked attempts and
-     * for another hash than the caller's own, each with its own message (the
-     * error types come with the server's group 3); otherwise the entries of
+     * for another hash than the caller's own, each with its own error type;
+     * otherwise the entries of
      * the recovery key of the named files are deleted, nobody else's, the
      * files that lost one are answered, and one audit event is written.
      */

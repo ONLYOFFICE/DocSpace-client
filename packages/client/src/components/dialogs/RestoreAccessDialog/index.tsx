@@ -67,6 +67,18 @@ import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-compon
 
 type UserKey = { id: string; publicKey: string; fingerprint: string };
 
+const ROOMS_PAGE = 100;
+
+// The rooms listed are those with a file to recover; only an entry of the key makes one returnable.
+async function hasReturnableFiles(userId: string, room?: TRecoveryRoom) {
+  if (room) return room.recoverableFiles > 0;
+  for (let startIndex = 0; ; startIndex += ROOMS_PAGE) {
+    const { rooms } = await getRecoveryRooms(userId, startIndex, ROOMS_PAGE);
+    if (rooms.some((listed) => listed.recoverableFiles > 0)) return true;
+    if (rooms.length < ROOMS_PAGE) return false;
+  }
+}
+
 const RestoreAccessDialog = ({
   visible,
   onClose,
@@ -91,25 +103,30 @@ const RestoreAccessDialog = ({
   const [ended, setEnded] = useState(false);
   const [compared, setCompared] = useState(false);
   const session = useRef<RecoverySession | null>(null);
+  const unmounted = useRef(false);
 
   useEffect(() => {
     if (visible) setCompared(false);
   }, [visible]);
 
+  useEffect(
+    () => () => {
+      unmounted.current = true;
+    },
+    [],
+  );
+
   useEffect(() => {
     let live = true;
-    Promise.all([
-      getRecoveryUserKeys(user.id),
-      room ? { rooms: [room] } : getRecoveryRooms(user.id, 0, 1),
-    ])
-      .then(async ([userKeys, page]) => {
+    Promise.all([getRecoveryUserKeys(user.id), hasReturnableFiles(user.id, room)])
+      .then(async ([userKeys, returnable]) => {
         const active = selectUserKey(userKeys);
         const withFingerprint = active
           ? [{ ...active, fingerprint: await getPublicKeyFingerprint(active.publicKey) }]
           : [];
         if (!live) return;
         setKeys(withFingerprint);
-        setHasFiles(page.rooms.length > 0);
+        setHasFiles(returnable);
       })
       .catch((error) => {
         if (live) toastr.error(error);
@@ -130,6 +147,10 @@ const RestoreAccessDialog = ({
           ? t("Common:RestoreAccessWrongWords")
           : t("Common:InvalidRecoveryPhrase"),
       );
+      return;
+    }
+    if (unmounted.current) {
+      opened.close();
       return;
     }
     session.current = opened;

@@ -34,7 +34,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getUserById } from "@docspace/shared/api/people";
@@ -65,14 +65,27 @@ export const OrganizationKeyRooms = observer(() => {
   const [names, setNames] = useState<Record<string, string>>({});
   const [verifiedOn, setVerifiedOn] = useState<string | undefined>();
 
-  const load = useCallback(async (afterRoomId: number) => {
+  // A reload makes every answer read before it stale, a page of "Show more" included.
+  const generation = useRef(0);
+
+  /** Reads the pages from the first through the one that holds `throughRoomId`. */
+  const load = useCallback(async (afterRoomId: number, throughRoomId = afterRoomId) => {
+    const token = afterRoomId ? generation.current : ++generation.current;
     setIsLoading(true);
     try {
-      const page = await getRecoveryKeyRooms(afterRoomId);
-      setRooms((shown) => [...(afterRoomId && shown ? shown : []), ...page.rooms]);
+      const read: TRecoveryKeyRoom[] = [];
+      let after = afterRoomId;
+      let page;
+      do {
+        page = await getRecoveryKeyRooms(after);
+        read.push(...page.rooms);
+        after = page.rooms[page.rooms.length - 1]?.roomId ?? after;
+      } while (page.hasMore && page.rooms.length > 0 && after < throughRoomId);
+      if (token !== generation.current) return;
+      setRooms((shown) => [...(afterRoomId && shown ? shown : []), ...read]);
       setHasMore(page.hasMore);
       setVerifiedOn(page.verifiedOn);
-      const ownerIds = Array.from(new Set(page.rooms.map((room) => room.ownerId)));
+      const ownerIds = Array.from(new Set(read.map((room) => room.ownerId)));
       ownerIds.forEach((id) => {
         // A removed owner has no profile to read: the row keeps its mark.
         getUserById(id)
@@ -82,15 +95,17 @@ export const OrganizationKeyRooms = observer(() => {
           .catch(() => {});
       });
     } catch (error) {
-      toastr.error(error as Error);
+      if (token === generation.current) toastr.error(error as Error);
     } finally {
-      setIsLoading(false);
+      if (token === generation.current) setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
     void load(0);
   }, [load]);
+
+  const reloadShown = () => load(0, rooms?.[rooms.length - 1]?.roomId ?? 0);
 
   if (!rooms) return null;
 
@@ -163,7 +178,7 @@ export const OrganizationKeyRooms = observer(() => {
         />
       ) : null}
       {rooms.length > 0 ? (
-        <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={() => load(0)} />
+        <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={reloadShown} />
       ) : null}
       {addTo && published ? (
         <AddMemberDialog
@@ -171,7 +186,7 @@ export const OrganizationKeyRooms = observer(() => {
           published={published}
           onClose={() => {
             setAddTo(null);
-            void load(0);
+            void reloadShown();
           }}
         />
       ) : null}
@@ -181,7 +196,7 @@ export const OrganizationKeyRooms = observer(() => {
           published={published}
           onClose={() => {
             setOwnerOf(null);
-            void load(0);
+            void reloadShown();
           }}
         />
       ) : null}

@@ -203,8 +203,15 @@ export const WrapsCheckDialog = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleted, setDeleted] = useState<number | null>(null);
   const session = useRef<RecoverySession | null>(null);
+  const unmounted = useRef(false);
 
-  useEffect(() => () => session.current?.close(), []);
+  useEffect(
+    () => () => {
+      unmounted.current = true;
+      session.current?.close();
+    },
+    [],
+  );
 
   const onWords = async (words: string) => {
     let opened: RecoverySession;
@@ -216,6 +223,10 @@ export const WrapsCheckDialog = ({
           ? t("Common:RestoreAccessWrongWords")
           : t("Common:InvalidRecoveryPhrase"),
       );
+      return;
+    }
+    if (unmounted.current) {
+      opened.close();
       return;
     }
     session.current = opened;
@@ -292,6 +303,11 @@ export const WrapsCheckDialog = ({
               <Text as="p">
                 {t("Common:OrganizationKeyCheckWrapsUnchecked", { count: shown.unchecked })}
               </Text>
+              {!result.complete && !result.stopped ? (
+                <Text as="p" dataTestId="organization_key_wraps_incomplete">
+                  {t("Common:OrganizationKeyCheckWrapsIncomplete")}
+                </Text>
+              ) : null}
               {Array.from(byAuthor).map(([id, count]) => (
                 <Text as="p" key={id} dataTestId="organization_key_wraps_author">
                   {t("Common:OrganizationKeyCheckWrapsAuthor", {

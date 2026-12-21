@@ -1897,6 +1897,7 @@
   "OrganizationKeyCheckWrapsDeleteText": "The stored keys of {{count}} files will be deleted. These files stop being prepared for recovery until a member of their room opens the room and they are prepared again. This cannot be undone.",
   "OrganizationKeyCheckWrapsDeleted": "Stored keys deleted: {{count}}",
   "OrganizationKeyCheckWrapsGood": "Files that can be recovered: {{count}}",
+  "OrganizationKeyCheckWrapsIncomplete": "Some rooms could not be read, so this check is not complete. The time of the last full check is not changed.",
   "OrganizationKeyCheckWrapsInterrupted": "The last check was interrupted. Enter the 24 words to go on from where it stopped.",
   "OrganizationKeyCheckWrapsProgress": "Rooms checked: {{done}} of {{total}}",
   "OrganizationKeyCheckWrapsStop": "Stop check",

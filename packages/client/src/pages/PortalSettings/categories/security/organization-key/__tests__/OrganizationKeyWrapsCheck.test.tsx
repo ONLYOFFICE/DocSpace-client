@@ -303,6 +303,20 @@ describe("The files prepared for recovery are checked from the tab", () => {
       "Common:OrganizationKeyCheckWrapsVerified",
     );
   });
+
+  it("Check that left rooms unread", async () => {
+    await runWith(outcome({ complete: false }));
+
+    expect(screen.getByTestId("organization_key_wraps_incomplete")).toHaveTextContent(
+      "Common:OrganizationKeyCheckWrapsIncomplete",
+    );
+  });
+
+  it("A full check says nothing of unread rooms", async () => {
+    await runWith(outcome());
+
+    expect(screen.queryByTestId("organization_key_wraps_incomplete")).toBeNull();
+  });
 });
 
 describe("The result of the check names the bad entries and who wrote them", () => {
@@ -350,6 +364,27 @@ describe("The result of the check names the bad entries and who wrote them", () 
     view.unmount();
 
     expect(fake.session!.close).toHaveBeenCalled();
+  });
+
+  it("closes a session that opened after the dialog was closed", async () => {
+    const user = userEvent.setup();
+    const close = vi.fn();
+    let open: (session: unknown) => void = () => {};
+    vi.mocked(openRecoverySession).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          open = resolve as (session: unknown) => void;
+        }),
+    );
+    const view = renderDialog();
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+
+    view.unmount();
+    open({ keyId: "rk", isOpen: true, close, onClose: () => () => {} });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(close).toHaveBeenCalled();
+    expect(verifyRecoveryWraps).not.toHaveBeenCalled();
   });
 });
 

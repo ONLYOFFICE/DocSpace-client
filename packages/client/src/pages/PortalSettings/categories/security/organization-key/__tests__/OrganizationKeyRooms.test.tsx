@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -58,6 +58,13 @@ vi.mock("@docspace/shared/api/people", () => ({
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   default: { on: vi.fn(), off: vi.fn(), emit: vi.fn(), socketSubscribers: new Set() },
+}));
+vi.mock("../OrganizationKeyAddMember", () => ({
+  AddMemberDialog: ({ onClose }: { onClose: () => void }) => (
+    <button type="button" onClick={onClose}>
+      close add member
+    </button>
+  ),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), success: vi.fn() },
@@ -232,5 +239,57 @@ describe("Pages of the rooms", () => {
     expect(screen.getAllByTestId("organization_key_room")).toHaveLength(3);
     expect(getRecoveryKeyRooms).toHaveBeenLastCalledWith(9);
     expect(screen.queryByRole("button", { name: "Common:ShowMore" })).toBeNull();
+  });
+
+  it("A closed dialog keeps the pages shown", async () => {
+    const user = userEvent.setup();
+    vi.mocked(getRecoveryKeyRooms)
+      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: false, rooms: [room(12)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: false, rooms: [room(12, { totalFiles: 5 })] });
+    renderTab();
+    await user.click(await screen.findByRole("button", { name: "Common:ShowMore" }));
+    await rowOf("Room 12");
+
+    await user.click(within(await rowOf("Room 4")).getByTestId("organization_key_room_add"));
+    await user.click(screen.getByRole("button", { name: "close add member" }));
+
+    await waitFor(() =>
+      expect(
+        within(screen.getAllByTestId("organization_key_room")[2]).getByTestId(
+          "organization_key_room_files",
+        ),
+      ).toHaveTextContent('"total":5'),
+    );
+    expect(screen.getAllByTestId("organization_key_room")).toHaveLength(3);
+    expect(vi.mocked(getRecoveryKeyRooms).mock.calls.slice(2)).toEqual([[0], [9]]);
+  });
+
+  it("A page read before a reload is not shown after it", async () => {
+    const user = userEvent.setup();
+    let answerMore: (page: unknown) => void = () => {};
+    vi.mocked(getRecoveryKeyRooms)
+      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            answerMore = resolve as (page: unknown) => void;
+          }),
+      )
+      .mockResolvedValueOnce({ total: 2, hasMore: false, rooms: [room(4), room(9)] });
+    renderTab();
+    await user.click(await screen.findByRole("button", { name: "Common:ShowMore" }));
+
+    await user.click(within(await rowOf("Room 4")).getByTestId("organization_key_room_add"));
+    await user.click(screen.getByRole("button", { name: "close add member" }));
+    await waitFor(() => expect(getRecoveryKeyRooms).toHaveBeenCalledTimes(3));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Common:ShowMore" })).toBeNull(),
+    );
+    answerMore({ total: 3, hasMore: false, rooms: [room(12)] });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(screen.getAllByTestId("organization_key_room")).toHaveLength(2);
   });
 });

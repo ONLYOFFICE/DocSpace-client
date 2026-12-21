@@ -283,6 +283,10 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **WHEN** the portal has no private room
 - **THEN** Common:OrganizationKeyRoomsEmpty is shown
 
+#### Scenario: Dialog of a room closed
+- **WHEN** the administrator closes a dialog of a room after more pages were shown
+- **THEN** the rooms shown before stay shown with their counts read again, and a page asked for before is not added after them
+
 ### Requirement: A recovery administrator adds a member to a private room from the tab
 The system SHALL offer on each room that is not archived the action Common:OrganizationKeyRoomAddMember: a person chosen among the active users who are no guests, a role the room offers the type of that person, and a confirmation whose text Common:OrganizationKeyRoomAddMemberText says that the acting owner of the room gets an email and that the history of the room gets an entry. A refusal of the server SHALL be shown and SHALL add nobody.
 
@@ -390,6 +394,10 @@ The system SHALL offer to the portal owner and to recovery administrators of a p
 #### Scenario: Full check ended
 - **WHEN** a check read every room
 - **THEN** the tab shows the new time of the last full check
+
+#### Scenario: Check that left rooms unread
+- **WHEN** a check ended without reading every room
+- **THEN** Common:OrganizationKeyCheckWrapsIncomplete is shown with the result, and the time of the last full check is unchanged
 
 ### Requirement: The result of the check names the bad entries and who wrote them
 The system SHALL show at the end of a check the number of entries that open (Common:OrganizationKeyCheckWrapsGood), of entries that do not (Common:OrganizationKeyCheckWrapsBad), of files that could not be checked (Common:OrganizationKeyCheckWrapsUnchecked), and, for the bad ones, each user who wrote them with a count (Common:OrganizationKeyCheckWrapsAuthor). It SHALL show no name of a file.

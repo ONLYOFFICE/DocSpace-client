@@ -205,6 +205,30 @@ describe("The recovery dialog shows the fingerprint of the user's active key bef
     expect(await screen.findByText("Common:RestoreAccessNothing")).toBeInTheDocument();
     expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
   });
+
+  it("Nothing to return: rooms listed with no entry of the key", async () => {
+    vi.mocked(getRecoveryRooms)
+      .mockResolvedValueOnce({
+        rooms: Array.from({ length: 100 }, (_, i) => ({ ...room(0), roomId: i + 1, recoverableFiles: 0 })),
+      })
+      .mockResolvedValueOnce({ rooms: [{ ...room(0), roomId: 101, recoverableFiles: 0 }] });
+    renderDialog();
+
+    expect(await screen.findByText("Common:RestoreAccessNothing")).toBeInTheDocument();
+    expect(getRecoveryRooms).toHaveBeenLastCalledWith(user.id, 100, 100);
+  });
+
+  it("A room on a later page with an entry of the key is something to return", async () => {
+    vi.mocked(getRecoveryRooms)
+      .mockResolvedValueOnce({
+        rooms: Array.from({ length: 100 }, (_, i) => ({ ...room(0), roomId: i + 1, recoverableFiles: 0 })),
+      })
+      .mockResolvedValueOnce({ rooms: [{ ...room(0), roomId: 101 }] });
+    renderDialog();
+
+    expect(await screen.findByTestId("restore_access_key")).toBeInTheDocument();
+    expect(screen.queryByText("Common:RestoreAccessNothing")).toBeNull();
+  });
 });
 
 describe("The words of the organization key are typed once per recovery", () => {
@@ -288,5 +312,26 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     view.unmount();
 
     expect(session.close).toHaveBeenCalled();
+  });
+
+  it("closes a session that opened after the dialog was closed", async () => {
+    const actor = userEvent.setup();
+    let open: (opened: RecoverySession) => void = () => {};
+    vi.mocked(openRecoverySession).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          open = resolve;
+        }),
+    );
+    const view = renderDialog();
+    await tickAndContinue(actor);
+    await actor.click(screen.getByRole("button", { name: "submit words" }));
+
+    view.unmount();
+    open(session);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(session.close).toHaveBeenCalled();
+    expect(restoreUserAccess).not.toHaveBeenCalled();
   });
 });

@@ -251,7 +251,7 @@ const reportsOf = (requests: string[]) =>
   requests.filter((r) => r.includes("/recoveryKey/missing"));
 
 const coverageDialog = (page: Page) =>
-  page.getByRole("dialog", { name: "Allow recovery of your existing files?" });
+  page.getByRole("dialog", { name: "Allow recovery of your files?" });
 
 test.describe("Recovery key of the organization in the client", () => {
   test.beforeEach(({ mockRequest }) => {

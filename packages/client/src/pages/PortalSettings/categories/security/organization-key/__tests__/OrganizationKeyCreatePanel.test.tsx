@@ -110,7 +110,7 @@ const toPasswordStep = async (
 };
 
 const typePassword = async (user: ReturnType<typeof userEvent.setup>, password: string) => {
-  await user.type(screen.getByTestId("organization_key_password"), password);
+  await user.type(screen.getByLabelText("Common:Password"), password);
   await user.click(screen.getByRole("button", { name: "Common:OrganizationKeyRegister" }));
 };
 
@@ -221,7 +221,7 @@ describe("The organization key is created in three steps with the owner's passwo
     await typePassword(user, "secret");
 
     await screen.findByText("Common:OrganizationKeyPasswordWrong");
-    expect(screen.getByTestId("organization_key_password")).toHaveValue("");
+    expect(screen.getByLabelText("Common:Password")).toHaveValue("");
     for (const [, value] of setItem.mock.calls) {
       expect(value).not.toContain("secret");
     }

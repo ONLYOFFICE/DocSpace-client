@@ -363,7 +363,7 @@ describe("File keys are handed to the added member with a compared fingerprint a
     );
 
     expect(screen.getByTestId("restore_access_progress")).toBeInTheDocument();
-    const end = await screen.findByText(/Common:OrganizationKeyRoomHandOutDone/);
+    const end = await screen.findByTestId("restore_access_end");
     expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutDone {"count":2}');
     expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutLeft {"count":1}');
     expect(session.close).toHaveBeenCalled();

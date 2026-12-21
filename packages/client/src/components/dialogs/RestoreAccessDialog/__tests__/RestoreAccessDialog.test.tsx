@@ -288,7 +288,7 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     await act(async () => finish());
 
     expect(screen.queryByTestId("restore_access_key_in_memory")).not.toBeInTheDocument();
-    expect(screen.getByText(/Common:RestoreAccessDone/)).toHaveTextContent(
+    expect(screen.getByTestId("restore_access_end")).toHaveTextContent(
       "Common:RestoreAccessLeft",
     );
     expect(session.isOpen).toBe(false);

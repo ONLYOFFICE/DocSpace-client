@@ -34,7 +34,7 @@
  */
 
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -52,20 +52,22 @@ import {
 import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
 import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
 import { useStores } from "SRC_DIR/store/useStore";
 
+import phraseStyles from "@docspace/shared/dialogs/key-generation/RecoveryPhraseDisplayModal.module.scss";
+
 import styles from "./OrganizationKey.module.scss";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 type Step = "words" | "confirm" | "password";
+const STEPS: Step[] = ["words", "confirm", "password"];
 
 // Spec: private-rooms/key-management, "The organization key is created in three steps with the owner's password"
 export const OrganizationKeyCreatePanel = ({
@@ -80,6 +82,7 @@ export const OrganizationKeyCreatePanel = ({
   const draft = useRef<RecoveryKeyDraft | null>(null);
   const [words, setWords] = useState<string[]>([]);
   const [step, setStep] = useState<Step>("words");
+  const passwordId = useId();
   const [typed, setTyped] = useState<string[]>([]);
   const [typedWrong, setTypedWrong] = useState(false);
   const [password, setPassword] = useState("");
@@ -147,23 +150,37 @@ export const OrganizationKeyCreatePanel = ({
     <ModalDialog
       visible
       onClose={onClose}
-      displayType={ModalDialogType.modal}
+      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
       dataTestId="organization_key_create_panel"
     >
       <ModalDialog.Header>
-        {mode === "create"
-          ? t("Common:OrganizationKeyCreate")
-          : t("Common:OrganizationKeyReplace")}
+        {step === "words"
+          ? t("Common:OrganizationKeyWordsTitle")
+          : step === "confirm"
+            ? t("Common:OrganizationKeyConfirmTitle")
+            : t("Common:OrganizationKeyPasswordTitle")}
       </ModalDialog.Header>
       <ModalDialog.Body>
+        <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
+          {mode === "create"
+            ? t("Common:OrganizationKeyCreate")
+            : t("Common:OrganizationKeyReplace")}
+          {" \u00b7 "}
+          {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
+        </Text>
         {step === "words" ? (
-          <div className={styles.container}>
-            <Text fontWeight={600}>{t("Common:OrganizationKeyWordsTitle")}</Text>
+          <div className={styles.dialogBody}>
             <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
-            <ol className={styles.words} data-testid="organization_key_words">
+            <ol
+              dir="ltr"
+              className={phraseStyles.phraseBox}
+              data-testid="organization_key_words"
+            >
               {words.map((word, index) => (
-                <li key={index}>{word}</li>
+                <li key={index} className={phraseStyles.phraseWord}>
+                  {word}
+                </li>
               ))}
             </ol>
             {current ? (
@@ -177,8 +194,7 @@ export const OrganizationKeyCreatePanel = ({
             ) : null}
           </div>
         ) : step === "confirm" ? (
-          <div className={styles.container}>
-            <Text fontWeight={600}>{t("Common:OrganizationKeyConfirmTitle")}</Text>
+          <div className={styles.dialogBody}>
             <Text as="p">
               {t("Common:OrganizationKeyConfirmText", {
                 positions: positions.map((p) => p + 1).join(", "),
@@ -188,7 +204,7 @@ export const OrganizationKeyCreatePanel = ({
               <FieldContainer
                 key={position}
                 labelVisible
-                labelText={`${position + 1}`}
+                labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
                 isVertical
                 hasError={typedWrong}
               >
@@ -207,12 +223,12 @@ export const OrganizationKeyCreatePanel = ({
             ))}
           </div>
         ) : (
-          <div className={styles.container}>
-            <Text fontWeight={600}>{t("Common:OrganizationKeyPasswordTitle")}</Text>
+          <div className={styles.dialogBody}>
             <Text as="p">{t("Common:OrganizationKeyPasswordText")}</Text>
             <FieldContainer
               labelVisible
               labelText={t("Common:Password")}
+              labelFor={passwordId}
               isVertical
               hasError={passwordRefused}
               errorMessage={
@@ -221,13 +237,16 @@ export const OrganizationKeyCreatePanel = ({
                   : t("Common:OrganizationKeyPasswordWrong")
               }
             >
-              <TextInput
-                type={InputType.password}
-                value={password}
+              <PasswordInput
+                id={passwordId}
+                simpleView
+                isDisableTooltip
+                scale
+                inputValue={password}
                 hasError={passwordRefused}
                 isDisabled={isLoading}
                 testId="organization_key_password"
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(_event, value) => setPassword(value ?? "")}
               />
             </FieldContainer>
           </div>
@@ -238,6 +257,7 @@ export const OrganizationKeyCreatePanel = ({
           <Button
             primary
             size={ButtonSize.normal}
+            scale
             label={t("Common:Next")}
             isDisabled={!current}
             testId="organization_key_words_next"
@@ -246,23 +266,26 @@ export const OrganizationKeyCreatePanel = ({
         ) : step === "confirm" ? (
           <>
             <Button
-              size={ButtonSize.normal}
-              label={t("Common:Back")}
-              testId="organization_key_confirm_back"
-              onClick={() => setStep("words")}
-            />
-            <Button
               primary
               size={ButtonSize.normal}
+              scale
               label={t("Common:Next")}
               testId="organization_key_confirm_next"
               onClick={onConfirm}
+            />
+            <Button
+              size={ButtonSize.normal}
+              scale
+              label={t("Common:Back")}
+              testId="organization_key_confirm_back"
+              onClick={() => setStep("words")}
             />
           </>
         ) : (
           <Button
             primary
             size={ButtonSize.normal}
+            scale
             label={t("Common:OrganizationKeyRegister")}
             isDisabled={!password}
             isLoading={isLoading}
@@ -270,6 +293,13 @@ export const OrganizationKeyCreatePanel = ({
             onClick={onRegister}
           />
         )}
+        <Button
+          size={ButtonSize.normal}
+          scale
+          label={t("Common:CancelButton")}
+          testId="organization_key_cancel"
+          onClick={onClose}
+        />
       </ModalDialog.Footer>
     </ModalDialog>
   );

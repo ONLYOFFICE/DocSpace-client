@@ -121,14 +121,28 @@
   min-width: 0;
 }
 
-.words {
-  margin: 0;
-  padding-inline-start: 24px;
-  columns: 3;
-  font-family: "Roboto Mono", monospace;
-  user-select: all;
-}
-
 .warning {
   color: var(--status-warning);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-service-color);
+  margin-top: 8px;
+
+  & > * {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-service-color);
+  }
+}
+
+.error {
+  color: var(--color-error);
 }

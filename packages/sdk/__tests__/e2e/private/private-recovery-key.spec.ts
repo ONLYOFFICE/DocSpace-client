@@ -88,7 +88,7 @@ const SECOND_FILE_ID = 8202;
 // The client's notice, coverage dialog and change dialog; the SDK's second
 // wordings of its texts do name the recovery key.
 const NOTICE = /Your organization uses a recovery key for encrypted rooms/;
-const CLIENT_DIALOGS = /Allow recovery of your existing files\?|Recovery key changed/;
+const CLIENT_DIALOGS = /Allow recovery of your files\?|Recovery key changed/;
 
 const OWNER_ROOM_SECURITY = {
   Read: true,

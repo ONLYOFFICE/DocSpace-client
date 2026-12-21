@@ -43,11 +43,9 @@ import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/
 import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { getAccessOptions, type AccessOptionType } from "@docspace/shared/utils/getAccessOptions";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { ComboBox } from "@onlyoffice/apps-ui-kit/components/combobox";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -55,6 +53,8 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog";
 
 import { ActivePeopleSelector } from "./OrganizationKeyCommon";
+import styles from "./OrganizationKey.module.scss";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 export const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
 
@@ -174,30 +174,39 @@ export const AddMemberDialog = ({
   const selected = roles.find((role) => role.access === access) ?? roles[0];
 
   return (
-    <ModalDialog visible onClose={onClose} displayType={ModalDialogType.modal} autoMaxHeight>
+    <ModalDialog visible onClose={onClose} displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE} autoMaxHeight>
       <ModalDialog.Header>{t("Common:OrganizationKeyRoomAddMember")}</ModalDialog.Header>
       <ModalDialog.Body>
-        <Text as="p" dataTestId="organization_key_room_add_text">
-          {t("Common:OrganizationKeyRoomAddMemberText", {
-            userName: person.displayName,
-            roomTitle: room.title,
-          })}
-        </Text>
-        <ComboBox
-          options={roles.map((role) => ({ key: role.access, label: role.label }))}
-          selectedOption={{ key: selected.access, label: selected.label }}
-          onSelect={(option) => setAccess(Number(option.key) as ShareAccessRights)}
-          scaled
-          scaledOptions
-          displayArrow
-          displaySelectedOption
-          dataTestId="organization_key_room_add_role"
-        />
-        {isRefused ? (
-          <Text as="p" role="alert" dataTestId="organization_key_room_add_refused">
-            {t("Common:OrganizationKeyRoomAddMemberRefused", { userName: person.displayName })}
+        <div className={styles.dialogBody}>
+          <Text as="p" dataTestId="organization_key_room_add_text">
+            {t("Common:OrganizationKeyRoomAddMemberText", {
+              userName: person.displayName,
+              roomTitle: room.title,
+            })}
           </Text>
-        ) : null}
+          <FieldContainer labelVisible labelText={t("Common:Role")} isVertical>
+            <ComboBox
+              options={roles.map((role) => ({ key: role.access, label: role.label }))}
+              selectedOption={{ key: selected.access, label: selected.label }}
+              onSelect={(option) => setAccess(Number(option.key) as ShareAccessRights)}
+              scaled
+              scaledOptions
+              displayArrow
+              displaySelectedOption
+              dataTestId="organization_key_room_add_role"
+            />
+          </FieldContainer>
+          {isRefused ? (
+            <Text
+              as="p"
+              role="alert"
+              className={styles.error}
+              dataTestId="organization_key_room_add_refused"
+            >
+              {t("Common:OrganizationKeyRoomAddMemberRefused", { userName: person.displayName })}
+            </Text>
+          ) : null}
+        </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
         <Button

@@ -99,18 +99,18 @@ const OrganizationFileTrustDialog = ({
       <ModalDialog.Footer>
         <Button
           scale
-          onClick={onRefuse}
-          size={ButtonSize.normal}
-          label={t("Common:KeyChangedRefuse")}
-          isDisabled={isLoading}
-        />
-        <Button
-          scale
           primary
           onClick={onAccept}
           size={ButtonSize.normal}
           label={t("Common:RecoveryKeyIssuedFileAccept")}
           isLoading={isLoading}
+        />
+        <Button
+          scale
+          onClick={onRefuse}
+          size={ButtonSize.normal}
+          label={t("Common:KeyChangedRefuse")}
+          isDisabled={isLoading}
         />
       </ModalDialog.Footer>
     </ModalDialog>

@@ -43,15 +43,12 @@ import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Avatar, AvatarRole, AvatarSize } from "@onlyoffice/apps-ui-kit/components/avatar";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import { RectangleSkeleton } from "@onlyoffice/apps-ui-kit/components/rectangle";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
+import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
 import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
@@ -59,6 +56,7 @@ import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/Peop
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 /** A person on the tab: avatar, name and a secondary line; a placeholder while the profile loads. */
 export const PersonCell = ({
@@ -190,7 +188,7 @@ export const CallerPasswordDialog = ({
     <ModalDialog
       visible
       onClose={onClose}
-      displayType={ModalDialogType.modal}
+      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
       aria-labelledby={titleId}
       dataTestId={testIds.dialog}
@@ -199,7 +197,7 @@ export const CallerPasswordDialog = ({
         <span id={titleId}>{title}</span>
       </ModalDialog.Header>
       <ModalDialog.Body>
-        <div className={styles.container}>
+        <div className={styles.dialogBody}>
           <Text as="p">{text}</Text>
           <FieldContainer
             labelVisible
@@ -213,15 +211,17 @@ export const CallerPasswordDialog = ({
                 : t("Common:OrganizationKeyPasswordRefused")
             }
           >
-            <TextInput
+            <PasswordInput
               id={fieldId}
-              type={InputType.password}
-              value={password}
+              simpleView
+              isDisableTooltip
+              scale
+              inputValue={password}
               hasError={refused}
               isDisabled={isLoading}
               isAutoFocussed
               testId={testIds.field}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(_event, value) => setPassword(value ?? "")}
               onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -237,6 +237,7 @@ export const CallerPasswordDialog = ({
           primary
           size={ButtonSize.normal}
           label={submitLabel}
+          scale
           isDisabled={!password}
           isLoading={isLoading}
           testId={testIds.submit}
@@ -245,6 +246,7 @@ export const CallerPasswordDialog = ({
         <Button
           size={ButtonSize.normal}
           label={t("Common:CancelButton")}
+          scale
           testId={testIds.cancel}
           onClick={onClose}
         />

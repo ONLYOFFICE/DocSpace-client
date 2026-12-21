@@ -178,7 +178,7 @@ const passPanel = async (
   }
   await panel.getByTestId("organization_key_confirm_next").click();
 
-  await panel.getByTestId("organization_key_password").fill(password);
+  await panel.getByTestId("organization_key_password").locator("input").fill(password);
   await panel.getByTestId("organization_key_register").click();
   await expect(panel).toBeHidden();
   return words;
@@ -187,7 +187,7 @@ const passPanel = async (
 /** Answers the password dialog of a change of the list. */
 const confirmListChange = async (page: Page, password: string) => {
   const dialog = page.getByTestId("organization_key_admins_password_dialog");
-  await dialog.getByTestId("organization_key_admins_password").fill(password);
+  await dialog.getByTestId("organization_key_admins_password").locator("input").fill(password);
   await dialog.getByTestId("organization_key_admins_password_save").click();
   await expect(page.getByTestId("organization_key_admins_password")).toHaveCount(0);
 };

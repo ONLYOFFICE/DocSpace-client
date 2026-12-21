@@ -55,10 +55,7 @@ import {
   type VerifyResult,
 } from "@docspace/shared/services/private-room/recovery-key-verify";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
@@ -67,6 +64,7 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 import { CallerPasswordDialog } from "./OrganizationKeyCommon";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 // Spec: private-rooms/key-management, "Bad entries are deleted from the tab only after a separate confirmation"
 const DeleteBadDialog = ({
@@ -200,60 +198,63 @@ export const WrapsCheckDialog = ({
       <ModalDialog
         visible
         onClose={onClose}
-        displayType={ModalDialogType.modal}
+        displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
         dataTestId="organization_key_wraps_check_dialog"
       >
         <ModalDialog.Header>{t("Common:OrganizationKeyCheckWraps")}</ModalDialog.Header>
         <ModalDialog.Body>
-          {progress ? (
-            <Text as="p" dataTestId="organization_key_wraps_progress">
-              {t("Common:OrganizationKeyCheckWrapsProgress", {
-                done: progress.roomsDone,
-                total: progress.roomsTotal,
-              })}
-            </Text>
-          ) : null}
-          {inMemory ? (
-            <Text as="p" role="status" dataTestId="organization_key_wraps_key_in_memory">
-              {t("Common:RestoreAccessKeyInMemory")}
-            </Text>
-          ) : null}
-          {result && shown ? (
-            <div data-testid="organization_key_wraps_result">
-              <Text as="p">{t("Common:OrganizationKeyCheckWrapsGood", { count: shown.good })}</Text>
-              <Text as="p">
-                {t("Common:OrganizationKeyCheckWrapsBad", { count: shown.bad.length })}
+          <div className={styles.dialogBody}>
+            {progress ? (
+              <Text as="p" dataTestId="organization_key_wraps_progress">
+                {t("Common:OrganizationKeyCheckWrapsProgress", {
+                  done: progress.roomsDone,
+                  total: progress.roomsTotal,
+                })}
               </Text>
-              <Text as="p">
-                {t("Common:OrganizationKeyCheckWrapsUnchecked", { count: shown.unchecked })}
+            ) : null}
+            {inMemory ? (
+              <Text as="p" role="status" dataTestId="organization_key_wraps_key_in_memory">
+                {t("Common:RestoreAccessKeyInMemory")}
               </Text>
-              {!result.complete && !result.stopped ? (
-                <Text as="p" dataTestId="organization_key_wraps_incomplete">
-                  {t("Common:OrganizationKeyCheckWrapsIncomplete")}
+            ) : null}
+            {result && shown ? (
+              <div className={styles.summary} data-testid="organization_key_wraps_result">
+                <Text>{t("Common:OrganizationKeyCheckWrapsGood", { count: shown.good })}</Text>
+                <Text className={shown.bad.length ? styles.warning : undefined}>
+                  {t("Common:OrganizationKeyCheckWrapsBad", { count: shown.bad.length })}
                 </Text>
-              ) : null}
-              {Array.from(byAuthor).map(([id, count]) => (
-                <Text as="p" key={id} dataTestId="organization_key_wraps_author">
-                  {t("Common:OrganizationKeyCheckWrapsAuthor", {
-                    userName: authors[id] ?? id,
-                    count,
-                  })}
+                <Text>
+                  {t("Common:OrganizationKeyCheckWrapsUnchecked", { count: shown.unchecked })}
                 </Text>
-              ))}
-              {deleted !== null ? (
-                <Text as="p" role="status" dataTestId="organization_key_wraps_deleted">
-                  {t("Common:OrganizationKeyCheckWrapsDeleted", { count: deleted })}
-                </Text>
-              ) : null}
-            </div>
-          ) : null}
+                {!result.complete && !result.stopped ? (
+                  <Text as="p" dataTestId="organization_key_wraps_incomplete">
+                    {t("Common:OrganizationKeyCheckWrapsIncomplete")}
+                  </Text>
+                ) : null}
+                {Array.from(byAuthor).map(([id, count]) => (
+                  <Text as="p" key={id} dataTestId="organization_key_wraps_author">
+                    {t("Common:OrganizationKeyCheckWrapsAuthor", {
+                      userName: authors[id] ?? t("Common:Unknown"),
+                      count,
+                    })}
+                  </Text>
+                ))}
+                {deleted !== null ? (
+                  <Text as="p" role="status" dataTestId="organization_key_wraps_deleted">
+                    {t("Common:OrganizationKeyCheckWrapsDeleted", { count: deleted })}
+                  </Text>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </ModalDialog.Body>
         <ModalDialog.Footer>
           {canDelete ? (
             <Button
               primary
               size={ButtonSize.normal}
+              scale
               label={t("Common:OrganizationKeyCheckWrapsDelete")}
               testId="organization_key_wraps_delete"
               onClick={() => setIsDeleting(true)}
@@ -262,6 +263,7 @@ export const WrapsCheckDialog = ({
           {inMemory ? (
             <Button
               size={ButtonSize.normal}
+              scale
               label={t("Common:OrganizationKeyCheckWrapsStop")}
               testId="organization_key_wraps_stop"
               onClick={() => session.current?.close()}
@@ -269,6 +271,7 @@ export const WrapsCheckDialog = ({
           ) : (
             <Button
               size={ButtonSize.normal}
+              scale
               label={t("Common:CloseButton")}
               testId="organization_key_wraps_close"
               onClick={onClose}

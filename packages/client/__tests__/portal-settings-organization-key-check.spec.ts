@@ -197,7 +197,7 @@ const checkDialog = (page: Page) => page.getByTestId("organization_key_wraps_che
 const startCheck = async (page: Page) => {
   await page.getByTestId("organization_key_wraps_check").click();
   // The closed dialog of the check of the secret keeps its own field in the page.
-  const words = page.getByRole("dialog", { name: "Check the files prepared for recovery" });
+  const words = page.getByRole("dialog", { name: "Check prepared files" });
   await words.locator("#recoveryPhraseInput").fill(KEY_WORDS);
   await words.getByRole("button", { name: "Continue" }).click();
 };
@@ -262,12 +262,12 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     expect(covered(portal)).toEqual([701, 702, 703, 801, 802]);
 
     await checkDialog(page).getByTestId("organization_key_wraps_delete").click();
-    await deleteDialog(page).getByTestId("organization_key_wraps_delete_password").fill("wrong-password");
+    await deleteDialog(page).getByTestId("organization_key_wraps_delete_password").locator("input").fill("wrong-password");
     await deleteDialog(page).getByTestId("organization_key_wraps_delete_confirm").click();
     await expect(deleteDialog(page)).toContainText("The password was not accepted");
     expect(covered(portal)).toEqual([701, 702, 703, 801, 802]);
 
-    await deleteDialog(page).getByTestId("organization_key_wraps_delete_password").fill(PASSWORD);
+    await deleteDialog(page).getByTestId("organization_key_wraps_delete_password").locator("input").fill(PASSWORD);
     await deleteDialog(page).getByTestId("organization_key_wraps_delete_confirm").click();
     await expect(checkDialog(page).getByTestId("organization_key_wraps_deleted")).toHaveText(
       "Stored keys deleted: 2",

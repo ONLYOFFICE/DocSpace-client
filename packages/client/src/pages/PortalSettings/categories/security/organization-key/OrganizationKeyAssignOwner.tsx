@@ -42,10 +42,7 @@ import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
@@ -55,6 +52,8 @@ import {
   PersonSelector,
   type TPerson,
 } from "./OrganizationKeyAddMember";
+import styles from "./OrganizationKey.module.scss";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 type TRefusal = "notMember" | "noKey" | "needsKeys";
 
@@ -125,40 +124,49 @@ export const AssignOwnerDialog = ({
   };
 
   return (
-    <ModalDialog visible onClose={onClose} displayType={ModalDialogType.modal} autoMaxHeight>
+    <ModalDialog visible onClose={onClose} displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE} autoMaxHeight>
       <ModalDialog.Header>{t("Common:OrganizationKeyRoomAssignOwner")}</ModalDialog.Header>
       <ModalDialog.Body>
-        <Text as="p" dataTestId="organization_key_room_owner_text">
-          {t("Common:OrganizationKeyRoomAssignOwnerText", {
-            userName: person.displayName,
-            roomTitle: room.title,
-          })}
-        </Text>
-        {refusal ? (
-          <Text as="p" role="alert" dataTestId="organization_key_room_owner_refused">
-            {refusalText[refusal]}
+        <div className={styles.dialogBody}>
+          <Text as="p" dataTestId="organization_key_room_owner_text">
+            {t("Common:OrganizationKeyRoomAssignOwnerText", {
+              userName: person.displayName,
+              roomTitle: room.title,
+            })}
           </Text>
-        ) : null}
+          {refusal ? (
+            <Text
+              as="p"
+              role="alert"
+              className={styles.error}
+              dataTestId="organization_key_room_owner_refused"
+            >
+              {refusalText[refusal]}
+            </Text>
+          ) : null}
+        </div>
+      </ModalDialog.Body>
+      <ModalDialog.Footer>
         {refusal === "notMember" || refusal === "needsKeys" ? (
           <Button
-            size={ButtonSize.small}
             label={t("Common:OrganizationKeyRoomAddMember")}
-            scale={false}
+            size={ButtonSize.normal}
+            scale
+            primary
             testId="organization_key_room_owner_add"
             onClick={() => setIsAdding(true)}
           />
-        ) : null}
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        <Button
-          label={t("Common:OrganizationKeyRoomAssignOwner")}
-          size={ButtonSize.normal}
-          scale
-          primary
-          isLoading={isSending}
-          testId="organization_key_room_owner_confirm"
-          onClick={onConfirm}
-        />
+        ) : (
+          <Button
+            label={t("Common:OrganizationKeyRoomAssignOwner")}
+            size={ButtonSize.normal}
+            scale
+            primary
+            isLoading={isSending}
+            testId="organization_key_room_owner_confirm"
+            onClick={onConfirm}
+          />
+        )}
         <Button
           label={t("Common:CancelButton")}
           size={ButtonSize.normal}

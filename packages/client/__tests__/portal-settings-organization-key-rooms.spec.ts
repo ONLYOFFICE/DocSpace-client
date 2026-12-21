@@ -313,7 +313,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await choose(page, "Bob Brown");
     const confirmation = page.getByRole("dialog").filter({ hasText: "Add a member" });
     await expect(page.getByTestId("organization_key_room_add_text")).toContainText(
-      `Bob Brown will be added to the room Room ${ROOM_A}.`,
+      `Bob Brown joins the room Room ${ROOM_A}.`,
     );
     await expectScreenshot(page, ["desktop", "organization-key", "rooms-add-member.png"]);
     await confirmation.getByTestId("organization_key_room_add_confirm").click();

@@ -901,11 +901,9 @@ Paths are under `packages/client/src/` unless they start with `packages/`.
   primary first. A refusal is error text (`info-error-text` style, or the
   `errorMessage` of its `FieldContainer`), never plain body text. A password
   is typed into `PasswordInput`, as `PasswordEntryDialog` does.
-- **Fingerprint.** One rendering everywhere: groups of eight in Roboto Mono
-  12px (`.monoValue` of `keys-management/KeysManagement.module.scss`), the
-  label above in the description colour. `FingerprintGroups` moves to
-  `packages/shared` with that class and replaces `formatFingerprint` in the
-  dialogs; the restore-access dialog gets the same.
+- **Fingerprint.** In Roboto Mono 12px (`.monoValue` of
+  `keys-management/KeysManagement.module.scss`), the label above in the
+  description colour; the restore-access dialog gets the same.
 - **People** are shown as a 32px `Avatar` with the name 14px/600 and a
   secondary line 12px, as `ByokKeyCard` and the ApiKeys author cell show
   them; while a name loads, a `RectangleSkeleton` stands in its place, never
@@ -955,51 +953,60 @@ fingerprint, the person card. `.adminList` stops serving the rooms.
 
 | Dialog | Change |
 |---|---|
-| Password of the caller (`OrganizationKeyCommon.tsx`) | `PasswordInput`; the body loses the tab's `.container`; footer `scale`; title "Confirm with password" |
-| Create or replace key (`OrganizationKeyCreatePanel.tsx`) | One title per step in the header, no bold sub-title in the body; "Step N of 3" as the first line of the body; the words in the grid of `RecoveryPhraseContent` (`phraseBox`, four columns) instead of `.words`; the fields of the confirmation labelled "Word 3"; Cancel on every step; footer primary first, `scale` |
-| Check of the prepared files (`OrganizationKeyWrapsCheck.tsx`) | Result as a summary of label and value rows (rooms checked, can be recovered, do not open, not checked), as `StorageSpaceUsed.js` lists its values; one row per author by name, "Unknown user" when the name cannot be read; footer `scale` |
-| Delete keys that do not open | As the password dialog |
-| Add a member (`OrganizationKeyAddMember.tsx`) | The role `ComboBox` inside a `FieldContainer` labelled "Role"; refusal as error text; the description shortened to the user, the room and the email to the owner |
-| Assign an owner (`OrganizationKeyAssignOwner.tsx`) | The "Add a member" button leaves the body: the refusal text links to it; refusal as error text |
-| Restore access (`dialogs/RestoreAccessDialog`) | Fingerprint in mono; progress, done and left on lines of their own |
-| Words (`packages/shared/dialogs/key-recovery/RecoveryPhraseInputModal.tsx`) | The hints its callers pass are at most two lines (see the texts below) |
-| Words shown once (`packages/shared/dialogs/key-generation/RecoveryPhraseContent.tsx`) | Download, Print and Copy as three small buttons of one kind |
-| Key changed, coverage, file trust (`packages/shared/dialogs/key-change-dialog`, `recovery-key-coverage`, `organization-file-trust`) | Primary first in the footer; the known and the new fingerprint as two label and value rows, the dates on lines of their own instead of joined by " \| "; the accept button "Trust key" in all three; the file-trust dialog keeps its own module scss instead of importing the coverage one |
+| Password of the caller (`OrganizationKeyCommon.tsx`) | `PasswordInput` (`simpleView`); a body of its own instead of the tab's `.container`; footer `scale` |
+| Create or replace key (`OrganizationKeyCreatePanel.tsx`) | The title of the step in the header, no bold sub-title in the body; "Create organization key · Step N of 3" (`KeySetupStep`) as the first line of the body; the words in the grid of `RecoveryPhraseContent` (`phraseBox`, four columns); the fields of the confirmation labelled "Word 3" (`OrganizationKeyConfirmWord`); `PasswordInput`; Cancel on every step; footer primary first, `scale` |
+| Check of the prepared files (`OrganizationKeyWrapsCheck.tsx`) | The counts as a summary with a line between rows, the count of keys that do not open in the warning colour when it is not zero; an author whose name cannot be read is "Unknown", never the id; footer `scale` |
+| Add a member (`OrganizationKeyAddMember.tsx`) | The role `ComboBox` inside a `FieldContainer` labelled `Common:Role`; refusal in the error colour |
+| Assign an owner (`OrganizationKeyAssignOwner.tsx`) | The "Add a member" button leaves the body: after a refusal it takes the place of the primary button of the footer; refusal in the error colour |
+| Restore access (`dialogs/RestoreAccessDialog`) | Fingerprint in mono (`.monoValue`); the counts handed over and left on lines of their own |
+| Key changed, coverage, file trust (`packages/shared/dialogs/key-change-dialog/RecoveryKeyChangeDialog.tsx`, `recovery-key-coverage`, `organization-file-trust`) | Primary first in the footer; the first and last time a key was seen on lines of their own instead of joined by " \| " |
+
+Every dialog of the key opens with `KEY_DIALOG_DISPLAY_TYPE`: a modal on
+desktop and tablet, an aside on a phone.
+
+Left as they are, since they also serve the personal key and their
+screenshots lie outside the recovery key: `KeyChangeDialog` (its refusal
+stays first), `RecoveryPhraseContent` (Download as a button, Print and Copy
+as links) and the fingerprint helper of the shared dialogs
+(`formatFingerprint`, already in mono). The accept buttons keep their own
+words: "Trust new key" for a changed key and "Trust key" for a key that
+issued a file name two different decisions.
 
 ### Blocks outside the tab (task 9.4)
 
-- `pages/Home/Section/Body/PrivateRoomRecoveryKeyBlock.tsx` and
-  `PrivateRoomReplacedKeyNotice.tsx`: one scale, title 16px/700 and text
-  13px, both with the padlock icon.
-- `pages/Home/Section/Header/sub-components/PrivateSectionNote.tsx`: a note
-  of at most 60 characters in the header, the full text in its tooltip.
-- `pages/Profile/.../keys-management/RecoveryKeyBlock.tsx`: "Review key" is a
-  small primary button, as on the room page, instead of a link.
+- `pages/Home/Section/Body/PrivateRoomRecoveryKeyBlock.tsx` keeps the scale
+  of `PrivateRoomLockedBlock`, its sibling with an icon and a button (title
+  13px/600, text 12px). `PrivateRoomReplacedKeyNotice.tsx` is not changed:
+  it serves a portal without a recovery key too, whose screens stay as
+  they are.
+- `pages/Home/Section/Header/sub-components/PrivateSectionNote.tsx`: the
+  header cuts the longer note of a portal with a recovery key; the whole
+  note is its tooltip on such a portal.
+- `pages/Profile/.../keys-management/RecoveryKeyBlock.tsx`: "Review key"
+  stays a link, as every action of that page is; its fingerprint takes its
+  test id through `dataTestId`.
 - Room history (`pages/Home/InfoPanel/Body/views/History` and the SDK copy):
   the time of an entry is never cut; a long action text wraps instead.
-- `components/RecoveryKeyTrust.tsx`: the toasts keep their texts; the
-  fingerprint in the first-seen notice keeps the groups of the shared
-  component.
+- `components/RecoveryKeyTrust.tsx`: the toasts keep their texts.
 
-### Texts to shorten
+### Texts shortened
 
-English values only change; each changed key gets its translations again
-through `translate-key` in the task that changes it, and `translate-stale`
-is run before the group is pushed.
+The keys of this stage are in English only so far, so a shorter English
+value needs no translation redone. "Draft texts" above keeps the first
+wording; the values below replace it.
 
-| Key | Today | Draft |
+| Key | Before | Now |
 |---|---|---|
 | `OrganizationKeyAdminsPasswordTitle` | Confirm the change with your password (37) | Confirm with password |
 | `OrganizationKeyCheckWraps` | Check the files prepared for recovery (37) | Check prepared files |
-| `RecoveryKeyCoverageTitle` | Allow recovery of your existing files? (38) | Allow file recovery? |
-| `OrganizationKeyRoomsText` | 235 characters | Encrypted rooms of this portal and how many of their files can be recovered. |
-| `OrganizationKeyCheckWrapsText` | 249 characters | Enter the 24 words. Each room is checked on this device; the words are not sent. |
-| `OrganizationKeyRoomAddMemberText` | 162 characters | {{userName}} joins {{roomTitle}}. The room owner gets an email unless it is you; the room history records it. |
-| `PrivateRoomsSectionNoteWithRecoveryKey` | 119 characters | Encrypted on your device. (full text in the tooltip) |
+| `RecoveryKeyCoverageTitle` | Allow recovery of your existing files? (38) | Allow recovery of your files? |
+| `OrganizationKeyRoomsText` | 235 characters | Encrypted rooms of this portal and how many of their files can be recovered. You can add a member to a room and hand them the keys of those files. |
+| `OrganizationKeyCheckWrapsText` | 249 characters | Enter the 24 words to check, room by room, that the prepared files open with the organization key. Nothing is deleted without your password; reading the file headers is written to the audit trail. |
+| `OrganizationKeyRoomAddMemberText` | 162 characters | {{userName}} joins the room {{roomTitle}}. The acting owner of the room gets an email unless that is you, and the room history gets an entry. |
 
-The drafts are checked against the requirements before 9.2 starts: a text
-a scenario of the specs quotes keeps its meaning, and the specs are updated
-with the key when they quote it.
+New: `OrganizationKeyConfirmWord` ("Word {{position}}"), the label of a field
+of the confirmation. `PrivateRoomsSectionNoteWithRecoveryKey` keeps its
+text and gets a tooltip instead (see the blocks above).
 
 ## Risks / Trade-offs
 

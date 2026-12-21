@@ -56,14 +56,13 @@ import {
 } from "@docspace/shared/services/private-room/recovery-key-restore";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
+import keysStyles from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.module.scss";
+import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 
 type UserKey = { id: string; publicKey: string; fingerprint: string };
 
@@ -196,7 +195,7 @@ const RestoreAccessDialog = ({
     <ModalDialog
       visible={visible}
       onClose={onClose}
-      displayType={ModalDialogType.modal}
+      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
     >
       <ModalDialog.Header>{title}</ModalDialog.Header>
@@ -216,7 +215,12 @@ const RestoreAccessDialog = ({
               </Text>
               <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
               {keys.map((key) => (
-                <Text as="p" key={key.id} dataTestId="restore_access_key">
+                <Text
+                  as="p"
+                  key={key.id}
+                  className={keysStyles.monoValue}
+                  dataTestId="restore_access_key"
+                >
                   <FingerprintGroups fingerprint={key.fingerprint} />
                 </Text>
               ))}
@@ -242,19 +246,20 @@ const RestoreAccessDialog = ({
               </Text>
             ) : null}
             {ended ? (
-              <Text as="p" role="status">
-                {room ? (
-                  <>
-                    {t("Common:OrganizationKeyRoomHandOutDone", { count: returned })}
-                    {left > 0 ? ` ${t("Common:OrganizationKeyRoomHandOutLeft", { count: left })}` : null}
-                  </>
-                ) : (
-                  <>
-                    {t("Common:RestoreAccessDone", { count: returned })}
-                    {left > 0 ? ` ${t("Common:RestoreAccessLeft", { count: left })}` : null}
-                  </>
-                )}
-              </Text>
+              <div role="status" data-testid="restore_access_end">
+                <Text as="p">
+                  {room
+                    ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
+                    : t("Common:RestoreAccessDone", { count: returned })}
+                </Text>
+                {left > 0 ? (
+                  <Text as="p">
+                    {room
+                      ? t("Common:OrganizationKeyRoomHandOutLeft", { count: left })
+                      : t("Common:RestoreAccessLeft", { count: left })}
+                  </Text>
+                ) : null}
+              </div>
             ) : null}
           </>
         ) : null}

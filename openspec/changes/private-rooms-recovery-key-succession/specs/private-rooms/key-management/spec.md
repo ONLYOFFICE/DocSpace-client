@@ -51,6 +51,10 @@ The system SHALL let the portal owner and every recovery administrator create th
 - **WHEN** the server refuses the password as wrong
 - **THEN** no key is registered, Common:OrganizationKeyPasswordWrong is shown at the field, and the same words can be registered with another password
 
+#### Scenario: Attempts blocked at the creation or the replacement
+- **WHEN** the server answers that further attempts are blocked
+- **THEN** no key is registered or replaced, Common:OrganizationKeyPasswordBlocked is shown, and the answer is told by the type of the error, not by its text
+
 #### Scenario: Page reloaded before the last step
 - **WHEN** the page is reloaded before the registration
 - **THEN** no key is registered and the creation starts with new words

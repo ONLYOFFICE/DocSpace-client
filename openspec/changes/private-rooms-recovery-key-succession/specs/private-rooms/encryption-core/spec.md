@@ -335,6 +335,10 @@ The system SHALL, in the client, ask the server to remove the user's own entry o
 - **WHEN** the page holds no pinned and no listed key of the sender
 - **THEN** nothing is removed
 
+#### Scenario: Keys of the sender not read
+- **WHEN** the list of the sender's keys could not be read and the entry does not open with the pinned keys
+- **THEN** nothing is removed
+
 #### Scenario: Issued entry and a confirmed pin
 - **WHEN** an entry issued by the organization names the unlocked pair, the device's pin is confirmed and the wrap opens with none of the pinned keys
 - **THEN** the entry is removed

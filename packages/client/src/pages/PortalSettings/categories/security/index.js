@@ -117,7 +117,6 @@ const SecurityWrapper = (props) => {
         await getAuditTrailData();
       },
     },
-    ...pluginTabs.tabs,
   ];
 
   const { isAvailable: isOrganizationKeyTabAvailable } =
@@ -129,6 +128,9 @@ const SecurityWrapper = (props) => {
       content: <OrganizationKey />,
       onClick: clearAbortControllerArr,
     });
+
+  // Plugin tabs follow the section's own tabs.
+  data.push(...pluginTabs.tabs);
 
   useEffect(() => {
     const path = location.pathname;

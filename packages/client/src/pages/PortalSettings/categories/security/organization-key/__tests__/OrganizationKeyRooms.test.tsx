@@ -117,6 +117,25 @@ beforeEach(() => {
   });
 });
 
+describe("A recovery administrator adds a member to a private room from the tab", () => {
+  it("Archived room", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 2,
+      hasMore: false,
+      rooms: [room(1), room(2, { archived: true })],
+    });
+    renderTab();
+
+    const open = await rowOf("Room 1");
+    expect(within(open).getByTestId("organization_key_room_add")).toBeInTheDocument();
+    const archived = await rowOf("Room 2");
+    expect(within(archived).queryByTestId("organization_key_room_add")).toBeNull();
+    expect(
+      within(archived).getByText("Common:OrganizationKeyRoomArchivedRefused"),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("The tab lists the private rooms of the portal to recovery administrators", () => {
   it("Recovery administrator with a key", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({

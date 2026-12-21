@@ -53,8 +53,9 @@ vi.mock("../../../api/privacy", () => ({
   getRecoveryWraps: async (_userId: string, roomId: number, fileIds: number[]) => {
     server.requests.push(`wraps ${roomId} ${fileIds.length}`);
     const files = server.rooms.get(roomId)!;
+    // An empty string stands for a file without an entry for the recovery key.
     return fileIds
-      .filter((id) => files.has(id))
+      .filter((id) => files.get(id))
       .map((fileId) => ({ fileId, privateKeyEnc: files.get(fileId)! }));
   },
   setRecoveryAccess: async (
@@ -306,6 +307,76 @@ describe("A running recovery can be stopped", () => {
     });
 
     expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 200", "access 1 200"]);
+  });
+});
+
+describe("File keys are handed to a member the organization added", () => {
+  const ROOM = { roomId: 1, title: "Room 1", filesToRecover: 0, recoverableFiles: 0 };
+  const handOut = async (onProgress?: (session: { close: () => void }) => void) => {
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const [room] = await restoreUserAccess({
+      session,
+      userId: USER_ID,
+      userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+      room: ROOM,
+      onProgress: onProgress && (() => onProgress(session)),
+    });
+    session.close();
+    return room;
+  };
+  const opens = (fileId: number) =>
+    unwrapDekForCurrentUser({
+      fileKeys: [{ userId: USER_ID, publicKeyId: USER_KEY_ID, privateKeyEnc: server.stored.get(fileId)! }],
+      roomMemberKeys: [],
+      currentUserId: USER_ID,
+      currentIdentity: user,
+      fileId,
+    });
+
+  it("Keys handed over", async () => {
+    await addFiles(1, [1, 2]);
+
+    const room = await handOut();
+
+    expect([room.returned, room.notReturned]).toEqual([2, 0]);
+    expect(await opens(1)).toEqual(deks.get(1));
+    expect(await opens(2)).toEqual(deks.get(2));
+  });
+
+  it("Other rooms of the member", async () => {
+    await addFiles(1, [1]);
+    await addFiles(2, [500]);
+
+    await handOut();
+
+    expect(server.requests).toEqual(["files 1 0", "wraps 1 1", "access 1 1"]);
+    expect(server.stored.has(500)).toBe(false);
+  });
+
+  it("File without an entry for the recovery key", async () => {
+    await addFiles(1, [1]);
+    server.rooms.get(1)!.set(2, "");
+
+    const room = await handOut();
+
+    expect([room.returned, room.notReturned]).toEqual([1, 1]);
+    expect(server.stored.has(2)).toBe(false);
+  });
+
+  it("Interrupted hand-out", async () => {
+    await addFiles(1, range(1, 250));
+    let batches = 0;
+    await handOut((session) => {
+      batches += 1;
+      if (batches === 2) session.close();
+    });
+    expect(server.stored.size).toBe(200);
+    server.requests.length = 0;
+
+    const room = await handOut();
+
+    expect(room.returned).toBe(50);
+    expect(server.requests).toEqual(["files 1 0", "wraps 1 50", "access 1 50"]);
   });
 });
 

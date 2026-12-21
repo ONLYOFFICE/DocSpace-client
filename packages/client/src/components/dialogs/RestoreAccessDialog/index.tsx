@@ -40,6 +40,7 @@ import {
   getRecoveryRooms,
   getRecoveryUserKeys,
 } from "@docspace/shared/api/privacy";
+import type { TRecoveryRoom } from "@docspace/shared/api/privacy/types";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
@@ -71,11 +72,14 @@ const RestoreAccessDialog = ({
   onClose,
   user,
   published,
+  room,
 }: {
   visible: boolean;
   onClose: () => void;
   user: { id: string; displayName: string };
   published: PublishedRecoveryKey;
+  /** The hand-out to a member the organization added: that room only. */
+  room?: TRecoveryRoom;
 }) => {
   const { t } = useTranslation(["Common"]);
   const [keys, setKeys] = useState<UserKey[] | null>(null);
@@ -94,7 +98,10 @@ const RestoreAccessDialog = ({
 
   useEffect(() => {
     let live = true;
-    Promise.all([getRecoveryUserKeys(user.id), getRecoveryRooms(user.id, 0, 1)])
+    Promise.all([
+      getRecoveryUserKeys(user.id),
+      room ? { rooms: [room] } : getRecoveryRooms(user.id, 0, 1),
+    ])
       .then(async ([userKeys, page]) => {
         const active = selectUserKey(userKeys);
         const withFingerprint = active
@@ -134,6 +141,7 @@ const RestoreAccessDialog = ({
         session: opened,
         userId: user.id,
         userKey: keys![0],
+        room,
         onProgress: setRooms,
       });
     } catch (error) {
@@ -144,11 +152,13 @@ const RestoreAccessDialog = ({
     }
   };
 
+  const title = room ? t("Common:OrganizationKeyRoomAddMember") : t("Common:RestoreAccess");
+
   if (step === "words")
     return (
       <RecoveryPhraseInputModal
         visible={visible}
-        title={t("Common:RestoreAccess")}
+        title={title}
         hint={t("Common:RestoreAccessWordsText")}
         error={wordsError}
         onSubmit={onWords}
@@ -168,15 +178,20 @@ const RestoreAccessDialog = ({
       displayType={ModalDialogType.modal}
       autoMaxHeight
     >
-      <ModalDialog.Header>{t("Common:RestoreAccess")}</ModalDialog.Header>
+      <ModalDialog.Header>{title}</ModalDialog.Header>
       <ModalDialog.Body>
         {step === "keys" && keys ? (
           canStart ? (
             <>
               <Text as="p">
-                {t("Common:RestoreAccessDescription", {
-                  userName: user.displayName,
-                })}
+                {room
+                  ? t("Common:OrganizationKeyRoomHandOutText", {
+                      userName: user.displayName,
+                      roomTitle: room.title,
+                    })
+                  : t("Common:RestoreAccessDescription", {
+                      userName: user.displayName,
+                    })}
               </Text>
               <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
               {keys.map((key) => (
@@ -207,8 +222,17 @@ const RestoreAccessDialog = ({
             ) : null}
             {ended ? (
               <Text as="p" role="status">
-                {t("Common:RestoreAccessDone", { count: returned })}
-                {left > 0 ? ` ${t("Common:RestoreAccessLeft", { count: left })}` : null}
+                {room ? (
+                  <>
+                    {t("Common:OrganizationKeyRoomHandOutDone", { count: returned })}
+                    {left > 0 ? ` ${t("Common:OrganizationKeyRoomHandOutLeft", { count: left })}` : null}
+                  </>
+                ) : (
+                  <>
+                    {t("Common:RestoreAccessDone", { count: returned })}
+                    {left > 0 ? ` ${t("Common:RestoreAccessLeft", { count: left })}` : null}
+                  </>
+                )}
               </Text>
             ) : null}
           </>

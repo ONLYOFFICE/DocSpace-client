@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { observer } from "mobx-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -44,12 +45,18 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
+import { useStores } from "SRC_DIR/store/useStore";
+
+import { AddMemberDialog } from "./OrganizationKeyAddMember";
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
-export const OrganizationKeyRooms = () => {
+export const OrganizationKeyRooms = observer(() => {
   const { t } = useTranslation(["Common"]);
+  const { filesSettingsStore } = useStores();
+  const published = filesSettingsStore.activeRecoveryKey;
+  const [addTo, setAddTo] = useState<TRecoveryKeyRoom | null>(null);
   const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -117,6 +124,19 @@ export const OrganizationKeyRooms = () => {
                   total: room.totalFiles,
                 })}
               </Text>
+              {room.archived ? (
+                <Text className={styles.adminNote} dataTestId="organization_key_room_add_archived">
+                  {t("Common:OrganizationKeyRoomArchivedRefused")}
+                </Text>
+              ) : (
+                <Button
+                  size={ButtonSize.extraSmall}
+                  label={t("Common:OrganizationKeyRoomAddMember")}
+                  scale={false}
+                  testId="organization_key_room_add"
+                  onClick={() => setAddTo(room)}
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -134,6 +154,16 @@ export const OrganizationKeyRooms = () => {
       {rooms.length > 0 ? (
         <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={() => load(0)} />
       ) : null}
+      {addTo && published ? (
+        <AddMemberDialog
+          room={addTo}
+          published={published}
+          onClose={() => {
+            setAddTo(null);
+            void load(0);
+          }}
+        />
+      ) : null}
     </div>
   );
-};
+});

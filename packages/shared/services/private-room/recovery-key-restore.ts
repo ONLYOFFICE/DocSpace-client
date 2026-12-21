@@ -56,21 +56,25 @@ export type RestoreRoomProgress = TRecoveryRoom & {
 };
 
 // Spec: private-rooms/encryption-core, "Access is returned to a user from the organization's entries"
+// With `room`, the hand-out of "File keys are handed to a member the organization added": that room only.
 export async function restoreUserAccess(params: {
   session: RecoverySession;
   userId: string;
   userKey: Pick<TRecoveryUserKey, "id" | "publicKey">;
+  room?: TRecoveryRoom;
   onProgress?: (rooms: RestoreRoomProgress[]) => void;
 }): Promise<RestoreRoomProgress[]> {
-  const { session, userId, userKey, onProgress } = params;
+  const { session, userId, userKey, room: onlyRoom, onProgress } = params;
   const recipient = {
     userId,
     publicKey: userKey.publicKey,
     publicKeyId: userKey.id,
   };
 
-  const rooms: RestoreRoomProgress[] = [];
-  for (let startIndex = 0; session.isOpen; startIndex += ROOMS_PAGE) {
+  const rooms: RestoreRoomProgress[] = onlyRoom
+    ? [{ ...onlyRoom, returned: 0, notReturned: 0 }]
+    : [];
+  for (let startIndex = 0; !onlyRoom && session.isOpen; startIndex += ROOMS_PAGE) {
     const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
     for (const room of page) rooms.push({ ...room, returned: 0, notReturned: 0 });
     if (page.length < ROOMS_PAGE) break;

@@ -1,0 +1,205 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import Filter from "@docspace/shared/api/people/filter";
+import { addRecoveryRoomMember } from "@docspace/shared/api/privacy";
+import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import { EmployeeStatus, EmployeeType, RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { getAccessOptions, type AccessOptionType } from "@docspace/shared/utils/getAccessOptions";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { ComboBox } from "@onlyoffice/apps-ui-kit/components/combobox";
+import {
+  ModalDialog,
+  ModalDialogType,
+} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
+import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import PeopleSelector from "@onlyoffice/apps-ui-kit/selectors/People";
+import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/PeopleSelector.types";
+
+import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog";
+
+const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
+
+const answerOf = (error: unknown) =>
+  (
+    error as {
+      response?: { status?: number; data?: { error?: { type?: string } } };
+    } | null
+  )?.response;
+
+// Spec: private-rooms/key-management, "A recovery administrator adds a member to a private room from the tab"
+export const AddMemberDialog = ({
+  room,
+  published,
+  onClose,
+}: {
+  room: TRecoveryKeyRoom;
+  published: PublishedRecoveryKey;
+  onClose: () => void;
+}) => {
+  const { t } = useTranslation(["Common"]);
+  const roles = useMemo(
+    () =>
+      getAccessOptions(t, RoomsType.EditingRoom, false, false, false, false, false, true).filter(
+        (option): option is AccessOptionType => "access" in option,
+      ),
+    [t],
+  );
+  const [person, setPerson] = useState<{ id: string; displayName: string } | null>(null);
+  const [access, setAccess] = useState<ShareAccessRights>(ShareAccessRights.ReadOnly);
+  const [isRefused, setIsRefused] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [isHandOut, setIsHandOut] = useState(false);
+
+  const filter = useMemo(() => {
+    const value = new Filter();
+    value.role = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
+    value.employeeStatus = EmployeeStatus.Active;
+    return value;
+  }, []);
+
+  if (!person)
+    return (
+      <Portal
+        element={
+          <PeopleSelector
+            useAside
+            onClose={onClose}
+            onSubmit={(items: TSelectorItem[]) =>
+              setPerson({ id: String(items[0].id), displayName: String(items[0].label) })
+            }
+            submitButtonLabel=""
+            disableSubmitButton={false}
+            disableDisabledUsers
+            filter={filter as unknown as PeopleFilter}
+            withHeader
+            headerProps={{
+              headerLabel: t("Common:OrganizationKeyRoomAddMember"),
+              onCloseClick: onClose,
+            }}
+          />
+        }
+      />
+    );
+
+  if (isHandOut)
+    return (
+      <RestoreAccessDialog
+        visible
+        onClose={onClose}
+        user={person}
+        published={published}
+        room={{
+          roomId: room.roomId,
+          title: room.title,
+          filesToRecover: room.totalFiles,
+          recoverableFiles: room.totalFiles - room.uncoveredFiles,
+        }}
+      />
+    );
+
+  const onConfirm = async () => {
+    setIsSending(true);
+    setIsRefused(false);
+    try {
+      await addRecoveryRoomMember(room.roomId, person.id, access);
+      setIsHandOut(true);
+    } catch (error) {
+      const answer = answerOf(error);
+      // A member already gets the hand-out of the files they still lack.
+      if (answer?.status === 409) setIsHandOut(true);
+      else if (answer?.status === 403 && answer.data?.error?.type === NO_KEY_TYPE) setIsRefused(true);
+      else toastr.error(error as Error);
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const selected = roles.find((role) => role.access === access) ?? roles[0];
+
+  return (
+    <ModalDialog visible onClose={onClose} displayType={ModalDialogType.modal} autoMaxHeight>
+      <ModalDialog.Header>{t("Common:OrganizationKeyRoomAddMember")}</ModalDialog.Header>
+      <ModalDialog.Body>
+        <Text as="p" dataTestId="organization_key_room_add_text">
+          {t("Common:OrganizationKeyRoomAddMemberText", {
+            userName: person.displayName,
+            roomTitle: room.title,
+          })}
+        </Text>
+        <ComboBox
+          options={roles.map((role) => ({ key: role.access, label: role.label }))}
+          selectedOption={{ key: selected.access, label: selected.label }}
+          onSelect={(option) => setAccess(Number(option.key) as ShareAccessRights)}
+          scaled
+          scaledOptions
+          displayArrow
+          displaySelectedOption
+          dataTestId="organization_key_room_add_role"
+        />
+        {isRefused ? (
+          <Text as="p" role="alert" dataTestId="organization_key_room_add_refused">
+            {t("Common:OrganizationKeyRoomAddMemberRefused", { userName: person.displayName })}
+          </Text>
+        ) : null}
+      </ModalDialog.Body>
+      <ModalDialog.Footer>
+        <Button
+          label={t("Common:AddButton")}
+          size={ButtonSize.normal}
+          scale
+          primary
+          isLoading={isSending}
+          testId="organization_key_room_add_confirm"
+          onClick={onConfirm}
+        />
+        <Button
+          label={t("Common:CancelButton")}
+          size={ButtonSize.normal}
+          scale
+          testId="organization_key_room_add_cancel"
+          onClick={onClose}
+        />
+      </ModalDialog.Footer>
+    </ModalDialog>
+  );
+};

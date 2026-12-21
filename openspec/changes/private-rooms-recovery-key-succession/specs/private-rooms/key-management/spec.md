@@ -302,6 +302,10 @@ The system SHALL offer on each room that is not archived the action Common:Organ
 - **WHEN** the administrator closes the confirmation
 - **THEN** no request is sent
 
+#### Scenario: Addition in the history of the room
+- **WHEN** a member of the room opens its history after the addition
+- **THEN** the entry names the recovery administrator who added the person, the person and the role, with Common:RoomUserAddedByOrganization
+
 ### Requirement: File keys are handed to the added member with a compared fingerprint and the words
 The system SHALL hand the file keys to the added member in the steps of a recovery: the fingerprint of the member's active key with the box Common:RestoreAccessFingerprintCompared, the 24 words only after the box is ticked, then the progress with the block Common:RestoreAccessKeyInMemory and the action to stop. The end SHALL name the files handed over (Common:OrganizationKeyRoomHandOutDone) and those without an entry for the recovery key (Common:OrganizationKeyRoomHandOutLeft).
 

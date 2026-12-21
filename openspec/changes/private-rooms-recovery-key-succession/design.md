@@ -352,6 +352,26 @@ What the mocks of group 2 model, and what not (tasks 2.2 to 2.4):
   the recovery administrator: it names rooms with owners, marks and counts
   and no file, member or entry.
 
+Server group 5 as it landed so far, read on 2026-12-21 at `7334b44752`
+(server tasks 5.1 `f94846cde3`, 5.2 `68a111ee83`, 5.3 `7334b44752`):
+
+- `AddRecoveryRoomMember` runs `FileStorageService.AddRecoveryRoomMemberAsync`:
+  after the checks of the key and the room it answers 400 for no active
+  account or a group, 422 for a guest, 400 for a role the room does not
+  offer the user's type, 409 for the owner or a member; the access write
+  then waives only the caller's right and keeps its own checks, so a user
+  without a personal key gets 403 with the type of a missing encryption
+  key. It sends the socket event of the new member and no invitation.
+- The addition is recorded as `MessageAction.RoomUserAddedByOrganization`
+  (5181). The room history lists it (`HistoryService`) through
+  `RoomUserAddedByOrganizationInterpreter`, a `RoomUserAccessBaseInterpreter`
+  like the one of `RoomCreateUser`: the data are the added user and the
+  role, the initiator is the recovery administrator. The client's history
+  renders no entry for an action it does not know, so until task 5.5 the
+  entry is listed by the server and not shown.
+- The acting owner gets one email (`SendRoomUserAddedByOrganizationAsync`),
+  none when disabled, removed or the caller.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -747,6 +767,8 @@ New texts:
 | `OrganizationKeyCheckWrapsDeleted` | Stored keys deleted: {{count}} |
 | `OrganizationKeyCheckWrapsInterrupted` | The last check was interrupted. Enter the 24 words to go on from where it stopped. |
 | `OrganizationKeyCheckWrapsVerified` | Last full check: {{date}} |
+| `RoomUserAddedByOrganization` | Users added by a recovery administrator. |
+| `RoomUserAddedByOrganizationCount` | Users added by a recovery administrator ({{count}}). |
 
 `OrganizationKeyPasswordRefused` is one text for the list and for the
 deletion. The text of the creation, `OrganizationKeyPasswordWrong`, is not

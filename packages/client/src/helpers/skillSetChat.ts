@@ -62,6 +62,8 @@ type TUseInChatItem = {
 export const getUseInChatSkillSet = (
   item: TUseInChatItem,
   openFolder?: (TSkillFolder & { title?: string }) | null,
+  /** The name the skill's file gives it, when it has been read; the title spells one until then. */
+  skillName?: string | null,
 ): TChatSkillSet | null => {
   if (item.isRoom)
     return item.roomType === RoomsType.InstructionsRoom
@@ -76,6 +78,6 @@ export const getUseInChatSkillSet = (
   return {
     id: openFolder.id!,
     title: openFolder.title ?? "",
-    skill: getSkillNameByTitle(item.title),
+    skill: skillName || getSkillNameByTitle(item.title),
   };
 };

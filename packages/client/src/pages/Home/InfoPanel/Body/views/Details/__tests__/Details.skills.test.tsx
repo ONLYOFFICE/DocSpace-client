@@ -5,8 +5,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RoomsType } from "@docspace/shared/enums";
 
 const api = vi.hoisted(() => ({ getFolder: vi.fn() }));
+const projectsApi = vi.hoisted(() => ({ getAiProjectSkills: vi.fn() }));
 
 vi.mock("@docspace/shared/api/files", () => api);
+vi.mock("@docspace/shared/api/ai/projects", () => projectsApi);
 vi.mock("SRC_DIR/i18n", () => ({
   default: { t: (key: string) => key, exists: () => true, language: "en" },
 }));
@@ -84,6 +86,7 @@ const openSet = {
 beforeEach(() => {
   vi.clearAllMocks();
   api.getFolder.mockResolvedValue({ files: [] });
+  projectsApi.getAiProjectSkills.mockResolvedValue([]);
 });
 
 describe("Details of a skill", () => {
@@ -190,6 +193,25 @@ describe("SkillSetInfo", () => {
     expect(onOpenSkill).toHaveBeenCalledWith(
       expect.objectContaining({ title: "Document summary.md" }),
     );
+  });
+
+  it("shows the command the file gives its skill, and the title's without the catalogue", async () => {
+    api.getFolder.mockResolvedValue({
+      files: [
+        { id: 40, title: "SKILL.md" },
+        { id: 41, title: "Clause check.md" },
+      ],
+    });
+    projectsApi.getAiProjectSkills.mockResolvedValue([
+      { id: 12, skills: [{ id: "40", name: "pdf-tools", description: "" }] },
+    ]);
+    render(<SkillSetInfo selection={skillSet} />);
+    await waitFor(() =>
+      expect(
+        screen.getAllByTestId("skill-set-info-skill").map((item) => item.textContent),
+      ).toEqual(["SKILL/pdf-tools", "Clause check/clause-check"]),
+    );
+    expect(projectsApi.getAiProjectSkills).toHaveBeenCalledWith(12);
   });
 
   it("reads the set again when its number of skills changes", async () => {

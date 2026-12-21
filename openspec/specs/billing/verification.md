@@ -1,5 +1,8 @@
 # billing — verification
 >
+> Revision 2026-12-18 (`bugfix/wallet-deposit-failures`): a declined top-up and one nobody confirmed are told apart
+> on the tariff page, the storage panel, the wallet dialog and the checkout return; their tests cited.
+>
 > Revision 2026-12-07 (`feature/active-addons`): the add-ons card regrouped into subscriptions and pay as you go with
 > the AI spending limits; `billing-active-addons.spec.ts` cited; the moved lines of `billing-overview.spec.ts` and
 > `billing-layouts.spec.ts` re-cited; the services `activeservices` can hold recorded against the server source.
@@ -61,6 +64,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Decrease refused by assigned admins or used storage; non-profit; sales request above the maximum | `plan:526, 567, 1283, 1302` | E2E-CONFIRMED |
 | **Paying for a plan** | | |
 | Short balance becomes a top-up; inactive card to checkout or wallet | `plan:202, 608, 733` | E2E-CONFIRMED |
+| A declined top-up and one nobody confirmed each leave the plan as it was, with their own notice | `plan:1383, 1403` | E2E-CONFIRMED |
 | First purchase open to any admin through the checkout; payer-only once a card is linked | `plan:817, 850, 966` | E2E-CONFIRMED |
 | Checkout on the server: open to any DocSpace admin, to the payer alone once the customer has an e-mail; a plan paid from the wallet | `server`, "Billing account page and payment method" (`getCheckoutSetupUrl`); "Buying wallet services"; `../server/web/ASC.Web.Api/Api/PaymentsController.cs` (`GetCheckoutSetupUrl`) | SERVER-SPEC |
 | **Moving a subscription to wallet billing** | | |
@@ -68,7 +72,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Payment methods that settle later** | | |
 | Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:241, 640, 669` | E2E-CONFIRMED |
 | Purchases become top-ups; dialog closes when the checkout opens | `plan:221, 367, 884, 919, 1035`; `billing-storage-plan.spec.ts:205`; `billing-docs-connect-plan.spec.ts:245, 269, 300` | E2E-CONFIRMED |
-| Transfer flow on return; activation left for later | `complete:717, 770` | E2E-CONFIRMED |
+| Transfer flow on return; activation left for later | `complete:728, 781` | E2E-CONFIRMED |
 | **Grace period** | | |
 | Billing open with the payer rules; Overview asks to top up and renew | `access:477, 501`; `billing-overview.spec.ts:293` | E2E-CONFIRMED |
 | Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
@@ -80,7 +84,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Report follows the filter; socket refresh; spend links to Usage | `wallet:822, 856, 892` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
-| Amount, provider error, auto top-up dialog, values kept on failure | `wallet:627, 697, 734, 770, 793` | E2E-CONFIRMED |
+| Amount, declined top-up, auto top-up dialog, values kept on failure | `wallet:627, 697, 734, 770, 793` | E2E-CONFIRMED |
+| A declined top-up and one nobody confirmed each keep the dialog, with their own notice | `wallet:1171, 1189` | E2E-CONFIRMED |
 | Upcoming payments, nothing scheduled, direct address | `wallet:565, 602, 618` | E2E-CONFIRMED |
 | Top-up and automatic top-up on the server | `server`, "Wallet top-up"; "Automatic top-up settings" | SERVER-SPEC |
 | **Promo credits and codes** | | |
@@ -96,6 +101,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
 | Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:448, 481, 634, 1149` | E2E-CONFIRMED |
+| A declined top-up and one nobody confirmed each buy no storage and keep the panel, with their own notice | `pages:1610, 1633` | E2E-CONFIRMED |
 | Renewal from the wallet before the due date; a failed renewal sends the failure letter (what becomes of the service is not in the server specs) | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
 | Unlinked card leads to the provider | `addons:291, 311, 323`; `pages:619, 634` | E2E-CONFIRMED |
 | AI warning and no backups on a short wallet; failed switch turns back | `addons:122, 417, 440, 460` | E2E-CONFIRMED |
@@ -116,7 +122,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-ups of six months, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
-| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 571, 599, 625, 651, 674, 690, 705` | E2E-CONFIRMED |
+| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 574, 605, 631, 662, 685, 701, 716` | E2E-CONFIRMED |
+| A declined top-up says the payment method is kept and the payment declined, leading back to the add-on; one nobody confirmed asks to check the wallet and leads to it | `complete:825, 853` | E2E-CONFIRMED |
 | Without payment details to the wallet | `access:107` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
 | Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:196, 209, 222, 235, 248` | E2E-CONFIRMED |

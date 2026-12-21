@@ -343,6 +343,10 @@ The server SHALL let a recovery administrator make a member of the room the owne
 - **WHEN** the present owner of the room is an active user
 - **THEN** the server answers 422
 
+#### Scenario: Candidate who is a guest or a user
+- **WHEN** the named member is a guest or of the user type, whatever their role in the room
+- **THEN** the server refuses it with 403 without the type of a missing key, and the owner is unchanged
+
 #### Scenario: Candidate who is no member
 - **WHEN** the named user is no member of the room
 - **THEN** the server answers 400, and the owner is unchanged

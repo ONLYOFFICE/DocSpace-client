@@ -280,7 +280,7 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **THEN** Common:OrganizationKeyRoomsEmpty is shown
 
 ### Requirement: A recovery administrator adds a member to a private room from the tab
-The system SHALL offer on each room that is not archived the action Common:OrganizationKeyRoomAddMember: a person chosen among the active users who are no guests, a role of the room, and a confirmation whose text Common:OrganizationKeyRoomAddMemberText says that the acting owner of the room gets an email and that the history of the room gets an entry. A refusal of the server SHALL be shown and SHALL add nobody.
+The system SHALL offer on each room that is not archived the action Common:OrganizationKeyRoomAddMember: a person chosen among the active users who are no guests, a role the room offers the type of that person, and a confirmation whose text Common:OrganizationKeyRoomAddMemberText says that the acting owner of the room gets an email and that the history of the room gets an entry. A refusal of the server SHALL be shown and SHALL add nobody.
 
 #### Scenario: Member added
 - **WHEN** the administrator chooses a person and a role and confirms
@@ -289,6 +289,10 @@ The system SHALL offer on each room that is not archived the action Common:Organ
 #### Scenario: What the confirmation says
 - **WHEN** the confirmation is shown
 - **THEN** it names the person and the room and says that the acting owner gets an email, unless the administrator is that owner, and that the history of the room gets an entry
+
+#### Scenario: Roles for a user
+- **WHEN** the chosen person is of the user type, neither a DocSpace admin nor a room admin
+- **THEN** the role of a room manager is not offered
 
 #### Scenario: Person without a personal key
 - **WHEN** the server refuses the person because they hold no personal key
@@ -326,7 +330,7 @@ The system SHALL hand the file keys to the added member in the steps of a recove
 - **THEN** the server's answer that the person is a member already leads to the hand-out for the files that person still lacks, and no second membership is made
 
 ### Requirement: A recovery administrator assigns an owner to a room whose owner is gone
-The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on a room that is not archived and whose owner is disabled or removed, for a person chosen among the active users who are no guests, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
+The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on a room that is not archived and whose owner is disabled or removed, for a person chosen among the active DocSpace admins and room admins, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
 
 #### Scenario: Owner assigned
 - **WHEN** the administrator assigns a member who holds the keys of the files of the room
@@ -347,6 +351,10 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on 
 #### Scenario: Room with an acting owner
 - **WHEN** the owner of a room is an active user
 - **THEN** the action is not offered
+
+#### Scenario: Users and guests are not offered as owners
+- **WHEN** the administrator chooses the new owner
+- **THEN** users of the user type and guests are not among the people offered
 
 #### Scenario: Person without the keys
 - **WHEN** the server refuses the person because they do not hold the keys of the files

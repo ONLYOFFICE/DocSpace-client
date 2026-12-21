@@ -505,15 +505,21 @@ export async function getWalletPayer(refresh?: boolean, signal?: AbortSignal) {
   return user;
 }
 
+// Longer than the server waits for the billing service (60 s) and then for the
+// balance (about 15 s): a client that gives up first reads the old balance while
+// the charge is still on its way.
+const DEPOSIT_TIMEOUT = 120_000;
+
 export async function saveDeposite(amount: number, currency: string) {
   return request({
     method: "post",
     url: "/portal/payment/deposit",
+    timeout: DEPOSIT_TIMEOUT,
     data: {
       amount,
       currency,
     },
-  }) as string;
+  }) as Promise<boolean | null | undefined>;
 }
 
 export async function startTransactionHistoryReport(

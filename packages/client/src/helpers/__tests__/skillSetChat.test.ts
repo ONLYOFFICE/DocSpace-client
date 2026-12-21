@@ -21,6 +21,13 @@ describe("getUseInChatSkillSet", () => {
     });
   });
 
+  it("calls the skill by the name its file gives it, once that is read", () => {
+    const uploaded = { ...skill, title: "SKILL.md" };
+    expect(getUseInChatSkillSet(uploaded, openSet, "pdf-tools")?.skill).toBe("pdf-tools");
+    // Not read yet: the title spells the name.
+    expect(getUseInChatSkillSet(uploaded, openSet, null)?.skill).toBe("skill");
+  });
+
   it("offers nothing for another room, a folder or a file outside a skill set", () => {
     expect(getUseInChatSkillSet({ ...skillSet, roomType: RoomsType.KnowledgeRoom })).toBeNull();
     expect(getUseInChatSkillSet({ id: 3, title: "Folder", isFolder: true }, openSet)).toBeNull();

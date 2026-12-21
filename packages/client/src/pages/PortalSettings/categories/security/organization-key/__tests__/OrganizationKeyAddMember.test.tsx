@@ -78,10 +78,19 @@ vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
   Portal: ({ element }: { element: React.ReactNode }) => element,
 }));
 vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
-  default: ({ onSubmit }: { onSubmit: (items: Array<{ id: string; label: string }>) => void }) => (
-    <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
-      pick Bob
-    </button>
+  default: ({
+    onSubmit,
+  }: {
+    onSubmit: (items: Array<{ id: string; label: string; isCollaborator?: boolean }>) => void;
+  }) => (
+    <>
+      <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
+        pick Bob
+      </button>
+      <button type="button" onClick={() => onSubmit([{ id: "carol", label: "Carol", isCollaborator: true }])}>
+        pick Carol
+      </button>
+    </>
   ),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/combobox", () => ({
@@ -226,6 +235,29 @@ describe("A recovery administrator adds a member to a private room from the tab"
     expect(
       screen.getByText(/Common:OrganizationKeyRoomHandOutText/),
     ).toHaveTextContent('"userName":"Bob","roomTitle":"Room 7"');
+  });
+
+  it("Roles for a user", async () => {
+    const actor = userEvent.setup();
+    renderDialog();
+    await actor.click(screen.getByRole("button", { name: "pick Carol" }));
+
+    const offered = Array.from((screen.getByLabelText("role") as HTMLSelectElement).options).map((o) =>
+      Number(o.value),
+    );
+    expect(offered).not.toContain(ShareAccessRights.RoomManager);
+    expect(offered).toContain(ShareAccessRights.Editing);
+  });
+
+  it("Roles for a room admin", async () => {
+    const actor = userEvent.setup();
+    renderDialog();
+    await choose(actor);
+
+    const offered = Array.from((screen.getByLabelText("role") as HTMLSelectElement).options).map((o) =>
+      Number(o.value),
+    );
+    expect(offered).toContain(ShareAccessRights.RoomManager);
   });
 
   it("What the confirmation says", async () => {

@@ -2417,7 +2417,7 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect((await thisRoom()).ownerId).toBe(CALLER);
   });
 
-  it("Candidate who is a guest or of the user type", async () => {
+  it("Candidate who is a guest or a user", async () => {
     recoveryHandle.current!.setRemovedUsers([CALLER]);
     recoveryHandle.current!.setUsers([BOB]);
     recoveryHandle.current!.setUserKeys(BOB, []);

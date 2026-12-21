@@ -37,6 +37,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { setRecoveryRoomOwner } from "@docspace/shared/api/privacy";
+import { EmployeeType } from "@docspace/shared/enums";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
@@ -56,6 +57,9 @@ import {
 } from "./OrganizationKeyAddMember";
 
 type TRefusal = "notMember" | "noKey" | "needsKeys";
+
+// AssignRecoveryRoomOwnerAsync refuses a guest and a user of the user type.
+const OWNER_TYPES = [EmployeeType.Admin, EmployeeType.RoomAdmin];
 
 // Spec: private-rooms/key-management, "A recovery administrator assigns an owner to a room whose owner is gone"
 export const AssignOwnerDialog = ({
@@ -78,6 +82,7 @@ export const AssignOwnerDialog = ({
       <PersonSelector
         title={t("Common:OrganizationKeyRoomAssignOwner")}
         onChosen={setPerson}
+        types={OWNER_TYPES}
         onClose={onClose}
       />
     );

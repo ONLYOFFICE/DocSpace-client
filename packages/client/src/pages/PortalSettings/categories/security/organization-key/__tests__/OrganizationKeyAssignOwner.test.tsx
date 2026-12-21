@@ -90,12 +90,22 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
   Portal: ({ element }: { element: React.ReactNode }) => element,
 }));
+const selector = vi.hoisted(() => ({ roles: [] as unknown[] }));
 vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
-  default: ({ onSubmit }: { onSubmit: (items: Array<{ id: string; label: string }>) => void }) => (
-    <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
-      pick Bob
-    </button>
-  ),
+  default: ({
+    onSubmit,
+    filter,
+  }: {
+    onSubmit: (items: Array<{ id: string; label: string }>) => void;
+    filter: { role: unknown[] };
+  }) => {
+    selector.roles = filter.role;
+    return (
+      <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
+        pick Bob
+      </button>
+    );
+  },
 }));
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -105,6 +115,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), success: vi.fn() },
 }));
 
+import { EmployeeType } from "@docspace/shared/enums";
 import {
   addRecoveryRoomMember,
   getRecoveryKeyRooms,
@@ -185,6 +196,15 @@ describe("A recovery administrator assigns an owner to a room whose owner is gon
     expect(setRecoveryRoomOwner).toHaveBeenCalledWith(1, "bob");
     expect(await within(await row()).findByText("Name of bob")).toBeInTheDocument();
     expect(within(await row()).queryByTestId("organization_key_room_owner_gone")).toBeNull();
+  });
+
+  it("Users and guests are not offered as owners", async () => {
+    const actor = userEvent.setup();
+    renderTab();
+
+    await actor.click(within(await row()).getByTestId("organization_key_room_assign_owner"));
+
+    expect(selector.roles).toEqual([EmployeeType.Admin, EmployeeType.RoomAdmin]);
   });
 
   it("Person who is no member", async () => {

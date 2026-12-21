@@ -59,7 +59,8 @@ import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog"
 
 export const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
 
-export type TPerson = { id: string; displayName: string };
+/** `isUser`: of the user type, neither an admin nor a room admin (getUserType of the selector). */
+export type TPerson = { id: string; displayName: string; isUser?: boolean };
 
 export const answerOf = (error: unknown) =>
   (
@@ -68,22 +69,26 @@ export const answerOf = (error: unknown) =>
     } | null
   )?.response;
 
-/** The people selector with the active users who are no guests, one person. */
+const NO_GUESTS = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
+
+/** The people selector with the active users of the given types (no guests by default), one person. */
 export const PersonSelector = ({
   title,
   onChosen,
   onClose,
+  types = NO_GUESTS,
 }: {
   title: string;
   onChosen: (person: TPerson) => void;
   onClose: () => void;
+  types?: EmployeeType[];
 }) => {
   const filter = useMemo(() => {
     const value = new Filter();
-    value.role = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
+    value.role = types;
     value.employeeStatus = EmployeeStatus.Active;
     return value;
-  }, []);
+  }, [types]);
 
   return (
     <Portal
@@ -92,7 +97,16 @@ export const PersonSelector = ({
           useAside
           onClose={onClose}
           onSubmit={(items: TSelectorItem[]) =>
-            onChosen({ id: String(items[0].id), displayName: String(items[0].label) })
+            onChosen({
+              id: String(items[0].id),
+              displayName: String(items[0].label),
+              isUser:
+                "isCollaborator" in items[0] &&
+                items[0].isCollaborator &&
+                !items[0].isOwner &&
+                !items[0].isAdmin &&
+                !items[0].isRoomAdmin,
+            })
           }
           submitButtonLabel=""
           disableSubmitButton={false}
@@ -120,14 +134,17 @@ export const AddMemberDialog = ({
   chosen?: TPerson | null;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const [person, setPerson] = useState<TPerson | null>(chosen);
+  // FileSecurity.AvailableUserAccesses: no room manager for the user type.
   const roles = useMemo(
     () =>
       getAccessOptions(t, RoomsType.EditingRoom, false, false, false, false, false, true).filter(
-        (option): option is AccessOptionType => "access" in option,
+        (option): option is AccessOptionType =>
+          "access" in option &&
+          !(person?.isUser && option.access === ShareAccessRights.RoomManager),
       ),
-    [t],
+    [t, person?.isUser],
   );
-  const [person, setPerson] = useState<TPerson | null>(chosen);
   const [access, setAccess] = useState<ShareAccessRights>(ShareAccessRights.ReadOnly);
   const [isRefused, setIsRefused] = useState(false);
   const [isSending, setIsSending] = useState(false);

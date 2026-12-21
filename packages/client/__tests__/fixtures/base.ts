@@ -40,7 +40,7 @@ import {
   WorkerFixture,
   BASE_URL,
 } from "@docspace/shared/__mocks__/e2e";
-import { allHandlers } from "@docspace/shared/__mocks__/handlers";
+import { allHandlers, forgetRoomsOfPort } from "@docspace/shared/__mocks__/handlers";
 import { ARBITER_FLAG_KEY } from "@docspace/shared/utils/arbiter";
 
 export const TEST_PORT = process.env.PORT || "5110";
@@ -81,6 +81,8 @@ export const test = base.extend<
         () => passthrough(),
       );
 
+      // The rooms the handlers of an earlier test registered would otherwise stay listed.
+      forgetRoomsOfPort(TEST_PORT);
       const worker = new WorkerFixture({
         page,
         initialHandlers: [...allHandlers(TEST_PORT), localePassthrough],

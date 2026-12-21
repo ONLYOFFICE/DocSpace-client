@@ -47,7 +47,7 @@ import {
   WorkerFixture,
   BASE_URL,
 } from "@docspace/shared/__mocks__/e2e";
-import { allHandlers } from "@docspace/shared/__mocks__/handlers";
+import { allHandlers, forgetRoomsOfPort } from "@docspace/shared/__mocks__/handlers";
 import { ARBITER_FLAG_KEY } from "@docspace/shared/utils/arbiter";
 
 import { TEST_PORT } from "./base";
@@ -165,6 +165,8 @@ export const test = base.extend<
   },
   mockRequest: async ({ shared, page }, use) => {
     shared.mockRequest.resetHandlers();
+    // The rooms the dropped handlers registered would otherwise stay listed by the batch and recovery routes.
+    forgetRoomsOfPort(TEST_PORT);
     await use(shared.mockRequest);
   },
 });

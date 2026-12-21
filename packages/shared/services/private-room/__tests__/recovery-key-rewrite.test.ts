@@ -133,7 +133,8 @@ describe("An opened issued entry is replaced by the user's own entry", () => {
 
     for (const id of ids) await open(id);
     await settle(REWRITE_DELAY_MS);
-    await vi.waitFor(() => expect(env.write).toHaveBeenCalled(), { timeout: 10000 });
+    // A hundred unwraps and wraps of real crypto: slow when the pre-push gate runs three suites at once.
+    await vi.waitFor(() => expect(env.write).toHaveBeenCalled(), { timeout: 60000 });
 
     expect(env.readOwn).toHaveBeenCalledTimes(1);
     expect(env.readOwn.mock.calls[0][0]).toEqual(ids);

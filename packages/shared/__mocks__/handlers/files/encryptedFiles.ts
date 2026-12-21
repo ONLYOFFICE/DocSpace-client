@@ -403,8 +403,10 @@ export type RoomFileAccess = {
 
 // The rooms served on each port, newest first: a batch route spans the files
 // of several rooms, as the server's does, and never the rooms of another port.
-// A newer handler set of a room replaces the older one.
-// shortcut: other rooms of earlier handler sets on the port stay listed; fine while no spec reuses a file id in another room.
+// A newer handler set of a room replaces the older one, and the E2E fixtures
+// forget the rooms of a port before each test (`forgetRoomsOfPort`), as they
+// drop its handlers.
+// shortcut: within one test, other rooms of earlier handler sets on the port stay listed; fine while no spec reuses a file id in another room.
 const roomsByPort = new Map<string, RoomFileAccess[]>();
 const roomOfFile = (port: string, fileId: number) =>
   (roomsByPort.get(port) ?? []).find((room) => room.has(fileId));
@@ -424,6 +426,10 @@ export const coverageOfPort = (port: string, keyId: string) => {
 /** The rooms served on a port, ascending by id. */
 export const roomsOfPort = (port: string) =>
   (roomsByPort.get(port) ?? []).slice().sort((a, b) => a.roomId - b.roomId);
+/** Forgets the rooms served on a port; the E2E fixtures call it before each test. */
+export const forgetRoomsOfPort = (port: string) => {
+  roomsByPort.delete(port);
+};
 const isSaasPort = (port: string) =>
   (roomsByPort.get(port) ?? []).some((room) => room.isSaas());
 

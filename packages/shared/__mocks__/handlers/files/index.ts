@@ -141,6 +141,7 @@ export {
 } from "./metadata";
 export {
   encryptedFilesHandlers,
+  forgetRoomsOfPort,
   type EncryptedFileKey,
   type EncryptedFileSeed,
   type EncryptedFileRecord,

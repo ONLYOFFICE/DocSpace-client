@@ -263,17 +263,20 @@ export const useDocsFrameBridge = ({
           getSelection: () => filesSelectionStore.selection.map(toFrameEntity),
           getUserInfo: () => user,
           createFile: async (data) => {
-            const { folderId, title, templateId, formUrl } = (data ?? {}) as {
+            const { folderId, title, templateId, formUrl, formId } = (data ??
+              {}) as {
               folderId?: number | string;
               title: string;
               templateId?: number;
               formUrl?: string;
+              formId?: number;
             };
             const file = await createFile(
               folderId ?? currentFolderId() ?? "@my",
               title,
               templateId,
               formUrl,
+              formId,
             );
             router.refresh();
             return file;

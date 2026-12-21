@@ -189,6 +189,7 @@ const TemplateGallery = () => {
             ref={frameRef}
             src={src}
             title={t("Common:TemplateGallery")}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
             className={classNames(styles.frame, { [styles.pending]: !isReady })}
             data-testid="template_gallery_frame"
           />

@@ -127,6 +127,23 @@ describe("TemplateGallery", () => {
     );
   });
 
+  it("keeps the catalog from navigating the portal", async () => {
+    await renderGallery();
+
+    const sandbox = getFrame().getAttribute("sandbox")?.split(" ");
+    expect(sandbox).toEqual(
+      expect.arrayContaining([
+        "allow-scripts",
+        "allow-same-origin",
+        "allow-popups",
+        "allow-popups-to-escape-sandbox",
+        "allow-downloads",
+      ]),
+    );
+    expect(sandbox).not.toContain("allow-top-navigation");
+    expect(sandbox).not.toContain("allow-top-navigation-by-user-activation");
+  });
+
   it("Forms section", async () => {
     await renderGallery({ isFormRoomRoot: true });
 

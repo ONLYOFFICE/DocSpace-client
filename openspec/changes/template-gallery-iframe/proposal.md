@@ -89,7 +89,8 @@ the entry gone the requirement still holds and is left to the private-rooms work
   only patch it needs, prepared outside this repository, keeps Desktop mode off under `?host=`.
 - The server, changed by the server change `template-gallery-file-url`, which must ship with this one: `createFile`
   takes `formUrl` in place of `formId` and downloads it only under the trusted template address of the
-  configuration (`files:oform:trustedUrl`), and `formId` is ignored.
+  configuration (`files:oform:trustedUrl`), and refuses a `formId` other than 0 with 400. The frame SDK hands the
+  `formId` of an older Embed SDK to the server, so its caller gets that error, not a blank file.
 - The Document Server.
 
 ## Impact

@@ -38,7 +38,6 @@ exports[`FilesStore.getFilesContextOptions — characterization > builds options
   "filling-status",
   "start-filling",
   "reset-and-start-filling",
-  "separator-SubmitToGallery",
   "link-for-room-members",
   "sharing-settings",
   "copy-shared-link",

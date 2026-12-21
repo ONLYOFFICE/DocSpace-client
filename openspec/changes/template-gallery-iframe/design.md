@@ -21,7 +21,8 @@ See proposal.md for why. What shapes the approach:
   (`products/ASC.Files/Core/Core/FileStorageService.cs`), which calls `OFormRequestManager.Get(formUrl, ext)`
   (`products/ASC.Files/Core/Services/OFormService/OFormRequestManager.cs`): it downloads the file only when the
   address lies under `files:oform:trustedUrl` and its path ends with the title's extension, and answers 400
-  otherwise; `formId` is ignored. The same method refuses the Forms section root as a parent, which is why a pick
+  otherwise; a `formId` other than 0 is refused with 400, and the frame SDK (`useSDK.js`, `useDocsFrameBridge.ts`)
+  hands it on, so an older Embed SDK gets that error. The same method refuses the Forms section root as a parent, which is why a pick
   there goes through a form space.
 - **The address is already in the client.** `GET api/2.0/settings` fills `formGallery` from `files:oform`
   (`web/ASC.Web.Api/Api/Settings/SettingsController.cs`, mapped by `FormGalleryDto`

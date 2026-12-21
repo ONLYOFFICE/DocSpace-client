@@ -129,6 +129,21 @@
   `cd packages/client && pnpm exec vitest run src/store/__tests__/OformsStore.test.ts src/store/__tests__/CreateEditRoomStore.formTemplate.test.ts src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions5.test.ts src/components/GlobalEvents`
   and `cd packages/client && pnpm exec playwright test __tests__/template-gallery.spec.ts`.
 
+## 11. Fixes of the review of the four branches (2026-12-21)
+
+- [x] 11.1 Remove `separator-SubmitToGallery`, which outlived its menu item and still showed by the
+  `SubmitToFormGallery` right, from the file menu model and the option lists; verify with
+  `cd packages/client && pnpm exec vitest run src/store/filesStore src/store/contextOptionsStore`, the snapshot of
+  `FilesStore.contextOptions` losing only that key.
+- [x] 11.2 Sandbox the catalog frame (`allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox
+  allow-downloads`: what the catalog uses, its storage, new tabs and downloads, without navigating the portal); verify
+  with `TemplateGallery.test.tsx` "keeps the catalog from navigating the portal" and
+  `cd packages/client && pnpm exec playwright test __tests__/template-gallery.spec.ts`.
+- [x] 11.3 Hand the `formId` of an older Embed SDK to the server from the frame SDK's `createFile` (`useSDK.js`,
+  `useDocsFrameBridge.ts`, `FilesStore.createFile`, `createFile` of `packages/shared/api/files`), which now refuses
+  it with 400; verify with `useSDK.createInPrivateRoom.test.ts` "hands the gallery address and an older SDK's form id
+  to the server".
+
 ## Workflow follow-up
 
 - Deliver the catalog patch (no Desktop mode under `?host=`) to the templates team; the `id` and `ext` of the first

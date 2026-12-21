@@ -98,6 +98,11 @@ or open a dialog.
 - **WHEN** a page of another origin posts a template-opening message to the client while the gallery is open
 - **THEN** no file is created and no dialog opens
 
+#### Scenario: Catalog sandbox
+
+- **WHEN** the catalog frame is shown
+- **THEN** it is sandboxed: the catalog runs its scripts on its own origin, opens new tabs that are not sandboxed and downloads files, but cannot navigate the portal page
+
 ### Requirement: Theme of the catalog
 
 The catalog SHALL NOT follow the portal's dark theme or accent colour: it is shown in its own light palette in

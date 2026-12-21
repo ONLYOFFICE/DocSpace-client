@@ -169,9 +169,15 @@ const useSDK = ({
             break;
           case "createFile":
             {
-              const { folderId, title, templateId, formUrl } = data;
+              const { folderId, title, templateId, formUrl, formId } = data;
               await assertFrameCreate(folderId, false, false);
-              res = await createFile(folderId, title, templateId, formUrl);
+              res = await createFile(
+                folderId,
+                title,
+                templateId,
+                formUrl,
+                formId,
+              );
 
               refreshFiles();
             }

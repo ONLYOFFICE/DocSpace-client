@@ -178,9 +178,10 @@ Developer Tools.
 
 ### Requirement: Navigation sub-items
 
-A plugin's navigation item SHALL show its sub-items one level deep in its sub-menu, like the portal's own sections;
-each SHALL open its own page and be marked while open, and exist only while the item itself is shown and only in the
-item's sections, its own `appears` narrowing them.
+A plugin's navigation item SHALL show its sub-items one level deep in its sub-menu, in the plugin's order, like the
+portal's own sections; each SHALL open its own page and be marked while open, get the Home page and Developer Tools
+cards an item gets, and exist only while the item itself is shown and only in the item's sections, its own `appears`
+narrowing them.
 
 #### Scenario: Sub-item of a hidden item
 

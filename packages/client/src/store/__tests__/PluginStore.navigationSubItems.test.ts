@@ -72,7 +72,7 @@ const item = (key: string, extra: Omit<TestItem, "key"> = {}) => ({
   ...extra,
 });
 
-const loadItems = (items: TestItem[], userId = "employee") => {
+const createLoader = (userId = "employee") => {
   const store = new PluginStore(
     { culture: "en" } as unknown as SettingsStore,
     {} as unknown as SelectedFolderStore,
@@ -80,23 +80,30 @@ const loadItems = (items: TestItem[], userId = "employee") => {
     {} as unknown as CurrentTariffStatusStore,
   );
 
+  let current: TestItem[] = [];
+
   const plugin = {
     name: "demo",
     enabled: true,
     version: "1.0.0",
     iconUrl: "https://portal.test/plugins/demo",
     getArticleNavigationItems: () =>
-      new Map(items.map((value) => [value.key, value])),
+      new Map(current.map((value) => [value.key, value])),
   };
 
   runInAction(() => {
     store.plugins = [plugin] as unknown as TPlugin[];
   });
 
-  store.updateArticleNavigationItems(plugin.name);
+  return (items: TestItem[]) => {
+    current = items;
+    store.updateArticleNavigationItems(plugin.name);
 
-  return store.articleNavigationItemsList ?? [];
+    return store.articleNavigationItemsList ?? [];
+  };
 };
+
+const loadItems = (items: TestItem[]) => createLoader()(items);
 
 describe("PluginStore article navigation sub-items", () => {
   it("lists the sub-items after their item, marked with its key", () => {
@@ -186,5 +193,40 @@ describe("PluginStore article navigation sub-items", () => {
     ]);
 
     expect(list.map(({ key }) => key)).toEqual(["meetings", "meetings-history"]);
+    expect(list[1].value).not.toHaveProperty("items");
+  });
+
+  it("skips an entry of items that is not an item and keeps the rest", () => {
+    const list = loadItems([
+      item("meetings", {
+        items: [null, false, item("meetings-history")] as unknown as TestItem[],
+      }),
+      item("chat", { items: {} as unknown as TestItem[] }),
+    ]);
+
+    expect(list.map(({ key, value }) => [key, value.parentKey])).toEqual([
+      ["meetings", undefined],
+      ["meetings-history", "meetings"],
+      ["chat", undefined],
+    ]);
+  });
+
+  it("redraws the sub-items in the order of an update", () => {
+    const load = createLoader();
+
+    load([item("meetings", { items: [item("history"), item("rooms")] })]);
+
+    const list = load([
+      item("meetings", {
+        items: [item("rooms"), item("calendar"), item("history")],
+      }),
+    ]);
+
+    expect(list.map(({ key }) => key)).toEqual([
+      "meetings",
+      "rooms",
+      "calendar",
+      "history",
+    ]);
   });
 });

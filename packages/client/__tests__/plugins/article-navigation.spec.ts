@@ -510,6 +510,8 @@ const HISTORY_KEY = "subnav-kit-history";
 const HIDDEN_KEY = "subnav-kit-hidden";
 const ORPHAN_KEY = "subnav-kit-orphan";
 const STRAY_KEY = "subnav-kit-stray";
+const TOOLS_KEY = "subnav-kit-tools";
+const TOOLS_LOG_KEY = "subnav-kit-tools-log";
 
 const subNavPluginSource = (plugin: { name: string }) => `
 import { jsx } from "react/jsx-runtime";
@@ -534,6 +536,10 @@ const entries = new Map(
       appears: ["Files"],
       users: ["nobody"],
       items: [item("orphan", "Orphan")],
+    }),
+    item("tools", "Tools", {
+      appears: ["DeveloperTools"],
+      items: [item("tools-log", "Tools log", { developerToolsCard: {} })],
     }),
   ].map((entry) => [entry.key, entry]),
 );
@@ -636,5 +642,25 @@ test.describe("Article Navigation sub-items", () => {
     await page.goto(`${baseUrl}/portal-settings/p/${STRAY_KEY}`);
     await page.waitForURL((url) => !url.pathname.includes("/p/"));
     await expect(page.locator(`#${STRAY_KEY}-page`)).toHaveCount(0);
+  });
+
+  test("A sub-item's card on the Developer Tools overview opens its page", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    const card = devToolsCard(page, TOOLS_LOG_KEY);
+
+    await expect(card).toContainText("Tools log");
+    await expect(devToolsCard(page, TOOLS_KEY)).toHaveCount(0);
+
+    await card.getByRole("link", { name: "Open", exact: true }).click();
+    await page.waitForURL(`**/developer-tools/p/${TOOLS_LOG_KEY}`);
+
+    await expect(page.locator(`#${TOOLS_LOG_KEY}-page`)).toBeVisible();
+    await expect(page.locator(navItem(TOOLS_LOG_KEY))).toHaveClass(/active/);
   });
 });

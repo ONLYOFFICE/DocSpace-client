@@ -2546,7 +2546,7 @@ class PluginStore {
       matchesUserAccess(value, user);
 
     const toClientItem = (
-      value: IArticleNavigationItem,
+      { items: _subItems, ...value }: IArticleNavigationItem,
       parentKey?: string,
     ): IArticleNavigationItemClient => ({
       ...value,
@@ -2569,8 +2569,9 @@ class PluginStore {
 
       actualItems.set(key, toClientItem(value));
 
-      for (const subItem of subItems ?? []) {
-        if (!isShown(subItem)) continue;
+      for (const subItem of Array.isArray(subItems) ? subItems : []) {
+        if (!subItem || typeof subItem !== "object" || !isShown(subItem))
+          continue;
 
         actualItems.set(
           subItem.key,
@@ -2588,11 +2589,7 @@ class PluginStore {
       }
     }
 
-    this.removeMissingItems(
-      this.articleNavigationItems,
-      plugin.name,
-      new Set(actualItems.keys()),
-    );
+    this.removeMissingItems(this.articleNavigationItems, plugin.name, new Set());
 
     actualItems.forEach((value, key) => {
       this.articleNavigationItems.set(key, value);

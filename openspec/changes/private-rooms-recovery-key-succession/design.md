@@ -914,8 +914,18 @@ the assigned owners and the deleted entries as they are on the server, and
 a list filled before a key exists stays stored; a page of stage 3a behaves
 as stage 3a specified.
 
-The library built for the Document Server has to keep its bytes; task 7.3
-records the two hashes here.
+The library built for the Document Server keeps its bytes (task 7.3,
+2026-12-21): `pnpm run build:crypto` at `5db0532556a`, the commit before
+this change, and at `cd2330aaed4` gives files of 226 325 bytes that are
+equal byte for byte once the commit stamp is the same. The base was built
+in a worktree with its own install from its lockfile. `LIBRARY_VERSION`
+stays `2.2.1`. The file of the head is SHA-256
+`8161a855d0a6981ad5b4d8bbd367f4534714037f64e7f7bbfa3a55bdca1067d7` with
+the stamp `cd2330aaed4a`, the file of the base
+`c6906dc733a007aa7be466aa8767ae23a0232ea4e10f5c1319704cf91e1a766f` with
+the stamp `5db0532556a8`; both with the stamp written as `STAMP` hash to
+`b89652ba28266bb36a2ab20dee1ae42c96cf712f1ffd2d68be4b556563dc53c3`, the
+value stage 3a recorded.
 
 ## Open Questions
 

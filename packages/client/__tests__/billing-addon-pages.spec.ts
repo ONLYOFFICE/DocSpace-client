@@ -1562,3 +1562,92 @@ test.describe("Add-on pages with a transaction history", () => {
     ]);
   });
 });
+
+test.describe("Disk storage page: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const trackPurchase = (page: Page) => {
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (
+        pathname.endsWith("/portal/payment/deposit") ||
+        pathname.endsWith("/portal/payment/updatewallet")
+      )
+        requests.push(`${request.method()} ${pathname.split("/").pop()}`);
+    });
+    return requests;
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "addon-pages", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest);
+    mockRequest.use(
+      ...walletServicesHandler(),
+      ...servicePageHandlers(),
+      balanceHandler(5),
+      storageSubscriptionTariff(() => 0),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up buys no storage and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+    const requests = trackPurchase(page);
+
+    await openStorage(page, baseUrl);
+    await chooseStoragePlan(page, "100");
+    await expect(storageOkButton(page)).toHaveText("Top up & Upgrade", FIRST_RENDER);
+
+    await storageOkButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(storageOkButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "storage-top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed buys no storage and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+    const requests = trackPurchase(page);
+
+    await openStorage(page, baseUrl);
+    await chooseStoragePlan(page, "100");
+    await expect(storageOkButton(page)).toHaveText("Top up & Upgrade", FIRST_RENDER);
+
+    await storageOkButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(storageOkButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "storage-top-up-unconfirmed.png");
+  });
+});

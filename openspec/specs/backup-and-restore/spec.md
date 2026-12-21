@@ -55,13 +55,20 @@ progress shown, and it SHALL be possible to cancel it.
 
 On SaaS, once the month's free backups are used up, a backup SHALL be paid from the wallet. With a short balance the
 payer with a linked card SHALL be offered `Common:TopUpAndMakeCopy`, which tops up first and creates no copy when the
-top-up fails; without a card the top-up dialog SHALL open; another administrator SHALL be blocked with an explanation;
-a payment method that settles later SHALL lead to the wallet top-up.
+payment is declined or cannot be confirmed; without a card the top-up dialog SHALL open; another administrator SHALL
+be blocked with an explanation; a payment method that settles later SHALL lead to the wallet top-up.
 
 #### Scenario: Non-payer short of credits
 
 - **WHEN** an administrator who is not the payer makes a paid backup with too little in the wallet
 - **THEN** the copy is blocked and the reason is explained
+
+#### Scenario: Payment that cannot be confirmed
+
+- **WHEN** the server cannot tell whether the top-up payment went through
+- **THEN** the payer is asked to check the balance, no copy is created and the balance is read again
+- **AND** the next attempt reads the balance first, charges nothing while it cannot be read, and then tops up only what
+  is missing
 
 ### Requirement: Automatic backup
 

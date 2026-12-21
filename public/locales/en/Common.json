@@ -2474,6 +2474,7 @@
   "RoomToArchiveMove": "Room moved to {{sectionName}}",
   "RoomUnpinned": "Room unpinned",
   "RoomUpdateAccess": "has been assigned role",
+  "RoomUserAddedByOrganization": "Users added by a recovery administrator.",
   "RoomUsers": "Users",
   "RoomWatermarkDisabled": "Watermark for files in the room disabled",
   "RoomWatermarkSet": "Watermark for files in the room enabled",

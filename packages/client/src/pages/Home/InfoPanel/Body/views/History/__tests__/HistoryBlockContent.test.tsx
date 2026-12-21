@@ -4,14 +4,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { FeedActionKeys } from "@docspace/shared/api/rooms/types";
 
 import { getFeedInfo } from "../FeedInfo";
+import HistoryTitleBlock from "../HistoryBlockContent/HistoryTitleBlock";
 import HistoryBlockContent from "../HistoryBlockContent";
+
+vi.mock("react-i18next", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  withTranslation: () => (component: unknown) => component,
+}));
 
 const keysIssuedFeed = {
   id: 7,
@@ -36,5 +42,32 @@ describe("History — key writes", () => {
     );
 
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+const addedByOrganizationFeed = {
+  id: 8,
+  action: { id: 5181, key: FeedActionKeys.RoomUserAddedByOrganization },
+  date: "2026-12-21T10:00:00",
+  initiator: { id: "admin-1", displayName: "Recovery Admin" },
+  data: { user: { id: "user-2", displayName: "Bob Member" }, access: "2" },
+  related: [],
+} as never;
+
+// RoomUserAddedByOrganizationInterpreter, ../server at 7334b44752
+describe("A recovery administrator adds a member to a private room from the tab", () => {
+  it("Addition in the history of the room", () => {
+    render(
+      <Provider
+        infoPanelStore={{ historyWithFileList: false, openUser: () => {} }}
+        userStore={{ user: {} }}
+      >
+        <HistoryTitleBlock feed={addedByOrganizationFeed} />
+      </Provider>,
+    );
+
+    expect(getFeedInfo(addedByOrganizationFeed)).toMatchObject({ targetType: "user", actionType: "create" });
+    expect(screen.getByText("Common:RoomUserAddedByOrganization")).toBeInTheDocument();
+    expect(screen.getByTestId("history_user_link_0")).toHaveTextContent("Bob Member");
   });
 });

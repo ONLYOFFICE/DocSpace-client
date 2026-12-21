@@ -487,6 +487,7 @@ export enum FeedActionKeys {
   RoomExternalLinkDeleted = "RoomExternalLinkDeleted",
   RoomExternalLinkRevoked = "RoomExternalLinkRevoked",
   RoomCreateUser = "RoomCreateUser",
+  RoomUserAddedByOrganization = "RoomUserAddedByOrganization",
   RoomChangeOwner = "RoomChangeOwner",
   RoomUpdateAccessForUser = "RoomUpdateAccessForUser",
   RoomRemoveUser = "RoomRemoveUser",

@@ -398,6 +398,11 @@ export const feedInfo = [
     actionType: FeedAction.Create,
   },
   {
+    key: FeedActionKeys.RoomUserAddedByOrganization,
+    targetType: FeedTarget.User,
+    actionType: FeedAction.Create,
+  },
+  {
     key: FeedActionKeys.RoomUpdateAccessForUser,
     targetType: FeedTarget.User,
     actionType: FeedAction.Update,

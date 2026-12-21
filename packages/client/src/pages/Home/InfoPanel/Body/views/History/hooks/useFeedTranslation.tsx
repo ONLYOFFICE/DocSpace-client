@@ -438,6 +438,8 @@ export const useFeedTranslation = (
       case FeedActionKeys.RoomCreateUser:
         if (hasRelatedItems) return t("Common:RoomCreateUserCount", { count });
         return t("Common:RoomCreateUser");
+      case FeedActionKeys.RoomUserAddedByOrganization:
+        return t("Common:RoomUserAddedByOrganization");
       case FeedActionKeys.RoomUpdateAccessForUser:
         return t("Common:RoomUpdateAccess");
       case FeedActionKeys.RoomRemoveUser:

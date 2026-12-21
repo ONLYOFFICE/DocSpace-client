@@ -312,7 +312,7 @@ describe("updatePlugins", () => {
 
     store.setIsLoaded(true);
 
-    const reload = store.updatePlugins(true);
+    const reload = store.updatePlugins();
 
     expect(store.isLoaded).toBe(false);
 
@@ -334,7 +334,7 @@ describe("updatePlugins", () => {
 
     vi.mocked(api.plugins.getPlugins).mockResolvedValueOnce([]);
 
-    await store.updatePlugins(true);
+    await store.updatePlugins();
 
     expect(addAbortControllers).not.toHaveBeenCalled();
     expect(api.plugins.getPlugins).toHaveBeenCalledWith(null);
@@ -1289,7 +1289,7 @@ describe("personal events and the session", () => {
       ownModulePlugin(),
     ]);
 
-    const load = store.updatePlugins(true);
+    const load = store.updatePlugins();
 
     await vi.advanceTimersByTimeAsync(PLUGIN_WAIT_MS - 1);
     expect(store.isLoaded).toBe(false);
@@ -1933,7 +1933,7 @@ describe("personal changes and the plugin list", () => {
 
     store.setIsInit(true);
 
-    const load = store.updatePlugins(true);
+    const load = store.updatePlugins();
     const change = store.handlePersonalPluginStateChange({
       webPluginName: "own",
       enabled: true,

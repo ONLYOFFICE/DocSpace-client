@@ -338,7 +338,7 @@ The system SHALL hand the file keys to the added member in the steps of a recove
 - **THEN** the server's answer that the person is a member already leads to the hand-out for the files that person still lacks, and no second membership is made
 
 ### Requirement: A recovery administrator assigns an owner to a room whose owner is gone
-The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on a room that is not archived and whose owner is disabled or removed, for a person chosen among the active DocSpace admins and room admins, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
+The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on a room, archived or not, whose owner is disabled or removed, for a person chosen among the active DocSpace admins and room admins, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
 
 #### Scenario: Owner assigned
 - **WHEN** the administrator assigns a member who holds the keys of the files of the room
@@ -359,6 +359,10 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on 
 #### Scenario: Room with an acting owner
 - **WHEN** the owner of a room is an active user
 - **THEN** the action is not offered
+
+#### Scenario: Archived room whose owner is gone
+- **WHEN** an archived room has an owner who is disabled or removed
+- **THEN** the action is offered on it, and Common:OrganizationKeyRoomAddMember is not
 
 #### Scenario: Users and guests are not offered as owners
 - **WHEN** the administrator chooses the new owner

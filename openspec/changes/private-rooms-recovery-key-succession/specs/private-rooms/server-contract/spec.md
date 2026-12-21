@@ -333,11 +333,15 @@ The server SHALL let a recovery administrator add one active user who holds a pe
 - **THEN** each refusal can be told from the others by the answer
 
 ### Requirement: A recovery administrator assigns an owner to a private room whose owner is gone
-The server SHALL let a recovery administrator make a member of the room the owner of a private room that is not archived only while the present owner is disabled or removed, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key. It SHALL write an entry into the history of the room and record the action in the audit trail.
+The server SHALL let a recovery administrator make a member of the room the owner of a private room, archived or not, only while the present owner is disabled or removed, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key. It SHALL write an entry into the history of the room and record the action in the audit trail.
 
 #### Scenario: Owner assigned
 - **WHEN** the owner of the room was removed and the named member holds the file keys
 - **THEN** the member becomes the owner, and the history of the room names the assignment
+
+#### Scenario: Archived room whose owner is gone
+- **WHEN** the room is archived, its owner is disabled, and the named member holds the file keys
+- **THEN** the member becomes the owner, and the room stays archived
 
 #### Scenario: Acting owner
 - **WHEN** the present owner of the room is an active user

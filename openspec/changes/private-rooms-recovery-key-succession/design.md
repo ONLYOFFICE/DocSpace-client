@@ -352,8 +352,9 @@ What the mocks of group 2 model, and what not (tasks 2.2 to 2.4):
   the recovery administrator: it names rooms with owners, marks and counts
   and no file, member or entry.
 
-Server group 5 as it landed so far, read on 2026-12-21 at `7334b44752`
-(server tasks 5.1 `f94846cde3`, 5.2 `68a111ee83`, 5.3 `7334b44752`):
+Server group 5 as it landed, read on 2026-12-21 at `d33601cb93`
+(server tasks 5.1 `f94846cde3`, 5.2 `68a111ee83`, 5.3 `7334b44752`,
+5.4 `b56a3b5e8a`, the folder run 5.5 `d33601cb93`):
 
 - `AddRecoveryRoomMember` runs `FileStorageService.AddRecoveryRoomMemberAsync`:
   after the checks of the key and the room it answers 400 for no active
@@ -367,10 +368,44 @@ Server group 5 as it landed so far, read on 2026-12-21 at `7334b44752`
   `RoomUserAddedByOrganizationInterpreter`, a `RoomUserAccessBaseInterpreter`
   like the one of `RoomCreateUser`: the data are the added user and the
   role, the initiator is the recovery administrator. The client's history
-  renders no entry for an action it does not know, so until task 5.5 the
-  entry is listed by the server and not shown.
+  renders no entry for an action it does not know; task 5.5 shows it.
 - The acting owner gets one email (`SendRoomUserAddedByOrganizationAsync`),
   none when disabled, removed or the caller.
+- `SetRecoveryRoomOwner` runs `FileStorageService.AssignRecoveryRoomOwnerAsync`
+  under a lock per room: after the checks of the key and the room it
+  answers 422 while the owner's account is active, 400 for a user who is
+  not an active member of the room, 403 for a user or a guest, 403 with
+  the type of a missing encryption key for no personal key, 409 while a
+  file of the room with a wrap has no key of that user. It changes the
+  owner with `ChangeOwnerAsync` (history `RoomChangeOwner`), records
+  `RecoveryKeyRoomOwnerAssigned` in the audit and answers `roomId` and
+  `ownerId`. The mock of the owner refuses differently; task 7.6 aligns it.
+
+Server group 6 as it landed so far, read on 2026-12-21 at `571a4e579c`
+(server tasks 6.1 `9671a42ea6`, 6.2 `854ac14299`, 6.3 `80684e659d`,
+6.4 `571a4e579c`):
+
+- `GetRecoveryKeyRoomWraps` (`RecoveryKeyManager.GetRoomWrapsAsync`): wraps
+  of the current key for the encrypted files of the room in all its
+  folders, by ascending `fileId` after `afterFileId`, at most `count`
+  (1-200), with `hasMore`; `makerId` is read from the wrap itself, an empty
+  id when the wrap does not parse.
+- `GetRecoveryKeyFileHeaders` (`GetRoomHeadersAsync`): at most 50 distinct
+  ids, more is 400; for the files with a wrap of the current key the first
+  4096 bytes in base64 (a short file whole), by ascending `fileId`; other
+  ids are left out. The answer is given only after the audit
+  (`RecoveryKeyHeadersRead`) is stored.
+- `DeleteRecoveryKeyWraps` (`DeleteRoomWrapsAsync`): the checks of the key
+  and the room, the limit of ids, then the caller's `passwordHash` with the
+  same refusal types as the key; a refusal of the role or the room is 403
+  without them. It deletes the wraps of the current key under the key lock
+  and answers `fileIds` of the files that lost one; audit
+  `RecoveryKeyWrapsDeleted`. Task 4.5 already reads these types.
+- `SetRecoveryKeyVerified` (`SetVerifiedAsync`): no id is 400, an id that
+  is not the active key is 409; it stores `verifiedOn` with the key,
+  records `RecoveryKeyVerified` and answers `id` and `verifiedOn`.
+  `verifiedOn` is now filled in the coverage summary and the rooms list;
+  a replaced key has none.
 
 ## Goals / Non-Goals
 

@@ -1075,6 +1075,10 @@ the plan are listed in the proposal, "Decided by the owner of the plan".
 
 ## Results of the closing tasks
 
+- Task 7.7, 2026-12-22: `pnpm test:pre-push:no-cache` passed in 246 s
+  (common, openspec, and tsc, lint and unit tests of the six packages);
+  `npx -y @fission-ai/openspec@2.3.0 validate --all --strict` passed, 65 of
+  65.
 - Task 7.1, 2026-12-22: the whole client E2E suite ran under Docker
   (tests-dev), the private-room specs included: 355 passed, 3 skipped, 1
   failed. The failure was `plugins/settings-tab.spec.ts`: the organization

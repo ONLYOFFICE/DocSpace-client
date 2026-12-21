@@ -356,7 +356,7 @@ describe("The result of the check names the bad entries and who wrote them", () 
 describe("Bad entries are deleted from the tab only after a separate confirmation", () => {
   it("Deletion confirmed", async () => {
     const onDeleted = vi.fn();
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 3, passwordRefused: false, passwordBlocked: false });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 3, left: [], passwordRefused: false, passwordBlocked: false });
     const { user } = await runWith(twoAuthors, { onDeleted });
     const dialog = await openDeletion(user);
 
@@ -385,7 +385,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
   });
 
   it("Password refused", async () => {
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, passwordRefused: true, passwordBlocked: false });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, left: twoAuthors.bad, passwordRefused: true, passwordBlocked: false });
     const { user } = await runWith(twoAuthors);
     const dialog = await openDeletion(user);
 
@@ -399,7 +399,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
   });
 
   it("Attempts blocked (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordBlockedException)", async () => {
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, passwordRefused: false, passwordBlocked: true });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, left: twoAuthors.bad, passwordRefused: false, passwordBlocked: true });
     const { user } = await runWith(twoAuthors);
     const dialog = await openDeletion(user);
 
@@ -412,7 +412,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
   });
 
   it("Password not kept", async () => {
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, passwordRefused: true, passwordBlocked: false });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, left: twoAuthors.bad, passwordRefused: true, passwordBlocked: false });
     const { user } = await runWith(twoAuthors);
     const dialog = await openDeletion(user);
     const field = within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword");
@@ -446,7 +446,12 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
   });
 
   it("Deletion refused for a room", async () => {
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 2, passwordRefused: false, passwordBlocked: false });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({
+      deleted: 2,
+      left: [twoAuthors.bad[2]],
+      passwordRefused: false,
+      passwordBlocked: false,
+    });
     const { user } = await runWith(twoAuthors);
     const dialog = await openDeletion(user);
 
@@ -455,6 +460,10 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
     expect(await screen.findByTestId("organization_key_wraps_deleted")).toHaveTextContent(
       'Common:OrganizationKeyCheckWrapsDeleted {"count":2}',
     );
+    expect(screen.getByTestId("organization_key_wraps_result")).toHaveTextContent(
+      'Common:OrganizationKeyCheckWrapsBad {"count":1}',
+    );
+    expect(screen.getByTestId("organization_key_wraps_delete")).toBeInTheDocument();
   });
 });
 
@@ -468,7 +477,7 @@ describe("The dialog of the deletion is usable from the keyboard", () => {
   });
 
   it("marks the field invalid after a refusal", async () => {
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, passwordRefused: true, passwordBlocked: false });
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, left: twoAuthors.bad, passwordRefused: true, passwordBlocked: false });
     const { user } = await runWith(twoAuthors);
     const dialog = await openDeletion(user);
     const field = within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword");

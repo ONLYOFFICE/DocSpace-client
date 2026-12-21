@@ -435,4 +435,4 @@ The system SHALL offer Common:OrganizationKeyCheckWrapsDelete only on a result t
 
 #### Scenario: Deletion refused for a room
 - **WHEN** the server refuses the deletion for one room for another reason than the password
-- **THEN** the entries of the other rooms are deleted, and the number shown is the number deleted
+- **THEN** the entries of the other rooms are deleted, the number shown is the number deleted, and the entries of the refused room stay shown and offered for deletion

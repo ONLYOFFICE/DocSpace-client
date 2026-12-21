@@ -217,6 +217,8 @@ export async function verifyRecoveryWraps(params: {
 
 export type DeleteBadResult = {
   deleted: number;
+  /** The bad entries no request deleted: those of a refused room or after a refused password. */
+  left: VerifyBadEntry[];
   /** The server refused the password: the deletion stopped there. */
   passwordRefused: boolean;
   /** The server blocks the attempts of the caller's password: the deletion stopped there. */
@@ -241,31 +243,38 @@ export async function deleteBadRecoveryWraps(params: {
   passwordHash: string;
 }): Promise<DeleteBadResult> {
   const { bad, passwordHash } = params;
-  if (!passwordHash) return { deleted: 0, passwordRefused: false, passwordBlocked: false };
+  if (!passwordHash) {
+    return { deleted: 0, left: [...bad], passwordRefused: false, passwordBlocked: false };
+  }
 
   const byRoom = new Map<number, number[]>();
   for (const entry of bad) {
     byRoom.set(entry.roomId, [...(byRoom.get(entry.roomId) ?? []), entry.fileId]);
   }
   let deleted = 0;
+  const sent = new Set<number>();
+  const leftOf = () => bad.filter((entry) => !sent.has(entry.fileId));
   for (const [roomId, fileIds] of Array.from(byRoom).sort(([a], [b]) => a - b)) {
     for (let i = 0; i < fileIds.length; i += DELETE_BATCH) {
       try {
-        const answer = await deleteRecoveryKeyWraps(
-          roomId,
-          fileIds.slice(i, i + DELETE_BATCH),
-          passwordHash,
-        );
+        const batch = fileIds.slice(i, i + DELETE_BATCH);
+        const answer = await deleteRecoveryKeyWraps(roomId, batch, passwordHash);
         deleted += answer.fileIds.length;
+        batch.forEach((fileId) => sent.add(fileId));
       } catch (error) {
         const refusal = passwordRefusalOf(error);
         if (refusal) {
-          return { deleted, passwordRefused: refusal === "refused", passwordBlocked: refusal === "blocked" };
+          return {
+            deleted,
+            left: leftOf(),
+            passwordRefused: refusal === "refused",
+            passwordBlocked: refusal === "blocked",
+          };
         }
         // Any other refusal is the room's: the next room goes on.
         break;
       }
     }
   }
-  return { deleted, passwordRefused: false, passwordBlocked: false };
+  return { deleted, left: leftOf(), passwordRefused: false, passwordBlocked: false };
 }

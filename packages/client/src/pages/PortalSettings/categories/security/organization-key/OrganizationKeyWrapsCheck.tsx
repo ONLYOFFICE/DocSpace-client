@@ -86,7 +86,7 @@ const DeleteBadDialog = ({
   onClose,
 }: {
   bad: VerifyBadEntry[];
-  onDeleted: (count: number) => void;
+  onDeleted: (count: number, left: VerifyBadEntry[]) => void;
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
@@ -107,7 +107,7 @@ const DeleteBadDialog = ({
     setIsLoading(false);
     if (result.passwordBlocked) setRefusal("blocked");
     else if (result.passwordRefused) setRefusal("refused");
-    else onDeleted(result.deleted);
+    else onDeleted(result.deleted, result.left);
   };
 
   return (
@@ -257,7 +257,7 @@ export const WrapsCheckDialog = ({
   for (const entry of result?.bad ?? []) {
     byAuthor.set(entry.makerId, (byAuthor.get(entry.makerId) ?? 0) + 1);
   }
-  const canDelete = !!result && !result.stopped && result.bad.length > 0 && deleted === null;
+  const canDelete = !!result && !result.stopped && result.bad.length > 0;
 
   return (
     <>
@@ -338,9 +338,10 @@ export const WrapsCheckDialog = ({
       {isDeleting && result ? (
         <DeleteBadDialog
           bad={result.bad}
-          onDeleted={(count) => {
+          onDeleted={(count, left) => {
             setIsDeleting(false);
-            setDeleted(count);
+            setDeleted((before) => (before ?? 0) + count);
+            setResult({ ...result, bad: left });
             onDeleted();
           }}
           onClose={() => setIsDeleting(false)}

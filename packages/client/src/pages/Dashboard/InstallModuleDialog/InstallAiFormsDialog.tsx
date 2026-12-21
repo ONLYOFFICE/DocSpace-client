@@ -76,7 +76,6 @@ import {
   AI_FORMS_INSTALL_STEPS,
   installAiFormsModule,
   type AiFormsInstallStepId,
-  type LibraryUploadProgress,
 } from "../installFlow";
 import { InstallModuleDialog, type InstallStep } from "./InstallModuleDialog";
 import styles from "./InstallModuleDialog.module.scss";
@@ -85,7 +84,7 @@ type InstallAiFormsDialogProps = {
   visible: boolean;
   onClose: () => void;
   onInstalled: () => void;
-  installAiForms?: (roomId: number, libraryId?: number) => Promise<void>;
+  installAiForms?: (roomId: number) => Promise<void>;
   uninstallAiForms?: () => Promise<void>;
   skipConfirm?: boolean;
 };
@@ -100,8 +99,6 @@ const InstallAiFormsDialogComponent = ({
 }: InstallAiFormsDialogProps) => {
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
-  const [libraryProgress, setLibraryProgress] =
-    React.useState<LibraryUploadProgress | null>(null);
 
   const steps: InstallStep[] = React.useMemo(
     () =>
@@ -110,7 +107,6 @@ const InstallAiFormsDialogComponent = ({
           "create-room": t("Common:DashboardInstallStepCreateRoom"),
           "invite-everyone": t("Common:DashboardInstallStepInviteEveryone"),
           "create-blank-form": t("Common:DashboardInstallStepCreateBlankForm"),
-          "upload-library": t("Common:DashboardInstallStepUploadLibrary"),
         };
         const descriptions: Record<AiFormsInstallStepId, string> = {
           "create-room": t("Common:DashboardInstallStepCreateRoomDescription"),
@@ -120,36 +116,17 @@ const InstallAiFormsDialogComponent = ({
           "create-blank-form": t(
             "Common:DashboardInstallStepCreateBlankFormDescription",
           ),
-          "upload-library": t(
-            "Common:DashboardInstallStepUploadLibraryDescription",
-          ),
         };
-        let description = descriptions[id];
-        if (id === "upload-library" && libraryProgress?.total) {
-          const percent = Math.min(
-            100,
-            Math.floor(
-              (libraryProgress.uploaded / libraryProgress.total) * 100,
-            ),
-          );
-          description = t("Common:DashboardInstallStepUploadLibraryProgress", {
-            percent,
-          });
-        }
-        return { id, label: labels[id], description };
+        return { id, label: labels[id], description: descriptions[id] };
       }),
-    [libraryProgress, t],
+    [t],
   );
 
   const handleInstall = React.useCallback(
     async (onStep: (id: string) => void, signal: AbortSignal) => {
-      setLibraryProgress(null);
-      const { roomId, libraryId } = await installAiFormsModule(
-        onStep,
-        (progress) => setLibraryProgress(progress),
-        signal,
-      );
-      await installAiForms?.(roomId, libraryId);
+      const { roomId } = await installAiFormsModule(onStep);
+      if (signal.aborted) return;
+      await installAiForms?.(roomId);
     },
     [installAiForms],
   );
@@ -157,10 +134,6 @@ const InstallAiFormsDialogComponent = ({
   const handleCleanup = React.useCallback(async () => {
     await uninstallAiForms?.();
   }, [uninstallAiForms]);
-
-  React.useEffect(() => {
-    if (!visible) setLibraryProgress(null);
-  }, [visible]);
 
   const bullets = [
     {

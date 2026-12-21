@@ -126,6 +126,7 @@ import {
 } from "../helpers/plugins/utils";
 import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
 import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
+import { appearsInSection } from "../helpers/plugins/navigation";
 import {
   clashesWith,
   getPluginLoadKey,
@@ -2505,34 +2506,52 @@ class PluginStore {
 
     const actualItems = new Map<string, IArticleNavigationItemClient>();
 
-    for (const [key, value] of Array.from(items)) {
-      const correctUserType = matchesUserRole(value.usersTypes, userRole);
+    const isShown = (value: IArticleNavigationItem) =>
+      matchesUserRole(value.usersTypes, userRole) &&
+      (value.devices ? value.devices.includes(device) : true) &&
+      matchesUserAccess(value, user);
 
-      const correctDevice = value.devices
-        ? value.devices.includes(device)
-        : true;
+    const toClientItem = (
+      value: IArticleNavigationItem,
+      parentKey?: string,
+    ): IArticleNavigationItemClient => ({
+      ...value,
+      icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
+      pluginName: plugin.name,
+      parentKey,
+      dashboardCard: value.dashboardCard && {
+        ...value.dashboardCard,
+        description: value.dashboardCard.description ?? plugin.descriptionLocale,
+      },
+      developerToolsCard: value.developerToolsCard && {
+        ...value.developerToolsCard,
+        description:
+          value.developerToolsCard.description ?? plugin.descriptionLocale,
+      },
+    });
 
-      const correctAccess = matchesUserAccess(value, user);
+    for (const [key, { items: subItems, ...value }] of Array.from(items)) {
+      if (!isShown(value)) continue;
 
-      if (!correctUserType || !correctDevice || !correctAccess) continue;
+      actualItems.set(key, toClientItem(value));
 
-      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`;
+      for (const subItem of subItems ?? []) {
+        if (!isShown(subItem)) continue;
 
-      actualItems.set(key, {
-        ...value,
-        icon,
-        pluginName: plugin.name,
-        dashboardCard: value.dashboardCard && {
-          ...value.dashboardCard,
-          description:
-            value.dashboardCard.description ?? plugin.descriptionLocale,
-        },
-        developerToolsCard: value.developerToolsCard && {
-          ...value.developerToolsCard,
-          description:
-            value.developerToolsCard.description ?? plugin.descriptionLocale,
-        },
-      });
+        actualItems.set(
+          subItem.key,
+          toClientItem(
+            {
+              ...subItem,
+              appears:
+                subItem.appears?.filter((section) =>
+                  appearsInSection(value.appears, section),
+                ) ?? value.appears,
+            },
+            key,
+          ),
+        );
+      }
     }
 
     this.removeMissingItems(

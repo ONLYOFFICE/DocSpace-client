@@ -59,23 +59,23 @@
 // content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-import AppsPluginItem from "./AppsPluginItem";
-import styles from "./AppsPluginItems.module.scss";
-import { AppsPluginsItems } from "./AppsPluginItems.types";
+import PluginArticleButtonItem from "./PluginArticleButtonItem";
+import styles from "./PluginArticleButtonItems.module.scss";
+import { PluginArticleButtonItemsList } from "./PluginArticleButtonItems.types";
 
-interface AppsPluginItemsProps {
-  items: AppsPluginsItems;
+interface PluginArticleButtonItemsProps {
+  items: PluginArticleButtonItemsList;
   showText?: boolean;
   withDevTools?: boolean;
   maxItems?: number;
 }
 
-const AppsPluginItems = ({
+const PluginArticleButtonItems = ({
   items,
   showText = true,
   withDevTools = false,
   maxItems = 5,
-}: AppsPluginItemsProps) => {
+}: PluginArticleButtonItemsProps) => {
   if (!items || items.length === 0) {
     return null;
   }
@@ -88,12 +88,12 @@ const AppsPluginItems = ({
     >
       {items.slice(0, maxItems).map((item) => (
         <div key={item.key} className={styles.item}>
-          <AppsPluginItem item={item.value} />
+          <PluginArticleButtonItem item={item.value} />
         </div>
       ))}
     </div>
   );
 };
 
-export default AppsPluginItems;
+export default PluginArticleButtonItems;
 

@@ -1075,6 +1075,12 @@ the plan are listed in the proposal, "Decided by the owner of the plan".
 
 ## Results of the closing tasks
 
+- Task 9.5, 2026-12-21: the six spec files of the recovery key
+  (`portal-settings-organization-key`, `-rooms`, `-check`,
+  `private-room-recovery-key`, `private-room-recovery-restore`,
+  `private-room-organization-files`) pass under Docker (tests-dev), 32
+  tests. Twelve screenshots under `organization-key/` were regenerated for
+  the layout of group 9; no screenshot outside the recovery key moved.
 - Task 7.5, 2026-12-21: the deltas of this change were compared with the
   main specs of `openspec/specs/private-rooms` and with the deltas of every
   open change. All 8 renamed and 26 modified requirements of the five

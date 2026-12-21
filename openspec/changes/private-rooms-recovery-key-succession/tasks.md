@@ -89,7 +89,7 @@ How the work is checked in this stage:
 - [x] 9.2 Organization key tab by 9.1: each section laid out as the portal's settings pages lay out theirs; the recovery administrators and the encrypted rooms shown as lists with a row menu; one button size; the people pickers of "Add a member" and "Assign an owner" offer only the users the server accepts for that room (not the room owner, and for an owner only members of the room), with the scenario added to the room-membership delta first; the fingerprint in monospace. Verify: unit cases of the pickers named after the scenario; the unit tests of the tab; `pnpm exec tsc` in client
 - [x] 9.3 Dialogs of the recovery key by 9.1: header, body and footer as the portal's dialogs have them, titles shown whole at the widths of the client, the result of a check shown as a summary. Verify: the unit tests of the touched dialogs; `pnpm exec tsc` in shared and client
 - [x] 9.4 Blocks of the private room, of the room history and of the profile by 9.1, with the time in the room history shown whole. Verify: the unit tests of the touched components; `pnpm exec tsc` in shared, client and sdk
-- [ ] 9.5 Regenerate the screenshots of the recovery key and run its E2E specs under Docker (`cd packages/client && pnpm test:e2e:docker:dev <specs>`); the private-room screenshots outside the recovery key stay unchanged. Verify: the specs pass; the screenshots of the tab and dialogs reviewed against 9.1
+- [x] 9.5 Regenerate the screenshots of the recovery key and run its E2E specs under Docker (`cd packages/client && pnpm test:e2e:docker:dev <specs>`); the private-room screenshots outside the recovery key stay unchanged. Verify: the specs pass; the screenshots of the tab and dialogs reviewed against 9.1
 
 ## Workflow follow-up
 

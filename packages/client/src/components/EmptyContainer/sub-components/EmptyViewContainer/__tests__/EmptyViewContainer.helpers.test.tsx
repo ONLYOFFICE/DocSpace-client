@@ -12,6 +12,7 @@ import {
   getOptions,
   getTitle,
 } from "../EmptyViewContainer.helpers";
+import type { OptionActions } from "../EmptyViewContainer.types";
 
 const t = ((key: string) => key) as never;
 
@@ -155,6 +156,34 @@ describe("an empty skill set and an empty knowledge base", () => {
 describe("the template gallery in an empty form space", () => {
   const onOpenFormGallery = vi.fn();
 
+  const actions: OptionActions = {
+    navigate: vi.fn(),
+    inviteUser: vi.fn(),
+    onOpenAccessSettings: vi.fn(),
+    onCreate: vi.fn(),
+    uploadFromDocspace: vi.fn(),
+    uploadFromDocspaceKnowledgeRoom: vi.fn(),
+    createSkillWithAI: vi.fn(),
+    onUploadAction: vi.fn(),
+    createAndCopySharedLink: vi.fn(),
+    openInfoPanel: vi.fn(),
+    onCreateRoom: vi.fn(),
+    onCreateRoomFromTemplate: vi.fn(),
+    onOpenTemplateGallery: vi.fn(),
+    onOpenFormGallery,
+    inviteRootUser: vi.fn(),
+    onGoToPersonal: vi.fn(),
+    onGoToShared: vi.fn(),
+    onGoToPrivate: vi.fn(),
+    onGoToForms: vi.fn(),
+    onOpenAiChat: vi.fn(),
+    onGoToServices: vi.fn(),
+    onGoToAIProviderSettings: vi.fn(),
+    onTopUpAndActivateAI: vi.fn(),
+    onActivateAI: vi.fn(),
+    onShowAIBenefits: vi.fn(),
+  };
+
   const formOptions = (isFolder: boolean, isTemplateGalleryAvailable: boolean) =>
     getOptions(
       RoomsType.FormRoom,
@@ -167,20 +196,14 @@ describe("the template gallery in an empty form space", () => {
       false,
       false,
       null,
-      new Proxy(
-        {},
-        {
-          get: (_, key) =>
-            key === "onOpenFormGallery" ? onOpenFormGallery : vi.fn(),
-        },
-      ) as never,
+      actions,
       "",
       false,
       false,
       "personal",
       false,
       isTemplateGalleryAvailable,
-    ) as { key: string; description: string; onClick: VoidFunction }[];
+    );
 
   it.each([
     ["the space", false],
@@ -188,17 +211,12 @@ describe("the template gallery in an empty form space", () => {
   ])("offers it in %s, after the uploads", (_, isFolder) => {
     const options = formOptions(isFolder, true);
     const keys = options.map((option) => option.key);
-    const gallery = options.find(
-      (option) => option.key === "create-form-from-gallery",
-    );
 
     expect(keys.indexOf("create-form-from-gallery")).toBe(2);
-    expect(gallery?.description).toBe(
-      "EmptyView:FormFromGalleryOptionDescription",
-    );
-
-    gallery?.onClick();
-    expect(onOpenFormGallery).toHaveBeenCalledTimes(1);
+    expect(options[2]).toMatchObject({
+      description: "EmptyView:FormFromGalleryOptionDescription",
+      onClick: onOpenFormGallery,
+    });
   });
 
   it("leaves it out without a gallery address", () => {

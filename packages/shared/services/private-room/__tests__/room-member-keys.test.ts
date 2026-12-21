@@ -7,8 +7,14 @@ vi.mock("../../../api/privacy", () => ({
   getFilePublicKeys: vi.fn(),
 }));
 
-import { getRoomEncryptionKeys } from "../../../api/privacy";
-import { loadRoomMemberKeys, selectMemberKeys } from "../room-member-keys";
+import { getFilePublicKeys, getRoomEncryptionKeys } from "../../../api/privacy";
+import { isKeyListRead } from "../../encryption/room-file-access";
+import {
+  loadFileSenderKeysSafe,
+  loadRoomMemberKeys,
+  loadRoomMemberKeysSafe,
+  selectMemberKeys,
+} from "../room-member-keys";
 
 const entry = (userId: string, id: string, date: string) => ({
   id,
@@ -78,5 +84,28 @@ describe("loadRoomMemberKeys", () => {
 
     expect(keyByUserId.get("alice")?.publicKeyId).toBe("a-new");
     expect(list.map((k) => k.publicKeyId)).toEqual(["a-new", "a-old", "b-1"]);
+  });
+});
+
+describe("Keys of the sender not read", () => {
+  it("a failed read is told from an empty list", async () => {
+    vi.mocked(getRoomEncryptionKeys).mockRejectedValue(new Error("offline"));
+    expect(isKeyListRead(await loadRoomMemberKeysSafe(7))).toBe(false);
+
+    vi.mocked(getRoomEncryptionKeys).mockResolvedValue([] as never);
+    expect(isKeyListRead(await loadRoomMemberKeysSafe(7))).toBe(true);
+  });
+
+  it("a file's sender keys are unread when either source failed", async () => {
+    vi.mocked(getFilePublicKeys).mockResolvedValue(listed as never);
+    vi.mocked(getRoomEncryptionKeys).mockRejectedValue(new Error("offline"));
+    expect(isKeyListRead(await loadFileSenderKeysSafe(1, 7))).toBe(false);
+
+    vi.mocked(getFilePublicKeys).mockRejectedValue(new Error("offline"));
+    expect(isKeyListRead(await loadFileSenderKeysSafe(1))).toBe(false);
+
+    vi.mocked(getFilePublicKeys).mockResolvedValue(listed as never);
+    vi.mocked(getRoomEncryptionKeys).mockResolvedValue(listed as never);
+    expect(isKeyListRead(await loadFileSenderKeysSafe(1, 7))).toBe(true);
   });
 });

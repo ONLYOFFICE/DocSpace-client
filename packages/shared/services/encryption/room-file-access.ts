@@ -66,6 +66,20 @@ export type RoomMemberPublicKey = {
   publicKeyId?: string;
 };
 
+const unreadKeyLists = new WeakSet<readonly RoomMemberPublicKey[]>();
+
+/** Marks a list of sender keys returned in place of one that could not be read. */
+export function markKeyListUnread<T extends readonly RoomMemberPublicKey[]>(
+  list: T,
+): T {
+  unreadKeyLists.add(list);
+  return list;
+}
+
+export function isKeyListRead(list: readonly RoomMemberPublicKey[]): boolean {
+  return !unreadKeyLists.has(list);
+}
+
 const ZERO_KEY_ID = "00000000-0000-0000-0000-000000000000";
 
 /**
@@ -261,7 +275,14 @@ export async function unwrapDekForCurrentUser(params: {
     return dek;
   }
 
-  if (reportsOwnEntry && candidates.length > 0) noteUnopenableOwnEntry(fileId);
+  // Spec: private-rooms/encryption-core, "An own entry for the current key that does not open is removed"
+  if (
+    reportsOwnEntry &&
+    candidates.length > 0 &&
+    isKeyListRead(roomMemberKeys)
+  ) {
+    noteUnopenableOwnEntry(fileId);
+  }
 
   // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
   if (namesKeyOutsideList({ userKeys, fileKeys }, currentUserId)) {

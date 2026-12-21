@@ -51,6 +51,7 @@ vi.mock("../file-keys", async (io) => {
 import { generateIdentityKeyPair } from "../identity";
 import { generateDEK } from "../file-keys";
 import {
+  markKeyListUnread,
   unwrapDekForCurrentUser,
   wrapDekForRecipients,
   type RoomMemberPublicKey,
@@ -980,6 +981,20 @@ describe("An own entry for the current key that does not open is removed", () =>
     await expect(read(await entry(forger), [])).rejects.toBeInstanceOf(AuthenticationError);
 
     expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+  });
+
+  it("Keys of the sender not read", async () => {
+    await getTofuStore(BOB_ID).checkKey(ALICE_ID, pubB64(alice));
+
+    await expect(
+      read(await entry(forger), markKeyListUnread([])),
+    ).rejects.toBeInstanceOf(AuthenticationError);
+    expect(noteUnopenableOwnEntry).not.toHaveBeenCalled();
+
+    await expect(read(await entry(forger), [])).rejects.toBeInstanceOf(
+      AuthenticationError,
+    );
+    expect(noteUnopenableOwnEntry).toHaveBeenCalledTimes(1);
   });
 
   it("Issued entry and a confirmed pin", async () => {

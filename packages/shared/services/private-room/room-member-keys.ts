@@ -38,7 +38,11 @@ import type {
   TEncryptionKeyPair,
   TMemberEncryptionKey,
 } from "../../api/privacy/types";
-import type { RoomMemberPublicKey } from "../encryption/room-file-access";
+import {
+  isKeyListRead,
+  markKeyListUnread,
+  type RoomMemberPublicKey,
+} from "../encryption/room-file-access";
 import { selectUserKey } from "../encryption/select-user-key";
 
 const toMemberKeys = (
@@ -136,7 +140,7 @@ export async function loadRoomMemberKeysSafe(
     const { list } = await loadRoomMemberKeys(roomId);
     return list;
   } catch {
-    return [];
+    return markKeyListUnread([]);
   }
 }
 
@@ -153,10 +157,14 @@ export async function loadFileSenderKeysSafe(
   fileId: number | string,
   roomId?: number | string | null,
 ): Promise<RoomMemberPublicKey[]> {
+  let unread = false;
   const [fileKeys, roomKeys] = await Promise.all([
     getFilePublicKeys(fileId)
       .then(toMemberKeys)
-      .catch(() => [] as RoomMemberPublicKey[]),
+      .catch(() => {
+        unread = true;
+        return [] as RoomMemberPublicKey[];
+      }),
     loadRoomMemberKeysSafe(roomId),
   ]);
 
@@ -168,5 +176,7 @@ export async function loadFileSenderKeysSafe(
     seen.add(dedupeKey);
     merged.push(entry);
   }
-  return merged;
+  return unread || !isKeyListRead(roomKeys)
+    ? markKeyListUnread(merged)
+    : merged;
 }

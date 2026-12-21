@@ -1,0 +1,309 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Provider } from "mobx-react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string, options?: object) =>
+      options ? `${key} ${JSON.stringify(options)}` : key,
+  }),
+}));
+vi.mock("@docspace/shared/api/privacy", () => ({
+  getRecoveryKeyAdmins: vi.fn(async () => ({ ownerId: "owner", userIds: ["admin-1"] })),
+  setRecoveryKeyAdmins: vi.fn(),
+  getRecoveryKeyRooms: vi.fn(),
+  setRecoveryRoomOwner: vi.fn(),
+  addRecoveryRoomMember: vi.fn(),
+  getRecoveryUserKeys: vi.fn(),
+  getRecoveryRooms: vi.fn(),
+}));
+vi.mock("@docspace/shared/api/rooms", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRoomMembers: vi.fn(),
+}));
+vi.mock("@docspace/shared/api/people", () => ({
+  getUserById: vi.fn(async (id: string) => {
+    if (id === "gone") throw new Error("404");
+    return { id, displayName: `Name of ${id}` };
+  }),
+}));
+vi.mock("@docspace/shared/services/encryption/identity", () => ({
+  getPublicKeyFingerprint: async (key: string) => key.padEnd(64, "0"),
+}));
+vi.mock("@docspace/shared/services/encryption/recovery-session", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  openRecoverySession: vi.fn(),
+}));
+vi.mock("@docspace/shared/services/private-room/recovery-key-restore", () => ({
+  restoreUserAccess: vi.fn(async () => []),
+}));
+vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
+  RecoveryPhraseInputModal: ({
+    visible,
+    onSubmit,
+  }: {
+    visible: boolean;
+    onSubmit: (words: string) => void;
+  }) =>
+    visible ? (
+      <button type="button" onClick={() => onSubmit("typed words")}>
+        submit words
+      </button>
+    ) : null,
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
+  Portal: ({ element }: { element: React.ReactNode }) => element,
+}));
+vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
+  default: ({ onSubmit }: { onSubmit: (items: Array<{ id: string; label: string }>) => void }) => (
+    <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
+      pick Bob
+    </button>
+  ),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  default: { on: vi.fn(), off: vi.fn(), emit: vi.fn(), socketSubscribers: new Set() },
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
+  toastr: { error: vi.fn(), success: vi.fn() },
+}));
+
+import {
+  addRecoveryRoomMember,
+  getRecoveryKeyRooms,
+  getRecoveryUserKeys,
+  setRecoveryRoomOwner,
+} from "@docspace/shared/api/privacy";
+import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import { getRoomMembers } from "@docspace/shared/api/rooms";
+import {
+  openRecoverySession,
+  type RecoverySession,
+} from "@docspace/shared/services/encryption/recovery-session";
+
+import OrganizationKey from "..";
+
+const room = (extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryKeyRoom => ({
+  roomId: 1,
+  title: "Room 1",
+  ownerId: "gone",
+  ownerDisabled: false,
+  ownerRemoved: true,
+  archived: false,
+  totalFiles: 2,
+  uncoveredFiles: 0,
+  ...extra,
+});
+const page = (rooms: TRecoveryKeyRoom[]) => ({ total: rooms.length, hasMore: false, rooms });
+const refusal = (status: number, type?: string) =>
+  Object.assign(new Error(String(status)), {
+    response: { status, data: { error: type ? { message: "", type } : { message: "" } } },
+  });
+
+const renderTab = () =>
+  render(
+    <Provider
+      userStore={{ user: { id: "admin-1", isOwner: false, isAdmin: true } }}
+      settingsStore={{ hashSettings: { salt: "salt", size: 256, iterations: 1 } }}
+      filesSettingsStore={{
+        recoveryKey: { isRecoveryAdmin: true },
+        activeRecoveryKey: { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" },
+      }}
+    >
+      <OrganizationKey />
+    </Provider>,
+  );
+
+const row = async () => (await screen.findAllByTestId("organization_key_room"))[0];
+
+const openConfirmation = async (actor: ReturnType<typeof userEvent.setup>) => {
+  renderTab();
+  await actor.click(within(await row()).getByTestId("organization_key_room_assign_owner"));
+  await actor.click(screen.getByRole("button", { name: "pick Bob" }));
+};
+
+beforeEach(() => {
+  vi.mocked(getRecoveryKeyRooms).mockResolvedValue(page([room()]));
+  vi.mocked(getRecoveryUserKeys).mockResolvedValue([
+    { id: "k1", publicKey: "abcd", date: "2026-01-01T00:00:00Z" },
+  ]);
+});
+
+afterEach(() => {
+  expect(getRoomMembers).not.toHaveBeenCalled();
+  vi.clearAllMocks();
+});
+
+describe("A recovery administrator assigns an owner to a room whose owner is gone", () => {
+  it("Owner assigned", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(setRecoveryRoomOwner).mockResolvedValue({ roomId: 1, ownerId: "bob" });
+    await openConfirmation(actor);
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+      page([room({ ownerId: "bob", ownerRemoved: false })]),
+    );
+
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(setRecoveryRoomOwner).toHaveBeenCalledWith(1, "bob");
+    expect(await within(await row()).findByText("Name of bob")).toBeInTheDocument();
+    expect(within(await row()).queryByTestId("organization_key_room_owner_gone")).toBeNull();
+  });
+
+  it("Person who is no member", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(setRecoveryRoomOwner).mockRejectedValue(refusal(400));
+    await openConfirmation(actor);
+
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      'Common:OrganizationKeyRoomAssignOwnerNotMember {"userName":"Bob"}',
+    );
+    expect(getRecoveryKeyRooms).toHaveBeenCalledTimes(1);
+    await actor.click(screen.getByTestId("organization_key_room_owner_add"));
+    expect(screen.getByTestId("organization_key_room_add_text")).toHaveTextContent(
+      '"userName":"Bob","roomTitle":"Room 1"',
+    );
+  });
+
+  it("What the confirmation says", async () => {
+    const actor = userEvent.setup();
+    await openConfirmation(actor);
+
+    expect(screen.getByTestId("organization_key_room_owner_text")).toHaveTextContent(
+      'Common:OrganizationKeyRoomAssignOwnerText {"userName":"Bob","roomTitle":"Room 1"}',
+    );
+    expect(setRecoveryRoomOwner).not.toHaveBeenCalled();
+  });
+
+  it("Member without a personal key", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(setRecoveryRoomOwner).mockRejectedValue(
+      refusal(403, "ASC.Web.Studio.Core.EncryptionKeyNotSetException"),
+    );
+    await openConfirmation(actor);
+
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Common:OrganizationKeyRoomAssignOwnerNoKey",
+    );
+    expect(screen.queryByTestId("organization_key_room_owner_add")).toBeNull();
+  });
+
+  it("Room with an acting owner", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+      page([
+        room({ roomId: 1, ownerId: "alice", ownerRemoved: false }),
+        room({ roomId: 2, title: "Room 2", archived: true }),
+        room({ roomId: 3, title: "Room 3", ownerRemoved: false, ownerDisabled: true }),
+      ]),
+    );
+    renderTab();
+
+    const rows = await screen.findAllByTestId("organization_key_room");
+    expect(within(rows[0]).queryByTestId("organization_key_room_assign_owner")).toBeNull();
+    expect(within(rows[1]).queryByTestId("organization_key_room_assign_owner")).toBeNull();
+    expect(within(rows[2]).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
+  });
+
+  it("Person without the keys", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(setRecoveryRoomOwner).mockRejectedValue(refusal(409));
+    await openConfirmation(actor);
+
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      'Common:OrganizationKeyRoomAssignOwnerNeedsKeys {"userName":"Bob"}',
+    );
+    expect(screen.getByTestId("organization_key_room_owner_add")).toBeInTheDocument();
+  });
+
+  it("Order of the steps", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(setRecoveryRoomOwner)
+      .mockRejectedValueOnce(refusal(409))
+      .mockResolvedValueOnce({ roomId: 1, ownerId: "bob" });
+    vi.mocked(addRecoveryRoomMember).mockRejectedValue(refusal(409));
+    let session: RecoverySession & { close: () => void };
+    vi.mocked(openRecoverySession).mockImplementation(async () => {
+      let open = true;
+      const listeners: Array<() => void> = [];
+      session = {
+        keyId: "rk",
+        get isOpen() {
+          return open;
+        },
+        onClose: (listener: () => void) => {
+          listeners.push(listener);
+          return () => undefined;
+        },
+        close: () => {
+          open = false;
+          for (const listener of listeners) listener();
+        },
+      } as unknown as RecoverySession & { close: () => void };
+      return session;
+    });
+    await openConfirmation(actor);
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+    await actor.click(await screen.findByTestId("organization_key_room_owner_add"));
+
+    await actor.click(screen.getByTestId("organization_key_room_add_confirm"));
+    await screen.findByTestId("restore_access_key");
+    await actor.click(
+      screen.getByRole("checkbox", { name: "Common:RestoreAccessFingerprintCompared" }),
+    );
+    await actor.click(screen.getByTestId("restore_access_continue"));
+    await act(async () => {
+      await actor.click(screen.getByRole("button", { name: "submit words" }));
+    });
+    await actor.click(await screen.findByTestId("restore_access_close"));
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+      page([room({ ownerId: "bob", ownerRemoved: false })]),
+    );
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(setRecoveryRoomOwner).toHaveBeenCalledTimes(2);
+    expect(await within(await row()).findByText("Name of bob")).toBeInTheDocument();
+  });
+});

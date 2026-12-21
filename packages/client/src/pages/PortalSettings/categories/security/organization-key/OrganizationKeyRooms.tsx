@@ -48,6 +48,7 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useStores } from "SRC_DIR/store/useStore";
 
 import { AddMemberDialog } from "./OrganizationKeyAddMember";
+import { AssignOwnerDialog } from "./OrganizationKeyAssignOwner";
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
@@ -57,6 +58,7 @@ export const OrganizationKeyRooms = observer(() => {
   const { filesSettingsStore } = useStores();
   const published = filesSettingsStore.activeRecoveryKey;
   const [addTo, setAddTo] = useState<TRecoveryKeyRoom | null>(null);
+  const [ownerOf, setOwnerOf] = useState<TRecoveryKeyRoom | null>(null);
   const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -137,6 +139,15 @@ export const OrganizationKeyRooms = observer(() => {
                   onClick={() => setAddTo(room)}
                 />
               )}
+              {!room.archived && (room.ownerDisabled || room.ownerRemoved) ? (
+                <Button
+                  size={ButtonSize.extraSmall}
+                  label={t("Common:OrganizationKeyRoomAssignOwner")}
+                  scale={false}
+                  testId="organization_key_room_assign_owner"
+                  onClick={() => setOwnerOf(room)}
+                />
+              ) : null}
             </li>
           ))}
         </ul>
@@ -160,6 +171,16 @@ export const OrganizationKeyRooms = observer(() => {
           published={published}
           onClose={() => {
             setAddTo(null);
+            void load(0);
+          }}
+        />
+      ) : null}
+      {ownerOf && published ? (
+        <AssignOwnerDialog
+          room={ownerOf}
+          published={published}
+          onClose={() => {
+            setOwnerOf(null);
             void load(0);
           }}
         />

@@ -57,24 +57,67 @@ import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/Peop
 
 import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog";
 
-const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
+export const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
 
-const answerOf = (error: unknown) =>
+export type TPerson = { id: string; displayName: string };
+
+export const answerOf = (error: unknown) =>
   (
     error as {
       response?: { status?: number; data?: { error?: { type?: string } } };
     } | null
   )?.response;
 
+/** The people selector with the active users who are no guests, one person. */
+export const PersonSelector = ({
+  title,
+  onChosen,
+  onClose,
+}: {
+  title: string;
+  onChosen: (person: TPerson) => void;
+  onClose: () => void;
+}) => {
+  const filter = useMemo(() => {
+    const value = new Filter();
+    value.role = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
+    value.employeeStatus = EmployeeStatus.Active;
+    return value;
+  }, []);
+
+  return (
+    <Portal
+      element={
+        <PeopleSelector
+          useAside
+          onClose={onClose}
+          onSubmit={(items: TSelectorItem[]) =>
+            onChosen({ id: String(items[0].id), displayName: String(items[0].label) })
+          }
+          submitButtonLabel=""
+          disableSubmitButton={false}
+          disableDisabledUsers
+          filter={filter as unknown as PeopleFilter}
+          withHeader
+          headerProps={{ headerLabel: title, onCloseClick: onClose }}
+        />
+      }
+    />
+  );
+};
+
 // Spec: private-rooms/key-management, "A recovery administrator adds a member to a private room from the tab"
 export const AddMemberDialog = ({
   room,
   published,
   onClose,
+  chosen = null,
 }: {
   room: TRecoveryKeyRoom;
   published: PublishedRecoveryKey;
   onClose: () => void;
+  /** A person chosen already, as by "Assign an owner": no people selector. */
+  chosen?: TPerson | null;
 }) => {
   const { t } = useTranslation(["Common"]);
   const roles = useMemo(
@@ -84,40 +127,18 @@ export const AddMemberDialog = ({
       ),
     [t],
   );
-  const [person, setPerson] = useState<{ id: string; displayName: string } | null>(null);
+  const [person, setPerson] = useState<TPerson | null>(chosen);
   const [access, setAccess] = useState<ShareAccessRights>(ShareAccessRights.ReadOnly);
   const [isRefused, setIsRefused] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isHandOut, setIsHandOut] = useState(false);
 
-  const filter = useMemo(() => {
-    const value = new Filter();
-    value.role = [EmployeeType.Admin, EmployeeType.RoomAdmin, EmployeeType.User];
-    value.employeeStatus = EmployeeStatus.Active;
-    return value;
-  }, []);
-
   if (!person)
     return (
-      <Portal
-        element={
-          <PeopleSelector
-            useAside
-            onClose={onClose}
-            onSubmit={(items: TSelectorItem[]) =>
-              setPerson({ id: String(items[0].id), displayName: String(items[0].label) })
-            }
-            submitButtonLabel=""
-            disableSubmitButton={false}
-            disableDisabledUsers
-            filter={filter as unknown as PeopleFilter}
-            withHeader
-            headerProps={{
-              headerLabel: t("Common:OrganizationKeyRoomAddMember"),
-              onCloseClick: onClose,
-            }}
-          />
-        }
+      <PersonSelector
+        title={t("Common:OrganizationKeyRoomAddMember")}
+        onChosen={setPerson}
+        onClose={onClose}
       />
     );
 

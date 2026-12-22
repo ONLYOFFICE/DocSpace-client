@@ -79,22 +79,22 @@
           {
             "label": "Aspire : run Standalone + Meet & Chat - frontend-dev",
             "task": "Backend | run Standalone + Meet & Chat (Aspire)",
-            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat-rust-web/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
+            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
           },
           {
             "label": "Aspire : run Standalone + Meet & Chat - development",
             "task": "Backend | run Standalone + Meet & Chat - full (Aspire)",
-            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition, development profile) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat-rust-web/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
+            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition, development profile) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
           },
           {
             "label": "Aspire : run SAAS + Meet & Chat - frontend-dev",
             "task": "Backend | run SAAS + Meet & Chat (Aspire)",
-            "tooltip": "🛠️ Start backend aspire SAAS with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat-rust-web/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
+            "tooltip": "🛠️ Start backend aspire SAAS with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
           },
           {
             "label": "Aspire : run SAAS + Meet & Chat - development",
             "task": "Backend | run SAAS + Meet & Chat - full (Aspire)",
-            "tooltip": "🛠️ Start backend aspire SAAS (development profile) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat-rust-web/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
+            "tooltip": "🛠️ Start backend aspire SAAS (development profile) with MEET=true and CHAT=true. Meet from ../../onlyoffice-meet, Chat from ../../onlyoffice-chat/rust, the meet and chat plugins built in ../../docspace-plugins (or MEET_IMAGE, CHAT_IMAGE, MEET_PATH, CHAT_PATH, PLUGINS_PATH). Meetings at /meet/, chat at /chat/ on the portal host"
           },
           {
             "label": "Aspire : clear Docker artifacts",

@@ -49,7 +49,6 @@ import CloseSvgUrl from "PUBLIC_DIR/images/icons/16/cross.react.svg?url";
 
 import {
 	StyledFileRow,
-	ErrorFile,
 	FileActions,
 } from "SRC_DIR/components/PanelComponents";
 
@@ -88,13 +87,6 @@ class FileRow extends Component {
 		}
 	}
 
-	onRetryClick = () => {
-		const { item, retryUploadFiles, t } = this.props;
-		const { uniqueId } = item;
-
-		retryUploadFiles(t, uniqueId);
-	};
-
 	onCancelCurrentUpload = (e) => {
 		// console.log("cancel upload ", e);
 		const { id, action, fileId } = e.currentTarget.dataset;
@@ -125,7 +117,6 @@ class FileRow extends Component {
 		const {
 			t,
 			item,
-			uploaded,
 			fileIcon,
 			isMedia,
 			ext,
@@ -134,7 +125,6 @@ class FileRow extends Component {
 			downloadInCurrentTab,
 			isPlugin,
 			onPluginClick,
-			theme,
 		} = this.props;
 
 		const fileExtension = ext ? (
@@ -154,16 +144,9 @@ class FileRow extends Component {
 				className="download-row"
 				key={item.uniqueId}
 				checkbox={false}
-				element={
-					<img
-						className={item.error ? "img_error" : null}
-						src={fileIcon}
-						alt=""
-					/>
-				}
+				element={<img src={fileIcon} alt="" />}
 				isMediaActive={isMediaActive}
 				withoutBorder
-				isError={item.error}
 			>
 				<>
 					{item.fileId ? (
@@ -218,16 +201,8 @@ class FileRow extends Component {
 						</div>
 					)}
 
-					{item.fileId && !item.error && !this.state.showFinalProgress ? (
+					{item.fileId && !this.state.showFinalProgress ? (
 						<FileActions item={item} />
-					) : (item.error || (uploaded && !item.fileId)) &&
-						!this.state.showFinalProgress ? (
-						<ErrorFile
-							t={t}
-							item={item}
-							theme={theme}
-							onRetryClick={this.onRetryClick}
-						/>
 					) : (
 						<>
 							<div className="actions-wrapper">
@@ -299,16 +274,12 @@ export default inject(
 			}
 		}
 
-		const { theme } = settingsStore;
 		const { canViewedDocs, getIconSrc, isArchive, openOnNewPage } =
 			filesSettingsStore;
 		const {
-			uploaded,
 			cancelCurrentUpload,
 			cancelCurrentFileConversion,
 			setUploadPanelVisible,
-
-			retryUploadFiles,
 		} = uploadDataStore;
 		const { playlist, setMediaViewerData, setCurrentItem } =
 			mediaViewerDataStore;
@@ -326,8 +297,6 @@ export default inject(
 			!openOnNewPage || isArchive(ext) || !canViewedDocs(ext);
 
 		return {
-			theme,
-			uploaded,
 			isMedia: !!isMedia,
 			fileIcon,
 			ext,
@@ -344,7 +313,6 @@ export default inject(
 
 			isPlugin,
 			onPluginClick,
-			retryUploadFiles,
 		};
 	},
 )(withTranslation("UploadPanel")(observer(FileRow)));

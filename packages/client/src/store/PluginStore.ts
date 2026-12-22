@@ -2564,13 +2564,18 @@ class PluginStore {
       },
     });
 
-    for (const [key, { items: subItems, ...value }] of Array.from(items)) {
+    for (const [key, value] of Array.from(items)) {
       if (!isShown(value)) continue;
 
       actualItems.set(key, toClientItem(value));
 
-      for (const subItem of Array.isArray(subItems) ? subItems : []) {
-        if (!subItem || typeof subItem !== "object" || !isShown(subItem))
+      for (const subItem of Array.isArray(value.items) ? value.items : []) {
+        if (
+          typeof subItem?.key !== "string" ||
+          items.has(subItem.key) ||
+          actualItems.has(subItem.key) ||
+          !isShown(subItem)
+        )
           continue;
 
         actualItems.set(

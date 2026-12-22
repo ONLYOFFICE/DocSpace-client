@@ -211,6 +211,59 @@ describe("PluginStore article navigation sub-items", () => {
     ]);
   });
 
+  it("skips a sub-item without a key", () => {
+    const list = loadItems([
+      item("meetings", {
+        items: [
+          { label: "No key" },
+          item("meetings-history"),
+        ] as unknown as TestItem[],
+      }),
+    ]);
+
+    expect(list.map(({ key }) => key)).toEqual(["meetings", "meetings-history"]);
+  });
+
+  it("keeps an item whose own sub-item repeats its key, with the rest of its sub-items", () => {
+    const list = loadItems([
+      item("meetings", {
+        items: [item("meetings"), item("meetings-history")],
+      }),
+    ]);
+
+    expect(list.map(({ key, value }) => [key, value.parentKey])).toEqual([
+      ["meetings", undefined],
+      ["meetings-history", "meetings"],
+    ]);
+  });
+
+  it("keeps the items whose keys a sub-item of another item repeats", () => {
+    const list = loadItems([
+      item("chat"),
+      item("meetings", { items: [item("chat"), item("calendar")] }),
+      item("calendar"),
+    ]);
+
+    expect(list.map(({ key, value }) => [key, value.parentKey])).toEqual([
+      ["chat", undefined],
+      ["meetings", undefined],
+      ["calendar", undefined],
+    ]);
+  });
+
+  it("keeps the first of the sub-items that share a key", () => {
+    const list = loadItems([
+      item("meetings", { items: [item("history")] }),
+      item("chat", { items: [item("history")] }),
+    ]);
+
+    expect(list.map(({ key, value }) => [key, value.parentKey])).toEqual([
+      ["meetings", undefined],
+      ["history", "meetings"],
+      ["chat", undefined],
+    ]);
+  });
+
   it("redraws the sub-items in the order of an update", () => {
     const load = createLoader();
 

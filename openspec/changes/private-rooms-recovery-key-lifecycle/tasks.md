@@ -48,9 +48,9 @@ How the work is checked in this stage:
 - [x] 5.3 The action to request access again, in the client and in the SDK (decision 1). Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`, the test of the SDK shell; locales. Red: no request without the confirmation
 - [x] 5.4 E2E: `private-room-recovery-restore.spec.ts` with own access and with a request for access; the SDK file. Verify: Docker; then ask for the push
 
-## 6. Coverage and rooms (BLOCKED until the server's log entry for its groups 5 and 7)
+## 6. Coverage and rooms
 
-- [ ] 6.1 The numbers of the portal and of the rooms, read once for several announcements. Verify: `UT OrganizationKeyRooms.test.tsx`, a new test of the block; locales
+- [x] 6.1 The numbers of the portal and of the rooms, read once for several announcements. Verify: `UT OrganizationKeyRooms.test.tsx`, a new test of the block; locales
 - [ ] 6.2 "Prepare all files" (decision 11). Verify: `UT recovery-key-coverage.test.ts`, the test of the block. Red: no request that writes names a room the caller is no member of
 - [ ] 6.3 An owner for every room; archived rooms: no addition of a member, hand-out to a present one, the check reads them. Verify: `UT OrganizationKeyAssignOwner.test.tsx`, `OrganizationKeyRooms.test.tsx`, `OrganizationKeyWrapsCheck.test.tsx`; locales
 - [ ] 6.4 The pass compares entries somebody else wrote (decision 7). Measure the requests and the time of a room of 200 files before and after, into design.md. Verify: `UT recovery-key-coverage.test.ts`. Red: an entry that does not fit the file

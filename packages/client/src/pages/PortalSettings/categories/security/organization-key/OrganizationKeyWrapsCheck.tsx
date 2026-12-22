@@ -297,10 +297,11 @@ export const WrapsCheckDialog = ({
 
 export const OrganizationKeyWrapsCheck = observer(({
   verifiedOn,
-  onDeleted,
+  onChanged,
 }: {
   verifiedOn?: string;
-  onDeleted: () => void;
+  /** Entries were deleted or a full check was recorded: the numbers are others now. */
+  onChanged: () => void;
 }) => {
   const { t, i18n } = useTranslation(["Common"]);
   const { filesSettingsStore, userStore } = useStores();
@@ -347,8 +348,11 @@ export const OrganizationKeyWrapsCheck = observer(({
         <WrapsCheckDialog
           published={published}
           userId={userId}
-          onVerified={setLastVerified}
-          onDeleted={onDeleted}
+          onVerified={(time) => {
+            setLastVerified(time);
+            onChanged();
+          }}
+          onDeleted={onChanged}
           onClose={() => setIsOpen(false)}
         />
       ) : null}

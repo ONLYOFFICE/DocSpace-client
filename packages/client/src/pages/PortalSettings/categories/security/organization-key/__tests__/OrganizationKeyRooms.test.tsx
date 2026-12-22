@@ -77,6 +77,7 @@ vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryKeyAdmins: vi.fn(async () => ({ ownerId: "owner", userIds: ["admin-1"] })),
   setRecoveryKeyAdmins: vi.fn(),
   getRecoveryKeyRooms: vi.fn(),
+  getRecoveryKeyCoverage: vi.fn(),
 }));
 vi.mock("@docspace/shared/api/people", () => ({
   getUserById: vi.fn(async (id: string) => {
@@ -101,6 +102,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 
 import {
   getRecoveryKeyAdmins,
+  getRecoveryKeyCoverage,
   getRecoveryKeyRooms,
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
@@ -148,7 +150,23 @@ const rowOf = async (title: string) =>
     row.textContent?.includes(title),
   )!;
 
+const summary = (totalFiles: number, uncoveredFiles: number, uncheckedFiles: number) => ({
+  totalFiles,
+  uncoveredFiles,
+  uncheckedFiles,
+  rooms: [],
+});
+
+/** What the page does when the server announces a change of the entries. */
+const announce = () => {
+  const [, listener] = vi
+    .mocked(SocketHelper!.on)
+    .mock.calls.findLast(([event]) => String(event) === "s:change-recovery-key-coverage")!;
+  (listener as () => void)();
+};
+
 beforeEach(() => {
+  vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(summary(0, 0, 0));
   vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
     total: 0,
     hasMore: false,
@@ -208,6 +226,19 @@ describe("The tab lists the private rooms of the portal to recovery administrato
     ).toHaveTextContent('Common:OrganizationKeyRoomFiles {"covered":7,"total":10}');
   });
 
+  it("Files not checked", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 1,
+      hasMore: false,
+      rooms: [room(1, { totalFiles: 10, uncoveredFiles: 3, uncheckedFiles: 2 })],
+    });
+    renderTab();
+
+    expect(
+      within(await rowOf("Room 1")).getByTestId("organization_key_room_unchecked"),
+    ).toHaveTextContent('Common:OrganizationKeyCoverageUnchecked {"count":2}');
+  });
+
   it("Room whose owner is disabled", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 3,
@@ -236,6 +267,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
     expect(await screen.findByTestId("organization_key_tab")).toBeInTheDocument();
     expect(screen.queryByTestId("organization_key_rooms")).toBeNull();
     expect(getRecoveryKeyAdmins).not.toHaveBeenCalled();
+    expect(getRecoveryKeyCoverage).not.toHaveBeenCalled();
     expect(getRecoveryKeyRooms).not.toHaveBeenCalled();
   });
 
@@ -244,6 +276,8 @@ describe("The tab lists the private rooms of the portal to recovery administrato
 
     expect(await screen.findByTestId("organization_key_admins")).toBeInTheDocument();
     expect(screen.queryByTestId("organization_key_rooms")).toBeNull();
+    expect(screen.queryByTestId("organization_key_coverage")).toBeNull();
+    expect(getRecoveryKeyCoverage).not.toHaveBeenCalled();
     expect(getRecoveryKeyRooms).not.toHaveBeenCalled();
   });
 
@@ -304,14 +338,13 @@ describe("Pages of the rooms", () => {
       .mockResolvedValueOnce({ total: 1, hasMore: false, rooms: [room(4, { totalFiles: 2 })] });
     renderTab();
     await rowOf("Room 4");
-    const announce = vi
-      .mocked(SocketHelper!.on)
-      .mock.calls.find(([event]) => String(event) === "s:change-recovery-key-coverage")![1] as () => void;
 
-    act(() => announce());
+    act(announce);
 
-    await waitFor(() =>
-      expect(screen.getByTestId("organization_key_room_files")).toHaveTextContent('"covered":2'),
+    await waitFor(
+      () =>
+        expect(screen.getByTestId("organization_key_room_files")).toHaveTextContent('"covered":2'),
+      { timeout: 3000 },
     );
     expect(vi.mocked(getRecoveryKeyRooms).mock.calls).toEqual([[0], [0]]);
   });
@@ -341,5 +374,84 @@ describe("Pages of the rooms", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(screen.getAllByTestId("organization_key_room")).toHaveLength(2);
+  });
+});
+
+describe("The tab shows how much of the portal is prepared for recovery", () => {
+  it("Portal and rooms", async () => {
+    vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(summary(30, 10, 5));
+    renderTab();
+
+    expect(await screen.findByTestId("organization_key_coverage_files")).toHaveTextContent(
+      "20 / 30",
+    );
+    expect(screen.getByTestId("organization_key_coverage_unchecked")).toHaveTextContent(
+      'Common:OrganizationKeyCoverageUnchecked {"count":5}',
+    );
+  });
+
+  it("Everything prepared and checked", async () => {
+    vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(summary(30, 0, 0));
+    renderTab();
+
+    expect(await screen.findByText("Common:OrganizationKeyCoverageComplete")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["a file without an entry", summary(30, 1, 0)],
+    ["an entry not checked", summary(30, 0, 1)],
+  ])("Not complete with %s", async (_what, read) => {
+    vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(read);
+    renderTab();
+
+    await screen.findByTestId("organization_key_coverage_files");
+    expect(screen.queryByText("Common:OrganizationKeyCoverageComplete")).toBeNull();
+  });
+
+  it("Several announcements in a row", async () => {
+    renderTab();
+    await screen.findByTestId("organization_key_rooms");
+    vi.useFakeTimers();
+    try {
+      for (let i = 0; i < 10; i += 1) act(announce);
+      await act(() => vi.advanceTimersByTimeAsync(5000));
+
+      expect(getRecoveryKeyCoverage).toHaveBeenCalledTimes(2);
+      expect(getRecoveryKeyRooms).toHaveBeenCalledTimes(2);
+
+      act(announce);
+      await act(() => vi.advanceTimersByTimeAsync(5000));
+      expect(getRecoveryKeyCoverage).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("Tab closed after an announcement", async () => {
+    const view = renderTab();
+    await screen.findByTestId("organization_key_rooms");
+    vi.useFakeTimers();
+    try {
+      act(announce);
+      view.unmount();
+      await vi.advanceTimersByTimeAsync(5000);
+
+      expect(getRecoveryKeyCoverage).toHaveBeenCalledTimes(1);
+      expect(getRecoveryKeyRooms).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("Summary refused", async () => {
+    vi.mocked(getRecoveryKeyCoverage).mockRejectedValue(new Error("500"));
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({ total: 1, hasMore: false, rooms: [room(1)] });
+    renderTab();
+
+    expect(await screen.findByTestId("organization_key_coverage_failed")).toHaveTextContent(
+      "Common:OrganizationKeyCoverageFailed",
+    );
+    expect(screen.queryByTestId("organization_key_coverage_files")).toBeNull();
+    expect(await rowOf("Room 1")).toBeInTheDocument();
   });
 });

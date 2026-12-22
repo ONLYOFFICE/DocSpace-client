@@ -265,7 +265,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
     );
     const user = userEvent.setup();
     vi.mocked(verifyRecoveryWraps).mockResolvedValue(outcome());
-    render(stores(<OrganizationKeyWrapsCheck onDeleted={vi.fn()} />));
+    render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
 
     expect(screen.getByText("Common:OrganizationKeyCheckWrapsInterrupted")).toBeInTheDocument();
     await user.click(screen.getByTestId("organization_key_wraps_check"));
@@ -279,7 +279,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
       verifyPositionName("admin-1"),
       JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false }),
     );
-    render(stores(<OrganizationKeyWrapsCheck onDeleted={vi.fn()} />));
+    render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
 
     expect(screen.queryByText("Common:OrganizationKeyCheckWrapsInterrupted")).toBeNull();
   });
@@ -289,8 +289,9 @@ describe("The files prepared for recovery are checked from the tab", () => {
     vi.mocked(verifyRecoveryWraps).mockResolvedValue(
       outcome({ verifiedOn: "2026-12-18T12:00:00Z" }),
     );
+    const onChanged = vi.fn();
     render(
-      stores(<OrganizationKeyWrapsCheck verifiedOn="2026-12-01T08:00:00Z" onDeleted={vi.fn()} />),
+      stores(<OrganizationKeyWrapsCheck verifiedOn="2026-12-01T08:00:00Z" onChanged={onChanged} />),
     );
     const before = screen.getByTestId("organization_key_wraps_verified").textContent;
 
@@ -302,6 +303,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
     expect(screen.getByTestId("organization_key_wraps_verified")).toHaveTextContent(
       "Common:OrganizationKeyCheckWrapsVerified",
     );
+    expect(onChanged).toHaveBeenCalledTimes(1);
   });
 
   it("Check that left rooms unread", async () => {

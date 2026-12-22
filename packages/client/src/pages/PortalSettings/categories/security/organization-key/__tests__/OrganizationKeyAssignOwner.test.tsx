@@ -77,6 +77,12 @@ vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryKeyAdmins: vi.fn(async () => ({ ownerId: "owner", userIds: ["admin-1"] })),
   setRecoveryKeyAdmins: vi.fn(),
   getRecoveryKeyRooms: vi.fn(),
+  getRecoveryKeyCoverage: vi.fn(async () => ({
+    totalFiles: 0,
+    uncoveredFiles: 0,
+    uncheckedFiles: 0,
+    rooms: [],
+  })),
   setRecoveryRoomOwner: vi.fn(),
   addRecoveryRoomMember: vi.fn(),
   getRecoveryUserKeys: vi.fn(),

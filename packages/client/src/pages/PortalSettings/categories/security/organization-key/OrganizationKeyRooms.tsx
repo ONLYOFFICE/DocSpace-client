@@ -55,7 +55,11 @@ import { AddMemberDialog } from "./OrganizationKeyAddMember";
 import { AssignOwnerDialog } from "./OrganizationKeyAssignOwner";
 import styles from "./OrganizationKey.module.scss";
 import { PersonCell } from "./OrganizationKeyCommon";
+import { OrganizationKeyCoverage } from "./OrganizationKeyCoverage";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
+
+/** Announcements that come within this time lead to one read. */
+const REREAD_DELAY_MS = 1000;
 
 const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
   <Badge
@@ -82,6 +86,7 @@ export const OrganizationKeyRooms = observer(() => {
   const [isLoading, setIsLoading] = useState(false);
   const [owners, setOwners] = useState<Record<string, TUser>>({});
   const [verifiedOn, setVerifiedOn] = useState<string | undefined>();
+  const [coverageReads, setCoverageReads] = useState(0);
 
   // A reload makes every answer read before it stale, a page of "Show more" included.
   const generation = useRef(0);
@@ -123,25 +128,35 @@ export const OrganizationKeyRooms = observer(() => {
 
   const lastShown = useRef(0);
   lastShown.current = rooms?.[rooms.length - 1]?.roomId ?? 0;
-  const reloadShown = useCallback(() => load(0, lastShown.current), [load]);
+  const reloadShown = useCallback(() => {
+    setCoverageReads((count) => count + 1);
+    return load(0, lastShown.current);
+  }, [load]);
 
   // Spec: private-rooms/key-management, "Entries stored or deleted while the tab is open"
   useEffect(() => {
     // Not in ui-kit's SocketEvents; it carries nothing.
     const event = "s:change-recovery-key-coverage" as unknown as SocketEvents;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const reread = () => {
-      void reloadShown();
+      timer ??= setTimeout(() => {
+        timer = undefined;
+        void reloadShown();
+      }, REREAD_DELAY_MS);
     };
     SocketHelper?.on(event, reread);
     return () => {
+      clearTimeout(timer);
       SocketHelper?.off(event, reread);
     };
   }, [reloadShown]);
 
-  if (!rooms) return null;
+  const coverage = <OrganizationKeyCoverage reads={coverageReads} />;
+  if (!rooms) return coverage;
 
   return (
     <>
+      {coverage}
       <StyledSettingsSeparator />
       <section className={styles.section} data-testid="organization_key_rooms">
         <Text fontSize="16px" fontWeight={700}>
@@ -210,16 +225,27 @@ export const OrganizationKeyRooms = observer(() => {
                   </div>
                   {/* A removed owner has no profile to read: the cell stays empty. */}
                   <PersonCell user={owners[room.ownerId]} />
-                  <Text
-                    fontSize="12px"
-                    className={styles.secondary}
-                    dataTestId="organization_key_room_files"
-                  >
-                    {t("Common:OrganizationKeyRoomFiles", {
-                      covered: room.totalFiles - room.uncoveredFiles,
-                      total: room.totalFiles,
-                    })}
-                  </Text>
+                  <div>
+                    <Text
+                      fontSize="12px"
+                      className={styles.secondary}
+                      dataTestId="organization_key_room_files"
+                    >
+                      {t("Common:OrganizationKeyRoomFiles", {
+                        covered: room.totalFiles - room.uncoveredFiles,
+                        total: room.totalFiles,
+                      })}
+                    </Text>
+                    <Text
+                      fontSize="12px"
+                      className={styles.secondary}
+                      dataTestId="organization_key_room_unchecked"
+                    >
+                      {t("Common:OrganizationKeyCoverageUnchecked", {
+                        count: room.uncheckedFiles,
+                      })}
+                    </Text>
+                  </div>
                   <ContextMenuButton
                     directionX="right"
                     directionY="both"
@@ -243,7 +269,7 @@ export const OrganizationKeyRooms = observer(() => {
           />
         ) : null}
         {rooms.length > 0 ? (
-          <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onDeleted={reloadShown} />
+          <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onChanged={reloadShown} />
         ) : null}
       </section>
       {addTo && published ? (

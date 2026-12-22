@@ -33,6 +33,12 @@ vi.mock("@onlyoffice/apps-ui-kit/components/help-button", () => ({
   HelpButton: () => null,
 }));
 vi.mock("@docspace/shared/api/privacy", () => ({
+  getRecoveryKeyCoverage: vi.fn(async () => ({
+    totalFiles: 0,
+    uncoveredFiles: 0,
+    uncheckedFiles: 0,
+    rooms: [],
+  })),
   getRecoveryKeyAdmins: vi.fn(),
   setRecoveryKeyAdmins: vi.fn(),
   getRecoveryKeyRooms: vi.fn(async () => ({ total: 0, hasMore: false, rooms: [] })),

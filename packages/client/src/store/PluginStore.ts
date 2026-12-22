@@ -126,6 +126,7 @@ import {
 } from "../helpers/plugins/utils";
 import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
 import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
+import { appearsInSection } from "../helpers/plugins/navigation";
 import {
   clashesWith,
   getPluginLoadKey,
@@ -542,7 +543,7 @@ class PluginStore {
       return;
 
     if (!own.enabled) {
-      await this.trackPluginLoad(loadKey, this.loadPlugin(own, true)).catch(
+      await this.trackPluginLoad(loadKey, this.loadPlugin(own)).catch(
         (e) => {
           console.error(`[Plugin: ${name}] Plugin initialization failed:`, e);
         },
@@ -604,9 +605,9 @@ class PluginStore {
     });
   };
 
-  private loadPlugin = async (plugin: TAPIPlugin, fromList?: boolean) => {
+  private loadPlugin = async (plugin: TAPIPlugin) => {
     if (plugin.runtime === "module") await this.initModulePlugin(plugin);
-    else await this.initPlugin(plugin, undefined, fromList);
+    else await this.initPlugin(plugin);
   };
 
   // The portal sends change-web-plugin on every save of a plugin: a toggle, a settings save, and an upload - including
@@ -647,6 +648,8 @@ class PluginStore {
   // event, an upload in this tab and a list refresh never load one plugin twice (a second load appends a second script
   // to the frame and registers its items again). An entry lives only while its load runs.
   private pluginLoads = new Map<string, Promise<unknown>>();
+
+  private unloadedPlugins = new Map<string, TAPIPlugin>();
 
   private trackPluginLoad = async <T>(name: string, load: Promise<T>) => {
     this.pluginLoads.set(name, load);
@@ -923,12 +926,12 @@ class PluginStore {
 
     this.setPluginFrame(frame);
 
-    this.updatePlugins(true);
+    this.updatePlugins();
 
     this.setIsInit(true);
   };
 
-  updatePlugins = (fromList?: boolean) => {
+  updatePlugins = () => {
     if (this.isNotPaidPeriod) {
       this.setIsLoaded(true);
       return Promise.resolve();
@@ -937,13 +940,13 @@ class PluginStore {
     this.setIsLoaded(false);
 
     return this.enqueue(
-      () => this.loadPluginList(fromList),
+      () => this.loadPluginList(),
       "[Plugins] Plugin list load failed:",
       PLUGIN_WAIT_MS * 2,
     );
   };
 
-  private loadPluginList = async (fromList?: boolean) => {
+  private loadPluginList = async () => {
     const epoch = this.personalEpoch;
 
     this.setIsLoaded(false);
@@ -966,7 +969,7 @@ class PluginStore {
 
           return settleWithin(
             this.pluginLoads.get(loadKey) ??
-              this.trackPluginLoad(loadKey, this.loadPlugin(plugin, fromList)),
+              this.trackPluginLoad(loadKey, this.loadPlugin(plugin)),
           );
         }),
       );
@@ -1238,12 +1241,12 @@ class PluginStore {
     );
   };
 
-  initPlugin = (
-    plugin: TAPIPlugin,
-    callback?: (plugin: TPlugin) => void,
-    fromList?: boolean,
-  ) => {
-    if (!plugin.enabled && !fromList) return;
+  initPlugin = (plugin: TAPIPlugin, callback?: (plugin: TPlugin) => void) => {
+    if (!plugin.enabled) return this.installUnloadedPlugin(plugin);
+
+    this.unloadedPlugins.delete(
+      getPluginLoadKey(plugin.name, plugin.personal),
+    );
 
     return new Promise((resolve, reject) => {
       const iWindow = this.pluginFrame?.contentWindow as
@@ -1598,13 +1601,28 @@ class PluginStore {
     });
   };
 
-  private installBrokenPlugin = (plugin: TAPIPlugin, error: TPluginError) => {
+  private installBrokenPlugin = (plugin: TAPIPlugin, error: TPluginError) =>
+    this.installPluginWithoutCode(plugin, error);
+
+  private installUnloadedPlugin = (plugin: TAPIPlugin) => {
+    this.unloadedPlugins.set(
+      getPluginLoadKey(plugin.name, plugin.personal),
+      plugin,
+    );
+
+    return this.installPluginWithoutCode(plugin);
+  };
+
+  private installPluginWithoutCode = (
+    plugin: TAPIPlugin,
+    error?: TPluginError,
+  ) => {
     const scopes =
       typeof plugin.scopes === "string"
         ? (plugin.scopes.split(",") as PluginScopes[])
         : plugin.scopes;
 
-    const brokenPlugin = {
+    const listedPlugin = {
       ...plugin,
       nameLocaleMap: plugin.nameLocale,
       descriptionLocaleMap: plugin.descriptionLocale,
@@ -1628,9 +1646,9 @@ class PluginStore {
       }
     }
 
-    this.initLocalePlugin(brokenPlugin);
+    this.initLocalePlugin(listedPlugin);
 
-    return this.addToPluginList(brokenPlugin);
+    return this.addToPluginList(listedPlugin);
   };
 
   private runPluginInit = async (
@@ -1773,8 +1791,25 @@ class PluginStore {
 
     this.activatingPlugins.add(name);
 
+    const loadKey = getPluginLoadKey(name, plugin.personal);
+    const unloaded = this.unloadedPlugins.get(loadKey);
+
     try {
-      await this.runPluginInit(plugin, plugin.settings || null, false);
+      if (unloaded) {
+        await this.trackPluginLoad(
+          loadKey,
+          this.loadPlugin({
+            ...unloaded,
+            enabled: true,
+            settings: plugin.settings,
+          }),
+        );
+
+        if (!plugin.enabled && !this.restartingPlugins.has(name))
+          await this.deactivatePlugin(name);
+      } else {
+        await this.runPluginInit(plugin, plugin.settings || null, false);
+      }
 
       this.setInitError(name, undefined, plugin.personal);
     } catch (e) {
@@ -2505,41 +2540,61 @@ class PluginStore {
 
     const actualItems = new Map<string, IArticleNavigationItemClient>();
 
+    const isShown = (value: IArticleNavigationItem) =>
+      matchesUserRole(value.usersTypes, userRole) &&
+      (value.devices ? value.devices.includes(device) : true) &&
+      matchesUserAccess(value, user);
+
+    const toClientItem = (
+      { items: _subItems, ...value }: IArticleNavigationItem,
+      parentKey?: string,
+    ): IArticleNavigationItemClient => ({
+      ...value,
+      icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
+      pluginName: plugin.name,
+      parentKey,
+      dashboardCard: value.dashboardCard && {
+        ...value.dashboardCard,
+        description: value.dashboardCard.description ?? plugin.descriptionLocale,
+      },
+      developerToolsCard: value.developerToolsCard && {
+        ...value.developerToolsCard,
+        description:
+          value.developerToolsCard.description ?? plugin.descriptionLocale,
+      },
+    });
+
     for (const [key, value] of Array.from(items)) {
-      const correctUserType = matchesUserRole(value.usersTypes, userRole);
+      if (!isShown(value)) continue;
 
-      const correctDevice = value.devices
-        ? value.devices.includes(device)
-        : true;
+      actualItems.set(key, toClientItem(value));
 
-      const correctAccess = matchesUserAccess(value, user);
+      for (const subItem of Array.isArray(value.items) ? value.items : []) {
+        if (
+          typeof subItem?.key !== "string" ||
+          items.has(subItem.key) ||
+          actualItems.has(subItem.key) ||
+          !isShown(subItem)
+        )
+          continue;
 
-      if (!correctUserType || !correctDevice || !correctAccess) continue;
-
-      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`;
-
-      actualItems.set(key, {
-        ...value,
-        icon,
-        pluginName: plugin.name,
-        dashboardCard: value.dashboardCard && {
-          ...value.dashboardCard,
-          description:
-            value.dashboardCard.description ?? plugin.descriptionLocale,
-        },
-        developerToolsCard: value.developerToolsCard && {
-          ...value.developerToolsCard,
-          description:
-            value.developerToolsCard.description ?? plugin.descriptionLocale,
-        },
-      });
+        actualItems.set(
+          subItem.key,
+          toClientItem(
+            {
+              ...subItem,
+              appears:
+                subItem.appears?.filter((section) =>
+                  appearsInSection(value.appears, section),
+                ) ?? value.appears,
+            },
+            key,
+          ),
+        );
+      }
     }
 
-    this.removeMissingItems(
-      this.articleNavigationItems,
-      plugin.name,
-      new Set(actualItems.keys()),
-    );
+    this.removeMissingItems(this.articleNavigationItems, plugin.name, new Set());
 
     actualItems.forEach((value, key) => {
       this.articleNavigationItems.set(key, value);
@@ -3119,6 +3174,15 @@ class PluginStore {
     plugin: TAPIPlugin,
     callback?: (plugin: TPlugin) => void,
   ): Promise<void> => {
+    if (!plugin.enabled) {
+      this.installUnloadedPlugin(plugin);
+      return;
+    }
+
+    this.unloadedPlugins.delete(
+      getPluginLoadKey(plugin.name, plugin.personal),
+    );
+
     let exported: Partial<TPlugin>;
 
     try {

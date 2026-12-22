@@ -195,7 +195,7 @@ export interface IArticleButtonItemClient extends IArticleButtonItem {
 }
 
 export interface IArticleNavigationItemClient
-  extends Omit<IArticleNavigationItem, "component"> {
+  extends Omit<IArticleNavigationItem, "component" | "items"> {
   pluginName: string;
   /**
    * Counter shown on the sidebar entry (for example, unread items); nothing is shown for
@@ -215,6 +215,7 @@ export interface IArticleNavigationItemClient
    */
   section?: IBox;
   onLoad?: () => Promise<{ section: IBox }>;
+  parentKey?: string;
 }
 
 export interface IDashboardWidgetItemClient

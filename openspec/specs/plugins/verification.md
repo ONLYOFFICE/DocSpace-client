@@ -64,6 +64,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Read again for a member's change elsewhere and after a reconnect, not for its own; no listening for a member | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:298, 324, 355` | UNIT-CONFIRMED |
 | A refused switch or deletion leaves the server's state; a row another administrator deleted leaves | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1791, 1808, 1823` | UNIT-CONFIRMED |
 | The members' plugins on the server | `server change`, "Personal plugins of members for an administrator"; "Freshness of the plugins of members" | SERVER-SPEC |
+| **Code of a plugin that is off** | | |
+| Listed without its script or bundle, at load and after an upload switched off; loaded once switched on, a failure then marked; a loaded plugin not loaded again on switching off and on | `store/PluginStore.disabledLoad.test.ts:152, 168, 187, 200, 219, 268` | UNIT-CONFIRMED |
+| Switched off while its code loads: stays off and adds nothing; switched back on meanwhile: on | `store/PluginStore.disabledLoad.test.ts:233, 250` | UNIT-CONFIRMED |
 | **Broken plugins** | | |
 | Load error: listed, tooltip, off not back on, information reports it, menu offers deletion without settings, deletable | `load-error.spec.ts:83, 103, 117, 138, 168` | E2E-CONFIRMED |
 | Initialization error: marked, tooltip, information, mark kept after toggling | `init-error.spec.ts:87, 103, 113, 131` | E2E-CONFIRMED |
@@ -83,6 +86,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:99-314` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:181-421` | E2E-CONFIRMED |
 | An item or widget that names no section: Files, Accounts and Settings, not Developer Tools | `article-navigation.spec.ts:403`; `article-widget.spec.ts:299`; `helpers/navigation.test.ts:50, 57` | E2E-CONFIRMED |
+| **Navigation sub-items** | | |
+| One level deep in the item's sub-menu in the plugin's order, after an update too, own page, marked when open, only in the item's sections, hidden with their item (scenario); an entry that is not an item or has no key skipped | `article-navigation.spec.ts:581, 603, 616, 632`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:72, 92, 104, 115, 128, 142`; `packages/client/src/store/__tests__/PluginStore.navigationSubItems.test.ts:109, 131, 153, 163, 175, 188, 199, 214, 267` | E2E-CONFIRMED |
+| A sub-item that repeats the key of its item (scenario), of another item or of an earlier sub-item left out | `packages/client/src/store/__tests__/PluginStore.navigationSubItems.test.ts:227, 240, 254` | UNIT-CONFIRMED |
+| A sub-item's card on the Developer Tools overview opens its page | `article-navigation.spec.ts:647` | E2E-CONFIRMED |
+| A sub-item's card on the Home page: the cards are built from every listed item, sub-items included | `packages/client/src/pages/Dashboard/hooks/usePluginModuleItems.tsx:53` | CODE-ONLY |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |

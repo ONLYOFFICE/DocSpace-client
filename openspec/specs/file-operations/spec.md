@@ -137,6 +137,35 @@ password-protected conversion SHALL be retryable for that file.
 - **WHEN** a user who turned off the conversion question uploads a convertible file
 - **THEN** the file is converted without a dialog
 
+### Requirement: What the conversion question names
+
+The question SHALL be a side panel that lists the files to convert under `ConvertDialog:ConversionListMessage`, laid
+out as the "Download as" panel: each file with its icon, its name and the format it becomes. A type with several
+files SHALL be folded under a heading with that format, opened by a click. When the upload also holds files that need
+no conversion, the panel SHALL say they keep their formats (`ConvertDialog:ConversionOtherFilesNote`).
+
+#### Scenario: One file to convert next to a PDF
+
+- **WHEN** a user uploads "Contract.doc" and "Scan.pdf"
+- **THEN** the panel shows the row "Contract.doc" with ".docx", and says the other files keep their formats
+
+#### Scenario: Many files to convert
+
+- **WHEN** a user uploads two `.doc` files, a `.rtf`, a `.xls` and a `.ppt`
+- **THEN** the panel shows a folded "Documents" heading with ".docx", and the rows of the `.xls` and the `.ppt`
+  with ".xlsx" and ".pptx"
+
+### Requirement: What the conversion question offers
+
+The panel SHALL offer two actions only: Continue converts the files and Close cancels their upload. It SHALL change no
+setting: whether a copy in the original format is kept follows the user's file settings, and the panel offers no way
+to stop being asked.
+
+#### Scenario: Continue with the copy setting on
+
+- **WHEN** a user whose settings keep the original format presses Continue
+- **THEN** the files are converted and their originals are kept, with no checkbox shown in the panel
+
 ### Requirement: Moving and copying
 
 Move and Copy SHALL open the folder selector, check the chosen destination for name clashes and settle them in the

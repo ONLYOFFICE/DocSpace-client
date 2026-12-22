@@ -1323,3 +1323,98 @@ test.describe("Tariff plan limits", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("Tariff plan: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const trackPurchase = (page: Page) => {
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (
+        pathname.endsWith("/portal/payment/deposit") ||
+        pathname.endsWith("/portal/payment/updatewallet")
+      )
+        requests.push(`${request.method()} ${pathname.split("/").pop()}`);
+    });
+    return requests;
+  };
+
+  const addManagerOnShortBalance = async (page: Page, baseUrl: string) => {
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
+    await page.getByTestId("quantity_picker_plus_icon").click();
+
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await expect(planButton(page)).toBeEnabled();
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "tariff-plan", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up changes no plan and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+    const requests = trackPurchase(page);
+
+    await addManagerOnShortBalance(page, baseUrl);
+    await planButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(planButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed changes no plan and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+    const requests = trackPurchase(page);
+
+    await addManagerOnShortBalance(page, baseUrl);
+    await planButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(planButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
+  });
+});

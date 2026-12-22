@@ -397,4 +397,67 @@ test.describe("Docs Connect plan panel", () => {
     expect(purchases[0]).toContain('"docscloud":50');
     await expect(page.getByText("Your plan has been purchased")).toBeVisible();
   });
+
+  // The toast is photographed hovered, which pauses its dismissal, and with
+  // animations allowed: disabled animations rewind its slide-in off screen.
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, shot(name), { animations: "allow" });
+  };
+
+  test("a declined top-up changes no plan and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    usePreset(mockRequest, "deactivated", 10);
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await openPanel(page, baseUrl, "Top up & Renew");
+    await submitButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(
+      "Your payment was declined and the wallet was not topped up. Check your payment method and try again.",
+    );
+    expect(deposits).toHaveLength(1);
+    expect(purchases).toHaveLength(0);
+    await expect(submitButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed changes no plan and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    usePreset(mockRequest, "deactivated", 10);
+    // The billing service failed or did not answer: the charge may have gone through.
+    mockRequest.use(
+      http.post(
+        apiUrl(DEPOSIT_PATH),
+        () =>
+          new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+            status: 402,
+            headers: { "Content-Type": "application/json" },
+          }),
+      ),
+    );
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await openPanel(page, baseUrl, "Top up & Renew");
+    await submitButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(
+      "We could not confirm your payment. Check your wallet balance before topping up again.",
+    );
+    expect(deposits).toHaveLength(1);
+    expect(purchases).toHaveLength(0);
+    await expect(submitButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
+  });
 });

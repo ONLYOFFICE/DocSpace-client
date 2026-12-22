@@ -769,13 +769,13 @@ test.describe("Billing wallet", () => {
     ]);
   });
 
-  test("a failed top-up reports the provider error and keeps the dialog open", async ({
+  test("a failed top-up reports the decline and keeps the dialog open", async ({
     page,
     baseUrl,
     mockRequest,
   }) => {
     mockRequest.use(
-      http.post(apiUrl("portal/payment/deposit"), () => providerError()),
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
     );
 
     await openWallet(page, baseUrl);
@@ -786,7 +786,7 @@ test.describe("Billing wallet", () => {
     await page.getByTestId("first_topup_continue_to_stripe").click();
 
     await expect(page.getByTestId("toast-content")).toContainText(
-      "Payment provider is unavailable",
+      "Your payment was declined and the wallet was not topped up. Check your payment method and try again.",
     );
     await expect(amount).toBeVisible();
     await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
@@ -1123,5 +1123,82 @@ test.describe("Billing wallet: top-ups still processing", () => {
       page.getByTestId("first_topup_continue_to_stripe"),
     ).toBeEnabled();
     await expect(notice(page)).toHaveCount(0);
+  });
+});
+
+test.describe("Billing wallet: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const submitTopUp = async (page: Page, baseUrl: string) => {
+    await openWallet(page, baseUrl);
+    await topUpButton(page).click();
+
+    const amount = page.getByTestId("top_up_amount_input").first();
+    await amount.fill("25");
+    await page.getByTestId("first_topup_continue_to_stripe").click();
+
+    return amount;
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "wallet", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      autoTopUpSettings(),
+      operationsHandler([]),
+      upcomingHandler(),
+      usageHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up keeps the dialog and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+
+    const amount = await submitTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    await expect(amount).toBeVisible();
+    await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed keeps the dialog and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+
+    const amount = await submitTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    await expect(amount).toBeVisible();
+    await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
   });
 });

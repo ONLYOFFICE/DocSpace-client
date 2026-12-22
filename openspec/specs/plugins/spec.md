@@ -97,6 +97,23 @@ refused change SHALL leave what the server has.
 - **WHEN** an administrator switches off a member's plugin and confirms
 - **THEN** the plugin is off for that member, and the same plugin name of another member is left as it is
 
+### Requirement: Code of a plugin that is off
+
+The client SHALL load a plugin's code only while the plugin is on. A plugin that is off SHALL be listed from the
+portal's record and run none of its code, whether it is listed when the portal loads or uploaded switched off;
+switching it on SHALL load its code then, and a load failure found at that moment SHALL mark it as a broken plugin.
+A plugin switched off again while its code loads SHALL stay off once the load ends.
+
+#### Scenario: Plugin listed off
+
+- **WHEN** the portal loads with a plugin that is off
+- **THEN** the plugin is listed, and none of its code is loaded until it is switched on
+
+#### Scenario: Switched off while its code loads
+
+- **WHEN** a plugin that is off is switched on and switched off again before its code has loaded
+- **THEN** the plugin stays off once its code has loaded, and adds nothing to the client
+
 ### Requirement: Broken plugins
 
 A plugin that fails to load SHALL stay in the list marked with an icon whose tooltip names the cause; it SHALL be
@@ -158,6 +175,23 @@ Developer Tools.
 
 - **WHEN** a user opens a plugin page address with an item key no plugin owns
 - **THEN** the client navigates away from the plugin route
+
+### Requirement: Navigation sub-items
+
+A plugin's navigation item SHALL show its sub-items one level deep in its sub-menu, in the plugin's order, like the
+portal's own sections; each SHALL open its own page and be marked while open, get the Home page and Developer Tools
+cards an item gets, and exist only while the item itself is shown and only in the item's sections, its own `appears`
+narrowing them. A sub-item that repeats the key of an item or of an earlier sub-item of its plugin SHALL be left out.
+
+#### Scenario: Sub-item of a hidden item
+
+- **WHEN** a plugin's navigation item is hidden from the user or from the section and has sub-items
+- **THEN** none of its sub-items is shown there, and their page addresses do not open
+
+#### Scenario: Sub-item with its item's key
+
+- **WHEN** one of a navigation item's sub-items has the key of the item itself
+- **THEN** the item and its other sub-items are shown, and that sub-item is not
 
 ### Requirement: Profile entries
 

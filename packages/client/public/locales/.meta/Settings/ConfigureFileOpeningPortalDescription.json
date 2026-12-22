@@ -1,0 +1,35 @@
+{
+  "key_path": "ConfigureFileOpeningPortalDescription",
+  "content": "When handling office files in a mobile browser, users can choose (or be defaulted) how they prefer to open files.",
+  "content_en_sha1_hash": "185b84332426fef1631690c6a5d82c9a185687fc",
+  "created_at": "2026-12-01T10:23:18.499Z",
+  "updated_at": "2026-12-01T10:23:40.161Z",
+  "comment": {
+    "text": "Description of the admin 'Configure file opening' setting in Settings > Customization, shown on its page and under its menu item; the admin either leaves the choice of how to open office files in a mobile browser to each user or sets it for everyone ('be defaulted').",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:23:40.161Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/common/customization-navbar.js",
+      "line_number": 104,
+      "context": "badgeLabel={t(\"Common:Paid\")}\n />\n ) : null}\n <CategoryItem\n title={t(\"Common:ConfigureFileOpening\")}\n subtitle={t(\"ConfigureFileOpeningPortalDescription\")}\n url=\"/portal-settings/customization/general/configure-deep-link\"\n onClickLink={onClickLink}\n />\n {isEnterprise ? (\n <CategoryItem",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/configure-deep-link.tsx",
+      "line_number": 196,
+      "context": "{!isMobileView ? (\n <Text fontSize=\"16px\" fontWeight={700}>\n {t(\"Common:ConfigureFileOpening\")}\n </Text>\n ) : null}\n <Text>{t(\"ConfigureFileOpeningPortalDescription\")}</Text>\n {configureDeepLinkUrl ? (\n <Link\n className=\"link-learn-more\"\n color={currentColorScheme?.main?.accent ?? undefined}\n target={LinkTarget.blank}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

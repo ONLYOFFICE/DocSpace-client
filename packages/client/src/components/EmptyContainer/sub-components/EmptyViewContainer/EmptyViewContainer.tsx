@@ -33,16 +33,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useState, useCallback } from "react";
+import React from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyView } from "@docspace/shared/components/empty-view";
 import AIFeaturesDialog from "@onlyoffice/apps-ui-kit/billing/services/panels/ai-service/AIFeaturesDialog";
 import { getFolderInfo } from "@docspace/shared/api/files";
+import { FolderType } from "@docspace/shared/enums";
 import ClientSimpleTopUpDialog from "./ClientSimpleTopUpDialog";
 
 import EmptyPrivateRoomView from "../../EmptyPrivateRoomView";
+import EmptyEncryptedRoomsNoKey, {
+  showsNoKeyEmptyState,
+} from "../../EmptyEncryptedRoomsNoKey";
 
 import { useEmptyView, useOptions } from "./EmptyViewContainer.hooks";
 import type {
@@ -52,7 +56,12 @@ import type {
 } from "./EmptyViewContainer.types";
 
 const EmptyViewContainer = observer((props: EmptyViewContainerProps) => {
-  const { t } = useTranslation(["EmptyView", "Files", "Common", "Translations"]);
+  const { t } = useTranslation([
+    "EmptyView",
+    "Files",
+    "Common",
+    "Translations",
+  ]);
 
   const { isCardLinkedToPortal } = props;
 
@@ -71,7 +80,28 @@ const EmptyViewContainer = observer((props: EmptyViewContainerProps) => {
   const { description, title, icon } = emptyViewOptions;
 
   if (props.isPrivacyFolder) {
-    return <EmptyPrivateRoomView />;
+    return (
+      <EmptyPrivateRoomView
+        folderView={props.isFolder ? { title, icon } : undefined}
+      />
+    );
+  }
+
+  if (
+    showsNoKeyEmptyState({
+      isPrivateRoomsRoot: props.isPrivateRoomsRoot,
+      isRootEmptyPage: props.isRootEmptyPage,
+      encryptionKeys: props.encryptionKeys,
+      isGuest: props.isVisitor,
+    })
+  ) {
+    return (
+      <EmptyEncryptedRoomsNoKey
+        userId={props.userId ? String(props.userId) : undefined}
+        userEmail={props.userEmail}
+        setUserEncryptionKeys={props.setUserEncryptionKeys}
+      />
+    );
   }
 
   return (
@@ -118,20 +148,14 @@ const InjectedEmptyViewContainer = inject<
     paymentStore,
     settingsStore,
     authStore,
-    currentTariffStatusStore,
-    uploadDataStore,
-    filesActionsStore,
-    aiRoomStore,
     filesStore,
+    aiPresetsStore,
   }): InjectedEmptyViewContainerProps => {
-    const { isWarningRoomsDialog } = currentQuotaStore;
-    const { isGracePeriod } = currentTariffStatusStore;
-    const { startUpload } = uploadDataStore;
-    const { createFoldersTree } = filesActionsStore;
-    const { knowledgeId } = aiRoomStore;
+    const { isWarningRoomsDialog, isWarningAIAgentsDialog } =
+      currentQuotaStore;
 
     const { isPublicRoom } = publicRoomStore;
-    const { isFrame, logoText, standalone } = settingsStore;
+    const { isFrame, logoText } = settingsStore;
     const language = authStore.language ?? "en";
 
     const { myFolderId, myFolder, roomsFolder, isPrivacyFolder } =
@@ -152,18 +176,18 @@ const InjectedEmptyViewContainer = inject<
 
     const {
       setSelectFileFormRoomDialogVisible,
+      setSelectFileKnowledgeRoomDialogVisible,
       setQuotaWarningDialogVisible,
-      setSelectFileAiKnowledgeDialogVisible,
       setTemplateAccessSettingsVisible,
     } = dialogsStore;
 
-    const {
-      security,
-      access,
-      rootFolderType,
-      isInsideKnowledge,
-      isInsideResultStorage,
-    } = selectedFolderStore;
+    const { security, access } = selectedFolderStore;
+    // The Private list is a rooms list under a root of its own. Its empty
+    // view is the rooms one, with the texts the Private address picks.
+    const rootFolderType =
+      selectedFolderStore.rootFolderType === FolderType.PrivateRooms
+        ? FolderType.Rooms
+        : selectedFolderStore.rootFolderType;
 
     const selectedFolder = selectedFolderStore.getSelectedFolder();
 
@@ -188,6 +212,7 @@ const InjectedEmptyViewContainer = inject<
       userId,
       isPublicRoom,
       isWarningRoomsDialog,
+      isWarningAIAgentsDialog,
       inviteUser,
       setViewInfoPanel,
       onClickInviteUsers,
@@ -195,34 +220,36 @@ const InjectedEmptyViewContainer = inject<
       setIsSectionFilterLoading,
       onCreateAndCopySharedLink,
       setSelectFileFormRoomDialogVisible,
+      setSelectFileKnowledgeRoomDialogVisible,
+      requestCreateSkill: aiPresetsStore.requestCreateSkill,
       setQuotaWarningDialogVisible,
-      setSelectFileAiKnowledgeDialogVisible,
       setTemplateAccessSettingsVisible,
       isVisitor: userStore?.user?.isVisitor,
+      isPrivateRoomsRoot:
+        selectedFolderStore.rootFolderType === FolderType.PrivateRooms,
+      encryptionKeys: userStore?.encryptionKeys,
+      setUserEncryptionKeys: userStore?.setUserEncryptionKeys,
+      userEmail: userStore?.user?.email,
       isFrame,
       logoText,
-      isKnowledgeTab: isInsideKnowledge,
-      isResultsTab: isInsideResultStorage,
       filterFolderType: filesStore.filter.folderType,
       roomsFilterSearchArea: filesStore.roomsFilter.searchArea,
-      isPortalAdmin: authStore.isAdmin,
-      aiReady: paymentStore.isAIReady,
-      standalone,
       isCardLinkedToPortal: paymentStore.isCardLinkedToPortal,
       enableAIService: paymentStore.enableAIService,
       getAIConfig: settingsStore.getAIConfig,
       refreshCurrentFolder,
       refreshPaymentInfo: authStore.getPaymentInfo,
       language,
-      isGracePeriod,
-      knowledgeId,
-      startUpload,
-      createFoldersTree,
       templateGalleryAvailable: settingsStore.templateGalleryAvailable,
+      vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
+      isCreateSkillWithAIAvailable:
+        contextOptionsStore.isCreateSkillWithAIAvailable,
+      isCreateSkillAvailable: contextOptionsStore.isCreateSkillAvailable,
+      isCreateMarkdownAvailable: contextOptionsStore.isCreateMarkdownAvailable,
       onShowTemplateGallery: contextOptionsStore.onShowTemplateGallery,
+      createRoom: contextOptionsStore.onCreateRoom,
     };
   },
 )(EmptyViewContainer as React.FC<OutEmptyViewContainerProps>);
 
 export default InjectedEmptyViewContainer;
-

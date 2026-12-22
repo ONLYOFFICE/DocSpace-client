@@ -39,6 +39,7 @@
 "use client";
 
 import React from "react";
+import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 import { isMobileOnly, isMobile } from "react-device-detect";
 
@@ -47,6 +48,7 @@ import { RoomsType } from "@docspace/shared/enums";
 import { getEncryptionErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
 import { Avatar, AvatarRole, AvatarSize } from "@onlyoffice/apps-ui-kit/components/avatar";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
@@ -56,12 +58,14 @@ import {
 import { AccessRightSelect } from "@onlyoffice/apps-ui-kit/components/access-right-select";
 import { TooltipContainer } from "@onlyoffice/apps-ui-kit/components/tooltip";
 import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
+import { pendingAccessStore } from "@docspace/shared/services/private-room/pending-access";
 
 import RemoveSvgUrl from "PUBLIC_DIR/images/remove.react.svg?url";
 import EmailPlusSvgUrl from "PUBLIC_DIR/images/e-mail+.react.svg?url";
 
 import MembersHelper from "../../../(docspace)/_components/info-panel/views/Members/Members.utils";
 import { usePrivateRemoveMemberFlow } from "../../_hooks/usePrivateRemoveMemberFlow";
+import { usePrivateAccessRetryFlow } from "../../_hooks/usePrivateAccessRetryFlow";
 import { usePrivateDialogsStore } from "../../_store/PrivateDialogsStore";
 import styles from "./PrivateMembersView.module.scss";
 
@@ -87,6 +91,8 @@ export type PrivateMemberUserProps = {
   isOwner: boolean;
   /** True when this row represents a group; remove flow expands group members. */
   isGroup?: boolean;
+  /** The room's key list holds no key of this member. */
+  hasNoKey?: boolean;
   /** Disable paid roles (FullAccess/RoomManager) for groups and plain users. */
   restrictPaidRoles?: boolean;
   onRemoved?: () => void;
@@ -109,14 +115,19 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
   canInvite = false,
   isOwner,
   isGroup = false,
+  hasNoKey = false,
   restrictPaidRoles = false,
   onRemoved,
   onRoleChanged,
 }) => {
-  const { t } = useTranslation(["Common", "People"]);
+  const { t } = useTranslation(["Common"]);
   const { remove, guardReason, isLoading } = usePrivateRemoveMemberFlow(roomId);
   const dialogs = usePrivateDialogsStore();
   const [isRoleChanging, setIsRoleChanging] = React.useState(false);
+  const retryAccess = usePrivateAccessRetryFlow(roomId);
+  const [isRetrying, setIsRetrying] = React.useState(false);
+  const isAccessPending =
+    !isGroup && !!pendingAccessStore.get(roomId, userId);
 
   // Build role options for CustomRoom (private rooms are always CustomRoom).
   // Mirrors: packages/client/.../Members/sub-components/User.tsx:107-128
@@ -185,15 +196,38 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
     [access, roomId, userId, t, onRoleChanged],
   );
 
+  const rowRef = React.useRef<HTMLDivElement>(null);
+  const retriedRef = React.useRef(false);
+
+  const onRetryAccess = React.useCallback(() => {
+    if (isRetrying) return;
+    setIsRetrying(true);
+    retriedRef.current = true;
+    retryAccess({ id: userId, displayName }).finally(() => {
+      setIsRetrying(false);
+    });
+  }, [isRetrying, retryAccess, userId, displayName]);
+
+  // A retry that succeeds takes its button away: the row keeps the focus.
+  React.useEffect(() => {
+    if (isAccessPending || !retriedRef.current) return;
+    retriedRef.current = false;
+    rowRef.current?.focus();
+  }, [isAccessPending]);
+
   const handleRemoveClick = React.useCallback(() => {
-    if (guardReason || isLoading) return;
+    // Spec: private-rooms/sdk-surface, "Member removal is blocked during active uploads"
+    if (guardReason) {
+      toastr.warning(guardReason);
+      return;
+    }
+    if (isLoading) return;
     dialogs.openRemoveUser({
       roomId,
       userId,
       displayName,
       onConfirm: async () => {
-        await remove({ roomId, userId, isGroup });
-        onRemoved?.();
+        if (await remove({ roomId, userId })) onRemoved?.();
       },
     });
   }, [
@@ -202,14 +236,13 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
     roomId,
     userId,
     displayName,
-    isGroup,
     remove,
     onRemoved,
     dialogs,
   ]);
 
   return (
-    <div className={styles.userRow}>
+    <div className={styles.userRow} ref={rowRef} tabIndex={-1}>
       <Avatar
         size={AvatarSize.min}
         role={isOwner ? AvatarRole.owner : AvatarRole.user}
@@ -225,10 +258,63 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
             </span>
           ) : null}
         </div>
-        {typeLabel ? (
-          <Text className={styles.userSubtitle} truncate>
-            {`${typeLabel} | ${email ?? ""}`}
-          </Text>
+        {isAccessPending ? (
+          <div
+            className={styles.pendingAccess}
+            data-testid="private_member_access_pending"
+          >
+            <Text className={styles.userSubtitle} truncate>
+              {t("Common:EncryptedAccessPending")}
+            </Text>
+            {canInvite ? (
+              <>
+                <Text
+                  as="span"
+                  className={styles.userSubtitle}
+                  aria-hidden="true"
+                >
+                  |
+                </Text>
+                <Link
+                  type={LinkType.action}
+                  fontSize="12px"
+                  isSemitransparent={isRetrying}
+                  onClick={onRetryAccess}
+                  ariaLabel={t("Common:RetryAccessFor", { name: displayName })}
+                  aria-busy={isRetrying}
+                  dataTestId="private_member_retry_access"
+                >
+                  {t("Common:TryAgain")}
+                </Link>
+              </>
+            ) : null}
+          </div>
+        ) : typeLabel ? (
+          <div className={styles.pendingAccess}>
+            <Text className={styles.userSubtitle} truncate>
+              {`${typeLabel} | ${email ?? ""}`}
+            </Text>
+            {hasNoKey ? (
+              <>
+                <Text
+                  as="span"
+                  className={styles.userSubtitle}
+                  aria-hidden="true"
+                >
+                  |
+                </Text>
+                <Text
+                  as="span"
+                  className={styles.userSubtitle}
+                  fontWeight={600}
+                  title={t("Common:NoEncryptionKeyMarkHint")}
+                  dataTestId="private_member_no_key"
+                >
+                  {t("Common:NoKey")}
+                </Text>
+              </>
+            ) : null}
+          </div>
         ) : null}
       </div>
       {showInviteIcon ? (
@@ -259,11 +345,14 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
               scaled={false}
               scaledOptions={false}
               isAside={isMobile}
-              withBlur={isMobile}
               isLoading={isRoleChanging}
               isMobileView={isMobileOnly}
               shouldShowBackdrop={isMobile}
               dataTestId="private_member_role_combobox"
+              ariaLabel={t("Common:RoleOfUser", {
+                name: displayName,
+                role: String(selectedRole.label ?? ""),
+              })}
             />
           ) : (
             <TooltipContainer
@@ -281,13 +370,14 @@ const PrivateMemberUser: React.FC<PrivateMemberUserProps> = ({
           iconName={RemoveSvgUrl}
           size={16}
           isClickable={!isLoading}
-          isDisabled={!!guardReason || isLoading}
+          isDisabled={isLoading}
           onClick={handleRemoveClick}
-          title={guardReason ?? t("People:RemoveUser")}
+          title={t("Common:RoomMembersRemoveUser")}
+          dataTestId="private_member_remove_button"
         />
       ) : null}
     </div>
   );
 };
 
-export default PrivateMemberUser;
+export default observer(PrivateMemberUser);

@@ -49,6 +49,7 @@ import {
   FolderType,
   RoomsType,
   ShareAccessRights,
+  VectorizationStatus,
 } from "@docspace/shared/enums";
 import type {
   NonFunctionProperties,
@@ -65,7 +66,7 @@ import {
   TShareSettings,
 } from "@docspace/shared/api/files/types";
 import {
-  TAIRoomChatSettings,
+  TAiSummary,
   TRoom,
   TRoomLifetime,
   TRoomSecurity,
@@ -92,9 +93,6 @@ export type TNavigationPath = {
   external?: boolean;
   /** Set by FilesStore.fetchFiles for the room-templates root entry. */
   isRootTemplates?: boolean;
-  /** Folder type of the path part (used to drop Knowledge/ResultStorage
-   * entries). */
-  folderType?: FolderType;
   /** Set by the .js FilesStore for template folders; read by
    * FilesActionsStore.moveToRoomsPage. */
   isTemplatesFolder?: boolean;
@@ -121,6 +119,8 @@ class SelectedFolderStore {
   parentId = 0;
 
   filesCount = 0;
+
+  private countedCreatedFileIds = new Set<number | string>();
 
   foldersCount = 0;
 
@@ -221,8 +221,6 @@ class SelectedFolderStore {
 
   passwordProtected: boolean = false;
 
-  chatSettings: TAIRoomChatSettings | undefined;
-
   rootRoomType: Nullable<RoomsType> = null;
 
   rootRoomId: number | string = "";
@@ -238,6 +236,10 @@ class SelectedFolderStore {
   saveFormAsXLSX: boolean = false;
 
   originalFormId: Nullable<number> = null;
+
+  vectorizationStatus: VectorizationStatus | null = null;
+
+  aiSummary: TAiSummary | undefined;
 
   constructor(protected settingsStore: SettingsStore) {
     makeAutoObservable(this);
@@ -282,7 +284,6 @@ class SelectedFolderStore {
       pinned: this.pinned,
       isRoom: this.isRoom,
       isTemplate: this.isTemplate,
-      isAIAgent: this.isAIAgent,
       logo: this.logo,
       tags: this.tags,
       rootFolderId: this.rootFolderId,
@@ -308,10 +309,6 @@ class SelectedFolderStore {
       external: this.external,
       changeDocumentsTabs: this.changeDocumentsTabs,
       isIndexedFolder: this.isIndexedFolder,
-      isAIRoom: this.isAIRoom,
-      isInsideResultStorage: this.isInsideResultStorage,
-      isInsideKnowledge: this.isInsideKnowledge,
-      chatSettings: this.chatSettings,
       rootRoomType: this.rootRoomType,
       rootRoomId: this.rootRoomId,
       shareSettings: this.shareSettings,
@@ -320,12 +317,15 @@ class SelectedFolderStore {
       ownedBy: this.ownedBy,
       sharedBy: this.sharedBy,
       isThirdPartyStorage: this.isThirdPartyStorage,
+      aiHubRoomKind: this.aiHubRoomKind,
       isRoomStorageQuotaExceeded: this.isRoomStorageQuotaExceeded,
       roomUsedSpace: this.roomUsedSpace,
       roomQuotaLimit: this.roomQuotaLimit,
       sendFormToExternalDB: this.sendFormToExternalDB,
       saveFormAsXLSX: this.saveFormAsXLSX,
       originalFormId: this.originalFormId,
+      vectorizationStatus: this.vectorizationStatus,
+      aiSummary: this.aiSummary,
     };
   };
 
@@ -344,6 +344,7 @@ class SelectedFolderStore {
     this.folders = null;
     this.parentId = 0;
     this.filesCount = 0;
+    this.countedCreatedFileIds = new Set();
     this.foldersCount = 0;
     this.isShareable = false;
     this.new = 0;
@@ -383,7 +384,6 @@ class SelectedFolderStore {
     this.watermark = null;
     this.passwordProtected = false;
     this.external = false;
-    this.chatSettings = undefined;
     this.rootRoomType = null;
     this.rootRoomId = "";
     this.shareSettings = null;
@@ -394,10 +394,29 @@ class SelectedFolderStore {
     this.sendFormToExternalDB = false;
     this.saveFormAsXLSX = false;
     this.originalFormId = null;
+    this.vectorizationStatus = null;
+    this.aiSummary = undefined;
   };
 
   setFilesCount = (filesCount: number) => {
     this.filesCount = filesCount;
+  };
+
+  // An uploaded file reaches the folder twice - through the upload finish and
+  // through the socket "create" event - in either order, so each id may raise
+  // the count only once until the folder is loaded again.
+  countFileCreated = (fileId: number | string) => {
+    if (this.countedCreatedFileIds.has(fileId)) return;
+
+    this.countedCreatedFileIds.add(fileId);
+    this.filesCount += 1;
+  };
+
+  // A file restored from the trash or moved back keeps its id, so it has to
+  // be countable again once it is gone.
+  countFileDeleted = (fileId: number | string) => {
+    this.countedCreatedFileIds.delete(fileId);
+    this.filesCount -= 1;
   };
 
   setFoldersCount = (foldersCount: number) => {
@@ -571,18 +590,6 @@ class SelectedFolderStore {
     }
   };
 
-  get isAIRoom() {
-    return (
-      this.roomType === RoomsType.AIRoom ||
-      this.navigationPath.some((r) => r.roomType === RoomsType.AIRoom) ||
-      this.rootRoomType === RoomsType.AIRoom
-    );
-  }
-
-  get isAIAgent() {
-    return this.roomType === RoomsType.AIRoom;
-  }
-
   get roomQuotaLimit() {
     const { navigationPath } = this;
     return navigationPath.length >= 2
@@ -601,8 +608,40 @@ class SelectedFolderStore {
     return !!(this.providerItem || this.providerKey);
   }
 
+  /**
+   * The AI section room the folder is in, by its room type or, for a folder
+   * inside it, by the parent's folder type: its storage warning names it.
+   */
+  get aiHubRoomKind(): "skillSet" | "knowledgeBase" | "agent" | null {
+    if (this.rootFolderType !== FolderType.AiHub) return null;
+
+    if (
+      this.roomType === RoomsType.InstructionsRoom ||
+      this.parentRoomType === FolderType.InstructionsRoom
+    )
+      return "skillSet";
+
+    if (
+      this.roomType === RoomsType.KnowledgeRoom ||
+      this.parentRoomType === FolderType.KnowledgeRoom
+    )
+      return "knowledgeBase";
+
+    // An agent takes its storage quota from the same AI Chat setting.
+    if (
+      this.roomType === RoomsType.AiProjectRoom ||
+      this.parentRoomType === FolderType.AiProjectRoom
+    )
+      return "agent";
+
+    return null;
+  }
+
   get isRoomStorageQuotaExceeded() {
-    if (this.rootFolderType !== FolderType.Rooms) return false;
+    // A skill set, a knowledge base and an agent have a storage quota as a
+    // room does (the AI Chat quota setting).
+    if (this.rootFolderType !== FolderType.Rooms && !this.aiHubRoomKind)
+      return false;
 
     if (this.isThirdPartyStorage) return false;
 
@@ -613,20 +652,6 @@ class SelectedFolderStore {
     if (roomUsedSpace === undefined) return false;
 
     return roomUsedSpace >= roomQuotaLimit;
-  }
-
-  get isInsideResultStorage() {
-    return (
-      this.type === FolderType.ResultStorage ||
-      this.pathParts.some((r) => r.folderType === FolderType.ResultStorage)
-    );
-  }
-
-  get isInsideKnowledge() {
-    return (
-      this.type === FolderType.Knowledge ||
-      this.pathParts.some((r) => r.folderType === FolderType.Knowledge)
-    );
   }
 }
 

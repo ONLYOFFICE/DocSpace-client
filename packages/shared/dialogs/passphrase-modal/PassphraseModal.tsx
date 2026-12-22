@@ -39,6 +39,7 @@ import React, {
   useEffect,
   useMemo,
   useRef,
+  useId,
 } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -46,12 +47,15 @@ import {
   ModalDialog,
   ModalDialogType,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
+import { useKeyDialogCloseGuard } from "../key-dialog-close-guard";
+import { activateAsButton, submitOnEnter } from "../key-dialog-keys";
+import { useRefocusAfterFailure } from "../key-dialog-refocus";
+import { KeyDialogAnnouncement } from "../key-dialog-announcement";
+import UnsavedChangesDialog from "../unsaved-changes-dialog";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
-import {
-  PasswordInput,
-  type PasswordInputHandle,
-} from "@onlyoffice/apps-ui-kit/components/password-input";
+import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
 import { InputSize } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
@@ -59,12 +63,17 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import {
   PASSPHRASE_MIN_LENGTH,
-  checkPassphraseStrength,
-  isPassphraseAcceptable,
-  type PassphraseStrength,
+  PASSPHRASE_SETTINGS,
+  meetsPassphraseRules,
 } from "@docspace/shared/services/encryption/passphrase-strength";
 
+import {
+  PassphraseCreationFields,
+  RULES_TOOLTIP_PLACE,
+} from "./PassphraseCreationFields";
 import styles from "./PassphraseModal.module.scss";
+
+export { PASSPHRASE_SETTINGS, RULES_TOOLTIP_PLACE };
 
 type PassphraseModalProps = {
   visible: boolean;
@@ -84,23 +93,6 @@ type PassphraseModalProps = {
 
 const MIN_LENGTH = PASSPHRASE_MIN_LENGTH;
 
-const STRENGTH_COLOR: Record<PassphraseStrength, string> = {
-  weak: "var(--status-error)",
-  fair: "var(--status-warning)",
-  good: "var(--status-icon-color-positive)",
-  strong: "var(--status-icon-color-positive)",
-};
-
-const PASSPHRASE_SETTINGS = {
-  minLength: MIN_LENGTH,
-  upperCase: true,
-  digits: true,
-  specSymbols: true,
-  digitsRegexStr: "(?=.*\\d)",
-  upperCaseRegexStr: "(?=.*[A-Z])",
-  specSymbolsRegexStr: "(?=.*[\\x21-\\x2F\\x3A-\\x40\\x5B-\\x60\\x7B-\\x7E])",
-} as const;
-
 export const PassphraseModal: React.FC<PassphraseModalProps> = ({
   visible,
   onSubmit,
@@ -117,11 +109,10 @@ export const PassphraseModal: React.FC<PassphraseModalProps> = ({
   description,
 }) => {
   const { t, ready } = useTranslation(["Common"]);
-  const inputRef = useRef<PasswordInputHandle>(null);
+  const titleId = useId();
 
   const [passphrase, setPassphrase] = useState("");
   const [confirmPassphrase, setConfirmPassphrase] = useState("");
-  const [error, setError] = useState("");
   const [rulesPassed, setRulesPassed] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
 
@@ -129,7 +120,6 @@ export const PassphraseModal: React.FC<PassphraseModalProps> = ({
     if (visible) {
       setPassphrase("");
       setConfirmPassphrase("");
-      setError("");
       setRulesPassed(false);
       setRememberDevice(false);
     }
@@ -146,281 +136,224 @@ export const PassphraseModal: React.FC<PassphraseModalProps> = ({
     onPasskeyUnlock();
   }, [visible, isNew, onPasskeyUnlock]);
 
-  const handleGeneratePassword = useCallback((e: React.MouseEvent) => {
-    inputRef.current?.onGeneratePassword(e);
-  }, []);
-
   const handleSubmit = useCallback(() => {
-    if (isNew && !isPassphraseAcceptable(passphrase)) {
-      setError(t("Common:PassphraseWeak"));
-      return;
-    }
+    if (isNew && !meetsPassphraseRules(passphrase)) return;
 
     onSubmit(passphrase, showRememberDevice ? rememberDevice : undefined);
-  }, [passphrase, isNew, onSubmit, showRememberDevice, rememberDevice, t]);
+  }, [passphrase, isNew, onSubmit, showRememberDevice, rememberDevice]);
 
   const handleCancel = useCallback(() => {
     setPassphrase("");
     setConfirmPassphrase("");
-    setError("");
     onCancel();
   }, [onCancel]);
 
-  const strengthResult = useMemo(
-    () => (isNew && passphrase ? checkPassphraseStrength(passphrase) : null),
-    [isNew, passphrase],
-  );
-
-  const strengthLabel = (strength: PassphraseStrength): string => {
-    switch (strength) {
-      case "weak":
-        return t("Common:PassphraseStrengthWeak");
-      case "fair":
-        return t("Common:PassphraseStrengthFair");
-      case "good":
-        return t("Common:PassphraseStrengthGood");
-      case "strong":
-        return t("Common:PassphraseStrengthStrong");
-      default:
-        return "";
-    }
-  };
+  const { requestClose, confirming, confirmation } = useKeyDialogCloseGuard({
+    visible,
+    dirty: isNew && (passphrase !== "" || confirmPassphrase !== ""),
+    onCancel: handleCancel,
+  });
 
   const isValid = isNew
-    ? rulesPassed && passphrase === confirmPassphrase
+    ? rulesPassed &&
+      meetsPassphraseRules(passphrase) &&
+      passphrase === confirmPassphrase
     : passphrase.length >= MIN_LENGTH;
 
   const isDisabled = !isValid || isLoading;
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key !== "Enter" || isDisabled) return;
-      e.preventDefault();
-      handleSubmit();
-    },
-    [handleSubmit, isDisabled],
+  const handleKeyDown = useMemo(
+    () => submitOnEnter(handleSubmit, !isDisabled && !confirming),
+    [handleSubmit, isDisabled, confirming],
   );
 
-  const displayedError = externalError || error;
+  useRefocusAfterFailure(
+    "passphrase",
+    visible && !isLoading && !!externalError,
+  );
 
-  const passphraseHasError =
-    !!displayedError ||
-    (isNew && passphrase.length >= MIN_LENGTH && !rulesPassed);
+  const displayedError = externalError ?? "";
+
+  const passphraseHasError = !!displayedError;
+
+  const confirmMismatch = !!confirmPassphrase && passphrase !== confirmPassphrase;
+  const announcedError =
+    displayedError || (confirmMismatch ? t("Common:PassphraseMismatch") : "");
 
   return (
-    <ModalDialog
-      zIndex={410}
-      visible={visible}
-      onClose={handleCancel}
-      displayType={ModalDialogType.modal}
-      isLoading={!ready}
-      autoMaxHeight
-    >
-      <ModalDialog.Header>
-        {title ??
-          (isNew ? t("Common:CreatePassphrase") : t("Common:EnterPassphrase"))}
-      </ModalDialog.Header>
-
-      <ModalDialog.Body>
-        <div className={styles.container}>
-          <Text className={styles.description}>
-            {description ??
+    <>
+      <ModalDialog
+        zIndex={410}
+        visible={visible}
+        onClose={requestClose}
+        displayType={ModalDialogType.modal}
+        displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
+        closeOnBackdropClick={false}
+        aria-labelledby={titleId}
+        isLoading={!ready}
+        autoMaxHeight
+      >
+        <ModalDialog.Header>
+          <span id={titleId}>
+            {title ??
               (isNew
-                ? t("Common:CreatePassphraseHint")
-                : t("Common:PassphraseHint"))}
-          </Text>
+                ? t("Common:CreatePassphrase")
+                : t("Common:EnterPassphrase"))}
+          </span>
+        </ModalDialog.Header>
 
-          <div className={styles.passphraseField}>
+        <ModalDialog.Body>
+          <div className={styles.container}>
+            <Text className={styles.description}>
+              {description ??
+                (isNew
+                  ? t("Common:CreatePassphraseHint")
+                  : t("Common:PassphraseHint"))}
+            </Text>
+
             {isNew ? (
-              <div className={styles.generateRow}>
-                <Link
-                  type={LinkType.action}
-                  fontWeight="600"
-                  fontSize="13px"
-                  isHovered
-                  onClick={handleGeneratePassword}
-                  dataTestId="generate_passphrase_link"
-                  tabIndex={1}
-                >
-                  {t("Common:GenerateLogoButton")}
-                </Link>
-              </div>
-            ) : null}
-
-            <FieldContainer
-              isVertical
-              labelVisible={false}
-              removeMargin
-              hasError={passphraseHasError}
-              errorMessage={displayedError ?? ""}
-              errorMessageWidth="100%"
-              className={styles.inputWrapper}
-            >
-              <PasswordInput
-                ref={inputRef}
-                id="passphrase"
-                inputName="passphrase"
-                inputValue={passphrase}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  setPassphrase(e.target.value);
-                  setError("");
+              <PassphraseCreationFields
+                passphrase={passphrase}
+                confirmPassphrase={confirmPassphrase}
+                onPassphraseChange={(value, generated) => {
+                  setPassphrase(value);
+                  if (generated) setConfirmPassphrase(value);
                 }}
-                placeholder={t("Common:Passphrase")}
-                scale
-                size={InputSize.base}
-                simpleView={!isNew}
-                isFullWidth
-                passwordSettings={PASSPHRASE_SETTINGS}
-                onValidateInput={(progressScore) =>
-                  setRulesPassed(progressScore)
-                }
-                tooltipPasswordTitle={`${t("Common:PassphraseLimitMessage")}:`}
-                tooltipPasswordLength={`${t(
-                  "Common:PasswordMinimumLength",
-                )}: ${MIN_LENGTH}`}
-                tooltipPasswordDigits={t("Common:PasswordLimitDigits")}
-                tooltipPasswordCapital={t("Common:PasswordLimitUpperCase")}
-                tooltipPasswordSpecial={t("Common:PasswordLimitSpecialSymbols")}
-                isDisabled={isLoading}
-                hasError={passphraseHasError}
-                isAutoFocussed
-                autoComplete="new-password"
+                onConfirmPassphraseChange={setConfirmPassphrase}
+                onRulesPassedChange={setRulesPassed}
+                error={displayedError}
+                rulesPassed={rulesPassed}
+                isLoading={isLoading}
                 onKeyDown={handleKeyDown}
-                tabIndex={2}
               />
-            </FieldContainer>
-
-            {strengthResult ? (
-              <div className={styles.strengthRow}>
-                <Text fontSize="12px" color="var(--text-secondary)">
-                  {t("Common:PassphraseStrengthLabel")}:{" "}
-                </Text>
-                <Text
-                  fontSize="12px"
-                  fontWeight={600}
-                  color={STRENGTH_COLOR[strengthResult.strength]}
+            ) : (
+              <div className={styles.passphraseField}>
+                <FieldContainer
+                  isVertical
+                  labelVisible
+                  labelText={t("Common:Passphrase")}
+                  labelFor="passphrase"
+                  removeMargin
+                  hasError={passphraseHasError}
+                  errorMessage={displayedError}
+                  errorMessageWidth="100%"
+                  className={styles.inputWrapper}
                 >
-                  {strengthLabel(strengthResult.strength)}
-                </Text>
-              </div>
-            ) : null}
-            {strengthResult?.containsCommonPattern ? (
-              <Text fontSize="12px" color="var(--status-error)">
-                {t("Common:PassphraseCommonPattern")}
-              </Text>
-            ) : null}
+                  <PasswordInput
+                    id="passphrase"
+                    inputName="passphrase"
+                    inputValue={passphrase}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setPassphrase(e.target.value)
+                    }
+                    placeholder={t("Common:Passphrase")}
+                    scale
+                    size={InputSize.base}
+                    simpleView
+                    isFullWidth
+                    isDisabled={isLoading}
+                    hasError={passphraseHasError}
+                    isAutoFocussed
+                    autoComplete="new-password"
+                    onKeyDown={handleKeyDown}
+                    tabIndex={0}
+                  />
+                </FieldContainer>
 
-            {onForgotPassphrase && externalError ? (
-              <div className={styles.forgotRow}>
-                <Link
-                  type={LinkType.action}
-                  fontWeight="600"
-                  fontSize="12px"
-                  isHovered
-                  onClick={onForgotPassphrase}
-                  dataTestId="forgot_passphrase_link"
-                  tabIndex={3}
-                >
-                  {t("Common:ForgotPassphrase")}
-                </Link>
-              </div>
-            ) : null}
+                {/* Spec: private-rooms/key-management, "Remember this device" */}
+                {showRememberDevice ? (
+                  <div className={styles.rememberRow}>
+                    <Checkbox
+                      id="rememberDevice"
+                      isChecked={rememberDevice}
+                      isDisabled={isLoading}
+                      onChange={(e) => setRememberDevice(e.target.checked)}
+                      label={t("Common:RememberDeviceLabel")}
+                    />
+                    <Text
+                      fontSize="12px"
+                      color="var(--text-secondary)"
+                      className={styles.rememberHint}
+                    >
+                      {t("Common:RememberDeviceHint")}
+                    </Text>
+                  </div>
+                ) : null}
 
-            {showRememberDevice && !isNew ? (
-              <div className={styles.rememberRow}>
-                <Checkbox
-                  id="rememberDevice"
-                  isChecked={rememberDevice}
-                  isDisabled={isLoading}
-                  onChange={(e) => setRememberDevice(e.target.checked)}
-                  label={t("Common:RememberDeviceLabel")}
-                  tabIndex={4}
-                />
-              </div>
-            ) : null}
+                {/* Spec: private-rooms/key-management, "Forgot passphrase link" */}
+                {onForgotPassphrase ? (
+                  <div className={styles.forgotRow}>
+                    <Link
+                      type={LinkType.action}
+                      role="button"
+                      tabIndex={0}
+                      fontWeight="600"
+                      fontSize="12px"
+                      isHovered
+                      onClick={onForgotPassphrase}
+                      onKeyDown={activateAsButton}
+                      dataTestId="forgot_passphrase_link"
+                    >
+                      {t("Common:ForgotPassphrase")}
+                    </Link>
+                  </div>
+                ) : null}
 
-            {onPasskeyUnlock && !isNew ? (
-              <div className={styles.passkeyRow}>
-                <Link
-                  type={LinkType.action}
-                  fontWeight="600"
-                  fontSize="12px"
-                  isHovered
-                  onClick={() => {
-                    if (!isLoading && !isPasskeyUnlocking) onPasskeyUnlock();
-                  }}
-                  dataTestId="passkey_unlock_link"
-                  tabIndex={2}
-                >
-                  {t("Common:PasskeyUnlockButton")}
-                </Link>
+                {onPasskeyUnlock ? (
+                  <div className={styles.passkeyRow}>
+                    <Link
+                      type={LinkType.action}
+                      role="button"
+                      tabIndex={0}
+                      fontWeight="600"
+                      fontSize="12px"
+                      isHovered
+                      onClick={() => {
+                        if (!isLoading && !isPasskeyUnlocking) onPasskeyUnlock();
+                      }}
+                      onKeyDown={activateAsButton}
+                      dataTestId="passkey_unlock_link"
+                    >
+                      {t("Common:PasskeyUnlockButton")}
+                    </Link>
+                  </div>
+                ) : null}
               </div>
-            ) : null}
+            )}
           </div>
+          <KeyDialogAnnouncement text={announcedError} />
+        </ModalDialog.Body>
 
-          {isNew && (
-            <FieldContainer
-              isVertical
-              labelVisible={false}
-              removeMargin
-              hasError={!!confirmPassphrase && passphrase !== confirmPassphrase}
-              errorMessage={
-                confirmPassphrase && passphrase !== confirmPassphrase
-                  ? t("Common:PassphraseMismatch")
-                  : ""
-              }
-              errorMessageWidth="100%"
-              className={styles.inputWrapper}
-            >
-              <PasswordInput
-                id="confirmPassphrase"
-                inputName="confirmPassphrase"
-                inputValue={confirmPassphrase}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  setConfirmPassphrase(e.target.value);
-                  setError("");
-                }}
-                placeholder={t("Common:ConfirmPassphrase")}
-                scale
-                isFullWidth
-                size={InputSize.base}
-                simpleView
-                isDisabled={isLoading}
-                hasError={
-                  !!confirmPassphrase && passphrase !== confirmPassphrase
-                }
-                autoComplete="new-password"
-                onKeyDown={handleKeyDown}
-                tabIndex={3}
-              />
-            </FieldContainer>
-          )}
-        </div>
-      </ModalDialog.Body>
-
-      <ModalDialog.Footer>
-        <Button
-          scale
-          primary
-          key="SubmitButton"
-          onClick={handleSubmit}
-          size={ButtonSize.normal}
-          label={submitLabel ?? t("Common:ContinueButton")}
-          isDisabled={isDisabled}
-          isLoading={isLoading}
-          tabIndex={4}
-        />
-        <Button
-          scale
-          key="CancelButton"
-          onClick={handleCancel}
-          size={ButtonSize.normal}
-          label={t("Common:CancelButton")}
-          isDisabled={isLoading}
-          tabIndex={5}
-        />
-      </ModalDialog.Footer>
-    </ModalDialog>
+        <ModalDialog.Footer>
+          <Button
+            scale
+            primary
+            key="SubmitButton"
+            onClick={handleSubmit}
+            size={ButtonSize.normal}
+            label={
+              submitLabel ??
+              // Spec: private-rooms/key-management, "Unlock with the passphrase"
+              (isNew ? t("Common:ContinueButton") : t("Common:UnlockKey"))
+            }
+            isDisabled={isDisabled}
+            isLoading={isLoading}
+          />
+          <Button
+            scale
+            key="CancelButton"
+            onClick={handleCancel}
+            size={ButtonSize.normal}
+            label={t("Common:CancelButton")}
+            isDisabled={isLoading}
+          />
+        </ModalDialog.Footer>
+      </ModalDialog>
+      <UnsavedChangesDialog
+        {...confirmation}
+        confirmLabel={t("Common:CloseButton")}
+      />
+    </>
   );
 };
 

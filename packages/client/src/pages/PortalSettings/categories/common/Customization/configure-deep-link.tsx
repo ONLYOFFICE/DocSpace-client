@@ -50,6 +50,7 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { TColorScheme } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { DeviceType, DeepLinkType } from "@docspace/shared/enums";
 import { saveDeepLinkSettings } from "@docspace/shared/api/settings";
+import { getBrandName } from "@docspace/shared/constants/brands";
 
 import { saveToSessionStorage } from "@docspace/shared/utils/saveToSessionStorage";
 import { getFromSessionStorage } from "@docspace/shared/utils/getFromSessionStorage";
@@ -189,10 +190,10 @@ const ConfigureDeepLinkComponent = (props: Props) => {
     <div className={styles.wrapper}>
       {!isMobileView ? (
         <Text fontSize="16px" fontWeight={700}>
-          {t("ConfigureDeepLink")}
+          {t("Common:ConfigureFileOpening")}
         </Text>
       ) : null}
-      <Text>{t("ConfigureDeepLinkDescription")}</Text>
+      <Text>{t("ConfigureFileOpeningPortalDescription")}</Text>
       {configureDeepLinkUrl ? (
         <Link
           className="link-learn-more"
@@ -215,20 +216,22 @@ const ConfigureDeepLinkComponent = (props: Props) => {
         options={[
           {
             id: "provide-a-choice",
-            label: t("ProvideChoice"),
-            value: 0,
+            label: t("Common:DeepLinkAlwaysAsk"),
+            value: DeepLinkType.Choice,
             dataTestId: "deep_link_provide-a-choice",
           },
           {
             id: "by-web",
-            label: t("OpenInWebOnly"),
-            value: 1,
+            label: t("Common:DeepLinkStayInBrowser", {
+              productName: getBrandName("ProductName"),
+            }),
+            value: DeepLinkType.Web,
             dataTestId: "deep_link_by-web",
           },
           {
             id: "by-app",
-            label: t("OpenInAppOnly"),
-            value: 2,
+            label: t("Common:DeepLinkMobileApp"),
+            value: DeepLinkType.App,
             dataTestId: "deep_link_by-app",
           },
         ]}

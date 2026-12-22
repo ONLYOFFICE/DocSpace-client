@@ -43,6 +43,8 @@ import CreateNewFormIcon from "PUBLIC_DIR/images/emptyview/create.new.form.svg";
 
 import EmptyRoomsRootDarkIcon from "PUBLIC_DIR/images/emptyview/empty.rooms.root.dark.svg";
 import EmptyRoomsRootLightIcon from "PUBLIC_DIR/images/emptyview/empty.rooms.root.light.svg";
+import EmptyPrivateRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
+import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
 
 import EmptyRecentDarkIcon from "PUBLIC_DIR/images/emptyview/empty.recent.dark.svg";
 import EmptyRecentLightIcon from "PUBLIC_DIR/images/emptyview/empty.recent.light.svg";
@@ -95,13 +97,12 @@ import FormDefaultFolderLight from "PUBLIC_DIR/images/emptyview/empty.form.defau
 import FormDefaultFolderDark from "PUBLIC_DIR/images/emptyview/empty.form.default.folder.dark.svg";
 import DefaultFolderDark from "PUBLIC_DIR/images/emptyview/empty.default.folder.dark.svg";
 import DefaultFolderLight from "PUBLIC_DIR/images/emptyview/empty.default.folder.light.svg";
+import EmptyAiRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.ai-agents.icon.light.svg";
+import EmptyAiRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.ai-agents.icon.dark.svg";
 import DefaultFolderUserDark from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.dark.svg";
 import DefaultFolderUserLight from "PUBLIC_DIR/images/emptyview/empty.default.folder.user.light.svg";
 
-import EmptyAIAgentsDarkIcon from "PUBLIC_DIR/images/emptyview/empty.ai-agents.icon.dark.svg";
-import EmptyAIAgentsLightIcon from "PUBLIC_DIR/images/emptyview/empty.ai-agents.icon.light.svg";
-import ChatNoAccessRightsDarkIcon from "PUBLIC_DIR/images/emptyview/empty.chat.access.rights.dark.svg";
-import ChatNoAccessRightsLightIcon from "PUBLIC_DIR/images/emptyview/empty.chat.access.rights.light.svg";
+import { Text } from "@onlyoffice/apps-ui-kit/components";
 
 import {
   FilesSelectorFilterTypes,
@@ -124,7 +125,6 @@ import type {
   OptionActions,
   UploadType,
 } from "./EmptyViewContainer.types";
-import { Text } from "@onlyoffice/apps-ui-kit/components";
 
 export const isUser = (access: AccessType) => {
   return (
@@ -142,13 +142,6 @@ export const isFormsSectionScope = (filterFolderType: Nullable<number[]>) => {
   return (
     !!filterFolderType?.length &&
     filterFolderType.every((type) => type === FolderType.FormRoom)
-  );
-};
-
-const isAgentsSectionScope = (filterFolderType: Nullable<number[]>) => {
-  return (
-    !!filterFolderType?.length &&
-    filterFolderType.every((type) => type === FolderType.AIAgent)
   );
 };
 
@@ -171,8 +164,6 @@ const getRecentDescription = (
   filterFolderType: Nullable<number[]>,
 ) => {
   if (isFormsScope) return t("Common:EmptyRecentFormsDescription");
-  if (isAgentsSectionScope(filterFolderType))
-    return t("Common:EmptyRecentAgentsDescription");
   if (isRoomsSectionScope(filterFolderType))
     return t("Common:EmptyRecentRoomsDescription");
 
@@ -189,8 +180,6 @@ const getFavoritesDescription = (
   filterFolderType: Nullable<number[]>,
 ) => {
   if (isFormsScope) return t("Common:EmptyFavoritesFormsDescription");
-  if (isAgentsSectionScope(filterFolderType))
-    return t("Common:EmptyFavoritesAgentsDescription");
   if (isRoomsSectionScope(filterFolderType))
     return t("Common:EmptyFavoritesRoomsDescription");
 
@@ -208,7 +197,6 @@ export const getSectionAppName = (
   filterFolderType: Nullable<number[]>,
 ) => {
   if (isFormsSectionScope(filterFolderType)) return t("Common:Forms");
-  if (isAgentsSectionScope(filterFolderType)) return t("Common:AIAgents");
   if (isRoomsSectionScope(filterFolderType)) return t("Common:Rooms");
 
   return t("Common:Files");
@@ -259,87 +247,54 @@ export const getRoomDescription = (
   t: TTranslation,
   isNotAdmin: boolean,
   isArchiveFolderRoot: boolean,
+  type?: RoomsType,
 ) => {
-  if (isNotAdmin || isArchiveFolderRoot)
-    return t("Common:UserEmptyDescription");
+  const isReadOnly = isNotAdmin || isArchiveFolderRoot;
+
+  // A skill set holds skills and a knowledge base holds files to search:
+  // each says what it is for, not "files and folders" or "quick actions".
+  if (type === RoomsType.InstructionsRoom)
+    return isReadOnly
+      ? t("EmptyView:SkillSetEmptyUserDescription")
+      : t("EmptyView:SkillSetEmptyDescription");
+  if (type === RoomsType.KnowledgeRoom)
+    return isReadOnly
+      ? t("EmptyView:KnowledgeBaseEmptyUserDescription")
+      : t("EmptyView:KnowledgeBaseEmptyDescription");
+
+  if (isReadOnly) return t("Common:UserEmptyDescription");
 
   return t("EmptyView:EmptyViewDescription");
 };
 
-const getAIAgentsAIEnabledTitle = (t: TTranslation, access: AccessType) => {
-  return isUser(access)
-    ? t("Common:EmptyAIAgentsUserTitle", {
-        aiAgents: t("Common:AIAgents"),
-      })
-    : t("Common:EmptyAIAgentsTitle", {
-        aiAgent: t("Common:AIAgent"),
-      });
-};
-
-const getAIAgentsAIDisabledTitle = (
+export const getAiRoomsAIOffTitle = (
   t: TTranslation,
   standalone: boolean,
   isPortalAdmin: boolean,
 ) => {
+  if (!isPortalAdmin) return t("Common:AiRoomsAIOffUserTitle");
+  return standalone
+    ? t("Common:EmptyAIAgentsAIDisabledStandaloneAdminTitle", {
+        aiProvider: t("Common:AIProvider"),
+      })
+    : t("Common:AiRoomsAIOffTitle");
+};
+
+export const getAiRoomsAIOffDescription = (
+  t: TTranslation,
+  standalone: boolean,
+  isPortalAdmin: boolean,
+) => {
+  if (!isPortalAdmin) return t("Common:AiChatAIOffUserDescription");
+  if (standalone) return t("Common:AiChatAIOffStandaloneAdminDescription");
   return (
-    match([standalone, isPortalAdmin])
-      .with([true, true], () =>
-        t("Common:EmptyAIAgentsAIDisabledStandaloneAdminTitle", {
-          aiProvider: t("Common:AIProvider"),
-        }),
-      )
-      .with([false, true], () => t("Common:EmptyAIAgentsNotActiveYetTitle"))
-      // standalone user
-      .with([true, false], () =>
-        t("Common:EmptyAIAgentsAIDisabledUserTitle", {
-          aiAgents: t("Common:AIAgents"),
-        }),
-      )
-      // saas user
-      .otherwise(() => t("Common:AIFeaturesNotActive"))
+    <>
+      <Text as="span">{t("Common:AiChatAIOffDescription")}</Text>
+      <Text as="span" style={{ display: "block", marginTop: "8px" }}>
+        {t("Common:EmptyAIAgentsNotActiveYetDescriptionLine2")}
+      </Text>
+    </>
   );
-};
-
-const getAIAgentsAIDisabledDescription = (
-  t: TTranslation,
-  standalone: boolean,
-  isPortalAdmin: boolean,
-) => {
-  return match([standalone, isPortalAdmin])
-    .with([true, true], () =>
-      t("Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription", {
-        aiChats: t("Common:AIChats"),
-      }),
-    )
-    .with([false, true], () => (
-      <>
-        <Text as="span">
-          {t("Common:EmptyAIAgentsNotActiveYetDescription")}
-        </Text>
-        <Text as="span" style={{ display: "block", marginTop: "8px" }}>
-          {t("Common:EmptyAIAgentsNotActiveYetDescriptionLine2")}
-        </Text>
-      </>
-    ))
-    .with([true, false], () =>
-      t("Common:EmptyAIAgentsAIDisabledDescription", {
-        aiAgents: t("Common:AIAgents"),
-      }),
-    )
-    .otherwise(() => t("Common:EmptyAIDisabledContactAdminDesc"));
-};
-
-const getAIAgentsAIEnabledDescription = (
-  t: TTranslation,
-  access: AccessType,
-) => {
-  return isUser(access)
-    ? t("Common:EmptyAIAgentsAIEnabledUserDescription", {
-        aiAgents: t("Common:AIAgents"),
-      })
-    : t("Common:EmptyAIAgentsDescription", {
-        mcpServer: t("Common:MCPServer"),
-      });
 };
 
 export const getRootDescription = (
@@ -350,17 +305,22 @@ export const getRootDescription = (
   security: Nullable<
     TFolderSecurity | Partial<TFolderSecurity & TRoomSecurity>
   >,
-  standalone: boolean,
-  aiReady: boolean,
-  isPortalAdmin: boolean,
   isFormsScope: boolean = false,
   filterFolderType: Nullable<number[]> = null,
+  isPrivateScope: boolean = false,
 ) => {
   return match([rootFolderType, access])
-    .with([FolderType.AIAgents, P._], () =>
-      aiReady
-        ? getAIAgentsAIEnabledDescription(t, access)
-        : getAIAgentsAIDisabledDescription(t, standalone, isPortalAdmin),
+    .with([P._, P.when(() => isPublicRoom)], () => (
+      <>
+        <span>{t("Common:RoomEmptyAtTheMoment")}</span>
+        <br />
+        <span>{t("Common:FilesWillAppearHere")}</span>
+      </>
+    ))
+    .with([FolderType.Rooms, P.when(() => isPrivateScope)], () =>
+      access === ShareAccessRights.None
+        ? t("Common:PrivateRoomsListEmptyDescription")
+        : t("EmptyView:EmptyRootPrivateRoomsUserDescription"),
     )
     .with([FolderType.Rooms, ShareAccessRights.None], () =>
       t("Files:RoomEmptyContainerDescription"),
@@ -379,13 +339,6 @@ export const getRootDescription = (
     .with([FolderType.Forms, P._], () =>
       t("EmptyView:EmptyRootFormsDescription"),
     )
-    .with([FolderType.Rooms, P.when(() => isPublicRoom)], () => (
-      <>
-        <span>{t("Common:RoomEmptyAtTheMoment")}</span>
-        <br />
-        <span>{t("Common:FilesWillAppearHere")}</span>
-      </>
-    ))
     .with([FolderType.USER, P.when(() => security?.Create)], () =>
       t("Common:DefaultFolderDescription"),
     )
@@ -459,6 +412,13 @@ export const getRoomTitle = (
 ) => {
   const isCollaborator = access === ShareAccessRights.Collaborator;
 
+  // Whoever looks at it, an empty skill set has no skills and an empty
+  // knowledge base has no files.
+  if (type === RoomsType.InstructionsRoom)
+    return t("EmptyView:SkillSetEmptyTitle");
+  if (type === RoomsType.KnowledgeRoom)
+    return t("EmptyView:KnowledgeBaseEmptyTitle");
+
   if (isCollaborator) return t("EmptyView:CollaboratorEmptyTitle");
 
   if (isNotAdmin || isArchiveFolderRoot) return t("Common:EmptyScreenFolder");
@@ -483,16 +443,12 @@ export const getRootTitle = (
   t: TTranslation,
   access: AccessType,
   rootFolderType: Nullable<FolderType>,
-  aiReady: boolean,
-  standalone: boolean,
-  isPortalAdmin: boolean,
   isFormsScope: boolean = false,
+  isPrivateScope: boolean = false,
 ) => {
   return match([rootFolderType, access])
-    .with([FolderType.AIAgents, P._], () =>
-      aiReady
-        ? getAIAgentsAIEnabledTitle(t, access)
-        : getAIAgentsAIDisabledTitle(t, standalone, isPortalAdmin),
+    .with([FolderType.Rooms, P.when(() => isPrivateScope)], () =>
+      t("EmptyView:EmptyRootPrivateRoomsTitle"),
     )
     .with(
       [
@@ -538,31 +494,8 @@ export const getFolderIcon = (
   isBaseTheme: boolean,
   access: AccessType,
   folderType: Nullable<FolderType>,
-  security: Nullable<
-    TFolderSecurity | TRoomSecurity | Partial<TFolderSecurity & TRoomSecurity>
-  >,
-  isResultsTab?: boolean,
 ) => {
   return match([roomType, folderType, access])
-    .with(
-      [
-        P._,
-        P.when(
-          () =>
-            security &&
-            "UseChat" in security &&
-            !security?.UseChat &&
-            isResultsTab,
-        ),
-        P._,
-      ],
-      () =>
-        isBaseTheme ? (
-          <ChatNoAccessRightsLightIcon />
-        ) : (
-          <ChatNoAccessRightsDarkIcon />
-        ),
-    )
     .with([FolderType.FormRoom, P._, P._], () =>
       isBaseTheme ? <FormDefaultFolderLight /> : <FormDefaultFolderDark />,
     )
@@ -579,12 +512,13 @@ export const getRoomIcon = (
   type: RoomsType,
   isBaseTheme: boolean,
   access: AccessType,
-  security: Nullable<
-    TFolderSecurity | TRoomSecurity | Partial<TFolderSecurity & TRoomSecurity>
-  >,
-  isResultsTab?: boolean,
 ) => {
   return match([type, access])
+    // The rooms of the AI Chat section share its illustration.
+    .with(
+      [P.union(RoomsType.InstructionsRoom, RoomsType.KnowledgeRoom), P._],
+      () => (isBaseTheme ? <EmptyAiRoomLightIcon /> : <EmptyAiRoomDarkIcon />),
+    )
     .with([RoomsType.FormRoom, ShareAccessRights.FormFilling], () =>
       isBaseTheme ? (
         <EmptyFormRoomFillingLightIcon />
@@ -709,43 +643,6 @@ export const getRoomIcon = (
         <EmptyCustomRoomCollaboratorDarkIcon />
       ),
     )
-    .with(
-      [
-        RoomsType.AIRoom,
-        P.when(
-          () =>
-            security &&
-            "UseChat" in security &&
-            !security?.UseChat &&
-            isResultsTab,
-        ), // viewer
-      ],
-      () =>
-        isBaseTheme ? (
-          <ChatNoAccessRightsLightIcon />
-        ) : (
-          <ChatNoAccessRightsDarkIcon />
-        ),
-    )
-    .with(
-      [
-        RoomsType.AIRoom,
-        P.union(ShareAccessRights.None, ShareAccessRights.RoomManager), // owner, docspace admin, room admin
-      ],
-      () =>
-        isBaseTheme ? (
-          <EmptyCustomRoomLightIcon />
-        ) : (
-          <EmptyCustomRoomDarkIcon />
-        ),
-    )
-    .with([RoomsType.AIRoom, ShareAccessRights.Collaborator], () =>
-      isBaseTheme ? (
-        <EmptyCustomRoomCollaboratorLightIcon />
-      ) : (
-        <EmptyCustomRoomCollaboratorDarkIcon />
-      ),
-    )
     .with([P._, P.when(isUser)], () =>
       isBaseTheme ? <DefaultFolderUserLight /> : <DefaultFolderUserDark />,
     )
@@ -756,11 +653,17 @@ export const getRootIcon = (
   rootFolderType: Nullable<FolderType>,
   access: AccessType,
   isBaseTheme: boolean,
+  isPrivateScope: boolean = false,
 ) => {
+  // Spec: private-rooms/sidebar-section, "Section empty state"
+  if (isPrivateScope && rootFolderType === FolderType.Rooms)
+    return isBaseTheme ? (
+      <EmptyPrivateRoomLightIcon />
+    ) : (
+      <EmptyPrivateRoomDarkIcon />
+    );
+
   return match([rootFolderType, access])
-    .with([FolderType.AIAgents, P._], () =>
-      isBaseTheme ? <EmptyAIAgentsLightIcon /> : <EmptyAIAgentsDarkIcon />,
-    )
     .with([FolderType.Rooms, ShareAccessRights.None], () =>
       isBaseTheme ? <EmptyRoomsRootLightIcon /> : <EmptyRoomsRootDarkIcon />,
     )
@@ -868,16 +771,12 @@ export const helperOptions = (
     title: string,
     description: string,
     uploadType: UploadType,
-    isKnowledge?: boolean,
   ) => ({
     title,
     description,
     icon: <UploadDevicePDFFormIcon />,
     key: "create-form",
-    onClick: () =>
-      isKnowledge
-        ? actions.uploadFromDeviceAiKnowledge()
-        : actions.onUploadAction(uploadType),
+    onClick: () => actions.onUploadAction(uploadType),
     disabled: !security?.Create,
   });
 
@@ -885,16 +784,12 @@ export const helperOptions = (
     title: string,
     description: string,
     filterType: FilesSelectorFilterTypes | FilterType | string,
-    isKnowledge?: boolean,
   ) => ({
     title,
     description,
     icon: <UploadPDFFormIcon />,
     key: "upload-pdf-form",
-    onClick: () =>
-      isKnowledge
-        ? actions.uploadFromDocspaceAiKnowledge()
-        : actions.uploadFromDocspace(filterType),
+    onClick: () => actions.uploadFromDocspace(filterType),
     disabled: !security?.Create,
   });
 
@@ -906,4 +801,3 @@ export const helperOptions = (
     createUploadFromDeviceOption,
   };
 };
-

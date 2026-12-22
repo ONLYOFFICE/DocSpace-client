@@ -1,14 +1,14 @@
 {
   "key_path": "PrivateRoomNotFoundDescription",
-  "content": "The private room you are looking for does not exist or you do not have access.",
-  "content_en_sha1_hash": "fb3e90a0f52adb62d58ad8579819868743cb6cc3",
-  "created_at": "2026-06-05T00:00:00.000Z",
-  "updated_at": "2026-06-09T09:43:10.986Z",
+  "content": "The encrypted room you are looking for does not exist or you do not have access.",
+  "content_en_sha1_hash": "0ad8c35fa58741efd7991588223efdd3f0207b20",
+  "created_at": "2026-12-02T10:00:49.594Z",
+  "updated_at": "2026-12-02T10:04:14.108Z",
   "comment": {
-    "text": "Body text shown on the private room not-found page explaining that the room does not exist or the user does not have access to it.",
+    "text": "Body text shown on the encrypted room not-found page explaining that the room does not exist or the user does not have access to it.",
     "is_auto": true,
-    "updated_at": "2026-06-05T00:00:00.000Z",
-    "model": "claude-sonnet-4-6"
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
@@ -50,8 +50,8 @@
       "approved_at": null
     },
     "de": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
@@ -62,8 +62,8 @@
       "approved_at": null
     },
     "es": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
@@ -74,26 +74,26 @@
       "approved_at": null
     },
     "fr": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "hy-AM": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "it": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "ja-JP": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
@@ -134,20 +134,20 @@
       "approved_at": null
     },
     "pt-BR": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "ro": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "ru": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
@@ -176,14 +176,14 @@
       "approved_at": null
     },
     "sr-Cyrl-RS": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
     "sr-Latn-RS": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     },
@@ -206,8 +206,8 @@
       "approved_at": null
     },
     "zh-CN": {
-      "ai_translated": true,
-      "ai_model": "claude-opus-4-8",
+      "ai_translated": false,
+      "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
     }

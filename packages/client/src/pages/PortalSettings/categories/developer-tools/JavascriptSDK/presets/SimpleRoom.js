@@ -252,7 +252,10 @@ const SimpleRoom = (props) => {
 
     newConfig.requestToken = links[0]?.sharedTo?.requestToken;
     newConfig.rootPath = "/rooms/share";
-    newConfig.mode = version === sdkVersion[220] ? "public-room" : "manager";
+    const hasPublicRoomMode = Object.keys(sdkVersion).some(
+      (key) => Number(key) >= 220 && sdkVersion[key] === version,
+    );
+    newConfig.mode = hasPublicRoomMode ? "public-room" : "manager";
 
     setConfig((oldConfig) => {
       return { ...oldConfig, ...newConfig, init: true };
@@ -347,7 +350,6 @@ const SimpleRoom = (props) => {
               <LabelGroup>
                 <Label className="label" text={t("Common:Room")} />
                 <HelpButton
-                  offsetRight={0}
                   size={12}
                   tooltipContent={
                     <Text fontSize="12px">{t("RoomOrFolderDescription")}</Text>
@@ -372,7 +374,6 @@ const SimpleRoom = (props) => {
                 <LabelGroup>
                   <Label className="label" text={t("Common:ExternalLink")} />
                   <HelpButton
-                    offsetRight={0}
                     size={12}
                     tooltipContent={
                       <Text fontSize="12px">{t("Common:PublicRoomInfo")}</Text>
@@ -436,7 +437,6 @@ const SimpleRoom = (props) => {
                 />
                 <HelpButton
                   place="right"
-                  offsetRight={4}
                   size={12}
                   dataTestId="title_help_button"
                   tooltipContent={
@@ -458,7 +458,6 @@ const SimpleRoom = (props) => {
                 />
                 <HelpButton
                   place="right"
-                  offsetRight={4}
                   size={12}
                   dataTestId="filter_help_button"
                   tooltipContent={

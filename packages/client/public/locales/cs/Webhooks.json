@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "AI agent vytvořen",
-  "AgentDeleted": "AI agent smazán",
-  "AgentUpdated": "AI Agent aktualizován",
+  "AgentCreated": "Agent vytvořen",
+  "AgentDeleted": "Agent odstraněn",
+  "AgentUpdated": "Agent aktualizován",
   "Before": "Před",
   "CreateWebhook": "Vytvoření webhooku",
   "DeleteHint": "Webhook bude trvale odstraněn.\nTuto akci nelze vrátit zpět.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Skupina odstraněna",
   "GroupUpdated": "Skupina aktualizována",
   "IndividualEvents": "Individuální události",
+  "KnowledgeBaseCopied": "Znalostní báze zkopírována",
+  "KnowledgeBaseCreated": "Znalostní báze vytvořena",
+  "KnowledgeBaseDeleted": "Znalostní báze odstraněna",
+  "KnowledgeBaseUpdated": "Znalostní báze aktualizována",
   "NoResultsMatched": "Tomuto filtru neodpovídají žádné výsledky. Zkuste použít jiný filtr nebo vymažte filtr pro zobrazení všech položek.",
   "NotSent": "Nebylo odesláno",
   "PayloadIsTooLarge": "Payload je příliš velký na zobrazení.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Zvolte čas dodání",
   "SendEverything": "Pošlete všechno",
   "SettingsWebhook": "Nastavení webhooku",
+  "SkillSetCopied": "Sada dovedností zkopírována",
+  "SkillSetCreated": "Sada dovedností vytvořena",
+  "SkillSetDeleted": "Sada dovedností odstraněna",
+  "SkillSetUpdated": "Sada dovedností aktualizována",
   "SSLHint": "Ve výchozím nastavení ověřujeme certifikáty SSL při doručování dat (payloadů).",
   "SSLVerification": "Ověření SSL",
   "State": "Stav",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Webhook byl odstraněn",
   "Webhooks": "Webové háčky",
   "WebhooksGuide": "Průvodce webovými háčky",
-  "WebhooksInfo": "Pomocí webhooků můžete provádět vlastní akce na straně jakékoli aplikace nebo webové stránky, kterou používáte, na základě různých událostí v aplikaci {{organizationName}} {{productName}}.\nZde můžete vytvářet a spravovat všechny své webhooks, konfigurovat je a procházet historii každého webhooku pro audit jejich výkonnosti."
+  "WebhooksInfo": "Pomocí webhooků můžete provádět vlastní akce na straně jakékoli aplikace nebo webové stránky, kterou používáte, na základě různých událostí v aplikaci {{organizationName}} {{productName}}.\nZde můžete vytvářet a spravovat všechny své webhooks, konfigurovat je a procházet historii každého webhooku pro audit jejich výkonnosti.",
+  "WebhookWasDeleted": "Tento webhook byl smazán"
 }

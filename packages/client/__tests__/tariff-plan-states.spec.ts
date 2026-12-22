@@ -46,8 +46,9 @@ import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
+  GRACE_NOW,
   PAID_NOW,
   apiUrl,
   balanceHandler,
@@ -57,7 +58,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 // The store takes the quota with wallet: true, additional: false as the main tariff; nextQuantity schedules a change.
 const walletTariffHandler = (nextQuantity?: number) =>
@@ -105,7 +110,7 @@ test.describe("Tariff plan recalculation", () => {
     useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
     mockRequest.use(
       walletTariffHandler(),
-      // 93.5 pins the Math.ceil: the pill must show 94.
+      // 93.5 pins the exact amount: the pill shows $93.50, only the top-up rounds up to 44.
       calculateWalletHandler(93.5),
       walletServicesHandler(),
     );
@@ -128,13 +133,13 @@ test.describe("Tariff plan recalculation", () => {
 
     await expect(page.getByText("Total due today")).toBeVisible();
     await expect(
-      page.getByText("$94", { exact: true }),
+      page.getByText("$93.50", { exact: true }),
     ).toBeVisible(AFTER_ESTIMATE);
     await expect(page.getByText("$7,040").first()).toBeVisible();
 
     await expect(planButton(page)).toBeEnabled();
     await expect(planButton(page)).toContainText(
-      "Pay $94 & Upgrade",
+      "Pay $93.50 & Upgrade",
       AFTER_ESTIMATE,
     );
 
@@ -142,6 +147,55 @@ test.describe("Tariff plan recalculation", () => {
       "desktop",
       "tariff-plan",
       "upgrade-due-today.png",
+    ]);
+  });
+
+  test("a yearly wallet tariff is recalculated through adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(walletTariffHandler(), balanceHandler(500));
+
+    const payloads: string[] = [];
+    page.on("request", (request) => {
+      if (
+        request.method() === "PUT" &&
+        request.url().includes("portal/payment/calculatewallet")
+      )
+        payloads.push(request.postData() ?? "");
+    });
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
+    await expect(page.getByText(/per admin\/year/).first()).toBeVisible();
+
+    await page.getByTestId("quantity_picker_plus_icon").click();
+
+    await expect(page.getByText("Total due today")).toBeVisible();
+    await expect(
+      page.getByText("$93.50", { exact: true }),
+    ).toBeVisible(AFTER_ESTIMATE);
+    await expect(page.getByText("$7,040").first()).toBeVisible();
+    await expect(page.getByText("/year", { exact: true })).toBeVisible();
+    await expect(planButton(page)).toContainText(
+      "Pay $93.50 & Upgrade",
+      AFTER_ESTIMATE,
+    );
+
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toContain('"adminwalletyear":1');
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "upgrade-due-today-yearly.png",
     ]);
   });
 
@@ -155,7 +209,7 @@ test.describe("Tariff plan recalculation", () => {
     await page.getByTestId("quantity_picker_plus_icon").click();
 
     await expect(
-      page.getByText("$94", { exact: true }),
+      page.getByText("$93.50", { exact: true }),
     ).toBeVisible(AFTER_ESTIMATE);
     await expect(planButton(page)).toBeEnabled();
     await expect(planButton(page)).toContainText(
@@ -182,7 +236,7 @@ test.describe("Tariff plan recalculation", () => {
     await page.getByTestId("quantity_picker_plus_icon").click();
 
     await expect(
-      page.getByText("$94", { exact: true }),
+      page.getByText("$93.50", { exact: true }),
     ).toBeVisible(AFTER_ESTIMATE);
     await expect(planButton(page)).toBeEnabled();
     await expect(planButton(page)).toHaveText("Top up wallet", AFTER_ESTIMATE);
@@ -268,7 +322,7 @@ test.describe("Tariff plan recalculation", () => {
     await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
     await page.getByTestId("quantity_picker_plus_icon").click();
     await expect(
-      page.getByText("$94", { exact: true }),
+      page.getByText("$93.50", { exact: true }),
     ).toBeVisible(AFTER_ESTIMATE);
 
     const pageButtonLabel = ((await planButton(page).textContent()) ?? "").trim();
@@ -287,7 +341,7 @@ test.describe("Tariff plan recalculation", () => {
     await expect(dialog).toContainText("Remaining period");
     await expect(dialog).toContainText("until January 5, 2026");
     await expect(dialog).toContainText("Total due today");
-    await expect(dialog).toContainText("$94");
+    await expect(dialog).toContainText("$93.50");
     await expect(dialog).toContainText(
       "Your next monthly bill will be $7,040 starting from January 5, 2026",
     );
@@ -327,7 +381,7 @@ test.describe("Tariff plan recalculation", () => {
     await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
     await page.getByTestId("quantity_picker_plus_icon").click();
     await expect(
-      page.getByText("$94", { exact: true }),
+      page.getByText("$93.50", { exact: true }),
     ).toBeVisible(AFTER_ESTIMATE);
 
     await page.getByTestId("due_today_info_button").click();
@@ -548,6 +602,217 @@ test.describe("Tariff plan downgrade refused by quota", () => {
   });
 });
 
+test.describe("Not-paid portal", () => {
+  // A linked but expired card cannot be charged: a deposit is refused with 403
+  // "Customer payment method is not set", so a top-up has to go through Stripe.
+  test("an inactive card sends the repurchase to Stripe checkout instead of a deposit", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { tariff: "unpaid", card: "expired" });
+    // No credits: the purchase needs a top-up, and the card cannot pay for it.
+    mockRequest.use(walletServicesHandler(), balanceHandler(0));
+    const deposits: string[] = [];
+    const purchases: string[] = [];
+    page.on("request", (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.endsWith("/portal/payment/deposit")) deposits.push(path);
+      if (path.endsWith("/portal/payment/updatewallet")) purchases.push(path);
+    });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(planButton(page)).toContainText("Top up & Upgrade");
+    await expect(planButton(page)).toBeEnabled();
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    await expect(dialog).toHaveCount(1);
+    await expect(dialog.getByTestId("top_up_amount_input").first()).toBeVisible();
+    expect(deposits).toHaveLength(0);
+    expect(purchases).toHaveLength(0);
+  });
+
+  test("a yearly wallet tariff without a card sends its product to Stripe checkout", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+      http.get(apiUrl("portal/payment/checkoutsetupurl"), () =>
+        jsonResponse("https://example.com/checkout"),
+      ),
+    );
+    const successUrls: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.pathname.endsWith("/portal/payment/checkoutsetupurl"))
+        successUrls.push(url.searchParams.get("successUrl") ?? "");
+    });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    await expect(dialog.getByTestId("top_up_amount_input").first()).not.toHaveValue("");
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly.png",
+    ]);
+
+    const checkout = page.waitForEvent("popup");
+    await dialog.getByTestId("first_topup_continue_to_stripe").click();
+    await checkout;
+
+    const checkoutUrls = successUrls.filter((url) => url.includes("admins="));
+    expect(checkoutUrls).toHaveLength(1);
+    const successUrl = new URL(checkoutUrls[0]);
+    expect(successUrl.pathname).toBe("/billing/payment-complete");
+    expect(successUrl.searchParams.get("admins")).toBe("1");
+    expect(successUrl.searchParams.get("product")).toBe("adminwalletyear");
+  });
+
+  test("a top-up below the tariff shortfall names the minimum and blocks Stripe", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { card: "expired", year: true });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+      balanceHandler(0),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(page.getByTestId("quantity_picker_input")).toHaveValue("31");
+    await page.getByTestId("quantity_picker_plus_icon").click();
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await planButton(page).click();
+
+    const dialog = modalWith(page, "Continue to Stripe");
+    const amountInput = dialog.getByTestId("top_up_amount_input").first();
+    await expect(amountInput).toHaveValue("94");
+
+    await amountInput.fill("50");
+
+    await expect(dialog.getByText("min $94")).toBeVisible();
+    await expect(
+      dialog.getByTestId("first_topup_continue_to_stripe"),
+    ).toBeDisabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "topup-stripe-yearly-below-minimum.png",
+    ]);
+  });
+
+  // The card only matters for a top-up: credits that cover the tariff pay for
+  // it from the wallet, as they do with a linked card.
+  test("an inactive card with enough credits charges the wallet instead of Stripe", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { tariff: "unpaid", card: "expired" });
+    mockRequest.use(walletServicesHandler(), balanceHandler(10_000));
+    const deposits: string[] = [];
+    const purchases: string[] = [];
+    page.on("request", (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.endsWith("/portal/payment/deposit")) deposits.push(path);
+      if (path.endsWith("/portal/payment/updatewallet")) purchases.push(path);
+    });
+    await page.clock.setSystemTime(PAID_NOW);
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+    await expect(planButton(page)).toContainText("Upgrade now");
+    await expect(planButton(page)).toBeEnabled();
+    await planButton(page).click();
+
+    await expect.poll(() => purchases.length).toBe(1);
+    await expect(modalWith(page, "Continue to Stripe")).toHaveCount(0);
+    expect(deposits).toHaveLength(0);
+  });
+});
+
+test.describe("Grace period with a delayed payment method", () => {
+  const AWAITING_PAYMENT =
+    "Awaiting payment. Once the funds reach your wallet, pay for the plan to renew it.";
+  const RESTRICTIONS = "admins can't add users";
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      tariff: "grace",
+      restricted: false,
+      isDelayedPaymentMethod: true,
+    });
+    mockRequest.use(walletServicesHandler());
+    await page.clock.setSystemTime(GRACE_NOW);
+  });
+
+  test("the notice says the payment is awaited instead of listing restrictions", async ({
+    page,
+    baseUrl,
+  }) => {
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByText(AWAITING_PAYMENT)).toBeVisible();
+    await expect(page.getByText(RESTRICTIONS)).toHaveCount(0);
+    await expect(planButton(page)).toBeEnabled();
+    await expect(planButton(page)).toHaveText("Top up wallet");
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "grace-delayed-payment-awaiting-funds.png",
+    ]);
+  });
+
+  test("once the funds reach the wallet the plan is paid from it", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(balanceHandler(10_000));
+
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByText(AWAITING_PAYMENT)).toBeVisible();
+    await expect(planButton(page)).toBeEnabled();
+    await expect(planButton(page)).toContainText("Upgrade now");
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "grace-delayed-payment-funds-arrived.png",
+    ]);
+  });
+});
+
 test.describe("Startup plan", () => {
   test("any admin is invited to make the first purchase", async ({
     page,
@@ -560,6 +825,9 @@ test.describe("Startup plan", () => {
       payer: "none",
       card: "unlinked",
     });
+    // A first purchase starts from an empty wallet: only a short balance
+    // sends it through Stripe, enough credits would be charged directly.
+    mockRequest.use(balanceHandler(0));
     await page.clock.setSystemTime(PAID_NOW);
 
     await page.goto(`${baseUrl}/billing/tariff-plan`);
@@ -590,6 +858,9 @@ test.describe("Startup plan", () => {
       payer: "none",
       card: "unlinked",
     });
+    // A first purchase starts from an empty wallet: only a short balance
+    // sends it through Stripe, enough credits would be charged directly.
+    mockRequest.use(balanceHandler(0));
     await page.clock.setSystemTime(PAID_NOW);
 
     await page.goto(`${baseUrl}/billing/tariff-plan`);
@@ -623,6 +894,7 @@ test.describe("Startup plan", () => {
       isDelayedPaymentMethod: true,
     });
     mockRequest.use(
+      balanceHandler(0),
       http.get(apiUrl("portal/payment/checkoutsetupurl"), () =>
         jsonResponse("https://example.com/checkout"),
       ),
@@ -633,7 +905,9 @@ test.describe("Startup plan", () => {
     await planButton(page).click();
 
     const dialog = modalWith(page, "Continue to Stripe");
-    await dialog.getByTestId("top_up_amount_input").first().fill("25");
+    // The amount starts at the shortfall, which is also the least the dialog
+    // accepts: the wallet is empty, so that is the whole price.
+    await expect(dialog.getByTestId("top_up_amount_input").first()).not.toHaveValue("");
 
     const checkout = page.waitForEvent("popup");
     await dialog.getByTestId("first_topup_continue_to_stripe").click();
@@ -654,6 +928,7 @@ test.describe("Startup plan", () => {
       card: "unlinked",
     });
     mockRequest.use(
+      balanceHandler(0),
       http.get(apiUrl("portal/payment/checkoutsetupurl"), () =>
         jsonResponse("https://example.com/checkout"),
       ),
@@ -664,7 +939,9 @@ test.describe("Startup plan", () => {
     await planButton(page).click();
 
     const dialog = modalWith(page, "Continue to Stripe");
-    await dialog.getByTestId("top_up_amount_input").first().fill("25");
+    // The amount starts at the shortfall, which is also the least the dialog
+    // accepts: the wallet is empty, so that is the whole price.
+    await expect(dialog.getByTestId("top_up_amount_input").first()).not.toHaveValue("");
 
     const checkout = page.waitForEvent("popup");
     await dialog.getByTestId("first_topup_continue_to_stripe").click();
@@ -850,6 +1127,40 @@ test.describe("Migration to wallet billing", () => {
     ]);
   });
 
+  test("a card charge below a cent is shown as <$0.01 with the exact amount in a tooltip", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      subscriptionBalanceHandler({
+        remainingBalance: 6989.9921875,
+        remainingBalanceInWalletCurrency: 6989.9921875,
+      }),
+    );
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await expect(dialog).toContainText("+ $6,989.99");
+    await expect(dialog).toContainText("- $7,039.99");
+    await expect(dialog).toContainText("Due on your card today");
+    await expect(dialog).toContainText("<$0.01");
+    await expect(
+      dialog.getByTestId("migrate_to_wallet_confirm_button"),
+    ).toContainText("Pay <$0.01");
+
+    await dialog.getByText("<$0.01", { exact: true }).hover();
+    await expect(page.getByTestId("migrate_card_charge_tooltip")).toContainText(
+      "$0.0078125",
+    );
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "migrate-card-charge-sub-cent.png",
+    ]);
+  });
+
   test("confirming sends the new admin count and closes the dialog", async ({
     page,
     baseUrl,
@@ -876,6 +1187,84 @@ test.describe("Migration to wallet billing", () => {
     expect(payloads).toHaveLength(1);
     // The migration sends the absolute count; the ordinary upgrade sends the difference.
     expect(payloads[0]).toContain('"adminwallet":32');
+  });
+
+  test("a yearly tariff is priced per year from the yearly wallet quota", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(
+      subscriptionBalanceHandler({
+        remainingBalance: 6727,
+        remainingBalanceInWalletCurrency: 6727,
+      }),
+    );
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await expect(dialog).toContainText("Current tariff");
+    await expect(dialog).toContainText("$6,820 /year");
+    await expect(dialog).toContainText("Refund to wallet");
+    await expect(dialog).toContainText("+ $6,727.00");
+
+    await expect(dialog).toContainText("Admins: 32 × $240");
+    await expect(dialog).toContainText("$7,680 /year");
+    await expect(dialog).toContainText("- $6,777.00");
+    await expect(dialog).toContainText("Due on your card today");
+    await expect(dialog).toContainText("$903.00");
+    await expect(dialog).toContainText("Then $7,680/year auto-renews");
+    await expect(dialog).not.toContainText("/mo");
+
+    const confirmButton = dialog.getByTestId("migrate_to_wallet_confirm_button");
+    await expect(confirmButton).toContainText("Pay $903.00");
+
+    await dialog.getByTestId("migrate_to_wallet_agree_checkbox").click();
+    await expect(confirmButton).toBeEnabled();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "tariff-plan",
+      "migrate-yearly.png",
+    ]);
+  });
+
+  test("confirming a yearly migration sends adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      year: true,
+    });
+    mockRequest.use(subscriptionBalanceHandler());
+
+    const payloads: string[] = [];
+    page.on("request", (request) => {
+      if (
+        request.method() === "POST" &&
+        request.url().includes("subscription/movetowallet")
+      )
+        payloads.push(request.postData() ?? "");
+    });
+
+    const dialog = await openMigrationDialog(page, baseUrl);
+
+    await dialog.getByTestId("migrate_to_wallet_agree_checkbox").click();
+    await dialog.getByTestId("migrate_to_wallet_confirm_button").click();
+
+    await expect(dialog).toHaveCount(0);
+
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toContain('"adminwalletyear":32');
+    expect(payloads[0]).not.toContain('"adminwallet":');
   });
 });
 
@@ -932,5 +1321,100 @@ test.describe("Tariff plan limits", () => {
     await expect(
       page.getByText("The sales team will contact you after creating the request."),
     ).toBeVisible();
+  });
+});
+
+test.describe("Tariff plan: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const trackPurchase = (page: Page) => {
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (
+        pathname.endsWith("/portal/payment/deposit") ||
+        pathname.endsWith("/portal/payment/updatewallet")
+      )
+        requests.push(`${request.method()} ${pathname.split("/").pop()}`);
+    });
+    return requests;
+  };
+
+  const addManagerOnShortBalance = async (page: Page, baseUrl: string) => {
+    await page.goto(`${baseUrl}/billing/tariff-plan`);
+
+    await expect(page.getByTestId("quantity_picker_input")).toBeVisible();
+    await page.getByTestId("quantity_picker_plus_icon").click();
+
+    await expect(planButton(page)).toContainText(
+      "Top up & Upgrade",
+      AFTER_ESTIMATE,
+    );
+    await expect(planButton(page)).toBeEnabled();
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "tariff-plan", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      walletTariffHandler(),
+      calculateWalletHandler(93.5),
+      walletServicesHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up changes no plan and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+    const requests = trackPurchase(page);
+
+    await addManagerOnShortBalance(page, baseUrl);
+    await planButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(planButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed changes no plan and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+    const requests = trackPurchase(page);
+
+    await addManagerOnShortBalance(page, baseUrl);
+    await planButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(planButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
   });
 });

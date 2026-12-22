@@ -52,7 +52,11 @@ import {
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Profile", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -304,6 +308,8 @@ test.describe("Profile", () => {
 
     const fileManagement = page.getByTestId("profile-file-management");
     await expect(fileManagement).toBeVisible();
+    // Rendered only after GET settings/deeplink answers with the Choice mode.
+    await expect(page.getByTestId("profile-deep-link-setting")).toBeVisible();
 
     await expectScreenshot(page,[
       "desktop",

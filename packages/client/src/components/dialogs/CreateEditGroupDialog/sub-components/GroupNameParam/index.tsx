@@ -56,7 +56,6 @@ const GroupNameParam = ({
 			<Label
 				title={t("Common:Label")}
 				className="input-label"
-				display="display"
 				htmlFor="create-group-name"
 				text={t("Common:Label")}
 			/>
@@ -78,7 +77,6 @@ const GroupNameParam = ({
 					// onBlur={onBlur}
 					scale
 					placeholder={t("Common:EnterName")}
-					tabIndex={2}
 					// isDisabled={isDisabled}
 					// hasError={!isValidTitle}
 					isAutoFocussed

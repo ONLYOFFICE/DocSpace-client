@@ -41,6 +41,7 @@ import {
   tagFileForCopy,
 } from "../encrypted-copy";
 import type { IdentityKeyPair } from "../../encryption/types";
+import { KeyReplacedError, NoAccessError } from "../../encryption/errors";
 
 // TS lib.dom rejects Uint8Array<ArrayBufferLike> as BodyInit on some lib versions.
 const respond = (bytes: number | Uint8Array, init?: ResponseInit): Response => {
@@ -52,7 +53,8 @@ vi.mock("../../encryption/file-keys", () => ({
   decryptFile: vi.fn(),
   wipeDek: vi.fn(),
 }));
-vi.mock("../../encryption/room-file-access", () => ({
+vi.mock("../../encryption/room-file-access", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   unwrapDekForCurrentUser: vi.fn(),
 }));
 vi.mock("../../../api/files", () => ({
@@ -60,11 +62,13 @@ vi.mock("../../../api/files", () => ({
 }));
 vi.mock("../../../api/privacy", () => ({
   getRoomEncryptionKeys: vi.fn().mockResolvedValue([]),
+  getFilePublicKeys: vi.fn().mockResolvedValue([]),
 }));
 
 import { decryptFile, wipeDek } from "../../encryption/file-keys";
 import { getFileEncryptionAccess } from "../../../api/files";
 import { unwrapDekForCurrentUser } from "../../encryption/room-file-access";
+import { getFilePublicKeys, getRoomEncryptionKeys } from "../../../api/privacy";
 
 const ROOM_ID = 9100;
 
@@ -101,25 +105,46 @@ describe("encryptedCopy", () => {
       expect(wipeDek).not.toHaveBeenCalled();
     });
 
-    it("throws when fileKeys is missing", async () => {
+    it("Key holder without a wrap: an access answer without fileKeys", async () => {
       vi.mocked(getFileEncryptionAccess).mockResolvedValueOnce({
       // biome-ignore lint/suspicious/noExplicitAny: test mock
       } as any);
       await expect(
         decryptEncryptedItemToFile(baseItem, "u1", identity, ROOM_ID),
-      ).rejects.toThrow(/Encryption access info missing/);
+      ).rejects.toBeInstanceOf(NoAccessError);
+      expect(unwrapDekForCurrentUser).not.toHaveBeenCalled();
     });
 
-    it("throws when the current user has no entry in fileKeys", async () => {
+    it("Key holder without a wrap", async () => {
       vi.mocked(getFileEncryptionAccess).mockResolvedValueOnce({
         fileKeys: [{ userId: "other-user" }],
       // biome-ignore lint/suspicious/noExplicitAny: test mock
       } as any);
       await expect(
         decryptEncryptedItemToFile(baseItem, "u1", identity, ROOM_ID),
-      ).rejects.toThrow(/no decrypt access/);
+      ).rejects.toBeInstanceOf(NoAccessError);
       expect(unwrapDekForCurrentUser).not.toHaveBeenCalled();
       expect(wipeDek).not.toHaveBeenCalled();
+    });
+
+    it("One file of several: the unwrap's verdict on a replaced key is passed on", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respond(16)));
+      const userKeys = [{ id: "key-now" }];
+      vi.mocked(getFileEncryptionAccess).mockResolvedValueOnce({
+        userKeys,
+        fileKeys: [{ userId: "u1", publicKeyId: "key-before" }],
+      // biome-ignore lint/suspicious/noExplicitAny: test mock
+      } as any);
+      vi.mocked(unwrapDekForCurrentUser).mockRejectedValueOnce(
+        new KeyReplacedError(),
+      );
+
+      await expect(
+        decryptEncryptedItemToFile(baseItem, "u1", identity, ROOM_ID),
+      ).rejects.toBeInstanceOf(KeyReplacedError);
+      expect(vi.mocked(unwrapDekForCurrentUser).mock.calls[0][0].userKeys).toBe(
+        userKeys,
+      );
     });
 
     it("hasOwnEntry uses String() coercion on both sides", async () => {
@@ -195,6 +220,35 @@ describe("encryptedCopy", () => {
       expect(file.name).toBe("real.docx");
       expect(file.type).toBe("application/x-doc");
       expect(wipeDek).toHaveBeenCalledTimes(1);
+    });
+
+    it("Cut and paste a file another member uploaded: the sender key comes from the file when no room id is known", async () => {
+      vi.mocked(getFileEncryptionAccess).mockResolvedValueOnce(
+      // biome-ignore lint/suspicious/noExplicitAny: test mock
+        validAccess as any,
+      );
+      vi.mocked(getFilePublicKeys).mockResolvedValueOnce([
+        // biome-ignore lint/suspicious/noExplicitAny: test mock
+        { id: "alice-1", userId: "alice", publicKey: "PK-ALICE" } as any,
+      ]);
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respond(16)));
+      vi.mocked(unwrapDekForCurrentUser).mockResolvedValueOnce(
+        new Uint8Array(32),
+      );
+      vi.mocked(decryptFile).mockResolvedValueOnce({
+        data: new Blob([new Uint8Array([5, 6])]),
+        fileName: "real.docx",
+      });
+
+      await decryptEncryptedItemToFile(baseItem, "u1", identity, null);
+
+      expect(getFilePublicKeys).toHaveBeenCalledWith(baseItem.id);
+      expect(getRoomEncryptionKeys).not.toHaveBeenCalled();
+      expect(
+        vi.mocked(unwrapDekForCurrentUser).mock.calls[0][0].roomMemberKeys,
+      ).toEqual([
+        expect.objectContaining({ userId: "alice", publicKey: "PK-ALICE" }),
+      ]);
     });
 
     it("falls back to item.title when the DSE3 header has no encryptedName", async () => {

@@ -36,6 +36,7 @@
 import type { TFileLink } from "@docspace/shared/api/files/types";
 import type { TTranslation } from "@docspace/shared/types";
 
+import type AiPresetsStore from "../AiPresetsStore";
 import type UploadDataStore from "../UploadDataStore";
 import type { TContextItem, TContextItemSecurity } from "./helpers";
 
@@ -53,6 +54,7 @@ export type TFilesStore = {
   roomsForDelete: unknown[];
   roomsForRestore: unknown[];
   isThirdPartySelection: boolean;
+  isRoomsSectionOff: boolean;
   isFiltered: boolean;
   allFilesIsEditing: boolean;
   canConvertSelected: boolean;
@@ -100,7 +102,10 @@ export type TFilesStore = {
 
 export type TFilesActionsStore = {
   uploadDataStore: UploadDataStore;
+  /** Set after construction (store/index.ts), as FilesActionsStore declares it. */
+  aiPresetsStore?: Pick<AiPresetsStore, "requestCreateSkill">;
   isGroupMenuBlocked: boolean;
+  isDeleteConfirmationForced: boolean;
   emptyTrashInProgress: boolean;
   emptyPersonalRoomInProgress: boolean;
   isExpiredLinkAsync: (
@@ -120,8 +125,12 @@ export type TFilesActionsStore = {
   downloadFiles: (
     fileConvertIds: unknown[],
     folderIds: (number | string)[],
-    translations: { label: string },
+    translations: {
+      label: string;
+      errorMessage?: (error: unknown) => string;
+    },
   ) => Promise<unknown>;
+  downloadEncryptedFolder: (folder: TContextItem) => Promise<unknown>;
   changeCustomFilter: (item: TContextItem, t: TTranslation) => Promise<unknown>;
   duplicateAction: (item: TContextItem) => Promise<unknown>;
   setThirdpartyInfo: (providerKey?: string) => void;
@@ -133,7 +142,6 @@ export type TFilesActionsStore = {
     action: "pin" | "unpin",
     id: number,
     t: TTranslation,
-    isAIAgent?: boolean,
   ) => Promise<unknown>;
   setMuteAction: (
     action: "mute" | "unmute",

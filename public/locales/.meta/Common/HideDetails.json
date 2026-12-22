@@ -1,0 +1,29 @@
+{
+  "key_path": "HideDetails",
+  "content": "Hide details",
+  "content_en_sha1_hash": "f8c24833126b7eeec8db511c2e9b1aeaa2e93063",
+  "created_at": "2026-12-02T10:00:26.393Z",
+  "updated_at": "2026-12-07T07:47:33.792Z",
+  "comment": {
+    "text": "Label of the link in the key card of the Keys management tab while the technical details (key ID, algorithm) are shown; pressing it folds them. The same link reads Details while they are hidden. Short, imperative.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/keys-management/KeysList.tsx",
+      "line_number": 268,
+      "context": "tabIndex={isDeleting ? -1 : undefined}\n aria-expanded={detailsOpen}\n aria-controls={detailsId}\n dataTestId=\"key_details_toggle\"\n >\n {detailsOpen ? t(\"Common:HideDetails\") : t(\"Common:Details\")}\n </Link>\n </div>\n <div\n id={detailsId}\n className={styles.detailsMore}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

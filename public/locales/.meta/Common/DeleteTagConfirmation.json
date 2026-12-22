@@ -3,7 +3,7 @@
   "content": "Deleting this tag will remove it from all rooms where it is used.",
   "content_en_sha1_hash": "6496b744cc47ec0c06b7fda499384ff5c38b8656",
   "created_at": "2026-02-19T13:36:19.064Z",
-  "updated_at": "2026-06-01T21:20:44.538Z",
+  "updated_at": "2026-12-02T16:00:46.223Z",
   "comment": {
     "text": "This is a confirmation message in a modal dialog. It informs the user that deleting a tag will remove it from all rooms where it is applied.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/shared/components/tag-management/modals/DeleteTag.modal.tsx",
-      "line_number": 88,
-      "context": "displayType={ModalDialogType.modal}\n >\n <ModalDialog.Header>{t(\"Common:DeleteTag\")}</ModalDialog.Header>\n <ModalDialog.Body>\n <Text className={styles.deleteTagModalText}>\n {t(\"Common:DeleteTagConfirmation\")}\n </Text>\n <Text className={styles.deleteTagModalText}>\n {t(\"Common:DeleteTagCannotBeUndone\")}\n </Text>\n <Checkbox",
+      "line_number": 96,
+      "context": "i18nKey=\"Common:DeleteNamedTagConfirmation\"\n values={{ tagName }}\n components={{ 1: <strong /> }}\n />\n ) : (\n t(\"Common:DeleteTagConfirmation\")\n )}\n </Text>\n <Text className={styles.deleteTagModalText}>\n {t(\"Common:DeleteTagCannotBeUndone\")}\n </Text>",
       "module": "/packages/shared"
     }
   ],

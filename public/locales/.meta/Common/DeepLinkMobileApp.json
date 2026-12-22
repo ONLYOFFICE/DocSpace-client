@@ -1,0 +1,35 @@
+{
+  "key_path": "DeepLinkMobileApp",
+  "content": "In the mobile app",
+  "content_en_sha1_hash": "39d9b7ed71cf44b3d3d3b6c9e0d78f621135c0b1",
+  "created_at": "2026-12-01T10:21:58.671Z",
+  "updated_at": "2026-12-02T16:00:45.528Z",
+  "comment": {
+    "text": "Radio button option of the file opening setting (profile and admin Customization page): office files opened in a mobile browser are always opened in the installed mobile app instead of the browser. Continues the implied phrase 'Open files ...', like the sibling option 'In {{productName}} (stay in browser)'.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:23:40.161Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/configure-deep-link.tsx",
+      "line_number": 233,
+      "context": "value: DeepLinkType.Web,\n dataTestId: \"deep_link_by-web\",\n },\n {\n id: \"by-app\",\n label: t(\"Common:DeepLinkMobileApp\"),\n value: DeepLinkType.App,\n dataTestId: \"deep_link_by-app\",\n },\n ]}\n selected={type}",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/DeepLinkSetting.tsx",
+      "line_number": 159,
+      "context": "value: DeepLinkType.Web,\n dataTestId: \"profile_deep_link_web\",\n },\n {\n id: \"profile-deep-link-app\",\n label: t(\"Common:DeepLinkMobileApp\"),\n value: DeepLinkType.App,\n dataTestId: \"profile_deep_link_app\",\n },\n ]}\n selected={optimisticMode}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

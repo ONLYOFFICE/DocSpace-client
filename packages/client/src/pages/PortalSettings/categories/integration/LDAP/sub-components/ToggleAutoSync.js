@@ -33,20 +33,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React from "react";
+import React, { useId } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
-import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
+import PaidBadge from "SRC_DIR/components/PaidBadge";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import classnames from "classnames";
 import styles from "./ToggleAutoSync.module.scss";
+import { ControlCaption } from "@docspace/shared/components/control-caption";
 
 const ToggleAutoSync = ({
-  theme,
   toggleCron,
   isLdapAvailable,
   isLdapEnabledOnServer,
@@ -55,6 +54,7 @@ const ToggleAutoSync = ({
   isUIDisabled,
 }) => {
   const { t } = useTranslation(["Ldap", "Common"]);
+  const inputId = useId();
 
   const onChangeToggle = React.useCallback(
     (e) => {
@@ -78,30 +78,24 @@ const ToggleAutoSync = ({
         isChecked={isCronEnabled}
         onChange={onChangeToggle}
         isDisabled={!isLdapEnabledOnServer || isUIDisabled}
+        inputId={inputId}
         dataTestId="auto_sync_toggle_button"
       />
 
       <div className="toggle-caption">
         <div className="toggle-caption_title">
-          <Text
-            fontWeight={600}
-            lineHeight="20px"
-            noSelect
-            className="settings_unavailable"
-          >
-            {t("LdapAutoSyncToggle")}
-          </Text>
+          <ControlCaption htmlFor={inputId} isDisabled={!isLdapEnabledOnServer || isUIDisabled}>
+            <Text
+              fontWeight={600}
+              lineHeight="20px"
+              noSelect
+              className="settings_unavailable"
+            >
+              {t("LdapAutoSyncToggle")}
+            </Text>
+          </ControlCaption>
           {!isLdapAvailable ? (
-            <Badge
-              backgroundColor={
-                theme.isBase
-                  ? globalColors.favoritesStatus
-                  : globalColors.favoriteStatusDark
-              }
-              label={t("Common:Paid")}
-              className="toggle-caption_title_badge"
-              isPaidBadge
-            />
+            <PaidBadge className="toggle-caption_title_badge" />
           ) : null}
         </div>
         <Text
@@ -117,8 +111,7 @@ const ToggleAutoSync = ({
   );
 };
 
-export default inject(({ currentQuotaStore, settingsStore, ldapStore }) => {
-  const { theme } = settingsStore;
+export default inject(({ currentQuotaStore, ldapStore }) => {
   const {
     toggleCron,
     isCronEnabled,
@@ -131,7 +124,6 @@ export default inject(({ currentQuotaStore, settingsStore, ldapStore }) => {
   const { isLdapAvailable } = currentQuotaStore;
 
   return {
-    theme,
     toggleCron,
     isLdapAvailable,
     isCronEnabled,

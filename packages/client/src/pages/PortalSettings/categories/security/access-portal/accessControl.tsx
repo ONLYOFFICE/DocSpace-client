@@ -78,6 +78,7 @@ import type { TAccessControlSettings } from "@docspace/shared/api/files";
 
 import AccessControlLoader from "../sub-components/loaders/access-control-loader";
 import { MainContainer } from "../StyledSecurity";
+import { PrivateRoomLinksSwitchSection } from "./privateRoomLinksSwitch";
 import styles from "./AccessControl.module.scss";
 
 const STORAGE_KEY_DEFAULT = "defaultAccessControlSettings";
@@ -418,7 +419,9 @@ const AccessControl = ({
                     })}
                   </Text>
                   <Text fontSize="13px" fontWeight="400" lineHeight="20px">
-                    {t("Settings:LinkStopWorking")}
+                    {blockExisting
+                      ? t("Settings:LinkStopWorking")
+                      : t("Settings:LinksKeepWorking")}
                   </Text>
                 </div>
               </div>
@@ -441,7 +444,9 @@ const AccessControl = ({
                     })}
                   </Text>
                   <Text fontSize="13px" fontWeight="400" lineHeight="20px">
-                    {t("Settings:LinkStopWorking")}
+                    {blockExisting
+                      ? t("Settings:LinkStopWorking")
+                      : t("Settings:LinksKeepWorking")}
                   </Text>
                   <Text fontSize="13px" fontWeight="600" lineHeight="20px">
                     {t("Settings:AppliesToRoomsWarning")}
@@ -475,6 +480,8 @@ const AccessControl = ({
             </div>
           </>
         )}
+
+        <PrivateRoomLinksSwitchSection />
 
         <SaveCancelButtons
           className="save-cancel-buttons"

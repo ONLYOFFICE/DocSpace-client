@@ -24,8 +24,13 @@
 // content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-import { describe, it, expect, beforeEach } from "vitest";
-import { FileType, FolderType, RoomsType } from "@docspace/shared/enums";
+import { afterEach, describe, it, expect, beforeEach } from "vitest";
+import {
+  FileType,
+  FolderType,
+  RoomSearchArea,
+  RoomsType,
+} from "@docspace/shared/enums";
 
 import { createTestFilesStore } from "./testHarness";
 import type { TItem } from "../types";
@@ -107,26 +112,6 @@ const customRoom = (): TItem =>
     viewAccessibility: {},
   }) as unknown as TItem;
 
-const aiAgentRoom = (): TItem =>
-  ({
-    id: 4,
-    title: "AI Agent",
-    roomType: RoomsType.AIRoom,
-    rootFolderType: FolderType.AIAgents,
-    security: {
-      EditAccess: true,
-      EditRoom: true,
-      Delete: true,
-      Pin: true,
-      Read: true,
-      Mute: true,
-      ChangeOwner: true,
-      Duplicate: true,
-      Download: true,
-    },
-    viewAccessibility: {},
-  }) as unknown as TItem;
-
 const plainFolder = (): TItem =>
   ({
     id: 5,
@@ -173,10 +158,6 @@ describe("FilesStore.getFilesContextOptions — characterization", () => {
 
   it("builds options for a custom room", () => {
     expect(store.getFilesContextOptions(customRoom())).toMatchSnapshot();
-  });
-
-  it("builds options for an AI agent room", () => {
-    expect(store.getFilesContextOptions(aiAgentRoom())).toMatchSnapshot();
   });
 
   it("builds options for a plain folder", () => {
@@ -241,6 +222,36 @@ describe("FilesStore.getFilesContextOptions — characterization", () => {
     expect(opts).not.toContain("send-by-email");
   });
 
+  // Bug 84823: the server keeps granting CreateRoomFrom when the Rooms app is
+  // switched off, and a room created then is unreachable - with the file
+  // moved into it.
+  it("drops create-room for files and folders while the Rooms app is off", () => {
+    const roomKeys = ["create-room", "create-room-separator"];
+    const withRoomsApp = (installed: boolean) => {
+      const store2 = createTestFilesStore();
+      store2.dialogsStore = { roomGroups: [] } as never;
+      store2.appsStore = {
+        isPrivateRoomsSectionAvailable: true,
+        isInstalled: (id: string) => id !== "ai-rooms" || installed,
+      };
+      return store2;
+    };
+
+    const on = withRoomsApp(true);
+    expect(on.getFilesContextOptions(documentFile())).toEqual(
+      expect.arrayContaining(roomKeys),
+    );
+    expect(on.getFilesContextOptions(plainFolder())).toEqual(
+      expect.arrayContaining(roomKeys),
+    );
+
+    const off = withRoomsApp(false);
+    for (const item of [documentFile(), plainFolder()]) {
+      const opts = off.getFilesContextOptions(item);
+      for (const key of roomKeys) expect(opts).not.toContain(key);
+    }
+  });
+
   // A public room strips the chat entirely, and the two AI entries are
   // alternatives — so a form whose responses the server would let you analyze
   // must not smuggle the chat back in through the other key.
@@ -261,45 +272,6 @@ describe("FilesStore.getFilesContextOptions — characterization", () => {
     expect(opts).not.toContain("separator6");
   });
 
-  it("keeps ask-ai inside an AI agent room when the member may use the chat", () => {
-    const store2 = createTestFilesStore({
-      selectedFolderStore: { isAIRoom: true },
-      accessRightsStore: { canMoveItems: () => true, canUseChat: true },
-    });
-    store2.dialogsStore = { roomGroups: [] } as never;
-    expect(store2.getFilesContextOptions(documentFile())).toContain("ask-ai");
-  });
-
-  it("strips ask-ai in an AI agent room for a member without chat access", () => {
-    // Chat-outputs files keep `AskAi: true`, but inside an agent room the
-    // option navigates to the room's chat tab, which a Viewer is redirected
-    // away from — offering it would be a dead end. "Analyze responses" opens
-    // the same chat, so it goes with it.
-    const store2 = createTestFilesStore({
-      selectedFolderStore: { isAIRoom: true },
-      accessRightsStore: { canMoveItems: () => true, canUseChat: false },
-    });
-    store2.dialogsStore = { roomGroups: [] } as never;
-
-    const form = {
-      ...documentFile(),
-      security: { ...fileSecurity, AnalyzeResponses: true },
-    } as never;
-    const opts = store2.getFilesContextOptions(form);
-
-    expect(opts).not.toContain("analyze-responses");
-    expect(opts).not.toContain("ask-ai");
-    expect(opts).not.toContain("separator6");
-  });
-
-  it("keeps ask-ai outside an AI agent room regardless of chat access", () => {
-    const store2 = createTestFilesStore({
-      accessRightsStore: { canMoveItems: () => true, canUseChat: false },
-    });
-    store2.dialogsStore = { roomGroups: [] } as never;
-    expect(store2.getFilesContextOptions(documentFile())).toContain("ask-ai");
-  });
-
   it("collapses expired-link files to just select outside a shared-with-me section", () => {
     // The expired-link set starts as ["select","separator0",
     // "remove-shared-folder-or-file"], but outside a shared-with-me section
@@ -311,5 +283,50 @@ describe("FilesStore.getFilesContextOptions — characterization", () => {
       isLinkExpired: true,
     } as TItem;
     expect(store.getFilesContextOptions(expired)).toStrictEqual(["select"]);
+  });
+});
+
+describe("FilesStore.getFilesContextOptions — Private section", () => {
+  afterEach(() => window.history.pushState({}, "", "/"));
+
+  const optionsIn = (roomGroupsArea: RoomSearchArea, room: TItem) => {
+    const store = createTestFilesStore({
+      filesSettingsStore: { organizeRoomsGrouping: true },
+      treeFoldersStore: { roomGroupsArea },
+    });
+    store.dialogsStore = { roomGroups: [{ id: "g1" }] } as never;
+
+    return store.getFilesContextOptions(room);
+  };
+
+  const privateRoom = () => ({ ...customRoom(), private: true }) as TItem;
+
+  it("Context menu of a private room in the section", () => {
+    const options = optionsIn(RoomSearchArea.PrivateRooms, privateRoom());
+
+    expect(options).toEqual(
+      expect.arrayContaining(["create-group", "add-to-group"]),
+    );
+  });
+
+  it("keeps the groups of another section away from a room", () => {
+    // A private room is never listed in Rooms; its groups are the section's.
+    const privateInRooms = optionsIn(RoomSearchArea.Active, privateRoom());
+    const ordinaryInPrivate = optionsIn(
+      RoomSearchArea.PrivateRooms,
+      customRoom() as TItem,
+    );
+
+    for (const options of [privateInRooms, ordinaryInPrivate]) {
+      expect(options).not.toContain("create-group");
+      expect(options).not.toContain("add-to-group");
+      expect(options).not.toContain("remove-from-group");
+    }
+  });
+
+  it("offers the groups of Rooms to an ordinary room", () => {
+    expect(optionsIn(RoomSearchArea.Active, customRoom() as TItem)).toEqual(
+      expect.arrayContaining(["create-group", "add-to-group"]),
+    );
   });
 });

@@ -44,7 +44,7 @@ import { useSearchParams } from "next/navigation";
 import Navigation, {
   TNavigationItem,
 } from "@onlyoffice/apps-ui-kit/components/navigation";
-import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table";
+import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table-group-menu";
 import styles from "@docspace/shared/styles/SectionHeader.module.scss";
 import { FolderType, DeviceType } from "@docspace/shared/enums";
 import useDeviceType from "@/hooks/useDeviceType";
@@ -57,6 +57,7 @@ import useHeaderMenu from "../../_hooks/useHeaderMenu";
 import { DeleteContext } from "../../_contexts/DeleteContext";
 import { FileOperationsContext } from "../../_contexts/FileOperationsContext";
 import { RoomActionsContext } from "@/app/(rooms)/_contexts/RoomActionsContext";
+import { RoomActionsOverrideContext } from "@/app/(rooms)/_contexts/RoomActionsOverrideContext";
 import { useHeaderContextMenu } from "../../_hooks/useHeaderContextMenu";
 import useContextMenuModel from "../../_hooks/useContextMenuModel";
 import LeaveRoomDialog from "@/app/(rooms)/_components/leave-room-dialog";
@@ -93,10 +94,12 @@ const Header = ({
   const deleteCtx = React.useContext(DeleteContext);
   const fileOpsCtx = React.useContext(FileOperationsContext);
   const roomActionsCtx = React.useContext(RoomActionsContext);
+  const roomActionsOverride = React.useContext(RoomActionsOverrideContext);
   const isTrashSection = filesListStore.rootFolderType === FolderType.TRASH;
 
-  const { getContextOptionsFolder, isRoom, changeOwner, user } =
-    useHeaderContextMenu(filesListStore.currentFolder ?? current);
+  const { getContextOptionsFolder, changeOwner, user } = useHeaderContextMenu(
+    filesListStore.currentFolder ?? current,
+  );
 
   const { getHeaderContextMenuModel } = useContextMenuModel({
     onDeleteClick: deleteCtx?.deleteItem,
@@ -258,7 +261,6 @@ const Header = ({
         ) : (
           <div className="header-container" style={innerOffsetStyle}>
             <Navigation
-              showText
               isRootFolder={currentNavigationItems.length === 0}
               canCreate={false}
               title={navigationStore.currentTitle ?? title}
@@ -278,8 +280,6 @@ const Header = ({
               }}
               isTrashFolder={isTrashSection}
               titles={navigationTitles}
-              isEmptyPage={isEmptyList}
-              isEmptyFilesList={isEmptyList}
               onBackToParentFolder={onBackToParentFolder}
               showRootFolderTitle={false}
               withMenu={isHeaderMenuVisible}
@@ -287,25 +287,23 @@ const Header = ({
               titleIcon={titleIcon}
               titleIconTooltip={titleIconTooltip}
               showNavigationButton={false}
-              isCurrentFolderInfo={false}
               showTitle={showTitle}
-              isRoom={isRoom}
               isInfoPanelVisible={isInfoPanelVisible}
               toggleInfoPanel={onToggleInfoPanel ?? (() => {})}
               withLogo=""
               burgerLogo=""
               onLogoClick={onBurgerClick ?? (() => {})}
-              clearTrash={() => {}}
-              showFolderInfo={() => {}}
               isContextButtonVisible={isHeaderMenuVisible}
             />
           </div>
         )}
       </div>
-      <LeaveRoomDialog
-        currentUserId={user?.id}
-        onTransferOwnership={(room) => changeOwner(room)}
-      />
+      {roomActionsOverride ? null : (
+        <LeaveRoomDialog
+          currentUserId={user?.id}
+          onTransferOwnership={(room) => changeOwner(room)}
+        />
+      )}
     </>
   );
 };

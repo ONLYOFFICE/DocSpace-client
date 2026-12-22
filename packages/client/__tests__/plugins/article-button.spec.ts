@@ -36,7 +36,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/article-button/plugin.js";
 
@@ -186,7 +190,7 @@ test.describe("Article Button Sample Plugin", () => {
     baseUrl,
   }) => {
     const pluginLoaded = page.waitForResponse(PLUGIN_REQUEST_URL);
-    await page.goto(`${baseUrl}/portal-settings/integration/plugins`);
+    await page.goto(`${baseUrl}/portal-settings/customization/general`);
     await pluginLoaded;
 
     await expect(

@@ -38,18 +38,32 @@ import type { TUser } from "@docspace/shared/api/people/types";
 import {
   EmployeeActivationStatus,
   EmployeeStatus,
+  MembersSubjectType,
   ShareAccessRights,
 } from "@docspace/shared/enums";
 
-// Private (encrypted) rooms only ever contain real user accounts with an
-// encryption identity — no groups and no guests (the invite flow skips members
-// without keys). So the section set is Administration / Users / Expected.
+/** ShareFilterType.User: the server answers user records only. */
+export const USERS_ONLY = 16;
+
 export type MemberSectionKey = "administrators" | "users" | "expected";
 
 export type ClassifiedMemberSection = {
   key: MemberSectionKey;
   members: RoomMember[];
 };
+
+/**
+ * Whether the members view lists a member, in its sections and in a search:
+ * not a group or a guest, and a disabled user only as the owner.
+ */
+// Spec: private-rooms/sdk-surface, "Members grouped without groups and guests"
+export function isListedMember(member: RoomMember): boolean {
+  const shared = member.sharedTo as TUser & { status?: EmployeeStatus };
+  if (member.subjectType === MembersSubjectType.Group || shared.isVisitor) {
+    return false;
+  }
+  return !(shared.status === EmployeeStatus.Disabled && !member.isOwner);
+}
 
 export function classifyMembers(
   members: RoomMember[],
@@ -58,15 +72,10 @@ export function classifyMembers(
   const users: RoomMember[] = [];
   const expected: RoomMember[] = [];
 
-  for (const member of members) {
+  for (const member of members.filter(isListedMember)) {
     const shared = member.sharedTo as TUser & {
       activationStatus?: EmployeeActivationStatus;
-      status?: EmployeeStatus;
     };
-
-    if (shared.status === EmployeeStatus.Disabled && !member.isOwner) {
-      continue;
-    }
 
     if (shared.activationStatus === EmployeeActivationStatus.Pending) {
       expected.push(member);

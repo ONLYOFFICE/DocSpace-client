@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useId } from "react";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -61,6 +61,7 @@ import GroupItem from "./sub-components/GroupItem";
 import { EditRoomGroupsDialogProps } from "./EditRoomGroupsDialog.types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector/Selector.types";
+import { ControlCaption } from "@docspace/shared/components/control-caption";
 
 const TOOLTIP_DISMISSED_KEY = "roomGroupingTooltipDismissed";
 
@@ -84,11 +85,54 @@ const EditRoomGroupsDialog = ({
   organizeRoomsGrouping,
   setOrganizeRoomsGrouping,
   searchArea,
+  getPrivateSectionRoomIds,
 }: EditRoomGroupsDialogProps) => {
   const { t } = useTranslation(["Common", "GroupingRooms"]);
+  const groupingToggleId = useId();
   const navigate = useNavigate();
 
   const isFormsSection = searchArea === RoomSearchArea.Forms;
+  // Spec: private-rooms/sidebar-section, "Room groups in the section"
+  const isPrivateSection = searchArea === RoomSearchArea.PrivateRooms;
+  // The rooms a group of the Private section is built from: its own area.
+  const roomListArea = isPrivateSection ? searchArea : undefined;
+  const sectionListPath = isFormsSection
+    ? "forms"
+    : isPrivateSection
+      ? "private"
+      : "rooms/shared";
+
+  const [privateRoomIds, setPrivateRoomIds] = useState<number[] | null>(null);
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    const fetchPrivateRoomIds = async () => {
+      try {
+        const ids =
+          isFormsSection || isPrivateSection
+            ? []
+            : await getPrivateSectionRoomIds();
+        if (isCurrent) setPrivateRoomIds(ids);
+      } catch (error) {
+        // Spec: private-rooms/sidebar-section, "Rooms section never lists private rooms".
+        if (!isCurrent) return;
+        toastr.error(error as Error);
+        setEditRoomGroupsDialogVisible(false);
+      }
+    };
+
+    fetchPrivateRoomIds();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [
+    isFormsSection,
+    isPrivateSection,
+    getPrivateSectionRoomIds,
+    setEditRoomGroupsDialogVisible,
+  ]);
 
   const [isOpenRoomList, setIsOpenRoomList] = useState(
     () => !!openInCreateMode,
@@ -164,7 +208,9 @@ const EditRoomGroupsDialog = ({
     setIsSaving(true);
     try {
       if (setOrganizeRoomsGrouping) {
-        await setOrganizeRoomsGrouping(localGroupingEnabled, isFormsSection);
+        await setOrganizeRoomsGrouping(localGroupingEnabled, isFormsSection, {
+          withReEnableHint: true,
+        });
       }
 
       setHasGroupingChanged(false);
@@ -173,7 +219,7 @@ const EditRoomGroupsDialog = ({
       // If grouping was disabled and we're currently viewing a group,
       // navigate away to show all rooms instead of empty group placeholder
       if (!localGroupingEnabled && currentFilterGroupId) {
-        navigate(isFormsSection ? "forms" : "rooms/shared");
+        navigate(sectionListPath);
       }
     } catch (error) {
       toastr.error(error as Error);
@@ -205,10 +251,14 @@ const EditRoomGroupsDialog = ({
     };
   }, [onKeyUpHandler]);
 
+  const selectedGroupRooms = (selectedGroup?.rooms || []).filter(
+    (room) => !privateRoomIds?.includes(room.id),
+  );
+
   const onSubmitRoom = async (items: TSelectorItem[]) => {
     if (selectedGroup) {
       const toIdKey = (id: string | number) => String(id);
-      const initialRoomIds = (selectedGroup.rooms || []).map((room) => room.id);
+      const initialRoomIds = selectedGroupRooms.map((room) => room.id);
       const initialRoomIdByKey = new Map<string, number>(
         initialRoomIds.map((id) => [toIdKey(id), id] as const),
       );
@@ -277,8 +327,11 @@ const EditRoomGroupsDialog = ({
     try {
       const groupData = await getGroupById(groupId);
 
+      // A group of the Private section holds private rooms only.
       const rooms = (groupData.rooms || []).filter(
-        (room) => (room.roomType === RoomsType.FormRoom) === isFormsSection,
+        (room) =>
+          isPrivateSection ||
+          (room.roomType === RoomsType.FormRoom) === isFormsSection,
       );
 
       setSelectedGroup({
@@ -327,6 +380,7 @@ const EditRoomGroupsDialog = ({
         getAllRoomGroups={getAllRoomGroups}
         currentFilterGroupId={currentFilterGroupId}
         isFormsSection={isFormsSection}
+        sectionListPath={sectionListPath}
       />
     );
   }
@@ -396,15 +450,18 @@ const EditRoomGroupsDialog = ({
 
           <div className={styles.settingRoomGroups}>
             <div className={styles.roomGroups}>
-              <div className={styles.title}>
-                {isFormsSection
-                  ? t("GroupingRooms:SpaceGrouping")
-                  : t("GroupingRooms:RoomGrouping")}
-              </div>
+              <ControlCaption htmlFor={groupingToggleId}>
+                <div className={styles.title}>
+                  {isFormsSection
+                    ? t("GroupingRooms:SpaceGrouping")
+                    : t("GroupingRooms:RoomGrouping")}
+                </div>
+              </ControlCaption>
               <ToggleButton
                 className={styles.roomGroupsToggle}
                 isChecked={localGroupingEnabled}
                 onChange={onToggleGrouping}
+                inputId={groupingToggleId}
                 dataTestId="toggle_room_groups_button"
               />
             </div>
@@ -449,7 +506,7 @@ const EditRoomGroupsDialog = ({
         ) : null}
       </ModalDialog>
 
-      {isOpenRoomList && selectedGroup && (
+      {isOpenRoomList && privateRoomIds && selectedGroup && (
         <Portal
           visible={isOpenRoomList}
           element={
@@ -458,18 +515,20 @@ const EditRoomGroupsDialog = ({
               onClose={onCloseGroupRoomList}
               onSubmit={onSubmitRoom}
               headerLabel={selectedGroup.name}
-              selectedRooms={selectedGroup.rooms || []}
+              selectedRooms={selectedGroupRooms}
               withSearch={false}
               disableSubmitUntilChanged
               sortSelectedFirst
               withoutBackdropBackground
               isFormsSection={isFormsSection}
+              searchArea={roomListArea}
+              excludeItems={privateRoomIds}
             />
           }
         />
       )}
 
-      {isOpenRoomList && !selectedGroup && (
+      {isOpenRoomList && privateRoomIds && !selectedGroup && (
         <Portal
           visible={isOpenRoomList}
           element={
@@ -484,6 +543,8 @@ const EditRoomGroupsDialog = ({
               disableSubmitUntilChanged
               withoutBackdropBackground
               isFormsSection={isFormsSection}
+              searchArea={roomListArea}
+              excludeItems={privateRoomIds}
             />
           }
         />
@@ -540,6 +601,7 @@ export default inject(
       deleteRoomGroup,
       createGroupFromRoomIds,
       openInCreateMode,
+      getPrivateSectionRoomIds,
     } = dialogsStore;
 
     const { roomsFilter, fetchRooms } = filesStore;
@@ -561,9 +623,8 @@ export default inject(
       roomsFilter,
       organizeRoomsGrouping,
       setOrganizeRoomsGrouping,
-      searchArea: treeFoldersStore.isFormsFolder
-        ? RoomSearchArea.Forms
-        : RoomSearchArea.Active,
+      searchArea: treeFoldersStore.roomGroupsArea,
+      getPrivateSectionRoomIds,
     };
   },
 )(observer(EditRoomGroupsDialog));

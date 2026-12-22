@@ -52,216 +52,224 @@ const makeUser = () => ({
 });
 
 export const roomInfoHandler = (port: string, roomId: number | string) =>
-  http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}`,
-    () =>
-      HttpResponse.json({
-        response: {
-          id: roomId,
-          roomType: 6,
-          isRoom: true,
-          title: "Public Room",
-          rootFolderId: 2002,
-          rootFolderType: 14,
-          canShare: true,
-          shared: true,
-          sharedForUser: false,
-          parentShared: false,
-          inRoom: true,
-          fileEntryType: 1,
-          parentId: 2002,
-          filesCount: 1,
-          foldersCount: 0,
-          new: 0,
-          mute: false,
-          pinned: false,
-          private: false,
-          security: {
-            Read: true,
-            Create: true,
-            Delete: false,
-            EditRoom: true,
-            EditAccess: true,
-            CopyLink: true,
-            Embed: true,
-          },
-          access: 0,
-          created: "2026-01-01T00:00:00.000Z",
-          createdBy: makeUser(),
-          updated: "2026-01-01T00:00:00.000Z",
-          updatedBy: makeUser(),
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}`, () =>
+    HttpResponse.json({
+      response: {
+        id: roomId,
+        roomType: 6,
+        isRoom: true,
+        title: "Public Room",
+        rootFolderId: 2002,
+        rootFolderType: 14,
+        canShare: true,
+        shared: true,
+        sharedForUser: false,
+        parentShared: false,
+        inRoom: true,
+        fileEntryType: 1,
+        parentId: 2002,
+        filesCount: 1,
+        foldersCount: 0,
+        new: 0,
+        mute: false,
+        pinned: false,
+        private: false,
+        security: {
+          Read: true,
+          Create: true,
+          Delete: false,
+          EditRoom: true,
+          EditAccess: true,
+          CopyLink: true,
+          Embed: true,
         },
-      }),
+        access: 0,
+        created: "2026-01-01T00:00:00.000Z",
+        createdBy: makeUser(),
+        updated: "2026-01-01T00:00:00.000Z",
+        updatedBy: makeUser(),
+      },
+    }),
   );
+
+export type RoomContentOptions = Record<string, unknown> & {
+  // null drops the room's security from the response altogether
+  security?: Record<string, boolean> | null;
+  // serves a folder inside a room instead of the room itself
+  pathParts?: { id: number | string; title: string; folderType: number }[];
+};
+
+/** The body roomContentHandler answers with: one document in one room. */
+export const roomContentResponse = (
+  roomId: number | string,
+  fileId: number | string,
+  {
+    security: securityOverrides,
+    pathParts: pathPartsOverride,
+    ...currentOverrides
+  }: RoomContentOptions = {},
+) => ({
+  response: {
+    files: [
+      {
+        id: fileId,
+        folderId: roomId,
+        version: 1,
+        versionGroup: 1,
+        contentLength: "10 KB",
+        pureContentLength: 10240,
+        fileStatus: 2,
+        mute: false,
+        viewUrl: "",
+        webUrl: "",
+        fileType: 7,
+        fileExst: ".docx",
+        comment: "Created",
+        thumbnailStatus: 0,
+        formFillingStatus: 0,
+        viewAccessibility: {
+          ImageView: false,
+          MediaView: false,
+          WebView: true,
+          WebEdit: true,
+          WebReview: true,
+          WebCustomFilterEditing: false,
+          WebRestrictedEditing: false,
+          WebComment: true,
+          CanConvert: true,
+          MustConvert: false,
+        },
+        fileEntryType: 2,
+        rootFolderId: roomId,
+        rootFolderType: 14,
+        parentRoomType: 22,
+        inRoom: true,
+        canShare: true,
+        shared: true,
+        sharedForUser: false,
+        parentShared: false,
+        shortWebUrl: "",
+        shareSettings: { ExternalLink: 6 },
+        security: {
+          Read: true,
+          Comment: true,
+          FillForms: false,
+          Review: true,
+          Edit: true,
+          Delete: true,
+          CustomFilter: true,
+          Rename: true,
+          ReadHistory: true,
+          Lock: true,
+          EditHistory: true,
+          Copy: true,
+          Move: true,
+          Duplicate: true,
+          SubmitToFormGallery: false,
+          Download: true,
+          Convert: true,
+          CreateRoomFrom: true,
+          CopyLink: true,
+          Embed: false,
+          StartFilling: false,
+          FillingStatus: false,
+          ResetFilling: false,
+          StopFilling: false,
+        },
+        availableShareRights: {
+          ExternalLink: ["Read", "None"],
+          PrimaryExternalLink: ["Read", "None"],
+        },
+        title: "Room Document.docx",
+        access: 0,
+        created: "2026-01-01T00:00:00.000Z",
+        createdBy: makeUser(),
+        updated: "2026-01-01T00:00:00.000Z",
+        updatedBy: makeUser(),
+      },
+    ],
+    folders: [],
+    current: {
+      parentId: 2002,
+      filesCount: 1,
+      foldersCount: 0,
+      new: 0,
+      mute: false,
+      pinned: false,
+      private: false,
+      indexing: false,
+      denyDownload: false,
+      fileEntryType: 1,
+      id: roomId,
+      rootFolderId: 2002,
+      rootFolderType: 14,
+      isRoom: true,
+      roomType: 6,
+      canShare: true,
+      shareSettings: { ExternalLink: 6, PrimaryExternalLink: 1 },
+      security:
+        securityOverrides === null
+          ? undefined
+          : {
+              Read: true,
+              Create: true,
+              Delete: false,
+              EditRoom: true,
+              Rename: true,
+              CopyTo: true,
+              Copy: true,
+              MoveTo: true,
+              Move: true,
+              Pin: true,
+              Mute: true,
+              EditAccess: true,
+              Duplicate: true,
+              Download: true,
+              CopySharedLink: true,
+              Reconnect: false,
+              CreateRoomFrom: false,
+              CopyLink: true,
+              Embed: true,
+              ChangeOwner: true,
+              IndexExport: false,
+              HistoryExport: true,
+              UseChat: false,
+              ...securityOverrides,
+            },
+      title: "Public Room",
+      access: 0,
+      shared: true,
+      sharedForUser: false,
+      parentShared: false,
+      shortWebUrl: "",
+      created: "2026-01-01T00:00:00.000Z",
+      createdBy: makeUser(),
+      updated: "2026-01-01T00:00:00.000Z",
+      updatedBy: makeUser(),
+      ...currentOverrides,
+    },
+    pathParts: pathPartsOverride ?? [
+      { id: 2002, title: "Rooms", folderType: 14 },
+      { id: roomId, title: "Public Room", folderType: 14 },
+    ],
+    startIndex: 0,
+    count: 1,
+    total: 1,
+    new: 0,
+  },
+  count: 1,
+  status: 0,
+  statusCode: 200,
+});
 
 export const roomContentHandler = (
   port: string,
   roomId: number | string,
   fileId: number | string,
-  {
-    security: securityOverrides,
-    ...currentOverrides
-  }: Record<string, unknown> & {
-    // null drops the room's security from the response altogether
-    security?: Record<string, boolean> | null;
-  } = {},
+  options: RoomContentOptions = {},
 ) =>
-  http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/files/${roomId}`,
-    () =>
-      HttpResponse.json({
-        response: {
-          files: [
-            {
-              id: fileId,
-              folderId: roomId,
-              version: 1,
-              versionGroup: 1,
-              contentLength: "10 KB",
-              pureContentLength: 10240,
-              fileStatus: 2,
-              mute: false,
-              viewUrl: "",
-              webUrl: "",
-              fileType: 7,
-              fileExst: ".docx",
-              comment: "Created",
-              thumbnailStatus: 0,
-              formFillingStatus: 0,
-              viewAccessibility: {
-                ImageView: false,
-                MediaView: false,
-                WebView: true,
-                WebEdit: true,
-                WebReview: true,
-                WebCustomFilterEditing: false,
-                WebRestrictedEditing: false,
-                WebComment: true,
-                CanConvert: true,
-                MustConvert: false,
-              },
-              fileEntryType: 2,
-              rootFolderId: roomId,
-              rootFolderType: 14,
-              parentRoomType: 22,
-              inRoom: true,
-              canShare: true,
-              shared: true,
-              sharedForUser: false,
-              parentShared: false,
-              shortWebUrl: "",
-              shareSettings: { ExternalLink: 6 },
-              security: {
-                Read: true,
-                Comment: true,
-                FillForms: false,
-                Review: true,
-                Edit: true,
-                Delete: true,
-                CustomFilter: true,
-                Rename: true,
-                ReadHistory: true,
-                Lock: true,
-                EditHistory: true,
-                Copy: true,
-                Move: true,
-                Duplicate: true,
-                SubmitToFormGallery: false,
-                Download: true,
-                Convert: true,
-                CreateRoomFrom: true,
-                CopyLink: true,
-                Embed: false,
-                StartFilling: false,
-                FillingStatus: false,
-                ResetFilling: false,
-                StopFilling: false,
-              },
-              availableShareRights: {
-                ExternalLink: ["Read", "None"],
-                PrimaryExternalLink: ["Read", "None"],
-              },
-              title: "Room Document.docx",
-              access: 0,
-              created: "2026-01-01T00:00:00.000Z",
-              createdBy: makeUser(),
-              updated: "2026-01-01T00:00:00.000Z",
-              updatedBy: makeUser(),
-            },
-          ],
-          folders: [],
-          current: {
-            parentId: 2002,
-            filesCount: 1,
-            foldersCount: 0,
-            new: 0,
-            mute: false,
-            pinned: false,
-            private: false,
-            indexing: false,
-            denyDownload: false,
-            fileEntryType: 1,
-            id: roomId,
-            rootFolderId: 2002,
-            rootFolderType: 14,
-            isRoom: true,
-            roomType: 6,
-            canShare: true,
-            shareSettings: { ExternalLink: 6, PrimaryExternalLink: 1 },
-            security:
-              securityOverrides === null
-                ? undefined
-                : {
-                    Read: true,
-                    Create: true,
-                    Delete: false,
-                    EditRoom: true,
-                    Rename: true,
-                    CopyTo: true,
-                    Copy: true,
-                    MoveTo: true,
-                    Move: true,
-                    Pin: true,
-                    Mute: true,
-                    EditAccess: true,
-                    Duplicate: true,
-                    Download: true,
-                    CopySharedLink: true,
-                    Reconnect: false,
-                    CreateRoomFrom: false,
-                    CopyLink: true,
-                    Embed: true,
-                    ChangeOwner: true,
-                    IndexExport: false,
-                    HistoryExport: true,
-                    UseChat: false,
-                    ...securityOverrides,
-                  },
-            title: "Public Room",
-            access: 0,
-            shared: true,
-            sharedForUser: false,
-            parentShared: false,
-            shortWebUrl: "",
-            created: "2026-01-01T00:00:00.000Z",
-            createdBy: makeUser(),
-            updated: "2026-01-01T00:00:00.000Z",
-            updatedBy: makeUser(),
-            ...currentOverrides,
-          },
-          pathParts: [
-            { id: 2002, title: "Rooms", folderType: 14 },
-            { id: roomId, title: "Public Room", folderType: 14 },
-          ],
-          startIndex: 0,
-          count: 1,
-          total: 1,
-          new: 0,
-        },
-        count: 1,
-        status: 0,
-        statusCode: 200,
-      }),
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/${roomId}`, () =>
+    HttpResponse.json(roomContentResponse(roomId, fileId, options)),
   );
 
 export const makeRoomLink = (internal: boolean) => ({
@@ -287,9 +295,21 @@ export const roomPrimaryLinkHandler = (
   roomId: number | string,
   internal = false,
 ) =>
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}/link`, () =>
+    HttpResponse.json({ response: makeRoomLink(internal) }),
+  );
+
+export const roomPrimaryLinkUnauthorizedHandler = (
+  port: string,
+  roomId: number | string,
+) =>
   http.get(
     `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}/link`,
-    () => HttpResponse.json({ response: makeRoomLink(internal) }),
+    () =>
+      HttpResponse.json(
+        { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+        { status: 401 },
+      ),
   );
 
 export const roomLinksHandler = (
@@ -306,20 +326,79 @@ export const roomLinksHandler = (
       }),
   );
 
+/**
+ * Mirrors VirtualRoomsController.SetRoomLink (HttpPut "{id}/links") ->
+ * FileStorageService.SetInvitationLinkAsync / SetExternalLinkAsync ->
+ * FileSharingAceHelper.SetAceObjectAsync: since bd89a24dcd a link with an
+ * access other than None on a private room is refused with 403
+ * (SecurityException, which ResponseWrapper answers with "Access denied"), whatever its kind; a revocation (access None) passes and the
+ * route answers null, the link being gone. An ordinary room answers the
+ * link as requested. The mock keeps no links: the answer is built from the
+ * request.
+ */
+export const roomLinkSetHandler = (
+  port: string,
+  roomId: number | string,
+  { isPrivate = false }: { isPrivate?: boolean } = {},
+) =>
+  http.put(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/rooms/${roomId}/links`,
+    async ({ request }) => {
+      const body = (await request.json()) as {
+        access?: number;
+        internal?: boolean;
+        title?: string;
+        linkType?: number;
+      };
+      const access = body.access ?? ShareAccessRights.ReadOnly;
+      if (isPrivate && access !== ShareAccessRights.None) {
+        return HttpResponse.json(
+          {
+            error: {
+              message: "Access denied",
+            },
+            status: 1,
+            statusCode: 403,
+          },
+          { status: 403 },
+        );
+      }
+      if (access === ShareAccessRights.None) {
+        return HttpResponse.json({
+          response: null,
+          status: 0,
+          statusCode: 200,
+        });
+      }
+      const link = makeRoomLink(!!body.internal);
+      return HttpResponse.json({
+        response: {
+          ...link,
+          access,
+          sharedTo: {
+            ...link.sharedTo,
+            title: body.title ?? link.sharedTo.title,
+            linkType: body.linkType ?? link.sharedTo.linkType,
+          },
+        },
+        status: 0,
+        statusCode: 200,
+      });
+    },
+  );
+
 export const roomFileLinksHandler = (
   port: string,
   fileId: number | string,
   links: unknown[] = [],
 ) =>
-  http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/links`,
-    () =>
-      HttpResponse.json({
-        response: { items: links, total: links.length },
-        count: links.length,
-        status: 0,
-        statusCode: 200,
-      }),
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/links`, () =>
+    HttpResponse.json({
+      response: { items: links, total: links.length },
+      count: links.length,
+      status: 0,
+      statusCode: 200,
+    }),
   );
 
 const makeFileLink = (port: string, internal: boolean) =>
@@ -348,9 +427,8 @@ export const roomFilePrimaryLinkHandler = (
   fileId: number | string,
   internal = false,
 ) =>
-  http.post(
-    `${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/link`,
-    () => makeFileLink(port, internal),
+  http.post(`${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/link`, () =>
+    makeFileLink(port, internal),
   );
 
 export const roomFileGetPrimaryLinkHandler = (
@@ -358,7 +436,6 @@ export const roomFileGetPrimaryLinkHandler = (
   fileId: number | string,
   internal = false,
 ) =>
-  http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/link`,
-    () => makeFileLink(port, internal),
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/file/${fileId}/link`, () =>
+    makeFileLink(port, internal),
   );

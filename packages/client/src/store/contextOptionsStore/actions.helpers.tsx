@@ -41,10 +41,23 @@ import { Trans } from "react-i18next";
 import type { TFunction } from "i18next";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { TTranslation } from "@docspace/shared/types";
-import type { TFile, TFolder } from "@docspace/shared/api/files/types";
+import type {
+  TFile,
+  TFileLink,
+  TFolder,
+} from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { copyShareLink as copyToBuffer } from "@docspace/shared/utils/copy";
 import { copyShareLink } from "@docspace/shared/components/share/Share.helpers";
+import { getExternalLinks } from "@docspace/shared/api/rooms";
+import {
+  createPrivateItemLink,
+  PrivateLinkNotSavedError,
+  isPrivateLinkReady,
+  managesPrivateItemLinks,
+  readPrivateLinkAddress,
+  refreshPrivateLinksReadiness,
+} from "@docspace/shared/services/private-room/private-links";
 import { connectedCloudsTypeTitleTranslation } from "SRC_DIR/helpers/filesUtils";
 import { showRoomGroupChangedToast } from "SRC_DIR/helpers/toast-helpers";
 import { getOAuthToken } from "@onlyoffice/apps-ui-kit/utils/get-oauth-token";
@@ -56,9 +69,12 @@ import {
   Events,
   FolderType,
   FormFillingManageAction,
+  ShareLinkType,
 } from "@docspace/shared/enums";
 import {
   formRoleMapping,
+  getExternalFolderLinks,
+  getExternalLinks as getExternalFileLinks,
   getFileLink,
   getFolderLink,
   manageFormFilling,
@@ -74,10 +90,9 @@ import {
 } from "@docspace/shared/utils/typeGuards";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 import { XlsxUpdateService } from "@docspace/shared/services/xlsx-update.service";
+import { TaskPollingError } from "@docspace/shared/utils/poll-task";
 import { showCreatedPDFFormDialog } from "SRC_DIR/components/dialogs/CreatedPDFFormDialog";
-import { getRoomInfo } from "@docspace/shared/api/rooms";
-import { PersistenceKeys, getPersisted } from "../utils/persistence";
-import { onEditRoomTemplate, systemFolders } from "./helpers";
+import { systemFolders } from "./helpers";
 import type { TContextItem, TStoreCustomEvent } from "./helpers";
 import type DialogsStore from "../DialogsStore";
 import type ContextOptionsStore from "../ContextOptionsStore";
@@ -221,7 +236,11 @@ export const onCopyLinkImpl = async (
 
   const isSystemFolder = systemFolders.includes(item.type as FolderType);
 
-  if (isShared && !isArchive && !isSystemFolder && item.canShare) {
+  // The server refuses external links in the AI rooms: the link for room
+  // members is copied below.
+  const isAiHub = item.rootFolderType === FolderType.AiHub;
+
+  if (isShared && !isArchive && !isSystemFolder && !isAiHub && item.canShare) {
     try {
       const itemLink = item.isFolder
         ? await getFolderLink(item.id)
@@ -296,8 +315,6 @@ export const onCopyLinkImpl = async (
     item.isRoom || item.isFolder,
     needConvert,
     canOpenPlayer,
-    "",
-    item.roomType === RoomsType.AIRoom,
   );
 
   copy(url);
@@ -320,11 +337,147 @@ export const onOpenEmbeddingSettingsImpl = async (
   setEmbeddingPanelData({ visible: true, item });
 };
 
+/**
+ * The external link of a private room, from its menu: the address of its
+ * primary link, read from the secret wrapped for the caller, or the settings
+ * of a new link when the room has none, which ask for its password.
+ *
+ * Spec: private-rooms/room-membership, "No public sharing for private rooms"
+ */
+const copyPrivateRoomLink = async (
+  self: ContextOptionsStore,
+  item: TContextItem,
+  t: TTranslation,
+) => {
+  const room = item as unknown as TRoom;
+  const userId = self.userStore.user?.id ?? "";
+
+  let links: TFileLink[];
+  try {
+    links = ((await getExternalLinks(room.id, ShareLinkType.External)) ??
+      []) as TFileLink[];
+  } catch (error) {
+    toastr.error(error as string);
+    return;
+  }
+
+  const link = links.find((entry) => entry.sharedTo.primary) ?? links[0];
+  if (!link) {
+    self.dialogsStore.setLinkParams({
+      link: { sharedTo: { primary: true } } as TFileLink,
+      item: room,
+      privateLinkUserId: userId,
+      updateLink: self.publicRoomStore.setExternalLink,
+    } as unknown as Parameters<DialogsStore["setLinkParams"]>[0]);
+    self.dialogsStore.setEditLinkPanelIsVisible(true);
+    return;
+  }
+
+  await copyPrivateLinkAddress(self, room, link, t);
+};
+
+/**
+ * Copies the address of a link of a private item, read on this page or from
+ * the secret wrapped for the caller, once the portal allows it and every file
+ * the link covers has its key.
+ */
+const copyPrivateLinkAddress = async (
+  self: ContextOptionsStore,
+  item: TFile | TFolder | TRoom,
+  link: TFileLink,
+  t: TTranslation,
+) => {
+  const userId = self.userStore.user?.id ?? "";
+
+  if (
+    self.filesSettingsStore.isLinkBlockedByAdmin(
+      item as { rootFolderType: FolderType },
+      link,
+    )
+  ) {
+    toastr.error(t("Common:LinkBlockedByAdminWarning"));
+    return;
+  }
+  await refreshPrivateLinksReadiness(item, [link]);
+  if (!isPrivateLinkReady(link)) {
+    toastr.warning(t("Common:PrivateLinkNotReady"));
+    return;
+  }
+
+  const address = await readPrivateLinkAddress(item, link, userId).catch(() => {
+    toastr.error(t("Common:PrivateLinkAddressUnavailable"));
+    return null;
+  });
+  if (!address) return;
+
+  copyShareLink(
+    item,
+    { ...link, sharedTo: { ...link.sharedTo, shareLink: address } },
+    t as unknown as TFunction,
+  );
+};
+
+/**
+ * The shared link of a file or a folder of a private room, from its menu:
+ * the address of its primary link, or a new link when it has none - made at
+ * once for a file, from the settings that ask for the password for a folder.
+ *
+ * Spec: private-rooms/file-operations, "Link entries of private items are shown to those who manage links"
+ */
+const copyPrivateItemLink = async (
+  self: ContextOptionsStore,
+  item: TContextItem,
+  t: TTranslation,
+) => {
+  const entry = item as unknown as TFile | TFolder;
+  const userId = self.userStore.user?.id ?? "";
+
+  let links: TFileLink[];
+  try {
+    const res = await (item.isFolder
+      ? getExternalFolderLinks(entry.id)
+      : getExternalFileLinks(entry.id));
+    links = (res?.items ?? []) as TFileLink[];
+  } catch (error) {
+    toastr.error(error as string);
+    return;
+  }
+
+  const link = links.find((one) => one.sharedTo.primary) ?? links[0];
+  if (link) {
+    await copyPrivateLinkAddress(self, entry, link, t);
+    return;
+  }
+
+  if (item.isFolder) {
+    self.dialogsStore.setLinkParams({
+      link: { sharedTo: { primary: true } } as TFileLink,
+      item: entry,
+      privateLinkUserId: userId,
+    } as unknown as Parameters<DialogsStore["setLinkParams"]>[0]);
+    self.dialogsStore.setEditLinkPanelIsVisible(true);
+    return;
+  }
+
+  try {
+    const made = await createPrivateItemLink(entry, userId, { primary: true });
+    if (made) await copyPrivateLinkAddress(self, entry, made.link, t);
+  } catch (error) {
+    if (error instanceof PrivateLinkNotSavedError) {
+      toastr.error(t("Common:PrivateLinkNotSaved"));
+      return;
+    }
+    toastr.error((error as { message?: string })?.message ?? (error as string));
+  }
+};
+
 export const onCreateAndCopySharedLinkImpl = async (
   self: ContextOptionsStore,
   item: TContextItem,
   t: TTranslation,
 ) => {
+  if (item.private) return copyPrivateRoomLink(self, item, t);
+
   const { isExpiredLinkAsync } = self.filesActionsStore;
 
   if (item.external && (item.isLinkExpired || (await isExpiredLinkAsync(item))))
@@ -491,8 +644,8 @@ export const onClickDeleteSelectedFolderImpl = (
 ) => {
   const { setIsFolderActions, setDeleteDialogVisible, setIsRoomDelete } =
     self.dialogsStore;
-  const { confirmDelete } = self.filesSettingsStore;
-  const { deleteAction, deleteRoomsAction } = self.filesActionsStore;
+  const { isDeleteConfirmationForced, deleteAction, deleteRoomsAction } =
+    self.filesActionsStore;
   const { id: selectedFolderId, getSelectedFolder } = self.selectedFolderStore;
   const { isThirdPartySelection, setBufferSelection } = self.filesStore;
 
@@ -500,7 +653,7 @@ export const onClickDeleteSelectedFolderImpl = (
 
   setIsFolderActions(true);
 
-  if (confirmDelete || isThirdPartySelection) {
+  if (isDeleteConfirmationForced || isThirdPartySelection) {
     setBufferSelection(selectedFolder);
     // the original .js passes `undefined` through here when
     // the caller omits isRoom — the cast keeps the exact runtime value.
@@ -704,11 +857,11 @@ export const onSyncXlsxDataImpl = async (
 
       setSecondaryProgressBarData({ ...basePayload, percent: 0 });
 
-      await XlsxUpdateService.poll(form.id, task.id, (progress) => {
+      await XlsxUpdateService.poll(form.id, (progress) => {
         setSecondaryProgressBarData({
           ...basePayload,
-          percent: progress?.percentage ?? 100,
-          completed: progress?.isCompleted ?? true,
+          percent: progress.percentage,
+          completed: progress.isCompleted,
         });
       }).catch((error) => {
         clearSecondaryProgressData(task.id, OPERATIONS_NAME.other);
@@ -724,7 +877,13 @@ export const onSyncXlsxDataImpl = async (
         : t("Common:SpreadsheetUpdated", messageVar),
     );
   } catch (error) {
-    toastr.error(error as string);
+    // A failure the server reports for the task carries its own message; one
+    // of the polling itself does not, and is not shown as is.
+    toastr.error(
+      error instanceof TaskPollingError
+        ? t("Common:UnexpectedError")
+        : (error as string),
+    );
     console.error(error);
   }
 };
@@ -734,6 +893,14 @@ export const handleCopyPrimaryLinkImpl = async (
   item: TContextItem,
   t: TTranslation,
 ) => {
+  if (
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    )
+  ) {
+    return copyPrivateItemLink(self, item, t);
+  }
   if (!item.canShare) return;
 
   const primaryLink = await ShareLinkService.getPrimaryLink(
@@ -777,76 +944,12 @@ export const handleCopyPrimaryLinkImpl = async (
   }
 };
 
-export const _resolveRoomImpl = async (
-  self: ContextOptionsStore,
-): Promise<TContextItem | null> => {
-  const { infoPanelRoom } = self.infoPanelStore;
-  const selectedFolder = self.selectedFolderStore.getSelectedFolder();
-
-  // rooms resolved here are TRoom/TSelectedFolder shapes
-  // consumed as .js view-models — the casts keep the original duck typing.
-  if (infoPanelRoom) return infoPanelRoom as unknown as TContextItem;
-  if (selectedFolder.isRoom) return selectedFolder as unknown as TContextItem;
-
-  const roomPath = selectedFolder.pathParts.find((path) => path.roomType);
-  if (!roomPath) return null;
-
-  const [room = null] = self.filesStore.getFilesListItems([
-    await getRoomInfo(roomPath.id),
-  ]);
-  return room;
-};
-
-export const _syncInfoPanelRoomImpl = (
-  self: ContextOptionsStore,
-  newRoom: TRoom,
-) => {
-  const { infoPanelStore } = self;
-  if (infoPanelStore.isVisible && infoPanelStore.isDetailsTabActive) {
-    infoPanelStore.setInfoPanelRoom(newRoom);
-  }
-};
-
-export const askAIImpl = async (
+export const askAIImpl = (
   self: ContextOptionsStore,
   item: TContextItem,
   // The request is about the form's responses, not the document — see
-  // `askAIActionImpl`. Passed through every branch below unchanged.
+  // `askAIActionImpl`.
   analyze = false,
 ) => {
-  const skipAi = getPersisted(PersistenceKeys.skipAiModal, false);
-
-  if (item.parentRoomType !== FolderType.FormRoom || skipAi) {
-    self.filesActionsStore.askAIAction(item, analyze);
-    return;
-  }
-
-  const { addActiveItems } = self.filesStore;
-  const { clearActiveOperations } = self.uploadDataStore;
-  const { endLoader, startLoader } = createLoader();
-
-  try {
-    startLoader(() => addActiveItems([item.id], null));
-
-    const room = await self._resolveRoom();
-    if (!room) return;
-
-    if (room.sendFormToExternalDB || !room.security?.EditRoom) {
-      self.filesActionsStore.askAIAction(item, analyze);
-      return;
-    }
-
-    self.dialogsStore.setAskAIConnectDialogVisible(true, (action) => {
-      if (action === "connect") {
-        onEditRoomTemplate(room, self._syncInfoPanelRoom);
-      } else if (action === "continue") {
-        self.filesActionsStore.askAIAction(item, analyze);
-      }
-    });
-  } catch (error) {
-    toastr.error(error as string);
-  } finally {
-    endLoader(() => clearActiveOperations([item.id]));
-  }
+  self.filesActionsStore.askAIAction(item, analyze);
 };
-

@@ -80,6 +80,11 @@ export type EditLinkPanelProps = ExternalLinkType & {
   onClose?: VoidFunction;
   updateLink?: (link: TFileLink) => void;
   isExternalShareRestricted?: boolean;
+  /**
+   * The id of the user, given for a link of a private item: the panel then
+   * offers what such a link has, and creates one when `link` has no id.
+   */
+  privateLinkUserId?: string;
 };
 
 export interface ToggleBlockProps {
@@ -115,6 +120,8 @@ export interface PasswordAccessBlockProps {
   isPasswordErrorShow: boolean;
   setIsPasswordErrorShow: (value: boolean) => void;
   onChange?: ChangeEventHandler<HTMLInputElement>;
+  /** The link cannot be made without a password: the switch is fixed. */
+  isToggleDisabled?: boolean;
 }
 
 export interface LimitTimeBlockProps {

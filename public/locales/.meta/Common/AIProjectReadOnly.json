@@ -1,0 +1,29 @@
+{
+  "key_path": "AIProjectReadOnly",
+  "content": "This agent is read-only for you: you can chat with it, but only agent managers can change its settings.",
+  "content_en_sha1_hash": "fcf0ee83231bcfb57f7758f264e5e083314a038c",
+  "created_at": "2026-12-01T16:58:27.988Z",
+  "updated_at": "2026-12-01T17:00:27.604Z",
+  "comment": {
+    "text": "Info toast shown when a user opens an AI agent's page as a Member without the right to change the agent: they can chat with it, but its settings (model, skill sets, knowledge bases) are changed only by Agent managers.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T17:00:27.604Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/AiProjects/AiProjectView.tsx",
+      "line_number": 138,
+      "context": "void store.openProjectById(roomId).then((project) => {\n if (!cancelled) setReadRoomId(roomId);\n if (cancelled || !project) return;\n // A member who may not change the agent sees its settings without the\n // means to change them; the toast says why, once per opening.\n if (!getAgentRights(project).edit) toastr.info(t(\"Common:AIProjectReadOnly\"));\n const { profile, instructionsRooms, knowledgeRooms } = project.aiProject;\n aiChatStore.openProject({\n profileId: profile?.id ?? null,\n profileName: profile?.name ?? null,\n instructionsRooms: toChatRooms(instructionsRooms),",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

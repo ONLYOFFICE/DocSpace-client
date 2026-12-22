@@ -47,6 +47,7 @@ import {
   Base,
   Dark,
   type TColorScheme,
+  type TTheme,
 } from "@onlyoffice/apps-ui-kit/providers/theme";
 import { ThemeKeys } from "@onlyoffice/apps-ui-kit/enums";
 import { getCookie, setCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
@@ -145,6 +146,8 @@ class SettingsStore {
 
   theme = themes[initialTheme];
 
+  themePaint: ((theme: TTheme) => TTheme) | null = null;
+
   trustedDomains: string[] = [];
 
   trustedDomainsType = 0;
@@ -200,14 +203,15 @@ class SettingsStore {
     uploadDomain: "",
   };
 
+  // The mobile app a document can be handed to; the editor offers it only when
+  // all three fields are set.
+  deepLink: Nullable<TSettings["deepLink"]> = null;
+
   logoUrl: Nullable<ILogo> = null;
 
   isDesktopClient = isDesktopEditors;
 
   isDesktopClientInit = false;
-
-  // isDesktopEncryption: desktopEncryption;
-  isEncryptionSupport = false;
 
   legacyEncryptionKeys: { [key: string]: string | boolean } = {};
 
@@ -290,7 +294,11 @@ class SettingsStore {
 
   enablePlugins = false;
 
-  pluginOptions = { upload: false, delete: false };
+  pluginOptions = {
+    upload: false,
+    delete: false,
+    personal: false,
+  };
 
   domainValidator: TDomainValidator | null = null;
 
@@ -374,6 +382,13 @@ class SettingsStore {
 
   aiConfig: Nullable<TAIConfig> = null;
 
+  /**
+   * Whether AI is set up on the portal, as the AI chat decides it: a chat
+   * profile exists (standalone) or the AI service is on (SaaS). `null` while
+   * it is not known yet; set by the client from inside the AI providers.
+   */
+  aiReady: Nullable<boolean> = null;
+
   /** Comes from the settings response, so a missed socket event is recovered. */
   walletLowBalance = false;
 
@@ -384,7 +399,7 @@ class SettingsStore {
   externalDbEnabled: boolean = false;
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, { themePaint: false });
 
     this.wsExternalDbSettings();
   }
@@ -488,6 +503,12 @@ class SettingsStore {
 
   get licenseAgreementsUrl() {
     return this.externalResources?.common?.entries.license;
+  }
+
+  // The sign-up page links the same two entries: `license` as the terms,
+  // `legalterms` as the privacy statement.
+  get privacyPolicyUrl() {
+    return this.externalResources?.common?.entries.legalterms;
   }
 
   get ldapSettingsUrl() {
@@ -984,11 +1005,20 @@ class SettingsStore {
       : this.helpCenterDomain;
   }
 
-  get docspaceManagingRoomsHelpUrl() {
-    return this.helpCenterDomain &&
-      this.helpCenterEntries?.docspacemanagingrooms
-      ? `${this.helpCenterDomain}${this.helpCenterEntries.docspacemanagingrooms}`
+  get customFilterHelpUrl() {
+    return this.helpCenterDomain && this.helpCenterEntries?.customfilter
+      ? `${this.helpCenterDomain}${this.helpCenterEntries.customfilter}`
       : this.helpCenterDomain;
+  }
+
+  /**
+   * Help article about private rooms. Empty until the resources carry the
+   * entry: the bare help-center domain explains nothing about them.
+   */
+  get privateRoomsHelpUrl() {
+    return this.helpCenterDomain && this.helpCenterEntries?.privaterooms
+      ? `${this.helpCenterDomain}${this.helpCenterEntries.privaterooms}`
+      : undefined;
   }
 
   get templateGalleryAvailable() {
@@ -1127,6 +1157,7 @@ class SettingsStore {
       this.pluginOptions = {
         upload: origSettings.plugins.upload,
         delete: origSettings.plugins.delete,
+        personal: !!origSettings.plugins.personal,
       };
     }
 
@@ -1170,6 +1201,13 @@ class SettingsStore {
     return this.tenantStatus === TenantStatus.PortalDeactivate;
   }
 
+  // A portal blocked by the retention policy refuses every API request but
+  // settings, the confirm-link check and its own unblocking, and nobody can
+  // sign in to it, so the client treats it like a deactivated one.
+  get isPortalBlocked() {
+    return this.tenantStatus === TenantStatus.PortalBlocked;
+  }
+
   get isPortalRestoring() {
     return this.tenantStatus === TenantStatus.PortalRestore;
   }
@@ -1180,7 +1218,7 @@ class SettingsStore {
     try {
       await Promise.all([this.getPortalSettings(), this.getAppearanceTheme()]);
 
-      if (!this.isPortalDeactivate) {
+      if (!this.isPortalDeactivate && !this.isPortalBlocked) {
         await this.getBuildVersionInfo();
       }
     } catch (error) {
@@ -1246,15 +1284,6 @@ class SettingsStore {
       if (axios.isCancel(e)) return;
       throw e;
     }
-  };
-
-  setIsEncryptionSupport = (isEncryptionSupport: boolean) => {
-    this.isEncryptionSupport = isEncryptionSupport;
-  };
-
-  getIsEncryptionSupport = async () => {
-    const isEncryptionSupport = await api.files.getIsEncryptionSupport();
-    this.setIsEncryptionSupport(isEncryptionSupport);
   };
 
   updateLegacyEncryptionKeys = (encryptionKeys: {
@@ -1550,7 +1579,14 @@ class SettingsStore {
         theme = getSystemTheme();
     }
 
-    this.theme = themes[theme];
+    this.theme = this.themePaint
+      ? this.themePaint(themes[theme])
+      : themes[theme];
+  };
+
+  setThemePaint = (paint: ((theme: TTheme) => TTheme) | null) => {
+    this.themePaint = paint;
+    this.setTheme(this.theme.isBase ? ThemeKeys.BaseStr : ThemeKeys.DarkStr);
   };
 
   setMailDomainSettings = async (data: TMailDomainSettings) => {
@@ -1761,6 +1797,10 @@ class SettingsStore {
   // starting value, and the one state a non-null setter could not restore.
   setAIConfig = (config: Nullable<TAIConfig>) => {
     this.aiConfig = config;
+  };
+
+  setAiReady = (aiReady: Nullable<boolean>) => {
+    this.aiReady = aiReady;
   };
 
   setInterfaceDirection = (direction: string) => {

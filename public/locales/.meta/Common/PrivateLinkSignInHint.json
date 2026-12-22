@@ -1,0 +1,35 @@
+{
+  "key_path": "PrivateLinkSignInHint",
+  "content": "Sign in, then open the link again.",
+  "content_en_sha1_hash": "ef9c93971c63bd5ee17eaeb95bd422f1d86a2f2c",
+  "created_at": "2026-11-30T11:30:05.000Z",
+  "updated_at": "2026-12-07T07:47:33.790Z",
+  "comment": {
+    "text": "Text under the heading 'This link is for ... users only' on the page of an external link of a private room, above the Sign in button. Tells the visitor to sign in and open the link again. One full sentence with a period.",
+    "is_auto": true,
+    "updated_at": "2026-11-30T11:30:05.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PrivateLink/index.tsx",
+      "line_number": 169,
+      "context": "kind: \"message\",\n signIn: true,\n header: t(\"Common:PrivateLinkSignInHeader\", {\n productName: getBrandName(\"ProductName\"),\n }),\n body: t(\"Common:PrivateLinkSignInHint\"),\n });\n break;\n default:\n setView({\n kind: \"message\",",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PrivateLink/index.tsx",
+      "line_number": 169,
+      "context": "kind: \"message\",\n signIn: true,\n header: t(\"Common:PrivateLinkSignInHeader\", {\n productName: getBrandName(\"ProductName\"),\n }),\n body: t(\"Common:PrivateLinkSignInHint\"),\n });\n break;\n default:\n setView({\n kind: \"message\",",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

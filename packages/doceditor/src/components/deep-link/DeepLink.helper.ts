@@ -132,7 +132,8 @@ export const getDeepLink = (
       parentId: file?.rootFolderId,
       rootFolderType: file?.rootFolderType,
     },
-    originalUrl,
+    // Spec: private-rooms/editor-integration, "The address handed to the mobile app carries no part after the hash sign"
+    originalUrl: originalUrl?.split("#")[0],
   };
   const stringifyData = JSON.stringify(jsonData);
   const deepLinkData = bytesToBase64(

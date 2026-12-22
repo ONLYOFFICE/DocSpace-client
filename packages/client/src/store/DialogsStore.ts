@@ -47,9 +47,15 @@ import type { RefObject } from "react";
 import TrashIconSvgUrl from "PUBLIC_DIR/images/delete.react.svg?url";
 import PenSvgUrl from "PUBLIC_DIR/images/pencil.react.svg?url";
 import UploadSvgUrl from "PUBLIC_DIR/images/actions.upload.react.svg?url";
-import { ROOM_ACTION_KEYS } from "@docspace/shared/constants";
+import { CategoryType, ROOM_ACTION_KEYS } from "@docspace/shared/constants";
+import RoomsFilter from "@docspace/shared/api/rooms/filter";
+import {
+  getRoomsRequestScope,
+  withRoomsRequestScope,
+} from "@docspace/shared/utils/rooms";
 
 import {
+  getRooms,
   getRoomCovers,
   setRoomCover,
   removeLogoFromRoom,
@@ -84,6 +90,9 @@ import type {
   IUpdateRoomGroup,
 } from "SRC_DIR/components/dialogs/EditRoomGroupsDialog/EditRoomGroupsDialog.types";
 import type { TConflictResolveDialogData } from "SRC_DIR/components/dialogs/ConflictResolveDialog/ConflictResolveDialog.types";
+import type { TMetadataAIPanelData } from "SRC_DIR/components/panels/MetadataAIPanel/types";
+import type { TRemoveUserReason } from "SRC_DIR/components/dialogs/RemoveUserConfirmationDialog/RemoveUserConfirmationDialog.types";
+import type { TEncryptedTransferConfirm } from "./filesActionsStore/copyMove.helpers";
 import type { TModel } from "@onlyoffice/apps-ui-kit/components/room-icon";
 
 import type InfoPanelStore from "./InfoPanelStore";
@@ -94,7 +103,21 @@ import type VersionHistoryStore from "./VersionHistoryStore";
 type TFilesStore = {
   hasSelection: boolean;
   hasBufferSelection: boolean;
+  isPrivateRoomsSectionAvailable: boolean;
   setSelected: (selected: "none") => void;
+};
+
+export type TAiChatPageRequest = {
+  page: "chat" | "history";
+  afterLocationKey: Nullable<string>;
+  /** The conversation to show on the chat page; a fresh or the open one without. */
+  threadId?: string;
+};
+
+/** A conversation as the sidebar's Recent lists it. */
+export type TAiChatRecentThread = {
+  id: string;
+  title: string;
 };
 
 type TConnectItem = Partial<Omit<ThirdPartyAccountType, "provider_id">> & {
@@ -141,6 +164,13 @@ type TInvitePanelOptions = {
   roomId?: number | string;
 };
 
+/**
+ * Which plan limit the quota warning tells about. `aiAgents` refuses a new AI
+ * section room (the limit is used up, or the server answered 402);
+ * `aiAgentsAlmost` follows a created one while the limit is almost used up.
+ */
+export type TQuotaWarningKind = "rooms" | "aiAgents" | "aiAgentsAlmost";
+
 type TEditRoomDialogProps = {
   visible: boolean;
   item: unknown;
@@ -155,21 +185,6 @@ type TCreateRoomDialogProps = {
   startRoomType?: RoomsType;
   isFormsCreate?: boolean;
   item?: unknown;
-};
-
-type TCreateAgentDialogProps = {
-  title?: string;
-  visible: boolean;
-  onClose: Nullable<VoidFunction>;
-  item?: unknown;
-  context?: string;
-};
-
-type TEditAgentDialogProps = {
-  visible: boolean;
-  item: unknown;
-  onClose: Nullable<VoidFunction>;
-  context?: string;
 };
 
 type TCreatePDFFormFileProps = {
@@ -247,15 +262,36 @@ class DialogsStore {
 
   selectFileFormRoomDialogVisible = false;
 
+  selectFileKnowledgeRoomDialogVisible = false;
+
+  /** The skill file the "Edit skill" dialog is open on. */
+  editSkillFile: Nullable<TFile> = null;
+
+  /** The skill set the skill dialog creates a skill in: "New skill". */
+  newSkillFolderId: Nullable<number | string> = null;
+
+  /** The dialog only shows the skill's instructions: "View instructions". */
+  editSkillReadOnly = false;
+
+  /**
+   * A Markdown file a skill set refused to take by copy or move, and that
+   * set: the skill dialog opens on the file's text, to create the skill there.
+   */
+  fixSkillFile: Nullable<{ file: TFile; folderId: number | string }> = null;
+
   convertPasswordDialogVisible = false;
 
   inviteQuotaWarningDialogVisible = false;
+
+  quotaWarningDialogKind: TQuotaWarningKind = "rooms";
 
   changeQuotaDialogVisible = false;
 
   moveToPublicRoomVisible = false;
 
   moveToPublicRoomData: unknown = null;
+
+  encryptedTransferConfirm: TEncryptedTransferConfirm | null = null;
 
   backupToPublicRoomVisible = false;
 
@@ -322,8 +358,6 @@ class DialogsStore {
 
   createRoomDialogVisible = false;
 
-  createAgentDialogVisible = false;
-
   createRoomConfirmDialogVisible = false;
 
   editLinkPanelIsVisible = false;
@@ -332,6 +366,8 @@ class DialogsStore {
     visible: false,
     item: null,
   };
+
+  metadataAIPanelData: TMetadataAIPanelData = { visible: false };
 
   submitToGalleryDialogVisible = false;
 
@@ -361,6 +397,12 @@ class DialogsStore {
 
   createRoomTemplateDialogVisible = false;
 
+  // The room a knowledge base is being made from, while its dialog is open.
+  createKnowledgeBaseFromRoomDialog: {
+    visible: boolean;
+    room: Nullable<TRoom>;
+  } = { visible: false, room: null };
+
   templateAccessSettingsVisible = false;
 
   templateEventVisible = false;
@@ -386,6 +428,10 @@ class DialogsStore {
   declare isNewRoomByCurrentUser?: boolean;
 
   declare isNewUserByCurrentUser?: boolean;
+
+  // The same for an AI section room (agent, skill set, knowledge base),
+  // which counts against the `aiagent` plan limit, not the rooms one.
+  declare isNewAIAgentByCurrentUser?: boolean;
 
   covers: Nullable<ICover[]> = null;
 
@@ -414,18 +460,6 @@ class DialogsStore {
     onClose: null,
   };
 
-  createAgentDialogProps: TCreateAgentDialogProps = {
-    title: "",
-    visible: false,
-    onClose: null,
-  };
-
-  editAgentDialogProps: TEditAgentDialogProps = {
-    visible: false,
-    item: null,
-    onClose: null,
-  };
-
   createPDFFormFileProps: TCreatePDFFormFileProps = {
     visible: false,
     file: null,
@@ -444,6 +478,32 @@ class DialogsStore {
   // folder's own button is that action by definition — the fields the
   // predicate reads may not survive the `getFileInfo` it goes through.
   askAIAnalyze = false;
+
+  // The AI section's sidebar entries that are the chat itself (AI Chat,
+  // Recent) open it fullscreen on one of its pages. Switching the page needs
+  // the chat library's router, which only exists inside the ai-chat
+  // providers, so the sidebar records the request and AiChatPageBridge
+  // performs it. `afterLocationKey` is the location the click left when it
+  // also navigated: the request waits until that navigation has landed, so
+  // what closes the chat on the way (leaving an AI project, a section change
+  // on a phone) cannot close it again behind the opening.
+  aiChatPageRequest: Nullable<TAiChatPageRequest> = null;
+
+  // The latest conversations and the one the chat shows, mirrored out of the
+  // chat library's stores by AiChatPageBridge for the sidebar's Recent.
+  aiChatRecentThreads: TAiChatRecentThread[] = [];
+
+  // There are conversations past those: Recent offers Show more.
+  aiChatHasMoreThreads = false;
+
+  aiChatActiveThreadId = "";
+
+  // The last conversation whose files may have changed, and a counter that
+  // moves on every such change. The server announces no new artifact or
+  // attachment over the socket, so the chat's round events (Shell's
+  // callbacks to the chat) stand in for one; the Info panel's Content tab
+  // reads its lists again when the counter moves for its conversation.
+  aiChatThreadFilesChange = { threadId: "", seq: 0 };
 
   newFilesPanelFolderId: Nullable<number | string> = null;
 
@@ -468,11 +528,11 @@ class DialogsStore {
   removeUserConfirmation: {
     visible: boolean;
     callback: Nullable<() => Promise<void>> | undefined;
-    isEncryptedRoom: boolean;
+    reason: TRemoveUserReason;
   } = {
     visible: false,
     callback: null,
-    isEncryptedRoom: false,
+    reason: "formFilling",
   };
 
   isShareFormData: {
@@ -493,8 +553,6 @@ class DialogsStore {
 
   socialAuthWelcomeDialogVisible = false;
 
-  selectFileAiKnowledgeDialogVisible = false;
-
   connectAccountDialogVisible = false;
 
   disconnectAccountDialogVisible = false;
@@ -510,10 +568,6 @@ class DialogsStore {
   addRoomToGroupId: Nullable<string> = null;
 
   pauseSubmissionsDialogVisible = false;
-
-  askAIConnectDialogVisible = false;
-
-  askAIConnectDialogCallback: Nullable<(res: string) => void> = null;
 
   pauseSubmissionsDialogCallback: Nullable<(res: boolean) => void> = null;
 
@@ -583,6 +637,52 @@ class DialogsStore {
     return { file, analyze };
   };
 
+  requestAiChatPage = (
+    page: TAiChatPageRequest["page"],
+    afterLocationKey: Nullable<string> = null,
+    threadId?: string,
+  ) => {
+    this.aiChatPageRequest = { page, afterLocationKey, threadId };
+  };
+
+  setAiChatRecentThreads = (
+    threads: TAiChatRecentThread[],
+    hasMore = false,
+  ) => {
+    // The same conversations read again (another agent opened, the chat's
+    // list read anew) are not a new list: the sidebar would draw Recent again.
+    const shown = this.aiChatRecentThreads;
+    const isSame =
+      shown.length === threads.length &&
+      shown.every(
+        (thread, i) =>
+          thread.id === threads[i].id && thread.title === threads[i].title,
+      );
+    if (!isSame) this.aiChatRecentThreads = threads;
+    this.aiChatHasMoreThreads = hasMore;
+  };
+
+  setAiChatActiveThreadId = (threadId: string) => {
+    this.aiChatActiveThreadId = threadId;
+  };
+
+  notifyAiChatThreadFilesChanged = (threadId: string) => {
+    // A chat not sent yet has no files on the server.
+    if (!threadId) return;
+    this.aiChatThreadFilesChange = {
+      threadId,
+      seq: this.aiChatThreadFilesChange.seq + 1,
+    };
+  };
+
+  // Read-and-clear, as `consumeAskAIFile`: a double-invoked effect opens the
+  // chat once, and the same entry can be clicked twice in a row.
+  consumeAiChatPageRequest = () => {
+    const request = this.aiChatPageRequest;
+    this.aiChatPageRequest = null;
+    return request;
+  };
+
   setEditRoomDialogProps = (props: TEditRoomDialogProps) => {
     this.editRoomDialogProps = props;
   };
@@ -593,14 +693,6 @@ class DialogsStore {
 
   setCreateRoomDialogProps = (props: TCreateRoomDialogProps) => {
     this.createRoomDialogProps = props;
-  };
-
-  setCreateAgentDialogProps = (props: TCreateAgentDialogProps) => {
-    this.createAgentDialogProps = props;
-  };
-
-  setEditAgentDialogProps = (props: TEditAgentDialogProps) => {
-    this.editAgentDialogProps = props;
   };
 
   setInviteLanguage = (culture: { key: string; label: string }) => {
@@ -971,8 +1063,24 @@ class DialogsStore {
     this.selectFileFormRoomOpenRoot = openRoot;
   };
 
-  setSelectFileAiKnowledgeDialogVisible = (visible: boolean) => {
-    this.selectFileAiKnowledgeDialogVisible = visible;
+  /** The workspace picker that copies files into the current Knowledge room. */
+  setSelectFileKnowledgeRoomDialogVisible = (visible: boolean) => {
+    this.selectFileKnowledgeRoomDialogVisible = visible;
+  };
+
+  /** Opens the skill dialog empty, to create a skill in the skill set. */
+  setNewSkillFolderId = (folderId: Nullable<number | string>) => {
+    this.newSkillFolderId = folderId;
+  };
+
+  setEditSkillFile = (file: Nullable<TFile>, readOnly = false) => {
+    this.editSkillFile = file;
+    this.editSkillReadOnly = !!file && readOnly;
+  };
+
+  /** Opens the skill dialog on a file a skill set refused, to fix it into a skill of that set. */
+  setFixSkillFile = (file: Nullable<TFile>, folderId?: number | string) => {
+    this.fixSkillFile = file && folderId !== undefined ? { file, folderId } : null;
   };
 
   createMasterForm = async (
@@ -1056,8 +1164,20 @@ class DialogsStore {
       };
     });
 
-  setQuotaWarningDialogVisible = (inviteQuotaWarningDialogVisible: boolean) => {
+  /**
+   * Opens the plan-limit warning. `aiAgents` is the limit of the AI section
+   * rooms (agents, skill sets, knowledge bases), counted apart from the rooms.
+   */
+  setQuotaWarningDialogVisible = (
+    inviteQuotaWarningDialogVisible: boolean,
+    kind: TQuotaWarningKind = "rooms",
+  ) => {
     this.inviteQuotaWarningDialogVisible = inviteQuotaWarningDialogVisible;
+    if (inviteQuotaWarningDialogVisible) this.quotaWarningDialogKind = kind;
+  };
+
+  setIsNewAIAgentByCurrentUser = (value: boolean) => {
+    this.isNewAIAgentByCurrentUser = value;
   };
 
   setIsNewRoomByCurrentUser = (value: boolean) => {
@@ -1070,10 +1190,6 @@ class DialogsStore {
 
   setCreateRoomDialogVisible = (createRoomDialogVisible: boolean) => {
     this.createRoomDialogVisible = createRoomDialogVisible;
-  };
-
-  setCreateAgentDialogVisible = (value: boolean) => {
-    this.createAgentDialogVisible = value;
   };
 
   setCreateRoomConfirmDialogVisible = (
@@ -1122,9 +1238,19 @@ class DialogsStore {
     this.embeddingPanelData = embeddingPanelData;
   };
 
+  setMetadataAIPanelData = (metadataAIPanelData: TMetadataAIPanelData) => {
+    this.metadataAIPanelData = metadataAIPanelData;
+  };
+
   setMoveToPublicRoomVisible = (visible: boolean, data: unknown = null) => {
     this.moveToPublicRoomVisible = visible;
     this.moveToPublicRoomData = data;
+  };
+
+  setEncryptedTransferConfirm = (
+    encryptedTransferConfirm: TEncryptedTransferConfirm | null,
+  ) => {
+    this.encryptedTransferConfirm = encryptedTransferConfirm;
   };
 
   setBackupToPublicRoomVisible = (
@@ -1167,6 +1293,16 @@ class DialogsStore {
     this.fillPDFDialogData = {
       visible,
       data,
+    };
+  };
+
+  setCreateKnowledgeBaseFromRoomDialog = (
+    visible: boolean,
+    room: Nullable<TRoom> = null,
+  ) => {
+    this.createKnowledgeBaseFromRoomDialog = {
+      visible,
+      room: visible ? room : null,
     };
   };
 
@@ -1311,15 +1447,20 @@ class DialogsStore {
     };
   };
 
+  /**
+   * The reason picks the warning the dialog shows. `formFilling` is the
+   * default: the server refused a plain removal because the user takes part
+   * in form filling.
+   */
   setRemoveUserConfirmation = (
     visible: boolean,
     callback: Nullable<() => Promise<void>> = null,
-    isEncryptedRoom = false,
+    reason: TRemoveUserReason = "formFilling",
   ) => {
     this.removeUserConfirmation = {
       visible,
       callback,
-      isEncryptedRoom,
+      reason,
     };
   };
 
@@ -1398,6 +1539,29 @@ class DialogsStore {
     return response;
   };
 
+  /**
+   * The ids of the rooms the Private section lists, none while it is not
+   * available. Spec: private-rooms/sidebar-section, "Rooms section never
+   * lists private rooms"
+   */
+  getPrivateSectionRoomIds = async () => {
+    const ids: number[] = [];
+    if (!this.filesStore.isPrivateRoomsSectionAvailable) return ids;
+
+    const filter = withRoomsRequestScope(
+      RoomsFilter.getDefault(),
+      getRoomsRequestScope(CategoryType.PrivateRooms, undefined),
+    );
+    filter.pageCount = 100;
+
+    for (;;) {
+      const { folders, total } = await getRooms(filter);
+      ids.push(...folders.map((room) => room.id));
+      if (folders.length < filter.pageCount || ids.length >= total) return ids;
+      filter.page += 1;
+    }
+  };
+
   updateGroupIcon = async (groupId: string, icon: Nullable<string>) => {
     await updateGroupIcon(groupId, icon);
   };
@@ -1408,14 +1572,6 @@ class DialogsStore {
 
   deleteRoomGroup = async (groupId: string) => {
     await deleteRoomGroup(groupId);
-  };
-
-  setAskAIConnectDialogVisible = (
-    visible: boolean,
-    callback: Nullable<(res: string) => void> = null,
-  ) => {
-    this.askAIConnectDialogVisible = visible;
-    this.askAIConnectDialogCallback = callback;
   };
 
   setSyncDbForms = (data: {

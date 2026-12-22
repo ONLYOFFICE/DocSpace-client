@@ -1,0 +1,586 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import React from "react";
+import { observer } from "mobx-react";
+import { useTranslation } from "react-i18next";
+
+import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme";
+import { ModalDialog, ModalDialogType } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { ComboBox, type TOption } from "@onlyoffice/apps-ui-kit/components/combobox";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { AddButton } from "@onlyoffice/apps-ui-kit/components/add-button";
+import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
+import { RoomIcon } from "@onlyoffice/apps-ui-kit/components/room-icon";
+import type { TImage } from "@onlyoffice/apps-ui-kit/components/image-editor/ImageEditor.types";
+import { calculateRoomLogoParams } from "@onlyoffice/apps-ui-kit/utils";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { useStores } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
+import { isChatCapableProfile } from "@docspace/shared/api/ai/enums";
+import {
+  INSTRUCTIONS_ROOM_TYPE,
+  KNOWLEDGE_ROOM_TYPE,
+} from "@docspace/shared/api/ai/projects";
+import type {
+  TAiProject,
+  TAiProjectCover,
+  TAiProjectLogoUpload,
+  TAiProjectSource,
+} from "@docspace/shared/api/ai/projects";
+import { aiProjectToRoom } from "@docspace/shared/api/ai/projects";
+import { QuotaForm } from "@docspace/shared/components/quota-form";
+
+import CrossReactSvgUrl from "PUBLIC_DIR/images/icons/12/cross.react.svg?url";
+
+import InputParam from "SRC_DIR/components/CreateEditDialogParams/InputParam";
+import TagInput from "SRC_DIR/components/TagInput";
+import TagHandler from "SRC_DIR/helpers/TagHandler";
+import type { TRoomTagsParams } from "@docspace/shared/utils/rooms";
+import { createRandomTagId } from "@docspace/shared/utils/random";
+import { StyledParam } from "SRC_DIR/components/CreateEditDialogParams/StyledParam";
+import ChangeRoomOwner from "SRC_DIR/components/ChangeRoomOwner";
+import { ByokBadge } from "SRC_DIR/components/ByokBadge";
+import AvatarEditorDialog from "SRC_DIR/components/dialogs/AvatarEditorDialog";
+import type AiProjectsStore from "SRC_DIR/store/AiProjectsStore";
+import { errorMessage, isPaymentRequired } from "SRC_DIR/store/AiProjectsStore";
+import { useStore } from "SRC_DIR/store/useStore";
+
+import { coverLogo, uploadedLogo } from "../list/ProjectLogo";
+import { SourceRoomLogo } from "../project/RoomItem";
+import { hasByokProvider, isTagBeingTyped, savedProjectProfileId } from "../../utils";
+import AgentRoomsSelector, { type TAgentRoomType } from "./AgentRoomsSelector";
+import styles from "./CreateEditProjectDialog.module.scss";
+
+type CreateEditProjectDialogProps = {
+  store: AiProjectsStore;
+  /** Called with the project a successful create answered, e.g. to open it. */
+  onCreated?: (project: TAiProject) => void;
+};
+
+/** An uploaded picture and its crop, as the image editor holds them; no `uploadedFile` until one is chosen. */
+type TIcon = Omit<TImage, "uploadedFile"> & { uploadedFile?: File };
+
+const EMPTY_ICON: TIcon = { x: 0.5, y: 0.5, zoom: 1 };
+
+/** The crop of the picture in the units the server takes, read off the picture itself. */
+const logoCrop = (file: File, { x, y, zoom }: TIcon) =>
+  new Promise<Omit<TAiProjectLogoUpload, "tmpFile">>((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(calculateRoomLogoParams(img, x, y, zoom));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+
+type TRoomType = TAgentRoomType;
+
+const MAX_TITLE = 170;
+
+const profileLabel = (profile: { name: string }) =>
+  hasByokProvider(profile) ? (
+    <Text as="span" fontSize="inherit" fontWeight="inherit" className={styles.modelOption}>
+      <Text as="span" fontSize="inherit" fontWeight="inherit" truncate className={styles.modelName}>
+        {profile.name}
+      </Text>
+      <ByokBadge />
+    </Text>
+  ) : (
+    profile.name
+  );
+
+const ROOM_ICONS: Record<TRoomType, "instructionsRoom.svg" | "knowledgeRoom.svg"> = {
+  [INSTRUCTIONS_ROOM_TYPE]: "instructionsRoom.svg",
+  [KNOWLEDGE_ROOM_TYPE]: "knowledgeRoom.svg",
+};
+
+/**
+ * The create / edit aside of a project, as the mockups draw it: the logo
+ * with its colour next to the name, the owner row (edit only), the model
+ * with its note under the field, the rooms of each kind as tags with the
+ * "Add skill set" / "Add knowledge base" button and the hint below. The
+ * project's instructions and suggestions are not edited here: the form
+ * leaves them out of what it saves, so the server keeps what it has.
+ */
+const CreateEditProjectDialog = ({ store, onCreated }: CreateEditProjectDialogProps) => {
+  const { t } = useTranslation(["Common", "CreateEditRoomDialog"]);
+  const dialogsStore = useStore("dialogsStore");
+  const currentQuotaStore = useStore("currentQuotaStore");
+  const filesStore = useStore("filesStore");
+  const tagsStore = useStore("tagsStore");
+  const avatarEditorDialogStore = useStore("avatarEditorDialogStore");
+  const { avatarEditorDialogVisible } = avatarEditorDialogStore;
+  const { useProfilesStore } = useStores();
+  const profiles = useProfilesStore((s) => s.profiles);
+  const ensureProfiles = useProfilesStore((s) => s.ensureProfiles);
+  const defaultProfile = useProfilesStore((s) => s.defaultProfile);
+  const chatProfile = useProfilesStore((s) => s.chatProfile);
+  // The model an agent without one of its own runs on, as the server picks
+  // it (and the tiles name it): the portal's Chat model, else the Default slot.
+  const portalProfile = chatProfile ?? defaultProfile;
+  const profilesLoaded = useProfilesStore((s) => s.profilesLoaded);
+  // The chat starts knowing only its assigned profiles; the model combo
+  // box lists the whole catalogue.
+  React.useEffect(() => {
+    void ensureProfiles();
+  }, [ensureProfiles]);
+  const state = store.projectDialog;
+  const project = state?.mode === "edit" ? state.project : null;
+
+  const [title, setTitle] = React.useState(project?.title ?? "");
+  const [isValidTitle, setIsValidTitle] = React.useState(true);
+  // The logo colour, six hex digits without "#": the one of the project, or
+  // a random one for a new project, as the room dialog picks it.
+  const randomColor = React.useMemo(
+    () => globalColors.logoColors[Math.floor(Math.random() * globalColors.logoColors.length)].replace("#", ""),
+    [],
+  );
+  const [color, setColor] = React.useState<string>(project?.logo.color.replace("#", "") ?? randomColor);
+  const [coverIcon, setCoverIcon] = React.useState<TAiProjectCover | null>(project?.logo.cover ?? null);
+  // An uploaded picture, as the room dialog takes one: the file and its crop
+  // while the editor is open, the cropped preview once saved, and whether
+  // the project's stored picture was removed in this dialog.
+  const [icon, setIcon] = React.useState<TIcon>(EMPTY_ICON);
+  const [previewIcon, setPreviewIcon] = React.useState("");
+  const [imageRemoved, setImageRemoved] = React.useState(false);
+  const storedImage = !imageRemoved && project ? uploadedLogo(project.logo) : null;
+  const hasImage = !!previewIcon || !!storedImage;
+  // `null` until a model is picked: the portal's chat model is preselected.
+  const [profileId, setProfileId] = React.useState<string | null>(project?.aiProject.profile?.id ?? null);
+  const [instructions, setInstructions] = React.useState<TAiProjectSource[]>(project?.aiProject.instructionsRooms ?? []);
+  const [knowledge, setKnowledge] = React.useState<TAiProjectSource[]>(project?.aiProject.knowledgeRooms ?? []);
+  const [selector, setSelector] = React.useState<TRoomType | null>(null);
+  // The storage quota, as the room dialog offers it: only while the AI Chat
+  // quota setting is on, starting from its default for a new agent and from
+  // the agent's own quota for an edit (when the server sent it).
+  const isQuotaSet = !!currentQuotaStore.isDefaultAIAgentsQuotaSet;
+  const initialQuota = project
+    ? project.quotaLimit
+    : currentQuotaStore.defaultAIAgentsQuota;
+  const showQuota = isQuotaSet && initialQuota !== undefined;
+  // Only what the user typed: a field left alone keeps a new agent on the
+  // AI Chat default (the server stores a sent quota as a custom one), and an
+  // empty or zero field is no quota, as in the room dialog.
+  const [quota, setQuota] = React.useState<number | undefined>(undefined);
+  const [isSaving, setIsSaving] = React.useState(false);
+  // The tags, as the room dialog keeps them: the project's own, with the
+  // portal's tags fetched for the input's suggestions.
+  const [tags, setTags] = React.useState<TRoomTagsParams[]>(() =>
+    (project?.tags ?? []).map((name) => ({ id: createRandomTagId(), name })),
+  );
+  const [fetchedTags, setFetchedTags] = React.useState<string[]>([]);
+  React.useEffect(() => {
+    // The portal's tags feed the input's suggestions; anything but a list
+    // (a failed or odd answer) leaves the suggestions empty instead of
+    // breaking the form.
+    void tagsStore
+      .fetchTags()
+      .then((list) => setFetchedTags(Array.isArray(list) ? (list as string[]) : []));
+  }, [tagsStore]);
+  const tagHandler = new TagHandler(tags, setTags, fetchedTags);
+
+  const chatProfiles = React.useMemo(() => profiles.filter(isChatCapableProfile), [profiles]);
+
+  // "Customize cover" opens the shared cover dialog; what it picks lands in
+  // `dialogsStore.cover` (the colour and the id of a built-in icon, resolved
+  // against the covers the dialog loaded) and is taken over here. The cover
+  // is cleared when this dialog goes away, so the next room dialog starts clean.
+  const coverColor = dialogsStore.cover?.color;
+  const coverId = dialogsStore.cover?.cover;
+  const covers = dialogsStore.covers;
+  React.useEffect(() => {
+    if (!coverColor) return;
+    setColor(coverColor);
+    const picked = coverId ? covers?.find((item) => item.id === coverId) : undefined;
+    setCoverIcon(picked ? { id: picked.id, data: picked.data } : null);
+    // A cover takes the picture's place.
+    setPreviewIcon("");
+    setIcon(EMPTY_ICON);
+    setImageRemoved(true);
+  }, [coverColor, coverId, covers]);
+  React.useEffect(
+    () => () => {
+      dialogsStore.setCover();
+    },
+    [dialogsStore],
+  );
+
+  // The picture is chosen through the icon's hidden file input; the editor
+  // store sizes it down and opens the crop dialog.
+  const onChangeFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const uploadedFile = await avatarEditorDialogStore.uploadFile(t, e);
+    setIcon((prev) => ({ ...prev, uploadedFile }));
+  };
+  const onChangeIcon = (next: TImage) =>
+    setIcon({ ...next, uploadedFile: next.uploadedFile instanceof File ? next.uploadedFile : undefined });
+  const onSaveAvatar = (_image: TImage, preview: string) => {
+    avatarEditorDialogStore.setAvatarEditorDialogVisible(false);
+    // The picture takes the cover's place.
+    dialogsStore.setCover();
+    setCoverIcon(null);
+    setImageRemoved(false);
+    if (preview) setPreviewIcon(preview);
+  };
+  const onCloseAvatarEditor = () => {
+    avatarEditorDialogStore.setAvatarEditorDialogVisible(false);
+    avatarEditorDialogStore.clearUploadedFile();
+    setIcon(EMPTY_ICON);
+  };
+  const onDeleteImage = () => {
+    avatarEditorDialogStore.clearUploadedFile();
+    setIcon(EMPTY_ICON);
+    setPreviewIcon("");
+    setImageRemoved(true);
+  };
+  // Upload a picture, then delete it or customize the cover, as a room's menu goes.
+  const logoModel = dialogsStore.getLogoCoverModel(t, hasImage, () => onDeleteImage);
+  // A camera until something is typed, a cover is chosen or a picture is
+  // uploaded, like a new room.
+  const isEmptyIcon = !project && !title && !dialogsStore.cover && !hasImage;
+
+  // The portal's chat model first, then every chat-capable profile, each by
+  // its name only. Whichever is picked is stored as the project's own model,
+  // the portal's included; a new project stores the one shown. An agent
+  // edited without a model of its own keeps none until one is picked.
+  const profileOptions = React.useMemo<TOption[]>(
+    () => [
+      ...(portalProfile ? [{ key: portalProfile.id, value: portalProfile.id, label: profileLabel(portalProfile) }] : []),
+      ...chatProfiles
+        .filter((profile) => profile.id !== portalProfile?.id)
+        .map((profile) => ({ key: profile.id, value: profile.id, label: profileLabel(profile) })),
+    ],
+    [chatProfiles, portalProfile],
+  );
+  const selectedProfileOption =
+    profileOptions.find((option) => option.key === profileId) ?? (profileOptions[0] as TOption);
+  // A stored model that is gone shows as the default, so the default is
+  // what gets saved; one not read yet is kept, and none at all stays none.
+  const savedProfileId = savedProjectProfileId(
+    profileId,
+    profileOptions.map((option) => String(option.key)),
+    selectedProfileOption ? String(selectedProfileOption.key) : undefined,
+    profilesLoaded,
+    !!project,
+  );
+
+  if (!state) return null;
+
+  const onSubmit = async () => {
+    const name = title.trim();
+    if (!name || name.length > MAX_TITLE) {
+      setIsValidTitle(false);
+      return;
+    }
+    setIsSaving(true);
+    try {
+      // A picture that was cropped in this dialog goes up first, as a room's
+      // does: the resized file to `files/logos`, then its temporary name and
+      // the crop with the project.
+      const { uploadedFile } = icon;
+      const image = uploadedFile
+        ? await (async (): Promise<TAiProjectLogoUpload> => {
+            const [crop, uploaded] = await Promise.all([
+              logoCrop(uploadedFile, icon),
+              avatarEditorDialogStore.getUploadedLogoData(),
+            ]);
+            return { tmpFile: uploaded.responseData.data, ...crop };
+          })()
+        : undefined;
+      const data = {
+        title: name,
+        tags: tags.map((tag) => tag.name),
+        // The cover goes as a room's does (CreateEditRoomStore): the id of
+        // the built-in icon or "" for the initials, and the colour.
+        logo: { color: `#${color}`, cover: coverIcon?.id ?? "", image },
+        // Sent only when the user set one that differs from the current quota.
+        ...(showQuota && quota && (!project || quota !== project.quotaLimit)
+          ? { quota }
+          : {}),
+        aiProject: {
+          profileId: savedProfileId,
+          instructionsRoomIds: instructions.map((r) => r.id),
+          knowledgeRoomIds: knowledge.map((r) => r.id),
+          rooms: [...instructions, ...knowledge],
+        },
+      };
+      if (project) {
+        // The stored picture goes when it was removed here and nothing replaced it.
+        const removeLogo = imageRemoved && !image && !!uploadedLogo(project.logo);
+        await store.updateProject(project.id, data, { removeLogo });
+        store.closeProjectDialog();
+      } else {
+        const created = await store.createProject(data);
+        toastr.success(t("Common:AIProjectCreated", { name: created.title }));
+        // As a new room arms the rooms warning: the AI agents limit may be
+        // almost used up (its count is read again, the socket does not send it).
+        dialogsStore.setIsNewAIAgentByCurrentUser(true);
+        void currentQuotaStore.fetchPortalQuota(true).catch(() => {});
+        store.closeProjectDialog();
+        // A new project opens, as a new room does.
+        onCreated?.(created);
+      }
+    } catch (e) {
+      if (isPaymentRequired(e)) {
+        // An unpaid portal or the plan's count of AI section rooms used up
+        // (`aiagent`): the warning says why and leads to the payments page;
+        // the form gives way to it.
+        store.closeProjectDialog();
+        // The count is read again first: the socket does not send it, and
+        // the dialog tells a used-up limit from an almost used-up one by it.
+        await currentQuotaStore.fetchPortalQuota(true).catch(() => {});
+        dialogsStore.setQuotaWarningDialogVisible(true, "aiAgents");
+      } else {
+        toastr.error(errorMessage(e));
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const onOwnerChange = () => {
+    if (!project) return;
+    filesStore.setBufferSelection(aiProjectToRoom(project) as never);
+    dialogsStore.setChangeRoomOwnerIsVisible(true);
+  };
+
+  const onRoomsSelected = (rooms: TAiProjectSource[]) => {
+    if (selector === null) return;
+    if (selector === INSTRUCTIONS_ROOM_TYPE) setInstructions(rooms);
+    else setKnowledge(rooms);
+    setSelector(null);
+  };
+
+  // The rooms of one kind, as the agent dialog lists its MCP servers: the
+  // add button opens the selector, each chosen room is a chip with the
+  // room's own logo and a cross, the hint sits under the row.
+  const roomsBlock = (
+    label: string,
+    addLabel: string,
+    hint: string,
+    rooms: TAiProjectSource[],
+    type: TRoomType,
+    setRooms: (rooms: TAiProjectSource[]) => void,
+  ) => (
+    <StyledParam className={styles.block}>
+      <Text fontSize="13px" lineHeight="20px" fontWeight={600} noSelect>
+        {label}
+      </Text>
+      <div className={styles.addRow}>
+        <AddButton
+          label={addLabel}
+          onClick={() => setSelector(type)}
+          isDisabled={isSaving}
+          testId={`ai-project-add-rooms-${type}`}
+        />
+      </div>
+      {rooms.length > 0 ? (
+        <div className={styles.roomList}>
+          {rooms.map((room) => (
+            <div className={styles.roomItem} key={room.id} data-testid="ai-project-room-item">
+              <SourceRoomLogo icon={ROOM_ICONS[type]} size="20px" />
+              <Text fontSize="12px" fontWeight={600} lineHeight="16px" noSelect truncate>
+                {room.title}
+              </Text>
+              <IconButton
+                iconName={CrossReactSvgUrl}
+                size={12}
+                title={t("Common:RemoveSource", { name: room.title })}
+                ariaLabel={t("Common:RemoveSource", { name: room.title })}
+                onClick={() => setRooms(rooms.filter((r) => r.id !== room.id))}
+                dataTestId="ai-project-remove-room"
+              />
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <Text className={styles.hint} fontSize="12px" lineHeight="16px" noSelect>
+        {hint}
+      </Text>
+    </StyledParam>
+  );
+
+  const selected = selector === INSTRUCTIONS_ROOM_TYPE ? instructions : knowledge;
+
+  return (
+    <ModalDialog
+        visible
+        displayType={ModalDialogType.aside}
+        withBodyScroll
+        withForm
+        onSubmit={(e) => {
+          e.preventDefault();
+          // Enter in the Tags field adds the typed tag instead.
+          if (isTagBeingTyped(e.currentTarget)) return;
+          void onSubmit();
+        }}
+        onClose={store.closeProjectDialog}
+        isCloseable={!isSaving}
+        containerVisible={selector !== null}
+        dataTestId="ai-project-dialog"
+      >
+        {selector !== null ? (
+          <ModalDialog.Container>
+            <AgentRoomsSelector
+              roomType={selector}
+              selected={selected}
+              onSubmit={onRoomsSelected}
+              onClose={() => setSelector(null)}
+            />
+          </ModalDialog.Container>
+        ) : null}
+        <ModalDialog.Header>
+          {project ? t("Common:EditAgent") : t("Common:CreateAgent")}
+        </ModalDialog.Header>
+        <ModalDialog.Body>
+          <div className={styles.body}>
+            <div className="logo-name-container">
+              <RoomIcon
+                title={title || project?.title || ""}
+                color={color}
+                size="64px"
+                radius="12px"
+                className="room-params-icon"
+                showDefault={!hasImage && !coverIcon}
+                logo={previewIcon || storedImage || (coverIcon ? coverLogo(coverIcon, color) : undefined)}
+                isEmptyIcon={isEmptyIcon}
+                withEditing={!isEmptyIcon}
+                model={logoModel}
+                onChangeFile={onChangeFile}
+                dataTestId="ai-project-logo"
+              />
+              <InputParam
+                id="ai-project-title"
+                title={`${t("Common:AgentName")}:`}
+                placeholder={t("Common:EnterName")}
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setIsValidTitle(true);
+                }}
+                isValidTitle={isValidTitle}
+                errorMessage={t("Common:RequiredField")}
+                isAutoFocussed
+                isDisabled={isSaving}
+                dataTestId="ai-project-title"
+              />
+            </div>
+            <TagInput
+              t={t}
+              title={t("Common:Tags")}
+              tagHandler={tagHandler}
+              setIsScrollLocked={() => {}}
+              isDisabled={isSaving}
+              dataTestId="ai-project-tags-input"
+            />
+            <div className={styles.block}>
+              <Text fontSize="13px" lineHeight="20px" fontWeight={600} noSelect>
+                {`${t("Common:AIAgentModel")}:`}
+              </Text>
+              <ComboBox
+                options={profileOptions}
+                selectedOption={selectedProfileOption}
+                onSelect={(option) => setProfileId(String(option.key))}
+                scaled
+                scaledOptions
+                dropDownMaxHeight={profileOptions.length > 7 ? 300 : undefined}
+                isDefaultMode
+                displaySelectedOption
+                isDisabled={isSaving}
+                dataTestId="ai-project-profile-combobox"
+              />
+              <Text className={styles.hint} fontSize="12px" lineHeight="16px" noSelect>
+                {t("Common:AIProjectModelHint")}
+              </Text>
+            </div>
+            {roomsBlock(t("Common:SkillSets"), t("Common:AddSkillSet"), t("Common:AIProjectInstructionsHint"), instructions, INSTRUCTIONS_ROOM_TYPE, setInstructions)}
+            {roomsBlock(t("Common:AIProjectKnowledgeRooms"), t("Common:AddKnowledgeBase"), t("Common:AIProjectKnowledgeHint"), knowledge, KNOWLEDGE_ROOM_TYPE, setKnowledge)}
+            {showQuota ? (
+              <QuotaForm
+                label={t("Common:StorageQuota")}
+                description={t("CreateEditRoomDialog:StorageDescriptionAgent")}
+                checkboxLabel={t("CreateEditRoomDialog:DisableRoomQuotaAgent")}
+                onSetQuotaBytesSize={(size: string) => setQuota(Number(size))}
+                initialSize={initialQuota}
+                isDisabled={isSaving}
+                isLoading={false}
+                isError={false}
+              />
+            ) : null}
+            {project?.createdBy ? (
+              <div className={styles.owner}>
+                <ChangeRoomOwner
+                  roomOwner={project.createdBy as never}
+                  canChangeOwner={project.security.ChangeOwner}
+                  onOwnerChange={onOwnerChange}
+                  label={t("Common:AgentOwner")}
+                />
+              </div>
+            ) : null}
+            {avatarEditorDialogVisible ? (
+              <AvatarEditorDialog
+                t={t}
+                isDisabled={isSaving}
+                image={icon}
+                setPreview={setPreviewIcon}
+                onChangeImage={onChangeIcon}
+                onClose={onCloseAvatarEditor}
+                onSave={onSaveAvatar}
+                onChangeFile={onChangeFile}
+                visible={!!icon.uploadedFile}
+                dataTestId="ai-project-avatar-editor"
+              />
+            ) : null}
+          </div>
+        </ModalDialog.Body>
+        <ModalDialog.Footer>
+          <Button
+            label={project ? t("Common:SaveButton") : t("Common:Create")}
+            size={ButtonSize.normal}
+            primary
+            scale
+            type="submit"
+            isLoading={isSaving}
+            testId="ai-project-submit"
+          />
+          <Button label={t("Common:CancelButton")} size={ButtonSize.normal} scale onClick={store.closeProjectDialog} isDisabled={isSaving} />
+        </ModalDialog.Footer>
+    </ModalDialog>
+  );
+};
+
+export default observer(CreateEditProjectDialog);

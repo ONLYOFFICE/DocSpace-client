@@ -41,10 +41,14 @@ import {
   createEncryptedFormData,
   estimateEncryptedUploadSize,
   isEncryptableRoomType,
+  makeOpaqueUploadName,
   prepareEncryptedUpload,
   prepareMultipleEncryptedUploads,
   shouldEncryptUpload,
+  EncryptedReimportError,
+  sniffDse3Upload,
 } from "../encrypted-upload";
+import { MAGIC_DSE3_FILE } from "../../encryption/types";
 import { encryptFile } from "../../encryption/file-keys";
 import { AES_KEY_SIZE_BYTES } from "../../encryption/types";
 
@@ -284,6 +288,36 @@ describe("encryptedUpload", () => {
       expect(vi.mocked(encryptFile)).toHaveBeenCalledWith(
         decoy,
         expect.objectContaining({ isForm: false }),
+      );
+    });
+  });
+
+  describe("sniffDse3Upload", () => {
+    it("File that is not a container", async () => {
+      await expect(sniffDse3Upload(new Blob(["plain text"]))).resolves.toBeNull();
+    });
+
+    it("Container with an unreadable header", async () => {
+      const damaged = new Blob([MAGIC_DSE3_FILE, new Uint8Array([9, 9, 9])]);
+
+      await expect(sniffDse3Upload(damaged)).rejects.toBeInstanceOf(
+        EncryptedReimportError,
+      );
+    });
+  });
+
+  describe("Encrypted file titles are validated", () => {
+    const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+
+    it("Opaque title", () => {
+      expect(makeOpaqueUploadName("Q3 Report.DOCX")).toMatch(
+        new RegExp(`^${UUID}\\.docx$`),
+      );
+    });
+
+    it("Opaque title without an extension", () => {
+      expect(makeOpaqueUploadName("Makefile")).toMatch(
+        new RegExp(`^${UUID}$`),
       );
     });
   });

@@ -48,6 +48,7 @@ import SpacesReactSvgUrl from "PUBLIC_DIR/images/spaces.react.svg?url";
 import LampReactSvgUrl from "PUBLIC_DIR/images/lamp.react.svg?url";
 import CatalogAccountsReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.accounts.react.svg?url";
 import AppsGridReactSvgUrl from "PUBLIC_DIR/images/icons/16/apps-grid.react.svg?url";
+import DotsHorizontalUrl from "PUBLIC_DIR/images/icons/16/dots-horizontal.react.svg?url";
 
 import type {
   ComponentType,
@@ -66,6 +67,7 @@ import axios from "axios";
 // unrelated copy whose queued commands nobody ever delivers.
 import { zendeskAPI } from "@onlyoffice/apps-ui-kit/components/article/zendesk/Zendesk.utils";
 import { CategoryType } from "@docspace/shared/constants";
+import { DeviceType } from "@docspace/shared/enums";
 import { getBrandName } from "@docspace/shared/constants/brands";
 
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
@@ -84,6 +86,10 @@ import {
   getPersistedString,
   setPersistedString,
 } from "./utils/persistence";
+import {
+  groupProfilePluginItems,
+  placeProfilePluginItems,
+} from "./utils/profileMenu";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { isDesktop, isTablet } from "@docspace/shared/utils";
 import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
@@ -92,7 +98,6 @@ import AccountsFilter from "@docspace/shared/api/people/filter";
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import TariffBar from "SRC_DIR/components/TariffBar";
 import { PEOPLE_ROUTE_WITH_FILTER } from "SRC_DIR/helpers/contacts";
-import { isAIAgents } from "SRC_DIR/helpers/plugins/utils";
 import type { IProfileMenuItemClient } from "SRC_DIR/helpers/plugins/types";
 import i18n from "SRC_DIR/i18n";
 
@@ -272,7 +277,17 @@ class ProfileActionsStore {
 
     this.selectedFolderStore.setSelectedFolder(null);
 
-    window.DocSpace.navigate(settingsUrl);
+    // On a phone the settings open on their section list: one section on
+    // screen hides that there are others. PortalSettingsSidebar reads the flag
+    // once the settings article is mounted, so the panel never shows the
+    // previous page's menu while the settings load.
+    const openArticle =
+      this.settingsStore.currentDeviceType === DeviceType.mobile;
+
+    window.DocSpace.navigate(
+      settingsUrl,
+      openArticle ? { state: { openArticle: true } } : undefined,
+    );
   };
 
   onAccountsClick = (
@@ -392,8 +407,14 @@ class ProfileActionsStore {
     this.setIsDebugDialogVisible(true);
   };
 
+  /**
+   * The profile menu model. More than two plugin items fold into a "More
+   * options" submenu; `foldPluginItems: false` keeps them all in the menu, for
+   * a renderer that shows no submenus (the phone header's profile panel).
+   */
   getActions = (
     t: TTranslationFn = i18n.t.bind(i18n) as TTranslationFn,
+    { foldPluginItems = true }: { foldPluginItems?: boolean } = {},
   ): ContextMenuModel[] => {
     const {
       enablePlugins,
@@ -567,7 +588,10 @@ class ProfileActionsStore {
             label: t("Common:Contacts"),
             onClick: (obj) =>
               this.onAccountsClick(PEOPLE_ROUTE_WITH_FILTER, obj),
-            url: PEOPLE_ROUTE_WITH_FILTER,
+            // The route constant has no leading slash; a relative href would
+            // resolve against the current page on middle-click or "Open link
+            // in new tab" (/rooms/shared/accounts/... -> 404).
+            url: `/${PEOPLE_ROUTE_WITH_FILTER}`,
             preventNewTab: true,
           }
         : null;
@@ -674,27 +698,50 @@ class ProfileActionsStore {
       });
     }
 
-    if (
-      !isAIAgents() &&
-      this.pluginStore.profileMenuItemsList &&
-      enablePlugins
-    ) {
-      actions.unshift(
-        ...this.pluginStore.profileMenuItemsList.map((option) => ({
-          key: option.key,
-          // The Omit<> cast is type-only: at runtime the spread still carries
-          // option.value.key which overwrites option.key, exactly as before
-          // (it silences TS2783 "key is specified more than once").
-          ...(option.value as Omit<IProfileMenuItemClient, "key">),
-        })),
-      );
-    }
+    const pluginActions: TProfileAction[] =
+      this.pluginStore.profileMenuItemsList && enablePlugins
+        ? this.pluginStore.profileMenuItemsList.map((option) => ({
+            key: option.key,
+            // The Omit<> cast is type-only: at runtime the spread still carries
+            // option.value.key which overwrites option.key, exactly as before
+            // (it silences TS2783 "key is specified more than once").
+            ...(option.value as Omit<IProfileMenuItemClient, "key">),
+          }))
+        : [];
+
+    const pluginBlock = groupProfilePluginItems(
+      pluginActions,
+      (items) => ({
+        key: "user-menu-plugins",
+        icon: DotsHorizontalUrl,
+        label: t("Common:MoreOptions"),
+        items,
+      }),
+      { maxInMenu: foldPluginItems ? 2 : Infinity },
+    );
 
     // the returned items carry extra DropDownItem-only fields
     // (additionalElement, isButton, isPortal) and `items` may be null, which
     // ContextMenuType does not model — the cast preserves the old JS contract
     // expected by ArticleProfileProps.getActions.
-    return actions.filter(Boolean) as ContextMenuModel[];
+    return placeProfilePluginItems(
+      actions.filter((action): action is TProfileAction => !!action),
+      pluginBlock,
+      [
+        { key: "separator-plugins", isSeparator: true },
+        { key: "separator-after-plugins", isSeparator: true },
+      ],
+      {
+        beforeKeys: [
+          "user-menu-live-chat",
+          "user-menu-support",
+          "user-menu-suggest-feature",
+          "user-menu-book-training",
+          "user-menu-about",
+        ],
+        endKey: "user-menu-logout",
+      },
+    ) as ContextMenuModel[];
   };
 
   checkUrlActions = () => {

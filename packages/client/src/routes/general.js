@@ -33,18 +33,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 
 import componentLoader from "@docspace/shared/utils/component-loader";
-import { isPrivateRoomsEnabled } from "@docspace/shared/utils/privateRooms";
 import { ViewComponent } from "SRC_DIR/pages/Home/View";
 import PrivateRouteWrapper from "SRC_DIR/components/PrivateRouteWrapper";
+import KeysManagementRoute from "SRC_DIR/components/KeysManagementRoute";
+import FormerAddressRedirect from "SRC_DIR/components/PrivateRoomsSectionRoute/FormerAddressRedirect";
+import { getProfileTabId } from "SRC_DIR/pages/Profile/Section/Body/profileTabs";
+import { Section } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginSectionRoute } from "SRC_DIR/helpers/plugins/navigation";
 
-// Keys management serves private rooms only, so its routes exist just for the
-// testers who opted in (see @docspace/shared/utils/privateRooms). The tables
-// below are built once per page load, so flipping the flag needs a reload.
-const withPrivateRooms = (routes) => (isPrivateRoomsEnabled() ? routes : []);
-
+// Every profile tab renders the same element tree, the encryption tab guard
+// included (unguarded for the other tabs): with one tab wrapped differently,
+// moving to it would mount the whole profile page again.
 export const profileClientRoutes = [
   {
     path: "profile",
@@ -58,7 +60,9 @@ export const profileClientRoutes = [
     path: "profile/login",
     element: (
       <PrivateRouteWrapper>
-        <ViewComponent />
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
       </PrivateRouteWrapper>
     ),
   },
@@ -66,7 +70,9 @@ export const profileClientRoutes = [
     path: "profile/notifications",
     element: (
       <PrivateRouteWrapper>
-        <ViewComponent />
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
       </PrivateRouteWrapper>
     ),
   },
@@ -74,25 +80,38 @@ export const profileClientRoutes = [
     path: "profile/file-management",
     element: (
       <PrivateRouteWrapper>
-        <ViewComponent />
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
       </PrivateRouteWrapper>
     ),
   },
-  ...withPrivateRooms([
-    {
-      path: "profile/keys-management",
-      element: (
-        <PrivateRouteWrapper>
+  {
+    path: "profile/keys-management",
+    element: (
+      <FormerAddressRedirect
+        from="/profile/keys-management"
+        to="/profile/encryption"
+      />
+    ),
+  },
+  {
+    path: "profile/encryption",
+    element: (
+      <PrivateRouteWrapper>
+        <KeysManagementRoute>
           <ViewComponent />
-        </PrivateRouteWrapper>
-      ),
-    },
-  ]),
+        </KeysManagementRoute>
+      </PrivateRouteWrapper>
+    ),
+  },
   {
     path: "profile/interface-theme",
     element: (
       <PrivateRouteWrapper>
-        <ViewComponent />
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
       </PrivateRouteWrapper>
     ),
   },
@@ -100,7 +119,19 @@ export const profileClientRoutes = [
     path: "profile/authorized-apps",
     element: (
       <PrivateRouteWrapper>
-        <ViewComponent />
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
+      </PrivateRouteWrapper>
+    ),
+  },
+  {
+    path: "profile/p/:key",
+    element: (
+      <PrivateRouteWrapper>
+        <KeysManagementRoute guarded={false}>
+          <ViewComponent />
+        </KeysManagementRoute>
       </PrivateRouteWrapper>
     ),
   },
@@ -236,6 +267,16 @@ export const generalClientRoutes = [
           ),
       },
       {
+        path: "javascript-sdk/media-viewer",
+        lazy: () =>
+          componentLoader(
+            () =>
+              import(
+                "SRC_DIR/pages/PortalSettings/categories/developer-tools/JavascriptSDK/presets/MediaViewer"
+              ),
+          ),
+      },
+      {
         path: "plugin-sdk",
         lazy: () =>
           import(
@@ -295,6 +336,11 @@ export const generalClientRoutes = [
                 "SRC_DIR/pages/PortalSettings/categories/developer-tools/OAuth/OAuthEditPage"
               ),
           ),
+      },
+      {
+        path: getPluginSectionRoute(Section.DeveloperTools),
+        lazy: () =>
+          componentLoader(() => import("SRC_DIR/components/PluginSection")),
       },
     ],
   },
@@ -407,6 +453,13 @@ export const generalClientRoutes = [
           ).then((m) => ({ Component: m.default })),
       },
       {
+        path: "invoices",
+        lazy: () =>
+          import(
+            "SRC_DIR/pages/PortalSettings/categories/payments/Billing/pages/InvoiceHistoryPage"
+          ).then((m) => ({ Component: m.default })),
+      },
+      {
         path: "usage",
         lazy: () =>
           import(
@@ -416,6 +469,28 @@ export const generalClientRoutes = [
     ],
   },
 ];
+
+// The profile page as one route component for every tab: the same type on
+// each tab keeps the page mounted while the user moves between them.
+let ProfilePage = null;
+
+const ProfileTab = () => {
+  const { pathname } = useLocation();
+  const Page = ProfilePage;
+
+  return (
+    <KeysManagementRoute guarded={getProfileTabId(pathname) === "encryption"}>
+      <Page />
+    </KeysManagementRoute>
+  );
+};
+
+const loadProfileTab = async () => {
+  const loaded = await componentLoader(() => import("SRC_DIR/pages/Profile"));
+  ProfilePage = loaded.Component;
+
+  return { ...loaded, Component: ProfileTab };
+};
 
 const generalRoutes = [
   {
@@ -433,29 +508,31 @@ const generalRoutes = [
       },
       {
         path: "login",
-        lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
+        lazy: loadProfileTab,
       },
       {
         path: "notifications",
-        lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
+        lazy: loadProfileTab,
       },
       {
         path: "file-management",
-        lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
+        lazy: loadProfileTab,
       },
-      ...withPrivateRooms([
-        {
-          path: "keys-management",
-          lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
-        },
-      ]),
+      {
+        path: "encryption",
+        lazy: loadProfileTab,
+      },
       {
         path: "interface-theme",
-        lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
+        lazy: loadProfileTab,
       },
       {
         path: "authorized-apps",
-        lazy: () => componentLoader(() => import("SRC_DIR/pages/Profile")),
+        lazy: loadProfileTab,
+      },
+      {
+        path: "p/:key",
+        lazy: loadProfileTab,
       },
     ],
   },

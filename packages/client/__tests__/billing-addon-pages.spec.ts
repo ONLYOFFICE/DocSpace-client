@@ -42,7 +42,8 @@ import {
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
@@ -58,7 +59,11 @@ import {
   walletServicesHandler,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const STORAGE_ROUTE = "/billing/addons/disk-storage";
 const BACKUP_ROUTE = "/billing/addons/backup";
@@ -880,7 +885,7 @@ test.describe("AI services page", () => {
     await page.goto(`${baseUrl}${AI_ROUTE}`);
 
     await expect(
-      page.getByText("Enable AI features", { exact: true }),
+      page.getByText("Enable AI agents & tools", { exact: true }),
     ).toBeVisible(FIRST_RENDER);
     await expect(aiToggle(page)).toHaveAttribute("aria-checked", "false");
     await expect(page.getByText("$1.50", { exact: true })).toBeVisible();
@@ -944,7 +949,7 @@ test.describe("AI services page", () => {
 
     await expect(
       page.getByText(
-        "Your credits are running low. Add more credits to avoid interruptions to AI features.",
+        "Your credits are running low. Add more credits to avoid interruptions to AI agents & tools.",
       ),
     ).toBeVisible(FIRST_RENDER);
     await expect(page.getByText("Available credits: $0.50")).toBeVisible();
@@ -1019,8 +1024,8 @@ test.describe("AI search page", () => {
     await expect(toggleSwitch(searchToggle(page))).toBeVisible(FIRST_RENDER);
     await toggleSwitch(searchToggle(page)).click();
 
-    await expect(page.getByText("Activate AI features")).toBeVisible();
-    await expect(page.getByText("AI Search requires AI features.")).toBeVisible();
+    await expect(page.getByText("Activate AI agents & tools")).toBeVisible();
+    await expect(page.getByText("AI Search requires AI agents & tools.")).toBeVisible();
     await expect(activateButton(page)).toHaveText("Activate");
     expect(changes).toHaveLength(0);
 
@@ -1555,5 +1560,94 @@ test.describe("Add-on pages with a transaction history", () => {
       "addon-pages",
       "docs-connect-transactions.png",
     ]);
+  });
+});
+
+test.describe("Disk storage page: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const trackPurchase = (page: Page) => {
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (
+        pathname.endsWith("/portal/payment/deposit") ||
+        pathname.endsWith("/portal/payment/updatewallet")
+      )
+        requests.push(`${request.method()} ${pathname.split("/").pop()}`);
+    });
+    return requests;
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "addon-pages", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest);
+    mockRequest.use(
+      ...walletServicesHandler(),
+      ...servicePageHandlers(),
+      balanceHandler(5),
+      storageSubscriptionTariff(() => 0),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up buys no storage and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+    const requests = trackPurchase(page);
+
+    await openStorage(page, baseUrl);
+    await chooseStoragePlan(page, "100");
+    await expect(storageOkButton(page)).toHaveText("Top up & Upgrade", FIRST_RENDER);
+
+    await storageOkButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(storageOkButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "storage-top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed buys no storage and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+    const requests = trackPurchase(page);
+
+    await openStorage(page, baseUrl);
+    await chooseStoragePlan(page, "100");
+    await expect(storageOkButton(page)).toHaveText("Top up & Upgrade", FIRST_RENDER);
+
+    await storageOkButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    expect(requests).toEqual(["POST deposit"]);
+    await expect(storageOkButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "storage-top-up-unconfirmed.png");
   });
 });

@@ -58,12 +58,6 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 vi.mock("@docspace/shared/services/encryption/identity", () => ({
   changePassphrase: vi.fn(),
 }));
-vi.mock("@docspace/shared/services/encryption/secret-storage", () => ({
-  SecretStorage: { lock: vi.fn() },
-}));
-vi.mock("@docspace/shared/services/encryption/active-key-preference", () => ({
-  getActiveKeyId: vi.fn(),
-}));
 vi.mock("@docspace/shared/api/privacy", () => ({
   updateEncryptionKeys: vi.fn(),
 }));
@@ -71,8 +65,6 @@ vi.mock("@docspace/shared/api/privacy", () => ({
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { InvalidPassphraseError } from "@docspace/shared/services/encryption/errors";
 import { changePassphrase } from "@docspace/shared/services/encryption/identity";
-import { SecretStorage } from "@docspace/shared/services/encryption/secret-storage";
-import { getActiveKeyId } from "@docspace/shared/services/encryption/active-key-preference";
 import { updateEncryptionKeys } from "@docspace/shared/api/privacy";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 
@@ -81,12 +73,19 @@ import {
   type RotatePassphraseFlow,
 } from "../useRotatePassphraseFlow";
 
+const lockAfterReseal = vi.fn();
+const onEnvelopeReplaced = vi.fn();
+
 let latest: RotatePassphraseFlow;
 const Harness = (deps: {
   userId: string | undefined;
   refreshKeysFromServer: () => Promise<void>;
 }) => {
-  latest = useRotatePassphraseFlow(deps);
+  latest = useRotatePassphraseFlow({
+    lockAfterReseal,
+    onEnvelopeReplaced,
+    ...deps,
+  });
   return <>{latest.modals}</>;
 };
 
@@ -134,7 +133,32 @@ describe("useRotatePassphraseFlow", () => {
     expect(captured.rotation).not.toBeNull();
   });
 
-  it("does NOT lock SecretStorage when the rotation fails", async () => {
+  it("Key list not read again after the change", async () => {
+    vi.mocked(changePassphrase).mockResolvedValueOnce({
+      publicKey: "pub-old",
+      privateKeyEnc: "enc-new",
+    });
+    vi.mocked(updateEncryptionKeys).mockResolvedValueOnce(undefined as never);
+    // The page's own refresh swallows a failed read, so it resolves here too.
+    const refreshKeysFromServer = vi.fn(async () => undefined);
+    render(<Harness userId="42" refreshKeysFromServer={refreshKeysFromServer} />);
+    act(() => latest.request(dummyKey));
+    await act(async () => {
+      await (
+        captured.rotation!.onSubmit as (a: string, b: string) => Promise<void>
+      )("old-pass", "new-pass");
+    });
+
+    expect(onEnvelopeReplaced).toHaveBeenCalledWith({
+      ...dummyKey,
+      privateKeyEnc: "enc-new",
+    });
+    expect(onEnvelopeReplaced.mock.invocationCallOrder[0]).toBeLessThan(
+      refreshKeysFromServer.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("does NOT lock the identity when the rotation fails", async () => {
     vi.mocked(changePassphrase).mockRejectedValueOnce(
       new Error("wrong passphrase"),
     );
@@ -145,11 +169,10 @@ describe("useRotatePassphraseFlow", () => {
         captured.rotation!.onSubmit as (a: string, b: string) => Promise<void>
       )("wrong-old", "new-pass");
     });
-    expect(SecretStorage.lock).not.toHaveBeenCalled();
+    expect(lockAfterReseal).not.toHaveBeenCalled();
   });
 
-  it("on success (rotating the ACTIVE key): uploads, locks, refreshes, toasts, then closes the dialog", async () => {
-    vi.mocked(getActiveKeyId).mockReturnValue(dummyKey.id);
+  it("on success: uploads, locks, refreshes, toasts, then closes the dialog", async () => {
     vi.mocked(changePassphrase).mockResolvedValueOnce({
       publicKey: "pub-new",
       privateKeyEnc: "enc-new",
@@ -159,7 +182,7 @@ describe("useRotatePassphraseFlow", () => {
     vi.mocked(updateEncryptionKeys).mockImplementationOnce((async () => {
       callOrder.push("api");
     }) as never);
-    vi.mocked(SecretStorage.lock).mockImplementationOnce(() => {
+    lockAfterReseal.mockImplementationOnce(() => {
       callOrder.push("lock");
     });
     const refresh = vi.fn().mockImplementation(async () => {
@@ -189,15 +212,18 @@ describe("useRotatePassphraseFlow", () => {
     expect(captured.rotation).toBeNull();
   });
 
-  it("rotating a NON-active key does not re-lock (active selection untouched)", async () => {
-    vi.mocked(getActiveKeyId).mockReturnValue("some-other-active-key");
+  it("Passphrase changed in another tab", async () => {
     vi.mocked(changePassphrase).mockResolvedValueOnce({
       publicKey: "pub-new",
       privateKeyEnc: "enc-new",
     });
-    const refresh = vi.fn().mockResolvedValue(undefined);
-
-    render(<Harness userId="42" refreshKeysFromServer={refresh} />);
+    vi.mocked(updateEncryptionKeys).mockResolvedValueOnce(undefined as never);
+    render(
+      <Harness
+        userId="42"
+        refreshKeysFromServer={vi.fn().mockResolvedValue(undefined)}
+      />,
+    );
     act(() => latest.request(dummyKey));
     await act(async () => {
       await (
@@ -205,8 +231,6 @@ describe("useRotatePassphraseFlow", () => {
       )("old", "new");
     });
 
-    expect(updateEncryptionKeys).toHaveBeenCalledTimes(1);
-    expect(SecretStorage.lock).not.toHaveBeenCalled();
-    expect(toastr.success).toHaveBeenCalledTimes(1);
+    expect(lockAfterReseal).toHaveBeenCalledTimes(1);
   });
 });

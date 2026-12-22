@@ -64,6 +64,7 @@ function safeStorage(): Storage | null {
   }
 }
 
+/** Called with the file whose name changed, or "" when every name did. */
 type CacheChangeListener = (fileId: string) => void;
 const listeners = new Set<CacheChangeListener>();
 
@@ -92,6 +93,22 @@ function notify(fileId: number | string): void {
       // a faulty listener must not break cache writes
     }
   }
+}
+
+// Files wrapped for a key the user no longer holds. Kept for the page only
+// and cleared with the names, so a lock or a reload makes them be read again.
+// Spec: private-rooms/file-operations, "A private room names the files wrapped for a key the user no longer holds"
+const replacedKeyFiles = new Set<string>();
+
+export function markReplacedKeyFile(fileId: number | string): void {
+  const id = String(fileId);
+  if (!fileId || replacedKeyFiles.has(id)) return;
+  replacedKeyFiles.add(id);
+  notify(id);
+}
+
+export function isReplacedKeyFile(fileId: number | string): boolean {
+  return replacedKeyFiles.has(String(fileId));
 }
 
 export function rememberEncryptedFilename(
@@ -153,9 +170,18 @@ export function forgetEncryptedFilename(fileId: number | string): void {
   }
 }
 
+/**
+ * Drops every cached name and tells the subscribers, so that names shown
+ * from the cache go back to the names as stored.
+ * Spec: private-rooms/key-management, "File names stay as stored while the key is locked"
+ */
 export function clearEncryptedFilenameCache(): void {
+  replacedKeyFiles.clear();
   const s = safeStorage();
-  if (!s) return;
+  if (!s) {
+    notify("");
+    return;
+  }
   try {
     const toRemove: string[] = [];
     for (let i = 0; i < s.length; i++) {
@@ -166,4 +192,5 @@ export function clearEncryptedFilenameCache(): void {
   } catch {
     /* ignore */
   }
+  notify("");
 }

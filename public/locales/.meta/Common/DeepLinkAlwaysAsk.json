@@ -1,0 +1,35 @@
+{
+  "key_path": "DeepLinkAlwaysAsk",
+  "content": "Always ask (select each time)",
+  "content_en_sha1_hash": "e20b114f0211565963fa630e1078cf7a49c9f769",
+  "created_at": "2026-12-01T10:21:58.634Z",
+  "updated_at": "2026-12-02T16:00:45.525Z",
+  "comment": {
+    "text": "Radio button option of the file opening setting (profile and admin Customization page): every time a user opens an office file in a mobile browser, a screen asks whether to open it in the browser or in the mobile app. The parenthesis explains the option.",
+    "is_auto": true,
+    "updated_at": "2026-12-01T10:23:40.161Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/common/Customization/configure-deep-link.tsx",
+      "line_number": 219,
+      "context": "orientation=\"vertical\"\n spacing=\"8px\"\n options={[\n {\n id: \"provide-a-choice\",\n label: t(\"Common:DeepLinkAlwaysAsk\"),\n value: DeepLinkType.Choice,\n dataTestId: \"deep_link_provide-a-choice\",\n },\n {\n id: \"by-web\",",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/DeepLinkSetting.tsx",
+      "line_number": 145,
+      "context": "fontWeight={400}\n dataTestId=\"profile_deep_link_radio-button\"\n options={[\n {\n id: \"profile-deep-link-choice\",\n label: t(\"Common:DeepLinkAlwaysAsk\"),\n value: DeepLinkType.Choice,\n dataTestId: \"profile_deep_link_choice\",\n },\n {\n id: \"profile-deep-link-web\",",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

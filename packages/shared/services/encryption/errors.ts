@@ -77,6 +77,15 @@ export class NoAccessError extends CryptoError {
   }
 }
 
+/** The user's wrap of a file names a key that is not in the user's key list. */
+// Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
+export class KeyReplacedError extends CryptoError {
+  constructor() {
+    super("File is wrapped for a key the user no longer holds", "KEY_REPLACED");
+    this.name = "KeyReplacedError";
+  }
+}
+
 export class InvalidFormatError extends CryptoError {
   constructor(detail?: string) {
     super(
@@ -114,6 +123,18 @@ export class AuthenticationError extends CryptoError {
   }
 }
 
+/**
+ * A peer key that could not be checked against its pin: the pin could not be
+ * read or stored, or the pin store could not be opened.
+ */
+// Spec: private-rooms/encryption-core, "A peer key that could not be checked is reported per operation"
+export class KeyCheckUnavailableError extends AuthenticationError {
+  constructor() {
+    super("peer key could not be checked");
+    this.name = "KeyCheckUnavailableError";
+  }
+}
+
 export class WebCryptoUnavailableError extends CryptoError {
   constructor() {
     super(
@@ -121,6 +142,22 @@ export class WebCryptoUnavailableError extends CryptoError {
       "NO_WEBCRYPTO",
     );
     this.name = "WebCryptoUnavailableError";
+  }
+}
+
+/** A file in a private room could not be created; nothing was encrypted. */
+export class EncryptedCreateError extends CryptoError {
+  constructor(
+    code: "UNSUPPORTED_EXTENSION" | "KEYS_UNAVAILABLE",
+    public readonly extension?: string,
+  ) {
+    super(
+      code === "UNSUPPORTED_EXTENSION"
+        ? `Creating "${extension}" files is not supported in private rooms`
+        : "Encryption keys are not available",
+      code,
+    );
+    this.name = "EncryptedCreateError";
   }
 }
 

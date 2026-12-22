@@ -56,7 +56,6 @@ import type {
   TShareSettings,
 } from "@docspace/shared/api/files/types";
 import type {
-  TAIRoomChatSettings,
   TRoomLifetime,
   TRoomSecurity,
   TWatermark,
@@ -99,6 +98,8 @@ export type TItem = {
   encrypted?: boolean;
   fileExst?: string;
   filesCount?: number;
+  /** How many agents use the skill set or the knowledge base. */
+  linkedProjectsCount?: number;
   fileStatus?: FileStatus;
   fileType?: FileType;
   folderId?: number;
@@ -137,7 +138,6 @@ export type TItem = {
   canShare?: boolean;
   canEdit?: boolean;
   roomType?: RoomsType;
-  rootRoomType?: RoomsType;
   isArchive?: boolean;
   tags?: string[];
   pinned?: boolean;
@@ -165,7 +165,6 @@ export type TItem = {
   formFillingStatus?: FileFillingFormStatus;
   customFilterEnabled?: boolean;
   customFilterEnabledBy?: string;
-  chatSettings?: TAIRoomChatSettings;
   location?: unknown;
   new?: number;
   isFolder?: boolean;
@@ -176,7 +175,7 @@ export type TItem = {
   isFavorite?: boolean;
   isTemplate?: boolean;
   isAvailable?: boolean;
-  vectorizationStatus?: VectorizationStatus;
+  vectorizationStatus?: VectorizationStatus | null;
   activeEditors?: Record<string, string>;
   editingBy?: Record<string, string>;
   fileEntryType?: number;
@@ -200,7 +199,6 @@ export type TItem = {
   href?: Nullable<string> | false;
   isThirdPartyFolder?: boolean | string;
   isEditing?: boolean;
-  isAIAgent?: boolean;
   thirdPartyIcon?: string;
   providerType?: RoomsProviderType;
   fileTypeName?: string;

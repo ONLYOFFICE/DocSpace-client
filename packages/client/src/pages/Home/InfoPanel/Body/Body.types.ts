@@ -40,7 +40,6 @@ import AvatarEditorDialogStore from "SRC_DIR/store/AvatarEditorDialogStore";
 import UsersStore from "SRC_DIR/store/contacts/UsersStore";
 import PluginStore from "SRC_DIR/store/PluginStore";
 import type TreeFoldersStore from "SRC_DIR/store/TreeFoldersStore";
-import type AiRoomStore from "SRC_DIR/store/AiRoomStore";
 
 export type BodyProps = {
   selection: InfoPanelStore["infoPanelSelection"];
@@ -49,19 +48,22 @@ export type BodyProps = {
   getIsFiles: InfoPanelStore["getIsFiles"];
   getIsRooms: InfoPanelStore["getIsRooms"];
   getIsForms: InfoPanelStore["getIsForms"];
-  getIsAIAgent: InfoPanelStore["getIsAIAgent"];
   getIsTrash: InfoPanelStore["getIsTrash"];
 
   enablePlugins: SettingsStore["enablePlugins"];
   isRecentFolder: TreeFoldersStore["isRecentFolder"];
-  selectedResultFileId?: AiRoomStore["selectedResultFileId"];
+  isPrivacyFolder: TreeFoldersStore["isPrivacyFolder"];
+  canManagePrivateLinks: boolean;
+  /** The id of the agent whose page (its chat) is open, or `null`. */
+  aiChatProjectId: number | null;
+  /** A template selected on the Agents list's Templates tab: shown instead of the selection. */
+  isAiTemplate?: boolean;
 
   infoPanelItemsList: PluginStore["infoPanelItemsList"];
 
   maxImageUploadSize: SettingsStore["maxImageUploadSize"];
 
   editRoomDialogProps: DialogsStore["editRoomDialogProps"];
-  editAgentDialogProps: DialogsStore["editAgentDialogProps"];
   createRoomDialogProps: DialogsStore["createRoomDialogProps"];
   templateEventVisible: DialogsStore["templateEventVisible"];
 

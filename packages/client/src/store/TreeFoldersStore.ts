@@ -35,8 +35,13 @@
 
 import { makeAutoObservable } from "mobx";
 import { getFoldersTree, getSubfolders } from "@docspace/shared/api/files";
+import {
+  toAiProject,
+  type TAiProject,
+  type TAiProjectRoomDto,
+} from "@docspace/shared/api/ai/projects";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
-import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { FolderType, RoomSearchArea, RoomsType } from "@docspace/shared/enums";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import SocketHelper, {
   SocketCommands,
@@ -59,7 +64,43 @@ export type TTreeFolder = TFolder & {
   files?: TFile[];
   folders?: TFolder[] | null;
   newItems?: number;
+  /** On the AI rooms root: the AI projects `@root` lists - up to five, the pinned ones first. */
+  aiHubRootProjects?: TFolder[];
 };
+
+/** An AI project as the sidebar lists it under Agents. */
+export type TAiHubRootProject = {
+  id: string;
+  name: string;
+  logo: TAiProject["logo"];
+  pinned: boolean;
+};
+
+/** How many AI projects `@root` lists in the AI rooms section at most. */
+const AI_HUB_ROOT_PROJECTS_COUNT = 5;
+
+/**
+ * How long a change of an AI project waits before the tree is read again
+ * for the sidebar's list. One change arrives more than once - from the
+ * action and over the socket - and a room's updates come in bursts, while
+ * `@root` is the most expensive listing there is: they are read as one.
+ */
+export const AI_HUB_ROOT_REFRESH_DELAY_MS = 300;
+
+// The pending read of each store, kept out of its observable state.
+const aiHubRootRefreshTimers = new WeakMap<
+  object,
+  ReturnType<typeof setTimeout>
+>();
+
+const toAiHubRootProject = (
+  project: Pick<TAiProject, "id" | "title" | "logo" | "pinned">,
+): TAiHubRootProject => ({
+  id: String(project.id),
+  name: project.title,
+  logo: project.logo,
+  pinned: !!project.pinned,
+});
 
 class TreeFoldersStore {
   selectedFolderStore: SelectedFolderStore;
@@ -75,6 +116,15 @@ class TreeFoldersStore {
   expandedPanelKeys: string[] | null = null;
 
   rootFoldersTitles: Partial<Record<FolderType, TTreeFolder>> = {};
+
+  /**
+   * The AI projects the sidebar lists under Agents: up to five of those the
+   * user created or was invited to, the pinned ones first, then the others,
+   * each group by the last change, newest first. The server picks and
+   * orders them: they are read with the tree, and read again when what
+   * happens to a project here or over the socket may change the pick.
+   */
+  aiHubRootProjects: TAiHubRootProject[] = [];
 
   isLoadingNodes = false;
 
@@ -101,9 +151,6 @@ class TreeFoldersStore {
 
     treeFolders.forEach((folder) => {
       switch (folder.rootFolderType) {
-        case FolderType.AIAgents:
-          folder.title = i18n.t("Common:AIAgents");
-          break;
         case FolderType.USER:
           folder.title = i18n.t("Common:Files");
           break;
@@ -125,6 +172,12 @@ class TreeFoldersStore {
         case FolderType.Recent:
           folder.title = i18n.t("Common:Recent");
           break;
+        case FolderType.AiHub:
+          folder.title = i18n.t("Common:AIChat");
+          break;
+        case FolderType.PrivateRooms:
+          folder.title = i18n.t("Common:Private");
+          break;
         default:
           break;
       }
@@ -132,8 +185,79 @@ class TreeFoldersStore {
 
     this.setRootFoldersTitles(treeFolders);
     this.setTreeFolders(treeFolders);
+    this.setAiHubRootProjects(
+      (
+        treeFolders.find((f) => f.rootFolderType === FolderType.AiHub)
+          ?.aiHubRootProjects ?? []
+      ).map((room) =>
+        toAiHubRootProject(toAiProject(room as unknown as TAiProjectRoomDto)),
+      ),
+    );
     this.listenTreeFolders(treeFolders);
     return treeFolders;
+  };
+
+  setAiHubRootProjects = (projects: TAiHubRootProject[]) => {
+    this.aiHubRootProjects = projects;
+  };
+
+  /** Reads the tree again for the sidebar's AI projects, once for a burst of changes. */
+  private refreshAiHubRootProjects = () => {
+    const pending = aiHubRootRefreshTimers.get(this);
+    if (pending) clearTimeout(pending);
+    aiHubRootRefreshTimers.set(
+      this,
+      setTimeout(() => {
+        aiHubRootRefreshTimers.delete(this);
+        // A read that fails keeps the list as it is.
+        this.fetchTreeFolders().catch(() => {});
+      }, AI_HUB_ROOT_REFRESH_DELAY_MS),
+    );
+  };
+
+  /**
+   * An AI project was created or changed. A listed one takes its new name
+   * and logo at once. Which projects are listed, and in what order, only the
+   * server tells, so the tree is read again when that may have changed: a
+   * listed project pinned or unpinned, a pinned one that is not listed, or
+   * another one while the list still has room for it - it is short of five,
+   * or holds a project that is not pinned. A list of five pinned projects
+   * takes no other in.
+   */
+  syncAiHubRootProject = (
+    project: Pick<TAiProject, "id" | "title" | "logo" | "pinned">,
+  ) => {
+    const id = String(project.id);
+    const pinned = !!project.pinned;
+    const listed = this.aiHubRootProjects.find((p) => p.id === id);
+
+    if (listed) {
+      this.aiHubRootProjects = this.aiHubRootProjects.map((p) =>
+        p.id === id ? toAiHubRootProject(project) : p,
+      );
+      if (listed.pinned !== pinned) this.refreshAiHubRootProjects();
+      return;
+    }
+
+    const hasRoom =
+      this.aiHubRootProjects.length < AI_HUB_ROOT_PROJECTS_COUNT ||
+      this.aiHubRootProjects.some((p) => !p.pinned);
+    if (pinned || hasRoom) this.refreshAiHubRootProjects();
+  };
+
+  /**
+   * A deleted or left AI project leaves the list. A full list may have left
+   * others out: the tree is read again for the one that takes its place.
+   */
+  removeAiHubRootProject = (id: string | number) => {
+    const projectId = String(id);
+    if (!this.aiHubRootProjects.some((p) => p.id === projectId)) return;
+    const wasFull =
+      this.aiHubRootProjects.length >= AI_HUB_ROOT_PROJECTS_COUNT;
+    this.aiHubRootProjects = this.aiHubRootProjects.filter(
+      (p) => p.id !== projectId,
+    );
+    if (wasFull) this.refreshAiHubRootProjects();
   };
 
   listenTreeFolders = (treeFolders: TTreeFolder[]) => {
@@ -293,12 +417,6 @@ class TreeFoldersStore {
     return this.treeFolders.find((x) => x.rootFolderType === FolderType.Recent);
   }
 
-  get aiAgentsFolder() {
-    return this.treeFolders.find(
-      (x) => x.rootFolderType === FolderType.AIAgents,
-    );
-  }
-
   get roomsFolder() {
     return this.treeFolders.find((x) => x.rootFolderType === FolderType.Rooms);
   }
@@ -312,6 +430,32 @@ class TreeFoldersStore {
   get templatesFolder() {
     return this.treeFolders.find(
       (x) => x.rootFolderType === FolderType.Templates,
+    );
+  }
+
+  /** The "AI rooms" root (`FolderType.AiHub`: Instructions rooms, Knowledge rooms, AI projects), when `@root` serves it. */
+  get aiHubFolder() {
+    return this.treeFolders.find((x) => x.rootFolderType === FolderType.AiHub);
+  }
+
+  /** The root of the Private section; the server lists it while the E2E rooms app is on. */
+  get privateRoomsFolder() {
+    return this.treeFolders.find(
+      (x) => x.rootFolderType === FolderType.PrivateRooms,
+    );
+  }
+
+  get privateRoomsFolderId() {
+    return this.privateRoomsFolder ? this.privateRoomsFolder.id : null;
+  }
+
+  /**
+   * The Private list is open. Only the root itself carries the type: a
+   * private room and everything in it report the Rooms root.
+   */
+  get isPrivateRoomsFolder() {
+    return (
+      this.selectedFolderStore.rootFolderType === FolderType.PrivateRooms
     );
   }
 
@@ -339,6 +483,10 @@ class TreeFoldersStore {
     return this.archiveFolder ? this.archiveFolder.id : null;
   }
 
+  get aiHubFolderId() {
+    return this.aiHubFolder ? this.aiHubFolder.id : null;
+  }
+
   get recycleBinFolderId() {
     return this.recycleBinFolder ? this.recycleBinFolder.id : null;
   }
@@ -349,10 +497,6 @@ class TreeFoldersStore {
 
   get recentFolderId() {
     return this.recentFolder ? this.recentFolder.id : null;
-  }
-
-  get aiAgentsFolderId() {
-    return this.aiAgentsFolder ? this.aiAgentsFolder.id : null;
   }
 
   get sharedWithMeFolderId() {
@@ -401,9 +545,6 @@ class TreeFoldersStore {
   }
 
   get isPrivacyFolder() {
-    if (this.selectedFolderStore.rootFolderType !== FolderType.Rooms) {
-      return false;
-    }
     if (this.selectedFolderStore.private === true) {
       return true;
     }
@@ -429,21 +570,28 @@ class TreeFoldersStore {
     return window.location.pathname.includes("/flows");
   }
 
+  /**
+   * The area the room groups of the open list belong to. The server keeps
+   * groups per section: Rooms, Forms and Private each have their own.
+   * Spec: private-rooms/sidebar-section, "Room groups in the section"
+   */
+  get roomGroupsArea() {
+    if (this.isFormsFolder) return RoomSearchArea.Forms;
+    if (this.isPrivateRoomsFolder) return RoomSearchArea.PrivateRooms;
+    return RoomSearchArea.Active;
+  }
+
+  /**
+   * The open folder is a list of rooms: the Rooms root, or the Private root,
+   * whose rooms stay under the Rooms root and are listed through their own
+   * section. The address tells the two lists apart.
+   */
   get isRoomsFolder() {
+    if (this.isPrivateRoomsFolder) return true;
+
     return (
       this.roomsFolder && this.selectedFolderStore.id === this.roomsFolder.id
     );
-  }
-
-  get isAIAgentsFolder() {
-    return (
-      this.aiAgentsFolder &&
-      this.selectedFolderStore.id === this.aiAgentsFolder.id
-    );
-  }
-
-  get isAIAgentsFolderRoot() {
-    return FolderType.AIAgents === this.selectedFolderStore.rootFolderType;
   }
 
   get isFormsFolderRoot() {
@@ -455,6 +603,32 @@ class TreeFoldersStore {
       FolderType.Forms === this.selectedFolderStore.rootFolderType &&
       this.selectedFolderStore.isRootFolder
     );
+  }
+
+  /** Anywhere under the "AI rooms" root: its list, a room or a folder inside one. */
+  get isAiHubFolderRoot() {
+    return FolderType.AiHub === this.selectedFolderStore.rootFolderType;
+  }
+
+  /** The "AI rooms" list itself (the root is the selected folder). */
+  get isAiHubFolder() {
+    return (
+      FolderType.AiHub === this.selectedFolderStore.rootFolderType &&
+      this.selectedFolderStore.isRootFolder
+    );
+  }
+
+  /**
+   * The "AI rooms" list: a rooms listing, as the Rooms and Forms roots are,
+   * for the Files stores' rooms branches.
+   */
+  get isAiSectionFolder() {
+    return this.isAiHubFolder;
+  }
+
+  /** An AI project room (type 12) is the selected folder: Home draws the project workspace. */
+  get isAiProjectRoomRoot() {
+    return this.selectedFolderStore.roomType === RoomsType.AiProjectRoom;
   }
 
   get isFormRoomRoot() {
@@ -491,7 +665,10 @@ class TreeFoldersStore {
   }
 
   get isRoomsFolderRoot() {
-    return FolderType.Rooms === this.selectedFolderStore.rootFolderType;
+    return (
+      FolderType.Rooms === this.selectedFolderStore.rootFolderType ||
+      this.isPrivateRoomsFolder
+    );
   }
 
   get isArchiveFolderRoot() {

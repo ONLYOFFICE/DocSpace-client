@@ -52,18 +52,9 @@ export type FooterProps = {
   onCloseAction: () => void;
 };
 
-export type InfoProps = {
-  t: TTranslation;
-  plugin: TPlugin;
-  withDelete: boolean;
-  withSeparator: boolean;
-};
-
 export type SettingsPluginDialogProps = {
-  plugin: TPlugin;
-  withDelete: boolean;
+  plugin?: TPlugin;
   settingsPluginDialogVisible: boolean;
   reactSettingsSaveButtonState: PluginStore["reactSettingsSaveButtonState"];
   onClose: () => void;
-  onDelete: () => void;
 };

@@ -75,6 +75,30 @@
   }
 }
 
+// Mobile AI chat: ui-kit's Section draws the open chat panel as a fixed
+// overlay over the whole viewport (#ChatPanelWrapper exists only while it is
+// open), which hid this bar with the logo and the menu. While the bar is on
+// the page, the panel starts below it and the bar is pinned to the top, so it
+// is there however far the page under the chat was scrolled. The stack stays
+// panel 227 < bar 228 < the mobile article's backdrop 229 and the article 230
+// (opened by the bar's burger) < dialogs 310.
+:global(body):has(.header) :global(#ChatPanelWrapper) {
+  @include mixins.mobile {
+    inset-block-start: var(--header-height);
+    height: auto;
+    z-index: 227;
+  }
+}
+
+:global(body):has(:global(#ChatPanelWrapper)) .header {
+  @include mixins.mobile {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 228;
+  }
+}
+
 .iconBox {
   display: none;
   align-items: center;

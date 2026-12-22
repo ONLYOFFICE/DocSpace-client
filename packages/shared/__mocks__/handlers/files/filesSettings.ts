@@ -39,7 +39,7 @@ import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
 export const PATH = "files/settings";
 
-const getFilesSettings = (): TFilesSettings => {
+export const getFilesSettings = (): TFilesSettings => {
   return {
     extsImagePreviewed: [
       ".svg",
@@ -187,25 +187,38 @@ const getFilesSettings = (): TFilesSettings => {
       ".xltx",
       ".xml",
     ],
+    // Mirrors FileUtilityConfiguration.ExtsWebEncrypt: the formats of
+    // onlyoffice-docs-formats.json that carry the encrypt action.
     extsWebEncrypt: [
       ".docm",
       ".docx",
-      ".docxf",
       ".dotm",
       ".dotx",
-      ".oform",
-      ".potm",
-      ".potx",
-      ".ppsm",
-      ".pptm",
-      ".ppsx",
-      ".pptx",
+      ".odt",
+      ".ott",
+      ".ods",
+      ".ots",
+      ".xlsb",
       ".xlsm",
       ".xlsx",
       ".xltm",
       ".xltx",
+      ".odp",
+      ".otp",
+      ".potm",
+      ".potx",
+      ".ppsm",
+      ".ppsx",
+      ".pptm",
+      ".pptx",
       ".pdf",
     ],
+    // Mirrors FilesSettingsDtoConverter.Get ->
+    // DocumentServiceEncryptionChecker.IsSupportedAsync: true when the crypto
+    // library answers under the Document Server address, as it does on the
+    // stand these mocks stand in for; a spec passes false for a Document
+    // Server without the add-on.
+    docServiceEncryptionSupported: true,
     extsWebReviewed: [".docm", ".docx", ".docxf", ".dotm", ".dotx"],
     extsWebCustomFilterEditing: [".xlsm", ".xlsx", ".xltm", ".xltx"],
     extsWebRestrictedEditing: [".pdf"],
@@ -1142,6 +1155,7 @@ const getFilesSettings = (): TFilesSettings => {
     confirmDelete: true,
     enableThirdParty: true,
     externalShare: true,
+    privateRoomLinks: true,
     externalShareSocialMedia: true,
     defaultShareLinkInternal: false,
     externalShareApplyToDocuments: true,
@@ -1194,6 +1208,35 @@ export const filesSettingsHandler = (
   });
 };
 
+export const filesSettingsUnauthorizedHandler = (port: string) =>
+  http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH}`, () =>
+    Response.json(
+      { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+      { status: 401 },
+    ),
+  );
+
+export const PATH_PRIVATE_ROOM_LINKS = "files/settings/external/encrypted";
+
+/**
+ * SettingsController.PrivateRoomLinks ->
+ * FilesSettingsHelper.ChangePrivateRoomLinksSettingsAsync: stores the value
+ * it is sent and answers it, for a DocSpace admin; anybody else is refused
+ * with 403.
+ */
+export const privateRoomLinksHandler = (port: string, isAdmin = true) => {
+  return http.put(
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PRIVATE_ROOM_LINKS}`,
+    async ({ request }) => {
+      if (!isAdmin) return new Response(null, { status: 403 });
+
+      const body = (await request.json()) as { set: boolean };
+
+      return new Response(JSON.stringify({ response: body.set }));
+    },
+  );
+};
+
 export const PATH_SHOW_QUICK_ACTIONS = "files/showquickactions";
 
 // Answers with the value it was sent, the way the portal does. Pass a status to
@@ -1205,6 +1248,21 @@ export const showQuickActionsHandler = (port: string, status?: number) => {
     async ({ request }) => {
       if (status) return new Response(null, { status });
 
+      const body = (await request.json()) as { set: boolean };
+
+      return new Response(JSON.stringify({ response: body.set }));
+    },
+  );
+};
+
+// The endpoint name is misspelled on the server, too.
+export const PATH_CHANGE_DELETE_CONFIRM = "files/changedeleteconfrim";
+
+// Answers with the value it was sent, the way the portal does.
+export const changeDeleteConfirmHandler = (port: string) => {
+  return http.put(
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_CHANGE_DELETE_CONFIRM}`,
+    async ({ request }) => {
       const body = (await request.json()) as { set: boolean };
 
       return new Response(JSON.stringify({ response: body.set }));

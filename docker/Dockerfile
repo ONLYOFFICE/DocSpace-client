@@ -24,14 +24,14 @@
 # content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 # International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 
 # Install required dependencies
 RUN apt-get -y update && \
     apt-get install -yq
     
 # Install PNPM
-RUN npm install -g pnpm@12.11.2
+RUN npm install -g pnpm@12.29.0
 
 WORKDIR /app
 

@@ -68,7 +68,6 @@ import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
 import CatalogRoomsIcon from "PUBLIC_DIR/images/icons/16/catalog.rooms.react.svg";
 import PeopleIcon from "PUBLIC_DIR/images/icons/16/people.react.svg";
-import TemplateIcon from "PUBLIC_DIR/images/icons/16/catalog.documents.react.svg";
 import FormRoomLightIllustration from "PUBLIC_DIR/images/emptyview/empty.form.room.light.svg";
 import FormRoomDarkIllustration from "PUBLIC_DIR/images/emptyview/empty.form.room.dark.svg";
 
@@ -76,7 +75,6 @@ import {
   AI_FORMS_INSTALL_STEPS,
   installAiFormsModule,
   type AiFormsInstallStepId,
-  type LibraryUploadProgress,
 } from "../installFlow";
 import { InstallModuleDialog, type InstallStep } from "./InstallModuleDialog";
 import styles from "./InstallModuleDialog.module.scss";
@@ -85,7 +83,7 @@ type InstallAiFormsDialogProps = {
   visible: boolean;
   onClose: () => void;
   onInstalled: () => void;
-  installAiForms?: (roomId: number, libraryId?: number) => Promise<void>;
+  installAiForms?: (roomId: number) => Promise<void>;
   uninstallAiForms?: () => Promise<void>;
   skipConfirm?: boolean;
 };
@@ -100,8 +98,7 @@ const InstallAiFormsDialogComponent = ({
 }: InstallAiFormsDialogProps) => {
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
-  const [libraryProgress, setLibraryProgress] =
-    React.useState<LibraryUploadProgress | null>(null);
+  const savingRef = React.useRef<Promise<void> | null>(null);
 
   const steps: InstallStep[] = React.useMemo(
     () =>
@@ -110,7 +107,6 @@ const InstallAiFormsDialogComponent = ({
           "create-room": t("Common:DashboardInstallStepCreateRoom"),
           "invite-everyone": t("Common:DashboardInstallStepInviteEveryone"),
           "create-blank-form": t("Common:DashboardInstallStepCreateBlankForm"),
-          "upload-library": t("Common:DashboardInstallStepUploadLibrary"),
         };
         const descriptions: Record<AiFormsInstallStepId, string> = {
           "create-room": t("Common:DashboardInstallStepCreateRoomDescription"),
@@ -120,47 +116,28 @@ const InstallAiFormsDialogComponent = ({
           "create-blank-form": t(
             "Common:DashboardInstallStepCreateBlankFormDescription",
           ),
-          "upload-library": t(
-            "Common:DashboardInstallStepUploadLibraryDescription",
-          ),
         };
-        let description = descriptions[id];
-        if (id === "upload-library" && libraryProgress?.total) {
-          const percent = Math.min(
-            100,
-            Math.floor(
-              (libraryProgress.uploaded / libraryProgress.total) * 100,
-            ),
-          );
-          description = t("Common:DashboardInstallStepUploadLibraryProgress", {
-            percent,
-          });
-        }
-        return { id, label: labels[id], description };
+        return { id, label: labels[id], description: descriptions[id] };
       }),
-    [libraryProgress, t],
+    [t],
   );
 
   const handleInstall = React.useCallback(
     async (onStep: (id: string) => void, signal: AbortSignal) => {
-      setLibraryProgress(null);
-      const { roomId, libraryId } = await installAiFormsModule(
-        onStep,
-        (progress) => setLibraryProgress(progress),
-        signal,
-      );
-      await installAiForms?.(roomId, libraryId);
+      savingRef.current = null;
+      const { roomId } = await installAiFormsModule(onStep);
+      if (signal.aborted) return;
+      savingRef.current = installAiForms?.(roomId) ?? null;
+      await savingRef.current;
     },
     [installAiForms],
   );
 
   const handleCleanup = React.useCallback(async () => {
+    await savingRef.current?.catch(() => {});
+    savingRef.current = null;
     await uninstallAiForms?.();
   }, [uninstallAiForms]);
-
-  React.useEffect(() => {
-    if (!visible) setLibraryProgress(null);
-  }, [visible]);
 
   const bullets = [
     {
@@ -172,11 +149,6 @@ const InstallAiFormsDialogComponent = ({
       Icon: PeopleIcon,
       title: t("Common:DashboardInstallBulletInvite"),
       description: t("Common:DashboardInstallBulletInviteDescription"),
-    },
-    {
-      Icon: TemplateIcon,
-      title: t("Common:DashboardInstallBulletStarter"),
-      description: t("Common:DashboardInstallBulletStarterDescription"),
     },
   ];
 

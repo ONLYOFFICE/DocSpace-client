@@ -248,7 +248,7 @@ wildcard or the generated types. Details in `.claude/rules/pnpm.md`.
 
 | Tool | Version | Verification Command |
 |------|---------|---------------------|
-| [Node.js](https://nodejs.org/) | >= 24 | `node --version` |
+| [Node.js](https://nodejs.org/) | >= 26 | `node --version` |
 | [pnpm](https://pnpm.io/) | >= 10.28.0 | `pnpm --version` |
 | [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 | `dotnet --version` |
 | [Docker](https://www.docker.com/) | >= 28.5.0 | `docker --version` |
@@ -556,6 +556,20 @@ This command:
 1. Runs tests in Docker
 2. Generates new screenshots in the same environment
 3. Updates reference screenshots with a **0.16 threshold** for visual comparison
+
+It runs the whole suite. To update only what failed in the previous Docker run
+(`test:e2e:docker:start` or any other), use the `:failed` variant - it re-runs
+just those tests with `--last-failed`:
+
+```bash
+pnpm test:e2e:docker:update-screenshots:failed       # tests-local
+pnpm test:e2e:docker:dev:update-screenshots:failed   # tests-dev, rebuilt from sources
+```
+
+The same scripts exist in `login`, `sdk`, `management` and `doceditor`, and as
+the "... update screenshots — failed only" buttons in the E2E group. A single
+spec can also be passed directly:
+`pnpm test:e2e:docker:update-screenshots __tests__/some.spec.ts`.
 
 **Why use Docker for screenshots?**
 - Font rendering differs between OS (macOS vs Linux vs Windows)

@@ -38,6 +38,7 @@ import React from "react";
 import { useApi } from "@onlyoffice/apps-ui-kit/providers/api";
 import { formatCurrencyValue } from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import SimpleTopUpDialog from "@onlyoffice/apps-ui-kit/billing/shared/top-up-balance/SimpleTopUpDialog";
+import { getOpenDeposits } from "@onlyoffice/apps-ui-kit/billing/shared/top-up-balance/openDeposits";
 import store from "SRC_DIR/store";
 
 type ClientSimpleTopUpDialogProps = {
@@ -57,7 +58,7 @@ const ClientSimpleTopUpDialog: React.FC<ClientSimpleTopUpDialogProps> = ({
   service = "ai",
   minValue,
 }) => {
-  const { paymentApi } = useApi();
+  const { paymentApi, rawApiClient } = useApi();
 
   const fetchBalance = async (isRefresh?: boolean): Promise<number> => {
     return store.paymentStore.fetchWalletBalance(isRefresh);
@@ -113,6 +114,7 @@ const ClientSimpleTopUpDialog: React.FC<ClientSimpleTopUpDialogProps> = ({
       fetchCardLinked={fetchCardLinked}
       walletBalance={walletBalance}
       fetchCustomerInfo={fetchCustomerInfo}
+      fetchOpenDeposits={() => getOpenDeposits(rawApiClient.instance)}
     />
   );
 };

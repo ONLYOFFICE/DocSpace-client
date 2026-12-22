@@ -1,0 +1,29 @@
+{
+  "key_path": "CreatingKnowledgeBase",
+  "content": "Creating knowledge base",
+  "content_en_sha1_hash": "0dfc0db26d4b4358b64f24dbac6e4bc5b8b8e05a",
+  "created_at": "2026-12-09T09:25:51.674Z",
+  "updated_at": "2026-12-09T09:26:29.293Z",
+  "comment": {
+    "text": "Label of an item in the operations progress panel while a knowledge base is being made as a copy of a room. Short present-participle phrase naming the running operation, like the other progress labels.",
+    "is_auto": true,
+    "updated_at": "2026-12-09T09:26:29.293Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/store/KnowledgeBaseFromRoomStore.ts",
+      "line_number": 212,
+      "context": ") => {\n const { setSecondaryProgressBarData } = this.secondaryProgressDataStore;\n const item = {\n operation: OPERATIONS_NAME.createKnowledgeBase,\n operationId: OPERATION_ID,\n label: t(\"Files:CreatingKnowledgeBase\"),\n };\n const fail = (message: string, percent: number) => {\n setSecondaryProgressBarData({\n ...item,\n label: message,",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

@@ -66,6 +66,20 @@
     grid-gap: 12px;
   }
 
+  .deepLinkSetting {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .description {
+    color: var(--text-secondary);
+  }
+
+  .radioGroup {
+    margin-top: 12px;
+  }
+
   :global {
     .backdrop-active {
       z-index: 203 !important;

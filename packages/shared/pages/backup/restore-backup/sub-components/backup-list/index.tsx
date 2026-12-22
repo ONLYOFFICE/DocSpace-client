@@ -75,6 +75,7 @@ const BackupListModalDialog = ({
   navigate,
 
   standalone,
+  showPrivateRoomsWarning = false,
   setTenantStatus,
 
   downloadingProgress,
@@ -211,6 +212,11 @@ const BackupListModalDialog = ({
       )}
     >
       {t("Common:RestoreBackupWarningText")}{" "}
+      {showPrivateRoomsWarning ? (
+        <>
+          {t("Common:PrivateRoomsBackupWarning")}{" "}
+        </>
+      ) : null}
       {!standalone ? (
         <Text
           as="span"
@@ -321,8 +327,6 @@ const BackupListModalDialog = ({
                   styles.backupListTooltip,
                   "backup-list_tooltip",
                 )}
-                offsetLeft={100}
-                iconName={HelpReactSvgUrl}
                 getContent={helpContent}
                 tooltipMaxWidth="286px"
                 dataTestId="backup_list_agreement_help_button"

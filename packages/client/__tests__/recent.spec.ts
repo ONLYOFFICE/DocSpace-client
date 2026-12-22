@@ -42,7 +42,11 @@ import {
   filesSettingsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Recent", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -166,6 +170,8 @@ test.describe("Recent", () => {
 
     const cell = page.locator('[data-testid="recent-cell-name-4"]');
     await cell.locator('[data-testid="link"]').click({ button: "right" });
+    await page.mouse.move(900, 850);
+    await expect(page.locator(".react-tooltip__show")).toHaveCount(0);
     await expectScreenshot(page,[
       "desktop",
       "recent",

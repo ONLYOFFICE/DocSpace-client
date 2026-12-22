@@ -67,6 +67,7 @@ export const SECTION_ROOT_FOLDER_TYPES = [
   FolderType.Archive,
   FolderType.USER,
   FolderType.Rooms,
+  FolderType.AiHub,
   FolderType.SHARE,
   FolderType.Favorites,
   FolderType.Recent,
@@ -122,7 +123,8 @@ export const setPinAction = async (
   action: string,
   id: number | number[],
   t: TTranslation,
-  isAIAgent = false,
+  // Every room pinned is an agent: the notice speaks of agents.
+  ofAgents = false,
 ) => {
   const items = Array.isArray(id) ? id : [id];
 
@@ -133,24 +135,20 @@ export const setPinAction = async (
   const updatingFolderList = (elems: unknown[], isPin = false) => {
     if (elems.length === 0) return;
 
-    let translationForOneItem;
-    let translationForSeverals;
-
-    if (isAIAgent) {
-      translationForOneItem = isPin
-        ? t("Common:AIAgentPinned", { aiAgent: t("Common:AIAgent") })
-        : t("Common:AIAgentUnpinned", { aiAgent: t("Common:AIAgent") });
-      translationForSeverals = isPin
-        ? t("Common:AIAgentsPinned", { aiAgents: t("Common:AIAgents") })
-        : t("Common:AIAgentsUnpinned", { aiAgents: t("Common:AIAgents") });
-    } else {
-      translationForOneItem = isPin
+    const translationForOneItem = ofAgents
+      ? isPin
+        ? t("Common:AgentPinned")
+        : t("Common:AgentUnpinned")
+      : isPin
         ? t("Common:RoomPinned")
         : t("Common:RoomUnpinned");
-      translationForSeverals = isPin
+    const translationForSeverals = ofAgents
+      ? isPin
+        ? t("Common:AgentsPinned", { count: elems.length })
+        : t("Common:AgentsUnpinned", { count: elems.length })
+      : isPin
         ? t("Common:RoomsPinned", { count: elems.length })
         : t("Common:RoomsUnpinned", { count: elems.length });
-    }
 
     toastr.success(
       elems.length > 1 ? translationForSeverals : translationForOneItem,
@@ -186,11 +184,13 @@ export const setPinAction = async (
     updatingFolderList(withFinishedOperation, isPin);
 
     if (isError) {
-      isAIAgent
-        ? toastr.error(
-            t("Common:AIAgentPinLimitMessage", { aiAgents: t("Common:AIAgents") }),
-          )
-        : toastr.error(t("Common:RoomsPinLimitMessage"));
+      // Pinned agents have a limit of their own, so the notice names agents
+      // when agents were being pinned (Bug 85600).
+      toastr.error(
+        ofAgents
+          ? t("Common:AgentsPinLimitMessage")
+          : t("Common:RoomsPinLimitMessage"),
+      );
     }
 
     return;

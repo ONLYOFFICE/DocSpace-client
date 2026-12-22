@@ -36,14 +36,19 @@
 import type { Page } from "@playwright/test";
 
 import {
+  rootHandler,
   settingsHandler,
   TypeSettings,
   selfActivationStatusHandler,
   selfByTypeHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { armTour, tourTooltip, walkTour } from "./helpers/tour";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 // The Overview's integrations card is a Docs Connect surface, so it renders in
 // SaaS only and its tour step is dropped on a standalone portal - which
@@ -205,7 +210,11 @@ test.describe("Dashboard tour", () => {
     mockRequest,
     baseUrl,
   }) => {
-    mockRequest.use(selfByTypeHandler(TEST_PORT, "visitor"));
+    mockRequest.use(
+      selfByTypeHandler(TEST_PORT, "visitor"),
+      // The server serves no "AI rooms" root to a guest.
+      rootHandler(TEST_PORT, { withAiHub: false }),
+    );
 
     await startTour(page, baseUrl);
 

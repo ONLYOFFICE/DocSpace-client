@@ -1,20 +1,20 @@
 {
   "key_path": "AgentDeleted",
-  "content": "AI agent deleted",
-  "content_en_sha1_hash": "decbdce88a420695f01593021a590b0e08f8571b",
-  "created_at": "2026-05-25T18:26:16.909Z",
-  "updated_at": "2026-05-25T18:43:58.240Z",
+  "content": "Agent deleted",
+  "content_en_sha1_hash": "df13555179544f968a4dc1d99860174f660a85de",
+  "created_at": "2026-12-02T12:37:06.759Z",
+  "updated_at": "2026-12-02T12:37:51.789Z",
   "comment": {
-    "text": "A label describing the webhook event triggered when an AI agent is removed from the system.",
+    "text": "Name of a webhook trigger event: a checkbox label in the webhook settings and the event type in the webhook history and event details. The event fires when an AI agent is deleted. Short label, past participle.",
     "is_auto": true,
-    "updated_at": "2026-05-25T18:43:58.240Z",
-    "model": "gemma4:26b"
+    "updated_at": "2026-12-02T12:37:51.789Z",
+    "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/Webhooks/Webhooks.helpers.ts",
       "line_number": 108,
-      "context": "case WebhookTriggers.AgentCreated:\n return t(\"AgentCreated\");\n case WebhookTriggers.AgentUpdated:\n return t(\"AgentUpdated\");\n case WebhookTriggers.AgentDeleted:\n return t(\"AgentDeleted\");\n case WebhookTriggers.FileDownloaded:\n return t(\"FileDownloaded\");\n case WebhookTriggers.FolderDownloaded:\n return t(\"FolderDownloaded\");\n default:",
+      "context": "case WebhookTriggers.AgentCreated:\n return t(\"AgentCreated\");\n case WebhookTriggers.AgentUpdated:\n return t(\"AgentUpdated\");\n case WebhookTriggers.AgentDeleted:\n return t(\"AgentDeleted\");\n case WebhookTriggers.SkillSetCreated:\n return t(\"SkillSetCreated\");\n case WebhookTriggers.SkillSetUpdated:\n return t(\"SkillSetUpdated\");\n case WebhookTriggers.SkillSetDeleted:",
       "module": "/packages/client"
     }
   ],
@@ -149,7 +149,7 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": null
     },
     "si": {
       "ai_translated": false,

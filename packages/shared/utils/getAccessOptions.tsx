@@ -61,9 +61,7 @@ const getRoomAdminDescription = (roomType: RoomsType, t: TTranslation) => {
 		case RoomsType.FormRoom:
 			return t("Common:RoleRoomAdminFormRoomDescription");
 		case RoomsType.AIRoom:
-			return t("Common:RoleAIAgentManagerDescription", {
-				aiAgent: t("Common:AIAgent"),
-			});
+			return t("Common:RoleAIAgentManagerDescription");
 		case None:
 			return t("Common:RoleRoomAdminDescription", {
 				sectionName: t("Common:Files"),
@@ -105,6 +103,8 @@ export const getAccessOptions = (
 	isOwner = false,
 	isAdmin = false,
 	standalone = false,
+	/** A private room has no forms to fill: its Editor role does not name them. */
+	isPrivateRoom = false,
 ) => {
 	let options: Array<AccessOptionType | SeparatorOptionType> = [];
 
@@ -171,7 +171,9 @@ export const getAccessOptions = (
 		editor: {
 			key: "editor",
 			label: t("Common:Editor"),
-			description: t("Common:RoleEditorDescription"),
+			description: isPrivateRoom
+				? t("Common:EditorDescription")
+				: t("Common:RoleEditorDescription"),
 			access: ShareAccessRights.Editing,
 			type: EmployeeType.User,
 		},
@@ -196,6 +198,24 @@ export const getAccessOptions = (
 			access: ShareAccessRights.Comment,
 			type: EmployeeType.User,
 		},
+		projectManager: {
+			key: "projectManager",
+			label: t("Common:AgentManager"),
+			description: t("Common:AIProjectManagerDescription"),
+			tooltip: t("Common:UserAgentMaxAvailableRoleWarning"),
+			color: globalColors.favoritesStatus,
+			access: ShareAccessRights.RoomManager,
+			type: EmployeeType.RoomAdmin,
+		},
+		projectMember: {
+			key: "projectMember",
+			label: t("Common:Member"),
+			description: t("Common:AIProjectMemberDescription"),
+			// A member is the room's Content creator: the server takes no
+			// Read in an AI project, and no guest.
+			access: ShareAccessRights.Collaborator,
+			type: EmployeeType.User,
+		},
 		viewer: {
 			key: "viewer",
 			label: t("Common:RoleViewer"),
@@ -218,7 +238,18 @@ export const getAccessOptions = (
 		//     accesses.viewer,
 		//   ];
 		//   break;
+		// A Knowledge room has no Editor: its files are sources to index, read
+		// or replaced by an upload, never edited in place.
+		case RoomsType.KnowledgeRoom:
+			options = [
+				accesses.roomManager,
+				{ key: "s1", isSeparator: withSeparator },
+				accesses.contentCreator,
+				accesses.viewer,
+			];
+			break;
 		case RoomsType.EditingRoom:
+		case RoomsType.InstructionsRoom:
 			options = [
 				accesses.roomManager,
 				{ key: "s1", isSeparator: withSeparator },
@@ -287,6 +318,12 @@ export const getAccessOptions = (
 				{ key: "s1", isSeparator: withSeparator },
 				accesses.viewer,
 			];
+			break;
+
+		// An agent is shared as Member (Content creator) only: Agent manager
+		// (Room manager, a paid role) is no longer offered.
+		case RoomsType.AiProjectRoom:
+			options = [accesses.projectMember];
 			break;
 
 		case None:

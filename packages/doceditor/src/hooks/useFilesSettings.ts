@@ -37,6 +37,7 @@ import React from "react";
 
 import { getSettingsFiles } from "@docspace/shared/api/files";
 import { TFilesSettings } from "@docspace/shared/api/files/types";
+import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
 
 const useFilesSettings = () => {
   const [settings, setSettings] = React.useState<TFilesSettings>(
@@ -50,10 +51,13 @@ const useFilesSettings = () => {
       setSettings(res);
     };
 
-    initSettings();
+    initSettings().catch(console.error);
   }, []);
 
-  return { filesSettings: settings };
+  return {
+    filesSettings: settings,
+    isEncryptedEditingAvailable: isEncryptedEditingAvailable(settings),
+  };
 };
 
 export default useFilesSettings;

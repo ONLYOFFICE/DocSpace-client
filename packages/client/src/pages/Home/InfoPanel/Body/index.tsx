@@ -35,6 +35,8 @@
 import React from "react";
 import { inject, observer } from "mobx-react";
 
+import { canManagePrivateLinks as canManagePrivateLinksOf } from "@docspace/shared/services/private-room/private-links";
+
 import InfoPanelBodyGeneral from "./bodyGeneral";
 import InfoPanelBodyTemplateGallery from "./bodyTemplateGallery";
 import { InfoPanelBodyContentProps } from "./Body.types";
@@ -64,12 +66,14 @@ const InfoPanelBodyContent: React.FC<InfoPanelBodyContentProps> = ({
     onChangeFile,
     setImage,
     checkIsExpiredLinkAsync,
-    getIsAIAgent,
     getIsTrash,
     infoPanelItemsList,
-    editAgentDialogProps,
     enablePlugins,
     isRecentFolder,
+    isPrivacyFolder,
+    canManagePrivateLinks,
+    aiChatProjectId,
+    isAiTemplate,
   } = restProps as Exclude<InfoPanelBodyContentProps, { isGallery: true }>;
 
   return (
@@ -92,12 +96,14 @@ const InfoPanelBodyContent: React.FC<InfoPanelBodyContentProps> = ({
       onChangeFile={onChangeFile}
       setImage={setImage}
       checkIsExpiredLinkAsync={checkIsExpiredLinkAsync}
-      getIsAIAgent={getIsAIAgent}
       getIsTrash={getIsTrash}
       infoPanelItemsList={infoPanelItemsList}
-      editAgentDialogProps={editAgentDialogProps}
       enablePlugins={enablePlugins}
       isRecentFolder={isRecentFolder}
+      isPrivacyFolder={isPrivacyFolder}
+      canManagePrivateLinks={canManagePrivateLinks}
+      aiChatProjectId={aiChatProjectId}
+      isAiTemplate={isAiTemplate}
     />
   );
 };
@@ -112,27 +118,27 @@ export default inject(
     filesActionsStore,
     pluginStore,
     treeFoldersStore,
-    aiRoomStore,
+    aiProjectsStore,
+    aiTemplatesStore,
+    filesSettingsStore,
   }: TStore) => {
     const { contactsTab } = peopleStore.usersStore;
 
     const { infoPanelItemsList } = pluginStore;
 
     const {
-      roomsView,
-      fileView,
+      // An agent, a skill set and a knowledge base open on a tab of their own.
+      currentRoomsView: roomsView,
 
       getIsFiles,
       getIsRooms,
       getIsForms,
-      getIsAIAgent,
       getIsTrash,
     } = infoPanelStore;
 
     const { isExpiredLinkAsync } = filesActionsStore;
     const {
       editRoomDialogProps,
-      editAgentDialogProps,
       createRoomDialogProps,
       templateEventVisible,
     } = dialogsStore;
@@ -154,22 +160,28 @@ export default inject(
       selection,
 
       roomsView,
-      fileView,
+      // A skill opens on its own tab (Details until another is picked).
+      fileView: infoPanelStore.currentFileView,
       getIsFiles,
       getIsRooms,
       getIsForms,
-      getIsAIAgent,
       getIsTrash,
 
       infoPanelItemsList,
 
       enablePlugins: settingsStore.enablePlugins,
       isRecentFolder: treeFoldersStore.isRecentFolder,
+      isPrivacyFolder: treeFoldersStore.isPrivacyFolder,
+      canManagePrivateLinks: canManagePrivateLinksOf(
+        infoPanelStore.infoPanelRoomSelection,
+        filesSettingsStore.privateRoomLinks,
+      ),
+      aiChatProjectId: aiProjectsStore.activeProject?.id ?? null,
+      isAiTemplate: !!aiTemplatesStore.selected,
 
       maxImageUploadSize: settingsStore.maxImageUploadSize,
 
       editRoomDialogProps,
-      editAgentDialogProps,
       createRoomDialogProps,
       templateEventVisible,
 

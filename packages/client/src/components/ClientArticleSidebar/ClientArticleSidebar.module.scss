@@ -1,0 +1,142 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+// The "Empty trash" badge of the Trash item: shown, as on the old article
+// item, while the pointer is over the item, and while the keyboard is on it.
+// Hidden it must not take a tap either: `opacity` alone left an invisible
+// button at the end of the row, and a touch there opened the dialog instead
+// of the Trash. The link's own focus still reveals it for the keyboard.
+.emptyTrashBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+
+  svg path {
+    fill: var(--nav-menu-item-icon-color, var(--icon-button-color));
+  }
+
+  // Only the Trash item's own row: it sits in the Files section's `li`, and a
+  // bare `li:hover` matched that one too, so hovering or focusing any entry
+  // of the section showed the badge. The section's `li` holds a sub-list.
+  :global(li:not(:has(ul)):hover) &,
+  :global(li:not(:has(ul)):focus-within) & {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // A touch screen has no hover to reveal it, and a tap on the item opens the
+  // Trash, so there the badge stays on.
+  @media (hover: none) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nav-menu-item-icon-active-color);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
+
+// The conversations under AI Chat and the AI projects under Agents read
+// lighter than the entries of the menu. A conversation has no icon, so its
+// title starts where a sub-item's icon does: under the name of AI Chat.
+:global(:is(a, button)[data-item-id^="ai-nested-"]) > span {
+  font-weight: 400;
+}
+
+// NavMenu has no third level, so the projects are sub-items of their own,
+// set in by the width of a sub-item's icon and its gap: they start under the
+// text of Agents, as their All agents link does. The element is part of the
+// selector to outweigh NavMenu's own padding rule.
+:global(:is(a, button)[data-item-id^="ai-nested-project"]) {
+  padding-inline-start: 60px;
+}
+
+// The projects' logos are larger than the menu's 16px icons, as on the
+// projects list; their text moves along with them.
+:global(:is(a, button)[data-item-id^="ai-nested-project-"] > div:first-child) {
+  width: 20px;
+  height: 20px;
+}
+
+// RoomIcon sets the initials for its 32px default (14px); at 20px two
+// letters would not fit, so they shrink in proportion, as the info panel and
+// the room dialogs size them for their own logos.
+.agentLogo :global(.room-title) {
+  font-size: 9px;
+  line-height: 12px;
+}
+
+// All chats and All agents are links, not rows: the text only, in the
+// menu's colour and weight, underlined with dashes as an action link (ui-kit
+// Link), with no row highlight - NavMenu draws that on the row's first
+// element, which is left out here.
+:global(:is(a, button)[data-item-id^="ai-nested-"][data-item-id$="-more"]) {
+  width: auto;
+
+  > span {
+    font-weight: 600;
+    color: var(--nav-menu-item-text-color);
+    text-decoration: underline dashed;
+    text-underline-offset: 2px;
+  }
+
+  &:hover > span,
+  &:focus-visible > span {
+    color: var(--nav-menu-item-text-active-color);
+  }
+}
+
+// The highlight before a "more" link. The :has() sits on that element and reads
+// its next sibling only: put on the li, it made every list row a virtual list
+// mounts restyle the page (4x the style recalc on the rooms list).
+:global(li > div > div:first-child:has(+ [data-item-id^="ai-nested-"][data-item-id$="-more"])) {
+  display: none;
+}
+
+// The entry after a group - after its All chats or All agents link, or its
+// last entry without one - stands 16px apart from it. Set on that entry rather than on the
+// group's last one: picking the last one needs a :has() inside a :has(),
+// which CSS does not allow, and a browser drops the whole rule.
+:global(li:has(> div > [data-item-id^="ai-nested-"]) + li:not(:has(> div > [data-item-id^="ai-nested-"]))) {
+  margin-top: 16px;
+}

@@ -49,6 +49,10 @@ vi.mock(
     recoverEncryptedFilenames: vi.fn(async () => {}),
   }),
 );
+vi.mock("@docspace/shared/api/files", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  getFolderInfo: vi.fn(async () => ({ id: 1, security: { EditRoom: true } })),
+}));
 vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
   backfillEncryptedFilesForRoomMembers: vi.fn(async () => ({
     fileResults: [],
@@ -150,6 +154,25 @@ describe("FilesStore.recoverEncryptedFilenamesForCurrentView — characterizatio
   });
 });
 
+describe("FilesStore — a file created by another member", () => {
+  it("recovers the name of a file that arrives through the socket while unlocked", () => {
+    const store = createTestFilesStore({
+      selectedFolderStore: { id: 50, isRoom: true, navigationPath: [] },
+    });
+    vi.mocked(SecretStorage.getCached).mockReturnValue(IDENTITY as never);
+    store.files = [] as never;
+
+    store.onResolveNewFile({
+      fileInfo: { ...encFile(3), folderId: 50, title: "uuid.docx" } as never,
+    });
+
+    expect(store.files.map((f) => f.id)).toEqual([3]);
+    expect(vi.mocked(recoverEncryptedFilenames).mock.calls).toEqual([
+      [[{ id: 3, viewUrl: "http://x/3" }], "user-1", IDENTITY, 50],
+    ]);
+  });
+});
+
 describe("FilesStore.ensureEncryptedFilenameForFile — characterization", () => {
   it("decrypts an encrypted file's name when unlocked in a room", () => {
     const store = createTestFilesStore({
@@ -187,5 +210,23 @@ describe("FilesStore.syncEncryptedRoom — characterization", () => {
 
     expect(recoverEncryptedFilenames).toHaveBeenCalled();
     expect(backfillEncryptedFilesForRoomMembers).toHaveBeenCalledTimes(1);
+  });
+
+  it("Unlock inside a subfolder", async () => {
+    const store = createTestFilesStore({
+      selectedFolderStore: {
+        id: 9,
+        isRoom: false,
+        navigationPath: [{ id: 1, isRoom: true }],
+        security: {},
+      },
+    });
+    vi.mocked(SecretStorage.getCached).mockReturnValue(IDENTITY as never);
+
+    store.syncEncryptedRoom();
+
+    await vi.waitFor(() =>
+      expect(backfillEncryptedFilesForRoomMembers).toHaveBeenCalledTimes(1),
+    );
   });
 });

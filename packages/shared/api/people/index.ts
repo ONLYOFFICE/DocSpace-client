@@ -59,6 +59,7 @@ import {
   TGetUserList,
   TUser,
   TUserExistsResponse,
+  TTaskProgress,
 } from "./types";
 import { TOperation } from "../files/filter";
 
@@ -200,10 +201,15 @@ export function getUserFromConfirm(userId, confirmKey = null) {
 }
 
 export function getUserPhoto(userId) {
-  return request({
-    method: "get",
-    url: `/people/${userId}/photo`,
-  });
+  const skipRedirect = true;
+
+  return request(
+    {
+      method: "get",
+      url: `/people/${userId}/photo`,
+    },
+    skipRedirect,
+  );
 }
 
 export async function startEmptyPersonal() {
@@ -369,11 +375,16 @@ export function changeProductAdmin(userId, productId, administrator) {
   });
 }
 
-export async function getUserById(userId: string, signal?: AbortSignal) {
+export async function getUserById(
+  userId: string,
+  signal?: AbortSignal,
+  options?: Pick<TReqOption, "skipForbidden">,
+) {
   const res = (await request({
     method: "get",
     url: `/people/${userId}`,
     signal,
+    ...options,
   })) as TUser;
 
   res.displayName = Encoder.htmlDecode(res.displayName);
@@ -525,7 +536,7 @@ export async function getReassignmentProgress(userId: number | string) {
   return request({
     method: "get",
     url: `people/type/progress/${userId}`,
-  });
+  }) as Promise<TTaskProgress | null>;
 }
 
 export async function terminateReassignment(userId: number | string) {
@@ -648,8 +659,8 @@ export function getSelectorUserList() {
   });
 }
 
-export async function changeTheme(key: ThemeKeys) {
-  const data = { Theme: key };
+export async function changeTheme(key: ThemeKeys, pluginTheme?: string) {
+  const data = { Theme: key, PluginTheme: pluginTheme };
 
   const res = (await request({
     method: "put",

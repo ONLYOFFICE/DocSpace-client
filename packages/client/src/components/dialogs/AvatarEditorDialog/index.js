@@ -59,14 +59,12 @@ const AvatarEditorDialog = (props) => {
     profile,
     updateCreatedAvatar,
     setHasAvatar,
-    maxImageUploadSize,
     onChangeImage,
     image,
     onChangeFile,
     isProfileUpload,
     setPreview,
     dataTestId,
-    isAIAgentsFolderRoot,
   } = props;
 
   const [isLoading, setIsLoading] = useState(false);
@@ -75,9 +73,7 @@ const AvatarEditorDialog = (props) => {
 
   const avatarTitle = isProfileUpload
     ? t("Ldap:LdapAvatar")
-    : isAIAgentsFolderRoot
-      ? t("RoomLogoCover:AgentCover")
-      : t("Common:RoomCover");
+    : t("Common:RoomCover");
 
   const onCloseModal = () => {
     onChangeImage({ x: 0.5, y: 0.5, zoom: 1, uploadedFile: null });
@@ -129,7 +125,6 @@ const AvatarEditorDialog = (props) => {
       image={image}
       isLoading={isLoading}
       editorBorderRadius={editorBorderRadius}
-      maxImageSize={maxImageUploadSize}
       dataTestId={dataTestId}
       onClose={onCloseModal}
       onSave={isProfileUpload ? onSaveClick : onSaveAction}
@@ -140,21 +135,19 @@ const AvatarEditorDialog = (props) => {
 };
 
 export default inject(
-  ({ peopleStore, settingsStore, userStore, treeFoldersStore }) => {
+  ({ peopleStore, settingsStore, userStore }) => {
     const { targetUserStore } = peopleStore;
     const { maxImageUploadSize } = settingsStore;
 
     const { user: profile } = userStore;
 
     const { updateCreatedAvatar, setHasAvatar } = targetUserStore;
-    const { isAIAgentsFolderRoot } = treeFoldersStore;
 
     return {
       profile,
       setHasAvatar,
       updateCreatedAvatar,
       maxImageUploadSize,
-      isAIAgentsFolderRoot,
     };
   },
 )(observer(AvatarEditorDialog));

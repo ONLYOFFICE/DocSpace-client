@@ -143,7 +143,6 @@ const CSP = ({
         {t("CSPDescription")}
         <HelpButton
           className="csp-helpbutton"
-          offsetRight={0}
           size={12}
           tooltipContent={<Text fontSize="12px">{t("CSPHelp")}</Text>}
         />
@@ -175,7 +174,6 @@ const CSP = ({
           onChange={onChangeDomain}
           value={domain}
           placeholder={t("CSPInputPlaceholder")}
-          tabIndex={1}
           hasError={error}
           isDisabled={disableCSP}
           testId="allowed_domains_text_input"

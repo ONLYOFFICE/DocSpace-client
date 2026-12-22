@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "No volver a mostrar la notificación de cancelación",
+  "ConfigureFileOpeningDescription": "Elija cómo desea abrir los archivos ofimáticos al trabajar con ellos en un navegador móvil.",
   "DefaultHomepage": "Página de inicio predeterminada",
   "GroupByRooms": "Agrupar por salas",
   "OpenSameTab": "Abrir los editores en la misma pestaña",

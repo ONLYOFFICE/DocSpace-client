@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "AI Agent kreiran",
-  "AgentDeleted": "AI Agent obrisan",
-  "AgentUpdated": "Agent AI ažuriran",
+  "AgentCreated": "Agent kreiran",
+  "AgentDeleted": "Agent obrisan",
+  "AgentUpdated": "Agent ažuriran",
   "Before": "Pre",
   "CreateWebhook": "Kreiraj webhook",
   "DeleteHint": "Webhook će biti trajno obrisan.\nNećete moći da poništite ovu akciju.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Grupa obrisana",
   "GroupUpdated": "Grupa ažurirana",
   "IndividualEvents": "Pojedinačni događaji",
+  "KnowledgeBaseCopied": "Baza znanja kopirana",
+  "KnowledgeBaseCreated": "Baza znanja kreirana",
+  "KnowledgeBaseDeleted": "Baza znanja obrisana",
+  "KnowledgeBaseUpdated": "Baza znanja ažurirana",
   "NoResultsMatched": "Nema rezultata koji odgovaraju ovom filteru. Pokušajte sa drugim filterom ili obrišite filter da biste videli sve stavke.",
   "NotSent": "Nije poslato",
   "PayloadIsTooLarge": "Payload je prevelik za prikazivanje.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Odaberi vreme dostave",
   "SendEverything": "Pošalji sve",
   "SettingsWebhook": "Podešavanja webhooka",
+  "SkillSetCopied": "Skup veština kopiran",
+  "SkillSetCreated": "Skup veština kreiran",
+  "SkillSetDeleted": "Skup veština obrisan",
+  "SkillSetUpdated": "Skup veština ažuriran",
   "SSLHint": "Podrazumevano, proveravamo SSL sertifikate prilikom dostavljanja payload-a.",
   "SSLVerification": "SSL verifikacija",
   "State": "Stanje",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Webhook uklonjen",
   "Webhooks": "Webhooks",
   "WebhooksGuide": "Webhooks vodič",
-  "WebhooksInfo": "Koristite webhooks da biste izvršili prilagođene akcije na strani bilo koje aplikacije ili web stranice koju koristite na osnovu različitih događaja u {{organizationName}} {{productName}}-u.\nOvde možete kreirati i upravljati svim svojim webhook-ovima, konfigurisati ih i pregledati istoriju svakog webhook-a kako biste proverili njihovu izvedbu."
+  "WebhooksInfo": "Koristite webhooks da biste izvršili prilagođene akcije na strani bilo koje aplikacije ili web stranice koju koristite na osnovu različitih događaja u {{organizationName}} {{productName}}-u.\nOvde možete kreirati i upravljati svim svojim webhook-ovima, konfigurisati ih i pregledati istoriju svakog webhook-a kako biste proverili njihovu izvedbu.",
+  "WebhookWasDeleted": "Ovaj webhook je obrisan"
 }

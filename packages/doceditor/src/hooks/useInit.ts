@@ -41,6 +41,10 @@ import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitl
 import { UseInitProps } from "@/types";
 import { setDocumentTitle, showDocEditorMessage } from "@/utils";
 import initDesktop from "@/utils/initDesktop";
+import {
+  useEncryptionKeysReady,
+  useLoadedEncryptionKeys,
+} from "@/components/EncryptionProviderWrapper";
 import { IS_DESKTOP_EDITOR } from "@/utils/constants";
 
 const useInit = ({
@@ -95,11 +99,25 @@ const useInit = ({
     organizationName,
   ]);
 
+  const keysReady = useEncryptionKeysReady();
+  const loadedKeys = useLoadedEncryptionKeys();
+
+  const desktopFileId = React.useRef<string | number | null>(null);
+
   React.useEffect(() => {
-    if (config && IS_DESKTOP_EDITOR && user && fileInfo?.id) {
-      initDesktop(config, user, fileInfo.id, t);
-    }
-  }, [config, fileInfo?.id, t, user]);
+    if (!config || !IS_DESKTOP_EDITOR || !user || !fileInfo?.id) return;
+
+    // Only an encrypted file hands a key pair over, so only it waits for the
+    // key set the page reads; any other file registers at once.
+    const needsKeys = !!config.file?.encrypted;
+    if (needsKeys && !keysReady) return;
+
+    // Once per file: a key set read again must not sign the desktop in again.
+    if (desktopFileId.current === fileInfo.id) return;
+    desktopFileId.current = fileInfo.id;
+
+    initDesktop(needsKeys ? loadedKeys : null, user, fileInfo.id, t);
+  }, [config, fileInfo?.id, t, user, keysReady, loadedKeys]);
 
   React.useEffect(() => {
     try {

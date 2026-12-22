@@ -34,16 +34,12 @@
  */
 import { inject, observer } from "mobx-react";
 
-import AiRoomTabs from "./AiRoomTabs";
+import AiWorkspaceTabs from "./AiWorkspaceTabs";
 
 const SectionSubmenuContent = ({
-  isAIRoom,
   allowInvitingGuests,
   checkGuests,
   currentClientView,
-  canUseChat,
-  showArticleLoader,
-  showTabsLoader,
 }) => {
   const isContacts =
     currentClientView === "users" || currentClientView === "groups";
@@ -53,39 +49,22 @@ const SectionSubmenuContent = ({
 
   if (isContacts && allowInvitingGuests === false) checkGuests();
 
-  if (
-    (isAIRoom && canUseChat) ||
-    (currentClientView === "chat" && (showTabsLoader || showArticleLoader))
-  )
-    return <AiRoomTabs />;
-
   // The Rooms/Templates submenu was replaced by the Templates item in the
-  // sidebar (ClientArticleSidebar → Rooms → Templates).
-  return null;
+  // sidebar (ClientArticleSidebar → Rooms → Templates). The AI Chat section's
+  // lists keep theirs: it renders nothing anywhere else.
+  if (isContacts) return null;
+
+  return <AiWorkspaceTabs />;
 };
 
-export default inject(
-  ({
-    settingsStore,
-    clientLoadingStore,
-    selectedFolderStore,
-    accessRightsStore,
-  }) => {
-    const { canUseChat } = accessRightsStore;
+export default inject(({ settingsStore, clientLoadingStore }) => {
+  const { allowInvitingGuests, checkGuests } = settingsStore;
 
-    const { allowInvitingGuests, checkGuests } = settingsStore;
+  const { currentClientView } = clientLoadingStore;
 
-    const { currentClientView, showArticleLoader, showTabsLoader } =
-      clientLoadingStore;
-
-    return {
-      isAIRoom: selectedFolderStore.isAIRoom,
-      allowInvitingGuests,
-      checkGuests,
-      currentClientView,
-      canUseChat,
-      showArticleLoader,
-      showTabsLoader,
-    };
-  },
-)(observer(SectionSubmenuContent));
+  return {
+    allowInvitingGuests,
+    checkGuests,
+    currentClientView,
+  };
+})(observer(SectionSubmenuContent));

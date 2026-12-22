@@ -31,11 +31,13 @@ import {
   createTestUploadDataStore,
   makeFileInfo,
   makeUploadFile,
+  makeUploadTarget,
 } from "./testHarness";
 
 import * as filesApi from "@docspace/shared/api/files";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
+import { RoomsType } from "@docspace/shared/enums";
 
 import type { TTranslation } from "@docspace/shared/types";
 import type { TUploadFile } from "../helpers";
@@ -183,6 +185,29 @@ describe("UploadDataStore.handleUploadAndOptionalConversion — characterization
       createNewIfExist: false,
       isUploadAction: true,
       files: data.conversionFiles,
+      hasFilesWithoutConversion: false,
+    });
+  });
+
+  it("tells the convert dialog that the batch also holds files kept as they are", () => {
+    const { store, fakes } = createTestUploadDataStore();
+    const conversionFile = makeUploadFile({ needConvert: true });
+    const pdf = makeUploadFile({ needConvert: false });
+    const data = makeStartUploadData({
+      newFilesWithoutConversion: [pdf],
+      conversionFiles: [conversionFile],
+    });
+
+    store.tempConversionFiles = [conversionFile];
+    store.handleFilesUpload = vi.fn() as never;
+
+    store.handleUploadAndOptionalConversion(data as never, t, true);
+
+    expect(fakes.dialogsStore.setConvertDialogData).toHaveBeenCalledWith({
+      createNewIfExist: true,
+      isUploadAction: true,
+      files: data.conversionFiles,
+      hasFilesWithoutConversion: true,
     });
   });
 
@@ -315,35 +340,6 @@ describe("UploadDataStore.handleUploadConflicts — characterization", () => {
     expect(
       fakes.dialogsStore.setConflictResolveDialogVisible,
     ).not.toHaveBeenCalled();
-  });
-
-  it("skips the existence check entirely inside an AI room", async () => {
-    const { store } = createTestUploadDataStore({
-      selectedFolderStore: { isAIRoom: true },
-    });
-    const data = makeStartUploadData({
-      files: [makeUploadFile({ toFolderId: 5 })],
-    });
-
-    vi.mocked(filesApi.checkIsFileExist).mockResolvedValue([
-      "document.docx",
-    ] as never);
-    vi.mocked(filesApi.getFolderInfo).mockResolvedValue({
-      title: "AI room",
-    } as never);
-
-    const handleUploadAndOptionalConversion = vi.fn();
-    store.handleUploadAndOptionalConversion =
-      handleUploadAndOptionalConversion as never;
-
-    await store.handleUploadConflicts(t, 5, data as never);
-
-    expect(filesApi.checkIsFileExist).not.toHaveBeenCalled();
-    expect(handleUploadAndOptionalConversion).toHaveBeenCalledWith(
-      data,
-      t,
-      true,
-    );
   });
 
   it("surfaces API failures via toastr and completes the progress bar", async () => {

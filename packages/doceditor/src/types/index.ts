@@ -47,6 +47,8 @@ import { TSettings } from "@docspace/shared/api/settings/types";
 import { HeaderProps, TBreadCrumb } from "@onlyoffice/apps-ui-kit/components/selector";
 import type {
   TSelectedFileInfo,
+  TFilesSelectorFile,
+  TFilesSelectorLoadedFiles,
   FilesSettingsDto,
   FolderDto,
   SdkFolderType,
@@ -54,6 +56,7 @@ import type {
 } from "@onlyoffice/apps-ui-kit/selectors/Files/FilesSelector.types";
 import type {
   ConflictResolveType,
+  DeepLinkType,
   FilesSelectorFilterTypes,
   FolderType,
   StartFillingMode,
@@ -224,6 +227,9 @@ export interface IInitialConfig {
   message?: undefined;
   startFilling?: boolean;
   startFillingMode?: StartFillingMode;
+  // True when the editor reports the fields renamed in the original form of a form-filling room. False with Document
+  // Server Community Edition, whose editors cannot tell the fields of the open form.
+  trackFormFieldChanges?: boolean;
   fillingSessionId?: string;
   fillingStatus?: boolean;
   quotaExceededScope?: number;
@@ -234,6 +240,8 @@ export type TError = {
   status?: "not-found" | "access-denied" | number | string;
   type?: string;
   editorUrl?: string;
+  /** What actually failed, for the error report only; never shown. */
+  cause?: string;
 };
 
 export type TResponse =
@@ -250,7 +258,11 @@ export type TResponse =
       hash?: string;
       shareKey?: string;
       deepLinkSettings?: number;
+      /** The signed-in user's own mode; set only on a phone while the portal mode is Choice. */
+      userDeepLinkMode?: DeepLinkType;
       baseSdkConfig?: TFrameConfig;
+      /** Whether the connected Document Server can edit encrypted files. */
+      docServiceEncryptionSupported?: boolean;
     }
   | {
       error: TError;
@@ -265,7 +277,11 @@ export type TResponse =
       hash?: string;
       shareKey?: string;
       deepLinkSettings?: number;
+      /** The signed-in user's own mode; set only on a phone while the portal mode is Choice. */
+      userDeepLinkMode?: DeepLinkType;
       baseSdkConfig?: TFrameConfig;
+      /** False when the server refused an encrypted file for that reason. */
+      docServiceEncryptionSupported?: false;
     };
 
 export type EditorProps = {
@@ -280,6 +296,8 @@ export type EditorProps = {
   errorMessage?: string;
   isSkipError?: boolean;
   filesSettings?: TFilesSettings;
+  /** Whether the connected Document Server can edit encrypted files. */
+  docServiceEncryptionSupported?: boolean;
   organizationName?: string;
   shareKey?: string;
 
@@ -328,7 +346,7 @@ export interface SelectFolderDialogProps {
     isFirstLoad: boolean,
     isSelectedParentFolder: boolean,
     selectedItemId: string | number | undefined,
-    selectedItemType: "rooms" | "files" | "agents" | undefined,
+    selectedItemType: "rooms" | "files" | undefined,
     isRoot: boolean,
     selectedItemSecurity:
       | TFileEntrySecurity
@@ -368,7 +386,7 @@ export interface SelectFileDialogProps {
     isFirstLoad: boolean,
     isSelectedParentFolder: boolean,
     selectedItemId: string | number | undefined,
-    selectedItemType: "rooms" | "files" | "agents" | undefined,
+    selectedItemType: "rooms" | "files" | undefined,
     isRoot: boolean,
     selectedItemSecurity:
       | TFileEntrySecurity
@@ -377,6 +395,7 @@ export interface SelectFileDialogProps {
     isDisabledFolder?: boolean,
     isInsideKnowledge?: boolean,
     isInsideResultStorage?: boolean,
+    isInsidePrivateRoom?: boolean,
   ) => boolean;
   isVisible: boolean;
   onClose: () => void;
@@ -391,7 +410,13 @@ export interface SelectFileDialogProps {
     selectedFileInfo: TSelectedFileInfo,
     isInsideKnowledge?: boolean,
     isInsideResultStorage?: boolean,
+    isInsidePrivateRoom?: boolean,
   ) => void | Promise<void>;
+  onFilesLoaded?: (
+    files: TFilesSelectorFile[],
+    context: TFilesSelectorLoadedFiles,
+  ) => void;
+  disabledItems?: (string | number)[];
   fileInfo: TFile;
   filesSettings: FilesSettingsDto;
   selectedFolderId?: string | number;
@@ -424,6 +449,12 @@ export interface UseEventsProps {
   openShareFormDialog?: VoidFunction;
   onOpenRoleMappingPanel?: (roles: TFormRole[]) => void;
   disconnectUsers?: () => Promise<void>;
+  takeFieldsSnapshot?: () => Promise<void>;
+  reportFieldChanges?: () => Promise<void>;
+  // modified: the document has changes not saved yet.
+  scheduleFieldChanges?: (modified: boolean) => void;
+  // Sends the renames as the editor is closed, after a short wait for a read on its way.
+  closeFieldChanges?: () => Promise<void>;
 }
 
 export interface UseInitProps {
@@ -487,6 +518,13 @@ export type TEditorConnector = {
     params: object[],
     callback: (response: object | { error: string }) => void,
   ) => void;
+  // Runs the command inside the editor, where Api is the document builder API; isNoCalc skips recalculating the document.
+  callCommand?: (
+    command: () => unknown,
+    callback: (result: unknown) => void,
+    isNoCalc?: boolean,
+  ) => void;
+  disconnect?: () => void;
 };
 
 export type TCatchError =
@@ -515,7 +553,7 @@ export type StartFillingSelectorDialogProps = {
     isFirstLoad: boolean,
     isSelectedParentFolder: boolean,
     selectedItemId: string | number | undefined,
-    selectedItemType: "rooms" | "files" | "agents" | undefined,
+    selectedItemType: "rooms" | "files" | undefined,
     isRoot: boolean,
     selectedItemSecurity:
       | TFileEntrySecurity

@@ -198,18 +198,6 @@ export const feedInfo = [
     actionType: FeedAction.Reorder,
   },
   //
-  // AGENTS
-  {
-    key: FeedActionKeys.AgentCreated,
-    targetType: FeedTarget.Agent,
-    actionType: FeedAction.Create,
-  },
-  {
-    key: FeedActionKeys.AgentRenamed,
-    targetType: FeedTarget.Agent,
-    actionType: FeedAction.Rename,
-  },
-  //
   // ROOM
   {
     key: FeedActionKeys.RoomCreated,
@@ -222,7 +210,37 @@ export const feedInfo = [
     actionType: FeedAction.Rename,
   },
   {
+    key: FeedActionKeys.SkillSetCreated,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Create,
+  },
+  {
+    key: FeedActionKeys.SkillSetRenamed,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Rename,
+  },
+  {
+    key: FeedActionKeys.KnowledgeBaseCreated,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Create,
+  },
+  {
+    key: FeedActionKeys.KnowledgeBaseRenamed,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Rename,
+  },
+  {
     key: FeedActionKeys.RoomCopied,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Copy,
+  },
+  {
+    key: FeedActionKeys.SkillSetCopied,
+    targetType: FeedTarget.Room,
+    actionType: FeedAction.Copy,
+  },
+  {
+    key: FeedActionKeys.KnowledgeBaseCopied,
     targetType: FeedTarget.Room,
     actionType: FeedAction.Copy,
   },

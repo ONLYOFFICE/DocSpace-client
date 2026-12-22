@@ -56,9 +56,11 @@ import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e";
 import { TariffState } from "@docspace/shared/enums";
 import type { Page } from "@playwright/test";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const apiUrl = (path: string) =>
   `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/${path}`;
@@ -141,6 +143,7 @@ const BOOT_ALLOWED = [
   "GET people/@self",
   "GET portal/payment/account",
   "GET portal/payment/customer/balance",
+  "GET portal/payment/customer/goodwill",
   "GET portal/payment/customerinfo",
   "GET portal/payment/quota",
   "GET portal/payment/quotas",
@@ -159,6 +162,9 @@ const TARIFF_PAGE_ALLOWED = [...BOOT_ALLOWED, "PUT portal/payment/url"];
 
 const WALLET_PAGE_ALLOWED = [
   ...BOOT_ALLOWED,
+  "GET portal/payment/accounting/prices/ai-search",
+  "GET portal/payment/accounting/prices/ai-tools",
+  "GET portal/payment/accounting/prices/ai-tools-byok",
   "GET portal/payment/customer/operations",
   "GET portal/payment/customer/usage",
   "GET portal/payment/topupsettings",

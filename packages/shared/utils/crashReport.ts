@@ -56,10 +56,13 @@ export const getCrashReport = (
     language: language || "en",
     errorMessage: error?.message,
     errorStack: error?.stack,
+    // Firebase refuses undefined values, so the field is set only when known.
+    ...(error?.cause ? { errorCause: String(error.cause) } : {}),
     localStorage: lsObject,
     reportTime,
     deviceInfo: deviceDetect(window.navigator.userAgent),
-    errorUrl: window.location.href,
+    // Spec: private-rooms/encryption-core, "The page of a visitor keeps the secret of a link to the address"
+    errorUrl: `${window.location.origin}${window.location.pathname}${window.location.search}`,
   };
 
   return report;

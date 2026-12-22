@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "MI aģents izveidots",
-  "AgentDeleted": "MI aģents izdzēsts",
-  "AgentUpdated": "MI aģents atjaunināts",
+  "AgentCreated": "Aģents izveidots",
+  "AgentDeleted": "Aģents dzēsts",
+  "AgentUpdated": "Aģents atjaunināts",
   "Before": "Pirms",
   "CreateWebhook": "Izveidojiet tīmekļa aizķeri",
   "DeleteHint": "Tīmekļa aizķere tiks neatgriezeniski izdzēsta.\nŠo darbību nevarēs atsaukt.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Grupa dzēsta",
   "GroupUpdated": "Grupa atjaunināta",
   "IndividualEvents": "Individuāli pasākumi",
+  "KnowledgeBaseCopied": "Zināšanu bāze nokopēta",
+  "KnowledgeBaseCreated": "Zināšanu bāze izveidota",
+  "KnowledgeBaseDeleted": "Zināšanu bāze dzēsta",
+  "KnowledgeBaseUpdated": "Zināšanu bāze atjaunināta",
   "NoResultsMatched": "Šim filtram neatbilst neviens rezultāts. Izmēģiniet citu vai notīriet filtru, lai skatītu visus vienumus.",
   "NotSent": "Nav nosūtīts",
   "PayloadIsTooLarge": "Datu lādiņš ir pārāk liels, lai to parādītu.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Atlasīt piegādes laiku",
   "SendEverything": "Sūtīt visu",
   "SettingsWebhook": "Tīmekļa aizķeres iestatījumi",
+  "SkillSetCopied": "Prasmju kopa nokopēta",
+  "SkillSetCreated": "Prasmju kopa izveidota",
+  "SkillSetDeleted": "Prasmju kopa dzēsta",
+  "SkillSetUpdated": "Prasmju kopa atjaunināta",
   "SSLHint": "Pēc noklusējuma mēs pārbaudām SSL sertifikātus, piegādājot datus.",
   "SSLVerification": "SSL verifikācija",
   "State": "Stāvoklis",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Tīmekļa aizķere ir noņemta",
   "Webhooks": "Tīmekļa aizķeres",
   "WebhooksGuide": "Tīmekļa aizķeru rokasgrāmata",
-  "WebhooksInfo": "Izmantojiet tīmekļa aizķeres, lai veiktu pielāgotas darbības jebkurā izmantotajā lietojumprogrammā vai tīmekļa vietnē, pamatojoties uz dažādiem notikumiem {{organizationName}} {{productName}}.\nŠeit varat izveidot un pārvaldīt visas savas tīmekļa aizķeres, konfigurēt tās un pārlūkot katras tīmekļa aizķeres vēsturi, lai pārbaudītu to veiktspēju."
+  "WebhooksInfo": "Izmantojiet tīmekļa aizķeres, lai veiktu pielāgotas darbības jebkurā izmantotajā lietojumprogrammā vai tīmekļa vietnē, pamatojoties uz dažādiem notikumiem {{organizationName}} {{productName}}.\nŠeit varat izveidot un pārvaldīt visas savas tīmekļa aizķeres, konfigurēt tās un pārlūkot katras tīmekļa aizķeres vēsturi, lai pārbaudītu to veiktspēju.",
+  "WebhookWasDeleted": "Šī tīmekļa aizķere ir izdzēsta"
 }

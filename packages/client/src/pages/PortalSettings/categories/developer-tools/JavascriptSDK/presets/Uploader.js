@@ -140,7 +140,6 @@ const Uploader = (props) => {
         <LabelGroup>
           {t("Common:Files")}
           <HelpButton
-            offsetRight={0}
             size={12}
             place="right"
             tooltipContent={
@@ -157,7 +156,6 @@ const Uploader = (props) => {
         <LabelGroup>
           {t("Common:Folders")}
           <HelpButton
-            offsetRight={0}
             size={12}
             place="right"
             tooltipContent={
@@ -179,7 +177,6 @@ const Uploader = (props) => {
         <LabelGroup>
           {isFolderMode ? t("SingleFolder") : t("SingleFile")}
           <HelpButton
-            offsetRight={0}
             size={12}
             place="right"
             tooltipContent={
@@ -200,7 +197,6 @@ const Uploader = (props) => {
         <LabelGroup>
           {isFolderMode ? t("MultipleFolders") : t("MultipleFiles")}
           <HelpButton
-            offsetRight={0}
             size={12}
             place="right"
             tooltipContent={
@@ -446,7 +442,6 @@ const Uploader = (props) => {
               <LabelGroup>
                 <Label className="label" text={t("Common:SelectFolder")} />
                 <HelpButton
-                  offsetRight={0}
                   size={12}
                   place="right-end"
                   tooltipContent={
@@ -520,7 +515,6 @@ const Uploader = (props) => {
               sizeUnits={fileSizeUnits}
               defaultUnit={defaultSizeUnit}
               setConfig={setConfig}
-              tabIndex={7}
               dataTestId="max_file_size"
               onSizeChange={setPerFileSize}
             />
@@ -534,7 +528,6 @@ const Uploader = (props) => {
                 sizeUnits={fileSizeUnits}
                 defaultUnit={defaultSizeUnit}
                 setConfig={setConfig}
-                tabIndex={8}
                 dataTestId="max_total_upload_size"
                 onSizeChange={setTotalSize}
                 availableUnits={totalAvailableUnits}
@@ -556,7 +549,6 @@ const Uploader = (props) => {
                 name="button_text"
                 value={config.linkMainText}
                 onChange={onChangeLinkFileText}
-                tabIndex={5}
                 testId="button_text_input"
               />
             </ControlsGroup>
@@ -568,7 +560,6 @@ const Uploader = (props) => {
                 name="helper_text"
                 value={config.secondaryText}
                 onChange={onChangeSecondaryText}
-                tabIndex={6}
                 testId="helper_text_input"
               />
             </ControlsGroup>

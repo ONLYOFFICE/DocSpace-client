@@ -69,11 +69,13 @@ import type { TLogo } from "@onlyoffice/apps-ui-kit/types";
 import { useDocsUserStore } from "@/app/(personal-files)/_store/DocsUserStore";
 
 import RoomHeader from "@/app/(docspace)/_components/info-panel/sub-components/RoomHeader";
+import { useInfoPanelRoomActions } from "@/app/(docspace)/_components/info-panel/helpers/useInfoPanelRoomActions";
+import { RoomActionsContext } from "@/app/(rooms)/_contexts/RoomActionsContext";
 
 import PrivateMembersView from "../members/PrivateMembersView";
 import { usePrivateDialogsStore } from "../../_store/PrivateDialogsStore";
 
-function getPrivateAvailableTabs(
+export function getPrivateAvailableTabs(
   selection: TFile | TFolder | null,
 ): InfoPanelViewType[] {
   if (!selection) return [InfoPanelView.infoDetails];
@@ -105,6 +107,8 @@ const PrivateInfoPanelBody = observer(
     const dialogs = usePrivateDialogsStore();
     const docsUser = useDocsUserStore();
     const user = docsUser.user as TUser | null;
+    // Spec: private-rooms/sdk-surface, "Membership from every entry point"
+    const roomActions = useInfoPanelRoomActions();
     const { selection, fileView, isVisible, isPinnedSelection } =
       infoPanelStore;
 
@@ -237,13 +241,15 @@ const PrivateInfoPanelBody = observer(
         data-testid="private_info_panel_body"
       >
         {showHeader && selection ? (
-          <RoomHeader
-            selection={selection as TFolder}
-            isMembersView={isMembersView}
-            hasEditAccess={hasEditAccess}
-            setSearchValue={setMemberSearch}
-            onInvite={handleAddUsers}
-          />
+          <RoomActionsContext.Provider value={roomActions}>
+            <RoomHeader
+              selection={selection as TFolder}
+              isMembersView={isMembersView}
+              hasEditAccess={hasEditAccess}
+              setSearchValue={setMemberSearch}
+              onInvite={handleAddUsers}
+            />
+          </RoomActionsContext.Provider>
         ) : null}
         {renderContent()}
       </div>
@@ -251,6 +257,11 @@ const PrivateInfoPanelBody = observer(
   },
 );
 
-export { InfoPanelHeader as PrivateInfoPanelHeader };
+// Spec: private-rooms/sdk-surface, "Share tab hidden for private items"
+const PrivateInfoPanelHeader = () => (
+  <InfoPanelHeader getTabs={getPrivateAvailableTabs} />
+);
+
+export { PrivateInfoPanelHeader };
 export { PrivateInfoPanelBody };
 export default PrivateInfoPanelBody;

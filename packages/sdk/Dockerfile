@@ -2,9 +2,8 @@ FROM mcr.microsoft.com/playwright:v1.58.1-noble
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-ENV NEXT_TELEMETRY_DISABLED=1
 
-# Playwright image ships with Node 22; upgrade to 24 as required by the project
+# Playwright image ships with Node 22; upgrade to 26 as required by the project
 RUN apt-get update && \
     apt-get install -y curl \
         fonts-noto-cjk \
@@ -17,13 +16,15 @@ RUN apt-get update && \
         fonts-open-sans \
         fonts-liberation \
         fontconfig && \
-    curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+ENV NEXT_TELEMETRY_DISABLED=1
+
 # Install PNPM
-RUN npm install -g pnpm@12.11.2
+RUN npm install -g pnpm@12.29.0
 
 WORKDIR /app
 
@@ -31,9 +32,10 @@ WORKDIR /app
 RUN pnpm config set store-dir /root/.local/share/pnpm/store
 
 # Copy package files first for better layer caching
-# `*.tgz` is optional: ui-kit and ai-chat come from npm, but a locally packed
-# tarball at the repo root can be referenced as `file:../../<name>.tgz` for
-# local development. A glob matching nothing is fine next to real sources.
+# `*.tgz` is optional: ui-kit, ai-chat and the plugin SDK come from npm, but a
+# locally packed tarball at the repo root can be referenced as
+# `file:../../<name>.tgz` for local development. A glob matching nothing is
+# fine next to real sources.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc *.tgz ./
 
 # Copy the source code with correct directory structure

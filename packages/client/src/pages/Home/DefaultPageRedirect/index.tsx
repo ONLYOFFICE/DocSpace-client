@@ -42,27 +42,39 @@ import { getDefaultStartPageUrl } from "SRC_DIR/helpers/defaultStartPage";
 
 type Props = {
   defaultFolderType?: SettingsStore["defaultFolderType"];
-  aiServicesEnabled?: SettingsStore["aiServicesEnabled"];
   isGuest?: boolean;
+  aiServicesEnabled?: boolean;
+  isPrivateRoomsSectionAvailable?: boolean;
+  isRoomsSectionAvailable?: boolean;
+  isFormsSectionAvailable?: boolean;
 };
 
 const DefaultPageRedirectComponent = ({
   defaultFolderType,
-  aiServicesEnabled,
   isGuest,
+  aiServicesEnabled,
+  isPrivateRoomsSectionAvailable,
+  isRoomsSectionAvailable,
+  isFormsSectionAvailable,
 }: Props) => {
   const defaultUrl = getDefaultStartPageUrl(defaultFolderType, {
-    aiServicesEnabled,
     isGuest,
+    aiServicesEnabled,
+    isPrivateRoomsSectionAvailable,
+    isRoomsSectionAvailable,
+    isFormsSectionAvailable,
   });
 
   return <Navigate to={defaultUrl} replace />;
 };
 
 export const DefaultPageRedirect = inject(
-  ({ settingsStore, userStore }: TStore) => ({
+  ({ settingsStore, userStore, appsStore }: TStore) => ({
     defaultFolderType: settingsStore.defaultFolderType,
-    aiServicesEnabled: settingsStore.aiServicesEnabled,
     isGuest: userStore.user?.isVisitor ?? false,
+    aiServicesEnabled: settingsStore.aiServicesEnabled,
+    isPrivateRoomsSectionAvailable: appsStore.isPrivateRoomsSectionAvailable,
+    isRoomsSectionAvailable: appsStore.isInstalled("ai-rooms"),
+    isFormsSectionAvailable: appsStore.isInstalled("ai-forms"),
   }),
 )(observer(DefaultPageRedirectComponent));

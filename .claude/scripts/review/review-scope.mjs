@@ -276,6 +276,11 @@ function main() {
     }
   }
   const selected = only ? repos.filter((r) => r.label === only) : repos;
+  if (only && !selected.length) {
+    throw new Error(
+      `--repo ${only}: not "." or a submodule of ${root}; review another checkout with git -C <path>`,
+    );
+  }
 
   if (opts.fetch) {
     for (const r of selected) {

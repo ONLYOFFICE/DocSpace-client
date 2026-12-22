@@ -48,26 +48,37 @@ const UnsavedChangesDialog: FC<UnsavedChangesDialogProps> = ({
   onClose,
   onCancel,
   onConfirm,
+  zIndex = 401,
+  description,
+  title,
+  confirmLabel,
 }) => {
   const { t, ready } = useTranslation(["Files", "Settings", "Common"]);
 
   useEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key === "Enter" && visible) {
+    // Spec: key-management, "Closing a key dialog with typed input asks for confirmation"
+    const onButton =
+      e.target instanceof Element &&
+      !!e.target.closest('button, [role="button"]');
+    if (e.key === "Enter" && visible && !e.defaultPrevented && !onButton) {
+      // Acted on: otherwise the same key goes on to press whatever receives
+      // the focus when this dialog closes.
+      e.preventDefault();
       onConfirm();
     }
   });
 
   return (
     <ModalDialog
-      zIndex={401}
+      zIndex={zIndex}
       visible={visible}
       onClose={onClose}
       isLoading={!ready}
       displayType={ModalDialogType.modal}
     >
-      <ModalDialog.Header>{t("Common:UnsavedChanges")}</ModalDialog.Header>
+      <ModalDialog.Header>{title ?? t("Common:UnsavedChanges")}</ModalDialog.Header>
       <ModalDialog.Body>
-        <Text>{t("Common:UnsavedChangesDescription")}</Text>
+        <Text>{description ?? t("Common:UnsavedChangesDescription")}</Text>
       </ModalDialog.Body>
       <ModalDialog.Footer>
         <Button
@@ -76,7 +87,7 @@ const UnsavedChangesDialog: FC<UnsavedChangesDialogProps> = ({
           key="OKButton"
           onClick={onConfirm}
           size={ButtonSize.normal}
-          label={t("Common:CloseMenu")}
+          label={confirmLabel ?? t("Common:CloseMenu")}
         />
         <Button
           scale

@@ -51,7 +51,7 @@ vi.mock("../../helpers/utils", () => ({
 }));
 
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
-import { FolderType } from "@docspace/shared/enums";
+import { FolderType, RoomsType } from "@docspace/shared/enums";
 
 import { TagChangeType } from "@docspace/shared/components/tag-management/TagManagement.types";
 
@@ -98,6 +98,50 @@ describe("SelectedFolderStore.toDefault", () => {
     });
 
     expect(store.private).toBe(false);
+  });
+});
+
+// Regression: an upload raised the room's file count both on upload finish
+// and on the socket "create" event, so one uploaded file counted as two.
+describe("SelectedFolderStore.countFileCreated", () => {
+  it("counts a file reported by both the upload and the socket once", () => {
+    const store = createStore();
+
+    store.setSelectedFolder({ id: 42, title: "Room", filesCount: 36 });
+
+    store.countFileCreated(100);
+    store.countFileCreated(100);
+
+    expect(store.filesCount).toBe(37);
+
+    store.countFileCreated(101);
+
+    expect(store.filesCount).toBe(38);
+  });
+
+  it("counts a file again when it comes back after being deleted", () => {
+    const store = createStore();
+
+    store.setSelectedFolder({ id: 42, title: "Room", filesCount: 36 });
+
+    store.countFileCreated(100);
+    store.countFileDeleted(100);
+    // restored from the trash with the same id
+    store.countFileCreated(100);
+
+    expect(store.filesCount).toBe(37);
+  });
+
+  it("counts the same id again after the folder is loaded anew", () => {
+    const store = createStore();
+
+    store.setSelectedFolder({ id: 42, title: "Room", filesCount: 36 });
+    store.countFileCreated(100);
+
+    store.setSelectedFolder({ id: 7, title: "Other", filesCount: 3 });
+    store.countFileCreated(100);
+
+    expect(store.filesCount).toBe(4);
   });
 });
 
@@ -157,6 +201,69 @@ describe("SelectedFolderStore.isRoomStorageQuotaExceeded", () => {
     });
 
     expect(store.isRoomStorageQuotaExceeded).toBe(false);
+  });
+
+  // A skill set and a knowledge base have a quota as a room does (the AI
+  // Chat quota setting), and the warning names them.
+  it("is true for a knowledge base that reached its quota, and names it", () => {
+    const store = createStore();
+
+    openRoom(store, {
+      rootFolderType: FolderType.AiHub,
+      roomType: RoomsType.KnowledgeRoom,
+      quotaLimit: 1024,
+      usedSpace: 2048,
+    });
+
+    expect(store.aiHubRoomKind).toBe("knowledgeBase");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("names a skill set from a folder inside it", () => {
+    const store = createStore();
+
+    store.setSelectedFolder({
+      id: 43,
+      title: "Subfolder",
+      rootFolderType: FolderType.AiHub,
+      parentRoomType: FolderType.InstructionsRoom,
+      navigationPath: [
+        {
+          id: 42,
+          title: "Skills",
+          isRoom: true,
+          isRootRoom: false,
+          quotaLimit: 10,
+          usedSpace: 10,
+        },
+        { id: 1, title: "AI", isRoom: false, isRootRoom: true },
+      ],
+    });
+
+    expect(store.aiHubRoomKind).toBe("skillSet");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("is true for an agent that reached its quota, and names it", () => {
+    const store = createStore();
+
+    openRoom(store, {
+      rootFolderType: FolderType.AiHub,
+      roomType: RoomsType.AiProjectRoom,
+      quotaLimit: 1024,
+      usedSpace: 2048,
+    });
+
+    expect(store.aiHubRoomKind).toBe("agent");
+    expect(store.isRoomStorageQuotaExceeded).toBe(true);
+  });
+
+  it("names no AI room outside the AI section", () => {
+    const store = createStore();
+
+    openRoom(store, { roomType: RoomsType.CustomRoom });
+
+    expect(store.aiHubRoomKind).toBeNull();
   });
 });
 

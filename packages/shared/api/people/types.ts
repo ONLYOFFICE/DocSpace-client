@@ -55,6 +55,16 @@ export type TFilterArea = "all" | "people" | "guests";
 
 export type TSortOrder = "descending" | "ascending";
 
+export type TUserServiceLimit = {
+  id: number;
+  scope: "Global" | "Custom";
+  amountValue: number | null;
+  amountConsumed: number;
+  currency: string | null;
+  period: "Day" | "Week" | "Month" | "Lifetime";
+  periodEnd: string | null;
+};
+
 export type TUserGroup = {
   id: string;
   manager: string;
@@ -86,12 +96,14 @@ export type TUser = {
   isSSO: boolean;
   quotaLimit?: number;
   usedSpace?: number;
+  aiServicesLimit?: TUserServiceLimit | null;
   id: string;
   displayName: string;
   avatarSmall: string;
   profileUrl: string;
   hasAvatar: boolean;
   theme?: ThemeKeys;
+  pluginTheme?: string | null;
   mobilePhone?: string;
   cultureName?: string;
   groups?: TUserGroup[];
@@ -117,6 +129,7 @@ export type TGetUserList = {
 
 export type TChangeTheme = {
   theme: ThemeKeys;
+  pluginTheme?: string | null;
 };
 
 export type TUserExistsResponse = {
@@ -151,9 +164,25 @@ export type TPeopleListItem = {
   isLDAP: boolean;
   quotaLimit: number | undefined;
   usedSpace: number | undefined;
+  aiServicesLimit: TUserServiceLimit | null | undefined;
   isCustomQuota: boolean | string | undefined;
   // createdBy: any; // TODO: fix type
   registrationDate: string | undefined;
   tfaAppEnabled: boolean | undefined;
 };
 
+/** `TaskProgressResponseDto`: the progress of a queued job of People. */
+export type TTaskProgress = {
+  id: string;
+  error: string;
+  percentage: number;
+  isCompleted: boolean;
+  status: number;
+  /**
+   * The private rooms a data removal or reassignment left with the account:
+   * nobody who could take them holds an encryption key. An empty list when
+   * every room moved; absent before the rooms are handed over and for a job
+   * that hands none over.
+   */
+  keptPrivateRoomIds?: number[] | null;
+};

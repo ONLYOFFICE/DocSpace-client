@@ -57,6 +57,9 @@ type DeviceUnlockRecord = {
   updatedAt: number;
 };
 
+/** A remembered-device record older than this is discarded on restore. */
+export const DEVICE_UNLOCK_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
 let dbPromise: Promise<IDBDatabase | null> | null = null;
 
 function openDB(): Promise<IDBDatabase | null> {
@@ -186,6 +189,11 @@ export async function restoreDeviceUnlock(
     await deleteRecord(userId);
     return null;
   }
+  // Spec: private-rooms/encryption-core, "Remembered device keeps the key in IndexedDB".
+  if (!isWithinMaxAge(record.updatedAt)) {
+    await deleteRecord(userId);
+    return null;
+  }
   try {
     const subtle = getCrypto();
     const plaintext = await subtle.decrypt(
@@ -207,13 +215,54 @@ export async function restoreDeviceUnlock(
   }
 }
 
+const isWithinMaxAge = (updatedAt: number) => {
+  const age = Date.now() - updatedAt;
+  return Number.isFinite(age) && age >= 0 && age <= DEVICE_UNLOCK_MAX_AGE_MS;
+};
+
+/** When the remembered record was written, or null if there is none or it expired. */
+export async function getDeviceUnlockWrittenAt(
+  userId: string,
+): Promise<number | null> {
+  if (!userId) return null;
+  const record = await getRecord(userId);
+  if (!record || !isWithinMaxAge(record.updatedAt)) return null;
+  return record.updatedAt;
+}
+
+/** The public key the remembered record was written for, or null. */
+export async function getDeviceUnlockPublicKey(
+  userId: string,
+): Promise<string | null> {
+  if (!userId) return null;
+  return (await getRecord(userId))?.publicKey ?? null;
+}
+
+/** Removes the remembered record of the user once it is past its maximum age. */
+export async function forgetExpiredDeviceUnlock(userId: string): Promise<void> {
+  if (!userId) return;
+  const record = await getRecord(userId);
+  if (record && !isWithinMaxAge(record.updatedAt)) await deleteRecord(userId);
+}
+
 export async function hasDeviceUnlock(userId: string): Promise<boolean> {
   if (!userId) return false;
   return (await getRecord(userId)) !== null;
 }
 
-export async function forgetDeviceUnlock(userId: string): Promise<void> {
+/**
+ * Removes the remembered record of the user; with a public key, only when
+ * the record was written for that key.
+ */
+export async function forgetDeviceUnlock(
+  userId: string,
+  publicKeyB64?: string,
+): Promise<void> {
   if (!userId) return;
+  if (publicKeyB64) {
+    const record = await getRecord(userId);
+    if (!record || record.publicKey !== publicKeyB64) return;
+  }
   await deleteRecord(userId);
 }
 

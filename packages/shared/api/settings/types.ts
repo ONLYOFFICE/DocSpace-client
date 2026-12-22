@@ -190,6 +190,7 @@ export type TSettings = {
     enabled: boolean;
     upload: boolean;
     delete: boolean;
+    personal?: boolean;
   };
   deepLink: {
     androidPackageName: string;
@@ -291,6 +292,7 @@ export type THelpCenterEntries = {
   connectzoom: string;
   creatingbackup: string;
   configuringsettings: string;
+  customfilter: string;
   docspacemanagingrooms: string;
   enterpriseinstall: string;
   enterpriseinstallscript: string;
@@ -303,6 +305,7 @@ export type THelpCenterEntries = {
   managingusers: string;
   oauth: string;
   passwordstrength: string;
+  privaterooms?: string;
   renaming: string;
   sessionlifetime: string;
   settings: string;
@@ -487,6 +490,8 @@ export type TVersionBuild = {
   docSpace: string;
   communityServer: string;
   documentServer: string;
+  /** Present only where the AI Tools service is deployed. */
+  aiTools?: string;
 };
 
 export type TMailDomainSettings = {

@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import {
+  canManagePrivateRoomLinks,
+  managesPrivateItemLinks,
+} from "@docspace/shared/services/private-room/private-links";
+import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import FileActionsOwnerReactSvgUrl from "PUBLIC_DIR/images/file.actions.owner.react.svg?url";
 import HistoryReactSvgUrl from "PUBLIC_DIR/images/history.react.svg?url";
 import HistoryFinalizedReactSvgUrl from "PUBLIC_DIR/images/history-finalized.react.svg?url";
@@ -50,11 +55,14 @@ import DownloadReactSvgUrl from "PUBLIC_DIR/images/icons/16/download.react.svg?u
 import CircleCrossSvgUrl from "PUBLIC_DIR/images/icons/16/circle.cross.svg?url";
 import DownloadAsReactSvgUrl from "PUBLIC_DIR/images/download-as.react.svg?url";
 import RenameReactSvgUrl from "PUBLIC_DIR/images/rename.react.svg?url";
+import type { TFile } from "@docspace/shared/api/files/types";
+import PencilReactSvgUrl from "PUBLIC_DIR/images/pencil.react.svg?url";
 import RemoveSvgUrl from "PUBLIC_DIR/images/remove.svg?url";
 import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
 import LockedReactSvgUrl from "PUBLIC_DIR/images/icons/16/locked.react.svg?url";
 import CopyReactSvgUrl from "PUBLIC_DIR/images/icons/16/copy.react.svg?url";
 import DuplicateReactSvgUrl from "PUBLIC_DIR/images/icons/16/duplicate.react.svg?url";
+import CatalogKnowledgeBasesReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.knowledge-bases.react.svg?url";
 import FormFillRectSvgUrl from "PUBLIC_DIR/images/form.fill.rect.svg?url";
 import AccessEditReactSvgUrl from "PUBLIC_DIR/images/access.edit.react.svg?url";
 import EyeReactSvgUrl from "PUBLIC_DIR/images/eye.react.svg?url";
@@ -89,6 +97,7 @@ import type { TTranslation } from "@docspace/shared/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { isLockedSharedRoom, trimSeparator } from "@docspace/shared/utils";
 import { removeOptions } from "SRC_DIR/helpers/filesUtils";
+import type { TMetadataSelection } from "SRC_DIR/pages/Home/InfoPanel/Body/views/Metadata/types";
 import {
   RoomsType,
   FolderType,
@@ -99,7 +108,8 @@ import { isFolder } from "@docspace/shared/utils/typeGuards";
 import {
   createMenuGroup,
   filterModel,
-  onClickEditAgent,
+  layoutAgentOptions,
+  layoutRoomOptions,
   onClickLinkForPortal,
   onEditRoomTemplate,
   onShowEditingToast,
@@ -108,6 +118,23 @@ import {
 import type { TContextItem, TContextOption, TMenuGroupConfig } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
 import type { TSelectionItem } from "./types";
+
+// The room part and the file part of the option list each carry a
+// "separator1", and a room's list keeps both. The menu keys its rows by `key`,
+// so a repeated separator key is told apart by its position; a separator has
+// no identity of its own.
+const withUniqueSeparatorKeys = (options: ContextMenuModel[]) => {
+  const seen = new Set<string | number>();
+
+  return options.map((option, index) => {
+    if (!option.isSeparator) return option;
+    if (!seen.has(option.key)) {
+      seen.add(option.key);
+      return option;
+    }
+    return { ...option, key: `${option.key}-${index}` };
+  });
+};
 
 export const getFilesContextOptionsImpl = (
   self: ContextOptionsStore,
@@ -281,20 +308,34 @@ export const getFilesContextOptionsImpl = (
   }
 
   const isArchive = item.rootFolderType === FolderType.Archive;
-  const isAIAgent =
-    item.isAIAgent ??
-    (item.rootFolderType === FolderType.AIAgents &&
-      item.roomType === RoomsType.AIRoom);
   const isFormSpace = item.roomType === RoomsType.FormRoom;
+  // A room of type 12 is an agent: its menu speaks of an agent.
+  const isAgent = item.roomType === RoomsType.AiProjectRoom;
+  // A knowledge base and a skill set are rooms too, and are named so.
+  const isKnowledgeBase = item.roomType === RoomsType.KnowledgeRoom;
+  const isSkillSet = item.roomType === RoomsType.InstructionsRoom;
 
-  const isKnowledgeOrResult =
-    item.isAIAgent && (item.isInsideKnowledge || item.isInsideResultStorage);
+  // A private room reports no right to copy a link: who manages its links
+  // is told by the room itself.
+  const hasShareLinkRights = item.private
+    ? canManagePrivateRoomLinks(
+        item as unknown as TRoom,
+        self.filesSettingsStore.privateRoomLinks,
+      )
+    : isPublicRoom
+      ? item.security?.Read
+      : item.shared
+        ? item.security?.CopySharedLink
+        : item.security?.EditAccess;
 
-  const hasShareLinkRights = isPublicRoom
-    ? item.security?.Read
-    : item.shared
-      ? item.security?.CopySharedLink
-      : item.security?.EditAccess;
+  // An entry of a private room reports no right to share either: who manages
+  // its links is told by the count of links the server answers to them alone.
+  const canShareItem =
+    item.canShare ||
+    managesPrivateItemLinks(
+      item as { externalLinksCount?: number; rootFolderType?: FolderType },
+      self.filesSettingsStore.privateRoomLinks,
+    );
 
   const { isFiltered } = self.filesStore;
   const { isIndexedFolder, security } = self.selectedFolderStore;
@@ -407,11 +448,20 @@ export const getFilesContextOptionsImpl = (
           ? t("Common:Open")
           : t("Common:Preview"),
       icon: EyeReactSvgUrl,
-      onClick: () =>
-        self.treeFoldersStore.isRecentFolder ||
-        self.treeFoldersStore.isFavoritesFolder
-          ? self.gotoDocEditor(item)
-          : self.onPreviewClick(item),
+      onClick: () => {
+        // A skill is read as a skill, in the dialog of its instructions,
+        // not as the Markdown file that holds it in the document editor.
+        if (isSkillFile(item, self.selectedFolderStore)) {
+          self.dialogsStore.setEditSkillFile(item as unknown as TFile, true);
+          return;
+        }
+        if (
+          self.treeFoldersStore.isRecentFolder ||
+          self.treeFoldersStore.isFavoritesFolder
+        )
+          self.gotoDocEditor(item);
+        else self.onPreviewClick(item);
+      },
       disabled: false,
     },
     separator0,
@@ -452,23 +502,23 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_edit-room",
       key: "edit-room",
-      label: isFormSpace ? t("Common:EditFormSpace") : t("Common:EditRoom"),
+      label: isAgent
+        ? t("Common:EditAgent")
+        : isKnowledgeBase
+          ? t("Common:EditKnowledgeBase")
+          : isSkillSet
+            ? t("Common:EditSkillSet")
+            : isFormSpace
+              ? t("Common:EditFormSpace")
+              : t("Common:EditRoom"),
       icon: SettingsReactSvgUrl,
       onClick: () => self.onClickEditRoom(item),
       disabled: false,
     },
     {
-      id: "option_edit-agent",
-      key: "edit-agent",
-      label: t("Common:EditAgent"),
-      icon: SettingsReactSvgUrl,
-      onClick: () => onClickEditAgent(item),
-      disabled: false,
-    },
-    {
       id: "option_invite-users-to-room",
       key: "invite-users-to-room",
-      label: t("Common:InviteContacts"),
+      label: isAgent ? t("Common:ShareAgent") : t("Common:InviteContacts"),
       icon: PersonReactSvgUrl,
       onClick: () => self.onClickInviteUsers(item.id, item.roomType),
       disabled: false,
@@ -479,9 +529,13 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:CopyLink"),
       icon: InvitationLinkReactSvgUrl,
       onClick: () => self.onCopyLink(item, t),
+      // A shareable file copies its external link instead; the AI rooms
+      // have none, so their files keep this one.
       disabled: item.isTemplate
         ? false
-        : (!item.isRoom && item.canShare) ||
+        : (!item.isRoom &&
+            item.canShare &&
+            item.rootFolderType !== FolderType.AiHub) ||
           (isPublicRoomType && hasShareLinkRights) ||
           Boolean(
             item.external && (item.isLinkExpired || item.passwordProtected),
@@ -501,6 +555,36 @@ export const getFilesContextOptionsImpl = (
       label: t("Files:AnalyzeResponses"),
       icon: AISvgUrl,
       onClick: () => self.askAI(item, true),
+      disabled: false,
+    },
+    {
+      key: "separator-metadata-ai",
+      isSeparator: true,
+    },
+    {
+      id: "option_fill-metadata-ai",
+      key: "fill-metadata-ai",
+      label: t("Files:FillMetadata"),
+      icon: AISvgUrl,
+      onClick: () =>
+        self.dialogsStore.setMetadataAIPanelData({
+          visible: true,
+          item: item as TMetadataSelection,
+          mode: "fill",
+        }),
+      disabled: false,
+    },
+    {
+      id: "option_suggest-metadata-ai",
+      key: "suggest-metadata-ai",
+      label: t("Files:GenerateMetadata"),
+      icon: AISvgUrl,
+      onClick: () =>
+        self.dialogsStore.setMetadataAIPanelData({
+          visible: true,
+          item: item as TMetadataSelection,
+          mode: "suggest",
+        }),
       disabled: false,
     },
     {
@@ -580,6 +664,14 @@ export const getFilesContextOptionsImpl = (
       disabled: !item.security?.Duplicate,
     },
     {
+      id: "option_create-knowledge-base",
+      key: "create-knowledge-base",
+      label: t("Common:CreateKnowledgeBase"),
+      icon: CatalogKnowledgeBasesReactSvgUrl,
+      onClick: () => self.onCreateKnowledgeBase(item, t),
+      disabled: !item.security?.CreateKnowledgeBase,
+    },
+    {
       id: "option_reconnect-storage",
       key: "reconnect-storage",
       label: t("Common:ReconnectStorage"),
@@ -609,7 +701,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:CopySharedLink"),
       icon: TabletLinkReactSvgUrl,
       onClick: () => self.handleCopyPrimaryLink(item, t),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_manage-links",
@@ -617,7 +709,7 @@ export const getFilesContextOptionsImpl = (
       label: t("Common:SharingSettings"),
       icon: SettingsReactSvgUrl,
       onClick: () => self.onClickShare(item),
-      disabled: !item.canShare,
+      disabled: !canShareItem,
     },
     {
       id: "option_copy-external-link",
@@ -659,7 +751,13 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_room-info",
       key: "room-info",
-      label: item.isAIAgent ? t("Common:AgentInfo") : t("Common:RoomInfo"),
+      label: isAgent
+        ? t("Common:AgentInfo")
+        : isKnowledgeBase
+          ? t("Common:KnowledgeBaseInfo")
+          : isSkillSet
+            ? t("Common:SkillSetInfo")
+            : t("Common:RoomInfo"),
       icon: InfoOutlineReactSvgUrl,
       onClick: () => self.onShowInfoPanel(item),
       disabled: isPublicRoom || Boolean(item.external && item.isLinkExpired),
@@ -760,12 +858,18 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_change-room-owner",
       key: "change-room-owner",
-      label: isFormSpace
-        ? t("Common:ChangeFormSpaceOwner")
-        : t("Common:ChangeRoomOwner"),
+      label: isAgent
+        ? t("Common:AIProjectChangeOwner")
+        : isKnowledgeBase
+          ? t("Common:ChangeKnowledgeBaseOwner")
+          : isSkillSet
+            ? t("Common:ChangeSkillSetOwner")
+            : isFormSpace
+              ? t("Common:ChangeFormSpaceOwner")
+              : t("Common:ChangeRoomOwner"),
       icon: ReconnectSvgUrl,
       onClick: self.onChangeRoomOwner,
-      disabled: isAIAgent,
+      disabled: false,
     },
     {
       id: "option_remove-from-group",
@@ -814,7 +918,7 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_mark-read",
       key: "mark-read",
-      label: t("MarkRead"),
+      label: t("Common:MarkRead"),
       icon: TickRoundedSvgUrl,
       onClick: () => self.onClickMarkRead(item),
       disabled: false,
@@ -865,6 +969,15 @@ export const getFilesContextOptionsImpl = (
     },
     indexOptions,
     {
+      id: "option_edit-skill",
+      key: "edit-skill",
+      label: t("Common:EditSkill"),
+      icon: PencilReactSvgUrl,
+      // A skill is a file: the option is offered for nothing else.
+      onClick: () => self.dialogsStore.setEditSkillFile(item as unknown as TFile),
+      disabled: false,
+    },
+    {
       id: "option_rename",
       key: "rename",
       label: t("Common:Rename"),
@@ -893,26 +1006,21 @@ export const getFilesContextOptionsImpl = (
       disabled: false,
     },
     {
-      id: "option_change-room-owner",
-      key: "change-agent-owner",
-      label: t("Common:OwnerChange"),
-      icon: ReconnectSvgUrl,
-      onClick: self.onChangeRoomOwner,
-      disabled: !isAIAgent,
-    },
-    {
       id: "option_leave-room",
       key: "leave-room",
-      label: isAIAgent
+      label: isAgent
         ? t("Common:LeaveTheAgent")
-        : isFormSpace
-          ? t("Common:LeaveTheFormSpace")
-          : t("Common:LeaveTheRoom"),
+        : isKnowledgeBase
+          ? t("Common:LeaveTheKnowledgeBase")
+          : isSkillSet
+            ? t("Common:LeaveTheSkillSet")
+            : isFormSpace
+              ? t("Common:LeaveTheFormSpace")
+              : t("Common:LeaveTheRoom"),
       icon: LeaveRoomSvgUrl,
       onClick: self.onLeaveRoom,
-      disabled: isKnowledgeOrResult
-        ? false
-        : isArchive || !item.inRoom || isPublicRoom || Boolean(item.external),
+      disabled:
+        isArchive || !item.inRoom || isPublicRoom || Boolean(item.external),
     },
     {
       id: "option_archive-room",
@@ -947,16 +1055,20 @@ export const getFilesContextOptionsImpl = (
       key: "delete",
       label: isRootThirdPartyFolder
         ? t("Common:Disconnect")
-        : isAIAgent
-          ? t("Common:DeleteAgent")
-          : item.isTemplate
-            ? t("Files:DeleteTemplateAction")
-            : item.isRoom
-              ? isFormSpace
-                ? t("Common:DeleteFormSpace")
-                : t("Common:DeleteRoom")
-              : t("Common:Delete"),
-      icon: item.isRoom && !isAIAgent ? RemoveOutlineSvgUrl : TrashReactSvgUrl,
+        : item.isTemplate
+          ? t("Files:DeleteTemplateAction")
+          : item.isRoom
+            ? isAgent
+              ? t("Common:DeleteAgent")
+              : isKnowledgeBase
+                ? t("Common:DeleteKnowledgeBase")
+                : isSkillSet
+                  ? t("Common:DeleteSkillSet")
+                  : isFormSpace
+                    ? t("Common:DeleteFormSpace")
+                    : t("Common:DeleteRoom")
+            : t("Common:Delete"),
+      icon: item.isRoom ? RemoveOutlineSvgUrl : TrashReactSvgUrl,
       onClick: () => self.onDelete(item, t),
       disabled: item.isTemplate ? !isTemplateOwner : false,
     },
@@ -1029,22 +1141,7 @@ export const getFilesContextOptionsImpl = (
       !(isCollaborator && option.key === "create-room"),
   );
 
-  let minItemsCount = 3;
-  if (item.isAIAgent && item.inRoom) {
-    if (self.userStore?.user?.isAdmin || self.userStore?.user?.isOwner) {
-      if (
-        item.access === ShareAccessRights.RoomManager ||
-        item.access === ShareAccessRights.None
-      ) {
-        minItemsCount = 1;
-      }
-    } else if (
-      item.access === ShareAccessRights.RoomManager ||
-      item.access === ShareAccessRights.None
-    ) {
-      minItemsCount = 1;
-    }
-  }
+  const minItemsCount = 3;
 
   const showInfoOption = newOptions.find(
     (option) => option.key === "show-info",
@@ -1057,6 +1154,7 @@ export const getFilesContextOptionsImpl = (
     [
       { key: "save-as-template" },
       { key: "duplicate-room" },
+      { key: "create-knowledge-base" },
       { key: "download" },
       { key: "room-info" },
       { key: "embedding-settings" },
@@ -1066,16 +1164,20 @@ export const getFilesContextOptionsImpl = (
     [{ key: "change-room-owner" }, { key: "change-agent-owner" }],
   ];
 
-  const menuGroupsConfig: TMenuGroupConfig[] = [
-    {
-      groupKey: "more-options",
-      groupLabel: t("Common:MoreOptions"),
-      groupIcon: DotsHorizontalUrl,
-      itemKeys: moreOptionsItemKeys,
-      needsGrouping: true,
-      minItemsCount,
-    },
-  ];
+  // An agent's menu keeps its items in its own order, none of them folded
+  // under More options.
+  const menuGroupsConfig: TMenuGroupConfig[] = isAgent
+    ? []
+    : [
+        {
+          groupKey: "more-options",
+          groupLabel: t("Common:MoreOptions"),
+          groupIcon: DotsHorizontalUrl,
+          itemKeys: moreOptionsItemKeys,
+          needsGrouping: true,
+          minItemsCount,
+        },
+      ];
 
   if (!item.isRoom) {
     menuGroupsConfig.push({
@@ -1093,6 +1195,20 @@ export const getFilesContextOptionsImpl = (
       needsGrouping: true,
       minItemsCount: 1,
     });
+
+    menuGroupsConfig.push({
+      groupKey: "ai-tools",
+      groupLabel: t("Files:AITools"),
+      groupIcon: AISvgUrl,
+      itemKeys: [
+        "ask-ai",
+        "analyze-responses",
+        "fill-metadata-ai",
+        "suggest-metadata-ai",
+      ],
+      needsGrouping: false,
+      minItemsCount: 1,
+    });
   }
 
   const downloadOption = newOptions.find((option) => option.key === "download");
@@ -1105,14 +1221,23 @@ export const getFilesContextOptionsImpl = (
   );
 
   if (downloadOption && (downloadAsOption || downloadEncryptedOption)) {
+    // Spec: private-rooms/file-operations, "Download submenu names both results"
     const originalDownloadOption = {
       ...downloadOption,
       key: "download-original",
-      label: t("Common:OriginalFormat"),
+      label: downloadEncryptedOption
+        ? t("Common:DownloadDecryptedCopy")
+        : t("Common:OriginalFormat"),
     };
 
     newOptions = [
-      ...newOptions.filter((option) => option.key !== "download"),
+      ...newOptions
+        .filter((option) => option.key !== "download")
+        .map((option) =>
+          option.key === "download-encrypted"
+            ? { ...option, label: t("Common:DownloadEncryptedCopy") }
+            : option,
+        ),
       originalDownloadOption,
     ];
 
@@ -1130,7 +1255,7 @@ export const getFilesContextOptionsImpl = (
     });
   }
 
-  if (showInfoOption && showVersionHistoryOption) {
+  if (showVersionHistoryOption && (showInfoOption || isInfoPanel)) {
     menuGroupsConfig.push({
       groupKey: "info",
       groupLabel: t("Common:MoreOptions"),
@@ -1143,7 +1268,7 @@ export const getFilesContextOptionsImpl = (
         ],
       ],
       needsGrouping: true,
-      minItemsCount: 1,
+      minItemsCount: showInfoOption ? 1 : 0,
     });
   }
 
@@ -1222,17 +1347,7 @@ export const getFilesContextOptionsImpl = (
         });
         defaultPlugins.forEach((p) => moreOptionsGroup.items!.push(p));
       } else {
-        const externalLinkIdx = resultOptions.findIndex(
-          (o) => o.key === "external-link",
-        );
-        const roomMembersLinkIdx = resultOptions.findIndex(
-          (o) => o.key === "link-for-room-members",
-        );
-        const menuIdx =
-          externalLinkIdx !== -1 ? externalLinkIdx : roomMembersLinkIdx;
-        const pluginInsertIdx = menuIdx !== -1 ? menuIdx + 1 : 1;
-
-        resultOptions.splice(pluginInsertIdx, 0, {
+        resultOptions.push({
           id: "option_more-options",
           key: "more-options",
           label: t("Common:MoreOptions"),
@@ -1251,12 +1366,22 @@ export const getFilesContextOptionsImpl = (
   );
 
   if (!item.isRoom) {
+    // A Share submenu left with one item is not built: the item stays bare
+    // and takes the submenu's place.
+    const BARE_SHARE_KEYS = [
+      "link-for-room-members",
+      "copy-shared-link",
+      "manage-links",
+      "create-room",
+    ];
     const groups = item.isFolder
       ? [
           ["select", "open", "mark-read", "open-location"],
+          ["ai-tools", "fill-metadata-ai", "suggest-metadata-ai"],
           [
             "update-xlsx-data",
             "share",
+            ...BARE_SHARE_KEYS,
             "move",
             // a one-item "move" category is replaced by this bare option
             "move-to",
@@ -1265,7 +1390,7 @@ export const getFilesContextOptionsImpl = (
             "download-encrypted",
             "rename",
           ],
-          ["mark-as-favorite", "show-info"],
+          ["mark-as-favorite", "show-info", "more-options"],
           ["restore"],
           ["remove-from-favorites", "remove-shared-folder-or-file", "delete"],
         ]
@@ -1276,6 +1401,7 @@ export const getFilesContextOptionsImpl = (
             "open-pdf",
             "fill-form",
             "edit",
+            "edit-skill",
             "start-filling",
             "vectorization",
             "preview",
@@ -1283,10 +1409,17 @@ export const getFilesContextOptionsImpl = (
             "open-location",
           ],
           ["filling-status", "reset-and-start-filling"],
-          ["ask-ai", "analyze-responses"],
+          [
+            "ai-tools",
+            "ask-ai",
+            "analyze-responses",
+            "fill-metadata-ai",
+            "suggest-metadata-ai",
+          ],
           [
             "update-xlsx-data",
             "share",
+            ...BARE_SHARE_KEYS,
             "move",
             "move-to",
             "copy-to",
@@ -1301,6 +1434,7 @@ export const getFilesContextOptionsImpl = (
             "custom-filter",
             "info",
             "show-info",
+            "more-options",
           ],
           ["restore"],
           [
@@ -1327,6 +1461,24 @@ export const getFilesContextOptionsImpl = (
       frameActionsPlaced = true;
     };
 
+    // An option no group names keeps a row of its own, ahead of the frame
+    // actions and of the group that removes the item: Delete stays last.
+    let leftoversPlaced = false;
+    const placeLeftovers = () => {
+      const placedKeys = groups.flat();
+      items.forEach((option) => {
+        if (placedKeys.includes(option.key)) return;
+        if (result.length > 0 && !result[result.length - 1].isSeparator) {
+          result.push({
+            key: `separator${folderSeparatorIndex++}`,
+            isSeparator: true,
+          });
+        }
+        result.push(option);
+      });
+      leftoversPlaced = true;
+    };
+
     groups.forEach((group) => {
       const groupItems: TContextOption[] = [];
 
@@ -1338,11 +1490,16 @@ export const getFilesContextOptionsImpl = (
       if (groupItems.length > 0) {
         const isDeleteGroup = group.includes("delete");
 
+        if (isDeleteGroup && !leftoversPlaced) placeLeftovers();
         if (isDeleteGroup && !frameActionsPlaced) placeFrameActions();
         const shouldAddSeparator =
           result.length > 0 && (groupItems.length >= 2 || isDeleteGroup);
 
-        if (group.includes("restore") || group.includes("ask-ai")) {
+        if (
+          group.includes("restore") ||
+          group.includes("ask-ai") ||
+          group.includes("suggest-metadata-ai")
+        ) {
           result.push({
             key: `separator${folderSeparatorIndex++}`,
             isSeparator: true,
@@ -1359,20 +1516,8 @@ export const getFilesContextOptionsImpl = (
       }
     });
 
+    if (!leftoversPlaced) placeLeftovers();
     if (!frameActionsPlaced) placeFrameActions();
-
-    items.forEach((option) => {
-      const isInGroups = groups.flat().includes(option.key);
-      if (!isInGroups) {
-        if (result.length > 0 && !result[result.length - 1].isSeparator) {
-          result.push({
-            key: `separator${folderSeparatorIndex++}`,
-            isSeparator: true,
-          });
-        }
-        result.push(option);
-      }
-    });
 
     // Insert plugin items according to their placement
     const newResult = placePlugins(result, pluginItems);
@@ -1393,27 +1538,32 @@ export const getFilesContextOptionsImpl = (
     }
   }
 
-  if (frameActions.length > 0) {
-    const roomExitIndex = resultOptions.findIndex((option) =>
-      ["leave-room", "archive-room", "unarchive-room", "delete"].includes(
-        option.key,
+  if (isAgent) {
+    return withUniqueSeparatorKeys(
+      trimSeparator(
+        placePlugins(
+          layoutAgentOptions(resultOptions, frameActions),
+          pluginItems,
+        ) as ContextMenuModel[],
       ),
-    );
-
-    let insertIndex =
-      roomExitIndex === -1 ? resultOptions.length : roomExitIndex;
-    if (resultOptions[insertIndex - 1]?.isSeparator) insertIndex -= 1;
-
-    resultOptions.splice(
-      insertIndex,
-      0,
-      { key: "separator-custom-actions", isSeparator: true },
-      ...frameActions,
-      { key: "separator-after-custom-actions", isSeparator: true },
     );
   }
 
-  const newResult = placePlugins(resultOptions, pluginItems);
+  const usedSeparatorKeys = new Set<string>();
+  const roomOptions = layoutRoomOptions(resultOptions, frameActions).map(
+    (option, index) => {
+      if (!option.isSeparator) return option;
+      if (!usedSeparatorKeys.has(option.key)) {
+        usedSeparatorKeys.add(option.key);
+        return option;
+      }
+      return { ...option, key: `${option.key}_${index}` };
+    },
+  );
 
-  return trimSeparator(newResult as ContextMenuModel[]);
+  const newResult = placePlugins(roomOptions, pluginItems);
+
+  return withUniqueSeparatorKeys(
+    trimSeparator(newResult as ContextMenuModel[]),
+  );
 };

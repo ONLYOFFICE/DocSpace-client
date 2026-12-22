@@ -64,6 +64,7 @@ const AdminMessage = (props) => {
   } = props;
   const [type, setType] = useState("");
   const [showReminder, setShowReminder] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -139,13 +140,23 @@ const AdminMessage = (props) => {
     }
   };
 
-  const onSaveClick = () => {
+  const onSaveClick = async () => {
+    if (isSaving) return;
+
     const turnOn = type === "enable";
-    setMessageSettings(turnOn);
-    toastr.success(t("Common:SuccessfullySaveSettingsMessage"));
-    saveToSessionStorage("currentAdminMessageSettings", type);
-    saveToSessionStorage("defaultAdminMessageSettings", type);
-    setShowReminder(false);
+    setIsSaving(true);
+
+    try {
+      await setMessageSettings(turnOn);
+      toastr.success(t("Common:SuccessfullySaveSettingsMessage"));
+      saveToSessionStorage("currentAdminMessageSettings", type);
+      saveToSessionStorage("defaultAdminMessageSettings", type);
+      setShowReminder(false);
+    } catch (error) {
+      toastr.error(error);
+    }
+
+    setIsSaving(false);
   };
 
   const onCancelClick = () => {
@@ -186,7 +197,7 @@ const AdminMessage = (props) => {
         className={styles.box}
         fontSize="13px"
         fontWeight="400"
-        name="group"
+        name="admin-message"
         orientation="vertical"
         spacing="8px"
         dataTestId="administrator_message_radio_button_group"
@@ -213,6 +224,7 @@ const AdminMessage = (props) => {
         onSaveClick={onSaveClick}
         onCancelClick={onCancelClick}
         showReminder={showReminder}
+        isSaving={isSaving}
         reminderText={t("Common:YouHaveUnsavedChanges")}
         saveButtonLabel={t("Common:SaveButton")}
         cancelButtonLabel={t("Common:CancelButton")}

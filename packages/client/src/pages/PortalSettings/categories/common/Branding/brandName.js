@@ -41,6 +41,7 @@ import { BrandName as BrandNamePage } from "@docspace/shared/pages/Branding/Bran
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { isManagement } from "@docspace/shared/utils/common";
 import { BRAND_NAME_REGEX } from "@docspace/shared/constants";
+import PaidBadge from "SRC_DIR/components/PaidBadge";
 import { DeviceType } from "@docspace/shared/enums";
 
 import { useResponsiveNavigation } from "@docspace/shared/hooks/useResponsiveNavigation";
@@ -123,6 +124,7 @@ const BrandNameComponent = (props) => {
       isSettingPaid={isSettingPaid}
       showNotAvailable={showNotAvailable}
       standalone={standalone}
+      paidBadge={<PaidBadge className="paid-badge" fontWeight="700" />}
       isSaving={isSaving}
       isBrandNameLoaded={isBrandNameLoaded}
       defaultBrandName={defaultBrandName}

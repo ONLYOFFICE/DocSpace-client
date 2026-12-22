@@ -61,6 +61,7 @@
 // content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
+import { PrivateRoomInviteContext } from "@docspace/shared/services/private-room/invite-panel-rules";
 import React, {
   useEffect,
   useState,
@@ -82,10 +83,18 @@ import {
   RoomsType,
 } from "@docspace/shared/enums";
 import type { TUser } from "@docspace/shared/api/people/types";
+import {
+  notInvitedReasons,
+  sendPrivateRoomInvitations,
+  type TInviteOutcome,
+  type TInviteeVerification,
+} from "@docspace/shared/services/private-room/room-member-flows";
+import type { SkippedRoomMember } from "@docspace/shared/services/private-room/room-encryption";
 
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { ButtonSize } from "@onlyoffice/apps-ui-kit/components/button/Button.enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { isDesktop, isMobile } from "@docspace/shared/utils";
 import api from "@docspace/shared/api";
 import { getAccessOptions } from "@docspace/shared/utils/getAccessOptions";
@@ -189,15 +198,26 @@ type InvitePanelProps = {
   culture?: string;
   onMembersUpdated?: () => void;
   /**
-   * Invoked after `setRoomSecurity` resolves successfully but BEFORE the panel
-   * closes. Private rooms use this hook to run `addMembersToEncryptedRoom`,
-   * which wraps file DEKs for the new recipients. The panel surfaces thrown
-   * errors as toasts and stays open on failure.
+   * Invoked before `setRoomSecurity` with the invitees who are portal users.
+   * Private rooms use it to verify their keys: the ones it skips are left
+   * out of the security update and reported in the result.
+   */
+  onVerifyInvitees?: (
+    memberIds: string[],
+    displayNamesByMemberId: Record<string, string>,
+  ) => Promise<TInviteeVerification>;
+  /**
+   * Invoked once `setRoomSecurity` has resolved. Private rooms use it to
+   * wrap the file keys for the new members. The panel has closed by then;
+   * the notices of the outcome it resolves with are shown as toasts, and a
+   * rejection as an error toast. `skipped` names the invitees
+   * `onVerifyInvitees` left out.
    */
   onInviteSubmitted?: (
     memberIds: string[],
     displayNamesByMemberId: Record<string, string>,
-  ) => Promise<void>;
+    skipped: SkippedRoomMember[],
+  ) => Promise<TInviteOutcome | null>;
   /**
    * Optional async gate called BEFORE `setRoomSecurity`. Return `true` to
    * proceed, `false` to abort the submission without error (the callee is
@@ -220,6 +240,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
   isPrivateRoom = false,
   culture,
   onMembersUpdated,
+  onVerifyInvitees,
   onInviteSubmitted,
   onBeforeSubmit,
 }) => {
@@ -252,6 +273,13 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
   const [hasErrors, setHasErrors] = useState(false);
   const [shareLinks, setShareLinks] = useState<ShareLink[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  // Spec: private-rooms/room-membership, "An invitation that invited nobody keeps the invite form"
+  const [notInvited, setNotInvited] = useState<string[]>([]);
+
+  // The reasons describe the list as it was sent; a changed list is a new one.
+  useEffect(() => {
+    setNotInvited([]);
+  }, [inviteItems]);
   const [externalLinksVisible, setExternalLinksVisible] = useState(false);
   const [activeLink, setActiveLink] = useState<ShareLink>({});
   const [addUsersPanelVisible, setAddUsersPanelVisible] = useState(false);
@@ -271,6 +299,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
   // ─── Handlers ───────────────────────────────────────────────────────────────
 
   const handleClose = () => {
+    setNotInvited([]);
     setInviteItems([]);
     onClose();
   };
@@ -638,6 +667,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
 
     try {
       setIsLoading(true);
+      setNotInvited([]);
 
       // Pre-submit identity gate: callers (e.g. private rooms) can verify that
       // encryption keys are unlocked before the server grants room access.
@@ -649,42 +679,112 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
         }
       }
 
-      const result = (await api.rooms.setRoomSecurity(
-        roomId,
-        data,
-      )) as SetRoomSecurityResult;
-
-      if (onInviteSubmitted) {
-        const memberIds = invitations
-          .map((inv) => inv.id)
-          .filter((id): id is string => typeof id === "string" && id.length > 0);
-        const displayNames: Record<string, string> = {};
-        for (const item of inviteItems) {
-          const id = item.id;
-          const name = item.displayName ?? item.email;
-          if (typeof id === "string" && name) displayNames[id] = name;
-        }
-        try {
-          await onInviteSubmitted(memberIds, displayNames);
-        } catch (encryptError) {
-          setIsLoading(false);
-          toastr.error(encryptError as string | Error);
-          return;
-        }
+      const displayNames: Record<string, string> = {};
+      for (const item of inviteItems) {
+        const id = item.id;
+        const name = item.displayName ?? item.email;
+        if (typeof id === "string" && name) displayNames[id] = name;
       }
 
-      setIsLoading(false);
+      // Spec: private-rooms/sdk-surface, "Invite panel offers people only and reports the invitation result"
+      const idsToVerify = inviteItems
+        .filter((item) => !item.isGroup && typeof item.id === "string")
+        .map((item) => item.id as string);
+      const verification: TInviteeVerification =
+        isPrivateRoom && onVerifyInvitees && idsToVerify.length > 0
+          ? await onVerifyInvitees(idsToVerify, displayNames)
+          : { verified: [], skipped: [] };
+      const verifiedIds = new Set(verification.verified.map((m) => m.id));
+      const invitationsToSend =
+        isPrivateRoom && onVerifyInvitees
+          ? invitations.filter(
+              (invitation) =>
+                invitation.id === undefined ||
+                verifiedIds.has(String(invitation.id)),
+            )
+          : invitations;
 
-      handleClose();
+      // Spec: private-rooms/sdk-surface, "SDK invitations into a private room are sent one invitee per request"
+      const privateSend = isPrivateRoom
+        ? await sendPrivateRoomInvitations(roomId, invitationsToSend, {
+            notify: data.notify,
+            message: data.message,
+          })
+        : null;
+      const result = privateSend
+        ? null
+        : ((await api.rooms.setRoomSecurity(
+            roomId,
+            data,
+          )) as SetRoomSecurityResult);
+      const responses = (
+        privateSend ? privateSend.responses : [result]
+      ) as (SetRoomSecurityResult | null)[];
+      const itemOf = (invitation: (typeof invitations)[number]) =>
+        inviteItems[invitations.indexOf(invitation)];
+      const refused = (privateSend?.refused ?? []).map(
+        ({ invitation, noKey }) => {
+          const item = itemOf(invitation);
+          return {
+            member: {
+              id: String(item.id ?? item.email),
+              displayName: item.displayName ?? item.email,
+            },
+            noKey,
+          };
+        },
+      );
+
+      const memberIds = (privateSend ? privateSend.accepted : invitations)
+        .map((inv) => inv.id)
+        .filter((id): id is string => typeof id === "string" && id.length > 0);
+      const endsPrivateInvite =
+        !!onInviteSubmitted &&
+        (memberIds.length > 0 ||
+          refused.length > 0 ||
+          verification.skipped.length > 0);
+
+      if (!endsPrivateInvite) {
+        setIsLoading(false);
+        handleClose();
+      }
       if (!onInviteSubmitted) {
         toastr.success(t("Common:UsersInvited"));
       }
 
-      if (result?.warning) {
-        toastr.warning(result.warning);
+      for (const response of responses) {
+        if (response?.warning) toastr.warning(response.warning);
       }
 
-      onMembersUpdated?.();
+      if (memberIds.length > 0 || !privateSend) onMembersUpdated?.();
+
+      // Spec: private-rooms/sdk-surface, "Invite panel offers people only and reports the invitation result"
+      if (endsPrivateInvite) {
+        setIsLoading(false);
+        if (memberIds.length === 0) {
+          setNotInvited(notInvitedReasons(t, verification.skipped, refused));
+          return;
+        }
+
+        handleClose();
+        for (const text of notInvitedReasons(t, [], refused)) {
+          toastr.warning(text);
+        }
+
+        let outcome: TInviteOutcome | null = null;
+        try {
+          outcome = await onInviteSubmitted(
+            memberIds,
+            displayNames,
+            verification.skipped,
+          );
+        } catch (encryptError) {
+          toastr.error(encryptError as string | Error);
+        }
+        for (const notice of outcome?.notices ?? []) {
+          toastr[notice.level](notice.text);
+        }
+      }
     } catch (err) {
       const error = err as {
         response?: {
@@ -802,6 +902,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
     isOwner,
     isAdmin,
     false, // standalone = false
+    isPrivateRoom,
   ) as (TOption & { access?: number })[];
 
   const invitedUsersArray = useMemo(
@@ -946,6 +1047,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       containerVisible={addUsersPanelVisible || linkSettingsPanelVisible}
       withBodyScroll
       id="invite_panel_modal"
+      aria-label={t("Common:Invite")}
     >
       {addUsersPanelVisible ? (
         <ModalDialog.Container>
@@ -1004,7 +1106,7 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
               roomId={roomId}
               isAgent={roomTypeResolved === RoomsType.AIRoom}
               disableInvitedUsers={invitedUsersArray}
-              withGuests={showGuestsTab}
+              withGuests={false}
               withHeader
               data-test-id="invite_panel_people_selector"
               headerProps={{
@@ -1047,30 +1149,51 @@ const InvitePanel: React.FC<InvitePanelProps> = ({
       ) : null}
 
       <ModalDialog.Header>
-        <div className={styles.invitePanelHeader}>{t("Common:Invite")}</div>
+        <div className={styles.invitePanelHeader}>
+          {t("Common:Invite")}
+        </div>
       </ModalDialog.Header>
-      <ModalDialog.Body>{bodyInvitePanel}</ModalDialog.Body>
+      <ModalDialog.Body>
+        <PrivateRoomInviteContext.Provider value={isPrivateRoom}>
+          {bodyInvitePanel}
+        </PrivateRoomInviteContext.Provider>
+      </ModalDialog.Body>
       <ModalDialog.Footer>
-        <Button
-          className="send-invitation"
-          scale
-          size={ButtonSize.normal}
-          isDisabled={hasErrors || !hasInvitedUsers}
-          primary
-          onClick={onClickSend}
-          label={t("Common:SendInvitation")}
-          isLoading={isLoading}
-          testId="invite_panel_send_button"
-        />
-        <Button
-          className="cancel-button"
-          scale
-          size={ButtonSize.normal}
-          onClick={handleClose}
-          label={t("Common:CancelButton")}
-          isDisabled={isLoading}
-          testId="invite_panel_cancel_button"
-        />
+        <div className={styles.footerColumn}>
+          <div
+            role="status"
+            data-testid="invite_panel_not_invited"
+            className={notInvited.length ? styles.notInvited : undefined}
+          >
+            {notInvited.map((reason) => (
+              <Text key={reason} fontSize="13px" fontWeight={600}>
+                {reason}
+              </Text>
+            ))}
+          </div>
+          <div className={styles.footerButtons}>
+          <Button
+            className="send-invitation"
+            scale
+            size={ButtonSize.normal}
+            isDisabled={hasErrors || !hasInvitedUsers}
+            primary
+            onClick={onClickSend}
+            label={t("Common:SendInvitation")}
+            isLoading={isLoading}
+            testId="invite_panel_send_button"
+          />
+          <Button
+            className="cancel-button"
+            scale
+            size={ButtonSize.normal}
+            onClick={handleClose}
+            label={t("Common:CancelButton")}
+            isDisabled={isLoading}
+            testId="invite_panel_cancel_button"
+          />
+          </div>
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

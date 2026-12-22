@@ -297,7 +297,6 @@ const KnowledgeComponent = () => {
         <Text className={generalStyles.description}>
           {t("Common:KnowledgeSettingsDescription", {
             modelName: aiConfig?.embeddingModel || "text-embedding-3-small",
-            aiAgents: t("Common:AIAgents"),
           })}
         </Text>
         {knowledgeSettingsUrl ? (
@@ -322,7 +321,6 @@ const KnowledgeComponent = () => {
           >
             <ComboBox
               options={items}
-              showDisabledItems
               scaledOptions={hasSystemProvider}
               selectedOption={
                 selectedItem ?? ({ label: t("Common:SelectAction") } as TOption)

@@ -51,7 +51,16 @@ import {
   isAfter,
   now,
 } from "@onlyoffice/apps-ui-kit/utils/date";
-import { AI_SEARCH, AI_TOOLS } from "@onlyoffice/apps-ui-kit/billing/constants";
+import {
+  AI_SEARCH,
+  AI_TOOLS,
+  AI_TOOLS_BYOK,
+} from "@onlyoffice/apps-ui-kit/billing/constants";
+import {
+  getIsGracePeriod,
+  getIsGracePeriodRestricted,
+  getIsTariffRestricted,
+} from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import { Nullable } from "../types";
 import { UserStore } from "./UserStore";
 import { SettingsStore } from "./SettingsStore";
@@ -106,7 +115,7 @@ class CurrentTariffStatusStore {
   }
 
   get isGracePeriod() {
-    return this.portalTariffStatus?.state === TariffState.Delay;
+    return getIsGracePeriod(this.portalTariffStatus);
   }
 
   get isPaidPeriod() {
@@ -115,6 +124,14 @@ class CurrentTariffStatusStore {
 
   get isNotPaidPeriod() {
     return this.portalTariffStatus?.state === TariffState.NotPaid;
+  }
+
+  get isRestricted() {
+    return getIsTariffRestricted(this.portalTariffStatus);
+  }
+
+  get isGracePeriodRestricted() {
+    return getIsGracePeriodRestricted(this.portalTariffStatus);
   }
 
   get dueDate() {
@@ -239,6 +256,10 @@ class CurrentTariffStatusStore {
 
   get aiSearchFeePercent() {
     return this.serviceFeePercents.get(AI_SEARCH) ?? null;
+  }
+
+  get aiToolsByokFeePercent() {
+    return this.serviceFeePercents.get(AI_TOOLS_BYOK) ?? null;
   }
 
   setServiceFeePercent = (serviceName: string, value: number) => {

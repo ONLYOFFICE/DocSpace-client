@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "不再显示取消通知",
+  "ConfigureFileOpeningDescription": "选择在移动浏览器中处理办公文件时您希望的打开方式。",
   "DefaultHomepage": "默认主页",
   "GroupByRooms": "按房间分组",
   "OpenSameTab": "在同一标签页中打开编辑器",

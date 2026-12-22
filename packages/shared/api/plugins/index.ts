@@ -36,11 +36,13 @@
 // @ts-nocheck
 
 import { request } from "../client";
-import { TAPIPlugin } from "./types";
+import { TAPIPlugin, TMemberPlugin } from "./types";
+
+const personalQuery = (personal?: boolean) =>
+  personal ? "?personal=true" : "";
 
 export const getPlugins = async (
   enabled: null | boolean,
-  signal?: AbortSignal,
 ) => {
   const url = enabled
     ? `/settings/webplugins?enabled=${enabled}`
@@ -49,16 +51,24 @@ export const getPlugins = async (
   const res = (await request({
     method: "GET",
     url,
-    signal,
   })) as TAPIPlugin[];
 
   return res;
 };
 
-export const addPlugin = async (data: FormData) => {
+export const getPersonalPlugins = async () => {
+  const res = (await request({
+    method: "GET",
+    url: `/settings/webplugins${personalQuery(true)}`,
+  })) as TAPIPlugin[];
+
+  return res;
+};
+
+export const addPlugin = async (data: FormData, personal?: boolean) => {
   const res = (await request({
     method: "POST",
-    url: `/settings/webplugins`,
+    url: `/settings/webplugins${personalQuery(personal)}`,
     data,
   })) as TAPIPlugin;
 
@@ -66,27 +76,79 @@ export const addPlugin = async (data: FormData) => {
 };
 
 export const getPlugin = async (name: string) => {
-  return request({
+  return (await request({
     method: "GET",
     url: `/settings/webplugins/${name}`,
-  });
+  })) as TAPIPlugin;
 };
 
 export const updatePlugin = async (
   name: string,
   enabled: boolean,
   settings: unknown = "",
+  personal?: boolean,
 ) => {
   return request({
     method: "PUT",
-    url: `/settings/webplugins/${name}`,
+    url: `/settings/webplugins/${name}${personalQuery(personal)}`,
     data: { enabled, settings },
   });
 };
 
-export const deletePlugin = async (name: string) => {
-  request({
+export const deletePlugin = async (name: string, personal?: boolean) => {
+  return request({
     method: "DELETE",
-    url: `/settings/webplugins/${name}`,
+    url: `/settings/webplugins/${name}${personalQuery(personal)}`,
+  });
+};
+
+const MEMBERS_PLUGINS_PAGE_SIZE = 100;
+
+export const MEMBERS_PLUGINS_MAX_PAGES = 1000;
+
+export const getMembersPlugins = async () => {
+  const plugins = new Map<string, TMemberPlugin>();
+  let read = 0;
+  let total = Number.POSITIVE_INFINITY;
+
+  for (
+    let pages = 0;
+    read < total && pages < MEMBERS_PLUGINS_MAX_PAGES;
+    pages += 1
+  ) {
+    const page = (await request({
+      method: "GET",
+      url: `/settings/personalwebplugins/plugins`,
+      params: { startIndex: read, count: MEMBERS_PLUGINS_PAGE_SIZE },
+    })) as { items: TMemberPlugin[]; total: number };
+
+    if (!page.items.length) break;
+
+    for (const plugin of page.items)
+      plugins.set(`${plugin.createBy?.id}:${plugin.name}`, plugin);
+
+    read += page.items.length;
+    total = page.total;
+  }
+
+  return [...plugins.values()];
+};
+
+export const updateMemberPlugin = async (
+  userId: string,
+  name: string,
+  enabled: boolean,
+) => {
+  return request({
+    method: "PUT",
+    url: `/settings/personalwebplugins/plugins/${userId}/${name}`,
+    data: { enabled },
+  }) as Promise<TMemberPlugin>;
+};
+
+export const deleteMemberPlugin = async (userId: string, name: string) => {
+  return request({
+    method: "DELETE",
+    url: `/settings/personalwebplugins/plugins/${userId}/${name}`,
   });
 };

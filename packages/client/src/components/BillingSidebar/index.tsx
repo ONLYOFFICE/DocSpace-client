@@ -48,6 +48,7 @@ import WalletReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/wallet.react.s
 import TariffReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/tariff-plan.react.svg?url";
 import AddonsReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/addons.react.svg?url";
 import PaymentMethodReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/payment-method.react.svg?url";
+import InvoiceHistoryReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/invoice-history.react.svg?url";
 import UsageReactSvgUrl from "PUBLIC_DIR/images/icons/16/billing/usage.react.svg?url";
 
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
@@ -88,7 +89,12 @@ const ITEMS = [
     path: "/billing/payment-method",
     icon: PaymentMethodReactSvgUrl,
     translationKey: "Common:PaymentMethod" as const,
-    hideWhenNotPaid: true,
+  },
+  {
+    id: "billing-invoice-history",
+    path: "/billing/invoices",
+    icon: InvoiceHistoryReactSvgUrl,
+    translationKey: "Common:Invoices" as const,
   },
   {
     id: "billing-usage",
@@ -125,7 +131,10 @@ const BillingSidebar = ({ isNotPaidPeriod }: BillingSidebarProps) => {
       // linkData renders the item as a real router link, so right-click /
       // Ctrl-click / middle-click can open the section in a new tab.
       linkData: { path: item.path },
-      onClick: () => navigate(item.path),
+      // Drawn as a link the entry navigates by itself (`meta.isLink`).
+      onClick: (_entry: unknown, meta?: { isLink?: boolean }) => {
+        if (!meta?.isLink) navigate(item.path);
+      },
     }));
     return [{ id: "billing", items }];
   }, [t, navigate, visibleItems]);
@@ -147,7 +156,10 @@ const BillingSidebar = ({ isNotPaidPeriod }: BillingSidebarProps) => {
   );
 };
 
-export default inject(({ currentTariffStatusStore }: TStore) => ({
-  isNotPaidPeriod: currentTariffStatusStore?.isNotPaidPeriod ?? false,
-}))(observer(BillingSidebar));
+export default inject(({ currentTariffStatusStore }: TStore) => {
+  const { isNotPaidPeriod } = currentTariffStatusStore;
 
+  return {
+    isNotPaidPeriod,
+  };
+})(observer(BillingSidebar));

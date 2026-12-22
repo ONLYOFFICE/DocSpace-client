@@ -34,28 +34,158 @@
  */
 
 import { FolderType } from "@docspace/shared/enums";
+import { getAgentRights, type TAgentRightsSource } from "../agentRights";
 import {
   isFile as isFileUtil,
   isRoom as isRoomUtil,
 } from "@docspace/shared/utils/typeGuards";
+import { isMetadataSupported } from "@docspace/shared/utils/metadata";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 
 import { PluginFileType } from "SRC_DIR/helpers/plugins/enums";
+import type {
+  IInfoPanelItemClient,
+  IInfoPanelWidgetItemClient,
+} from "SRC_DIR/helpers/plugins/types";
+import { pluginRoomTypes } from "SRC_DIR/helpers/plugins/react/utils";
 import type { InfoPanelViewType } from "SRC_DIR/store/InfoPanelStore";
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 import { InfoPanelView } from "./index";
 
-type TSelection = TRoom | TFolder | TFile | null | (TRoom | TFolder | TFile)[];
+type TItem = TRoom | TFolder | TFile;
 
-type TPluginItem = {
-  key: string;
-  value: {
-    filesType?: PluginFileType[];
-    filesExsts?: string[];
-    subMenu: { name: string };
-  };
+type TSelection = TItem | null | TItem[];
+
+type TPluginItem = { key: string; value: IInfoPanelItemClient };
+
+type TPluginWidget = { key: string; value: IInfoPanelWidgetItemClient };
+
+type TPluginInfoPanelFilters = Pick<
+  IInfoPanelItemClient,
+  "filesType" | "filesExsts" | "roomType" | "itemSecurity" | "itemId"
+>;
+
+const isRoomTemplate = (selection: TItem) =>
+  "rootFolderType" in selection &&
+  selection.rootFolderType === FolderType.RoomTemplates;
+
+const isPrivateSelection = (selection: TItem) =>
+  ("private" in selection && selection.private === true) ||
+  ("encrypted" in selection && selection.encrypted === true);
+
+/**
+ * Whether a plugin's info panel entry, a tab or a widget, is meant for this
+ * file, folder or room: by the rights, ids, room types and file types it lists.
+ */
+export function matchesPluginInfoPanelSelection(
+  filters: TPluginInfoPanelFilters,
+  selection: TItem,
+): boolean {
+  const security = selection.security as
+    | Partial<Record<string, boolean>>
+    | undefined;
+
+  if (
+    filters.itemSecurity &&
+    !filters.itemSecurity.every((key) => security?.[key])
+  )
+    return false;
+
+  // A plugin may list a numeric id as a string.
+  if (
+    filters.itemId &&
+    !filters.itemId.some((id) => String(id) === String(selection.id))
+  )
+    return false;
+
+  if (isRoomUtil(selection)) {
+    const roomType = pluginRoomTypes[selection.roomType];
+
+    if (filters.roomType && !(roomType && filters.roomType.includes(roomType)))
+      return false;
+
+    return !filters.filesType || filters.filesType.includes(PluginFileType.room);
+  }
+
+  if (!filters.filesType) return true;
+
+  const isFileSelection = isFileUtil(selection);
+
+  const viewAccessibility =
+    isFileSelection && "viewAccessibility" in selection
+      ? selection.viewAccessibility
+      : null;
+
+  const isImage =
+    !!viewAccessibility &&
+    !viewAccessibility.MediaView &&
+    viewAccessibility.ImageView;
+
+  const isVideo =
+    !!viewAccessibility &&
+    viewAccessibility.MediaView &&
+    !viewAccessibility.ImageView;
+
+  if (isImage && filters.filesType.includes(PluginFileType.image)) return true;
+
+  if (isVideo && filters.filesType.includes(PluginFileType.video)) return true;
+
+  if (isFileSelection && filters.filesType.includes(PluginFileType.file)) {
+    const fileExst = "fileExst" in selection ? (selection.fileExst ?? "") : "";
+
+    return !filters.filesExsts || filters.filesExsts.includes(fileExst);
+  }
+
+  return !isFileSelection && filters.filesType.includes(PluginFileType.folder);
+}
+
+const widgetTabs: string[] = [
+  InfoPanelView.infoMembers,
+  InfoPanelView.infoHistory,
+  InfoPanelView.infoDetails,
+  InfoPanelView.infoShare,
+  InfoPanelView.infoMetadata,
+];
+
+export type TGetInfoPanelPluginWidgetsParams = {
+  selection: TSelection;
+  /** The tab open in the panel. */
+  view: InfoPanelViewType;
+  isTrash: boolean;
+  /** TreeFoldersStore.isPrivacyFolder: the open folder is in a private room. */
+  isPrivacyFolder: boolean;
+  enablePlugins: boolean;
+  infoPanelWidgetItemsList: TPluginWidget[];
 };
+
+/** The plugin widgets the info panel shows under the title of the selection. */
+export function getInfoPanelPluginWidgets({
+  selection,
+  view,
+  isTrash,
+  isPrivacyFolder,
+  enablePlugins,
+  infoPanelWidgetItemsList,
+}: TGetInfoPanelPluginWidgetsParams): TPluginWidget[] {
+  if (!enablePlugins || !selection || Array.isArray(selection) || isTrash)
+    return [];
+
+  if (!widgetTabs.includes(view)) return [];
+
+  if (isRoomTemplate(selection) || isAgent(selection)) return [];
+
+  // Spec: private-rooms/room-membership, "AI and plugin actions withheld"
+  if (isPrivateSelection(selection) || isPrivacyFolder) return [];
+
+  return infoPanelWidgetItemsList.filter(
+    (item) =>
+      (!Array.isArray(item.value.tabs) ||
+        item.value.tabs.includes(view)) &&
+      matchesPluginInfoPanelSelection(item.value, selection),
+  );
+}
 
 export type TGetAvailableInfoPanelTabsParams = {
   selection: TSelection;
@@ -63,8 +193,39 @@ export type TGetAvailableInfoPanelTabsParams = {
   // `undefined` is allowed because TreeFoldersStore.isRecentFolder is
   // `boolean | undefined`; the flag is only used for truthiness checks.
   isRecentFolder: boolean | undefined;
+  /** TreeFoldersStore.isPrivacyFolder: the open folder is in a private room. */
+  isPrivacyFolder: boolean;
+  /**
+   * The user manages the external links of the private room the selection
+   * is in (`canManagePrivateLinks` of its room).
+   */
+  canManagePrivateLinks?: boolean;
   enablePlugins: boolean;
   infoPanelItemsList: TPluginItem[];
+  /** The id of the agent whose page (its chat) is open: that agent gets the Content tab. */
+  aiChatProjectId?: number | null;
+  /**
+   * A template of the Agents list's Templates tab is selected: the panel
+   * shows it instead of the selection, which is the list's own folder there.
+   */
+  isAiTemplate?: boolean;
+};
+
+/**
+ * Whether the caller may list, re-role and remove the members of an agent:
+ * the right the server gives the owner and Agent managers to change the
+ * room's members (`EditAccess`, the right "Share agent" goes by), held as
+ * a member. A DocSpace admin who is not one is offered no member changes.
+ *
+ * It is the `share` right of `getAgentRights`.
+ *
+ * Spec: ai-agent-access, "What an Agent manager is offered"
+ */
+export const canManageAgentMembers = (selection: object): boolean => {
+  const agent = selection as TAgentRightsSource;
+  // A selection that does not say whether the caller is in the agent (no
+  // `inRoom`) is one the caller opened as a member.
+  return getAgentRights({ ...agent, inRoom: agent.inRoom !== false }).share;
 };
 
 export type TInfoPanelTabsResult = {
@@ -83,27 +244,51 @@ export function getAvailableInfoPanelTabs({
   selection,
   isTrash,
   isRecentFolder,
+  isPrivacyFolder,
+  canManagePrivateLinks = false,
   enablePlugins,
   infoPanelItemsList,
+  aiChatProjectId,
+  isAiTemplate,
 }: TGetAvailableInfoPanelTabsParams): TInfoPanelTabsResult {
   const detailsOnly: TInfoPanelTabsResult = {
     tabs: [InfoPanelView.infoDetails],
     useRoomsView: false,
   };
 
+  // A template of an agent: what it is and what it brings, as an agent has.
+  if (isAiTemplate)
+    return {
+      tabs: [InfoPanelView.infoDetails, InfoPanelView.infoContext],
+      useRoomsView: true,
+    };
+
   if (!selection || Array.isArray(selection)) return detailsOnly;
 
   if (isTrash) return detailsOnly;
 
-  const isTemplate =
-    "rootFolderType" in selection &&
-    selection.rootFolderType === FolderType.RoomTemplates;
-
-  if (isTemplate) {
+  if (isRoomTemplate(selection)) {
     return {
       tabs: [InfoPanelView.infoMembers, InfoPanelView.infoDetails],
       useRoomsView: true,
     };
+  }
+
+  // An agent (an AI project): its details and what it draws on. The server
+  // marks no room as one, so the room type decides for a selection of the
+  // list or of the agent's page. On the agent's own page, where its chat is
+  // open, the files of the conversation on screen follow. Those who may
+  // change its members (the owner and Agent managers) get them last, on
+  // the room's members list, where they are re-roled and removed.
+  if (isAgent(selection)) {
+    const tabs: InfoPanelViewType[] = [
+      InfoPanelView.infoDetails,
+      InfoPanelView.infoContext,
+    ];
+    if (aiChatProjectId != null && Number(selection.id) === aiChatProjectId)
+      tabs.push(InfoPanelView.infoContent);
+    if (canManageAgentMembers(selection)) tabs.push(InfoPanelView.infoMembers);
+    return { tabs, useRoomsView: true };
   }
 
   const isRoomsType =
@@ -111,104 +296,53 @@ export function getAvailableInfoPanelTabs({
     isRoomUtil(selection) &&
     "rootFolderType" in selection &&
     (selection.rootFolderType === FolderType.Rooms ||
-      selection.rootFolderType === FolderType.Archive);
+      selection.rootFolderType === FolderType.Archive ||
+      selection.rootFolderType === FolderType.AiHub);
 
-  const isAgentType =
-    !isRecentFolder &&
-    "rootFolderType" in selection &&
-    "roomType" in selection &&
-    !!selection.roomType &&
-    selection.rootFolderType === FolderType.AIAgents;
-
-  const isAIAgentsSection =
-    "rootFolderType" in selection &&
-    selection.rootFolderType === FolderType.AIAgents;
-
-  const useRoomsView = isRoomsType || isAgentType;
+  const useRoomsView = isRoomsType;
 
   const tabs: InfoPanelViewType[] = [];
 
-  const isPrivateItem =
-    ("private" in selection && selection.private === true) ||
-    ("encrypted" in selection && selection.encrypted === true);
+  const isPrivateItem = isPrivateSelection(selection);
 
   if (useRoomsView) {
     tabs.push(InfoPanelView.infoMembers);
   } else if (
-    "canShare" in selection &&
-    selection.canShare &&
     !isRoomUtil(selection) &&
-    !isPrivateItem
+    // Spec: private-rooms/room-membership, "Share tab hidden for private items":
+    // an item of a private room reports no right to share, and its links are
+    // for those who manage the links of the room.
+    (isPrivateItem || isPrivacyFolder
+      ? canManagePrivateLinks
+      : "canShare" in selection && selection.canShare) &&
+    // No external links to files in the AI rooms (the server refuses them).
+    !(
+      "rootFolderType" in selection &&
+      selection.rootFolderType === FolderType.AiHub
+    )
   ) {
     tabs.push(InfoPanelView.infoShare);
   }
 
   tabs.push(InfoPanelView.infoHistory, InfoPanelView.infoDetails);
 
-  if (!isAIAgentsSection && enablePlugins && infoPanelItemsList.length > 0) {
-    const isRoomSelection = isRoomUtil(selection);
-    const isFileSelection = isFileUtil(selection);
+  // Nothing of the AI section (its rooms, their folders and files) has a
+  // Metadata tab.
+  const isInAiSection =
+    "rootFolderType" in selection &&
+    selection.rootFolderType === FolderType.AiHub;
 
-    const fileExst = "fileExst" in selection ? (selection.fileExst ?? "") : "";
+  if (isMetadataSupported(selection) && !isInAiSection) {
+    tabs.push(InfoPanelView.infoMetadata);
+  }
 
-    const viewAccessibility =
-      isFileSelection && "viewAccessibility" in selection
-        ? selection.viewAccessibility
-        : null;
+  // Spec: private-rooms/room-membership, "AI and plugin actions withheld"
+  const pluginsWithheld = isPrivateItem || isPrivacyFolder;
 
-    const isImage =
-      !!viewAccessibility &&
-      !viewAccessibility.MediaView &&
-      viewAccessibility.ImageView;
-
-    const isVideo =
-      !!viewAccessibility &&
-      viewAccessibility.MediaView &&
-      !viewAccessibility.ImageView;
-
+  if (enablePlugins && !pluginsWithheld) {
     for (const item of infoPanelItemsList) {
-      if (!item.value.filesType) {
+      if (matchesPluginInfoPanelSelection(item.value, selection))
         tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (isRoomSelection) {
-        if (item.value.filesType.includes(PluginFileType.room)) {
-          tabs.push(`info_plugin-${item.key}`);
-        }
-        continue;
-      }
-
-      if (isImage && item.value.filesType.includes(PluginFileType.image)) {
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (isVideo && item.value.filesType.includes(PluginFileType.video)) {
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (
-        isFileSelection &&
-        item.value.filesType.includes(PluginFileType.file)
-      ) {
-        if (
-          item.value.filesExsts &&
-          !item.value.filesExsts.includes(fileExst)
-        ) {
-          continue;
-        }
-        tabs.push(`info_plugin-${item.key}`);
-        continue;
-      }
-
-      if (
-        !isFileSelection &&
-        item.value.filesType.includes(PluginFileType.folder)
-      ) {
-        tabs.push(`info_plugin-${item.key}`);
-      }
     }
   }
 

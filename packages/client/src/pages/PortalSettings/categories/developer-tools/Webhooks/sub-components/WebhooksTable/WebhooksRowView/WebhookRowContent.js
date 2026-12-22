@@ -53,7 +53,7 @@ export const WebhookRowContent = ({
   handleToggleEnabled,
 }) => {
   return (
-    <RowContent className={styles.styledRowContent} sectionWidth={sectionWidth}>
+    <RowContent className={styles.styledRowContent}>
       <div className={styles.contentWrapper}>
         <div className={styles.flexWrapper}>
           <Text
@@ -77,7 +77,6 @@ export const WebhookRowContent = ({
         <ToggleButton
           dataTestId={`toggle_button_${webhook.name}`}
           className="toggle toggleButton"
-          id="toggle id"
           isChecked={isChecked}
           isDisabled={isDisabled}
           onChange={handleToggleEnabled}

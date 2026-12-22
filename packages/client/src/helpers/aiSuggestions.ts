@@ -567,66 +567,6 @@ export const getSuggestionsBySection = (t: TTranslation) => {
       },
     ],
 
-    aiRoom: [
-      {
-        name: t("AiSuggestions:AiRoomWhatCanIAsk"),
-        prompt: t("AiSuggestions:AiRoomWhatCanIAskPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomSummarizeTheKnowledgeBase"),
-        prompt: t("AiSuggestions:AiRoomSummarizeTheKnowledgeBasePrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomShowSourceDocuments"),
-        prompt: t("AiSuggestions:AiRoomShowSourceDocumentsPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomFindADocument"),
-        prompt: t("AiSuggestions:AiRoomFindADocumentPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomFindTasksAndDeadlines"),
-        prompt: t("AiSuggestions:AiRoomFindTasksAndDeadlinesPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomCompareDocuments"),
-        prompt: t("AiSuggestions:AiRoomCompareDocumentsPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomFindContradictions"),
-        prompt: t("AiSuggestions:AiRoomFindContradictionsPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomCreateAReport"),
-        prompt: t("AiSuggestions:AiRoomCreateAReportPrompt"),
-        requires: "create",
-      },
-      {
-        name: t("AiSuggestions:AiRoomCreateAPresentation"),
-        prompt: t("AiSuggestions:AiRoomCreateAPresentationPrompt"),
-        requires: "create",
-      },
-      {
-        name: t("AiSuggestions:AiRoomCollectDataIntoATable"),
-        prompt: t("AiSuggestions:AiRoomCollectDataIntoATablePrompt"),
-        requires: "create",
-      },
-      {
-        name: t("AiSuggestions:AiRoomTranslateADocument"),
-        prompt: t("AiSuggestions:AiRoomTranslateADocumentPrompt"),
-        requires: "create",
-      },
-      {
-        name: t("AiSuggestions:AiRoomShowSavedResults"),
-        prompt: t("AiSuggestions:AiRoomShowSavedResultsPrompt"),
-      },
-      {
-        name: t("AiSuggestions:AiRoomAddToTheKnowledgeBase"),
-        prompt: t("AiSuggestions:AiRoomAddToTheKnowledgeBasePrompt"),
-        requires: "create",
-      },
-    ],
-
     customRoom: insideRoom,
     // +
     collaborationRoom: insideRoom,
@@ -972,8 +912,6 @@ const sectionFromRoomType = (
       return "vdrRoom";
     case RoomsType.FormRoom:
       return "formSpace";
-    case RoomsType.AIRoom:
-      return "aiRoom";
     default:
       return "default";
   }
@@ -1057,3 +995,43 @@ export const getSuggestionSet = (
     analyzableForm: toSuggestions(sections.attachedForm, context),
   };
 };
+
+/**
+ * The chips of the chat opened on the Plugin SDK page of Developer Tools: each
+ * asks for a kind of plugin - the entry points the server's `plugin_agent`
+ * names to the model - and has the model ask for the rest. The chat opens
+ * there only for a caller the server offers its plugin tools to, so the
+ * chips need no right of their own. With files attached the chips are those
+ * of the files, as anywhere.
+ */
+export const getPluginSuggestionSet = (
+  t: TTranslation,
+): Required<SuggestionSet> => ({
+  ...getSuggestionSet({}, t),
+  default: [
+    {
+      name: t("AiSuggestions:PluginsFileAction"),
+      prompt: t("AiSuggestions:PluginsFileActionPrompt"),
+    },
+    {
+      name: t("AiSuggestions:PluginsInfoPanelTab"),
+      prompt: t("AiSuggestions:PluginsInfoPanelTabPrompt"),
+    },
+    {
+      name: t("AiSuggestions:PluginsSidebarPage"),
+      prompt: t("AiSuggestions:PluginsSidebarPagePrompt"),
+    },
+    {
+      name: t("AiSuggestions:PluginsFileType"),
+      prompt: t("AiSuggestions:PluginsFileTypePrompt"),
+    },
+    {
+      name: t("AiSuggestions:PluginsExternalService"),
+      prompt: t("AiSuggestions:PluginsExternalServicePrompt"),
+    },
+    {
+      name: t("AiSuggestions:PluginsChangePlugin"),
+      prompt: t("AiSuggestions:PluginsChangePluginPrompt"),
+    },
+  ],
+});

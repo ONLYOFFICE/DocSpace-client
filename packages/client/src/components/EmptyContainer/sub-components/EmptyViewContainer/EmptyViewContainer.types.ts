@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 import type { NavigateFunction, LinkProps } from "react-router";
 
 import type {
@@ -45,8 +46,6 @@ import type {
 } from "@docspace/shared/enums";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
 import ContactsConextOptionsStore from "SRC_DIR/store/contacts/ContactsContextOptionsStore";
-import { AuthStore } from "@docspace/shared/store/AuthStore";
-import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 
 export type UploadType = "pdf" | "file" | "folder";
 
@@ -57,6 +56,7 @@ export type ExtensionType =
   | "xlsx"
   | "pptx"
   | "pdf"
+  | "md"
   | FolderExtensionType;
 
 export type CreateEvent = Event & {
@@ -90,8 +90,8 @@ export interface InjectedEmptyViewContainerProps
     Pick<
       TStore["dialogsStore"],
       | "setSelectFileFormRoomDialogVisible"
+      | "setSelectFileKnowledgeRoomDialogVisible"
       | "setQuotaWarningDialogVisible"
-      | "setSelectFileAiKnowledgeDialogVisible"
       | "setTemplateAccessSettingsVisible"
     >,
     Pick<
@@ -102,39 +102,46 @@ export interface InjectedEmptyViewContainerProps
       TStore["treeFoldersStore"],
       "myFolder" | "myFolderId" | "roomsFolder" | "isPrivacyFolder"
     >,
-    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading"> {
+    Pick<TStore["clientLoadingStore"], "setIsSectionFilterLoading">,
+    Pick<TStore["aiPresetsStore"], "requestCreateSkill"> {
   selectedFolder: ReturnType<
     TStore["selectedFolderStore"]["getSelectedFolder"]
   >;
   userId: string | undefined;
   isVisibleInfoPanel: boolean;
   isWarningRoomsDialog: boolean;
+  /** The plan's count of AI section rooms is used up, or the portal is unpaid. */
+  isWarningAIAgentsDialog: boolean;
   setVisibleInfoPanel: (arg: boolean) => void;
   setViewInfoPanel: TStore["infoPanelStore"]["setView"];
   isPublicRoom: boolean;
   isVisitor?: boolean;
+  /** The Private list itself, not Rooms and not a room. */
+  isPrivateRoomsRoot: boolean;
+  encryptionKeys?: TEncryptionKeyPair[] | null;
+  setUserEncryptionKeys?: (keys: TEncryptionKeyPair[]) => void;
+  userEmail?: string;
   isFrame?: boolean;
   logoText: string;
-  isKnowledgeTab?: boolean;
-  isResultsTab?: boolean;
-  isAIRoom?: boolean;
   filterFolderType: Nullable<number[]>;
   roomsFilterSearchArea: RoomSearchArea | string;
-  isPortalAdmin: AuthStore["isAdmin"];
-  aiReady?: boolean;
-  standalone: SettingsStore["standalone"];
   isCardLinkedToPortal?: boolean;
   enableAIService?: (onSuccess?: () => void | Promise<void>) => Promise<void>;
   getAIConfig?: () => Promise<void>;
   refreshCurrentFolder?: () => Promise<void>;
   refreshPaymentInfo?: () => Promise<void>;
   language?: string;
-  isGracePeriod: boolean;
-  knowledgeId: number | null;
-  startUpload: TStore["uploadDataStore"]["startUpload"];
-  createFoldersTree: TStore["filesActionsStore"]["createFoldersTree"];
   templateGalleryAvailable: boolean;
   onShowTemplateGallery: TStore["contextOptionsStore"]["onShowTemplateGallery"];
+  createRoom: TStore["contextOptionsStore"]["onCreateRoom"];
+  /** Vectorization is on for the portal: a Knowledge room takes uploads. */
+  vectorizationEnabled?: boolean;
+  /** The AI can write a skill: an Instructions room offers it. */
+  isCreateSkillWithAIAvailable?: boolean;
+  /** The Markdown plugin is enabled: a Markdown file can be created. */
+  isCreateMarkdownAvailable?: boolean;
+  /** The AI service is on: an Instructions room creates a skill from the template. */
+  isCreateSkillAvailable?: boolean;
 }
 
 export type EmptyViewContainerProps = OutEmptyViewContainerProps &
@@ -153,8 +160,8 @@ export type OptionActions = {
     filterParam: FilesSelectorFilterTypes | FilterType | string,
     openRoot?: boolean,
   ) => void;
-  uploadFromDocspaceAiKnowledge: VoidFunction;
-  uploadFromDeviceAiKnowledge: VoidFunction;
+  uploadFromDocspaceKnowledgeRoom: VoidFunction;
+  createSkillWithAI: VoidFunction;
   onUploadAction: (type: UploadType) => void;
   createAndCopySharedLink: VoidFunction;
   openInfoPanel: VoidFunction;
@@ -164,11 +171,9 @@ export type OptionActions = {
   inviteRootUser: ContactsConextOptionsStore["inviteUser"];
   onGoToPersonal: () => LinkProps;
   onGoToShared: () => LinkProps;
+  onGoToPrivate: () => LinkProps;
   onGoToForms: () => LinkProps;
-  onGoToAgents: () => LinkProps;
-  onCreateAIAgent: VoidFunction;
   onOpenAiChat: VoidFunction;
-  onStartNewChat: VoidFunction;
   onGoToServices: VoidFunction;
   onGoToAIProviderSettings: VoidFunction;
   onTopUpAndActivateAI: VoidFunction;

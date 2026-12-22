@@ -37,7 +37,11 @@ import {
 
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/modal-dialog-sample/plugin.js";
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
@@ -158,7 +162,10 @@ test.describe("Modal Dialog Sample Plugin — IModalDialog via profile menu", ()
 
     await clickAboutItem(page);
 
-    const closeButton = page.getByRole("button", { name: "Close" });
+    // The header's x is a "Close" button too; this is the footer's.
+    const closeButton = page
+      .getByRole("button", { name: "Close" })
+      .and(page.getByTestId("button"));
 
     await expect(closeButton).toBeVisible();
   });
@@ -177,7 +184,10 @@ test.describe("Modal Dialog Sample Plugin — IModalDialog via profile menu", ()
 
     await expect(page.getByTestId("plugin_modal").getByTestId("modal-dialog")).toBeVisible();
 
-    await page.getByRole("button", { name: "Close" }).click();
+    await page
+      .getByRole("button", { name: "Close" })
+      .and(page.getByTestId("button"))
+      .click();
 
     await expect(page.getByTestId("plugin_modal").getByTestId("modal-dialog")).toHaveCount(0);
   });

@@ -31,21 +31,20 @@ vi.mock("@docspace/shared/api/rooms", async (io) => ({
   updateRoomMemberRole: vi.fn(),
 }));
 
-vi.mock("@docspace/shared/services/private-room/room-encryption", () => ({
-  revokeMemberFromEncryptedRoom: vi.fn(),
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  setFileEncryptionKeys: vi.fn(),
 }));
 
 import { updateRoomMemberRole } from "@docspace/shared/api/rooms";
-import { ShareAccessRights } from "@docspace/shared/enums";
-import { revokeMemberFromEncryptedRoom } from "@docspace/shared/services/private-room/room-encryption";
+import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import { setFileEncryptionKeys } from "@docspace/shared/api/files";
 import type { TTranslation } from "@docspace/shared/types";
 
 import { createTestFilesActionsStore } from "./testHarness";
 // After the harness on purpose: the harness re-mocks the toast module, and
 // this import must resolve to the instance the store under test uses.
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-
-declare function allowConsoleError(matcher: RegExp | string): void;
 
 const t = ((key: string) => key) as TTranslation;
 
@@ -55,15 +54,14 @@ const makeStore = (room: Record<string, unknown>) =>
     selectedFolderStore: { isRootFolder: true },
   });
 
-describe("FilesActionsStore — onLeaveRoom private-room key cleanup", () => {
+describe("FilesActionsStore — onLeaveRoom of a private room", () => {
   beforeEach(() => {
     vi.mocked(updateRoomMemberRole).mockResolvedValue(
       {} as Awaited<ReturnType<typeof updateRoomMemberRole>>,
     );
-    vi.mocked(revokeMemberFromEncryptedRoom).mockResolvedValue([]);
   });
 
-  it("leaves a non-private room without touching encryption keys", async () => {
+  it("leaves a non-private room through the role update", async () => {
     const store = makeStore({ id: 42, title: "Room", private: false });
 
     await store.onLeaveRoom(t);
@@ -72,52 +70,202 @@ describe("FilesActionsStore — onLeaveRoom private-room key cleanup", () => {
       invitations: [{ id: "user-1", access: ShareAccessRights.None }],
       force: false,
     });
-    expect(revokeMemberFromEncryptedRoom).not.toHaveBeenCalled();
-    expect(toastr.success).toHaveBeenCalled();
+    expect(toastr.success).toHaveBeenCalledWith("Common:YouLeftTheRoom");
   });
 
-  it("revokes the leaver's own key entries before leaving a private room", async () => {
+  it("Leave succeeds", async () => {
     const store = makeStore({ id: 42, title: "Room", private: true });
 
     await store.onLeaveRoom(t);
 
-    expect(revokeMemberFromEncryptedRoom).toHaveBeenCalledWith(
-      42,
-      "user-1",
-      {},
-    );
-    expect(updateRoomMemberRole).toHaveBeenCalledTimes(1);
-    // The revoke needs file access, which the role change drops.
-    expect(
-      vi.mocked(revokeMemberFromEncryptedRoom).mock.invocationCallOrder[0],
-    ).toBeLessThan(vi.mocked(updateRoomMemberRole).mock.invocationCallOrder[0]);
+    expect(updateRoomMemberRole).toHaveBeenCalledWith(42, {
+      invitations: [{ id: "user-1", access: ShareAccessRights.None }],
+      force: false,
+    });
+    expect(setFileEncryptionKeys).not.toHaveBeenCalled();
     expect(toastr.success).toHaveBeenCalled();
   });
 
-  it("still leaves when the key cleanup fails entirely", async () => {
-    allowConsoleError("[ENCRYPTION] revoke own access on leave failed");
-    vi.mocked(revokeMemberFromEncryptedRoom).mockRejectedValue(
-      new Error("boom"),
+  it("Cleanup fails", async () => {
+    vi.mocked(updateRoomMemberRole).mockRejectedValue(new Error("refused"));
+    const removeFiles = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: {
+        selection: [{ id: 42, title: "Room", private: true }],
+        removeFiles,
+      },
+      selectedFolderStore: { isRootFolder: true },
+    });
+
+    await expect(store.onLeaveRoom(t)).rejects.toThrow("refused");
+
+    expect(setFileEncryptionKeys).not.toHaveBeenCalled();
+    expect(removeFiles).not.toHaveBeenCalled();
+    expect(toastr.success).not.toHaveBeenCalled();
+  });
+});
+
+describe("FilesActionsStore — onLeaveRoom fails", () => {
+  const refusal = (status: number) =>
+    Object.assign(new Error(String(status)), { response: { status } });
+
+  const storeOf = (room: Record<string, unknown>) => {
+    const removeFiles = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: { selection: [room], removeFiles },
+      selectedFolderStore: { isRootFolder: true },
+    });
+    return { store, removeFiles };
+  };
+
+  it.each([403, 500])("Leave fails: a %i is passed on to the dialog", async (status) => {
+    const failure = refusal(status);
+    vi.mocked(updateRoomMemberRole).mockRejectedValue(failure);
+    const { store } = storeOf({ id: 42, private: true });
+
+    await expect(store.onLeaveRoom(t)).rejects.toBe(failure);
+
+    expect(toastr.error).not.toHaveBeenCalled();
+  });
+});
+
+describe("FilesActionsStore — onLeaveRoom from inside the room", () => {
+  let navigate: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.mocked(updateRoomMemberRole).mockResolvedValue(
+      {} as Awaited<ReturnType<typeof updateRoomMemberRole>>,
     );
-    const store = makeStore({ id: 42, title: "Room", private: true });
+    navigate = vi.fn();
+  });
+
+  it.each([
+    ["/encrypted/42/filter", true, "/encrypted/filter?"],
+    ["/rooms/shared/42/filter", false, "rooms/shared/filter?"],
+  ])(
+    "Leave a private room: leaving %s opens the list of its section",
+    async (pathname, isPrivate, list) => {
+      (window as unknown as { DocSpace: unknown }).DocSpace = {
+        navigate,
+        location: { pathname, search: "?folder=42" },
+      };
+      const store = createTestFilesActionsStore({
+        filesStore: { selection: [], bufferSelection: null, removeFiles: vi.fn() },
+        selectedFolderStore: { id: 42, private: isPrivate, isRootFolder: false },
+      });
+
+      await store.onLeaveRoom(t);
+
+      expect(navigate).toHaveBeenCalledTimes(1);
+      expect(navigate.mock.calls[0][0].startsWith(list)).toBe(true);
+    },
+  );
+
+  it("Leave an agent from its page: the agents' list opens, not the rooms", async () => {
+    (window as unknown as { DocSpace: unknown }).DocSpace = {
+      navigate,
+      location: { pathname: "/ai-rooms/42/filter", search: "?folder=42" },
+    };
+    const store = createTestFilesActionsStore({
+      filesStore: { selection: [], bufferSelection: null, removeFiles: vi.fn() },
+      selectedFolderStore: {
+        id: 42,
+        roomType: RoomsType.AiProjectRoom,
+        isRootFolder: false,
+      },
+    });
+
+    const fetchPresets = vi.fn(async () => {});
+    store.aiPresetsStore = { fetchPresets } as never;
 
     await store.onLeaveRoom(t);
 
-    expect(updateRoomMemberRole).toHaveBeenCalledTimes(1);
-    expect(toastr.success).toHaveBeenCalled();
-  });
-
-  it("still leaves when some files could not be re-keyed", async () => {
-    allowConsoleError(/\[ENCRYPTION\] 1 file\(s\) kept the leaver's/);
-    vi.mocked(revokeMemberFromEncryptedRoom).mockResolvedValue([
-      { fileId: 1, success: true },
-      { fileId: 2, success: false, error: "x" },
+    // The left agent leaves the sidebar and the chat's agents menu.
+    expect(fetchPresets).toHaveBeenCalledTimes(1);
+    expect(toastr.success).toHaveBeenCalledWith("Common:YouLeftTheAgent");
+    expect(navigate).toHaveBeenCalledTimes(1);
+    const url = navigate.mock.calls[0][0] as string;
+    expect(url.startsWith("/ai-rooms/filter?")).toBe(true);
+    expect(new URLSearchParams(url.split("?")[1]).getAll("type")).toEqual([
+      String(RoomsType.AiProjectRoom),
     ]);
-    const store = makeStore({ id: 42, title: "Room", private: true });
+  });
+});
+
+describe("FilesActionsStore — onLeaveRoom as an administrator", () => {
+  const admin = { user: { id: "user-1", isAdmin: true }, encryptionKeys: [] };
+
+  beforeEach(() => {
+    vi.mocked(updateRoomMemberRole).mockResolvedValue(
+      {} as Awaited<ReturnType<typeof updateRoomMemberRole>>,
+    );
+  });
+
+  it("Administrator leaves from the list", async () => {
+    const removeFiles = vi.fn();
+    const setInRoomFolder = vi.fn();
+    const store = createTestFilesActionsStore({
+      userStore: admin,
+      filesStore: {
+        selection: [{ id: 42, title: "Room", private: true }],
+        removeFiles,
+        setInRoomFolder,
+      },
+      selectedFolderStore: { isRootFolder: true },
+    });
 
     await store.onLeaveRoom(t);
 
-    expect(updateRoomMemberRole).toHaveBeenCalledTimes(1);
+    expect(removeFiles).toHaveBeenCalledWith(null, [42]);
+    expect(setInRoomFolder).not.toHaveBeenCalled();
     expect(toastr.success).toHaveBeenCalled();
+  });
+
+  it("Administrator leaves from inside the room", async () => {
+    const navigate = vi.fn();
+    (window as unknown as { DocSpace: unknown }).DocSpace = {
+      navigate,
+      location: { pathname: "/encrypted/42/filter", search: "?folder=42" },
+    };
+    const setInRoom = vi.fn();
+    const store = createTestFilesActionsStore({
+      userStore: admin,
+      filesStore: { selection: [], bufferSelection: null, removeFiles: vi.fn() },
+      selectedFolderStore: {
+        id: 42,
+        private: true,
+        isRootFolder: false,
+        setInRoom,
+      },
+    });
+    const updateCurrentFolder = vi.fn();
+    (store as unknown as { updateCurrentFolder: unknown }).updateCurrentFolder =
+      updateCurrentFolder;
+
+    await store.onLeaveRoom(t);
+
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate.mock.calls[0][0].startsWith("/encrypted/filter?")).toBe(true);
+    expect(setInRoom).not.toHaveBeenCalled();
+    expect(updateCurrentFolder).not.toHaveBeenCalled();
+  });
+
+  it("Administrator leaves an ordinary room", async () => {
+    const removeFiles = vi.fn();
+    const setInRoomFolder = vi.fn();
+    const store = createTestFilesActionsStore({
+      userStore: admin,
+      filesStore: {
+        selection: [{ id: 42, title: "Room", private: false }],
+        removeFiles,
+        setInRoomFolder,
+      },
+      selectedFolderStore: { isRootFolder: true },
+    });
+
+    await store.onLeaveRoom(t);
+
+    expect(setInRoomFolder).toHaveBeenCalledWith(42, false);
+    expect(removeFiles).not.toHaveBeenCalled();
   });
 });

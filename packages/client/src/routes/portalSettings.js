@@ -42,9 +42,17 @@ import componentLoader from "@docspace/shared/utils/component-loader";
 import { getFromSessionStorage } from "@docspace/shared/utils/getFromSessionStorage";
 import { generalRoutes } from "./general";
 
+import ProtectedAppRoute from "../components/ProtectedAppRoute";
 import { ViewComponent } from "../pages/PortalSettings/View";
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 import { getPluginSectionRoute } from "SRC_DIR/helpers/plugins/navigation";
+
+// Keeps the navigation state across the redirect (the profile menu asks for
+// the section list on a phone with it).
+const IndexRedirect = () => {
+  const location = useLocation();
+  return <Navigate to="customization/general" replace state={location.state} />;
+};
 
 const DevToolsRedirect = () => {
   const location = useLocation();
@@ -76,13 +84,15 @@ const PaymentsRedirect = inject(({ settingsStore }) => ({
 
 const ProtectedAISettingsRoute = inject(({ settingsStore }) => ({
   aiServicesEnabled: settingsStore.aiServicesEnabled,
+  standalone: settingsStore.standalone,
 }))(
-  observer(({ aiServicesEnabled, children }) => {
-    return aiServicesEnabled ? (
-      children
-    ) : (
-      <Navigate to="/portal-settings" replace />
-    );
+  observer(({ aiServicesEnabled, standalone, hideOnStandalone, children }) => {
+    if (!aiServicesEnabled) return <Navigate to="/portal-settings" replace />;
+
+    if (hideOnStandalone && standalone)
+      return <Navigate to="/portal-settings/ai-settings/ai-models" replace />;
+
+    return children;
   }),
 );
 
@@ -96,14 +106,6 @@ const ProtectedAppsSettingsRoute = inject(({ appsStore }) => ({
   }),
 );
 
-// Wraps a lazily loaded settings section in the AI switch guard, so a
-// bookmark or an old link cannot open a page the portal no longer has.
-const withAIServicesGuard = (Component) => () => (
-  <ProtectedAISettingsRoute>
-    <Component />
-  </ProtectedAISettingsRoute>
-);
-
 const PortalSettingsRoutes = {
   path: "portal-settings/",
   lazy: () => componentLoader(() => import("SRC_DIR/pages/PortalSettings")),
@@ -111,11 +113,11 @@ const PortalSettingsRoutes = {
   children: [
     {
       index: true,
-      element: <Navigate to="customization/general" replace />,
+      element: <IndexRedirect />,
     },
     {
       path: "customization",
-      element: <Navigate to="customization/general" replace />,
+      element: <Navigate to="/portal-settings/customization/general" replace />,
     },
     {
       path: "customization/general",
@@ -131,6 +133,14 @@ const PortalSettingsRoutes = {
     },
     {
       path: "customization/default-templates",
+      element: <ViewComponent />,
+    },
+    {
+      path: "customization/metadata-templates",
+      element: <ViewComponent />,
+    },
+    {
+      path: "customization/p/:key",
       element: <ViewComponent />,
     },
     {
@@ -256,7 +266,7 @@ const PortalSettingsRoutes = {
     },
     {
       path: "security",
-      element: <Navigate to="security/access-portal" replace />,
+      element: <Navigate to="/portal-settings/security/access-portal" replace />,
     },
     {
       path: "security/access-portal",
@@ -268,6 +278,10 @@ const PortalSettingsRoutes = {
     },
     {
       path: "security/audit-trail",
+      element: <ViewComponent />,
+    },
+    {
+      path: "security/p/:key",
       element: <ViewComponent />,
     },
     {
@@ -397,6 +411,14 @@ const PortalSettingsRoutes = {
       ),
     },
     {
+      path: "ai-settings/byok",
+      element: (
+        <ProtectedAISettingsRoute hideOnStandalone>
+          <ViewComponent />
+        </ProtectedAISettingsRoute>
+      ),
+    },
+    {
       path: "ai-settings/model-assignment",
       element: (
         <ProtectedAISettingsRoute>
@@ -429,6 +451,30 @@ const PortalSettingsRoutes = {
       ),
     },
     {
+      path: "ai-settings/limits",
+      element: (
+        <ProtectedAISettingsRoute hideOnStandalone>
+          <ViewComponent />
+        </ProtectedAISettingsRoute>
+      ),
+    },
+    {
+      path: "ai-settings/document-agent",
+      element: (
+        <ProtectedAISettingsRoute>
+          <ViewComponent />
+        </ProtectedAISettingsRoute>
+      ),
+    },
+    {
+      path: "ai-settings/p/:key",
+      element: (
+        <ProtectedAISettingsRoute>
+          <ViewComponent />
+        </ProtectedAISettingsRoute>
+      ),
+    },
+    {
       path: "apps",
       element: (
         <ProtectedAppsSettingsRoute>
@@ -438,7 +484,7 @@ const PortalSettingsRoutes = {
     },
     {
       path: "integration",
-      element: <Navigate to="integration/third-party-services" replace />,
+      element: <Navigate to="/portal-settings/integration/third-party-services" replace />,
     },
     {
       path: "integration/ldap",
@@ -466,6 +512,10 @@ const PortalSettingsRoutes = {
     },
     {
       path: "integration/smtp-settings",
+      element: <ViewComponent />,
+    },
+    {
+      path: "integration/p/:key",
       element: <ViewComponent />,
     },
     {
@@ -539,7 +589,13 @@ const PortalSettingsRoutes = {
             import("SRC_DIR/pages/PortalSettings/categories/storage-management/sub-components/QuotaPerRoom"),
         );
 
-        return { Component: QuotaPerRoomComponentSection };
+        return {
+          Component: () => (
+            <ProtectedAppRoute appId="ai-rooms">
+              <QuotaPerRoomComponentSection />
+            </ProtectedAppRoute>
+          ),
+        };
       },
     },
     {
@@ -554,15 +610,20 @@ const PortalSettingsRoutes = {
       },
     },
     {
-      path: "management/disk-space/quota-per-ai-agent",
+      path: "management/disk-space/quota-per-ai-chat",
       async lazy() {
-        const { QuotaPerAIAgentComponentSection } = await componentLoader(
+        const { QuotaPerAIChatComponentSection } = await componentLoader(
           () =>
-            import("SRC_DIR/pages/PortalSettings/categories/storage-management/sub-components/QuotaPerAIAgent"),
+            import("SRC_DIR/pages/PortalSettings/categories/storage-management/sub-components/QuotaPerAIChat"),
         );
 
+        // A bookmark cannot open the quota of a section AI switched off.
         return {
-          Component: withAIServicesGuard(QuotaPerAIAgentComponentSection),
+          Component: () => (
+            <ProtectedAISettingsRoute>
+              <QuotaPerAIChatComponentSection />
+            </ProtectedAISettingsRoute>
+          ),
         };
       },
     },
@@ -572,7 +633,7 @@ const PortalSettingsRoutes = {
     },
     {
       path: "backup",
-      element: <Navigate to="backup/data-backup" replace />,
+      element: <Navigate to="/portal-settings/backup/data-backup" replace />,
     },
     {
       path: "backup/data-backup",
@@ -583,8 +644,12 @@ const PortalSettingsRoutes = {
       element: <ViewComponent />,
     },
     {
+      path: "backup/p/:key",
+      element: <ViewComponent />,
+    },
+    {
       path: "delete-data",
-      element: <Navigate to="delete-data/deletion" replace />,
+      element: <Navigate to="/portal-settings/delete-data/deletion" replace />,
     },
     {
       path: "delete-data/deletion",
@@ -596,7 +661,7 @@ const PortalSettingsRoutes = {
     },
     {
       path: "restore",
-      element: <Navigate to="restore/restore-backup" replace />,
+      element: <Navigate to="/portal-settings/restore/restore-backup" replace />,
     },
     {
       path: "restore/restore-backup",

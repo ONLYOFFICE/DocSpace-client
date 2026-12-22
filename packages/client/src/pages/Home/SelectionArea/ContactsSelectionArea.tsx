@@ -46,6 +46,8 @@ import UsersStore from "SRC_DIR/store/contacts/UsersStore";
 import GroupsStore from "SRC_DIR/store/contacts/GroupsStore";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 
+import { CONTACTS_DATA_TABLE_LIST_CLASS } from "../Section/ContactsBody/listClass";
+
 type SelectionAreaProps = {
   viewAs: PeopleStore["viewAs"];
   setSelectionsPeople: UsersStore["setSelections"];
@@ -74,7 +76,11 @@ const SelectionArea = ({
     <SelectionAreaComponent
       containerClass="section-scroll"
       scrollClass="section-scroll"
-      itemsContainerClass="ReactVirtualized__Grid__innerScrollContainer"
+      itemsContainerClass={
+        viewAs === "table"
+          ? CONTACTS_DATA_TABLE_LIST_CLASS
+          : "ReactVirtualized__Grid__innerScrollContainer"
+      }
       selectableClass="window-item"
       itemClass={isPeopleSelections ? "user-item" : "group-item"}
       onMove={onMove}

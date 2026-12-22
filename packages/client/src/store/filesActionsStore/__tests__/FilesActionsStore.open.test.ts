@@ -11,6 +11,11 @@ import api from "@docspace/shared/api";
 import { markAsRead } from "@docspace/shared/api/files";
 import { FileStatus } from "@docspace/shared/enums";
 import { createTestFilesActionsStore, t } from "./testHarness";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import {
+  listItemOf,
+  privateRoomDto,
+} from "../../filesStore/__tests__/listItem.fixture";
 
 beforeEach(() => {
   (window as unknown as { DocSpace: unknown }).DocSpace = {
@@ -100,6 +105,27 @@ describe("FilesActionsStore — open/leave/owner (batch 16)", () => {
 // on a file, so this path hands the file to the plugin without any menu. For an
 // encrypted file the plugin can only ship ciphertext to a third party, and the
 // file must open normally instead.
+describe("FilesActionsStore — a private room opened from the list", () => {
+  it("Room clicked in the section", async () => {
+    const store = createTestFilesActionsStore({
+      filesStore: {
+        isPrivateRoomsSectionAvailable: true,
+        setSelection: vi.fn(),
+        categoryType: 0,
+      },
+    });
+    const room = listItemOf(privateRoomDto({ id: 14 }));
+
+    await store.openItemAction(room as never, t);
+
+    const navigate = (
+      window as unknown as { DocSpace: { navigate: ReturnType<typeof vi.fn> } }
+    ).DocSpace.navigate;
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate.mock.calls[0][0]).toMatch(/^\/encrypted\/14\/filter\?/);
+  });
+});
+
 describe("FilesActionsStore — plugin file items vs encrypted files", () => {
   const docx = (encrypted: boolean) =>
     ({
@@ -203,11 +229,14 @@ describe("FilesActionsStore — opening a file that needs conversion", () => {
     return { store, openDocEditor, setConvertDialogVisible };
   };
 
-  it("keeps an encrypted file out of both the editor and the converter", async () => {
+  it("Legacy format in a private room", async () => {
     const { store, openDocEditor, setConvertDialogVisible } = setup();
 
     await store.openItemAction(odt(true), t);
 
+    expect(toastr.info).toHaveBeenCalledWith(
+      "Common:PrivateRoomConvertNotSupported",
+    );
     expect(openDocEditor).not.toHaveBeenCalled();
     expect(setConvertDialogVisible).not.toHaveBeenCalled();
   });
@@ -221,7 +250,31 @@ describe("FilesActionsStore — opening a file that needs conversion", () => {
     expect(openDocEditor).not.toHaveBeenCalled();
   });
 
-  it("still opens an encrypted file that needs no conversion", async () => {
+  it("Format outside the list that needs no conversion", async () => {
+    const { store, openDocEditor, setConvertDialogVisible } = setup();
+
+    await store.openItemAction(
+      {
+        id: 3,
+        fileExst: ".docxf",
+        isFolder: false,
+        viewUrl: "http://x/3",
+        webUrl: "",
+        encrypted: true,
+        security: { Download: true },
+        viewAccessibility: { WebEdit: true },
+      } as never,
+      t,
+    );
+
+    expect(toastr.info).toHaveBeenCalledWith(
+      "Common:PrivateRoomFormatNotSupported",
+    );
+    expect(openDocEditor).not.toHaveBeenCalled();
+    expect(setConvertDialogVisible).not.toHaveBeenCalled();
+  });
+
+  it("Format of the list", async () => {
     const { store, openDocEditor } = setup();
 
     await store.openItemAction(

@@ -44,16 +44,27 @@ import { PaymentMethodStatus } from "@docspace/shared/enums";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import type { Page } from "@playwright/test";
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import { apiUrl, jsonResponse, useSaasBilling } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const DOCS_CONNECT_ROUTE = "/billing/addons/docs-connect";
 const REQUEST_PATH = "portal/payment/request";
 const DEPOSIT_PATH = "portal/payment/deposit";
 const UPDATE_WALLET_PATH = "portal/payment/updatewallet";
 const FIRST_RENDER = { timeout: 15000 };
+
+const providerError = () =>
+  new Response(
+    JSON.stringify({ error: { message: "Payment provider is unavailable" } }),
+    { status: 500, headers: { "Content-Type": "application/json" } },
+  );
 
 const servicePageHandlers = () => [
   http.get(apiUrl("portal/payment/customer/operations"), () =>
@@ -327,6 +338,33 @@ test.describe("Docs Connect plan panel", () => {
     await expect(page.getByText("Your plan has been purchased")).toHaveCount(0);
   });
 
+  // Nothing is paid before the checkout opens, so the panel stays and the server message is kept.
+  test("a failed Stripe checkout link keeps the panel open with the provider error", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    usePreset(mockRequest, "paid", 1, { card: "unlinked" });
+    mockRequest.use(
+      http.get(apiUrl("portal/payment/checkoutsetupurl"), () => providerError()),
+    );
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await openPanel(page, baseUrl, "Edit subscription");
+    await usersInput(page).fill("100");
+    await expect(submitButton(page)).toHaveText("Top up & Buy");
+
+    await submitButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(
+      "Payment provider is unavailable",
+    );
+    await expect(page.getByText("Unexpected error")).toHaveCount(0);
+    await expect(submitButton(page)).toBeVisible();
+    await expect(submitButton(page)).toBeEnabled();
+    expect(purchases).toHaveLength(0);
+  });
+
   test("a deactivated plan is paid again with a top-up", async ({
     page,
     baseUrl,
@@ -358,5 +396,68 @@ test.describe("Docs Connect plan panel", () => {
     await expect.poll(() => purchases.length).toBe(1);
     expect(purchases[0]).toContain('"docscloud":50');
     await expect(page.getByText("Your plan has been purchased")).toBeVisible();
+  });
+
+  // The toast is photographed hovered, which pauses its dismissal, and with
+  // animations allowed: disabled animations rewind its slide-in off screen.
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, shot(name), { animations: "allow" });
+  };
+
+  test("a declined top-up changes no plan and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    usePreset(mockRequest, "deactivated", 10);
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await openPanel(page, baseUrl, "Top up & Renew");
+    await submitButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(
+      "Your payment was declined and the wallet was not topped up. Check your payment method and try again.",
+    );
+    expect(deposits).toHaveLength(1);
+    expect(purchases).toHaveLength(0);
+    await expect(submitButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed changes no plan and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    usePreset(mockRequest, "deactivated", 10);
+    // The billing service failed or did not answer: the charge may have gone through.
+    mockRequest.use(
+      http.post(
+        apiUrl(DEPOSIT_PATH),
+        () =>
+          new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+            status: 402,
+            headers: { "Content-Type": "application/json" },
+          }),
+      ),
+    );
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await openPanel(page, baseUrl, "Top up & Renew");
+    await submitButton(page).click();
+
+    await expect(page.getByTestId("toast-content")).toContainText(
+      "We could not confirm your payment. Check your wallet balance before topping up again.",
+    );
+    expect(deposits).toHaveLength(1);
+    expect(purchases).toHaveLength(0);
+    await expect(submitButton(page)).toBeEnabled();
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
   });
 });

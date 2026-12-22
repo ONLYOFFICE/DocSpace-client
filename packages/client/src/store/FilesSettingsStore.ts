@@ -47,7 +47,7 @@ import type {
   TThirdParties,
   TThirdPartyCapabilities,
 } from "@docspace/shared/api/files/types";
-import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { DeepLinkType, FolderType, RoomsType } from "@docspace/shared/enums";
 import axios from "axios";
 import { makeAutoObservable } from "mobx";
 import { presentInArray } from "@docspace/shared/utils";
@@ -64,8 +64,8 @@ import {
   insertEditorPreloadFrame,
 } from "@docspace/shared/utils/common";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { isAIAgents } from "SRC_DIR/helpers/plugins/utils";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
+import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import i18n from "../i18n";
@@ -197,9 +197,31 @@ class FilesSettingsStore {
 
   private quickActionsApplied = 0;
 
+  // How this user opens documents in a mobile browser. Overwritten by
+  // `getFilesSettings`; meaningful only while the portal mode is Choice.
+  deepLinkHandlingMode: DeepLinkType = DeepLinkType.Choice;
+
   extsFilesVectorized: string[] = [];
 
+  /** The `accept` list of a device upload into a Knowledge room. */
+  get knowledgeUploadAccept() {
+    return this.extsFilesVectorized.join(",");
+  }
+
+  /**
+   * The extension filter of the workspace selector feeding a Knowledge room,
+   * without the leading dots, as the files API takes them.
+   */
+  get knowledgeSelectorFilter() {
+    return this.extsFilesVectorized
+      .map((ext) => ext.replace(/^\./, ""))
+      .join(",");
+  }
+
   externalShare = true;
+
+  /** Whether the portal allows external links of private rooms and of their items. */
+  privateRoomLinks = true;
 
   defaultShareLinkInternal = false;
 
@@ -248,6 +270,37 @@ class FilesSettingsStore {
           settings.blockExistingLinksOnRestrict;
       }) as () => void,
     );
+
+    SocketHelper?.on(
+      // The event is not in ui-kit's SocketEvents yet; it comes to the room
+      // of the portal's quota, as the event above does.
+      "s:change-private-room-links-settings" as unknown as SocketEvents,
+      ((data?: { enabled?: boolean }) => {
+        if (typeof data?.enabled === "boolean") {
+          this.privateRoomLinks = data.enabled;
+        }
+      }) as () => void,
+    );
+
+    // The user changed how documents open in a mobile browser, in this tab or
+    // another one; the server sends it to that user's private room only,
+    // without the mode. The stored mode is read again, and only the answer to
+    // the latest read is applied: an earlier read that resolves late may
+    // predate the newest change.
+    let latestModeRead = 0;
+    SocketHelper?.on(SocketEvents.ChangeDeepLinkHandlingMode, () => {
+      const read = ++latestModeRead;
+      api.files
+        .getSettingsFiles()
+        .then((settings) => {
+          if (read !== latestModeRead) return;
+          this.setFilesSetting(
+            "deepLinkHandlingMode",
+            settings.deepLinkHandlingMode ?? DeepLinkType.Choice,
+          );
+        })
+        .catch((error) => console.error(error));
+    });
   }
 
   setIsLoaded = (isLoaded: boolean) => {
@@ -296,6 +349,11 @@ class FilesSettingsStore {
       this.storeForcesave !== null &&
       this.storeOriginalFiles !== null
     );
+  }
+
+  /** Whether the connected Document Server can edit encrypted files. */
+  get isEncryptedEditingAvailable() {
+    return isEncryptedEditingAvailable(this.filesSettings);
   }
 
   setFilesSettings = (settings: TFilesSettings) => {
@@ -366,6 +424,11 @@ class FilesSettingsStore {
 
   setFilesSetting = (setting: string, val: unknown) => {
     (this as unknown as Record<string, unknown>)[setting] = val;
+  };
+
+  setPrivateRoomLinks = async (set: boolean) => {
+    this.privateRoomLinks = await api.files.setPrivateRoomLinks(set);
+    return this.privateRoomLinks;
   };
 
   setAccessControlSettings = async (settings: TAccessControlSettings) => {
@@ -441,7 +504,22 @@ class FilesSettingsStore {
     }
   };
 
-  setOrganizeRoomsGrouping = async (data: boolean, isSpaces = false) => {
+  setDeepLinkHandlingMode = async (mode: DeepLinkType) => {
+    try {
+      const res = await api.files.changeDeepLinkHandlingMode(mode);
+      this.setFilesSetting("deepLinkHandlingMode", res);
+      return true;
+    } catch (e) {
+      toastr.error(e as string);
+      return false;
+    }
+  };
+
+  setOrganizeRoomsGrouping = async (
+    data: boolean,
+    isSpaces = false,
+    { withReEnableHint = false }: { withReEnableHint?: boolean } = {},
+  ) => {
     try {
       const res = await setOrganizeGrouping(data);
       this.setFilesSetting("organizeRoomsGrouping", res);
@@ -453,7 +531,15 @@ class FilesSettingsStore {
         : res
           ? i18n.t("GroupingRooms:RoomGroupingEnabled")
           : i18n.t("GroupingRooms:RoomGroupingDisabled");
-      toastr.success(message);
+
+      if (!res && withReEnableHint) {
+        toastr.success(
+          i18n.t("GroupingRooms:DisablingRoomGroupsDescription"),
+          message,
+        );
+      } else {
+        toastr.success(message);
+      }
 
       return res;
     } catch (e) {
@@ -690,9 +776,6 @@ class FilesSettingsStore {
         case RoomsType.CustomRoom:
           path = "customRoom.svg";
           break;
-        case RoomsType.AIRoom:
-          path = "aiRoom.svg";
-          break;
         case RoomsType.EditingRoom:
           path = "editingRoom.svg";
           break;
@@ -704,6 +787,15 @@ class FilesSettingsStore {
           break;
         case RoomsType.FormRoom:
           path = "formRoom.svg";
+          break;
+        case RoomsType.InstructionsRoom:
+          path = "instructionsRoom.svg";
+          break;
+        case RoomsType.KnowledgeRoom:
+          path = "knowledgeRoom.svg";
+          break;
+        case RoomsType.AiProjectRoom:
+          path = "aiProjectRoom.svg";
           break;
         default:
           path = "customRoom.svg";
@@ -726,7 +818,7 @@ class FilesSettingsStore {
     const { enablePlugins } = this.settingsStore;
     const { fileItemsList } = this.pluginStore;
 
-    if (!isAIAgents() && enablePlugins && fileItemsList) {
+    if (enablePlugins && fileItemsList) {
       const fileItem = fileItemsList.find(
         ({ value }) => value.extension === extension && value.fileIcon,
       );

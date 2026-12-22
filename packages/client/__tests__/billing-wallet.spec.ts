@@ -42,18 +42,26 @@ import {
   settingAuthWithSocket,
   PATH as SETTINGS_PATH,
 } from "@docspace/shared/__mocks__/handlers/settings/settings";
-import { expect, test } from "./fixtures/base";
+import {
+  expect,
+  isAppLoaded,
+  navigateInApp,
+  test,
+} from "./fixtures/shared-page";
 import {
   PAID_NOW,
   apiUrl,
   autoTopUpButton,
   balanceHandler,
   jsonResponse,
+  OPEN_DEPOSITS_PATH,
+  openDepositsHandler,
   topUpButton,
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({ freshPage: false, sharedContextOptions: { locale: "en-US", timezoneId: "UTC" } });
+test.describe.configure({ mode: "default" });
 
 const TOP_UP_SETTINGS_PATH = "portal/payment/topupsettings";
 const OPERATIONS_PATH = "portal/payment/customer/operations";
@@ -98,6 +106,20 @@ const TRANSACTIONS = [
     currency: "USD",
   },
 ];
+
+const AI_TOKEN_TRANSACTION = {
+  ...TRANSACTIONS[0],
+  service: "ai-tools",
+  tokenUsage: {
+    totalTokens: 1500,
+    promptTokens: 1000,
+    completionTokens: 500,
+    cachedTokens: 400,
+    cacheWriteTokens: 100,
+    reasoningTokens: 0,
+    imageTokens: 0,
+  },
+};
 
 // The selector drops the signed-in user and reads a flat { response: [...] }.
 const CONTACT = {
@@ -164,8 +186,23 @@ const providerError = () =>
     { status: 500, headers: { "Content-Type": "application/json" } },
   );
 
-const openWallet = async (page: Page, baseUrl: string, query = "") => {
-  await page.goto(`${baseUrl}/billing/wallet${query}`);
+const openWallet = async (
+  page: Page,
+  baseUrl: string,
+  query = "",
+  reload = false,
+) => {
+  if (!reload && isAppLoaded(page, baseUrl)) {
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("toast-content")).toHaveCount(0, {
+      timeout: 15000,
+    });
+    await navigateInApp(page, "/billing/usage");
+    await expect(page.getByText("Available credits")).toHaveCount(0);
+    await navigateInApp(page, `/billing/wallet${query}`);
+  } else {
+    await page.goto(`${baseUrl}/billing/wallet${query}`);
+  }
 
   await expect(page.getByText("Available credits")).toBeVisible();
 };
@@ -292,6 +329,26 @@ test.describe("Billing wallet", () => {
     await expect(page.getByText("requests: 120")).toBeVisible();
 
     await expectScreenshot(page, ["desktop", "wallet", "transactions.png"]);
+  });
+
+  test("an AI charge shows its token usage in the wallet history", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(operationsHandler([AI_TOKEN_TRANSACTION, TRANSACTIONS[1]]));
+
+    await openWallet(page, baseUrl);
+
+    const anchor = page.getByTestId("transaction_token_usage");
+    await expect(anchor).toHaveAttribute("data-cached", "true");
+    await anchor.click();
+
+    const tooltip = page.getByTestId("token_usage_content");
+    await expect(tooltip).toContainText("Token usage: 1,500");
+    await expect(tooltip).toContainText("400 (40%)");
+
+    await expectScreenshot(page, ["desktop", "wallet", "token-usage.png"]);
   });
 
   test("an untouched wallet says the history is still empty", async ({
@@ -435,6 +492,78 @@ test.describe("Billing wallet", () => {
       .not.toContain("participantName=contact-user-id");
   });
 
+  // The people selector from the keyboard: "Select contact" is an action link,
+  // so a button to the keyboard; the selector's list takes the focus, Enter
+  // picks the contact the keyboard is on, and Enter on the picked one submits.
+  test("a contact is picked from the keyboard", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(operationsHandler(), contactsHandler());
+
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname.endsWith(`/${OPERATIONS_PATH}`))
+        requests.push(request.url());
+    });
+
+    await openWallet(page, baseUrl);
+    await expect(page.getByText("Wallet top-up")).toBeVisible();
+
+    const opener = page.getByRole("button", { name: "Select contact" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+
+    const selector = page.getByTestId("people-selector");
+    await expect(selector).toBeVisible();
+    const list = selector.getByRole("listbox");
+    await expect(list).toBeFocused();
+    await expect(list).toHaveAttribute("aria-activedescendant", /option/);
+
+    const active = selector.locator(
+      `[id="${await list.getAttribute("aria-activedescendant")}"]`,
+    );
+    await expect(active).toContainText("Test Contact");
+    await expect(active).toHaveAttribute("aria-selected", "false");
+
+    await page.keyboard.press("Enter");
+    await expect(active).toHaveAttribute("aria-selected", "true");
+    // The selector is still open, and the list still has the keyboard.
+    await expect(list).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(selector).toBeHidden();
+    await expect(
+      page.getByTestId("selected-item").filter({ hasText: "Test Contact" }),
+    ).toBeVisible();
+    await expect
+      .poll(() => requests.at(-1))
+      .toContain("participantName=contact-user-id");
+  });
+
+  test("Escape closes the people selector and gives the focus back to Select contact", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(operationsHandler(), contactsHandler());
+
+    await openWallet(page, baseUrl);
+    await expect(page.getByText("Wallet top-up")).toBeVisible();
+
+    const opener = page.getByRole("button", { name: "Select contact" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+
+    const selector = page.getByTestId("people-selector");
+    await expect(selector.getByRole("listbox")).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(selector).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
   test("the upcoming payments tab explains what will be charged", async ({
     page,
     baseUrl,
@@ -480,9 +609,11 @@ test.describe("Billing wallet", () => {
 
     await page.getByTestId("upcoming-payments_tab").click();
 
-    await expect(page.getByText("No upcoming payments")).toBeVisible();
     await expect(
-      page.getByText("You don’t have any active subscriptions"),
+      page.getByRole("heading", { name: "No upcoming payments" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("No active subscriptions or scheduled payments yet"),
     ).toBeVisible();
   });
 
@@ -569,7 +700,7 @@ test.describe("Billing wallet", () => {
     page,
     baseUrl,
   }) => {
-    await openWallet(page, baseUrl);
+    await openWallet(page, baseUrl, "", true);
 
     await autoTopUpButton(page).click();
 
@@ -623,13 +754,7 @@ test.describe("Billing wallet", () => {
     await expect(dialog).toContainText(
       "When the balance drops to $10, the wallet will be automatically topped up to $100.",
     );
-    await expect(dialog.getByTestId("edit_auto_payment_button")).toBeVisible();
-    await expect(
-      dialog.getByTestId("top_up_min_balance_input"),
-    ).toHaveCount(0);
-
-    await dialog.getByTestId("edit_auto_payment_button").click();
-
+    await expect(dialog.getByTestId("edit_auto_payment_button")).toHaveCount(0);
     await expect(
       dialog.getByTestId("top_up_min_balance_input").first(),
     ).toHaveValue("10");
@@ -644,13 +769,13 @@ test.describe("Billing wallet", () => {
     ]);
   });
 
-  test("a failed top-up reports the provider error and keeps the dialog open", async ({
+  test("a failed top-up reports the decline and keeps the dialog open", async ({
     page,
     baseUrl,
     mockRequest,
   }) => {
     mockRequest.use(
-      http.post(apiUrl("portal/payment/deposit"), () => providerError()),
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
     );
 
     await openWallet(page, baseUrl);
@@ -661,7 +786,7 @@ test.describe("Billing wallet", () => {
     await page.getByTestId("first_topup_continue_to_stripe").click();
 
     await expect(page.getByTestId("toast-content")).toContainText(
-      "Payment provider is unavailable",
+      "Your payment was declined and the wallet was not topped up. Check your payment method and try again.",
     );
     await expect(amount).toBeVisible();
     await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
@@ -750,7 +875,7 @@ test.describe("Billing wallet", () => {
     );
     await wsMock.setupWebSocketMock();
 
-    await openWallet(page, baseUrl);
+    await openWallet(page, baseUrl, "", true);
 
     // The amount is rendered as separate tokens, so the container is matched as a whole.
     await expect(page.getByText("$50.00", { exact: true })).toBeVisible();
@@ -796,5 +921,284 @@ test.describe("Billing wallet", () => {
     await page.getByTestId("wallet_view_usage_link").click();
 
     await page.waitForURL("**/billing/usage**");
+  });
+});
+
+test.describe("Billing wallet: top-ups still processing", () => {
+  const CARD_SINGLE =
+    "Credits will be added to your wallet once the payment is complete. Wait for it, or top up again only if you need more credits.";
+  const CARD_SEVERAL =
+    "Credits will be added to your wallet once the payments are complete. Wait for them, or top up again only if you need more credits.";
+  const BANK_SINGLE = `Bank transfers may take several business days. ${CARD_SINGLE}`;
+  const BANK_SEVERAL = `Bank transfers may take several business days. ${CARD_SEVERAL}`;
+  const BANK_WARNING =
+    "Bank transfers may take several business days to process. Credits will be added to your Wallet only after the funds arrive.";
+
+  const notice = (page: Page) => page.getByTestId("top_up_processing_notice");
+
+  const openTopUp = async (page: Page, baseUrl: string) => {
+    await openWallet(page, baseUrl);
+    await topUpButton(page).click();
+    await expect(page.getByTestId("top_up_amount_input").first()).toBeVisible();
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      autoTopUpSettings(),
+      operationsHandler([]),
+      upcomingHandler(),
+      usageHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("one processing top-up is named with its amount and date", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(openDepositsHandler([{ status: "Processing", amount: 50 }]));
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your $50 top-up from December 8 is still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SINGLE);
+
+    await expectScreenshot(page, ["desktop", "wallet", "top-up-pending-one.png"]);
+  });
+
+  test("several processing top-ups are named by their total", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "Processing", amount: 50 },
+        { status: "Processing", amount: 70.5 },
+        { status: "Processing", amount: 29.5 },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $150 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SEVERAL);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "wallet",
+      "top-up-pending-several.png",
+    ]);
+  });
+
+  test("each currency is totalled on its own and a top-up needing action is left out", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "ActionRequired", amount: 40 },
+        { status: "Processing", amount: 100 },
+        { status: "Processing", amount: 20, currency: "EUR" },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $100 and €20 in total are still processing",
+    );
+  });
+
+  test("a top-up without a readable date is named like several", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([{ status: "Processing", amount: 50, created: "" }]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $50 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(CARD_SEVERAL);
+  });
+
+  test("isDelayedPaymentMethod merges the bank transfer warning into the notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      isDelayedPaymentMethod: true,
+    });
+    mockRequest.use(openDepositsHandler([{ status: "Processing", amount: 50 }]));
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your $50 top-up from December 8 is still processing",
+    );
+    await expect(notice(page)).toContainText(BANK_SINGLE);
+    await expect(page.getByText(BANK_WARNING)).toHaveCount(0);
+
+    await expectScreenshot(page, [
+      "desktop",
+      "wallet",
+      "top-up-pending-delayed.png",
+    ]);
+  });
+
+  test("isDelayedPaymentMethod with several top-ups speaks of the payments", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, {
+      user: "owner",
+      payer: "self-owner",
+      isDelayedPaymentMethod: true,
+    });
+    mockRequest.use(
+      openDepositsHandler([
+        { status: "Processing", amount: 50 },
+        { status: "Processing", amount: 100 },
+      ]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(notice(page)).toContainText(
+      "Your top-ups for $150 in total are still processing",
+    );
+    await expect(notice(page)).toContainText(BANK_SEVERAL);
+    await expect(page.getByText(BANK_WARNING)).toHaveCount(0);
+  });
+
+  test("a top-up that only needs action shows no notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      openDepositsHandler([{ status: "ActionRequired", amount: 50 }]),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("first_topup_continue_to_stripe")).toBeVisible();
+    await expect(notice(page)).toHaveCount(0);
+  });
+
+  test("a failed check lets the top-up go on without a notice", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.get(
+        apiUrl(OPEN_DEPOSITS_PATH),
+        () => new Response(null, { status: 402 }),
+      ),
+    );
+
+    await openTopUp(page, baseUrl);
+
+    const amount = page.getByTestId("top_up_amount_input").first();
+    await amount.fill("25");
+
+    await expect(
+      page.getByTestId("first_topup_continue_to_stripe"),
+    ).toBeEnabled();
+    await expect(notice(page)).toHaveCount(0);
+  });
+});
+
+test.describe("Billing wallet: a top-up that fails", () => {
+  const DECLINED =
+    "Your payment was declined and the wallet was not topped up. Check your payment method and try again.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  const submitTopUp = async (page: Page, baseUrl: string) => {
+    await openWallet(page, baseUrl);
+    await topUpButton(page).click();
+
+    const amount = page.getByTestId("top_up_amount_input").first();
+    await amount.fill("25");
+    await page.getByTestId("first_topup_continue_to_stripe").click();
+
+    return amount;
+  };
+
+  const expectToastScreenshot = async (page: Page, name: string) => {
+    await page.getByTestId("toast-content").hover();
+    await expectScreenshot(page, ["desktop", "wallet", name], {
+      animations: "allow",
+    });
+  };
+
+  test.beforeEach(async ({ mockRequest, page }) => {
+    useSaasBilling(mockRequest, { user: "owner", payer: "self-owner" });
+    mockRequest.use(
+      autoTopUpSettings(),
+      operationsHandler([]),
+      upcomingHandler(),
+      usageHandler(),
+    );
+    await page.clock.setSystemTime(PAID_NOW);
+  });
+
+  test("a declined top-up keeps the dialog and names the decline", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl("portal/payment/deposit"), () => jsonResponse(false)),
+    );
+
+    const amount = await submitTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("toast-content")).toContainText(DECLINED);
+    await expect(amount).toBeVisible();
+    await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
+
+    await expectToastScreenshot(page, "top-up-declined.png");
+  });
+
+  test("a top-up nobody confirmed keeps the dialog and asks to check the balance", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl("portal/payment/deposit"), billingFailed));
+
+    const amount = await submitTopUp(page, baseUrl);
+
+    await expect(page.getByTestId("toast-content")).toContainText(UNCONFIRMED);
+    await expect(amount).toBeVisible();
+    await expect(page.getByText("Wallet has been successfully topped up")).toHaveCount(0);
+
+    await expectToastScreenshot(page, "top-up-unconfirmed.png");
   });
 });

@@ -41,11 +41,20 @@ import { describe } from "node:test";
 import {
   roomListHandler,
   folderHandler,
+  folderPathHandler,
   TypeRoomList,
   TypeFolder,
 } from "@docspace/shared/__mocks__/handlers";
 
 const path = "/sdk/file-selector";
+
+// The page reads the path of a folder named by `id` before it lists anything.
+test.beforeEach(async ({ page, baseUrl, port, serverRequestInterceptor }) => {
+  serverRequestInterceptor.use(folderPathHandler(port));
+  await page
+    .context()
+    .addCookies([{ name: "asc_auth_key", value: "e2e-test-token", url: baseUrl }]);
+});
 
 describe("File selector single param light", () => {
   test("should open base theme with default parameters /sdk/file-selector route", async ({

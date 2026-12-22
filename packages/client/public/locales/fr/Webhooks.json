@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "Agent IA a été créé",
-  "AgentDeleted": "Agent IA a été supprimé",
-  "AgentUpdated": "Agent IA a été mis à jour",
+  "AgentCreated": "Agent créé",
+  "AgentDeleted": "Agent supprimé",
+  "AgentUpdated": "Agent mis à jour",
   "Before": "Avant",
   "CreateWebhook": "Créer un webhook",
   "DeleteHint": "Le webhook sera définitivement supprimé.\nVous ne pourrez pas annuler cette action.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Groupe supprimé",
   "GroupUpdated": "Groupe mis à jour",
   "IndividualEvents": "Événements individuels",
+  "KnowledgeBaseCopied": "Base de connaissances copiée",
+  "KnowledgeBaseCreated": "Base de connaissances créée",
+  "KnowledgeBaseDeleted": "Base de connaissances supprimée",
+  "KnowledgeBaseUpdated": "Base de connaissances mise à jour",
   "NoResultsMatched": "Aucun résultat ne correspond à ce filtre. Essayez-en un autre ou effacez le filtre pour afficher tous les articles.",
   "NotSent": "Non transmis",
   "PayloadIsTooLarge": "La charge utile est trop importante pour être affichée.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Sélectionner le délai de livraison",
   "SendEverything": "Tout envoyer",
   "SettingsWebhook": "Paramètres du webhook",
+  "SkillSetCopied": "Ensemble de compétences copié",
+  "SkillSetCreated": "Ensemble de compétences créé",
+  "SkillSetDeleted": "Ensemble de compétences supprimé",
+  "SkillSetUpdated": "Ensemble de compétences mis à jour",
   "SSLHint": "Par défaut, nous vérifions les certificats SSL lors de la livraison des charges utiles.",
   "SSLVerification": "Vérification SSL",
   "State": "État",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Webhook supprimé",
   "Webhooks": "Webhooks",
   "WebhooksGuide": "Guide sur les webhooks",
-  "WebhooksInfo": "Utilisez les webhooks pour effectuer des actions personnalisées sur le côté de n'importe quelle application ou site web que vous utilisez en fonction de divers événements dans {{organizationName}} {{productName}}.\nIci, vous pouvez créer et gérer tous vos webhooks, les configurer et télécharger l'historique de chaque webhook pour vérifier leur efficacité."
+  "WebhooksInfo": "Utilisez les webhooks pour effectuer des actions personnalisées sur le côté de n'importe quelle application ou site web que vous utilisez en fonction de divers événements dans {{organizationName}} {{productName}}.\nIci, vous pouvez créer et gérer tous vos webhooks, les configurer et télécharger l'historique de chaque webhook pour vérifier leur efficacité.",
+  "WebhookWasDeleted": "Ce webhook a été supprimé"
 }

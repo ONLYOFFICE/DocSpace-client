@@ -40,6 +40,8 @@ import {
   RoomSearchArea,
 } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { getEncryptedOperationErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
+import i18n from "../../i18n";
 import { isDesktop, isLockedSharedRoom } from "@docspace/shared/utils";
 import { getUserFilter } from "@docspace/shared/utils/userFilterUtils";
 import {
@@ -55,6 +57,10 @@ import {
   getCategoryUrl,
 } from "SRC_DIR/helpers/utils";
 import { getSectionTrashTarget } from "SRC_DIR/helpers/articleNavigation";
+import {
+  getAiWorkspaceListType,
+  getAiWorkspaceListUrlOf,
+} from "SRC_DIR/helpers/aiWorkspace";
 import RoomsFilter from "@docspace/shared/api/rooms/filter";
 import UsersFilter from "@docspace/shared/api/people/filter";
 import GroupsFilter from "@docspace/shared/api/groups/filter";
@@ -68,11 +74,13 @@ import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 import { createFolderNavigation } from "SRC_DIR/helpers/createFolderNavigation";
 import { hideInfoPanel } from "SRC_DIR/helpers/info-panel";
+import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
+import { isSkillFile } from "@docspace/shared/utils/skillFile";
 import { CategoryType } from "@docspace/shared/constants";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
+import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
-import { isAIAgents } from "SRC_DIR/helpers/plugins/utils";
 import { SECTION_ROOT_FOLDER_TYPES } from "./helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type {
@@ -91,14 +99,17 @@ self: FilesActionStore
   const filter = RoomsFilter.getDefault();
 
   const correctCategoryType =
-    categoryType === CategoryType.SharedRoom ||
-    categoryType === CategoryType.Chat
+    categoryType === CategoryType.SharedRoom
       ? CategoryType.Shared
       : categoryType === CategoryType.Form
         ? CategoryType.Forms
-        : CategoryType.ArchivedRoom === categoryType
-          ? CategoryType.Archive
-          : categoryType;
+        : categoryType === CategoryType.AiHubRoom
+          ? CategoryType.AiHub
+          : CategoryType.ArchivedRoom === categoryType
+            ? CategoryType.Archive
+            : categoryType === CategoryType.PrivateRoom
+              ? CategoryType.PrivateRooms
+              : categoryType;
 
   const path = getCategoryUrl(correctCategoryType);
 
@@ -114,12 +125,38 @@ self: FilesActionStore
     rootFolderType: self.selectedFolderStore.rootFolderType,
   };
 
-  if ((categoryType as TCategoryType) == CategoryType.Archive) {
+  if (
+    (categoryType as TCategoryType) == CategoryType.Archive ||
+    categoryType === CategoryType.PrivateArchive
+  ) {
     filter.searchArea = RoomSearchArea.Archive;
   }
 
   if (correctCategoryType === CategoryType.Forms) {
     filter.searchArea = RoomSearchArea.Forms;
+  }
+
+  if (correctCategoryType === CategoryType.PrivateRooms) {
+    filter.searchArea = RoomSearchArea.PrivateRooms;
+  }
+
+  // A room of the AI Chat section goes back to the list it is in (Skill
+  // sets, Knowledge bases, Agents), as the sidebar entry opens it, or to the
+  // list it is on: the section's list with no type draws the Rooms body.
+  if (correctCategoryType === CategoryType.AiHub) {
+    const roomType =
+      self.selectedFolderStore.pathParts?.find((part) => part.roomType != null)
+        ?.roomType ??
+      self.selectedFolderStore.roomType ??
+      self.selectedFolderStore.navigationPath?.find((item) => item.isRoom)
+        ?.roomType ??
+      getAiWorkspaceListType(window.DocSpace.location.search);
+
+    window.DocSpace.navigate(
+      getAiWorkspaceListUrlOf(roomType, self.userStore?.user?.id),
+      { state, replace: true },
+    );
+    return;
   }
 
   if (
@@ -135,10 +172,6 @@ self: FilesActionStore
         : RoomSearchArea.Templates;
   }
 
-  if (categoryType === CategoryType.Chat) {
-    self.clientLoadingStore.setIsSectionBodyLoading(true, false);
-  }
-
   window.DocSpace.navigate(
     `${path}?${filter.toUrlParams(self.userStore?.user?.id, true)}`,
     {
@@ -148,41 +181,6 @@ self: FilesActionStore
   );
 };
 
-
-export const moveToAIAgentsPageImpl = (
-self: FilesActionStore
-)=> {
-  const categoryType = getCategoryType(window.DocSpace.location);
-
-  const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.AIAgents);
-
-  const path = getCategoryUrl(CategoryType.AIAgents);
-
-  const state = {
-    title:
-      (self.selectedFolderStore?.navigationPath &&
-        self.selectedFolderStore?.navigationPath.length > 0 &&
-        self.selectedFolderStore?.navigationPath[
-          self.selectedFolderStore.navigationPath.length - 1
-        ]?.title) ||
-      "",
-    isRoot: true,
-    isPublicRoomType: false,
-    rootFolderType: self.selectedFolderStore.rootFolderType,
-  };
-
-  if (categoryType === CategoryType.Chat) {
-    self.clientLoadingStore.setIsSectionBodyLoading(true, false);
-  }
-
-  window.DocSpace.navigate(
-    `${path}?${filter.toUrlParams(self.userStore?.user?.id, true)}`,
-    {
-      state,
-      replace: true,
-    },
-  );
-};
 
 
 export const moveToPublicRoomImpl = (
@@ -214,21 +212,26 @@ self: FilesActionStore,item: {
   id: number | string;
   isRoom?: boolean;
   isTemplate?: boolean;
-  isAIAgent?: boolean;
   title?: string;
   rootFolderType?: FolderType;
   roomType?: RoomsType;
+  private?: boolean;
 }
 )=> {
   if (self.publicRoomStore.isPublicRoom)
     return self.moveToPublicRoom(item.id);
 
-  const { id, isRoom, isTemplate, isAIAgent, title, rootFolderType, roomType } =
-    item;
+  const { id, isRoom, isTemplate, title, rootFolderType, roomType } = item;
 
-  const categoryType = isAIAgent
-    ? CategoryType.Chat
-    : getCategoryTypeByFolderTypeInSection(rootFolderType, id, { roomType });
+  const categoryType = getCategoryTypeByFolderTypeInSection(
+    rootFolderType,
+    id,
+    {
+      roomType,
+      isPrivate:
+        self.filesStore.isPrivateRoomsSectionAvailable && item.private === true,
+    },
+  );
 
   const state = { title, rootFolderType, isRoot: false, isRoom };
   const filter = FilesFilter.getDefault();
@@ -237,10 +240,11 @@ self: FilesActionStore,item: {
   // JS assigns raw numeric ids; toUrlParams only serializes it.
   filter.folder = id as string;
 
-  if (!isAIAgent && (isRoom || isTemplate)) {
+  if (isRoom || isTemplate) {
     if (self.userStore.user?.id) {
       const key =
-        categoryType === CategoryType.Archive
+        categoryType === CategoryType.Archive ||
+        categoryType === CategoryType.PrivateArchive
           ? `${FILTER_ARCHIVE_DOCUMENTS}=${self.userStore.user?.id}`
           : `${FILTER_ROOM_DOCUMENTS}=${self.userStore.user?.id}`;
 
@@ -398,15 +402,6 @@ self: FilesActionStore,fromHotkeys = true
     CategoryType.Trash !== (categoryType as TCategoryType) && urlFilter?.folder
   );
 
-  if (
-    roomType === RoomsType.AIRoom ||
-    categoryType === CategoryType.Chat ||
-    categoryType === CategoryType.AIAgent ||
-    categoryType === CategoryType.AIAgents
-  ) {
-    return self.moveToAIAgentsPage();
-  }
-
   if (self.publicRoomStore.isPublicRoom) {
     return self.backToParentFolder();
   }
@@ -414,6 +409,8 @@ self: FilesActionStore,fromHotkeys = true
   if (
     categoryType === CategoryType.SharedRoom ||
     categoryType === CategoryType.Form ||
+    categoryType === CategoryType.PrivateRoom ||
+    categoryType === CategoryType.AiHubRoom ||
     isArchivedRoom
   ) {
     if (isRoom) {
@@ -425,7 +422,10 @@ self: FilesActionStore,fromHotkeys = true
 
   if (
     categoryType === CategoryType.Shared ||
-    categoryType === CategoryType.Archive
+    categoryType === CategoryType.Archive ||
+    categoryType === CategoryType.AiHub ||
+    categoryType === CategoryType.PrivateRooms ||
+    categoryType === CategoryType.PrivateArchive
   ) {
     return self.moveToRoomsPage();
   }
@@ -614,6 +614,8 @@ self: FilesActionStore,
       self.userStore.user?.id,
       roomType,
       currentTitle,
+      self.filesStore.isPrivateRoomsSectionAvailable &&
+        (item.private === true || self.treeFoldersStore.isPrivacyFolder),
     );
 
     if (openingNewTab(url, e)) return;
@@ -628,9 +630,16 @@ self: FilesActionStore,
       return;
     }
 
+    // A skill opens as a skill, not as the Markdown file that holds it: its
+    // instructions to read, with Edit there for those who may change it.
+    if (isSkillFile(item, self.selectedFolderStore)) {
+      self.dialogsStore.setEditSkillFile(item as unknown as TFile, true);
+      return;
+    }
+
     // an encrypted file stays on the normal open path: the plugin registered
     // for this extension could only pass ciphertext outside the room
-    if (!isAIAgents() && fileItemsList && enablePlugins && !item.encrypted) {
+    if (fileItemsList && enablePlugins && !item.encrypted) {
       // TS cannot track the assignment inside the forEach
       // callback; the erased casts keep the old unchecked reads.
       let currPluginItem: Nullable<TPluginFileItem> = null;
@@ -652,11 +661,19 @@ self: FilesActionStore,
       }
     }
 
-    // Conversion runs on the server, which only ever sees ciphertext for a
-    // private room, so neither the converter nor the editor can open such a
-    // file. Say that instead of failing later with a generic error.
-    if (item.encrypted && item.viewAccessibility?.MustConvert) {
-      toastr.info(t!("Common:PrivateRoomConvertNotSupported"));
+    // Spec: private-rooms/file-operations, "Only formats the editor opens encrypted are opened"
+    const openRefusal = item.encrypted
+      ? getEncryptedOpenRefusal(
+          item,
+          self.filesSettingsStore?.extsWebEncrypt,
+        )
+      : null;
+    if (openRefusal) {
+      toastr.info(
+        openRefusal === "convert"
+          ? t!("Common:PrivateRoomConvertNotSupported")
+          : t!("Common:PrivateRoomFormatNotSupported"),
+      );
       return;
     }
 
@@ -695,7 +712,16 @@ self: FilesActionStore,
           item.security?.EditForm &&
           !item.startFilling;
 
-      return openDocEditor(id, false, shareKey, canEditForm);
+      // A Knowledge room's files are sources to index: read or replaced by
+      // an upload, never edited, whatever the caller's role. A Markdown file
+      // reaching this point has no Markdown plugin to edit it (the plugin
+      // opened it above otherwise), so it is only viewed.
+      const readOnly =
+        self.selectedFolderStore.roomType === RoomsType.KnowledgeRoom ||
+        self.selectedFolderStore.parentRoomType === FolderType.KnowledgeRoom ||
+        isMarkdownFile(item.fileExst);
+
+      return openDocEditor(id, readOnly, shareKey, canEditForm && !readOnly);
     }
 
     if (isMediaOrImage) {
@@ -712,7 +738,7 @@ self: FilesActionStore,
 
     if (item.encrypted) {
       return self.downloadEncryptedFile(item).catch((err) =>
-        toastr.error(err as string),
+        toastr.error(getEncryptedOperationErrorMessage(i18n.t, err)),
       );
     }
 

@@ -37,18 +37,20 @@ import React from "react";
 
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { frameCallCommand } from "@docspace/shared/utils/common";
+import { keepPageForLogin } from "@docspace/shared/utils/referenceUrl";
 
 import { TError } from "@/types";
 
 interface UseErrorProps {
   error?: TError;
   editorUrl?: string;
+  isSDK?: boolean;
 }
 
-const useError = ({ error, editorUrl }: UseErrorProps) => {
+const useError = ({ error, editorUrl, isSDK }: UseErrorProps) => {
   React.useEffect(() => {
-    if (error?.message === "unauthorized") {
-      sessionStorage.setItem("referenceUrl", window.location.href);
+    if (error?.message === "unauthorized" && !isSDK) {
+      keepPageForLogin();
 
       window.open(
         combineUrl(window.ClientConfig?.proxy?.url, "/login"),
@@ -68,7 +70,7 @@ const useError = ({ error, editorUrl }: UseErrorProps) => {
         "_self",
       );
     }
-  }, [error]);
+  }, [error, isSDK]);
 
   React.useEffect(() => {
     if (error?.status === 402) {

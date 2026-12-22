@@ -56,13 +56,17 @@ import {
 import FilesRowContainer from "./RowsView/FilesRowContainer";
 import FilesTileContainer from "./TilesView/FilesTileContainer";
 import ClientSearchProgress from "./ClientSearchProgress";
+import KnowledgeVectorizationBar from "./KnowledgeVectorizationBar";
+import PrivateRoomLockedBlock from "./PrivateRoomLockedBlock";
+import PrivateRoomReplacedKeyNotice from "./PrivateRoomReplacedKeyNotice";
 import { NoAccessContainerType } from "../../../../components/EmptyContainer/NoAccessContainer";
-import KnowledgeDisabledContainer from "../../../../components/EmptyContainer/KnowledgeDisabledContainer";
 import EmptyContainer from "../../../../components/EmptyContainer";
 import EmptyRoomGroupContainer from "../../../../components/EmptyContainer/EmptyRoomGroupContainer";
 import withLoader from "../../../../HOCs/withLoader";
-import TableView from "./TableView/TableContainer";
+import DataTableView from "./DataTableView";
+import { FILES_DATA_TABLE_LIST_CLASS } from "./DataTableView/listClass";
 import withHotkeys from "../../../../HOCs/withHotkeys";
+import { useRowFocus } from "../../Hooks/useRowFocus";
 import NoAccessContainer from "../../../../components/EmptyContainer/NoAccessContainer";
 
 const separatorStyles = `width: 100vw;  position: absolute; height: 3px; z-index: 1;`;
@@ -77,7 +81,7 @@ let isDragActive = false;
 
 const fileViews = {
   tile: FilesTileContainer,
-  table: TableView,
+  table: DataTableView,
   row: FilesRowContainer,
 };
 
@@ -101,6 +105,8 @@ const SectionBodyContent = (props) => {
     tooltipPageY,
     setHotkeyCaretStart,
     setHotkeyCaret,
+    hotkeyCaret,
+    getSelection,
     scrollToItem,
     setScrollToItem,
     filesList,
@@ -111,12 +117,7 @@ const SectionBodyContent = (props) => {
     isIndexEditingMode,
     changeIndex,
     isErrorRoomNotAvailable,
-    getSelectedFolder,
     setDropTargetPreview,
-    aiConfig,
-    isInsideKnowledge,
-    isErrorAIAgentNotAvailable,
-    selectedFolderChatSettings,
     roomsFilterGroupId,
     setEditRoomGroupsDialogVisible,
     isFilterOrSearchActive,
@@ -126,7 +127,39 @@ const SectionBodyContent = (props) => {
     setIsChatDropTarget,
   } = props;
 
+  // A row the keyboard focused as a whole, coming into the list, becomes the
+  // selection and the caret. A selection of several items the row is part of
+  // is kept: passing through the list with Tab moves the caret only. A row
+  // outside it takes the selection, so the focus and the selection agree -
+  // unless it only stands in for a caret row scrolled away: then a selection
+  // of several, which the user made, is kept and the row takes the caret. A
+  // single selected item is replaced still, as anywhere else in the list: one
+  // item is what a click selects, and the focused row taking over from it
+  // loses nothing a keyboard user built.
+  const onRowFocus = React.useCallback(
+    ({ id, isFolder }, { standIn = false } = {}) => {
+      const item = filesList.find(
+        (file) => String(file.id) === id && !!file.isFolder === isFolder,
+      );
+      if (!item) return;
+      const selection = getSelection();
+      const isSelected = selection.some(
+        (file) => file.id === item.id && !!file.isFolder === isFolder,
+      );
+      if (!isSelected && !(standIn && selection.length > 1))
+        setSelection([item]);
+      setHotkeyCaret(item);
+      setHotkeyCaretStart(item);
+    },
+    [filesList, getSelection, setSelection, setHotkeyCaret, setHotkeyCaretStart],
+  );
+
+  // The real focus follows the keyboard caret, and the list is one Tab stop.
+  useRowFocus(hotkeyCaret, onRowFocus);
+
   const attachFilesToChat = useAttachHostFilesToChat();
+
+  const isDataTable = viewAs === "table";
 
   useEffect(() => {
     return () => window?.getSelection()?.removeAllRanges();
@@ -143,7 +176,8 @@ const SectionBodyContent = (props) => {
   }, [currentDeviceType]);
 
   useEffect(() => {
-    if (scrollToItem) {
+    // The DataTable view scrolls to the item by its index itself.
+    if (scrollToItem && !isDataTable) {
       const { type, id } = scrollToItem;
 
       const targetElement = document.getElementById(`${type}_${id}`);
@@ -200,7 +234,7 @@ const SectionBodyContent = (props) => {
         !e.target.closest("#share_calendar")) ||
       e.target.closest(".files-main-button") ||
       e.target.closest(".add-button") ||
-      e.target.closest("#filter_search-input") ||
+      e.target.closest('[data-testid="filter_search_input"]') ||
       isHeaderOptionButton(e)
     ) {
       setSelection(EMPTY_ARRAY);
@@ -243,8 +277,11 @@ const SectionBodyContent = (props) => {
     const indexSeparatorNode = document.createElement("div");
     indexSeparatorNode.classList.add("indexing-separator");
 
+    // The list the rows are positioned in, where the reorder line goes.
     const parent = document.querySelector(
-      ".ReactVirtualized__Grid__innerScrollContainer",
+      isDataTable
+        ? `.${FILES_DATA_TABLE_LIST_CLASS}`
+        : ".ReactVirtualized__Grid__innerScrollContainer",
     );
 
     if (styles) {
@@ -336,9 +373,9 @@ const SectionBodyContent = (props) => {
     }
   };
 
-  const onMoveTo = (destFolderId, title, destFolderInfo) => {
+  const onMoveTo = (destFolderId, title) => {
     const id = Number.isNaN(+destFolderId) ? destFolderId : +destFolderId;
-    moveDragItems(id, title, destFolderInfo);
+    moveDragItems(id, title);
   };
 
   const onMouseUp = (e) => {
@@ -396,13 +433,8 @@ const SectionBodyContent = (props) => {
       ? value.split("_").slice(1, -3).join("_")
       : treeValue;
 
-    const selectedFolder = getSelectedFolder();
-    const destFolderInfo = selectedFolder.folders.find(
-      (folder) => folder.id == selectedFolderId,
-    );
-
     if (!isIndexEditingMode && selectedFolderId) {
-      return onMoveTo(selectedFolderId, title, destFolderInfo);
+      return onMoveTo(selectedFolderId, title);
     }
     if (filesList.length === 1) return;
 
@@ -493,18 +525,8 @@ const SectionBodyContent = (props) => {
     filesList,
   ]);
 
-  if (isErrorAIAgentNotAvailable)
-    return <NoAccessContainer type={NoAccessContainerType.Agent} />;
-
   if (isErrorRoomNotAvailable)
     return <NoAccessContainer type={NoAccessContainerType.Room} />;
-
-  if (
-    isInsideKnowledge &&
-    !aiConfig?.vectorizationEnabled &&
-    !selectedFolderChatSettings?.internal
-  )
-    return <KnowledgeDisabledContainer />;
 
   if (isEmptyFilesList) {
     if (
@@ -523,15 +545,31 @@ const SectionBodyContent = (props) => {
         />
       );
     }
-    return <EmptyContainer isEmptyPage={isEmptyPage} />;
+    return (
+      <>
+        <KnowledgeVectorizationBar />
+        {/* Spec: private-rooms/key-management, "A locked key is reported by a block in a private room" */}
+        <PrivateRoomLockedBlock
+          fallback={<EmptyContainer isEmptyPage={isEmptyPage} />}
+        />
+      </>
+    );
   }
 
   const FileViewComponent = fileViews[viewAs] ?? FilesRowContainer;
 
   return (
     <>
+      <KnowledgeVectorizationBar />
+      <PrivateRoomLockedBlock />
+      <PrivateRoomReplacedKeyNotice />
       <ClientSearchProgress />
-      <FileViewComponent />
+      {/* Where the list is for useRowFocus in every layout: the mobile one
+          has no section scroller to find it by. No box of its own, so the
+          view lays out as before. */}
+      <div data-files-list="" style={{ display: "contents" }}>
+        <FileViewComponent />
+      </div>
     </>
   );
 };
@@ -561,12 +599,12 @@ export default inject(
       setBufferSelection,
       setHotkeyCaretStart,
       setHotkeyCaret,
+      hotkeyCaret,
       scrollToItem,
       setScrollToItem,
       filesList,
       isEmptyPage,
       isErrorRoomNotAvailable,
-      isErrorAIAgentNotAvailable,
       draggedFiles,
       setIsChatDropTarget,
     } = filesStore;
@@ -586,7 +624,6 @@ export default inject(
       isEmptyFilesList,
       setDragging,
       folderId: selectedFolderStore.id,
-      selectedFolderChatSettings: selectedFolderStore.chatSettings,
       setTooltipPosition,
       isRecycleBinFolder: treeFoldersStore.isRecycleBinFolder,
       isRoomsFolder: treeFoldersStore.isRoomsFolder,
@@ -602,19 +639,19 @@ export default inject(
       tooltipPageY,
       setHotkeyCaretStart,
       setHotkeyCaret,
+      hotkeyCaret,
+      // Read when a row takes the focus, not on render: the body need not
+      // re-render with every change of the selection.
+      getSelection: () => filesStore.selection,
       scrollToItem,
       setScrollToItem,
       filesList,
       uploaded,
       onClickBack: filesActionsStore.onClickBack,
       currentDeviceType: settingsStore.currentDeviceType,
-      aiConfig: settingsStore.aiConfig,
       isEmptyPage,
       isIndexEditingMode: indexingStore.isIndexEditingMode,
       isErrorRoomNotAvailable,
-      isErrorAIAgentNotAvailable,
-      getSelectedFolder: selectedFolderStore.getSelectedFolder,
-      isInsideKnowledge: selectedFolderStore.isInsideKnowledge,
       setDropTargetPreview,
       roomsFilterGroupId: roomsFilter?.groupId,
       setEditRoomGroupsDialogVisible,

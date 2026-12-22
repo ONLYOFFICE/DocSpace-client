@@ -50,6 +50,8 @@ import {
   getCategoryUrl,
 } from "SRC_DIR/helpers/utils";
 
+import { getSkillFixAction } from "./skillFix.helpers";
+
 import type { TOperation } from "@docspace/shared/api/files/types";
 import type { Nullable } from "@docspace/shared/types";
 
@@ -111,13 +113,22 @@ export function copyToActionImpl(
             await self.filesStore.getIsEmptyTrash();
         });
     })
-    .catch((err: unknown) => {
+    .catch(async (err: unknown) => {
+      // A skill set refuses a Markdown file whose frontmatter it cannot read:
+      // the error toast then offers to fix that file in the skill dialog.
+      const errorAction = await getSkillFixAction(
+        self.dialogsStore,
+        destFolderId,
+        fileIds,
+        folderIds,
+      );
       setSecondaryProgressBarData({
         completed: true,
         alert: true,
         operationId,
         operation: pbData.operation,
         error: err as string,
+        ...(errorAction ? { errorAction } : {}),
       });
       self.clearActiveOperations(fileIds, folderIds);
 
@@ -162,7 +173,22 @@ export function moveToActionImpl(
       }
 
       return self.loopFilesOperations(data, pbData)
-        .then((result) => {
+        .then(async (result) => {
+          const isCanceled =
+            result?.status === FileOperationStatus.Canceled ||
+            self.secondaryProgressDataStore.isOperationStopped(
+              pbData.operation,
+              operationId,
+            );
+
+          if (isCanceled) {
+            self.clearActiveOperations(fileIds, folderIds);
+            self.dialogsStore.setIsFolderActions(false);
+            self.filesStore.setSelected("close");
+            await self.filesStore.refreshFiles();
+            return result;
+          }
+
           self.moveToCopyTo(destFolderId, pbData, false, fileIds, folderIds);
           return result;
         })
@@ -171,13 +197,22 @@ export function moveToActionImpl(
             await self.filesStore.getIsEmptyTrash();
         });
     })
-    .catch((err: unknown) => {
+    .catch(async (err: unknown) => {
+      // A skill set refuses a Markdown file whose frontmatter it cannot read:
+      // the error toast then offers to fix that file in the skill dialog.
+      const errorAction = await getSkillFixAction(
+        self.dialogsStore,
+        destFolderId,
+        fileIds,
+        folderIds,
+      );
       setSecondaryProgressBarData({
         completed: true,
         alert: true,
         operationId,
         operation: pbData.operation,
         error: err as string,
+        ...(errorAction ? { errorAction } : {}),
       });
       self.clearActiveOperations(fileIds, folderIds);
 
@@ -234,6 +269,18 @@ export function itemOperationToFolderImpl(
   const operationId = uniqueid("operation_");
 
   const operation = isCopy ? OPERATIONS_NAME.copy : OPERATIONS_NAME.move;
+
+  if (!isCopy) {
+    const { hotkeysClipboard, setHotkeysClipboard } = self.filesStore;
+
+    setHotkeysClipboard(
+      hotkeysClipboard.filter((item) =>
+        item.isFolder
+          ? !folderIds.some((id) => id === item.id)
+          : !fileIds.some((id) => id === item.id),
+      ),
+    );
+  }
 
   setSecondaryProgressBarData({
     operation,
@@ -322,6 +369,7 @@ export async function loopFilesOperationsImpl(
           operationId: pbData.operationId,
           completed: true,
           alert: false,
+          stopped: true,
         });
         return { ...item, finished: true, error: "" };
       }
@@ -384,11 +432,16 @@ export async function navigateToNewFolderLocationImpl(
   filter.folder = folderId as string;
 
   try {
-    const { rootFolderType, parentId, roomType } =
-      await getFolderInfo(folderId!);
+    const {
+      rootFolderType,
+      parentId,
+      roomType,
+      private: isPrivate,
+    } = await getFolderInfo(folderId!);
     const path = getCategoryUrl(
       getCategoryTypeByFolderTypeInSection(rootFolderType, parentId, {
         roomType,
+        isPrivate: self.filesStore.isPrivateRoomsSectionAvailable && !!isPrivate,
       }),
       folderId,
     );

@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "Agjent IA krijuar",
-  "AgentDeleted": "Agjenti IA u fshi",
-  "AgentUpdated": "Agjenti IA i përditësuar",
+  "AgentCreated": "Agjenti u krijua",
+  "AgentDeleted": "Agjenti u fshi",
+  "AgentUpdated": "Agjenti u përditësua",
   "Before": "Përpara",
   "CreateWebhook": "Krijoni një webhook",
   "DeleteHint": "Webhook-u do të fshihet përgjithmonë.\nNuk do të mund ta zhbëni këtë veprim.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Grupi u fshi",
   "GroupUpdated": "Grupi u përditësua",
   "IndividualEvents": "Ngjarje individuale",
+  "KnowledgeBaseCopied": "Baza e njohurive u kopjua",
+  "KnowledgeBaseCreated": "Baza e njohurive u krijua",
+  "KnowledgeBaseDeleted": "Baza e njohurive u fshi",
+  "KnowledgeBaseUpdated": "Baza e njohurive u përditësua",
   "NoResultsMatched": "Asnjë rezultat nuk përputhet me këtë filtër. Provoni një tjetër ose pastroni filtrin për të parë të gjithë artikujt.",
   "NotSent": "Nuk është dërguar",
   "PayloadIsTooLarge": "Ngarkesa është shumë e madhe për t'u shfaqur.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Zgjidhni kohën e dorëzimit",
   "SendEverything": "Dërgoni gjithçka",
   "SettingsWebhook": "Cilësimet e Webhook-ut",
+  "SkillSetCopied": "Grupi i aftësive u kopjua",
+  "SkillSetCreated": "Grupi i aftësive u krijua",
+  "SkillSetDeleted": "Grupi i aftësive u fshi",
+  "SkillSetUpdated": "Grupi i aftësive u përditësua",
   "SSLHint": "Si parazgjedhje, ne verifikojmë certifikatat SSL kur dërgojmë ngarkesa.",
   "SSLVerification": "Verifikimi SSL",
   "State": "Gjendja",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Webhook-u u fshi",
   "Webhooks": "Webhooks",
   "WebhooksGuide": "Guida e Webhook-ave",
-  "WebhooksInfo": "Përdorni webhook për të kryer veprime të personalizuara në anën e çdo aplikacioni ose faqe interneti që po përdorni bazuar në ngjarje të ndryshme në {{organizationName}} {{productName}}.\nKëtu, ju mund të krijoni dhe menaxhoni të gjitha webhook-et tuaja, t'i konfiguroni ato dhe të shfletoni historikun e çdo webhook për të audituar performancën e tyre."
+  "WebhooksInfo": "Përdorni webhook për të kryer veprime të personalizuara në anën e çdo aplikacioni ose faqe interneti që po përdorni bazuar në ngjarje të ndryshme në {{organizationName}} {{productName}}.\nKëtu, ju mund të krijoni dhe menaxhoni të gjitha webhook-et tuaja, t'i konfiguroni ato dhe të shfletoni historikun e çdo webhook për të audituar performancën e tyre.",
+  "WebhookWasDeleted": "Ky webhook është fshirë"
 }

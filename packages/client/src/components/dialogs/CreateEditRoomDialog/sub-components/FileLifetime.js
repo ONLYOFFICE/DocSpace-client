@@ -153,7 +153,6 @@ const FileLifetime = ({ t, roomParams, setRoomParams }) => {
             name="file_lifetime_days"
             isAutoFocussed={!roomParams.lifetime}
             isDisabled={isLoading}
-            tabIndex={1}
             value={inputValue}
             onChange={onChange}
             scale
@@ -164,7 +163,6 @@ const FileLifetime = ({ t, roomParams, setRoomParams }) => {
             className="virtual-data-room_file-lifetime_combo-box"
             options={dateOptions}
             isDisabled={isLoading}
-            showDisabledItems
             selectedOption={selectedDate}
             manualWidth="auto"
             style={{ minWidth: "200px" }}
@@ -177,7 +175,6 @@ const FileLifetime = ({ t, roomParams, setRoomParams }) => {
           className="virtual-data-room_file-lifetime_delete-combo-box"
           options={deleteOptions}
           isDisabled={isLoading}
-          showDisabledItems
           selectedOption={selectedDelete}
           scale
           scaledOptions

@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "취소 알림을 다시 표시하지 않음",
+  "ConfigureFileOpeningDescription": "모바일 브라우저에서 오피스 파일을 다룰 때 파일을 여는 방법을 선택하세요.",
   "DefaultHomepage": "기본 홈페이지",
   "GroupByRooms": "방별 그룹",
   "OpenSameTab": "동일한 탭에서 편집기 열기",

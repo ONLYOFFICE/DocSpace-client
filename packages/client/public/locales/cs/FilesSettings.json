@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Nezobrazovat znovu oznámení o zrušení",
+  "ConfigureFileOpeningDescription": "Zvolte, jak chcete otevírat kancelářské soubory při práci s nimi v mobilním prohlížeči.",
   "DefaultHomepage": "Výchozí domovská stránka",
   "GroupByRooms": "Seskupit podle místností",
   "OpenSameTab": "Otevírat editory ve stejné kartě",

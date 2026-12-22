@@ -34,14 +34,34 @@
  */
 
 import { describe, it, expect } from "vitest";
+import { matchRoutes } from "react-router";
 
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 import {
+  appearsInSection,
   getPluginSectionByPath,
   getPluginSectionPath,
   getPluginSectionRoute,
   isPluginSectionPath,
+  isPluginSectionPathActive,
 } from "SRC_DIR/helpers/plugins/navigation";
+
+describe("appearsInSection", () => {
+  it("shows an item without appears everywhere except Developer Tools", () => {
+    expect(appearsInSection(undefined, Section.Files)).toBe(true);
+    expect(appearsInSection(undefined, Section.Accounts)).toBe(true);
+    expect(appearsInSection(undefined, Section.Settings)).toBe(true);
+    expect(appearsInSection(undefined, Section.DeveloperTools)).toBe(false);
+  });
+
+  it("shows an item only in the sections it lists", () => {
+    const appears = [Section.DeveloperTools];
+
+    expect(appearsInSection(appears, Section.DeveloperTools)).toBe(true);
+    expect(appearsInSection(appears, Section.Files)).toBe(false);
+    expect(appearsInSection([], Section.Files)).toBe(false);
+  });
+});
 
 describe("getPluginSectionPath", () => {
   it("builds the path from the section base and the item key", () => {
@@ -51,6 +71,40 @@ describe("getPluginSectionPath", () => {
     );
     expect(getPluginSectionPath(Section.Settings, "overview")).toBe(
       "/portal-settings/p/overview",
+    );
+    expect(getPluginSectionPath(Section.DeveloperTools, "overview")).toBe(
+      "/developer-tools/p/overview",
+    );
+  });
+
+  it("encodes the key, so the router reads back exactly that key", () => {
+    const routes = [{ path: getPluginSectionRoute(Section.Accounts) }];
+
+    ["crm/sync", "a?b", "a#b", "100%", "a b", "a:b"].forEach((key) => {
+      const path = getPluginSectionPath(Section.Accounts, key);
+
+      expect(matchRoutes(routes, path)?.[0].params.itemKey).toBe(key);
+    });
+  });
+});
+
+describe("isPluginSectionPathActive", () => {
+  it("matches the item's page whether the address is encoded or not", () => {
+    expect(isPluginSectionPathActive("/p/a:b", Section.Files, "a:b")).toBe(true);
+    expect(isPluginSectionPathActive("/p/a%3Ab", Section.Files, "a:b")).toBe(
+      true,
+    );
+    expect(
+      isPluginSectionPathActive("/accounts/p/crm%2Fsync", Section.Accounts, "crm/sync"),
+    ).toBe(true);
+  });
+
+  it("keeps a key apart from a longer key that starts with it", () => {
+    expect(isPluginSectionPathActive("/p/crm%2Fsync", Section.Files, "crm")).toBe(
+      false,
+    );
+    expect(isPluginSectionPathActive("/p/crm-sync", Section.Files, "crm")).toBe(
+      false,
     );
   });
 });
@@ -76,6 +130,9 @@ describe("getPluginSectionByPath", () => {
     expect(getPluginSectionByPath("/portal-settings/p/overview")).toBe(
       Section.Settings,
     );
+    expect(getPluginSectionByPath("/developer-tools/p/overview")).toBe(
+      Section.DeveloperTools,
+    );
   });
 
   it("does not mistake a nested plugin path for the files one", () => {
@@ -92,6 +149,7 @@ describe("getPluginSectionByPath", () => {
     expect(getPluginSectionByPath("/rooms/personal/filter")).toBeNull();
     expect(getPluginSectionByPath("/profile")).toBeNull();
     expect(getPluginSectionByPath("/portal-settings/integration/plugins")).toBeNull();
+    expect(getPluginSectionByPath("/developer-tools/plugin-sdk")).toBeNull();
   });
 
   it("does not match the section base without an item key", () => {

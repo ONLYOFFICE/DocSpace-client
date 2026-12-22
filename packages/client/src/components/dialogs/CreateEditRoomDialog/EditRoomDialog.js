@@ -38,7 +38,7 @@ import isEqual from "lodash/isEqual";
 import cloneDeep from "lodash/cloneDeep";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
-import { ShareAccessRights } from "@docspace/shared/enums";
+import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
 import TagHandler from "../../../helpers/TagHandler";
 import SetRoomParams from "./sub-components/SetRoomParams";
 import TemplateAccessSelector from "../../TemplateAccessSelector";
@@ -151,7 +151,7 @@ const EditRoomDialog = ({
     onSave(params);
   };
 
-  const onKeyUpHandler = (e) => {
+  const onKeyDownHandler = (e) => {
     if (isWrongTitle) return;
     if (e.keyCode === 13) onEditRoom();
   };
@@ -317,7 +317,11 @@ const EditRoomDialog = ({
       <ModalDialog.Header>
         {isTemplate
           ? t("Files:EditTemplate")
-          : t("CreateEditRoomDialog:RoomEditing")}
+          : item?.roomType === RoomsType.KnowledgeRoom
+            ? t("Common:EditKnowledgeBase")
+            : item?.roomType === RoomsType.InstructionsRoom
+              ? t("Common:EditSkillSet")
+              : t("CreateEditRoomDialog:RoomEditing")}
       </ModalDialog.Header>
 
       <ModalDialog.Body>
@@ -334,7 +338,7 @@ const EditRoomDialog = ({
           isWrongTitle={isWrongTitle}
           setIsValidTitle={setIsValidTitle}
           setIsWrongTitle={setIsWrongTitle}
-          onKeyUp={onKeyUpHandler}
+          onKeyDown={onKeyDownHandler}
           onOwnerChange={onOwnerChange}
           onOpenAccessSettings={onOpenAccessSettings}
           canChangeOwner={roomParams?.security?.ChangeOwner}
@@ -346,7 +350,6 @@ const EditRoomDialog = ({
 
       <ModalDialog.Footer>
         <Button
-          tabIndex={5}
           label={t("Common:SaveButton")}
           size="normal"
           primary
@@ -361,7 +364,6 @@ const EditRoomDialog = ({
           isLoading={isLoading}
         />
         <Button
-          tabIndex={5}
           label={t("Common:CancelButton")}
           size="normal"
           scale

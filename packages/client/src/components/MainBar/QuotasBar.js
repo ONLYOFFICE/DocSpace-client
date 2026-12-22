@@ -186,7 +186,7 @@ const QuotasBar = ({
 
   const getUpgradeTariffDescription = () => {
     if (!isAdmin)
-      return t("ContactToUpgradeTariff");
+      return t("Common:ContactToUpgradeTariff");
 
     return (
       <Trans
@@ -229,6 +229,30 @@ const QuotasBar = ({
       />
     );
   };
+  // The AI section rooms are deleted, not archived: the server never
+  // archives them.
+  const getAIAgentsTariffDescription = () => {
+    if (!isAdmin) return t("DeleteAIChatItemsOrContact");
+
+    return (
+      <Trans
+        t={t}
+        i18nKey="AIAgentsQuotaDescription"
+        components={{
+          1: (
+            <Link
+              fontSize="12px"
+              fontWeight="400"
+              color={currentColorScheme?.main?.accent}
+              className="error_description_link"
+              onClick={onClickAction}
+            />
+          ),
+        }}
+      />
+    );
+  };
+
   const getWalletLowBalanceDescription = () => {
     if (!isPayer) {
       const payerContact = walletCustomerDisplayName || walletCustomerEmail;
@@ -296,6 +320,26 @@ const QuotasBar = ({
         return {
           header: t("RoomQuotaHeaderLimit", { currentValue, maxValue }),
           description: getRoomsTariffDescription(),
+        };
+      case QuotaBarTypes.AIAgentsTariff:
+        return {
+          header: t("AIAgentsQuotaHeader", { currentValue, maxValue }),
+          description: getAIAgentsTariffDescription(),
+        };
+      case QuotaBarTypes.AIAgentsTariffLimit:
+        return {
+          header: t("AIAgentsQuotaHeaderLimit", { currentValue, maxValue }),
+          description: getAIAgentsTariffDescription(),
+        };
+      case QuotaBarTypes.AIAgentsAndStorageTariff:
+        return {
+          header: t("StorageAndAIAgentsHeader"),
+          description: getUpgradeTariffDescription(),
+        };
+      case QuotaBarTypes.AIAgentsAndStorageTariffLimit:
+        return {
+          header: t("StorageAndAIAgentsLimitHeader"),
+          description: getUpgradeTariffDescription(),
         };
       case QuotaBarTypes.StorageTariff:
         return {

@@ -37,7 +37,11 @@ import {
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
-import { expect, test, TEST_PORT } from "../fixtures/base";
+import { TEST_PORT } from "../fixtures/base";
+import { expect, test } from "../fixtures/shared-page";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const PLUGIN_REQUEST_URL = "**/plugins/navigation-sample/plugin.js";
 
@@ -126,7 +130,11 @@ test.describe("Navigation Sample Plugin", () => {
     const table = page.getByTestId("table-body");
     await expect(table).toBeVisible();
     const row = table.getByTestId(`table-row-${ROW_DOCX}`);
-    await row.getByTestId("room-icon-image").click();
+    // Under the pointer the icon turns into the row's checkbox, which takes
+    // the click, as it does for a user. `force` skips only Playwright's
+    // hit-target check, which used to pass because the row was a
+    // role="button" drop zone.
+    await row.getByTestId("room-icon-image").click({ force: true });
 
     await openContextMenu(page, ROW_DOCX);
 

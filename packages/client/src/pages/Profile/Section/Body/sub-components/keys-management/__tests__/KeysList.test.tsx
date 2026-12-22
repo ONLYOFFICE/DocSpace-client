@@ -1,115 +1,364 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * Bug 82819: the "This device" badge marked a key on every device of the
- * profile, not on the device that actually holds it. Adoption is recorded per
- * device in localStorage (active-key-preference), so the badge has to follow
- * that record — and any key this device has not adopted must offer
- * "Use on this device", including when the profile has a single key.
- *
  * Heavy UI-kit components are replaced with lightweight stand-ins that expose
  * their label so the rendered variant can be asserted.
  */
 
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@onlyoffice/apps-ui-kit/components/badge", () => ({
-  Badge: ({ label }: { label?: string }) =>
-    React.createElement("span", { "data-testid": "badge" }, label),
-}));
-
-vi.mock("@onlyoffice/apps-ui-kit/components/button", () => ({
-  Button: ({ label, onClick }: { label?: string; onClick?: () => void }) =>
-    React.createElement("button", { "data-testid": "button", onClick }, label),
-  ButtonSize: { extraSmall: "extraSmall" },
-}));
-
-vi.mock("@onlyoffice/apps-ui-kit/components/icon-button", () => ({
-  IconButton: ({ title }: { title?: string }) =>
-    React.createElement("span", { "data-testid": "icon-button" }, title),
+  Badge: ({
+    label,
+    backgroundColor,
+    color,
+  }: {
+    label?: string;
+    backgroundColor?: string;
+    color?: string;
+  }) =>
+    React.createElement(
+      "span",
+      {
+        "data-testid": "badge",
+        "data-background": backgroundColor,
+        "data-color": color,
+      },
+      label,
+    ),
 }));
 
 vi.mock("@docspace/shared/services/encryption/identity", () => ({
-  getPublicKeyFingerprint: vi.fn(async () => "FINGERPRINT"),
-}));
-
-// The provider adopts the only key on any device, which is what produced the
-// wrong badge; keep that state so the test fails for the reported reason.
-vi.mock("@docspace/shared/context/encryption", () => ({
-  useEncryption: () => ({ publicKey: "pub-a" }),
+  getPublicKeyFingerprint: vi.fn(async () => "0123456789ABCDEF".repeat(4)),
 }));
 
 import { KeysList } from "../KeysList";
 
-const keyA = {
-  id: "a",
-  publicKey: "pub-a",
-  privateKeyEnc: "enc-a",
-  date: "",
+// The mocked fingerprint: 64 hexadecimal characters, as a SHA-256 is.
+const FINGERPRINT = "0123456789ABCDEF".repeat(4);
+const GROUPED = FINGERPRINT.match(/.{8}/g)!.join(" ");
+import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
+import { getKeyStatusBadgeBackground } from "../keyStatusBadgeColors";
+
+const keyOld = {
+  id: "old",
+  publicKey: "pub-old",
+  privateKeyEnc: "enc-old",
+  date: "2026-01-01T00:00:00",
 } as never;
-const keyB = {
-  id: "b",
-  publicKey: "pub-b",
-  privateKeyEnc: "enc-b",
-  date: "",
+const keyNew = {
+  id: "new",
+  publicKey: "pub-new",
+  privateKeyEnc: "enc-new",
+  date: "2026-10-01T00:00:00",
 } as never;
 
-const renderList = (keys: never[], activeKeyId: string | null) =>
+type ListProps = React.ComponentProps<typeof KeysList>;
+
+const renderList = (keys: never[] | null, props: Partial<ListProps> = {}) => {
+  const onDelete = vi.fn();
+  const onExport = vi.fn();
+  const onRotate = vi.fn();
+
   render(
     <KeysList
       keys={keys}
-      activeKeyId={activeKeyId}
-      onDelete={vi.fn()}
-      onExport={vi.fn()}
-      onRotate={vi.fn()}
-      onSelectActive={vi.fn()}
+      onDelete={onDelete}
+      onExport={onExport}
+      onRotate={onRotate}
       isDeleting={false}
       deletingKeyId={null}
+      {...props}
     />,
   );
 
-const rows = () => screen.getAllByTestId("key_details");
+  return { onDelete, onExport, onRotate };
+};
 
-describe("KeysList — the 'This device' marker", () => {
-  it("marks only the key this device adopted", () => {
-    renderList([keyA, keyB], "a");
+const action = (name: string) => screen.getByRole("button", { name });
 
-    expect(within(rows()[0]).getByText("Common:ThisDevice")).toBeInTheDocument();
-    expect(within(rows()[0]).queryByTestId("button")).not.toBeInTheDocument();
+describe("Key status badges follow the status colours", () => {
+  it.each([
+    ["unlocked", globalColors.mainGreen],
+    ["locked", globalColors.lightStatusWarning],
+  ] as const)("Key %s in the light theme", (keyState, background) => {
+    renderList([keyNew], { keyState });
+    const badge = screen.getByTestId("badge");
+    expect(badge).toHaveAttribute("data-background", background);
+    expect(badge).not.toHaveAttribute("data-color");
+  });
 
-    expect(within(rows()[1]).getByTestId("button")).toHaveTextContent(
-      "Common:UseOnThisDevice",
+  it("No key in the light theme", () => {
+    renderList([]);
+    const badge = screen.getByTestId("badge");
+    expect(badge).toHaveAttribute(
+      "data-background",
+      globalColors.lightStatusWarning,
+    );
+    expect(badge).not.toHaveAttribute("data-color");
+  });
+
+  it("Dark theme", () => {
+    expect(getKeyStatusBadgeBackground("noKey", false)).toBe(
+      globalColors.darkStatusWarning,
+    );
+    expect(getKeyStatusBadgeBackground("locked", false)).toBe(
+      globalColors.darkStatusWarning,
+    );
+    expect(getKeyStatusBadgeBackground("unlocked", false)).toBe(
+      globalColors.mainGreen,
+    );
+  });
+});
+
+describe("An unknown key list is not shown as no key", () => {
+  it("List loading", () => {
+    renderList(null);
+
+    expect(screen.getByTestId("keys_list_loading")).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+    expect(screen.queryByText("Common:NoKey")).not.toBeInTheDocument();
+    expect(screen.queryByText("Common:NoEncryptionKey")).not.toBeInTheDocument();
+  });
+
+  it("List empty", () => {
+    renderList([]);
+
+    expect(screen.getByText("Common:NoKey")).toBeInTheDocument();
+    expect(screen.getByText("Common:NoEncryptionKey")).toBeInTheDocument();
+    expect(screen.queryByTestId("keys_list_loading")).not.toBeInTheDocument();
+  });
+});
+
+describe("KeysList", () => {
+  it("shows the no-key state when the user has no key", () => {
+    renderList([]);
+    expect(screen.getByText("Common:NoEncryptionKey")).toBeInTheDocument();
+    expect(screen.queryByTestId("key_details")).not.toBeInTheDocument();
+  });
+
+  it("Own key with leftover envelopes: shows one card, for the key with the newer date", async () => {
+    renderList([keyNew, keyOld]);
+
+    const cards = screen.getAllByTestId("key_details");
+    expect(cards).toHaveLength(1);
+    expect(within(cards[0]).getByText("new")).toBeInTheDocument();
+    expect(screen.queryByText("Common:KeyLock")).not.toBeInTheDocument();
+  });
+
+  it("Tab across the key card", async () => {
+    const user = userEvent.setup();
+    renderList([keyNew]);
+
+    await user.tab();
+    expect(action("Common:ChangePassphrase")).toHaveFocus();
+    await user.tab();
+    expect(action("Common:ExportKey")).toHaveFocus();
+    await user.tab();
+    expect(action("Common:DeleteKeyAction")).toHaveFocus();
+  });
+
+  it("Key card actions announced", () => {
+    renderList([keyNew]);
+
+    // title reaches the DOM only under NODE_ENV=test, so the name is read from
+    // aria-label itself.
+    expect(
+      within(screen.getByTestId("key_actions"))
+        .getAllByRole("button")
+        .map((button) => button.getAttribute("aria-label")),
+    ).toEqual(["Common:ChangePassphrase", "Common:ExportKey", "Common:DeleteKeyAction"]);
+    // The Details disclosure is a button of the card, not one of its actions.
+    expect(
+      within(screen.getByTestId("key_details")).getAllByRole("button"),
+    ).toHaveLength(4);
+    expect(
+      within(screen.getByTestId("key_actions")).queryByRole("button", {
+        name: "Common:Details",
+      }),
+    ).toBeNull();
+  });
+
+  it("Action disabled during a deletion", async () => {
+    const user = userEvent.setup();
+    renderList([keyNew], { isDeleting: true, deletingKeyId: "new" });
+
+    await user.tab();
+
+    expect(document.body).toHaveFocus();
+  });
+
+  it("Delete from the keyboard", async () => {
+    const user = userEvent.setup();
+    const { onDelete, onExport, onRotate } = renderList([keyNew]);
+
+    action("Common:DeleteKeyAction").focus();
+    await user.keyboard(" ");
+    action("Common:ExportKey").focus();
+    await user.keyboard("{Enter}");
+
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onDelete).toHaveBeenCalledWith(keyNew);
+    expect(onExport).toHaveBeenCalledTimes(1);
+    expect(onRotate).not.toHaveBeenCalled();
+  });
+});
+
+describe("The fingerprint says what it is for", () => {
+  it("Hint shown", async () => {
+    renderList([keyNew]);
+
+    const fingerprint = await screen.findByTestId("key_fingerprint");
+    expect(fingerprint).toHaveTextContent(GROUPED);
+    expect(screen.getByText("Common:KeyFingerprintHint")).toBeVisible();
+    expect(fingerprint).toHaveAccessibleDescription("Common:KeyFingerprintHint");
+  });
+});
+
+describe("Technical key details are folded", () => {
+  const toggle = () =>
+    screen.getByRole("button", { name: /^Common:(Hide)?Details$/ });
+
+  it("Page opens", async () => {
+    renderList([keyNew]);
+
+    expect(await screen.findByTestId("key_fingerprint")).toHaveTextContent(
+      GROUPED,
+    );
+    expect(screen.getByTestId("key_fingerprint")).toBeVisible();
+    expect(screen.getByText("Common:KeyCreatedOn")).toBeVisible();
+    expect(screen.queryByText("Common:Active")).toBeNull();
+    expect(screen.queryByTestId("badge")).toBeNull();
+    expect(screen.getByText("new")).not.toBeVisible();
+    expect(screen.getByText("X25519")).not.toBeVisible();
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+    expect(toggle()).toHaveAttribute(
+      "aria-controls",
+      screen.getByTestId("key_details_more").id,
     );
   });
 
-  it("offers adoption for a single key the device has not adopted", () => {
-    renderList([keyA], null);
+  it("Details opened", async () => {
+    const user = userEvent.setup();
+    renderList([keyNew]);
 
-    expect(within(rows()[0]).getByTestId("button")).toHaveTextContent(
-      "Common:UseOnThisDevice",
+    expect(toggle()).toHaveTextContent("Common:Details");
+    await user.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(toggle()).toHaveTextContent("Common:HideDetails");
+    expect(screen.getByText("new")).toBeVisible();
+    expect(screen.getByText("X25519")).toBeVisible();
+
+    toggle().focus();
+    await user.keyboard("{Enter}");
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("X25519")).not.toBeVisible();
+
+    await user.keyboard(" ");
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("X25519")).toBeVisible();
+  });
+});
+
+describe("Key actions stand in the row of the creation date", () => {
+  it("Row of the creation date", () => {
+    renderList([keyNew]);
+    const actions = screen.getByTestId("key_actions");
+
+    expect(actions.previousElementSibling).toHaveTextContent(/\d/);
+    expect(
+      screen
+        .getByText("Common:KeyCreatedOn")
+        .compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("Export explained", () => {
+    renderList([keyNew]);
+    const exportAction = action("Common:ExportKey");
+
+    expect(exportAction).toHaveAttribute(
+      "data-tooltip-content",
+      "Common:ExportKeyHint",
+    );
+    expect(exportAction).toHaveAttribute("aria-label", "Common:ExportKey");
+  });
+});
+
+describe("Keys management invites a user without a key to create one", () => {
+  it("User without a key", () => {
+    renderList([], { noKeyActions: <button type="button">create</button> });
+    const block = within(screen.getByTestId("keys_no_key_block"));
+
+    expect(screen.getByText("Common:EncryptionKeys")).toBeInTheDocument();
+    expect(screen.getByText("Common:NoKey")).toBeInTheDocument();
+    expect(block.getByText("Common:KeysNoKeyTitle")).toBeInTheDocument();
+    expect(block.getByText("Common:NoEncryptionKey")).toBeInTheDocument();
+    expect(block.getByRole("button", { name: "create" })).toBeInTheDocument();
+    expect(screen.getByTestId("keys_no_key_note")).toHaveTextContent(
+      "Common:KeysNoKeyInviteNote",
     );
     expect(
-      within(rows()[0]).queryByText("Common:ThisDevice"),
-    ).not.toBeInTheDocument();
+      screen.getByTestId("keys_no_key_block").querySelector("svg")
+        ?.parentElement,
+    ).toHaveAttribute("aria-hidden", "true");
+  });
+});
+
+describe("Key fingerprint is shown in groups", () => {
+  it("Grouped fingerprint", async () => {
+    renderList([keyNew]);
+
+    const fingerprint = await screen.findByTestId("key_fingerprint");
+    await waitFor(() => expect(fingerprint).toHaveTextContent(GROUPED));
+    const groups = within(fingerprint)
+      .getAllByTestId("key_fingerprint_group")
+      .map((group) => group.textContent);
+    expect(groups).toHaveLength(8);
+    expect(groups.join("")).toBe(FINGERPRINT);
+    for (const group of groups) expect(group).toHaveLength(8);
+  });
+});
+
+describe("Keys management shows whether the key is locked", () => {
+  it("Locked key: the heading names the state and the unlock action carries its sentence", () => {
+    renderList([keyNew], {
+      keyState: "locked",
+      unlockAction: <button type="button">unlock</button>,
+    });
+    const note = screen.getByTestId("key_locked_note");
+
+    expect(note.previousElementSibling).toHaveTextContent("unlock");
+    expect(
+      screen.getByTestId("key_details").compareDocumentPosition(note) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    expect(screen.getByTestId("key_lock_state")).toHaveTextContent(
+      "Common:KeyLocked",
+    );
+    expect(screen.getByTestId("key_locked_note")).toHaveTextContent(
+      "Common:KeyUnlockNote",
+    );
   });
 
-  it("marks a single key that this device did adopt", () => {
-    renderList([keyA], "a");
+  it("Unlocked key: the state is named and nothing is asked", () => {
+    renderList([keyNew], { keyState: "unlocked" });
 
-    expect(within(rows()[0]).getByText("Common:ThisDevice")).toBeInTheDocument();
-    expect(within(rows()[0]).queryByTestId("button")).not.toBeInTheDocument();
+    expect(screen.getByTestId("key_lock_state")).toHaveTextContent(
+      "Common:KeyUnlocked",
+    );
+    expect(screen.queryByTestId("key_locked_note")).toBeNull();
   });
 
-  it("offers adoption for every key when the device adopted none", () => {
-    renderList([keyA, keyB], null);
+  it("User without a key: no state beside the heading", () => {
+    renderList([], { keyState: undefined });
 
-    for (const row of rows()) {
-      expect(within(row).getByTestId("button")).toHaveTextContent(
-        "Common:UseOnThisDevice",
-      );
-      expect(within(row).queryByText("Common:ThisDevice")).not.toBeInTheDocument();
-    }
+    expect(screen.queryByTestId("key_lock_state")).toBeNull();
   });
 });

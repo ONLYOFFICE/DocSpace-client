@@ -37,6 +37,24 @@ describe("ScopeList", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("renders the AI scopes with their own descriptions", () => {
+    const { rerender } = render(
+      <ScopeList selectedScopes={["ai:read"]} scopes={mockScopes} t={mockT} />,
+    );
+
+    expect(
+      screen.getByText("OAuthAiReadDescription", { exact: false }),
+    ).toBeInTheDocument();
+
+    rerender(
+      <ScopeList selectedScopes={["ai:write"]} scopes={mockScopes} t={mockT} />,
+    );
+
+    expect(
+      screen.getByText("OAuthAiWriteDescription", { exact: false }),
+    ).toBeInTheDocument();
+  });
+
   it("renders empty list when no scopes are selected", () => {
     render(<ScopeList selectedScopes={[]} scopes={mockScopes} t={mockT} />);
 

@@ -39,10 +39,22 @@ import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { getUrlByDefaultFolderType } from "./utils";
 
 export type TStartPageContext = {
-  /** The portal's AI switch. Gates the AI Agents section entirely. */
-  aiServicesEnabled?: boolean;
   /** Guests have no personal Files section. */
   isGuest?: boolean;
+  /**
+   * The portal has AI switched on. The "AI rooms" section exists only then,
+   * and never for a guest, who is barred from AI.
+   */
+  aiServicesEnabled?: boolean;
+  /** The Private section is shown: the E2E rooms app is on. */
+  isPrivateRoomsSectionAvailable?: boolean;
+  /**
+   * The Rooms section is shown: its app is on in Settings -> Apps. A caller
+   * that does not know leaves it out, and the section counts as shown.
+   */
+  isRoomsSectionAvailable?: boolean;
+  /** The Forms section is shown: its app is on, as for Rooms. */
+  isFormsSectionAvailable?: boolean;
 };
 
 /**
@@ -50,16 +62,26 @@ export type TStartPageContext = {
  * user right now. Both the setting's own option list and entry routing ask
  * this, so a section that has been taken away can never stay selected in one
  * place while still being navigated to in the other.
- *
- * The AI Agents routes sit behind `PrivateRoute requireAIServices`, so sending
- * a user there with AI services off answers 404 rather than opening a section.
  */
 export const isStartPageAvailable = (
   folderType: FolderType,
-  { aiServicesEnabled = true, isGuest = false }: TStartPageContext = {},
+  {
+    isGuest = false,
+    aiServicesEnabled = false,
+    isPrivateRoomsSectionAvailable = false,
+    isRoomsSectionAvailable = true,
+    isFormsSectionAvailable = true,
+  }: TStartPageContext = {},
 ) => {
-  if (folderType === FolderType.AIAgents) return aiServicesEnabled;
   if (folderType === FolderType.USER) return !isGuest;
+  if (folderType === FolderType.AiHub) return aiServicesEnabled && !isGuest;
+  // Spec: private-rooms/sidebar-section, "Section is a start page option while available"
+  if (folderType === FolderType.PrivateRooms)
+    return isPrivateRoomsSectionAvailable;
+  // A section switched off in Settings -> Apps is gone from the sidebar, so
+  // it is no start page either (Bug 84835).
+  if (folderType === FolderType.Rooms) return isRoomsSectionAvailable;
+  if (folderType === FolderType.Forms) return isFormsSectionAvailable;
 
   return true;
 };
@@ -79,7 +101,15 @@ export const getEffectiveDefaultFolderType = (
 ) => {
   const type = folderType ?? FolderType.DEFAULT;
 
-  return isStartPageAvailable(type, context) ? type : FolderType.DEFAULT;
+  if (isStartPageAvailable(type, context)) return type;
+
+  // A private room opens in Rooms while its section is not shown, so a
+  // start page set to Private opens Rooms then, not Home - unless Rooms is
+  // switched off as well.
+  return type === FolderType.PrivateRooms &&
+    isStartPageAvailable(FolderType.Rooms, context)
+    ? FolderType.Rooms
+    : FolderType.DEFAULT;
 };
 
 /**

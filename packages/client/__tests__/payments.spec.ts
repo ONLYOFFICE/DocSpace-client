@@ -50,9 +50,11 @@ import {
   selfByTypeHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import type { BrowserContext } from "@playwright/test";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const freezeTime = async (context: BrowserContext, frozenNowMs: number) => {
   await context.addInitScript((now: number) => {

@@ -177,8 +177,9 @@ pre-bundling would freeze the files being edited. The Next apps share
 `scripts/ui-kit-dev.cjs`, which each `next.config.js` calls twice: once to
 refuse a production build while the variable is set, once from its `webpack`
 hook to alias the package to the checkout, pin ui-kit's peers to the app's own
-copies, and add the checkout to the `next-swc-loader` rules so its TypeScript
-compiles. The CSS rules need nothing -- they key off the extension, so the
+copies, salt webpack's persistent cache with the checkout path (so switching
+modes never serves modules compiled in the other one), and add the checkout to
+the `next-swc-loader` rules so its TypeScript compiles. The CSS rules need nothing -- they key off the extension, so the
 checkout's `*.module.scss` go through the app's own CSS Modules pipeline and
 come out named by it rather than by ui-kit's rollup config.
 
@@ -211,8 +212,12 @@ Four properties keep it honest:
   variable before publishing a ui-kit release.
 
 Both halves read the checkout's own `peerDependencies` rather than a hand-picked
-list -- Vite through `resolve.dedupe`, webpack by aliasing each peer to the
-app's copy. Every peer is a package both trees resolve separately, and a second
+list -- Vite through `resolve.dedupe`, webpack by resolving a peer imported
+from inside the checkout as if the app imported it (a `beforeResolve` hook that
+swaps the request context to the app directory). Not by aliasing the package
+directory: an absolute alias skips `exports`, so a package with nothing else
+(react-router) stops resolving, and a peer whose `package.json` is not exported
+used to be skipped silently, leaving a second copy. Every peer is a package both trees resolve separately, and a second
 copy of anything holding module state (a context, a store, a socket) is a silent
 behaviour change. A hand-picked subset rots on the next bump either side.
 
@@ -272,7 +277,7 @@ extracted copy, that the lockfile references no other ai-chat tarball, and the
 lockfile entry's peers and dependencies against the packed manifest; a failed
 install restores the tarballs, manifests and lockfile. It warns when the
 filename and the packed version disagree. Go back with
-`pnpm -r update @onlyoffice/ai-chat@^<version>` and delete the tarball. Both
+`pnpm -r update @onlyoffice/ai-chat@^<version>` and delete the tarball. The
 updaters share their helpers in `scripts/lib/vendored-tarball.mjs`.
 
 Most of ai-chat's own peers are optional too (the assistant-ui widgets, the
@@ -291,3 +296,70 @@ peers as ai-chat's own `dependencies`. pnpm treats a name that is also an
 optional peer of the package as a peer: it resolves it from the dependent when
 it can and silently drops it when it cannot, so a fresh resolution loses the
 LLM SDKs while an incremental one appears to work. It was tried and reverted.
+
+## The plugin SDK dependency
+
+`@onlyoffice/docspace-plugin-sdk` (only `packages/client` depends on it) comes
+from npm as well. An SDK build that is not published yet - a client feature
+that needs new SDK typings - is packed in the `docspace-plugin-sdk` checkout
+under a **pre-release version dated by the pack day**, so the tarball never
+claims a release that is not on npm and the published `x.y.z` still outranks it
+under `^x.y.z`. Another pack the same day takes a counter - `3.1.0-20261106.2`,
+`.3` - and the script refuses a different build under a version already at the
+root, naming the next one (not `HHMM`: a semver numeric part cannot start with
+`0`):
+
+```bash
+# in the SDK checkout (restore package.json afterwards)
+npm version 3.1.0-20261106 --no-git-tag-version && npm run build && npm pack
+# here
+pnpm run update-plugin-sdk                 # newest pack in ../../docspace-plugin-sdk
+pnpm run update-plugin-sdk path/to/pack.tgz
+DOCSPACE_PLUGIN_SDK_SRC=../elsewhere pnpm run update-plugin-sdk
+```
+
+Pack from a checkout with `core.autocrlf=false`: npm packs the working-tree
+bytes, and a Windows checkout ships CRLF in the SDK's `npx/` scripts (a CRLF
+shebang breaks `npx` on Linux and macOS) and in the plugin template.
+
+As with ai-chat, the version is part of the filename -
+`onlyoffice-docspace-plugin-sdk-<version>.tgz` at the repo root - so a new pack
+is a new `file:` specifier and pnpm re-resolves it on its own; the script
+repoints the manifest, removes the previous SDK tarball (an unversioned
+`onlyoffice-docspace-plugin-sdk.tgz` included), rewrites the integrity for a
+same-name repack and verifies the install as `update-ui-kit` does. The
+Dockerfiles copy the root `*.tgz`, so they need no change. pnpm shortens the
+SDK's directory under `node_modules/.pnpm` to `@onlyoffice+docspace-plugin_<hash>`;
+the script matches that prefix. Go back with
+`pnpm -r update @onlyoffice/docspace-plugin-sdk@^<version>` once the release is
+on npm, and delete the tarball.
+
+## The Embed SDK dependency
+
+`@onlyoffice/docspace-sdk-js` (only `packages/client` depends on it, for the
+Embed SDK presets in Developer Tools) is switched to an unpublished build with
+`pnpm run update-sdk-js`, which works as `update-plugin-sdk` does: a pack from
+the `docspace-sdk-js` checkout under a dated pre-release version, named
+`onlyoffice-docspace-sdk-js-<version>.tgz` at the repo root.
+
+```bash
+# in the docspace-sdk-js checkout (restore package.json afterwards)
+npm version 2.3.0-20261117 --no-git-tag-version && pnpm build && pnpm pack
+# here
+pnpm run update-sdk-js                 # newest pack in ../../docspace-sdk-js
+pnpm run update-sdk-js path/to/pack.tgz
+DOCSPACE_SDK_JS_SRC=../elsewhere pnpm run update-sdk-js
+```
+
+The presets do not only import the package: with the Script source and in the
+code they generate they load `public/scripts/sdk/<x.y.z>/api.js`. The script
+therefore also writes the pack's `dist/api.js` there, under the version without
+its pre-release part, and refuses a pack with a release version, which would
+overwrite the committed script of that release. Go back with
+`pnpm -r update @onlyoffice/docspace-sdk-js@^<version>`, delete the tarball and
+put the released build in `public/scripts/sdk/<x.y.z>/api.js`.
+
+A copy installed from the registry before the first switch can stay behind under
+`node_modules/.pnpm/@onlyoffice+docspace-sdk-js@<version>` when the manifest was
+repointed by hand; the verification then reports it as a different build.
+Remove that directory and re-run.

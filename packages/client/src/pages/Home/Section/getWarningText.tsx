@@ -46,6 +46,8 @@ interface GetWarningTextParams {
   isRoomStorageQuotaExceeded: boolean;
   roomUsedSpace?: number;
   roomQuotaLimit?: number;
+  /** The AI section room the folder is in: the warning names it, not a room. */
+  aiHubRoomKind?: "skillSet" | "knowledgeBase" | "agent" | null;
 }
 
 export const getWarningText = ({
@@ -55,6 +57,7 @@ export const getWarningText = ({
   isRoomStorageQuotaExceeded,
   roomUsedSpace,
   roomQuotaLimit,
+  aiHubRoomKind,
 }: GetWarningTextParams): React.ReactNode => {
   if (isRecycleBinFolder) {
     return t("Common:TrashAutoDeleteWarning", {
@@ -71,14 +74,44 @@ export const getWarningText = ({
     roomUsedSpace !== undefined &&
     roomQuotaLimit !== undefined
   ) {
+    const values = {
+      usedSpace: getConvertedQuota(t, roomUsedSpace, true),
+      quotaLimit: getConvertedQuota(t, roomQuotaLimit),
+    };
+    const components = { 1: <Text as="span" fontWeight="600" /> };
+
+    if (aiHubRoomKind === "skillSet")
+      return (
+        <Trans
+          i18nKey="Common:SkillSetStorageLimitExceeded"
+          values={values}
+          components={components}
+        />
+      );
+
+    if (aiHubRoomKind === "knowledgeBase")
+      return (
+        <Trans
+          i18nKey="Common:KnowledgeBaseStorageLimitExceeded"
+          values={values}
+          components={components}
+        />
+      );
+
+    if (aiHubRoomKind === "agent")
+      return (
+        <Trans
+          i18nKey="Common:AgentStorageLimitExceeded"
+          values={values}
+          components={components}
+        />
+      );
+
     return (
       <Trans
         i18nKey="Common:RoomStorageLimitExceeded"
-        values={{
-          usedSpace: getConvertedQuota(t, roomUsedSpace, true),
-          quotaLimit: getConvertedQuota(t, roomQuotaLimit),
-        }}
-        components={{ 1: <Text as="span" fontWeight="600" /> }}
+        values={values}
+        components={components}
       />
     );
   }

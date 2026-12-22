@@ -60,7 +60,6 @@ const LDAPContainer = ({
 				<Checkbox
 					id="login_ldap-checkbox"
 					className="login-checkbox"
-					tabIndex={4}
 					isChecked={isLdapLoginChecked}
 					onChange={onChangeLdapLoginCheckbox}
 					label={t("SignInLDAP", { ldap_domain: ldapDomain })}
@@ -68,7 +67,6 @@ const LDAPContainer = ({
 						<HelpButton
 							id="login_ldap-hint"
 							className="help-button"
-							offsetRight={0}
 							tooltipContent={
 								<Text fontSize="12px">{t("SignInLdapHelper")}</Text>
 							}

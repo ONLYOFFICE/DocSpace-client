@@ -3,7 +3,7 @@
   "content": "Manage which apps are available in your workspace. Enabled apps will appear in the main menu for users who have access to them.",
   "content_en_sha1_hash": "45a818015699c64c0d7d383f026a4ebcaf36b779",
   "created_at": "2026-10-14T14:53:16.000Z",
-  "updated_at": "2026-10-14T15:11:10.029Z",
+  "updated_at": "2026-11-27T15:01:39.849Z",
   "comment": {
     "text": "Intro paragraph at the top of the Settings -> Apps page of a self-hosted portal, above the list of apps (Rooms, Forms, AI Agents) with an on/off switch for each. Explains that the administrator decides here which apps the portal offers. \"Main menu\" is the left sidebar of the portal.",
     "is_auto": false,

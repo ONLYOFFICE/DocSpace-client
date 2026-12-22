@@ -67,6 +67,7 @@ import { getPersonalFolderTree } from "@docspace/shared/api/files";
 import FillingStatusDialog from "./filling-status-dialog";
 import Editor from "./Editor";
 import { getBrandName } from "@docspace/shared/constants/brands";
+import { FrameAccessDenied } from "@docspace/shared/components/frame-stub";
 
 const ErrorContainer = dynamic(
   () => import("@onlyoffice/apps-ui-kit/components/error-container/ErrorContainer"),
@@ -127,7 +128,9 @@ const Root = ({
   shareKey,
 
   deepLinkSettings,
+  userDeepLinkMode,
   baseSdkConfig,
+  docServiceEncryptionSupported,
 }: TResponse) => {
   const editorRef = React.useRef<null | HTMLElement>(null);
 
@@ -147,6 +150,12 @@ const Root = ({
     error?.status === "not-supported" ||
     error?.status === "quota-exception";
 
+  const isSDK = !!baseSdkConfig?.isSDK;
+
+  const isSdkNoAccess =
+    isSDK &&
+    (error?.message === "unauthorized" || error?.status === "access-denied");
+
   const { t } = useTranslation(["Editor", "Common"]);
 
   useRootInit({
@@ -158,6 +167,7 @@ const Root = ({
   const { getErrorMessage } = useError({
     error,
     editorUrl: documentServerUrl,
+    isSDK,
   });
 
   const { isShowDeepLink, setIsShowDeepLink } = useDeepLink({
@@ -165,6 +175,8 @@ const Root = ({
     fileInfo,
     email: user?.email,
     deepLinkSettings,
+    isAuthenticated: !!user,
+    userDeepLinkMode,
   });
 
   const { filesSettings } = useFilesSettings();
@@ -178,7 +190,7 @@ const Root = ({
     folderType: config?.file?.rootFolderType,
   });
 
-  useSessionLifetime(user);
+  const isSessionEnded = useSessionLifetime(user, isSDK);
 
   const {
     changeLinkTypeDialogVisible,
@@ -207,6 +219,8 @@ const Root = ({
     onCloseSelectFileDialog,
     onSubmitSelectFileDialog,
     getIsDisabledSelectFileDialog,
+    onFilesLoadedSelectFileDialog,
+    selectFileDialogDisabledItems,
 
     selectFileDialogFileTypeDetection,
     selectFileDialogVisible,
@@ -278,11 +292,15 @@ const Root = ({
       error.message !== "restore-backup" &&
       error.message !== "unauthorized" &&
       error.message !== "unavailable" &&
-      !isSkipError
+      !isSkipError &&
+      !isSdkNoAccess
     ) {
-      throw new Error(error.message);
+      throw new Error(
+        error.message,
+        error.cause ? { cause: error.cause } : undefined,
+      );
     }
-  }, [error, isSkipError]);
+  }, [error, isSkipError, isSdkNoAccess]);
 
   React.useEffect(() => {
     if (
@@ -334,10 +352,15 @@ const Root = ({
     }
   }, [fileInfo?.rootFolderType, user?.isVisitor]);
 
+  if (isSdkNoAccess) return <FrameAccessDenied />;
+
+  if (isSessionEnded) return <FrameAccessDenied isAppReadySent />;
+
   return isShowDeepLink ? (
     <DeepLink
       fileInfo={fileInfo}
       userEmail={user?.email}
+      isAuthenticated={!!user}
       deepLinkConfig={settings?.deepLink}
       setIsShowDeepLink={setIsShowDeepLink}
       deepLinkSettings={deepLinkSettings ?? 0}
@@ -364,6 +387,7 @@ const Root = ({
           isSkipError={!!isSkipError}
           onDownloadAs={onDownloadAs}
           filesSettings={filesSettings}
+          docServiceEncryptionSupported={docServiceEncryptionSupported}
           shareKey={shareKey}
           onSDKRequestSharingSettings={onSDKRequestSharingSettings}
           onSDKRequestSaveAs={onSDKRequestSaveAs}
@@ -405,6 +429,8 @@ const Root = ({
           onSubmit={onSubmitSelectFileDialog as SelectFileDialogProps["onSubmit"]}
           onClose={onCloseSelectFileDialog}
           getIsDisabled={getIsDisabledSelectFileDialog as SelectFileDialogProps["getIsDisabled"]}
+          onFilesLoaded={onFilesLoadedSelectFileDialog}
+          disabledItems={selectFileDialogDisabledItems}
           fileTypeDetection={selectFileDialogFileTypeDetection}
           fileInfo={fileInfo}
           shareKey={shareKey}

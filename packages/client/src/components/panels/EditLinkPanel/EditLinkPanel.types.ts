@@ -62,4 +62,5 @@ export interface InjectedEditLinkPanelProps {
 
   getPortalPasswordSettings: () => Promise<void>;
   isExternalShareRestricted: boolean;
+  privateLinkUserId?: string;
 }

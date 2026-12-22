@@ -34,6 +34,7 @@
  */
 
 import type { TCreatedBy } from "@docspace/shared/types";
+import type { TModuleEvents } from "./react/socket";
 import type {
   TFile,
   TFileSecurity,
@@ -53,6 +54,13 @@ import type {
   IProfileMenuItem,
   IArticleButtonItem,
   IArticleNavigationItem,
+  IDashboardWidgetItem,
+  IArticleWidgetItem,
+  IProfileTabItem,
+  IProfileFieldItem,
+  IInfoPanelWidgetItem,
+  IThemeItem,
+  ISettingsTabItem,
   ISettings,
   IMessage,
   IPostMessage,
@@ -68,6 +76,13 @@ import type {
   IProfileMenuPlugin,
   IArticleButtonPlugin,
   IArticleNavigationPlugin,
+  IDashboardWidgetPlugin,
+  IArticleWidgetPlugin,
+  IProfileTabPlugin,
+  IProfileFieldPlugin,
+  IInfoPanelWidgetPlugin,
+  IThemePlugin,
+  ISettingsTabPlugin,
   IPlugin,
   IApiPlugin,
   ISettingsPlugin,
@@ -76,6 +91,7 @@ import type {
   IPostMessageCallbackMessage,
   IPostMessagePlugin,
   IMediaViewer,
+  RoomsType as PluginRoomsType,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import type { TCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
@@ -112,6 +128,7 @@ export type {
   IProfileMenuItem,
   IArticleButtonItem,
   IArticleNavigationItem,
+  IDashboardWidgetItem,
 };
 
 //Extended client-side types
@@ -178,8 +195,14 @@ export interface IArticleButtonItemClient extends IArticleButtonItem {
 }
 
 export interface IArticleNavigationItemClient
-  extends Omit<IArticleNavigationItem, "component"> {
+  extends Omit<IArticleNavigationItem, "component" | "items"> {
   pluginName: string;
+  /**
+   * Counter shown on the sidebar entry (for example, unread items); nothing is shown for
+   * 0, an empty string or no value. Not in the SDK typings yet: a plugin sets it on its item
+   * and calls `updateArticleNavigationItems` to redraw.
+   */
+  badge?: number | string;
   /**
    * React section, optional on the client side: plugins built against the
    * pre-React SDK describe their section with the IBox fields below.
@@ -192,6 +215,39 @@ export interface IArticleNavigationItemClient
    */
   section?: IBox;
   onLoad?: () => Promise<{ section: IBox }>;
+  parentKey?: string;
+}
+
+export interface IDashboardWidgetItemClient
+  extends Required<Pick<IDashboardWidgetItem, "title">>,
+    Omit<IDashboardWidgetItem, "title"> {
+  pluginName: string;
+}
+
+export interface IArticleWidgetItemClient extends IArticleWidgetItem {
+  pluginName: string;
+  label: string;
+}
+
+export interface IProfileTabItemClient extends IProfileTabItem {
+  pluginName: string;
+}
+
+export interface IThemeItemClient extends IThemeItem {
+  pluginName: string;
+  variant: string;
+}
+
+export interface IProfileFieldItemClient extends IProfileFieldItem {
+  pluginName: string;
+}
+
+export interface IInfoPanelWidgetItemClient extends IInfoPanelWidgetItem {
+  pluginName: string;
+}
+
+export interface ISettingsTabItemClient extends ISettingsTabItem {
+  pluginName: string;
 }
 
 export interface IMediaViewerClient extends IMediaViewer {
@@ -214,6 +270,7 @@ export interface IContextMenuItemValidation {
     | TFolderSecurity
     | Partial<TFileSecurity & TRoomSecurity & TFolderSecurity>;
   itemId?: number | string;
+  roomType?: PluginRoomsType;
 }
 
 // Client-specific window interface
@@ -226,10 +283,21 @@ export type TPluginError =
   | { kind: "unregistered"; pluginName: string }
   | { kind: "http"; status: number; url: string }
   | { kind: "no-default-export" }
+  | {
+      kind: "unresolved-imports";
+      sdkRoot?: string;
+      missing: string[];
+      provided: string[];
+    }
   | { kind: "thrown"; message: string };
 
 export type TPlugin = {
   name: string;
+  /**
+   * Receives the portal's socket for integration-module events, bound to this plugin. Not in the SDK typings
+   * yet; a portal without the feature never calls it, which is how a plugin detects it.
+   */
+  setModuleEvents?: (events: TModuleEvents) => void;
   nameLocaleMap?: { [key: string]: string };
   version: string;
   minDocSpaceVersion?: string;
@@ -248,8 +316,10 @@ export type TPlugin = {
   createOn: Date;
   enabled: boolean;
   system: boolean;
+  personal?: boolean;
   url: string;
   cssUrl?: string;
+  cspDomains?: string;
   settings: string;
   iconUrl: string;
   loadError?: TPluginError;
@@ -267,7 +337,14 @@ export type TPlugin = {
   Partial<ISettingsPlugin> &
   Partial<IPostMessagePlugin> &
   Partial<IArticleButtonPlugin> &
-  Partial<IArticleNavigationPlugin>;
+  Partial<IArticleNavigationPlugin> &
+  Partial<IDashboardWidgetPlugin> &
+  Partial<IArticleWidgetPlugin> &
+  Partial<IProfileTabPlugin> &
+  Partial<IProfileFieldPlugin> &
+  Partial<IInfoPanelWidgetPlugin> &
+  Partial<IThemePlugin> &
+  Partial<ISettingsTabPlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -295,6 +372,13 @@ export interface TMessageActionsParams {
   updateEventListenerItems?: PluginStore["updateEventListenerItems"];
   updateArticleButtonItems?: PluginStore["updateArticleButtonItems"];
   updateArticleNavigationItems?: PluginStore["updateArticleNavigationItems"];
+  updateDashboardWidgetItems?: PluginStore["updateDashboardWidgetItems"];
+  updateArticleWidgetItem?: PluginStore["updateArticleWidgetItem"];
+  updateProfileTabItems?: PluginStore["updateProfileTabItems"];
+  updateProfileFieldItems?: PluginStore["updateProfileFieldItems"];
+  updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
+  updateSettingsTabItems?: PluginStore["updateSettingsTabItems"];
+  closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];
   setPluginMediaViewerVisible?: PluginStore["setPluginMediaViewerVisible"];

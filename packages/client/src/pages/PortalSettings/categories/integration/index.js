@@ -35,7 +35,7 @@
 
 import { useEffect, useState } from "react";
 import { Tabs } from "@onlyoffice/apps-ui-kit/components/tabs";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
@@ -51,7 +51,11 @@ import DocumentService from "./DocumentService";
 import PluginPage from "./Plugins";
 import useIntegration from "./useIntegration";
 
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
+
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 const IntegrationWrapper = (props) => {
   const {
@@ -62,18 +66,17 @@ const IntegrationWrapper = (props) => {
     setup,
     currentQuotaStore,
     ssoFormStore,
-    pluginStore,
     filesSettingsStore,
     ldapStore,
     clearAbortControllerArr,
   } = props;
   const navigate = useNavigate();
+  const location = useLocation();
 
   const defaultProps = createDefaultHookSettingsProps({
     setup,
     currentQuotaStore,
     ssoFormStore,
-    pluginStore,
     filesSettingsStore,
     ldapStore,
   });
@@ -81,13 +84,14 @@ const IntegrationWrapper = (props) => {
   const {
     getLDAPData,
     getSSOData,
-    getPluginsData,
     getThirdPartyData,
     getSMTPSettingsData,
     getDocumentServiceData,
   } = useIntegration({
     ...defaultProps.integration,
   });
+
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.Integration);
 
   const data = [
     {
@@ -138,26 +142,19 @@ const IntegrationWrapper = (props) => {
   ];
 
   if (enablePlugins) {
-    const pluginLabel = (
-      <div style={{ boxSizing: "border-box", display: "flex", gap: "8px" }}>
-        {t("Common:Plugins")}
-      </div>
-    );
-
     data.splice(2, 0, {
       id: "plugins",
-      name: pluginLabel,
+      name: t("Common:Plugins"),
       content: <PluginPage />,
-      onClick: async () => {
-        clearAbortControllerArr();
-        await getPluginsData();
-      },
+      onClick: clearAbortControllerArr,
     });
   }
 
+  data.push(...pluginTabs.tabs);
+
   const getCurrentTabId = () => {
-    const path = window.location.pathname;
-    return data.find((item) => path.includes(item.id))?.id;
+    const path = location.pathname;
+    return pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
   };
 
   const [currentTabId, setCurrentTabId] = useState(getCurrentTabId);
@@ -172,10 +169,12 @@ const IntegrationWrapper = (props) => {
       combineUrl(
         window.ClientConfig?.proxy?.url,
         config.homepage,
-        `/portal-settings/integration/${e.id}`,
+        `/portal-settings/integration/${getPluginTabPath(e.id)}`,
       ),
     );
   };
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   return (
     <Tabs
@@ -193,7 +192,6 @@ export const Component = inject(
     settingsStore,
     ssoStore,
     currentQuotaStore,
-    pluginStore,
     setup,
     filesSettingsStore,
     ldapStore,
@@ -213,7 +211,6 @@ export const Component = inject(
       setup,
       currentQuotaStore,
       ssoFormStore: ssoStore,
-      pluginStore,
       filesSettingsStore,
       ldapStore,
       clearAbortControllerArr,

@@ -42,14 +42,18 @@ import {
   FolderType,
   RoomsType,
   RoomSearchArea,
-  SearchArea,
 } from "@docspace/shared/enums";
 import {
   frameCallEvent,
   getCategoryType,
+  isPrivateRoomsRoute,
   isPublicRoom,
 } from "@docspace/shared/utils/common";
 import { isDesktop } from "@docspace/shared/utils";
+import {
+  getRoomsRequestScope,
+  withRoomsRequestScope,
+} from "@docspace/shared/utils/rooms";
 import {
   CategoryType,
   EMPTY_ARRAY,
@@ -64,8 +68,20 @@ import i18n from "../../i18n";
 import {
   getCategoryUrl,
   getCategoryTypeByFolderType,
+  getCategoryTypeByFolderTypeInSection,
+  setDocumentTitle,
 } from "SRC_DIR/helpers/utils";
 import { setInfoPanelSelectedRoom } from "SRC_DIR/helpers/info-panel";
+import { noticeOwnKeysOnRoomEntry } from "SRC_DIR/helpers/ownKeyListNotice";
+import {
+  getAiListTitle,
+  getAiRoomListType,
+  getAiWorkspaceTitle,
+} from "SRC_DIR/helpers/aiWorkspace";
+import {
+  getSectionAddressCorrection,
+  SECTION_DECIDED_STATE,
+} from "SRC_DIR/helpers/privateRoomsSection";
 
 import type { Nullable, TPathParts } from "@docspace/shared/types";
 import type { default as TFilesFilter } from "@docspace/shared/api/files/filter";
@@ -89,6 +105,82 @@ const { FilesFilter, RoomsFilter } = api;
 // Module-level request guard used by fetchFilesImpl (moved verbatim from
 // FilesStore, where it was only referenced by fetchFiles).
 let requestCounter = 0;
+
+type TFetchAddress = { pathname: string; search: string; state: unknown };
+
+/**
+ * Whether a loaded room or folder belongs to the other section than the
+ * address it was opened at, decided before anything of it is committed. The
+ * room of a folder is read only when its privacy decides, and is handed on.
+ */
+async function checkSectionAddress(
+  self: FilesStore,
+  data: { current: TFolder; pathParts: TPathParts[] },
+  address: TFetchAddress,
+  controller: Nullable<AbortController>,
+): Promise<{
+  correction: string | null;
+  room: Nullable<TItem>;
+  /** A later fetchFiles has taken over; this one must commit nothing. */
+  isSuperseded: boolean;
+}> {
+  const { appsStore } = self;
+  // Spec: private-rooms/sidebar-section, "Section addresses are decided before the folder is shown"
+  await appsStore?.waitForFrameOptIn?.();
+  const decision = {
+    pathname: address.pathname,
+    search: address.search,
+    folderId: data.current.id,
+    isPrivate: !!data.current.private,
+    isSectionAvailable: self.isPrivateRoomsSectionAvailable,
+    isRoomsAppOff:
+      !!appsStore &&
+      !appsStore.isInstalled("ai-rooms") &&
+      !appsStore.isInstalled("ai-forms"),
+    isDecided: !!(address.state as Nullable<Record<string, unknown>>)?.[
+      SECTION_DECIDED_STATE
+    ],
+  };
+
+  const roomPart = data.pathParts?.[1];
+  const isInRoom =
+    !!roomPart &&
+    String(roomPart.id) !== String(data.current.id) &&
+    (data.current.rootFolderType === FolderType.Rooms ||
+      data.current.rootFolderType === FolderType.Archive);
+  const privacyDecides =
+    getSectionAddressCorrection({ ...decision, isPrivate: true }) !==
+    getSectionAddressCorrection(decision);
+
+  const room: Nullable<TItem> =
+    !decision.isPrivate && isInRoom && privacyDecides
+      ? await api.files.getFolderInfo(
+          roomPart.id,
+          false,
+          undefined,
+          controller?.signal,
+        )
+      : null;
+
+  if (self.filesController !== controller)
+    return { correction: null, room, isSuperseded: true };
+
+  const current = window.DocSpace?.location ?? window.location;
+  if (
+    current.pathname !== address.pathname ||
+    current.search !== address.search
+  )
+    return { correction: null, room, isSuperseded: false };
+
+  return {
+    correction: getSectionAddressCorrection({
+      ...decision,
+      isPrivate: decision.isPrivate || !!room?.private,
+    }),
+    room,
+    isSuperseded: false,
+  };
+}
 
 // Network-fetch orchestration extracted from the FilesStore methods. These are
 // side-effectful actions (not computeds), so they are moved verbatim into free
@@ -135,7 +227,6 @@ export function fetchFilesImpl(
     ) as unknown as Promise<unknown>;
   }
 
-  self.setIsErrorAIAgentNotAvailable(false);
   self.setIsErrorRoomNotAvailable(false);
   self.setIsLoadedFetchFiles(false);
 
@@ -172,17 +263,51 @@ export function fetchFilesImpl(
 
   self.filesController?.abort();
   self.roomsController?.abort();
-  self.aiAgentsController?.abort();
 
   self.filesController = new AbortController();
   self.roomsController = null;
-  self.aiAgentsController = null;
 
   let room: Nullable<TItem> = null;
+  // The room of the open folder, read once for the second part of the path.
+  let pathRoom: Nullable<TItem> = null;
+
+  const controller = self.filesController;
+  // Set when a corrected address or a newer fetch takes the loading over.
+  let isLoadingHandedOver = false;
+  const routerLocation = window.DocSpace?.location;
+  const address: TFetchAddress = {
+    pathname: (routerLocation ?? window.location).pathname,
+    search: (routerLocation ?? window.location).search,
+    state: routerLocation?.state,
+  };
 
   return api.files
     .getFolder(folderId as string, filterData, self.filesController.signal)
     .then(async (data) => {
+      const sectionCheck = await checkSectionAddress(
+        self,
+        data,
+        address,
+        controller,
+      );
+
+      if (sectionCheck.isSuperseded) {
+        isLoadingHandedOver = true;
+        return;
+      }
+
+      if (sectionCheck.correction) {
+        isLoadingHandedOver = true;
+        window.DocSpace.navigate(sectionCheck.correction, {
+          replace: true,
+          state: {
+            ...((address.state ?? {}) as Record<string, unknown>),
+            [SECTION_DECIDED_STATE]: true,
+          },
+        });
+
+        return;
+      }
       let newTotal = data.total;
 
       // fixed row loader if total and items length is different
@@ -207,36 +332,9 @@ export function fetchFilesImpl(
       }
 
       if (data.current.private) {
-        const keys = self.userStore?.encryptionKeys;
-        if (!Array.isArray(keys) || keys.length === 0) {
-          toastr.warning(i18n.t("Common:EncryptionKeysNotConfigured"));
-        }
-
-        // The room id may differ from data.current.id when navigating into
-        // a sub-folder: pathParts[1] is the room, current is the sub-folder.
-        const resolvedRoomId = data.pathParts?.[1]?.id ?? data.current.id;
-        // Backfill envelopes for members who registered their keypair after
-        // being invited (their old files are otherwise locked out).
-        self.maybeBackfillEncryptedRoom(
-          resolvedRoomId,
-          data.current.security,
-        );
+        noticeOwnKeysOnRoomEntry(self.userStore);
       }
 
-      if (
-        data.current.roomType === RoomsType.AIRoom &&
-        self.categoryType !== CategoryType.Chat
-      ) {
-        self.categoryType = CategoryType.Chat;
-        filterData.searchArea = SearchArea.Active;
-        const newUrl = getCategoryUrl(CategoryType.Chat, folderId);
-
-        history.replaceState(
-          null,
-          "",
-          `${newUrl}?${filterData.toUrlParams()}`,
-        );
-      }
 
       if (newTotal > 0) {
         const lastPage = filterData.getLastPage();
@@ -254,9 +352,19 @@ export function fetchFilesImpl(
 
       runInAction(() => {
         if (!self.publicRoomStore.isPublicRoom) {
-          self.categoryType = getCategoryTypeByFolderType(
+          const isInFormRoom =
+            data.current.roomType === RoomsType.FormRoom ||
+            data.current.parentRoomType === FolderType.FormRoom;
+
+          // The address is settled by now: a private room opened under Rooms
+          // was moved to the section above.
+          self.categoryType = getCategoryTypeByFolderTypeInSection(
             data.current.rootFolderType,
             data.current.parentId,
+            {
+              roomType: isInFormRoom ? RoomsType.FormRoom : undefined,
+              isPrivate: isPrivateRoomsRoute(address.pathname),
+            },
           );
         }
       });
@@ -264,13 +372,21 @@ export function fetchFilesImpl(
       const isPrivacyFolder =
         data.current.rootFolderType === FolderType.Privacy;
 
-      let currentFolder: TItem = data.current;
+      const currentFolder: TItem = data.current;
 
-      let isChatTab = false;
+      // A room of the AI Chat section: its list (Skill sets, Knowledge bases,
+      // Agents), which the root crumb names and leads back to.
+      const aiRoomListType =
+        data.current.rootFolderType === FolderType.AiHub
+          ? getAiRoomListType(
+              (data.pathParts[1] as TPathParts | undefined)?.roomType ??
+                data.current.roomType,
+            )
+          : null;
 
-      let navigationPath = await Promise.all(
+      const navigationPath = await Promise.all(
         data.pathParts.map(async (folder, idx) => {
-          const { Rooms, Archive, AIAgents } = FolderType;
+          const { Rooms, Archive } = FolderType;
 
           // if (
           //   data.current.providerKey &&
@@ -289,20 +405,29 @@ export function fetchFilesImpl(
           const { title, roomType, folderType } = folderInfo as TFolder &
             TPathParts;
 
+          const isAiListRoot = idx === 0 && aiRoomListType !== null;
+
           const isRootRoom =
-            idx === 0 &&
-            (data.current.rootFolderType === Rooms ||
-              data.current.rootFolderType === Archive ||
-              data.current.rootFolderType === AIAgents);
+            (idx === 0 &&
+              (data.current.rootFolderType === Rooms ||
+                data.current.rootFolderType === Archive)) ||
+            isAiListRoot;
 
           // Form rooms live in the VirtualRooms tree, so the server names the
           // root path part "Rooms". On the /forms route that crumb already
           // navigates to the Forms list (see onClickFolder -> moveToRoomsPage),
           // so it must be labelled Forms to match where it leads.
-          const crumbTitle =
-            isRootRoom && window.location.pathname.startsWith("/forms")
+          // The server names the AI Chat section's root "AI rooms"; the crumb
+          // is the list the room is in, as the sidebar names it.
+          const crumbTitle = isAiListRoot
+            ? getAiListTitle(i18n.t, aiRoomListType)
+            : isRootRoom && window.location.pathname.startsWith("/forms")
               ? i18n.t("Common:Forms")
-              : title;
+              : isRootRoom &&
+                  folderType === Rooms &&
+                  isPrivateRoomsRoute(address.pathname)
+                ? i18n.t("Common:Private")
+                : title;
 
           let shared: boolean | undefined;
           let quotaLimit: number | undefined;
@@ -313,8 +438,11 @@ export function fetchFilesImpl(
           room = data.current;
 
           if (idx === 1) {
+            pathRoom = data.current;
             if (!isCurrentFolder) {
-              room = await api.files.getFolderInfo(folder.id);
+              room =
+                sectionCheck.room ?? (await api.files.getFolderInfo(folder.id));
+              pathRoom = room;
 
               shared = room.shared;
               external = room.external;
@@ -355,108 +483,20 @@ export function fetchFilesImpl(
             quotaLimit,
             usedSpace,
             isRootTemplates,
-            folderType,
             private: isPrivate,
           };
         }),
       ).then((res) => {
         return res
-          .filter(
-            (item) =>
-              item.folderType !== FolderType.Knowledge &&
-              item.folderType !== FolderType.ResultStorage,
-          )
           .filter((item, index, arr) => {
             return index !== arr.length - 1;
           })
           .reverse();
       });
 
-      if (
-        currentFolder.type === FolderType.ResultStorage ||
-        currentFolder.type === FolderType.Knowledge
-      ) {
-        if (currentFolder.type === FolderType.Knowledge) {
-          self.aiRoomStore.setKnowledgeId(currentFolder.id as number);
-          self.aiRoomStore.setResultId(null);
-        } else if (currentFolder.type === FolderType.ResultStorage) {
-          self.aiRoomStore.setKnowledgeId(null);
-          self.aiRoomStore.setResultId(currentFolder.id as number);
-        }
-
-        // `room` is assigned inside the Promise.all map
-        // above; the non-null assertions keep the old unchecked access.
-        const aiRoom: TItem =
-          room!.id === currentFolder.parentId
-            ? room!
-            : await api.files.getFolderInfo(currentFolder.parentId as number);
-
-        self.aiRoomStore.setCurrentTab(
-          currentFolder.type === FolderType.Knowledge
-            ? "knowledge"
-            : "result",
-        );
-
-        navigationPath = navigationPath.filter(
-          (item) => item.folderType !== FolderType.AIAgent,
-        );
-
-        const currentFolderType: TItem["type"] = currentFolder.type;
-
-        currentFolder = {
-          ...aiRoom,
-          security: {
-            ...currentFolder.security,
-            Create:
-              currentFolder.security!.Create &&
-              !self.settingsStore.aiConfig?.aiReadyNeedReset,
-            Download: aiRoom.security!.Download,
-            // Membership and room-management rights belong to the AI room
-            // itself, not to the Knowledge/ResultStorage subfolder the user
-            // is standing in -- read them from `aiRoom`, like Download/Pin
-            // below. Reading them off `currentFolder` yielded undefined and
-            // hid the info panel's Contacts actions on these tabs.
-            EditAccess:
-              aiRoom.security!.EditAccess &&
-              !self.settingsStore.aiConfig?.aiReadyNeedReset,
-            EditRoom:
-              aiRoom.security!.EditRoom &&
-              !self.settingsStore.aiConfig?.aiReadyNeedReset,
-            ChangeOwner:
-              aiRoom.security!.ChangeOwner &&
-              !self.settingsStore.aiConfig?.aiReadyNeedReset,
-            Delete: aiRoom.security!.Delete,
-
-            Pin: aiRoom.security!.Pin,
-            UseChat: aiRoom.security!.UseChat,
-          },
-          isRoom: true,
-          type: currentFolderType,
-        };
-      } else if (currentFolder.roomType === RoomsType.AIRoom) {
-        isChatTab = true;
-        self.aiRoomStore.setCurrentTab("chat");
-        self.aiRoomStore.setKnowledgeId(null);
-        self.aiRoomStore.setResultId(null);
-      } else if (currentFolder.rootFolderType === FolderType.AIAgents) {
-        const parentId = navigationPath.find((item) => item.isRoom);
-        const aiRoom: TItem = await api.files.getFolderInfo(parentId!.id);
-
-        currentFolder = {
-          ...currentFolder,
-          security: {
-            ...currentFolder.security,
-            UseChat: aiRoom.security!.UseChat,
-          },
-        };
-
-        self.aiRoomStore.setKnowledgeId(null);
-        self.aiRoomStore.setResultId(null);
-        self.aiRoomStore.setCurrentTab("result");
-      } else {
-        self.aiRoomStore.setKnowledgeId(null);
-        self.aiRoomStore.setResultId(null);
-        self.aiRoomStore.setCurrentTab(null);
+      // Spec: private-rooms/room-membership, "The backfill sweep starts from any folder of the room"
+      if (pathRoom?.private) {
+        self.maybeBackfillEncryptedRoom(pathRoom.id ?? null, pathRoom.security);
       }
 
       runInAction(() => {
@@ -495,7 +535,8 @@ export function fetchFilesImpl(
             filter.withSubfolders ||
             filter.filterType ||
             filter.searchInContent ||
-            filter.location;
+            filter.location ||
+            filter.hasMetadataFilter();
 
           if (isFiltered) {
             self.setIsEmptyPage(false);
@@ -506,14 +547,12 @@ export function fetchFilesImpl(
           self.setIsEmptyPage(isEmptyList);
         }
 
-        if (!isChatTab) {
-          self.setFolders(
-            isPrivacyFolder && !isDesktop() ? EMPTY_ARRAY : data.folders,
-          );
-          self.setFiles(
-            isPrivacyFolder && !isDesktop() ? EMPTY_ARRAY : data.files,
-          );
-        }
+        self.setFolders(
+          isPrivacyFolder && !isDesktop() ? EMPTY_ARRAY : data.folders,
+        );
+        self.setFiles(
+          isPrivacyFolder && !isDesktop() ? EMPTY_ARRAY : data.files,
+        );
       });
 
       const pendingSearch = self.pendingClientSearch;
@@ -605,6 +644,7 @@ export function fetchFilesImpl(
 
       if (axios.isCancel(err)) {
         console.log("Request canceled", err.message);
+        if (controller !== self.filesController) isLoadingHandedOver = true;
 
         throw err;
       }
@@ -628,16 +668,7 @@ export function fetchFilesImpl(
           frameCallEvent({ event: "onNoAccess" });
         }
 
-        const categoryType = getCategoryType(window.location);
-
-        if (
-          categoryType === CategoryType.Chat ||
-          categoryType === CategoryType.AIAgent
-        ) {
-          self.setIsErrorAIAgentNotAvailable(true);
-        } else {
-          self.setIsErrorRoomNotAvailable(true);
-        }
+        self.setIsErrorRoomNotAvailable(true);
       } else {
         toastr.error(err);
         if (isThirdPartyError) {
@@ -658,6 +689,9 @@ export function fetchFilesImpl(
       }
     })
     .finally(() => {
+      // Spec: private-rooms/sidebar-section, "Section addresses are decided before the folder is shown".
+      if (isLoadingHandedOver) return;
+
       self.setIsLoadedFetchFiles(true);
 
       self.clientLoadingStore.setIsSectionHeaderLoading(false);
@@ -726,23 +760,27 @@ export function fetchRoomsImpl(
 
   self.filesController?.abort();
   self.roomsController?.abort();
-  self.aiAgentsController?.abort();
 
   self.roomsController = new AbortController();
   self.filesController = null;
-  self.aiAgentsController = null;
 
-  self.aiRoomStore.setKnowledgeId(null);
-  self.aiRoomStore.setResultId(null);
-  self.aiRoomStore.setCurrentTab(null);
+  const shownFolderId = self.selectedFolderStore.id;
+  const shownCategoryType = self.categoryType;
 
   // The Rooms/Forms split is enforced server-side by the room's folder type:
   // `searchArea=Active` never returns Form Filling Rooms, and the Forms
   // section requests `searchArea=Forms`. The filter (carrying searchArea)
   // maps directly to the request — no client-side room-type scoping needed.
+  // The Rooms/Private split is client-side: scopeRoomsRequest adds it.
+  const { signal } = self.roomsController;
+
+  // The scope depends on the Private section, which an SDK frame knows only
+  // once its configuration has arrived.
   const request = () =>
-    api.rooms
-      .getRooms(filterData, self.roomsController!.signal)
+    Promise.resolve(self.appsStore?.waitForFrameOptIn?.())
+      .then(() =>
+        api.rooms.getRooms(scopeRoomsRequest(self, filterData), signal),
+      )
       .then(async (data) => {
         if (!folderId) setSelectedNode([`${data.current.id}`]);
 
@@ -765,9 +803,14 @@ export function fetchRoomsImpl(
         }
 
         runInAction(() => {
-          self.categoryType = getCategoryTypeByFolderType(
+          self.categoryType = getCategoryTypeByFolderTypeInSection(
             data.current.rootFolderType,
             data.current.parentId,
+            {
+              isPrivate: isPrivateRoomsRoute(
+                (window.DocSpace?.location ?? window.location).pathname,
+              ),
+            },
           );
         });
 
@@ -782,12 +825,21 @@ export function fetchRoomsImpl(
             ...{ new: data.new },
           });
 
+          // Spec: private-rooms/sidebar-section, "Section titles and path labels"
+          if (self.categoryType === CategoryType.PrivateRooms)
+            setDocumentTitle(i18n.t("Common:Private"));
+          // The AI root is titled by the client, as the tree and the section
+          // header title it; the server's folder title is not shown anywhere.
+          if (self.categoryType === CategoryType.AiHub)
+            setDocumentTitle(
+              getAiWorkspaceTitle(i18n.t, window.location.search),
+            );
+
           const isEmptyList = data.folders.length === 0;
           if (filter && isEmptyList) {
             const {
               subjectId,
               filterValue,
-              type,
               withSubfolders: withRoomsSubfolders,
               searchInContent: searchInContentRooms,
               tags,
@@ -798,13 +850,14 @@ export function fetchRoomsImpl(
               subjectId ||
               filter.subjectOwnerId ||
               filterValue ||
-              type ||
+              filter.hasTypeFilter() ||
               filter.provider ||
               withRoomsSubfolders ||
               searchInContentRooms ||
               tags ||
               withoutTags ||
-              filter.quotaFilter;
+              filter.quotaFilter ||
+              filter.hasMetadataFilter();
 
             if (isFiltered) {
               self.setIsEmptyPage(false);
@@ -819,10 +872,17 @@ export function fetchRoomsImpl(
           self.setFiles(EMPTY_ARRAY);
         });
 
-        if (clearFilter) {
-          if (clearSelection) {
-            self.setSelected("close");
-          }
+        // The agents' cards read the portal's chat model again with the list.
+        if (self.categoryType === CategoryType.AiHub)
+          self.aiProjectsStore?.markAgentsListRead();
+
+        // Spec: private-rooms/sidebar-section, "Info panel in the section".
+        const isListShown =
+          shownFolderId === data.current.id &&
+          shownCategoryType === self.categoryType;
+
+        if (clearFilter && (clearSelection || !isListShown)) {
+          self.setSelected("close");
         }
 
         setInfoPanelSelectedRoom(null);
@@ -877,180 +937,73 @@ export function fetchRoomsImpl(
   return request();
 }
 
-export function fetchAgentsImpl(
+/**
+ * The copy of a rooms filter a list request sends: the Private section asks
+ * for its own area, and Rooms for none of the private rooms.
+ */
+export const scopeRoomsRequest = (
+  _self: FilesStore,
+  filter: TRoomsFilter,
+): TRoomsFilter =>
+  withRoomsRequestScope(
+    filter,
+    getRoomsRequestScope(
+      getCategoryType(window.DocSpace?.location ?? window.location),
+      filter.searchArea,
+    ),
+  );
+
+export async function refreshRoomsAfterQuotaChangeImpl(
   self: FilesStore,
-  folderId: Nullable<number | string>,
-  filter?: Nullable<TRoomsFilter>,
-  clearFilter = true,
-  clearSelection = true,
-): Promise<unknown> {
-  const { setSelectedNode } = self.treeFoldersStore;
+  previousHref: string,
+) {
+  const location = window.location;
+  const previousLocation = new URL(previousHref);
+  if (
+    location.pathname !== previousLocation.pathname ||
+    new URLSearchParams(location.search).get("folder")
+  )
+    return;
 
-  const filterData = filter
-    ? filter.clone()
-    : RoomsFilter.getDefault(
-        self.userStore.user?.id,
-        RoomSearchArea.AIAgents,
-      );
+  // The stored filter can lag behind the URL, including after going back.
+  // A bare address (no query) means the section's default list; the
+  // pathname matched, so the stored filter still names the section.
+  const urlFilter = RoomsFilter.getFilter(location);
+  const activeFilter =
+    urlFilter ??
+    (location.search === previousLocation.search
+      ? self.roomsFilter.clone()
+      : RoomsFilter.getDefault(
+          self.userStore.user?.id,
+          self.roomsFilter.searchArea,
+        ));
 
-  const isCustomCountPage =
-    filter && filter.pageCount !== 100 && filter.pageCount !== 25;
-
-  if (!isCustomCountPage) {
-    filterData.page = 0;
-    filterData.pageCount = 100;
+  try {
+    await self.fetchRooms(null, activeFilter, false, false, false);
+  } catch (error) {
+    if (!axios.isCancel(error)) throw error;
   }
+}
 
-  if (folderId) setSelectedNode([`${folderId}`]);
+/** Reloads an open Rooms list when the Private section appears or goes away. */
+export function refetchRoomsListOnSectionChangeImpl(self: FilesStore) {
+  const { isRoomsFolder, isArchiveFolder } = self.treeFoldersStore;
+  if (!isRoomsFolder && !isArchiveFolder) return;
 
-  self.filesController?.abort();
-  self.roomsController?.abort();
-  self.aiAgentsController?.abort();
+  const categoryType = getCategoryType(
+    window.DocSpace?.location ?? window.location,
+  );
+  if (
+    categoryType !== CategoryType.Shared &&
+    categoryType !== CategoryType.Archive
+  )
+    return;
 
-  self.roomsController = null;
-  self.filesController = null;
-  self.aiAgentsController = new AbortController();
-
-  self.aiRoomStore.setKnowledgeId(null);
-  self.aiRoomStore.setResultId(null);
-
-  self.aiRoomStore.setCurrentTab(null);
-
-  const request = () =>
-    api.ai
-      .getAIAgents(filterData, self.aiAgentsController!.signal)
-      .then(async (data) => {
-        if (!folderId) setSelectedNode([`${data.current.id}`]);
-
-        filterData.total = data.total;
-
-        if (data.total > 0) {
-          const lastPage = filterData.getLastPage();
-
-          if (filterData.page > lastPage) {
-            filterData.page = lastPage;
-
-            return self.fetchAgents(folderId, filterData);
-          }
-        }
-
-        runInAction(() => {
-          self.categoryType = getCategoryTypeByFolderType(
-            data.current.rootFolderType,
-            data.current.parentId,
-          );
-        });
-
-        self.setRoomsFilter(filterData);
-
-        runInAction(() => {
-          self.selectedFolderStore.setSelectedFolder({
-            folders: data.folders,
-            ...data.current,
-            pathParts: data.pathParts,
-            navigationPath: EMPTY_ARRAY,
-            ...{ new: data.new },
-            security: {
-              ...data.current.security,
-              Create:
-                data.current.security.Create &&
-                !self.settingsStore.aiConfig?.aiReadyNeedReset,
-            },
-          });
-
-          const isEmptyList = data.folders.length === 0;
-          if (filter && isEmptyList) {
-            const {
-              subjectId,
-              filterValue,
-              type,
-              withSubfolders: withRoomsSubfolders,
-              searchInContent: searchInContentRooms,
-              tags,
-              withoutTags,
-            } = filter;
-
-            const isFiltered =
-              subjectId ||
-              filter.subjectOwnerId ||
-              filterValue ||
-              type ||
-              filter.provider ||
-              withRoomsSubfolders ||
-              searchInContentRooms ||
-              tags ||
-              withoutTags ||
-              filter.quotaFilter;
-
-            if (isFiltered) {
-              self.setIsEmptyPage(false);
-            } else {
-              self.setIsEmptyPage(isEmptyList);
-            }
-          } else {
-            self.setIsEmptyPage(isEmptyList);
-          }
-
-          self.setFolders(data.folders);
-          self.setFiles(EMPTY_ARRAY);
-        });
-
-        if (clearFilter) {
-          if (clearSelection) {
-            self.setSelected("close");
-          }
-        }
-
-        setInfoPanelSelectedRoom(null);
-
-        const selectedFolder = {
-          selectedFolder: { ...self.selectedFolderStore },
-        };
-
-        if (self.createdItem) {
-          const newItem = self.filesList.find(
-            (item) => item.id === self.createdItem!.id,
-          );
-
-          if (newItem) {
-            self.setBufferSelection(newItem);
-            self.setScrollToItem({
-              id: newItem.id as number,
-              type: self.createdItem!.type,
-            });
-          }
-
-          self.setCreatedItem(null);
-        }
-
-        runInAction(() => {
-          self.roomsController = null;
-        });
-
-        self.setIsErrorAIAgentNotAvailable(false);
-        return Promise.resolve(selectedFolder);
-      })
-      .catch((err) => {
-        if (err?.response?.status === 402)
-          (
-            self.currentTariffStatusStore as unknown as {
-              setPortalTariff: () => void;
-            }
-          ).setPortalTariff();
-
-        if (axios.isCancel(err)) {
-          console.log("Request canceled", err.message);
-          throw err;
-        } else {
-          toastr.error(err);
-        }
-      })
-      .finally(() => {
-        self.clientLoadingStore.setIsSectionHeaderLoading(false);
-        self.clientLoadingStore.setIsSectionFilterLoading(false);
-      });
-
-  return request();
+  // The list changes membership, so a selected room may be gone from it.
+  // A cancelled request was superseded by a newer list request.
+  self
+    .fetchRooms(null, self.roomsFilter, true, false, true)
+    .catch(() => {});
 }
 
 export async function fetchMoreFilesImpl(self: FilesStore) {
@@ -1061,31 +1014,33 @@ export async function fetchMoreFilesImpl(self: FilesStore) {
   )
     return;
 
-  const { isRoomsFolder, isArchiveFolder, isAIAgentsFolder, isFormsFolder } =
-    self.treeFoldersStore;
+  const {
+    isRoomsFolder,
+    isArchiveFolder,
+    isTemplatesFolder,
+    isFormsFolder,
+    isAiSectionFolder,
+  } = self.treeFoldersStore;
 
-  const isRooms = isRoomsFolder || isArchiveFolder || isFormsFolder;
+  const isRooms =
+    isRoomsFolder || isArchiveFolder || isTemplatesFolder || isFormsFolder || isAiSectionFolder;
 
   self.setFilesIsLoading(true);
   // console.log("fetchMoreFiles");
 
-  const newFilter =
-    isRooms || isAIAgentsFolder
-      ? self.roomsFilter.clone()
-      : self.filter.clone();
+  const newFilter = isRooms ? self.roomsFilter.clone() : self.filter.clone();
   newFilter.page += 1;
-  if (isRooms || isAIAgentsFolder)
-    self.setRoomsFilter(newFilter as TRoomsFilter);
+  if (isRooms) self.setRoomsFilter(newFilter as TRoomsFilter);
   else self.setFilter(newFilter as TFilesFilter);
 
   const newFilesData = isRooms
-    ? await api.rooms.getRooms(newFilter as TRoomsFilter)
-    : isAIAgentsFolder
-      ? await api.ai.getAIAgents(newFilter as TRoomsFilter)
-      : await api.files.getFolder(
-          (newFilter as TFilesFilter).folder,
-          newFilter as TFilesFilter,
-        );
+    ? await api.rooms.getRooms(
+        scopeRoomsRequest(self, newFilter as TRoomsFilter),
+      )
+    : await api.files.getFolder(
+        (newFilter as TFilesFilter).folder,
+        newFilter as TFilesFilter,
+      );
 
   const newFiles = [...self.files, ...newFilesData.files].filter(
     (x, index, self) => index === self.findIndex((i) => i.id === x.id),

@@ -41,6 +41,8 @@ import { TenantStatus } from "../enums";
 import { combineUrl } from "../utils/combineUrl";
 import { isOAuthFrame } from "../utils/oauthToken";
 import { isPortalNotFoundRedirectClaimed } from "../utils/portalNotFound";
+import { keepPageForLogin } from "../utils/referenceUrl";
+import { stripPluginPath } from "../utils/plugin-path";
 import {
   hasDevToolsAccess,
   canOpenDocsConnect,
@@ -58,6 +60,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
     isNotPaidPeriod,
     isAuthenticated,
     isPortalDeactivate,
+    isPortalBlocked,
 
     withManager,
     withCollaborator,
@@ -81,6 +84,10 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
 
   const location = useLocation();
 
+  // Nobody can work in a deactivated or a blocked portal; both only show the
+  // unavailable page, which tells them apart by the status.
+  const isPortalUnavailable = isPortalDeactivate || isPortalBlocked;
+
   const renderComponent = () => {
     // A deleted portal fails every request, this route among them, so the
     // branches below would send the visitor to the login page — which bounces
@@ -90,7 +97,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
     if (isPortalNotFoundRedirectClaimed()) return null;
 
     if (!user && isAuthenticated) {
-      if (isPortalDeactivate) {
+      if (isPortalUnavailable) {
         window.location.replace(
           combineUrl(window.ClientConfig?.proxy?.url, "/unavailable"),
         );
@@ -107,15 +114,30 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       const loggedOutUserId = sessionStorage.getItem("loggedOutUserId");
       const redirectPath = sessionStorage.getItem("referenceUrl");
 
-      if (loggedOutUserId && redirectPath && loggedOutUserId === user.id) {
+      // A tab sent to the login page keeps its address in referenceUrl.
+      // Logging in in another tab sends such a tab to the portal root, so it
+      // is brought back from here. The address is followed for the user who
+      // was there, and also when nothing names that user (the session ran
+      // out, an open document lost its session); only another user's page
+      // is never opened.
+      if (
+        redirectPath &&
+        (!loggedOutUserId || loggedOutUserId === user.id) &&
+        redirectPath !== window.location.href
+      ) {
         window.location.href = redirectPath;
       }
 
       sessionStorage.removeItem("referenceUrl");
       sessionStorage.removeItem("loggedOutUserId");
+      // Read by keepPageForLogin, whose callers have no user of their own
+      // to name.
+      sessionStorage.setItem("sessionUserId", user.id);
     }
 
-    const isAccountsPage = location.pathname.includes("/accounts");
+    const pathname = stripPluginPath(location.pathname);
+
+    const isAccountsPage = pathname.includes("/accounts");
 
     const isPortalUrl =
       location.pathname === "/preparation-portal" ||
@@ -126,6 +148,11 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
     const isPaymentsUrl =
       location.pathname === "/portal-settings/payments/portal-payments" ||
       location.pathname === "/billing/tariff-plan";
+    const isPaymentCompleteUrl =
+      location.pathname === "/billing/payment-complete";
+    const isPaymentMethodUrl =
+      location.pathname === "/billing/payment-method";
+    const isInvoicesUrl = location.pathname === "/billing/invoices";
     const isBackupUrl =
       location.pathname === "/portal-settings/backup/data-backup";
 
@@ -153,28 +180,29 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       location.pathname ===
       "/portal-settings/customization/general/portal-renaming";
 
-    const isOAuthPage = location.pathname.includes("/developer-tools/oauth");
-    const isAuthorizedAppsPage = location.pathname.includes("authorized-apps");
+    const isOAuthPage = pathname.includes("/developer-tools/oauth");
+    const isAuthorizedAppsPage = pathname.includes("authorized-apps");
 
-    const isBrandingPage = location.pathname.includes(
+    const isBrandingPage = pathname.includes(
       "portal-settings/customization/branding",
     );
 
-    const isPortalManagement = location.pathname.includes(
+    const isPortalManagement = pathname.includes(
       "/portal-settings/management",
     );
-    const isFileManagement = location.pathname.includes("file-management");
-    const isKeysManagement = location.pathname.includes("keys-management");
+    const isFileManagement = pathname.includes("file-management");
+    // shortcut: the former encryption tab address, redirected in 4.1; drop it with that redirect.
+    const isFormerEncryptionTab = pathname.includes("/profile/keys-management");
     const isManagement =
-      location.pathname.includes("management") &&
-      !location.pathname.includes("ad-management");
+      pathname.includes("management") &&
+      !pathname.includes("ad-management");
     const isPaymentPageUnavailable =
-      location.pathname.includes("payments") && isCommunity;
+      pathname.includes("payments") && isCommunity;
     const isBonusPageUnavailable =
-      location.pathname.includes("bonus") && !isCommunity;
+      pathname.includes("bonus") && !isCommunity;
 
-    const isDeveloperToolsPage = location.pathname.includes("/developer-tools");
-    const isDocsConnectPage = location.pathname.includes(
+    const isDeveloperToolsPage = pathname.includes("/developer-tools");
+    const isDocsConnectPage = pathname.includes(
       "/developer-tools/docs-connect",
     );
 
@@ -187,7 +215,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
         return <AppLoader />;
       }
 
-      if (isPortalDeactivate) {
+      if (isPortalUnavailable) {
         window.location.replace(
           combineUrl(window.ClientConfig?.proxy?.url, "/unavailable"),
         );
@@ -201,8 +229,10 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
 
       const isHomeUrl = location.pathname === "/";
 
+      // A session that ended without a 401 (its cookie is gone, the page is
+      // reloaded) lands here rather than in the 401 handler.
       if (wizardCompleted && !isHomeUrl && !isLogout) {
-        sessionStorage.setItem("referenceUrl", window.location.href);
+        keepPageForLogin();
       }
 
       window.location.replace(
@@ -280,9 +310,12 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       isLoaded &&
       (user?.isOwner || user?.isAdmin) &&
       !isPaymentsUrl &&
+      !isPaymentCompleteUrl &&
+      !isPaymentMethodUrl &&
+      !isInvoicesUrl &&
       !isBackupUrl &&
       !isPortalDeletionUrl &&
-      !location.pathname.includes("wallet")
+      !pathname.includes("wallet")
     ) {
       return (
         <Navigate
@@ -318,7 +351,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
     // if (!isLoaded) {
     //   return <AppLoader />;
 
-    if (isPortalDeactivate && location.pathname !== "/unavailable") {
+    if (isPortalUnavailable && location.pathname !== "/unavailable") {
       return (
         <Navigate
           to={combineUrl(window.ClientConfig?.proxy?.url, "/unavailable")}
@@ -331,7 +364,7 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       isManagement &&
       !isPortalManagement &&
       !isFileManagement &&
-      !isKeysManagement
+      !isFormerEncryptionTab
     ) {
       if (isLoaded && !isAuthenticated) return <Navigate replace to="/" />;
       if ((user && !user?.isAdmin && !user?.isOwner) || limitedAccessSpace)
@@ -375,10 +408,6 @@ export const PrivateRoute = (props: PrivateRouteProps) => {
       // Docs Connect is SaaS-only and admin/owner-only even when the rest of
       // the section is open, so a standalone portal, a room admin or a user who
       // guesses the URL is bounced too.
-      // Docs Connect is SaaS-only. Within SaaS it opens for whoever the
-      // section opens for - a room admin or a user reads it with the
-      // configure action refused and an explanation above it, which is the
-      // page's own job (see `canManageDocsConnect`).
       if (
         isDocsConnectPage &&
         !canOpenDocsConnect(user, standalone, limitedAccessDevToolsForUsers)

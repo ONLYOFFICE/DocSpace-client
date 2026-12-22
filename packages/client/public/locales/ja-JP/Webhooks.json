@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "AIエージェントが作成されました",
-  "AgentDeleted": "AIエージェントが削除されました",
-  "AgentUpdated": "AIエージェントが更新されました",
+  "AgentCreated": "エージェントが作成されました",
+  "AgentDeleted": "エージェントが削除されました",
+  "AgentUpdated": "エージェントが更新されました",
   "Before": "その前",
   "CreateWebhook": "ウェブフックの作成",
   "DeleteHint": "ウェブフックは永久に削除されます。\nこの操作を元に戻すことはできません。",
@@ -47,6 +47,10 @@
   "GroupDeleted": "グループが削除されました",
   "GroupUpdated": "グループが更新されました",
   "IndividualEvents": "個別イベント",
+  "KnowledgeBaseCopied": "ナレッジベースがコピーされました",
+  "KnowledgeBaseCreated": "ナレッジベースが作成されました",
+  "KnowledgeBaseDeleted": "ナレッジベースが削除されました",
+  "KnowledgeBaseUpdated": "ナレッジベースが更新されました",
   "NoResultsMatched": "このフィルターに一致する結果はありません。別のフィルタを試すか、フィルタをクリアしてすべてのアイテムを表示します。",
   "NotSent": "未送信",
   "PayloadIsTooLarge": "ペイロードが大きすぎて表示できません。",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "配信時間の選択",
   "SendEverything": "すべて送信",
   "SettingsWebhook": "ウェブフックの設定",
+  "SkillSetCopied": "スキルセットがコピーされました",
+  "SkillSetCreated": "スキルセットが作成されました",
+  "SkillSetDeleted": "スキルセットが削除されました",
+  "SkillSetUpdated": "スキルセットが更新されました",
   "SSLHint": "デフォルトでは、ペイロードを配信する際にSSL証明書を検証します。",
   "SSLVerification": "SSL検証",
   "State": "状態",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "ウェブフック削除",
   "Webhooks": "ウェブフック",
   "WebhooksGuide": "ウェブフックガイド",
-  "WebhooksInfo": "{{organizationName}} {{productName}}の様々なイベントに基づいて、使用しているアプリケーションやウェブサイトの側でカスタムアクションを実行するためにウェブフックを使用してください。\nここでは、すべてのウェブフックを作成・管理し、設定し、パフォーマンスを監査するためにすべてのウェブフックの履歴を閲覧することができます。"
+  "WebhooksInfo": "{{organizationName}} {{productName}}の様々なイベントに基づいて、使用しているアプリケーションやウェブサイトの側でカスタムアクションを実行するためにウェブフックを使用してください。\nここでは、すべてのウェブフックを作成・管理し、設定し、パフォーマンスを監査するためにすべてのウェブフックの履歴を閲覧することができます。",
+  "WebhookWasDeleted": "このWebhookは削除されました"
 }

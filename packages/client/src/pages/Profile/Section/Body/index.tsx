@@ -35,7 +35,7 @@
 
 import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
-import { useNavigate, useLocation } from "react-router";
+import { useNavigate, useLocation, Navigate } from "react-router";
 import { TFunction } from "i18next";
 import { useEffect, useRef } from "react";
 
@@ -43,7 +43,6 @@ import { ProfileViewLoader } from "@docspace/shared/skeletons/profile";
 import { Tabs, TTabItem } from "@onlyoffice/apps-ui-kit/components/tabs";
 import { DeviceType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { isPrivateRoomsEnabled } from "@docspace/shared/utils/privateRooms";
 
 import { SECTION_HEADER_HEIGHT } from "@onlyoffice/apps-ui-kit/components/section/Section.constants";
 import { TfaStore } from "@docspace/shared/store/TfaStore";
@@ -58,6 +57,9 @@ import SettingsSetupStore from "SRC_DIR/store/SettingsSetupStore";
 import UsersStore from "SRC_DIR/store/contacts/UsersStore";
 import FilesStore from "SRC_DIR/store/FilesStore";
 import TelegramStore from "SRC_DIR/store/TelegramStore";
+import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
+import type PluginStore from "SRC_DIR/store/PluginStore";
+import { isKeysManagementAvailable } from "SRC_DIR/helpers/privateRoomsSection";
 
 import MainProfile from "./sub-components/main-profile";
 import LoginContent from "./sub-components/login";
@@ -67,6 +69,16 @@ import InterfaceTheme from "./sub-components/interface-theme";
 import AuthorizedApps from "./sub-components/authorized-apps";
 import KeysManagement from "./sub-components/keys-management";
 import useProfileBody from "./useProfileBody";
+import {
+  getPluginTabId,
+  getPluginTabPath,
+  usePluginTabWaitOver,
+} from "SRC_DIR/helpers/plugins/tabs";
+import {
+  getProfileBasePath,
+  getProfileTabId,
+  resolveProfileTab,
+} from "./profileTabs";
 import styles from "./body.module.scss";
 
 type SectionBodyContentProps = {
@@ -93,6 +105,9 @@ type SectionBodyContentProps = {
   setNotificationChannels?: TargetUserStore["setNotificationChannels"];
   checkTg?: TelegramStore["checkTg"];
   getEncryptionKeys?: UserStore["getEncryptionKeys"];
+  showKeysManagement?: boolean;
+  pluginTabs?: PluginStore["profileTabItemsList"];
+  arePluginsPending?: boolean;
 };
 
 const SectionBodyContent = (props: SectionBodyContentProps) => {
@@ -120,10 +135,15 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     setNotificationChannels,
     checkTg,
     getEncryptionKeys,
+    showKeysManagement,
+    pluginTabs = [],
+    arePluginsPending = false,
   } = props;
   const navigate = useNavigate();
   const location = useLocation();
   const tabsRef = useRef<HTMLDivElement>(null);
+
+  const isPluginWaitOver = usePluginTabWaitOver(arePluginsPending);
 
   const checkEmailChangeParam = () => {
     const search = window.location.search;
@@ -195,14 +215,11 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
         await getFileManagementData();
       },
     },
-    // Encryption keys only exist to serve private rooms, so the tab stays
-    // hidden while the feature is unreleased (see
-    // @docspace/shared/utils/privateRooms). The matching route is gated too,
-    // so the tab cannot be reached by URL either.
-    ...(isPrivateRoomsEnabled()
+    // Spec: private-rooms/key-management, "Keys management tab follows the Private section"
+    ...(showKeysManagement
       ? [
           {
-            id: "keys-management",
+            id: "encryption",
             name: t?.("Common:KeysManagement"),
             content: <KeysManagement />,
             onClick: async () => {
@@ -230,19 +247,31 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     });
   }
 
-  const getCurrentTabId = () => {
-    const path = window.location.pathname;
-    const currentTab = data.find((item) => path.includes(item.id));
-    return currentTab && data.length ? currentTab.id : data[0].id;
-  };
+  pluginTabs.forEach(({ key, value }) => {
+    data.push({
+      id: getPluginTabId(key),
+      name: value.label,
+      content: (
+        <div className={styles.pluginTab}>
+          <PluginWrappedComponent
+            pluginName={value.pluginName}
+            component={value.component}
+          />
+        </div>
+      ),
+      onClick: () => {},
+    });
+  });
 
-  const currentTabId = getCurrentTabId();
+  const profilePath = getProfileBasePath(location.pathname);
+  const tabState = resolveProfileTab(
+    getProfileTabId(location.pathname),
+    data.map((item) => item.id),
+    arePluginsPending && !isPluginWaitOver,
+  );
 
   const onSelect = (e: TTabItem) => {
-    const arrayPaths = window.location.pathname.split("/");
-    arrayPaths.splice(arrayPaths.length - 1);
-    const path = arrayPaths.join("/");
-    navigate(`${path}/${e.id}`, {
+    navigate(`${profilePath}/${getPluginTabPath(e.id)}`, {
       state: { disableScrollToTop: true, fromUrl: location?.state?.fromUrl },
     });
 
@@ -253,7 +282,19 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
     }
   };
 
-  if (showProfileLoader) return <ProfileViewLoader />;
+  if (showProfileLoader || tabState.kind === "pending") {
+    return <ProfileViewLoader />;
+  }
+
+  if (tabState.kind === "missing") {
+    return (
+      <Navigate
+        to={`${profilePath}/login`}
+        state={{ fromUrl: location?.state?.fromUrl }}
+        replace
+      />
+    );
+  }
 
   return (
     <div className={styles.wrapper}>
@@ -261,7 +302,7 @@ const SectionBodyContent = (props: SectionBodyContentProps) => {
       <div ref={tabsRef}>
         <Tabs
           items={data}
-          selectedItemId={currentTabId}
+          selectedItemId={tabState.id}
           onSelect={onSelect}
           stickyTop={SECTION_HEADER_HEIGHT[currentDeviceType as DeviceType]}
           withAnimation
@@ -284,6 +325,8 @@ export default inject(
     filesStore,
     telegramStore,
     userStore,
+    appsStore,
+    pluginStore,
   }: TStore) => {
     const {
       showProfileLoader,
@@ -341,6 +384,13 @@ export default inject(
       setNotificationChannels,
       checkTg,
       getEncryptionKeys,
+      showKeysManagement: isKeysManagementAvailable(
+        appsStore.isPrivateRoomsSectionAvailable,
+        userStore.encryptionKeys,
+        userStore.user?.isVisitor,
+      ),
+      pluginTabs: pluginStore?.profileTabItemsList,
+      arePluginsPending: settingsStore.enablePlugins && !pluginStore?.isLoaded,
     };
   },
 )(

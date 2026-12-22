@@ -36,23 +36,35 @@
 import type { TFunction } from "i18next";
 
 import {
-  AuthenticationError,
   CryptoError,
-  DecryptionError,
+  EncryptedCreateError,
   InvalidFormatError,
   InvalidPassphraseError,
   InvalidRecoveryPhraseError,
+  KeyCheckUnavailableError,
   KeyNotFoundError,
+  KeyReplacedError,
   NoAccessError,
   UnsupportedSuiteError,
   UnsupportedVersionError,
   WebCryptoUnavailableError,
 } from "./errors";
 
-export function getEncryptionErrorMessage(
+/**
+ * The message of an encryption error that has a message of its own, or null
+ * for an error only the general Common:EncryptionError describes.
+ */
+export function getSpecificEncryptionErrorMessage(
   t: TFunction,
   error: unknown,
-): string {
+): string | null {
+  if (error instanceof EncryptedCreateError) {
+    return error.code === "UNSUPPORTED_EXTENSION"
+      ? t("Common:PrivateRoomCreateNotSupported", {
+          extension: error.extension,
+        })
+      : t("Common:EncryptionKeysNotConfigured");
+  }
   if (error instanceof WebCryptoUnavailableError) {
     return t("Common:EncryptionRequiresHttps");
   }
@@ -71,18 +83,43 @@ export function getEncryptionErrorMessage(
   ) {
     return t("Common:EncryptionUnsupportedKeyVersion");
   }
+  // Spec: private-rooms/file-operations, "A file without a wrap for the user is reported as no access"
   if (error instanceof NoAccessError) {
-    return t("Common:NoAccessToEncryptedFile");
+    return t("Common:EncryptedFileNoAccessYet");
+  }
+  if (error instanceof KeyReplacedError) {
+    return t("Common:EncryptedFileKeyReplaced");
   }
   if (error instanceof KeyNotFoundError) {
     return t("Common:NoEncryptionKey");
   }
-  if (
-    error instanceof AuthenticationError ||
-    error instanceof DecryptionError ||
-    error instanceof CryptoError
-  ) {
-    return t("Common:EncryptionError");
+  if (error instanceof KeyCheckUnavailableError) {
+    return t("Common:EncryptedKeyCheckFailed");
   }
-  return t("Common:EncryptionError");
+  return null;
+}
+
+export function getEncryptionErrorMessage(
+  t: TFunction,
+  error: unknown,
+): string {
+  return (
+    getSpecificEncryptionErrorMessage(t, error) ?? t("Common:EncryptionError")
+  );
+}
+
+/**
+ * The message of a failed encrypted copy, download or open: the key of an
+ * encryption error, the server's own message, or Common:EncryptedOperationFailed.
+ */
+export function getEncryptedOperationErrorMessage(
+  t: TFunction,
+  error: unknown,
+): string {
+  if (error instanceof CryptoError) return getEncryptionErrorMessage(t, error);
+  const serverMessage = (
+    error as { response?: { data?: { error?: { message?: unknown } } } }
+  )?.response?.data?.error?.message;
+  if (typeof serverMessage === "string" && serverMessage) return serverMessage;
+  return t("Common:EncryptedOperationFailed");
 }

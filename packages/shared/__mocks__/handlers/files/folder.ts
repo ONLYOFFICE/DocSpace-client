@@ -4027,6 +4027,36 @@ export const folderHandler = (port: string, type?: TypeFolder) => {
   });
 };
 
+/**
+ * The path of an ordinary folder of the user's own section, in the shape of
+ * FoldersController.GetFolderPath as `encryptedFiles.ts` mirrors it: the
+ * entries from the section root down to the folder itself. No entry is a
+ * room, so the folder lies outside private rooms.
+ */
+export const folderPathHandler = (port: string) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/folder/:folderId(\\d+)/path`,
+    ({ params }) => {
+      const folderId = Number(params.folderId);
+      const entry = (id: number, title: string, parentId: number) => ({
+        id,
+        title,
+        parentId,
+        rootFolderId: 1,
+        rootFolderType: 5,
+        fileEntryType: 1,
+      });
+      return new Response(
+        JSON.stringify({
+          response: [
+            entry(1, "Documents", 0),
+            ...(folderId === 1 ? [] : [entry(folderId, "Folder", 1)]),
+          ],
+        }),
+      );
+    },
+  );
+
 export const folderInfoHandler = (port?: string) => {
   let baseUrl;
   if (port) {
@@ -4039,4 +4069,35 @@ export const folderInfoHandler = (port?: string) => {
   return http.get(`${baseUrl}/${API_PREFIX}/${PATH_FOLDER_INFO}`, () => {
     return new Response(JSON.stringify({ response: getFolderInfo() }));
   });
+};
+
+// A third-party folder: its id is a string ("box-821"), and so is the
+// folderId of every file in it.
+export const thirdPartyFolderHandler = (port: string, folderId: string) => {
+  return http.get(`${BASE_URL}:${port}/${API_PREFIX}/files/${folderId}`, () => {
+    const folder = getFolder();
+
+    return new Response(
+      JSON.stringify({
+        response: {
+          ...folder,
+          files: folder.files.map((file) => ({ ...file, folderId })),
+          current: { ...folder.current, id: folderId, rootFolderId: folderId },
+          pathParts: [{ id: folderId, title: "Documents" }],
+        },
+      }),
+    );
+  });
+};
+
+export const thirdPartyCreateFileHandler = (port: string, folderId: string) => {
+  return http.post(
+    `${BASE_URL}:${port}/${API_PREFIX}/files/${folderId}/file`,
+    () =>
+      new Response(
+        JSON.stringify({
+          response: { ...files[0], id: 9999, folderId, title: "New form.pdf" },
+        }),
+      ),
+  );
 };

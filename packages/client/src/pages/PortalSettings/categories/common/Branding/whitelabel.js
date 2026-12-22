@@ -42,6 +42,7 @@ import { WhiteLabel as WhiteLabelPage } from "@docspace/shared/pages/Branding/Wh
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { isManagement } from "@docspace/shared/utils/common";
 import { DeviceType } from "@docspace/shared/enums";
+import PaidBadge from "SRC_DIR/components/PaidBadge";
 
 import LoaderWhiteLabel from "../sub-components/loaderWhiteLabel";
 import { brandingRedirectUrl } from "./constants";
@@ -118,6 +119,7 @@ const WhiteLabelComponent = (props) => {
       showAbout={showAbout}
       showNotAvailable={showNotAvailable}
       standalone={standalone}
+      paidBadge={<PaidBadge className="paid-badge" fontWeight="700" />}
       onRestoreDefault={onRestoreDefault}
       isSaving={isSaving}
       enableRestoreButton={isDefaultLogos}

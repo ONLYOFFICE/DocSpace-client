@@ -4,6 +4,7 @@ import {
   aiChatReadMessagesHandler,
   aiChatStoreHandlers,
   aiChatThreadGetByIdHandler,
+  folderPathHandler,
   selfHandler,
 } from "@docspace/shared/__mocks__/handlers";
 
@@ -69,7 +70,11 @@ describe("SDK chat mode", () => {
     clientRequestInterceptor,
     port,
   }) => {
-    clientRequestInterceptor.use(...aiChatStoreHandlers(port));
+    // The chat opens for an agent only after the path of its room is read.
+    clientRequestInterceptor.use(
+      ...aiChatStoreHandlers(port),
+      folderPathHandler(port),
+    );
     await seedAuthCookie(page, baseUrl);
 
     await page.goto(`${baseUrl}${path}?theme=Base&agentId=42`);

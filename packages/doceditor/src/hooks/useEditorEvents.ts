@@ -73,6 +73,7 @@ import {
   frameCallEvent,
 } from "@docspace/shared/utils/common";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
+import { getSafeReturnUrl } from "@docspace/shared/utils/getSafeReturnUrl";
 import {
   FormFillingManageAction,
   StartFillingMode,
@@ -80,7 +81,9 @@ import {
 import { toastr, type TData } from "@onlyoffice/apps-ui-kit/components/toast";
 import { FolderType } from "@onlyoffice/apps-ui-kit/enums";
 import type { Nullable } from "@docspace/shared/types";
+import { LATIN_NUMBERING_SYSTEM } from "@docspace/shared/utils/latin-digits";
 import { IS_DESKTOP_EDITOR } from "@/utils/constants";
+import { getRefreshFileAction } from "@/utils/refreshFileAction";
 
 import { isMobile } from "react-device-detect";
 
@@ -124,6 +127,10 @@ const useEditorEvents = ({
   openShareFormDialog,
   onOpenRoleMappingPanel,
   disconnectUsers,
+  takeFieldsSnapshot,
+  reportFieldChanges,
+  scheduleFieldChanges,
+  closeFieldChanges,
 }: UseEventsProps) => {
   const searchParams = useSearchParams();
 
@@ -271,6 +278,8 @@ const useEditorEvents = ({
 
     checkAndRequestRoles();
 
+    takeFieldsSnapshot?.();
+
     frameCallEvent({
       event: "onAppReady",
       data: { frameId: sdkConfig?.frameId },
@@ -283,7 +292,9 @@ const useEditorEvents = ({
       // don't init the editor's AI plugin for them at all — mirrors the
       // portal, where guests get no AI chat, and the backend gateway
       // rejects guest calls anyway.
-      const aiAllowed = Boolean(user) && !user?.isVisitor;
+      // Spec: private-rooms/editor-integration, "AI editor tools disabled for encrypted files"
+      const aiAllowed =
+        Boolean(user) && !user?.isVisitor && !config?.file?.encrypted;
       const connector = aiAllowed ? docEditor?.createConnector?.() : undefined;
 
       if (connector && !isOAuthFrame()) {
@@ -313,9 +324,7 @@ const useEditorEvents = ({
           pending.forEach((call) => connector.sendEvent("ai_onCallTool", call));
         };
 
-        const isEncrypted = !!config?.file?.encrypted;
-
-        if (successAuth && !isEncrypted) {
+        if (successAuth) {
           try {
             const hasError = (data: unknown) =>
               !!data &&
@@ -334,7 +343,10 @@ const useEditorEvents = ({
             };
 
             const sendTools = (data?: unknown) =>
-              window.parent?.postMessage({ type: "initedAiPlugin", data }, "*");
+              window.parent?.postMessage(
+                { type: "initedAiPlugin", data },
+                window.location.origin,
+              );
 
             // const editorOrigin = (() => {
             //   try {
@@ -472,9 +484,11 @@ const useEditorEvents = ({
           window.opener && window.opener !== window
             ? (window.opener as Window)
             : window.parent;
+        const hostOrigin = window.location.origin;
 
         const onParentMessage = (event: MessageEvent) => {
-          if (event.source !== hostWindow) return;
+          if (event.source !== hostWindow || event.origin !== hostOrigin)
+            return;
           const payload = event.data;
           if (
             !payload ||
@@ -506,7 +520,7 @@ const useEditorEvents = ({
             }
             hostWindow?.postMessage(
               { type: "editorToolResult", callId, result: "" },
-              "*",
+              hostOrigin,
             );
           } else {
             hostWindow?.postMessage(
@@ -515,12 +529,12 @@ const useEditorEvents = ({
                 callId,
                 result: JSON.stringify({ error: "AI provider not configured" }),
               },
-              "*",
+              hostOrigin,
             );
           }
         };
         window.addEventListener("message", onParentMessage);
-        hostWindow?.postMessage({ type: "editorDocumentReady" }, "*");
+        hostWindow?.postMessage({ type: "editorDocumentReady" }, hostOrigin);
       }
     }
 
@@ -540,15 +554,18 @@ const useEditorEvents = ({
     t,
     successAuth,
     fileInfo?.id,
+    takeFieldsSnapshot,
   ]);
 
   const onUserActionRequired = React.useCallback(() => {
     frameCallCommand("setIsLoaded");
   }, []);
 
-  const onSDKRequestClose = React.useCallback(() => {
+  const onSDKRequestClose = React.useCallback(async () => {
+    await closeFieldChanges?.();
+
     const editorGoBack = sdkConfig?.editorGoBack;
-    const returnUrl = sdkConfig?.returnUrl;
+    const returnUrl = getSafeReturnUrl(sdkConfig?.returnUrl);
 
     // Editor opened at the top level (broken out of an SDK iframe): return
     // to the originating listing instead of emitting a close event (which
@@ -573,6 +590,7 @@ const useEditorEvents = ({
     sdkConfig?.returnUrl,
     config?.editorConfig?.customization?.goback?.url,
     fileInfo,
+    closeFieldChanges,
   ]);
 
   const getDefaultFileName = React.useCallback(
@@ -654,6 +672,7 @@ const useEditorEvents = ({
         changesModified.forEach((item) => {
           item.created = `${new Date(item.created).toLocaleString(
             config?.editorConfig.lang,
+            { numberingSystem: LATIN_NUMBERING_SYSTEM },
           )}`;
         });
 
@@ -661,6 +680,7 @@ const useEditorEvents = ({
           ...(changes.length !== 0 && { changes: changesModified }),
           created: `${new Date(fileHistory[i].created).toLocaleString(
             config?.editorConfig.lang,
+            { numberingSystem: LATIN_NUMBERING_SYSTEM },
           )}`,
           ...(serverVersion && { serverVersion }),
           key: fileHistory[i].key,
@@ -762,7 +782,8 @@ const useEditorEvents = ({
       const currEvent = event as TEvent;
 
       const actionData = currEvent.data.actionLink;
-      const comment = currEvent.data.message;
+      // Spec: editor-integration, "Mention notifications of an encrypted file carry no comment text"
+      const comment = fileInfo?.encrypted ? "" : currEvent.data.message;
       const emails = currEvent.data.emails;
 
       if (!fileInfo?.id) return;
@@ -795,7 +816,7 @@ const useEditorEvents = ({
         toastr.error(e as TData);
       }
     },
-    [fileInfo?.id, t, usersInRoom],
+    [fileInfo?.id, fileInfo?.encrypted, t, usersInRoom],
   );
 
   const onSDKRequestUsers = React.useCallback(
@@ -888,9 +909,14 @@ const useEditorEvents = ({
 
   const onDocumentStateChange = React.useCallback(
     (event: object) => {
+      // Before the readiness check: the editor keeps the handler of its first render. A rename shows as a change at
+      // once, while its save may come only when the editor is left, so the fields are read on both.
+      const modified = (event as { data: boolean }).data;
+      scheduleFieldChanges?.(modified);
+
       if (!documentReady) return;
 
-      setDocSaved(!(event as { data: boolean }).data);
+      setDocSaved(!modified);
 
       setTimeout(() => {
         if (docSaved) {
@@ -924,6 +950,7 @@ const useEditorEvents = ({
       documentReady,
       successAuth,
       organizationName,
+      scheduleFieldChanges,
     ],
   );
 
@@ -932,7 +959,8 @@ const useEditorEvents = ({
       const newTitle = (event as { data: { title: string } }).data.title;
       const favorite = (event as { data: { favorite: boolean } }).data.favorite;
 
-      if (favorite !== fileInfo?.isFavorite && fileInfo?.id) {
+      // Favorites are withheld for an encrypted file, as in the client.
+      if (favorite !== fileInfo?.isFavorite && fileInfo?.id && !fileInfo.encrypted) {
         try {
           if (favorite) {
             await markAsFavorite([fileInfo.id], []);
@@ -1112,6 +1140,8 @@ const useEditorEvents = ({
             onOpenRoleMappingPanel?.(event.data);
         })
         .with(StartFillingMode.StartFillingRoomForm, async () => {
+          await reportFieldChanges?.();
+
           await manageFormFilling(fileInfo!.id, FormFillingManageAction.Start);
 
           await disconnectUsers?.();
@@ -1124,21 +1154,30 @@ const useEditorEvents = ({
           console.error("Unknown start filling mode");
         });
     },
-    [config?.startFillingMode, openShareFormDialog, onOpenRoleMappingPanel],
+    [
+      config?.startFillingMode,
+      openShareFormDialog,
+      onOpenRoleMappingPanel,
+      reportFieldChanges,
+    ],
   );
 
   const onRequestRefreshFile = React.useCallback(async () => {
     if (!fileInfo?.id) return;
 
+    const action = getRefreshFileAction(
+      searchParams.get("action"),
+      config?.editorConfig.mode,
+    );
+
     const res = await openEdit(
       fileInfo.id,
       undefined,
       doc,
-      config?.editorConfig.mode,
       undefined,
       shareKey,
       config?.editorType,
-      config?.editorConfig.mode,
+      action,
     );
 
     getDocEditor()?.refreshFile(res);
@@ -1146,6 +1185,7 @@ const useEditorEvents = ({
     fileInfo?.id,
     doc,
     shareKey,
+    searchParams,
     config?.editorType,
     config?.editorConfig.mode,
   ]);

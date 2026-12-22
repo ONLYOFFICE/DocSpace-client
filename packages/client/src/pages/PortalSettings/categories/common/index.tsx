@@ -38,7 +38,7 @@ import { inject, observer } from "mobx-react";
 import { useLocation, useNavigate } from "react-router";
 import { withTranslation } from "react-i18next";
 
-import { Tabs } from "@onlyoffice/apps-ui-kit/components/tabs";
+import { Tabs, TTabItem } from "@onlyoffice/apps-ui-kit/components/tabs";
 import { SECTION_HEADER_HEIGHT } from "@onlyoffice/apps-ui-kit/components/section/Section.constants";
 import { DeviceType } from "@docspace/shared/enums";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
@@ -50,16 +50,20 @@ import withLoading from "SRC_DIR/HOCs/withLoading";
 import BrandingStore from "SRC_DIR/store/portal-settings/BrandingStore";
 import CommonStore from "SRC_DIR/store/CommonStore";
 import DefaultTemplatesStore from "SRC_DIR/store/portal-settings/DefaultTemplatesStore";
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
 
 import Customization from "./customization";
 import Branding from "./branding";
 import Appearance from "./appearance";
 import DefaultTemplates from "./DefaultTemplates";
+import MetadataTemplates from "./MetadataTemplates";
 
 import LoaderTabs from "./sub-components/loaderTabs";
 import useCommon from "./useCommon";
 import { resetSessionStorage } from "../../utils";
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 type TabsCommonProps = {
   t: TTranslation;
@@ -111,7 +115,9 @@ const TabsCommon = (props: TabsCommonProps) => {
     defaultProps.common,
   );
 
-  const data = [
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.Customization);
+
+  const data: TTabItem[] = [
     {
       id: "general",
       name: t("Common:SettingsGeneral"),
@@ -129,12 +135,18 @@ const TabsCommon = (props: TabsCommonProps) => {
     },
     {
       id: "default-templates",
-      name: t("DefaultTemplates"),
+      name: t("DocumentTemplates"),
       content: <DefaultTemplates />,
       onClick: async () => {
         clearAbortControllerArr();
         await getTemplatesData();
       },
+    },
+    {
+      id: "metadata-templates",
+      name: t("MetadataTemplates"),
+      content: <MetadataTemplates />,
+      onClick: () => {},
     },
   ];
 
@@ -150,6 +162,8 @@ const TabsCommon = (props: TabsCommonProps) => {
     });
   }
 
+  data.push(...pluginTabs.tabs);
+
   useEffect(() => {
     return () => {
       resetSessionStorage();
@@ -160,23 +174,26 @@ const TabsCommon = (props: TabsCommonProps) => {
     if (tReady) setIsLoadedSubmenu(true);
     if (isLoadedSubmenu) {
       const path = location.pathname;
-      const currentTab = data.find((item) => path.includes(item.id));
-      if (currentTab && data.length) setCurrentTabId(currentTab.id);
+      const currentTab =
+        pluginTabs.tabId ?? data.find((item) => path.includes(item.id))?.id;
+      if (currentTab) setCurrentTabId(currentTab);
     }
-  }, [tReady, isLoadedSubmenu]);
+  }, [tReady, isLoadedSubmenu, location.pathname]);
 
   const onSelect = (e: { id: string }) => {
     navigate(
       combineUrl(
         window.ClientConfig?.proxy?.url,
         config.homepage,
-        `/portal-settings/customization/${e.id}`,
+        `/portal-settings/customization/${getPluginTabPath(e.id)}`,
       ),
     );
     setCurrentTabId(e.id);
   };
 
   if (!isLoadedSubmenu) return <LoaderTabs />;
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   return (
     <Tabs

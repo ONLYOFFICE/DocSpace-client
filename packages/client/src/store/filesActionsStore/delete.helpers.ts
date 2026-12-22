@@ -503,12 +503,7 @@ self: FilesActionStore,
 )=> {
   const { secondaryProgressDataStore } = self.uploadDataStore;
   const { setSecondaryProgressBarData } = secondaryProgressDataStore;
-  if (
-    self.filesSettingsStore.confirmDelete ||
-    self.treeFoldersStore.isPrivacyFolder ||
-    isThirdParty ||
-    isRoom
-  ) {
+  if (self.isDeleteConfirmationForced || isThirdParty || isRoom) {
     self.dialogsStore.setIsRoomDelete(isRoom as boolean);
     self.dialogsStore.setDeleteDialogVisible(true);
   } else {
@@ -618,6 +613,8 @@ self: FilesActionStore,
           operation,
           operationId,
         });
+        // A removed AI section room frees a place under the aiagent limit.
+        self.currentQuotaStore.refreshAIAgentsCount();
       })
       .then(() => {
         toastr.success(
@@ -628,26 +625,16 @@ self: FilesActionStore,
               : translations?.successRemoveRoom,
         );
 
-        const { rootFolderType } = self.selectedFolderStore;
-        const categoryType = getCategoryTypeByFolderType(rootFolderType, 0);
-        const isAgentDeletion = categoryType === CategoryType.AIAgents;
-
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
-          event: isAgentDeletion
-            ? AnalyticsEvents.AgentDeleted
-            : AnalyticsEvents.RoomDeleted,
+          event: AnalyticsEvents.RoomDeleted,
           ids: items,
           parentId: roomParentId,
         });
 
         const currentFolderId = self.selectedFolderStore.id;
         if (items.includes(currentFolderId as number)) {
-          if (isAgentDeletion) {
-            self.moveToAIAgentsPage();
-          } else {
-            self.moveToRoomsPage();
-          }
+          self.moveToRoomsPage();
         }
       })
       .finally(() => {
@@ -743,6 +730,13 @@ self: FilesActionStore,
       pbData.operationId,
       pbData.operation,
     );
+    // An agent the sidebar and the chat's agents menu list leaves them.
+    const presets = self.aiPresetsStore;
+    const deleted = new Set(id.map(String));
+    if (presets?.presets.some((preset) => deleted.has(preset.id)))
+      void presets.fetchPresets();
+    for (const deletedId of deleted)
+      self.treeFoldersStore.removeAiHubRootProject(deletedId);
   } catch (err) {
     setSecondaryProgressBarData({
       completed: true,

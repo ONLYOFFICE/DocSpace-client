@@ -66,7 +66,9 @@ import {
   COUNT_FOR_SHOWING_BAR,
   PERCENTAGE_FOR_SHOWING_BAR,
   NO_QUOTA,
+  AI_AGENT,
 } from "../constants";
+import { isAiHubRoomType } from "../utils/aiHubRoomType";
 import { Nullable, TTranslation } from "../types";
 import { UserStore } from "./UserStore";
 import { CurrentTariffStatusStore } from "./CurrentTariffStatusStore";
@@ -180,6 +182,25 @@ class CurrentQuotasStore {
   get usedRoomsCount() {
     const result = this.currentPortalQuotaFeatures.get(
       ROOM,
+    ) as TNumericPaymentFeature;
+    return result?.used?.value || 0;
+  }
+
+  /**
+   * How many rooms of the AI section (AI projects, knowledge bases, skill
+   * sets) the plan allows. The server counts them apart from the rooms.
+   */
+  get maxCountAIAgentsByQuota() {
+    const result = this.currentPortalQuotaFeatures.get(
+      AI_AGENT,
+    ) as TNumericPaymentFeature;
+    if (!result || !result?.value) return PortalFeaturesLimitations.Limitless;
+    return result?.value;
+  }
+
+  get usedAIAgentsCount() {
+    const result = this.currentPortalQuotaFeatures.get(
+      AI_AGENT,
     ) as TNumericPaymentFeature;
     return result?.used?.value || 0;
   }
@@ -392,6 +413,27 @@ class CurrentQuotasStore {
     return this.addedManagersCount >= this.maxCountManagersByQuota;
   }
 
+  /** With AI turned off no AI section room can be created, so no limit is near. */
+  get isAIAgentsTariffAlmostLimit() {
+    if (this.settingsStore?.aiServicesEnabled === false) return false;
+    if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
+      return false;
+
+    return (
+      this.maxCountAIAgentsByQuota - this.usedAIAgentsCount <=
+        COUNT_FOR_SHOWING_BAR &&
+      this.usedAIAgentsCount < this.maxCountAIAgentsByQuota
+    );
+  }
+
+  get isAIAgentsTariffLimit() {
+    if (this.settingsStore?.aiServicesEnabled === false) return false;
+    if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
+      return false;
+
+    return this.usedAIAgentsCount >= this.maxCountAIAgentsByQuota;
+  }
+
   showWarningDialog = (type: number) => {
     if (
       type &&
@@ -401,12 +443,24 @@ class CurrentQuotasStore {
     )
       return true;
 
-    return this.currentTariffStatusStore?.isGracePeriod;
+    return this.currentTariffStatusStore?.isGracePeriodRestricted;
   };
 
   get isWarningRoomsDialog() {
     return (
-      this.currentTariffStatusStore?.isGracePeriod || this.isRoomsTariffLimit
+      this.currentTariffStatusStore?.isGracePeriodRestricted ||
+      this.isRoomsTariffLimit
+    );
+  }
+
+  /**
+   * The warning that stands in for the create dialog of an AI section room:
+   * an unpaid portal, or the plan's count of them used up.
+   */
+  get isWarningAIAgentsDialog() {
+    return (
+      this.currentTariffStatusStore?.isGracePeriodRestricted ||
+      this.isAIAgentsTariffLimit
     );
   }
 
@@ -426,12 +480,22 @@ class CurrentQuotasStore {
     return this.currentPortalQuota?.roomsQuota?.enableQuota;
   }
 
-  get isDefaultUsersQuotaSet() {
-    return this.currentPortalQuota?.usersQuota?.enableQuota;
-  }
-
   get isDefaultAIAgentsQuotaSet() {
     return this.currentPortalQuota?.aiAgentsQuota?.enableQuota;
+  }
+
+  /**
+   * Whether the default quota applies to a room of this type: the rooms of
+   * the AI section follow the AI agents setting, every other room the rooms
+   * one.
+   */
+  isDefaultQuotaSetForRoomType = (roomType?: number | null) =>
+    isAiHubRoomType(roomType)
+      ? this.isDefaultAIAgentsQuotaSet
+      : this.isDefaultRoomsQuotaSet;
+
+  get isDefaultUsersQuotaSet() {
+    return this.currentPortalQuota?.usersQuota?.enableQuota;
   }
 
   get isTenantCustomQuotaSet() {
@@ -439,19 +503,21 @@ class CurrentQuotasStore {
   }
 
   get defaultRoomsQuota() {
-    console.log(
-      "his.currentPortalQuota?.roomsQuota",
-      this.currentPortalQuota?.roomsQuota,
-    );
     return this.currentPortalQuota?.roomsQuota?.defaultQuota;
-  }
-
-  get defaultUsersQuota() {
-    return this.currentPortalQuota?.usersQuota?.defaultQuota;
   }
 
   get defaultAIAgentsQuota() {
     return this.currentPortalQuota?.aiAgentsQuota?.defaultQuota;
+  }
+
+  /** The default quota of a room of this type (see `isDefaultQuotaSetForRoomType`). */
+  defaultQuotaForRoomType = (roomType?: number | null) =>
+    isAiHubRoomType(roomType)
+      ? this.defaultAIAgentsQuota
+      : this.defaultRoomsQuota;
+
+  get defaultUsersQuota() {
+    return this.currentPortalQuota?.usersQuota?.defaultQuota;
   }
 
   get tenantCustomQuota() {
@@ -492,6 +558,18 @@ class CurrentQuotasStore {
   updateQuotaFeatureValue = (featureId: string, value: number) => {
     const feature = this.currentPortalQuotaFeatures.get(featureId);
     if (feature) feature.value = value;
+  };
+
+  /**
+   * The server does not push the `aiagent` count over the socket: once an AI
+   * section room (agent, skill set, knowledge base) is removed, the portal
+   * quota is read again, so the limit bars and the create block let go. Only
+   * while the plan limits that count; a failed read keeps the old one.
+   */
+  refreshAIAgentsCount = () => {
+    if (this.maxCountAIAgentsByQuota === PortalFeaturesLimitations.Limitless)
+      return;
+    void this.fetchPortalQuota(true).catch(() => {});
   };
 
   fetchPortalQuota = async (refresh?: boolean) => {
@@ -542,14 +620,17 @@ class CurrentQuotasStore {
     }
   };
 
-  setAIAgentQuota = async (quota: string | number, t: TTranslation) => {
+  setAIAgentQuota = async (
+    quota: string | number,
+    t: (key: string) => string,
+  ) => {
     const isEnable = +quota !== NO_QUOTA;
 
     try {
       await setDefaultAIAgentQuota(isEnable, +quota);
       const toastrText = isEnable
-        ? t("AIAgentQuotaEnabled", { aiAgent: t("Common:AIAgent") })
-        : t("AIAgentQuotaDisabled", { aiAgent: t("Common:AIAgent") });
+        ? t("AIChatQuotaEnabled")
+        : t("AIChatQuotaDisabled");
 
       toastr.success(toastrText);
     } catch (e: unknown) {
@@ -559,4 +640,3 @@ class CurrentQuotasStore {
 }
 
 export { CurrentQuotasStore };
-

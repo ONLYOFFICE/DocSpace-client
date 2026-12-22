@@ -68,7 +68,6 @@ export type ViewProps = {
   setup: TStore["setup"];
   authStore: TStore["authStore"];
   currentQuotaStore: TStore["currentQuotaStore"];
-  pluginStore: TStore["pluginStore"];
   filesSettingsStore: TStore["filesSettingsStore"];
   webhooksStore: TStore["webhooksStore"];
   oauthStore: TStore["oauthStore"];

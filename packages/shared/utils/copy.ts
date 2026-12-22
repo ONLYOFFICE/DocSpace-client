@@ -62,9 +62,11 @@ export const copyShareLink = async (link: string) => {
 };
 
 const copyRowSelectedText = (e: KeyboardEvent) => {
-  const container = document.querySelector(
-    ".ReactVirtualized__Grid__innerScrollContainer",
-  );
+  // The old lists render their rows in react-virtualized's grid; the ui-kit
+  // DataTable has no such grid, and keeps the old table's root class.
+  const container =
+    document.querySelector(".ReactVirtualized__Grid__innerScrollContainer") ??
+    document.querySelector(".table-container");
   if (!container) return e;
 
   const checkedElements = container.querySelectorAll(".checked");
@@ -148,7 +150,14 @@ export const clearTextSelection = () => {
   }
 };
 
+/**
+ * The page's own "copy": the selected text as plain text. A copy that its
+ * target has already answered is left as it is: a code editor draws only the
+ * lines in view, so the selection of the page holds less than the editor
+ * copied, and a field that copies its value in one line has set it already.
+ */
 export const handleCopy = (e: ClipboardEvent) => {
+  if (e.defaultPrevented) return;
   if (!e.clipboardData) return;
 
   const selection = window.getSelection();

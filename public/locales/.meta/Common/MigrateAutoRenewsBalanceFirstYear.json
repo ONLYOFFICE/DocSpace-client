@@ -1,0 +1,21 @@
+{
+  "key_path": "MigrateAutoRenewsBalanceFirstYear",
+  "content": "Then {{price}}/year auto-renews using your Wallet balance first. If the balance is insufficient, the remaining amount will be charged to your default payment method.",
+  "content_en_sha1_hash": "adaf20b8466f1143c491fbb80bfc0148623b0bbc",
+  "created_at": "2026-12-01T08:27:13.645Z",
+  "updated_at": "2026-12-01T08:27:13.645Z",
+  "comment": {
+    "text": "Explanatory line in the Switch to wallet billing dialog (ui-kit MigrateToWalletDialog), under the date the new plan is active until; yearly counterpart of MigrateAutoRenewsBalanceFirst. {{price}} is the yearly subscription cost; the plan renews each year, paid from the Wallet balance first and the rest from the default payment method.",
+    "is_auto": false,
+    "updated_at": "2026-12-01T08:28:00.149Z"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

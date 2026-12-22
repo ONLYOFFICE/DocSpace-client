@@ -40,7 +40,7 @@ import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 import { PaymentMethodStatus } from "@docspace/shared/enums";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   apiUrl,
   jsonResponse,
@@ -49,7 +49,11 @@ import {
   useSaasBilling,
 } from "./helpers/billing";
 
-test.use({ locale: "en-US", timezoneId: "UTC" });
+test.use({
+  sharedContextOptions: { locale: "en-US", timezoneId: "UTC" },
+  freshPage: true,
+});
+test.describe.configure({ mode: "default" });
 
 const DEPOSIT_PATH = "portal/payment/deposit";
 const UPDATE_WALLET_PATH = "portal/payment/updatewallet";
@@ -206,7 +210,7 @@ test.describe("Payment complete page", () => {
     await page.goto(`${baseUrl}${completeUrl({ service: "ai-tools" })}`);
 
     await expect(step(page, "active")).toContainText(
-      "Activating AI features",
+      "Activating AI agents & tools",
       FIRST_RENDER,
     );
     await expect(step(page, "done")).toHaveCount(2);
@@ -216,7 +220,7 @@ test.describe("Payment complete page", () => {
 
     await processingShot(page, "processing-ai.png");
 
-    await expect(page.getByText("AI features activated")).toBeVisible({
+    await expect(page.getByText("AI agents & tools activated")).toBeVisible({
       timeout: SLOW_STEP_MS * 3,
     });
     expect(changes).toHaveLength(2);
@@ -240,7 +244,7 @@ test.describe("Payment complete page", () => {
       `${baseUrl}${completeUrl({ service: "ai-tools", skipAiSearch: "1" })}`,
     );
 
-    await expect(page.getByText("AI features activated")).toBeVisible(
+    await expect(page.getByText("AI agents & tools activated")).toBeVisible(
       FIRST_RENDER,
     );
     expect(changes).toHaveLength(1);
@@ -255,7 +259,7 @@ test.describe("Payment complete page", () => {
 
     await page.goto(`${baseUrl}${completeUrl({ service: "ai-search" })}`);
 
-    await expect(page.getByText("AI features activated")).toBeVisible(
+    await expect(page.getByText("AI agents & tools activated")).toBeVisible(
       FIRST_RENDER,
     );
     expect(changes).toHaveLength(2);
@@ -385,6 +389,68 @@ test.describe("Payment complete page", () => {
     await page.waitForURL("**/billing/tariff-plan");
   });
 
+  test("a yearly tariff purchase adds the admins as adminwalletyear", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(updateWalletHandler());
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await page.goto(
+      `${baseUrl}${completeUrl({
+        amount: "150",
+        admins: "5",
+        product: "adminwalletyear",
+        storage: "200 GB",
+        plan: "Business",
+        price: "$150.00",
+      })}`,
+    );
+
+    await expect(page.getByText("Business plan activated")).toBeVisible(
+      FIRST_RENDER,
+    );
+    expect(purchases).toHaveLength(1);
+    await expect(page.getByText("+5 admins")).toBeVisible();
+    await expect(
+      page.getByText("Storage: 200 GB | $150.00 per year"),
+    ).toBeVisible();
+    expect(purchases[0]).toContain('"adminwalletyear":5');
+    expect(purchases[0]).not.toContain('"adminwallet":');
+
+    await expectScreenshot(page, shot("success-tariff-yearly.png"));
+  });
+
+  test("in the not-paid period the callback still tops up and buys the plan", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    useSaasBilling(mockRequest, { tariff: "unpaid" });
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const purchases = trackRequests(page, "PUT", UPDATE_WALLET_PATH);
+
+    await page.goto(
+      `${baseUrl}${completeUrl({
+        amount: "150",
+        admins: "5",
+        storage: "200 GB",
+        plan: "Business",
+        price: "$150.00",
+      })}`,
+    );
+
+    await expect(page.getByText("Business plan activated")).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(page).toHaveURL(/\/billing\/payment-complete$/);
+    expect(deposits).toHaveLength(1);
+    expect(deposits[0]).toContain('"amount":150');
+    expect(purchases).toHaveLength(1);
+    expect(purchases[0]).toContain('"adminwallet":5');
+  });
+
   test("a Docs Connect purchase buys the users and leads to the service", async ({
     page,
     baseUrl,
@@ -483,7 +549,7 @@ test.describe("Payment complete page", () => {
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
 
     await page.goto(`${baseUrl}${completeUrl()}`);
 
@@ -491,8 +557,11 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByText(
-        "Your card was saved successfully. Please try topping up your wallet again.",
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Try again in Wallet");
@@ -507,7 +576,7 @@ test.describe("Payment complete page", () => {
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
     const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
 
     await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
@@ -516,8 +585,11 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByText(
-        "Your card was saved successfully. Please try topping up your wallet again.",
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Try again in Wallet");
@@ -556,12 +628,12 @@ test.describe("Payment complete page", () => {
     await page.waitForURL("**/billing/addons/backup");
   });
 
-  test("a failed Docs Connect top-up points back to Docs Connect", async ({
+  test("a failed Docs Connect top-up points back to the Docs Connect add-on page", async ({
     page,
     baseUrl,
     mockRequest,
   }) => {
-    mockRequest.use(depositHandler({ fail: true }));
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
 
     await page.goto(
       `${baseUrl}${completeUrl({ amount: "100", service: "docs-connect", users: "50", add: "50", price: "100" })}`,
@@ -571,15 +643,20 @@ test.describe("Payment complete page", () => {
       FIRST_RENDER,
     );
     await expect(
-      page.getByText("You can retry from Docs Connect."),
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
     ).toBeVisible();
-    await expect(errorButton(page)).toHaveText("Go to Docs Connect");
+    await expect(
+      page.getByText(
+        "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
+      ),
+    ).toBeVisible();
+    await expect(errorButton(page)).toHaveText("Try again in Wallet");
 
     await expectScreenshot(page, shot("error-docs-connect.png"));
 
     await errorButton(page).click();
 
-    await page.waitForURL("**/developer-tools/docs-connect");
+    await page.waitForURL("**/billing/addons/docs-connect");
   });
 
   test("a failed Docs Connect purchase keeps the top-up and offers a retry", async ({
@@ -600,7 +677,7 @@ test.describe("Payment complete page", () => {
 
     await errorButton(page).click();
 
-    await page.waitForURL("**/developer-tools/docs-connect");
+    await page.waitForURL("**/billing/addons/docs-connect");
   });
 
   // The page falls back to the paywall start amount instead of refusing a broken amount.
@@ -715,13 +792,85 @@ test.describe("Payment complete page", () => {
       "SEPA transfer sent",
       FIRST_RENDER,
     );
-    await expect(page.getByText("Activating AI features")).toBeHidden();
-    await expect(page.getByText("AI features activated")).toBeHidden();
+    await expect(page.getByText("Activating AI agents & tools")).toBeHidden();
+    await expect(page.getByText("AI agents & tools activated")).toBeHidden();
     // the funds are not in the wallet yet, so nothing can be activated
     expect(changes).toHaveLength(0);
 
     await backToBillingButton(page).click();
 
     await page.waitForURL("**/billing/overview");
+  });
+});
+
+test.describe("Payment complete page: a top-up that fails", () => {
+  const CARD_SAVED = "Your payment method was saved successfully.";
+  const DECLINED =
+    "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.";
+  const UNCONFIRMED =
+    "We could not confirm your payment. Check your wallet balance before topping up again.";
+
+  // The billing service failed or did not answer: the charge may have gone through.
+  const billingFailed = () =>
+    new Response(JSON.stringify({ error: { message: "Billing failed" } }), {
+      status: 402,
+      headers: { "Content-Type": "application/json" },
+    });
+
+  test.beforeEach(async ({ mockRequest }) => {
+    useSaasBilling(mockRequest);
+    mockRequest.use(serviceStateHandler(), updateWalletHandler());
+  });
+
+  test("a declined top-up fails the payment and says so on the card", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)),
+    );
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
+
+    await expect(page.getByText("Payment failed", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(page.getByText(CARD_SAVED, { exact: true })).toBeVisible();
+    await expect(page.getByText(DECLINED)).toBeVisible();
+    await expect(page.getByTestId("toast-content")).toHaveCount(0);
+    await expect(errorButton(page)).toHaveText("Try again in Wallet");
+    expect(changes).toHaveLength(0);
+
+    await expectScreenshot(page, shot("top-up-declined.png"));
+
+    await errorButton(page).click();
+
+    await page.waitForURL("**/billing/addons/backup");
+  });
+
+  test("a top-up nobody confirmed asks to check the wallet before activating", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), billingFailed));
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
+
+    await expect(page.getByText("Warning", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(page.getByText(UNCONFIRMED)).toBeVisible();
+    await expect(errorButton(page)).toHaveText("Go to Wallet");
+    expect(changes).toHaveLength(0);
+
+    await expectScreenshot(page, shot("top-up-unconfirmed.png"));
+
+    await errorButton(page).click();
+
+    await page.waitForURL("**/billing/wallet");
   });
 });

@@ -37,9 +37,11 @@ import { useEffect, useState } from "react";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { withTranslation } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 const LeaveRoomDialog = (props) => {
   const {
@@ -49,8 +51,10 @@ const LeaveRoomDialog = (props) => {
     setIsVisible,
     setChangeRoomOwnerIsVisible,
     isRoomOwner,
-    isAIAgent,
     isFormSpace,
+    isAgentRoom,
+    isKnowledgeBase,
+    isSkillSet,
     isFormFiller,
     onLeaveRoomAction,
   } = props;
@@ -65,14 +69,19 @@ const LeaveRoomDialog = (props) => {
       onClose();
     } else {
       setIsLoading(true);
-      await onLeaveRoomAction(t, isRoomOwner, isFormFiller);
-      setIsLoading(false);
-      onClose();
+      try {
+        await onLeaveRoomAction(t, isRoomOwner, isFormFiller);
+        onClose();
+      } catch (e) {
+        // Spec: private-rooms/room-membership, "Leaving a room drops the role without a client revocation"
+        toastr.error(e);
+      } finally {
+        setIsLoading(false);
+      }
     }
   };
 
   const onKeyUp = (e) => {
-    if (e.keyCode === 27) onClose();
     if (e.keyCode === 13 || e.which === 13) onLeaveRoom();
   };
 
@@ -84,23 +93,34 @@ const LeaveRoomDialog = (props) => {
     };
   }, []);
 
-  const titleText = isAIAgent
+  // A knowledge base and a skill set are named as such, not as a room.
+  const titleText = isAgentRoom
     ? t("Common:LeaveTheAgent")
-    : isFormSpace
-      ? t("Common:LeaveTheFormSpace")
-      : t("Common:LeaveTheRoom");
+    : isKnowledgeBase
+      ? t("Common:LeaveTheKnowledgeBase")
+      : isSkillSet
+        ? t("Common:LeaveTheSkillSet")
+        : isFormSpace
+          ? t("Common:LeaveTheFormSpace")
+          : t("Common:LeaveTheRoom");
 
-  const roomDescription = isRoomOwner
-    ? t("Common:LeaveRoomDescription")
-    : t("Common:WantLeaveRoom");
+  const descriptionText = isAgentRoom
+    ? isRoomOwner
+      ? t("Common:LeaveAgentDescription")
+      : t("Common:LeaveAgentConversationsWarning")
+    : isKnowledgeBase
+      ? isRoomOwner
+        ? t("Common:LeaveKnowledgeBaseDescription")
+        : t("Common:WantLeaveKnowledgeBase")
+      : isSkillSet
+        ? isRoomOwner
+          ? t("Common:LeaveSkillSetDescription")
+          : t("Common:WantLeaveSkillSet")
+        : isRoomOwner
+          ? t("Common:LeaveRoomDescription")
+          : t("Common:WantLeaveRoom");
 
-  const agentDescription = isRoomOwner
-    ? t("Common:LeaveAgentDescription")
-    : t("Common:WantLeaveAgent");
-
-  const descriptionText = isAIAgent ? agentDescription : roomDescription;
-
-  const showFormFillingWarning = isFormFiller && !isAIAgent && !isRoomOwner;
+  const showFormFillingWarning = isFormFiller && !isRoomOwner;
 
   const okButtonLabel = isRoomOwner
     ? t("Common:AssignOwner")
@@ -170,8 +190,10 @@ export default inject(
     const folderItem = selections[0] ? selections[0] : selectedFolderStore;
 
     const isRoomOwner = folderItem?.createdBy?.id === user.id;
-    const isAIAgent = folderItem?.isAIAgent;
     const isFormSpace = folderItem?.roomType === RoomsType.FormRoom;
+    const isAgentRoom = isAgent(folderItem);
+    const isKnowledgeBase = folderItem?.roomType === RoomsType.KnowledgeRoom;
+    const isSkillSet = folderItem?.roomType === RoomsType.InstructionsRoom;
     const isFormFiller = folderItem?.access === ShareAccessRights.FormFilling;
 
     return {
@@ -179,8 +201,10 @@ export default inject(
       setIsVisible,
       setChangeRoomOwnerIsVisible,
       isRoomOwner,
-      isAIAgent,
       isFormSpace,
+      isAgentRoom,
+      isKnowledgeBase,
+      isSkillSet,
       isFormFiller,
       onLeaveRoomAction: filesActionsStore.onLeaveRoom,
     };

@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { RoomsType } from "@onlyoffice/apps-ui-kit/enums";
 import {
   settingsHandler,
@@ -53,7 +53,8 @@ import {
   type FolderHistoryReportHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 
 // Public Room id from the roomList mock (getRoomList index 0, roomType 6)
 const ROOM_ID = 33;
@@ -132,10 +133,19 @@ async function openCalendar(page: Page) {
   return datePicker;
 }
 
+// Day buttons are named by the full date, so the neighbouring months' days,
+// which repeat the same numbers, are told apart
+function dayButton(datePicker: Locator, day: string) {
+  return datePicker.getByRole("button", {
+    name: `${day} March 2026`,
+    exact: true,
+  });
+}
+
 async function selectDay(page: Page, day: string) {
   const datePicker = await openCalendar(page);
 
-  await datePicker.getByRole("button", { name: day, exact: true }).click();
+  await dayButton(datePicker, day).click();
 }
 
 async function selectDateRangeScope(page: Page) {
@@ -157,7 +167,8 @@ async function exportHistory(page: Page) {
   await expect(exportPopup).toBeHidden();
 }
 
-test.use({ timezoneId: "UTC" });
+test.use({ sharedContextOptions: { timezoneId: "UTC" }, freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Rooms — info panel history", () => {
   test.beforeEach(({ mockRequest }) => {
@@ -237,7 +248,7 @@ test.describe("Rooms — info panel history", () => {
       await expect(toolbar).toBeHidden();
     });
 
-    test("should request the history up to the selected day", async ({
+    test("should request the history of the selected day only", async ({
       page,
       baseUrl,
       mockRequest,
@@ -256,14 +267,15 @@ test.describe("Rooms — info panel history", () => {
 
       await selectDay(page, "16");
 
-      await expect(blocks).toHaveCount(2);
+      await expect(blocks).toHaveCount(1);
 
-      expect(handle.current?.getLastRequest()?.toDate).toBe(
-        "2026-03-16T23:59:59.999Z",
-      );
+      expect(handle.current?.getLastRequest()).toMatchObject({
+        fromDate: "2026-03-16T00:00:00.000Z",
+        toDate: "2026-03-16T23:59:59.999Z",
+      });
 
       await expect(historyPanel.getByText("Beta")).toBeVisible();
-      await expect(historyPanel.getByText("Alpha")).toBeVisible();
+      await expect(historyPanel.getByText("Alpha")).toBeHidden();
       await expect(historyPanel.getByText("Gamma")).toBeHidden();
 
       await expectScreenshot(page, [
@@ -293,14 +305,8 @@ test.describe("Rooms — info panel history", () => {
       await openHistoryPanel(page, baseUrl);
 
       const datePicker = await openCalendar(page);
-      const dayBefore = datePicker.getByRole("button", {
-        name: "9",
-        exact: true,
-      });
-      const creationDay = datePicker.getByRole("button", {
-        name: "10",
-        exact: true,
-      });
+      const dayBefore = dayButton(datePicker, "9");
+      const creationDay = dayButton(datePicker, "10");
 
       await expect(dayBefore).toBeDisabled();
       await expect(creationDay).toBeEnabled();
@@ -333,7 +339,7 @@ test.describe("Rooms — info panel history", () => {
 
       await selectDay(page, "16");
 
-      await expect(blocks).toHaveCount(2);
+      await expect(blocks).toHaveCount(1);
       await expect(dateFilterButton).toHaveText("Mar 16, 2026");
 
       await page.getByTestId("info_history_calendar_reset").click();
@@ -361,7 +367,7 @@ test.describe("Rooms — info panel history", () => {
       const historyView = page.getByTestId("info_panel_files_view_history");
 
       await selectDay(page, "16");
-      await expect(blocks).toHaveCount(2);
+      await expect(blocks).toHaveCount(1);
 
       handle.current?.reset();
 
@@ -409,13 +415,9 @@ test.describe("Rooms — info panel history", () => {
 
       const datePicker = await openCalendar(page);
 
-      await expect(
-        datePicker.getByRole("button", { name: "18", exact: true }),
-      ).toBeEnabled();
+      await expect(dayButton(datePicker, "18")).toBeEnabled();
 
-      await expect(
-        datePicker.getByRole("button", { name: "19", exact: true }),
-      ).toBeDisabled();
+      await expect(dayButton(datePicker, "19")).toBeDisabled();
 
       await expectScreenshot(page, [
         "desktop",
@@ -564,11 +566,11 @@ test.describe("Rooms — info panel history", () => {
         }),
       );
 
-      await page.addInitScript(() => {
+      await openHistoryPanel(page, baseUrl);
+
+      await page.evaluate(() => {
         window.open = () => null;
       });
-
-      await openHistoryPanel(page, baseUrl);
 
       await exportHistory(page);
 

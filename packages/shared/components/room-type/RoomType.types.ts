@@ -40,17 +40,25 @@ export type RoomTypeProps = {
   roomType?: RoomsType;
   isOpen: boolean;
 
-  type?: "listItem" | "dropdownButton" | "dropdownItem";
+  /**
+   * `displayItem` is the fixed, not clickable type at the top of a room's
+   * create or edit form when the type cannot be changed there.
+   */
+  type?: "listItem" | "dropdownButton" | "dropdownItem" | "displayItem";
   id?: string;
   selectedId: string | number;
 
   onClick: React.MouseEventHandler<HTMLElement>;
   disabledFormRoom?: boolean;
   disabledPublicRoom?: boolean;
+  /** Greys out any room type, marks it `aria-disabled` and stops its `onClick`. */
+  isDisabled?: boolean;
   isTemplate?: boolean;
   isTemplateRoom?: boolean;
   isFormSection?: boolean;
   // Opens the OForms template gallery instead of a room type; the picked
   // template becomes the first form of a new form space.
   isTemplateGallery?: boolean;
+  /** Address of a help article, linked under the description of the display block. */
+  helpUrl?: string;
 };

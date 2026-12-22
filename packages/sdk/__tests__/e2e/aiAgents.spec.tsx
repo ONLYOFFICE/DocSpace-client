@@ -37,6 +37,7 @@ import { describe } from "node:test";
 
 import {
   aiAgentGetByIdHandler,
+  aiAgentRoomInfoHandler,
   aiAgentsHandler,
   aiChatStoreHandlers,
   selfHandler,
@@ -72,6 +73,8 @@ const seedAuthCookie = (
 const agentRoomHandlers = (port: string) => [
   aiAgentsHandler(port, { withListCreate: true }),
   aiAgentGetByIdHandler(port),
+  // The page opens a room only after it has read that it is an agent's.
+  aiAgentRoomInfoHandler(port),
   ...aiChatStoreHandlers(port),
 ];
 

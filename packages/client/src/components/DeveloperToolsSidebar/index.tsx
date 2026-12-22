@@ -70,6 +70,7 @@ import { getCatalogIconUrlByType } from "@docspace/shared/utils/catalogIconHelpe
 import { canOpenDocsConnect } from "@docspace/shared/utils/devToolsAccess";
 
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
+import { Section } from "SRC_DIR/helpers/plugins/enums";
 
 type DeveloperToolsSidebarProps = {
   identityServerEnabled: boolean;
@@ -162,13 +163,21 @@ const DeveloperToolsSidebar = ({
       // linkData renders the item as a real router link, so right-click /
       // Ctrl-click / middle-click can open the section in a new tab.
       linkData: { path: item.path },
-      onClick: () => navigate(item.path),
+      // Drawn as a link the entry navigates by itself (`meta.isLink`).
+      onClick: (_entry: unknown, meta?: { isLink?: boolean }) => {
+        if (!meta?.isLink) navigate(item.path);
+      },
     }));
     return [{ id: "developer-tools", items }];
   }, [t, navigate, visibleItems]);
 
   return (
-    <AppsSidebar groups={groups} activeId={activeId} variant="secondary" />
+    <AppsSidebar
+      groups={groups}
+      activeId={activeId}
+      variant="secondary"
+      pluginSection={Section.DeveloperTools}
+    />
   );
 };
 

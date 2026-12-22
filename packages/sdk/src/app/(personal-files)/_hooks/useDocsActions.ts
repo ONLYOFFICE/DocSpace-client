@@ -82,9 +82,39 @@ const getDefaultFileName = (
 const DEFAULT_CHUNK_SIZE = 10 * 1024 * 1024;
 const DEFAULT_UPLOAD_THREADS = 3;
 
+export type TDocumentExtension = "docx" | "xlsx" | "pptx" | "pdf";
+
+const isDocumentType = (
+  type: CreateFileDialogType,
+): type is TDocumentExtension =>
+  type === "docx" || type === "xlsx" || type === "pptx" || type === "pdf";
+
+/** Files a private room creates, when it may create them. */
+export type TPrivateCreate = { canCreateFiles: boolean };
+
 type UseDocsActionsOptions = {
-  /** Replaces the default chunked upload (e.g., encrypted upload). */
-  uploadFilesToFolderOverride?: (files: FileList | File[]) => Promise<void>;
+  /**
+   * Replaces the default chunked upload (e.g., encrypted upload); gets the
+   * folder row the files were dropped on, if any.
+   */
+  uploadFilesToFolderOverride?: (
+    files: FileList | File[],
+    targetFolderId?: number | string,
+  ) => Promise<void>;
+  /**
+   * Creates documents in place of the editor's create route (private rooms
+   * create them encrypted); resolves to whether the file was created.
+   */
+  createFileOverride?: (
+    folderId: number | string,
+    title: string,
+    extension: TDocumentExtension,
+  ) => Promise<boolean>;
+  /**
+   * Set inside a private room: files are created only through
+   * createFileOverride, and only by a user with encryption keys.
+   */
+  privateCreate?: TPrivateCreate;
 };
 
 export default function useDocsActions(options?: UseDocsActionsOptions) {
@@ -112,14 +142,19 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     files: { file: File; uniqueId: string }[];
     conflictNames: string[];
     folderId: number | string;
+    isCopy: boolean;
   } | null>(null);
 
   const [dialogVisible, setDialogVisible] = useState(false);
   const [dialogType, setDialogType] = useState<CreateFileDialogType>("folder");
   const [isCreating, setIsCreating] = useState(false);
 
+  // Spec: private-rooms/sdk-surface, "No upload or creation without the create right"
+  const isPrivatePage = !!options?.privateCreate;
+
   const navigateToCreate = useCallback(
     (folderId: number | string, fileTitle: string) => {
+      if (isPrivatePage) return;
       if (sdkConfig?.events?.onEditorOpen) {
         setIsCreating(true);
         createFile(folderId, fileTitle)
@@ -146,7 +181,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         frameConfig: sdkConfig,
       });
     },
-    [openInSameTab, sdkConfig, router],
+    [isPrivatePage, openInSameTab, sdkConfig, router],
   );
 
   useEffect(() => {
@@ -166,14 +201,41 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     return navigationStore.currentFolderId;
   }, [navigationStore]);
 
+  const createFileOverride = options?.createFileOverride;
+  const privateCreate = options?.privateCreate;
+  // Spec: private-rooms/sdk-surface, "Create menu inside a private room"
+  const isFileCreationWithheld =
+    !!privateCreate && (!createFileOverride || !privateCreate.canCreateFiles);
+
+  const createDocument = useCallback(
+    async (
+      folderId: number | string,
+      title: string,
+      extension: TDocumentExtension,
+    ) => {
+      if (!createFileOverride) return;
+      setIsCreating(true);
+      try {
+        if (await createFileOverride(folderId, title, extension))
+          router.refresh();
+      } finally {
+        setIsCreating(false);
+      }
+    },
+    [createFileOverride, router],
+  );
+
   const openCreateDialog = useCallback(
     (type: CreateFileDialogType) => {
       const folderId = getFolderId();
       if (!folderId) return;
+      if (type !== "folder" && isFileCreationWithheld) return;
 
       if (filesSettings?.keepNewFileName) {
         const name = getDefaultFileName(type, t);
-        if (type === "folder") {
+        if (createFileOverride && isDocumentType(type)) {
+          void createDocument(folderId, name, type);
+        } else if (type === "folder") {
           setIsCreating(true);
           createFolder(folderId, name)
             .then(() => router.refresh())
@@ -192,7 +254,16 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       setDialogType(type);
       setDialogVisible(true);
     },
-    [getFolderId, t, filesSettings?.keepNewFileName, router, navigateToCreate],
+    [
+      getFolderId,
+      t,
+      filesSettings?.keepNewFileName,
+      router,
+      navigateToCreate,
+      createFileOverride,
+      createDocument,
+      isFileCreationWithheld,
+    ],
   );
 
   const closeCreateDialog = useCallback(() => {
@@ -203,6 +274,12 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     async (name: string) => {
       const folderId = getFolderId();
       if (!folderId) return;
+
+      if (createFileOverride && isDocumentType(dialogType)) {
+        setDialogVisible(false);
+        await createDocument(folderId, name, dialogType);
+        return;
+      }
 
       if (dialogType !== "folder") {
         setDialogVisible(false);
@@ -221,7 +298,14 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         setIsCreating(false);
       }
     },
-    [getFolderId, dialogType, router, navigateToCreate],
+    [
+      getFolderId,
+      dialogType,
+      router,
+      navigateToCreate,
+      createFileOverride,
+      createDocument,
+    ],
   );
 
   const doUpload = useCallback(
@@ -229,6 +313,8 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
       taggedFiles: { file: File; uniqueId: string }[],
       folderId: number | string,
       createNewIfExist: boolean,
+      // The files are decrypted copies leaving a private room, not an upload.
+      isCopy = false,
     ) => {
       const chunkSize = filesSettings?.chunkUploadSize ?? DEFAULT_CHUNK_SIZE;
       const maxThreads =
@@ -323,8 +409,11 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         const successCount = uploadStore.items.filter(
           (i) => i.status === "uploaded",
         ).length;
+        // Spec: private-rooms/sdk-surface, "SDK reports a copy of encrypted files as a copy"
         toastr.success(
-          t("Common:ItemsSuccessfullyUploaded", { count: successCount }),
+          isCopy
+            ? t("Common:FileCopiedCount", { count: successCount })
+            : t("Common:ItemsSuccessfullyUploaded", { count: successCount }),
         );
         router.refresh();
       }
@@ -333,7 +422,11 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
   );
 
   const defaultUploadFilesToFolder = useCallback(
-    async (files: FileList | File[], targetFolderId?: number | string) => {
+    async (
+      files: FileList | File[],
+      targetFolderId?: number | string,
+      isCopy = false,
+    ) => {
       const folderId = targetFolderId ?? getFolderId();
       if (!folderId) return;
 
@@ -360,6 +453,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
             files: taggedFiles,
             conflictNames,
             folderId,
+            isCopy,
           };
           setUploadConflictItems(
             conflictNames.map((name) => ({ title: name, isFile: true })),
@@ -371,7 +465,7 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
         // If conflict check fails, proceed with upload (createNewIfExist=true as safe default)
       }
 
-      await doUpload(taggedFiles, folderId, true);
+      await doUpload(taggedFiles, folderId, true, isCopy);
     },
     [getFolderId, doUpload],
   );
@@ -379,9 +473,15 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
   const uploadFilesToFolder = useCallback(
     (files: FileList | File[], targetFolderId?: number | string) =>
       options?.uploadFilesToFolderOverride
-        ? options.uploadFilesToFolderOverride(files)
-        : defaultUploadFilesToFolder(files, targetFolderId),
-    [options?.uploadFilesToFolderOverride, defaultUploadFilesToFolder],
+        ? options.uploadFilesToFolderOverride(files, targetFolderId)
+        : isPrivatePage
+          ? Promise.resolve()
+          : defaultUploadFilesToFolder(files, targetFolderId),
+    [
+      options?.uploadFilesToFolderOverride,
+      isPrivatePage,
+      defaultUploadFilesToFolder,
+    ],
   );
 
   const confirmUploadConflict = useCallback(
@@ -399,7 +499,12 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
 
       setUploadConflictItems([]);
       const createNewIfExist = resolveType === ConflictResolveType.Duplicate;
-      await doUpload(pending.files, pending.folderId, createNewIfExist);
+      await doUpload(
+        pending.files,
+        pending.folderId,
+        createNewIfExist,
+        pending.isCopy,
+      );
     },
     [doUpload],
   );
@@ -465,10 +570,12 @@ export default function useDocsActions(options?: UseDocsActionsOptions) {
     onUploadFiles,
     onUploadFolder,
     uploadFilesToFolder,
+    defaultUploadFilesToFolder,
     uploadConflictDialogVisible,
     uploadConflictItems,
     confirmUploadConflict,
     closeUploadConflictDialog,
+    privateCreate,
   };
 }
 

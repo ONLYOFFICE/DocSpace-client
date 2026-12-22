@@ -162,8 +162,8 @@ const Badges = ({
     lockedBy,
     locked,
     isFavorite,
-    isAIAgent,
     startFilling,
+    encrypted,
   } = item;
 
   const isTile = viewAs === "tile";
@@ -204,7 +204,6 @@ const Badges = ({
   const unpinIconProps = {
     "data-id": id,
     "data-action": "unpin",
-    "data-isaiagent": isAIAgent,
   };
 
   const commonBadgeProps = {
@@ -230,8 +229,15 @@ const Badges = ({
     "data-rootfolderid": rootFolderId,
     "data-new": newCount,
   };
+  // Spec: private-rooms/file-operations, "Version operations withheld"
+  const versionBadgeTitle = encrypted
+    ? undefined
+    : t("Common:ShowVersionHistory");
   const onShowVersionHistoryProp =
-    security && "ReadHistory" in security && security?.ReadHistory
+    !encrypted &&
+    security &&
+    "ReadHistory" in security &&
+    security?.ReadHistory
       ? { onClick: onShowVersionHistory }
       : {};
 
@@ -428,7 +434,9 @@ const Badges = ({
         </div>
       ) : null}
 
+      {/* Spec: private-rooms/file-operations, "Favorites, conversion and download-as withheld" */}
       {item.viewAccessibility?.MustConvert &&
+      !encrypted &&
       security &&
       "Convert" in security &&
       security?.Convert &&
@@ -460,7 +468,7 @@ const Badges = ({
             })}
             {...onShowVersionHistoryProp}
             isVersionBadge
-            title={t("Common:ShowVersionHistory")}
+            title={versionBadgeTitle}
           />
         </BadgeWrapper>
       ) : null}
@@ -523,7 +531,7 @@ const Badges = ({
               backgroundColor={
                 themeIsBase ? globalColors.gray : globalColors.grayDark
               }
-              label={t("Common:Preparing")}
+              label={t("Common:Indexing")}
               borderRadius="50px"
               color={globalColors.white}
               fontSize="9px"
@@ -547,10 +555,11 @@ const Badges = ({
       {!isTile && vectorizationStatus === VectorizationStatus.Failed ? (
         <FailedVectorizationBadge
           className={classNames(
-            styles.iconBadge,
-            "badge tablet-badge icons-group",
+            styles.versionBadge,
+            "badge-version badge-version-current tablet-badge icons-group",
           )}
-          size={tabletViewBadge ? "medium" : "small"}
+          label={t("Common:Error")}
+          themeIsBase={themeIsBase}
           onRetryVectorization={onRetryVectorization}
           withRetryVectorization={hasRetryVectorizationAccess}
         />

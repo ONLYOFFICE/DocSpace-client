@@ -45,7 +45,6 @@ import {
   quotaHandler,
   selfByTypeHandler,
   settingsHandler,
-  tariffHandler,
   TARIFF_DUE_DATE_EXPIRED,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
@@ -76,29 +75,40 @@ export const jsonResponse = (response: unknown) =>
     JSON.stringify({ response, count: 1, status: 0, statusCode: 200 }),
   );
 
-// The shared tariff handler only produces Paid or Delay.
-export const unpaidTariffHandler = () =>
-  http.get(apiUrl(PATH_TARIFF), () => {
-    const body = tariffSuccess(
-      false,
-      false,
-      false,
-      false,
-      TARIFF_DUE_DATE_EXPIRED,
-    );
-
-    return new Response(
-      JSON.stringify({
-        ...body,
-        response: { ...body.response, state: TariffState.NotPaid },
-      }),
-    );
-  });
-
 // An object balance marks the wallet as topped up before (wasFirstTopUp).
 export const balanceHandler = (amount = 50) =>
   http.get(apiUrl("portal/payment/customer/balance"), () =>
     jsonResponse({ subAccounts: [{ currency: "USD", amount }] }),
+  );
+
+export const OPEN_DEPOSITS_PATH = "portal/payment/deposit/open";
+
+type OpenDeposit = {
+  status: "Processing" | "ActionRequired";
+  amount: number;
+  currency?: string;
+  created?: string;
+};
+
+// Earlier top-ups the payment provider has not finished; none by default.
+export const openDepositsHandler = (deposits: OpenDeposit[] = []) =>
+  http.get(apiUrl(OPEN_DEPOSITS_PATH), () =>
+    jsonResponse({
+      status: deposits.some(({ status }) => status === "ActionRequired")
+        ? "ActionRequired"
+        : deposits.length
+          ? "Processing"
+          : "None",
+      deposits: deposits.map(({ currency = "USD", ...deposit }, index) => ({
+        id: `in_${index + 1}`,
+        currency,
+        chargedAmount: deposit.amount,
+        chargedCurrency: currency,
+        created: "2025-12-08T12:00:00Z",
+        url: "https://pay.example.com/i",
+        ...deposit,
+      })),
+    }),
   );
 
 export type UserKind = "owner" | "admin" | "roomAdmin" | "regular";
@@ -144,18 +154,27 @@ const customerInfoHandler = (
     }),
   );
 
-const tariffHandlerFor = (state: TariffKind) => {
-  if (state === "unpaid") return unpaidTariffHandler();
+const tariffStateHandler = (state: TariffKind, restricted?: boolean) =>
+  http.get(apiUrl(PATH_TARIFF), () => {
+    const body = tariffSuccess(
+      false,
+      state === "grace",
+      false,
+      false,
+      TARIFF_DUE_DATE_EXPIRED,
+    );
 
-  return tariffHandler(
-    TEST_PORT,
-    false,
-    state === "grace",
-    false,
-    false,
-    TARIFF_DUE_DATE_EXPIRED,
-  );
-};
+    return new Response(
+      JSON.stringify({
+        ...body,
+        response: {
+          ...body.response,
+          ...(state === "unpaid" ? { state: TariffState.NotPaid } : {}),
+          ...(restricted === undefined ? {} : { restricted }),
+        },
+      }),
+    );
+  });
 
 export const useSaasBilling = (
   mockRequest: WorkerFixture,
@@ -166,6 +185,8 @@ export const useSaasBilling = (
     plan = "business",
     card = "active",
     isDelayedPaymentMethod = false,
+    year = false,
+    restricted,
   }: {
     user?: UserKind;
     payer?: PayerKind;
@@ -174,6 +195,8 @@ export const useSaasBilling = (
     card?: CardKind;
     /** the deposit is accepted at once, the funds reach the wallet later */
     isDelayedPaymentMethod?: boolean;
+    year?: boolean;
+    restricted?: boolean;
   } = {},
 ) => {
   mockRequest.use(
@@ -187,11 +210,12 @@ export const useSaasBilling = (
     customerInfoHandler(payer, card, isDelayedPaymentMethod),
     paymentAccountHandler(TEST_PORT),
     paymentUrlHandler(TEST_PORT),
-    tariffHandlerFor(tariff),
+    tariffStateHandler(tariff, restricted),
     plan === "startup"
       ? freeQuotaHandler(TEST_PORT)
-      : quotaHandler(TEST_PORT, false, false, false, true),
+      : quotaHandler(TEST_PORT, false, false, false, true, year),
     balanceHandler(),
+    openDepositsHandler(),
   );
 };
 

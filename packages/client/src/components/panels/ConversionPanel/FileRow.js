@@ -112,8 +112,16 @@ const FileRow = observer(
       };
 
       onTextClick();
-      convertFileFromFiles(newItem);
-    }, [item, password, index, hasError, onTextClick, convertFileFromFiles]);
+      convertFileFromFiles(newItem, t);
+    }, [
+      item,
+      password,
+      index,
+      hasError,
+      onTextClick,
+      convertFileFromFiles,
+      t,
+    ]);
 
     const onKeyDown = useCallback(
       (e) => {

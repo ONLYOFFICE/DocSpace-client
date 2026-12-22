@@ -45,16 +45,19 @@ import React, {
 } from "react";
 import { useTranslation } from "react-i18next";
 
+import { getUserById } from "../../api/people";
 import {
   SecretStorage,
   registerUnlockHandler,
   unregisterUnlockHandler,
   registerAutoLockSuspender,
   unregisterAutoLockSuspender,
+  subscribeSlotCleared,
 } from "../../services/encryption/secret-storage";
 import {
   getAutoLockTimeoutSeconds,
   setAutoLockScope,
+  subscribeAutoLockChange,
 } from "../../services/encryption/auto-lock-preference";
 import {
   registerKeyMismatchHandler,
@@ -68,11 +71,19 @@ import {
   persistDeviceUnlock,
   restoreDeviceUnlock,
 } from "../../services/encryption/device-unlock-store";
+import { forgetKeyOnDevice } from "../../services/encryption/device-records";
+import {
+  broadcastLock,
+  subscribeLockBroadcast,
+} from "../../services/encryption/lock-broadcast";
 import {
   clearEncryptedFilenameCache,
   setFilenameCacheScope,
 } from "../../services/encryption/filename-cache";
 import { getEncryptionErrorMessage } from "../../services/encryption/error-i18n";
+import { onMemberKeyTrusted } from "../../services/private-room/member-key-verification";
+import { pendingAccessStore } from "../../services/private-room/pending-access";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type {
   IdentityKeyPair,
   SerializedIdentity,
@@ -83,6 +94,11 @@ export type EncryptionUserKeys = SerializedIdentity & { userId: string };
 export type EncryptionContextValue = {
   isUnlocked: boolean;
   hasConfiguredKey: boolean;
+  /**
+   * Whether the user's key list has been loaded, or failed to load; until
+   * then `hasConfiguredKey` being false says nothing.
+   */
+  keysLoaded: boolean;
   isUnlocking: boolean;
   unlockError: string | null;
   /**
@@ -93,6 +109,17 @@ export type EncryptionContextValue = {
   publicKey: string | null;
   unlock: (passphrase: string, rememberDevice?: boolean) => Promise<boolean>;
   lock: () => void;
+  /**
+   * Locks the identity after the user deleted a key or reset all keys, and
+   * removes what this device keeps of it: the records of the given public
+   * key, or every record of the user without one.
+   */
+  lockAfterKeyRemoval: (publicKey?: string) => Promise<void>;
+  /**
+   * Locks the identity after the user's envelope was sealed under a new
+   * passphrase; the device records, which hold the same key pair, stay.
+   */
+  lockAfterReseal: () => void;
   getIdentity: () => IdentityKeyPair | null;
   /** Prompts via the registered PassphraseDialog if cache is empty. */
   requireIdentity: () => Promise<IdentityKeyPair | null>;
@@ -104,8 +131,15 @@ export type EncryptionContextValue = {
 type EncryptionProviderProps = {
   children: ReactNode;
   userKeys: EncryptionUserKeys | null;
+  /** False while the wrapper is still loading the user's key list. */
+  keysLoaded?: boolean;
   PassphraseDialog?: React.ComponentType<PassphraseDialogProps>;
   KeyChangeDialog?: React.ComponentType<KeyChangeDialogModalProps>;
+  /**
+   * Called when another page of the user changed the key list: the wrapper
+   * treats its list as not known and reads it again.
+   */
+  onKeysChanged?: () => void;
 };
 
 export type PassphraseDialogProps = {
@@ -134,8 +168,10 @@ const EncryptionContext = createContext<EncryptionContextValue | null>(null);
 export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
   children,
   userKeys,
+  keysLoaded = true,
   PassphraseDialog,
   KeyChangeDialog,
+  onKeysChanged,
 }) => {
   const { t } = useTranslation("Common");
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -143,9 +179,17 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [showPassphraseDialog, setShowPassphraseDialog] = useState(false);
   const [autoLockSuspendCount, setAutoLockSuspendCount] = useState(0);
-  const pendingResolveRef = useRef<
-    ((kp: IdentityKeyPair | null) => void) | null
-  >(null);
+  // Every request waiting for the unlock dialog; the dialog's outcome
+  // settles all of them.
+  // Spec: private-rooms/key-management, "Concurrent requests for the key share one unlock dialog"
+  const pendingResolversRef = useRef<
+    Array<(kp: IdentityKeyPair | null) => void>
+  >([]);
+  const settlePending = useCallback((kp: IdentityKeyPair | null) => {
+    const waiting = pendingResolversRef.current;
+    pendingResolversRef.current = [];
+    for (const resolve of waiting) resolve(kp);
+  }, []);
 
   const suspendAutoLock = useCallback((): (() => void) => {
     setAutoLockSuspendCount((c) => c + 1);
@@ -159,9 +203,14 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
 
   const [keyChangeRequest, setKeyChangeRequest] =
     useState<KeyMismatchInfo | null>(null);
-  const keyChangeResolveRef = useRef<
-    ((d: KeyMismatchDecision) => void) | null
-  >(null);
+  // Queue of mismatch requests; the first entry is the one on screen.
+  // Spec: private-rooms/key-management, "Key-change dialog".
+  const keyChangeQueueRef = useRef<
+    Array<{
+      info: KeyMismatchInfo;
+      resolvers: Array<(d: KeyMismatchDecision) => void>;
+    }>
+  >([]);
 
   const hasConfiguredKey = !!userKeys?.publicKey && !!userKeys?.privateKeyEnc;
 
@@ -169,8 +218,7 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     if (!hasConfiguredKey || !userKeys?.userId) {
       setIsUnlocked(false);
       setShowPassphraseDialog(false);
-      pendingResolveRef.current?.(null);
-      pendingResolveRef.current = null;
+      settlePending(null);
       SecretStorage.lock();
       setFilenameCacheScope(null);
       setAutoLockScope(null);
@@ -179,7 +227,13 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     setIsUnlocked(SecretStorage.hasUnlocked(userKeys.userId));
     setFilenameCacheScope(userKeys.userId);
     setAutoLockScope(userKeys.userId);
-  }, [hasConfiguredKey, userKeys?.publicKey, userKeys?.userId]);
+    // Spec: key-management, "Auto-lock timeout presets"
+  }, [
+    hasConfiguredKey,
+    userKeys?.publicKey,
+    userKeys?.privateKeyEnc,
+    userKeys?.userId,
+  ]);
 
   useEffect(() => {
     const userId = userKeys?.userId;
@@ -198,6 +252,29 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
       cancelled = true;
     };
   }, [hasConfiguredKey, userKeys?.userId, userKeys?.publicKey]);
+
+  // A lock from another page of the user: this page's key and names go, the
+  // device records stay with the page that locked.
+  // Spec: private-rooms/key-management, "A lock reaches every tab of the user"
+  // Whatever empties the slot, its expiry and the modules that read it
+  // directly included, the page shows the key as locked.
+  // Spec: private-rooms/key-management, "The shown key state follows the key in memory"
+  useEffect(() => subscribeSlotCleared(() => setIsUnlocked(false)), []);
+
+  const onKeysChangedRef = useRef(onKeysChanged);
+  onKeysChangedRef.current = onKeysChanged;
+
+  useEffect(() => {
+    const userId = userKeys?.userId;
+    if (!userId) return undefined;
+    return subscribeLockBroadcast(userId, ({ keysChanged }) => {
+      SecretStorage.lock();
+      clearEncryptedFilenameCache();
+      setIsUnlocked(false);
+      // Spec: private-rooms/key-management, "Other tabs read the key list again after a key change"
+      if (keysChanged) onKeysChangedRef.current?.();
+    });
+  }, [userKeys?.userId]);
 
   useEffect(() => {
     if (!showPassphraseDialog) {
@@ -222,10 +299,17 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
           passphrase,
         );
         SecretStorage.cacheUnlocked(userKeys.userId, kp);
-        setIsUnlocked(true);
+        // The unlock is reported once the remembered record is written, so
+        // what reads the record on the unlock finds it.
+        // Spec: private-rooms/key-management, "Remember this device"
         if (rememberDevice) {
-          void persistDeviceUnlock(userKeys.userId, userKeys.publicKey, kp);
+          await persistDeviceUnlock(
+            userKeys.userId,
+            userKeys.publicKey,
+            kp,
+          ).catch(() => false);
         }
+        setIsUnlocked(true);
         return true;
       } catch (error) {
         setUnlockError(getEncryptionErrorMessage(t, error));
@@ -237,11 +321,42 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     [userKeys, t],
   );
 
+  // An explicit lock reaches the user's other pages; idle and expiry locks
+  // stay with their page.
+  // Spec: private-rooms/key-management, "A lock reaches every tab of the user"
   const lock = useCallback(() => {
-    if (userKeys?.userId) void forgetDeviceUnlock(userKeys.userId);
     SecretStorage.lock();
     clearEncryptedFilenameCache();
     setIsUnlocked(false);
+    if (userKeys?.userId) {
+      broadcastLock(userKeys.userId);
+      void forgetDeviceUnlock(userKeys.userId);
+    }
+  }, [userKeys?.userId]);
+
+  // Spec: private-rooms/key-management, "Removing the key removes what this device keeps of it"
+  const lockAfterKeyRemoval = useCallback(
+    async (removedPublicKey?: string) => {
+      SecretStorage.lock();
+      clearEncryptedFilenameCache();
+      setIsUnlocked(false);
+      if (userKeys?.userId) {
+        broadcastLock(userKeys.userId, { keysChanged: true });
+        await forgetKeyOnDevice(userKeys.userId, removedPublicKey);
+      }
+    },
+    [userKeys?.userId],
+  );
+
+  const lockAfterReseal = useCallback(() => {
+    SecretStorage.lock();
+    clearEncryptedFilenameCache();
+    setIsUnlocked(false);
+    if (userKeys?.userId) {
+      broadcastLock(userKeys.userId, { keysChanged: true });
+      // Spec: private-rooms/key-management, "Change passphrase"
+      void forgetDeviceUnlock(userKeys.userId);
+    }
   }, [userKeys?.userId]);
 
   const clearError = useCallback(() => {
@@ -282,7 +397,7 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
 
     setIsUnlocked(false);
     return new Promise<IdentityKeyPair | null>((resolve) => {
-      pendingResolveRef.current = resolve;
+      pendingResolversRef.current.push(resolve);
       setShowPassphraseDialog(true);
     });
   }, [hasConfiguredKey, PassphraseDialog, userKeys?.userId, userKeys?.publicKey]);
@@ -303,22 +418,12 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     };
   }, [suspendAutoLock]);
 
-  useEffect(() => {
-    if (typeof document === "undefined") return undefined;
-    if (autoLockSuspendCount > 0) return undefined;
-    const handler = () => {
-      if (getAutoLockTimeoutSeconds() <= 0) return;
-      if (document.visibilityState === "hidden") {
-        SecretStorage.lock();
-        clearEncryptedFilenameCache();
-        setIsUnlocked(false);
-      }
-    };
-    document.addEventListener("visibilitychange", handler);
-    return () => {
-      document.removeEventListener("visibilitychange", handler);
-    };
-  }, [autoLockSuspendCount]);
+  const [autoLockRevision, setAutoLockRevision] = useState(0);
+
+  useEffect(
+    () => subscribeAutoLockChange(() => setAutoLockRevision((r) => r + 1)),
+    [],
+  );
 
   useEffect(() => {
     if (!isUnlocked) return undefined;
@@ -349,18 +454,24 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
       "touchstart",
       "click",
     ];
+    // The capture phase hears a scroll of an inner list or panel, which does
+    // not bubble to the document.
+    // Spec: private-rooms/key-management, "Auto-lock timeout presets"
     for (const ev of events) {
-      document.addEventListener(ev, resetTimer, { passive: true });
+      document.addEventListener(ev, resetTimer, {
+        passive: true,
+        capture: true,
+      });
     }
     resetTimer();
 
     return () => {
       if (timerId !== null) clearTimeout(timerId);
       for (const ev of events) {
-        document.removeEventListener(ev, resetTimer);
+        document.removeEventListener(ev, resetTimer, { capture: true });
       }
     };
-  }, [isUnlocked, autoLockSuspendCount]);
+  }, [isUnlocked, autoLockSuspendCount, autoLockRevision]);
 
   const resolveKeyMismatch = useCallback(
     async (info: KeyMismatchInfo): Promise<KeyMismatchDecision> => {
@@ -372,13 +483,19 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
         }
         return "refuse";
       }
-      if (keyChangeResolveRef.current) {
-        keyChangeResolveRef.current("refuse");
-        keyChangeResolveRef.current = null;
-      }
       return new Promise<KeyMismatchDecision>((resolve) => {
-        keyChangeResolveRef.current = resolve;
-        setKeyChangeRequest(info);
+        const queue = keyChangeQueueRef.current;
+        const sameKey = queue.find(
+          (entry) =>
+            entry.info.userId === info.userId &&
+            entry.info.newKey === info.newKey,
+        );
+        if (sameKey) {
+          sameKey.resolvers.push(resolve);
+          return;
+        }
+        queue.push({ info, resolvers: [resolve] });
+        if (queue.length === 1) setKeyChangeRequest(info);
       });
     },
     [KeyChangeDialog],
@@ -391,37 +508,97 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     };
   }, [resolveKeyMismatch]);
 
-  const handleKeyChangeAccept = useCallback(() => {
-    keyChangeResolveRef.current?.("accept");
-    keyChangeResolveRef.current = null;
-    setKeyChangeRequest(null);
-  }, []);
+  // A request without the peer's name waits for it, so the dialog never names
+  // the peer by user id unless the lookup fails, as the skipped-member toast.
+  // Spec: private-rooms/key-management, "Key-change dialog"
+  useEffect(() => {
+    if (!keyChangeRequest || keyChangeRequest.displayName) return undefined;
+    const request = keyChangeRequest;
+    let cancelled = false;
+    // The server refuses another profile to some account types; that refusal
+    // is not the page losing access.
+    getUserById(request.userId, undefined, { skipForbidden: true })
+      .then((user) => user?.displayName)
+      .catch(() => undefined)
+      .then((name) => {
+        if (cancelled) return;
+        setKeyChangeRequest((current) =>
+          current === request
+            ? { ...request, displayName: name || request.userId }
+            : current,
+        );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [keyChangeRequest]);
 
-  const handleKeyChangeRefuse = useCallback(() => {
-    keyChangeResolveRef.current?.("refuse");
-    keyChangeResolveRef.current = null;
-    setKeyChangeRequest(null);
-  }, []);
+  // Spec: private-rooms/room-membership, "Trusting a changed key wraps what the member missed"
+  useEffect(
+    () =>
+      onMemberKeyTrusted((memberId, scopeUserId) => {
+        const identity = SecretStorage.getCached(scopeUserId);
+        if (!identity || pendingAccessStore.listForUser(memberId).length === 0)
+          return;
+        void Promise.all([
+          import("../../services/private-room/room-member-flows"),
+          getUserById(memberId)
+            .then((user) => user?.displayName)
+            .catch(() => undefined),
+        ])
+          .then(([{ rewrapPendingAccessOfMember }, displayName]) =>
+            rewrapPendingAccessOfMember({
+              t,
+              member: { id: memberId, displayName },
+              currentUserId: scopeUserId,
+              identity,
+            }),
+          )
+          .then((notices) => {
+            for (const { level, text } of notices) toastr[level](text);
+          });
+      }),
+    [t],
+  );
+
+  // An answer settles only the request it was given for, so a second click
+  // or a repeated key cannot answer the request shown after it.
+  // Spec: private-rooms/key-management, "Key-change dialog"
+  const settleKeyChange = useCallback(
+    (decision: KeyMismatchDecision, answered: KeyMismatchInfo) => {
+      const queue = keyChangeQueueRef.current;
+      const head = queue[0];
+      if (
+        !head ||
+        head.info.userId !== answered.userId ||
+        head.info.newKey !== answered.newKey
+      ) {
+        return;
+      }
+      queue.shift();
+      for (const resolve of head.resolvers) resolve(decision);
+      setKeyChangeRequest(queue[0]?.info ?? null);
+    },
+    [],
+  );
 
   const handlePassphraseSubmit = useCallback(
     async (passphrase: string, rememberDevice?: boolean): Promise<void> => {
       const success = await unlock(passphrase, rememberDevice);
       if (success && userKeys?.userId) {
         const kp = SecretStorage.getCached(userKeys.userId);
-        pendingResolveRef.current?.(kp);
-        pendingResolveRef.current = null;
+        settlePending(kp);
         setShowPassphraseDialog(false);
       }
     },
-    [unlock, userKeys?.userId],
+    [unlock, userKeys?.userId, settlePending],
   );
 
   const handlePassphraseCancel = useCallback(() => {
-    pendingResolveRef.current?.(null);
-    pendingResolveRef.current = null;
+    settlePending(null);
     setShowPassphraseDialog(false);
     setUnlockError(null);
-  }, []);
+  }, [settlePending]);
 
   const handlePassphraseUnlocked = useCallback(
     (kp: IdentityKeyPair) => {
@@ -430,11 +607,10 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
       }
       setIsUnlocked(true);
       setUnlockError(null);
-      pendingResolveRef.current?.(kp);
-      pendingResolveRef.current = null;
+      settlePending(kp);
       setShowPassphraseDialog(false);
     },
-    [userKeys?.userId],
+    [userKeys?.userId, settlePending],
   );
 
   const publicKey = userKeys?.publicKey ?? null;
@@ -443,11 +619,14 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     () => ({
       isUnlocked,
       hasConfiguredKey,
+      keysLoaded,
       isUnlocking,
       unlockError,
       publicKey,
       unlock,
       lock,
+      lockAfterKeyRemoval,
+      lockAfterReseal,
       getIdentity,
       requireIdentity,
       resolveKeyMismatch,
@@ -457,11 +636,14 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
     [
       isUnlocked,
       hasConfiguredKey,
+      keysLoaded,
       isUnlocking,
       unlockError,
       publicKey,
       unlock,
       lock,
+      lockAfterKeyRemoval,
+      lockAfterReseal,
       getIdentity,
       requireIdentity,
       resolveKeyMismatch,
@@ -483,8 +665,11 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
           onUnlocked={handlePassphraseUnlocked}
         />
       )}
-      {KeyChangeDialog && keyChangeRequest && (
+      {KeyChangeDialog && keyChangeRequest?.displayName && (
         <KeyChangeDialog
+          // A new instance per request takes the focus and shows its own
+          // fingerprints.
+          key={`${keyChangeRequest.userId}:${keyChangeRequest.newKey}`}
           visible
           userId={keyChangeRequest.userId}
           displayName={keyChangeRequest.displayName}
@@ -492,8 +677,8 @@ export const EncryptionProvider: React.FC<EncryptionProviderProps> = ({
           newPublicKey={keyChangeRequest.newKey}
           knownFirstSeenAt={keyChangeRequest.knownFirstSeenAt}
           knownLastSeenAt={keyChangeRequest.knownLastSeenAt}
-          onAccept={handleKeyChangeAccept}
-          onRefuse={handleKeyChangeRefuse}
+          onAccept={() => settleKeyChange("accept", keyChangeRequest)}
+          onRefuse={() => settleKeyChange("refuse", keyChangeRequest)}
         />
       )}
     </EncryptionContext.Provider>

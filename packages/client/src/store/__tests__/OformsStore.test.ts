@@ -14,6 +14,15 @@ vi.mock("@docspace/shared/api/oforms", async (io) => ({
   ...api,
 }));
 
+const filesApi = vi.hoisted(() => ({
+  getTemplateGalleryAvailable: vi.fn(),
+}));
+
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  ...filesApi,
+}));
+
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), warning: vi.fn() },
 }));
@@ -119,6 +128,230 @@ beforeEach(() => {
   api.getOforms.mockResolvedValue(list([]));
   api.getOformPurposes.mockResolvedValue(purposes);
   api.getOformLocales.mockResolvedValue(["en", "de", "fr"]);
+  filesApi.getTemplateGalleryAvailable.mockResolvedValue(true);
+});
+
+describe("OformsStore gallery availability", () => {
+  it("shows the gallery as unavailable without asking the CMS when the server cannot reach it", async () => {
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.oformsLoadError).toBe(true);
+    expect(api.getOformLocales).not.toHaveBeenCalled();
+    expect(api.getOforms).not.toHaveBeenCalled();
+    expect(api.getOformPurposes).not.toHaveBeenCalled();
+  });
+
+  it("loads the gallery when the server reaches it", async () => {
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.oformsLoadError).toBe(false);
+    expect(api.getOforms).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a tab switched during the check from asking the CMS after a refusal", async () => {
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = createStore();
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(false);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(store.oformsLoadError).toBe(true);
+    expect(api.getOforms).not.toHaveBeenCalled();
+    expect(api.getOformPurposes).not.toHaveBeenCalled();
+    expect(api.getOformLocales).not.toHaveBeenCalled();
+  });
+
+  it("shows the refusal, not a network error of an earlier opening", async () => {
+    const store = createStore();
+    api.getOforms.mockRejectedValueOnce(
+      Object.assign(new Error("Network Error"), { code: "ERR_NETWORK" }),
+    );
+    await store.initTemplateGallery();
+    expect(store.oformsNetworkError).toBe(true);
+
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    await store.initTemplateGallery();
+
+    expect(store.oformsNetworkError).toBe(false);
+    expect(store.oformsLoadError).toBe(true);
+  });
+
+  it("clears the error of an earlier opening while the new one is checked", async () => {
+    filesApi.getTemplateGalleryAvailable.mockResolvedValueOnce(false);
+    const store = createStore();
+    await store.initTemplateGallery();
+    expect(store.oformsLoadError).toBe(true);
+
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(check.promise);
+    const opening = store.initTemplateGallery();
+
+    expect(store.oformsLoadError).toBe(false);
+    expect(store.oformsNetworkError).toBe(false);
+
+    check.resolve(true);
+    await opening;
+    expect(store.oformsLoadError).toBe(false);
+  });
+
+  it("drops a CMS answer of an earlier opening after the gallery was opened again and refused", async () => {
+    const oldList = deferred<TOformsList>();
+    api.getOforms.mockReturnValueOnce(oldList.promise);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await vi.waitFor(() => expect(api.getOforms).toHaveBeenCalledTimes(1));
+
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(false);
+    await store.initTemplateGallery();
+
+    oldList.resolve(list([1]));
+    await firstOpening;
+
+    expect(store.oformsLoadError).toBe(true);
+  });
+
+  it("drops a refusal of an earlier opening after the gallery loaded again", async () => {
+    const firstCheck = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(
+      firstCheck.promise,
+    );
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await store.initTemplateGallery();
+
+    firstCheck.resolve(false);
+    await firstOpening;
+
+    expect(store.oformsLoadError).toBe(false);
+  });
+
+  it("keeps the list of a tab picked while the check is pending", async () => {
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = createStore();
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(true);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(api.getOforms).toHaveBeenCalledTimes(1);
+    expect(api.getOforms.mock.calls[0][1].extension).toBe("xlsx");
+  });
+
+  it("keeps a tab picked in an earlier opening from asking the CMS", async () => {
+    const firstCheck = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable
+      .mockReturnValueOnce(firstCheck.promise)
+      .mockResolvedValueOnce(false);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    store.setTemplateGalleryVisible(false);
+    await store.initTemplateGallery();
+
+    firstCheck.resolve(true);
+    await Promise.all([firstOpening, tabSwitch]);
+
+    expect(store.oformsLoadError).toBe(true);
+    expect(api.getOforms).not.toHaveBeenCalled();
+    expect(api.getOformPurposes).not.toHaveBeenCalled();
+  });
+
+  it("loads a tab picked during the check in the language the check settles on", async () => {
+    api.getOformLocales.mockResolvedValue(["en", "ru"]);
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValue(check.promise);
+    const store = new OformsStore(
+      settingsStore,
+      { user: { cultureName: "ru" } } as unknown as UserStore,
+      { isFormRoomRoot: false },
+    );
+
+    const opening = store.initTemplateGallery();
+    const tabSwitch = store.resetFilters(".xlsx");
+    check.resolve(true);
+    await Promise.all([opening, tabSwitch]);
+
+    expect(api.getOforms).toHaveBeenCalledTimes(1);
+    expect(api.getOforms.mock.calls[0][1].locale).toBe("ru");
+  });
+
+  it("does not write a list of an earlier opening while the next one is checked", async () => {
+    const oldList = deferred<TOformsList>();
+    api.getOforms.mockReturnValueOnce(oldList.promise);
+    const store = createStore();
+
+    const firstOpening = store.initTemplateGallery();
+    await vi.waitFor(() => expect(api.getOforms).toHaveBeenCalledTimes(1));
+    store.setTemplateGalleryVisible(false);
+
+    const check = deferred<boolean>();
+    filesApi.getTemplateGalleryAvailable.mockReturnValueOnce(check.promise);
+    const secondOpening = store.initTemplateGallery();
+
+    oldList.resolve(list([1]));
+    await firstOpening;
+
+    expect(store.oformFiles).toBeNull();
+
+    api.getOforms.mockResolvedValueOnce(list([2]));
+    check.resolve(true);
+    await secondOpening;
+
+    expect(store.oformFiles?.map(({ id }) => id)).toEqual([2]);
+  });
+
+  it("drops a next page of an earlier opening", async () => {
+    api.getOforms.mockResolvedValueOnce(list([1], 2));
+    const store = createStore();
+    await store.initTemplateGallery();
+
+    const nextPage = deferred<TOformsList>();
+    api.getOforms.mockReturnValueOnce(nextPage.promise);
+    const more = store.fetchMoreOforms();
+    await vi.waitFor(() => expect(api.getOforms).toHaveBeenCalledTimes(2));
+    store.setTemplateGalleryVisible(false);
+
+    nextPage.resolve(list([2], 2));
+    await more;
+
+    expect(store.oformFiles?.map(({ id }) => id)).toEqual([1]);
+    expect(store.oformsFilter.total).toBe(2);
+  });
+
+  it("loads the gallery when the check settles with no answer", async () => {
+    // The API client settles a 401 on its way to the login page with nothing
+    filesApi.getTemplateGalleryAvailable.mockResolvedValue(undefined);
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.oformsLoadError).toBe(false);
+    expect(api.getOforms).toHaveBeenCalledTimes(1);
+  });
+
+  it("loads the gallery as before when the check itself fails", async () => {
+    // A server without the check answers 404
+    filesApi.getTemplateGalleryAvailable.mockRejectedValue(new Error("404"));
+    const store = createStore();
+
+    await store.initTemplateGallery();
+
+    expect(store.oformsLoadError).toBe(false);
+    expect(api.getOforms).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("OformsStore.oformsApiRoot", () => {

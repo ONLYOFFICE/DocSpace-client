@@ -1,0 +1,29 @@
+{
+  "key_path": "KeySetupPassphraseWarningTitle",
+  "content": "Save it somewhere safe",
+  "content_en_sha1_hash": "09892a00fc14ff28949de3f20768520938847d68",
+  "created_at": "2026-12-02T10:00:30.512Z",
+  "updated_at": "2026-12-02T16:00:46.286Z",
+  "comment": {
+    "text": "Bold title of the yellow warning block on step 1 of the key setup dialog, above the passphrase field. It refers to the passphrase the user is about to create. Short imperative, no period.",
+    "is_auto": true,
+    "updated_at": "2026-12-02T10:04:14.108Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/dialogs/key-generation/KeySetupDialog.tsx",
+      "line_number": 268,
+      "context": "<>\n <Text className={styles.description}>\n {t(\"Common:CreatePassphraseHint\")}\n </Text>\n <KeyWarningBar\n title={t(\"Common:KeySetupPassphraseWarningTitle\")}\n text={t(\"Common:KeySetupPassphraseWarningText\")}\n dataTestId=\"key_setup_passphrase_warning\"\n />\n </>\n ) : null}",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

@@ -72,8 +72,9 @@ const getTags = (
   if (standalone && tenantCustomQuota < usedPortalSpace)
     commonSize = usedPortalSpace;
 
-  const items = Object.values(catalogs).map(({ usedSpace, title }, i) => ({
-    name: title,
+  // The server titles the AI section "AI agents"; the client calls it AI Chat.
+  const items = Object.entries(catalogs).map(([key, { usedSpace, title }], i) => ({
+    name: key === "aiAgentsUsedSpace" ? t("Common:AIChat") : title,
     color: colors[i],
     share: calculateSize(usedSpace, commonSize),
     size: getConvertedSize(t, usedSpace),

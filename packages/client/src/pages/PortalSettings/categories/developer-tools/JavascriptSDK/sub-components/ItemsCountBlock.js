@@ -65,7 +65,6 @@ export const ItemsCountBlock = ({ t, count, setConfig }) => {
 			<LabelGroup>
 				<Label className="label" text={t("ItemsCount")} />
 				<HelpButton
-					offsetRight={0}
 					size={12}
 					tooltipContent={
 						<Text fontSize="12px">{t("ItemsCountDescription")}</Text>
@@ -79,7 +78,6 @@ export const ItemsCountBlock = ({ t, count, setConfig }) => {
 				onChange={onChangeCount}
 				placeholder={t("EnterCount")}
 				value={value}
-				tabIndex={6}
 				testId="items_count_input"
 			/>
 		</ControlsGroup>

@@ -46,7 +46,7 @@ import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 
 import { isMobile } from "@docspace/shared/utils";
 
-import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table";
+import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table-group-menu";
 import { DropDownItem } from "@docspace/shared/components/drop-down-item";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -130,7 +130,7 @@ const HistoryHeader = (props) => {
       const timeout = setTimeout(() => {
         setIsPendingVisible(true);
       }, 300);
-      await retryWebhooks(checkedEventIds);
+      const requeued = await retryWebhooks(checkedEventIds);
       await emptyCheckedIds();
       clearTimeout(timeout);
       setRetryPendingFalse();
@@ -140,7 +140,7 @@ const HistoryHeader = (props) => {
         configId: id,
       });
       toastr.success(
-        `${t("WebhookRedilivered")}: ${checkedEventIds.length}`,
+        `${t("WebhookRedilivered")}: ${Array.isArray(requeued) ? requeued.length : 0}`,
         <b>{t("Common:Done")}</b>,
       );
     } catch (error) {

@@ -241,6 +241,62 @@ export const useFeedTranslation = (
           />
         );
       }
+      case FeedActionKeys.SkillSetCreated: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistorySkillSetCreated"
+            values={{ roomTitle: title }}
+            components={{ 1: <HistoryText key="1" title={title ?? ""} /> }}
+          />
+        );
+      }
+      case FeedActionKeys.SkillSetRenamed: {
+        const oldTitle = (feed.data as TFeedData).oldTitle;
+        const newTitle = (feed.data as TFeedData).newTitle;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="SkillSetRenamed"
+            values={{ oldRoomTitle: oldTitle, roomTitle: newTitle }}
+            components={{
+              1: <HistoryText key="1" title={oldTitle ?? ""} />,
+              2: <HistoryText key="2" title={newTitle ?? ""} />,
+            }}
+          />
+        );
+      }
+      case FeedActionKeys.KnowledgeBaseCreated: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistoryKnowledgeBaseCreated"
+            values={{ roomTitle: title }}
+            components={{ 1: <HistoryText key="1" title={title ?? ""} /> }}
+          />
+        );
+      }
+      case FeedActionKeys.KnowledgeBaseRenamed: {
+        const oldTitle = (feed.data as TFeedData).oldTitle;
+        const newTitle = (feed.data as TFeedData).newTitle;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="KnowledgeBaseRenamed"
+            values={{ oldRoomTitle: oldTitle, roomTitle: newTitle }}
+            components={{
+              1: <HistoryText key="1" title={oldTitle ?? ""} />,
+              2: <HistoryText key="2" title={newTitle ?? ""} />,
+            }}
+          />
+        );
+      }
       case FeedActionKeys.RoomCopied: {
         const title = (feed.data as TFeedData).title;
         return (
@@ -248,6 +304,30 @@ export const useFeedTranslation = (
             t={t as TFunction}
             ns="Common"
             i18nKey="HistoryRoomCopied"
+            values={{ roomTitle: title }}
+            components={{ 1: <strong key="1" title={title} /> }}
+          />
+        );
+      }
+      case FeedActionKeys.SkillSetCopied: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistorySkillSetCopied"
+            values={{ roomTitle: title }}
+            components={{ 1: <strong key="1" title={title} /> }}
+          />
+        );
+      }
+      case FeedActionKeys.KnowledgeBaseCopied: {
+        const title = (feed.data as TFeedData).title;
+        return (
+          <Trans
+            t={t as TFunction}
+            ns="Common"
+            i18nKey="HistoryKnowledgeBaseCopied"
             values={{ roomTitle: title }}
             components={{ 1: <strong key="1" title={title} /> }}
           />

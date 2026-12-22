@@ -39,6 +39,7 @@ import React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 import { RootTooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
+import ForeignTextGuard from "@docspace/shared/components/foreign-text-guard";
 import { TFirebaseSettings } from "@docspace/shared/api/settings/types";
 import FirebaseHelper from "@docspace/shared/utils/firebase";
 import { TUser } from "@docspace/shared/api/people/types";
@@ -49,12 +50,25 @@ import type {
 } from "@onlyoffice/apps-ui-kit/providers/translation";
 import { ThemeProvider } from "@onlyoffice/apps-ui-kit/providers/theme";
 import type { TThemeProvider } from "@onlyoffice/apps-ui-kit/providers/theme";
+import { ThemeKeys } from "@onlyoffice/apps-ui-kit/enums";
 
 import { TDataContext } from "@/types";
+
+import { installLatinDigits } from "@docspace/shared/utils/latin-digits";
 
 import pkgFile from "../../package.json";
 
 import ErrorBoundaryWrapper from "./ErrorBoundary";
+
+installLatinDigits();
+
+const getDesktopTheme = () => {
+  const type = window.RendererProcessVariable?.theme?.type;
+
+  if (!type) return undefined;
+
+  return type === "dark" ? ThemeKeys.DarkStr : ThemeKeys.BaseStr;
+};
 
 export const Providers = ({
   children,
@@ -76,13 +90,26 @@ export const Providers = ({
   );
   const searchParams = useSearchParams();
   const confirmType = searchParams?.get("type");
+  const pathName = usePathname();
 
   let shouldRedirect = true;
-  if (redirectURL === "/unavailable" && confirmType === "PortalContinue") {
+  // The links that bring a deactivated or a blocked portal back must open
+  // their confirmation page, or the invalid link page they end on, instead of
+  // the unavailable one.
+  if (
+    redirectURL === "/unavailable" &&
+    (confirmType === "PortalContinue" ||
+      confirmType === "PortalUnblock" ||
+      pathName === "/error/link-invalid")
+  ) {
     shouldRedirect = false;
   }
 
-  const pathName = usePathname();
+  const [desktopTheme, setDesktopTheme] = React.useState<ThemeKeys>();
+
+  React.useEffect(() => {
+    setDesktopTheme(getDesktopTheme());
+  }, []);
 
   React.useEffect(() => {
     if (
@@ -119,7 +146,11 @@ export const Providers = ({
       translations={translations}
     >
       <ThemeProvider
-        initialTheme={user?.theme as TThemeProvider["initialTheme"]}
+        initialTheme={
+          user?.theme
+            ? (user.theme as TThemeProvider["initialTheme"])
+            : desktopTheme
+        }
         systemTheme={value.systemTheme as TThemeProvider["systemTheme"]}
         colorTheme={value.colorTheme as TThemeProvider["colorTheme"]}
         locale={locale}
@@ -130,6 +161,7 @@ export const Providers = ({
           firebaseHelper={firebaseHelper}
         >
           <RootTooltip />
+          <ForeignTextGuard />
           {shouldRedirect && redirectURL && pathName !== redirectURL
             ? null
             : children}

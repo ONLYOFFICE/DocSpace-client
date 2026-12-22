@@ -43,13 +43,19 @@ import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 
 import PrivateRoute from "SRC_DIR/components/PrivateRouteWrapper";
 import ErrorBoundary from "SRC_DIR/components/ErrorBoundaryWrapper";
-import SectionWrapper from "SRC_DIR/components/Section";
+import { isPluginSdkPath } from "SRC_DIR/helpers/plugins/utils";
+import { isPluginSectionPath } from "SRC_DIR/helpers/plugins/navigation";
+import { usePluginFloatingButton } from "SRC_DIR/components/Section/usePluginFloatingButton";
+import ChatSection from "SRC_DIR/pages/PortalSettings/Layout/Section/ChatSection";
+
+import usePluginAiChat from "./PluginSDK/hooks/usePluginAiChat";
+import { SectionDropContext, type TSectionDrop } from "./useSectionDrop";
 
 import DeveloperToolsHeader from "./DeveloperToolsHeader";
 import HistoryHeader from "./Webhooks/WebhookHistory/sub-components/HistoryHeader";
 import DetailsNavigationHeader from "./Webhooks/WebhookEventDetails/sub-components/DetailsNavigationHeader";
 import OAuthSectionHeader from "./OAuth/OAuthSectionHeader";
-import useDeveloperTools from "./useDeveloperTools";
+import useDeveloperTools, { getDeveloperToolsSection } from "./useDeveloperTools";
 import { createDefaultHookSettingsProps } from "../../utils/createDefaultHookSettingsProps";
 
 interface WrapperProps {
@@ -58,15 +64,13 @@ interface WrapperProps {
   oauthStore?: TStore["oauthStore"];
 }
 
-const getSection = (pathname: string) => {
-  const match = pathname.match(/\/developer-tools\/([^/]+)/);
-  return match ? match[1] : "";
-};
-
 const DeveloperToolsWrapperComponent = observer(
   ({ settingsStore, webhooksStore, oauthStore }: WrapperProps) => {
     const location = useLocation();
     const [isLoading, setIsLoading] = useState(true);
+    const [sectionDrop, setSectionDrop] = useState<TSectionDrop | null>(null);
+    const isPluginAiChat = usePluginAiChat();
+    const pluginFloatingButtonProps = usePluginFloatingButton();
     const prevSectionRef = useRef<string>("");
 
     const defaultProps = createDefaultHookSettingsProps({
@@ -80,7 +84,7 @@ const DeveloperToolsWrapperComponent = observer(
     );
 
     useEffect(() => {
-      const currentSection = getSection(location.pathname);
+      const currentSection = getDeveloperToolsSection(location.pathname);
       const previousSection = prevSectionRef.current;
 
       prevSectionRef.current = currentSection;
@@ -131,29 +135,37 @@ const DeveloperToolsWrapperComponent = observer(
       <PrivateRoute>
         {/* @ts-expect-error ErrorBoundary props are injected from MobX stores */}
         <ErrorBoundary>
-          <SectionWrapper
-            withBodyScroll
-            viewAs="settings"
-            settingsStudio
-          >
-            <Section.SectionHeader>
-              {isWebhookHistory ? (
-                <HistoryHeader />
-              ) : isWebhookDetails ? (
-                <DetailsNavigationHeader />
-              ) : isOAuthForm ? (
-                <OAuthSectionHeader isEdit={isOAuthEdit} />
-              ) : (
-                <DeveloperToolsHeader />
-              )}
-            </Section.SectionHeader>
+          <SectionDropContext.Provider value={setSectionDrop}>
+            <ChatSection
+              withBodyScroll
+              viewAs="settings"
+              settingsStudio
+              withChat={isPluginAiChat && isPluginSdkPath(location.pathname)}
+              onDrop={sectionDrop?.onDrop}
+              dropPreviewLabel={sectionDrop?.label}
+              {...pluginFloatingButtonProps}
+            >
+              {!isPluginSectionPath(currentPath) ? (
+                <Section.SectionHeader>
+                  {isWebhookHistory ? (
+                    <HistoryHeader />
+                  ) : isWebhookDetails ? (
+                    <DetailsNavigationHeader />
+                  ) : isOAuthForm ? (
+                    <OAuthSectionHeader isEdit={isOAuthEdit} />
+                  ) : (
+                    <DeveloperToolsHeader />
+                  )}
+                </Section.SectionHeader>
+              ) : null}
 
-            <Section.SectionBody>
-              <LoaderWrapper isLoading={isLoading}>
-                <Outlet />
-              </LoaderWrapper>
-            </Section.SectionBody>
-          </SectionWrapper>
+              <Section.SectionBody>
+                <LoaderWrapper isLoading={isLoading}>
+                  <Outlet />
+                </LoaderWrapper>
+              </Section.SectionBody>
+            </ChatSection>
+          </SectionDropContext.Provider>
         </ErrorBoundary>
       </PrivateRoute>
     );

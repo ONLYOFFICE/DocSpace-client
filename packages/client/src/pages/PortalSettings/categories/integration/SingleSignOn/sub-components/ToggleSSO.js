@@ -33,20 +33,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React from "react";
+import React, { useId } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
-import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
-import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
+import PaidBadge from "SRC_DIR/components/PaidBadge";
 import classnames from "classnames";
 import styles from "./ToggleSSO.module.scss";
+import { ControlCaption } from "@docspace/shared/components/control-caption";
 
 const ToggleSSO = ({ enableSso, ssoToggle, isSSOAvailable }) => {
   const { t } = useTranslation("SingleSignOn");
-  const { isBase } = useTheme();
+  const inputId = useId();
 
   const onChangeToggle = React.useCallback(() => {
     ssoToggle(t);
@@ -59,30 +58,26 @@ const ToggleSSO = ({ enableSso, ssoToggle, isSSOAvailable }) => {
         isChecked={enableSso}
         onChange={onChangeToggle}
         isDisabled={!isSSOAvailable}
+        inputId={inputId}
         dataTestId="enable_sso_toggle_button"
       />
 
       <div className="toggle-caption">
         <div className="toggle-caption_title">
-          <Text
-            fontWeight={600}
-            lineHeight="20px"
-            noSelect
-            className="settings_unavailable"
-          >
-            {t("TurnOnSSO")}
-          </Text>
+          <ControlCaption htmlFor={inputId} isDisabled={!isSSOAvailable}>
+            <Text
+              fontWeight={600}
+              lineHeight="20px"
+              noSelect
+              className="settings_unavailable"
+            >
+              {t("TurnOnSSO")}
+            </Text>
+          </ControlCaption>
           {!isSSOAvailable ? (
-            <Badge
-              backgroundColor={
-                isBase
-                  ? globalColors.favoritesStatus
-                  : globalColors.favoriteStatusDark
-              }
-              label={t("Common:Paid")}
+            <PaidBadge
               fontWeight="700"
               className="toggle-caption_title_badge"
-              isPaidBadge
             />
           ) : null}
         </div>

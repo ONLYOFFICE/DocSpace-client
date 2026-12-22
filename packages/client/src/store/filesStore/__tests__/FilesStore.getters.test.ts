@@ -34,7 +34,18 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { FileStatus, FolderType } from "@docspace/shared/enums";
+import { runInAction } from "mobx";
+import RoomsFilter from "@docspace/shared/api/rooms/filter";
+import {
+  FileStatus,
+  FolderType,
+  RoomSearchArea,
+  RoomsType,
+} from "@docspace/shared/enums";
+
+import type { TFileViewAccessibility } from "@docspace/shared/api/files/types";
+
+import { CONVERT_SIZE_LIMIT_BYTES } from "SRC_DIR/helpers/convertSizeLimit";
 
 import { createTestFilesStore } from "./testHarness";
 import type { TItem } from "../types";
@@ -83,6 +94,54 @@ describe("FilesStore.isFiltered — characterization", () => {
   });
 });
 
+describe("FilesStore.isFiltered — AI Workspace list type", () => {
+  const aiStore = (search?: string) => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isAiSectionFolder: true },
+    });
+    const filter = search
+      ? RoomsFilter.getFilter({ search } as Location)!
+      : RoomsFilter.getDefault(undefined, RoomSearchArea.AiHub);
+    runInAction(() => {
+      store.roomsFilter = filter;
+    });
+    return store;
+  };
+
+  it("the agents list with its preset type is not filtered", () => {
+    expect(aiStore().isFiltered).toBeFalsy();
+  });
+
+  it("the Skills and Knowledge lists are not filtered by their type", () => {
+    expect(
+      aiStore(`?searchArea=AiHub&type=${RoomsType.InstructionsRoom}`).isFiltered,
+    ).toBeFalsy();
+    expect(
+      aiStore(`?searchArea=AiHub&type=${RoomsType.KnowledgeRoom}`).isFiltered,
+    ).toBeFalsy();
+  });
+
+  it("a search in the list still counts as a filter", () => {
+    const store = aiStore();
+    runInAction(() => {
+      store.roomsFilter.filterValue = "plan";
+    });
+    expect(store.isFiltered).toBeTruthy();
+  });
+
+  it("a room type still filters the Rooms list", () => {
+    const store = createTestFilesStore({
+      treeFoldersStore: { isRoomsFolder: true },
+    });
+    const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.Active);
+    filter.type = String(RoomsType.CustomRoom);
+    runInAction(() => {
+      store.roomsFilter = filter;
+    });
+    expect(store.isFiltered).toBeTruthy();
+  });
+});
+
 describe("FilesStore.getFilesCount — regression", () => {
   // Regression for the fixed string-coercion bug: the count must add
   // this.folders.length (a number), not the folders array.
@@ -112,5 +171,49 @@ describe("FilesStore.getFilesCount — regression", () => {
     store.folders = [];
     // filesCount(3) + folders.length(0) > 0 → folders.length (0)
     expect(store.getFilesCount()).toBe(0);
+  });
+});
+
+describe("FilesStore.sortedFiles - convert size limit", () => {
+  const convertible: TFileViewAccessibility = {
+    CanConvert: true,
+    CoAuhtoring: false,
+    ImageView: false,
+    MediaView: false,
+    MustConvert: false,
+    WebComment: false,
+    WebCustomFilterEditing: false,
+    WebEdit: false,
+    WebRestrictedEditing: false,
+    WebReview: false,
+    WebView: true,
+  };
+
+  const docx = (id: number, pureContentLength: number): TItem => ({
+    id,
+    fileExst: ".docx",
+    pureContentLength,
+    viewAccessibility: convertible,
+  });
+
+  it("offers no conversion formats for a file over the limit", () => {
+    const store = createTestFilesStore({
+      filesSettingsStore: {
+        isDiagram: () => false,
+        isDocument: (ext: string) => ext === ".docx",
+        isMasterFormExtension: () => false,
+        isPresentation: () => false,
+        isSpreadsheet: () => false,
+      },
+    });
+    store.setSelection([
+      docx(1, 1024 * 1024),
+      docx(2, CONVERT_SIZE_LIMIT_BYTES + 1),
+    ]);
+
+    const { documents, other } = store.sortedFiles;
+
+    expect(documents.map((item) => item.id)).toEqual([1]);
+    expect(other.map((item) => item.id)).toEqual([2]);
   });
 });

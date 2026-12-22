@@ -143,7 +143,6 @@ describe("PluginStore module plugin load failure", () => {
       loadError: thrown(SHIM_ERROR),
       scopes: [PluginScopes.Settings, PluginScopes.ArticleNavigation],
     });
-    expect(store.isEmptyList).toBe(false);
   });
 
   it("keeps a plugin whose bundle is missing on the server in the list", async () => {
@@ -365,7 +364,6 @@ describe("PluginStore module plugin load failure", () => {
     await store.uninstallPlugin(PLUGIN, ((key: string) => key) as TTranslation);
 
     expect(store.plugins).toHaveLength(0);
-    expect(store.isEmptyList).toBe(true);
   });
 });
 
@@ -579,7 +577,6 @@ describe("PluginStore legacy plugin load failure", () => {
     });
     expect(store.plugins[0].loadError).toBeUndefined();
     expect(store.plugins[0].initError).toEqual(thrown("locale bundle missing"));
-    expect(store.isEmptyList).toBe(false);
   });
 
   it("reports an initialization failure without losing the upload result", async () => {
@@ -604,7 +601,6 @@ describe("PluginStore legacy plugin load failure", () => {
 
     expect(result).toMatchObject({
       isPluginCompatible: false,
-      isPluginInCache: false,
       loadError: undefined,
       initError: thrown("locale bundle missing"),
     });

@@ -35,14 +35,13 @@
 
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
+import uniqueid from "lodash/uniqueId";
 
 import api from "@docspace/shared/api";
-import { getGroupById } from "@docspace/shared/api/groups";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
   FolderType,
   RoomSecurityError,
-  RoomsType,
   ShareAccessRights,
 } from "@docspace/shared/enums";
 import { User as ShareUser } from "@docspace/shared/components/share/sub-components/User";
@@ -51,9 +50,13 @@ import type { TOption } from "@onlyoffice/apps-ui-kit/components/combobox";
 import type { TGroup } from "@docspace/shared/api/groups/types";
 
 import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
-import { filterNotReadOnlyOptions } from "@docspace/shared/utils/filterNotReadOnlyOptions";
 
-import { revokeMemberFromEncryptedRoom } from "@docspace/shared/services/private-room/room-encryption";
+import { OPERATIONS_NAME } from "@docspace/shared/constants";
+import { requireUnlock } from "@docspace/shared/services/encryption/secret-storage";
+import { pendingAccessStore } from "@docspace/shared/services/private-room/pending-access";
+import { retryPendingAccess } from "@docspace/shared/services/private-room/room-member-flows";
+
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 import MembersHelper from "../Members.utils";
 import type { UserProps } from "../Members.types";
@@ -65,14 +68,16 @@ const User = ({
   currentUser,
 
   hasNextPage,
+  hasNoKey,
 
   changeUserRole,
 
   setEditMembersGroup,
   setEditGroupMembersDialogVisible,
   setRemoveUserConfirmation,
-  isAIAgentsFolderRoot,
   getActiveUploadCountForRoom,
+  setSecondaryProgressBarData,
+  selfId,
 }: UserProps) => {
   const { t } = useTranslation([
     "InfoPanel",
@@ -111,19 +116,12 @@ const User = ({
 
   const userRole = membersHelper.getOptionByUserAccess(
     user.access,
-    isAIAgentsFolderRoot,
+    room.roomType,
   );
 
-  const guestInAgent =
-    "isVisitor" in user && user.isVisitor && room.roomType === RoomsType.AIRoom;
-
-  const userRoleOptions = guestInAgent
-    ? filterNotReadOnlyOptions(fullRoomRoleOptions)
-    : ("isGroup" in user && user.isGroup) ||
-        ("isAdmin" in user &&
-          !user.isAdmin &&
-          !user.isOwner &&
-          !user.isRoomAdmin)
+  const userRoleOptions =
+    ("isGroup" in user && user.isGroup) ||
+    ("isAdmin" in user && !user.isAdmin && !user.isOwner && !user.isRoomAdmin)
       ? (filterPaidRoleOptions(fullRoomRoleOptions) as TOption[])
       : (fullRoomRoleOptions as TOption[]);
 
@@ -160,37 +158,42 @@ const User = ({
       });
   };
 
-  const revokeEncryptedAccess = async () => {
-    try {
-      const isGroup = "isGroup" in user && user.isGroup;
-      let revokedIds: string[] = [String(user.id)];
-      if (isGroup) {
-        const group = await getGroupById(String(user.id), true);
-        revokedIds = (group.members ?? []).map((m) => String(m.id));
-        if (revokedIds.length === 0) return;
-      }
+  const isGroup = "isGroup" in user && !!user.isGroup;
+  const isAccessPending =
+    !!room.private &&
+    !isGroup &&
+    !!pendingAccessStore.get(room.id, String(user.id));
 
-      const results = await revokeMemberFromEncryptedRoom(
-        Number(room.id),
-        revokedIds,
-        {},
-      );
-      const failures = results.filter((r) => !r.success);
-      if (failures.length > 0) {
-        toastr.warning(
-          t("Common:EncryptedRevokePartialFailure", {
-            count: failures.length,
-          }),
-        );
-        return;
-      }
-      if (results.length > 0) {
-        toastr.success(t("Common:EncryptedRevokeCompleted"));
-      }
-    } catch (err) {
-      console.error("[ENCRYPTION] revoke encrypted access failed:", err);
-      toastr.error(t("Common:EncryptedRevokeFailed"));
+  const onRetryAccess = async () => {
+    const identity = await requireUnlock(String(selfId));
+    if (!identity) {
+      toastr.error(t("Common:EncryptionUnlockRequired"));
+      return;
     }
+
+    const operationId = uniqueid("operation_");
+    setSecondaryProgressBarData?.({
+      operation: OPERATIONS_NAME.roomReencryption,
+      percent: 0,
+      operationId,
+    });
+    const notice = await retryPendingAccess({
+      t,
+      roomId: room.id,
+      member: {
+        id: String(user.id),
+        displayName: "displayName" in user ? user.displayName : undefined,
+      },
+      currentUserId: String(selfId),
+      identity,
+      onProgress: (progress) =>
+        setSecondaryProgressBarData?.({
+          operation: OPERATIONS_NAME.roomReencryption,
+          ...progress,
+          operationId,
+        }),
+    });
+    if (notice) toastr[notice.level](notice.text);
   };
 
   const onOptionClick = async (option: TOption) => {
@@ -211,11 +214,17 @@ const User = ({
 
       return setRemoveUserConfirmation!(
         true,
-        async () => {
-          await updateRole(option, false);
-          await revokeEncryptedAccess();
-        },
+        () => updateRole(option, false),
+        "encryptedRoom",
+      );
+    }
+
+    // Spec: ai-agent-access, "Removing a member warns about their conversations"
+    if (isRemoval && isAgent(room)) {
+      return setRemoveUserConfirmation!(
         true,
+        () => updateRole(option, false),
+        "agentMember",
       );
     }
 
@@ -239,27 +248,32 @@ const User = ({
       onClickGroup={onOpenGroup}
       onRepeatInvitation={onRepeatInvitation}
       showInviteIcon={showInviteIcon}
+      isAccessPending={isAccessPending}
+      hasNoKey={!!room.private && !isGroup && !!hasNoKey}
+      onRetryAccess={security?.EditAccess ? onRetryAccess : undefined}
     />
   );
 };
 
 export default inject(
-  ({ dialogsStore, treeFoldersStore, uploadDataStore }: TStore) => {
+  ({ dialogsStore, uploadDataStore, userStore }: TStore) => {
     const {
       setEditMembersGroup,
       setEditGroupMembersDialogVisible,
       setRemoveUserConfirmation,
     } = dialogsStore;
 
-    const { isAIAgentsFolderRoot } = treeFoldersStore;
     const { getActiveUploadCountForRoom } = uploadDataStore;
+    const { setSecondaryProgressBarData } =
+      uploadDataStore.secondaryProgressDataStore;
 
     return {
       setEditMembersGroup,
       setEditGroupMembersDialogVisible,
       setRemoveUserConfirmation,
-      isAIAgentsFolderRoot,
       getActiveUploadCountForRoom,
+      setSecondaryProgressBarData,
+      selfId: userStore.user?.id,
     };
   },
 )(observer(User));

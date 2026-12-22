@@ -45,6 +45,11 @@ export const enum InfoPanelView {
   infoDetails = "info_details",
   infoShare = "info_share",
   infoAIChat = "info_ai_chat",
+  infoMetadata = "info_metadata",
+  /** An agent's skill sets and knowledge bases. */
+  infoContext = "info_context",
+  /** The files of the conversation open on an agent's page. */
+  infoContent = "info_content",
 }
 
 export const showInfoPanel = () => {

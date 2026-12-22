@@ -50,6 +50,8 @@ export { LOADER_STYLE } from "@onlyoffice/apps-ui-kit/constants";
 export const TOAST_FOLDER_PUBLIC_KEY = "toast_folder_public_key";
 export const FILE_SIZE = "file_size";
 export const USERS = "users";
+/** The plan feature counting the AI section rooms (projects, knowledge bases, skill sets). */
+export const AI_AGENT = "aiagent";
 export const USERS_IN_ROOM = "usersInRoom";
 export const PDF_FORM_DIALOG_KEY = "pdf_form_dialog";
 export const CREATED_FORM_KEY = "created_form_key";
@@ -69,6 +71,7 @@ export const ASIDE_PADDING_AFTER_LAST_ITEM = "12px";
 export const COOKIE_EXPIRATION_YEAR = 31536000000;
 export const ARTICLE_PINNED_KEY = "asc_article_pinned_key";
 export const LIVE_CHAT_LOCAL_STORAGE_KEY = "live_chat_state";
+export const PLUGIN_THEME_STORAGE_KEY = "pluginTheme";
 export const MAX_FILE_COMMENT_LENGTH = 255;
 export const LINKS_LIMIT_COUNT = 5;
 export const LOADER_TIMEOUT = 300;
@@ -100,6 +103,7 @@ export const FOLDER_NAMES = Object.freeze({
   14: "shared",
   20: "archive",
   31: "ai-agents",
+  41: "ai-rooms",
 });
 
 export const PROVIDERS_DATA = Object.freeze({
@@ -220,6 +224,7 @@ export const OPERATIONS_NAME = Object.freeze({
   backup: "backup",
   roomReencryption: "roomReencryption",
   syncDatabase: "syncDatabase",
+  createKnowledgeBase: "createKnowledgeBase",
 });
 
 export const thumbnailStatuses = {
@@ -257,9 +262,15 @@ export const CategoryType = Object.freeze({
   Groups: 13,
   Guests: 14,
   AIAgents: 15,
-  AIAgent: 16,
   Forms: 17,
   Form: 18,
+  PrivateRooms: 19,
+  PrivateRoom: 20,
+  /** The "AI rooms" section list (`FolderType.AiHub` root). */
+  AiHub: 21,
+  /** An Instructions room, a Knowledge room or an AI project, opened in the "AI rooms" section. */
+  AiHubRoom: 22,
+  PrivateArchive: 23,
 });
 
 export const SHARED_MEMBERS_COUNT = 100;

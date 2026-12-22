@@ -1,9 +1,9 @@
 {
   "name": "docspace",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "private": true,
   "engines": {
-    "node": ">=24",
+    "node": ">=26",
     "pnpm": ">=12"
   },
   "scripts": {
@@ -26,7 +26,11 @@
     "test": "pnpm nx test @docspace/shared",
     "test:client": "pnpm nx test @docspace/client",
     "test:sdk": "pnpm nx test @docspace/sdk",
+    "test:doceditor": "pnpm nx test @docspace/doceditor",
     "test:store": "pnpm --filter @docspace/client exec vitest run src/store",
+    "test:openspec": "node .claude/scripts/openspec/check.mjs",
+    "test:pre-push": "lefthook run pre-push --force",
+    "test:pre-push:no-cache": "node -e \"process.exit(require('child_process').spawnSync('lefthook run pre-push --force', { stdio: 'inherit', shell: true, env: { ...process.env, NX_SKIP_NX_CACHE: 'true' } }).status ?? 1)\"",
     "wipe": "pnpm nx reset && shx rm -rf node_modules pnpm-lock.yaml packages/**/node_modules",
     "translation-stats": "node common/scripts/translation-stats.js",
     "verify-translations": "node common/translation-app/backend/src/scripts/verify-translations-spell-check.js",
@@ -45,22 +49,24 @@
     "update-translation-app-lock": "npm --prefix common/translation-app/frontend install --package-lock-only && npm --prefix common/translation-app/backend install --package-lock-only",
     "update-ui-kit": "node scripts/update-ui-kit.mjs",
     "update-ai-chat": "node scripts/update-ai-chat.mjs",
+    "update-plugin-sdk": "node scripts/update-plugin-sdk.mjs",
+    "update-sdk-js": "node scripts/update-sdk-js.mjs",
     "start:ui-kit-src": "node scripts/start-ui-kit-src.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.10.7",
+    "@types/node": "26.6.12",
     "@types/react-text-mask": "5.4.14",
     "babel-plugin-react-compiler": "^1.0.0",
     "he": "1.2.0",
-    "lefthook": "^2.1.10",
+    "lefthook": "^2.2.2",
     "madge": "8.0.0",
     "nx": "23.2.1",
-    "prettier": "^3.9.6",
+    "prettier": "^3.9.10",
     "react": "19.2.8",
     "shx": "0.4.0",
-    "terser": "5.46.0",
+    "terser": "5.51.3",
     "ts-node": "10.9.2",
     "typescript": "5.9.3"
   },
-  "packageManager": "pnpm@12.11.2"
+  "packageManager": "pnpm@12.29.0"
 }

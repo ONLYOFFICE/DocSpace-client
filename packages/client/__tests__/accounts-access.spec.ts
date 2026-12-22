@@ -33,7 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   rootHandler,
   settingsHandler,
@@ -44,6 +45,9 @@ import {
   selfByTypeHandler,
   peopleListAccessDeniedHandler,
 } from "@docspace/shared/__mocks__/handlers";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 test.describe("Accounts Access Control", () => {
   test.beforeEach(async ({ mockRequest }) => {
@@ -96,6 +100,35 @@ test.describe("Accounts Access Control", () => {
     // Should see table container
     const tableContainer = page.getByTestId("table-container");
     await expect(tableContainer).toBeVisible();
+  });
+
+  test("the profile menu Contacts link opens Contacts from a nested page", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(
+      selfByTypeHandler(TEST_PORT, "roomAdmin"),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+    );
+
+    await page.goto(`${baseUrl}/rooms/shared/filter`);
+
+    await page.getByTestId("profile_user_icon_button").click();
+
+    // Middle-click, "Open link in new tab" and "Copy link address" use the
+    // href as is, bypassing the onClick handler - so a relative href resolves
+    // against /rooms/shared/ and lands on the 404 page.
+    const href = await page
+      .getByTestId("user-menu-accounts")
+      .locator("a")
+      .evaluate((el) => (el as HTMLAnchorElement).href);
+
+    expect(new URL(href).pathname).toBe("/accounts/people/filter");
+
+    await page.goto(href);
+
+    await expect(page.getByTestId("table-container")).toBeVisible();
   });
 
   test("should show NoAccessContainer for visitor", async ({

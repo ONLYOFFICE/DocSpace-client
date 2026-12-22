@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "تم إنشاء وكيل الذكاء الاصطناعي",
-  "AgentDeleted": "تم حذف وكيل الذكاء الاصطناعي",
-  "AgentUpdated": "تم تحديث الوكيل بالذكاء الاصطناعي",
+  "AgentCreated": "تم إنشاء الوكيل",
+  "AgentDeleted": "تم حذف الوكيل",
+  "AgentUpdated": "تم تحديث الوكيل",
   "Before": "قبل",
   "CreateWebhook": "إنشاء ويب هوك",
   "DeleteHint": "سيتم حذف ويب هوك بشكل دائم.\nلن تتمكن من التراجع عن هذا الإجراء.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "تم حذف المجموعة",
   "GroupUpdated": "تم تحديث المجموعة",
   "IndividualEvents": "فعاليات فردية",
+  "KnowledgeBaseCopied": "تم نسخ قاعدة المعرفة",
+  "KnowledgeBaseCreated": "تم إنشاء قاعدة المعرفة",
+  "KnowledgeBaseDeleted": "تم حذف قاعدة المعرفة",
+  "KnowledgeBaseUpdated": "تم تحديث قاعدة المعرفة",
   "NoResultsMatched": "لا تتطابق أي نتائج مع هذا المرشح. جرب مرشحًا آخر أو امسح المرشح لعرض جميع العناصر.",
   "NotSent": "غير مرسل",
   "PayloadIsTooLarge": "الحمولة كبيرة جدًا بحيث لا يمكن عرضها.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "تحديد وقت التسليم",
   "SendEverything": "أرسل كل شيء",
   "SettingsWebhook": "إعدادات ويب هوك",
+  "SkillSetCopied": "تم نسخ مجموعة المهارات",
+  "SkillSetCreated": "تم إنشاء مجموعة المهارات",
+  "SkillSetDeleted": "تم حذف مجموعة المهارات",
+  "SkillSetUpdated": "تم تحديث مجموعة المهارات",
   "SSLHint": "بشكل افتراضي، نتحقق من شهادات SSL عند تسليم الحمولات.",
   "SSLVerification": "التحقق من SSL",
   "State": "الحالة",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "تمت إزالة الـ Webhook",
   "Webhooks": "خطافات الويب",
   "WebhooksGuide": "دليل ويب هوك",
-  "WebhooksInfo": "استخدم ويب هوك لتنفيذ إجراءات مخصصة على جانب أي تطبيق أو موقع ويب تستخدمه بناءً على أحداث مختلفة في {{organizationName}} {{productName}}.\nهنا، يمكنك إنشاء وإدارة جميع ويب هوك الخاصة بك وتكوينها وتصفح سجل كل ويب هوك لمراجعة أدائها."
+  "WebhooksInfo": "استخدم ويب هوك لتنفيذ إجراءات مخصصة على جانب أي تطبيق أو موقع ويب تستخدمه بناءً على أحداث مختلفة في {{organizationName}} {{productName}}.\nهنا، يمكنك إنشاء وإدارة جميع ويب هوك الخاصة بك وتكوينها وتصفح سجل كل ويب هوك لمراجعة أدائها.",
+  "WebhookWasDeleted": "تم حذف هذا الـ Webhook"
 }

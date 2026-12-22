@@ -50,6 +50,7 @@ import type { FilesSelectorProps } from "@onlyoffice/apps-ui-kit/selectors/Files
 
 import {
   getAcceptButtonLabel,
+  isRoomDisabledForBackup,
   // getHeaderLabel,
   getIsDisabled,
 } from "./FilesSelector.helpers";
@@ -95,7 +96,7 @@ const FilesSelectorInput = ({
   formProps,
   disabledCreatePublicRoom,
   dataTestId,
-  withAIAgentsTreeFolder,
+  withAIRoomsTreeFolder = false,
 }: FilesSelectorInputProps) => {
   const { t } = useTranslation("Common");
 
@@ -161,7 +162,7 @@ const FilesSelectorInput = ({
     return getIsDisabled(
       isFirstLoad,
       isSelectedParentFolder,
-      selectedItemType === "rooms" || selectedItemType === "agents",
+      selectedItemType === "rooms",
       isRoot,
       filterParam,
       !!selectedFileInfo,
@@ -236,10 +237,11 @@ const FilesSelectorInput = ({
       currentFooterInputValue=""
       getFilesArchiveError={() => ""}
       rootFolderType={FolderType.Rooms}
+      isRoomDisabled={isRoomBackup ? isRoomDisabledForBackup : undefined}
       currentDeviceType={currentDeviceType ?? DeviceType.desktop}
       {...filesSelectorSettings}
       withFavoritesTreeFolder={isFilesSelection}
-      withAIAgentsTreeFolder={withAIAgentsTreeFolder}
+      withAIRoomsTreeFolder={withAIRoomsTreeFolder}
     />
   );
 

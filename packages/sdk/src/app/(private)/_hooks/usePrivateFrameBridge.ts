@@ -42,15 +42,29 @@ import { frameCallEvent, getFrameId } from "@docspace/shared/utils/common";
 
 import { useSdkMethods } from "@/providers/sdkMethods";
 
+import { withPrivateRoomsOptInWhen } from "../_utils/private-rooms-opt-in";
+import { usePrivateRoomsOptIn } from "./usePrivateRoute";
+
 export type PrivateFrameSection = "rooms" | "archive";
 
 export const sectionFromPathname = (pathname: string): PrivateFrameSection =>
-  pathname.startsWith("/private/archive") ? "archive" : "rooms";
+  pathname.startsWith("/encrypted/archive") ? "archive" : "rooms";
+
+// Spec: private-rooms/sdk-surface, "Frame events carry no item of a private room".
+export const withoutSearchText = (query: string): string => {
+  const params = new URLSearchParams(query);
+  if (!params.has("search") && !params.has("filterValue")) return query;
+  params.delete("search");
+  params.delete("filterValue");
+  const rest = params.toString();
+  return rest ? `?${rest}` : "";
+};
 
 export const usePrivateFrameBridge = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const optedIn = usePrivateRoomsOptIn();
 
   const appReadySent = React.useRef(false);
   React.useEffect(() => {
@@ -67,7 +81,7 @@ export const usePrivateFrameBridge = () => {
       data: {
         section,
         pathname: window.location.pathname,
-        search: window.location.search,
+        search: withoutSearchText(window.location.search),
       },
     });
   }, [section, pathname, searchParams]);
@@ -76,9 +90,9 @@ export const usePrivateFrameBridge = () => {
     navigateSection: (data) => {
       const sec = (data as { section?: string } | undefined)?.section;
       if (sec === "archive") {
-        router.replace("/private/archive");
+        router.replace(withPrivateRoomsOptInWhen("/encrypted/archive", optedIn));
       } else if (sec === "rooms") {
-        router.replace("/private");
+        router.replace(withPrivateRoomsOptInWhen("/encrypted", optedIn));
       } else {
         throw new Error(`Unknown section: ${String(sec)}`);
       }

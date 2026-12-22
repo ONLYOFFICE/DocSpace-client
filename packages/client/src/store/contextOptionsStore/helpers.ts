@@ -98,9 +98,9 @@ export type TContextItem = {
   canOpenPlayer?: boolean;
   locked?: boolean;
   encrypted?: boolean;
+  private?: boolean;
   isFolder?: boolean;
   isRoom?: boolean;
-  isAIAgent?: boolean;
   isTemplate?: boolean;
   isEdit?: boolean;
   isEditing?: boolean;
@@ -112,8 +112,6 @@ export type TContextItem = {
   customFilterEnabled?: boolean;
   customFilterEnabledBy?: string;
   indexing?: boolean;
-  isInsideKnowledge?: boolean;
-  isInsideResultStorage?: boolean;
   sendFormToExternalDB?: boolean;
 };
 
@@ -154,6 +152,10 @@ type TCreateEventPayload = {
   openEditor?: boolean;
   edit?: boolean;
   isFormsCreate?: boolean;
+  /** The "AI rooms" section's chooser: Instructions, Knowledge, AI project. */
+  isAiRoomsCreate?: boolean;
+  /** "New project" in the "AI Projects" section: the project form, no chooser. */
+  isAiProjectCreate?: boolean;
   // ROOM_CREATE only: opens the create-room dialog on this preset type and
   // locks the type chooser (read by GlobalEvents / CreateRoomEvent).
   startRoomType?: RoomsType;
@@ -233,14 +235,6 @@ export const onClickEditRoom = (item: TContextItem) => {
   window.dispatchEvent(event);
 };
 
-export const onClickEditAgent = (item: TContextItem) => {
-  const event: TStoreCustomEvent = new CustomEvent(Events.AGENT_EDIT, {
-    detail: { context: "context_menu" },
-  });
-  event.item = item;
-  window.dispatchEvent(event);
-};
-
 export const onEditRoomTemplate = (
   item: TContextItem,
   cb?: (room: TRoom) => void,
@@ -273,6 +267,91 @@ export function placePlugins(
   });
   return newResult;
 }
+
+const ROOM_EXIT_KEYS = [
+  "remove-shared-room",
+  "leave-room",
+  "archive-room",
+  "unarchive-room",
+  "delete",
+];
+
+export const layoutRoomOptions = (
+  options: TContextOption[],
+  customActions: TContextOption[],
+): TContextOption[] => {
+  const isExitOption = (option: TContextOption) =>
+    ROOM_EXIT_KEYS.includes(option.key);
+
+  const mainOptions = options.filter(
+    (option) =>
+      !option.disabled &&
+      !isExitOption(option) &&
+      option.key !== "more-options",
+  );
+  while (mainOptions[mainOptions.length - 1]?.isSeparator) mainOptions.pop();
+
+  return [
+    ...mainOptions,
+    ...options.filter((option) => option.key === "more-options"),
+    { key: "separator-custom-actions", isSeparator: true },
+    ...customActions,
+    { key: "separator-after-custom-actions", isSeparator: true },
+    ...options.filter(isExitOption),
+  ];
+};
+
+// An agent's menu (ai-agent-page, "Actions menu of an agent" and "Actions
+// menu on a card"): select and open on a card, then Share agent and Agent
+// info, Rename, pin and notifications, copy link, change owner and Leave
+// agent, and Delete agent last after a separator. It offers no Edit agent.
+const AGENT_HEAD_KEYS = ["select", "open"];
+const AGENT_OMITTED_KEYS = new Set(["edit-room"]);
+const AGENT_MAIN_KEYS = [
+  "invite-users-to-room",
+  "room-info",
+  "rename",
+  "pin-room",
+  "unpin-room",
+  "mute-room",
+  "unmute-room",
+  "link-for-room-members",
+  "change-room-owner",
+  "leave-room",
+];
+const AGENT_LAST_KEYS = ["delete"];
+const AGENT_PLACED_KEYS = new Set([
+  ...AGENT_HEAD_KEYS,
+  ...AGENT_MAIN_KEYS,
+  ...AGENT_LAST_KEYS,
+]);
+
+export const layoutAgentOptions = (
+  options: TContextOption[],
+  customActions: TContextOption[],
+): TContextOption[] => {
+  const shown = options.filter(
+    (option) =>
+      !option.isSeparator &&
+      !option.disabled &&
+      !AGENT_OMITTED_KEYS.has(option.key),
+  );
+  const pick = (keys: string[]) =>
+    keys.flatMap((key) => shown.filter((option) => option.key === key));
+
+  return [
+    ...pick(AGENT_HEAD_KEYS),
+    { key: "separator-agent-head", isSeparator: true },
+    ...pick(AGENT_MAIN_KEYS),
+    // Anything else the agent is offered (a plugin's More options) stays in
+    // the main block.
+    ...shown.filter((option) => !AGENT_PLACED_KEYS.has(option.key)),
+    { key: "separator-custom-actions", isSeparator: true },
+    ...customActions,
+    { key: "separator-agent-delete", isSeparator: true },
+    ...pick(AGENT_LAST_KEYS),
+  ];
+};
 
 export const onShowEditingToast = (t: TTranslation) => {
   toastr.error(t("Files:DocumentEdited"));

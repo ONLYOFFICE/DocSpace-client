@@ -50,6 +50,7 @@ import { DropDownItem } from "@docspace/shared/components/drop-down-item";
 import { DropDown } from "@onlyoffice/apps-ui-kit/components/drop-down";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
+import { activateOnButtonKey } from "@onlyoffice/apps-ui-kit/utils/keyboard-activation";
 
 import api from "@docspace/shared/api";
 
@@ -66,6 +67,10 @@ import appearanceStyles from "./Appearance/StyledApperance.module.scss";
 import Loader from "./sub-components/loaderAppearance";
 import ColorSchemeDialog from "./sub-components/colorSchemeDialog";
 import Preview from "./Appearance/preview";
+import {
+  getThemePreview,
+  isDarkThemeBase,
+} from "SRC_DIR/helpers/plugins/theme";
 
 const Appearance = (props) => {
   const {
@@ -81,6 +86,7 @@ const Appearance = (props) => {
     resetIsInit,
 
     appearanceBlockHelpUrl,
+    pluginThemes,
   } = props;
 
   const defaultAppliedColorAccent = currentColorScheme.main?.accent;
@@ -178,8 +184,22 @@ const Appearance = (props) => {
         ),
         iconName: DarkSvgUrl,
       },
+      ...pluginThemes.map(({ key, value }) => ({
+        id: `plugin-theme-${key}`,
+        name: value.label,
+        content: (
+          <Preview
+            previewAccent={previewAccent}
+            selectThemeId={selectThemeId}
+            colorCheckImg={colorCheckImg}
+            themePreview={getThemePreview(value.base)}
+            palette={value.palette}
+          />
+        ),
+        iconName: isDarkThemeBase(value.base) ? DarkSvgUrl : LightSvgUrl,
+      })),
     ],
-    [previewAccent, selectThemeId, colorCheckImg, tReady],
+    [previewAccent, selectThemeId, colorCheckImg, tReady, pluginThemes],
   );
 
   const [selectedItemId, setSelectedItemId] = useState(arrayItems[0].id);
@@ -379,8 +399,18 @@ const Appearance = (props) => {
   }, [selectThemeId, selectedThemeId, onCloseDialogDelete, getAppearanceTheme]);
 
   const onCloseColorSchemeDialog = () => {
-    if ((openHexColorPickerAccent || openHexColorPickerButtons) && isMobile())
+    if (openHexColorPickerAccent || openHexColorPickerButtons) {
+      // An open picker takes the Escape that would close the dialog: on a
+      // phone it is a dialog of its own and closes itself; elsewhere it is a
+      // drop-down inside this dialog, so it is closed here and the dialog,
+      // with the colours being edited, stays. A click outside the drop-down
+      // has already closed it before any button of the dialog is clicked.
+      if (isMobile()) return;
+
+      if (openHexColorPickerAccent) onCloseHexColorPickerAccent();
+      if (openHexColorPickerButtons) onCloseHexColorPickerButtons();
       return;
+    }
 
     setShowColorSchemeDialog(false);
 
@@ -409,6 +439,21 @@ const Appearance = (props) => {
     setHeaderColorSchemeDialog(headerAddTheme);
 
     setShowColorSchemeDialog(true);
+  };
+
+  // The swatches and the add button are buttons to the keyboard.
+  const onColorSelectionKeyDown = (e) => activateOnButtonKey(e, onColorSelection);
+
+  const onAddThemeKeyDown = (e) => activateOnButtonKey(e, onAddTheme);
+
+  // A theme's name is an identifier ("light-blue"), and a custom theme has
+  // none: each swatch is named by its group, as the page heads them, and its
+  // place in it. A number after the word needs no inflection in any language.
+  const getThemeLabel = (item) => {
+    const isCustom = !item.name;
+    const group = appearanceTheme.filter((theme) => !theme.name === isCustom);
+    const label = isCustom ? t("Common:Custom") : t("Common:Standard");
+    return `${label} ${group.indexOf(item) + 1}`;
   };
 
   const onClickEdit = () => {
@@ -564,7 +609,6 @@ const Appearance = (props) => {
     <ModalDialog
       visible={openHexColorPickerButtons}
       onClose={onCloseHexColorPickerButtons}
-      blur={8}
       autoMaxHeight
     >
       <ModalDialog.Body>
@@ -608,7 +652,6 @@ const Appearance = (props) => {
     <ModalDialog
       visible={openHexColorPickerAccent}
       onClose={onCloseHexColorPickerAccent}
-      blur={8}
       autoMaxHeight
     >
       <ModalDialog.Body>
@@ -694,6 +737,11 @@ const Appearance = (props) => {
                   onClick={onColorSelection}
                   onMouseOver={onColorCheckImgHover}
                   data-testid={`appearance_standard_theme_${item.id}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={getThemeLabel(item)}
+                  aria-pressed={selectThemeId === item.id}
+                  onKeyDown={onColorSelectionKeyDown}
                 >
                   {selectThemeId === item.id ? (
                     <ReactSVG className={appearanceStyles.checkImg} src={CheckWhiteSvgUrl} />
@@ -722,6 +770,11 @@ const Appearance = (props) => {
                     onClick={onColorSelection}
                     onMouseOver={onColorCheckImgHover}
                     data-testid={`appearance_custom_theme_${item.id}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={getThemeLabel(item)}
+                    aria-pressed={selectThemeId === item.id}
+                    onKeyDown={onColorSelectionKeyDown}
                   >
                     {selectThemeId === item.id ? (
                       <ReactSVG className={appearanceStyles.checkImg} src={CheckWhiteSvgUrl} />
@@ -737,6 +790,11 @@ const Appearance = (props) => {
               data-tip="tooltip"
               className={appearanceStyles.themeAdd}
               data-testid="appearance_add_theme"
+              role="button"
+              tabIndex={0}
+              aria-label={headerAddTheme}
+              aria-disabled={!abilityAddTheme || undefined}
+              onKeyDown={onAddThemeKeyDown}
               style={{ backgroundImage: `url(${PlusThemeSvgUrl})` }}
               onClick={onAddTheme}
             />
@@ -795,7 +853,11 @@ const Appearance = (props) => {
           items={arrayItems}
           type={TabsTypes.Secondary}
           onSelect={(e) => setSelectedItemId(e.id)}
-          selectedItemId={selectedItemId}
+          selectedItemId={
+            arrayItems.some((item) => item.id === selectedItemId)
+              ? selectedItemId
+              : arrayItems[0].id
+          }
           isLoading={!tReady}
           scaled
         />
@@ -835,7 +897,7 @@ const Appearance = (props) => {
   );
 };
 
-export default inject(({ settingsStore, common }) => {
+export default inject(({ settingsStore, common, pluginStore }) => {
   const {
     appearanceTheme,
     selectedThemeId,
@@ -863,5 +925,6 @@ export default inject(({ settingsStore, common }) => {
     resetIsInit,
 
     appearanceBlockHelpUrl,
+    pluginThemes: pluginStore.portalThemeItemsList,
   };
 })(withTranslation(["Profile", "Common", "Settings"])(observer(Appearance)));

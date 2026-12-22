@@ -51,19 +51,20 @@ import { setEncryptionKeys } from "@docspace/shared/api/privacy";
 import { useEncryption } from "@docspace/shared/context/encryption";
 import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
 
-import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
+import { KeySetupDialog, type KeySetupStep } from "./KeySetupDialog";
 
-import { RecoveryPhraseDisplayModal } from "./RecoveryPhraseDisplayModal";
-
-type Step = "idle" | "passphrase" | "recovery-display";
+type Step = "idle" | KeySetupStep;
 
 type Deps = {
   userId: string | undefined;
   accountLabel?: string;
+  /** A user who already has a key gets no second one. */
   hasExistingKeys?: boolean;
   refreshKeysFromServer: () => Promise<void>;
   onSuccess?: () => void;
   onError?: () => void;
+  /** The user cancelled key setup on any of its steps. */
+  onCancel?: () => void;
 };
 
 export type GenerateKeyFlow = {
@@ -79,6 +80,7 @@ export function useGenerateKeyFlow({
   refreshKeysFromServer,
   onSuccess,
   onError,
+  onCancel,
 }: Deps): GenerateKeyFlow {
   const { t } = useTranslation(["Common"]);
   const { suspendAutoLock } = useEncryption();
@@ -100,14 +102,32 @@ export function useGenerateKeyFlow({
     setMnemonic(null);
   }, []);
 
+  // Spec: room-membership, "Starting private room creation without a key opens key setup"
+  const cancel = useCallback(() => {
+    reset();
+    onCancel?.();
+  }, [reset, onCancel]);
+
   const request = useCallback(() => {
     if (!globalThis.crypto?.subtle) {
       toastr.error(t("Common:EncryptionRequiresHttps"));
       return;
     }
-    if (isPending || step !== "idle") return;
-    setStep("passphrase");
-  }, [t, isPending, step]);
+    // Spec: private-rooms/key-management, "Generate a new key".
+    if (hasExistingKeys || isPending || step !== "idle") return;
+    setStep("explanation");
+  }, [t, hasExistingKeys, isPending, step]);
+
+  // Spec: private-rooms/key-management, "Key setup steps can be walked back"
+  const back = useCallback(() => {
+    setStep((current) =>
+      current === "recovery"
+        ? "passphrase"
+        : current === "passphrase"
+          ? "explanation"
+          : current,
+    );
+  }, []);
 
   const onPassphraseSubmit = useCallback(
     async (input: string) => {
@@ -116,14 +136,20 @@ export function useGenerateKeyFlow({
         onError?.();
         return;
       }
+      // The key pair and the recovery phrase are made once and kept while
+      // the dialog is open; only the passphrase follows the latest form.
+      setPassphrase(input);
+      if (keyPair && mnemonic) {
+        setStep("recovery");
+        return;
+      }
       setIsPending(true);
       try {
         const kp = await generateIdentityKeyPair();
         const m = await generateRecoveryMnemonic();
         setKeyPair(kp);
-        setPassphrase(input);
         setMnemonic(m);
-        setStep("recovery-display");
+        setStep("recovery");
       } catch (error) {
         toastr.error(getEncryptionErrorMessage(t, error));
         console.error("Key/mnemonic generation failed:", error);
@@ -133,7 +159,7 @@ export function useGenerateKeyFlow({
         setIsPending(false);
       }
     },
-    [reset, t, userId, onError],
+    [reset, t, userId, onError, keyPair, mnemonic],
   );
 
   const onRecoveryConfirm = useCallback(async () => {
@@ -155,8 +181,6 @@ export function useGenerateKeyFlow({
         userId,
         newIdentity: keyPair,
         newPublicKeyB64: serialized.publicKey,
-        newPublicKeyId: payload.id,
-        activate: !hasExistingKeys,
       });
 
       await refreshKeysFromServer();
@@ -176,7 +200,6 @@ export function useGenerateKeyFlow({
     passphrase,
     mnemonic,
     userId,
-    hasExistingKeys,
     refreshKeysFromServer,
     reset,
     t,
@@ -184,29 +207,20 @@ export function useGenerateKeyFlow({
     onError,
   ]);
 
-  const modals = (
-    <>
-      {step === "passphrase" ? (
-        <PassphraseModal
-          visible
-          isNew
-          onSubmit={onPassphraseSubmit}
-          onCancel={reset}
-          isLoading={isPending}
-        />
-      ) : null}
-      {step === "recovery-display" && mnemonic ? (
-        <RecoveryPhraseDisplayModal
-          visible
-          mnemonic={mnemonic}
-          accountLabel={accountLabel}
-          onConfirm={onRecoveryConfirm}
-          onCancel={reset}
-          isLoading={isPending}
-        />
-      ) : null}
-    </>
-  );
+  const modals =
+    step === "idle" ? null : (
+      <KeySetupDialog
+        step={step}
+        mnemonic={mnemonic}
+        accountLabel={accountLabel}
+        isLoading={isPending}
+        onContinue={() => setStep("passphrase")}
+        onPassphraseSubmit={onPassphraseSubmit}
+        onRecoveryConfirm={onRecoveryConfirm}
+        onBack={back}
+        onCancel={cancel}
+      />
+    );
 
   return { request, isPending, modals };
 }

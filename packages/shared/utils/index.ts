@@ -90,7 +90,10 @@ import type { TRoom } from "../api/rooms/types";
 import { getFromSessionStorage } from "./getFromSessionStorage";
 import { saveToSessionStorage } from "./saveToSessionStorage";
 import { getFromLocalStorage } from "./getFromLocalStorage";
-import { getCountTilesInRow } from "./getCountTilesInRow";
+import {
+  getCountTilesInGallery,
+  getCountTilesInGrid,
+} from "./getCountTilesInRow";
 import { getSelectFormatTranslation } from "./getSelectFormatTranslation";
 import * as userFilterUtils from "./userFilterUtils";
 import * as filterConstants from "./filterConstants";
@@ -138,7 +141,8 @@ export {
   getFromSessionStorage,
   saveToSessionStorage,
   getFromLocalStorage,
-  getCountTilesInRow,
+  getCountTilesInGallery,
+  getCountTilesInGrid,
   getSelectFormatTranslation,
   userFilterUtils,
   filterConstants,
@@ -175,45 +179,6 @@ export const getUpperCaseExtension = (extension: string) => {
   return extension.split(".").pop()?.toUpperCase() ?? "";
 };
 
-export const getLastColumn = (
-  tableStorageName: string,
-  storageColumnsSize?: string,
-  isIndexedFolder?: boolean,
-) => {
-  if (!tableStorageName) return;
-
-  const storageColumns = localStorage.getItem(tableStorageName);
-  if (!storageColumns) return;
-
-  const columns = storageColumns.split(",");
-  const filterColumns = columns.filter(
-    (column) => column !== "false" && column !== "QuickButtons",
-  );
-  let hideColumnsTable = false;
-
-  if (storageColumnsSize) {
-    const enabledColumn = storageColumnsSize
-      .split(" ")
-      .filter((_, index, array) => {
-        if (isIndexedFolder) {
-          return index !== 0 && index !== 1 && index !== array.length - 1;
-        }
-        return index !== 0 && index !== array.length - 1;
-      })
-      .find((item) => item !== "0px");
-
-    hideColumnsTable = !enabledColumn;
-  }
-
-  if (hideColumnsTable) {
-    return isIndexedFolder ? filterColumns[1] : filterColumns[0];
-  }
-
-  if (filterColumns.length > 0) {
-    return filterColumns[filterColumns.length - 1];
-  }
-  return null;
-};
 
 export const isLockedSharedRoom = (item?: TRoom) => {
   if (!item) return false;

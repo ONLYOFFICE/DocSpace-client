@@ -45,6 +45,10 @@ export const getDefaultAccessUser = (
     case RoomsType.PublicRoom:
       return ShareAccessRights.Collaborator;
 
+    // An agent is shared as Member (Content creator) only.
+    case RoomsType.AiProjectRoom:
+      return ShareAccessRights.Collaborator;
+
     default:
       return ShareAccessRights.ReadOnly;
   }

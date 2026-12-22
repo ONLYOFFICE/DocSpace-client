@@ -60,6 +60,10 @@ import {
 } from "./quotaSettings";
 import {
   webPluginsHandler,
+  webPluginsListHandler,
+  mockWorkspaceAppPlugin,
+  mockProfileMenuPlugin,
+  mockModalDialogPlugin,
   webPluginsAddHandler,
   webPluginsUpdateHandler,
   webPluginsDeleteHandler,
@@ -69,6 +73,18 @@ import {
   BROKEN_PLUGIN_MISSING_PACKAGE,
   INIT_ERROR_PLUGIN_MESSAGE,
 } from "./webplugins";
+export {
+  MEMBER_PLUGIN_ADMIN_ID,
+  MEMBER_PLUGIN_OWNER_ID,
+  MEMBER_PLUGIN_USER_ID,
+  mockMemberPlugins,
+  mockOwnPersonalPlugin,
+  ownPersonalPluginsHandlers,
+  personalPluginsSettings,
+  membersPluginsHandler,
+  memberPluginUpdateHandler,
+  memberPluginDeleteHandler,
+} from "./personalWebPlugins";
 import { activeConnectionsHandler } from "./activeconnections";
 import { backupStorageHandler } from "./backupStorage";
 import { deepLinkHandler } from "./deepLink";
@@ -77,6 +93,7 @@ import { paymentSettingsHandler } from "./paymentSettings";
 import { storageRegionsHandler } from "./storageRegions";
 import { tfaAppCodesHandler } from "./tfaAppCodes";
 import { tfaAppSettingsHandler } from "./tfaAppSettings";
+import { defaultFolderHandler } from "./defaultFolder";
 import { thirdPartyBackupHandler } from "./thirdpartyBackup";
 import {
   whiteLabelLogosAddHandler,
@@ -106,6 +123,10 @@ export {
   settingsAdditionalHandler,
   culturesHandler,
   webPluginsHandler,
+  webPluginsListHandler,
+  mockWorkspaceAppPlugin,
+  mockProfileMenuPlugin,
+  mockModalDialogPlugin,
   webPluginsAddHandler,
   webPluginsUpdateHandler,
   webPluginsDeleteHandler,
@@ -125,6 +146,7 @@ export {
   storageRegionsHandler,
   tfaAppCodesHandler,
   tfaAppSettingsHandler,
+  defaultFolderHandler,
   thirdPartyBackupHandler,
   whiteLabelLogosAddHandler,
   whiteLabelLogosIsDefaultHandler,

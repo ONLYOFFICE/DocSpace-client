@@ -53,6 +53,7 @@ import withFileActions from "../../../../../HOCs/withFileActions";
 import withQuickButtons from "../../../../../HOCs/withQuickButtons";
 import withBadges from "../../../../../HOCs/withBadges";
 import ItemIcon from "../../../../../components/ItemIcon";
+import { getFilesItemClassName } from "../../../../../helpers/filesItemClassName";
 
 const SimpleFilesRow = React.memo((props) => {
   const {
@@ -63,6 +64,7 @@ const SimpleFilesRow = React.memo((props) => {
     onContentFileSelect,
     fileContextClick,
     onDrop,
+    onDropCapture,
     onMouseDown,
     className,
     isDragging,
@@ -81,7 +83,6 @@ const SimpleFilesRow = React.memo((props) => {
     showHotkeyBorder,
     id,
     isRooms,
-    isAIAgentsFolder,
     folderCategory,
     isHighlight,
     badgesComponent,
@@ -103,6 +104,7 @@ const SimpleFilesRow = React.memo((props) => {
   } = props;
 
   const isMobileDevice = isMobileUtile();
+  const badgesBesideMenu = !isMobileDevice || item.isTemplate || !!item.isRoom;
 
   const [isDragActive, setIsDragActive] = React.useState(false);
 
@@ -124,6 +126,7 @@ const SimpleFilesRow = React.memo((props) => {
       icon={item.icon}
       fileExst={item.fileExst}
       isRoom={item.isRoom}
+      roomType={item.roomType}
       isPrivateRoom={item.isPrivateRoom}
       title={item.title}
       logo={item.logo}
@@ -165,9 +168,7 @@ const SimpleFilesRow = React.memo((props) => {
       : EMPTY_OBJECT;
   }, [dragging, isDragging, isDragDisabled]);
 
-  const idWithFileExst = item.fileExst
-    ? `${item.id}_${item.fileExst}`
-    : (item.id ?? "");
+  const idWithFileExst = getFilesItemClassName(item);
 
   React.useEffect(() => {
     if (dragging) {
@@ -229,6 +230,7 @@ const SimpleFilesRow = React.memo((props) => {
         value={value}
         className={classNames("files-item", className, idWithFileExst)}
         onDrop={onDrop}
+        onDropCapture={onDropCapture}
         onMouseDown={onMouseDown}
         dragging={dragging ? isDragging : null}
         onDragOver={onDragOverEvent}
@@ -244,13 +246,9 @@ const SimpleFilesRow = React.memo((props) => {
           element={element}
           mode="modern"
           contentElement={
-            isMobileDevice || isRooms || isAIAgentsFolder
-              ? null
-              : quickButtonsComponent
+            isMobileDevice || isRooms ? null : quickButtonsComponent
           }
-          badgesComponent={
-            !isMobileDevice || item.isTemplate ? badgesComponent : null
-          }
+          badgesComponent={badgesBesideMenu ? badgesComponent : null}
           onSelect={onContentFileSelect}
           onContextClick={fileContextClick}
           isPrivacy={isPrivacy}
@@ -275,7 +273,6 @@ const SimpleFilesRow = React.memo((props) => {
           isDragOver={isDragActive}
           isSmallContainer={isSmallContainer}
           isRooms={isRooms}
-          isAIAgentsFolder={isAIAgentsFolder}
           folderCategory={folderCategory}
           withoutBorder
           isHighlight={isHighlight}
@@ -289,15 +286,10 @@ const SimpleFilesRow = React.memo((props) => {
             sectionWidth={sectionWidth}
             onFilesClick={onFilesClickEvent}
             quickButtons={
-              isMobileDevice || isRooms || isAIAgentsFolder
-                ? quickButtonsComponent
-                : null
+              isMobileDevice || isRooms ? quickButtonsComponent : null
             }
             isRooms={isRooms}
-            isAIAgentsFolder={isAIAgentsFolder}
-            badgesComponent={
-              isMobileDevice && !item.isTemplate ? badgesComponent : null
-            }
+            badgesComponent={badgesBesideMenu ? null : badgesComponent}
           />
         </FilesRow>
       </DragAndDrop>

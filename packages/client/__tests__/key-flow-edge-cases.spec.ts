@@ -43,11 +43,18 @@ import {
   type PrivacyroomHandlerHandle,
 } from "@docspace/shared/__mocks__/handlers";
 import { BASE_URL } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
-import { bootstrapEncryption } from "./fixtures/encryption-helpers";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
+import {
+  passKeySetupExplanation,
+  seedEncryptionKey,
+} from "./fixtures/encryption-helpers";
 
-// Must satisfy PASSPHRASE_SETTINGS in PassphraseModal:
-// length >= 12, uppercase, digits, special characters.
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
+
+// Must satisfy the rules of a new passphrase (PASSPHRASE_SETTINGS): at
+// least 12 characters and no common pattern.
 const STRONG_PASSPHRASE = "Test-Horse-Battery-Staple-99!";
 
 test.describe("Keys management — edge cases", () => {
@@ -66,24 +73,21 @@ test.describe("Keys management — edge cases", () => {
   }) => {
     mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     const generateBtn = page.getByRole("button", {
-      name: "Generate new key",
+      name: "Create key",
       exact: true,
     });
     await expect(generateBtn).toBeVisible({ timeout: 15000 });
     await generateBtn.click();
+    await passKeySetupExplanation(page);
 
-    const passphraseInput = page
-      .locator('input[name="passphrase"], #passphrase input')
-      .first();
+    const passphraseInput = page.getByLabel("Passphrase", { exact: true });
     await expect(passphraseInput).toBeVisible({ timeout: 5000 });
     await passphraseInput.fill(STRONG_PASSPHRASE);
 
-    const confirmInput = page
-      .locator('input[name="confirmPassphrase"], #confirmPassphrase input')
-      .first();
+    const confirmInput = page.getByLabel("Confirm passphrase", { exact: true });
     await confirmInput.fill("different-passphrase-1234");
 
     const continueBtn = page
@@ -110,21 +114,18 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
-      .getByRole("button", { name: "Generate new key", exact: true })
+      .getByRole("button", { name: "Create key", exact: true })
       .click();
+    await passKeySetupExplanation(page);
 
-    const passphraseInput = page
-      .locator('input[name="passphrase"], #passphrase input')
-      .first();
+    const passphraseInput = page.getByLabel("Passphrase", { exact: true });
     await expect(passphraseInput).toBeVisible({ timeout: 5000 });
     await passphraseInput.fill(STRONG_PASSPHRASE);
 
-    await page
-      .locator('input[name="confirmPassphrase"], #confirmPassphrase input')
-      .first()
+    await page.getByLabel("Confirm passphrase", { exact: true })
       .fill(STRONG_PASSPHRASE);
 
     await page
@@ -135,11 +136,14 @@ test.describe("Keys management — edge cases", () => {
     const acknowledge = page.locator("#recoveryPhraseAcknowledged");
     await expect(acknowledge).toBeVisible({ timeout: 5000 });
 
-    const recoveryDialog = page
+    // Closing at this step asks first, since the shown phrase will not be
+    // valid; the close is confirmed.
+    await page.keyboard.press("Escape");
+    const confirmation = page
       .getByRole("dialog")
-      .filter({ hasText: "Save your recovery" });
-    await recoveryDialog
-      .getByRole("button", { name: "Cancel", exact: true })
+      .filter({ hasText: "Close key setup?" });
+    await confirmation
+      .getByRole("button", { name: "Close setup", exact: true })
       .click();
 
     await expect(acknowledge).toBeHidden({ timeout: 5000 });
@@ -179,19 +183,16 @@ test.describe("Keys management — edge cases", () => {
       }),
     );
 
-    await page.goto(`${baseUrl}/profile/keys-management`);
+    await page.goto(`${baseUrl}/profile/encryption`);
 
     await page
-      .getByRole("button", { name: "Generate new key", exact: true })
+      .getByRole("button", { name: "Create key", exact: true })
       .click();
+    await passKeySetupExplanation(page);
 
-    await page
-      .locator('input[name="passphrase"], #passphrase input')
-      .first()
+    await page.getByLabel("Passphrase", { exact: true })
       .fill(STRONG_PASSPHRASE);
-    await page
-      .locator('input[name="confirmPassphrase"], #confirmPassphrase input')
-      .first()
+    await page.getByLabel("Confirm passphrase", { exact: true })
       .fill(STRONG_PASSPHRASE);
 
     await page
@@ -218,7 +219,7 @@ test.describe("Keys management — edge cases", () => {
 
     await acknowledge.check();
     await recoveryDialog
-      .getByRole("button", { name: "Continue", exact: true })
+      .getByRole("button", { name: "Create key", exact: true })
       .click();
 
     const errorToast = page
@@ -229,16 +230,15 @@ test.describe("Keys management — edge cases", () => {
     expect(handleRef.current!.getKeys()).toHaveLength(0);
   });
 
-  test("auto-lock on tab visibility change hides the Lock now button", async ({
+  test("a hidden tab keeps the key unlocked", async ({
     page,
     mockRequest,
     baseUrl,
   }) => {
-    await bootstrapEncryption(page, mockRequest, baseUrl);
+    await seedEncryptionKey(page, mockRequest, baseUrl);
 
-    // The tab-hide lock obeys the auto-lock preference, and the default is
-    // "Off" — enable a preset so hiding the tab actually locks. The legacy
-    // key is migrated to the per-user key on first read.
+    // The shortest preset. The legacy key is migrated to the per-user key on
+    // first read.
     await page.evaluate(() =>
       localStorage.setItem("encryption-auto-lock-timeout-seconds", "300"),
     );
@@ -254,14 +254,129 @@ test.describe("Keys management — edge cases", () => {
       });
     });
 
-    // The visibilitychange listener is (re)registered as auto-lock suspension
-    // clears, so a single dispatch can race that registration. Keep the tab
-    // "hidden" and re-dispatch until the auto-lock takes effect.
-    await expect(async () => {
-      await page.evaluate(() =>
-        document.dispatchEvent(new Event("visibilitychange")),
-      );
-      await expect(lockNowBtn).toBeHidden({ timeout: 1000 });
-    }).toPass({ timeout: 10000 });
+    await page.evaluate(() =>
+      document.dispatchEvent(new Event("visibilitychange")),
+    );
+    await page.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => "visible",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+
+    await expect(lockNowBtn).toBeVisible();
+    await expect(page.getByTestId("keys_unlock_button")).toHaveCount(0);
+  });
+
+  test("Typed passphrase kept", async ({ page, mockRequest, baseUrl }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/encryption`);
+    await page
+      .getByRole("button", { name: "Create key", exact: true })
+      .click();
+    await passKeySetupExplanation(page);
+
+    const passphraseInput = page.getByLabel("Passphrase", { exact: true });
+    await expect(passphraseInput).toBeVisible({ timeout: 5000 });
+    await passphraseInput.fill(STRONG_PASSPHRASE);
+
+    await page.keyboard.press("Escape");
+
+    const confirmation = page
+      .getByRole("dialog")
+      .filter({ hasText: "Close key setup?" });
+    await expect(confirmation).toBeVisible({ timeout: 5000 });
+    await confirmation
+      .getByRole("button", { name: "Cancel", exact: true })
+      .click();
+
+    await expect(confirmation).toBeHidden({ timeout: 5000 });
+    await expect(passphraseInput).toBeVisible();
+    await expect(passphraseInput).toHaveValue(STRONG_PASSPHRASE);
+  });
+
+  test("Typed passphrase kept from the keyboard", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    mockRequest.use(...privacyroomKeysHandlers(TEST_PORT, { initial: [] }));
+
+    await page.goto(`${baseUrl}/profile/encryption`);
+    await page
+      .getByRole("button", { name: "Create key", exact: true })
+      .click();
+    await passKeySetupExplanation(page);
+
+    const passphraseInput = page.getByLabel("Passphrase", { exact: true });
+    await expect(passphraseInput).toBeVisible({ timeout: 5000 });
+    await passphraseInput.fill(STRONG_PASSPHRASE);
+
+    await page.keyboard.press("Escape");
+
+    const confirmation = page
+      .getByRole("dialog")
+      .filter({ hasText: "Close key setup?" });
+    await expect(confirmation).toBeVisible({ timeout: 5000 });
+    const cancel = confirmation.getByRole("button", {
+      name: "Cancel",
+      exact: true,
+    });
+    for (let i = 0; i < 5; i++) {
+      if (await cancel.evaluate((el) => el === document.activeElement)) break;
+      await page.keyboard.press("Tab");
+    }
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    await expect(confirmation).toBeHidden({ timeout: 5000 });
+    await expect(passphraseInput).toBeVisible();
+    await expect(passphraseInput).toHaveValue(STRONG_PASSPHRASE);
+  });
+
+  test("Typed passphrase discarded", async ({ page, mockRequest, baseUrl }) => {
+    const handleRef: { current: PrivacyroomHandlerHandle | null } = {
+      current: null,
+    };
+    mockRequest.use(
+      ...privacyroomKeysHandlers(TEST_PORT, {
+        initial: [],
+        handle: handleRef,
+      }),
+    );
+
+    await page.goto(`${baseUrl}/profile/encryption`);
+    const generateBtn = page.getByRole("button", {
+      name: "Create key",
+      exact: true,
+    });
+    await generateBtn.click();
+    await passKeySetupExplanation(page);
+
+    const passphraseInput = page.getByLabel("Passphrase", { exact: true });
+    await expect(passphraseInput).toBeVisible({ timeout: 5000 });
+    await passphraseInput.fill(STRONG_PASSPHRASE);
+
+    await page.keyboard.press("Escape");
+
+    const confirmation = page
+      .getByRole("dialog")
+      .filter({ hasText: "Close key setup?" });
+    await expect(confirmation).toBeVisible({ timeout: 5000 });
+    await confirmation
+      .getByRole("button", { name: "Close setup", exact: true })
+      .click();
+
+    await expect(confirmation).toBeHidden({ timeout: 5000 });
+    await expect(passphraseInput).toBeHidden({ timeout: 5000 });
+    await expect(generateBtn).toBeVisible();
+
+    const writes = handleRef.current!
+      .getRequests()
+      .filter((r) => r.method === "POST" || r.method === "PUT");
+    expect(writes).toHaveLength(0);
+    expect(handleRef.current!.getKeys()).toHaveLength(0);
   });
 });

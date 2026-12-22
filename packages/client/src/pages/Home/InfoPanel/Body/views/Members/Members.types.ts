@@ -45,6 +45,7 @@ import DialogsStore from "SRC_DIR/store/DialogsStore";
 import FilesStore from "SRC_DIR/store/FilesStore";
 import InfoPanelStore from "SRC_DIR/store/InfoPanelStore";
 import PublicRoomStore from "SRC_DIR/store/PublicRoomStore";
+import SecondaryProgressDataStore from "SRC_DIR/store/SecondaryProgressDataStore";
 import SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
 
 export enum TInfoPanelMemberType {
@@ -96,6 +97,9 @@ export type MembersProps = {
   isPublicRoom?: boolean;
   isCustomRoom?: boolean;
 
+  setLinkParams?: DialogsStore["setLinkParams"];
+  setEditLinkPanelIsVisible?: DialogsStore["setEditLinkPanelIsVisible"];
+
   primaryLink?: PublicRoomStore["primaryLink"];
   additionalLinks?: PublicRoomStore["additionalLinks"];
   hasExternalLinks?: boolean;
@@ -138,7 +142,9 @@ export type UserProps = {
   searchValue: string;
 
   index?: number;
-  isAIAgentsFolderRoot?: boolean;
+
+  /** The room's key list holds no key of this member. */
+  hasNoKey?: boolean;
 
   changeUserRole: (
     option: TOption,
@@ -152,6 +158,8 @@ export type UserProps = {
   setRemoveUserConfirmation?: DialogsStore["setRemoveUserConfirmation"];
 
   getActiveUploadCountForRoom?: (roomId: string | number) => number;
+  setSecondaryProgressBarData?: SecondaryProgressDataStore["setSecondaryProgressBarData"];
+  selfId?: string;
 };
 
 export type LinkRowProps = {
@@ -175,6 +183,7 @@ export type LinkRowProps = {
   isCustomRoom: boolean;
   setExternalLink?: PublicRoomStore["setExternalLink"];
   deleteExternalLink?: PublicRoomStore["deleteExternalLink"];
+  selfId?: string;
 };
 
 export type UseMembersProps = {

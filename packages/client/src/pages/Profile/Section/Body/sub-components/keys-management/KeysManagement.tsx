@@ -44,32 +44,37 @@ import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { useEncryption } from "@docspace/shared/context/encryption";
+import { activateAsButton } from "@docspace/shared/dialogs/key-dialog-keys";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import {
+  DEVICE_UNLOCK_MAX_AGE_MS,
   forgetDeviceUnlock,
-  hasDeviceUnlock,
+  getDeviceUnlockWrittenAt,
 } from "@docspace/shared/services/encryption/device-unlock-store";
+import { broadcastLock } from "@docspace/shared/services/encryption/lock-broadcast";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
+import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
+import { LANGUAGE } from "@onlyoffice/apps-ui-kit/constants";
 import {
   enrollPasskeyUnlock,
   hasPasskeyUnlock,
   isPasskeyUnlockAvailable,
   removePasskeyUnlock,
 } from "@docspace/shared/services/encryption/passkey-unlock";
-import { getActiveKeyId } from "@docspace/shared/services/encryption/active-key-preference";
 import { getBrandName } from "@docspace/shared/constants/brands";
 import type { TEncryptionKeyPair } from "@docspace/shared/api/privacy/types";
 import { getEncryptionKeys } from "@docspace/shared/api/privacy";
 
-import { AutoLockSetting } from "./AutoLockSetting";
+import { AutoLockSetting } from "SRC_DIR/components/AutoLockSetting/AutoLockSetting";
 import { KeysList } from "./KeysList";
 import { useGenerateKeyFlow } from "@docspace/shared/dialogs/key-generation";
 import { useRecoverKeyFlow } from "@docspace/shared/dialogs/key-recovery";
 import { useImportKeyFlow } from "./flows/useImportKeyFlow";
 import { useDeleteKeyFlow } from "./flows/useDeleteKeyFlow";
-import { useSwitchKeyFlow } from "./flows/useSwitchKeyFlow";
+import { useDeleteUnusedKeysFlow } from "./flows/useDeleteUnusedKeysFlow";
 import { useExportKeyFlow } from "./flows/useExportKeyFlow";
 import { useRotatePassphraseFlow } from "./flows/useRotatePassphraseFlow";
 import { useResetKeysFlow } from "./flows/useResetKeysFlow";
-import { useRotateIdentityForRooms } from "./flows/useRotateIdentityForRooms";
 
 import styles from "./KeysManagement.module.scss";
 
@@ -78,13 +83,6 @@ type KeysManagementProps = {
   setUserEncryptionKeys?: (keys: TEncryptionKeyPair[]) => void;
   userId?: string;
   userEmail?: string;
-  setSecondaryProgressBarData?: (data: {
-    operation: string;
-    operationId: string;
-    percent?: number;
-    completed?: boolean;
-    alert?: boolean;
-  }) => void;
 };
 
 const KeysManagement = ({
@@ -92,26 +90,47 @@ const KeysManagement = ({
   setUserEncryptionKeys,
   userId,
   userEmail,
-  setSecondaryProgressBarData,
 }: KeysManagementProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isUnlocked, lock, getIdentity, requireIdentity, publicKey } =
-    useEncryption();
-  const [deviceRemembered, setDeviceRemembered] = useState(false);
+  const {
+    isUnlocked,
+    lock,
+    lockAfterKeyRemoval,
+    lockAfterReseal,
+    getIdentity,
+    requireIdentity,
+    publicKey,
+  } = useEncryption();
+  /** Formatted date the remembered-device record expires, or null. */
+  const [rememberedUntil, setRememberedUntil] = useState<string | null>(null);
   const [passkeyPlatformOk, setPasskeyPlatformOk] = useState(false);
   const [passkeyEnrolled, setPasskeyEnrolled] = useState(false);
   const [passkeyBusy, setPasskeyBusy] = useState(false);
 
-  const hasKeys = !!encryptionKeys && encryptionKeys.length > 0;
+  // A list that has not loaded is unknown, not empty: no key is offered
+  // until the server has answered.
+  // Spec: key-management, "Generate a new key"
+  const keysKnown = Array.isArray(encryptionKeys);
+  const hasKeys = keysKnown && encryptionKeys.length > 0;
+  const offerNewKey = keysKnown && !hasKeys;
+  const [keysLoadFailed, setKeysLoadFailed] = useState(false);
 
   useEffect(() => {
     if (!userId) {
-      setDeviceRemembered(false);
+      setRememberedUntil(null);
       return undefined;
     }
     let cancelled = false;
-    void hasDeviceUnlock(userId).then((remembered) => {
-      if (!cancelled) setDeviceRemembered(remembered);
+    void getDeviceUnlockWrittenAt(userId).then((writtenAt) => {
+      if (cancelled) return;
+      setRememberedUntil(
+        writtenAt === null
+          ? null
+          : getCorrectDate(
+              getCookie(LANGUAGE) || "",
+              new Date(writtenAt + DEVICE_UNLOCK_MAX_AGE_MS).toISOString(),
+            ),
+      );
     });
     return () => {
       cancelled = true;
@@ -121,7 +140,9 @@ const KeysManagement = ({
   const handleForgetDevice = useCallback(() => {
     if (!userId) return;
     void forgetDeviceUnlock(userId).then(() => {
-      setDeviceRemembered(false);
+      // Spec: private-rooms/key-management, "A lock reaches every tab of the user"
+      broadcastLock(userId);
+      setRememberedUntil(null);
       toastr.success(t("Common:DeviceUnlockForgotten"));
     });
   }, [userId, t]);
@@ -192,27 +213,31 @@ const KeysManagement = ({
     }
   }, [setUserEncryptionKeys]);
 
-  const { rotationProgress, rotateForAllRooms } = useRotateIdentityForRooms({
-    setSecondaryProgressBarData,
-  });
+  const loadKeys = useCallback(async () => {
+    setKeysLoadFailed(false);
+    try {
+      const fresh = await getEncryptionKeys();
+      setUserEncryptionKeys?.(fresh ?? []);
+    } catch (error) {
+      console.error("Failed to load keys:", error);
+      setKeysLoadFailed(true);
+    }
+  }, [setUserEncryptionKeys]);
 
-  const switchKey = useSwitchKeyFlow({
-    userId,
-    encryptionKeys,
-    requireIdentity,
-    rotateForAllRooms,
-    refreshKeysFromServer,
-  });
+  useEffect(() => {
+    if (!keysKnown) void loadKeys();
+    // Loaded once on mount; a failure is retried from the page.
+  }, []);
 
   const generate = useGenerateKeyFlow({
     userId,
     accountLabel: userEmail,
-    hasExistingKeys: hasKeys,
+    hasExistingKeys: !offerNewKey,
     refreshKeysFromServer,
   });
   const importFlow = useImportKeyFlow({
     userId,
-    hasExistingKeys: hasKeys,
+    hasExistingKeys: !offerNewKey,
     refreshKeysFromServer,
   });
   const recover = useRecoverKeyFlow({
@@ -224,6 +249,7 @@ const KeysManagement = ({
     userId,
     encryptionKeys,
     refreshKeysFromServer,
+    lockAfterKeyRemoval,
   });
 
   const handleForgotPassphrase = useCallback(
@@ -240,170 +266,234 @@ const KeysManagement = ({
   const remove = useDeleteKeyFlow({
     userId,
     refreshKeysFromServer,
+    lockAfterKeyRemoval,
+    onForgotPassphrase: handleForgotPassphrase,
+  });
+  const deleteUnused = useDeleteUnusedKeysFlow({
+    userId,
+    encryptionKeys,
+    refreshKeysFromServer,
     onForgotPassphrase: handleForgotPassphrase,
   });
   const exportFlow = useExportKeyFlow({
     onForgotPassphrase: handleForgotPassphrase,
   });
+  const applyReplacedEnvelope = useCallback(
+    (replaced: TEncryptionKeyPair) => {
+      setUserEncryptionKeys?.(
+        (encryptionKeys ?? []).map((key) =>
+          key.id === replaced.id ? replaced : key,
+        ),
+      );
+    },
+    [encryptionKeys, setUserEncryptionKeys],
+  );
   const rotate = useRotatePassphraseFlow({
     userId,
     refreshKeysFromServer,
+    onEnvelopeReplaced: applyReplacedEnvelope,
+    lockAfterReseal,
     onForgotPassphrase: handleForgotPassphrase,
   });
-
-  const isRotating = rotationProgress !== null;
 
   const busy =
     generate.isPending ||
     importFlow.isPending ||
     remove.isPending ||
+    deleteUnused.isPending ||
     exportFlow.isPending ||
     rotate.isPending ||
     recover.isPending ||
-    reset.isPending ||
-    switchKey.isPending ||
-    isRotating;
-
-  const handleSelectActive = useCallback(
-    (keyId: string) => {
-      if (busy) return;
-      void switchKey.switchTo(keyId);
-    },
-    [busy, switchKey],
-  );
+    reset.isPending;
 
   return (
     <div className={styles.sectionBody}>
-      <KeysList
-        keys={encryptionKeys || []}
-        activeKeyId={getActiveKeyId(userId)}
-        onDelete={remove.request}
-        onExport={exportFlow.request}
-        onRotate={rotate.request}
-        onSelectActive={handleSelectActive}
-        isDeleting={remove.isPending}
-        deletingKeyId={remove.pendingId}
-      />
-      <div className={styles.contentBody}>
-        <div className={styles.inputGroup}>
-          <Button
-            primary
-            size={ButtonSize.small}
-            onClick={generate.request}
-            label={t("Common:GenerateNewKey")}
-            isLoading={generate.isPending}
-            isDisabled={busy}
-          />
-          {importFlow.fileInput}
-        </div>
-        <div className={styles.secondaryActions}>
-          <Link
-            type={LinkType.action}
-            fontWeight="600"
-            fontSize="13px"
-            isHovered
-            onClick={() => {
-              if (!busy) importFlow.request();
-            }}
-            dataTestId="import_key_link"
-          >
-            {t("Common:ImportKey")}
-          </Link>
-          {recover.available ? (
-            <Link
-              type={LinkType.action}
-              fontWeight="600"
-              fontSize="13px"
-              isHovered
-              onClick={() => {
-                if (!busy) recover.request();
-              }}
-              dataTestId="use_recovery_phrase_link"
-            >
-              {t("Common:UseRecoveryPhrase")}
-            </Link>
-          ) : null}
-        </div>
-        {isRotating && rotationProgress ? (
-          <div className={styles.rotationProgress} role="status">
-            <span>
-              {t("Common:ReEncryptingFiles")} (
-              {rotationProgress.roomsDone}/{rotationProgress.roomsTotal})
-            </span>
-          </div>
-        ) : null}
-      </div>
-      {switchKey.pendingState && !switchKey.isDismissed && !isRotating ? (
-        <div className={styles.resumeSection} data-testid="resume_rotation_banner">
-          <span className={styles.resetHint}>
-            {t("Common:ResumeReEncryptionHint")}
-          </span>
-          <div className={styles.resumeActions}>
+      {/* Spec: private-rooms/key-management, "Keys management opens with an introduction" */}
+      <Text as="p" className={styles.intro} dataTestId="keys_management_intro">
+        {t("Common:KeysManagementIntro")}
+      </Text>
+      {/* A list that failed to load is reported by the block below. */}
+      {!keysKnown && keysLoadFailed ? null : (
+        <KeysList
+          keyState={hasKeys ? (isUnlocked ? "unlocked" : "locked") : undefined}
+          keys={keysKnown ? encryptionKeys : null}
+          onDelete={remove.request}
+          onExport={exportFlow.request}
+          onRotate={rotate.request}
+          isDeleting={remove.isPending}
+          deletingKeyId={remove.pendingId}
+          unlockAction={
             <Button
+              primary
               size={ButtonSize.small}
               onClick={() => {
-                if (!busy && switchKey.pendingState) {
-                  void switchKey.switchTo(switchKey.pendingState.newKeyId);
-                }
+                void requireIdentity();
               }}
-              label={t("Common:ResumeReEncryptionCta")}
-              isLoading={switchKey.isPending}
+              label={t("Common:UnlockKey")}
               isDisabled={busy}
+              testId="keys_unlock_button"
             />
-            <Link
-              type={LinkType.action}
-              fontWeight="600"
-              fontSize="13px"
-              isHovered
-              onClick={switchKey.dismiss}
-              dataTestId="resume_rotation_dismiss_link"
-            >
-              {t("Common:Later")}
-            </Link>
-          </div>
-        </div>
-      ) : null}
-      {hasKeys ? (
-        <div className={styles.deviceSection}>
-          <Text fontSize="14px" fontWeight={600}>
-            {t("Common:ThisDevice")}
-          </Text>
-          <AutoLockSetting />
-          {passkeyPlatformOk || passkeyEnrolled ? (
-            <div className={styles.toggleRow}>
-              <ToggleButton
-                className={styles.deviceToggle}
-                isChecked={passkeyEnrolled}
-                isLoading={passkeyBusy}
-                isDisabled={busy || (!passkeyEnrolled && !isUnlocked)}
-                onChange={() => {
-                  if (passkeyEnrolled) handleRemovePasskey();
-                  else void handleEnrollPasskey();
-                }}
-                dataTestId="passkey_unlock_toggle"
+          }
+          noKeyActions={
+            <>
+              <Button
+                primary
+                size={ButtonSize.small}
+                onClick={generate.request}
+                label={t("Common:GenerateNewKey")}
+                isLoading={generate.isPending}
+                isDisabled={busy}
               />
-              <Text>{t("Common:PasskeyUnlockLabel")}</Text>
-            </div>
-          ) : null}
-          {deviceRemembered ? (
-            <div className={styles.deviceRow}>
-              <Text fontSize="13px">{t("Common:RememberDeviceLabel")}</Text>
+              {importFlow.fileInput}
               <Link
                 type={LinkType.action}
                 fontWeight="600"
                 fontSize="13px"
                 isHovered
                 onClick={() => {
-                  if (!busy) handleForgetDevice();
+                  if (!busy) importFlow.request();
                 }}
-                dataTestId="forget_device_link"
+                role="button"
+                tabIndex={0}
+                onKeyDown={activateAsButton}
+                dataTestId="import_key_link"
               >
-                {t("Common:ForgetDeviceButton")}
+                {t("Common:ImportKey")}
               </Link>
+            </>
+          }
+        />
+      )}
+      {deleteUnused.unusedCount > 0 ? (
+        <div className={styles.resetSection} data-testid="unused_keys_notice">
+          <span className={styles.resetHint}>
+            {t("Common:UnusedEncryptionKeysNotice", {
+              count: deleteUnused.unusedCount,
+            })}
+          </span>
+          <Button
+            className={styles.resetButton}
+            size={ButtonSize.small}
+            onClick={deleteUnused.request}
+            label={t("Common:DeleteUnusedEncryptionKeys")}
+            isLoading={deleteUnused.isPending}
+            isDisabled={busy}
+          />
+        </div>
+      ) : null}
+      {!keysKnown && keysLoadFailed ? (
+        <div className={styles.resetSection} data-testid="keys_load_failed">
+          <span className={styles.resetHint}>
+            {t("Common:EncryptionKeysLoadFailed")}
+          </span>
+          <Button
+            className={styles.resetButton}
+            size={ButtonSize.small}
+            onClick={loadKeys}
+            label={t("Common:TryAgain")}
+          />
+        </div>
+      ) : null}
+      {/* Spec: private-rooms/key-management, "Recovery phrase has a block of its own in Keys management" */}
+      {recover.available ? (
+        <div className={styles.recoverySection} data-testid="recovery_section">
+          <div className={styles.sectionHead}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+              {t("Common:RecoveryPhraseTitle")}
+            </Text>
+            <Text as="p" className={styles.recoveryText}>
+              {t("Common:RecoveryPhraseSectionText")}
+            </Text>
+          </div>
+          <Link
+            type={LinkType.action}
+            fontWeight="600"
+            fontSize="13px"
+            isHovered
+            onClick={() => {
+              if (!busy) recover.request();
+            }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={activateAsButton}
+            dataTestId="use_recovery_phrase_link"
+          >
+            {t("Common:UseRecoveryPhrase")}
+          </Link>
+        </div>
+      ) : null}
+      {hasKeys ? (
+        // Spec: private-rooms/key-management, "Key lock settings are grouped and explained"
+        <div className={styles.deviceSection} data-testid="key_lock_section">
+          <div className={styles.sectionHead}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+              {t("Common:KeyLock")}
+            </Text>
+            <Text as="p" className={styles.settingHint}>
+              {t("Common:KeyLockBrowserNote")}
+            </Text>
+          </div>
+          {/* Spec: private-rooms/key-management, "Key lock settings wait for the unlock" */}
+          <div className={styles.setting}>
+            <AutoLockSetting
+              isDisabled={!isUnlocked}
+              hint={
+                <Text as="p" className={styles.settingHint}>
+                  {t("Common:AutoLockHint")}
+                </Text>
+              }
+            />
+          </div>
+          {passkeyPlatformOk || passkeyEnrolled ? (
+            <div className={styles.setting}>
+              <div className={styles.toggleRow}>
+                <ToggleButton
+                  className={styles.deviceToggle}
+                  isChecked={passkeyEnrolled}
+                  isLoading={passkeyBusy}
+                  isDisabled={busy || !isUnlocked}
+                  onChange={() => {
+                    if (passkeyEnrolled) handleRemovePasskey();
+                    else void handleEnrollPasskey();
+                  }}
+                  label={t("Common:PasskeyUnlockLabel")}
+                  dataTestId="passkey_unlock_toggle"
+                />
+              </div>
+              <Text as="p" className={styles.settingHint}>
+                {t("Common:PasskeyUnlockHint")}
+              </Text>
+            </div>
+          ) : null}
+          {rememberedUntil ? (
+            <div className={styles.deviceRow}>
+              <Text fontSize="13px" dataTestId="device_remembered_until">
+                {t("Common:DeviceUnlockRememberedUntil", {
+                  date: rememberedUntil,
+                })}
+              </Text>
+              {/* Spec: private-rooms/key-management, "Forget device and Lock now are offered one at a time" */}
+              {isUnlocked ? null : (
+                <Link
+                  type={LinkType.action}
+                  fontWeight="600"
+                  fontSize="13px"
+                  isHovered
+                  onClick={() => {
+                    if (!busy) handleForgetDevice();
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={activateAsButton}
+                  dataTestId="forget_device_link"
+                >
+                  {t("Common:ForgetDeviceButton")}
+                </Link>
+              )}
             </div>
           ) : null}
           {isUnlocked ? (
-            <div className={styles.deviceRow}>
+            <div className={styles.setting}>
               <Link
                 type={LinkType.action}
                 fontWeight="600"
@@ -412,37 +502,47 @@ const KeysManagement = ({
                 onClick={() => {
                   if (busy) return;
                   lock();
-                  setDeviceRemembered(false);
+                  setRememberedUntil(null);
                   toastr.success(t("Common:EncryptionLocked"));
                 }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={activateAsButton}
                 dataTestId="lock_now_link"
               >
                 {t("Common:LockNow")}
               </Link>
+              <Text as="p" className={styles.settingHint}>
+                {t("Common:LockNowHint")}
+              </Text>
             </div>
           ) : null}
         </div>
       ) : null}
       {reset.available ? (
-        <div className={styles.resetSection}>
-          <span className={styles.resetHint}>
-            {t("Common:ResetEncryptionKeysHint")}
-          </span>
-          <Button
-            className={styles.resetButton}
-            size={ButtonSize.small}
-            onClick={reset.request}
-            label={t("Common:ResetEncryptionKeysCta")}
-            isLoading={reset.isPending}
-            isDisabled={busy}
+        // Spec: private-rooms/key-management, "Reset all keys with a typed token"
+        <div className={styles.resetBlock} data-testid="reset_keys_block">
+          <KeyWarningBar
+            danger
+            title={t("Common:ResetEncryptionKeysTitle")}
+            text={t("Common:ResetEncryptionKeysHint")}
+            action={
+              <Button
+                size={ButtonSize.small}
+                onClick={reset.request}
+                label={t("Common:ResetKey")}
+                isLoading={reset.isPending}
+                isDisabled={busy}
+              />
+            }
           />
         </div>
       ) : null}
       {generate.modals}
-      {switchKey.modals}
       {importFlow.modals}
       {recover.modals}
       {remove.modals}
+      {deleteUnused.modals}
       {exportFlow.modals}
       {rotate.modals}
       {reset.modals}
@@ -450,14 +550,12 @@ const KeysManagement = ({
   );
 };
 
-export default inject(({ userStore, uploadDataStore }: TStore) => {
+export default inject(({ userStore }: TStore) => {
   const { encryptionKeys, setUserEncryptionKeys, user } = userStore;
   return {
     encryptionKeys,
     setUserEncryptionKeys,
     userId: user?.id ? String(user.id) : undefined,
     userEmail: user?.email,
-    setSecondaryProgressBarData:
-      uploadDataStore.secondaryProgressDataStore.setSecondaryProgressBarData,
   };
 })(observer(KeysManagement));

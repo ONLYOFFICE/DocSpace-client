@@ -1,0 +1,29 @@
+{
+  "key_path": "TryAgainLater",
+  "content": "Try again later.",
+  "content_en_sha1_hash": "fdbd645ec0a71fc9092c19f5d9cabf8f10eb1556",
+  "created_at": "2026-11-30T11:30:05.000Z",
+  "updated_at": "2026-12-07T07:47:33.790Z",
+  "comment": {
+    "text": "Text under the heading 'Too many attempts' on the page of an external link of a private room. Tells the visitor to try again later. One short sentence with a period.",
+    "is_auto": true,
+    "updated_at": "2026-11-30T11:30:05.000Z",
+    "model": "claude-opus-5-5"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PrivateLink/index.tsx",
+      "line_number": 156,
+      "context": "break;\n case \"blocked\":\n setView({\n kind: \"message\",\n header: t(\"Common:TooManyAttempts\"),\n body: t(\"Common:TryAgainLater\"),\n });\n break;\n case \"expired\":\n setView({ kind: \"message\", header: t(\"Common:LinkExpired\") });\n break;",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

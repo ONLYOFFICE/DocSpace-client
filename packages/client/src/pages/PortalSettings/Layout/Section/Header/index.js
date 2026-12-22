@@ -39,17 +39,15 @@ import ActionsHeaderTouchReactSvgUrl from "PUBLIC_DIR/images/actions.header.touc
 
 import React, { useCallback } from "react";
 import { inject, observer } from "mobx-react";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { useNavigate, useLocation } from "react-router";
 import { withTranslation } from "react-i18next";
 import { Heading } from "@onlyoffice/apps-ui-kit/components/heading";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
-import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table";
+import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table-group-menu";
 import { DropDownItem } from "@docspace/shared/components/drop-down-item";
 import { isMobile } from "@docspace/shared/utils";
 import withLoading from "SRC_DIR/HOCs/withLoading";
-import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
-import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
+import PaidBadge from "SRC_DIR/components/PaidBadge";
 import { DeviceType } from "@docspace/shared/enums";
 
 import TariffBar from "SRC_DIR/components/TariffBar";
@@ -64,6 +62,7 @@ import {
 } from "../../../utils";
 import LoaderSectionHeader from "../loaderSectionHeader";
 import { getBrandName } from "@docspace/shared/constants/brands";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 import classNames from "classnames";
 
@@ -104,7 +103,6 @@ const SectionHeaderContent = (props) => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const { isBase } = useTheme();
 
   const isOAuth = location.pathname.includes("oauth");
 
@@ -116,7 +114,7 @@ const SectionHeaderContent = (props) => {
   });
 
   const getArrayOfParams = useCallback(() => {
-    const path = location.pathname;
+    const path = stripPluginPath(location.pathname);
     const arrayPath = path.split("/");
     const arrayOfParams = arrayPath.filter((param) => {
       return param && param !== "filter" && param !== "portal-settings";
@@ -348,16 +346,9 @@ const SectionHeaderContent = (props) => {
             <div className="settings-section_header">
               <div className="header">{translatedHeader}</div>
               {isNeedPaidIcon ? (
-                <Badge
-                  backgroundColor={
-                    isBase
-                      ? globalColors.favoritesStatus
-                      : globalColors.favoriteStatusDark
-                  }
-                  label={t("Common:Paid")}
+                <PaidBadge
                   fontWeight="700"
                   className="settings-section_badge"
-                  isPaidBadge
                 />
               ) : (
                 ""

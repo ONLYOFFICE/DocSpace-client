@@ -41,13 +41,21 @@ import Section from "@onlyoffice/apps-ui-kit/components/section";
 import { DeviceType } from "@docspace/shared/enums";
 
 import withLoading from "SRC_DIR/HOCs/withLoading";
+
 import { isPluginPage } from "SRC_DIR/helpers/plugins/utils";
 
-import SectionWrapper from "SRC_DIR/components/Section";
 import PortalSettingsSidebar from "SRC_DIR/components/PortalSettingsSidebar";
+import SectionWrapper from "SRC_DIR/components/Section";
+import { usePluginFloatingButton } from "SRC_DIR/components/Section/usePluginFloatingButton";
 
 import SectionHeaderContent from "./Section/Header";
 import Warning from "./WarningComponent";
+
+const SettingsSection = observer((props) => {
+  const pluginFloatingButtonProps = usePluginFloatingButton();
+
+  return <SectionWrapper {...props} {...pluginFloatingButtonProps} />;
+});
 
 const Layout = ({
   currentProductId,
@@ -58,11 +66,18 @@ const Layout = ({
   enablePlugins,
   isInitPlugins,
   initPlugins,
+  needPageReload,
   setIsPortalSettingsLoading,
 
   currentDeviceType,
 }) => {
   const location = useLocation();
+
+  useEffect(() => {
+    if (!needPageReload) return;
+
+    return () => window.location.reload();
+  }, [needPageReload]);
 
   useEffect(() => {
     const sel = window.getSelection?.();
@@ -85,7 +100,7 @@ const Layout = ({
     <>
       <PortalSettingsSidebar />
       {!isGeneralPage ? (
-        <SectionWrapper viewAs="settings" withBodyScroll settingsStudio>
+        <SettingsSection viewAs="settings" withBodyScroll settingsStudio>
           {!isPluginPage() ? (
             <Section.SectionHeader>
               <SectionHeaderContent />
@@ -99,7 +114,7 @@ const Layout = ({
           ) : null}
 
           <Section.SectionBody>{children}</Section.SectionBody>
-        </SectionWrapper>
+        </SettingsSection>
       ) : null}
     </>
   );
@@ -121,7 +136,11 @@ export default inject(
       enablePlugins,
       currentDeviceType,
     } = settingsStore;
-    const { isInit: isInitPlugins, initPlugins } = pluginStore;
+    const {
+      isInit: isInitPlugins,
+      initPlugins,
+      needPageReload,
+    } = pluginStore;
     const { setIsPortalSettingsLoading } = clientLoadingStore;
 
     return {
@@ -132,6 +151,7 @@ export default inject(
       enablePlugins,
       isInitPlugins,
       initPlugins,
+      needPageReload,
       setIsPortalSettingsLoading,
 
       currentDeviceType,

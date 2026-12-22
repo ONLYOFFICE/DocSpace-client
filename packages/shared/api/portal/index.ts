@@ -289,6 +289,20 @@ export function continuePortal(confirmKey: Nullable<string> = null) {
   return request(options);
 }
 
+export function unblockPortal(confirmKey: Nullable<string> = null) {
+  const options = {
+    method: "put",
+    url: "/portal/unblock",
+    // 401 here refuses the link (an earlier block, or the portal is no longer
+    // blocked), not a session: it must reach the caller instead of signing out.
+    skipLogout: true,
+  };
+
+  if (confirmKey) options.headers = { confirm: confirmKey };
+
+  return request(options);
+}
+
 export function deletePortal(confirmKey: Nullable<string> = null) {
   const options = {
     method: "delete",
@@ -491,15 +505,21 @@ export async function getWalletPayer(refresh?: boolean, signal?: AbortSignal) {
   return user;
 }
 
+// Longer than the server waits for the billing service (60 s) and then for the
+// balance (about 15 s): a client that gives up first reads the old balance while
+// the charge is still on its way.
+const DEPOSIT_TIMEOUT = 120_000;
+
 export async function saveDeposite(amount: number, currency: string) {
   return request({
     method: "post",
     url: "/portal/payment/deposit",
+    timeout: DEPOSIT_TIMEOUT,
     data: {
       amount,
       currency,
     },
-  }) as string;
+  }) as Promise<boolean | null | undefined>;
 }
 
 export async function startTransactionHistoryReport(
@@ -644,3 +664,23 @@ export const setAiModelRestrictions = async (
   });
 };
 
+export async function setUserAILimits(
+  userIds: string[],
+  amountValue: number,
+  period: string,
+) {
+  const res = (await request({
+    method: "put",
+    url: "/portal/payment/servicelimit/participants",
+    data: { userIds, amountValue, period },
+  })) as number;
+
+  return res;
+}
+
+export async function deleteServiceLimit(id: number) {
+  await request({
+    method: "delete",
+    url: `/portal/payment/servicelimit/${id}`,
+  });
+}

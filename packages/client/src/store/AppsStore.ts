@@ -59,7 +59,7 @@
 // content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-import { makeAutoObservable, runInAction } from "mobx";
+import { makeAutoObservable, runInAction, when } from "mobx";
 
 import SocketHelper, {
   SocketCommands,
@@ -74,7 +74,15 @@ import {
 } from "@docspace/shared/api/apps";
 import type { TApp } from "@docspace/shared/api/apps/types";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
+import { isPrivateRoomsOptInValue } from "@docspace/shared/utils/privateRooms";
+import { isSdkFrameWindow } from "@docspace/shared/utils/common";
 import { isAppTemporarilyDisabled } from "SRC_DIR/helpers/disabled-apps";
+
+const PRIVATE_ROOMS_APP_ID = "e2e-rooms";
+
+// How long an SDK frame waits for its configuration before it treats the
+// host as not opted in.
+const FRAME_CONFIG_TIMEOUT = 5000;
 
 class AppsStore {
   apps: TApp[] = [];
@@ -90,13 +98,42 @@ class AppsStore {
 
   settingsStore: SettingsStore;
 
+  isSdkFrame = isSdkFrameWindow();
+
+  // Spec: private-rooms/feature-gating, "Client in an embedded frame takes the host opt-in"
+  framePrivateRoomsOptIn = false;
+
+  // An SDK frame learns the host's opt-in only from its configuration.
+  isFrameOptInSettled = !this.isSdkFrame;
+
   constructor(settingsStore: SettingsStore) {
     this.settingsStore = settingsStore;
 
     makeAutoObservable(this);
 
     this.subscribeToSocket();
+
+    if (!this.isFrameOptInSettled) {
+      when(() => !!this.settingsStore.frameConfig, {
+        timeout: FRAME_CONFIG_TIMEOUT,
+      })
+        .then(() =>
+          this.settleFrameOptIn(this.settingsStore.frameConfig?.privateRooms),
+        )
+        .catch(() => this.settleFrameOptIn(false));
+    }
   }
+
+  settleFrameOptIn = (value: unknown) => {
+    this.framePrivateRoomsOptIn = isPrivateRoomsOptInValue(value);
+    this.isFrameOptInSettled = true;
+  };
+
+  /** Resolves once an SDK frame knows whether its host opted in. */
+  waitForFrameOptIn = async () => {
+    if (this.isFrameOptInSettled) return;
+    await when(() => this.isFrameOptInSettled);
+  };
 
   private subscribeToSocket = () => {
     SocketHelper?.emit(SocketCommands.Subscribe, {
@@ -159,10 +196,13 @@ class AppsStore {
 
   // Apps can be switched off only on a standalone installation. In SaaS every
   // app is on and stays on: the switch is not offered and the server's enabled
-  // flags are not consulted.
+  // flags are not consulted, but for the E2E rooms app (see isInstalled).
   get canManageApps() {
     return this.settingsStore.standalone;
   }
+
+  isDecidedByList = (id: string): boolean =>
+    this.canManageApps || id === PRIVATE_ROOMS_APP_ID;
 
   // Whether the app is on offer - in the sidebar, on the dashboard and at its
   // URL. Optimistic until the list arrives, since every app ships enabled by
@@ -171,9 +211,28 @@ class AppsStore {
   // unless the list failed to load (`isLoadFailed`).
   isInstalled = (id: string): boolean => {
     if (isAppTemporarilyDisabled(id)) return false;
-    if (!this.canManageApps || !this.isLoaded) return true;
+    if (!this.isLoaded) return true;
+    // The server closes private rooms by the state of their app on every
+    // installation, so that one app is read outside standalone too.
+    if (!this.isDecidedByList(id)) return true;
     return this.isEnabled(id);
   };
+
+  // Spec: private-rooms/sidebar-section, "Section availability follows the E2E rooms app"
+  get isPrivateRoomsSectionAvailable() {
+    if (this.isSdkFrame && !this.framePrivateRoomsOptIn) return false;
+    return this.isInstalled(PRIVATE_ROOMS_APP_ID);
+  }
+
+  // The app is switched off on a portal that can switch apps. The dashboard
+  // then keeps its card, marked as disabled, for whoever may switch it on.
+  get isPrivateRoomsAppSwitchedOff() {
+    if (this.isSdkFrame && !this.framePrivateRoomsOptIn) return false;
+    if (!this.canManageApps || !this.isLoaded) return false;
+    return !(
+      this.apps.find((a) => a.id === PRIVATE_ROOMS_APP_ID)?.enabled ?? false
+    );
+  }
 
   getSettings = <T = Record<string, unknown>>(id: string): T | undefined => {
     return this.apps.find((a) => a.id === id)?.settings as T | undefined;
@@ -208,7 +267,6 @@ class AppsStore {
       const settings = await this.fetchAppSettings<{ installed?: boolean }>(id);
       return !settings?.installed;
     }
-    if (id === "ai-agents") return false;
     const settings = await this.fetchAppSettings(id);
     return !settings;
   };
@@ -236,13 +294,13 @@ class AppsStore {
     return updated;
   };
 
-  installAiForms = async (roomId: number, libraryId?: number) => {
-    await this.saveSettings("ai-forms", { roomId, libraryId });
+  installAiForms = async (roomId: number) => {
+    await this.saveSettings("ai-forms", { roomId });
     await this.enable("ai-forms", true);
   };
 
   // Disable ai-forms and wipe its stored settings so a subsequent re-enable
-  // goes through the full install flow (new room + library) rather than
+  // goes through the full install flow (new room) rather than
   // silently re-pointing at the orphaned rooms.
   uninstallAiForms = async () => {
     await this.enable("ai-forms", false);

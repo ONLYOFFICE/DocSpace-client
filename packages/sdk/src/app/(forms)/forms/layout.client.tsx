@@ -541,12 +541,16 @@ const FormsShellContent = ({ commonData, children }: FormsShellProps) => {
         label: t("Common:FromTextFile"),
         onClick: () => toastr.info(t("Common:UnderDevelopment")),
       },
-      {
-        id: "quick-use-template",
-        icon: <CreateFromTemplateIcon />,
-        label: t("Common:UseTemplate"),
-        onClick: () => router.push(libraryUrl({})),
-      },
+      ...(formsSettingsStore.hasLibrary
+        ? [
+            {
+              id: "quick-use-template",
+              icon: <CreateFromTemplateIcon />,
+              label: t("Common:UseTemplate"),
+              onClick: () => router.push(libraryUrl({})),
+            },
+          ]
+        : []),
       ...(isAiChatAvailable
         ? [
             {
@@ -558,7 +562,14 @@ const FormsShellContent = ({ commonData, children }: FormsShellProps) => {
           ]
         : []),
     ],
-    [t, onCreateBlankForm, router, isAiChatAvailable, openAiChat],
+    [
+      t,
+      onCreateBlankForm,
+      router,
+      formsSettingsStore.hasLibrary,
+      isAiChatAvailable,
+      openAiChat,
+    ],
   );
 
   const formsDataValue = React.useMemo(
@@ -653,12 +664,6 @@ const FormsShellContent = ({ commonData, children }: FormsShellProps) => {
           }}
           settingsStudio={false}
           viewAs={isSettings ? "settings" : "tile"}
-          isEmptyPage={
-            !isEditing &&
-            !isLoading &&
-            items.length === 0 &&
-            folders.length === 0
-          }
           currentDeviceType={currentDeviceType}
         >
           <Section.SectionHeader>

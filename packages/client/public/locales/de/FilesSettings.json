@@ -1,5 +1,6 @@
 {
   "CancellaionNotification": "Abbruchbenachrichtigung nicht mehr anzeigen",
+  "ConfigureFileOpeningDescription": "Wählen Sie, wie Sie Office-Dateien öffnen möchten, wenn Sie in einem mobilen Browser damit arbeiten.",
   "DefaultHomepage": "Standard-Startseite",
   "GroupByRooms": "Nach Räumen gruppieren",
   "OpenSameTab": "Editoren im selben Tab öffnen",

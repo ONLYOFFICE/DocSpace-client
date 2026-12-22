@@ -33,166 +33,62 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-.emptyContainer {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.uploadDescription {
-  .infoBar {
-    margin-top: 16px;
-    text-align: start;
-  }
-
-  .uploadDescriptionText {
-    max-width: 700px;
-    color: var(--settings-common-description-color);
-    line-height: 20px;
-  }
-
-  .linkLearnMore {
-    display: inline-block;
-    font-weight: 600;
-    margin-top: 8px;
-  }
-}
-
 .container {
   width: 100%;
   max-width: 700px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.pluginListContainer {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
-  gap: 20px;
-}
-
-.pluginItem {
-  width: 100%;
-  min-height: 135px;
-  display: grid;
-  grid-template-rows: auto;
-  grid-template-columns: 48px 1fr;
-  align-items: start;
-  gap: 20px;
-  border: 1px solid var(--plugins-border-color);
-  border-radius: 12px;
-  padding: 20px;
-  box-sizing: border-box;
-
-  .pluginLogo {
-    width: 48px;
-    height: 48px;
-    border-radius: 4px;
-  }
-
-  .pluginInfo {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-
-    .pluginBadges {
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pluginLoadError {
-      display: flex;
-      cursor: pointer;
-
-      path {
-        fill: var(--plugins-error-status-color);
-      }
-
-      &.pluginInitError path {
-        fill: var(--plugins-warning-status-color);
-      }
-    }
-
-    .pluginDescription {
-      width: 100%;
-      overflow-wrap: anywhere;
-
-      &.collapsed {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
-      }
-    }
-
-    .pluginDescriptionToggle {
-      padding: 0;
-      border: none;
-      background: none;
-      font-family: inherit;
-      font-weight: 600;
-    }
-  }
-}
-
-.pluginHeader {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   gap: 16px;
 
-  .pluginName {
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-    font-weight: 700 !important;
-    font-size: 16px !important;
-    line-height: 22px;
-    overflow-wrap: anywhere;
+  .description {
+    color: var(--plugins-description-color);
   }
 
-  .pluginControls {
-    min-height: 22px;
-    flex-shrink: 0;
-    display: flex;
+  .pluginSdkButton {
+    align-self: flex-start;
+  }
+
+  .pluginList {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
     gap: 16px;
-    align-items: center;
-
-    .pluginToggleButton {
-      position: relative;
-      gap: 0;
-    }
   }
-}
 
+  .pluginListItem {
+    width: 100%;
+    max-height: 164px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--plugins-border-color);
+    border-radius: 6px;
+  }
 
-.dropzone {
-    height: 135px;
-}
+  .pluginListItemInfo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
 
-.emptyScreen {
-  :global {
-    .ec-buttons {
-      width: 100%;
-    }
+  .pluginLogo {
+    width: 44px;
+    height: 44px;
+  }
 
-    .ec-image {
-      width: 200px;
-      height: 140px;
+  .pluginInfoContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 
-      @media (max-width: 600px) {
-        width: 150px;
-        height: 105px;
-      }
-    }
+  .descriptionText {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 }

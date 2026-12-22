@@ -38,7 +38,7 @@ import ButtonAlertIcon from "PUBLIC_DIR/images/button.alert.react.svg";
 import ClockIconUrl from "PUBLIC_DIR/images/clock.react.svg?url";
 import PersonPlusReactSvgUrl from "PUBLIC_DIR/images/icons/12/person-plus.react.svg?url";
 import SettingsReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog-settings-common.svg?url";
-import { useRef } from "react";
+import { useRef, useId } from "react";
 import { inject, observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -55,7 +55,6 @@ import { Heading } from "@onlyoffice/apps-ui-kit/components/heading";
 import { getAccessOptions } from "@docspace/shared/utils/getAccessOptions";
 
 import { filterPaidRoleOptions } from "@docspace/shared/utils/filterPaidRoleOptions";
-import { filterNotReadOnlyOptions } from "@docspace/shared/utils/filterNotReadOnlyOptions";
 import api from "@docspace/shared/api";
 import { RoomsType } from "@docspace/shared/enums";
 import AccessSelector from "../../../AccessSelector";
@@ -67,6 +66,7 @@ import { getFreeUsersRoleArray, getFreeUsersTypeArray } from "../utils";
 import { deleteInviteLink } from "@docspace/shared/api/portal";
 import { now, parseToDateTime, isAfter } from "@onlyoffice/apps-ui-kit/utils/date";
 import { LANGUAGE } from "@docspace/shared/constants";
+import { ControlCaption } from "@docspace/shared/components/control-caption";
 
 const ExternalLinks = ({
   t,
@@ -95,6 +95,7 @@ const ExternalLinks = ({
   hideSelector,
   setInvitePanelOptions,
 }) => {
+  const linksToggleId = useId();
   const showUsersJoinedBlock = !!activeLink?.maxUseCount;
   const showLifetimeBlock = !!activeLink?.expirationDate;
   const showUsersLimitWarning =
@@ -110,12 +111,7 @@ const ExternalLinks = ({
 
   const disableLink = async () => {
     shareLinks?.length &&
-      (await api.rooms.setInvitationLinks(
-        roomId,
-        "Invite",
-        0,
-        shareLinks[0].id,
-      ));
+      (await api.rooms.setInvitationLinks(roomId, "Invite", 0, shareLinks[0].id));
     setActiveLink({});
     onChangeExternalLinksVisible(false);
     return setShareLinks([]);
@@ -166,31 +162,17 @@ const ExternalLinks = ({
     standalone,
   );
 
-  const getAgentAccesses = () => {
-    return filterNotReadOnlyOptions(accesses).filter(
-      (o) => !o.isSeparator && !o.disabled,
-    );
-  };
-
   const filteredAccesses =
-    roomType === -1
-      ? accesses
-      : roomType === RoomsType.AIRoom
-        ? getAgentAccesses()
-        : filterPaidRoleOptions(accesses);
+    roomType === -1 ? accesses : filterPaidRoleOptions(accesses);
 
   const description =
     roomId === -1
       ? t("InviteViaLinkDescriptionAccounts")
-      : roomType === RoomsType.AIRoom
-        ? allowInvitingGuests
-          ? t("Common:InviteViaLinkDescriptionAgentGuest")
-          : t("Common:InviteViaLinkDescriptionAgentMembers")
-        : allowInvitingGuests
-          ? roomType === RoomsType.FormRoom
-            ? t("Common:InviteViaLinkDescriptionFormSpaceGuest")
-            : t("Common:InviteViaLinkDescriptionRoomGuest")
-          : t("Common:InviteViaLinkDescriptionRoomMembers");
+      : allowInvitingGuests
+        ? roomType === RoomsType.FormRoom
+          ? t("Common:InviteViaLinkDescriptionFormSpaceGuest")
+          : t("Common:InviteViaLinkDescriptionRoomGuest")
+        : t("Common:InviteViaLinkDescriptionRoomMembers");
 
   return (
     <div className={styles.externalLink} ref={inputsRef}>
@@ -199,7 +181,9 @@ const ExternalLinks = ({
           [styles.inline]: true,
         })}
       >
-        {t("Common:InviteViaLink")}
+        <ControlCaption htmlFor={linksToggleId} isDisabled={isLinksToggling}>
+          {t("Common:InviteViaLink")}
+        </ControlCaption>
 
         <IconButton
           iconName={SettingsReactSvgUrl}
@@ -213,6 +197,7 @@ const ExternalLinks = ({
           isChecked={externalLinksVisible}
           onChange={toggleLinks}
           isDisabled={isLinksToggling}
+          inputId={linksToggleId}
           dataTestId="invite_panel_external_links_toggle"
         />
       </Heading>

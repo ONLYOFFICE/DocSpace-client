@@ -77,38 +77,51 @@ import {
 import { DeviceType } from "@docspace/shared/enums";
 
 import { setDocumentTitle } from "SRC_DIR/helpers/utils";
+import { SettingsSection } from "SRC_DIR/helpers/plugins/enums";
+import { getPluginTabPath } from "SRC_DIR/helpers/plugins/tabs";
 
 import type AISettingsStore from "SRC_DIR/store/portal-settings/AISettingsStore";
 import type PaymentStore from "SRC_DIR/store/PaymentStore";
 
 import { Knowledge } from "./knowledge";
+import { DocumentAgent } from "./document-agent";
 // SaaS variants (informational/pricing cards); the ui-kit WebSearch above and
 // the local Knowledge are the functional components used on standalone.
 import WebSearchSaas from "./search/WebSearchSaas";
 import KnowledgeBaseSaas from "./knowledge/KnowledgeBaseSaas";
 import AiModelsSaas from "./models/AiModelsSaas";
+import AILimits from "./limits";
+import ByokKeys from "./byok";
 import AIFeaturesBanner from "./sub-components/AIFeaturesBanner";
+import { usePluginSettingsTabs } from "../../utils/usePluginSettingsTabs";
 
 const BASE_PATH = "/portal-settings/ai-settings";
 
 const TAB_IDS = {
   AI_MODELS: "ai-models",
+  BYOK: "byok",
   MODEL_ASSIGNMENT: "model-assignment",
   MCP_SERVERS: "mcp-servers",
   WEB_SEARCH: "web-search",
   KNOWLEDGE: "knowledge",
+  LIMITS: "limits",
+  DOCUMENT_AGENT: "document-agent",
 } as const;
 
 const detectTabFromPath = (pathname: string) => {
+  if (pathname.includes("byok")) return TAB_IDS.BYOK;
   if (pathname.includes("model-assignment")) return TAB_IDS.MODEL_ASSIGNMENT;
   if (pathname.includes("mcp-servers")) return TAB_IDS.MCP_SERVERS;
   if (pathname.includes("web-search")) return TAB_IDS.WEB_SEARCH;
   if (pathname.includes("knowledge")) return TAB_IDS.KNOWLEDGE;
+  if (pathname.includes("limits")) return TAB_IDS.LIMITS;
+  if (pathname.includes("document-agent")) return TAB_IDS.DOCUMENT_AGENT;
   return TAB_IDS.AI_MODELS;
 };
 
 type TAISettingsProps = {
   fetchKnowledge?: AISettingsStore["fetchKnowledge"];
+  fetchDocumentAgentSettings?: AISettingsStore["fetchDocumentAgentSettings"];
   currentDeviceType?: DeviceType;
   standalone?: boolean;
   isAiToolsServiceOn?: PaymentStore["isAiToolsServiceOn"];
@@ -120,6 +133,7 @@ type TAISettingsProps = {
 
 const AISettings = ({
   fetchKnowledge,
+  fetchDocumentAgentSettings,
   currentDeviceType,
   standalone,
   isAiToolsServiceOn,
@@ -132,38 +146,43 @@ const AISettings = ({
   const location = useLocation();
   const { t, ready } = useTranslation(["Common", "Settings"]);
 
+  const pluginTabs = usePluginSettingsTabs(SettingsSection.AI);
+
   React.useEffect(() => {
-    if (ready) setDocumentTitle(t("Settings:AISettings"));
-  }, [ready, t]);
+    if (ready && !pluginTabs.tabId) setDocumentTitle(t("Settings:AISettings"));
+  }, [ready, t, pluginTabs.tabId]);
 
   const initKnowledge = React.useCallback(async () => {
     await fetchKnowledge?.();
   }, [fetchKnowledge]);
 
   const { useProfilesStore } = useStores();
-  const profiles = useProfilesStore((s) => s.profiles);
-  const hasProfiles = profiles.length > 0;
+  const hasProfiles = useProfilesStore((s) => s.hasProfiles);
 
   // The profile requirement only applies to standalone installations, whose
   // tabs render functional components that need an AI profile. On SaaS the
   // non-AI-Models tabs render informational/pricing cards, so they stay open.
   const gateNonAiModelsTabs = standalone && !hasProfiles;
 
-  const [currentTabId, setCurrentTabId] = React.useState(() =>
-    detectTabFromPath(location.pathname),
+  const [currentTabId, setCurrentTabId] = React.useState<string>(
+    () => pluginTabs.tabId ?? detectTabFromPath(location.pathname),
   );
 
   React.useEffect(() => {
-    setCurrentTabId(detectTabFromPath(location.pathname));
+    setCurrentTabId(pluginTabs.tabId ?? detectTabFromPath(location.pathname));
   }, [location.pathname]);
 
   // If the user lands on a non-AI-Models tab while profiles are empty
   // (e.g. last profile was deleted), bounce back to AI Models.
   React.useEffect(() => {
-    if (gateNonAiModelsTabs && currentTabId !== TAB_IDS.AI_MODELS) {
+    if (
+      gateNonAiModelsTabs &&
+      currentTabId !== TAB_IDS.AI_MODELS &&
+      !pluginTabs.tabId
+    ) {
       navigate(`${BASE_PATH}/${TAB_IDS.AI_MODELS}`, { replace: true });
     }
-  }, [gateNonAiModelsTabs, currentTabId, navigate]);
+  }, [gateNonAiModelsTabs, currentTabId, navigate, pluginTabs.tabId]);
 
   // Load the data a tab needs when it becomes active. Standalone Knowledge is
   // the only tab fed from this package's store; the rest are chat-lib pages
@@ -172,7 +191,14 @@ const AISettings = ({
     if (gateNonAiModelsTabs) return;
 
     if (standalone && currentTabId === TAB_IDS.KNOWLEDGE) initKnowledge();
-  }, [standalone, currentTabId, gateNonAiModelsTabs, initKnowledge]);
+    if (currentTabId === TAB_IDS.DOCUMENT_AGENT) fetchDocumentAgentSettings?.();
+  }, [
+    standalone,
+    currentTabId,
+    gateNonAiModelsTabs,
+    initKnowledge,
+    fetchDocumentAgentSettings,
+  ]);
 
   const navigateToTab = (id: string) => {
     navigate(`${BASE_PATH}/${id}`);
@@ -180,8 +206,8 @@ const AISettings = ({
 
   const onSelect = (element: TTabItem) => {
     if (element.isDisabled) return;
-    setCurrentTabId(element.id as (typeof TAB_IDS)[keyof typeof TAB_IDS]);
-    navigate(`${BASE_PATH}/${element.id}`);
+    setCurrentTabId(element.id);
+    navigate(`${BASE_PATH}/${getPluginTabPath(element.id)}`);
   };
 
   const makeOnClick = (id: string) => () => {
@@ -198,6 +224,16 @@ const AISettings = ({
       content: standalone ? <AiModels /> : <AiModelsSaas />,
       onClick: makeOnClick(TAB_IDS.AI_MODELS),
     },
+    ...(standalone
+      ? []
+      : [
+          {
+            id: TAB_IDS.BYOK,
+            name: t("Common:AIByok"),
+            content: <ByokKeys />,
+            onClick: makeOnClick(TAB_IDS.BYOK),
+          },
+        ]),
     {
       id: TAB_IDS.MODEL_ASSIGNMENT,
       name: t("Common:ModelAssignment"),
@@ -228,7 +264,27 @@ const AISettings = ({
       onClick: makeOnClick(TAB_IDS.KNOWLEDGE),
       isDisabled: disableNonAiModels,
     },
+    ...(standalone
+      ? []
+      : [
+          {
+            id: TAB_IDS.LIMITS,
+            name: t("Common:AILimits"),
+            content: <AILimits />,
+            onClick: makeOnClick(TAB_IDS.LIMITS),
+          },
+        ]),
+    {
+      id: TAB_IDS.DOCUMENT_AGENT,
+      name: t("Common:DocumentAgent"),
+      content: <DocumentAgent />,
+      onClick: makeOnClick(TAB_IDS.DOCUMENT_AGENT),
+      isDisabled: disableNonAiModels,
+    },
+    ...pluginTabs.tabs,
   ];
+
+  if (pluginTabs.fallback) return pluginTabs.fallback;
 
   const tabsStickyTop = SECTION_HEADER_HEIGHT[currentDeviceType!];
 
@@ -260,7 +316,7 @@ const AISettings = ({
 
 export const Component = inject(
   ({ aiSettingsStore, settingsStore, paymentStore }: TStore) => {
-    const { fetchKnowledge } = aiSettingsStore;
+    const { fetchKnowledge, fetchDocumentAgentSettings } = aiSettingsStore;
     const { currentDeviceType, standalone } = settingsStore;
     const {
       isAiToolsServiceOn,
@@ -272,6 +328,7 @@ export const Component = inject(
 
     return {
       fetchKnowledge,
+      fetchDocumentAgentSettings,
       currentDeviceType,
       standalone,
       isAiToolsServiceOn,

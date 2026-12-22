@@ -69,6 +69,7 @@ import type {
   NavMenuItem,
 } from "@onlyoffice/apps-ui-kit/components/nav-menu";
 import { getCatalogIconUrlByType } from "@docspace/shared/utils/catalogIconHelper";
+import { DeviceType } from "@docspace/shared/enums";
 
 import {
   settingsTree,
@@ -76,6 +77,7 @@ import {
 } from "SRC_DIR/pages/PortalSettings/utils";
 import AppsSidebar from "SRC_DIR/components/AppsSidebar";
 import { Section } from "SRC_DIR/helpers/plugins/enums";
+import { stripPluginPath } from "@docspace/shared/utils/plugin-path";
 
 type PortalSettingsSidebarProps = {
   isNotPaidPeriod: boolean;
@@ -88,6 +90,8 @@ type PortalSettingsSidebarProps = {
   setIsLoadedArticleBody: (value: boolean) => void;
   showPortalSettingsLoader?: boolean;
   showProfileLoader?: boolean;
+  currentDeviceType?: DeviceType;
+  setArticleOpen?: (value: boolean) => void;
 };
 
 const PortalSettingsSidebar = ({
@@ -101,6 +105,8 @@ const PortalSettingsSidebar = ({
   setIsLoadedArticleBody,
   showPortalSettingsLoader,
   showProfileLoader,
+  currentDeviceType,
+  setArticleOpen,
 }: PortalSettingsSidebarProps) => {
   const { t, ready } = useTranslation(["Settings", "Ldap", "OAuth", "Common"]);
   const location = useLocation();
@@ -109,6 +115,21 @@ const PortalSettingsSidebar = ({
   React.useEffect(() => {
     if (ready) setIsLoadedArticleBody(true);
   }, [ready, setIsLoadedArticleBody]);
+
+  // The profile menu's "Settings" asks for the section list on a phone
+  // (ProfileActionsStore.onSettingsClick). The flag is dropped right away, so
+  // going back or reloading does not open the panel again.
+  React.useEffect(() => {
+    const state = location.state as { openArticle?: boolean } | null;
+    if (!state?.openArticle) return;
+
+    if (currentDeviceType === DeviceType.mobile) setArticleOpen?.(true);
+
+    navigate(`${location.pathname}${location.search}`, {
+      replace: true,
+      state: { ...state, openArticle: undefined },
+    });
+  }, [location, currentDeviceType, setArticleOpen, navigate]);
 
   const mapLabel = (tKey: string): string => {
     switch (tKey) {
@@ -144,7 +165,7 @@ const PortalSettingsSidebar = ({
   };
 
   const activeId = React.useMemo(() => {
-    const { pathname } = location;
+    const pathname = stripPluginPath(location.pathname);
     if (pathname.includes("customization")) return "0";
     if (pathname.includes("security")) return "1";
     if (pathname.includes("restore")) return "3";
@@ -216,7 +237,10 @@ const PortalSettingsSidebar = ({
         // linkData renders the item as a real router link, so right-click /
         // Ctrl-click / middle-click can open the section in a new tab.
         linkData: { path },
-        onClick: () => navigate(path),
+        // Drawn as a link the entry navigates by itself (`meta.isLink`).
+        onClick: (_item: unknown, meta?: { isLink?: boolean }) => {
+          if (!meta?.isLink) navigate(path);
+        },
       };
     });
 
@@ -269,6 +293,8 @@ export default inject<TStore>(
     setIsLoadedArticleBody: common.setIsLoadedArticleBody,
     showPortalSettingsLoader: clientLoadingStore.showPortalSettingsLoader,
     showProfileLoader: clientLoadingStore.showProfileLoader,
+    currentDeviceType: settingsStore.currentDeviceType,
+    setArticleOpen: settingsStore.setArticleOpen,
   }),
 )(observer(PortalSettingsSidebar));
 

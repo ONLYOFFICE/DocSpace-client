@@ -53,7 +53,6 @@ import CommonStore from "./CommonStore";
 import FilesTourStore from "./FilesTourStore";
 import RoomsTourStore from "./RoomsTourStore";
 import FormsTourStore from "./FormsTourStore";
-import AiAgentsTourStore from "./AiAgentsTourStore";
 import DashboardTourStore from "./DashboardTourStore";
 
 import ProfileActionsStore from "./ProfileActionsStore";
@@ -84,6 +83,7 @@ import OformsStore from "./OformsStore";
 import AccessRightsStore from "./AccessRightsStore";
 import TableStore from "./TableStore";
 import CreateEditRoomStore from "./CreateEditRoomStore";
+import KnowledgeBaseFromRoomStore from "./KnowledgeBaseFromRoomStore";
 import PublicRoomStore from "./PublicRoomStore";
 
 import WebhooksStore from "./WebhooksStore";
@@ -101,18 +101,24 @@ import AvatarEditorDialogStore from "./AvatarEditorDialogStore";
 
 import OAuthStore from "./OAuthStore";
 import DocsConnectStore from "./DocsConnectStore";
-import AiRoomStore from "./AiRoomStore";
+import AiPresetsStore from "./AiPresetsStore";
+import SkillsStore from "./SkillsStore";
+import AiProjectsStore from "./AiProjectsStore";
+import AiTemplatesStore from "./AiTemplatesStore";
 import AppsStore from "./AppsStore";
 
 import BrandingStore from "./portal-settings/BrandingStore";
 import AISettingsStore from "./portal-settings/AISettingsStore";
-import CreateEditAgentStore from "./CreateEditAgentStore";
 
 import DefaultTemplatesStore from "./portal-settings/DefaultTemplatesStore";
 
 import TelegramStore from "./TelegramStore";
 
-const aiRoomStore = new AiRoomStore();
+const aiPresetsStore = new AiPresetsStore();
+const skillsStore = new SkillsStore();
+
+const aiProjectsStore = new AiProjectsStore(aiPresetsStore, userStore);
+const aiTemplatesStore = new AiTemplatesStore();
 
 const appsStore = new AppsStore(settingsStore);
 
@@ -202,13 +208,11 @@ const filesStore = new FilesStore(
   currentTariffStatusStore,
   settingsStore,
   indexingStore,
-  aiRoomStore,
 );
 
 const filesTourStore = new FilesTourStore();
 const roomsTourStore = new RoomsTourStore();
 const formsTourStore = new FormsTourStore();
-const aiAgentsTourStore = new AiAgentsTourStore();
 const dashboardTourStore = new DashboardTourStore();
 
 const mediaViewerDataStore = new MediaViewerDataStore(
@@ -240,6 +244,9 @@ const dialogsStore = new DialogsStore(
 );
 
 filesStore.dialogsStore = dialogsStore;
+filesStore.aiProjectsStore = aiProjectsStore;
+aiProjectsStore.treeFoldersStore = treeFoldersStore;
+filesStore.watchPrivateRoomsSection(appsStore);
 
 const profileActionsStore = new ProfileActionsStore(
   authStore,
@@ -278,7 +285,6 @@ const uploadDataStore = new UploadDataStore(
   primaryProgressDataStore,
   dialogsStore,
   filesSettingsStore,
-  aiRoomStore,
   userStore,
 );
 
@@ -305,10 +311,10 @@ const filesActionsStore = new FilesActionsStore(
   currentQuotaStore,
   indexingStore,
   versionHistoryStore,
-  aiRoomStore,
 );
 
 versionHistoryStore.filesActionsStore = filesActionsStore;
+filesActionsStore.aiPresetsStore = aiPresetsStore;
 
 const contextOptionsStore = new ContextOptionsStore(
   settingsStore,
@@ -360,6 +366,7 @@ const tableStore = new TableStore(
 // typed in InfoPanelStore.ts). Candidate for constructor injection once the
 // construction order is revisited.
 infoPanelStore.selectedFolderStore = selectedFolderStore;
+tableStore.filesStore = filesStore;
 infoPanelStore.filesStore = filesStore;
 infoPanelStore.filesSettingsStore = filesSettingsStore;
 infoPanelStore.peopleStore = peopleStore;
@@ -385,17 +392,15 @@ const createEditRoomStore = new CreateEditRoomStore(
   oformsStore,
 );
 
-const createEditAgentStore = new CreateEditAgentStore(
-  filesStore,
-  filesActionsStore,
-  selectedFolderStore,
-  tagsStore,
-  settingsStore,
-  currentQuotaStore,
-  clientLoadingStore,
+const knowledgeBaseFromRoomStore = new KnowledgeBaseFromRoomStore(
+  secondaryProgressDataStore,
   dialogsStore,
-  avatarEditorDialogStore,
+  currentQuotaStore,
+  settingsStore,
+  userStore,
+  createEditRoomStore,
 );
+contextOptionsStore.knowledgeBaseFromRoomStore = knowledgeBaseFromRoomStore;
 
 const webhooksStore = new WebhooksStore(settingsStore);
 // ImportAccountsStore takes two arguments; the dialogsStore historically
@@ -478,6 +483,7 @@ const store = {
 
   accessRightsStore,
   createEditRoomStore,
+  knowledgeBaseFromRoomStore,
 
   webhooksStore,
   importAccountsStore,
@@ -499,14 +505,15 @@ const store = {
   filesTourStore,
   roomsTourStore,
   formsTourStore,
-  aiAgentsTourStore,
   dashboardTourStore,
 
-  aiRoomStore,
+  aiPresetsStore,
+  skillsStore,
+  aiProjectsStore,
+  aiTemplatesStore,
   appsStore,
   aiSettingsStore,
   telegramStore,
-  createEditAgentStore,
   defaultTemplatesStore,
 };
 

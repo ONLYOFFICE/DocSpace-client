@@ -36,10 +36,20 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { getAppEnabled } from "@/api/apps";
 import { getSelf } from "@/api/people";
 import { FILTER_HEADER, PATHNAME_HEADER } from "@/utils/constants";
 
+import PrivateRoomsNotAvailable from "./_components/not-available";
+import PrivateRoomsOptInSource from "./_components/opt-in/PrivateRoomsOptInSource";
+import {
+  hasPrivateRoomsOptIn,
+  PRIVATE_ROOMS_PARAM,
+} from "./_utils/private-rooms-opt-in";
+
 export const dynamic = "force-dynamic";
+
+const PRIVATE_ROOMS_APP_ID = "e2e-rooms";
 
 const FORWARDED_PARAMS = [
   "id",
@@ -51,12 +61,12 @@ const FORWARDED_PARAMS = [
   "headerHeight",
   "sortBy",
   "sortOrder",
-  "search",
   "count",
   "page",
   "theme",
   "locale",
   "stylesUrl",
+  PRIVATE_ROOMS_PARAM,
 ];
 
 export default async function PrivateLayout({
@@ -68,9 +78,18 @@ export default async function PrivateLayout({
 
   const filterHeader = hdrs.get(FILTER_HEADER) || "";
   const filterParams = new URLSearchParams(filterHeader);
+
+  // Spec: private-rooms/sdk-surface, "SDK private surface honours the opt-in"
+  if (!hasPrivateRoomsOptIn(filterParams)) return <PrivateRoomsNotAvailable />;
+
   const providerName = filterParams.get("providerName") || "";
 
-  const user = await getSelf();
+  // The state of the app is asked with the user, not after: a page of the
+  // section waits for one answer, not for two in a row.
+  const [user, appEnabled] = await Promise.all([
+    getSelf(),
+    getAppEnabled(PRIVATE_ROOMS_APP_ID),
+  ]);
 
   if (!user && providerName) {
     const inviteKey = filterParams.get("inviteKey") || "";
@@ -79,7 +98,7 @@ export default async function PrivateLayout({
 
     const proto = hdrs.get("x-forwarded-proto") || "https";
     const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "";
-    const pathname = hdrs.get(PATHNAME_HEADER) ?? "/private";
+    const pathname = hdrs.get(PATHNAME_HEADER) ?? "/encrypted";
 
     const returnParams = new URLSearchParams();
     for (const key of FORWARDED_PARAMS) {
@@ -99,5 +118,10 @@ export default async function PrivateLayout({
     redirect(`/auth?${authParams.toString()}`);
   }
 
-  return <>{children}</>;
+  // Spec: private-rooms/sdk-surface, "SDK private surface follows the E2E rooms app"
+  if (user && appEnabled === false) {
+    return <PrivateRoomsNotAvailable />;
+  }
+
+  return <PrivateRoomsOptInSource>{children}</PrivateRoomsOptInSource>;
 }

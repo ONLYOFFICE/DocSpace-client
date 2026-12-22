@@ -48,6 +48,7 @@ import { getDaysRemaining } from "@docspace/shared/utils/common";
 
 import RoomsContent from "./sub-components/RoomsContent";
 import UsersContent from "./sub-components/UsersContent";
+import AiAgentsContent from "./sub-components/AiAgentsContent";
 
 import styles from "./InviteQuotaWarningDialog.module.scss";
 
@@ -66,12 +67,14 @@ const InviteQuotaWarningDialog = (props) => {
     isPaymentPageAvailable,
     isCommunity,
     standalone,
+    kind,
   } = props;
 
   const navigate = useNavigate();
   const location = useLocation();
 
   const isAccounts = location.pathname.includes("accounts/people");
+  const isAIAgents = kind === "aiAgents" || kind === "aiAgentsAlmost";
 
   const [datesData, setDatesData] = useState({});
 
@@ -101,7 +104,12 @@ const InviteQuotaWarningDialog = (props) => {
       const closeItems =
         JSON.parse(localStorage.getItem("warning-dialog")) || [];
 
-      const warningItem = isAccounts ? "user-quota" : "room-quota";
+      // The AI agents warning is closed apart from the rooms one.
+      const warningItem = isAccounts
+        ? "user-quota"
+        : isAIAgents
+          ? "ai-agent-quota"
+          : "room-quota";
 
       const closed =
         closeItems.length > 0 ? [...closeItems, warningItem] : [warningItem];
@@ -128,8 +136,8 @@ const InviteQuotaWarningDialog = (props) => {
     <>
       <Text fontWeight={700}>
         {standalone
-          ? t("LicenseExpiredRestriction")
-          : t("PlanPaymentOverdue", {
+          ? t("Common:LicenseExpiredRestriction")
+          : t("Common:PlanPaymentOverdue", {
               planName: currentTariffPlanTitle,
             })}
       </Text>
@@ -138,7 +146,7 @@ const InviteQuotaWarningDialog = (props) => {
         {standalone ? (
           <Trans
             i18nKey="GracePeriodActive"
-            ns="Payments"
+            ns="Common"
             t={t}
             values={{
               fromDate,
@@ -162,7 +170,7 @@ const InviteQuotaWarningDialog = (props) => {
       <br />
       <Text>
         {standalone
-          ? t("LicenseGracePeriodInfo")
+          ? t("Common:LicenseGracePeriodInfo")
           : t("Common:GracePeriodActivatedDescription")}
       </Text>
     </>
@@ -185,6 +193,8 @@ const InviteQuotaWarningDialog = (props) => {
           contentForGracePeriod
         ) : isAccounts ? (
           <UsersContent />
+        ) : isAIAgents ? (
+          <AiAgentsContent almost={kind === "aiAgentsAlmost"} />
         ) : (
           <RoomsContent />
         )}
@@ -222,7 +232,7 @@ export default inject(
     settingsStore,
   }) => {
     const { isPaymentPageAvailable } = authStore;
-    const { dueDate, delayDueDate, isGracePeriod, isCommunity } =
+    const { dueDate, delayDueDate, isGracePeriodRestricted, isCommunity } =
       currentTariffStatusStore;
     const { currentTariffPlanTitle } = currentQuotaStore;
 
@@ -236,10 +246,11 @@ export default inject(
       currentTariffPlanTitle,
       language: authStore.language,
       visible: inviteQuotaWarningDialogVisible,
+      kind: dialogsStore.quotaWarningDialogKind,
       setIsVisible: setQuotaWarningDialogVisible,
       dueDate,
       delayDueDate,
-      isGracePeriod,
+      isGracePeriod: isGracePeriodRestricted,
       standalone,
     };
   },

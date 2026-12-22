@@ -36,6 +36,7 @@
 // In-memory cache of the unlocked X25519 keypair for the current user.
 // Single-slot, per-page-session. Lives in main thread (no Worker isolation).
 
+import { clearEncryptedFilenameCache } from "./filename-cache";
 import { SESSION_CACHE_DURATION_MS, type IdentityKeyPair } from "./types";
 import { zeroBuffer } from "./utils";
 
@@ -99,12 +100,71 @@ function bump(entry: CacheEntry): void {
   entry.lastUsedAt = Date.now();
 }
 
-function clearState(): void {
+const slotClearedListeners = new Set<() => void>();
+
+/**
+ * Calls the listener whenever the slot is cleared: a lock, a switch to
+ * another user or the expiry. Filling the slot again is not a clearing.
+ */
+// Spec: private-rooms/key-management, "The shown key state follows the key in memory"
+export function subscribeSlotCleared(listener: () => void): () => void {
+  slotClearedListeners.add(listener);
+  return () => {
+    slotClearedListeners.delete(listener);
+  };
+}
+
+const announceSlotCleared = () => {
+  Array.from(slotClearedListeners).forEach((listener) => {
+    try {
+      listener();
+    } catch {
+      // A listener's failure leaves the others to hear the clearing.
+    }
+  });
+};
+
+// One timer for the expiry: armed when the slot is filled and, when it fires
+// before the key is due because a use moved the expiry, armed again for the
+// remainder.
+let expiryTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelExpiry(): void {
+  if (expiryTimer !== null) clearTimeout(expiryTimer);
+  expiryTimer = null;
+}
+
+function armExpiry(): void {
+  if (expiryTimer !== null || !_state) return;
+  const remaining =
+    _state.lastUsedAt + SESSION_CACHE_DURATION_MS - Date.now() + 1;
+  expiryTimer = setTimeout(
+    () => {
+      expiryTimer = null;
+      if (!_state) return;
+      if (isExpired(_state)) lockState();
+      else armExpiry();
+    },
+    Math.max(0, remaining),
+  );
+}
+
+/** Empties the slot; says so unless the slot is about to be filled again. */
+function clearState(announce = true): void {
+  cancelExpiry();
   if (_state) {
     zeroBuffer(_state.privateKey);
     zeroBuffer(_state.publicKey);
     _state = null;
+    if (announce) announceSlotCleared();
   }
+}
+
+/** Drops the unlocked identity and, with it, the decrypted names. */
+function lockState(): void {
+  clearState();
+  // Spec: encryption-core, "Decrypted filenames are session-scoped"
+  clearEncryptedFilenameCache();
 }
 
 export const SecretStorage = {
@@ -112,16 +172,22 @@ export const SecretStorage = {
     if (!userId) {
       throw new Error("SecretStorage.cacheUnlocked: userId is required");
     }
-    clearState();
+    clearState(false);
     _state = {
       userId,
       publicKey: new Uint8Array(kp.publicKey),
       privateKey: new Uint8Array(kp.privateKey),
       lastUsedAt: Date.now(),
     };
+    armExpiry();
   },
 
-  /** Side-effect: any expiry / userId-mismatch wipes the slot before returning null. */
+  /**
+   * Side-effect: any expiry / userId-mismatch wipes the slot before returning null.
+   * Every caller gets its own copy, so a lock wipes the slot without erasing
+   * the key under an operation that is still running.
+   * Spec: encryption-core, "A lock wipes only the cache slot"
+   */
   getCached(userId: string): IdentityKeyPair | null {
     if (!_state) return null;
     if (_state.userId !== userId) {
@@ -129,13 +195,13 @@ export const SecretStorage = {
       return null;
     }
     if (isExpired(_state)) {
-      clearState();
+      lockState();
       return null;
     }
     bump(_state);
     return {
-      publicKey: _state.publicKey,
-      privateKey: _state.privateKey,
+      publicKey: new Uint8Array(_state.publicKey),
+      privateKey: new Uint8Array(_state.privateKey),
     };
   },
 
@@ -144,7 +210,7 @@ export const SecretStorage = {
   },
 
   lock(): void {
-    clearState();
+    lockState();
   },
 };
 

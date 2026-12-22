@@ -35,13 +35,17 @@
 
 import { http } from "msw";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
-import { expect, test, TEST_PORT } from "./fixtures/base";
+import { TEST_PORT } from "./fixtures/base";
+import { expect, test } from "./fixtures/shared-page";
 import {
   settingsHandler,
   TypeSettings,
   filesSettingsHandler,
 } from "@docspace/shared/__mocks__/handlers";
 import { API_PREFIX, BASE_URL } from "@docspace/shared/__mocks__/e2e/utils";
+
+test.use({ freshPage: true });
+test.describe.configure({ mode: "default" });
 
 const URL = "/portal-settings/security/access-portal/access-control";
 const SAVE_PATH = `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/files/settings/externalsharingsettings`;

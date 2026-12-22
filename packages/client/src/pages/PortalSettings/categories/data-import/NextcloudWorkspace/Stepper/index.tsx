@@ -62,7 +62,7 @@ export const getStepsData = (
           t={t}
           isMultipleUpload={false}
           migratorName="Nextcloud"
-          acceptedExtensions={[".zip"]}
+          acceptedExtensions={[".zip", ".tgz", ".tar.gz", ".gz"]}
         />
       ),
     },
@@ -106,7 +106,6 @@ export const getStepsData = (
 
           <HelpButton
             place="bottom"
-            offsetRight={0}
             tooltipContent={
               <Text>
                 <Trans

@@ -60,14 +60,17 @@
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 
 import FilesFilter from "@docspace/shared/api/files/filter";
 import type { TSettings } from "@docspace/shared/api/settings/types";
 
-import { getFilesSettings, getFolder } from "@/api/files";
+import { getFilesSettings, getFolder, getFolderPath } from "@/api/files";
 import { getSettings } from "@/api/settings";
 import { getSelf } from "@/api/people";
 import { PAGE_COUNT } from "@/utils/constants";
+
+import { getPrivateRoomAddress } from "@/utils/private-room-address";
 
 import ArchiveRoomFilesPage from "./page.client";
 
@@ -105,6 +108,14 @@ export default async function ArchiveRoomFiles({
   const authToken = cookieStore.get("asc_auth_key")?.value || "";
   const { roomId } = await params;
   const sp = await searchParams;
+
+  const privateRoomAddress = await getPrivateRoomAddress(
+    { id: sp.folder || roomId },
+    sp,
+    getFolderPath,
+  ).catch(() => undefined);
+  if (privateRoomAddress === undefined) notFound();
+  if (privateRoomAddress) redirect(privateRoomAddress);
 
   const filter = FilesFilter.getDefault();
   filter.folder = sp.folder || roomId;

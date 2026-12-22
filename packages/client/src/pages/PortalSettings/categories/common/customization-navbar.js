@@ -100,8 +100,8 @@ const CustomizationNavbar = ({
         />
       ) : null}
       <CategoryItem
-        title={t("ConfigureDeepLink")}
-        subtitle={t("ConfigureDeepLinkDescription")}
+        title={t("Common:ConfigureFileOpening")}
+        subtitle={t("ConfigureFileOpeningPortalDescription")}
         url="/portal-settings/customization/general/configure-deep-link"
         onClickLink={onClickLink}
       />
@@ -121,7 +121,6 @@ const CustomizationNavbar = ({
           productName: getBrandName("ProductName"),
           organizationName: getBrandName("OrganizationName"),
           aiSettings: t("AISettings"),
-          aiAgents: t("Common:AIAgents"),
           aiServices: t("Common:AIServices"),
         })}
         url="/portal-settings/customization/general/ai-services-management"

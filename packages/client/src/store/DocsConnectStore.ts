@@ -58,7 +58,6 @@ import type {
   TDocsConnectConnection,
   TDocsConnectDeclinedAction,
 } from "@docspace/shared/api/docs-connect";
-import { saveDeposite } from "@docspace/shared/api/portal";
 import {
   changeDocumentServiceLocation,
   getDocumentServiceLocation,
@@ -79,6 +78,13 @@ import { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTariffStatusStore";
 import { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import { Nullable, TTranslation } from "@docspace/shared/types";
+import {
+  isUnconfirmedTopUp,
+  localizeTopUpError,
+  readWalletCredits,
+  TopUpError,
+  topUpWallet,
+} from "@docspace/shared/utils/topUpWallet";
 
 import { isDocsConnectPaid } from "SRC_DIR/pages/PortalSettings/categories/developer-tools/DocsConnect/utils";
 
@@ -105,7 +111,7 @@ const getDeclinedMessage = (action: TDocsConnectDeclinedAction) => {
 const localizeDeclinedError = (error: unknown) =>
   error instanceof DocsConnectDeclinedError
     ? new Error(getDeclinedMessage(error.action))
-    : error;
+    : localizeTopUpError(error, i18n.t);
 
 class DocsConnectStore {
   settingsStore: Nullable<SettingsStore> = null;
@@ -148,6 +154,13 @@ class DocsConnectStore {
 
   depositBaseCredits: number = 0;
 
+  /**
+   * The balance that shows a top-up nobody confirmed has arrived; null when
+   * there is no such top-up. A balance below it does not prove that the payment
+   * failed: it can still arrive.
+   */
+  unconfirmedTopUpCredits: Nullable<number> = null;
+
   isPortalConnectionAvailable: boolean = false;
 
   isStatisticsRefreshing: boolean = false;
@@ -169,6 +182,7 @@ class DocsConnectStore {
     makeAutoObservable(this, {
       statisticsRefreshController: false,
       instanceCheck: false,
+      unconfirmedTopUpCredits: false,
     });
   }
 
@@ -193,7 +207,7 @@ class DocsConnectStore {
       const info = await getDocsConnectInfo();
       runInAction(() => {
         this.info = info;
-        if (info) this.settleDepositedTopUp(info);
+        if (info) this.settleTopUps(info.wallet?.availableCredits);
         // The page's own request answers the question too, so a card rendered
         // next to it never has to ask again.
         this.hasInstance = info != null;
@@ -319,21 +333,40 @@ class DocsConnectStore {
     if (!info) return;
 
     runInAction(() => {
-      this.info = info;
-      this.settleDepositedTopUp(info);
+      // A failed read of the balance comes back empty: the last known one stays,
+      // or the panel would offer to top up the whole price, in USD.
+      const wallet = info.wallet ?? this.info?.wallet ?? null;
+
+      this.info = { ...info, wallet };
+      this.settleTopUps(wallet?.availableCredits);
     });
   };
 
-  private settleDepositedTopUp = (info: TDocsConnectInfo) => {
-    const credits = info.wallet?.availableCredits;
+  private settleTopUps = (credits?: number) => {
+    if (credits == null) return;
 
     if (
       this.depositedTopUp > 0 &&
-      credits != null &&
       credits + 0.005 >= this.depositBaseCredits + this.depositedTopUp
     ) {
       this.depositedTopUp = 0;
     }
+
+    if (
+      this.unconfirmedTopUpCredits !== null &&
+      credits + 0.005 >= this.unconfirmedTopUpCredits
+    ) {
+      this.unconfirmedTopUpCredits = null;
+    }
+  };
+
+  private showCredits = (availableCredits: number) => {
+    if (!this.info?.wallet) return;
+
+    this.setInfo({
+      ...this.info,
+      wallet: { ...this.info.wallet, availableCredits },
+    });
   };
 
   private refreshInfo = () =>
@@ -342,12 +375,35 @@ class DocsConnectStore {
       .catch(() => {});
 
   private topUpWallet = async (topUp?: number) => {
-    const amount = Math.round(((topUp ?? 0) - this.depositedTopUp) * 100) / 100;
+    const shownCredits = this.info?.wallet?.availableCredits ?? 0;
+    let baseCredits = shownCredits;
+
+    // After a payment nobody confirmed the wallet is read again before the next
+    // charge, and nothing is charged until that read succeeds.
+    if ((topUp ?? 0) > 0 && this.unconfirmedTopUpCredits !== null) {
+      const credits = await readWalletCredits();
+      if (credits === null) throw new TopUpError("unconfirmed");
+
+      baseCredits = credits;
+      this.showCredits(credits);
+    }
+
+    const arrived = baseCredits - shownCredits;
+    const amount =
+      Math.round(((topUp ?? 0) - this.depositedTopUp - arrived) * 100) / 100;
     if (amount <= 0) return;
 
-    const baseCredits = this.info?.wallet?.availableCredits ?? 0;
+    try {
+      await topUpWallet(amount, this.info?.wallet?.currency ?? "USD");
+    } catch (error) {
+      if (isUnconfirmedTopUp(error))
+        this.unconfirmedTopUpCredits =
+          baseCredits + this.depositedTopUp + amount;
 
-    await saveDeposite(amount, this.info?.wallet?.currency ?? "USD");
+      throw error;
+    }
+
+    this.unconfirmedTopUpCredits = null;
     runInAction(() => {
       if (this.depositedTopUp === 0) this.depositBaseCredits = baseCredits;
       this.depositedTopUp += amount;
@@ -439,40 +495,49 @@ class DocsConnectStore {
 
     let isDelayedPaymentMethod = false;
 
-    await pollUntil(async () => {
-      const payer = await this.currentTariffStatusStore?.fetchPayerInfo(true);
-      isDelayedPaymentMethod = payer?.isDelayedPaymentMethod === true;
-      return !!payer?.email;
-    }, signal);
+    try {
+      await pollUntil(async () => {
+        const payer =
+          await this.currentTariffStatusStore?.fetchPayerInfo(true);
+        isDelayedPaymentMethod = payer?.isDelayedPaymentMethod === true;
+        return !!payer?.email;
+      }, signal);
 
-    if (signal.aborted) return null;
+      if (signal.aborted) return null;
 
-    if (isDelayedPaymentMethod) {
-      this.closeBuyPlan();
-      this.refreshPortalState();
-      return { isDelayedPaymentMethod };
+      if (isDelayedPaymentMethod) {
+        this.closeBuyPlan();
+        this.refreshPortalState();
+        return { isDelayedPaymentMethod };
+      }
+
+      await pollUntil(async () => {
+        let info: Nullable<TDocsConnectInfo> = null;
+        try {
+          info = await getDocsConnectInfo(true);
+        } catch {
+          return false;
+        }
+        const activated =
+          !!info &&
+          isDocsConnectPaid(info) &&
+          !info.deactivated &&
+          (info.tenant.payment?.quantity ?? 0) >= users &&
+          (!devPack || info.devPackEnabled === true);
+        if (activated) {
+          runInAction(() => {
+            this.info = info;
+          });
+        }
+        return activated;
+      }, signal);
+    } catch (error) {
+      if (!signal.aborted) {
+        await this.refreshInfo();
+        this.refreshPortalState();
+      }
+      throw error;
     }
-
-    await pollUntil(async () => {
-      let info: Nullable<TDocsConnectInfo> = null;
-      try {
-        info = await getDocsConnectInfo(true);
-      } catch {
-        return false;
-      }
-      const activated =
-        !!info &&
-        isDocsConnectPaid(info) &&
-        !info.deactivated &&
-        (info.tenant.payment?.quantity ?? 0) >= users &&
-        (!devPack || info.devPackEnabled === true);
-      if (activated) {
-        runInAction(() => {
-          this.info = info;
-        });
-      }
-      return activated;
-    }, signal);
 
     if (signal.aborted) return null;
 

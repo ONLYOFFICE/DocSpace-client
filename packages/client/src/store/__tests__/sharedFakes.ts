@@ -38,6 +38,8 @@ export const fakeSelectedFolderStore = (): FakeStore => ({
   foldersCount: 0,
   setSelectedFolder: vi.fn(),
   setFilesCount: vi.fn(),
+  countFileCreated: vi.fn(),
+  countFileDeleted: vi.fn(),
   setFoldersCount: vi.fn(),
 });
 
@@ -46,13 +48,14 @@ export const fakeTreeFoldersStore = (): FakeStore => ({
   fetchTreeFolders: vi.fn(),
   updateTreeFoldersItem: vi.fn(),
   setSelectedNode: vi.fn(),
+  syncAiHubRootProject: vi.fn(),
+  removeAiHubRootProject: vi.fn(),
   isMy: () => false,
   isRecycleBinFolder: false,
   isArchiveFolder: false,
   isRecentFolder: false,
   isFavoritesFolder: false,
   isPrivacyFolder: false,
-  isAIAgentsFolder: false,
   sharedWithMeFolderId: undefined,
   recentFolderId: -101,
   favoritesFolderId: -102,
@@ -61,6 +64,7 @@ export const fakeTreeFoldersStore = (): FakeStore => ({
 export const fakeFilesSettingsStore = (): FakeStore => ({
   getIcon: () => "icon.svg",
   extsWebEdited: [],
+  extsWebEncrypt: [".docx", ".xlsx", ".pptx", ".pdf"],
   extsWebCustomFilterEditing: [],
   extsImagePreviewed: [],
   extsMediaPreviewed: [],
@@ -78,10 +82,6 @@ export const fakeSettingsStore = (): FakeStore => ({
 export const fakeUserStore = (): FakeStore => ({
   user: { id: "user-1", isAdmin: false },
   encryptionKeys: [],
+  ensureEncryptionKeys: async () => [],
 });
 
-export const fakeAiRoomStore = (): FakeStore => ({
-  setKnowledgeId: vi.fn(),
-  setResultId: vi.fn(),
-  setCurrentTab: vi.fn(),
-});

@@ -38,11 +38,14 @@ import { inject, observer } from "mobx-react";
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 
-import { DeviceType } from "@docspace/shared/enums";
+import { DeviceType, RoomsType } from "@docspace/shared/enums";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 
 import { createGroup } from "SRC_DIR/helpers/contacts";
-import { getSectionCreateButton } from "SRC_DIR/helpers/getSectionCreateButton";
+import {
+  getSectionCreateButton,
+  isCreateButtonFloating,
+} from "SRC_DIR/helpers/getSectionCreateButton";
 
 import CreateButtonMobileView from "./CreateButtonMobileView";
 
@@ -55,15 +58,16 @@ type CreateButtonMobileProps = {
   currentClientView?: string;
   contactsTab?: string;
   isRoomsFolder?: boolean;
-  isAIAgentsFolder?: boolean;
+  isAiHubFolder?: boolean;
   isFormsFolder?: boolean;
+  /** An open knowledge base: its button adds files. */
+  isKnowledgeBase?: boolean;
   selectedFolderId?: number | string;
   currentDeviceType?: DeviceType;
   showBodyLoader?: boolean;
   getFolderModel: GetCreateModel;
   getContactsModel: GetCreateModel;
   onCreateRoom: () => void;
-  onCreateAgent: () => void;
   setMainButtonVisible?: (visible: boolean) => void;
 };
 
@@ -71,15 +75,15 @@ const CreateButtonMobile = ({
   currentClientView,
   contactsTab,
   isRoomsFolder,
-  isAIAgentsFolder,
+  isAiHubFolder,
   isFormsFolder,
+  isKnowledgeBase,
   selectedFolderId,
   currentDeviceType,
   showBodyLoader,
   getFolderModel,
   getContactsModel,
   onCreateRoom,
-  onCreateAgent,
   setMainButtonVisible,
 }: CreateButtonMobileProps) => {
   const { t } = useTranslation(["Common", "Translations", "EmptyView"]);
@@ -97,19 +101,22 @@ const CreateButtonMobile = ({
     isContactsGroupsPage,
     isContactsGuestsPage,
     isRoomsFolder: !!isRoomsFolder,
-    isAIAgentsFolder: !!isAIAgentsFolder,
+    isAiHubFolder: !!isAiHubFolder,
+    search: location.search,
     isFormsSection,
     isFormsFolder: !!isFormsFolder,
+    isKnowledgeBase: !!isKnowledgeBase,
     selectedFolderId,
     getFolderModel,
     getContactsModel,
     onCreateRoom,
-    onCreateAgent,
     createGroup,
   });
 
-  const isDesktopView = currentDeviceType === DeviceType.desktop;
-  const isCreateFabVisible = showMainButton && !isDesktopView && !showBodyLoader;
+  const isCreateFabVisible =
+    showMainButton &&
+    isCreateButtonFloating(currentDeviceType) &&
+    !showBodyLoader;
 
   React.useEffect(() => {
     setMainButtonVisible?.(isCreateFabVisible);
@@ -140,15 +147,15 @@ export default inject(
     currentClientView: clientLoadingStore.currentClientView,
     contactsTab: peopleStore.usersStore.contactsTab,
     isRoomsFolder: treeFoldersStore.isRoomsFolder,
-    isAIAgentsFolder: treeFoldersStore.isAIAgentsFolder,
+    isAiHubFolder: treeFoldersStore.isAiHubFolder,
     isFormsFolder: treeFoldersStore.isFormsFolder,
+    isKnowledgeBase: selectedFolderStore.roomType === RoomsType.KnowledgeRoom,
     selectedFolderId: selectedFolderStore.id,
     currentDeviceType: settingsStore.currentDeviceType,
     showBodyLoader: clientLoadingStore.showBodyLoader,
     getFolderModel: contextOptionsStore.getFolderModel,
     getContactsModel: peopleStore.contextOptionsStore.getContactsModel,
     onCreateRoom: contextOptionsStore.onCreateRoom,
-    onCreateAgent: contextOptionsStore.onCreateAgent,
     setMainButtonVisible: filesStore.setMainButtonVisible,
   }),
 )(observer(CreateButtonMobile));

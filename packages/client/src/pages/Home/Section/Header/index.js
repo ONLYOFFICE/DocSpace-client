@@ -59,18 +59,17 @@ import {
   getCheckboxItemLabel,
 } from "@docspace/shared/utils";
 import { Context } from "@onlyoffice/apps-ui-kit/utils/context";
-import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table";
+import { TableGroupMenu } from "@onlyoffice/apps-ui-kit/components/table-group-menu";
 import {
   RoomsType,
   DeviceType,
   FolderType,
   WhiteLabelLogoType,
-  SearchArea,
 } from "@docspace/shared/enums";
 
 import { CategoryType, EMPTY_ARRAY } from "@docspace/shared/constants";
 import {
-  getCategoryTypeByFolderType,
+  getCategoryTypeByFolderTypeInSection,
   getCategoryUrl,
 } from "SRC_DIR/helpers/utils";
 import {
@@ -78,6 +77,16 @@ import {
   hideInfoPanel as hideInfoPanelEvent,
 } from "SRC_DIR/helpers/info-panel";
 import { getContactsView, createGroup } from "SRC_DIR/helpers/contacts";
+import { isEmptyRoomGroup } from "SRC_DIR/helpers/quickActions";
+import {
+  isPrivateRoomsListRoot,
+  isPrivateRoomsSectionRoot,
+} from "SRC_DIR/helpers/privateRoomsSection";
+import {
+  getAiWorkspaceCreateLabel,
+  getAiWorkspaceTitle,
+  isAiWorkspaceCreateRefused,
+} from "SRC_DIR/helpers/aiWorkspace";
 import TariffBar from "SRC_DIR/components/TariffBar";
 import {
   getLifetimePeriodTranslation,
@@ -86,6 +95,7 @@ import {
 import getFilesFromEvent from "@docspace/shared/utils/get-files-from-event";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
+import { HeadingWithTooltip } from "@onlyoffice/apps-ui-kit/components/heading";
 import { useAiChatStoreOptional } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
 import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers/availability";
 import { useOpenAiChat } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel/hooks/useOpenAiChat";
@@ -95,6 +105,13 @@ import useProfileHeader from "SRC_DIR/pages/Profile/Section/Header/useProfileHea
 import { useContactsHeader } from "./useContacts";
 import { getWarningText } from "../getWarningText";
 import { AnalyzeResponsesButton } from "./sub-components/AnalyzeResponses";
+import { showsNavigationButton } from "./navigationButton";
+import KeyStateIndicator from "./sub-components/KeyStateIndicator";
+import PrivateSectionNote from "./sub-components/PrivateSectionNote";
+import { ChatToolbar } from "@onlyoffice/apps-ui-kit/ai-agent/chat-toolbar";
+import { getNewRoomLabel } from "SRC_DIR/helpers/newRoomLabel";
+import { getAgentRights } from "SRC_DIR/helpers/agentRights";
+import { ProjectLogo } from "SRC_DIR/pages/AiProjects/sub-components/list/ProjectLogo";
 
 const SectionHeaderContent = (props) => {
   const {
@@ -103,6 +120,11 @@ const SectionHeaderContent = (props) => {
     getGroupContextOptions,
     t,
     isRoomsFolder,
+    isAiHubFolder,
+    isAiSectionFolder,
+    isAiProjectRoomRoot,
+    isAiOff,
+    vectorizationEnabled,
     security,
     setIsIndexEditingMode,
     tReady,
@@ -121,9 +143,6 @@ const SectionHeaderContent = (props) => {
     isIndexEditingMode,
     isHeaderChecked,
     isHeaderIndeterminate,
-    showText,
-
-    isEmptyArchive,
 
     isRoom,
     roomType,
@@ -138,7 +157,6 @@ const SectionHeaderContent = (props) => {
     setIsLoading,
 
     moveToRoomsPage,
-    moveToAIAgentsPage,
     // setIsInfoPanelVisible,
 
     getContactsHeaderMenu,
@@ -155,6 +173,7 @@ const SectionHeaderContent = (props) => {
     isEmptyPage,
     isGroupsEmpty,
     groupsIsFiltered,
+    roomsFilterGroupId,
 
     isLoading,
 
@@ -170,12 +189,13 @@ const SectionHeaderContent = (props) => {
     showMenu,
     onCreateAndCopySharedLink,
     showNavigationButton,
+    onClickInviteUsers,
+    isFormRoomRoot,
     startUpload,
+    resolveOpenFolderTarget,
     getFolderModel,
     contactsCanCreate,
     onCreateRoom,
-    onCreateAgent,
-    onEmptyTrashAction,
     getHeaderOptions,
     setBufferSelection,
     setReorderDialogVisible,
@@ -193,14 +213,13 @@ const SectionHeaderContent = (props) => {
     rootFolderId,
     isPersonalReadOnly,
     isPrivacyFolder,
+    isPrivateRoomsSectionAvailable,
     showTemplateBadge,
 
-    isAIRoom,
-    isAIAgent,
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
-    isKnowledgeTab,
+    aiHubRoomKind,
     currentClientView,
     profile,
     profileClicked,
@@ -216,7 +235,6 @@ const SectionHeaderContent = (props) => {
     isRootRooms,
     isArchive,
     isSharedWithMeFolderRoot,
-    isAIAgentsFolder,
     filesSelection,
     isCollaborator,
     isVisitor,
@@ -279,17 +297,18 @@ const SectionHeaderContent = (props) => {
 
   const onFileChange = React.useCallback(
     async (e) => {
+      const target = resolveOpenFolderTarget();
       const files = await getFilesFromEvent(e);
 
-      createFoldersTree(t, files)
+      createFoldersTree(t, files, target)
         .then((f) => {
-          if (f.length > 0) startUpload(f, null, t);
+          if (f.length > 0) startUpload(f, target, t);
         })
         .catch((err) => {
-          toastr.error(err, null, 0, true);
+          toastr.error(err, undefined, 0, true);
         });
     },
-    [startUpload, t],
+    [startUpload, resolveOpenFolderTarget, t],
   );
 
   const onInputClick = React.useCallback((e) => (e.target.value = null), []);
@@ -367,8 +386,6 @@ const SectionHeaderContent = (props) => {
   }, [isContactsPage, setUsersSelected, setSelected]);
 
   const menuItems = React.useMemo(() => {
-    if (isAIAgentsFolder) return null;
-
     const checkboxOptions = isContactsPage ? (
       getContactsMenuItems()
     ) : (
@@ -391,13 +408,7 @@ const SectionHeaderContent = (props) => {
     );
 
     return checkboxOptions;
-  }, [
-    cbMenuItems,
-    isAIAgentsFolder,
-    isContactsPage,
-    getContactsMenuItems,
-    onSelect,
-  ]);
+  }, [cbMenuItems, isContactsPage, getContactsMenuItems, onSelect]);
 
   const onChange = React.useCallback(
     (checked) => {
@@ -418,10 +429,6 @@ const SectionHeaderContent = (props) => {
 
       const rootFolderType = selectedFolder.rootFolderType;
 
-      if (isRootRoom && rootFolderType === FolderType.AIAgents) {
-        return moveToAIAgentsPage();
-      }
-
       if (isRootRoom || isRootTemplates) {
         return moveToRoomsPage();
       }
@@ -436,7 +443,9 @@ const SectionHeaderContent = (props) => {
       // folder/room id here, so it maps to CategoryType.Form → /forms/{id}).
       const categoryType = isFormsRoute
         ? CategoryType.Form
-        : getCategoryTypeByFolderType(rootFolderType, id);
+        : getCategoryTypeByFolderTypeInSection(rootFolderType, id, {
+            isPrivate: isPrivateRoomsSectionAvailable && isPrivacyFolder,
+          });
 
       const path = getCategoryUrl(categoryType, id);
 
@@ -450,10 +459,6 @@ const SectionHeaderContent = (props) => {
 
       const isRoomCalc =
         selectedFolder.navigationPath[itemIdx]?.isRoom || false;
-
-      if (isAIRoom && isRoomCalc) {
-        filter.searchArea = SearchArea.ResultStorage;
-      }
 
       const state = {
         title: selectedFolder.navigationPath[itemIdx]?.title || "",
@@ -479,14 +484,14 @@ const SectionHeaderContent = (props) => {
     [
       isPublicRoom,
       moveToPublicRoom,
-      moveToAIAgentsPage,
       moveToRoomsPage,
       selectedFolder,
       setSelectedNode,
-      isAIRoom,
       setSelected,
       setIsLoading,
       isFormsRoute,
+      isPrivateRoomsSectionAvailable,
+      isPrivacyFolder,
     ],
   );
 
@@ -497,12 +502,18 @@ const SectionHeaderContent = (props) => {
 
   const onPlusClick = React.useCallback(() => {
     if (isContactsGroupsPage) return createGroup();
-    if (isAIAgentsFolder) return onCreateAgent();
     return onCreateRoom();
-  }, [isContactsGroupsPage, isAIAgentsFolder, onCreateAgent, onCreateRoom]);
+  }, [isContactsGroupsPage, onCreateRoom]);
 
   const isPlusButtonVisible =
-    (isEmptyPage && !isContactsPage) ||
+    (isEmptyPage &&
+      !isContactsPage &&
+      !isEmptyRoomGroup({
+        isEmptyPage,
+        roomsFilterGroupId,
+        isRoomsFolder,
+        isFormsSection,
+      })) ||
     (isContactsGroupsPage && isGroupsEmpty && !groupsIsFiltered);
 
   const onNavigationButtonClick = React.useCallback(() => {
@@ -519,6 +530,10 @@ const SectionHeaderContent = (props) => {
 
     onCreateAndCopySharedLink(shareTarget, t);
   }, [onCreateAndCopySharedLink, navigationPath, selectedFolder, t]);
+
+  const onShareAgentClick = React.useCallback(() => {
+    onClickInviteUsers(selectedFolder.id, RoomsType.AiProjectRoom);
+  }, [onClickInviteUsers, selectedFolder?.id]);
 
   const onCloseIndexMenu = React.useCallback(() => {
     const items = getIndexingArray();
@@ -783,6 +798,13 @@ const SectionHeaderContent = (props) => {
         ? t("Common:Templates")
         : t("Common:Forms");
 
+    if (isPrivateRoomsListRoot(location, isRoomsFolder))
+      return t("Common:Private");
+
+    // The AI root is titled by the client, after what its list holds.
+    if (getCategoryType(location) === CategoryType.AiHub)
+      return getAiWorkspaceTitle(t, location.search);
+
     if (isContactsPage) {
       switch (contactsTab) {
         case "people":
@@ -813,6 +835,7 @@ const SectionHeaderContent = (props) => {
     currentGroupName,
     title,
     location,
+    isRoomsFolder,
     selectedFolder?.rootFolderType,
   ]);
 
@@ -871,8 +894,15 @@ const SectionHeaderContent = (props) => {
     selectedFolder?.type,
   ]);
 
+  // Nothing is created in "AI rooms" until AI is set up on the portal, nor
+  // in the Knowledge bases list while vectorization is off.
   const currentCanCreate =
-    isAIRoom && !isKnowledgeTab ? false : security?.Create;
+    security?.Create &&
+    !(
+      isAiHubFolder &&
+      (isAiOff ||
+        isAiWorkspaceCreateRefused(location.search, vectorizationEnabled))
+    );
 
   const currentRootRoomTitle =
     navigationPath &&
@@ -899,10 +929,10 @@ const SectionHeaderContent = (props) => {
   const insideTheRoom =
     (categoryType === CategoryType.SharedRoom ||
       categoryType === CategoryType.Form ||
-      categoryType === CategoryType.Archive) &&
+      categoryType === CategoryType.Archive ||
+      categoryType === CategoryType.PrivateRoom ||
+      categoryType === CategoryType.PrivateArchive) &&
     !isCurrentRoom;
-
-  const insideTheAgent = categoryType === CategoryType.AIAgent && !isAIAgent;
 
   const logo = React.useMemo(
     () =>
@@ -915,9 +945,53 @@ const SectionHeaderContent = (props) => {
     [theme.isBase],
   );
 
-  const navigationButtonLabel = showNavigationButton
-    ? t("Files:ShareRoom")
+  // An agent's page has "Share agent" in that place: it invites, for those
+  // who may change the agent's members.
+  const agentRights = isAiProjectRoomRoot
+    ? getAgentRights(selectedFolder)
     : null;
+  const showShareAgent = !!agentRights?.share;
+
+  const navigationButtonLabel = showShareAgent
+    ? t("Common:ShareAgent")
+    : showNavigationButton
+      ? isFormRoomRoot
+        ? t("Files:ShareSpace")
+        : t("Files:ShareRoom")
+      : null;
+
+  // An agent's page is titled by the agent's logo and name as plain text:
+  // the navigation's own title would open the breadcrumb drop box, and
+  // the agents menu belongs to the chat panel, where the chat can change
+  // its agent; a page is one agent's.
+  let agentTitle;
+  if (isAiProjectRoomRoot) {
+    agentTitle = (
+      <div className={styles.agentTitleRow}>
+        <ProjectLogo
+          project={{
+            title: currentTitle,
+            // The logo component reads the colour of every logo.
+            logo: {
+              ...selectedFolder.logo,
+              color: selectedFolder.logo?.color ?? "",
+            },
+          }}
+          size="24px"
+          radius="5px"
+          className={styles.agentTitleLogo}
+        />
+        <HeadingWithTooltip
+          className={styles.agentTitle}
+          title={currentTitle}
+          truncate
+          data-testid="agent-page-title"
+        >
+          {currentTitle}
+        </HeadingWithTooltip>
+      </div>
+    );
+  }
 
   const headerProps = React.useMemo(
     () => (isIndexEditingMode ? { headerLabel: t("Common:SortingIndex") } : {}),
@@ -941,6 +1015,7 @@ const SectionHeaderContent = (props) => {
     isRoomStorageQuotaExceeded,
     roomUsedSpace,
     roomQuotaLimit,
+    aiHubRoomKind,
   });
 
   const isContextButtonVisible = React.useMemo(() => {
@@ -965,7 +1040,8 @@ const SectionHeaderContent = (props) => {
     isRootFolder,
   ]);
 
-  const withMenu = !isRoomsFolder && !isContactsGroupsPage && !isAIAgentsFolder;
+  const withMenu =
+    !isRoomsFolder && !isAiSectionFolder && !isContactsGroupsPage;
 
   if (showHeaderLoader) return <SectionHeaderSkeleton />;
 
@@ -992,7 +1068,6 @@ const SectionHeaderContent = (props) => {
           <div className="header-container">
             <Navigation
               sectionWidth={sectionWidth}
-              showText={showText}
               isRootFolder={isRoot ? !isContactsInsideGroupPage : null}
               canCreate={
                 (currentCanCreate ||
@@ -1021,10 +1096,6 @@ const SectionHeaderContent = (props) => {
               onClose={onClose}
               onClickFolder={onClickFolder}
               isTrashFolder={isRecycleBinFolder}
-              isEmptyFilesList={
-                isArchiveFolder ? isEmptyArchive : isEmptyFilesList
-              }
-              clearTrash={onEmptyTrashAction}
               onBackToParentFolder={
                 isProfile ? onClickBackProfile : onClickBack
               }
@@ -1036,7 +1107,9 @@ const SectionHeaderContent = (props) => {
                 !isAiChatAvailable ||
                 isSettingsPage ||
                 isPublicRoom ||
-                isProfile
+                isProfile ||
+                // An open AI project is its chat: nothing to toggle.
+                isAiProjectRoomRoot
               }
               titles={{
                 warningText,
@@ -1045,17 +1118,17 @@ const SectionHeaderContent = (props) => {
                   : undefined,
                 actions: isFormsSection
                   ? t("Common:CreateFormSet")
-                  : isRoomsFolder
-                    ? t("Common:NewRoom")
-                    : t("Common:Actions"),
+                  : isAiHubFolder
+                    ? getAiWorkspaceCreateLabel(t, location.search)
+                    : isRoomsFolder
+                      ? getNewRoomLabel(t)
+                      : t("Common:Actions"),
                 contextMenu: t("Common:TitleShowFolderActions"),
                 infoPanel: t("Common:InfoPanel"),
                 aiChat: t("Common:AIChatButton"),
               }}
               withMenu={withMenu}
               onPlusClick={onPlusClick}
-              isEmptyPage={isEmptyPage}
-              isRoom={isCurrentRoom || isContactsPage || isProfile}
               hideInfoPanel={
                 hideInfoPanel || isSettingsPage || isPublicRoom || isProfile
               }
@@ -1074,15 +1147,18 @@ const SectionHeaderContent = (props) => {
               titleIconTooltip={titleIconTooltip}
               titleTooltip={titleTooltip}
               showRootFolderTitle={
-                insideTheRoom || insideTheAgent || isContactsInsideGroupPage
+                insideTheRoom || isContactsInsideGroupPage
               }
               currentDeviceType={currentDeviceType}
               isFrame={isFrame}
               showTitle={isFrame ? showTitle : true}
               navigationButtonLabel={navigationButtonLabel}
-              onNavigationButtonClick={onNavigationButtonClick}
+              onNavigationButtonClick={
+                showShareAgent ? onShareAgentClick : onNavigationButtonClick
+              }
+              titleContent={agentTitle}
               tariffBar={<TariffBar />}
-              showNavigationButton={!!showNavigationButton}
+              showNavigationButton={!!showNavigationButton || showShareAgent}
               badgeLabel={badgeLabel}
               onContextOptionsClick={onContextOptionsClick}
               onLogoClick={onLogoClick}
@@ -1090,10 +1166,39 @@ const SectionHeaderContent = (props) => {
               isPlusButtonVisible={isPlusButtonVisible}
               showBackButton={isProfile}
               contextMenuHeader={isProfile ? undefined : contextMenuHeader}
+              beforeContextButton={
+                // An agent's page reads name, Chat history, New chat, "⋮",
+                // Share agent: the agent's chat toolbar goes before the room
+                // menu. An agent the caller is not a member of has no chat.
+                agentRights?.chat ? (
+                  <ChatToolbar
+                    className={styles.agentChatToolbar}
+                    keepSessionProfile
+                  />
+                ) : undefined
+              }
               analyzeResponsesButton={
-                <AnalyzeResponsesButton
-                  className={styles.analyzeResponsesButton}
-                />
+                isAiProjectRoomRoot ? null : (
+                  <>
+                    <PrivateSectionNote
+                      isSectionRoot={isPrivateRoomsSectionRoot(
+                        location,
+                        isRoomsFolder,
+                        isArchiveFolder,
+                      )}
+                    />
+                    <KeyStateIndicator
+                      className={styles.keyStateIndicator}
+                      isPrivate={
+                        !!isPrivacyFolder &&
+                        !isPrivateRoomsListRoot(location, isRoomsFolder)
+                      }
+                    />
+                    <AnalyzeResponsesButton
+                      className={styles.analyzeResponsesButton}
+                    />
+                  </>
+                )
               }
             />
             {showSignInButton ? (
@@ -1153,11 +1258,10 @@ export default inject(
     uploadDataStore,
     indexingStore,
     dialogsStore,
-    aiRoomStore,
     profileActionsStore,
     mediaViewerDataStore,
   }) => {
-    const { startUpload } = uploadDataStore;
+    const { startUpload, resolveOpenFolderTarget } = uploadDataStore;
 
     const isRoomAdmin = userStore.user?.isRoomAdmin;
     const isCollaborator = userStore.user?.isCollaborator;
@@ -1180,6 +1284,7 @@ export default inject(
       categoryType,
       setBufferSelection,
       selection: filesSelection,
+      isPrivateRoomsSectionAvailable,
     } = filesStore;
 
     const {
@@ -1198,11 +1303,14 @@ export default inject(
     const {
       isRecycleBinFolder,
       isRoomsFolder,
+      isAiHubFolder,
+      isAiSectionFolder,
+      isAiProjectRoomRoot,
       isArchiveFolder,
       isPersonalReadOnly,
       isSharedWithMeFolderRoot,
-      isAIAgentsFolder,
       isPrivacyFolder,
+      isFormRoomRoot,
     } = treeFoldersStore;
 
     const {
@@ -1214,7 +1322,6 @@ export default inject(
       getHeaderMenu,
       isGroupMenuBlocked,
       moveToRoomsPage,
-      moveToAIAgentsPage,
       onClickBack,
       moveToPublicRoom,
       createFoldersTree,
@@ -1232,11 +1339,10 @@ export default inject(
       security,
       rootFolderType,
       shared,
-      isAIRoom,
-      isAIAgent,
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
+      aiHubRoomKind,
     } = selectedFolderStore;
 
     const selectedFolder = selectedFolderStore.getSelectedFolder();
@@ -1248,11 +1354,11 @@ export default inject(
 
     const {
       onClickEditRoom,
+      onClickInviteUsers,
       onCopyLink,
       onCreateAndCopySharedLink,
       getFolderModel,
       onCreateRoom,
-      onCreateAgent,
       getHeaderOptions,
       onEmptyTrashAction,
     } = contextOptionsStore;
@@ -1315,7 +1421,10 @@ export default inject(
 
     const isArchive = rootFolderType === FolderType.Archive;
     const isTemplate = rootFolderType === FolderType.RoomTemplates;
-    const isRootRooms = rootFolderType === FolderType.Rooms;
+    // The Private list is a rooms list under a root of its own.
+    const isRootRooms =
+      rootFolderType === FolderType.Rooms ||
+      rootFolderType === FolderType.PrivateRooms;
 
     const isShared = shared || navigationPath.find((r) => r.shared);
 
@@ -1323,7 +1432,6 @@ export default inject(
       ? navigationPath[navigationPath.length - 1]?.id
       : selectedFolder.id;
 
-    const { isKnowledgeTab } = aiRoomStore;
     const { setDialogData, setChangeEmailVisible } = dialogStore;
     const {
       setChangePasswordVisible,
@@ -1344,19 +1452,24 @@ export default inject(
       externalShareApplyToRooms,
       externalShareApplyToDocuments,
       blockExistingLinksOnRestrict,
+      privateRoomLinks,
     } = filesStore.filesSettingsStore;
 
     const isExternalShareRestricted =
       isShareRestricted &&
       (isRoom ? externalShareApplyToRooms : externalShareApplyToDocuments);
 
-    const showNavigationButton = !!((!security?.CopySharedLink && !isArchive) ||
-    isPublicRoom ||
-    isSharedWithMeFolderRoot ||
-    isArchive ||
-    !isRootRooms
-      ? false
-      : security?.Read && isShared);
+    const showNavigationButton = showsNavigationButton({
+      canCopySharedLink: security?.CopySharedLink,
+      canRead: security?.Read,
+      isShared: !!isShared,
+      isArchive,
+      isPublicRoom,
+      isSharedWithMeFolderRoot,
+      isRootRooms,
+      isPrivate: selectedFolder?.private || isPrivacyFolder,
+      privateRoomLinks,
+    });
 
     return {
       currentClientView,
@@ -1393,10 +1506,17 @@ export default inject(
       isEmptyArchive,
       isArchiveFolder,
       isPrivacyFolder,
+      isPrivateRoomsSectionAvailable,
 
       setIsLoading,
 
       isRoomsFolder,
+      isAiHubFolder,
+      isAiSectionFolder,
+      isAiProjectRoomRoot,
+      isAiOff: settingsStore.aiReady === false,
+      vectorizationEnabled:
+        settingsStore.aiConfig?.vectorizationEnabled !== false,
 
       selectedFolder,
 
@@ -1406,7 +1526,6 @@ export default inject(
       isGroupMenuBlocked,
 
       moveToRoomsPage,
-      moveToAIAgentsPage,
       onClickBack,
       isPublicRoom,
 
@@ -1426,6 +1545,7 @@ export default inject(
       isCollaborator,
       isVisitor,
       isEmptyPage,
+      roomsFilterGroupId: filesStore.roomsFilter?.groupId,
       isGroupsEmpty: groups?.length === 0,
       groupsIsFiltered,
       categoryType,
@@ -1440,10 +1560,12 @@ export default inject(
       getGroupContextOptions,
       onCreateAndCopySharedLink,
       showNavigationButton,
+      onClickInviteUsers,
+      isFormRoomRoot,
       startUpload,
+      resolveOpenFolderTarget,
       getFolderModel,
       onCreateRoom,
-      onCreateAgent,
       onEmptyTrashAction,
       getHeaderOptions,
       setBufferSelection,
@@ -1461,12 +1583,10 @@ export default inject(
       setCloseEditIndexDialogVisible,
       showTemplateBadge: isTemplate && !isRoot,
 
-      isAIRoom,
-      isAIAgent,
       isRoomStorageQuotaExceeded,
       roomUsedSpace,
       roomQuotaLimit,
-      isKnowledgeTab,
+      aiHubRoomKind,
       contactsTab,
 
       profile: userStore.user,
@@ -1487,7 +1607,6 @@ export default inject(
       isRootRooms,
       isArchive,
       isSharedWithMeFolderRoot,
-      isAIAgentsFolder,
       filesSelection,
     };
   },

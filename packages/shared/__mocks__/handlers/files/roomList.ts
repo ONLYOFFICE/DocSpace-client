@@ -35,7 +35,7 @@
 
 import { http } from "msw";
 import { uuid } from "@onlyoffice/apps-ui-kit/utils";
-import { ShareAccessRights } from "../../../enums";
+import { FolderType, ShareAccessRights } from "../../../enums";
 import { TGetRooms, TRoom } from "../../../api/rooms/types";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
@@ -179,6 +179,7 @@ const getRoomList = (filtered: boolean = false) => {
         HistoryExport: true,
         Reconnect: false,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title:
         "Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name Very loooong looooong looooong looooong loooooong loooooong loooong room name",
@@ -253,6 +254,7 @@ const getRoomList = (filtered: boolean = false) => {
         HistoryExport: true,
         Reconnect: false,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -326,6 +328,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -399,6 +402,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -472,6 +476,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -545,6 +550,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -618,6 +624,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -691,6 +698,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "New room",
       access: 0,
@@ -764,6 +772,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "s",
       access: 0,
@@ -837,6 +846,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "2 (2) (1)",
       access: 0,
@@ -910,6 +920,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "2 (2) (2)",
       access: 0,
@@ -983,6 +994,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "3 (1) (1) (1)",
       access: 0,
@@ -1056,6 +1068,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "3 (3)",
       access: 0,
@@ -1129,6 +1142,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "3 (3) (1)",
       access: 0,
@@ -1202,6 +1216,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "fdsf",
       access: 0,
@@ -1275,6 +1290,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "fdsf (1)",
       access: 0,
@@ -1348,6 +1364,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk",
       access: 0,
@@ -1421,6 +1438,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1)",
       access: 0,
@@ -1494,6 +1512,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1)",
       access: 0,
@@ -1567,6 +1586,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (1)",
       access: 0,
@@ -1640,6 +1660,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (1) (1)",
       access: 0,
@@ -1713,6 +1734,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (1) (1) (1)",
       access: 0,
@@ -1786,6 +1808,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (1) (1) (1) (1)",
       access: 0,
@@ -1859,6 +1882,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (2)",
       access: 0,
@@ -1932,6 +1956,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (2) (1)",
       access: 0,
@@ -2005,6 +2030,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "kk (1) (1) (2) (1) (1)",
       access: 0,
@@ -2078,6 +2104,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "Marketing Room 1",
       access: 0,
@@ -2151,6 +2178,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "Marketing Room 2",
       access: 0,
@@ -2224,6 +2252,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "Marketing Room 3",
       access: 0,
@@ -2297,6 +2326,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "Engineering Room 1",
       access: 0,
@@ -2370,6 +2400,7 @@ const getRoomList = (filtered: boolean = false) => {
         IndexExport: false,
         HistoryExport: true,
         UseChat: false,
+        CreateKnowledgeBase: false,
       },
       title: "Engineering Room 2",
       access: 0,
@@ -2464,6 +2495,7 @@ const getRoomSecurity = (
           Reconnect: false,
           Rename: true,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       case ShareAccessRights.Collaborator:
         return {
@@ -2490,6 +2522,7 @@ const getRoomSecurity = (
           Reconnect: false,
           Rename: false,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       case ShareAccessRights.None:
         return {
@@ -2516,6 +2549,7 @@ const getRoomSecurity = (
           Reconnect: false,
           Rename: false,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       default:
         return {};
@@ -2547,6 +2581,7 @@ const getRoomSecurity = (
           Reconnect: false,
           Rename: true,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       case ShareAccessRights.Collaborator:
         return {
@@ -2573,6 +2608,7 @@ const getRoomSecurity = (
           Reconnect: false,
           Rename: false,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       case ShareAccessRights.None:
         return {
@@ -2599,6 +2635,7 @@ const getRoomSecurity = (
           Reconnect: true,
           Rename: true,
           UseChat: false,
+          CreateKnowledgeBase: false,
         };
       default:
         return {};
@@ -3016,18 +3053,148 @@ const getContextMenuRoomList = ({
  * `Create: false`. `current` here is a single shared object that says `true`,
  * so a test standing in as anybody else has to say otherwise.
  */
-const withRootCreate = <T extends { current: { security?: object } }>(
+type RootParams = { canCreate?: boolean; rootAccess?: ShareAccessRights };
+
+const withRoot = <T extends { current: { access?: number; security?: object } }>(
   list: T,
-  canCreate?: boolean,
+  { canCreate, rootAccess }: RootParams,
 ): T => {
-  if (canCreate === undefined) return list;
+  if (canCreate === undefined && rootAccess === undefined) return list;
 
   return {
     ...list,
     current: {
       ...list.current,
-      security: { ...list.current.security, Create: canCreate },
+      ...(rootAccess !== undefined && { access: rootAccess }),
+      ...(canCreate !== undefined && {
+        security: { ...list.current.security, Create: canCreate },
+      }),
     },
+  };
+};
+
+/** `SearchArea.PrivateRooms`, serialized by name. */
+export const PRIVATE_ROOMS_SEARCH_AREA = "PrivateRooms";
+
+/** `FolderType.PrivateRooms` (Core/Core/Entries/Folder.cs). */
+export const PRIVATE_ROOMS_FOLDER_TYPE = 42;
+
+/** The Private root of the mocked portal, next to Rooms 2002 and Archive 11244 (root.ts). */
+export const PRIVATE_ROOT_ID = 11246;
+
+/** The root's title, from FilesUCResource.PrivateRooms (FilesMappingAction). */
+export const PRIVATE_ROOT_TITLE = "Private";
+
+type TSectionList = {
+  folders: { new?: number }[];
+  current: object;
+  pathParts?: object[];
+};
+
+/**
+ * The section a rooms listing is answered under
+ * (VirtualRoomsCommonController.GetRoomsSectionIdAsync): `searchArea=
+ * PrivateRooms` picks the Private root, which becomes `current` and the only
+ * breadcrumb, with root folder type 42. The root holds no rooms of its own;
+ * the private rooms keep the Rooms root as their parent. Its `new` is the sum
+ * of the marks of the private rooms (FileMarker.SetTagsNewAsync). `Active`
+ * with the `Private` filter lists the same rooms under the Rooms root, since
+ * the section id follows the area alone.
+ */
+export const withPrivateSection = <T extends TSectionList>(
+  list: T,
+  request?: Request,
+): T => {
+  if (!request) return list;
+
+  const searchArea = new URL(request.url).searchParams.get("searchArea");
+  if (searchArea !== PRIVATE_ROOMS_SEARCH_AREA) return list;
+
+  return {
+    ...list,
+    current: {
+      ...list.current,
+      id: PRIVATE_ROOT_ID,
+      rootFolderId: PRIVATE_ROOT_ID,
+      title: PRIVATE_ROOT_TITLE,
+      rootFolderType: PRIVATE_ROOMS_FOLDER_TYPE,
+      new: list.folders.reduce((sum, room) => sum + (room.new ?? 0), 0),
+    },
+    pathParts: [
+      {
+        id: PRIVATE_ROOT_ID,
+        title: PRIVATE_ROOT_TITLE,
+        folderType: PRIVATE_ROOMS_FOLDER_TYPE,
+      },
+    ],
+  };
+};
+
+// RoomPrivacyFilter (Core/Core/RoomPrivacyFilter.cs): None 0, Private 1,
+// NotPrivate 2. The client sends the number.
+const PRIVACY_FILTER_PRIVATE = 1;
+const PRIVACY_FILTER_NOT_PRIVATE = 2;
+
+const readPrivacyFilter = (request?: Request) => {
+  if (!request) return null;
+
+  const value = Number(new URL(request.url).searchParams.get("privacyFilter"));
+
+  return value === PRIVACY_FILTER_PRIVATE || value === PRIVACY_FILTER_NOT_PRIVATE
+    ? value
+    : null;
+};
+
+type TPrivacyFilteredList = {
+  folders: { private?: boolean; providerItem?: boolean }[];
+  total: number;
+  count: number;
+};
+
+/**
+ * The split of `GET files/rooms` by the private setting
+ * (VirtualRoomsCommonController.GetRoomsFolder ->
+ * FileSecurity.GetVirtualRoomsAsync). The Rooms area, `Active` or no area
+ * named, never lists a private room: the server forces `NotPrivate` on it,
+ * and reads `Private` on it as the private rooms section, which lists only
+ * private rooms. The Forms and form-template areas list no private room
+ * whatever the filter (SearchAreaExtensions.MatchesRoom). On every other
+ * area the filter applies as given:
+ * FolderDao.BuildRoomsQuery keeps the private rooms for `Private` and the
+ * others for `NotPrivate`. `Private` adds no room on third-party storage.
+ * The `PrivateRooms` area means `Private` whatever the filter says. The
+ * totals lose the rooms left out.
+ */
+export const withRoomPrivacyFilter = <T extends TPrivacyFilteredList>(
+  list: T,
+  request?: Request,
+): T => {
+  if (!request) return list;
+
+  const searchArea = new URL(request.url).searchParams.get("searchArea");
+  const isRoomsArea = !searchArea || searchArea === "Active";
+  const requested = readPrivacyFilter(request);
+  const isFormsArea = searchArea === "Forms" || searchArea === "FormTemplates";
+  const privacyFilter =
+    searchArea === PRIVATE_ROOMS_SEARCH_AREA
+      ? PRIVACY_FILTER_PRIVATE
+      : isFormsArea || (isRoomsArea && requested !== PRIVACY_FILTER_PRIVATE)
+        ? PRIVACY_FILTER_NOT_PRIVATE
+        : requested;
+  if (!privacyFilter) return list;
+
+  const folders = list.folders.filter((room) =>
+    privacyFilter === PRIVACY_FILTER_PRIVATE
+      ? !!room.private && !room.providerItem
+      : !room.private,
+  );
+  const dropped = list.folders.length - folders.length;
+
+  return {
+    ...list,
+    folders,
+    total: Math.max(0, list.total - dropped),
+    count: Math.max(0, list.count - dropped),
   };
 };
 
@@ -3038,32 +3205,55 @@ export const roomListResolver = (
     inRoom?: boolean;
     isDocAdmin?: boolean;
     canCreate?: boolean;
+    rootAccess?: ShareAccessRights;
   },
+  request?: Request,
 ) => {
-  const canCreate = params?.canCreate;
+  const root = { canCreate: params?.canCreate, rootAccess: params?.rootAccess };
 
   if (roomListType === TypeRoomList.IsFiltered) {
     return new Response(
-      JSON.stringify({ response: withRootCreate(getRoomList(true), canCreate) }),
+      JSON.stringify({
+        response: withPrivateSection(
+          withRoomPrivacyFilter(withRoot(getRoomList(true), root), request),
+          request,
+        ),
+      }),
     );
   }
 
   if (roomListType === TypeRoomList.IsDefault) {
     return new Response(
-      JSON.stringify({ response: withRootCreate(getRoomList(), canCreate) }),
+      JSON.stringify({
+        response: withPrivateSection(
+          withRoomPrivacyFilter(withRoot(getRoomList(), root), request),
+          request,
+        ),
+      }),
     );
   }
 
   if (roomListType === TypeRoomList.ContextMenu) {
     return new Response(
       JSON.stringify({
-        response: withRootCreate(getContextMenuRoomList(params ?? {}), canCreate),
+        response: withPrivateSection(
+          withRoomPrivacyFilter(
+            withRoot(getContextMenuRoomList(params ?? {}), root),
+            request,
+          ),
+          request,
+        ),
       }),
     );
   }
 
   return new Response(
-    JSON.stringify({ response: withRootCreate(getEmptyRoomList(), canCreate) }),
+    JSON.stringify({
+      response: withPrivateSection(
+        withRoomPrivacyFilter(withRoot(getEmptyRoomList(), root), request),
+        request,
+      ),
+    }),
   );
 };
 
@@ -3079,6 +3269,7 @@ export const roomListHandler = (
      * stands.
      */
     canCreate?: boolean;
+    rootAccess?: ShareAccessRights;
   },
 ) => {
   let baseUrl;
@@ -3089,9 +3280,56 @@ export const roomListHandler = (
       typeof window !== "undefined" ? window.location.origin : `${BASE_URL}`;
   }
 
-  return http.get(`${baseUrl}/${API_PREFIX}/${PATH_ROOMS_LIST}`, () => {
-    return roomListResolver(roomListType, params);
-  });
+  return http.get(
+    `${baseUrl}/${API_PREFIX}/${PATH_ROOMS_LIST}`,
+    ({ request }) => {
+      return roomListResolver(roomListType, params, request);
+    },
+  );
+};
+
+export const roomListSearchUnauthorizedHandler = (port: string) =>
+  http.get(
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_ROOMS_LIST}`,
+    ({ request }) =>
+      new URL(request.url).searchParams.get("filterValue")
+        ? Response.json(
+            { error: { message: "Unauthorized" }, status: 1, statusCode: 401 },
+            { status: 401 },
+          )
+        : roomListResolver(TypeRoomList.IsDefault, undefined, request),
+  );
+
+export const emptyFormsRootHandler = (port: string) => {
+  const rootId = FolderType.Forms;
+
+  return http.get(`${BASE_URL}:${port}/${API_PREFIX}/${PATH_ROOMS_LIST}`, () =>
+    Response.json({
+      response: {
+        files: [],
+        folders: [],
+        current: {
+          id: rootId,
+          parentId: 0,
+          rootFolderId: rootId,
+          rootFolderType: FolderType.Forms,
+          parentRoomType: FolderType.Forms,
+          title: "Forms",
+          filesCount: 0,
+          foldersCount: 0,
+          security: { Read: true, Create: true },
+          access: ShareAccessRights.None,
+          created: "2025-01-15T12:00:00.000Z",
+          updated: "2025-01-15T12:00:00.000Z",
+        },
+        pathParts: [{ id: rootId, title: "Forms" }],
+        startIndex: 0,
+        count: 0,
+        total: 0,
+        new: 0,
+      },
+    }),
+  );
 };
 
 export const createRoomHandler = (port?: string) => {

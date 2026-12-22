@@ -49,7 +49,7 @@ export const RowContent = ({
   handleToggleEnabled,
 }: RowContentProps) => {
   return (
-    <UIRowContent className={styles.styledRowContent} sectionWidth={sectionWidth}>
+    <UIRowContent className={styles.styledRowContent}>
       <div className={styles.contentWrapper}>
         <div className={styles.flexWrapper}>
           <Text
@@ -69,7 +69,6 @@ export const RowContent = ({
       <div className={styles.toggleButtonWrapper}>
         <ToggleButton
           className="toggle toggleButton"
-          id="toggle id"
           isChecked={item.enabled}
           onChange={handleToggleEnabled}
           dataTestId={`${item.name}_toggle_button`}

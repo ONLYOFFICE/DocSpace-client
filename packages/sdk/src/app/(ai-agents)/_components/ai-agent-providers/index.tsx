@@ -36,6 +36,7 @@
 "use client";
 
 import React from "react";
+import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
@@ -50,6 +51,8 @@ import {
   PORTAL_DARK_THEME_ID,
 } from "@onlyoffice/apps-ui-kit/ai-agent/providers/themes";
 import { editAIAgent } from "@docspace/shared/api/ai";
+import { getAiChatInterruption } from "@docspace/shared/utils/ai";
+import { useAiChatNotice } from "@docspace/shared/hooks/useAiChatNotice";
 
 import {
   useAgentsAIConfigStore,
@@ -113,7 +116,12 @@ const AiAgentsAiChatProviders = ({
   const params = useParams();
   const rawAgentId = params?.agentId;
   const agentId = Array.isArray(rawAgentId) ? rawAgentId[0] : rawAgentId;
-  const entityId = agentId || undefined;
+  // The chat takes the room as its scope once the room is known to be an
+  // AI agent room.
+  const entityId =
+    agentId && aiRoomStore.agentRoomId === Number(agentId)
+      ? agentId
+      : undefined;
   const isAgentRoom = Boolean(entityId);
   const isStandalone = Boolean(portalSettings?.standalone);
 
@@ -144,23 +152,33 @@ const AiAgentsAiChatProviders = ({
     [],
   );
 
+  // The SDK has no wallet page or AI settings to send the user to, so the
+  // notice above the composer only says what is going on; the error box
+  // keeps the past-tense note (see Shell.jsx in the client).
+  const {
+    composerNotice,
+    onStreamError,
+    onStreamEnd,
+  } = useAiChatNotice({
+    t,
+    language: i18n.language,
+    standalone: isStandalone,
+    isAdmin: !!(user?.isAdmin || user?.isOwner),
+    isPayer: false,
+  });
+
   const formatChatError = React.useCallback<
     NonNullable<AiAgentProvidersProps["formatChatError"]>
   >(
-    (payload) => {
-      if (payload?.code !== "insufficient_funds") return null;
-
-      return {
-        title: t("Common:WalletBalanceTooLow"),
-        description: t("Common:InsufficientFundsContactPayerShort"),
-        action: null,
-      };
-    },
-    [t],
+    (payload, context) =>
+      getAiChatInterruption(t, payload, context?.providerType, isStandalone),
+    [t, isStandalone],
   );
 
   const callbacks = React.useMemo<AiAgentProvidersProps["callbacks"]>(
     () => ({
+      onStreamError,
+      onStreamEnd,
       onWebSearchSaved: () =>
         toastr.success(t("Common:ChangesSavedSuccessfully")),
       onError: ({ type, error, context }) => {
@@ -174,7 +192,7 @@ const AiAgentsAiChatProviders = ({
         if (!isForbidden) toastr.error(t("Common:UnexpectedError"));
       },
     }),
-    [t],
+    [t, onStreamError, onStreamEnd],
   );
 
   return (
@@ -187,9 +205,11 @@ const AiAgentsAiChatProviders = ({
       // Guests are intentionally NOT excluded here — the agents surface is
       // left untouched for now.
       canUseAi={!!user}
+      userId={user?.id}
       callbacks={callbacks}
       entityId={entityId}
       formatChatError={formatChatError}
+      composerNotice={composerNotice}
       hideProfilePicker={false}
       profilePickerReadOnly={isAgentRoom && !canEditAgentRoom}
       isAgentRoom={isAgentRoom}
@@ -204,4 +224,4 @@ const AiAgentsAiChatProviders = ({
   );
 };
 
-export default AiAgentsAiChatProviders;
+export default observer(AiAgentsAiChatProviders);

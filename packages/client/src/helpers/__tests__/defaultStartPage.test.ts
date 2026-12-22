@@ -42,6 +42,7 @@ import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import {
   getDefaultStartPageUrl,
   getEffectiveDefaultFolderType,
+  isStartPageAvailable,
 } from "../defaultStartPage";
 
 vi.mock("@docspace/shared/utils/oauthToken", () => ({
@@ -68,19 +69,9 @@ describe("getEffectiveDefaultFolderType", () => {
   });
 
   it("keeps a section that is still available", () => {
-    expect(
-      getEffectiveDefaultFolderType(FolderType.AIAgents, {
-        aiServicesEnabled: true,
-      }),
-    ).toBe(FolderType.AIAgents);
-  });
-
-  it("falls back to Home when AI services are off", () => {
-    expect(
-      getEffectiveDefaultFolderType(FolderType.AIAgents, {
-        aiServicesEnabled: false,
-      }),
-    ).toBe(FolderType.DEFAULT);
+    expect(getEffectiveDefaultFolderType(FolderType.Rooms)).toBe(
+      FolderType.Rooms,
+    );
   });
 
   it("falls back to Home for a guest whose value is the Files section", () => {
@@ -101,21 +92,43 @@ describe("getDefaultStartPageUrl", () => {
     );
   });
 
-  // The setting hides AI Agents once the portal switch is off; entry routing
-  // has to agree, because /ai-agents/* sits behind requireAIServices and would
-  // answer 404.
-  it("does not route to AI Agents once AI services are off", () => {
-    expect(
-      getDefaultStartPageUrl(FolderType.AIAgents, {
-        aiServicesEnabled: false,
-      }),
-    ).toBe("/dashboard");
-  });
-
   it("does not route a guest to the Files section", () => {
     expect(getDefaultStartPageUrl(FolderType.USER, { isGuest: true })).toBe(
       "/dashboard",
     );
+  });
+
+  it("opens the AI rooms section while AI is on, and Home otherwise", () => {
+    expect(
+      getDefaultStartPageUrl(FolderType.AiHub, { aiServicesEnabled: true }),
+    ).toBe("/ai-rooms/filter");
+    expect(getDefaultStartPageUrl(FolderType.AiHub)).toBe("/dashboard");
+    expect(
+      getDefaultStartPageUrl(FolderType.AiHub, {
+        aiServicesEnabled: true,
+        isGuest: true,
+      }),
+    ).toBe("/dashboard");
+  });
+
+  it("Default page setting: opens the Private list while the section is available", () => {
+    expect(
+      getDefaultStartPageUrl(FolderType.PrivateRooms, {
+        isPrivateRoomsSectionAvailable: true,
+      }),
+    ).toBe("/encrypted/filter");
+  });
+
+  it("Section not available: a start page set to Private opens Rooms", () => {
+    expect(getDefaultStartPageUrl(FolderType.PrivateRooms)).toBe(
+      "/rooms/shared/filter",
+    );
+    expect(isStartPageAvailable(FolderType.PrivateRooms)).toBe(false);
+    expect(
+      isStartPageAvailable(FolderType.PrivateRooms, {
+        isPrivateRoomsSectionAvailable: true,
+      }),
+    ).toBe(true);
   });
 
   it("opens Rooms instead of the Overview inside an OAuth frame", () => {
@@ -128,5 +141,47 @@ describe("getDefaultStartPageUrl", () => {
     mockedIsOAuthFrame.mockReturnValue(true);
 
     expect(getDefaultStartPageUrl(FolderType.Forms)).toBe("/forms/filter");
+  });
+});
+
+// Bug 84835: a section switched off in Settings -> Apps is no start page.
+describe("sections switched off in Settings -> Apps", () => {
+  it("offers Rooms and Forms while nothing says they are off", () => {
+    expect(isStartPageAvailable(FolderType.Rooms)).toBe(true);
+    expect(isStartPageAvailable(FolderType.Forms)).toBe(true);
+  });
+
+  it("does not offer Rooms or Forms once their app is off", () => {
+    expect(
+      isStartPageAvailable(FolderType.Rooms, {
+        isRoomsSectionAvailable: false,
+      }),
+    ).toBe(false);
+    expect(
+      isStartPageAvailable(FolderType.Forms, {
+        isFormsSectionAvailable: false,
+      }),
+    ).toBe(false);
+  });
+
+  it("opens Home when the saved section is switched off", () => {
+    expect(
+      getEffectiveDefaultFolderType(FolderType.Rooms, {
+        isRoomsSectionAvailable: false,
+      }),
+    ).toBe(FolderType.DEFAULT);
+    expect(
+      getEffectiveDefaultFolderType(FolderType.Forms, {
+        isFormsSectionAvailable: false,
+      }),
+    ).toBe(FolderType.DEFAULT);
+  });
+
+  it("opens Home for Private when Rooms is switched off too", () => {
+    expect(
+      getEffectiveDefaultFolderType(FolderType.PrivateRooms, {
+        isRoomsSectionAvailable: false,
+      }),
+    ).toBe(FolderType.DEFAULT);
   });
 });

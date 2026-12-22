@@ -51,12 +51,6 @@ export const getTopFreeRole = (t, roomType) => {
 	return freeAccesses[0];
 };
 
-export const getViewerRole = (t, roomType) => {
-	const accesses = getAccessOptions(t, roomType);
-
-	return accesses.find((item) => item.key === "viewer");
-};
-
 export const isPaidUserRole = (selectedAccess) => {
 	return (
 		selectedAccess === ShareAccessRights.FullAccess ||
@@ -79,7 +73,8 @@ export const getFreeUsersRoleArray = () => {
 	];
 };
 
-export const makeFreeRole = (item, t, freeRole) => {
+// The warning names the paid role of the room: an agent's is Agent manager.
+export const makeFreeRole = (item, t, freeRole, roomType) => {
 	if (!freeRole) return item;
 
 	item.access = freeRole.access;
@@ -87,28 +82,13 @@ export const makeFreeRole = (item, t, freeRole) => {
 		? t("Common:GroupMaxAvailableRoleWarning", {
 				roleName: freeRole.label,
 			})
-		: t("Common:UserMaxAvailableRoleWarning");
-	return item;
-};
-
-export const makeViewerRole = (item, t, viewerRole) => {
-	if (!viewerRole) return item;
-
-	item.warning =
-		item.access === ShareAccessRights.RoomManager
+		: roomType === RoomsType.AiProjectRoom
 			? t("Common:UserAgentMaxAvailableRoleWarning")
-			: t("Common:GuestAgentMaxAvailableRoleWarning");
-	item.access = viewerRole.access;
-
+			: t("Common:UserMaxAvailableRoleWarning");
 	return item;
 };
 
 export const fixAccess = (item, t, roomType) => {
-	if (item.isVisitor && roomType === RoomsType.AIRoom) {
-		const viewerRole = getViewerRole(t, roomType);
-		return makeViewerRole(item, t, viewerRole);
-	} else {
-		const topFreeRole = getTopFreeRole(t, roomType);
-		return makeFreeRole(item, t, topFreeRole);
-	}
+	const topFreeRole = getTopFreeRole(t, roomType);
+	return makeFreeRole(item, t, topFreeRole, roomType);
 };

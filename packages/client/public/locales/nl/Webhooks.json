@@ -1,7 +1,7 @@
 {
-  "AgentCreated": "AI Agent gecreëerd",
-  "AgentDeleted": "AI Agent verwijderd",
-  "AgentUpdated": "AI Agent bijgewerkt",
+  "AgentCreated": "Agent aangemaakt",
+  "AgentDeleted": "Agent verwijderd",
+  "AgentUpdated": "Agent bijgewerkt",
   "Before": "Voor",
   "CreateWebhook": "Webhook aanmaken",
   "DeleteHint": "De webhook wordt definitief verwijderd.\nU kunt deze actie niet ongedaan maken.",
@@ -47,6 +47,10 @@
   "GroupDeleted": "Groep verwijderd",
   "GroupUpdated": "Groep bijgewerkt",
   "IndividualEvents": "Individuele evenementen",
+  "KnowledgeBaseCopied": "Kennisbank gekopieerd",
+  "KnowledgeBaseCreated": "Kennisbank aangemaakt",
+  "KnowledgeBaseDeleted": "Kennisbank verwijderd",
+  "KnowledgeBaseUpdated": "Kennisbank bijgewerkt",
   "NoResultsMatched": "Er komen geen resultaten overeen met dit filter. Probeer een andere of wis het filter om alle items te bekijken.",
   "NotSent": "Niet verzonden",
   "PayloadIsTooLarge": "De payload is te groot om weer te geven.",
@@ -74,6 +78,10 @@
   "SelectDeliveryTime": "Selecteer Levertijd",
   "SendEverything": "Stuur alles",
   "SettingsWebhook": "Webhook instellingen",
+  "SkillSetCopied": "Vaardighedenset gekopieerd",
+  "SkillSetCreated": "Vaardighedenset aangemaakt",
+  "SkillSetDeleted": "Vaardighedenset verwijderd",
+  "SkillSetUpdated": "Vaardighedenset bijgewerkt",
   "SSLHint": "Standaard verifiëren we SSL-certificaten bij het leveren van payloads.",
   "SSLVerification": "SSL-verificatie",
   "State": "Staat",
@@ -96,5 +104,6 @@
   "WebhookRemoved": "Webhook verwijderd",
   "Webhooks": "Webhooks",
   "WebhooksGuide": "Webhooks Gids",
-  "WebhooksInfo": "Gebruik webhooks om aangepaste acties uit te voeren aan de kant van elke toepassing of website die u gebruikt op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}.\nHier kunt u al uw webhooks aanmaken en beheren, ze configureren en door de geschiedenis van elke webhook bladeren om hun prestaties te controleren."
+  "WebhooksInfo": "Gebruik webhooks om aangepaste acties uit te voeren aan de kant van elke toepassing of website die u gebruikt op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}.\nHier kunt u al uw webhooks aanmaken en beheren, ze configureren en door de geschiedenis van elke webhook bladeren om hun prestaties te controleren.",
+  "WebhookWasDeleted": "Deze webhook is verwijderd"
 }

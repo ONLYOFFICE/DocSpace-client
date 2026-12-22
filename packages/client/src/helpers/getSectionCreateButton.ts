@@ -33,9 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { DeviceType } from "@docspace/shared/enums";
 import type { TTranslation } from "@docspace/shared/types";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 import type { MainButtonProps } from "@onlyoffice/apps-ui-kit/components/main-button/MainButton.types";
+import { getNewRoomLabel } from "./newRoomLabel";
+import { getAiWorkspaceCreateLabel } from "./aiWorkspace";
 
 type TGetCreateModel = (
   t: TTranslation,
@@ -49,16 +52,23 @@ export type GetSectionCreateButtonParams = {
   isContactsGroupsPage: boolean;
   isContactsGuestsPage: boolean;
   isRoomsFolder: boolean;
-  isAIAgentsFolder: boolean;
+  /**
+   * The AI Chat section's lists; they create what they hold, as the Rooms
+   * root creates rooms, and the button says what ("New agent" or "New").
+   */
+  isAiHubFolder?: boolean;
+  /** The address query of the page: which AI Chat list is shown. */
+  search?: string;
   isFormsSection: boolean;
   isFormsFolder: boolean;
+  /** An open knowledge base (a Knowledge room): its button adds files. */
+  isKnowledgeBase?: boolean;
 
   selectedFolderId?: number | string;
 
   getFolderModel: TGetCreateModel;
   getContactsModel: TGetCreateModel;
   onCreateRoom: () => void;
-  onCreateAgent: () => void;
   createGroup: (parentId?: number | string, context?: string) => void;
 };
 
@@ -69,20 +79,25 @@ export type SectionCreateButtonResult = {
 
 const HIDDEN: SectionCreateButtonResult = { showMainButton: false };
 
+/** Only a phone gets the floating Create button; a tablet and a desktop show it in the filter row. */
+export const isCreateButtonFloating = (deviceType?: DeviceType) =>
+  deviceType === DeviceType.mobile;
+
 export const getSectionCreateButton = ({
   t,
   isContactsPage,
   isContactsGroupsPage,
   isContactsGuestsPage,
   isRoomsFolder,
-  isAIAgentsFolder,
+  isAiHubFolder = false,
+  search = "",
   isFormsSection,
   isFormsFolder,
+  isKnowledgeBase = false,
   selectedFolderId,
   getFolderModel,
   getContactsModel,
   onCreateRoom,
-  onCreateAgent,
   createGroup,
 }: GetSectionCreateButtonParams): SectionCreateButtonResult => {
   if (isFormsSection && isFormsFolder) {
@@ -100,29 +115,18 @@ export const getSectionCreateButton = ({
     };
   }
 
-  if (isAIAgentsFolder) {
+  // The AI Chat section's lists create rooms too: each the kind it lists
+  // (it answers `onCreateRoom`).
+  if (isRoomsFolder || isAiHubFolder) {
     const model = getFolderModel(t);
     if (!model || model.length === 0) return HIDDEN;
 
     return {
       showMainButton: true,
       mainButtonProps: {
-        text: t("Common:NewAgent"),
-        isDropdown: false,
-        model: [],
-        onAction: () => onCreateAgent(),
-      },
-    };
-  }
-
-  if (isRoomsFolder) {
-    const model = getFolderModel(t);
-    if (!model || model.length === 0) return HIDDEN;
-
-    return {
-      showMainButton: true,
-      mainButtonProps: {
-        text: t("Common:NewRoom"),
+        text: isAiHubFolder
+          ? getAiWorkspaceCreateLabel(t, search)
+          : getNewRoomLabel(t),
         isDropdown: false,
         model: [],
         onAction: () => onCreateRoom(),
@@ -164,7 +168,8 @@ export const getSectionCreateButton = ({
   return {
     showMainButton: true,
     mainButtonProps: {
-      text: t("Common:New"),
+      // A knowledge base only takes files: from the storage or the device.
+      text: isKnowledgeBase ? t("Common:AddFiles") : t("Common:New"),
       isDropdown: true,
       model,
     },

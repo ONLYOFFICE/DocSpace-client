@@ -35,24 +35,37 @@
 
 import {
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
+  changeDeleteConfirmHandler,
 } from "./filesSettings";
 import { foldersTreeHandler } from "./foldersTree";
 import { filesUsedSpaceHandler } from "./filesUsedSpace";
-import { folderHandler, folderInfoHandler } from "./folder";
+import {
+  folderHandler,
+  folderInfoHandler,
+  folderPathHandler,
+  thirdPartyCreateFileHandler,
+  thirdPartyFolderHandler,
+} from "./folder";
 import {
   validatePublicRoomKeyHandler,
   validatePublicRoomKeyPasswordHandler,
 } from "./validatePublicRoomKey";
 import { validatePublicRoomPasswordHandler } from "./validatePublicRoomPassword";
 import {
+  emptyFormsRootHandler,
   roomListHandler,
   roomListResolver,
+  roomListSearchUnauthorizedHandler,
   createRoomHandler,
 } from "./roomList";
 import {
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
+  roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
   roomFileGetPrimaryLinkHandler,
   roomFileLinksHandler,
@@ -84,16 +97,6 @@ import {
   deleteFavoritesHandler,
 } from "./favorites";
 import {
-  agentFolderChatHandler,
-  agentFolderInfoHandler,
-  agentFolderResultStorageHandler,
-  agentFolderKnowledgeHandler,
-} from "./agentFolder";
-import {
-  resultStorageFolderHandler,
-  resultStorageFolderInfoHandler,
-} from "./resultStorageFolder";
-import {
   defaultTemplatesHandler,
   defaultTemplatesSetHandler,
   defaultTemplatesResetHandler,
@@ -111,7 +114,11 @@ import {
   updateRoomGroupIconHandler,
 } from "./roomGroups";
 import { encryptedFilesHandlers } from "./encryptedFiles";
-import { privateRoomListHandler } from "./privateRoomList";
+import {
+  privateRoomListHandler,
+  privateSectionHandler,
+} from "./privateRoomList";
+import { roomsNewsHandler } from "./roomsNews";
 import {
   folderHistoryHandler,
   folderHistoryReportHandlers,
@@ -119,6 +126,19 @@ import {
 
 export { TypeFolder } from "./folder";
 export { TypeRoomList } from "./roomList";
+export {
+  EMPTY_ENTRY_METADATA,
+  ENTRY_METADATA,
+  METADATA_FIELD,
+  METADATA_OPTION,
+  METADATA_TEMPLATES,
+  entryMetadataHandler,
+  entryMetadataSaveHandlers,
+  entryTemplateHandlers,
+  metadataCascadeHandlers,
+  metadataTemplatesHandlers,
+  myDocumentsMetadataFilterHandler,
+} from "./metadata";
 export {
   encryptedFilesHandlers,
   type EncryptedFileKey,
@@ -130,8 +150,12 @@ export {
 } from "./encryptedFiles";
 export {
   privateRoomListHandler,
+  privateSectionHandler,
   type PrivateRoomListOptions,
+  type PrivateSectionOptions,
 } from "./privateRoomList";
+export { roomsNewsHandler, type RoomsNewsRoom } from "./roomsNews";
+export { emptyTemplateHandler } from "./emptyTemplate";
 
 export {
   type FolderHistoryFeedSeed,
@@ -146,11 +170,18 @@ export {
 export {
   foldersTreeHandler,
   filesSettingsHandler,
+  filesSettingsUnauthorizedHandler,
+  privateRoomLinksHandler,
   showQuickActionsHandler,
+  changeDeleteConfirmHandler,
   validatePublicRoomKeyHandler,
+  emptyFormsRootHandler,
   roomListHandler,
+  roomListSearchUnauthorizedHandler,
   roomPrimaryLinkHandler,
+  roomPrimaryLinkUnauthorizedHandler,
   roomLinksHandler,
+  roomLinkSetHandler,
   roomFilePrimaryLinkHandler,
   roomFileGetPrimaryLinkHandler,
   roomFileLinksHandler,
@@ -159,6 +190,9 @@ export {
   makeRoomLink,
   folderHandler,
   folderInfoHandler,
+  folderPathHandler,
+  thirdPartyCreateFileHandler,
+  thirdPartyFolderHandler,
   validatePublicRoomPasswordHandler,
   roomListResolver,
   externalLinksHandler,
@@ -182,12 +216,6 @@ export {
   addFileToFavoritesHandler,
   getFileHandler,
   deleteFavoritesHandler,
-  agentFolderChatHandler,
-  agentFolderInfoHandler,
-  agentFolderResultStorageHandler,
-  agentFolderKnowledgeHandler,
-  resultStorageFolderHandler,
-  resultStorageFolderInfoHandler,
   validatePublicRoomKeyPasswordHandler,
   defaultTemplatesHandler,
   defaultTemplatesSetHandler,
@@ -215,18 +243,12 @@ export const filesHandlers = (port: string) => [
   // named endpoints under files/, and the first match wins.
   filesUsedSpaceHandler(port),
   //foldersTreeHandler(port),
-  // agentFolderResultStorageHandler, agentFolderKnowledgeHandler and agentFolderChatHandler filter by searchArea parameter
-  agentFolderResultStorageHandler(port),
-  agentFolderKnowledgeHandler(port),
-  agentFolderChatHandler(port),
-  resultStorageFolderHandler(port),
   rootHandler(port),
   filesSettingsHandler(port),
   showQuickActionsHandler(port),
+  changeDeleteConfirmHandler(port),
   validatePublicRoomKeyHandler(port),
   roomListHandler(port),
-  agentFolderInfoHandler(port),
-  resultStorageFolderInfoHandler(port),
   folderHandler(port),
   folderInfoHandler(port),
   validatePublicRoomPasswordHandler(port),

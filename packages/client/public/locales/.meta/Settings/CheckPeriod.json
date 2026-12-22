@@ -3,7 +3,7 @@
   "content": "Check period (sec)",
   "content_en_sha1_hash": "2f27bf98f858795f1e0a25310a2844495f181541",
   "created_at": "2025-05-19T21:30:50.889Z",
-  "updated_at": "2026-05-28T15:46:18.622Z",
+  "updated_at": "2026-12-07T07:47:33.785Z",
   "comment": {
     "text": "This is a label for an input field where the user defines the time interval, in seconds, for checking brute-force login attempts.",
     "is_auto": true,

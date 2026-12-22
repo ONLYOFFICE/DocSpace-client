@@ -42,6 +42,7 @@ import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
 import InfoPanelViewLoader from "@docspace/shared/skeletons/info-panel/body";
 import ShareLoader from "@docspace/shared/skeletons/share";
 import { isFolder, isRoom } from "@docspace/shared/utils/typeGuards";
+import { isMetadataSupported } from "@docspace/shared/utils/metadata";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 import { FolderType } from "@docspace/shared/enums";
@@ -53,6 +54,7 @@ import { InfoPanelView } from "SRC_DIR/helpers/info-panel";
 import { toCurrentFile } from "SRC_DIR/helpers/plugins/react/utils";
 
 import ItemTitle from "../../sub-components/ItemTitle";
+import PluginWidgets from "../../sub-components/PluginWidgets";
 import commonStyles from "../../helpers/Common.module.scss";
 
 import Details from "../Details";
@@ -61,6 +63,10 @@ import HistoryToolbar from "../History/Toolbar";
 import ThirdPartyComponent from "../History/HistoryBlockContent/ThirdParty";
 import Members from "../Members";
 import Share from "../Share";
+import Metadata from "../Metadata";
+import AiAgentContext from "../AiAgentContext";
+import AiAgentContent from "../AiAgentContent";
+import { getEntryKind } from "../Metadata/utils";
 import Plugin from "../Plugin";
 
 import { useHistory } from "./hooks/useHistory";
@@ -358,6 +364,7 @@ const FilesView = ({
           isFirstLoading={historyIsFirstLoading}
           fetchHistory={fetchHistory}
           fetchMoreHistory={fetchMoreHistory}
+          isDayFiltered={!!historyDay}
         />
       );
     }
@@ -384,6 +391,23 @@ const FilesView = ({
           members={shareMembers}
           fileLinkProps={filesLink}
           infoPanelSelection={selection}
+        />
+      );
+    }
+
+    if (value === InfoPanelView.infoContext)
+      return <AiAgentContext id={Number(selection.id)} />;
+
+    if (value === InfoPanelView.infoContent)
+      return <AiAgentContent projectId={Number(selection.id)} />;
+
+    if (value === InfoPanelView.infoMetadata) {
+      if (!isMetadataSupported(selection)) return null;
+
+      return (
+        <Metadata
+          key={`${getEntryKind(selection)}-${selection.id}`}
+          selection={selection}
         />
       );
     }
@@ -453,6 +477,7 @@ const FilesView = ({
         {...pluginProps}
         {...roomMembersProps}
       />
+      <PluginWidgets selection={selection} view={currentView} />
       <LoaderWrapper
         isLoading={isLoadingSuspense}
         testId="info_panel_files_view_content"
@@ -467,7 +492,9 @@ const FilesView = ({
                   ? "members"
                   : currentView === InfoPanelView.infoHistory
                     ? "history"
-                    : "details"
+                    : currentView === InfoPanelView.infoMetadata
+                      ? "metadata"
+                      : "details"
               }
               data-testid="info_panel_files_view_loader"
             />

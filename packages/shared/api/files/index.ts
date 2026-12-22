@@ -42,8 +42,10 @@ import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import {
   ConflictResolveType,
+  type DeepLinkType,
   FolderType,
   type FormFillingManageAction,
+  RoomsType,
   ShareAccessRights,
 } from "../../enums";
 import {
@@ -85,11 +87,13 @@ import type {
   TUploadBackup,
   TFormRoleMappingRequest,
   TFileFillingFormStatus,
+  TFormFieldChangesRequest,
   TShareToUser,
   TDefaultTemplate,
   UpdateXlsxResponse,
   TDocumentBuilderTask,
   TFolderLogReportDateRange,
+  TFileKeysWritten,
 } from "./types";
 
 import type { TFileConvertId } from "../../dialogs/download-dialog/DownloadDialog.types";
@@ -98,7 +102,6 @@ export async function openEdit(
   fileId: number | string,
   version?: string | number,
   doc?: string,
-  view?: string,
   headers?: Record<string, string>,
   shareKey?: string,
   editorType?: string,
@@ -126,7 +129,7 @@ export async function openEdit(
   const res = (await request(options)) as TOpenEditRequest;
 
   if (action === "view") {
-    res.config.editorConfig.mode = "view";
+    res.editorConfig.mode = "view";
   }
 
   return res;
@@ -148,6 +151,7 @@ export async function getFolderInfo(
   folderId: number | string,
   skipRedirect = false,
   share?: string,
+  signal?: AbortSignal,
 ) {
   const headers = share
     ? {
@@ -159,6 +163,7 @@ export async function getFolderInfo(
     method: "get",
     url: `/files/folder/${folderId}`,
     headers,
+    signal,
   };
 
   const res = (await request(options, skipRedirect)) as TFolder;
@@ -246,7 +251,12 @@ export async function getFoldersTree() {
 
     const name = getFolderClassNameByType(type);
 
-    const newCount = type === FolderType.Forms ? current.new : newItems;
+    // Forms and Private are anchors with no children of their own: the
+    // server writes their count to the root itself, the top-level one is 0.
+    const newCount =
+      type === FolderType.Forms || type === FolderType.PrivateRooms
+        ? current.new
+        : newItems;
 
     return {
       ...current,
@@ -263,6 +273,18 @@ export async function getFoldersTree() {
       newItems: newCount,
       security,
       new: newCount,
+      // The AI rooms section lists up to five AI projects the caller
+      // created or was invited to, whatever `count` asks for: the pinned
+      // ones first, then the others, each group newest first. A server
+      // older than that listing answers the first room of the section
+      // instead, of any type, so only the projects are kept.
+      ...(type === FolderType.AiHub
+        ? {
+            aiHubRootProjects: (data.folders ?? []).filter(
+              (room) => room.roomType === RoomsType.AiProjectRoom,
+            ),
+          }
+        : {}),
     } as TFolder;
   });
 }
@@ -406,18 +428,6 @@ export async function getTrashFolderList() {
 //   return request(options);
 // }
 
-/**
- * The one folder title the server refuses with 403 for a reason other than
- * access: a second `.ai` folder in a room's root ("The room already contains
- * the .ai folder", `InvalidOperationException` -> Forbidden). The shared
- * client reads a 403 inside a room as lost access and leaves for the root,
- * so for this title alone the redirect is skipped and the toast stands.
- */
-const AI_FOLDER_TITLE = ".ai";
-
-const skipRedirectForTitle = (title: string): boolean =>
-  title.trim() === AI_FOLDER_TITLE;
-
 export async function createFolder(
   parentFolderId: number | string,
   title: string,
@@ -429,7 +439,7 @@ export async function createFolder(
     data,
   };
 
-  const res = (await request(options, skipRedirectForTitle(title))) as TFolder;
+  const res = (await request(options)) as TFolder;
 
   return res;
 }
@@ -469,7 +479,7 @@ export async function renameFolder(folderId: number, title: string) {
     data,
   };
 
-  const res = (await request(options, skipRedirectForTitle(title))) as TFolder;
+  const res = (await request(options)) as TFolder;
 
   return res;
 }
@@ -506,6 +516,20 @@ export async function createFile(
   };
 
   const res = (await request(options)) as TFile;
+
+  return res;
+}
+
+// The API client settles some calls with no answer: `undefined` for a 401 on
+// its way to the login page, `null` for an empty body. Only `true` and `false`
+// are answers of the server.
+export async function getTemplateGalleryAvailable() {
+  const options: AxiosRequestConfig = {
+    method: "get",
+    url: "/files/templateGallery/available",
+  };
+
+  const res = (await request(options)) as boolean | null | undefined;
 
   return res;
 }
@@ -797,6 +821,32 @@ export async function startUploadSession(
   }) as TUploadOperation;
 }
 
+const CHUNK_UPLOAD_ATTEMPTS = 3;
+const CHUNK_RETRY_DELAY_MS = 1000;
+const CHUNK_RETRY_JITTER_MS = 500;
+
+const isRetryableChunkError = (error: unknown) => {
+  if (!axios.isAxiosError(error) || axios.isCancel(error)) return false;
+
+  const status = error.response?.status;
+
+  return !status || status === 502 || status === 503 || status === 504;
+};
+
+const waitBeforeChunkRetry = (attempt: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", done);
+      resolve();
+    };
+    const timer = setTimeout(
+      done,
+      CHUNK_RETRY_DELAY_MS * attempt + Math.random() * CHUNK_RETRY_JITTER_MS,
+    );
+    signal?.addEventListener("abort", done);
+  });
+
 export async function uploadChunkParallel(
   folderId: string | number,
   sessionId: string,
@@ -804,12 +854,25 @@ export async function uploadChunkParallel(
   data: FormData,
   signal?: AbortSignal,
 ) {
-  return request({
-    method: "post",
-    url: `/files/${folderId}/session/${sessionId}/upload?chunkNumber=${chunkNumber}`,
-    data,
-    signal,
-  });
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await request({
+        method: "post",
+        url: `/files/${folderId}/session/${sessionId}/upload?chunkNumber=${chunkNumber}`,
+        data,
+        signal,
+      });
+    } catch (error) {
+      if (
+        attempt >= CHUNK_UPLOAD_ATTEMPTS ||
+        signal?.aborted ||
+        !isRetryableChunkError(error)
+      )
+        throw error;
+
+      await waitBeforeChunkRetry(attempt, signal);
+    }
+  }
 }
 
 export async function uploadChunkSequential(
@@ -835,6 +898,16 @@ export async function finalizeUploadSession(
     signal,
   });
   return res;
+}
+
+export async function abortUploadSession(
+  folderId: string | number,
+  sessionId: string,
+) {
+  return request({
+    method: "delete",
+    url: `/files/${folderId}/session/${sessionId}`,
+  });
 }
 
 // TODO: Need update res type and remove unknown
@@ -1003,17 +1076,6 @@ export async function getNewFiles(folderId: number | string) {
   const res = (await request({
     method: "get",
     url: `/files/${folderId}/news`,
-  })) as TNewFiles[];
-
-  return res;
-}
-
-export async function getNewFilesAgents() {
-  // Agents are served by the Node AI service now; its /news endpoint forwards
-  // to the same .NET endpoint, so the response shape is identical.
-  const res = (await request({
-    method: "get",
-    url: `/ai/agents/news`,
   })) as TNewFiles[];
 
   return res;
@@ -1205,6 +1267,16 @@ export async function changeShowQuickActions(val: boolean) {
   return res;
 }
 
+export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
+  const res = (await request({
+    method: "put",
+    url: "files/deepLinkHandlingMode",
+    data: { handlingMode },
+  })) as DeepLinkType;
+
+  return res;
+}
+
 export async function changeOpenEditorInSameTab(val: boolean) {
   const data = { set: val };
   const res = (await request({
@@ -1357,6 +1429,19 @@ export async function setAccessControlSettings(
   return res;
 }
 
+/**
+ * Allows or forbids external links of private rooms and of their items
+ * (`SettingsController.PrivateRoomLinks`), for a DocSpace admin; answers the
+ * stored value.
+ */
+export async function setPrivateRoomLinks(set: boolean) {
+  return (await request({
+    method: "put",
+    url: "/files/settings/external/encrypted",
+    data: { set },
+  })) as boolean;
+}
+
 export async function markAsFavorite(fileIds: number[], folderIds: number[]) {
   const data = { fileIds, folderIds };
   const options: AxiosRequestConfig = {
@@ -1379,15 +1464,6 @@ export async function removeFromFavorite(
     data,
   };
   const res = (await request(options)) as boolean;
-  return res;
-}
-
-export async function getIsEncryptionSupport() {
-  const res = (await request({
-    method: "get",
-    url: "/files/@privacy/available",
-  })) as boolean;
-
   return res;
 }
 
@@ -1442,14 +1518,38 @@ export async function setFileEncryptionKeys(
     publicKeyId: string;
     privateKeyEnc: string;
   }>,
-) {
-  const res = await request({
+): Promise<TFileKeysWritten> {
+  const res = (await request({
     method: "put",
     url: `files/${fileId}/access`,
     data: keys,
+  })) as Partial<TFileKeysWritten> | undefined;
+
+  return { skippedUserIds: res?.skippedUserIds ?? [] };
+}
+
+/**
+ * A new file in the folder with the given content, in one multipart request.
+ * A same-named file gets a numbered title, nothing is overwritten.
+ */
+export async function insertFile(
+  folderId: number | string,
+  title: string,
+  content: Blob,
+) {
+  const fd = new FormData();
+
+  fd.append("title", title);
+  fd.append("createNewIfExist", "true");
+  fd.append("file", content, title);
+
+  const res = await request({
+    method: "post",
+    url: `/files/${folderId}/insert`,
+    data: fd,
   });
 
-  return res;
+  return res as TFile;
 }
 
 export async function updateFileStream(
@@ -1943,6 +2043,22 @@ export async function getConnectingStorages(paramsString?: string) {
   })) as TConnectingStorages;
 
   return res;
+}
+
+// keepalive: sent while the page is closing, the request outlives the page instead of being cancelled with it. The
+// filling waits for the report, so a server that does not answer is not waited for long.
+export async function reportFormFieldChanges(
+  fileId: string | number,
+  data: TFormFieldChangesRequest,
+  keepalive = false,
+): Promise<void> {
+  await request({
+    method: "put",
+    url: `files/file/${fileId}/fieldchanges`,
+    data,
+    timeout: 10000,
+    ...(keepalive && { adapter: "fetch", fetchOptions: { keepalive: true } }),
+  });
 }
 
 export async function startFilling(fileId: string | number): Promise<void> {

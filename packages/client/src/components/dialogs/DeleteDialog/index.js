@@ -41,7 +41,9 @@ import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
+import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { RoomsType } from "@docspace/shared/enums";
+import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
 import { getDialogContent } from "./DeleteDialog.helper";
 import styles from "./DeleteDialog.module.scss";
@@ -71,10 +73,12 @@ const DeleteDialogComponent = (props) => {
     selection: selectionProps,
     onRemoveSharedFilesOrFolder,
     setUnsubscribe,
-    isAIAgentsFolderRoot,
+    confirmDelete,
+    setConfirmDelete,
   } = props;
 
   const [isChecked, setIsChecked] = useState(false);
+  const [dontAskAgain, setDontAskAgain] = useState(false);
 
   const selection = useMemo(
     () =>
@@ -85,8 +89,36 @@ const DeleteDialogComponent = (props) => {
   );
 
   const isTemplate = selection[0]?.isTemplate;
-  const isAIAgent = selection[0]?.isAIAgent;
   const isFormSpace = selection[0]?.roomType === RoomsType.FormRoom;
+  // Every room deleted is an agent: the dialog and its notice speak of agents.
+  const isAgentDelete =
+    !!isRoomDelete &&
+    selection.length > 0 &&
+    selection.every((item) => isAgent(item));
+  // Every room deleted is a knowledge base, or every one a skill set: the
+  // dialog and its notice name them, not rooms.
+  const isEveryRoomOfType = (roomType) =>
+    !!isRoomDelete &&
+    selection.length > 0 &&
+    selection.every((item) => item?.roomType === roomType);
+  const aiRoomKind = isEveryRoomOfType(RoomsType.KnowledgeRoom)
+    ? "knowledgeBase"
+    : isEveryRoomOfType(RoomsType.InstructionsRoom)
+      ? "skillSet"
+      : null;
+
+  // Only a plain move to Trash is gated by the "confirm delete" profile setting;
+  // every other case (permanent, third-party, private room, rooms, templates,
+  // unsubscribe) always asks, so "Don't ask again" would be a lie there.
+  const canSkipConfirmation =
+    !!confirmDelete &&
+    !isTemplate &&
+    !isRoomDelete &&
+    !unsubscribe &&
+    !isRecycleBinFolder &&
+    !isPrivacyFolder &&
+    !selection[0]?.providerKey &&
+    !!(isPersonalRoom || isRoom || isTemplatesFolder || isSharedWithMeFolderRoot);
 
   const onClose = () => {
     if (
@@ -104,6 +136,10 @@ const DeleteDialogComponent = (props) => {
   };
 
   const onDelete = () => {
+    if (canSkipConfirmation && dontAskAgain) {
+      setConfirmDelete(false, "confirmDelete");
+    }
+
     setSelected("none");
     onClose();
 
@@ -129,12 +165,24 @@ const DeleteDialogComponent = (props) => {
 
   const onDeleteRoom = async () => {
     const translations = {
-      successRemoveRoom: isAIAgent
+      successRemoveRoom: isAgentDelete
         ? t("Common:AgentRemoved")
-        : t("Common:RoomRemoved"),
-      successRemoveRooms: isAIAgent
+        : aiRoomKind === "knowledgeBase"
+          ? t("Common:KnowledgeBaseRemoved")
+          : aiRoomKind === "skillSet"
+            ? t("Common:SkillSetRemoved")
+            : isFormSpace
+              ? t("Common:SpaceRemoved")
+              : t("Common:RoomRemoved"),
+      successRemoveRooms: isAgentDelete
         ? t("Common:AgentsRemoved")
-        : t("Common:RoomsRemoved"),
+        : aiRoomKind === "knowledgeBase"
+          ? t("Common:KnowledgeBasesRemoved")
+          : aiRoomKind === "skillSet"
+            ? t("Common:SkillSetsRemoved")
+            : isFormSpace
+              ? t("Common:SpacesRemoved")
+              : t("Common:RoomsRemoved"),
     };
 
     if (isTemplate) {
@@ -152,7 +200,7 @@ const DeleteDialogComponent = (props) => {
   };
 
   const onDeleteAction = useCallback(() => {
-    if (isRoomDelete || isTemplate || isAIAgent) {
+    if (isRoomDelete || isTemplate) {
       if (!isChecked) return;
       onDeleteRoom();
       return;
@@ -166,7 +214,6 @@ const DeleteDialogComponent = (props) => {
     onDelete();
   }, [
     isRoomDelete,
-    isAIAgent,
     isTemplate,
     isChecked,
     onDeleteRoom,
@@ -177,10 +224,9 @@ const DeleteDialogComponent = (props) => {
 
   const onKeyUp = useCallback(
     (e) => {
-      if (e.keyCode === 27) onClose();
       if (e.keyCode === 13 || e.which === 13) onDeleteAction();
     },
-    [onClose, onDeleteAction],
+    [onDeleteAction],
   );
 
   useEffect(() => {
@@ -196,7 +242,7 @@ const DeleteDialogComponent = (props) => {
       return t("Common:Delete");
     }
 
-    if (isRoomDelete || isAIAgent) {
+    if (isRoomDelete) {
       return t("Common:DeletePermanently");
     }
 
@@ -211,14 +257,26 @@ const DeleteDialogComponent = (props) => {
   };
 
   const getDialogTitle = () => {
-    if (isAIAgent) {
+    if (isTemplate) {
+      return `${t("Files:DeleteTemplateAction")}?`;
+    }
+
+    if (isAgentDelete) {
       return selection.length > 1
         ? t("Common:DeleteAIAgentsTitle")
         : t("Common:DeleteAIAgentTitle");
     }
 
-    if (isTemplate) {
-      return `${t("Files:DeleteTemplateAction")}?`;
+    if (aiRoomKind === "knowledgeBase") {
+      return selection.length > 1
+        ? t("Common:DeleteKnowledgeBasesTitle")
+        : t("Common:DeleteKnowledgeBaseTitle");
+    }
+
+    if (aiRoomKind === "skillSet") {
+      return selection.length > 1
+        ? t("Common:DeleteSkillSetsTitle")
+        : t("Common:DeleteSkillSetTitle");
     }
 
     if (isRoomDelete) {
@@ -249,18 +307,18 @@ const DeleteDialogComponent = (props) => {
     isRoom,
     isTemplatesFolder,
     isSharedWithMeFolderRoot,
-    isAIAgent,
-    isAIAgentsFolderRoot,
     unsubscribe,
     isPrivacyFolder,
     isFormSpace,
+    isAgentDelete,
+    aiRoomKind,
   );
 
   const title = getDialogTitle();
   const accessButtonLabel = getAccessButtonLabel();
 
   const isDisabledAccessButton =
-    isRoomDelete || isTemplate || isAIAgent ? !isChecked : !selection.length;
+    isRoomDelete || isTemplate ? !isChecked : !selection.length;
 
   return (
     <ModalDialog
@@ -273,16 +331,14 @@ const DeleteDialogComponent = (props) => {
       <ModalDialog.Header>{title}</ModalDialog.Header>
       <ModalDialog.Body>
         <Text>{noteText}</Text>
-        {isRoomDelete || isTemplate || isAIAgent ? (
+        {isRoomDelete || isTemplate ? (
           <Checkbox
             style={{ marginTop: "16px" }}
             label={
-              isAIAgent
-                ? selection.length > 1
-                  ? t("Common:DeleteAIAgentsWarning")
-                  : t("Common:DeleteAIAgentWarning")
-                : isTemplate
-                  ? t("DeleteTemplateWarning")
+              isTemplate
+                ? t("DeleteTemplateWarning")
+                : isAgentDelete
+                  ? t("Common:DeleteAgentWarning")
                   : isFormSpace
                     ? t("Common:DeleteFormSpaceWarning")
                     : t("Common:DeleteRoomWarning")
@@ -291,6 +347,20 @@ const DeleteDialogComponent = (props) => {
             isChecked={isChecked}
             onChange={() => setIsChecked(!isChecked)}
           />
+        ) : null}
+        {canSkipConfirmation ? (
+          <div className={styles.dontAskAgain}>
+            <Checkbox
+              label={t("DontAskAgainCheckbox")}
+              dataTestId="delete_dialog_dont_ask_again_checkbox"
+              isChecked={dontAskAgain}
+              onChange={() => setDontAskAgain(!dontAskAgain)}
+            />
+            <HelpButton
+              tooltipContent={<Text fontSize="12px">{t("DontAskAgainHint")}</Text>}
+              dataTestId="delete_dialog_dont_ask_again_help"
+            />
+          </div>
         ) : null}
       </ModalDialog.Body>
       <ModalDialog.Footer>
@@ -335,6 +405,7 @@ export default inject(
     filesActionsStore,
     treeFoldersStore,
     contextOptionsStore,
+    filesSettingsStore,
   }) => {
     const {
       selection,
@@ -349,9 +420,9 @@ export default inject(
       isRecycleBinFolder,
       isPersonalRoom,
       isRoom,
+      isAiHubFolderRoot,
       isTemplatesFolderRoot,
       isSharedWithMeFolderRoot,
-      isAIAgentsFolderRoot,
     } = treeFoldersStore;
 
     const {
@@ -366,6 +437,7 @@ export default inject(
     } = dialogsStore;
 
     const { onRemoveSharedFilesOrFolder } = contextOptionsStore;
+    const { confirmDelete, setConfirmDelete } = filesSettingsStore;
 
     return {
       selection: removeMediaItem
@@ -391,11 +463,15 @@ export default inject(
       setIsRoomDelete,
       deleteRoomsAction,
       isPersonalRoom,
-      isRoom,
+      // Instructions and Knowledge rooms live under the "AI rooms" root, not
+      // under Rooms, but their files go to Trash the same way, so the room
+      // wording applies (without it the dialog had no text at all).
+      isRoom: isRoom || isAiHubFolderRoot,
       isTemplatesFolder: isTemplatesFolderRoot,
       onRemoveSharedFilesOrFolder,
       setUnsubscribe,
-      isAIAgentsFolderRoot,
+      confirmDelete,
+      setConfirmDelete,
     };
   },
 )(observer(DeleteDialog));

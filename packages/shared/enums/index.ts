@@ -52,6 +52,7 @@ export const enum ScopeGroup {
   contacts = "contacts",
   profiles = "profiles",
   rooms = "rooms",
+  ai = "ai",
   openid = "openid",
 }
 
@@ -206,6 +207,10 @@ export const enum RoomSearchArea {
   AIAgents = "AiAgents",
   Forms = "Forms",
   FormTemplates = "FormTemplates",
+  /** The "AI rooms" section: Instructions rooms, Knowledge rooms and AI projects (`FolderType.AiHub`). */
+  AiHub = "AiHub",
+  /** The "Private" section: the private rooms, which stay under the Rooms root (`FolderType.PrivateRooms`). */
+  PrivateRooms = "PrivateRooms",
 }
 export const enum RoomPrivacyFilter {
   None = 0,
@@ -260,6 +265,14 @@ export const enum ConflictResolveType {
   Duplicate = 2,
 }
 
+export const enum MetadataFieldType {
+  String = 0,
+  Date = 1,
+  Number = 2,
+  SingleChoice = 3,
+  MultiChoice = 4,
+}
+
 /**
  * Enum for third-party storages.
  * @readonly
@@ -306,6 +319,7 @@ export const enum TenantStatus {
   PortalDeactivate = 1,
   PortalRestore = 4,
   EncryptionProcess = 6,
+  PortalBlocked = 7,
 }
 
 /**
@@ -322,12 +336,11 @@ export const enum Events {
   CHANGE_COLUMN = "change_column",
   CHANGE_USER_TYPE = "change_user_type",
   CHANGE_QUOTA = "change_quota",
+  CHANGE_AI_LIMIT = "change_ai_limit",
   CREATE_PLUGIN_FILE = "create_plugin_file",
   CREATE_PDF_FORM_FILE = "create_pdf_form_file",
   SAVE_AS_TEMPLATE = "save_as_template",
   Share_PDF_Form = "share_pdf_form",
-  AGENT_CREATE = "create_agent",
-  AGENT_EDIT = "edit_agent",
 }
 
 /**
@@ -636,6 +649,14 @@ export enum WebhookTriggers {
   AgentCreated = 2147483648,
   AgentUpdated = 4294967296,
   AgentDeleted = 8589934592,
+  SkillSetCreated = 68719476736,
+  SkillSetUpdated = 137438953472,
+  SkillSetDeleted = 274877906944,
+  KnowledgeBaseCreated = 549755813888,
+  KnowledgeBaseUpdated = 1099511627776,
+  KnowledgeBaseDeleted = 2199023255552,
+  SkillSetCopied = 4398046511104,
+  KnowledgeBaseCopied = 8796093022208,
   FileDownloaded = 17179869184,
   FolderDownloaded = 34359738368,
 }
@@ -687,8 +708,6 @@ export const enum SearchArea {
   Any,
   RecentByLinks,
   Templates,
-  Knowledge,
-  ResultStorage,
 }
 
 export const enum LinkSharingEntityType {

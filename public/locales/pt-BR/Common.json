@@ -1197,6 +1197,7 @@
   "Finish": "Terminar",
   "FirstAddPaymentMethod": "Primeiro, você precisa adicionar uma forma de pagamento",
   "FirstName": "Primeiro nome",
+  "FixInSkillEditor": "Corrigir no editor de habilidades",
   "Folder": "Pasta",
   "FolderActionRequired": "O destino já contém uma pasta chamada «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Esta pasta pode ser acessada por meio de um link compartilhado de sua pasta pai, mas você pode criar um link externo personalizado com permissões específicas.",

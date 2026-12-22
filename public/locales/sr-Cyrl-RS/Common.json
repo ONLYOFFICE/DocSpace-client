@@ -1194,6 +1194,7 @@
   "Finish": "Заврши",
   "FirstAddPaymentMethod": "Прво морате додати начин плаћања",
   "FirstName": "Име",
+  "FixInSkillEditor": "Исправи у уређивачу вештина",
   "Folder": "Фолдер",
   "FolderActionRequired": "Одредиште већ садржи фолдер са називом «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Овај фолдер је доступан путем дељеног линка из надређеног фолдера, али можеш креирати прилагођени екстерни линк са посебним дозволама.",

@@ -106,6 +106,13 @@ export const getSkillNameByTitle = (title: string): string =>
       : title,
   );
 
+/** Reads the text of a skill file with the caller's session. */
+export const readSkillText = async (file: { viewUrl: string }) => {
+  const response = await fetch(file.viewUrl);
+  if (!response.ok) throw new Error(response.statusText);
+  return response.text();
+};
+
 /** What the user types in the chat to call the skill. */
 export const toSkillCommand = (name: string): string => `/${name}`;
 
@@ -242,6 +249,103 @@ export const parseSkillFile = (text: string): TSkillFile => {
     body: source.slice(match[0].length).trim(),
     ...(extra.some((line) => line.trim() !== "") ? { extra: extra.join("\n") } : {}),
   };
+};
+
+/** `MaxDescriptionLength` of the Files service's skill descriptions. */
+export const SKILL_DESCRIPTION_MAX_LENGTH = 1024;
+
+/** What the Files service would refuse a skill file for. */
+export type TSkillFileProblem = "frontmatter" | "name" | "description";
+
+/** The characters a plain YAML value cannot start with. */
+const YAML_INDICATOR = /^(?:[[\]{}#&*!%@`,'"|>]|[-?:](?:\s|$))/;
+
+/** An XML tag, which the Files service refuses in a description. */
+const XML_TAG = /<\/?[A-Za-z][^>]*>/;
+
+/** Whether a value the frontmatter writes after `key:` reads as YAML. */
+const isYamlValue = (inline: string, continuation: string[]): boolean => {
+  const value = inline.trim();
+  if (!value) return true;
+  if (value.startsWith('"'))
+    return /^"(?:[^"\\]|\\.)*"(?:\s+#.*)?$/.test([value, ...continuation.map((line) => line.trim())].join(" "));
+  if (value.startsWith("'"))
+    return /^'(?:[^']|'')*'(?:\s+#.*)?$/.test([value, ...continuation.map((line) => line.trim())].join(" "));
+  if (BLOCK_SCALAR.test(value)) return true;
+  // A flow list or map (`allowed-tools: [Read, Grep]`) is YAML the check
+  // below cannot read: it is left to the Files service.
+  if (value.startsWith("[") || value.startsWith("{")) return true;
+  if (YAML_INDICATOR.test(value)) return false;
+  // `: ` inside a plain value starts a map YAML does not allow there.
+  return ![value, ...continuation].some((line) => /:(?:\s|$)/.test(stripComment(line)));
+};
+
+/**
+ * What the Files service would refuse the file for as a skill, or null when
+ * it reads it: a frontmatter at the very start of the file, between two
+ * lines of `---`, that is YAML, with a valid `name` and `description`. It
+ * reads the frontmatter the way the service does as far as files written by
+ * hand or by an assistant go wrong; a file it calls fine may still be
+ * refused for what it does not check (a flow list of another field).
+ */
+export const findSkillFileProblem = (text: string): TSkillFileProblem | null => {
+  const source = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const match = /^---\n([\s\S]*?)\n?^---$/m.exec(source);
+  if (!match || match.index !== 0 || !match[1].trim()) return "frontmatter";
+
+  const lines = match[1].split("\n");
+  // YAML takes no tab in an indentation.
+  if (lines.some((line) => /^[ \t]*\t/.test(line) && line.trim())) return "frontmatter";
+  const keys = new Set<string>();
+  for (let i = 0; i < lines.length; ) {
+    let end = i + 1;
+    while (end < lines.length && (lines[end] === "" || /^[ \t]/.test(lines[end]))) end += 1;
+    const line = lines[i];
+    if (line.trim() === "" || line.startsWith("#")) {
+      i += 1;
+      continue;
+    }
+    // Every entry of the frontmatter starts at the margin with a key.
+    const key = KEY_LINE.exec(line);
+    if (!key || keys.has(key[1])) return "frontmatter";
+    keys.add(key[1]);
+    if (!isYamlValue(key[2], lines.slice(i + 1, end).filter((item) => item.trim()))) return "frontmatter";
+    i = end;
+  }
+
+  const { name, description } = parseSkillFile(source);
+  if (!name.trim() || !isValidSkillName(name.trim())) return "name";
+  const trimmed = description.trim();
+  if (!trimmed || trimmed.length > SKILL_DESCRIPTION_MAX_LENGTH || XML_TAG.test(trimmed)) return "description";
+  return null;
+};
+
+/**
+ * The text of a skill file as an assistant often hands it over, made ready
+ * for `parseSkillFile`:
+ * - a file pasted with the answer around it, in a code fence, is taken out
+ *   of the fence (up to its last closing line, so the code blocks of the
+ *   instructions stay in);
+ * - blank lines before the frontmatter and spaces after its `---` go;
+ * - a frontmatter that lost its `---` lines (copied from the rendered
+ *   answer, where they draw a rule) gets them back when the file starts
+ *   with its `name:` or `description:`.
+ * A file without a frontmatter is left as it is: all instructions.
+ */
+export const repairSkillText = (text: string): string => {
+  let source = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/^(?:[ \t]*\n)+/, "");
+  if (!source.startsWith("---")) {
+    const fenced = /(?:^|\n)(`{3,}|~{3,})[\w-]*[ \t]*\n(?:[ \t]*\n)*(---[ \t]*\n[\s\S]*)\n\1[ \t]*(?:\n|$)/.exec(source);
+    if (fenced) source = fenced[2];
+  }
+  const match = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(source);
+  if (match) return `---\n${match[1]}\n---\n${source.slice(match[0].length)}`;
+
+  // The fields at the top without their delimiters: up to the first blank line.
+  const head = /^((?:(?:name|description)[ \t]*:.*\n?)(?:(?:[A-Za-z_][\w-]*[ \t]*:.*|[ \t]+\S.*)\n?)*)/.exec(source);
+  if (head && /^name[ \t]*:/m.test(head[1]) && /^description[ \t]*:/m.test(head[1]))
+    return `---\n${head[1].replace(/\n$/, "")}\n---\n${source.slice(head[1].length)}`;
+  return source;
 };
 
 /**

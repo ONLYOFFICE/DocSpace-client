@@ -1195,6 +1195,7 @@
   "Finish": "Finish",
   "FirstAddPaymentMethod": "First you need to add a payment method",
   "FirstName": "First name",
+  "FixInSkillEditor": "Fix in the skill editor",
   "Folder": "Folder",
   "FolderActionRequired": "The destination already contains a folder named «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "This folder is accessible via a shared link from its parent folder, but you can create a custom external link with specific permissions.",

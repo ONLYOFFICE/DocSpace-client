@@ -1194,6 +1194,7 @@
   "Finish": "Finisci",
   "FirstAddPaymentMethod": "Per prima cosa devi aggiungere un metodo di pagamento",
   "FirstName": "Nome di battesimo",
+  "FixInSkillEditor": "Correggi nell'editor della competenza",
   "Folder": "Cartella",
   "FolderActionRequired": "La destinazione contiene già una cartella denominata «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Questa cartella è accessibile tramite un link condiviso dalla cartella principale, ma puoi creare un link esterno personalizzato con permessi specifici.",

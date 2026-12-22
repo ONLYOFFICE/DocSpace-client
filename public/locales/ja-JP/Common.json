@@ -1194,6 +1194,7 @@
   "Finish": "終了",
   "FirstAddPaymentMethod": "お支払い方法をご登録ください。",
   "FirstName": "名",
+  "FixInSkillEditor": "スキルエディターで修正",
   "Folder": "フォルダ",
   "FolderActionRequired": "コピー先に「<1>{{folderName}}</1>」という名前のフォルダが既に存在します。",
   "FolderAvailableViaParentFolderLinkDescription": "このフォルダーは親フォルダーからの共有リンクを介してアクセス可能ですが、特定の権限を持つカスタム外部リンクを作成することができます。",

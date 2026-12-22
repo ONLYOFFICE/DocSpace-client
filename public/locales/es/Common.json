@@ -1194,6 +1194,7 @@
   "Finish": "Terminar",
   "FirstAddPaymentMethod": "Primero debe añadir un método de pago",
   "FirstName": "Nombre de pila",
+  "FixInSkillEditor": "Corregir en el editor de habilidades",
   "Folder": "Carpeta",
   "FolderActionRequired": "La ubicación de destino ya contiene una carpeta llamada «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Esta carpeta es accesible mediante un enlace compartido desde su carpeta principal, pero es posible crear un enlace externo personalizado con permisos específicos.",

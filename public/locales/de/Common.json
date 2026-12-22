@@ -1194,6 +1194,7 @@
   "Finish": "Abschließen",
   "FirstAddPaymentMethod": "Zuerst müssen Sie eine Zahlungsmethode hinzufügen",
   "FirstName": "Vorname",
+  "FixInSkillEditor": "Im Skill-Editor korrigieren",
   "Folder": "Ordner",
   "FolderActionRequired": "Zielbereich enthält bereits einen Ordner mit dem Namen «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Auf diesen Ordner kann über einen freigegebenen Link vom übergeordneten Ordner aus zugegriffen werden. Sie können jedoch einen benutzerdefinierten externen Link mit bestimmten Berechtigungen erstellen.",

@@ -1194,6 +1194,7 @@
   "Finish": "Terminer",
   "FirstAddPaymentMethod": "Tout d'abord, il vous faut ajouter une méthode de paiement",
   "FirstName": "Prénom",
+  "FixInSkillEditor": "Corriger dans l'éditeur de compétence",
   "Folder": "Dossier",
   "FolderActionRequired": "La destination contient déjà un dossier nommé «<1>{{folderName}}</1>».",
   "FolderAvailableViaParentFolderLinkDescription": "Ce dossier est accessible via un lien partagé depuis son dossier parent, mais vous pouvez créer un lien externe personnalisé avec des permissions spécifiques.",

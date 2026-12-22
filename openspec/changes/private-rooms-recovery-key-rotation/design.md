@@ -180,6 +180,19 @@ progress kept in the browser, returning access from the former key directly.
     label takes 228 px and has 310 px at a width of 1440 and 768, 285 px at 375 and
     230 px at 320 (Chromium in Docker, English). The kit cuts a longer label with an
     ellipsis, so the translations are looked at on a narrow screen in task 7.1.
+12. **A run goes file by file and batch by batch.** A room of 1000 files takes 31
+    requests, 16 of them one after another; the headers of a batch are read four at a
+    time. The rest is the opening, the comparison and the new entry, about 3.5 ms a
+    file. Node 26 on an Apple M2, real ciphers, a stand-in for the server that answers
+    after a delay, five rounds after a warm-up, the delays taken in turn:
+
+    | Delay of an answer | Median | Range |
+    |---|---|---|
+    | none | 3.45 s | 3.42 to 3.65 s |
+    | 20 ms | 3.77 s | 3.75 to 3.96 s |
+    | 100 ms | 5.04 s | 5.04 to 5.12 s |
+
+    A browser and the stand were not measured.
 
 ## Steps and failures of a change
 
@@ -248,7 +261,7 @@ the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,
   server team before the shapes are named; the client reads the list only when the
   settings name a former key.
 - [Hundreds of thousands of files] → batches of 50 headers and 200 entries, as the check;
-  task 5.5 measures a room of 1000 files.
+  a room of 1000 files takes 4 to 5 seconds (decision 12).
 
 ## Migration Plan
 

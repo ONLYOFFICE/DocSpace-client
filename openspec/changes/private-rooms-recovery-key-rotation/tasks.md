@@ -48,7 +48,7 @@ How the work is checked in this stage:
 - [x] 5.2 An interrupted run, an entry written meanwhile, two runs at once, another current key. Verify: the same test; browser storage is empty after a broken run
 - [x] 5.3 The dialog with both phrases, the progress, the stop and the result. Verify: a new test of the dialog; locales
 - [x] 5.4 The pass of the members after a change without the former words. Verify: `UT recovery-key-coverage.test.ts`, `UT recovery-key-trust.test.ts`: allowed, declined, not answered
-- [ ] 5.5 Measure a run over a room of 1000 files in Node with an answer delay of 20 and 100 ms, as in stage 4a; into design.md. Verify: the table
+- [x] 5.5 Measure a run over a room of 1000 files in Node with an answer delay of 20 and 100 ms, as in stage 4a; into design.md. Verify: the table
 - [x] 5.6 E2E: a new spec for a run in the tab, with a stop and a second run. Verify: Docker; then ask for the push
 
 ## 6. The end of a change and returned files

@@ -33,9 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { IArticleButtonItemClient } from "SRC_DIR/helpers/plugins/types";
+import type { IArticleBadgeItemClient } from "./types";
 
-export type AppsPluginsItems = Array<{
-  key: string;
-  value: IArticleButtonItemClient;
-}>;
+export type ArticleBadgeSection = IArticleBadgeItemClient["section"];
+
+export const getSectionBadgeItems = (
+  items: IArticleBadgeItemClient[],
+  section: ArticleBadgeSection,
+) => items.filter((item) => item.section === section && item.count > 0);
+
+export const sumBadgeCounts = (items: IArticleBadgeItemClient[]) =>
+  items.reduce((sum, { count }) => sum + Number(count), 0);

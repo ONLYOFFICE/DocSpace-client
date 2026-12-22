@@ -39,8 +39,8 @@ import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
 import { sameKeyId, type TofuKeyEntry, type TofuRecord, type TofuStore } from "./tofu-store";
 
 export class OrganizationKeyNotTrustedError extends AuthenticationError {
-  /** `keyConfirmed`: the user confirmed the key, and it does not open the entry. */
-  constructor(public readonly keyConfirmed = false) {
+  /** `entryClosed`: no answer of the user opens the entry on this device, only a new entry does. */
+  constructor(public readonly entryClosed = false) {
     super("issued by a recovery key the device does not trust");
     this.name = "OrganizationKeyNotTrustedError";
   }
@@ -119,19 +119,20 @@ export function awaitRecoveryKeyOfSettings(read: Promise<TRecoveryKey | undefine
 /**
  * The key a wrap issued under this id may be opened with: the one the device
  * pinned under that very id and the user confirmed. Null when the id is not
- * one of a recovery key, so that the sender is a peer.
+ * one of a recovery key, so that the sender is a peer. `closed`: nobody can
+ * confirm the key any more, so the entry stays closed on this device.
  */
 // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
 export async function organizationKeyOf(
   store: TofuStore,
   senderId: string,
-): Promise<{ confirmed: string | null } | null> {
+): Promise<{ confirmed: string | null; closed?: boolean } | null> {
   const settingsKnown = await settingsRead;
   const former = settingsKey?.formerKeys?.find((key) => sameKeyId(key.id, senderId));
   // Spec: private-rooms/encryption-core, "A former key whose words may be known opens no issued file"
   if (former?.phraseMayBeKnown) {
     await keepFormerKeyMarks(store);
-    return { confirmed: null };
+    return { confirmed: null, closed: true };
   }
   const record = await store.readRecordOf(RECOVERY_KEY_PIN_NAME);
   if (record === undefined) throw new KeyCheckUnavailableError();
@@ -146,7 +147,7 @@ export async function organizationKeyOf(
     pin?.origin === "confirmed" ? pin.publicKey : null;
   const pin = pinnedUnderId(record);
   if (record?.keys.some((key) => key.phraseMayBeKnown && sameKeyId(key.keyId, senderId))) {
-    return { confirmed: null };
+    return { confirmed: null, closed: true };
   }
   if (
     !pin &&
@@ -159,7 +160,8 @@ export async function organizationKeyOf(
   if (!settingsKnown) throw new KeyCheckUnavailableError();
   const confirmed = confirmedOf(pin);
   // Nobody is asked about a former key: only the current one can be confirmed.
-  if (confirmed || former || !(await resolveOrganizationKey(senderId))) return { confirmed };
+  if (confirmed || former) return { confirmed, closed: !confirmed };
+  if (!(await resolveOrganizationKey(senderId))) return { confirmed };
   return {
     confirmed: confirmedOf(pinnedUnderId(await store.readRecordOf(RECOVERY_KEY_PIN_NAME))),
   };

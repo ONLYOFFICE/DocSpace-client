@@ -653,6 +653,8 @@ describe("A file key issued by the organization opens only with the pinned recov
     state: "active",
     ...(formerKeys && { formerKeys }),
   });
+  // Such a file is offered Common:RequestAccessAgain.
+  const STAYS_CLOSED = { name: "OrganizationKeyNotTrustedError", entryClosed: true };
   const issue = async (by: IdentityKeyPair, senderId = RECOVERY_ID) =>
     wrapDekForRecipients({
       dek,
@@ -733,9 +735,10 @@ describe("A file key issued by the organization opens only with the pinned recov
     const resolver = vi.fn(async () => false);
     unregisterResolver = registerOrganizationKeyResolver(resolver);
 
-    await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
-      OrganizationKeyNotTrustedError,
-    );
+    await expect(open(await issue(recovery))).rejects.toMatchObject({
+      ...STAYS_CLOSED,
+      entryClosed: false,
+    });
     expect(resolver).toHaveBeenCalledWith(RECOVERY_ID);
   });
 
@@ -807,7 +810,7 @@ describe("A file key issued by the organization opens only with the pinned recov
 
     await expect(
       open(await issue(listed), [{ userId: RECOVERY_ID, publicKey: pubB64(listed) }]),
-    ).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    ).rejects.toMatchObject(STAYS_CLOSED);
 
     expect(unwrapDEK).not.toHaveBeenCalled();
     expect(await getTofuStore(BOB_ID).readRecordOf(RECOVERY_ID)).toBeNull();
@@ -834,9 +837,7 @@ describe("A file key issued by the organization opens only with the pinned recov
       unregisterResolver = registerOrganizationKeyResolver(confirm);
       noteRecoveryKeyOfSettings(former(true));
 
-      await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
-        OrganizationKeyNotTrustedError,
-      );
+      await expect(open(await issue(recovery))).rejects.toMatchObject(STAYS_CLOSED);
       expect(confirm).not.toHaveBeenCalled();
     });
 
@@ -854,9 +855,7 @@ describe("A file key issued by the organization opens only with the pinned recov
       // The page is loaded again: only the device remembers.
       resetTofuStores();
 
-      await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
-        OrganizationKeyNotTrustedError,
-      );
+      await expect(open(await issue(recovery))).rejects.toMatchObject(STAYS_CLOSED);
       expect(confirm).not.toHaveBeenCalled();
     });
 

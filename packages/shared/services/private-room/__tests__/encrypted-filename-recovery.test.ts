@@ -322,7 +322,7 @@ describe("encryptedFilenameRecovery", () => {
       expect(isReplacedKeyFile(1)).toBe(false);
     });
 
-    it("the own entry issued with the confirmed recovery key does not open", async () => {
+    it("the own entry issued by the organization stays closed on this device", async () => {
       vi.mocked(unwrapDekForCurrentUser).mockRejectedValue(
         new OrganizationKeyNotTrustedError(true),
       );

@@ -560,7 +560,11 @@ describe("SDK shows nothing about the recovery key", () => {
     };
     const expectClosed = async (recovery: IdentityKeyPair, keyId: string) => {
       const { read } = await openIssued(recovery, keyId);
-      await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+      // The own entry stays closed, so Common:RequestAccessAgain is offered for the file.
+      await expect(read).rejects.toMatchObject({
+        name: "OrganizationKeyNotTrustedError",
+        entryClosed: true,
+      });
       expect(container.innerHTML).toBe("");
       expect(toastr.info).not.toHaveBeenCalled();
       expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();

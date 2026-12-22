@@ -161,7 +161,9 @@ export async function unwrapDekForCurrentUser(params: {
 
   const organizationKey = await organizationKeyOf(tofu, senderUserId);
   if (organizationKey) {
-    if (!organizationKey.confirmed) throw new OrganizationKeyNotTrustedError();
+    if (!organizationKey.confirmed) {
+      throw new OrganizationKeyNotTrustedError(organizationKey.closed);
+    }
     let dek: Uint8Array;
     try {
       dek = await unwrapDEK({

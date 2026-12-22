@@ -173,7 +173,7 @@ async function recoverOneUncached(
         // Spec: private-rooms/key-management, "A user asks for access to a file again"
         if (
           (error instanceof EntryNotOpenedError && sendersRead) ||
-          (error instanceof OrganizationKeyNotTrustedError && error.keyConfirmed)
+          (error instanceof OrganizationKeyNotTrustedError && error.entryClosed)
         ) {
           markClosedEntryFile(file.id);
         }

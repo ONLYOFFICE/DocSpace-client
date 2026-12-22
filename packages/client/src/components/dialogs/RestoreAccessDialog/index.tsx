@@ -42,6 +42,7 @@ import {
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryRoom } from "@docspace/shared/api/privacy/types";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
+import { forgetReplacedKeyFiles } from "@docspace/shared/services/encryption/filename-cache";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
@@ -174,6 +175,8 @@ const RestoreAccessDialog = ({
       setOutcome("interrupted");
     } finally {
       opened.close();
+      // The access may have been the administrator's own: their closed files are read again.
+      forgetReplacedKeyFiles();
     }
   };
 

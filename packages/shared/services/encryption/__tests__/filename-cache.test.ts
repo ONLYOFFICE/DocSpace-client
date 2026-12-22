@@ -43,6 +43,9 @@ import {
   subscribeFilenameCache,
   resolveDisplayTitle,
   getFilenameCacheVersion,
+  forgetReplacedKeyFiles,
+  isReplacedKeyFile,
+  markReplacedKeyFile,
 } from "../filename-cache";
 
 // Vitest's jsdom environment provides a real sessionStorage. We clear it
@@ -128,6 +131,23 @@ describe("filenameCache", () => {
       clearEncryptedFilenameCache();
       expect(sessionStorage.getItem("foo")).toBe("bar");
       expect(getCachedEncryptedFilename(1)).toBeNull();
+    });
+  });
+
+  describe("marks of files wrapped for a replaced key", () => {
+    it("drops the marks, keeps the names and tells the subscribers once", () => {
+      rememberEncryptedFilename(1, "kept.docx");
+      markReplacedKeyFile(2);
+      const listener = vi.fn();
+      const unsubscribe = subscribeFilenameCache(listener);
+
+      forgetReplacedKeyFiles();
+      forgetReplacedKeyFiles();
+      unsubscribe();
+
+      expect(isReplacedKeyFile(2)).toBe(false);
+      expect(getCachedEncryptedFilename(1)).toBe("kept.docx");
+      expect(listener).toHaveBeenCalledTimes(1);
     });
   });
 

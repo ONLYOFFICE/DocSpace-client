@@ -44,6 +44,10 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 
 import { getRecoveryRooms, getRecoveryUserKeys } from "@docspace/shared/api/privacy";
 import {
+  isReplacedKeyFile,
+  markReplacedKeyFile,
+} from "@docspace/shared/services/encryption/filename-cache";
+import {
   openRecoverySession,
   RecoverySessionKeyMismatchError,
   type RecoverySession,
@@ -374,6 +378,16 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     expect(end).toHaveTextContent('Common:RestoreAccessInterrupted {"count":2}');
     expect(end).not.toHaveTextContent("Common:RestoreAccessDone");
     expect(session.isOpen).toBe(false);
+  });
+
+  it("Own access: the marks of closed files are dropped, so the files are read again", async () => {
+    markReplacedKeyFile(7);
+    await startRecovery();
+    expect(isReplacedKeyFile(7)).toBe(true);
+
+    await act(async () => finish());
+
+    expect(isReplacedKeyFile(7)).toBe(false);
   });
 
   it("Started again", async () => {

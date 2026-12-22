@@ -804,7 +804,7 @@ class UsersStore {
         }
 
         // Spec: private-rooms/key-management, "A recovery administrator starts a recovery from the accounts list"
-        if (!isMySelf && this.isRecoveryAdmin) {
+        if (this.isRecoveryAdmin) {
           options.push("separator-4");
           options.push("restore-access");
         }

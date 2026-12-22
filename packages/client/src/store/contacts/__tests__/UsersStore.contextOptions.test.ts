@@ -244,9 +244,12 @@ describe("A recovery administrator starts a recovery from the accounts list", ()
     expect(optionsWithFilesSettings(admin, withKey(true))).toContain(
       "restore-access",
     );
-    expect(optionsWithFilesSettings(admin, withKey(true), true)).not.toContain(
-      "restore-access",
-    );
+  });
+
+  it("Own row", () => {
+    expect(optionsWithFilesSettings(admin, withKey(true), true)).toContain("restore-access");
+    expect(optionsWithFilesSettings(admin, withKey(false), true)).not.toContain("restore-access");
+    expect(optionsWithFilesSettings(admin, {}, true)).not.toContain("restore-access");
   });
 
   it("Administrator outside the list", () => {

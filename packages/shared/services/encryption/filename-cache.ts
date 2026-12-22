@@ -111,6 +111,13 @@ export function isReplacedKeyFile(fileId: number | string): boolean {
   return replacedKeyFiles.has(String(fileId));
 }
 
+/** Drops the marks and keeps the names, so that the marked files are read again. */
+export function forgetReplacedKeyFiles(): void {
+  if (replacedKeyFiles.size === 0) return;
+  replacedKeyFiles.clear();
+  notify("");
+}
+
 export function rememberEncryptedFilename(
   fileId: number | string,
   originalName: string,

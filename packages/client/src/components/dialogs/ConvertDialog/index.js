@@ -38,16 +38,17 @@ import { withTranslation, Trans } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import classNames from "classnames";
 
-import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import {
+  ModalDialog,
+  ModalDialogType,
+} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
 
 import styles from "./ConvertDialog.module.scss";
-import ConversionFileGroups, {
-  groupConversionFiles,
-} from "./ConversionFileGroups";
+import { extensionOf, getConversionFormats } from "./ConvertDialog.helpers";
 
 const ConvertDialogComponent = (props) => {
   const {
@@ -72,9 +73,7 @@ const ConvertDialogComponent = (props) => {
     cancelUploadAction,
     conversionFiles,
     hasFilesWithoutConversion,
-    getConversionKind,
     getConversionFormat,
-    getIcon,
   } = props;
 
   const options = [
@@ -101,21 +100,20 @@ const ConvertDialogComponent = (props) => {
       : rootFoldersTitles[convertItem.rootFolderType]?.title;
   }
 
-  // The files an upload converts, by what they become: one is named in the
-  // message, several are listed in folded groups. The other files of the
-  // upload keep their formats (a PDF, a docx), and the dialog says so.
+  // What an upload converts is named, so a PDF or a docx of the same upload
+  // is not read as converted too: one file by its name and the format it
+  // becomes, several by the formats they come in. The dialog says that the
+  // other files of the upload keep their formats.
   const uploadFiles =
     !convertSingleFile && isUploadAction ? (conversionFiles ?? []) : [];
-  const groups = groupConversionFiles(
-    uploadFiles,
-    getConversionKind,
-    getConversionFormat,
-  );
-  const singleUploadFile =
-    uploadFiles.length === 1 && groups[0]?.format ? uploadFiles[0] : null;
+  const singleUploadFormat =
+    uploadFiles.length === 1
+      ? getConversionFormat(extensionOf(uploadFiles[0].file.name))
+      : "";
+  const conversionFormats = getConversionFormats(uploadFiles);
 
   const renderUploadMessage = () => {
-    if (singleUploadFile)
+    if (singleUploadFormat)
       return (
         <Text>
           <Trans
@@ -123,22 +121,18 @@ const ConvertDialogComponent = (props) => {
             ns="ConvertDialog"
             i18nKey="ConversionFileMessage"
             values={{
-              title: singleUploadFile.file.name,
-              format: groups[0].format,
+              title: uploadFiles[0].file.name,
+              format: singleUploadFormat,
             }}
             components={{ 1: <strong /> }}
           />
         </Text>
       );
-    if (uploadFiles.length > 1)
+    if (conversionFormats)
       return (
-        <>
-          <Text>{t("ConversionFilesMessage")}</Text>
-          <ConversionFileGroups
-            groups={groups}
-            getIcon={(extension) => getIcon(32, extension)}
-          />
-        </>
+        <Text>
+          {t("ConversionFormatsMessage", { formats: conversionFormats })}
+        </Text>
       );
     return <Text>{t("ConversionMessage")}</Text>;
   };
@@ -197,8 +191,8 @@ const ConvertDialogComponent = (props) => {
       isLoading={!tReady}
       visible={visible}
       onClose={onCloseDialog}
+      displayType={ModalDialogType.aside}
       withFooterCheckboxes
-      autoMaxHeight
     >
       <ModalDialog.Header>
         {convertSingleFile
@@ -330,25 +324,16 @@ export default inject(
       isSpreadsheet,
       isPresentation,
       internalFormats,
-      getIcon,
     } = filesSettingsStore;
 
     // What an uploaded file becomes: the Files service converts it to the
-    // internal format of its type.
-    const getConversionKind = (extension) =>
-      isDocument(extension)
-        ? "document"
-        : isSpreadsheet(extension)
-          ? "spreadsheet"
-          : isPresentation(extension)
-            ? "presentation"
-            : "other";
-    const getConversionFormat = (kind) =>
-      (kind === "document"
+    // internal format of its type. None for a type the client does not know.
+    const getConversionFormat = (extension) =>
+      (isDocument(extension)
         ? internalFormats.Document
-        : kind === "spreadsheet"
+        : isSpreadsheet(extension)
           ? internalFormats.Spreadsheet
-          : kind === "presentation"
+          : isPresentation(extension)
             ? internalFormats.Presentation
             : "") ?? "";
     const { id: folderId } = selectedFolderStore;
@@ -381,9 +366,7 @@ export default inject(
       cancelUploadAction,
       conversionFiles: convertDialogData.files,
       hasFilesWithoutConversion: !!convertDialogData.hasFilesWithoutConversion,
-      getConversionKind,
       getConversionFormat,
-      getIcon,
     };
   },
 )(observer(ConvertDialog));

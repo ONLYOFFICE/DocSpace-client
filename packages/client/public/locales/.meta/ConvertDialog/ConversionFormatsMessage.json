@@ -1,20 +1,20 @@
 {
-  "key_path": "ConversionFilesMessage",
-  "content": "These files will be converted to the Office Open XML format for faster editing:",
-  "content_en_sha1_hash": "c0d33282fb1e09992ab9bf0e0556f64e754901fe",
+  "key_path": "ConversionFormatsMessage",
+  "content": "Files in these formats will be converted to the Office Open XML format for faster editing: {{formats}}.",
+  "content_en_sha1_hash": "5e04baa79d3488e664accc5a645cb416b40b59e4",
   "created_at": "2026-12-22T07:58:44.000Z",
-  "updated_at": "2026-12-22T07:58:44.000Z",
+  "updated_at": "2026-12-22T08:21:32.000Z",
   "comment": {
-    "text": "Upload confirmation dialog, when several uploaded files need conversion. Followed by a list of the files grouped by type (Documents, Spreadsheets, Presentations), so it ends with a colon.",
+    "text": "Upload confirmation dialog, when several uploaded files need conversion. {{formats}} is a comma-separated list of the source file extensions, e.g. '.doc, .xls, .ppt'. Files of other formats in the same upload (PDF, DOCX) are not converted.",
     "is_auto": true,
-    "updated_at": "2026-12-22T07:58:44.000Z",
+    "updated_at": "2026-12-22T08:21:32.000Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/ConvertDialog/index.js",
-      "line_number": 136,
-      "context": "if (uploadFiles.length > 1)\nreturn (\n<>\n<Text>{t(\"ConversionFilesMessage\")}</Text>\n<ConversionFileGroups\ngroups={groups}\ngetIcon={(extension) => getIcon(32, extension)}",
+      "line_number": 134,
+      "context": "if (conversionFormats)\nreturn (\n<Text>\n{t(\"ConversionFormatsMessage\", { formats: conversionFormats })}\n</Text>\n);\nreturn <Text>{t(\"ConversionMessage\")}</Text>;",
       "module": "/packages/client"
     }
   ],

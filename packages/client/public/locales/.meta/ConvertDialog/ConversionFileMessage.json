@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/ConvertDialog/index.js",
-      "line_number": 124,
-      "context": "<Trans\nt={t}\nns=\"ConvertDialog\"\ni18nKey=\"ConversionFileMessage\"\nvalues={{\ntitle: singleUploadFile.file.name,\nformat: groups[0].format,",
+      "line_number": 122,
+      "context": "<Trans\nt={t}\nns=\"ConvertDialog\"\ni18nKey=\"ConversionFileMessage\"\nvalues={{\ntitle: uploadFiles[0].file.name,\nformat: singleUploadFormat,",
       "module": "/packages/client"
     }
   ],

@@ -51,69 +51,7 @@
     gap: 8px;
   }
 }
+
 .conversionNote {
   margin-top: 16px;
-}
-
-.conversionGroups {
-  display: flex;
-  flex-direction: column;
-  margin-top: 16px;
-  border-top: 1px solid var(--modal-dialog-header-border-color);
-}
-
-.conversionRow,
-.conversionGroupHeader {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  border-bottom: 1px solid var(--modal-dialog-header-border-color);
-}
-
-.conversionGroupHeader {
-  cursor: pointer;
-  outline: none;
-
-  &:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--accent-main);
-  }
-}
-
-.conversionIcon {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-}
-
-.conversionTitle {
-  flex: 1;
-  min-width: 0;
-}
-
-.conversionCount {
-  color: var(--text-secondary);
-}
-
-.conversionArrow {
-  flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-  transform: rotate(90deg);
-}
-
-.conversionTarget {
-  margin-inline-start: auto;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.conversionGroup.isOpen {
-  .conversionArrow {
-    transform: rotate(270deg);
-  }
-}
-
-.conversionGroupFiles .conversionRow {
-  padding-inline-start: 16px;
 }

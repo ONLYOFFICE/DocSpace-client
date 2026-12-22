@@ -80,3 +80,8 @@ export type NotificationRowsProps = NotificationRowBaseProps & {
 export type NotificationListProps = NotificationRowsProps & {
   culture?: string;
 };
+
+export type NotificationGroupProps = NotificationRowsProps & {
+  label: string;
+  isFirst: boolean;
+};

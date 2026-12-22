@@ -199,6 +199,39 @@ fails or does not answer, its panel SHALL close with an error toast.
 - **WHEN** a plugin returns an empty entry, or a title that is not text
 - **THEN** the plugin counts as failed, and the page around the panel keeps working
 
+### Requirement: Plugin messages in the portal's sections
+
+A plugin SHALL add its messages to the badge of Files, Rooms, Forms or AI Chat, not Private, for the people its
+filters name. The badge SHALL show the messages and the new files as one number, and appear without new files too. Its
+panel SHALL list each plugin's messages under the plugin's label, by plugin name, above the new files: the three
+newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left out with an error toast.
+
+#### Scenario: Section without new files
+
+- **WHEN** a plugin counts 4 messages for Rooms and no room has new files
+- **THEN** the Rooms badge shows 4 and its panel lists the plugin's messages only
+
+#### Scenario: Only plugin of a section without new files fails
+
+- **WHEN** a user opens the badge of a section that has no new files and its only plugin fails to load its messages
+- **THEN** the panel closes, with the plugin's error toast
+
+#### Scenario: New files that fail to load
+
+- **WHEN** a user opens the badge of a section whose new files fail to load while a plugin's messages do load
+- **THEN** an error toast is shown, the messages stay, and Mark read marks only them
+
+### Requirement: Marking a section's plugin messages read
+
+Mark read in a section's panel SHALL mark its new files and every loaded plugin's messages, and SHALL be absent when
+the section has neither new files nor a plugin that marks its messages. A plugin that fails to mark its messages SHALL
+get an error toast and SHALL NOT keep the files unread.
+
+#### Scenario: Plugin that fails to mark its messages
+
+- **WHEN** a user marks a section read and the plugin's own marking fails
+- **THEN** the new files are marked read, the panel closes and a toast says `Common:SomethingWentWrong`
+
 ### Requirement: Profile entries
 
 A plugin SHALL add entries to the profile menu, a tab to the profile after the portal's own that opens by its address

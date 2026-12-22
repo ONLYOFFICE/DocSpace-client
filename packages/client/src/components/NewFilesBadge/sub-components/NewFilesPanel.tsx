@@ -43,6 +43,9 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { Nullable } from "@docspace/shared/types";
 import { RoomsType } from "@docspace/shared/enums";
 
+import { PluginErrorBoundary } from "SRC_DIR/components/plugins/PluginErrorBoundary";
+import { useStore } from "SRC_DIR/store/useStore";
+
 import type {
   NewFilesPanelInjectStore,
   NewFilesPanelProps,
@@ -51,6 +54,8 @@ import type {
 import { NewFilesPanelLoader } from "./NewFilesPanelLoader";
 import { NewFilesPanelItem } from "./NewFilesPanelItem";
 import { PanelFrame } from "./PanelFrame";
+import { NotificationGroup } from "./PluginNotifications/NotificationGroup";
+import { useNotificationGroups } from "./PluginNotifications/useNotificationGroups";
 
 const MIN_LOADER_TIMER = 500;
 
@@ -110,6 +115,8 @@ export const NewFilesPanelComponent = ({
   position,
   folderId,
   folderIds,
+  hasNewFiles = true,
+  pluginItems = [],
   onClose,
 
   isRoom,
@@ -119,7 +126,9 @@ export const NewFilesPanelComponent = ({
   openRoomId,
 }: NewFilesPanelProps) => {
   const { t } = useTranslation(["Files"]);
-  const [isLoading, setIsLoading] = React.useState(true);
+  const pluginStore = useStore("pluginStore");
+  const [withFiles, setWithFiles] = React.useState(hasNewFiles);
+  const [isLoading, setIsLoading] = React.useState(withFiles);
   const [isMarkAsReadRunning, setIsMarkAsReadRunning] = React.useState(false);
   const [data, setData] = React.useState<TNewFiles[]>([]);
 
@@ -132,17 +141,23 @@ export const NewFilesPanelComponent = ({
       ? folderId
       : null;
   const isRooms = roomsSection !== null;
+  const hasPlugins = pluginItems.length > 0;
 
   const fetchFolderIds = React.useMemo(
     () => (folderIds?.length ? folderIds : [folderId]),
     [folderIds, folderId],
   );
 
-  const markAsReadAction = React.useCallback(async () => {
-    if (isMarkAsReadRunning) return;
+  const {
+    groups: pluginGroups,
+    markAsRead: markPluginsAsRead,
+    hasMarkAsRead: hasPluginMarkAsRead,
+    isMarkAsReadReady: isPluginMarkAsReadReady,
+    runAction,
+    leaveOut,
+  } = useNotificationGroups(pluginItems, onClose, withFiles);
 
-    setIsMarkAsReadRunning(true);
-
+  const markFilesAsRead = async () => {
     const folderIDs: (string | number)[] = [];
 
     if (isRooms) {
@@ -156,17 +171,20 @@ export const NewFilesPanelComponent = ({
     }
 
     await markAsRead?.(folderIDs, []);
+  };
+
+  const markAsReadAction = async () => {
+    if (isMarkAsReadRunning) return;
+
+    setIsMarkAsReadRunning(true);
+
+    const pluginsMarking = markPluginsAsRead();
+    await (withFiles ? markFilesAsRead() : pluginsMarking);
+
     setIsMarkAsReadRunning(false);
 
     onClose();
-  }, [
-    fetchFolderIds,
-    isMarkAsReadRunning,
-    isRooms,
-    data,
-    markAsRead,
-    onClose,
-  ]);
+  };
 
   React.useEffect(() => {
     return () => {
@@ -175,7 +193,13 @@ export const NewFilesPanelComponent = ({
   }, []);
 
   React.useEffect(() => {
-    if (!folderId || dataFetched.current || requestRunning.current) return;
+    if (
+      !withFiles ||
+      !folderId ||
+      dataFetched.current ||
+      requestRunning.current
+    )
+      return;
 
     const getData = async () => {
       try {
@@ -210,7 +234,8 @@ export const NewFilesPanelComponent = ({
         setIsLoading(false);
       } catch (e) {
         requestRunning.current = false;
-        onClose();
+        if (hasPlugins) setWithFiles(false);
+        else onClose();
         setIsLoading(false);
         toastr.error(e as string);
       }
@@ -220,15 +245,17 @@ export const NewFilesPanelComponent = ({
 
     getData();
   }, [
+    withFiles,
     folderId,
     fetchFolderIds,
     isRooms,
     roomsSection,
+    hasPlugins,
     onClose,
     setIsLoading,
   ]);
 
-  const content = isLoading ? (
+  const files = isLoading ? (
     <NewFilesPanelLoader isRooms={isRooms} />
   ) : (
     data.map(({ date, items }, index) => {
@@ -238,7 +265,7 @@ export const NewFilesPanelComponent = ({
           date={date}
           items={items}
           isRooms={isRooms}
-          isFirst={index === 0}
+          isFirst={index === 0 && pluginGroups.length === 0}
           culture={culture}
           onClose={onClose}
           roomId={isRoom ? folderId : openRoomId}
@@ -254,10 +281,36 @@ export const NewFilesPanelComponent = ({
       title={
         isRooms ? t("NewInRooms") : isRoom ? t("NewInRoom") : t("NewInFolder")
       }
-      onMarkAsRead={markAsReadAction}
+      onMarkAsRead={
+        withFiles || hasPluginMarkAsRead ? markAsReadAction : undefined
+      }
       isMarkAsReadRunning={isMarkAsReadRunning}
+      isMarkAsReadDisabled={!withFiles && !isPluginMarkAsReadReady}
     >
-      {content}
+      {pluginGroups.map(({ source, notifications }, index) => (
+        <PluginErrorBoundary
+          key={source.key}
+          pluginName={source.pluginName}
+          onError={() => leaveOut(source)}
+        >
+          <NotificationGroup
+            label={source.label}
+            notifications={notifications}
+            isFirst={index === 0}
+            fallbackIcon={
+              <img
+                src={pluginStore.getPluginImageUrl(source.pluginName)}
+                alt=""
+              />
+            }
+            getIconUrl={(icon) =>
+              pluginStore.getPluginIconUrl(source.pluginName, icon)
+            }
+            onAction={(action) => runAction(source, action)}
+          />
+        </PluginErrorBoundary>
+      ))}
+      {files}
     </PanelFrame>
   );
 };

@@ -121,7 +121,20 @@
   padding-top: 4px;
 }
 
+.groupLabel {
+  color: var(--new-files-panel-file-item-file-exst-color);
+}
+
 .placeholder {
   padding: 24px 12px;
   text-align: center;
+}
+
+.group .rows :global(.more-items) {
+  padding-inline-start: 32px;
+}
+
+.group .placeholder {
+  padding: 12px 0;
+  text-align: start;
 }

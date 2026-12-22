@@ -2078,6 +2078,12 @@ class PluginStore {
     return `${plugin.iconUrl}/assets/${icon}?hash=${getPluginHash(plugin)}`;
   };
 
+  getPluginImageUrl = (pluginName: string) => {
+    const image = this.plugins.find((p) => p.name === pluginName)?.image;
+
+    return image ? this.getPluginIconUrl(pluginName, image) : undefined;
+  };
+
   /** Drops this plugin's items that the finished `update*Items` pass did not produce. */
   private removeMissingItems = <T extends { pluginName: string }>(
     items: Map<string, T>,

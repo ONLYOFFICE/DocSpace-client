@@ -46,6 +46,7 @@ import type FilesActionStore from "SRC_DIR/store/FilesActionsStore";
 import type FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import type FilesStore from "SRC_DIR/store/FilesStore";
 import type SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
+import type { IArticleBadgeItemClient } from "SRC_DIR/helpers/plugins/types";
 
 import type { PluginBadge } from "./sub-components/PluginNotifications/PluginNotifications.types";
 
@@ -53,6 +54,8 @@ export type NewFilesBadgeProps = {
   newFilesCount?: number;
   folderId: string | number;
   folderIds?: (string | number)[];
+  /** Plugin messages listed above the new files and added to their count. */
+  pluginItems?: IArticleBadgeItemClient[];
   /** A plugin's own counter and messages, shown instead of the new files. */
   pluginBadge?: PluginBadge;
 
@@ -100,6 +103,9 @@ export type PanelFrameProps = OpenedPanelProps & {
 export type NewFilesPanelProps = OpenedPanelProps & {
   folderId: string | number;
   folderIds?: (string | number)[];
+
+  hasNewFiles?: boolean;
+  pluginItems?: IArticleBadgeItemClient[];
 
   isRoom?: boolean;
 

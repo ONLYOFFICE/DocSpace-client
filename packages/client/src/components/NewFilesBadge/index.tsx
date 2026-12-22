@@ -42,6 +42,7 @@ import type { Nullable } from "@docspace/shared/types";
 import { isMobile } from "@docspace/shared/utils";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 
+import { sumBadgeCounts } from "SRC_DIR/helpers/plugins/articleBadges";
 import type DialogsStore from "SRC_DIR/store/DialogsStore";
 
 import type {
@@ -61,6 +62,7 @@ const NewFilesBadge = ({
   newFilesCount = 0,
   folderId,
   folderIds,
+  pluginItems = [],
   pluginBadge,
 
   isRoom,
@@ -399,7 +401,8 @@ const NewFilesBadge = ({
     onPanelHide();
   }, [folderId, newFilesPanelFolderId, onPanelHide]);
 
-  const count = pluginBadge?.label ?? newFilesCount;
+  const count =
+    pluginBadge?.label ?? newFilesCount + sumBadgeCounts(pluginItems);
   const label = typeof count === "number" && count > 999 ? "999+" : count;
 
   return (
@@ -429,6 +432,8 @@ const NewFilesBadge = ({
           position={panelPosition}
           folderId={folderId}
           folderIds={folderIds}
+          hasNewFiles={newFilesCount > 0}
+          pluginItems={pluginItems}
           isRoom={isRoom}
           onClose={onPanelHide}
         />

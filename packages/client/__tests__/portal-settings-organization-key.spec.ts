@@ -382,6 +382,37 @@ test.describe("Organization key tab", () => {
     });
   });
 
+  test("On a phone the owner and the administrators stand in one column", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        existing: (await newRecoveryKey()) as never,
+        userId: OWNER_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID],
+        recoveryAdmins: [ADMIN_ID],
+        handle,
+      }),
+    );
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`${baseUrl}${URL}`);
+
+    const owner = page.getByTestId("organization_key_admin_owner").locator("> *");
+    const admin = page.getByTestId("organization_key_admin").locator("> *").first();
+    await expect(admin).toBeVisible();
+    const [ownerBox, adminBox] = [await owner.boundingBox(), await admin.boundingBox()];
+    expect(ownerBox!.x).toBe(adminBox!.x);
+    expect(ownerBox!.width).toBe(adminBox!.width);
+  });
+
   test("An administrator outside the list sees no tab without a key and no action with one", async ({
     page,
     mockRequest,

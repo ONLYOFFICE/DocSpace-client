@@ -79,7 +79,7 @@
       grid-column: 1;
     }
 
-    & > :last-child {
+    & > :last-child:not(:first-child) {
       grid-column: 2;
       grid-row: 1;
     }

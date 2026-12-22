@@ -22,7 +22,12 @@ vi.mock("../file-keys", async (io) => {
 
 import { encryptFile, generateDEK, wipeDek } from "../file-keys";
 import { generateIdentityKeyPair } from "../identity";
-import { unwrapDEK, wrapDekForRecoveryKey } from "../hpke";
+import {
+  inspectWrap,
+  unwrapDEK,
+  unwrapDekWithRecoveryKey,
+  wrapDekForRecoveryKey,
+} from "../hpke";
 import {
   openRecoverySession,
   RecoverySessionError,
@@ -213,7 +218,7 @@ describe("The recovery private key lives for one operation", () => {
 
     expect(values.some((value) => value instanceof Uint8Array)).toBe(false);
     expect(Object.keys(session).sort()).toEqual(
-      ["check", "close", "isOpen", "issue", "keyId", "onClose"].sort(),
+      ["carry", "check", "close", "isOpen", "issue", "keyId", "onClose"].sort(),
     );
     session.close();
   });
@@ -391,5 +396,128 @@ describe("The private half of the recovery key is held by one recovery session: 
         header: await headerOf(dek, "a.docx"),
       }),
     ).rejects.toBeInstanceOf(RecoverySessionError);
+  });
+});
+
+describe("An entry of the former key is compared with its file before it is carried over", () => {
+  const CURRENT_ID = "55555555-5555-4555-8555-555555555555";
+  const ADMIN_ID = "33333333-3333-4333-8333-333333333333";
+
+  const currentKey = async () => {
+    const pair = await generateIdentityKeyPair();
+    return {
+      pair,
+      published: { id: CURRENT_ID, publicKey: arrayBufferToBase64(pair.publicKey) },
+    };
+  };
+
+  it("Files carried over", async () => {
+    const dek = generateDEK();
+    const { pair, published } = await currentKey();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const source = await wrappedFor(dek);
+    const header = await headerOf(dek, "report.docx");
+    vi.mocked(wipeDek).mockClear();
+
+    const { check, wrapped } = await session.carry({
+      fileId: FILE_ID,
+      wrapped: source,
+      header,
+      currentKey: published,
+      makerUserId: ADMIN_ID,
+    });
+
+    expect(check).toBe("good");
+    expect(inspectWrap(wrapped!)).toMatchObject({ version: 3, senderUserId: ADMIN_ID });
+    expect(
+      await unwrapDekWithRecoveryKey({
+        fileId: FILE_ID,
+        wrapped: wrapped!,
+        recoveryKeyId: CURRENT_ID,
+        recoveryPrivateKey: pair.privateKey,
+      }),
+    ).toEqual(dek);
+    const wiped = vi.mocked(wipeDek).mock.calls.map(([key]) => key as Uint8Array);
+    expect(wiped).toHaveLength(1);
+    expect(isZero(wiped[0])).toBe(true);
+    session.close();
+  });
+
+  it("Entry with the key of another file", async () => {
+    const { published } = await currentKey();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    expect(
+      await session.carry({
+        fileId: FILE_ID,
+        wrapped: await wrappedFor(generateDEK()),
+        header: await headerOf(generateDEK(), "report.docx"),
+        currentKey: published,
+        makerUserId: ADMIN_ID,
+      }),
+    ).toEqual({ check: "bad", wrapped: null });
+    session.close();
+  });
+
+  it("Entry that does not open", async () => {
+    const dek = generateDEK();
+    const { published } = await currentKey();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    expect(
+      await session.carry({
+        fileId: FILE_ID + 1,
+        wrapped: await wrappedFor(dek),
+        header: await headerOf(dek, "report.docx"),
+        currentKey: published,
+        makerUserId: ADMIN_ID,
+      }),
+    ).toEqual({ check: "bad", wrapped: null });
+    session.close();
+  });
+
+  it("Header without a name", async () => {
+    const dek = generateDEK();
+    const { pair, published } = await currentKey();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const { check, wrapped } = await session.carry({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header: await headerOf(dek),
+      currentKey: published,
+      makerUserId: ADMIN_ID,
+    });
+
+    expect(check).toBe("unchecked");
+    expect(
+      await unwrapDekWithRecoveryKey({
+        fileId: FILE_ID,
+        wrapped: wrapped!,
+        recoveryKeyId: CURRENT_ID,
+        recoveryPrivateKey: pair.privateKey,
+      }),
+    ).toEqual(dek);
+    session.close();
+  });
+
+  it("Stopped", async () => {
+    const dek = generateDEK();
+    const { published } = await currentKey();
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const params = {
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(dek),
+      header: await headerOf(dek, "report.docx"),
+      currentKey: published,
+      makerUserId: ADMIN_ID,
+    };
+
+    const running = session.carry(params);
+    session.close();
+
+    // An entry read while the session closes is not a bad one.
+    await expect(running).rejects.toBeInstanceOf(RecoverySessionError);
+    await expect(session.carry(params)).rejects.toBeInstanceOf(RecoverySessionError);
   });
 });

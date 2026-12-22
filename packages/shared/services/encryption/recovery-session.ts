@@ -43,7 +43,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { CryptoError } from "./errors";
 import { wipeDek } from "./file-keys";
 import { checkFileKey, type HeaderCheck, headerNameOf } from "./header-check";
-import { unwrapDekWithRecoveryKey } from "./hpke";
+import { unwrapDekWithRecoveryKey, wrapDekForRecoveryKey } from "./hpke";
 import { mnemonicToEntropy } from "./recovery";
 import type { PublishedRecoveryKey } from "./recovery-key";
 import { InvalidRecoverySecretError } from "./recovery-key-errors";
@@ -137,6 +137,17 @@ export type RecoverySession = {
     wrapped: string;
     header: Uint8Array;
   }) => Promise<HeaderCheck>;
+  /**
+   * Wraps the file key of a stored entry for the current recovery key, after
+   * the same comparison as in `issue`: a bad entry gives no wrap.
+   */
+  carry: (params: {
+    fileId: number;
+    wrapped: string;
+    header: Uint8Array;
+    currentKey: PublishedRecoveryKey;
+    makerUserId: string;
+  }) => Promise<{ check: HeaderCheck; wrapped: string | null }>;
   close: () => void;
 };
 
@@ -224,6 +235,42 @@ export async function openRecoverySession(
       }
       try {
         return await checkFileKey(dek, name);
+      } finally {
+        wipeDek(dek);
+      }
+    },
+    // Spec: encryption-core, "An entry of the former key is compared with its file before it is carried over"
+    carry: async ({ fileId, wrapped, header, currentKey, makerUserId }) => {
+      if (!open) throw new RecoverySessionError("The recovery session is closed");
+      let dek: Uint8Array;
+      try {
+        dek = await unwrapDekWithRecoveryKey({
+          fileId,
+          wrapped,
+          recoveryKeyId: published.id,
+          recoveryPrivateKey: privateKey,
+        });
+      } catch {
+        // Closing zeroes the key under a running read: that says nothing of the entry.
+        if (!open)
+          throw new RecoverySessionError("The recovery session is closed");
+        return { check: "bad", wrapped: null };
+      }
+      try {
+        const check = await checkFileKey(dek, headerNameOf(header));
+        if (check === "bad") return { check, wrapped: null };
+        if (!open)
+          throw new RecoverySessionError("The recovery session is closed");
+        return {
+          check,
+          wrapped: await wrapDekForRecoveryKey({
+            dek,
+            makerUserId,
+            recoveryPublicKey: base64ToUint8Array(currentKey.publicKey),
+            recoveryKeyId: currentKey.id,
+            fileId,
+          }),
+        };
       } finally {
         wipeDek(dek);
       }

@@ -36,6 +36,7 @@
 
 import { pbkdf2Sync } from "node:crypto";
 import {
+  encryptedFilesHandlers,
   recoveryKeyHandlers,
   settingsHandler,
   TypeSettings,
@@ -131,9 +132,9 @@ const filesSettings = (handle: Handle) =>
     } as never),
   );
 
-const asAdmin = () =>
+const asAdmin = (id = ADMIN_ID) =>
   http.get(`${API}/people/@self`, () =>
-    Response.json({ response: { ...adminOnlyUser, id: ADMIN_ID } }),
+    Response.json({ response: { ...adminOnlyUser, id } }),
   );
 
 const newRecoveryKey = async () => {
@@ -185,6 +186,24 @@ const passPanel = async (
   await panel.getByTestId("organization_key_register").click();
   await expect(panel).toBeHidden();
   return words;
+};
+
+/** Opens the panel of a change of the key and passes its first step. */
+const chooseReason = async (
+  page: Page,
+  reason: "ordinary" | "exposed",
+  screenshot?: string,
+) => {
+  await page.getByTestId("organization_key_replace").click();
+  await page.getByTestId(`organization_key_reason_${reason}`).click();
+  await expect(page.getByTestId("organization_key_reason_next")).toBeEnabled();
+  await expect(page.getByTestId("organization_key_words")).toHaveCount(0);
+  if (screenshot) {
+    await expectScreenshot(page, ["desktop", "organization-key", screenshot], {
+      mask: [fingerprint(page)],
+    });
+  }
+  await page.getByTestId("organization_key_reason_next").click();
 };
 
 /** Answers the password dialog of a change of the list. */
@@ -271,10 +290,13 @@ test.describe("Organization key tab", () => {
     await expect(page.getByTestId("organization_key_admin")).toHaveCount(2);
     expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID, ALICE_ID]);
 
-    await page.getByTestId("organization_key_replace").click();
+    await chooseReason(page, "ordinary");
     await passPanel(page, ADMIN_PASSWORD);
     await expect.poll(() => handle.current?.getRecoveryKey()?.id).not.toBe(created?.id);
     await expect(fingerprint(page)).toBeVisible();
+    // No file has an entry for the former key.
+    await expect(page.getByTestId("organization_key_replace")).toBeVisible();
+    await expect(page.getByTestId("organization_key_change")).toHaveCount(0);
 
     await expectScreenshot(
       page,
@@ -448,6 +470,96 @@ test.describe("Organization key tab", () => {
     await dialog.getByTestId("organization_key_state_password").locator("input").fill(password);
     await dialog.getByTestId("organization_key_state_confirm").click();
   };
+
+  /** What a change leaves in the tab, whoever made it. */
+  const expectOpenChange = async (page: Page, former: string, left: string) => {
+    const block = page.getByTestId("organization_key_change");
+    await expect(block).toBeVisible();
+    await expect(page.getByTestId("organization_key_former_fingerprint")).toHaveText(former);
+    await expect(fingerprint(page)).not.toHaveText(former);
+    await expect(page.getByTestId("organization_key_change_left")).toContainText(left);
+    await expect(page.getByTestId("organization_key_replace")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_disable")).toHaveCount(0);
+  };
+  const changeMasks = (page: Page) => [
+    fingerprint(page),
+    createdOn(page),
+    page.getByTestId("organization_key_former_fingerprint"),
+    page.getByTestId("organization_key_change_text"),
+  ];
+
+  test("The owner changes the key for an ordinary reason and no file is left", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const key = await newRecoveryKey();
+    const { handle } = await openWithKey({ page, mockRequest, baseUrl }, OWNER_ID, key);
+    const former = await fingerprint(page).innerText();
+    handle.current!.setKeyHasWraps(true);
+
+    await chooseReason(page, "ordinary");
+    await passPanel(page, PASSWORD);
+
+    await expectOpenChange(page, former, "0");
+    expect(handle.current!.getSettingsRecoveryKey()?.formerKeys).toEqual([
+      { id: key.id, phraseMayBeKnown: false },
+    ]);
+    await expectScreenshot(page, ["desktop", "organization-key", "change-owner.png"], {
+      mask: changeMasks(page),
+    });
+  });
+
+  test("A recovery administrator changes exposed words and another administrator sees no block", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const key = await newRecoveryKey();
+    const entry = { userId: key.id, publicKeyId: key.id, privateKeyEnc: "former" };
+    mockRequest.use(
+      ...encryptedFilesHandlers(TEST_PORT, {
+        roomId: 9701,
+        ownerId: ALICE_ID,
+        currentUserId: ADMIN_ID,
+        title: "Contracts",
+        initialFiles: [701, 702].map((id) => ({
+          id,
+          title: `file-${id}.txt`,
+          encrypted: true,
+          fileKeys: [entry],
+        })),
+      }),
+    );
+    const { handle, roomRequests } = await openWithKey(
+      { page, mockRequest, baseUrl },
+      ADMIN_ID,
+      key,
+    );
+    const former = await fingerprint(page).innerText();
+
+    await chooseReason(page, "exposed", "change-reason.png");
+    await passPanel(page, ADMIN_PASSWORD);
+
+    await expectOpenChange(page, former, "2");
+    await expect(page.getByTestId("organization_key_room_former")).toContainText("2");
+    expect(handle.current!.getSettingsRecoveryKey()?.formerKeys).toEqual([
+      { id: key.id, phraseMayBeKnown: true },
+    ]);
+    await expectScreenshot(page, ["desktop", "organization-key", "change-recovery-admin.png"], {
+      mask: changeMasks(page),
+    });
+
+    handle.current!.setDocSpaceAdmin(BOB_ID, true);
+    handle.current!.setCaller(BOB_ID);
+    mockRequest.use(asAdmin(BOB_ID));
+    roomRequests.length = 0;
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(fingerprint(page)).toBeVisible();
+    await expect(page.getByTestId("organization_key_change")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_tab").getByRole("button")).toHaveCount(0);
+    expect(roomRequests).toEqual([]);
+  });
 
   test("A recovery administrator disables the key and the owner decides what follows", async ({
     page,

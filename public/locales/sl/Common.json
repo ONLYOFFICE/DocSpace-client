@@ -1866,7 +1866,7 @@
   "orContinueWith": "ali nadaljujte z",
   "OrderSummary": "Povzetek naročila",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Po obnovitvi portala iz varnostne kopije je mogoče vrniti dostop samo do datotek, ki jih člani sob znova pripravijo.",
+  "OrganizationKeyBackupText": "Po obnovitvi portala iz varnostne kopije je mogoče vrniti dostop samo do datotek, dodanih po obnovitvi.",
   "OrganizationKeyBeingDeleted": "Datum izbrisa je nastopil. Shranjeni ključi se brišejo. Ko bo končano, lahko ustvarite nov ključ.",
   "OrganizationKeyCoverageFailed": "Številk ni bilo mogoče naložiti.",
   "OrganizationKeyCoverageTitle": "Datoteke, pripravljene za obnovitev",

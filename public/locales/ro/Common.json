@@ -1867,7 +1867,7 @@
   "orContinueWith": "sau continuați cu",
   "OrderSummary": "Rezumatul Comenzii",
   "OrganizationAI": "{{organizationName}} IA",
-  "OrganizationKeyBackupText": "După restaurarea portalului dintr-o copie de rezervă, accesul poate fi redat numai pentru fișierele pe care membrii sălilor le pregătesc din nou.",
+  "OrganizationKeyBackupText": "După restaurarea portalului dintr-o copie de rezervă, accesul poate fi redat numai pentru fișierele adăugate după restaurare.",
   "OrganizationKeyBeingDeleted": "Data ștergerii a sosit. Cheile stocate sunt în curs de ștergere. Veți putea crea o cheie nouă după finalizare.",
   "OrganizationKeyCoverageFailed": "Cifrele nu au putut fi încărcate.",
   "OrganizationKeyCoverageTitle": "Fișiere pregătite pentru recuperare",

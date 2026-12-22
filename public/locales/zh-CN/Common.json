@@ -1867,7 +1867,7 @@
   "orContinueWith": "或选择",
   "OrderSummary": "订单摘要",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "从备份恢复门户后，只能恢复对房间成员重新准备的文件的访问。",
+  "OrganizationKeyBackupText": "从备份恢复门户后，只能恢复对恢复之后添加的文件的访问。",
   "OrganizationKeyBeingDeleted": "已到删除日期，正在删除存储的密钥。完成后您可以创建新密钥。",
   "OrganizationKeyCoverageFailed": "无法加载数据。",
   "OrganizationKeyCoverageTitle": "已为恢复做好准备的文件",

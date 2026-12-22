@@ -1866,7 +1866,7 @@
   "orContinueWith": "tai jatka",
   "OrderSummary": "Tilausyhteenveto",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Kun portaali on palautettu varmuuskopiosta, käyttöoikeus voidaan palauttaa vain tiedostoihin, jotka huoneiden jäsenet valmistelevat uudelleen.",
+  "OrganizationKeyBackupText": "Kun portaali on palautettu varmuuskopiosta, käyttöoikeus voidaan palauttaa vain tiedostoihin, jotka on lisätty palautuksen jälkeen.",
   "OrganizationKeyBeingDeleted": "Poistopäivä on koittanut. Tallennettuja avaimia poistetaan. Voit luoda uuden avaimen, kun poisto on valmis.",
   "OrganizationKeyCoverageFailed": "Lukuja ei voitu ladata.",
   "OrganizationKeyCoverageTitle": "Palautusta varten valmistellut tiedostot",

@@ -1866,7 +1866,7 @@
   "orContinueWith": "або продовжте з",
   "OrderSummary": "Зведений рахунок",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Після відновлення порталу з резервної копії доступ можна повернути лише до файлів, які учасники кімнат підготують знову.",
+  "OrganizationKeyBackupText": "Після відновлення порталу з резервної копії доступ можна повернути лише до файлів, доданих після відновлення.",
   "OrganizationKeyBeingDeleted": "Настала дата видалення. Збережені ключі видаляються. Після завершення ви зможете створити новий ключ.",
   "OrganizationKeyCoverageFailed": "Не вдалося завантажити числа.",
   "OrganizationKeyCoverageTitle": "Файли, підготовлені до відновлення",

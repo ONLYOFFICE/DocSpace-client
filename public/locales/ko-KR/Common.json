@@ -1866,7 +1866,7 @@
   "orContinueWith": "또는 다음으로 계속:",
   "OrderSummary": "주문 요약",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "백업에서 포털을 복원한 후에는 방 구성원이 다시 준비한 파일에 대해서만 접근 권한을 복원할 수 있습니다.",
+  "OrganizationKeyBackupText": "백업에서 포털을 복원한 후에는 복원 이후에 추가된 파일에 대해서만 접근 권한을 복원할 수 있습니다.",
   "OrganizationKeyBeingDeleted": "삭제 날짜가 되었습니다. 저장된 키를 삭제하는 중입니다. 완료되면 새 키를 만들 수 있습니다.",
   "OrganizationKeyCoverageFailed": "수치를 불러오지 못했습니다.",
   "OrganizationKeyCoverageTitle": "복구용으로 준비된 파일",

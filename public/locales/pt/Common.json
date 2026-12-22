@@ -1866,7 +1866,7 @@
   "orContinueWith": "ou continuar com",
   "OrderSummary": "Resumo do Pedido",
   "OrganizationAI": "{{organizationName}} IA",
-  "OrganizationKeyBackupText": "Após o restauro do portal a partir de um backup, o acesso só pode ser devolvido aos ficheiros que os membros das salas prepararem novamente.",
+  "OrganizationKeyBackupText": "Após o restauro do portal a partir de um backup, o acesso só pode ser devolvido aos ficheiros adicionados depois do restauro.",
   "OrganizationKeyBeingDeleted": "A data de eliminação chegou. As chaves armazenadas estão a ser eliminadas. Poderá criar uma nova chave quando terminar.",
   "OrganizationKeyCoverageFailed": "Não foi possível carregar os números.",
   "OrganizationKeyCoverageTitle": "Ficheiros preparados para recuperação",

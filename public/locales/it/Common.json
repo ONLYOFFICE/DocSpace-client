@@ -1867,7 +1867,7 @@
   "orContinueWith": "o continua con",
   "OrderSummary": "Riepilogo ordine",
   "OrganizationAI": "{{organizationName}} IA",
-  "OrganizationKeyBackupText": "Dopo il ripristino del portale da un backup, l'accesso può essere restituito solo per i file che i membri delle stanze preparano di nuovo.",
+  "OrganizationKeyBackupText": "Dopo il ripristino del portale da un backup, l'accesso può essere restituito solo per i file aggiunti dopo il ripristino.",
   "OrganizationKeyBeingDeleted": "La data di eliminazione è arrivata. Le chiavi memorizzate sono in fase di eliminazione. Al termine potrai creare una nuova chiave.",
   "OrganizationKeyCoverageFailed": "Impossibile caricare i numeri.",
   "OrganizationKeyCoverageTitle": "File preparati per il recupero",

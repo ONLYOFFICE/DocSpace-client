@@ -1866,7 +1866,7 @@
   "orContinueWith": "vai turpināt ar",
   "OrderSummary": "Pasnieguma kopsavilkums",
   "OrganizationAI": "{{organizationName}} MI",
-  "OrganizationKeyBackupText": "Pēc portāla atjaunošanas no atsargkopijas piekļuvi var atgriezt tikai tiem failiem, kurus telpu dalībnieki sagatavo atkārtoti.",
+  "OrganizationKeyBackupText": "Pēc portāla atjaunošanas no atsargkopijas piekļuvi var atgriezt tikai tiem failiem, kas pievienoti pēc atjaunošanas.",
   "OrganizationKeyBeingDeleted": "Ir pienācis dzēšanas datums. Saglabātās atslēgas tiek dzēstas. Kad tas būs pabeigts, varēsiet izveidot jaunu atslēgu.",
   "OrganizationKeyCoverageFailed": "Neizdevās ielādēt skaitļus.",
   "OrganizationKeyCoverageTitle": "Atkopšanai sagatavotie faili",

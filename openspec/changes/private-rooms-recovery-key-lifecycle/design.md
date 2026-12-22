@@ -174,7 +174,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCoverOthers | A member of these rooms has to open the portal to prepare their files. |
 | OrganizationKeyCoverRunning | Files are already being prepared in another browser tab. |
 | OrganizationKeyWordsReminder | Check that you still have the 24 words. |
-| OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files that room members prepare again. |
+| OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files added after the restore. |
 | OrganizationKeyRoomAssignOwnerActingText | {{owner}} will become a room manager and will get an email. |
 | OrganizationKeyRoomAssignOwnerActingSelfText | You will become a room manager. |
 | OrganizationKeyRoomHandOutFailed | The keys of {{count}} files could not be handed over. Try again. |

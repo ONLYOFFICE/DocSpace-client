@@ -1866,7 +1866,7 @@
   "orContinueWith": "ose vazhdoni me",
   "OrderSummary": "Përmbledhje e Porositës",
   "OrganizationAI": "{{organizationName}} IA",
-  "OrganizationKeyBackupText": "Pasi portali të rikthehet nga një kopje rezervë, qasja mund të kthehet vetëm për skedarët që anëtarët e dhomave i përgatisin përsëri.",
+  "OrganizationKeyBackupText": "Pasi portali të rikthehet nga një kopje rezervë, qasja mund të kthehet vetëm për skedarët e shtuar pas rikthimit.",
   "OrganizationKeyBeingDeleted": "Data e fshirjes ka ardhur. Çelësat e ruajtur po fshihen. Kur të përfundojë, mund të krijoni një çelës të ri.",
   "OrganizationKeyCoverageFailed": "Numrat nuk mund të ngarkoheshin.",
   "OrganizationKeyCoverageTitle": "Skedarë të përgatitur për rikuperim",

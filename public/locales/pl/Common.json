@@ -1866,7 +1866,7 @@
   "orContinueWith": "lub kontynuuj z",
   "OrderSummary": "Podsumowanie zamówienia",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Po przywróceniu portalu z kopii zapasowej dostęp można przywrócić tylko do plików, które członkowie pokojów przygotują ponownie.",
+  "OrganizationKeyBackupText": "Po przywróceniu portalu z kopii zapasowej dostęp można przywrócić tylko do plików dodanych po jego przywróceniu.",
   "OrganizationKeyBeingDeleted": "Nadeszła data usunięcia. Zapisane klucze są usuwane. Po zakończeniu możesz utworzyć nowy klucz.",
   "OrganizationKeyCoverageFailed": "Nie udało się wczytać liczb.",
   "OrganizationKeyCoverageTitle": "Pliki przygotowane do odzyskiwania",

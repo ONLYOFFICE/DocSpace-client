@@ -1866,7 +1866,7 @@
   "orContinueWith": "veya şununla devam edin",
   "OrderSummary": "Sipariş Özeti",
   "OrganizationAI": "{{organizationName}} Yapay Zeka",
-  "OrganizationKeyBackupText": "Portal bir yedekten geri yüklendikten sonra erişim yalnızca oda üyelerinin yeniden hazırladığı dosyalar için geri verilebilir.",
+  "OrganizationKeyBackupText": "Portal bir yedekten geri yüklendikten sonra erişim yalnızca geri yüklemeden sonra eklenen dosyalar için geri verilebilir.",
   "OrganizationKeyBeingDeleted": "Silme tarihi geldi. Saklanan anahtarlar siliniyor. İşlem bitince yeni bir anahtar oluşturabilirsiniz.",
   "OrganizationKeyCoverageFailed": "Sayılar yüklenemedi.",
   "OrganizationKeyCoverageTitle": "Kurtarma için hazırlanan dosyalar",

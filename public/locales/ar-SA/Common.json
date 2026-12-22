@@ -1866,7 +1866,7 @@
   "orContinueWith": "أو الاستمرار مع",
   "OrderSummary": "ملخص الطلب",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "بعد استعادة البوابة من نسخة احتياطية، لا يمكن إعادة الوصول إلا إلى الملفات التي يُعدّها أعضاء الغرف من جديد.",
+  "OrganizationKeyBackupText": "بعد استعادة البوابة من نسخة احتياطية، لا يمكن إعادة الوصول إلا إلى الملفات المضافة بعد الاستعادة.",
   "OrganizationKeyBeingDeleted": "حلّ موعد الحذف، ويجري الآن حذف المفاتيح المخزّنة. يمكنك إنشاء مفتاح جديد عند الانتهاء.",
   "OrganizationKeyCoverageFailed": "تعذّر تحميل الأرقام.",
   "OrganizationKeyCoverageTitle": "الملفات المُعدّة للاستعادة",

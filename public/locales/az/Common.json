@@ -1866,7 +1866,7 @@
   "orContinueWith": "və ya ilə davam edin",
   "OrderSummary": "Sifariş Xülasəsi",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Portal ehtiyat nüsxədən bərpa edildikdən sonra giriş yalnız otaq üzvlərinin yenidən hazırladığı fayllar üçün qaytarıla bilər.",
+  "OrganizationKeyBackupText": "Portal ehtiyat nüsxədən bərpa edildikdən sonra giriş yalnız bərpadan sonra əlavə edilmiş fayllar üçün qaytarıla bilər.",
   "OrganizationKeyBeingDeleted": "Silinmə tarixi çatıb. Saxlanılan açarlar silinir. Bu başa çatdıqdan sonra yeni açar yarada bilərsiniz.",
   "OrganizationKeyCoverageFailed": "Rəqəmləri yükləmək mümkün olmadı.",
   "OrganizationKeyCoverageTitle": "Bərpa üçün hazırlanmış fayllar",

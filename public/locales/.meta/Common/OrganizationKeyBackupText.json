@@ -1,20 +1,20 @@
 {
   "key_path": "OrganizationKeyBackupText",
-  "content": "After the portal is restored from a backup, access can be returned only for files that room members prepare again.",
-  "content_en_sha1_hash": "044d492b549288e238380e1e783edd73ce3d2ce6",
-  "created_at": "2026-12-22T10:17:03.530Z",
-  "updated_at": "2026-12-22T10:17:04.004Z",
+  "content": "After the portal is restored from a backup, access can be returned only for files added after the restore.",
+  "content_en_sha1_hash": "dde8b46461dacd26cb495d3dceb07d5f2fbb0597",
+  "created_at": "2026-12-22T14:16:21.208Z",
+  "updated_at": "2026-12-22T14:18:24.165Z",
   "comment": {
-    "text": "Secondary text under the fingerprint of the organization key in the portal settings, shown while the key is active. Warns administrators: after the portal is restored from a backup, access to a file of an encrypted room can be returned to a user only if a member of the room has prepared that file for recovery once more. Portal is the site of the organization; to prepare a file means to store its key for the organization, which happens when a member opens the room.",
+    "text": "Secondary text under the fingerprint of the organization key in the portal settings, shown while the key is active. Warns administrators: a backup does not hold the personal encryption keys of users, so after the portal is restored from it, an administrator can return access only to files of encrypted rooms that were added after the restore, not to older ones. Portal is the site of the organization; restore here means the restoration of the portal from the backup.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:17:04.004Z",
+    "updated_at": "2026-12-22T14:18:24.165Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/index.tsx",
-      "line_number": 81,
-      "context": "</Text>\n <Text className={styles.fingerprint} dataTestId=\"organization_key_fingerprint\">\n <FingerprintGroups fingerprint={fingerprint} />\n </Text>\n <Text fontSize=\"13px\" lineHeight=\"20px\" className={styles.secondary}>\n {t(\"Common:OrganizationKeyBackupText\")}\n </Text>\n </div>\n ) : null}\n {!fingerprint && canManage ? (\n <Button",
+      "line_number": 94,
+      "context": "<Text className={styles.fingerprint} dataTestId=\"organization_key_fingerprint\">\n <FingerprintGroups fingerprint={fingerprint} />\n </Text>\n {activeRecoveryKey ? (\n <Text fontSize=\"13px\" lineHeight=\"20px\" className={styles.secondary}>\n {t(\"Common:OrganizationKeyBackupText\")}\n </Text>\n ) : null}\n </div>\n ) : null}\n {!fingerprint && canManage ? (",
       "module": "/packages/client"
     }
   ],

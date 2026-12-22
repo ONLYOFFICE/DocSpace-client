@@ -138,7 +138,7 @@ The system SHALL show Common:OrganizationKeyWordsReminder to recovery administra
 
 ### Requirement: The tab says what a restored backup keeps
 
-The system SHALL say in the tab, while the key is active, that after the portal was restored from a backup access can be returned only for the files its members prepare again (Common:OrganizationKeyBackupText).
+The system SHALL say in the tab, while the key is active, that after the portal was restored from a backup access can be returned only for files added after the restore (Common:OrganizationKeyBackupText): personal keys are not in a backup, so no member can prepare an older file again.
 
 #### Scenario: Active key
 - **WHEN** a recovery administrator opens the tab of an active key

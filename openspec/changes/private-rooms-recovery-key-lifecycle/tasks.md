@@ -68,10 +68,10 @@ How the work is checked in this stage:
 - [x] 8.4 The acceptance on the joint stand by "Приёмка этапа" of the contract page, the backup included. Verify: the result in "Closing runs"
 - [x] 8.5 The pre-push gate without the cache: `pnpm test:pre-push:no-cache`. Verify: it is green
 - [x] 8.6 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason
+- [x] 8.7 The text about a backup says what the acceptance showed: access can be returned only for files added after the restore. Verify: locales; the screenshots of the tab in Docker
 
 ## Workflow follow-up
 
 - Archive together with the server change of the same name.
 - Stage 4b, `private-rooms-recovery-key-rotation`, is proposed after 8.4. For it, from the acceptance:
-  - Common:OrganizationKeyBackupText holds for files made after the restore alone; the wording is to say so.
   - The dialog of disabling names a date 7 days ahead, the default of the server; a server with another delay shows its own date only afterwards.

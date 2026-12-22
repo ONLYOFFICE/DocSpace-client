@@ -1866,7 +1866,7 @@
   "orContinueWith": "හෝ මෙය මගින් ඉදිරියට යන්න",
   "OrderSummary": "ඇණවුම් සාරාංශය",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "උපස්ථයකින් ද්වාරය ප්‍රතිසාධනය කළ පසු, ප්‍රවේශය ආපසු ලබා දිය හැක්කේ කාමර සාමාජිකයන් නැවත සූදානම් කරන ගොනු සඳහා පමණි.",
+  "OrganizationKeyBackupText": "උපස්ථයකින් ද්වාරය ප්‍රතිසාධනය කළ පසු, ප්‍රවේශය ආපසු ලබා දිය හැක්කේ ප්‍රතිසාධනයෙන් පසු එක් කළ ගොනු සඳහා පමණි.",
   "OrganizationKeyBeingDeleted": "මකා දැමීමේ දිනය පැමිණ ඇත. ගබඩා කර ඇති යතුරු මකා දමමින් පවතී. එය අවසන් වූ පසු ඔබට නව යතුරක් සෑදිය හැක.",
   "OrganizationKeyCoverageFailed": "සංඛ්‍යා පූරණය කිරීමට නොහැකි විය.",
   "OrganizationKeyCoverageTitle": "ප්‍රතිසාධනය සඳහා සූදානම් කළ ගොනු",

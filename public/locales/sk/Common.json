@@ -1866,7 +1866,7 @@
   "orContinueWith": "alebo pokračujte s",
   "OrderSummary": "Zhrnutie objednávky",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Po obnovení portálu zo zálohy možno vrátiť prístup iba k súborom, ktoré členovia miestností znova pripravia.",
+  "OrganizationKeyBackupText": "Po obnovení portálu zo zálohy možno vrátiť prístup iba k súborom pridaným po obnovení.",
   "OrganizationKeyBeingDeleted": "Nastal dátum odstránenia. Uložené kľúče sa odstraňujú. Po dokončení môžete vytvoriť nový kľúč.",
   "OrganizationKeyCoverageFailed": "Počty sa nepodarilo načítať.",
   "OrganizationKeyCoverageTitle": "Súbory pripravené na obnovenie",

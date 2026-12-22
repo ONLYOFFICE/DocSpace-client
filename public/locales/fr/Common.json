@@ -1867,7 +1867,7 @@
   "orContinueWith": "ou continuez avec",
   "OrderSummary": "Récapitulatif de la commande",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Après la restauration du portail à partir d'une sauvegarde, l'accès ne peut être rendu que pour les fichiers que les membres des salles préparent à nouveau.",
+  "OrganizationKeyBackupText": "Après la restauration du portail à partir d'une sauvegarde, l'accès ne peut être rendu que pour les fichiers ajoutés après la restauration.",
   "OrganizationKeyBeingDeleted": "La date de suppression est arrivée. Les clés stockées sont en cours de suppression. Vous pourrez ensuite créer une nouvelle clé.",
   "OrganizationKeyCoverageFailed": "Impossible de charger les chiffres.",
   "OrganizationKeyCoverageTitle": "Fichiers préparés pour la récupération",

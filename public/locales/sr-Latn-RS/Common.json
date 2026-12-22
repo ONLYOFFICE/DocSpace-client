@@ -1867,7 +1867,7 @@
   "orContinueWith": "ili nastavi sa",
   "OrderSummary": "Sažetak narudžbine",
   "OrganizationAI": "{{organizationName}} AI",
-  "OrganizationKeyBackupText": "Nakon vraćanja portala iz rezervne kopije, pristup se može vratiti samo za datoteke koje članovi soba ponovo pripreme.",
+  "OrganizationKeyBackupText": "Nakon vraćanja portala iz rezervne kopije, pristup se može vratiti samo za datoteke dodate posle vraćanja.",
   "OrganizationKeyBeingDeleted": "Nastupio je datum brisanja. Sačuvani ključevi se brišu. Kada se to završi, možete da kreirate novi ključ.",
   "OrganizationKeyCoverageFailed": "Nije moguće učitati brojeve.",
   "OrganizationKeyCoverageTitle": "Datoteke pripremljene za oporavak",

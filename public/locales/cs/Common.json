@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Zopakovat pozvání",
   "ReplaceKey": "Nahradit klíč",
   "ReportSaveLocation": "Zpráva bude uložena do {{sectionName}}",
+  "RequestAccessAgain": "Znovu požádat o přístup",
+  "RequestAccessAgainText": "Váš uložený klíč k tomuto souboru bude odstraněn, aby bylo možné přístup znovu udělit. Jiné vaše zařízení může soubor stále otevřít.",
   "RequestDetails": "Zde prosím popište podrobnosti svého požadavku.",
   "RequestsProcessedInMonth": "Požadavky zpracované v měsíci {{month}}",
   "RequiredField": "Povinné pole",

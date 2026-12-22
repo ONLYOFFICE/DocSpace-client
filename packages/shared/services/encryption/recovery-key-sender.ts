@@ -37,7 +37,8 @@ import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
 import { sameKeyId, type TofuKeyEntry, type TofuRecord, type TofuStore } from "./tofu-store";
 
 export class OrganizationKeyNotTrustedError extends AuthenticationError {
-  constructor() {
+  /** `keyConfirmed`: the user confirmed the key, and it does not open the entry. */
+  constructor(public readonly keyConfirmed = false) {
     super("issued by a recovery key the device does not trust");
     this.name = "OrganizationKeyNotTrustedError";
   }

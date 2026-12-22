@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "ເຊີນຊ້ຳ",
   "ReplaceKey": "ປ່ຽນລະຫັດ",
   "ReportSaveLocation": "ບົດລາຍງານຈະຖືກບັນທຶກໄວ້ໃນ {{sectionName}}",
+  "RequestAccessAgain": "ຂໍການເຂົ້າເຖິງອີກຄັ້ງ",
+  "RequestAccessAgainText": "ຄີຂອງທ່ານທີ່ເກັບໄວ້ສຳລັບໄຟລ໌ນີ້ຈະຖືກລຶບອອກ ເພື່ອໃຫ້ສາມາດມອບການເຂົ້າເຖິງໄດ້ອີກຄັ້ງ. ອຸປະກອນອື່ນຂອງທ່ານອາດຈະຍັງເປີດໄຟລ໌ໄດ້.",
   "RequestDetails": "ກະລຸນາອະທິບາຍລາຍລະອຽດການຮ້ອງຂໍຂອງທ່ານທີ່ນີ້.",
   "RequestsProcessedInMonth": "ຄຳຮ້ອງຂໍທີ່ປະມວນຜົນໃນ {{month}}",
   "RequiredField": "ຂໍ້ມູນທີ່ຈຳເປັນ",

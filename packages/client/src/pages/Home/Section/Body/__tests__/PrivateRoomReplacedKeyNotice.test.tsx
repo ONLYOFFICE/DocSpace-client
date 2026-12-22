@@ -33,16 +33,30 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  clearEncryptedFilenameCache,
+  markClosedEntryFile,
+} from "@docspace/shared/services/encryption/filename-cache";
 
 const encryption = vi.hoisted(() => ({ isUnlocked: true }));
 
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => encryption,
+}));
+
+const api = vi.hoisted(() => ({ remove: vi.fn(), error: vi.fn() }));
+vi.mock("@docspace/shared/api/files", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  deleteOwnFileEncryptionKey: api.remove,
+}));
+vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
+  toastr: { error: api.error },
 }));
 
 const { default: PrivateRoomReplacedKeyNotice } = (await import(
@@ -134,5 +148,92 @@ describe("Texts that say access cannot be restored have a wording for a portal w
     expect(notice).toHaveTextContent(
       "Common:PrivateRoomReplacedKeyBarTextWithRecoveryKey",
     );
+  });
+});
+
+describe("A user asks for access to a file again", () => {
+  const ACTION = { name: "Common:RequestAccessAgain" };
+  const files = [
+    { id: 1, title: "one.docx", encrypted: true },
+    { id: 2, title: "two.docx", encrypted: true },
+  ];
+
+  const renderFiles = ({ archived = false, hasRecoveryKey = true } = {}) =>
+    render(
+      <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
+        <Provider
+          filesStore={{ replacedKeyFilesCount: 0, files }}
+          treeFoldersStore={{ isPrivacyFolder: true, isArchiveFolderRoot: archived }}
+        >
+          <PrivateRoomReplacedKeyNotice />
+        </Provider>
+      </HasRecoveryKeyContext.Provider>,
+    );
+
+  const openDialog = async () => {
+    await userEvent.click(screen.getByRole("button", ACTION));
+    return screen.getByRole("dialog", ACTION);
+  };
+
+  const confirm = (dialog: HTMLElement) =>
+    userEvent.click(within(dialog).getByRole("button", ACTION));
+
+  beforeEach(() => {
+    encryption.isUnlocked = true;
+    clearEncryptedFilenameCache();
+    markClosedEntryFile(1);
+    api.remove.mockResolvedValue(undefined);
+  });
+
+  it("Confirmed", async () => {
+    renderFiles();
+    const dialog = await openDialog();
+    expect(dialog).toHaveTextContent("one.docx");
+    expect(dialog).toHaveTextContent("Common:RequestAccessAgainText");
+    expect(api.remove).not.toHaveBeenCalled();
+
+    await confirm(dialog);
+
+    await waitFor(() => expect(screen.queryByText("one.docx")).toBeNull());
+    expect(api.remove.mock.calls).toEqual([[1]]);
+    expect(api.error).not.toHaveBeenCalled();
+  });
+
+  it("Not confirmed", async () => {
+    renderFiles();
+    const dialog = await openDialog();
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Common:CancelButton" }),
+    );
+
+    expect(api.remove).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", ACTION)).toBeInTheDocument();
+  });
+
+  it("Personal key locked", () => {
+    encryption.isUnlocked = false;
+    renderFiles();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("Archived room", () => {
+    renderFiles({ archived: true });
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("Portal without an active recovery key", () => {
+    renderFiles({ hasRecoveryKey: false });
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("Refused", async () => {
+    const refusal = new Error("Access denied");
+    api.remove.mockRejectedValue(refusal);
+    renderFiles();
+    await confirm(await openDialog());
+
+    await waitFor(() => expect(api.error).toHaveBeenCalledWith(refusal));
+    expect(screen.getByText("one.docx")).toBeInTheDocument();
+    expect(api.remove).toHaveBeenCalledTimes(1);
   });
 });

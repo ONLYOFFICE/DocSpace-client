@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "もう一度招待する",
   "ReplaceKey": "キーを置き換える",
   "ReportSaveLocation": "レポートは {{sectionName}} に保存されます",
+  "RequestAccessAgain": "アクセスを再度リクエスト",
+  "RequestAccessAgainText": "アクセスを再度付与できるように、このファイル用に保存されているあなたのキーが削除されます。お使いの別のデバイスでは、まだこのファイルを開ける場合があります。",
   "RequestDetails": "ご要望内容をこちらにご記入ください。",
   "RequestsProcessedInMonth": "{{month}}に処理されたリクエスト",
   "RequiredField": "必須項目",

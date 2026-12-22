@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Renouveler l’invitation",
   "ReplaceKey": "Remplacer la clé",
   "ReportSaveLocation": "Le rapport sera enregistré dans {{sectionName}}",
+  "RequestAccessAgain": "Demander à nouveau l'accès",
+  "RequestAccessAgainText": "Votre clé stockée pour ce fichier sera supprimée afin que l'accès puisse être accordé à nouveau. Un autre de vos appareils peut encore ouvrir le fichier.",
   "RequestDetails": "Veuillez décrire ici les détails de votre demande.",
   "RequestsProcessedInMonth": "Requêtes traitées en {{month}}",
   "RequiredField": "Champ obligatoire",

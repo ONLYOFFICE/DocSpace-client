@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "重复邀请",
   "ReplaceKey": "替换密钥",
   "ReportSaveLocation": "报告将保存至{{sectionName}}",
+  "RequestAccessAgain": "重新请求访问权限",
+  "RequestAccessAgainText": "您为此文件存储的密钥将被移除，以便重新授予访问权限。您的其他设备可能仍可打开该文件。",
   "RequestDetails": "请在此详细描述您的需求。",
   "RequestsProcessedInMonth": "{{month}} 已处理的请求数",
   "RequiredField": "必要字段",

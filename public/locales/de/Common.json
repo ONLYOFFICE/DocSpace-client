@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Einladung wiederholen",
   "ReplaceKey": "Schlüssel ersetzen",
   "ReportSaveLocation": "Der Bericht wird unter {{sectionName}} gespeichert",
+  "RequestAccessAgain": "Zugriff erneut anfordern",
+  "RequestAccessAgainText": "Ihr gespeicherter Schlüssel für diese Datei wird entfernt, damit der Zugriff erneut gewährt werden kann. Ein anderes Ihrer Geräte kann die Datei möglicherweise noch öffnen.",
   "RequestDetails": "Bitte beschreiben Sie hier die Details Ihrer Anfrage.",
   "RequestsProcessedInMonth": "In {{month}} verarbeitete Anfragen",
   "RequiredField": "Pflichtfeld",

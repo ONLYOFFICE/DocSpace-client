@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Repetare invitaţie",
   "ReplaceKey": "Înlocuire cheie",
   "ReportSaveLocation": "Raportul va fi salvat în {{sectionName}}",
+  "RequestAccessAgain": "Solicitați din nou accesul",
+  "RequestAccessAgainText": "Cheia dvs. stocată pentru acest fișier va fi eliminată, astfel încât accesul să poată fi acordat din nou. Este posibil ca un alt dispozitiv al dvs. să poată deschide în continuare fișierul.",
   "RequestDetails": "Descrieţi detaliile solicitării dvs. aici.",
   "RequestsProcessedInMonth": "Solicitări procesate în {{month}}",
   "RequiredField": "Câmp obligatoriu",

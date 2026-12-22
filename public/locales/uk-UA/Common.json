@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Повторити запрошення",
   "ReplaceKey": "Замінити ключ",
   "ReportSaveLocation": "Звіт буде збережено у {{sectionName}}",
+  "RequestAccessAgain": "Запитати доступ знову",
+  "RequestAccessAgainText": "Ваш збережений ключ до цього файлу буде видалено, щоб доступ можна було надати знову. Можливо, інший ваш пристрій ще може відкрити файл.",
   "RequestDetails": "Опишіть деталі свого запиту тут.",
   "RequestsProcessedInMonth": "Запитів оброблено у {{month}}",
   "RequiredField": "Обов'язкове поле",

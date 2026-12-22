@@ -65,6 +65,14 @@ export type RoomMemberPublicKey = {
   publicKeyId?: string;
 };
 
+/** None of the keys known for the sender opens the user's own entry. */
+export class EntryNotOpenedError extends AuthenticationError {
+  constructor(detail = "no key known for the sender opens the entry") {
+    super(detail);
+    this.name = "EntryNotOpenedError";
+  }
+}
+
 const unreadKeyLists = new WeakSet<readonly RoomMemberPublicKey[]>();
 
 /** Marks a list of sender keys returned in place of one that could not be read. */
@@ -165,7 +173,7 @@ export async function unwrapDekForCurrentUser(params: {
         fileId,
       });
     } catch {
-      throw new OrganizationKeyNotTrustedError();
+      throw new OrganizationKeyNotTrustedError(true);
     }
     noteIssuedFile(fileId);
     return dek;
@@ -179,7 +187,7 @@ export async function unwrapDekForCurrentUser(params: {
     (k) => String(k.userId) === String(senderUserId),
   );
   if (live.length === 0 && pins.length === 0) {
-    throw new AuthenticationError(
+    throw new EntryNotOpenedError(
       `wrap claims sender ${senderUserId} but no public key was provided`,
     );
   }
@@ -269,9 +277,9 @@ export async function unwrapDekForCurrentUser(params: {
     throw new KeyReplacedError();
   }
 
-  throw lastError instanceof Error
+  throw lastError instanceof Error && !(lastError instanceof AuthenticationError)
     ? lastError
-    : new AuthenticationError("unwrap failed for all matching fileKeys");
+    : new EntryNotOpenedError();
 }
 
 /**

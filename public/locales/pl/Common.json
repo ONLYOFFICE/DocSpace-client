@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Ponów zaproszenie",
   "ReplaceKey": "Zastąp klucz",
   "ReportSaveLocation": "Raport zostanie zapisany w {{sectionName}}",
+  "RequestAccessAgain": "Poproś ponownie o dostęp",
+  "RequestAccessAgainText": "Twój zapisany klucz do tego pliku zostanie usunięty, aby można było ponownie przyznać dostęp. Inne Twoje urządzenie może nadal otwierać ten plik.",
   "RequestDetails": "Dokładnie opisz swoją prośbę tutaj.",
   "RequestsProcessedInMonth": "Zapytania przetworzone w miesiącu {{month}}",
   "RequiredField": "Pole wymagane",

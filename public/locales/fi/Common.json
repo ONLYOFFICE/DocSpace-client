@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Lähetä kutsu uudelleen",
   "ReplaceKey": "Korvaa avain",
   "ReportSaveLocation": "Raportti tallennetaan {{sectionName}}-osioon",
+  "RequestAccessAgain": "Pyydä käyttöoikeutta uudelleen",
+  "RequestAccessAgainText": "Tälle tiedostolle tallennettu avaimesi poistetaan, jotta käyttöoikeus voidaan antaa uudelleen. Jokin toinen laitteesi saattaa yhä pystyä avaamaan tiedoston.",
   "RequestDetails": "Ole hyvä ja kuvaile pyyntösi yksityiskohdat tässä.",
   "RequestsProcessedInMonth": "Pyyntöjä käsitelty kuukautena {{month}}",
   "RequiredField": "Pakollinen kenttä",

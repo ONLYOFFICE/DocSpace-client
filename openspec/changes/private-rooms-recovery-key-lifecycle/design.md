@@ -52,6 +52,12 @@ Non-goals: two keys at once, a server copy of any private half, offline work.
    `reportKeyIdOf` go; `deleteOwnFileEncryptionKey` stays for the dialog. The
    dialog sits next to the notice of a replaced key and in the shell of the SDK,
    from one shared component.
+   It is offered per file, for an entry made for a key pair the user holds: an
+   entry for a former pair already counts as missing on the server, so a
+   recovery or a member returns that file without a removal. Before the offer
+   the entry is tried with every key listed for the file, on a portal with an
+   active recovery key only; an unread list or a recovery key the user has not
+   confirmed gives no offer.
 2. **Id and origin per pinned key.** `TofuKeyEntry` gets optional `keyId` and
    `origin`, written in the transaction that writes the key. No new version of the
    store: an entry without them is read, the old extras count for the key added

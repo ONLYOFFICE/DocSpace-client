@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Ripeti l’invito",
   "ReplaceKey": "Sostituisci chiave",
   "ReportSaveLocation": "Il report verrà salvato in {{sectionName}}",
+  "RequestAccessAgain": "Richiedi di nuovo l'accesso",
+  "RequestAccessAgainText": "La tua chiave memorizzata per questo file verrà rimossa in modo che l'accesso possa essere concesso di nuovo. Un altro tuo dispositivo potrebbe ancora aprire il file.",
   "RequestDetails": "Ti preghiamo di descrivere i dettagli della richiesta qui.",
   "RequestsProcessedInMonth": "Richieste elaborate a {{month}}",
   "RequiredField": "‎Campo obbligatorio‎",

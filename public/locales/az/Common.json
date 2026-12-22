@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Dəvəti təkrarlayın",
   "ReplaceKey": "Açarı əvəz et",
   "ReportSaveLocation": "Hesabat {{sectionName}} bölməsində qeyd ediləcək",
+  "RequestAccessAgain": "Girişi yenidən istəyin",
+  "RequestAccessAgainText": "Girişin yenidən verilə bilməsi üçün bu fayl üzrə saxlanılan açarınız silinəcək. Başqa cihazınız hələ də faylı aça bilər.",
   "RequestDetails": "Lütfən, sorğunuzun təfərrüatlarını burada təsvir edin.",
   "RequestsProcessedInMonth": "{{month}} ayında emal edilmiş sorğular",
   "RequiredField": "Tələb olunan sahə",

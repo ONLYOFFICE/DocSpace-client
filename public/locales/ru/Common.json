@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Повторное приглашение",
   "ReplaceKey": "Заменить ключ",
   "ReportSaveLocation": "Отчет будет сохранен в {{sectionName}}",
+  "RequestAccessAgain": "Запросить доступ снова",
+  "RequestAccessAgainText": "Ваш сохранённый ключ к этому файлу будет удалён, чтобы доступ можно было выдать снова. Возможно, другое ваше устройство ещё может открыть файл.",
   "RequestDetails": "Пожалуйста, опишите ваш запрос детально здесь.",
   "RequestsProcessedInMonth": "Обработано запросов за {{month}}",
   "RequiredField": "Обязательное поле",

@@ -40,6 +40,7 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { useEncryption } from "@docspace/shared/context/encryption";
 import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
 
 import styles from "./PrivateRoomLockedBlock.module.scss";
 
@@ -48,21 +49,25 @@ type PrivateRoomReplacedKeyNoticeProps = {
   isPrivate: boolean;
   /** Loaded files wrapped for a key the user no longer holds. */
   count: number;
+  files?: TStore["filesStore"]["files"];
+  isArchived: boolean;
 };
 
 // Spec: private-rooms/file-operations, "A private room names the files wrapped for a key the user no longer holds"
 const PrivateRoomReplacedKeyNotice = ({
   isPrivate,
   count,
+  files = [],
+  isArchived,
 }: PrivateRoomReplacedKeyNoticeProps) => {
   const { t } = useTranslation(["Common"]);
   const hasRecoveryKey = useHasRecoveryKey();
   const titleId = useId();
   const { isUnlocked } = useEncryption();
 
-  if (!isPrivate || !isUnlocked || count === 0) return null;
+  if (!isPrivate || !isUnlocked) return null;
 
-  return (
+  const notice = count > 0 && (
     <section
       className={styles.block}
       aria-labelledby={titleId}
@@ -84,10 +89,19 @@ const PrivateRoomReplacedKeyNotice = ({
       </div>
     </section>
   );
+
+  return (
+    <>
+      {notice}
+      <RequestAccessAgain items={files} isArchived={isArchived} />
+    </>
+  );
 };
 
 export default inject(({ filesStore, treeFoldersStore }: TStore) => ({
   // A folder inside a private room is not private itself; its room is.
   isPrivate: !!treeFoldersStore.isPrivacyFolder,
   count: filesStore.replacedKeyFilesCount,
+  files: filesStore.files,
+  isArchived: treeFoldersStore.isArchiveFolderRoot,
 }))(observer(PrivateRoomReplacedKeyNotice));

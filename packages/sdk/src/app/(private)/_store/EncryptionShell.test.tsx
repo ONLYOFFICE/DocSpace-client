@@ -48,6 +48,7 @@ const frame = vi.hoisted(() => ({
   forgot: null as null | (() => void),
   pruning: vi.fn(),
   keyPair: null as unknown,
+  room: null as null | { roomId: number; isArchive: boolean },
   identity: {
     ownerId: "user-1" as string | null,
     keys: null as Array<{ publicKey: string }> | null,
@@ -93,6 +94,10 @@ vi.mock("./EncryptionIdentityStore", () => ({
   useEncryptionIdentityStore: () => frame.identity,
 }));
 
+vi.mock("./PrivateRoomFilesStore", () => ({
+  usePrivateRoomFilesStoreOptional: () => frame.room,
+}));
+
 vi.mock("@/providers/SDKConfigProvider", () => ({
   useSDKConfig: () => ({ sdkConfig: frame.src ? { src: frame.src } : null }),
 }));
@@ -109,7 +114,7 @@ vi.mock("@docspace/shared/dialogs/passphrase-modal", () => ({
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
-  toastr: { info: vi.fn(), clear: vi.fn() },
+  toastr: { info: vi.fn(), clear: vi.fn(), error: vi.fn() },
 }));
 
 vi.mock("react-i18next", () => ({
@@ -143,13 +148,99 @@ import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
 
+import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  clearEncryptedFilenameCache,
+  markClosedEntryFile,
+} from "@docspace/shared/services/encryption/filename-cache";
+
+import {
+  FilesListStore,
+  FilesListStoreContext,
+} from "@/app/(docspace)/_store/FilesListStore";
 import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
 
 import {
   EncryptionShell,
   PassphraseDialogAdapter,
   RecoveryKeyTrustEffect,
+  RequestAccessAgainEffect,
 } from "./EncryptionShell";
+
+describe("A user of the SDK asks for access to a file again", () => {
+  let root: Root;
+  let container: HTMLElement;
+
+  const button = (label: string, within: ParentNode = document) =>
+    Array.from(within.querySelectorAll("button")).filter((b) =>
+      b.textContent?.includes(label),
+    );
+  const click = (target: HTMLElement) =>
+    act(async () => {
+      target.click();
+    });
+
+  const renderRoom = (isArchive = false) => {
+    frame.room = { roomId: 7, isArchive };
+    const list = new FilesListStore();
+    list.setItems([{ id: 1, title: "one.docx", encrypted: true }] as never);
+    act(() =>
+      root.render(
+        <HasRecoveryKeyContext.Provider value>
+          <FilesListStoreContext.Provider value={list}>
+            <RequestAccessAgainEffect />
+          </FilesListStoreContext.Provider>
+        </HasRecoveryKeyContext.Provider>,
+      ),
+    );
+  };
+
+  const openDialog = async () => {
+    await click(button("Common:RequestAccessAgain", container)[0]);
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    expect(dialog?.textContent).toContain("Common:RequestAccessAgainText");
+    return dialog!;
+  };
+
+  beforeEach(() => {
+    vi.mocked(deleteOwnFileEncryptionKey).mockClear();
+    clearEncryptedFilenameCache();
+    markClosedEntryFile(1);
+    container = document.body.appendChild(document.createElement("div"));
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    clearEncryptedFilenameCache();
+    frame.room = null;
+  });
+
+  it("Confirmed in the SDK", async () => {
+    renderRoom();
+    const dialog = await openDialog();
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
+
+    await click(button("Common:RequestAccessAgain", dialog)[0]);
+
+    expect(vi.mocked(deleteOwnFileEncryptionKey).mock.calls).toEqual([[1]]);
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("Not confirmed in the SDK", async () => {
+    renderRoom();
+    await click(button("Common:CancelButton", await openDialog())[0]);
+
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
+    expect(container.textContent).toContain("one.docx");
+  });
+
+  it("Archived room", () => {
+    renderRoom(true);
+    expect(container.innerHTML).toBe("");
+  });
+});
 
 describe("EncryptionShell passphrase dialog", () => {
   let root: Root | null = null;

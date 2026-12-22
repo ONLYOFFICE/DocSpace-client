@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Atkārtoti uzaicināt",
   "ReplaceKey": "Aizstāt atslēgu",
   "ReportSaveLocation": "Atskaite tiks saglabāta {{sectionName}}",
+  "RequestAccessAgain": "Pieprasīt piekļuvi vēlreiz",
+  "RequestAccessAgainText": "Jūsu saglabātā atslēga šim failam tiks noņemta, lai piekļuvi varētu piešķirt vēlreiz. Iespējams, cita jūsu ierīce joprojām var atvērt failu.",
   "RequestDetails": "Lūdzu, aprakstiet sīkāku informāciju par savu pieprasījumu šeit.",
   "RequestsProcessedInMonth": "{{month}} apstrādātie pieprasījumi",
   "RequiredField": "Obligāts lauks",

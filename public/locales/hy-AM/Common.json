@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Կրկնել հրավերը",
   "ReplaceKey": "Փոխարինել բանալին",
   "ReportSaveLocation": "Հաշվետվությունը կպահվի {{sectionName}}-ում",
+  "RequestAccessAgain": "Կրկին հայցել մուտք",
+  "RequestAccessAgainText": "Այս ֆայլի համար պահված ձեր բանալին կհեռացվի, որպեսզի մուտքը հնարավոր լինի կրկին տրամադրել։ Ձեր մեկ այլ սարք դեռ կարող է բացել ֆայլը։",
   "RequestDetails": "Խնդրում ենք նկարագրել ձեր հարցման մանրամասները այստեղ:",
   "RequestsProcessedInMonth": "{{month}}-ին մշակված հարցումներ",
   "RequiredField": "Պարտադիր դաշտ",

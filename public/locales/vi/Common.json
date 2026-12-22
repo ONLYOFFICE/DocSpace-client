@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Lặp lại lời mời",
   "ReplaceKey": "Thay khóa",
   "ReportSaveLocation": "Báo cáo sẽ được lưu vào {{sectionName}}",
+  "RequestAccessAgain": "Yêu cầu quyền truy cập lại",
+  "RequestAccessAgainText": "Khóa đã lưu của bạn cho tệp này sẽ bị xóa để có thể cấp lại quyền truy cập. Một thiết bị khác của bạn có thể vẫn mở được tệp.",
   "RequestDetails": "Xin vui lòng mô tả chi tiết yêu cầu của bạn tại đây.",
   "RequestsProcessedInMonth": "Số yêu cầu đã xử lý trong {{month}}",
   "RequiredField": "Trường bắt buộc",

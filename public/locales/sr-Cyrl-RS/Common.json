@@ -2207,6 +2207,8 @@
   "RepeatInvitation": "Понови позивницу",
   "ReplaceKey": "Замени кључ",
   "ReportSaveLocation": "Извештај ће бити сачуван у {{sectionName}}",
+  "RequestAccessAgain": "Поново затражи приступ",
+  "RequestAccessAgainText": "Ваш сачувани кључ за ову датотеку биће уклоњен како би приступ могао поново да се додели. Неки други ваш уређај можда још увек може да отвори датотеку.",
   "RequestDetails": "Молимо опишите детаље вашег захтева овде.",
   "RequestsProcessedInMonth": "Захтеви обрађени у {{month}}",
   "RequiredField": "Обавезно поље",

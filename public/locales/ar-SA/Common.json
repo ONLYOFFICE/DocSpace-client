@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "تكرار الدعوة",
   "ReplaceKey": "استبدال المفتاح",
   "ReportSaveLocation": "سيتم حفظ التقرير في {{sectionName}}",
+  "RequestAccessAgain": "طلب الوصول مرة أخرى",
+  "RequestAccessAgainText": "ستتم إزالة مفتاحك المخزّن لهذا الملف حتى يمكن منح الوصول مرة أخرى. قد يظل بإمكان جهاز آخر لديك فتح الملف.",
   "RequestDetails": "يرجى وصف تفاصيل طلبك هنا.",
   "RequestsProcessedInMonth": "الطلبات المعالجة في {{month}}",
   "RequiredField": "الحقل مطلوب",

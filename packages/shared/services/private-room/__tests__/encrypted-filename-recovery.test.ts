@@ -43,9 +43,12 @@ import {
   getCachedEncryptedFilename,
   rememberEncryptedFilename,
   clearEncryptedFilenameCache,
+  isClosedEntryFile,
   isReplacedKeyFile,
 } from "../../encryption/filename-cache";
 import { KeyReplacedError } from "../../encryption/errors";
+import { EntryNotOpenedError } from "../../encryption/room-file-access";
+import { OrganizationKeyNotTrustedError } from "../../encryption/recovery-key-sender";
 import { reportPotentialGhostState } from "../../encryption/ghost-state-notifier";
 import type { IdentityKeyPair } from "../../encryption/types";
 
@@ -68,11 +71,16 @@ vi.mock("../../../api/files", () => ({
 }));
 vi.mock("../../../api/privacy", () => ({
   getRoomEncryptionKeys: vi.fn(),
+  getFilePublicKeys: vi.fn(),
+}));
+const portal = vi.hoisted(() => ({ hasRecoveryKey: false }));
+vi.mock("../../../context/recovery-key", () => ({
+  hasActiveRecoveryKey: () => portal.hasRecoveryKey,
 }));
 
 import { wipeDek } from "../../encryption/file-keys";
 import { getFileEncryptionAccess } from "../../../api/files";
-import { getRoomEncryptionKeys } from "../../../api/privacy";
+import { getFilePublicKeys, getRoomEncryptionKeys } from "../../../api/privacy";
 import { unwrapDekForCurrentUser } from "../../encryption/room-file-access";
 import {
   decryptFileNameRaw,
@@ -289,6 +297,80 @@ describe("encryptedFilenameRecovery", () => {
       clearEncryptedFilenameCache();
 
       expect(isReplacedKeyFile(1)).toBe(false);
+    });
+  });
+
+  describe("A user asks for access to a file again: which files it is offered for", () => {
+    const recover = () =>
+      recoverEncryptedFilenames(makeCandidates([1]), "u1", identity, ROOM_ID);
+
+    beforeEach(() => {
+      portal.hasRecoveryKey = true;
+      vi.stubGlobal("fetch", vi.fn(async () => okHeaderBytes()));
+      happyMocks();
+      vi.mocked(getFilePublicKeys).mockResolvedValue([]);
+      vi.mocked(unwrapDekForCurrentUser).mockRejectedValue(new EntryNotOpenedError());
+    });
+    afterEach(() => {
+      portal.hasRecoveryKey = false;
+    });
+
+    it("the own entry opens with no key known for its sender", async () => {
+      await recover();
+
+      expect(isClosedEntryFile(1)).toBe(true);
+      expect(isReplacedKeyFile(1)).toBe(false);
+    });
+
+    it("the own entry issued with the confirmed recovery key does not open", async () => {
+      vi.mocked(unwrapDekForCurrentUser).mockRejectedValue(
+        new OrganizationKeyNotTrustedError(true),
+      );
+      await recover();
+
+      expect(isClosedEntryFile(1)).toBe(true);
+    });
+
+    it("not for a recovery key the user has not confirmed", async () => {
+      vi.mocked(unwrapDekForCurrentUser).mockRejectedValue(
+        new OrganizationKeyNotTrustedError(),
+      );
+      await recover();
+
+      expect(isClosedEntryFile(1)).toBe(false);
+    });
+
+    it("not when a key listed for the file opens the entry", async () => {
+      vi.mocked(unwrapDekForCurrentUser)
+        .mockRejectedValueOnce(new EntryNotOpenedError())
+        .mockResolvedValueOnce(new Uint8Array(32));
+      await recover();
+
+      expect(isClosedEntryFile(1)).toBe(false);
+      expect(getCachedEncryptedFilename(1)).toBe("real-name.docx");
+    });
+
+    it("not while the keys listed for the file could not be read", async () => {
+      vi.mocked(getFilePublicKeys).mockRejectedValue(new Error("network"));
+      await recover();
+
+      expect(isClosedEntryFile(1)).toBe(false);
+    });
+
+    it("a portal without a recovery key sends no further request", async () => {
+      portal.hasRecoveryKey = false;
+      await recover();
+
+      expect(getFilePublicKeys).not.toHaveBeenCalled();
+      expect(getRoomEncryptionKeys).toHaveBeenCalledTimes(1);
+      expect(isClosedEntryFile(1)).toBe(false);
+    });
+
+    it("Personal key locked: the marks go with the names", async () => {
+      await recover();
+      clearEncryptedFilenameCache();
+
+      expect(isClosedEntryFile(1)).toBe(false);
     });
   });
 

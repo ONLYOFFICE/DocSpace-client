@@ -111,10 +111,31 @@ export function isReplacedKeyFile(fileId: number | string): boolean {
   return replacedKeyFiles.has(String(fileId));
 }
 
+// Files whose own entry is for a key the user holds and does not open. Kept as
+// the marks above are.
+// Spec: private-rooms/key-management, "A user asks for access to a file again"
+const closedEntryFiles = new Set<string>();
+
+export function markClosedEntryFile(fileId: number | string): void {
+  const id = String(fileId);
+  if (!fileId || closedEntryFiles.has(id)) return;
+  closedEntryFiles.add(id);
+  notify(id);
+}
+
+export function isClosedEntryFile(fileId: number | string): boolean {
+  return closedEntryFiles.has(String(fileId));
+}
+
+export function forgetClosedEntryFile(fileId: number | string): void {
+  if (closedEntryFiles.delete(String(fileId))) notify(fileId);
+}
+
 /** Drops the marks and keeps the names, so that the marked files are read again. */
 export function forgetReplacedKeyFiles(): void {
-  if (replacedKeyFiles.size === 0) return;
+  if (replacedKeyFiles.size + closedEntryFiles.size === 0) return;
   replacedKeyFiles.clear();
+  closedEntryFiles.clear();
   notify("");
 }
 
@@ -184,6 +205,7 @@ export function forgetEncryptedFilename(fileId: number | string): void {
  */
 export function clearEncryptedFilenameCache(): void {
   replacedKeyFiles.clear();
+  closedEntryFiles.clear();
   const s = safeStorage();
   if (!s) {
     notify("");

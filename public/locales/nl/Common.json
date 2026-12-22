@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Uitnodiging herhalen",
   "ReplaceKey": "Sleutel vervangen",
   "ReportSaveLocation": "Het rapport wordt opgeslagen in {{sectionName}}",
+  "RequestAccessAgain": "Opnieuw toegang vragen",
+  "RequestAccessAgainText": "Uw opgeslagen sleutel voor dit bestand wordt verwijderd, zodat opnieuw toegang kan worden gegeven. Een ander apparaat van u kan het bestand mogelijk nog openen.",
   "RequestDetails": "Beschrijf hier de details van uw aanvraag.",
   "RequestsProcessedInMonth": "Verzoeken verwerkt in {{month}}",
   "RequiredField": "Verplicht veld",

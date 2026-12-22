@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Përsëriteni ftesën",
   "ReplaceKey": "Zëvendëso çelësin",
   "ReportSaveLocation": "Raporti do të ruhet në {{sectionName}}",
+  "RequestAccessAgain": "Kërko sërish akses",
+  "RequestAccessAgainText": "Çelësi juaj i ruajtur për këtë skedar do të hiqet, në mënyrë që aksesi të mund të jepet sërish. Një pajisje tjetër e juaja mund ta hapë ende skedarin.",
   "RequestDetails": "Ju lutem përshkruani detajet e kërkesës suaj këtu.",
   "RequestsProcessedInMonth": "Kërkesa të përpunuara në {{month}}",
   "RequiredField": "Fusha e kërkuar",

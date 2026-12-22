@@ -37,22 +37,28 @@ import { getFileEncryptionAccess } from "../../api/files";
 import { wipeDek } from "../encryption/file-keys";
 import {
   getCachedEncryptedFilename,
+  isClosedEntryFile,
   isReplacedKeyFile,
+  markClosedEntryFile,
   markReplacedKeyFile,
   rememberEncryptedFilename,
 } from "../encryption/filename-cache";
 import {
+  EntryNotOpenedError,
+  isKeyListRead,
   unwrapDekForCurrentUser,
   type RoomMemberPublicKey,
 } from "../encryption/room-file-access";
+import { hasActiveRecoveryKey } from "../../context/recovery-key";
 import { KeyReplacedError } from "../encryption/errors";
+import { OrganizationKeyNotTrustedError } from "../encryption/recovery-key-sender";
 import { reportPotentialGhostState } from "../encryption/ghost-state-notifier";
 import {
   decryptFileNameRaw,
   parseDSE3Header,
 } from "../encryption/streaming-encryption";
 import type { IdentityKeyPair } from "../encryption/types";
-import { loadRoomMemberKeysSafe } from "./room-member-keys";
+import { loadFileSenderKeysSafe, loadRoomMemberKeysSafe } from "./room-member-keys";
 
 export type RecoveryCandidate = {
   id: number;
@@ -88,7 +94,11 @@ function recoverOne(
   identity: IdentityKeyPair,
   roomMemberKeys: RoomMemberPublicKey[],
 ): Promise<void> {
-  if (getCachedEncryptedFilename(file.id) || isReplacedKeyFile(file.id)) {
+  if (
+    getCachedEncryptedFilename(file.id) ||
+    isReplacedKeyFile(file.id) ||
+    isClosedEntryFile(file.id)
+  ) {
     return Promise.resolve();
   }
 
@@ -124,14 +134,37 @@ async function recoverOneUncached(
   try {
     const info = await getFileEncryptionAccess(file.id);
     if (!info?.fileKeys || info.fileKeys.length === 0) return;
-    dek = await unwrapDekForCurrentUser({
-      fileKeys: info.fileKeys,
-      roomMemberKeys,
-      userKeys: info.userKeys,
-      currentUserId: userId,
-      currentIdentity: identity,
-      fileId: file.id,
-    });
+    const { fileKeys, userKeys } = info;
+    const unwrap = (senderKeys: RoomMemberPublicKey[]) =>
+      unwrapDekForCurrentUser({
+        fileKeys,
+        roomMemberKeys: senderKeys,
+        userKeys,
+        currentUserId: userId,
+        currentIdentity: identity,
+        fileId: file.id,
+      });
+    // The keys of a room do not name everybody who holds an entry of the file.
+    let sendersRead = false;
+    dek = await unwrap(roomMemberKeys)
+      .catch(async (error) => {
+        if (!(error instanceof EntryNotOpenedError) || !hasActiveRecoveryKey()) {
+          throw error;
+        }
+        const senders = await loadFileSenderKeysSafe(file.id);
+        sendersRead = isKeyListRead(senders);
+        return unwrap([...senders, ...roomMemberKeys]);
+      })
+      .catch((error) => {
+        // Spec: private-rooms/key-management, "A user asks for access to a file again"
+        if (
+          (error instanceof EntryNotOpenedError && sendersRead) ||
+          (error instanceof OrganizationKeyNotTrustedError && error.keyConfirmed)
+        ) {
+          markClosedEntryFile(file.id);
+        }
+        throw error;
+      });
     const name = await decryptFileNameRaw(
       header.encryptedName,
       dek,

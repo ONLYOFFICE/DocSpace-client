@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Daveti tekrarla",
   "ReplaceKey": "Anahtarı değiştir",
   "ReportSaveLocation": "Rapor {{sectionName}} bölümüne kaydedilecektir",
+  "RequestAccessAgain": "Yeniden erişim iste",
+  "RequestAccessAgainText": "Erişimin yeniden verilebilmesi için bu dosyaya ait saklanan anahtarınız kaldırılacak. Başka bir cihazınız dosyayı hâlâ açabilir.",
   "RequestDetails": "Lütfen talebinizin detaylarını burada açıklayın.",
   "RequestsProcessedInMonth": "{{month}} ayında işlenen istekler",
   "RequiredField": "Gerekli alan",

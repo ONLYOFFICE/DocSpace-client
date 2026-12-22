@@ -2317,6 +2317,8 @@
   "RepeatInvitation": "Repeat invitation",
   "ReplaceKey": "Replace key",
   "ReportSaveLocation": "The report will be saved to {{sectionName}}",
+  "RequestAccessAgain": "Request access again",
+  "RequestAccessAgainText": "Your stored key for this file will be removed so that access can be given again. Another device of yours may still open the file.",
   "RequestDetails": "Please describe your request details here.",
   "RequestsProcessedInMonth": "Requests processed in {{month}}",
   "RequiredField": "Required field",

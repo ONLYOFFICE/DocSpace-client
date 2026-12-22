@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "Ponovi povabilo",
   "ReplaceKey": "Zamenjaj ključ",
   "ReportSaveLocation": "Poročilo bo shranjeno v {{sectionName}}",
+  "RequestAccessAgain": "Znova zahtevaj dostop",
+  "RequestAccessAgainText": "Vaš shranjeni ključ za to datoteko bo odstranjen, da bo dostop mogoče znova dodeliti. Druga vaša naprava morda še vedno lahko odpre datoteko.",
   "RequestDetails": "Tukaj opiši podrobnosti svoje zahteve.",
   "RequestsProcessedInMonth": "Obdelane zahteve v {{month}}",
   "RequiredField": "Obvezno polje",

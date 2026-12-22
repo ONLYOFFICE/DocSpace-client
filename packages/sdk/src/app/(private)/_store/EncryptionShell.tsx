@@ -45,12 +45,15 @@ import {
 import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
+import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
 import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
 
+import { useFilesListStore } from "@/app/(docspace)/_store/FilesListStore";
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
 
 import { useEncryptionIdentityStore } from "./EncryptionIdentityStore";
+import { usePrivateRoomFilesStoreOptional } from "./PrivateRoomFilesStore";
 import { useKeysManagementLink } from "../_hooks/useKeysManagementLink";
 import GhostStateToastEffect from "../_components/private-shell/GhostStateToastEffect";
 import DeviceSetupHintEffect from "../_components/private-shell/DeviceSetupHintEffect";
@@ -102,6 +105,14 @@ export const RecoveryKeyTrustEffect = observer(() => {
   return null;
 });
 
+// Spec: private-rooms/sdk-surface, "A user of the SDK asks for access to a file again"
+export const RequestAccessAgainEffect = observer(() => {
+  const { items } = useFilesListStore();
+  const filesStore = usePrivateRoomFilesStoreOptional();
+  if (!filesStore?.roomId) return null;
+  return <RequestAccessAgain items={items} isArchived={filesStore.isArchive} />;
+});
+
 type EncryptionShellProps = { children: React.ReactNode };
 
 const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
@@ -136,6 +147,7 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
         <PostUnlockGateResetEffect />
         <RecoveryKeyTrustEffect />
         <DisclosureBanner />
+        <RequestAccessAgainEffect />
         {children}
       </EncryptionProvider>
     </HasRecoveryKeyProvider>

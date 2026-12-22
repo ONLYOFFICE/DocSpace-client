@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "ආරාධනය නැවතත්",
   "ReplaceKey": "යතුර ප්‍රතිස්ථාපනය කරන්න",
   "ReportSaveLocation": "වාර්තාව {{sectionName}} වෙත සුරකිනු ලැබේ",
+  "RequestAccessAgain": "නැවත ප්‍රවේශය ඉල්ලන්න",
+  "RequestAccessAgainText": "නැවත ප්‍රවේශය ලබා දිය හැකි වන පරිදි මෙම ගොනුව සඳහා ගබඩා කර ඇති ඔබේ යතුර ඉවත් කරනු ලැබේ. ඔබේ වෙනත් උපාංගයකට තවමත් ගොනුව විවෘත කළ හැකි විය හැක.",
   "RequestDetails": "ඔබගේ ඉල්ලීම මෙහි විස්තර කරන්න.",
   "RequestsProcessedInMonth": "{{month}} හි සැකසූ ඉල්ලීම්",
   "RequiredField": "අනිවාර්ය ක්ෂේත්‍රයකි",

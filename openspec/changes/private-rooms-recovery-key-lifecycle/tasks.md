@@ -45,7 +45,7 @@ How the work is checked in this stage:
 
 - [x] 5.1 The outcomes of a recovery, one room failing, files that cannot be returned named before the words. Verify: `UT recovery-key-restore.test.ts`, `RestoreAccessDialog.test.tsx`, one test per outcome; locales
 - [x] 5.2 The own row of the accounts list, and the marks of closed files dropped afterwards (decision 14). Verify: the test of the menu in the store
-- [ ] 5.3 The action to request access again, in the client and in the SDK (decision 1). Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`, the test of the SDK shell; locales. Red: no request without the confirmation
+- [x] 5.3 The action to request access again, in the client and in the SDK (decision 1). Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`, the test of the SDK shell; locales. Red: no request without the confirmation
 - [ ] 5.4 E2E: `private-room-recovery-restore.spec.ts` with own access and with a request for access; the SDK file. Verify: Docker; then ask for the push
 
 ## 6. Coverage and rooms (BLOCKED until the server's log entry for its groups 5 and 7)

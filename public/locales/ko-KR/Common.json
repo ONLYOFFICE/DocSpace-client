@@ -2206,6 +2206,8 @@
   "RepeatInvitation": "초대 반복",
   "ReplaceKey": "키 교체",
   "ReportSaveLocation": "보고서가 {{sectionName}}(으)로 저장됩니다",
+  "RequestAccessAgain": "액세스 다시 요청",
+  "RequestAccessAgainText": "액세스 권한을 다시 부여할 수 있도록 이 파일에 대해 저장된 사용자의 키가 제거됩니다. 사용자의 다른 기기에서는 아직 파일을 열 수 있을지도 모릅니다.",
   "RequestDetails": "여기에 요청 세부 사항을 기재하세요.",
   "RequestsProcessedInMonth": "{{month}}에 처리된 요청",
   "RequiredField": "필수 항목입니다",

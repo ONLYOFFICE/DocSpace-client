@@ -49,6 +49,7 @@ vi.mock("../file-keys", async (io) => {
 import { generateIdentityKeyPair } from "../identity";
 import { generateDEK } from "../file-keys";
 import {
+  EntryNotOpenedError,
   unwrapDekForCurrentUser,
   wrapDekForRecipients,
   type RoomMemberPublicKey,
@@ -933,7 +934,7 @@ describe("An own entry that does not open stays until the user decides", () => {
   it("Author with a new key, reader on a new device", async () => {
     const refusal = await read(OWN_KEY_ID).catch((error) => error);
 
-    expect(refusal).toBeInstanceOf(AuthenticationError);
+    expect(refusal).toBeInstanceOf(EntryNotOpenedError);
     expect(refusal).not.toBeInstanceOf(KeyReplacedError);
   });
 

@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { hasActiveRecoveryKey } from "../../context/recovery-key";
 import {
   getRecoveryFiles,
   getRecoveryRooms,
@@ -133,6 +134,8 @@ async function restoreRoom(params: {
       let returned = 0;
       if (items.length > 0) {
         if (!session.isOpen) return;
+        // Spec: private-rooms/encryption-core, "Trust in the recovery key ends with its conditions"
+        if (!hasActiveRecoveryKey()) throw new Error("The recovery key is not active");
         const written = await setRecoveryAccess(userId, room.roomId, items);
         const accepted = written.filter(
           (item) => !item.error || item.error.statusCode === 409,

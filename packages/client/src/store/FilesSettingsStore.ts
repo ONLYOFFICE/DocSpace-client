@@ -101,6 +101,8 @@ const isPublicKey = (base64: string) => {
   }
 };
 
+type ReadRecoveryKey = { id: string; publicKey: string; fingerprint: string };
+
 class FilesSettingsStore {
   thirdPartyStore: ThirdPartyStore;
 
@@ -255,11 +257,10 @@ class FilesSettingsStore {
    * null otherwise. Active is no statement of trust.
    * Spec: encryption-core, "The recovery key of the portal is read from the files settings"
    */
-  activeRecoveryKey: {
-    id: string;
-    publicKey: string;
-    fingerprint: string;
-  } | null = null;
+  activeRecoveryKey: ReadRecoveryKey | null = null;
+
+  /** The same for a disabled key: shown in the tab and used to open issued files, never written for. */
+  disabledRecoveryKey: ReadRecoveryKey | null = null;
 
   defaultShareLinkInternal = false;
 
@@ -463,43 +464,43 @@ class FilesSettingsStore {
 
   setRecoveryKey = (key: TRecoveryKey | undefined) => {
     this.recoveryKey = key;
-    if (key?.state !== "active" || !isPublicKey(key.publicKey)) {
-      this.activeRecoveryKey = null;
-      return;
-    }
-    // The same key read again stays active throughout; another one is active
-    // only once its fingerprint is ready, and the former one no longer is.
+    const hold = (read: ReadRecoveryKey | null) => {
+      this.activeRecoveryKey = key?.state === "active" ? read : null;
+      this.disabledRecoveryKey = key?.state === "disabled" ? read : null;
+    };
+    // The same key read again stays held throughout, in either state; another
+    // one is held only once its fingerprint is ready, and the former one no longer is.
     // Spec: encryption-core, "A replaced recovery key stops being active at once"
-    const held = this.activeRecoveryKey;
+    const held = this.activeRecoveryKey ?? this.disabledRecoveryKey;
     if (
+      key &&
       held?.id.toLowerCase() === key.id.toLowerCase() &&
       held.publicKey === key.publicKey
     ) {
+      hold(held);
       return;
     }
-    this.activeRecoveryKey = null;
+    hold(null);
+    if (!key || !this.isRecoveryKeyPending) return;
 
     getPublicKeyFingerprint(key.publicKey)
       .then((fingerprint) => {
         runInAction(() => {
           if (this.recoveryKey !== key) return;
-          this.activeRecoveryKey = {
-            id: key.id,
-            publicKey: key.publicKey,
-            fingerprint,
-          };
+          hold({ id: key.id, publicKey: key.publicKey, fingerprint });
         });
       })
       .catch(() => {});
   };
 
-  /** An active key whose fingerprint is not ready yet. */
+  /** An active or a disabled key whose fingerprint is not ready yet. */
   get isRecoveryKeyPending() {
     const key = this.recoveryKey;
     return (
-      key?.state === "active" &&
+      (key?.state === "active" || key?.state === "disabled") &&
       isPublicKey(key.publicKey) &&
-      !this.activeRecoveryKey
+      !this.activeRecoveryKey &&
+      !this.disabledRecoveryKey
     );
   }
 

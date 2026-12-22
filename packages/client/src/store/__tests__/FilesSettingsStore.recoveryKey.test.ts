@@ -170,6 +170,47 @@ describe("The recovery key of the portal is read from the files settings", () =>
 
     expect(store.recoveryKey).toEqual(disabling);
     expect(store.activeRecoveryKey).toBeNull();
+    expect(store.disabledRecoveryKey).toBeNull();
+    expect(store.isRecoveryKeyPending).toBe(false);
+  });
+
+  it("Disabled key", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith({ ...KEY, state: "disabled" }));
+    expect(store.isRecoveryKeyPending).toBe(true);
+
+    const fingerprint = await getPublicKeyFingerprint(KEY.publicKey);
+    await vi.waitFor(() =>
+      expect(store.disabledRecoveryKey).toEqual({ id: KEY.id, publicKey: KEY.publicKey, fingerprint }),
+    );
+    expect(store.activeRecoveryKey).toBeNull();
+    expect(store.isRecoveryKeyPending).toBe(false);
+  });
+
+  it("Key disabled and enabled while the page is open", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    await vi.waitFor(() => expect(store.activeRecoveryKey?.id).toBe(KEY.id));
+    const held = store.activeRecoveryKey;
+
+    store.setFilesSettings(settingsWith({ ...KEY, state: "disabled" }));
+    expect(store.activeRecoveryKey).toBeNull();
+    expect(store.disabledRecoveryKey).toEqual(held);
+
+    store.setFilesSettings(settingsWith({ ...KEY }));
+    expect(store.activeRecoveryKey).toEqual(held);
+    expect(store.disabledRecoveryKey).toBeNull();
+  });
+
+  it("Key deleted", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith({ ...KEY, state: "disabled" }));
+    await vi.waitFor(() => expect(store.disabledRecoveryKey?.id).toBe(KEY.id));
+
+    store.setFilesSettings(settingsWith());
+
+    expect(store.recoveryKey).toBeUndefined();
+    expect(store.disabledRecoveryKey).toBeNull();
   });
 
   it("Malformed public key", async () => {

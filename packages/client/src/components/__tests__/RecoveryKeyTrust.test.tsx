@@ -468,7 +468,7 @@ describe("The pass over existing files starts from the trust of the client", () 
     );
   };
   const progress = vi.fn();
-  const trust = (key = KEY, privateSection = false) => (
+  const trust = (key: typeof KEY | null = KEY, privateSection = false) => (
     <RecoveryKeyTrust
       activeRecoveryKey={key}
       userId={USER_ID}
@@ -500,6 +500,21 @@ describe("The pass over existing files starts from the trust of the client", () 
     view.rerender(trust());
 
     await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(2));
+  });
+
+  // Spec: private-rooms/encryption-core, "Trust in the recovery key ends with its conditions"
+  it("Key enabled again", async () => {
+    await recorded("allowed");
+    const view = render(trust());
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+
+    view.rerender(trust(null));
+    await waitFor(() => expect(getTrustState().outcome).toBe("none"));
+    expect(pass.run).toHaveBeenCalledTimes(1);
+    view.rerender(trust());
+
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(2));
+    expect(screen.queryAllByRole("dialog")).toHaveLength(0);
   });
 
   it("starts when the user allows", async () => {

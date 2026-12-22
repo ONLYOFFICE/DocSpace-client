@@ -233,7 +233,7 @@ export const RecoveryKeyTrust = ({
   };
 
   // The pass over existing files: once per unlock and key, when the user
-  // allows, and again for a changed key the user trusted.
+  // allows, and again for a changed key the user trusted or a key enabled again.
   // Spec: private-rooms/encryption-core, "The client shows a pass that writes as an operation"
   const passFor = useRef<string | null>(null);
   const passKeyId =
@@ -244,7 +244,11 @@ export const RecoveryKeyTrust = ({
       ? state.key?.id
       : undefined;
   useEffect(() => {
-    if (!isUnlocked) passFor.current = null;
+    // The trust state follows the settings a render later: without a key nothing starts.
+    if (!isUnlocked || !hasRecoveryKey) {
+      passFor.current = null;
+      return;
+    }
     if (!passKeyId || !userId || passFor.current === passKeyId) return;
     passFor.current = passKeyId;
     const operation = OPERATIONS_NAME.roomReencryption;
@@ -271,7 +275,7 @@ export const RecoveryKeyTrust = ({
           });
         }
       });
-  }, [isUnlocked, passKeyId, userId, setSecondaryProgressBarData]);
+  }, [isUnlocked, hasRecoveryKey, passKeyId, userId, setSecondaryProgressBarData]);
 
   const fingerprintOf = (key: SeenRecoveryKey | null) =>
     key && key.id === activeRecoveryKey?.id && key.publicKey === activeRecoveryKey.publicKey

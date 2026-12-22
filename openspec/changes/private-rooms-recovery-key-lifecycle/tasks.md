@@ -29,7 +29,7 @@ How the work is checked in this stage:
 
 ## 3. A disabled key
 
-- [ ] 3.1 The disabled key in `FilesSettingsStore`, and every writer stops (decision 8). Verify: the store tests, `UT recovery-key-coverage.test.ts`. Red: an upload and the pass while the key is disabled
+- [x] 3.1 The disabled key in `FilesSettingsStore`, and every writer stops (decision 8). Verify: the store tests, `UT recovery-key-coverage.test.ts`. Red: an upload and the pass while the key is disabled
 - [ ] 3.2 Issued files open while the key is disabled and after it was deleted, by the pin alone (decision 9). Verify: `UT room-file-access-tofu.test.ts`. Red: a device without the pin
 - [ ] 3.3 The block of the tab with its states, and who sees the tab. Verify: `UT organizationKeyTab.test.tsx`, a new test of the block for each role; locales
 - [ ] 3.4 The dialogs to disable, to enable and to delete at once, with the password and the refusals. Verify: a new test per dialog; locales

@@ -106,6 +106,11 @@ vi.mock("../../../api/privacy", () => ({
   },
 }));
 
+const page = vi.hoisted(() => ({ hasActiveKey: true }));
+vi.mock("../../../context/recovery-key", () => ({
+  hasActiveRecoveryKey: () => page.hasActiveKey,
+}));
+
 import { restoreUserAccess } from "../recovery-key-restore";
 
 // The 0x7f entry of trezor/python-mnemonic vectors.json; design.md of stage 1, decision 3, records its public key.
@@ -170,6 +175,7 @@ beforeEach(async () => {
   server.headersFailIn = null;
   server.refusedRoom = null;
   server.gone = false;
+  page.hasActiveKey = true;
   deks.clear();
 });
 
@@ -381,6 +387,29 @@ describe("Access is returned to a user from the organization's entries", () => {
 
     expect(progress.at(-1)).toBe(1);
     expect(server.requests.slice(-2)).toEqual(["files 2 0", "keys"]);
+  });
+
+  // Spec: private-rooms/encryption-core, "Trust in the recovery key ends with its conditions"
+  it("Key disabled during the pass: a recovery", async () => {
+    await addFiles(1, [1]);
+    await addFiles(2, [500]);
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+
+    const rooms = await restoreUserAccess({
+      session,
+      userId: USER_ID,
+      userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+      onProgress: () => {
+        if (server.stored.size === 1) page.hasActiveKey = false;
+      },
+    });
+    session.close();
+
+    expect(rooms.map((room) => [room.returned, room.unfinished])).toEqual([
+      [1, false],
+      [0, true],
+    ]);
+    expect(server.requests.filter((request) => request.startsWith("access"))).toEqual(["access 1 1"]);
   });
 
   it("Nothing kept in the browser", async () => {

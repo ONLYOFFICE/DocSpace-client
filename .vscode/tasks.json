@@ -213,8 +213,62 @@
       }
     },
     {
-      "label": "Backend | run CE + Meet & Chat (Aspire)",
+      "label": "Backend | run Standalone + Meet & Chat (Aspire)",
       "command": "cd ${workspaceFolder}/../server/common/ASC.AppHost ; dotnet run --launch-profile frontend-dev",
+      "options": {
+        "env": {
+          "APP_EDITION": "developer",
+          "APP_EDITOR_TEST": "true",
+          "APP_EDITOR_VERSION": "10.0.5.14",
+          "SKIP_CLIENT": "true",
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false",
+          "MEET": "true",
+          "CHAT": "true"
+        }
+      },
+      "type": "shell",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "close": false
+      }
+    },
+    {
+      "label": "Backend | run Standalone + Meet & Chat - full (Aspire)",
+      "command": "cd ${workspaceFolder}/../server/common/ASC.AppHost ; dotnet run --launch-profile development",
+      "options": {
+        "env": {
+          "APP_EDITION": "developer",
+          "APP_EDITOR_TEST": "true",
+          "APP_EDITOR_VERSION": "10.0.5.14",
+          "SKIP_CLIENT": "true",
+          "STORYBOOK": "false",
+          "APPHOST_HTTPS": "false",
+          "MEET": "true",
+          "CHAT": "true"
+        }
+      },
+      "type": "shell",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "close": false
+      }
+    },
+    {
+      "label": "Backend | run SAAS + Meet & Chat (Aspire)",
+      "command": "cd ${workspaceFolder}/../server/common/ASC.AppHost ; dotnet run --launch-profile frontend-dev --APP_HOSTING_STANDALONE false",
       "options": {
         "env": {
           "SKIP_CLIENT": "true",
@@ -237,15 +291,18 @@
       }
     },
     {
-      "label": "Backend | run CE + Meet & Chat - full (Aspire)",
-      "command": "cd ${workspaceFolder}/../server/common/ASC.AppHost ; dotnet run --launch-profile development",
+      "label": "Backend | run SAAS + Meet & Chat - full (Aspire)",
+      "command": "cd ${workspaceFolder}/../server/common/ASC.AppHost ; dotnet run --launch-profile development --APP_HOSTING_STANDALONE false",
       "options": {
         "env": {
+          "APP_EDITOR_TEST": "true",
+          "APP_EDITOR_VERSION": "10.0.5.14",
           "SKIP_CLIENT": "true",
           "STORYBOOK": "false",
           "APPHOST_HTTPS": "false",
           "MEET": "true",
-          "CHAT": "true"
+          "CHAT": "true",
+          "APP_EDITION": "developer"
         }
       },
       "type": "shell",

@@ -301,3 +301,78 @@ describe("Carrying over deletes nothing and writes nothing for a user", () => {
     }
   });
 });
+
+describe("Carrying over goes on from what the server still lists", () => {
+  it("Interrupted run", async () => {
+    server.page = 1;
+    server.rooms = [
+      { roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12)] },
+      { roomId: 2, title: "Two", files: [await fileOf(21)] },
+    ];
+    const session = await openRecoverySession(FORMER_WORDS, FORMER_KEY);
+    server.afterStore = () => session.close();
+
+    expect(await run({ session })).toEqual({ ...clean, carried: 1, unchecked: 0, stopped: true });
+    expect(privacy.getRecoveryKeyRoomWraps).toHaveBeenCalledTimes(1);
+    expect(localStorage).toHaveLength(0);
+    expect(sessionStorage).toHaveLength(0);
+
+    server.afterStore = null;
+    vi.mocked(privacy.getRecoveryKeyFileHeaders).mockClear();
+    expect(await run()).toEqual({ ...clean, carried: 2, unchecked: 0 });
+    expect(
+      vi.mocked(privacy.getRecoveryKeyFileHeaders).mock.calls.flatMap(([, fileIds]) => fileIds),
+    ).toEqual([12, 21]);
+  });
+
+  it("Member and administrator at the same time", async () => {
+    server.rooms = [{ roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12), await fileOf(13)] }];
+    const [first, second] = server.rooms[0].files;
+    // One is covered between the list and the headers, the other before the store.
+    const headers = vi.mocked(privacy.getRecoveryKeyFileHeaders).getMockImplementation()!;
+    vi.mocked(privacy.getRecoveryKeyFileHeaders).mockImplementationOnce((...args) => {
+      first.current = "member";
+      return headers(...args);
+    });
+    server.beforeStore = () => {
+      second.current = "member";
+    };
+
+    expect(await run()).toEqual({ ...clean, carried: 3, unchecked: 0 });
+    expect([first.current, second.current]).toEqual(["member", "member"]);
+    expect(allFiles().every((file) => file.former)).toBe(true);
+  });
+
+  it("Two administrators", async () => {
+    server.page = 1;
+    server.rooms = [
+      { roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12)] },
+      { roomId: 2, title: "Two", files: [await fileOf(21)] },
+    ];
+
+    const results = await Promise.all([run(), run({ userId: AUTHOR_ID })]);
+
+    for (const result of results) expect(result).toMatchObject(clean);
+    expect(coveredIds()).toEqual([11, 12, 21]);
+  });
+
+  it("Another key during the run", async () => {
+    server.page = 1;
+    server.rooms = [
+      { roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12)] },
+      { roomId: 2, title: "Two", files: [await fileOf(21)] },
+    ];
+    server.afterStore = () => {
+      server.currentId = "66666666-6666-4666-8666-666666666666";
+    };
+    const stale = vi.fn();
+    const off = onRecoveryKeySettingsStale(stale);
+
+    expect(await run()).toEqual({ ...clean, carried: 1, unchecked: 0, keyChanged: true });
+
+    expect(privacy.setRecoveryKeyRoomWraps).toHaveBeenCalledTimes(2);
+    expect(coveredIds()).toEqual([11]);
+    expect(stale).toHaveBeenCalledTimes(1);
+    off();
+  });
+});

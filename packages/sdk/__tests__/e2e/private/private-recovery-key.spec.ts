@@ -119,11 +119,15 @@ type TPortal = {
  * A portal with an active recovery key and two private rooms of the user,
  * each holding a file Alice encrypted for herself and the user. With
  * `allowedInClient` the user's record already says existing files are allowed.
+ * With `formerSenderKey` the files come from a key of Alice nobody lists.
  */
 const servePortal = async (
   mockBoth: TMockBoth,
   port: string,
-  { allowedInClient = false }: { allowedInClient?: boolean } = {},
+  {
+    allowedInClient = false,
+    formerSenderKey = false,
+  }: { allowedInClient?: boolean; formerSenderKey?: boolean } = {},
 ): Promise<TPortal> => {
   const recoveryPair = await generateIdentityKeyPair();
   const recoveryKey = {
@@ -149,7 +153,7 @@ const servePortal = async (
       encrypted: true,
       fileKeys: await wrapDekForRecipients({
         dek,
-        senderIdentity: alice,
+        senderIdentity: formerSenderKey ? await generateIdentityKeyPair() : alice,
         senderUserId: ALICE_ID,
         recipients: [
           aliceKey,
@@ -302,6 +306,46 @@ test.describe("(private) — the recovery key of the organization", () => {
       .toEqual([1]);
     // Existing files wait for the user's decision in the client.
     expect(entriesFor(portal.room, FILE_ID, portal.recoveryKey.id)).toBe(0);
+  });
+
+  test("A user of the SDK asks for access to a file again", async ({
+    page,
+    baseUrl,
+    port,
+    mockBoth,
+  }) => {
+    const portal = await servePortal(mockBoth, port, { formerSenderKey: true });
+    const removals = () =>
+      portal.room
+        .getRequests()
+        .filter((request) => request.method === "DELETE")
+        .map((request) => request.url);
+    await page.goto(`${baseUrl}${PRIVATE_LIST}/${ROOM_ID}${OPT_IN}`);
+    await uploadOne(page);
+
+    const action = page
+      .getByTestId("request_access_again")
+      .getByRole("button", { name: "Request access again" });
+    const dialog = page.getByRole("dialog", { name: "Request access again" });
+
+    await expect(action).toBeVisible({ timeout: 20000 });
+    // The panel of the uploads covers the list.
+    const uploads = page
+      .getByRole("dialog")
+      .filter({ has: page.getByRole("heading", { name: "Uploading" }) });
+    await expect(uploads).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(uploads).toHaveCount(0);
+    await action.click();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(removals()).toEqual([]);
+
+    await action.click();
+    await dialog.getByRole("button", { name: "Request access again" }).click();
+    await expect(action).toHaveCount(0);
+    expect(removals()).toEqual([`/${API_PREFIX}/files/${FILE_ID}/access/own`]);
+    expect(entriesFor(portal.room, FILE_ID, FIXTURE_USER_ID)).toBe(0);
   });
 
   test("The open room only, after the decision in the client", async ({

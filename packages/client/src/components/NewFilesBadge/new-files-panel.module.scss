@@ -159,6 +159,10 @@
     padding-inline-start: 32px;
   }
 
+  &.isStatic {
+    cursor: default;
+  }
+
   :global(.info-container) {
     max-width: calc(100% - 32px);
     height: 100%;
@@ -171,13 +175,14 @@
     flex-direction: row;
     align-items: center;
 
-    cursor: pointer;
+    cursor: inherit;
 
+    padding: 0;
     padding-inline-end: 8px;
 
-    &:hover {
-      background-color: var(--new-files-panel-file-item-border-color);
-    }
+    background: none;
+    color: inherit;
+    font-family: inherit;
 
     :global(.file-icon) {
       min-width: 32px;
@@ -186,6 +191,14 @@
     :global(.file-exst) {
       color: var(--new-files-panel-file-item-file-exst-color);
     }
+  }
+
+  &.withoutIcon :global(.info-container) {
+    padding-inline-start: 8px;
+  }
+
+  &:not(.isStatic) :global(.info-container):hover {
+    background-color: var(--new-files-panel-file-item-border-color);
   }
 
   :global(.open-location-button) {
@@ -198,7 +211,8 @@
     }
   }
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     :global(.open-location-button) {
       display: block;
     }

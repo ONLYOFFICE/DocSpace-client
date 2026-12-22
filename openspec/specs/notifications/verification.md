@@ -41,7 +41,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **New files badge** | | |
 | Today, Yesterday and the date of an older day | `nfb/__tests__/NewFilesPanelItemDate.test.tsx:50` | UNIT-CONFIRMED |
 | Form rooms left to the Forms panel | `nfb/__tests__/NewFilesPanel.sections.test.tsx:126, 132` | UNIT-CONFIRMED |
-| Count capped at 999+; open and mark read; Mark read and Enter; Esc | `nfb/index.tsx:400`; `nfb/sub-components/NewFilesPanel.tsx:152-258`; `nfb/sub-components/NewFilesPanelItemFile.tsx:82-114` | CODE-ONLY |
+| Count capped at 999+; open and mark read; Mark read and Enter; Esc | `nfb/index.tsx:400`; `nfb/sub-components/PanelFrame.tsx:70-104`; `nfb/sub-components/NewFilesPanel.tsx:141-162`; `nfb/sub-components/NewFilesPanelItemFile.tsx:77-112` | CODE-ONLY |
 | New items on the server | `server`, "New items of a room", "New items across all rooms" | SERVER-SPEC |
 | **SMTP settings** | | |
 | Required fields, Save waits for a change, Default settings disabled at the defaults | `smtp/sub-components/ButtonContainer.js:83-100, 228-244` | CODE-ONLY |

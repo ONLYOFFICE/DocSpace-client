@@ -36,23 +36,13 @@
 import React from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
-import classNames from "classnames";
 
 import api from "@docspace/shared/api";
 import type { TNewFiles } from "@docspace/shared/api/rooms/types";
-import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
-import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
 import type { Nullable } from "@docspace/shared/types";
-import { isDesktop, isMobile } from "@docspace/shared/utils";
-import { ButtonKeys, RoomsType } from "@docspace/shared/enums";
+import { RoomsType } from "@docspace/shared/enums";
 
-import { Backdrop } from "@onlyoffice/apps-ui-kit/components/backdrop";
 import type {
   NewFilesPanelInjectStore,
   NewFilesPanelProps,
@@ -60,8 +50,7 @@ import type {
 
 import { NewFilesPanelLoader } from "./NewFilesPanelLoader";
 import { NewFilesPanelItem } from "./NewFilesPanelItem";
-
-import styles from "../new-files-panel.module.scss";
+import { PanelFrame } from "./PanelFrame";
 
 const MIN_LOADER_TIMER = 500;
 
@@ -239,38 +228,6 @@ export const NewFilesPanelComponent = ({
     setIsLoading,
   ]);
 
-  React.useEffect(() => {
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === ButtonKeys.esc) {
-        return onClose();
-      }
-
-      if (e.key === ButtonKeys.enter) {
-        return markAsReadAction();
-      }
-    };
-
-    window.addEventListener("keyup", onKeyUp);
-
-    return () => {
-      window.removeEventListener("keyup", onKeyUp);
-    };
-  }, [markAsReadAction, onClose]);
-
-  const isMobileDevice = !isDesktop();
-
-  const markAsReadButton = (
-    <Button
-      className="mark-as-read-button"
-      scale
-      label={t("Common:MarkRead")}
-      size={isMobileDevice ? ButtonSize.normal : ButtonSize.small}
-      onClick={markAsReadAction}
-      isLoading={isMarkAsReadRunning}
-      testId="mark_as_read_button"
-    />
-  );
-
   const content = isLoading ? (
     <NewFilesPanelLoader isRooms={isRooms} />
   ) : (
@@ -290,49 +247,19 @@ export const NewFilesPanelComponent = ({
     })
   );
 
-  const panelStyle = {
-    height: `${position.maxHeight}px`,
-    maxHeight: `${position.maxHeight}px`,
-    top: `${position.top}px`,
-    left: `${position.left}px`,
-  };
-
-  const panel = (
-    <>
-      <div
-        className={classNames(styles.panel, "new-files-panel")}
-        style={panelStyle}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Scrollbar autoFocus>{content}</Scrollbar>
-        {markAsReadButton}
-      </div>
-      {!isMobile() ? (
-        <Backdrop visible withoutBackground onClick={onClose} />
-      ) : null}
-    </>
-  );
-
-  const mobilePanel = (
-    <ModalDialog
-      visible
-      isCloseable
+  return (
+    <PanelFrame
+      position={position}
       onClose={onClose}
-      displayType={ModalDialogType.aside}
-      withFooterBorder
-      withBodyScroll
+      title={
+        isRooms ? t("NewInRooms") : isRoom ? t("NewInRoom") : t("NewInFolder")
+      }
+      onMarkAsRead={markAsReadAction}
+      isMarkAsReadRunning={isMarkAsReadRunning}
     >
-      <ModalDialog.Header>
-        {isRooms ? t("NewInRooms") : isRoom ? t("NewInRoom") : t("NewInFolder")}
-      </ModalDialog.Header>
-      <ModalDialog.Body>{content}</ModalDialog.Body>
-      <ModalDialog.Footer>{markAsReadButton}</ModalDialog.Footer>
-    </ModalDialog>
+      {content}
+    </PanelFrame>
   );
-
-  const portal = <Portal element={panel} />;
-
-  return isMobile() ? mobilePanel : portal;
 };
 
 export const NewFilesPanel = inject(

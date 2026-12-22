@@ -33,6 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { ReactNode } from "react";
+
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TNewFilesItem, TRoom } from "@docspace/shared/api/rooms/types";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
@@ -77,14 +79,25 @@ export type NewFilesPanelInjectStore = {
   selectedFolderStore: SelectedFolderStore;
 };
 
-export type NewFilesPanelProps = {
+export type OpenedPanelProps = {
   position: TPanelPosition;
+  onClose: VoidFunction;
+};
+
+export type PanelFrameProps = OpenedPanelProps & {
+  title: string;
+  children: ReactNode;
+
+  onMarkAsRead?: () => void;
+  isMarkAsReadRunning?: boolean;
+  isMarkAsReadDisabled?: boolean;
+};
+
+export type NewFilesPanelProps = OpenedPanelProps & {
   folderId: string | number;
   folderIds?: (string | number)[];
 
   isRoom?: boolean;
-
-  onClose: VoidFunction;
 
   culture?: string;
   markAsRead?: MarkAsRead;

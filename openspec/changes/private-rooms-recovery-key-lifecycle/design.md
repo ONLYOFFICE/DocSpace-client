@@ -228,3 +228,15 @@ task 1.2 as the server assumed:
   (before the stage) and from `3cdf8f0204f`: the bundles differ only in the
   comments that name the source paths.
 - 2026-12-22, `pnpm test:pre-push:no-cache` at `6551621e2f8`: green in 212 s.
+- 2026-12-22, task 8.3: the client of `release/v4.1.0` at `58803e89d22`
+  against the server at `4eef30462e` on the joint stand (`localhost:8092`,
+  self-hosted). The server session drove the browser; the requests and the
+  screenshots it saved were read here.
+  - Portal without a key: a room was created, two files uploaded, two members
+    invited, a link with a password made, the owner changed and the former
+    one left. Every write was answered 200 or 201.
+  - Portal with a disabled key: the same steps in a new room, with the same
+    answers. The key had no entry in any write.
+  - In both runs the client sent no request naming the recovery key. The only
+    refusals were reads of the room, 403, in the second the former owner left
+    it.

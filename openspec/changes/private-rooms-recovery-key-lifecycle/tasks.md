@@ -19,7 +19,7 @@ How the work is checked in this stage:
 - [x] 1.4 Id and origin per pinned key (decision 2). Verify: `UT room-file-access-tofu.test.ts`, the tests of the pin store, the composition test of the library for the Document Server. Red: a wrap that names another pinned key; pins made before this change
 - [x] 1.5 The record that does not open, and an answer that belongs to a key (decisions 3 and 4). Verify: `UT recovery-key-trust.test.ts` with the new scenarios of three requirements. Red: the key changed while the dialog is open; the record kept
 - [x] 1.6 The comparison before a recovery and a hand-out writes (decisions 5 and 6), with the two counters in the dialog. Verify: `UT recovery-key-restore.test.ts`, `RestoreAccessDialog.test.tsx`; locales. Red: an entry with the key of another file
-- [ ] 1.7 E2E of the group: `private-room-recovery-restore.spec.ts`, `private-room-recovery-key.spec.ts`, and `private-recovery-key.spec.ts` of the SDK. Verify: the three in Docker; then ask for the push
+- [x] 1.7 E2E of the group: `private-room-recovery-restore.spec.ts`, `private-room-recovery-key.spec.ts`, and `private-recovery-key.spec.ts` of the SDK. Verify: the three in Docker; then ask for the push
 
 ## 2. Server contract (BLOCKED until the shapes are on the server branch)
 

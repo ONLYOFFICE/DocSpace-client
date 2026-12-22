@@ -98,7 +98,11 @@ export const OrganizationKeyCarryOver = ({
 
   const showWordsError = (error: unknown) => {
     if (error instanceof RecoverySessionKeyMismatchError)
-      setWordsError(t("Common:RestoreAccessWrongWords"));
+      setWordsError(
+        step === "former"
+          ? t("Common:OrganizationKeyCarryOverWrongFormerWords")
+          : t("Common:RestoreAccessWrongWords"),
+      );
     else if (error instanceof InvalidRecoverySecretError)
       setWordsError(t("Common:InvalidRecoveryPhrase"));
     else return false;

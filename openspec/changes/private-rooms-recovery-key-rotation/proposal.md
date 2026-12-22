@@ -78,6 +78,8 @@ None.
 - `private-rooms/server-contract`: the routes under `privacyroom/recoveryKey` and
   `getFilesSettings`.
 - `private-rooms/sdk-surface`: issued files in the private pages of the SDK.
+- `private-rooms/editor-integration`: the page of the editor for a file issued with a
+  former key (`Common:EncryptedFileIssuedClosedHint`).
 
 ## Breaks current behaviour
 

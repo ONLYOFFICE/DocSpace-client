@@ -64,6 +64,7 @@ const env = vi.hoisted(() => {
         | "unlock-cancelled"
         | "no-access"
         | "key-replaced"
+        | "issued-closed"
         | "no-key"
         | "load-failed"
         | "error"
@@ -572,6 +573,12 @@ describe("Editor", () => {
         "key-replaced",
         "Common:EncryptedFileCannotOpenHeader",
         "Common:EncryptedFileKeyReplacedHint",
+      ],
+      [
+        "Issued with a former key the device does not accept",
+        "issued-closed",
+        "Common:EncryptedFileCannotOpenHeader",
+        "Common:EncryptedFileIssuedClosedHint",
       ],
       [
         "No key",

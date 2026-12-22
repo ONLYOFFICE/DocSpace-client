@@ -1,13 +1,13 @@
 {
   "key_path": "OrganizationKeyIssuedClosedText",
-  "content": "These files are closed until you return access again.",
-  "content_en_sha1_hash": "1f4972e7be44c0b7ad88283d5b6da480423ca91d",
-  "created_at": "2026-12-22T20:35:24.515Z",
-  "updated_at": "2026-12-22T20:36:09.118Z",
+  "content": "Some of these files may be closed. Return access again so that they open.",
+  "content_en_sha1_hash": "b3ced667defc63e69bf18d9f3c2230552e027d51",
+  "created_at": "2026-12-22T22:52:35.362Z",
+  "updated_at": "2026-12-22T22:53:13.035Z",
   "comment": {
-    "text": "Text under the heading of the list when somebody else may know the 24 words of a former key: the users cannot open these files until an administrator returns access again.",
+    "text": "Text above the list of people in the tab of the organization key, in place of OrganizationKeyIssuedText, when others may know the words of one of the former keys. The list does not say which former key a file rests on, so only some of the files may be closed. 'Closed' means that the file cannot be opened; 'return access' is the action RestoreAccess beside each person.",
     "is_auto": true,
-    "updated_at": "2026-12-22T20:36:09.118Z",
+    "updated_at": "2026-12-22T22:53:13.035Z",
     "model": "claude-opus-5-6"
   },
   "usage": [

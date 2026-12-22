@@ -188,12 +188,12 @@ describe("Files are carried over from the tab", () => {
     vi.mocked(openRecoverySession).mockRejectedValueOnce(new RecoverySessionKeyMismatchError());
     renderDialog();
     submitWords();
-    expect(await screen.findByText("Common:RestoreAccessWrongWords")).toBeInTheDocument();
+    expect(await screen.findByText("Common:OrganizationKeyCarryOverWrongFormerWords")).toBeInTheDocument();
     expect(screen.getByText("Common:OrganizationKeyCarryOverFormerWords")).toBeInTheDocument();
     expect(carryOverFiles).not.toHaveBeenCalled();
 
     await toCurrentWords();
-    expect(screen.queryByText("Common:RestoreAccessWrongWords")).toBeNull();
+    expect(screen.queryByText("Common:OrganizationKeyCarryOverWrongFormerWords")).toBeNull();
     vi.mocked(carryOverFiles).mockRejectedValueOnce(new RecoverySessionKeyMismatchError());
     submitWords();
     expect(await screen.findByText("Common:RestoreAccessWrongWords")).toBeInTheDocument();

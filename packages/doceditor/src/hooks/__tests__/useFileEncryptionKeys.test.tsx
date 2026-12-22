@@ -131,6 +131,7 @@ vi.mock("@/components/EncryptionProviderWrapper", () => ({
 import { getFileEncryptionAccess } from "@docspace/shared/api/files";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
+import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
 
 import useFileEncryptionKeys, {
   type TUseFileEncryptionKeys,
@@ -408,6 +409,24 @@ describe("useFileEncryptionKeys", () => {
     expect(vi.mocked(unwrapDekForCurrentUser).mock.calls[0][0].userKeys).toBe(
       userKeys,
     );
+  });
+
+  it("Issued with a former key the device does not accept", async () => {
+    vi.mocked(unwrapDekForCurrentUser).mockRejectedValueOnce(
+      new OrganizationKeyNotTrustedError(true),
+    );
+    render(config([{ userId: USER_ID }]));
+
+    expect(await settledAt("issued-closed")).toBe("issued-closed");
+  });
+
+  it("Issued with the current key that is not confirmed", async () => {
+    vi.mocked(unwrapDekForCurrentUser).mockRejectedValueOnce(
+      new OrganizationKeyNotTrustedError(),
+    );
+    render(config([{ userId: USER_ID }]));
+
+    expect(await settledAt("error")).toBe("error");
   });
 
   it("Key imported again", async () => {

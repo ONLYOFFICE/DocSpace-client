@@ -251,7 +251,7 @@ The system SHALL open with the action Common:OrganizationKeyCarryOver a dialog t
 
 #### Scenario: Words of another key
 - **WHEN** a phrase belongs to another key than the one it is asked for
-- **THEN** Common:RestoreAccessWrongWords is shown at that step and no entry is requested
+- **THEN** Common:OrganizationKeyCarryOverWrongFormerWords is shown at the step of the former words, Common:RestoreAccessWrongWords at that of the current ones, and no entry is requested
 
 #### Scenario: Stopped
 - **WHEN** the administrator stops the run or closes the dialog
@@ -297,7 +297,7 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 
 #### Scenario: After a change with known words
 - **WHEN** the words of the former key may be known to others
-- **THEN** Common:OrganizationKeyIssuedClosedText says that these files are closed until they are returned again
+- **THEN** Common:OrganizationKeyIssuedClosedText says for the whole list that some of these files may be closed and that returned access opens them, since the list names no key for a file
 
 #### Scenario: Recovery of one of them
 - **WHEN** a recovery of a listed user ended

@@ -94,6 +94,7 @@ type TKeyFlowText =
   | "Common:EncryptedFileNoAccessYet"
   | "Common:EncryptedFileCannotOpenHeader"
   | "Common:EncryptedFileKeyReplacedHint"
+  | "Common:EncryptedFileIssuedClosedHint"
   | "Common:EncryptionKeyMissingHeader"
   | "Common:EncryptionKeyMissingHint"
   | "Common:EncryptionKeysLoadFailedHeader"
@@ -122,6 +123,10 @@ const KEY_FLOW_ENDS: Partial<Record<TFileEncryptionStatus, TKeyFlowEnd>> = {
   "key-replaced": {
     header: "Common:EncryptedFileCannotOpenHeader",
     hint: "Common:EncryptedFileKeyReplacedHint",
+  },
+  "issued-closed": {
+    header: "Common:EncryptedFileCannotOpenHeader",
+    hint: "Common:EncryptedFileIssuedClosedHint",
   },
   "no-key": {
     header: "Common:EncryptionKeyMissingHeader",
@@ -617,6 +622,8 @@ const EditorBody = ({
         return t("Common:EncryptedFileCannotOpenHeader");
       case "Common:EncryptedFileKeyReplacedHint":
         return t("Common:EncryptedFileKeyReplacedHint");
+      case "Common:EncryptedFileIssuedClosedHint":
+        return t("Common:EncryptedFileIssuedClosedHint");
       case "Common:EncryptionKeyMissingHeader":
         return t("Common:EncryptionKeyMissingHeader");
       case "Common:EncryptionKeyMissingHint":

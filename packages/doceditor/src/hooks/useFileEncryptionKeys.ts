@@ -44,6 +44,7 @@ import { validatePublicRoomKey } from "@docspace/shared/api/rooms";
 import { useEncryptionOptional } from "@docspace/shared/context/encryption";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
+import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
 import { wipeDek } from "@docspace/shared/services/encryption/file-keys";
 import { EDITOR_CONTRACT_VERSION } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
@@ -76,9 +77,10 @@ export type TEditorEncryptionKeys = NonNullable<
 >;
 
 /**
- * Where the key flow of an encrypted file stands. The last six are its ends
+ * Where the key flow of an encrypted file stands. The last seven are its ends
  * without a key: the unlock dialog was dismissed, the file holds no wrap for
- * the user, its wrap names a key the user no longer holds, the user holds no
+ * the user, its wrap names a key the user no longer holds, its wrap was issued
+ * with a former organization key this device does not accept, the user holds no
  * key, a request failed, or anything else.
  * Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready"
  */
@@ -90,6 +92,7 @@ export type TFileEncryptionStatus =
   | "unlock-cancelled"
   | "no-access"
   | "key-replaced"
+  | "issued-closed"
   | "no-key"
   | "load-failed"
   | "error"
@@ -411,6 +414,10 @@ const useFileEncryptionKeys = (
       } catch (error) {
         if (error instanceof KeyReplacedError) {
           if (!cancelled) setState({ status: "key-replaced" });
+          return;
+        }
+        if (error instanceof OrganizationKeyNotTrustedError && error.entryClosed) {
+          if (!cancelled) setState({ status: "issued-closed" });
           return;
         }
         console.error("[ENCRYPTION] editor key acquisition failed:", error);

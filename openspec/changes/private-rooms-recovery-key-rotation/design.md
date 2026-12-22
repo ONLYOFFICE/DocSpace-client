@@ -236,6 +236,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyChangeOwnerDeletes | Only the owner can delete the stored keys of the former key. |
 | OrganizationKeyCarryOver | Carry files over |
 | OrganizationKeyCarryOverFormerWords | Enter the 24 words of the former key. |
+| OrganizationKeyCarryOverWrongFormerWords | These are not the words of the former key. |
 | OrganizationKeyCarryOverNewWords | Enter the 24 words of the new key. They are only compared with the key of this portal. |
 | OrganizationKeyCarryOverLost | If the former words are lost, members have to open the portal and trust the new key: their browsers prepare the files again. Archived rooms have to be restored first. |
 | OrganizationKeyCarryOverProgress | Rooms done: {{done}} of {{total}} |
@@ -247,8 +248,9 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyFormerDeleteUnchecked | The files prepared with the new key have not been checked since the change. |
 | OrganizationKeyIssuedTitle | Returned files that rest on a former key |
 | OrganizationKeyIssuedText | These files open on the devices where the user trusted the former key. Return access again so that they open on new devices too. |
-| OrganizationKeyIssuedClosedText | These files are closed until you return access again. |
+| OrganizationKeyIssuedClosedText | Some of these files may be closed. Return access again so that they open. |
 | OrganizationKeyIssuedFiles | Files: {{count}} |
+| EncryptedFileIssuedClosedHint | Ask an administrator of your organization to return your access to it. |
 | RestoreAccessFormerKey | Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first. |
 | RecoveryKeyCreatedOn | Created on {{date}} |
 | OrganizationKeyRoomAssignOwnerFormerKey | {{userName}} does not yet hold the keys of every file of this room. Some of its files are prepared with the former key only: carry the files over first, then hand over the keys. |
@@ -258,7 +260,9 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCoverOthers (changed) | The files of these rooms are prepared when one of their members opens the portal. |
 
 The list of the people names no key for a file, so `OrganizationKeyIssuedClosedText`
-stands for the whole list as soon as the words of one former key may be known.
+stands for the whole list as soon as the words of one former key may be known, and says
+"some" and "may": files issued with a key without the mark still open.
+`EncryptedFileIssuedClosedHint` stands in the editor under `EncryptedFileCannotOpenHeader`.
 
 `OrganizationKeyReplaceRefused` is removed. Bad and not checked files use the texts of
 the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,

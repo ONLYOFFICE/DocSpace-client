@@ -215,6 +215,7 @@ const enterWords = async (page: Page, words: string) => {
   await wordsDialog(page).locator("#recoveryPhraseInput").fill(words);
   await wordsDialog(page).getByRole("button", { name: "Continue" }).click();
 };
+const WRONG_FORMER_WORDS = "These are not the words of the former key.";
 const WRONG_WORDS = "These words do not belong to the organization key of this portal.";
 const runDialog = (page: Page) => page.getByTestId("organization_key_carry_dialog");
 const result = (page: Page) => runDialog(page).getByTestId("organization_key_carry_result");
@@ -249,7 +250,7 @@ test.describe("Organization key: files carried over from the former key", () => 
       mask: [page.getByTestId("recovery_key_created_on"), page.getByTestId("organization_key_change_text")],
     });
     await enterWords(page, NEW_WORDS);
-    await expect(wordsDialog(page)).toContainText(WRONG_WORDS);
+    await expect(wordsDialog(page)).toContainText(WRONG_FORMER_WORDS);
     await enterWords(page, FORMER_WORDS);
     await expect(wordsDialog(page)).toContainText("Enter the 24 words of the new key.");
     await enterWords(page, FORMER_WORDS);

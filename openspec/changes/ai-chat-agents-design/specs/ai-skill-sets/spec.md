@@ -209,11 +209,11 @@ Save SHALL rewrite the file in place with the new description and instructions a
 - **THEN** its message is shown and the dialog stays open with the user's text
 
 ### Requirement: Fixing a file a skill set refused
-When a copy or a move of files only into a skill set fails and one of its Markdown files has a frontmatter the Files service refuses (none at the start of the file, not YAML, a name or a description it does not take), the operation's own error SHALL still be shown, and a warning (`Common:SkillFileFixOffer`) SHALL name the first such file and offer to fix it. Nothing SHALL be offered for a batch with a folder, for another room, or when the files cannot be read.
+When a copy or a move of files only into a skill set fails and one of its Markdown files has a frontmatter the Files service refuses (none at the start of the file, not YAML, a name or a description it does not take), the operation's error toast SHALL carry, under its message, a link (`Common:FixInSkillEditor`) that fixes the first such file. No second toast SHALL be shown. Nothing SHALL be offered for a batch with a folder, for another room, or when the files cannot be read.
 
 #### Scenario: Description with a colon
 - **WHEN** the user copies "PDF review.md", whose description reads `Use when asked: review a PDF` without quotes, into a skill set and the copy is refused
-- **THEN** the operation's error is shown and a warning offers to fix "PDF review.md"
+- **THEN** one toast shows the operation's error with the link "Fix in the skill editor" for "PDF review.md"
 
 #### Scenario: Batch with a folder
 - **WHEN** a copy of a folder and a Markdown file into a skill set is refused

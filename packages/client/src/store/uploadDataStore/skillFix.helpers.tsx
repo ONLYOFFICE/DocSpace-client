@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Trans } from "react-i18next";
+import type { ReactNode } from "react";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
 import { getFileInfo, getFolderInfo } from "@docspace/shared/api/files";
@@ -51,62 +51,68 @@ import type DialogsStore from "../DialogsStore";
 /** The most files of one copy or move read to find the one to fix. */
 const MAX_FILES_CHECKED = 20;
 
+/** How long the failed operation waits for the files to be read before it reports its error alone. */
+const CHECK_TIMEOUT = 5000;
+
+const findSkillFix = async (
+  dialogsStore: Pick<DialogsStore, "setFixSkillFile">,
+  destFolderId: number | string,
+  fileIds: number[],
+): Promise<ReactNode> => {
+  const folder = await getFolderInfo(destFolderId, true);
+  if (folder.roomType !== RoomsType.InstructionsRoom) return null;
+
+  for (const id of fileIds.slice(0, MAX_FILES_CHECKED)) {
+    const file = await getFileInfo(id, undefined, true);
+    if (!file.title.toLowerCase().endsWith(SKILL_EXTENSION)) continue;
+    const text = await readSkillText(file);
+    if (!findSkillFileProblem(text)) continue;
+
+    return (
+      <Link
+        tag="a"
+        isHovered
+        color="accent"
+        dataTestId="skill_file_fix_link"
+        onClick={() => {
+          toastr.clear();
+          dialogsStore.setFixSkillFile(file, destFolderId);
+        }}
+      >
+        {i18n.t("Common:FixInSkillEditor")}
+      </Link>
+    );
+  }
+  return null;
+};
+
 /**
- * After a copy or a move into a skill set failed: when a Markdown file of
+ * For a copy or a move into a skill set that failed: when a Markdown file of
  * it has a frontmatter the Files service refuses (none at all, not YAML, a
- * name or a description it does not take), a toast offers to fix that file
- * in the skill dialog, which then creates the skill in the set. The error
- * of the operation itself is shown as before; anything that cannot be read
- * here leaves it at that.
+ * name or a description it does not take), the link the operation's error
+ * toast shows under its message. It opens the skill dialog on that file,
+ * which then creates the skill in the set. Null when there is nothing to
+ * fix, or when the files cannot be read in time: the error is then shown
+ * alone, as before.
  */
-export async function offerSkillFix(
+export async function getSkillFixAction(
   dialogsStore: Pick<DialogsStore, "setFixSkillFile">,
   destFolderId: number | string | null | undefined,
   fileIds: number[],
   folderIds: number[],
-) {
+): Promise<ReactNode> {
   // A skill set takes files only: a folder in the batch is refused for that.
-  if (destFolderId === null || destFolderId === undefined) return;
-  if (folderIds.length || !fileIds.length) return;
+  if (destFolderId === null || destFolderId === undefined) return null;
+  if (folderIds.length || !fileIds.length) return null;
 
   try {
-    const folder = await getFolderInfo(destFolderId, true);
-    if (folder.roomType !== RoomsType.InstructionsRoom) return;
-
-    for (const id of fileIds.slice(0, MAX_FILES_CHECKED)) {
-      const file = await getFileInfo(id, undefined, true);
-      if (!file.title.toLowerCase().endsWith(SKILL_EXTENSION)) continue;
-      const text = await readSkillText(file);
-      if (!findSkillFileProblem(text)) continue;
-
-      toastr.warning(
-        <Trans
-          i18nKey="Common:SkillFileFixOffer"
-          t={i18n.t}
-          values={{ title: file.title }}
-          components={{
-            1: (
-              <Link
-                key="fix"
-                tag="a"
-                isHovered
-                color="accent"
-                dataTestId="skill_file_fix_link"
-                onClick={() => {
-                  toastr.clear();
-                  dialogsStore.setFixSkillFile(file, destFolderId);
-                }}
-              />
-            ),
-          }}
-        />,
-        null,
-        60000,
-        true,
-      );
-      return;
-    }
+    return await Promise.race([
+      findSkillFix(dialogsStore, destFolderId, fileIds),
+      new Promise<null>((resolve) => {
+        setTimeout(() => resolve(null), CHECK_TIMEOUT);
+      }),
+    ]);
   } catch {
-    // Nothing is offered: the operation's own error stays the answer.
+    return null;
   }
 }

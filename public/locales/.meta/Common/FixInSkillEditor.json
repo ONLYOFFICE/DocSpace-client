@@ -1,20 +1,20 @@
 {
-  "key_path": "SkillFileFixOffer",
-  "content": "{{title}} cannot become a skill as it is: its name and description at the top of the file are missing or written wrong. <1>Fix in the skill editor</1>",
-  "content_en_sha1_hash": "a63ac739e5f7cc2ea9c0e1c8fadea9e95d51dfbc",
+  "key_path": "FixInSkillEditor",
+  "content": "Fix in the skill editor",
+  "content_en_sha1_hash": "5c6ed2972cae1c63e199aef76fff391c5d15d5df",
   "created_at": "2026-12-22T07:40:24.000Z",
-  "updated_at": "2026-12-22T07:40:24.000Z",
+  "updated_at": "2026-12-22T08:13:56.000Z",
   "comment": {
-    "text": "Warning toast after a Markdown file could not be copied or moved into a skill set because the frontmatter at its top (the skill's name and description) is missing or malformed. {{title}} is the file name. <1>...</1> wraps a link that opens the skill editor on the file so the user can fix it and save it as a skill of the set.",
+    "text": "Link inside the error toast shown when a Markdown file could not be copied or moved into a skill set because the frontmatter at its top (the skill's name and description) is missing or malformed. Clicking it opens the skill editor on that file so the user can fix it and save it as a skill of the set. Imperative verb phrase.",
     "is_auto": true,
-    "updated_at": "2026-12-22T07:40:24.000Z",
+    "updated_at": "2026-12-22T08:13:56.000Z",
     "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/store/uploadDataStore/skillFix.helpers.tsx",
-      "line_number": 84,
-      "context": "toastr.warning(\n <Trans\n i18nKey=\"Common:SkillFileFixOffer\"\n t={i18n.t}\n values={{ title: file.title }}",
+      "line_number": 82,
+      "context": "onClick={() => {\ntoastr.clear();\ndialogsStore.setFixSkillFile(file, destFolderId);\n}}\n>\n{i18n.t(\"Common:FixInSkillEditor\")}\n</Link>\n);",
       "module": "/packages/client"
     }
   ],

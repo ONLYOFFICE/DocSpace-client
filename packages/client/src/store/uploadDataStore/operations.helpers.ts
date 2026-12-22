@@ -50,7 +50,7 @@ import {
   getCategoryUrl,
 } from "SRC_DIR/helpers/utils";
 
-import { offerSkillFix } from "./skillFix.helpers";
+import { getSkillFixAction } from "./skillFix.helpers";
 
 import type { TOperation } from "@docspace/shared/api/files/types";
 import type { Nullable } from "@docspace/shared/types";
@@ -113,13 +113,22 @@ export function copyToActionImpl(
             await self.filesStore.getIsEmptyTrash();
         });
     })
-    .catch((err: unknown) => {
+    .catch(async (err: unknown) => {
+      // A skill set refuses a Markdown file whose frontmatter it cannot read:
+      // the error toast then offers to fix that file in the skill dialog.
+      const errorAction = await getSkillFixAction(
+        self.dialogsStore,
+        destFolderId,
+        fileIds,
+        folderIds,
+      );
       setSecondaryProgressBarData({
         completed: true,
         alert: true,
         operationId,
         operation: pbData.operation,
         error: err as string,
+        ...(errorAction ? { errorAction } : {}),
       });
       self.clearActiveOperations(fileIds, folderIds);
 
@@ -188,13 +197,22 @@ export function moveToActionImpl(
             await self.filesStore.getIsEmptyTrash();
         });
     })
-    .catch((err: unknown) => {
+    .catch(async (err: unknown) => {
+      // A skill set refuses a Markdown file whose frontmatter it cannot read:
+      // the error toast then offers to fix that file in the skill dialog.
+      const errorAction = await getSkillFixAction(
+        self.dialogsStore,
+        destFolderId,
+        fileIds,
+        folderIds,
+      );
       setSecondaryProgressBarData({
         completed: true,
         alert: true,
         operationId,
         operation: pbData.operation,
         error: err as string,
+        ...(errorAction ? { errorAction } : {}),
       });
       self.clearActiveOperations(fileIds, folderIds);
 
@@ -275,7 +293,7 @@ export function itemOperationToFolderImpl(
     isFolder,
   });
 
-  const action = isCopy
+  return isCopy
     ? self.copyToAction(
         destFolderId,
         folderIds,
@@ -295,13 +313,6 @@ export function itemOperationToFolderImpl(
         operationId,
         toFillOut,
       );
-
-  // A skill set refuses a Markdown file whose frontmatter it cannot read:
-  // such a file is offered to be fixed in the skill dialog.
-  return action.catch((err: unknown) => {
-    void offerSkillFix(self.dialogsStore, destFolderId, fileIds, folderIds);
-    return Promise.reject(err);
-  });
 }
 
 export async function loopFilesOperationsImpl(

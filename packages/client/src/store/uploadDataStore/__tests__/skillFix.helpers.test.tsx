@@ -38,7 +38,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ getFolderInfo: vi.fn(), getFileInfo: vi.fn() }));
-const toastr = vi.hoisted(() => ({ warning: vi.fn(), clear: vi.fn() }));
+const toastr = vi.hoisted(() => ({ warning: vi.fn(), error: vi.fn(), clear: vi.fn() }));
 
 vi.mock("@docspace/shared/api/files", () => api);
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({ toastr }));
@@ -50,13 +50,10 @@ vi.mock("@onlyoffice/apps-ui-kit/components/link", () => ({
   ),
 }));
 vi.mock("../../../i18n", () => ({ default: { t: (key: string) => key } }));
-vi.mock("react-i18next", () => ({
-  Trans: ({ components }: { components: Record<string, React.ReactElement> }) => components[1],
-}));
 
 import { RoomsType } from "@docspace/shared/enums";
 
-import { offerSkillFix } from "../skillFix.helpers";
+import { getSkillFixAction } from "../skillFix.helpers";
 
 const broken = "---\nname: pdf-review\ndescription: Use when asked: review\n---\n# Steps\n";
 const valid = '---\nname: "pdf-review"\ndescription: "Reviews"\n---\n# Steps\n';
@@ -82,37 +79,49 @@ beforeEach(() => {
   );
 });
 
-describe("offerSkillFix", () => {
-  it("offers to fix the first Markdown file whose frontmatter a skill set refuses", async () => {
-    await offerSkillFix(dialogsStore, 12, [1, 2, 3], []);
-    expect(toastr.warning).toHaveBeenCalledTimes(1);
+describe("getSkillFixAction", () => {
+  it("gives the link that fixes the first Markdown file whose frontmatter a skill set refuses", async () => {
+    const action = await getSkillFixAction(dialogsStore, 12, [1, 2, 3], []);
 
-    render(toastr.warning.mock.calls[0][0] as React.ReactElement);
+    render(action as React.ReactElement);
+    expect(screen.getByTestId("fix")).toHaveTextContent("Common:FixInSkillEditor");
     fireEvent.click(screen.getByTestId("fix"));
     expect(toastr.clear).toHaveBeenCalled();
     expect(dialogsStore.setFixSkillFile).toHaveBeenCalledWith(files[3], 12);
   });
 
-  it("offers nothing when every file would be taken", async () => {
-    await offerSkillFix(dialogsStore, 12, [2], []);
+  it("shows no toast of its own: the link goes into the operation's error", async () => {
+    await getSkillFixAction(dialogsStore, 12, [3], []);
     expect(toastr.warning).not.toHaveBeenCalled();
+    expect(toastr.error).not.toHaveBeenCalled();
   });
 
-  it("offers nothing outside a skill set", async () => {
+  it("gives nothing when every file would be taken", async () => {
+    expect(await getSkillFixAction(dialogsStore, 12, [2], [])).toBeNull();
+  });
+
+  it("gives nothing outside a skill set", async () => {
     api.getFolderInfo.mockResolvedValue({ id: 12, roomType: RoomsType.KnowledgeRoom });
-    await offerSkillFix(dialogsStore, 12, [3], []);
+    expect(await getSkillFixAction(dialogsStore, 12, [3], [])).toBeNull();
     expect(api.getFileInfo).not.toHaveBeenCalled();
-    expect(toastr.warning).not.toHaveBeenCalled();
   });
 
-  it("offers nothing for a batch with a folder, which a skill set refuses as such", async () => {
-    await offerSkillFix(dialogsStore, 12, [3], [5]);
+  it("gives nothing for a batch with a folder, which a skill set refuses as such", async () => {
+    expect(await getSkillFixAction(dialogsStore, 12, [3], [5])).toBeNull();
     expect(api.getFolderInfo).not.toHaveBeenCalled();
   });
 
-  it("stays quiet when the files cannot be read", async () => {
+  it("gives nothing when the files cannot be read", async () => {
     api.getFileInfo.mockRejectedValue(new Error("403"));
-    await expect(offerSkillFix(dialogsStore, 12, [3], [])).resolves.toBeUndefined();
-    expect(toastr.warning).not.toHaveBeenCalled();
+    expect(await getSkillFixAction(dialogsStore, 12, [3], [])).toBeNull();
+  });
+
+  it("stops waiting for files that take too long to read", async () => {
+    vi.useFakeTimers();
+    api.getFolderInfo.mockReturnValue(new Promise(() => {}));
+    const pending = getSkillFixAction(dialogsStore, 12, [3], []);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(await pending).toBeNull();
+    vi.useRealTimers();
   });
 });

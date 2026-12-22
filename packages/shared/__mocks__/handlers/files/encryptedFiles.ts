@@ -341,6 +341,7 @@ export type RoomCoverage = {
   title: string;
   totalFiles: number;
   uncoveredFiles: number;
+  uncheckedFiles: number;
   archived: boolean;
   ownerId: string;
   ownerRemoved: boolean;
@@ -370,8 +371,11 @@ export type RoomFileAccess = {
     fileId: number,
     key: EncryptedFileKey,
   ) => "stored" | "not-found" | "failed";
-  /** The encrypted files of a private room and those without an entry for `keyId`; null for any other room. */
-  coverage: (keyId: string) => RoomCoverage | null;
+  /**
+   * The encrypted files of a private room, those without an entry for `keyId` and those whose entry is not older than
+   * `verifiedOn`, every one with an entry while it is null; null for any other room.
+   */
+  coverage: (keyId: string, verifiedOn?: string | null) => RoomCoverage | null;
   has: (fileId: number) => boolean;
   /** The owner and the users of `roomUserKeys`, each once, with the role given at an addition (null when none was). */
   members: () => Array<{ userId: string; access: number | null }>;
@@ -414,15 +418,23 @@ const roomOfFile = (port: string, fileId: number) =>
  * FileDao.GetPrivateRoomsCoverageAsync over the rooms served on a port: the
  * totals of every private room and its rooms, ascending by id.
  */
-export const coverageOfPort = (port: string, keyId: string) => {
+export const coverageOfPort = (port: string, keyId: string, verifiedOn: string | null = null) => {
   const rooms = (roomsByPort.get(port) ?? [])
-    .map((room) => room.coverage(keyId))
+    .map((room) => room.coverage(keyId, verifiedOn))
     .filter((room): room is RoomCoverage => room !== null)
     .sort((a, b) => a.roomId - b.roomId);
-  const sum = (field: "totalFiles" | "uncoveredFiles") =>
+  const sum = (field: "totalFiles" | "uncoveredFiles" | "uncheckedFiles") =>
     rooms.reduce((total, room) => total + room[field], 0);
-  return { totalFiles: sum("totalFiles"), uncoveredFiles: sum("uncoveredFiles"), rooms };
+  return {
+    totalFiles: sum("totalFiles"),
+    uncoveredFiles: sum("uncoveredFiles"),
+    uncheckedFiles: sum("uncheckedFiles"),
+    rooms,
+  };
 };
+/** The address the information about a file gives for its stored content. */
+const contentUrlOf = (fileId: number, port?: string) =>
+  `${port ? `${BASE_URL}:${port}` : BASE_URL}/api/2.0/files/file/${fileId}/download`;
 /** The rooms served on a port, ascending by id. */
 export const roomsOfPort = (port: string) =>
   (roomsByPort.get(port) ?? []).slice().sort((a, b) => a.roomId - b.roomId);
@@ -571,7 +583,6 @@ const buildFileDto = (
   isPrivate = true,
 ) => {
   const section = sectionOf(archived);
-  const downloadOrigin = port ? `${BASE_URL}:${port}` : BASE_URL;
   const dotIdx = record.serverTitle.lastIndexOf(".");
   const fileExst = dotIdx > 0 ? record.serverTitle.slice(dotIdx) : "";
   const creator = userDto(record.createdBy ?? ownerId);
@@ -602,8 +613,8 @@ const buildFileDto = (
     ...(record.encrypted ? { encrypted: true } : {}),
     thumbnailStatus: 1,
     thumbnailUrl: "",
-    viewUrl: `${downloadOrigin}/api/2.0/files/file/${record.id}/download`,
-    webUrl: `${downloadOrigin}/api/2.0/files/file/${record.id}/download`,
+    viewUrl: contentUrlOf(record.id, port),
+    webUrl: contentUrlOf(record.id, port),
     shortWebUrl: "",
     created: new Date().toISOString(),
     updated: new Date().toISOString(),
@@ -822,6 +833,8 @@ export const encryptedFilesHandlers = (
   let currentUserId = opts.currentUserId ?? DEFAULT_CURRENT_USER_ID;
   let freeSpace: number | null = null;
   const createdOn = new Map<string, string>();
+  // Entries a test seeded count as written when the handlers were made.
+  const seededOn = new Date().toISOString();
   const outsidePrivateRoom = new Set<number>();
   const unreadableUsers = new Set<string>();
   // The roles given by an addition through the recovery routes.
@@ -1048,7 +1061,7 @@ export const encryptedFilesHandlers = (
       createdOn.delete(`${fileId}:${key.userId}`);
       return "stored";
     },
-    coverage: (keyId) => {
+    coverage: (keyId, verifiedOn = null) => {
       if (!isPrivate) return null;
       const encrypted = Array.from(files.values()).filter((f) => f.encrypted);
       const id = keyId.toLowerCase();
@@ -1059,6 +1072,14 @@ export const encryptedFilesHandlers = (
         uncoveredFiles: encrypted.filter(
           (f) => !f.fileKeys.some((k) => String(k.userId).toLowerCase() === id),
         ).length,
+        // FileDao.UncheckedFrom (../server at 248ae7edea) compares from the second of the check on.
+        // shortcut: the mock compares to the millisecond, so a test need not wait a second; round down when one covers that second.
+        uncheckedFiles: encrypted.filter((f) => {
+          const entry = f.fileKeys.find((k) => String(k.userId).toLowerCase() === id);
+          if (!entry) return false;
+          const writtenOn = createdOn.get(`${f.id}:${entry.userId}`) ?? seededOn;
+          return !verifiedOn || Date.parse(writtenOn) >= Date.parse(verifiedOn);
+        }).length,
         archived,
         ownerId,
         // shortcut: the mock keeps no directory of users, so an owner is never removed; add one when a spec needs it.
@@ -1207,6 +1228,7 @@ export const encryptedFilesHandlers = (
           alreadyWrittenUserIds.push(String(recoveryEntry.userId));
         } else {
           f.fileKeys = [...f.fileKeys, recoveryEntry];
+          createdOn.set(`${fileId}:${recoveryEntry.userId}`, new Date().toISOString());
         }
       }
       return {
@@ -1602,11 +1624,12 @@ export const encryptedFilesHandlers = (
 
     /**
      * Mirrors FilesControllerCommon.GetOwnEncryptionInfoBatch (HttpPost
-     * "access/own", ../server at fd6d3371a8): 403 "Access denied" on SaaS; 400 when
+     * "access/own", ../server at fd6d3371a8 and 248ae7edea): 403 "Access denied" on SaaS; 400 when
      * `fileIds` is missing, holds an id that is no integer or more than 200
      * ids once repeats are counted once; then one item per id, first
-     * occurrence first, with the caller's own entries in `fileKeys`, or the
-     * refusal of that file in `error` and no `fileKeys`.
+     * occurrence first, with the caller's own entries in `fileKeys` and the
+     * address of the content the information about the file gives in
+     * `viewUrl`, or the refusal of that file in `error` and neither of them.
      */
     http.post(`${apiBase}/files/access/own`, async ({ request }) => {
       const body = (await request.json().catch(() => undefined)) as
@@ -1629,7 +1652,7 @@ export const encryptedFilesHandlers = (
         fileIds.map((fileId) => {
           const own = (roomOfFile(port, fileId) ?? access).readOwn(fileId);
           return own.ok
-            ? { fileId, fileKeys: own.value }
+            ? { fileId, fileKeys: own.value, viewUrl: contentUrlOf(fileId, port) }
             : { fileId, error: { statusCode: own.status, message: own.message } };
         }),
       );

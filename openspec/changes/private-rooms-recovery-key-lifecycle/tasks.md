@@ -25,7 +25,7 @@ How the work is checked in this stage:
 
 - [x] 2.1 Update `../server`, run `codegraph sync` there, read the shapes at the commit the server team named, and write them into "Server as asked" with action and DTO; correct the server-contract delta where the code differs. Verify: the validation
 - [x] 2.2 Types and functions of `packages/shared/api` for the four routes and the new fields. Verify: `UT contract.test.ts`; TSC shared
-- [ ] 2.3 Mocks for them, and the changed answers: 409 while disabled, archived rooms, the assignment with an acting owner, 404 without an entry. Until the server's log entry for the logic they follow its delta and say so. Verify: TSC shared, client, sdk, login, management
+- [x] 2.3 Mocks for them, and the changed answers: 409 while disabled, archived rooms, the assignment with an acting owner, 404 without an entry. Until the server's log entry for the logic they follow its delta and say so. Verify: TSC shared, client, sdk, login, management
 
 ## 3. A disabled key
 

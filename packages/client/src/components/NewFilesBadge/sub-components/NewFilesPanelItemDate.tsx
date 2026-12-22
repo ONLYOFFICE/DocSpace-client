@@ -61,7 +61,7 @@ export const NewFilesPanelItemDate = ({
 
     now.setDate(now.getDate() - 1);
 
-    if (now.getDate() === enteredDate.getDate()) {
+    if (now.getTime() === enteredDate.getTime()) {
       return t("Yesterday");
     }
 

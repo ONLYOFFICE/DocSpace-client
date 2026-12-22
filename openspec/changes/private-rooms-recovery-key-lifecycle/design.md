@@ -218,4 +218,12 @@ task 1.2 as the server assumed:
 
 ## Closing runs
 
-Filled by group 8.
+- 2026-12-22, client in Docker, the private-room, encryption-key and
+  organization-key specs and `plugins/settings-tab` at `3cdf8f0204f`:
+  315 passed, none skipped or failed. Six screenshots of the tab were
+  rewritten: "0 not checked" replaced the former sentence.
+- 2026-12-22, SDK in Docker, `__tests__/e2e/private` at `6a01e609522`:
+  58 passed, 7 skipped (`test.fixme` from before this stage), none failed.
+- 2026-12-22, the library for the Document Server, built from `84f21479474`
+  (before the stage) and from `3cdf8f0204f`: the bundles differ only in the
+  comments that name the source paths.

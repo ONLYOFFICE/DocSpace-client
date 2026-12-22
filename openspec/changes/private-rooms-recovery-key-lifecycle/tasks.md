@@ -63,7 +63,7 @@ How the work is checked in this stage:
 ## 8. Integration and closing
 
 - [x] 8.1 Bring every mock and contract test to the final server code and drop the notes of 2.3. Verify: `UT contract.test.ts`; TSC in the six packages
-- [ ] 8.2 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in "Closing runs"
+- [x] 8.2 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in "Closing runs"
 - [ ] 8.3 With the server team: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with a disabled key. Verify: the result in "Closing runs"
 - [ ] 8.4 The acceptance on the joint stand by "Приёмка этапа" of the contract page, the backup included. Verify: the result in "Closing runs"
 - [ ] 8.5 The pre-push gate without the cache: `pnpm test:pre-push:no-cache`. Verify: it is green

@@ -79,8 +79,8 @@ How the work is checked in this stage:
   - a change with known words: an issued file is closed in the client, the editor and the SDK, and opens after it was returned again;
   - the owner ends the change, and the key can be disabled again
 - [x] 8.8 (before 8.5) The findings of the acceptance: the editor names a file closed because of a former key and sends the user to an administrator; the list of returned files says that some may be closed; the step of the former words has a text of its own for words of another key. Verify: `UT useFileEncryptionKeys.test.tsx`, `UT Editor.test.tsx`, `UT organization-key`; `portal-settings-organization-key-carry.spec.ts` and the specs of the tab in Docker; locales; TSC client and doceditor
-- [ ] 8.5 The pre-push gate without the cache: `pnpm test:pre-push:no-cache`. Verify: it is green
-- [ ] 8.6 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason
+- [x] 8.5 The pre-push gate without the cache: `pnpm test:pre-push:no-cache`. Verify: it is green
+- [x] 8.6 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason
 
 ## Workflow follow-up
 

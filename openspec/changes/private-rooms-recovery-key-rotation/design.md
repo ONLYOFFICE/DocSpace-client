@@ -300,6 +300,9 @@ the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,
   - Its findings about texts are task 8.8. A user who refused the new key is asked again
     when the page is opened again: that is the requirement (encryption-core, "A refused
     change SHALL stay refused for the page").
+- 2026-12-23, after task 8.8: the four specs of the tab in Docker, 25 passed, no
+  screenshot changed; `pnpm test:pre-push:no-cache` at `66e789b7e39` green, all three
+  steps. The full runs above were not repeated for these texts.
 
 ## Risks / Trade-offs
 

@@ -44,6 +44,7 @@ import Badges from "@docspace/shared/components/badges";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 
 import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
+import { getRoomBadgeItems } from "SRC_DIR/helpers/plugins/articleBadges";
 import EditorsTooltip from "SRC_DIR/components/EditorsTooltip";
 
 export default function withBadges(WrappedComponent) {
@@ -251,13 +252,20 @@ export default function withBadges(WrappedComponent) {
         customFilterHelpUrl,
         isRecentFolder,
         currentUserId,
+        articleBadgeItems,
       } = this.props;
       const { fileStatus, access, mute } = item;
 
       const newItems =
         item.new ||
         (!mute && (fileStatus & FileStatus.IsNew) === FileStatus.IsNew);
-      const showNew = !!newItems && !isPublicRoom;
+      // private rooms take no plugin messages, as their section takes none
+      const pluginItems =
+        item.isRoom && !item.private && !isTemplatesFolder
+          ? getRoomBadgeItems(articleBadgeItems, item.id)
+          : [];
+      const showNew =
+        (!!newItems || pluginItems.length > 0) && !isPublicRoom;
 
       const accessToEdit =
         access === ShareAccessRights.FullAccess ||
@@ -297,7 +305,8 @@ export default function withBadges(WrappedComponent) {
           newFilesBadge={
             <NewFilesBadge
               className="tablet-badge"
-              newFilesCount={newItems}
+              newFilesCount={newItems || 0}
+              pluginItems={pluginItems}
               folderId={item.id}
               mute={mute}
               isRoom={item.isRoom}
@@ -331,6 +340,7 @@ export default function withBadges(WrappedComponent) {
         userStore,
         settingsStore,
         filesSettingsStore,
+        pluginStore,
       },
       { item },
     ) => {
@@ -401,6 +411,7 @@ export default function withBadges(WrappedComponent) {
         setFavoriteAction,
         isRecentFolder,
         currentUserId: userStore?.user?.id,
+        articleBadgeItems: pluginStore.articleBadgeItemsList,
       };
     },
   )(observer(WithBadges));

@@ -243,6 +243,17 @@ newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left o
 - **WHEN** a user opens the badge of a section whose new files fail to load while a plugin's messages do load
 - **THEN** an error toast is shown, the messages stay, and Mark read marks only them
 
+### Requirement: Plugin messages on the rooms in the list
+
+A plugin SHALL add a number of its own to a room in the list, shown as one with the room's new files and without them
+too, but not on a private room, a template or a public room opened by link. The panel that opens from it SHALL list
+the plugin's messages about that room only, above its new files, and Mark read there SHALL leave them as they are.
+
+#### Scenario: Unread messages of a room's chat
+
+- **WHEN** a plugin counts 3 for one room and 1 for another, and neither has new files
+- **THEN** the rows show 3 and 1, and the panel of the first room lists its messages and not those of the second
+
 ### Requirement: Marking a section's plugin messages read
 
 Mark read in a section's panel SHALL mark its new files and every loaded plugin's messages, and SHALL be absent when

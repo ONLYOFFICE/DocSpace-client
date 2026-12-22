@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "<1>{{title}}</1> は編集を高速化するために {{format}} に変換されます。",
-  "ConversionFormatsMessage": "次の形式のファイルは、編集を高速化するために Office Open XML 形式に変換されます: {{formats}}。",
+  "ConversionListMessage": "次のファイルは、編集を高速化するために Office Open XML 形式に変換されます:",
   "ConversionMessage": "アップロードされた文書はすべてOffice Open XML形式（docx、xlsx、pptx）に変換され、より迅速な編集が可能になります。",
   "ConversionOtherFilesNote": "その他のファイルは元の形式のままアップロードされます。",
   "ConvertedFileDestination": "ファイルコピーは<strong>{{folderTitle}}</strong>フォルダに作成されます",

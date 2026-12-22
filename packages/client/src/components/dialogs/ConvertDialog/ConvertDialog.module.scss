@@ -52,6 +52,100 @@
   }
 }
 
+.modalBody {
+  padding-inline-start: 16px;
+}
+
+.conversionMessage {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  line-height: 20px;
+}
+
 .conversionNote {
-  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.conversionGroup {
+  .conversionRow {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+  }
+
+  .conversionMainContent {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .conversionIcon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .conversionTitle {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .conversionFormat {
+    flex-shrink: 0;
+    text-align: end;
+    color: var(--download-dialog-text-color);
+  }
+
+  .conversionHeading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .conversionArrow {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    transform: rotate(90deg);
+
+    path {
+      fill: var(--download-dialog-text-color);
+    }
+  }
+
+  .conversionFiles {
+    display: none;
+    border-bottom: 1px solid var(--modal-dialog-header-border-color);
+    margin-bottom: 16px;
+  }
+
+  &.isOpen {
+    .heading {
+      background: var(--download-dialog-bg);
+      margin: 0 -16px;
+      padding: 0 16px;
+    }
+
+    .conversionArrow {
+      transform: rotate(270deg);
+    }
+
+    .conversionFiles {
+      display: block;
+    }
+  }
 }

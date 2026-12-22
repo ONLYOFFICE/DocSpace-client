@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "<1>{{title}}</1>-ն կփոխարկվի {{format}} ձևաչափի՝ ավելի արագ խմբագրման համար։",
-  "ConversionFormatsMessage": "Այս ձևաչափերի ֆայլերը կփոխարկվեն Office Open XML ձևաչափի՝ ավելի արագ խմբագրման համար՝ {{formats}}։",
+  "ConversionListMessage": "Հետևյալ ֆայլերը կփոխարկվեն Office Open XML ձևաչափի՝ ավելի արագ խմբագրման համար՝",
   "ConversionMessage": "Ձեր վերբեռնած բոլոր փաստաթղթերը կփոխակերպվեն Office Open XML ձևաչափի (docx, xlsx կամ pptx)՝ ավելի արագ խմբագրման համար:",
   "ConversionOtherFilesNote": "Մնացած ֆայլերը կվերբեռնվեն իրենց սկզբնական ձևաչափով։",
   "ConvertedFileDestination": "Ֆայլի պատճենը կստեղծվի՝ <strong>{{folderTitle}}</strong> պանակ:",

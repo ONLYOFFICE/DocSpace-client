@@ -39,16 +39,50 @@ export type TConversionFile = {
   file: { name: string };
 };
 
-/** The extension of a file name with its dot, lower-cased: `.doc`. None for a name without one. */
+export type TConversionGroupKind =
+  | "document"
+  | "spreadsheet"
+  | "presentation"
+  | "other";
+
+export type TConversionGroup = {
+  kind: TConversionGroupKind;
+  /** The extension the files of the group become: `.docx`, `.xlsx`, `.pptx`. */
+  format: string;
+  files: TConversionFile[];
+};
+
+/** The extension of a file name with its dot, lower-cased: `.doc`. */
 export const extensionOf = (name: string) => {
   const dot = name.lastIndexOf(".");
   return dot > 0 ? name.slice(dot).toLowerCase() : "";
 };
 
+const ORDER: TConversionGroupKind[] = [
+  "document",
+  "spreadsheet",
+  "presentation",
+  "other",
+];
+
 /**
- * The formats the files of an upload are converted from, each once, in the
- * order the files come: `.doc, .xls, .ppt`. The dialog names them so a PDF
- * or a docx of the same upload is not read as converted too.
+ * The files an upload converts, grouped by what they become: documents,
+ * spreadsheets and presentations, in that order; a file of none of them
+ * (a type the client does not know) goes to "other" with no format.
  */
-export const getConversionFormats = (files: TConversionFile[]): string =>
-  [...new Set(files.map((item) => extensionOf(item.file.name)).filter(Boolean))].join(", ");
+export const groupConversionFiles = (
+  files: TConversionFile[],
+  kindOf: (extension: string) => TConversionGroupKind,
+  formatOf: (kind: TConversionGroupKind) => string,
+): TConversionGroup[] => {
+  const groups = new Map<TConversionGroupKind, TConversionFile[]>();
+  files.forEach((item) => {
+    const kind = kindOf(extensionOf(item.file.name));
+    groups.set(kind, [...(groups.get(kind) ?? []), item]);
+  });
+  return ORDER.filter((kind) => groups.has(kind)).map((kind) => ({
+    kind,
+    format: formatOf(kind),
+    files: groups.get(kind) ?? [],
+  }));
+};

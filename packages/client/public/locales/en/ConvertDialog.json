@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "<1>{{title}}</1> will be converted to {{format}} for faster editing.",
-  "ConversionFormatsMessage": "Files in these formats will be converted to the Office Open XML format for faster editing: {{formats}}.",
+  "ConversionListMessage": "The following files will be converted to the Office Open XML format for faster editing:",
   "ConversionMessage": "All the documents you upload will be converted into Office Open XML format (docx, xlsx or pptx) for faster editing.",
   "ConversionOtherFilesNote": "The other files will be uploaded in their own formats.",
   "ConvertedFileDestination": "The file copy will be created in the <strong>{{folderTitle}}</strong> folder.",

@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "<1>{{title}}</1> 将被转换为 {{format}}，以便更快地编辑。",
-  "ConversionFormatsMessage": "以下格式的文件将被转换为 Office Open XML 格式，以便更快地编辑：{{formats}}。",
+  "ConversionListMessage": "以下文件将被转换为 Office Open XML 格式，以便更快地编辑：",
   "ConversionMessage": "您所上传的所有文档都将被转换为Office Open XML格式（docx、xlsx或pptx）以供快速编辑。",
   "ConversionOtherFilesNote": "其他文件将以原始格式上传。",
   "ConvertedFileDestination": "该文件的副本将在文件夹中创建<strong>{{folderTitle}}</strong>.",

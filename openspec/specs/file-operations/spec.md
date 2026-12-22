@@ -133,20 +133,21 @@ password-protected conversion SHALL be retryable for that file.
 
 ### Requirement: What the conversion question names
 
-The question SHALL be a side panel that names what is converted: one file by its name and the format it becomes
-(`ConvertDialog:ConversionFileMessage`), several files by the formats they come in, each once
-(`ConvertDialog:ConversionFormatsMessage`). When the upload also holds files that need no conversion, the question
-SHALL say they keep their formats (`ConvertDialog:ConversionOtherFilesNote`).
+The question SHALL be a side panel that lists the files to convert under `ConvertDialog:ConversionListMessage`, laid
+out as the "Download as" panel: each file with its icon, its name and the format it becomes. A type with several
+files SHALL be folded under a heading with that format, opened by a click. When the upload also holds files that need
+no conversion, the panel SHALL say they keep their formats (`ConvertDialog:ConversionOtherFilesNote`).
 
 #### Scenario: One file to convert next to a PDF
 
 - **WHEN** a user uploads "Contract.doc" and "Scan.pdf"
-- **THEN** the question names "Contract.doc" and ".docx", and says the other files keep their formats
+- **THEN** the panel shows the row "Contract.doc" with ".docx", and says the other files keep their formats
 
 #### Scenario: Many files to convert
 
 - **WHEN** a user uploads two `.doc` files, a `.rtf`, a `.xls` and a `.ppt`
-- **THEN** the question says files in the formats ".doc, .rtf, .xls, .ppt" will be converted
+- **THEN** the panel shows a folded "Documents" heading with ".docx", and the rows of the `.xls` and the `.ppt`
+  with ".xlsx" and ".pptx"
 
 ### Requirement: Moving and copying
 

@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "<1>{{title}}</1> će biti konvertovan u {{format}} radi bržeg uređivanja.",
-  "ConversionFormatsMessage": "Datoteke u ovim formatima biće konvertovane u Office Open XML format radi bržeg uređivanja: {{formats}}.",
+  "ConversionListMessage": "Sledeće datoteke biće konvertovane u Office Open XML format radi bržeg uređivanja:",
   "ConversionMessage": "Svi dokumenti koje otpremite biće konvertovani u Office Open XML format (docx, xlsx ili pptx) radi bržeg uređivanja.",
   "ConversionOtherFilesNote": "Ostale datoteke će biti otpremljene u svom izvornom formatu.",
   "ConvertedFileDestination": "Kopija datoteke će biti napravljena u <strong>{{folderTitle}}</strong> folderu.",

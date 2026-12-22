@@ -1,6 +1,5 @@
 {
-  "ConversionFileMessage": "Файл <1>{{title}}</1> будет сконвертирован в {{format}} для быстрого редактирования.",
-  "ConversionFormatsMessage": "Файлы в этих форматах будут сконвертированы в формат Office Open XML для быстрого редактирования: {{formats}}.",
+  "ConversionListMessage": "Для быстрого редактирования в формат Office Open XML будут сконвертированы следующие файлы:",
   "ConversionMessage": "Все документы, которые вы загружаете, будут сконвертированы в соответствующий формат Office Open XML (docx, xlsx или pptx) для быстрого редактирования.",
   "ConversionOtherFilesNote": "Остальные файлы будут загружены в исходном формате.",
   "ConvertedFileDestination": "Копия файла будет создана в папке <strong>{{folderTitle}}</strong>.",

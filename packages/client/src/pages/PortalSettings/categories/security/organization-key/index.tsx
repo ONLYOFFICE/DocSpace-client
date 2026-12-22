@@ -109,11 +109,11 @@ const OrganizationKey = () => {
         {activeRecoveryKey && canManage ? (
           <OrganizationKeyCheck
             published={activeRecoveryKey}
-            wordsCheckedOn={recoveryKey?.wordsCheckedOn}
-            onChecked={(wordsCheckedOn) => {
+            phraseConfirmedOn={recoveryKey?.phraseConfirmedOn}
+            onChecked={(phraseConfirmedOn) => {
               const key = filesSettingsStore.recoveryKey;
               if (key?.id !== activeRecoveryKey.id) return;
-              filesSettingsStore.setRecoveryKey({ ...key, wordsCheckedOn });
+              filesSettingsStore.setRecoveryKey({ ...key, phraseConfirmedOn });
             }}
           >
             <Button

@@ -246,5 +246,5 @@ export type TRecoveryKeyWrapsDeleted = { fileIds: number[] };
 /** The time of a finished check stored for a key (RecoveryKeyVerifiedDto). */
 export type TRecoveryKeyVerified = { id: string; verifiedOn: string };
 
-/** The time the words of a key were reported as checked (RecoveryKeyWordsCheckedDto). */
-export type TRecoveryKeyWordsChecked = { id: string; wordsCheckedOn: string };
+/** The time the recovery phrase of a key was reported as confirmed (RecoveryKeyPhraseConfirmedDto). */
+export type TRecoveryKeyPhraseConfirmed = { id: string; phraseConfirmedOn: string };

@@ -1362,28 +1362,28 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * Mirrors PrivacyRoomController.SetRecoveryKeyWordsChecked (HttpPut
-     * "recoveryKey/words-checked", RecoveryKeyWordsCheckedDto ->
-     * RecoveryKeyManager.SetWordsCheckedAsync, ../server at 5f6f6d7515): 403
+     * Mirrors PrivacyRoomController.SetRecoveryKeyPhraseConfirmed (HttpPut
+     * "recoveryKey/phraseConfirmed", RecoveryKeyPhraseConfirmedDto ->
+     * RecoveryKeyManager.SetPhraseConfirmedAsync, ../server at 08c65a2106): 403
      * on SaaS and for a caller who is no recovery administrator, 404 without
      * an active key, 400 without `id` or for the empty id, 409 for the id of
      * another key; otherwise the time in UTC is stored with the key, given to
      * recovery administrators in the settings and announced as a change of
      * the key. The state of the private rooms app is not asked.
      */
-    http.put(`${url}/words-checked`, async ({ request }) => {
+    http.put(`${url}/phraseConfirmed`, async ({ request }) => {
       const body = await readBody(request);
-      requests.push({ method: "PUT", url: `${url}/words-checked`, body });
+      requests.push({ method: "PUT", url: `${url}/phraseConfirmed`, body });
       if (opts.isSaas || !isRecoveryAdmin()) return errorResponse(403, "Access denied");
       if (key?.state !== "active") return errorResponse(404, "The portal has no active recovery key");
       if (!isKeyId(body?.id)) return missingId();
       if (body!.id.toLowerCase() !== key.id.toLowerCase()) {
         return errorResponse(409, "The id is not the id of the current recovery key");
       }
-      const wordsCheckedOn = new Date().toISOString();
-      key = { ...key, wordsCheckedOn };
-      announceKey("RecoveryKeyWordsChecked");
-      return okResponse({ id: key.id, wordsCheckedOn });
+      const phraseConfirmedOn = new Date().toISOString();
+      key = { ...key, phraseConfirmedOn };
+      announceKey("RecoveryKeyPhraseConfirmed");
+      return okResponse({ id: key.id, phraseConfirmedOn });
     }),
   ];
 

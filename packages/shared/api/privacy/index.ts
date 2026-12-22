@@ -62,7 +62,7 @@ import type {
   TRecoveryKeyFileHeader,
   TRecoveryKeyWrapsDeleted,
   TRecoveryKeyVerified,
-  TRecoveryKeyWordsChecked,
+  TRecoveryKeyPhraseConfirmed,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -300,13 +300,13 @@ export async function setRecoveryKeyVerified(keyId: string) {
   })) as TRecoveryKeyVerified;
 }
 
-/** Stores the time the words of the key `keyId` were checked; the words are never sent (setRecoveryKeyWordsChecked). */
-export async function setRecoveryKeyWordsChecked(keyId: string) {
+/** Stores the time the recovery phrase of the key `keyId` was confirmed; the words are never sent (setRecoveryKeyPhraseConfirmed). */
+export async function setRecoveryKeyPhraseConfirmed(keyId: string) {
   return (await request({
     method: "put",
-    url: "privacyroom/recoveryKey/words-checked",
+    url: "privacyroom/recoveryKey/phraseConfirmed",
     data: { id: keyId },
-  })) as TRecoveryKeyWordsChecked;
+  })) as TRecoveryKeyPhraseConfirmed;
 }
 
 /** Disables the active key `keyId`, for a recovery administrator with their own password hash (disableRecoveryKey). */

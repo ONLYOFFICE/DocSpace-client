@@ -38,11 +38,11 @@ const CHECKED_ON = "2026-12-22T10:00:00.0000000Z";
 const onChecked = vi.fn();
 const daysAgo = (days: number) =>
   new Date(Date.now() - days * 24 * 60 * 60 * 1000 + 60_000).toISOString();
-const renderCheck = (wordsCheckedOn?: string) =>
+const renderCheck = (phraseConfirmedOn?: string) =>
   render(
     <OrganizationKeyCheck
       published={published}
-      wordsCheckedOn={wordsCheckedOn}
+      phraseConfirmedOn={phraseConfirmedOn}
       onChecked={onChecked}
     />,
   );
@@ -62,7 +62,7 @@ const checkWith = async (result: "match" | "otherKey" | "invalidWords") => {
 };
 
 beforeEach(() => {
-  vi.mocked(request).mockResolvedValue({ id: "rk", wordsCheckedOn: CHECKED_ON });
+  vi.mocked(request).mockResolvedValue({ id: "rk", phraseConfirmedOn: CHECKED_ON });
 });
 
 afterEach(() => {
@@ -88,7 +88,7 @@ describe("The secret can be checked in the tab", () => {
     await checkWith("match");
 
     expect(vi.mocked(request).mock.calls).toEqual([
-      [{ method: "put", url: "privacyroom/recoveryKey/words-checked", data: { id: "rk" } }],
+      [{ method: "put", url: "privacyroom/recoveryKey/phraseConfirmed", data: { id: "rk" } }],
     ]);
   });
 

@@ -2839,7 +2839,7 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
   });
 });
 
-describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsync, EnableAsync at ../server dc50717df0, SetWordsCheckedAsync at 5f6f6d7515, DeleteAsync at b7228531ca)", () => {
+describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsync, EnableAsync at ../server dc50717df0, SetPhraseConfirmedAsync at 08c65a2106, DeleteAsync at b7228531ca)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ADMIN = "c4c4c4c4-0000-4000-8000-000000000001";
   const OTHER_KEY = "0e0e0e0e-0000-4000-8000-000000000001";
@@ -2916,7 +2916,7 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
     for (const path of ["/rooms", "/coverage", `/users/${BOB}/rooms`]) {
       expect((await call("GET", path)).status).toBe(404);
     }
-    expect((await call("PUT", "/words-checked", { id: keyId })).status).toBe(404);
+    expect((await call("PUT", "/phraseConfirmed", { id: keyId })).status).toBe(404);
   });
 
   it("New key before the end", async () => {
@@ -2979,7 +2979,7 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
   it("SaaS", async () => {
     server.use(...recoveryKeyHandlers(PORT, { isSaas: true }));
 
-    for (const [method, path] of [["PUT", "/disable"], ["PUT", "/enable"], ["DELETE", ""], ["PUT", "/words-checked"]]) {
+    for (const [method, path] of [["PUT", "/disable"], ["PUT", "/enable"], ["DELETE", ""], ["PUT", "/phraseConfirmed"]]) {
       expect((await call(method, path, withPassword({ id: keyId }))).status).toBe(403);
     }
   });
@@ -2987,20 +2987,20 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
   it("Time of the words recorded", async () => {
     asAdmin();
 
-    const { status, body } = await call("PUT", "/words-checked", { id: keyId });
+    const { status, body } = await call("PUT", "/phraseConfirmed", { id: keyId });
 
     expect(status).toBe(200);
-    expect(body.response).toEqual({ id: keyId, wordsCheckedOn: expect.stringMatching(/Z$/) });
-    expect(settings()?.wordsCheckedOn).toBe(body.response!.wordsCheckedOn);
+    expect(body.response).toEqual({ id: keyId, phraseConfirmedOn: expect.stringMatching(/Z$/) });
+    expect(settings()?.phraseConfirmedOn).toBe(body.response!.phraseConfirmedOn);
     recoveryHandle.current!.setCaller(BOB);
-    expect(settings()).not.toHaveProperty("wordsCheckedOn");
-    expect((await call("PUT", "/words-checked", { id: keyId })).status).toBe(403);
+    expect(settings()).not.toHaveProperty("phraseConfirmedOn");
+    expect((await call("PUT", "/phraseConfirmed", { id: keyId })).status).toBe(403);
   });
 
   it("Words of a key that is not current", async () => {
-    expect((await call("PUT", "/words-checked", { id: OTHER_KEY })).status).toBe(409);
-    expect((await call("PUT", "/words-checked", {})).status).toBe(400);
-    expect(settings()).not.toHaveProperty("wordsCheckedOn");
+    expect((await call("PUT", "/phraseConfirmed", { id: OTHER_KEY })).status).toBe(409);
+    expect((await call("PUT", "/phraseConfirmed", {})).status).toBe(400);
+    expect(settings()).not.toHaveProperty("phraseConfirmedOn");
   });
 
   it("Files not checked since the last check", async () => {

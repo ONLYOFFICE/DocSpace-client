@@ -36,7 +36,7 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { setRecoveryKeyWordsChecked } from "@docspace/shared/api/privacy";
+import { setRecoveryKeyPhraseConfirmed } from "@docspace/shared/api/privacy";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
 import {
   checkRecoverySecret,
@@ -53,14 +53,14 @@ const REMINDER_AFTER = 180 * 24 * 60 * 60 * 1000;
 /** The check of the secret, with the other actions on the key beside its button. */
 export const OrganizationKeyCheck = ({
   published,
-  wordsCheckedOn,
+  phraseConfirmedOn,
   onChecked,
   children,
 }: {
   published: PublishedRecoveryKey;
   /** When somebody last confirmed the words; absent until then. */
-  wordsCheckedOn?: string;
-  onChecked: (wordsCheckedOn: string) => void;
+  phraseConfirmedOn?: string;
+  onChecked: (phraseConfirmedOn: string) => void;
   children?: ReactNode;
 }) => {
   const { t } = useTranslation(["Common"]);
@@ -80,14 +80,14 @@ export const OrganizationKeyCheck = ({
     );
     if (outcome !== "match") return;
     // Without the time stored the reminder stays; the check itself is done.
-    await setRecoveryKeyWordsChecked(published.id)
-      .then((stored) => onChecked(stored.wordsCheckedOn))
+    await setRecoveryKeyPhraseConfirmed(published.id)
+      .then((stored) => onChecked(stored.phraseConfirmedOn))
       .catch(() => {});
   };
 
   // Spec: private-rooms/key-management, "The tab reminds to check the words"
   const isReminderShown =
-    !wordsCheckedOn || Date.now() - Date.parse(wordsCheckedOn) > REMINDER_AFTER;
+    !phraseConfirmedOn || Date.now() - Date.parse(phraseConfirmedOn) > REMINDER_AFTER;
 
   return (
     <>

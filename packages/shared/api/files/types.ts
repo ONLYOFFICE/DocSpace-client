@@ -377,7 +377,7 @@ export type TRecoveryKey = {
   /** When the key is deleted with its entries; in the past while the deletion has not finished. */
   deletesOn?: string;
   /** When somebody last confirmed the 24 words; only for a recovery administrator, absent until then. */
-  wordsCheckedOn?: string;
+  phraseConfirmedOn?: string;
 };
 
 export type TFilesSettings = {

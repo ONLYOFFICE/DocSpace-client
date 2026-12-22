@@ -444,7 +444,7 @@ describe("The tab reminds to check the words", () => {
     act(() =>
       runInAction(() =>
         Object.assign(stores.filesSettingsStore, {
-          recoveryKey: { ...key, wordsCheckedOn: new Date().toISOString() },
+          recoveryKey: { ...key, phraseConfirmedOn: new Date().toISOString() },
         }),
       ),
     );

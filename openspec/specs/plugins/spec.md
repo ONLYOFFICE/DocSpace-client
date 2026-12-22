@@ -176,6 +176,23 @@ Developer Tools.
 - **WHEN** a user opens a plugin page address with an item key no plugin owns
 - **THEN** the client navigates away from the plugin route
 
+### Requirement: Navigation sub-items
+
+A plugin's navigation item SHALL show its sub-items one level deep in its sub-menu, in the plugin's order, like the
+portal's own sections; each SHALL open its own page and be marked while open, get the Home page and Developer Tools
+cards an item gets, and exist only while the item itself is shown and only in the item's sections, its own `appears`
+narrowing them. A sub-item that repeats the key of an item or of an earlier sub-item of its plugin SHALL be left out.
+
+#### Scenario: Sub-item of a hidden item
+
+- **WHEN** a plugin's navigation item is hidden from the user or from the section and has sub-items
+- **THEN** none of its sub-items is shown there, and their page addresses do not open
+
+#### Scenario: Sub-item with its item's key
+
+- **WHEN** one of a navigation item's sub-items has the key of the item itself
+- **THEN** the item and its other sub-items are shown, and that sub-item is not
+
 ### Requirement: Profile entries
 
 A plugin SHALL add entries to the profile menu, a tab to the profile after the portal's own that opens by its address

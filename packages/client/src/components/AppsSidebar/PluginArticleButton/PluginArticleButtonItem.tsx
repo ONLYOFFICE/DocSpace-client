@@ -66,11 +66,11 @@ import { PluginComponents } from "SRC_DIR/helpers/plugins/enums";
 import type { IArticleButtonItemClient } from "SRC_DIR/helpers/plugins/types";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 
-interface AppsPluginItemProps {
+interface PluginArticleButtonItemProps {
   item: IArticleButtonItemClient;
 }
 
-const AppsPluginItem = ({ item }: AppsPluginItemProps) => {
+const PluginArticleButtonItem = ({ item }: PluginArticleButtonItemProps) => {
   const { body: boxProps, onLoad, pluginName, component } = item;
 
   const [bodyProps, setBodyProps] = useState(boxProps || {});
@@ -112,5 +112,5 @@ const AppsPluginItem = ({ item }: AppsPluginItemProps) => {
   );
 };
 
-export default AppsPluginItem;
+export default PluginArticleButtonItem;
 

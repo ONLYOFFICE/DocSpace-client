@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Tiedosto: {{fileName}}",
   "TransactionSourceFolder": "Kansio: {{folderName}}",
   "TransactionSourceFormSpace": "Lomaketila: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Tietämyskanta: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Huone: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}} -osiossa olevat kohteet poistetaan automaattisesti 30 päivän kuluttua.",
   "TrashFunctionalityDescription": "Kaikki {{appName}}-osiosta poistetut kohteet siirretään tänne. Voit palauttaa vahingossa poistetut kohteet tai poistaa ne pysyvästi. {{sectionName}} -osiossa olevat kohteet poistetaan automaattisesti 30 päivän kuluttua. Huomaa, että {{sectionName}}-osiosta poistettuja kohteita ei voi palauttaa.",

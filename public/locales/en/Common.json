@@ -2709,6 +2709,7 @@
   "TransactionSourceFile": "File: {{fileName}}",
   "TransactionSourceFolder": "Folder: {{folderName}}",
   "TransactionSourceFormSpace": "Form space: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Knowledge base: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Room: {{roomName}}",
   "TrashAutoDeleteWarning": "Items in the {{sectionName}} are automatically deleted after 30 days.",
   "TrashFunctionalityDescription": "All deleted items from {{appName}} are moved here. You can restore items deleted by mistake or delete them permanently. Items in the {{sectionName}} are automatically deleted after 30 days. Please note that items deleted from the {{sectionName}} can't be restored.",

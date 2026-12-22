@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Fayl: {{fileName}}",
   "TransactionSourceFolder": "Qovluq: {{folderName}}",
   "TransactionSourceFormSpace": "Form sahəsi: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Bilik bazası: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Otaq: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}} bölməsinin əşyaları 30 gün sonra avtomatik olaraq silinir.",
   "TrashFunctionalityDescription": "{{appName}} bölməsindən silinən bütün əşyalar buraya köçürülür. Səhvən silinmiş əşyaları bərpa edə və ya onları həmişəlik silə bilərsiniz. {{sectionName}} bölməsindəki əşyalar 30 gün sonra avtomatik olaraq silinir. Nəzərə alın ki, {{sectionName}} bölməsindən silinmiş əşyalar bərpa edilə bilməz.",

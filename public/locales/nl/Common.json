@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Bestand: {{fileName}}",
   "TransactionSourceFolder": "Map: {{folderName}}",
   "TransactionSourceFormSpace": "Formulierruimte: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Kennisbank: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Kamer: {{roomName}}",
   "TrashAutoDeleteWarning": "Items in de {{sectionName}} worden automatisch verwijderd na 30 dagen.",
   "TrashFunctionalityDescription": "Alle verwijderde items uit {{appName}} worden hierheen verplaatst. U kunt per ongeluk verwijderde items herstellen of definitief verwijderen. Items in {{sectionName}} worden automatisch verwijderd na 30 dagen. Let op: items die uit {{sectionName}} zijn verwijderd, kunnen niet worden hersteld.",

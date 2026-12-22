@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "ໄຟລ໌: {{fileName}}",
   "TransactionSourceFolder": "ໂຟນເດີ: {{folderName}}",
   "TransactionSourceFormSpace": "ສະເປສແບບຟອມ: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "ຖານຄວາມຮູ້: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "ຫ້ອງ: {{roomName}}",
   "TrashAutoDeleteWarning": "ລາຍການໃນ {{sectionName}} ຈະຖືກລຶບໂດຍອັດຕະໂນມັດຫຼັງຈາກ 30 ມື້.",
   "TrashFunctionalityDescription": "ລາຍການທັງໝົດທີ່ຖືກລຶບຈາກ {{appName}} ຈະຖືກຍ້າຍມາໄວ້ບ່ອນນີ້. ທ່ານສາມາດກູ້ຄືນລາຍການທີ່ຖືກລຶບໂດຍບັງເອີນ ຫຼືລຶບພວກມັນຖາວອນ. ລາຍການໃນ {{sectionName}} ຈະຖືກລຶບໂດຍອັດຕະໂນມັດຫຼັງຈາກ 30 ມື້. ກະລຸນາຮັບຊາບວ່າ ລາຍການທີ່ຖືກລຶບຈາກ {{sectionName}} ຈະບໍ່ສາມາດກູ້ຄືນໄດ້.",

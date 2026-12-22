@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "文件: {{fileName}}",
   "TransactionSourceFolder": "文件夹: {{folderName}}",
   "TransactionSourceFormSpace": "表单空间: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "知识库: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "房间: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}}中的项目将在30天后自动删除",
   "TrashFunctionalityDescription": "从{{appName}}中删除的所有项目都会移至此处。您可以恢复误删的项目，或将其永久删除。{{sectionName}}中的项目将在30天后自动删除。请注意，从{{sectionName}}中删除的项目无法恢复。",

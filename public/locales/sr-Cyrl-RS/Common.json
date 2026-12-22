@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "Датотека: {{fileName}}",
   "TransactionSourceFolder": "Фолдер: {{folderName}}",
   "TransactionSourceFormSpace": "Простор образаца: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "База знања: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Соба: {{roomName}}",
   "TrashAutoDeleteWarning": "Ставке у {{sectionName}} се аутоматски бришу након 30 дана.",
   "TrashFunctionalityDescription": "Све избрисане ставке из {{appName}} премештају се овде. Можете повратити ставке избрисане грешком или их трајно обрисати. Ставке у {{sectionName}} се аутоматски бришу након 30 дана. Имајте на уму да ставке избрисане из {{sectionName}} не могу бити повраћене.",

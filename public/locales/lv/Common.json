@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Fails: {{fileName}}",
   "TransactionSourceFolder": "Mape: {{folderName}}",
   "TransactionSourceFormSpace": "Veidlapu telpa: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Zināšanu bāze: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Telpa: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}} sadaļā esoši vienumi tiek automātiski dzēsti pēc 30 dienām.",
   "TrashFunctionalityDescription": "Visi no {{appName}} dzēstie vienumi tiek pārvietoti šeit. Varat atjaunot vienumus, kas dzēsti nejauši, vai dzēst tos neatgriezeniski. {{sectionName}} sadaļā esoši vienumi tiek automātiski dzēsti pēc 30 dienām. Ņemiet vērā, ka no {{sectionName}} dzēstos vienumus nevar atjaunot.",

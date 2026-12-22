@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "ගොනුව: {{fileName}}",
   "TransactionSourceFolder": "ෆෝල්ඩරය: {{folderName}}",
   "TransactionSourceFormSpace": "පෝරම අවකාශය: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "දැනුම් පදනම: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "කාමරය: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}} හි ඇති අයිතම දින 30කට පසු ස්වයංක්‍රීයව මකා දමනු ලැබේ.",
   "TrashFunctionalityDescription": "{{appName}} වෙතින් මකා දැමූ සියලුම අයිතම මෙතැනට ගෙනයනු ලැබේ. වැරදීමකින් මකා දැමූ අයිතම පුනර්ස්ථාපනය කිරීමට හෝ ඒවා ස්ථිරවම මකා දැමීමට ඔබට හැකිය. {{sectionName}} හි ඇති අයිතම දින 30කට පසු ස්වයංක්‍රියව මකා දමනු ලැබේ. {{sectionName}} වෙතින් මකා දැමූ අයිතම නැවත පුනර්ස්ථාපනය කළ නොහැකි බව කරුණාකර සලකන්න.",

@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Dosya: {{fileName}}",
   "TransactionSourceFolder": "Klasör: {{folderName}}",
   "TransactionSourceFormSpace": "Form alanı: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Bilgi tabanı: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Oda: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}}'deki öğeler 30 gün sonra otomatik olarak silinir.",
   "TrashFunctionalityDescription": "{{appName}} içinden silinen tüm öğeler buraya taşınır. Yanlışlıkla silinen öğeleri geri yükleyebilir veya kalıcı olarak silebilirsiniz. {{sectionName}}'deki öğeler 30 gün sonra otomatik olarak silinir. {{sectionName}}'den silinen öğelerin geri yüklenemeyeceğini lütfen unutmayın.",

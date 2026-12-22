@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "Файл: {{fileName}}",
   "TransactionSourceFolder": "Папка: {{folderName}}",
   "TransactionSourceFormSpace": "Пространство форм: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "База знаний: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Комната: {{roomName}}",
   "TrashAutoDeleteWarning": "Элементы в разделе \"{{sectionName}}\" автоматически удаляются через 30 дней.",
   "TrashFunctionalityDescription": "Сюда перемещаются все элементы, удаленные из раздела \"{{appName}}\". Вы можете восстановить случайно удаленные элементы или удалить их навсегда. Элементы в разделе \"{{sectionName}}\" автоматически удаляются через 30 дней. Обратите внимание, что элементы, удаленные из раздела \"{{sectionName}}\", восстановить невозможно.",

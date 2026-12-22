@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "Fișier: {{fileName}}",
   "TransactionSourceFolder": "Folder: {{folderName}}",
   "TransactionSourceFormSpace": "Spațiu formulare: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Baza de cunoștințe: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Sală: {{roomName}}",
   "TrashAutoDeleteWarning": "Elementele din {{sectionName}} sunt șterse automat după 30 de zile.",
   "TrashFunctionalityDescription": "Toate elementele șterse din {{appName}} sunt mutate aici. Puteți restaura elementele șterse din greșeală sau le puteți șterge definitiv. Elementele din {{sectionName}} sunt șterse automat după 30 de zile. Rețineți că elementele șterse din {{sectionName}} nu pot fi restaurate.",

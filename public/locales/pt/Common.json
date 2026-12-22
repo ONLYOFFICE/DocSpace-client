@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Ficheiro: {{fileName}}",
   "TransactionSourceFolder": "Pasta: {{folderName}}",
   "TransactionSourceFormSpace": "Espaço de formulários: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Base de Conhecimento: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Sala: {{roomName}}",
   "TrashAutoDeleteWarning": "Itens em {{sectionName}} são automaticamente excluídos após 30 dias.",
   "TrashFunctionalityDescription": "Todos os itens excluídos de {{appName}} são movidos para aqui. Pode restaurar itens excluídos por engano ou excluí-los permanentemente. Itens em {{sectionName}} são automaticamente excluídos após 30 dias. Tenha em atenção que os itens excluídos de {{sectionName}} não podem ser restaurados.",

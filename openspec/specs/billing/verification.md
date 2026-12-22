@@ -100,21 +100,21 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | List with prices; running add-ons; backups and AI on at once; AI search rules; storage from a size; switching off | `addons:88, 107, 141, 158, 178, 203, 215, 264, 348, 366, 378, 394` | E2E-CONFIRMED |
 | Wallet services on the server | `server`, "Wallet services switched on per portal"; "Buying wallet services" | SERVER-SPEC |
 | **Add-ons need a card and credits** | | |
-| Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:448, 481, 634, 1149` | E2E-CONFIRMED |
-| A declined top-up and one nobody confirmed each buy no storage and keep the panel, with their own notice | `pages:1610, 1633` | E2E-CONFIRMED |
+| Any administrator buys what the balance covers; a short balance sends a non-payer to the payer | `pages:449, 482, 635, 1150` | E2E-CONFIRMED |
+| A declined top-up and one nobody confirmed each buy no storage and keep the panel, with their own notice | `pages:1614, 1637` | E2E-CONFIRMED |
 | Renewal from the wallet before the due date; a failed renewal sends the failure letter (what becomes of the service is not in the server specs) | `server`, "Automatic renewal of a wallet subscription" | SERVER-SPEC |
-| Unlinked card leads to the provider | `addons:291, 311, 323`; `pages:619, 634` | E2E-CONFIRMED |
+| Unlinked card leads to the provider | `addons:291, 311, 323`; `pages:620, 635` | E2E-CONFIRMED |
 | AI warning and no backups on a short wallet; failed switch turns back | `addons:122, 417, 440, 460` | E2E-CONFIRMED |
 | **Storage add-on** | | |
-| Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:337, 357, 388, 448, 481, 495, 537, 553, 579` | E2E-CONFIRMED |
+| Buy, running subscription, top up and buy, non-payer short of credits, deactivated, scheduled changes | `pages:338, 358, 389, 449, 482, 496, 538, 554, 580` | E2E-CONFIRMED |
 | Upgrade priced; downgrade scheduled; 100 GB minimum; sales above 9999 GB; cancellation; grace period; deactivated plan | `billing-storage-plan.spec.ts:156, 244, 289, 331, 344, 388, 426, 454, 481` | E2E-CONFIRMED |
-| Deactivated storage warning on the tariff page | `pages:1346, 1361, 1382` | E2E-CONFIRMED |
+| Deactivated storage warning on the tariff page | `pages:1347, 1362, 1383` | E2E-CONFIRMED |
 | **Backup, AI tools and AI search pages** | | |
-| Backup counts, enabling, balance, empty wallet, top-up, report, failure, non-payer, free plan | `pages:665, 688, 708, 730, 754, 775, 783, 813, 831, 846` | E2E-CONFIRMED |
-| AI tools and AI search usage, switches, warnings, non-payer | `pages:881, 902, 922, 941, 965, 976, 1003, 1016, 1049, 1069, 1081` | E2E-CONFIRMED |
-| Charges listed per page | `pages:1398, 1423, 1450, 1475, 1515, 1540` | E2E-CONFIRMED |
+| Backup counts, enabling, balance, empty wallet, top-up, report, failure, non-payer, free plan | `pages:666, 689, 709, 731, 755, 776, 784, 814, 832, 847` | E2E-CONFIRMED |
+| AI tools and AI search usage, switches, warnings, non-payer | `pages:882, 903, 923, 942, 966, 977, 1004, 1017, 1050, 1070, 1082` | E2E-CONFIRMED |
+| Charges listed per page | `pages:1399, 1424, 1451, 1476, 1519, 1544` | E2E-CONFIRMED |
 | **Docs Connect plan** | | |
-| Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1125, 1149, 1179, 1195, 1210, 1229, 1256, 1278, 1303` | E2E-CONFIRMED |
+| Top up and buy; non-payer; paid, deactivated, canceled, scheduled change and cancellation | `pages:1126, 1150, 1180, 1196, 1211, 1230, 1257, 1279, 1304` | E2E-CONFIRMED |
 | Sales above 999; Dev Pack minimum; unchanged edit; renewed canceled plan; deactivated paid again; checkout error | `billing-docs-connect-plan.spec.ts:135, 174, 199, 221, 342, 368` | E2E-CONFIRMED |
 | Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:110, 135, 151, 168, 189, 209, 228` | E2E-CONFIRMED |
 | **Usage and invoices** | | |

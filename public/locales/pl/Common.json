@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Plik: {{fileName}}",
   "TransactionSourceFolder": "Folder: {{folderName}}",
   "TransactionSourceFormSpace": "Obszar formularzy: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Baza wiedzy: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Pokój: {{roomName}}",
   "TrashAutoDeleteWarning": "Elementy w {{sectionName}} są automatycznie usuwane po 30 dniach.",
   "TrashFunctionalityDescription": "Wszystkie elementy usunięte z {{appName}} są przenoszone tutaj. Możesz przywrócić elementy usunięte przez pomyłkę lub usunąć je trwale. Elementy w {{sectionName}} są automatycznie usuwane po 30 dniach. Pamiętaj, że elementów usuniętych z {{sectionName}} nie można przywrócić.",

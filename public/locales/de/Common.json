@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "Datei: {{fileName}}",
   "TransactionSourceFolder": "Ordner: {{folderName}}",
   "TransactionSourceFormSpace": "Formular-Space: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Wissensdatenbank: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Raum: {{roomName}}",
   "TrashAutoDeleteWarning": "Elemente in {{sectionName}} werden nach 30 Tagen automatisch gelöscht.",
   "TrashFunctionalityDescription": "Alle gelöschten Elemente aus {{appName}} werden hierher verschoben. Sie können versehentlich gelöschte Elemente wiederherstellen oder endgültig löschen. Elemente in {{sectionName}} werden nach 30 Tagen automatisch gelöscht. Bitte beachten Sie, dass aus {{sectionName}} gelöschte Elemente nicht wiederhergestellt werden können.",

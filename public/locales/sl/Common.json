@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Datoteka: {{fileName}}",
   "TransactionSourceFolder": "Mapa: {{folderName}}",
   "TransactionSourceFormSpace": "Prostor za obrazce: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Zbirka znanja: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Soba: {{roomName}}",
   "TrashAutoDeleteWarning": "Predmeti v {{sectionName}} so samodejno izbrisani po 30 dneh.",
   "TrashFunctionalityDescription": "Vsi izbrisani elementi iz {{appName}} so premaknjeni sem. Elemente, izbrisane po pomoti, lahko obnovite ali jih trajno izbrišete. Elementi v {{sectionName}} so samodejno izbrisani po 30 dneh. Upoštevajte, da elementov, izbrisanih iz {{sectionName}}, ni mogoče obnoviti.",

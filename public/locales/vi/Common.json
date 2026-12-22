@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Tệp: {{fileName}}",
   "TransactionSourceFolder": "Thư mục: {{folderName}}",
   "TransactionSourceFormSpace": "Không gian biểu mẫu: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Cơ sở kiến thức: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Phòng: {{roomName}}",
   "TrashAutoDeleteWarning": "Các mục trong {{sectionName}} sẽ tự động bị xóa sau 30 ngày.",
   "TrashFunctionalityDescription": "Tất cả các mục đã xóa từ {{appName}} sẽ được chuyển đến đây. Bạn có thể khôi phục các mục bị xóa nhầm hoặc xóa chúng vĩnh viễn. Các mục trong {{sectionName}} sẽ tự động bị xóa sau 30 ngày. Xin lưu ý rằng các mục đã bị xóa khỏi {{sectionName}} không thể khôi phục được.",

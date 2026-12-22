@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Skedari: {{fileName}}",
   "TransactionSourceFolder": "Dosja: {{folderName}}",
   "TransactionSourceFormSpace": "Hapësira e formularëve: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Baza e njohurive: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Dhoma: {{roomName}}",
   "TrashAutoDeleteWarning": "Artikujt në {{sectionName}} fshihen automatikisht pas 30 ditësh.",
   "TrashFunctionalityDescription": "Të gjitha artikujt e fshirë nga {{appName}} zhvendosen këtu. Mund të rivendosni artikujt e fshirë gabimisht ose t'i fshini përgjithmonë. Artikujt në {{sectionName}} fshihen automatikisht pas 30 ditësh. Ju lutemi kini parasysh se artikujt e fshirë nga {{sectionName}} nuk mund të rivendosen më.",

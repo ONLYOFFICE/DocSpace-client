@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Soubor: {{fileName}}",
   "TransactionSourceFolder": "Složka: {{folderName}}",
   "TransactionSourceFormSpace": "Prostor pro formuláře: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Znalostní báze: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Místnost: {{roomName}}",
   "TrashAutoDeleteWarning": "Položky v {{sectionName}} jsou automaticky smazány po 30 dnech.",
   "TrashFunctionalityDescription": "Sem se přesouvají všechny odstraněné položky z {{appName}}. Omylem odstraněné položky můžete obnovit nebo je trvale smazat. Položky v {{sectionName}} jsou automaticky smazány po 30 dnech. Vezměte prosím na vědomí, že položky odstraněné z {{sectionName}} nelze obnovit.",

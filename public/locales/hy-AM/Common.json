@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "Ֆայլ: {{fileName}}",
   "TransactionSourceFolder": "Պանակ: {{folderName}}",
   "TransactionSourceFormSpace": "Ձևերի տարածք: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Գիտելիքների բազա: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Սենյակ: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}} բաժնի տարրերն ինքնաբերաբար ջնջվում են 30 օր հետո։",
   "TrashFunctionalityDescription": "{{appName}}-ից ջնջված բոլոր տարրերը տեղափոխվում են այստեղ։ Դուք կարող եք վերականգնել պատահաբար ջնջված տարրերը կամ ջնջել դրանք ընդմիշտ։ {{sectionName}} բաժնի տարրերը ավտոմատ ջնջվում են 30 օրից։ Խնդրում ենք նկատի ունենալ, որ {{sectionName}} բաժնից ջնջված տարրերը հնարավոր չէ վերականգնել։",

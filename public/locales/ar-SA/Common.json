@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "الملف: {{fileName}}",
   "TransactionSourceFolder": "المجلد: {{folderName}}",
   "TransactionSourceFormSpace": "مساحة النماذج: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "قاعدة المعرفة: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "الغرفة: {{roomName}}",
   "TrashAutoDeleteWarning": "يتم حذف العناصر الموجودة في {{sectionName}} تلقائيًا بعد 30 يومًا.",
   "TrashFunctionalityDescription": "يتم نقل جميع العناصر المحذوفة من {{appName}} إلى هنا. يمكنك استعادة العناصر المحذوفة عن طريق الخطأ أو حذفها نهائيًا. يتم حذف العناصر الموجودة في {{sectionName}} تلقائيًا بعد 30 يومًا. يُرجى ملاحظة أن العناصر المحذوفة من {{sectionName}} لا يمكن استعادتها.",

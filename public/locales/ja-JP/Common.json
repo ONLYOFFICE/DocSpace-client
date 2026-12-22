@@ -2699,6 +2699,7 @@
   "TransactionSourceFile": "ファイル: {{fileName}}",
   "TransactionSourceFolder": "フォルダ: {{folderName}}",
   "TransactionSourceFormSpace": "フォームスペース: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "ナレッジベース: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "ルーム: {{roomName}}",
   "TrashAutoDeleteWarning": "{{sectionName}}内のアイテムは、30日後に自動的に削除されます。",
   "TrashFunctionalityDescription": "{{appName}}から削除されたすべてのアイテムはここに移動されます。誤って削除したアイテムを復元することも、完全に削除することもできます。{{sectionName}}内のアイテムは、30日後に自動的に削除されます。{{sectionName}}から削除されたアイテムは復元できませんのでご注意ください。",

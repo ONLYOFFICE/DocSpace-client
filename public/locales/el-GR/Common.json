@@ -2698,6 +2698,7 @@
   "TransactionSourceFile": "Αρχείο: {{fileName}}",
   "TransactionSourceFolder": "Φάκελος: {{folderName}}",
   "TransactionSourceFormSpace": "Χώρος φορμών: {{formSpaceName}}",
+  "TransactionSourceKnowledgeBase": "Βάση Γνώσης: {{knowledgeBaseName}}",
   "TransactionSourceRoom": "Δωμάτιο: {{roomName}}",
   "TrashAutoDeleteWarning": "Τα αντικείμενα στην {{sectionName}} διαγράφονται αυτόματα μετά από 30 ημέρες.",
   "TrashFunctionalityDescription": "Όλα τα διαγραμμένα στοιχεία από τα {{appName}} μεταφέρονται εδώ. Μπορείτε να επαναφέρετε στοιχεία που διαγράφηκαν κατά λάθος ή να τα διαγράψετε οριστικά. Τα αντικείμενα στην {{sectionName}} διαγράφονται αυτόματα μετά από 30 ημέρες. Παρακαλούμε λάβετε υπόψη ότι τα αντικείμενα που διαγράφονται από την {{sectionName}} δεν μπορούν να επαναφερθούν.",

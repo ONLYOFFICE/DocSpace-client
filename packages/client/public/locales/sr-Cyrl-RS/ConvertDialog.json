@@ -1,5 +1,8 @@
 {
+  "ConversionFileMessage": "<1>{{title}}</1> ће бити конвертован у {{format}} ради бржег уређивања.",
+  "ConversionFilesMessage": "Ове датотеке ће бити конвертоване у Office Open XML формат ради бржег уређивања:",
   "ConversionMessage": "Сви документи које отпремите биц́е конвертовани у Office Open XML формат (docx, xlsx или pptx) ради бржег уређивања.",
+  "ConversionOtherFilesNote": "Остале датотеке ће бити отпремљене у свом изворном формату.",
   "ConvertedFileDestination": "Копија датотеке ц́е бити направљена у <strong>{{folderTitle}}</strong> фолдеру.",
   "FileUploadTitle": "Отпремање датотеке",
   "InfoCreateFileIn": "Нова '{{fileTitle}}' датотека је направљена у '{{folderTitle}}'"

@@ -33,7 +33,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 304` | UNIT-CONFIRMED |
 | Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
-| `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:253, 293`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
+| `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:276, 316`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
 | **Cancelling an upload** | | |
 | Queue stopped, parts aborted, rows pruned, bar then toast, panel hidden when empty | `upload/UploadDataStore.cancel.test.ts:57, 147, 458`; `upload/UploadDataStore.chunks.test.ts:316, 359` | UNIT-CONFIRMED |
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545` | UNIT-CONFIRMED |
@@ -44,8 +44,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:456, 557` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
 | **Conversion offered on upload** | | |
-| Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 191, 217` | UNIT-CONFIRMED |
-| Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:355-562`; `upload/UploadDataStore.retry.test.ts:367, 623` | UNIT-CONFIRMED |
+| Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 214, 240` | UNIT-CONFIRMED |
+| Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:378-585`; `upload/UploadDataStore.retry.test.ts:367, 623` | UNIT-CONFIRMED |
+| **What the conversion question names** | | |
+| One file by name and format, several in folded groups by type; the other files keep their formats | `packages/client/src/components/dialogs/ConvertDialog/__tests__/ConversionFileGroups.test.tsx:59, 73, 81, 89`; `upload/UploadDataStore.conversion.test.ts:192` | UNIT-CONFIRMED |
 | **Moving and copying** | | |
 | Folder selector, conflict check with `checkMoveOrCopyBatchItems`, progress, refresh | `packages/client/src/components/FilesSelector/index.tsx:320-344`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:47, 56`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:60` | UNIT-CONFIRMED |
 | Form filling room accepts only PDF forms, with the warning | `packages/client/src/components/FilesSelector/index.tsx:254-296` | CODE-ONLY |

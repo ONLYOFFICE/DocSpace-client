@@ -42,5 +42,5 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 |---|---|---|
 | Start page choices | Owned by `apps` | `packages/client/src/pages/Profile/Section/Body/sub-components/file-management/sub-components/__tests__/DefaultPageSetting.test.tsx` |
 | Connecting Docs Connect editors | Owned by `docs-connect` | `ds/index.js:254-400` |
-| Conversion prompt | Owned by `file-operations` | `packages/client/src/components/dialogs/ConvertDialog/index.js:107-141` |
+| Conversion prompt | Owned by `file-operations` | `packages/client/src/components/dialogs/ConvertDialog/index.js:156-190` |
 | Quick actions of a form room | Owned by `form-filling-workflow` | `quick-actions.spec.ts:241, 259` |

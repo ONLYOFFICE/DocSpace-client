@@ -131,6 +131,25 @@ password-protected conversion SHALL be retryable for that file.
 - **WHEN** a user who turned off the conversion question uploads a convertible file
 - **THEN** the file is converted without a dialog
 
+### Requirement: What the conversion question names
+
+The question SHALL name what is converted: one file by its name and the format it becomes
+(`ConvertDialog:ConversionFileMessage`); several files in groups of documents, spreadsheets and presentations, each
+with its count and format, folded until the user opens one (a group of one file is its row). When the upload also
+holds files that need no conversion, the question SHALL say they keep their formats
+(`ConvertDialog:ConversionOtherFilesNote`).
+
+#### Scenario: One file to convert next to a PDF
+
+- **WHEN** a user uploads "Contract.doc" and "Scan.pdf"
+- **THEN** the question names "Contract.doc" and ".docx", and says the other files keep their formats
+
+#### Scenario: Many files to convert
+
+- **WHEN** a user uploads nine `.doc` files and five `.xls` files
+- **THEN** the question shows "Documents" with 9 and ".docx" and "Spreadsheets" with 5 and ".xlsx", folded, and
+  opening a group lists its files
+
 ### Requirement: Moving and copying
 
 Move and Copy SHALL open the folder selector, check the chosen destination for name clashes and settle them in the

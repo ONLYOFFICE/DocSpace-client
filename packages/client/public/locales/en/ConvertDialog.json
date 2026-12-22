@@ -1,5 +1,8 @@
 {
+  "ConversionFileMessage": "<1>{{title}}</1> will be converted to {{format}} for faster editing.",
+  "ConversionFilesMessage": "These files will be converted to the Office Open XML format for faster editing:",
   "ConversionMessage": "All the documents you upload will be converted into Office Open XML format (docx, xlsx or pptx) for faster editing.",
+  "ConversionOtherFilesNote": "The other files will be uploaded in their own formats.",
   "ConvertedFileDestination": "The file copy will be created in the <strong>{{folderTitle}}</strong> folder.",
   "FileUploadTitle": "File upload",
   "InfoCreateFileIn": "The new '{{fileTitle}}' file is created in '{{folderTitle}}'"

@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "Ova radnja će ukloniti konfigurisan API ključ i onemogućiti indeksiranje dokumenata za bazu znanja. Dodavanje novih dokumenata u bazu znanja i rad sa njima neće biti dostupni dok se ne obezbedi novi ključ.",
   "ResetSettings": "Resetujte podešavanja",
   "Restore": "Povrati",
+  "RestoreAccessBadEntries": "Datoteke sa oštećenim sačuvanim ključem: {{count}}.",
+  "RestoreAccessUnchecked": "Datoteke kojima je pristup vraćen bez provere: {{count}}.",
   "RestoreAll": "Povrati sve",
   "RestoreAllRooms": "Da li ste sigurni da želite da povratite sve sobe?",
   "RestoreBackup": "Povrati",

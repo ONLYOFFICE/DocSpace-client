@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "Questa azione rimuoverà la chiave API configurata e disabiliterà l’indicizzazione dei documenti per la knowledge base. L’aggiunta di nuovi documenti e il loro utilizzo non sarà disponibile finché non verrà fornita una nuova chiave.",
   "ResetSettings": "Reimposta impostazioni",
   "Restore": "Ripristinare",
+  "RestoreAccessBadEntries": "File con una chiave memorizzata danneggiata: {{count}}.",
+  "RestoreAccessUnchecked": "File il cui accesso è stato restituito senza verifica: {{count}}.",
   "RestoreAll": "Ripristina tutto",
   "RestoreAllRooms": "Sei sicuro di voler ripristinare tutte le stanze?",
   "RestoreBackup": "Ripristino dati",

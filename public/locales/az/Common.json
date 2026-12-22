@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Bu hərəkət konfiqurasiya edilmiş API açarını siləcək və məlumat bazası üçün sənəd indeksləşdirməsini deaktiv edəcəkdir. Məlumat bazasına yeni sənədlər əlavə etmək və onlarla işləmək yeni açar təmin edilənədək mümkün olmayacaq.",
   "ResetSettings": "Tənzimləmələri sıfırla",
   "Restore": "Bərpa et",
+  "RestoreAccessBadEntries": "Saxlanılan açarı zədələnmiş fayllar: {{count}}.",
+  "RestoreAccessUnchecked": "Yoxlanılmadan girişi qaytarılan fayllar: {{count}}.",
   "RestoreAll": "Hər şeyi bərpa edin",
   "RestoreAllRooms": "Bütün otaqları bərpa etmək istədiyinizə əminsiniz?",
   "RestoreBackup": "Məlumatların bərpası",

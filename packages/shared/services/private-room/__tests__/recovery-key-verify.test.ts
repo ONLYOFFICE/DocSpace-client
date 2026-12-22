@@ -84,12 +84,12 @@ import { onRecoveryKeySettingsStale } from "../../encryption/recovery-key-trust"
 import type { RecoverySession } from "../../encryption/recovery-session";
 import {
   DELETE_BATCH,
-  HEADERS_BATCH,
   type VerifyBadEntry,
   deleteBadRecoveryWraps,
   verifyPositionName,
   verifyRecoveryWraps,
 } from "../recovery-key-verify";
+import { HEADERS_BATCH } from "../recovery-key-headers";
 
 const USER_ID = "user-1";
 const KEY_ID = "rk-1";

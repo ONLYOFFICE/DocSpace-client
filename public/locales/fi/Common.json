@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Tämä toiminto poistaa määritetyn API-avaimen ja poistaa käytöstä dokumenttien indeksoinnin tietopohjassa. Uusien dokumenttien lisääminen tietopohjaan ja niiden kanssa työskentely ei ole mahdollista ennen kuin uusi avain on annettu.",
   "ResetSettings": "Nollaa asetukset",
   "Restore": "Palauttaa",
+  "RestoreAccessBadEntries": "Tiedostot, joiden tallennettu avain on vioittunut: {{count}}.",
+  "RestoreAccessUnchecked": "Tiedostot, joiden käyttöoikeus palautettiin ilman tarkistusta: {{count}}.",
   "RestoreAll": "Palauta kaikki",
   "RestoreAllRooms": "Haluatko varmasti palauttaa kaikki huoneet?",
   "RestoreBackup": "Palauta",

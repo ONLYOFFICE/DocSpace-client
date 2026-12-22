@@ -358,6 +358,9 @@ describe("File keys are handed to the added member with a compared fingerprint a
           recoverableFiles: 2,
           returned: 2,
           notReturned: 1,
+          badEntries: 0,
+          unchecked: 0,
+          unfinished: false,
         },
       ]),
     );

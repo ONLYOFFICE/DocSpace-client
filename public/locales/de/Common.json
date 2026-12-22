@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "Diese Aktion entfernt den konfigurierten API-Schlüssel und deaktiviert die Dokumentenindizierung für die Wissensdatenbank. Das Hinzufügen neuer Dokumente zur Wissensdatenbank und die Bearbeitung dieser Dokumente sind erst wieder möglich, nachdem ein neuer Schlüssel bereitgestellt wurde.",
   "ResetSettings": "Einstellungen zurücksetzen",
   "Restore": "Wiederherstellen",
+  "RestoreAccessBadEntries": "Dateien mit beschädigtem gespeichertem Schlüssel: {{count}}.",
+  "RestoreAccessUnchecked": "Dateien, deren Zugriff ohne Prüfung wiederhergestellt wurde: {{count}}.",
   "RestoreAll": "Alle wiederherstellen",
   "RestoreAllRooms": "Sind Sie sicher, dass Sie alle Räume wiederherstellen wollen?",
   "RestoreBackup": "Wiederherstellen",

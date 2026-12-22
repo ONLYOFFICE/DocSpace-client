@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "Cette action supprimera la clé API configurée et désactivera l'indexation des documents pour la base de connaissances. L'ajout de nouveaux documents à la base de connaissances et leur utilisation seront indisponibles jusqu'à ce qu'une nouvelle clé soit fournie.",
   "ResetSettings": "Réinitialiser les paramètres",
   "Restore": "Restaurer",
+  "RestoreAccessBadEntries": "Fichiers dont la clé enregistrée est endommagée : {{count}}.",
+  "RestoreAccessUnchecked": "Fichiers dont l'accès a été rendu sans vérification : {{count}}.",
   "RestoreAll": "Restaurer tout",
   "RestoreAllRooms": "Souhaitez-vous vraiment restaurer toutes les salles ?",
   "RestoreBackup": "Restauration des données",

@@ -45,6 +45,7 @@ import type {
   TRecoveryUserKey,
 } from "../../api/privacy/types";
 import type { RecoverySession } from "../encryption/recovery-session";
+import { readRecoveryHeaders } from "./recovery-key-headers";
 
 const ROOMS_PAGE = 100;
 const FILES_PAGE = 1000;
@@ -53,7 +54,22 @@ const BATCH = 200;
 export type RestoreRoomProgress = TRecoveryRoom & {
   returned: number;
   notReturned: number;
+  /** Files whose entry holds the key of another file: nothing was written for them. */
+  badEntries: number;
+  /** Returned files whose header gave no name to compare the key with. */
+  unchecked: number;
+  /** The headers of the room could not be read, so some of its files were not tried. */
+  unfinished: boolean;
 };
+
+const notStarted = (room: TRecoveryRoom): RestoreRoomProgress => ({
+  ...room,
+  returned: 0,
+  notReturned: 0,
+  badEntries: 0,
+  unchecked: 0,
+  unfinished: false,
+});
 
 // Spec: private-rooms/encryption-core, "Access is returned to a user from the organization's entries"
 // With `room`, the hand-out of "File keys are handed to a member the organization added": that room only.
@@ -72,11 +88,11 @@ export async function restoreUserAccess(params: {
   };
 
   const rooms: RestoreRoomProgress[] = onlyRoom
-    ? [{ ...onlyRoom, returned: 0, notReturned: 0 }]
+    ? [notStarted(onlyRoom)]
     : [];
   for (let startIndex = 0; !onlyRoom && session.isOpen; startIndex += ROOMS_PAGE) {
     const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
-    for (const room of page) rooms.push({ ...room, returned: 0, notReturned: 0 });
+    rooms.push(...page.map(notStarted));
     if (page.length < ROOMS_PAGE) break;
   }
   onProgress?.(rooms.map((room) => ({ ...room })));
@@ -84,7 +100,7 @@ export async function restoreUserAccess(params: {
   for (const room of rooms) {
     let afterFileId = 0;
     let hasMore = true;
-    while (hasMore) {
+    while (hasMore && !room.unfinished) {
       if (!session.isOpen) return rooms;
       const files = await getRecoveryFiles(userId, room.roomId, afterFileId, FILES_PAGE);
       hasMore = files.hasMore && files.fileIds.length > 0;
@@ -94,18 +110,38 @@ export async function restoreUserAccess(params: {
         if (!session.isOpen) return rooms;
         const batch = files.fileIds.slice(i, i + BATCH);
         const wraps = await getRecoveryWraps(userId, room.roomId, batch);
+        if (!session.isOpen) return rooms;
+        let headers: Map<number, Uint8Array>;
+        try {
+          headers = await readRecoveryHeaders(
+            room.roomId,
+            wraps.map((wrap) => wrap.fileId),
+          );
+        } catch {
+          room.unfinished = true;
+          onProgress?.(rooms.map((r) => ({ ...r })));
+          break;
+        }
         const items: TRecoveryAccessItem[] = [];
+        const unchecked = new Set<number>();
+        let badEntries = 0;
         for (const wrap of wraps) {
           try {
-            const [entry] = await session.issue({
+            const { check, entries } = await session.issue({
               fileId: wrap.fileId,
               wrapped: wrap.privateKeyEnc,
+              header: headers.get(wrap.fileId),
               recipients: [recipient],
             });
+            if (check === "bad") {
+              badEntries += 1;
+              continue;
+            }
+            if (check === "unchecked") unchecked.add(wrap.fileId);
             items.push({
               fileId: wrap.fileId,
               publicKeyId: userKey.id,
-              privateKeyEnc: entry.privateKeyEnc,
+              privateKeyEnc: entries[0].privateKeyEnc,
             });
           } catch {
             if (!session.isOpen) return rooms;
@@ -116,12 +152,15 @@ export async function restoreUserAccess(params: {
         if (items.length > 0) {
           if (!session.isOpen) return rooms;
           const written = await setRecoveryAccess(userId, room.roomId, items);
-          returned = written.filter(
+          const accepted = written.filter(
             (item) => !item.error || item.error.statusCode === 409,
-          ).length;
+          );
+          returned = accepted.length;
+          room.unchecked += accepted.filter((item) => unchecked.has(item.fileId)).length;
         }
         room.returned += returned;
-        room.notReturned += batch.length - returned;
+        room.badEntries += badEntries;
+        room.notReturned += batch.length - returned - badEntries;
         onProgress?.(rooms.map((r) => ({ ...r })));
       }
     }

@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "이 작업은 구성된 API 키를 제거하고 지식 베이스의 문서 인덱싱을 비활성화합니다. 새로운 키가 제공될 때까지 지식 베이스에 새 문서를 추가하고 작업하는 기능은 사용할 수 없습니다.",
   "ResetSettings": "설정 초기화",
   "Restore": "복원",
+  "RestoreAccessBadEntries": "저장된 키가 손상된 파일: {{count}}개.",
+  "RestoreAccessUnchecked": "확인 없이 접근 권한이 복원된 파일: {{count}}개.",
   "RestoreAll": "전부 복구",
   "RestoreAllRooms": "모든 방을 복원하시겠습니까?",
   "RestoreBackup": "복원",

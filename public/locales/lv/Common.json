@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Šis rīcības veids izdzēsīs konfigurēto API atslēgu un atslēgs dokumentu indeksēšanu zināšanu bāzei. Pievienojot jaunus dokumentus zināšanu bāzei un strādājot ar tiem, nebūs iespējams, līdz netiks sniegta jauna atslēga.",
   "ResetSettings": "Atiestatnēt iestatījumus",
   "Restore": "Atjaunot",
+  "RestoreAccessBadEntries": "Faili ar bojātu saglabāto atslēgu: {{count}}.",
+  "RestoreAccessUnchecked": "Faili, kuriem piekļuve atgriezta bez pārbaudes: {{count}}.",
   "RestoreAll": "Atjaunot visu",
   "RestoreAllRooms": "Vai tiešām vēlaties atjaunot visas telpas?",
   "RestoreBackup": "Datu atjaunošana",

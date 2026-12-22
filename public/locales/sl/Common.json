@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "To delovanje bo odstranilo konfiguriran ključ API-ja in onemogočilo indeksiranje dokumentov za bazo znanja. Dodajanje novih dokumentov v bazo znanja in delo z njimi ne bo na voljo, dokler ne bo zagotovljen nov ključ.",
   "ResetSettings": "Ponastavi nastavitve",
   "Restore": "Obnovi",
+  "RestoreAccessBadEntries": "Datoteke s poškodovanim shranjenim ključem: {{count}}.",
+  "RestoreAccessUnchecked": "Datoteke, do katerih je bil dostop vrnjen brez preverjanja: {{count}}.",
   "RestoreAll": "Obnovi vse",
   "RestoreAllRooms": "Ali ste prepričani, da želite obnoviti vse sobe?",
   "RestoreBackup": "Obnovitev podatkov",

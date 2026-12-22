@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "此操作将删除已配置的 API 密钥并禁用知识库的文档索引。在提供新密钥之前，将无法向知识库添加新文档并对其进行操作。",
   "ResetSettings": "重置设置",
   "Restore": "恢复",
+  "RestoreAccessBadEntries": "已存储密钥损坏的文件：{{count}} 个。",
+  "RestoreAccessUnchecked": "未经检查即恢复访问的文件：{{count}} 个。",
   "RestoreAll": "全部还原",
   "RestoreAllRooms": "确定要恢复所有房间吗？",
   "RestoreBackup": "恢复",

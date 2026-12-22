@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Deze actie verwijdert de geconfigureerde API-sleutel en schakelt documentindexering voor de kennisbank uit. Het toevoegen van nieuwe documenten aan de kennisbank en het werken met deze documenten is niet beschikbaar totdat een nieuwe sleutel wordt verstrekt.",
   "ResetSettings": "Instellingen resetten",
   "Restore": "Herstel",
+  "RestoreAccessBadEntries": "Bestanden met een beschadigde opgeslagen sleutel: {{count}}.",
+  "RestoreAccessUnchecked": "Bestanden waarvan de toegang zonder controle is teruggegeven: {{count}}.",
   "RestoreAll": "Alles herstellen",
   "RestoreAllRooms": "Weet u zeker dat u alle kamers wilt herstellen?",
   "RestoreBackup": "Herstellen",

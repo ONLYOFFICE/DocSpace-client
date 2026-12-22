@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Esta ação removerá a chave de API configurada e desativará a indexação de documentos para a base de conhecimento. Adicionar novos documentos à base de conhecimento e trabalhar com eles ficará indisponível até que uma nova chave seja fornecida.",
   "ResetSettings": "Redefinir configurações",
   "Restore": "Restaurar",
+  "RestoreAccessBadEntries": "Ficheiros com uma chave armazenada danificada: {{count}}.",
+  "RestoreAccessUnchecked": "Ficheiros cujo acesso foi devolvido sem verificação: {{count}}.",
   "RestoreAll": "Restaurar tudo",
   "RestoreAllRooms": "Tem a certeza que quer restaurar todas as salas?",
   "RestoreBackup": "Restaurar",

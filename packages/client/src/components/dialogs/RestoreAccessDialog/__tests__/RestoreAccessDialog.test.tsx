@@ -61,6 +61,9 @@ const room = (returned: number, notReturned = 0): RestoreRoomProgress => ({
   recoverableFiles: 3,
   returned,
   notReturned,
+  badEntries: 0,
+  unchecked: 0,
+  unfinished: false,
 });
 
 const fakeSession = () => {
@@ -292,6 +295,18 @@ describe("A running recovery shows that the key is in memory and can be stopped"
       "Common:RestoreAccessLeft",
     );
     expect(session.isOpen).toBe(false);
+    expect(screen.queryByText("Common:RestoreAccessBadEntries")).not.toBeInTheDocument();
+    expect(screen.queryByText("Common:RestoreAccessUnchecked")).not.toBeInTheDocument();
+  });
+
+  it("Ended: files with a bad entry and files not checked", async () => {
+    await startRecovery();
+    act(() => progress([{ ...room(2), badEntries: 1, unchecked: 2 }]));
+    await act(async () => finish());
+
+    expect(screen.getByText("Common:RestoreAccessBadEntries")).toBeInTheDocument();
+    expect(screen.getByText("Common:RestoreAccessUnchecked")).toBeInTheDocument();
+    expect(screen.queryByText("Common:RestoreAccessLeft")).not.toBeInTheDocument();
   });
 
   it("Started again", async () => {

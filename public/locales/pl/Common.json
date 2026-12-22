@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Ta akcja usunie skonfigurowany klucz API i wyłączy indeksowanie dokumentów dla bazy wiedzy. Dodawanie nowych dokumentów do bazy wiedzy i praca z nimi będzie niedostępna do momentu podania nowego klucza.",
   "ResetSettings": "Zresetuj ustawienia",
   "Restore": "Odzyskaj",
+  "RestoreAccessBadEntries": "Pliki z uszkodzonym zapisanym kluczem: {{count}}.",
+  "RestoreAccessUnchecked": "Pliki, do których dostęp przywrócono bez sprawdzenia: {{count}}.",
   "RestoreAll": "Przywróć wszystko",
   "RestoreAllRooms": "Czy na pewno chcesz przywrócić wszystkie pokoje?",
   "RestoreBackup": "Przywróć",

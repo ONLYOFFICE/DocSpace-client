@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Bu işlem, yapılandırılmış API anahtarını kaldıracak ve bilgi tabanı için belge dizinlemesini devre dışı bırakacaktır. Yeni belgelerin bilgi tabanına eklenmesi ve bunlarla çalışılması, yeni bir anahtar sağlanana kadar kullanılamaz hale gelecektir.",
   "ResetSettings": "Ayarları sıfırla",
   "Restore": "Geri Yükle",
+  "RestoreAccessBadEntries": "Depolanan anahtarı hasarlı dosyalar: {{count}}.",
+  "RestoreAccessUnchecked": "Erişimi denetlenmeden geri verilen dosyalar: {{count}}.",
   "RestoreAll": "Her şeyi eski haline getir",
   "RestoreAllRooms": "Tüm odaları geri yüklemek istediğinizden emin misiniz?",
   "RestoreBackup": "Veri Geri Yükleme",

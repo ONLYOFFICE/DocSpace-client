@@ -102,6 +102,7 @@ describe("The private half of the recovery key is held by one recovery session",
       session.issue({
         fileId: FILE_ID,
         wrapped: await wrappedFor(new Uint8Array(32).fill(7)),
+        header: undefined,
         recipients: [key],
       }),
     ).rejects.toBeInstanceOf(RecoverySessionError);
@@ -112,13 +113,15 @@ describe("The private half of the recovery key is held by one recovery session",
     const dek = new Uint8Array(32).fill(9);
     const { pair, key } = await recipient();
 
-    const [entry] = await session.issue({
+    const { check, entries: [entry] } = await session.issue({
       fileId: FILE_ID,
       wrapped: await wrappedFor(dek),
+      header: await headerOf(dek, "report.docx"),
       recipients: [key],
     });
     session.close();
 
+    expect(check).toBe("good");
     expect(entry.userId).toBe(USER_ID);
     expect(
       await unwrapDEK({
@@ -131,6 +134,21 @@ describe("The private half of the recovery key is held by one recovery session",
       }),
     ).toEqual(dek);
     expect(session.isOpen).toBe(false);
+  });
+
+  it("Entry with the key of another file is not issued", async () => {
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const { key } = await recipient();
+
+    const issued = await session.issue({
+      fileId: FILE_ID,
+      wrapped: await wrappedFor(generateDEK()),
+      header: await headerOf(generateDEK(), "report.docx"),
+      recipients: [key],
+    });
+
+    expect(issued).toEqual({ check: "bad", entries: [] });
+    session.close();
   });
 
   it("Page closed", async () => {
@@ -161,6 +179,7 @@ describe("The recovery private key lives for one operation", () => {
       await session.issue({
         fileId,
         wrapped: await wrappedFor(new Uint8Array(32).fill(3), fileId),
+        header: undefined,
         recipients: [key],
       });
     }

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
 
 import { persistDeviceUnlock } from "../../encryption/device-unlock-store";
-import { generateDEK } from "../../encryption/file-keys";
+import { encryptFile, generateDEK } from "../../encryption/file-keys";
 import { wrapDekForRecoveryKey } from "../../encryption/hpke";
 import { generateIdentityKeyPair } from "../../encryption/identity";
 import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
@@ -23,6 +23,10 @@ const server = vi.hoisted(() => ({
   stored: new Map<number, string>(),
   answer409: false,
   requests: [] as string[],
+  /** The key a file is encrypted with; a file without one has no name in its header. */
+  contentKeys: new Map<number, Uint8Array>(),
+  withoutHeader: new Set<number>(),
+  headersFailIn: null as number | null,
 }));
 
 vi.mock("../../../api/privacy", () => ({
@@ -57,6 +61,23 @@ vi.mock("../../../api/privacy", () => ({
     return fileIds
       .filter((id) => files.get(id))
       .map((fileId) => ({ fileId, privateKeyEnc: files.get(fileId)! }));
+  },
+  getRecoveryKeyFileHeaders: async (roomId: number, fileIds: number[]) => {
+    server.requests.push(`headers ${roomId} ${fileIds.length}`);
+    if (server.headersFailIn === roomId) throw new Error("500");
+    return Promise.all(
+      fileIds
+        .filter((fileId) => !server.withoutHeader.has(fileId))
+        .map(async (fileId) => {
+          const dek = server.contentKeys.get(fileId);
+          const { encryptedBlob } = await encryptFile(new Uint8Array(8), {
+            dek: dek?.slice() ?? generateDEK(),
+            fileName: dek && "report.docx",
+          });
+          const header = await encryptedBlob.slice(0, 4096).arrayBuffer();
+          return { fileId, header: arrayBufferToBase64(new Uint8Array(header)) };
+        }),
+    );
   },
   setRecoveryAccess: async (
     _userId: string,
@@ -101,6 +122,7 @@ const addFiles = async (roomId: number, fileIds: number[], makerUserId = USER_ID
   for (const fileId of fileIds) {
     const dek = generateDEK();
     deks.set(fileId, dek.slice());
+    server.contentKeys.set(fileId, dek.slice());
     files.set(
       fileId,
       await wrapDekForRecoveryKey({
@@ -132,6 +154,9 @@ beforeEach(async () => {
   server.stored.clear();
   server.answer409 = false;
   server.requests.length = 0;
+  server.contentKeys.clear();
+  server.withoutHeader.clear();
+  server.headersFailIn = null;
   deks.clear();
 });
 
@@ -159,11 +184,17 @@ describe("Access is returned to a user from the organization's entries", () => {
       "rooms",
       "files 1 0",
       "wraps 1 200",
+      "headers 1 50",
+      "headers 1 50",
+      "headers 1 50",
+      "headers 1 50",
       "access 1 200",
       "wraps 1 1",
+      "headers 1 1",
       "access 1 1",
       "files 2 0",
       "wraps 2 1",
+      "headers 2 1",
       "access 2 1",
     ]);
     for (const fileId of [1, 201, 500]) {
@@ -230,7 +261,13 @@ describe("Access is returned to a user from the organization's entries", () => {
     const [room] = await restore();
 
     expect([room.filesToRecover, room.returned]).toEqual([50, 50]);
-    expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 50", "access 1 50"]);
+    expect(server.requests).toEqual([
+      "rooms",
+      "files 1 0",
+      "wraps 1 50",
+      "headers 1 50",
+      "access 1 50",
+    ]);
   });
 
   it("Entry that does not open", async () => {
@@ -259,6 +296,39 @@ describe("Access is returned to a user from the organization's entries", () => {
     const [room] = await restore();
 
     expect([room.returned, room.notReturned]).toEqual([2, 0]);
+  });
+
+  it("Entry with the key of another file", async () => {
+    await addFiles(1, [1, 2]);
+    server.contentKeys.set(2, generateDEK());
+
+    const [room] = await restore();
+
+    expect(Array.from(server.stored.keys())).toEqual([1]);
+    expect(room).toMatchObject({ returned: 1, notReturned: 0, badEntries: 1, unchecked: 0 });
+  });
+
+  it("Header without a name, or not given", async () => {
+    await addFiles(1, [1, 2, 3]);
+    server.contentKeys.delete(2);
+    server.withoutHeader.add(3);
+
+    const [room] = await restore();
+
+    expect(Array.from(server.stored.keys())).toEqual([1, 2, 3]);
+    expect(room).toMatchObject({ returned: 3, notReturned: 0, badEntries: 0, unchecked: 2 });
+  });
+
+  it("Header request failed", async () => {
+    await addFiles(1, [1, 2]);
+    await addFiles(2, [500]);
+    server.headersFailIn = 1;
+
+    const rooms = await restore();
+
+    expect(rooms[0]).toMatchObject({ returned: 0, notReturned: 0, badEntries: 0, unfinished: true });
+    expect(rooms[1]).toMatchObject({ returned: 1, unfinished: false });
+    expect(Array.from(server.stored.keys())).toEqual([500]);
   });
 
   it("Nothing kept in the browser", async () => {
@@ -306,7 +376,16 @@ describe("A running recovery can be stopped", () => {
       },
     });
 
-    expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 200", "access 1 200"]);
+    expect(server.requests).toEqual([
+      "rooms",
+      "files 1 0",
+      "wraps 1 200",
+      "headers 1 50",
+      "headers 1 50",
+      "headers 1 50",
+      "headers 1 50",
+      "access 1 200",
+    ]);
   });
 });
 
@@ -349,7 +428,7 @@ describe("File keys are handed to a member the organization added", () => {
 
     await handOut();
 
-    expect(server.requests).toEqual(["files 1 0", "wraps 1 1", "access 1 1"]);
+    expect(server.requests).toEqual(["files 1 0", "wraps 1 1", "headers 1 1", "access 1 1"]);
     expect(server.stored.has(500)).toBe(false);
   });
 
@@ -360,6 +439,17 @@ describe("File keys are handed to a member the organization added", () => {
     const room = await handOut();
 
     expect([room.returned, room.notReturned]).toEqual([1, 1]);
+    expect(server.stored.has(2)).toBe(false);
+  });
+
+  it("Bad entry", async () => {
+    await addFiles(1, [1, 2]);
+    server.rooms.get(1)!.set(3, "");
+    server.contentKeys.set(2, generateDEK());
+
+    const room = await handOut();
+
+    expect(room).toMatchObject({ returned: 1, notReturned: 1, badEntries: 1 });
     expect(server.stored.has(2)).toBe(false);
   });
 
@@ -376,7 +466,7 @@ describe("File keys are handed to a member the organization added", () => {
     const room = await handOut();
 
     expect(room.returned).toBe(50);
-    expect(server.requests).toEqual(["files 1 0", "wraps 1 50", "access 1 50"]);
+    expect(server.requests).toEqual(["files 1 0", "wraps 1 50", "headers 1 50", "access 1 50"]);
   });
 });
 

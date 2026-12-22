@@ -190,6 +190,8 @@ const RestoreAccessDialog = ({
   const total = rooms.reduce((sum, room) => sum + room.recoverableFiles, 0);
   const returned = rooms.reduce((sum, room) => sum + room.returned, 0);
   const left = rooms.reduce((sum, room) => sum + room.notReturned, 0);
+  const badEntries = rooms.reduce((sum, room) => sum + room.badEntries, 0);
+  const unchecked = rooms.reduce((sum, room) => sum + room.unchecked, 0);
 
   return (
     <ModalDialog
@@ -258,6 +260,12 @@ const RestoreAccessDialog = ({
                       ? t("Common:OrganizationKeyRoomHandOutLeft", { count: left })
                       : t("Common:RestoreAccessLeft", { count: left })}
                   </Text>
+                ) : null}
+                {badEntries > 0 ? (
+                  <Text as="p">{t("Common:RestoreAccessBadEntries", { count: badEntries })}</Text>
+                ) : null}
+                {unchecked > 0 ? (
+                  <Text as="p">{t("Common:RestoreAccessUnchecked", { count: unchecked })}</Text>
                 ) : null}
               </div>
             ) : null}

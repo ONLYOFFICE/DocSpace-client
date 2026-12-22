@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "この操作により、設定されているAPIキーが削除され、ナレッジベースの文書インデックス作成が無効になります。新しいキーを追加するまで、ナレッジベースへの文書追加や利用はできなくなります。",
   "ResetSettings": "設定をリセット",
   "Restore": "元に戻す",
+  "RestoreAccessBadEntries": "保存されたキーが破損しているファイル: {{count}}件。",
+  "RestoreAccessUnchecked": "確認なしでアクセスを戻したファイル: {{count}}件。",
   "RestoreAll": "すべて復元",
   "RestoreAllRooms": "このまますべてのルームの復元を続けますか？",
   "RestoreBackup": "データ復元",

@@ -2223,6 +2223,8 @@
   "ResetKnowledgeDescription": "Această acțiune elimină cheia API configurată și dezactivează indexarea documentelor pentru baza de cunoștințe. Nu puteți adăuga documente noi în baza de cunoștințe și nici lucra cu aceste documente până când nu furnizați o cheie nouă.",
   "ResetSettings": "Resetare setări",
   "Restore": "Restaurare",
+  "RestoreAccessBadEntries": "Fișiere cu o cheie stocată deteriorată: {{count}}.",
+  "RestoreAccessUnchecked": "Fișiere la care accesul a fost redat fără verificare: {{count}}.",
   "RestoreAll": "Restaurare totală",
   "RestoreAllRooms": "Sigur doriţi să restaurați toate sălile?",
   "RestoreBackup": "Restaurare",

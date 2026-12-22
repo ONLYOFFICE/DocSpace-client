@@ -2222,6 +2222,8 @@
   "ResetKnowledgeDescription": "Ky veprim do të heqë çelësin API të konfiguruar dhe do të çaktivizojë indeksimin e dokumenteve për bazën e njohurive. Shtimi i dokumenteve të reja në bazën e njohurive dhe puna me to nuk do të jetë e mundur deri sa të futet një çelës i ri.",
   "ResetSettings": "Rivendosni cilësimet në fillim",
   "Restore": "Rivendosni",
+  "RestoreAccessBadEntries": "Skedarë me çelës të ruajtur të dëmtuar: {{count}}.",
+  "RestoreAccessUnchecked": "Skedarë me qasje të kthyer pa kontroll: {{count}}.",
   "RestoreAll": "Rivendosni të gjitha",
   "RestoreAllRooms": "A jeni të sigurt që doni të rindizni të gjitha dhomat?",
   "RestoreBackup": "Rivendosni",

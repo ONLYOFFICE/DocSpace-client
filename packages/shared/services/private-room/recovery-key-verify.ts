@@ -35,7 +35,6 @@
 
 import {
   deleteRecoveryKeyWraps,
-  getRecoveryKeyFileHeaders,
   getRecoveryKeyRoomWraps,
   getRecoveryKeyRooms,
   setRecoveryKeyVerified,
@@ -44,10 +43,8 @@ import type { TRecoveryKeyRoom } from "../../api/privacy/types";
 import type { RecoverySession } from "../encryption/recovery-session";
 import { answerOf, passwordRefusalOf } from "../encryption/recovery-key-errors";
 import { announceSettingsStale } from "../encryption/recovery-key-trust";
-import { base64ToUint8Array } from "../encryption/utils";
+import { readRecoveryHeaders } from "./recovery-key-headers";
 
-/** The server gives the header bytes of at most this many files per call. */
-export const HEADERS_BATCH = 50;
 /** The server deletes the entries of at most this many files per call. */
 export const DELETE_BATCH = 200;
 
@@ -156,16 +153,12 @@ export async function verifyRecoveryWraps(params: {
         break;
       }
       if (!session.isOpen) return stopped();
-      const batches: number[][] = [];
-      for (let i = 0; i < page.wraps.length; i += HEADERS_BATCH) {
-        batches.push(page.wraps.slice(i, i + HEADERS_BATCH).map((wrap) => wrap.fileId));
-      }
-      const headers = new Map<number, string>();
+      let headers: Map<number, Uint8Array>;
       try {
-        const answers = await Promise.all(
-          batches.map((fileIds) => getRecoveryKeyFileHeaders(room.roomId, fileIds)),
+        headers = await readRecoveryHeaders(
+          room.roomId,
+          page.wraps.map((wrap) => wrap.fileId),
         );
-        for (const item of answers.flat()) headers.set(item.fileId, item.header);
       } catch {
         incomplete = true;
         break;
@@ -179,7 +172,7 @@ export async function verifyRecoveryWraps(params: {
             outcome = await session.check({
               fileId: wrap.fileId,
               wrapped: wrap.privateKeyEnc,
-              header: base64ToUint8Array(header),
+              header,
             });
           } catch {
             if (!session.isOpen) return stopped();

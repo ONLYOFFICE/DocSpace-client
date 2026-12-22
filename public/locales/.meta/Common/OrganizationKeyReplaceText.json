@@ -1,20 +1,26 @@
 {
   "key_path": "OrganizationKeyReplaceText",
-  "content": "A key can be replaced while no file is prepared for recovery with it. Every user will be asked to review the new key.",
-  "content_en_sha1_hash": "ecbc4b132101f85103f8c87befc8ae8da83bdc6b",
-  "created_at": "2026-12-16T11:04:29.730Z",
-  "updated_at": "2026-12-16T11:05:29.499Z",
+  "content": "You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key.",
+  "content_en_sha1_hash": "ed6738df226dea0afc851145913c477ca14b11a2",
+  "created_at": "2026-12-22T19:22:05.790Z",
+  "updated_at": "2026-12-22T19:22:44.484Z",
   "comment": {
-    "text": "Explanation above the button that replaces the organization recovery key in the Security settings: possible only while no file is prepared for recovery with the current key; every user then reviews the new key.",
+    "text": "Text of the first step of the dialog that changes the organization's recovery key, and the tooltip beside the button that opens it, in the portal settings. \"24 new words\" are the recovery phrase of the new key. \"Prepared\" files are encrypted files that hold a stored copy of their file key for the recovery key; \"stored keys\" are those copies on the server. \"Carry over\" means to make such a copy for the new key from the one of the former key. The owner is the owner of the portal.",
     "is_auto": true,
-    "updated_at": "2026-12-16T11:05:29.499Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-22T19:22:44.484Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/index.tsx",
-      "line_number": 94,
-      "context": "<OrganizationKeyAdmins canEdit={isOwner} />\n </>\n ) : null}\n {activeRecoveryKey && isOwner ? (\n <div>\n <Text as=\"p\">{t(\"Common:OrganizationKeyReplaceText\")}</Text>\n <Button\n size={ButtonSize.small}\n label={t(\"Common:OrganizationKeyReplace\")}\n testId=\"organization_key_replace\"\n scale={false}",
+      "line_number": 131,
+      "context": "onClick={() => setPanel(\"replace\")}\n />\n <HelpButton\n id=\"organization_key_replace_help\"\n tooltipContent={\n <Text fontSize=\"12px\">{t(\"Common:OrganizationKeyReplaceText\")}</Text>\n }\n />\n <Button\n size={ButtonSize.small}\n label={t(\"Common:OrganizationKeyDisable\")}",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyCreatePanel.tsx",
+      "line_number": 225,
+      "context": "total: STEPS[mode].length,\n })}\n </Text>\n {step === \"reason\" ? (\n <div className={styles.dialogBody}>\n <Text as=\"p\">{t(\"Common:OrganizationKeyReplaceText\")}</Text>\n <RadioButtonGroup\n className={styles.reasons}\n orientation=\"vertical\"\n spacing=\"8px\"\n name=\"organization_key_reason\"",
       "module": "/packages/client"
     }
   ],

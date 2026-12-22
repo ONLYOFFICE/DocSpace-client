@@ -131,6 +131,17 @@
   gap: 16px;
 }
 
+.reasons > label {
+  align-items: flex-start;
+}
+
+.reasonHint {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--settings-common-description-color);
+}
+
 .summary {
   display: flex;
   flex-direction: column;

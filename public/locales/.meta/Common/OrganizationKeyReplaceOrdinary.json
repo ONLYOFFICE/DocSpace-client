@@ -1,20 +1,20 @@
 {
-  "key_path": "OrganizationKeyReplaceRefused",
-  "content": "Files are already prepared for recovery with this key, so it cannot be replaced.",
-  "content_en_sha1_hash": "0a40546e23a012147afab58fe3216be711a9b2b1",
-  "created_at": "2026-12-16T11:04:29.768Z",
-  "updated_at": "2026-12-16T11:05:29.499Z",
+  "key_path": "OrganizationKeyReplaceOrdinary",
+  "content": "Ordinary change: nobody else knows the present words",
+  "content_en_sha1_hash": "aec68b060f84c26c8eee2cce2d340d27e7e7d1f3",
+  "created_at": "2026-12-22T19:22:05.765Z",
+  "updated_at": "2026-12-22T19:22:44.484Z",
   "comment": {
-    "text": "Error toast when the server refuses to replace the organization recovery key because files of encrypted rooms already hold an entry for it.",
+    "text": "First of two radio options in the dialog that changes the organization's recovery key; they ask for the reason of the change. \"The present words\" are the 24 words of the key that is about to be replaced. \"Nobody else\" means nobody but the recovery administrators who hold them.",
     "is_auto": true,
-    "updated_at": "2026-12-16T11:05:29.499Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-22T19:22:44.484Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyCreatePanel.tsx",
-      "line_number": 132,
-      "context": "onClose();\n } catch (error) {\n if (error instanceof RecoveryKeyPasswordRefusedError) {\n setPasswordRefused(true);\n } else if (mode === \"replace\" && statusOf(error) === 409) {\n toastr.error(t(\"Common:OrganizationKeyReplaceRefused\"));\n onClose();\n } else {\n toastr.error(error as Error);\n }\n } finally {",
+      "line_number": 237,
+      "context": "dataTestId=\"organization_key_reason\"\n selected={reason ?? undefined}\n options={[\n {\n value: \"ordinary\",\n label: t(\"Common:OrganizationKeyReplaceOrdinary\"),\n dataTestId: \"organization_key_reason_ordinary\",\n },\n {\n value: \"exposed\",\n label: (",
       "module": "/packages/client"
     }
   ],

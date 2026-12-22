@@ -201,7 +201,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 
 | Key | Text |
 |---|---|
-| OrganizationKeyReplaceText (changed) | You will get 24 new words. Files prepared with the present key keep their preparation until you carry them over to the new key and the owner deletes the old stored keys. Every user will be asked to review the new key. |
+| OrganizationKeyReplaceText (changed) | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key. |
 | OrganizationKeyReplaceOrdinary | Ordinary change: nobody else knows the present words |
 | OrganizationKeyReplaceExposed | Someone else may know the present words |
 | OrganizationKeyReplaceExposedText | Files that were returned to users with the present key stay closed until you return them again. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. |
@@ -209,7 +209,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyChangeText | The key was changed on {{date}}. Former key fingerprint: |
 | OrganizationKeyChangeLeft | Files prepared with the former key only: {{count}} |
 | OrganizationKeyChangeBlocks | Until the change is finished, the key cannot be disabled or changed again. |
-| OrganizationKeyChangeDeleteAdvice | All files are prepared with the new key. Check the prepared files, then delete the stored keys of the former key. |
+| OrganizationKeyChangeDeleteAdvice | No files depend on the former key any more. Check the prepared files, then delete the stored keys of the former key. |
 | OrganizationKeyChangeOwnerDeletes | Only the owner can delete the stored keys of the former key. |
 | OrganizationKeyCarryOver | Carry files over |
 | OrganizationKeyCarryOverFormerWords | Enter the 24 words of the former key. |

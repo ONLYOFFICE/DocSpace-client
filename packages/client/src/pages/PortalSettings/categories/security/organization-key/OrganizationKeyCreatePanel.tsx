@@ -38,7 +38,6 @@ import { observer } from "mobx-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import {
   confirmRecoveryWords,
   generateRecoveryKey,
@@ -55,6 +54,7 @@ import { createPasswordHash } from "@docspace/shared/utils/common";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { PasswordInput } from "@onlyoffice/apps-ui-kit/components/password-input";
 import { InputType, TextInput } from "@onlyoffice/apps-ui-kit/components/text-input";
@@ -70,25 +70,15 @@ import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-clos
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
 
-type Step = "words" | "confirm" | "password";
-const STEPS: Step[] = ["words", "confirm", "password"];
-
-/** Whether a file is prepared with the current key; the server decides when the rooms cannot be read. */
-const isAnyFilePrepared = async () => {
-  try {
-    let afterRoomId = 0;
-    for (;;) {
-      const { rooms, hasMore } = await getRecoveryKeyRooms(afterRoomId);
-      if (rooms.some((room) => room.totalFiles > room.uncoveredFiles)) return true;
-      if (!hasMore || rooms.length === 0) return false;
-      afterRoomId = rooms[rooms.length - 1].roomId;
-    }
-  } catch {
-    return false;
-  }
+type Step = "reason" | "words" | "confirm" | "password";
+type Reason = "ordinary" | "exposed";
+const STEPS: Record<"create" | "replace", Step[]> = {
+  create: ["words", "confirm", "password"],
+  replace: ["reason", "words", "confirm", "password"],
 };
 
 // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
+// Spec: private-rooms/key-management, "The change asks whether the words may be known to others"
 export const OrganizationKeyCreatePanel = observer(({
   mode,
   onClose,
@@ -100,7 +90,7 @@ export const OrganizationKeyCreatePanel = observer(({
   const { settingsStore, filesSettingsStore } = useStores();
   const draft = useRef<RecoveryKeyDraft | null>(null);
   const [words, setWords] = useState<string[]>([]);
-  const [step, setStep] = useState<Step>("words");
+  const [step, setStep] = useState<Step>(STEPS[mode][0]);
   const passwordId = useId();
   const [typed, setTyped] = useState<string[]>([]);
   const [typedWrong, setTypedWrong] = useState(false);
@@ -108,32 +98,34 @@ export const OrganizationKeyCreatePanel = observer(({
   const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
   const passwordRefused = refusal !== null;
   const [isLoading, setIsLoading] = useState(false);
-  const [isImpossible, setIsImpossible] = useState(false);
+  const [reason, setReason] = useState<Reason | null>(null);
+  const [isSettingsRead, setIsSettingsRead] = useState(false);
+
+  const alive = useRef(true);
+  const makeWords = async () => {
+    const made = await generateRecoveryKey();
+    if (!alive.current) return;
+    draft.current = made;
+    setWords(made.words.split(" "));
+    setTyped(made.positions.map(() => ""));
+  };
 
   useEffect(() => {
-    let alive = true;
-    const prepare = async () => {
-      const impossible = mode === "replace" && (await isAnyFilePrepared());
-      if (!alive) return;
-      if (impossible) {
-        setIsImpossible(true);
-        return;
-      }
-      const made = await generateRecoveryKey();
-      if (!alive) return;
-      draft.current = made;
-      setWords(made.words.split(" "));
-      setTyped(made.positions.map(() => ""));
-    };
-    prepare();
+    alive.current = true;
+    if (mode === "create") makeWords();
+    else filesSettingsStore.refreshRecoveryKey().then(() => setIsSettingsRead(true));
     return () => {
-      alive = false;
+      alive.current = false;
       draft.current = null;
     };
   }, []);
 
   const onCreatedByOther = () => {
     toastr.error(t("Common:OrganizationKeyCreatedByOther"));
+    onClose();
+  };
+  const onStateChanged = () => {
+    toastr.error(t("Common:OrganizationKeyStateChanged"));
     onClose();
   };
 
@@ -143,6 +135,12 @@ export const OrganizationKeyCreatePanel = observer(({
     if (mode !== "create" || isLoading || !activeFingerprint) return;
     if (activeFingerprint !== draft.current?.fingerprint) onCreatedByOther();
   }, [activeFingerprint, isLoading]);
+
+  const isChangeOpen = !!filesSettingsStore.recoveryKey?.formerKey;
+  useEffect(() => {
+    if (mode !== "replace" || isLoading || !isChangeOpen || !activeFingerprint) return;
+    if (activeFingerprint !== draft.current?.fingerprint) onStateChanged();
+  }, [isChangeOpen, activeFingerprint, isLoading]);
 
   // Spec: private-rooms/key-management, "A dialog of the organization key with something to lose asks before it closes"
   const { requestClose, confirmation } = useKeyDialogCloseGuard({
@@ -172,7 +170,7 @@ export const OrganizationKeyCreatePanel = observer(({
       const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
       setPassword("");
       if (mode === "create") await registerRecoveryKey(current, passwordHash);
-      else await replaceRecoveryKey(current, passwordHash, false);
+      else await replaceRecoveryKey(current, passwordHash, reason === "exposed");
       await filesSettingsStore.refreshRecoveryKey();
       toastr.success(t("Common:OrganizationKeyCreated"));
       onClose();
@@ -182,13 +180,9 @@ export const OrganizationKeyCreatePanel = observer(({
       } else if (error instanceof RecoveryKeyPasswordRefusedError) {
         setRefusal("refused");
       } else if (answerOf(error)?.status === 409) {
-        if (mode === "create") {
-          await filesSettingsStore.refreshRecoveryKey();
-          onCreatedByOther();
-        } else {
-          toastr.error(t("Common:OrganizationKeyReplaceRefused"));
-          onClose();
-        }
+        await filesSettingsStore.refreshRecoveryKey();
+        if (mode === "create") onCreatedByOther();
+        else onStateChanged();
       } else {
         toastr.error(error as Error);
       }
@@ -207,7 +201,7 @@ export const OrganizationKeyCreatePanel = observer(({
         dataTestId="organization_key_create_panel"
       >
         <ModalDialog.Header>
-          {isImpossible
+          {step === "reason"
             ? t("Common:OrganizationKeyReplace")
             : step === "words"
               ? t("Common:OrganizationKeyWordsTitle")
@@ -216,17 +210,49 @@ export const OrganizationKeyCreatePanel = observer(({
                 : t("Common:OrganizationKeyPasswordTitle")}
         </ModalDialog.Header>
         <ModalDialog.Body>
-          {isImpossible ? null : (
-            <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
-              {mode === "create"
-                ? t("Common:OrganizationKeyCreate")
-                : t("Common:OrganizationKeyReplace")}
-              {" \u00b7 "}
-              {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
-            </Text>
-          )}
-          {isImpossible ? (
-            <Text as="p">{t("Common:OrganizationKeyReplaceRefused")}</Text>
+          <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
+            {mode === "create"
+              ? t("Common:OrganizationKeyCreate")
+              : t("Common:OrganizationKeyReplace")}
+            {" \u00b7 "}
+            {t("Common:KeySetupStep", {
+              step: STEPS[mode].indexOf(step) + 1,
+              total: STEPS[mode].length,
+            })}
+          </Text>
+          {step === "reason" ? (
+            <div className={styles.dialogBody}>
+              <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
+              <RadioButtonGroup
+                className={styles.reasons}
+                orientation="vertical"
+                spacing="8px"
+                name="organization_key_reason"
+                aria-label={t("Common:OrganizationKeyReplace")}
+                dataTestId="organization_key_reason"
+                selected={reason ?? undefined}
+                options={[
+                  {
+                    value: "ordinary",
+                    label: t("Common:OrganizationKeyReplaceOrdinary"),
+                    dataTestId: "organization_key_reason_ordinary",
+                  },
+                  {
+                    value: "exposed",
+                    label: (
+                      <>
+                        {t("Common:OrganizationKeyReplaceExposed")}
+                        <span className={styles.reasonHint}>
+                          {t("Common:OrganizationKeyReplaceExposedText")}
+                        </span>
+                      </>
+                    ),
+                    dataTestId: "organization_key_reason_exposed",
+                  },
+                ]}
+                onClick={(e) => setReason(e.target.value as Reason)}
+              />
+            </div>
           ) : step === "words" ? (
             <div className={styles.dialogBody}>
               <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
@@ -311,16 +337,40 @@ export const OrganizationKeyCreatePanel = observer(({
           )}
         </ModalDialog.Body>
         <ModalDialog.Footer>
-          {isImpossible ? null : step === "words" ? (
+          {step === "reason" ? (
             <Button
               primary
               size={ButtonSize.normal}
               scale
               label={t("Common:Next")}
-              isDisabled={!current}
-              testId="organization_key_words_next"
-              onClick={() => setStep("confirm")}
+              isDisabled={!reason || !isSettingsRead || isChangeOpen}
+              testId="organization_key_reason_next"
+              onClick={() => {
+                setStep("words");
+                if (!current) makeWords();
+              }}
             />
+          ) : step === "words" ? (
+            <>
+              <Button
+                primary
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:Next")}
+                isDisabled={!current}
+                testId="organization_key_words_next"
+                onClick={() => setStep("confirm")}
+              />
+              {mode === "replace" ? (
+                <Button
+                  size={ButtonSize.normal}
+                  scale
+                  label={t("Common:Back")}
+                  testId="organization_key_words_back"
+                  onClick={() => setStep("reason")}
+                />
+              ) : null}
+            </>
           ) : step === "confirm" ? (
             <>
               <Button
@@ -354,7 +404,7 @@ export const OrganizationKeyCreatePanel = observer(({
           <Button
             size={ButtonSize.normal}
             scale
-            label={isImpossible ? t("Common:CloseButton") : t("Common:CancelButton")}
+            label={t("Common:CancelButton")}
             testId="organization_key_cancel"
             onClick={onClose}
           />

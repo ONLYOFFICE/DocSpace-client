@@ -3,7 +3,7 @@
   "content": "Files need your attention: {{count}}",
   "content_en_sha1_hash": "840429efa6131f1542f4ac8caafcb710ac30266f",
   "created_at": "2026-12-22T14:32:46.785Z",
-  "updated_at": "2026-12-22T14:34:25.834Z",
+  "updated_at": "2026-12-22T14:51:13.028Z",
   "comment": {
     "text": "Heading above the groups of failed files in the upload panel, and the text of the error toast shown while the file list is open. {{count}} is the number of files that need an action from the user; it follows the colon so that nothing is declined.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 244,
+      "line_number": 249,
       "context": "className={styles.groupsTitle}\n fontSize=\"16px\"\n lineHeight=\"22px\"\n fontWeight={700}\n >\n {t(\"FilesNeedAttention\", { count: uploadErrorsCount })}\n </Text>\n {uploadErrorGroups.map(({ group, files }) => (\n <ErrorGroup key={group} group={group} files={files} />\n ))}\n </div>",
       "module": "/packages/client"
     },

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Nuk u ngarkuan: {{count}}",
   "FilesUploaded": "U ngarkuan: {{count}}",
   "FilesWaiting": "Në pritje: {{count}}",
+  "FileTooLarge": "Skedari është shumë i madh",
+  "FileTooLargeDescription": "Mund të ngarkoni skedarë deri në {{size}}.",
   "HideInput": "Fshihni",
   "NotEnoughStorage": "Nuk ka hapësirë të mjaftueshme ruajtjeje",
   "NotEnoughStorageDescription": "Lironi hapësirë ose përmirësoni planin tuaj, pastaj provoni përsëri.",

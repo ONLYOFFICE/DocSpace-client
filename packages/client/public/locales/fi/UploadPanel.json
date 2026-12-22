@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Lataamatta: {{count}}",
   "FilesUploaded": "Ladattu: {{count}}",
   "FilesWaiting": "Odottaa: {{count}}",
+  "FileTooLarge": "Tiedosto on liian suuri",
+  "FileTooLargeDescription": "Voit ladata tiedostoja, joiden koko on enintään {{size}}.",
   "HideInput": "Piilota",
   "NotEnoughStorage": "Tallennustila ei riitä",
   "NotEnoughStorageDescription": "Vapauta tilaa tai päivitä suunnitelmasi ja yritä uudelleen.",

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Yüklenmedi: {{count}}",
   "FilesUploaded": "Yüklendi: {{count}}",
   "FilesWaiting": "Bekliyor: {{count}}",
+  "FileTooLarge": "Dosya çok büyük",
+  "FileTooLargeDescription": "Boyutu en fazla {{size}} olan dosyaları yükleyebilirsiniz.",
   "HideInput": "Gizle",
   "NotEnoughStorage": "Yeterli depolama alanı yok",
   "NotEnoughStorageDescription": "Alan açın veya planınızı yükseltin, ardından tekrar deneyin.",

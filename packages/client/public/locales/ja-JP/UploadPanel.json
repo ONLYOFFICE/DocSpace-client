@@ -6,6 +6,8 @@
   "FilesNotUploaded": "未アップロード：{{count}}",
   "FilesUploaded": "アップロード済み：{{count}}",
   "FilesWaiting": "待機中：{{count}}",
+  "FileTooLarge": "ファイルが大きすぎます",
+  "FileTooLargeDescription": "アップロードできるファイルのサイズは{{size}}までです。",
   "HideInput": "隠す",
   "NotEnoughStorage": "ストレージの空き容量が不足しています",
   "NotEnoughStorageDescription": "空き容量を確保するかプランをアップグレードしてから、もう一度お試しください。",

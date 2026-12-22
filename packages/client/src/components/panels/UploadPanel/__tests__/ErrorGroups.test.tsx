@@ -44,6 +44,7 @@ const { stores } = vi.hoisted(() => ({
   stores: {
     uploadDataStore: {} as Record<string, unknown>,
     filesSettingsStore: { getIconSrc: () => "icon.svg" },
+    currentQuotaStore: { maxFileSizeByQuota: 1024 },
   },
 }));
 
@@ -183,6 +184,24 @@ describe("ErrorGroups", () => {
     ).toBe(retry);
     expect(screen.getByTestId("upload_error_skip_failed").textContent).toBe(
       skip,
+    );
+  });
+
+  it("names the limit for files that are too large and offers only the skip", () => {
+    renderGroups(
+      failedFiles(2).map((item) => ({ ...item, isTooLarge: true })),
+    );
+
+    const group = within(screen.getByTestId("upload_error_group_size"));
+    expect(group.getByText("FileTooLarge")).toBeInTheDocument();
+    expect(group.getByText("FileTooLargeDescription")).toBeInTheDocument();
+    expect(group.getAllByText(/^1 /)).toHaveLength(2);
+    expect(group.queryByTestId("upload_error_retry_size")).toBeNull();
+
+    fireEvent.click(group.getByTestId("upload_error_skip_size"));
+
+    expect(stores.uploadDataStore.skipUploadErrors).toHaveBeenCalledWith(
+      "size",
     );
   });
 

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Не загружено: {{count}}",
   "FilesUploaded": "Загружено: {{count}}",
   "FilesWaiting": "В очереди: {{count}}",
+  "FileTooLarge": "Слишком большой файл",
+  "FileTooLargeDescription": "Можно загружать файлы размером до {{size}}.",
   "HideInput": "Скрыть",
   "NotEnoughStorage": "Недостаточно места в хранилище",
   "NotEnoughStorageDescription": "Освободите место или обновите тарифный план, затем повторите попытку.",

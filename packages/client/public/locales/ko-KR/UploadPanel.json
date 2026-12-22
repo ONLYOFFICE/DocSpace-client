@@ -6,6 +6,8 @@
   "FilesNotUploaded": "업로드되지 않음: {{count}}",
   "FilesUploaded": "업로드됨: {{count}}",
   "FilesWaiting": "대기 중: {{count}}",
+  "FileTooLarge": "파일이 너무 큼",
+  "FileTooLargeDescription": "최대 {{size}} 크기의 파일을 업로드할 수 있습니다.",
   "HideInput": "숨기기",
   "NotEnoughStorage": "저장 공간이 부족합니다",
   "NotEnoughStorageDescription": "공간을 확보하거나 플랜을 업그레이드한 후 다시 시도하세요.",

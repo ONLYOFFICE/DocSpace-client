@@ -49,6 +49,7 @@ import type {
 import type FilesFilter from "@docspace/shared/api/files/filter";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
+import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
 import type { TConflictResolveDialogData } from "SRC_DIR/components/dialogs/ConflictResolveDialog/ConflictResolveDialog.types";
 
@@ -269,6 +270,8 @@ class UploadDataStore {
 
   userStore: UserStore;
 
+  currentQuotaStore: CurrentQuotasStore;
+
   files: TUploadFile[] = [];
 
   /** Member key changes refused during this session (`userId:publicKey`). */
@@ -342,6 +345,7 @@ class UploadDataStore {
     dialogsStore: DialogsStore,
     filesSettingsStore: FilesSettingsStore,
     userStore: UserStore,
+    currentQuotaStore: CurrentQuotasStore,
   ) {
     makeAutoObservable(this, { memberFanOutChain: false });
     this.settingsStore = settingsStore;
@@ -353,6 +357,7 @@ class UploadDataStore {
     this.dialogsStore = dialogsStore;
     this.filesSettingsStore = filesSettingsStore;
     this.userStore = userStore;
+    this.currentQuotaStore = currentQuotaStore;
   }
 
   deleteMovedEncryptedSource = (moveSource: MoveSourceRef) =>

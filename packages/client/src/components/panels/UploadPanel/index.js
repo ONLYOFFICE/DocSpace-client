@@ -62,6 +62,7 @@ const GROUP_TITLES = {
   password: (t) => t("Common:PasswordRequired"),
   storage: (t) => t("NotEnoughStorage"),
   failed: (t) => t("UploadFailed"),
+  size: (t) => t("FileTooLarge"),
 };
 
 class UploadPanelComponent extends React.Component {

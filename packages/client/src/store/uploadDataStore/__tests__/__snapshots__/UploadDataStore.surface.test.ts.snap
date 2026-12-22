@@ -27,6 +27,7 @@ exports[`UploadDataStore — public surface > exposes a stable set of public mem
   "convertedFromFiles",
   "copyAsAction",
   "copyToAction",
+  "currentQuotaStore",
   "currentUploadNumber",
   "deleteMovedEncryptedSource",
   "dialogsStore",

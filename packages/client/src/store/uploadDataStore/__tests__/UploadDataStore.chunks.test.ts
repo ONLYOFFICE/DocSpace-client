@@ -1066,6 +1066,60 @@ describe("UploadDataStore.startSessionFunc — quota cascade", () => {
     ]);
     expect(store.finishUploadFilesCalled).toBe(true);
   });
+
+  it.each([
+    ["over the file size limit", 2048, ["too-large", "none"], 2],
+    ["within the file size limit", 8192, ["quota", "quota"], 1],
+    ["with no known limit", undefined, ["quota", "quota"], 1],
+    ["with an unlimited size", -1, ["quota", "quota"], 1],
+  ] as const)(
+    "tells a file %s from a lack of space",
+    async (_, maxFileSizeByQuota, expected, sessions) => {
+      const { store } = createTestUploadDataStore({
+        currentQuotaStore: { maxFileSizeByQuota },
+      });
+      const files = [4096, 1024].map((size, i) =>
+        makeUploadFile({
+          uniqueId: `s-${i}`,
+          file: makeBrowserFile(`s-${i}.docx`, size),
+        }),
+      );
+      store.files = files;
+      store.uploadedFilesHistory = files.map((f) => ({ ...f }));
+      store.uploaded = false;
+      store.currentUploadNumber = 1;
+
+      vi.mocked(filesApi.startUploadSession)
+        .mockRejectedValueOnce({
+          response: {
+            status: 402,
+            data: {
+              error: {
+                message: "The maximum file size is exceeded (2 KB).",
+                type: "ASC.Core.Tenants.TenantQuotaException",
+              },
+            },
+          },
+        })
+        .mockReturnValue(new Promise(() => {}));
+
+      void store.startSessionFunc(0, t);
+
+      await vi.waitFor(() => expect(store.files[0].error).toBeTruthy());
+      await vi.waitFor(() =>
+        expect(filesApi.startUploadSession).toHaveBeenCalledTimes(sessions),
+      );
+
+      [store.files, store.uploadedFilesHistory].forEach((list) =>
+        expect(
+          list.map((f) =>
+            f.isTooLarge ? "too-large" : f.isQuotaError ? "quota" : "none",
+          ),
+        ).toEqual(expected),
+      );
+      expect(store.quotaErrorRaised).toBe(sessions === 1);
+    },
+  );
 });
 
 describe("UploadDataStore.parallelUploading — semaphore", () => {

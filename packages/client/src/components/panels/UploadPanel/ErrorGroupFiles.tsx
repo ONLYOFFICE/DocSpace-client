@@ -80,7 +80,7 @@ const Row = ({
     <ErrorFileRow
       item={data.files[index]}
       group={data.group}
-      withSize={data.group === "storage"}
+      withSize={data.group === "storage" || data.group === "size"}
     />
   </div>
 );

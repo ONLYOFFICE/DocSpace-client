@@ -46,9 +46,9 @@ export const useErrorGroupActions = ({
   const { t } = useTranslation(["UploadPanel", "Common"]);
   const { uploadDataStore } = useStores();
 
-  const isPassword = group === "password";
+  const canRetry = group !== "password" && group !== "size";
   const failedCount = files.filter((file) => file.error).length;
-  const isRetrying = !isPassword && failedCount < files.length;
+  const isRetrying = canRetry && failedCount < files.length;
   const isSingle = files.length === 1;
 
   const getRetryLabel = () => {
@@ -61,15 +61,15 @@ export const useErrorGroupActions = ({
   };
 
   return {
-    retry: isPassword
-      ? null
-      : {
+    retry: canRetry
+      ? {
           label: getRetryLabel(),
           isDisabled: isRetrying,
           onClick: () => {
             void uploadDataStore.retryUploadErrors(t, group);
           },
-        },
+        }
+      : null,
     skip: isRetrying
       ? null
       : {

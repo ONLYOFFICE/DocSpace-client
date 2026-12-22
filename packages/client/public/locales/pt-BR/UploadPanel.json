@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Não carregados: {{count}}",
   "FilesUploaded": "Carregados: {{count}}",
   "FilesWaiting": "Aguardando: {{count}}",
+  "FileTooLarge": "O arquivo é muito grande",
+  "FileTooLargeDescription": "Você pode carregar arquivos de até {{size}}.",
   "HideInput": "Ocultar",
   "NotEnoughStorage": "Armazenamento insuficiente",
   "NotEnoughStorageDescription": "Libere espaço ou atualize seu plano e tente novamente.",

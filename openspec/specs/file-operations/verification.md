@@ -29,7 +29,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | The renamed item is selected again | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:42` | UNIT-CONFIRMED |
 | **Uploading files and folders** | | |
 | Session in parts, finalize once, slot freed and next file chained | `upload/UploadDataStore.chunks.test.ts:94, 141, 212, 780` | UNIT-CONFIRMED |
-| At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1072` | UNIT-CONFIRMED |
+| At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1126` | UNIT-CONFIRMED |
 | Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 304` | UNIT-CONFIRMED |
 | Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
@@ -44,9 +44,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:457, 559` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
 | **Failed files in the upload panel** | | |
-| Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 55, 64, 74, 80, 100, 126, 149, 161` | UNIT-CONFIRMED |
+| Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 56, 65, 75, 81, 103, 129, 152, 164` | UNIT-CONFIRMED |
 | View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:93, 101, 109, 123, 145, 161, 190, 199, 211, 236, 263, 287, 300, 316, 328, 360, 375, 386, 409` | UNIT-CONFIRMED |
-| Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:132, 140, 153, 161, 175, 189, 204, 221, 236, 260, 274, 285` | UNIT-CONFIRMED |
+| Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:133, 141, 154, 162, 176, 208, 223, 240, 255, 279, 293, 304` | UNIT-CONFIRMED |
+| A file over the size limit: own group, limit, no retry, the queue goes on | `upload/UploadDataStore.chunks.test.ts:1070`, `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:190` | UNIT-CONFIRMED |
 | Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |
 | Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 214, 240` | UNIT-CONFIRMED |

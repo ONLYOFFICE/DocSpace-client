@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Nav augšupielādēti: {{count}}",
   "FilesUploaded": "Augšupielādēti: {{count}}",
   "FilesWaiting": "Gaida: {{count}}",
+  "FileTooLarge": "Fails ir pārāk liels",
+  "FileTooLargeDescription": "Varat augšupielādēt failus, kuru izmērs nepārsniedz {{size}}.",
   "HideInput": "Paslēpt",
   "NotEnoughStorage": "Krātuvē nepietiek vietas",
   "NotEnoughStorageDescription": "Atbrīvojiet vietu vai jauniniet savu plānu, pēc tam mēģiniet vēlreiz.",

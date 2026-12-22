@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Не передано: {{count}}",
   "FilesUploaded": "Передано: {{count}}",
   "FilesWaiting": "У черзі: {{count}}",
+  "FileTooLarge": "Файл завеликий",
+  "FileTooLargeDescription": "Можна передавати файли розміром до {{size}}.",
   "HideInput": "Сховати",
   "NotEnoughStorage": "Недостатньо місця у сховищі",
   "NotEnoughStorageDescription": "Звільніть місце або оновіть план, а потім повторіть спробу.",

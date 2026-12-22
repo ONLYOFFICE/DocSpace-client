@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Chưa tải lên: {{count}}",
   "FilesUploaded": "Đã tải lên: {{count}}",
   "FilesWaiting": "Đang chờ: {{count}}",
+  "FileTooLarge": "Tệp quá lớn",
+  "FileTooLargeDescription": "Bạn có thể tải lên các tệp có kích thước tối đa {{size}}.",
   "HideInput": "Ẩn",
   "NotEnoughStorage": "Không đủ dung lượng lưu trữ",
   "NotEnoughStorageDescription": "Hãy giải phóng dung lượng hoặc nâng cấp gói, rồi thử lại.",

@@ -123,14 +123,21 @@ retry SHALL re-upload exactly the files that failed for quota.
 ### Requirement: Failed files in the upload panel
 
 Without errors the upload panel SHALL be a plain list of files. Opened after an error, it SHALL start with a summary and
-the failed files grouped by reason: password required, not enough storage, other failures. A group SHALL be retried or
-skipped as a whole, except that each protected file takes its own password; a retried file SHALL stay in its group until
-it is done. An error while the list is open SHALL leave the list in place, with a way back to the groups and one toast.
+the failed files grouped by reason: password required, not enough storage, other failures, file is too large. A group
+SHALL be retried or skipped as a whole, except that each protected file takes its own password; a retried file SHALL
+stay in its group until it is done. An error while the list is open SHALL leave the list in place, with a way back to
+the groups and one toast.
 
 #### Scenario: Panel opened after an error
 
 - **WHEN** some files of an upload failed and the user opens the panel
 - **THEN** it shows how many files were uploaded and the failed ones by reason, not mixed into the list
+
+#### Scenario: File over the size limit
+
+- **WHEN** the server refuses a file for quota and the file is larger than the `file_size` limit in the portal quota that
+  the user receives
+- **THEN** it goes to its own group with the limit and no retry, and the rest of the queue keeps uploading
 
 #### Scenario: Error while the list is open
 

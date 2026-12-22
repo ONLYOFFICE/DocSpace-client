@@ -3,7 +3,7 @@
   "content": "Retrying",
   "content_en_sha1_hash": "fabe33d8df71778e413a5b2f3b1605aafd78a7ce",
   "created_at": "2026-12-22T14:32:46.855Z",
-  "updated_at": "2026-12-22T14:34:25.834Z",
+  "updated_at": "2026-12-22T14:51:13.042Z",
   "comment": {
     "text": "Label of the disabled retry button of an error group in the upload panel while its files are being uploaded again. Describes an action in progress, not a command. Short label of a small button.",
     "is_auto": true,
@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupActions.ts",
       "line_number": 55,
-      "context": "const failedCount = files.filter((file) => file.error).length;\n const isRetrying = !isPassword && failedCount < files.length;\n const isSingle = files.length === 1;\n \n const getRetryLabel = () => {\n if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");",
+      "context": "const failedCount = files.filter((file) => file.error).length;\n const isRetrying = canRetry && failedCount < files.length;\n const isSingle = files.length === 1;\n \n const getRetryLabel = () => {\n if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");",
       "module": "/packages/client"
     }
   ],

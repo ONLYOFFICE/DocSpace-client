@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Nenahraté: {{count}}",
   "FilesUploaded": "Nahraté: {{count}}",
   "FilesWaiting": "Čaká: {{count}}",
+  "FileTooLarge": "Súbor je príliš veľký",
+  "FileTooLargeDescription": "Môžete nahrávať súbory s veľkosťou až {{size}}.",
   "HideInput": "Skryť",
   "NotEnoughStorage": "Nedostatok miesta v úložisku",
   "NotEnoughStorageDescription": "Uvoľnite miesto alebo upgradujte plán a potom to skúste znova.",

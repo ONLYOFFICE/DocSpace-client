@@ -87,6 +87,7 @@ export type TUploadFile = {
   inAction?: boolean;
   inConversion?: boolean;
   isQuotaError?: boolean;
+  isTooLarge?: boolean;
   errorShown?: boolean;
   isCalculated?: boolean;
   needPassword?: boolean;

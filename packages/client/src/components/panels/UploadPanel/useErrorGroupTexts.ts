@@ -35,10 +35,15 @@
 
 import { useTranslation } from "react-i18next";
 
+import { getConvertedQuota } from "@docspace/shared/utils/common";
+
 import type { TUploadErrorGroup } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
+import { useStores } from "SRC_DIR/store/useStore";
 
 export const useErrorGroupTexts = (group: TUploadErrorGroup) => {
   const { t } = useTranslation(["UploadPanel", "Common"]);
+  const { currentQuotaStore } = useStores();
+  const { maxFileSizeByQuota } = currentQuotaStore;
 
   switch (group) {
     case "password":
@@ -47,6 +52,15 @@ export const useErrorGroupTexts = (group: TUploadErrorGroup) => {
       return {
         title: t("NotEnoughStorage"),
         description: t("NotEnoughStorageDescription"),
+      };
+    case "size":
+      return {
+        title: t("FileTooLarge"),
+        description: maxFileSizeByQuota
+          ? t("FileTooLargeDescription", {
+              size: getConvertedQuota(t, maxFileSizeByQuota),
+            })
+          : "",
       };
     default:
       return {

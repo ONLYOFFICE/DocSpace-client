@@ -46,6 +46,7 @@ describe("getUploadErrorGroup", () => {
   it.each([
     ["password", { action: "convert", error: "password", needPassword: true }],
     ["storage", { error: "Quota exceeded", isQuotaError: true }],
+    ["size", { error: "Maximum file size exceeded", isTooLarge: true }],
     ["failed", { error: "Server error" }],
     ["failed", { action: "converted", error: "Failed to convert" }],
   ] as const)("puts a failed file into %s", (group, file) => {
@@ -77,8 +78,9 @@ describe("getUploadErrorGroup", () => {
 });
 
 describe("splitUploadHistory", () => {
-  it("orders the groups as password, storage, failed and drops the empty ones", () => {
+  it("orders the groups as password, storage, failed, size and drops the empty ones", () => {
     const history = [
+      makeUploadFile({ uniqueId: "l", error: "Too large", isTooLarge: true }),
       makeUploadFile({ uniqueId: "f", error: "Server error" }),
       makeUploadFile({ uniqueId: "ok", action: "uploaded" }),
       makeUploadFile({ uniqueId: "p", error: "password", needPassword: true }),
@@ -92,6 +94,7 @@ describe("splitUploadHistory", () => {
     ).toEqual([
       ["password", ["p"]],
       ["failed", ["f"]],
+      ["size", ["l"]],
     ]);
   });
 });

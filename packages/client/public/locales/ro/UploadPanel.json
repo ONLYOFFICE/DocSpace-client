@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Neîncărcate: {{count}}",
   "FilesUploaded": "Încărcate: {{count}}",
   "FilesWaiting": "În așteptare: {{count}}",
+  "FileTooLarge": "Fișierul este prea mare",
+  "FileTooLargeDescription": "Puteți încărca fișiere de până la {{size}}.",
   "HideInput": "Ascunde",
   "NotEnoughStorage": "Spațiu de stocare insuficient",
   "NotEnoughStorageDescription": "Eliberați spațiu sau actualizați planul, apoi încercați din nou.",

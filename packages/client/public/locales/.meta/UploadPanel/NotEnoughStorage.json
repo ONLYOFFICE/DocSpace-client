@@ -3,7 +3,7 @@
   "content": "Not enough storage",
   "content_en_sha1_hash": "894af9ff64183f80a1be3c29587fb03751138564",
   "created_at": "2026-12-22T10:47:25.280Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "updated_at": "2026-12-22T14:51:13.036Z",
   "comment": {
     "text": "Title of an error group in the upload panel and of the page with its files: the files do not fit into the storage quota.",
     "is_auto": true,
@@ -13,14 +13,14 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/index.js",
-      "line_number": 62,
-      "context": "const TOAST_TIMEOUT = 60000;\n \n const GROUP_TITLES = {\n password: (t) => t(\"Common:PasswordRequired\"),\n storage: (t) => t(\"NotEnoughStorage\"),\n failed: (t) => t(\"UploadFailed\"),\n };\n \n class UploadPanelComponent extends React.Component {\n errorsToastId = null;",
+      "line_number": 63,
+      "context": "const TOAST_TIMEOUT = 60000;\n \n const GROUP_TITLES = {\n password: (t) => t(\"Common:PasswordRequired\"),\n storage: (t) => t(\"NotEnoughStorage\"),\n failed: (t) => t(\"UploadFailed\"),\n size: (t) => t(\"FileTooLarge\"),\n };\n \n class UploadPanelComponent extends React.Component {",
       "module": "/packages/client"
     },
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupTexts.ts",
-      "line_number": 48,
-      "context": "switch (group) {\n case \"password\":\n return { title: t(\"Common:PasswordRequired\"), description: \"\" };\n case \"storage\":\n return {\n title: t(\"NotEnoughStorage\"),\n description: t(\"NotEnoughStorageDescription\"),\n };\n default:\n return {\n title: t(\"UploadFailed\"),",
+      "line_number": 53,
+      "context": "switch (group) {\n case \"password\":\n return { title: t(\"Common:PasswordRequired\"), description: \"\" };\n case \"storage\":\n return {\n title: t(\"NotEnoughStorage\"),\n description: t(\"NotEnoughStorageDescription\"),\n };\n case \"size\":\n return {\n title: t(\"FileTooLarge\"),",
       "module": "/packages/client"
     }
   ],

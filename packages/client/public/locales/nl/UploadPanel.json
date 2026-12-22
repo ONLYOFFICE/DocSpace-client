@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Niet geüpload: {{count}}",
   "FilesUploaded": "Geüpload: {{count}}",
   "FilesWaiting": "In de wachtrij: {{count}}",
+  "FileTooLarge": "Bestand is te groot",
+  "FileTooLargeDescription": "U kunt bestanden tot {{size}} uploaden.",
   "HideInput": "Verbergen",
   "NotEnoughStorage": "Onvoldoende opslagruimte",
   "NotEnoughStorageDescription": "Maak ruimte vrij of upgrade uw abonnement en probeer het opnieuw.",

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Not uploaded: {{count}}",
   "FilesUploaded": "Uploaded: {{count}}",
   "FilesWaiting": "Waiting: {{count}}",
+  "FileTooLarge": "File is too large",
+  "FileTooLargeDescription": "You can upload files up to {{size}}.",
   "HideInput": "Hide",
   "NotEnoughStorage": "Not enough storage",
   "NotEnoughStorageDescription": "Free up space or upgrade your plan, then try again.",

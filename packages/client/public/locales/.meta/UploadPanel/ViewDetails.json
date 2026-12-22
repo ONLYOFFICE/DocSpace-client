@@ -3,7 +3,7 @@
   "content": "View details",
   "content_en_sha1_hash": "badd385121c5861ac693b59ad8c160fdf7994344",
   "created_at": "2026-12-22T10:47:25.395Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "updated_at": "2026-12-22T14:51:13.042Z",
   "comment": {
     "text": "Link in the toast about failed uploads; opens the page of the upload panel with the error groups. Verb, imperative.",
     "is_auto": true,
@@ -13,7 +13,7 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/UploadErrorsToast.tsx",
-      "line_number": 64,
+      "line_number": 62,
       "context": "fontSize=\"12px\"\n isHovered\n dataTestId=\"upload_errors_toast_details\"\n onClick={() => uploadDataStore.setUploadPanelView(\"errors\")}\n >\n {t(\"ViewDetails\")}\n </Link>\n </div>\n );\n },\n );",
       "module": "/packages/client"
     }

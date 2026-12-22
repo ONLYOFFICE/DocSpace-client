@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Δεν μεταφορτώθηκαν: {{count}}",
   "FilesUploaded": "Μεταφορτώθηκαν: {{count}}",
   "FilesWaiting": "Σε αναμονή: {{count}}",
+  "FileTooLarge": "Το αρχείο είναι πολύ μεγάλο",
+  "FileTooLargeDescription": "Μπορείτε να μεταφορτώσετε αρχεία μεγέθους έως {{size}}.",
   "HideInput": "Απόκρυψη",
   "NotEnoughStorage": "Δεν υπάρχει αρκετός αποθηκευτικός χώρος",
   "NotEnoughStorageDescription": "Ελευθερώστε χώρο ή αναβαθμίστε το πρόγραμμά σας και δοκιμάστε ξανά.",

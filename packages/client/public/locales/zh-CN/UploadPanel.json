@@ -6,6 +6,8 @@
   "FilesNotUploaded": "未上传：{{count}}",
   "FilesUploaded": "已上传：{{count}}",
   "FilesWaiting": "等待中：{{count}}",
+  "FileTooLarge": "文件过大",
+  "FileTooLargeDescription": "您可以上传最大 {{size}} 的文件。",
   "HideInput": "隐藏",
   "NotEnoughStorage": "存储空间不足",
   "NotEnoughStorageDescription": "请释放空间或升级套餐，然后重试。",

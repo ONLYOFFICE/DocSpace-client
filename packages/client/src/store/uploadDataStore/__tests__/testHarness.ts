@@ -141,6 +141,7 @@ export type UploadFakeStores = {
   dialogsStore: FakeStore;
   filesSettingsStore: FakeStore;
   userStore: FakeStore;
+  currentQuotaStore: FakeStore;
 };
 
 const defaultFakes = (): UploadFakeStores => ({
@@ -182,6 +183,7 @@ const defaultFakes = (): UploadFakeStores => ({
     storeOriginalFiles: false,
   },
   userStore: fakeUserStore(),
+  currentQuotaStore: { maxFileSizeByQuota: undefined },
 });
 
 export type UploadHarnessOverrides = Partial<UploadFakeStores> & {
@@ -213,6 +215,7 @@ export const createTestUploadDataStore = (
       fakes.dialogsStore,
       fakes.filesSettingsStore,
       fakes.userStore,
+      fakes.currentQuotaStore,
     ] as unknown as ConstructorParameters<typeof UploadDataStore>),
   );
 

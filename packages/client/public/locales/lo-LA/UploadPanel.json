@@ -6,6 +6,8 @@
   "FilesNotUploaded": "ບໍ່ໄດ້ອັບໂຫຼດ: {{count}}",
   "FilesUploaded": "ອັບໂຫຼດແລ້ວ: {{count}}",
   "FilesWaiting": "ກຳລັງລໍຖ້າ: {{count}}",
+  "FileTooLarge": "ໄຟລ໌ໃຫຍ່ເກີນໄປ",
+  "FileTooLargeDescription": "ທ່ານສາມາດອັບໂຫຼດໄຟລ໌ທີ່ມີຂະໜາດສູງສຸດ {{size}}.",
   "HideInput": "ເຊື່ອງ",
   "NotEnoughStorage": "ພື້ນທີ່ເກັບຂໍ້ມູນບໍ່ພຽງພໍ",
   "NotEnoughStorageDescription": "ລຶບຂໍ້ມູນ ຫຼືອັບເກຣດແຜນ ແລ້ວລອງໃໝ່.",

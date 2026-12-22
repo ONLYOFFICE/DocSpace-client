@@ -3,7 +3,7 @@
   "content": "Something went wrong. Try again.",
   "content_en_sha1_hash": "4244e822a06c6b8a10bfbd81b1c3e1a2e0b3c376",
   "created_at": "2026-12-22T14:32:46.889Z",
-  "updated_at": "2026-12-22T14:34:25.834Z",
+  "updated_at": "2026-12-22T14:51:13.047Z",
   "comment": {
     "text": "Description under the title of the error group with files that failed for a reason other than a password or storage space; shown when the files themselves are not listed. Two sentences: a general error and advice to try again.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupTexts.ts",
-      "line_number": 54,
-      "context": "description: t(\"NotEnoughStorageDescription\"),\n };\n default:\n return {\n title: t(\"UploadFailed\"),\n description: t(\"UploadFailedDescription\"),\n };\n }\n };",
+      "line_number": 68,
+      "context": ": \"\",\n };\n default:\n return {\n title: t(\"UploadFailed\"),\n description: t(\"UploadFailedDescription\"),\n };\n }\n };",
       "module": "/packages/client"
     }
   ],

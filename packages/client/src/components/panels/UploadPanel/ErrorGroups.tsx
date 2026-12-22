@@ -177,7 +177,12 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
       ) : null}
 
       {visibleFiles.map((item) => (
-        <ErrorFileRow key={item.uniqueId} item={item} group={group} />
+        <ErrorFileRow
+          key={item.uniqueId}
+          item={item}
+          group={group}
+          withSize={group === "size"}
+        />
       ))}
 
       {isLong && isPassword ? (

@@ -3,7 +3,7 @@
   "content": "Retry all",
   "content_en_sha1_hash": "b6345a4d469e7b24d8cc4390342c3cee0485fa57",
   "created_at": "2026-12-22T14:32:46.842Z",
-  "updated_at": "2026-12-22T14:34:25.834Z",
+  "updated_at": "2026-12-22T14:51:13.044Z",
   "comment": {
     "text": "Button on an error group in the upload panel, next to the link that skips all files. Verb, imperative: upload all failed files of the group again. Short label of a small button.",
     "is_auto": true,
@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupActions.ts",
       "line_number": 60,
-      "context": "if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");\n };\n \n return {\n retry: isPassword\n ? null",
+      "context": "if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");\n };\n \n return {\n retry: canRetry\n ? {",
       "module": "/packages/client"
     }
   ],

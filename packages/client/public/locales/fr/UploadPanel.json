@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Non téléversés : {{count}}",
   "FilesUploaded": "Téléversés : {{count}}",
   "FilesWaiting": "En attente : {{count}}",
+  "FileTooLarge": "Le fichier est trop volumineux",
+  "FileTooLargeDescription": "Vous pouvez téléverser des fichiers de {{size}} maximum.",
   "HideInput": "Masquer",
   "NotEnoughStorage": "Espace de stockage insuffisant",
   "NotEnoughStorageDescription": "Libérez de l'espace ou améliorez votre abonnement, puis réessayez.",

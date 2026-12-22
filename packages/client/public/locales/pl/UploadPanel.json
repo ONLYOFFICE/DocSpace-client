@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Nie przesłano: {{count}}",
   "FilesUploaded": "Przesłano: {{count}}",
   "FilesWaiting": "Oczekuje: {{count}}",
+  "FileTooLarge": "Plik jest za duży",
+  "FileTooLargeDescription": "Możesz przesyłać pliki o rozmiarze do {{size}}.",
   "HideInput": "Ukryj",
   "NotEnoughStorage": "Za mało miejsca",
   "NotEnoughStorageDescription": "Zwolnij miejsce lub uaktualnij plan, a następnie spróbuj ponownie.",

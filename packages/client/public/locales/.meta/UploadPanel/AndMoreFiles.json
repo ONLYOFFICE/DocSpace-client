@@ -3,7 +3,7 @@
   "content": "and {{count}} more",
   "content_en_sha1_hash": "4bf16b67bd335b3268d8f9ebaaf655cd3a075524",
   "created_at": "2026-12-22T10:47:25.163Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "updated_at": "2026-12-22T14:51:13.027Z",
   "comment": {
     "text": "Link under the first three protected files of an error group in the upload panel; opens the full list. {{count}} is how many files are hidden. Continues the list above, so it starts with a lowercase letter.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 188,
-      "context": "fontWeight={600}\n className={styles.more}\n dataTestId={`upload_error_show_${group}`}\n onClick={() => setUploadPanelView(group)}\n >\n {t(\"AndMoreFiles\", { count: files.length - VISIBLE_FILES_COUNT })}\n </Link>\n ) : null}\n \n {failedCount > 0 ? (\n <div className={styles.groupActions}>",
+      "line_number": 198,
+      "context": "fontWeight={600}\n className={styles.more}\n dataTestId={`upload_error_show_${group}`}\n onClick={() => setUploadPanelView(group)}\n >\n {t(\"AndMoreFiles\", { count: files.length - VISIBLE_FILES_COUNT })}\n </Link>\n ) : null}\n \n <div className={styles.groupActions}>\n {retry ? (",
       "module": "/packages/client"
     }
   ],

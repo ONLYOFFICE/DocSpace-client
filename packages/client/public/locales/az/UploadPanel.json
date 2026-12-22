@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Yüklənmədi: {{count}}",
   "FilesUploaded": "Yükləndi: {{count}}",
   "FilesWaiting": "Gözləyir: {{count}}",
+  "FileTooLarge": "Fayl çox böyükdür",
+  "FileTooLargeDescription": "Ölçüsü {{size}} qədər olan faylları yükləyə bilərsiniz.",
   "HideInput": "Gizlət",
   "NotEnoughStorage": "Yaddaşda kifayət qədər yer yoxdur",
   "NotEnoughStorageDescription": "Yer boşaldın və ya planı təkmilləşdirin, sonra yenidən cəhd edin.",

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Није отпремљено: {{count}}",
   "FilesUploaded": "Отпремљено: {{count}}",
   "FilesWaiting": "На чекању: {{count}}",
+  "FileTooLarge": "Датотека је превелика",
+  "FileTooLargeDescription": "Можете отпремати датотеке величине до {{size}}.",
   "HideInput": "Сакриј",
   "NotEnoughStorage": "Нема довољно простора у складишту",
   "NotEnoughStorageDescription": "Ослободите простор или надоградите план, па покушајте поново.",

@@ -35,7 +35,7 @@
 
 import type { TUploadFile } from "./helpers";
 
-export type TUploadErrorGroup = "password" | "storage" | "failed";
+export type TUploadErrorGroup = "password" | "storage" | "failed" | "size";
 
 export type TUploadPanelView = "list" | "errors" | TUploadErrorGroup;
 
@@ -63,7 +63,12 @@ export type TUploadSummary = {
   notUploaded: number;
 };
 
-const GROUP_ORDER: TUploadErrorGroup[] = ["password", "storage", "failed"];
+const GROUP_ORDER: TUploadErrorGroup[] = [
+  "password",
+  "storage",
+  "failed",
+  "size",
+];
 
 const isDone = (file: TUploadFile) =>
   file.action === "uploaded" || file.action === "converted";
@@ -73,6 +78,7 @@ export const getUploadErrorGroup = (
 ): TUploadErrorGroup | null => {
   if (file.error) {
     if (file.needPassword) return "password";
+    if (file.isTooLarge) return "size";
 
     return file.isQuotaError ? "storage" : "failed";
   }
@@ -119,6 +125,7 @@ export const splitUploadHistory = (
     password: [],
     storage: [],
     failed: [],
+    size: [],
   };
   const split = {
     listFiles: new Array<TUploadFile>(),

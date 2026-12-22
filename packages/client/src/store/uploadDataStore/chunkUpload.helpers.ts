@@ -830,6 +830,12 @@ export async function startSessionFuncImpl(
     .finally(() => settleUploadQueue(self, t));
 }
 
+const isOverFileSizeLimit = (self: UploadDataStore, size: number) => {
+  const limit = self.currentQuotaStore.maxFileSizeByQuota;
+
+  return !!limit && limit > 0 && size > limit;
+};
+
 /** Fails a file whose upload session or chunks were refused, quota included. */
 function failUploadSession(
   self: UploadDataStore,
@@ -852,17 +858,23 @@ function failUploadSession(
     errorMessage = error as string;
   }
 
-  const isQuota = isQuotaError(error);
+  const isRefusedByQuota = isQuotaError(error);
+  const isTooLarge =
+    isRefusedByQuota &&
+    isOverFileSizeLimit(self, self.files[indexOfFile].file.size);
+  const isQuota = isRefusedByQuota && !isTooLarge;
 
   runInAction(() => {
     self.files[indexOfFile].error = errorMessage;
     self.files[indexOfFile].isQuotaError = isQuota;
+    self.files[indexOfFile].isTooLarge = isTooLarge;
     const fileIndex = self.uploadedFilesHistory.findIndex(
       (f) => f.uniqueId === self.files[indexOfFile].uniqueId,
     );
     if (fileIndex > -1) {
       self.uploadedFilesHistory[fileIndex].error = errorMessage;
       self.uploadedFilesHistory[fileIndex].isQuotaError = isQuota;
+      self.uploadedFilesHistory[fileIndex].isTooLarge = isTooLarge;
     }
 
     if (isQuota && !self.quotaErrorRaised) {

@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Некачени: {{count}}",
   "FilesUploaded": "Качени: {{count}}",
   "FilesWaiting": "Изчакващи: {{count}}",
+  "FileTooLarge": "Файлът е твърде голям",
+  "FileTooLargeDescription": "Можете да качвате файлове с размер до {{size}}.",
   "HideInput": "Скрий",
   "NotEnoughStorage": "Няма достатъчно място за съхранение",
   "NotEnoughStorageDescription": "Освободете място или надградете плана си и опитайте отново.",

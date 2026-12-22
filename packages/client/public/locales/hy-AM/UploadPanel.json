@@ -6,6 +6,8 @@
   "FilesNotUploaded": "Չվերբեռնված՝ {{count}}",
   "FilesUploaded": "Վերբեռնված՝ {{count}}",
   "FilesWaiting": "Սպասում է՝ {{count}}",
+  "FileTooLarge": "Ֆայլը չափազանց մեծ է",
+  "FileTooLargeDescription": "Կարող եք վերբեռնել մինչև {{size}} չափի ֆայլեր:",
   "HideInput": "Թաքցնել",
   "NotEnoughStorage": "Պահեստում բավարար տարածք չկա",
   "NotEnoughStorageDescription": "Ազատեք տարածք կամ թարմացրեք ձեր պլանը, ապա կրկին փորձեք:",

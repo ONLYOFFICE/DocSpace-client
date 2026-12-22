@@ -3,7 +3,7 @@
   "content": "Done",
   "content_en_sha1_hash": "e9b450d14bc2363d292c84f17cfad5cfbd58a458",
   "created_at": "2025-05-19T21:30:49.950Z",
-  "updated_at": "2026-12-22T10:47:50.061Z",
+  "updated_at": "2026-12-22T14:51:12.961Z",
   "comment": {
     "text": "This is a button label. It appears on a conversion or upload panel, indicating that the file is ready for processing.",
     "is_auto": true,
@@ -19,8 +19,8 @@
     },
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorFileRow.tsx",
-      "line_number": 98,
-      "context": "forwardedRef={inputRef}\n />\n <Button\n size={ButtonSize.small}\n primary\n label={t(\"Ready\")}\n onClick={onSubmit}\n isDisabled={!password.trim()}\n testId=\"upload_error_password_submit\"\n />\n </div>",
+      "line_number": 101,
+      "context": "forwardedRef={inputRef}\n />\n <Button\n size={ButtonSize.small}\n primary\n label={t(\"Ready\")}\n onClick={onSubmit}\n isDisabled={isChecking || !password.trim()}\n testId=\"upload_error_password_submit\"\n />\n </div>",
       "module": "/packages/client"
     }
   ],

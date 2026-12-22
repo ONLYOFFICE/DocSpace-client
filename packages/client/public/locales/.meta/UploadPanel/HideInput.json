@@ -3,7 +3,7 @@
   "content": "Hide",
   "content_en_sha1_hash": "34d8b60fe25332f7b98585e82e753eaf502c3e50",
   "created_at": "2025-05-19T21:30:49.949Z",
-  "updated_at": "2026-12-22T10:47:50.050Z",
+  "updated_at": "2026-12-22T14:51:12.954Z",
   "comment": {
     "text": "This is a button label that appears when a password input field is visible, allowing the user to hide it.",
     "is_auto": true,
@@ -19,7 +19,7 @@
     },
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorFileRow.tsx",
-      "line_number": 172,
+      "line_number": 174,
       "context": "item.uniqueId,\n !isPasswordVisible,\n )\n }\n >\n {isPasswordVisible ? t(\"HideInput\") : t(\"Common:EnterPassword\")}\n </Link>\n ) : null}\n \n {isUploading ? (\n <>",
       "module": "/packages/client"
     }

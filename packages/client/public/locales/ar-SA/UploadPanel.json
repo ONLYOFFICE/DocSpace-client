@@ -6,6 +6,8 @@
   "FilesNotUploaded": "لم يتم تحميلها: {{count}}",
   "FilesUploaded": "تم التحميل: {{count}}",
   "FilesWaiting": "في الانتظار: {{count}}",
+  "FileTooLarge": "الملف كبير جدًا",
+  "FileTooLargeDescription": "يمكنك تحميل ملفات يصل حجمها إلى {{size}}.",
   "HideInput": "اخفاء",
   "NotEnoughStorage": "مساحة التخزين غير كافية",
   "NotEnoughStorageDescription": "أفرغ مساحة أو قم بترقية خطتك، ثم حاول مرة أخرى.",

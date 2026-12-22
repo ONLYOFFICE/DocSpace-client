@@ -6,6 +6,8 @@
   "FilesNotUploaded": "උඩුගත කර නැත: {{count}}",
   "FilesUploaded": "උඩුගත කෙරිණි: {{count}}",
   "FilesWaiting": "රැඳී සිටී: {{count}}",
+  "FileTooLarge": "ගොනුව ඉතා විශාලයි",
+  "FileTooLargeDescription": "ඔබට {{size}} දක්වා ප්‍රමාණයේ ගොනු උඩුගත කළ හැකිය.",
   "HideInput": "සඟවන්න",
   "NotEnoughStorage": "ප්‍රමාණවත් ගබඩා ඉඩක් නැත",
   "NotEnoughStorageDescription": "ඉඩ හළ කරන්න හෝ ඔබගේ සැලැස්ම උසස් කර නැවත උත්සාහ කරන්න.",

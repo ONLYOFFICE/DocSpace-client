@@ -86,6 +86,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:99-314` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:181-421` | E2E-CONFIRMED |
 | An item or widget that names no section: Files, Accounts and Settings, not Developer Tools | `article-navigation.spec.ts:403`; `article-widget.spec.ts:299`; `helpers/navigation.test.ts:50, 57` | E2E-CONFIRMED |
+| **Plugin counters and notifications** | | |
+| Counter with a panel, without one, none for `0` or an empty one | `article-notifications.spec.ts:185, 247`; `packages/client/src/components/AppsSidebar/__tests__/usePluginNavGroup.test.tsx:67, 82, 89` | E2E-CONFIRMED |
+| Messages by day, the newest first, one with an unreadable date last | `article-notifications.spec.ts:185`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/notifications.helpers.test.ts:46, 56` | E2E-CONFIRMED |
+| A click closes the panel and runs the action of the message, its attachment or the location icon | `article-notifications.spec.ts:200, 211`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:131, 147, 235` | E2E-CONFIRMED |
+| Mark read runs the plugin's own, absent without one, closed with an error toast when it fails, closed when it never finishes | `article-notifications.spec.ts:185`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:109, 186, 205, 297` | E2E-CONFIRMED |
+| A plugin that fails, returns no list or an entry that cannot be drawn, or never answers: the panel closes with an error toast | `article-notifications.spec.ts:233`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:220, 286` | E2E-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |

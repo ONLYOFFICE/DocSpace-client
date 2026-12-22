@@ -50,6 +50,7 @@ import type {
   TPanelPosition,
 } from "./NewFilesBadge.types";
 import { NewFilesPanel } from "./sub-components/NewFilesPanel";
+import { NotificationPanel } from "./sub-components/PluginNotifications/NotificationPanel";
 
 const MARGIN_BADGE = 4;
 const MARGIN_WINDOW = 42;
@@ -57,9 +58,10 @@ const PANEL_WIDTH = 400;
 const PANEL_HEIGHT = 500;
 
 const NewFilesBadge = ({
-  newFilesCount,
+  newFilesCount = 0,
   folderId,
   folderIds,
+  pluginBadge,
 
   isRoom,
   mute,
@@ -397,7 +399,8 @@ const NewFilesBadge = ({
     onPanelHide();
   }, [folderId, newFilesPanelFolderId, onPanelHide]);
 
-  const label = newFilesCount > 999 ? "999+" : newFilesCount;
+  const count = pluginBadge?.label ?? newFilesCount;
+  const label = typeof count === "number" && count > 999 ? "999+" : count;
 
   return (
     <>
@@ -413,7 +416,15 @@ const NewFilesBadge = ({
         onMouseLeave={onMouseLeave}
         isMutedBadge={mute}
       />
-      {showPanel ? (
+      {showPanel && pluginBadge ? (
+        <NotificationPanel
+          position={panelPosition}
+          source={pluginBadge.source}
+          icon={pluginBadge.icon}
+          onClose={onPanelHide}
+        />
+      ) : null}
+      {showPanel && !pluginBadge ? (
         <NewFilesPanel
           position={panelPosition}
           folderId={folderId}

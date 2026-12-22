@@ -176,6 +176,29 @@ Developer Tools.
 - **WHEN** a user opens a plugin page address with an item key no plugin owns
 - **THEN** the client navigates away from the plugin route
 
+### Requirement: Plugin counters and notifications
+
+A sidebar entry SHALL show the counter its plugin sets, and none for `0` or an empty one. When the entry has
+notifications, its counter SHALL open a panel of the plugin's messages as plain text, by day, the newest first; a
+click on a message SHALL close the panel and run its action, and Mark read SHALL be left to the plugin. When a plugin
+fails or does not answer, its panel SHALL close with an error toast.
+
+#### Scenario: Attachment of a message
+
+- **WHEN** a user clicks the attachment of a message, or the location icon next to it, and the plugin gave it an action
+- **THEN** the panel closes and that action runs instead of the message's own
+
+#### Scenario: Plugin that fails to load its messages
+
+- **WHEN** a user opens the counter of an entry whose plugin fails to load its messages
+- **THEN** the panel closes, a toast titled with the entry's label says `Common:SomethingWentWrong`, and the other
+  entries' panels still open
+
+#### Scenario: Messages that cannot be drawn
+
+- **WHEN** a plugin returns an empty entry, or a title that is not text
+- **THEN** the plugin counts as failed, and the page around the panel keeps working
+
 ### Requirement: Profile entries
 
 A plugin SHALL add entries to the profile menu, a tab to the profile after the portal's own that opens by its address

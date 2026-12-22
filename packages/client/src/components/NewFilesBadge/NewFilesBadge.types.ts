@@ -47,10 +47,14 @@ import type FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import type FilesStore from "SRC_DIR/store/FilesStore";
 import type SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
 
+import type { PluginBadge } from "./sub-components/PluginNotifications/PluginNotifications.types";
+
 export type NewFilesBadgeProps = {
-  newFilesCount: number;
+  newFilesCount?: number;
   folderId: string | number;
   folderIds?: (string | number)[];
+  /** A plugin's own counter and messages, shown instead of the new files. */
+  pluginBadge?: PluginBadge;
 
   isRoom?: boolean;
   mute?: boolean;

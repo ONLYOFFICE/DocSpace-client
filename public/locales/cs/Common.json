@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Soubory připravené k obnovení",
   "OrganizationKeyCoverageUnchecked": "Nezkontrolováno: {{count}}",
   "OrganizationKeyCoverAll": "Připravit všechny soubory",
-  "OrganizationKeyCoverOthers": "Aby se soubory těchto místností připravily, musí portál otevřít některý z jejich členů.",
+  "OrganizationKeyCoverOthers": "Soubory těchto místností se připraví, když portál otevře některý z jejich členů.",
   "OrganizationKeyCoverRunning": "Soubory se už připravují na jiné kartě prohlížeče.",
   "OrganizationKeyCreatedByOther": "Klíč již vytvořil jiný správce.",
   "OrganizationKeyDeleteNow": "Odstranit hned",

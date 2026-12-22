@@ -179,7 +179,8 @@ progress kept in the browser, returning access from the former key directly.
     entries 2.2 to 3.3 s (Node, three rounds). The button that deletes bad entries: its
     label takes 228 px and has 310 px at a width of 1440 and 768, 285 px at 375 and
     230 px at 320 (Chromium in Docker, English). The kit cuts a longer label with an
-    ellipsis, so the translations are looked at on a narrow screen in task 7.1.
+    ellipsis. Task 7.1 shortened the English label to 146 px and limited it to about 25
+    characters in the comment for the translators; no translation of it exists yet.
 12. **A run goes file by file and batch by batch.** A room of 1000 files takes 31
     requests, 16 of them one after another; the headers of a batch are read four at a
     time. The rest is the opening, the comparison and the new entry, about 3.5 ms a
@@ -242,6 +243,9 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | RestoreAccessFormerKey | Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first. |
 | RecoveryKeyCreatedOn | Created on {{date}} |
 | RecoveryKeyCompareOnNewDevice | On a new device, compare the fingerprint and the date with your administrator outside this site. |
+| OrganizationKeyAdminsRightsText (changed) | Recovery administrators hold the 24 words. Each of them can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. |
+| OrganizationKeyCheckWrapsDelete (changed) | Delete damaged keys |
+| OrganizationKeyCoverOthers (changed) | The files of these rooms are prepared when one of their members opens the portal. |
 
 The list of the people names no key for a file, so `OrganizationKeyIssuedClosedText`
 stands for the whole list as soon as the words of one former key may be known.

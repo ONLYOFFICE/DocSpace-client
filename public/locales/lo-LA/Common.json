@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "ໄຟລ໌ທີ່ກຽມສຳລັບການກູ້ຄືນ",
   "OrganizationKeyCoverageUnchecked": "ຍັງບໍ່ໄດ້ກວດສອບ: {{count}}",
   "OrganizationKeyCoverAll": "ກຽມໄຟລ໌ທັງໝົດ",
-  "OrganizationKeyCoverOthers": "ສະມາຊິກຂອງຫ້ອງເຫຼົ່ານີ້ຕ້ອງເປີດພອດທັລເພື່ອກຽມໄຟລ໌ຂອງຫ້ອງ.",
+  "OrganizationKeyCoverOthers": "ໄຟລ໌ຂອງຫ້ອງເຫຼົ່ານີ້ຈະຖືກກຽມເມື່ອສະມາຊິກຄົນໜຶ່ງຂອງຫ້ອງເປີດພອດທັລ.",
   "OrganizationKeyCoverRunning": "ກຳລັງກຽມໄຟລ໌ຢູ່ແລ້ວໃນແຖບອື່ນຂອງບຣາວເຊີ.",
   "OrganizationKeyCreatedByOther": "ຜູ້ດູແລລະບົບຄົນອື່ນໄດ້ສ້າງຄີແລ້ວ.",
   "OrganizationKeyDeleteNow": "ລຶບຕອນນີ້",

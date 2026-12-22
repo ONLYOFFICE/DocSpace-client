@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Файлове, подготвени за възстановяване",
   "OrganizationKeyCoverageUnchecked": "Непроверени: {{count}}",
   "OrganizationKeyCoverAll": "Подготовка на всички файлове",
-  "OrganizationKeyCoverOthers": "Член на тези стаи трябва да отвори портала, за да се подготвят файловете им.",
+  "OrganizationKeyCoverOthers": "Файловете на тези стаи се подготвят, когато някой от членовете им отвори портала.",
   "OrganizationKeyCoverRunning": "Файловете вече се подготвят в друг раздел на браузъра.",
   "OrganizationKeyCreatedByOther": "Друг администратор вече е създал ключ.",
   "OrganizationKeyDeleteNow": "Изтриване сега",

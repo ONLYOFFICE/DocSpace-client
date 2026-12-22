@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "ප්‍රතිසාධනය සඳහා සූදානම් කළ ගොනු",
   "OrganizationKeyCoverageUnchecked": "පරීක්ෂා කර නැත: {{count}}",
   "OrganizationKeyCoverAll": "සියලු ගොනු සූදානම් කරන්න",
-  "OrganizationKeyCoverOthers": "මෙම කාමරවල ගොනු සූදානම් කිරීමට ඒවායේ සාමාජිකයෙකු ද්වාරය විවෘත කළ යුතුය.",
+  "OrganizationKeyCoverOthers": "මෙම කාමරවල ගොනු සූදානම් කරනු ලබන්නේ ඒවායේ සාමාජිකයෙකු ද්වාරය විවෘත කළ විටය.",
   "OrganizationKeyCoverRunning": "ගොනු දැනටමත් බ්‍රව්සරයේ වෙනත් පටිත්තක සූදානම් වෙමින් පවතී.",
   "OrganizationKeyCreatedByOther": "වෙනත් පරිපාලකයෙක් දැනටමත් යතුරක් සාදා ඇත.",
   "OrganizationKeyDeleteNow": "දැන් මකන්න",

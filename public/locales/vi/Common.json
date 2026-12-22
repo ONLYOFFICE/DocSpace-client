@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Tệp đã được chuẩn bị để khôi phục",
   "OrganizationKeyCoverageUnchecked": "Chưa kiểm tra: {{count}}",
   "OrganizationKeyCoverAll": "Chuẩn bị tất cả các tệp",
-  "OrganizationKeyCoverOthers": "Một thành viên của các phòng này phải mở cổng để tệp của phòng được chuẩn bị.",
+  "OrganizationKeyCoverOthers": "Tệp của các phòng này được chuẩn bị khi một thành viên của phòng mở cổng.",
   "OrganizationKeyCoverRunning": "Các tệp đang được chuẩn bị trong một tab khác của trình duyệt.",
   "OrganizationKeyCreatedByOther": "Một quản trị viên khác đã tạo khóa.",
   "OrganizationKeyDeleteNow": "Xóa ngay",

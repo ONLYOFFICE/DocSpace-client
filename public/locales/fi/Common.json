@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Palautusta varten valmistellut tiedostot",
   "OrganizationKeyCoverageUnchecked": "Tarkistamatta: {{count}}",
   "OrganizationKeyCoverAll": "Valmistele kaikki tiedostot",
-  "OrganizationKeyCoverOthers": "Näiden huoneiden jäsenen on avattava portaali, jotta niiden tiedostot valmistellaan.",
+  "OrganizationKeyCoverOthers": "Näiden huoneiden tiedostot valmistellaan, kun joku niiden jäsenistä avaa portaalin.",
   "OrganizationKeyCoverRunning": "Tiedostoja valmistellaan jo toisessa selaimen välilehdessä.",
   "OrganizationKeyCreatedByOther": "Toinen järjestelmänvalvoja on jo luonut avaimen.",
   "OrganizationKeyDeleteNow": "Poista nyt",

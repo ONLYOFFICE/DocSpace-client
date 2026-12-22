@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "已为恢复做好准备的文件",
   "OrganizationKeyCoverageUnchecked": "未检查：{{count}} 个",
   "OrganizationKeyCoverAll": "准备所有文件",
-  "OrganizationKeyCoverOthers": "需要由这些房间的一名成员打开门户，才能准备其中的文件。",
+  "OrganizationKeyCoverOthers": "当这些房间的一名成员打开门户时，其中的文件会得到准备。",
   "OrganizationKeyCoverRunning": "文件已在浏览器的另一个标签页中准备。",
   "OrganizationKeyCreatedByOther": "其他管理员已创建密钥。",
   "OrganizationKeyDeleteNow": "立即删除",

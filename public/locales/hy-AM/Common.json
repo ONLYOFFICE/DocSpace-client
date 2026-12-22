@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "Վերականգնման համար պատրաստված ֆայլեր",
   "OrganizationKeyCoverageUnchecked": "Չստուգված՝ {{count}}",
   "OrganizationKeyCoverAll": "Պատրաստել բոլոր ֆայլերը",
-  "OrganizationKeyCoverOthers": "Այս սենյակների ֆայլերը պատրաստելու համար դրանց անդամներից մեկը պետք է բացի պորտալը։",
+  "OrganizationKeyCoverOthers": "Այս սենյակների ֆայլերը պատրաստվում են, երբ դրանց անդամներից մեկը բացում է պորտալը։",
   "OrganizationKeyCoverRunning": "Ֆայլերն արդեն պատրաստվում են դիտարկիչի մեկ այլ ներդիրում։",
   "OrganizationKeyCreatedByOther": "Մեկ այլ ադմինիստրատոր արդեն ստեղծել է բանալի։",
   "OrganizationKeyDeleteNow": "Ջնջել հիմա",

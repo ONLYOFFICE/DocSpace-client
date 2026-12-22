@@ -60,7 +60,7 @@ How the work is checked in this stage:
 
 ## 7. Texts
 
-- [ ] 7.1 Read every text of the tab again for a portal with an unfinished change: the rights of recovery administrators, the help of the change, the coverage. Look at the button that deletes bad entries at a width of 320 in the language with the longest label. Verify: locales; `translate-stale` finds none of the changed keys
+- [x] 7.1 Read every text of the tab again for a portal with an unfinished change: the rights of recovery administrators, the help of the change, the coverage. Look at the button that deletes bad entries at a width of 320 in the language with the longest label. Verify: locales; `translate-stale` finds none of the changed keys
 
 ## 8. Integration and closing
 

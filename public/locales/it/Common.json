@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "File preparati per il recupero",
   "OrganizationKeyCoverageUnchecked": "Non controllati: {{count}}",
   "OrganizationKeyCoverAll": "Prepara tutti i file",
-  "OrganizationKeyCoverOthers": "Un membro di queste stanze deve aprire il portale per preparare i relativi file.",
+  "OrganizationKeyCoverOthers": "I file di queste stanze vengono preparati quando uno dei loro membri apre il portale.",
   "OrganizationKeyCoverRunning": "I file sono già in preparazione in un'altra scheda del browser.",
   "OrganizationKeyCreatedByOther": "Un altro amministratore ha già creato una chiave.",
   "OrganizationKeyDeleteNow": "Elimina ora",

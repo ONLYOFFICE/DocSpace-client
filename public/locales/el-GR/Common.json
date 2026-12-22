@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Αρχεία που έχουν προετοιμαστεί για ανάκτηση",
   "OrganizationKeyCoverageUnchecked": "Δεν έχουν ελεγχθεί: {{count}}",
   "OrganizationKeyCoverAll": "Προετοιμασία όλων των αρχείων",
-  "OrganizationKeyCoverOthers": "Ένα μέλος αυτών των δωματίων πρέπει να ανοίξει την πύλη για να προετοιμαστούν τα αρχεία τους.",
+  "OrganizationKeyCoverOthers": "Τα αρχεία αυτών των δωματίων προετοιμάζονται όταν κάποιο μέλος τους ανοίγει την πύλη.",
   "OrganizationKeyCoverRunning": "Τα αρχεία προετοιμάζονται ήδη σε άλλη καρτέλα του προγράμματος περιήγησης.",
   "OrganizationKeyCreatedByOther": "Ένας άλλος διαχειριστής έχει ήδη δημιουργήσει κλειδί.",
   "OrganizationKeyDeleteNow": "Διαγραφή τώρα",

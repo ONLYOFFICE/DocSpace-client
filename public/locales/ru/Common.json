@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "Файлы, подготовленные к восстановлению",
   "OrganizationKeyCoverageUnchecked": "Не проверено: {{count}}",
   "OrganizationKeyCoverAll": "Подготовить все файлы",
-  "OrganizationKeyCoverOthers": "Чтобы подготовить файлы этих комнат, портал должен открыть кто-то из их участников.",
+  "OrganizationKeyCoverOthers": "Файлы этих комнат подготавливаются, когда кто-то из их участников открывает портал.",
   "OrganizationKeyCoverRunning": "Файлы уже подготавливаются в другой вкладке браузера.",
   "OrganizationKeyCreatedByOther": "Другой администратор уже создал ключ.",
   "OrganizationKeyDeleteNow": "Удалить сейчас",

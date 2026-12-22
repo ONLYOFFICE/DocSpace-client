@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Skedarë të përgatitur për rikuperim",
   "OrganizationKeyCoverageUnchecked": "Të pakontrolluar: {{count}}",
   "OrganizationKeyCoverAll": "Përgatit të gjithë skedarët",
-  "OrganizationKeyCoverOthers": "Një anëtar i këtyre dhomave duhet të hapë portalin që skedarët e tyre të përgatiten.",
+  "OrganizationKeyCoverOthers": "Skedarët e këtyre dhomave përgatiten kur një nga anëtarët e tyre hap portalin.",
   "OrganizationKeyCoverRunning": "Skedarët po përgatiten tashmë në një skedë tjetër të shfletuesit.",
   "OrganizationKeyCreatedByOther": "Një administrator tjetër ka krijuar tashmë një çelës.",
   "OrganizationKeyDeleteNow": "Fshi tani",

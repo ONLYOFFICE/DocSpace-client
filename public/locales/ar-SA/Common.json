@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "الملفات المُعدّة للاستعادة",
   "OrganizationKeyCoverageUnchecked": "لم يتم التحقق منها: {{count}}",
   "OrganizationKeyCoverAll": "إعداد جميع الملفات",
-  "OrganizationKeyCoverOthers": "على أحد أعضاء هذه الغرف فتح البوابة لإعداد ملفاتها.",
+  "OrganizationKeyCoverOthers": "تُعدّ ملفات هذه الغرف عندما يفتح أحد أعضائها البوابة.",
   "OrganizationKeyCoverRunning": "يجري إعداد الملفات بالفعل في علامة تبويب أخرى من المتصفح.",
   "OrganizationKeyCreatedByOther": "أنشأ مسؤول آخر مفتاحًا بالفعل.",
   "OrganizationKeyDeleteNow": "الحذف الآن",

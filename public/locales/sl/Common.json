@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Datoteke, pripravljene za obnovitev",
   "OrganizationKeyCoverageUnchecked": "Nepreverjeno: {{count}}",
   "OrganizationKeyCoverAll": "Pripravi vse datoteke",
-  "OrganizationKeyCoverOthers": "Za pripravo datotek teh sob mora portal odpreti eden od njihovih članov.",
+  "OrganizationKeyCoverOthers": "Datoteke teh sob se pripravijo, ko eden od njihovih članov odpre portal.",
   "OrganizationKeyCoverRunning": "Datoteke se že pripravljajo na drugem zavihku brskalnika.",
   "OrganizationKeyCreatedByOther": "Drug skrbnik je že ustvaril ključ.",
   "OrganizationKeyDeleteNow": "Izbriši zdaj",

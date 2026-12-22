@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "Für die Wiederherstellung vorbereitete Dateien",
   "OrganizationKeyCoverageUnchecked": "Nicht geprüft: {{count}}",
   "OrganizationKeyCoverAll": "Alle Dateien vorbereiten",
-  "OrganizationKeyCoverOthers": "Ein Mitglied dieser Räume muss das Portal öffnen, damit deren Dateien vorbereitet werden.",
+  "OrganizationKeyCoverOthers": "Die Dateien dieser Räume werden vorbereitet, wenn eines ihrer Mitglieder das Portal öffnet.",
   "OrganizationKeyCoverRunning": "Die Dateien werden bereits in einem anderen Browser-Tab vorbereitet.",
   "OrganizationKeyCreatedByOther": "Ein anderer Administrator hat bereits einen Schlüssel erstellt.",
   "OrganizationKeyDeleteNow": "Jetzt löschen",

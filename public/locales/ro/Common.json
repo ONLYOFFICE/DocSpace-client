@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "Fișiere pregătite pentru recuperare",
   "OrganizationKeyCoverageUnchecked": "Neverificate: {{count}}",
   "OrganizationKeyCoverAll": "Pregătește toate fișierele",
-  "OrganizationKeyCoverOthers": "Un membru al acestor săli trebuie să deschidă portalul pentru ca fișierele lor să fie pregătite.",
+  "OrganizationKeyCoverOthers": "Fișierele acestor săli sunt pregătite când unul dintre membrii lor deschide portalul.",
   "OrganizationKeyCoverRunning": "Fișierele sunt deja în curs de pregătire într-o altă filă a browserului.",
   "OrganizationKeyCreatedByOther": "Un alt administrator a creat deja o cheie.",
   "OrganizationKeyDeleteNow": "Ștergere acum",

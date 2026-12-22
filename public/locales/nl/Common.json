@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Bestanden die zijn voorbereid voor herstel",
   "OrganizationKeyCoverageUnchecked": "Niet gecontroleerd: {{count}}",
   "OrganizationKeyCoverAll": "Alle bestanden voorbereiden",
-  "OrganizationKeyCoverOthers": "Een lid van deze kamers moet het portaal openen om de bestanden ervan voor te bereiden.",
+  "OrganizationKeyCoverOthers": "De bestanden van deze kamers worden voorbereid wanneer een van de leden het portaal opent.",
   "OrganizationKeyCoverRunning": "Bestanden worden al voorbereid in een ander browsertabblad.",
   "OrganizationKeyCreatedByOther": "Een andere beheerder heeft al een sleutel gemaakt.",
   "OrganizationKeyDeleteNow": "Nu verwijderen",

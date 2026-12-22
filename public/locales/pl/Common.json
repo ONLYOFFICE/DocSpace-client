@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Pliki przygotowane do odzyskiwania",
   "OrganizationKeyCoverageUnchecked": "Niesprawdzone: {{count}}",
   "OrganizationKeyCoverAll": "Przygotuj wszystkie pliki",
-  "OrganizationKeyCoverOthers": "Aby przygotować pliki tych pokoi, ich członek musi otworzyć portal.",
+  "OrganizationKeyCoverOthers": "Pliki tych pokoi są przygotowywane, gdy jeden z ich członków otworzy portal.",
   "OrganizationKeyCoverRunning": "Pliki są już przygotowywane w innej karcie przeglądarki.",
   "OrganizationKeyCreatedByOther": "Inny administrator utworzył już klucz.",
   "OrganizationKeyDeleteNow": "Usuń teraz",

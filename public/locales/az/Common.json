@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Bərpa üçün hazırlanmış fayllar",
   "OrganizationKeyCoverageUnchecked": "Yoxlanılmayıb: {{count}}",
   "OrganizationKeyCoverAll": "Bütün faylları hazırla",
-  "OrganizationKeyCoverOthers": "Bu otaqların fayllarının hazırlanması üçün onların iştirakçılarından biri portalı açmalıdır.",
+  "OrganizationKeyCoverOthers": "Bu otaqların faylları iştirakçılarından biri portalı açanda hazırlanır.",
   "OrganizationKeyCoverRunning": "Fayllar artıq brauzerin başqa vərəqində hazırlanır.",
   "OrganizationKeyCreatedByOther": "Başqa administrator artıq açar yaradıb.",
   "OrganizationKeyDeleteNow": "İndi sil",

@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "Датотеке припремљене за опоравак",
   "OrganizationKeyCoverageUnchecked": "Непроверено: {{count}}",
   "OrganizationKeyCoverAll": "Припреми све датотеке",
-  "OrganizationKeyCoverOthers": "Да би се припремиле датотеке ових соба, неки њихов члан мора да отвори портал.",
+  "OrganizationKeyCoverOthers": "Датотеке ових соба се припремају када неки њихов члан отвори портал.",
   "OrganizationKeyCoverRunning": "Датотеке се већ припремају на другој картици прегледача.",
   "OrganizationKeyCreatedByOther": "Други администратор је већ креирао кључ.",
   "OrganizationKeyDeleteNow": "Избриши сада",

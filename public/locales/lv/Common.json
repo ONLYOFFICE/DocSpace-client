@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Atkopšanai sagatavotie faili",
   "OrganizationKeyCoverageUnchecked": "Nav pārbaudīti: {{count}}",
   "OrganizationKeyCoverAll": "Sagatavot visus failus",
-  "OrganizationKeyCoverOthers": "Lai sagatavotu šo telpu failus, kādam to dalībniekam ir jāatver portāls.",
+  "OrganizationKeyCoverOthers": "Šo telpu faili tiek sagatavoti, kad kāds no to dalībniekiem atver portālu.",
   "OrganizationKeyCoverRunning": "Faili jau tiek sagatavoti citā pārlūkprogrammas cilnē.",
   "OrganizationKeyCreatedByOther": "Cits administrators jau ir izveidojis atslēgu.",
   "OrganizationKeyDeleteNow": "Dzēst tūlīt",

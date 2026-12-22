@@ -1,20 +1,20 @@
 {
   "key_path": "OrganizationKeyCoverOthers",
-  "content": "A member of these rooms has to open the portal to prepare their files.",
-  "content_en_sha1_hash": "90b899112ba5c1e54ae1993ca873c93085acdd35",
-  "created_at": "2026-12-22T11:28:16.972Z",
-  "updated_at": "2026-12-22T11:31:55.574Z",
+  "content": "The files of these rooms are prepared when one of their members opens the portal.",
+  "content_en_sha1_hash": "ba154784a382caf9fb24aba27220269176405309",
+  "created_at": "2026-12-22T21:11:39.312Z",
+  "updated_at": "2026-12-22T21:14:06.296Z",
   "comment": {
-    "text": "Shown in the organization key tab of the portal settings above a list of encrypted rooms with the names of their owners. These rooms have files not prepared for recovery, and the user who reads the text cannot prepare them, because only a member of such a room holds the keys of its files. Portal is this ONLYOFFICE site.",
+    "text": "Shown in the organization key tab of the portal settings above a list of encrypted rooms with the names of their owners. These rooms have files not prepared for recovery, and the user who reads the text is not a member of them. The browser of any member prepares the files by itself when that member opens the portal. States a fact, not a demand. Portal is this ONLYOFFICE site.",
     "is_auto": true,
-    "updated_at": "2026-12-22T11:31:55.574Z",
+    "updated_at": "2026-12-22T21:14:06.296Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyCoverage.tsx",
-      "line_number": 245,
-      "context": ": t(\"Common:OrganizationKeyCoverageUnchecked\", { count: coverage.uncheckedFiles })}\n </Text>\n {coverage.uncoveredFiles > 0 ? <CoverAll /> : null}\n {coverage.uncoveredFiles > 0 && others.length > 0 ? (\n <div data-testid=\"organization_key_cover_others\">\n <Text className={styles.description}>{t(\"Common:OrganizationKeyCoverOthers\")}</Text>\n {shown.map((room) => {\n const owner = people[room.ownerId];\n return (\n <Text key={room.roomId} fontSize=\"13px\" truncate>\n {owner",
+      "line_number": 251,
+      "context": "{t(\"Common:OrganizationKeyCoverageUnchecked\", { count: coverage.uncheckedFiles })}\n </Text>\n {coverage.uncoveredFiles > 0 ? <CoverAll /> : null}\n {coverage.uncoveredFiles > 0 && others.length > 0 ? (\n <div data-testid=\"organization_key_cover_others\">\n <Text className={styles.description}>{t(\"Common:OrganizationKeyCoverOthers\")}</Text>\n {shown.map((room) => {\n const owner = people[room.ownerId];\n return (\n <Text key={room.roomId} fontSize=\"13px\" truncate>\n {owner",
       "module": "/packages/client"
     }
   ],

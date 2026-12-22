@@ -1881,7 +1881,7 @@
   "OrganizationKeyCoverageTitle": "復元用に準備されたファイル",
   "OrganizationKeyCoverageUnchecked": "未確認: {{count}}件",
   "OrganizationKeyCoverAll": "すべてのファイルを準備",
-  "OrganizationKeyCoverOthers": "これらのルームのファイルを準備するには、ルームのメンバーがポータルを開く必要があります。",
+  "OrganizationKeyCoverOthers": "これらのルームのファイルは、ルームのメンバーがポータルを開いたときに準備されます。",
   "OrganizationKeyCoverRunning": "ファイルはブラウザーの別のタブですでに準備中です。",
   "OrganizationKeyCreatedByOther": "別の管理者がすでにキーを作成しています。",
   "OrganizationKeyDeleteNow": "今すぐ削除",

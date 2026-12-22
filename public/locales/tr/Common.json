@@ -1880,7 +1880,7 @@
   "OrganizationKeyCoverageTitle": "Kurtarma için hazırlanan dosyalar",
   "OrganizationKeyCoverageUnchecked": "Kontrol edilmedi: {{count}}",
   "OrganizationKeyCoverAll": "Tüm dosyaları hazırla",
-  "OrganizationKeyCoverOthers": "Bu odaların dosyalarının hazırlanması için oda üyelerinden birinin portalı açması gerekir.",
+  "OrganizationKeyCoverOthers": "Bu odaların dosyaları, oda üyelerinden biri portalı açtığında hazırlanır.",
   "OrganizationKeyCoverRunning": "Dosyalar zaten başka bir tarayıcı sekmesinde hazırlanıyor.",
   "OrganizationKeyCreatedByOther": "Başka bir yönetici zaten bir anahtar oluşturdu.",
   "OrganizationKeyDeleteNow": "Şimdi sil",

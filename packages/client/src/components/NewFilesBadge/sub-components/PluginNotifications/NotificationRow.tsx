@@ -69,6 +69,7 @@ export const NotificationRow = ({
           role={AvatarRole.none}
           source={avatar}
           userName={title}
+          isNotIcon
           noClick
         />
       )}

@@ -195,10 +195,15 @@ narrowing them. A sub-item that repeats the key of an item or of an earlier sub-
 
 ### Requirement: Plugin counters and notifications
 
-A sidebar entry SHALL show the counter its plugin sets, and none for `0` or an empty one. When the entry has
-notifications, its counter SHALL open a panel of the plugin's messages as plain text, by day, the newest first; a
+A plugin's sidebar entry or sub-item SHALL show the counter its plugin sets, and none for `0` or an empty one. When it
+has notifications, its counter SHALL open a panel of the plugin's messages as plain text, by day, the newest first; a
 click on a message SHALL close the panel and run its action, and Mark read SHALL be left to the plugin. When a plugin
 fails or does not answer, its panel SHALL close with an error toast.
+
+#### Scenario: Messages of a sub-item
+
+- **WHEN** a user opens the counter of a navigation sub-item and marks its messages read
+- **THEN** the panel lists the sub-item's own messages, and only its own counter is cleared by its plugin
 
 #### Scenario: Attachment of a message
 
@@ -242,7 +247,8 @@ newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left o
 
 Mark read in a section's panel SHALL mark its new files and every loaded plugin's messages, and SHALL be absent when
 the section has neither new files nor a plugin that marks its messages. A plugin that fails to mark its messages SHALL
-get an error toast and SHALL NOT keep the files unread.
+get an error toast and SHALL NOT keep the files unread. In a panel that lists files by room Mark read SHALL wait until
+they are listed.
 
 #### Scenario: Plugin that fails to mark its messages
 

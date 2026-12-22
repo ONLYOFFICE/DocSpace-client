@@ -33,20 +33,21 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { INotificationPanel } from "@onlyoffice/docspace-plugin-sdk";
 
-const { getNewFolderFiles, toastError } = vi.hoisted(() => ({
+const { getNewFiles, getNewFolderFiles, toastError } = vi.hoisted(() => ({
+  getNewFiles: vi.fn(),
   getNewFolderFiles: vi.fn(),
   toastError: vi.fn(),
 }));
 
 vi.mock("@docspace/shared/api", () => ({
-  default: { files: { getNewFiles: vi.fn(), getNewFolderFiles } },
+  default: { files: { getNewFiles, getNewFolderFiles } },
 }));
 
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
@@ -91,6 +92,7 @@ const pluginItem = (key: string, notifications: INotificationPanel) => ({
 const renderPanel = (
   pluginItems: ReturnType<typeof pluginItem>[],
   hasNewFiles = true,
+  folderId: string | number = 7,
 ) => {
   const markAsRead = vi.fn();
   const onClose = vi.fn();
@@ -106,7 +108,7 @@ const renderPanel = (
     >
       <NewFilesPanelComponent
         position={{ top: 0, left: 0, maxHeight: 400 }}
-        folderId={7}
+        folderId={folderId}
         hasNewFiles={hasNewFiles}
         pluginItems={pluginItems}
         onClose={onClose}
@@ -209,6 +211,48 @@ describe("NewFilesPanel: plugin messages above the new files", () => {
     expect(await screen.findByTestId("new-files")).toBeInTheDocument();
     expect(screen.queryByTestId("plugin_notifications_group")).toBeNull();
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("names the plugin in the error toast when its label is no text", async () => {
+    renderPanel([
+      {
+        ...pluginItem("broken", loaded("a")),
+        label: { en: "Approvals" } as never,
+      },
+    ]);
+
+    await waitFor(() =>
+      expect(toastError.mock.calls).toEqual([
+        ["Common:SomethingWentWrong", "plugin-broken"],
+      ]),
+    );
+    expect(await screen.findByTestId("new-files")).toBeInTheDocument();
+  });
+
+  it("offers no marking of the rooms' files until they are listed", async () => {
+    let answer = (_: unknown) => {};
+    getNewFiles.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+    const { markAsRead } = renderPanel(
+      [pluginItem("chats", { ...loaded("a"), onMarkAsRead: vi.fn() })],
+      true,
+      "rooms",
+    );
+    await screen.findByTestId("plugin_notification_a");
+
+    expect(markAsReadButton()).toBeDisabled();
+    await userEvent.keyboard("{Enter}");
+    expect(markAsRead).not.toHaveBeenCalled();
+
+    await act(async () =>
+      answer([{ date: "2026-12-21", items: [{ room: { id: 5 }, items: [] }] }]),
+    );
+    await userEvent.click(markAsReadButton());
+
+    expect(markAsRead).toHaveBeenCalledWith([5], []);
   });
 
   it("keeps the messages when the files fail to load, and marks only them", async () => {

@@ -63,7 +63,7 @@ const renderPanel = (notifications: INotificationPanel) => {
   const dispatchMessage = vi.fn();
   const onClose = vi.fn();
 
-  render(
+  const { unmount } = render(
     <Provider
       settingsStore={{ culture: "en" }}
       pluginStore={{
@@ -85,7 +85,7 @@ const renderPanel = (notifications: INotificationPanel) => {
     </Provider>,
   );
 
-  return { dispatchMessage, onClose };
+  return { dispatchMessage, onClose, unmount };
 };
 
 const markAsReadButton = () => screen.getByTestId("mark_as_read_button");
@@ -126,6 +126,22 @@ describe("NotificationPanel", () => {
       screen.getByTestId("plugin_notification_ticket").querySelector("img"),
     ).toHaveAttribute("src", "/messenger/ticket.svg");
     expect(screen.queryByTestId("mark_as_read_button")).toBeNull();
+  });
+
+  it("draws an avatar as a picture, an SVG one too", async () => {
+    renderPanel({
+      onLoad: async () => ({
+        notifications: [{ ...CHAT, avatar: "https://chat.example/42.svg" }],
+      }),
+    });
+
+    const chat = await screen.findByTestId("plugin_notification_chat");
+
+    expect(chat.querySelector("img")).toHaveAttribute(
+      "src",
+      "https://chat.example/42.svg",
+    );
+    expect(within(chat).queryByTestId("mocked-react-svg")).toBeNull();
   });
 
   it("closes on a click and runs what the message returned for its plugin", async () => {
@@ -200,6 +216,25 @@ describe("NotificationPanel", () => {
       message: MESSAGE,
       pluginName: "messenger",
     });
+  });
+
+  it("leaves a panel opened later alone when the marking ends after its own was closed", async () => {
+    let finish = () => {};
+    const onMarkAsRead = () =>
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+    const { onClose, unmount } = renderPanel({
+      onLoad: async () => ({ notifications: [CHAT] }),
+      onMarkAsRead,
+    });
+    await screen.findByTestId("plugin_notification_chat");
+    await userEvent.click(markAsReadButton());
+
+    unmount();
+    await act(async () => finish());
+
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("closes with an error toast when marking as read fails", async () => {

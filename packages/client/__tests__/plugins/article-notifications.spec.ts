@@ -44,6 +44,10 @@ import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
+import {
+  expectElementScreenshot,
+  expectScreenshot,
+} from "@docspace/shared/__mocks__/e2e";
 
 import { TEST_PORT } from "../fixtures/base";
 import { expect, test } from "../fixtures/shared-page";
@@ -58,6 +62,8 @@ const PAGE_URL = "/rooms/personal/filter?folder=12764";
 const CHAT_KEY = "messenger-chat";
 const PLAIN_KEY = "messenger-plain";
 const BROKEN_KEY = "messenger-broken";
+const MAIL_KEY = "messenger-mail";
+const INBOX_KEY = "messenger-mail-inbox";
 
 const ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M2 3h16v11H8l-4 4v-4H2z"/></svg>';
@@ -83,6 +89,23 @@ const item = (key, label, extra) => [
     ...extra,
   },
 ];
+
+const inbox = (badge) => ({
+  key: "messenger-mail-inbox",
+  label: "Inbox",
+  icon: "icon.svg",
+  component: () => jsx("p", { id: "messenger-mail-inbox-page", children: "Inbox" }),
+  badge,
+  notifications: {
+    onLoad: async () => ({
+      notifications: [{ id: "invoice", date: daysAgo(0), title: "Invoice 17" }],
+    }),
+    onMarkAsRead: () => {
+      entries.set("messenger-mail", { ...entries.get("messenger-mail"), items: [inbox(0)] });
+      return { actions: ["update-article-navigation-items"] };
+    },
+  },
+});
 
 const entries = new Map([
   item("messenger-chat", "Chat", {
@@ -134,6 +157,7 @@ const entries = new Map([
     badge: 1,
     notifications: { onLoad: () => Promise.reject(new Error("offline")) },
   }),
+  item("messenger-mail", "Mail", { items: [inbox(2)] }),
 ]);
 
 export default {
@@ -191,6 +215,13 @@ test.describe("Plugin notifications in the sidebar", () => {
     await expect(message(page, "kate")).toContainText("Q4 budget.xlsx");
     await expect(panel(page)).toHaveText(/Today.*Kate Morgan.*Yesterday.*Support/s);
 
+    await page.mouse.move(0, 0);
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins-article-notifications",
+      "article-notifications_messages.png",
+    ]);
+
     await panel(page).getByTestId("mark_as_read_button").click();
 
     await expect(panel(page)).toHaveCount(0);
@@ -224,6 +255,12 @@ test.describe("Plugin notifications in the sidebar", () => {
     await expect(location).toBeHidden();
 
     await message(page, "kate").getByText("Q4 budget.xlsx").hover();
+    await expect(location).toBeVisible();
+    await expectElementScreenshot(message(page, "kate"), [
+      "desktop",
+      "plugins-article-notifications",
+      "article-notifications_attachment-hover.png",
+    ]);
     await location.click();
 
     await expect(page.getByText("Opened its room")).toBeVisible();
@@ -242,6 +279,31 @@ test.describe("Plugin notifications in the sidebar", () => {
 
     await openPanel(page, CHAT_KEY);
     await expect(message(page, "support")).toBeVisible();
+  });
+
+  test("A sub-item opens its own messages, and marking them as read clears its counter", async ({
+    page,
+  }) => {
+    await page
+      .locator(`[data-item-id="plugin-navigation-${MAIL_KEY}"]`)
+      .click();
+    await expect(badge(page, INBOX_KEY)).toHaveText("2");
+
+    await openPanel(page, INBOX_KEY);
+    await expect(message(page, "invoice")).toContainText("Invoice 17");
+
+    await page.mouse.move(0, 0);
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins-article-notifications",
+      "article-notifications_sub-item.png",
+    ]);
+
+    await page.getByTestId("mark_as_read_button").click();
+
+    await expect(panel(page)).toHaveCount(0);
+    await expect(badge(page, INBOX_KEY)).toHaveCount(0);
+    await expect(badge(page, CHAT_KEY)).toHaveText("4");
   });
 
   test("A counter without notifications opens nothing", async ({ page }) => {

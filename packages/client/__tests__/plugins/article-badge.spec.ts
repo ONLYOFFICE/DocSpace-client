@@ -45,7 +45,11 @@ import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
-import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
+import {
+  expectElementScreenshot,
+  expectScreenshot,
+  type WorkerFixture,
+} from "@docspace/shared/__mocks__/e2e";
 
 import { TEST_PORT } from "../fixtures/base";
 import { expect, test } from "../fixtures/shared-page";
@@ -188,6 +192,13 @@ test.describe("Plugin messages in the portal's sections", () => {
     await expect(messages).toHaveText(/Design team.*Kate Morgan.*Sales/);
     await expect(messages).not.toContainText("Board");
 
+    await page.mouse.move(0, 0);
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins-article-badge",
+      "article-badge_messages.png",
+    ]);
+
     await messages.locator(".more-items__link").click();
     await expect(messages).toContainText("Board");
 
@@ -212,6 +223,13 @@ test.describe("Plugin messages in the portal's sections", () => {
     ).toContainText("Something went wrong.");
     await expect(group(page, "Tasks")).toHaveCount(0);
     await expect(panel(page)).toHaveText(/Messenger.*Design team.*Contracts/);
+
+    await page.mouse.move(0, 0);
+    await expectElementScreenshot(panel(page), [
+      "desktop",
+      "plugins-article-badge",
+      "article-badge_messages-and-files.png",
+    ]);
   });
 
   test("A message runs its plugin's action and closes the panel", async ({

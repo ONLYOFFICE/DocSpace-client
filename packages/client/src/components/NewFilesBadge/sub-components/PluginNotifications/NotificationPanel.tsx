@@ -33,13 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useState } from "react";
 import { observer } from "mobx-react";
 import { ReactSVG } from "react-svg";
 
 import { PluginErrorBoundary } from "SRC_DIR/components/plugins/PluginErrorBoundary";
 import { useStore } from "SRC_DIR/store/useStore";
 
+import { useMarkAsReadAction } from "../../useMarkAsReadAction";
 import { PanelFrame } from "../PanelFrame";
 
 import { NotificationList } from "./NotificationList";
@@ -50,7 +50,6 @@ export const NotificationPanel = observer(
   ({ position, onClose, source, icon }: NotificationPanelProps) => {
     const { culture } = useStore("settingsStore");
     const { getPluginIconUrl } = useStore("pluginStore");
-    const [isMarkAsReadRunning, setIsMarkAsReadRunning] = useState(false);
 
     const {
       groups,
@@ -61,23 +60,15 @@ export const NotificationPanel = observer(
       leaveOut,
     } = useNotificationGroups([source], onClose);
 
-    const onMarkAsRead = useCallback(async () => {
-      if (isMarkAsReadRunning) return;
-
-      setIsMarkAsReadRunning(true);
-      await markAsRead();
-      setIsMarkAsReadRunning(false);
-
-      onClose();
-    }, [isMarkAsReadRunning, markAsRead, onClose]);
+    const { isRunning, run } = useMarkAsReadAction(markAsRead, onClose);
 
     return (
       <PanelFrame
         position={position}
         onClose={onClose}
         title={source.label}
-        onMarkAsRead={hasMarkAsRead ? onMarkAsRead : undefined}
-        isMarkAsReadRunning={isMarkAsReadRunning}
+        onMarkAsRead={hasMarkAsRead ? run : undefined}
+        isMarkAsReadRunning={isRunning}
         isMarkAsReadDisabled={!isMarkAsReadReady}
       >
         {groups.map(({ notifications }) => (

@@ -51,7 +51,7 @@ const entry = (
   extra: {
     parentKey?: string;
     appears?: Section[];
-    badge?: number | string;
+    badge?: number | string | null;
     notifications?: object;
   } = {},
 ) => ({
@@ -160,7 +160,31 @@ describe("buildPluginNavItems", () => {
     expect(navItems[0].badgeComponent).toBeUndefined();
   });
 
-  it.each([0, "", undefined])("shows nothing for the badge %j", (badge) => {
+  it("opens the panel of a sub-item with its own messages", () => {
+    const { navItems } = build([
+      entry("chat", { badge: 3, notifications }),
+      entry("chat-threads", {
+        parentKey: "chat",
+        badge: "new",
+        notifications: { onLoad: vi.fn() },
+      }),
+    ]);
+
+    expect(navItems[0].children?.[0]).toMatchObject({
+      showBadge: true,
+      badgeComponent: {
+        props: {
+          folderId: "plugin-navigation-chat-threads",
+          pluginBadge: {
+            label: "new",
+            source: { key: "chat-threads", label: "chat-threads" },
+          },
+        },
+      },
+    });
+  });
+
+  it.each([0, "0", "", null, undefined])("shows nothing for the badge %j", (badge) => {
     const { navItems } = build([entry("chat", { badge, notifications })]);
 
     expect(navItems[0].showBadge).toBe(false);

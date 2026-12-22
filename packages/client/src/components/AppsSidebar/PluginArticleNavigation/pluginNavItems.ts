@@ -78,7 +78,7 @@ export const buildPluginNavItems = (
   const toEntry = ({ key, value }: PluginNavigationEntry) => {
     const { label, icon, badge, notifications, pluginName } = value;
     const id = getNavItemId(key);
-    const showBadge = badge !== undefined && badge !== 0 && badge !== "";
+    const showBadge = !!badge && badge !== "0";
 
     return {
       id,

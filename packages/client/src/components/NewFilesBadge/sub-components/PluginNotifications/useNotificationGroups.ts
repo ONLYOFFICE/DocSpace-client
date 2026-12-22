@@ -83,9 +83,14 @@ export const useNotificationGroups = (
     Partial<Record<string, Nullable<INotification[]>>>
   >({});
 
-  const showError = useEventCallback(({ label }: NotificationSource) => {
-    toastr.error(t("Common:SomethingWentWrong"), label);
-  });
+  const showError = useEventCallback(
+    ({ label, pluginName }: NotificationSource) => {
+      toastr.error(
+        t("Common:SomethingWentWrong"),
+        typeof label === "string" ? label : pluginName,
+      );
+    },
+  );
 
   const leaveOut = useEventCallback((source: NotificationSource) => {
     showError(source);

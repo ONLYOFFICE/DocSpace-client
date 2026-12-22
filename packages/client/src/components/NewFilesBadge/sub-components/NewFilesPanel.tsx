@@ -51,6 +51,8 @@ import type {
   NewFilesPanelProps,
 } from "../NewFilesBadge.types";
 
+import { useMarkAsReadAction } from "../useMarkAsReadAction";
+
 import { NewFilesPanelLoader } from "./NewFilesPanelLoader";
 import { NewFilesPanelItem } from "./NewFilesPanelItem";
 import { PanelFrame } from "./PanelFrame";
@@ -129,7 +131,6 @@ export const NewFilesPanelComponent = ({
   const pluginStore = useStore("pluginStore");
   const [withFiles, setWithFiles] = React.useState(hasNewFiles);
   const [isLoading, setIsLoading] = React.useState(withFiles);
-  const [isMarkAsReadRunning, setIsMarkAsReadRunning] = React.useState(false);
   const [data, setData] = React.useState<TNewFiles[]>([]);
 
   const requestRunning = React.useRef<boolean>(false);
@@ -173,18 +174,16 @@ export const NewFilesPanelComponent = ({
     await markAsRead?.(folderIDs, []);
   };
 
-  const markAsReadAction = async () => {
-    if (isMarkAsReadRunning) return;
+  const { isRunning: isMarkAsReadRunning, run: markAsReadAction } =
+    useMarkAsReadAction(() => {
+      const pluginsMarking = markPluginsAsRead();
 
-    setIsMarkAsReadRunning(true);
+      return withFiles ? markFilesAsRead() : pluginsMarking;
+    }, onClose);
 
-    const pluginsMarking = markPluginsAsRead();
-    await (withFiles ? markFilesAsRead() : pluginsMarking);
-
-    setIsMarkAsReadRunning(false);
-
-    onClose();
-  };
+  const isMarkAsReadReady = withFiles
+    ? !isRooms || !isLoading
+    : isPluginMarkAsReadReady;
 
   React.useEffect(() => {
     return () => {
@@ -285,7 +284,7 @@ export const NewFilesPanelComponent = ({
         withFiles || hasPluginMarkAsRead ? markAsReadAction : undefined
       }
       isMarkAsReadRunning={isMarkAsReadRunning}
-      isMarkAsReadDisabled={!withFiles && !isPluginMarkAsReadReady}
+      isMarkAsReadDisabled={!isMarkAsReadReady}
     >
       {pluginGroups.map(({ source, notifications }, index) => (
         <PluginErrorBoundary

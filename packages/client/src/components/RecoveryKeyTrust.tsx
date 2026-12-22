@@ -50,6 +50,7 @@ import {
   onRecoveryKeyReview,
   onRecoveryKeySettingsStale,
   registerOrganizationKeyResolver,
+  type SeenRecoveryKey,
   trustIssuedRecoveryKey,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
@@ -115,19 +116,20 @@ export const RecoveryKeyTrust = ({
 
   // Spec: private-rooms/key-management, "Coverage of existing files is asked in one dialog"
   const askedRef = useRef(false);
-  const [asking, setAsking] = useState(false);
+  // The dialogs hold the key they show: an answer counts for no other.
+  const [asking, setAsking] = useState<SeenRecoveryKey | null>(null);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
     if (!state.askDecision || !isPrivateSection || askedRef.current) return;
     askedRef.current = true;
-    setAsking(true);
-  }, [state.askDecision, isPrivateSection]);
+    setAsking(state.key);
+  }, [state.askDecision, state.key, isPrivateSection]);
 
-  const answer = async (decision: "allowed" | "declined") => {
+  const answer = async (shown: SeenRecoveryKey, decision: "allowed" | "declined") => {
     setSaving(true);
-    await setDecision(decision);
+    await setDecision(shown, decision);
     setSaving(false);
-    setAsking(false);
+    setAsking(null);
     if (decision === "declined") {
       toastr.info(
         t("Common:RecoveryKeyCoverageDeclinedHint", {
@@ -139,23 +141,23 @@ export const RecoveryKeyTrust = ({
 
   // Spec: private-rooms/key-management, "Recovery-key change dialog"
   const changeShownFor = useRef<string | null>(null);
-  const [reviewing, setReviewing] = useState(false);
-  const changedKeyId = state.raiseChangeDialog ? state.key?.id : undefined;
+  const [reviewing, setReviewing] = useState<SeenRecoveryKey | null>(null);
+  const changedKey = state.raiseChangeDialog ? state.key : null;
   useEffect(() => {
     // A peer's key-change dialog is answered first.
-    if (!changedKeyId || !isPrivateSection || isKeyChangePending) return;
-    if (changeShownFor.current === changedKeyId) return;
-    changeShownFor.current = changedKeyId;
-    setReviewing(true);
-  }, [changedKeyId, isPrivateSection, isKeyChangePending]);
+    if (!changedKey || !isPrivateSection || isKeyChangePending) return;
+    if (changeShownFor.current === changedKey.id) return;
+    changeShownFor.current = changedKey.id;
+    setReviewing(changedKey);
+  }, [changedKey, isPrivateSection, isKeyChangePending]);
   // The block above the file list and Keys management ask for the dialog
   // again: the change dialog while a change waits, else the coverage dialog.
   useEffect(
     () =>
       onRecoveryKeyReview(() => {
-        const { outcome } = getRecoveryKeyTrustState();
-        if (outcome === "changed") setReviewing(true);
-        else if (outcome === "trusted") setAsking(true);
+        const { outcome, key } = getRecoveryKeyTrustState();
+        if (outcome === "changed") setReviewing(key);
+        else if (outcome === "trusted") setAsking(key);
       }),
     [],
   );
@@ -163,7 +165,12 @@ export const RecoveryKeyTrust = ({
   // Spec: private-rooms/key-management, "An issued file on a device without a pin is settled in one dialog"
   const identityRef = useRef(getIdentity);
   identityRef.current = getIdentity;
-  const [issued, setIssued] = useState<((trusted: boolean) => void) | null>(null);
+  const [issued, setIssued] = useState<{
+    key: SeenRecoveryKey;
+    settle: (trusted: boolean | null) => void;
+  } | null>(null);
+  const issuedRef = useRef(issued);
+  issuedRef.current = issued;
   useEffect(() => {
     if (!userId) return undefined;
     return registerOrganizationKeyResolver(async (keyId) => {
@@ -172,10 +179,25 @@ export const RecoveryKeyTrust = ({
       return trustIssuedRecoveryKey(
         { userId, keyPair },
         keyId,
-        () => new Promise<boolean>((resolve) => setIssued(() => resolve)),
+        (key) => new Promise((settle) => setIssued({ key, settle })),
       );
     });
   }, [userId]);
+  // The key changed or the personal key locked: no open dialog is answered any more.
+  // Spec: private-rooms/encryption-core, "The dialog for an issued file accepts no changed recovery key"
+  const heldKeyId = state.key?.id;
+  const heldPublicKey = state.key?.publicKey;
+  useEffect(
+    () => () => {
+      askedRef.current = false;
+      changeShownFor.current = null;
+      setAsking(null);
+      setReviewing(null);
+      issuedRef.current?.settle(null);
+      setIssued(null);
+    },
+    [heldKeyId, heldPublicKey],
+  );
   // Spec: private-rooms/key-management, "Returned access is announced once"
   const ownKeysRef = useRef(getUserEncryptionKeys);
   ownKeysRef.current = getUserEncryptionKeys;
@@ -195,19 +217,19 @@ export const RecoveryKeyTrust = ({
   }, [hasRecoveryKey, t]);
 
   const settleIssued = (trusted: boolean) => {
-    issued?.(trusted);
+    issued?.settle(trusted);
     setIssued(null);
   };
 
-  const settleChange = async (trusted: boolean) => {
+  const settleChange = async (shown: SeenRecoveryKey, trusted: boolean) => {
     if (trusted) {
       setSaving(true);
-      await acceptChange();
+      await acceptChange(shown);
       setSaving(false);
     } else {
-      refuseChange();
+      refuseChange(shown);
     }
-    setReviewing(false);
+    setReviewing(null);
   };
 
   // The pass over existing files: once per unlock and key, when the user
@@ -251,41 +273,48 @@ export const RecoveryKeyTrust = ({
       });
   }, [isUnlocked, passKeyId, userId, setSecondaryProgressBarData]);
 
-  if (issued && fingerprint && !reviewing && !isKeyChangePending) {
+  const fingerprintOf = (key: SeenRecoveryKey | null) =>
+    key && key.id === activeRecoveryKey?.id && key.publicKey === activeRecoveryKey.publicKey
+      ? fingerprint
+      : undefined;
+  const issuedFingerprint = fingerprintOf(issued?.key ?? null);
+  const askingFingerprint = fingerprintOf(asking);
+
+  if (issuedFingerprint && !reviewing && !isKeyChangePending) {
     return (
       <OrganizationFileTrustDialog
         visible
-        fingerprint={fingerprint}
+        fingerprint={issuedFingerprint}
         onAccept={() => settleIssued(true)}
         onRefuse={() => settleIssued(false)}
       />
     );
   }
 
-  if (reviewing && state.outcome === "changed" && state.key) {
+  if (reviewing && state.outcome === "changed") {
     return (
       <RecoveryKeyChangeDialog
         visible
         knownPublicKey={state.formerKey?.publicKey ?? null}
         knownFirstSeenAt={state.formerKey?.firstSeenAt}
         knownLastSeenAt={state.formerKey?.lastSeenAt}
-        newPublicKey={state.key.publicKey}
+        newPublicKey={reviewing.publicKey}
         coversExisting={state.decision === "allowed"}
         isLoading={saving}
-        onAccept={() => settleChange(true)}
-        onRefuse={() => settleChange(false)}
+        onAccept={() => settleChange(reviewing, true)}
+        onRefuse={() => settleChange(reviewing, false)}
       />
     );
   }
 
-  return asking && fingerprint ? (
+  return asking && askingFingerprint ? (
     <RecoveryKeyCoverageDialog
       visible
-      fingerprint={fingerprint}
+      fingerprint={askingFingerprint}
       isLoading={saving}
-      onAllow={() => answer("allowed")}
-      onDecline={() => answer("declined")}
-      onClose={() => setAsking(false)}
+      onAllow={() => answer(asking, "allowed")}
+      onDecline={() => answer(asking, "declined")}
+      onClose={() => setAsking(null)}
     />
   ) : null;
 };

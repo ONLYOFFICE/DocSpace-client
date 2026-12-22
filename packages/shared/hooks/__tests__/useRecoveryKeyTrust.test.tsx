@@ -152,7 +152,7 @@ describe("A record stored elsewhere is read again", () => {
     const view = renderTrust();
     await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));
     await act(async () => {
-      await view.result.current.setDecision("allowed");
+      await view.result.current.setDecision(KEY_A, "allowed");
     });
     const reads = api.getRecoveryKeyPin.mock.calls.length;
     const writes = api.setRecoveryKeyPin.mock.calls.length;

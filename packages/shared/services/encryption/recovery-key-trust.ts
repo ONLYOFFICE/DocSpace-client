@@ -79,8 +79,11 @@ export type DevicePin =
   | null
   | "unreadable";
 
-/** The opened record: null when there is none or it does not open, "unreadable" when the read failed. */
+/** The opened record: null when there is none, "unreadable" when the read failed. */
 export type OpenedRecord = RecoveryKeyPin | null | "unreadable";
+
+/** What the server holds: "unopenable" gives no trust, as no record does, but stays until the user answers. */
+type StoredRecord = OpenedRecord | "unopenable";
 
 export type TrustDecision = {
   outcome: RecoveryKeyTrustOutcome;
@@ -92,6 +95,9 @@ export type TrustDecision = {
   rereadSettings?: boolean;
 };
 
+const sameKey = (a: SeenRecoveryKey | null, b: SeenRecoveryKey) =>
+  !!a && sameKeyId(a.id, b.id) && keysEqual(a.publicKey, b.publicKey);
+
 const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>
   pin !== null &&
   pin !== "unreadable" &&
@@ -101,8 +107,7 @@ const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>
 const recordNames = (record: OpenedRecord, key: SeenRecoveryKey) =>
   record !== null &&
   record !== "unreadable" &&
-  sameKeyId(record.keyId, key.id) &&
-  keysEqual(record.publicKey, key.publicKey);
+  sameKey({ id: record.keyId, publicKey: record.publicKey }, key);
 
 /**
  * The record, or null when it was written before the last record the device
@@ -195,6 +200,12 @@ function publish(next: RecoveryKeyTrustState) {
   Array.from(listeners).forEach((listener) => listener(next));
 }
 
+/** The state an action leads to, unless trust ended or another key came while it was written. */
+// Spec: encryption-core, "Trust in the recovery key ends with its conditions"
+function publishFor(startedAt: number, key: SeenRecoveryKey, next: RecoveryKeyTrustState) {
+  if (endings === startedAt && sameKey(state.key, key)) publish(next);
+}
+
 /** Calls `listener` with every new state; returns the unsubscribe. */
 export function subscribeRecoveryKeyTrust(
   listener: (next: RecoveryKeyTrustState) => void,
@@ -249,17 +260,24 @@ let refusedKeyId: string | null = null;
 // Only the latest decision sets the state: an earlier one still running is dropped.
 let latest = 0;
 let running: Promise<unknown> = Promise.resolve();
+// Counts the ends of trust, so that a question asked before one is not answered after it.
+let endings = 0;
+// Whether the page may write the record unasked: only over none or one that opened.
+let writesUnasked = false;
+// The question that waits and, once a person answered, the answer for the page.
 const issuedAnswers = new Map<string, Promise<boolean>>();
 
 // Spec: encryption-core, "An issued file key waits for a confirmed pin of the recovery key"
 export function trustIssuedRecoveryKey(
   owner: PinOwner,
   keyId: string,
-  confirm: (key: SeenRecoveryKey) => Promise<boolean>,
+  /** The person's answer about this key; null when the question went away without one. */
+  confirm: (key: SeenRecoveryKey) => Promise<boolean | null>,
 ): Promise<boolean> {
   const id = keyId.toLowerCase();
   const asked = issuedAnswers.get(id);
   if (asked) return asked;
+  let answered = false;
   const answer = (async () => {
     await running;
     const stored = await pinStore(owner).readRecordOf(RECOVERY_KEY_PIN_NAME);
@@ -271,17 +289,32 @@ export function trustIssuedRecoveryKey(
     // Spec: encryption-core, "The dialog for an issued file accepts no changed recovery key"
     const key = state.key;
     if (state.outcome !== "trusted" || !key || !sameKeyId(key.id, keyId)) return false;
-    if (sameKeyId(refusedKeyId, keyId) || !(await confirm(key))) return false;
+    if (sameKeyId(refusedKeyId, keyId)) return false;
+    const askedAt = endings;
+    const trusted = await confirm(key);
+    if (trusted === null || endings !== askedAt) return false;
+    if (state.outcome !== "trusted" || !sameKey(state.key, key)) return false;
+    answered = !trusted;
+    if (!trusted) return false;
     latest += 1;
     if (!(await pinKey(owner, key, "confirmed"))) return false;
+    answered = true;
     openedForChange = null;
     const decision = pinned ? state.decision : "none";
     const noticeShown = pinned ? state.noticeShown : true;
-    await remember(owner, key, decision, noticeShown, { origin: "confirmed" });
-    publish(settle("trusted", key, decision, noticeShown, state.recordRead, false));
+    await remember(owner, key, decision, noticeShown, { origin: "confirmed", asked: true });
+    publishFor(
+      askedAt,
+      key,
+      settle("trusted", key, decision, noticeShown, state.recordRead, false),
+    );
     return true;
   })();
   issuedAnswers.set(id, answer);
+  const forgetUnanswered = () => {
+    if (!answered && issuedAnswers.get(id) === answer) issuedAnswers.delete(id);
+  };
+  answer.then(forgetUnanswered, forgetUnanswered);
   return answer;
 }
 
@@ -309,6 +342,7 @@ export function resetRecoveryKeyTrust(): void {
 // Spec: encryption-core, "Trust in the recovery key ends with its conditions"
 export function endRecoveryKeyTrust(): void {
   latest += 1;
+  endings += 1;
   if (state !== EMPTY) publish(EMPTY);
   openedForChange = null;
 }
@@ -333,16 +367,17 @@ const devicePinOf = (record: TofuRecord | null | undefined): DevicePin => {
   };
 };
 
-async function readRecord(owner: PinOwner): Promise<OpenedRecord> {
+async function readRecord(owner: PinOwner): Promise<StoredRecord> {
   try {
     const { value } = await getRecoveryKeyPin();
-    return value ? await openRecoveryKeyPin(value, owner) : null;
+    return value ? ((await openRecoveryKeyPin(value, owner)) ?? "unopenable") : null;
   } catch {
     return "unreadable";
   }
 }
 
 /** Seals and stores the record and what the device remembers; false when the device's write fails. */
+// Spec: encryption-core, "The pin of the recovery key is recorded for the user's other devices"
 async function remember(
   owner: PinOwner,
   key: SeenRecoveryKey,
@@ -353,6 +388,8 @@ async function remember(
     origin?: RecoveryKeyOrigin;
     /** The record already says all this: only the device is told. */
     taken?: RecoveryKeyPin;
+    /** The user answered: the record is written whatever stands on the server. */
+    asked?: boolean;
   } = {},
 ): Promise<boolean> {
   const tofu = pinStore(owner);
@@ -381,6 +418,13 @@ async function remember(
       marked,
     );
   }
+  if (!options.asked && !writesUnasked) {
+    return tofu.setExtras(
+      RECOVERY_KEY_PIN_NAME,
+      { decision, noticeShown, recordWrittenAt: known?.extras?.recordWrittenAt },
+      marked,
+    );
+  }
   // The device's own writes never go back in time, whatever its clock says.
   const writtenAt = Math.max(Date.now(), lastWrittenAt + 1);
   const stored = await tofu.setExtras(
@@ -395,6 +439,7 @@ async function remember(
         owner,
       ),
     );
+    writesUnasked = true;
   } catch {
     // The record is written again the next time the key is seen.
   }
@@ -470,8 +515,10 @@ async function decide(
   if (pin === "unreadable") {
     return only(settle("unavailable", key, "none", false, false, silent));
   }
-  const record = await readRecord(owner);
+  const read = await readRecord(owner);
   if (superseded()) return only(EMPTY);
+  writesUnasked = read !== "unreadable" && read !== "unopenable";
+  const record = read === "unopenable" ? null : read;
   const decided = decideRecoveryKeyTrust(key, pin, record);
   const device = stored?.extras;
   const fresh = freshRecord(pin, record);
@@ -555,40 +602,47 @@ async function decide(
 export async function markRecoveryKeyNoticeShown(owner: PinOwner) {
   if (state.outcome !== "trusted" || !state.key) return;
   latest += 1;
-  await remember(owner, state.key, state.decision, true);
-  publish(settle("trusted", state.key, state.decision, true, state.recordRead, false));
+  const startedAt = endings;
+  const { key, decision, recordRead } = state;
+  await remember(owner, key, decision, true);
+  publishFor(startedAt, key, settle("trusted", key, decision, true, recordRead, false));
 }
 
-/** The user's decision about the files made before. */
+/** The user's decision about the files made before, given for the key `shown`. */
+// Spec: encryption-core, "The dialog for an issued file accepts no changed recovery key"
 export async function setRecoveryKeyDecision(
   owner: PinOwner,
+  shown: SeenRecoveryKey,
   decision: Exclude<RecoveryKeyDecision, "none">,
 ) {
-  if (state.outcome !== "trusted" || !state.key) return;
+  if (state.outcome !== "trusted" || !state.key || !sameKey(state.key, shown)) return;
   latest += 1;
-  await remember(owner, state.key, decision, state.noticeShown);
-  publish(settle("trusted", state.key, decision, state.noticeShown, state.recordRead, false));
+  const startedAt = endings;
+  const { key, noticeShown, recordRead } = state;
+  await remember(owner, key, decision, noticeShown, { asked: true });
+  publishFor(startedAt, key, settle("trusted", key, decision, noticeShown, recordRead, false));
 }
 
-/** The user trusts the changed key: it is pinned, and the decision carries over. */
-export async function acceptChangedRecoveryKey(owner: PinOwner) {
-  if (state.outcome !== "changed" || !state.key) return state;
+/** The user trusts the changed key `shown`: it is pinned, and the decision carries over. */
+export async function acceptChangedRecoveryKey(owner: PinOwner, shown: SeenRecoveryKey) {
+  if (state.outcome !== "changed" || !state.key || !sameKey(state.key, shown)) return state;
   latest += 1;
+  const startedAt = endings;
   const key = state.key;
+  const decision = openedForChange?.decision ?? state.decision;
   if (!(await pinKey(owner, key, "confirmed"))) {
-    publish(settle("unavailable", key, "none", false, false, false));
+    publishFor(startedAt, key, settle("unavailable", key, "none", false, false, false));
     return state;
   }
-  const decision = openedForChange?.decision ?? state.decision;
   openedForChange = null;
-  await remember(owner, key, decision, true, { origin: "confirmed" });
-  publish(settle("trusted", key, decision, true, true, false));
+  await remember(owner, key, decision, true, { origin: "confirmed", asked: true });
+  publishFor(startedAt, key, settle("trusted", key, decision, true, true, false));
   return state;
 }
 
-/** The user refuses the changed key: nothing is written, and the page does not ask again. */
-export function refuseChangedRecoveryKey() {
-  if (state.outcome !== "changed" || !state.key) return state;
+/** The user refuses the changed key `shown`: nothing is written, and the page does not ask again. */
+export function refuseChangedRecoveryKey(shown: SeenRecoveryKey) {
+  if (state.outcome !== "changed" || !state.key || !sameKey(state.key, shown)) return state;
   latest += 1;
   refusedKeyId = state.key.id;
   publish(

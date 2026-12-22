@@ -717,6 +717,45 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     await waitFor(() => expect(dialogs()).toHaveLength(1));
   });
 
+  it("Key changed while a dialog is open: the personal key locked", async () => {
+    const view = await withoutPin();
+    const rerender = () =>
+      view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
+    const answer = resolveOrganizationKey(KEY.id);
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+
+    encryption.isUnlocked = false;
+    rerender();
+
+    expect(await answer).toBe(false);
+    await waitFor(() => expect(dialogs()).toHaveLength(0));
+    expect(await origin()).toBe("first-seen");
+    // Nobody refused: the next issued file asks again.
+    encryption.isUnlocked = true;
+    rerender();
+    await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
+    void resolveOrganizationKey(KEY.id);
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+  });
+
+  it("Key changed while a dialog is open: another key in the settings", async () => {
+    const view = await withoutPin();
+    const answer = resolveOrganizationKey(KEY.id);
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+
+    view.rerender(
+      <RecoveryKeyTrust
+        activeRecoveryKey={{ ...OTHER, fingerprint: "ffffffffffffffffffffffffffffffff" }}
+        userId={USER_ID}
+      />,
+    );
+
+    expect(dialogs()).toHaveLength(0);
+    expect(await answer).toBe(false);
+    expect(await pinned()).toEqual([KEY.publicKey]);
+    expect(await origin()).toBe("first-seen");
+  });
+
   it("Device that saw the key before", async () => {
     await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
     await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {

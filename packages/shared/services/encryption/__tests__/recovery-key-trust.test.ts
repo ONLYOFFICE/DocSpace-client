@@ -27,6 +27,7 @@ import {
 import {
   acceptChangedRecoveryKey,
   decideRecoveryKeyTrust,
+  endRecoveryKeyTrust,
   getRecoveryKeyTrustState,
   getTrustedRecoveryKey,
   markRecoveryKeyNoticeShown,
@@ -281,7 +282,53 @@ describe("The pin of the recovery key is recorded for the user's other devices",
     });
     const pinned = await resolveFor(KEY_A);
     expect(pinned).toMatchObject({ outcome: "trusted", decision: "declined" });
-    expect((await recordOnServer())?.decision).toBe("declined");
+  });
+
+  it("Record that does not open is kept", async () => {
+    server.value = "not a sealed record";
+
+    // The page starts, pins the key at first sight and shows the notice.
+    expect((await resolveFor(KEY_A)).showNotice).toBe(true);
+    await markRecoveryKeyNoticeShown(owner);
+    // The page opens again on the pinned device.
+    endRecoveryKeyTrust();
+    const again = await resolveFor(KEY_A);
+
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(await lastPin()).toMatchObject({ keyId: KEY_A.id, origin: "first-seen" });
+    expect(again).toMatchObject({ outcome: "trusted", noticeShown: true });
+  });
+
+  it("User answers while the record does not open: existing files", async () => {
+    server.value = "not a sealed record";
+    await resolveFor(KEY_A);
+
+    await setRecoveryKeyDecision(owner, KEY_A, "allowed");
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_A.id, decision: "allowed" });
+
+    // The record is the user's own again, so the notice is written into it.
+    await markRecoveryKeyNoticeShown(owner);
+    expect((await recordOnServer())?.noticeShown).toBe(true);
+  });
+
+  it("User answers while the record does not open: the key confirmed", async () => {
+    server.value = "not a sealed record";
+    await resolveFor(KEY_A);
+
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, async () => true)).toBe(true);
+
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_A.id, origin: "confirmed" });
+  });
+
+  it("User answers while the record does not open: a changed key", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    server.value = "not a sealed record";
+    await resolveFor(KEY_B);
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+
+    await acceptChangedRecoveryKey(owner, KEY_B);
+
+    expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, origin: "confirmed" });
   });
 
   it("Record older than the device's pin", async () => {
@@ -333,7 +380,7 @@ describe("A changed recovery key is used only after the user confirms it", () =>
   it("Change accepted", async () => {
     await changed();
 
-    await acceptChangedRecoveryKey(owner);
+    await acceptChangedRecoveryKey(owner, KEY_B);
 
     expect(getTrustedRecoveryKey()).toEqual(KEY_B);
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id });
@@ -344,7 +391,7 @@ describe("A changed recovery key is used only after the user confirms it", () =>
     await changed();
     const before = server.value;
 
-    const state = refuseChangedRecoveryKey();
+    const state = refuseChangedRecoveryKey(KEY_B);
 
     expect(state.raiseChangeDialog).toBe(false);
     expect(getTrustedRecoveryKey()).toBeNull();
@@ -373,14 +420,14 @@ describe("A changed recovery key is used only after the user confirms it", () =>
     expect(state).toMatchObject({ outcome: "changed", raiseChangeDialog: true });
     expect(getTrustedRecoveryKey()).toBeNull();
 
-    await acceptChangedRecoveryKey(owner);
+    await acceptChangedRecoveryKey(owner, KEY_B);
     expect(getTrustedRecoveryKey()).toEqual(KEY_B);
   });
 
   it("writes the origin confirmed when the change is accepted", async () => {
     await changed();
 
-    await acceptChangedRecoveryKey(owner);
+    await acceptChangedRecoveryKey(owner, KEY_B);
 
     expect((await recordOnServer())?.origin).toBe("confirmed");
     expect((await lastPin())?.origin).toBe("confirmed");
@@ -399,7 +446,7 @@ describe("Existing files are covered only after one confirmation", () => {
   it("Allowed", async () => {
     await resolveFor(KEY_A);
 
-    await setRecoveryKeyDecision(owner, "allowed");
+    await setRecoveryKeyDecision(owner, KEY_A, "allowed");
 
     expect((await recordOnServer())?.decision).toBe("allowed");
     expect(getRecoveryKeyTrustState().decision).toBe("allowed");
@@ -408,7 +455,7 @@ describe("Existing files are covered only after one confirmation", () => {
   it("Declined", async () => {
     await resolveFor(KEY_A);
 
-    await setRecoveryKeyDecision(owner, "declined");
+    await setRecoveryKeyDecision(owner, KEY_A, "declined");
 
     expect((await recordOnServer())?.decision).toBe("declined");
     resetRecoveryKeyTrust();
@@ -420,7 +467,7 @@ describe("Existing files are covered only after one confirmation", () => {
     await writeRecord(KEY_A, { decision: "allowed" });
     await resolveFor(KEY_B);
 
-    const state = await acceptChangedRecoveryKey(owner);
+    const state = await acceptChangedRecoveryKey(owner, KEY_B);
 
     expect(state).toMatchObject({ decision: "allowed", askDecision: false });
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, decision: "allowed" });
@@ -431,7 +478,7 @@ describe("Existing files are covered only after one confirmation", () => {
     await writeRecord(KEY_A, { decision: "declined" });
     await resolveFor(KEY_B);
 
-    const state = await acceptChangedRecoveryKey(owner);
+    const state = await acceptChangedRecoveryKey(owner, KEY_B);
 
     expect(state.decision).toBe("declined");
     expect((await recordOnServer())?.decision).toBe("declined");
@@ -441,7 +488,7 @@ describe("Existing files are covered only after one confirmation", () => {
     await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
     await resolveFor(KEY_B);
 
-    const state = await acceptChangedRecoveryKey(owner);
+    const state = await acceptChangedRecoveryKey(owner, KEY_B);
 
     expect(state).toMatchObject({ decision: "allowed", askDecision: false });
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, decision: "allowed" });
@@ -600,7 +647,7 @@ describe("A pin record says how the recovery key came to be trusted", () => {
     expect((await recordOnServer())?.origin).toBe("first-seen");
 
     // A later change of the decision keeps the origin.
-    await setRecoveryKeyDecision(owner, "allowed");
+    await setRecoveryKeyDecision(owner, KEY_A, "allowed");
     expect(await recordOnServer()).toMatchObject({ decision: "allowed", origin: "first-seen" });
   });
 
@@ -608,7 +655,7 @@ describe("A pin record says how the recovery key came to be trusted", () => {
     await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
     await resolveFor(KEY_B);
 
-    await acceptChangedRecoveryKey(owner);
+    await acceptChangedRecoveryKey(owner, KEY_B);
     await markRecoveryKeyNoticeShown(owner);
 
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id, origin: "confirmed" });
@@ -646,7 +693,7 @@ describe("A pin record older than the last one the device knows is ignored", () 
 
   it("Earlier record that allowed existing files", async () => {
     await resolveFor(KEY_A);
-    await setRecoveryKeyDecision(owner, "declined");
+    await setRecoveryKeyDecision(owner, KEY_A, "declined");
     const declinedAt = (await recordOnServer())!.writtenAt;
     await writeRecord(KEY_A, { decision: "allowed", writtenAt: declinedAt - 1 });
     resetRecoveryKeyTrust();
@@ -756,7 +803,7 @@ describe("An earlier trust decision does not replace a later state", () => {
     const release = holdNextRead();
     const earlier = resolveFor(KEY_B);
     await tick();
-    refuseChangedRecoveryKey();
+    refuseChangedRecoveryKey(KEY_B);
     release();
     await earlier;
 
@@ -771,7 +818,7 @@ describe("An earlier trust decision does not replace a later state", () => {
     const release = holdNextRead();
     const earlier = resolveFor(KEY_A);
     await tick();
-    await setRecoveryKeyDecision(owner, "declined");
+    await setRecoveryKeyDecision(owner, KEY_A, "declined");
     const writes = setRecoveryKeyPin.mock.calls.length;
     release();
     await earlier;
@@ -924,7 +971,7 @@ describe("The dialog for an issued file accepts no changed recovery key", () => 
   it("Change refused", async () => {
     await pinOnDevice(KEY_A, { origin: "confirmed", noticeShown: true });
     await resolveFor(KEY_B);
-    refuseChangedRecoveryKey();
+    refuseChangedRecoveryKey(KEY_B);
     const confirm = vi.fn(async () => true);
 
     expect(await trustIssuedRecoveryKey(owner, KEY_B.id, confirm)).toBe(false);
@@ -956,6 +1003,92 @@ describe("The dialog for an issued file accepts no changed recovery key", () => 
       noticeShown: true,
       origin: "confirmed",
     });
+  });
+
+  /** Asks about KEY_A and lets `meanwhile` happen before the user trusts it. */
+  const trustAfter = async (meanwhile: () => Promise<unknown>) => {
+    await resolveFor(KEY_A);
+    vi.mocked(setRecoveryKeyPin).mockClear();
+    let release!: (trusted: boolean) => void;
+    const confirm = vi.fn(() => new Promise<boolean>((resolve) => (release = resolve)));
+    const answer = trustIssuedRecoveryKey(owner, KEY_A.id, confirm);
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
+    await meanwhile();
+    release(true);
+    return answer;
+  };
+
+  it("Key changed while a dialog is open", async () => {
+    expect(await trustAfter(() => resolveFor(KEY_B))).toBe(false);
+
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect(await store().readKeys(RECOVERY_KEY_PIN_NAME)).toMatchObject([
+      { keyId: KEY_A.id, origin: "first-seen" },
+    ]);
+  });
+
+  it("Key changed while a dialog is open: the personal key locked", async () => {
+    expect(
+      await trustAfter(async () => {
+        endRecoveryKeyTrust();
+      }),
+    ).toBe(false);
+
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect((await lastPin())?.origin).toBe("first-seen");
+  });
+
+  it("Key changed while a dialog is open: locked and unlocked again", async () => {
+    expect(
+      await trustAfter(async () => {
+        endRecoveryKeyTrust();
+        await resolveFor(KEY_A);
+        vi.mocked(setRecoveryKeyPin).mockClear();
+      }),
+    ).toBe(false);
+
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+    expect((await lastPin())?.origin).toBe("first-seen");
+  });
+
+  it("The settings read again with the same key while a dialog is open", async () => {
+    expect(await trustAfter(() => resolveFor(KEY_A))).toBe(true);
+
+    expect((await lastPin())?.origin).toBe("confirmed");
+  });
+
+  it("Key changed while a dialog is open: the change and the coverage dialog", async () => {
+    await pinOnDevice(KEY_A, { origin: "confirmed", noticeShown: true });
+    await resolveFor(KEY_B);
+    const shown = keyOf("cccccccc-cccc-4ccc-8ccc-cccccccccccc", 3);
+
+    await acceptChangedRecoveryKey(owner, shown);
+    expect(refuseChangedRecoveryKey(shown).raiseChangeDialog).toBe(true);
+    expect(getTrustedRecoveryKey()).toBeNull();
+
+    await resolveFor(KEY_A);
+    vi.mocked(setRecoveryKeyPin).mockClear();
+    await setRecoveryKeyDecision(owner, shown, "allowed");
+    expect(getRecoveryKeyTrustState().decision).toBe("none");
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+  });
+
+  it("Request failed", async () => {
+    await resolveFor(KEY_A);
+    const confirm = vi
+      .fn<() => Promise<boolean | null>>()
+      .mockRejectedValueOnce(new Error("Network Error"))
+      .mockResolvedValueOnce(null)
+      .mockResolvedValue(true);
+    const ask = () => trustIssuedRecoveryKey(owner, KEY_A.id, confirm).catch(() => false);
+
+    expect(await ask()).toBe(false);
+    expect(await ask()).toBe(false);
+    vi.spyOn(TofuStore.prototype, "acceptKey").mockResolvedValueOnce(false);
+    expect(await ask()).toBe(false);
+    expect(await ask()).toBe(true);
+
+    expect(confirm).toHaveBeenCalledTimes(4);
   });
 });
 

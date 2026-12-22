@@ -45,6 +45,7 @@ import {
   refuseChangedRecoveryKey,
   resetRecoveryKeyTrust,
   resolveRecoveryKeyTrust,
+  type SeenRecoveryKey,
   setRecoveryKeyDecision,
   subscribeRecoveryKeyTrust,
 } from "../services/encryption/recovery-key-trust";
@@ -121,24 +122,28 @@ export function useRecoveryKeyTrust(
     setState(getRecoveryKeyTrustState());
   }, [userId]);
 
+  // Each answer names the key the dialog showed.
   const setDecision = useCallback(
-    async (decision: "allowed" | "declined") => {
+    async (shown: SeenRecoveryKey, decision: "allowed" | "declined") => {
       const keyPair = identityRef.current();
       if (!userId || !keyPair) return;
-      await setRecoveryKeyDecision({ userId, keyPair }, decision);
+      await setRecoveryKeyDecision({ userId, keyPair }, shown, decision);
       setState(getRecoveryKeyTrustState());
     },
     [userId],
   );
 
-  const acceptChange = useCallback(async () => {
-    const keyPair = identityRef.current();
-    if (!userId || !keyPair) return;
-    await acceptChangedRecoveryKey({ userId, keyPair });
-  }, [userId]);
+  const acceptChange = useCallback(
+    async (shown: SeenRecoveryKey) => {
+      const keyPair = identityRef.current();
+      if (!userId || !keyPair) return;
+      await acceptChangedRecoveryKey({ userId, keyPair }, shown);
+    },
+    [userId],
+  );
 
-  const refuseChange = useCallback(() => {
-    refuseChangedRecoveryKey();
+  const refuseChange = useCallback((shown: SeenRecoveryKey) => {
+    refuseChangedRecoveryKey(shown);
   }, []);
 
   return { state, markNoticeShown, setDecision, acceptChange, refuseChange };

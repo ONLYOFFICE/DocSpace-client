@@ -78,7 +78,6 @@ const sectionOptions = (access: ShareAccessRights, isPrivateScope: boolean) =>
     false,
     false,
     true,
-    true,
     isPrivateScope,
   );
 

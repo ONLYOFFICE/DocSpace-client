@@ -224,7 +224,6 @@ export const getOptions = (
   trashSection: "personal" | "rooms" | "forms" = "personal",
   isAiChatAvailable: boolean = false,
   isTemplateGalleryAvailable: boolean = false,
-  vectorizationEnabled: boolean = true,
   isCreateSkillWithAIAvailable: boolean = true,
   isPrivateScope: boolean = false,
   isCreateMarkdownAvailable: boolean = false,
@@ -492,7 +491,7 @@ export const getOptions = (
     description: t("EmptyView:KnowledgeBaseAddWebsiteDescription"),
     icon: <SharedIcon />,
     key: "add-knowledge-website",
-    disabled: !security?.Create,
+    disabled: !security?.CreateWebsite,
     onClick: () => actions.addKnowledgeWebsite(),
   };
 
@@ -767,13 +766,11 @@ export const getOptions = (
         : [...skillOptions, inviteToSkillSet];
     }
 
-    // Files to index: uploaded, never created or edited; nothing at all
-    // while vectorization is off. The files come first, the people last.
+    // Files to index: uploaded, never created or edited. The files come
+    // first, the people last. The room's rights hide what cannot be added:
+    // everything while vectorization is off, websites while web search is.
     case RoomsType.KnowledgeRoom:
       if (isNotAdmin) return [];
-
-      if (!vectorizationEnabled)
-        return isCollaborator ? [] : [inviteToKnowledgeBase];
 
       if (isCollaborator)
         return [

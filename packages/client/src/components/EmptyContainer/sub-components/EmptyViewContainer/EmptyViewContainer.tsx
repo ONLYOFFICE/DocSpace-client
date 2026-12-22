@@ -243,7 +243,6 @@ const InjectedEmptyViewContainer = inject<
       refreshPaymentInfo: authStore.getPaymentInfo,
       language,
       templateGalleryAvailable: settingsStore.templateGalleryAvailable,
-      vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
       isCreateSkillWithAIAvailable:
         contextOptionsStore.isCreateSkillWithAIAvailable,
       isCreateSkillAvailable: contextOptionsStore.isCreateSkillAvailable,

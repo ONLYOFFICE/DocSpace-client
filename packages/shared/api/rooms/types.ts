@@ -82,6 +82,7 @@ export type TRoomSecurity = {
   CopySharedLink: boolean;
   UseChat: boolean;
   CreateKnowledgeBase: boolean;
+  CreateWebsite?: boolean;
 };
 
 // Server: KnowledgeBaseSkipReason, sent as its name. `None` is a file the

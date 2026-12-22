@@ -251,13 +251,14 @@ export const buildWebsiteItems = (
 /**
  * A website with the indexing state the server reports: an event carries no
  * rights, so whether it may be indexed again is judged here as the
- * server does, by who may add to the knowledge base and a failed indexing.
+ * server does, by who may add a website to the knowledge base and a failed
+ * indexing.
  * An indexing that is reported running is held by a task.
  */
 export const withVectorizationStatus = (
   website: TKnowledgeWebsite,
   vectorizationStatus: VectorizationStatus,
-  canCreate: boolean,
+  canCreateWebsite: boolean,
   title?: string,
 ): TKnowledgeWebsite => ({
   ...website,
@@ -266,7 +267,7 @@ export const withVectorizationStatus = (
   security: {
     ...website.security,
     Vectorization:
-      canCreate && vectorizationStatus === VectorizationStatus.Failed,
+      canCreateWebsite && vectorizationStatus === VectorizationStatus.Failed,
   },
 });
 

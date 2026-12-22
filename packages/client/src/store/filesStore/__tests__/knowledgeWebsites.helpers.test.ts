@@ -292,7 +292,7 @@ describe("withVectorizationStatus", () => {
     security: { Vectorization: true },
   };
 
-  it("allows indexing again after a failure to who may add to the knowledge base", () => {
+  it("allows indexing again after a failure to who may add a website to the knowledge base", () => {
     expect(
       withVectorizationStatus(added, VectorizationStatus.Failed, true),
     ).toMatchObject({

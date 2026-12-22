@@ -370,14 +370,13 @@ export const getFolderModelImpl = (
   // folders and no folder upload. An Instructions room takes Markdown
   // skills: uploaded, or created with their frontmatter while the Markdown
   // plugin is enabled (the server refuses a skill without it); a Knowledge
-  // room uploads files to index, never edited, and adds public websites;
-  // neither while vectorization is off.
+  // room uploads files to index, never edited, and adds public websites.
+  // The server takes `Create` from a Knowledge room while vectorization is
+  // off, and `CreateWebsite` alone while web search is off.
   if (
     roomType === RoomsType.InstructionsRoom ||
     roomType === RoomsType.KnowledgeRoom
   ) {
-    const vectorizationEnabled =
-      self.settingsStore.aiConfig?.vectorizationEnabled !== false;
     // Both take files from the workspace (copied in, filtered to what the
     // room holds) or from the device, in the order the empty view offers.
     const uploadFromStorage: TContextOption = {
@@ -433,12 +432,14 @@ export const getFolderModelImpl = (
         : [uploadFromStorage, uploadFromDevice];
     const sourceRoomOptions: TContextOption[] =
       roomType === RoomsType.KnowledgeRoom
-        ? vectorizationEnabled
-          ? [addPublicWebsite, uploadFromStorage, uploadFromDevice]
-          : []
+        ? [
+            ...(security?.CreateWebsite ? [addPublicWebsite] : []),
+            uploadFromStorage,
+            uploadFromDevice,
+          ]
         : skillSetOptions;
 
-    return sourceRoomOptions.length > 0 ? sourceRoomOptions : null;
+    return sourceRoomOptions;
   }
 
   const showUploadFolder = !(isMobile || isTablet);

@@ -217,6 +217,7 @@ export type TFolderSecurity = {
   HistoryExport: boolean;
   UpdateXlsx?: boolean;
   AnalyzeResponses?: boolean;
+  CreateWebsite?: boolean;
 };
 
 export type TFolder = {

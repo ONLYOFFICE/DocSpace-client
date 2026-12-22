@@ -255,6 +255,7 @@ exports[`FilesStore — public surface > exposes a stable set of public members 
   "withCtrlSelect",
   "withShiftSelect",
   "wsChangeAiAccessSettings",
+  "wsChangeAiConfig",
   "wsChangeFolderAccessRights",
   "wsCreatedPDFForm",
   "wsModifyFolderCreate",

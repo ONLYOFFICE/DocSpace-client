@@ -608,6 +608,19 @@ export function wsChangeFolderAccessRightsImpl(
 }
 
 /**
+ * Vectorization or web search was set up or turned off on the portal: what
+ * may be added to a knowledge base and indexed again depends on both, so the
+ * open one is read again with its rights and those of its rows.
+ */
+export function wsChangeAiConfigImpl(self: FilesStore) {
+  if (self.selectedFolderStore.roomType !== RoomsType.KnowledgeRoom) return;
+
+  console.log("[WS] change ai config");
+
+  self.refreshFiles().catch((e) => console.error(e));
+}
+
+/**
  * The portal's AI switch was turned off or on (by an admin, on any device).
  * The AI rooms root comes and goes with it in `@root`, so the tree is read
  * again; the AI rooms routes follow `aiServicesEnabled` and take a user who

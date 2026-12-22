@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import type { TRoomSecurity } from "@docspace/shared/api/rooms/types";
 
 import {
   getDescription,
@@ -31,7 +32,6 @@ describe("getOptions of an empty skill set", () => {
       "personal",
       false,
       false,
-      true,
       false,
       false,
       false,
@@ -49,10 +49,15 @@ const optionsOf = (
   type: RoomsType,
   access: ShareAccessRights,
   isCreateSkillWithAIAvailable = false,
+  security: Partial<TRoomSecurity> = {
+    Create: true,
+    CreateWebsite: true,
+    EditAccess: true,
+  },
 ) =>
   getOptions(
     type,
-    { Create: true, EditAccess: true },
+    security,
     t,
     access,
     false,
@@ -68,12 +73,11 @@ const optionsOf = (
     "personal",
     false,
     false,
-    true,
     isCreateSkillWithAIAvailable,
     false,
     false,
     true,
-  ) as { key: string; description: string }[];
+  ) as { key: string; description: string; disabled?: boolean }[];
 
 describe("an empty skill set and an empty knowledge base", () => {
   const view = (type: RoomsType, access: ShareAccessRights) => ({
@@ -133,6 +137,36 @@ describe("an empty skill set and an empty knowledge base", () => {
       "EmptyView:KnowledgeBaseUploadDeviceDescription",
       "EmptyView:KnowledgeBaseInviteDescription",
     ]);
+  });
+
+  // The server takes Create away while vectorization is off, and CreateWebsite
+  // alone while web search is off. A disabled option is not drawn.
+  it.each([
+    [
+      "all but the website while web search is off",
+      { Create: true, CreateWebsite: false },
+      [
+        "upload-knowledge-from-storage",
+        "create-form",
+        "invite-users",
+      ],
+    ],
+    [
+      "only people while vectorization is off",
+      { Create: false, CreateWebsite: false },
+      ["invite-users"],
+    ],
+  ])("offers a knowledge base %s", (_, rights, keys) => {
+    const options = optionsOf(
+      RoomsType.KnowledgeRoom,
+      ShareAccessRights.None,
+      false,
+      { ...rights, EditAccess: true },
+    );
+
+    expect(
+      options.filter((option) => !option.disabled).map((option) => option.key),
+    ).toEqual(keys);
   });
 
   it("offers a skill set its skills first, AI ahead of them, and people last", () => {

@@ -153,7 +153,7 @@ describe("wsModifyKnowledgeWebsiteImpl", () => {
 
   it("shows the end of an indexing on the row, and indexing again after a failure", async () => {
     const store = createTestFilesStore({
-      selectedFolderStore: { security: { Create: true } },
+      selectedFolderStore: { security: { Create: true, CreateWebsite: true } },
     });
     store.setWebsites([website(7), website(8)] as never);
 
@@ -170,6 +170,24 @@ describe("wsModifyKnowledgeWebsiteImpl", () => {
     expect(failed.contextOptions).toContain("vectorization");
     expect(other.vectorizationStatus).toBeUndefined();
     expect(getKnowledgeWebsites).not.toHaveBeenCalled();
+  });
+
+  it("offers no indexing again after a failure while web search is off", async () => {
+    const store = createTestFilesStore({
+      selectedFolderStore: {
+        security: { Create: true, CreateWebsite: false },
+      },
+    });
+    store.setWebsites([website(7)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      cmd: "update",
+      id: 7,
+      roomId: ROOM_ID,
+      vectorizationStatus: VectorizationStatus.Failed,
+    });
+
+    expect(store.websiteItems[0].security?.Vectorization).toBe(false);
   });
 
   it("shows the title an update brings, and keeps it when the next one has none", async () => {

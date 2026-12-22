@@ -185,6 +185,7 @@ import {
   wsCreatedPDFFormImpl,
   wsChangeFolderAccessRightsImpl,
   wsChangeAiAccessSettingsImpl,
+  wsChangeAiConfigImpl,
   redirectToParentImpl,
   syncSelectedFolderCountsImpl,
 } from "./filesStore/socket.helpers";
@@ -665,6 +666,10 @@ class FilesStore {
       }) as unknown as TUnmappedSocketListener,
     );
 
+    SocketHelper?.on(SocketEvents.ChangeAiConfig, () => {
+      this.wsChangeAiConfig();
+    });
+
     SocketHelper?.on(
       SocketEvents.ChangeAiAccessSettings,
       // The ui-kit maps this event to a zero-arg listener, while the server
@@ -771,6 +776,8 @@ class FilesStore {
 
   wsChangeFolderAccessRights = (option: TOptSocket) =>
     wsChangeFolderAccessRightsImpl(this, option);
+
+  wsChangeAiConfig = () => wsChangeAiConfigImpl(this);
 
   wsChangeAiAccessSettings = (data?: { enabled?: boolean }) =>
     wsChangeAiAccessSettingsImpl(this, data);
@@ -1201,7 +1208,7 @@ class FilesStore {
         ? withVectorizationStatus(
             website,
             status,
-            !!this.selectedFolderStore.security?.Create,
+            !!this.selectedFolderStore.security?.CreateWebsite,
             title,
           )
         : website,

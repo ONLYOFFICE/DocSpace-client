@@ -251,7 +251,7 @@ export async function addRecoveryRoomMember(
   })) as TRecoveryRoomMember;
 }
 
-/** Makes a member the owner of a private room whose owner is gone (setRecoveryRoomOwner). */
+/** Makes a member the owner of a private room (SetRecoveryRoomOwner). */
 export async function setRecoveryRoomOwner(roomId: number, userId: string) {
   return (await request({
     method: "put",

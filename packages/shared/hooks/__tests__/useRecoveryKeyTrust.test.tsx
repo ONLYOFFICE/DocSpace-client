@@ -168,10 +168,11 @@ describe("A record stored elsewhere is read again", () => {
 });
 
 describe("Trust in the recovery key ends with its conditions", () => {
-  type Props = { keyId?: string; publicKey?: string };
+  type Props = { keyId?: string; publicKey?: string; disabled?: boolean };
   const renderWith = (key: Props) =>
     renderHook(
-      ({ keyId, publicKey }: Props) => useRecoveryKeyTrust(keyId, publicKey, USER_ID),
+      ({ keyId, publicKey, disabled }: Props) =>
+        useRecoveryKeyTrust(keyId, publicKey, USER_ID, false, disabled),
       { initialProps: key },
     );
   const trustedA = async () => {
@@ -199,6 +200,29 @@ describe("Trust in the recovery key ends with its conditions", () => {
     await waitFor(() => expect(view.result.current.state.outcome).toBe("none"));
     expect(getTrustedRecoveryKey()).toBeNull();
     expect(api.getRecoveryKeyPin).toHaveBeenCalledTimes(reads);
+  });
+
+  it("Key disabled during the pass", async () => {
+    const view = await trustedA();
+    const seen: unknown[] = [];
+
+    view.rerender({ keyId: KEY_A.id, publicKey: KEY_A.publicKey, disabled: true });
+    // At once: the record is still being read.
+    seen.push(getTrustedRecoveryKey());
+    await waitFor(() => expect(view.result.current.state.key?.disabled).toBe(true));
+    seen.push(getTrustedRecoveryKey());
+
+    expect(seen).toEqual([null, null]);
+  });
+
+  it("Key enabled again", async () => {
+    const view = renderWith({ keyId: KEY_A.id, publicKey: KEY_A.publicKey, disabled: true });
+    await waitFor(() => expect(view.result.current.state.outcome).toBe("trusted"));
+    expect(getTrustedRecoveryKey()).toBeNull();
+
+    view.rerender({ keyId: KEY_A.id, publicKey: KEY_A.publicKey, disabled: false });
+
+    await waitFor(() => expect(getTrustedRecoveryKey()).toEqual(KEY_A));
   });
 
   it("Personal key locked during the pass", async () => {

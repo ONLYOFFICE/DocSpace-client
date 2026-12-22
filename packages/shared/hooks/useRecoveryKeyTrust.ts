@@ -67,6 +67,7 @@ export function useRecoveryKeyTrust(
   publicKey: string | undefined,
   userId: string | undefined,
   silent = false,
+  disabled = false,
 ) {
   const { isUnlocked, getIdentity } = useEncryption();
   // Read when needed: a new function each render must not decide again.
@@ -104,7 +105,7 @@ export function useRecoveryKeyTrust(
     }
     let cancelled = false;
     void resolveRecoveryKeyTrust(
-      { id: keyId, publicKey },
+      disabled ? { id: keyId, publicKey, disabled } : { id: keyId, publicKey },
       { userId, keyPair },
       silent,
     ).then((next) => {
@@ -113,7 +114,7 @@ export function useRecoveryKeyTrust(
     return () => {
       cancelled = true;
     };
-  }, [keyId, publicKey, userId, isUnlocked, silent, announced]);
+  }, [keyId, publicKey, userId, isUnlocked, silent, disabled, announced]);
 
   const markNoticeShown = useCallback(async () => {
     const keyPair = identityRef.current();

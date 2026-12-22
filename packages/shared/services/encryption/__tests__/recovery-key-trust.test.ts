@@ -915,6 +915,19 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(getRecoveryKeyTrustState().outcome).toBe("trusted");
   });
 
+  it("Disabled key", async () => {
+    await resolveFor({ ...KEY_A, disabled: true });
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(getRecoveryKeyTrustState()).toMatchObject({ showNotice: false, askDecision: false });
+    const confirm = vi.fn(async () => true);
+
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, confirm)).toBe(true);
+
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect((await lastPin())?.origin).toBe("confirmed");
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
   it("Not confirmed", async () => {
     await resolveFor(KEY_A);
     const writes = vi.mocked(setRecoveryKeyPin).mock.calls.length;

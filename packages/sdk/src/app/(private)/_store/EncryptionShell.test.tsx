@@ -491,13 +491,31 @@ describe("SDK shows nothing about the recovery key", () => {
     vi.restoreAllMocks();
   });
 
-  it("Issued file on a device without a pin", async () => {
+  it("Key disabled while the SDK is open", async () => {
+    const { recovery, key } = await issuedKey();
+    const tofu = getTofuStore(frame.identity.ownerId!);
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
+    await renderWith(key);
+    expect(getTrustedRecoveryKey()).toMatchObject({ id: key.id });
+
+    await renderWith({ ...key, state: "disabled" });
+
+    expect(getTrustedRecoveryKey()).toBeNull();
+    const { dek, read } = await openIssued(recovery, key.id);
+    expect(await read).toEqual(dek);
+    expect(container.innerHTML).toBe("");
+    expect(toastr.info).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it.each(["active", "disabled"])("Issued file on a device without a pin: %s key", async (state) => {
     const { recovery, key } = await issuedKey();
     await getTofuStore(frame.identity.ownerId!).checkKey(
       RECOVERY_KEY_PIN_NAME,
       KEY_B.publicKey,
     );
-    await renderWith(key);
+    await renderWith({ ...key, state });
 
     const { read, writes } = await openIssued(recovery, key.id);
 

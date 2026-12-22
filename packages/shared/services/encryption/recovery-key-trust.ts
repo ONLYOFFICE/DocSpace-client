@@ -64,8 +64,8 @@ export type RecoveryKeyTrustOutcome =
   | "changed"
   | "unavailable";
 
-/** The active recovery key of the files settings. */
-export type SeenRecoveryKey = { id: string; publicKey: string };
+/** The recovery key of the files settings; a disabled one is written for nowhere. */
+export type SeenRecoveryKey = { id: string; publicKey: string; disabled?: boolean };
 
 /** The device's pin: null without one, "unreadable" when the store fails. */
 export type DevicePin =
@@ -318,9 +318,9 @@ export function trustIssuedRecoveryKey(
   return answer;
 }
 
-/** The key upload and the pass may wrap for: only a trusted one. */
+/** The key upload and the pass may wrap for: only a trusted one that is active. */
 export function getTrustedRecoveryKey(): SeenRecoveryKey | null {
-  return state.outcome === "trusted" ? state.key : null;
+  return state.outcome === "trusted" && !state.key?.disabled ? state.key : null;
 }
 
 export function getRecoveryKeyTrustState(): RecoveryKeyTrustState {
@@ -455,15 +455,15 @@ function settle(
   silent: boolean,
   formerKey: RecoveryKeyTrustState["formerKey"] = null,
 ): RecoveryKeyTrustState {
-  const trusted = outcome === "trusted";
+  const asks = !silent && outcome === "trusted" && !key?.disabled;
   return {
     outcome,
     key,
     decision,
     noticeShown,
     recordRead,
-    showNotice: !silent && trusted && !noticeShown,
-    askDecision: !silent && trusted && recordRead && decision === "none",
+    showNotice: asks && !noticeShown,
+    askDecision: asks && recordRead && decision === "none",
     raiseChangeDialog:
       !silent && outcome === "changed" && key !== null && !sameKeyId(key.id, refusedKeyId),
     formerKey,
@@ -480,6 +480,8 @@ export async function resolveRecoveryKeyTrust(
   owner: PinOwner | null,
   silent = false,
 ): Promise<RecoveryKeyTrustState> {
+  // Spec: encryption-core, "Trust in the recovery key ends with its conditions"
+  if (!!state.key?.disabled !== !!key?.disabled) endRecoveryKeyTrust();
   latest += 1;
   const run = latest;
   const pending = decide(key, owner, silent, () => run !== latest);

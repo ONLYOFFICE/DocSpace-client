@@ -139,13 +139,16 @@ describe("Issued file keys in the editor", () => {
   const FILE_ID = 7;
   const pub = (pair: IdentityKeyPair) => arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
 
-  const openInEditor = async (pinned: "confirmed" | "first-seen" | null) => {
+  const openInEditor = async (
+    pinned: "confirmed" | "first-seen" | null,
+    state = "active",
+  ) => {
     const user = await generateIdentityKeyPair();
     const recovery = await generateIdentityKeyPair();
     const dek = generateDEK();
     resetTofuStores();
     env.requests.length = 0;
-    env.settingsKey = { id: KEY_ID, publicKey: pub(recovery), state: "active" };
+    env.settingsKey = { id: KEY_ID, publicKey: pub(recovery), state };
     if (pinned) {
       await getTofuStore(USER).checkKey(RECOVERY_KEY_PIN_NAME, pub(recovery));
       await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID, origin: pinned });
@@ -189,8 +192,11 @@ describe("Issued file keys in the editor", () => {
     noteRecoveryKeyOfSettings(null);
   });
 
-  it("Issued file in the editor on a device without a pin", async () => {
-    const { read, writes, cleanup } = await openInEditor(null);
+  it.each([
+    "active",
+    "disabled",
+  ])("Issued file in the editor on a device without a pin: %s key", async (state) => {
+    const { read, writes, cleanup } = await openInEditor(null, state);
 
     await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
     expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);

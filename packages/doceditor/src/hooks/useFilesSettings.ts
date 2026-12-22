@@ -51,8 +51,9 @@ const useFilesSettings = () => {
 
       setSettings(res);
       // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
+      const key = res?.recoveryKey;
       noteRecoveryKeyOfSettings(
-        res?.recoveryKey?.state === "active" ? res.recoveryKey.id : null,
+        key?.state === "active" || key?.state === "disabled" ? key.id : null,
       );
     };
 

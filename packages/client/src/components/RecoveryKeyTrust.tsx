@@ -60,6 +60,8 @@ import { registerIssuedEntryRewriter } from "@docspace/shared/services/private-r
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
+  /** Opens the files issued before; nothing is written for it. */
+  disabledRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   userId?: string;
   /** Reads the recovery key of the files settings again. */
   refreshRecoveryKey?: () => Promise<void>;
@@ -86,6 +88,7 @@ type RecoveryKeyTrustProps = {
  */
 export const RecoveryKeyTrust = ({
   activeRecoveryKey,
+  disabledRecoveryKey,
   userId,
   refreshRecoveryKey,
   isPrivateSection,
@@ -94,9 +97,16 @@ export const RecoveryKeyTrust = ({
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
   const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
+  const recoveryKey = activeRecoveryKey ?? disabledRecoveryKey;
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
-    useRecoveryKeyTrust(activeRecoveryKey?.id, activeRecoveryKey?.publicKey, userId);
-  const fingerprint = activeRecoveryKey?.fingerprint;
+    useRecoveryKeyTrust(
+      recoveryKey?.id,
+      recoveryKey?.publicKey,
+      userId,
+      false,
+      !activeRecoveryKey && !!disabledRecoveryKey,
+    );
+  const fingerprint = recoveryKey?.fingerprint;
 
   // Spec: private-rooms/encryption-core, "A replaced recovery key stops being active at once"
   useEffect(
@@ -157,7 +167,7 @@ export const RecoveryKeyTrust = ({
       onRecoveryKeyReview(() => {
         const { outcome, key } = getRecoveryKeyTrustState();
         if (outcome === "changed") setReviewing(key);
-        else if (outcome === "trusted") setAsking(key);
+        else if (outcome === "trusted" && !key?.disabled) setAsking(key);
       }),
     [],
   );
@@ -187,6 +197,7 @@ export const RecoveryKeyTrust = ({
   // Spec: private-rooms/encryption-core, "The dialog for an issued file accepts no changed recovery key"
   const heldKeyId = state.key?.id;
   const heldPublicKey = state.key?.publicKey;
+  const heldDisabled = !!state.key?.disabled;
   useEffect(
     () => () => {
       askedRef.current = false;
@@ -196,14 +207,15 @@ export const RecoveryKeyTrust = ({
       issuedRef.current?.settle(null);
       setIssued(null);
     },
-    [heldKeyId, heldPublicKey],
+    [heldKeyId, heldPublicKey, heldDisabled],
   );
   // Spec: private-rooms/key-management, "Returned access is announced once"
   const ownKeysRef = useRef(getUserEncryptionKeys);
   ownKeysRef.current = getUserEncryptionKeys;
   const hasRecoveryKey = !!activeRecoveryKey;
+  const hasAnyRecoveryKey = !!recoveryKey;
   useEffect(() => {
-    if (!hasRecoveryKey) return undefined;
+    if (!hasAnyRecoveryKey) return undefined;
     return registerIssuedEntryRewriter({
       ownKey: (identity) => {
         const own = ownKeysRef.current?.(identity?.publicKey);
@@ -214,7 +226,7 @@ export const RecoveryKeyTrust = ({
       onRestored: (count) =>
         toastr.info(t("Common:RecoveryKeyAccessReturnedNotice", { count })),
     });
-  }, [hasRecoveryKey, t]);
+  }, [hasAnyRecoveryKey, t]);
 
   const settleIssued = (trusted: boolean) => {
     issued?.settle(trusted);
@@ -278,7 +290,7 @@ export const RecoveryKeyTrust = ({
   }, [isUnlocked, hasRecoveryKey, passKeyId, userId, setSecondaryProgressBarData]);
 
   const fingerprintOf = (key: SeenRecoveryKey | null) =>
-    key && key.id === activeRecoveryKey?.id && key.publicKey === activeRecoveryKey.publicKey
+    key && key.id === recoveryKey?.id && key.publicKey === recoveryKey.publicKey
       ? fingerprint
       : undefined;
   const issuedFingerprint = fingerprintOf(issued?.key ?? null);
@@ -332,6 +344,7 @@ export default inject<TStore>(
     uploadDataStore,
   }) => ({
     activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
+    disabledRecoveryKey: filesSettingsStore.disabledRecoveryKey,
     refreshRecoveryKey: filesSettingsStore.refreshRecoveryKey,
     setSecondaryProgressBarData:
       uploadDataStore?.secondaryProgressDataStore?.setSecondaryProgressBarData,

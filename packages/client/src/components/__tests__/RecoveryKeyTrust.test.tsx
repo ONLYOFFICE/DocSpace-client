@@ -90,6 +90,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-key-pin";
 import {
   getRecoveryKeyTrustState as getTrustState,
+  getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
   RECOVERY_KEY_PIN_NAME,
   requestRecoveryKeyReview,
@@ -703,6 +704,24 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     expect(await pinned()).toEqual([KEY.publicKey]);
     expect(await origin()).toBe("confirmed");
     expect(await recordOnServer()).toMatchObject({ keyId: KEY.id, origin: "confirmed" });
+  });
+
+  it("Disabled key", async () => {
+    render(<RecoveryKeyTrust disabledRecoveryKey={KEY} userId={USER_ID} isPrivateSection />);
+    await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
+    expect(notices()).toEqual([]);
+    expect(screen.queryAllByRole("dialog")).toHaveLength(0);
+
+    const answer = resolveOrganizationKey(KEY.id);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }),
+    );
+
+    expect(await answer).toBe(true);
+    expect(await origin()).toBe("confirmed");
+    expect(getTrustedRecoveryKey()).toBeNull();
+    // The entry of the user's own is written while the key can still be enabled.
+    expect(rewriter.register).toHaveBeenCalled();
   });
 
   it("Not trusted", async () => {

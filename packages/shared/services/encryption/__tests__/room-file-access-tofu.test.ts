@@ -696,6 +696,23 @@ describe("A file key issued by the organization opens only with the pinned recov
     expect(await open(await issue(recovery))).toEqual(dek);
   });
 
+  // The settings carry no key after a deletion: nothing names its id but the pin.
+  it("Issued file after the deletion of the key", async () => {
+    await pinRecovery(recovery);
+    noteRecoveryKeyOfSettings(null);
+
+    expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
+  it("Issued file after the deletion of the key, on a device without the pin", async () => {
+    const resolver = vi.fn(async () => true);
+    unregisterResolver = registerOrganizationKeyResolver(resolver);
+    noteRecoveryKeyOfSettings(null);
+
+    await expect(open(await issue(recovery))).rejects.toThrow();
+    expect(resolver).not.toHaveBeenCalled();
+  });
+
   it("Pin seen for the first time", async () => {
     await pinRecovery(recovery, RECOVERY_ID, "first-seen");
 

@@ -95,12 +95,14 @@ export const PassphraseDialogAdapter: React.FC<PassphraseDialogProps> = ({
 export const RecoveryKeyTrustEffect = observer(() => {
   const identityStore = useEncryptionIdentityStore();
   const recoveryKey = useFilesSettingsStore()?.filesSettings?.recoveryKey;
-  const active = recoveryKey?.state === "active" ? recoveryKey : undefined;
+  const disabled = recoveryKey?.state === "disabled";
+  const seen = disabled || recoveryKey?.state === "active" ? recoveryKey : undefined;
   useRecoveryKeyTrust(
-    active?.id,
-    active?.publicKey,
+    seen?.id,
+    seen?.publicKey,
     identityStore.ownerId ?? undefined,
     true,
+    disabled,
   );
   return null;
 });

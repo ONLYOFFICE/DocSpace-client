@@ -41,6 +41,9 @@ services:
       - ../../packages/shared/hooks:/app/packages/shared/hooks
       - ../../packages/shared/pages:/app/packages/shared/pages
       - ../../packages/shared/selectors:/app/packages/shared/selectors
+      # Without this the container builds stale encryption code against fresh
+      # hooks and components.
+      - ../../packages/shared/services:/app/packages/shared/services
       - ../../packages/shared/skeletons:/app/packages/shared/skeletons
       - ../../packages/shared/store:/app/packages/shared/store
       - ../../packages/shared/themes:/app/packages/shared/themes

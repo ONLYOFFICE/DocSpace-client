@@ -858,6 +858,8 @@ export const recoveryKeyHandlers = (
       formerHasWraps || roomsOfPort(port).some((room) => room.recoveryEntries(former.id).length > 0);
     return hasWraps ? former : null;
   };
+  /** RecoveryKeyManager.FormerIdOf (../server at 45b6664005): the key replaced last, with or without wraps. */
+  const lastFormerId = () => formerKeys[formerKeys.length - 1]?.id;
   // RecoveryKeyMapper.MapKeyAsync (../server at 734a416413): the first for anybody, the second for a recovery administrator.
   const formerKeysOfAnswer = () =>
     formerKeys.length > 0
@@ -1020,7 +1022,7 @@ export const recoveryKeyHandlers = (
       const refused = successionRefusal();
       if (refused) return refused;
       const all = roomsOfPort(port)
-        .map((room) => room.coverage(key!.id, verifiedOn))
+        .map((room) => room.coverage(key!.id, verifiedOn, lastFormerId()))
         .filter((room): room is RoomCoverage => room !== null)
         .sort((a, b) => a.roomId - b.roomId);
       const next = all.filter((room) => room.roomId > after);
@@ -1038,6 +1040,7 @@ export const recoveryKeyHandlers = (
           totalFiles: room.totalFiles,
           uncoveredFiles: room.uncoveredFiles,
           uncheckedFiles: room.uncheckedFiles,
+          formerKeyFiles: room.formerKeyFiles,
         })),
       });
     }),
@@ -1549,7 +1552,7 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyCoverage ->
      * RecoveryKeyManager.GetCoverageAsync (HttpGet "recoveryKey/coverage",
-     * operationId getRecoveryKeyCoverage, ../server at 5d96086d61):
+     * operationId getRecoveryKeyCoverage, ../server at 45b6664005):
      * `startIndex` from 0 and `count` from 1 to 100 (100 when left out), else
      * 400 from the model validation; then the key checks (`successionRefusal`,
      * so a listed administrator reads it too); otherwise the totals of
@@ -1567,12 +1570,18 @@ export const recoveryKeyHandlers = (
       if (Object.keys(invalid).length > 0) return validationProblem(invalid);
       const refused = successionRefusal();
       if (refused) return refused;
-      const { totalFiles, uncoveredFiles, uncheckedFiles, rooms } = coverageOfPort(port, key!.id, verifiedOn);
+      const { totalFiles, uncoveredFiles, uncheckedFiles, formerKeyFiles, rooms } = coverageOfPort(
+        port,
+        key!.id,
+        verifiedOn,
+        lastFormerId(),
+      );
       const from = (start as { value: number }).value;
       return okResponse({
         totalFiles,
         uncoveredFiles,
         uncheckedFiles,
+        formerKeyFiles,
         ...(verifiedOn ? { verifiedOn } : {}),
         rooms: rooms
           .filter((room) => room.uncoveredFiles > 0)

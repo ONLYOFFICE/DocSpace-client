@@ -246,6 +246,24 @@ describe("The tab lists the private rooms of the portal to recovery administrato
     ).toHaveTextContent('Common:OrganizationKeyCoverageUnchecked {"count":2}');
   });
 
+  it("Files left on the former key", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 3,
+      hasMore: false,
+      rooms: [
+        room(1, { totalFiles: 10, uncoveredFiles: 3, formerKeyFiles: 2 }),
+        room(2, { formerKeyFiles: 0 }),
+        room(3),
+      ],
+    });
+    renderTab();
+
+    expect(
+      within(await rowOf("Room 1")).getByTestId("organization_key_room_former"),
+    ).toHaveTextContent('Common:OrganizationKeyChangeLeft {"count":2}');
+    expect(screen.getAllByTestId("organization_key_room_former")).toHaveLength(1);
+  });
+
   it("Room whose owner is disabled", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 3,

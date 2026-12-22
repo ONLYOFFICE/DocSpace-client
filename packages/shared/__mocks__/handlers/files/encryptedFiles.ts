@@ -342,6 +342,8 @@ export type RoomCoverage = {
   totalFiles: number;
   uncoveredFiles: number;
   uncheckedFiles: number;
+  /** With an entry for the key replaced last and none for the current one. */
+  formerKeyFiles: number;
   archived: boolean;
   ownerId: string;
   ownerRemoved: boolean;
@@ -373,9 +375,13 @@ export type RoomFileAccess = {
   ) => "stored" | "not-found" | "failed";
   /**
    * The encrypted files of a private room, those without an entry for `keyId` and those whose entry is not older than
-   * `verifiedOn`, every one with an entry while it is null; null for any other room.
+   * `verifiedOn`, every one with an entry while it is null, and those with an entry for `formerKeyId` only; null for any other room.
    */
-  coverage: (keyId: string, verifiedOn?: string | null) => RoomCoverage | null;
+  coverage: (
+    keyId: string,
+    verifiedOn?: string | null,
+    formerKeyId?: string,
+  ) => RoomCoverage | null;
   has: (fileId: number) => boolean;
   /** The owner and the users of `roomUserKeys`, each once, with the role given at an addition (null when none was). */
   members: () => Array<{ userId: string; access: number | null }>;
@@ -418,17 +424,23 @@ const roomOfFile = (port: string, fileId: number) =>
  * FileDao.GetPrivateRoomsCoverageAsync over the rooms served on a port: the
  * totals of every private room and its rooms, ascending by id.
  */
-export const coverageOfPort = (port: string, keyId: string, verifiedOn: string | null = null) => {
+export const coverageOfPort = (
+  port: string,
+  keyId: string,
+  verifiedOn: string | null = null,
+  formerKeyId?: string,
+) => {
   const rooms = (roomsByPort.get(port) ?? [])
-    .map((room) => room.coverage(keyId, verifiedOn))
+    .map((room) => room.coverage(keyId, verifiedOn, formerKeyId))
     .filter((room): room is RoomCoverage => room !== null)
     .sort((a, b) => a.roomId - b.roomId);
-  const sum = (field: "totalFiles" | "uncoveredFiles" | "uncheckedFiles") =>
+  const sum = (field: "totalFiles" | "uncoveredFiles" | "uncheckedFiles" | "formerKeyFiles") =>
     rooms.reduce((total, room) => total + room[field], 0);
   return {
     totalFiles: sum("totalFiles"),
     uncoveredFiles: sum("uncoveredFiles"),
     uncheckedFiles: sum("uncheckedFiles"),
+    formerKeyFiles: sum("formerKeyFiles"),
     rooms,
   };
 };
@@ -1061,17 +1073,20 @@ export const encryptedFilesHandlers = (
       createdOn.delete(`${fileId}:${key.userId}`);
       return "stored";
     },
-    coverage: (keyId, verifiedOn = null) => {
+    coverage: (keyId, verifiedOn = null, formerKeyId) => {
       if (!isPrivate) return null;
       const encrypted = Array.from(files.values()).filter((f) => f.encrypted);
       const id = keyId.toLowerCase();
+      const holds = (f: (typeof encrypted)[number], recipient?: string) =>
+        f.fileKeys.some((k) => String(k.userId).toLowerCase() === recipient);
       return {
         roomId,
         title: roomTitle,
         totalFiles: encrypted.length,
-        uncoveredFiles: encrypted.filter(
-          (f) => !f.fileKeys.some((k) => String(k.userId).toLowerCase() === id),
-        ).length,
+        uncoveredFiles: encrypted.filter((f) => !holds(f, id)).length,
+        // AbstractQueries.PrivateRoomsCoverageAsync (../server at 45b6664005).
+        formerKeyFiles: encrypted.filter((f) => holds(f, formerKeyId?.toLowerCase()) && !holds(f, id))
+          .length,
         // FileDao.UncheckedFrom (../server at 248ae7edea) compares from the second of the check on.
         // shortcut: the mock compares to the millisecond, so a test need not wait a second; round down when one covers that second.
         uncheckedFiles: encrypted.filter((f) => {

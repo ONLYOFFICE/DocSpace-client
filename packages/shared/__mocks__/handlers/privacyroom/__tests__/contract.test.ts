@@ -1087,6 +1087,7 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
       totalFiles: 5,
       uncoveredFiles: 3,
       uncheckedFiles: 2,
+      formerKeyFiles: 0,
       rooms: [
         {
           roomId: 60,
@@ -1094,6 +1095,7 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
           totalFiles: 2,
           uncoveredFiles: 2,
           uncheckedFiles: 0,
+          formerKeyFiles: 0,
           archived: true,
           ownerId: BOB,
           ownerRemoved: false,
@@ -1104,6 +1106,7 @@ describe("privacyroom mock - GET /privacyroom/recoveryKey/coverage (GetRecoveryK
           totalFiles: 2,
           uncoveredFiles: 1,
           uncheckedFiles: 1,
+          formerKeyFiles: 0,
           archived: false,
           ownerId: CALLER,
           ownerRemoved: false,
@@ -2274,13 +2277,14 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
       totalFiles: 2,
       uncoveredFiles: 1,
       uncheckedFiles: 1,
+      formerKeyFiles: 0,
     });
   });
 
   it("Recovery administrator and the rooms list", async () => {
     // The exception of the requirement: the room with its owner, marks and counts, and no file, member or entry.
     expect(Object.keys(await thisRoom()).sort()).toEqual(
-      ["archived", "ownerDisabled", "ownerId", "ownerRemoved", "roomId", "title", "totalFiles", "uncheckedFiles", "uncoveredFiles"],
+      ["archived", "formerKeyFiles", "ownerDisabled", "ownerId", "ownerRemoved", "roomId", "title", "totalFiles", "uncheckedFiles", "uncoveredFiles"],
     );
   });
 
@@ -3107,6 +3111,31 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
 
     expect(recipients()).toEqual([CALLER, formerId]);
     expect(rooms.find((room) => room.roomId === FILES_ROOM_ID)).toMatchObject({ totalFiles: 1, uncoveredFiles: 1 });
+  });
+
+  it("Files with a wrap for the former key only (AbstractQueries.PrivateRoomsCoverageAsync, ../server at 45b6664005)", async () => {
+    const entry = (userId: string) => ({ userId, publicKeyId: userId, privateKeyEnc: "r" });
+    filesHandle.current!.setFiles(
+      [751, 752, 753, 754].map((id) => ({ id, title: `${id}.docx`, encrypted: true })),
+    );
+    filesHandle.current!.setFileKeys(751, [entry(formerId)]);
+    filesHandle.current!.setFileKeys(752, [entry(formerId), entry(keyId)]);
+    filesHandle.current!.setFileKeys(753, [entry(keyId)]);
+    const counts = async (path: string) => {
+      const answer = (await call("GET", path)).body.response!;
+      const rooms = answer.rooms as Array<Record<string, unknown>>;
+      return [answer, rooms.find((room) => room.roomId === FILES_ROOM_ID)];
+    };
+
+    const [summary, ofSummary] = await counts("/coverage");
+    const [, listed] = await counts("/rooms");
+    for (const numbers of [ofSummary, listed]) {
+      expect(numbers).toMatchObject({ uncoveredFiles: 2, formerKeyFiles: 1 });
+    }
+    expect(summary).toMatchObject({ formerKeyFiles: 1 });
+
+    await deleteFormer(formerId);
+    expect((await counts("/coverage"))[0]).toMatchObject({ formerKeyFiles: 0 });
   });
 
   it("Recovery administrator during a change", () => {

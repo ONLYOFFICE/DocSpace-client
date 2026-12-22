@@ -73,7 +73,11 @@ const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
 );
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
-export const OrganizationKeyRooms = observer(() => {
+export const OrganizationKeyRooms = observer(({
+  onFormerKeyFiles,
+}: {
+  onFormerKeyFiles?: (files: number | undefined) => void;
+}) => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore } = useStores();
   const published = filesSettingsStore.activeRecoveryKey;
@@ -144,7 +148,12 @@ export const OrganizationKeyRooms = observer(() => {
   }, [reloadShown]);
 
   const coverage = (
-    <OrganizationKeyCoverage reads={coverageReads} people={owners} loadPeople={loadOwners} />
+    <OrganizationKeyCoverage
+      reads={coverageReads}
+      people={owners}
+      loadPeople={loadOwners}
+      onFormerKeyFiles={onFormerKeyFiles}
+    />
   );
   if (!rooms) return coverage;
 
@@ -235,6 +244,15 @@ export const OrganizationKeyRooms = observer(() => {
                         count: room.uncheckedFiles,
                       })}
                     </Text>
+                    {room.formerKeyFiles ? (
+                      <Text
+                        fontSize="12px"
+                        className={styles.warning}
+                        dataTestId="organization_key_room_former"
+                      >
+                        {t("Common:OrganizationKeyChangeLeft", { count: room.formerKeyFiles })}
+                      </Text>
+                    ) : null}
                   </div>
                   <ContextMenuButton
                     directionX="right"

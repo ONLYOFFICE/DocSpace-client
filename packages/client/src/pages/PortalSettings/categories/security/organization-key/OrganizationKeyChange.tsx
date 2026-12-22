@@ -1,0 +1,105 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import type { TRecoveryKey } from "@docspace/shared/api/files/types";
+import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
+
+import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
+
+import styles from "./OrganizationKey.module.scss";
+
+// Spec: private-rooms/key-management, "The tab shows an unfinished change and what is left"
+export const OrganizationKeyChange = ({
+  formerKey,
+  files,
+  isOwner,
+}: {
+  formerKey: NonNullable<TRecoveryKey["formerKey"]>;
+  /** The files with an entry for the former key only; undefined while their number is not known. */
+  files?: number;
+  isOwner: boolean;
+}) => {
+  const { t, i18n } = useTranslation(["Common"]);
+  const { publicKey, changedOn } = formerKey;
+  const [fingerprint, setFingerprint] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    setFingerprint(null);
+    getPublicKeyFingerprint(publicKey)
+      .then((value) => {
+        if (alive) setFingerprint(value);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [publicKey]);
+
+  return (
+    <div role="status" data-testid="organization_key_change">
+      <Text fontWeight={600} lineHeight="20px" className={styles.warning}>
+        {t("Common:OrganizationKeyChangeTitle")}
+      </Text>
+      <Text lineHeight="20px" dataTestId="organization_key_change_text">
+        {t("Common:OrganizationKeyChangeText", {
+          date: getCorrectDate(i18n.language, changedOn),
+        })}
+      </Text>
+      {fingerprint ? (
+        <Text className={styles.fingerprint} dataTestId="organization_key_former_fingerprint">
+          <FingerprintGroups fingerprint={fingerprint} />
+        </Text>
+      ) : null}
+      {files !== undefined ? (
+        <Text lineHeight="20px" dataTestId="organization_key_change_left">
+          {t("Common:OrganizationKeyChangeLeft", { count: files })}
+        </Text>
+      ) : null}
+      {files === 0 ? (
+        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeDeleteAdvice")}</Text>
+      ) : null}
+      {isOwner ? null : (
+        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeOwnerDeletes")}</Text>
+      )}
+      <Text lineHeight="20px">{t("Common:OrganizationKeyChangeBlocks")}</Text>
+    </div>
+  );
+};

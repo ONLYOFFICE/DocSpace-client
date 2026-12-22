@@ -48,6 +48,7 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
+import { OrganizationKeyChange } from "./OrganizationKeyChange";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 import { OrganizationKeyDisabled } from "./OrganizationKeyDisabled";
@@ -67,6 +68,9 @@ const OrganizationKey = () => {
   const [panel, setPanel] = useState<"create" | "replace" | null>(null);
   const [change, setChange] = useState<{ action: TKeyStateAction; keyId: string } | null>(null);
   const [tooLateFor, setTooLateFor] = useState<string | null>(null);
+  // Of the key they were counted for: a number from before a change says nothing after it.
+  const [left, setLeft] = useState<{ keyId: string; files?: number } | null>(null);
+  const formerKey = canManage ? recoveryKey?.formerKey : undefined;
 
   return (
     <div className={styles.tab} data-testid="organization_key_tab">
@@ -98,6 +102,13 @@ const OrganizationKey = () => {
             ) : null}
           </div>
         ) : null}
+        {formerKey ? (
+          <OrganizationKeyChange
+            formerKey={formerKey}
+            files={left?.keyId === activeRecoveryKey?.id ? left?.files : undefined}
+            isOwner={isOwner}
+          />
+        ) : null}
         {!fingerprint && canManage ? (
           <Button
             primary
@@ -118,26 +129,30 @@ const OrganizationKey = () => {
               filesSettingsStore.setRecoveryKey({ ...key, phraseConfirmedOn });
             }}
           >
-            <Button
-              size={ButtonSize.small}
-              label={t("Common:OrganizationKeyReplace")}
-              testId="organization_key_replace"
-              scale={false}
-              onClick={() => setPanel("replace")}
-            />
-            <HelpButton
-              id="organization_key_replace_help"
-              tooltipContent={
-                <Text fontSize="12px">{t("Common:OrganizationKeyReplaceText")}</Text>
-              }
-            />
-            <Button
-              size={ButtonSize.small}
-              label={t("Common:OrganizationKeyDisable")}
-              testId="organization_key_disable"
-              scale={false}
-              onClick={() => setChange({ action: "disable", keyId: activeRecoveryKey.id })}
-            />
+            {formerKey ? null : (
+              <>
+                <Button
+                  size={ButtonSize.small}
+                  label={t("Common:OrganizationKeyReplace")}
+                  testId="organization_key_replace"
+                  scale={false}
+                  onClick={() => setPanel("replace")}
+                />
+                <HelpButton
+                  id="organization_key_replace_help"
+                  tooltipContent={
+                    <Text fontSize="12px">{t("Common:OrganizationKeyReplaceText")}</Text>
+                  }
+                />
+                <Button
+                  size={ButtonSize.small}
+                  label={t("Common:OrganizationKeyDisable")}
+                  testId="organization_key_disable"
+                  scale={false}
+                  onClick={() => setChange({ action: "disable", keyId: activeRecoveryKey.id })}
+                />
+              </>
+            )}
           </OrganizationKeyCheck>
         ) : null}
       </section>
@@ -147,7 +162,12 @@ const OrganizationKey = () => {
           <OrganizationKeyAdmins hasKey={!!fingerprint} />
         </>
       ) : null}
-      {activeRecoveryKey && canManage ? <OrganizationKeyRooms /> : null}
+      {activeRecoveryKey && canManage ? (
+        <OrganizationKeyRooms
+          key={activeRecoveryKey.id}
+          onFormerKeyFiles={(files) => setLeft({ keyId: activeRecoveryKey.id, files })}
+        />
+      ) : null}
       {panel ? (
         <OrganizationKeyCreatePanel mode={panel} onClose={() => setPanel(null)} />
       ) : null}

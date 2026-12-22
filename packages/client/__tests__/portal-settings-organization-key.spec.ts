@@ -45,6 +45,7 @@ import {
   API_PREFIX,
   BASE_URL,
   expectScreenshot,
+  type WorkerFixture,
 } from "@docspace/shared/__mocks__/e2e";
 import { adminOnlyUser } from "@docspace/shared/__mocks__/handlers/people/self";
 import { filesSettingsResolver } from "@docspace/shared/__mocks__/handlers/files/filesSettings";
@@ -393,6 +394,174 @@ test.describe("Organization key tab", () => {
     await expect(fingerprint(page)).toBeVisible();
     await expect(page.getByTestId("organization_key_admins")).toHaveCount(0);
     await expect(page.getByTestId("organization_key_tab").getByRole("button")).toHaveCount(0);
+  });
+
+  // Fixed dates for the screenshots; the deletion is far enough to stay ahead.
+  const DISABLED = {
+    state: "disabled",
+    disabledBy: ALICE_ID,
+    disabledOn: "2026-12-01T10:00:00.0000000Z",
+    deletesOn: "2099-12-08T10:00:00.0000000Z",
+  };
+
+  /** The tab as `caller` sees it over `existing`; collects the requests a disabled key must not cause. */
+  const openWithKey = async (
+    {
+      page,
+      mockRequest,
+      baseUrl,
+    }: { page: Page; mockRequest: WorkerFixture; baseUrl: string },
+    caller: string,
+    existing: object,
+  ) => {
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated),
+      ...(caller === OWNER_ID ? [] : [asAdmin()]),
+      peopleHandler(),
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        existing: existing as never,
+        userId: caller,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID, ALICE_ID],
+        recoveryAdmins: caller === ADMIN_ID ? [ADMIN_ID, ALICE_ID] : [ALICE_ID],
+        ownerPasswordHash: PASSWORD_HASH,
+        passwordHashes: { [ADMIN_ID]: hashOf(ADMIN_PASSWORD) },
+        handle,
+      }),
+    );
+    const roomRequests: string[] = [];
+    page.on("request", (request) => {
+      if (/recoveryKey\/(rooms|coverage|users)/.test(request.url())) {
+        roomRequests.push(request.url());
+      }
+    });
+    await page.goto(`${baseUrl}${URL}`);
+    return { handle, roomRequests };
+  };
+
+  const answerStateDialog = async (page: Page, password: string) => {
+    const dialog = page.getByTestId("organization_key_state_dialog");
+    await dialog.getByTestId("organization_key_state_password").locator("input").fill(password);
+    await dialog.getByTestId("organization_key_state_confirm").click();
+  };
+
+  test("A recovery administrator disables the key and the owner decides what follows", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { handle } = await openWithKey(
+      { page, mockRequest, baseUrl },
+      ADMIN_ID,
+      await newRecoveryKey(),
+    );
+
+    await page.getByTestId("organization_key_disable").click();
+    const dialog = page.getByTestId("organization_key_state_dialog");
+    await expectScreenshot(page, ["desktop", "organization-key", "disable-dialog.png"], {
+      mask: [fingerprint(page), dialog.locator("p").first()],
+    });
+    await answerStateDialog(page, "wrong");
+    await expect(page.getByText("The password was not accepted, and nothing was changed.")).toBeVisible();
+    expect(handle.current?.getRecoveryKey()?.state).toBe("active");
+
+    await answerStateDialog(page, ADMIN_PASSWORD);
+    await expect(page.getByTestId("organization_key_disabled")).toContainText(NAMES[ADMIN_ID]);
+    expect(handle.current?.getRecoveryKey()?.state).toBe("disabled");
+    await expect(page.getByText("Only the owner can enable the key again")).toBeVisible();
+    await expect(page.getByTestId("organization_key_rooms")).toHaveCount(0);
+  });
+
+  test("The owner enables a disabled key again, disables it and deletes it at once", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { handle, roomRequests } = await openWithKey(
+      { page, mockRequest, baseUrl },
+      OWNER_ID,
+      { ...(await newRecoveryKey()), ...DISABLED },
+    );
+    const block = page.getByTestId("organization_key_disabled");
+    await expect(block).toContainText(NAMES[ALICE_ID]);
+    await expect(page.getByTestId("organization_key_admin")).toContainText(NAMES[ALICE_ID]);
+    const shown = await fingerprint(page).innerText();
+    await expectScreenshot(page, ["desktop", "organization-key", "disabled-owner.png"], {
+      mask: [fingerprint(page)],
+    });
+    expect(roomRequests).toEqual([]);
+
+    await page.getByTestId("organization_key_enable").click();
+    await answerStateDialog(page, PASSWORD);
+    await expect(block).toHaveCount(0);
+    await expect(fingerprint(page)).toHaveText(shown);
+    expect(handle.current?.getRecoveryKey()?.state).toBe("active");
+
+    await page.getByTestId("organization_key_disable").click();
+    await answerStateDialog(page, PASSWORD);
+    await expect(block).toBeVisible();
+    await page.getByTestId("organization_key_delete").click();
+    await expectScreenshot(page, ["desktop", "organization-key", "delete-dialog.png"], {
+      mask: [fingerprint(page), block],
+    });
+    await answerStateDialog(page, PASSWORD);
+    await expect(page.getByTestId("organization_key_create")).toBeVisible();
+    await expect(fingerprint(page)).toHaveCount(0);
+    expect(handle.current?.getRecoveryKey()).toBeNull();
+  });
+
+  test("A recovery administrator and another administrator with a disabled key", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const key = { ...(await newRecoveryKey()), ...DISABLED };
+    const { roomRequests } = await openWithKey({ page, mockRequest, baseUrl }, ADMIN_ID, key);
+    await expect(page.getByTestId("organization_key_disabled")).toContainText(NAMES[ALICE_ID]);
+    await expect(page.getByTestId("organization_key_admin")).toHaveCount(2);
+    await expect(page.getByTestId("organization_key_enable")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_delete")).toHaveCount(0);
+    await expectScreenshot(page, ["desktop", "organization-key", "disabled-recovery-admin.png"], {
+      mask: [fingerprint(page)],
+    });
+    expect(roomRequests).toEqual([]);
+
+    const handle: Handle = { current: null };
+    mockRequest.use(
+      filesSettings(handle),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        existing: key as never,
+        userId: ADMIN_ID,
+        ownerId: OWNER_ID,
+        docSpaceAdmins: [ADMIN_ID],
+        recoveryAdmins: [],
+        handle,
+      }),
+    );
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(page).toHaveURL(/\/portal-settings\/security\/access-portal/);
+    await expect(page.getByText("Organization key", { exact: true })).toHaveCount(0);
+    await expectScreenshot(page, ["desktop", "organization-key", "disabled-other-admin.png"]);
+  });
+
+  test("The deletion date has come", async ({ page, mockRequest, baseUrl }) => {
+    await openWithKey({ page, mockRequest, baseUrl }, OWNER_ID, {
+      ...(await newRecoveryKey()),
+      ...DISABLED,
+      deletesOn: "2026-12-08T10:00:00.0000000Z",
+    });
+    await expect(page.getByTestId("organization_key_disabled")).toContainText(
+      "The deletion date has come.",
+    );
+    await expect(page.getByTestId("organization_key_admin")).toContainText(NAMES[ALICE_ID]);
+    await expect(page.getByTestId("organization_key_enable")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_delete")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_create")).toHaveCount(0);
+    await expectScreenshot(page, ["desktop", "organization-key", "being-deleted.png"], {
+      mask: [fingerprint(page)],
+    });
   });
 
   test("The tab is absent on SaaS and its address leads to the first tab", async ({

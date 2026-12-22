@@ -33,7 +33,7 @@ How the work is checked in this stage:
 - [x] 3.2 Issued files open while the key is disabled and after it was deleted, by the pin alone (decision 9). Verify: `UT room-file-access-tofu.test.ts`. Red: a device without the pin
 - [x] 3.3 The block of the tab with its states, and who sees the tab. Verify: `UT organizationKeyTab.test.tsx`, a new test of the block for each role; locales
 - [x] 3.4 The dialogs to disable, to enable and to delete at once, with the password and the refusals. Verify: a new test per dialog; locales
-- [ ] 3.5 E2E: `portal-settings-organization-key.spec.ts` with screenshots of each state for the owner, a recovery administrator and another administrator. Verify: Docker; then ask for the push
+- [x] 3.5 E2E: `portal-settings-organization-key.spec.ts` with screenshots of each state for the owner, a recovery administrator and another administrator. Verify: Docker; then ask for the push
 
 ## 4. Creation, words and backup
 

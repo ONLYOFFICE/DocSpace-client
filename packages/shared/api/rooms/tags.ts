@@ -33,79 +33,42 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { RoomsApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TRoom } from "./types";
 
-export function createTag(name) {
-  const data = { name };
-  const options = {
-    method: "post",
-    url: "/files/tags",
-    data,
-  };
+const roomsApi = createSdkApi(RoomsApi);
 
-  return request(options).then((res) => {
-    return res;
-  });
+export async function createTag(name: string) {
+  return call(roomsApi.createRoomTag({ createTagRequestDto: { name } }));
 }
 
 export async function removeTagRequest(names: string[]) {
-  const data = { names };
-  const options = {
-    method: "delete",
-    url: "/files/tags",
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
+  return call(roomsApi.deleteCustomTags({ batchTagsRequestDto: { names } }));
 }
 
-export function updateTagName(oldName: string, newName: string) {
-  const data = { oldName, newName };
-  const options = {
-    method: "PUT",
-    url: "/files/tags",
-    data,
-  };
-
-  return request(options)!;
+export async function updateTagName(oldName: string, newName: string) {
+  return call(
+    roomsApi.updateRoomTag({ updateTagRequestDto: { oldName, newName } }),
+  );
 }
 
-export function addTagsToRoom(id: string | number, tagArray: string[]) {
-  const data = { names: tagArray };
-  const options = {
-    method: "put",
-    url: `/files/rooms/${id}/tags`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res as TRoom;
-  });
+export async function addTagsToRoom(id: string | number, tagArray: string[]) {
+  return call<TRoom>(
+    roomsApi.addRoomTags({ id, batchTagsRequestDto: { names: tagArray } }),
+  );
 }
 
-export function removeTagsFromRoom(id: string | number, tagArray: string[]) {
-  const data = { names: tagArray };
-  const options = {
-    method: "delete",
-    url: `/files/rooms/${id}/tags`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
+export async function removeTagsFromRoom(
+  id: string | number,
+  tagArray: string[],
+) {
+  return call(
+    roomsApi.deleteRoomTags({ id, batchTagsRequestDto: { names: tagArray } }),
+  );
 }
 
-export function getTags() {
-  const options = {
-    method: "get",
-    url: "/files/tags",
-  };
-
-  return request<string[]>(options);
+export async function getTags() {
+  return call<string[]>(roomsApi.getRoomTagsInfo());
 }

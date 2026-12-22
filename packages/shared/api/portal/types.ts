@@ -249,11 +249,6 @@ export type TBalance =
       accountCurrency?: string;
       subAccountNumber?: number;
       subAccounts: { currency: string; amount: number }[];
-      lastCredit?: {
-        date: string;
-        currency: string;
-        amount: number;
-      };
     }
   | 0
   | null;

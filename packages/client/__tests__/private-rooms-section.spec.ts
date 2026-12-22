@@ -1278,12 +1278,12 @@ test.describe("Private section — room groups", () => {
     await page.goto(`${baseUrl}/encrypted/filter`);
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
-    // The mocked portal has groups in every section: group-4 is the Private one.
-    await expect(page.getByTestId("room_group_tag_group-4")).toBeVisible({
+    // The mocked portal has groups in every section: group 4 is the Private one.
+    await expect(page.getByTestId("room_group_tag_4")).toBeVisible({
       timeout: 15000,
     });
-    await expect(page.getByTestId("room_group_tag_group-1")).toHaveCount(0);
-    await expect(page.getByTestId("room_group_tag_group-3")).toHaveCount(0);
+    await expect(page.getByTestId("room_group_tag_1")).toHaveCount(0);
+    await expect(page.getByTestId("room_group_tag_3")).toHaveCount(0);
     await expect(page.locator('[class*="groupManagementButton"]')).toBeVisible();
   });
 

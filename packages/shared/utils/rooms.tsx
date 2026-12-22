@@ -34,7 +34,12 @@
  */
 
 import { TCreatedBy, ValueOf } from "../types";
-import { TRoom, TRoomLifetime, TWatermark } from "../api/rooms/types";
+import {
+  TRoom,
+  TRoomInvitation,
+  TRoomLifetime,
+  TWatermark,
+} from "../api/rooms/types";
 import { TConnectingStorage } from "../api/files/types";
 import type RoomsFilter from "../api/rooms/filter";
 
@@ -232,7 +237,7 @@ export type TRoomParams = {
   denyDownload?: boolean;
   watermark?: TWatermark;
   quota?: number;
-  invitations?: unknown[];
+  invitations?: TRoomInvitation[];
   isAvailable?: boolean;
   roomType?: RoomsType;
   logo?: unknown;

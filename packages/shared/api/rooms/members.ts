@@ -33,121 +33,104 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  RoomsApi,
+  SharingApi,
+  type SecurityInfoSimpleRequestDto,
+  type ShareFilterType,
+} from "@onlyoffice/docspace-api-sdk";
 
-import { MembersSubjectType } from "../../enums";
-import { toUrlParams } from "../../utils/common";
+import { MembersSubjectType, type RoomSecurityError } from "../../enums";
 import { request } from "../client";
-import type { TGetRoomMembers } from "./types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
+import type { RoomMember, TGetRoomMembers, TRoomInvitations } from "./types";
+
+const roomsApi = createSdkApi(RoomsApi);
+const sharingApi = createSdkApi(SharingApi);
+
+const saveRoomSecurity = <T>(
+  id: number | string,
+  roomInvitationRequest: object,
+  skipRedirect = false,
+) =>
+  call<T>(
+    roomsApi.setRoomSecurity(
+      { id, roomInvitationRequest },
+      sdkOptions({ skipRedirect }),
+    ),
+  );
+
+const markGroups = (members: RoomMember[]) => {
+  members.forEach((item) => {
+    if (item.subjectType === MembersSubjectType.Group) {
+      Object.assign(item.sharedTo, { isGroup: true });
+    }
+  });
+};
 
 export async function getRoomMembers(
   id: string | number,
   filter: {
-    filterType?: number;
+    filterType?: ShareFilterType;
     filterValue?: string;
     count?: number;
     startIndex?: number;
   },
   signal?: AbortSignal,
 ) {
-  let params = "";
+  const res = await call<TGetRoomMembers>(
+    roomsApi.getRoomSecurityInfo({ id, ...filter }, { signal }),
+  );
 
-  const str = toUrlParams(filter);
-  if (str) params = `?${str}`;
-
-  const options = {
-    method: "get",
-    url: `/files/rooms/${id}/share${params}`,
-    signal,
-  };
-
-  const res = (await request(options)) as TGetRoomMembers;
-
-  res.items.forEach((item) => {
-    if (item.subjectType === MembersSubjectType.Group) {
-      item.sharedTo.isGroup = true;
-    }
-  });
+  markGroups(res.items);
 
   return res;
 }
 
-export function updateRoomMemberRole(id, data) {
-  const options = {
-    method: "put",
-    url: `/files/rooms/${id}/share`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res as { error?: RoomSecurityError };
-  });
+export async function updateRoomMemberRole(
+  id: number | string,
+  data: TRoomInvitations,
+) {
+  return saveRoomSecurity<{ error?: RoomSecurityError }>(id, data);
 }
 
-export function updateFileMemberAccess(id, data) {
-  const options = {
-    method: "put",
-    url: `/files/file/${id}/share`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res as { error?: RoomSecurityError };
-  });
+export async function updateFileMemberAccess(
+  id: number | string,
+  data: SecurityInfoSimpleRequestDto,
+) {
+  return call<{ error?: RoomSecurityError }>(
+    sharingApi.setFileSecurityInfo({ id, securityInfoSimpleRequestDto: data }),
+  );
 }
 
-export const resendEmailInvitations = async (id, resendAll = true) => {
-  const options = {
-    method: "post",
-    url: `/files/rooms/${id}/resend`,
-    data: {
-      resendAll,
-    },
-  };
-
-  const res = await request(options);
-
-  return res;
+export const resendEmailInvitations = async (
+  id: number | string,
+  resendAll = true,
+) => {
+  return call(
+    roomsApi.resendEmailInvitations({ id, userInvitation: { resendAll } }),
+  );
 };
 
-// 1 (Invitation link)
-export const getRoomSecurityInfo = async (id) => {
-  const options = {
-    method: "get",
-    url: `/files/rooms/${id}/share?filterType=1`,
-  };
-
-  const res = await request(options);
-
-  return res;
+export const getRoomSecurityInfo = async (id: number | string) => {
+  return call(roomsApi.getRoomSecurityInfo({ id, filterType: 1 }));
 };
 
-export const setRoomSecurity = async (id, data) => {
-  const options = {
-    method: "put",
-    url: `/files/rooms/${id}/share`,
-    data,
-  };
+export const setRoomSecurity = async (
+  id: number | string,
+  data: TRoomInvitations,
+) => {
+  const res = await saveRoomSecurity<{
+    members: RoomMember[];
+    warning?: string;
+    error?: RoomSecurityError;
+  }>(id, data, true);
 
-  const skipRedirect = true;
-  const res = await request(options, skipRedirect);
-
-  res.members.forEach((item) => {
-    if (item.subjectType === MembersSubjectType.Group) {
-      item.sharedTo.isGroup = true;
-    }
-  });
+  markGroups(res.members);
 
   return res;
 };
 
 export const acceptInvitationByLink = async () => {
-  const options = {
-    method: "post",
-    url: `/files/rooms/accept`,
-  };
-
-  const res = await request(options);
-
-  return res;
+  return request({ method: "post", url: "/files/rooms/accept" });
 };

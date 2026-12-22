@@ -513,7 +513,7 @@ class CreateEditRoomStore {
     if (!progressData) return;
 
     await updateRoomMemberRole(progressData.templateId, {
-      invitations,
+      invitations: invitations ?? [],
       notify: false,
       sharingMessage: "",
     });

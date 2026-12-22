@@ -33,8 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import type { AxiosRequestConfig } from "axios";
 import type { TReqOption } from "../../utils/axiosClient";
 import { request } from "../client";

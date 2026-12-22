@@ -670,7 +670,7 @@ describe("rooms results", () => {
       members: [{ subjectType: MembersSubjectType.Group, sharedTo: {} }],
     });
 
-    const { members } = await rooms.setRoomSecurity(1, {});
+    const { members } = await rooms.setRoomSecurity(1, { invitations: [] });
 
     expect(members[0].sharedTo).toEqual({ isGroup: true });
   });

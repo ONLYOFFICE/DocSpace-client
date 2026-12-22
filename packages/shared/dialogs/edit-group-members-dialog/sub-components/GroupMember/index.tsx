@@ -152,15 +152,17 @@ const GroupMember = ({ member }: GroupMemberProps) => {
 		: DefaultUserPhotoUrl;
 
 	const onChangeRole = async (userRoleOption: TOption) => {
+		if (!infoPanelSelection) return;
+
 		setIsLoading(true);
 
 		const response = isFile(infoPanelSelection)
-			? updateFileMemberAccess(infoPanelSelection?.id, {
+			? updateFileMemberAccess(infoPanelSelection.id, {
 					share: [{ shareTo: user.id, access: userRoleOption.access }],
 					notify: false,
 					sharingMessage: "",
 				})
-			: updateRoomMemberRole(infoPanelSelection?.id, {
+			: updateRoomMemberRole(infoPanelSelection.id, {
 					invitations: [{ id: user.id, access: userRoleOption.access }],
 					notify: false,
 					sharingMessage: "",

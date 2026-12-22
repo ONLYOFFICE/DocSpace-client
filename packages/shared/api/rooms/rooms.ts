@@ -33,34 +33,43 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  FilesApi,
+  FilesSettingsApi,
+  FoldersApi,
+  QuotaApi,
+  RoomsApi,
+} from "@onlyoffice/docspace-api-sdk";
 
-import type { AxiosRequestConfig } from "axios";
-import type { Nullable } from "../../types";
 import { FolderType } from "../../enums";
-import { checkFilterInstance, decodeDisplayName, toUrlParams } from "../../utils/common";
-import { request } from "../client";
+import type { Nullable } from "../../types";
+import { checkFilterInstance, decodeDisplayName } from "../../utils/common";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import RoomsFilter from "./filter";
-import type { ExternalSyncDB, TExportRoomIndexTask, TFeed, TGetRooms, TRoom } from "./types";
+import { toRoomRequest } from "./roomRequest";
+import type {
+  ExternalSyncDB,
+  TCreateRoomData,
+  TCreateThirdPartyRoomData,
+  TEditRoomData,
+  TExportRoomIndexTask,
+  TFeed,
+  TGetRooms,
+  TRoom,
+} from "./types";
+
+const roomsApi = createSdkApi(RoomsApi);
+const filesApi = createSdkApi(FilesApi);
+const foldersApi = createSdkApi(FoldersApi);
+const quotaApi = createSdkApi(QuotaApi);
+const filesSettingsApi = createSdkApi(FilesSettingsApi);
 
 export async function getRooms(filter: RoomsFilter, signal?: AbortSignal) {
-  let params;
+  if (filter) checkFilterInstance(filter, RoomsFilter);
 
-  if (filter) {
-    checkFilterInstance(filter, RoomsFilter);
-
-    params = `?${filter.toApiUrlParams()}`;
-  }
-
-  const url = `/files/rooms${params}`;
-
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url,
-    signal,
-  };
-
-  const res = (await request(options)) as TGetRooms;
+  const res = await call<TGetRooms>(
+    roomsApi.getRoomsFolder(filter?.toApiParams(), { signal }),
+  );
 
   res.files = decodeDisplayName(res.files);
   res.folders = decodeDisplayName(res.folders);
@@ -74,107 +83,15 @@ export async function getRooms(filter: RoomsFilter, signal?: AbortSignal) {
   return res;
 }
 
-export function getRoomInfo(id) {
-  const options = {
-    method: "get",
-    url: `/files/rooms/${id}`,
-  };
+export async function getRoomInfo(id: number | string) {
+  const res = await call<TRoom>(roomsApi.getRoomInfo({ id }));
 
-  return request(options).then((res) => {
-    if (res.rootFolderType === FolderType.Archive) res.isArchive = true;
+  if (res.rootFolderType === FolderType.Archive) res.isArchive = true;
 
-    return res as TRoom;
-  });
+  return res;
 }
 
-export function createRoom(data) {
-  const options = { method: "post", url: `/files/rooms`, data };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function createRoomInThirdpary(id, data) {
-  const options = {
-    method: "post",
-    url: `/files/rooms/thirdparty/${id}`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function editRoom(id, data) {
-  const options = { method: "put", url: `/files/rooms/${id}`, data };
-
-  return request<TRoom>(options).then((res) => {
-    return res;
-  });
-}
-
-export function pinRoom(id) {
-  const options = { method: "put", url: `/files/rooms/${id}/pin` };
-
-  const skipRedirect = true;
-
-  return request(options, skipRedirect).then((res) => {
-    return res;
-  });
-}
-
-export function unpinRoom(id) {
-  const options = { method: "put", url: `/files/rooms/${id}/unpin` };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function deleteRoom(id, deleteAfter = false) {
-  const data = { deleteAfter };
-
-  const options = {
-    method: "delete",
-    url: `/files/rooms/${id}`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function archiveRoom(id, deleteAfter = false) {
-  const data = { deleteAfter };
-
-  const options = {
-    method: "put",
-    url: `/files/rooms/${id}/archive`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function unarchiveRoom(id) {
-  const data = { deleteAfter: false };
-  const options = {
-    method: "put",
-    url: `/files/rooms/${id}/unarchive`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
-}
-
-export function getHistory(
+export async function getHistory(
   selectionType: "file" | "folder",
   id: number | string,
   filter: {
@@ -187,83 +104,116 @@ export function getHistory(
   signal: Nullable<AbortSignal> = null,
   requestToken?: string,
 ) {
-  let params = "";
-
-  const str = toUrlParams(filter, false);
-  if (str) params = `?${str}`;
-
+  const { startIndex, count, fromDate, toDate } = filter;
+  const params = { startIndex, count, fromDate, toDate };
   const options = {
-    method: "get",
-    url: `/files/${selectionType}/${id}/log${params}`,
-    signal,
+    signal: signal ?? undefined,
+    ...(requestToken && { headers: { "Request-Token": requestToken } }),
   };
 
-  if (requestToken) options.headers = { "Request-Token": requestToken };
-
-  return request<TFeed>(options).then((res) => res);
+  return call<TFeed>(
+    selectionType === "file"
+      ? filesApi.getFileHistory({ fileId: Number(id), ...params }, options)
+      : foldersApi.getFolderHistory(
+          { folderId: Number(id), ...params },
+          options,
+        ),
+  );
 }
 
-export function setCustomRoomQuota(roomIds, quota) {
-  const data = {
-    roomIds,
-    quota,
-  };
-  const options = {
-    method: "put",
-    url: "files/rooms/roomquota",
-    data,
-  };
-
-  return request(options);
+export async function createRoom(data: TCreateRoomData) {
+  return call<TRoom>(
+    roomsApi.createRoom({ createRoomRequestDto: toRoomRequest(data) }),
+  );
 }
 
-export function resetRoomQuota(roomIds) {
-  const data = {
-    roomIds,
-  };
-  const options = {
-    method: "put",
-    url: "files/rooms/resetquota",
-    data,
-  };
-
-  return request(options);
+export async function createRoomInThirdpary(
+  id: string,
+  data: TCreateThirdPartyRoomData,
+) {
+  return call<TRoom>(
+    roomsApi.createRoomThirdParty({
+      id,
+      createThirdPartyRoomRequest: toRoomRequest(data),
+    }),
+  );
 }
 
-export function exportRoomIndex(roomId: number) {
-  return request({
-    method: "post",
-    url: `files/rooms/${roomId}/indexexport`,
-  }) as Promise<TExportRoomIndexTask>;
+export async function editRoom(id: number | string, data: TEditRoomData) {
+  return call<TRoom>(
+    roomsApi.updateRoom({ id, updateRoomRequest: toRoomRequest(data) }),
+  );
 }
 
-export function getExportRoomIndexProgress() {
-  return request({
-    method: "get",
-    url: `files/rooms/indexexport`,
-  }) as Promise<TExportRoomIndexTask>;
+export async function pinRoom(id: number | string) {
+  return call<TRoom>(
+    roomsApi.pinRoom({ id }, sdkOptions({ skipRedirect: true })),
+  );
 }
 
-export function hideConfirmRoomLifetime(val: boolean) {
-  const options = {
-    method: "put",
-    url: "/files/hideconfirmroomlifetime",
-    data: { set: val },
-  };
+export async function unpinRoom(id: number | string) {
+  return call<TRoom>(roomsApi.unpinRoom({ id }));
+}
 
-  return request(options);
+export async function deleteRoom(id: number | string, deleteAfter = false) {
+  return call(roomsApi.deleteRoom({ id, deleteRoomRequest: { deleteAfter } }));
+}
+
+export async function archiveRoom(id: number | string, deleteAfter = false) {
+  return call(
+    roomsApi.archiveRoom({ id, archiveRoomRequest: { deleteAfter } }),
+  );
+}
+
+export async function unarchiveRoom(id: number | string) {
+  return call(
+    roomsApi.unarchiveRoom({ id, archiveRoomRequest: { deleteAfter: false } }),
+  );
+}
+
+export async function setCustomRoomQuota(
+  roomIds: (number | string)[],
+  quota: number,
+) {
+  return call(
+    quotaApi.updateRoomsQuota({
+      updateRoomsQuotaRequestDto: { roomIds, quota },
+    }),
+  );
+}
+
+export async function resetRoomQuota(roomIds: (number | string)[]) {
+  return call(
+    quotaApi.resetRoomQuota({ updateRoomsRoomIdsRequestDto: { roomIds } }),
+  );
+}
+
+export async function exportRoomIndex(roomId: number) {
+  return call<TExportRoomIndexTask>(
+    roomsApi.startRoomIndexExport({ id: roomId }),
+  );
+}
+
+export async function getExportRoomIndexProgress() {
+  return call<TExportRoomIndexTask>(roomsApi.getRoomIndexExport());
+}
+
+export async function hideConfirmRoomLifetime(val: boolean) {
+  return call(
+    filesSettingsApi.hideConfirmRoomLifetime({
+      settingsRequestDto: { set: val },
+    }),
+  );
 }
 
 export async function externalDbSync(itemId: string | number) {
-  return request<ExternalSyncDB>({
-    method: "GET",
-    url: `/files/rooms/${itemId}/externalDbSync`,
-  });
+  return call<ExternalSyncDB>(
+    roomsApi.getExternalDbSyncStatus({ id: Number(itemId) }),
+  );
 }
 
 export async function startDbSync(itemId: string | number) {
-  return request<ExternalSyncDB>({
-    method: "POST",
-    url: `/files/rooms/${itemId}/externalDbSync`,
-  });
+  return call<ExternalSyncDB>(
+    roomsApi.startExternalDbSync({ id: Number(itemId) }),
+  );
 }

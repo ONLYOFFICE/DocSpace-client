@@ -33,6 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type {
+  CreateRoomFromTemplateDto,
+  CreateRoomRequestDto,
+  CreateThirdPartyRoomRequest,
+  RoomGroupRequestDto,
+  RoomTemplateDto,
+  UpdateRoomRequest,
+} from "@onlyoffice/docspace-api-sdk";
 import type { TLogo } from "@onlyoffice/apps-ui-kit/types";
 import type { TAIRoomChatSettings } from "@onlyoffice/apps-ui-kit/types/ai";
 
@@ -234,6 +242,54 @@ export type TRoom = {
   path?: TPathParts[];
   sendFormToExternalDB?: boolean;
   saveFormAsXLSX?: boolean;
+};
+
+export type TRoomSettings = {
+  logo?: unknown;
+  lifetime?: unknown;
+  watermark?: unknown;
+};
+
+type TWithRoomSettings<T> = Omit<T, keyof TRoomSettings> & TRoomSettings;
+
+export type TCreateRoomData = TWithRoomSettings<CreateRoomRequestDto>;
+
+export type TCreateThirdPartyRoomData =
+  TWithRoomSettings<CreateThirdPartyRoomRequest>;
+
+export type TEditRoomData = TWithRoomSettings<UpdateRoomRequest>;
+
+export type TCreateRoomFromTemplateData = Omit<
+  TWithRoomSettings<CreateRoomFromTemplateDto>,
+  "tags"
+> & { tags?: unknown };
+
+export type TCreateTemplateData = Omit<RoomTemplateDto, "logo" | "share"> & {
+  logo?: unknown;
+  share?: unknown;
+};
+
+export type TCreateRoomGroupData = Omit<
+  RoomGroupRequestDto,
+  "icon" | "rooms"
+> & {
+  icon: string | null;
+  rooms: (string | number)[] | null;
+};
+
+export type TRoomInvitation = {
+  id?: string | number;
+  email?: string | null;
+  access?: string | number;
+};
+
+export type TRoomInvitations = {
+  invitations: TRoomInvitation[];
+  notify?: boolean;
+  message?: string;
+  sharingMessage?: string;
+  culture?: string;
+  force?: boolean;
 };
 
 export type TGetRooms = {

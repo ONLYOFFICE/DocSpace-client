@@ -36,6 +36,7 @@
 // @ts-nocheck
 
 import isEmpty from "lodash/isEmpty";
+import type { RoomsApiGetRoomsFolderRequest } from "@onlyoffice/docspace-api-sdk";
 
 import { RoomSearchArea, RoomsType } from "../../enums";
 import {
@@ -370,7 +371,7 @@ class RoomsFilter {
     return this.page > 0;
   };
 
-  toApiUrlParams = () => {
+  private getApiDto = () => {
     const fixedValidObject = validateAndFixObject(this, typeDefinition);
 
     const {
@@ -397,7 +398,7 @@ class RoomsFilter {
       privacyFilter,
     } = fixedValidObject;
 
-    const dtoFilter = {
+    return {
       [PAGE]: page,
       [PAGE_COUNT]: pageCount,
       [START_INDEX]: startIndex || this.getStartIndex(),
@@ -424,8 +425,32 @@ class RoomsFilter {
         ? this.metadataFilters
         : null,
     };
+  };
 
-    return toUrlParams(dtoFilter, true);
+  toApiUrlParams = () => {
+    return toUrlParams(this.getApiDto(), true);
+  };
+
+  toApiParams = (): RoomsApiGetRoomsFolderRequest => {
+    const {
+      [PAGE]: page,
+      [SEARCH_IN_CONTENT]: searchInContent,
+      [SEARCH_TYPE]: withSubfolders,
+      [SUBJECT_FILTER]: subjectFilter,
+      [TYPE]: type,
+      ...dto
+    } = this.getApiDto();
+
+    const params = Object.fromEntries(
+      Object.entries(dto)
+        .filter(([, value]) => value)
+        .map(([key, value]) => [
+          key,
+          typeof value === "object" ? JSON.stringify(value) : value,
+        ]),
+    );
+
+    return type ? { ...params, type: [type].flat() } : params;
   };
 
   toUrlParams = (userId?: string, withLocalStorage?: boolean) => {

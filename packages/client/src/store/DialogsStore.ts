@@ -1376,7 +1376,10 @@ class DialogsStore {
   };
 
   setRoomLogoCover = async (roomId?: number | string) => {
-    await setRoomCover(roomId || this.coverSelection?.id, this.cover);
+    const id = roomId || this.coverSelection?.id;
+    if (!id) return;
+
+    await setRoomCover(id, this.cover);
 
     this.setRoomCoverDialogProps({
       ...this.roomCoverDialogProps,

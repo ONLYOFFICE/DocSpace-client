@@ -33,64 +33,38 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { RoomsApi, type LogoRequest } from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
+import type { TRoom } from "./types";
 
-export function uploadRoomLogo(data) {
-  const options = {
-    method: "post",
-    url: `/files/logos`,
-    data,
-  };
+const roomsApi = createSdkApi(RoomsApi);
 
-  return request(options).then((res) => {
-    return res;
-  });
+export async function uploadRoomLogo(data: FormData) {
+  return request({ method: "post", url: "/files/logos", data });
 }
 
-export function addLogoToRoom(id, data) {
-  const options = {
-    method: "post",
-    url: `/files/rooms/${id}/logo`,
-    data,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
+export async function addLogoToRoom(id: number | string, data: LogoRequest) {
+  return call<TRoom>(roomsApi.createRoomLogo({ id, logoRequest: data }));
 }
 
-export function removeLogoFromRoom(id) {
-  const options = {
-    method: "delete",
-    url: `/files/rooms/${id}/logo`,
-  };
-
-  return request(options).then((res) => {
-    return res;
-  });
+export async function removeLogoFromRoom(id: number | string) {
+  return call<TRoom>(roomsApi.deleteRoomLogo({ id }));
 }
 
-export function getRoomCovers() {
-  const options = {
-    method: "get",
-    url: "files/rooms/covers",
-  };
-
-  return request(options);
+export async function getRoomCovers() {
+  return call(roomsApi.getRoomCovers());
 }
 
-export function setRoomCover(roomId, cover) {
-  const data = {
-    Color: cover.color,
-    Cover: cover.cover,
-  };
-  const options = {
-    method: "post",
-    url: `files/rooms/${roomId}/cover`,
-    data,
-  };
-
-  return request(options);
+export async function setRoomCover(
+  roomId: number | string,
+  cover: { color?: string | null; cover?: string | null } | null,
+) {
+  return call<TRoom>(
+    roomsApi.changeRoomCover({
+      id: roomId,
+      coverRequestDto: { color: cover?.color, cover: cover?.cover },
+    }),
+  );
 }

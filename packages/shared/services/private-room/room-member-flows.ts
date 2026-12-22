@@ -43,6 +43,7 @@ import {
   getRoomMissingFileKeys,
 } from "../../api/privacy";
 import { getRoomMembers, setRoomSecurity } from "../../api/rooms";
+import type { TRoomInvitation } from "../../api/rooms/types";
 import { MembersSubjectType } from "../../enums";
 import { readAllPages } from "../../utils/readAllPages";
 import type { IdentityKeyPair } from "../encryption/types";
@@ -187,7 +188,9 @@ export type TPrivateRoomInvitations<TInvitation> = {
  * before it without telling which.
  * Spec: private-rooms/room-membership, "Private-room invitations are sent one invitee per request"
  */
-export async function sendPrivateRoomInvitations<TInvitation>(
+export async function sendPrivateRoomInvitations<
+  TInvitation extends TRoomInvitation,
+>(
   roomId: number | string,
   invitations: TInvitation[],
   request: Record<string, unknown>,

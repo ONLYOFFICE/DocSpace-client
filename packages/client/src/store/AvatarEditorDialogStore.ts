@@ -139,7 +139,7 @@ class AvatarEditorDialogStore {
   ) => {
     let room: unknown;
 
-    if (!this.uploadedFile) return;
+    if (!this.uploadedFile || roomId === undefined) return;
 
     const { setActiveFolders, updateRoom } = this.filesStore;
 

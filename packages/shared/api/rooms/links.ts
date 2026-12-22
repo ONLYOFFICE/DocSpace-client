@@ -33,132 +33,118 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import type { DateTime } from "luxon";
+import {
+  RoomsApi,
+  SharingApi,
+  type FileShare,
+  type LinkType,
+  type RoomLinkRequest,
+} from "@onlyoffice/docspace-api-sdk";
+
 import { ShareAccessRights, ShareLinkType } from "../../enums";
-import { request } from "../client";
 import type { TFileLink } from "../files/types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type { TPublicRoomPassword, TValidateShareRoom } from "./types";
 
-export const setInvitationLinks = async (
-  roomId,
-  title,
-  access,
-  linkId,
-  expirationDate,
-  maxUseCount,
-) => {
-  const options = {
-    method: "put",
-    url: `/files/rooms/${roomId}/links`,
-    data: {
-      linkId,
-      title,
-      access,
-      expirationDate,
-      maxUseCount,
-    },
-  };
-  const skipRedirect = true;
-  const res = await request(options, skipRedirect);
+type TLinkDate = DateTime | string | null;
 
-  return res;
+const roomsApi = createSdkApi(RoomsApi);
+const sharingApi = createSdkApi(SharingApi);
+
+const setRoomLink = <T>(
+  id: number | string,
+  link: RoomLinkRequest,
+  rest: object,
+) =>
+  call<T>(
+    roomsApi.setRoomLink(
+      { id, roomLinkRequest: { ...link, ...rest } },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
+
+export const setInvitationLinks = async (
+  roomId: number | string,
+  title: string,
+  access: number,
+  linkId?: string | null,
+  expirationDate?: TLinkDate,
+  maxUseCount?: number | null,
+) => {
+  return setRoomLink(
+    roomId,
+    { title, maxUseCount },
+    { linkId, access, expirationDate },
+  );
 };
 
-export function editExternalLink(
+export async function editExternalLink(
   roomId: number | string,
-  linkId: number | string,
+  linkId: string,
   title: string,
-  access: ShareAccessRights,
-  expirationDate: DateTime | string | string | null,
-  linkType: number,
+  access: FileShare,
+  expirationDate: TLinkDate,
+  linkType: LinkType,
   password: string | undefined,
   disabled: boolean,
   denyDownload: boolean,
   internal: boolean,
 ) {
-  const skipRedirect = true;
-
-  return request<TFileLink>(
-    {
-      method: "put",
-
-      url: `/files/rooms/${roomId}/links`,
-      data: {
-        linkId,
-        title,
-        access,
-        expirationDate,
-        linkType,
-        password,
-        disabled,
-        denyDownload,
-        internal,
-      },
-    },
-    skipRedirect,
+  return setRoomLink<TFileLink>(
+    roomId,
+    { linkId, title, access, linkType, password, denyDownload, internal },
+    { expirationDate, disabled },
   );
 }
 
-export function createExternalLink(
+export async function createExternalLink(
   roomId: number | string,
   link: Partial<{
     title: string;
-    access: ShareAccessRights;
-    expirationDate: DateTime | string | string | null;
-    linkType: number;
+    access: FileShare;
+    expirationDate: TLinkDate;
+    linkType: LinkType;
     password: string | undefined;
     denyDownload: boolean;
     internal: boolean;
   }> = {},
 ) {
-  const skipRedirect = true;
-
-  const data = {
-    internal: false,
-    linkType: ShareLinkType.External,
-    access: ShareAccessRights.ReadOnly,
-    ...link,
-  };
-
-  return request(
+  return setRoomLink<TFileLink>(
+    roomId,
     {
-      method: "put",
-      url: `/files/rooms/${roomId}/links`,
-      data,
+      internal: false,
+      linkType: ShareLinkType.External,
+      access: ShareAccessRights.ReadOnly,
     },
-    skipRedirect,
-  ) as Promise<TFileLink>;
+    link,
+  );
 }
 
-export function getExternalLinks(roomId, type) {
-  const linkType = `?type=${type}`;
-
-  return request({
-    method: "get",
-    url: `files/rooms/${roomId}/links${linkType}`,
-  });
+export async function getExternalLinks(id: number | string, type?: LinkType) {
+  return call(roomsApi.getRoomLinks({ id, type }));
 }
 
-export function getPrimaryLink(roomId: number | string) {
-  return request(
-    {
-      method: "get",
-      url: `files/rooms/${roomId}/link`,
-    },
-    true,
-  ) as Promise<TFileLink>;
+export async function getPrimaryLink(roomId: number | string) {
+  return call<TFileLink>(
+    roomsApi.getRoomsPrimaryExternalLink(
+      { id: roomId },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
-export function validatePublicRoomKey(
+export async function validatePublicRoomKey(
   key: string,
   searchParams?: URLSearchParams,
 ) {
-  return request<TValidateShareRoom>({
-    method: "get",
-    url: `files/share/${key}${searchParams && searchParams.size > 0 ? `?${searchParams.toString()}` : ""}`,
-  });
+  return call<TValidateShareRoom>(
+    sharingApi.getExternalShareData({
+      key,
+      fileId: searchParams?.get("fileId") ?? undefined,
+      folderId: searchParams?.get("folderId") ?? undefined,
+    }),
+  );
 }
 
 export async function validatePublicRoomPassword(
@@ -166,12 +152,10 @@ export async function validatePublicRoomPassword(
   passwordHash: string,
   signal?: AbortSignal,
 ) {
-  const res = (await request({
-    method: "post",
-    url: `files/share/${key}/password`,
-    data: { password: passwordHash },
-    signal,
-  })) as TPublicRoomPassword;
-
-  return res;
+  return call<TPublicRoomPassword>(
+    sharingApi.applyExternalSharePassword(
+      { key, externalShareRequestParam: { password: passwordHash } },
+      { signal },
+    ),
+  );
 }

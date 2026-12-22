@@ -101,7 +101,10 @@ import {
 
 import type { Nullable, TViewAs } from "@docspace/shared/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
-import type { TRoom } from "@docspace/shared/api/rooms/types";
+import type {
+  TCreateRoomData,
+  TRoom,
+} from "@docspace/shared/api/rooms/types";
 import type { TPathParts } from "@docspace/shared/types";
 import type { VectorizationStatus } from "@docspace/shared/enums";
 import type {
@@ -1519,7 +1522,7 @@ class FilesStore {
     this.roomCreated = roomCreated;
   };
 
-  createRoom = (roomParams: unknown) => {
+  createRoom = (roomParams: TCreateRoomData) => {
     this.roomCreated = true;
     return api.rooms.createRoom(roomParams);
   };

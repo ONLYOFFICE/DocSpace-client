@@ -54,7 +54,7 @@ const mockRoomLogo = {
 
 const mockRoomGroups = [
   {
-    id: "group-1",
+    id: 1,
     name: "Marketing",
     searchArea: "Active",
     totalRooms: 3,
@@ -124,7 +124,7 @@ const mockRoomGroups = [
     ],
   },
   {
-    id: "group-2",
+    id: 2,
     name: "Engineering",
     searchArea: "Active",
     totalRooms: 2,
@@ -176,7 +176,7 @@ const mockRoomGroups = [
     ],
   },
   {
-    id: "group-3",
+    id: 3,
     name: "Onboarding",
     searchArea: "Forms",
     totalRooms: 1,
@@ -210,7 +210,7 @@ const mockRoomGroups = [
     ],
   },
   {
-    id: "group-4",
+    id: 4,
     name: "Vault",
     searchArea: "PrivateRooms",
     totalRooms: 1,
@@ -296,7 +296,7 @@ export const roomGroupByIdHandler = (port: string) => {
     `${BASE_URL}:${port}/${API_PREFIX}/${PATH_ROOM_GROUP_BY_ID}`,
     ({ params }) => {
       const { groupId } = params;
-      const group = mockRoomGroups.find((g) => g.id === groupId);
+      const group = mockRoomGroups.find((g) => g.id === Number(groupId));
 
       if (!group) {
         return new Response(
@@ -355,7 +355,7 @@ export const createRoomGroupHandler = (
       return new Response(
         JSON.stringify({
           response: {
-            id: "group-new",
+            id: 5,
             name: "New Group",
             searchArea,
             totalRooms: 0,

@@ -33,64 +33,66 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  GroupsApi,
+  type SearchArea,
+  type UpdateRoomGroupRequest,
+} from "@onlyoffice/docspace-api-sdk";
 
 import { RoomSearchArea } from "../../enums";
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
+import type { TCreateRoomGroupData } from "./types";
 
-export function createGroupRooms(newGroup) {
-  const options = {
-    method: "post",
-    url: "/files/group",
-    data: newGroup,
-  };
+const groupsApi = createSdkApi(GroupsApi);
 
-  return request(options);
+export async function createGroupRooms(newGroup: TCreateRoomGroupData) {
+  return call(
+    groupsApi.addRoomGroup({
+      roomGroupRequestDto: {
+        ...newGroup,
+        icon: newGroup.icon ?? "",
+        rooms: newGroup.rooms ?? [],
+      },
+    }),
+  );
 }
 
-export function getRoomGroups(searchArea = RoomSearchArea.Active) {
-  const options = {
-    method: "get",
-    url: `/files/group?searchArea=${searchArea}&includeMembers=false`,
-  };
-
-  return request(options);
+export async function getRoomGroups(
+  searchArea: SearchArea = RoomSearchArea.Active,
+) {
+  return call(groupsApi.getRoomGroups({ searchArea, includeMembers: false }));
 }
 
-export function getGroupById(groupId) {
-  const options = {
-    method: "get",
-    url: `/files/group/${groupId}?includeMembers=true`,
-  };
-
-  return request(options);
+export async function getGroupById(groupId: number | string) {
+  return call(
+    groupsApi.getRoomGroupInfo({ id: Number(groupId), includeMembers: true }),
+  );
 }
 
-export function updateGroupIcon(groupId, icon) {
-  const options = {
-    method: "post",
-    url: `/files/group/${groupId}/icon`,
-    data: { icon },
-  };
-
-  return request(options);
+export async function updateGroupIcon(
+  groupId: number | string,
+  icon: string | null,
+) {
+  return call(
+    groupsApi.changeRoomGroupIcon({
+      id: Number(groupId),
+      iconRequest: { icon },
+    }),
+  );
 }
 
-export function updateRoomGroup(groupId, data) {
-  const options = {
-    method: "put",
-    url: `/files/group/${groupId}`,
-    data,
-  };
-
-  return request(options);
+export async function updateRoomGroup(
+  groupId: number | string,
+  data: UpdateRoomGroupRequest,
+) {
+  return call(
+    groupsApi.updateRoomGroup({
+      id: Number(groupId),
+      updateRoomGroupRequest: data,
+    }),
+  );
 }
 
-export function deleteRoomGroup(groupId) {
-  const options = {
-    method: "delete",
-    url: `/files/group/${groupId}`,
-  };
-
-  return request(options);
+export async function deleteRoomGroup(groupId: number | string) {
+  return call(groupsApi.deleteRoomGroup({ id: Number(groupId) }));
 }

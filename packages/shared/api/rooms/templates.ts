@@ -33,72 +33,53 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { RoomsApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
-import type { TRoom } from "./types";
+import { call, createSdkApi } from "../sdk";
+import { toRoomRequest } from "./roomRequest";
+import type { TCreateRoomFromTemplateData, TCreateTemplateData } from "./types";
 
-export function createTemplate(data: {
-  roomId: number;
-  title: string;
-  logo: TRoom["logo"];
-  share;
-  tags: TRoom["tags"];
-  public: boolean;
-  quota: number;
-}) {
-  const options = {
-    method: "post",
-    url: `/files/roomtemplate`,
-    data,
-  };
+const roomsApi = createSdkApi(RoomsApi);
 
-  return request(options);
+export async function createTemplate({
+  logo,
+  share,
+  ...data
+}: TCreateTemplateData) {
+  const extra: object = { logo, share };
+
+  return call(
+    roomsApi.createRoomTemplate({ roomTemplateDto: { ...data, ...extra } }),
+  );
 }
 
-export function getCreateTemplateProgress() {
-  const options = {
-    method: "get",
-    url: `/files/roomtemplate/status`,
-  };
-
-  return request(options);
+export async function getCreateTemplateProgress() {
+  return call(roomsApi.getRoomTemplateCreatingStatus());
 }
 
-export function createRoomFromTemplate(data) {
-  const options = {
-    method: "post",
-    url: `/files/rooms/fromTemplate`,
-    data,
-  };
+export async function createRoomFromTemplate({
+  tags,
+  ...data
+}: TCreateRoomFromTemplateData) {
+  const extra: object = { tags };
 
-  return request(options);
+  return call(
+    roomsApi.createRoomFromTemplate({
+      createRoomFromTemplateDto: { ...toRoomRequest(data), ...extra },
+    }),
+  );
 }
 
-export function getCreateRoomFromTemplateProgress() {
-  const options = {
-    method: "get",
-    url: `/files/rooms/fromTemplate/status`,
-  };
-
-  return request(options);
+export async function getCreateRoomFromTemplateProgress() {
+  return call(roomsApi.getRoomCreatingStatus());
 }
 
-export function getTemplateAvailable(id: number) {
-  const options = {
-    method: "get",
-    url: `/files/roomtemplate/${id}/public`,
-  };
-
-  return request(options) as Promise<boolean>;
+export async function getTemplateAvailable(id: number) {
+  return call<boolean>(roomsApi.getPublicSettings({ id }));
 }
 
-export function setTemplateAvailable(id: number, isAvailable: boolean) {
-  const options = {
-    method: "put",
-    url: `/files/roomtemplate/public`,
-    data: { id, public: isAvailable },
-  };
-
-  return request(options);
+export async function setTemplateAvailable(id: number, isAvailable: boolean) {
+  return call(
+    roomsApi.setPublicSettings({ setPublicDto: { id, public: isAvailable } }),
+  );
 }

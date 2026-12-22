@@ -1866,6 +1866,7 @@
   "orContinueWith": "або продовжте з",
   "OrderSummary": "Зведений рахунок",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "Інший адміністратор уже створив ключ.",
   "OriginalCopy": "Зберігати копію файлу в оригінальному форматі",
   "OriginalFormat": "Оригінальний формат",
   "OrSelectFromAvailableMatches": "Або виберіть із доступних збігів",

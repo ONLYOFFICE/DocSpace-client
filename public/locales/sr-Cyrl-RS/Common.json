@@ -1867,6 +1867,7 @@
   "orContinueWith": "или настави са",
   "OrderSummary": "Сажетак саммари",
   "OrganizationAI": "{{organizationName}} АИ",
+  "OrganizationKeyCreatedByOther": "Други администратор је већ креирао кључ.",
   "OriginalCopy": "Сачувај копију датотеке у оригиналном формату",
   "OriginalFormat": "Оригинални формат",
   "OrSelectFromAvailableMatches": "Или изаберите из доступних понуђених опција",

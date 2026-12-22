@@ -1935,6 +1935,7 @@
   "OrganizationKeyPasswordWrong": "The password was not accepted. Your words are kept: try again. If you sign in through your organization, set a password in your profile first.",
   "OrganizationKeyRegister": "Register key",
   "OrganizationKeyCreated": "The organization key is registered.",
+  "OrganizationKeyCreatedByOther": "Another administrator has already created a key.",
   "OrganizationKeyReplace": "Replace organization key",
   "OrganizationKeyReplaceText": "A key can be replaced while no file is prepared for recovery with it. Every user will be asked to review the new key.",
   "OrganizationKeyReplaceRefused": "Files are already prepared for recovery with this key, so it cannot be replaced.",

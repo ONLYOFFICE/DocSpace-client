@@ -1867,6 +1867,7 @@
   "orContinueWith": "o continuar con",
   "OrderSummary": "Resumen del pedido",
   "OrganizationAI": "{{organizationName}} IA",
+  "OrganizationKeyCreatedByOther": "Otro administrador ya ha creado una clave.",
   "OriginalCopy": "Guardar una copia del archivo en su formato original",
   "OriginalFormat": "Formato original",
   "OrSelectFromAvailableMatches": "O selecciona de las coincidencias disponibles",

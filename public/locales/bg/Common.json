@@ -1866,6 +1866,7 @@
   "orContinueWith": "или продължете с",
   "OrderSummary": "Обобщение на поръчката",
   "OrganizationAI": "{{organizationName}} ИИ",
+  "OrganizationKeyCreatedByOther": "Друг администратор вече е създал ключ.",
   "OriginalCopy": "Запазете копие на файла в оригиналния му формат",
   "OriginalFormat": "Оригинален формат",
   "OrSelectFromAvailableMatches": "Или изберете от наличните съвпадения",

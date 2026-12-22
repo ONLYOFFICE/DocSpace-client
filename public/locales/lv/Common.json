@@ -1866,6 +1866,7 @@
   "orContinueWith": "vai turpināt ar",
   "OrderSummary": "Pasnieguma kopsavilkums",
   "OrganizationAI": "{{organizationName}} MI",
+  "OrganizationKeyCreatedByOther": "Cits administrators jau ir izveidojis atslēgu.",
   "OriginalCopy": "Saglabājiet faila kopiju tā sākotnējā formātā",
   "OriginalFormat": "Oriģināls formāts",
   "OrSelectFromAvailableMatches": "Vai izvēlēties no pieejamajām atbilstībām",

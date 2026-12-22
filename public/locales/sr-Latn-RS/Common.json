@@ -1867,6 +1867,7 @@
   "orContinueWith": "ili nastavi sa",
   "OrderSummary": "Sažetak narudžbine",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "Drugi administrator je već kreirao ključ.",
   "OriginalCopy": "Sačuvaj kopiju datoteke u originalnom formatu",
   "OriginalFormat": "Originalni format",
   "OrSelectFromAvailableMatches": "Ili izaberite iz dostupnih podudaranja",

@@ -1866,6 +1866,7 @@
   "orContinueWith": "alebo pokračujte s",
   "OrderSummary": "Zhrnutie objednávky",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "Kľúč už vytvoril iný správca.",
   "OriginalCopy": "Uložte kópiu súboru aj v pôvodnom formáte",
   "OriginalFormat": "Pôvodný formát",
   "OrSelectFromAvailableMatches": "Alebo vyberte z dostupných zhodení",

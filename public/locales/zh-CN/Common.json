@@ -1867,6 +1867,7 @@
   "orContinueWith": "或选择",
   "OrderSummary": "订单摘要",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "其他管理员已创建密钥。",
   "OriginalCopy": "以原始格式保存文件副本",
   "OriginalFormat": "原始格式",
   "OrSelectFromAvailableMatches": "或从可用匹配项中选择",

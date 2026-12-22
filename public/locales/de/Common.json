@@ -1867,6 +1867,7 @@
   "orContinueWith": "oder weiter mit",
   "OrderSummary": "Bestellübersicht",
   "OrganizationAI": "{{organizationName}} KI",
+  "OrganizationKeyCreatedByOther": "Ein anderer Administrator hat bereits einen Schlüssel erstellt.",
   "OriginalCopy": "Kopie der Datei im Originalformat speichern",
   "OriginalFormat": "Originalformat",
   "OrSelectFromAvailableMatches": "Oder aus den verfügbaren Treffern auswählen",

@@ -1866,6 +1866,7 @@
   "orContinueWith": "ali nadaljujte z",
   "OrderSummary": "Povzetek naročila",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "Drug skrbnik je že ustvaril ključ.",
   "OriginalCopy": "Shranite kopijo datoteke v njeni izvirni obliki",
   "OriginalFormat": "Izvirni format",
   "OrSelectFromAvailableMatches": "Ali pa izberite iz na seznamu dostopnih oglasov",

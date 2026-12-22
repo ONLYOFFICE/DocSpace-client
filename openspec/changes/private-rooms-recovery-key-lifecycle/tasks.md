@@ -37,7 +37,7 @@ How the work is checked in this stage:
 
 ## 4. Creation, words and backup
 
-- [ ] 4.1 The replacement that is impossible, and a key created by somebody else (decision 12). Verify: `UT OrganizationKeyCreatePanel.test.tsx`; locales
+- [x] 4.1 The replacement that is impossible, and a key created by somebody else (decision 12). Verify: `UT OrganizationKeyCreatePanel.test.tsx`; locales
 - [ ] 4.2 BLOCKED by 2.2. The time of the words and the reminder. Verify: `UT organizationKeyCheck.test.tsx` at 180 and 181 days, no word in the request; locales. Red: the request of a check that does not match
 - [ ] 4.3 The text about a backup. Its sentence is checked on the stand in 8.4. Verify: locales
 

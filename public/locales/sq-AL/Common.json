@@ -1866,6 +1866,7 @@
   "orContinueWith": "ose vazhdoni me",
   "OrderSummary": "Përmbledhje e Porositës",
   "OrganizationAI": "{{organizationName}} IA",
+  "OrganizationKeyCreatedByOther": "Një administrator tjetër ka krijuar tashmë një çelës.",
   "OriginalCopy": "Ruani një kopje të skedarit në formatin e tij origjinal",
   "OriginalFormat": "Formati origjinal",
   "OrSelectFromAvailableMatches": "Ose zgjidhni nga përputhjet e disponueshme",

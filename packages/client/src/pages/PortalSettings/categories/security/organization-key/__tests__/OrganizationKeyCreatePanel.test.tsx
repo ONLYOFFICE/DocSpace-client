@@ -36,13 +36,18 @@
 
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@docspace/shared/services/encryption/recovery-key", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   registerRecoveryKey: vi.fn(),
   replaceRecoveryKey: vi.fn(),
+}));
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRecoveryKeyRooms: vi.fn(),
 }));
 vi.mock("@docspace/shared/utils/common", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -52,6 +57,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { success: vi.fn(), error: vi.fn() },
 }));
 
+import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import {
   registerRecoveryKey,
   replaceRecoveryKey,
@@ -70,15 +76,19 @@ const hashSettings = { salt: "salt", size: 256, iterations: 1 };
 const renderPanel = (mode: "create" | "replace" = "create") => {
   const onClose = vi.fn();
   const refreshRecoveryKey = vi.fn(async () => {});
+  const filesSettingsStore = observable(
+    { activeRecoveryKey: null as { fingerprint: string } | null, refreshRecoveryKey },
+    { refreshRecoveryKey: false },
+  );
   const view = render(
     <Provider
       settingsStore={{ hashSettings }}
-      filesSettingsStore={{ refreshRecoveryKey }}
+      filesSettingsStore={filesSettingsStore}
     >
       <OrganizationKeyCreatePanel mode={mode} onClose={onClose} />
     </Provider>,
   );
-  return { ...view, onClose, refreshRecoveryKey };
+  return { ...view, onClose, refreshRecoveryKey, filesSettingsStore };
 };
 
 const shownWords = async () => {
@@ -113,6 +123,25 @@ const typePassword = async (user: ReturnType<typeof userEvent.setup>, password: 
   await user.type(screen.getByLabelText("Common:Password"), password);
   await user.click(screen.getByRole("button", { name: "Common:OrganizationKeyRegister" }));
 };
+
+const roomOf = (roomId: number, totalFiles: number, uncoveredFiles: number) => ({
+  roomId,
+  title: `Room ${roomId}`,
+  ownerId: "owner",
+  ownerDisabled: false,
+  ownerRemoved: false,
+  archived: false,
+  totalFiles,
+  uncoveredFiles,
+});
+
+beforeEach(() => {
+  vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+    total: 1,
+    hasMore: false,
+    rooms: [roomOf(1, 2, 2)],
+  });
+});
 
 afterEach(() => vi.clearAllMocks());
 
@@ -243,7 +272,7 @@ describe("A key without wraps is replaced from the tab", () => {
     expect(refreshRecoveryKey).toHaveBeenCalled();
   });
 
-  it("Key with wraps", async () => {
+  it("Files prepared after the panel opened", async () => {
     const user = userEvent.setup();
     vi.mocked(replaceRecoveryKey).mockRejectedValue(
       Object.assign(new Error("Conflict"), { response: { status: 409 } }),
@@ -295,5 +324,76 @@ describe("The organization key is created in three steps with the caller's passw
       "hash-of-password-of-the-administrator",
     );
     expect(toastr.success).toHaveBeenCalledWith("Common:OrganizationKeyCreated");
+  });
+
+  it("Replacement impossible", async () => {
+    vi.mocked(getRecoveryKeyRooms)
+      .mockResolvedValueOnce({ total: 2, hasMore: true, rooms: [roomOf(1, 2, 2)] })
+      .mockResolvedValueOnce({ total: 2, hasMore: false, rooms: [roomOf(5, 2, 1)] });
+    renderPanel("replace");
+
+    expect(await screen.findByText("Common:OrganizationKeyReplaceRefused")).toBeInTheDocument();
+    expect(getRecoveryKeyRooms).toHaveBeenLastCalledWith(1);
+    expect(screen.queryByTestId("organization_key_words")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Common:Next" })).not.toBeInTheDocument();
+  });
+
+  it("Replacement whose rooms cannot be read is decided by the server", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockRejectedValue(new Error("500"));
+    renderPanel("replace");
+
+    expect(await shownWords()).toHaveLength(24);
+  });
+
+  it("A creation reads no rooms", async () => {
+    renderPanel();
+
+    await shownWords();
+    expect(getRecoveryKeyRooms).not.toHaveBeenCalled();
+  });
+
+  it("Key created by somebody else while the panel is open", async () => {
+    const { onClose, filesSettingsStore } = renderPanel();
+    await shownWords();
+
+    runInAction(() => {
+      filesSettingsStore.activeRecoveryKey = { fingerprint: "another" };
+    });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyCreatedByOther");
+  });
+
+  it("Key created by somebody else before the last step", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockRejectedValue(
+      Object.assign(new Error("Conflict"), { response: { status: 409 } }),
+    );
+    const { onClose, refreshRecoveryKey } = renderPanel();
+
+    await toPasswordStep(user);
+    await typePassword(user, "secret");
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyCreatedByOther");
+    expect(refreshRecoveryKey).toHaveBeenCalled();
+  });
+
+  it("The own key announced before the answer is not somebody else's", async () => {
+    const user = userEvent.setup();
+    const { onClose, filesSettingsStore } = renderPanel();
+    vi.mocked(registerRecoveryKey).mockImplementation(async (draft) => {
+      runInAction(() => {
+        filesSettingsStore.activeRecoveryKey = { fingerprint: draft.fingerprint };
+      });
+      return { id: "rk", fingerprint: draft.fingerprint };
+    });
+
+    await toPasswordStep(user);
+    await typePassword(user, "secret");
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.success).toHaveBeenCalledWith("Common:OrganizationKeyCreated");
+    expect(toastr.error).not.toHaveBeenCalled();
   });
 });

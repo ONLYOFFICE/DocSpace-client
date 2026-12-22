@@ -34,9 +34,11 @@
  */
 
 
+import { observer } from "mobx-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import {
   confirmRecoveryWords,
   generateRecoveryKey,
@@ -69,8 +71,23 @@ import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-dis
 type Step = "words" | "confirm" | "password";
 const STEPS: Step[] = ["words", "confirm", "password"];
 
-// Spec: private-rooms/key-management, "The organization key is created in three steps with the owner's password"
-export const OrganizationKeyCreatePanel = ({
+/** Whether a file is prepared with the current key; the server decides when the rooms cannot be read. */
+const isAnyFilePrepared = async () => {
+  try {
+    let afterRoomId = 0;
+    for (;;) {
+      const { rooms, hasMore } = await getRecoveryKeyRooms(afterRoomId);
+      if (rooms.some((room) => room.totalFiles > room.uncoveredFiles)) return true;
+      if (!hasMore || rooms.length === 0) return false;
+      afterRoomId = rooms[rooms.length - 1].roomId;
+    }
+  } catch {
+    return false;
+  }
+};
+
+// Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
+export const OrganizationKeyCreatePanel = observer(({
   mode,
   onClose,
 }: {
@@ -89,20 +106,41 @@ export const OrganizationKeyCreatePanel = ({
   const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
   const passwordRefused = refusal !== null;
   const [isLoading, setIsLoading] = useState(false);
+  const [isImpossible, setIsImpossible] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    generateRecoveryKey().then((made) => {
+    const prepare = async () => {
+      const impossible = mode === "replace" && (await isAnyFilePrepared());
+      if (!alive) return;
+      if (impossible) {
+        setIsImpossible(true);
+        return;
+      }
+      const made = await generateRecoveryKey();
       if (!alive) return;
       draft.current = made;
       setWords(made.words.split(" "));
       setTyped(made.positions.map(() => ""));
-    });
+    };
+    prepare();
     return () => {
       alive = false;
       draft.current = null;
     };
   }, []);
+
+  const onCreatedByOther = () => {
+    toastr.error(t("Common:OrganizationKeyCreatedByOther"));
+    onClose();
+  };
+
+  // The own key may be announced before its registration is answered.
+  const activeFingerprint = filesSettingsStore.activeRecoveryKey?.fingerprint;
+  useEffect(() => {
+    if (mode !== "create" || isLoading || !activeFingerprint) return;
+    if (activeFingerprint !== draft.current?.fingerprint) onCreatedByOther();
+  }, [activeFingerprint, isLoading]);
 
   const current = draft.current;
   const positions = current?.positions ?? [];
@@ -135,9 +173,14 @@ export const OrganizationKeyCreatePanel = ({
         setRefusal("blocked");
       } else if (error instanceof RecoveryKeyPasswordRefusedError) {
         setRefusal("refused");
-      } else if (mode === "replace" && answerOf(error)?.status === 409) {
-        toastr.error(t("Common:OrganizationKeyReplaceRefused"));
-        onClose();
+      } else if (answerOf(error)?.status === 409) {
+        if (mode === "create") {
+          await filesSettingsStore.refreshRecoveryKey();
+          onCreatedByOther();
+        } else {
+          toastr.error(t("Common:OrganizationKeyReplaceRefused"));
+          onClose();
+        }
       } else {
         toastr.error(error as Error);
       }
@@ -155,21 +198,27 @@ export const OrganizationKeyCreatePanel = ({
       dataTestId="organization_key_create_panel"
     >
       <ModalDialog.Header>
-        {step === "words"
-          ? t("Common:OrganizationKeyWordsTitle")
-          : step === "confirm"
-            ? t("Common:OrganizationKeyConfirmTitle")
-            : t("Common:OrganizationKeyPasswordTitle")}
+        {isImpossible
+          ? t("Common:OrganizationKeyReplace")
+          : step === "words"
+            ? t("Common:OrganizationKeyWordsTitle")
+            : step === "confirm"
+              ? t("Common:OrganizationKeyConfirmTitle")
+              : t("Common:OrganizationKeyPasswordTitle")}
       </ModalDialog.Header>
       <ModalDialog.Body>
-        <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
-          {mode === "create"
-            ? t("Common:OrganizationKeyCreate")
-            : t("Common:OrganizationKeyReplace")}
-          {" \u00b7 "}
-          {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
-        </Text>
-        {step === "words" ? (
+        {isImpossible ? null : (
+          <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
+            {mode === "create"
+              ? t("Common:OrganizationKeyCreate")
+              : t("Common:OrganizationKeyReplace")}
+            {" \u00b7 "}
+            {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
+          </Text>
+        )}
+        {isImpossible ? (
+          <Text as="p">{t("Common:OrganizationKeyReplaceRefused")}</Text>
+        ) : step === "words" ? (
           <div className={styles.dialogBody}>
             <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
             <ol
@@ -253,7 +302,7 @@ export const OrganizationKeyCreatePanel = ({
         )}
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        {step === "words" ? (
+        {isImpossible ? null : step === "words" ? (
           <Button
             primary
             size={ButtonSize.normal}
@@ -296,11 +345,11 @@ export const OrganizationKeyCreatePanel = ({
         <Button
           size={ButtonSize.normal}
           scale
-          label={t("Common:CancelButton")}
+          label={isImpossible ? t("Common:CloseButton") : t("Common:CancelButton")}
           testId="organization_key_cancel"
           onClick={onClose}
         />
       </ModalDialog.Footer>
     </ModalDialog>
   );
-};
+});

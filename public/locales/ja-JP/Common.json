@@ -1867,6 +1867,7 @@
   "orContinueWith": "または次で続行",
   "OrderSummary": "注文の概要",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyCreatedByOther": "別の管理者がすでにキーを作成しています。",
   "OriginalCopy": "ファイルのコピーをオリジナルの形式で保存する",
   "OriginalFormat": "オリジナル形式",
   "OrSelectFromAvailableMatches": "または利用可能な一致から選択",

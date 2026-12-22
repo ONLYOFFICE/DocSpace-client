@@ -1866,6 +1866,7 @@
   "orContinueWith": "veya şununla devam edin",
   "OrderSummary": "Sipariş Özeti",
   "OrganizationAI": "{{organizationName}} Yapay Zeka",
+  "OrganizationKeyCreatedByOther": "Başka bir yönetici zaten bir anahtar oluşturdu.",
   "OriginalCopy": "Dosyanın bir kopyasını orijinal biçiminde kaydedin",
   "OriginalFormat": "Orijinal format",
   "OrSelectFromAvailableMatches": "Veya mevcut eşleşmeler arasından seçin",

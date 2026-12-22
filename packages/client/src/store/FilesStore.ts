@@ -1191,6 +1191,7 @@ class FilesStore {
   updateWebsiteVectorizationStatus = (
     websiteId: number,
     status: VectorizationStatus,
+    title?: string,
   ) => {
     const index = this.websites.findIndex((w) => w.id === websiteId);
     if (index < 0) return;
@@ -1201,9 +1202,11 @@ class FilesStore {
             website,
             status,
             !!this.selectedFolderStore.security?.Create,
+            title,
           )
         : website,
     );
+    this.updateSelection(this.websiteItems[index]);
   };
 
   /** Websites deleted from the open knowledge base, by this client or another. */

@@ -172,6 +172,88 @@ describe("wsModifyKnowledgeWebsiteImpl", () => {
     expect(getKnowledgeWebsites).not.toHaveBeenCalled();
   });
 
+  it("shows the title an update brings, and keeps it when the next one has none", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([
+      { ...website(7), title: website(7).url },
+      website(8),
+    ] as never);
+    const update = {
+      cmd: "update" as const,
+      id: 7,
+      roomId: ROOM_ID,
+      vectorizationStatus: VectorizationStatus.Completed,
+    };
+
+    expect(store.websiteItems[0].title).toBe("example.com/7");
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      ...update,
+      title: "Help Center",
+    });
+    expect(store.websiteItems[0].title).toBe("Help Center");
+    expect(store.websiteItems[0].url).toBe("https://example.com/7");
+
+    await wsModifyKnowledgeWebsiteImpl(store, update);
+    expect(store.websiteItems[0].title).toBe("Help Center");
+    expect(store.websiteItems[1].title).toBe("example.com/8");
+  });
+
+  it("leaves the row where it is when its new title sorts elsewhere", async () => {
+    const store = createTestFilesStore();
+    const filter = store.filter.clone();
+    filter.sortBy = "AZ";
+    filter.sortOrder = "ascending";
+    store.setFilter(filter);
+    store.setWebsites([website(7), website(8)] as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      cmd: "update",
+      id: 7,
+      roomId: ROOM_ID,
+      vectorizationStatus: VectorizationStatus.Completed,
+      title: "Zebra",
+    });
+
+    expect(store.websiteItems.map((item) => item.title)).toEqual([
+      "Zebra",
+      "example.com/8",
+    ]);
+  });
+
+  it("refreshes the updated website in the selection and leaves the others", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([website(7), website(8)] as never);
+    store.setSelection([...store.websiteItems]);
+    store.setBufferSelection(store.websiteItems[0]);
+
+    await wsModifyKnowledgeWebsiteImpl(store, {
+      cmd: "update",
+      id: 7,
+      roomId: ROOM_ID,
+      vectorizationStatus: VectorizationStatus.Completed,
+      title: "Help Center",
+    });
+
+    expect(store.selection.map((item) => item.title)).toEqual([
+      "Help Center",
+      "example.com/8",
+    ]);
+    expect(store.selection[0].vectorizationStatus).toBe(
+      VectorizationStatus.Completed,
+    );
+    expect(store.bufferSelection?.title).toBe("Help Center");
+  });
+
+  it("keeps the title while the website is indexed again", () => {
+    const store = createTestFilesStore();
+    store.setWebsites([{ ...website(7), title: "Help Center" }] as never);
+
+    store.updateWebsiteVectorizationStatus(7, VectorizationStatus.InProgress);
+
+    expect(store.websiteItems[0].title).toBe("Help Center");
+  });
+
   it("changes no row for another room", async () => {
     const store = createTestFilesStore();
     store.setWebsites([website(7)] as never);
@@ -276,7 +358,7 @@ describe("FilesStore.addWebsite", () => {
     url,
   });
 
-  it("puts the website in its place by address under Name ascending", () => {
+  it("puts a website without a title in its place by address under Name ascending", () => {
     const store = createTestFilesStore();
     const filter = store.filter.clone();
     filter.sortBy = "AZ";

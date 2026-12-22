@@ -104,6 +104,8 @@ export const canActOnNonWebsites = <T extends object>(
   return rest.every((item) => !!predicate(item));
 };
 
+const withoutScheme = (url: string) => url.replace(/^https?:\/\//i, "");
+
 /**
  * The address as the list shows it: without its scheme. The slash that closes
  * a bare host goes too; the one that closes a path stays, as the server holds
@@ -111,9 +113,10 @@ export const canActOnNonWebsites = <T extends object>(
  * must not read the same. A host stored in Punycode reads in Unicode.
  */
 export const getWebsiteTitle = (url: string) =>
-  getWebsiteDisplayUrl(url)
-    .replace(/^https?:\/\//i, "")
-    .replace(/^([^/?#]+)\/$/, "$1");
+  withoutScheme(getWebsiteDisplayUrl(url)).replace(/^([^/?#]+)\/$/, "$1");
+
+const getPageTitle = ({ title, url }: TKnowledgeWebsite) =>
+  title && title !== url ? title : null;
 
 /** The server's limit on the length of an address. */
 export const MAX_WEBSITE_URL_LENGTH = 2048;
@@ -164,7 +167,8 @@ export const normalizeWebsiteUrl = (value: string): string | null => {
 
 /**
  * Where a website goes among the loaded ones, in the order the server pages
- * them (`KnowledgeWebsiteQueries`): by address for Name, by the id of who
+ * them (`KnowledgeWebsiteQueries`): for Name by the page's title, or by the
+ * stored address without its scheme while there is none, by the id of who
  * added it for Author, by creation for every other field, each with the id
  * as the tie-break. A field the server does not sort websites by falls back
  * to creation, so the newest website is first only while the order is
@@ -179,7 +183,7 @@ export const getWebsiteInsertIndex = (
   const sign = sortOrder === "ascending" ? 1 : -1;
   const keyOf = (w: TKnowledgeWebsite): string | number =>
     sortBy === SortByFieldName.Name
-      ? w.url.toLowerCase()
+      ? (getPageTitle(w) ?? withoutScheme(w.url)).toLowerCase()
       : sortBy === SortByFieldName.Author
         ? (w.createdBy?.id ?? "").toLowerCase()
         : // Creation: ids grow with it, and the id breaks ties anyway.
@@ -227,7 +231,7 @@ export const buildWebsiteItems = (
       websiteId: website.id,
       isWebsite: true,
       url: website.url,
-      title: getWebsiteTitle(website.url),
+      title: getPageTitle(website) ?? getWebsiteTitle(website.url),
       href: website.url,
       created: website.created,
       createdBy: website.createdBy,
@@ -245,8 +249,8 @@ export const buildWebsiteItems = (
   });
 
 /**
- * A website with the indexing state the server reports: an event carries the
- * state alone, so whether it may be indexed again is judged here as the
+ * A website with the indexing state the server reports: an event carries no
+ * rights, so whether it may be indexed again is judged here as the
  * server does, by who may add to the knowledge base and a failed indexing.
  * An indexing that is reported running is held by a task.
  */
@@ -254,8 +258,10 @@ export const withVectorizationStatus = (
   website: TKnowledgeWebsite,
   vectorizationStatus: VectorizationStatus,
   canCreate: boolean,
+  title?: string,
 ): TKnowledgeWebsite => ({
   ...website,
+  title: title ?? website.title,
   vectorizationStatus,
   security: {
     ...website.security,
@@ -270,6 +276,7 @@ export type TKnowledgeWebsiteEvent = {
   roomId?: number;
   /** With `update`: the indexing of the website ended or started again. */
   vectorizationStatus?: VectorizationStatus;
+  title?: string;
 };
 
 /**
@@ -321,6 +328,7 @@ export async function wsModifyKnowledgeWebsiteImpl(
       self.updateWebsiteVectorizationStatus(
         websiteId,
         opt.vectorizationStatus,
+        opt.title,
       );
     return;
   }

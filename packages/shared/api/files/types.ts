@@ -285,6 +285,7 @@ export type TGetFolderPath = TFolder[];
 export type TKnowledgeWebsite = {
   id: number;
   url: string;
+  title?: string;
   createdBy?: TCreatedBy;
   created?: string;
   vectorizationStatus?: VectorizationStatus;

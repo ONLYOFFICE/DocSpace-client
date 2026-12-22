@@ -71,13 +71,10 @@ export const getDialogContent = (
     return (
       <>
         {websites.length === 1 ? (
-          <Trans
-            t={t}
-            i18nKey="DeleteWebsiteConfirm"
-            ns="Common"
-            values={{ name: websites[0]?.title }}
-            components={{ 1: <strong /> }}
-          />
+          <Trans t={t} i18nKey="DeleteWebsiteConfirm" ns="Common">
+            The website <strong>{{ name: websites[0]?.title }}</strong> will be
+            permanently deleted from the knowledge base.
+          </Trans>
         ) : (
           <Trans
             t={t}

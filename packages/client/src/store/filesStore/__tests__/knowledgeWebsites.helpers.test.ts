@@ -4,6 +4,7 @@ import { VectorizationStatus } from "@docspace/shared/enums";
 
 import {
   buildWebsiteItems,
+  getWebsiteInsertIndex,
   getWebsiteItemId,
   getWebsiteTitle,
   normalizeWebsiteUrl,
@@ -115,6 +116,28 @@ describe("buildWebsiteItems", () => {
     expect(item.url).toBe("https://example.com/help");
   });
 
+  it("names a website by its page's title and keeps its address for the link", () => {
+    const [item] = buildWebsiteItems(
+      [{ ...website(1, "https://a.example/help"), title: "Help Center v1.2" }],
+      { roomId: 1, canEditRoom: false, canCreate: false },
+    );
+
+    expect(item.title).toBe("Help Center v1.2");
+    expect(item.url).toBe("https://a.example/help");
+    expect(item.href).toBe("https://a.example/help");
+  });
+
+  it("names a website whose title is its address by the address without the scheme", () => {
+    const url = "https://a.example/help";
+    const [item] = buildWebsiteItems([{ ...website(1, url), title: url }], {
+      roomId: 1,
+      canEditRoom: false,
+      canCreate: false,
+    });
+
+    expect(item.title).toBe("a.example/help");
+  });
+
   it("lets who added a website delete it", () => {
     const [item] = buildWebsiteItems([website(1, "https://a.example")], {
       roomId: 1,
@@ -200,6 +223,68 @@ describe("buildWebsiteItems", () => {
   });
 });
 
+describe("getWebsiteInsertIndex", () => {
+  const titled = (id: number, url: string, title = url) => ({
+    ...website(id, url),
+    title,
+  });
+
+  it("sorts by title under Name, whatever the case and the addresses are", () => {
+    const listed = [
+      titled(1, "https://z.example", "apple"),
+      titled(2, "https://a.example", "Zebra"),
+    ];
+    const added = titled(3, "https://zz.example", "Mango");
+
+    expect(getWebsiteInsertIndex(listed, added, "AZ", "ascending")).toBe(1);
+    expect(
+      getWebsiteInsertIndex([...listed].reverse(), added, "AZ", "descending"),
+    ).toBe(1);
+  });
+
+  it("sorts a website without a title by its address without the scheme, among the titles", () => {
+    const listed = [
+      titled(1, "https://z.example", "Apple"),
+      titled(2, "https://b.example"),
+      titled(3, "https://a.example", "Zebra"),
+    ];
+
+    expect(
+      getWebsiteInsertIndex(
+        listed,
+        titled(4, "http://c.example"),
+        "AZ",
+        "ascending",
+      ),
+    ).toBe(2);
+    expect(
+      getWebsiteInsertIndex(
+        listed,
+        website(4, "http://a.example"),
+        "AZ",
+        "ascending",
+      ),
+    ).toBe(0);
+  });
+
+  it("sorts by the address as it is stored, not as it is shown", () => {
+    const listed = [titled(1, "https://y.example")];
+    const punycode = titled(2, "https://xn--e1afmkfd.xn--p1ai/");
+
+    expect(getWebsiteInsertIndex(listed, punycode, "AZ", "ascending")).toBe(0);
+  });
+
+  it("breaks a tie of titles by the id", () => {
+    const listed = [
+      titled(1, "https://a.example", "Docs"),
+      titled(3, "https://b.example", "docs"),
+    ];
+    const added = titled(2, "https://c.example", "DOCS");
+
+    expect(getWebsiteInsertIndex(listed, added, "AZ", "ascending")).toBe(1);
+  });
+});
+
 describe("withVectorizationStatus", () => {
   const added = {
     ...website(1, "https://a.example"),
@@ -218,6 +303,23 @@ describe("withVectorizationStatus", () => {
       withVectorizationStatus(added, VectorizationStatus.Failed, false)
         .security?.Vectorization,
     ).toBe(false);
+  });
+
+  it("takes the reported title and keeps the current one without it", () => {
+    const titled = { ...added, title: "Old title" };
+
+    expect(
+      withVectorizationStatus(
+        titled,
+        VectorizationStatus.Completed,
+        true,
+        "New title",
+      ).title,
+    ).toBe("New title");
+    expect(
+      withVectorizationStatus(titled, VectorizationStatus.InProgress, true)
+        .title,
+    ).toBe("Old title");
   });
 
   it("allows no indexing again while the website is indexed or indexing", () => {

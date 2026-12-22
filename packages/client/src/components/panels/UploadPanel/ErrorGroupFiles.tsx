@@ -61,9 +61,11 @@ const WRONG_PASSWORD_ROW_HEIGHT = 100;
 
 const getRowHeight = (item: TUploadFile, group: TUploadErrorGroup) => {
   if (group === "password") {
-    if (!item.error || !item.passwordInputVisible) return ROW_HEIGHT;
+    if (!item.passwordInputVisible) return ROW_HEIGHT;
 
-    return item.passwordTried ? WRONG_PASSWORD_ROW_HEIGHT : PASSWORD_ROW_HEIGHT;
+    return item.error && item.passwordTried
+      ? WRONG_PASSWORD_ROW_HEIGHT
+      : PASSWORD_ROW_HEIGHT;
   }
 
   return group === "failed" || !item.error ? TALL_ROW_HEIGHT : ROW_HEIGHT;

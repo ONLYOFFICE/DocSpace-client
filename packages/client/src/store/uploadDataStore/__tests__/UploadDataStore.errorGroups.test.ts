@@ -44,8 +44,14 @@ import {
   makeUploadFile,
 } from "./testHarness";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import {
+  convertFile,
+  getFileConversationProgress,
+  startUploadSession,
+} from "@docspace/shared/api/files";
 
 const t = ((key: string) => key) as unknown as TTranslation;
+const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 
 const quota = (uniqueId: string) => ({
   uniqueId,
@@ -151,6 +157,108 @@ describe("UploadDataStore.retryUploadErrors", () => {
   });
 });
 
+describe("UploadDataStore.cancelUpload during a retry", () => {
+  it("returns the retried files to their groups as they were", async () => {
+    const { store } = createStore([
+      quota("q1"),
+      { ...failed("f1"), errorShown: true, percent: 40 },
+      { uniqueId: "ok", action: "uploaded" },
+    ]);
+    const before = store.uploadErrorGroups.map(({ group, files }) => [
+      group,
+      files.map((f) => [f.uniqueId, f.error, f.percent, f.errorShown]),
+    ]);
+
+    await store.retryUploadErrors(t, "storage");
+    await store.retryUploadErrors(t, "failed");
+    store.cancelUpload();
+
+    expect(
+      store.uploadErrorGroups.map(({ group, files }) => [
+        group,
+        files.map((f) => [f.uniqueId, f.error, f.percent, f.errorShown]),
+      ]),
+    ).toEqual(before);
+    expect(store.files[1]).toMatchObject({
+      error: "Server error",
+      cancel: true,
+      inAction: true,
+    });
+    expect(store.isUploadFinished).toBe(true);
+  });
+
+  it("still drops the files that were uploading for the first time", async () => {
+    const { store } = createStore([failed("f1"), { uniqueId: "new" }]);
+
+    await store.retryUploadErrors(t, "failed");
+    store.cancelUpload();
+
+    expect(store.uploadedFilesHistory.map((f) => f.uniqueId)).toEqual(["f1"]);
+  });
+
+  it("uploads the files when they are retried after the cancel", async () => {
+    const { store, parallelUploading } = createStore([failed("f1")]);
+
+    await store.retryUploadErrors(t, "failed");
+    store.cancelUpload();
+    await store.retryUploadErrors(t, "failed");
+
+    expect(parallelUploading).toHaveBeenCalledTimes(2);
+    expect(store.files[0]).toMatchObject({ cancel: false, error: "" });
+    expect(store.uploaded).toBe(false);
+  });
+
+  it("ignores the session of the cancelled retry once the file is retried again", async () => {
+    const { store } = createStore([failed("f1")]);
+    const uploadFileChunks = vi.fn();
+    store.uploadFileChunks = uploadFileChunks;
+    const answers: ((session: unknown) => void)[] = [];
+    asMock(startUploadSession).mockImplementation(
+      () => new Promise((resolve) => answers.push(resolve)),
+    );
+
+    await store.retryUploadErrors(t, "failed");
+    const cancelled = store.startSessionFunc(0, t);
+    store.cancelUpload();
+    await store.retryUploadErrors(t, "failed");
+    const current = store.startSessionFunc(0, t);
+
+    answers[0]({ id: "old", path: [1] });
+    await cancelled;
+    expect(uploadFileChunks).not.toHaveBeenCalled();
+
+    answers[1]({ id: "new", path: [1] });
+    await current;
+    expect(uploadFileChunks).toHaveBeenCalledTimes(1);
+    expect(uploadFileChunks.mock.calls[0][0]).toBe("new");
+  });
+
+  it("returns a protected file whose password was waiting for its check", () => {
+    const { store } = createStore([
+      {
+        uniqueId: "p",
+        fileId: 7,
+        action: "convert",
+        error: "password",
+        needPassword: true,
+      },
+    ]);
+    store.startConversion = vi.fn();
+
+    store.setPasswordDraft("p", "secret");
+    store.submitUploadPassword(t, "p", "secret");
+    store.cancelUpload();
+
+    expect(store.uploadErrorGroups[0]).toMatchObject({
+      group: "password",
+      files: [
+        { uniqueId: "p", error: "password", passwordDraft: "secret" },
+      ],
+    });
+    expect(store.uploadedFilesHistory[0].passwordTried).toBe(false);
+  });
+});
+
 describe("UploadDataStore.skipUploadErrors", () => {
   it("drops the group, keeps the rest and never uploads the skipped files", () => {
     const { store, setProgress } = createStore([
@@ -237,6 +345,63 @@ describe("UploadDataStore.submitUploadPassword", () => {
       expect.objectContaining({ uniqueId: "p", fileId: 7, password: "secret" }),
       t,
     );
+  });
+});
+
+describe("UploadDataStore password check", () => {
+  const protectedFile = {
+    uniqueId: "p",
+    fileId: 7,
+    action: "convert",
+    error: "password",
+    needPassword: true,
+  } as const;
+
+  it("keeps the upload finished while a password is checked, unlike a repeated conversion", () => {
+    const { store } = createStore([
+      { uniqueId: "ok", action: "uploaded" },
+      protectedFile,
+    ]);
+    store.converted = false;
+    store.uploadedFilesHistory[1].error = null;
+
+    expect(store.isUploadFinished).toBe(true);
+
+    store.uploadedFilesHistory[1].needPassword = false;
+
+    expect(store.isUploadFinished).toBe(false);
+  });
+
+  it("keeps the typed password and drops the wrong password mark on edit", () => {
+    const { store } = createStore([{ ...protectedFile, passwordTried: true }]);
+
+    store.setPasswordDraft("p", "secret");
+
+    expect(store.uploadedFilesHistory[0]).toMatchObject({
+      passwordDraft: "secret",
+      passwordTried: false,
+    });
+  });
+
+  it("reports nothing when the panel is cleared during the check", async () => {
+    const { store, setProgress } = createStore([protectedFile]);
+    let answer!: (value: unknown) => void;
+    asMock(convertFile).mockReturnValueOnce(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+
+    store.submitUploadPassword(t, "p", "secret");
+    store.clearUploadData();
+    asMock(setProgress).mockClear();
+    answer([{ progress: 0 }]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(getFileConversationProgress).not.toHaveBeenCalled();
+    expect(setProgress).not.toHaveBeenCalled();
+    expect(toastr.success).not.toHaveBeenCalled();
+    expect(store.converted).toBe(true);
   });
 });
 

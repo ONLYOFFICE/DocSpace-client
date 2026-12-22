@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
@@ -65,15 +65,14 @@ const PasswordForm = observer(({ item }: { item: TUploadFile }) => {
   const { t } = useTranslation(["UploadPanel", "Common"]);
   const { uploadDataStore } = useStores();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [password, setPassword] = useState("");
-  const [isEdited, setIsEdited] = useState(false);
 
-  const isWrong = !!item.passwordTried && !isEdited;
+  const password = item.passwordDraft ?? "";
+  const isChecking = !item.error;
+  const isWrong = !isChecking && !!item.passwordTried;
 
-  const onChange = (value: string) => {
-    setPassword(value);
-    setIsEdited(true);
-  };
+  useEffect(() => {
+    if (isWrong) inputRef.current?.focus({ preventScroll: true });
+  }, [isWrong]);
 
   const onSubmit = () => {
     if (!password.trim()) return;
@@ -85,11 +84,15 @@ const PasswordForm = observer(({ item }: { item: TUploadFile }) => {
     <div className={styles.passwordForm}>
       <div className={styles.passwordInput}>
         <SimulatePassword
-          onChange={onChange}
+          inputValue={password}
+          onChange={(value) =>
+            uploadDataStore.setPasswordDraft(item.uniqueId, value)
+          }
           onKeyDown={(e) => {
             if (e.key === "Enter") onSubmit();
           }}
           hasError={isWrong}
+          isDisabled={isChecking}
           forwardedRef={inputRef}
         />
         <Button
@@ -97,7 +100,7 @@ const PasswordForm = observer(({ item }: { item: TUploadFile }) => {
           primary
           label={t("Ready")}
           onClick={onSubmit}
-          isDisabled={!password.trim()}
+          isDisabled={isChecking || !password.trim()}
           testId="upload_error_password_submit"
         />
       </div>
@@ -123,8 +126,7 @@ const ErrorFileRow = observer(
     const { name, ext } = getUploadFileName(item);
     const isRetrying = !item.error;
     const isPassword = group === "password";
-    const isPasswordVisible =
-      isPassword && !isRetrying && !!item.passwordInputVisible;
+    const isPasswordVisible = isPassword && !!item.passwordInputVisible;
     const isUploading = isRetrying && item.action === "upload";
     const reason = group === "failed" && item.error ? item.error : "";
 

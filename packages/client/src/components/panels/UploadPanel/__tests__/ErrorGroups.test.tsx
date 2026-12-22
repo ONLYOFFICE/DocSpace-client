@@ -34,6 +34,7 @@
  */
 
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { observable, runInAction } from "mobx";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { TUploadFile } from "SRC_DIR/store/UploadDataStore";
@@ -48,6 +49,7 @@ const { stores } = vi.hoisted(() => ({
 
 vi.mock("SRC_DIR/store/useStore", () => ({ useStores: () => stores }));
 
+import ErrorGroupFooter from "../ErrorGroupFooter";
 import ErrorGroups from "../ErrorGroups";
 
 const file = (name: string, overrides: Partial<TUploadFile> = {}) =>
@@ -60,12 +62,12 @@ const file = (name: string, overrides: Partial<TUploadFile> = {}) =>
     ...overrides,
   }) as TUploadFile;
 
-const renderGroups = (files: TUploadFile[]) => {
-  const uploadErrorGroups = splitUploadHistory(files).groups;
+const setStore = (files: TUploadFile[]) => {
+  const items = observable(files);
+  const uploadErrorGroups = splitUploadHistory(items).groups;
 
   Object.assign(stores.uploadDataStore, {
-    uploaded: true,
-    converted: true,
+    isUploadFinished: true,
     uploadErrorGroups,
     uploadErrorsCount: files.length,
     uploadSummary: {
@@ -80,10 +82,31 @@ const renderGroups = (files: TUploadFile[]) => {
     retryUploadErrors: vi.fn(),
     skipUploadErrors: vi.fn(),
     setPasswordInputVisible: vi.fn(),
+    setPasswordDraft: (uniqueId: string, password: string) =>
+      runInAction(() => {
+        items
+          .filter((item) => item.uniqueId === uniqueId)
+          .forEach((item) => {
+            item.passwordDraft = password;
+            item.passwordTried = false;
+          });
+      }),
     submitUploadPassword: vi.fn(),
   });
 
+  return uploadErrorGroups;
+};
+
+const renderGroups = (files: TUploadFile[]) => {
+  setStore(files);
+
   return render(<ErrorGroups />);
+};
+
+const renderFooter = (files: TUploadFile[]) => {
+  const [currentGroup] = setStore(files);
+
+  return render(<ErrorGroupFooter {...currentGroup} />);
 };
 
 const failedFiles = (count: number) =>
@@ -149,13 +172,65 @@ describe("ErrorGroups", () => {
     expect(skipUploadErrors).toHaveBeenCalledWith("failed");
   });
 
-  it("offers no retry while the files of the group are being retried", () => {
-    renderGroups([
-      file("report.pdf", { error: "", retryGroup: "failed", percent: 45 }),
-    ]);
+  it.each([
+    [1, "Common:ArbiterRetry", "Common:Skip"],
+    [2, "RetryAll", "SkipAll"],
+  ])("names the actions for a group of %i", (count, retry, skip) => {
+    renderGroups(failedFiles(count));
 
-    expect(screen.getByText("45%")).toBeInTheDocument();
-    expect(screen.queryByTestId("upload_error_retry_failed")).toBeNull();
+    expect(
+      screen.getByTestId("upload_error_retry_failed").textContent,
+    ).toBe(retry);
+    expect(screen.getByTestId("upload_error_skip_failed").textContent).toBe(
+      skip,
+    );
+  });
+
+  it("shows that files are being retried and offers no skip", () => {
+    renderGroups(
+      failedFiles(5).map((item) => ({
+        ...item,
+        error: "",
+        retryGroup: "failed" as const,
+      })),
+    );
+
+    const button = screen.getByTestId("upload_error_retry_failed");
+    expect(button).toBeDisabled();
+    expect(button.textContent).toBe("Retrying");
+    expect(screen.queryByTestId("upload_error_skip_failed")).toBeNull();
+  });
+
+  it("keeps the label and the open field while a password is checked", () => {
+    const [checked, waiting] = protectedFiles(2, {
+      passwordInputVisible: true,
+      passwordDraft: "secret",
+    });
+    renderGroups([{ ...checked, error: null, passwordTried: true }, waiting]);
+
+    expect(screen.getByTestId("upload_error_skip_password")).toHaveTextContent(
+      "SkipAll",
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    const [checkedInput, waitingInput] = screen.getAllByRole("textbox");
+    expect(checkedInput).toBeDisabled();
+    expect(waitingInput).toBeEnabled();
+  });
+
+  it("keeps the typed password when the row is mounted again", () => {
+    const { unmount } = renderGroups(
+      protectedFiles(1, { passwordInputVisible: true }),
+    );
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "secret" },
+    });
+
+    unmount();
+    render(<ErrorGroups />);
+
+    expect(screen.getByRole("textbox")).toHaveValue("\u2022".repeat(6));
+    expect(screen.getByTestId("upload_error_password_submit")).toBeEnabled();
   });
 
   it("reports a wrong password and sends the new one", () => {
@@ -178,5 +253,39 @@ describe("ErrorGroups", () => {
       "contract-0.doc",
       "secret",
     );
+  });
+});
+
+describe("ErrorGroupFooter", () => {
+  it("retries and skips the whole group", () => {
+    renderFooter(failedFiles(5));
+
+    fireEvent.click(screen.getByTestId("upload_error_retry_failed"));
+    fireEvent.click(screen.getByTestId("upload_error_skip_failed"));
+
+    const { retryUploadErrors, skipUploadErrors } = stores.uploadDataStore;
+    expect(retryUploadErrors).toHaveBeenCalledWith(
+      expect.anything(),
+      "failed",
+    );
+    expect(skipUploadErrors).toHaveBeenCalledWith("failed");
+  });
+
+  it.each([
+    [1, "Common:ArbiterRetry"],
+    [5, "RetryAllCount"],
+  ])("names the retry of %i files", (count, label) => {
+    renderFooter(failedFiles(count));
+
+    expect(
+      screen.getByTestId("upload_error_retry_failed").textContent,
+    ).toBe(label);
+  });
+
+  it("offers only the skip for protected files", () => {
+    renderFooter(protectedFiles(5));
+
+    expect(screen.queryByTestId("upload_error_retry_password")).toBeNull();
+    expect(screen.getByTestId("upload_error_skip_password")).toBeEnabled();
   });
 });

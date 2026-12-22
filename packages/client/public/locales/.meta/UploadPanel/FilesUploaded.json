@@ -1,20 +1,20 @@
 {
-  "key_path": "FilesCount_other",
-  "content": "{{count}} files",
-  "content_en_sha1_hash": "63332dfdc87dcd2366f8d191024deeba7afac706",
-  "created_at": "2026-12-22T10:47:25.177Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "key_path": "FilesUploaded",
+  "content": "Uploaded: {{count}}",
+  "content_en_sha1_hash": "2e65da9fbaf88f041046ec314c0fff9186824c01",
+  "created_at": "2026-12-22T14:32:46.799Z",
+  "updated_at": "2026-12-22T14:34:25.834Z",
   "comment": {
-    "text": "Counter next to the title of an error group in the upload panel, used for any {{count}} other than 1; languages with several plural forms need a form that fits every number.",
+    "text": "Title of the summary in the upload panel after the upload has finished: how many files were uploaded. The number follows the colon; can be 0, 1 or more.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:49:24.530Z",
+    "updated_at": "2026-12-22T14:34:25.834Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 152,
-      "context": "fontSize=\"13px\"\n lineHeight=\"20px\"\n >\n {files.length === 1\n ? t(\"FilesCount_one\", { count: 1 })\n : t(\"FilesCount_other\", { count: files.length })}\n </Text>\n {isLong && !isPassword ? (\n <Link\n type={LinkType.action}\n color=\"accent\"",
+      "line_number": 89,
+      "context": "fontSize=\"14px\"\n lineHeight=\"20px\"\n fontWeight={600}\n >\n {isFinished\n ? t(\"FilesUploaded\", { count: uploadSummary.uploaded })\n : t(\"UploadedOfTotal\", {\n uploaded: uploadSummary.uploaded,\n total,\n })}\n </Text>",
       "module": "/packages/client"
     }
   ],

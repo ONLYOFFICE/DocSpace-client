@@ -1,26 +1,20 @@
 {
-  "key_path": "FilesNeedAttention_other",
-  "content": "{{count}} files need your attention",
-  "content_en_sha1_hash": "6bdf7b07f556fd18ececceb3b9827e33431ac419",
-  "created_at": "2026-12-22T10:47:25.197Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "key_path": "RetryAllCount",
+  "content": "Retry all ({{count}})",
+  "content_en_sha1_hash": "995cb76cd4e8ff53f660d6f39f7a765375b0a02e",
+  "created_at": "2026-12-22T14:32:46.848Z",
+  "updated_at": "2026-12-22T14:34:25.834Z",
   "comment": {
-    "text": "Heading above the error groups of the upload panel and text of the error toast, for any {{count}} other than 1: files failed and the user has to act. Needs a form that fits every number.",
+    "text": "Button at the bottom of the page that lists the failed files of one group in the upload panel. Verb, imperative: upload all of them again; {{count}} in brackets is the number of files. Short label.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:49:24.530Z",
+    "updated_at": "2026-12-22T14:34:25.834Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 239,
-      "context": "lineHeight=\"22px\"\n fontWeight={700}\n >\n {uploadErrorsCount === 1\n ? t(\"FilesNeedAttention_one\", { count: 1 })\n : t(\"FilesNeedAttention_other\", { count: uploadErrorsCount })}\n </Text>\n {uploadErrorGroups.map(({ group, files }) => (\n <ErrorGroup key={group} group={group} files={files} />\n ))}\n </div>",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/components/panels/UploadPanel/UploadErrorsToast.tsx",
-      "line_number": 54,
-      "context": "return (\n <div data-testid=\"upload_errors_toast\">\n <Text fontSize=\"12px\">\n {uploadErrorsCount === 1\n ? t(\"FilesNeedAttention_one\", { count: 1 })\n : t(\"FilesNeedAttention_other\", { count: uploadErrorsCount })}\n </Text>\n <Link\n type={LinkType.action}\n color=\"accent\"\n fontSize=\"12px\"",
+      "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupActions.ts",
+      "line_number": 59,
+      "context": "const getRetryLabel = () => {\n if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");\n };\n \n return {\n retry: isPassword",
       "module": "/packages/client"
     }
   ],

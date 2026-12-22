@@ -57,6 +57,17 @@ export type TPendingFinalize = {
   path: number[];
 };
 
+export type TUploadFailure = Pick<
+  TUploadFile,
+  | "action"
+  | "error"
+  | "isQuotaError"
+  | "errorShown"
+  | "percent"
+  | "inAction"
+  | "passwordTried"
+>;
+
 export type TUploadFile = {
   file: TUploadBrowserFile;
   uniqueId: string;
@@ -81,7 +92,10 @@ export type TUploadFile = {
   needPassword?: boolean;
   passwordTried?: boolean;
   passwordInputVisible?: boolean;
+  passwordDraft?: string;
   retryGroup?: TUploadErrorGroup;
+  failure?: TUploadFailure;
+  attempt?: number;
   convertProgress?: number;
   path?: number[];
   pendingFinalize?: TPendingFinalize | null;

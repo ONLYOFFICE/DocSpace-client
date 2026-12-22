@@ -1,20 +1,20 @@
 {
-  "key_path": "FilesUploaded_other",
-  "content": "{{count}} files uploaded",
-  "content_en_sha1_hash": "912a7a5e1acfba0a6e0c7a420baa069f4d59c9c4",
-  "created_at": "2026-12-22T10:47:25.254Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "key_path": "FilesNotUploaded",
+  "content": "Not uploaded: {{count}}",
+  "content_en_sha1_hash": "0a2d2c8ed69f10f591a242772df0915a96f8b2c6",
+  "created_at": "2026-12-22T14:32:46.793Z",
+  "updated_at": "2026-12-22T14:34:25.834Z",
   "comment": {
-    "text": "Title of the summary in the upload panel after the upload ended: how many files were uploaded, for any {{count}} other than 1. Needs a form that fits every number.",
+    "text": "Second line of the summary in the upload panel after the upload has finished: how many files failed. The number follows the colon; it stands under the line with the number of uploaded files.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:49:24.530Z",
+    "updated_at": "2026-12-22T14:34:25.834Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 90,
-      "context": "fontWeight={600}\n >\n {isFinished\n ? uploadSummary.uploaded === 1\n ? t(\"FilesUploaded_one\", { count: 1 })\n : t(\"FilesUploaded_other\", { count: uploadSummary.uploaded })\n : t(\"UploadedOfTotal\", {\n uploaded: uploadSummary.uploaded,\n total,\n })}\n </Text>",
+      "line_number": 74,
+      "context": "inProgress > 0 ? t(\"FilesInProgress\", { count: inProgress }) : \"\",\n waiting > 0 ? t(\"FilesWaiting\", { count: waiting }) : \"\",\n ].filter(Boolean);\n const details = isFinished\n ? notUploaded > 0\n ? t(\"FilesNotUploaded\", { count: notUploaded })\n : \"\"\n : progress.join(\" \\u00b7 \");\n \n return (\n <section className={styles.summary} data-testid=\"upload_summary\">",
       "module": "/packages/client"
     }
   ],

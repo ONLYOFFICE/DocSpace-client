@@ -137,6 +137,16 @@ it is done. An error while the list is open SHALL leave the list in place, with 
 - **WHEN** a file fails while the user looks at the list
 - **THEN** the list stays, a Back button appears and one toast counts the files that need attention
 
+#### Scenario: Upload cancelled during a retry
+
+- **WHEN** the user cancels the upload while failed files are being retried
+- **THEN** the retry stops and those files return to their groups with the errors they had before it
+
+#### Scenario: Password being checked
+
+- **WHEN** the user sends the password of a protected file
+- **THEN** the summary and the header stay as they are, and only a right password adds the file to the uploaded ones
+
 #### Scenario: Last error skipped
 
 - **WHEN** the user skips or successfully retries the last failed files

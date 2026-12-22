@@ -49,9 +49,7 @@ const UploadErrorsToast = observer(
     return (
       <div data-testid="upload_errors_toast">
         <Text fontSize="12px">
-          {uploadErrorsCount === 1
-            ? t("FilesNeedAttention_one", { count: 1 })
-            : t("FilesNeedAttention_other", { count: uploadErrorsCount })}
+          {t("FilesNeedAttention", { count: uploadErrorsCount })}
         </Text>
         <Link
           type={LinkType.action}

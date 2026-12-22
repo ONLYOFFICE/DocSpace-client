@@ -84,6 +84,34 @@ export const getUploadErrorGroup = (
   return file.retryGroup ?? null;
 };
 
+export const isConversionFailure = (file: TUploadFile) =>
+  file.action === "convert" || file.action === "converted";
+
+export const rememberFailure = (file: TUploadFile) => {
+  if (!file.error) return;
+
+  file.failure = {
+    action: isConversionFailure(file) ? "convert" : "upload",
+    error: file.error,
+    isQuotaError: file.isQuotaError,
+    errorShown: file.errorShown,
+    percent: file.percent,
+    inAction: file.inAction,
+    passwordTried: file.passwordTried,
+  };
+};
+
+export const restoreFailure = (file: TUploadFile): TUploadFile => {
+  const { failure } = file;
+  const isStoppedRetry =
+    failure &&
+    !file.error &&
+    !file.inConversion &&
+    file.action === failure.action;
+
+  return isStoppedRetry ? { ...file, ...failure } : file;
+};
+
 export const splitUploadHistory = (
   history: TUploadFile[],
 ): TUploadHistorySplit => {
@@ -113,6 +141,8 @@ export const splitUploadHistory = (
       if (!file.fileId) split.notUploaded += 1;
       return;
     }
+
+    if (group === "password") return;
 
     split.total += 1;
     if (isDone(file)) split.uploaded += 1;

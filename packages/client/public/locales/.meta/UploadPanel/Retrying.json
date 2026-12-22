@@ -1,20 +1,20 @@
 {
-  "key_path": "FilesNotUploaded_one",
-  "content": "{{count}} file not uploaded",
-  "content_en_sha1_hash": "dede8f46f761f04e28b8c33733bd0ba468c907aa",
-  "created_at": "2026-12-22T10:47:25.219Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "key_path": "Retrying",
+  "content": "Retrying",
+  "content_en_sha1_hash": "fabe33d8df71778e413a5b2f3b1605aafd78a7ce",
+  "created_at": "2026-12-22T14:32:46.855Z",
+  "updated_at": "2026-12-22T14:34:25.834Z",
   "comment": {
-    "text": "Secondary line in the summary of the upload panel after the upload ended, used when one file was not uploaded.",
+    "text": "Label of the disabled retry button of an error group in the upload panel while its files are being uploaded again. Describes an action in progress, not a command. Short label of a small button.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:49:24.530Z",
+    "updated_at": "2026-12-22T14:34:25.834Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 72,
-      "context": "waiting > 0 ? t(\"FilesWaiting\", { count: waiting }) : \"\",\n ].filter(Boolean);\n const details = isFinished\n ? notUploaded > 0\n ? notUploaded === 1\n ? t(\"FilesNotUploaded_one\", { count: 1 })\n : t(\"FilesNotUploaded_other\", { count: notUploaded })\n : \"\"\n : progress.join(\" \\u00b7 \");\n \n return (",
+      "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupActions.ts",
+      "line_number": 55,
+      "context": "const failedCount = files.filter((file) => file.error).length;\n const isRetrying = !isPassword && failedCount < files.length;\n const isSingle = files.length === 1;\n \n const getRetryLabel = () => {\n if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");",
       "module": "/packages/client"
     }
   ],

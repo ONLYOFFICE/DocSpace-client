@@ -1,20 +1,20 @@
 {
-  "key_path": "RetryFiles_one",
-  "content": "Retry {{count}} file",
-  "content_en_sha1_hash": "9f771342dbfa4296eff61b6048a00069cfde2677",
-  "created_at": "2026-12-22T10:47:25.314Z",
-  "updated_at": "2026-12-22T10:49:24.530Z",
+  "key_path": "RetryAll",
+  "content": "Retry all",
+  "content_en_sha1_hash": "b6345a4d469e7b24d8cc4390342c3cee0485fa57",
+  "created_at": "2026-12-22T14:32:46.842Z",
+  "updated_at": "2026-12-22T14:34:25.834Z",
   "comment": {
-    "text": "Button of an error group in the upload panel that uploads its one failed file again. Verb, imperative; short.",
+    "text": "Button on an error group in the upload panel, next to the link that skips all files. Verb, imperative: upload all failed files of the group again. Short label of a small button.",
     "is_auto": true,
-    "updated_at": "2026-12-22T10:49:24.530Z",
+    "updated_at": "2026-12-22T14:34:25.834Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/components/panels/UploadPanel/ErrorGroups.tsx",
-      "line_number": 199,
-      "context": "{isPassword ? null : (\n <Button\n size={ButtonSize.small}\n label={\n failedCount === 1\n ? t(\"RetryFiles_one\", { count: 1 })\n : t(\"RetryFiles_other\", { count: failedCount })\n }\n testId={`upload_error_retry_${group}`}\n onClick={() => retryUploadErrors(t, group)}\n />",
+      "file_path": "/packages/client/src/components/panels/UploadPanel/useErrorGroupActions.ts",
+      "line_number": 60,
+      "context": "if (isRetrying) return t(\"Retrying\");\n if (isSingle) return t(\"Common:ArbiterRetry\");\n \n return withCount\n ? t(\"RetryAllCount\", { count: files.length })\n : t(\"RetryAll\");\n };\n \n return {\n retry: isPassword\n ? null",
       "module": "/packages/client"
     }
   ],

@@ -66,7 +66,12 @@ import type { TConflictResolveDialogData } from "SRC_DIR/components/dialogs/Conf
 import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
-import { getUploadErrorGroup } from "./errorGroups.helpers";
+import {
+  getUploadErrorGroup,
+  isConversionFailure,
+  rememberFailure,
+  restoreFailure,
+} from "./errorGroups.helpers";
 import type { TUploadErrorGroup } from "./errorGroups.helpers";
 import {
   finishUploadIfSettled,
@@ -91,7 +96,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
     currentUploadNumber: 0,
   };
 
-  const newHistory = self.uploadedFilesHistory.filter(
+  const newHistory = self.uploadedFilesHistory.map(restoreFailure).filter(
     (el) =>
       el.action === "uploaded" ||
       el.action === "converted" ||
@@ -111,7 +116,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
   };
 
   self.files = self.files.map((file) =>
-    shouldCancelFile(file) ? { ...file, cancel: true } : file,
+    shouldCancelFile(file) ? { ...restoreFailure(file), cancel: true } : file,
   );
 
   self.setUploadData(newUploadData);
@@ -675,8 +680,16 @@ function sendRetriedFiles(
   self.parallelUploading(filesToSend, t);
 }
 
-const isConversionFailure = (file: TUploadFile) =>
-  file.action === "convert" || file.action === "converted";
+const resetFailedFile = (file: TUploadFile) => {
+  rememberFailure(file);
+  file.action = "upload";
+  file.error = "";
+  file.isQuotaError = false;
+  file.inAction = false;
+  file.cancel = false;
+  file.percent = 0;
+  file.attempt = (file.attempt ?? 0) + 1;
+};
 
 export async function retryUploadFilesImpl(
   self: UploadDataStore,
@@ -707,24 +720,15 @@ export async function retryUploadFilesImpl(
     return;
   }
 
-  retryFile.action = "upload";
-  retryFile.error = "";
-  retryFile.isQuotaError = false;
-  retryFile.inAction = false;
-  retryFile.percent = 0;
-
-  retryFileUploaded.action = "upload";
-  retryFileUploaded.error = "";
-  retryFileUploaded.isQuotaError = false;
-  retryFileUploaded.inAction = false;
+  resetFailedFile(retryFile);
+  resetFailedFile(retryFileUploaded);
   retryFileUploaded.errorShown = false;
-  retryFileUploaded.percent = 0;
 
   if (self.uploaded) {
     const newUploadData = {
       filesSize: self.convertFilesSize,
       uploadedFiles: self.uploadedFiles,
-      percent: self.percent,
+      percent: self.getFilesPercent(),
       uploaded: false,
     };
 
@@ -734,6 +738,7 @@ export async function retryUploadFilesImpl(
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      canceled: false,
       showPanel: self.setUploadPanelVisible,
     };
 
@@ -855,22 +860,12 @@ async function retryFilesTogether(
   const retryFiles = self.files.filter((f) => resetIds.has(f.uniqueId));
 
   runInAction(() => {
-    retryFiles.forEach((f) => {
-      f.action = "upload";
-      f.error = "";
-      f.isQuotaError = false;
-      f.inAction = false;
-      f.percent = 0;
-    });
+    retryFiles.forEach(resetFailedFile);
     self.uploadedFilesHistory.forEach((f) => {
       if (!resetIds.has(f.uniqueId)) return;
 
-      f.action = "upload";
-      f.error = "";
-      f.isQuotaError = false;
-      f.inAction = false;
+      resetFailedFile(f);
       f.errorShown = false;
-      f.percent = 0;
     });
   });
 
@@ -878,7 +873,7 @@ async function retryFilesTogether(
     const newUploadData = {
       filesSize: self.convertFilesSize,
       uploadedFiles: self.uploadedFiles,
-      percent: self.percent,
+      percent: self.getFilesPercent(),
       uploaded: false,
     };
     self.setUploadData(newUploadData);
@@ -887,6 +882,7 @@ async function retryFilesTogether(
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      canceled: false,
       showPanel: self.setUploadPanelVisible,
     });
   }

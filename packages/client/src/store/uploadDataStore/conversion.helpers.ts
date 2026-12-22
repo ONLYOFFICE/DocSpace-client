@@ -45,6 +45,7 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import { getConversationProgress, removeDuplicate } from "./helpers";
 import type { TConversionProgress, TUploadFile } from "./helpers";
+import { rememberFailure } from "./errorGroups.helpers";
 import type {
   default as UploadDataStore,
   TConversionFile,
@@ -378,6 +379,7 @@ export function convertFileImpl(
     alert: false,
   });
 
+  rememberFailure(self.uploadedFilesHistory[fileHistoryIndex]);
   self.uploadedFilesHistory[fileHistoryIndex].action = "convert";
   self.uploadedFilesHistory[fileHistoryIndex].error = null;
   self.uploadedFilesHistory[fileHistoryIndex].errorShown = false;
@@ -403,9 +405,9 @@ export function submitUploadPasswordImpl(
   if (index === -1) return;
 
   const file = self.uploadedFilesHistory[index];
-  file.passwordTried = true;
 
   self.convertFile({ ...file, action: "convert", password, index }, t);
+  file.passwordTried = true;
 }
 
 export async function startConversionImpl(
@@ -446,8 +448,14 @@ export async function startConversionImpl(
     if (historyFile) runInAction(() => (historyFile.inConversion = true));
 
     const numberFiles = self.files.filter((f) => f.needConvert).length;
+    const isCleared = () =>
+      ![...self.files, ...self.uploadedFilesHistory].some(
+        (f) => f.fileId === fileId,
+      );
 
     const res = convertFile(fileId, format, itemPassword).catch(() => {
+      if (isCleared()) return null;
+
       const error = t("Common:FailedToConvert");
 
       runInAction(() => {
@@ -479,6 +487,8 @@ export async function startConversionImpl(
 
     const data = await res;
 
+    if (isCleared()) return;
+
     if (data && data[0]) {
       let progress: number | undefined = data[0].progress;
       let fileInfo: TFile | "password" | null | undefined = null;
@@ -507,6 +517,8 @@ export async function startConversionImpl(
 
           break;
         }
+
+        if (isCleared()) return;
 
         runInAction(() => {
           const currentFile = self.files.find((f) => f.fileId === fileId);
@@ -563,6 +575,8 @@ export async function startConversionImpl(
 
         self.setConversionPercent(percent, false);
       }
+
+      if (isCleared()) return;
 
       if (progress === 100) {
         if (!error) error = data[0].error;

@@ -47,6 +47,7 @@ import type { TUploadErrorGroupFiles } from "SRC_DIR/store/uploadDataStore/error
 import { useStores } from "SRC_DIR/store/useStore";
 
 import ErrorFileRow from "./ErrorFileRow";
+import { useErrorGroupActions } from "./useErrorGroupActions";
 import { useErrorGroupTexts } from "./useErrorGroupTexts";
 import styles from "./UploadPanel.module.scss";
 
@@ -55,22 +56,22 @@ const VISIBLE_FILES_COUNT = 3;
 const Summary = observer(() => {
   const { t } = useTranslation(["UploadPanel", "Common"]);
   const { uploadDataStore } = useStores();
-  const { uploadSummary, uploaded, converted, setUploadPanelView } =
-    uploadDataStore;
+  const {
+    uploadSummary,
+    isUploadFinished: isFinished,
+    setUploadPanelView,
+  } = uploadDataStore;
   const { total, percent, inProgress, waiting, notUploaded } = uploadSummary;
 
   if (total === 0) return null;
 
-  const isFinished = uploaded && converted;
   const progress = [
     inProgress > 0 ? t("FilesInProgress", { count: inProgress }) : "",
     waiting > 0 ? t("FilesWaiting", { count: waiting }) : "",
   ].filter(Boolean);
   const details = isFinished
     ? notUploaded > 0
-      ? notUploaded === 1
-        ? t("FilesNotUploaded_one", { count: 1 })
-        : t("FilesNotUploaded_other", { count: notUploaded })
+      ? t("FilesNotUploaded", { count: notUploaded })
       : ""
     : progress.join(" \u00b7 ");
 
@@ -85,9 +86,7 @@ const Summary = observer(() => {
           fontWeight={600}
         >
           {isFinished
-            ? uploadSummary.uploaded === 1
-              ? t("FilesUploaded_one", { count: 1 })
-              : t("FilesUploaded_other", { count: uploadSummary.uploaded })
+            ? t("FilesUploaded", { count: uploadSummary.uploaded })
             : t("UploadedOfTotal", {
                 uploaded: uploadSummary.uploaded,
                 total,
@@ -126,11 +125,10 @@ const Summary = observer(() => {
 const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
   const { t } = useTranslation(["UploadPanel", "Common"]);
   const { uploadDataStore } = useStores();
-  const { setUploadPanelView, retryUploadErrors, skipUploadErrors } =
-    uploadDataStore;
+  const { setUploadPanelView } = uploadDataStore;
   const { title, description } = useErrorGroupTexts(group);
+  const { retry, skip } = useErrorGroupActions({ group, files });
 
-  const failedCount = files.filter((file) => file.error).length;
   const isLong = files.length > VISIBLE_FILES_COUNT;
   const isPassword = group === "password";
   const visibleFiles =
@@ -155,9 +153,7 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
           fontSize="13px"
           lineHeight="20px"
         >
-          {files.length === 1
-            ? t("FilesCount_one", { count: 1 })
-            : t("FilesCount_other", { count: files.length })}
+          {t("FilesCount", { count: files.length })}
         </Text>
         {isLong && !isPassword ? (
           <Link
@@ -198,32 +194,33 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
         </Link>
       ) : null}
 
-      {failedCount > 0 ? (
-        <div className={styles.groupActions}>
-          {isPassword ? null : (
-            <Button
-              size={ButtonSize.small}
-              label={
-                failedCount === 1
-                  ? t("RetryFiles_one", { count: 1 })
-                  : t("RetryFiles_other", { count: failedCount })
-              }
-              testId={`upload_error_retry_${group}`}
-              onClick={() => retryUploadErrors(t, group)}
-            />
-          )}
+      <div className={styles.groupActions}>
+        {retry ? (
+          <Button
+            size={ButtonSize.small}
+            label={retry.label}
+            isDisabled={retry.isDisabled}
+            testId={`upload_error_retry_${group}`}
+            onClick={retry.onClick}
+          />
+        ) : null}
+        {skip ? (
           <Link
             type={LinkType.action}
             fontSize="13px"
             fontWeight={600}
-            className={styles.secondary}
+            className={
+              skip.isDisabled
+                ? `${styles.secondary} ${styles.disabled}`
+                : styles.secondary
+            }
             dataTestId={`upload_error_skip_${group}`}
-            onClick={() => skipUploadErrors(group)}
+            onClick={skip.isDisabled ? undefined : skip.onClick}
           >
-            {failedCount > 1 ? t("SkipAll") : t("Common:Skip")}
+            {skip.label}
           </Link>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </section>
   );
 });
@@ -244,9 +241,7 @@ const ErrorGroups = observer(() => {
           lineHeight="22px"
           fontWeight={700}
         >
-          {uploadErrorsCount === 1
-            ? t("FilesNeedAttention_one", { count: 1 })
-            : t("FilesNeedAttention_other", { count: uploadErrorsCount })}
+          {t("FilesNeedAttention", { count: uploadErrorsCount })}
         </Text>
         {uploadErrorGroups.map(({ group, files }) => (
           <ErrorGroup key={group} group={group} files={files} />

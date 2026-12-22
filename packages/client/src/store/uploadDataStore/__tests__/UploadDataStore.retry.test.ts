@@ -140,7 +140,7 @@ describe("UploadDataStore.retryUploadFiles", () => {
     expect(store.uploaded).toBe(false);
     expect(store.filesSize).toBe(555);
     expect(store.uploadedFiles).toBe(3);
-    expect(store.percent).toBe(40);
+    expect(store.percent).toBe(0);
 
     const progressMock = asMock(
       fakes.primaryProgressDataStore.setPrimaryProgressBarData,
@@ -148,9 +148,10 @@ describe("UploadDataStore.retryUploadFiles", () => {
     expect(progressMock).toHaveBeenCalledTimes(1);
     expect(progressMock).toHaveBeenCalledWith({
       completed: false,
-      percent: 40,
+      percent: 0,
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      canceled: false,
       showPanel: store.setUploadPanelVisible,
     });
 
@@ -319,7 +320,7 @@ describe("UploadDataStore.retryUploadFiles", () => {
       cancel: false,
       action: "uploaded",
       fileId: 777,
-      error: "",
+      error: null,
     });
     expect(
       store.uploadedFilesHistory.find((h) => h.uniqueId === "f1"),
@@ -541,9 +542,10 @@ describe("UploadDataStore.retryQuotaFailedFiles", () => {
     expect(progressMock).toHaveBeenCalledTimes(1);
     expect(progressMock).toHaveBeenCalledWith({
       completed: false,
-      percent: 55,
+      percent: expect.closeTo(100 / 3),
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      canceled: false,
       showPanel: store.setUploadPanelVisible,
     });
 

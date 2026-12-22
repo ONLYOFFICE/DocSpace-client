@@ -60,6 +60,11 @@
   color: var(--upload-panel-secondary-color);
 }
 
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .groups {
   display: flex;
   flex-direction: column;

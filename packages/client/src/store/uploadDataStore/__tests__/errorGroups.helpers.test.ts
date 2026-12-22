@@ -123,6 +123,29 @@ describe("getUploadSummary", () => {
     });
   });
 
+  it("does not change while a password is checked", () => {
+    const uploaded = makeUploadFile({ uniqueId: "a", action: "uploaded" });
+    const needPassword = {
+      uniqueId: "p",
+      fileId: 7,
+      action: "convert",
+      needPassword: true,
+    } as const;
+    const getSummary = (file: Parameters<typeof makeUploadFile>[0]) =>
+      getUploadSummary(
+        splitUploadHistory([uploaded, makeUploadFile({ ...needPassword, ...file })]),
+        [],
+      );
+
+    expect(getSummary({ error: null, inConversion: true })).toEqual(
+      getSummary({ error: "password" }),
+    );
+    expect(getSummary({ action: "converted", error: "" })).toMatchObject({
+      total: 2,
+      uploaded: 2,
+    });
+  });
+
   it("counts a retried file as in progress", () => {
     const retried = { uniqueId: "r", error: "", inAction: true } as const;
     const history = [

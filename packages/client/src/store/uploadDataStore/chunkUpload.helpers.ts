@@ -756,6 +756,10 @@ export async function startSessionFuncImpl(
 
   item.pendingFinalize = null;
 
+  const { attempt } = item;
+  const isRetriedAgain = () =>
+    self.files[indexOfRow(self, item.uniqueId)]?.attempt !== attempt;
+
   const fileSize = fileToUpload.size;
   const chunks = fileSize === 0 ? 1 : Math.ceil(fileSize / chunkUploadSize);
 
@@ -797,7 +801,7 @@ export async function startSessionFuncImpl(
     })
     .then(({ sessionId, folderId, requestsDataArray, path, operationId }) => {
       const currentIndex = indexOfRow(self, item.uniqueId);
-      if (currentIndex === -1) return;
+      if (currentIndex === -1 || isRetriedAgain()) return;
       const fileIndex = self.uploadedFilesHistory.findIndex(
         (f) => f.uniqueId === item.uniqueId,
       );
@@ -819,7 +823,9 @@ export async function startSessionFuncImpl(
       );
     })
     .catch((error: unknown) =>
-      failUploadSession(self, item.uniqueId, error, t, createNewIfExist),
+      isRetriedAgain()
+        ? undefined
+        : failUploadSession(self, item.uniqueId, error, t, createNewIfExist),
     )
     .finally(() => settleUploadQueue(self, t));
 }
@@ -1145,6 +1151,8 @@ function restoreRowCancelledLate(
     if (!queued) return;
     queued.cancel = false;
     queued.action = "uploaded";
+    queued.error = null;
+    queued.isQuotaError = false;
     queued.percent = 100;
     queued.fileId = result.fileId as number;
     queued.fileInfo = result.file ?? null;
@@ -1155,6 +1163,8 @@ function restoreRowCancelledLate(
       Object.assign(history, {
         cancel: false,
         action: "uploaded",
+        error: null,
+        isQuotaError: false,
         percent: 100,
         fileId: queued.fileId,
         fileInfo: queued.fileInfo,

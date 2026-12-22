@@ -52,6 +52,7 @@ import styles from "./UploadPanel.module.scss";
 import FileList from "./FileList";
 import ErrorGroups from "./ErrorGroups";
 import ErrorGroupFiles from "./ErrorGroupFiles";
+import ErrorGroupFooter from "./ErrorGroupFooter";
 import UploadErrorsToast from "./UploadErrorsToast";
 import withLoader from "../../../HOCs/withLoader";
 
@@ -128,8 +129,7 @@ class UploadPanelComponent extends React.Component {
   getTitle = () => {
     const {
       t,
-      uploaded,
-      converted,
+      isUploadFinished,
       uploadErrorsCount,
       uploadPanelView,
       isUploadingAndConversion,
@@ -145,7 +145,7 @@ class UploadPanelComponent extends React.Component {
           : t("Uploads");
       }
 
-      if (uploaded && converted) return t("Uploaded");
+      if (isUploadFinished) return t("Uploaded");
     }
 
     if (isUploading) return t("Common:Uploading");
@@ -191,12 +191,12 @@ class UploadPanelComponent extends React.Component {
   };
 
   getHeaderContent = () => {
-    const { hideHeaderButton, uploadPercent, uploaded, converted } = this.props;
-    const allProcessesFinished = uploaded && converted;
+    const { hideHeaderButton, uploadPercent, uploaded, isUploadFinished } =
+      this.props;
 
     if (hideHeaderButton || this.getCurrentGroup()) return {};
 
-    if (allProcessesFinished) {
+    if (isUploadFinished) {
       return {
         headerIcons: [
           {
@@ -228,9 +228,11 @@ class UploadPanelComponent extends React.Component {
       this.props;
 
     const visible = uploadPanelVisible;
+    const currentGroup =
+      uploadErrorsCount > 0 ? this.getCurrentGroup() : undefined;
     const isBackButton =
       uploadErrorsCount > 0 &&
-      (uploadPanelView === "list" || !!this.getCurrentGroup());
+      (uploadPanelView === "list" || !!currentGroup);
 
     return (
       <ModalDialog
@@ -245,6 +247,11 @@ class UploadPanelComponent extends React.Component {
         <ModalDialog.Body>
           <div className={styles.uploadBody}>{this.renderBody()}</div>
         </ModalDialog.Body>
+        {currentGroup ? (
+          <ModalDialog.Footer>
+            <ErrorGroupFooter {...currentGroup} />
+          </ModalDialog.Footer>
+        ) : null}
       </ModalDialog>
     );
   }
@@ -257,7 +264,7 @@ const UploadPanel = withTranslation(["UploadPanel", "Files", "Common"])(
 export default inject(({ settingsStore, uploadDataStore }) => {
   const {
     uploaded,
-    converted,
+    isUploadFinished,
     clearUploadData,
     cancelUpload,
     cancelConversion,
@@ -289,12 +296,12 @@ export default inject(({ settingsStore, uploadDataStore }) => {
   );
   const hideHeaderButton =
     filesWithConvert.length > 0 &&
-    filesWithConvert.every((file) => file.inConversion);
+    filesWithConvert.every((file) => file.inConversion && !file.needPassword);
 
   return {
     uploadPanelVisible,
     uploaded,
-    converted,
+    isUploadFinished,
 
     setUploadPanelVisible,
     clearUploadData,

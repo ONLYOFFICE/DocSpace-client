@@ -446,6 +446,20 @@ class UploadDataStore {
     return getUploadSummary(this.uploadHistorySplit, this.files);
   }
 
+  get isUploadFinished() {
+    const { total, uploaded } = this.uploadHistorySplit;
+
+    return this.uploaded && (this.converted || uploaded === total);
+  }
+
+  setPasswordDraft = (uniqueId: string, password: string) => {
+    const file = this.uploadedFilesHistory.find((f) => f.uniqueId === uniqueId);
+    if (!file) return;
+
+    file.passwordDraft = password;
+    file.passwordTried = false;
+  };
+
   setPasswordInputVisible = (uniqueId: string, visible: boolean) => {
     const file = this.uploadedFilesHistory.find((f) => f.uniqueId === uniqueId);
 

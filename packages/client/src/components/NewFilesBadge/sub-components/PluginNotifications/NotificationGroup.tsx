@@ -101,7 +101,7 @@ export const NotificationGroup = ({
     data-testid="plugin_notifications_group"
   >
     <Text
-      className={classNames("date-item", styles.groupLabel)}
+      className="date-item"
       fontSize="14px"
       lineHeight="16px"
       fontWeight={600}

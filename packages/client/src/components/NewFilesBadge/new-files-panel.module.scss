@@ -64,6 +64,7 @@
   :global(.date-item) {
     margin-bottom: 0;
     margin-top: 8px;
+    color: var(--new-files-panel-file-item-file-exst-color);
   }
 
   :global(.room-items-container) {

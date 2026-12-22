@@ -860,6 +860,18 @@ export const recoveryKeyHandlers = (
   };
   /** RecoveryKeyManager.FormerIdOf (../server at 45b6664005): the key replaced last, with or without wraps. */
   const lastFormerId = () => formerKeys[formerKeys.length - 1]?.id;
+  /** RecoveryKeyManager.FormerSendersOf and SenderTextOf (../server at ed58f1667d): bytes 1 to 15 of the id of every former key, in base64. */
+  const formerSenders = () =>
+    formerKeys.map(({ id }) =>
+      btoa(
+        id
+          .replace(/-/g, "")
+          .match(/../g)!
+          .slice(1)
+          .map((byte) => String.fromCharCode(Number.parseInt(byte, 16)))
+          .join(""),
+      ),
+    );
   // RecoveryKeyMapper.MapKeyAsync (../server at 734a416413): the first for anybody, the second for a recovery administrator.
   const formerKeysOfAnswer = () =>
     formerKeys.length > 0
@@ -1518,10 +1530,12 @@ export const recoveryKeyHandlers = (
 
     /**
      * Mirrors PrivacyRoomController.GetFormerRecoveryKeyUsers (HttpGet
-     * "recoveryKey/former/users", GetFormerRecoveryKeyUsersRequestDto,
-     * ../server at 734a416413): `count` from 1 to 100 and `afterUserId` an id,
-     * else 400 from the model validation; 403 on SaaS and for a caller who is
-     * no recovery administrator; then 501, the logic is not there yet.
+     * "recoveryKey/former/users", GetFormerRecoveryKeyUsersRequestDto) ->
+     * RecoveryKeyManager.GetFormerKeyUsersAsync (../server at ed58f1667d):
+     * `count` from 1 to 100 and `afterUserId` an id, else 400 from the model
+     * validation; then the checks of DemandRecoveryKeyAsync; otherwise the
+     * active users who hold entries that any former key issued, ascending by
+     * id, each with the number of the files.
      */
     http.get(`${url}/former/users`, ({ request }) => {
       const query = new URL(request.url).searchParams;
@@ -1531,8 +1545,17 @@ export const recoveryKeyHandlers = (
       if (!Number.isInteger(count) || count < 1 || count > 100 || (after !== null && !GUID.test(after))) {
         return errorResponse(400, "The value is out of range");
       }
-      if (opts.isSaas || !isRecoveryAdmin()) return errorResponse(403, "Access denied");
-      return errorResponse(501, "The operation is not available yet");
+      const refused = successionRefusal();
+      if (refused) return refused;
+      const held = new Map<string, number>();
+      roomsOfPort(port)
+        .flatMap((room) => room.issuedTo(formerSenders()))
+        .forEach((userId) => held.set(userId, (held.get(userId) ?? 0) + 1));
+      const users = Array.from(held.entries())
+        .map(([userId, files]) => ({ userId, files }))
+        .filter(({ userId }) => userId.toLowerCase() > (after ?? "").toLowerCase() && isActiveUser(userId))
+        .sort((a, b) => (a.userId.toLowerCase() < b.userId.toLowerCase() ? -1 : 1));
+      return okResponse({ users: users.slice(0, count), hasMore: users.length > count });
     }),
 
     /**

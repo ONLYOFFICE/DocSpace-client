@@ -94,6 +94,14 @@
   }
 }
 
+.issuedRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
 .roomTitle {
   display: flex;
   flex-direction: column;

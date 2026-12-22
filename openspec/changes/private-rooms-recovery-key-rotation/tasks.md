@@ -54,7 +54,7 @@ How the work is checked in this stage:
 ## 6. The end of a change and returned files
 
 - [x] 6.1 The deletion of the former entries by the owner, with the number of files left and the note about the check. Verify: a new test of the dialog, one case per scenario; locales. Red: the action for a recovery administrator who is not the owner
-- [ ] 6.2 The people whose returned files rest on a former key, with the recovery of each; no request while the settings name no former key. Verify: a new test of the section; locales
+- [x] 6.2 The people whose returned files rest on a former key, with the recovery of each; no request while the settings name no former key. Verify: a new test of the section; locales
 - [ ] 6.3 A recovery returns files issued with a former key, and says when files may rest on the former key. Verify: `UT recovery-key-restore.test.ts`, the test of `RestoreAccessDialog`; locales
 - [ ] 6.4 E2E: the deletion and the list in the spec of 5.6, `private-room-recovery-restore.spec.ts`. Verify: Docker; then ask for the push
 

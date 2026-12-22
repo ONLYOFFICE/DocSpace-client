@@ -368,6 +368,8 @@ export type RoomFileAccess = {
   roomId: number;
   /** The room as the recovery routes read it for `userId`, whose current key ids are `keyIds`. */
   recovery: (userId: string, keyIds: string[], recoveryKeyId: string) => RoomRecovery;
+  /** Who holds an entry of an encrypted file that one of `senders` issued, once for each such entry; nobody outside a private room. */
+  issuedTo: (senders: string[]) => string[];
   /** Stores a user's entry of one file in place of theirs; "not-found" for no encrypted file of the room. */
   storeForUser: (
     fileId: number,
@@ -1035,6 +1037,10 @@ export const encryptedFilesHandlers = (
     ({ ok: false, status, message }) as const;
 
   /** FileStorageService.SetEncryptionInfoAsync and GetOwnFileKeysAsync for one file of this room. */
+  /** Whether one of the senders issued the entry: RecoveryKeyManager.SenderTextStart and SenderTextLength (../server at ed58f1667d). */
+  const isIssuedBy = (key: EncryptedFileKey, senders: string[]) =>
+    senders.indexOf(String(key.privateKeyEnc).slice(52, 72)) !== -1;
+
   const access: RoomFileAccess = {
     roomId,
     recovery: (userId, keyIds, recoveryKeyId) => {
@@ -1061,6 +1067,12 @@ export const encryptedFilesHandlers = (
           })),
       };
     },
+    issuedTo: (senders) =>
+      isPrivate
+        ? Array.from(files.values())
+            .filter((f) => f.encrypted)
+            .flatMap((f) => f.fileKeys.filter((k) => isIssuedBy(k, senders)).map((k) => String(k.userId)))
+        : [],
     storeForUser: (fileId, key) => {
       const f = files.get(fileId);
       if (!f || !f.encrypted) return "not-found";

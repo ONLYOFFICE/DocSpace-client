@@ -3094,6 +3094,14 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
   const settings = () => recoveryHandle.current!.getSettingsRecoveryKey();
   const recipients = () => filesHandle.current!.getFile(751).fileKeys.map((k) => k.userId);
 
+  /** A value of the size and format of a version 3 wrap that names `maker`; an entry a recovery key issued has the id of the key there. */
+  const wrapOf = (maker: string) => {
+    const bytes = new Uint8Array(102);
+    bytes[4] = 3;
+    bytes.set(maker.replaceAll("-", "").match(/../g)!.map((byte) => Number.parseInt(byte, 16)), 38);
+    return btoa(String.fromCharCode(...Array.from(bytes)));
+  };
+
   beforeEach(async () => {
     formerId = (await call("POST", "", withPassword({ publicKey: FIRST }))).body.response!.id as string;
     recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
@@ -3246,13 +3254,6 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
   });
 
   describe("Entries for the current key of a room (RecoveryKeyManager.SetRoomWrapsAsync, ../server at 45b6664005)", () => {
-    /** A value of the size and format of a version 3 wrap that names `maker`. */
-    const wrapOf = (maker: string) => {
-      const bytes = new Uint8Array(102);
-      bytes[4] = 3;
-      bytes.set(maker.replaceAll("-", "").match(/../g)!.map((byte) => Number.parseInt(byte, 16)), 38);
-      return btoa(String.fromCharCode(...Array.from(bytes)));
-    };
     const put = (wraps: unknown, id: string | undefined = keyId) => call("PUT", `${ROOM_URL}/wraps`, { id, wraps });
     const statuses = async (wraps: unknown) =>
       ((await put(wraps)).body.response as unknown as Array<{ fileId: number; error?: { statusCode: number } }>).map(
@@ -3305,16 +3306,54 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
     });
   });
 
-  it("Calls whose logic the server has not yet (CustomHttpException 501)", async () => {
-    const calls: Array<[string, string, unknown?]> = [
-      ["GET", "/former/users"],
-    ];
-    for (const [method, path, body] of calls) {
+  describe("The people who hold entries issued with a former key are listed (RecoveryKeyManager.GetFormerKeyUsersAsync, ../server at ed58f1667d)", () => {
+    const issued = (userId: string, sender: string) => ({
+      userId,
+      publicKeyId: `key-${userId}`,
+      privateKeyEnc: wrapOf(sender),
+    });
+    const users = async (query = "") => (await call("GET", `/former/users${query}`)).body.response;
+
+    beforeEach(() => {
+      filesHandle.current!.setFiles([751, 752].map((id) => ({ id, title: `${id}.docx`, encrypted: true })));
+      filesHandle.current!.setFileKeys(751, [issued(ADMIN, formerId), issued(BOB, formerId), entryFor(formerId)]);
+      filesHandle.current!.setFileKeys(752, [issued(ADMIN, keyId), issued(BOB, formerId)]);
+    });
+
+    it("User with an issued entry", async () => {
       recoveryHandle.current!.setCaller(ADMIN);
-      expect((await call(method, path, body)).status).toBe(501);
+
+      expect(await users()).toEqual({
+        users: [
+          { userId: BOB, files: 2 },
+          { userId: ADMIN, files: 1 },
+        ],
+        hasMore: false,
+      });
+      expect(await users("?count=1")).toEqual({ users: [{ userId: BOB, files: 2 }], hasMore: true });
+      expect(await users(`?count=1&afterUserId=${BOB}`)).toEqual({
+        users: [{ userId: ADMIN, files: 1 }],
+        hasMore: false,
+      });
+    });
+
+    it("Entry replaced by the user", async () => {
+      filesHandle.current!.setFileKeys(751, [issued(ADMIN, ADMIN), entryFor(formerId)]);
+
+      expect(await users()).toEqual({ users: [{ userId: BOB, files: 1 }], hasMore: false });
+    });
+
+    it("Entries of the former key deleted", async () => {
+      await deleteFormer(formerId);
+
+      expect((await users())!.users).toHaveLength(2);
+    });
+
+    it("Anybody else", async () => {
+      expect((await call("GET", "/former/users?count=101")).status).toBe(400);
+      expect((await call("GET", "/former/users?afterUserId=one")).status).toBe(400);
       recoveryHandle.current!.setCaller(BOB);
-      expect((await call(method, path, body)).status).toBe(403);
-    }
-    expect((await call("GET", "/former/users?count=101")).status).toBe(400);
+      expect((await call("GET", "/former/users")).status).toBe(403);
+    });
   });
 });

@@ -52,6 +52,7 @@ import { OrganizationKeyChange } from "./OrganizationKeyChange";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 import { OrganizationKeyDisabled } from "./OrganizationKeyDisabled";
+import { OrganizationKeyIssued } from "./OrganizationKeyIssued";
 import { OrganizationKeyRooms } from "./OrganizationKeyRooms";
 import { OrganizationKeyStateDialog, type TKeyStateAction } from "./OrganizationKeyStateDialog";
 import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
@@ -174,6 +175,13 @@ const OrganizationKey = () => {
           key={activeRecoveryKey.id}
           onFormerKeyFiles={(read) => setLeft({ keyId: activeRecoveryKey.id, files: read })}
           onVerifiedOn={(verifiedOn) => setCheck({ keyId: activeRecoveryKey.id, verifiedOn })}
+        />
+      ) : null}
+      {activeRecoveryKey && canManage && recoveryKey?.formerKeys?.length ? (
+        <OrganizationKeyIssued
+          key={`issued-${activeRecoveryKey.id}`}
+          published={activeRecoveryKey}
+          isPhraseKnown={recoveryKey.formerKeys.some((former) => former.phraseMayBeKnown)}
         />
       ) : null}
       {panel ? (

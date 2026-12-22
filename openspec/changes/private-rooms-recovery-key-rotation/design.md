@@ -243,6 +243,9 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | RecoveryKeyCreatedOn | Created on {{date}} |
 | RecoveryKeyCompareOnNewDevice | On a new device, compare the fingerprint and the date with your administrator outside this site. |
 
+The list of the people names no key for a file, so `OrganizationKeyIssuedClosedText`
+stands for the whole list as soon as the words of one former key may be known.
+
 `OrganizationKeyReplaceRefused` is removed. Bad and not checked files use the texts of
 the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,
 `OrganizationKeyCheckWrapsAuthor`), rooms not finished `RestoreAccessRoomsLeft`.

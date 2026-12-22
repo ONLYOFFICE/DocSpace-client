@@ -50,8 +50,8 @@ import { CallerPasswordDialog } from "./OrganizationKeyCommon";
 
 export type TKeyStateAction = "disable" | "enable" | "delete";
 
-/** How long the server keeps the entries of a disabled key (RecoveryKeyManager.DeletionDelay). */
-const DELETION_DELAY = 7 * 24 * 60 * 60 * 1000;
+/** In seconds, for a server that does not name its own in the files settings. */
+const DEFAULT_DELETION_DELAY = 7 * 24 * 60 * 60;
 
 // Spec: private-rooms/key-management, "A recovery administrator disables the organization key"
 // Spec: private-rooms/key-management, "The portal owner enables or deletes a disabled key"
@@ -70,11 +70,13 @@ export const OrganizationKeyStateDialog = ({
   const { t, i18n } = useTranslation(["Common"]);
   const { filesSettingsStore } = useStores();
 
+  const deletionDelay = filesSettingsStore.recoveryKey?.deletionDelay ?? DEFAULT_DELETION_DELAY;
+
   const texts = {
     disable: {
       title: t("Common:OrganizationKeyDisable"),
       text: t("Common:OrganizationKeyDisableText", {
-        date: getCorrectDate(i18n.language, new Date(Date.now() + DELETION_DELAY).toISOString()),
+        date: getCorrectDate(i18n.language, new Date(Date.now() + deletionDelay * 1000).toISOString()),
       }),
     },
     enable: {

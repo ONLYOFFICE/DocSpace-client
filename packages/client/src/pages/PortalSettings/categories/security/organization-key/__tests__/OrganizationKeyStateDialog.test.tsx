@@ -137,11 +137,15 @@ describe("A recovery administrator disables the organization key", () => {
     expect(button("OrganizationKeyDisable")).toBeNull();
   });
 
-  it("The dialog names the date of the deletion", async () => {
-    renderTab(ACTIVE);
+  it.each([
+    ["not named", undefined, 7],
+    ["7 days", 7 * 24 * 60 * 60, 7],
+    ["30 days", 30 * 24 * 60 * 60, 30],
+  ])("Delay of the server: %s", async (_name, deletionDelay, days) => {
+    renderTab({ ...ACTIVE, recoveryKey: { ...ACTIVE.recoveryKey, deletionDelay } });
     await userEvent.click(screen.getByTestId("organization_key_disable"));
     expect(
-      screen.getByText(`Common:OrganizationKeyDisableText ${inDays(7).slice(0, 10)}`),
+      screen.getByText(`Common:OrganizationKeyDisableText ${inDays(days).slice(0, 10)}`),
     ).toBeInTheDocument();
   });
 

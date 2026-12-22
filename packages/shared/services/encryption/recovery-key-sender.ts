@@ -34,13 +34,7 @@
  */
 
 import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
-import type { TofuKeyEntry, TofuRecord, TofuStore } from "./tofu-store";
-
-const latestFirst = (pins: TofuKeyEntry[]) =>
-  pins
-    .slice()
-    .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
-    .map((pin) => pin.publicKey);
+import { sameKeyId, type TofuKeyEntry, type TofuRecord, type TofuStore } from "./tofu-store";
 
 export class OrganizationKeyNotTrustedError extends AuthenticationError {
   constructor() {
@@ -95,25 +89,34 @@ export function noteRecoveryKeyOfSettings(id: string | null) {
   settingsKeyId = id;
 }
 
+/**
+ * The key a wrap issued under this id may be opened with: the one the device
+ * pinned under that very id and the user confirmed. Null when the id is not
+ * one of a recovery key, so that the sender is a peer.
+ */
 // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
-export async function organizationKeysOf(
+export async function organizationKeyOf(
   store: TofuStore,
   senderId: string,
-): Promise<string[] | null> {
+): Promise<{ confirmed: string | null } | null> {
   const record = await store.readRecordOf(RECOVERY_KEY_PIN_NAME);
   if (record === undefined) throw new KeyCheckUnavailableError();
-  const sender = senderId.toLowerCase();
-  const known = [
-    record?.extras?.keyId,
-    trustStateKeyId(),
-    settingsKeyId,
-  ];
-  if (!known.some((id) => id?.toLowerCase() === sender)) return null;
-  const confirmedKeys = (pin: TofuRecord | null | undefined) =>
-    pin?.extras?.origin === "confirmed" && pin.extras.keyId?.toLowerCase() === sender
-      ? latestFirst(pin.keys)
-      : [];
-  const pinned = confirmedKeys(record);
-  if (pinned.length > 0 || !(await resolveOrganizationKey(senderId))) return pinned;
-  return confirmedKeys(await store.readRecordOf(RECOVERY_KEY_PIN_NAME));
+  const pinnedUnderId = (of: TofuRecord | null | undefined) =>
+    (of?.keys ?? [])
+      .filter((pin) => sameKeyId(pin.keyId, senderId))
+      .reduce<TofuKeyEntry | null>(
+        (latest, pin) => (latest && latest.lastSeenAt > pin.lastSeenAt ? latest : pin),
+        null,
+      );
+  const confirmedOf = (pin: TofuKeyEntry | null) =>
+    pin?.origin === "confirmed" ? pin.publicKey : null;
+  const pin = pinnedUnderId(record);
+  if (!pin && !sameKeyId(trustStateKeyId(), senderId) && !sameKeyId(settingsKeyId, senderId)) {
+    return null;
+  }
+  const confirmed = confirmedOf(pin);
+  if (confirmed || !(await resolveOrganizationKey(senderId))) return { confirmed };
+  return {
+    confirmed: confirmedOf(pinnedUnderId(await store.readRecordOf(RECOVERY_KEY_PIN_NAME))),
+  };
 }

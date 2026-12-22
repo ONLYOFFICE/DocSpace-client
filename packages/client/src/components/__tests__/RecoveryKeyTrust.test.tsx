@@ -656,7 +656,7 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     return view;
   };
   const origin = async () =>
-    (await getTofuStore(USER_ID).readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.origin;
+    (await getTofuStore(USER_ID).readKeys(RECOVERY_KEY_PIN_NAME))?.at(-1)?.origin;
   const dialogs = () =>
     screen.queryAllByRole("dialog", { name: "Common:RecoveryKeyIssuedFileTitle" });
   const pinned = async () =>

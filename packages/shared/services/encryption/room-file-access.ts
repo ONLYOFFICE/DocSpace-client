@@ -48,7 +48,7 @@ import {
 import {
   noteIssuedFile,
   OrganizationKeyNotTrustedError,
-  organizationKeysOf,
+  organizationKeyOf,
 } from "./recovery-key-sender";
 import {
   getKeyMismatchHandler,
@@ -151,26 +151,24 @@ export async function unwrapDekForCurrentUser(params: {
   const senderUserId = inspection.senderUserId;
   const tofu = getTofuStore(currentUserId);
 
-  const organizationKeys = await organizationKeysOf(tofu, senderUserId);
-  if (organizationKeys) {
-    for (const publicKey of organizationKeys) {
-      let dek: Uint8Array;
-      try {
-        dek = await unwrapDEK({
-          wrapped: myEntry.privateKeyEnc,
-          recipientPrivateKey: currentIdentity.privateKey,
-          recipientUserId: currentUserId,
-          expectedSenderPublicKey: decodeBase64(publicKey),
-          expectedSenderUserId: senderUserId,
-          fileId,
-        });
-      } catch {
-        continue;
-      }
-      noteIssuedFile(fileId);
-      return dek;
+  const organizationKey = await organizationKeyOf(tofu, senderUserId);
+  if (organizationKey) {
+    if (!organizationKey.confirmed) throw new OrganizationKeyNotTrustedError();
+    let dek: Uint8Array;
+    try {
+      dek = await unwrapDEK({
+        wrapped: myEntry.privateKeyEnc,
+        recipientPrivateKey: currentIdentity.privateKey,
+        recipientUserId: currentUserId,
+        expectedSenderPublicKey: decodeBase64(organizationKey.confirmed),
+        expectedSenderUserId: senderUserId,
+        fileId,
+      });
+    } catch {
+      throw new OrganizationKeyNotTrustedError();
     }
-    throw new OrganizationKeyNotTrustedError();
+    noteIssuedFile(fileId);
+    return dek;
   }
 
   // Spec: private-rooms/encryption-core, "Key mismatch on unwrap is refused unless a resolver accepts it"

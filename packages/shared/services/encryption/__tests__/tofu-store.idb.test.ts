@@ -327,4 +327,35 @@ describe("TofuStore extras of the recovery key pin in IndexedDB", () => {
     expect(record?.keys.map((k) => k.publicKey)).toEqual([KEY_A, KEY_B]);
     expect(await store.setExtras("nobody", { noticeShown: true })).toBe(false);
   });
+
+  it("Key confirmed after another: each key is stored with an id and an origin of its own", async () => {
+    await getTofuStore("me").checkKey(PEER, KEY_A, { keyId: "a", origin: "first-seen" });
+    await getTofuStore("me").acceptKey(PEER, KEY_B, { keyId: "b", origin: "confirmed" });
+    // A record seen for the first time lowers nothing; a confirmed one raises its key alone.
+    await getTofuStore("me").setExtras(PEER, {}, { publicKey: KEY_B, keyId: "B", origin: "first-seen" });
+
+    const marks = async () =>
+      (await new TofuStore("me").readKeys(PEER))?.map((k) => [k.keyId?.toLowerCase(), k.origin]);
+    expect(await marks()).toEqual([
+      ["a", "first-seen"],
+      ["b", "confirmed"],
+    ]);
+    await getTofuStore("me").setExtras(PEER, {}, { publicKey: KEY_A, keyId: "a", origin: "confirmed" });
+    expect(await marks()).toEqual([
+      ["a", "confirmed"],
+      ["b", "confirmed"],
+    ]);
+  });
+
+  it("Pins of several keys made before this change: the extras count for the key added last, once", async () => {
+    const store = getTofuStore("me");
+    await store.checkKey(PEER, KEY_A);
+    await store.setExtras(PEER, { keyId: "a", origin: "confirmed" });
+    await store.acceptKey(PEER, KEY_B);
+
+    expect((await store.readKeys(PEER))?.map((k) => [k.keyId, k.origin])).toEqual([
+      ["a", "confirmed"],
+      [undefined, undefined],
+    ]);
+  });
 });

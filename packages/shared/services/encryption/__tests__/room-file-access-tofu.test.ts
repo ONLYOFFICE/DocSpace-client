@@ -717,7 +717,7 @@ describe("A file key issued by the organization opens only with the pinned recov
   it("Pin confirmed by the resolver opens the file", async () => {
     await pinRecovery(recovery, RECOVERY_ID, "first-seen");
     unregisterResolver = registerOrganizationKeyResolver(async () => {
-      await getTofuStore(BOB_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      await getTofuStore(BOB_ID).acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(recovery), {
         keyId: RECOVERY_ID,
         origin: "confirmed",
       });
@@ -734,11 +734,11 @@ describe("A file key issued by the organization opens only with the pinned recov
 
     const decision = decideRecoveryKeyTrust(
       { id: RECOVERY_ID, publicKey: pubB64(recovery) },
-      { publicKey: pin.publicKey, keyId: stored?.extras?.keyId, lastSeenAt: pin.lastSeenAt },
+      { publicKey: pin.publicKey, keyId: pin.keyId, lastSeenAt: pin.lastSeenAt },
       null,
     );
 
-    expect(stored?.extras?.origin).toBe("first-seen");
+    expect(pin.origin).toBe("first-seen");
     expect(decision.outcome).toBe("trusted");
   });
 
@@ -793,6 +793,46 @@ describe("A file key issued by the organization opens only with the pinned recov
       origin: "confirmed",
     });
     expect(await open(fileKeys)).toEqual(dek);
+  });
+
+  it("Wrap that names another pinned key", async () => {
+    const successor = await generateIdentityKeyPair();
+    await pinRecovery(recovery);
+    await getTofuStore(BOB_ID).acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(successor));
+    await getTofuStore(BOB_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: NEW_RECOVERY_ID,
+      origin: "confirmed",
+    });
+
+    await expect(open(await issue(recovery, NEW_RECOVERY_ID))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+    await expect(open(await issue(successor, RECOVERY_ID))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+    // Each opens under its own id, the former one too.
+    expect(await open(await issue(recovery, RECOVERY_ID))).toEqual(dek);
+    expect(await open(await issue(successor, NEW_RECOVERY_ID))).toEqual(dek);
+  });
+
+  it("Pins of several keys made before this change", async () => {
+    const store = getTofuStore(BOB_ID);
+    const last = await generateIdentityKeyPair();
+    await store.checkKey(RECOVERY_KEY_PIN_NAME, pubB64(recovery));
+    await store.acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(last));
+    // The former key was seen again later: "last" is the key added last.
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 1000);
+    await store.checkKey(RECOVERY_KEY_PIN_NAME, pubB64(recovery));
+    vi.mocked(Date.now).mockRestore();
+    await store.setExtras(RECOVERY_KEY_PIN_NAME, {
+      keyId: NEW_RECOVERY_ID,
+      origin: "confirmed",
+    });
+
+    await expect(open(await issue(recovery, NEW_RECOVERY_ID))).rejects.toBeInstanceOf(
+      OrganizationKeyNotTrustedError,
+    );
+    expect(await open(await issue(last, NEW_RECOVERY_ID))).toEqual(dek);
   });
 
   it("Every reader", async () => {

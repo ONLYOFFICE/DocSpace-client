@@ -45,7 +45,9 @@ import {
   sealRecoveryKeyPin,
 } from "./recovery-key-pin";
 import { bindTrustStateKeyId, RECOVERY_KEY_PIN_NAME } from "./recovery-key-sender";
-import { getTofuStore, keysEqual, type TofuRecord } from "./tofu-store";
+import { getTofuStore, keysEqual, sameKeyId, type TofuRecord } from "./tofu-store";
+
+export { sameKeyId } from "./tofu-store";
 
 /** The name of the pin in the peer-pin store: no UUID, so never a user's id. */
 export {
@@ -89,10 +91,6 @@ export type TrustDecision = {
   /** A fresh record names another key than the pinned one of the settings: read the settings again, write nothing. */
   rereadSettings?: boolean;
 };
-
-/** Key ids are compared without regard to case. */
-export const sameKeyId = (a?: string | null, b?: string | null) =>
-  !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
 const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>
   pin !== null &&
@@ -267,7 +265,7 @@ export function trustIssuedRecoveryKey(
     const stored = await pinStore(owner).readRecordOf(RECOVERY_KEY_PIN_NAME);
     if (stored === undefined) return false;
     const pinned = (stored?.keys.length ?? 0) > 0;
-    if (pinned && stored?.extras?.origin === "confirmed" && sameKeyId(stored.extras.keyId, keyId)) {
+    if (stored?.keys.some((k) => k.origin === "confirmed" && sameKeyId(k.keyId, keyId))) {
       return true;
     }
     // Spec: encryption-core, "The dialog for an issued file accepts no changed recovery key"
@@ -275,7 +273,7 @@ export function trustIssuedRecoveryKey(
     if (state.outcome !== "trusted" || !key || !sameKeyId(key.id, keyId)) return false;
     if (sameKeyId(refusedKeyId, keyId) || !(await confirm(key))) return false;
     latest += 1;
-    if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) return false;
+    if (!(await pinKey(owner, key, "confirmed"))) return false;
     openedForChange = null;
     const decision = pinned ? state.decision : "none";
     const noticeShown = pinned ? state.noticeShown : true;
@@ -317,6 +315,9 @@ export function endRecoveryKeyTrust(): void {
 
 const pinStore = (owner: PinOwner) => getTofuStore(owner.userId);
 
+const pinKey = (owner: PinOwner, key: SeenRecoveryKey, origin: RecoveryKeyOrigin) =>
+  pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey, { keyId: key.id, origin });
+
 const devicePinOf = (record: TofuRecord | null | undefined): DevicePin => {
   if (record === undefined) return "unreadable";
   if (record === null) return null;
@@ -326,7 +327,7 @@ const devicePinOf = (record: TofuRecord | null | undefined): DevicePin => {
   }
   return {
     publicKey: latest.publicKey,
-    keyId: record.extras?.keyId,
+    keyId: latest.keyId,
     lastSeenAt: latest.lastSeenAt,
     recordWrittenAt: record.extras?.recordWrittenAt,
   };
@@ -348,43 +349,45 @@ async function remember(
   decision: RecoveryKeyDecision,
   noticeShown: boolean,
   options: {
-    /** Without it, the origin the device remembers. */
+    /** Without it, the origin the device remembers for this key. */
     origin?: RecoveryKeyOrigin;
     /** The record already says all this: only the device is told. */
     taken?: RecoveryKeyPin;
   } = {},
 ): Promise<boolean> {
   const tofu = pinStore(owner);
-  const known = (await tofu.readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras;
+  const known = await tofu.readRecordOf(RECOVERY_KEY_PIN_NAME);
+  const pin = known?.keys.find(
+    (k) => keysEqual(k.publicKey, key.publicKey) && sameKeyId(k.keyId, key.id),
+  );
   // A record seen for the first time never lowers a confirmed pin of the same key.
-  const confirmedHere = known?.origin === "confirmed" && sameKeyId(known.keyId, key.id);
-  const origin = options.taken
-    ? confirmedHere
+  const origin =
+    pin?.origin === "confirmed"
       ? "confirmed"
-      : options.taken.origin
-    : (options.origin ?? known?.origin ?? "first-seen");
-  const lastWrittenAt = known?.recordWrittenAt ?? 0;
+      : (options.taken?.origin ?? options.origin ?? pin?.origin ?? "first-seen");
+  const marked = { publicKey: key.publicKey, keyId: key.id, origin };
+  const lastWrittenAt = known?.extras?.recordWrittenAt ?? 0;
   // A stored record is announced to every page of the user, this one too:
   // writing an unchanged one would have them answer each other.
   // Spec: private-rooms/encryption-core, "A record stored elsewhere is read again"
   if (options.taken) {
-    return tofu.setExtras(RECOVERY_KEY_PIN_NAME, {
-      keyId: key.id,
-      decision,
-      noticeShown,
-      origin,
-      recordWrittenAt: Math.max(options.taken.writtenAt, lastWrittenAt),
-    });
+    return tofu.setExtras(
+      RECOVERY_KEY_PIN_NAME,
+      {
+        decision,
+        noticeShown,
+        recordWrittenAt: Math.max(options.taken.writtenAt, lastWrittenAt),
+      },
+      marked,
+    );
   }
   // The device's own writes never go back in time, whatever its clock says.
   const writtenAt = Math.max(Date.now(), lastWrittenAt + 1);
-  const stored = await tofu.setExtras(RECOVERY_KEY_PIN_NAME, {
-    keyId: key.id,
-    decision,
-    noticeShown,
-    origin,
-    recordWrittenAt: writtenAt,
-  });
+  const stored = await tofu.setExtras(
+    RECOVERY_KEY_PIN_NAME,
+    { decision, noticeShown, recordWrittenAt: writtenAt },
+    marked,
+  );
   try {
     await setRecoveryKeyPin(
       await sealRecoveryKeyPin(
@@ -501,12 +504,15 @@ async function decide(
 
   const tofu = pinStore(owner);
   if (decided.pinAction === "first-seen") {
-    const result = await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    const result = await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey, {
+      keyId: key.id,
+      origin: "first-seen",
+    });
     if (result.kind !== "first-seen" && result.kind !== "match") {
       return only(settle("unavailable", key, "none", false, false, silent));
     }
   } else if (decided.pinAction === "accept") {
-    if (!(await tofu.acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
+    if (!(await pinKey(owner, key, opened!.origin))) {
       return only(settle("unavailable", key, "none", false, false, silent));
     }
   } else {
@@ -569,7 +575,7 @@ export async function acceptChangedRecoveryKey(owner: PinOwner) {
   if (state.outcome !== "changed" || !state.key) return state;
   latest += 1;
   const key = state.key;
-  if (!(await pinStore(owner).acceptKey(RECOVERY_KEY_PIN_NAME, key.publicKey))) {
+  if (!(await pinKey(owner, key, "confirmed"))) {
     publish(settle("unavailable", key, "none", false, false, false));
     return state;
   }

@@ -428,8 +428,7 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(container.innerHTML).toBe("");
     expect(getTrustedRecoveryKey()).toMatchObject({ id: key.id });
     expect(
-      (await getTofuStore(frame.identity.ownerId!).readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras
-        ?.origin,
+      (await getTofuStore(frame.identity.ownerId!).readKeys(RECOVERY_KEY_PIN_NAME))?.[0].origin,
     ).toBe("first-seen");
     for (const write of writes) expect(write).not.toHaveBeenCalled();
     vi.restoreAllMocks();

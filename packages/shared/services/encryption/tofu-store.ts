@@ -46,18 +46,26 @@ export type TofuKeyEntry = {
   lastSeenAt: number;
   verifiedAt: number | null;
   source: TofuKeySource;
+  /** Only a pinned recovery key has an id and an origin; without an origin it is read as seen for the first time. */
+  keyId?: string;
+  origin?: "first-seen" | "confirmed";
 };
 
+/** The id of a recovery key and the origin of its trust, written with the key itself. */
+export type TofuKeyMark = Required<Pick<TofuKeyEntry, "keyId" | "origin">>;
+
 /**
- * What a device remembers next to its pin of the portal's recovery key: the
- * id of the key, the last decision, notice mark and origin of trust it opened
- * or wrote, and the time of writing of that record.
+ * What a device remembers next to its pins of the portal's recovery key: the
+ * last decision and notice mark it opened or wrote, and the time of writing of
+ * that record.
  */
 export type TofuRecordExtras = {
+  /** Only in a record made before each key had its own; it counts for the key added last. */
   keyId?: string;
+  /** As `keyId`. */
+  origin?: "first-seen" | "confirmed";
   decision?: "none" | "allowed" | "declined";
   noticeShown?: boolean;
-  origin?: "first-seen" | "confirmed";
   /** Milliseconds since the epoch; a record written earlier is stale. */
   recordWrittenAt?: number;
 };
@@ -130,7 +138,26 @@ function normalizeRecord(row: unknown): TofuRecord | null {
   if (isLegacyRecord(row)) return migrateLegacyRecord(row);
   const r = row as TofuRecord;
   if (!Array.isArray(r.keys) || r.keys.length === 0) return null;
-  return r;
+  const last = r.keys[r.keys.length - 1];
+  const { keyId, origin } = r.extras ?? {};
+  // An id one of the keys already has is not given to another one.
+  if (!keyId || last.keyId || r.keys.some((k) => sameKeyId(k.keyId, keyId))) return r;
+  return {
+    ...r,
+    keys: [...r.keys.slice(0, -1), { ...last, keyId, ...(origin && { origin }) }],
+  };
+}
+
+/** Key ids are compared without regard to case. */
+export const sameKeyId = (a?: string | null, b?: string | null) =>
+  !!a && !!b && a.toLowerCase() === b.toLowerCase();
+
+/** The key with its mark; an origin confirmed for that id is never lowered. */
+// Spec: private-rooms/encryption-core, "The device remembers how its pin of the recovery key came to be trusted"
+function withMark(entry: TofuKeyEntry, mark?: TofuKeyMark): TofuKeyEntry {
+  if (!mark) return entry;
+  const confirmed = entry.origin === "confirmed" && sameKeyId(entry.keyId, mark.keyId);
+  return { ...entry, ...mark, origin: confirmed ? "confirmed" : mark.origin };
 }
 
 function mostRecentKey(keys: TofuKeyEntry[]): TofuKeyEntry {
@@ -149,6 +176,7 @@ function decideKey(
   userId: string,
   publicKey: string,
   now: number,
+  mark?: TofuKeyMark,
 ): KeyDecision {
   if (!existing) {
     const record: TofuRecord = {
@@ -160,6 +188,7 @@ function decideKey(
           lastSeenAt: now,
           verifiedAt: null,
           source: "first-seen",
+          ...mark,
         },
       ],
     };
@@ -199,6 +228,7 @@ function withAcceptedKey(
   existing: TofuRecord | null,
   userId: string,
   publicKey: string,
+  mark?: TofuKeyMark,
 ): TofuRecord {
   const now = Date.now();
   const accepted: TofuKeyEntry = {
@@ -207,6 +237,7 @@ function withAcceptedKey(
     lastSeenAt: now,
     verifiedAt: null,
     source: "accepted",
+    ...mark,
   };
   if (!existing) return { userId, keys: [accepted] };
   const idx = existing.keys.findIndex((k) => keysEqual(k.publicKey, publicKey));
@@ -214,7 +245,9 @@ function withAcceptedKey(
     ...existing,
     keys:
       idx > -1
-        ? existing.keys.map((k, i) => (i === idx ? { ...k, lastSeenAt: now } : k))
+        ? existing.keys.map((k, i) => 
+            i === idx ? withMark({ ...k, lastSeenAt: now }, mark) : k,
+          )
         : [...existing.keys, accepted],
   };
 }
@@ -434,6 +467,8 @@ export class TofuStore {
   async checkKey(
     userId: string,
     publicKey: string,
+    /** Kept with the key when this call pins it. */
+    mark?: TofuKeyMark,
   ): Promise<TofuCheckResult> {
     if (!userId || !publicKey) {
       throw new Error("TofuStore.checkKey: userId and publicKey are required");
@@ -450,6 +485,7 @@ export class TofuStore {
         userId,
         publicKey,
         Date.now(),
+        mark,
       );
       if (decision.record) memory.set(userId, decision.record);
       return decision.result;
@@ -476,6 +512,7 @@ export class TofuStore {
             userId,
             publicKey,
             Date.now(),
+            mark,
           );
           if (decision.record) store.put(decision.record);
         };
@@ -490,7 +527,11 @@ export class TofuStore {
 
   /** Trusts the key for the peer; resolves whether it is stored. */
   // Spec: private-rooms/encryption-core, "Member keys are verified against pins when granting access"
-  async acceptKey(userId: string, publicKey: string): Promise<boolean> {
+  async acceptKey(
+    userId: string,
+    publicKey: string,
+    mark?: TofuKeyMark,
+  ): Promise<boolean> {
     if (!userId || !publicKey) {
       throw new Error("TofuStore.acceptKey: userId and publicKey are required");
     }
@@ -500,7 +541,7 @@ export class TofuStore {
       const memory = this.getMemoryStore();
       memory.set(
         userId,
-        withAcceptedKey(normalizeRecord(memory.get(userId)), userId, publicKey),
+        withAcceptedKey(normalizeRecord(memory.get(userId)), userId, publicKey, mark),
       );
       return true;
     }
@@ -513,7 +554,7 @@ export class TofuStore {
         const req = store.get(userId);
         req.onsuccess = () => {
           store.put(
-            withAcceptedKey(normalizeRecord(req.result), userId, publicKey),
+            withAcceptedKey(normalizeRecord(req.result), userId, publicKey, mark),
           );
         };
         tx.oncomplete = () => resolve(true);
@@ -531,14 +572,29 @@ export class TofuStore {
     return record === UNREADABLE ? undefined : record;
   }
 
-  /** Replaces the extras of a stored record; false when there is none or the write failed. */
-  async setExtras(userId: string, extras: TofuRecordExtras): Promise<boolean> {
+  /**
+   * Replaces the extras of a stored record and marks its key `marked`; false
+   * when there is no record or the write failed.
+   */
+  async setExtras(
+    userId: string,
+    extras: TofuRecordExtras,
+    marked?: TofuKeyMark & { publicKey: string },
+  ): Promise<boolean> {
+    const withExtras = (existing: TofuRecord): TofuRecord => {
+      if (!marked) return { ...existing, extras };
+      const { publicKey, ...mark } = marked;
+      const keys = existing.keys.map((k) =>
+        keysEqual(k.publicKey, publicKey) ? withMark(k, mark) : k,
+      );
+      return { ...existing, keys, extras };
+    };
     const db = await this.openDB();
     if (db === NOT_OPEN) return false;
     if (!db) {
       const memory = this.getMemoryStore();
       const existing = normalizeRecord(memory.get(userId));
-      if (existing) memory.set(userId, { ...existing, extras });
+      if (existing) memory.set(userId, withExtras(existing));
       return !!existing;
     }
     // One readwrite transaction, so a key another tab adds meanwhile stays.
@@ -552,7 +608,7 @@ export class TofuStore {
           const existing = normalizeRecord(req.result);
           if (!existing) return;
           found = true;
-          store.put({ ...existing, extras });
+          store.put(withExtras(existing));
         };
         tx.oncomplete = () => resolve(found);
         tx.onerror = () => resolve(false);

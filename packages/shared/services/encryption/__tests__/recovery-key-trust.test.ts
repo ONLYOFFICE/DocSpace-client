@@ -86,6 +86,9 @@ const pinOnDevice = async (
   await store().setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, ...extras });
 };
 
+/** The key this device pinned last. */
+const lastPin = async () => (await store().readKeys(RECOVERY_KEY_PIN_NAME))?.at(-1);
+
 const resolveFor = (key: SeenRecoveryKey | null, silent = false) =>
   resolveRecoveryKeyTrust(key, owner, silent);
 
@@ -172,7 +175,7 @@ describe("The recovery key is pinned per user under a constant name", () => {
     expect(getTrustedRecoveryKey()).toEqual(KEY_A);
     const pinned = await store().readRecordOf(RECOVERY_KEY_PIN_NAME);
     expect(pinned?.keys.map((k) => k.publicKey)).toEqual([KEY_A.publicKey]);
-    expect(pinned?.extras?.keyId).toBe(KEY_A.id);
+    expect(pinned?.keys[0].keyId).toBe(KEY_A.id);
     // Never under the id of the key.
     expect(await store().readRecordOf(KEY_A.id)).toBeNull();
   });
@@ -199,9 +202,7 @@ describe("The recovery key is pinned per user under a constant name", () => {
 
     expect(state.outcome).toBe("changed");
     expect(getTrustedRecoveryKey()).toBeNull();
-    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.keyId).toBe(
-      KEY_A.id,
-    );
+    expect((await lastPin())?.keyId).toBe(KEY_A.id);
   });
 
   it("Pin store cannot be read", async () => {
@@ -336,9 +337,7 @@ describe("A changed recovery key is used only after the user confirms it", () =>
 
     expect(getTrustedRecoveryKey()).toEqual(KEY_B);
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id });
-    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.keyId).toBe(
-      KEY_B.id,
-    );
+    expect((await lastPin())?.keyId).toBe(KEY_B.id);
   });
 
   it("Change refused", async () => {
@@ -384,9 +383,7 @@ describe("A changed recovery key is used only after the user confirms it", () =>
     await acceptChangedRecoveryKey(owner);
 
     expect((await recordOnServer())?.origin).toBe("confirmed");
-    expect((await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.origin).toBe(
-      "confirmed",
-    );
+    expect((await lastPin())?.origin).toBe("confirmed");
   });
 });
 
@@ -798,7 +795,6 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
   };
   const pinned = async () =>
     ((await store().readKeys(RECOVERY_KEY_PIN_NAME)) ?? []).map((k) => k.publicKey);
-  const deviceExtras = async () => (await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras;
 
   it("Own record names the key", async () => {
     await writeRecord(KEY_A, { origin: "confirmed" });
@@ -811,7 +807,7 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(trusted).toBe(true);
     expect(confirm).not.toHaveBeenCalled();
     expect(await pinned()).toEqual([KEY_A.publicKey]);
-    expect((await deviceExtras())?.origin).toBe("confirmed");
+    expect((await lastPin())?.origin).toBe("confirmed");
   });
 
   it("Own record of a key seen for the first time", async () => {
@@ -858,7 +854,7 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
 
     expect(confirm).toHaveBeenCalledWith(KEY_A);
     expect(getTrustedRecoveryKey()).toEqual(KEY_A);
-    expect((await deviceExtras())?.origin).toBe("first-seen");
+    expect((await lastPin())?.origin).toBe("first-seen");
   });
 
   it("Confirmed", async () => {
@@ -867,7 +863,7 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(await trustIssuedRecoveryKey(owner, KEY_A.id, async () => true)).toBe(true);
 
     expect(await pinned()).toEqual([KEY_A.publicKey]);
-    expect((await deviceExtras())?.origin).toBe("confirmed");
+    expect((await lastPin())?.origin).toBe("confirmed");
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_A.id, origin: "confirmed" });
     expect(getRecoveryKeyTrustState().outcome).toBe("trusted");
   });
@@ -881,7 +877,7 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(await trustIssuedRecoveryKey(owner, KEY_A.id.toUpperCase(), confirm)).toBe(false);
 
     expect(confirm).toHaveBeenCalledTimes(1);
-    expect((await deviceExtras())?.origin).toBe("first-seen");
+    expect((await lastPin())?.origin).toBe("first-seen");
     expect(vi.mocked(setRecoveryKeyPin).mock.calls.length).toBe(writes);
   });
 
@@ -952,7 +948,8 @@ describe("The dialog for an issued file accepts no changed recovery key", () => 
     expect(await trustIssuedRecoveryKey(owner, KEY_A.id, async () => true)).toBe(true);
 
     expect(await store().readRecordOf(RECOVERY_KEY_PIN_NAME)).toMatchObject({
-      extras: { decision: "allowed", noticeShown: true, origin: "confirmed" },
+      keys: [{ keyId: KEY_A.id, origin: "confirmed" }],
+      extras: { decision: "allowed", noticeShown: true },
     });
     expect(await recordOnServer()).toMatchObject({
       decision: "allowed",
@@ -963,8 +960,7 @@ describe("The dialog for an issued file accepts no changed recovery key", () => 
 });
 
 describe("The device remembers how its pin of the recovery key came to be trusted", () => {
-  const origin = async () =>
-    (await store().readRecordOf(RECOVERY_KEY_PIN_NAME))?.extras?.origin;
+  const origin = async () => (await lastPin())?.origin;
 
   it("Confirmed on another device", async () => {
     await pinOnDevice(KEY_A, { origin: "first-seen", noticeShown: true });
@@ -984,5 +980,39 @@ describe("The device remembers how its pin of the recovery key came to be truste
     await resolveFor(KEY_A);
 
     expect(await origin()).toBe("confirmed");
+  });
+
+  it("Key confirmed after another", async () => {
+    await pinOnDevice(KEY_A, { origin: "confirmed", noticeShown: true });
+    await writeRecord(KEY_B, { origin: "confirmed", writtenAt: Date.now() + 1000 });
+
+    await resolveFor(KEY_B);
+
+    expect((await store().readKeys(RECOVERY_KEY_PIN_NAME))?.map(({ keyId, origin }) => [keyId, origin])).toEqual([
+      [KEY_A.id, "confirmed"],
+      [KEY_B.id, "confirmed"],
+    ]);
+  });
+
+  it("Pin made before this change", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    const confirm = vi.fn(async () => false);
+
+    await resolveFor(KEY_A);
+
+    expect(await origin()).toBe("first-seen");
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, confirm)).toBe(false);
+    expect(confirm).toHaveBeenCalledTimes(1);
+  });
+
+  it("Pins of several keys made before this change", async () => {
+    await store().checkKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey);
+    await store().acceptKey(RECOVERY_KEY_PIN_NAME, KEY_B.publicKey);
+    await store().setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_B.id, origin: "confirmed" });
+
+    const [former, last] = (await store().readKeys(RECOVERY_KEY_PIN_NAME)) ?? [];
+
+    expect(former).not.toHaveProperty("origin");
+    expect(last).toMatchObject({ keyId: KEY_B.id, origin: "confirmed" });
   });
 });

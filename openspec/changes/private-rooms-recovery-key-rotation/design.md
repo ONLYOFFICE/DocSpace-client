@@ -89,6 +89,32 @@ The sender is written in clear in the 102 bytes of an entry, 16 bytes from offse
 38, as the maker of a version 3 wrap is. How the server finds such entries without
 reading every row is for the server team; the client only reads the answer.
 
+### Settled with the server team
+
+Answered on 2026-12-22 for the four questions of the contract; the reasons and the
+measurements are in the design of the server change of the same name.
+
+1. The proposed names stand but for the mark, `phraseMayBeKnown`: the 24 words are the
+   recovery phrase in every name of the API. The delay is a whole number of seconds. A
+   key stored without the time of its creation has none.
+2. Issued entries are found by the text of the row, without reading the rows one by one
+   and without a change of the database: the list of the people takes 62 to 67 ms on
+   100 000 rows and 0.8 s on a million.
+3. The id of the key is optional in the two reads: `keyId` in the query of the entries
+   and in the body of the headers. Without it the current key is read. A page holds 200
+   entries, a call 50 headers. An id that serves nothing is 404.
+4. An entry of any file keeps the change open, one of a file outside the private rooms
+   too, and the owner's deletion removes it.
+
+Four more points of the server, taken as they are:
+
+- A repeated deletion for the key replaced last answers 204.
+- The settings name former keys only together with a key. A device keeps a mark it has
+  seen in its own pin (decision 7).
+- `formerKeyFiles` counts private rooms, so it can be 0 while the change is open. **The
+  client tells an open change by `formerKey` of the settings, never by a count.**
+- The deletion is one statement: every former entry goes or none does.
+
 ## Goals / Non-Goals
 
 Goals: at every moment of a change a file that was prepared has an entry that some
@@ -164,7 +190,8 @@ progress kept in the browser, returning access from the former key directly.
 | Run in the middle | both entries for the files done | the server lists the rest; both phrases are asked for again |
 | Member writes at the same time | one new entry, whichever came first | the other write answers "already stored" and counts as done |
 | Everything carried over | both entries for each file | the block advises a check, then the deletion |
-| Deletion broken off | some former entries | the change has not ended; the owner repeats the call |
+| Deletion broken off | every former entry | the change has not ended; the owner repeats the call |
+| Answer to the deletion lost | no former entry | the same request answers 204 |
 | Deleted | the new entries | the change has ended; bad files and those nobody prepared are files not prepared |
 
 ## Draft texts

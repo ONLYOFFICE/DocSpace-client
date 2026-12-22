@@ -19,7 +19,7 @@ The server SHALL change the recovery key of a self-hosted portal to a new 32-byt
 - **THEN** the server answers 200 with the new key, every one of those entries is stored as before under the id of the former key, and those files count as files without an entry for the active key
 
 #### Scenario: Change not ended
-- **WHEN** a new public key is sent while an entry of a former key is stored
+- **WHEN** a new public key is sent while an entry of a former key is stored, of a file outside the private rooms too
 - **THEN** the server answers 409 and the stored keys stay as they were
 
 #### Scenario: Entry written at the same moment
@@ -212,14 +212,18 @@ The server SHALL add to the recovery key of the files settings the time the key 
 
 #### Scenario: Portal without a recovery key
 - **WHEN** the portal has no recovery key
-- **THEN** the answer is what it was before
+- **THEN** the answer is what it was before, and it names no former key
+
+#### Scenario: Key stored without its time
+- **WHEN** the portal holds a key stored without the time of its creation
+- **THEN** the answer carries the key without that time
 
 ### Requirement: A mark of known words is given with the change and stays
 The server SHALL store the mark that the words of a former key may be known to others only as the change of the key says it, SHALL keep it for as long as the portal exists, and SHALL offer no way to take it back or to give it later.
 
 #### Scenario: Change with the mark
 - **WHEN** the key is changed with the mark
-- **THEN** every later answer of the files settings carries it with the id of that key, after the end of the change too
+- **THEN** every later answer of the files settings that carries a recovery key names that former key with the mark, after the end of the change too
 
 #### Scenario: Repeated request
 - **WHEN** the same public key is sent again with another mark
@@ -241,12 +245,16 @@ The server SHALL keep the entries stored for a former key through every other wr
 - **THEN** the server refuses it as it refuses a change of the key, and deletes nothing
 
 #### Scenario: Another id
-- **WHEN** the id is not that of the former key whose entries are stored
+- **WHEN** the id is not that of the key replaced last
 - **THEN** the server answers 409 and deletes nothing
 
+#### Scenario: Answer lost
+- **WHEN** the owner repeats the call for the key replaced last after its entries were deleted
+- **THEN** the server answers 204, and the audit trail gets no second record
+
 #### Scenario: Deletion broken off
-- **WHEN** a deletion fails half-way
-- **THEN** the change has not ended, and a repeated call deletes the rest
+- **WHEN** a deletion fails
+- **THEN** the change has not ended, every entry of the former key is still stored, and a repeated call deletes them
 
 #### Scenario: Entries issued with the former key
 - **WHEN** the entries of the former key are deleted
@@ -264,7 +272,7 @@ The server SHALL give a recovery administrator, for one private room, the entrie
 - **THEN** it is not in the answer
 
 #### Scenario: No former key
-- **WHEN** no entry of a former key is stored on the portal
+- **WHEN** no entry of a former key is stored on the portal, or the id is neither that of the former key nor that of the current one
 - **THEN** the server answers 404
 
 ### Requirement: A recovery administrator writes entries for the current key in a room

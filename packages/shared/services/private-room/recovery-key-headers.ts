@@ -39,14 +39,14 @@ import { base64ToUint8Array } from "../encryption/utils";
 /** The server gives the header bytes of at most this many files per call. */
 export const HEADERS_BATCH = 50;
 
-/** The header bytes of files of a room by file id; a file the server gives none for is absent. */
-export async function readRecoveryHeaders(roomId: number, fileIds: number[]) {
+/** The header bytes of files of a room by file id, for the entries of the former key `keyId` if given; a file the server gives none for is absent. */
+export async function readRecoveryHeaders(roomId: number, fileIds: number[], keyId?: string) {
   const batches: number[][] = [];
   for (let i = 0; i < fileIds.length; i += HEADERS_BATCH) {
     batches.push(fileIds.slice(i, i + HEADERS_BATCH));
   }
   const answers = await Promise.all(
-    batches.map((batch) => getRecoveryKeyFileHeaders(roomId, batch)),
+    batches.map((batch) => getRecoveryKeyFileHeaders(roomId, batch, keyId)),
   );
   return new Map(answers.flat().map((item) => [item.fileId, base64ToUint8Array(item.header)]));
 }

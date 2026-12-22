@@ -104,7 +104,8 @@ const readPosition = (name: string, keyId: string) => {
 export const hasVerifyPosition = (userId: string, keyId: string) =>
   peekPosition(verifyPositionName(userId), keyId) !== null;
 
-const listRooms = async () => {
+/** The private rooms of the portal, archived ones included. */
+export const listRecoveryRooms = async () => {
   const rooms: TRecoveryKeyRoom[] = [];
   let afterRoomId = 0;
   for (;;) {
@@ -131,7 +132,7 @@ export async function verifyRecoveryWraps(params: {
   };
   let incomplete = saved?.incomplete ?? false;
 
-  const rooms = (await listRooms()).sort((a, b) => a.roomId - b.roomId);
+  const rooms = (await listRecoveryRooms()).sort((a, b) => a.roomId - b.roomId);
   let roomsDone = 0;
   const report = () => onProgress?.({ ...counts, roomsDone, roomsTotal: rooms.length });
   const stopped = (): VerifyResult => ({ ...counts, complete: false, stopped: true });

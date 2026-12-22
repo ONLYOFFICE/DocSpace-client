@@ -35,6 +35,10 @@
 
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("SRC_DIR/components/NewFilesBadge", () => ({
+  default: () => null,
+}));
+
 import { Section } from "SRC_DIR/helpers/plugins/enums";
 
 import {
@@ -44,7 +48,12 @@ import {
 
 const entry = (
   key: string,
-  extra: { parentKey?: string; appears?: Section[]; badge?: number } = {},
+  extra: {
+    parentKey?: string;
+    appears?: Section[];
+    badge?: number | string | null;
+    notifications?: object;
+  } = {},
 ) => ({
   key,
   value: { key, label: key, icon: `${key}.svg`, pluginName: "demo", ...extra },
@@ -67,6 +76,8 @@ const tree = (navItems: ReturnType<typeof build>["navItems"]) =>
     id,
     children: children?.map((child) => child.id),
   }));
+
+const notifications = { onLoad: async () => ({ notifications: [] }) };
 
 describe("buildPluginNavItems", () => {
   it("draws the sub-items under their item in the order the plugin gave them", () => {
@@ -123,6 +134,61 @@ describe("buildPluginNavItems", () => {
 
     expect(navigate).toHaveBeenCalledWith("/p/meetings-history");
     expect(subItem).toMatchObject({ showBadge: true, labelBadge: 4 });
+  });
+
+  it("opens the panel from the badge of an item with notifications", () => {
+    const { navItems } = build([entry("chat", { badge: 3, notifications })]);
+
+    expect(navItems[0]).toMatchObject({
+      showBadge: true,
+      badgeComponent: {
+        props: {
+          folderId: "plugin-navigation-chat",
+          pluginBadge: {
+            label: 3,
+            source: { key: "chat", pluginName: "demo", notifications },
+          },
+        },
+      },
+    });
+  });
+
+  it("keeps a plain counter without notifications", () => {
+    const { navItems } = build([entry("chat", { badge: 3 })]);
+
+    expect(navItems[0]).toMatchObject({ showBadge: true, labelBadge: 3 });
+    expect(navItems[0].badgeComponent).toBeUndefined();
+  });
+
+  it("opens the panel of a sub-item with its own messages", () => {
+    const { navItems } = build([
+      entry("chat", { badge: 3, notifications }),
+      entry("chat-threads", {
+        parentKey: "chat",
+        badge: "new",
+        notifications: { onLoad: vi.fn() },
+      }),
+    ]);
+
+    expect(navItems[0].children?.[0]).toMatchObject({
+      showBadge: true,
+      badgeComponent: {
+        props: {
+          folderId: "plugin-navigation-chat-threads",
+          pluginBadge: {
+            label: "new",
+            source: { key: "chat-threads", label: "chat-threads" },
+          },
+        },
+      },
+    });
+  });
+
+  it.each([0, "0", "", null, undefined])("shows nothing for the badge %j", (badge) => {
+    const { navItems } = build([entry("chat", { badge, notifications })]);
+
+    expect(navItems[0].showBadge).toBe(false);
+    expect(navItems[0].badgeComponent).toBeUndefined();
   });
 
   it("marks the open sub-item, not its item", () => {

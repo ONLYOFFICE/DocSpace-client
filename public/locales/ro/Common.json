@@ -1197,6 +1197,7 @@
   "Finish": "Finalizare",
   "FirstAddPaymentMethod": "Mai întâi adăugați o metodă de plată",
   "FirstName": "Prenume",
+  "FixInSkillEditor": "Corectează în editorul de abilități",
   "Folder": "Folder",
   "FolderActionRequired": "Folderul «<1>{{folderName}}</1>» există deja la destinație.",
   "FolderAvailableViaParentFolderLinkDescription": "Acest folder este accesibil prin linkul partajat către dosarul său părinte, dar puteți crea un link extern personalizat cu permisiuni specifice.",

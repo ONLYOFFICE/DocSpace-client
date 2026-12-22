@@ -1197,6 +1197,7 @@
   "Finish": "完成",
   "FirstAddPaymentMethod": "您需要先添加支付方式",
   "FirstName": "名",
+  "FixInSkillEditor": "在技能编辑器中修复",
   "Folder": "文件夹",
   "FolderActionRequired": "目标位置中已存在名为«<1>{{folderName}}</1>»的文件夹。",
   "FolderAvailableViaParentFolderLinkDescription": "可通过父文件夹的共享链接访问此文件夹，您也可以创建具有特定权限的自定义外部链接。",

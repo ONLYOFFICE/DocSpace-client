@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Următoarele fișiere vor fi convertite în formatul Office Open XML pentru o editare mai rapidă:",
   "ConversionMessage": "Toate documentele încărcate vor fi convertite în format Office Open XML (docx, xlsx sau pptx) pentru editarea mai rapidă.",
+  "ConversionOtherFilesNote": "Celelalte fișiere vor fi încărcate în formatul lor original.",
   "ConvertedFileDestination": "Copia fișierului va fi creată în folderul <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Încărcare fişier",
   "InfoCreateFileIn": "Fișierul nou '{{fileTitle}}' este creat în '{{folderTitle}}'"

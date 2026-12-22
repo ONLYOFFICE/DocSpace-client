@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "ຫຼັງຈາກກູ້ຄືນພອດທັລຈາກການສຳຮອງຂໍ້ມູນ, ສາມາດຄືນການເຂົ້າເຖິງໄດ້ສະເພາະໄຟລ໌ທີ່ສະມາຊິກຫ້ອງກຽມຄືນໃໝ່ເທົ່ານັ້ນ.",
   "OrganizationKeyBeingDeleted": "ຮອດວັນທີລຶບແລ້ວ. ກຳລັງລຶບຄີທີ່ເກັບໄວ້. ທ່ານສາມາດສ້າງຄີໃໝ່ໄດ້ເມື່ອສຳເລັດແລ້ວ.",
-  "OrganizationKeyCoverageComplete": "ໄຟລ໌ທັງໝົດຖືກກຽມ ແລະ ກວດສອບແລ້ວ.",
   "OrganizationKeyCoverageFailed": "ບໍ່ສາມາດໂຫຼດຕົວເລກໄດ້.",
   "OrganizationKeyCoverageTitle": "ໄຟລ໌ທີ່ກຽມສຳລັບການກູ້ຄືນ",
   "OrganizationKeyCoverageUnchecked": "ຍັງບໍ່ໄດ້ກວດສອບ: {{count}}",

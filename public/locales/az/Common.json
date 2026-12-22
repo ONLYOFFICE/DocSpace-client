@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Portal ehtiyat nüsxədən bərpa edildikdən sonra giriş yalnız otaq üzvlərinin yenidən hazırladığı fayllar üçün qaytarıla bilər.",
   "OrganizationKeyBeingDeleted": "Silinmə tarixi çatıb. Saxlanılan açarlar silinir. Bu başa çatdıqdan sonra yeni açar yarada bilərsiniz.",
-  "OrganizationKeyCoverageComplete": "Bütün fayllar hazırlanıb və yoxlanılıb.",
   "OrganizationKeyCoverageFailed": "Rəqəmləri yükləmək mümkün olmadı.",
   "OrganizationKeyCoverageTitle": "Bərpa üçün hazırlanmış fayllar",
   "OrganizationKeyCoverageUnchecked": "Yoxlanılmayıb: {{count}}",

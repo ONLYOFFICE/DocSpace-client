@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} MI",
   "OrganizationKeyBackupText": "Pēc portāla atjaunošanas no atsargkopijas piekļuvi var atgriezt tikai tiem failiem, kurus telpu dalībnieki sagatavo atkārtoti.",
   "OrganizationKeyBeingDeleted": "Ir pienācis dzēšanas datums. Saglabātās atslēgas tiek dzēstas. Kad tas būs pabeigts, varēsiet izveidot jaunu atslēgu.",
-  "OrganizationKeyCoverageComplete": "Visi faili ir sagatavoti un pārbaudīti.",
   "OrganizationKeyCoverageFailed": "Neizdevās ielādēt skaitļus.",
   "OrganizationKeyCoverageTitle": "Atkopšanai sagatavotie faili",
   "OrganizationKeyCoverageUnchecked": "Nav pārbaudīti: {{count}}",

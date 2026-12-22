@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "Dopo il ripristino del portale da un backup, l'accesso può essere restituito solo per i file che i membri delle stanze preparano di nuovo.",
   "OrganizationKeyBeingDeleted": "La data di eliminazione è arrivata. Le chiavi memorizzate sono in fase di eliminazione. Al termine potrai creare una nuova chiave.",
-  "OrganizationKeyCoverageComplete": "Tutti i file sono preparati e controllati.",
   "OrganizationKeyCoverageFailed": "Impossibile caricare i numeri.",
   "OrganizationKeyCoverageTitle": "File preparati per il recupero",
   "OrganizationKeyCoverageUnchecked": "Non controllati: {{count}}",

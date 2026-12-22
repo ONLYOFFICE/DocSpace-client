@@ -169,7 +169,6 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCreatedByOther | Another administrator has already created a key. |
 | OrganizationKeyCoverageTitle | Files prepared for recovery |
 | OrganizationKeyCoverageUnchecked | {{count}} not checked |
-| OrganizationKeyCoverageComplete | All files are prepared and checked. |
 | OrganizationKeyCoverageFailed | Could not load the numbers. |
 | OrganizationKeyCoverAll | Prepare all files |
 | OrganizationKeyCoverOthers | A member of these rooms has to open the portal to prepare their files. |

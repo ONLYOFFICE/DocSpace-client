@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Après la restauration du portail à partir d'une sauvegarde, l'accès ne peut être rendu que pour les fichiers que les membres des salles préparent à nouveau.",
   "OrganizationKeyBeingDeleted": "La date de suppression est arrivée. Les clés stockées sont en cours de suppression. Vous pourrez ensuite créer une nouvelle clé.",
-  "OrganizationKeyCoverageComplete": "Tous les fichiers sont préparés et vérifiés.",
   "OrganizationKeyCoverageFailed": "Impossible de charger les chiffres.",
   "OrganizationKeyCoverageTitle": "Fichiers préparés pour la récupération",
   "OrganizationKeyCoverageUnchecked": "Non vérifiés : {{count}}",

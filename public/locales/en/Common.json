@@ -1936,7 +1936,6 @@
   "OrganizationKeyConfirmTitle": "Confirm the words",
   "OrganizationKeyConfirmText": "Type words {{positions}} of your list.",
   "OrganizationKeyConfirmWord": "Word {{position}}",
-  "OrganizationKeyCoverageComplete": "All files are prepared and checked.",
   "OrganizationKeyCoverageFailed": "Could not load the numbers.",
   "OrganizationKeyCoverageTitle": "Files prepared for recovery",
   "OrganizationKeyCoverageUnchecked": "{{count}} not checked",

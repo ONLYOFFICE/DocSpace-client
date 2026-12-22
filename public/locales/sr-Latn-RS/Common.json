@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Nakon vraćanja portala iz rezervne kopije, pristup se može vratiti samo za datoteke koje članovi soba ponovo pripreme.",
   "OrganizationKeyBeingDeleted": "Nastupio je datum brisanja. Sačuvani ključevi se brišu. Kada se to završi, možete da kreirate novi ključ.",
-  "OrganizationKeyCoverageComplete": "Sve datoteke su pripremljene i proverene.",
   "OrganizationKeyCoverageFailed": "Nije moguće učitati brojeve.",
   "OrganizationKeyCoverageTitle": "Datoteke pripremljene za oporavak",
   "OrganizationKeyCoverageUnchecked": "Neprovereno: {{count}}",

@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} KI",
   "OrganizationKeyBackupText": "Nach der Wiederherstellung des Portals aus einem Backup kann der Zugriff nur für Dateien zurückgegeben werden, die Raummitglieder erneut vorbereiten.",
   "OrganizationKeyBeingDeleted": "Das Löschdatum ist erreicht. Die gespeicherten Schlüssel werden gelöscht. Danach können Sie einen neuen Schlüssel erstellen.",
-  "OrganizationKeyCoverageComplete": "Alle Dateien sind vorbereitet und geprüft.",
   "OrganizationKeyCoverageFailed": "Die Zahlen konnten nicht geladen werden.",
   "OrganizationKeyCoverageTitle": "Für die Wiederherstellung vorbereitete Dateien",
   "OrganizationKeyCoverageUnchecked": "Nicht geprüft: {{count}}",

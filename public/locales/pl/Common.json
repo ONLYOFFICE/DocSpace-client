@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Po przywróceniu portalu z kopii zapasowej dostęp można przywrócić tylko do plików, które członkowie pokojów przygotują ponownie.",
   "OrganizationKeyBeingDeleted": "Nadeszła data usunięcia. Zapisane klucze są usuwane. Po zakończeniu możesz utworzyć nowy klucz.",
-  "OrganizationKeyCoverageComplete": "Wszystkie pliki są przygotowane i sprawdzone.",
   "OrganizationKeyCoverageFailed": "Nie udało się wczytać liczb.",
   "OrganizationKeyCoverageTitle": "Pliki przygotowane do odzyskiwania",
   "OrganizationKeyCoverageUnchecked": "Niesprawdzone: {{count}}",

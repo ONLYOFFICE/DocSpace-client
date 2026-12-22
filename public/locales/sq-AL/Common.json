@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "Pasi portali të rikthehet nga një kopje rezervë, qasja mund të kthehet vetëm për skedarët që anëtarët e dhomave i përgatisin përsëri.",
   "OrganizationKeyBeingDeleted": "Data e fshirjes ka ardhur. Çelësat e ruajtur po fshihen. Kur të përfundojë, mund të krijoni një çelës të ri.",
-  "OrganizationKeyCoverageComplete": "Të gjithë skedarët janë përgatitur dhe kontrolluar.",
   "OrganizationKeyCoverageFailed": "Numrat nuk mund të ngarkoheshin.",
   "OrganizationKeyCoverageTitle": "Skedarë të përgatitur për rikuperim",
   "OrganizationKeyCoverageUnchecked": "Të pakontrolluar: {{count}}",

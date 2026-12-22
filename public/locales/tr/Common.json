@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} Yapay Zeka",
   "OrganizationKeyBackupText": "Portal bir yedekten geri yüklendikten sonra erişim yalnızca oda üyelerinin yeniden hazırladığı dosyalar için geri verilebilir.",
   "OrganizationKeyBeingDeleted": "Silme tarihi geldi. Saklanan anahtarlar siliniyor. İşlem bitince yeni bir anahtar oluşturabilirsiniz.",
-  "OrganizationKeyCoverageComplete": "Tüm dosyalar hazırlandı ve kontrol edildi.",
   "OrganizationKeyCoverageFailed": "Sayılar yüklenemedi.",
   "OrganizationKeyCoverageTitle": "Kurtarma için hazırlanan dosyalar",
   "OrganizationKeyCoverageUnchecked": "Kontrol edilmedi: {{count}}",

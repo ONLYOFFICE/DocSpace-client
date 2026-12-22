@@ -78,7 +78,7 @@ The system SHALL show to recovery administrators of a portal with an active key 
 
 #### Scenario: Everything prepared and checked
 - **WHEN** no file is without an entry and none is unchecked
-- **THEN** Common:OrganizationKeyCoverageComplete is shown
+- **THEN** the numbers alone are shown, with 0 files not checked, and no text says that every file can be recovered: a check may have found entries that do not open their files
 
 #### Scenario: Several announcements in a row
 - **WHEN** ten announcements arrive within a second

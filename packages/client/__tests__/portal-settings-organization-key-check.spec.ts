@@ -243,7 +243,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
     await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
-    await expect(unchecked).toHaveText("All files are prepared and checked.");
+    await expect(unchecked).toHaveText("0 not checked");
   });
 
   test("Nothing is deleted without the confirmation and the password", async ({

@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} АИ",
   "OrganizationKeyBackupText": "Након враћања портала из резервне копије, приступ се може вратити само за датотеке које чланови соба поново припреме.",
   "OrganizationKeyBeingDeleted": "Наступио је датум брисања. Сачувани кључеви се бришу. Када се то заврши, можете да креирате нови кључ.",
-  "OrganizationKeyCoverageComplete": "Све датотеке су припремљене и проверене.",
   "OrganizationKeyCoverageFailed": "Није могуће учитати бројеве.",
   "OrganizationKeyCoverageTitle": "Датотеке припремљене за опоравак",
   "OrganizationKeyCoverageUnchecked": "Непроверено: {{count}}",

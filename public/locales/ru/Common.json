@@ -1869,7 +1869,6 @@
   "OrganizationAI": "ИИ {{organizationName}}",
   "OrganizationKeyBackupText": "После восстановления портала из резервной копии доступ можно вернуть только к файлам, которые участники комнат подготовят заново.",
   "OrganizationKeyBeingDeleted": "Наступила дата удаления. Сохранённые ключи удаляются. Когда удаление закончится, вы сможете создать новый ключ.",
-  "OrganizationKeyCoverageComplete": "Все файлы подготовлены и проверены.",
   "OrganizationKeyCoverageFailed": "Не удалось загрузить числа.",
   "OrganizationKeyCoverageTitle": "Файлы, подготовленные к восстановлению",
   "OrganizationKeyCoverageUnchecked": "Не проверено: {{count}}",

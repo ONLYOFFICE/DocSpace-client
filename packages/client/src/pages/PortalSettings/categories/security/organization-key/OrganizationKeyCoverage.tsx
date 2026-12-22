@@ -235,9 +235,7 @@ export const OrganizationKeyCoverage = ({
               {`${coverage.totalFiles - coverage.uncoveredFiles} / ${coverage.totalFiles}`}
             </Text>
             <Text className={styles.description} dataTestId="organization_key_coverage_unchecked">
-              {coverage.uncoveredFiles === 0 && coverage.uncheckedFiles === 0
-                ? t("Common:OrganizationKeyCoverageComplete")
-                : t("Common:OrganizationKeyCoverageUnchecked", { count: coverage.uncheckedFiles })}
+              {t("Common:OrganizationKeyCoverageUnchecked", { count: coverage.uncheckedFiles })}
             </Text>
             {coverage.uncoveredFiles > 0 ? <CoverAll /> : null}
             {coverage.uncoveredFiles > 0 && others.length > 0 ? (

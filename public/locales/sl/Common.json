@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Po obnovitvi portala iz varnostne kopije je mogoče vrniti dostop samo do datotek, ki jih člani sob znova pripravijo.",
   "OrganizationKeyBeingDeleted": "Datum izbrisa je nastopil. Shranjeni ključi se brišejo. Ko bo končano, lahko ustvarite nov ključ.",
-  "OrganizationKeyCoverageComplete": "Vse datoteke so pripravljene in preverjene.",
   "OrganizationKeyCoverageFailed": "Številk ni bilo mogoče naložiti.",
   "OrganizationKeyCoverageTitle": "Datoteke, pripravljene za obnovitev",
   "OrganizationKeyCoverageUnchecked": "Nepreverjeno: {{count}}",

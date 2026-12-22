@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "උපස්ථයකින් ද්වාරය ප්‍රතිසාධනය කළ පසු, ප්‍රවේශය ආපසු ලබා දිය හැක්කේ කාමර සාමාජිකයන් නැවත සූදානම් කරන ගොනු සඳහා පමණි.",
   "OrganizationKeyBeingDeleted": "මකා දැමීමේ දිනය පැමිණ ඇත. ගබඩා කර ඇති යතුරු මකා දමමින් පවතී. එය අවසන් වූ පසු ඔබට නව යතුරක් සෑදිය හැක.",
-  "OrganizationKeyCoverageComplete": "සියලු ගොනු සූදානම් කර පරීක්ෂා කර ඇත.",
   "OrganizationKeyCoverageFailed": "සංඛ්‍යා පූරණය කිරීමට නොහැකි විය.",
   "OrganizationKeyCoverageTitle": "ප්‍රතිසාධනය සඳහා සූදානම් කළ ගොනු",
   "OrganizationKeyCoverageUnchecked": "පරීක්ෂා කර නැත: {{count}}",

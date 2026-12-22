@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Μετά την επαναφορά της πύλης από αντίγραφο ασφαλείας, η πρόσβαση μπορεί να επιστραφεί μόνο για αρχεία που τα μέλη των δωματίων προετοιμάζουν ξανά.",
   "OrganizationKeyBeingDeleted": "Η ημερομηνία διαγραφής έφτασε. Τα αποθηκευμένα κλειδιά διαγράφονται. Όταν ολοκληρωθεί, μπορείτε να δημιουργήσετε νέο κλειδί.",
-  "OrganizationKeyCoverageComplete": "Όλα τα αρχεία έχουν προετοιμαστεί και ελεγχθεί.",
   "OrganizationKeyCoverageFailed": "Δεν ήταν δυνατή η φόρτωση των αριθμών.",
   "OrganizationKeyCoverageTitle": "Αρχεία που έχουν προετοιμαστεί για ανάκτηση",
   "OrganizationKeyCoverageUnchecked": "Δεν έχουν ελεγχθεί: {{count}}",

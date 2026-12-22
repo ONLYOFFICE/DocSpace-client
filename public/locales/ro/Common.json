@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "După restaurarea portalului dintr-o copie de rezervă, accesul poate fi redat numai pentru fișierele pe care membrii sălilor le pregătesc din nou.",
   "OrganizationKeyBeingDeleted": "Data ștergerii a sosit. Cheile stocate sunt în curs de ștergere. Veți putea crea o cheie nouă după finalizare.",
-  "OrganizationKeyCoverageComplete": "Toate fișierele sunt pregătite și verificate.",
   "OrganizationKeyCoverageFailed": "Cifrele nu au putut fi încărcate.",
   "OrganizationKeyCoverageTitle": "Fișiere pregătite pentru recuperare",
   "OrganizationKeyCoverageUnchecked": "Neverificate: {{count}}",

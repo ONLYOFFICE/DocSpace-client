@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Po obnovení portálu zo zálohy možno vrátiť prístup iba k súborom, ktoré členovia miestností znova pripravia.",
   "OrganizationKeyBeingDeleted": "Nastal dátum odstránenia. Uložené kľúče sa odstraňujú. Po dokončení môžete vytvoriť nový kľúč.",
-  "OrganizationKeyCoverageComplete": "Všetky súbory sú pripravené a skontrolované.",
   "OrganizationKeyCoverageFailed": "Počty sa nepodarilo načítať.",
   "OrganizationKeyCoverageTitle": "Súbory pripravené na obnovenie",
   "OrganizationKeyCoverageUnchecked": "Neskontrolované: {{count}}",

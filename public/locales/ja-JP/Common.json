@@ -1869,7 +1869,6 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "ポータルをバックアップから復元した後は、ルームメンバーが再度準備したファイルのみアクセスを戻すことができます。",
   "OrganizationKeyBeingDeleted": "削除日になりました。保存されているキーを削除しています。完了したら、新しいキーを作成できます。",
-  "OrganizationKeyCoverageComplete": "すべてのファイルが準備され、確認されています。",
   "OrganizationKeyCoverageFailed": "件数を読み込めませんでした。",
   "OrganizationKeyCoverageTitle": "復元用に準備されたファイル",
   "OrganizationKeyCoverageUnchecked": "未確認: {{count}}件",

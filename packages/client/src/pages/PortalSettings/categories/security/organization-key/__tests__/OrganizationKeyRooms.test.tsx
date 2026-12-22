@@ -401,18 +401,12 @@ describe("The tab shows how much of the portal is prepared for recovery", () => 
     vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(summary(30, 0, 0));
     renderTab();
 
-    expect(await screen.findByText("Common:OrganizationKeyCoverageComplete")).toBeInTheDocument();
-  });
-
-  it.each([
-    ["a file without an entry", summary(30, 1, 0)],
-    ["an entry not checked", summary(30, 0, 1)],
-  ])("Not complete with %s", async (_what, read) => {
-    vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(read);
-    renderTab();
-
-    await screen.findByTestId("organization_key_coverage_files");
-    expect(screen.queryByText("Common:OrganizationKeyCoverageComplete")).toBeNull();
+    expect(await screen.findByTestId("organization_key_coverage_files")).toHaveTextContent(
+      "30 / 30",
+    );
+    expect(screen.getByTestId("organization_key_coverage_unchecked")).toHaveTextContent(
+      'Common:OrganizationKeyCoverageUnchecked {"count":0}',
+    );
   });
 
   it("Several announcements in a row", async () => {

@@ -1868,7 +1868,6 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "Após o restauro do portal a partir de um backup, o acesso só pode ser devolvido aos ficheiros que os membros das salas prepararem novamente.",
   "OrganizationKeyBeingDeleted": "A data de eliminação chegou. As chaves armazenadas estão a ser eliminadas. Poderá criar uma nova chave quando terminar.",
-  "OrganizationKeyCoverageComplete": "Todos os ficheiros estão preparados e verificados.",
   "OrganizationKeyCoverageFailed": "Não foi possível carregar os números.",
   "OrganizationKeyCoverageTitle": "Ficheiros preparados para recuperação",
   "OrganizationKeyCoverageUnchecked": "Não verificados: {{count}}",

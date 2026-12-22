@@ -1,0 +1,22 @@
+{
+  "key_path": "TopUpDeclinedTopUpAgain",
+  "content": "Your payment was declined, so the wallet was not topped up. Try topping up again, or use another payment method.",
+  "content_en_sha1_hash": "e19bdf3bb1e6489631a35c78b4c989fac65c80a7",
+  "created_at": "2026-12-18T12:47:23.977Z",
+  "updated_at": "2026-12-18T12:48:05.338Z",
+  "comment": {
+    "text": "Second line of the Payment failed card on the page the payer returns to after the Stripe checkout: the payment that should have topped up the wallet was declined, so nothing was added; the payer may try again or use another payment method. Shown under the line that the payment method was saved.",
+    "is_auto": true,
+    "updated_at": "2026-12-18T12:48:05.338Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

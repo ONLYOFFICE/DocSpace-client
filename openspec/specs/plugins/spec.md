@@ -97,6 +97,23 @@ refused change SHALL leave what the server has.
 - **WHEN** an administrator switches off a member's plugin and confirms
 - **THEN** the plugin is off for that member, and the same plugin name of another member is left as it is
 
+### Requirement: Code of a plugin that is off
+
+The client SHALL load a plugin's code only while the plugin is on. A plugin that is off SHALL be listed from the
+portal's record and run none of its code, whether it is listed when the portal loads or uploaded switched off;
+switching it on SHALL load its code then, and a load failure found at that moment SHALL mark it as a broken plugin.
+A plugin switched off again while its code loads SHALL stay off once the load ends.
+
+#### Scenario: Plugin listed off
+
+- **WHEN** the portal loads with a plugin that is off
+- **THEN** the plugin is listed, and none of its code is loaded until it is switched on
+
+#### Scenario: Switched off while its code loads
+
+- **WHEN** a plugin that is off is switched on and switched off again before its code has loaded
+- **THEN** the plugin stays off once its code has loaded, and adds nothing to the client
+
 ### Requirement: Broken plugins
 
 A plugin that fails to load SHALL stay in the list marked with an icon whose tooltip names the cause; it SHALL be
@@ -158,6 +175,85 @@ Developer Tools.
 
 - **WHEN** a user opens a plugin page address with an item key no plugin owns
 - **THEN** the client navigates away from the plugin route
+
+### Requirement: Navigation sub-items
+
+A plugin's navigation item SHALL show its sub-items one level deep in its sub-menu, in the plugin's order, like the
+portal's own sections; each SHALL open its own page and be marked while open, get the Home page and Developer Tools
+cards an item gets, and exist only while the item itself is shown and only in the item's sections, its own `appears`
+narrowing them. A sub-item that repeats the key of an item or of an earlier sub-item of its plugin SHALL be left out.
+
+#### Scenario: Sub-item of a hidden item
+
+- **WHEN** a plugin's navigation item is hidden from the user or from the section and has sub-items
+- **THEN** none of its sub-items is shown there, and their page addresses do not open
+
+#### Scenario: Sub-item with its item's key
+
+- **WHEN** one of a navigation item's sub-items has the key of the item itself
+- **THEN** the item and its other sub-items are shown, and that sub-item is not
+
+### Requirement: Plugin counters and notifications
+
+A plugin's sidebar entry or sub-item SHALL show the counter its plugin sets, and none for `0` or an empty one. When it
+has notifications, its counter SHALL open a panel of the plugin's messages as plain text, by day, the newest first; a
+click on a message SHALL close the panel and run its action, and Mark read SHALL be left to the plugin. When a plugin
+fails or does not answer, its panel SHALL close with an error toast.
+
+#### Scenario: Messages of a sub-item
+
+- **WHEN** a user opens the counter of a navigation sub-item and marks its messages read
+- **THEN** the panel lists the sub-item's own messages, and only its own counter is cleared by its plugin
+
+#### Scenario: Attachment of a message
+
+- **WHEN** a user clicks the attachment of a message, or the location icon next to it, and the plugin gave it an action
+- **THEN** the panel closes and that action runs instead of the message's own
+
+#### Scenario: Plugin that fails to load its messages
+
+- **WHEN** a user opens the counter of an entry whose plugin fails to load its messages
+- **THEN** the panel closes, a toast titled with the entry's label says `Common:SomethingWentWrong`, and the other
+  entries' panels still open
+
+#### Scenario: Messages that cannot be drawn
+
+- **WHEN** a plugin returns an empty entry, or a title that is not text
+- **THEN** the plugin counts as failed, and the page around the panel keeps working
+
+### Requirement: Plugin messages in the portal's sections
+
+A plugin SHALL add its messages to the badge of Files, Rooms, Forms or AI Chat, not Private, for the people its
+filters name. The badge SHALL show the messages and the new files as one number, and appear without new files too. Its
+panel SHALL list each plugin's messages under the plugin's label, by plugin name, above the new files: the three
+newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left out with an error toast.
+
+#### Scenario: Section without new files
+
+- **WHEN** a plugin counts 4 messages for Rooms and no room has new files
+- **THEN** the Rooms badge shows 4 and its panel lists the plugin's messages only
+
+#### Scenario: Only plugin of a section without new files fails
+
+- **WHEN** a user opens the badge of a section that has no new files and its only plugin fails to load its messages
+- **THEN** the panel closes, with the plugin's error toast
+
+#### Scenario: New files that fail to load
+
+- **WHEN** a user opens the badge of a section whose new files fail to load while a plugin's messages do load
+- **THEN** an error toast is shown, the messages stay, and Mark read marks only them
+
+### Requirement: Marking a section's plugin messages read
+
+Mark read in a section's panel SHALL mark its new files and every loaded plugin's messages, and SHALL be absent when
+the section has neither new files nor a plugin that marks its messages. A plugin that fails to mark its messages SHALL
+get an error toast and SHALL NOT keep the files unread. In a panel that lists files by room Mark read SHALL wait until
+they are listed.
+
+#### Scenario: Plugin that fails to mark its messages
+
+- **WHEN** a user marks a section read and the plugin's own marking fails
+- **THEN** the new files are marked read, the panel closes and a toast says `Common:SomethingWentWrong`
 
 ### Requirement: Profile entries
 

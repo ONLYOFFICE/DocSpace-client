@@ -164,6 +164,11 @@ credits cover it.
 - **WHEN** the payer adds administrator seats with too little money in the wallet
 - **THEN** the upgrade is offered as a wallet top-up
 
+#### Scenario: Top-up declined or unconfirmed
+
+- **WHEN** the top-up for an increase is declined, or the billing service fails or does not answer
+- **THEN** the plan stays as it was and the notice says whether the payment was declined or could not be confirmed
+
 ### Requirement: Moving a subscription to wallet billing
 
 When a portal moves to wallet billing, the client SHALL show what the refund of the old subscription covers: nothing
@@ -220,6 +225,11 @@ saving fails. The upcoming payments tab SHALL explain what will be charged, or s
 - **WHEN** the provider refuses a top-up
 - **THEN** its error is shown and the dialog stays open
 
+#### Scenario: Declined or unconfirmed top-up
+
+- **WHEN** the provider declines the top-up, or the billing service fails or does not answer
+- **THEN** the dialog stays open and the notice says whether the payment was declined or could not be confirmed
+
 ### Requirement: Promo credits and codes
 
 Promo credits SHALL be added to the available credits, with an expiry warning within a week, and the spend and the
@@ -264,6 +274,11 @@ backups unavailable, and a switch that fails SHALL report the error and turn bac
 
 - **WHEN** an administrator switches an add-on on without a linked card
 - **THEN** the provider's page opens to link a card
+
+#### Scenario: Storage top-up declined or unconfirmed
+
+- **WHEN** the top-up for a storage purchase is declined, or the billing service fails or does not answer
+- **THEN** no storage is bought, the panel stays open and the notice says whether the payment was declined or could not be confirmed
 
 ### Requirement: Storage add-on
 
@@ -314,8 +329,18 @@ months with their type and a View invoice link opening the provider's page in a 
 
 After the provider's checkout the client SHALL top up the wallet and then perform the purchase it was opened for —
 plan, storage, backups, AI tools, AI search or Docs Connect — step by step, and land on its page. A failed top-up
-SHALL say the card is kept and skip the purchase; a failed purchase SHALL keep the top-up and lead back to the
-add-on. Without payment details the page SHALL lead to the wallet.
+SHALL skip the purchase and say what happened; a failed purchase SHALL keep the top-up and lead back to the add-on.
+Without payment details the page SHALL lead to the wallet.
+
+#### Scenario: Declined top-up
+
+- **WHEN** the provider declines the top-up
+- **THEN** the page says the payment method is kept and the payment declined, and leads back to the add-on
+
+#### Scenario: Unconfirmed top-up
+
+- **WHEN** the billing service fails or does not answer the top-up
+- **THEN** the page asks to check the wallet before topping up again and leads to it
 
 #### Scenario: Failed activation
 

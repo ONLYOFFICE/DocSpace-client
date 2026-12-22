@@ -88,7 +88,7 @@ const nextConfig = {
   basePath: "/sdk",
   outputFileTracingRoot: monorepoRoot,
   outputFileTracingIncludes: {
-    "/forms/**": ["./src/app/(forms)/_styles/*.scss", "./data.zip"],
+    "/forms/**": ["./src/app/(forms)/_styles/*.scss"],
     "/*": [
       docspaceApiSdkTraceGlob,
       "public/locales/*/*.json",

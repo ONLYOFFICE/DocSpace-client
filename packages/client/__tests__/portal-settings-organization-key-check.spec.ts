@@ -221,6 +221,9 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     await page.goto(`${baseUrl}${URL}`);
     await expect(page.getByTestId("organization_key_room")).toHaveCount(2, { timeout: 15000 });
     await expect(page.getByTestId("organization_key_wraps_verified")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_coverage_files")).toHaveText("5 / 5");
+    const unchecked = page.getByTestId("organization_key_coverage_unchecked");
+    await expect(unchecked).toHaveText("5 not checked");
 
     await runCheck(page);
     const result = checkDialog(page).getByTestId("organization_key_wraps_result");
@@ -240,6 +243,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
     await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
+    await expect(unchecked).toHaveText("All files are prepared and checked.");
   });
 
   test("Nothing is deleted without the confirmation and the password", async ({
@@ -280,6 +284,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
       "Files prepared for recovery: 2 of 3",
       "Files prepared for recovery: 1 of 2",
     ]);
+    await expect(page.getByTestId("organization_key_coverage_files")).toHaveText("3 / 5");
   });
 
   test("A check interrupted by a reload goes on and records the time only after a full pass", async ({

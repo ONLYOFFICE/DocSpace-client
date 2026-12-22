@@ -59,6 +59,7 @@ import { adminOnlyUser, successSelf } from "@docspace/shared/__mocks__/handlers/
 import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
 import { encryptFile } from "@docspace/shared/services/encryption/file-keys";
 import { wrapDekForRecoveryKey } from "@docspace/shared/services/encryption/hpke";
+import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
 import { http } from "msw";
@@ -93,6 +94,7 @@ const ALICE_ID = "55555555-5555-4555-8555-555555555555";
 const GONE_ID = "77777777-7777-4777-8777-777777777777";
 const ROOM_A = 9800;
 const ROOM_B = 9810;
+const ROOM_C = 9820;
 const NAMES: Record<string, string> = {
   [OWNER_ID]: "Owner",
   [ALICE_ID]: "Alice Moore",
@@ -100,6 +102,8 @@ const NAMES: Record<string, string> = {
 };
 
 const owner = { ...adminOnlyUser, id: OWNER_ID, isOwner: true, displayName: "Owner" };
+// The owner of the portal who holds the seeded key and is a member of rooms.
+const memberOwner = { ...owner, id: USER_ID, displayName: NAMES[USER_ID] };
 const outsider = { ...adminOnlyUser, id: OUTSIDER_ID, displayName: "Admin User" };
 
 const memberKey = () => {
@@ -132,9 +136,31 @@ const seed = async (id: number, held = false): Promise<EncryptedFileSeed> => {
   };
 };
 
+/** A file not prepared for recovery, whose only entry the user made for themselves. */
+const seedNotPrepared = async (id: number): Promise<EncryptedFileSeed> => {
+  const { keyPair } = seededIdentity();
+  const plain = new TextEncoder().encode(`file ${id}`);
+  const { encryptedBlob, dek } = await encryptFile(plain, { fileName: `file-${id}.txt` });
+  return {
+    id,
+    title: `file-${id}.txt`,
+    serverTitle: `${crypto.randomUUID()}.txt`,
+    size: plain.byteLength,
+    encrypted: true,
+    fileKeys: await wrapDekForRecipients({
+      dek,
+      senderIdentity: keyPair,
+      senderUserId: USER_ID,
+      recipients: [{ userId: USER_ID, publicKey: memberKey().publicKey }],
+      fileId: id,
+    }),
+    bytes: new Uint8Array(await encryptedBlob.arrayBuffer()),
+  };
+};
+
 type TPortal = {
   recovery: RecoveryKeyHandlerHandle;
-  rooms: EncryptedFilesHandlerHandle[];
+  roomsById: Record<number, EncryptedFilesHandlerHandle>;
   signInAsMember: () => void;
 };
 
@@ -143,7 +169,18 @@ type TPortal = {
  * `caller`: room A of an acting owner, which the member is not in, and room B
  * whose owner was removed, which the member is in with the keys of its files.
  */
-const servePortal = async (mockRequest: WorkerFixture, caller: typeof owner): Promise<TPortal> => {
+const servePortal = async (
+  mockRequest: WorkerFixture,
+  caller: typeof owner,
+  options: {
+    /** The owner of room B in the place of the removed one. */
+    ownerOfB?: string;
+    /** Room B is archived, and its member lacks the keys of its files. */
+    archivedB?: boolean;
+    /** Room C with two files not prepared, and one more in room A. */
+    notPrepared?: boolean;
+  } = {},
+): Promise<TPortal> => {
   const self: { current: unknown } = { current: caller };
   const recovery: { current: RecoveryKeyHandlerHandle | null } = { current: null };
   const key = memberKey();
@@ -186,7 +223,7 @@ const servePortal = async (mockRequest: WorkerFixture, caller: typeof owner): Pr
     ...recoveryKeyHandlers(TEST_PORT, {
       existing: RECOVERY_KEY as never,
       userId: String(caller.id),
-      ownerId: OWNER_ID,
+      ownerId: caller.isOwner ? String(caller.id) : OWNER_ID,
       docSpaceAdmins: [OUTSIDER_ID],
       handle: recovery,
     }),
@@ -205,12 +242,29 @@ const servePortal = async (mockRequest: WorkerFixture, caller: typeof owner): Pr
   // One handler of the room keys serves both rooms: a second one would answer 404 for the first room.
   const access: { current: PrivacyroomAccessHandlerHandle | null } = { current: null };
   mockRequest.use(...privacyroomAccessHandlers(TEST_PORT, { handle: access }));
-  const rooms: EncryptedFilesHandlerHandle[] = [];
+  const roomsById: TPortal["roomsById"] = {};
   // Room A comes last: the handlers added last answer first, and the member downloads only from room A.
-  for (const room of [
-    { roomId: ROOM_B, ownerId: GONE_ID, members: [memberPair], files: [await seed(9811, true)] },
+  const served = [
+    {
+      roomId: ROOM_B,
+      ownerId: options.ownerOfB ?? GONE_ID,
+      members: [memberPair],
+      files: [await seed(9811, !options.archivedB)],
+      archived: options.archivedB,
+    },
     { roomId: ROOM_A, ownerId: ALICE_ID, members: [], files: [await seed(9801), await seed(9802)] },
-  ]) {
+  ];
+  if (options.notPrepared) {
+    served[1].files.push({ ...(await seed(9803)), fileKeys: [] });
+    served.push({
+      roomId: ROOM_C,
+      ownerId: ALICE_ID,
+      members: [memberPair],
+      files: [await seedNotPrepared(9821), await seedNotPrepared(9822)],
+      archived: false,
+    });
+  }
+  for (const room of served) {
     const files: { current: EncryptedFilesHandlerHandle | null } = { current: null };
     mockRequest.use(
       ...encryptedFilesHandlers(TEST_PORT, {
@@ -219,6 +273,7 @@ const servePortal = async (mockRequest: WorkerFixture, caller: typeof owner): Pr
         currentUserId: USER_ID,
         roomUserKeys: room.members,
         title: `Room ${room.roomId}`,
+        archived: room.archived,
         initialFiles: room.files,
         handle: files,
       }),
@@ -227,11 +282,11 @@ const servePortal = async (mockRequest: WorkerFixture, caller: typeof owner): Pr
       { id: key.id, userId: USER_ID, publicKey: key.publicKey, privateKeyEnc: "" },
     ]);
     files.current!.setRecoveryKey({ id: RECOVERY_KEY.id, state: "active" });
-    rooms.unshift(files.current!);
+    roomsById[room.roomId] = files.current!;
   }
   return {
     recovery: recovery.current!,
-    rooms,
+    roomsById,
     signInAsMember: () => {
       self.current = null;
       recovery.current!.setCaller(USER_ID);
@@ -246,6 +301,19 @@ const choose = async (page: Page, name: string) => {
   await page.locator('[data-testid^="selector-item-"]').filter({ hasText: name }).click();
   await page.getByTestId("selector_submit_button").click();
 };
+
+const navigateInApp = (page: Page, url: string) =>
+  page.evaluate(
+    (to) => (window as unknown as { DocSpace: { navigate: (to: string) => void } }).DocSpace.navigate(to),
+    url,
+  );
+
+/** The files of a room that hold an entry for the recovery key. */
+const preparedIn = (portal: TPortal, roomId: number) =>
+  portal.roomsById[roomId]
+    .getFiles()
+    .filter((file) => file.fileKeys.some((key) => String(key.userId) === RECOVERY_KEY.id))
+    .map((file) => file.id);
 
 /** Every value the page keeps in its storages, by where it is kept. */
 const storages = (page: Page) =>
@@ -331,7 +399,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     });
     await expectScreenshot(page, ["desktop", "organization-key", "rooms-hand-out.png"]);
     expect(
-      portal.rooms[0]
+      portal.roomsById[ROOM_A]
         .getFiles()
         .filter((file) => file.fileKeys.some((k) => String(k.userId) === USER_ID))
         .map((file) => file.id),
@@ -350,10 +418,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
 
     portal.signInAsMember();
     await seedEncryptionKey(page, mockRequest, baseUrl);
-    await page.evaluate(
-      (url) => (window as unknown as { DocSpace: { navigate: (to: string) => void } }).DocSpace.navigate(url),
-      `/encrypted/${ROOM_A}/filter?folder=${ROOM_A}`,
-    );
+    await navigateInApp(page, `/encrypted/${ROOM_A}/filter?folder=${ROOM_A}`);
     // The member's device has not confirmed the recovery key yet.
     const trust = page.getByRole("dialog", { name: "Trust the organization key?" });
     await expect(trust).toBeVisible({ timeout: 20000 });
@@ -376,11 +441,6 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await page.goto(`${baseUrl}${URL}`);
     const row = rowOf(page, ROOM_B);
     await expect(row.getByTestId("organization_key_room_owner_gone")).toBeVisible({ timeout: 15000 });
-    await rowOf(page, ROOM_A).getByTestId("organization_key_room_menu").click();
-    await expect(page.getByTestId("organization_key_room_add")).toBeVisible();
-    await expect(page.getByTestId("organization_key_room_assign_owner")).toHaveCount(0);
-    await page.keyboard.press("Escape");
-
     await row.getByTestId("organization_key_room_menu").click();
     await page.getByTestId("organization_key_room_assign_owner").click();
     await choose(page, "Bob Brown");
@@ -395,6 +455,124 @@ test.describe("Organization key: the private rooms of the portal", () => {
     expect(portal.recovery.getAudit().map((event) => event.action)).toContain(
       "RecoveryKeyRoomOwnerAssigned",
     );
+  });
+
+  test("An owner is assigned to a room whose owner is active", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const portal = await servePortal(mockRequest, owner, { ownerOfB: ALICE_ID });
+    portal.recovery.setDocSpaceAdmin(USER_ID, true);
+    await page.goto(`${baseUrl}${URL}`);
+    const row = rowOf(page, ROOM_B);
+    await expect(row).toContainText("Alice Moore", { timeout: 15000 });
+    await expect(row.getByTestId("organization_key_room_owner_gone")).toHaveCount(0);
+
+    await row.getByTestId("organization_key_room_menu").click();
+    await page.getByTestId("organization_key_room_assign_owner").click();
+    await choose(page, "Bob Brown");
+    await expect(page.getByTestId("organization_key_room_owner_acting")).toHaveText(
+      "Alice Moore will become a room manager and will get an email.",
+    );
+    await expectScreenshot(page, ["desktop", "organization-key", "rooms-assign-owner-acting.png"]);
+    await page.getByTestId("organization_key_room_owner_confirm").click();
+
+    await expect(row).toContainText("Bob Brown");
+    expect(portal.recovery.getEmails().map(({ to, roomId }) => ({ to, roomId }))).toEqual([
+      { to: ALICE_ID, roomId: ROOM_B },
+    ]);
+  });
+
+  test("An archived room gets an owner after its member gets the keys", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    const portal = await servePortal(mockRequest, owner, { archivedB: true });
+    portal.recovery.setDocSpaceAdmin(USER_ID, true);
+    await page.goto(`${baseUrl}${URL}`);
+    const row = rowOf(page, ROOM_B);
+    await expect(row.getByTestId("organization_key_room_archived")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByTestId("organization_key_coverage_files")).toHaveText("3 / 3");
+    await expect(page.getByTestId("organization_key_coverage_unchecked")).toHaveText("3 not checked");
+    await expect(page.getByTestId("organization_key_cover_all")).toHaveCount(0);
+
+    await row.getByTestId("organization_key_room_menu").click();
+    await expect(page.getByTestId("organization_key_room_restore")).toBeVisible();
+    await expect(page.getByTestId("organization_key_room_add")).toHaveCount(0);
+    await expectScreenshot(page, ["desktop", "organization-key", "rooms-archived.png"]);
+    await page.getByTestId("organization_key_room_assign_owner").click();
+    await choose(page, "Bob Brown");
+    await page.getByTestId("organization_key_room_owner_confirm").click();
+    await expect(page.getByTestId("organization_key_room_owner_refused")).toContainText(
+      "Hand over the keys first.",
+    );
+    await page.getByTestId("organization_key_room_owner_add").click();
+
+    const handOut = page.getByRole("dialog").filter({ hasText: "Restore access" });
+    await expect(handOut.getByTestId("restore_access_key")).toHaveCount(1, { timeout: 15000 });
+    await handOut.getByTestId("restore_access_fingerprint_compared").click();
+    await handOut.getByTestId("restore_access_continue").click();
+    const words = page.getByRole("dialog", { name: "Restore access" });
+    await words.locator("#recoveryPhraseInput").fill(KEY_WORDS);
+    await words.getByRole("button", { name: "Continue" }).click();
+    await expect(handOut.getByRole("status")).toHaveText("Keys handed over for 1 files.", {
+      timeout: 30000,
+    });
+    await handOut.getByTestId("restore_access_close").click();
+
+    await page.getByTestId("organization_key_room_owner_confirm").click();
+    await expect(row).toContainText("Bob Brown");
+    await expect(row.getByTestId("organization_key_room_owner_gone")).toHaveCount(0);
+    // Nobody joined the room: its member only got the keys.
+    expect(
+      portal.recovery.getRequests().filter((r) => r.method === "PUT" && r.url.endsWith("/members")),
+    ).toEqual([]);
+  });
+
+  test("All files of the member's rooms are prepared from the tab", async ({
+    page,
+    mockRequest,
+    baseUrl,
+    wsMock,
+  }) => {
+    test.slow();
+    const portal = await servePortal(mockRequest, memberOwner, { notPrepared: true });
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+      privateRoomListHandler(TEST_PORT, { roomId: ROOM_C, title: `Room ${ROOM_C}`, ownerId: ALICE_ID }),
+    );
+    await wsMock.setupWebSocketMock();
+    await seedEncryptionKey(page, mockRequest, baseUrl);
+    await expect(page.getByText(/Your organization uses a recovery key/)).toBeVisible({
+      timeout: 15000,
+    });
+    await navigateInApp(page, URL);
+
+    const files = page.getByTestId("organization_key_coverage_files");
+    await expect(files).toHaveText("3 / 6", { timeout: 15000 });
+    await expect(page.getByTestId("organization_key_cover_others")).toContainText(
+      `Room ${ROOM_A} (Alice Moore)`,
+    );
+    await expect(page.getByTestId("organization_key_cover_others")).not.toContainText(
+      `Room ${ROOM_C}`,
+    );
+    await expectScreenshot(page, ["desktop", "organization-key", "rooms-not-prepared.png"]);
+
+    await page.getByTestId("organization_key_cover_all").click();
+    const question = page.getByRole("dialog", { name: "Allow recovery of your files?" });
+    await question.getByRole("button", { name: "Not now" }).click();
+    await expect(question).toBeHidden();
+    expect(preparedIn(portal, ROOM_C)).toEqual([]);
+
+    await page.getByTestId("organization_key_cover_all").click();
+    await question.getByRole("button", { name: "Allow recovery" }).click();
+    await expect.poll(() => preparedIn(portal, ROOM_C), { timeout: 20000 }).toEqual([9821, 9822]);
+    wsMock.emitSocketEvent("s:change-recovery-key-coverage");
+    await expect(files).toHaveText("5 / 6");
+    wsMock.closeConnection();
   });
 
   test("An administrator outside the list sees no rooms", async ({ page, mockRequest, baseUrl }) => {

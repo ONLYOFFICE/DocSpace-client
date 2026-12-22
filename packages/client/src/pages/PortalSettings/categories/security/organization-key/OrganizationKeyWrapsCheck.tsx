@@ -250,33 +250,35 @@ export const WrapsCheckDialog = ({
           </div>
         </ModalDialog.Body>
         <ModalDialog.Footer>
-          {canDelete ? (
-            <Button
-              primary
-              size={ButtonSize.normal}
-              scale
-              label={t("Common:OrganizationKeyCheckWrapsDelete")}
-              testId="organization_key_wraps_delete"
-              onClick={() => setIsDeleting(true)}
-            />
-          ) : null}
-          {inMemory ? (
-            <Button
-              size={ButtonSize.normal}
-              scale
-              label={t("Common:OrganizationKeyCheckWrapsStop")}
-              testId="organization_key_wraps_stop"
-              onClick={() => session.current?.close()}
-            />
-          ) : (
-            <Button
-              size={ButtonSize.normal}
-              scale
-              label={t("Common:CloseButton")}
-              testId="organization_key_wraps_close"
-              onClick={onClose}
-            />
-          )}
+          <div className={styles.stackedButtons}>
+            {canDelete ? (
+              <Button
+                primary
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:OrganizationKeyCheckWrapsDelete")}
+                testId="organization_key_wraps_delete"
+                onClick={() => setIsDeleting(true)}
+              />
+            ) : null}
+            {inMemory ? (
+              <Button
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:OrganizationKeyCheckWrapsStop")}
+                testId="organization_key_wraps_stop"
+                onClick={() => session.current?.close()}
+              />
+            ) : (
+              <Button
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:CloseButton")}
+                testId="organization_key_wraps_close"
+                onClick={onClose}
+              />
+            )}
+          </div>
         </ModalDialog.Footer>
       </ModalDialog>
       {isDeleting && result ? (

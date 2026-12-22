@@ -146,3 +146,11 @@
 .error {
   color: var(--color-error);
 }
+
+// The label of the deletion does not fit half of the dialog.
+.stackedButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}

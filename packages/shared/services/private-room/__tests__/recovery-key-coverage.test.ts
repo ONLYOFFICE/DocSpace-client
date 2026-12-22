@@ -4,7 +4,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateIdentityKeyPair } from "../../encryption/identity";
-import { generateDEK } from "../../encryption/file-keys";
+import { encryptFile, generateDEK } from "../../encryption/file-keys";
 import { wrapDekForRecipients } from "../../encryption/room-file-access";
 import {
   registerKeyMismatchHandler,
@@ -283,6 +283,136 @@ describe("Existing files are covered by a pass in the background", () => {
       env.readOwn.mock.calls.map(([fileIds]) => (fileIds as number[]).length),
     ).toEqual([200, 200, 200, 200, 200]);
     expect(writtenIds()).toEqual([[1], [201], [401], [601], [801]]);
+  });
+});
+
+describe("Existing files are covered by a pass in the background: the comparison with the file", () => {
+  const BOB = "22222222-2222-4222-8222-222222222222";
+  let bob: IdentityKeyPair;
+  const headers = new Map<string, Uint8Array | null>();
+  const fetched = vi.fn(async (url: string, _init?: RequestInit) => {
+    const header = headers.get(url);
+    return header
+      ? new Response(header.slice() as BodyInit, { status: 206 })
+      : new Response(null, { status: 500 });
+  });
+  const publicKeyOf = (pair: IdentityKeyPair) =>
+    arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
+
+  /** A file whose entry for Alice Bob made, with the header of a file under `fileDek`. */
+  const entryOfBob = async (
+    fileId: number,
+    { fileDek, fileName = "report.docx" }: { fileDek?: Uint8Array; fileName?: string | null } = {},
+  ) => {
+    const dek = generateDEK();
+    const { encryptedBlob } = await encryptFile(new Uint8Array(64), {
+      dek: (fileDek ?? dek).slice(),
+      ...(fileName === null ? {} : { fileName }),
+    });
+    const viewUrl = `https://portal.test/file-${fileId}`;
+    headers.set(viewUrl, new Uint8Array(await encryptedBlob.slice(0, 4096).arrayBuffer()));
+    const fileKeys = await wrapDekForRecipients({
+      dek,
+      senderIdentity: bob,
+      senderUserId: BOB,
+      recipients: [{ userId: ALICE, publicKey: publicKeyOf(alice) }],
+      fileId,
+    });
+    return { fileId, fileKeys, viewUrl };
+  };
+
+  beforeAll(async () => {
+    bob = await generateIdentityKeyPair();
+  });
+
+  beforeEach(() => {
+    headers.clear();
+    fetched.mockClear();
+    vi.stubGlobal("fetch", fetched);
+    env.roomKeys.mockResolvedValue([
+      { userId: ALICE, publicKey: publicKeyOf(alice) },
+      { userId: BOB, publicKey: publicKeyOf(bob) },
+    ]);
+  });
+
+  it("Entry the user wrote", async () => {
+    reportNames([1, 2]);
+    env.readOwn.mockImplementation(async (ids: number[]) =>
+      Promise.all(
+        ids.map(async (fileId) => ({
+          fileId,
+          fileKeys: await ownEntry(fileId),
+          viewUrl: `https://portal.test/file-${fileId}`,
+        })),
+      ),
+    );
+
+    expect((await run()).covered).toBe(2);
+    expect(fetched).not.toHaveBeenCalled();
+  });
+
+  it("Entry somebody else wrote", async () => {
+    reportNames([1]);
+    env.readOwn.mockResolvedValue([await entryOfBob(1)]);
+
+    expect((await run()).covered).toBe(1);
+    expect(fetched.mock.calls).toEqual([
+      ["https://portal.test/file-1", { headers: { Range: "bytes=0-4095" } }],
+    ]);
+  });
+
+  it("Entry of somebody else that does not fit the file", async () => {
+    reportNames([1, 2]);
+    env.readOwn.mockResolvedValue([
+      await entryOfBob(1, { fileDek: generateDEK() }),
+      await entryOfBob(2),
+    ]);
+
+    expect(await run()).toEqual({ covered: 1, refused: 0, failed: 0 });
+    expect(writtenIds()).toEqual([[2]]);
+  });
+
+  describe("Header that cannot be read", () => {
+    it.each([
+      ["the request is refused", (url: string) => headers.set(url, null)],
+      ["the bytes are no header", (url: string) => headers.set(url, new Uint8Array(4096))],
+    ])("%s", async (_why, spoil) => {
+      reportNames([1, 2]);
+      const broken = await entryOfBob(1);
+      spoil(broken.viewUrl);
+      env.readOwn.mockResolvedValue([broken, await entryOfBob(2)]);
+
+      expect(await run()).toEqual({ covered: 1, refused: 0, failed: 0 });
+      expect(writtenIds()).toEqual([[2]]);
+    });
+
+    it("the header holds no name", async () => {
+      reportNames([1]);
+      env.readOwn.mockResolvedValue([await entryOfBob(1, { fileName: null })]);
+
+      expect(await run()).toEqual({ covered: 0, refused: 0, failed: 0 });
+      expect(env.write).not.toHaveBeenCalled();
+    });
+
+    it("the answer names no address", async () => {
+      reportNames([1]);
+      env.readOwn.mockResolvedValue([{ ...(await entryOfBob(1)), viewUrl: undefined }]);
+
+      expect((await run()).covered).toBe(0);
+      expect(fetched).not.toHaveBeenCalled();
+    });
+  });
+
+  it("Recovery key changes while the headers are read", async () => {
+    reportNames([1]);
+    env.readOwn.mockResolvedValue([await entryOfBob(1)]);
+    fetched.mockImplementationOnce(async (url: string) => {
+      env.trusted = null;
+      return new Response(headers.get(url)!.slice() as BodyInit, { status: 206 });
+    });
+
+    expect((await run()).stopped).toBe("key-changed");
+    expect(env.write).not.toHaveBeenCalled();
   });
 });
 

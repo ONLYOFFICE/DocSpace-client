@@ -43,7 +43,8 @@ import { getRooms } from "../../api/rooms";
 import RoomsFilter from "../../api/rooms/filter";
 import { RoomSearchArea } from "../../enums";
 import { wipeDek } from "../encryption/file-keys";
-import { wrapDekForRecoveryKey } from "../encryption/hpke";
+import { checkFileKey, headerNameOf } from "../encryption/header-check";
+import { inspectWrap, wrapDekForRecoveryKey } from "../encryption/hpke";
 import {
   type RoomMemberPublicKey,
   unwrapDekForCurrentUser,
@@ -58,6 +59,7 @@ import {
 import { SecretStorage } from "../encryption/secret-storage";
 import type { IdentityKeyPair } from "../encryption/types";
 import { base64ToArrayBuffer } from "../encryption/utils";
+import { fetchHeaderBytes, forEachHeader } from "./encrypted-filename-recovery";
 import { loadFileSenderKeysSafe, loadRoomMemberKeys } from "./room-member-keys";
 
 /** Ids of one page of the server's report, as measured (design.md, "Measured"). */
@@ -111,6 +113,19 @@ async function openOwnEntry(
   }
 }
 
+/** An entry the caller wrote is trusted; the key of any other has to open the name in the header of the file. */
+// Spec: private-rooms/encryption-core, "Existing files are covered by a pass in the background"
+async function fitsFile(
+  file: TOwnFileKeysBatch,
+  dek: Uint8Array,
+  userId: string,
+): Promise<boolean> {
+  const entry = file.fileKeys?.find((k) => String(k.userId) === userId);
+  if (entry && inspectWrap(entry.privateKeyEnc).senderUserId === userId) return true;
+  const header = file.viewUrl ? await fetchHeaderBytes(file.viewUrl) : null;
+  return (await checkFileKey(dek, headerNameOf(header ?? undefined))) === "good";
+}
+
 /**
  * The pass over one room: every file the server reports without an entry for
  * the recovery key and with one of the caller gets that entry. The state lives
@@ -155,12 +170,13 @@ export async function coverRoomForRecoveryKey(
       return false;
     }
     const own = await getOwnFileEncryptionKeysBatch(fileIds);
-    const items = [];
-    for (const file of own) {
-      if (!file.fileKeys?.length) continue;
+    const items: Parameters<typeof setFileEncryptionKeysBatch>[0] = [];
+    await forEachHeader(own, async (file) => {
+      if (!file.fileKeys?.length) return;
       const dek = await openOwnEntry(file, roomId, roomKeys, userId, identity);
-      if (!dek) continue;
+      if (!dek) return;
       try {
+        if (!(await fitsFile(file, dek, userId))) return;
         const privateKeyEnc = await wrapDekForRecoveryKey({
           dek,
           makerUserId: userId,
@@ -177,7 +193,8 @@ export async function coverRoomForRecoveryKey(
       } finally {
         wipeDek(dek);
       }
-    }
+    });
+    items.sort((a, b) => a.fileId - b.fileId);
     if (!stillAllowed()) return false;
     if (items.length === 0) return true;
     let written: Awaited<ReturnType<typeof setFileEncryptionKeysBatch>>;

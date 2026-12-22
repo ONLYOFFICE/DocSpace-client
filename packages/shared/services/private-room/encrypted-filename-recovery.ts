@@ -88,6 +88,20 @@ export async function fetchHeaderBytes(
   }
 }
 
+/** Runs `work`, which reads the header of a file, for every item, a few at a time. */
+export async function forEachHeader<T>(
+  items: readonly T[],
+  work: (item: T) => Promise<void>,
+): Promise<void> {
+  const queue = items.slice();
+  const worker = async () => {
+    for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
+      await work(next);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(MAX_PARALLEL, queue.length) }, worker));
+}
+
 function recoverOne(
   file: RecoveryCandidate,
   userId: string,
@@ -212,18 +226,7 @@ export async function recoverEncryptedFilenames(
   const roomMemberKeys = await loadRoomMemberKeysSafe(roomId);
   if (roomMemberKeys.length === 0) return;
 
-  const queue = candidates.slice();
-  const workers: Promise<void>[] = [];
-  for (let i = 0; i < Math.min(MAX_PARALLEL, queue.length); i++) {
-    workers.push(
-      (async () => {
-        while (queue.length > 0) {
-          const next = queue.shift();
-          if (!next) return;
-          await recoverOne(next, userId, identity, roomMemberKeys);
-        }
-      })(),
-    );
-  }
-  await Promise.all(workers);
+  await forEachHeader(candidates, (next) =>
+    recoverOne(next, userId, identity, roomMemberKeys),
+  );
 }

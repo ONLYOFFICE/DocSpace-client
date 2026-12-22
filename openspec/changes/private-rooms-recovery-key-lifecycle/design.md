@@ -109,8 +109,16 @@ Non-goals: two keys at once, a server copy of any private half, offline work.
 6. **The recovery asks for headers before it issues**, in the batch size of the
    check. A failed request for headers is a room not finished, never a bad entry.
 7. **The pass compares only entries somebody else wrote**, by the `viewUrl` of the
-   batch read, with the range request that reads encrypted names. Task 6.4
-   measures the requests per room; the numbers go here.
+   batch read, with the range request that reads encrypted names, five at a time.
+   Measured on 2026-12-22 for a room of 200 files, in Node with real ciphers, API
+   answers without delay and a local server that answers a range request after the
+   named delay; the median of five runs. A browser and the stand were not measured.
+
+   | Entries of the room | API requests | Header requests | 20 ms | 100 ms |
+   |---|---|---|---|---|
+   | before, any entries | 3 | 0 | 0.8 s | 0.8 s |
+   | after, all written by the user | 3 | 0 | 0.8 s | 0.8 s |
+   | after, all written by others | 3 | 200 | 1.7 s | 5.5 s |
 8. **A disabled key is a third case, not "no key".** `FilesSettingsStore` keeps
    `activeRecoveryKey` as it is, so every writer stops by itself, and adds the
    disabled key for the tab and for opening issued files.

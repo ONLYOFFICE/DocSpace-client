@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "ඔබට නව වචන 24ක් ලැබෙනු ඇත. දැනටමත් සූදානම් කර ඇති ගොනු ඔබ ඒවා නව යතුරට ගෙන යන තෙක් පෙර යතුර සමඟ පවතී; ඉන්පසු හිමිකරු පෙර ගබඩා කළ යතුරු මකා දමයි. නව යතුර සමාලෝචනය කරන ලෙස සෑම පරිශීලකයෙකුගෙන්ම ඉල්ලා සිටිනු ඇත.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "ඔබ කාමර කළමණාකරු බවට පත් වේ.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} කාමර කළමණාකරු බවට පත් වන අතර විද්‍යුත් තැපෑලක් ලැබේ.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} සතුව තවමත් මෙම කාමරයේ සියලුම ගොනුවල යතුරු නොමැත. එහි සමහර ගොනු පෙර යතුරෙන් පමණක් සූදානම් කර ඇත: පළමුව ගොනු ගෙන යන්න, ඉන්පසු යතුරු භාර දෙන්න.",
   "OrganizationKeyRoomHandOutFailed": "ගොනු {{count}}ක යතුරු භාර දීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "OrganizationKeyStateChanged": "යතුර වෙනත් අයෙකු විසින් වෙනස් කර ඇත. පිටුව එහි වත්මන් තත්ත්වය පෙන්වයි.",
   "OrganizationKeyWordsReminder": "වචන 24 තවමත් ඔබ සතුව ඇති දැයි පරීක්ෂා කරන්න.",

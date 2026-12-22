@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Otrzymasz 24 nowe słowa. Już przygotowane pliki pozostają przy poprzednim kluczu, dopóki nie przeniesiesz ich do nowego; następnie właściciel usuwa poprzednie zapisane klucze. Każdy użytkownik zostanie poproszony o sprawdzenie nowego klucza.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Zostaniesz menedżerem pokoju.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} zostanie menedżerem pokoju i otrzyma wiadomość e-mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} nie ma jeszcze kluczy do wszystkich plików tego pokoju. Niektóre jego pliki są przygotowane tylko poprzednim kluczem: najpierw przenieś pliki, a potem przekaż klucze.",
   "OrganizationKeyRoomHandOutFailed": "Liczba plików, których kluczy nie udało się przekazać: {{count}}. Spróbuj ponownie.",
   "OrganizationKeyStateChanged": "Klucz został zmieniony przez kogoś innego. Strona pokazuje jego aktualny stan.",
   "OrganizationKeyWordsReminder": "Sprawdź, czy nadal masz te 24 słowa.",

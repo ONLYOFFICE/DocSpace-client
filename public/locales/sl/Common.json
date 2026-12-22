@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Prejeli boste 24 novih besed. Že pripravljene datoteke ostanejo pri prejšnjem ključu, dokler jih ne prenesete na novega; nato lastnik izbriše prejšnje shranjene ključe. Vsak uporabnik bo pozvan, naj pregleda novi ključ.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Postali boste upravljalec sobe.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} bo upravljalec sobe in bo prejel e-poštno sporočilo.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} še nima ključev vseh datotek te sobe. Nekatere njene datoteke so pripravljene samo s prejšnjim ključem: najprej prenesite datoteke, nato predajte ključe.",
   "OrganizationKeyRoomHandOutFailed": "Število datotek, katerih ključev ni bilo mogoče predati: {{count}}. Poskusite znova.",
   "OrganizationKeyStateChanged": "Ključ je spremenil nekdo drug. Stran prikazuje njegovo trenutno stanje.",
   "OrganizationKeyWordsReminder": "Preverite, ali še imate teh 24 besed.",

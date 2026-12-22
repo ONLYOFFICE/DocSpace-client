@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Riceverà 24 nuove parole. I file già preparati restano con la chiave precedente finché non li trasferisce a quella nuova; poi il proprietario elimina le chiavi memorizzate precedenti. A ogni utente verrà chiesto di verificare la nuova chiave.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Lei diventerà manager della stanza.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} diventerà manager della stanza e riceverà un'e-mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} non possiede ancora le chiavi di tutti i file di questa stanza. Alcuni dei suoi file sono preparati solo con la chiave precedente: trasferisca prima i file, poi consegni le chiavi.",
   "OrganizationKeyRoomHandOutFailed": "Impossibile consegnare le chiavi di {{count}} file. Riprova.",
   "OrganizationKeyStateChanged": "La chiave è stata modificata da un'altra persona. La pagina mostra il suo stato attuale.",
   "OrganizationKeyWordsReminder": "Verifica di avere ancora le 24 parole.",

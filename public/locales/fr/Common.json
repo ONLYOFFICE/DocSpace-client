@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Vous obtiendrez 24 nouveaux mots. Les fichiers déjà préparés restent liés à l'ancienne clé jusqu'à ce que vous les transfériez vers la nouvelle ; le propriétaire supprime ensuite les anciennes clés stockées. Chaque utilisateur sera invité à vérifier la nouvelle clé.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Vous deviendrez responsable de salle.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} deviendra responsable de salle et recevra un e-mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} ne possède pas encore les clés de tous les fichiers de cette salle. Certains de ses fichiers sont préparés uniquement avec l'ancienne clé : transférez d'abord les fichiers, puis remettez les clés.",
   "OrganizationKeyRoomHandOutFailed": "Les clés de {{count}} fichiers n'ont pas pu être transmises. Réessayez.",
   "OrganizationKeyStateChanged": "La clé a été modifiée par quelqu'un d'autre. La page affiche son état actuel.",
   "OrganizationKeyWordsReminder": "Vérifiez que vous avez toujours les 24 mots.",

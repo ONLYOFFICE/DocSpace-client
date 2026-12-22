@@ -34,6 +34,7 @@
  */
 
 import { hasActiveRecoveryKey } from "../../context/recovery-key";
+import { getSettingsFiles } from "../../api/files";
 import {
   getRecoveryFiles,
   getRecoveryRooms,
@@ -46,7 +47,7 @@ import type {
   TRecoveryRoom,
   TRecoveryUserKey,
 } from "../../api/privacy/types";
-import type { RecoverySession } from "../encryption/recovery-session";
+import { type RecoverySession, RecoverySessionError } from "../encryption/recovery-session";
 import { readRecoveryHeaders } from "./recovery-key-headers";
 
 const ROOMS_PAGE = 100;
@@ -137,6 +138,12 @@ async function restoreRoom(params: {
         // Spec: private-rooms/encryption-core, "Trust in the recovery key ends with its conditions"
         if (!hasActiveRecoveryKey()) throw new Error("The recovery key is not active");
         const written = await setRecoveryAccess(userId, room.roomId, items);
+        // 409: the user holds the key already, or it was issued with a key replaced meanwhile and is not stored.
+        if (
+          written.some((item) => item.error?.statusCode === 409) &&
+          (await getSettingsFiles()).recoveryKey?.id !== session.keyId
+        )
+          throw new RecoverySessionError("The recovery key was changed during the recovery");
         const accepted = written.filter(
           (item) => !item.error || item.error.statusCode === 409,
         );
@@ -176,10 +183,11 @@ export async function restoreUserAccess(params: {
     if (!session.isOpen) return rooms;
     try {
       await restoreRoom({ session, userId, userKey, room, report });
-    } catch {
+    } catch (error) {
       if (!session.isOpen) return rooms;
       room.unfinished = true;
       report();
+      if (error instanceof RecoverySessionError) throw error;
       // The refusal of a room has the status of the refusal of the key. This request asks for
       // no room: it fails, and ends the recovery, when the key is gone or the server is.
       await getRecoveryUserKeys(userId);

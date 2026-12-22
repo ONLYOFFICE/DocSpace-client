@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Recibirá 24 palabras nuevas. Los archivos ya preparados siguen con la clave anterior hasta que los traspase a la nueva; después, el propietario elimina las claves almacenadas anteriores. Se pedirá a cada usuario que revise la nueva clave.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Usted pasará a ser gestor de sala.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} pasará a ser gestor de sala y recibirá un correo electrónico.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} aún no tiene las claves de todos los archivos de esta sala. Algunos de sus archivos están preparados solo con la clave anterior: traspase primero los archivos y luego entregue las claves.",
   "OrganizationKeyRoomHandOutFailed": "No se pudieron entregar las claves de {{count}} archivos. Inténtelo de nuevo.",
   "OrganizationKeyStateChanged": "Otra persona ha cambiado la clave. La página muestra su estado actual.",
   "OrganizationKeyWordsReminder": "Compruebe que aún conserva las 24 palabras.",

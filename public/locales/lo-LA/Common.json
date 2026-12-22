@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "ທ່ານຈະໄດ້ຮັບ 24 ຄຳໃໝ່. ໄຟລ໌ທີ່ກຽມໄວ້ແລ້ວຈະຍັງຢູ່ກັບຄີເກົ່າຈົນກວ່າທ່ານຈະໂອນພວກມັນໄປຫາຄີໃໝ່; ຈາກນັ້ນເຈົ້າຂອງຈະລຶບຄີເກົ່າທີ່ເກັບໄວ້. ຜູ້ໃຊ້ທຸກຄົນຈະຖືກຂໍໃຫ້ກວດເບິ່ງຄີໃໝ່.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "ທ່ານຈະກາຍເປັນຜູ້ຈັດການຫ້ອງ.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} ຈະກາຍເປັນຜູ້ຈັດການຫ້ອງ ແລະ ຈະໄດ້ຮັບອີເມວ.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} ຍັງບໍ່ມີຄີຂອງທຸກໄຟລ໌ໃນຫ້ອງນີ້. ບາງໄຟລ໌ຂອງຫ້ອງຖືກກຽມດ້ວຍຄີເກົ່າເທົ່ານັ້ນ: ໂອນໄຟລ໌ກ່ອນ, ຈາກນັ້ນມອບຄີ.",
   "OrganizationKeyRoomHandOutFailed": "ບໍ່ສາມາດມອບຄີຂອງ {{count}} ໄຟລ໌ໄດ້. ກະລຸນາລອງໃໝ່.",
   "OrganizationKeyStateChanged": "ຄີຖືກປ່ຽນໂດຍຄົນອື່ນ. ໜ້ານີ້ສະແດງສະຖານະປັດຈຸບັນຂອງມັນ.",
   "OrganizationKeyWordsReminder": "ກວດເບິ່ງວ່າທ່ານຍັງມີ 24 ຄຳຢູ່.",

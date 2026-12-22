@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "您将获得 24 个新单词。已准备好的文件仍使用旧密钥，直到您将其转移到新密钥；之后由所有者删除旧的存储密钥。系统会要求每位用户查看新密钥。",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "您将成为房间负责人。",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} 将成为房间负责人，并会收到一封电子邮件。",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} 尚未拥有此房间所有文件的密钥。其中一些文件仅用旧密钥准备：请先转移文件，然后移交密钥。",
   "OrganizationKeyRoomHandOutFailed": "有 {{count}} 个文件的密钥未能移交。请重试。",
   "OrganizationKeyStateChanged": "密钥已被其他人更改。页面显示其当前状态。",
   "OrganizationKeyWordsReminder": "请确认您仍保存着这 24 个单词。",

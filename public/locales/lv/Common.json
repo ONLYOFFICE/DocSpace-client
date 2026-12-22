@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Jūs saņemsiet 24 jaunus vārdus. Jau sagatavotie faili paliek pie iepriekšējās atslēgas, līdz pārnesat tos uz jauno; pēc tam īpašnieks izdzēš iepriekšējās saglabātās atslēgas. Katram lietotājam tiks lūgts pārbaudīt jauno atslēgu.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Jūs kļūsiet par telpas pārvaldnieku.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} kļūs par telpas pārvaldnieku un saņems e-pasta ziņojumu.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} vēl nav visu šīs telpas failu atslēgu. Daži tās faili ir sagatavoti tikai ar iepriekšējo atslēgu: vispirms pārnesiet failus, pēc tam nododiet atslēgas.",
   "OrganizationKeyRoomHandOutFailed": "Failu skaits, kuru atslēgas neizdevās nodot: {{count}}. Mēģiniet vēlreiz.",
   "OrganizationKeyStateChanged": "Atslēgu mainīja kāds cits. Lapā ir redzams tās pašreizējais stāvoklis.",
   "OrganizationKeyWordsReminder": "Pārbaudiet, vai jums joprojām ir šie 24 vārdi.",

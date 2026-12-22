@@ -3375,6 +3375,34 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
       expect((await users())!.users).toContainEqual({ userId: BOB, files: 1 });
     });
 
+    it("Entry issued with a former key sent (RecoveryKeyManager.SetRecoveryAccessAsync, ../server at 5f0d70af0b)", async () => {
+      const PAIR = "0e0e0e0e-0000-4000-8000-000000000001";
+      recoveryHandle.current!.setUserKeys(BOB, [{ id: PAIR, publicKey: btoa("b".repeat(32)) }]);
+      filesHandle.current!.setFileKeys(751, [entryFor(keyId)]);
+      filesHandle.current!.setFileKeys(752, [entryFor(keyId)]);
+
+      const write = await call("PUT", `/users/${BOB}/rooms/${FILES_ROOM_ID}/access`, [
+        { fileId: 751, publicKeyId: PAIR, privateKeyEnc: wrapOf(formerId) },
+        { fileId: 752, publicKeyId: PAIR, privateKeyEnc: wrapOf(keyId) },
+      ]);
+
+      expect(write.body.response).toMatchObject([{ fileId: 751, error: { statusCode: 409 } }, { fileId: 752 }]);
+      expect(filesHandle.current!.getFile(751).fileKeys.map((k) => k.userId)).toEqual([keyId]);
+    });
+
+    it("Candidate without the key of a file that rests on the former key (FileStorageService.AssignRecoveryRoomOwnerAsync, ../server at 5f0d70af0b)", async () => {
+      const PAIR = "0e0e0e0e-0000-4000-8000-000000000001";
+      filesHandle.current!.setRoomUserKeys([memberKey(CALLER), memberKey(BOB)]);
+      recoveryHandle.current!.setUserKeys(BOB, [{ id: PAIR, publicKey: btoa("b".repeat(32)) }]);
+      filesHandle.current!.setFiles([{ id: 751, title: "a.docx", encrypted: true }]);
+      filesHandle.current!.setFileKeys(751, [entryFor(formerId)]);
+      const assign = async () => (await call("PUT", `${ROOM_URL}/owner`, { userId: BOB })).status;
+
+      expect(await assign()).toBe(409);
+      filesHandle.current!.setFileKeys(751, [{ ...issued(BOB, formerId), publicKeyId: PAIR }, entryFor(formerId)]);
+      expect(await assign()).toBe(200);
+    });
+
     it("Anybody else", async () => {
       expect((await call("GET", "/former/users?count=101")).status).toBe(400);
       expect((await call("GET", "/former/users?afterUserId=one")).status).toBe(400);

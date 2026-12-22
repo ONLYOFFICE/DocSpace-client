@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Získáte 24 nových slov. Již připravené soubory zůstanou u předchozího klíče, dokud je nepřevedete na nový; poté vlastník odstraní předchozí uložené klíče. Každý uživatel bude vyzván, aby nový klíč zkontroloval.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Stanete se správcem místnosti.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} se stane správcem místnosti a dostane e-mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} zatím nemá klíče ke všem souborům této místnosti. Některé její soubory jsou připraveny pouze předchozím klíčem: nejprve soubory převeďte, potom předejte klíče.",
   "OrganizationKeyRoomHandOutFailed": "Počet souborů, jejichž klíče se nepodařilo předat: {{count}}. Zkuste to znovu.",
   "OrganizationKeyStateChanged": "Klíč změnil někdo jiný. Stránka zobrazuje jeho aktuální stav.",
   "OrganizationKeyWordsReminder": "Ověřte, že stále máte těchto 24 slov.",

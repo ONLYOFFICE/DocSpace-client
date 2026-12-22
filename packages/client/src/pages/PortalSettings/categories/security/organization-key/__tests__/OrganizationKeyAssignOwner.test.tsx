@@ -405,6 +405,20 @@ describe("A recovery administrator assigns an owner to a private room from the t
     expect(screen.getByTestId("organization_key_room_owner_add")).toBeInTheDocument();
   });
 
+  it("Files that rest on the former key", async () => {
+    const actor = userEvent.setup();
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(page([room({ formerKeyFiles: 1 })]));
+    vi.mocked(setRecoveryRoomOwner).mockRejectedValue(refusal(409));
+    await openConfirmation(actor);
+
+    await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      'Common:OrganizationKeyRoomAssignOwnerFormerKey {"userName":"Bob"}',
+    );
+    expect(screen.getByTestId("organization_key_room_owner_add")).toBeInTheDocument();
+  });
+
   it("Order of the steps", async () => {
     const actor = userEvent.setup();
     vi.mocked(setRecoveryRoomOwner)

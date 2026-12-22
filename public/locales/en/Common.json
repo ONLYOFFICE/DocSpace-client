@@ -1926,6 +1926,7 @@
   "OrganizationKeyRoomAssignOwner": "Assign an owner",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "You will become a room manager.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} will become a room manager and will get an email.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} does not yet hold the keys of every file of this room. Some of its files are prepared with the former key only: carry the files over first, then hand over the keys.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} does not yet hold the keys of every file of this room prepared for recovery. Hand over the keys first.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} has not set up an encryption key and cannot own this room.",
   "OrganizationKeyRoomAssignOwnerNotMember": "{{userName}} is not a member of this room. Add them as a member and hand over the keys first.",

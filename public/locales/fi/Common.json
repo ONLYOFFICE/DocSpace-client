@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Saat 24 uutta sanaa. Jo valmistellut tiedostot pysyvät aiemmassa avaimessa, kunnes siirrät ne uuteen; sen jälkeen omistaja poistaa aiemmat tallennetut avaimet. Jokaista käyttäjää pyydetään tarkistamaan uusi avain.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Sinusta tulee huoneen hallinnoija.",
   "OrganizationKeyRoomAssignOwnerActingText": "Käyttäjästä {{owner}} tulee huoneen hallinnoija, ja hän saa sähköpostin.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "Käyttäjällä {{userName}} ei ole vielä tämän huoneen kaikkien tiedostojen avaimia. Osa huoneen tiedostoista on valmisteltu vain aiemmalla avaimella: siirrä ensin tiedostot ja luovuta sitten avaimet.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} tiedoston avaimia ei voitu luovuttaa. Yritä uudelleen.",
   "OrganizationKeyStateChanged": "Joku muu on muuttanut avainta. Sivulla näkyy sen nykyinen tila.",
   "OrganizationKeyWordsReminder": "Tarkista, että sinulla on yhä nuo 24 sanaa.",

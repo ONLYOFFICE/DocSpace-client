@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "U krijgt 24 nieuwe woorden. Bestanden die al zijn voorbereid, blijven bij de vorige sleutel totdat u ze naar de nieuwe overzet; daarna verwijdert de eigenaar de vorige opgeslagen sleutels. Elke gebruiker wordt gevraagd de nieuwe sleutel te controleren.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "U wordt kamerbeheerder.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wordt kamerbeheerder en ontvangt een e-mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} heeft nog niet de sleutels van alle bestanden in deze kamer. Sommige bestanden zijn alleen met de vorige sleutel voorbereid: zet eerst de bestanden over en draag daarna de sleutels over.",
   "OrganizationKeyRoomHandOutFailed": "De sleutels van {{count}} bestanden konden niet worden overgedragen. Probeer het opnieuw.",
   "OrganizationKeyStateChanged": "De sleutel is door iemand anders gewijzigd. De pagina toont de huidige status.",
   "OrganizationKeyWordsReminder": "Controleer of u de 24 woorden nog hebt.",

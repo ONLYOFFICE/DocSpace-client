@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Sie erhalten 24 neue Wörter. Bereits vorbereitete Dateien bleiben beim früheren Schlüssel, bis Sie sie auf den neuen übertragen; danach löscht der Besitzer die früheren gespeicherten Schlüssel. Jeder Benutzer wird gebeten, den neuen Schlüssel zu prüfen.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Sie werden Raum-Manager.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wird Raum-Manager und erhält eine E-Mail.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} hat noch nicht die Schlüssel aller Dateien dieses Raums. Einige seiner Dateien sind nur mit dem früheren Schlüssel vorbereitet: Übertragen Sie zuerst die Dateien und übergeben Sie dann die Schlüssel.",
   "OrganizationKeyRoomHandOutFailed": "Die Schlüssel von {{count}} Dateien konnten nicht übergeben werden. Versuchen Sie es erneut.",
   "OrganizationKeyStateChanged": "Der Schlüssel wurde von einer anderen Person geändert. Die Seite zeigt seinen aktuellen Zustand.",
   "OrganizationKeyWordsReminder": "Prüfen Sie, ob Sie die 24 Wörter noch haben.",

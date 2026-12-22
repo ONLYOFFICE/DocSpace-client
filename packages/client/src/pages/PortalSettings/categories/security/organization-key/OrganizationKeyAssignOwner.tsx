@@ -135,7 +135,9 @@ export const AssignOwnerDialog = ({
       ? t("Common:OrganizationKeyRoomArchivedRefused")
       : t("Common:OrganizationKeyRoomAssignOwnerNotMember", { userName: person.displayName }),
     noKey: t("Common:OrganizationKeyRoomAssignOwnerNoKey", { userName: person.displayName }),
-    needsKeys: t("Common:OrganizationKeyRoomAssignOwnerNeedsKeys", { userName: person.displayName }),
+    needsKeys: room.formerKeyFiles
+      ? t("Common:OrganizationKeyRoomAssignOwnerFormerKey", { userName: person.displayName })
+      : t("Common:OrganizationKeyRoomAssignOwnerNeedsKeys", { userName: person.displayName }),
   };
 
   return (

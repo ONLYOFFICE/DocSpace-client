@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Do të merrni 24 fjalë të reja. Skedarët e përgatitur tashmë mbeten me çelësin e mëparshëm derisa t'i kaloni te i riu; pastaj pronari fshin çelësat e mëparshëm të ruajtur. Çdo përdoruesi do t'i kërkohet të shqyrtojë çelësin e ri.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Ju do të bëheni menaxher i dhomës.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} do të bëhet menaxher i dhomës dhe do të marrë një email.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} nuk i ka ende çelësat e të gjithë skedarëve të kësaj dhome. Disa nga skedarët e saj janë përgatitur vetëm me çelësin e mëparshëm: së pari kaloni skedarët, pastaj dorëzoni çelësat.",
   "OrganizationKeyRoomHandOutFailed": "Çelësat e {{count}} skedarëve nuk mund të dorëzoheshin. Provoni sërish.",
   "OrganizationKeyStateChanged": "Çelësi u ndryshua nga dikush tjetër. Faqja tregon gjendjen e tij aktuale.",
   "OrganizationKeyWordsReminder": "Kontrolloni nëse i keni ende 24 fjalët.",

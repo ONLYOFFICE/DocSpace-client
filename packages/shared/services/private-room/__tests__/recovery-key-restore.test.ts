@@ -22,6 +22,7 @@ const server = vi.hoisted(() => ({
   rooms: new Map<number, Map<number, string>>(),
   stored: new Map<number, string>(),
   answer409: false,
+  keyId: "44444444-4444-4444-8444-444444444444",
   requests: [] as string[],
   /** The key a file is encrypted with; a file without one has no name in its header. */
   contentKeys: new Map<number, Uint8Array>(),
@@ -106,12 +107,16 @@ vi.mock("../../../api/privacy", () => ({
   },
 }));
 
+vi.mock("../../../api/files", () => ({
+  getSettingsFiles: async () => ({ recoveryKey: { id: server.keyId } }),
+}));
+
 const page = vi.hoisted(() => ({ hasActiveKey: true }));
 vi.mock("../../../context/recovery-key", () => ({
   hasActiveRecoveryKey: () => page.hasActiveKey,
 }));
 
-import { restoreUserAccess } from "../recovery-key-restore";
+import { type RestoreRoomProgress, restoreUserAccess } from "../recovery-key-restore";
 
 // The 0x7f entry of trezor/python-mnemonic vectors.json; design.md of stage 1, decision 3, records its public key.
 const KEY_WORDS =
@@ -169,6 +174,7 @@ beforeEach(async () => {
   server.rooms.clear();
   server.stored.clear();
   server.answer409 = false;
+  server.keyId = KEY_ID;
   server.requests.length = 0;
   server.contentKeys.clear();
   server.withoutHeader.clear();
@@ -336,6 +342,33 @@ describe("Access is returned to a user from the organization's entries", () => {
     const [room] = await restore();
 
     expect([room.returned, room.notReturned]).toEqual([2, 0]);
+  });
+
+  it("Key changed during a recovery", async () => {
+    await addFiles(1, [11]);
+    await addFiles(2, [21]);
+    server.answer409 = true;
+    server.keyId = "55555555-5555-4555-8555-555555555555";
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    let rooms: RestoreRoomProgress[] = [];
+
+    await expect(
+      restoreUserAccess({
+        session,
+        userId: USER_ID,
+        userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+        onProgress: (progress) => {
+          rooms = progress;
+        },
+      }),
+    ).rejects.toThrow("The recovery key was changed");
+    session.close();
+
+    expect(rooms.map((room) => [room.returned, room.unfinished])).toEqual([
+      [0, true],
+      [0, false],
+    ]);
+    expect(server.requests.filter((request) => request.startsWith("access"))).toEqual(["access 1 1"]);
   });
 
   it("Entry with the key of another file", async () => {

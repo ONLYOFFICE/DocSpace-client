@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "24 yeni kelime alacaksınız. Önceden hazırlanmış dosyalar, siz onları yeni anahtara aktarana kadar önceki anahtarda kalır; ardından sahip, önceki saklanan anahtarları siler. Her kullanıcıdan yeni anahtarı incelemesi istenecek.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Oda sorumlusu olacaksınız.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} oda sorumlusu olacak ve bir e-posta alacak.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} henüz bu odadaki tüm dosyaların anahtarlarına sahip değil. Odanın bazı dosyaları yalnızca önceki anahtarla hazırlanmış: önce dosyaları aktarın, ardından anahtarları teslim edin.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} dosyanın anahtarları teslim edilemedi. Tekrar deneyin.",
   "OrganizationKeyStateChanged": "Anahtar başka biri tarafından değiştirildi. Sayfada geçerli durumu gösteriliyor.",
   "OrganizationKeyWordsReminder": "24 kelimenin hâlâ sizde olduğunu kontrol edin.",

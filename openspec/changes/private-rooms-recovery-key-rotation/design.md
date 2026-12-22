@@ -89,6 +89,15 @@ the role: its logic lands with a later group of the server change.
 The mocks follow the state column. Groups 5 and 6 bring the rest when the server names
 the commit of its logic.
 
+Read again at `5f0d70af0b`, 2026-12-23. The shapes are the same, two refusals are new:
+
+- `SetRecoveryAccess` answers 409 for an item whose entry was issued with a former key.
+  409 for an item no longer means only that the user holds the key: the client reads the
+  settings again and ends the recovery when they name another key (task 8.7).
+- `SetRecoveryRoomOwner` answers 409 also for a file whose only entry is for the former
+  key. No list of files to return names such a file before it is carried over, so the
+  client says so by `formerKeyFiles` of the room.
+
 ### Settled with the server team
 
 Answered on 2026-12-22 for the four questions of the contract; the reasons and the
@@ -242,6 +251,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyIssuedFiles | Files: {{count}} |
 | RestoreAccessFormerKey | Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first. |
 | RecoveryKeyCreatedOn | Created on {{date}} |
+| OrganizationKeyRoomAssignOwnerFormerKey | {{userName}} does not yet hold the keys of every file of this room. Some of its files are prepared with the former key only: carry the files over first, then hand over the keys. |
 | RecoveryKeyCompareOnNewDevice | On a new device, compare the fingerprint and the date with your administrator outside this site. |
 | OrganizationKeyAdminsRightsText (changed) | Recovery administrators hold the 24 words. Each of them can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. |
 | OrganizationKeyCheckWrapsDelete (changed) | Delete damaged keys |

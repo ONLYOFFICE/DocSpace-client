@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Դուք կստանաք 24 նոր բառ։ Արդեն պատրաստված ֆայլերը մնում են նախկին բանալիով, մինչև դրանք փոխանցեք նորին. այնուհետև սեփականատերը ջնջում է նախկին պահված բանալիները։ Յուրաքանչյուր օգտատիրոջ կխնդրվի ստուգել նոր բանալին։",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Դուք կդառնաք սենյակի մենեջեր։",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} կդառնա սենյակի մենեջեր և կստանա էլ․ նամակ։",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}}-ը դեռ չունի այս սենյակի բոլոր ֆայլերի բանալիները։ Սենյակի որոշ ֆայլեր պատրաստված են միայն նախկին բանալիով. նախ փոխանցեք ֆայլերը, ապա հանձնեք բանալիները։",
   "OrganizationKeyRoomHandOutFailed": "Չհաջողվեց փոխանցել {{count}} ֆայլի բանալիները։ Կրկին փորձեք։",
   "OrganizationKeyStateChanged": "Բանալին փոխել է մեկ ուրիշը։ Էջը ցույց է տալիս դրա ընթացիկ վիճակը։",
   "OrganizationKeyWordsReminder": "Ստուգեք, որ 24 բառերը դեռ ձեզ մոտ են։",

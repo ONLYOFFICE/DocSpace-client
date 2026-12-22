@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "新しい24個の単語が発行されます。準備済みのファイルは、新しいキーに引き継ぐまで以前のキーのままです。その後、所有者が以前の保存されているキーを削除します。すべてのユーザーに新しいキーの確認が求められます。",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "あなたはルーム管理者になります。",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}}さんはルーム管理者になり、メールが届きます。",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} はまだこのルームのすべてのファイルのキーを持っていません。一部のファイルは以前のキーだけで準備されています。先にファイルを引き継ぎ、その後でキーを渡してください。",
   "OrganizationKeyRoomHandOutFailed": "{{count}}個のファイルのキーを引き渡せませんでした。もう一度お試しください。",
   "OrganizationKeyStateChanged": "キーは他のユーザーによって変更されました。ページには現在の状態が表示されています。",
   "OrganizationKeyWordsReminder": "24 個の単語がまだ手元にあることを確認してください。",

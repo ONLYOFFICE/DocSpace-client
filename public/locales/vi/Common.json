@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "Bạn sẽ nhận được 24 từ mới. Các tệp đã được chuẩn bị vẫn gắn với khóa trước cho đến khi bạn chuyển chúng sang khóa mới; sau đó chủ sở hữu xóa các khóa trước đã lưu. Mọi người dùng sẽ được yêu cầu xem lại khóa mới.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Bạn sẽ trở thành quản lý phòng.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} sẽ trở thành quản lý phòng và nhận được email.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} chưa có khóa của mọi tệp trong phòng này. Một số tệp của phòng chỉ được chuẩn bị bằng khóa trước: trước tiên hãy chuyển tệp, sau đó bàn giao khóa.",
   "OrganizationKeyRoomHandOutFailed": "Không thể bàn giao khóa của {{count}} tệp. Hãy thử lại.",
   "OrganizationKeyStateChanged": "Khóa đã bị người khác thay đổi. Trang hiển thị trạng thái hiện tại của khóa.",
   "OrganizationKeyWordsReminder": "Hãy kiểm tra xem bạn có còn giữ 24 từ này không.",

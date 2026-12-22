@@ -1906,6 +1906,7 @@
   "OrganizationKeyReplaceText": "24 yeni söz alacaqsınız. Artıq hazırlanmış fayllar siz onları yeni açara keçirənə qədər əvvəlki açarla qalır; sonra sahib əvvəlki saxlanılan açarları silir. Hər istifadəçidən yeni açarı nəzərdən keçirmək istəniləcək.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Siz otaq meneceri olacaqsınız.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} otaq meneceri olacaq və e-məktub alacaq.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} hələ bu otağın bütün fayllarının açarlarına malik deyil. Otağın bəzi faylları yalnız əvvəlki açarla hazırlanıb: əvvəlcə faylları keçirin, sonra açarları təhvil verin.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} faylın açarlarını təhvil vermək mümkün olmadı. Yenidən cəhd edin.",
   "OrganizationKeyStateChanged": "Açar başqası tərəfindən dəyişdirilib. Səhifə onun cari vəziyyətini göstərir.",
   "OrganizationKeyWordsReminder": "24 sözün hələ də sizdə olduğunu yoxlayın.",

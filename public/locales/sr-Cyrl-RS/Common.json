@@ -1907,6 +1907,7 @@
   "OrganizationKeyReplaceText": "Добићете 24 нове речи. Већ припремљене датотеке остају уз претходни кључ док их не пренесете на нови; затим власник брише претходне сачуване кључеве. Од сваког корисника ће се тражити да прегледа нови кључ.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Постаћете менаџер собе.",
   "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} ће постати менаџер собе и добиће имејл.",
+  "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} још нема кључеве свих датотека ове собе. Неке њене датотеке су припремљене само претходним кључем: прво пренесите датотеке, а затим предајте кључеве.",
   "OrganizationKeyRoomHandOutFailed": "Број датотека чији кључеви нису могли да се предају: {{count}}. Покушајте поново.",
   "OrganizationKeyStateChanged": "Кључ је променио неко други. Страница приказује његово тренутно стање.",
   "OrganizationKeyWordsReminder": "Проверите да ли још увек имате 24 речи.",

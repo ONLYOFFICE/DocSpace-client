@@ -1140,7 +1140,8 @@ export const recoveryKeyHandlers = (
      * `setUsers`), whatever their role in the room; 403 with the type of a
      * missing key for a member without a personal key; 409 when the member
      * lacks the entry, under a pair they hold now, of a file that has an
-     * entry for the recovery key. Otherwise the member owns the room, the
+     * entry for the recovery key or for its former key (../server at
+     * 5f0d70af0b). Otherwise the member owns the room, the
      * history gets RoomChangeOwner (ChangeOwnerAsync) and the audit trail
      * RecoveryKeyRoomOwnerAssigned.
      * The room may have an active owner, who stays in it as a room manager
@@ -1173,11 +1174,14 @@ export const recoveryKeyHandlers = (
       if (keyIdsOf(userId).length === 0) {
         return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
       }
-      // HasRecoverableFilesAsync (../server at ed58f1667d) counts an entry a former key issued as held.
-      const lacking = room
-        .recovery(userId, keyIdsOf(userId), key!.id)
-        .files.filter((file) => file.wrap !== null);
-      if (lacking.length > 0) {
+      // HasRecoverableFilesAsync (../server at 5f0d70af0b) counts an entry a former key issued as held, and asks for the
+      // files with a wrap for the former key too.
+      const lacks = (recoveryKeyId?: string) =>
+        !!recoveryKeyId &&
+        room
+          .recovery(userId, keyIdsOf(userId), recoveryKeyId)
+          .files.some((file) => file.wrap !== null);
+      if (lacks(key!.id) || lacks(lastFormerId())) {
         return errorResponse(409, "The user lacks the keys of files of the room");
       }
       room.setOwner(userId);
@@ -1945,7 +1949,8 @@ export const recoveryKeyHandlers = (
      * for no encrypted file of the room or one without an entry of the
      * recovery key, 409 for a file that needs no
      * recovery, 400 for a `publicKeyId` the user does not hold now or an
-     * empty or too long `privateKeyEnc`, 500 for a store that failed
+     * empty or too long `privateKeyEnc`, 409 for a `privateKeyEnc` a former
+     * recovery key issued (../server at 5f0d70af0b), 500 for a store that failed
      * (`setStoreFailure` of the files mock); the other items are stored as the
      * user's entries. A request that stores one is kept in `getAudit` as
      * RecoveryKeyAccessRestored with the ids stored (RecordRecovery, ../server
@@ -2022,6 +2027,9 @@ export const recoveryKeyHandlers = (
             fileId,
             ...itemError(400, "Value does not fall within the expected range."),
           };
+        }
+        if (formerSenders().indexOf(privateKeyEnc.slice(52, 72)) !== -1) {
+          return { fileId, ...itemError(409, "The file key was issued with a former recovery key") };
         }
         const result = found.room.storeForUser(fileId, {
           userId,

@@ -14,7 +14,7 @@ How the work is checked in this stage:
 
 - [x] 1.1 By the developer, before the first session: merge a fresh `release/v4.1.0` into the branch. By the session: `codegraph sync`, read "Client as it is" of design.md again and correct it. Verify: TSC in shared, client, sdk, doceditor, login and management; `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-rotation --strict`
 - [ ] 1.2 Reproduce first: the import of the private key per entry in `recovery-session.ts` (time of a check of 1000 entries, the import once against each time) and the width of the button that deletes bad entries, on a wide and a narrow screen. Write the results into design.md, decision 11; fix only what was reproduced. Verify: the result in design.md; for a fix `UT recovery-session.test.ts` or `UT OrganizationKeyWrapsCheck.test.tsx`
-- [ ] 1.3 The kept position of a check carries its time and is dropped after 24 hours. Verify: `UT recovery-key-verify.test.ts` at 24 hours and a minute later, and for a position without a time
+- [x] 1.3 The kept position of a check carries its time and is dropped after 24 hours. Verify: `UT recovery-key-verify.test.ts` at 24 hours and a minute later, and for a position without a time
 - [ ] 1.4 The dialogs of the tab ask before they close with something to lose, through `useKeyDialogCloseGuard`: the words of a new key, a run, bad entries. Verify: `UT OrganizationKeyCreatePanel.test.tsx`, `UT OrganizationKeyWrapsCheck.test.tsx` with Escape and the cross
 - [ ] 1.5 E2E of the group: `portal-settings-organization-key.spec.ts`, `portal-settings-organization-key-check.spec.ts`. Verify: Docker; then ask for the push
 

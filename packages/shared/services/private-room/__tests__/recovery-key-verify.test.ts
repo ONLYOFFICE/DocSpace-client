@@ -86,6 +86,7 @@ import {
   DELETE_BATCH,
   type VerifyBadEntry,
   deleteBadRecoveryWraps,
+  hasVerifyPosition,
   verifyPositionName,
   verifyRecoveryWraps,
 } from "../recovery-key-verify";
@@ -94,6 +95,7 @@ import { HEADERS_BATCH } from "../recovery-key-headers";
 const USER_ID = "user-1";
 const KEY_ID = "rk-1";
 const POSITION = verifyPositionName(USER_ID);
+const DAY = 24 * 60 * 60 * 1000;
 
 const room = (roomId: number, extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryKeyRoom => ({
   roomId,
@@ -420,6 +422,16 @@ describe("The time of the check is written only after a full pass", () => {
 });
 
 describe("An interrupted check goes on from where it stopped", () => {
+  const savedPosition = {
+    keyId: KEY_ID,
+    roomId: 2,
+    afterFileId: 21,
+    good: 1,
+    unchecked: 0,
+    bad: [],
+    incomplete: false,
+  };
+
   it("Page reloaded during a check", async () => {
     server.wrapsPage = 2;
     server.rooms = [
@@ -453,7 +465,7 @@ describe("An interrupted check goes on from where it stopped", () => {
   it("Saved room no longer listed", async () => {
     localStorage.setItem(
       POSITION,
-      JSON.stringify({ keyId: KEY_ID, roomId: 2, afterFileId: 21, good: 1, unchecked: 0, bad: [], incomplete: false }),
+      JSON.stringify({ ...savedPosition, savedAt: Date.now() }),
     );
     server.rooms = [
       { room: room(1), files: files(10, ["good"]) },
@@ -470,7 +482,7 @@ describe("An interrupted check goes on from where it stopped", () => {
   it("Recovery key replaced meanwhile", async () => {
     localStorage.setItem(
       POSITION,
-      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 21, good: 9, unchecked: 0, bad: [], incomplete: true }),
+      JSON.stringify({ ...savedPosition, keyId: "rk-old", good: 9, incomplete: true, savedAt: Date.now() }),
     );
     server.rooms = [
       { room: room(1), files: files(10, ["good"]) },
@@ -481,6 +493,25 @@ describe("An interrupted check goes on from where it stopped", () => {
 
     expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0]);
     expect(result).toMatchObject({ good: 2, complete: true });
+  });
+
+  it.each([
+    { name: "Position older than a day", savedAt: Date.now() - DAY - 60_000, first: [1, 0] },
+    { name: "Position without a time", savedAt: undefined, first: [1, 0] },
+    { name: "Position of the last 24 hours", savedAt: Date.now() - DAY + 60_000, first: [2, 21] },
+  ])("$name", async ({ savedAt, first }) => {
+    localStorage.setItem(POSITION, JSON.stringify({ ...savedPosition, savedAt }));
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good", "good", "good"]) },
+    ];
+    const isKept = first[0] === 2;
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(isKept);
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual(first);
+    expect(result).toMatchObject({ good: isKept ? 2 : 4, complete: true });
   });
 
   it("What the position holds", async () => {
@@ -504,6 +535,7 @@ describe("An interrupted check goes on from where it stopped", () => {
       unchecked: 0,
       bad: [{ roomId: 1, fileId: 10, makerId: "maker-10" }],
       incomplete: false,
+      savedAt: expect.any(Number),
     });
     expect(seen.map((item) => item.value).join("")).not.toContain("wrap-");
     expect(namesIn(localStorage)).toEqual([]);

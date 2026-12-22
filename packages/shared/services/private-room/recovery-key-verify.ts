@@ -73,21 +73,27 @@ type VerifyPosition = VerifyCounts & {
   roomId: number;
   afterFileId: number;
   incomplete: boolean;
+  savedAt: number;
 };
+
+const POSITION_LIFETIME = 24 * 60 * 60 * 1000;
 
 export const verifyPositionName = (userId: string) => `recovery-key-verify-${userId}`;
 
-
+// Spec: private-rooms/encryption-core, "An interrupted check goes on from where it stopped"
 const peekPosition = (name: string, keyId: string): VerifyPosition | null => {
   try {
     const value = JSON.parse(localStorage.getItem(name) ?? "null") as VerifyPosition | null;
-    return value && value.keyId === keyId ? value : null;
+    // A position without a time compares as NaN and is dropped too.
+    return value?.keyId === keyId && Date.now() - value.savedAt <= POSITION_LIFETIME
+      ? value
+      : null;
   } catch {
     return null;
   }
 };
 
-// An unreadable position is dropped like one of another key.
+// An unreadable or old position is dropped like one of another key.
 const readPosition = (name: string, keyId: string) => {
   const position = peekPosition(name, keyId);
   if (!position) localStorage.removeItem(name);
@@ -187,6 +193,7 @@ export async function verifyRecoveryWraps(params: {
         roomId: room.roomId,
         afterFileId,
         incomplete,
+        savedAt: Date.now(),
       };
       try {
         localStorage.setItem(name, JSON.stringify(position));

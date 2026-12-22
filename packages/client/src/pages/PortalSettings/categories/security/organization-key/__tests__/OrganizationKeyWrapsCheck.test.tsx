@@ -261,7 +261,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
   it("Interrupted check offered again", async () => {
     localStorage.setItem(
       verifyPositionName("admin-1"),
-      JSON.stringify({ keyId: "rk", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false }),
+      JSON.stringify({ keyId: "rk", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, savedAt: Date.now() }),
     );
     const user = userEvent.setup();
     vi.mocked(verifyRecoveryWraps).mockResolvedValue(outcome());
@@ -277,7 +277,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
   it("Interrupted check of another key is not offered", () => {
     localStorage.setItem(
       verifyPositionName("admin-1"),
-      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false }),
+      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, savedAt: Date.now() }),
     );
     render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
 

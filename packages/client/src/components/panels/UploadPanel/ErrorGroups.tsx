@@ -141,7 +141,13 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
   return (
     <section className={styles.group} data-testid={`upload_error_group_${group}`}>
       <div className={styles.row}>
-        <Text fontSize="14px" lineHeight="20px" fontWeight={600}>
+        <Text
+          as="h3"
+          className={styles.groupTitle}
+          fontSize="14px"
+          lineHeight="20px"
+          fontWeight={600}
+        >
           {title}
         </Text>
         <Text
@@ -232,6 +238,7 @@ const ErrorGroups = observer(() => {
       <div className={styles.groups}>
         <Summary />
         <Text
+          as="h2"
           className={styles.groupsTitle}
           fontSize="16px"
           lineHeight="22px"

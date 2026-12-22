@@ -44,6 +44,16 @@ export type TUploadErrorGroupFiles = {
   files: TUploadFile[];
 };
 
+export type TUploadHistorySplit = {
+  groups: TUploadErrorGroupFiles[];
+  listFiles: TUploadFile[];
+  errorsCount: number;
+  total: number;
+  uploaded: number;
+  converting: number;
+  notUploaded: number;
+};
+
 export type TUploadSummary = {
   total: number;
   uploaded: number;
@@ -74,46 +84,67 @@ export const getUploadErrorGroup = (
   return file.retryGroup ?? null;
 };
 
-export const groupUploadErrors = (
+export const splitUploadHistory = (
   history: TUploadFile[],
-): TUploadErrorGroupFiles[] =>
-  GROUP_ORDER.map((group) => ({
-    group,
-    files: history.filter((file) => getUploadErrorGroup(file) === group),
-  })).filter(({ files }) => files.length > 0);
-
-export const getUploadSummary = (
-  history: TUploadFile[],
-  files: TUploadFile[],
-): TUploadSummary => {
-  const started = new Set(
-    files.filter((file) => file.inAction).map((file) => file.uniqueId),
-  );
-  const summary = {
+): TUploadHistorySplit => {
+  const byGroup: Record<TUploadErrorGroup, TUploadFile[]> = {
+    password: [],
+    storage: [],
+    failed: [],
+  };
+  const split = {
+    listFiles: new Array<TUploadFile>(),
+    errorsCount: 0,
     total: 0,
     uploaded: 0,
-    inProgress: 0,
-    waiting: 0,
+    converting: 0,
     notUploaded: 0,
   };
 
   history.forEach((file) => {
+    const group = getUploadErrorGroup(file);
+
+    if (group) {
+      byGroup[group].push(file);
+      split.errorsCount += 1;
+    } else split.listFiles.push(file);
+
     if (file.error) {
-      if (!file.fileId) summary.notUploaded += 1;
+      if (!file.fileId) split.notUploaded += 1;
       return;
     }
 
-    summary.total += 1;
-
-    if (isDone(file)) summary.uploaded += 1;
-    else if (file.action === "convert" || started.has(file.uniqueId))
-      summary.inProgress += 1;
-    else summary.waiting += 1;
+    split.total += 1;
+    if (isDone(file)) split.uploaded += 1;
+    else if (file.action === "convert") split.converting += 1;
   });
 
-  const { total, uploaded } = summary;
+  const groups = GROUP_ORDER.map((group) => ({
+    group,
+    files: byGroup[group],
+  })).filter(({ files }) => files.length > 0);
+
+  return { ...split, groups };
+};
+
+export const getUploadSummary = (
+  { total, uploaded, converting, notUploaded }: TUploadHistorySplit,
+  files: TUploadFile[],
+): TUploadSummary => {
+  const uploading = files.filter(
+    (file) =>
+      file.inAction && file.action === "upload" && !file.error && !file.cancel,
+  ).length;
+  const inProgress = uploading + converting;
   const percent =
     uploaded === total ? 100 : Math.min(99, Math.round((uploaded / total) * 100));
 
-  return { ...summary, percent };
+  return {
+    total,
+    uploaded,
+    inProgress,
+    waiting: Math.max(0, total - uploaded - inProgress),
+    percent,
+    notUploaded,
+  };
 };

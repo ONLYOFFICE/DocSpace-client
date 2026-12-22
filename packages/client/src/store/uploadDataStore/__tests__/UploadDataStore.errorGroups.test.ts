@@ -136,10 +136,10 @@ describe("UploadDataStore.retryUploadErrors", () => {
     expect(store.uploadErrorGroups[1].files.every((f) => !f.error)).toBe(true);
   });
 
-  it("converts again the files whose conversion failed", async () => {
+  it("converts again the files whose conversion failed, uploading none of them", async () => {
     const { store, parallelUploading } = createStore([
       { uniqueId: "c1", fileId: 1, action: "convert", error: "Failed" },
-      { uniqueId: "c2", fileId: 2, action: "convert", error: "Failed" },
+      { uniqueId: "c2", fileId: 2, action: "converted", error: "Failed" },
     ]);
     const convertFile = vi.fn();
     store.convertFile = convertFile;
@@ -187,6 +187,22 @@ describe("UploadDataStore.skipUploadErrors", () => {
     expect(setProgress).toHaveBeenCalledWith(
       expect.objectContaining({ alert: false, errorCount: 0 }),
     );
+  });
+
+  it("does not report the upload as completed while a file is converted", () => {
+    const { store, setProgress } = createStore([
+      failed("f1"),
+      { uniqueId: "c", fileId: 1, action: "convert", inConversion: true },
+    ]);
+    store.converted = false;
+
+    store.skipUploadErrors("failed");
+
+    expect(setProgress).toHaveBeenCalledWith({
+      operation: "upload",
+      alert: false,
+      errorCount: 0,
+    });
   });
 
   it("closes the panel when nothing is left in it", () => {

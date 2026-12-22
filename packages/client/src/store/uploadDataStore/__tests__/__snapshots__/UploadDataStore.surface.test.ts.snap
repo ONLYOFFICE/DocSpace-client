@@ -102,6 +102,7 @@ exports[`UploadDataStore — public surface > exposes a stable set of public mem
   "uploadErrorGroups",
   "uploadErrorsCount",
   "uploadFileChunks",
+  "uploadHistorySplit",
   "uploadListFiles",
   "uploadPanelView",
   "uploadPanelVisible",

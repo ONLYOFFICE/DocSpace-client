@@ -45,7 +45,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
 | **Failed files in the upload panel** | | |
 | Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 55, 64, 74, 80, 100, 126, 138` | UNIT-CONFIRMED |
-| View on opening, group retry and skip, password, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:87, 95, 103, 117, 139, 155, 179, 192, 204, 228` | UNIT-CONFIRMED |
+| View on opening, group retry and skip, password, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:87, 95, 103, 117, 139, 155, 179, 192, 208, 220, 244` | UNIT-CONFIRMED |
 | Cards: up to three files, link to the rest, reason, actions, wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:109, 117, 130, 138, 152, 161` | UNIT-CONFIRMED |
 | Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |

@@ -91,9 +91,8 @@ import {
   submitUploadPasswordImpl,
 } from "./uploadDataStore/conversion.helpers";
 import {
-  getUploadErrorGroup,
   getUploadSummary,
-  groupUploadErrors,
+  splitUploadHistory,
 } from "./uploadDataStore/errorGroups.helpers";
 import type {
   TUploadErrorGroup,
@@ -427,23 +426,24 @@ class UploadDataStore {
     this.uploadPanelView = view;
   };
 
+  get uploadHistorySplit() {
+    return splitUploadHistory(this.uploadedFilesHistory);
+  }
+
   get uploadErrorGroups() {
-    return groupUploadErrors(this.uploadedFilesHistory);
+    return this.uploadHistorySplit.groups;
   }
 
   get uploadErrorsCount() {
-    return this.uploadErrorGroups.reduce(
-      (count, { files }) => count + files.length,
-      0,
-    );
+    return this.uploadHistorySplit.errorsCount;
   }
 
   get uploadListFiles() {
-    return this.uploadedFilesHistory.filter((f) => !getUploadErrorGroup(f));
+    return this.uploadHistorySplit.listFiles;
   }
 
   get uploadSummary() {
-    return getUploadSummary(this.uploadedFilesHistory, this.files);
+    return getUploadSummary(this.uploadHistorySplit, this.files);
   }
 
   setPasswordInputVisible = (uniqueId: string, visible: boolean) => {

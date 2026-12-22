@@ -675,6 +675,9 @@ function sendRetriedFiles(
   self.parallelUploading(filesToSend, t);
 }
 
+const isConversionFailure = (file: TUploadFile) =>
+  file.action === "convert" || file.action === "converted";
+
 export async function retryUploadFilesImpl(
   self: UploadDataStore,
   t: TTranslation,
@@ -687,7 +690,7 @@ export async function retryUploadFilesImpl(
   const retryFile = self.files[fileIndex];
   const retryFileUploaded = self.uploadedFilesHistory[fileUploadedIndex];
 
-  if (retryFileUploaded.action === "convert") {
+  if (isConversionFailure(retryFileUploaded)) {
     retryFileUploaded.inConversion = false;
     retryFile.inConversion = false;
     self.convertFile(retryFileUploaded, t);
@@ -773,15 +776,13 @@ export async function retryUploadErrorsImpl(
     });
   });
 
-  failed
-    .filter((f) => f.action === "convert")
-    .forEach((f) => {
-      void self.retryUploadFiles(t, f.uniqueId);
-    });
+  const toConvert = failed.filter(isConversionFailure);
+  toConvert.forEach((f) => {
+    ids.delete(f.uniqueId);
+    void self.retryUploadFiles(t, f.uniqueId);
+  });
 
-  const toUpload = self.files.filter(
-    (f) => ids.has(f.uniqueId) && f.action !== "convert",
-  );
+  const toUpload = self.files.filter((f) => ids.has(f.uniqueId));
 
   await retryFilesTogether(
     self,
@@ -817,9 +818,9 @@ export function skipUploadErrorsImpl(
     (f) => !ids.has(f.uniqueId),
   );
 
-  if (!self.uploaded) return;
+  const isFinished = self.uploaded && self.converted;
 
-  if (self.uploadedFilesHistory.length === 0) {
+  if (isFinished && self.uploadedFilesHistory.length === 0) {
     self.clearUploadData();
     self.primaryProgressDataStore.clearPrimaryProgressData(
       OPERATIONS_NAME.upload,
@@ -832,9 +833,9 @@ export function skipUploadErrorsImpl(
 
   self.primaryProgressDataStore.setPrimaryProgressBarData({
     operation: OPERATIONS_NAME.upload,
-    completed: true,
     alert: errorCount > 0,
     errorCount,
+    ...(isFinished && { completed: true }),
   });
 }
 

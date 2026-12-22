@@ -37,7 +37,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { TUploadFile } from "SRC_DIR/store/UploadDataStore";
-import { groupUploadErrors } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
+import { splitUploadHistory } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
 
 const { stores } = vi.hoisted(() => ({
   stores: {
@@ -61,7 +61,7 @@ const file = (name: string, overrides: Partial<TUploadFile> = {}) =>
   }) as TUploadFile;
 
 const renderGroups = (files: TUploadFile[]) => {
-  const uploadErrorGroups = groupUploadErrors(files);
+  const uploadErrorGroups = splitUploadHistory(files).groups;
 
   Object.assign(stores.uploadDataStore, {
     uploaded: true,

@@ -39,7 +39,7 @@ import { makeUploadFile } from "./testHarness";
 import {
   getUploadErrorGroup,
   getUploadSummary,
-  groupUploadErrors,
+  splitUploadHistory,
 } from "../errorGroups.helpers";
 
 describe("getUploadErrorGroup", () => {
@@ -76,7 +76,7 @@ describe("getUploadErrorGroup", () => {
   });
 });
 
-describe("groupUploadErrors", () => {
+describe("splitUploadHistory", () => {
   it("orders the groups as password, storage, failed and drops the empty ones", () => {
     const history = [
       makeUploadFile({ uniqueId: "f", error: "Server error" }),
@@ -85,7 +85,7 @@ describe("groupUploadErrors", () => {
     ];
 
     expect(
-      groupUploadErrors(history).map(({ group, files }) => [
+      splitUploadHistory(history).groups.map(({ group, files }) => [
         group,
         files.map((f) => f.uniqueId),
       ]),
@@ -113,7 +113,7 @@ describe("getUploadSummary", () => {
     ];
     const files = [makeUploadFile({ uniqueId: "c", inAction: true })];
 
-    expect(getUploadSummary(history, files)).toEqual({
+    expect(getUploadSummary(splitUploadHistory(history), files)).toEqual({
       total: 4,
       uploaded: 2,
       inProgress: 1,
@@ -131,7 +131,7 @@ describe("getUploadSummary", () => {
     ];
 
     expect(
-      getUploadSummary(history, [makeUploadFile(retried)]),
+      getUploadSummary(splitUploadHistory(history), [makeUploadFile(retried)]),
     ).toMatchObject({ total: 2, uploaded: 1, inProgress: 1, percent: 50 });
   });
 
@@ -140,7 +140,8 @@ describe("getUploadSummary", () => {
       makeUploadFile({ uniqueId: `u${i}`, action: "uploaded" }),
     );
 
-    expect(getUploadSummary([...done, makeUploadFile()], []).percent).toBe(99);
-    expect(getUploadSummary(done, []).percent).toBe(100);
+    expect(getUploadSummary(splitUploadHistory([...done, makeUploadFile()]), [])
+        .percent).toBe(99);
+    expect(getUploadSummary(splitUploadHistory(done), []).percent).toBe(100);
   });
 });

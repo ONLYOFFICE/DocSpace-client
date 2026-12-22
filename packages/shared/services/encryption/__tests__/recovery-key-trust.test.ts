@@ -609,6 +609,29 @@ describe("A record stored elsewhere is read again", () => {
     expect(getTrustedRecoveryKey()).toEqual(KEY_A);
   });
 
+  it("Own write announced back while a later one is stored", async () => {
+    await resolveFor(KEY_A);
+    const first = server.value;
+    await markRecoveryKeyNoticeShown(owner);
+    const written = setRecoveryKeyPin.mock.calls.length;
+    // The device knows its last write; each reading still gives the record before it.
+    await resolveFor(KEY_A);
+    const again = await recordOnServer();
+    await store().setExtras(RECOVERY_KEY_PIN_NAME, {
+      decision: "none",
+      noticeShown: true,
+      recordWrittenAt: again!.writtenAt + 1,
+    });
+    await resolveFor(KEY_A);
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(written);
+    expect(getRecoveryKeyTrustState()).toMatchObject({ outcome: "trusted", noticeShown: true });
+    // A record that says something else is still written over.
+    server.value = first;
+    await resolveFor(KEY_A);
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(written + 1);
+    expect((await recordOnServer())?.noticeShown).toBe(true);
+  });
+
   it("Decision made in another tab or on another device", async () => {
     await resolveFor(KEY_A);
     expect(getRecoveryKeyTrustState().decision).toBe("none");

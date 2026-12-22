@@ -584,7 +584,18 @@ async function decide(
   const trusted = settle("trusted", key, decision, noticeShown, recordRead, silent);
   // The record names another key: the settings are read again and nothing is written.
   if (decided.rereadSettings) return [trusted, null, true];
-  const taken = decided.from === "record" ? opened! : undefined;
+  // An earlier record that says the same is not written over: this page's own later write may be on its way.
+  // Spec: private-rooms/encryption-core, "A record stored elsewhere is read again"
+  const origin = stored?.keys.find(
+    (k) => keysEqual(k.publicKey, key.publicKey) && sameKeyId(k.keyId, key.id),
+  )?.origin;
+  const saysTheSame =
+    recordNames(record, key) &&
+    (record as RecoveryKeyPin).decision === decision &&
+    (record as RecoveryKeyPin).noticeShown === noticeShown &&
+    (record as RecoveryKeyPin).origin === (origin ?? "first-seen");
+  const taken =
+    decided.from === "record" ? opened! : saysTheSame ? (record as RecoveryKeyPin) : undefined;
   if (superseded()) return only(EMPTY);
   // A record that could not be read is not overwritten: a newer one may stand.
   if (

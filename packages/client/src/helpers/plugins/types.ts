@@ -59,6 +59,7 @@ import type {
   IProfileTabItem,
   IProfileFieldItem,
   IInfoPanelWidgetItem,
+  IArticleBadgeItem,
   IThemeItem,
   ISettingsTabItem,
   ISettings,
@@ -81,6 +82,7 @@ import type {
   IProfileTabPlugin,
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
+  IArticleBadgePlugin,
   IThemePlugin,
   ISettingsTabPlugin,
   IPlugin,
@@ -198,12 +200,6 @@ export interface IArticleNavigationItemClient
   extends Omit<IArticleNavigationItem, "component"> {
   pluginName: string;
   /**
-   * Counter shown on the sidebar entry (for example, unread items); nothing is shown for
-   * 0, an empty string or no value. Not in the SDK typings yet: a plugin sets it on its item
-   * and calls `updateArticleNavigationItems` to redraw.
-   */
-  badge?: number | string;
-  /**
    * React section, optional on the client side: plugins built against the
    * pre-React SDK describe their section with the IBox fields below.
    */
@@ -246,6 +242,10 @@ export interface IInfoPanelWidgetItemClient extends IInfoPanelWidgetItem {
 }
 
 export interface ISettingsTabItemClient extends ISettingsTabItem {
+  pluginName: string;
+}
+
+export interface IArticleBadgeItemClient extends IArticleBadgeItem {
   pluginName: string;
 }
 
@@ -343,7 +343,8 @@ export type TPlugin = {
   Partial<IProfileFieldPlugin> &
   Partial<IInfoPanelWidgetPlugin> &
   Partial<IThemePlugin> &
-  Partial<ISettingsTabPlugin>;
+  Partial<ISettingsTabPlugin> &
+  Partial<IArticleBadgePlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -377,6 +378,7 @@ export interface TMessageActionsParams {
   updateProfileFieldItems?: PluginStore["updateProfileFieldItems"];
   updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
   updateSettingsTabItems?: PluginStore["updateSettingsTabItems"];
+  updateArticleBadgeItems?: PluginStore["updateArticleBadgeItems"];
   closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];

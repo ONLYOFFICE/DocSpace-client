@@ -67,6 +67,7 @@ enum PluginScopes {
   InfoPanelWidget = "InfoPanelWidget",
   Theme = "Theme",
   SettingsTab = "SettingsTab",
+  ArticleBadge = "ArticleBadge",
 }
 
 export {

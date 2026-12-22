@@ -3,21 +3,28 @@
 ## Context
 
 No stashed design document. The decisions come from the review of stage 3b and
-from the owner's answers of 2026-12-22. The base is the branch at `3a81074a19a`
-after the merge of a fresh `release/v4.1.0` (task 1.1).
+from the owner's answers of 2026-12-22. The base is the branch at `84f21479474`,
+the merge of `release/v4.1.0` (task 1.1).
 
 ### Client as it is
 
 Read on 2026-12-22; read again through CodeGraph in task 1.1.
 
+- In `packages/shared/services/encryption/`: the pins are in `tofu-store.ts` and
+  chosen by `organizationKeysOf` in `recovery-key-sender.ts`, by one id and one
+  origin in the extras of the whole record; `room-file-access.ts` reports an own
+  entry that does not open when its caller names a key id; the answers of the
+  user are in `recovery-key-trust.ts`, the sealed pin record in
+  `recovery-key-pin.ts`; the comparison is `session.check` in
+  `recovery-session.ts`.
 - In `packages/shared/services/private-room/`: the removal of an own entry is
-  `own-entry-removal.ts`, registered by `RecoveryKeyTrust.tsx`, with callers in
-  `recovery-key-sender.ts` and `room-file-access.ts`; the pins are in
-  `tofu-store.ts` and chosen by `organizationKeysOf` in `recovery-key-sender.ts`;
-  the pin record and the answers of the user are in `recovery-key-trust.ts`; the
-  recovery is `recovery-key-restore.ts`, the check with its comparison
-  (`session.check`, headers in batches of 50) `recovery-key-verify.ts`, the pass
-  `recovery-key-coverage.ts`, which reads own entries by `POST files/access/own`.
+  `own-entry-removal.ts`, registered by `RecoveryKeyTrust.tsx` of the client only;
+  the readers that name the key id (`reportKeyIdOf`) are the media viewer,
+  `encrypted-download.ts`, `encrypted-copy.ts` and
+  `encrypted-filename-recovery.ts`. The recovery is `recovery-key-restore.ts`, the
+  check `recovery-key-verify.ts` (headers in batches of 50, archived rooms
+  skipped), the pass `recovery-key-coverage.ts`, which reads own entries by
+  `POST files/access/own`.
 - `FilesSettingsStore` counts a key as active only in the state `active`; the tab
   hook (`useOrganizationKeyTab.ts`) asks for `activeRecoveryKey`. A disabled key
   would look like no key, with the action to create one.

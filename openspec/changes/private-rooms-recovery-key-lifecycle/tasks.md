@@ -13,7 +13,7 @@ How the work is checked in this stage:
 
 ## 1. First: the base and the rules of stages 3a and 3b
 
-- [ ] 1.1 By the developer, before the first session: merge a fresh `release/v4.1.0` into the branch. By the session: `codegraph sync`, read "Client as it is" of design.md again and correct it. Verify: TSC in shared, client, sdk, doceditor, login and management; `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-lifecycle --strict`
+- [x] 1.1 By the developer, before the first session: merge a fresh `release/v4.1.0` into the branch. By the session: `codegraph sync`, read "Client as it is" of design.md again and correct it. Verify: TSC in shared, client, sdk, doceditor, login and management; `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-lifecycle --strict`
 - [ ] 1.2 Settle the open questions with the server team in the journal of the contract page; write the answers into design.md and the deltas. Verify: the same validation
 - [ ] 1.3 The own entry stays (decision 1): remove the removal, its registration, the callback and `reportKeyIdOf`. Verify: `UT room-file-access-tofu.test.ts`, `RecoveryKeyTrust.test.tsx`, `EncryptionShell.test.tsx`; TSC shared, client, sdk. Red: an author with a new key, a reader on a new device
 - [ ] 1.4 Id and origin per pinned key (decision 2). Verify: `UT room-file-access-tofu.test.ts`, the tests of the pin store, the composition test of the library for the Document Server. Red: a wrap that names another pinned key; pins made before this change

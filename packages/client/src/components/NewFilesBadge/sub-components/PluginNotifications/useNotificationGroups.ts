@@ -151,14 +151,22 @@ export const useNotificationGroups = (
   );
   const loadedMarkable = markable.filter(({ notifications }) => notifications);
 
-  const markAsRead = () =>
-    settleWithin(
-      Promise.all(
-        loadedMarkable.map(({ source }) =>
-          runCallback(source, () => source.notifications.onMarkAsRead?.()),
-        ),
+  const markSourceAsRead = async (source: NotificationSource) => {
+    let isAnswered = false;
+
+    await settleWithin(
+      runCallback(source, () => source.notifications.onMarkAsRead?.()).then(
+        () => {
+          isAnswered = true;
+        },
       ),
     );
+
+    if (!isAnswered) showError(source);
+  };
+
+  const markAsRead = () =>
+    Promise.all(loadedMarkable.map(({ source }) => markSourceAsRead(source)));
 
   const runAction = (source: NotificationSource, action: NotificationAction) => {
     onClose();

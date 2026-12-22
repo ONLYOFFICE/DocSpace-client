@@ -329,7 +329,7 @@ describe("NotificationPanel", () => {
     expectErrorOfChat();
   });
 
-  it("closes when the plugin never finishes marking", async () => {
+  it("closes with an error toast when the plugin never finishes marking", async () => {
     vi.useFakeTimers();
     const { onClose } = renderPanel({
       onLoad: async () => ({ notifications: [CHAT] }),
@@ -341,5 +341,6 @@ describe("NotificationPanel", () => {
     await act(() => vi.advanceTimersByTimeAsync(PLUGIN_WAIT_MS));
 
     expect(onClose).toHaveBeenCalledOnce();
+    expectErrorOfChat();
   });
 });

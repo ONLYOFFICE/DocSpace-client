@@ -277,6 +277,29 @@ the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,
   7 skipped (`test.fixme` from before this stage), none failed. The build in the
   container needed `NODE_OPTIONS=--max-old-space-size=4096`; with the default heap it
   ran out of memory.
+- 2026-12-23, the joint runs, made by the server session in the browser on one stand:
+  server `5f0d70af0b`, Document Server 10.0.5.65, this client at `941cb30042a`. The steps
+  are in "Joint runs (task 6.4)" of the server's change of the same name.
+  - The client of `release/v4.1.0` (`a58a675957a`), passed: rooms, uploads, invitations, a
+    link with a password, a new owner and leaving, on a portal without a key (369 requests)
+    and on one with an unfinished change (510 requests). No request names the recovery key.
+  - The acceptance, passed:
+
+    | Step | Result |
+    |---|---|
+    | A run broken off and continued | stopped after 3 files of 7; the next run read the two rooms left and did the other 4 |
+    | A member and an administrator prepare one file | every file has one entry for each key; the later request got the file named as already written |
+    | A bad entry | not carried over, 1 file named with its author |
+    | An archived room | its two files were carried over in the same run |
+    | No former words | two members who trusted the new key prepared the 3 files of one room and, after its restore from the archive, the 2 of the other |
+    | A new device | files issued with the former key were closed until they were returned again, then opened after the key was trusted |
+    | Trusted, refused, never came | the upload of the first was prepared, that of the second was not until the key was trusted, the third could open the files later |
+    | A change with known words | issued files closed in the client, the SDK and the editor, and open after they were returned |
+    | The owner ends the change | 7, 7 and 9 entries deleted in three changes; the key was disabled after the first and the third |
+
+  - Its findings about texts are task 8.8. A user who refused the new key is asked again
+    when the page is opened again: that is the requirement (encryption-core, "A refused
+    change SHALL stay refused for the page").
 
 ## Risks / Trade-offs
 

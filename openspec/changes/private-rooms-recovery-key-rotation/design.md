@@ -148,8 +148,12 @@ progress kept in the browser, returning access from the former key directly.
     other words.
 11. **The conveniences reuse what exists**: the time in the kept position of a check,
     `useKeyDialogCloseGuard` for the dialogs of the tab, the delay from the settings in
-    place of the constant. The import of the private key once per session and the width
-    of the button that deletes are done only if task 1.2 reproduces a cost or a fault.
+    place of the constant. Task 1.2 reproduced neither of the other two, so neither is
+    changed. The import of the private key: 1000 imports take 2 ms, the check of 1000
+    entries 2.2 to 3.3 s (Node, three rounds). The button that deletes bad entries: its
+    label takes 228 px and has 310 px at a width of 1440 and 768, 285 px at 375 and
+    230 px at 320 (Chromium in Docker, English). The kit cuts a longer label with an
+    ellipsis, so the translations are looked at on a narrow screen in task 7.1.
 
 ## Steps and failures of a change
 
